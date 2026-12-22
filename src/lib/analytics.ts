@@ -31,6 +31,7 @@ export interface ReaderEvents {
   tracker_viewed: { tracker_slug: string };
   globe_opened: { tracker_slug: string };
   event_viewed: { tracker_slug: string };
+  storyline_viewed: { storyline: string };
   edition_opened: { edition: string };
   edition_finished: { edition: string };
   // What the reader does with the content.
@@ -135,6 +136,7 @@ export function installPageAnalytics(doc: Document = document): void {
   const view = VIEWS.find((v) => v === marker?.dataset.view);
   const slug = marker?.dataset.trackerSlug;
   if (view && slug) trackEvent(view, { tracker_slug: slug });
+  if (marker?.dataset.view === 'storyline_viewed' && marker.dataset.storyline) trackEvent('storyline_viewed', { storyline: marker.dataset.storyline });
   if (marker?.dataset.view === 'edition_opened' && marker.dataset.editionDate) trackEvent('edition_opened', { edition: marker.dataset.editionDate });
 
   const onClick = (e: Event) => {

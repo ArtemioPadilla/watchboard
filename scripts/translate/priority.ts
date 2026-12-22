@@ -13,7 +13,9 @@
  *   1. front   — `meta.json` (the hero) and `kpis.json` of every tracker whose
  *                locale file is missing or stale; a missing file before a
  *                stale one, all metas before any kpis
- *   2. events  — event partitions of the last `RECENT_EVENT_DAYS` (7) days
+ *   2. events  — event partitions of the last `RECENT_EVENT_DAYS` (7) days,
+ *                then the events of the published storylines, whatever their
+ *                age (`/es/hilos/` tells them all, plan 5.2)
  *   3. digests — digest entries dated in the last `RECENT_DIGEST_DAYS` (14)
  *   4. backlog — everything else: event partitions of the last
  *                `MONTH_EVENT_DAYS` (30) days first (small files, the next
@@ -53,7 +55,7 @@ export const TIERS = {
 
 export const TIER_LABELS: Record<number, string> = {
   [TIERS.front]: 'front (meta + kpis)',
-  [TIERS.recentEvents]: `events, last ${RECENT_EVENT_DAYS} days`,
+  [TIERS.recentEvents]: `events, last ${RECENT_EVENT_DAYS} days, and storylines`,
   [TIERS.recentDigests]: `digests, last ${RECENT_DIGEST_DAYS} days`,
   [TIERS.backlog]: 'backlog',
 };
@@ -84,6 +86,8 @@ export interface PriorityFile {
   /** The locale file does not exist at all (never made, or purged). */
   missing?: boolean;
   data: unknown;
+  /** Ids of this tracker's events that are steps of a published storyline. */
+  storyline?: ReadonlySet<string>;
 }
 
 function dayOf(date: unknown): number | null {
@@ -121,6 +125,8 @@ export function priorityOf(file: PriorityFile, rootIndex: number, now: number): 
     // Newer first: sub is the negated day number.
     const sub = t === null ? 0 : -Math.floor(t / DAY_MS);
     if (age <= RECENT_EVENT_DAYS) return { tier: TIERS.recentEvents, group: 0, sub };
+    const id = Array.isArray(file.data) && rootIndex >= 0 ? (file.data[rootIndex] as { id?: unknown })?.id : undefined;
+    if (typeof id === 'string' && file.storyline?.has(id)) return { tier: TIERS.recentEvents, group: 1, sub };
     return { tier: TIERS.backlog, group: age <= MONTH_EVENT_DAYS ? BACKLOG_GROUPS.monthEvents : BACKLOG_GROUPS.olderEvents, sub };
   }
   if (rel === 'digests.json') {

@@ -247,6 +247,7 @@ describe('event page: next steps and canonical URLs (step 8a)', () => {
 
 type StoryPath = FullPath & { props: FullPath['props'] & {
   story: { before: { tracker: string; event: string; date: string }[]; after: { tracker: string; event: string; date: string }[] };
+  storyline?: { href: string };
   place?: { label: string }; config: { slug: string };
 } };
 
@@ -278,7 +279,10 @@ describe('event page: the story around the event (plan 3.1)', () => {
     const block = /<section class="event-story"[\s\S]*?<\/section>/.exec(h)![0];
     expect(block).toContain('What came before');
     expect(block).toContain('What happened next');
-    const hrefs = [...block.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    const all = [...block.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    // One of a storyline (plan 5.2) also links the story itself.
+    const hrefs = all.filter((x) => !x.startsWith('/storylines/'));
+    expect(all.filter((x) => x.startsWith('/storylines/'))).toEqual(linked.props.storyline ? [linked.props.storyline.href] : []);
     expect(hrefs).toHaveLength(linked.props.story.before.length + linked.props.story.after.length);
     for (const x of hrefs) expect(built.has(x), x).toBe(true);
 

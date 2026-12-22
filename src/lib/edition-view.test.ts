@@ -61,6 +61,13 @@ describe('editionView', () => {
     expect(v.stories[1].image).toBeUndefined();
   });
 
+  it('links the storyline of a story, whichever topic of it is a step', () => {
+    const line = { title: 'The mine attack', href: '/storylines/mine-attack/', steps: 5 };
+    const v = editionView(edition(), 'en', deps({ storyline: (_t, id) => (id === 'ev-9' || id === 'ev-3' ? line : undefined) }));
+    expect(v.stories.map((s) => s.storyline)).toEqual([line, undefined, line]);
+    expect(editionView(edition(), 'en', deps()).stories[0].storyline).toBeUndefined();
+  });
+
   it('links the editions around it, and says "yesterday" only when it was', () => {
     const v = editionView(edition(), 'es', deps());
     expect(v.previous).toMatchObject({ href: '/es/hoy/2026-12-21/', label: 'La edición de ayer, 21 de diciembre' });

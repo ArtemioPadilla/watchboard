@@ -22,6 +22,7 @@ export interface EditionDeps {
   editions: readonly Pick<Edition, 'date'>[];
   tracker: (slug: string) => TrackerInfo | null;
   event: (tracker: string, id: string) => EventInfo | null;
+  storyline?: (tracker: string, id: string) => StoryView['storyline'];
 }
 
 export interface Piece { text: string; lang?: 'en' }
@@ -40,6 +41,8 @@ export interface StoryView {
   outlets: string;
   /** The event's page in English, when the headline of a Spanish edition cannot go to one in Spanish. */
   eventHref?: string;
+  /** The storyline its event is a step of (plan 5.2). */
+  storyline?: { title: string; href: string; steps: number };
   alsoIn: { name: string; href: string }[];
 }
 
@@ -127,6 +130,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
   const stories = e.stories.map((s, i): StoryView => {
     const info = deps.tracker(s.tracker);
     const page = eventHref(s.tracker, s.eventId);
+    const storyline = [s, ...(s.alsoIn ?? [])].map((x) => deps.storyline?.(x.tracker, x.eventId)).find(Boolean);
     const image = [s, ...(s.alsoIn ?? [])].map((x) => deps.event(x.tracker, x.eventId)?.image).find(Boolean);
     // Half a story in Spanish is not a Spanish story: title and text change language together.
     const own = es && !(s.title.es && s.text.es) ? 'en' : locale;
@@ -143,6 +147,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
       sources: s.sources,
       outlets: es ? `${s.outlets} medios la publicaron` : `${s.outlets} outlets carried it`,
       ...(es && !page && englishHref(s.tracker, s.eventId) ? { eventHref: englishHref(s.tracker, s.eventId)! } : {}),
+      ...(storyline ? { storyline } : {}),
       alsoIn: (s.alsoIn ?? []).slice(0, 2).map((a) => ({ name: name(a.tracker), href: eventHref(a.tracker, a.eventId) ?? dashboard(a.tracker) })),
     };
   });

@@ -159,7 +159,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `SCOUT_OUTPUT_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `SENDER` | CI scripts | `scripts/story-queue.ts` |
 | `SHOCK_FILE` | CI scripts | `scripts/story-queue.ts` |
-| `SITE` | site build | `src/components/static/EntityPage.astro`, `src/components/static/EventPage.astro`, `src/layouts/BaseLayout.astro`, `src/pages/briefing/[date].astro`, `src/pages/briefing/index.astro`, `src/pages/es/hoy/[date].astro`, `src/pages/es/hoy/index.astro`, `src/pages/today/[date].astro`, `src/pages/today/index.astro` |
+| `SITE` | site build | `src/components/static/EntityPage.astro`, `src/components/static/EventPage.astro`, `src/components/static/StorylinePage.astro`, `src/layouts/BaseLayout.astro`, `src/pages/briefing/[date].astro`, `src/pages/briefing/index.astro`, `src/pages/es/hoy/[date].astro`, `src/pages/es/hoy/index.astro`, `src/pages/today/[date].astro`, `src/pages/today/index.astro` |
 | `SKIP_FETCH` | video render | `video/render.ts` |
 | `SOCIAL_ES_ENABLED` | CI scripts | `scripts/generate-social-queue.ts` |
 | `STAMP_TODAY` | CI scripts | `scripts/stamp-provenance.ts` |

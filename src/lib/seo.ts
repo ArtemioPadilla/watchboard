@@ -136,7 +136,7 @@ export function entityRoute(path: string): { id: string | undefined } | null {
 
 /** First segments of the other pages built in English and Spanish only (each has a file under `src/pages/es/`; a test checks both ways). */
 export const EN_ES_SEGMENTS: ReadonlySet<string> = new Set([
-  'today', 'topics', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'search', 'graph',
+  'today', 'topics', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'search', 'graph',
 ]);
 
 /** The day of a `/today/{day}/` path (the daily edition), or null for any other path. */
@@ -387,6 +387,8 @@ export interface SeoIndex {
   spanishEvents?: ReadonlySet<string>;
   /** Day of the newest daily edition: what `/today/` and its archive show. */
   latestEdition?: string;
+  /** Storyline id → day of its last step: `/storylines/{id}/` and the list (plan 5.2). */
+  storylines?: ReadonlyMap<string, string>;
 }
 
 // ── Daily briefings ─────────────────────────────────────────────────────────
@@ -496,6 +498,7 @@ export function sitemapLastmod(url: string, basePath: string, index: SeoIndex, n
   const edition = editionDay(path);
   if (edition) return latestDay([edition], now) ?? undefined;
   if (segs[0] === 'today') return index.latestEdition;
+  if (segs[0] === 'storylines') return segs[1] ? index.storylines?.get(segs[1]) : (latestDay([...(index.storylines?.values() ?? [])], now) ?? undefined);
 
   if (segs[0] === 'briefing' && segs[1]) {
     const day = latestDay([eventDateUpperBound(segs[1])], now);

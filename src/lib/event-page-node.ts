@@ -20,6 +20,8 @@ import { proposeRelations } from './ontology/relations';
 import { buildStoryLinks, type StoryLinks, type StoryStep } from './ontology/story-links';
 import type { Meta } from './schemas';
 import { getSeoIndex } from './seo-index';
+import { storylinePath } from './storylines';
+import { storylineNeighbours, storylineOf } from './storylines-node';
 import { readRepoJson } from './static-page-data';
 import { flattenTimelineEvents, type FlatEvent } from './timeline-utils';
 import type { TrackerConfig } from './tracker-config';
@@ -36,6 +38,8 @@ export interface EventPageProps {
   alsoIn?: AlsoInEntry[];
   /** The steps of its story on each side (story-links.ts). */
   story?: { before: StoryStep[]; after: StoryStep[] };
+  /** The storyline it is a step of (plan 5.2), whose steps are then the ones on each side. */
+  storyline?: { title: string; href: string; n: number; of: number };
   /** Where it happened, when the tracker's map or its headline says so. */
   place?: Place;
   /** Why it matters: the event's own line, else the one of the edition that told it. */
@@ -131,6 +135,7 @@ export function eventPagePaths(locale: EventLocale = 'en'): EventPagePath[] {
     return place && { ...place, ...placeName(graph, place.label, locale) };
   };
 
+  const basePath = import.meta.env.BASE_URL || '/';
   const paths: EventPagePath[] = [];
   for (const { config, allEvents, meta } of loaded) {
     // Same input as the OG route's getStaticPaths, so both agree on which
@@ -139,13 +144,15 @@ export function eventPagePaths(locale: EventLocale = 'en'): EventPagePath[] {
     allEvents.forEach((event, i) => {
       if (locale === 'es' && !spanish.has(eventPermalink(config.slug, event.resolvedDate, event.id))) return;
       const k = key(config.slug, event.id);
+      const line = storylineOf(config.slug, event.id);
       paths.push({
         params: { tracker: config.slug, slug: eventToSlug(event.resolvedDate, event.id) },
         props: {
           config, event, allEvents, ogCutoff, meta,
           adjacentEvents: { prev: allEvents.slice(Math.max(0, i - 2), i), next: allEvents.slice(i + 1, i + 3) },
           alsoIn: onEventPages(alsoIn(graph, config.slug, event.id)?.entries ?? [], pageDay),
-          story: { before: links.before(config.slug, event.id), after: links.after(config.slug, event.id) },
+          story: line ? storylineNeighbours(line, config.slug) : { before: links.before(config.slug, event.id), after: links.after(config.slug, event.id) },
+          ...(line ? { storyline: { title: line.story.title[locale], href: storylinePath(locale, basePath, line.story.id), n: line.n, of: line.story.steps.length } } : {}),
           place: placeOf(config.slug, event.id),
           why: event.whyItMatters ?? reasons.get(k),
         },

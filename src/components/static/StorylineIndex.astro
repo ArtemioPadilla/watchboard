@@ -1,0 +1,46 @@
+---
+/** /storylines/ and /es/hilos/: every story several topics share, the ones that move first (plan 5.2). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StorylineList from './StorylineList.astro';
+import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
+import { STORYLINE_TEXT, storylineRow, type StorylineLocale } from '../../lib/storylines';
+import { storylineDeps, storylines } from '../../lib/storylines-node';
+
+interface Props { locale: StorylineLocale }
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const w = STORYLINE_TEXT[locale];
+const today = new Date().toISOString().slice(0, 10);
+const deps = storylineDeps(locale, basePath);
+const rows = storylines().map((s) => storylineRow(s, locale, deps, today));
+const open = rows.filter((r) => r.open);
+const past = rows.filter((r) => !r.open);
+---
+<BaseLayout locale={locale} title={w.heading} description={`${w.lede} ${w.what}`}>
+  <main id="main-content" class="slx">
+    <h1>{w.heading}</h1>
+    <p class="slx-lede">{w.lede} {w.what}</p>
+    <section aria-labelledby="slx-open">
+      <h2 id="slx-open">{w.open}</h2>
+      {open.length > 0 ? <StorylineList rows={open} topics /> : <p>{w.none}</p>}
+    </section>
+    {past.length > 0 && (
+      <section aria-labelledby="slx-past">
+        <h2 id="slx-past">{w.past}</h2>
+        <StorylineList rows={past} topics />
+      </section>
+    )}
+    <p class="slx-ai">{disclosureLabel('ai', locale)} · <a href={`${methodologyPath(locale, basePath)}#storylines`}>{locale === 'es' ? 'Metodología' : 'Methodology'}</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  .slx { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+  .slx h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(2.3rem, 8vw, 3.2rem); font-weight: 700; line-height: 1.06; }
+  .slx-lede { max-width: 60ch; margin: 12px 0 0; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
+  .slx section { margin-top: 36px; }
+  .slx h2 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 700; color: var(--accent-amber); }
+  .slx-ai { margin: 36px 0 0; font-size: 0.875rem; color: var(--text-secondary); }
+  .slx-ai a { color: var(--accent-blue); }
+</style>

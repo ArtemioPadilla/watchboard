@@ -118,6 +118,8 @@ export interface PendingFile {
   patterns: string[];
   /** The English file's parsed content. */
   data: unknown;
+  /** Ids of its tracker's events told in a published storyline (priority.ts). */
+  storyline?: ReadonlySet<string>;
   /** No locale file exists yet (never made, or purged): goes before a stale one in the front tier. */
   missing?: boolean;
 }

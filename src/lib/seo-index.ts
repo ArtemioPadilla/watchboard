@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { eventPermalink } from './event-slug';
 import { recordedTranslationHash, servedLocaleData } from './locale-data';
 import { getEntityPages } from './ontology/entity-pages-node';
+import { namedThreads } from './ontology/threads-node';
 import {
   latestDay,
   parseEventDay,
@@ -163,7 +164,8 @@ export function buildSeoIndex(rootDir: string, now: Date): SeoIndex {
     ? fs.readdirSync(editions).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().at(-1)?.slice(0, 10)
     : undefined;
   const spanishEvents = new Set(spanish.sort((a, b) => b.day.localeCompare(a.day) || a.path.localeCompare(b.path)).slice(0, ES_EVENT_PAGES_MAX).map((e) => e.path));
-  return { trackers, spanishEvents, localizedSlugs: new Set(trackers.keys()), entityPages, briefingEvents, ...(latestEdition ? { latestEdition } : {}) };
+  const storylines = new Map(namedThreads(rootDir).map((t) => [t.id, t.end]));
+  return { trackers, spanishEvents, storylines, localizedSlugs: new Set(trackers.keys()), entityPages, briefingEvents, ...(latestEdition ? { latestEdition } : {}) };
 }
 
 let cached: { key: string; index: SeoIndex } | undefined;

@@ -10,6 +10,8 @@ import { editionView, type EditionLocale, type EditionView, type EventInfo, type
 import { eventLink, hasSpanishPage } from './event-link';
 import { firstLargeThumbnail } from './media-utils';
 import { flattenTimelineEvents } from './timeline-utils';
+import { storylinePath } from './storylines';
+import { storylineOf } from './storylines-node';
 import { trackerNameEs } from './tracker-names-es';
 import { loadAllTrackers } from './tracker-registry';
 import { dateRow, datesAhead, EDITION_DATES_DAYS, editionDates, type DateRow } from './upcoming';
@@ -59,7 +61,13 @@ export function editionDatesOf(view: EditionView, locale: EditionLocale, basePat
   return editionDates(view.next, ahead, { locale, today });
 }
 
+/** The storyline an event is a step of, as the edition links it. */
+function editionStoryline(tracker: string, id: string, locale: EditionLocale, basePath: string): { title: string; href: string; steps: number } | undefined {
+  const story = storylineOf(tracker, id)?.story;
+  return story && { title: story.title[locale], href: storylinePath(locale, basePath, story.id), steps: story.steps.length };
+}
+
 /** The page's data for one edition. */
 export function buildEditionView(edition: Edition, locale: EditionLocale, basePath: string, editions: readonly Edition[] = loadEditions()): EditionView {
-  return editionView(edition, locale, { basePath, editions, tracker: (slug) => editionTracker(slug, locale), event: editionEvent });
+  return editionView(edition, locale, { basePath, editions, tracker: (slug) => editionTracker(slug, locale), event: editionEvent, storyline: (tracker, id) => editionStoryline(tracker, id, locale, basePath) });
 }

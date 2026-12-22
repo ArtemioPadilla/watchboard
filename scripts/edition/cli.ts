@@ -12,6 +12,10 @@
  *     public/_edition/YYYY-MM-DD.json. Without a session's file the edition
  *     goes out with the events' own text and no "why it matters".
  *
+ * The same session names the storylines the rule found and rewrites the
+ * sentence of the ones that moved (plan 5.2, stories.ts); `finish` writes them
+ * to ontology/threads.json.
+ *
  * Only writer of public/_edition/.
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -26,6 +30,11 @@ import { servedSpanishFile } from '../lib/spanish-channels.js';
 import { judgeTexts } from './judge.js';
 import { keptDates, loadEditionEvents } from './load.js';
 import { CONTEXT_PATH, editionPrompt, RAW_PATH } from './prompt.js';
+import { applyStories, storiesToName, type OfferedStory } from './stories.js';
+import { threadEvents, writeThreads } from '../ontology/build-threads.js';
+import { loadThreadFile } from '../../src/lib/ontology/threads-node.js';
+import { eventKey } from '../../src/lib/ontology/relations.js';
+import type { ThreadEvent } from '../../src/lib/ontology/threads.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const WORK = join(ROOT, '.edition');
@@ -45,6 +54,9 @@ function servedSpanish(s: EditionStory): { title: string; text: string } | null 
   const e = Array.isArray(list) ? (list as { id?: string; title?: string; detail?: string }[]).find((x) => x.id === s.eventId) : null;
   return e?.title && e.detail ? { title: storyTitle(e.title), text: storyText(e.detail) } : null;
 }
+
+/** Every event with its happening, by `tracker/event`: what a storyline is made of. */
+const storyEvents = (): Map<string, ThreadEvent> => new Map(threadEvents(ROOT).map((e) => [eventKey(e), e]));
 
 interface StoryContext {
   tracker: string;
@@ -113,6 +125,8 @@ function plan(date: string, force: boolean): number {
     return 78;
   }
   const now = new Date().toISOString();
+  const registry = loadThreadFile(ROOT, { fresh: true });
+  const storylines = registry ? storiesToName(registry.threads, storyEvents(), date, (slug) => names.get(slug)?.name ?? slug) : [];
   const stories = picks.map(toStory).map((s) => {
     const es = servedSpanish(s);
     return es ? { ...s, title: { ...s.title, es: es.title }, text: { ...s.text, es: es.text } } : s;
@@ -127,16 +141,26 @@ function plan(date: string, force: boolean): number {
     date,
     stories: stories.map((s) => contextOf(s, events, names)),
     upcoming: upcoming.map((u) => ({ ...u, subject: names.get(u.tracker)?.name ?? u.tracker, event: events.find((e) => e.tracker === u.tracker && e.id === u.eventId)?.title ?? '' })),
+    storylines,
   });
-  write('prompt.txt', editionPrompt(stories.length, upcoming.length));
+  write('prompt.txt', editionPrompt(stories.length, upcoming.length, storylines.length));
   console.log(readFileSync(join(WORK, 'selection.md'), 'utf8'));
   return 0;
+}
+
+/** Names and updates the storylines the session was asked about; the lines the summary shows. */
+function finishStorylines(offered: OfferedStory[], raw: unknown, date: string): string[] {
+  const registry = loadThreadFile(ROOT, { fresh: true });
+  if (!registry || offered.length === 0) return [];
+  const r = applyStories(registry.threads, offered, raw, storyEvents(), date);
+  if (r.done.length) writeThreads(ROOT, registry.dataAsOf, r.threads);
+  return ['### Storylines', '', ...r.done.map((d) => `- ${d}`), ...r.refused.map((x) => `- ${x.where}: ${x.reason}`), ''];
 }
 
 function finish(date: string): number {
   const draft = EditionSchema.parse(readJson(join(WORK, 'draft.json')));
   if (draft.date !== date) throw new Error(`the draft is of ${draft.date}, not ${date}`);
-  const context = readJson<{ stories: StoryContext[]; upcoming: Upcoming[] }>(join(ROOT, CONTEXT_PATH));
+  const context = readJson<{ stories: StoryContext[]; upcoming: Upcoming[]; storylines?: OfferedStory[] }>(join(ROOT, CONTEXT_PATH));
   const corpus = new Map((context?.stories ?? []).map((s) => [`${s.tracker}/${s.eventId}`, JSON.stringify(s)]));
   for (const u of context?.upcoming ?? []) corpus.set(`next ${u.tracker}/${u.eventId}`, JSON.stringify(u));
   const raw = readJson(join(ROOT, RAW_PATH));
@@ -154,6 +178,7 @@ function finish(date: string): number {
     `### Texts`, '', raw ? `${accepted} lines accepted, ${refused.length} refused.` : 'The session wrote no file: the edition goes out with the events\' own text.',
     `In Spanish: ${spanish} of ${out.stories.length}. Why it matters: ${out.stories.filter((s) => s.why).length}. Dates ahead: ${out.next.length}.`, '',
     ...refused.map((r) => `- ${r.where}: ${r.reason}`), '',
+    ...finishStorylines(context?.storylines ?? [], raw, date),
   ].join('\n');
   write('judge.md', md);
   console.log(md);

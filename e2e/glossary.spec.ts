@@ -20,7 +20,13 @@ for (const c of cases) {
       await page.goto(c.path);
       const term = page.locator('.topic-opening button.gloss', { hasText: 'PRI' });
       await term.scrollIntoViewIfNeeded();
-      const place = () => page.evaluate(() => [window.scrollY, document.body.scrollHeight]);
+      // The block the note belongs to, not the length of the whole page: that
+      // can still change by itself while the rest loads.
+      await page.evaluate(() => document.fonts.ready);
+      const place = () => page.evaluate(() => {
+        const box = document.querySelector('.topic-opening')!.getBoundingClientRect();
+        return [window.scrollY, box.top, box.height];
+      });
       const before = await place();
       if (c.hasTouch) await term.tap();
       else {

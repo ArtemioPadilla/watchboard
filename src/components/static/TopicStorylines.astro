@@ -1,0 +1,20 @@
+---
+/** The stories this topic shares with others, each told in order on its own page (plan 5.2). */
+import StorylineList from './StorylineList.astro';
+import { STORYLINE_TEXT, type StorylineLocale, type StorylineRow } from '../../lib/storylines';
+import { fold, SECTION_ANCHOR, TOPIC_TEXT, VISIBLE_ROWS } from '../../lib/topic-view';
+
+interface Props { rows: StorylineRow[]; title: string; locale: StorylineLocale }
+const { rows, title, locale } = Astro.props;
+const { first, rest } = fold(rows, VISIBLE_ROWS.storylines);
+---
+<section class="topic-section" id={SECTION_ANCHOR.storylines} data-testid="topic-storylines">
+  <h2>{title}</h2>
+  <p class="ts-lede">{STORYLINE_TEXT[locale].inTopic}</p>
+  <StorylineList rows={first} />
+  {rest.length > 0 && <details class="topic-more"><summary>{TOPIC_TEXT[locale].more(rest.length)}</summary><StorylineList rows={rest} /></details>}
+</section>
+
+<style>
+  .ts-lede { margin: -0.5rem 0 1rem; color: var(--text-secondary); }
+</style>

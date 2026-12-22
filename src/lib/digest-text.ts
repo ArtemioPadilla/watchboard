@@ -19,7 +19,7 @@ import type { DigestEntry } from './schemas';
 import { isHollowDigest } from './rss-digests';
 
 /** Abbreviations a sentence does not end at ("U.S. Army", "Gen. Smith", "Dec. 5"). */
-const ABBREV = /(?:\b[A-Z]\.){2,}$|\b(?:Mr|Mrs|Ms|Dr|Gen|Lt|Col|Sgt|Capt|Gov|Sen|Rep|Rev|St|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|vs|approx|est|Inc|Ltd|Co|Jr|Sr)\.$/;
+const ABBREV = /(?:\b[A-Z]\.){2,}$|\b(?:Mr|Mrs|Ms|Dr|Gen|Lt|Col|Sgt|Capt|Gov|Sen|Rep|Rev|St|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|vs|approx|est|Inc|Ltd|Co|Jr|Sr|EE)\.$/;
 
 /** Split prose into sentences, keeping each sentence's own text. */
 export function splitSentences(text: string): string[] {

@@ -1,6 +1,6 @@
 /**
- * edition.yml (plan 1.2): one edition a day, one writer of public/_edition/,
- * and a session that can fail without costing the edition.
+ * edition.yml (plan 1.2): one edition a day, one writer of public/_edition/
+ * and of ontology/threads.json (plan 5.2), and a session that can fail without costing the edition.
  */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -23,7 +23,7 @@ describe('edition.yml', () => {
   });
 
   it('chooses, asks, judges, commits and deploys, in that order', () => {
-    const order = ['Choose the stories', 'Translate and explain (Claude)', "Confine the agent's writes", 'Judge the texts and write the edition', 'Commit the edition', 'Trigger deploy'].map(at);
+    const order = ['Follow the storylines', 'Choose the stories', 'Translate and explain (Claude)', "Confine the agent's writes", 'Judge the texts and write the edition', 'Commit the edition and the storylines', 'Trigger deploy'].map(at);
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
@@ -39,7 +39,19 @@ describe('edition.yml', () => {
   it('a day without enough stories alerts and writes nothing', () => {
     expect(step('Choose the stories').run).toContain('"$rc" -eq 78');
     expect(step('Alert when there are not enough stories').if).toBe("steps.plan.outputs.thin == 'true'");
-    for (const n of ['Judge the texts and write the edition', 'Commit the edition']) expect(step(n).if).toBe("steps.plan.outputs.skip != 'true'");
+    expect(step('Judge the texts and write the edition').if).toBe("steps.plan.outputs.skip != 'true'");
+  });
+
+  it('follows the storylines every day, with an edition or without, and never at its cost', () => {
+    expect(step('Follow the storylines')['continue-on-error']).toBe(true);
+    expect(step('Follow the storylines').run).toContain('scripts/ontology/build-threads.ts');
+    expect(steps.find((s) => s.if === "steps.storylines.outcome == 'failure'")?.run).toContain('git checkout -- ontology/threads.json');
+    const commit = step('Commit the edition and the storylines');
+    expect(commit.if).toBeUndefined();
+    expect(commit.run).toMatch(/^git add ontology\/threads\.json$/m);
+    expect(commit.run).toContain('if [ -f "public/_edition/$DATE.json" ]');
+    const others = readdirSync(WF).filter((f) => f.endsWith('.yml') && f !== 'edition.yml' && /build-threads\.ts|git add[^\n]*ontology\/threads/.test(text(f)));
+    expect(others).toEqual([]);
   });
 
   it('messages only the private ops chat', () => {
@@ -50,6 +62,6 @@ describe('edition.yml', () => {
   it('is the only workflow that runs the edition script or stages public/_edition/', () => {
     const others = readdirSync(WF).filter((f) => f.endsWith('.yml') && f !== 'edition.yml' && /scripts\/edition\/cli\.ts|git add[^\n]*(?:_edition|public\/?(?:\s|$))/.test(text(f)));
     expect(others).toEqual([]);
-    expect(step('Commit the edition').run).toContain('git add "public/_edition/$DATE.json"');
+    expect(step('Commit the edition and the storylines').run).toContain('git add "public/_edition/$DATE.json"');
   });
 });

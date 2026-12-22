@@ -9,7 +9,7 @@
 
 /** Long enough for "House Science, Space & Technology Committee". */
 const NAME_MAX = 60;
-const CHANNEL = /\s*\((?:Bluesky|Telegram|X|Twitter|aggregat[^)]*|via [^)]*)\)\s*$/i;
+const CHANNEL = /\s*\((?:(?:Bluesky|Telegram|X|Twitter)(?: post)?|aggregat[^)]*|(?:via|relaying) [^)]*|live(?:blog| updates)?)\)\s*$/i;
 
 export function outletName(name: string): string {
   const whole = name.trim();

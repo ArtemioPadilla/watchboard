@@ -48,6 +48,13 @@ describe('audienceRank', () => {
 describe('priorityOf', () => {
   const p = (rel: string, opts: { missing?: boolean; data?: unknown; root?: number } = {}) => priorityOf({ rel, missing: opts.missing, data: opts.data }, opts.root ?? -1, NOW);
 
+  it('puts the events of a storyline after the recent ones, whatever their age', () => {
+    const file = { rel: 'events/2026-09-01.json', data: [{ id: 'a' }, { id: 'b' }], storyline: new Set(['b']) };
+    expect(priorityOf(file, 0, NOW)).toMatchObject({ tier: TIERS.backlog });
+    expect(priorityOf(file, 1, NOW)).toMatchObject({ tier: TIERS.recentEvents, group: 1 });
+    expect(priorityOf({ ...file, storyline: undefined }, 1, NOW)).toMatchObject({ tier: TIERS.backlog });
+  });
+
   it('front, recent events, recent digests, backlog', () => {
     expect(p('meta.json', { missing: true })).toMatchObject({ tier: TIERS.front, group: 0 });
     expect(p('meta.json')).toMatchObject({ tier: TIERS.front, group: 1 });

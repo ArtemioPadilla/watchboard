@@ -14,6 +14,7 @@ const ES_PATHS: readonly (readonly [en: string, es: string])[] = [
   ['/today/archive/', '/hoy/archivo/'],
   ['/today/', '/hoy/'],
   ['/topics/', '/temas/'],
+  ['/storylines/', '/hilos/'],
   ['/privacy/', '/privacidad/'],
 ];
 

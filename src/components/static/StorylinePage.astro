@@ -1,0 +1,108 @@
+---
+/**
+ * One storyline (plan 5.2): a story that crosses several topics, told once and
+ * in order. /storylines/{id}/ and /es/hilos/{id}/; data and wording from
+ * src/lib/storylines.ts.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlossedText from './GlossedText.astro';
+import GlossNotes from './GlossNotes.astro';
+import StorylineList from './StorylineList.astro';
+import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
+import { glossarist } from '../../lib/glossary';
+import { jsonLd } from '../../lib/json-ld';
+import { otherStorylines, STORYLINE_TEXT, storylineCardPath, storylineJsonLd, storylineMeta, storylineRow, storylineView, type Storyline, type StorylineLocale } from '../../lib/storylines';
+import { storylineDeps, storylines } from '../../lib/storylines-node';
+
+interface Props { story: Storyline; locale: StorylineLocale }
+const { story, locale } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
+const w = STORYLINE_TEXT[locale];
+const today = new Date().toISOString().slice(0, 10);
+const deps = storylineDeps(locale, basePath);
+const v = storylineView(story, locale, deps, today);
+const others = otherStorylines(story, storylines()).map((s) => storylineRow(s, locale, deps, today));
+// Each acronym once, in the order the page is read, by the topic of its step.
+const explain = glossarist(locale);
+const intro = explain(v.intro);
+const said = v.stepList.map((s, i) => explain(s.text ?? '', { topic: story.steps[i][0].tracker }));
+const meta = storylineMeta(story, locale);
+const last = v.stepList.length;
+---
+<BaseLayout title={meta.title} description={meta.description} locale={locale} ogImage={`${siteUrl}${storylineCardPath(locale, basePath, story.id)}`}>
+  <script slot="head" is:inline type="application/ld+json" set:html={jsonLd(storylineJsonLd(v, locale, siteUrl))} />
+  <main id="main-content" class="sl">
+    <div hidden data-view="storyline_viewed" data-storyline={story.id}></div>
+    <header>
+      <p class="sl-kicker"><a href={v.indexHref}>{w.one}</a></p>
+      <h1>{v.title}</h1>
+      <p class="sl-intro"><GlossedText parts={intro} /></p>
+      <GlossNotes parts={intro} />
+      <p class="sl-meta">{v.when}.{last > 5 && <Fragment>{' '}<a href={`#step-${last}`}>{w.toLast}</a></Fragment>}</p>
+      <p class="sl-topics"><span>{w.topics}:</span> {v.topicLinks.map((t) => <a href={t.href}>{t.icon && <span aria-hidden="true">{t.icon}</span>}<span class="sl-name">{t.name}</span></a>)}</p>
+    </header>
+
+    <ol class="sl-steps" data-testid="storyline-steps">
+      {v.stepList.map((s, i) => (
+        <li id={`step-${s.n}`} class={s.n === last ? 'sl-last' : undefined}>
+          <p class="sl-when"><time datetime={s.day}>{s.when}</time><span class="sl-topic">{s.topic.name}</span>{s.unverified && <span class="sl-unsure">{w.unverified}</span>}</p>
+          <h2 lang={s.title.lang}><a href={s.href} hreflang={s.hreflang}>{s.title.text}</a></h2>
+          {s.text && <p class="sl-text"><GlossedText parts={said[i]} /></p>}
+          <GlossNotes parts={said[i]} />
+          {(s.outlets || s.also.length > 0) && (
+            <p class="sl-by">{s.outlets}{s.also.length > 0 && <Fragment>{s.outlets && ' · '}{w.also}{' '}{s.also.map((a, j) => <Fragment>{j > 0 && ', '}<a href={a.href} hreflang={a.hreflang}>{a.name}</a></Fragment>)}</Fragment>}</p>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    {others.length > 0 && (
+      <section class="sl-more" aria-labelledby="sl-more-h">
+        <h2 id="sl-more-h">{w.more}</h2>
+        <StorylineList rows={others} />
+      </section>
+    )}
+    <p class="sl-all"><a href={v.indexHref}>{w.all}</a></p>
+    <p class="sl-ai">{disclosureLabel('ai', locale)} · <a href={`${methodologyPath(locale, basePath)}#storylines`}>{locale === 'es' ? 'Metodología' : 'Methodology'}</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  .sl { max-width: 720px; margin: 0 auto; padding: 40px 20px 72px; }
+  .sl a { color: inherit; }
+  .sl-kicker { margin: 0 0 6px; font-weight: 700; color: var(--accent-amber); }
+  .sl-kicker a { text-decoration: none; }
+  .sl-kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .sl h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
+  .sl-intro { margin: 14px 0 0; font-size: 1.15rem; line-height: 1.6; }
+  .sl-meta { margin: 14px 0 0; line-height: 1.55; color: var(--text-secondary); }
+  .sl-meta a, .sl-all a, .sl-ai a { color: var(--accent-blue); text-underline-offset: 3px; }
+  .sl-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 8px 0 0; color: var(--text-secondary); }
+  .sl-topics a { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; color: var(--text-primary); text-decoration: none; }
+  .sl-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--text-muted); }
+
+  .sl-steps { list-style: none; margin: 34px 0 0; padding: 0; }
+  .sl-steps li { position: relative; padding: 0 0 30px 26px; scroll-margin-top: calc(var(--site-header-h, 0px) + 16px); }
+  /* The thread: one line from the first step to the last. */
+  .sl-steps li::before { content: ''; position: absolute; left: 5px; top: 13px; bottom: -13px; width: 2px; background: var(--border-light, var(--border)); }
+  .sl-steps li:last-child::before { display: none; }
+  .sl-steps li::after { content: ''; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent-amber); background: var(--bg-primary); box-sizing: border-box; }
+  .sl-steps li.sl-last::after { background: var(--accent-amber); }
+  .sl-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; font-size: 0.95rem; color: var(--text-secondary); }
+  .sl-when time { font-weight: 700; color: var(--accent-amber); }
+  .sl-unsure { padding: 0 8px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.8rem; color: var(--accent-amber); }
+  .sl-steps h2 { margin: 5px 0 0; font-size: 1.2rem; font-weight: 700; line-height: 1.32; }
+  .sl-steps h2 a { text-decoration: none; }
+  .sl-steps h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .sl-text { margin: 7px 0 0; font-size: 1.03rem; line-height: 1.6; color: var(--text-secondary); }
+  .sl-by { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.5; color: var(--text-muted); }
+  .sl-by a { color: var(--text-secondary); text-underline-offset: 3px; padding: 4px 0; }
+
+  .sl-more { margin-top: 20px; }
+  .sl-more h2 { margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; }
+  .sl-all { margin: 14px 0 0; }
+  .sl-ai { margin: 30px 0 0; font-size: 0.875rem; color: var(--text-secondary); }
+  @media (max-width: 480px) { .sl { padding: 26px 16px 60px; } }
+</style>

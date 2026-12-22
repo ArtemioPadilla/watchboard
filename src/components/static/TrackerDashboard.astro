@@ -58,6 +58,9 @@ import { dateRow, datesAhead, TOPIC_DATES_SHOWN } from '../../lib/upcoming';
 import { loadUpcoming } from '../../lib/upcoming-node';
 import { eventLink, spanishPagesOf } from '../../lib/event-link';
 import DateList from './DateList.astro';
+import TopicStorylines from './TopicStorylines.astro';
+import { storylineDeps, storylinesOfTopic } from '../../lib/storylines-node';
+import { storylineRow } from '../../lib/storylines';
 import { domainName, headlineEvent, latestRows, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
@@ -123,6 +126,10 @@ const dates = datesAhead(loadUpcoming(slug), today).map((r) => {
   return dateRow(slug, r, { locale, basePath, today, href: day && eventLink({ tracker: slug, id: r.eventId!, day }, locale, basePath).href });
 });
 
+/** The stories this topic shares with others (plan 5.2), which exist in English and Spanish. */
+const storyLocale = locale === 'en' || locale === 'es' ? locale : undefined;
+const storylineRows = storyLocale ? storylinesOfTopic(slug).map((s) => storylineRow(s, storyLocale, storylineDeps(storyLocale, basePath), today)) : [];
+
 const uses = (id: string) => (config.sections as string[]).includes(id);
 const parts = chapters(data.timeline, { today, locale, englishEras: fallback.eras });
 /** A story that ended opens with its chapters where the others say what changed; with none to list, it says that too. */
@@ -131,6 +138,7 @@ const order = contents ? FRAME_ORDER[frame] : ['latest' as const, ...FRAME_ORDER
 const sections = topicSections({
   latest: flatEvents.length > 0,
   upcoming: dates.length > 0,
+  storylines: storylineRows.length > 0,
   map: uses('map'),
   figures: kpis.length > 0,
   timeline: uses('timeline') && flatEvents.length > 0,
@@ -199,6 +207,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
             <DateList rows={dates} shown={TOPIC_DATES_SHOWN} locale={locale} />
           </section>
         );
+        case 'storylines': return storyLocale && <TopicStorylines rows={storylineRows} title={title.label} locale={storyLocale} />;
         case 'map': return (
           <section class="topic-section" id={SECTION_ANCHOR.map}>
             <div class="topic-map-head">
