@@ -1,0 +1,218 @@
+# Plan de ejecución: lector diario y seguimientos
+
+**Fecha:** 2026-12-22 · **Estado:** propuesto, sin empezar · **Origen:** [auditoría del 21 de diciembre](https://claude.ai/artifact/3WMquGgUaZGtvkLAeVABuK), más los pendientes de rondas anteriores, los issues abiertos y la retro de la semana 51.
+
+Objetivo: que una persona pueda abrir Watchboard cada día, entender en pocos minutos qué cambió y por qué importa, comprobar de dónde sale cada dato y tener una razón para volver mañana.
+
+Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de seguimiento técnico. La auditoría estimaba entre 16 y 22 para las fases. Suben a 24 porque la medición y el menú común ahora son entregas propias.
+
+## 1. Orden de trabajo
+
+| Orden | Entrega | Depende de | Estado |
+|---|---|---|---|
+| 1 | U1 · Un archivo roto no detiene la noche | — | ☐ |
+| 2 | U2 · Recuperar la noche del 21 | — | ☐ |
+| 3 | 0.1 · Cifra de la ONU y comparador de muertes | — | ☐ |
+| 4 | 0.2 · Citas, curvas y posturas: solo con respaldo | — | ☐ |
+| 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☐ |
+| 6 | 1.1 · Medir lo que hace el lector | — | ☐ |
+| 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☐ |
+| 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☐ |
+| 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☐ |
+| 10 | 1.4 · Menú común | 1.3 | ☐ |
+| 11 | 1.5 · Portada con la edición primero | 1.3, 1.4 | ☐ |
+| 12 | 0.4 · Llenar fuentes y poner al día secciones | 0.2 | ☐ |
+| 13 | 3.1 · Página de evento | 1.2, 1.4 | ☐ |
+| 14 | 2.1 · Página de tema: resumen y orden | 1.4 | ☐ |
+| 15 | 2.2 · Desde tu última visita | 2.1 | ☐ |
+| 16 | 4.1 · Seguir desde cualquier página | 1.4 | ☐ |
+| 17 | 4.2 · Próximas fechas | 1.3 | ☐ |
+| 18 | 4.3 · Un aviso al día y newsletter visible | 1.3, 4.1 | ☐ |
+| 19 | 2.3 · Capítulos con mapa | 2.1 | ☐ |
+| 20 | 2.4 · Cuatro marcos de página | 2.1 | ☐ |
+| 21 | 3.2 · Páginas de evento en español | 3.1 | ☐ |
+| 22 | 5.1 · Siglas y quién es quién | 3.1 | ☐ |
+| 23 | 5.2 · Hilos: una historia contada una vez | 2.3, T3 | ☐ |
+| 24 | 6.1 · Texto legible y movimiento con sentido | 2.1, 3.1 | ☐ |
+| 25 | 6.2 · Velocidad | 2.1, 1.5 | ☐ |
+| 26 | 6.3 · Español completo | 2.4 | ☐ |
+| 27 | 6.4 · Retirar lo que sobra | 1.5, 2.1 | ☐ |
+| 28–32 | T2 a T6 (sección 5) | se intercalan; T3 va antes de 5.2 | ☐ |
+
+Todo lo que toca los prompts de `update-data.yml` (U1, 0.2, 0.3, 0.4, 3.1, 4.2) va en serie: en paralelo choca.
+
+## 2. Urgente
+
+### U1 · Un archivo roto no detiene la noche
+
+**Qué pasó.** El nightly del 21 de diciembre (run 50818801661, issue #761) no publicó nada. Al `meta.json` de `nato-us-tensions` le faltaba la comilla que cierra `heroSubtitle`. El paso "Validate JSON syntax" es todo o nada, así que se quedaron fuera los datos de los 53 trackers. El resumen del watchdog señala un evento de Haití; ese era un aviso del linter, no la causa. El escaneo de noticias falló por el mismo tipo de error dos veces en tres días: `us-cyclosporiasis-outbreak` el 20 y `lebanon-war-2026` el 22.
+
+**Cambio.**
+- `scripts/ci/check-json.ts` (nuevo): valida por tracker. Si un archivo no se puede leer, devuelve **ese tracker** a HEAD, publica el resto y guarda el nombre y la posición del error.
+- El job de cada tracker en `update-data.yml` valida sus propios archivos antes de subirlos, y un segundo intento corto del agente repara solo el archivo roto.
+- `hourly-scan.yml`, paso "Validate modified JSON": mismo script y mismo reintento.
+- Si se apartó algún tracker, la corrida avisa al chat privado de operaciones y nombra la causa real. `self-heal` deja de tomar el primer `::error` que aparece.
+
+**Pruebas.** Fixture con el `meta.json` real del 21 de diciembre: se publican 52 trackers y se aparta 1. Prueba de que ningún paso posterior ve el archivo roto.
+**Meta.** Cero noches perdidas por un solo archivo.
+
+### U2 · Recuperar la noche del 21
+
+La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 19 titulares**. Ninguno de los 45 ids está hoy en `main`. Los artefactos de GitHub vencen el **22 de diciembre a las 14:32 UTC**. Ya hay una copia, pero en el disco temporal de esta sesión.
+
+**Cambio.** Fusión por id sobre `main` actual (28 trackers cambiaron después, así que copiar encima borraría datos), reparación de la comilla y las mismas compuertas del nightly: verificación, duplicados, Zod y build.
+**Si no se hace.** `main` sigue marcando esos trackers como no visitados, así que las próximas noches deberían volver a buscarlos. Se perdería trabajo y algún evento, no la serie.
+
+## 3. Las siete fases
+
+### Fase 0 · Confianza
+
+**0.1 · Cifra de la ONU y comparador de muertes.**
+- En `trackers/ukraine-war/data/casualties.json`, la fila `civilian-killed-un` da como muertos "58,930+", que es la suma de muertos y heridos. La ONU cuenta casi 18,000 muertos ([UN News, 17 nov](https://news.un.org/en/story/2026/11/1168828)). Se corrige con su fuente y su fecha, y se anota en `src/data/corrections.json`.
+- `scripts/check-kpi-contradictions.ts` compara también las muertes entre `casualties.json`, los KPI, el titular y los eventos del mismo tracker. Una fila nueva que contradiga a otra más reciente no se publica: se aparta y se avisa.
+- Pruebas: el caso de Ucrania debe fallar con el dato viejo y pasar con el nuevo.
+
+**0.2 · Citas, curvas y posturas: solo con respaldo.**
+- Hoy hay 3,177 citas textuales y ninguna guarda fuente; el esquema ni siquiera tiene dónde ponerla. De 1,172 curvas de economía, 193 no contienen la cifra que muestra su propia tarjeta.
+- Esquema (`src/lib/schemas.ts`): `PolItem.quote` pasa a opcional y gana `quoteSource {name, url, date, tier}`; `EconItem` gana `series [{date, value}]`; `Claim` gana `sources[]`.
+- Sitio: una cita aparece solo con `quoteSource`, y una curva solo con `series`. Las posturas enfrentadas (2,803) se conservan con la etiqueta "sin fuente enlazada" hasta tenerla. Afecta a `PoliticalGrid`, `EconGrid`, `ClaimsMatrix` y `MobileIntelTab`, y al payload `/api/data`.
+- **Efecto visible:** la sección política queda con nombre, cargo y nota de cargo, y las tarjetas de economía sin curva, hasta que 0.4 las llene. No se borra ningún dato del repo.
+- Los prompts de nightly, seed, init y act piden los campos nuevos, y el validador rechaza una cita nueva sin fuente.
+- Meta: 100 % de las citas visibles con fuente.
+
+**0.3 · Fechas visibles y textos internos.**
+- Fecha en cada fila de víctimas y de economía. En los temas activos, 605 de 632 filas de víctimas y 719 de 753 de economía tienen más de 90 días y hoy no se dice.
+- 83 de 552 digests llevan lenguaje del proceso ("no se pudo abrir la fuente"): se extiende `scripts/lib/internal-text.ts` a los digests y se corrigen los existentes.
+- 28 de 45 temas históricos dicen "puede estar desactualizado", algo que no aplica a un hecho cerrado. 21 trackers no declaran procedencia. El conteo público de temas omite los 11 archivados.
+
+**0.4 · Llenar fuentes y poner al día secciones.**
+- Una pasada rotativa, como la de KPI: cada noche unos pocos trackers rellenan `quoteSource`, `series` y `sources`. La cita se acepta solo si sus palabras aparecen en la página enlazada (`scripts/lib/source-text.ts`).
+- Prioridad: los 38 titulares atrasados y los 10 cargos políticos señalados en la retro, luego los temas con más lectura.
+- Usa cuota sobrante, con la misma compuerta de `quota.ts`.
+
+### Fase 1 · Hoy
+
+**1.1 · Medir lo que hace el lector.**
+- En 30 días, 410 sesiones entraron por una página de tema y `tracker_viewed` solo se registró 36 veces. PostHog carga cuando la página queda libre y el evento se dispara antes, así que se pierde en silencio. `trackEvent()` en `src/lib/analytics.ts` tiene el mismo defecto.
+- Cola en memoria hasta que PostHog exista, como ya hace `csp-report.ts`. Eventos nuevos: edición abierta y terminada, seguir, copiar cita, capítulo avanzado, clic en fuente, suscripción.
+- Respeta Do Not Track y no identifica a nadie. Va antes de lo demás para tener una línea base de comparación.
+
+**1.2 · Selección diaria de cinco historias.**
+- `src/lib/edition.ts` (puro) elige y `edition.yml` (nuevo, 11:43 UTC, 5:43 en Ciudad de México) escribe `public/_edition/AAAA-MM-DD.json`. Es el único que escribe ahí, y no depende del nightly.
+- Reglas: eventos de las últimas 48 horas, no incluidos en las 7 ediciones previas. Puntúan los medios independientes (`ontology/coverage/`), el tier de la fuente, los temas que toca y la cercanía con México y América Latina. Máximo dos de conflicto y uno por tema; al menos una historia que no sea de conflicto. Si solo hay tres que cumplan, salen tres y se dice.
+- Texto: título y dos frases tomadas del evento. Una sesión corta escribe "por qué importa" en inglés y español y traduce lo que falte; las reglas de `social-judge.ts` rechazan cualquier cifra que no esté en los datos. Si la sesión falla, la edición sale sin esa línea.
+- Pruebas: 14 días reales repetidos, con la mezcla y la ausencia de repetidos comprobadas.
+
+**1.3 · Páginas `/today/` y `/es/hoy/`.**
+- Una página que se lee de arriba abajo y **termina**: cinco historias, qué viene, y "eso es todo por hoy" con la edición de ayer a un toque. Archivo por fecha, tarjeta para compartir y RSS.
+- El briefing largo queda como archivo. Hoy ocupa 130 MB y 1,871 páginas, y solo 334 días cumplen la regla para buscadores: se corrige el texto "across32 trackers" y se aligera.
+
+**1.4 · Menú común.** `SiteHeader.astro` en todas las páginas: Hoy, Temas, Mapa, Buscar, idioma. Estaba en la fase 6; se adelanta porque sin él nadie llega a Hoy.
+
+**1.5 · Portada con la edición primero.** La edición va en el HTML, encima del globo, y también es lo primero en el teléfono. El globo se queda, debajo. El recorrido guiado deja de abrirse solo.
+- Meta de la fase: visitas de una sola página en portada, de 62 a 50 % (30 días).
+
+### Fase 2 · Página de tema
+
+**2.1 · Resumen y orden.** `heroSubtitle` existe en los 139 temas y en escritorio no se muestra: pasa a ser el resumen inicial, legible. Se quitan tres de los cuatro titulares repetidos. Orden: qué pasa, qué cambió, mapa, cifras, detalle. Las secciones largas van plegadas y las tablas caben en el teléfono. Meta: visitas de una sola página por debajo de 60 % (74 % en los últimos 7 días, 84 % en 30).
+
+**2.2 · Desde tu última visita.** Solo en el navegador (`src/lib/last-visit.ts`): guarda los ids vistos por tema, no la hora, porque un evento de ayer puede entrar hoy. Primera visita: no aparece nada.
+
+**2.3 · Capítulos con mapa.** 122 temas ya tienen tres o más eras. Cada era es un capítulo, y al avanzar el mapa cambia su ventana de tiempo con el modelo existente (`time-window.ts`, `story-replay.ts`). Se puede usar con teclado y sin animación.
+
+**2.4 · Cuatro marcos de página.** `src/lib/page-frame.ts`, igual que el perfil del mapa: conflicto, país, historia, cultura y ciencia. Cambian el orden, los nombres de sección y el tono. BTS deja de verse como un parte de guerra.
+
+### Fase 3 · Página de evento
+
+Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va tras una página.
+
+**3.1 · Contexto y salida.** Orden: qué pasó, por qué importa (campo opcional `whyItMatters`, con las mismas reglas de cifras), cómo lo sabemos, qué vino antes (`arcs.ts`), mapa pequeño del lugar, seguir el tema, copiar la cita. 82 % de los eventos recientes citan una sola fuente: se dice claramente junto al dato. Meta: de 84 a 70 % (7 días; 81 % en 30).
+
+**3.2 · Páginas de evento en español.** `/es/{tema}/events/…` solo donde hay traducción vigente, con hreflang y mapa del sitio. Hoy serían unas 450 de los últimos 90 días: cerca de 34 MB sin comprimir y 10 MB en el paquete. El sitio pesa 0.77 GB estimados, con aviso en 0.85 y límite en 1.00; si se acerca, primero se aligera el briefing.
+
+### Fase 4 · Volver
+
+**4.1 · Seguir desde cualquier página.** El botón existe solo en la portada. Pasa a tema, evento y edición con un almacén común (`src/lib/follows.ts`, misma clave). Se corrige que el permiso de notificaciones se pida sin que la persona toque nada.
+
+**4.2 · Próximas fechas.** Archivo nuevo `data/upcoming.json` con fecha, precisión y fuente obligatoria (los eventos no admiten fechas futuras). Se muestra en Hoy y en cada tema, y se puede guardar en el calendario. Una fecha pasada se convierte en evento o se retira.
+
+**4.3 · Un aviso al día y newsletter visible.** El Worker gana la categoría "edición": un solo aviso diario, voluntario, a la hora que publica la edición. El newsletter **ya acepta suscripciones**, pero solo se llega por el pie de página: su formulario pasa al final de Hoy. Meta: lectores que vuelven en 30 días, de 0.7 a 5 %.
+
+### Fase 5 · Aprender
+
+**5.1 · Siglas y quién es quién.** 238 siglas distintas en los eventos de los últimos 30 días. Glosario en inglés y español (`src/data/glossary.json`), con la explicación en su primera aparición. En las personas, cargo con fuente y fecha a partir de `ontology/statements/`.
+
+**5.2 · Hilos.** Una historia que cruza varios temas se cuenta una vez, en su propia página, y los demás temas enlazan a ella. Parte de los 105 arcos que ya calcula `arcs.ts`; sale solo con tres pasos o más y al menos una relación comprobada.
+
+### Fase 6 · Forma
+
+**6.1 · Texto y movimiento.** Lectura a 16 px y nada por debajo de 12 (hoy 98 % del texto de portada está por debajo). De 35 animaciones sin fin quedan solo las que indican un cambio real. Una prueba e2e mide ambos.
+
+**6.2 · Velocidad.** Contenido principal en teléfono por debajo de 2.5 s: hoy el tema tarda 5.2 y la portada 4.3. Primero se mide qué elemento manda y qué lo retrasa; después se toca.
+
+**6.3 · Español completo.** 681 categorías de mapa, nombres de tema y nombres de sección, con la memoria de traducción actual.
+
+**6.4 · Retirar lo que sobra.** `HeroSection`, `StartHereRow`, `TrustStrip`, `KpiStrip` y `Hero` no los importa nadie. También salen las tarjetas de ayuda superpuestas, el número rojo sin explicación, y `/videos/` del pie hasta que se puedan reproducir.
+
+## 4. Qué se mide
+
+| Señal | Hoy | Meta | Cuándo |
+|---|---|---|---|
+| Citas visibles con fuente | 0 % | 100 % | al publicar 0.2 |
+| Portada: visitas de una página | 62 % en 30 días | 50 % | 30 días tras 1.5 |
+| Tema: visitas de una página | 74 % en 7 días, 84 % en 30 | 60 % | 30 días tras 2.1 |
+| Evento: visitas de una página | 84 % en 7 días, 81 % en 30 | 70 % | 30 días tras 3.1 |
+| Lectores que vuelven en 30 días | 0.7 % | 5 % | 30 días tras 4.3 |
+| Contenido principal, tema en teléfono | 5.2 s | < 2.5 s | al publicar 6.2 |
+| KPI con más de 30 días (retro) | 78.2 % | ≤ 50 % | semanal |
+
+Son metas de dirección. Con 1,676 sesiones al mes, y casi un tercio desde Singapur y China que podría ser automático, un cambio pequeño no demuestra nada. T6 separa ese tráfico antes de comparar.
+
+## 5. Seguimientos técnicos
+
+- **T1 · Cola de noticias, triage e incidentes.** El triage falló cinco veces entre el 19 y el 21 de diciembre: hay que encontrar la causa y dar un segundo intento. Cinco noticias urgentes del 19 de diciembre salieron de la cola sin ninguna decisión registrada. Los hechos sí llegaron a sus temas por otra vía, pero nada lo garantiza. Hay que saber por qué salieron y registrar siempre un motivo. Otras dos, de las 04:01 y 04:16 UTC de hoy, esperan turno normal. Se completan los tres reportes de `docs/incidents/` (hoy con huecos).
+- **T2 · Duplicados y alertas mal dirigidas.** 7.8 % de eventos repetidos entre temas (meta 2 %) y 10.3 % de alertas al tema equivocado (meta 1 %). Se amplía el juego de casos etiquetados antes de tocar reglas.
+- **T3 · Ontología.** Falta Santiago Peña en el catálogo, y las relaciones `partOf` y `follows`. La cobertura de sucesos medida el 14 de diciembre era de 30.6 % frente a 90 %: se vuelve a medir y se decide si la meta tiene sentido.
+- **T4 · Lo que las pruebas no ven.** Los archivos `.astro` no pasan revisión de tipos; las pruebas de audio y subtítulos se saltan por falta de ffmpeg; varios scripts solo corren a mano. Cada uno se conecta o se retira.
+- **T5 · Limpieza.** Pasos inalcanzables de `new_tracker` en `hourly-scan.yml`, `scripts/generate-hook.ts` sin uso, el paso que falta por fijar modelo, y `ESTADO.md` y `CLAUDE.md` al día.
+- **T6 · Lectores reales (#527).** Separar tráfico probablemente automático, revisar qué temas se leen y ajustar prioridades. Cierra AUD-01.
+
+Issues que se cierran con evidencia: #761 (con U1 y U2), #544 (cuando baje la proporción de KPI viejos), #527 (con T6). #600 avanza solo cuando la cuota baje del 70 %. El PR #762 es de otra sesión y no se toca.
+
+## 6. Lo que solo puede hacer el dueño
+
+Nada de esto detiene las fases 0 a 6.
+
+| Qué | Recomendación |
+|---|---|
+| Tope de gasto de X, en pausa desde el 20 de diciembre | Esperar: la pausa termina sola el 1 de enero. Para reanudar antes, subir el tope y lanzar `post-social-queue.yml` con `x_resume=true` |
+| Fuentes detrás de enlaces de Google News (22 de 112 sin leer) | No abrirlos: buscar el mismo hecho en otro medio, como ya hace el escaneo |
+| Borrado automático de ramas y alertas de Dependabot | Activar ambos en los ajustes del repositorio |
+| Llaves gratuitas de ReliefWeb, ACLED, UCDP y EIA | ReliefWeb primero: sirve a víctimas y desastres |
+| Lanzamiento en comunidades (#477) y oferta a medios (#478) | Después de la fase 1, con algo diario que enseñar |
+| Credenciales de Instagram, TikTok y YouTube (#234) | Después; hoy no traen lectores al sitio |
+
+## 7. Con fecha
+
+- **22 dic, 14:32 UTC:** vencen los datos de la noche del 21 (U2).
+- **23 dic:** repetir la medición de KPI prevista.
+- **28 dic, 02:00 UTC:** se renueva la cuota semanal; 0.4 empieza después.
+- **28 dic, 04:43 UTC:** corre sola la limpieza de ramas ya fusionadas.
+- **30 dic:** medir la meta de duplicados de ON-07.
+- **1 ene:** X vuelve a publicar.
+
+## 8. Cómo se trabaja
+
+- Un PR por entrega, en español, fusionado a mano solo con todas las comprobaciones en verde.
+- Todo cambio visible se revisa en escritorio, teléfono y español antes de fusionar, y en producción después.
+- Cada entrega se puede deshacer revirtiendo su PR. Ninguna borra datos: lo que no tiene respaldo se deja de mostrar.
+- Sin servicios de pago. Las sesiones de IA usan la suscripción actual y se detienen si la cuota va justa.
+- Paradas para revisar juntos: al terminar la fase 0, al publicar Hoy y a los 30 días de la fase 4.
+
+## 9. Decisiones ya tomadas (se pueden cambiar)
+
+1. Lo que no tiene fuente se oculta, no se borra.
+2. La edición sale a las 5:43 de Ciudad de México, igual en inglés y español. Francés y portugués enlazan a la inglesa.
+3. El aviso diario es voluntario y es uno solo.
+4. "Desde tu última visita" y "seguir" viven en el navegador, sin cuentas.
+5. El globo se conserva en la portada, debajo de la edición.
