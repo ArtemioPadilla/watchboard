@@ -231,7 +231,7 @@ export function titleEntities(m: Matcher, title: string): TitleEntity[] {
   const out: TitleEntity[] = [];
   for (const x of extractEntities(m, { title, detail: '' }).mentions) {
     if (!isAnchorMention(x, m.kinds.get(x.entity)) || out.some((o) => o.id === x.entity)) continue;
-    out.push({ id: x.entity, surface: x.surface });
+    out.push({ id: x.entity, surface: x.surface, ...(m.kinds.get(x.entity) === 'place' ? { place: true as const } : {}) });
   }
   return out;
 }

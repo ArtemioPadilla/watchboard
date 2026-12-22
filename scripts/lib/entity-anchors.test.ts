@@ -153,7 +153,7 @@ describe('strong names', () => {
     expect(titleEntities(m, 'Peña Nieto testifies; Peña Nieto denies')).toEqual([{ id: 'QEPN', surface: 'Pena Nieto' }]);
     expect(titleEntities(m, 'Comic artist dies in Sin City')).toEqual([]);
     // The extractor drops a leading article from a label ("Las Vegas" → "Vegas").
-    expect(titleEntities(m, 'Storm closes Las Vegas airport')).toEqual([{ id: 'QLV', surface: 'Vegas' }]);
+    expect(titleEntities(m, 'Storm closes Las Vegas airport')).toEqual([{ id: 'QLV', surface: 'Vegas', place: true }]);
   });
 });
 
