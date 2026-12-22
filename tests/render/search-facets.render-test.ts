@@ -26,6 +26,7 @@ import { getEntityPages } from '../../src/lib/ontology/entity-pages-node';
 import { facetEntityIds } from '../../src/lib/search-facets-node';
 import { eventTypeValue, facetName, periodOf, topicValues, type FacetKey } from '../../src/lib/search-facets';
 import type { Locale } from '../../src/i18n/translations';
+import { topicName } from '../../src/lib/local-text';
 
 const SITE = 'https://watchboard.dev';
 const SLUG = 'iran-conflict';
@@ -117,7 +118,8 @@ describe('dashboard facets', () => {
       const page = html.get(`tracker-${locale}`)!;
       expect(values(page, 'topic', locale)).toEqual(topicValues(config.topics, locale));
       expect(values(page, 'topic', locale)).toContain(locale === 'en' ? 'Armed conflict' : 'Conflicto armado');
-      expect(values(page, 'tracker', locale)).toEqual([config.shortName]);
+      expect(values(page, 'tracker', locale)).toEqual([topicName(config.slug, config.shortName, locale)]);
+      if (locale === 'es') expect(values(page, 'tracker', locale)).toEqual(['Conflicto con Irán']);
       const graph = pageGraph();
       const top = facetEntityIds(graph);
       const actors = trackerActors(graph, SLUG, locale, Infinity).filter((a) => top.has(a.id)).slice(0, 6);
@@ -146,7 +148,8 @@ describe('entity page facets', () => {
       expect(trackers.length).toBeGreaterThan(0);
       expect(trackers.length).toBeLessThanOrEqual(6);
       const busiest = [...entityPage.trackers].sort((a, b) => b.events - a.events)[0];
-      expect(trackers).toContain(busiest.name);
+      // One name per topic in an index: the dashboards' own.
+      expect(trackers).toContain(topicName(busiest.slug, busiest.name, locale));
       expect(values(page, 'period', locale)).toContain(periodOf(Number(entityPage.items[0].date.slice(0, 4)), locale));
       expect(values(page, 'topic', locale)).toEqual([]);
     });

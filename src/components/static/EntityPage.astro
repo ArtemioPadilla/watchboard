@@ -26,6 +26,7 @@ import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
 import { officesHeld } from '../../lib/ontology/statements-node';
 import { jsonLd } from '../../lib/json-ld';
 import SearchFacets from './SearchFacets.astro';
+import { topicName } from '../../lib/local-text';
 
 interface Props {
   page: EntityPage;
@@ -87,7 +88,7 @@ const breadcrumbLd = {
     <script is:inline type="application/ld+json" set:html={jsonLd(breadcrumbLd)} />
   </Fragment>
   <main id="main-content" class="entity-page" data-entity-id={page.id}>
-    <nav class="entity-crumbs" aria-label="Breadcrumb">
+    <nav class="entity-crumbs" aria-label={t('nav.breadcrumb', loc)}>
       <a href={`${basePath}${locale === 'en' ? '' : `${locale}/`}`}>Watchboard</a>
       <span aria-hidden="true">›</span>
       <a href={entityPath(undefined, locale, basePath)}>{t('entity.breadcrumb', loc)}</a>
@@ -124,7 +125,7 @@ const breadcrumbLd = {
       <ul class="entity-trackers">
         {page.trackers.map((tr) => (
           <li>
-            <a href={trackerHref(basePath, tr.slug, loc)} data-tracker={tr.slug}>{tr.name}</a>
+            <a href={trackerHref(basePath, tr.slug, loc)} data-tracker={tr.slug}>{topicName(tr.slug, tr.name, loc)}</a>
             <span class="entity-count">{eventsLabel(tr.events)}</span>
           </li>
         ))}
@@ -144,7 +145,7 @@ const breadcrumbLd = {
             {item.kind === 'event' ? (
               <div class="entity-item-body">
                 <a class="entity-item-title" {...linkOf(item.events[0])} lang={titleOf(item.events[0].title).lang}>{titleOf(item.events[0].title).text}</a>
-                <a class="entity-item-tracker" href={trackerHref(basePath, item.events[0].tracker, loc)}>{item.events[0].trackerName}</a>
+                <a class="entity-item-tracker" href={trackerHref(basePath, item.events[0].tracker, loc)}>{topicName(item.events[0].tracker, item.events[0].trackerName, loc)}</a>
               </div>
             ) : (
               <div class="entity-item-body">
@@ -152,7 +153,7 @@ const breadcrumbLd = {
                 <span class="entity-item-told">{tf('entity.toldBy', loc, { count: item.events.length })}:</span>
                 <ul class="entity-item-members">
                   {item.events.map((m) => (
-                    <li><a {...linkOf(m)} title={titleOf(m.title).text}>{m.trackerName}</a></li>
+                    <li><a {...linkOf(m)} title={titleOf(m.title).text}>{topicName(m.tracker, m.trackerName, loc)}</a></li>
                   ))}
                 </ul>
               </div>

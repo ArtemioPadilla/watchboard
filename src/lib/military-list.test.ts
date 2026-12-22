@@ -26,22 +26,34 @@ describe('militaryLists', () => {
     const lists = militaryLists(data, undefined, 'en');
     expect(lists.map((l) => l.kind)).toEqual(['strikes', 'assets']);
     expect(lists[0].rows.map((r) => r.id)).toEqual(['new', 'old', 'undated']);
-    expect(lists[0].rows[0].when).toBe('Jun 6, 2026');
-    expect(lists[1].rows[0]).toMatchObject({ kind: 'Air defence' });
+    expect(lists[0].rows[0].when).toEqual({ text: 'Jun 6, 2026' });
+    expect(lists[1].rows[0]).toMatchObject({ kind: { text: 'Air defence' } });
   });
 
-  it("uses the topic's own headings, whatever ids it gave them, and says they are English", () => {
-    const [strikes, assets] = militaryLists(data, [{ id: 'exercises', label: 'Joint Exercises' }, { id: 'retaliation', label: 'X' }, { id: 'assets', label: 'Forces Deployed' }], 'es');
-    expect(strikes).toMatchObject({ label: 'Joint Exercises', labelLang: 'en' });
-    expect(assets).toMatchObject({ label: 'Forces Deployed', labelLang: 'en' });
-    expect(militaryLists(data, undefined, 'es')[0]).toEqual(expect.objectContaining({ label: 'Ataques' }));
+  it("uses the topic's own headings, whatever ids it gave them", () => {
+    const tabs = [{ id: 'exercises', label: 'Joint Exercises' }, { id: 'retaliation', label: 'X' }, { id: 'assets', label: 'Forces Deployed' }];
+    expect(militaryLists(data, tabs, 'en').map((l) => l.label.text)).toEqual(['Joint Exercises', 'Forces Deployed']);
     // A list id elsewhere in the row names that list, not the one at its place.
-    expect(militaryLists(data, [{ id: 'assets', label: 'Forces' }], 'en').map((l) => l.label)).toEqual(['Attacks', 'Forces']);
+    expect(militaryLists(data, [{ id: 'assets', label: 'Forces' }], 'en').map((l) => l.label.text)).toEqual(['Attacks', 'Forces']);
   });
 
-  it('a date in words stays in English on a page in another language, and is marked', () => {
-    const rows = militaryLists(data, undefined, 'es')[0].rows;
-    expect(rows[0].whenLang).toBeUndefined();
-    expect(rows[1]).toMatchObject({ when: 'Feb 28, 08:10', whenLang: 'en' });
+  it("in another language, a heading of its own only when there is one in it: else the list's usual name", () => {
+    const [strikes, assets] = militaryLists(data, [{ id: 'exercises', label: 'Zzyzx drills' }], 'es');
+    expect(strikes.label).toEqual({ text: 'Ataques' });
+    expect(assets.label.lang).toBeUndefined();
+  });
+
+  it('a date in words is said in Spanish when the rules can, and marked English in a language they do not know', () => {
+    const rows = (locale: 'es' | 'fr') => militaryLists(data, undefined, locale)[0].rows;
+    expect(rows('es')[0].when).toEqual({ text: '6 jun 2026' });
+    expect(rows('es')[1].when).toEqual({ text: '28 feb, 08:10' });
+    expect(rows('fr')[1].when).toEqual({ text: 'Feb 28, 08:10', lang: 'en' });
+  });
+
+  it('the text of a row says which language it is in', () => {
+    const [list] = militaryLists({ ...data, strikes: [{ ...strike('a', '2026-06-06'), name: 'Zzyzx airbase raid of the night' }] }, undefined, 'es', { strikes: true });
+    expect(list.rows[0].name).toEqual({ text: 'Zzyzx airbase raid of the night', lang: 'en' });
+    const [served] = militaryLists({ ...data, strikes: [{ ...strike('a', '2026-06-06'), name: 'Ataque nocturno a la base' }] }, undefined, 'es');
+    expect(served.rows[0].name).toEqual({ text: 'Ataque nocturno a la base' });
   });
 });

@@ -654,7 +654,7 @@ function CommandCenterInner({
       : { ...styles.sidebar };
 
   return (
-    <div className={`command-center-root cc-mobile-tab-${mobileTab}`} role="application" aria-label="Watchboard Command Center" style={styles.container} ref={rootRef}>
+    <div className={`command-center-root cc-mobile-tab-${mobileTab}`} role="application" aria-label={t('cc.appLabel', locale)} style={styles.container} ref={rootRef}>
 
       {/* Overlay Nav */}
       <div ref={navRef} style={{
@@ -703,7 +703,7 @@ function CommandCenterInner({
       <div id="tour-globe" className="cc-globe" style={{
         ...(sidebarCollapsed && !isMobile ? styles.globeExpanded : styles.globe),
         ...(isMobile ? { paddingTop: '2.5rem' } : {}),
-      }} role="region" aria-label="Globe visualization">
+      }} role="region" aria-label={t('cc.globeLabel', locale)}>
         <Suspense fallback={
           <div style={styles.globeLoading}>
             <style>{`
@@ -811,7 +811,7 @@ function CommandCenterInner({
           locale={locale}
         />
       </div>
-      <nav id="tour-sidebar" className="cc-sidebar" style={sidebarStyle} aria-label="Tracker directory" data-sidebar-default={sidebarPrefApplied ? undefined : ''}>
+      <nav id="tour-sidebar" className="cc-sidebar" style={sidebarStyle} aria-label={t('cc.directoryLabel', locale)} data-sidebar-default={sidebarPrefApplied ? undefined : ''}>
         {!isMobile && sidebarCollapsed ? (
           <div style={styles.collapsedSidebarContent}>
             <button
@@ -820,8 +820,8 @@ function CommandCenterInner({
                 try { localStorage.setItem(SIDEBAR_PREF_KEY, 'expanded'); } catch {}
               }}
               style={{ ...styles.sidebarToggleBtn, position: 'relative' as const }}
-              aria-label={interestsNudge === 'show' ? `Expand sidebar. ${t('interests.nudge', locale)}` : 'Expand sidebar'}
-              title="Expand sidebar"
+              aria-label={interestsNudge === 'show' ? `${t('cc.expandSidebar', locale)}. ${t('interests.nudge', locale)}` : t('cc.expandSidebar', locale)}
+              title={t('cc.expandSidebar', locale)}
               data-interests-nudge={interestsNudge}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -847,8 +847,8 @@ function CommandCenterInner({
               />
             ) : (
               <div style={styles.collapsedTrackerIcons}>
-                {trackers.filter(t => t.status === 'active').slice(0, 12).map(t => {
-                  const freshness = computeFreshness(t.lastUpdated);
+                {trackers.filter(t => t.status === 'active').slice(0, 12).map(tr => {
+                  const freshness = computeFreshness(tr.lastUpdated, locale);
                   const freshnessColor = freshness.className === 'fresh'
                     ? 'var(--accent-green, #2ecc71)'
                     : freshness.className === 'recent'
@@ -859,22 +859,22 @@ function CommandCenterInner({
                     : freshness.className === 'recent'
                       ? 'rgba(210,153,34,0.37)'
                       : 'rgba(231,76,60,0.37)';
-                  const isSelected = activeTracker === t.slug;
+                  const isSelected = activeTracker === tr.slug;
                   return (
                     <button
-                      key={t.slug}
-                      onClick={() => { handleSelect(t.slug); setSidebarCollapsed(false); }}
+                      key={tr.slug}
+                      onClick={() => { handleSelect(tr.slug); setSidebarCollapsed(false); }}
                       style={{
                         ...styles.collapsedTrackerIcon,
                         position: 'relative' as const,
-                        borderColor: isSelected ? t.color || freshnessColor : freshnessColor,
+                        borderColor: isSelected ? tr.color || freshnessColor : freshnessColor,
                         boxShadow: isSelected ? `0 0 6px ${freshnessShadow}` : 'none',
                         opacity: freshness.className === 'stale' ? 0.5 : 1,
                       }}
-                      title={`${t.shortName} — ${freshness.label}`}
-                      aria-label={`Select ${t.shortName} (${freshness.label})`}
+                      title={`${tr.shortName} — ${freshness.label}`}
+                      aria-label={tf('cc.selectTopic', locale, { name: tr.shortName, state: freshness.label })}
                     >
-                      <span style={{ fontSize: '1rem' }}>{t.icon}</span>
+                      <span style={{ fontSize: '1rem' }}>{tr.icon}</span>
                       {freshness.className === 'fresh' && (
                         <span style={{
                           position: 'absolute',
@@ -902,8 +902,8 @@ function CommandCenterInner({
                   try { localStorage.setItem(SIDEBAR_PREF_KEY, 'collapsed'); } catch {}
                 }}
                 style={styles.sidebarCollapseBtn}
-                aria-label="Collapse sidebar"
-                title="Collapse sidebar"
+                aria-label={t('cc.collapseSidebar', locale)}
+                title={t('cc.collapseSidebar', locale)}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="15 18 9 12 15 6" />

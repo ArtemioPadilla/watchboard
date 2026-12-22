@@ -7,7 +7,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { MapCategory } from '../../lib/map-utils';
-import { catColor, lineColor, WEAPON_TYPE_WEIGHTS, WEAPON_TYPE_LABELS, STATUS_LABELS, computeArcPositions } from './map-helpers';
+import { catColor, lineColor, WEAPON_TYPE_WEIGHTS, weaponLabel, strikeStatusLabel, computeArcPositions } from './map-helpers';
 import type { OverlayData } from './useMapOverlays';
 import type { FlightData } from './useMapFlights';
 
@@ -26,6 +26,7 @@ import {
 } from '../../lib/map-declutter';
 import { useLocale } from '../../i18n/useLocale';
 import { isMotionStill } from '../../lib/motion';
+import { nameLang } from '../../lib/text-lang';
 import { lineTimeFactor, newestInWindow, pointTimeFactor, type TimeWindow } from '../../lib/time-window';
 
 // ────────────────────────────────────────────
@@ -178,7 +179,7 @@ function buildLineTooltip(line: MapLine, locale: Locale = 'en'): string {
   const parts: string[] = [line.label];
 
   if (line.weaponType) {
-    parts.push(WEAPON_TYPE_LABELS[line.weaponType] || line.weaponType.toUpperCase());
+    parts.push(weaponLabel(line.weaponType, locale));
   }
 
   if (line.platform) {
@@ -193,7 +194,7 @@ function buildLineTooltip(line: MapLine, locale: Locale = 'en'): string {
   }
 
   if (line.status) {
-    parts.push(`${t('map.status', locale)}: ${STATUS_LABELS[line.status] || line.status.toUpperCase()}`);
+    parts.push(`${t('map.status', locale)}: ${strikeStatusLabel(line.status, locale)}`);
   }
 
   if (line.damage) {
@@ -375,10 +376,13 @@ function FocusOn({ focus }: { focus?: { lat: number; lon: number; key: number } 
  * every change to the panes (one pass per animation frame).
  */
 /** `add` handler naming a marker's element for MarkerKeyboardNav (its tooltip text is not in the DOM until opened). */
-function nameMarker(label: string | undefined) {
+function nameMarker(label: string | undefined, locale: Locale) {
   return (e: L.LeafletEvent) => {
     const el = (e.target as { getElement?: () => Element | undefined }).getElement?.();
-    if (el && label) el.setAttribute('aria-label', label);
+    if (!el || !label) return;
+    el.setAttribute('aria-label', label);
+    const lang = nameLang(label, locale);
+    if (lang) el.setAttribute('lang', lang);
   };
 }
 
@@ -716,7 +720,7 @@ export default function LeafletMap({
           <BackgroundClickReporter onBackgroundClick={onBackgroundClick} />
           <FocusOn focus={focus} />
           <OffMapChip points={points} />
-          <ZoomControl position="topright" />
+          <ZoomControl position="topright" zoomInTitle={t('map.zoomIn', locale)} zoomOutTitle={t('map.zoomOut', locale)} />
         </>
       )}
       {geoLayers}
@@ -883,7 +887,7 @@ export default function LeafletMap({
               opacity: isSel ? 1 : resolveLineOpacity(line) * (hasSelection ? DIMMED / 2 : 1) * (timeWindow ? lineTimeFactor(line.date, timeWindow, aging) : 1),
               dashArray: lineDashFor(family, features.styledLines, line.status),
             }}
-            eventHandlers={onSelectLine ? { click: () => onSelectLine(line), add: nameMarker(line.label) } : undefined}
+            eventHandlers={onSelectLine ? { click: () => onSelectLine(line), add: nameMarker(line.label, locale) } : undefined}
           >
             <Tooltip className="dark-tooltip osint-tooltip">
               <span>
@@ -905,7 +909,7 @@ export default function LeafletMap({
           title={pt.label}
           opacity={fade(pt, !!selectedPointIds?.has(pt.id))}
           keyboard={false}
-          eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
+          eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label, locale) }}
         >
           <Tooltip
             key={isLabelled(pt.id) ? 'label' : 'hover'}
@@ -935,7 +939,7 @@ export default function LeafletMap({
               opacity: fade(pt, !!selectedPointIds?.has(pt.id)),
               weight: 2,
             }}
-            eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
+            eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label, locale) }}
           >
             <Tooltip
               key={isLabelled(pt.id) ? 'label' : 'hover'}
@@ -970,7 +974,7 @@ export default function LeafletMap({
                 keyboard={false}
                 eventHandlers={{
                   click: () => (onSelectStack ? onSelectStack(ids) : onSelectPoint(pt)),
-                  add: nameMarker(name),
+                  add: nameMarker(name, locale),
                 }}
               >
                 <Tooltip
@@ -1004,7 +1008,7 @@ export default function LeafletMap({
                 weight: outline.weight,
                 dashArray: outline.dashArray,
               }}
-              eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label) }}
+              eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label, locale) }}
             >
               <Tooltip
                 key={isLabelled(pt.id) ? 'label' : 'hover'}

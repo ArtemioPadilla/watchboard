@@ -66,17 +66,17 @@ export const TRANSLATABLE_FIELDS: Record<string, FieldSpec[]> = {
   ],
 
   'strike-targets.json': [
-    { path: '[].label' },
+    { path: '[].name' },
     { path: '[].detail' },
   ],
 
   'retaliation.json': [
-    { path: '[].label' },
+    { path: '[].name' },
     { path: '[].detail' },
   ],
 
   'assets.json': [
-    { path: '[].label' },
+    { path: '[].name' },
     { path: '[].detail' },
   ],
 };

@@ -38,7 +38,7 @@ import { recordedTranslationHash, servedLocaleData, unwrapModule } from './local
 import { mergeFallbacks, type EnglishFallback, type FileSection } from './fallback-lang';
 import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
 import { partitionYear } from './timeline-utils';
-import { cachedMemory, eventFromMemory, type EventText } from './translation-memory';
+import { cachedMemory, eventFromMemory, lookup, type EventText } from './translation-memory';
 
 // ── Eagerly load all tracker data at build time ──
 const dataModules = import.meta.glob<{ default: unknown }>(
@@ -211,7 +211,9 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
   });
   if (timelineServed.english) {
     for (const era of eras) {
-      englishEras.push(era.era);
+      const own = memory && lookup(memory, era.era);
+      if (own === undefined) englishEras.push(era.era);
+      else era.era = own;
       era.events = translated(era.events);
     }
   }
@@ -252,10 +254,11 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
     });
 
   if (dailyEvents.length > 0) {
-    const label = eraLabel || 'Events';
-    eras.push({ era: label, events: dailyEvents, daily: true });
     // The partition era's label is tracker.json text, which is English.
-    if (useLocale) englishEras.push(label);
+    const own = memory && lookup(memory, eraLabel || 'Events');
+    const label = own ?? (eraLabel || 'Events');
+    eras.push({ era: label, events: dailyEvents, daily: true });
+    if (useLocale && own === undefined) englishEras.push(label);
   }
 
   return { eras, englishEventIds, englishEras };
@@ -308,7 +311,16 @@ export function loadTrackerData(
   }
   const kpis = ownConfig ? deriveKpis(storedKpis, ownConfig, buildNow) : storedKpis;
   const { eras: timeline, englishEventIds, englishEras } = loadTimeline(slug, eraLabel, locale);
-  const mapPoints = z.array(MapPointSchema).parse(getTrackerData(slug, 'map-points.json', locale) ?? []);
+  const pointsServed = getServedTrackerData(slug, 'map-points.json', locale);
+  const mapPoints = z.array(MapPointSchema).parse(pointsServed.data ?? []);
+  // A new point a night turns the whole file back to English: point by point, what the memory holds.
+  if (pointsServed.english && locale) {
+    const memory = cachedMemory(locale);
+    for (const p of mapPoints) {
+      p.label = lookup(memory, p.label) ?? p.label;
+      if (p.sub) p.sub = lookup(memory, p.sub) ?? p.sub;
+    }
+  }
   const mapLines = z.array(MapLineSchema).parse(getTrackerData(slug, 'map-lines.json', locale) ?? []);
 
   // Warn on future-dated map data (soft guard — does not throw)

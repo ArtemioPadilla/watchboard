@@ -23,6 +23,8 @@ describe('sections', () => {
   it("uses a topic's own section name, marked as English, and ours for the usual ones", () => {
     const nav = [{ id: 'sec-economic', label: 'The Money' }, { id: 'sec-military', label: 'Military' }];
     expect(sectionName('economic', nav, 'es')).toEqual({ label: 'The Money', lang: 'en' });
+    expect(sectionName('economic', nav, 'es', {}, (text) => ({ text: `${text} (es)` }))).toEqual({ label: 'The Money (es)' });
+    expect(sectionName('economic', nav, 'es', {}, (text) => ({ text, lang: 'en' }))).toEqual({ label: 'The Money', lang: 'en' });
     expect(sectionName('economic', nav, 'en')).toEqual({ label: 'The Money' });
     expect(sectionName('military', nav, 'es')).toEqual({ label: 'Operaciones militares' });
     // One the strings know, whichever topic uses it.
@@ -129,11 +131,17 @@ describe('figureViews', () => {
     expect(v.changeRest).toMatch(/^The 651st.*Canaveral\.$/);
     expect(view({ delta: '+3 today' }).changeRest).toBeUndefined();
   });
-  it('on a localized page says which words were served in English', () => {
-    const es = (o: Partial<KpiItem>) => figureViews([kpi(o)], { now: NOW, temporal: 'live', locale: 'es' })[0];
-    expect(es({ value: 'Blockade reinstated', delta: '-2% from the peak' })).toMatchObject({ valueLang: 'en', changeLang: 'en' });
-    expect(es({ value: '1,299 ha', delta: '+12%' })).not.toHaveProperty('valueLang');
-    expect(es({ value: '1,299 ha', delta: '+12%' })).not.toHaveProperty('changeLang');
+  it('on a localized page each part is said in its language, or marked where it stays in English', () => {
+    const say = {
+      text: (text: string) => text === 'L' ? { text: 'Cerco' } : { text, lang: 'en' },
+      value: (text: string) => text === '24 h' || !/[a-z]{3}/i.test(text) ? { text } : { text, lang: 'en' },
+    };
+    const es = (o: Partial<KpiItem>) => figureViews([kpi(o)], { now: NOW, temporal: 'live', locale: 'es', say })[0];
+    expect(es({ value: 'Blockade reinstated', delta: '-2% from the peak' })).toMatchObject({ label: 'Cerco', valueLang: 'en', changeLang: 'en' });
+    expect(es({ label: 'Zzyzx', contested: true, contestNote: 'Both sides differ' })).toMatchObject({ labelLang: 'en', note: { text: 'Both sides differ', lang: 'en' } });
+    const plain = es({ value: '1,299 ha', deltaDetail: { value: 1200, direction: 'up', period: '24 h' } });
+    expect(plain.change).toBe('+1,200 / 24 h');
+    for (const k of ['labelLang', 'valueLang', 'changeLang']) expect(plain).not.toHaveProperty(k);
     expect(view({ value: 'Blockade reinstated' })).not.toHaveProperty('valueLang');
   });
 });

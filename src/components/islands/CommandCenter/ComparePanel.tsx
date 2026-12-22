@@ -122,7 +122,7 @@ const ComparePanel = memo(function ComparePanel({
                 <td style={S.labelCell}>{t('compare.duration', locale)}</td>
                 {compared.map(tr => (
                   <td key={tr.slug} style={S.valueCell}>
-                    {buildDateline(tr)}
+                    {buildDateline(tr, locale)}
                   </td>
                 ))}
               </tr>

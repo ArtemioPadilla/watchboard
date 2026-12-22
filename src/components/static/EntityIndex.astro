@@ -45,7 +45,7 @@ const thresholds = { minFacts: ENTITY_PAGE_MIN_FACTS, minTrackers: ENTITY_PAGE_M
 ---
 <BaseLayout title={t('entity.indexTitle', loc)} description={tf('entity.indexDescription', loc, thresholds)} locale={locale}>
   <main id="main-content" class="entity-index">
-    <nav class="entity-crumbs" aria-label="Breadcrumb">
+    <nav class="entity-crumbs" aria-label={t('nav.breadcrumb', locale)}>
       <a href={`${basePath}${locale === 'en' ? '' : `${locale}/`}`}>Watchboard</a>
       <span aria-hidden="true">›</span>
       <span aria-current="page">{t('entity.breadcrumb', loc)}</span>

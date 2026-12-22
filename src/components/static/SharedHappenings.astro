@@ -9,6 +9,7 @@
 import type { SharedHappeningView } from '../../lib/ontology/page-graph';
 import { eventLink, eventTitle } from '../../lib/event-link';
 import { formatShortDate, t, trackerHref, type Locale } from '../../i18n/translations';
+import { topicName } from '../../lib/local-text';
 
 interface Props {
   trackerSlug: string;
@@ -41,7 +42,7 @@ const { trackerSlug, items, ownEvents, locale, basePath } = Astro.props;
               <span class="shared-others">
                 {t('graph.alsoIn', locale)}:{' '}
                 {h.others.map((o, i) => (
-                  <>{i > 0 && ', '}<a href={trackerHref(basePath, o.slug, locale)} data-tracker={o.slug}>{o.name}</a></>
+                  <>{i > 0 && ', '}<a href={trackerHref(basePath, o.slug, locale)} data-tracker={o.slug}>{topicName(o.slug, o.name, locale)}</a></>
                 ))}
               </span>
             )}

@@ -4,18 +4,18 @@ import { NOW_IDS, type TopicNow } from './followed-topics';
 import { homepageTracker } from './homepage-trackers';
 import { flattenTimelineEvents } from './timeline-utils';
 import { selectLatestEvents } from './latest-events';
-import { trackerNameEs } from './tracker-names-es';
+import { topicName } from './local-text';
 import { loadAllTrackers } from './tracker-registry';
 
 export function loadTopicsNow(now = Date.now()): TopicNow[] {
   return loadAllTrackers().filter((t) => t.status !== 'draft').map((t): TopicNow => {
     const h = homepageTracker(t, 'es', now);
     const newest = selectLatestEvents(flattenTimelineEvents(loadTrackerData(t.slug, t.eraLabel).timeline)).slice(0, NOW_IDS);
-    const nameEs = trackerNameEs(t.slug);
+    const nameEs = topicName(t.slug, t.shortName, 'es');
     return {
       slug: t.slug,
       name: t.shortName,
-      ...(nameEs && nameEs !== t.shortName ? { nameEs } : {}),
+      ...(nameEs !== t.shortName ? { nameEs } : {}),
       ...(t.icon ? { icon: t.icon } : {}),
       ...(h.headline ? { headline: h.headline } : {}),
       ...(h.headlineEs ? { headlineEs: h.headlineEs } : {}),

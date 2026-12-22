@@ -58,7 +58,7 @@ const cov = coverageMethodNumbers();
   <nav class="method-toc" aria-label={es ? 'En esta página' : 'On this page'}>
     <a href="#pipeline">{es ? 'El pipeline' : 'The pipeline'}</a>
     <a href="#ai">{es ? 'Qué es IA y qué no' : 'What is AI and what is not'}</a>
-    <a href="#tiers">{es ? 'Tiers de fuentes' : 'Source tiers'}</a>
+    <a href="#tiers">{es ? 'Niveles de las fuentes' : 'Source tiers'}</a>
     <a href="#unverified">{es ? '"Sin verificar"' : '"Unverified"'}</a>
     <a href="#daily-edition">{es ? 'La edición del día' : 'The daily edition'}</a>
     <a href="#storylines">{es ? 'Los hilos' : 'Storylines'}</a>
@@ -73,12 +73,12 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         Un script lee feeds RSS, Bluesky y canales de Telegram y puntúa cada titular comparando sus palabras con las
-        palabras clave de cada tracker, ponderadas por el tier de la fuente. También cuentan, en cuatro idiomas, los nombres de
+        palabras clave de cada tracker, ponderadas por el nivel de la fuente. También cuentan, en cuatro idiomas, los nombres de
         las personas, grupos y lugares que más aparecen en los eventos de cada tracker; si el titular nombra a uno que siguen
         varios trackers, pasa a la cola de cada uno, pero la alerta sale una sola vez. No interviene ningún modelo de lenguaje
         ni ninguna persona. Con puntuación ≥ {n.lightScanHigh} (y un mínimo de contenido) el titular puede salir como
         <strong>alerta automática sin verificar</strong> en Telegram y Bluesky, pero solo si lo publica una fuente de
-        tier ≤ {n.publicAlertMaxTier} o al menos {n.corroborationMinSources} medios independientes de tier ≤ {n.corroborationMaxTier},
+        nivel ≤ {n.publicAlertMaxTier} o al menos {n.corroborationMinSources} medios independientes de nivel ≤ {n.corroborationMaxTier},
         y solo si el titular cuenta un hecho concreto: una palabra de suceso (muertos, heridos, detenidos,
         renuncia…) que no sea el propio nombre del tracker, o una cifra, o la historia la publican al menos
         {n.alertMomentumMinSources} medios independientes. Reuniones, cumbres, marcos de cooperación, reacciones sin cifra
@@ -86,7 +86,7 @@ const cov = coverageMethodNumbers();
         como eventos confirmados de un tracker. Si no la cumple, queda en cola. La alerta muestra el titular tal como lo publicó el medio (sin su firma, enlaces cortos ni
         hashtags), una línea de contexto tomada solo de los datos del propio tracker cuando la hay (una cifra
         relacionada con su fecha, o el último evento registrado), el enlace al tracker y, al final, «Automated alert,
-        not yet verified» con el medio y su tier; en redes se publica en inglés. Con puntuación ≥ {n.lightScanModerate}
+        not yet verified» con el medio y su nivel; en redes se publica en inglés. Con puntuación ≥ {n.lightScanModerate}
         pasa a la cola del escaneo pesado; por debajo se descarta. El escaneo ligero nunca escribe datos de un tracker. Cada decisión queda en la
         <a href={`${basePath}breaking-news-audit/`}>auditoría pública</a> y en el
         <a href={`${basePath}rss/light-scan.xml`}>feed RSS del escaneo ligero</a>.
@@ -139,7 +139,7 @@ const cov = coverageMethodNumbers();
         {' '}{n.nightlyMinSearches} búsquedas y {n.nightlyMinFetches} lecturas de páginas) y actualiza eventos, KPI y el
         resumen del día. Un <strong>informe estructurado de cada ejecución</strong> registra lo que el agente dice que
         hizo, las herramientas que de verdad usó y los archivos que cambiaron. Antes de publicar, el resultado pasa por
-        validación de esquema (con un agente de corrección si falla), la comprobación de tiers contra la tabla fija,
+        validación de esquema (con un agente de corrección si falla), la comprobación de niveles contra la tabla fija,
         un linter de eventos nuevos, la marca de "sin verificar" y una compilación completa del sitio: si algo falla,
         no se publica. Cada ejecución queda en la <a href={`${basePath}metrics/`}>página de estado</a>.
       </p>
@@ -198,11 +198,11 @@ const cov = coverageMethodNumbers();
   </section>
 
   <section id="tiers">
-    <h2>{es ? 'Tiers de fuentes' : 'Source tiers'}</h2>
+    <h2>{es ? 'Niveles de las fuentes' : 'Source tiers'}</h2>
     {es ? (
       <p>
-        Cada fuente lleva un tier del 1 al 4. El tier no lo elige el modelo: lo fija una tabla en el código, por
-        dominio, y una fuente nunca puede declarar un tier mejor que el que la tabla le permite. La regla de cada tier
+        Cada fuente lleva un nivel del 1 al 4. El nivel no lo elige el modelo: lo fija una tabla en el código, por
+        dominio, y una fuente nunca puede declarar un nivel mejor que el que la tabla le permite. La regla de cada nivel
         se cita tal como está en el código (en inglés).
       </p>
     ) : (
@@ -232,7 +232,7 @@ const cov = coverageMethodNumbers();
     </div>
     {es ? (
       <p>
-        Solo los medios que la tabla lista son tier 2; cualquier otro dominio es tier 3 como mucho. La tabla completa está en
+        Solo los medios que la tabla lista son nivel 2; cualquier otro dominio es nivel 3 como mucho. La tabla completa está en
         {' '}<a href={`${REPO_URL}/blob/main/src/lib/source-tiers.ts`}>src/lib/source-tiers.ts</a>.
       </p>
     ) : (
@@ -248,9 +248,9 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         Un evento de alto impacto —marcado como de última hora, o cuyo título informa de muertes— necesita una fuente
-        de tier 1 o 2, o dos medios independientes de tier 3 o mejor (con tiers de la tabla, no los declarados). Si no
+        de nivel 1 o 2, o dos medios independientes de nivel 3 o mejor (con niveles de la tabla, no los declarados). Si no
         los tiene, o si no se pudo leer la fuente que cita, se publica igual pero con la marca <strong>Sin verificar</strong>,
-        igual que cualquier evento cuyas fuentes son todas de tier 4. No quiere decir que sea falso:
+        igual que cualquier evento cuyas fuentes son todas de nivel 4. No quiere decir que sea falso:
         quiere decir que, cuando se publicó, ninguna fuente sólida lo respaldaba. La marca se quita cuando el evento
         alcanza el umbral. Las alertas del escaneo ligero son siempre sin verificar.
       </p>
@@ -334,7 +334,7 @@ const cov = coverageMethodNumbers();
       <>
         <p>
           <a href={`${basePath}es/hoy/`}>Hoy</a> cuenta entre {EDITION.EDITION_MIN} y {EDITION.EDITION_MAX} historias. Las eligen reglas, no un
-          modelo ni los clics: hechos de los últimos {EDITION.WINDOW_DAYS + 1} días, con al menos una fuente de tier 1 o 2, publicados
+          modelo ni los clics: hechos de los últimos {EDITION.WINDOW_DAYS + 1} días, con al menos una fuente de nivel 1 o 2, publicados
           por dos medios o más y sin la marca "sin verificar". Pesan más los que cubren más medios y los que tocan varios temas; pesan menos
           las declaraciones y los temas que ya salieron en días recientes. No se repite nada de las ediciones de los últimos {EDITION.MEMORY_DAYS} días.
         </p>
@@ -406,7 +406,7 @@ const cov = coverageMethodNumbers();
       <p>
         En una revisión manual de diciembre de 2026 sobre 100 eventos publicados entre octubre y diciembre no apareció
         ningún hecho inventado, pero 16 tenían un error de contenido: una fecha, una cifra, un marco exagerado, una
-        atribución equivocada o un duplicado. Muchos más citaban una fuente con un tier mejor del que merecía, que es lo
+        atribución equivocada o un duplicado. Muchos más citaban una fuente con un nivel mejor del que merecía, que es lo
         que la tabla fija corrige ahora. Lee los datos como un punto de partida y comprueba las fuentes citadas antes de
         apoyarte en una cifra.
       </p>

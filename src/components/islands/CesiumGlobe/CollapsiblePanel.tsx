@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { tf } from '../../../i18n/translations';
+import { useLocale } from '../../../i18n/useLocale';
 import { useCollapsible } from './useCollapsible';
 
 interface Props {
@@ -70,6 +72,7 @@ const collapseToggleStyle: React.CSSProperties = {
 const contentWrapperStyle: React.CSSProperties = { overflow: 'visible' };
 
 export default function CollapsiblePanel({ id, icon, label, defaultExpanded, children }: Props) {
+  const locale = useLocale();
   const [isExpanded, toggle] = useCollapsible(id, defaultExpanded);
   if (!isExpanded) {
     return (
@@ -79,7 +82,7 @@ export default function CollapsiblePanel({ id, icon, label, defaultExpanded, chi
         role="button"
         tabIndex={0}
         aria-expanded={false}
-        aria-label={`Expand ${label} panel`}
+        aria-label={tf('panel.expand', locale, { name: label })}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }}
         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)'; }}
         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(10,11,14,0.9)'; }}
@@ -97,8 +100,8 @@ export default function CollapsiblePanel({ id, icon, label, defaultExpanded, chi
         style={collapseToggleStyle}
         onClick={toggle}
         aria-expanded={true}
-        aria-label={`Collapse ${label} panel`}
-        title={`Collapse ${label}`}
+        aria-label={tf('panel.collapse', locale, { name: label })}
+        title={tf('panel.collapse', locale, { name: label })}
         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.7)'; }}
         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.3)'; }}
       >

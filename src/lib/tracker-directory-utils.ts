@@ -2,6 +2,7 @@
  * What the homepage map knows of each topic, and how it filters them.
  * Extracted for testability and reuse.
  */
+import { t, tf, type Locale } from '../i18n/translations';
 
 // ── Types ──
 
@@ -149,28 +150,32 @@ export function filterTrackers(
 
 // ── Freshness ──
 
-export function computeFreshness(lastUpdated: string): Freshness {
+export function computeFreshness(lastUpdated: string, locale: Locale): Freshness {
   const updated = new Date(lastUpdated);
   const now = new Date();
   const ageHrs = Math.floor((now.getTime() - updated.getTime()) / 3600000);
 
   const ageText =
-    ageHrs < 1 ? 'Just now' :
-    ageHrs < 24 ? `${ageHrs}h ago` :
-    `${Math.floor(ageHrs / 24)}d ago`;
+    ageHrs < 1 ? t('time.agoJustNow', locale) :
+    ageHrs < 24 ? tf('time.agoHours', locale, { n: ageHrs }) :
+    tf('time.agoDays', locale, { n: Math.floor(ageHrs / 24) });
 
-  if (ageHrs < 24) return { label: 'LIVE', className: 'fresh', ageText };
-  if (ageHrs < 48) return { label: 'RECENT', className: 'recent', ageText };
-  return { label: 'STALE', className: 'stale', ageText };
+  if (ageHrs < 24) return { label: t('cc.stateFresh', locale), className: 'fresh', ageText };
+  if (ageHrs < 48) return { label: t('cc.stateRecent', locale), className: 'recent', ageText };
+  return { label: t('cc.stateOld', locale), className: 'stale', ageText };
 }
 
 // ── Dateline ──
 
-export function buildDateline(tracker: TrackerCardData): string {
-  if (tracker.temporal !== 'historical') {
-    return `DAY ${tracker.dayCount}`;
+/** Ten years: past it a topic is dated by its years. */
+const COUNTED_DAYS = 3650;
+
+export function buildDateline(tracker: TrackerCardData, locale: Locale): string {
+  // "Day 78,214" of a country says nothing a year does not say better.
+  if (tracker.temporal !== 'historical' && tracker.dayCount <= COUNTED_DAYS) {
+    return tf('cc.dayN', locale, { n: tracker.dayCount });
   }
   const startYear = tracker.startDate.slice(0, 4);
-  const endYear = tracker.endDate ? tracker.endDate.slice(0, 4) : 'Present';
+  const endYear = tracker.endDate ? tracker.endDate.slice(0, 4) : t('cc.present', locale);
   return startYear === endYear ? startYear : `${startYear}–${endYear}`;
 }

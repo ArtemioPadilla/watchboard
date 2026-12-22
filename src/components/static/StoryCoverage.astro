@@ -9,7 +9,7 @@
  * heading list of a screen reader and without JavaScript.
  */
 import type { StoryView } from '../../lib/coverage/story-view';
-import { tierClass, tierLabel } from '../../lib/tier-utils';
+import { tierClass, tierLabelFull } from '../../lib/tier-utils';
 import { DIMENSION_LABEL } from '../../lib/coverage/perspectives';
 import { coverageCopy } from '../../lib/coverage/copy';
 
@@ -127,7 +127,7 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
           data-order={String(n)}
         >
           <div class="sc-item-head">
-            <span class={`tier-badge ${tierClass(i.tier)}`} title={tierLabel(i.tier)}>T{i.tier}</span>
+            <span class={`tier-badge ${tierClass(i.tier)}`} title={tierLabelFull(i.tier, locale)}>T{i.tier}</span>
             {i.url ? <a class="sc-outlet" href={i.url} target="_blank" rel="noopener noreferrer">{i.name}</a> : <span class="sc-outlet">{i.name}</span>}
             {i.match === 'cited' && <span class="sc-cited">{c.cited}</span>}
           </div>

@@ -44,7 +44,7 @@ import { eventActors, eventEntitiesJsonLd, pageGraph } from '../../lib/ontology/
 import { officesHeld } from '../../lib/ontology/statements-node';
 import { tierClass } from '../../lib/tier-utils';
 import { STORYLINE_TEXT } from '../../lib/storylines';
-import { TRACKER_NAMES_ES } from '../../lib/tracker-names-es';
+import { topicName } from '../../lib/local-text';
 
 interface Props extends EventPageProps { locale?: EventLocale }
 
@@ -63,7 +63,7 @@ const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 // page's own URL): JSON-LD, breadcrumb and Share all use this one.
 const localeBase = locale === 'en' ? basePath : `${basePath}${locale}/`;
 const pageUrl = `${siteUrl}${eventPermalink(config.slug, event.resolvedDate, event.id, localeBase)}`;
-const topic = (locale === 'es' ? TRACKER_NAMES_ES[config.slug] : undefined) ?? config.shortName;
+const topic = topicName(config.slug, config.shortName, locale);
 // Older events have no card of their own; they share the tracker card.
 const ogImageUrl = eventOgImageUrl({ siteUrl, basePath, trackerSlug: config.slug, event, cutoff: ogCutoff, locale });
 const dashboardUrl = topicPath(config.slug, locale, basePath);

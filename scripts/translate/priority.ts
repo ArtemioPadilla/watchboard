@@ -15,7 +15,9 @@
  *                stale one, all metas before any kpis
  *   2. events  — event partitions of the last `RECENT_EVENT_DAYS` (7) days,
  *                then the events of the published storylines, whatever their
- *                age (`/es/hilos/` tells them all, plan 5.2)
+ *                age (`/es/hilos/` tells them all, plan 5.2); before them the
+ *                names of a topic, after them its written figures
+ *                (page-words.ts)
  *   3. digests — digest entries dated in the last `RECENT_DIGEST_DAYS` (14)
  *   4. backlog — everything else: event partitions of the last
  *                `MONTH_EVENT_DAYS` (30) days first (small files, the next
@@ -70,6 +72,10 @@ export const BACKLOG_GROUPS = {
   olderDigests: 5,
 } as const;
 
+/** The virtual files of page-words.ts: a topic's own names, and the figures it writes in words. */
+export const NAMES_FILE = 'tracker.json';
+export const FIGURES_FILE = 'figures';
+
 const DAY_MS = 86_400_000;
 
 export interface Priority {
@@ -118,6 +124,9 @@ export function priorityOf(file: PriorityFile, rootIndex: number, now: number): 
   const { rel } = file;
   if (rel === 'meta.json') return { tier: TIERS.front, group: file.missing ? 0 : 1, sub: 0 };
   if (rel === 'kpis.json') return { tier: TIERS.front, group: file.missing ? 2 : 3, sub: 0 };
+  // A few words that every page of the topic shows, so before its events.
+  if (rel === NAMES_FILE) return { tier: TIERS.recentEvents, group: -1, sub: 0 };
+  if (rel === FIGURES_FILE) return { tier: TIERS.recentEvents, group: 2, sub: 0 };
   const age = partitionAgeDays(rel, now);
   if (age !== null) {
     const m = /^events\/(\d{4}-\d{2}-\d{2})/.exec(rel)!;

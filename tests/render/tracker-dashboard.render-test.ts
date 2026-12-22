@@ -7,6 +7,8 @@
  * (BaseLayout included), minus the postbuild CSP/pagefind passes.
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
@@ -48,6 +50,8 @@ const ROUTES = [
   { locale: 'fr', prefix: 'fr/', Page: FrPage },
   { locale: 'pt', prefix: 'pt/', Page: PtPage },
 ] as const;
+
+type Data = ReturnType<typeof loadTrackerData>;
 
 let container: AstroContainer;
 const html = new Map<string, string>();
@@ -350,9 +354,11 @@ describe('English fallback text on localized pages carries lang="en"', () => {
     expect(await opening({ locale: 'es', englishMeta: true })).toMatch(/<div class="topic-summary" lang="en">/);
     expect(await figures({ locale: 'es' })).toContain('<span class="fig-label">Víctimas</span>');
     expect(await figures({ locale: 'es', english: true })).toContain('<span class="fig-label" lang="en">Víctimas</span>');
-    // Value and change are served as written, in English, whatever the file: only their words are marked.
-    kpis[0] = { ...kpis[0], value: '1,299 ha', delta: 'Blockade reinstated' } as (typeof kpis)[0];
-    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value fig-l">1,299 ha<\/span>\s*<span class="fig-change" lang="en">Blockade reinstated</);
+    // Value and change are English in every file: said in the page's language where they can be, whole, or marked.
+    kpis[0] = { ...kpis[0], value: '1,299 ha', delta: 'A clause nobody has translated' } as (typeof kpis)[0];
+    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value fig-l">1,299 ha<\/span>\s*<span class="fig-change" lang="en">A clause nobody has translated</);
+    kpis[0] = { ...kpis[0], value: '$145 billion', delta: 'Blockade reinstated' } as (typeof kpis)[0];
+    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value[^>]*>US\$145,000 M<\/span>\s*<span class="fig-change">[^<]*[Bb]loqueo/);
     // An English page never marks, whatever it is told.
     expect(await opening({ locale: 'en', englishMeta: true })).not.toMatch(/ lang="en"/);
     expect(await figures({ locale: 'en', english: true })).not.toContain('lang="en"');
@@ -415,29 +421,30 @@ function englishBlocks(page: string): { text: string; lang: string | undefined }
   return out;
 }
 
-describe('whole-file sections served in English carry lang="en" (audit round 2, #3)', () => {
+describe('sections of a file served in English: each text in the page language or marked (audit round 2, #3; plan 6.3)', () => {
   const config = () => loadTrackerConfig(SLUG)!;
+  /** What the page may say of an English text, computed here from the memory file and not from local-text.ts. */
+  const memory = (locale: string): Record<string, { t: string }> => JSON.parse(readFileSync(`i18n/memory/${locale}.json`, 'utf8')).entries;
   const SECTIONS = [
-    { key: 'casualties', open: /<tbody role="rowgroup"([^>]*)>/ },
-    { key: 'econ', open: /<div class="econ-grid"([^>]*)>/ },
-    // claims and political: marked per text since round 3 (text-lang.ts), so
-    // the first role stands for the section (a quote shows only with a source).
-    { key: 'claims', open: /<span class="claim-question-text"([^>]*)>/ },
-    { key: 'political', open: /<div class="pol-role"([^>]*)>/ },
-    { key: 'strikeTargets', open: /<ul class="mil-list"([^>]*)>/ },
+    { key: 'casualties', texts: (d: Data) => d.casualties.map((c) => c.category), cell: /<th class="cas-category" role="rowheader" scope="row"( lang="en")?>([^<]*)</g },
+    { key: 'econ', texts: (d: Data) => d.econ.map((e) => e.label), cell: /<h3 class="econ-label"( lang="en")?>([^<]*)</g },
+    { key: 'claims', texts: (d: Data) => d.claims.map((c) => c.question), cell: /<span class="claim-question-text"( lang="en")?>([^<]*)</g },
   ] as const;
 
   for (const { locale } of ROUTES) {
-    it(`${locale}: each section is marked exactly when its file was English`, () => {
+    it(`${locale}: a text is translated, or in English and marked`, () => {
       const page = clean(html.get(locale)!);
       const data = loadTrackerData(SLUG, config().eraLabel, locale === 'en' ? undefined : locale);
-      const sections = data.englishFallback?.sections ?? {};
-      for (const { key, open } of SECTIONS) {
-        const attrs = open.exec(page)?.[1];
-        expect(attrs, `${locale} ${key} rendered`).toBeDefined();
-        expect(/lang="en"/.test(attrs!), `${locale} ${key}`).toBe(Boolean(sections[key]));
+      for (const { key, texts, cell } of SECTIONS) {
+        const drawn = [...page.matchAll(cell)].map(([, lang, text]) => `${lang ? 'en: ' : ''}${decodeEntities(text)}`).sort();
+        const said = locale === 'en' ? {} : memory(locale);
+        const expected = texts(data).map((text) => {
+          if (locale === 'en' || !data.englishFallback?.sections?.[key]) return text;
+          return said[createHash('sha256').update(text).digest('hex')]?.t ?? `en: ${text}`;
+        }).sort();
+        expect(expected.length, `${locale} ${key}`).toBeGreaterThan(0);
+        expect(drawn, `${locale} ${key}`).toEqual(expected);
       }
-      if (locale !== 'en') expect(Object.values(sections).some(Boolean), `${locale}: today every section file of ${SLUG} is English`).toBe(true);
     });
   }
 
@@ -497,7 +504,7 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
     const old = { id: 'civilians', category: 'Civilians', killed: '10', injured: '5', source: 'OHCHR', tier: 1, contested: 'no', note: '', lastUpdated: '2026-03-04' };
     const CasualtyTable = (await import('../../src/components/static/CasualtyTable.astro')).default;
     const open = clean(await container.renderToString(CasualtyTable, { props: { casualties: [old], locale: 'es', english: true, live: true } }));
-    expect(open).toMatch(/<td role="cell" class="row-date old" lang="es">4 mar 2026<\/td>/);
+    expect(open).toMatch(/<td role="cell" class="row-date old">4 mar 2026<\/td>/);
     expect(open).toMatch(/<th role="columnheader" scope="col">Fecha<\/th>/);
     expect(clean(await container.renderToString(CasualtyTable, { props: { casualties: [old] } }))).toMatch(/<td role="cell" class="row-date">Mar 4, 2026<\/td>/);
     const EconGrid = (await import('../../src/components/static/EconGrid.astro')).default;

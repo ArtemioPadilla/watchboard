@@ -35,7 +35,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 23 | 5.2 · Hilos: una historia contada una vez | 2.3, T3 | ☑ |
 | 24 | 6.1 · Texto legible y movimiento con sentido | 2.1, 3.1 | ☑ |
 | 25 | 6.2 · Velocidad | 2.1, 1.5 | ☑ |
-| 26 | 6.3 · Español completo | 2.4 | ☐ |
+| 26 | 6.3 · Español completo | 2.4 | ☑ |
 | 27 | 6.4 · Retirar lo que sobra | 1.5, 2.1 | ☑ |
 | 28 | T5 · Limpieza | — | ☑ |
 | 29–32 | T2, T3, T4 y T6 (sección 5) | se intercalan; T3 va antes de 5.2 | T3 ☑ |
@@ -189,6 +189,8 @@ Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va
 *Cómo quedó (22 dic).* Medido en un teléfono de gama media simulado (Pixel 7, procesador cuatro veces más lento, 1.6 Mbps): la portada bajó de 8.8 a 2.4 segundos y la edición de 12.7 a 2.2. Los temas ya estaban en 1.3 desde 2.1 y quedan en 1.2. Mandaba la foto de la nota principal, detrás de medio mega que no hacía falta para leer: el programa de los avisos en cada página, los textos de los cuatro idiomas, un validador de datos y letras de alfabetos que la página no usa. Ahora la campana carga lo suyo al tocarla, la oferta «Ver en español» viene escrita en la página, y cada tipo de letra se parte en dos archivos. El texto se ve al segundo. Las fotos vienen del medio que las publicó: si su servidor tarda, la foto tarda. Cada foto nueva anota cuánto pesa, y una de más de 200 KB cede su lugar a la siguiente si su servidor no ofrece una copia menor. La oferta de idioma sale ahora en toda página inglesa que tenga versión en el idioma del lector; antes, solo en la portada.
 
 **6.3 · Español completo.** 681 categorías de mapa, nombres de tema y nombres de sección, con la memoria de traducción actual.
+
+*Cómo quedó (22 dic).* El hueco era mayor que el previsto: ningún tema tenía en español sus víctimas, su economía, sus preguntas en disputa, sus personas ni sus listas militares, porque un archivo se sirve traducido solo entero y una fila nueva lo devolvía al inglés. Ahora cada texto se busca por separado en la memoria (6,504 entradas nuevas) y lo que falta se queda en inglés y marcado. Las cifras escritas («Up to 13 killed», «$145 billion») pasan por reglas, sin modelo. En español salen también las categorías del mapa, los nombres de las etapas, los de sección propios de un tema y los de los 139 temas en todas las páginas, más los botones, estados y etiquetas de lector de pantalla que estaban fijos en inglés. Lo que falte entra solo a las tandas de traducción de cada día. Un recorrido de 14 páginas con navegador deja en inglés sin marcar únicamente nombres propios de medios, libros e instituciones. Quedan 1,527 cifras con texto largo y 6,600 nombres de puntos del mapa, que la traducción irá cubriendo.
 
 **6.4 · Retirar lo que sobra.** `HeroSection`, `StartHereRow`, `TrustStrip`, `KpiStrip` y `Hero` no los importa nadie. También salen las tarjetas de ayuda superpuestas, el número rojo sin explicación, y `/videos/` del pie hasta que se puedan reproducir.
 

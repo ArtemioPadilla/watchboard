@@ -5,6 +5,7 @@
  * never import this file from a React island.
  */
 import type { Locale } from '../i18n/translations';
+import { topicName } from './local-text';
 import type { TrackerConfig } from './tracker-config';
 import type { EntityPage } from './ontology/entity-pages';
 import { entityLabel, eventActors, pageGraph, trackerActors, type PageGraph } from './ontology/page-graph';
@@ -32,7 +33,7 @@ export function facetEntityIds(pg: PageGraph = pageGraph()): Set<string> {
 
 type TrackerFacetInput = Pick<TrackerConfig, 'slug' | 'name' | 'shortName' | 'topics' | 'startDate' | 'endDate'>;
 
-const trackerValue = (config: TrackerFacetInput): string => config.shortName || config.name;
+const trackerValue = (config: TrackerFacetInput, locale: Locale): string => topicName(config.slug, config.shortName || config.name, locale);
 
 /** An event page: the tracker's topics, the event's type group, its top actors, tracker and period. */
 export function eventPageFacets(
@@ -53,7 +54,7 @@ export function eventPageFacets(
       topic: topicValues(config.topics, locale),
       type: [eventTypeValue(event.type, locale)],
       entity: actors.map((a) => a.label),
-      tracker: [trackerValue(config)],
+      tracker: [trackerValue(config, locale)],
       period: year === undefined ? [] : [periodOf(year, locale)],
     },
     locale,
@@ -81,7 +82,7 @@ export function trackerPageFacets(
     {
       topic: topicValues(config.topics, locale),
       entity: actors.map((a) => a.label),
-      tracker: [trackerValue(config)],
+      tracker: [trackerValue(config, locale)],
       period: from === undefined ? [] : periodsBetween(from, to, locale),
     },
     locale,
@@ -102,7 +103,7 @@ export function entityPageFacets(page: EntityPage, locale: Locale, pg: PageGraph
   return buildFacets(
     {
       entity: allowed.has(page.id) ? [entityLabel(page.labels, locale)] : [],
-      tracker: trackers.map((tr) => tr.name),
+      tracker: trackers.map((tr) => topicName(tr.slug, tr.name, locale)),
       period: page.items.flatMap((item) => {
         const y = yearOf(item.date);
         return y === undefined ? [] : [periodOf(y, locale)];

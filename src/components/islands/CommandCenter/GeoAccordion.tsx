@@ -47,8 +47,9 @@ const TrackerLeaf = memo(function TrackerLeaf({
   onSelect: (slug: string | null) => void;
   onHover: (slug: string | null) => void;
 }) {
+  const locale = useContext(LocaleContext);
   const color = tracker.color || '#3498db';
-  const freshness = computeFreshness(tracker.lastUpdated);
+  const freshness = computeFreshness(tracker.lastUpdated, locale);
 
   const freshnessColor =
     freshness.className === 'fresh'
@@ -59,7 +60,7 @@ const TrackerLeaf = memo(function TrackerLeaf({
 
   // A real link to the dashboard (audit 2026-12-19): a plain click selects
   // the tracker on the globe, a new-tab click or a crawler follows the link.
-  const href = trackerHref(basePath, tracker.slug, useContext(LocaleContext));
+  const href = trackerHref(basePath, tracker.slug, locale);
   return (
     <a
       href={href}

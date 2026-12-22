@@ -53,7 +53,7 @@ import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
 import { dashboardDescription, dashboardFaqAnswers } from '../../lib/dashboard-seo';
 import { resolveMapProfile } from '../../lib/map-profile';
-import { trackerNameEs } from '../../lib/tracker-names-es';
+import { localCategories, localText, topicName } from '../../lib/local-text';
 import { dateRow, datesAhead, TOPIC_DATES_SHOWN } from '../../lib/upcoming';
 import { loadUpcoming } from '../../lib/upcoming-node';
 import { eventLink, spanishPagesOf } from '../../lib/event-link';
@@ -105,9 +105,10 @@ const dataUrl = trackerDataUrl(basePath, slug, locale, localizedPayload);
 // otherwise the localized payload lists what is English (fallback-lang.ts).
 const payloadAllEnglish = !isEnglish && !localizedPayload;
 
-const nameEs = locale === 'es' ? trackerNameEs(slug) : null;
-const name = nameEs ?? config.shortName;
-const nameLang = isEnglish || nameEs ? undefined : FALLBACK_LANG;
+const categories = localCategories(config.map?.categories ?? [], locale);
+const name = topicName(slug, config.shortName, locale);
+// A name that is the same in both ("Artemis II") reads right either way.
+const nameLang = locale === 'fr' || locale === 'pt' ? localText(config.shortName, locale).lang : undefined;
 // A frozen tracker (scripts/lib/freezer.ts) is not updated automatically:
 // say paused, and why in the tooltip.
 const frozenSince = pausedSince(config);
@@ -147,7 +148,7 @@ const sections = topicSections({
   claims: uses('claims') && data.claims.length > 0,
   political: uses('political') && data.political.length > 0,
   military: uses('military') && data.strikeTargets.length + data.retaliationData.length + data.assetsData.length > 0,
-}, order).map((id) => ({ id, name: sectionName(id, config.navSections, locale, FRAME_NAMES[frame][locale]) }));
+}, order).map((id) => ({ id, name: sectionName(id, config.navSections, locale, FRAME_NAMES[frame][locale], (text) => localText(text, locale)) }));
 const has = (id: string) => sections.some((s) => s.id === id);
 const w = TOPIC_TEXT[locale];
 
@@ -215,7 +216,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
               {/* The 3D page only where the globe has places to show (globe-offer.ts). */}
               {globeOffered(config, data) && <a href={`${basePath}${slug}/globe/`} class="topic-globe-link">{w.globe}</a>}
             </div>
-            <TopicMap client:visible={{ rootMargin: '300px' }} trackerSlug={slug} dataUrl={dataUrl} locale={locale} categories={config.map?.categories ?? []} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={profile} isHistorical={!live} endDate={config.endDate} />
+            <TopicMap client:visible={{ rootMargin: '300px' }} trackerSlug={slug} dataUrl={dataUrl} locale={locale} categories={categories} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={profile} isHistorical={!live} endDate={config.endDate} />
             <DegradedSources client:idle trackerSlug={slug} />
           </section>
         );
@@ -223,7 +224,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'timeline': return (
           <section class="topic-section" id={SECTION_ANCHOR.timeline}>
             <h2 lang={title.lang}>{title.label}</h2>
-            <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={parts} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={config.map?.categories} mapBounds={config.map?.bounds} mapProfile={profile} />
+            <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={parts} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={categories} mapBounds={config.map?.bounds} mapProfile={profile} />
           </section>
         );
         case 'casualties': return <CasualtyTable casualties={data.casualties} title={title} live={live} locale={locale} english={english.casualties} />;

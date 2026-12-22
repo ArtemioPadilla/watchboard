@@ -7,6 +7,7 @@
  */
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { relatedLinks, type Relation } from '../../lib/related-links';
+import { topicName } from '../../lib/local-text';
 import type { TrackerConfig } from '../../lib/tracker-config';
 import { neighbourEvidence, pageGraph } from '../../lib/ontology/page-graph';
 import { t, tf, trackerHref, type Locale } from '../../i18n/translations';
@@ -22,7 +23,7 @@ interface Props {
 }
 
 const { config, locale, basePath, explore = true } = Astro.props;
-const links = relatedLinks(config, loadAllTrackers());
+const links = relatedLinks(config, loadAllTrackers(), (x) => topicName(x.slug, x.shortName || x.name, locale));
 const evidence = neighbourEvidence(pageGraph(), config.slug);
 /** "19 articles in common · 4 events in common"; a count nobody measured, or zero, is left out. */
 function evidenceText(slug: string): string {

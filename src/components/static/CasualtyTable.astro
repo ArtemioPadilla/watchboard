@@ -8,7 +8,7 @@ import type { CasualtyRow } from '../../lib/schemas';
 import { tierClass } from '../../lib/tier-utils';
 import { t, type Locale } from '../../i18n/translations';
 import { dataDate, isOldRow } from '../../lib/kpi-freshness';
-import { fallbackLang } from '../../lib/fallback-lang';
+import { localText, localValue } from '../../lib/local-text';
 import { fold, NOTE_LEAD, SECTION_ANCHOR, sectionName, splitLead, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
 interface Props {
@@ -25,9 +25,12 @@ interface Props {
 const { casualties, locale = 'en', title = sectionName('casualties', [], locale), english = false, live = false } = Astro.props;
 const now = new Date();
 const w = TOPIC_TEXT[locale];
-/** Dates are in the page's language even where the rows around them are English. */
-const own = fallbackLang(locale, english) ? locale : undefined;
-const { first, rest } = fold(casualties, VISIBLE_ROWS.casualties);
+const { first, rest } = fold(casualties.map((c) => ({
+  ...c,
+  who: localText(c.category, locale, english), dead: localValue(String(c.killed), locale), hurt: localValue(String(c.injured), locale),
+  // The first sentences of a note are cut after it is translated.
+  about: c.note ? localText(c.note, locale, english) : undefined,
+})), VISIBLE_ROWS.casualties);
 const col = {
   category: t('casualties.category', locale), killed: t('casualties.killed', locale), injured: t('casualties.injured', locale),
   date: t('casualties.date', locale), source: t('casualties.source', locale),
@@ -45,18 +48,18 @@ const doubt = (c: string) => w.doubt[(c in w.doubt ? c : 'yes') as keyof typeof 
         <thead role="rowgroup">
           <tr role="row"><th role="columnheader" scope="col">{col.category}</th><th role="columnheader" scope="col">{col.killed}</th><th role="columnheader" scope="col">{col.injured}</th><th role="columnheader" scope="col">{col.date}</th><th role="columnheader" scope="col">{col.source}</th></tr>
         </thead>
-        <tbody role="rowgroup" lang={fallbackLang(locale, english)}>
+        <tbody role="rowgroup">
           {group.map((c) => (
             <Fragment>
               <tr class="cas-row" role="row">
-                <th class="cas-category" role="rowheader" scope="row">{c.category}</th>
-                <td role="cell" class="cas-num"><span class="cas-label" lang={own} aria-hidden="true">{col.killed}</span>{c.killed}</td>
-                <td role="cell" class="cas-num"><span class="cas-label" lang={own} aria-hidden="true">{col.injured}</span>{c.injured}</td>
-                <td role="cell" class:list={['row-date', { old: isOldRow(c.lastUpdated, now, live) }]} lang={own}>{dataDate(c.lastUpdated, locale) ?? '—'}</td>
-                <td role="cell" class="cas-source">{c.source} <span class={`cas-tier ${tierClass(c.tier)}`} lang={own}>({w.tier} {c.tier})</span>{c.contested !== 'no' && <span class="cas-doubt" lang={own}> · {doubt(c.contested)}</span>}</td>
+                <th class="cas-category" role="rowheader" scope="row" lang={c.who.lang}>{c.who.text}</th>
+                <td role="cell" class="cas-num"><span class="cas-label" aria-hidden="true">{col.killed}</span><span lang={c.dead.lang}>{c.dead.text}</span></td>
+                <td role="cell" class="cas-num"><span class="cas-label" aria-hidden="true">{col.injured}</span><span lang={c.hurt.lang}>{c.hurt.text}</span></td>
+                <td role="cell" class:list={['row-date', { old: isOldRow(c.lastUpdated, now, live) }]}>{dataDate(c.lastUpdated, locale) ?? '—'}</td>
+                <td role="cell" class="cas-source">{c.source} <span class={`cas-tier ${tierClass(c.tier)}`}>({c.tier === 'all' ? t('tier.all', locale).toLocaleLowerCase(locale) : `${w.tier} ${c.tier}`})</span>{c.contested !== 'no' && <span class="cas-doubt"> · {doubt(c.contested)}</span>}</td>
               </tr>
               {/* The note has the full width: as a ninth of the row it was one word a line, 700 px tall. */}
-              {c.note && <tr class="cas-note" role="row"><td role="cell" colspan="5">{note(c.note).lead}{note(c.note).rest && <details class="topic-more"><summary lang={own}>{w.readMore}</summary>{note(c.note).rest}</details>}</td></tr>}
+              {c.about && <tr class="cas-note" role="row"><td role="cell" colspan="5"><span lang={c.about.lang}>{note(c.about.text).lead}</span>{note(c.about.text).rest && <details class="topic-more"><summary>{w.readMore}</summary><span lang={c.about.lang}>{note(c.about.text).rest}</span></details>}</td></tr>}
             </Fragment>
           ))}
         </tbody>

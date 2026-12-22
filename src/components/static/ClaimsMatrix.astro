@@ -3,7 +3,7 @@
 import type { Claim, ClaimStatus } from '../../lib/schemas';
 import { claimStatusMeta } from '../../lib/claim-status';
 import { t, type Locale } from '../../i18n/translations';
-import { fallbackTextLang } from '../../lib/text-lang';
+import { localText } from '../../lib/local-text';
 import { claimHasSource } from '../../lib/evidence';
 import { fold, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
@@ -17,9 +17,9 @@ interface Props {
 }
 
 const { claims, locale = 'en', title = sectionName('claims', [], locale), english = false } = Astro.props;
-// lang per text, not on the list: the English file quotes Spanish speakers
-// in Spanish (text-lang.ts, audit round 3 SEO #11a).
-const lang = (text: string | undefined) => fallbackTextLang(text, locale, english);
+// Text by text, not the list: each is in the page's language or marked, and
+// the English file quotes Spanish speakers in Spanish (text-lang.ts).
+const say = (text: string) => localText(text, locale, english);
 const w = TOPIC_TEXT[locale];
 const statusLabel = (status: ClaimStatus) => t(`claims.status.${status}`, locale);
 const { first, rest } = fold(claims, VISIBLE_ROWS.claims);
@@ -31,24 +31,26 @@ const { first, rest } = fold(claims, VISIBLE_ROWS.claims);
       <div class="claims-list">
         {group.map((c) => {
           const st = claimStatusMeta(c);
+          const question = say(c.question);
+          const resolution = say(c.resolution);
           return (
             <details class="claim-card" data-claim-status={st.status}>
               <summary>
-                <span class="claim-question-text" lang={lang(c.question)}>{c.question}</span>
+                <span class="claim-question-text" lang={question.lang}>{question.text}</span>
                 <span class={`claim-status claim-status-${st.tone}`} title={`${t('claims.status', locale)}: ${statusLabel(st.status)}${c.status ? '' : ` (${t('claims.inferred', locale)})`}`}>
                   <span aria-hidden="true">{st.icon}</span> {statusLabel(st.status)}
                 </span>
               </summary>
               <div class="claim-body">
                 <div class="claim-sides">
-                  {[{ side: c.sideA, tag: t('claims.sourceA', locale) }, { side: c.sideB, tag: t('claims.sourceB', locale) }].map(({ side, tag }) => (
+                  {[{ side: c.sideA, tag: t('claims.sourceA', locale) }, { side: c.sideB, tag: t('claims.sourceB', locale) }].map(({ side, tag }) => ({ tag, label: say(side.label), text: say(side.text) })).map(({ tag, label, text }) => (
                     <div>
-                      <div class="claim-side-label">{tag}: <span lang={lang(side.label)}>{side.label}</span></div>
-                      <div class="claim-side-text" lang={lang(side.text)}>{side.text}</div>
+                      <div class="claim-side-label">{tag}: <span lang={label.lang}>{label.text}</span></div>
+                      <div class="claim-side-text" lang={text.lang}>{text.text}</div>
                     </div>
                   ))}
                 </div>
-                <div class="claim-resolution"><strong>{t('claims.resolution', locale)}:</strong> <span lang={lang(c.resolution)}>{c.resolution}</span></div>
+                <div class="claim-resolution"><strong>{t('claims.resolution', locale)}:</strong> <span lang={resolution.lang}>{resolution.text}</span></div>
                 <div class="claim-sources" data-claim-sourced={claimHasSource(c) ? 'yes' : 'no'}>
                   {claimHasSource(c)
                     ? <Fragment>{t('claims.sources', locale)}: {c.sources!.map((s, j) => <Fragment>{j > 0 && ' · '}<a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a> ({`${w.tier} ${s.tier}`})</Fragment>)}</Fragment>

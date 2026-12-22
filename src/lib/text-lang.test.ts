@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fallbackTextLang, readsAsSpanish } from './text-lang';
+import { fallbackTextLang, readsAsSpanish, nameLang } from './text-lang';
 import { looksSpanish } from '../../scripts/lib/spanish-channels';
 
 const SPANISH = 'No vamos a permitir que la violencia se imponga sobre la ley en la Ciudad de México.';
@@ -25,5 +25,15 @@ describe('fallbackTextLang (audit round 3, SEO #11a)', () => {
     for (const s of [SPANISH, ENGLISH, 'El Congreso aprobó la reforma.', 'Hello world', 'La OTAN y la UE', 'Sheinbaum dijo que el T-MEC sigue vigente']) {
       expect(readsAsSpanish(s)).toBe(looksSpanish(s));
     }
+  });
+});
+
+describe('nameLang', () => {
+  it('a Spanish name by its small words or accents, anything else English', () => {
+    expect(nameLang('Estrecho de Ormuz', 'es')).toBeUndefined();
+    expect(nameLang('Base aérea', 'es')).toBeUndefined();
+    expect(nameLang('Cargo Vessel Struck — N. Persian Gulf (Day 95)', 'es')).toBe('en');
+    expect(nameLang('Cargo Vessel Struck', 'en')).toBeUndefined();
+    expect(nameLang('Cargo Vessel Struck', 'fr')).toBe('en');
   });
 });
