@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { suggestionFor } from './LocaleSuggestion';
+import { suggestionFor } from './locale-offer';
 
 // Review 2026-12, T-05 (T7): the browser language suggests, it never switches.
 describe('suggestionFor', () => {

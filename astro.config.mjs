@@ -37,6 +37,9 @@ export default defineConfig({
   // were written before it: "a tier ≤ 2source published it" on /methodology/,
   // "(tier2)" beside a source (2026-12-22).
   compressHTML: true,
+  // Astro's own bar floats at the bottom centre of `astro dev` and takes the
+  // presses meant for what a page puts there: the browser tests go without it.
+  devToolbar: { enabled: process.env.E2E_DEV_SERVER !== '1' },
   // Note: /rss is a real page (src/pages/rss/index.astro), not a redirect.
   // Astro's generated redirect stub is bare HTML with no <head> from
   // BaseLayout, so an RSS reader pointed at /rss would get a page containing
@@ -104,10 +107,9 @@ export default defineConfig({
             if (id.includes('node_modules/three/') || id.includes('node_modules/globe.gl') || id.includes('node_modules/react-globe.gl')) {
               return 'vendor-globe';
             }
-            // i18n translations
-            if (id.includes('/i18n/')) {
-              return 'i18n';
-            }
+            // No group for the texts (src/i18n/translations.ts, 45 KB): a group
+            // takes its imports with it, and `locales.ts`, which every page
+            // asks for, then brought all the texts along.
           },
         },
       },

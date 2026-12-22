@@ -1,8 +1,9 @@
 /**
  * Words of the alerts panel (PushSubscriptionManager.tsx). A table of its own:
- * the panel is on every page, and translations.ts is far heavier than it.
+ * the bell is on every page and the panel one press away; translations.ts is
+ * far heavier than both.
  */
-import type { Locale } from '../i18n/translations';
+import type { Locale } from '../i18n/locales';
 
 export interface AlertsText {
   bell: string; bellOn: string; title: string; close: string; blocked: string; about: string;

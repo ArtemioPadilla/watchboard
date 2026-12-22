@@ -8,7 +8,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeEdition from './HomeEdition.astro';
 import Footer from './Footer.astro';
 import CommandCenter from '../islands/CommandCenter/CommandCenter';
-import LocaleSuggestion from '../islands/shared/LocaleSuggestion';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { jsonLd } from '../../lib/json-ld';
 import { homeMeta } from '../../lib/home-meta';
@@ -50,7 +49,6 @@ const lead = loadHomeLead(locale, basePath);
       }
     })} />
   </Fragment>
-  <LocaleSuggestion client:idle />
   <main id="main-content">
     <HomeEdition data={lead} locale={locale} topicCount={payload.trackerCount} />
     <section id="map" class="home-map" aria-label={t('homeEd.mapTitle', locale)}>

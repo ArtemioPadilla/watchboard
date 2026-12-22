@@ -21,6 +21,7 @@
  *    (#map, #timeline) is preserved.
  */
 import { z } from 'zod';
+import { VIEW_STATE_KEYS as KEYS } from './view-state-keys';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -65,9 +66,7 @@ export const ViewStateSchema = z
 
 export type ViewState = z.infer<typeof ViewStateSchema>;
 
-export const VIEW_STATE_KEYS = [
-  'lat', 'lon', 'alt', 'zoom', 'heading', 'pitch', 'layers', 'event', 'from', 'date', 'tracker', 'sel',
-] as const satisfies readonly (keyof ViewState)[];
+export const VIEW_STATE_KEYS = KEYS satisfies readonly (keyof ViewState)[];
 
 const round = (n: number, decimals: number) => {
   const f = 10 ** decimals;

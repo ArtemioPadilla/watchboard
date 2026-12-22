@@ -120,6 +120,15 @@ export interface ImageVerdict {
   format?: ImageFormat;
   width?: number;
   height?: number;
+  /** Weight of the whole file, when the server says it. */
+  bytes?: number;
+}
+
+/** The whole file's size from a ranged answer (`Content-Range: bytes 0-65535/1089843`) or a full one. */
+export function weightOf(status: number, headers: { get(name: string): string | null }): number | undefined {
+  const whole = status === 206 ? /\/(\d+)\s*$/.exec(headers.get('content-range') ?? '')?.[1] : status === 200 ? headers.get('content-length') : undefined;
+  const n = Number(whole);
+  return Number.isInteger(n) && n > 0 ? n : undefined;
 }
 
 /**
@@ -181,6 +190,7 @@ export async function probeImage(
     return {
       ...judgeImage({ status: response.status, contentType: response.headers.get('content-type'), bytes }),
       status: response.status,
+      bytes: response.status < 400 ? weightOf(response.status, response.headers) : undefined,
     };
   } catch (err) {
     return { ok: false, status: 0, reason: `unreachable:${(err as Error).message?.slice(0, 60) ?? 'error'}` };
@@ -194,14 +204,16 @@ export async function probeImage(
  * - `http-error`: a 4xx/5xx — only a second failure in the same run makes it
  *   bad (scripts/check-new-media.ts retries it), since a CDN hiccup is not
  *   a broken picture;
- * - `unknown`: nothing learnt — no answer, a timeout, a 429, or a 401/403.
+ * - `unknown`: nothing learnt — no answer, a timeout, a 429, or a 401/403/406.
  *
  * A 401/403 is never taken as a broken picture. Measured 2026-12-20 on the
  * 136 homepage photos: BBC ichef (10 photos) answers 403 to any client that
  * is not a browser, and static.dw.com and img.hoodline.com answered 403 to
  * Node's fetch but 206 with the image to curl, whatever the User-Agent (bot
  * detection on the client, not a missing file). The reader's browser gets
- * the picture, so hiding it on a 403 would hide good photos.
+ * the picture, so hiding it on a 403 would hide good photos. A 406 is the
+ * same refusal: ReliefWeb's maps answered it on 2026-12-22 to a client that
+ * asks with the browser's own `Accept`.
  */
 export type ProbeOutcome = 'ok' | 'bad' | 'http-error' | 'unknown';
 
@@ -210,7 +222,7 @@ export function probeOutcome(v: ImageVerdict): ProbeOutcome {
   const status = v.status ?? Number(v.reason?.match(/^http_(\d+)$/)?.[1] ?? NaN);
   if (!v.reason || v.reason.startsWith('unreachable') || status === 0) return 'unknown';
   if (Number.isFinite(status) && status >= 400) {
-    if (status === 429 || status === 408 || status === 401 || status === 403) return 'unknown';
+    if (status === 429 || status === 408 || status === 401 || status === 403 || status === 406) return 'unknown';
     return 'http-error';
   }
   return 'bad';

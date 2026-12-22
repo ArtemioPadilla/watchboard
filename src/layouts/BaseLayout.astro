@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import CriticalCSS from '../components/static/CriticalCSS.astro';
 import SiteHeader from '../components/static/SiteHeader.astro';
-import PushSubscriptionManager from '../components/islands/PushSubscriptionManager';
+import AlertsBell from '../components/static/AlertsBell.astro';
+import LocaleOffer from '../components/static/LocaleOffer.astro';
 import { jsonLd } from '../lib/json-ld';
 import { pageSeoLinks, brandTitle, isNoindexPath } from '../lib/seo';
 import { getSeoIndex } from '../lib/seo-index';
@@ -183,7 +184,6 @@ const ogImageUrl = ogImage ?? (trackerSlug
     })();
   </script>
   <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
-  <link rel="preload" href={`${basePath}fonts/jetbrains-mono-latin.woff2`} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={`${basePath}fonts/dm-sans-latin.woff2`} as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href={`${basePath}manifest.json`}>
   {canonical && <link rel="canonical" href={pageUrl}>}
@@ -306,10 +306,11 @@ const ogImageUrl = ogImage ?? (trackerSlug
   </a>
   
   <!-- Push Notifications Bell -->
-  <PushSubscriptionManager client:idle locale={locale as Locale} />
+  <AlertsBell locale={locale as Locale} />
   
   {/* A page of a topic with no other language of its own offers the topic's. */}
   {menu && <SiteHeader locale={locale as Locale} fallbackPath={trackerSlug ? `/${trackerSlug}/` : undefined} />}
+  {menu && locale === 'en' && <LocaleOffer />}
   <slot />
 
   <script>

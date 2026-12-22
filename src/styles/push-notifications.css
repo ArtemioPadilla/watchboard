@@ -2,7 +2,7 @@
 
 .push-bell-btn {
   position: fixed;
-  top: 12px;
+  top: max(0px, calc((var(--site-header-h) - 1px - 36px) / 2)); /* centred in the site menu */
   right: 12px;
   z-index: 100;
   display: flex;
@@ -19,8 +19,7 @@
 }
 @media (max-width: 767px) {
   .push-bell-btn {
-    position: fixed;
-    top: 10px;
+    top: max(0px, calc((var(--site-header-h) - 1px - 44px) / 2));
     right: 8px;
     width: 44px;
     height: 44px;
@@ -33,6 +32,7 @@
   color: var(--text-primary);
   border-color: var(--accent-amber);
 }
+.push-bell-btn[hidden], .push-bell-btn:not([data-subscribed]) .push-bell-dot { display: none; }
 .push-bell-dot {
   position: absolute;
   top: 6px;

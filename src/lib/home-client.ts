@@ -5,7 +5,7 @@
  */
 import { trackEvent } from './analytics';
 import { dropBrokenImages } from './edition-client';
-import { VIEW_STATE_KEYS } from './view-state';
+import { VIEW_STATE_KEYS } from './view-state-keys';
 
 /** Whether an address points at the map: a shared view (`?tracker=`, `?lat=`…) or one of its lists. */
 export function isMapAddress(url: { search: string; hash: string }): boolean {

@@ -117,17 +117,32 @@ export function thumbnailProblem(
   return undefined;
 }
 
-type ThumbItem = Pick<MediaItem, 'suspect'> & { thumbnail?: string; url?: string };
+type ThumbItem = Pick<MediaItem, 'suspect' | 'bytes'> & { thumbnail?: string; url?: string };
+
+/**
+ * The heaviest picture a page loads: a second of a slow phone's connection
+ * (1.6 Mbps). On 2026-12-22 the lead of the home page was a 1 MB PNG, the
+ * largest thing on the screen and 8.8 s away while the text took 1.3 s; of
+ * the 211 pictures of two weeks one in ten was heavier than this, one of 9 MB.
+ */
+export const MAX_PICTURE_BYTES = 200 * 1024;
+
+/** Known to be too heavy, on a host that gives no smaller copy to draw `width` px wide (sizedThumbnail). */
+export function tooHeavy(m: ThumbItem, width = SMALL_THUMB_WIDTH): boolean {
+  const picture = m.thumbnail ?? m.url;
+  return !!picture && typeof m.bytes === 'number' && m.bytes > MAX_PICTURE_BYTES && sizedThumbnail(picture, width) === picture;
+}
 
 /** True when the item has a thumbnail a surface may put in an <img>. */
 export function hasUsableThumbnail(m: ThumbItem): boolean {
-  return !!m.thumbnail && !isSuspectMedia(m) && thumbnailProblem(m.thumbnail, [m.url]) === undefined;
+  return !!m.thumbnail && !isSuspectMedia(m) && !tooHeavy(m) && thumbnailProblem(m.thumbnail, [m.url]) === undefined;
 }
 
 /**
  * Media items safe to render: suspect items are dropped (order kept), and an
- * item whose thumbnail is not an image keeps its link but loses the
- * thumbnail, so surfaces show it as an article instead of a broken <img>.
+ * item whose thumbnail is not an image, or weighs too much, keeps its link
+ * but loses the thumbnail, so surfaces show it as an article instead of a
+ * broken <img> or one that takes ten seconds.
  * Items that pass are returned as-is (same object).
  */
 export function usableMedia<T extends ThumbItem>(media: readonly T[] | undefined | null): T[] {
@@ -135,7 +150,7 @@ export function usableMedia<T extends ThumbItem>(media: readonly T[] | undefined
   const out: T[] = [];
   for (const m of media) {
     if (isSuspectMedia(m)) continue;
-    if (m.thumbnail && thumbnailProblem(m.thumbnail, [m.url]) !== undefined) {
+    if (m.thumbnail && !hasUsableThumbnail(m)) {
       const { thumbnail: _dropped, ...rest } = m;
       out.push(rest as T);
     } else {
@@ -405,8 +420,9 @@ export function eventPageMedia<T extends ThumbItem & { type?: string }>(
 ): (T & { image?: string })[] {
   return usableMedia(media).map((m) => {
     let image: string | undefined;
-    if (m.thumbnail) image = sizedThumbnail(m.thumbnail, EVENT_PAGE_IMAGE_WIDTH);
-    else if (m.type === 'image' && m.url && thumbnailProblem(m.url, sourceUrls) === undefined) image = m.url;
+    // Middle East Eye's only copy is a little narrower than the grid: better that than its 290 KB original.
+    if (m.thumbnail) image = sizedThumbnail(m.thumbnail, tooHeavy(m, EVENT_PAGE_IMAGE_WIDTH) ? MEE_TILE_WIDTH : EVENT_PAGE_IMAGE_WIDTH);
+    else if (m.type === 'image' && m.url && thumbnailProblem(m.url, sourceUrls) === undefined && !tooHeavy(m, EVENT_PAGE_IMAGE_WIDTH)) image = m.url;
     return image ? { ...m, image } : { ...m };
   });
 }
@@ -475,14 +491,15 @@ export function largeEnough(m: { thumbnail?: string; width?: number }, minWidth 
 }
 
 /**
- * First usable thumbnail that is large enough for a large card (largeEnough),
+ * First usable thumbnail that is large enough for a large card (largeEnough)
+ * and light enough to arrive with the text (tooHeavy),
  * sized for `width` like firstThumbnail(); undefined when the event has none.
  */
 export function firstLargeThumbnail<T extends ThumbItem & { width?: number }>(
   media: readonly T[] | undefined | null,
   opts: { width: number; minWidth?: number },
 ): T | undefined {
-  const hit = usableMedia(media).find((m) => !!m.thumbnail && largeEnough(m, opts.minWidth ?? LARGE_CARD_MIN_WIDTH));
+  const hit = usableMedia(media).find((m) => !!m.thumbnail && largeEnough(m, opts.minWidth ?? LARGE_CARD_MIN_WIDTH) && !tooHeavy(m, opts.width));
   if (!hit?.thumbnail) return undefined;
   const sized = sizedThumbnail(hit.thumbnail, opts.width);
   return sized === hit.thumbnail ? hit : { ...hit, thumbnail: sized };

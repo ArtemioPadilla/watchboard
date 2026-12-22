@@ -361,7 +361,7 @@ function CommandCenterInner({
   // re-labelling this page in place: re-labelling left `<html lang>`, the
   // server-rendered text and every shared link in the old language
   // (review 2026-12, F-04/T-05). The choice is remembered only to suggest it
-  // on unprefixed pages (LocaleSuggestion, mounted by HomePage.astro).
+  // on unprefixed pages (static/LocaleOffer.astro).
   const handleToggleLocale = useCallback(() => {
     const idx = SUPPORTED_LOCALES.indexOf(locale);
     const next = SUPPORTED_LOCALES[(idx + 1) % SUPPORTED_LOCALES.length];

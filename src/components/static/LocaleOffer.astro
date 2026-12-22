@@ -1,0 +1,51 @@
+---
+/**
+ * "Ver en español" on an English page whose reader prefers another language
+ * the page exists in. Each offer is written in the language it offers, with a
+ * matching `lang` (WCAG 3.1.2). All are hidden until src/lib/locale-offer.ts
+ * picks one. Until 2026-12-22 only the home page offered it, and most readers
+ * arrive at a topic.
+ */
+import { t } from '../../i18n/translations';
+import { languageLinks } from '../../lib/language-links';
+import { getSeoIndex } from '../../lib/seo-index';
+
+const base = import.meta.env.BASE_URL || '/';
+const { localizedSlugs, spanishEvents } = getSeoIndex();
+const links = languageLinks({ pathname: Astro.url.pathname, basePath: base.endsWith('/') ? base : `${base}/`, localizedSlugs, spanishEvents });
+---
+{links.filter((l) => !l.current).map(({ locale, href }) => (
+  <div class="locale-offer" lang={locale} hidden data-locale-offer data-pagefind-ignore data-testid="locale-suggestion">
+    <a href={href} hreflang={locale}>{t('locale.suggest', locale)}</a>
+    <button type="button" aria-label={t('locale.dismiss', locale)}>×</button>
+  </div>
+))}
+
+<script>
+  import { installLocaleOffer } from '../../lib/locale-offer';
+  installLocaleOffer(document, window);
+</script>
+
+<style>
+  .locale-offer {
+    position: fixed;
+    /* Over the bottom edge, and over the bar an event page has there: at the
+       top it would cover the headline. */
+    bottom: calc(16px + var(--bottom-bar, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px 4px 14px;
+    background: rgba(13, 17, 23, 0.92);
+    border: 1px solid rgba(88, 166, 255, 0.45);
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+  }
+  .locale-offer[hidden] { display: none; }
+  .locale-offer a { display: inline-flex; align-items: center; min-height: 36px; color: #58a6ff; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .locale-offer button { min-width: 36px; min-height: 36px; border: none; background: transparent; color: #c9d1d9; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+</style>

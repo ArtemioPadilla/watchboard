@@ -4,7 +4,7 @@
  * Probes every picture a run added (working tree vs --base, like
  * lint-new-events) with a GET of its first 64 KB (scripts/lib/image-probe.ts)
  * and writes what it learnt onto the media item:
- *   - a photo: `width`, `height`, `format`;
+ *   - a photo: `width`, `height`, `format`, `bytes` (its whole weight);
  *   - not a photo — a page or markup, SVG, a logo or avatar (by URL, or a
  *     square ≤ 256 px), smaller than 200×100, or an HTTP 4xx/5xx on two
  *     probes at least RETRY_GAP_MS apart: `suspect: true` + `suspectReason`.
@@ -18,6 +18,9 @@
  *       measure, for items written before the gate, the pictures the
  *       homepage chooses from (newest tier 1-2 events of every non-draft
  *       tracker), in order, until one is large enough for its cards
+ *   npx tsx scripts/check-new-media.ts --since 2026-11-22
+ *       weigh the pictures of the partitions since that day that were measured
+ *       before the weight was recorded
  *   options: --budget-ms 180000 (stop probing after it), --concurrency 8,
  *            --json <file> (every verdict), --summary <file> (markdown)
  * Always exits 0 unless it could not run at all (exit 2): a picture is never
@@ -31,7 +34,7 @@ import { probeImage, type ImageVerdict } from './lib/image-probe';
 import { gateVerdict, isNewPicture, needsGate, pictureUrl, type GateVerdict } from './lib/media-gate';
 import { eventFilesOf, loadMediaDoc, mediaOf, parseMediaDoc, setMediaFields, writeDocs, type LocatedMedia, type MediaDoc } from './lib/media-docs';
 import { resolveEventDate } from '../src/lib/timeline-utils';
-import { largeEnough, thumbnailProblem } from '../src/lib/media-utils';
+import { LARGE_CARD_MIN_WIDTH, largeEnough, thumbnailProblem, tooHeavy } from '../src/lib/media-utils';
 
 export const RETRY_GAP_MS = 20_000;
 
@@ -40,6 +43,7 @@ interface Args {
   tracker?: string;
   dryRun: boolean;
   homepage: boolean;
+  since?: string;
   perTracker: number;
   budgetMs: number;
   concurrency: number;
@@ -57,6 +61,7 @@ function parseArgs(argv: string[]): Args {
     tracker: val('--tracker'),
     dryRun: argv.includes('--dry-run'),
     homepage: argv.includes('--homepage'),
+    since: val('--since'),
     perTracker: Number(val('--per-tracker') ?? 12) || 12,
     budgetMs: Number(val('--budget-ms') ?? 180_000) || 180_000,
     concurrency: Number(val('--concurrency') ?? 8) || 8,
@@ -158,7 +163,7 @@ export async function measureUntilChosen(
       rows.push({ ...row, verdict: v.kind === 'retry' ? 'unknown' : v.kind, detail: v.kind === 'ok' ? `${v.fields.width ?? '?'}×${v.fields.height ?? '?'}` : v.kind === 'suspect' ? v.fields.suspectReason : v.reason });
       if (v.kind === 'suspect') continue;
     }
-    if (largeEnough(t.item)) return { rows, chosen: t };
+    if (largeEnough(t.item) && !tooHeavy(t.item, LARGE_CARD_MIN_WIDTH)) return { rows, chosen: t };
   }
   return { rows };
 }
@@ -298,6 +303,16 @@ async function main(): Promise<void> {
     if (args.summary) fs.appendFileSync(args.summary, summary);
     if (args.json) fs.writeFileSync(args.json, JSON.stringify({ rows, chosen: chosen.sort((a, b) => a.slug.localeCompare(b.slug)) }, null, 2) + '\n');
     return;
+  } else if (args.since) {
+    for (const slug of trackerSlugs(root, args.tracker)) {
+      for (const file of eventFilesOf(root, slug)) {
+        if ((file.match(/(\d{4}-\d{2}-\d{2})\.json$/)?.[1] ?? '') < args.since) continue;
+        const doc = loadMediaDoc(root, file);
+        if (!doc) continue;
+        docs.push(doc);
+        targets.push(...mediaOf(doc).filter((m) => typeof m.item.width === 'number' && needsGate(m.item, true)));
+      }
+    }
   } else {
     let files: string[];
     try {
@@ -322,7 +337,7 @@ async function main(): Promise<void> {
 
   const { rows, changed, skippedForBudget } = await runGate(targets, { budgetMs: args.budgetMs, concurrency: args.concurrency });
   const written = args.dryRun ? [] : writeDocs(root, docs);
-  const mode = args.homepage ? 'homepage candidates' : `new since ${args.base}`;
+  const mode = args.since ? `partitions since ${args.since}` : `new since ${args.base}`;
   const summary = summarise(rows, mode, written);
   process.stdout.write(summary);
   if (skippedForBudget) console.log(`::warning::check-new-media: ${skippedForBudget} picture(s) not probed within the ${args.budgetMs} ms budget`);

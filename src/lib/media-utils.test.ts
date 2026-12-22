@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH, eventPageMedia, EVENT_PAGE_IMAGE_WIDTH, largeEnough, namedWidth, firstLargeThumbnail, LARGE_CARD_MIN_WIDTH } from './media-utils';
+import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH, eventPageMedia, EVENT_PAGE_IMAGE_WIDTH, largeEnough, namedWidth, firstLargeThumbnail, LARGE_CARD_MIN_WIDTH, MAX_PICTURE_BYTES, tooHeavy } from './media-utils';
 import { MediaItemSchema } from './schemas';
 
 describe('usableMedia', () => {
@@ -280,5 +280,24 @@ describe('MediaItemSchema size fields', () => {
     expect(MediaItemSchema.safeParse({ ...base, width: 1200, height: 630, format: 'jpeg' }).success).toBe(true);
     expect(MediaItemSchema.safeParse({ ...base, width: 0 }).success).toBe(false);
     expect(MediaItemSchema.safeParse({ ...base, height: 12.5 }).success).toBe(false);
+  });
+});
+
+describe('a picture too heavy for a phone (plan 6.2)', () => {
+  const heavy = { url: 'https://news.example/a', thumbnail: 'https://assets.example/photo.png', width: 1200, bytes: 1_089_843 };
+  it('is not drawn anywhere: the item keeps its link and the next picture takes its place', () => {
+    const light = { ...heavy, url: 'https://news.example/b', thumbnail: 'https://assets.example/b.jpg', bytes: 74_000 };
+    expect(usableMedia([heavy])).toEqual([{ url: heavy.url, width: 1200, bytes: heavy.bytes }]);
+    expect(firstLargeThumbnail([heavy, light], { width: 960 })).toBe(light);
+    expect(eventPageMedia([heavy, { type: 'image', url: 'https://assets.example/own.png', bytes: 900_000 }]).map((m) => m.image)).toEqual([undefined, undefined]);
+  });
+  it('unless its server gives a smaller copy, or nobody weighed it', () => {
+    const photon = { ...heavy, thumbnail: 'https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg' };
+    expect(firstLargeThumbnail([photon], { width: 960 })?.thumbnail).toMatch(/^https:\/\/www\.aljazeera\.com\/.*960/);
+    const mee = { ...heavy, thumbnail: 'https://www.middleeasteye.net/sites/default/files/2026-12/gaza.jpg', bytes: 292_000 };
+    expect(firstLargeThumbnail([mee], { width: 960 })).toBeUndefined();
+    expect(eventPageMedia([mee])[0].image).toContain('/styles/landing_tile/');
+    expect(tooHeavy({ ...heavy, bytes: undefined })).toBe(false);
+    expect(tooHeavy({ ...heavy, bytes: MAX_PICTURE_BYTES })).toBe(false);
   });
 });

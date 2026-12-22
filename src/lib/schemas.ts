@@ -128,6 +128,8 @@ export const MediaItemSchema = z.object({
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
   format: z.string().optional(),
+  /** Weight of the same picture as its server sent it; MAX_PICTURE_BYTES in media-utils.ts decides what a page may load. */
+  bytes: z.number().int().positive().optional(),
   /**
    * Set by the nightly fingerprint check when the URL now serves a different
    * body than the one we captioned, by check-new-media.ts when the picture is
