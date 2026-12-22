@@ -1,0 +1,94 @@
+import { describe, it, expect } from 'vitest';
+import { chunks, mergeDays, parseVisits, rangeToRead, sessionsQuery, toDays, REFRESH_DAYS, type HistoryDay, type TrafficHistoryFile } from './traffic-history-core';
+import { buildHistory, serialize } from './traffic-history';
+
+const row = (day: string, over: Partial<Record<'ref' | 'src' | 'pv' | 'ua', string | number>> = {}) =>
+  [day, over.ref ?? '', over.src ?? '', '', over.pv ?? 1, 0, 0, 3, 'Desktop', 'MX', 'Chrome', over.ua ?? 'Mozilla/5.0'];
+const day = (date: string, visits: number): HistoryDay => ({ date, visits, pageviews: visits, channels: visits ? { direct: visits } : {} });
+const file = (days: HistoryDay[], firstDay = days[0].date): TrafficHistoryFile => ({ version: 1, updatedAt: '', firstDay, days, notes: [] });
+const now = new Date('2026-12-22T05:41:00Z');
+
+describe('what is read', () => {
+  it('covers the range with no gap and no overlap', () => {
+    const c = chunks('2026-10-01', '2026-12-22');
+    expect(c[0].from).toBe('2026-10-01');
+    expect(c.at(-1)!.to).toBe('2026-12-22');
+    for (let i = 1; i < c.length; i++) expect(c[i].from).toBe(c[i - 1].to);
+  });
+
+  it('starts a day early, ends before today, and names a row limit', () => {
+    const q = sessionsQuery({ from: '2026-12-08', to: '2026-12-22' });
+    expect(q).toContain("timestamp >= toDateTime('2026-12-07 00:00:00')");
+    expect(q).toContain("timestamp < toDateTime('2026-12-22 00:00:00')");
+    expect(q).toMatch(/LIMIT 50000$/);
+  });
+
+  it('rejects anything that is not a day', () => {
+    expect(() => sessionsQuery({ from: "2026-12-08' OR 1=1", to: '2026-12-22' })).toThrow();
+  });
+
+  it('a normal run re-reads two weeks; after an outage it goes back to the last day it has', () => {
+    expect(rangeToRead(file([day('2026-12-21', 3)], '2026-04-01'), '2026-04-01', now, false)).toEqual({ from: '2026-12-08', to: '2026-12-22' });
+    expect(rangeToRead(file([day('2026-11-20', 3)], '2026-04-01'), '2026-04-01', now, false).from).toBe('2026-11-20');
+    expect(rangeToRead(null, '2026-04-01', now, false).from).toBe('2026-04-01');
+    expect(REFRESH_DAYS).toBe(14);
+  });
+});
+
+describe('days', () => {
+  const r = { from: '2026-12-08', to: '2026-12-11' };
+  it('drops the lead-in day and declared bots; channels add up to the visits; a quiet day is 0', () => {
+    const visits = parseVisits([
+      row('2026-12-07'),
+      row('2026-12-08', { ref: 'www.google.com' }),
+      row('2026-12-08', { src: 'telegram', pv: 3 }),
+      row('2026-12-08', { ua: 'Mozilla/5.0 HeadlessChrome/140' }),
+      row('2026-12-10'),
+    ], r);
+    const days = toDays(visits, r);
+    expect(days).toEqual([
+      { date: '2026-12-08', visits: 2, pageviews: 4, channels: { search: 1, own: 1 } },
+      { date: '2026-12-09', visits: 0, pageviews: 0, channels: {} },
+      { date: '2026-12-10', visits: 1, pageviews: 1, channels: { direct: 1 } },
+    ]);
+    for (const d of days) expect(Object.values(d.channels).reduce((a, b) => a + b, 0)).toBe(d.visits);
+  });
+
+  it('a closed day never goes down, and the refusal is reported', () => {
+    const { days, kept } = mergeDays([day('2026-12-04', 43), day('2026-12-05', 10)], [day('2026-12-04', 13), day('2026-12-05', 12)]);
+    expect(days.map((d) => d.visits)).toEqual([43, 12]);
+    expect(kept).toEqual(['2026-12-04']);
+  });
+});
+
+describe('buildHistory', () => {
+  const query = (first: string, rows: unknown[][]) => async (sql: string) => (sql.includes('min(timestamp))') && sql.startsWith('SELECT toString(toDate(min') ? [[first, 9]] : rows);
+
+  it('two runs over the same data give the same days', async () => {
+    const q = query('2026-12-01', [row('2026-12-02'), row('2026-12-20')]);
+    const a = await buildHistory({ query: q, prev: null, now });
+    const b = await buildHistory({ query: q, prev: a.file, now });
+    expect(a.file.days).toHaveLength(21);
+    expect(a.file.days.reduce((n, d) => n + d.visits, 0)).toBe(2);
+    expect(b.file.days).toEqual(a.file.days);
+  });
+
+  it('keeps the first day it ever measured when PostHog forgets it', async () => {
+    const prev = file([day('2026-04-01', 5), day('2026-12-21', 5)]);
+    const r = await buildHistory({ query: query('2026-06-01', []), prev, now });
+    expect(r.file.firstDay).toBe('2026-04-01');
+    expect(r.file.days[0]).toEqual(day('2026-04-01', 5));
+    expect(r.kept).toContain('2026-12-21');
+  });
+
+  it('an empty project is an error, never a file of zeros', async () => {
+    await expect(buildHistory({ query: async () => [['1970-01-01', 0]], prev: null, now })).rejects.toThrow(/no pageviews/);
+  });
+
+  it('serializes to valid JSON, one day per line', () => {
+    const f = file([day('2026-12-20', 1), day('2026-12-21', 2)]);
+    const s = serialize(f);
+    expect(JSON.parse(s)).toEqual(f);
+    expect(s.split('\n').filter((l) => l.includes('"date"'))).toHaveLength(2);
+  });
+});

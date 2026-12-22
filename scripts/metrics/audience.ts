@@ -149,6 +149,30 @@ export function upsertRow(series: readonly AudienceRow[], row: AudienceRow): Aud
     .slice(-MAX_AUDIENCE_ROWS);
 }
 
+/** Days of PostHog history re-read each run: whole days only, so any of them can be re-read safely. */
+export const POSTHOG_WINDOW_DAYS = 60;
+
+/**
+ * The daily visitors query, over closed UTC days only: from 00:00 of the first
+ * day to 00:00 of today. It used `now() - INTERVAL 14 DAY`, so the oldest day
+ * of the window came back without its first hours and overwrote the full count
+ * (2026-12-04 went from 43 to 13 visitors as it left the window), and today's
+ * half-day was charted as a fall. The explicit LIMIT matters too: PostHog
+ * returns 100 rows when a query names none.
+ */
+export function dailyVisitorsQuery(now: Date, days = POSTHOG_WINDOW_DAYS): string {
+  const end = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const lit = (ms: number) => `toDateTime('${new Date(ms).toISOString().slice(0, 19).replace('T', ' ')}')`;
+  return `SELECT toString(toDate(timestamp)) AS day, count(DISTINCT person_id) AS visitors, count() AS pageviews FROM events WHERE event = '$pageview' AND timestamp >= ${lit(end - days * 86_400_000)} AND timestamp < ${lit(end)} GROUP BY day ORDER BY day LIMIT 1000`;
+}
+
+/** Write closed-day counts. A closed day never goes down: PostHog forgetting events is not fewer visitors. */
+export function applyClosedDays(series: AudienceRow[], field: 'visitors' | 'pageviews', byDate: Map<string, number>, today: string): AudienceRow[] {
+  const known = new Map(series.map((r) => [r.date, r[field]]));
+  const closed = new Map([...byDate].filter(([d]) => d < today).map(([d, v]) => [d, Math.max(v, known.get(d) ?? 0)]));
+  return applyDaily(series, field, closed).map((r) => (r.date >= today ? { ...r, [field]: null } : r));
+}
+
 /** Apply daily views/visitors measured by date (traffic archive, PostHog) to every row they cover. */
 export function applyDaily(series: AudienceRow[], field: 'githubViews' | 'githubViewUniques' | 'visitors' | 'pageviews', byDate: Map<string, number>): AudienceRow[] {
   const dates = new Set(series.map((r) => r.date));
@@ -174,7 +198,9 @@ export function computeTotals(series: readonly AudienceRow[], now: Date): Audien
   };
   const views = series.filter((r) => typeof r.githubViews === 'number');
   const weekAgo = new Date(now.getTime() - 7 * 86_400_000).toISOString().slice(0, 10);
-  const lastWeek = series.filter((r) => r.date > weekAgo);
+  const today = now.toISOString().slice(0, 10);
+  // The last seven closed days; today is still being counted.
+  const lastWeek = series.filter((r) => r.date >= weekAgo && r.date < today);
   const sum = (rows: readonly AudienceRow[], k: 'visitors' | 'pageviews') =>
     rows.some((r) => typeof r[k] === 'number') ? rows.reduce((a, r) => a + (r[k] ?? 0), 0) : null;
   return {
@@ -339,12 +365,10 @@ async function audienceCmd() {
   }
 
   await attempt('posthog', async () => {
-    const rows = await posthogQuery(
-      "SELECT toString(toDate(timestamp)) AS day, count(DISTINCT person_id) AS visitors, count() AS pageviews FROM events WHERE event = '$pageview' AND timestamp >= now() - INTERVAL 14 DAY GROUP BY day ORDER BY day",
-    );
+    const rows = await posthogQuery(dailyVisitorsQuery(now));
     if (rows == null) { sources.posthog = 'missing secret POSTHOG_PERSONAL_API_KEY / variable POSTHOG_PROJECT_ID'; return; }
-    series = applyDaily(series, 'visitors', new Map(rows.map((r) => [String(r[0]), Number(r[1])])));
-    series = applyDaily(series, 'pageviews', new Map(rows.map((r) => [String(r[0]), Number(r[2])])));
+    series = applyClosedDays(series, 'visitors', new Map(rows.map((r) => [String(r[0]), Number(r[1])])), today);
+    series = applyClosedDays(series, 'pageviews', new Map(rows.map((r) => [String(r[0]), Number(r[2])])), today);
   });
 
   const file: AudienceFile = { version: 1, updatedAt: now.toISOString(), totals: computeTotals(series, now), sources, notMeasured: NOT_MEASURED, series };
@@ -355,7 +379,7 @@ async function audienceCmd() {
 
 async function utmCmd() {
   const rows = await posthogQuery(
-    "SELECT properties.utm_source, properties.utm_medium, properties.utm_campaign, properties.$pathname, count() FROM events WHERE event = '$pageview' AND properties.utm_campaign IS NOT NULL AND timestamp >= now() - INTERVAL 90 DAY GROUP BY 1, 2, 3, 4",
+    "SELECT properties.utm_source, properties.utm_medium, properties.utm_campaign, properties.$pathname, count() FROM events WHERE event = '$pageview' AND properties.utm_campaign IS NOT NULL AND timestamp >= now() - INTERVAL 90 DAY GROUP BY 1, 2, 3, 4 LIMIT 10000",
   );
   if (rows == null) {
     console.log('::warning::audience utm: POSTHOG_PERSONAL_API_KEY / POSTHOG_PROJECT_ID not set — utmClicks in public/_social/history.json stays 0 and is NOT a measurement');
