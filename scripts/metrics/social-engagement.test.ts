@@ -333,5 +333,7 @@ describe('weekly history (charts on /metrics/)', () => {
   it('a 0 archived for a week whose links carried no tag of ours becomes not measured', () => {
     const w = (clicks: number | null) => ({ week: '2026-W46', start: '2026-11-09', bluesky: { posts: 28, interactions: 2, clicks }, telegram: { posts: 40, clicks } });
     expect(mergeHistory([w(0)], [w(null)])).toEqual([w(null)]);
+    // Also when this run did not read that week again.
+    expect(mergeHistory([w(0)], [])).toEqual([w(null)]);
   });
 });

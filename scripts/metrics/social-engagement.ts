@@ -427,18 +427,23 @@ export function weekTotals(
 
 /** Fresh weeks replace the archived ones; a channel measured before stays if today's run could not measure it. */
 export function mergeHistory(prev: readonly SocialWeekTotals[], fresh: readonly SocialWeekTotals[]): SocialWeekTotals[] {
+  // A week the links were not tagged in stays unmeasured, whatever an earlier run
+  // archived; that covers the weeks no run reads again, not only the fresh ones.
+  const untagged = (w: SocialWeekTotals): SocialWeekTotals => (w.week >= LINKS_TAGGED_FROM ? w : {
+    ...w,
+    bluesky: w.bluesky && { ...w.bluesky, clicks: null },
+    telegram: w.telegram && { ...w.telegram, clicks: null },
+  });
   const by = new Map(prev.map((w) => [w.week, w]));
   for (const w of fresh) {
     const old = by.get(w.week);
-    // A week the links were not tagged in stays unmeasured, whatever an earlier run archived.
-    const clicks = (now: number | null, before: number | null | undefined) => (w.week < LINKS_TAGGED_FROM ? null : now ?? before ?? null);
     by.set(w.week, {
       ...w,
-      bluesky: w.bluesky ? { ...w.bluesky, clicks: clicks(w.bluesky.clicks, old?.bluesky?.clicks) } : old?.bluesky ?? null,
-      telegram: w.telegram ? { ...w.telegram, clicks: clicks(w.telegram.clicks, old?.telegram?.clicks) } : old?.telegram ?? null,
+      bluesky: w.bluesky ? { ...w.bluesky, clicks: w.bluesky.clicks ?? old?.bluesky?.clicks ?? null } : old?.bluesky ?? null,
+      telegram: w.telegram ? { ...w.telegram, clicks: w.telegram.clicks ?? old?.telegram?.clicks ?? null } : old?.telegram ?? null,
     });
   }
-  return [...by.values()].sort((a, b) => a.week.localeCompare(b.week));
+  return [...by.values()].map(untagged).sort((a, b) => a.week.localeCompare(b.week));
 }
 
 // ── Weekly summary (pure) ────────────────────────────────────────────────
