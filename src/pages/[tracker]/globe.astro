@@ -34,7 +34,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const dataUrl = `${basePath}api/data/${config.slug}.json`;
 const missionUrl = data.missionTrajectory ? `${basePath}api/mission/${config.slug}.json` : undefined;
 ---
-<BaseLayout title={`3D Intelligence Globe — ${config.shortName}`} trackerSlug={config.slug}>
+<BaseLayout title={`3D Intelligence Globe — ${config.shortName}`} trackerSlug={config.slug} menu={false}>
   <main id="main-content">
   {/* The page had no <h1> at all (A11Y-06); the globe is the heading's
       content, so it is visually hidden. Same words as the <title>. */}

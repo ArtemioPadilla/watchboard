@@ -18,7 +18,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 // /api/cards/{slug}.json and merged in by useTrackerDetail.
 const payload = homepagePayload(trackers, 'es');
 ---
-<BaseLayout title={home.title} description={home.description} locale="es">
+<BaseLayout title={home.title} description={home.description} locale="es" menu={false}>
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={jsonLd({
       "@context": "https://schema.org",

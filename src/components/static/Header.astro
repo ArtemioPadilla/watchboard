@@ -2,9 +2,8 @@
 import type { Meta } from '../../lib/schemas';
 import type { NavSection } from '../../lib/tracker-config';
 import FreshnessBadge from '../islands/FreshnessBadge.tsx';
-import { t, navLabel, localePrefix, type Locale } from '../../i18n/translations';
+import { t, navLabel, type Locale } from '../../i18n/translations';
 import { fallbackLang } from '../../lib/fallback-lang';
-import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
   meta: Meta;
@@ -34,12 +33,12 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const globeHref = trackerSlug ? `${basePath}${trackerSlug}/globe/` : `${basePath}globe/`;
 const aboutHref = trackerSlug ? `${basePath}${trackerSlug}/about/` : `${basePath}about/`;
 ---
+{/* The tracker's own bar, under the site menu (SiteHeader.astro): its state and its sections. */}
 <header class="site-header">
   <div class="header-inner">
     <div class="header-left">
-      <a class="home-link" href={`${basePath}${localePrefix(locale)}`} title={t('header.home', locale)}><img class="home-mark" src={`${basePath}favicon-small.svg`} alt="Watchboard" width="20" height="20"></a>
-      <span class="header-sep">&middot;</span>
-      {!pausedNote && <span class="live-dot"></span>}
+      {/* A closed story is not live. */}
+      {!pausedNote && !closed && <span class="live-dot"></span>}
       <span class="header-title" title={pausedNote} data-paused={pausedNote ? 'true' : undefined}><strong>{statusLabel}</strong> &mdash; <span lang={fallbackLang(locale, englishMeta)}>{meta.operationName}</span></span>
       <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} closed={closed} client:load />
     </div>
@@ -50,7 +49,6 @@ const aboutHref = trackerSlug ? `${basePath}${trackerSlug}/about/` : `${basePath
       ))}
       {globeEnabled && <a class="nav-btn globe-nav-btn" href={globeHref}>{t('header.3dGlobe', locale)}</a>}
       <a class="nav-btn about-nav-btn" href={aboutHref}>{t('header.about', locale)}</a>
-      <LanguageSwitcher locale={locale} class="header-lang" />
     </nav>
   </div>
 </header>

@@ -13,7 +13,6 @@ const en = {
   'header.unclassified': 'UNCLASSIFIED',
   'header.osint': 'OPEN SOURCE INTELLIGENCE',
   'header.fouo': 'FOUO',
-  'header.home': 'Watchboard Home',
 
   // Status labels
   'status.active': 'ACTIVE',
@@ -333,6 +332,8 @@ const en = {
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': 'Today',
+  'menu.topics': 'Topics',
+  'menu.map': 'Map',
   'menu.search': 'Search',
 
   // Footer
@@ -1048,7 +1049,6 @@ const es: TranslationKeys = {
   'header.unclassified': 'NO CLASIFICADO',
   'header.osint': 'INTELIGENCIA DE FUENTES ABIERTAS',
   'header.fouo': 'USO OFICIAL',
-  'header.home': 'Inicio Watchboard',
 
   'status.active': 'ACTIVO',
   'status.historical': 'HISTÓRICO',
@@ -1354,6 +1354,8 @@ const es: TranslationKeys = {
   // Site menu (site-menu.ts)
   'menu.label': 'Sitio',
   'menu.today': 'Hoy',
+  'menu.topics': 'Temas',
+  'menu.map': 'Mapa',
   'menu.search': 'Buscar',
 
   'footer.rssFeed': 'Fuente RSS',
@@ -2056,7 +2058,6 @@ const fr: TranslationKeys = {
   'header.unclassified': 'NON CLASSIFIÉ',
   'header.osint': 'RENSEIGNEMENT DE SOURCES OUVERTES',
   'header.fouo': 'USAGE OFFICIEL',
-  'header.home': 'Accueil Watchboard',
 
   'status.active': 'ACTIF',
   'status.historical': 'HISTORIQUE',
@@ -2362,6 +2363,8 @@ const fr: TranslationKeys = {
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': "Aujourd'hui",
+  'menu.topics': 'Sujets',
+  'menu.map': 'Carte',
   'menu.search': 'Rechercher',
 
   'footer.rssFeed': 'Flux RSS',
@@ -3064,7 +3067,6 @@ const pt: TranslationKeys = {
   'header.unclassified': 'NÃO CLASSIFICADO',
   'header.osint': 'INTELIGÊNCIA DE FONTES ABERTAS',
   'header.fouo': 'USO OFICIAL',
-  'header.home': 'Início Watchboard',
 
   'status.active': 'ATIVO',
   'status.historical': 'HISTÓRICO',
@@ -3370,6 +3372,8 @@ const pt: TranslationKeys = {
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': 'Hoje',
+  'menu.topics': 'Temas',
+  'menu.map': 'Mapa',
   'menu.search': 'Buscar',
 
   'footer.rssFeed': 'Feed RSS',
@@ -4186,6 +4190,12 @@ export function navLabel(label: string, locale: Locale): string {
   const key = `nav.${label.trim().toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')}`;
   if (!(key in en)) return label;
   return t(key as keyof TranslationKeys, locale);
+}
+
+/** A domain's name for running text and headings: "Human rights", "Gobierno". The badge is `domainLabel`. */
+export function domainName(domain: string, locale: Locale): string {
+  const s = domainLabel(domain, locale).toLocaleLowerCase(locale);
+  return s.charAt(0).toLocaleUpperCase(locale) + s.slice(1);
 }
 
 /** Domain badge text ("CONFLICT" → "CONFLICTO"), falling back to the raw domain. */

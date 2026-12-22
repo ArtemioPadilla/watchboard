@@ -51,8 +51,6 @@ import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
 import SearchFacets from './SearchFacets.astro';
-import { languageLinks, primaryAlternate } from '../../lib/language-links';
-import { getSeoIndex } from '../../lib/seo-index';
 import { dashboardDescription, dashboardFaqAnswers } from '../../lib/dashboard-seo';
 import { resolveMapProfile } from '../../lib/map-profile';
 
@@ -155,10 +153,6 @@ const temporalLabel = config.temporal === 'historical'
 /** Open topic: its figures can go out of date. A closed one's do not (plan 0.3). */
 const live = isLiveTracker(config.temporal === 'historical', config.endDate, new Date().toISOString().slice(0, 10));
 const statusLabel = `${temporalLabel} ${statusText.domains[config.domain || ''] || statusText.fallback}`;
-
-// The mobile header has room for one language link (the desktop header lists all).
-const alternate = primaryAlternate(languageLinks({ pathname: Astro.url.pathname, basePath, localizedSlugs: getSeoIndex().localizedSlugs }));
-const mobileLanguageLink = alternate ? { href: alternate.href, locale: alternate.locale, name: alternate.name } : undefined;
 
 const TITLE_SUFFIX: Record<Locale, string> = {
   en: 'Intel Dashboard',
@@ -310,7 +304,6 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
       endDate={config.endDate}
       clocks={config.globe?.clocks}
       militaryTabs={config.militaryTabs}
-      languageLink={mobileLanguageLink}
     />
     </div>
   </div>

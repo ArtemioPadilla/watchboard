@@ -19,7 +19,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☐ |
 | 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☑ |
 | 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☑ |
-| 10 | 1.4 · Menú común | 1.3 | ☐ |
+| 10 | 1.4 · Menú común | 1.3 | ☑ |
 | 11 | 1.5 · Portada con la edición primero | 1.3, 1.4 | ☐ |
 | 12 | 0.4 · Llenar fuentes y poner al día secciones | 0.2 | ☐ |
 | 13 | 3.1 · Página de evento | 1.2, 1.4 | ☐ |
@@ -117,6 +117,7 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - **Cómo quedó.** En inglés el titular abre la página del evento; en español abre el tema, porque las páginas de evento aún no existen en español (3.2). Si la edición no es de hoy, la página lo dice y da la hora de la siguiente en el reloj del lector. Del briefing queda la primera frase de cada evento. Y cada página del sitio llevaba 24 KB con la lista de temas para los avisos: ahora se pide al abrir ese panel.
 
 **1.4 · Menú común.** `SiteHeader.astro` en todas las páginas: Hoy, Temas, Mapa, Buscar, idioma. Estaba en la fase 6; se adelanta porque sin él nadie llega a Hoy.
+- **Cómo quedó.** El menú lo pone `BaseLayout`, así que una página nueva lo trae sin pedirlo; solo la portada y el globo 3D, que llenan la pantalla, van sin él. Temas no existía fuera del globo: ahora es una página (`/topics/`, `/es/temas/`) con los 139 temas por campo, su titular de hoy y un filtro por nombre. Mapa lleva a la portada, donde está el globo. En los tableros el logo y los idiomas salían dos veces: la barra del tema queda en una línea, con su estado y sus secciones. Metodología, correcciones, cobertura, boletín, inserción, búsqueda y conexiones ya dicen a los buscadores que tienen versión en español.
 
 **1.5 · Portada con la edición primero.** La edición va en el HTML, encima del globo, y también es lo primero en el teléfono. El globo se queda, debajo. El recorrido guiado deja de abrirse solo.
 - Meta de la fase: visitas de una sola página en portada, de 62 a 50 % (30 días).
