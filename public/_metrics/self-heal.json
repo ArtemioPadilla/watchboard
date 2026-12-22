@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T13:48:54.975Z",
+  "updatedAt": "2026-12-22T14:49:17.095Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -22,11 +22,7 @@
   "problems": {
     "out:heavy-queue": {
       "since": "2026-12-20T00:51:42.334Z",
-      "detail": "heavy-queue: 2 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 43.3 h ago)"
-    },
-    "wf:update-data.yml": {
-      "since": "2026-12-21T14:38:58.505Z",
-      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Fail when the night's data was held back\": bukele-fund-families-salvadoran-soldiers-haiti-police-consolidate: reports deaths but best source is tier 3 and 1 independent source of tier ≤ 3: needs one tier"
+      "detail": "heavy-queue: 2 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 44.3 h ago)"
     }
   },
   "resolved": [
@@ -53,6 +49,12 @@
       "since": "2026-12-20T22:11:38.650Z",
       "at": "2026-12-21T22:49:15.759Z",
       "detail": "translations (translate-data.yml) failing: 2 failed runs in a row at \"Translate strings (session 1)\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
+    },
+    {
+      "key": "wf:update-data.yml",
+      "since": "2026-12-21T14:38:58.505Z",
+      "at": "2026-12-22T14:49:17.095Z",
+      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Fail when the night's data was held back\": bukele-fund-families-salvadoran-soldiers-haiti-police-consolidate: reports deaths but best source is tier 3 and 1 independent source of tier ≤ 3: needs one tier"
     }
   ],
   "failures": {
