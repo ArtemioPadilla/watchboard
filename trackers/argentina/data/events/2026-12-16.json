@@ -4,44 +4,27 @@
     "year": "Dec 16, 2026",
     "title": "IMF approves $900 million release for Argentina, urges return to debt markets",
     "type": "economic",
-    "detail": "Reuters reported on 16 December 2026 that the International Monetary Fund approved the release of $900 million for Argentina and urged the country to return to global debt markets. The figure and the IMF statement could not be confirmed from the cited post or an IMF primary source, so the event is marked unverified.",
+    "detail": "The IMF Executive Board approved the third review of Argentina's Extended Fund Facility on 15 December 2026, releasing about US$900 million immediately. It granted a waiver for the missed end-June primary fiscal balance target, noted Argentina substantially exceeded its end-June net reserves target, and urged a return to international debt markets. The funds help cover the roughly US$4 billion bond payment due January 9.",
     "sources": [
-      {
-        "name": "Reuters (Bluesky post)",
-        "tier": 2,
-        "url": "https://bsky.app/profile/reuters.com/post/3n4r775zekb2l",
-        "pole": "western"
-      }
+      { "name": "Buenos Aires Times", "tier": 2, "url": "https://batimes.com.ar/news/economy/imf-approves-us900-million-argentina-payment-despite-fiscal-miss.phtml", "pole": "western" },
+      { "name": "Buenos Aires Herald", "tier": 3, "url": "https://buenosairesherald.com/economics/imf-unlocks-us900-million-for-argentina-following-board-approval", "pole": "western" },
+      { "name": "Reuters (Bluesky post)", "tier": 2, "url": "https://bsky.app/profile/reuters.com/post/3n4r775zekb2l", "pole": "western" }
     ],
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only a social-media post (tier 4) is cited; no tier 1-2 article or IMF release was opened to confirm the figure.",
-    "media": [
-      {
-        "type": "image",
-        "url": "https://bsky.app/profile/reuters.com/post/3n4r775zekb2l",
-        "thumbnail": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibl5cibo6e7epl3pomyqeu7pkvb6yo7zg6q3wf2o4syej5yycrepy",
-        "caption": "Reuters on Bluesky",
-        "source": "bsky.app"
-      }
-    ]
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Two press sources read; IMF primary release not opened."
   },
   {
     "id": "argentina-technical-recession-q3-2026",
     "year": "Dec 16, 2026",
     "title": "Argentina enters technical recession as Q3 GDP falls 1.6%",
     "type": "economic",
-    "detail": "El Financiero reported on 16 December 2026 that Argentina entered a technical recession after GDP fell 1.6% in the third quarter of 2026. The figure could not be checked against INDEC or the original article, so the event is marked unverified.",
+    "detail": "INDEC's 16 December 2026 release showed GDP fell 1.6% quarter-on-quarter in the third quarter, after a 1% contraction in the second, confirming a technical recession. Output was 1.3% lower than a year earlier and about 1% higher over the first nine months of 2026.",
     "sources": [
-      {
-        "name": "El Financiero (via Google News)",
-        "tier": 4,
-        "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQT0Qta2ZpRmdwNFZBY01SYlZfQ3pMb1JRaGpVYlEzSlZpWFpCaXVjZkwyRWlRMTQwbldNQzlMNk5xX1lKc0gzVTNRWVZuR1ozQWF4NnIwS0F5d3hJQnFjM01sLUR1X3piR18tenU4b29VZmVxdkgtSkpVZFcycU45dk9GUVVObktxeHpadERrVWtkb2t6TzBRZXBmT1AxVFNNSEExT0VuSW04M0JTeDNtYk4xQi1KT013VkZBR2h0OE1pdUcxX3pkQU5jWFBSVzQ3bE1McmpGY2lZc2V1?oc=5",
-        "pole": "western"
-      }
+      { "name": "Anadolu Agency", "tier": 2, "url": "https://aa.com.tr/en/americas/argentina-enters-recession-as-gdp-shrinks-16-in-q3/4162600", "pole": "international" },
+      { "name": "Buenos Aires Herald", "tier": 3, "url": "https://buenosairesherald.com/economics/recession-is-now-official-gdp-fell-1-6-in-the-third-quarter", "pole": "western" }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) could be cited; the original article could not be opened and no INDEC release was checked.",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Two press sources read; INDEC page not opened.",
     "media": []
   }
 ]

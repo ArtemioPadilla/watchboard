@@ -1422,6 +1422,42 @@
       ],
       "recordedAt": "2026-12-20T17:33:44Z",
       "recordedBy": "nightly"
+    },
+    {
+      "id": "st-67f6cfc688b6",
+      "subject": "local:bank-of-russia",
+      "property": "policyRate",
+      "value": {
+        "type": "quantity",
+        "amount": 14,
+        "unit": "percent"
+      },
+      "validFrom": "2026-12-18",
+      "sources": [
+        {
+          "url": "https://interfax.com/newsroom/top-stories/120406/",
+          "name": "Interfax",
+          "tier": 3,
+          "tracker": "russia",
+          "eventId": "russia-bank-of-russia-holds-key-rate-14-2026-12-18"
+        },
+        {
+          "url": "https://www.cbr.ru/eng/press/event/?id=33084",
+          "name": "Bank of Russia",
+          "tier": 1,
+          "tracker": "russia",
+          "eventId": "russia-bank-of-russia-holds-key-rate-14-2026-12-18"
+        },
+        {
+          "url": "https://tass.com/economy/2237755",
+          "name": "TASS",
+          "tier": 2,
+          "tracker": "russia",
+          "eventId": "russia-bank-of-russia-holds-key-rate-14-2026-12-18"
+        }
+      ],
+      "recordedAt": "2026-12-22T05:35:31Z",
+      "recordedBy": "nightly"
     }
   ]
 }

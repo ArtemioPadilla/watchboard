@@ -1,19 +1,19 @@
 [
   {
     "id": "us-gdp-q1-2026-advance",
-    "label": "US GDP Q3 2026 (Advance Estimate)",
-    "value": "+3.4%",
+    "label": "US GDP Q3 2026 (Second Estimate)",
+    "value": "+4.3%",
     "color": "green",
-    "source": "BEA GDP Advance Estimate, Q3 2026 (released October 29, 2026)",
+    "source": "BEA GDP Second Estimate, Q3 2026 (released November 25, 2026)",
     "contested": false,
-    "delta": "+1.2pp vs Q2 (+2.2%)",
-    "deltaNote": "OCT 29: Q3 advance GDP +3.4% annualized vs ~3.2% consensus; Q2 now shown at +2.2%. Next revision Nov 25. Prior: Q2 second estimate +1.5% (Aug 26).",
+    "delta": "+0.9pp vs advance estimate (+3.4%)",
+    "deltaNote": "NOV 25: Q3 second estimate revised up to +4.3% annualized from +3.4% advance, on investment (software) and goods spending; Q2 +2.2%. Third estimate due Dec 23.",
     "trend": "up",
-    "lastUpdated": "2026-10-29T12:30:00Z",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {
-      "value": 1.2,
+      "value": 0.9,
       "direction": "up",
-      "period": "since Q2 2026"
+      "period": "since advance estimate"
     }
   },
   {
@@ -191,12 +191,12 @@
   {
     "id": "boj-policy-rate",
     "label": "BOJ Policy Rate",
-    "value": "1.25%",
+    "value": "1.50%",
     "color": "blue",
-    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
+    "source": "Bank of Japan decision via Al Jazeera, 2026-12-18",
     "contested": false,
-    "trend": "down",
+    "trend": "up",
     "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"}
   }
 ]
