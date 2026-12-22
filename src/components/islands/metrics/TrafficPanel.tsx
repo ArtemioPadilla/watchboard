@@ -150,6 +150,8 @@ function WindowView({ w, file, win }: { w: WindowStats; file: TrafficFile; win: 
         <ListTable label="Sessions by source within each channel" head={['Channel · source', 'Sessions']} rows={w.channelDetail.map((d) => [`${d.group} · ${d.name}`, d.sessions])} />
       </details>
 
+      <details style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+        <summary style={{ cursor: 'pointer', minHeight: '24px' }}>Entry pages, top trackers and pages, languages, devices and countries</summary>
       <DepthTable
         label="Sessions by entry page type"
         captionText="The kind of page each session started on."
@@ -172,6 +174,7 @@ function WindowView({ w, file, win }: { w: WindowStats; file: TrafficFile; win: 
           ? <ListTable label="Country (GeoIP)" head={['Country', 'Sessions']} rows={counts(w.countries)} />
           : <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Country: not measured (no $geoip_country_code on events).</p>}
       </div>
+      </details>
     </>
   );
 }
@@ -205,7 +208,7 @@ export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | n
       testId="traffic-panel"
       title="Website traffic"
       subtitle={data.status === 'ok'
-        ? `Sessions from PostHog by channel, entry page and depth. ${updated} A dash is "not measured", never zero.`
+        ? `Sessions (the visits of the chart above) from PostHog by channel, entry page and depth. ${updated} A dash is "not measured", never zero.`
         : `Not measured: ${data.reason ?? 'no PostHog numbers'}. ${updated}`}
     >
       {data.status === 'ok' && w && (
@@ -218,6 +221,9 @@ export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | n
         </>
       )}
 
+      {(data.events || data.outboundClicks) && (
+        <details style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.75rem' }}>
+          <summary style={{ cursor: 'pointer', minHeight: '24px' }}>What visitors do: custom events and outbound clicks</summary>
       {data.events && (
         <>
           <h3 style={subhead}>What visitors do (custom events)</h3>
@@ -230,6 +236,8 @@ export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | n
           head={['Domain', '7 d / 30 d']}
           rows={data.outboundClicks.byDomain.map((d) => [d.domain, `${fmtNum(d.d7)} / ${fmtNum(d.d30)}`])}
         />
+      )}
+        </details>
       )}
 
       {data.githubRepo && (

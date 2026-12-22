@@ -29,6 +29,8 @@ export interface AudienceFileLite {
   };
   sources: Record<string, string>;
   notMeasured: string[];
+  /** Running total by the day each star was given (audience.ts); absent in older files. */
+  starHistory?: { date: string; total: number }[];
   series: AudienceRowLite[];
 }
 export interface QuotaReadingLite {
@@ -60,6 +62,11 @@ export function sloStatus(s: StageStat): SloStatus {
 export function isStale(iso: string | undefined, now: Date, maxH: number): boolean {
   const t = iso ? Date.parse(iso) : NaN;
   return Number.isNaN(t) || now.getTime() - t > maxH * 3600_000;
+}
+
+/** The total at the end of each month that gained a star. */
+export function starMilestones(h: readonly { date: string; total: number }[]): { date: string; total: number }[] {
+  return h.filter((s, i) => i === h.length - 1 || h[i + 1].date.slice(0, 7) !== s.date.slice(0, 7));
 }
 
 /* ── Shared bits ── */
@@ -149,9 +156,8 @@ export function LatencyPanel({ data, now = new Date() }: { data: LatencyFile | n
 
 /* ── Audience (AUD-03 / O-02) ── */
 
-type SeriesKey = 'telegramMembers' | 'blueskyFollowers' | 'githubStars' | 'githubViews' | 'visitors';
+type SeriesKey = 'telegramMembers' | 'blueskyFollowers' | 'githubStars' | 'githubViews';
 const SERIES: { key: SeriesKey; label: string }[] = [
-  { key: 'visitors', label: 'Site visitors / day (PostHog)' },
   { key: 'githubViews', label: 'GitHub repo views / day' },
   { key: 'blueskyFollowers', label: 'Bluesky followers' },
   { key: 'telegramMembers', label: 'Telegram members' },
@@ -184,6 +190,10 @@ function MiniLine({ rows, k, label }: { rows: AudienceRowLite[]; k: SeriesKey; l
             onMouseEnter={() => setHover(j)} onMouseLeave={() => setHover(null)} />
         ))}
       </svg>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: FONT_MONO, fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+        <span>{pts[0].date.slice(5)}: {pts[0].v.toLocaleString('en-US')}</span>
+        <span>{pts[pts.length - 1].date.slice(5)}: {pts[pts.length - 1].v.toLocaleString('en-US')}</span>
+      </div>
       {h && (
         <div style={{ position: 'absolute', top: -4, right: 0, fontFamily: FONT_MONO, fontSize: '0.62rem', color: 'var(--text-secondary)', background: 'var(--bg-card)', padding: '0 4px' }}>
           {h.date}: {h.v}
@@ -193,7 +203,7 @@ function MiniLine({ rows, k, label }: { rows: AudienceRowLite[]; k: SeriesKey; l
   );
 }
 
-export function AudiencePanel({ data }: { data: AudienceFileLite | null }) {
+export function AudiencePanel({ data, visits7d = null }: { data: AudienceFileLite | null; visits7d?: number | null }) {
   if (!data) {
     return (
       <Panel testId="audience-panel" title="Audience" subtitle="Not collected yet — public/_metrics/audience.json is written daily by the Daily Metrics workflow.">
@@ -204,7 +214,7 @@ export function AudiencePanel({ data }: { data: AudienceFileLite | null }) {
   const t = data.totals;
   const fmt = (v: number | null) => (v == null ? '—' : v.toLocaleString('en-US'));
   const tiles: [string, string, string?][] = [
-    ['Visitors, last 7 d', fmt(t.visitors7d), t.visitors7d == null ? data.sources.posthog : 'PostHog, distinct persons summed by day'],
+    ['Visits, last 7 d', fmt(visits7d), visits7d == null ? 'not measured' : 'the same count as the chart above'],
     ['Bluesky followers', fmt(t.blueskyFollowers)],
     ['Telegram members', fmt(t.telegramMembers), t.telegramMembers == null ? data.sources.telegram : undefined],
     ['GitHub stars', fmt(t.githubStars)],
@@ -232,6 +242,11 @@ export function AudiencePanel({ data }: { data: AudienceFileLite | null }) {
           </div>
         ))}
       </div>
+      {data.starHistory && data.starHistory.length > 1 && (
+        <p style={{ margin: '0.75rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+          GitHub stars since the first, {data.starHistory[0].date}: {starMilestones(data.starHistory).map((s) => `${s.date.slice(0, 7)} ${s.total}`).join(' · ')}.
+        </p>
+      )}
       <details style={{ marginTop: '1rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
         <summary style={{ cursor: 'pointer' }}>Table view and sources</summary>
         <div style={{ overflowX: 'auto' }}>
