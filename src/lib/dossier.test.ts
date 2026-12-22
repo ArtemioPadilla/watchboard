@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  reverseGeocode, countryFacts, trackersForCountry, eventsNear, buildDossier, haversineKm, geocodeKey,
+  reverseGeocode, countryFacts, trackersForCountry, eventsNear, buildDossier, withIndex, haversineKm, geocodeKey,
   parseNominatim, parseWikidataFacts, parseWikipediaSummary, wikipediaTitle, wikipediaExtract, countryFactsQuery,
   _internal, NOMINATIM_URL, WIKIDATA_SPARQL_URL, WIKIPEDIA_SUMMARY_URL, nearbyHref, NEARBY_ZOOM,
 } from './dossier';
@@ -119,8 +119,8 @@ describe('buildDossier', () => {
     expect(d.place?.countryCode).toBe('IQ');
     expect(d.facts?.capital).toBe('Baghdad');
     expect(d.extract).toBe('Iraq is a country in West Asia.');
-    expect(d.trackers.map(t => t.slug)).toEqual(['iran-conflict', 'iraq-history']);
-    expect(d.nearby[0].id).toBe('a');
+    expect(d.trackers!.map(t => t.slug)).toEqual(['iran-conflict', 'iraq-history']);
+    expect(d.nearby![0].id).toBe('a');
     expect(d.degraded).toEqual([]);
     expect(d.fetchedAt).toBe(9);
   });
@@ -136,6 +136,21 @@ describe('buildDossier', () => {
     expect(d.place?.country).toBe('Iraq');
     expect(d.trackers).toHaveLength(2);
     expect(d.nearby).toHaveLength(1);
+  });
+
+  it('does not say "none here" before the site\'s own index is read, and completes itself when it arrives', async () => {
+    const f = fetchFor({});
+    const deps = { fetchImpl: f.impl, geocodeCache: null, factsCache: null, extractCache: null, limiter: noWait, wikidataLimiter: noWait };
+    const early = await buildDossier(33.31, 44.37, { trackers: null, points: null, countryCode: 'IQ' }, deps);
+    expect(early.trackers).toBeNull();
+    expect(early.nearby).toBeNull();
+    const failed = withIndex(early, { trackers: null, points: null, failed: true });
+    expect(failed.degraded).toContain('index');
+    const late = withIndex(early, { trackers: TRACKERS, points: POINTS });
+    expect(late.trackers!.map((t) => t.slug)).toEqual(['iran-conflict', 'iraq-history']);
+    expect(late.nearby).toHaveLength(1);
+    expect(late.degraded).not.toContain('index');
+    expect(withIndex(early, { trackers: [], points: [] })).toMatchObject({ trackers: [], nearby: [] });
   });
 
   it('with nothing resolvable still returns nearby events', async () => {
@@ -163,7 +178,7 @@ describe('E4 review fixes', () => {
     expect(calls.some(u => u.startsWith(NOMINATIM_URL))).toBe(false);
     expect(d.place?.countryCode).toBe('IQ');
     expect(d.degraded).not.toContain('geocode');
-    expect(d.trackers.map(t => t.slug)).toEqual(['iran-conflict', 'iraq-history']);
+    expect(d.trackers!.map(t => t.slug)).toEqual(['iran-conflict', 'iraq-history']);
   });
 
   it('merges Wikidata rows deterministically instead of trusting the first row', () => {

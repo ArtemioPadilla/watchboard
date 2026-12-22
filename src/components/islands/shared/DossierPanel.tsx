@@ -42,6 +42,8 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
   }, [onClose]);
   const place = dossier?.place;
   const facts = dossier?.facts;
+  // Not read yet, or not to be had: neither is "none here".
+  const unread = <div className="dossier-note">{t(dossier?.degraded.includes('index') ? 'dossier.noIndex' : 'dossier.loading', locale)}</div>;
   const title = place?.city && place.country ? `${place.country} · ${place.city}` : place?.country ?? (facts?.name ?? t('dossier.unknownPlace', locale));
 
   return (
@@ -82,8 +84,8 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
           ) : null}
 
           <section className="dossier-section">
-            <h4>{t('dossier.trackers', locale)} · {dossier.trackers.length}</h4>
-            {dossier.trackers.length === 0 ? (
+            <h4>{t('dossier.trackers', locale)}{dossier.trackers && ` · ${dossier.trackers.length}`}</h4>
+            {!dossier.trackers ? unread : dossier.trackers.length === 0 ? (
               <div className="dossier-note">{t('dossier.noTrackers', locale)}</div>
             ) : (
               <ul className="dossier-list">
@@ -102,8 +104,8 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
           </section>
 
           <section className="dossier-section">
-            <h4>{t('dossier.nearby', locale)} · {dossier.nearby.length}</h4>
-            {dossier.nearby.length === 0 ? (
+            <h4>{t('dossier.nearby', locale)}{dossier.nearby && ` · ${dossier.nearby.length}`}</h4>
+            {!dossier.nearby ? unread : dossier.nearby.length === 0 ? (
               <div className="dossier-note">{t('dossier.noNearby', locale)}</div>
             ) : (
               <ul className="dossier-list">

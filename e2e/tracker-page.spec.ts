@@ -44,6 +44,18 @@ test.describe("A topic's page", () => {
     await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('sec-economic')!.getBoundingClientRect().top))).toBeLessThan(200);
   });
 
+  test('an address keeps the reader at its section while the page loads, not after they go on without a gesture', async ({ page }) => {
+    await page.goto('./iran-conflict/#map', { waitUntil: 'load' });
+    // What a screen reader does to follow its reader: no wheel, key or touch.
+    // The page used to pull back to the map up to three times.
+    await page.evaluate(() => document.getElementById('sec-timeline')!.scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('#sec-timeline')).toBeInViewport();
+    for (let i = 0; i < 6; i++) {
+      await page.waitForTimeout(400);
+      await expect(page.locator('#sec-timeline')).toBeInViewport({ timeout: 100 });
+    }
+  });
+
   test('links its page about itself and the globe', async ({ page }) => {
     await page.goto('./iran-conflict/');
     await expect(page.locator('.topic-about a')).toHaveAttribute('href', /\/iran-conflict\/about\/$/);

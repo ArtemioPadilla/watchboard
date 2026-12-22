@@ -43,6 +43,25 @@ test.describe('Place dossier (E4)', () => {
     await expect(panel).toHaveCount(0);
   });
 
+  test('while the site\'s own list is on its way the dossier says so, and completes itself when it arrives', async ({ page }) => {
+    let deliver = () => {};
+    const held = new Promise<void>((r) => { deliver = r; });
+    await page.route('**/api/geo-index.json', async (route) => { await held; await route.continue(); });
+    await page.goto('./iran-conflict/?lat=33.3&lon=44.4&zoom=6');
+    const map = page.locator('.leaflet-container:visible').first();
+    await expect(map).toBeVisible({ timeout: 30_000 });
+    await map.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    await map.click({ button: 'right', position: { x: 300, y: 200 } });
+
+    // The place is known before the list: no "none here" in the meantime.
+    const panel = page.getByTestId('dossier-panel');
+    await expect(page.getByTestId('dossier-title')).toContainText('Iraq', { timeout: 15_000 });
+    await expect(panel).not.toContainText(/No tracker covers|No curated events/);
+    deliver();
+    await expect(panel.locator('.dossier-list a.dossier-link').first()).toBeVisible({ timeout: 30_000 });
+  });
+
   test('a failing geocoder degrades honestly instead of hiding the panel', async ({ page }) => {
     await page.route('https://nominatim.openstreetmap.org/**', route => route.fulfill({ status: 503, body: 'down' }));
     await page.goto('./iran-conflict/?lat=33.3&lon=44.4&zoom=6');
