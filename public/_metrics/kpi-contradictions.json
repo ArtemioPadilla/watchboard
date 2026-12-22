@@ -1,11 +1,32 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T14:37:50.563Z",
+  "generatedAt": "2026-12-22T14:45:00.601Z",
   "windowDays": 45,
   "trackersChecked": 83,
   "kpisChecked": 1070,
-  "count": 2,
+  "count": 3,
   "contradictions": [
+    {
+      "tracker": "china-tech-revolution",
+      "kpiId": "china-ai-chip-domestic-share-2026",
+      "label": "China High-End AI Chip Domestic Market Share (2026E)",
+      "value": "~90%",
+      "kpiLastUpdated": "2026-08-31",
+      "kind": "percent",
+      "kpiFigures": [
+        "90%"
+      ],
+      "eventFigures": [
+        "2.1%",
+        "6.6%"
+      ],
+      "event": {
+        "id": "japan-chip-equipment-stocks-fall-us-export-curbs",
+        "date": "2026-12-21",
+        "title": "Japan chip-equipment stocks fall on worries over US export curbs on China"
+      },
+      "sentence": "Shares of Tokyo Electron and Kokusai Electric, chip equipment makers with high exposure to China, fell as much as 2.1% and 6.6% respectively, on concern that Japanese firms will come under pressure to limit shipments to China after the US Senate passed new export control legislation on advanced …"
+    },
     {
       "tracker": "ukraine",
       "kpiId": "western-aid-total",
@@ -47,27 +68,33 @@
       "sentence": "Zelensky said Canada has provided 5.62 billion euros ($6 billion) in budget support since the 2022 invasion, plus 3.28 billion euros ($3.5 billion) from proceeds of Russian assets frozen in Canada."
     }
   ],
-  "heroCount": 0,
-  "hero": [],
-  "statements": [
+  "heroCount": 1,
+  "hero": [
     {
-      "tracker": "japan",
-      "kpiId": "boj-policy-rate",
-      "label": "BOJ Policy Rate",
-      "value": "1.25%",
-      "kpiLastUpdated": "2026-12-21",
-      "statement": {
-        "subject": "local:bank-of-japan",
-        "property": "policyRate",
-        "value": "1.50%",
-        "validFrom": "2026-12-18",
-        "asOf": "2026-12-18",
-        "sources": [
-          "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
-        ]
+      "tracker": "ebola-outbreak",
+      "kpiId": "kpi-deaths-2026",
+      "label": "Deaths (2026 Outbreak)",
+      "value": "~6,800 deaths (Africa CDC, 19 Dec)",
+      "kpiLastUpdated": "2026-12-22",
+      "kind": "count",
+      "kpiFigures": [
+        "6,800 deaths"
+      ],
+      "eventFigures": [
+        "6,700 Deaths"
+      ],
+      "event": {
+        "id": "meta.hero",
+        "date": "2026-12-20",
+        "title": "Ebola Outbreak Tops 13,400 Confirmed Cases and 6,700 Deaths as WHO Chief Presses for a Truce in Eastern DRC"
       },
-      "newer": "kpi"
+      "sentence": "Ebola Outbreak Tops 13,400 Confirmed Cases and 6,700 Deaths as WHO Chief Presses for a Truce in Eastern DRC",
+      "newer": "kpi",
+      "heroGeneratedAt": "2026-12-20T14:24:37Z"
     }
   ],
-  "statementCount": 1
+  "casualtyCount": 0,
+  "casualties": [],
+  "statements": [],
+  "statementCount": 0
 }
