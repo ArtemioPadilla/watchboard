@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-22T17:55:05Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.arabnews.com/middle-east/israel-tells-nepal-changing-rules-in-syria-after-killing-peacekeepers-3017426",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
