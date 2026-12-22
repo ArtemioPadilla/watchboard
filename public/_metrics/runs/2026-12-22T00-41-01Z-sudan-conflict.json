@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T00:41:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sudan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://reliefweb.int/report/sudan/who-scales-emergency-health-response-violence-drives-mass-displacement-sudans-blue-nile-state",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
