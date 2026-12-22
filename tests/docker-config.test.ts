@@ -90,6 +90,15 @@ describe('tests/docker-smoke.sh', () => {
     expect(script).toMatch(/^run_mode "[^"]*" "\$\{READ_ONLY_FLAGS\[@\]\}"$/m);
   });
 
+  // The word it looked for ("hero") left the page with the rewrite of
+  // 2026-12-22, and no image was published until the next pull request that
+  // happened to touch a file the image depends on.
+  it("looks for something a topic's page still has", () => {
+    const marker = script.match(/^check "\/iran-conflict\/" 200 '([^']+)'/m)?.[1];
+    expect(marker).toBeTruthy();
+    expect(read('src/components/static/TrackerDashboard.astro')).toContain(marker!);
+  });
+
   it('fails when the image is far bigger than the site it serves', () => {
     expect(script).toMatch(/MAX_OVERHEAD_MB=/);
     expect(script).toMatch(/overhead_mb" -le "\$MAX_OVERHEAD_MB"/);
