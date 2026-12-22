@@ -329,4 +329,9 @@ describe('weekly history (charts on /metrics/)', () => {
     const w = (week: string, posts: number, clicks: number | null) => ({ week, start: '2026-12-07', bluesky: { posts, interactions: 0, clicks }, telegram: null });
     expect(mergeHistory([w('2026-W14', 38, null), w('2026-W51', 90, 5)], [w('2026-W51', 100, null)])).toEqual([w('2026-W14', 38, null), w('2026-W51', 100, 5)]);
   });
+
+  it('a 0 archived for a week whose links carried no tag of ours becomes not measured', () => {
+    const w = (clicks: number | null) => ({ week: '2026-W46', start: '2026-11-09', bluesky: { posts: 28, interactions: 2, clicks }, telegram: { posts: 40, clicks } });
+    expect(mergeHistory([w(0)], [w(null)])).toEqual([w(null)]);
+  });
 });

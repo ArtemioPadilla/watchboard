@@ -134,9 +134,9 @@ export interface TrafficHistoryFile {
  * Doing nothing on one page is not proof: 13 % of the visits from LinkedIn and
  * X do the same. Doing nothing on a machine identical to ten or more others,
  * most of which did nothing either, is what a crawler fleet looks like.
- * Measured on 2026-12-22 over 6,067 visits since April: it marks 36 % of all,
- * 76 % of "Google" visits from desktops (one Linux setup sends most of them
- * with a Google referrer) and none of CONTROL. Crawlers that scroll or click
+ * Measured on 2026-12-22 over 6,067 visits since April: it marks 33 % of all,
+ * 70 % of search visits (one Linux setup sends most of them with a Google
+ * referrer) and none of the control group (isControl). Crawlers that scroll or click
  * are not caught, so the count is a lower bound.
  */
 export const FLEET_MIN = 10;
