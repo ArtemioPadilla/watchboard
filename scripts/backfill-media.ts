@@ -13,7 +13,7 @@
  * thumbnails that are not images (the article page, an .html document) are
  * treated as missing, so re-running the script replaces them when the
  * article has a real og:image; otherwise they are left for the surfaces to
- * ignore (src/lib/media-utils.ts) and for scripts/check-thumbnails.ts to report.
+ * ignore (src/lib/media-utils.ts) and for validate-tracker-data.ts to report.
  */
 import fs from 'fs';
 import path from 'path';

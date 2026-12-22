@@ -89,6 +89,7 @@ const program = ts.createProgram(roots, options, host);
 for (const [name, v] of virtual) {
   const sf = program.getSourceFile(name);
   for (const d of [...program.getSyntacticDiagnostics(sf), ...program.getSemanticDiagnostics(sf)]) {
+    if (d.code === 6196 && String(d.messageText).includes("'ASTRO__")) continue; // a helper type the converter adds
     problems.push({ file: v.file, source: v.source, offset: v.toSource(d.start ?? 0), code: d.code, message: ts.flattenDiagnosticMessageText(d.messageText, '\n') });
   }
 }

@@ -80,7 +80,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | Variable | Used by | Files |
 |---|---|---|
 | `AGENT_OUTCOME` | CI scripts | `scripts/kpi-refresh-check.ts` |
-| `AI_PROVIDER` | CI scripts | `scripts/backfill-osint.ts`, `scripts/backfill.ts`, `scripts/update-data.ts` |
+| `AI_PROVIDER` | CI scripts | `scripts/backfill.ts`, `scripts/update-data.ts` |
 | `ALERTS_SECRET` | CI scripts | `scripts/ci/publish-alerts.ts` |
 | `ANTHROPIC_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/generate-social-queue.ts`, `scripts/hourly-triage.ts`, `scripts/update-data.ts` |
 | `ANTHROPIC_MODEL` | CI scripts | `scripts/lib/model.ts` |
@@ -142,7 +142,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `OG_EVENT_LIMIT` | site build | `src/lib/event-card.ts` |
 | `OG_PNG_TRUECOLOR` | site build | `src/lib/og-render-worker.mjs` |
 | `OPENAI_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/update-data.ts` |
-| `OPENAI_MODEL` | CI scripts | `scripts/backfill-osint.ts`, `scripts/backfill.ts`, `scripts/update-data.ts` |
+| `OPENAI_MODEL` | CI scripts | `scripts/backfill.ts`, `scripts/update-data.ts` |
 | `POSTHOG_API_HOST` | CI scripts | `scripts/metrics/audience.ts`, `scripts/metrics/social-engagement.ts` |
 | `POSTHOG_PERSONAL_API_KEY` | CI scripts | `scripts/metrics/audience.ts`, `scripts/metrics/social-engagement.ts` |
 | `POSTHOG_PROJECT_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/metrics/social-engagement.ts` |
@@ -187,7 +187,6 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `X_AUTO_MODE` | CI scripts | `scripts/post-social-queue.ts` |
 | `X_POSTING_ENABLED` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/post-social-queue.ts` |
 | `X_TEST_TEXT` | CI scripts | `scripts/x-check.ts` |
-| `YOUTUBE_API_KEY` | CI scripts | `scripts/backfill-youtube.ts` |
 | `YOUTUBE_CLIENT_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/youtube-publish.ts`, `scripts/youtube-oauth.ts` |
 | `YOUTUBE_CLIENT_SECRET` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/youtube-publish.ts`, `scripts/youtube-oauth.ts` |
 | `YOUTUBE_PRIVACY_STATUS` | CI scripts | `scripts/lib/youtube-publish.ts` |

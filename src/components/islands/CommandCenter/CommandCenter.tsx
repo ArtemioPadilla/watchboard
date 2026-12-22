@@ -311,7 +311,6 @@ function CommandCenterInner({
 
   useEffect(() => {
     setFollowedSlugs(loadFollows());
-    const stopFollows = onFollowsChange(setFollowedSlugs);
     setLocale(getPreferredLocale());
     setInterestsNudge(shouldShowInterestsNudge({
       discovered: getDiscoveredFeatures(),
@@ -329,7 +328,7 @@ function CommandCenterInner({
       setSidebarCollapsed(false);
     }
     setSidebarPrefApplied(true);
-    return stopFollows;
+    return onFollowsChange(setFollowedSlugs);
   }, []);
 
   useEffect(() => {

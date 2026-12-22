@@ -6,7 +6,7 @@
  * High impact = breaking, or a title that reports deaths. The bar = one
  * source of tier ≤ 2 or two independent sources of tier ≤ 3, tiers as the
  * fixed table allows them (`src/lib/event-verification.ts`). Run it after
- * `scripts/fix-aggregator-sources.ts`: until the tiers are corrected, a
+ * `scripts/settle-source-tiers.ts`: until the tiers are corrected, a
  * Google News link labelled tier 2 would count as a tier 2 source.
  *
  * Second rule (2026-12-19 audit, step 6 item 4): an event in a daily

@@ -1,20 +1,20 @@
 {
- "generatedAt": "2026-12-20",
+ "generatedAt": "2026-12-22",
  "summary": {
   "publishersLookedUp": 400,
-  "matched": 298,
-  "withCountry": 261,
-  "withOwnership": 151,
+  "matched": 302,
+  "withCountry": 266,
+  "withOwnership": 155,
   "withLean": 19,
-  "itemsShareMatched": 94.1,
-  "itemsShareWithLean": 8.3,
+  "itemsShareMatched": 91.4,
+  "itemsShareWithLean": 9.4,
   "requests": 0
  },
  "rows": [
   {
    "key": "reuters.com",
    "name": "Reuters",
-   "count": 4019,
+   "count": 4214,
    "hosts": [
     "reuters.com"
    ],
@@ -26,7 +26,7 @@
   {
    "key": "aljazeera.com",
    "name": "Al Jazeera",
-   "count": 3119,
+   "count": 3357,
    "hosts": [
     "aljazeera.com"
    ],
@@ -36,21 +36,9 @@
    "reason": "Al Jazeera: broadcaster, television station, news website"
   },
   {
-   "key": "bbc.co.uk",
-   "name": "BBC",
-   "count": 1916,
-   "hosts": [
-    "bbc.co.uk"
-   ],
-   "decision": "matched",
-   "qid": "Q9531",
-   "via": "website",
-   "reason": "BBC: public broadcaster, online newspaper without paywall"
-  },
-  {
    "key": "apnews.com",
    "name": "Associated Press",
-   "count": 1902,
+   "count": 1832,
    "hosts": [
     "apnews.com"
    ],
@@ -60,9 +48,21 @@
    "reason": "APNews.com: news website"
   },
   {
+   "key": "bbc.co.uk",
+   "name": "BBC",
+   "count": 1792,
+   "hosts": [
+    "bbc.co.uk"
+   ],
+   "decision": "matched",
+   "qid": "Q9531",
+   "via": "website",
+   "reason": "BBC: public broadcaster, online newspaper without paywall"
+  },
+  {
    "key": "g1.globo.com",
    "name": "g1 / Globo",
-   "count": 877,
+   "count": 879,
    "hosts": [
     "g1.globo.com"
    ],
@@ -74,7 +74,7 @@
   {
    "key": "jornada.com.mx",
    "name": "La Jornada",
-   "count": 800,
+   "count": 759,
    "hosts": [
     "jornada.com.mx"
    ],
@@ -86,7 +86,7 @@
   {
    "key": "nytimes.com",
    "name": "The New York Times",
-   "count": 641,
+   "count": 707,
    "hosts": [
     "nytimes.com"
    ],
@@ -96,33 +96,9 @@
    "reason": "The New York Times: daily newspaper, website"
   },
   {
-   "key": "theintercept.com",
-   "name": "The Intercept",
-   "count": 457,
-   "hosts": [
-    "theintercept.com"
-   ],
-   "decision": "matched",
-   "qid": "Q15725297",
-   "via": "website",
-   "reason": "The Intercept: magazine, news website, organization"
-  },
-  {
-   "key": "elfinanciero.com.mx",
-   "name": "El Financiero",
-   "count": 451,
-   "hosts": [
-    "elfinanciero.com.mx"
-   ],
-   "decision": "matched",
-   "qid": "Q42911288",
-   "via": "website",
-   "reason": "El Financiero: daily newspaper, news website, newspaper"
-  },
-  {
    "key": "theguardian.com",
    "name": "The Guardian",
-   "count": 427,
+   "count": 662,
    "hosts": [
     "theguardian.com"
    ],
@@ -132,93 +108,9 @@
    "reason": "The Guardian: daily newspaper, newspaper"
   },
   {
-   "key": "thehindu.com",
-   "name": "The Hindu",
-   "count": 413,
-   "hosts": [
-    "thehindu.com"
-   ],
-   "decision": "matched",
-   "qid": "Q926175",
-   "via": "website",
-   "reason": "The Hindu: newspaper"
-  },
-  {
-   "key": "lemonde.fr",
-   "name": "Le Monde",
-   "count": 378,
-   "hosts": [
-    "lemonde.fr"
-   ],
-   "decision": "matched",
-   "qid": "Q12461",
-   "via": "website",
-   "reason": "Le Monde: daily newspaper, online newspaper"
-  },
-  {
-   "key": "nbcnews.com",
-   "name": "NBC News",
-   "count": 373,
-   "hosts": [
-    "nbcnews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q2877626",
-   "via": "website",
-   "reason": "NBC News: online newspaper, television channel, specialty channel"
-  },
-  {
-   "key": "infobae.com",
-   "name": "Infobae",
-   "count": 322,
-   "hosts": [
-    "infobae.com"
-   ],
-   "decision": "matched",
-   "qid": "Q5915760",
-   "via": "website",
-   "reason": "infobae: website, online newspaper"
-  },
-  {
-   "key": "cbsnews.com",
-   "name": "CBS News",
-   "count": 309,
-   "hosts": [
-    "cbsnews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q861764",
-   "via": "website",
-   "reason": "Q861764: specialty channel, television production company"
-  },
-  {
-   "key": "washingtonpost.com",
-   "name": "The Washington Post",
-   "count": 293,
-   "hosts": [
-    "washingtonpost.com"
-   ],
-   "decision": "matched",
-   "qid": "Q166032",
-   "via": "website",
-   "reason": "The Washington Post: daily newspaper, newspaper, website"
-  },
-  {
-   "key": "npr.org",
-   "name": "NPR",
-   "count": 285,
-   "hosts": [
-    "npr.org"
-   ],
-   "decision": "matched",
-   "qid": "Q671510",
-   "via": "website",
-   "reason": "NPR: radio network, nonprofit corporation, public broadcaster"
-  },
-  {
    "key": "elpais.com",
    "name": "El País",
-   "count": 283,
+   "count": 589,
    "hosts": [
     "elpais.com"
    ],
@@ -255,79 +147,127 @@
    ]
   },
   {
-   "key": "middleeasteye.net",
-   "name": "Middle East Eye",
-   "count": 283,
+   "key": "lemonde.fr",
+   "name": "Le Monde",
+   "count": 559,
    "hosts": [
-    "middleeasteye.net"
+    "lemonde.fr"
    ],
    "decision": "matched",
-   "qid": "Q18085829",
+   "qid": "Q12461",
    "via": "website",
-   "reason": "Middle East Eye: online newspaper"
+   "reason": "Le Monde: daily newspaper, online newspaper"
   },
   {
-   "key": "eluniversal.com.mx",
-   "name": "El Universal",
-   "count": 271,
+   "key": "thehindu.com",
+   "name": "The Hindu",
+   "count": 519,
    "hosts": [
-    "eluniversal.com.mx"
+    "thehindu.com"
    ],
    "decision": "matched",
-   "qid": "Q1321495",
+   "qid": "Q926175",
    "via": "website",
-   "reason": "El Universal: daily newspaper, news website, newspaper"
+   "reason": "The Hindu: newspaper"
   },
   {
-   "key": "cnbc.com",
-   "name": "CNBC",
-   "count": 270,
+   "key": "theintercept.com",
+   "name": "The Intercept",
+   "count": 458,
    "hosts": [
-    "cnbc.com"
+    "theintercept.com"
    ],
    "decision": "matched",
-   "qid": "Q1023912",
+   "qid": "Q15725297",
    "via": "website",
-   "reason": "CNBC: business channel, specialty channel, cable channel"
+   "reason": "The Intercept: magazine, news website, organization"
   },
   {
-   "key": "scmp.com",
-   "name": "South China Morning Post",
-   "count": 262,
+   "key": "washingtonpost.com",
+   "name": "The Washington Post",
+   "count": 433,
    "hosts": [
-    "scmp.com"
+    "washingtonpost.com"
    ],
    "decision": "matched",
-   "qid": "Q1198574",
+   "qid": "Q166032",
    "via": "website",
-   "reason": "South China Morning Post: daily newspaper, online newspaper"
+   "reason": "The Washington Post: daily newspaper, newspaper, website"
   },
   {
-   "key": "dw com",
-   "name": "DW.com",
-   "count": 252,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q116424635",
-   "via": "name",
-   "reason": "Deutsche Welle.com: website"
-  },
-  {
-   "key": "timesofindia.indiatimes.com",
-   "name": "The Times of India",
-   "count": 223,
+   "key": "elfinanciero.com.mx",
+   "name": "El Financiero",
+   "count": 425,
    "hosts": [
-    "timesofindia.indiatimes.com"
+    "elfinanciero.com.mx"
    ],
    "decision": "matched",
-   "qid": "Q46807",
+   "qid": "Q42911288",
    "via": "website",
-   "reason": "The Times of India: newspaper"
+   "reason": "El Financiero: daily newspaper, news website, newspaper"
+  },
+  {
+   "key": "folha.com",
+   "name": "folha.com",
+   "count": 422,
+   "hosts": [
+    "folha.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "infobae.com",
+   "name": "Infobae",
+   "count": 396,
+   "hosts": [
+    "infobae.com"
+   ],
+   "decision": "matched",
+   "qid": "Q5915760",
+   "via": "website",
+   "reason": "infobae: website, online newspaper"
+  },
+  {
+   "key": "nbcnews.com",
+   "name": "NBC News",
+   "count": 353,
+   "hosts": [
+    "nbcnews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q2877626",
+   "via": "website",
+   "reason": "NBC News: online newspaper, television channel, specialty channel"
+  },
+  {
+   "key": "npr.org",
+   "name": "NPR",
+   "count": 331,
+   "hosts": [
+    "npr.org"
+   ],
+   "decision": "matched",
+   "qid": "Q671510",
+   "via": "website",
+   "reason": "NPR: radio network, nonprofit corporation, public broadcaster"
+  },
+  {
+   "key": "cbsnews.com",
+   "name": "CBS News",
+   "count": 312,
+   "hosts": [
+    "cbsnews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q861764",
+   "via": "website",
+   "reason": "Q861764: specialty channel, television production company"
   },
   {
    "key": "cnn.com",
    "name": "CNN",
-   "count": 213,
+   "count": 302,
    "hosts": [
     "cnn.com"
    ],
@@ -337,9 +277,154 @@
    "reason": "CNN: cable news in the United States, specialty channel, news website"
   },
   {
+   "key": "france24.com",
+   "name": "France 24",
+   "count": 293,
+   "hosts": [
+    "france24.com"
+   ],
+   "decision": "matched",
+   "qid": "Q30097304",
+   "via": "website",
+   "reason": "France24.com: online newspaper"
+  },
+  {
+   "key": "middleeasteye.net",
+   "name": "Middle East Eye",
+   "count": 293,
+   "hosts": [
+    "middleeasteye.net"
+   ],
+   "decision": "matched",
+   "qid": "Q18085829",
+   "via": "website",
+   "reason": "Middle East Eye: online newspaper"
+  },
+  {
+   "key": "kyivindependent.com",
+   "name": "The Kyiv Independent",
+   "count": 290,
+   "hosts": [
+    "kyivindependent.com"
+   ],
+   "decision": "matched",
+   "qid": "Q111028947",
+   "via": "website",
+   "reason": "The Kyiv Independent: online newspaper, independent media"
+  },
+  {
+   "key": "bloomberg.com",
+   "name": "Bloomberg",
+   "count": 280,
+   "hosts": [
+    "bloomberg.com"
+   ],
+   "decision": "matched",
+   "qid": "Q13977",
+   "via": "website",
+   "reason": "Bloomberg L.P.: business, enterprise"
+  },
+  {
+   "key": "scmp.com",
+   "name": "South China Morning Post",
+   "count": 280,
+   "hosts": [
+    "scmp.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1198574",
+   "via": "website",
+   "reason": "South China Morning Post: daily newspaper, online newspaper"
+  },
+  {
+   "key": "euronews.com",
+   "name": "Euronews",
+   "count": 279,
+   "hosts": [
+    "euronews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q8478",
+   "via": "website",
+   "reason": "Euronews: television station, specialty channel"
+  },
+  {
+   "key": "cnbc.com",
+   "name": "CNBC",
+   "count": 260,
+   "hosts": [
+    "cnbc.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1023912",
+   "via": "website",
+   "reason": "CNBC: business channel, specialty channel, cable channel"
+  },
+  {
+   "key": "eluniversal.com.mx",
+   "name": "El Universal",
+   "count": 254,
+   "hosts": [
+    "eluniversal.com.mx"
+   ],
+   "decision": "matched",
+   "qid": "Q1321495",
+   "via": "website",
+   "reason": "El Universal: daily newspaper, news website, newspaper"
+  },
+  {
+   "key": "timesofindia.indiatimes.com",
+   "name": "The Times of India",
+   "count": 254,
+   "hosts": [
+    "timesofindia.indiatimes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q46807",
+   "via": "website",
+   "reason": "The Times of India: newspaper"
+  },
+  {
+   "key": "dw com",
+   "name": "DW.com",
+   "count": 230,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q116424635",
+   "via": "name",
+   "reason": "Deutsche Welle.com: website"
+  },
+  {
+   "key": "japantimes.co.jp",
+   "name": "The Japan Times",
+   "count": 215,
+   "hosts": [
+    "japantimes.co.jp"
+   ],
+   "decision": "matched",
+   "qid": "Q1190886",
+   "via": "website",
+   "reason": "The Japan Times: daily newspaper, publishing house"
+  },
+  {
+   "key": "bsky app",
+   "name": "bsky.app",
+   "count": 214,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q78194383",
+     "label": "Bluesky",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
    "key": "reforma.com",
    "name": "Reforma",
-   "count": 204,
+   "count": 198,
    "hosts": [
     "reforma.com"
    ],
@@ -351,7 +436,7 @@
   {
    "key": "cnn en espanol",
    "name": "CNN en Español",
-   "count": 187,
+   "count": 176,
    "hosts": [],
    "decision": "matched",
    "qid": "Q2931785",
@@ -359,21 +444,9 @@
    "reason": "CNN en Español: television station"
   },
   {
-   "key": "france24.com",
-   "name": "France 24",
-   "count": 177,
-   "hosts": [
-    "france24.com"
-   ],
-   "decision": "matched",
-   "qid": "Q30097304",
-   "via": "website",
-   "reason": "France24.com: online newspaper"
-  },
-  {
    "key": "politico",
    "name": "Politico",
-   "count": 176,
+   "count": 172,
    "hosts": [],
    "decision": "matched",
    "qid": "Q3109740",
@@ -415,7 +488,7 @@
   {
    "key": "timesofisrael.com",
    "name": "Times of Israel",
-   "count": 155,
+   "count": 162,
    "hosts": [
     "timesofisrael.com"
    ],
@@ -425,21 +498,9 @@
    "reason": "The Times of Israel: online newspaper"
   },
   {
-   "key": "bloomberg.com",
-   "name": "Bloomberg",
-   "count": 147,
-   "hosts": [
-    "bloomberg.com"
-   ],
-   "decision": "matched",
-   "qid": "Q13977",
-   "via": "website",
-   "reason": "Bloomberg L.P.: business, enterprise"
-  },
-  {
    "key": "milenio.com",
    "name": "Milenio",
-   "count": 143,
+   "count": 138,
    "hosts": [
     "milenio.com"
    ],
@@ -449,21 +510,43 @@
    "reason": "Milenio: daily newspaper, news website, newspaper"
   },
   {
-   "key": "kyivindependent.com",
-   "name": "The Kyiv Independent",
-   "count": 140,
+   "key": "yahoo finance",
+   "name": "Yahoo Finance",
+   "count": 137,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q4053432",
+   "via": "name",
+   "reason": "Yahoo! Finance: website, financial services, data set"
+  },
+  {
+   "key": "thehill.com",
+   "name": "The Hill",
+   "count": 131,
    "hosts": [
-    "kyivindependent.com"
+    "thehill.com"
    ],
    "decision": "matched",
-   "qid": "Q111028947",
+   "qid": "Q7739683",
    "via": "website",
-   "reason": "The Kyiv Independent: online newspaper, independent media"
+   "reason": "The Hill: newspaper"
+  },
+  {
+   "key": "unotv.com",
+   "name": "UnoTV",
+   "count": 128,
+   "hosts": [
+    "unotv.com"
+   ],
+   "decision": "matched",
+   "qid": "Q39080697",
+   "via": "website",
+   "reason": "Uno TV: communications media, digital media, television channel"
   },
   {
    "key": "wsj",
    "name": "WSJ",
-   "count": 138,
+   "count": 127,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate passed",
@@ -506,43 +589,108 @@
    ]
   },
   {
-   "key": "yahoo finance",
-   "name": "Yahoo Finance",
-   "count": 131,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q4053432",
-   "via": "name",
-   "reason": "Yahoo! Finance: website, financial services, data set"
-  },
-  {
-   "key": "thehill.com",
-   "name": "The Hill",
+   "key": "straitstimes.com",
+   "name": "The Straits Times",
    "count": 122,
    "hosts": [
-    "thehill.com"
+    "straitstimes.com"
    ],
    "decision": "matched",
-   "qid": "Q7739683",
+   "qid": "Q498921",
    "via": "website",
-   "reason": "The Hill: newspaper"
+   "reason": "The Straits Times: daily newspaper"
   },
   {
-   "key": "unotv.com",
-   "name": "UnoTV",
-   "count": 121,
+   "key": "arabnews.com",
+   "name": "Arab News",
+   "count": 116,
    "hosts": [
-    "unotv.com"
+    "arabnews.com"
    ],
    "decision": "matched",
-   "qid": "Q39080697",
+   "qid": "Q623659",
    "via": "website",
-   "reason": "Uno TV: communications media, digital media, television channel"
+   "reason": "Arab News: newspaper"
+  },
+  {
+   "key": "foxnews.com",
+   "name": "Fox News",
+   "count": 116,
+   "hosts": [
+    "foxnews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q186068",
+   "via": "website",
+   "reason": "Fox News: cable news in the United States, specialty channel"
+  },
+  {
+   "key": "usa today",
+   "name": "USA Today",
+   "count": 109,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q39681",
+   "via": "name",
+   "reason": "USA Today: daily newspaper, website",
+   "rejected": [
+    {
+     "qid": "Q1345971",
+     "label": "USA Today Co.",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q20741442",
+     "label": "\"Untitled\" (USA Today)",
+     "why": "not a news outlet (work of art, installation artwork, conceptual artwork)"
+    },
+    {
+     "qid": "Q7865848",
+     "label": "USA Today",
+     "why": "not a news outlet (single)"
+    }
+   ]
+  },
+  {
+   "key": "pbs.org",
+   "name": "PBS",
+   "count": 107,
+   "hosts": [
+    "pbs.org"
+   ],
+   "decision": "matched",
+   "qid": "Q215616",
+   "via": "website",
+   "reason": "PBS: television network, public broadcaster, nonprofit organization"
+  },
+  {
+   "key": "ukrinform.net",
+   "name": "Ukrinform",
+   "count": 105,
+   "hosts": [
+    "ukrinform.net"
+   ],
+   "decision": "matched",
+   "qid": "Q987030",
+   "via": "name",
+   "reason": "Ukrinform: news agency, government agency, online newspaper"
+  },
+  {
+   "key": "jpost.com",
+   "name": "The Jerusalem Post",
+   "count": 103,
+   "hosts": [
+    "jpost.com"
+   ],
+   "decision": "matched",
+   "qid": "Q35438",
+   "via": "website",
+   "reason": "The Jerusalem Post: daily newspaper, online newspaper, publishing house"
   },
   {
    "key": "verge",
    "name": "The Verge",
-   "count": 118,
+   "count": 100,
    "hosts": [],
    "decision": "matched",
    "qid": "Q2155442",
@@ -582,33 +730,9 @@
    ]
   },
   {
-   "key": "foxnews.com",
-   "name": "Fox News",
-   "count": 117,
-   "hosts": [
-    "foxnews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q186068",
-   "via": "website",
-   "reason": "Fox News: cable news in the United States, specialty channel"
-  },
-  {
-   "key": "pbs.org",
-   "name": "PBS",
-   "count": 110,
-   "hosts": [
-    "pbs.org"
-   ],
-   "decision": "matched",
-   "qid": "Q215616",
-   "via": "website",
-   "reason": "PBS: television network, public broadcaster, nonprofit organization"
-  },
-  {
    "key": "el sol de mexico",
    "name": "El Sol de México",
-   "count": 109,
+   "count": 99,
    "hosts": [],
    "decision": "matched",
    "qid": "Q5823385",
@@ -623,99 +747,9 @@
    ]
   },
   {
-   "key": "bsky app",
-   "name": "bsky.app",
-   "count": 108,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q78194383",
-     "label": "Bluesky",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "straitstimes.com",
-   "name": "The Straits Times",
-   "count": 108,
-   "hosts": [
-    "straitstimes.com"
-   ],
-   "decision": "matched",
-   "qid": "Q498921",
-   "via": "website",
-   "reason": "The Straits Times: daily newspaper"
-  },
-  {
-   "key": "euronews.com",
-   "name": "Euronews",
-   "count": 103,
-   "hosts": [
-    "euronews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q8478",
-   "via": "website",
-   "reason": "Euronews: television station, specialty channel"
-  },
-  {
-   "key": "usa today",
-   "name": "USA Today",
-   "count": 103,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q39681",
-   "via": "name",
-   "reason": "USA Today: daily newspaper, website",
-   "rejected": [
-    {
-     "qid": "Q1345971",
-     "label": "USA Today Co.",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q20741442",
-     "label": "\"Untitled\" (USA Today)",
-     "why": "not a news outlet (work of art, installation artwork, conceptual artwork)"
-    },
-    {
-     "qid": "Q7865848",
-     "label": "USA Today",
-     "why": "not a news outlet (single)"
-    }
-   ]
-  },
-  {
-   "key": "bnonews.com",
-   "name": "BNO News",
-   "count": 100,
-   "hosts": [
-    "bnonews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q975695",
-   "via": "website",
-   "reason": "BNO News: business, news agency"
-  },
-  {
-   "key": "axios.com",
-   "name": "Axios",
-   "count": 93,
-   "hosts": [
-    "axios.com"
-   ],
-   "decision": "matched",
-   "qid": "Q28230873",
-   "via": "website",
-   "reason": "Axios: business, news website"
-  },
-  {
    "key": "variety",
    "name": "Variety",
-   "count": 93,
+   "count": 99,
    "hosts": [],
    "decision": "matched",
    "qid": "Q471728",
@@ -750,9 +784,45 @@
    ]
   },
   {
+   "key": "axios.com",
+   "name": "Axios",
+   "count": 93,
+   "hosts": [
+    "axios.com"
+   ],
+   "decision": "matched",
+   "qid": "Q28230873",
+   "via": "website",
+   "reason": "Axios: business, news website"
+  },
+  {
+   "key": "bnonews.com",
+   "name": "BNO News",
+   "count": 91,
+   "hosts": [
+    "bnonews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q975695",
+   "via": "website",
+   "reason": "BNO News: business, news agency"
+  },
+  {
+   "key": "thenationalnews.com",
+   "name": "The National",
+   "count": 91,
+   "hosts": [
+    "thenationalnews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q2544289",
+   "via": "website",
+   "reason": "The National: newspaper"
+  },
+  {
    "key": "bloomberg com",
    "name": "Bloomberg.com",
-   "count": 87,
+   "count": 89,
    "hosts": [],
    "decision": "matched",
    "qid": "Q112610835",
@@ -762,7 +832,7 @@
   {
    "key": "electrek.co",
    "name": "electrek.co",
-   "count": 87,
+   "count": 89,
    "hosts": [
     "electrek.co"
    ],
@@ -772,31 +842,9 @@
    "reason": "Electrek: website"
   },
   {
-   "key": "japantimes.co.jp",
-   "name": "The Japan Times",
-   "count": 86,
-   "hosts": [
-    "japantimes.co.jp"
-   ],
-   "decision": "matched",
-   "qid": "Q1190886",
-   "via": "website",
-   "reason": "The Japan Times: daily newspaper, publishing house"
-  },
-  {
-   "key": "macrumors",
-   "name": "MacRumors",
-   "count": 83,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q6722109",
-   "via": "name",
-   "reason": "MacRumors: website"
-  },
-  {
    "key": "hollywood reporter",
    "name": "The Hollywood Reporter",
-   "count": 81,
+   "count": 83,
    "hosts": [],
    "decision": "matched",
    "qid": "Q61503",
@@ -811,33 +859,31 @@
    ]
   },
   {
-   "key": "thenationalnews.com",
-   "name": "The National",
-   "count": 81,
+   "key": "vaticannews.va",
+   "name": "vaticannews.va",
+   "count": 78,
    "hosts": [
-    "thenationalnews.com"
+    "vaticannews.va"
    ],
    "decision": "matched",
-   "qid": "Q2544289",
+   "qid": "Q1471987",
    "via": "website",
-   "reason": "The National: newspaper"
+   "reason": "Vatican Media: specialty channel"
   },
   {
-   "key": "techcrunch.com",
-   "name": "TechCrunch",
-   "count": 80,
+   "key": "afp.com",
+   "name": "AFP",
+   "count": 77,
    "hosts": [
-    "techcrunch.com"
+    "afp.com"
    ],
-   "decision": "matched",
-   "qid": "Q1022366",
-   "via": "website",
-   "reason": "TechCrunch: online newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "tv azteca",
    "name": "TV Azteca",
-   "count": 78,
+   "count": 77,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate passed",
@@ -880,64 +926,34 @@
    ]
   },
   {
-   "key": "vaticannews.va",
-   "name": "vaticannews.va",
-   "count": 76,
+   "key": "techcrunch.com",
+   "name": "TechCrunch",
+   "count": 73,
    "hosts": [
-    "vaticannews.va"
+    "techcrunch.com"
    ],
    "decision": "matched",
-   "qid": "Q1471987",
+   "qid": "Q1022366",
    "via": "website",
-   "reason": "Vatican Media: specialty channel"
+   "reason": "TechCrunch: online newspaper"
   },
   {
-   "key": "9to5mac",
-   "name": "9to5Mac",
-   "count": 70,
+   "key": "macrumors",
+   "name": "MacRumors",
+   "count": 71,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q104055230",
+   "qid": "Q6722109",
    "via": "name",
-   "reason": "9to5Mac: news website"
+   "reason": "MacRumors: website"
   },
   {
-   "key": "jpost.com",
-   "name": "The Jerusalem Post",
-   "count": 70,
-   "hosts": [
-    "jpost.com"
-   ],
-   "decision": "matched",
-   "qid": "Q35438",
-   "via": "website",
-   "reason": "The Jerusalem Post: daily newspaper, online newspaper, publishing house"
-  },
-  {
-   "key": "nintenderos",
-   "name": "Nintenderos",
-   "count": 67,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "ukrinform.net",
-   "name": "Ukrinform",
-   "count": 66,
-   "hosts": [
-    "ukrinform.net"
-   ],
-   "decision": "matched",
-   "qid": "Q987030",
-   "via": "name",
-   "reason": "Ukrinform: news agency, government agency, online newspaper"
-  },
-  {
-   "key": "financial times",
+   "key": "ft.com",
    "name": "Financial Times",
-   "count": 65,
-   "hosts": [],
+   "count": 69,
+   "hosts": [
+    "ft.com"
+   ],
    "decision": "matched",
    "qid": "Q183399",
    "via": "name",
@@ -971,6 +987,30 @@
    ]
   },
   {
+   "key": "statnews.com",
+   "name": "STAT",
+   "count": 69,
+   "hosts": [
+    "statnews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q28452506",
+   "via": "website",
+   "reason": "Stat: website, news website, business"
+  },
+  {
+   "key": "reliefweb.int",
+   "name": "reliefweb.int",
+   "count": 66,
+   "hosts": [
+    "reliefweb.int"
+   ],
+   "decision": "matched",
+   "qid": "Q11348577",
+   "via": "website",
+   "reason": "ReliefWeb: website, news website"
+  },
+  {
    "key": "usnews.com",
    "name": "U.S. News & World Report",
    "count": 65,
@@ -983,21 +1023,83 @@
    "reason": "U.S. News & World Report: magazine"
   },
   {
-   "key": "statnews.com",
-   "name": "STAT",
+   "key": "clarin.com",
+   "name": "Clarín",
    "count": 64,
    "hosts": [
-    "statnews.com"
+    "clarin.com"
    ],
    "decision": "matched",
-   "qid": "Q28452506",
+   "qid": "Q878108",
    "via": "website",
-   "reason": "Stat: website, news website, business"
+   "reason": "Clarín: daily newspaper, tabloid media"
+  },
+  {
+   "key": "9to5mac",
+   "name": "9to5Mac",
+   "count": 62,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q104055230",
+   "via": "name",
+   "reason": "9to5Mac: news website"
+  },
+  {
+   "key": "independent.co.uk",
+   "name": "The Independent",
+   "count": 62,
+   "hosts": [
+    "independent.co.uk"
+   ],
+   "decision": "matched",
+   "qid": "Q11149",
+   "via": "name",
+   "reason": "The Independent: daily newspaper, online newspaper",
+   "rejected": [
+    {
+     "qid": "Q15863921",
+     "label": "The Independent",
+     "why": "independent.co.uk is not from US"
+    },
+    {
+     "qid": "Q20073466",
+     "label": "Independent on Sunday",
+     "why": "not a news outlet (Sunday edition)"
+    },
+    {
+     "qid": "Q7741790",
+     "label": "The Independent",
+     "why": "not a news outlet (film)"
+    },
+    {
+     "qid": "Q1712632",
+     "label": "The Independent",
+     "why": "website http://www.today.gm/ is not independent.co.uk"
+    },
+    {
+     "qid": "Q7741802",
+     "label": "The Independent",
+     "why": "website https://www.indeonline.com/ is not independent.co.uk"
+    },
+    {
+     "qid": "Q16764077",
+     "label": "The Independent",
+     "why": "website http://www.theindependentbd.com is not independent.co.uk"
+    }
+   ]
+  },
+  {
+   "key": "nintenderos",
+   "name": "Nintenderos",
+   "count": 62,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "deadline",
    "name": "Deadline",
-   "count": 62,
+   "count": 61,
    "hosts": [],
    "decision": "matched",
    "qid": "Q4037100",
@@ -1032,178 +1134,9 @@
    ]
   },
   {
-   "key": "9to5google",
-   "name": "9to5Google",
-   "count": 61,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q88853554",
-   "via": "name",
-   "reason": "9to5Google: news website, organization"
-  },
-  {
-   "key": "clarin.com",
-   "name": "Clarín",
-   "count": 61,
-   "hosts": [
-    "clarin.com"
-   ],
-   "decision": "matched",
-   "qid": "Q878108",
-   "via": "website",
-   "reason": "Clarín: daily newspaper, tabloid media"
-  },
-  {
-   "key": "page six",
-   "name": "Page Six",
-   "count": 61,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q61710157",
-   "via": "name",
-   "reason": "Page Six: periodical section",
-   "rejected": [
-    {
-     "qid": "Q130380633",
-     "label": "Page Six TV",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q130538389",
-     "label": "Page Six magazine",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "arabnews.com",
-   "name": "Arab News",
-   "count": 60,
-   "hosts": [
-    "arabnews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q623659",
-   "via": "website",
-   "reason": "Arab News: newspaper"
-  },
-  {
-   "key": "el norte",
-   "name": "El Norte",
-   "count": 55,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q5351698",
-   "via": "name",
-   "reason": "El Norte: newspaper, news website",
-   "rejected": [
-    {
-     "qid": "Q1446886",
-     "label": "El Norte",
-     "why": "not a news outlet (film)"
-    },
-    {
-     "qid": "Q125622432",
-     "label": "El Norte",
-     "why": "not a news outlet (lugar)"
-    },
-    {
-     "qid": "Q6104194",
-     "label": "Northern Mexico",
-     "why": "not a news outlet (region, cultural region)"
-    },
-    {
-     "qid": "Q326519",
-     "label": "El Norte de Castilla",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "latimes.com",
-   "name": "Los Angeles Times",
-   "count": 54,
-   "hosts": [
-    "latimes.com"
-   ],
-   "decision": "matched",
-   "qid": "Q188515",
-   "via": "website",
-   "reason": "Los Angeles Times: daily newspaper, newspaper, website"
-  },
-  {
-   "key": "tiempo la noticia digital",
-   "name": "Tiempo La Noticia Digital",
-   "count": 54,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "reliefweb.int",
-   "name": "reliefweb.int",
-   "count": 53,
-   "hosts": [
-    "reliefweb.int"
-   ],
-   "decision": "matched",
-   "qid": "Q11348577",
-   "via": "website",
-   "reason": "ReliefWeb: website, news website"
-  },
-  {
-   "key": "el economista",
-   "name": "El Economista",
-   "count": 52,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q2839040",
-   "via": "name",
-   "reason": "El Economista: newspaper",
-   "rejected": [
-    {
-     "qid": "Q130246959",
-     "label": "El economista esperanzado. Manual de urgencia para salir de la crisis",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q130246958",
-     "label": "El economista esperanzado. Manual de urgencia para salir de la crisis",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q130246966",
-     "label": "El economista esperanzado. Manual de urgencia para salir de la crisis",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "independent",
-   "name": "The Independent",
-   "count": 52,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q11149",
-   "via": "name",
-   "reason": "The Independent: daily newspaper, online newspaper",
-   "rejected": [
-    {
-     "qid": "Q20073466",
-     "label": "Independent on Sunday",
-     "why": "not a news outlet (Sunday edition)"
-    },
-    {
-     "qid": "Q7741790",
-     "label": "The Independent",
-     "why": "not a news outlet (film)"
-    }
-   ]
-  },
-  {
    "key": "new york post",
    "name": "New York Post",
-   "count": 52,
+   "count": 61,
    "hosts": [],
    "decision": "matched",
    "qid": "Q211374",
@@ -1243,29 +1176,39 @@
    ]
   },
   {
-   "key": "pc master race latinoamerica",
-   "name": "PC Master Race Latinoamérica",
-   "count": 52,
+   "key": "page six",
+   "name": "Page Six",
+   "count": 61,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q61710157",
+   "via": "name",
+   "reason": "Page Six: periodical section",
+   "rejected": [
+    {
+     "qid": "Q130380633",
+     "label": "Page Six TV",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q130538389",
+     "label": "Page Six magazine",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "tiempo la noticia digital",
+   "name": "Tiempo La Noticia Digital",
+   "count": 61,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
   },
   {
-   "key": "forbes.com",
-   "name": "Forbes",
-   "count": 50,
-   "hosts": [
-    "forbes.com"
-   ],
-   "decision": "matched",
-   "qid": "Q25161472",
-   "via": "website",
-   "reason": "Forbes: magazine, news website, website"
-  },
-  {
    "key": "haaretz.com",
    "name": "Haaretz",
-   "count": 48,
+   "count": 60,
    "hosts": [
     "haaretz.com"
    ],
@@ -1275,41 +1218,29 @@
    "reason": "Haaretz: daily newspaper, newspaper"
   },
   {
-   "key": "ars technica",
-   "name": "Ars Technica",
-   "count": 47,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q584152",
-   "via": "name",
-   "reason": "Ars Technica: news website"
-  },
-  {
-   "key": "sinembargo.mx",
-   "name": "Sin Embargo",
-   "count": 46,
+   "key": "eleconomista.com.mx",
+   "name": "eleconomista.com.mx",
+   "count": 58,
    "hosts": [
-    "sinembargo.mx"
-   ],
-   "decision": "matched",
-   "qid": "Q111978975",
-   "via": "website",
-   "reason": "SinEmbargo: publishing house, news agency, news website"
-  },
-  {
-   "key": "moemaka.net",
-   "name": "moemaka.net",
-   "count": 45,
-   "hosts": [
-    "moemaka.net"
+    "eleconomista.com.mx"
    ],
    "decision": "unmatched",
    "reason": "no candidate"
   },
   {
+   "key": "9to5google",
+   "name": "9to5Google",
+   "count": 57,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q88853554",
+   "via": "name",
+   "reason": "9to5Google: news website, organization"
+  },
+  {
    "key": "pravda.com.ua",
    "name": "Ukrainska Pravda",
-   "count": 45,
+   "count": 57,
    "hosts": [
     "pravda.com.ua"
    ],
@@ -1319,9 +1250,133 @@
    "reason": "Ukrainska Pravda: online newspaper"
   },
   {
+   "key": "bbc.com",
+   "name": "BBC",
+   "count": 55,
+   "hosts": [
+    "bbc.com"
+   ],
+   "decision": "matched",
+   "qid": "Q9531",
+   "via": "website",
+   "reason": "BBC: public broadcaster, online newspaper without paywall"
+  },
+  {
+   "key": "aawsat.com",
+   "name": "Asharq Al-Awsat",
+   "count": 54,
+   "hosts": [
+    "aawsat.com"
+   ],
+   "decision": "matched",
+   "qid": "Q724844",
+   "via": "website",
+   "reason": "Asharq Al-Awsat: daily newspaper"
+  },
+  {
+   "key": "forbes.com",
+   "name": "Forbes",
+   "count": 54,
+   "hosts": [
+    "forbes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q25161472",
+   "via": "website",
+   "reason": "Forbes: magazine, news website, website"
+  },
+  {
+   "key": "latimes.com",
+   "name": "Los Angeles Times",
+   "count": 52,
+   "hosts": [
+    "latimes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q188515",
+   "via": "website",
+   "reason": "Los Angeles Times: daily newspaper, newspaper, website"
+  },
+  {
+   "key": "aa.com.tr",
+   "name": "Anadolu Agency",
+   "count": 50,
+   "hosts": [
+    "aa.com.tr"
+   ],
+   "decision": "matched",
+   "qid": "Q477436",
+   "via": "name",
+   "reason": "Anadolu Agency: news agency, state-owned enterprise"
+  },
+  {
+   "key": "dawn.com",
+   "name": "Dawn",
+   "count": 50,
+   "hosts": [
+    "dawn.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1178770",
+   "via": "website",
+   "reason": "Dawn: newspaper"
+  },
+  {
+   "key": "el norte",
+   "name": "El Norte",
+   "count": 50,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q5351698",
+   "via": "name",
+   "reason": "El Norte: newspaper, news website",
+   "rejected": [
+    {
+     "qid": "Q1446886",
+     "label": "El Norte",
+     "why": "not a news outlet (film)"
+    },
+    {
+     "qid": "Q125622432",
+     "label": "El Norte",
+     "why": "not a news outlet (lugar)"
+    },
+    {
+     "qid": "Q6104194",
+     "label": "Northern Mexico",
+     "why": "not a news outlet (region, cultural region)"
+    },
+    {
+     "qid": "Q326519",
+     "label": "El Norte de Castilla",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "thestar.com.my",
+   "name": "The Star (Malaysia)",
+   "count": 50,
+   "hosts": [
+    "thestar.com.my"
+   ],
+   "decision": "matched",
+   "qid": "Q3522843",
+   "via": "website",
+   "reason": "The Star: online newspaper"
+  },
+  {
+   "key": "volcano discovery",
+   "name": "Volcano Discovery",
+   "count": 50,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
    "key": "abcnews.com",
    "name": "ABC News",
-   "count": 44,
+   "count": 48,
    "hosts": [
     "abcnews.com"
    ],
@@ -1366,9 +1421,27 @@
    ]
   },
   {
+   "key": "news.un.org",
+   "name": "news.un.org",
+   "count": 48,
+   "hosts": [
+    "news.un.org"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "pc master race latinoamerica",
+   "name": "PC Master Race Latinoamérica",
+   "count": 47,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
    "key": "themoscowtimes.com",
    "name": "The Moscow Times",
-   "count": 44,
+   "count": 47,
    "hosts": [
     "themoscowtimes.com"
    ],
@@ -1378,45 +1451,73 @@
    "reason": "The Moscow Times: newspaper, news website, daily newspaper"
   },
   {
-   "key": "ambito.com",
-   "name": "Ámbito",
-   "count": 43,
-   "hosts": [
-    "ambito.com"
-   ],
-   "decision": "matched",
-   "qid": "Q251490",
-   "via": "website",
-   "reason": "Ámbito Financiero: daily newspaper"
+   "key": "anadolu ajans",
+   "name": "Anadolu Ajansı",
+   "count": 45,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q477436",
+     "label": "Anadolu Agency",
+     "why": "name differs"
+    }
+   ]
   },
   {
-   "key": "informador.mx",
-   "name": "El Informador",
-   "count": 43,
-   "hosts": [
-    "informador.mx"
-   ],
-   "decision": "matched",
-   "qid": "Q5351440",
-   "via": "website",
-   "reason": "El Informador: daily newspaper, news website, newspaper"
+   "key": "euronews com",
+   "name": "Euronews.com",
+   "count": 45,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q8478",
+     "label": "Euronews",
+     "why": "name differs"
+    }
+   ]
   },
   {
-   "key": "engadget.com",
-   "name": "Engadget",
-   "count": 42,
+   "key": "moemaka.net",
+   "name": "moemaka.net",
+   "count": 45,
    "hosts": [
-    "engadget.com"
+    "moemaka.net"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "naharnet.com",
+   "name": "Naharnet",
+   "count": 45,
+   "hosts": [
+    "naharnet.com"
    ],
    "decision": "matched",
-   "qid": "Q196105",
+   "qid": "Q6959212",
    "via": "website",
-   "reason": "Engadget: blog, organization"
+   "reason": "Naharnet: newspaper"
+  },
+  {
+   "key": "sinembargo.mx",
+   "name": "Sin Embargo",
+   "count": 45,
+   "hosts": [
+    "sinembargo.mx"
+   ],
+   "decision": "matched",
+   "qid": "Q111978975",
+   "via": "website",
+   "reason": "SinEmbargo: publishing house, news agency, news website"
   },
   {
    "key": "gdacs.org",
    "name": "GDACS",
-   "count": 42,
+   "count": 44,
    "hosts": [
     "gdacs.org"
    ],
@@ -1426,46 +1527,82 @@
    "reason": "Global Disaster Alert and Coordination System: international organization"
   },
   {
-   "key": "univision",
-   "name": "Univision",
-   "count": 42,
-   "hosts": [],
+   "key": "tribune.com.pk",
+   "name": "The Express Tribune",
+   "count": 44,
+   "hosts": [
+    "tribune.com.pk"
+   ],
    "decision": "matched",
-   "qid": "Q731824",
-   "via": "name",
-   "reason": "Univision: television network",
-   "rejected": [
-    {
-     "qid": "Q5116465",
-     "label": "Univisión Communications",
-     "why": "not a news outlet (business, public company)"
-    },
-    {
-     "qid": "Q110798408",
-     "label": "TelevisaUnivision",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q7896845",
-     "label": "Univision Radio",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q569244",
-     "label": "Univision Music Group",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q56647829",
-     "label": "Univision Records",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q7896842",
-     "label": "Univision Noticias",
-     "why": "name differs"
-    }
-   ]
+   "qid": "Q7732865",
+   "via": "website",
+   "reason": "The Express Tribune: newspaper"
+  },
+  {
+   "key": "abc.com.py",
+   "name": "abc.com.py",
+   "count": 42,
+   "hosts": [
+    "abc.com.py"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "ambito.com",
+   "name": "Ámbito",
+   "count": 42,
+   "hosts": [
+    "ambito.com"
+   ],
+   "decision": "matched",
+   "qid": "Q251490",
+   "via": "website",
+   "reason": "Ámbito Financiero: daily newspaper"
+  },
+  {
+   "key": "breaking news latest news and videos",
+   "name": "Breaking News, Latest News and Videos",
+   "count": 41,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "kyivpost.com",
+   "name": "Kyiv Post",
+   "count": 41,
+   "hosts": [
+    "kyivpost.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1795015",
+   "via": "website",
+   "reason": "Kyiv Post: periodical, online newspaper"
+  },
+  {
+   "key": "taipeitimes.com",
+   "name": "Taipei Times",
+   "count": 41,
+   "hosts": [
+    "taipeitimes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q714427",
+   "via": "website",
+   "reason": "Taipei Times: periodical, newspaper, online newspaper"
+  },
+  {
+   "key": "dw.com",
+   "name": "Deutsche Welle",
+   "count": 40,
+   "hosts": [
+    "dw.com"
+   ],
+   "decision": "matched",
+   "qid": "Q153770",
+   "via": "website",
+   "reason": "Deutsche Welle: broadcaster, mass media, public television station"
   },
   {
    "key": "excelsior.com.mx",
@@ -1480,90 +1617,21 @@
    "reason": "Excélsior: daily newspaper, news website, newspaper"
   },
   {
-   "key": "fortune.com",
-   "name": "Fortune",
+   "key": "newsweek.com",
+   "name": "Newsweek",
    "count": 40,
    "hosts": [
-    "fortune.com"
+    "newsweek.com"
    ],
    "decision": "matched",
-   "qid": "Q372989",
+   "qid": "Q188413",
    "via": "website",
-   "reason": "Fortune: magazine, serial, website"
-  },
-  {
-   "key": "hola",
-   "name": "HOLA",
-   "count": 40,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q37299153",
-     "label": "Hola",
-     "why": "not a news outlet (family name)"
-    },
-    {
-     "qid": "Q106402687",
-     "label": "Holá",
-     "why": "not a news outlet (family name)"
-    },
-    {
-     "qid": "Q24777666",
-     "label": "DNA polymerase III, delta subunit",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q9096302",
-     "label": "Holarrhena pubescens",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q826452",
-     "label": "Holašovice",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q1342093",
-     "label": "Holacanthus",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q2309614",
-     "label": "Holabird & Root",
-     "why": "short name is not the label"
-    }
-   ]
-  },
-  {
-   "key": "globalsecurity.org",
-   "name": "globalsecurity.org",
-   "count": 39,
-   "hosts": [
-    "globalsecurity.org"
-   ],
-   "decision": "matched",
-   "qid": "Q1531550",
-   "via": "website",
-   "reason": "GlobalSecurity.org: website, organization"
-  },
-  {
-   "key": "naharnet.com",
-   "name": "Naharnet",
-   "count": 38,
-   "hosts": [
-    "naharnet.com"
-   ],
-   "decision": "matched",
-   "qid": "Q6959212",
-   "via": "website",
-   "reason": "Naharnet: newspaper"
+   "reason": "Newsweek: news magazine, online newspaper, weekly magazine"
   },
   {
    "key": "noroeste.com.mx",
    "name": "Noroeste",
-   "count": 38,
+   "count": 40,
    "hosts": [
     "noroeste.com.mx"
    ],
@@ -1608,9 +1676,43 @@
    ]
   },
   {
+   "key": "ars technica",
+   "name": "Ars Technica",
+   "count": 39,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q584152",
+   "via": "name",
+   "reason": "Ars Technica: news website"
+  },
+  {
+   "key": "globalsecurity.org",
+   "name": "globalsecurity.org",
+   "count": 39,
+   "hosts": [
+    "globalsecurity.org"
+   ],
+   "decision": "matched",
+   "qid": "Q1531550",
+   "via": "website",
+   "reason": "GlobalSecurity.org: website, organization"
+  },
+  {
+   "key": "middleeastmonitor.com",
+   "name": "Middle East Monitor",
+   "count": 39,
+   "hosts": [
+    "middleeastmonitor.com"
+   ],
+   "decision": "matched",
+   "qid": "Q19896204",
+   "via": "website",
+   "reason": "Middle East Monitor: nonprofit organization, media monitoring service"
+  },
+  {
    "key": "riotimesonline.com",
    "name": "Rio Times",
-   "count": 37,
+   "count": 38,
    "hosts": [
     "riotimesonline.com"
    ],
@@ -1620,136 +1722,97 @@
    "reason": "The Rio Times: newspaper, online newspaper"
   },
   {
-   "key": "tribune.com.pk",
-   "name": "The Express Tribune",
-   "count": 37,
-   "hosts": [
-    "tribune.com.pk"
-   ],
-   "decision": "matched",
-   "qid": "Q7732865",
-   "via": "website",
-   "reason": "The Express Tribune: newspaper"
-  },
-  {
-   "key": "dawn.com",
-   "name": "Dawn",
-   "count": 36,
-   "hosts": [
-    "dawn.com"
-   ],
-   "decision": "matched",
-   "qid": "Q1178770",
-   "via": "website",
-   "reason": "Dawn: newspaper"
-  },
-  {
-   "key": "thestar.com.my",
-   "name": "The Star",
-   "count": 34,
-   "hosts": [
-    "thestar.com.my"
-   ],
-   "decision": "matched",
-   "qid": "Q3522843",
-   "via": "website",
-   "reason": "The Star: online newspaper"
-  },
-  {
-   "key": "breaking news latest news and videos",
-   "name": "Breaking News, Latest News and Videos",
-   "count": 33,
+   "key": "univision",
+   "name": "Univision",
+   "count": 38,
    "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "euronews com",
-   "name": "Euronews.com",
-   "count": 32,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
+   "decision": "matched",
+   "qid": "Q731824",
+   "via": "name",
+   "reason": "Univision: television network",
    "rejected": [
     {
-     "qid": "Q8478",
-     "label": "Euronews",
+     "qid": "Q5116465",
+     "label": "Univisión Communications",
+     "why": "not a news outlet (business, public company)"
+    },
+    {
+     "qid": "Q110798408",
+     "label": "TelevisaUnivision",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q7896845",
+     "label": "Univision Radio",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q569244",
+     "label": "Univision Music Group",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q56647829",
+     "label": "Univision Records",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q7896842",
+     "label": "Univision Noticias",
      "why": "name differs"
     }
    ]
   },
   {
-   "key": "kyivpost.com",
-   "name": "Kyiv Post",
-   "count": 32,
+   "key": "elcomercio.pe",
+   "name": "El Comercio (Perú)",
+   "count": 37,
    "hosts": [
-    "kyivpost.com"
-   ],
-   "decision": "matched",
-   "qid": "Q1795015",
-   "via": "website",
-   "reason": "Kyiv Post: periodical, online newspaper"
-  },
-  {
-   "key": "news.un.org",
-   "name": "news.un.org",
-   "count": 32,
-   "hosts": [
-    "news.un.org"
+    "elcomercio.pe"
    ],
    "decision": "unmatched",
    "reason": "no candidate"
   },
   {
-   "key": "taipeitimes.com",
-   "name": "Taipei Times",
-   "count": 32,
+   "key": "engadget.com",
+   "name": "Engadget",
+   "count": 37,
    "hosts": [
-    "taipeitimes.com"
+    "engadget.com"
    ],
    "decision": "matched",
-   "qid": "Q714427",
+   "qid": "Q196105",
    "via": "website",
-   "reason": "Taipei Times: periodical, newspaper, online newspaper"
+   "reason": "Engadget: blog, organization"
   },
   {
-   "key": "foxbusiness.com",
-   "name": "foxbusiness.com",
-   "count": 31,
+   "key": "fortune.com",
+   "name": "Fortune",
+   "count": 37,
    "hosts": [
-    "foxbusiness.com"
+    "fortune.com"
    ],
    "decision": "matched",
-   "qid": "Q3735740",
+   "qid": "Q372989",
    "via": "website",
-   "reason": "Fox Business: business channel, cable channel, direct-broadcast satellite television"
+   "reason": "Fortune: magazine, serial, website"
   },
   {
-   "key": "aa.com.tr",
-   "name": "Anadolu Agency",
-   "count": 30,
+   "key": "informador.mx",
+   "name": "El Informador",
+   "count": 37,
    "hosts": [
-    "aa.com.tr"
+    "informador.mx"
    ],
    "decision": "matched",
-   "qid": "Q477436",
-   "via": "name",
-   "reason": "Anadolu Agency: news agency, state-owned enterprise"
-  },
-  {
-   "key": "congoquotidien.com",
-   "name": "CongoQuotidien",
-   "count": 30,
-   "hosts": [
-    "congoquotidien.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
+   "qid": "Q5351440",
+   "via": "website",
+   "reason": "El Informador: daily newspaper, news website, newspaper"
   },
   {
    "key": "koreatimes.co.kr",
-   "name": "Korea Times",
-   "count": 29,
+   "name": "The Korea Times",
+   "count": 37,
    "hosts": [
     "koreatimes.co.kr"
    ],
@@ -1759,10 +1822,115 @@
    "reason": "The Korea Times: periodical, newspaper"
   },
   {
-   "key": "aristegui noticias",
-   "name": "Aristegui Noticias",
-   "count": 28,
+   "key": "al-monitor.com",
+   "name": "Al-Monitor",
+   "count": 36,
+   "hosts": [
+    "al-monitor.com"
+   ],
+   "decision": "matched",
+   "qid": "Q4702909",
+   "via": "website",
+   "reason": "Al-Monitor: electronic journal, online newspaper"
+  },
+  {
+   "key": "hola",
+   "name": "HOLA",
+   "count": 33,
    "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q37299153",
+     "label": "Hola",
+     "why": "not a news outlet (family name)"
+    },
+    {
+     "qid": "Q106402687",
+     "label": "Holá",
+     "why": "not a news outlet (family name)"
+    },
+    {
+     "qid": "Q24777666",
+     "label": "DNA polymerase III, delta subunit",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q9096302",
+     "label": "Holarrhena pubescens",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q826452",
+     "label": "Holašovice",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q1342093",
+     "label": "Holacanthus",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q2309614",
+     "label": "Holabird & Root",
+     "why": "short name is not the label"
+    }
+   ]
+  },
+  {
+   "key": "koreaherald.com",
+   "name": "The Korea Herald",
+   "count": 33,
+   "hosts": [
+    "koreaherald.com"
+   ],
+   "decision": "matched",
+   "qid": "Q562824",
+   "via": "website",
+   "reason": "The Korea Herald: newspaper"
+  },
+  {
+   "key": "newscord.org",
+   "name": "NewsCord",
+   "count": 33,
+   "hosts": [
+    "newscord.org"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "foxbusiness.com",
+   "name": "Fox Business",
+   "count": 32,
+   "hosts": [
+    "foxbusiness.com"
+   ],
+   "decision": "matched",
+   "qid": "Q3735740",
+   "via": "website",
+   "reason": "Fox Business: business channel, cable channel, direct-broadcast satellite television"
+  },
+  {
+   "key": "news.cn",
+   "name": "Xinhua",
+   "count": 32,
+   "hosts": [
+    "news.cn"
+   ],
+   "decision": "matched",
+   "qid": "Q204839",
+   "via": "website",
+   "reason": "Xinhua News Agency: news agency, public institution directly owned by State Council"
+  },
+  {
+   "key": "aristeguinoticias.com",
+   "name": "Aristegui Noticias",
+   "count": 31,
+   "hosts": [
+    "aristeguinoticias.com"
+   ],
    "decision": "matched",
    "qid": "Q61998946",
    "via": "name",
@@ -1771,7 +1939,7 @@
   {
    "key": "el diario",
    "name": "El Diario",
-   "count": 28,
+   "count": 31,
    "hosts": [],
    "decision": "matched",
    "qid": "Q8774265",
@@ -1796,69 +1964,79 @@
    ]
   },
   {
-   "key": "middleeastmonitor.com",
-   "name": "Middle East Monitor",
-   "count": 28,
+   "key": "freemalaysiatoday.com",
+   "name": "Free Malaysia Today",
+   "count": 31,
    "hosts": [
-    "middleeastmonitor.com"
+    "freemalaysiatoday.com"
    ],
    "decision": "matched",
-   "qid": "Q19896204",
+   "qid": "Q5499915",
    "via": "website",
-   "reason": "Middle East Monitor: nonprofit organization, media monitoring service"
+   "reason": "Free Malaysia Today: newspaper"
   },
   {
-   "key": "upi.com",
-   "name": "UPI",
-   "count": 28,
+   "key": "tribuneindia.com",
+   "name": "The Tribune (India)",
+   "count": 31,
    "hosts": [
-    "upi.com"
+    "tribuneindia.com"
    ],
    "decision": "matched",
-   "qid": "Q493845",
+   "qid": "Q1922367",
    "via": "website",
-   "reason": "United Press International: business, news agency, enterprise"
+   "reason": "The Tribune: newspaper"
   },
   {
-   "key": "newsweek.com",
-   "name": "Newsweek",
-   "count": 27,
+   "key": "congoquotidien.com",
+   "name": "CongoQuotidien",
+   "count": 30,
    "hosts": [
-    "newsweek.com"
+    "congoquotidien.com"
    ],
-   "decision": "matched",
-   "qid": "Q188413",
-   "via": "website",
-   "reason": "Newsweek: news magazine, online newspaper, weekly magazine"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "al-monitor.com",
-   "name": "Al-Monitor",
-   "count": 26,
+   "key": "meduza.io",
+   "name": "Meduza",
+   "count": 30,
    "hosts": [
-    "al-monitor.com"
+    "meduza.io"
    ],
    "decision": "matched",
-   "qid": "Q4702909",
+   "qid": "Q18340732",
    "via": "website",
-   "reason": "Al-Monitor: electronic journal, online newspaper"
+   "reason": "Meduza: news website, news aggregator, mobile app"
   },
   {
-   "key": "dw.com",
-   "name": "Deutsche Welle",
-   "count": 26,
+   "key": "africanews.com",
+   "name": "Africanews",
+   "count": 29,
    "hosts": [
-    "dw.com"
+    "africanews.com"
    ],
    "decision": "matched",
-   "qid": "Q153770",
+   "qid": "Q17434169",
    "via": "website",
-   "reason": "Deutsche Welle: broadcaster, mass media, public television station"
+   "reason": "Africanews: specialty channel, television station"
+  },
+  {
+   "key": "elimparcial.com",
+   "name": "El Imparcial",
+   "count": 29,
+   "hosts": [
+    "elimparcial.com"
+   ],
+   "decision": "matched",
+   "qid": "Q54823820",
+   "via": "website",
+   "reason": "El Imparcial: news website, newspaper"
   },
   {
    "key": "tmz",
    "name": "TMZ",
-   "count": 26,
+   "count": 29,
    "hosts": [],
    "decision": "matched",
    "qid": "Q2630118",
@@ -1898,104 +2076,33 @@
    ]
   },
   {
-   "key": "actualite.cd",
-   "name": "Actualite.cd",
-   "count": 25,
+   "key": "lanacion.com.ar",
+   "name": "La Nación (Argentina)",
+   "count": 28,
    "hosts": [
-    "actualite.cd"
+    "lanacion.com.ar"
    ],
    "decision": "matched",
-   "qid": "Q94289618",
+   "qid": "Q1507630",
    "via": "website",
-   "reason": "actualite.cd: website"
+   "reason": "La Nación: daily newspaper, newspaper of record"
   },
   {
-   "key": "elimparcial.com",
-   "name": "El Imparcial",
-   "count": 25,
+   "key": "upi.com",
+   "name": "UPI",
+   "count": 28,
    "hosts": [
-    "elimparcial.com"
+    "upi.com"
    ],
    "decision": "matched",
-   "qid": "Q54823820",
+   "qid": "Q493845",
    "via": "website",
-   "reason": "El Imparcial: news website, newspaper"
-  },
-  {
-   "key": "lineadirectaportal.com",
-   "name": "Línea Directa",
-   "count": 25,
-   "hosts": [
-    "lineadirectaportal.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q325156",
-     "label": "Línea Directa Aseguradora",
-     "why": "not a news outlet (business, enterprise)"
-    },
-    {
-     "qid": "Q10991973",
-     "label": "hotline",
-     "why": "not a news outlet (no P31)"
-    },
-    {
-     "qid": "Q1414611",
-     "label": "crisis hotline",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q24712952",
-     "label": "Q24712952",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q141658401",
-     "label": "Línea Directa",
-     "why": "not a news outlet (Wikimedia disambiguation page)"
-    }
-   ]
-  },
-  {
-   "key": "meduza.io",
-   "name": "Meduza",
-   "count": 25,
-   "hosts": [
-    "meduza.io"
-   ],
-   "decision": "matched",
-   "qid": "Q18340732",
-   "via": "website",
-   "reason": "Meduza: news website, news aggregator, mobile app"
-  },
-  {
-   "key": "newscord.org",
-   "name": "NewsCord",
-   "count": 25,
-   "hosts": [
-    "newscord.org"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "tribuneindia.com",
-   "name": "The Tribune (India)",
-   "count": 25,
-   "hosts": [
-    "tribuneindia.com"
-   ],
-   "decision": "matched",
-   "qid": "Q1922367",
-   "via": "website",
-   "reason": "The Tribune: newspaper"
+   "reason": "United Press International: business, news agency, enterprise"
   },
   {
    "key": "turkishminute.com",
    "name": "Turkish Minute",
-   "count": 25,
+   "count": 27,
    "hosts": [
     "turkishminute.com"
    ],
@@ -2003,45 +2110,43 @@
    "reason": "no candidate"
   },
   {
-   "key": "washingtontimes.com",
-   "name": "The Washington Times",
-   "count": 25,
+   "key": "gulfnews.com",
+   "name": "Gulf News",
+   "count": 26,
    "hosts": [
-    "washingtontimes.com"
+    "gulfnews.com"
    ],
    "decision": "matched",
-   "qid": "Q494170",
+   "qid": "Q278458",
    "via": "website",
-   "reason": "The Washington Times: newspaper"
+   "reason": "Gulf News: daily newspaper"
   },
   {
-   "key": "africanews.com",
-   "name": "Africanews",
-   "count": 23,
+   "key": "hindustantimes.com",
+   "name": "Hindustan Times",
+   "count": 26,
    "hosts": [
-    "africanews.com"
+    "hindustantimes.com"
    ],
    "decision": "matched",
-   "qid": "Q17434169",
-   "via": "website",
-   "reason": "Africanews: specialty channel, television station"
+   "qid": "Q41595",
+   "via": "name",
+   "reason": "Hindustan Times: newspaper"
   },
   {
-   "key": "bnionline.net",
-   "name": "bnionline.net",
-   "count": 23,
+   "key": "lineadirectaportal.com",
+   "name": "lineadirectaportal.com",
+   "count": 26,
    "hosts": [
-    "bnionline.net"
+    "lineadirectaportal.com"
    ],
-   "decision": "matched",
-   "qid": "Q117305595",
-   "via": "website",
-   "reason": "Burma News International: company"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "motley fool",
    "name": "The Motley Fool",
-   "count": 23,
+   "count": 26,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate passed",
@@ -2069,9 +2174,57 @@
    ]
   },
   {
+   "key": "actualite.cd",
+   "name": "Actualite.cd",
+   "count": 25,
+   "hosts": [
+    "actualite.cd"
+   ],
+   "decision": "matched",
+   "qid": "Q94289618",
+   "via": "website",
+   "reason": "actualite.cd: website"
+  },
+  {
+   "key": "wafa.ps",
+   "name": "WAFA",
+   "count": 25,
+   "hosts": [
+    "wafa.ps"
+   ],
+   "decision": "matched",
+   "qid": "Q2915969",
+   "via": "website",
+   "reason": "WAFA (agencia de noticias): news agency"
+  },
+  {
+   "key": "washingtontimes.com",
+   "name": "The Washington Times",
+   "count": 25,
+   "hosts": [
+    "washingtontimes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q494170",
+   "via": "website",
+   "reason": "The Washington Times: newspaper"
+  },
+  {
+   "key": "philstar.com",
+   "name": "The Philippine Star",
+   "count": 24,
+   "hosts": [
+    "philstar.com"
+   ],
+   "decision": "matched",
+   "qid": "Q6489289",
+   "via": "website",
+   "reason": "The Philippine Star: newspaper"
+  },
+  {
    "key": "vanguardia com mx",
    "name": "vanguardia.com.mx",
-   "count": 23,
+   "count": 24,
    "hosts": [],
    "decision": "matched",
    "qid": "Q87116736",
@@ -2079,26 +2232,28 @@
    "reason": "Vanguardia- Saltillo: news website, newspaper"
   },
   {
-   "key": "xataka mexico",
-   "name": "Xataka México",
-   "count": 23,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q136446851",
-   "via": "name",
-   "reason": "Xataka México: website"
-  },
-  {
-   "key": "aawsat.com",
-   "name": "Asharq Al-Awsat",
-   "count": 22,
+   "key": "ynetnews.com",
+   "name": "Ynet News",
+   "count": 24,
    "hosts": [
-    "aawsat.com"
+    "ynetnews.com"
    ],
    "decision": "matched",
-   "qid": "Q724844",
+   "qid": "Q2738307",
    "via": "website",
-   "reason": "Asharq Al-Awsat: daily newspaper"
+   "reason": "Ynet: website"
+  },
+  {
+   "key": "euromaidanpress.com",
+   "name": "Euromaidan Press",
+   "count": 23,
+   "hosts": [
+    "euromaidanpress.com"
+   ],
+   "decision": "matched",
+   "qid": "Q60785659",
+   "via": "website",
+   "reason": "Euromaidan Press: newspaper"
   },
   {
    "key": "akp.gov.kh",
@@ -2130,16 +2285,28 @@
    ]
   },
   {
-   "key": "freemalaysiatoday.com",
-   "name": "Free Malaysia Today",
+   "key": "garoweonline.com",
+   "name": "Garowe Online",
    "count": 22,
    "hosts": [
-    "freemalaysiatoday.com"
+    "garoweonline.com"
    ],
    "decision": "matched",
-   "qid": "Q5499915",
+   "qid": "Q5523761",
    "via": "website",
-   "reason": "Free Malaysia Today: newspaper"
+   "reason": "Garowe Online: website"
+  },
+  {
+   "key": "heraldodemexico.com.mx",
+   "name": "El Heraldo de México",
+   "count": 22,
+   "hosts": [
+    "heraldodemexico.com.mx"
+   ],
+   "decision": "matched",
+   "qid": "Q65047709",
+   "via": "website",
+   "reason": "El Heraldo de México: newspaper"
   },
   {
    "key": "imemc.org",
@@ -2154,6 +2321,54 @@
    "reason": "International Middle East Media Center: online newspaper"
   },
   {
+   "key": "israelnationalnews.com",
+   "name": "israelnationalnews.com",
+   "count": 22,
+   "hosts": [
+    "israelnationalnews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q716861",
+   "via": "website",
+   "reason": "Arutz Sheva: online newspaper, radio station, media company"
+  },
+  {
+   "key": "libyaherald.com",
+   "name": "Libya Herald",
+   "count": 22,
+   "hosts": [
+    "libyaherald.com"
+   ],
+   "decision": "matched",
+   "qid": "Q6542817",
+   "via": "name",
+   "reason": "Libya Herald: online newspaper"
+  },
+  {
+   "key": "newarab.com",
+   "name": "The New Arab",
+   "count": 22,
+   "hosts": [
+    "newarab.com"
+   ],
+   "decision": "matched",
+   "qid": "Q20389499",
+   "via": "website",
+   "reason": "The New Arab: privately held company, website, newspaper"
+  },
+  {
+   "key": "palestinechronicle.com",
+   "name": "Palestine Chronicle",
+   "count": 22,
+   "hosts": [
+    "palestinechronicle.com"
+   ],
+   "decision": "matched",
+   "qid": "Q109873519",
+   "via": "website",
+   "reason": "The Palestine Chronicle: online newspaper, 501(c)(3) organization"
+  },
+  {
    "key": "radiookapi.net",
    "name": "Radio Okapi",
    "count": 22,
@@ -2166,18 +2381,6 @@
    "reason": "Radio Okapi: radio station"
   },
   {
-   "key": "wafa.ps",
-   "name": "WAFA",
-   "count": 22,
-   "hosts": [
-    "wafa.ps"
-   ],
-   "decision": "matched",
-   "qid": "Q2915969",
-   "via": "website",
-   "reason": "WAFA (agencia de noticias): news agency"
-  },
-  {
    "key": "android authority",
    "name": "Android Authority",
    "count": 21,
@@ -2188,38 +2391,60 @@
    "reason": "Android Authority: publishing house, news website"
   },
   {
-   "key": "heraldodemexico.com.mx",
-   "name": "El Heraldo de México",
+   "key": "bnionline.net",
+   "name": "bnionline.net",
    "count": 21,
    "hosts": [
-    "heraldodemexico.com.mx"
+    "bnionline.net"
    ],
    "decision": "matched",
-   "qid": "Q65047709",
+   "qid": "Q117305595",
    "via": "website",
-   "reason": "El Heraldo de México: newspaper"
+   "reason": "Burma News International: company"
   },
   {
-   "key": "libyaherald.com",
-   "name": "Libya Herald",
+   "key": "ndtv.com",
+   "name": "NDTV",
    "count": 21,
    "hosts": [
-    "libyaherald.com"
+    "ndtv.com"
    ],
    "decision": "matched",
-   "qid": "Q6542817",
+   "qid": "Q2985356",
    "via": "name",
-   "reason": "Libya Herald: online newspaper"
-  },
-  {
-   "key": "sudantribune.com",
-   "name": "Sudan Tribune",
-   "count": 21,
-   "hosts": [
-    "sudantribune.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
+   "reason": "NDTV: television station, public company, news broadcasting",
+   "rejected": [
+    {
+     "qid": "Q77273358",
+     "label": "NDTV",
+     "why": "website https://ndmais.com.br/ndtv is not ndtv.com"
+    },
+    {
+     "qid": "Q3403060",
+     "label": "NDTV 24x7",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q10356619",
+     "label": "NDTV Chapecó",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q6953329",
+     "label": "NDTV Profit",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q10356625",
+     "label": "NDTV Florianópolis",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q6953325",
+     "label": "NDTV India",
+     "why": "short name is not the label"
+    }
+   ]
   },
   {
    "key": "t me",
@@ -2267,18 +2492,6 @@
    ]
   },
   {
-   "key": "bbc.com",
-   "name": "BBC",
-   "count": 20,
-   "hosts": [
-    "bbc.com"
-   ],
-   "decision": "matched",
-   "qid": "Q9531",
-   "via": "website",
-   "reason": "BBC: public broadcaster, online newspaper without paywall"
-  },
-  {
    "key": "businessinsider.com",
    "name": "Business Insider",
    "count": 20,
@@ -2291,51 +2504,9 @@
    "reason": "Business Insider: website, online newspaper, organization"
   },
   {
-   "key": "koreaherald.com",
-   "name": "Korea Herald",
-   "count": 20,
-   "hosts": [
-    "koreaherald.com"
-   ],
-   "decision": "matched",
-   "qid": "Q562824",
-   "via": "website",
-   "reason": "The Korea Herald: newspaper"
-  },
-  {
-   "key": "news.cn",
-   "name": "Xinhua",
-   "count": 20,
-   "hosts": [
-    "news.cn"
-   ],
-   "decision": "matched",
-   "qid": "Q204839",
-   "via": "website",
-   "reason": "Xinhua News Agency: news agency, public institution directly owned by State Council"
-  },
-  {
-   "key": "abc7 los angeles",
-   "name": "ABC7 Los Angeles",
-   "count": 19,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "applesfera",
-   "name": "Applesfera",
-   "count": 19,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q136548379",
-   "via": "name",
-   "reason": "Applesfera: website, digital media"
-  },
-  {
    "key": "ecdc.europa.eu",
    "name": "ecdc.europa.eu",
-   "count": 19,
+   "count": 20,
    "hosts": [
     "ecdc.europa.eu"
    ],
@@ -2345,43 +2516,21 @@
    "reason": "European Centre for Disease Prevention and Control: open-access publisher, decentralised agency of the European Union, academic publisher"
   },
   {
-   "key": "israelnationalnews.com",
-   "name": "Israel National News",
-   "count": 19,
+   "key": "geo.tv",
+   "name": "Geo News",
+   "count": 20,
    "hosts": [
-    "israelnationalnews.com"
+    "geo.tv"
    ],
    "decision": "matched",
-   "qid": "Q716861",
+   "qid": "Q1482581",
    "via": "website",
-   "reason": "Arutz Sheva: online newspaper, radio station, media company"
-  },
-  {
-   "key": "marketwatch",
-   "name": "MarketWatch",
-   "count": 19,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q17068426",
-   "via": "name",
-   "reason": "MarketWatch: website, business",
-   "rejected": [
-    {
-     "qid": "Q21535029",
-     "label": "MarketWatch",
-     "why": "not a news outlet (comic strip)"
-    },
-    {
-     "qid": "Q58562151",
-     "label": "MarketWatch from Dow Jones",
-     "why": "name differs"
-    }
-   ]
+   "reason": "Geo TV: television station"
   },
   {
    "key": "mexiconewsdaily.com",
    "name": "Mexico News Daily",
-   "count": 19,
+   "count": 20,
    "hosts": [
     "mexiconewsdaily.com"
    ],
@@ -2391,207 +2540,9 @@
    "reason": "Mexico News Daily: online newspaper"
   },
   {
-   "key": "newarab.com",
-   "name": "The New Arab",
-   "count": 19,
-   "hosts": [
-    "newarab.com"
-   ],
-   "decision": "matched",
-   "qid": "Q20389499",
-   "via": "website",
-   "reason": "The New Arab: privately held company, website, newspaper"
-  },
-  {
-   "key": "phonearena",
-   "name": "PhoneArena",
-   "count": 19,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "ynetnews.com",
-   "name": "Ynet News",
-   "count": 19,
-   "hosts": [
-    "ynetnews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q2738307",
-   "via": "website",
-   "reason": "Ynet: website"
-  },
-  {
-   "key": "abc7 new york",
-   "name": "ABC7 New York",
-   "count": 17,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "agencia de noticias",
-   "name": "Agencia de noticias",
-   "count": 17,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q192283",
-     "label": "news agency",
-     "why": "not a news outlet (no P31)"
-    },
-    {
-     "qid": "Q2031151",
-     "label": "Prensa Latina",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q5659776",
-     "label": "Agencia de Noticias Fides",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q9592695",
-     "label": "Agência de Notícias das Favelas",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q204839",
-     "label": "Xinhua News Agency",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q1397143",
-     "label": "Fars News Agency",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q63392",
-     "label": "Syrian Arab News Agency",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "anadolu ajans",
-   "name": "Anadolu Ajansı",
-   "count": 17,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q477436",
-     "label": "Anadolu Agency",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "barron s",
-   "name": "Barron's",
-   "count": 17,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q4863797",
-   "via": "name",
-   "reason": "Barron's: newspaper, website",
-   "rejected": [
-    {
-     "qid": "Q4863815",
-     "label": "Barron Storey",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q15856822",
-     "label": "Barron Wilkins’ Exclusive Club",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q117741845",
-     "label": "Barron Scott Rector",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q27709244",
-     "label": "Barron's national business and financial weekly",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q2885689",
-     "label": "Barron's Educational Series",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q16950442",
-     "label": "Barron Stadium",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "gizmodo",
-   "name": "Gizmodo",
-   "count": 17,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q1528871",
-   "via": "name",
-   "reason": "Gizmodo: website",
-   "rejected": [
-    {
-     "qid": "Q28405716",
-     "label": "Gizmodo Media Group",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q104903088",
-     "label": "Gizmodo Brazil",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q63089483",
-     "label": "Gizmodo Australia",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q114713562",
-     "label": "Gizmodo Owner G/O Media Buys Business News Site Quartz",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "malaymail.com",
-   "name": "Malay Mail",
-   "count": 17,
-   "hosts": [
-    "malaymail.com"
-   ],
-   "decision": "matched",
-   "qid": "Q4808924",
-   "via": "website",
-   "reason": "The Malay Mail: newspaper"
-  },
-  {
-   "key": "militarnyi.com",
-   "name": "Militarnyi",
-   "count": 17,
-   "hosts": [
-    "militarnyi.com"
-   ],
-   "decision": "matched",
-   "qid": "Q12164155",
-   "via": "website",
-   "reason": "Militarnyi: online newspaper"
-  },
-  {
    "key": "nmas.com.mx",
    "name": "N+",
-   "count": 17,
+   "count": 20,
    "hosts": [
     "nmas.com.mx"
    ],
@@ -2636,19 +2587,183 @@
    ]
   },
   {
-   "key": "politico eu",
-   "name": "POLITICO.eu",
-   "count": 17,
+   "key": "punchng.com",
+   "name": "Punch",
+   "count": 20,
+   "hosts": [
+    "punchng.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "sudantribune.com",
+   "name": "Sudan Tribune",
+   "count": 20,
+   "hosts": [
+    "sudantribune.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "united24media.com",
+   "name": "United24 Media",
+   "count": 20,
+   "hosts": [
+    "united24media.com"
+   ],
+   "decision": "matched",
+   "qid": "Q114856998",
+   "via": "name",
+   "reason": "United24 Media: website"
+  },
+  {
+   "key": "xataka mexico",
+   "name": "Xataka México",
+   "count": 20,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q991826",
+   "qid": "Q136446851",
    "via": "name",
-   "reason": "Politico Europe: newspaper, online newspaper, news website"
+   "reason": "Xataka México: website"
+  },
+  {
+   "key": "modern ghana",
+   "name": "Modern Ghana",
+   "count": 19,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q125936214",
+   "via": "name",
+   "reason": "Modern Ghana: newspaper"
+  },
+  {
+   "key": "ahram.org.eg",
+   "name": "Ahram Online",
+   "count": 18,
+   "hosts": [
+    "ahram.org.eg"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q286468",
+     "label": "الاهرام",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "anews.com.tr",
+   "name": "A News",
+   "count": 18,
+   "hosts": [
+    "anews.com.tr"
+   ],
+   "decision": "matched",
+   "qid": "Q119443182",
+   "via": "website",
+   "reason": "A News: television station"
+  },
+  {
+   "key": "eltiempo.com",
+   "name": "El Tiempo",
+   "count": 18,
+   "hosts": [
+    "eltiempo.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1324658",
+   "via": "website",
+   "reason": "El Tiempo: daily newspaper"
+  },
+  {
+   "key": "entertainment weekly",
+   "name": "Entertainment Weekly",
+   "count": 18,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q275033",
+   "via": "name",
+   "reason": "Entertainment Weekly: magazine"
+  },
+  {
+   "key": "koreajoongangdaily.com",
+   "name": "Korea JoongAng Daily",
+   "count": 18,
+   "hosts": [
+    "koreajoongangdaily.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q489520",
+     "label": "Korea JoongAng Daily",
+     "why": "website https://koreajoongangdaily.joins.com/ is not koreajoongangdaily.com"
+    }
+   ]
+  },
+  {
+   "key": "marketwatch",
+   "name": "MarketWatch",
+   "count": 18,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q17068426",
+   "via": "name",
+   "reason": "MarketWatch: website, business",
+   "rejected": [
+    {
+     "qid": "Q21535029",
+     "label": "MarketWatch",
+     "why": "not a news outlet (comic strip)"
+    },
+    {
+     "qid": "Q58562151",
+     "label": "MarketWatch from Dow Jones",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "rollingstone.com",
+   "name": "rollingstone.com",
+   "count": 18,
+   "hosts": [
+    "rollingstone.com"
+   ],
+   "decision": "matched",
+   "qid": "Q33511",
+   "via": "website",
+   "reason": "Rolling Stone: magazine, website"
+  },
+  {
+   "key": "abc7 los angeles",
+   "name": "ABC7 Los Angeles",
+   "count": 17,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "business-standard.com",
+   "name": "Business Standard",
+   "count": 17,
+   "hosts": [
+    "business-standard.com"
+   ],
+   "decision": "matched",
+   "qid": "Q2307816",
+   "via": "website",
+   "reason": "Business Standard: newspaper"
   },
   {
    "key": "cnet",
    "name": "CNET",
-   "count": 16,
+   "count": 17,
    "hosts": [],
    "decision": "matched",
    "qid": "Q1544247",
@@ -2688,147 +2803,184 @@
    ]
   },
   {
-   "key": "entertainment weekly",
-   "name": "Entertainment Weekly",
-   "count": 16,
+   "key": "dailysabah.com",
+   "name": "Daily Sabah",
+   "count": 17,
+   "hosts": [
+    "dailysabah.com"
+   ],
+   "decision": "matched",
+   "qid": "Q18639164",
+   "via": "website",
+   "reason": "Daily Sabah: periodical, newspaper"
+  },
+  {
+   "key": "gizmodo",
+   "name": "Gizmodo",
+   "count": 17,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q275033",
+   "qid": "Q1528871",
    "via": "name",
-   "reason": "Entertainment Weekly: magazine"
-  },
-  {
-   "key": "geo.tv",
-   "name": "Geo News",
-   "count": 16,
-   "hosts": [
-    "geo.tv"
-   ],
-   "decision": "matched",
-   "qid": "Q1482581",
-   "via": "website",
-   "reason": "Geo TV: television station"
-  },
-  {
-   "key": "gulfnews.com",
-   "name": "Gulf News",
-   "count": 16,
-   "hosts": [
-    "gulfnews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q278458",
-   "via": "website",
-   "reason": "Gulf News: daily newspaper"
-  },
-  {
-   "key": "palestinechronicle.com",
-   "name": "Palestine Chronicle",
-   "count": 16,
-   "hosts": [
-    "palestinechronicle.com"
-   ],
-   "decision": "matched",
-   "qid": "Q109873519",
-   "via": "website",
-   "reason": "The Palestine Chronicle: online newspaper, 501(c)(3) organization"
-  },
-  {
-   "key": "philstar.com",
-   "name": "Philstar",
-   "count": 16,
-   "hosts": [
-    "philstar.com"
-   ],
-   "decision": "matched",
-   "qid": "Q6489289",
-   "via": "website",
-   "reason": "The Philippine Star: newspaper"
-  },
-  {
-   "key": "radiotamazuj.org",
-   "name": "Radio Tamazuj",
-   "count": 16,
-   "hosts": [
-    "radiotamazuj.org"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "unn.ua",
-   "name": "unn.ua",
-   "count": 16,
-   "hosts": [
-    "unn.ua"
-   ],
-   "decision": "matched",
-   "qid": "Q20097095",
-   "via": "website",
-   "reason": "Ukrainian National News: business, news agency, online newspaper"
-  },
-  {
-   "key": "euromaidanpress.com",
-   "name": "Euromaidan Press",
-   "count": 15,
-   "hosts": [
-    "euromaidanpress.com"
-   ],
-   "decision": "matched",
-   "qid": "Q60785659",
-   "via": "website",
-   "reason": "Euromaidan Press: newspaper"
-  },
-  {
-   "key": "koreajoongangdaily.com",
-   "name": "Korea JoongAng Daily",
-   "count": 15,
-   "hosts": [
-    "koreajoongangdaily.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
+   "reason": "Gizmodo: website",
    "rejected": [
     {
-     "qid": "Q489520",
-     "label": "Korea JoongAng Daily",
-     "why": "website https://koreajoongangdaily.joins.com/ is not koreajoongangdaily.com"
-    }
-   ]
-  },
-  {
-   "key": "rollingstone.com",
-   "name": "rollingstone.com",
-   "count": 15,
-   "hosts": [
-    "rollingstone.com"
-   ],
-   "decision": "matched",
-   "qid": "Q33511",
-   "via": "website",
-   "reason": "Rolling Stone: magazine, website"
-  },
-  {
-   "key": "ahram.org.eg",
-   "name": "Ahram Online",
-   "count": 14,
-   "hosts": [
-    "ahram.org.eg"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
+     "qid": "Q28405716",
+     "label": "Gizmodo Media Group",
+     "why": "name differs"
+    },
     {
-     "qid": "Q286468",
-     "label": "الاهرام",
+     "qid": "Q104903088",
+     "label": "Gizmodo Brazil",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q63089483",
+     "label": "Gizmodo Australia",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q114713562",
+     "label": "Gizmodo Owner G/O Media Buys Business News Site Quartz",
      "why": "name differs"
     }
    ]
   },
   {
+   "key": "iranintl.com",
+   "name": "Iran International",
+   "count": 17,
+   "hosts": [
+    "iranintl.com"
+   ],
+   "decision": "matched",
+   "qid": "Q30349628",
+   "via": "website",
+   "reason": "Iran International: television station"
+  },
+  {
+   "key": "malaymail.com",
+   "name": "Malay Mail",
+   "count": 17,
+   "hosts": [
+    "malaymail.com"
+   ],
+   "decision": "matched",
+   "qid": "Q4808924",
+   "via": "website",
+   "reason": "The Malay Mail: newspaper"
+  },
+  {
+   "key": "militarnyi.com",
+   "name": "Militarnyi",
+   "count": 17,
+   "hosts": [
+    "militarnyi.com"
+   ],
+   "decision": "matched",
+   "qid": "Q12164155",
+   "via": "website",
+   "reason": "Militarnyi: online newspaper"
+  },
+  {
+   "key": "phonearena",
+   "name": "PhoneArena",
+   "count": 17,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "politico eu",
+   "name": "POLITICO.eu",
+   "count": 17,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q991826",
+   "via": "name",
+   "reason": "Politico Europe: newspaper, online newspaper, news website"
+  },
+  {
+   "key": "rfi.fr",
+   "name": "RFI",
+   "count": 17,
+   "hosts": [
+    "rfi.fr"
+   ],
+   "decision": "matched",
+   "qid": "Q19912",
+   "via": "website",
+   "reason": "Radio France Internationale: radio station, international broadcasting, state-owned enterprise"
+  },
+  {
+   "key": "abc7 new york",
+   "name": "ABC7 New York",
+   "count": 16,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "ap",
+   "name": "AP",
+   "count": 16,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q40469",
+     "label": "Associated Press",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q620615",
+     "label": "mobile app",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q5727902",
+     "label": "circa",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q4781557",
+     "label": "Applied Optics",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q4781593",
+     "label": "Applied and Environmental Microbiology",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q1159",
+     "label": "Andhra Pradesh",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q621615",
+     "label": "Applied Physics Letters",
+     "why": "short name is not the label"
+    }
+   ]
+  },
+  {
+   "key": "cbc.ca",
+   "name": "CBC",
+   "count": 16,
+   "hosts": [
+    "cbc.ca"
+   ],
+   "decision": "matched",
+   "qid": "Q5008982",
+   "via": "website",
+   "reason": "CBC.ca: website, online newspaper"
+  },
+  {
    "key": "cronica.com.mx",
    "name": "cronica.com.mx",
-   "count": 14,
+   "count": 16,
    "hosts": [
     "cronica.com.mx"
    ],
@@ -2838,84 +2990,272 @@
    "reason": "La Crónica de Hoy: daily newspaper, news website, newspaper"
   },
   {
-   "key": "fda.gov",
-   "name": "FDA",
-   "count": 14,
-   "hosts": [
-    "fda.gov"
-   ],
-   "decision": "matched",
-   "qid": "Q204711",
-   "via": "website",
-   "reason": "United States Food and Drug Administration: United States federal agency, food safety organization"
-  },
-  {
-   "key": "garoweonline.com",
-   "name": "Garowe Online",
-   "count": 14,
-   "hosts": [
-    "garoweonline.com"
-   ],
-   "decision": "matched",
-   "qid": "Q5523761",
-   "via": "website",
-   "reason": "Garowe Online: website"
-  },
-  {
-   "key": "hacker news",
-   "name": "The Hacker News",
-   "count": 14,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "mashable",
-   "name": "Mashable",
-   "count": 14,
+   "key": "facebook",
+   "name": "Facebook",
+   "count": 16,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q619899",
+   "qid": "Q355",
    "via": "name",
-   "reason": "Mashable: news website",
+   "reason": "Facebook: social networking service, website, social media",
    "rejected": [
     {
-     "qid": "Q125734817",
-     "label": "Mashable Open Web Awards",
+     "qid": "Q380",
+     "label": "Meta Platforms",
+     "why": "not a news outlet (public company, technology company, online service provider, business)"
+    },
+    {
+     "qid": "Q754454",
+     "label": "ResearchGate",
      "why": "name differs"
     },
     {
-     "qid": "Q114713144",
-     "label": "Mashable Lays Off Editorial Employees in Shift Pointing to Branded Content",
+     "qid": "Q101420143",
+     "label": "Facebook page",
      "why": "name differs"
     },
     {
-     "qid": "Q123728797",
-     "label": "Mashable Middle East",
+     "qid": "Q18613161",
+     "label": "Facebook",
+     "why": "not a news outlet (comic strip)"
+    },
+    {
+     "qid": "Q110227923",
+     "label": "Facebook website",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q41689616",
+     "label": "Facebook app",
      "why": "name differs"
     }
    ]
   },
   {
-   "key": "national geographic espana",
-   "name": "National Geographic España",
-   "count": 14,
+   "key": "hiiraan.com",
+   "name": "Hiiraan Online",
+   "count": 16,
+   "hosts": [
+    "hiiraan.com"
+   ],
+   "decision": "matched",
+   "qid": "Q107526425",
+   "via": "website",
+   "reason": "Hiiraan Online: website"
+  },
+  {
+   "key": "howl link",
+   "name": "Howl.Link",
+   "count": 16,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
   },
   {
-   "key": "revista merca2 0",
-   "name": "Revista Merca2.0",
-   "count": 14,
+   "key": "international business times",
+   "name": "International Business Times",
+   "count": 16,
    "hosts": [],
+   "decision": "matched",
+   "qid": "Q6510653",
+   "via": "name",
+   "reason": "International Business Times: online newspaper"
+  },
+  {
+   "key": "jns.org",
+   "name": "jns.org",
+   "count": 16,
+   "hosts": [
+    "jns.org"
+   ],
+   "decision": "matched",
+   "qid": "Q105144065",
+   "via": "website",
+   "reason": "Jewish News Syndicate: news agency, nonprofit organization"
+  },
+  {
+   "key": "latercera.com",
+   "name": "La Tercera",
+   "count": 16,
+   "hosts": [
+    "latercera.com"
+   ],
+   "decision": "matched",
+   "qid": "Q2601390",
+   "via": "website",
+   "reason": "La Tercera: daily newspaper"
+  },
+  {
+   "key": "nationthailand.com",
+   "name": "Nation Thailand",
+   "count": 16,
+   "hosts": [
+    "nationthailand.com"
+   ],
+   "decision": "matched",
+   "qid": "Q2305581",
+   "via": "website",
+   "reason": "The Nation: daily newspaper, online newspaper"
+  },
+  {
+   "key": "aninews.in",
+   "name": "ANI",
+   "count": 15,
+   "hosts": [
+    "aninews.in"
+   ],
+   "decision": "matched",
+   "qid": "Q2613165",
+   "via": "website",
+   "reason": "Asian News International: news agency"
+  },
+  {
+   "key": "applesfera",
+   "name": "Applesfera",
+   "count": 15,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q136548379",
+   "via": "name",
+   "reason": "Applesfera: website, digital media"
+  },
+  {
+   "key": "barron s",
+   "name": "Barron's",
+   "count": 15,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q4863797",
+   "via": "name",
+   "reason": "Barron's: newspaper, website",
+   "rejected": [
+    {
+     "qid": "Q4863815",
+     "label": "Barron Storey",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q15856822",
+     "label": "Barron Wilkins’ Exclusive Club",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q117741845",
+     "label": "Barron Scott Rector",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q27709244",
+     "label": "Barron's national business and financial weekly",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q2885689",
+     "label": "Barron's Educational Series",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q16950442",
+     "label": "Barron Stadium",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "cp24.com",
+   "name": "cp24.com",
+   "count": 15,
+   "hosts": [
+    "cp24.com"
+   ],
+   "decision": "matched",
+   "qid": "Q660276",
+   "via": "website",
+   "reason": "CP24: specialty channel"
+  },
+  {
+   "key": "criticalthreats.org",
+   "name": "criticalthreats.org",
+   "count": 15,
+   "hosts": [
+    "criticalthreats.org"
+   ],
+   "decision": "matched",
+   "qid": "Q124210751",
+   "via": "website",
+   "reason": "Critical Threats Project: project, organization"
+  },
+  {
+   "key": "latintimes.com",
+   "name": "latintimes.com",
+   "count": 15,
+   "hosts": [
+    "latintimes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q133287174",
+   "via": "website",
+   "reason": "The Latin Times: news website"
+  },
+  {
+   "key": "radiotamazuj.org",
+   "name": "Radio Tamazuj",
+   "count": 15,
+   "hosts": [
+    "radiotamazuj.org"
+   ],
    "decision": "unmatched",
    "reason": "no candidate"
+  },
+  {
+   "key": "space",
+   "name": "Space",
+   "count": 15,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q1",
+     "label": "universe",
+     "why": "not a news outlet (universe, occurrent particular, causal system)"
+    },
+    {
+     "qid": "Q380933",
+     "label": "space",
+     "why": "not a news outlet (character)"
+    },
+    {
+     "qid": "Q213563",
+     "label": "Spacewatch",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q4169",
+     "label": "outer space",
+     "why": "not a news outlet (region)"
+    },
+    {
+     "qid": "Q61977583",
+     "label": "Space",
+     "why": "not a news outlet (video game)"
+    },
+    {
+     "qid": "Q16181223",
+     "label": "Space",
+     "why": "not a news outlet (human)"
+    },
+    {
+     "qid": "Q2515788",
+     "label": "Space",
+     "why": "not a news outlet (album)"
+    }
+   ]
   },
   {
    "key": "spaceflightnow.com",
    "name": "Spaceflight Now",
-   "count": 14,
+   "count": 15,
    "hosts": [
     "spaceflightnow.com"
    ],
@@ -2925,7 +3265,7 @@
   {
    "key": "tass.com",
    "name": "TASS",
-   "count": 14,
+   "count": 15,
    "hosts": [
     "tass.com"
    ],
@@ -2970,90 +3310,63 @@
    ]
   },
   {
-   "key": "anews.com.tr",
-   "name": "A News",
-   "count": 13,
+   "key": "thedefensepost.com",
+   "name": "The Defense Post",
+   "count": 15,
    "hosts": [
-    "anews.com.tr"
+    "thedefensepost.com"
    ],
-   "decision": "matched",
-   "qid": "Q119443182",
-   "via": "website",
-   "reason": "A News: television station"
-  },
-  {
-   "key": "ap",
-   "name": "AP",
-   "count": 13,
-   "hosts": [],
    "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q40469",
-     "label": "Associated Press",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q620615",
-     "label": "mobile app",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q5727902",
-     "label": "circa",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q4781557",
-     "label": "Applied Optics",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q4781593",
-     "label": "Applied and Environmental Microbiology",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q1159",
-     "label": "Andhra Pradesh",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q621615",
-     "label": "Applied Physics Letters",
-     "why": "short name is not the label"
-    }
-   ]
+   "reason": "no candidate"
   },
   {
-   "key": "cp24.com",
-   "name": "CP24",
-   "count": 13,
+   "key": "batimes.com.ar",
+   "name": "Buenos Aires Times",
+   "count": 14,
    "hosts": [
-    "cp24.com"
+    "batimes.com.ar"
    ],
-   "decision": "matched",
-   "qid": "Q660276",
-   "via": "website",
-   "reason": "CP24: specialty channel"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "haitiantimes.com",
-   "name": "The Haitian Times",
-   "count": 13,
+   "key": "fda.gov",
+   "name": "FDA",
+   "count": 14,
    "hosts": [
-    "haitiantimes.com"
+    "fda.gov"
    ],
    "decision": "matched",
-   "qid": "Q5639733",
+   "qid": "Q204711",
    "via": "website",
-   "reason": "Haitian Times: newspaper"
+   "reason": "United States Food and Drug Administration: United States federal agency, food safety organization"
+  },
+  {
+   "key": "khmertimeskh.com",
+   "name": "Khmer Times",
+   "count": 14,
+   "hosts": [
+    "khmertimeskh.com"
+   ],
+   "decision": "matched",
+   "qid": "Q55615930",
+   "via": "website",
+   "reason": "Khmer Times: newspaper"
+  },
+  {
+   "key": "losnoticieristas.com",
+   "name": "Los Noticieristas",
+   "count": 14,
+   "hosts": [
+    "losnoticieristas.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "manilatimes.net",
    "name": "The Manila Times",
-   "count": 13,
+   "count": 14,
    "hosts": [
     "manilatimes.net"
    ],
@@ -3063,21 +3376,36 @@
    "reason": "The Manila Times: periodical, organization"
   },
   {
-   "key": "rfi.fr",
-   "name": "RFI",
-   "count": 13,
-   "hosts": [
-    "rfi.fr"
-   ],
+   "key": "mashable",
+   "name": "Mashable",
+   "count": 14,
+   "hosts": [],
    "decision": "matched",
-   "qid": "Q19912",
-   "via": "website",
-   "reason": "Radio France Internationale: radio station, international broadcasting, state-owned enterprise"
+   "qid": "Q619899",
+   "via": "name",
+   "reason": "Mashable: news website",
+   "rejected": [
+    {
+     "qid": "Q125734817",
+     "label": "Mashable Open Web Awards",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q114713144",
+     "label": "Mashable Lays Off Editorial Employees in Shift Pointing to Branded Content",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q123728797",
+     "label": "Mashable Middle East",
+     "why": "name differs"
+    }
+   ]
   },
   {
    "key": "sedaily.com",
    "name": "Seoul Economic Daily",
-   "count": 13,
+   "count": 14,
    "hosts": [
     "sedaily.com"
    ],
@@ -3089,7 +3417,7 @@
   {
    "key": "theweek.in",
    "name": "The Week",
-   "count": 13,
+   "count": 14,
    "hosts": [
     "theweek.in"
    ],
@@ -3124,6 +3452,113 @@
      "why": "short name is not the label"
     }
    ]
+  },
+  {
+   "key": "benzinga.com",
+   "name": "Benzinga",
+   "count": 13,
+   "hosts": [
+    "benzinga.com"
+   ],
+   "decision": "matched",
+   "qid": "Q97164212",
+   "via": "website",
+   "reason": "Benzinga: website, planned event"
+  },
+  {
+   "key": "cedarnews.net",
+   "name": "cedarnews.net",
+   "count": 13,
+   "hosts": [
+    "cedarnews.net"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "nasa.gov",
+   "name": "nasa.gov",
+   "count": 13,
+   "hosts": [
+    "nasa.gov"
+   ],
+   "decision": "matched",
+   "qid": "Q23548",
+   "via": "website",
+   "reason": "National Aeronautics and Space Administration: space agency, independent agency of the United States government"
+  },
+  {
+   "key": "prnewswire.com",
+   "name": "prnewswire.com",
+   "count": 13,
+   "hosts": [
+    "prnewswire.com"
+   ],
+   "decision": "matched",
+   "qid": "Q376399",
+   "via": "website",
+   "reason": "PR Newswire: business, information resource"
+  },
+  {
+   "key": "sky news",
+   "name": "Sky News",
+   "count": 13,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q217228",
+   "via": "name",
+   "reason": "Sky News: television station, specialty channel",
+   "rejected": [
+    {
+     "qid": "Q2092490",
+     "label": "News24",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q2201035",
+     "label": "Sky News Arabia",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q7537434",
+     "label": "Sky News at Ten",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q7537429",
+     "label": "Sky News Weather Channel",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q7537425",
+     "label": "Sky News New Zealand",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "starnewskorea.com",
+   "name": "StarNews Korea",
+   "count": 13,
+   "hosts": [
+    "starnewskorea.com"
+   ],
+   "decision": "matched",
+   "qid": "Q97238025",
+   "via": "website",
+   "reason": "STARNEWS: website, online newspaper"
+  },
+  {
+   "key": "unn.ua",
+   "name": "UNN",
+   "count": 13,
+   "hosts": [
+    "unn.ua"
+   ],
+   "decision": "matched",
+   "qid": "Q20097095",
+   "via": "website",
+   "reason": "Ukrainian National News: business, news agency, online newspaper"
   },
   {
    "key": "vandal",
@@ -3171,40 +3606,22 @@
    ]
   },
   {
-   "key": "alarabiya.net",
-   "name": "Al Arabiya",
+   "key": "abna english",
+   "name": "ABNA English",
    "count": 12,
-   "hosts": [
-    "alarabiya.net"
-   ],
-   "decision": "matched",
-   "qid": "Q310172",
-   "via": "website",
-   "reason": "Al Arabiya: television station, specialty channel, television company"
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "aninews.in",
-   "name": "ANI",
+   "key": "arabnews.pk",
+   "name": "arabnews.pk",
    "count": 12,
    "hosts": [
-    "aninews.in"
+    "arabnews.pk"
    ],
-   "decision": "matched",
-   "qid": "Q2613165",
-   "via": "website",
-   "reason": "Asian News International: news agency"
-  },
-  {
-   "key": "cbc.ca",
-   "name": "CBC",
-   "count": 12,
-   "hosts": [
-    "cbc.ca"
-   ],
-   "decision": "matched",
-   "qid": "Q5008982",
-   "via": "website",
-   "reason": "CBC.ca: website, online newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "ctvnews.ca",
@@ -3229,63 +3646,6 @@
    "reason": "no candidate"
   },
   {
-   "key": "el comentario",
-   "name": "El Comentario",
-   "count": 12,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q53885130",
-     "label": "El \"Comentario\" de Grilio a Cic. \"Inv\" 1.12-14",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q128950707",
-     "label": "El Comentario de textos poéticos",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q130217710",
-     "label": "El comentario fonológico y fonético de textos. Teoría y práctica",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q126119261",
-     "label": "El comentario de textos literarios",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q125917326",
-     "label": "El comentario de textos históricos",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q130217711",
-     "label": "El comentario fonológico y fonético de textos. Teoría y práctica",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q125491022",
-     "label": "El comentario de textos. Asimilación y sentido crítico",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "eltiempo.com",
-   "name": "El Tiempo",
-   "count": 12,
-   "hosts": [
-    "eltiempo.com"
-   ],
-   "decision": "matched",
-   "qid": "Q1324658",
-   "via": "website",
-   "reason": "El Tiempo: daily newspaper"
-  },
-  {
    "key": "focustaiwan.tw",
    "name": "Focus Taiwan (CNA)",
    "count": 12,
@@ -3298,9 +3658,319 @@
    "reason": "Central News Agency: news agency"
   },
   {
+   "key": "foxweather.com",
+   "name": "Fox Weather",
+   "count": 12,
+   "hosts": [
+    "foxweather.com"
+   ],
+   "decision": "matched",
+   "qid": "Q107431409",
+   "via": "website",
+   "reason": "Fox Weather: television network"
+  },
+  {
+   "key": "hacker news",
+   "name": "The Hacker News",
+   "count": 12,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "haitiantimes.com",
+   "name": "The Haitian Times",
+   "count": 12,
+   "hosts": [
+    "haitiantimes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q5639733",
+   "via": "website",
+   "reason": "Haitian Times: newspaper"
+  },
+  {
+   "key": "latest news from azerbaijan",
+   "name": "Latest news from Azerbaijan",
+   "count": 12,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "notebookcheck",
+   "name": "Notebookcheck",
+   "count": 12,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q107036453",
+   "via": "name",
+   "reason": "Notebookcheck: website"
+  },
+  {
+   "key": "nv.ua",
+   "name": "NV (Novoye Vremya)",
+   "count": 12,
+   "hosts": [
+    "nv.ua"
+   ],
+   "decision": "matched",
+   "qid": "Q20093911",
+   "via": "website",
+   "reason": "The New Voice of Ukraine: magazine, online newspaper, newspaper"
+  },
+  {
+   "key": "premiumtimesng.com",
+   "name": "Premium Times",
+   "count": 12,
+   "hosts": [
+    "premiumtimesng.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "razon.com.mx",
+   "name": "La Razón (México)",
+   "count": 12,
+   "hosts": [
+    "razon.com.mx"
+   ],
+   "decision": "matched",
+   "qid": "Q5561077",
+   "via": "website",
+   "reason": "La Razón: newspaper, news website"
+  },
+  {
+   "key": "space.com",
+   "name": "space.com",
+   "count": 12,
+   "hosts": [
+    "space.com"
+   ],
+   "decision": "matched",
+   "qid": "Q3112835",
+   "via": "website",
+   "reason": "space.com: news website"
+  },
+  {
+   "key": "stripes.com",
+   "name": "Stars and Stripes",
+   "count": 12,
+   "hosts": [
+    "stripes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1813221",
+   "via": "website",
+   "reason": "Stars and Stripes: daily newspaper, online newspaper, military newspaper"
+  },
+  {
+   "key": "turkiyetoday.com",
+   "name": "Turkiye Today",
+   "count": 12,
+   "hosts": [
+    "turkiyetoday.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "ua.news",
+   "name": "UA.news",
+   "count": 12,
+   "hosts": [
+    "ua.news"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "247wallst.com",
+   "name": "247wallst.com",
+   "count": 11,
+   "hosts": [
+    "247wallst.com"
+   ],
+   "decision": "matched",
+   "qid": "Q68896999",
+   "via": "website",
+   "reason": "24/7 Wall St.: website"
+  },
+  {
+   "key": "alarabiya.net",
+   "name": "Al Arabiya",
+   "count": 11,
+   "hosts": [
+    "alarabiya.net"
+   ],
+   "decision": "matched",
+   "qid": "Q310172",
+   "via": "website",
+   "reason": "Al Arabiya: television station, specialty channel, television company"
+  },
+  {
+   "key": "biggo finance",
+   "name": "BigGo Finance",
+   "count": 11,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "billboard.com",
+   "name": "billboard.com",
+   "count": 11,
+   "hosts": [
+    "billboard.com"
+   ],
+   "decision": "matched",
+   "qid": "Q485240",
+   "via": "website",
+   "reason": "Billboard: periodical, weekly magazine, publishing house"
+  },
+  {
+   "key": "biobiochile.cl",
+   "name": "BioBioChile",
+   "count": 11,
+   "hosts": [
+    "biobiochile.cl"
+   ],
+   "decision": "matched",
+   "qid": "Q6096198",
+   "via": "website",
+   "reason": "Radio Bío-Bío: radio station"
+  },
+  {
+   "key": "clickondetroit.com",
+   "name": "clickondetroit.com",
+   "count": 11,
+   "hosts": [
+    "clickondetroit.com"
+   ],
+   "decision": "matched",
+   "qid": "Q3564661",
+   "via": "website",
+   "reason": "WDIV-TV: television station"
+  },
+  {
+   "key": "elnacional.com",
+   "name": "elnacional.com",
+   "count": 11,
+   "hosts": [
+    "elnacional.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "espn mexico",
+   "name": "ESPN México",
+   "count": 11,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "gothamist",
+   "name": "Gothamist",
+   "count": 11,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q5587827",
+   "via": "name",
+   "reason": "Gothamist: website"
+  },
+  {
+   "key": "gsmarena com",
+   "name": "GSMArena.com",
+   "count": 11,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q47141541",
+   "via": "name",
+   "reason": "GSMArena.com: website, phone database"
+  },
+  {
+   "key": "india today",
+   "name": "India Today",
+   "count": 11,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q1661219",
+   "via": "name",
+   "reason": "India Today: magazine, fact-checking organisation, website",
+   "rejected": [
+    {
+     "qid": "Q17069935",
+     "label": "India Today Group",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q141935977",
+     "label": "India Today Woman of the Year Award",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "instyle",
+   "name": "InStyle",
+   "count": 11,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q2629237",
+   "via": "name",
+   "reason": "InStyle: magazine",
+   "rejected": [
+    {
+     "qid": "Q16848917",
+     "label": "InStyle UK",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q16994971",
+     "label": "Instyle Furniture",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q121270617",
+     "label": "Instyle Promotions",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q110978366",
+     "label": "Instyle Kuta Hotel",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q111884778",
+     "label": "Instyle Residences at Infiniti Blu",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q23731462",
+     "label": "InStyler",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "irishtimes.com",
+   "name": "The Irish Times",
+   "count": 11,
+   "hosts": [
+    "irishtimes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1134208",
+   "via": "website",
+   "reason": "The Irish Times: daily newspaper, newspaper"
+  },
+  {
    "key": "levelup",
    "name": "LEVELUP",
-   "count": 12,
+   "count": 11,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate passed",
@@ -3343,214 +4013,36 @@
    ]
   },
   {
-   "key": "losnoticieristas.com",
-   "name": "Los Noticieristas",
-   "count": 12,
+   "key": "libyaobserver.ly",
+   "name": "Libya Observer",
+   "count": 11,
    "hosts": [
-    "losnoticieristas.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "nationthailand.com",
-   "name": "Nation Thailand",
-   "count": 12,
-   "hosts": [
-    "nationthailand.com"
+    "libyaobserver.ly"
    ],
    "decision": "matched",
-   "qid": "Q2305581",
-   "via": "website",
-   "reason": "The Nation: daily newspaper, online newspaper"
-  },
-  {
-   "key": "nv.ua",
-   "name": "NV (Novoye Vremya)",
-   "count": 12,
-   "hosts": [
-    "nv.ua"
-   ],
-   "decision": "matched",
-   "qid": "Q20093911",
-   "via": "website",
-   "reason": "The New Voice of Ukraine: magazine, online newspaper, newspaper"
-  },
-  {
-   "key": "razon.com.mx",
-   "name": "La Razón (México)",
-   "count": 12,
-   "hosts": [
-    "razon.com.mx"
-   ],
-   "decision": "matched",
-   "qid": "Q5561077",
-   "via": "website",
-   "reason": "La Razón: newspaper, news website"
-  },
-  {
-   "key": "sky news",
-   "name": "Sky News",
-   "count": 12,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q217228",
+   "qid": "Q65056531",
    "via": "name",
-   "reason": "Sky News: television station, specialty channel",
-   "rejected": [
-    {
-     "qid": "Q2092490",
-     "label": "News24",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q2201035",
-     "label": "Sky News Arabia",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q7537434",
-     "label": "Sky News at Ten",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q7537429",
-     "label": "Sky News Weather Channel",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q7537425",
-     "label": "Sky News New Zealand",
-     "why": "name differs"
-    }
-   ]
+   "reason": "The Libya Observer: newspaper"
   },
   {
-   "key": "softonic",
-   "name": "Softonic",
-   "count": 12,
-   "hosts": [],
+   "key": "moncloa.com",
+   "name": "Moncloa.com",
+   "count": 11,
+   "hosts": [
+    "moncloa.com"
+   ],
    "decision": "matched",
-   "qid": "Q1812174",
+   "qid": "Q136513829",
    "via": "name",
-   "reason": "softonic.com: website",
-   "rejected": [
-    {
-     "qid": "Q61849291",
-     "label": "LO4D.COM",
-     "why": "not a news outlet (software distributor)"
-    }
-   ]
+   "reason": "Moncloa.com: newspaper"
   },
   {
-   "key": "united24media.com",
-   "name": "United24 Media",
-   "count": 12,
-   "hosts": [
-    "united24media.com"
-   ],
-   "decision": "matched",
-   "qid": "Q114856998",
-   "via": "name",
-   "reason": "United24 Media: website"
-  },
-  {
-   "key": "arabnews.pk",
-   "name": "arabnews.pk",
-   "count": 11,
-   "hosts": [
-    "arabnews.pk"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "batimes.com.ar",
-   "name": "Buenos Aires Times",
-   "count": 11,
-   "hosts": [
-    "batimes.com.ar"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "biobiochile.cl",
-   "name": "BioBioChile",
-   "count": 11,
-   "hosts": [
-    "biobiochile.cl"
-   ],
-   "decision": "matched",
-   "qid": "Q6096198",
-   "via": "website",
-   "reason": "Radio Bío-Bío: radio station"
-  },
-  {
-   "key": "clickondetroit.com",
-   "name": "clickondetroit.com",
-   "count": 11,
-   "hosts": [
-    "clickondetroit.com"
-   ],
-   "decision": "matched",
-   "qid": "Q3564661",
-   "via": "website",
-   "reason": "WDIV-TV: television station"
-  },
-  {
-   "key": "criticalthreats.org",
-   "name": "criticalthreats.org",
-   "count": 11,
-   "hosts": [
-    "criticalthreats.org"
-   ],
-   "decision": "matched",
-   "qid": "Q124210751",
-   "via": "website",
-   "reason": "Critical Threats Project: project, organization"
-  },
-  {
-   "key": "espn mexico",
-   "name": "ESPN México",
+   "key": "revista merca2 0",
+   "name": "Revista Merca2.0",
    "count": 11,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
-  },
-  {
-   "key": "gsmarena com",
-   "name": "GSMArena.com",
-   "count": 11,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q47141541",
-   "via": "name",
-   "reason": "GSMArena.com: website, phone database"
-  },
-  {
-   "key": "iranintl.com",
-   "name": "Iran International",
-   "count": 11,
-   "hosts": [
-    "iranintl.com"
-   ],
-   "decision": "matched",
-   "qid": "Q30349628",
-   "via": "website",
-   "reason": "Iran International: television station"
-  },
-  {
-   "key": "oilprice.com",
-   "name": "OilPrice.com",
-   "count": 11,
-   "hosts": [
-    "oilprice.com"
-   ],
-   "decision": "matched",
-   "qid": "Q142567996",
-   "via": "website",
-   "reason": "Q142567996: online magazine"
   },
   {
    "key": "rte.ie",
@@ -3565,83 +4057,41 @@
    "reason": "Raidió Teilifís Éireann: public broadcaster, business, enterprise"
   },
   {
-   "key": "space.com",
-   "name": "Space.com",
+   "key": "seekingalpha.com",
+   "name": "Seeking Alpha",
    "count": 11,
    "hosts": [
-    "space.com"
+    "seekingalpha.com"
    ],
    "decision": "matched",
-   "qid": "Q3112835",
+   "qid": "Q3477676",
    "via": "website",
-   "reason": "space.com: news website"
+   "reason": "Seeking Alpha: dot-com company"
   },
   {
-   "key": "starnewskorea.com",
-   "name": "StarNews Korea",
+   "key": "trtworld.com",
+   "name": "TRT World",
    "count": 11,
    "hosts": [
-    "starnewskorea.com"
+    "trtworld.com"
    ],
    "decision": "matched",
-   "qid": "Q97238025",
+   "qid": "Q6063045",
    "via": "website",
-   "reason": "STARNEWS: website, online newspaper"
+   "reason": "TRT World: television station"
   },
   {
-   "key": "tierragamer",
-   "name": "TierraGamer",
+   "key": "vietnam vn",
+   "name": "Vietnam.vn",
    "count": 11,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate passed",
    "rejected": [
     {
-     "qid": "Q136794016",
-     "label": "Q136794016",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "wired",
-   "name": "WIRED",
-   "count": 11,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q520154",
-   "via": "name",
-   "reason": "Wired: bimonthly magazine, news website",
-   "rejected": [
-    {
-     "qid": "Q1932715",
-     "label": "Wired",
-     "why": "not a news outlet (album)"
-    },
-    {
-     "qid": "Q77252360",
-     "label": "Wired",
-     "why": "not a news outlet (literary work)"
-    },
-    {
-     "qid": "Q122383763",
-     "label": "Wired",
-     "why": "not a news outlet (video game)"
-    },
-    {
-     "qid": "Q98168926",
-     "label": "Wired Productions",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q1761516",
-     "label": "Wired",
-     "why": "not a news outlet (written work)"
-    },
-    {
-     "qid": "Q3283214",
-     "label": "Wired",
-     "why": "not a news outlet (film)"
+     "qid": "Q136802807",
+     "label": "Vietnam promotion platform",
+     "why": "not a news outlet (no P31)"
     }
    ]
   },
@@ -3658,16 +4108,16 @@
    "reason": "WSLS-TV: television station"
   },
   {
-   "key": "247wallst.com",
-   "name": "247wallst.com",
+   "key": "abc.net.au",
+   "name": "ABC (Australia)",
    "count": 10,
    "hosts": [
-    "247wallst.com"
+    "abc.net.au"
    ],
    "decision": "matched",
-   "qid": "Q68896999",
+   "qid": "Q781365",
    "via": "website",
-   "reason": "24/7 Wall St.: website"
+   "reason": "Australian Broadcasting Corporation: television network, statutory corporation, radio network"
   },
   {
    "key": "abc7chicago.com",
@@ -3682,50 +4132,34 @@
    "reason": "WLS-TV: television station"
   },
   {
-   "key": "afp.com",
-   "name": "AFP",
+   "key": "around prague",
+   "name": "Around Prague",
+   "count": 10,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q141803313",
+   "via": "name",
+   "reason": "Around Prague: news website"
+  },
+  {
+   "key": "contagionlive.com",
+   "name": "Contagion Live",
    "count": 10,
    "hosts": [
-    "afp.com"
+    "contagionlive.com"
    ],
+   "decision": "matched",
+   "qid": "Q107849181",
+   "via": "website",
+   "reason": "Contagion: news website, newsletter"
+  },
+  {
+   "key": "cwibc co id",
+   "name": "cwibc.co.id",
+   "count": 10,
+   "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
-  },
-  {
-   "key": "benzinga.com",
-   "name": "Benzinga",
-   "count": 10,
-   "hosts": [
-    "benzinga.com"
-   ],
-   "decision": "matched",
-   "qid": "Q97164212",
-   "via": "website",
-   "reason": "Benzinga: website, planned event"
-  },
-  {
-   "key": "billboard.com",
-   "name": "billboard.com",
-   "count": 10,
-   "hosts": [
-    "billboard.com"
-   ],
-   "decision": "matched",
-   "qid": "Q485240",
-   "via": "website",
-   "reason": "Billboard: periodical, weekly magazine, publishing house"
-  },
-  {
-   "key": "business-standard.com",
-   "name": "Business Standard",
-   "count": 10,
-   "hosts": [
-    "business-standard.com"
-   ],
-   "decision": "matched",
-   "qid": "Q2307816",
-   "via": "website",
-   "reason": "Business Standard: newspaper"
   },
   {
    "key": "dailynewsegypt.com",
@@ -3740,16 +4174,14 @@
    "reason": "Daily News Egypt: newspaper"
   },
   {
-   "key": "dailysabah.com",
-   "name": "Daily Sabah",
+   "key": "eluniverso.com",
+   "name": "El Universo",
    "count": 10,
    "hosts": [
-    "dailysabah.com"
+    "eluniverso.com"
    ],
-   "decision": "matched",
-   "qid": "Q18639164",
-   "via": "website",
-   "reason": "Daily Sabah: periodical, newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "emol.com",
@@ -3764,16 +4196,6 @@
    "reason": "El Mercurio: daily newspaper, newspaper of record"
   },
   {
-   "key": "folha.com",
-   "name": "folha.com",
-   "count": 10,
-   "hosts": [
-    "folha.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
    "key": "gmanetwork.com",
    "name": "GMA News",
    "count": 10,
@@ -3786,76 +4208,41 @@
    "reason": "GMA Network, Inc.: media company"
   },
   {
-   "key": "gothamist",
-   "name": "Gothamist",
-   "count": 10,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q5587827",
-   "via": "name",
-   "reason": "Gothamist: website"
-  },
-  {
-   "key": "howl link",
-   "name": "Howl.Link",
+   "key": "imemc news",
+   "name": "IMEMC News",
    "count": 10,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
   },
   {
-   "key": "instyle",
-   "name": "InStyle",
+   "key": "investing.com",
+   "name": "investing.com",
+   "count": 10,
+   "hosts": [
+    "investing.com"
+   ],
+   "decision": "matched",
+   "qid": "Q16849546",
+   "via": "website",
+   "reason": "investing.com: dot-com company, website"
+  },
+  {
+   "key": "investor s business daily",
+   "name": "Investor's Business Daily",
    "count": 10,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q2629237",
+   "qid": "Q6060911",
    "via": "name",
-   "reason": "InStyle: magazine",
+   "reason": "Investor's Business Daily: newspaper, news website, website",
    "rejected": [
     {
-     "qid": "Q16848917",
-     "label": "InStyle UK",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q16994971",
-     "label": "Instyle Furniture",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q121270617",
-     "label": "Instyle Promotions",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q110978366",
-     "label": "Instyle Kuta Hotel",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q111884778",
-     "label": "Instyle Residences at Infiniti Blu",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q23731462",
-     "label": "InStyler",
-     "why": "name differs"
+     "qid": "Q124648960",
+     "label": "Investor's Business Daily, Inc",
+     "why": "not a news outlet (organization)"
     }
    ]
-  },
-  {
-   "key": "jns.org",
-   "name": "JNS",
-   "count": 10,
-   "hosts": [
-    "jns.org"
-   ],
-   "decision": "matched",
-   "qid": "Q105144065",
-   "via": "website",
-   "reason": "Jewish News Syndicate: news agency, nonprofit organization"
   },
   {
    "key": "lasillarota.com",
@@ -3880,16 +4267,24 @@
    "reason": "LatinUS: news website"
   },
   {
-   "key": "libyaobserver.ly",
-   "name": "Libya Observer",
+   "key": "marineinsight.com",
+   "name": "marineinsight.com",
    "count": 10,
    "hosts": [
-    "libyaobserver.ly"
+    "marineinsight.com"
    ],
-   "decision": "matched",
-   "qid": "Q65056531",
-   "via": "name",
-   "reason": "The Libya Observer: newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "military.com",
+   "name": "military.com",
+   "count": 10,
+   "hosts": [
+    "military.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "news.antiwar.com",
@@ -3902,6 +4297,38 @@
    "qid": "Q149670",
    "via": "name",
    "reason": "Antiwar.com: magazine, website"
+  },
+  {
+   "key": "notesfrompoland.com",
+   "name": "notesfrompoland.com",
+   "count": 10,
+   "hosts": [
+    "notesfrompoland.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "oilprice.com",
+   "name": "OilPrice.com",
+   "count": 10,
+   "hosts": [
+    "oilprice.com"
+   ],
+   "decision": "matched",
+   "qid": "Q142567996",
+   "via": "website",
+   "reason": "Q142567996: online magazine"
+  },
+  {
+   "key": "politica.expansion.mx",
+   "name": "Expansión",
+   "count": 10,
+   "hosts": [
+    "politica.expansion.mx"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "poresto.com",
@@ -3926,77 +4353,31 @@
    ]
   },
   {
-   "key": "puente libre",
-   "name": "Puente Libre",
-   "count": 10,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "record.com.mx",
-   "name": "Récord",
+   "key": "rferl.org",
+   "name": "RFE/RL",
    "count": 10,
    "hosts": [
-    "record.com.mx"
+    "rferl.org"
    ],
    "decision": "matched",
-   "qid": "Q1761569",
+   "qid": "Q485500",
    "via": "website",
-   "reason": "Récord: periodical"
+   "reason": "Radio Free Europe/Radio Liberty: radio station, news agency, mass media"
   },
   {
-   "key": "sfgate",
-   "name": "SFGATE",
+   "key": "seattle times",
+   "name": "The Seattle Times",
    "count": 10,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q113022507",
+   "qid": "Q221718",
    "via": "name",
-   "reason": "SFGate: news website, online newspaper"
-  },
-  {
-   "key": "space",
-   "name": "Space",
-   "count": 10,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
+   "reason": "The Seattle Times: daily newspaper, newspaper, website",
    "rejected": [
     {
-     "qid": "Q1",
-     "label": "universe",
-     "why": "not a news outlet (universe, occurrent particular, causal system)"
-    },
-    {
-     "qid": "Q380933",
-     "label": "space",
-     "why": "not a news outlet (character)"
-    },
-    {
-     "qid": "Q213563",
-     "label": "Spacewatch",
+     "qid": "Q7762876",
+     "label": "The Seattle Times Company",
      "why": "name differs"
-    },
-    {
-     "qid": "Q4169",
-     "label": "outer space",
-     "why": "not a news outlet (region)"
-    },
-    {
-     "qid": "Q61977583",
-     "label": "Space",
-     "why": "not a news outlet (video game)"
-    },
-    {
-     "qid": "Q16181223",
-     "label": "Space",
-     "why": "not a news outlet (human)"
-    },
-    {
-     "qid": "Q2515788",
-     "label": "Space",
-     "why": "not a news outlet (album)"
     }
    ]
   },
@@ -4011,6 +4392,31 @@
    "qid": "Q1308139",
    "via": "website",
    "reason": "The Daily Beast: website, news website"
+  },
+  {
+   "key": "tierragamer",
+   "name": "TierraGamer",
+   "count": 10,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q136794016",
+     "label": "Q136794016",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "wccftech",
+   "name": "Wccftech",
+   "count": 10,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q116823453",
+   "via": "name",
+   "reason": "Wccftech: video game news website, news website"
   },
   {
    "key": "wesh",
@@ -4067,66 +4473,26 @@
    "reason": "World Health Organization: specialized agency of the United Nations, open-access publisher, international organization"
   },
   {
-   "key": "appleinsider",
-   "name": "AppleInsider",
+   "key": "al arabiya english",
+   "name": "Al Arabiya English",
    "count": 9,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q582583",
+   "qid": "Q27166447",
    "via": "name",
-   "reason": "AppleInsider: news website",
-   "rejected": [
-    {
-     "qid": "Q4781268",
-     "label": "Apple community",
-     "why": "not a news outlet (no P31)"
-    }
-   ]
+   "reason": "Al Arabiya English: news website"
   },
   {
-   "key": "bgr",
-   "name": "BGR",
+   "key": "antaranews.com",
+   "name": "en.antaranews.com",
    "count": 9,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q219",
-     "label": "Bulgaria",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q18045689",
-     "label": "CLEC7A",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q1005526",
-     "label": "Federal Institute for Geosciences and Natural Resources",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q18047061",
-     "label": "ACSBG2",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q4969105",
-     "label": "Bristol and Gloucester Railway",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q18258589",
-     "label": "Clec7a",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q18302520",
-     "label": "Acsbg2",
-     "why": "short name is not the label"
-    }
-   ]
+   "hosts": [
+    "antaranews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q571116",
+   "via": "website",
+   "reason": "Antara: news agency, state owned enterprise of Indonesia, state media company"
   },
   {
    "key": "borderreport.com",
@@ -4141,18 +4507,6 @@
    "reason": "Border Report: news website"
   },
   {
-   "key": "contagionlive.com",
-   "name": "Contagion Live",
-   "count": 9,
-   "hosts": [
-    "contagionlive.com"
-   ],
-   "decision": "matched",
-   "qid": "Q107849181",
-   "via": "website",
-   "reason": "Contagion: news website, newsletter"
-  },
-  {
    "key": "dhs.gov",
    "name": "dhs.gov",
    "count": 9,
@@ -4165,40 +4519,44 @@
    "reason": "United States Department of Homeland Security: United States federal executive department, interior ministry, ministry of migration"
   },
   {
-   "key": "elespanol.com",
-   "name": "El Español",
+   "key": "freepressjournal.in",
+   "name": "Free Press Journal",
    "count": 9,
    "hosts": [
-    "elespanol.com"
+    "freepressjournal.in"
    ],
-   "decision": "matched",
-   "qid": "Q20652713",
-   "via": "website",
-   "reason": "El Español: online newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "elnuevodia.com",
-   "name": "elnuevodia.com",
+   "key": "generacion xbox",
+   "name": "Generacion Xbox",
    "count": 9,
-   "hosts": [
-    "elnuevodia.com"
-   ],
-   "decision": "matched",
-   "qid": "Q3050130",
-   "via": "website",
-   "reason": "El Nuevo Día: newspaper, website"
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "hiiraan.com",
-   "name": "Hiiraan Online",
+   "key": "hurriyetdailynews.com",
+   "name": "Hürriyet Daily News",
    "count": 9,
    "hosts": [
-    "hiiraan.com"
+    "hurriyetdailynews.com"
    ],
    "decision": "matched",
-   "qid": "Q107526425",
+   "qid": "Q1507755",
    "via": "website",
-   "reason": "Hiiraan Online: website"
+   "reason": "Hürriyet Daily News: newspaper"
+  },
+  {
+   "key": "i24news.tv",
+   "name": "i24news.tv",
+   "count": 9,
+   "hosts": [
+    "i24news.tv"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "ibtimes.co.uk",
@@ -4213,434 +4571,9 @@
    "reason": "International Business Times: online newspaper"
   },
   {
-   "key": "investing.com",
-   "name": "investing.com",
-   "count": 9,
-   "hosts": [
-    "investing.com"
-   ],
-   "decision": "matched",
-   "qid": "Q16849546",
-   "via": "website",
-   "reason": "investing.com: dot-com company, website"
-  },
-  {
-   "key": "irishtimes.com",
-   "name": "The Irish Times",
-   "count": 9,
-   "hosts": [
-    "irishtimes.com"
-   ],
-   "decision": "matched",
-   "qid": "Q1134208",
-   "via": "website",
-   "reason": "The Irish Times: daily newspaper, newspaper"
-  },
-  {
-   "key": "kpbs.org",
-   "name": "kpbs.org",
-   "count": 9,
-   "hosts": [
-    "kpbs.org"
-   ],
-   "decision": "matched",
-   "qid": "Q28222661",
-   "via": "website",
-   "reason": "KPBS Public Media: organization"
-  },
-  {
-   "key": "latintimes.com",
-   "name": "latintimes.com",
-   "count": 9,
-   "hosts": [
-    "latintimes.com"
-   ],
-   "decision": "matched",
-   "qid": "Q133287174",
-   "via": "website",
-   "reason": "The Latin Times: news website"
-  },
-  {
-   "key": "local10.com",
-   "name": "local10.com",
-   "count": 9,
-   "hosts": [
-    "local10.com"
-   ],
-   "decision": "matched",
-   "qid": "Q7954357",
-   "via": "website",
-   "reason": "WPLG: television station"
-  },
-  {
-   "key": "militarytimes.com",
-   "name": "Military Times",
-   "count": 9,
-   "hosts": [
-    "militarytimes.com"
-   ],
-   "decision": "matched",
-   "qid": "Q47015311",
-   "via": "website",
-   "reason": "Military Times: online newspaper, military newspaper"
-  },
-  {
-   "key": "moncloa.com",
-   "name": "Moncloa.com",
-   "count": 9,
-   "hosts": [
-    "moncloa.com"
-   ],
-   "decision": "matched",
-   "qid": "Q136513829",
-   "via": "name",
-   "reason": "Moncloa.com: newspaper"
-  },
-  {
-   "key": "nasa.gov",
-   "name": "nasa.gov",
-   "count": 9,
-   "hosts": [
-    "nasa.gov"
-   ],
-   "decision": "matched",
-   "qid": "Q23548",
-   "via": "website",
-   "reason": "National Aeronautics and Space Administration: space agency, independent agency of the United States government"
-  },
-  {
-   "key": "nato.int",
-   "name": "NATO",
-   "count": 9,
-   "hosts": [
-    "nato.int"
-   ],
-   "decision": "matched",
-   "qid": "Q7184",
-   "via": "website",
-   "reason": "NATO: military alliance, intergovernmental organization, international organization"
-  },
-  {
-   "key": "notebookcheck",
-   "name": "Notebookcheck",
-   "count": 9,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q107036453",
-   "via": "name",
-   "reason": "Notebookcheck: website"
-  },
-  {
-   "key": "pcmag",
-   "name": "PCMag",
-   "count": 9,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q631830",
-   "via": "name",
-   "reason": "PCMag: magazine"
-  },
-  {
-   "key": "periodismo digital",
-   "name": "Periodismo digital",
-   "count": 9,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q1055825",
-     "label": "digital journalism",
-     "why": "not a news outlet (journalism genre, job activity, academic major)"
-    },
-    {
-     "qid": "Q127820616",
-     "label": "Periodismo digital y empoderamiento. Tendencias informativas en noticias de Google a lo largo de 2017",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q108926062",
-     "label": "Periodismo digital y Facebook durante el COVID-19 en Perú y Ecuador",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "politica.expansion.mx",
-   "name": "Expansión",
-   "count": 9,
-   "hosts": [
-    "politica.expansion.mx"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "san francisco chronicle",
-   "name": "San Francisco Chronicle",
-   "count": 9,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q139103",
-   "via": "name",
-   "reason": "San Francisco Chronicle: daily newspaper, newspaper, website",
-   "rejected": [
-    {
-     "qid": "Q124535634",
-     "label": "San Francisco Chronicle",
-     "why": "not a news outlet (organization)"
-    },
-    {
-     "qid": "Q110739316",
-     "label": "SF Chronicle Datebook",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q7413974",
-     "label": "San Francisco Chronicle Magazine",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q81843305",
-     "label": "San Francisco Chronicle",
-     "why": "not a news outlet (scholarly article, editorial)"
-    },
-    {
-     "qid": "Q51068458",
-     "label": "Visionary of the Year award",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "sinaloahoy.com.mx",
-   "name": "Sinaloahoy",
-   "count": 9,
-   "hosts": [
-    "sinaloahoy.com.mx"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "sports.khan.co.kr",
-   "name": "Sports Khan",
-   "count": 9,
-   "hosts": [
-    "sports.khan.co.kr"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "tribune.net.ph",
-   "name": "tribune.net.ph",
-   "count": 9,
-   "hosts": [
-    "tribune.net.ph"
-   ],
-   "decision": "matched",
-   "qid": "Q7728731",
-   "via": "website",
-   "reason": "Daily Tribune: newspaper"
-  },
-  {
-   "key": "vanguardia.com.mx",
-   "name": "Vanguardia",
-   "count": 9,
-   "hosts": [
-    "vanguardia.com.mx"
-   ],
-   "decision": "matched",
-   "qid": "Q87116736",
-   "via": "website",
-   "reason": "Vanguardia- Saltillo: news website, newspaper"
-  },
-  {
-   "key": "vinnews.com",
-   "name": "vinnews.com",
-   "count": 9,
-   "hosts": [
-    "vinnews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q3510799",
-   "via": "website",
-   "reason": "VIN News: website"
-  },
-  {
-   "key": "wccftech",
-   "name": "Wccftech",
-   "count": 9,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q116823453",
-   "via": "name",
-   "reason": "Wccftech: video game news website, news website"
-  },
-  {
-   "key": "whitehouse.gov",
-   "name": "whitehouse.gov",
-   "count": 9,
-   "hosts": [
-    "whitehouse.gov"
-   ],
-   "decision": "matched",
-   "qid": "Q35525",
-   "via": "website",
-   "reason": "White House: mansion, civic building, presidential palace"
-  },
-  {
-   "key": "xataka",
-   "name": "Xataka",
-   "count": 9,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q110313255",
-   "via": "name",
-   "reason": "Xataka: website, digital media",
-   "rejected": [
-    {
-     "qid": "Q136548398",
-     "label": "Xataka Móvil",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q136548762",
-     "label": "Xataka Home",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q136548412",
-     "label": "Xataka Android",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q136446851",
-     "label": "Xataka México",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "abna english",
-   "name": "ABNA English",
-   "count": 8,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "ans.org",
-   "name": "ans.org",
-   "count": 8,
-   "hosts": [
-    "ans.org"
-   ],
-   "decision": "matched",
-   "qid": "Q465883",
-   "via": "website",
-   "reason": "American Nuclear Society: organization"
-  },
-  {
-   "key": "around prague",
-   "name": "Around Prague",
-   "count": 8,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q141803313",
-   "via": "name",
-   "reason": "Around Prague: news website"
-  },
-  {
-   "key": "arynews.tv",
-   "name": "arynews.tv",
-   "count": 8,
-   "hosts": [
-    "arynews.tv"
-   ],
-   "decision": "matched",
-   "qid": "Q4653979",
-   "via": "website",
-   "reason": "ARY News: news broadcasting, television channel"
-  },
-  {
-   "key": "axadletimes.com",
-   "name": "Axadle",
-   "count": 8,
-   "hosts": [
-    "axadletimes.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "dabangasudan.org",
-   "name": "Radio Dabanga",
-   "count": 8,
-   "hosts": [
-    "dabangasudan.org"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "foxweather.com",
-   "name": "Fox Weather",
-   "count": 8,
-   "hosts": [
-    "foxweather.com"
-   ],
-   "decision": "matched",
-   "qid": "Q107431409",
-   "via": "website",
-   "reason": "Fox Weather: television network"
-  },
-  {
-   "key": "gaza ministry of health",
-   "name": "Gaza Ministry of Health",
-   "count": 8,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "generacion xbox",
-   "name": "Generacion Xbox",
-   "count": 8,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "imemc news",
-   "name": "IMEMC News",
-   "count": 8,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "investor s business daily",
-   "name": "Investor's Business Daily",
-   "count": 8,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q6060911",
-   "via": "name",
-   "reason": "Investor's Business Daily: newspaper, news website, website",
-   "rejected": [
-    {
-     "qid": "Q124648960",
-     "label": "Investor's Business Daily, Inc",
-     "why": "not a news outlet (organization)"
-    }
-   ]
-  },
-  {
    "key": "irrawaddy.com",
    "name": "The Irrawaddy",
-   "count": 8,
+   "count": 9,
    "hosts": [
     "irrawaddy.com"
    ],
@@ -4682,29 +4615,433 @@
    ]
   },
   {
-   "key": "kcra",
-   "name": "KCRA",
+   "key": "kpbs.org",
+   "name": "kpbs.org",
+   "count": 9,
+   "hosts": [
+    "kpbs.org"
+   ],
+   "decision": "matched",
+   "qid": "Q28222661",
+   "via": "website",
+   "reason": "KPBS Public Media: organization"
+  },
+  {
+   "key": "militarytimes.com",
+   "name": "Military Times",
+   "count": 9,
+   "hosts": [
+    "militarytimes.com"
+   ],
+   "decision": "matched",
+   "qid": "Q47015311",
+   "via": "website",
+   "reason": "Military Times: online newspaper, military newspaper"
+  },
+  {
+   "key": "national geographic espana",
+   "name": "National Geographic España",
+   "count": 9,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "nato.int",
+   "name": "NATO",
+   "count": 9,
+   "hosts": [
+    "nato.int"
+   ],
+   "decision": "matched",
+   "qid": "Q7184",
+   "via": "website",
+   "reason": "NATO: military alliance, intergovernmental organization, international organization"
+  },
+  {
+   "key": "oncodaily.com",
+   "name": "OncoDaily",
+   "count": 9,
+   "hosts": [
+    "oncodaily.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "outlookindia.com",
+   "name": "Outlook India",
+   "count": 9,
+   "hosts": [
+    "outlookindia.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1955600",
+   "via": "website",
+   "reason": "Outlook: news magazine"
+  },
+  {
+   "key": "pcmag",
+   "name": "PCMag",
+   "count": 9,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q631830",
+   "via": "name",
+   "reason": "PCMag: magazine"
+  },
+  {
+   "key": "sinaloahoy.com.mx",
+   "name": "Sinaloahoy",
+   "count": 9,
+   "hosts": [
+    "sinaloahoy.com.mx"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "softonic",
+   "name": "Softonic",
+   "count": 9,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q1812174",
+   "via": "name",
+   "reason": "softonic.com: website",
+   "rejected": [
+    {
+     "qid": "Q61849291",
+     "label": "LO4D.COM",
+     "why": "not a news outlet (software distributor)"
+    }
+   ]
+  },
+  {
+   "key": "sports.khan.co.kr",
+   "name": "Sports Khan",
+   "count": 9,
+   "hosts": [
+    "sports.khan.co.kr"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "techpowerup",
+   "name": "TechPowerUp",
+   "count": 9,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q108119942",
+     "label": "TechPowerUp",
+     "why": "not a news outlet (company, industry classification scheme)"
+    },
+    {
+     "qid": "Q136373676",
+     "label": "CPU Specs Database",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q2664018",
+     "label": "Q2664018",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q133796887",
+     "label": "Q133796887",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "thearabweekly.com",
+   "name": "The Arab Weekly",
+   "count": 9,
+   "hosts": [
+    "thearabweekly.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "theglobeandmail.com",
+   "name": "theglobeandmail.com",
+   "count": 9,
+   "hosts": [
+    "theglobeandmail.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "tribune.net.ph",
+   "name": "tribune.net.ph",
+   "count": 9,
+   "hosts": [
+    "tribune.net.ph"
+   ],
+   "decision": "matched",
+   "qid": "Q7728731",
+   "via": "website",
+   "reason": "Daily Tribune: newspaper"
+  },
+  {
+   "key": "vanguardia.com.mx",
+   "name": "Vanguardia",
+   "count": 9,
+   "hosts": [
+    "vanguardia.com.mx"
+   ],
+   "decision": "matched",
+   "qid": "Q87116736",
+   "via": "website",
+   "reason": "Vanguardia- Saltillo: news website, newspaper"
+  },
+  {
+   "key": "whitehouse.gov",
+   "name": "whitehouse.gov",
+   "count": 9,
+   "hosts": [
+    "whitehouse.gov"
+   ],
+   "decision": "matched",
+   "qid": "Q35525",
+   "via": "website",
+   "reason": "White House: mansion, civic building, presidential palace"
+  },
+  {
+   "key": "wired",
+   "name": "WIRED",
+   "count": 9,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q520154",
+   "via": "name",
+   "reason": "Wired: bimonthly magazine, news website",
+   "rejected": [
+    {
+     "qid": "Q1932715",
+     "label": "Wired",
+     "why": "not a news outlet (album)"
+    },
+    {
+     "qid": "Q77252360",
+     "label": "Wired",
+     "why": "not a news outlet (literary work)"
+    },
+    {
+     "qid": "Q122383763",
+     "label": "Wired",
+     "why": "not a news outlet (video game)"
+    },
+    {
+     "qid": "Q98168926",
+     "label": "Wired Productions",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q1761516",
+     "label": "Wired",
+     "why": "not a news outlet (written work)"
+    },
+    {
+     "qid": "Q3283214",
+     "label": "Wired",
+     "why": "not a news outlet (film)"
+    }
+   ]
+  },
+  {
+   "key": "ans.org",
+   "name": "ans.org",
+   "count": 8,
+   "hosts": [
+    "ans.org"
+   ],
+   "decision": "matched",
+   "qid": "Q465883",
+   "via": "website",
+   "reason": "American Nuclear Society: organization"
+  },
+  {
+   "key": "appleinsider",
+   "name": "AppleInsider",
+   "count": 8,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q582583",
+   "via": "name",
+   "reason": "AppleInsider: news website",
+   "rejected": [
+    {
+     "qid": "Q4781268",
+     "label": "Apple community",
+     "why": "not a news outlet (no P31)"
+    }
+   ]
+  },
+  {
+   "key": "arynews.tv",
+   "name": "arynews.tv",
+   "count": 8,
+   "hosts": [
+    "arynews.tv"
+   ],
+   "decision": "matched",
+   "qid": "Q4653979",
+   "via": "website",
+   "reason": "ARY News: news broadcasting, television channel"
+  },
+  {
+   "key": "axadletimes.com",
+   "name": "Axadle",
+   "count": 8,
+   "hosts": [
+    "axadletimes.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "bioengineer org",
+   "name": "Bioengineer.org",
+   "count": 8,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "cidrap.umn.edu",
+   "name": "CIDRAP",
+   "count": 8,
+   "hosts": [
+    "cidrap.umn.edu"
+   ],
+   "decision": "matched",
+   "qid": "Q2944362",
+   "via": "website",
+   "reason": "Center for Infectious Disease Research and Policy: organization, think tank"
+  },
+  {
+   "key": "dabangasudan.org",
+   "name": "Radio Dabanga",
+   "count": 8,
+   "hosts": [
+    "dabangasudan.org"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "economic times",
+   "name": "The Economic Times",
+   "count": 8,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "el comentario",
+   "name": "El Comentario",
    "count": 8,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate passed",
    "rejected": [
     {
-     "qid": "Q6327252",
-     "label": "KCRA-TV",
-     "why": "short name is not the label"
+     "qid": "Q53885130",
+     "label": "El \"Comentario\" de Grilio a Cic. \"Inv\" 1.12-14",
+     "why": "name differs"
     },
     {
-     "qid": "Q48991099",
-     "label": "Kcratchs Dam",
-     "why": "short name is not the label"
+     "qid": "Q128950707",
+     "label": "El Comentario de textos poéticos",
+     "why": "name differs"
     },
     {
-     "qid": "Q59536874",
-     "label": "Kirklees & Calderdale Rape & Sexual Abuse Counselling Centre",
-     "why": "short name is not the label"
+     "qid": "Q130217710",
+     "label": "El comentario fonológico y fonético de textos. Teoría y práctica",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q126119261",
+     "label": "El comentario de textos literarios",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q125917326",
+     "label": "El comentario de textos históricos",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q130217711",
+     "label": "El comentario fonológico y fonético de textos. Teoría y práctica",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q125491022",
+     "label": "El comentario de textos. Asimilación y sentido crítico",
+     "why": "name differs"
     }
    ]
+  },
+  {
+   "key": "elespanol.com",
+   "name": "El Español",
+   "count": 8,
+   "hosts": [
+    "elespanol.com"
+   ],
+   "decision": "matched",
+   "qid": "Q20652713",
+   "via": "website",
+   "reason": "El Español: online newspaper"
+  },
+  {
+   "key": "gaza ministry of health",
+   "name": "Gaza Ministry of Health",
+   "count": 8,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "gcaptain.com",
+   "name": "gCaptain",
+   "count": 8,
+   "hosts": [
+    "gcaptain.com"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "internazionale.it",
+   "name": "internazionale.it",
+   "count": 8,
+   "hosts": [
+    "internazionale.it"
+   ],
+   "decision": "matched",
+   "qid": "Q3153504",
+   "via": "website",
+   "reason": "Internazionale: magazine"
+  },
+  {
+   "key": "israelhayom.com",
+   "name": "Israel Hayom",
+   "count": 8,
+   "hosts": [
+    "israelhayom.com"
+   ],
+   "decision": "matched",
+   "qid": "Q1632726",
+   "via": "website",
+   "reason": "Israel Hayom: daily newspaper, free newspaper"
   },
   {
    "key": "ktla",
@@ -4744,22 +5081,36 @@
    ]
   },
   {
-   "key": "la verdad noticias",
-   "name": "La Verdad Noticias",
+   "key": "larepublica.pe",
+   "name": "La República (Perú)",
+   "count": 8,
+   "hosts": [
+    "larepublica.pe"
+   ],
+   "decision": "matched",
+   "qid": "Q1330217",
+   "via": "website",
+   "reason": "La República: periodical, newspaper, fact-checking organisation"
+  },
+  {
+   "key": "linea directa portal",
+   "name": "Línea Directa Portal",
    "count": 8,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
   },
   {
-   "key": "marineinsight.com",
-   "name": "marineinsight.com",
+   "key": "local10.com",
+   "name": "local10.com",
    "count": 8,
    "hosts": [
-    "marineinsight.com"
+    "local10.com"
    ],
-   "decision": "unmatched",
-   "reason": "no candidate"
+   "decision": "matched",
+   "qid": "Q7954357",
+   "via": "website",
+   "reason": "WPLG: television station"
   },
   {
    "key": "ms now",
@@ -4794,40 +5145,108 @@
    ]
   },
   {
-   "key": "notesfrompoland.com",
-   "name": "Notes from Poland",
+   "key": "myanmar-now.org",
+   "name": "Myanmar Now",
    "count": 8,
    "hosts": [
-    "notesfrompoland.com"
+    "myanmar-now.org"
    ],
    "decision": "matched",
-   "qid": "Q142167586",
+   "qid": "Q105548053",
    "via": "name",
-   "reason": "Notes from Poland: news media, online newspaper"
+   "reason": "Myanmar Now: news agency"
   },
   {
-   "key": "rferl.org",
-   "name": "RFE/RL",
+   "key": "nacionale",
+   "name": "Nacionale",
    "count": 8,
-   "hosts": [
-    "rferl.org"
-   ],
-   "decision": "matched",
-   "qid": "Q485500",
-   "via": "website",
-   "reason": "Radio Free Europe/Radio Liberty: radio station, news agency, mass media"
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "seekingalpha.com",
-   "name": "Seeking Alpha",
+   "key": "news.sbs.co.kr",
+   "name": "SBS (Korea)",
    "count": 8,
    "hosts": [
-    "seekingalpha.com"
+    "news.sbs.co.kr"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "polygon com",
+   "name": "Polygon.com",
+   "count": 8,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q7226423",
+     "label": "Q7226423",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "record.com.mx",
+   "name": "Récord",
+   "count": 8,
+   "hosts": [
+    "record.com.mx"
    ],
    "decision": "matched",
-   "qid": "Q3477676",
+   "qid": "Q1761569",
    "via": "website",
-   "reason": "Seeking Alpha: dot-com company"
+   "reason": "Récord: periodical"
+  },
+  {
+   "key": "san francisco chronicle",
+   "name": "San Francisco Chronicle",
+   "count": 8,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q139103",
+   "via": "name",
+   "reason": "San Francisco Chronicle: daily newspaper, newspaper, website",
+   "rejected": [
+    {
+     "qid": "Q124535634",
+     "label": "San Francisco Chronicle",
+     "why": "not a news outlet (organization)"
+    },
+    {
+     "qid": "Q110739316",
+     "label": "SF Chronicle Datebook",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q7413974",
+     "label": "San Francisco Chronicle Magazine",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q81843305",
+     "label": "San Francisco Chronicle",
+     "why": "not a news outlet (scholarly article, editorial)"
+    },
+    {
+     "qid": "Q51068458",
+     "label": "Visionary of the Year award",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
+   "key": "sfgate",
+   "name": "SFGATE",
+   "count": 8,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q113022507",
+   "via": "name",
+   "reason": "SFGate: news website, online newspaper"
   },
   {
    "key": "somaliguardian.com",
@@ -4840,46 +5259,22 @@
    "reason": "no candidate"
   },
   {
-   "key": "stripes.com",
-   "name": "Stars and Stripes",
-   "count": 8,
-   "hosts": [
-    "stripes.com"
-   ],
-   "decision": "matched",
-   "qid": "Q1813221",
-   "via": "website",
-   "reason": "Stars and Stripes: daily newspaper, online newspaper, military newspaper"
-  },
-  {
-   "key": "techpowerup",
-   "name": "TechPowerUp",
+   "key": "starlust org",
+   "name": "Starlust.org",
    "count": 8,
    "hosts": [],
    "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q108119942",
-     "label": "TechPowerUp",
-     "why": "not a news outlet (company, industry classification scheme)"
-    },
-    {
-     "qid": "Q136373676",
-     "label": "CPU Specs Database",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q2664018",
-     "label": "Q2664018",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q133796887",
-     "label": "Q133796887",
-     "why": "name differs"
-    }
-   ]
+   "reason": "no candidate"
+  },
+  {
+   "key": "taiwannews.com.tw",
+   "name": "taiwannews.com.tw",
+   "count": 8,
+   "hosts": [
+    "taiwannews.com.tw"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "teslanorth.com",
@@ -4892,51 +5287,48 @@
    "reason": "no candidate"
   },
   {
-   "key": "thedefensepost.com",
-   "name": "The Defense Post",
+   "key": "theprint.in",
+   "name": "ThePrint",
    "count": 8,
    "hosts": [
-    "thedefensepost.com"
+    "theprint.in"
    ],
+   "decision": "matched",
+   "qid": "Q85806279",
+   "via": "website",
+   "reason": "ThePrint: online newspaper"
+  },
+  {
+   "key": "vinnews.com",
+   "name": "vinnews.com",
+   "count": 8,
+   "hosts": [
+    "vinnews.com"
+   ],
+   "decision": "matched",
+   "qid": "Q3510799",
+   "via": "website",
+   "reason": "VIN News: website"
+  },
+  {
+   "key": "wana news agency",
+   "name": "WANA News Agency",
+   "count": 8,
+   "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
   },
   {
-   "key": "vietnam vn",
-   "name": "Vietnam.vn",
-   "count": 8,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q136802807",
-     "label": "Vietnam promotion platform",
-     "why": "not a news outlet (no P31)"
-    }
-   ]
-  },
-  {
-   "key": "abc.net.au",
-   "name": "ABC (Australia)",
+   "key": "aol.com",
+   "name": "aol.com",
    "count": 7,
    "hosts": [
-    "abc.net.au"
+    "aol.com"
    ],
    "decision": "matched",
-   "qid": "Q781365",
+   "qid": "Q27585",
    "via": "website",
-   "reason": "Australian Broadcasting Corporation: television network, statutory corporation, radio network"
-  },
-  {
-   "key": "al com",
-   "name": "AL.com",
-   "count": 7,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q7741121",
-   "via": "name",
-   "reason": "The Huntsville Times: daily newspaper, newspaper"
+   "reason": "AOL: online service provider, media company, web portal"
   },
   {
    "key": "cafenegroportal.com",
@@ -4949,16 +5341,20 @@
    "reason": "no candidate"
   },
   {
-   "key": "cidrap.umn.edu",
-   "name": "CIDRAP",
+   "key": "chinadailyhk",
+   "name": "chinadailyhk",
    "count": 7,
-   "hosts": [
-    "cidrap.umn.edu"
-   ],
-   "decision": "matched",
-   "qid": "Q2944362",
-   "via": "website",
-   "reason": "Center for Infectious Disease Research and Policy: organization, think tank"
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "clashreport",
+   "name": "ClashReport",
+   "count": 7,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "colombiaone.com",
@@ -4971,16 +5367,32 @@
    "reason": "no candidate"
   },
   {
-   "key": "dailypakistan.com.pk",
-   "name": "en.dailypakistan.com.pk",
+   "key": "dailynewshungary.com",
+   "name": "Daily News Hungary",
    "count": 7,
    "hosts": [
-    "dailypakistan.com.pk"
+    "dailynewshungary.com"
    ],
-   "decision": "matched",
-   "qid": "Q5209334",
-   "via": "website",
-   "reason": "Daily Pakistan: newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "debate",
+   "name": "Debate",
+   "count": 7,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "democrata.es",
+   "name": "Democrata",
+   "count": 7,
+   "hosts": [
+    "democrata.es"
+   ],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "dvb.no",
@@ -4995,6 +5407,33 @@
    "reason": "Democratic Voice Of Burma Foundation: nonprofit organization"
   },
   {
+   "key": "economist",
+   "name": "The Economist",
+   "count": 7,
+   "hosts": [],
+   "decision": "matched",
+   "qid": "Q180089",
+   "via": "name",
+   "reason": "The Economist: magazine, website",
+   "rejected": [
+    {
+     "qid": "Q474153",
+     "label": "The Economist Group",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q15764302",
+     "label": "The Economists' Voice",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q139688174",
+     "label": "The Economist and Global History",
+     "why": "name differs"
+    }
+   ]
+  },
+  {
    "key": "elmostrador.cl",
    "name": "El Mostrador",
    "count": 7,
@@ -5007,44 +5446,22 @@
    "reason": "El Mostrador: online newspaper"
   },
   {
-   "key": "fool.com",
-   "name": "fool.com",
-   "count": 7,
-   "hosts": [
-    "fool.com"
-   ],
-   "decision": "matched",
-   "qid": "Q7752442",
-   "via": "website",
-   "reason": "The Motley Fool: dot-com company"
-  },
-  {
-   "key": "fox 8 news",
-   "name": "FOX 8 News",
+   "key": "firstpost",
+   "name": "Firstpost",
    "count": 7,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
   },
   {
-   "key": "gcaptain.com",
-   "name": "gCaptain",
+   "key": "globalnews.ca",
+   "name": "Global News",
    "count": 7,
    "hosts": [
-    "gcaptain.com"
+    "globalnews.ca"
    ],
    "decision": "unmatched",
    "reason": "no candidate"
-  },
-  {
-   "key": "hindustan times",
-   "name": "Hindustan Times",
-   "count": 7,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q41595",
-   "via": "name",
-   "reason": "Hindustan Times: newspaper"
   },
   {
    "key": "huffpost",
@@ -5084,38 +5501,32 @@
    ]
   },
   {
-   "key": "hurriyetdailynews.com",
-   "name": "Hurriyet Daily News",
+   "key": "hungarytoday.hu",
+   "name": "Hungary Today",
    "count": 7,
    "hosts": [
-    "hurriyetdailynews.com"
+    "hungarytoday.hu"
    ],
-   "decision": "matched",
-   "qid": "Q1507755",
-   "via": "website",
-   "reason": "Hürriyet Daily News: newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "international business times",
-   "name": "International Business Times",
+   "key": "il sole 24 ore",
+   "name": "Il Sole 24 ORE",
    "count": 7,
    "hosts": [],
-   "decision": "matched",
-   "qid": "Q6510653",
-   "via": "name",
-   "reason": "International Business Times: online newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "internazionale.it",
-   "name": "Internazionale",
+   "key": "jamaica-gleaner.com",
+   "name": "Jamaica Gleaner",
    "count": 7,
    "hosts": [
-    "internazionale.it"
+    "jamaica-gleaner.com"
    ],
-   "decision": "matched",
-   "qid": "Q3153504",
-   "via": "website",
-   "reason": "Internazionale: magazine"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "kaabtv.com",
@@ -5138,26 +5549,41 @@
    "reason": "no candidate"
   },
   {
-   "key": "khaosodenglish.com",
-   "name": "Khaosod English",
+   "key": "kcra",
+   "name": "KCRA",
    "count": 7,
-   "hosts": [
-    "khaosodenglish.com"
-   ],
+   "hosts": [],
    "decision": "unmatched",
-   "reason": "no candidate"
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q6327252",
+     "label": "KCRA-TV",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q48991099",
+     "label": "Kcratchs Dam",
+     "why": "short name is not the label"
+    },
+    {
+     "qid": "Q59536874",
+     "label": "Kirklees & Calderdale Rape & Sexual Abuse Counselling Centre",
+     "why": "short name is not the label"
+    }
+   ]
   },
   {
-   "key": "khmertimeskh.com",
-   "name": "Khmer Times",
+   "key": "khaleejtimes.com",
+   "name": "Khaleej Times",
    "count": 7,
    "hosts": [
-    "khmertimeskh.com"
+    "khaleejtimes.com"
    ],
    "decision": "matched",
-   "qid": "Q55615930",
+   "qid": "Q1579995",
    "via": "website",
-   "reason": "Khmer Times: newspaper"
+   "reason": "Khaleej Times: newspaper"
   },
   {
    "key": "kotaku",
@@ -5202,16 +5628,14 @@
    ]
   },
   {
-   "key": "latercera.com",
-   "name": "La Tercera",
+   "key": "luznoticias.mx",
+   "name": "Luz Noticias",
    "count": 7,
    "hosts": [
-    "latercera.com"
+    "luznoticias.mx"
    ],
-   "decision": "matched",
-   "qid": "Q2601390",
-   "via": "website",
-   "reason": "La Tercera: daily newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
    "key": "marca",
@@ -5251,48 +5675,24 @@
    ]
   },
   {
-   "key": "mb.com.ph",
-   "name": "mb.com.ph",
-   "count": 7,
-   "hosts": [
-    "mb.com.ph"
-   ],
-   "decision": "matched",
-   "qid": "Q1858373",
-   "via": "website",
-   "reason": "Manila Bulletin: periodical"
-  },
-  {
-   "key": "meteored mexico",
-   "name": "Meteored México",
+   "key": "new voice of ukraine",
+   "name": "The New Voice of Ukraine",
    "count": 7,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q137323573",
+   "qid": "Q20093911",
    "via": "name",
-   "reason": "Meteored Mexico: online newspaper, news website"
+   "reason": "The New Voice of Ukraine: magazine, online newspaper, newspaper"
   },
   {
-   "key": "news.sbs.co.kr",
-   "name": "SBS (Korea)",
+   "key": "nknews.org",
+   "name": "nknews.org",
    "count": 7,
    "hosts": [
-    "news.sbs.co.kr"
+    "nknews.org"
    ],
    "decision": "unmatched",
    "reason": "no candidate"
-  },
-  {
-   "key": "outlookindia.com",
-   "name": "Outlook India",
-   "count": 7,
-   "hosts": [
-    "outlookindia.com"
-   ],
-   "decision": "matched",
-   "qid": "Q1955600",
-   "via": "website",
-   "reason": "Outlook: news magazine"
   },
   {
    "key": "palinfo.com",
@@ -5307,16 +5707,26 @@
    "reason": "Palestinian Information Center: website, news website, online newspaper"
   },
   {
-   "key": "polygon com",
-   "name": "Polygon.com",
+   "key": "periodismo digital",
+   "name": "Periodismo digital",
    "count": 7,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate passed",
    "rejected": [
     {
-     "qid": "Q7226423",
-     "label": "Q7226423",
+     "qid": "Q1055825",
+     "label": "digital journalism",
+     "why": "not a news outlet (journalism genre, job activity, academic major)"
+    },
+    {
+     "qid": "Q127820616",
+     "label": "Periodismo digital y empoderamiento. Tendencias informativas en noticias de Google a lo largo de 2017",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q108926062",
+     "label": "Periodismo digital y Facebook durante el COVID-19 en Perú y Ecuador",
      "why": "name differs"
     }
    ]
@@ -5349,28 +5759,44 @@
    ]
   },
   {
-   "key": "prnewswire.com",
-   "name": "PR Newswire",
+   "key": "puente libre",
+   "name": "Puente Libre",
    "count": 7,
-   "hosts": [
-    "prnewswire.com"
-   ],
-   "decision": "matched",
-   "qid": "Q376399",
-   "via": "website",
-   "reason": "PR Newswire: business, information resource"
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "state.gov",
-   "name": "state.gov",
+   "key": "sammobile",
+   "name": "SamMobile",
+   "count": 7,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "sdpnoticias.com",
+   "name": "SDPNoticias",
    "count": 7,
    "hosts": [
-    "state.gov"
+    "sdpnoticias.com"
    ],
    "decision": "matched",
-   "qid": "Q789915",
+   "qid": "Q100700987",
    "via": "website",
-   "reason": "United States Department of State: United States federal executive department, foreign affairs ministry"
+   "reason": "SDPNoticias: daily newspaper, newspaper, business"
+  },
+  {
+   "key": "thehansindia.com",
+   "name": "The Hans India",
+   "count": 7,
+   "hosts": [
+    "thehansindia.com"
+   ],
+   "decision": "matched",
+   "qid": "Q5170037",
+   "via": "website",
+   "reason": "The Hans India: newspaper"
   },
   {
    "key": "time.com",
@@ -5397,624 +5823,9 @@
    "reason": "TimesLIVE: newspaper, news website, online newspaper"
   },
   {
-   "key": "trtworld.com",
-   "name": "TRT World",
-   "count": 7,
-   "hosts": [
-    "trtworld.com"
-   ],
-   "decision": "matched",
-   "qid": "Q6063045",
-   "via": "website",
-   "reason": "TRT World: television station"
-  },
-  {
-   "key": "antaranews.com",
-   "name": "ANTARA News",
-   "count": 6,
-   "hosts": [
-    "antaranews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q571116",
-   "via": "website",
-   "reason": "Antara: news agency, state owned enterprise of Indonesia, state media company"
-  },
-  {
-   "key": "aol.com",
-   "name": "aol.com",
-   "count": 6,
-   "hosts": [
-    "aol.com"
-   ],
-   "decision": "matched",
-   "qid": "Q27585",
-   "via": "website",
-   "reason": "AOL: online service provider, media company, web portal"
-  },
-  {
-   "key": "cnevpost.com",
-   "name": "CnEVPost",
-   "count": 6,
-   "hosts": [
-    "cnevpost.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "consilium.europa.eu",
-   "name": "consilium.europa.eu",
-   "count": 6,
-   "hosts": [
-    "consilium.europa.eu"
-   ],
-   "decision": "matched",
-   "qid": "Q8896",
-   "via": "website",
-   "reason": "Council of the European Union: institutions of the European Union, executive branch, legislature"
-  },
-  {
-   "key": "defensenews.com",
-   "name": "Defense News",
-   "count": 6,
-   "hosts": [
-    "defensenews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q3021206",
-   "via": "website",
-   "reason": "Defense News: newspaper, magazine"
-  },
-  {
-   "key": "detroitnews.com",
-   "name": "Detroit News",
-   "count": 6,
-   "hosts": [
-    "detroitnews.com"
-   ],
-   "decision": "matched",
-   "qid": "Q2703792",
-   "via": "website",
-   "reason": "The Detroit News: newspaper, daily newspaper, website"
-  },
-  {
-   "key": "diario cambio",
-   "name": "Diario Cambio",
-   "count": 6,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "economist",
-   "name": "The Economist",
-   "count": 6,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q180089",
-   "via": "name",
-   "reason": "The Economist: magazine, website",
-   "rejected": [
-    {
-     "qid": "Q474153",
-     "label": "The Economist Group",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q15764302",
-     "label": "The Economists' Voice",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q139688174",
-     "label": "The Economist and Global History",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "espn deportes",
-   "name": "ESPN Deportes",
-   "count": 6,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q542618",
-   "via": "name",
-   "reason": "ESPN Deportes: television station",
-   "rejected": [
-    {
-     "qid": "Q3046154",
-     "label": "ESPN Deportes Radio",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q3564667",
-     "label": "WEPN",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q5324238",
-     "label": "ESPN Deportes La Revista",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q16837209",
-     "label": "ESPN Deportes.com",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "facebook",
-   "name": "Facebook",
-   "count": 6,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q355",
-   "via": "name",
-   "reason": "Facebook: social networking service, website, social media",
-   "rejected": [
-    {
-     "qid": "Q380",
-     "label": "Meta Platforms",
-     "why": "not a news outlet (public company, technology company, online service provider, business)"
-    },
-    {
-     "qid": "Q754454",
-     "label": "ResearchGate",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q101420143",
-     "label": "Facebook page",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q18613161",
-     "label": "Facebook",
-     "why": "not a news outlet (comic strip)"
-    },
-    {
-     "qid": "Q110227923",
-     "label": "Facebook website",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q41689616",
-     "label": "Facebook app",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "fdd.org",
-   "name": "fdd.org",
-   "count": 6,
-   "hosts": [
-    "fdd.org"
-   ],
-   "decision": "matched",
-   "qid": "Q5474411",
-   "via": "website",
-   "reason": "Foundation for Defense of Democracies: nonprofit organization, think tank, foundation"
-  },
-  {
-   "key": "gvwire.com",
-   "name": "gvwire.com",
-   "count": 6,
-   "hosts": [
-    "gvwire.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "imdb",
-   "name": "IMDb",
-   "count": 6,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q37312",
-   "via": "name",
-   "reason": "IMDb: review aggregator, video game database, social cataloging application",
-   "rejected": [
-    {
-     "qid": "Q1572823",
-     "label": "in-memory database system",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q28777282",
-     "label": "Internet Movie Database title ID",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q28786124",
-     "label": "Internet Movie Database name ID",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q46973305",
-     "label": "IMDb.com, Inc.",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q97575822",
-     "label": "Amazon Freevee",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q4030360",
-     "label": "IMDb top 250",
-     "why": "short name is not the label"
-    }
-   ]
-  },
-  {
-   "key": "indiewire",
-   "name": "IndieWire",
-   "count": 6,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q6024460",
-   "via": "name",
-   "reason": "IndieWire: website",
-   "rejected": [
-    {
-     "qid": "Q39055022",
-     "label": "IndieWire Critics Poll",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "informabtl",
-   "name": "InformaBTL",
-   "count": 6,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "insideworldfootball.com",
-   "name": "Inside World Football",
-   "count": 6,
-   "hosts": [
-    "insideworldfootball.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "khaleejtimes.com",
-   "name": "Khaleej Times",
-   "count": 6,
-   "hosts": [
-    "khaleejtimes.com"
-   ],
-   "decision": "matched",
-   "qid": "Q1579995",
-   "via": "website",
-   "reason": "Khaleej Times: newspaper"
-  },
-  {
-   "key": "lanacion.com.ar",
-   "name": "La Nación",
-   "count": 6,
-   "hosts": [
-    "lanacion.com.ar"
-   ],
-   "decision": "matched",
-   "qid": "Q1507630",
-   "via": "website",
-   "reason": "La Nación: daily newspaper, newspaper of record"
-  },
-  {
-   "key": "larepublica.pe",
-   "name": "La República",
-   "count": 6,
-   "hosts": [
-    "larepublica.pe"
-   ],
-   "decision": "matched",
-   "qid": "Q1330217",
-   "via": "website",
-   "reason": "La República: periodical, newspaper, fact-checking organisation"
-  },
-  {
-   "key": "luznoticias.mx",
-   "name": "Luz Noticias",
-   "count": 6,
-   "hosts": [
-    "luznoticias.mx"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "modern ghana",
-   "name": "Modern Ghana",
-   "count": 6,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q125936214",
-   "via": "name",
-   "reason": "Modern Ghana: newspaper"
-  },
-  {
-   "key": "myanmar-now.org",
-   "name": "Myanmar Now",
-   "count": 6,
-   "hosts": [
-    "myanmar-now.org"
-   ],
-   "decision": "matched",
-   "qid": "Q105548053",
-   "via": "name",
-   "reason": "Myanmar Now: news agency"
-  },
-  {
-   "key": "ndtv",
-   "name": "NDTV",
-   "count": 6,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q2985356",
-   "via": "name",
-   "reason": "NDTV: television station, public company, news broadcasting",
-   "rejected": [
-    {
-     "qid": "Q3403060",
-     "label": "NDTV 24x7",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q10356619",
-     "label": "NDTV Chapecó",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q6953329",
-     "label": "NDTV Profit",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q10356625",
-     "label": "NDTV Florianópolis",
-     "why": "short name is not the label"
-    },
-    {
-     "qid": "Q6953325",
-     "label": "NDTV India",
-     "why": "short name is not the label"
-    }
-   ]
-  },
-  {
-   "key": "newsnationnow.com",
-   "name": "NewsNation",
-   "count": 6,
-   "hosts": [
-    "newsnationnow.com"
-   ],
-   "decision": "matched",
-   "qid": "Q135931495",
-   "via": "website",
-   "reason": "NewsNation: specialty channel, cable channel"
-  },
-  {
-   "key": "noticieroaltavoz.com",
-   "name": "Noticiero Altavoz",
-   "count": 6,
-   "hosts": [
-    "noticieroaltavoz.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "proceso.com.mx",
-   "name": "Proceso",
-   "count": 6,
-   "hosts": [
-    "proceso.com.mx"
-   ],
-   "decision": "matched",
-   "qid": "Q2889009",
-   "via": "website",
-   "reason": "Proceso: magazine"
-  },
-  {
-   "key": "radio.uchile.cl",
-   "name": "radio.uchile.cl",
-   "count": 6,
-   "hosts": [
-    "radio.uchile.cl"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "reporter.cd",
-   "name": "Reporter.cd",
-   "count": 6,
-   "hosts": [
-    "reporter.cd"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "sammobile",
-   "name": "SamMobile",
-   "count": 6,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "sdpnoticias.com",
-   "name": "SDPNoticias",
-   "count": 6,
-   "hosts": [
-    "sdpnoticias.com"
-   ],
-   "decision": "matched",
-   "qid": "Q100700987",
-   "via": "website",
-   "reason": "SDPNoticias: daily newspaper, newspaper, business"
-  },
-  {
-   "key": "seattle times",
-   "name": "The Seattle Times",
-   "count": 6,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q221718",
-   "via": "name",
-   "reason": "The Seattle Times: daily newspaper, newspaper, website",
-   "rejected": [
-    {
-     "qid": "Q7762876",
-     "label": "The Seattle Times Company",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "semanario zeta",
-   "name": "Semanario ZETA",
-   "count": 6,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "setlist.fm",
-   "name": "setlist.fm",
-   "count": 6,
-   "hosts": [
-    "setlist.fm"
-   ],
-   "decision": "matched",
-   "qid": "Q63112646",
-   "via": "website",
-   "reason": "setlist.fm: online database"
-  },
-  {
-   "key": "shafaq.com",
-   "name": "Shafaq News",
-   "count": 6,
-   "hosts": [
-    "shafaq.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "sinembargo mx",
-   "name": "SinEmbargo MX",
-   "count": 6,
-   "hosts": [],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "targetedonc.com",
-   "name": "targetedonc.com",
-   "count": 6,
-   "hosts": [
-    "targetedonc.com"
-   ],
-   "decision": "matched",
-   "qid": "Q140944729",
-   "via": "website",
-   "reason": "Targeted Oncology: publication, website"
-  },
-  {
-   "key": "techafricanews.com",
-   "name": "techafricanews.com",
-   "count": 6,
-   "hosts": [
-    "techafricanews.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "technode.com",
-   "name": "TechNode",
-   "count": 6,
-   "hosts": [
-    "technode.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q7692452",
-     "label": "Technodelic",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q121622204",
-     "label": "Technodent",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q142277854",
-     "label": "Technodel",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q126549434",
-     "label": "TechnoDetectives: Transforming Investigations in the Digital Age",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q132033987",
-     "label": "Technodental",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q134683934",
-     "label": "Technodev",
-     "why": "name differs"
-    },
-    {
-     "qid": "Q131669099",
-     "label": "Technodent",
-     "why": "name differs"
-    }
-   ]
-  },
-  {
-   "key": "telex.hu",
-   "name": "Telex",
-   "count": 6,
-   "hosts": [
-    "telex.hu"
-   ],
-   "decision": "matched",
-   "qid": "Q98924172",
-   "via": "website",
-   "reason": "telex.hu: online newspaper, news website"
-  },
-  {
-   "key": "thearabweekly.com",
-   "name": "The Arab Weekly",
-   "count": 6,
-   "hosts": [
-    "thearabweekly.com"
-   ],
-   "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
    "key": "today com",
    "name": "TODAY.com",
-   "count": 6,
+   "count": 7,
    "hosts": [],
    "decision": "matched",
    "qid": "Q130838",
@@ -6022,19 +5833,41 @@
    "reason": "Today: television series, news program, live broadcast"
   },
   {
-   "key": "tv insider",
-   "name": "TV Insider",
-   "count": 6,
+   "key": "xataka",
+   "name": "Xataka",
+   "count": 7,
    "hosts": [],
    "decision": "matched",
-   "qid": "Q7090140",
+   "qid": "Q110313255",
    "via": "name",
-   "reason": "The Insider: television series, news program"
+   "reason": "Xataka: website, digital media",
+   "rejected": [
+    {
+     "qid": "Q136548398",
+     "label": "Xataka Móvil",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q136548762",
+     "label": "Xataka Home",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q136548412",
+     "label": "Xataka Android",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q136446851",
+     "label": "Xataka México",
+     "why": "name differs"
+    }
+   ]
   },
   {
    "key": "yahoo sports",
    "name": "Yahoo Sports",
-   "count": 6,
+   "count": 7,
    "hosts": [],
    "decision": "matched",
    "qid": "Q1151959",
@@ -6054,9 +5887,17 @@
    ]
   },
   {
-   "key": "yahoo tech",
-   "name": "Yahoo Tech",
-   "count": 6,
+   "key": "yemen online",
+   "name": "Yemen Online",
+   "count": 7,
+   "hosts": [],
+   "decision": "unmatched",
+   "reason": "no candidate"
+  },
+  {
+   "key": "yeni safak english",
+   "name": "Yeni Safak English",
+   "count": 7,
    "hosts": [],
    "decision": "unmatched",
    "reason": "no candidate"
@@ -6064,61 +5905,69 @@
   {
    "key": "1news.co.nz",
    "name": "1News",
-   "count": 5,
+   "count": 6,
    "hosts": [
     "1news.co.nz"
    ],
-   "decision": "matched",
-   "qid": "Q59555158",
-   "via": "name",
-   "reason": "1News: television channel"
+   "decision": "unmatched",
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q59555158",
+     "label": "1News",
+     "why": "1news.co.nz is not from MY"
+    }
+   ]
   },
   {
-   "key": "6abc philadelphia",
-   "name": "6abc Philadelphia",
-   "count": 5,
+   "key": "agencia de noticias",
+   "name": "Agencia de noticias",
+   "count": 6,
    "hosts": [],
    "decision": "unmatched",
-   "reason": "no candidate"
-  },
-  {
-   "key": "africom.mil",
-   "name": "africom.mil",
-   "count": 5,
-   "hosts": [
-    "africom.mil"
-   ],
-   "decision": "matched",
-   "qid": "Q664743",
-   "via": "website",
-   "reason": "United States Africa Command: unified combatant command"
-  },
-  {
-   "key": "afro.who.int",
-   "name": "afro.who.int",
-   "count": 5,
-   "hosts": [
-    "afro.who.int"
-   ],
-   "decision": "matched",
-   "qid": "Q30262121",
-   "via": "website",
-   "reason": "World Health Organization Regional Office for Africa: office"
-  },
-  {
-   "key": "al arabiya english",
-   "name": "Al Arabiya English",
-   "count": 5,
-   "hosts": [],
-   "decision": "matched",
-   "qid": "Q27166447",
-   "via": "name",
-   "reason": "Al Arabiya English: news website"
+   "reason": "no candidate passed",
+   "rejected": [
+    {
+     "qid": "Q192283",
+     "label": "news agency",
+     "why": "not a news outlet (no P31)"
+    },
+    {
+     "qid": "Q2031151",
+     "label": "Prensa Latina",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q5659776",
+     "label": "Agencia de Noticias Fides",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q9592695",
+     "label": "Agência de Notícias das Favelas",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q204839",
+     "label": "Xinhua News Agency",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q1397143",
+     "label": "Fars News Agency",
+     "why": "name differs"
+    },
+    {
+     "qid": "Q63392",
+     "label": "Syrian Arab News Agency",
+     "why": "name differs"
+    }
+   ]
   },
   {
    "key": "amnesty.org",
    "name": "amnesty.org",
-   "count": 5,
+   "count": 6,
    "hosts": [
     "amnesty.org"
    ],
@@ -6128,72 +5977,36 @@
    "reason": "Amnesty International: non-governmental organization, nonprofit organization, nonprofit corporation"
   },
   {
-   "key": "app.com.pk",
-   "name": "Associated Press of Pakistan",
-   "count": 5,
+   "key": "aol.co.uk",
+   "name": "aol.co.uk",
+   "count": 6,
    "hosts": [
-    "app.com.pk"
+    "aol.co.uk"
    ],
-   "decision": "matched",
-   "qid": "Q4809229",
-   "via": "website",
-   "reason": "Associated Press of Pakistan: news agency"
-  },
-  {
-   "key": "auto test",
-   "name": "Auto Test",
-   "count": 5,
-   "hosts": [],
    "decision": "unmatched",
-   "reason": "no candidate passed",
-   "rejected": [
-    {
-     "qid": "Q85744304",
-     "label": "Auto Test",
-     "why": "not a news outlet (electro-mechanical game)"
-    },
-    {
-     "qid": "Q123510562",
-     "label": "Auto test generator",
-     "why": "name differs"
-    }
-   ]
+   "reason": "no candidate"
   },
   {
-   "key": "bangkokpost.com",
-   "name": "Bangkok Post",
-   "count": 5,
+   "key": "article.wn.com",
+   "name": "article.wn.com",
+   "count": 6,
    "hosts": [
-    "bangkokpost.com"
+    "article.wn.com"
    ],
-   "decision": "matched",
-   "qid": "Q806491",
-   "via": "website",
-   "reason": "Bangkok Post: newspaper"
+   "decision": "unmatched",
+   "reason": "no candidate"
   },
   {
-   "key": "bernama.com",
-   "name": "Bernama",
-   "count": 5,
+   "key": "click2houston.com",
+   "name": "click2houston.com",
+   "count": 6,
    "hosts": [
-    "bernama.com"
+    "click2houston.com"
    ],
    "decision": "matched",
-   "qid": "Q822202",
+   "qid": "Q6335827",
    "via": "website",
-   "reason": "Bernama: government agency, news agency"
-  },
-  {
-   "key": "brecorder.com",
-   "name": "brecorder.com",
-   "count": 5,
-   "hosts": [
-    "brecorder.com"
-   ],
-   "decision": "matched",
-   "qid": "Q59705",
-   "via": "website",
-   "reason": "Business Recorder: newspaper"
+   "reason": "KPRC-TV: television station"
   }
  ]
 }

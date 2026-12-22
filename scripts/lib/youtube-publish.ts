@@ -10,8 +10,7 @@
  * path is testable without credentials and without touching the network.
  *
  * Why OAuth and not an API key: `videos.insert` writes to a channel, so it
- * needs a user-authorised token. An API key is only good for reads — which is
- * why backfill-youtube.ts gets by with `YOUTUBE_API_KEY` and this cannot. The
+ * needs a user-authorised token. An API key is only good for reads. The
  * refresh-token grant is the only flow that works unattended in CI.
  *
  * Env (all three required, else the adapter stays disabled):

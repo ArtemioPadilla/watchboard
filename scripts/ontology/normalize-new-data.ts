@@ -39,7 +39,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { EventTypesFileSchema, normalizeRawType, OTHER_TYPE_ID, type EventTypesFile } from '../../src/lib/ontology/event-types';
+import { EventTypesFileSchema, OTHER_TYPE_ID, type EventTypesFile } from '../../src/lib/ontology/event-types';
 import { TOPICS } from '../../src/lib/ontology/topics';
 import { classifyTags, summarizeTags, type TopicsAudit } from '../lib/topics';
 import { collectRawTypes, type RawTypeStats } from './map-event-types';

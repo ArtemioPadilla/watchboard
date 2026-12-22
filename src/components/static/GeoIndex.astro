@@ -25,13 +25,12 @@ interface BreadcrumbItem {
 interface Props {
   label: string;
   labelI18n?: { es?: string; fr?: string; pt?: string };
-  path: string[];
   trackers: TrackerEntry[];
   childNodes: ChildNode[];
   breadcrumb: BreadcrumbItem[];
 }
 
-const { label, labelI18n, path, trackers, childNodes, breadcrumb } = Astro.props;
+const { label, labelI18n, trackers, childNodes, breadcrumb } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.trackerCount, 0);

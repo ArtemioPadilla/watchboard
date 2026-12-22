@@ -19,7 +19,6 @@ const es = locale === 'es';
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const pagefindBase = `${basePath}pagefind/`;
-const homePath = es ? `${basePath}es/` : basePath;
 const entityIndexPath = es ? `${basePath}es/entity/` : `${basePath}entity/`;
 
 // Lightweight tracker list inlined at build time — powers the client-side

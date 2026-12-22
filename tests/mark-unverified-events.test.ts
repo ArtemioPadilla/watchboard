@@ -61,7 +61,7 @@ describe('clearableMark: --clear never overrules an agent (2026-12-19 audit, rou
   it('clears a mark with no reason, or one the agent gave only for the tier of a Bluesky / social source', () => {
     expect(clearableMark(marked({}))).toBe(true);
     // Iran 2026-12-18: the reason was the table's old tier for Reuters' own Bluesky
-    // account; #656 rates it tier 2 and fix-bluesky-outlet-tiers raised the source.
+    // account; #656 rates it tier 2 and settle-source-tiers raises the source.
     expect(clearableMark(marked({ sources: [reutersBsky], eventConfidence: 'unverified',
       confidenceReason: 'Only a Reuters social-media post (tier 4); no tier 1-2 article URL could be read.' }))).toBe(true);
   });

@@ -1015,6 +1015,12 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/ontology/ingest-accept.ts --pipeline hourly-scan --tracker "$TRACKER"
 
+      # Before the rules below, which read the tiers.
+      - name: Settle source tiers
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        run: npx tsx scripts/settle-source-tiers.ts --tracker "$TRACKER"
+
       # The deterministic half of "second source" and "one unverified rule"
       # (scripts/ci/settle-new-events.ts): a new event that duplicates one
       # already filed in the last days is merged into it (sources by URL),

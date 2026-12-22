@@ -45,7 +45,6 @@ import { acceptedPairKeys } from './ingest-audit';
 const ROOT = process.cwd();
 export const HP_DIR = path.join(ROOT, 'ontology', 'happenings');
 const AUDIT_PATH = path.join(HP_DIR, 'audit.json');
-const OVERRIDES_PATH = path.join(HP_DIR, 'overrides.json');
 /** The hand-checked sample (scripts/ontology/sample-happenings.ts): not generated, never removed. */
 export const SAMPLE_FILE = 'sample-checked.json';
 /** What a person decided about a pair after reading both events: not generated, never removed. */

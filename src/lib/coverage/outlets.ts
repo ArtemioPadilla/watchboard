@@ -142,6 +142,33 @@ export function mergeRegistry(auto: OutletRecord[], overrides: OutletOverride[])
   return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
+/**
+ * This week's records with what the last registry knew: a matched outlet is
+ * not forgotten because it was quoted less or its name was written another
+ * way, and a name is not replaced by the bare host.
+ */
+export function withPrevious(previous: OutletRecord[], records: OutletRecord[]): OutletRecord[] {
+  const keys = (r: OutletRecord): string[] => [r.id, ...r.domains];
+  const matched = new Set(records.filter((r) => r.wikidata).flatMap((r) => [r.wikidata, ...keys(r)]));
+  const kept = previous.filter((r) => r.wikidata && r.origin === 'wikidata' && !matched.has(r.id) && !matched.has(r.wikidata));
+  const known = new Set(kept.flatMap(keys));
+  const before = new Map(previous.map((r) => [r.id, r.name]));
+  return [
+    ...records.filter((r) => r.wikidata || !keys(r).some((k) => known.has(k))).map((r) => (r.name === r.id ? { ...r, name: before.get(r.id) ?? r.name } : r)),
+    ...kept,
+  ];
+}
+
+/** Two-letter endings sold to anyone: they say nothing about the country. */
+const OPEN_TLDS = new Set(['ai', 'am', 'cc', 'co', 'eu', 'fm', 'gg', 'im', 'in', 'io', 'is', 'it', 'la', 'ly', 'me', 'sh', 'so', 'st', 'to', 'tv', 'vc', 'ws']);
+
+/** 1News of New Zealand (1news.co.nz) is not the 1News Wikidata files under Malaysia. */
+export function hostContradictsCountry(host: string, country: string | null | undefined): boolean {
+  const tld = host.split('.').pop() ?? '';
+  if (!country || tld.length !== 2 || OPEN_TLDS.has(tld)) return false;
+  return (tld === 'uk' ? 'gb' : tld) !== country.toLowerCase();
+}
+
 export interface OutletIndex {
   byDomain: Map<string, OutletRecord>;
   byName: Map<string, OutletRecord>;

@@ -5,7 +5,7 @@ name: Ontology refresh (weekly)
 # types and happenings for the events they write (scripts/ontology/ingest-graph.ts,
 # same functions, only the touched events); this run reconsiders everything
 # (a pair an older event forms, a catalog change) and reports the drift it
-# corrects. No model, no network, no quota:
+# corrects. No model, no quota, and no network but Wikidata's for the outlets:
 #
 #   extract-entities.ts  → ontology/event-entities/{tracker}.json   (ON-05)
 #   build-happenings.ts  → ontology/happenings/ (membership lives only there;
@@ -20,6 +20,9 @@ name: Ontology refresh (weekly)
 #                          flag/seal/emblem/logo render (event partitions and
 #                          timeline.json; allowlist in
 #                          ontology/generic-media-allowlist.json)
+#   check-wikimedia-media.ts → `suspect` on Wikipedia search pictures that
+#                          show something else than their event
+#   coverage/build-outlets.ts → src/data/outlets.json and ontology/outlets/
 #   compact-ingest-audit.ts → past months of ontology/ingest-audit/ folded into
 #                          one file each, 90-day retention (accepted links kept)
 #
@@ -92,6 +95,23 @@ jobs:
       - name: Mark generic pictures
         run: npx tsx scripts/mark-generic-media.ts --write
 
+      # Pictures the Wikipedia search gave an event it does not name. The
+      # words that tell two events apart are counted over the whole corpus, so
+      # a verdict can change as it grows.
+      - name: Mark Wikipedia pictures of another event
+        run: npx tsx scripts/check-wikimedia-media.ts --write >> "$GITHUB_STEP_SUMMARY"
+
+      # Who publishes: country, language and ownership of the outlets the scan
+      # and the events cite, from Wikidata (keyless; every answer is cached, so
+      # a week asks only for the new ones). An outage costs a week, not the job.
+      - name: Outlets new to the registry
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          set -o pipefail
+          npx tsx scripts/ci/state-branch.ts pull light-scan
+          npx tsx scripts/coverage/build-outlets.ts | tail -3 >> "$GITHUB_STEP_SUMMARY"
+
       # The passes write ontology/ files, generic-picture marks on event
       # files (and timeline.json) and `related` in tracker.json; an event file
       # (and its current translations and hashes) also changes when a stray
@@ -106,7 +126,7 @@ jobs:
             echo "Nothing to refresh: the corpus produced the same ontology files." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          stray=$(cut -c4- "$RUNNER_TEMP/status.txt" | grep -vE '^(ontology/|public/_metrics/happenings\.json$|trackers/[^/]+/tracker\.json$|trackers/[^/]+/translation-hashes\.json$|trackers/[^/]+/data(-[a-z]{2})?/(events/[^/]+\.json|timeline\.json)$)' || true)
+          stray=$(cut -c4- "$RUNNER_TEMP/status.txt" | grep -vE '^(ontology/|src/data/outlets\.json$|public/_metrics/happenings\.json$|trackers/[^/]+/tracker\.json$|trackers/[^/]+/translation-hashes\.json$|trackers/[^/]+/data(-[a-z]{2})?/(events/[^/]+\.json|timeline\.json)$)' || true)
           if [ -n "$stray" ]; then
             echo "::error::the ontology passes changed files outside their outputs:"
             echo "$stray"

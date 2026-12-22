@@ -275,7 +275,6 @@ async function main() {
         let modified = false;
         for (const era of timeline) {
           if (!Array.isArray(era.events)) continue;
-          const before = era.events.filter(e => !e.media || !e.media.some(m => m.thumbnail)).length;
           const r = await processEvents(era.events, slug, 'timeline.json', budget);
           totalEnriched += r.enriched;
           totalSkipped += r.skipped;

@@ -57,7 +57,6 @@ import { missingSpanishWarning, spanishBlueskyProblem, spanishChannels } from '.
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
-const BLUESKY_MAX_LENGTH = 300;
 const BLUESKY_MAX_GRAPHEMES = 300;
 const THREAD_DELAY_MS = 2000;
 const POST_DELAY_MS = 3000;

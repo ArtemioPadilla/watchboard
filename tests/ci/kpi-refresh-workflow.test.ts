@@ -139,10 +139,10 @@ describe('kpi-refresh.yml', () => {
     expect(step(f, 'Gate')).toContain('PROBLEMS: ${{ steps.apply.outputs.problems }}');
   });
 
-  it('updates API-fed KPIs first, with no model, committing only the files the feed wrote, and resolve still runs if it fails', () => {
+  it('updates API-fed KPIs first, with no model, committing only the files the feed wrote or closed figures marked, and resolve still runs if it fails', () => {
     const d = job('data-feeds');
     expect(d).not.toMatch(/claude-code-action|anthropic/);
-    expect(stepNames(d)).toEqual(['Checkout', 'Setup Node', 'Install dependencies', 'Update KPIs from public data APIs', 'Commit and push', 'Trigger deploy']);
+    expect(stepNames(d)).toEqual(['Checkout', 'Setup Node', 'Install dependencies', 'Update KPIs from public data APIs', 'Mark the figures of closed periods', 'Commit and push', 'Trigger deploy']);
     const push = step(d, 'Commit and push');
     expect(push).toContain('done < "$RUNNER_TEMP/kpi-feed-files.txt"');
     expect(push).not.toMatch(/git add (-A|\.|trackers)/);

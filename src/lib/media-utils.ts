@@ -81,7 +81,7 @@ export function hasImageExtension(raw: string): boolean {
  *
  * This is a URL-only check. Extension-less image CDNs (Brightspot, Yahoo,
  * Arc resizer) pass, because nothing in the URL says otherwise; the network
- * probe in scripts/check-thumbnails.ts --head is what catches the rest.
+ * probe in scripts/check-new-media.ts is what catches the rest.
  */
 export function thumbnailProblem(
   thumbnail: string,

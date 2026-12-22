@@ -1,6 +1,7 @@
 {
   "about": "Corrections to the automatic outlet registry (scripts/coverage/build-outlets.ts). Each entry: id, the fields to set (or drop: true), and a reason. Applied after the Wikidata match; a person's edit always wins.",
   "overrides": [
+    { "id": "1news.co.nz", "name": "1News", "names": ["1news"], "country": "NZ", "language": "en", "ownership": "public-broadcaster", "ownershipBasis": "news service of Television New Zealand", "wikidata": null, "reason": "Matched a Malaysian 1News (Q59555158) by name; 1news.co.nz is the news service of New Zealand's public broadcaster." },
     { "id": "wsj", "name": "The Wall Street Journal", "domains": ["wsj.com"], "names": ["wall street journal", "wsj"], "country": "US", "language": "en", "ownership": "private", "ownershipBasis": "owned by: Dow Jones & Company (News Corp)", "wikidata": "Q164746", "reason": "Google News names it WSJ; the automatic name match refused the acronym (it is also a manga magazine's alias)." },
     { "id": "elpais.com.co", "drop": true, "reason": "Matched El País (Cali, Colombia) for Google News items from El País of Spain; the Colombian paper is not among the publishers we see." },
     { "id": "elpais.com", "name": "El País", "domains": ["elpais.com"], "names": ["el pais"], "country": "ES", "language": "es", "ownership": "private", "ownershipBasis": "owned by: PRISA", "wikidata": "Q8818", "reason": "El País of Spain (elpais.com), the outlet Google News items name." },
