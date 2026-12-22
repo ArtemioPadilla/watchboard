@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-22T19:10:57Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5pVGl6R1pvQ2RKTVc2VjhiaXVPRUVrQmFKVTlJdkNCc1pJZFdhT3UwbmVwVnhLQmNwRFlxZmJCRWFRR3ZzSUtVWE1mU184U2VjTWs4SlRKc0xiRFBCT3FQWVFhM3c3WkE?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
