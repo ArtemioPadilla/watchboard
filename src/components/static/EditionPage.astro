@@ -9,6 +9,7 @@ import { newsletterPath } from '../../lib/newsletter';
 import { editionDatesOf } from '../../lib/edition-page';
 import DateList from './DateList.astro';
 import FollowButton from './FollowButton.astro';
+import NewsletterSignup from './NewsletterSignup.astro';
 import FollowedTopics from './FollowedTopics.astro';
 
 interface Props {
@@ -99,6 +100,10 @@ const label = {
 
   <section class="ed-end" aria-labelledby="ed-end-h" data-edition-end data-testid="edition-end">
     <h2 id="ed-end-h">{latest ? label.end : (es ? 'Fin de esta edición.' : 'End of this edition.')}</h2>
+    <p class="ed-alert" hidden data-edition-alert>
+      <button type="button" data-on={es ? 'Recibes el aviso de cada edición · Cambiar' : 'You get an alert for each edition · Change'} data-off={es ? 'Avísame cuando salga la próxima' : 'Tell me when the next one is out'}></button>
+      <span>{es ? 'Un aviso al día en este navegador, y nada más.' : 'One alert a day in this browser, nothing else.'}</span>
+    </p>
     <p>
       {es ? 'Cada mañana sale una nueva: ' : 'A new one is out every morning: '}
       <a href={`${basePath}rss/${es ? 'hoy' : 'today'}.xml`}>{es ? 'recíbela por RSS' : 'get it by RSS'}</a>{es ? ', o la semana en el ' : ', or the week in the '}
@@ -108,6 +113,7 @@ const label = {
       {v.previous && <a href={v.previous.href} rel="prev">{v.previous.label}</a>}
       <a href={v.archiveHref}>{label.archive}</a>
     </nav>
+    {latest && <NewsletterSignup locale={locale} compact />}
     <p class="ed-ai">{disclosureLabel('ai', locale)} · <a href={methodologyPath(locale, basePath)}>{es ? 'Metodología' : 'Methodology'}</a></p>
   </section>
 </main>
@@ -205,6 +211,21 @@ const label = {
   .ed-end { padding: 40px 0 0; border-top: 1px solid var(--border); text-align: center; }
   .ed-end h2 { font-size: 2.1rem; }
   .ed-end p { margin: 10px 0 0; line-height: 1.6; color: var(--text-secondary); }
+  .ed-alert { display: grid; justify-items: center; gap: 8px; }
+  .ed-alert[hidden] { display: none; }
+  .ed-alert button {
+    min-height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent-amber);
+    color: #14100a;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ed-alert[data-alerting] button { background: none; border: 1px solid var(--border-light, var(--border)); color: var(--text-primary); font-weight: 500; }
+  .ed-alert span { font-size: 0.92rem; }
   .ed-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 0; }
   .ed-nav a {
     display: inline-flex;

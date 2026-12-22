@@ -8,6 +8,10 @@
  * The form posts JSON to push.watchboard.dev (already in connect-src), which
  * sends the confirmation email: double opt-in, nothing is added to the list
  * until the reader presses the link. Logic: src/lib/newsletter-form.ts.
+ *
+ * `compact` is the form at the end of the daily edition: hidden until the
+ * Worker says it is open, and with the weekly overview chosen and the topics
+ * folded, so it asks for an address and nothing else.
  */
 import {
   NEWSLETTER_API_BASE,
@@ -20,16 +24,19 @@ import { FORM_TEXT } from '../../lib/newsletter-form';
 
 interface Props {
   locale: NewsletterLocale;
+  compact?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, compact = false } = Astro.props;
+const Topics = compact ? 'details' : 'div';
 const es = locale === 'es';
 const text = FORM_TEXT[locale];
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
 ---
-<section class="nl-signup" data-newsletter data-state="soon" data-locale={locale} data-api={NEWSLETTER_API_BASE}>
+<section class:list={['nl-signup', compact && 'nl-compact']} hidden={compact} aria-label={compact ? (es ? 'Boletín semanal' : 'Weekly newsletter') : undefined} data-newsletter data-state="soon" data-locale={locale} data-api={NEWSLETTER_API_BASE}>
+  {compact && <p class="nl-title">{es ? 'O la semana en un correo, cada domingo' : 'Or the week in one email, every Sunday'}</p>}
   <p class="nl-message" role="status" aria-live="polite" data-nl-message>{text.soonBanner}</p>
   <form data-nl-form novalidate>
     <fieldset class="nl-fields" disabled data-nl-fieldset>
@@ -37,6 +44,8 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
         <span>{es ? 'Correo electrónico' : 'Email address'}</span>
         <input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="254" />
       </label>
+      <Topics class="nl-pick">
+      {compact && <summary>{es ? 'Resumen semanal de todo. Elegir temas' : 'Weekly overview of everything. Choose topics'}</summary>}
       <fieldset class="nl-topics">
         <legend>{es ? 'Temas (cada uno es un correo breve el domingo)' : 'Topics (each is one short email on Sunday)'}</legend>
         {NEWSLETTER_TOPICS.map((t) => (
@@ -46,6 +55,7 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
           </label>
         ))}
       </fieldset>
+      </Topics>
       <label class="nl-hp" aria-hidden="true">
         <span>Website</span>
         <input type="text" name="website" tabindex="-1" autocomplete="off" />
@@ -86,6 +96,7 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
       .then((status) => {
         if (!isOpen(status)) return;
         fields.disabled = false;
+        root.hidden = false;
         set('open');
         say('');
       })
@@ -127,6 +138,10 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
 
 <style>
   .nl-signup { background: var(--bg-card, #181b23); border: 1px solid var(--border, #2a2d3a); border-radius: 8px; padding: 20px; margin: 24px 0; }
+  .nl-compact { max-width: 460px; margin: 34px auto 0; text-align: left; }
+  .nl-title { margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+  .nl-pick summary { min-height: 28px; cursor: pointer; font-size: 0.95rem; color: var(--text-secondary, #9498a8); }
+  .nl-message:empty { display: none; }
   .nl-message { margin: 0 0 12px; color: var(--text-secondary, #9498a8); }
   .nl-signup[data-state='soon'] .nl-message { color: var(--accent-amber, #f39c12); }
   .nl-signup[data-state='sent'] .nl-message { color: var(--accent-green, #2ecc71); }

@@ -161,7 +161,7 @@ export interface Channel { group: ChannelGroup; name: string }
 export const SITE_HOSTS = ['watchboard.dev', 'artemiopadilla.github.io', 'localhost'];
 
 /** utm_source values our own posts, alerts, videos, feeds and embeds put on links. */
-export const OWN_UTM_SOURCES = new Set(['telegram', 'telegram_es', 'bluesky', 'bluesky_es', 'x', 'rss', 'newsletter', 'embed', 'video', 'instagram', 'facebook', 'youtube', 'tiktok']);
+export const OWN_UTM_SOURCES = new Set(['telegram', 'telegram_es', 'bluesky', 'bluesky_es', 'x', 'rss', 'newsletter', 'embed', 'push', 'video', 'instagram', 'facebook', 'youtube', 'tiktok']);
 
 /** Ordered: the first pattern whose host matches wins. */
 const AI: [RegExp, string][] = [

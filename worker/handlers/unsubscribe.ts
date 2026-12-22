@@ -1,5 +1,5 @@
 import type { Env } from '../index';
-import { deleteSubscription, subKeyForEndpoint, type StoredSub } from '../lib/push-subs';
+import { deleteSubscription, indexNames, subKeyForEndpoint, type StoredSub } from '../lib/push-subs';
 import { DEFAULT_PUSH_DEPS, type PushDeps } from './push-deps';
 import { chargePushWrites, readPushWrite } from './subscribe';
 
@@ -19,16 +19,16 @@ export async function handleUnsubscribe(
     return Response.json({ error: 'Endpoint required' }, { status: 400 });
   }
 
-  // Removes the record and every tracker-subs: index entry pointing at it.
+  // Removes the record and every index entry pointing at it.
   // Nothing stored = nothing to write (and nothing charged).
   const kv = env.PUSH_SUBSCRIPTIONS;
   const subKey = await subKeyForEndpoint(endpoint);
   const sub = (await kv.get(subKey, 'json')) as Partial<StoredSub> | null;
   if (sub) {
-    const trackers = Array.isArray(sub.trackers) ? sub.trackers : [];
-    const refused = await chargePushWrites(request, env, deps, trackers.length, false);
+    const names = indexNames(sub);
+    const refused = await chargePushWrites(request, env, deps, names.length, false);
     if (refused) return refused;
-    await deleteSubscription(kv, subKey, trackers);
+    await deleteSubscription(kv, subKey, names);
   }
 
   return Response.json({ ok: true });

@@ -9,7 +9,7 @@ import { loadFollows, onFollowsChange, toggleFollow } from './follows';
 import { parseSeen, SEEN_KEY } from './last-visit';
 import { openAlerts } from './open-alerts';
 
-const canAlert = (win: Window): boolean => 'serviceWorker' in win.navigator && 'PushManager' in win && 'Notification' in win && (win as unknown as { Notification: { permission: string } }).Notification.permission !== 'denied';
+export const canAlert = (win: Window): boolean => 'serviceWorker' in win.navigator && 'PushManager' in win && 'Notification' in win && (win as unknown as { Notification: { permission: string } }).Notification.permission !== 'denied';
 
 function installButtons(doc: Document, win: Window): void {
   const buttons = [...doc.querySelectorAll<HTMLButtonElement>('button[data-follow-topic]')];

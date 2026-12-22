@@ -1,10 +1,12 @@
 import type { Env } from '../index';
+import { editionCategoriesOf } from '../../src/lib/edition-alerts';
 import {
   PUSH_BODY_MAX_BYTES,
   addToIndexes,
   checkCategories,
   checkTrackerList,
   filterKnown,
+  indexNames,
   isAllowedPushEndpoint,
   isValidKeys,
   knownTrackerSlugs,
@@ -97,14 +99,14 @@ export async function handleSubscribe(
   if (!isAllowedPushEndpoint(subscription.endpoint)) {
     return Response.json({ error: 'Unsupported push endpoint' }, { status: 400 });
   }
-  const list = checkTrackerList(trackers);
-  if (!list.ok) return Response.json({ error: list.error }, { status: 400 });
   const cats = checkCategories(categories);
   if (!cats.ok) return Response.json({ error: cats.error }, { status: 400 });
+  const list = checkTrackerList(trackers, cats.value);
+  if (!list.ok) return Response.json({ error: list.error }, { status: 400 });
 
   const kv = env.PUSH_SUBSCRIPTIONS;
   const { kept, ignored } = filterKnown(list.value, await knownTrackerSlugs(kv, deps.fetch));
-  if (kept.length === 0) {
+  if (kept.length === 0 && editionCategoriesOf(cats.value).length === 0) {
     return Response.json({ error: 'No known tracker in the request', ignored }, { status: 400 });
   }
 
@@ -113,10 +115,10 @@ export async function handleSubscribe(
   const previous = (await kv.get(subKey, 'json')) as StoredSub | null;
 
   // A re-subscribe with a different set must not leave the old entries behind.
-  const keep = new Set(kept);
-  const dropped = (previous?.trackers ?? []).filter((t) => !keep.has(t));
-  const had = new Set(previous?.trackers ?? []);
-  const added = kept.filter((t) => !had.has(t));
+  const names = indexNames({ trackers: kept, categories: cats.value });
+  const had = indexNames(previous ?? {});
+  const dropped = had.filter((t) => !names.includes(t));
+  const added = names.filter((t) => !had.includes(t));
   const refused = await chargePushWrites(request, env, deps, added.length + dropped.length, !previous);
   if (refused) return refused;
 
@@ -131,7 +133,7 @@ export async function handleSubscribe(
   await kv.put(subKey, JSON.stringify(record));
 
   await removeFromIndexes(kv, subKey, dropped);
-  await addToIndexes(kv, subKey, kept);
+  await addToIndexes(kv, subKey, names);
 
   return Response.json({ ok: true, subKey, ...(ignored.length ? { ignored } : {}) });
 }

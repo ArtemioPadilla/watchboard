@@ -4,9 +4,13 @@
  */
 
 import { trackEvent } from './analytics';
+import { editionCategoriesOf } from './edition-alerts';
 
 const API_BASE = 'https://push.watchboard.dev';
 const PUSH_PREFS_KEY = 'watchboard-push-prefs';
+/** Fired when what this browser is subscribed to changes, for the parts of a page that say so. */
+export const PUSH_CHANGED_EVENT = 'watchboard:push-changed';
+const changed = (): void => { window.dispatchEvent(new Event(PUSH_CHANGED_EVENT)); };
 
 export interface PushPrefs {
   endpoint: string;
@@ -84,7 +88,8 @@ export async function subscribeToPush(
   // Save prefs locally for offline viewing
   const prefs: PushPrefs = { endpoint: subscription.endpoint, trackers, categories };
   localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify(prefs));
-  trackEvent('push_subscribed', { trackers: trackers.length });
+  trackEvent('push_subscribed', { trackers: trackers.length, edition: editionCategoriesOf(categories).length > 0 });
+  changed();
 
   return subscription;
 }
@@ -102,6 +107,7 @@ export async function unsubscribeFromPush(): Promise<void> {
 
   await subscription.unsubscribe();
   localStorage.removeItem(PUSH_PREFS_KEY);
+  changed();
 }
 
 /** Update tracker preferences for an existing subscription */
@@ -132,6 +138,7 @@ export async function updatePreferences(
     if (categories) prefs.categories = categories;
     localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify(prefs));
   }
+  changed();
 }
 
 /** Get locally cached preferences (works offline) */
