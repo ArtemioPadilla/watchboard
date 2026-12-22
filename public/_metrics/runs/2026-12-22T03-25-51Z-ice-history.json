@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-22T03:25:51Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ice-history"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/apnews.com/post/3n57w5rxf5p2x",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOC1LWmJZZ3dkTWR5ajNQc2VSNkxfTjFZM1ZTaTVhcUVCMFJpbnFzNlBqd2hiazdrUXh2ZWtKczg3ZjBrSk93RURXMGpTM1UxbFlrc3FFVnNsQWhMenBCUV9PN29rd1NlZEJIcWFVdHFPYl9FVzhndGVfenBHcFd6dnFUbG42bWpMQU9uNTdNUm4zaW5zRDdrUk9sN0nSAbABQVVfeXFMTXBxZ1FsemxDTkVaM1ptUzJWb3NacC00TWhEU2Fndlg0UTU3Xy1wa2RJMGhYa25WY2M1elI4N01PbFI5a2FQOTk3dTRKZUxlbnFJREVJSHJVeExlYnpPNF9kSTA1eXJkNmM2Vmd6cHEyQVRsMWdlZXZuU0lhOEtkSGFpTFZ4MENnX3JSWjVUVUhHcm0tYlRHN0FROEx0VDJXT3UxSElTQzRWdnJCUmJWVW8?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
