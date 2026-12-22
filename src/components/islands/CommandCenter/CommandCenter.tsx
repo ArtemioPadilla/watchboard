@@ -5,7 +5,7 @@ import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import { computeCountryDensity } from '../../../lib/geo-utils';
 import { type Locale, SUPPORTED_LOCALES, getPreferredLocale, setPreferredLocale, t, tf, localizedPath, trackerHref } from '../../../i18n/translations';
 import { localizedHeadline } from '../../../lib/fallback-lang';
-import LocaleSuggestion from '../shared/LocaleSuggestion';
+import { useOnScreen } from '../shared/useOnScreen';
 import { deferImport } from '../../../lib/defer-load';
 // Defer Cesium parse+execute (~5s of CPU on mid-tier mobile) past LCP so the
 // rest of the homepage can paint and hydrate first. Suspense fallback covers
@@ -31,7 +31,7 @@ import { useBroadcastMode } from './useBroadcastMode';
 import BroadcastOverlay from './BroadcastOverlay';
 import CoachMark from './CoachMark';
 import DesktopStoryStrip from './DesktopStoryStrip';
-import { getDiscoveredFeatures, markFeatureDiscovered, getNextCoachHint, getTourState, resetTour, isTourCompleted, shouldShowInterestsNudge, INTERESTS_FEATURE_KEY } from '../../../lib/onboarding';
+import { getDiscoveredFeatures, markFeatureDiscovered, getNextCoachHint, getTourState, resetTour, shouldShowInterestsNudge, INTERESTS_FEATURE_KEY } from '../../../lib/onboarding';
 import OnboardingTour, { TOUR_REPLAY_EVENT } from '../Onboarding/OnboardingTour';
 import IslandErrorBoundary from '../shared/IslandErrorBoundary';
 import ShareViewButton from '../shared/ShareViewButton';
@@ -263,6 +263,9 @@ function CommandCenterInner({
 
   const searchRef = useRef<HTMLInputElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // The map is below the day's edition: nothing plays while the reader is up there.
+  const onScreen = useOnScreen(rootRef);
   const globeRef = useRef<{
     toggleRotation?: () => void;
     flyTo?: (lat: number, lng: number, altitude: number, durationMs: number) => void;
@@ -279,6 +282,7 @@ function CommandCenterInner({
     (slug) => setHoveredTracker(slug),
     followedSlugs,
     interests,
+    !onScreen,
   );
 
   // The broadcast starts with its first tracker featured so the lower-third
@@ -299,7 +303,7 @@ function CommandCenterInner({
     const base = window.location.pathname + window.location.search;
     if (hash) {
       window.history.replaceState(null, '', base + hash);
-    } else if (window.location.hash) {
+    } else if (/^#(geo|domain)$/.test(window.location.hash)) {
       window.history.replaceState(null, '', base);
     }
   }, [viewMode]);
@@ -337,8 +341,6 @@ function CommandCenterInner({
     setInterestsNudge(shouldShowInterestsNudge({
       discovered,
       hasInterests: hasInterests(loadInterests()),
-      isMobile: window.innerWidth < 768,
-      desktopTourCompleted: isTourCompleted('desktop'),
     }) ? 'show' : 'hide');
 
     // Sidebar default: expanded on wide desktops (≥ 1280px), collapsed on narrow
@@ -399,13 +401,13 @@ function CommandCenterInner({
   // re-labelling this page in place: re-labelling left `<html lang>`, the
   // server-rendered text and every shared link in the old language
   // (review 2026-12, F-04/T-05). The choice is remembered only to suggest it
-  // on unprefixed pages (LocaleSuggestion).
+  // on unprefixed pages (LocaleSuggestion, mounted by HomePage.astro).
   const handleToggleLocale = useCallback(() => {
     const idx = SUPPORTED_LOCALES.indexOf(locale);
     const next = SUPPORTED_LOCALES[(idx + 1) % SUPPORTED_LOCALES.length];
     setPreferredLocale(next);
     const { pathname, search, hash } = window.location;
-    window.location.assign(`${localizedPath(pathname, next)}${search}${hash}`);
+    window.location.assign(`${localizedPath(pathname, next)}${search}${hash || '#map'}`);
   }, [locale]);
 
   // Dragging, rotating or zooming the globe is a first interaction too.
@@ -608,6 +610,13 @@ function CommandCenterInner({
 
       if (isInput) return;
 
+      // Reading the edition, a letter pressed by chance must not move a map
+      // that is off screen; `/` and `?` ask for it, so they go to it.
+      if (!onScreen) {
+        if (e.key !== '/' && e.key !== '?') return;
+        rootRef.current?.scrollIntoView({ behavior: 'instant' });
+      }
+
       switch (e.key) {
         case '/':
           e.preventDefault();
@@ -683,7 +692,7 @@ function CommandCenterInner({
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [activeTracker, showHelp, showAlerts, dossier.target, dossier.close, compareSlugs.length, handleToggleFollow, handleToggleCompare, handleToggleRadioLayer, basePath, locale]);
+  }, [onScreen, activeTracker, showHelp, showAlerts, dossier.target, dossier.close, compareSlugs.length, handleToggleFollow, handleToggleCompare, handleToggleRadioLayer, basePath, locale]);
 
   const sidebarStyle: React.CSSProperties = isMobile
     ? mobileTab === 'trackers' ? styles.sidebar : { ...styles.sidebar, display: 'none' }
@@ -694,17 +703,15 @@ function CommandCenterInner({
       : { ...styles.sidebar };
 
   return (
-    <div className={`command-center-root cc-mobile-tab-${mobileTab}`} role="application" aria-label="Watchboard Command Center" style={styles.container}>
-      <h1 className="sr-only">{t('cc.h1', locale)}</h1>
+    <div className={`command-center-root cc-mobile-tab-${mobileTab}`} role="application" aria-label="Watchboard Command Center" style={styles.container} ref={rootRef}>
       <NotificationManager trackers={trackers} followedSlugs={followedSlugs} />
-      <LocaleSuggestion />
 
       {/* Overlay Nav */}
       <div ref={navRef} style={{
         ...styles.overlayNav,
         ...(isMobile ? { position: 'absolute' as const } : {}),
-      }} role="banner" aria-label={t('cc.navLabel', locale)}>
-        <div style={styles.overlayNavLogo}>WATCHBOARD</div>
+      }} role="group" aria-label={t('cc.navLabel', locale)} data-testid="map-bar">
+        <h2 style={styles.overlayNavLogo}>{t('homeEd.mapTitle', locale)}</h2>
         <div style={styles.overlayNavBadges}>
           <button
             type="button"
@@ -718,6 +725,9 @@ function CommandCenterInner({
             <span className="cc-alerts-count" data-testid="alerts-count">{alertsFeed.entries.length}</span>
           </button>
           <ShareViewButton buildUrl={buildShareUrl} trigger={shareTrigger} compact className="cc-share-btn" />
+          {!isMobile && (
+            <button type="button" className="cc-help-btn" onClick={() => setShowHelp(prev => !prev)} aria-pressed={showHelp} aria-label={t('cc.help', locale)} title={t('cc.help', locale)} data-testid="help-toggle">?</button>
+          )}
           {isMobile ? (
             <>
               <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.5rem', color: 'var(--accent-green)' }}>
@@ -726,47 +736,6 @@ function CommandCenterInner({
               <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.5rem', color: 'var(--text-muted, #8b949e)' }}>
                 {historicalCount} {t('cc.hist', locale)}
               </span>
-              <button
-                type="button"
-                className="cc-nav-target"
-                onClick={handleToggleLocale}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 3,
-                  padding: '2px 6px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 3,
-                  background: 'transparent', cursor: 'pointer',
-                  fontFamily: "'JetBrains Mono', monospace", fontSize: '0.5rem',
-                  fontWeight: 600, color: '#e6edf3', letterSpacing: '0.04em',
-                }}
-                title={t('cc.changeLanguage', locale)}
-                aria-label={tf('cc.languageLabel', locale, { locale: locale.toUpperCase() })}
-              >
-                🌐{locale.toUpperCase()}
-              </button>
-              <a
-                href={`${basePath}about/`}
-                className="cc-nav-target"
-                style={{
-                  display: 'inline-flex', alignItems: 'center',
-                  padding: '2px 6px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 3,
-                  background: 'transparent', color: 'rgba(255,255,255,0.7)',
-                  textDecoration: 'none', fontSize: '0.5rem', fontFamily: "'JetBrains Mono', monospace",
-                }}
-                aria-label={t('cc.about', locale)}
-              >ℹ️</a>
-              <a
-                href="https://t.me/watchboard_dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cc-nav-target"
-                style={{
-                  display: 'inline-flex', alignItems: 'center',
-                  padding: '2px 6px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 3,
-                  background: 'transparent', color: 'rgba(255,255,255,0.7)',
-                  textDecoration: 'none', fontSize: '0.5rem', fontFamily: "'JetBrains Mono', monospace",
-                }}
-                // Must contain the visible "TG" (axe label-content-name-mismatch)
-                aria-label={`TG: ${t('cc.telegramChannel', locale)}`}
-              >📢TG</a>
             </>
           ) : (
             <>
@@ -776,8 +745,6 @@ function CommandCenterInner({
               <span style={{ ...styles.overlayNavBadge, background: 'rgba(46,160,67,0.25)', borderColor: 'rgba(46,160,67,0.4)' }}>
                 <span style={{ ...styles.badgeCount, color: '#3fb950' }}>{updatedTodayCount}</span> {t('cc.updatedToday', locale)}
               </span>
-              <a href={`${basePath}about/`} style={{ ...styles.overlayNavBadge, textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>{t('cc.about', locale)}</a>
-              <a href="https://t.me/watchboard_dev" target="_blank" rel="noopener noreferrer" style={{ ...styles.overlayNavBadge, textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>📢 Telegram</a>
             </>
           )}
         </div>
@@ -935,6 +902,7 @@ function CommandCenterInner({
           interests={interests}
           onTrackerChange={handleStoryTrackerChange}
           enabled={isMobile && mobileTab === 'live'}
+          onScreen={onScreen}
           locale={locale}
         />
       </div>
@@ -1210,8 +1178,8 @@ function CommandCenterInner({
 const styles = {
   container: {
     display: 'flex',
-    width: '100vw',
-    height: '100vh',
+    width: '100%',
+    height: '100%',
     overflow: 'hidden',
     background: 'var(--bg-primary)',
     position: 'relative' as const,
@@ -1370,6 +1338,7 @@ const styles = {
     letterSpacing: '0.2em',
     color: '#e6edf3',
     textTransform: 'uppercase' as const,
+    margin: 0,
   } as React.CSSProperties,
 
   overlayNavBadges: {

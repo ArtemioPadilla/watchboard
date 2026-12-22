@@ -6,7 +6,8 @@ import { embedDocsPath } from '../../lib/embed';
 import { fallbackLang } from '../../lib/fallback-lang';
 
 interface Props {
-  meta: Meta;
+  /** The tracker's; the home page has none, and leaves out the date and the note. */
+  meta?: Meta;
   trackerSlug?: string;
   githubRepo?: string;
   /** meta.json was served in English on a translated page: its footer note is marked `lang="en"`. */
@@ -25,7 +26,7 @@ const methodologyHref = methodologyPath(pageLocale, basePath);
 const correctionsHref = correctionsPath(pageLocale, basePath);
 const embedDocsHref = embedDocsPath(pageLocale, basePath);
 // "Dec 15, 2026, 14:19 UTC" / "15 dic 2026, 14:19 UTC", not the raw ISO string.
-const lastUpdatedText = formatUtcDateTime(meta.lastUpdated, pageLocale);
+const lastUpdatedText = meta && formatUtcDateTime(meta.lastUpdated, pageLocale);
 const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://github.com/ArtemioPadilla/watchboard';
 ---
 <footer class="site-footer">
@@ -70,9 +71,9 @@ const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://git
       <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep">&middot;</span>
       <a href="https://artemiop.com/">artemiop.com</a>
-      <span class="footer-sep">&middot;</span>
-      <span class="footer-updated"><span data-i18n data-es="Última actualización:" data-fr="Dernière mise à jour :" data-pt="Última atualização:">Last updated:</span> <time datetime={meta.lastUpdated}>{lastUpdatedText}</time></span>
+      {meta && <><span class="footer-sep">&middot;</span>
+      <span class="footer-updated"><span data-i18n data-es="Última actualización:" data-fr="Dernière mise à jour :" data-pt="Última atualização:">Last updated:</span> <time datetime={meta.lastUpdated}>{lastUpdatedText}</time></span></>}
     </div>
-    <div class="footer-note"><span lang={fallbackLang(pageLocale, englishMeta)}>{meta.footerNote}</span> <span class="footer-sep">&middot;</span> <span data-i18n data-es="No respalda ninguna narrativa en particular." data-fr="Ne soutient aucun récit en particulier." data-pt="Não endossa nenhuma narrativa em particular.">Does not endorse any particular narrative.</span></div>
+    <div class="footer-note">{meta && <><span lang={fallbackLang(pageLocale, englishMeta)}>{meta.footerNote}</span> <span class="footer-sep">&middot;</span> </>}<span data-i18n data-es="No respalda ninguna narrativa en particular." data-fr="Ne soutient aucun récit en particulier." data-pt="Não endossa nenhuma narrativa em particular.">Does not endorse any particular narrative.</span></div>
   </div>
 </footer>

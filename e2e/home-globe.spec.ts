@@ -15,6 +15,10 @@ async function aim(page: Page, lat: number, lng: number, altitude: number): Prom
     g.pointOfView({ lat, lng, altitude }, 0);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, { lat, lng, altitude });
+  // The markers are grouped again for the new altitude once React has drawn it.
+  const groups = () => page.evaluate(() => (window as any).__watchboardGlobe.pointsData().length as number);
+  let last = -1;
+  await expect.poll(async () => { const n = await groups(); const same = n === last; last = n; return same; }, { intervals: [500] }).toBe(true);
 }
 
 const globePoints = (page: Page) => page.evaluate(() => {
@@ -29,7 +33,7 @@ test.describe('Homepage globe markers', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
 
   test('a shared place is one marker whose list selects a tracker', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await disableBroadcast(page);
     await aim(page, 19.4, -99.1, 1.2);
@@ -73,7 +77,7 @@ test.describe('Homepage globe markers', () => {
       entries: [entry('m1', 'high', 10), entry('m2', 'critical', 20)],
     };
     await page.route('**/_hourly/alerts.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await disableBroadcast(page);
     await aim(page, 49.99, 36.23, 1.6);

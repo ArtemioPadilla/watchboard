@@ -4188,8 +4188,7 @@ body::before {
    audit measured the alerts button at 33×16 on an iPhone 13, A8). */
 @media (max-width: 767px) {
   .cc-alerts-btn,
-  .cc-share-btn,
-  .cc-nav-target {
+  .cc-share-btn {
     min-height: 24px;
     min-width: 24px;
     flex-shrink: 0; /* min-width would otherwise let flex squeeze them under their label */
@@ -4222,6 +4221,8 @@ body::before {
   background: transparent; color: rgba(255,255,255,0.7); cursor: pointer;
   font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; letter-spacing: 0.04em;
 }
+.cc-help-btn { width: 24px; height: 24px; border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; background: transparent; color: #e6edf3; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; }
+.cc-help-btn[aria-pressed="true"] { border-color: var(--accent-amber); color: var(--accent-amber); }
 .cc-alerts-btn.active { border-color: var(--accent-amber); color: var(--accent-amber); }
 .cc-alerts-btn.has-critical { border-color: var(--accent-red); color: var(--accent-red); }
 .cc-alerts-btn.has-critical span[aria-hidden] { animation: alerts-pulse 1.6s ease-in-out infinite; }

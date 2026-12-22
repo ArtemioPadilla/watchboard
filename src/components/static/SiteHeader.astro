@@ -2,7 +2,7 @@
 /**
  * The site's menu, the same on every page: Today, Topics, Map, Search and the
  * page's other languages (plan 1.4). BaseLayout mounts it, so a new page has
- * it without asking; the 3D globe and the home page opt out (its `menu` prop).
+ * it without asking; only the 3D globe opts out (its `menu` prop).
  */
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { menuItemOf, siteMenu } from '../../lib/site-menu';

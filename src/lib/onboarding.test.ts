@@ -113,15 +113,11 @@ describe('onboarding tour persistence', () => {
 });
 
 describe('shouldShowInterestsNudge', () => {
-  const base = { discovered: new Set<string>(), hasInterests: false, isMobile: false, desktopTourCompleted: true };
+  const base = { discovered: new Set<string>(), hasInterests: false };
   it.each([
-    ['desktop, tour completed, nothing declared', base, true],
-    ['desktop, tour not completed (the tour shows the step)', { ...base, desktopTourCompleted: false }, false],
-    ['mobile ignores the desktop tour (no mobile interests step)', { ...base, isMobile: true, desktopTourCompleted: false }, true],
+    ['nothing declared', base, true],
     ['already discovered', { ...base, discovered: new Set([INTERESTS_FEATURE_KEY]) }, false],
-    ['already discovered, mobile', { ...base, isMobile: true, discovered: new Set([INTERESTS_FEATURE_KEY]) }, false],
     ['interests already declared', { ...base, hasInterests: true }, false],
-    ['interests already declared, mobile', { ...base, isMobile: true, hasInterests: true }, false],
     ['other discovered features do not count', { ...base, discovered: new Set(['search', 'follow']) }, true],
   ] as const)('%s', (_name, input, expected) => {
     expect(shouldShowInterestsNudge(input)).toBe(expected);

@@ -23,6 +23,7 @@ import { EMPTY_INTERESTS, type Interests, type interestOptions as computeInteres
 import InterestChips from '../shared/InterestChips';
 import { useTrackerDetail } from './useTrackerDetail';
 import { cardMapUrls, thumbReferrerPolicy } from '../../../lib/map-tile';
+import { scrollWithin } from '../../../lib/scroll-within';
 
 interface Props {
   trackers: TrackerCardData[];
@@ -120,7 +121,7 @@ const TrackerRow = memo(function TrackerRow({
   // Auto-scroll into view when selected or featured by broadcast
   useEffect(() => {
     if ((isActive || isHovered) && rowRef.current) {
-      rowRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      scrollWithin(rowRef.current);
     }
   }, [isActive, isHovered]);
 
@@ -583,7 +584,7 @@ export default function SidebarPanel({
       `.cc-sidebar [data-tracker-slug="${featuredSlug}"]`,
     );
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      scrollWithin(el);
     }
   }, [featuredSlug]);
 

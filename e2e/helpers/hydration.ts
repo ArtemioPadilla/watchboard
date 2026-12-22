@@ -1,7 +1,8 @@
 import { expect, type Page } from '@playwright/test';
 
 /**
- * The homepage CommandCenter is a `client:idle` island: its HTML (including
+ * The homepage CommandCenter is a `client:visible` island below the day's
+ * edition (plan 1.5), so open `./#map` to have it: its HTML (including
  * the alerts toggle) is server-rendered, so a click right after `load` can
  * land before React attaches any handler and silently do nothing. On a
  * loaded CI runner that race is lost every time. Astro removes the `ssr`
@@ -27,8 +28,8 @@ export async function waitForRoadmapBoard(page: Page, timeout = 90_000): Promise
 }
 
 // Mark the first-visit tour done before the page scripts run (same keys as
-// src/lib/onboarding.ts). On desktop it opens as a corner invitation and on
-// mobile as a modal bottom sheet that makes the page behind inert.
+// src/lib/onboarding.ts). Since plan 1.5 the tour no longer opens by itself;
+// this keeps a test the same whatever a later change decides.
 export const TOUR_DONE = () => {
   const done = JSON.stringify({ completed: true, completedAt: '2026-01-01T00:00:00.000Z', replayCount: 0 });
   localStorage.setItem('watchboard-tour-desktop-v1', done);

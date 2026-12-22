@@ -55,7 +55,7 @@ async function waitForStillGlobe(page: Page, timeout = 20_000): Promise<void> {
 }
 
 async function openHome(page: Page) {
-  await page.goto('./', { waitUntil: 'load' });
+  await page.goto('./#map', { waitUntil: 'load' });
   await waitForCommandCenter(page);
   await expect(page.getByTestId('globe-canvas-wrap').locator('canvas').first()).toBeVisible({ timeout: 120_000 });
   // First tracker appears after the broadcast's initial delay.
@@ -134,7 +134,7 @@ test.describe('Reduced motion (mobile stories)', () => {
     await page.addInitScript(TOUR_DONE);
     await mockFeeds(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
 
     const name = page.locator('.story-carousel .story-name').first();
     await expect(name).toBeVisible({ timeout: 90_000 });

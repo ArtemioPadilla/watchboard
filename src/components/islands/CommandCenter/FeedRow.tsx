@@ -6,6 +6,7 @@ import { describeFactors } from '../../../lib/activity-index';
 import { isNewTabClick } from '../../../lib/link-click';
 import { localizedHeadline } from '../../../lib/fallback-lang';
 import { isKeyboardClick, requestOpenLinkFocus } from './keyboard-open';
+import { scrollWithin } from '../../../lib/scroll-within';
 
 interface Props {
   tracker: TrackerCardData;
@@ -41,7 +42,7 @@ export default memo(function FeedRow({
   // Auto-scroll into view when hovered (mirrors old TrackerRow behavior)
   useEffect(() => {
     if (isHovered && rowRef.current) {
-      rowRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      scrollWithin(rowRef.current);
     }
   }, [isHovered]);
 

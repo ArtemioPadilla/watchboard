@@ -15,6 +15,7 @@ import { useMotionPreference } from '../shared/useMotionPreference';
 import { isNewTabClick } from '../../../lib/link-click';
 import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
 import { cardMapUrls, isOsmTile, thumbReferrerPolicy } from '../../../lib/map-tile';
+import { scrollWithin } from '../../../lib/scroll-within';
 
 // ── Types ──
 
@@ -27,6 +28,8 @@ interface Props {
   /** When false, suppresses rAF auto-advance + localStorage writes. Used so
    *  the SSR-rendered carousel doesn't waste CPU on desktop or hidden tabs. */
   enabled?: boolean;
+  /** False while the carousel is scrolled out of view: the story waits. */
+  onScreen?: boolean;
   /** Page locale when the parent knows it at build time (CommandCenter's
    *  initialLocale): the circles' links are in the server HTML, and the hook
    *  alone renders English there, so /es/ linked to the English dashboards. */
@@ -68,12 +71,12 @@ function domainGradient(domain?: string): string {
 
 // ── Component ──
 
-export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], interests, onTrackerChange, enabled = true, locale: localeProp }: Props) {
+export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], interests, onTrackerChange, enabled = true, onScreen = true, locale: localeProp }: Props) {
   const hookLocale = useLocale();
   const locale = localeProp ?? hookLocale;
   // Reduced motion / pause button: stories wait for the reader. An infinite
   // interval keeps the timer at 0 % without touching useStoryState; taps and
-  // swipes still move between stories.
+  // swipes still move between stories. Out of view, they wait too.
   const { still } = useMotionPreference();
 
   // Slide count source for the active story — useStoryState reads this in
@@ -85,7 +88,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
     interests,
     onTrackerChange,
     enabled,
-    autoAdvanceMs: still ? Number.POSITIVE_INFINITY : undefined,
+    autoAdvanceMs: still || !onScreen ? Number.POSITIVE_INFINITY : undefined,
     getSlideCount: (slug) => getCachedDetail(slug)?.eventImages?.length,
   });
 
@@ -100,7 +103,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
     if (!container) return;
     const activeCircle = container.children[story.currentIndex] as HTMLElement | undefined;
     if (activeCircle) {
-      activeCircle.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      scrollWithin(activeCircle, { behavior: still ? 'auto' : 'smooth', centerX: true });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [story.currentIndex]);

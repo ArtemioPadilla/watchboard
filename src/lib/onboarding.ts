@@ -72,14 +72,10 @@ export const INTERESTS_FEATURE_KEY = 'interests';
 export interface InterestsNudgeInput {
   discovered: ReadonlySet<string>;
   hasInterests: boolean;
-  isMobile: boolean;
-  /** Read at mount: a first-time desktop visitor sees the tour's interests step instead. */
-  desktopTourCompleted: boolean;
 }
 
 export function shouldShowInterestsNudge(i: InterestsNudgeInput): boolean {
-  if (i.discovered.has(INTERESTS_FEATURE_KEY) || i.hasInterests) return false;
-  return i.isMobile || i.desktopTourCompleted;
+  return !i.discovered.has(INTERESTS_FEATURE_KEY) && !i.hasInterests;
 }
 
 // ─── Tour persistence (added by onboarding redesign) ───

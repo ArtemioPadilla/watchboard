@@ -5,6 +5,7 @@ import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { trackerHref, type Locale } from '../../../i18n/translations';
 import { isNewTabClick } from '../../../lib/link-click';
+import { scrollWithin } from '../../../lib/scroll-within';
 
 /** The page locale, for the leaves' dashboard links (no prop drilling through the tree). */
 const LocaleContext = createContext<Locale>('en');
@@ -186,7 +187,7 @@ const RegionNode = memo(function RegionNode({
   // Auto-scroll when this node is the scroll target
   useEffect(() => {
     if (scrollTargetKey === nodeKey && headerRef.current) {
-      headerRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      scrollWithin(headerRef.current);
     }
   }, [scrollTargetKey, nodeKey, expandedKeys]);
 
