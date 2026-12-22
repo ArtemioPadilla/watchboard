@@ -12,7 +12,10 @@ import ProvenanceBadge from './ProvenanceBadge.astro';
 import FreshnessBadge from '../islands/FreshnessBadge.tsx';
 import TopicAlerts from '../islands/TopicAlerts';
 import FollowButton from './FollowButton.astro';
+import GlossedText from './GlossedText.astro';
+import GlossNotes from './GlossNotes.astro';
 import { fallbackLang } from '../../lib/fallback-lang';
+import { glossarist } from '../../lib/glossary';
 import { STORY_PROVENANCE } from '../../lib/topic-stories';
 import { plain, splitLead, SUMMARY_LEAD, TOPIC_TEXT } from '../../lib/topic-view';
 
@@ -43,6 +46,14 @@ const w = TOPIC_TEXT[locale];
 const headline = plain(meta.heroHeadline);
 const { lead, rest } = splitLead(meta.heroSubtitle ?? '', SUMMARY_LEAD);
 const lang = fallbackLang(locale, englishMeta);
+// A headline that is a link cannot hold the buttons: its acronyms are explained in the summary.
+const explain = glossarist(locale, slug);
+const said = {
+  story: explain(story ?? ''),
+  headline: story || toldHref ? [headline] : explain(headline, { lang }),
+  lead: story ? [] : explain(lead, { lang }),
+  rest: story ? [] : explain(rest, { lang }),
+};
 ---
 <div class="topic-opening" id="top">
   <div class="topic-now">
@@ -52,15 +63,17 @@ const lang = fallbackLang(locale, englishMeta);
       <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} closed={state === 'closed' || state === 'archived'} client:load />
     </p>
     <h1 class="topic-name" lang={nameLang}>{name}</h1>
-    {story ? <p class="topic-story">{story}</p> : (
+    {story ? <Fragment><p class="topic-story"><GlossedText parts={said.story} /></p><GlossNotes parts={said.story} /></Fragment> : (
       <p class="topic-headline" lang={lang} data-event-id={told?.id}>
-        {toldHref ? <a href={toldHref}>{headline}</a> : headline}
+        {toldHref ? <a href={toldHref}>{headline}</a> : <GlossedText parts={said.headline} />}
       </p>
     )}
+    <GlossNotes parts={said.headline} />
     {!story && lead && (
       <div class="topic-summary" lang={lang}>
-        <p>{lead}</p>
-        {rest && <details class="topic-more"><summary lang={lang ? locale : undefined}>{w.readMore}</summary><p>{rest}</p></details>}
+        <p><GlossedText parts={said.lead} /></p>
+        <GlossNotes parts={said.lead} />
+        {rest && <details class="topic-more"><summary lang={lang ? locale : undefined}>{w.readMore}</summary><p><GlossedText parts={said.rest} /></p><GlossNotes parts={said.rest} /></details>}
       </div>
     )}
     <p class="topic-follow"><FollowButton slug={slug} name={name} nameLang={nameLang} locale={locale} from="topic" hint /></p>

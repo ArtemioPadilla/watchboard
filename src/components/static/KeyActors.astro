@@ -8,6 +8,7 @@
  * are plain text. Entity pages (ON-10) are wired in by passing it.
  */
 import type { Actor } from '../../lib/ontology/page-graph';
+import type { OfficeHeld } from '../../lib/ontology/statements-node';
 
 interface Props {
   actors: Array<Actor & { events?: number }>;
@@ -17,11 +18,13 @@ interface Props {
   hrefFor?: (entityId: string) => string | undefined;
   /** `id` of the heading, unique on the page. */
   headingId?: string;
+  /** Offices the actors held on the day of the event, with their source (plan 5.1). */
+  offices?: { heading: string; rows: Array<OfficeHeld & { name: string }> };
   /** "Explore connections" link to the graph explorer (/graph/), with its label. */
   explore?: { href: string; label: string };
 }
 
-const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-actors-heading', explore } = Astro.props;
+const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-actors-heading', offices, explore } = Astro.props;
 ---
 {actors.length > 0 && (
   <section class="key-actors" aria-labelledby={headingId} data-actor-count={actors.length}>
@@ -39,6 +42,14 @@ const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-a
         );
       })}
     </ul>
+    {offices && offices.rows.length > 0 && (
+      <div class="key-actor-offices" data-testid="actor-offices">
+        <p>{offices.heading}</p>
+        <ul>
+          {offices.rows.map((o) => <li><strong>{o.name}.</strong> {o.text}{o.source && <Fragment>{' · '}<a href={o.source.url} rel="noopener noreferrer" target="_blank">{o.source.name}</a></Fragment>}</li>)}
+        </ul>
+      </div>
+    )}
     {explore && <p class="graph-explore-link"><a href={explore.href} data-graph-explore>{explore.label} →</a></p>}
   </section>
 )}
@@ -73,6 +84,11 @@ const { actors, heading, titleFor, hrefFor = () => undefined, headingId = 'key-a
     text-decoration: none;
   }
   a.key-actor:hover { background: var(--bg-card); color: var(--text-primary); }
+  .key-actor-offices { margin: 0.9rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--text-secondary); }
+  .key-actor-offices p { margin: 0; }
+  .key-actor-offices ul { list-style: none; margin: 0; padding: 0; }
+  .key-actor-offices strong { font-weight: 600; color: var(--text-primary); }
+  .key-actor-offices a { color: inherit; text-underline-offset: 3px; }
   .graph-explore-link { margin: 0.75rem 0 0; font-size: 0.9375rem; }
   .graph-explore-link a { display: inline-block; min-height: 24px; color: var(--text-primary); text-underline-offset: 4px; }
 </style>

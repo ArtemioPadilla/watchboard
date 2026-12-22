@@ -33,17 +33,30 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { formatValue, surnameOf } from '../../src/lib/ontology/statements';
+import { resolveEventDate } from '../../src/lib/timeline-utils';
 import { loadStatementIndex, type StatementIndex } from '../../src/lib/ontology/statements-node';
 import { appendStatements, trackerEvents, validateProposals, type EventRecord, type Proposal } from './statements-write';
 
 /** Candidates a person read and rejected: `<tracker>/<eventId>` → why. */
 export const REVIEWED_EXCLUSIONS: Record<string, string> = {};
 
+/**
+ * Offices a person read out of an event whose title no pattern reads, or that
+ * sits in the timeline instead of a daily file. They pass the same checks as
+ * everything else: this list only says where to look.
+ */
+export const REVIEWED_OFFICES: Array<{ tracker: string; eventId: string; proposal: Omit<Proposal, 'eventId'> }> = [
+  { tracker: 'sheinbaum-presidency', eventId: 'sheinbaum-inauguration', proposal: { subject: 'Mexico', property: 'headOfState', value: 'Claudia Sheinbaum', validFrom: '2024-10-01' } },
+  { tracker: 'nato-us-tensions', eventId: 'trump-inauguration-2025', proposal: { subject: 'United States', property: 'headOfState', value: 'Donald Trump', validFrom: '2025-01-20' } },
+  { tracker: 'iraq', eventId: 'zaidi-formally-assumes-pm-duties-may16', proposal: { subject: 'Iraq', property: 'headOfGovernment', value: 'Ali al-Zaidi', validFrom: '2026-05-16' } },
+  { tracker: 'paraguay-pena-impeachment', eventId: 'alliana-assumes-presidency-nov-6', proposal: { subject: 'Paraguay', property: 'headOfState', value: 'Pedro Alliana', validFrom: '2026-11-06' } },
+];
+
 export interface Candidate {
   tracker: string;
   event: EventRecord;
   proposal: Proposal;
-  rule: 'rate' | 'office';
+  rule: 'rate' | 'office' | 'reviewed';
 }
 
 export interface Unparsed {
@@ -191,7 +204,22 @@ export function collect(root: string, idx: StatementIndex): { candidates: Candid
       }
     }
   }
+  for (const r of REVIEWED_OFFICES) {
+    const event = trackerEvents(root, r.tracker).get(r.eventId) ?? timelineEvent(root, r.tracker, r.eventId);
+    if (event) candidates.push({ tracker: r.tracker, event, proposal: { ...r.proposal, eventId: r.eventId }, rule: 'reviewed' });
+  }
   return { candidates, unparsed };
+}
+
+/** A timeline event whose `year` names a day ("Oct 1, 2024"); the daily files hold the rest. */
+export function timelineEvent(root: string, tracker: string, id: string): EventRecord | null {
+  const file = join(root, 'trackers', tracker, 'data', 'timeline.json');
+  if (!existsSync(file)) return null;
+  const eras = JSON.parse(readFileSync(file, 'utf8')) as Array<{ events?: Array<EventRecord & { year?: string }> }>;
+  const e = eras.flatMap((era) => era.events ?? []).find((ev) => ev.id === id);
+  const date = e && /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(e.year ?? '') ? resolveEventDate(e.year!) : null;
+  if (!e || !date) return null;
+  return { id, date, title: e.title, detail: e.detail ?? '', status: e.status, sources: e.sources ?? [] };
 }
 
 export function main(argv: string[], root = process.cwd(), now = new Date()): number {

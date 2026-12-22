@@ -28,7 +28,7 @@ describe('politicalNote', () => {
       source: { name: "Prime Minister's Office", url: 'https://www.gov.il/x' },
       sourceLabel: 'Source',
     });
-    expect(politicalNote(st, 'es', label)).toMatchObject({ badge: 'Ya no ocupa el cargo', text: expect.stringMatching(/^Jefe de gobierno de Israel desde el 10 dic 2026: Gadi Eisenkot$/), sourceLabel: 'Fuente' });
+    expect(politicalNote(st, 'es', label)).toMatchObject({ badge: 'Ya no ocupa el cargo', text: expect.stringMatching(/^Jefatura de gobierno de Israel desde el 10 dic 2026: Gadi Eisenkot$/), sourceLabel: 'Fuente' });
   });
   it('current: since when; conflict and none: nothing', () => {
     expect(politicalNote({ kind: 'current', claim, country: 'Q801', period }, 'fr', label)).toMatchObject({ kind: 'current', text: 'En fonction depuis le 10 déc. 2026' });

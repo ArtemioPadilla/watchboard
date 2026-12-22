@@ -23,6 +23,7 @@ import { entityPath } from '../../lib/ontology/entity-path';
 import { eventLink, eventTitle } from '../../lib/event-link';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
+import { officesHeld } from '../../lib/ontology/statements-node';
 import { jsonLd } from '../../lib/json-ld';
 import SearchFacets from './SearchFacets.astro';
 
@@ -55,6 +56,7 @@ const titleOf = (title: string) => eventTitle(title, locale);
 
 const pageUrl = `${siteUrl}${entityPath(page.id, locale, basePath)}`;
 const otherLocale: EntityPageLocale = locale === 'en' ? 'es' : 'en';
+const offices = officesHeld(page.id, new Date().toISOString().slice(0, 10), locale);
 const latest = page.items[0]?.date;
 const description = latest
   ? tf('entity.metaDescription', loc, { label, events: fmtNum(page.events), trackers: fmtNum(page.trackers.length), date: fmtDate(latest, 'long') })
@@ -103,6 +105,9 @@ const breadcrumbLd = {
           <span class="entity-desc-source">{t('entity.descriptionSource', loc)}</span>
         </p>
       )}
+      {offices.map((o) => (
+        <p class="entity-office" data-testid="entity-office">{o.text}{o.source && <Fragment>{' · '}<a href={o.source.url} rel="noopener noreferrer" target="_blank">{o.source.name}</a></Fragment>}</p>
+      ))}
       <p class="entity-summary">
         {tf('entity.summary', loc, { events: fmtNum(page.events), trackers: fmtNum(page.trackers.length) })}
         {wikidata && (
@@ -173,6 +178,7 @@ const breadcrumbLd = {
   .entity-head h1 { margin: 4px 0 8px; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 5vw, 2.4rem); }
   .entity-desc { margin: 0 0 8px; color: var(--text-secondary); }
   .entity-desc-source { display: block; font-size: 0.75rem; color: var(--text-muted); }
+  .entity-office { margin: 0 0 6px; }
   .entity-summary { margin: 0; }
   .entity-explore { margin: 6px 0 0; font-size: 0.9rem; }
   .entity-section { margin-top: 28px; }

@@ -7,8 +7,11 @@ import type { EditionView, EditionLocale } from '../../lib/edition-view';
 import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
 import { newsletterPath } from '../../lib/newsletter';
 import { editionDatesOf } from '../../lib/edition-page';
+import { glossarist } from '../../lib/glossary';
 import DateList from './DateList.astro';
 import FollowButton from './FollowButton.astro';
+import GlossedText from './GlossedText.astro';
+import GlossNotes from './GlossNotes.astro';
 import NewsletterSignup from './NewsletterSignup.astro';
 import FollowedTopics from './FollowedTopics.astro';
 
@@ -24,6 +27,12 @@ const es = locale === 'es';
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const dates = editionDatesOf(v, locale, basePath, latest);
+// Each acronym once in the whole edition, read by the topic of its story.
+const explain = glossarist(locale);
+const said = v.stories.map((s) => ({
+  text: explain(s.text.text, { topic: s.tracker.slug, lang: s.text.lang }),
+  why: explain(s.why?.text ?? '', { topic: s.tracker.slug, lang: s.why?.lang }),
+}));
 const how = `${methodologyPath(locale, basePath)}#daily-edition`;
 const label = {
   today: es ? 'Hoy' : 'Today',
@@ -57,7 +66,7 @@ const label = {
   </header>
 
   <ol class="ed-stories">
-    {v.stories.map((s) => (
+    {v.stories.map((s, i) => (
       <li class:list={['ed-story', s.image && 'has-image']} id={`story-${s.n}`} data-testid="edition-story">
         <p class="ed-topic">
           <span class="ed-n" aria-hidden="true">{s.n}</span>
@@ -71,8 +80,9 @@ const label = {
             {s.image.credit && <figcaption>{es ? 'Foto' : 'Photo'}: {s.image.credit}</figcaption>}
           </figure>
         )}
-        <p class="ed-text" lang={s.text.lang}>{s.text.text}</p>
-        {s.why && <p class="ed-why" lang={s.why.lang}><strong lang={locale}>{label.why}.</strong> {s.why.text}</p>}
+        <p class="ed-text" lang={s.text.lang}><GlossedText parts={said[i].text} /></p>
+        {s.why && <p class="ed-why" lang={s.why.lang}><strong lang={locale}>{label.why}.</strong> <GlossedText parts={said[i].why} /></p>}
+        <GlossNotes parts={[...said[i].text, ...said[i].why]} />
         <p class="ed-sources">
           <span>{label.sources}:</span>
           {s.sources.map((x) => (

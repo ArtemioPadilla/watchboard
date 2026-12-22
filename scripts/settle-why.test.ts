@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { renderWhyPrompt } from './prompts/why-it-matters';
+import { renderAcronymPrompt, renderWhyPrompt } from './prompts/why-it-matters';
 import { repeatsTitle, settleWhy } from './settle-why';
 
 let root: string;
@@ -78,6 +78,7 @@ describe('settle-why', () => {
 describe('the field reaches both pipelines', () => {
   it('in the prompt and in the check, before Zod', () => {
     expect(renderWhyPrompt()).toContain('whyItMatters');
+    expect(renderAcronymPrompt()).toContain('the first time');
     for (const wf of ['update-data.yml', 'hourly-scan.yml']) {
       const src = readFileSync(`.github/workflows/${wf}`, 'utf8');
       expect(src, wf).toContain('set-output-file.sh why /tmp/why.txt');

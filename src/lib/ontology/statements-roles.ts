@@ -49,6 +49,11 @@ const OFFICE_RE = /\b(prime minister|premier|chancellor|president|pm)\b/i;
 const CLOSED = /\b(?:1[89]|20)\d{2}\s*[–-]\s*(?:[A-Za-z]+\.?\s+)?(?:\d{1,2},?\s+)?(?:(?:1[89]|20)?\d{2})\b|\buntil\b|\bto (?:1[89]|20)\d{2}\b/i;
 const EXPLICIT = /\b(?:present|incumbent|current(?:ly)?|since|from)\b|\b(?:1[89]|20)\d{2}\s*[–-]\s*\)/i;
 
+/** Years that close ("1876–1911", "Jan 2021 – Jan 2025") and none that stays open. */
+function termEnded(text: string): boolean {
+  return CLOSED.test(text) && !/\b(?:1[89]|20)\d{2}\s*[–-]\s*(?:present|\))/i.test(text);
+}
+
 /**
  * The office claim of one clause, or null: the clause must be the title and
  * nothing else ("President Trump said…" is a sentence about someone, not a role).
@@ -78,7 +83,7 @@ export function clauseClaim(clause: string, resolveCountry: (phrase: string) => 
     rest = rest.slice((place.index ?? 0) + place[0].length);
   }
   if (!/^\s*(?:$|\(|,|from\b|since\b|(?:1[89]|20)\d{2}\b)/i.test(rest)) return null;
-  if (CLOSED.test(clause) && !/\b(?:1[89]|20)\d{2}\s*[–-]\s*(?:present|\))/i.test(clause)) return null;
+  if (termEnded(clause)) return null;
   const claim: OfficeClaim['claim'] = EXPLICIT.test(clause) ? 'explicit' : 'implied';
   const sy = clause.match(/\b(?:since|from)\s+(?:[A-Za-z]+\.?\s+)?(?:\d{1,2},?\s+)?(?:[A-Za-z]+\s+)?((?:1[89]|20)\d{2})\b/i) ?? clause.match(/\b((?:1[89]|20)\d{2})\s*[–-]\s*(?:present|\))/i);
   return { office, property: OFFICE_PROPERTY[office], country, claim, ...(sy ? { startYear: Number(sy[1]) } : {}) };
@@ -95,6 +100,8 @@ export function clauseClaim(clause: string, resolveCountry: (phrase: string) => 
 export function officeClaim(role: string, resolveCountry: (phrase: string) => string | null): OfficeClaim | null {
   const sentences = role.split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
   for (let i = 0; i < sentences.length; i++) {
+    // The first clause may stop before the years: "President / Dictator of Mexico 1876–1911", "US President (Jan 2021 – Jan 2025)".
+    if (termEnded(sentences[i].split(/;|:\s|\s—\s/)[0])) continue;
     const c = clauseClaim(firstClause(sentences[i]), resolveCountry);
     if (c && (i === 0 || c.claim === 'explicit')) return c;
   }

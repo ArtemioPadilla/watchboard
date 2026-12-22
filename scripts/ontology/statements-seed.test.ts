@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadStatementIndex } from '../../src/lib/ontology/statements-node';
-import type { EventRecord } from './statements-write';
-import { leadingName, officeCandidate, rateCandidate } from './statements-seed';
+import { validateProposals, type EventRecord } from './statements-write';
+import { collect, leadingName, officeCandidate, rateCandidate, REVIEWED_OFFICES } from './statements-seed';
 
 // The real catalog and subjects: these titles are the corpus's (2026-12-20).
 const idx = loadStatementIndex(process.cwd(), { fresh: true });
@@ -59,5 +59,17 @@ describe('officeCandidate', () => {
   it('leadingName stops at the verb', () => {
     expect(leadingName('José Antonio Kast Inaugurated as President')).toBe('José Antonio Kast');
     expect(leadingName('The new president')).toBeNull();
+  });
+});
+
+describe('REVIEWED_OFFICES', () => {
+  it('pass the same checks as the rest, on events the corpus still has', () => {
+    const reviewed = collect(process.cwd(), idx).candidates.filter((c) => c.rule === 'reviewed');
+    expect(reviewed.map((c) => c.event.id)).toEqual(REVIEWED_OFFICES.map((r) => r.eventId));
+    for (const c of reviewed) {
+      const res = validateProposals([c.proposal], { idx, events: new Map([[c.event.id, c.event]]), tracker: c.tracker, pipeline: 'seed', now: new Date('2026-12-22T00:00:00Z') });
+      expect(res.rejected, c.event.id).toEqual([]);
+      expect(res.accepted[0].validFrom).toBe(c.proposal.validFrom);
+    }
   });
 });

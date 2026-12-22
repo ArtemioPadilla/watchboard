@@ -31,7 +31,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 19 | 2.3 · Capítulos con mapa | 2.1 | ☑ |
 | 20 | 2.4 · Cuatro marcos de página | 2.1 | ☑ |
 | 21 | 3.2 · Páginas de evento en español | 3.1 | ☑ |
-| 22 | 5.1 · Siglas y quién es quién | 3.1 | ☐ |
+| 22 | 5.1 · Siglas y quién es quién | 3.1 | ☑ |
 | 23 | 5.2 · Hilos: una historia contada una vez | 2.3, T3 | ☐ |
 | 24 | 6.1 · Texto legible y movimiento con sentido | 2.1, 3.1 | ☐ |
 | 25 | 6.2 · Velocidad | 2.1, 1.5 | ☐ |
@@ -171,6 +171,8 @@ Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va
 ### Fase 5 · Aprender
 
 **5.1 · Siglas y quién es quién.** 238 siglas distintas en los eventos de los últimos 30 días. Glosario en inglés y español (`src/data/glossary.json`), con la explicación en su primera aparición. En las personas, cargo con fuente y fecha a partir de `ontology/statements/`.
+
+*Cómo quedó (22 dic).* 360 siglas, cada una con su nombre y una frase en los dos idiomas. Una sigla se subraya la primera vez que sale en la página; al pulsarla (o con Enter) se abre su explicación y con Esc se cierra, sin cargar nada. El sentido depende del tema: RSF son las Fuerzas de Apoyo Rápido en Sudán, un préstamo del FMI en Pakistán y Reporteros sin Fronteras en los demás, y una prueba impide que un tema tenga dos sentidos para la misma. Cubre el tema (titular y resumen), el evento y la edición. De las 1,044 apariciones de siglas en un mes de eventos, 444 se explican, 464 son de las que se leen como palabras (EE. UU., ONU, IA, BBC) y 136 quedan sin explicar, casi todas de una sola vez; a los agentes se les pide escribir el nombre completo la primera vez. En las personas, la página del evento dice qué cargo tenían ese día, desde cuándo y según quién, y la de la persona, el actual. Hoy son ocho jefes de Estado o de gobierno: solo cuentan los que un evento con fuente respalda, y los agentes añaden los siguientes. De paso, quien ya tiene sus años escritos (Porfirio Díaz, 1876–1911) deja de llevar «Ya no ocupa el cargo».
 
 **5.2 · Hilos.** Una historia que cruza varios temas se cuenta una vez, en su propia página, y los demás temas enlazan a ella. Parte de los 105 arcos que ya calcula `arcs.ts`; sale solo con tres pasos o más y al menos una relación comprobada.
 

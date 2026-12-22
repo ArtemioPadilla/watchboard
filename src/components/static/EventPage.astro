@@ -17,6 +17,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AlsoIn from './AlsoIn.astro';
 import FollowButton from './FollowButton.astro';
 import Footer from './Footer.astro';
+import GlossedText from './GlossedText.astro';
+import GlossNotes from './GlossNotes.astro';
 import KeyActors from './KeyActors.astro';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import SearchFacets from './SearchFacets.astro';
@@ -29,6 +31,7 @@ import type { EventPageProps } from '../../lib/event-page-node';
 import { eventRow, stepRow } from '../../lib/event-link';
 import { eventPermalink } from '../../lib/event-slug';
 import { citation, claimKind, EVENT_TEXT, longDay, placeView, shortDay, sourceNote, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
+import { glossarist } from '../../lib/glossary';
 import { jsonLd } from '../../lib/json-ld';
 import { eventPageMedia } from '../../lib/media-utils';
 import { eventOgImageUrl } from '../../lib/og-event-policy';
@@ -38,6 +41,7 @@ import { eventExploreNode } from '../../lib/ontology/explorer';
 import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { eventActors, eventEntitiesJsonLd, pageGraph } from '../../lib/ontology/page-graph';
+import { officesHeld } from '../../lib/ontology/statements-node';
 import { tierClass } from '../../lib/tier-utils';
 import { TRACKER_NAMES_ES } from '../../lib/tracker-names-es';
 
@@ -49,6 +53,7 @@ const w = EVENT_TEXT[locale];
 const english = locale === 'en' ? undefined : 'en';
 const graph = pageGraph();
 const keyActors = eventActors(graph, config.slug, event.id, locale);
+const offices = keyActors.flatMap((a) => officesHeld(a.id, event.resolvedDate, locale).map((o) => ({ ...o, name: a.label })));
 const entitiesLD = eventEntitiesJsonLd(graph, config.slug, event.id);
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
@@ -68,6 +73,9 @@ const coverage = coverageViewFor(config.slug, event.id, config.country ?? null, 
 const sources = sourcing(event.sources, locale);
 const claim = claimKind(event, locale);
 const note = sourceNote(event.confidenceReason, locale);
+// Each acronym is explained once, in the order the page is read.
+const explain = glossarist(locale, config.slug);
+const said = { title: explain(event.title), detail: explain(event.detail), why: explain(why ?? '') };
 const otherOutlets = coverage ? Math.max(0, coverage.outletCount - sources.publishers.length) : 0;
 const where = placeView(place, config.map ? { center: config.map.center, bounds: config.map.bounds, country: config.country } : undefined, { slug: config.slug, day: event.resolvedDate, locale, basePath });
 // Its own story when a link says so; else what is next to it by date, under
@@ -228,7 +236,8 @@ const pageDescription = eventMetaDescription(event.detail);
             )}
           </div>
 
-          <h1 class="event-title">{event.title}</h1>
+          <h1 class="event-title"><GlossedText parts={said.title} /></h1>
+          <GlossNotes parts={said.title} />
 
           <div class="event-meta">
             <time datetime={event.resolvedDate} class="event-date">{longDay(event.resolvedDate, locale)}</time>
@@ -242,7 +251,8 @@ const pageDescription = eventMetaDescription(event.detail);
         </header>
 
         <section class="event-detail">
-          <p>{event.detail}</p>
+          <p><GlossedText parts={said.detail} /></p>
+          <GlossNotes parts={said.detail} />
         </section>
 
         {media.length > 0 && (
@@ -282,7 +292,8 @@ const pageDescription = eventMetaDescription(event.detail);
         {why && (
           <section class="event-why" aria-labelledby="why-heading" data-testid="event-why">
             <h2 id="why-heading">{w.why}</h2>
-            <p>{why}</p>
+            <p><GlossedText parts={said.why} /></p>
+            <GlossNotes parts={said.why} />
           </section>
         )}
 
@@ -390,7 +401,7 @@ const pageDescription = eventMetaDescription(event.detail);
       </aside>
 
       <div class="event-more">
-        <KeyActors actors={keyActors} heading={t('graph.keyActors', locale)} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)} explore={{ href: explorerPagePath(locale, basePath, keyActors[0] ? { k: 'e', id: keyActors[0].id } : { k: 't', id: config.slug }), label: exploreLinkLabel(locale) }} />
+        <KeyActors actors={keyActors} heading={t('graph.keyActors', locale)} offices={{ heading: w.offices, rows: offices }} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)} explore={{ href: explorerPagePath(locale, basePath, keyActors[0] ? { k: 'e', id: keyActors[0].id } : { k: 't', id: config.slug }), label: exploreLinkLabel(locale) }} />
 
         <AlsoIn entries={alsoInEntries} locale={locale} basePath={basePath} explore={{ href: explorerPagePath(locale, basePath, eventExploreNode(graph.graph, config.slug, event.id)), label: exploreLinkLabel(locale) }} />
 

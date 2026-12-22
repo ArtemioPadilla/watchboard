@@ -13,6 +13,7 @@ import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import * as EventModule from '../../src/pages/[tracker]/events/[...slug].astro';
 import { eventActors, pageGraph, wikidataUrl } from '../../src/lib/ontology/page-graph';
 import { entityPath, hasEntityPage } from '../../src/lib/ontology/entity-path';
+import { officesHeld } from '../../src/lib/ontology/statements-node';
 import { eventToSlug } from '../../src/lib/event-slug';
 
 type Path = {
@@ -32,6 +33,9 @@ let shared: Path;
 let html: string;
 let lone: Path;
 let loneHtml: string;
+let inOffice: Path;
+let inOfficeHtml: string;
+let office: { name: string; text: string; source?: { name: string; url: string } };
 
 beforeAll(async () => {
   const container = await AstroContainer.create({ renderers: await loadRenderers([getContainerRenderer()]) });
@@ -50,7 +54,28 @@ beforeAll(async () => {
   });
   html = clean(await render(shared));
   loneHtml = clean(await render(lone));
+  // The newest event that names somebody whose office the dated statements know.
+  const holder = (p: Path) => eventActors(graph, p.params.tracker, p.props.event.id, 'en').find((a) => officesHeld(a.id, p.props.event.resolvedDate).length > 0);
+  inOffice = [...paths].sort((a, b) => b.props.event.resolvedDate.localeCompare(a.props.event.resolvedDate)).find((p) => holder(p))!;
+  office = { name: holder(inOffice)!.label, ...officesHeld(holder(inOffice)!.id, inOffice.props.event.resolvedDate)[0] };
+  inOfficeHtml = clean(await render(inOffice));
 }, 240_000);
+
+describe('event page: who they were that day (plan 5.1)', () => {
+  it('says the office, since when and according to whom', () => {
+    const block = /data-testid="actor-offices"[\s\S]*?<\/div>/.exec(inOfficeHtml)?.[0] ?? '';
+    expect(block).toContain('On the day of this event:');
+    expect(block).toContain(`<strong>${office.name}.</strong> ${office.text}`);
+    expect(office.source?.url).toMatch(/^https:/);
+    expect(block).toContain(office.source!.url.replace(/&/g, '&#38;'));
+  });
+  it('never gives an office before the day it began', () => {
+    const sheinbaum = 'Q5771800';
+    expect(officesHeld(sheinbaum, '2024-09-30')).toEqual([]);
+    expect(officesHeld(sheinbaum, '2024-10-01')[0].text).toBe('Head of state, Mexico, since Oct 1, 2024');
+    expect(officesHeld(sheinbaum, '2026-12-22', 'es')[0].text).toBe('Jefatura de Estado, México, desde el 1 oct 2024');
+  });
+});
 
 describe('event page: also in (ON-09)', () => {
   it('getStaticPaths gives "Also in" only to events of a shared happening, never naming its own tracker', () => {
