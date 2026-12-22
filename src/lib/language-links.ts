@@ -57,13 +57,3 @@ export function languageLinks(opts: {
     return { locale: l, href: withBase(opts.basePath, href), current, name: LANGUAGE_NAMES[l] };
   });
 }
-
-/**
- * The one link a cramped header shows: English pages offer Spanish (the
- * second language of the audience), every other page offers English.
- */
-export function primaryAlternate(links: readonly LanguageLink[]): LanguageLink | undefined {
-  const current = links.find((l) => l.current)?.locale ?? 'en';
-  const want: SeoLocale = current === 'en' ? 'es' : 'en';
-  return links.find((l) => l.locale === want && !l.current);
-}

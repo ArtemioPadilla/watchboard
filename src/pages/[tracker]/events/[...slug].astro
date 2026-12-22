@@ -41,7 +41,6 @@ import { exploreLinkLabel } from '../../../lib/ontology/explorer-i18n';
 import { entityPath, hasEntityPage } from '../../../lib/ontology/entity-path';
 import { t } from '../../../i18n/translations';
 import Footer from '../../../components/static/Footer.astro';
-import LanguageSwitcher from '../../../components/static/LanguageSwitcher.astro';
 import ProvenanceBadge from '../../../components/static/ProvenanceBadge.astro';
 import type { Meta } from '../../../lib/schemas';
 import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from '../../../lib/event-page';
@@ -139,7 +138,6 @@ const pageUrl = `${siteUrl}${pagePath}`;
 // Older events have no card of their own; they share the tracker card.
 const ogImageUrl = eventOgImageUrl({ siteUrl, basePath, trackerSlug: config.slug, event, cutoff: ogCutoff });
 const dashboardUrl = `${basePath}${config.slug}/`;
-const searchUrl = `${basePath}search/`;
 const rssUrl = `${basePath}${config.slug}/rss.xml`;
 const TELEGRAM_URL = 'https://t.me/watchboard_dev';
 const latestEvents = latestInTracker(allEvents, event.id);
@@ -294,20 +292,6 @@ const pageDescription = eventMetaDescription(event.detail);
     {/* BreadcrumbList JSON-LD */}
     <script is:inline type="application/ld+json" set:html={jsonLd(breadcrumbLD)} />
   </Fragment>
-
-  {/* Compact site header: the page had no way home or to search. */}
-  <header class="event-topbar">
-    <a class="event-topbar-brand" href={basePath}>Watchboard</a>
-    <nav class="event-topbar-nav" aria-label="Site">
-      <a href={dashboardUrl} data-event-nav="tracker">{config.shortName}</a>
-      <a href={searchUrl} data-event-nav="search">
-        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        Search
-      </a>
-      {/* The event exists in English only: the other languages go to the tracker's dashboard. */}
-      <LanguageSwitcher locale="en" fallbackPath={`/${config.slug}/`} />
-    </nav>
-  </header>
 
   <main id="main-content" class="event-page">
     {/* Breadcrumb navigation */}
@@ -1006,43 +990,6 @@ const pageDescription = eventMetaDescription(event.detail);
     color: var(--accent-blue);
   }
 
-  /* ── Compact site header ── */
-  .event-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0.75rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8rem;
-  }
-  .event-topbar-brand {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-  .event-topbar-nav {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .event-topbar-nav a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-height: 24px;
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
-  .event-topbar a:hover { color: var(--accent-blue); }
-
   /* ── Provenance line and inline CTA ── */
   .event-provenance {
     margin: 0.6rem 0 0;
@@ -1139,9 +1086,6 @@ const pageDescription = eventMetaDescription(event.detail);
     .event-page {
       /* Room for the sticky bar so it never covers the last lines. */
       padding: 1rem 1rem 4.5rem;
-    }
-    .event-topbar {
-      padding: 0.6rem 1rem;
     }
     .event-sticky-cta {
       position: fixed;

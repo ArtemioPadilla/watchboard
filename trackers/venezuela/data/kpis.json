@@ -36,14 +36,15 @@
   {
     "id": "poverty-rate",
     "label": "Extreme Poverty Rate",
-    "value": "~65%",
+    "value": "~32% of households",
     "color": "red",
-    "source": "ENCOVI / Universidad Católica Andrés Bello (2023)",
+    "source": "ENCOVI 2025 / UCAB via La Patilla (May 7, 2026)",
     "contested": true,
-    "contestNote": "Government disputes figures; independent surveys consistently show 50–80%",
+    "contestNote": "Government disputes figures; ENCOVI 2025 fieldwork (Mar–Jun 2025) predates the 2026 transition",
     "trend": "down",
-    "deltaNote": "Improved from ~80% (2021) due to partial dollarization",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "deltaNote": "Down from 36.5% of households in 2024; 68% of households in total monetary poverty",
+    "deltaDetail": { "value": -4.8, "direction": "down", "period": "vs 2024 (36.5%)" },
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "political-prisoners",
@@ -84,13 +85,13 @@
   {
     "id": "minimum-wage",
     "label": "Monthly Minimum Wage",
-    "value": "$5.50",
+    "value": "Bs 130 (~$0.14)",
     "color": "amber",
-    "source": "BCV / Datanálisis (2024)",
+    "source": "La Patilla (Dec 4, 2026)",
     "contested": false,
-    "deltaNote": "Nominal bolívar wage; most workers rely on dollar remittances",
-    "trend": "up",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "deltaNote": "Legal wage unchanged since March 2022; nominal bolívar wage, most workers rely on dollar bonuses and remittances",
+    "trend": "stable",
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "earthquake-death-toll",

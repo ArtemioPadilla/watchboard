@@ -97,8 +97,6 @@ const collectionPageSchema = {
   <main id="main-content">
     <div class="briefing-index">
 
-      <!-- Back nav -->
-      <a href={`${basePath}`} class="back-link" data-i18n data-es="← Watchboard" data-fr="← Watchboard" data-pt="← Watchboard">&larr; Watchboard</a>
 
       <!-- Header -->
       <header class="index-header">
@@ -162,20 +160,7 @@ const collectionPageSchema = {
     padding: 2rem 1.5rem 4rem;
   }
 
-  /* ── Back link ── */
-  .back-link {
-    display: inline-block;
-    margin-bottom: 2rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    border: 1px solid var(--border);
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    transition: all 0.15s;
-  }
-  .back-link:hover {
+  /* ── Back link ── */  .back-link:hover {
     color: var(--text-primary);
     border-color: var(--border-light);
     background: var(--bg-card);

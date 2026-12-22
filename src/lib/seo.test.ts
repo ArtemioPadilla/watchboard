@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   BRIEFING_MIN_EVENTS,
@@ -6,6 +8,7 @@ import {
   brandTitle,
   entityRoute,
   eventDateUpperBound,
+  EN_ES_SEGMENTS,
   hreflangAlternates,
   isNoindexPath,
   latestDay,
@@ -70,6 +73,23 @@ describe('paths and locales', () => {
   });
 });
 
+describe('pages in English and Spanish', () => {
+  it('every page with a Spanish file is declared, and every declared one has it', () => {
+    const files = fs.readdirSync(path.resolve('src/pages/es'));
+    const own = new Set(['index', '[tracker]', 'entity']); // every locale, or their own rule
+    const pages = files.map((f) => f.replace(/\.astro$/, '')).filter((f) => !own.has(f));
+    expect(pages.map((f) => splitLocale(`/es/${f}/`).path.split('/')[1]).sort()).toEqual([...EN_ES_SEGMENTS].sort());
+  });
+
+  it('each points at the other', () => {
+    const { canonical, alternates } = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/es/temas/', localizedSlugs: IDX.localizedSlugs });
+    expect(canonical).toBe('https://watchboard.dev/es/temas/');
+    expect(alternates.map((a) => [a.hreflang, a.href])).toEqual([
+      ['en', 'https://watchboard.dev/topics/'], ['es', 'https://watchboard.dev/es/temas/'], ['x-default', 'https://watchboard.dev/topics/'],
+    ]);
+  });
+});
+
 describe('canonical and hreflang (F-03)', () => {
   it('the canonical of /es/x/ is /es/x/, not the English page', () => {
     const seo = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/es/iran-conflict/', localizedSlugs: IDX.localizedSlugs });
@@ -107,8 +127,8 @@ describe('canonical and hreflang (F-03)', () => {
     expect(about.alternates).toEqual([]);
     const event = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/iran-conflict/events/2026-03-01-x/', localizedSlugs: IDX.localizedSlugs });
     expect(event.canonical).toBe('https://watchboard.dev/iran-conflict/events/2026-03-01-x/');
-    // An unknown first segment is not a tracker dashboard
-    expect(hreflangAlternates({ siteUrl: SITE, basePath: '/', path: '/search/', localizedSlugs: IDX.localizedSlugs })).toEqual([]);
+    // A page built in English only
+    expect(hreflangAlternates({ siteUrl: SITE, basePath: '/', path: '/metrics/', localizedSlugs: IDX.localizedSlugs })).toEqual([]);
   });
 
   it('honours a non-root base path', () => {

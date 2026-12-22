@@ -41,6 +41,8 @@
 }
 
 :root {
+  /* Height of the site menu (SiteHeader.astro), border included. */
+  --site-header-h: 53px;
   --bg-primary: #0a0b0e;
   --bg-secondary: #12141a;
   --bg-card: #181b23;
@@ -193,45 +195,29 @@ body::before {
   padding: 0 2rem;
 }
 
+/* It sticks to the top, where the notifications bell is. */
+@media (max-width: 1740px) { .site-header { padding-right: 4rem; } }
+
 .header-inner {
   max-width: 1600px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
+  gap: 1rem;
+  height: 48px;
 }
 
+/* One line: the title gives way, the sections never wrap. */
 .header-left {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-}
-
-.home-link {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-decoration: none;
-  letter-spacing: 0.08em;
-  transition: color 0.2s;
-}
-
-.home-link:hover {
-  color: var(--accent-blue);
-}
-
-.home-link { display: inline-flex; align-items: center; }
-.home-mark { display: block; width: 20px; height: 20px; border-radius: 4px; }
-
-.header-sep {
-  color: var(--text-muted);
-  opacity: 0.3;
-  font-size: 0.7rem;
+  min-width: 0;
 }
 
 .live-dot {
+  flex: none;
   width: 8px; height: 8px;
   background: var(--accent-red);
   border-radius: 50%;
@@ -250,6 +236,9 @@ body::before {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .header-title strong {
@@ -302,9 +291,11 @@ body::before {
   font-size: 0.65rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.4rem 0.75rem;
+  padding: 0.4rem 0.6rem;
   border-radius: 4px;
   cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
   transition: all 0.2s;
 }
 
@@ -1606,6 +1597,11 @@ body::before {
   transition: all 0.2s;
   box-shadow: 0 4px 16px rgba(0,0,0,0.4);
 }
+/* On a phone the tracker page ends in a row of tabs: above it, not over the last one. */
+@media (max-width: 768px) {
+  body:has(.mobile-layout) .feedback-fab { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); right: 12px; }
+}
+
 .feedback-fab:hover,
 .feedback-fab:focus-visible {
   color: var(--text-primary);

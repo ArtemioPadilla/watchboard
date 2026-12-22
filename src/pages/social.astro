@@ -44,12 +44,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   </script>
   <main id="main-content" class="social-page">
     <header class="social-header">
-      <a class="social-home-link" href={basePath} title="Back to Watchboard">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-        <span data-i18n data-es="Watchboard" data-fr="Watchboard" data-pt="Watchboard">Watchboard</span>
-      </a>
       <div class="social-title-row">
         <span class="section-num">S</span>
         <h1 class="social-title" data-i18n data-es="Centro de mando social" data-fr="Centre de commande social" data-pt="Central de comando social">Social Command Center</h1>
@@ -84,23 +78,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 
   .social-header {
     margin-bottom: 24px;
-  }
-
-  .social-home-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-family: 'DM Sans', sans-serif;
-    margin-bottom: 16px;
-    transition: color 0.2s;
-    min-height: 44px;
-  }
-
-  .social-home-link:hover {
-    color: var(--accent-blue);
   }
 
   .social-title-row {

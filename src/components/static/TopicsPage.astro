@@ -1,0 +1,117 @@
+---
+/** /topics/ and /es/temas/: every topic, by field, with what it says today (plan 1.4). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadTopicRows } from '../../lib/topics-node';
+import { searchable, topicGroups } from '../../lib/topics-page';
+import { domainName, formatShortDate } from '../../i18n/translations';
+
+interface Props { locale: 'en' | 'es' }
+const { locale } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL || '/';
+const rows = loadTopicRows(locale, base.endsWith('/') ? base : `${base}/`);
+const groups = topicGroups(rows, locale);
+const live = rows.filter((r) => r.state === 'live' || r.state === 'paused').length;
+const closed = rows.length - live;
+const groupName = (id: string): string =>
+  id === 'closed' ? (es ? 'Historias cerradas' : 'Closed stories') : id === 'archived' ? (es ? 'Archivo' : 'Archive') : domainName(id, locale);
+---
+<BaseLayout
+  locale={locale}
+  title={es ? 'Todos los temas' : 'Every topic'}
+  description={es
+    ? `Los ${rows.length} temas que sigue Watchboard: ${live} abiertos y ${closed} cerrados o archivados, cada uno con su titular de hoy y sus fuentes.`
+    : `The ${rows.length} topics Watchboard follows: ${live} open and ${closed} closed or archived, each with its headline of today and its sources.`}
+>
+  <main id="main-content" class="tp">
+    <h1>{es ? 'Temas' : 'Topics'}</h1>
+    <p class="tp-lede">
+      {es ? `${live} historias abiertas y ${closed} que ya terminaron. Cada una guarda su cronología, sus cifras y sus fuentes.`
+        : `${live} open stories and ${closed} that have ended. Each keeps its timeline, its figures and its sources.`}
+    </p>
+    <div class="tp-filter" data-topic-filter hidden>
+      <label for="topic-q">{es ? 'Filtrar por nombre' : 'Filter by name'}</label>
+      <input id="topic-q" type="search" autocomplete="off" placeholder={es ? 'México, Ucrania, clima…' : 'Mexico, Ukraine, climate…'} />
+      <p role="status" data-topic-count data-one={es ? '{n} tema' : '{n} topic'} data-many={es ? '{n} temas' : '{n} topics'}></p>
+    </div>
+    <nav class="tp-jump" aria-label={es ? 'Grupos' : 'Groups'}>
+      {groups.map((g) => <a href={`#g-${g.id}`}>{groupName(g.id)} <span>{g.rows.length}</span></a>)}
+    </nav>
+    {groups.map((g) => (
+      <section aria-labelledby={`g-${g.id}`} data-topic-group>
+        <h2 id={`g-${g.id}`}>{groupName(g.id)}</h2>
+        <ul>
+          {g.rows.map((r) => (
+            <li data-topic={searchable(`${r.name} ${r.slug.replace(/-/g, ' ')} ${groupName(g.id)} ${r.headline?.text ?? ''}`)}>
+              <a href={r.href}>{r.icon && <span aria-hidden="true">{r.icon}</span>}{r.name}</a>
+              {r.headline && <p lang={r.headline.lang}>{r.headline.text}</p>}
+              <small>
+                {r.state === 'live' ? (es ? 'Actualizado' : 'Updated') : r.state === 'paused' ? (es ? 'En pausa. Actualizado' : 'Paused. Updated') : (es ? 'Revisado' : 'Reviewed')}
+                {' '}<time datetime={r.updated}>{formatShortDate(r.updated, locale)}</time>
+              </small>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+
+<script>
+  import { installTopicFilter } from '../../lib/topics-client';
+  installTopicFilter(document);
+</script>
+
+<style>
+  .tp { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+  .tp h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1.05; }
+  .tp-lede { margin: 12px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
+  .tp-filter { margin: 24px 0 0; }
+  .tp-filter label { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--text-secondary); }
+  .tp-filter input {
+    width: min(100%, 420px);
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 1rem;
+  }
+  .tp-filter p { min-height: 1.5em; margin: 6px 0 0; font-size: 0.95rem; color: var(--text-secondary); }
+  .tp-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .tp-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .tp-jump a:hover { color: var(--text-primary); border-color: var(--border-light); }
+  .tp-jump span { color: var(--text-muted); }
+  .tp section { margin-top: 40px; }
+  .tp h2 { margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; scroll-margin-top: 16px; }
+  .tp ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 36px; margin: 0; padding: 0; list-style: none; }
+  .tp li { padding: 14px 0; border-top: 1px solid var(--border); }
+  .tp li[hidden], .tp section[hidden] { display: none; }
+  .tp li a { display: inline-flex; align-items: center; gap: 8px; min-height: 26px; font-size: 1.08rem; font-weight: 600; color: var(--text-primary); text-decoration: none; }
+  .tp li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .tp li p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    margin: 4px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .tp small { display: block; margin-top: 5px; font-size: 0.84rem; color: var(--text-muted); }
+</style>

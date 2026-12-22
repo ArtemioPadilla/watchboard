@@ -13,9 +13,9 @@
 .mtab-shell {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: -webkit-fill-available;
-  height: 100dvh;
+  /* The rest of the screen under the site menu. */
+  height: calc(100vh - var(--site-header-h));
+  height: calc(100dvh - var(--site-header-h));
   overscroll-behavior: none;
 }
 
@@ -24,7 +24,6 @@
   flex: 1;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  padding-top: 44px;
   padding-bottom: 56px;
   padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
 }
@@ -39,13 +38,11 @@
   font-size: 0.8rem;
 }
 
-/* ─── Header (fixed top, 44px) ─── */
+/* ─── The tracker's bar, under the site menu ─── */
 .mtab-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 44px;
+  position: relative;
+  flex: none;
+  height: 40px;
   z-index: 100;
   background: rgba(10, 11, 14, 0.95);
   backdrop-filter: blur(12px);
@@ -64,19 +61,6 @@
   overflow: hidden;
   flex: 1;
   min-width: 0;
-}
-
-.mtab-home-mark { display: block; width: 22px; height: 22px; border-radius: 5px; }
-
-.mtab-home-link {
-  display: inline-flex;
-  align-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-red);
-  text-decoration: none;
-  flex-shrink: 0;
 }
 
 .mtab-live-dot {
@@ -103,23 +87,6 @@
   letter-spacing: 0.5px;
 }
 
-.mtab-lang-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  min-height: 24px;
-  margin-left: auto;
-  margin-right: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--accent-blue, #58a6ff);
-  text-decoration: none;
-  border: 1px solid rgba(88, 166, 255, 0.35);
-  border-radius: 3px;
-}
-
 .mtab-toggle {
   display: flex;
   flex-shrink: 0;
@@ -143,7 +110,8 @@
 }
 
 .mtab-toggle-btn.active {
-  background: var(--accent-red);
+  /* White on --accent-red is 3.8:1; on this, 5.4:1. */
+  background: #c0392b;
   color: #fff;
 }
 
@@ -1339,6 +1307,7 @@
 
 /* ─── Landscape phones (#4): compact chrome, maximize content ─── */
 @media (max-width: 768px) and (orientation: landscape) {
+  :root { --site-header-h: 41px; }
   .mtab-header {
     height: 32px;
     padding: 0 8px;
@@ -1349,7 +1318,6 @@
   }
 
   .mtab-content {
-    padding-top: 32px;
     padding-bottom: 40px;
   }
 

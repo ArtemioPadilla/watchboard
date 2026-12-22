@@ -24,7 +24,6 @@ const SWIPE_THRESHOLD = 80;
 interface Props {
   // Config
   operationName: string;
-  languageLink?: { href: string; locale: string; name: string };
   trackerSlug: string;
   globeEnabled?: boolean;
   isHistorical?: boolean;
@@ -153,7 +152,6 @@ function MobileTabShellInner(props: Props) {
     <div className="mtab-shell">
       <MobileHeader
         operationName={props.operationName}
-        languageLink={props.languageLink}
         trackerSlug={props.trackerSlug}
         mapMode={mapMode}
         onToggleMapMode={toggleMapMode}

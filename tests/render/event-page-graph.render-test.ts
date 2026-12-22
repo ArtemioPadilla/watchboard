@@ -144,11 +144,11 @@ describe('event page: next steps and canonical URLs (step 8a)', () => {
 
   const jsonLdBlocks = (h: string) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
-  it('carries the AI label with the methodology link, a site header and the site footer', () => {
+  it('carries the AI label with the methodology link, the site menu and the site footer', () => {
     for (const h of [html, ww2Html]) {
       expect(h).toContain('AI-generated summary from cited sources');
       expect(h).toContain('href="/methodology/"');
-      expect(h).toMatch(/<header class="event-topbar">[\s\S]*?href="\/"[\s\S]*?href="\/search\/"/);
+      expect(h).toMatch(/<header class="sh">[\s\S]*?href="\/"[\s\S]*?href="\/search\/"/);
       expect(h).toContain('<footer class="site-footer">');
     }
   });

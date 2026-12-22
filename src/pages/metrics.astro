@@ -12,12 +12,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 >
   <main id="main-content" class="metrics-page">
     <header class="metrics-header">
-      <a class="metrics-home-link" href={basePath} title="Back to Watchboard">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-        Watchboard
-      </a>
       <div class="metrics-title-row">
         <span class="section-num">M</span>
         <h1 class="metrics-title">Ingestion Metrics</h1>
@@ -53,23 +47,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 
   .metrics-header {
     margin-bottom: 32px;
-  }
-
-  .metrics-home-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-family: 'DM Sans', sans-serif;
-    margin-bottom: 16px;
-    transition: color 0.2s;
-    min-height: 44px;
-  }
-
-  .metrics-home-link:hover {
-    color: var(--accent-blue);
   }
 
   .metrics-title-row {
