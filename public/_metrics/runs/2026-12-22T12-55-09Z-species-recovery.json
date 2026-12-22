@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-22T12:55:09Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "species-recovery"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://timesofindia.indiatimes.com/science/wildlife/six-us-zoos-raised-more-than-2300-snails-for-a-conservation-mission-in-french-polynesia-while-returning-zoo-bred-snails-to-the-islands-scientists-found-a-species-thought-extinct-still-alive-on-tahiti/articleshow/136947540.cms",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
