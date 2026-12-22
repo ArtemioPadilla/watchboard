@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { judgeImage, probeImage, probeOutcome, sniffImage, BROWSER_IMAGE_ACCEPT } from './image-probe';
+import { judgeImage, probeImage, probeOutcome, sniffImage, BROWSER_IMAGE_ACCEPT, weightOf } from './image-probe';
 
 function png(w: number, h: number): Uint8Array {
   const b = new Uint8Array(33);
@@ -81,6 +81,7 @@ describe('probeOutcome', () => {
     expect(probeOutcome({ ok: false, status: 403, reason: 'http_403' })).toBe('unknown');
     expect(probeOutcome({ ok: false, status: 401, reason: 'http_401' })).toBe('unknown');
     expect(probeOutcome({ ok: false, status: 429, reason: 'http_429' })).toBe('unknown');
+    expect(probeOutcome({ ok: false, status: 406, reason: 'http_406' })).toBe('unknown');
     expect(probeOutcome({ ok: false, status: 0, reason: 'unreachable:timeout' })).toBe('unknown');
   });
 });
@@ -103,5 +104,14 @@ describe('probeImage request', () => {
     expect(v).toMatchObject({ ok: true, status: 206, width: 800, format: 'jpeg' });
     expect(headers.Accept).toBe(BROWSER_IMAGE_ACCEPT);
     expect(headers.Range).toBe('bytes=0-65535');
+  });
+});
+
+describe('weightOf', () => {
+  it('is the whole file, not the part that was asked for', () => {
+    expect(weightOf(206, new Headers({ 'content-range': 'bytes 0-65535/1089843', 'content-length': '65536' }))).toBe(1_089_843);
+    expect(weightOf(200, new Headers({ 'content-length': '74000' }))).toBe(74_000);
+    expect(weightOf(206, new Headers({ 'content-range': 'bytes 0-65535/*', 'content-length': '65536' }))).toBeUndefined();
+    expect(weightOf(200, new Headers())).toBeUndefined();
   });
 });

@@ -81,7 +81,7 @@ export function startDaemon(): number | undefined {
   const child = spawn('npm', ['run', 'dev', '--', '--port', String(PORT)], {
     detached: true,
     stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, PUBLIC_ENABLE_DEEPSTATE: 'true' },
+    env: { ...process.env, PUBLIC_ENABLE_DEEPSTATE: 'true', E2E_DEV_SERVER: '1' },
   });
   child.stdout?.on('data', (c) => process.stdout.write(`[dev] ${c}`));
   child.stderr?.on('data', (c) => process.stderr.write(`[dev] ${c}`));

@@ -16,7 +16,7 @@ import { OPEN_ALERTS_EVENT, takePendingAlerts } from '../../lib/open-alerts';
 import { EDITION_ALERT, editionCategoriesOf, editionCategory } from '../../lib/edition-alerts';
 import { loadFollows } from '../../lib/follows';
 import { scrollWithin } from '../../lib/scroll-within';
-import type { Locale } from '../../i18n/translations';
+import type { Locale } from '../../i18n/locales';
 
 interface TrackerInfo {
   slug: string;
@@ -30,6 +30,9 @@ type ListState = 'idle' | 'loading' | 'ready' | 'failed';
 type SubscriptionState = 'loading' | 'unsupported' | 'denied' | 'unsubscribed' | 'subscribed';
 
 /**
+ * The panel the bell opens (static/AlertsBell.astro). It draws nothing until
+ * somebody asks for it, and its own code comes with the first press.
+ *
  * The list of topics is fetched when the panel opens. It used to travel in
  * every page of the site as this island's prop: 24 KB in each of 21,000 pages,
  * for a panel most readers never open.
@@ -130,10 +133,10 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
     if (chip) scrollWithin(chip, { behavior: 'instant' });
   }, [isOpen, list]);
 
-  // Another part of the page may ask for the panel, even before this island was ready.
+  // The bell or another part of the page asks for the panel, even before this code had arrived.
   useEffect(() => {
     if (state === 'unsupported') return;
-    const asked = () => { const topic = takePendingAlerts(); if (topic) open(topic); };
+    const asked = () => { const topic = takePendingAlerts(); if (topic !== undefined) open(topic || undefined); };
     asked();
     window.addEventListener(OPEN_ALERTS_EVENT, asked);
     return () => window.removeEventListener(OPEN_ALERTS_EVENT, asked);
@@ -229,89 +232,72 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
 
   const chosen = selectedTrackers.size;
   const edition = editionCategoriesOf([...categories]).length > 0;
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => open()}
-        className="push-bell-btn"
-        title={state === 'subscribed' ? w.bellOn : w.bell}
-        aria-label={state === 'subscribed' ? w.bellOn : w.bell}
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-        </svg>
-        {state === 'subscribed' && <span className="push-bell-dot" />}
-      </button>
+  if (!isOpen) return null;
+  return createPortal(
+    <Panel title={w.title} close={w.close} onClose={() => setIsOpen(false)}>
+      {state === 'denied' ? <p className="push-denied-msg">{w.blocked}</p> : (
+        <>
+          <button type="button" aria-pressed={edition} className={`push-edition ${edition ? 'active' : ''}`} onClick={toggleEdition}>
+            <span className="push-edition-mark" aria-hidden="true">{edition ? '✓' : ''}</span>
+            <span className="push-edition-name">{w.edition}</span>{' '}
+            <span className="push-edition-note">{w.editionNote}</span>
+          </button>
 
-      {isOpen && createPortal(
-        <Panel title={w.title} close={w.close} onClose={() => setIsOpen(false)}>
-          {state === 'denied' ? <p className="push-denied-msg">{w.blocked}</p> : (
-            <>
-              <button type="button" aria-pressed={edition} className={`push-edition ${edition ? 'active' : ''}`} onClick={toggleEdition}>
-                <span className="push-edition-mark" aria-hidden="true">{edition ? '✓' : ''}</span>
-                <span className="push-edition-name">{w.edition}</span>{' '}
-                <span className="push-edition-note">{w.editionNote}</span>
-              </button>
+          <div className="push-categories" role="group" aria-labelledby="push-about">
+            <span className="push-label" id="push-about">{w.about}</span>
+            <div className="push-cat-toggles">
+              {(['breaking', 'daily'] as const).map((cat) => (
+                <button key={cat} type="button" aria-pressed={categories.has(cat)} className={`push-cat-btn ${categories.has(cat) ? 'active' : ''}`} onClick={() => toggleCategory(cat)}>{w[cat]}</button>
+              ))}
+            </div>
+          </div>
 
-              <div className="push-categories" role="group" aria-labelledby="push-about">
-                <span className="push-label" id="push-about">{w.about}</span>
-                <div className="push-cat-toggles">
-                  {(['breaking', 'daily'] as const).map((cat) => (
-                    <button key={cat} type="button" aria-pressed={categories.has(cat)} className={`push-cat-btn ${categories.has(cat) ? 'active' : ''}`} onClick={() => toggleCategory(cat)}>{w[cat]}</button>
-                  ))}
-                </div>
+          <div className="push-tracker-picker">
+            <div className="push-picker-header">
+              <span className="push-label">{w.topics} ({chosen}{list === 'ready' ? `/${trackers.length}` : ''})</span>
+              <div className="push-select-btns">
+                <button type="button" onClick={selectAll} className="push-link-btn">{w.all}</button>
+                <button type="button" onClick={selectNone} className="push-link-btn">{w.none}</button>
               </div>
+            </div>
 
-              <div className="push-tracker-picker">
-                <div className="push-picker-header">
-                  <span className="push-label">{w.topics} ({chosen}{list === 'ready' ? `/${trackers.length}` : ''})</span>
-                  <div className="push-select-btns">
-                    <button type="button" onClick={selectAll} className="push-link-btn">{w.all}</button>
-                    <button type="button" onClick={selectNone} className="push-link-btn">{w.none}</button>
+            <div className="push-tracker-groups" aria-busy={list === 'loading'}>
+              {list === 'loading' && <p className="push-denied-msg">{w.loading}</p>}
+              {list === 'failed' && (
+                <p className="push-denied-msg">{w.failed}{' '}<button type="button" className="push-link-btn" onClick={() => void loadList()}>{w.retry}</button></p>
+              )}
+              {Object.entries(grouped).map(([domain, items]) => (
+                <div key={domain} className="push-group">
+                  <div className="push-group-label">{w.domains[domain] ?? domain}</div>
+                  <div className="push-group-items">
+                    {items.map((t) => (
+                      <button key={t.slug} type="button" data-slug={t.slug} aria-pressed={selectedTrackers.has(t.slug)} className={`push-tracker-chip ${selectedTrackers.has(t.slug) ? 'selected' : ''}`} onClick={() => toggleTracker(t.slug)}>
+                        {t.icon && <span className="push-tracker-icon" aria-hidden="true">{t.icon}</span>}
+                        {(locale === 'es' && t.nameEs) || t.shortName}
+                      </button>
+                    ))}
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
 
-                <div className="push-tracker-groups" aria-busy={list === 'loading'}>
-                  {list === 'loading' && <p className="push-denied-msg">{w.loading}</p>}
-                  {list === 'failed' && (
-                    <p className="push-denied-msg">{w.failed}{' '}<button type="button" className="push-link-btn" onClick={() => void loadList()}>{w.retry}</button></p>
-                  )}
-                  {Object.entries(grouped).map(([domain, items]) => (
-                    <div key={domain} className="push-group">
-                      <div className="push-group-label">{w.domains[domain] ?? domain}</div>
-                      <div className="push-group-items">
-                        {items.map((t) => (
-                          <button key={t.slug} type="button" data-slug={t.slug} aria-pressed={selectedTrackers.has(t.slug)} className={`push-tracker-chip ${selectedTrackers.has(t.slug) ? 'selected' : ''}`} onClick={() => toggleTracker(t.slug)}>
-                            {t.icon && <span className="push-tracker-icon" aria-hidden="true">{t.icon}</span>}
-                            {(locale === 'es' && t.nameEs) || t.shortName}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+          {error && <p className="push-error" role="alert">{error}</p>}
 
-              {error && <p className="push-error" role="alert">{error}</p>}
-
-              <div className="push-modal-actions">
-                {state === 'subscribed' ? (
-                  <>
-                    <button type="button" className="push-action-btn primary" onClick={handleUpdate} disabled={saving}>{saving ? w.saving : w.save}</button>
-                    <button type="button" className="push-action-btn danger" onClick={handleUnsubscribe} disabled={saving}>{w.stop}</button>
-                  </>
-                ) : (
-                  <button type="button" className="push-action-btn primary" onClick={handleSubscribe} disabled={saving || (chosen === 0 && !edition)}>{saving ? w.enabling : w.enable}</button>
-                )}
-              </div>
-            </>
-          )}
-        </Panel>,
-        document.body,
+          <div className="push-modal-actions">
+            {state === 'subscribed' ? (
+              <>
+                <button type="button" className="push-action-btn primary" onClick={handleUpdate} disabled={saving}>{saving ? w.saving : w.save}</button>
+                <button type="button" className="push-action-btn danger" onClick={handleUnsubscribe} disabled={saving}>{w.stop}</button>
+              </>
+            ) : (
+              <button type="button" className="push-action-btn primary" onClick={handleSubscribe} disabled={saving || (chosen === 0 && !edition)}>{saving ? w.enabling : w.enable}</button>
+            )}
+          </div>
+        </>
       )}
-    </>
+    </Panel>,
+    document.body,
   );
 }
 

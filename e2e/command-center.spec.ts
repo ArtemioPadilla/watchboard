@@ -177,5 +177,15 @@ test.describe('UI language follows the URL', () => {
       await expect(offer.getByRole('link')).toHaveText('Ver en español');
       await expect(offer.getByRole('link')).toHaveAttribute('href', /\/es\/#map$/);
     });
+
+    test('a topic and the edition offer theirs, at the address each has in Spanish', async ({ page }) => {
+      for (const [from, to] of [['./iran-conflict/', '/es/iran-conflict/'], ['./today/', '/es/hoy/']]) {
+        await page.goto(from);
+        await expect(page.getByTestId('locale-suggestion').getByRole('link')).toHaveAttribute('href', to);
+      }
+      await page.getByTestId('locale-suggestion').getByRole('button').click();
+      await page.goto('./topics/');
+      await expect(page.getByTestId('locale-suggestion')).toHaveCount(0);
+    });
   });
 });

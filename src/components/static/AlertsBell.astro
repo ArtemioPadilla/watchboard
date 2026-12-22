@@ -1,0 +1,24 @@
+---
+/**
+ * The bell of every page. Plain HTML: its panel (PushSubscriptionManager) is
+ * fetched by the first press, see src/lib/alerts-bell-client.ts. Hidden until
+ * the script knows this browser can receive alerts.
+ */
+import type { Locale } from '../../i18n/locales';
+import { ALERTS_TEXT } from '../../lib/alerts-text';
+
+interface Props { locale: Locale }
+const w = ALERTS_TEXT[Astro.props.locale];
+---
+<button type="button" class="push-bell-btn" hidden data-alerts-bell data-on={w.bellOn} data-off={w.bell} title={w.bell} aria-label={w.bell}>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+  </svg>
+  <span class="push-bell-dot"></span>
+</button>
+
+<script>
+  import { installAlertsBell } from '../../lib/alerts-bell-client';
+  installAlertsBell(document, window, () => import('../islands/mount-alerts').then((m) => m.mountAlerts()));
+</script>

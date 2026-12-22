@@ -48,3 +48,13 @@ describe('gateVerdict', () => {
     expect(gateVerdict('https://a/t.jpg', { ok: false, status: 0, reason: 'unreachable:dns' }).kind).toBe('unknown');
   });
 });
+
+describe('weight', () => {
+  const m = { type: 'article', url: 'https://x/a', thumbnail: 'https://x/a.png', width: 1200, height: 800 };
+  it('is recorded with the size, and a picture measured before is looked at again only when asked', () => {
+    expect(gateVerdict(m.thumbnail, { ok: true, status: 206, width: 1200, height: 800, format: 'png', bytes: 1_089_843 })).toEqual({ kind: 'ok', fields: { width: 1200, height: 800, format: 'png', bytes: 1_089_843 } });
+    expect(needsGate(m)).toBe(false);
+    expect(needsGate(m, true)).toBe(true);
+    expect(needsGate({ ...m, bytes: 74_000 }, true)).toBe(false);
+  });
+});

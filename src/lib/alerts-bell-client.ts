@@ -1,0 +1,40 @@
+/**
+ * alerts-bell-client.ts — the bell of every page (static/AlertsBell.astro).
+ *
+ * It is a plain button. The panel it opens is React, 112 KB with its texts,
+ * and until 2026-12-22 every page brought it along for a panel most readers
+ * never open: on a phone it took its turn before the picture of the day. Now
+ * the first press asks for it (or the pointer that comes near).
+ */
+import { getLocalPrefs, isPushSupported, PUSH_CHANGED_EVENT } from './push-client';
+import { OPEN_ALERTS_EVENT, openAlerts } from './open-alerts';
+
+export type MountPanel = () => Promise<unknown>;
+
+export function installAlertsBell(doc: Document, win: Window, mount: MountPanel): void {
+  const bell = doc.querySelector<HTMLButtonElement>('button[data-alerts-bell]');
+  if (!bell || !isPushSupported()) return;
+
+  const draw = () => {
+    const on = Notification.permission === 'granted' && getLocalPrefs() !== null;
+    const label = (on ? bell.dataset.on : bell.dataset.off) ?? '';
+    bell.title = label;
+    bell.setAttribute('aria-label', label);
+    bell.toggleAttribute('data-subscribed', on);
+  };
+  draw();
+  bell.hidden = false;
+  win.addEventListener(PUSH_CHANGED_EVENT, draw);
+
+  // Once it is in the page the panel listens by itself; one that could not be
+  // fetched is asked for again by the next press.
+  let panel: Promise<unknown> | undefined;
+  const load = () => {
+    panel ??= mount().catch(() => { panel = undefined; });
+  };
+  bell.addEventListener('pointerenter', load, { once: true });
+  bell.addEventListener('focus', load, { once: true });
+  bell.addEventListener('click', () => openAlerts());
+  win.addEventListener(OPEN_ALERTS_EVENT, load);
+  if (doc.documentElement.dataset.openAlerts !== undefined) load();
+}

@@ -31,21 +31,25 @@ export function isNewPicture(eventId: string, picture: string, baseByEvent: Read
   return !(baseByEvent.get(eventId)?.has(picture) ?? false);
 }
 
+/** What a probe learnt of a photo. */
+export type PictureFields = { width?: number; height?: number; format?: string; bytes?: number };
+
 export type GateVerdict =
   /** Measured photo: record its size. */
-  | { kind: 'ok'; fields: { width?: number; height?: number; format?: string } }
+  | { kind: 'ok'; fields: PictureFields }
   /** Not a photo: mark it suspect. */
-  | { kind: 'suspect'; fields: { suspect: true; suspectReason: string; width?: number; height?: number; format?: string } }
+  | { kind: 'suspect'; fields: { suspect: true; suspectReason: string } & PictureFields }
   /** Nothing learnt; write nothing. */
   | { kind: 'unknown'; reason: string }
   /** First HTTP failure: probe again later in the run. */
   | { kind: 'retry'; reason: string };
 
-function sizeFields(v: ImageVerdict): { width?: number; height?: number; format?: string } {
-  const out: { width?: number; height?: number; format?: string } = {};
+function sizeFields(v: ImageVerdict): PictureFields {
+  const out: PictureFields = {};
   if (typeof v.width === 'number' && v.width > 0) out.width = v.width;
   if (typeof v.height === 'number' && v.height > 0) out.height = v.height;
   if (v.format) out.format = v.format;
+  if (v.bytes) out.bytes = v.bytes;
   return out;
 }
 
@@ -86,11 +90,12 @@ export function gateVerdict(url: string, first?: ImageVerdict, second?: ImageVer
  * Whether the gate should look at an item at all: not already suspect (a
  * human or another check decided), not already measured, and a picture
  * whose URL is not already hidden for another reason (an article page as
- * thumbnail is fix-event-lint's job).
+ * thumbnail is fix-event-lint's job). With `weigh`, a picture measured
+ * before its weight was recorded is looked at again.
  */
-export function needsGate(m: MediaLike): boolean {
+export function needsGate(m: MediaLike, weigh = false): boolean {
   if (m.suspect === true) return false;
-  if (typeof m.width === 'number') return false;
+  if (typeof m.width === 'number' && (!weigh || typeof m.bytes === 'number')) return false;
   const pic = pictureUrl(m);
   if (!pic) return false;
   const problem = thumbnailProblem(pic, m.thumbnail ? [m.url] : []);
