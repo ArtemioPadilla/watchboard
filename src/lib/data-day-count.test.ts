@@ -1,7 +1,7 @@
 /**
  * Against the real tracker data: every surface that reads tracker data through
  * `loadTrackerData` — dashboards in all four locales, homepage cards, embed,
- * the mobile shell's /api/data, OG images, RSS — gets the day count computed
+ * the maps' /api/data, OG images, RSS — gets the day count computed
  * from `startDate`, not the value frozen in meta.json.
  *
  * Before the derivation moved into the loader only the English dashboard and

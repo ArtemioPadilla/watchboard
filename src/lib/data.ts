@@ -298,7 +298,7 @@ export function loadTrackerData(
   visited.add(slug);
   // Calendar arithmetic is computed here, once, for every surface that reads
   // tracker data (dashboards in every locale, homepage cards, embed, the
-  // mobile shell's /api/data, OG images, RSS): the stored dayCount, dateline
+  // maps' /api/data, OG images, RSS): the stored dayCount, dateline
   // and day-counter KPIs are only a fallback (day-count.ts). Children of an
   // aggregate are derived in their own call, with their own startDate.
   const allTrackers = loadAllTrackers();

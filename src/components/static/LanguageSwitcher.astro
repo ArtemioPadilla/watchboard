@@ -4,9 +4,8 @@
  * Server-rendered, no JS: each link is a plain <a> with `lang` and `hreflang`
  * in its own language, the current one marked `aria-current`. The name is
  * the visible code plus the language's name ("ES Español"): axe's
- * label-content-name-mismatch wants the visible text inside the name. Mounted in the
- * dashboard header and the event page's top bar; the mobile tab shell shows
- * one link of its own (MobileHeader).
+ * label-content-name-mismatch wants the visible text inside the name. Mounted
+ * in the site menu (SiteHeader).
  */
 import { languageLinks } from '../../lib/language-links';
 import { getSeoIndex } from '../../lib/seo-index';

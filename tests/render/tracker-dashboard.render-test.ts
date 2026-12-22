@@ -16,14 +16,15 @@ import EsPage from '../../src/pages/es/[tracker]/index.astro';
 import FrPage from '../../src/pages/fr/[tracker]/index.astro';
 import PtPage from '../../src/pages/pt/[tracker]/index.astro';
 import { loadTrackerConfig } from '../../src/lib/tracker-registry';
-import { LATEST_EVENTS_LIMIT } from '../../src/lib/latest-events';
 import { neighbourEvidence, pageGraph, trackerActors, trackerSharedHappenings } from '../../src/lib/ontology/page-graph';
 import { entityPath, hasEntityPage } from '../../src/lib/ontology/entity-path';
 import { eventToSlug } from '../../src/lib/event-slug';
 import { loadTrackerData } from '../../src/lib/data';
 import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
-import { selectLatestEvents } from '../../src/lib/latest-events';
-import HeroKpiCombo from '../../src/components/static/HeroKpiCombo.astro';
+import { headlineEvent, latestRows, SECTION_ANCHOR, TOPIC_SECTIONS } from '../../src/lib/topic-view';
+import { decodeEntities } from '../../src/lib/html-entities';
+import TopicOpening from '../../src/components/static/TopicOpening.astro';
+import TopicFigures from '../../src/components/static/TopicFigures.astro';
 
 const SITE = 'https://watchboard.dev';
 const SLUG = 'iran-conflict';
@@ -80,27 +81,49 @@ describe(`/${SLUG}/ in every locale`, () => {
       const page = html.get(locale)!;
       const byName = new Map(islands(page).map(i => [i.name, i.props]));
       // The pre-F-01 localized fork inlined these two (5.1 MB and 2.6 MB).
-      expect(byName.has('MobileTabShell')).toBe(false);
       expect(byName.has('IntelMap')).toBe(false);
       expect(byName.has('TimelineSection')).toBe(false);
-      for (const loader of ['MobileTabShellLoader', 'IntelMapLoader', 'TimelineSectionLoader']) {
+      for (const loader of ['TopicMap', 'TimelineSectionLoader']) {
         expect(byName.get(loader), loader).toMatch(/"dataUrl":\[0,"\/api\/data\/[^"]*iran-conflict\.json"\]/);
       }
-      const latest = byName.get('LatestEvents')!;
-      const ids = latest.match(/"resolvedDate":/g) ?? [];
-      expect(ids.length).toBeGreaterThan(0);
-      expect(ids.length).toBeLessThanOrEqual(LATEST_EVENTS_LIMIT);
+    });
+
+    // Plan 2.1. A phone used to get an empty shell of four tabs, and a
+    // computer never the summary: both now read the same page.
+    it(`${locale}: one page for every screen, in the order what is happening → what changed → map → figures → detail`, () => {
+      const page = clean(html.get(locale)!);
+      expect(page).not.toMatch(/mobile-layout|desktop-layout/);
+      expect((page.match(/<main\b/g) ?? []).length).toBe(1);
+      const main = page.slice(page.indexOf('<main'));
+      const at = (id: string) => main.indexOf(`id="${id}"`);
+      const present = TOPIC_SECTIONS.map((s) => SECTION_ANCHOR[s]).filter((id) => at(id) >= 0);
+      expect(present, 'iran-conflict has every section').toHaveLength(TOPIC_SECTIONS.length);
+      expect(present.map(at)).toEqual([...present.map(at)].sort((a, b) => a - b));
+      expect(at('top')).toBeLessThan(at(SECTION_ANCHOR.latest));
+      // The bar links exactly the sections the page has, in the same order.
+      const bar = /<nav class="topic-bar"[\s\S]*?<\/nav>/.exec(page)?.[0] ?? '';
+      expect([...bar.matchAll(/href="#(sec-[a-z]+)"/g)].map((m) => m[1])).toEqual(present);
+    });
+
+    it(`${locale}: the summary is on the page and the headline once`, () => {
+      const page = clean(html.get(locale)!);
+      const { meta } = loadTrackerData(SLUG, loadTrackerConfig(SLUG)!.eraLabel, locale === 'en' ? undefined : locale);
+      const text = (x: string) => decodeEntities(x.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      const body = text(page.slice(page.indexOf('<main')).replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' '));
+      expect(body).toContain(text(meta.heroSubtitle!).slice(0, 80));
+      // It was on the screen four times: header, hero, latest events and ticker.
+      expect(body.split(text(meta.heroHeadline).slice(0, 60)).length - 1).toBe(1);
     });
   }
 
   it('lists the typed related trackers with their relation, in the page locale (ON-02)', () => {
-    const heading = { en: 'Related trackers', es: 'Trackers relacionados', fr: 'Dossiers liés', pt: 'Rastreadores relacionados' };
+    const heading = { en: 'Related topics', es: 'Temas relacionados', fr: 'Sujets liés', pt: 'Temas relacionados' };
     const context = { en: 'Context', es: 'Contexto', fr: 'Contexte', pt: 'Contexto' };
     const related = loadTrackerConfig(SLUG)!.related ?? [];
     expect(related.length).toBeGreaterThan(0);
     for (const { locale, prefix } of ROUTES) {
       const page = html.get(locale)!;
-      const block = /<section class="related-trackers[^>]*>[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
+      const block = /<section class="[^"]*related-trackers[^>]*>[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
       expect(block, locale).toContain(heading[locale]);
       expect(block, locale).toContain(`href="/${prefix}peace-processes/"`);
       expect(block, locale).toMatch(new RegExp(`data-relation="context"[^>]*>[\\s\\S]*?${context[locale]}`));
@@ -111,7 +134,7 @@ describe(`/${SLUG}/ in every locale`, () => {
     const evidence = neighbourEvidence(pageGraph(), SLUG);
     const words = { en: 'articles in common', es: 'artículos en común', fr: 'articles en commun', pt: 'artigos em comum' };
     for (const { locale } of ROUTES) {
-      const block = clean(/<section class="related-trackers[^>]*>[\s\S]*?<\/section>/.exec(html.get(locale)!)?.[0] ?? '');
+      const block = clean(/<section class="[^"]*related-trackers[^>]*>[\s\S]*?<\/section>/.exec(html.get(locale)!)?.[0] ?? '');
       const yemen = evidence.get('yemen-conflict');
       expect(yemen?.sharedArticles, 'iran-conflict ↔ yemen-conflict evidence').toBeGreaterThan(1);
       expect(block, locale).toMatch(
@@ -122,10 +145,10 @@ describe(`/${SLUG}/ in every locale`, () => {
 
   it('shows key actors and shared happenings in the page locale (ON-09)', () => {
     const heading = {
-      en: ['Key actors', 'Shared with other trackers', 'Also in'],
-      es: ['Actores clave', 'Compartido con otros trackers', 'También en'],
-      fr: ['Acteurs clés', 'Partagé avec d’autres dossiers', 'Également dans'],
-      pt: ['Atores-chave', 'Compartilhado com outros rastreadores', 'Também em'],
+      en: ['Key actors', 'Also part of other topics', 'Also in'],
+      es: ['Actores clave', 'También es parte de otros temas', 'También en'],
+      fr: ['Acteurs clés', 'Fait aussi partie d’autres sujets', 'Également dans'],
+      pt: ['Atores-chave', 'Também faz parte de outros temas', 'Também em'],
     };
     const graph = pageGraph();
     const shared = trackerSharedHappenings(graph, SLUG);
@@ -139,7 +162,7 @@ describe(`/${SLUG}/ in every locale`, () => {
         if (hasEntityPage(a.id)) expect(actors, `${locale} ${a.id} link`).toContain(`href="${entityPath(a.id, locale)}"`);
         expect(actors, `${locale} ${a.id}`).toContain(`>${escapeHtml(a.label)}</${hasEntityPage(a.id) ? 'a' : 'span'}>`);
       }
-      const block = /<section class="shared-happenings"[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
+      const block = /<section class="[^"]*shared-happenings"[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
       expect(block, locale).toContain(heading[locale][1]);
       expect(block, locale).toContain(`${heading[locale][2]}:`);
       for (const h of shared) {
@@ -153,18 +176,17 @@ describe(`/${SLUG}/ in every locale`, () => {
     expect(clean(html.get('es')!)).toMatch(/hreflang="en" class="shared-title"/);
   });
 
-  it('the H1 names the tracker and holds no AI badge (audit 2026-12-19)', () => {
+  it('the H1 is the name of the topic and nothing else (audit 2026-12-19)', () => {
     const name = loadTrackerConfig(SLUG)!.shortName;
     for (const { locale } of ROUTES) {
       const page = clean(html.get(locale)!);
-      const h1s = [...page.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1]);
-      const hero = h1s.find((h) => h.includes('hero-kpi-tracker')) ?? '';
-      expect(hero, locale).toContain(escapeHtml(name));
-      expect(hero, locale).not.toContain('provenance-badge');
-      // The screen-reader ": " stays out of Pagefind result titles (round 2, #8).
-      expect(hero, locale).toContain('<span class="sr-only" data-pagefind-ignore>: </span>');
-      // The badge is still on the page, next to the heading.
-      expect(page, locale).toMatch(/<\/h1>\s*<a[^>]*class="provenance-badge/);
+      const h1s = [...page.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1].trim());
+      expect(h1s, locale).toHaveLength(1);
+      expect(h1s[0], locale).not.toMatch(/</);
+      // Spanish pages use the Spanish name where the topic has one (tracker-names-es.ts).
+      if (locale !== 'es') expect(h1s[0], locale).toBe(escapeHtml(name));
+      // The badge is still on the page, after the summary it is about.
+      expect(page.indexOf('class="provenance-badge'), locale).toBeGreaterThan(page.indexOf('class="topic-summary"'));
     }
   });
 
@@ -176,15 +198,9 @@ describe(`/${SLUG}/ in every locale`, () => {
     // #548's trust links survive the move into TrackerDashboard.astro.
     for (const { locale } of ROUTES) {
       const page = html.get(locale)!;
-      expect(page, `${locale} badge`).toMatch(/class="provenance-badge[^"]*"[^>]*href="[^"]*\/methodology\/"|href="[^"]*\/methodology\/"[^>]*class="provenance-badge/);
+      expect(clean(page), `${locale} badge`).toMatch(/class="provenance-badge[\s\S]{0,600}?class="ai-label"[^>]*>[^<]*<a href="[^"]*\/methodology\/"/);
       expect(page, `${locale} footer`).toContain('data-footer-link="methodology"');
       expect(page, `${locale} footer`).toContain('data-footer-link="corrections"');
-    }
-    // Section anchors the header links to exist in every locale.
-    for (const { locale } of ROUTES) {
-      for (const id of ['events', 'timeline']) {
-        expect(html.get(locale), `${locale} #${id}`).toContain(`id="${id}"`);
-      }
     }
   });
 });
@@ -196,10 +212,7 @@ describe(`/${SLUG}/ in every locale`, () => {
 // carry no `lang="en"`.
 describe('English fallback text on localized pages carries lang="en"', () => {
   const config = () => loadTrackerConfig(SLUG)!;
-  const heroH1 = (page: string) =>
-    [...clean(page).matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1]).find((h) => h.includes('hero-kpi-tracker')) ?? '';
-  const kpiLabels = (page: string) => [...clean(page).matchAll(/<span class="hero-kpi-label"( lang="en")?>/g)].map((m) => Boolean(m[1]));
-  const latestProps = (page: string) => islands(page).find((i) => i.name === 'LatestEvents')!.props;
+  const block = (page: string, open: RegExp) => open.exec(clean(page))?.[0] ?? '';
 
   it('lists exactly the events served from the English files, which are the English text', () => {
     const en = loadTrackerData(SLUG, config().eraLabel);
@@ -224,43 +237,49 @@ describe('English fallback text on localized pages carries lang="en"', () => {
   });
 
   for (const { locale } of ROUTES) {
-    it(`${locale}: hero headline, operation name, KPI labels and latest events carry lang="en" only when English`, () => {
+    it(`${locale}: headline, summary, figures and newest events carry lang="en" only when English`, () => {
       const page = html.get(locale)!;
       const data = loadTrackerData(SLUG, config().eraLabel, locale === 'en' ? undefined : locale);
       const fb = data.englishFallback ?? { meta: false, kpis: false, eventIds: [], eras: [] };
-      const h1 = heroH1(page);
-      if (fb.meta) expect(h1, locale).toContain('<span lang="en">');
-      else expect(h1, locale).not.toContain('lang="en"');
-      const header = clean(/<header class="site-header"[\s\S]*?<\/header>/.exec(page)?.[0] ?? '');
-      expect(header.includes(`&mdash; <span lang="en">`), `${locale} header`).toBe(fb.meta);
-
-      const labels = kpiLabels(page);
-      expect(labels.length).toBeGreaterThan(0);
+      for (const open of [/<p class="topic-headline"[^>]*>/, /<div class="topic-summary"[^>]*>/]) {
+        const tag = block(page, open);
+        expect(tag, `${locale} ${open}`).not.toBe('');
+        expect(tag.includes('lang="en"'), `${locale} ${tag}`).toBe(fb.meta);
+      }
+      const labels = [...clean(page).matchAll(/<span class="fig-label"( lang="en")?>/g)].map((m) => Boolean(m[1]));
+      expect(labels.length).toBe(data.kpis.length);
       expect(labels.every((l) => l === fb.kpis), locale).toBe(true);
 
       const ids = new Set(fb.eventIds);
-      const latest = selectLatestEvents(flattenTimelineEvents(data.timeline));
-      const expectedMarks = latest.filter((e) => ids.has(e.id)).length;
-      expect((latestProps(page).match(/"lang":\[0,"en"\]/g) ?? []).length, locale).toBe(expectedMarks);
-      if (locale === 'en') expect(page).not.toMatch(/class="(hero-kpi-label|shared-title)"[^>]*lang="en"/);
+      const events = flattenTimelineEvents(data.timeline);
+      const rows = latestRows(events, { slug: SLUG, locale, basePath: '/', except: headlineEvent(data.meta.heroHeadline, events)?.id, english: ids });
+      const list = block(page, /<section class="topic-latest"[\s\S]*?<\/section>/);
+      expect([...list.matchAll(/data-event-id="([^"]+)"/g)].map((m) => m[1]), locale).toEqual(rows.map((r) => r.id));
+      expect((list.match(/<span class="tl-row-title" lang="en">/g) ?? []).length, locale).toBe(rows.filter((r) => r.lang).length);
     });
   }
 
-  // The translated path, pinned on the component: today's data may serve
+  // The translated path, pinned on the components: today's data may serve
   // every file of iran-conflict in English.
-  it('a translated headline and KPI labels carry no lang; English ones do', async () => {
-    const meta = { dateline: 'x', heroHeadline: 'Titular traducido', heroSubtitle: '' };
+  it('a translated headline, summary and figures carry no lang; English ones do', async () => {
+    const meta = { dateline: 'x', heroHeadline: 'Titular traducido', heroSubtitle: 'El resumen, en español.', lastUpdated: '2026-12-20T00:00:00Z' };
+    const opening = async (props: Record<string, unknown>) =>
+      clean(await container.renderToString(TopicOpening, { props: { slug: 't', name: 'T', meta, events: [], basePath: '/', domain: 'Conflicto', state: 'open', englishEvents: new Set(), ...props } }));
     const kpis = [{ id: 'a', label: 'Víctimas', value: '10', color: 'red', source: 's', contested: false }];
-    const render = async (props: Record<string, unknown>) =>
-      clean(await container.renderToString(HeroKpiCombo, { props: { meta, kpis, trackerName: 'T', ...props } }));
-    const translated = await render({ locale: 'es' });
-    expect(translated).not.toContain('lang="en"');
-    expect(translated).toContain('<span class="hero-kpi-label">Víctimas</span>');
-    const english = await render({ locale: 'es', englishMeta: true, englishKpis: true });
-    expect(english).toContain('<span lang="en">Titular traducido</span>');
-    expect(english).toContain('<span class="hero-kpi-label" lang="en">Víctimas</span>');
+    const figures = async (props: Record<string, unknown>) =>
+      clean(await container.renderToString(TopicFigures, { props: { kpis, title: { label: 'Las cifras' }, temporal: 'live', ...props } }));
+    // hreflang on a link to an English page is not a mark.
+    expect(await opening({ locale: 'es' })).not.toMatch(/ lang="en"/);
+    expect(await opening({ locale: 'es', englishMeta: true })).toMatch(/<p class="topic-headline" lang="en">\s*Titular traducido/);
+    expect(await opening({ locale: 'es', englishMeta: true })).toMatch(/<div class="topic-summary" lang="en">/);
+    expect(await figures({ locale: 'es' })).toContain('<span class="fig-label">Víctimas</span>');
+    expect(await figures({ locale: 'es', english: true })).toContain('<span class="fig-label" lang="en">Víctimas</span>');
+    // Value and change are served as written, in English, whatever the file: only their words are marked.
+    kpis[0] = { ...kpis[0], value: '1,299 ha', delta: 'Blockade reinstated' } as (typeof kpis)[0];
+    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value fig-l">1,299 ha<\/span><span class="fig-change" lang="en">Blockade reinstated</);
     // An English page never marks, whatever it is told.
-    expect(await render({ locale: 'en', englishMeta: true, englishKpis: true })).not.toContain('lang="en"');
+    expect(await opening({ locale: 'en', englishMeta: true })).not.toMatch(/ lang="en"/);
+    expect(await figures({ locale: 'en', english: true })).not.toContain('lang="en"');
   });
 
   it('the timeline gets the English list, or is told its whole payload is English', () => {
@@ -310,13 +329,13 @@ function englishBlocks(page: string): { text: string; lang: string | undefined }
 describe('whole-file sections served in English carry lang="en" (audit round 2, #3)', () => {
   const config = () => loadTrackerConfig(SLUG)!;
   const SECTIONS = [
-    { key: 'casualties', open: /<tbody\b([^>]*)>/ },
+    { key: 'casualties', open: /<tbody role="rowgroup"([^>]*)>/ },
     { key: 'econ', open: /<div class="econ-grid"([^>]*)>/ },
     // claims and political: marked per text since round 3 (text-lang.ts), so
     // the first role stands for the section (a quote shows only with a source).
     { key: 'claims', open: /<span class="claim-question-text"([^>]*)>/ },
     { key: 'political', open: /<div class="pol-role"([^>]*)>/ },
-    { key: 'strikeTargets', open: /<ul class="strike-list"([^>]*)>/ },
+    { key: 'strikeTargets', open: /<ul class="mil-list"([^>]*)>/ },
   ] as const;
 
   for (const { locale } of ROUTES) {
@@ -378,20 +397,20 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
     const old = { id: 'civilians', category: 'Civilians', killed: '10', injured: '5', source: 'OHCHR', tier: 1, contested: 'no', note: '', lastUpdated: '2026-03-04' };
     const CasualtyTable = (await import('../../src/components/static/CasualtyTable.astro')).default;
     const open = clean(await container.renderToString(CasualtyTable, { props: { casualties: [old], locale: 'es', english: true, live: true } }));
-    expect(open).toMatch(/<td class="row-date old" lang="es">4 mar 2026<\/td>/);
-    expect(open).toMatch(/<th>Fecha<\/th>/);
-    expect(clean(await container.renderToString(CasualtyTable, { props: { casualties: [old] } }))).toMatch(/<td class="row-date">Mar 4, 2026<\/td>/);
+    expect(open).toMatch(/<td role="cell" class="row-date old" lang="es">4 mar 2026<\/td>/);
+    expect(open).toMatch(/<th role="columnheader" scope="col">Fecha<\/th>/);
+    expect(clean(await container.renderToString(CasualtyTable, { props: { casualties: [old] } }))).toMatch(/<td role="cell" class="row-date">Mar 4, 2026<\/td>/);
     const EconGrid = (await import('../../src/components/static/EconGrid.astro')).default;
     const econ = [{ id: 'oil', label: 'Brent', value: '$80', change: '+1', direction: 'up', color: 'red', source: 'EIA', lastUpdated: '2026-03-04' }];
     expect(clean(await container.renderToString(EconGrid, { props: { econ, locale: 'es', live: true } }))).toMatch(/<span class="row-date old">al 4 mar 2026<\/span>/);
   });
 
   it('a closed topic is not called outdated (plan 0.3)', async () => {
-    const Header = (await import('../../src/components/static/Header.astro')).default;
-    const meta = { operationName: 'Test', lastUpdated: '2026-03-04T10:00:00Z' };
-    const render = (closed: boolean) => container.renderToString(Header, { props: { meta, navSections: [], trackerSlug: SLUG, locale: 'es', closed } });
-    expect(clean(await render(true))).toMatch(/Revisado el 4 mar 2026/);
-    expect(clean(await render(false))).not.toMatch(/Revisado el/);
+    const meta = { heroHeadline: 'Prueba', heroSubtitle: '', lastUpdated: '2026-03-04T10:00:00Z' };
+    const render = async (state: string) => clean(await container.renderToString(TopicOpening, { props: { slug: SLUG, name: 'T', meta, events: [], locale: 'es', basePath: '/', domain: 'Historia', state, englishEvents: new Set() } }));
+    expect(await render('closed')).toMatch(/Revisado el 4 mar 2026/);
+    expect(await render('closed')).toMatch(/Histórico/);
+    expect(await render('open')).not.toMatch(/Revisado el/);
   });
 
   it('an econ card draws a curve only from dated, sourced values, and says the dates (plan 0.2)', async () => {
@@ -421,8 +440,8 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
 });
 
 // A frozen tracker (scripts/lib/freezer.ts) is still active and built, but
-// nothing updates it automatically: the header must not say ACTIVE with a
-// live dot, and the FAQ must not promise daily updates.
+// nothing updates it automatically: the page must not say it is ongoing, and
+// the FAQ must not promise daily updates.
 describe('a frozen tracker says it is paused', () => {
   const FROZEN_SLUG = 'fusion-energy';
   const pages = new Map<string, string>();
@@ -440,17 +459,16 @@ describe('a frozen tracker says it is paused', () => {
     }
   }, 120_000);
 
-  it('labels the header PAUSED with the reason as tooltip, without the live dot', () => {
-    // Astro adds scoped-style attributes to every element; drop them.
-    const header = (p: string) => (/<header class="site-header"[\s\S]*?<\/header>/.exec(p)?.[0] ?? '').replace(/ data-astro-cid-\w+/g, '');
-    const en = header(pages.get('en')!);
-    expect(en).toContain('<strong>PAUSED SCIENCE</strong>');
+  it('says so beside the name, with the reason as tooltip', () => {
+    const state = (p: string) => /<p class="topic-state"[\s\S]*?<\/p>/.exec(clean(p))?.[0] ?? '';
+    const en = state(pages.get('en')!);
+    expect(en).toContain('data-state="paused"');
     expect(en).toContain('title="Automatic updates paused since 15 December 2026 because this story went quiet. They resume on their own when new reporting appears."');
-    expect(en).not.toContain('live-dot');
-    expect(header(pages.get('es')!)).toContain('<strong>EN PAUSA CIENCIA</strong>');
-    // The live tracker keeps its dot.
-    expect(header(html.get('en')!)).toContain('live-dot');
-    expect(header(html.get('en')!)).toContain('ACTIVE');
+    expect(en).toMatch(/>Paused</);
+    expect(state(pages.get('es')!)).toMatch(/>En pausa</);
+    // A topic that is updated says it is ongoing.
+    expect(state(html.get('en')!)).toContain('data-state="open"');
+    expect(state(html.get('en')!)).toMatch(/>Ongoing</);
   });
 
   it('does not promise daily updates in the FAQ', () => {
@@ -460,7 +478,7 @@ describe('a frozen tracker says it is paused', () => {
   });
 });
 
-describe('round 3: language switcher, mobile structure, legend, localized description', () => {
+describe('round 3: language switcher, legend, localized description', () => {
   const header = (p: string) => clean(/<header class="sh"[\s\S]*?<\/header>/.exec(p)?.[0] ?? '');
 
   it('the site menu links the page in every other language, the current one marked (audit round 3, web #6)', () => {
@@ -475,28 +493,18 @@ describe('round 3: language switcher, mobile structure, legend, localized descri
     }
   });
 
-  it('the mobile layout has its own main region for the skip link (SEO #2)', () => {
-    for (const { locale } of ROUTES) {
-      const page = clean(html.get(locale)!);
-      const mobile = /<div class="mobile-layout">[\s\S]*$/.exec(page)?.[0] ?? '';
-      expect(mobile, locale).toMatch(/<div role="main" id="main-content-mobile" data-skip-target/);
-    }
-    // One <main> element per page: the mobile region is a div.
-    expect((html.get('en')!.match(/<main\b/g) ?? []).length).toBe(1);
-  });
-
   it('the tier legend comes from the fixed table, in the page language (SEO #5b, #6)', () => {
-    const legend = (p: string) => clean(/<section class="source-legend[\s\S]*?<\/section>/.exec(p)?.[0] ?? '');
+    const legend = (p: string) => clean(/<section class="topic-section source-legend[\s\S]*?<\/section>/.exec(p)?.[0] ?? '');
     const en = legend(html.get('en')!);
     // IRNA and Xinhua are outlets: never in the tier 1 row.
-    const tier1 = /Tier 1 —[\s\S]*?<\/div>\s*<\/div>/.exec(en)?.[0] ?? '';
+    const tier1 = /<dt>Tier 1<\/dt><dd>[\s\S]*?<\/dd>/.exec(en)?.[0] ?? '';
     expect(tier1).toContain('*.gov');
     expect(tier1).not.toMatch(/IRNA|Xinhua/);
     expect(en).toContain('/methodology/#tiers');
     const es = legend(html.get('es')!);
-    expect(es).toContain('Clasificación de fuentes por tier');
+    expect(es).toContain('Cómo calificamos las fuentes');
     expect(es).toContain('/es/methodology/#tiers');
-    expect(legend(html.get('fr')!)).toContain('Classification des sources par tier');
+    expect(legend(html.get('fr')!)).toContain('Comment nous classons les sources');
   });
 
   it('a localized dashboard with a translated meta describes itself in its language (SEO #5a)', () => {
@@ -516,10 +524,11 @@ describe('round 3: language switcher, mobile structure, legend, localized descri
     expect(html.get('en')).toContain('every 15 minutes');
   });
 
-  it('the military section heading is server-rendered in the page language (SEO #5c)', () => {
+  it('the military section is in the page, in its language (SEO #5c)', () => {
     const es = clean(html.get('es')!);
-    const island = /<astro-island[^>]*component-url="[^"]*MilitaryTabs[^"]*"[\s\S]*?<\/astro-island>/.exec(es)?.[0] ?? '';
-    expect(island).toContain('Operaciones militares');
-    expect(island).not.toContain('Military Operations');
+    const section = /<section class="topic-section" id="sec-military"[\s\S]*?<\/section>/.exec(es)?.[0] ?? '';
+    expect(section).toContain('Operaciones militares');
+    expect(section).not.toContain('Military Operations');
+    expect((section.match(/<li\b/g) ?? []).length).toBeGreaterThan(5);
   });
 });

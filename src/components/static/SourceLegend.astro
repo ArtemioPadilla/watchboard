@@ -1,6 +1,7 @@
 ---
 /**
- * Source tier legend under the dashboard.
+ * How sources are graded, at the foot of a topic: the four tiers in a line
+ * each, with the outlets of each one press away.
  *
  * It used to be hand-written English with Iran-war examples on every tracker
  * (BTS, Mexico…) and put "IRNA, Xinhua official statements" in tier 1, which
@@ -11,6 +12,7 @@
  */
 import { tierRows } from '../../lib/methodology';
 import { methodologyPath } from '../../lib/ai-disclosure';
+import { TOPIC_TEXT } from '../../lib/topic-view';
 import { t, type Locale } from '../../i18n/translations';
 
 interface Props {
@@ -26,53 +28,48 @@ const methodologyHref = `${methodologyPath(locale === 'es' ? 'es' : 'en', basePa
 type Key = Parameters<typeof t>[0];
 const tierName = (tier: number) => t(`legend.tier${tier}Name` as Key, locale);
 const tierDesc = (tier: number) => t(`legend.tier${tier}Desc` as Key, locale);
+const level = (n: number) => `${TOPIC_TEXT[locale].tier.replace(/^./, (c) => c.toUpperCase())} ${n}`;
 const POLES = [
-  { cls: 'western', badge: 'W', key: 'legend.poleWestern', examples: 'Reuters, AP, BBC, CNN, The New York Times, Le Monde, El País' },
-  { cls: 'middle_eastern', badge: 'ME', key: 'legend.poleMiddleEastern', examples: 'Al Jazeera, Al Arabiya, Anadolu, The Times of Israel, IRNA' },
-  { cls: 'eastern', badge: 'E', key: 'legend.poleEastern', examples: 'Xinhua, CGTN, TASS, Kyodo News, Yonhap, The Hindu' },
-  { cls: 'intl', badge: 'I', key: 'legend.poleInternational', examples: 'UN, IAEA, ICRC, WHO, HRW, Amnesty, ICG' },
+  { key: 'legend.poleWestern', examples: 'Reuters, AP, BBC, CNN, The New York Times, Le Monde, El País' },
+  { key: 'legend.poleMiddleEastern', examples: 'Al Jazeera, Al Arabiya, Anadolu, The Times of Israel, IRNA' },
+  { key: 'legend.poleEastern', examples: 'Xinhua, CGTN, TASS, Kyodo News, Yonhap, The Hindu' },
+  { key: 'legend.poleInternational', examples: 'UN, IAEA, ICRC, WHO, HRW, Amnesty, ICG' },
 ] as const;
 ---
-<section class="source-legend fade-in" id="source-tiers">
-  <div class="legend-title">{t('legend.tierTitle', locale)}</div>
-  <div class="legend-grid">
+<section class="topic-section source-legend" id="source-tiers">
+  <h2>{t('legend.tierTitle', locale)}</h2>
+  <ol class="tiers">
     {rows.map((r) => (
-      <div class="legend-item">
-        <div class={`legend-dot t${r.tier}`}></div>
-        <div class="legend-text">
-          <strong>Tier {r.tier} — {tierName(r.tier)}</strong><br/>
-          {tierDesc(r.tier)}
-          <span class="legend-examples"> {t('legend.examples', locale)}: {r.listed.join(', ')}{r.listedCount > r.listed.length ? '…' : ''}</span>
-        </div>
-      </div>
+      <li data-tier={r.tier}>
+        <strong>{level(r.tier)} · {tierName(r.tier)}</strong>
+        {tierDesc(r.tier)}
+      </li>
     ))}
-  </div>
+  </ol>
+  <details class="topic-more">
+    <summary>{t('legend.examplesMore', locale)}</summary>
+    <dl>
+      {rows.map((r) => <div><dt>{level(r.tier)}</dt><dd>{r.listed.join(', ')}{r.listedCount > r.listed.length ? '…' : ''}</dd></div>)}
+    </dl>
+    <h3>{t('legend.poleTitle', locale)}</h3>
+    <p>{t('legend.poleSubtitle', locale)}</p>
+    <dl>
+      {POLES.map((p) => <div><dt>{t(p.key as Key, locale)}</dt><dd>{p.examples}</dd></div>)}
+    </dl>
+  </details>
   <p class="legend-method"><a href={methodologyHref}>{t('legend.methodology', locale)}</a></p>
-
-  <div class="legend-title" style="margin-top: 2rem;">{t('legend.poleTitle', locale)}</div>
-  <div class="legend-subtitle">{t('legend.poleSubtitle', locale)}</div>
-  <div class="legend-grid pole-grid">
-    {POLES.map((p) => (
-      <div class="legend-item">
-        <div class={`pole-badge ${p.cls}`}>{p.badge}</div>
-        <div class="legend-text"><strong>{t(p.key as Key, locale)}</strong><br/>{p.examples}</div>
-      </div>
-    ))}
-  </div>
 </section>
 
 <style>
-  .legend-examples {
-    color: var(--text-muted);
-  }
-  .legend-method {
-    margin: 0.75rem 0 0;
-    font-size: 0.75rem;
-  }
-  .legend-method a {
-    color: var(--accent-blue);
-    display: inline-block;
-    min-height: 24px;
-    line-height: 24px;
-  }
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem 2rem; margin: 0; padding: 0; list-style: none; }
+  .tiers li { font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+  .tiers strong { display: block; font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
+  h3 { margin: 1.25rem 0 0; font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
+  p { margin: 0.25rem 0; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+  dl { margin: 0.5rem 0; font-size: 0.875rem; line-height: 1.5; }
+  dl div { display: flex; gap: 0.75rem; padding: 0.25rem 0; }
+  dt { flex: 0 0 8.5rem; color: var(--text-primary); }
+  dd { margin: 0; color: var(--text-secondary); }
+  .legend-method { margin-top: 0.75rem; }
+  .legend-method a { display: inline-block; min-height: 24px; color: var(--text-primary); text-underline-offset: 4px; }
 </style>

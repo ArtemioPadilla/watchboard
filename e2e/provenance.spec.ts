@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 // Plan E9: generated copy is labelled, claims carry an epistemic status,
 // degraded sources are listed (or the block is absent when all is well).
 test.describe('Provenance and honesty UI', () => {
-  test('hero headline carries a provenance badge, missing provenance is shown not hidden', async ({ page }) => {
+  test('the opening text carries a provenance badge, missing provenance is shown not hidden', async ({ page }) => {
     await page.goto('./iran-conflict/');
-    const badge = page.locator('.hero-kpi-headline-row .provenance-badge');
+    const badge = page.locator('.topic-provenance .provenance-badge');
     await expect(badge).toBeVisible();
     const kind = await badge.getAttribute('data-provenance');
     expect(['ai', 'heuristic', 'editorial', 'unknown']).toContain(kind);
@@ -18,10 +18,9 @@ test.describe('Provenance and honesty UI', () => {
 
   // E6-01 / E6-02: the AI label links the methodology, and the footer links
   // both trust pages, which exist in English and Spanish.
-  test('the hero badge and the footer lead to the methodology and corrections pages', async ({ page }) => {
+  test('the AI label and the footer lead to the methodology and corrections pages', async ({ page }) => {
     await page.goto('./iran-conflict/');
-    const badge = page.locator('.hero-kpi-headline-row .provenance-badge');
-    await expect(badge).toHaveAttribute('href', /\/methodology\/$/);
+    await expect(page.locator('.topic-provenance .ai-label a')).toHaveAttribute('href', /\/methodology\/$/);
     await expect(page.locator('footer [data-footer-link="methodology"]')).toHaveAttribute('href', /\/methodology\/$/);
     await expect(page.locator('footer [data-footer-link="corrections"]')).toHaveAttribute('href', /\/corrections\/$/);
     for (const path of ['./methodology/', './es/methodology/', './corrections/', './es/corrections/']) {
@@ -36,7 +35,7 @@ test.describe('Provenance and honesty UI', () => {
 
   test('every claim shows a status, inferred as contested when the data has none', async ({ page }) => {
     await page.goto('./iran-conflict/');
-    const claims = page.locator('#sec-contested .claim-card-collapsible');
+    const claims = page.locator('#sec-contested .claim-card');
     const n = await claims.count();
     test.skip(n === 0, 'tracker has no claims section');
     for (let i = 0; i < Math.min(n, 5); i++) {

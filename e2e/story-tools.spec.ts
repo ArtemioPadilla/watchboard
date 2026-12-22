@@ -29,7 +29,7 @@ test.describe('Story tools (desktop)', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test('"How it unfolded" steps through the window and gives it back', async ({ page }) => {
-    await page.goto('./ukraine-war/');
+    await page.goto('./ukraine-war/#map');
     const map = await mapSection(page);
     const label = map.getByTestId('timeline-window-label').locator('visible=true').first();
     const before = await label.textContent();
@@ -57,7 +57,7 @@ test.describe('Story tools (desktop)', () => {
   });
 
   test('moving the time ends the replay where the reader puts it', async ({ page }) => {
-    await page.goto('./ukraine-war/');
+    await page.goto('./ukraine-war/#map');
     const map = await mapSection(page);
     await map.getByTestId('replay-start').locator('visible=true').first().click();
     await expect(map.getByTestId('replay-bar').locator('visible=true').first()).toBeVisible();
@@ -95,7 +95,7 @@ test.describe('Story tools (desktop)', () => {
   });
 
   test('"Compare dates" shows the map days earlier left of a divider', async ({ page }) => {
-    await page.goto('./ukraine-war/');
+    await page.goto('./ukraine-war/#map');
     const map = await mapSection(page);
     const start = map.getByTestId('compare-start').locator('visible=true').first();
     await expect(start).toBeVisible({ timeout: 30_000 });
@@ -150,7 +150,7 @@ test.describe('Story tools (desktop)', () => {
   });
 
   test('a replay ends the comparison', async ({ page }) => {
-    await page.goto('./ukraine-war/');
+    await page.goto('./ukraine-war/#map');
     const map = await mapSection(page);
     await map.getByTestId('compare-start').locator('visible=true').first().click();
     await expect(map.getByTestId('map-compare').locator('visible=true').first()).toBeVisible();

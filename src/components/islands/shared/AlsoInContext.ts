@@ -1,6 +1,6 @@
 /**
  * The dashboard payload's "Also in" index (lib/also-in.ts), handed from the
- * data loaders (2D map, globe, mobile shell) to the selection card without
+ * data loaders (2D map, globe) to the selection card without
  * threading a prop through every map component in between.
  */
 import { createContext } from 'react';

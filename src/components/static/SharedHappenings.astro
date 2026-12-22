@@ -1,6 +1,6 @@
 ---
 /**
- * "Shared with other trackers" on a dashboard: the latest happenings
+ * "Also part of other topics" on a topic's page: the latest happenings
  * (ontology ON-06) this tracker tells together with others, newest first.
  * Each links to this tracker's own event page and to the other trackers'
  * dashboards. Renders nothing when there are none. Server-rendered, no
@@ -24,8 +24,8 @@ const { trackerSlug, items, ownEvents, locale, basePath } = Astro.props;
 const hreflang = locale === 'en' ? undefined : 'en';
 ---
 {items.length > 0 && (
-  <section class="shared-happenings" aria-labelledby="shared-happenings-heading" data-shared-count={items.length}>
-    <h2 class="shared-heading" id="shared-happenings-heading">{t('graph.sharedHappenings', locale)}</h2>
+  <section class="topic-section shared-happenings" aria-labelledby="shared-happenings-heading" data-shared-count={items.length}>
+    <h2 id="shared-happenings-heading">{t('graph.sharedHappenings', locale)}</h2>
     <ul class="shared-list">
       {items.map((h) => {
         const own = ownEvents.get(h.event);
@@ -56,40 +56,12 @@ const hreflang = locale === 'en' ? undefined : 'en';
 )}
 
 <style>
-  .shared-happenings {
-    max-width: 900px;
-    margin: 0 auto 1.5rem;
-    padding: 0 1rem;
-  }
-  .shared-heading {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin: 0 0 0.5rem;
-  }
-  .shared-list { list-style: none; margin: 0; padding: 0; }
-  .shared-item {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.3rem 0.75rem;
-    padding: 0.4rem 0;
-    border-bottom: 1px solid var(--border);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
-  }
-  .shared-date {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    min-width: 80px;
-  }
-  .shared-title { flex: 1 1 20rem; color: var(--text-secondary); text-decoration: none; }
-  a.shared-title:hover { color: var(--accent-blue); }
-  .shared-others { font-size: 0.72rem; color: var(--text-muted); }
-  .shared-others a { color: var(--text-secondary); text-decoration: none; display: inline-block; min-height: 24px; line-height: 24px; }
-  .shared-others a:hover { color: var(--accent-blue); }
+  .shared-list { margin: 0; padding: 0; list-style: none; }
+  .shared-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 1rem; padding: 0.7rem 0; border-top: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.45; }
+  .shared-date { flex: 0 0 6.5rem; font-size: 0.875rem; color: var(--text-secondary); }
+  .shared-title { flex: 1 1 20rem; color: var(--text-primary); text-decoration: none; }
+  a.shared-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .shared-others { flex: 0 1 18rem; font-size: 0.875rem; color: var(--text-secondary); }
+  .shared-others a { display: inline-block; min-height: 24px; color: inherit; text-underline-offset: 3px; }
+  @media (max-width: 860px) { .shared-date, .shared-title, .shared-others { flex: 1 1 100%; } }
 </style>

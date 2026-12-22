@@ -1,8 +1,7 @@
 /**
  * Browser side of the dashboard payload (`/api/data/…json`, see
- * tracker-data-payload.ts). The map, the mobile shell and the timeline of one
- * page all read the same file; they share one request per URL instead of
- * three. A failed request is not cached, so a later mount retries, and it
+ * tracker-data-payload.ts). The map and the timeline of a page
+ * read the same file and share one request per URL. A failed request is not cached, so a later mount retries, and it
  * rejects rather than resolving to nothing: a loader must show the failure
  * instead of "Loading…" forever (docs/silent-failure-patterns.md).
  */

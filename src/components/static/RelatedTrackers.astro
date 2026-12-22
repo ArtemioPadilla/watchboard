@@ -1,6 +1,6 @@
 ---
 /**
- * "Related trackers" on the dashboard: the typed `related` links of the
+ * "Related topics" on a topic's page: the typed `related` links of the
  * tracker (ontology ON-02), each with what it is to this one and the evidence
  * from the graph (ON-08/ON-09): articles both trackers cite and events both
  * tell. Renders nothing when there are none. Server-rendered, no client JS.
@@ -17,9 +17,11 @@ interface Props {
   config: TrackerConfig;
   locale: Locale;
   basePath: string;
+  /** The link to the graph explorer; the key actors under it carry the same one. */
+  explore?: boolean;
 }
 
-const { config, locale, basePath } = Astro.props;
+const { config, locale, basePath, explore = true } = Astro.props;
 const links = relatedLinks(config, loadAllTrackers());
 const evidence = neighbourEvidence(pageGraph(), config.slug);
 /** "19 articles in common · 4 events in common"; a count nobody measured, or zero, is left out. */
@@ -41,8 +43,8 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
 };
 ---
 {links.length > 0 && (
-  <section class="related-trackers" aria-labelledby="related-trackers-heading" data-related-count={links.length}>
-    <h2 class="related-heading" id="related-trackers-heading">{t('related.heading', locale)}</h2>
+  <section class="topic-section related-trackers" aria-labelledby="related-trackers-heading" data-related-count={links.length}>
+    <h2 id="related-trackers-heading">{t('related.heading', locale)}</h2>
     <ul class="related-list">
       {links.map((l) => (
         <li>
@@ -54,58 +56,25 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
         </li>
       ))}
     </ul>
-    <p class="related-explore"><a href={explorerPagePath(locale, basePath, { k: 't', id: config.slug })} data-graph-explore>{exploreLinkLabel(locale)} →</a></p>
+    {explore && <p class="related-explore"><a href={explorerPagePath(locale, basePath, { k: 't', id: config.slug })} data-graph-explore>{exploreLinkLabel(locale)} →</a></p>}
   </section>
 )}
 
 <style>
-  .related-explore { margin: 0.5rem 0 0; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; }
-  .related-explore a { color: var(--accent-blue); }
-  .related-trackers {
-    max-width: 900px;
-    margin: 0 auto 1.5rem;
-    padding: 0 1rem;
-  }
-  .related-heading {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin: 0 0 0.5rem;
-  }
-  .related-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
+  .related-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 2.5rem; margin: 0; padding: 0; list-style: none; }
   .related-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    min-height: 24px;
-    padding: 0.3rem 0.65rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
+    display: block;
+    height: 100%;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    line-height: 1.5;
     color: var(--text-secondary);
-    transition: background 0.15s;
+    text-decoration: none;
   }
-  .related-link:hover { background: var(--bg-card); }
-  .related-evidence {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-  }
-  .related-relation {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
+  .related-name { display: block; font-size: 1rem; color: var(--text-primary); }
+  .related-link:hover .related-name { text-decoration: underline; text-underline-offset: 3px; }
+  .related-relation + .related-evidence::before { content: ' · '; }
+  .related-explore { margin: 0.75rem 0 0; font-size: 0.9375rem; }
+  .related-explore a { display: inline-block; min-height: 24px; color: var(--text-primary); text-underline-offset: 4px; }
 </style>

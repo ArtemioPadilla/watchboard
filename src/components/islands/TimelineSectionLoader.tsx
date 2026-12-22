@@ -1,11 +1,10 @@
 /**
- * Thin loader for the timeline: it renders the section header server-side
- * and fetches the eras from the dashboard payload on mount, instead of
- * receiving the whole timeline as inline props (~2 MB of HTML on
- * /iran-conflict/, review 2026-12 F-01). The payload request is shared with
- * the map and the mobile shell (tracker-data-client.ts).
+ * Thin loader for the timeline: it fetches the eras from the dashboard
+ * payload on mount instead of receiving the whole timeline as inline props
+ * (~2 MB of HTML on /iran-conflict/, review 2026-12 F-01). The request is
+ * shared with the map (tracker-data-client.ts); the page draws the heading.
  */
-import { lazy, Suspense, type CSSProperties } from 'react';
+import { lazy, Suspense } from 'react';
 import { t, type Locale } from '../../i18n/translations';
 import { useTrackerData } from './shared/useTrackerData';
 
@@ -20,26 +19,11 @@ interface Props {
   allEnglish?: boolean;
 }
 
-const noteStyle: CSSProperties = {
-  minHeight: 160,
-  margin: 0,
-  padding: '1rem 0',
-  color: 'var(--text-muted)',
-  fontFamily: "'JetBrains Mono', monospace",
-  fontSize: '0.75rem',
-};
-
 function Placeholder({ locale, error }: { locale: Locale; error: boolean }) {
   return (
-    <section className="section" id="sec-timeline" aria-busy={!error}>
-      <div className="section-header">
-        <span className="section-num">01</span>
-        <h2 className="section-title">{t('timeline.title', locale)}</h2>
-      </div>
-      <p style={noteStyle} role={error ? 'alert' : undefined}>
-        {error ? t('trackerData.loadError', locale) : t('timeline.loading', locale)}
-      </p>
-    </section>
+    <p className="topic-map-note" role={error ? 'alert' : undefined} aria-busy={!error}>
+      {t(error ? 'trackerData.loadError' : 'timeline.loading', locale)}
+    </p>
   );
 }
 

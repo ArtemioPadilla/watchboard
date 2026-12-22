@@ -43,7 +43,6 @@ export interface ReaderEvents {
   push_subscribed: { trackers: number };
   // Maps, timelines, home.
   home_map_reached: Record<string, never>;
-  military_tab_switched: { tab_id: string };
   timeline_event_expanded: { event_title: string; year: string };
   map_filter_toggled: { category: string };
   map_point_selected: { category: string };

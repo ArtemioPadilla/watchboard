@@ -1,0 +1,83 @@
+---
+/**
+ * What changed in the topic: its newest events with the day and who published
+ * each. In English a row opens the event's page; in the other languages, which
+ * have no event pages, it opens in place with its text and sources.
+ */
+import type { Locale } from '../../i18n/translations';
+import { tierClass } from '../../lib/tier-utils';
+import { fold, rowDay, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type LatestRow } from '../../lib/topic-view';
+
+interface Props { rows: LatestRow[]; locale: Locale }
+
+const { rows, locale } = Astro.props;
+const w = TOPIC_TEXT[locale];
+const { first, rest } = fold(rows, VISIBLE_ROWS.latest);
+const now = new Date();
+const day = (iso: string) => rowDay(iso, locale, now);
+const groups = [first, rest].filter((g) => g.length > 0);
+---
+<section class="topic-latest" id={SECTION_ANCHOR.latest} aria-labelledby="topic-latest-heading" data-testid="topic-latest">
+  <h2 id="topic-latest-heading">{sectionName('latest', [], locale).label}</h2>
+  {rows.length === 0 && <p>{w.latestNone}</p>}
+  {groups.map((group, i) => {
+    const list = (
+      <ol>
+        {group.map((r) => (
+          <li data-event-id={r.id}>
+            {r.href ? (
+              <a href={r.href} class="tl-row">
+                <time datetime={r.day}>{day(r.day)}</time>
+                <span class="tl-text"><span class="tl-row-title">{r.title}</span>
+                  <span class="tl-by">{r.publisher}{r.unverified && <Fragment>{r.publisher && ' · '}<span class="tl-unsure" title={w.unverifiedTitle}>{w.unverified}</span></Fragment>}</span></span>
+              </a>
+            ) : (
+              <details>
+                <summary class="tl-row">
+                  <time datetime={r.day}>{day(r.day)}</time>
+                  <span class="tl-text"><span class="tl-row-title" lang={r.lang}>{r.title}</span>
+                    <span class="tl-by">{r.publisher}{r.unverified && <Fragment>{r.publisher && ' · '}<span class="tl-unsure" title={w.unverifiedTitle}>{w.unverified}</span></Fragment>}</span></span>
+                </summary>
+                <div class="tl-open">
+                  <p lang={r.lang}>{r.detail}</p>
+                  <p class="tl-sources">{w.sources}: {r.sources.map((s, j) => <Fragment>{j > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}<span class={`tl-tier ${tierClass(s.tier)}`}> ({w.tier} {s.tier})</span></Fragment>)}</p>
+                </div>
+              </details>
+            )}
+          </li>
+        ))}
+      </ol>
+    );
+    return i === 0 && first.length > 0 ? list : <details class="topic-more"><summary>{w.more(group.length)}</summary>{list}</details>;
+  })}
+</section>
+
+<style>
+  .topic-latest h2 { margin: 0 0 0.35rem; }
+  .topic-latest ol { list-style: none; margin: 0; padding: 0; }
+  .topic-latest li { border-top: 1px solid var(--border); }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    color: var(--text-primary);
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+  }
+  .tl-row::-webkit-details-marker { display: none; }
+  .tl-row time { padding-top: 0.1rem; font-size: 0.875rem; color: var(--text-secondary); }
+  .tl-row-title { display: block; font-size: 1rem; line-height: 1.4; }
+  a.tl-row:hover .tl-row-title, summary.tl-row:hover .tl-row-title { text-decoration: underline; text-underline-offset: 3px; }
+  .tl-by { display: block; margin-top: 0.15rem; font-size: 0.8125rem; color: var(--text-secondary); }
+  .tl-unsure { color: var(--accent-amber); }
+  .tl-open { padding: 0 0 0.9rem 4.75rem; font-size: 0.9375rem; line-height: 1.6; color: var(--text-secondary); }
+  .tl-open p { margin: 0 0 0.5rem; }
+  .tl-sources { font-size: 0.8125rem; }
+  .tl-sources a { color: inherit; }
+  @media (max-width: 480px) {
+    .tl-row { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.6rem; }
+    .tl-open { padding-left: 0; }
+  }
+</style>

@@ -11,14 +11,6 @@ body:has(.globe-wrapper) {
   background: #000;
 }
 
-body:has(.globe-wrapper) .site-header {
-  display: none;
-}
-
-body:has(.globe-wrapper) .tooltip {
-  display: none;
-}
-
 /* Back link */
 .globe-back-link {
   color: var(--text-primary, #e8e9ed);
@@ -967,13 +959,6 @@ body:has(.globe-wrapper) .tooltip {
   /* Info panel — auto width inside hidden right slot */
   .globe-info-panel {
     width: auto;
-  }
-
-  /* The feedback button floats over the bottom sheet here and covered the
-     About link (axe target-size: "partially obscured", A8). The full-screen
-     globe has no free corner for it; every other page keeps it. */
-  .feedback-fab {
-    display: none !important;
   }
 
   /* Back + About links visible on mobile */

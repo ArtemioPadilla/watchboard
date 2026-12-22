@@ -1,0 +1,252 @@
+/**
+ * topic-view.ts — what a topic's page says and in what order (plan 2.1): what
+ * is happening, what changed, the map, the figures, then the detail.
+ *
+ * The page used to open with a one-line headline in 13 px type and seven
+ * figures in capitals, and never showed the summary all 139 topics have. On a
+ * phone it was a separate app of four tabs that drew nothing until a file of up
+ * to several megabytes arrived; three of four visits ended there.
+ *
+ * Pure: no I/O. TrackerDashboard.astro and the Topic*.astro blocks draw it.
+ */
+import type { KpiItem, Source } from './schemas';
+import type { NavSection } from './tracker-config';
+import type { FlatEvent } from './timeline-utils';
+import { formatDayMonth, navLabel, type Locale } from '../i18n/translations';
+import { eventPermalink } from './event-slug';
+import { sourceOrigin } from './event-verification';
+import { splitSentences } from './digest-text';
+import { dataDate, isStaleKpi, type Temporal } from './kpi-freshness';
+import { selectLatestEvents } from './latest-events';
+import { outletName } from './outlet-name';
+import { fallbackTextLang } from './text-lang';
+
+/** The blocks of the page, in the order it shows them. */
+export const TOPIC_SECTIONS = ['latest', 'map', 'figures', 'timeline', 'casualties', 'economic', 'claims', 'political', 'military'] as const;
+export type TopicSection = (typeof TOPIC_SECTIONS)[number];
+
+/** Element ids: links across the site and in shared addresses already use them. */
+export const SECTION_ANCHOR: Record<TopicSection, string> = {
+  latest: 'sec-latest', map: 'sec-map', figures: 'sec-figures', timeline: 'sec-timeline', casualties: 'sec-humanitarian',
+  economic: 'sec-economic', claims: 'sec-contested', political: 'sec-political', military: 'sec-military',
+};
+
+const NAMES: Record<Locale, Record<TopicSection, string>> = {
+  en: { latest: 'What changed', map: 'Map', figures: 'The figures', timeline: 'Timeline', casualties: 'Human toll', economic: 'Economy', claims: 'What is disputed', political: 'Who is who', military: 'Military operations' },
+  es: { latest: 'Qué cambió', map: 'Mapa', figures: 'Las cifras', timeline: 'Cronología', casualties: 'Costo humano', economic: 'Economía', claims: 'Qué se discute', political: 'Quién es quién', military: 'Operaciones militares' },
+  fr: { latest: 'Ce qui a changé', map: 'Carte', figures: 'Les chiffres', timeline: 'Chronologie', casualties: 'Bilan humain', economic: 'Économie', claims: 'Ce qui est contesté', political: 'Qui est qui', military: 'Opérations militaires' },
+  pt: { latest: 'O que mudou', map: 'Mapa', figures: 'Os números', timeline: 'Cronologia', casualties: 'Custo humano', economic: 'Economia', claims: 'O que se discute', political: 'Quem é quem', military: 'Operações militares' },
+};
+
+export const TOPIC_TEXT = {
+  en: {
+    sections: 'Sections of this page', readMore: 'Read the rest', more: (n: number) => `Show ${n} more`, sources: 'Sources',
+    tier: 'tier', doubt: { yes: 'disputed', heavily: 'heavily disputed', partial: 'partly disputed', evolving: 'still changing' }, unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources', asOf: 'Checked', source: 'Source', disputed: 'Disputed figure', why: 'Source and notes', globe: 'Open in 3D', about: 'About this topic',
+    state: { open: 'Ongoing', paused: 'Paused', closed: 'Historical' }, latestNone: 'Nothing recorded yet.',
+  },
+  es: {
+    sections: 'Secciones de esta página', readMore: 'Leer el resto', more: (n: number) => `Ver ${n} más`, sources: 'Fuentes',
+    tier: 'nivel', doubt: { yes: 'en disputa', heavily: 'muy disputada', partial: 'disputada en parte', evolving: 'aún cambia' }, unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes', asOf: 'Revisado', source: 'Fuente', disputed: 'Cifra en disputa', why: 'Fuente y notas', globe: 'Abrir en 3D', about: 'Acerca de este tema',
+    state: { open: 'En curso', paused: 'En pausa', closed: 'Histórico' }, latestNone: 'Todavía no hay nada registrado.',
+  },
+  fr: {
+    sections: 'Sections de cette page', readMore: 'Lire la suite', more: (n: number) => `Afficher ${n} de plus`, sources: 'Sources',
+    tier: 'niveau', doubt: { yes: 'contesté', heavily: 'très contesté', partial: 'contesté en partie', evolving: 'évolue encore' }, unverified: 'Non vérifié', unverifiedTitle: 'Événement majeur sans source de niveau 1-2 ni deux sources indépendantes', asOf: 'Vérifié', source: 'Source', disputed: 'Chiffre contesté', why: 'Source et notes', globe: 'Ouvrir en 3D', about: 'À propos de ce sujet',
+    state: { open: 'En cours', paused: 'En pause', closed: 'Historique' }, latestNone: 'Rien d’enregistré pour l’instant.',
+  },
+  pt: {
+    sections: 'Seções desta página', readMore: 'Ler o resto', more: (n: number) => `Mostrar mais ${n}`, sources: 'Fontes',
+    tier: 'nível', doubt: { yes: 'contestado', heavily: 'muito contestado', partial: 'contestado em parte', evolving: 'ainda muda' }, unverified: 'Não verificado', unverifiedTitle: 'Evento de alto impacto sem uma fonte de nível 1-2 nem duas fontes independentes', asOf: 'Verificado', source: 'Fonte', disputed: 'Número contestado', why: 'Fonte e notas', globe: 'Abrir em 3D', about: 'Sobre este tema',
+    state: { open: 'Em curso', paused: 'Em pausa', closed: 'Histórico' }, latestNone: 'Ainda não há nada registrado.',
+  },
+} as const satisfies Record<Locale, unknown>;
+
+const DOMAINS: Record<Locale, Record<string, string>> = {
+  en: { conflict: 'Conflict', security: 'Security', governance: 'Government', disaster: 'Disaster', 'human-rights': 'Human rights', science: 'Science', space: 'Space', economy: 'Economy', culture: 'Culture', history: 'History' },
+  es: { conflict: 'Conflicto', security: 'Seguridad', governance: 'Gobierno', disaster: 'Desastre', 'human-rights': 'Derechos humanos', science: 'Ciencia', space: 'Espacio', economy: 'Economía', culture: 'Cultura', history: 'Historia' },
+  fr: { conflict: 'Conflit', security: 'Sécurité', governance: 'Gouvernance', disaster: 'Catastrophe', 'human-rights': 'Droits humains', science: 'Science', space: 'Espace', economy: 'Économie', culture: 'Culture', history: 'Histoire' },
+  pt: { conflict: 'Conflito', security: 'Segurança', governance: 'Governo', disaster: 'Desastre', 'human-rights': 'Direitos humanos', science: 'Ciência', space: 'Espaço', economy: 'Economia', culture: 'Cultura', history: 'História' },
+};
+const TOPIC_WORD: Record<Locale, string> = { en: 'Topic', es: 'Tema', fr: 'Sujet', pt: 'Tema' };
+export const domainName = (domain: string | undefined, locale: Locale): string => DOMAINS[locale][domain ?? ''] ?? TOPIC_WORD[locale];
+
+/** `navSections` ids, as the topics write them (with and without `sec-`). */
+const NAV_ID: Record<string, TopicSection> = {
+  timeline: 'timeline', map: 'map', kpis: 'figures', military: 'military', humanitarian: 'casualties', casualties: 'casualties',
+  economic: 'economic', contested: 'claims', claims: 'claims', political: 'political',
+};
+/** Labels that say nothing the page's own name does not: a topic keeps only the ones it chose ("Members", "Discography"). */
+const USUAL = new Set(['timeline', 'map', 'global map', 'overview', 'key figures', 'figures', 'actors', 'political', 'politics', 'humanitarian', 'casualties', 'human cost', 'human toll', 'economic', 'economy', 'contested', 'contested claims', 'claims', 'debates', 'military']);
+
+/** The section a `navSections` id is about. */
+export const navSection = (id: string): TopicSection | undefined => NAV_ID[id.replace(/^sec-/, '')];
+
+export interface SectionName { label: string; /** The topic's own label exists in English only. */ lang?: 'en' }
+
+export function sectionName(section: TopicSection, nav: readonly NavSection[], locale: Locale): SectionName {
+  const own = nav.find((n) => navSection(n.id) === section)?.label;
+  if (!own || USUAL.has(own.toLowerCase())) return { label: NAMES[locale][section] };
+  const label = navLabel(own, locale);
+  return { label, ...(locale === 'en' || label !== own ? {} : { lang: 'en' as const }) };
+}
+
+/** HTML entities and tags some opening texts still carry. */
+export const plain = (s: string): string => s
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&middot;/g, '\u00B7').replace(/&amp;/g, '&')
+  .replace(/\s{2,}/g, ' ').trim();
+
+/**
+ * The first whole sentences of a text up to `max` characters, and what is left.
+ * One sentence longer than that is cut at a word; a remainder too short to be
+ * worth a click stays with the lead.
+ */
+export function splitLead(text: string, max: number): { lead: string; rest: string } {
+  const all = plain(text);
+  if (all.length <= max * 1.15) return { lead: all, rest: '' };
+  const sentences = splitSentences(all).map((s) => s.trim()).filter(Boolean);
+  let n = 0;
+  let size = 0;
+  while (n < sentences.length && size + sentences[n].length + 1 <= max) size += sentences[n++].length + 1;
+  if (size < max * 0.25) {
+    const cut = all.slice(0, max).replace(/\s+\S*$/, '').replace(/[,;:\s–—-]+$/, '');
+    return { lead: `${cut}…`, rest: `…${all.slice(cut.length).replace(/^[,;:\s]+/, ' ')}` };
+  }
+  const rest = sentences.slice(n).join(' ');
+  return rest.length < 60 ? { lead: all, rest: '' } : { lead: sentences.slice(0, n).join(' '), rest };
+}
+
+const words = (s: string): Set<string> => new Set(plain(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2));
+
+/** The event the opening headline tells, when it is one of the topic's newest: the same title, or nearly the same words. */
+export function headlineEvent<E extends Pick<FlatEvent, 'id' | 'title' | 'resolvedDate'>>(headline: string, events: readonly E[]): E | undefined {
+  const h = words(headline);
+  if (h.size < 3) return undefined;
+  let best: { event: E; share: number } | undefined;
+  for (const event of [...events].sort((a, b) => b.resolvedDate.localeCompare(a.resolvedDate)).slice(0, 60)) {
+    const w = words(event.title);
+    const shared = [...h].filter((x) => w.has(x)).length;
+    const share = shared / Math.max(h.size, w.size, 1);
+    if (share >= 0.7 && (!best || share > best.share)) best = { event, share };
+  }
+  return best?.event;
+}
+
+export interface LatestRow {
+  id: string;
+  day: string;
+  title: string;
+  lang?: string;
+  /** The event's page. Absent where the page has no version in this language: the row opens in place. */
+  href?: string;
+  detail?: string;
+  /** Who stands behind it, best tier first: "Reuters" or "Reuters +2". */
+  publisher?: string;
+  sources: Pick<Source, 'name' | 'url' | 'tier'>[];
+  unverified: boolean;
+}
+
+function publisherOf(sources: LatestRow['sources']): string | undefined {
+  const byOrigin = new Map<string, { name: string; tier: number }>();
+  for (const s of sources) {
+    const key = sourceOrigin(s) ?? s.name;
+    const had = byOrigin.get(key);
+    if (!had || s.tier < had.tier) byOrigin.set(key, { name: outletName(s.name), tier: s.tier });
+  }
+  const list = [...byOrigin.values()].sort((a, b) => a.tier - b.tier);
+  return list.length ? `${list[0].name}${list.length > 1 ? ` +${list.length - 1}` : ''}` : undefined;
+}
+
+/**
+ * What changed: the newest events, without the one the headline above already
+ * tells. Dates, not "3 hours ago": the page is built once and read for hours.
+ */
+export function latestRows(events: readonly FlatEvent[], o: { slug: string; locale: Locale; basePath: string; except?: string; english?: ReadonlySet<string> }): LatestRow[] {
+  const newest = selectLatestEvents([...events]);
+  const list = newest.length > 3 ? newest.filter((e) => e.id !== o.except) : newest;
+  return list.map((e) => ({
+    id: e.id,
+    day: e.resolvedDate,
+    title: e.title,
+    ...(o.locale !== 'en' && o.english?.has(e.id) ? { lang: 'en' } : {}),
+    ...(o.locale === 'en' ? { href: eventPermalink(o.slug, e.resolvedDate, e.id, o.basePath) } : { detail: e.detail }),
+    publisher: publisherOf(e.sources),
+    sources: e.sources,
+    unverified: e.status === 'unverified',
+  }));
+}
+
+/** "21 Dec", and the year once it is not this one. */
+export function rowDay(iso: string, locale: Locale, now: Date): string {
+  return (iso.startsWith(`${now.getUTCFullYear()}-`) ? formatDayMonth(iso, locale) : dataDate(iso, locale)) ?? iso;
+}
+
+export interface FigureView {
+  id: string;
+  label: string;
+  value: string;
+  /** How much room the value needs: a figure, a phrase or a sentence (KPI values go up to 80 characters). */
+  size: 'l' | 'm' | 's';
+  trend?: 'up' | 'down';
+  /** `value` and `change` are never translated (translation-fields.ts): a localized page says which words are English. */
+  valueLang?: string;
+  /** What changed, in a line. */
+  change?: string;
+  changeLang?: string;
+  /** The rest of a long change, and the note on it. */
+  changeRest?: string;
+  changeNote?: string;
+  date?: string;
+  old: boolean;
+  source?: string;
+  note?: string;
+}
+
+const CHANGE_LEAD = 110;
+/** English words in a field that is served as written: "+1,299 ha" has none, "Blockade reinstated" does. */
+const asWritten = (text: string, locale: Locale) => /[a-z]{3,}/.test(text) ? fallbackTextLang(text, locale, true) : undefined;
+
+export function figureViews(kpis: readonly KpiItem[], o: { now: Date; temporal: Temporal; locale: Locale }): FigureView[] {
+  return kpis.map((k) => {
+    const value = String(k.value);
+    const d = k.deltaDetail;
+    const full = k.delta || (d && d.value !== 0 ? `${d.value > 0 && d.direction !== 'down' ? '+' : ''}${d.value.toLocaleString(o.locale === 'es' ? 'es-MX' : o.locale)} / ${d.period}` : undefined);
+    const { lead: change, rest: changeRest } = splitLead(full ?? '', CHANGE_LEAD);
+    const valueLang = asWritten(value, o.locale);
+    const changeLang = asWritten(full ?? '', o.locale);
+    const date = k.dayCounter ? undefined : dataDate(k.lastUpdated, o.locale) ?? undefined;
+    return {
+      id: k.id,
+      label: k.label,
+      value,
+      size: value.length <= 12 ? 'l' : value.length <= 30 ? 'm' : 's',
+      ...(k.trend === 'up' || k.trend === 'down' ? { trend: k.trend } : {}),
+      ...(valueLang ? { valueLang } : {}),
+      ...(change ? { change } : {}),
+      ...(changeLang ? { changeLang } : {}),
+      ...(changeRest ? { changeRest } : {}),
+      ...(change && k.deltaNote ? { changeNote: k.deltaNote } : {}),
+      ...(date ? { date } : {}),
+      old: isStaleKpi(k, o.now, o.temporal) && !!date,
+      ...(k.source ? { source: k.source } : {}),
+      ...(k.contested && k.contestNote ? { note: k.contestNote } : {}),
+    };
+  });
+}
+
+/** The blocks this topic has something to show in, in page order. */
+export function topicSections(has: Partial<Record<TopicSection, boolean>>): TopicSection[] {
+  return TOPIC_SECTIONS.filter((s) => has[s]);
+}
+
+/** Rows a long section shows before "Show N more". */
+export const VISIBLE_ROWS = { latest: 5, figures: 8, casualties: 5, economic: 6, claims: 4, political: 6, military: 5 } as const;
+/** Characters of the opening summary and of a person's role before the rest folds. */
+export const SUMMARY_LEAD = 520;
+export const ROLE_LEAD = 180;
+export const NOTE_LEAD = 220;
+
+/** The first rows, and the rest: never a "show 1 more". */
+export function fold<T>(rows: readonly T[], visible: number): { first: T[]; rest: T[] } {
+  return rows.length <= visible + 1 ? { first: [...rows], rest: [] } : { first: rows.slice(0, visible), rest: rows.slice(visible) };
+}

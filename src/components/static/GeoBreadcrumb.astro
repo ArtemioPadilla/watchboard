@@ -29,7 +29,7 @@ for (let i = 0; i < geoPath.length; i++) {
 ---
 
 <nav class="geo-breadcrumb" aria-label="Geographic location">
-  <span class="geo-pin">📍</span>
+  <span>More from this place:</span>
   {segments.map((seg, i) => (
     <>
       {i > 0 && <span class="geo-sep">›</span>}
@@ -42,24 +42,11 @@ for (let i = 0; i < geoPath.length; i++) {
   .geo-breadcrumb {
     display: flex;
     align-items: center;
-    gap: 4px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.7rem;
-    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    padding-top: 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
   }
-  .geo-pin {
-    font-size: 0.75rem;
-  }
-  .geo-sep {
-    color: var(--text-muted);
-  }
-  .geo-link {
-    color: var(--accent-blue, #58a6ff);
-    text-decoration: none;
-    transition: opacity 0.15s;
-  }
-  .geo-link:hover {
-    opacity: 0.8;
-    text-decoration: underline;
-  }
+  .geo-link { display: inline-block; min-height: 24px; color: var(--text-primary); text-underline-offset: 4px; }
 </style>

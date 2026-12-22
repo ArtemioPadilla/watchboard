@@ -11,6 +11,7 @@
  *
  * Pure: no I/O. EventPage.astro draws it; event-page-node.ts loads the data.
  */
+import { outletName } from './outlet-name';
 import type { Source, TimelineEvent } from './schemas';
 import { effectiveTier, READ_FAILURE, sourceOrigin } from './event-verification';
 import { splitSentences } from './digest-text';
@@ -60,8 +61,6 @@ export interface Sourcing {
   sentence: string;
 }
 
-/** "Kyiv Independent (Bluesky)" and "Infobae (EFE)" name the outlet first. */
-const outletName = (name: string): string => name.replace(/\s*\((?:Bluesky|Telegram|X|Twitter|aggregat[^)]*|via [^)]*)\)\s*$/i, '').trim();
 
 const join = (names: string[], locale: EventLocale): string => {
   try { return new Intl.ListFormat(locale === 'es' ? 'es-MX' : 'en-US', { type: 'conjunction' }).format(names); } catch { return names.join(', '); }

@@ -1,80 +1,81 @@
 import { test, expect, devices, type Page } from '@playwright/test';
 import { TOUR_DONE } from './helpers/hydration';
 
-test.describe('Tracker Page', () => {
-  test('iran-conflict page loads with hero headline', async ({ page }) => {
+// Plan 2.1: one page for every screen. What is happening and what changed come
+// first, in plain sentences; the map, the figures and the detail follow.
+test.describe("A topic's page", () => {
+  test('opens with its name, the headline, the summary and what changed', async ({ page }) => {
     await page.goto('./iran-conflict/');
-
-    // The page should have a hero headline
-    const headline = page.locator('.hero-kpi-headline');
-    await expect(headline).toBeVisible();
-    await expect(headline).not.toBeEmpty();
-
-    // The header should show the operation name
-    const header = page.locator('.site-header');
-    await expect(header).toBeVisible();
+    // Scoped to the page: under `astro dev` the dev toolbar adds its own <h1>s.
+    await expect(page.locator('main h1')).toBeVisible();
+    for (const block of ['.topic-headline', '.topic-summary > p', '#sec-latest h2']) await expect(page.locator(block)).toHaveText(/\S/);
+    const rows = page.locator('#sec-latest [data-event-id]:visible');
+    expect(await rows.count()).toBeGreaterThan(2);
+    await expect(rows.first().locator('time')).toHaveText(/\S/);
+    await expect(rows.first().locator('a')).toHaveAttribute('href', /\/iran-conflict\/events\/\d{4}-\d{2}-\d{2}-/);
   });
 
-  test('KPI strip shows values', async ({ page }) => {
+  test('each figure says what it is, and its source on a press', async ({ page }) => {
     await page.goto('./iran-conflict/');
-
-    // KPI items should be visible in the hero section
-    const kpiItems = page.locator('.hero-kpi-item');
-    const count = await kpiItems.count();
-    expect(count).toBeGreaterThan(0);
-
-    // Each KPI should have a label and a value
-    const firstKpi = kpiItems.first();
-    const label = firstKpi.locator('.hero-kpi-label');
-    const value = firstKpi.locator('.hero-kpi-value');
-    await expect(label).toBeVisible();
-    await expect(value).toBeVisible();
-    await expect(value).not.toBeEmpty();
+    const figures = page.locator('#sec-figures .fig:visible');
+    expect(await figures.count()).toBeGreaterThan(0);
+    await expect(figures.first().locator('.fig-label')).toHaveText(/\S/);
+    await expect(figures.first().locator('.fig-value')).toHaveText(/\S/);
+    const more = figures.locator('.fig-more').first();
+    await more.locator('summary').click();
+    await expect(more.locator('p').last()).toBeVisible();
   });
 
-  test('navigation links work (About, Globe)', async ({ page }) => {
-    await page.goto('./iran-conflict/');
-
-    // Header nav should have About and Globe links
-    const aboutLink = page.locator('.about-nav-btn');
-    await expect(aboutLink).toBeVisible();
-    await expect(aboutLink).toContainText('About');
-
-    const globeLink = page.locator('.globe-nav-btn');
-    await expect(globeLink).toBeVisible();
-    await expect(globeLink).toContainText('3D Globe');
-
-    // Verify the href values are correct
-    const aboutHref = await aboutLink.getAttribute('href');
-    // Base-agnostic on purpose: these were pinned to '/watchboard/...' from the
-    // days of a GitHub Pages subpath, and astro.config.mjs has had `base: '/'`
-    // for long enough that this spec was parked as "not known to pass" rather
-    // than fixed. Matching the tail survives the next base change too.
-    expect(aboutHref).toMatch(/\/iran-conflict\/about\/$/);
-
-    const globeHref = await globeLink.getAttribute('href');
-    expect(globeHref).toMatch(/\/iran-conflict\/globe\/$/);
+  test('the bar of sections goes where it says and marks where the reader is', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./iran-conflict/', { waitUntil: 'load' });
+    const bar = page.locator('.topic-bar');
+    const link = bar.locator('a[href="#sec-contested"]');
+    await link.click();
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('sec-contested')!.getBoundingClientRect().top))).toBeLessThan(200);
+    // Stuck to the top, still there to go somewhere else.
+    await expect(bar).toBeInViewport();
+    await expect(link).toHaveAttribute('aria-current', 'true');
+    await expect(bar.locator('[aria-current]')).toHaveCount(1);
   });
 
-  test('/es/iran-conflict/ loads Spanish version', async ({ page }) => {
+  test('an address of the old page still arrives at its section', async ({ page }) => {
+    await page.goto('./iran-conflict/#economic', { waitUntil: 'load' });
+    await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('sec-economic')!.getBoundingClientRect().top))).toBeLessThan(200);
+  });
+
+  test('links its page about itself and the globe', async ({ page }) => {
+    await page.goto('./iran-conflict/');
+    await expect(page.locator('.topic-about a')).toHaveAttribute('href', /\/iran-conflict\/about\/$/);
+    await expect(page.locator('a.topic-globe-link')).toHaveAttribute('href', /\/iran-conflict\/globe\/$/);
+  });
+
+  test('/es/iran-conflict/ speaks Spanish whatever the browser does (review 2026-12, T-05)', async ({ page }) => {
     await page.goto('./es/iran-conflict/');
-
-    // The page should load successfully with a hero headline
-    const headline = page.locator('.hero-kpi-headline');
-    await expect(headline).toBeVisible();
-    await expect(headline).not.toBeEmpty();
-
-    // The header should still be present
-    const header = page.locator('.site-header');
-    await expect(header).toBeVisible();
-
-    // ...and speak Spanish whatever the browser does (review 2026-12, T-05):
-    // the nav came from tracker.json in English and About was swapped in only
-    // for readers who had used the language switcher.
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    await expect(page.locator('.about-nav-btn')).toHaveText('Acerca de');
-    await expect(page.locator('.header-nav')).toContainText('Cronología');
-    await expect(page.locator('.header-nav')).not.toContainText('Timeline');
+    await expect(page.locator('.topic-headline')).toHaveText(/\S/);
+    await expect(page.locator('.topic-bar')).toContainText('Cronología');
+    await expect(page.locator('.topic-bar')).not.toContainText('Timeline');
+    await expect(page.locator('#sec-latest h2')).toHaveText('Qué cambió');
+    // There are no Spanish event pages: a row opens in place, with its sources.
+    const row = page.locator('#sec-latest [data-event-id] details').first();
+    await row.locator('summary').click();
+    await expect(row.locator('.tl-sources')).toContainText(/nivel [1-4]/);
+  });
+
+  // Sections used to start at opacity 0 until a script saw them; the tall ones
+  // never qualified and stayed blank (round-3 web audit). Now everything is in
+  // the HTML as the reader gets it.
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+    test('every section is there to read', async ({ page }) => {
+      await page.goto('./iran-conflict/');
+      const blank = await page.locator('main .topic-section, #sec-latest, .topic-now').evaluateAll((els) => els
+        .filter((el) => getComputedStyle(el).opacity !== '1' || el.getBoundingClientRect().height < 40 || !(el as HTMLElement).innerText.trim())
+        .map((el) => el.id || el.className));
+      expect(blank).toEqual([]);
+      expect(await page.locator('main .topic-section').count()).toBeGreaterThan(8);
+    });
   });
 });
 
@@ -104,58 +105,6 @@ async function overflow(page: Page) {
     return { innerWidth: window.innerWidth, scrollWidth: document.documentElement.scrollWidth, wide };
   }, deviceWidth);
 }
-
-// Round-3 web audit: `.fade-in` starts at opacity 0 and the observer asked
-// for 8 % of the element, which a section taller than ~9,500 px can never
-// reach: on desktop the humanitarian, economic and political sections of
-// /iran-conflict/ were blank for every reader.
-test.describe('fade-in sections are revealed on desktop', () => {
-  test.use({ viewport: { width: 1280, height: 800 } });
-
-  for (const path of ['./iran-conflict/', './gaza-war/', './es/iran-conflict/']) {
-    test(`${path}: no section is left invisible after scrolling the page`, async ({ page }) => {
-      await page.addInitScript(TOUR_DONE);
-      await page.goto(path);
-      const total = await page.locator('.fade-in').count();
-      expect(total, 'the page has fade-in sections to check').toBeGreaterThan(0);
-      // Stop at each section, as a reader does, and wait for it to show. (A
-      // scripted sweep through the page is no test: on a loaded runner the
-      // browser paints few frames during it, and the observer only looks at
-      // paint time.)
-      const hidden: string[] = [];
-      for (let i = 0; i < total; i++) {
-        const el = page.locator('.fade-in').nth(i);
-        // display:none subtrees (the other viewport's layout) are not what a reader sees.
-        if (!(await el.evaluate((n) => (n as HTMLElement).offsetParent !== null))) continue;
-        await el.evaluate((n) => n.scrollIntoView({ block: 'start' }));
-        const shown = await expect.poll(
-          () => el.evaluate((n) => n.classList.contains('visible')),
-          { timeout: 5_000 },
-        ).toBe(true).then(() => true, () => false);
-        if (!shown) {
-          hidden.push(await el.evaluate((n) => `${n.id || n.className} (${Math.round(n.getBoundingClientRect().height)} px tall)`));
-        }
-      }
-      expect(hidden).toEqual([]);
-    });
-  }
-
-  // The animation must not decide whether the content is readable: with no
-  // JavaScript (or a reveal script that failed to load) nothing may stay at
-  // opacity 0.
-  test.describe('without JavaScript', () => {
-    test.use({ javaScriptEnabled: false });
-
-    test('every section is visible as rendered', async ({ page }) => {
-      await page.goto('./iran-conflict/');
-      const opacities = await page.locator('.fade-in').evaluateAll((els) => els
-        .filter((n) => (n as HTMLElement).offsetParent !== null)
-        .map((n) => `${n.id || n.className}:${getComputedStyle(n).opacity}`));
-      expect(opacities.length).toBeGreaterThan(0);
-      expect(opacities.filter((o) => !o.endsWith(':1'))).toEqual([]);
-    });
-  });
-});
 
 test.describe('no horizontal overflow at 412 px (Pixel 7)', () => {
   test.use(PIXEL_7);

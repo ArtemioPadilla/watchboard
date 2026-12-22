@@ -1,13 +1,16 @@
 ---
+/** The economy: each figure with what changed, when and by whose count; a curve only from dated, sourced values (plan 0.2). */
 import type { EconItem } from '../../lib/schemas';
 import { generateSparkline } from '../../lib/map-utils';
 import { t, tf, type Locale } from '../../i18n/translations';
 import { dataDate, isOldRow } from '../../lib/kpi-freshness';
 import { fallbackLang } from '../../lib/fallback-lang';
 import { seriesDateLabel } from '../../lib/evidence';
+import { fold, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
 interface Props {
   econ: EconItem[];
+  title?: SectionName;
   /** Page locale for the section's own labels (data text is already localized). */
   locale?: Locale;
   /** The rows came from the English file on a localized page: mark them `lang="en"` (fallback-lang.ts). */
@@ -16,52 +19,59 @@ interface Props {
   live?: boolean;
 }
 
-const { econ, locale = 'en', english = false, live = false } = Astro.props;
+const { econ, locale = 'en', title = sectionName('economic', [], locale), english = false, live = false } = Astro.props;
 const now = new Date();
 const own = fallbackLang(locale, english) ? locale : undefined;
+const { first, rest } = fold(econ, VISIBLE_ROWS.economic);
 ---
-<section class="section fade-in" id="sec-economic">
-  <div class="section-header">
-    <span class="section-num">05</span>
-    <h2 class="section-title">{t('section.economicImpact', locale)}</h2>
-  </div>
-  <div class="econ-grid" lang={fallbackLang(locale, english)}>
-    {econ.map(e => {
-      const svgPoints = e.series && e.seriesSource ? generateSparkline(e.series.map((p) => p.value), 200, 50) : null;
-      return (
-        <div class="econ-card">
-          <div class="econ-header">
-            <span class="econ-label">{e.label}</span>
-            <span class={`econ-change ${e.direction}`}>{e.direction === 'up' ? '▲' : '▼'} {e.change}</span>
-          </div>
-          <div class="econ-value" style={`color:${e.color}`}>{e.value}</div>
-          <div class="econ-source"><span lang={own}>{t('casualties.source', locale)}:</span> {e.source}{dataDate(e.lastUpdated, locale) && <> · <span class:list={['row-date', { old: isOldRow(e.lastUpdated, now, live) }]} lang={own}>{tf('data.asOf', locale, { date: dataDate(e.lastUpdated, locale)! })}</span></>}</div>
-          {svgPoints && (
-            <figure class="econ-curve">
-              <svg class="sparkline" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true">
-                <polygon class="area" points={`${svgPoints} 200,50 0,50`} fill={e.color} />
-                <polyline points={svgPoints} stroke={e.color} />
-              </svg>
-              <figcaption>
-                <span class="econ-curve-ends"><span>{e.series![0].value} · {seriesDateLabel(e.series![0].date, locale)}</span><span>{e.series!.at(-1)!.value} · {seriesDateLabel(e.series!.at(-1)!.date, locale)}</span></span>
-                <a href={e.seriesSource!.url} rel="noopener nofollow" target="_blank">{e.seriesSource!.name}</a>
-              </figcaption>
-            </figure>
-          )}
-        </div>
-      );
-    })}
-  </div>
+<section class="topic-section" id={SECTION_ANCHOR.economic}>
+  <h2 lang={title.lang}>{title.label}</h2>
+  {[first, rest].filter((g) => g.length > 0).map((group, i) => {
+    const grid = (
+      <div class="econ-grid" lang={fallbackLang(locale, english)}>
+        {group.map((e) => {
+          const svgPoints = e.series && e.seriesSource ? generateSparkline(e.series.map((p) => p.value), 200, 50) : null;
+          const date = dataDate(e.lastUpdated, locale);
+          return (
+            <div class="econ-card">
+              <h3 class="econ-label">{e.label}</h3>
+              <div class="econ-value">{e.value}</div>
+              <div class="econ-change"><span aria-hidden="true">{e.direction === 'up' ? '▲' : '▼'}</span> {e.change}</div>
+              {svgPoints && (
+                <figure class="econ-curve">
+                  <svg class="sparkline" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon points={`${svgPoints} 200,50 0,50`} />
+                    <polyline points={svgPoints} />
+                  </svg>
+                  <figcaption>
+                    <span class="econ-curve-ends"><span>{e.series![0].value} · {seriesDateLabel(e.series![0].date, locale)}</span><span>{e.series!.at(-1)!.value} · {seriesDateLabel(e.series!.at(-1)!.date, locale)}</span></span>
+                    <a href={e.seriesSource!.url} rel="noopener nofollow" target="_blank">{e.seriesSource!.name}</a>
+                  </figcaption>
+                </figure>
+              )}
+              <div class="econ-source"><span lang={own}>{t('casualties.source', locale)}:</span> {e.source}{date && <Fragment> · <span class:list={['row-date', { old: isOldRow(e.lastUpdated, now, live) }]} lang={own}>{tf('data.asOf', locale, { date })}</span></Fragment>}</div>
+            </div>
+          );
+        })}
+      </div>
+    );
+    return i === 0 ? grid : <details class="topic-more"><summary>{TOPIC_TEXT[locale].more(group.length)}</summary>{grid}</details>;
+  })}
 </section>
 
 <style>
-  .econ-source { font-size: 0.7rem; color: var(--text-secondary); }
-  .econ-curve { margin: 0; }
-  .econ-curve figcaption {
-    margin-top: 0.25rem;
-    font-size: 0.7rem;
-    color: var(--text-secondary);
-  }
+  .econ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 2rem; }
+  .econ-card { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 0 1.15rem; border-top: 1px solid var(--border); }
+  .econ-label { margin: 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; color: var(--text-secondary); }
+  .econ-value { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--text-primary); overflow-wrap: anywhere; }
+  .econ-change { font-size: 0.9375rem; line-height: 1.45; color: var(--text-primary); }
+  .econ-source { font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); }
+  .row-date.old { color: var(--accent-amber); }
+  .econ-curve { margin: 0.35rem 0; }
+  .sparkline { display: block; width: 100%; height: 50px; }
+  .sparkline polyline { fill: none; stroke: var(--accent-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .sparkline polygon { fill: var(--accent-blue); opacity: 0.12; }
+  .econ-curve figcaption { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--text-secondary); }
   .econ-curve-ends { display: flex; justify-content: space-between; gap: 0.5rem; }
   .econ-curve a { color: inherit; text-decoration: underline; }
 </style>

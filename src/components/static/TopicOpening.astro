@@ -1,0 +1,126 @@
+---
+/**
+ * The first screen of a topic (plan 2.1): its name, what is happening in plain
+ * sentences and, beside it, what changed. The summary (`heroSubtitle`) existed
+ * in all 139 topics and no computer ever showed it.
+ */
+import type { Meta } from '../../lib/schemas';
+import type { FlatEvent } from '../../lib/timeline-utils';
+import type { Locale } from '../../i18n/translations';
+import ProvenanceBadge from './ProvenanceBadge.astro';
+import FreshnessBadge from '../islands/FreshnessBadge.tsx';
+import TopicAlerts from '../islands/TopicAlerts';
+import TopicLatest from './TopicLatest.astro';
+import { eventPermalink } from '../../lib/event-slug';
+import { fallbackLang } from '../../lib/fallback-lang';
+import { headlineEvent, latestRows, plain, splitLead, SUMMARY_LEAD, TOPIC_TEXT } from '../../lib/topic-view';
+
+interface Props {
+  slug: string;
+  name: string;
+  /** The name has no version in the page's language. */
+  nameLang?: string;
+  meta: Meta;
+  events: FlatEvent[];
+  locale: Locale;
+  basePath: string;
+  /** "Conflict", in the page's language. */
+  domain: string;
+  state: 'open' | 'paused' | 'closed';
+  pausedNote?: string;
+  englishMeta?: boolean;
+  englishEvents: ReadonlySet<string>;
+}
+
+const { slug, name, nameLang, meta, events, locale, basePath, domain, state, pausedNote, englishMeta = false, englishEvents } = Astro.props;
+const w = TOPIC_TEXT[locale];
+const headline = plain(meta.heroHeadline);
+const { lead, rest } = splitLead(meta.heroSubtitle ?? '', SUMMARY_LEAD);
+const told = headlineEvent(headline, events);
+const rows = latestRows(events, { slug, locale, basePath, except: told?.id, english: englishEvents });
+const lang = fallbackLang(locale, englishMeta);
+---
+<div class="topic-opening" id="top">
+  <div class="topic-now">
+    <p class="topic-state" data-state={state}>
+      <span class="topic-domain">{domain}</span>
+      <span class="topic-status" title={pausedNote}>{w.state[state]}</span>
+      <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} closed={state === 'closed'} client:load />
+    </p>
+    <h1 class="topic-name" lang={nameLang}>{name}</h1>
+    <p class="topic-headline" lang={lang}>
+      {told && locale === 'en' ? <a href={eventPermalink(slug, told.resolvedDate, told.id, basePath)}>{headline}</a> : headline}
+    </p>
+    {lead && (
+      <div class="topic-summary" lang={lang}>
+        <p>{lead}</p>
+        {rest && <details class="topic-more"><summary lang={lang ? locale : undefined}>{w.readMore}</summary><p>{rest}</p></details>}
+      </div>
+    )}
+    <p class="topic-provenance"><ProvenanceBadge provenance={meta.provenance} locale={locale} /></p>
+    <p class="topic-about"><a href={`${basePath}${slug}/about/`} hreflang={locale === 'en' ? undefined : 'en'}>{w.about}</a></p>
+  </div>
+  <div class="topic-changed">
+    <TopicLatest rows={rows} locale={locale} />
+    <TopicAlerts trackerSlug={slug} locale={locale} client:idle />
+  </div>
+</div>
+
+<style>
+  .topic-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem 3rem;
+    padding: 1.75rem 0 2rem;
+  }
+  .topic-state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+  .topic-status::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+  [data-state='open'] .topic-status::before { background: var(--accent-green); }
+  [data-state='paused'] .topic-status::before { background: var(--accent-amber); }
+  .topic-status[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+  .topic-name {
+    margin: 0 0 0.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+  .topic-headline {
+    margin: 0 0 0.9rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+    text-wrap: pretty;
+  }
+  .topic-headline a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-light); text-underline-offset: 4px; }
+  .topic-headline a:hover { text-decoration-color: currentColor; }
+  .topic-summary { max-width: 65ch; font-size: 1.0625rem; line-height: 1.65; color: var(--text-secondary); }
+  .topic-summary p { margin: 0; }
+  .topic-summary details p { margin-top: 0.6rem; }
+  .topic-provenance { margin: 1rem 0 0; font-size: 0.875rem; color: var(--text-secondary); }
+  .topic-about { margin: 0.5rem 0 0; font-size: 0.9375rem; }
+  .topic-about a { display: inline-block; min-height: 24px; color: var(--text-primary); text-underline-offset: 4px; }
+  @media (max-width: 860px) {
+    .topic-opening { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 0 1.5rem; }
+    .topic-headline { font-size: 1.15rem; }
+  }
+</style>

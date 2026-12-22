@@ -1,0 +1,137 @@
+/*
+ * The page of a topic (plan 2.1): one document for a computer and a phone.
+ * Blocks draw their own insides (Topic*.astro and the section components);
+ * here is what they share, and the parts of the map that belong to the page.
+ */
+/* The site's body is one screen tall, and a sticky bar leaves with its parent. */
+body:has(> .topic-page) { height: auto; min-height: 100dvh; }
+.topic-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+.topic-page h2 {
+  margin: 0 0 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+.topic-section { padding: 2.25rem 0 0.5rem; }
+/* Under the bar, which is stuck to the top. */
+.topic-page [id^='sec-'] { scroll-margin-top: 60px; }
+#top { scroll-margin-top: 60px; }
+
+/* "Show 12 more", "Read the rest": a link you press, not a bar. */
+.topic-more > summary {
+  width: fit-content;
+  padding: 0.6rem 0;
+  min-height: 24px;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-light);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.topic-more > summary::-webkit-details-marker { display: none; }
+.topic-more > summary:hover { text-decoration-color: currentColor; }
+.topic-more[open] > summary { color: var(--text-secondary); }
+
+.topic-state .freshness-indicator {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+/* Fresh is the normal state: only a late page changes colour. */
+.topic-state .freshness-indicator.fresh { background: none; color: inherit; }
+
+/* The automatic alerts, one line until pressed. */
+.topic-alerts { margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-secondary); }
+.topic-alerts-toggle, .topic-alerts-status { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 32px; }
+.topic-alerts-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent-amber);
+  text-align: left;
+  cursor: pointer;
+}
+.topic-alerts-action { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Map ── */
+.topic-map-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
+.topic-map-head a { font-size: 0.9375rem; color: var(--text-primary); text-underline-offset: 4px; }
+.topic-map { position: relative; height: clamp(420px, 72vh, 680px); }
+.topic-map .map-container { height: 100%; margin: 0; }
+.topic-map-note { margin: 0; padding: 1rem 0; color: var(--text-secondary); }
+/* The room the timeline takes once loaded (300-385 px): what is under it must not jump. */
+#sec-timeline .topic-map-note { min-height: 335px; }
+.topic-map-tools { position: absolute; top: 12px; right: 12px; z-index: 1002; display: flex; gap: 6px; }
+.topic-map-tools button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: rgba(10, 11, 14, 0.92);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.topic-map-tools button:hover, .topic-map-tools button[aria-expanded='true'] { border-color: var(--text-secondary); }
+.topic-map-narrow { display: none; }
+/* The map's own corner starts under the tools: zoom, then the list of events. */
+.topic-map .leaflet-top.leaflet-right { top: 48px; }
+.topic-map .map-events-toggle, .topic-map .map-events-panel { top: 134px; }
+.topic-map .map-events-panel { max-height: calc(100% - 146px - var(--map-bar-h, 160px)); }
+.topic-page .key-actors { padding-top: 1.75rem; }
+.topic-map.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  height: 100dvh;
+  background: var(--bg-primary);
+}
+.topic-map.is-full .map-container { border: 0; border-radius: 0; }
+html.topic-map-full { overflow: hidden; }
+.map-touch-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 1003;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 11, 14, 0.6);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.0625rem;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .topic-page { padding: 0 1rem 2rem; }
+  .topic-page h2 { font-size: 1.55rem; }
+  .topic-section { padding-top: 1.75rem; }
+  .topic-map { height: min(76svh, 560px); margin: 0 -1rem; }
+  .topic-map .map-container { border-inline: 0; border-radius: 0; }
+  .topic-map-narrow { display: block; }
+  .topic-map .leaflet-control-zoom { display: none; }
+  .topic-map .map-offmap-chip { top: 58px; }
+  .topic-map .map-events-toggle, .topic-map .map-events-panel { top: 58px; }
+  .topic-map .map-events-panel { max-height: calc(100% - 70px - var(--map-bar-h, 160px)); }
+  /* The filters and the rarer time controls open from their buttons. */
+  .topic-map .map-controls-overlay { display: none; }
+  .topic-map.show-layers .map-controls-overlay { display: flex; top: 54px; }
+  .topic-map:not(.show-more) .utl-controls .utl-btn:not(.utl-play),
+  .topic-map:not(.show-more) .utl-controls .utl-settings,
+  .topic-map:not(.show-more) .utl-clocks { display: none; }
+}

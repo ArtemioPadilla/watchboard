@@ -1,0 +1,68 @@
+---
+/** Military operations: each list newest first, each entry's text one press away. Three tabs of up to 78 open paragraphs before. */
+import type { Asset, StrikeItem } from '../../lib/schemas';
+import type { Locale } from '../../i18n/translations';
+import { fallbackLang } from '../../lib/fallback-lang';
+import { militaryLists } from '../../lib/military-list';
+import { fold, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
+
+interface Props {
+  strikeTargets: StrikeItem[];
+  retaliationData: StrikeItem[];
+  assetsData: Asset[];
+  tabs?: { id: string; label: string }[];
+  title?: SectionName;
+  locale?: Locale;
+  /** Which lists came from the English file on a localized page (fallback-lang.ts). */
+  english?: { strikes?: boolean; retaliation?: boolean; assets?: boolean };
+}
+
+const { strikeTargets, retaliationData, assetsData, tabs, locale = 'en', title = sectionName('military', [], locale), english = {} } = Astro.props;
+const lists = militaryLists({ strikes: strikeTargets, retaliation: retaliationData, assets: assetsData }, tabs, locale);
+const w = TOPIC_TEXT[locale];
+---
+<section class="topic-section" id={SECTION_ANCHOR.military}>
+  <h2 lang={title.lang}>{title.label}</h2>
+  <div class="mil-lists">
+    {lists.map((l) => {
+      const lang = fallbackLang(locale, english[l.kind] ?? false);
+      const { first, rest } = fold(l.rows, VISIBLE_ROWS.military);
+      return (
+        <div data-military={l.kind}>
+          <h3 lang={l.labelLang}>{l.label}</h3>
+          {[first, rest].filter((g) => g.length > 0).map((group, i) => {
+            const list = (
+              <ul class="mil-list" lang={lang}>
+                {group.map((r) => (
+                  <li>
+                    <details>
+                      <summary>
+                        <span class="mil-name">{r.name}</span>
+                        <span class="mil-when" lang={r.whenLang ? undefined : lang && locale}>{r.when ?? r.kind}</span>
+                      </summary>
+                      <p>{r.detail}{r.tier && <span class="mil-tier" lang={lang && locale}> ({w.tier} {r.tier})</span>}</p>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            );
+            return i === 0 ? list : <details class="topic-more"><summary>{w.more(group.length)}</summary>{list}</details>;
+          })}
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .mil-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem 2.5rem; align-items: start; }
+  h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 600; color: var(--text-primary); }
+  .mil-list { margin: 0; padding: 0; list-style: none; }
+  .mil-list li { border-top: 1px solid var(--border); }
+  .mil-list summary { display: block; padding: 0.7rem 0; cursor: pointer; list-style: none; }
+  .mil-list summary::-webkit-details-marker { display: none; }
+  .mil-name { display: block; font-size: 0.9375rem; line-height: 1.4; color: var(--text-primary); }
+  .mil-list summary:hover .mil-name { text-decoration: underline; text-underline-offset: 3px; }
+  .mil-when { display: block; margin-top: 0.15rem; font-size: 0.8125rem; color: var(--text-secondary); }
+  .mil-list p { margin: 0 0 0.9rem; font-size: 0.9375rem; line-height: 1.6; color: var(--text-secondary); }
+</style>

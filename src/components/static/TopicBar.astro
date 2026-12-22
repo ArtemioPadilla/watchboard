@@ -1,0 +1,90 @@
+---
+/**
+ * The topic's own bar, under the site menu and stuck to the top once the
+ * reader goes down: its name and the page's sections, in the order the page
+ * has them. On a phone the row scrolls; there was a menu button that opened a
+ * list of seven words in capitals. topic-client.ts marks the section in view.
+ */
+import type { Locale } from '../../i18n/translations';
+import { SECTION_ANCHOR, TOPIC_TEXT, type SectionName, type TopicSection } from '../../lib/topic-view';
+
+interface Props {
+  name: string;
+  nameLang?: string;
+  sections: { id: TopicSection; name: SectionName }[];
+  locale: Locale;
+}
+
+const { name, nameLang, sections, locale } = Astro.props;
+const w = TOPIC_TEXT[locale];
+---
+<nav class="topic-bar" aria-label={w.sections} data-topic-bar>
+  <div class="tb-in">
+    <a class="tb-name" href="#top" lang={nameLang}>{name}</a>
+    <ul>
+      {sections.map((s) => <li><a href={`#${SECTION_ANCHOR[s.id]}`} lang={s.name.lang}>{s.name.label}</a></li>)}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .topic-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+  }
+  .tb-in {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 1180px;
+    height: 46px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .tb-name {
+    flex: 0 1 auto;
+    max-width: 16rem;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  ul {
+    display: flex;
+    flex: 1 1 0;
+    gap: 0.25rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+  ul::-webkit-scrollbar { display: none; }
+  li a {
+    display: flex;
+    align-items: center;
+    height: 45px;
+    padding: 0 0.6rem;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  li a:hover { color: var(--text-primary); }
+  li a[aria-current] { color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--accent-amber); }
+  /* Stuck to the top it meets the notifications bell in the corner. */
+  @media (max-width: 1310px) { .tb-in { padding-right: 64px; } }
+  @media (max-width: 860px) {
+    .tb-in { gap: 0.5rem; padding-left: 0.5rem; }
+    /* The name is the heading right below; the row is for the sections. */
+    .tb-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .tb-name:focus-visible { position: static; width: auto; height: auto; clip-path: none; }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+/**
+ * The topic's figures, each with its date, its change and, one press away, its
+ * source and what is said against it. They were a strip of seven values under
+ * labels in 7 px capitals; the rest was only on the phone.
+ */
+import type { KpiItem } from '../../lib/schemas';
+import type { Locale } from '../../i18n/translations';
+import type { Temporal } from '../../lib/kpi-freshness';
+import { fallbackLang } from '../../lib/fallback-lang';
+import { figureViews, fold, SECTION_ANCHOR, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
+
+interface Props { kpis: KpiItem[]; title: SectionName; locale: Locale; temporal: Temporal; english?: boolean; now?: Date }
+
+const { kpis, title, locale, temporal, english = false, now = new Date() } = Astro.props;
+const w = TOPIC_TEXT[locale];
+const lang = fallbackLang(locale, english);
+const own = lang ? locale : undefined;
+const { first, rest } = fold(figureViews(kpis, { now, temporal, locale }), VISIBLE_ROWS.figures);
+---
+<section class="topic-section topic-figures" id={SECTION_ANCHOR.figures}>
+  <h2 lang={title.lang}>{title.label}</h2>
+  {[first, rest].filter((g) => g.length > 0).map((group, i) => {
+    const grid = (
+      <ul class="fig-grid">
+        {group.map((f) => (
+          <li class="fig" data-kpi-id={f.id}>
+            <span class="fig-label" lang={lang}>{f.label}</span>
+            <span class={`fig-value fig-${f.size}`} lang={lang ?? f.valueLang}>{f.value}{f.trend && <span class="fig-trend" aria-hidden="true">{f.trend === 'up' ? ' ▲' : ' ▼'}</span>}</span>
+            {f.change && <span class="fig-change" lang={lang ?? f.changeLang}>{f.change}</span>}
+            {f.date && <span class:list={['fig-date', { old: f.old }]} data-kpi-as-of={f.date}>{w.asOf}: {f.date}</span>}
+            {(f.source || f.note || f.changeNote || f.changeRest) && (
+              <details class="fig-more" lang={lang}>
+                <summary lang={own}>{f.note ? w.disputed : f.changeNote || f.changeRest ? w.why : w.source}</summary>
+                {f.changeRest && <p lang={lang ?? f.changeLang}>{f.changeRest}</p>}
+                {f.note && <p>{f.note}</p>}
+                {f.changeNote && <p>{f.changeNote}</p>}
+                {f.source && <p><span lang={own}>{w.source}:</span> {f.source}</p>}
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
+    );
+    return i === 0 ? grid : <details class="topic-more"><summary>{w.more(group.length)}</summary>{grid}</details>;
+  })}
+</section>
+
+<style>
+  .fig-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 0 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fig { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 0 1rem; border-top: 1px solid var(--border); }
+  .fig-label { font-size: 0.9375rem; line-height: 1.35; color: var(--text-secondary); }
+  .fig-value { font-family: 'Cormorant Garamond', serif; font-weight: 700; line-height: 1.1; color: var(--text-primary); overflow-wrap: anywhere; }
+  .fig-l { font-size: 2.1rem; }
+  .fig-m { font-size: 1.5rem; }
+  .fig-s { font-family: 'DM Sans', sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+  .fig-trend { font-size: 0.55em; color: var(--text-secondary); }
+  .fig-change { font-size: 0.875rem; line-height: 1.35; color: var(--text-primary); }
+  .fig-date { font-size: 0.8125rem; color: var(--text-secondary); }
+  .fig-date.old { color: var(--accent-amber); }
+  .fig-more { font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); }
+  .fig-more summary { width: fit-content; min-height: 24px; cursor: pointer; }
+  .fig-more p { margin: 0.35rem 0 0; }
+  @media (max-width: 480px) {
+    .fig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.1rem; }
+    .fig-l { font-size: 1.8rem; }
+    .fig-m { font-size: 1.25rem; }
+  }
+</style>

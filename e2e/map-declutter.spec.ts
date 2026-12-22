@@ -15,7 +15,7 @@ test.describe('2D map declutter', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
 
   test('iran-conflict: a numbered marker opens its places as a list', async ({ page }) => {
-    await page.goto('./iran-conflict/');
+    await page.goto('./iran-conflict/#map');
     const map = page.locator('.leaflet-container:visible').first();
     await expect(map).toBeVisible({ timeout: 30_000 });
     const clusters = map.locator('.map-cluster-icon');
@@ -35,7 +35,7 @@ test.describe('2D map declutter', () => {
   });
 
   test('gaza-war: the first view frames Gaza and a chip brings back the rest', async ({ page }) => {
-    await page.goto('./gaza-war/');
+    await page.goto('./gaza-war/#map');
     const map = page.locator('.leaflet-container:visible').first();
     await expect(map).toBeVisible({ timeout: 30_000 });
     const chip = map.locator('[data-testid="map-offmap-chip"]');
@@ -47,7 +47,7 @@ test.describe('2D map declutter', () => {
   });
 
   test('a tracker with nothing mapped says so and offers no 3D globe', async ({ page }) => {
-    await page.goto('./sara-duterte-impeachment/');
+    await page.goto('./sara-duterte-impeachment/#map');
     const map = page.locator('.leaflet-container:visible').first();
     await expect(map).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('[data-testid="map-empty"]:visible').first()).toHaveText('No places are mapped for this tracker yet.');
@@ -59,13 +59,13 @@ test.describe('2D map declutter', () => {
     await expect(page.locator('[data-testid="globe-empty"]')).toHaveText('No places are mapped for this tracker yet.', { timeout: 60_000 });
   });
 
-  test('a busy tracker keeps its 3D globe button', async ({ page }) => {
-    await page.goto('./iran-conflict/');
-    await expect(page.locator('a.globe-nav-btn').first()).toHaveAttribute('href', /\/iran-conflict\/globe\/$/);
+  test('a topic with places keeps its link to the globe', async ({ page }) => {
+    await page.goto('./iran-conflict/#map');
+    await expect(page.locator('a.topic-globe-link')).toHaveAttribute('href', /\/iran-conflict\/globe\/$/);
   });
 
   test('the Spanish chip speaks Spanish', async ({ page }) => {
-    await page.goto('./es/gaza-war/');
+    await page.goto('./es/gaza-war/#map');
     const map = page.locator('.leaflet-container:visible').first();
     await expect(map).toBeVisible({ timeout: 30_000 });
     await expect(map.locator('[data-testid="map-offmap-chip"]')).toHaveText(/^\+\d+ fuera del mapa$/, { timeout: 15_000 });

@@ -1,3 +1,4 @@
+import { navSection, sectionName } from '../lib/topic-view';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -265,11 +266,9 @@ describe('format / tf', () => {
 
 describe('navLabel / domainLabel / formatShortDate', () => {
   it('translates the common tracker.json nav labels and keeps unknown ones', () => {
-    expect(navLabel('Timeline', 'es')).toBe('Cronología');
-    expect(navLabel('Key Figures', 'es')).toBe('Figuras clave');
-    expect(navLabel('Contested Claims', 'fr')).toBe('Affirmations contestées');
+    expect(navLabel('Market', 'es')).toBe('Mercado');
     expect(navLabel('Human Rights', 'pt')).toBe('Direitos humanos');
-    expect(navLabel('Timeline', 'en')).toBe('Timeline');
+    expect(navLabel('Market', 'en')).toBe('Market');
     expect(navLabel('Discography', 'es')).toBe('Discography');
   });
 
@@ -284,11 +283,15 @@ describe('navLabel / domainLabel / formatShortDate', () => {
     for (const file of readdirSync(join(ROOT, 'trackers'))) {
       const path = join(ROOT, 'trackers', file, 'tracker.json');
       if (!existsSync(path)) continue;
-      const cfg = JSON.parse(readFileSync(path, 'utf8')) as { navSections?: { label: string }[]; topics?: string[] };
+      const cfg = JSON.parse(readFileSync(path, 'utf8')) as { navSections?: { id: string; label: string }[]; topics?: string[] };
       const curated = Boolean(audit.trackers[file] || cfg.topics);
-      for (const s of cfg.navSections ?? []) users.set(s.label, [...(users.get(s.label) ?? []), curated ? file : `${file}*`]);
+      for (const n of cfg.navSections ?? []) {
+        const section = navSection(n.id);
+        // Only what the page shows in English on a page in Spanish (topic-view.ts names the usual sections itself).
+        if (section && sectionName(section, [n], 'es').lang) users.set(n.label, [...(users.get(n.label) ?? []), curated ? file : `${file}*`]);
+      }
     }
-    const missing = [...users].filter(([label, u]) => u.length >= 2 && navLabel(label, 'es') === label && label !== 'Debates');
+    const missing = [...users].filter(([, u]) => u.length >= 2);
     const pending = missing.filter(([, u]) => u.some((s) => s.endsWith('*')));
     if (pending.length) console.warn(`nav labels without a translation, used by trackers awaiting curation (*): ${pending.map(([l, u]) => `${l} (${u.join(', ')})`).join('; ')}`);
     expect(missing.filter((m) => !pending.includes(m)).map(([l, u]) => `${l} (${u.join(', ')})`)).toEqual([]);

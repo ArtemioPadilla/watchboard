@@ -14,7 +14,7 @@ test.describe('2D layer panel groups', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
 
   test('iran-conflict: dated snapshots sit in the tracker group and say their date', async ({ page }) => {
-    await page.goto('./iran-conflict/');
+    await page.goto('./iran-conflict/#map');
     const map = page.locator('.leaflet-container:visible').first();
     await expect(map).toBeVisible({ timeout: 30_000 });
     await page.locator('.map-layers-toggle:visible').first().click();
@@ -37,7 +37,7 @@ test.describe('2D layer panel groups', () => {
   });
 
   test('a neutral tracker offers no snapshots, flights or fact cards', async ({ page }) => {
-    await page.goto('./usmca-trade-rupture/');
+    await page.goto('./usmca-trade-rupture/#map');
     await expect(page.locator('.leaflet-container:visible').first()).toBeVisible({ timeout: 30_000 });
     await page.locator('.map-layers-toggle:visible').first().click();
     const panel = page.locator('.map-layers-panel:visible').first();
@@ -48,7 +48,7 @@ test.describe('2D layer panel groups', () => {
   });
 
   test('the Spanish page names the groups in Spanish', async ({ page }) => {
-    await page.goto('./es/iran-conflict/');
+    await page.goto('./es/iran-conflict/#map');
     await expect(page.locator('.leaflet-container:visible').first()).toBeVisible({ timeout: 30_000 });
     await page.locator('.map-layers-toggle:visible').first().click();
     const panel = page.locator('.map-layers-panel:visible').first();
