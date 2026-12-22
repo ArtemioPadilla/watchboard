@@ -1,0 +1,65 @@
+---
+/**
+ * Dates ahead (plan 4.2): when, what, who says so, and a file for the reader's
+ * calendar. The same list on a topic's page and on the day's edition.
+ */
+import type { Locale } from '../../i18n/translations';
+import { fold, TOPIC_TEXT } from '../../lib/topic-view';
+import { UPCOMING_TEXT, type DateRow } from '../../lib/upcoming';
+
+interface Props { rows: DateRow[]; shown: number; locale: Locale }
+
+const { rows, shown, locale } = Astro.props;
+const w = UPCOMING_TEXT[locale];
+const { first, rest } = fold(rows, shown);
+---
+{[first, rest].filter((g) => g.length > 0).map((group, i) => {
+  const list = (
+    <ul class="dates">
+      {group.map((r) => (
+        <li>
+          <time datetime={r.day}>{r.when}</time>
+          <div>
+            <p class="dates-what" lang={r.lang}>{r.href ? <a href={r.href}>{r.text}</a> : r.text}{r.tentative && <Fragment> <span class="dates-maybe" lang={locale} title={w.tentativeTitle}>{w.tentative}</span></Fragment>}</p>
+            <p class="dates-by">
+              {r.topic && <a href={r.topic.href}>{r.topic.name}</a>}
+              {r.source && <span>{w.source}: <a href={r.source.url} target="_blank" rel="noopener noreferrer">{r.source.name}</a> ({TOPIC_TEXT[locale].tier} {r.source.tier})</span>}
+              {r.calendar && <a href={r.calendar} class="dates-save">{w.save}<span class="sr-only" lang={r.lang}>: {r.text}</span></a>}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+  return i === 0 ? list : <details class="dates-more"><summary>{w.more(group.length)}</summary>{list}</details>;
+})}
+
+<style>
+  .dates { list-style: none; margin: 0; padding: 0; }
+  .dates li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.2rem 1rem; padding: 0.75rem 0; border-top: 1px solid var(--border); }
+  .dates time { padding-top: 0.05rem; font-size: 1rem; font-weight: 600; color: var(--accent-amber); }
+  .dates p { margin: 0; }
+  .dates-what { max-width: 62ch; font-size: 1.0625rem; line-height: 1.45; color: var(--text-primary); }
+  .dates-what a { color: inherit; text-decoration-color: var(--border-light); text-underline-offset: 4px; }
+  .dates-what a:hover { text-decoration-color: currentColor; }
+  .dates-maybe { font-size: 0.875rem; color: var(--text-secondary); text-decoration: underline dotted; text-underline-offset: 3px; white-space: nowrap; cursor: help; }
+  .dates-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; font-size: 0.875rem; color: var(--text-secondary); }
+  .dates-by a { display: inline-flex; align-items: center; min-height: 28px; color: inherit; text-underline-offset: 3px; }
+  .dates-by a.dates-save { color: var(--accent-blue); }
+  .dates-more > summary {
+    width: fit-content;
+    min-height: 24px;
+    padding: 0.6rem 0;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--border-light);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .dates-more > summary::-webkit-details-marker { display: none; }
+  @media (max-width: 480px) {
+    .dates li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

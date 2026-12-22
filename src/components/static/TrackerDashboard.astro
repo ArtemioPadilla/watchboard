@@ -49,6 +49,10 @@ import { t, tf, type Locale } from '../../i18n/translations';
 import { dashboardDescription, dashboardFaqAnswers } from '../../lib/dashboard-seo';
 import { resolveMapProfile } from '../../lib/map-profile';
 import { trackerNameEs } from '../../lib/tracker-names-es';
+import { dateRow, datesAhead, TOPIC_DATES_SHOWN } from '../../lib/upcoming';
+import { loadUpcoming } from '../../lib/upcoming-node';
+import { eventPermalink } from '../../lib/event-slug';
+import DateList from './DateList.astro';
 import { domainName, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
@@ -100,12 +104,21 @@ const nameLang = isEnglish || nameEs ? undefined : FALLBACK_LANG;
 // say paused, and why in the tooltip.
 const frozenSince = pausedSince(config);
 const paused = frozenSince ? pausedNote(frozenSince, locale) : undefined;
+const today = new Date().toISOString().slice(0, 10);
 /** Open topic: its figures can go out of date. A closed one's do not (plan 0.3). */
-const live = isLiveTracker(config.temporal === 'historical', config.endDate, new Date().toISOString().slice(0, 10));
+const live = isLiveTracker(config.temporal === 'historical', config.endDate, today);
+
+/** Dates ahead (plan 4.2); the page of the event that announced each exists in English only. */
+const eventDays = new Map(flatEvents.map((ev) => [ev.id, ev.resolvedDate]));
+const dates = datesAhead(loadUpcoming(slug), today).map((r) => {
+  const day = isEnglish && r.eventId ? eventDays.get(r.eventId) : undefined;
+  return dateRow(slug, r, { locale, basePath, today, href: day && eventPermalink(slug, day, r.eventId!, basePath) });
+});
 
 const uses = (id: string) => (config.sections as string[]).includes(id);
 const sections = topicSections({
   latest: flatEvents.length > 0,
+  upcoming: dates.length > 0,
   map: uses('map'),
   figures: kpis.length > 0,
   timeline: uses('timeline') && flatEvents.length > 0,
@@ -162,6 +175,12 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
       englishMeta={fallback.meta} englishEvents={englishEventIds}
     />
 
+    {has('upcoming') && (
+      <section class="topic-section" id={SECTION_ANCHOR.upcoming} data-testid="topic-upcoming">
+        <h2>{title('upcoming').label}</h2>
+        <DateList rows={dates} shown={TOPIC_DATES_SHOWN} locale={locale} />
+      </section>
+    )}
     {has('map') && (
       <section class="topic-section" id={SECTION_ANCHOR.map}>
         <div class="topic-map-head">

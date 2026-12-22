@@ -17,14 +17,14 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
-  chooseStories, daysBetween, EDITION_MIN, EditionSchema, storyText, storyTitle, toStory, upcomingDates,
+  chooseStories, daysBetween, EDITION_MIN, EditionSchema, offeredDates, storyText, storyTitle, toStory, upcomingDates,
   type Edition, type EditionEvent, type EditionStory, type Upcoming,
 } from '../../src/lib/edition.js';
 import { EDITION_DIR, loadEditions } from '../../src/lib/edition-node.js';
 import { loadAllTrackers } from '../lib/load-trackers-node.js';
 import { servedSpanishFile } from '../lib/spanish-channels.js';
 import { judgeTexts } from './judge.js';
-import { loadEditionEvents } from './load.js';
+import { keptDates, loadEditionEvents } from './load.js';
 import { CONTEXT_PATH, editionPrompt, RAW_PATH } from './prompt.js';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -117,7 +117,7 @@ function plan(date: string, force: boolean): number {
     const es = servedSpanish(s);
     return es ? { ...s, title: { ...s.title, es: es.title }, text: { ...s.text, es: es.text } } : s;
   });
-  const upcoming = upcomingDates(events, date).slice(0, UPCOMING_OFFERED);
+  const upcoming = offeredDates(keptDates(ROOT, trackers), upcomingDates(events, date), date, UPCOMING_OFFERED);
   const draft: Edition = EditionSchema.parse({
     version: 1, date, generatedAt: now, stories, next: [], considered,
     provenance: { method: 'heuristic', generatedAt: now, pipeline: 'edition' },

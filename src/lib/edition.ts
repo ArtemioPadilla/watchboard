@@ -334,3 +334,10 @@ export function upcomingDates(events: readonly EditionEvent[], today: string): U
   }
   return [...out.values()].sort((a, b) => a.day.localeCompare(b.day) || b.eventDay.localeCompare(a.eventDay) || a.tracker.localeCompare(b.tracker));
 }
+
+/** The dates the topics keep (`data/upcoming.json`, plan 4.2) and the ones only an event names; the kept row wins its topic and day. */
+export function offeredDates(kept: readonly Upcoming[], named: readonly Upcoming[], today: string, max: number): Upcoming[] {
+  const near = kept.filter((u) => { const ahead = daysBetween(today, u.day); return ahead >= 0 && ahead <= NEXT_DAYS; });
+  const has = new Set(near.map((u) => `${u.day}|${u.tracker}`));
+  return [...near, ...named.filter((u) => !has.has(`${u.day}|${u.tracker}`))].slice(0, max).sort((a, b) => a.day.localeCompare(b.day) || a.tracker.localeCompare(b.tracker));
+}

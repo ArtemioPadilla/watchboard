@@ -81,6 +81,7 @@ export const SCHEMA_MAP: Record<string, z.ZodTypeAny> = {
   'econ.json': z.array(S.EconItemSchema),
   'claims.json': z.array(S.ClaimSchema),
   'political.json': z.array(S.PolItemSchema),
+  'upcoming.json': z.array(S.UpcomingSchema),
   'meta.json': S.MetaSchema,
   'digests.json': z.array(S.DigestEntrySchema),
 };

@@ -11,14 +11,16 @@ async function aim(page: Page, lat: number, lng: number, altitude: number): Prom
   await page.evaluate(async ({ lat, lng, altitude }) => {
     const g = (window as any).__watchboardGlobe;
     const controls = g.controls();
-    if (controls) controls.autoRotate = false;
+    // The damping would carry the last turn on for dozens of frames: on a slow
+    // runner the pins kept moving for longer than a click waits for one to be still.
+    if (controls) { controls.autoRotate = false; controls.enableDamping = false; }
     g.pointOfView({ lat, lng, altitude }, 0);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, { lat, lng, altitude });
   // The markers are grouped again for the new altitude once React has drawn it.
   const groups = () => page.evaluate(() => (window as any).__watchboardGlobe.pointsData().length as number);
   let last = -1;
-  await expect.poll(async () => { const n = await groups(); const same = n === last; last = n; return same; }, { intervals: [500] }).toBe(true);
+  await expect.poll(async () => { const n = await groups(); const same = n === last; last = n; return same; }, { intervals: [500], timeout: 30_000 }).toBe(true);
 }
 
 const globePoints = (page: Page) => page.evaluate(() => {

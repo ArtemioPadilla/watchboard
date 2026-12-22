@@ -1,0 +1,159 @@
+/**
+ * upcoming.ts — the dates ahead of a topic (plan 4.2): which still count, in
+ * what order, how they are written and the calendar file of each.
+ *
+ * Pure: no I/O. upcoming-node.ts reads `data/upcoming.json`.
+ */
+import type { Locale } from '../i18n/translations';
+import { outletName } from './outlet-name';
+import type { UpcomingItem } from './schemas';
+
+/** Rows a topic's page shows before the rest is folded. */
+export const TOPIC_DATES_SHOWN = 4;
+/** How far ahead the edition's own list looks, and how many it holds. */
+export const EDITION_DATES_DAYS = 14;
+export const EDITION_DATES_MAX = 14;
+export const EDITION_DATES_SHOWN = 3;
+
+export const UPCOMING_TEXT: Record<Locale, { save: string; tentative: string; tentativeTitle: string; more: (n: number) => string; source: string }> = {
+  en: { save: 'Add to calendar', tentative: 'may move', tentativeTitle: 'Announced, not confirmed: the date can still change', more: (n) => `${n} more dates`, source: 'Source' },
+  es: { save: 'Guardar en el calendario', tentative: 'puede moverse', tentativeTitle: 'Anunciado, sin confirmar: la fecha todavía puede cambiar', more: (n) => `${n} fechas más`, source: 'Fuente' },
+  fr: { save: 'Ajouter à l’agenda', tentative: 'peut changer', tentativeTitle: 'Annoncé, non confirmé : la date peut encore changer', more: (n) => `${n} autres dates`, source: 'Source' },
+  pt: { save: 'Salvar no calendário', tentative: 'pode mudar', tentativeTitle: 'Anunciado, não confirmado: a data ainda pode mudar', more: (n) => `mais ${n} datas`, source: 'Fonte' },
+};
+
+/** The last day a row is about: its end, its day, or the end of its month. */
+export function lastDay(r: Pick<UpcomingItem, 'date' | 'until'>): string {
+  if (r.until) return r.until;
+  if (r.date.length === 10) return r.date;
+  const [y, m] = r.date.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+}
+
+/** Rows not over on `today`, soonest first; a month without a day goes after the days of that month. */
+export function datesAhead<T extends Pick<UpcomingItem, 'date' | 'until' | 'id'>>(rows: readonly T[], today: string, withinDays?: number): T[] {
+  const limit = withinDays === undefined ? undefined : new Date(Date.parse(today) + withinDays * 86_400_000).toISOString().slice(0, 10);
+  const order = (r: T) => (r.date.length === 10 ? r.date : `${r.date}-99`);
+  return rows
+    .filter((r) => lastDay(r) >= today && (limit === undefined || (r.date.length === 10 && r.date <= limit)))
+    .sort((a, b) => order(a).localeCompare(order(b)) || a.id.localeCompare(b.id));
+}
+
+const TAG: Record<Locale, string> = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' };
+const LONG_MONTH = { year: 'numeric', month: 'long' } as const;
+
+/** "Thu, Dec 24" / "jue 24 dic" when it is near, "Dec 24–26" / "24–26 dic", "Jun 6, 2027" / "6 jun 2027", "April 2027" / "abril de 2027". */
+export function whenLabel(r: Pick<UpcomingItem, 'date' | 'until'>, locale: Locale, today: string): string {
+  const at = (day: string) => new Date(`${day}T12:00:00Z`);
+  if (r.date.length === 7) return new Intl.DateTimeFormat(TAG[locale], { ...LONG_MONTH, timeZone: 'UTC' }).format(at(`${r.date}-01`));
+  const ahead = (Date.parse(r.date) - Date.parse(today)) / 86_400_000;
+  const far = r.date.slice(0, 4) !== today.slice(0, 4) && ahead > 60;
+  const near = !r.until && ahead <= EDITION_DATES_DAYS;
+  const f = new Intl.DateTimeFormat(TAG[locale], { day: 'numeric', month: 'short', ...(near ? { weekday: 'short' as const } : {}), ...(far ? { year: 'numeric' as const } : {}), timeZone: 'UTC' });
+  // Across New Year `formatRange` adds both years: "Dec 31 – Jan 2" says enough.
+  const text = !r.until ? f.format(at(r.date))
+    : r.until.slice(0, 4) !== r.date.slice(0, 4) ? `${f.format(at(r.date))}-${f.format(at(r.until))}` : f.formatRange(at(r.date), at(r.until));
+  // Mexican and Brazilian Spanish/Portuguese: "24 de dic. de 2026" → "24 dic 2026".
+  const plain = locale === 'es' || locale === 'pt' ? text.replace(/\bde\s/g, '').replace(/[.,]/g, '') : text;
+  return plain.replace(/[\u2009\u202f\u00a0]/g, ' ').replace(/\s*[–-]\s*/, r.until && r.until.slice(0, 7) === r.date.slice(0, 7) ? '–' : ' – ');
+}
+
+/** The title in the page's language; only Spanish is written with the row. */
+export function dateTitle(r: Pick<UpcomingItem, 'title' | 'titleEs'>, locale: Locale): { text: string; lang?: 'en' } {
+  if (locale === 'es' && r.titleEs) return { text: r.titleEs };
+  return { text: r.title, ...(locale === 'en' ? {} : { lang: 'en' as const }) };
+}
+
+/** `/dates/nigeria/presidential-election.ics`; none for a month without a day. */
+export function calendarPath(slug: string, r: Pick<UpcomingItem, 'id' | 'date'>, locale: Locale, basePath: string): string | undefined {
+  return r.date.length === 10 ? `${basePath}dates/${slug}/${r.id}${locale === 'es' ? '.es' : ''}.ics` : undefined;
+}
+
+/** A date as the page writes it, whatever list it is in. */
+export interface DateRow {
+  day: string;
+  when: string;
+  text: string;
+  lang?: 'en';
+  href?: string;
+  /** Its topic, where the list mixes several. */
+  topic?: { name: string; href: string };
+  source?: { name: string; url: string; tier: number };
+  tentative?: boolean;
+  calendar?: string;
+}
+
+export function dateRow(slug: string, r: UpcomingItem, o: { locale: Locale; basePath: string; today: string; href?: string; topic?: DateRow['topic'] }): DateRow {
+  const { text, lang } = dateTitle(r, o.locale);
+  const calendar = calendarPath(slug, r, o.locale, o.basePath);
+  const [s] = r.sources;
+  return {
+    day: r.date, when: whenLabel(r, o.locale, o.today), text, ...(lang ? { lang } : {}),
+    ...(o.href ? { href: o.href } : {}), ...(o.topic ? { topic: o.topic } : {}),
+    source: { name: outletName(s.name), url: s.url, tier: s.tier },
+    ...(r.tentative ? { tentative: true } : {}), ...(calendar ? { calendar } : {}),
+  };
+}
+
+/** Dates of every topic, by day; those the edition already tells (same topic, same day) lend it their calendar file. */
+export function editionDates(
+  next: readonly { day: string; text: { text: string; lang?: 'en' }; href: string; topic: { slug: string; name: string; href: string } }[],
+  ahead: readonly { slug: string; row: DateRow }[],
+  o: { locale: Locale; today: string },
+): { rows: DateRow[]; shown: number } {
+  // One date can belong to several topics (a truce, to both sides): it is told once.
+  const key = (r: DateRow) => `${r.day}|${r.text}`;
+  const told = new Set<string>();
+  const own = next.filter((n) => n.day >= o.today).map((n): DateRow => {
+    const known = ahead.find((a) => a.slug === n.topic.slug && a.row.day === n.day)?.row;
+    if (known) told.add(key(known));
+    return {
+      ...known, day: n.day, when: known?.when ?? whenLabel({ date: n.day }, o.locale, o.today),
+      text: n.text.text, lang: n.text.lang, href: n.href, topic: { name: n.topic.name, href: n.topic.href },
+    };
+  });
+  const others: DateRow[] = [];
+  for (const { row } of [...ahead].sort((a, b) => a.row.day.localeCompare(b.row.day))) {
+    if (told.has(key(row)) || own.length + others.length >= EDITION_DATES_MAX) continue;
+    told.add(key(row));
+    others.push(row);
+  }
+  return { rows: [...own, ...others], shown: Math.max(own.length, EDITION_DATES_SHOWN) };
+}
+
+const icsText = (s: string): string => s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+/** RFC 5545: no line over 75 octets; the next one starts with a space. */
+function fold(line: string): string {
+  const out: string[] = [];
+  let cur = '';
+  let size = 0;
+  for (const ch of line) {
+    const n = new TextEncoder().encode(ch).length;
+    if (size + n > (out.length ? 74 : 75)) { out.push(cur); cur = ''; size = 0; }
+    cur += ch;
+    size += n;
+  }
+  return [...out, cur].join('\r\n ');
+}
+
+/** One all-day entry. DTEND is the day after the last one, as the format asks. */
+export function calendarFile(o: { slug: string; topic: string; row: UpcomingItem; locale: Locale; url: string; stamp: string }): string {
+  const compact = (d: string) => d.replace(/-/g, '');
+  const next = new Date(Date.parse(`${lastDay(o.row)}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  const w = UPCOMING_TEXT[o.locale];
+  const source = o.row.sources[0];
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Watchboard//watchboard.dev//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${o.slug}-${o.row.id}@watchboard.dev`,
+    `DTSTAMP:${compact(o.stamp.slice(0, 10))}T000000Z`,
+    `DTSTART;VALUE=DATE:${compact(o.row.date)}`,
+    `DTEND;VALUE=DATE:${compact(next)}`,
+    `SUMMARY:${icsText(dateTitle(o.row, o.locale).text)}`,
+    `DESCRIPTION:${icsText(`${o.topic}${o.row.tentative ? ` · ${w.tentativeTitle}` : ''}\n${source.name}: ${source.url}\n${o.url}`)}`,
+    `URL:${o.url}`,
+    `STATUS:${o.row.tentative ? 'TENTATIVE' : 'CONFIRMED'}`,
+    'TRANSP:TRANSPARENT',
+    'END:VEVENT', 'END:VCALENDAR', '',
+  ].map(fold).join('\r\n');
+}

@@ -1,13 +1,15 @@
 /** What the edition is chosen from: the events of the last weeks of every active tracker, read from the files. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { EditionEvent } from '../../src/lib/edition.js';
+import type { EditionEvent, Upcoming } from '../../src/lib/edition.js';
 import { daysBetween } from '../../src/lib/edition.js';
 import { loadAllCoverage, storyKey } from '../../src/lib/coverage/coverage-node.js';
 import { resolveTypeId } from '../../src/lib/ontology/event-types.js';
 import { classifySource } from '../../src/lib/source-tiers.js';
 import { resolveEventDate } from '../../src/lib/timeline-utils.js';
 import type { TrackerConfig } from '../../src/lib/tracker-config.js';
+import { loadUpcoming } from '../../src/lib/upcoming-node.js';
+import { loadTrackerCorpus } from '../lib/new-events.js';
 
 const readJson = <T>(p: string): T | null => {
   try { return JSON.parse(readFileSync(p, 'utf8')) as T; } catch { return null; }
@@ -69,4 +71,20 @@ export function loadEditionEvents(root: string, trackers: readonly TrackerConfig
     }
   }
   return out;
+}
+
+/** The dates each active topic keeps (`data/upcoming.json`) whose announcing event still exists: the edition links it. */
+export function keptDates(root: string, trackers: readonly TrackerConfig[]): Upcoming[] {
+  return trackers.filter((t) => t.status === 'active').flatMap((t) => {
+    const rows = loadUpcoming(t.slug, root).filter((r) => r.eventId && r.date.length === 10);
+    if (!rows.length) return [];
+    const events = new Map(loadTrackerCorpus(root, t.slug).events.map((e) => [e.event.id, e.event as Raw]));
+    return rows.flatMap((r) => {
+      const e = events.get(r.eventId!);
+      const eventDay = typeof e?.year === 'string' ? resolveEventDate(e.year) : null;
+      if (!e || !eventDay || !/^\d{4}-\d{2}-\d{2}$/.test(eventDay)) return [];
+      const sentence = `${r.title}${r.tentative ? ' (announced; the date may still move)' : ''}. Announced in: ${String(e.title)}`;
+      return [{ day: r.date, tracker: t.slug, eventId: r.eventId!, eventDay, sentence }];
+    });
+  });
 }

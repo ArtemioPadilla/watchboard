@@ -22,20 +22,20 @@ import { outletName } from './outlet-name';
 import { fallbackTextLang } from './text-lang';
 
 /** The blocks of the page, in the order it shows them. */
-export const TOPIC_SECTIONS = ['latest', 'map', 'figures', 'timeline', 'casualties', 'economic', 'claims', 'political', 'military'] as const;
+export const TOPIC_SECTIONS = ['latest', 'upcoming', 'map', 'figures', 'timeline', 'casualties', 'economic', 'claims', 'political', 'military'] as const;
 export type TopicSection = (typeof TOPIC_SECTIONS)[number];
 
 /** Element ids: links across the site and in shared addresses already use them. */
 export const SECTION_ANCHOR: Record<TopicSection, string> = {
-  latest: 'sec-latest', map: 'sec-map', figures: 'sec-figures', timeline: 'sec-timeline', casualties: 'sec-humanitarian',
+  latest: 'sec-latest', upcoming: 'sec-upcoming', map: 'sec-map', figures: 'sec-figures', timeline: 'sec-timeline', casualties: 'sec-humanitarian',
   economic: 'sec-economic', claims: 'sec-contested', political: 'sec-political', military: 'sec-military',
 };
 
 const NAMES: Record<Locale, Record<TopicSection, string>> = {
-  en: { latest: 'What changed', map: 'Map', figures: 'The figures', timeline: 'Timeline', casualties: 'Human toll', economic: 'Economy', claims: 'What is disputed', political: 'Who is who', military: 'Military operations' },
-  es: { latest: 'Qué cambió', map: 'Mapa', figures: 'Las cifras', timeline: 'Cronología', casualties: 'Costo humano', economic: 'Economía', claims: 'Qué se discute', political: 'Quién es quién', military: 'Operaciones militares' },
-  fr: { latest: 'Ce qui a changé', map: 'Carte', figures: 'Les chiffres', timeline: 'Chronologie', casualties: 'Bilan humain', economic: 'Économie', claims: 'Ce qui est contesté', political: 'Qui est qui', military: 'Opérations militaires' },
-  pt: { latest: 'O que mudou', map: 'Mapa', figures: 'Os números', timeline: 'Cronologia', casualties: 'Custo humano', economic: 'Economia', claims: 'O que se discute', political: 'Quem é quem', military: 'Operações militares' },
+  en: { latest: 'What changed', upcoming: 'What comes next', map: 'Map', figures: 'The figures', timeline: 'Timeline', casualties: 'Human toll', economic: 'Economy', claims: 'What is disputed', political: 'Who is who', military: 'Military operations' },
+  es: { latest: 'Qué cambió', upcoming: 'Qué viene', map: 'Mapa', figures: 'Las cifras', timeline: 'Cronología', casualties: 'Costo humano', economic: 'Economía', claims: 'Qué se discute', political: 'Quién es quién', military: 'Operaciones militares' },
+  fr: { latest: 'Ce qui a changé', upcoming: 'À venir', map: 'Carte', figures: 'Les chiffres', timeline: 'Chronologie', casualties: 'Bilan humain', economic: 'Économie', claims: 'Ce qui est contesté', political: 'Qui est qui', military: 'Opérations militaires' },
+  pt: { latest: 'O que mudou', upcoming: 'O que vem', map: 'Mapa', figures: 'Os números', timeline: 'Cronologia', casualties: 'Custo humano', economic: 'Economia', claims: 'O que se discute', political: 'Quem é quem', military: 'Operações militares' },
 };
 
 export const TOPIC_TEXT = {
