@@ -530,6 +530,19 @@ export const SocialPostRefSchema = z.object({
   interactions: z.number().int().nonnegative(),
 });
 
+/**
+ * One ISO week of a channel, all kinds together, for the history charts.
+ * null = not measured that week (no send record yet, PostHog not collecting,
+ * or, for Telegram interactions, nothing a bot can read) — never 0.
+ */
+export const SocialWeekTotalsSchema = z.object({
+  week: z.string().regex(/^\d{4}-W\d{2}$/),
+  /** Monday of the week, UTC. */
+  start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  bluesky: z.object({ posts: z.number().int().nonnegative(), interactions: z.number().int().nonnegative(), clicks: z.number().int().nonnegative().nullable() }).nullable(),
+  telegram: z.object({ posts: z.number().int().nonnegative(), clicks: z.number().int().nonnegative().nullable() }).nullable(),
+});
+
 export const SocialEngagementFileSchema = z.object({
   version: z.literal(1),
   generatedAt: z.string(),
@@ -553,11 +566,14 @@ export const SocialEngagementFileSchema = z.object({
     /** Posts tied at the worst post's interaction count. */
     worstTies: z.number().int().nonnegative(),
   })),
+  /** Weekly totals per channel since the account's first post; never pruned (rows and highlights are). */
+  history: z.array(SocialWeekTotalsSchema).optional(),
   notes: z.array(z.string()),
 });
 
 // ── Inferred types ──
 export type SocialEngagementRow = z.infer<typeof SocialEngagementRowSchema>;
+export type SocialWeekTotals = z.infer<typeof SocialWeekTotalsSchema>;
 export type SocialPostRef = z.infer<typeof SocialPostRefSchema>;
 export type SocialEngagementFile = z.infer<typeof SocialEngagementFileSchema>;
 export type MediaItem = z.infer<typeof MediaItemSchema>;

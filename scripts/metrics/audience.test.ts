@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import {
-  mergeDays, mergeTraffic, upsertRow, applyDaily, applyClosedDays, dailyVisitorsQuery, emptyRow, computeTotals, attributeClicks, trackerFromPath, withOneRetry,
+  mergeDays, mergeTraffic, upsertRow, applyDaily, applyClosedDays, dailyVisitorsQuery, starTotals, emptyRow, computeTotals, attributeClicks, trackerFromPath, withOneRetry,
   type TrafficFile,
 } from './audience';
 
@@ -79,6 +79,13 @@ describe('closed days only (the history lost visitors every night, 2026-12-22)',
   it('the 7-day total is the last seven closed days', () => {
     const series = ['13', '14', '15', '16', '17', '18', '19', '20', '21'].map((d) => ({ ...emptyRow(`2026-12-${d}`), visitors: 10 }));
     expect(computeTotals(series, now).visitors7d).toBe(70);
+  });
+});
+
+describe('GitHub star history', () => {
+  it('is a running total by day, whatever order the API returns', () => {
+    expect(starTotals(['2026-05-03T10:00:00Z', '2026-03-30T01:00:00Z', '2026-03-30T09:00:00Z']))
+      .toEqual([{ date: '2026-03-30', total: 2 }, { date: '2026-05-03', total: 3 }]);
   });
 });
 

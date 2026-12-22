@@ -41,7 +41,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isoWeekKey, readTriageLog, weeklyLogPath } from '../../src/lib/triage-log';
 import {
   SocialEngagementFileSchema,
-  type SocialEngagementFile, type SocialEngagementRow, type SocialPostRef,
+  type SocialEngagementFile, type SocialEngagementRow, type SocialPostRef, type SocialWeekTotals,
 } from '../../src/lib/schemas';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -389,6 +389,50 @@ export function mergeWithPrevious(prev: SocialEngagementFile | null, fresh: Soci
   };
 }
 
+/** The Bluesky account is newer than the site; the history backfill reads the feed back to here. */
+export const HISTORY_START = '2026-03-02';
+
+/**
+ * Weekly totals per channel from per-kind rows. A week before the first post,
+ * the first recorded Telegram message or PostHog's first day is null there,
+ * not 0: nothing was measured.
+ */
+export function weekTotals(
+  rows: readonly SocialEngagementRow[],
+  weeks: readonly string[],
+  known: { blueskyFrom: string | null; telegramFrom: string | null; clicksFrom: string | null },
+  now: Date,
+): SocialWeekTotals[] {
+  const since = (from: string | null, w: string) => from != null && w >= from;
+  const sum = (w: string, channel: string, f: (r: SocialEngagementRow) => number | null) =>
+    rows.filter((r) => r.week === w && r.channel === channel).reduce((n, r) => n + (f(r) ?? 0), 0);
+  return weeks.flatMap((week) => {
+    const mon = mondayOfWeekKey(week, now);
+    if (!mon) return [];
+    const clicks = (c: string) => (since(known.clicksFrom, week) ? sum(week, c, (r) => r.utmClicks) : null);
+    return [{
+      week,
+      start: mon.toISOString().slice(0, 10),
+      bluesky: since(known.blueskyFrom, week) ? { posts: sum(week, 'bluesky', (r) => r.posts), interactions: sum(week, 'bluesky', (r) => r.interactions), clicks: clicks('bluesky') } : null,
+      telegram: since(known.telegramFrom, week) ? { posts: sum(week, 'telegram', (r) => r.posts), clicks: clicks('telegram') } : null,
+    }];
+  }).filter((w) => w.bluesky || w.telegram);
+}
+
+/** Fresh weeks replace the archived ones; a channel measured before stays if today's run could not measure it. */
+export function mergeHistory(prev: readonly SocialWeekTotals[], fresh: readonly SocialWeekTotals[]): SocialWeekTotals[] {
+  const by = new Map(prev.map((w) => [w.week, w]));
+  for (const w of fresh) {
+    const old = by.get(w.week);
+    by.set(w.week, {
+      ...w,
+      bluesky: w.bluesky ? { ...w.bluesky, clicks: w.bluesky.clicks ?? old?.bluesky?.clicks ?? null } : old?.bluesky ?? null,
+      telegram: w.telegram ? { ...w.telegram, clicks: w.telegram.clicks ?? old?.telegram?.clicks ?? null } : old?.telegram ?? null,
+    });
+  }
+  return [...by.values()].sort((a, b) => a.week.localeCompare(b.week));
+}
+
 // ── Weekly summary (pure) ────────────────────────────────────────────────
 
 const fmtRate = (v: number | null) => (v == null ? '—' : v.toFixed(2));
@@ -396,7 +440,7 @@ export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n ==
 
 /** Monday 00:00 UTC of an ISO week key, found by walking back from `now`. */
 export function mondayOfWeekKey(week: string, now: Date): Date | null {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 520; i++) {
     const mon = new Date(mondayOf(now).getTime() - i * 7 * DAY);
     if (isoWeekKey(mon) === week) return mon;
   }
@@ -634,24 +678,30 @@ export async function collect(opts: { fetchFeed?: typeof fetchAuthorFeed; outPat
   const outPath = opts.outPath ?? ENGAGEMENT_PATH;
   const start = windowStartOf(now);
   const weeks = weeksBetween(start, now);
+  const prevParsed = SocialEngagementFileSchema.safeParse(readJson<unknown>(outPath, null));
+  const prevFile = prevParsed.success ? prevParsed.data : null;
+  // The first run with a history reads the whole feed; later ones only the window.
+  const histStart = prevFile?.history?.length ? start : new Date(`${HISTORY_START}T00:00:00Z`);
+  const histWeeks = weeksBetween(histStart, now);
   const sources: Record<string, string> = {};
 
   let items: FeedItem[];
   try {
-    items = await (opts.fetchFeed ?? fetchAuthorFeed)(start);
+    items = await (opts.fetchFeed ?? fetchAuthorFeed)(histStart);
   } catch (err) {
     console.log(`::warning::social-engagement: Bluesky feed fetch failed (${String(err)}); ${outPath.replace(ROOT + '/', '')} left as it was`);
     return false;
   }
 
   const videos = loadVideoRecords();
-  const alerts = loadAlertRecords(weeks);
+  const alerts = loadAlertRecords(histWeeks);
   const ctx: ClassifyContext = {
     queueKinds: loadQueueKinds(),
     videoPosts: videos.bluesky,
     alertRecords: alerts.map((a) => ({ url: a.url, alertedAt: Date.parse(a.alertedAt) })),
   };
-  const posts = classifyFeed(items, ctx).filter((p) => Date.parse(p.createdAt) >= start.getTime());
+  const histPosts = classifyFeed(items, ctx).filter((p) => Date.parse(p.createdAt) >= histStart.getTime());
+  const posts = histPosts.filter((p) => Date.parse(p.createdAt) >= start.getTime());
   sources.bluesky = 'ok';
 
   let blueskyFollowers: number | null = null;
@@ -678,13 +728,27 @@ export async function collect(opts: { fetchFeed?: typeof fetchAuthorFeed; outPat
 
   let utm: UtmCount[] | null = null;
   try {
-    utm = await posthogUtm(start);
+    utm = await posthogUtm(histStart);
     sources.posthog = utm == null ? 'missing secret POSTHOG_PERSONAL_API_KEY / variable POSTHOG_PROJECT_ID' : 'ok';
   } catch (err) {
     sources.posthog = `error: ${String(err).slice(0, 120)}`;
   }
 
   const rows = applyUtm([...aggregateBluesky(posts, weeks), ...aggregateTelegram(telegramEvents, weeks)], utm, weeks);
+  // Written by the step before this one; without it the clicks of old weeks stay unmeasured.
+  const siteFirstDay = readJson<{ firstDay?: string }>(join(dirname(outPath), 'traffic-history.json'), {}).firstDay;
+  const firstWeek = (isoDates: string[]) => isoDates.map((d) => isoWeekKey(d)).sort()[0] ?? null;
+  const known = {
+    blueskyFrom: prevFile?.history?.find((w) => w.bluesky)?.week ?? firstWeek(histPosts.map((p) => p.createdAt)),
+    // Alerts are most of what the channel gets: weeks before their log would count videos only.
+    telegramFrom: prevFile?.history?.find((w) => w.telegram)?.week ?? firstWeek(alerts.map((a) => a.alertedAt)),
+    // The week PostHog began in is only partly measured: clicks count from the next one.
+    clicksFrom: utm != null && siteFirstDay ? isoWeekKey(new Date(mondayOf(new Date(`${siteFirstDay}T00:00:00Z`)).getTime() + 7 * DAY)) : null,
+  };
+  const history = mergeHistory(
+    prevFile?.history ?? [],
+    weekTotals(applyUtm([...aggregateBluesky(histPosts, histWeeks), ...aggregateTelegram(telegramEvents, histWeeks)], utm, histWeeks), histWeeks, known, now),
+  );
   const fresh: SocialEngagementFile = {
     version: 1,
     generatedAt: now.toISOString(),
@@ -694,16 +758,16 @@ export async function collect(opts: { fetchFeed?: typeof fetchAuthorFeed; outPat
     coverageStart,
     rows,
     highlights: weeklyHighlights(posts, weeks),
+    history,
     notes: [
       'Bluesky counts are read today for every post of the window, so recent weeks keep growing; weeks that leave the window stay frozen at their last reading.',
       'A thread (root post plus our own replies) counts as one post with the interactions of all its parts.',
       'Telegram: messages actually sent (alerts from the triage log, tracker updates with status "sent", video records); a bot cannot read views or reactions on a channel.',
+      'Weekly history: Bluesky totals cover the posts still on the account (deleted ones are not counted); older weeks were read once, on the day the history was built. Telegram updates are counted only since 2026-12-15, alerts since the first week shown.',
       'UTM clicks are counted in the week of the click, by utm_source and utm_medium (utm_campaign=tracker_update for Telegram updates).',
     ],
   };
-  const prev = readJson<unknown>(outPath, null);
-  const prevParsed = SocialEngagementFileSchema.safeParse(prev);
-  const merged = mergeWithPrevious(prevParsed.success ? prevParsed.data : null, fresh, now);
+  const merged = mergeWithPrevious(prevFile, fresh, now);
   const file = SocialEngagementFileSchema.parse(merged);
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, JSON.stringify(file, null, 2) + '\n', 'utf8');
