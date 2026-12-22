@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T12:55:29Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "paraguay-pena-impeachment"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.abc.com.py/nacionales/2026/12/22/caso-ueno-bank-se-entrego-carlos-pereira-exconsejero-del-ips/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
