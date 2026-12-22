@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T19:11:16Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sudan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/22/al-menos-24-civiles-mueren-en-ataques-paramilitares-en-el-oeste-de-sudan/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
