@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T12:55:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "brazil"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/22/la-policia-de-brasil-registra-las-oficinas-de-flavio-bolsonaro-y-su-abogado-por-una-trama-de-blanqueo-de-dinero/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
