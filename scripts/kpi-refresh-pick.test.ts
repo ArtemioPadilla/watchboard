@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   planRefresh,
+  shareSlots,
   renderBrief,
   trackerCount,
   emptyState,
@@ -27,6 +28,20 @@ const kpi = (id: string, age: number | null, extra: Record<string, unknown> = {}
 });
 const tracker = (slug: string, kpis: unknown[], over: Partial<TrackerInput> = {}): TrackerInput => ({
   slug, config: { status: 'active', temporal: 'live' }, kpis, kpisLastRun: daysAgo(3), ...over,
+});
+
+describe('the places of a run', () => {
+  const t = (slug: string, contradictedCount?: number) => ({ slug, staleCount: 1, oldestAgeDays: 40, kpis: [], ...(contradictedCount ? { contradictedCount } : {}) });
+  const order = [t('stale-1'), t('stale-2'), t('stale-3'), t('read-little'), t('read-most'), t('wrong', 1)];
+  const readers = new Map([['read-most', 40], ['read-little', 3], ['not-due', 90]]);
+  it('contradicted first, then the stalest and the most read by turns', () => {
+    expect(shareSlots(order, readers, 5).map((x) => x.slug)).toEqual(['wrong', 'stale-1', 'read-most', 'stale-2', 'read-little']);
+  });
+  it('without readers it is the stale order, and it never asks for more than there is', () => {
+    expect(shareSlots(order, new Map(), 3).map((x) => x.slug)).toEqual(['wrong', 'stale-1', 'stale-2']);
+    expect(shareSlots(order, readers, 50)).toHaveLength(order.length);
+    expect(shareSlots([], readers, 8)).toEqual([]);
+  });
 });
 
 describe('planRefresh', () => {

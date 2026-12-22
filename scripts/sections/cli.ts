@@ -23,7 +23,7 @@ import type { TrackerConfig } from '../../src/lib/tracker-config.js';
 import { checkAll, MAX_LAG_DAYS } from '../check-hero-freshness.js';
 import { applyEdits, parseLocated, replaceValue, spliceOrStringify, appendProp, type TextEdit } from '../lib/json-splice.js';
 import { loadAllTrackers } from '../lib/load-trackers-node.js';
-import { readTraffic } from '../translate/priority.js';
+import { topicReaders } from '../lib/topic-readers.js';
 import { memoryPath, readMemory, serializeMemory, sha256 } from '../translate/string-table.js';
 import { fetchPage, type Fetcher } from '../settle-evidence.js';
 import { applySources, type RowResult } from './evidence.js';
@@ -89,7 +89,7 @@ export function survey(root: string, configs: readonly TrackerConfig[], now: Dat
 export function makePlan(root: string, configs: readonly TrackerConfig[], now: Date, only?: string): Plan {
   const { trackers, needs } = survey(root, configs, now);
   const state = readState(root);
-  const sessions = readTraffic(root);
+  const sessions = topicReaders(root);
   return { version: 1, day: now.toISOString().slice(0, 10), heroes: pickHeroes(needs, state, sessions, now, { only }), sources: pickSources(trackers, state, sessions, now, { only }) };
 }
 

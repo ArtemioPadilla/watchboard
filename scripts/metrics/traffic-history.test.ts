@@ -3,8 +3,8 @@ import { chunks, mergeDays, parseVisits, sessionsQuery, toDays, automatedCheck, 
 import { evaluateVisits, lostDays } from './traffic-history-health';
 import { buildHistory, serialize } from './traffic-history';
 
-const row = (day: string, over: Partial<Record<'ref' | 'src' | 'pv' | 'ua', string | number>> = {}) =>
-  [day, over.ref ?? '', over.src ?? '', '', over.pv ?? 1, 0, 0, 'Desktop', 'Chrome', over.ua ?? 'Mozilla/5.0', '147.0.1', 'Linux', '1920', '1080', 'America/New_York'];
+const row = (day: string, over: Partial<Record<'ref' | 'src' | 'pv' | 'ua' | 'who', string | number>> & { paths?: string[] } = {}) =>
+  [day, over.ref ?? '', over.src ?? '', '', over.pv ?? 1, 0, 0, 'Desktop', 'Chrome', over.ua ?? 'Mozilla/5.0', '147.0.1', 'Linux', '1920', '1080', 'America/New_York', over.who ?? '', 'mx', over.paths ?? ['/iran-conflict/']];
 const day = (date: string, visits: number): HistoryDay => ({ date, visits, pageviews: visits, channels: visits ? { direct: visits } : {} });
 const file = (days: HistoryDay[], firstDay = days[0].date): TrafficHistoryFile => ({ version: 1, updatedAt: '', firstDay, days, notes: [] });
 const now = new Date('2026-12-22T05:41:00Z');
@@ -56,7 +56,7 @@ describe('days', () => {
 });
 
 describe('visits that look automated', () => {
-  const v = (over: Partial<Visit> = {}): Visit => ({ day: '2026-12-10', channel: 'direct', pageviews: 1, clicks: 0, scroll: 0, device: 'Desktop', setup: 'fleet', ...over });
+  const v = (over: Partial<Visit> = {}): Visit => ({ day: '2026-12-10', channel: 'direct', pageviews: 1, clicks: 0, scroll: 0, device: 'Desktop', setup: 'fleet', person: '', country: '', paths: [], ...over });
   const many = (n: number, over: Partial<Visit> = {}) => Array.from({ length: n }, () => v(over));
 
   it('marks the idle visits of a crowd of identical setups, not the ones that did something', () => {
@@ -90,6 +90,7 @@ describe('buildHistory', () => {
     const q = query('2026-12-01', [row('2026-12-02'), row('2026-12-20')]);
     const a = await buildHistory({ query: q, prev: null, now });
     const b = await buildHistory({ query: q, prev: a.file, now });
+    expect(a.file.readers).toMatchObject({ from: '2026-11-22', to: '2026-12-22', visits: 2 });
     expect(a.file.days).toHaveLength(21);
     expect(a.file.days.reduce((n, d) => n + d.visits, 0)).toBe(2);
     expect(b.file.days).toEqual(a.file.days);
@@ -112,6 +113,10 @@ describe('buildHistory', () => {
     const s = serialize(f);
     expect(JSON.parse(s)).toEqual(f);
     expect(s.split('\n').filter((l) => l.includes('"date"'))).toHaveLength(2);
+    const topics = ['a', 'b'].map((slug) => ({ slug, visits: 2, read: 1 }));
+    const r = { ...f, readers: { from: '', to: '', rule: '', visits: 4, automated: 0, read: 2, returning: [], countries: [{ country: 'MX', visits: 4, automated: 0, read: 2 }], topics } };
+    expect(JSON.parse(serialize(r))).toEqual(r);
+    expect(serialize(r).split('\n').filter((l) => l.includes('"slug"'))).toHaveLength(2);
   });
 });
 

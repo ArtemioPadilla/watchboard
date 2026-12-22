@@ -49,6 +49,12 @@ describe('nightly cap order', () => {
     expect(cut.deferred).toEqual(['colombia-earthquake-2026', 'papua-riots-2026']);
   });
 
+  it('among quiet ones with the same events, the one people read', () => {
+    const due = ['a-quiet', 'b-read'].map((slug) => ({ slug, overdue: 1010 }));
+    expect(orderDue(due, { 'a-quiet': { events: 1, readers: 0 }, 'b-read': { events: 1, readers: 12 } })[0].slug).toBe('b-read');
+    expect(orderDue(due, { 'a-quiet': { events: 2, readers: 0 }, 'b-read': { events: 1, readers: 12 } })[0].slug).toBe('a-quiet');
+  });
+
   it('equal activity: the longest since its nightly, then the exact ratio, then the slug', () => {
     const due = [
       { slug: 'b', overdue: 1005 },

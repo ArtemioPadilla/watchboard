@@ -15,7 +15,20 @@ export interface HistoryDayLite {
   /** Visits by channel that behaved like a program; included in `channels`. */
   automated?: Record<string, number>;
 }
-export interface TrafficHistoryLite { updatedAt: string; firstDay: string; automatedRule?: string; days: HistoryDayLite[]; notes?: string[] }
+/** Who read and what, last 30 closed days (scripts/metrics/readers.ts). */
+export interface ReadersLite {
+  from: string;
+  /** Exclusive. */
+  to: string;
+  rule: string;
+  visits: number;
+  automated: number;
+  read: number;
+  returning: { days: number; people: number; back: number }[];
+  countries?: { country: string; visits: number; automated: number; read: number }[];
+  topics: { slug: string; visits: number; read: number }[];
+}
+export interface TrafficHistoryLite { updatedAt: string; firstDay: string; automatedRule?: string; days: HistoryDayLite[]; readers?: ReadersLite; notes?: string[] }
 
 const isObj = (v: unknown): v is Record<string, unknown> => Boolean(v) && typeof v === 'object';
 export function parseTrafficHistory(v: unknown): TrafficHistoryLite | null {

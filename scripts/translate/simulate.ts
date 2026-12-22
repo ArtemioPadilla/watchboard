@@ -26,7 +26,8 @@ import {
   type PendingFile,
   type TableItem,
 } from './string-table.js';
-import { audienceGroup, audienceRank, isRecentDigest, readBehindDays, partitionAgeDays, priorityOf, readAudienceConfigs, readTraffic, RECENT_EVENT_DAYS, type Priority } from './priority.js';
+import { audienceGroup, audienceRank, isRecentDigest, readBehindDays, partitionAgeDays, priorityOf, readAudienceConfigs, RECENT_EVENT_DAYS, type Priority } from './priority.js';
+import { topicReaders } from '../lib/topic-readers.js';
 
 const DAY_MS = 86_400_000;
 
@@ -110,7 +111,7 @@ export function simulate(opts: {
   const memory = readMemory(root, locale);
   harvestCurrent(trackersDir, slugs, memory);
   const activity = rankTrackers(trackersDir, slugs, now);
-  const rank = order === 'new' ? audienceRank(slugs, readAudienceConfigs(trackersDir, slugs), readTraffic(root), activity, readBehindDays(trackersDir, slugs, locale)) : activity;
+  const rank = order === 'new' ? audienceRank(slugs, readAudienceConfigs(trackersDir, slugs), topicReaders(root), activity, readBehindDays(trackersDir, slugs, locale)) : activity;
   const priority = order === 'new' ? priorityOf : legacyPriority;
 
   const withMeta = new Set<string>();

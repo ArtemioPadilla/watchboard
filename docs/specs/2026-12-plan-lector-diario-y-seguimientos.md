@@ -38,7 +38,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 26 | 6.3 · Español completo | 2.4 | ☑ |
 | 27 | 6.4 · Retirar lo que sobra | 1.5, 2.1 | ☑ |
 | 28 | T5 · Limpieza | — | ☑ |
-| 29–32 | T2, T3, T4 y T6 (sección 5) | se intercalan; T3 va antes de 5.2 | T2, T3 y T4 ☑ |
+| 29–32 | T2, T3, T4 y T6 (sección 5) | se intercalan; T3 va antes de 5.2 | ☑ |
 
 Todo lo que toca los prompts de `update-data.yml` (U1, 0.2, 0.3, 0.4, 3.1, 4.2) va en serie: en paralelo choca.
 
@@ -224,6 +224,7 @@ Son metas de dirección. Con 1,676 sesiones al mes, y casi un tercio desde Singa
 - **T5 · Limpieza.** Pasos inalcanzables de `new_tracker` en `hourly-scan.yml`, `scripts/generate-hook.ts` sin uso, el paso que falta por fijar modelo, y `ESTADO.md` y `CLAUDE.md` al día.
   **Cómo quedó.** El escaneo horario perdió siete pasos que nada alcanzaba y, con ellos, el permiso de abrir issues y despachar flujos: el trabajo que lee noticias ahora solo puede guardar sus datos. También salieron el generador de ganchos, las partes de `draft-tracker.ts` que solo usaban esos pasos y la última excepción de modelo.
 - **T6 · Lectores reales (#527).** Separar tráfico probablemente automático, revisar qué temas se leen y ajustar prioridades. Cierra AUD-01.
+  **Cómo quedó.** `traffic-history.json` cuenta aparte las visitas que leyeron: abrieron otra página, hicieron clic o bajaron, y no se parecen a un programa. Lo hace por tema y por país, y dice cuánta gente volvió a los 7 y a los 30 días. Con esa cuenta, y no con las sesiones, se ordena qué se traduce y qué secciones se respaldan primero; decide los empates de la noche y uno de cada dos lugares de la verificación diaria de cifras. Se ve en `/metrics/` y en la nota de los lunes.
 
 Issues que se cierran con evidencia: #761 (con U1 y U2), #544 (cuando baje la proporción de KPI viejos), #527 (con T6). #600 avanza solo cuando la cuota baje del 70 %. El PR #762 es de otra sesión y no se toca.
 
