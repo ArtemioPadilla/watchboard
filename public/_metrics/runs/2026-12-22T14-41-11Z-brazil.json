@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T14:41:11Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "brazil"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www1.folha.uol.com.br/mundo/2026/12/lula-convida-vice-presidente-da-argentina-para-a-posse-em-vez-de-milei.shtml",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
