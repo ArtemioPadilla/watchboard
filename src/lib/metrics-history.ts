@@ -131,7 +131,6 @@ export function axisTicks(max: number): number[] {
 export interface Annotation { date: string; label: string; charts: ('visits' | 'social')[] }
 /** Our own changes that move these numbers without the audience having changed. */
 export const ANNOTATIONS: Annotation[] = [
-  { date: '2026-12-07', label: 'Links in our posts started to carry their own tag. Clicks before this week cannot be told apart, so they are not measured.', charts: ['social'] },
   { date: '2026-12-15', label: 'Bluesky started publishing by rules, without waiting for approval: more posts a week from here.', charts: ['social'] },
   { date: '2026-12-20', label: 'A first visit no longer loads the page twice. That lowers pageviews per visit, not visits.', charts: ['visits'] },
 ];

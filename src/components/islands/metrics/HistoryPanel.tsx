@@ -179,7 +179,7 @@ function BarsTable({ caption, bars, series, extra }: { caption: string; bars: Ba
 const SOCIAL_CHARTS: { metric: SocialMetric; title: string; unit: string; note?: string }[] = [
   { metric: 'posts', title: 'Posts published', unit: 'posts' },
   { metric: 'interactions', title: 'Interactions', unit: 'interactions', note: 'Bluesky likes, reposts, replies and quotes. Telegram does not let a bot read them, so they are not measurable.' },
-  { metric: 'clicks', title: 'Clicks to the site', unit: 'clicks', note: 'Pageviews that arrived through a link in our posts.' },
+  { metric: 'clicks', title: 'Clicks to the site', unit: 'clicks', note: 'Pageviews that arrived through a link in our posts. Before that week the links did not say which channel they came from.' },
 ];
 const RANGES: { key: HistoryRange; label: string }[] = [{ key: '30d', label: '30 days' }, { key: '90d', label: '90 days' }, { key: 'all', label: 'All' }];
 const h3: CSSProperties = { fontSize: '0.95rem', margin: '1.25rem 0 0.35rem', color: 'var(--text-primary)', fontWeight: 600 };
