@@ -41,6 +41,7 @@
  */
 import { evaluateImages, type ImagesFile } from '../metrics/images-health';
 import { evaluateVisits, type VisitsHealthInput } from '../metrics/traffic-history-health';
+import { urlKey } from '../hourly-types';
 import { createHash } from 'node:crypto';
 
 // ── What is watched ─────────────────────────────────────────────────────
@@ -113,6 +114,8 @@ export const HEAVY_QUEUE_MAX_AGE_H = 6;
  * wait longer than a day; the triage log the check reads keeps two weeks.
  */
 export const HEAVY_QUEUE_LOOKBACK_H = 72;
+/** How much of the triage log the check reads: that window, plus the days before it for decisions taken earlier. */
+export const TRIAGE_READ_H = HEAVY_QUEUE_LOOKBACK_H + 72;
 export const HIGH_SCORE = 0.85;
 /** The daily digest goes out at the first tick of the UTC day at or after this hour. */
 export const DIGEST_HOUR_UTC = 7;
@@ -359,13 +362,17 @@ export function evaluateOutputs(i: WatchInputs): OutputCheck[] {
   if (!i.triage) {
     out.push({ id: 'heavy-queue', status: 'unknown', detail: 'triage log not readable', producer: 'hourly-scan.yml', remedy: 'alert' });
   } else {
-    const triaged = new Map<string, number>();
-    for (const e of i.triage) if (e.scan === 'heavy') triaged.set(e.url, Math.max(triaged.get(e.url) ?? 0, t(e.at)));
+    // Decided is what the queue calls decided (splitPending): any heavy decision
+    // for the URL, also one from before the light scan queued it. The heavy scan
+    // polls sources of its own and can get there first: a headline decided at
+    // 20:09 and queued at 20:16 held this check red until it aged out, and a
+    // problem that is already open alerts nobody about the next one.
+    const decided = new Set(i.triage.filter((e) => e.scan === 'heavy').map((e) => urlKey(e.url)));
     const waiting = i.triage.filter((e) => {
       if (e.scan !== 'light' || e.decision === 'discard' || e.confidence < HIGH_SCORE) return false;
       const age = hoursBetween(e.at, now);
       if (age < HEAVY_QUEUE_MAX_AGE_H || age > HEAVY_QUEUE_LOOKBACK_H) return false;
-      return !((triaged.get(e.url) ?? 0) >= t(e.at));
+      return !decided.has(urlKey(e.url));
     });
     const oldest = waiting.map((e) => hoursBetween(e.at, now)).sort((a, b) => b - a)[0];
     out.push(waiting.length

@@ -254,6 +254,21 @@ describe('output checks', () => {
     expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('unknown');
   });
 
+  it('heavy-queue: a decision taken before the light scan queued the URL counts, as it does for the queue', () => {
+    // 2026-12-21: the heavy scan polled the Polish warehouse arrests itself and
+    // decided at 20:09; the light scan queued the same URL at 20:16.
+    const i = healthy();
+    const url = 'https://news.google.com/rss/articles/CBMitgFBVV95cUxQ?oc=5';
+    i.triage = [
+      { at: ago(23.9), url, scan: 'heavy', decision: 'discard', confidence: 0 },
+      { at: ago(23.8), url, scan: 'light', decision: 'update', confidence: 0.95 },
+    ];
+    expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('ok');
+    // One nobody decided still alerts, whatever else was decided.
+    i.triage.push({ at: ago(23.8), url: 'https://x/undecided', scan: 'light', decision: 'update', confidence: 0.95 });
+    expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')).toMatchObject({ status: 'fail', detail: expect.stringContaining('1 candidate ') });
+  });
+
   it('visits: alerts when the history stops growing, and never dispatches', () => {
     const i = healthy();
     expect(evaluateOutputs(i).find((o) => o.id === 'visits')).toMatchObject({ status: 'ok', remedy: 'alert' });

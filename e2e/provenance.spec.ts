@@ -80,7 +80,10 @@ test.describe('Provenance and honesty UI', () => {
     test.skip(!res || res.status() >= 400, 'no briefing index');
     const first = page.locator('a[href*="/briefing/20"]').first();
     test.skip(!(await first.count()), 'no briefing days');
+    // The click returns when the day's page starts to arrive (~290 KB). Counted
+    // before it was parsed there was no digest, and the test skipped itself.
     await first.click();
+    await page.waitForURL(/\/briefing\/20\d\d-\d\d-\d\d\/?$/, { waitUntil: 'load' });
     const digest = page.locator('.group-digest');
     test.skip(!(await digest.count()), 'no digest on this day');
     await expect(digest.first().locator('.provenance-badge')).toBeVisible();

@@ -1,6 +1,6 @@
 # Plan de ejecución: lector diario y seguimientos
 
-**Fecha:** 2026-12-22 · **Estado:** autorizado el 2026-12-22, en curso · **Origen:** [auditoría del 21 de diciembre](https://claude.ai/artifact/3WMquGgUaZGtvkLAeVABuK), más los pendientes de rondas anteriores, los issues abiertos y la retro de la semana 51.
+**Fecha:** 2026-12-22 · **Estado:** autorizado y entregado completo el 2026-12-22; faltan las mediciones con fecha (sección 7) · **Origen:** [auditoría del 21 de diciembre](https://claude.ai/artifact/3WMquGgUaZGtvkLAeVABuK), más los pendientes de rondas anteriores, los issues abiertos y la retro de la semana 51.
 
 Objetivo: que una persona pueda abrir Watchboard cada día, entender en pocos minutos qué cambió y por qué importa, comprobar de dónde sale cada dato y tener una razón para volver mañana.
 
@@ -213,7 +213,7 @@ Son metas de dirección. Con 1,676 sesiones al mes, y casi un tercio desde Singa
 ## 5. Seguimientos técnicos
 
 - **T1 · Cola de noticias, triage e incidentes.** El triage falló cinco veces entre el 19 y el 21 de diciembre: hay que encontrar la causa y dar un segundo intento. Cinco noticias urgentes del 19 de diciembre salieron de la cola sin ninguna decisión registrada. Los hechos sí llegaron a sus temas por otra vía, pero nada lo garantiza. Hay que saber por qué salieron y registrar siempre un motivo. Otras dos, de las 04:01 y 04:16 UTC de hoy, esperan turno normal. Se completan los tres reportes de `docs/incidents/` (hoy con huecos).
-  **Cómo quedó.** De las cinco fallas, tres eran la cuota semanal agotada y dos un plan completo que se tiró por usar 11 turnos de 10. Ahora el triage se juzga por el plan que dejó, no por cómo terminó la sesión, y tiene un segundo intento salvo si la cuota se acabó. Las cinco noticias salieron porque la cola las daba por vistas al leerlas, no al decidirlas; eso ya lo había corregido #707, y desde entonces las 101 urgentes tienen decisión o siguen en espera. Lo que caduca queda en el registro con su motivo. De paso, dos corridas de traducción del mismo turno ya no se pisan al publicar.
+  **Cómo quedó.** De las cinco fallas, tres eran la cuota semanal agotada y dos un plan completo que se tiró por usar 11 turnos de 10. Ahora el triage se juzga por el plan que dejó, no por cómo terminó la sesión, y tiene un segundo intento salvo si la cuota se acabó. Las cinco noticias salieron porque la cola las daba por vistas al leerlas, no al decidirlas; eso ya lo había corregido #707, y desde entonces las 101 urgentes tienen decisión o siguen en espera. Lo que caduca queda en el registro con su motivo. De paso, dos corridas de traducción del mismo turno ya no se pisan al publicar. Al cerrar el plan apareció que el vigilante de esa cola seguía encendido por una noticia ya decidida: exigía una decisión posterior a la entrada en la cola, y el escaneo con IA a veces llega primero. Ahora usa la misma regla que la cola.
 - **T2 · Duplicados y alertas mal dirigidas.** 7.8 % de eventos repetidos entre temas (meta 2 %) y 10.3 % de alertas al tema equivocado (meta 1 %). Se amplía el juego de casos etiquetados antes de tocar reglas.
   *Cómo quedó (22 dic).* Los duplicados se resolvieron en T3. Para las alertas se etiquetaron otros 121 titulares antes de tocar nada: 17 iban al tema equivocado (14 %) y ahora va 1 (0.8 %), sin perder ninguna alerta que valiera la pena. Sobre los 20,241 titulares que el escaneo vio desde octubre las reglas cambian 228 de tema; en los 18 donde el escaneo con IA ya había dado su veredicto, las reglas nuevas coinciden con él en 17 y las anteriores en ninguno. Falta medir una semana real: el informe de los lunes la da.
 - **T3 · Ontología.** Falta Santiago Peña en el catálogo, y las relaciones `partOf` y `follows`. La cobertura de sucesos medida el 14 de diciembre era de 30.6 % frente a 90 %: se vuelve a medir y se decide si la meta tiene sentido.
@@ -249,6 +249,7 @@ Nada de esto detiene las fases 0 a 6.
 - **28 dic, 04:43 UTC:** corre sola la limpieza de ramas ya fusionadas.
 - **30 dic:** medir la meta de duplicados de ON-07.
 - **1 ene:** X vuelve a publicar.
+- **21 ene:** medir contra las metas de la sección 4 (portada, tema, evento y lectores que vuelven) y revisar juntos.
 
 ## 8. Cómo se trabaja
 
