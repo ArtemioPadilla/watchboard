@@ -1,3 +1,5 @@
+import { fromLocalePath, toLocalePath } from '../lib/localized-paths';
+
 export type Locale = 'en' | 'es' | 'fr' | 'pt';
 
 export const DEFAULT_LOCALE: Locale = 'en';
@@ -328,6 +330,10 @@ const en = {
   'header.updateUnknown': 'Last update time unknown',
   'header.3dGlobe': '3D Globe',
   'header.about': 'About',
+  // Site menu (site-menu.ts)
+  'menu.label': 'Site',
+  'menu.today': 'Today',
+  'menu.search': 'Search',
 
   // Footer
   'footer.rssFeed': 'RSS Feed',
@@ -1345,6 +1351,10 @@ const es: TranslationKeys = {
   'header.updateUnknown': 'Hora de actualización desconocida',
   'header.3dGlobe': 'Globo 3D',
   'header.about': 'Acerca de',
+  // Site menu (site-menu.ts)
+  'menu.label': 'Sitio',
+  'menu.today': 'Hoy',
+  'menu.search': 'Buscar',
 
   'footer.rssFeed': 'Fuente RSS',
   'footer.status': 'Estado',
@@ -2349,6 +2359,10 @@ const fr: TranslationKeys = {
   'header.updateUnknown': 'Heure de mise à jour inconnue',
   'header.3dGlobe': 'Globe 3D',
   'header.about': 'À propos',
+  // Site menu (site-menu.ts)
+  'menu.label': 'Site',
+  'menu.today': "Aujourd'hui",
+  'menu.search': 'Rechercher',
 
   'footer.rssFeed': 'Flux RSS',
   'footer.status': 'Statut',
@@ -3353,6 +3367,10 @@ const pt: TranslationKeys = {
   'header.updateUnknown': 'Hora de atualização desconhecida',
   'header.3dGlobe': 'Globo 3D',
   'header.about': 'Sobre',
+  // Site menu (site-menu.ts)
+  'menu.label': 'Site',
+  'menu.today': 'Hoje',
+  'menu.search': 'Buscar',
 
   'footer.rssFeed': 'Feed RSS',
   'footer.status': 'Status',
@@ -4117,8 +4135,9 @@ export function trackerHref(basePath: string, slug: string, locale: Locale): str
 export function localizedPath(pathname: string, target: Locale, base: string = siteBase()): string {
   const rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\/+/, '');
   const segments = rest.split('/');
-  if (SUPPORTED_LOCALES.includes(segments[0] as Locale)) segments.shift();
-  return `${base}${localePrefix(target)}${segments.join('/')}`;
+  const from = SUPPORTED_LOCALES.includes(segments[0] as Locale) ? segments.shift()! : DEFAULT_LOCALE;
+  const path = toLocalePath(fromLocalePath(`/${segments.join('/')}`, from), target);
+  return `${base}${localePrefix(target)}${path.slice(1)}`;
 }
 
 /**

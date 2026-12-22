@@ -103,8 +103,11 @@ describe('skip link wiring', () => {
       const src = readFileSync(p, 'utf8');
       if (!src.includes('BaseLayout')) return false;
       if (src.includes('id="main-content"')) return false;
-      // The geo pages render GeoIndex, which carries the target itself.
-      return !(src.includes('<GeoIndex') && readFileSync(join(SRC, 'components/static/GeoIndex.astro'), 'utf8').includes('id="main-content"'));
+      // A thin page (geo, /today/, /es/hoy/…) renders one static component
+      // that carries the target itself.
+      return ![...src.matchAll(/^import (\w+) from '[./]+(components\/static\/\w+\.astro)'/gm)].some(
+        ([, name, file]) => src.includes(`<${name}`) && readFileSync(join(SRC, file), 'utf8').includes('id="main-content"'),
+      );
     });
     expect(missing.map((p) => p.slice(SRC.length))).toEqual([]);
   });

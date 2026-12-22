@@ -28,6 +28,8 @@
  * presence in the sitemap cannot disagree.
  */
 
+import { fromLocalePath, toLocalePath } from './localized-paths';
+
 export const SEO_LOCALES = ['en', 'es', 'fr', 'pt'] as const;
 export type SeoLocale = (typeof SEO_LOCALES)[number];
 /** The locale served without a prefix (`prefixDefaultLocale: false`). */
@@ -67,7 +69,8 @@ export function normalizePagePath(pathname: string): string {
 /**
  * Split `/es/iran-conflict/` into `{ locale: 'es', path: '/iran-conflict/' }`.
  * Paths without a locale prefix are the default locale. `basePath` is removed
- * first when the site is served under a sub-path.
+ * first when the site is served under a sub-path. A translated address comes
+ * back as its English one (`/es/hoy/` → `/today/`, localized-paths.ts).
  */
 export function splitLocale(pathname: string, basePath = '/'): { locale: SeoLocale; path: string } {
   let p = normalizePagePath(pathname);
@@ -76,7 +79,7 @@ export function splitLocale(pathname: string, basePath = '/'): { locale: SeoLoca
   const first = p.split('/')[1] ?? '';
   if (first && first !== DEFAULT_SEO_LOCALE && isSeoLocale(first)) {
     const rest = p.slice(first.length + 1);
-    return { locale: first, path: rest || '/' };
+    return { locale: first, path: fromLocalePath(rest || '/', first) };
   }
   return { locale: DEFAULT_SEO_LOCALE, path: p };
 }
@@ -84,7 +87,7 @@ export function splitLocale(pathname: string, basePath = '/'): { locale: SeoLoca
 /** `('/x/', 'es')` → `'/es/x/'`; the default locale has no prefix. */
 export function localizedPath(path: string, locale: SeoLocale): string {
   const p = normalizePagePath(path);
-  return locale === DEFAULT_SEO_LOCALE ? p : `/${locale}${p}`;
+  return locale === DEFAULT_SEO_LOCALE ? p : `/${locale}${toLocalePath(p, locale)}`;
 }
 
 /** Absolute URL for a locale-less site path. */
@@ -131,14 +134,26 @@ export function entityRoute(path: string): { id: string | undefined } | null {
   }
 }
 
+/** First segments of the other pages built in English and Spanish only. */
+const EN_ES_SEGMENTS: ReadonlySet<string> = new Set(['today', 'privacy']);
+
+/** The day of a `/today/{day}/` path (the daily edition), or null for any other path. */
+export function editionDay(path: string): string | null {
+  const m = normalizePagePath(path).match(/^\/today\/(\d{4}-\d{2}-\d{2})\/$/);
+  return m ? m[1] : null;
+}
+
 /**
  * The locales a locale-less route exists in: all four for the home page and
- * the tracker dashboards, English and Spanish for the entity pages, none
+ * the tracker dashboards, English and Spanish for the entity pages and the
+ * daily edition, none
  * (English only, no alternates) for everything else.
  */
 export function routeLocales(path: string, localizedSlugs: ReadonlySet<string>): readonly SeoLocale[] {
   if (isLocalizedRoute(path, localizedSlugs)) return SEO_LOCALES;
   if (entityRoute(path)) return ENTITY_LOCALES;
+  const seg = firstSegment(path);
+  if (seg && EN_ES_SEGMENTS.has(seg) && !localizedSlugs.has(seg)) return ENTITY_LOCALES;
   return [];
 }
 
@@ -358,6 +373,8 @@ export interface SeoIndex {
    * (`briefingIndexable`).
    */
   briefingEvents?: ReadonlyMap<string, number>;
+  /** Day of the newest daily edition: what `/today/` and its archive show. */
+  latestEdition?: string;
 }
 
 // ── Daily briefings ─────────────────────────────────────────────────────────
@@ -439,7 +456,7 @@ export function sitemapIncludes(url: string, basePath: string, index: SeoIndex):
  *
  *  - event permalink `/x/events/2026-03-01-…/` → that event's day
  *  - any other tracker page, any locale → the tracker's latest event
- *  - `/briefing/2026-03-01/` → that day
+ *  - `/briefing/2026-03-01/` and the edition `/today/2026-12-22/` → that day
  *  - home pages and `/briefing/` → the latest event across indexed trackers
  *  - entity page `/entity/Q30/`, any locale → the newest event it lists;
  *    the entity index `/entity/` → the newest across entity pages
@@ -463,6 +480,10 @@ export function sitemapLastmod(url: string, basePath: string, index: SeoIndex, n
     if (entity.id !== undefined) return index.entityPages.get(entity.id)?.lastmod ?? undefined;
     return latestDay([...index.entityPages.values()].map((e) => e.lastmod), now) ?? undefined;
   }
+
+  const edition = editionDay(path);
+  if (edition) return latestDay([edition], now) ?? undefined;
+  if (segs[0] === 'today') return index.latestEdition;
 
   if (segs[0] === 'briefing' && segs[1]) {
     const day = latestDay([eventDateUpperBound(segs[1])], now);

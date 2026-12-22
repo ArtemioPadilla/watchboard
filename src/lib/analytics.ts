@@ -31,6 +31,8 @@ export interface ReaderEvents {
   tracker_viewed: { tracker_slug: string };
   globe_opened: { tracker_slug: string };
   event_viewed: { tracker_slug: string };
+  edition_opened: { edition: string };
+  edition_finished: { edition: string };
   // What the reader does with the content.
   source_clicked: { host: string };
   tracker_followed: { tracker_slug: string; following: boolean };
@@ -129,6 +131,7 @@ export function installPageAnalytics(doc: Document = document): void {
   const view = VIEWS.find((v) => v === marker?.dataset.view);
   const slug = marker?.dataset.trackerSlug;
   if (view && slug) trackEvent(view, { tracker_slug: slug });
+  if (marker?.dataset.view === 'edition_opened' && marker.dataset.editionDate) trackEvent('edition_opened', { edition: marker.dataset.editionDate });
 
   const onClick = (e: Event) => {
     if ((e as MouseEvent).button > 1) return; // left and middle open it

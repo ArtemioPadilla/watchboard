@@ -1,0 +1,225 @@
+---
+/**
+ * One edition: /today/, /es/hoy/ and their dated pages (plan 1.3). It reads
+ * from top to bottom and ends. Data and wording: src/lib/edition-view.ts.
+ */
+import SiteHeader from './SiteHeader.astro';
+import type { EditionView, EditionLocale } from '../../lib/edition-view';
+import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
+import { newsletterPath } from '../../lib/newsletter';
+
+interface Props {
+  view: EditionView;
+  locale: EditionLocale;
+  /** True on /today/ and /es/hoy/: the page says when the edition is not of today. */
+  latest?: boolean;
+}
+
+const { view: v, locale, latest = false } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const how = `${methodologyPath(locale, basePath)}#daily-edition`;
+const label = {
+  today: es ? 'Hoy' : 'Today',
+  edition: es ? 'Edición del día' : 'Daily edition',
+  why: es ? 'Por qué importa' : 'Why it matters',
+  sources: es ? 'Fuentes' : 'Sources',
+  tier: es ? 'nivel' : 'tier',
+  how: es ? 'Cómo se eligen' : 'How they are chosen',
+  context: es ? 'Todo el contexto' : 'Full context',
+  event: es ? 'El hecho, en inglés' : 'The event',
+  also: es ? 'También en' : 'Also in',
+  next: es ? 'Qué viene' : 'What comes next',
+  end: es ? 'Eso es todo por hoy.' : "That's all for today.",
+  archive: es ? 'Todas las ediciones' : 'Every edition',
+  latest: es ? 'Ir a la edición más reciente' : 'Go to the latest edition',
+};
+---
+<SiteHeader locale={locale} current="today" />
+<main id="main-content" class="ed">
+  <div hidden data-view="edition_opened" data-edition-date={v.date}></div>
+  <header class="ed-head">
+    <p class="ed-kicker">{latest ? label.today : label.edition}</p>
+    <h1>{v.heading}{!latest && <span class="ed-year"> {es ? 'de ' : ''}{v.year}</span>}</h1>
+    <p class="ed-lede">{v.lede} <a href={how}>{label.how}</a></p>
+    {latest && (
+      <p class="ed-stale" hidden data-edition-stale={v.date} data-publish="11:43">
+        {es ? <>Esta es la edición más reciente. La de hoy sale alrededor de las <time data-edition-time>6:10 a. m. en Ciudad de México</time>.</>
+          : <>This is the latest edition. Today's is out around <time data-edition-time>12:10 UTC</time>.</>}
+      </p>
+    )}
+    {!latest && v.newer && <p class="ed-newer"><a href={v.latestHref}>{label.latest}</a></p>}
+  </header>
+
+  <ol class="ed-stories">
+    {v.stories.map((s) => (
+      <li class:list={['ed-story', s.image && 'has-image']} id={`story-${s.n}`} data-testid="edition-story">
+        <p class="ed-topic">
+          <span class="ed-n" aria-hidden="true">{s.n}</span>
+          <a href={s.tracker.href}>{s.tracker.icon && <span aria-hidden="true">{s.tracker.icon} </span>}{s.tracker.name}</a>
+        </p>
+        <h2 lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
+        {s.image && (
+          <figure class="ed-image">
+            <img src={s.image.src} alt="" width="960" height="540" loading={s.n === 1 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />
+            {s.image.credit && <figcaption>{es ? 'Foto' : 'Photo'}: {s.image.credit}</figcaption>}
+          </figure>
+        )}
+        <p class="ed-text" lang={s.text.lang}>{s.text.text}</p>
+        {s.why && <p class="ed-why" lang={s.why.lang}><strong lang={locale}>{label.why}.</strong> {s.why.text}</p>}
+        <p class="ed-sources">
+          <span>{label.sources}:</span>
+          {s.sources.map((x) => (
+            <span class="ed-source"><a href={x.url} rel="noopener noreferrer" target="_blank">{x.name}</a> <span class={`ed-tier t${x.tier}`}>{label.tier} {x.tier}</span></span>
+          ))}
+          <span class="ed-outlets">{s.outlets}</span>
+        </p>
+        <p class="ed-more">
+          <a href={s.tracker.href}>{label.context}: {s.tracker.name}</a>
+          {s.eventHref && <a href={s.eventHref} hreflang="en">{label.event}</a>}
+          {s.alsoIn.map((a) => <a href={a.href}>{label.also} {a.name}</a>)}
+        </p>
+      </li>
+    ))}
+  </ol>
+
+  {v.next.length > 0 && (
+    <section class="ed-next" aria-labelledby="ed-next-h" data-testid="edition-next">
+      <h2 id="ed-next-h">{label.next}</h2>
+      <ul>
+        {v.next.map((n) => (
+          <li><time datetime={n.day}>{n.label}</time><a href={n.href} lang={n.text.lang}>{n.text.text}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="ed-end" aria-labelledby="ed-end-h" data-edition-end data-testid="edition-end">
+    <h2 id="ed-end-h">{latest ? label.end : (es ? 'Fin de esta edición.' : 'End of this edition.')}</h2>
+    <p>
+      {es ? 'Cada mañana sale una nueva: ' : 'A new one is out every morning: '}
+      <a href={`${basePath}rss/${es ? 'hoy' : 'today'}.xml`}>{es ? 'recíbela por RSS' : 'get it by RSS'}</a>{es ? ', o la semana en el ' : ', or the week in the '}
+      <a href={`${basePath}${newsletterPath(locale).replace(/^\//, '')}`}>{es ? 'boletín' : 'newsletter'}</a>.
+    </p>
+    <nav class="ed-nav" aria-label={es ? 'Otras ediciones' : 'Other editions'}>
+      {v.previous && <a href={v.previous.href} rel="prev">{v.previous.label}</a>}
+      <a href={v.archiveHref}>{label.archive}</a>
+    </nav>
+    <p class="ed-ai">{disclosureLabel('ai', locale)} · <a href={methodologyPath(locale, basePath)}>{es ? 'Metodología' : 'Methodology'}</a></p>
+  </section>
+</main>
+
+<script>
+  import { installEditionPage } from '../../lib/edition-client';
+  installEditionPage(document);
+</script>
+
+<style>
+  .ed {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-primary);
+  }
+  .ed a { color: inherit; }
+  .ed-kicker { margin: 0 0 6px; font-size: 1rem; font-weight: 700; color: var(--accent-amber); }
+  .ed h1 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.3rem, 8vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+  .ed-year { color: var(--text-secondary); }
+  .ed-lede { margin: 14px 0 0; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
+  .ed-lede a { white-space: nowrap; }
+  .ed-lede a, .ed-newer a, .ed-end p a { color: var(--accent-blue); text-underline-offset: 3px; }
+  .ed-stale {
+    margin: 18px 0 0;
+    padding: 10px 14px;
+    border: 1px solid var(--border-light, var(--border));
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .ed-stories { list-style: none; margin: 34px 0 0; padding: 0; }
+  .ed-story { padding: 30px 0 34px; border-top: 1px solid var(--border); scroll-margin-top: 16px; }
+  .ed-topic { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 0.95rem; }
+  .ed-topic a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; color: var(--text-secondary); text-decoration: none; }
+  .ed-topic a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+  .ed-n {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent-amber);
+    color: #14100a;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .ed-story h2 {
+    margin: 10px 0 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 5.4vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .ed-story h2 a { text-decoration: none; }
+  .ed-story h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .ed-image { margin: 16px 0 0; }
+  .ed-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--bg-card); }
+  .ed-image figcaption { margin-top: 5px; font-size: 0.8rem; color: var(--text-muted); }
+  .ed-text { margin: 14px 0 0; font-size: 1.09rem; line-height: 1.62; }
+  .ed-why {
+    margin: 14px 0 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--accent-amber);
+    font-size: 1.05rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
+  }
+  .ed-why strong { color: var(--text-primary); }
+  .ed-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 16px 0 0; font-size: 0.92rem; color: var(--text-secondary); }
+  .ed-sources a { color: var(--text-primary); text-underline-offset: 3px; text-decoration-color: var(--text-muted); padding: 4px 0; }
+  .ed-source { white-space: nowrap; }
+  .ed-tier { padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; font-size: 0.78rem; white-space: nowrap; }
+  .ed-tier.t1 { color: var(--tier-1); }
+  .ed-tier.t2 { color: var(--tier-2); }
+  .ed-tier.t3 { color: var(--tier-3); }
+  .ed-tier.t4 { color: var(--tier-4); }
+  .ed-outlets { flex-basis: 100%; }
+  .ed-more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; font-size: 0.98rem; }
+  .ed-more a { display: inline-flex; align-items: center; min-height: 30px; color: var(--accent-blue); text-underline-offset: 3px; }
+  .ed-next { padding: 30px 0 34px; border-top: 1px solid var(--border); }
+  .ed-next h2, .ed-end h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 700; }
+  .ed-next ul { list-style: none; margin: 14px 0 0; padding: 0; }
+  .ed-next li { display: grid; grid-template-columns: 104px 1fr; gap: 4px 14px; padding: 9px 0; font-size: 1.05rem; line-height: 1.5; }
+  .ed-next time { color: var(--accent-amber); font-weight: 600; }
+  .ed-next li a { text-decoration-color: var(--text-muted); text-underline-offset: 4px; }
+  .ed-end { padding: 40px 0 0; border-top: 1px solid var(--border); text-align: center; }
+  .ed-end h2 { font-size: 2.1rem; }
+  .ed-end p { margin: 10px 0 0; line-height: 1.6; color: var(--text-secondary); }
+  .ed-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 0; }
+  .ed-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--border-light, var(--border));
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .ed-nav a:hover { background: var(--bg-card); border-color: var(--text-muted); }
+  .ed-end .ed-ai { margin-top: 26px; font-size: 0.88rem; }
+  @media (max-width: 480px) {
+    .ed { padding: 26px 16px 60px; }
+    .ed-next li { grid-template-columns: 1fr; }
+  }
+</style>

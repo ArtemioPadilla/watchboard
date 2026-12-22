@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import CriticalCSS from '../components/static/CriticalCSS.astro';
 import PushSubscriptionManager from '../components/islands/PushSubscriptionManager';
-import { loadAllTrackers } from '../lib/tracker-registry';
 import { jsonLd } from '../lib/json-ld';
 import { pageSeoLinks, brandTitle, isNoindexPath } from '../lib/seo';
 import { getSeoIndex } from '../lib/seo-index';
@@ -51,10 +50,6 @@ const ogImageUrl = ogImage ?? (trackerSlug
   ? `${siteUrl}${basePath}og/${trackerSlug}.png`
   : `${siteUrl}${basePath}og-card.png`);
 
-// Dynamic tracker list for push notification picker
-const pushTrackers = loadAllTrackers()
-  .filter(t => t.status === 'active')
-  .map(t => ({ slug: t.slug, shortName: t.shortName, icon: t.icon, domain: t.domain }));
 ---
 <!DOCTYPE html>
 <html lang={locale}>
@@ -308,7 +303,7 @@ const pushTrackers = loadAllTrackers()
   </a>
   
   <!-- Push Notifications Bell -->
-  <PushSubscriptionManager client:idle trackers={pushTrackers} />
+  <PushSubscriptionManager client:idle />
   
   <slot />
 

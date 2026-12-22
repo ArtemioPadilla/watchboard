@@ -18,7 +18,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 6 | 1.1 · Medir lo que hace el lector | — | ☑ |
 | 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☐ |
 | 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☑ |
-| 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☐ |
+| 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☑ |
 | 10 | 1.4 · Menú común | 1.3 | ☐ |
 | 11 | 1.5 · Portada con la edición primero | 1.3, 1.4 | ☐ |
 | 12 | 0.4 · Llenar fuentes y poner al día secciones | 0.2 | ☐ |
@@ -114,6 +114,7 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 **1.3 · Páginas `/today/` y `/es/hoy/`.**
 - Una página que se lee de arriba abajo y **termina**: cinco historias, qué viene, y "eso es todo por hoy" con la edición de ayer a un toque. Archivo por fecha, tarjeta para compartir y RSS.
 - El briefing largo queda como archivo. Hoy ocupa 130 MB y 1,871 páginas, y solo 334 días cumplen la regla para buscadores: se corrige el texto "across32 trackers" y se aligera.
+- **Cómo quedó.** En inglés el titular abre la página del evento; en español abre el tema, porque las páginas de evento aún no existen en español (3.2). Si la edición no es de hoy, la página lo dice y da la hora de la siguiente en el reloj del lector. Del briefing queda la primera frase de cada evento. Y cada página del sitio llevaba 24 KB con la lista de temas para los avisos: ahora se pide al abrir ese panel.
 
 **1.4 · Menú común.** `SiteHeader.astro` en todas las páginas: Hoy, Temas, Mapa, Buscar, idioma. Estaba en la fase 6; se adelanta porque sin él nadie llega a Hoy.
 
