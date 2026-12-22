@@ -11,6 +11,8 @@ import type { LatencyFile } from '../../lib/latency';
 import { DeciderShadowPanel } from './metrics/DeciderShadowPanel';
 import { SocialEngagementPanel } from './metrics/SocialEngagementPanel';
 import { TrafficPanel, isTrafficFile } from './metrics/TrafficPanel';
+import { HistoryPanel } from './metrics/HistoryPanel';
+import { parseTrafficHistory, type TrafficHistoryLite } from '../../lib/metrics-history';
 import {
   SelfHealPanel, parseSelfHealFile, parseHeroFreshness, parseKpiContradictions,
   type SelfHealFileLite, type HeroFreshnessLite, type KpiContradictionsLite,
@@ -1495,6 +1497,7 @@ function MetricsDashboardInner() {
   const [deciderShadow, setDeciderShadow] = useState<ShadowFile | null>(null);
   const [engagement, setEngagement] = useState<SocialEngagementFile | null>(null);
   const [traffic, setTraffic] = useState<TrafficFile | null>(null);
+  const [trafficHistory, setTrafficHistory] = useState<TrafficHistoryLite | null>(null);
   const [selfHeal, setSelfHeal] = useState<SelfHealFileLite | null>(null);
   const [heroFreshness, setHeroFreshness] = useState<HeroFreshnessLite | null>(null);
   const [kpiContradictions, setKpiContradictions] = useState<KpiContradictionsLite | null>(null);
@@ -1543,6 +1546,7 @@ function MetricsDashboardInner() {
         .then(r => (r.ok ? r.json() : null))
         .then((v: unknown) => { const p = parse(v); if (mountedRef.current && p) set(p); })
         .catch(() => { /* panel shows "no data yet" */ });
+    parsed('traffic-history.json', parseTrafficHistory, setTrafficHistory);
     parsed('self-heal.json', parseSelfHealFile, setSelfHeal);
     parsed('hero-freshness.json', parseHeroFreshness, setHeroFreshness);
     parsed('kpi-contradictions.json', parseKpiContradictions, setKpiContradictions);
@@ -1672,6 +1676,9 @@ function MetricsDashboardInner() {
       {/* Claude Max quota from the nightly (AI-07) */}
       <QuotaStrip data={quota} />
 
+      {/* Visits and social over time: the question people open this page with */}
+      <HistoryPanel traffic={trafficHistory} social={engagement?.history ?? null} />
+
       {/* Pipeline filter pills */}
       <div style={{
         display: 'flex',
@@ -1721,7 +1728,7 @@ function MetricsDashboardInner() {
 
       {/* Latency SLO per stage (O-01) and audience series (AUD-03) */}
       <LatencyPanel data={latency} />
-      <AudiencePanel data={audience} />
+      <AudiencePanel data={audience} visits7d={traffic?.site?.['7d'].sessions ?? null} />
       <TrafficPanel data={traffic} />
       <SocialEngagementPanel data={engagement} />
       <DeciderShadowPanel data={deciderShadow} />

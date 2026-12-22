@@ -128,6 +128,8 @@ export function SocialEngagementPanel({ data, now = new Date() }: { data: Social
       title="Social posts by kind"
       subtitle={`This week against last week, per channel and kind of post. Bluesky: ${data.followers.bluesky ?? '—'} followers; Telegram: ${data.followers.telegram ?? '—'} members. Updated ${data.generatedAt.slice(0, 16).replace('T', ' ')} UTC${stale ? ' — stale' : ''}. A dash is "not measured", never zero.`}
     >
+      <details style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+        <summary style={{ cursor: 'pointer', minHeight: '24px' }}>Posts and interactions by kind, {curLabel} against {prevLabel}</summary>
       <div role="region" aria-label="Bluesky posts by kind" tabIndex={0} style={{ overflowX: 'auto', marginBottom: '1rem' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', color: 'var(--text-secondary)' }}>
           <caption style={caption}>Bluesky: posts, interactions (likes + reposts + replies + quotes) and interactions per post. A thread counts as one post.</caption>
@@ -181,6 +183,7 @@ export function SocialEngagementPanel({ data, now = new Date() }: { data: Social
           </tbody>
         </table>
       </div>
+      </details>
 
       {lastWeek && (
         <ul data-testid="social-highlights" style={{ margin: '1rem 0 0', paddingLeft: '1.1rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
