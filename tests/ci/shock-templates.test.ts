@@ -13,8 +13,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { main as runDraft } from '../../scripts/ci/draft-tracker';
 import { main as runTemplate } from '../../scripts/ci/tracker-template';
-import { TEMPLATE_DIR, TRACKER_TEMPLATE_KINDS } from '../../scripts/lib/tracker-templates';
-import { buildApprovalIssueBody } from '../../scripts/lib/draft-tracker';
+import { TEMPLATE_DIR, TRACKER_TEMPLATE_KINDS, loadTemplate, writeScaffold } from '../../scripts/lib/tracker-templates';
 import { loadAllTrackers } from '../../scripts/lib/load-trackers-node';
 
 const REPO = process.cwd();
@@ -43,7 +42,6 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 const deps = (env: NodeJS.ProcessEnv = {}) => ({
-  gh: () => '',
   env: { BRIEF_FILE: join(root, 'brief.md'), ...env },
   root,
   templateRoot: REPO,
@@ -67,42 +65,11 @@ function fillIn(slug: string) {
   writeFileSync(cfgPath(slug), JSON.stringify(c));
 }
 
-const quake = JSON.stringify({
-  suggestedSlug: 'oaxaca-earthquake-2026',
-  suggestedDomain: 'disaster',
-  suggestedName: 'Oaxaca Earthquake 2026',
-  triggerEvent: { summary: 'A magnitude 7.4 earthquake struck Oaxaca.', sources: ['https://apnews.com/x'] },
-});
-
-describe('draft-tracker.ts scaffold (hourly new_tracker)', () => {
-  it('picks the template from the triage entry and writes a draft from it', () => {
-    expect(runDraft(['scaffold', 'oaxaca-earthquake-2026'], deps({ ENTRY_DATA: quake }))).toBe(0);
-    const c = readCfg('oaxaca-earthquake-2026');
-    expect(c).toMatchObject({ slug: 'oaxaca-earthquake-2026', status: 'draft', startDate: '2026-12-09', template: { kind: 'disaster', version: 1 } });
-    expect(c.globe.layout).toBe('disaster');
-    expect(existsSync(join(root, 'trackers/oaxaca-earthquake-2026/data/kpis.json'))).toBe(true);
-    expect(brief()).toMatch(/^TEMPLATE: disaster v1/);
-  });
-
-  it('writes no tracker and a from-scratch brief when no template fits', () => {
-    const entry = JSON.stringify({ suggestedDomain: 'science', suggestedName: 'Comet 3I/ATLAS' });
-    expect(runDraft(['scaffold', 'comet-3i-atlas'], deps({ ENTRY_DATA: entry }))).toBe(0);
-    expect(existsSync(join(root, 'trackers', 'comet-3i-atlas'))).toBe(false);
-    expect(brief()).toMatch(/^TEMPLATE: none/);
-  });
-
-  it('fails open when the template cannot be applied', () => {
-    mkdirSync(join(root, 'trackers', 'oaxaca-earthquake-2026'), { recursive: true });
-    expect(runDraft(['scaffold', 'oaxaca-earthquake-2026'], deps({ ENTRY_DATA: quake }))).toBe(0);
-    expect(logs.join('\n')).toContain('::warning::could not scaffold');
-    expect(brief()).toMatch(/^TEMPLATE: none/);
-  });
-});
-
 describe('draft-tracker.ts mark / approve with a template', () => {
   const slug = 'oaxaca-earthquake-2026';
+  // What init-tracker.yml leaves on disk before `mark`: the scaffold.
   beforeEach(() => {
-    runDraft(['scaffold', slug], deps({ ENTRY_DATA: quake }));
+    writeScaffold(root, loadTemplate('disaster', REPO), { slug, startDate: '2026-12-09', status: 'draft' });
   });
 
   it('mark refuses a scaffold whose placeholders were not filled', () => {
@@ -260,18 +227,6 @@ describe('workflows', () => {
     expect(runOf(src, 'Validate tracker config schema')).toContain('npx tsx scripts/ci/tracker-template.ts check "$TRACKER_SLUG"');
   });
 
-  it('hourly-scan.yml scaffolds the draft before the create agent, which reads the brief', () => {
-    const src = wf('hourly-scan.yml');
-    const names = stepNames(src);
-    expect(names.indexOf('Scaffold new tracker from template')).toBeLessThan(names.indexOf('Create new tracker'));
-    const scaffold = step(src, 'Scaffold new tracker from template');
-    expect(scaffold).toContain("if: matrix.entry.type == 'new_tracker'");
-    expect(scaffold).toMatch(/\n\s+id: template\n/);
-    expect(scaffold).toContain('ENTRY_DATA: ${{ matrix.entry.data }}');
-    expect(scaffold).toContain('npx tsx scripts/ci/draft-tracker.ts scaffold "$TRACKER"');
-    expect(step(src, 'Create new tracker')).toContain('${{ steps.template.outputs.brief }}');
-  });
-
   it('approve-tracker.yml approves, pushes, deploys, starts the first update and closes the issue', () => {
     const src = wf('approve-tracker.yml');
     expect(src).toContain('TRACKER_SLUG: ${{ github.event.inputs.slug }}');
@@ -285,14 +240,6 @@ describe('workflows', () => {
     expect(src).toMatch(/\n {2}actions: write/);
     // The nightly's manual path is what the dispatch relies on.
     expect(wf('update-data.yml')).toMatch(/\n {6}tracker_slug:\n/);
-  });
-
-  it('the approval issue leads with the one-line command', () => {
-    const body = buildApprovalIssueBody({
-      slug: 'oaxaca-earthquake-2026', config: { name: 'Oaxaca' }, entry: {}, seedRequested: false, repo: 'o/r',
-    });
-    expect(body).toContain('gh workflow run approve-tracker.yml -f slug=oaxaca-earthquake-2026');
-    expect(body.indexOf('approve-tracker.yml')).toBeLessThan(body.indexOf('Or by hand'));
   });
 
   it('the runbook documents the approval command and the timeline', () => {

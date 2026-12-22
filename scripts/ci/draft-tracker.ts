@@ -1,104 +1,35 @@
 /**
  * Usage:
- *   npx tsx scripts/ci/draft-tracker.ts scaffold <slug>
  *   npx tsx scripts/ci/draft-tracker.ts mark     <slug>
- *   npx tsx scripts/ci/draft-tracker.ts issue    <slug>
  *   npx tsx scripts/ci/draft-tracker.ts approve  <slug>
  *
- * The deterministic halves of the hourly scan's new_tracker gate (E7-04) and
- * of the shock templates (D-03):
+ * The deterministic half of the draft gate (E7-04):
  *
- *   scaffold  picks a shock template (war, disaster, election,
- *             political-crisis) for the triage entry in ENTRY_DATA and
- *             writes trackers/<slug>/ from it as a draft, so the create agent
- *             only fills the topic-specific fields. Always writes the agent's
- *             brief to BRIEF_FILE (default /tmp/tracker-template-brief.md);
- *             when no template fits, or the scaffold fails, the brief says to
- *             build the tracker from scratch and the step still succeeds.
  *   mark      forces trackers/<slug>/tracker.json to `status: "draft"`, adds
  *             an `ai.updatePolicy` when the model left it out, validates the
  *             result against TrackerConfigSchema and, for a scaffolded
  *             tracker, refuses one that still holds template placeholders.
- *             Exits 1 on an invalid config.
- *   issue     opens the "[Draft] New tracker awaiting approval" issue. Exits 1
- *             when the issue could not be opened, because a draft nobody is
- *             told about is a tracker that never ships and never alerts.
+ *             Exits 1 on an invalid config. Run by init-tracker.yml with
+ *             `draft=true` (the story-queue board).
  *   approve   draft -> active, validated like `mark`, and drops the
  *             update-log's `lastRun` so the next nightly takes the tracker
  *             instead of skipping it as updated less than a day ago. Run by
  *             approve-tracker.yml, which commits, deploys and dispatches the
  *             first update.
- *
- * `issue` reads ENTRY_DATA (the untrusted plan entry), SHOULD_SEED,
- * GITHUB_REPOSITORY and RUN_URL from the environment, and needs `gh` with a
- * token that has issues:write. `scaffold` reads ENTRY_DATA and BRIEF_FILE.
  */
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isValidTrackerSlug } from '../lib/triage-plan.js';
-import {
-  DRAFT_ISSUE_LABELS,
-  approvalIssueTitle,
-  buildApprovalIssueBody,
-  markAsDraft,
-} from '../lib/draft-tracker.js';
+import { markAsDraft } from '../lib/draft-tracker.js';
 import { TrackerConfigSchema } from '../../src/lib/tracker-config.js';
-import {
-  assertTemplateFilled,
-  loadTemplate,
-  pickTemplateKind,
-  renderTemplateBrief,
-  writeScaffold,
-} from '../lib/tracker-templates.js';
-
-export type Gh = (args: string[]) => string;
+import { assertTemplateFilled } from '../lib/tracker-templates.js';
 
 export interface Deps {
-  gh: Gh;
-  env: NodeJS.ProcessEnv;
   root: string;
   log: (msg: string) => void;
   /** Where src/data/tracker-templates/ lives; defaults to `root`. */
   templateRoot?: string;
-  /** Clock for the scaffold's start date; defaults to now. */
-  now?: () => Date;
-}
-
-export const DEFAULT_BRIEF_FILE = '/tmp/tracker-template-brief.md';
-
-const FROM_SCRATCH_BRIEF = (why: string) =>
-  `TEMPLATE: none (${why}). trackers/<slug>/ does not exist yet: build tracker.json and the data files from scratch as described below.\n`;
-
-export function scaffold(slug: string, deps: Deps): number {
-  const briefFile = deps.env.BRIEF_FILE || DEFAULT_BRIEF_FILE;
-  let entry: unknown = {};
-  try {
-    entry = JSON.parse(deps.env.ENTRY_DATA || '{}');
-  } catch {
-    deps.log('::warning::ENTRY_DATA is not JSON; no template can be picked');
-  }
-  const kind = pickTemplateKind(entry);
-  if (!kind) {
-    deps.log(`No shock template fits ${slug}; the agent builds it from scratch`);
-    writeFileSync(briefFile, FROM_SCRATCH_BRIEF('no shock template fits this story'));
-    return 0;
-  }
-  try {
-    const t = loadTemplate(kind, deps.templateRoot ?? deps.root);
-    const startDate = (deps.now?.() ?? new Date()).toISOString().slice(0, 10);
-    const written = writeScaffold(deps.root, t, { slug, startDate, status: 'draft' }, deps.now?.());
-    writeFileSync(briefFile, renderTemplateBrief(t, slug));
-    deps.log(`Scaffolded ${slug} from the ${kind} template v${t.version} (${written.length} files)`);
-  } catch (e) {
-    // Fail open: the from-scratch path still produces a draft for a human to
-    // review, and a lost shock tracker is the outcome this exists to prevent.
-    deps.log(`::warning::could not scaffold ${slug} from the ${kind} template: ${(e as Error).message}`);
-    writeFileSync(briefFile, FROM_SCRATCH_BRIEF(`the ${kind} template could not be applied`));
-  }
-  return 0;
 }
 
 /**
@@ -139,79 +70,6 @@ export function mark(slug: string, deps: Deps): number {
   }
 }
 
-export function openIssue(slug: string, deps: Deps): number {
-  const { gh, env, log } = deps;
-  let config: Record<string, unknown>;
-  try {
-    config = JSON.parse(readFileSync(configPath(deps.root, slug), 'utf8'));
-  } catch (e) {
-    log(`::error::cannot read tracker.json for ${slug}: ${(e as Error).message}`);
-    return 1;
-  }
-  if (config.status !== 'draft') {
-    // `mark` runs before the commit; reaching here with anything else means
-    // the gate was bypassed and the tracker may already be public.
-    log(`::error::${slug} has status ${JSON.stringify(config.status)}, expected "draft"`);
-    return 1;
-  }
-
-  let entry: unknown = {};
-  try {
-    entry = JSON.parse(env.ENTRY_DATA || '{}');
-  } catch {
-    log('::warning::ENTRY_DATA is not JSON; the issue will carry no trigger summary');
-  }
-
-  const title = approvalIssueTitle(slug);
-  try {
-    const open = JSON.parse(
-      gh(['issue', 'list', '--state', 'open', '--search', `"${title}" in:title`, '--limit', '20', '--json', 'number,title']),
-    ) as { number: number; title: string }[];
-    const dup = open.find(i => i.title === title);
-    if (dup) {
-      log(`Approval issue already open for ${slug}: #${dup.number}`);
-      return 0;
-    }
-  } catch (e) {
-    // A failed lookup must not block the issue: a duplicate can be closed, a
-    // missing one leaves the draft unseen.
-    log(`::warning::could not check for an existing approval issue: ${(e as Error).message}`);
-  }
-
-  const body = buildApprovalIssueBody({
-    slug,
-    config,
-    entry,
-    seedRequested: env.SHOULD_SEED === 'true',
-    repo: env.GITHUB_REPOSITORY || 'OWNER/REPO',
-    runUrl: env.RUN_URL || undefined,
-  });
-  const bodyFile = join(mkdtempSync(join(tmpdir(), 'draft-issue-')), 'body.md');
-  writeFileSync(bodyFile, body);
-  const base = ['issue', 'create', '--title', title, '--body-file', bodyFile];
-
-  for (const label of DRAFT_ISSUE_LABELS) {
-    try {
-      gh(['label', 'create', label, '--force']);
-    } catch {
-      /* the unlabelled fallback below still files the issue */
-    }
-  }
-  try {
-    log(gh([...base, '--label', DRAFT_ISSUE_LABELS.join(',')]).trim());
-  } catch {
-    log('::warning::label(s) rejected, creating the approval issue without labels');
-    try {
-      log(gh(base).trim());
-    } catch (e) {
-      log(`::error::could not open the approval issue for draft tracker ${slug}: ${(e as Error).message}`);
-      return 1;
-    }
-  }
-  log(`Opened approval issue for draft tracker ${slug}`);
-  return 0;
-}
-
 export function approve(slug: string, deps: Deps): number {
   const path = configPath(deps.root, slug);
   let config: Record<string, unknown>;
@@ -245,7 +103,7 @@ export function approve(slug: string, deps: Deps): number {
   }
   writeFileSync(path, JSON.stringify(config, null, 2) + '\n');
 
-  // The hourly act job stamps lastRun when it creates the draft, and the
+  // The run that creates a draft stamps lastRun, and the
   // nightly resolve skips a tracker updated less than a day ago: without this
   // an approved shock tracker waited for the second nightly after approval.
   const logPath = join(deps.root, 'trackers', slug, 'data', 'update-log.json');
@@ -264,7 +122,7 @@ export function approve(slug: string, deps: Deps): number {
   return 0;
 }
 
-const COMMANDS = ['scaffold', 'mark', 'issue', 'approve'] as const;
+const COMMANDS = ['mark', 'approve'] as const;
 
 export function main(argv: string[], deps: Deps): number {
   const [cmd, slug] = argv;
@@ -272,19 +130,9 @@ export function main(argv: string[], deps: Deps): number {
     deps.log(`usage: draft-tracker.ts ${COMMANDS.join('|')} <slug>`);
     return 2;
   }
-  if (cmd === 'scaffold') return scaffold(slug, deps);
-  if (cmd === 'mark') return mark(slug, deps);
-  if (cmd === 'approve') return approve(slug, deps);
-  return openIssue(slug, deps);
+  return cmd === 'mark' ? mark(slug, deps) : approve(slug, deps);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  process.exit(
-    main(process.argv.slice(2), {
-      gh: args => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }),
-      env: process.env,
-      root: process.cwd(),
-      log: msg => console.log(msg),
-    }),
-  );
+  process.exit(main(process.argv.slice(2), { root: process.cwd(), log: (msg) => console.log(msg) }));
 }

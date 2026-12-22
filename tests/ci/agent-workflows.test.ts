@@ -86,15 +86,6 @@ const steps = readdirSync(WF_DIR)
   .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))
   .flatMap((f) => agentSteps(f, expandAliases(readFileSync(join(WF_DIR, f), 'utf8'))));
 
-/**
- * Steps another change owns, listed so the gap is explicit rather than
- * silently passing. Remove an entry once its step carries the flag (not
- * asserted, so the owning change can land in either order).
- */
-const MODEL_PENDING = new Set([
-  // Social queue step of the nightly: owned by the social-queue rework (AI-10).
-  'update-data.yml:Generate social queue via Claude',
-]);
 const NO_BACKGROUND_EXEMPT = new Set([
   // One-word probes: nothing to delegate.
   'credential-canary.yml',
@@ -125,7 +116,6 @@ describe('claude-code-action steps', () => {
   it('all take the model from vars.CLAUDE_MODEL with the shared default (AI-09)', () => {
     const want = `--model \${{ vars.CLAUDE_MODEL || '${DEFAULT_CLAUDE_MODEL}' }}`;
     const offenders = steps
-      .filter((s) => !inSet(MODEL_PENDING, s))
       .filter((s) => !s.claudeArgs.includes(want))
       .map((s) => `${s.file}:${s.line} ${s.name}: ${s.claudeArgs.slice(0, 80)}`);
     expect(offenders).toEqual([]);

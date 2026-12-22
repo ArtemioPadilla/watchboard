@@ -82,7 +82,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `AGENT_OUTCOME` | CI scripts | `scripts/kpi-refresh-check.ts` |
 | `AI_PROVIDER` | CI scripts | `scripts/backfill-osint.ts`, `scripts/backfill.ts`, `scripts/update-data.ts` |
 | `ALERTS_SECRET` | CI scripts | `scripts/ci/publish-alerts.ts` |
-| `ANTHROPIC_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/generate-hook.ts`, `scripts/generate-social-queue.ts`, `scripts/hourly-triage.ts`, `scripts/update-data.ts` |
+| `ANTHROPIC_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/generate-social-queue.ts`, `scripts/hourly-triage.ts`, `scripts/update-data.ts` |
 | `ANTHROPIC_MODEL` | CI scripts | `scripts/lib/model.ts` |
 | `AUDIT_BY_MONTH` | CI scripts | `scripts/ci/kv-newsletter-audit.ts` |
 | `AWS_REGION` | CI scripts | `scripts/local-hourly.ts` |

@@ -48,7 +48,6 @@ const STEP_KINDS: Record<string, Kind> = {
   'hourly-scan.yml#scan#triage-agent': 'triage',
   'hourly-scan.yml#scan#triage-retry': 'triage',
   'hourly-scan.yml#act#update': 'triage',
-  'hourly-scan.yml#act#Create new tracker': 'tracker',
   'init-tracker.yml#init#Initialize tracker with Claude Code': 'tracker',
   'init-tracker.yml#seed#Seed tracker with Claude Code': 'tracker',
   'kpi-refresh.yml#resolve#quota_probe': 'probe',

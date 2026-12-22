@@ -29,7 +29,7 @@ function needs(job: Job): string[] {
   const out: string[] = [];
   if (/git push|push-state\.sh|hourly-push\.sh|state-branch\.ts push|gh release (create|upload)/.test(text)) out.push('contents');
   if (/gh workflow run|actions\/workflows\/[^\s"']*\/dispatches|gh run rerun|rerun-failed-jobs/.test(text)) out.push('actions');
-  if (/gh issue (create|edit|close|comment)|draft-tracker\.ts issue/.test(text)) out.push('issues');
+  if (/gh issue (create|edit|close|comment)/.test(text)) out.push('issues');
   if (/gh pr (create|comment|merge|edit)/.test(text)) out.push('pull-requests');
   return out;
 }
@@ -67,16 +67,15 @@ describe('hourly-scan.yml token permissions (N5)', () => {
     }
     expect(missing).toEqual([]);
     // The patterns still see the pushes and dispatches that are there today.
-    expect(found).toBeGreaterThanOrEqual(5);
+    expect(found).toBeGreaterThanOrEqual(4);
     expect(needs(wf.jobs.scan)).toEqual(['contents']);
     expect(needs(wf.jobs['trigger-deploy'])).toEqual(['actions']);
-    expect(needs(wf.jobs.act)).toEqual(expect.arrayContaining(['contents', 'actions']));
+    expect(needs(wf.jobs.act)).toEqual(['contents']);
   });
 
   it('no job holds a write permission none of its steps uses', () => {
     for (const [name, job] of Object.entries(wf.jobs)) {
       const need = needs(job);
-      // The act job's approval issue is filed by draft-tracker.ts through the API.
       const granted = Object.entries(job.permissions ?? {}).filter(([, l]) => l === 'write').map(([s]) => s);
       expect(granted.filter((s) => !need.includes(s)), name).toEqual([]);
     }

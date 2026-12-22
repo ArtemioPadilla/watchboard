@@ -21,9 +21,8 @@
  *                       skeleton is a brief for the agent, never data
  *   searchContextHints  query shapes for ai.searchContext and the seed
  *
- * Callers: scripts/ci/draft-tracker.ts (`scaffold`, `mark`) for the hourly
- * scan's new_tracker branch, and scripts/ci/tracker-template.ts for
- * init-tracker.yml. docs/runbooks/shock-tracker.md is the operator's view.
+ * Callers: scripts/ci/tracker-template.ts for init-tracker.yml, and
+ * scripts/ci/draft-tracker.ts, which refuses a draft with placeholders left. docs/runbooks/shock-tracker.md is the operator's view.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -115,43 +114,6 @@ export function templatePath(root: string, kind: TemplateKind): string {
 
 export function loadTemplate(kind: TemplateKind, root = process.cwd()): TrackerTemplate {
   return parseTemplate(JSON.parse(readFileSync(templatePath(root, kind), 'utf8')), kind);
-}
-
-// ── Picking a template for a triage proposal ──
-
-const DISASTER_WORDS =
-  /\b(earthquake|quake|tremor|tsunami|hurricane|typhoon|cyclone|tropical storm|flood(s|ing)?|flash flood|landslide|mudslide|wildfire|bushfire|forest fire|eruption|volcan(o|ic)|drought|heatwave|heat wave|blizzard|avalanche|sismo|terremoto|hurac[aá]n|inundaci[oó]n|incendio forestal|erupci[oó]n)\b/i;
-const ELECTION_WORDS =
-  /\b(elections?|electoral|ballot|runoff|run-off|referendum|plebiscite|polls? (open|close)|vote count|snap vote|elecci[oó]n(es)?|comicios|segunda vuelta|plebiscito|refer[eé]ndum)\b/i;
-const CRISIS_WORDS =
-  /\b(coup|putsch|impeach(ment|ed)?|martial law|state of emergency|no-confidence|no confidence|resign(s|ed|ation)?|ousted|unrest|uprising|protests?|mass protests?|political crisis|constitutional crisis|government crisis|government collapse|dissolv(e|es|ed) parliament|golpe|destituci[oó]n|juicio pol[ií]tico|protestas?|estado de excepci[oó]n|crisis pol[ií]tica)\b/i;
-const WAR_WORDS =
-  /\b(war|invasion|invade[sd]?|offensive|airstrikes?|air strikes?|missile strikes?|drone strikes?|shelling|artillery|clashes|armed conflict|insurgen(t|ts|cy)|militants?|front ?line|troops|ceasefire|cease-fire|guerra|invasi[oó]n|bombardeos?|ofensiva|enfrentamientos)\b/i;
-
-/**
- * Which template fits a triage `newTrackers` entry, or null when none does (a
- * science or culture story stays a from-scratch tracker). Deterministic: an
- * explicit `template` field wins, then the hazard words (a flood is a
- * disaster whatever domain the model chose), then elections, then the
- * political-crisis words (a coup is not a war even under "conflict"), then
- * war by domain or words, then any remaining governance story as a crisis.
- */
-export function pickTemplateKind(entry: unknown): TemplateKind | null {
-  const e = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>;
-  const explicit = typeof e.template === 'string' ? e.template.trim().toLowerCase() : '';
-  if (isTemplateKind(explicit)) return explicit;
-
-  const str = (v: unknown) => (typeof v === 'string' ? v : '');
-  const trigger = (e.triggerEvent && typeof e.triggerEvent === 'object' ? e.triggerEvent : {}) as Record<string, unknown>;
-  const domain = str(e.suggestedDomain).trim().toLowerCase();
-  const text = [str(e.suggestedName), str(e.suggestedSlug).replace(/-/g, ' '), str(trigger.summary)].join(' \n ');
-
-  if (domain === 'disaster' || DISASTER_WORDS.test(text)) return 'disaster';
-  if (ELECTION_WORDS.test(text)) return 'election';
-  if (CRISIS_WORDS.test(text) && !(domain === 'conflict' && WAR_WORDS.test(text))) return 'political-crisis';
-  if (domain === 'conflict' || WAR_WORDS.test(text)) return 'war';
-  if (domain === 'governance') return 'political-crisis';
-  return null;
 }
 
 // ── Instantiating ──

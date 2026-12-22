@@ -1,6 +1,11 @@
 # Estado de la revisión 2026-12 — implementación
 
-Actualizado el 2026-12-20, tras la autorreparación, tres rondas de auditoría y sus arreglos (§ "Rondas del 2026-12-17 al 2026-12-20"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
+Actualizado el 2026-12-22, tras la autorreparación, tres rondas de auditoría y sus arreglos (§ "Rondas del 2026-12-17 al 2026-12-20"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
+
+## Después de esta revisión
+
+- **Globo y mapas (21 dic).** Auditoría y plan F0 a F6 en `main`; el último PR fue #759.
+- **Lector diario (desde el 21 dic).** La auditoría de todo el sitio llevó al plan de [docs/specs/2026-12-plan-lector-diario-y-seguimientos.md](../../specs/2026-12-plan-lector-diario-y-seguimientos.md): 32 entregas, con su estado en la tabla de ese documento. Lo que aquí queda abierto y no depende del dueño se sigue allá (T1 a T6).
 
 ## Resumen
 

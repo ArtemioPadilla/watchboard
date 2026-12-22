@@ -159,9 +159,7 @@ describe('hourly act prompt (AI-03)', () => {
     expect(schema.properties.skipReason).toEqual({ type: 'string' });
     expect(schema.required).toEqual(['eventIds', 'sections']);
     expect(step('Write digest entry')).toMatch(/if: .*steps\.update_outcome\.outputs\.changed != '0'/);
-    expect(step('Update update-log')).toMatch(
-      /if: matrix\.entry\.type != 'update' \|\| steps\.update_outcome\.outputs\.changed != '0'/,
-    );
+    expect(step('Update update-log')).toMatch(/if: steps\.update_outcome\.outputs\.changed != '0'/);
   });
 });
 
