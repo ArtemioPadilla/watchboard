@@ -19,7 +19,8 @@
  *      (by the nightly or the heavy scan; the nightly is the only one that
  *      re-verifies KPIs and rewrites the hero, so the busiest tracker is the
  *      one whose page is most behind its own events);
- *   3. then the longest since its last nightly, then the exact ratio, then
+ *   3. then the visits that read it (quiet trackers often tie at 0 to 2
+ *      events), the longest since its last nightly, the exact ratio and
  *      the slug, so the order is total and deterministic.
  * The activity pulse's pulls are added after this cut and never count
  * against the cap.
@@ -40,6 +41,8 @@ export interface DueTracker {
 export interface DueActivity {
   /** Events in the tracker's partitions of the last ACTIVITY_WINDOW_DAYS. */
   events?: number;
+  /** Visits that read the tracker in 30 days (topic-readers.ts). */
+  readers?: number;
   /** Days since the nightly last ran on it (nightly clock); undefined = never. */
   daysSinceNightly?: number;
 }
@@ -51,12 +54,14 @@ export function overdueTier(overdue: number): number {
 
 export function orderDue(due: readonly DueTracker[], activity: Readonly<Record<string, DueActivity>> = {}): DueTracker[] {
   const ev = (s: string) => activity[s]?.events ?? 0;
+  const rd = (s: string) => activity[s]?.readers ?? 0;
   const days = (s: string) => activity[s]?.daysSinceNightly ?? Number.POSITIVE_INFINITY;
   const cmpDays = (a: string, b: string) => (days(a) === days(b) ? 0 : days(b) > days(a) ? 1 : -1);
   return [...due].sort(
     (a, b) =>
       overdueTier(b.overdue) - overdueTier(a.overdue) ||
       ev(b.slug) - ev(a.slug) ||
+      rd(b.slug) - rd(a.slug) ||
       cmpDays(a.slug, b.slug) ||
       b.overdue - a.overdue ||
       a.slug.localeCompare(b.slug),

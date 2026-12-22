@@ -9,7 +9,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import {
   ORIGINS, axisTicks, measuredFrom, placeAnnotations, shortDate, socialBars, visitBars,
-  type HistoryRange, type Period, type SocialMetric, type SocialWeekLite, type TrafficHistoryLite,
+  type HistoryRange, type Period, type SocialMetric, type ReadersLite, type SocialWeekLite, type TrafficHistoryLite,
 } from '../../../lib/metrics-history';
 import { Panel, cell, num, FONT_MONO, isStale } from './ObservabilityPanels';
 
@@ -185,6 +185,33 @@ const RANGES: { key: HistoryRange; label: string }[] = [{ key: '30d', label: '30
 const h3: CSSProperties = { fontSize: '0.95rem', margin: '1.25rem 0 0.35rem', color: 'var(--text-primary)', fontWeight: 600 };
 const small: CSSProperties = { fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0.35rem 0 0' };
 
+const TOPICS_SHOWN = 15;
+
+function Readers({ r }: { r: ReadersLite }) {
+  const share = (n: number, of: number) => (of ? ` (${Math.round((100 * n) / of)} %)` : '');
+  return (
+    <section data-testid="history-readers">
+      <h3 style={h3}>Who read, and what</h3>
+      <p style={{ fontSize: '0.85rem', margin: '0 0 0.35rem', color: 'var(--text-secondary)' }}>
+        <strong>{fmt(r.read)}</strong> of {fmt(r.visits)} visits in 30 days read something{share(r.read, r.visits)}; {fmt(r.automated)} look automated.
+        {r.returning.filter((x) => x.people > 0).map((x) => ` Within ${x.days} days, ${fmt(x.back)} of ${fmt(x.people)} people came back${share(x.back, x.people)}.`)}
+      </p>
+      <div tabIndex={0} role="group" aria-label="Topics people read" style={{ overflowX: 'auto' }}>
+        <table style={{ width: '100%', maxWidth: '640px', borderCollapse: 'collapse', color: 'var(--text-secondary)' }}>
+          <thead><tr><th scope="col" style={cell}>Topic</th><th scope="col" style={num}>Read</th><th scope="col" style={num}>All visits</th></tr></thead>
+          <tbody>
+            {r.topics.filter((t) => t.read > 0).slice(0, TOPICS_SHOWN).map((t) => (
+              <tr key={t.slug}><td style={cell}>{t.slug}</td><td style={num}>{fmt(t.read)}</td><td style={num}>{fmt(t.visits)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {r.countries && <p style={small}>By country, read of all visits: {r.countries.map((c) => `${c.country} ${fmt(c.read)} of ${fmt(c.visits)}`).join(', ')}.</p>}
+      <p style={small}>Read: {r.rule} These topics are translated, sourced and re-verified first.</p>
+    </section>
+  );
+}
+
 /** The last whole period is what a reader wants first; a week still running is not it. */
 const lastWhole = (bars: Period[]) => {
   for (let i = bars.length - 1; i >= 0; i--) if (!bars[i].partial) return i;
@@ -235,6 +262,8 @@ export function HistoryPanel({ traffic, social, now = new Date() }: { traffic: T
           {hasAutomated && traffic?.automatedRule && <p style={small}>Likely automated: {traffic.automatedRule}</p>}
         </section>
       )}
+
+      {traffic?.readers && <Readers r={traffic.readers} />}
 
       {sPeriods.length > 0 && social && (
         <section data-testid="history-social">

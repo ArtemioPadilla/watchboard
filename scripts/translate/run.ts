@@ -30,7 +30,8 @@ import {
 } from './string-table.js';
 import { namedThreads } from '../../src/lib/ontology/threads-node.js';
 import { pageWords } from './page-words.js';
-import { audienceRank, readAudienceConfigs, readBehindDays, readTraffic } from './priority.js';
+import { audienceRank, readAudienceConfigs, readBehindDays } from './priority.js';
+import { topicReaders } from '../lib/topic-readers.js';
 import { readFrontFailures, recordFrontRun, writeFrontFailures, type FrontFailure } from './front-failures.js';
 
 /** tracker → ids of its events told in a published storyline. Only Spanish has those pages. */
@@ -88,7 +89,7 @@ export function extractRun(opts: {
   const rank = audienceRank(
     opts.slugs,
     readAudienceConfigs(trackersDir, opts.slugs),
-    readTraffic(opts.root),
+    topicReaders(opts.root),
     rankTrackers(trackersDir, opts.slugs, opts.now),
     readBehindDays(trackersDir, opts.slugs, opts.locale),
   );

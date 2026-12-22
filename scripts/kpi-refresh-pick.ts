@@ -43,7 +43,8 @@
  * Order: trackers with a KPI that their own newer events contradict
  * (scripts/check-kpi-contradictions.ts, `--contradictions <file>`) first, then
  * the number of stale KPIs, capped at what one run checks
- * (MAX_KPIS_PER_TRACKER), then the oldest stale KPI, then the slug. A
+ * (MAX_KPIS_PER_TRACKER), then the oldest stale KPI, then the slug. Every
+ * other place goes to the most read tracker instead (`shareSlots`). A
  * contradicted KPI counts as stale whatever its date. Within a tracker the
  * contradicted KPIs go first, then the stalest, except that the ones the
  * previous attempt could not find go last, so a retry starts with figures not
@@ -69,6 +70,7 @@ import { TRACKER_SLUG_RE } from './lib/triage-plan';
 import { collectStaleKpis } from './check-data-freshness';
 import { loadContradictions } from './check-kpi-contradictions';
 import type { QuotaReading, QuotaStateFile } from './metrics/quota';
+import { topicReaders } from './lib/topic-readers';
 import {
   SERIES_PATH, chooseCount, computeTrend, cooldownDaysFor, readSeries, trendLine,
   type AdaptiveRecord, type CountDecision, type KpiTrend,
@@ -244,6 +246,8 @@ export interface PickOptions {
   only?: string;
   /** slug → ids of KPIs the tracker's own newer events contradict (loadContradictions). */
   contradicted?: Map<string, Set<string>>;
+  /** slug → visits that read it in 30 days (lib/topic-readers.ts). */
+  readers?: ReadonlyMap<string, number>;
 }
 
 type RawKpi = { id?: unknown; label?: unknown; value?: unknown; source?: unknown; lastUpdated?: unknown; dayCounter?: unknown; static?: unknown };
@@ -305,6 +309,24 @@ function plannedKpis(t: TrackerInput, now: Date, notFound: Set<string>, all: boo
       ageKey(b.ageDays) - ageKey(a.ageDays) ||
       a.id.localeCompare(b.id),
   );
+}
+
+/**
+ * The run's places. A figure a newer event contradicts goes first; the rest
+ * alternate between the stalest tracker and the most read one, so what people
+ * open is not wrong for weeks and what nobody opens still gets its turn.
+ */
+export function shareSlots(candidates: readonly PlannedTracker[], readers: ReadonlyMap<string, number>, count: number): PlannedTracker[] {
+  const reads = (t: PlannedTracker) => readers.get(t.slug) ?? 0;
+  const wrong = candidates.filter((t) => (t.contradictedCount ?? 0) > 0);
+  const stalest = candidates.filter((t) => !wrong.includes(t));
+  const read = stalest.filter((t) => reads(t) > 0).sort((a, b) => reads(b) - reads(a));
+  const picked = new Set(wrong);
+  for (let turn = 0; picked.size < Math.min(count, candidates.length); turn++) {
+    const next = (turn % 2 ? read : stalest).find((t) => !picked.has(t));
+    if (next) picked.add(next);
+  }
+  return [...picked].slice(0, count);
 }
 
 export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now: Date, opts: PickOptions): Plan {
@@ -379,7 +401,7 @@ export function planRefresh(inputs: TrackerInput[], state: KpiRefreshState, now:
       ageKey(b.oldestAgeDays) - ageKey(a.oldestAgeDays) ||
       a.slug.localeCompare(b.slug),
   );
-  plan.trackers = candidates.slice(0, opts.count);
+  plan.trackers = shareSlots(candidates, opts.readers ?? new Map(), opts.count);
   return plan;
 }
 
@@ -582,7 +604,7 @@ function main() {
     // or the nightly's committed copy; none = no contradiction ordering.
     const contradicted = loadContradictions(arg('--contradictions') ?? undefined);
     if (contradicted.size) console.log(`[kpi-refresh] ${[...contradicted.values()].reduce((n, x) => n + x.size, 0)} contradicted KPI(s) on ${contradicted.size} tracker(s) go first`);
-    const plan = planRefresh(loadInputs(), state, now, { count: size?.count ?? floor, only, contradicted });
+    const plan = planRefresh(loadInputs(), state, now, { count: size?.count ?? floor, only, contradicted, readers: topicReaders(ROOT) });
     if (size) plan.adaptive = { ...size, cooldownDays: plan.cooldownDays ?? COOLDOWN_DAYS };
     if (only && !plan.trackers.length) {
       console.error(`::error::${only} is not an active live tracker with KPIs to check`);

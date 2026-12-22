@@ -18,6 +18,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ACTIVITY_WINDOW_DAYS, capDue, parseDueList, type DueActivity } from './lib/nightly-order';
 import { nightlyClock } from './lib/nightly-clock';
+import { topicReaders } from './lib/topic-readers';
 
 const DAY_MS = 86_400_000;
 
@@ -58,11 +59,13 @@ function main(): void {
   }
   clock ??= nightlyClock(root);
 
+  const readers = topicReaders(root);
   const activity: Record<string, DueActivity> = {};
   for (const { slug } of due) {
     const last = clock[slug] ? Date.parse(clock[slug]) : NaN;
     activity[slug] = {
       events: recentEventCount(root, slug, now),
+      readers: readers.get(slug) ?? 0,
       ...(Number.isNaN(last) ? {} : { daysSinceNightly: Math.round(((now.getTime() - last) / DAY_MS) * 10) / 10 }),
     };
   }

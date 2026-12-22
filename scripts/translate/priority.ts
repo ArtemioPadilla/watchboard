@@ -32,11 +32,10 @@
  * Inside each group the furthest behind come first (no locale meta at all,
  * then ≥ 30 days behind the English meta, then ≥ 7, then the rest: on
  * 2026-12-19 sinaloa-fragmentation was 236 days behind in es while the
- * backlog grew run after run), then by sessions in the traffic report
- * (`public/_metrics/traffic.json`, `site.30d.topTrackers`) when there is one,
+ * backlog grew run after run), then by the visits that read them (`lib/topic-readers.ts`),
  * then by the activity index (`rankTrackers` in string-table.ts).
  *
- * Pure apart from `readTraffic`, `readAudience` and `coverageFromDisk`.
+ * Pure apart from `readAudienceConfigs`, `readBehindDays` and `coverageFromDisk`.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -244,30 +243,6 @@ export function readBehindDays(trackersDir: string, slugs: string[], locale: str
     out.set(s, loc === null ? Infinity : Math.max(0, Math.floor((en - loc) / DAY_MS)));
   }
   return out;
-}
-
-/** Sessions per tracker from the traffic report (30-day window, else 7-day); empty when there is none. */
-export function sessionsFromTraffic(traffic: unknown): Map<string, number> {
-  const out = new Map<string, number>();
-  const site = traffic && typeof traffic === 'object' ? (traffic as { site?: Record<string, { topTrackers?: unknown }> }).site : undefined;
-  const list = site?.['30d']?.topTrackers ?? site?.['7d']?.topTrackers;
-  if (!Array.isArray(list)) return out;
-  for (const t of list) {
-    if (t && typeof t.slug === 'string' && typeof t.sessions === 'number') out.set(t.slug, t.sessions);
-  }
-  return out;
-}
-
-export const TRAFFIC_FILE = 'public/_metrics/traffic.json';
-
-export function readTraffic(root: string): Map<string, number> {
-  const p = join(root, TRAFFIC_FILE);
-  if (!existsSync(p)) return new Map();
-  try {
-    return sessionsFromTraffic(JSON.parse(readFileSync(p, 'utf8')));
-  } catch {
-    return new Map();
-  }
 }
 
 export function readAudienceConfigs(trackersDir: string, slugs: string[]): Map<string, AudienceConfig> {

@@ -10,6 +10,7 @@
  */
 import { ENTRY_FIELDS, classifyChannel, isBotSession, type ChannelGroup } from './traffic-core';
 import type { LostDay } from './traffic-history-health';
+import type { ReadersBlock } from './readers';
 
 const DAY = 86_400_000;
 export const MAX_ROWS = 50_000;
@@ -67,7 +68,10 @@ export function sessionsQuery(r: Range): string {
     `  ${first('$os')} AS os,`,
     `  ${first('$screen_width')} AS screen_width,`,
     `  ${first('$screen_height')} AS screen_height,`,
-    `  ${first('$timezone')} AS timezone`,
+    `  ${first('$timezone')} AS timezone,`,
+    '  toString(any(person_id)) AS person,',
+    `  ${first('$geoip_country_code')} AS country,`,
+    `  groupArray(${str('properties.$pathname')}) AS paths`,
     'FROM events',
     `WHERE event IN ('$pageview', '$pageleave', '$autocapture', '$rageclick') AND timestamp >= ${t(isoDay(dayMs(r.from) - DAY))} AND timestamp < ${t(r.to)} AND ${str('$session_id')} != ''`,
     'GROUP BY $session_id',
@@ -86,6 +90,11 @@ export interface Visit {
   device: string;
   /** Browser with its major version, system, screen and time zone: what a fleet of identical machines shares. */
   setup: string;
+  /** The browser's own random id; "" when there is none. Counted, never written. */
+  person: string;
+  country: string;
+  /** Addresses the visit opened, each once. */
+  paths: string[];
 }
 
 /** Rows → visits: declared bots out, sessions that began before the range out. */
@@ -102,6 +111,9 @@ export function parseVisits(rows: readonly unknown[][], r: Range): Visit[] {
       scroll: Number(x[6]) || 0,
       device: s(x[7]),
       setup: [s(x[8]), s(x[10]).split('.')[0], s(x[11]), `${s(x[12])}x${s(x[13])}`, s(x[14])].join('|'),
+      person: s(x[15]),
+      country: s(x[16]).toUpperCase(),
+      paths: Array.isArray(x[17]) ? [...new Set(x[17].map(s).filter(Boolean))] : [],
     }));
 }
 
@@ -123,6 +135,8 @@ export interface TrafficHistoryFile {
   /** What `automated` means, in words, for the chart. */
   automatedRule?: string;
   days: HistoryDay[];
+  /** Who read and what, last 30 closed days (readers.ts). */
+  readers?: ReadersBlock;
   /** Closed days PostHog returned with clearly fewer visits in the last run (traffic-history-health.ts). */
   lost?: LostDay[];
   notes: string[];

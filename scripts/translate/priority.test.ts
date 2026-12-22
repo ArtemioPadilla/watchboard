@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { audienceGroup, audienceRank, behindBucket, priorityOf, readBehindDays, sessionsFromTraffic, TIERS, FIGURES_FILE, NAMES_FILE } from './priority';
+import { audienceGroup, audienceRank, behindBucket, priorityOf, readBehindDays, TIERS, FIGURES_FILE, NAMES_FILE } from './priority';
 
 const NOW = Date.parse('2026-12-19T12:00:00Z');
 
@@ -74,13 +74,7 @@ describe('priorityOf', () => {
   });
 });
 
-describe('traffic and lag', () => {
-  it('reads sessions from the 30-day window, else the 7-day one, and tolerates nonsense', () => {
-    expect(sessionsFromTraffic({ site: { '30d': { topTrackers: [{ slug: 'a', sessions: 4 }] }, '7d': { topTrackers: [{ slug: 'b', sessions: 9 }] } } })).toEqual(new Map([['a', 4]]));
-    expect(sessionsFromTraffic({ site: { '7d': { topTrackers: [{ slug: 'b', sessions: 9 }, { slug: 3 }] } } })).toEqual(new Map([['b', 9]]));
-    expect(sessionsFromTraffic(null).size).toBe(0);
-  });
-
+describe('lag', () => {
   it('days behind the English meta; Infinity without a locale meta', () => {
     const dir = mkdtempSync(join(tmpdir(), 'behind-'));
     try {

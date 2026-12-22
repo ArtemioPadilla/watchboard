@@ -33,6 +33,15 @@ describe('HistoryPanel', () => {
     expect(h).toContain('Telegram does not let a bot read them');
     expect(h).toContain('Telegram is measured from the week of 14 Dec.');
   });
+  it('says how many read, how many came back and what they read, once it is measured', () => {
+    expect(html({})).not.toContain('Who read');
+    const readers = { from: '2026-11-22', to: '2026-12-22', rule: 'a rule.', visits: 200, automated: 50, read: 40, returning: [{ days: 7, people: 80, back: 4 }, { days: 30, people: 0, back: 0 }], topics: [{ slug: 'mexico', visits: 30, read: 12 }, { slug: 'unread', visits: 9, read: 0 }] };
+    const h = html({ traffic: { ...traffic, readers } }).replace(/<!-- -->/g, '');
+    expect(h).toContain('<strong>40</strong> of 200 visits in 30 days read something (20 %); 50 look automated. Within 7 days, 4 of 80 people came back (5 %).');
+    expect(h).not.toContain('Within 30 days');
+    expect(h).toContain('mexico');
+    expect(h).not.toContain('unread');
+  });
   it('says so when the collector has stopped', () => {
     expect(html({ now: new Date('2026-12-26T12:00:00Z') })).toContain('Stale');
   });

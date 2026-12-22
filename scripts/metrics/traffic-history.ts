@@ -6,13 +6,13 @@
  * down (rules in traffic-history-core.ts).
  *
  *   collect
- *   summary   print the last four whole weeks, for the Monday note
+ *   summary   print the last four whole weeks and who read, for the Monday note
  *
  * Every run reads everything PostHog holds (a query a month, seconds): which
  * visits look automated depends on all of them, not on the last days. Without the PostHog credentials it warns, writes
  * nothing and exits 0; a failed query keeps the file and exits 1.
  */
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { posthogFromEnv, type QueryFn } from './traffic';
@@ -21,6 +21,7 @@ import {
   type TrafficHistoryFile, type Visit,
 } from './traffic-history-core';
 import { lostDays } from './traffic-history-health';
+import { readersBlock, readersLine } from './readers';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const HISTORY_JSON = join(ROOT, 'public', '_metrics', 'traffic-history.json');
@@ -32,7 +33,7 @@ const NOTES = [
   'Visitors with Do Not Track on or an ad blocker send nothing, so every number is a lower bound.',
 ];
 
-export async function buildHistory(opts: { query: QueryFn; prev: TrafficHistoryFile | null; now: Date }): Promise<{ file: TrafficHistoryFile; visits: Visit[]; automated: Set<Visit>; kept: string[]; read: string }> {
+export async function buildHistory(opts: { query: QueryFn; prev: TrafficHistoryFile | null; now: Date; slugs?: ReadonlySet<string> }): Promise<{ file: TrafficHistoryFile; visits: Visit[]; automated: Set<Visit>; kept: string[]; read: string }> {
   const { query, prev, now } = opts;
   const first = (await query(firstDayQuery))[0];
   const oldest = String(first?.[0] ?? '');
@@ -50,7 +51,7 @@ export async function buildHistory(opts: { query: QueryFn; prev: TrafficHistoryF
   // Only the last month: older days shrink when PostHog drops them at the end of its retention, which is why the archive exists.
   const lost = lostDays(prev?.days ?? [], fresh.slice(-30));
   const firstDay = prev && prev.firstDay < oldest ? prev.firstDay : oldest;
-  return { file: { version: 1, updatedAt: now.toISOString(), firstDay, automatedRule: AUTOMATED_RULE, days, ...(lost.length ? { lost } : {}), notes: NOTES }, visits, automated, kept, read: `${range.from}..${range.to}` };
+  return { file: { version: 1, updatedAt: now.toISOString(), firstDay, automatedRule: AUTOMATED_RULE, days, ...(lost.length ? { lost } : {}), readers: readersBlock(visits, automated, opts.slugs ?? new Set(), now), notes: NOTES }, visits, automated, kept, read: `${range.from}..${range.to}` };
 }
 
 function readPrev(): TrafficHistoryFile | null {
@@ -61,25 +62,31 @@ function readPrev(): TrafficHistoryFile | null {
   return f;
 }
 
-/** One day per line: the file is committed daily, and a diff should show the days that moved. */
+/** One day and one topic per line: the file is committed daily, and a diff should show the ones that moved. */
 export function serialize(f: TrafficHistoryFile): string {
   const { days, ...head } = f;
-  const open = JSON.stringify(head, null, 1).replace(/\n\}$/, '');
+  const open = JSON.stringify(head, null, 1).replace(/\n\}$/, '').replace(/\{\n\s+"slug": ("[^"]+"),\n\s+"visits": (\d+),\n\s+"read": (\d+)\n\s+\}/g, '{"slug":$1,"visits":$2,"read":$3}');
   return `${open},\n "days": [\n${days.map((d) => `  ${JSON.stringify(d)}`).join(',\n')}\n ]\n}\n`;
 }
 
 async function main() {
   const cmd = process.argv[2];
-  if (cmd === 'summary') { console.log(weeklyVisitsLine(readPrev(), new Date())); return; }
+  if (cmd === 'summary') {
+    const f = readPrev();
+    console.log(`${weeklyVisitsLine(f, new Date())}\n${readersLine(f?.readers)}`);
+    return;
+  }
   if (cmd !== 'collect') { console.error('usage: traffic-history.ts collect | summary'); process.exit(2); }
   const query = posthogFromEnv();
   if (!query) { console.log('::warning::traffic-history: missing secret POSTHOG_PERSONAL_API_KEY / variable POSTHOG_PROJECT_ID — nothing written'); return; }
   const prev = readPrev();
-  const { file, visits, automated, kept, read } = await buildHistory({ query, prev, now: new Date() });
+  const slugs = new Set(readdirSync(join(ROOT, 'trackers')).filter((d) => existsSync(join(ROOT, 'trackers', d, 'tracker.json'))));
+  const { file, visits, automated, kept, read } = await buildHistory({ query, prev, now: new Date(), slugs });
   mkdirSync(dirname(HISTORY_JSON), { recursive: true });
   writeFileSync(HISTORY_JSON, serialize(file), 'utf8');
   const last = file.days[file.days.length - 1];
   console.log(`[traffic-history] read ${read}: ${visits.length} visits; file ${file.days.length} days from ${file.firstDay}; last ${JSON.stringify(last)}`);
+  console.log(`[traffic-history] ${readersLine(file.readers)}`);
   if (kept.length) console.log(`::warning::traffic-history: PostHog now returns fewer visits for ${kept.length} closed day(s), archive kept: ${kept.slice(0, 10).join(', ')}`);
   const check = automatedCheck(visits, automated);
   console.log(`[traffic-history] ${check.line}`);
