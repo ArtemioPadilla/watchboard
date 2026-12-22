@@ -92,6 +92,8 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
   onFeatureTracker?: (slug: string | null) => void,
   followedSlugs: string[] = [],
   interests: Interests = EMPTY_INTERESTS,
+  /** The globe is out of view: hold, as the pause button does. */
+  offScreen = false,
 ): BroadcastState<T> {
   // Lazy initialiser: computed once, identically on the server and in the
   // first client render (see initialBroadcastQueue).
@@ -114,7 +116,12 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
   // Reduced motion or the pause button: the broadcast shows one tracker and
   // holds it (no auto-cycle, no rotation, camera jumps instead of flying).
   // Next/previous and clicks still work — they are the visitor's own moves.
-  const { still, stillRef } = useMotionPreference();
+  const motion = useMotionPreference();
+  const still = motion.still || offScreen;
+  const stillRef = useRef(still);
+  stillRef.current = still;
+  const offScreenRef = useRef(offScreen);
+  offScreenRef.current = offScreen;
 
   // The first tracker is featured from the first render (phase 'idle'), so
   // the lower-third is painted with the HTML. The first fly-to after
@@ -242,7 +249,7 @@ export function useBroadcastMode<T extends TrackerForBroadcast>(
       switch (phaseRef.current) {
         case 'idle':
           if (userPausedRef.current) break;
-          if (elapsed >= INITIAL_DELAY_MS && queue.current.length > 0) {
+          if (elapsed >= INITIAL_DELAY_MS && !offScreenRef.current && queue.current.length > 0) {
             indexRef.current = 0;
             flyToTracker(queue.current[0]);
           }

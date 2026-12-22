@@ -46,15 +46,11 @@
     height: 100dvh;
   }
 
-  body:has(.command-center-root) {
-    overflow: hidden;
-  }
-
   /* Command center root layout — prevents flash of unstyled layout */
   .command-center-root {
     display: flex;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     background: var(--bg-primary);
     position: relative;
@@ -166,8 +162,6 @@
   @media (max-width: 767px) {
     .command-center-root {
       flex-direction: column;
-      height: 100vh;
-      height: 100dvh;
     }
     .cc-globe {
       flex: 0 0 40vh;

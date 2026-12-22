@@ -48,9 +48,9 @@ async function firstEventPath(page: Page): Promise<string> {
 // The pages of the audit's table (§A.1). /metrics/ and the audit page read
 // committed JSON at runtime, so `ready` waits for it.
 const PAGES: PageSpec[] = [
-  { id: 'home', path: './' },
-  { id: 'home-mobile', path: './', mobile: true },
-  { id: 'es-home', path: './es/' },
+  { id: 'home', path: './#map' },
+  { id: 'home-mobile', path: './#map', mobile: true },
+  { id: 'es-home', path: './es/#map' },
   { id: 'tracker', path: './iran-conflict/' },
   { id: 'tracker-mobile', path: './iran-conflict/', mobile: true },
   { id: 'globe', path: './iran-conflict/globe/' },

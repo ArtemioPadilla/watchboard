@@ -25,6 +25,20 @@ export function publishTime(utc: string, now: Date): Date | null {
   return at > now ? at : null;
 }
 
+/** A picture its publisher no longer serves leaves no gap (an onerror attribute would be refused by the CSP). */
+export function dropBrokenImages(doc: Document, images: string, holder: string, onDrop?: (holder: Element) => void): void {
+  for (const img of doc.querySelectorAll<HTMLImageElement>(images)) {
+    const drop = () => {
+      const el = img.closest(holder);
+      if (!el) return;
+      onDrop?.(el);
+      el.remove();
+    };
+    if (img.complete && img.naturalWidth === 0) drop();
+    else img.addEventListener('error', drop, { once: true });
+  }
+}
+
 export function installEditionPage(doc: Document, now: Date = new Date()): void {
   const note = doc.querySelector<HTMLElement>('[data-edition-stale]');
   if (note && isStale(note.dataset.editionStale ?? '', now)) {
@@ -39,12 +53,7 @@ export function installEditionPage(doc: Document, now: Date = new Date()): void 
     }
     note.hidden = false;
   }
-  // A picture its publisher no longer serves leaves no gap (an onerror attribute would be refused by the CSP).
-  for (const img of doc.querySelectorAll<HTMLImageElement>('.ed-image img')) {
-    const drop = () => img.closest('figure')?.remove();
-    if (img.complete && img.naturalWidth === 0) drop();
-    else img.addEventListener('error', drop, { once: true });
-  }
+  dropBrokenImages(doc, '.ed-image img', 'figure');
   const end = doc.querySelector('[data-edition-end]');
   const date = doc.querySelector<HTMLElement>('[data-edition-date]')?.dataset.editionDate;
   if (!end || !date || typeof IntersectionObserver === 'undefined') return;

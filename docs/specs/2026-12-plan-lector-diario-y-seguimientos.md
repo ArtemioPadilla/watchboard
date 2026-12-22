@@ -20,7 +20,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☑ |
 | 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☑ |
 | 10 | 1.4 · Menú común | 1.3 | ☑ |
-| 11 | 1.5 · Portada con la edición primero | 1.3, 1.4 | ☐ |
+| 11 | 1.5 · Portada con la edición primero | 1.3, 1.4 | ☑ |
 | 12 | 0.4 · Llenar fuentes y poner al día secciones | 0.2 | ☐ |
 | 13 | 3.1 · Página de evento | 1.2, 1.4 | ☐ |
 | 14 | 2.1 · Página de tema: resumen y orden | 1.4 | ☐ |
@@ -120,6 +120,7 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - **Cómo quedó.** El menú lo pone `BaseLayout`, así que una página nueva lo trae sin pedirlo; solo la portada y el globo 3D, que llenan la pantalla, van sin él. Temas no existía fuera del globo: ahora es una página (`/topics/`, `/es/temas/`) con los 139 temas por campo, su titular de hoy y un filtro por nombre. Mapa lleva a la portada, donde está el globo. En los tableros el logo y los idiomas salían dos veces: la barra del tema queda en una línea, con su estado y sus secciones. Metodología, correcciones, cobertura, boletín, inserción, búsqueda y conexiones ya dicen a los buscadores que tienen versión en español.
 
 **1.5 · Portada con la edición primero.** La edición va en el HTML, encima del globo, y también es lo primero en el teléfono. El globo se queda, debajo. El recorrido guiado deja de abrirse solo.
+- **Cómo quedó.** Las cuatro portadas son un solo componente: la historia principal con su foto, las demás en breve, el enlace a la edición completa y, debajo, el mapa. Sin edición del día muestra lo último de los temas más activos. El mapa carga cuando el lector se acerca, no se mueve ni avanza mientras no se ve, y la rueda del ratón solo lo acerca después de pulsarlo. Un enlace compartido del mapa sigue abriendo en el mapa. El recorrido se abre desde el botón «?» o el de repetir.
 - Meta de la fase: visitas de una sola página en portada, de 62 a 50 % (30 días).
 
 ### Fase 2 · Página de tema

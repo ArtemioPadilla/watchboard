@@ -1,16 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
-import { TOUR_DONE, waitForCommandCenter } from './helpers/hydration';
+import { waitForCommandCenter } from './helpers/hydration';
 
 /**
- * A11Y-01 (+ F-05): the first-visit tour.
- *
- * Before: on desktop two tours were mounted (the desktop one and the mobile
- * bottom sheet the hidden story carousel rendered anyway), both
- * `aria-modal="true"` with the same `aria-labelledby`, each with a
- * window-level Tab trap. The traps fought over every Tab, so focus stayed on
- * "Take the 30-second tour" for ever and "Skip tour" was unreachable; the
- * page behind stayed in the accessibility tree; and the first visit opened
- * with a full-screen blurred modal over the hero.
+ * The guided tour of the map opens only when the reader asks for it (plan
+ * 1.5): the ? panel on desktop, the replay button of the stories on a phone.
+ * Once open it is one dialog that keeps the keyboard (A11Y-01).
  */
 
 const FEEDS = async (page: Page) => {
@@ -37,35 +31,34 @@ test.describe('Onboarding tour accessibility (desktop)', () => {
     await FEEDS(page);
   });
 
-  test('first visit: an invitation that does not block the page, one tour only', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+  /** Opens the tour from the help panel, as a reader would. */
+  async function openTour(page: Page) {
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
+    await page.getByTestId('help-toggle').click();
+    await page.getByRole('button', { name: /tour/i }).click();
+    await expect(page.getByTestId('tour-invite')).toBeVisible();
+  }
 
-    const invite = page.getByTestId('tour-invite');
-    await expect(invite).toBeVisible();
-    // Not modal, nothing inert, and the mobile sheet is not in the DOM.
+  test('first visit: nothing opens by itself, and the first Tab is the skip link', async ({ page }) => {
+    await page.goto('./#map', { waitUntil: 'load' });
+    await waitForCommandCenter(page);
+    await expect(page.getByTestId('tour-invite')).toHaveCount(0);
     await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
     await expect(page.locator('[inert]')).toHaveCount(0);
-    await expect(page.locator('[role="dialog"]').filter({ hasText: /1 \/ 3/ })).toHaveCount(0);
-
-    // The hero (globe) is visible and on top at its centre — not under a backdrop.
-    const globe = page.locator('#tour-globe');
-    await expect(globe).toBeVisible();
-    const onTop = await globe.evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return !!hit && el.contains(hit);
-    });
-    expect(onTop).toBe(true);
-
-    // Focus is not stolen: the first Tab still reaches the skip link.
+    await page.goto('./', { waitUntil: 'load' });
     await page.keyboard.press('Tab');
     expect((await activeInfo(page)).className).toContain('skip-link');
   });
 
+  test('the help button offers the tour; its first step does not block the page', async ({ page }) => {
+    await openTour(page);
+    await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
+    await expect(page.locator('[inert]')).toHaveCount(0);
+  });
+
   test('taking the tour: one modal, Tab cycles over its buttons, page behind inert', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
-    await waitForCommandCenter(page);
+    await openTour(page);
     await page.getByTestId('tour-invite').getByRole('button').last().click();
 
     const dialog = page.getByTestId('tour-dialog');
@@ -100,16 +93,6 @@ test.describe('Onboarding tour accessibility (desktop)', () => {
     await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
     await expect(page.locator('[inert]')).toHaveCount(0);
   });
-
-  test('tour completed: no tour in the DOM and the first Tab is the skip link', async ({ page }) => {
-    await page.addInitScript(TOUR_DONE);
-    await page.goto('./', { waitUntil: 'load' });
-    await waitForCommandCenter(page);
-    await expect(page.getByTestId('tour-invite')).toHaveCount(0);
-    await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
-    await page.keyboard.press('Tab');
-    expect((await activeInfo(page)).className).toContain('skip-link');
-  });
 });
 
 test.describe('Onboarding tour accessibility (mobile)', () => {
@@ -117,9 +100,12 @@ test.describe('Onboarding tour accessibility (mobile)', () => {
 
   test('one bottom-sheet dialog, Tab stays in it, nothing floats over it', async ({ page }) => {
     await FEEDS(page);
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
+    await expect(page.getByTestId('mobile-tab-live')).toBeVisible({ timeout: 90_000 });
     const dialog = page.getByTestId('tour-dialog');
-    await expect(dialog).toBeVisible({ timeout: 90_000 });
+    await expect(dialog).toHaveCount(0);
+    await page.getByRole('button', { name: /tour/i }).click();
+    await expect(dialog).toBeVisible();
     await expect(page.locator('[aria-modal="true"]')).toHaveCount(1);
     await expect(page.getByTestId('tour-invite')).toHaveCount(0);
 

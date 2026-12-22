@@ -642,6 +642,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   useEffect(() => {
     if (!containerRef.current) return;
     let destroyed = false;
+    let seenObserver: IntersectionObserver | undefined;
 
     // Defer globe init to avoid blocking main thread (TBT improvement)
     const initGlobe = () => import('globe.gl').then(({ default: Globe }) => {
@@ -775,6 +776,37 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         // OrbitControls fires 'start' only for the visitor's own drag, pinch
         // or wheel — never for auto-rotation or pointOfView() flights.
         controls.addEventListener?.('start', () => onUserInteractRef.current?.());
+        // The globe is part of a page that scrolls (plan 1.5): the wheel
+        // moves the page until the reader presses the globe, or holds Ctrl/⌘
+        // (a trackpad's pinch), and one finger moving up or down scrolls;
+        // sideways it turns the globe, and two fingers zoom.
+        controls.enableZoom = false;
+        const el = containerRef.current;
+        const canvas = globe.renderer?.()?.domElement as HTMLElement | undefined;
+        if (canvas) canvas.style.touchAction = 'pan-y';
+        el?.addEventListener('pointerdown', () => { controls.enableZoom = true; }, { capture: true });
+        el?.addEventListener('pointerleave', (ev) => {
+          // Chrome also sends this when the drag's pointer capture ends, with the mouse still on the globe.
+          const r = el.getBoundingClientRect();
+          const inside = ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom;
+          if (ev.pointerType === 'mouse' && !inside) controls.enableZoom = false;
+        });
+        el?.addEventListener('wheel', (ev) => {
+          if (ev.ctrlKey || ev.metaKey) controls.enableZoom = true;
+          // A pin that turned under the mouse is not the canvas: pass it on.
+          const over = ev.target as Element;
+          if (!controls.enableZoom || !canvas || over === canvas || over.closest('.cc-cluster-list')) return;
+          ev.preventDefault();
+          canvas.dispatchEvent(new WheelEvent('wheel', ev));
+        }, { capture: true, passive: false });
+      }
+      // Drawing a globe nobody sees costs battery and makes the page above it stutter.
+      if (typeof IntersectionObserver !== 'undefined' && containerRef.current) {
+        seenObserver = new IntersectionObserver((entries) => {
+          if (entries[entries.length - 1].isIntersecting) globe.resumeAnimation?.();
+          else globe.pauseAnimation?.();
+        });
+        seenObserver.observe(containerRef.current);
       }
 
       globeRef.current = globe;
@@ -816,6 +848,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
 
     return () => {
       destroyed = true;
+      seenObserver?.disconnect();
       if (globeRef.current) {
         globeRef.current._destructor();
         globeRef.current = null;

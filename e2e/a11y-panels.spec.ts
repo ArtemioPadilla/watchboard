@@ -46,7 +46,7 @@ test.describe('Panel focus management', () => {
   });
 
   test('alerts: A moves focus into the panel, Escape returns it to the ⚠ button', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
 
     await page.keyboard.press('a');
@@ -62,7 +62,7 @@ test.describe('Panel focus management', () => {
   });
 
   test('alerts: opened from the button and closed with ×, focus goes back to the button', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
 
     await page.getByTestId('alerts-toggle').focus();

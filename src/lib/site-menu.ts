@@ -19,16 +19,15 @@ export function siteMenu(locale: Locale, basePath = '/'): { home: string; items:
     items: [
       { id: 'today', label: t('menu.today', locale), href: at('/today/') },
       { id: 'topics', label: t('menu.topics', locale), href: at('/topics/') },
-      { id: 'map', label: t('menu.map', locale), href: home },
+      { id: 'map', label: t('menu.map', locale), href: `${home}#map` },
       { id: 'search', label: t('menu.search', locale), href: at('/search/') },
     ],
   };
 }
 
-/** The entry a page belongs to. The home page is the map's. */
+/** The entry a page belongs to. The home page is none of them: it opens on the edition and has the map below. */
 export function menuItemOf(pathname: string, basePath: string): MenuId | undefined {
   const { path } = splitLocale(pathname, basePath);
-  if (path === '/') return 'map';
   const seg = path.split('/')[1];
   return seg === 'today' || seg === 'topics' || seg === 'search' ? seg : undefined;
 }

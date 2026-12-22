@@ -56,7 +56,7 @@ test.describe('Declared interests in the sidebar feed', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
 
   test('a region chip lifts a bounded band, persists across reload, and Clear restores the order', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await expect.poll(async () => (await readRows(page)).length).toBeGreaterThan(20);
     const before = await readRows(page);
@@ -113,7 +113,7 @@ test.describe('Declared interests in the sidebar feed', () => {
   });
 });
 
-test.describe('Interests nudge for returning visitors', () => {
+test.describe('Interests nudge', () => {
   const nudgeState = (page: Page) => page.locator('.cc-sidebar-inner');
   const saveInterests = (page: Page) => page.addInitScript(
     ([key, value]) => localStorage.setItem(key, value),
@@ -122,7 +122,7 @@ test.describe('Interests nudge for returning visitors', () => {
 
   test('shows after a completed tour; × hides it for good', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await expect(nudgeState(page)).toHaveAttribute('data-interests-nudge', 'show');
     await expect(page.getByTestId('interests-nudge')).toBeVisible();
@@ -137,7 +137,7 @@ test.describe('Interests nudge for returning visitors', () => {
 
   test('Pick opens the chips and retires the nudge', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await page.getByTestId('interests-nudge-pick').click();
     await expect(page.getByTestId('sidebar-interests-toggle')).toHaveAttribute('aria-expanded', 'true');
@@ -148,21 +148,21 @@ test.describe('Interests nudge for returning visitors', () => {
   test('stays hidden when interests are already saved', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
     await saveInterests(page);
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await expect(nudgeState(page)).toHaveAttribute('data-interests-nudge', 'hide');
   });
 
-  test('stays hidden on a first desktop visit (the tour covers it)', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+  test('shows on a first desktop visit too: the tour no longer opens by itself to cover it', async ({ page }) => {
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
-    await expect(nudgeState(page)).toHaveAttribute('data-interests-nudge', 'hide');
+    await expect(nudgeState(page)).toHaveAttribute('data-interests-nudge', 'show');
   });
 
   test('Pick from a saved Activity sort switches back to Relevance, where the band lives', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
     await page.addInitScript(() => localStorage.setItem('watchboard:sidebar-sort', 'activity'));
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     // Activity is flat: no recency dividers (activity-sort.spec.ts relies on the same signal).
     await expect(page.locator(`${FEED} .cc-feed-divider`)).toHaveCount(0);
@@ -177,7 +177,7 @@ test.describe('Interests nudge with the sidebar collapsed (768-1279 px)', () => 
 
   test('the rail shows a dot; expanding reveals the nudge', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     // The search input lives in the (unmounted) sidebar, so wait on the island root.
     await expect(page.locator('astro-island:not([ssr]) .command-center-root')).toBeAttached({ timeout: 90_000 });
     const expand = page.getByRole('button', { name: /^Expand sidebar/ });

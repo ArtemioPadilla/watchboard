@@ -6,7 +6,7 @@ import { TOUR_DONE, waitForCommandCenter } from './helpers/hydration';
 test.describe('Activity index in the sidebar', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
   test('rows carry an activity badge with the factors in the tooltip', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const badges = page.locator('.cc-sidebar [data-testid="activity-badge"]');
     expect(await badges.count()).toBeGreaterThan(5);
@@ -18,7 +18,7 @@ test.describe('Activity index in the sidebar', () => {
   });
 
   test('switching to Activity orders rows by descending score and persists', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const toggle = page.getByTestId('sidebar-sort');
     await expect(toggle).toBeVisible();

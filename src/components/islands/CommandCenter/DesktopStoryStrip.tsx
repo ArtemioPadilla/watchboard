@@ -1,5 +1,6 @@
 import { useRef, useEffect, useMemo } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
+import { scrollWithin } from '../../../lib/scroll-within';
 
 // ── Types ──
 
@@ -57,7 +58,7 @@ export default function DesktopStoryStrip({
     if (!container) return;
     const activeCircle = container.children[visibleActiveIndex] as HTMLElement | undefined;
     if (activeCircle) {
-      activeCircle.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      scrollWithin(activeCircle);
     }
   }, [visibleActiveIndex]);
 

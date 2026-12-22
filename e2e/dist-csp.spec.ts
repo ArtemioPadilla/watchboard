@@ -87,7 +87,7 @@ test.describe('built site: CSP', () => {
 
   // Without this a detector that never fires would pass every page below.
   test('the detector sees a refused inline script', async ({ page }) => {
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await page.evaluate(() => {
       const s = document.createElement('script');
       s.textContent = 'window.__cspControlRan = true;';

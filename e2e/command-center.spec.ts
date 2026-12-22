@@ -19,7 +19,7 @@ test.describe('Command Center', () => {
   const EXPANDED = '.cc-tracker-expanded';
 
   test.beforeEach(async ({ page }) => {
-    await page.goto('./', { waitUntil: 'networkidle' });
+    await page.goto('./#map', { waitUntil: 'networkidle' });
     // Hydration: the search input is interactive once React has attached.
     const searchInput = page.locator('.cc-search-input');
     await expect(searchInput).toBeVisible();
@@ -100,15 +100,15 @@ test.describe('Command Center', () => {
   // The language is the URL's (review 2026-12, F-04/T-05): the toggle moves to
   // the same view in the next locale instead of re-labelling this page, which
   // left <html lang> and the server-rendered text in the old language.
-  test('the language toggle cycles / → /es/ → /fr/ → /pt/ → /', async ({ page }) => {
+  test('the language toggle cycles / → /es/ → /fr/ → /pt/ → /, and stays on the map', async ({ page }) => {
     const searchInput = page.locator('.cc-search-input');
     await expect(searchInput).toHaveAttribute('placeholder', /Search trackers/);
 
     const steps: Array<[RegExp, string, RegExp]> = [
-      [/\/es\/$/, 'es', /Buscar trackers/],
-      [/\/fr\/$/, 'fr', /Rechercher/],
-      [/\/pt\/$/, 'pt', /Buscar trackers/],
-      [/:\d+\/$/, 'en', /Search trackers/],
+      [/\/es\/#map$/, 'es', /Buscar trackers/],
+      [/\/fr\/#map$/, 'fr', /Rechercher/],
+      [/\/pt\/#map$/, 'pt', /Buscar trackers/],
+      [/:\d+\/#map$/, 'en', /Search trackers/],
     ];
     for (const [url, lang, placeholder] of steps) {
       await page.getByTestId('language-toggle').click();
@@ -156,9 +156,9 @@ test.describe('UI language follows the URL', () => {
 
     test('H1 and islands are Spanish', async ({ page }) => {
       await skipTour(page);
-      await page.goto('./es/', { waitUntil: 'networkidle' });
+      await page.goto('./es/#map', { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-      await expect(page.locator('.command-center-root h1')).toHaveText(/Contexto verificable después de la alerta/);
+      await expect(page.locator('main h1')).toHaveText(/Contexto verificable después de la alerta/);
       await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Buscar trackers/);
       await expect(page.getByTestId('locale-suggestion')).toHaveCount(0);
     });
@@ -169,13 +169,13 @@ test.describe('UI language follows the URL', () => {
 
     test('stays English and offers the Spanish page', async ({ page }) => {
       await skipTour(page);
-      await page.goto('./', { waitUntil: 'networkidle' });
+      await page.goto('./#map', { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Search trackers/);
       const offer = page.getByTestId('locale-suggestion');
       await expect(offer).toHaveAttribute('lang', 'es');
       await expect(offer.getByRole('link')).toHaveText('Ver en español');
-      await expect(offer.getByRole('link')).toHaveAttribute('href', /\/es\/$/);
+      await expect(offer.getByRole('link')).toHaveAttribute('href', /\/es\/#map$/);
     });
   });
 });

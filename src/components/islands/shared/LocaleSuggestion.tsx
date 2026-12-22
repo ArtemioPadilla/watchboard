@@ -64,7 +64,8 @@ export default function LocaleSuggestion() {
 const styles = {
   root: {
     position: 'fixed',
-    top: 'calc(var(--cc-nav-h, 40px) + 8px)',
+    // Over the bottom edge: at the top it would cover the edition's headline.
+    bottom: 16,
     left: '50%',
     transform: 'translateX(-50%)',
     zIndex: 40,

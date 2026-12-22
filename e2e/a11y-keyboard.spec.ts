@@ -69,7 +69,7 @@ test.describe('sidebar feed (A11Y-04)', () => {
 
   test('rows hold sibling controls, none nested, and Enter on the open button selects', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const rows = page.locator('.cc-sidebar .cc-feed-row');
     await expect(rows.first()).toBeVisible();
@@ -100,7 +100,7 @@ test.describe('homepage tracker links and layout (audit 2026-12-19)', () => {
 
   test('every sidebar row is a link to its dashboard in the page locale; a plain click still selects', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./es/', { waitUntil: 'load' });
+    await page.goto('./es/#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const opens = page.locator('.cc-sidebar .cc-feed-row a.cc-feed-open');
     await expect(opens.first()).toBeVisible();
@@ -116,7 +116,7 @@ test.describe('homepage tracker links and layout (audit 2026-12-19)', () => {
 
   test('the globe keeps its width when the sidebar opens at hydration (CLS)', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./', { waitUntil: 'domcontentloaded' });
+    await page.goto('./#map', { waitUntil: 'domcontentloaded' });
     const globe = page.locator('.cc-globe').first();
     await expect(globe).toBeAttached();
     const before = await globe.evaluate((e) => e.getBoundingClientRect().width);
@@ -173,12 +173,12 @@ test.describe('touch targets on an iPhone 13 (A8)', () => {
 
   test('home header: every control at least 24×24', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     // The mobile tab bar exists once the island hydrated and ran its viewport check.
     await expect(page.getByTestId('mobile-tab-live')).toBeVisible({ timeout: 90_000 });
     const nav = await page.evaluate(() => {
-      const banner = document.querySelector('[role="banner"]');
-      if (!banner) return ['no banner'];
+      const banner = document.querySelector('[data-testid="map-bar"]');
+      if (!banner) return ['no map bar'];
       return [...banner.querySelectorAll<HTMLElement>('a[href], button')]
         .map((el) => ({ el, r: el.getBoundingClientRect() }))
         .filter(({ r }) => r.width > 0 && (r.width < 23.5 || r.height < 23.5))

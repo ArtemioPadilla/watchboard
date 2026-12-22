@@ -55,12 +55,13 @@ describe('homeMeta', () => {
     expect(titles.size).toBe(SUPPORTED_LOCALES.length);
   });
 
-  it('every homepage file takes its title and descriptions from homeMeta', () => {
+  it('the four home pages are one component, and it takes its texts from homeMeta', () => {
     for (const [locale, rel] of [['en', ''], ['es', 'es/'], ['fr', 'fr/'], ['pt', 'pt/']] as const) {
-      const src = readFileSync(join(process.cwd(), 'src/pages', rel, 'index.astro'), 'utf8');
-      expect(src, rel).toContain(`homeMeta('${locale}', nonDraft.length)`);
-      expect(src, rel).toContain('title={home.title} description={home.description}');
-      expect(src, rel).toContain('"description": home.jsonLdDescription');
+      expect(readFileSync(join(process.cwd(), 'src/pages', rel, 'index.astro'), 'utf8'), rel).toContain(`<HomePage locale="${locale}" />`);
     }
+    const page = readFileSync(join(process.cwd(), 'src/components/static/HomePage.astro'), 'utf8');
+    expect(page).toContain('homeMeta(locale, payload.trackerCount)');
+    expect(page).toContain('title={home.title} description={home.description}');
+    expect(page).toContain('"description": home.jsonLdDescription');
   });
 });

@@ -29,7 +29,7 @@ test.describe('Alerts panel', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
     await page.route('**/_hourly/alerts.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) }));
-    await page.goto('./', { waitUntil: 'load' });
+    await page.goto('./#map', { waitUntil: 'load' });
     await waitForCommandCenter(page);
   });
 
