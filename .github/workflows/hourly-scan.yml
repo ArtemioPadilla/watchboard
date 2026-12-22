@@ -307,8 +307,12 @@ jobs:
         # triage on every run from #666 (2026-12-19 21:46) while the job stayed
         # green. format() turns null into '' so only a real '0' skips it.
         if: steps.poll.outputs.has_candidates == 'true' && format('{0}', steps.decider-prefilter.outputs.remaining) != '0'
+        # The action fails a session that finished one turn over --max-turns,
+        # plan written and all (19 Dec 2026, twice). "Judge the triage" looks at
+        # the plan instead; without one the job still fails, further down.
+        continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
-        with:
+        with: &triage_session
           github_token: ${{ github.token }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The light scan dispatches this workflow with GITHUB_TOKEN (#547),
@@ -411,6 +415,43 @@ jobs:
           npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source heavy-triage --out "$RUNNER_TEMP/quota-triage.json"
           npx tsx scripts/ci/heavy-dispatch.ts record-quota --reading "$RUNNER_TEMP/quota-triage.json" --state public/_hourly/heavy-state.json
 
+      # ok = the plan can be used; quota = the Max window is spent, so a second
+      # session would end the same way; retry = one more session (plan T1).
+      - name: Judge the triage
+        id: triage_outcome
+        if: steps.triage-agent.outcome == 'success' || steps.triage-agent.outcome == 'failure'
+        env:
+          EXECUTION_FILE: ${{ steps.triage-agent.outputs.execution_file }}
+        run: npx tsx scripts/ci/triage-outcome.ts --plan /tmp/hourly-action-plan.json --queue /tmp/hourly-candidates.json --execution "$EXECUTION_FILE"
+
+      - name: Snapshot before the second try
+        id: confine_triage_retry
+        if: steps.triage_outcome.outputs.verdict == 'retry'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-triage-retry.json"
+
+      - name: AI triage (second try)
+        id: triage-retry
+        if: steps.triage_outcome.outputs.verdict == 'retry'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with: *triage_session
+
+      - name: Confine the second try's writes
+        if: ${{ !cancelled() && steps.confine_triage_retry.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine_triage_retry.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_triage_retry.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-triage-retry.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-triage-retry.json.mjs" check --state "$RUNNER_TEMP/confine-triage-retry.json" --sha "$CONFINE_SHA"
+
+      - name: Judge the second try
+        id: retry_outcome
+        if: steps.triage-retry.outcome == 'success' || steps.triage-retry.outcome == 'failure'
+        env:
+          EXECUTION_FILE: ${{ steps.triage-retry.outputs.execution_file }}
+        run: npx tsx scripts/ci/triage-outcome.ts --plan /tmp/hourly-action-plan.json --queue /tmp/hourly-candidates.json --execution "$EXECUTION_FILE"
+
       - name: Parse triage results
         id: triage
         if: steps.poll.outputs.has_candidates == 'true'
@@ -449,9 +490,11 @@ jobs:
       # and the self-heal watchdog sees a failed run instead of a green one.
       - name: Fail when candidates went untriaged
         if: steps.poll.outputs.has_candidates == 'true' && format('{0}', steps.decider-prefilter.outputs.remaining) != '0'
+        env:
+          WHY: ${{ steps.retry_outcome.outputs.detail || steps.triage_outcome.outputs.detail }}
         run: |
           if [ ! -f /tmp/hourly-action-plan.json ]; then
-            echo "::error::AI triage produced no action plan for $(jq length /tmp/hourly-candidates.json 2>/dev/null || echo '?') candidate(s); the scan state is not advanced so they are triaged again"
+            echo "::error::AI triage produced no action plan for $(jq length /tmp/hourly-candidates.json 2>/dev/null || echo '?') candidate(s) (${WHY:-reason unknown}); the scan state is not advanced so they are triaged again"
             exit 1
           fi
 

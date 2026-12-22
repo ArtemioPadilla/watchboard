@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { expandAliases } from '../helpers/workflow-text';
 
 const wf = (name: string) => readFileSync(`.github/workflows/${name}`, 'utf8');
 
@@ -239,7 +240,7 @@ describe('claude-code-action workflows use the job token, not an OIDC exchange',
 
   for (const file of agentWorkflows) {
     it(`${file} passes github_token to every agent step`, () => {
-      const text = readFileSync(`${dir}/${file}`, 'utf8');
+      const text = expandAliases(readFileSync(`${dir}/${file}`, 'utf8'));
       const uses = text.match(/uses: anthropics\/claude-code-action@/g)?.length ?? 0;
       const tokens = text.match(/^\s+github_token: \$\{\{ github\.token \}\}$/gm)?.length ?? 0;
       expect(tokens).toBe(uses);

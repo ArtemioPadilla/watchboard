@@ -17,6 +17,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_CLAUDE_MODEL } from '../../scripts/lib/model';
+import { expandAliases } from '../helpers/workflow-text';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const WF_DIR = join(ROOT, '.github/workflows');
@@ -83,7 +84,7 @@ export function agentSteps(file: string, src: string): AgentStep[] {
 
 const steps = readdirSync(WF_DIR)
   .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))
-  .flatMap((f) => agentSteps(f, readFileSync(join(WF_DIR, f), 'utf8')));
+  .flatMap((f) => agentSteps(f, expandAliases(readFileSync(join(WF_DIR, f), 'utf8'))));
 
 /**
  * Steps another change owns, listed so the gap is explicit rather than

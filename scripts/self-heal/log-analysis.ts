@@ -112,7 +112,7 @@ const NOT_TRANSIENT = [
   /\bHTTP 40[13]\b|\b40[13] (?:Unauthorized|Forbidden)\b/i,
   /Permission denied/i,
   // A Claude session cut off by the plan limit: a re-run only spends more quota.
-  /out_of_credits|usage limit|"status":\s*"rejected"/i,
+  /out_of_credits|usage limit|quota window is spent|Claude Max quota REJECTED|"status":\s*"rejected"/i,
 ];
 
 const TRANSIENT = [

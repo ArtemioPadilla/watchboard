@@ -137,3 +137,13 @@ describe('analyseFailure', () => {
     expect(jobKey('update (iran-conflict)')).toBe('update');
   });
 });
+
+describe('a session refused for quota is not worth a re-run (plan T1)', () => {
+  it.each([
+    '##[error]Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-21 02:00 UTC',
+    '::error::AI triage produced no action plan for 75 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced',
+  ])('%s', (line) => {
+    expect(isTransient([line, 'ECONNRESET'])).toBe(false);
+    expect(isTransient(['ECONNRESET'])).toBe(true);
+  });
+});

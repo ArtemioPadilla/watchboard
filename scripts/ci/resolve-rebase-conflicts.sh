@@ -60,6 +60,7 @@ resolve_one() {
       case "$f" in
         trackers/*/data/events/*.json) union by-id "$f" ;;
         trackers/*/data/digests.json) union digests "$f" ;;
+        trackers/*/translation-hashes.json) union translation-hashes "$f" ;;
         *)
           git checkout --theirs -- "$f"
           echo "::warning::resolve-rebase-conflicts: took the job's whole $f; main's concurrent edits to it are discarded" ;;

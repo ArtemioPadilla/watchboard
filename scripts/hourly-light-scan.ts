@@ -32,6 +32,7 @@ import { join } from 'path';
 import { XMLParser } from 'fast-xml-parser';
 import {
   type Candidate,
+  type PendingCandidate,
   type PendingCandidates,
   type TriageLogEntry,
   type HourlyState,
@@ -897,6 +898,19 @@ export async function recordSourceHealth(
   }
 }
 
+/**
+ * A candidate that leaves the queue with no decision says so in the log
+ * (plan T1: five urgent ones left it on 19 Dec 2026 and nothing said why).
+ */
+export function expiredLogEntries(expired: readonly PendingCandidate[], now = new Date()): TriageLogEntry[] {
+  return expired.filter((e) => e?.candidate?.url).map((e) => ({
+    timestamp: now.toISOString(), candidate: e.candidate,
+    decision: 'discard',
+    reason: `left the queue after ${PENDING_MAX_AGE_HOURS} h with no heavy triage (queued ${e.recordedAt ?? 'at an unknown time'})`,
+    confidence: e.score ?? 0, model: null, scanType: 'light',
+  }));
+}
+
 async function main() {
   const state = loadState();
   const seenUrls = new Set(state.seen.map((s) => s.url));
@@ -1058,7 +1072,7 @@ async function main() {
   // Build a Set of URLs already in the queue to prevent duplicate entries.
   const pendingUrls = new Set(pending.entries.map((e) => e.candidate.url));
 
-  const logEntries: TriageLogEntry[] = [];
+  const logEntries: TriageLogEntry[] = expiredLogEntries(split.expired);
   let posted = 0, deferred = 0, discarded = 0, queued = 0, withheld = 0;
   // What may corroborate a story: every fresh headline of this scan plus the
   // queue (C-05: tier 3–4 alerts need a second independent publisher).

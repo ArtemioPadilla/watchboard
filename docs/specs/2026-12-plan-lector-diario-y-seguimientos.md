@@ -16,7 +16,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 4 | 0.2 · Citas, curvas y posturas: solo con respaldo | — | ☑ |
 | 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☑ |
 | 6 | 1.1 · Medir lo que hace el lector | — | ☑ |
-| 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☐ |
+| 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☑ |
 | 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☑ |
 | 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☑ |
 | 10 | 1.4 · Menú común | 1.3 | ☑ |
@@ -182,6 +182,7 @@ Son metas de dirección. Con 1,676 sesiones al mes, y casi un tercio desde Singa
 ## 5. Seguimientos técnicos
 
 - **T1 · Cola de noticias, triage e incidentes.** El triage falló cinco veces entre el 19 y el 21 de diciembre: hay que encontrar la causa y dar un segundo intento. Cinco noticias urgentes del 19 de diciembre salieron de la cola sin ninguna decisión registrada. Los hechos sí llegaron a sus temas por otra vía, pero nada lo garantiza. Hay que saber por qué salieron y registrar siempre un motivo. Otras dos, de las 04:01 y 04:16 UTC de hoy, esperan turno normal. Se completan los tres reportes de `docs/incidents/` (hoy con huecos).
+  **Cómo quedó.** De las cinco fallas, tres eran la cuota semanal agotada y dos un plan completo que se tiró por usar 11 turnos de 10. Ahora el triage se juzga por el plan que dejó, no por cómo terminó la sesión, y tiene un segundo intento salvo si la cuota se acabó. Las cinco noticias salieron porque la cola las daba por vistas al leerlas, no al decidirlas; eso ya lo había corregido #707, y desde entonces las 101 urgentes tienen decisión o siguen en espera. Lo que caduca queda en el registro con su motivo. De paso, dos corridas de traducción del mismo turno ya no se pisan al publicar.
 - **T2 · Duplicados y alertas mal dirigidas.** 7.8 % de eventos repetidos entre temas (meta 2 %) y 10.3 % de alertas al tema equivocado (meta 1 %). Se amplía el juego de casos etiquetados antes de tocar reglas.
 - **T3 · Ontología.** Falta Santiago Peña en el catálogo, y las relaciones `partOf` y `follows`. La cobertura de sucesos medida el 14 de diciembre era de 30.6 % frente a 90 %: se vuelve a medir y se decide si la meta tiene sentido.
 - **T4 · Lo que las pruebas no ven.** Los archivos `.astro` no pasan revisión de tipos; las pruebas de audio y subtítulos se saltan por falta de ffmpeg; varios scripts solo corren a mano. Cada uno se conecta o se retira.

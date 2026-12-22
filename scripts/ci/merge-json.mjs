@@ -11,6 +11,9 @@
 //   happenings    : ontology/happenings/{YYYY-MM}.json — three-way by happening id; a job
 //                   happening that shares a member with one of main's is dropped (main wins,
 //                   the next write-time pass or the weekly rebuild regroups it)
+//   translation-hashes: trackers/{slug}/translation-hashes.json — three-way by locale and
+//                   file: what the job recorded or dropped against the base goes on top of
+//                   main's (the job also wins the locale file itself when both changed it)
 // Usage: merge-json.mjs <mode> <ours(main)> <theirs(job)> <out> [base]. Exit 2 on input of the wrong shape.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 const [mode, oursPath, theirsPath, outPath, basePath] = process.argv.slice(2);
@@ -48,6 +51,24 @@ if (mode === 'event-entities' || mode === 'happenings') {
     const list = [...out.values()].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     writeFileSync(outPath, `{\n  "version": 1,\n  "month": ${JSON.stringify(main.month)},\n  "happenings": [\n${list.map(h => `    ${JSON.stringify(h)}`).join(',\n')}\n  ]\n}\n`);
   }
+  process.exit(0);
+}
+if (mode === 'translation-hashes') {
+  const locales = f => (f && typeof f.locales === 'object' && f.locales && !Array.isArray(f.locales) ? f.locales : null);
+  if (!locales(main) || !locales(job) || main.version !== job.version) { console.error('merge-json: not translation-hashes files of one version'); process.exit(2); }
+  let base = {};
+  try { base = (basePath && existsSync(basePath) && locales(read(basePath))) || {}; } catch { base = {}; }
+  const out = { ...main, locales: { ...main.locales } };
+  for (const [loc, theirs] of Object.entries(job.locales)) {
+    const ours = out.locales[loc] ?? { hashes: {} };
+    const before = base[loc]?.hashes ?? {};
+    const hashes = { ...ours.hashes };
+    for (const [file, h] of Object.entries(theirs.hashes ?? {})) if (before[file] !== h) hashes[file] = h;
+    for (const file of Object.keys(before)) if (!(file in (theirs.hashes ?? {}))) delete hashes[file];
+    const last = [ours.lastTranslated, theirs.lastTranslated].filter(Boolean).sort().at(-1);
+    out.locales[loc] = { ...ours, ...theirs, ...(last ? { lastTranslated: last } : {}), hashes: Object.fromEntries(Object.entries(hashes).sort(([a], [b]) => (a < b ? -1 : 1))) };
+  }
+  writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n');
   process.exit(0);
 }
 if (!Array.isArray(main) || !Array.isArray(job)) { console.error('merge-json: both sides must be JSON arrays'); process.exit(2); }

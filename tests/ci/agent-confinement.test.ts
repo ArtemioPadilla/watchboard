@@ -84,6 +84,7 @@ const CONFINED: Record<string, string[]> = {
   'self-review.yml#review#analyse': [],
   // Round 2 (N1): reads raw headlines, writes its plan under /tmp only.
   'hourly-scan.yml#scan#triage-agent': [],
+  'hourly-scan.yml#scan#triage-retry': [],
   'translate-data.yml#translate#translate1': ['.translate/'],
   'translate-data.yml#translate#translate2': ['.translate/'],
   'translate-data.yml#translate#translate3': ['.translate/'],
@@ -114,6 +115,7 @@ const EDIT_RULES: Record<string, string[]> = {
   // Built by the snapshot step from the slugs it validated (see the test below).
   'batch-init-trackers.yml#init-all#Initialize trackers sequentially': ['${{ steps.confine.outputs.edit_rules }}'],
   'hourly-scan.yml#scan#triage-agent': ['Edit(//tmp/hourly-action-plan.json)'],
+  'hourly-scan.yml#scan#triage-retry': ['Edit(//tmp/hourly-action-plan.json)'],
   'translate-data.yml#translate#translate1': ['Edit(/.translate/out-*.json)'],
   'translate-data.yml#translate#translate2': ['Edit(/.translate/out-*.json)'],
   'translate-data.yml#translate#translate3': ['Edit(/.translate/out-*.json)'],
@@ -129,6 +131,7 @@ const EDIT_RULES: Record<string, string[]> = {
  */
 const ABSOLUTE_RULES: Record<string, string[]> = {
   'hourly-scan.yml#scan#triage-agent': ['Edit(//tmp/hourly-action-plan.json)'],
+  'hourly-scan.yml#scan#triage-retry': ['Edit(//tmp/hourly-action-plan.json)'],
   'hourly-scan.yml#act#Create new tracker': ['Edit(//tmp/should-seed.txt)'],
 };
 
