@@ -22,7 +22,7 @@ const pillStyle: React.CSSProperties = {
   cursor: 'pointer',
   color: 'rgba(255,255,255,0.6)',
   fontFamily: "'JetBrains Mono', monospace",
-  fontSize: '0.69rem',
+  fontSize: '0.75rem',
   fontWeight: 700,
   letterSpacing: '0.04em',
   textTransform: 'uppercase' as const,
@@ -37,7 +37,7 @@ const pillIconStyle: React.CSSProperties = {
 };
 
 const pillChevronStyle: React.CSSProperties = {
-  fontSize: '0.7rem',
+  fontSize: '0.75rem',
   opacity: 0.5,
 };
 

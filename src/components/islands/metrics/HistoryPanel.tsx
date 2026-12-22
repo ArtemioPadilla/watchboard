@@ -160,7 +160,7 @@ function BarsTable({ caption, bars, series, extra }: { caption: string; bars: Ba
   return (
     <div role="region" aria-label={caption} tabIndex={0} style={{ overflowX: 'auto', maxHeight: 360, overflowY: 'auto' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', color: 'var(--text-secondary)' }}>
-        <caption style={{ textAlign: 'left', fontSize: '0.72rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' }}>{caption}{extra ? ` ${extra}` : ''}</caption>
+        <caption style={{ textAlign: 'left', fontSize: '0.75rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' }}>{caption}{extra ? ` ${extra}` : ''}</caption>
         <thead><tr><th scope="col" style={cell}>Period</th>{series.length > 1 && <th scope="col" style={num}>Total</th>}{series.map((s) => <th key={s.key} scope="col" style={num}>{s.label}</th>)}</tr></thead>
         <tbody>
           {[...bars].reverse().map((b) => (
@@ -183,7 +183,7 @@ const SOCIAL_CHARTS: { metric: SocialMetric; title: string; unit: string; note?:
 ];
 const RANGES: { key: HistoryRange; label: string }[] = [{ key: '30d', label: '30 days' }, { key: '90d', label: '90 days' }, { key: 'all', label: 'All' }];
 const h3: CSSProperties = { fontSize: '0.95rem', margin: '1.25rem 0 0.35rem', color: 'var(--text-primary)', fontWeight: 600 };
-const small: CSSProperties = { fontSize: '0.72rem', color: 'var(--text-muted)', margin: '0.35rem 0 0' };
+const small: CSSProperties = { fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0.35rem 0 0' };
 
 /** The last whole period is what a reader wants first; a week still running is not it. */
 const lastWhole = (bars: Period[]) => {
@@ -260,7 +260,7 @@ export function HistoryPanel({ traffic, social, now = new Date() }: { traffic: T
         </section>
       )}
 
-      <details style={{ marginTop: '1rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+      <details style={{ marginTop: '1rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
         <summary style={{ cursor: 'pointer', minHeight: '24px' }}>The same numbers as tables, and how they are measured</summary>
         {vBars.length > 0 && <BarsTable caption="Visits by origin." bars={vBars} series={vSeries} />}
         {social && SOCIAL_CHARTS.map((c) => (

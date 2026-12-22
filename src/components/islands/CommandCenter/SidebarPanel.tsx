@@ -366,7 +366,7 @@ const FeedList = memo(function FeedList({
         padding: '24px 12px',
         textAlign: 'center',
         fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '0.62rem',
+        fontSize: '0.75rem',
         color: 'var(--text-muted)',
       }}>
         No trackers match.
@@ -559,18 +559,10 @@ export default function SidebarPanel({
       {!isMobile && (
         <div style={S.header}>
           <div style={S.headerLeft}>
-            <span style={S.brand}>WATCHBOARD</span>
-            <span style={S.classification}>OSINT</span>
-            <a
-              href="https://github.com/ArtemioPadilla/watchboard"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={S.headerIconBtn}
-              title={t('sidebar.viewOnGithub', locale)}
-              aria-label={t('sidebar.viewOnGithub', locale)}
-            >
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            </a>
+            <span style={S.liveIndicator}>● {liveCount} {t('cc.live', locale)}</span>
+            <span style={S.histCount}>{historicalCount} {t('cc.hist', locale)}</span>
+          </div>
+          <div style={S.headerRight}>
             <a
               href="https://github.com/sponsors/ArtemioPadilla"
               target="_blank"
@@ -582,15 +574,11 @@ export default function SidebarPanel({
               <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.565 20.565 0 008 13.393a20.561 20.561 0 003.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 01-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5zM8 14.25l-.345.666-.002-.001-.006-.003-.018-.01a7.643 7.643 0 01-.31-.17 22.075 22.075 0 01-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.08 22.08 0 01-3.744 2.584l-.018.01-.006.003h-.002L8 14.25z"/></svg>
               <span>{t('sidebar.support', locale)}</span>
             </a>
-          </div>
-          <div style={S.headerRight}>
             {compareSlugs.length > 0 && (
               <span style={S.compareBadge}>
                 {compareSlugs.length} {t('sidebar.cmp', locale)}
               </span>
             )}
-            <span style={S.liveIndicator}>● {liveCount} {t('cc.live', locale)}</span>
-            <span style={S.histCount}>{historicalCount} {t('cc.hist', locale)}</span>
             {onToggleLocale && (
               <button
                 type="button"
@@ -766,20 +754,6 @@ export default function SidebarPanel({
           />
         )}
       </div>
-
-      {/* Footer */}
-      <div className="cc-footer" style={S.footer}>
-        <span>{t('sidebar.version', locale)}</span>
-        <div style={S.footerLinks}>
-          <a href={`${basePath}metrics/`} style={S.footerLink}>{t('footer.status', locale)}</a>
-          <span style={S.footerSep}>·</span>
-          <a href={`${basePath}about/`} style={S.footerLink}>{t('footer.about', locale)}</a>
-          <span style={S.footerSep}>·</span>
-          <a href={`${basePath}vote/`} style={S.footerLink} title={t('footer.voteTitle', locale)} data-footer-link="vote">{t('footer.vote', locale)}</a>
-          <span style={S.footerSep}>·</span>
-          <a href="https://github.com/ArtemioPadilla/watchboard" target="_blank" rel="noopener noreferrer" style={S.footerLink}>GitHub</a>
-        </div>
-      </div>
     </div>
   );
 }
@@ -809,35 +783,7 @@ const S = {
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
-  } as CSSProperties,
-
-  brand: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.72rem',
-    fontWeight: 700,
-    color: 'var(--accent-blue)',
-    letterSpacing: '0.08em',
-  } as CSSProperties,
-
-  classification: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.5rem',
-    color: 'var(--accent-green)',
-    background: 'rgba(46,204,113,0.08)',
-    padding: '1px 6px',
-    borderRadius: 3,
-    border: '1px solid rgba(46,204,113,0.15)',
-    letterSpacing: '0.08em',
-  } as CSSProperties,
-
-  headerIconBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    color: 'var(--text-muted)',
-    opacity: 0.7,
-    transition: 'opacity 0.15s, color 0.15s',
-    textDecoration: 'none',
+    fontSize: '0.875rem',
   } as CSSProperties,
 
   supportBtn: {
@@ -851,7 +797,7 @@ const S = {
     // pink-400, not #db2777: 6.8:1 on this background instead of 3.9:1 (A11Y-05)
     color: '#f472b6',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.46rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     letterSpacing: '0.04em',
     textDecoration: 'none',
@@ -864,7 +810,7 @@ const S = {
     alignItems: 'center',
     gap: '10px',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.56rem',
+    fontSize: '0.75rem',
   } as CSSProperties,
 
   liveIndicator: {
@@ -885,7 +831,7 @@ const S = {
     background: 'transparent',
     cursor: 'pointer',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.48rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     color: 'var(--text-primary)',
     letterSpacing: '0.04em',
@@ -903,7 +849,7 @@ const S = {
     top: '50%',
     transform: 'translateY(-50%)',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.65rem',
+    fontSize: '0.75rem',
     color: 'var(--accent-blue)',
     opacity: 0.7,
     pointerEvents: 'none' as const,
@@ -917,7 +863,7 @@ const S = {
     borderRadius: 5,
     color: 'var(--text-primary)',
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.65rem',
+    fontSize: '0.75rem',
     outline: 'none',
     transition: 'border-color 0.2s',
     boxSizing: 'border-box' as const,
@@ -944,7 +890,6 @@ const S = {
     borderRadius: '50%',
     flexShrink: 0,
     boxShadow: '0 0 4px rgba(46,204,113,0.5)',
-    animation: 'pulse 2s ease-in-out infinite',
   } as CSSProperties,
 
   // Expanded row
@@ -979,7 +924,7 @@ const S = {
 
   expandedDateline: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.5rem',
+    fontSize: '0.75rem',
     fontWeight: 500,
     letterSpacing: '0.08em',
     marginTop: 2,
@@ -992,7 +937,7 @@ const S = {
     borderLeft: '2px solid',
     borderRadius: '0 4px 4px 0',
     fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.72rem',
+    fontSize: '0.75rem',
     color: 'var(--text-secondary)',
     lineHeight: 1.4,
     marginTop: 8,
@@ -1021,7 +966,7 @@ const S = {
     bottom: 3,
     right: 3,
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.4rem',
+    fontSize: '0.75rem',
     color: 'rgba(255, 255, 255, 0.8)',
     background: 'rgba(0, 0, 0, 0.6)',
     padding: '1px 5px',
@@ -1047,7 +992,7 @@ const S = {
 
   kpiValue: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.68rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     color: 'var(--text-primary)',
     whiteSpace: 'nowrap' as const,
@@ -1055,7 +1000,7 @@ const S = {
 
   kpiLabel: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.42rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted)',
     textTransform: 'uppercase' as const,
     letterSpacing: '0.05em',
@@ -1073,7 +1018,7 @@ const S = {
 
   deselectBtn: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.52rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted)',
     cursor: 'pointer',
     opacity: 0.6,
@@ -1083,7 +1028,7 @@ const S = {
 
   followBtn: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.52rem',
+    fontSize: '0.75rem',
     cursor: 'pointer',
     opacity: 0.8,
     transition: 'color 0.2s',
@@ -1093,7 +1038,7 @@ const S = {
 
   compareBtn: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.52rem',
+    fontSize: '0.75rem',
     cursor: 'pointer',
     opacity: 0.8,
     transition: 'color 0.2s',
@@ -1103,7 +1048,7 @@ const S = {
 
   compareBadge: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.5rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     color: 'var(--accent-blue, #58a6ff)',
     background: 'rgba(88,166,255,0.1)',
@@ -1115,7 +1060,7 @@ const S = {
 
   openLink: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.58rem',
+    fontSize: '0.75rem',
     color: 'var(--accent-blue)',
     textDecoration: 'none',
     fontWeight: 600,
@@ -1134,7 +1079,7 @@ const S = {
       alignItems: 'center',
       gap: '4px',
       fontFamily: "'JetBrains Mono', monospace",
-      fontSize: '0.48rem',
+      fontSize: '0.75rem',
       fontWeight: 600,
       textTransform: 'uppercase',
       letterSpacing: '0.06em',
@@ -1148,37 +1093,4 @@ const S = {
   },
 
   // Series strip styles
-  footer: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '6px 12px',
-    borderTop: '1px solid var(--border)',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.52rem',
-    // No opacity: at 0.5 the text and the links measured 2.3:1 (A11Y-05);
-    // --text-muted alone is 6.1:1 and still reads as secondary.
-    color: 'var(--text-muted)',
-    flexShrink: 0,
-  } as CSSProperties,
-
-  footerLinks: {
-    display: 'flex',
-    alignItems: 'center',
-    // Four links (Vote joined them, VT-01): in es/fr they can outgrow a narrow
-    // sidebar, so they wrap as whole words instead of breaking inside a label.
-    flexWrap: 'wrap',
-    justifyContent: 'flex-end',
-    gap: '2px 6px',
-  } as CSSProperties,
-
-  footerLink: {
-    color: 'var(--accent-blue)',
-    textDecoration: 'none',
-    whiteSpace: 'nowrap',
-  } as CSSProperties,
-
-  footerSep: {
-    color: 'var(--text-muted)',
-  } as CSSProperties,
 };

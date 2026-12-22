@@ -160,7 +160,7 @@
   border: none;
   border-bottom: 2px solid transparent;
   color: var(--text-muted, #8b8fa2); /* #6b7280 was 3.8:1 on the sheet (A11Y-05) */
-  font-size: 10px;
+  font-size: 12px;
   font-family: 'DM Mono', 'JetBrains Mono', monospace;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -176,7 +176,7 @@
 }
 
 .mobile-sheet-tab-label {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1;
 }
 
@@ -189,7 +189,7 @@
   border-radius: 7px;
   background: var(--accent-red, #e74c3c);
   color: #fff;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -216,7 +216,7 @@
 
 /* ── Section titles ── */
 .mobile-sheet-section-title {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: #94a3b8;
   text-transform: uppercase;
@@ -233,7 +233,7 @@
   border-radius: 8px;
   background: rgba(52, 152, 219, 0.2);
   color: var(--accent-blue, #3498db);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -264,7 +264,7 @@
 .mobile-sheet-day-title {
   margin: 6px 2px 0;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -323,7 +323,7 @@
 
 .mobile-event-detail {
   padding: 4px 10px 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: #94a3b8;
   line-height: 1.5;
 }
@@ -340,7 +340,7 @@
 }
 
 .mobile-event-tier {
-  font-size: 9px;
+  font-size: 12px;
   opacity: 0.7;
   margin-left: 3px;
 }
@@ -361,7 +361,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 6px;
   color: #94a3b8;
-  font-size: 11px;
+  font-size: 12px;
   font-family: 'DM Mono', 'JetBrains Mono', monospace;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
@@ -381,7 +381,7 @@
 }
 
 .mobile-sheet-filter-count {
-  font-size: 9px;
+  font-size: 12px;
   color: #6b7280;
   margin-left: 2px;
 }
@@ -399,7 +399,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 6px;
   color: #94a3b8;
-  font-size: 11px;
+  font-size: 12px;
   font-family: 'DM Mono', 'JetBrains Mono', monospace;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
@@ -435,7 +435,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: #94a3b8;
 }
 
@@ -444,12 +444,6 @@
   height: 6px;
   border-radius: 50%;
   background: #4ade80;
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
 }
 
 .mobile-mission-track-btn {
@@ -459,7 +453,7 @@
   border: 1px solid var(--accent-blue, #3498db);
   border-radius: 4px;
   color: var(--accent-blue, #3498db);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   font-family: 'DM Mono', 'JetBrains Mono', monospace;
   letter-spacing: 0.06em;
@@ -478,7 +472,7 @@
 }
 
 .mobile-mission-metric-label {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -501,7 +495,7 @@
 }
 
 .mobile-sheet-layer-group-title {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -523,7 +517,7 @@
 }
 
 .mobile-sheet-layer-date {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent-amber, #f0a030);
 }
 

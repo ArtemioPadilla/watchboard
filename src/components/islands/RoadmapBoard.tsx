@@ -275,7 +275,7 @@ function RoadmapStyles() {
 @media (max-width: 640px) { .rm-stats { grid-template-columns: repeat(2, 1fr); } }
 .rm-stat { text-align: center; }
 .rm-stat-value { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
-.rm-stat-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted, #8b949e); margin-top: 4px; }
+.rm-stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted, #8b949e); margin-top: 4px; }
 
 /* Controls */
 .rm-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
@@ -289,7 +289,7 @@ function RoadmapStyles() {
 .rm-area-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .rm-chip {
   background: transparent; border: 1px solid var(--border, #30363d); border-radius: 999px;
-  padding: 4px 10px; font-family: inherit; font-size: 0.7rem; font-weight: 500;
+  padding: 4px 10px; font-family: inherit; font-size: 0.75rem; font-weight: 500;
   color: var(--text-secondary, #8b949e); cursor: pointer; transition: background 0.15s, color 0.15s;
 }
 .rm-chip.active { background: rgba(255,255,255,0.06); }
@@ -308,9 +308,9 @@ function RoadmapStyles() {
 }
 .rm-column-header { display: flex; align-items: center; gap: 8px; }
 .rm-column-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
-.rm-column-title { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.rm-column-count { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text-muted, #8b949e); }
-.rm-column-desc { margin: 0; font-size: 0.65rem; color: var(--text-muted, #8b949e); }
+.rm-column-title { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.rm-column-count { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted, #8b949e); }
+.rm-column-desc { margin: 0; font-size: 0.75rem; color: var(--text-muted, #8b949e); }
 .rm-column-cards { display: flex; flex-direction: column; gap: 8px; }
 
 /* Timeline */
@@ -339,10 +339,10 @@ function RoadmapStyles() {
 }
 .rm-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .rm-card-title { font-size: 0.78rem; font-weight: 600; line-height: 1.3; flex: 1; }
-.rm-card-chevron { font-size: 0.7rem; color: var(--text-muted, #8b949e); flex: 0 0 auto; }
+.rm-card-chevron { font-size: 0.75rem; color: var(--text-muted, #8b949e); flex: 0 0 auto; }
 .rm-card-badges { display: flex; flex-wrap: wrap; gap: 4px; }
 .rm-badge {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600;
   letter-spacing: 0.04em; padding: 2px 6px; border: 1px solid var(--border, #30363d);
   border-radius: 4px; color: var(--text-muted, #8b949e); background: transparent;
 }
@@ -369,13 +369,13 @@ function RoadmapStyles() {
 .rm-card-prs a { color: var(--accent-blue, #58a6ff); text-decoration: none; }
 .rm-card-prs a:hover { text-decoration: underline; }
 .rm-card-meta {
-  display: flex; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.55rem;
+  display: flex; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
   letter-spacing: 0.04em; color: var(--text-muted, #8b949e); padding-top: 8px;
   border-top: 1px solid var(--border, #30363d);
 }
 
 .rm-empty {
-  font-size: 0.7rem; color: var(--text-muted, #8b949e);
+  font-size: 0.75rem; color: var(--text-muted, #8b949e);
   text-align: center; padding: 16px; border: 1px dashed var(--border, #30363d); border-radius: 6px;
 }
 `}</style>

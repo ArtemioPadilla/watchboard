@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef } from 'react';
 import {
   Cartesian3,
   Cartographic,
-  CallbackProperty,
   Color,
   HeightReference,
   Math as CesiumMath,
@@ -75,7 +74,7 @@ export interface ConflictSelectionOptions {
   selectedPointIds?: ReadonlySet<string>;
   /** Something is selected (a line selects no point, yet the points step back). */
   active?: boolean;
-  /** Map profile (map-profile.ts): arcs, glyphs, pulses. Neutral when absent. */
+  /** Map profile (map-profile.ts): arcs, glyphs. Neutral when absent. */
   features?: ProfileFeatures;
   /** The timeline's window (plan F4): what came before it is faint and unnamed. */
   timeWindow?: TimeWindow;
@@ -207,15 +206,7 @@ export function useConflictData(
         : isBase ? { width: 22, height: 18 }
         : billboardSize(resolved.family);
 
-      // Pulsing ellipse outline for naval vessels
-      const shipEllipseOutline = isShip && features.pulses
-        ? new CallbackProperty(() => {
-            if (stillRef.current) return markerColor.withAlpha(0.6);
-            const t = performance.now() / 1000;
-            const pulse = 0.4 + 0.4 * Math.sin(t * 2.5);
-            return markerColor.withAlpha(pulse);
-          }, false) as any
-        : undefined;
+      const shipEllipseOutline = isShip ? markerColor.withAlpha(0.6) : undefined;
 
       const markerScale = isShip ? SHIP_SCALE : POINT_SCALE;
       const entity = viewer.entities.add({

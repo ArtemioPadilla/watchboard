@@ -11,7 +11,7 @@
  * - `conflict`: projectiles on lines that carry a `weaponType`, the military
  *   HUD, live air and sea traffic, Fact Cards, base glyphs.
  * - `space`: satellites on, no air or sea traffic, no kinetic overlays.
- * - `neutral`: a map of places — solid lines, no projectiles, no pulses, no
+ * - `neutral`: a map of places — solid lines, no projectiles, no
  *   military HUD, no sensor looks, no satellites, flights, ships or Fact
  *   Cards in the menu.
  *
@@ -51,8 +51,6 @@ export interface ProfileFeatures {
   projectiles: boolean;
   /** Glow on kinetic lines, dashes by category; off = one solid stroke. */
   styledLines: boolean;
-  /** Pulsing front zones and ship rings. */
-  pulses: boolean;
   /** The ⬟ glyph / airbase icon for `base` points; off = a plain point with its label. */
   baseGlyph: boolean;
   /** MGRS, sensor mode label (military HUD) and the HUD toggle. */
@@ -72,7 +70,6 @@ const FEATURES: Record<MapProfile, ProfileFeatures> = {
     profile: 'conflict',
     projectiles: true,
     styledLines: true,
-    pulses: true,
     baseGlyph: true,
     militaryHud: true,
     sensorLooks: true,
@@ -84,7 +81,6 @@ const FEATURES: Record<MapProfile, ProfileFeatures> = {
     profile: 'space',
     projectiles: false,
     styledLines: false,
-    pulses: false,
     baseGlyph: false,
     militaryHud: false,
     sensorLooks: false,
@@ -96,7 +92,6 @@ const FEATURES: Record<MapProfile, ProfileFeatures> = {
     profile: 'neutral',
     projectiles: false,
     styledLines: false,
-    pulses: false,
     baseGlyph: false,
     militaryHud: false,
     sensorLooks: false,

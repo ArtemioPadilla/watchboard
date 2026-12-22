@@ -216,7 +216,7 @@ export function DeciderShadowPanel({ data, now = new Date() }: { data: ShadowFil
       subtitle={`Policy B (model decides queue vs discard and the tracker; keyword alerts are never touched) re-routes light-scan candidates next to the keywords. Agreement is measured on the candidates the heavy scan has since triaged. Model ${data.model}${data.revision ? ` @ ${data.revision.slice(0, 7)}` : ''}. Window up to ${data.lastWindowEnd ? `${data.lastWindowEnd.slice(0, 16).replace('T', ' ')} UTC` : '—'}${stale ? ' — stale' : ''}.`}
     >
       <div data-testid="decider-gate" style={{ marginBottom: '1rem', padding: '0.6rem 0.9rem', border: '1px solid var(--border)', borderLeft: `3px solid ${gate.met ? 'var(--accent-green)' : 'var(--accent-amber)'}` }}>
-        <div style={{ fontFamily: FONT_MONO, fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
+        <div style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
           Promotion gate: {gate.met ? 'all three thresholds met' : 'not met yet'}
         </div>
         <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
@@ -235,7 +235,7 @@ export function DeciderShadowPanel({ data, now = new Date() }: { data: ShadowFil
       {/* 13 columns overflow on narrow screens: a focusable, named region keeps the scroll reachable by keyboard (axe scrollable-region-focusable). */}
       <div role="region" aria-label="Shadow mode per day" tabIndex={0} style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', color: 'var(--text-secondary)' }}>
-          <caption style={{ textAlign: 'left', fontSize: '0.72rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' }}>
+          <caption style={{ textAlign: 'left', fontSize: '0.75rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' }}>
             Per day: keywords → policy B transitions, and agreement with the heavy scan (drops = keyword queue that B would discard).
           </caption>
           <thead>

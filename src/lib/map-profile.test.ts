@@ -37,7 +37,7 @@ describe('profileFeatures', () => {
     expect([c.projectiles, c.militaryHud, c.factCards, c.baseGlyph, c.styledLines, c.sensorLooks]).toEqual([true, true, true, true, true, true]);
     for (const p of ['neutral', 'space'] as const) {
       const f = profileFeatures(p);
-      expect([f.projectiles, f.militaryHud, f.factCards, f.baseGlyph, f.styledLines, f.sensorLooks, f.pulses]).toEqual([false, false, false, false, false, false, false]);
+      expect([f.projectiles, f.militaryHud, f.factCards, f.baseGlyph, f.styledLines, f.sensorLooks]).toEqual([false, false, false, false, false, false]);
     }
   });
 

@@ -26,7 +26,10 @@ test.describe('Homepage ?tracker= selection', () => {
 
     // Deselecting removes the parameter (round trip in the other direction).
     await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !new URLSearchParams(location.search).has('tracker'), null, { timeout: 5_000 });
+    // Asked from outside: waitForFunction looks once a frame, and the globe's
+    // first frames take seconds on a machine that draws them in software.
+    await expect(page.locator('.cc-tracker-expanded')).toHaveCount(0);
+    await expect.poll(() => new URL(page.url()).searchParams.get('tracker'), { timeout: 15_000 }).toBeNull();
   });
 
   test('keeps the view hash next to the tracker parameter', async ({ page }) => {

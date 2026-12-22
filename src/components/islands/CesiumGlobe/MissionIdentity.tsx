@@ -39,12 +39,12 @@ export default function MissionIdentity({ telemetryRef, vehicle, onTrackSpacecra
         <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ade80' }} />
         <div ref={phaseRef} style={{ color: '#ccc', fontSize: 12 }}>Pre-Launch</div>
       </div>
-      <div ref={metRef} style={{ color: '#888', fontSize: 11, marginTop: 4 }}>MET 00:00:00:00</div>
+      <div ref={metRef} style={{ color: '#888', fontSize: 12, marginTop: 4 }}>MET 00:00:00:00</div>
       {onTrackSpacecraft && (
         <button
           onClick={onTrackSpacecraft}
           style={{
-            marginTop: 6, padding: '4px 10px', fontSize: 11,
+            marginTop: 6, padding: '4px 10px', fontSize: 12,
             background: 'rgba(74, 222, 128, 0.15)', border: '1px solid #4ade80',
             borderRadius: 4, color: '#4ade80', cursor: 'pointer',
             fontFamily: "'JetBrains Mono', monospace",

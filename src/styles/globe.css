@@ -133,7 +133,7 @@ body:has(.globe-wrapper) {
 
 .globe-control-label {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -151,7 +151,7 @@ body:has(.globe-wrapper) {
   border-radius: 5px;
   color: rgba(232, 233, 237, 0.5);
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   padding: 5px 8px;
   cursor: pointer;
   transition: all 0.15s;
@@ -179,19 +179,19 @@ body:has(.globe-wrapper) {
   background: rgba(255, 255, 255, 0.1);
   padding: 1px 5px;
   border-radius: 8px;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   margin-left: auto;
 }
 
 .globe-fov-toggle {
   margin-top: 2px;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
 }
 
 /* Sub-label for feed color legends */
 .globe-sublabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   padding: 1px 8px 2px;
   display: flex;
   gap: 6px;
@@ -219,7 +219,7 @@ body:has(.globe-wrapper) {
   border-radius: 3px;
   color: #e8e9ed;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   padding: 3px 6px;
   outline: none;
 }
@@ -232,7 +232,7 @@ body:has(.globe-wrapper) {
   border-radius: 3px;
   color: #00ddaa;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   padding: 3px 8px;
   cursor: pointer;
   white-space: nowrap;
@@ -246,7 +246,7 @@ body:has(.globe-wrapper) {
 }
 .globe-ais-key-hint {
   width: 100%;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: #6b7080;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -261,7 +261,7 @@ body:has(.globe-wrapper) {
   background: none;
   border: none;
   color: #888;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   cursor: pointer;
   padding: 0 2px;
   line-height: 1;
@@ -283,7 +283,7 @@ body:has(.globe-wrapper) {
   border-radius: 4px;
   color: rgba(232, 233, 237, 0.7);
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   padding: 4px 6px;
   cursor: pointer;
   transition: all 0.15s;
@@ -309,7 +309,7 @@ body:has(.globe-wrapper) {
   border-radius: 4px;
   color: rgba(232, 233, 237, 0.5);
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   padding: 4px 6px;
   cursor: pointer;
   transition: all 0.15s;
@@ -359,7 +359,7 @@ body:has(.globe-wrapper) {
 
 .globe-info-type {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -389,13 +389,13 @@ body:has(.globe-wrapper) {
   gap: 8px;
   flex-wrap: wrap;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.4);
 }
 
 .globe-info-date,
 .globe-info-coords {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
 }
 
 /* ── Operation header (top-center) ── */
@@ -406,7 +406,7 @@ body:has(.globe-wrapper) {
 
 .globe-header-dateline {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: #e74c3c;
@@ -470,7 +470,7 @@ body:has(.globe-wrapper) {
 
 .globe-kpi-label {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.6);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -493,7 +493,7 @@ body:has(.globe-wrapper) {
   border-radius: 50%;
   color: rgba(232, 233, 237, 0.6);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   cursor: pointer;
   transition: all 0.2s;
   align-self: center;
@@ -548,7 +548,7 @@ body:has(.globe-wrapper) {
 
 .globe-events-toggle-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: rgba(232, 233, 237, 0.6);
@@ -560,7 +560,7 @@ body:has(.globe-wrapper) {
   border-radius: 8px;
   padding: 1px 5px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -593,7 +593,7 @@ body:has(.globe-wrapper) {
 .globe-events-title {
   margin: 0;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   line-height: 1.3;
   font-weight: 700;
   color: #e74c3c;
@@ -605,7 +605,7 @@ body:has(.globe-wrapper) {
 
 .globe-events-date {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.5);
   margin-top: 2px;
 }
@@ -634,7 +634,7 @@ body:has(.globe-wrapper) {
 .globe-events-day {
   margin: 10px 2px 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -644,7 +644,7 @@ body:has(.globe-wrapper) {
 
 .globe-events-more {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.55);
   text-align: center;
   padding: 8px 4px 2px;
@@ -654,7 +654,7 @@ body:has(.globe-wrapper) {
   text-align: center;
   color: rgba(232, 233, 237, 0.3);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   padding: 20px 0;
 }
 
@@ -681,7 +681,7 @@ body:has(.globe-wrapper) {
 
 .globe-event-type-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -721,7 +721,7 @@ body:has(.globe-wrapper) {
 
 .globe-event-weapon-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 1px 4px;
@@ -742,7 +742,7 @@ body:has(.globe-wrapper) {
 
 .globe-event-body {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.7);
   line-height: 1.5;
   margin: 0 0 8px;
@@ -755,7 +755,7 @@ body:has(.globe-wrapper) {
 }
 
 .globe-event-sources .source-chip {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   gap: 3px;
 }
 
@@ -770,12 +770,12 @@ body:has(.globe-wrapper) {
 
 .globe-event-tier {
   opacity: 0.6;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
 }
 
 .globe-event-pole {
   opacity: 0.5;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   margin-left: 1px;
 }
 
@@ -789,7 +789,7 @@ body:has(.globe-wrapper) {
   color: rgba(232, 233, 237, 0.6);
   text-decoration: none;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
 }
 
 .globe-event-media-link:hover {
@@ -832,12 +832,12 @@ body:has(.globe-wrapper) {
   top: 60px;
   left: 60px;
   color: rgba(0, 255, 170, 0.7);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 
 .hud-mode-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: rgba(232, 233, 237, 0.6);
 }
@@ -849,7 +849,7 @@ body:has(.globe-wrapper) {
   right: 16px;
   text-align: right;
   color: rgba(0, 255, 170, 0.7);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 
@@ -860,26 +860,13 @@ body:has(.globe-wrapper) {
   gap: 5px;
 }
 
-.hud-rec-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #e74c3c;
-  animation: recPulse 1.5s ease-in-out infinite;
-}
-
-@keyframes recPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
-}
-
 /* Bottom-left — coords (pushed up to avoid timeline + mission identity) */
 .hud-bottom-left {
   position: absolute;
   bottom: 220px;
   left: 16px;
   color: rgba(0, 255, 170, 0.7);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 
@@ -889,7 +876,7 @@ body:has(.globe-wrapper) {
 }
 
 .hud-coords {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(0, 255, 170, 0.5);
 }
 
@@ -900,7 +887,7 @@ body:has(.globe-wrapper) {
   right: 16px;
   text-align: right;
   color: rgba(0, 255, 170, 0.5);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 
@@ -926,7 +913,7 @@ body:has(.globe-wrapper) {
 }
 
 .hud-scale-label {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(0, 255, 170, 0.5);
   letter-spacing: 0.04em;
 }
@@ -953,7 +940,7 @@ body:has(.globe-wrapper) {
   }
 
   .globe-header-dateline {
-    font-size: 0.69rem;
+    font-size: 0.75rem;
   }
 
   /* Info panel — auto width inside hidden right slot */
@@ -964,7 +951,7 @@ body:has(.globe-wrapper) {
   /* Back + About links visible on mobile */
   .globe-back-link,
   .globe-about-link {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     padding: 8px 12px;
     min-height: 44px;
     display: inline-flex;
@@ -999,7 +986,7 @@ body:has(.globe-wrapper) {
   }
   .globe-mobile-hud-day {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.69rem;
+    font-size: 0.75rem;
     color: rgba(231, 76, 60, 0.9);
     letter-spacing: 0.08em;
     white-space: nowrap;
@@ -1055,15 +1042,6 @@ body:has(.globe-wrapper) {
    Cinematic Mode
    ══════════════════════════════════════════════ */
 
-.cinematic-active {
-  animation: cinematic-pulse 2s ease-in-out infinite;
-}
-
-@keyframes cinematic-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
-  50% { box-shadow: 0 0 8px 2px rgba(0, 255, 136, 0.6); }
-}
-
 .cinematic-overlay {
   position: fixed;
   top: 60px;
@@ -1076,7 +1054,7 @@ body:has(.globe-wrapper) {
 
 .cinematic-shot-counter {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(0, 255, 136, 0.6);
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -1116,7 +1094,7 @@ body:has(.globe-wrapper) {
 
 .globe-layer-group-title {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1141,7 +1119,7 @@ body:has(.globe-wrapper) {
 }
 
 .globe-layer-date {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: var(--accent-amber, #f0a030);
   margin-left: auto;
 }
@@ -1163,7 +1141,7 @@ body:has(.globe-wrapper) {
 
 .globe-family-title {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: rgba(232, 233, 237, 0.55);
   margin-top: 2px;
 }

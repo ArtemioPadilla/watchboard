@@ -238,7 +238,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   stepLabel: {
     fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.55rem',
+    fontSize: '0.75rem',
     color: 'var(--text-muted, #8b949e)',
     letterSpacing: '0.12em',
     marginBottom: 12,
@@ -300,7 +300,7 @@ const styles: Record<string, React.CSSProperties> = {
     background: 'transparent',
     color: 'var(--text-muted, #8b949e)',
     fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.65rem',
+    fontSize: '0.75rem',
     fontWeight: 500,
     padding: '4px 8px',
     border: 'none',

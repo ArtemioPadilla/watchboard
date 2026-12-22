@@ -116,7 +116,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
           <option value="light">Light scan only</option>
           <option value="heavy">Heavy scan only</option>
         </select>
-        <label style={{ fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+        <label style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: 6 }}>
           Min score:
           <input
             type="range" min={0} max={1} step={0.05}
@@ -125,7 +125,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
           />
           <span style={{ fontFamily: 'JetBrains Mono, monospace', minWidth: 36 }}>{minScore.toFixed(2)}</span>
         </label>
-        <span style={{ marginLeft: 'auto', fontSize: '0.7rem', color: 'var(--text-muted, #8b949e)' }}>
+        <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
           {entries.length} of {allEntries.length} entries
         </span>
       </div>
@@ -139,9 +139,10 @@ function TriageLogBoardInner({ logUrl }: Props) {
             borderLeft: `3px solid ${decisionColor(e.decision)}`,
             borderRadius: 6,
             padding: '8px 10px',
-            fontSize: '0.78rem',
+            fontSize: '0.9375rem',
+            overflowWrap: 'anywhere',
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 4 }}>
               <span style={{ ...badge, color: decisionColor(e.decision), borderColor: decisionColor(e.decision) }}>
                 {e.decision}
               </span>
@@ -158,7 +159,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
                   → {e.candidate.matchedTracker}
                 </span>
               )}
-              <span style={{ marginLeft: 'auto', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.6rem', color: 'var(--text-muted, #8b949e)' }}>
+              <span style={{ marginLeft: 'auto', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
                 {e.timestamp.replace('T', ' ').replace(/\..+/, '')}
               </span>
             </div>
@@ -171,14 +172,14 @@ function TriageLogBoardInner({ logUrl }: Props) {
                 <span style={{ color: 'var(--text-primary, #e6edf3)' }}>{e.candidate.title}</span>
               )}
             </div>
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted, #8b949e)' }}>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
               {e.candidate.source} · {e.candidate.feedOrigin} · {e.reason}
             </div>
           </article>
         ))}
         {entries.length > visibleCount && (
           <div style={{ textAlign: 'center', marginTop: 12 }}>
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #8b949e)', marginRight: 12 }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)', marginRight: 12 }}>
               Showing {Math.min(visibleCount, entries.length)} of {entries.length} entries
             </span>
             <button
@@ -198,7 +199,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
           </div>
         )}
         {entries.length <= visibleCount && entries.length > 0 && (
-          <div style={{ textAlign: 'center', marginTop: 12, fontSize: '0.7rem', color: 'var(--text-muted, #8b949e)' }}>
+          <div style={{ textAlign: 'center', marginTop: 12, fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
             Showing all {entries.length} entries
           </div>
         )}
@@ -222,7 +223,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
                 ? `Loading ${remainingWeeks[0]}…`
                 : `Load older entries (${remainingWeeks[0]})`}
             </button>
-            <span style={{ marginLeft: 10, fontSize: '0.65rem', color: 'var(--text-muted, #8b949e)' }}>
+            <span style={{ marginLeft: 10, fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
               {remainingWeeks.length} archived week{remainingWeeks.length === 1 ? '' : 's'} available
             </span>
           </div>
@@ -244,7 +245,7 @@ const selectStyle: CSSProperties = {
 
 const badge: CSSProperties = {
   fontFamily: 'JetBrains Mono, monospace',
-  fontSize: '0.6rem',
+  fontSize: '0.75rem',
   fontWeight: 600,
   letterSpacing: '0.04em',
   border: '1px solid var(--border, #30363d)',
