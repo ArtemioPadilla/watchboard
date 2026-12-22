@@ -73,6 +73,7 @@ describe('unverifiedEvents (nightly second-source list)', () => {
     mkdirSync(join(root, 'ontology/coverage'), { recursive: true });
     writeFileSync(join(root, 'trackers/peru/data/events/2026-12-18.json'), JSON.stringify([
       { id: 'quake', title: 'Quake strikes southern Peru', status: 'unverified', sources: [{ url: 'https://andina.com.pe/a' }] },
+      { id: 'claim', title: 'Ministry blames neighbour', status: 'unverified', confidenceReason: 'The claim is denied by the other side.', sources: [{ url: 'https://reuters.com/y', tier: 2 }] },
       { id: 'fine', title: 'A verified event', sources: [{ url: 'https://reuters.com/x' }] },
     ]));
     writeFileSync(join(root, 'trackers/peru/data/events/2026-12-01.json'), JSON.stringify([{ id: 'old', title: 'Too old', status: 'unverified' }]));

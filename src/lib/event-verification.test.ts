@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { assessEvent, effectiveTier, isHighImpact, registrableDomain, reportsDeaths, sourceOrigin, statusFor } from './event-verification';
-import { agentReason, clearableMark, renderVerificationRuleForPrompt, verificationStatus } from './event-verification';
+import { agentReason, clearableMark, corroboratedMark, renderVerificationRuleForPrompt, verificationStatus } from './event-verification';
 import { TimelineEventSchema } from './schemas';
 
 const ev = (title: string, sources: unknown[], extra: Record<string, unknown> = {}) => ({
@@ -160,5 +160,34 @@ describe('the one "unverified" rule (2026-12-20, round-3 audit)', () => {
     expect(t).toMatch(/every source is tier 4/);
     expect(t).toMatch(/could not read/);
     expect(renderVerificationRuleForPrompt()).toMatch(/title that reports deaths/);
+  });
+});
+
+describe('corroboratedMark: the note spoke of the earlier sources (nightly of 2026-12-22)', () => {
+  const src = (name: string, tier: number, url: string) => ({ name, tier, url });
+  const efe = src('ABC Color (EFE)', 3, 'https://www.abc.com.py/a');
+  const aj = src('Al Jazeera', 2, 'https://www.aljazeera.com/news/b');
+  const starnews = src('Starnews Korea', 3, 'https://www.starnewskorea.com/c');
+  const inquirer = src('Inquirer', 2, 'https://entertainment.inquirer.net/d');
+  const ev = (sources: unknown[], confidenceReason?: string) => ({ title: 'Baby dies of hypothermia in Gaza', status: 'unverified', sources, ...(confidenceReason ? { confidenceReason } : {}) });
+  const single = 'Single tier-3 source (EFE via ABC Color, not a listed tier-2 outlet).';
+  const unread = 'The Inquirer page could not be opened; only its feed summary was available.';
+
+  it('lifts the mark when the added source meets the bar, though the old note is still there', () => {
+    expect(clearableMark(ev([efe, aj], single))).toBe(false);
+    expect(corroboratedMark(ev([efe, aj], single), ev([efe], single))).toBe(true);
+    expect(corroboratedMark(ev([efe, starnews], single), ev([efe], single))).toBe(true); // two independent tier 3
+  });
+
+  it('does not count a source the old note says nobody read', () => {
+    expect(corroboratedMark(ev([inquirer, starnews], unread), ev([inquirer], unread))).toBe(false);
+    expect(corroboratedMark(ev([inquirer, aj], unread), ev([inquirer], unread))).toBe(true);
+  });
+
+  it('keeps it for a doubt about the claim, a new note that a page could not be read, or no new source', () => {
+    const claim = "Allegation of Indian involvement is Pakistan's own claim; India rejected it. Pages read.";
+    expect(corroboratedMark(ev([efe, aj], claim), ev([efe], single))).toBe(false);
+    expect(corroboratedMark(ev([efe, aj], 'The Al Jazeera page could not be opened.'), ev([efe], single))).toBe(false);
+    expect(corroboratedMark(ev([efe, aj], single), ev([aj, efe], single))).toBe(false);
   });
 });

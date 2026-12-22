@@ -42,6 +42,11 @@
  * cannot overrule. Only a reason that blames a tier-4 / social / aggregator
  * source, and nothing about the claim, is the rule's own reason.
  *
+ * With `--base <ref>` (the nightly passes HEAD) `--clear` also lifts a mark
+ * that a source added since that commit answers (`corroboratedMark`), and
+ * drops the `confidenceReason` that spoke of the earlier sources: left there,
+ * "could not be opened" would mark the event again the next night.
+ *
  * Translations: the same edit, by event id, is applied to a `data-{es,fr,pt}/`
  * copy whose recorded hash matched the English before the edit, and the hash
  * is moved to the new English bytes, so a status change does not send a
@@ -52,12 +57,13 @@
  *
  * Usage:
  *   npx tsx scripts/mark-unverified-events.ts --dry-run [--tracker <slug>] [--list]
- *   npx tsx scripts/mark-unverified-events.ts [--clear]
+ *   npx tsx scripts/mark-unverified-events.ts [--clear [--base HEAD]]
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { allSourcesTier4, clearableMark, verificationStatus } from '../src/lib/event-verification';
+import { allSourcesTier4, clearableMark, corroboratedMark, verificationStatus } from '../src/lib/event-verification';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 import { HASHES_FILE, readHashes, serializeHashes, translationHashOfText } from './lib/translation-run';
 
@@ -68,7 +74,8 @@ export interface MarkChange {
   file: string;
   id: string;
   title: string;
-  action: 'marked' | 'cleared' | 'confidence';
+  /** `corroborated`: cleared because a source added since the base answers the mark. */
+  action: 'marked' | 'cleared' | 'corroborated' | 'confidence';
   reason: string;
 }
 
@@ -102,7 +109,7 @@ export { allSourcesTier4, clearableMark } from '../src/lib/event-verification';
 export function planMarks(
   text: string,
   scope: 'events' | 'timeline',
-  ctx: { tracker: string; file: string; clear: boolean },
+  ctx: { tracker: string; file: string; clear: boolean; previous?: ReadonlyMap<string, Record<string, unknown>> },
 ): { text: string; changes: MarkChange[]; spliced: boolean } | null {
   const data = JSON.parse(text) as unknown;
   const pairs = eventPairs(text, scope);
@@ -126,7 +133,11 @@ export function planMarks(
       objs[i].eventConfidence = 'unverified';
       changes.push({ ...base, action: 'confidence', reason: 'every source is tier 4: eventConfidence verified → unverified' });
     }
-    if (!r.verified && ev.status !== 'unverified') {
+    const before = ctx.clear ? ctx.previous?.get(String(ev.id)) : undefined;
+    if (!tier4Only && before && corroboratedMark(ev, before)) {
+      edits.push(...liftMark(text, node, objs[i]));
+      changes.push({ ...base, action: 'corroborated', reason: 'a source added in this run answers the mark' });
+    } else if (!r.verified && ev.status !== 'unverified') {
       edits.push(prop(node, 'status') ? replaceStatus(node) : appendProp(text, node, 'status', 'unverified'));
       objs[i].status = 'unverified';
       changes.push({ ...base, action: 'marked' });
@@ -140,6 +151,16 @@ export function planMarks(
   if (changes.length === 0) return null;
   const out = spliceOrStringify(text, edits, data);
   return { text: out.text, changes, spliced: out.spliced };
+}
+
+/** Remove the mark and what went with it: the note about the earlier sources and an "unverified" confidence. */
+function liftMark(text: string, node: JsonNode, obj: Record<string, unknown>): TextEdit[] {
+  const keys = ['status', 'confidenceReason', ...(obj.eventConfidence === 'unverified' ? ['eventConfidence'] : [])];
+  return keys.flatMap((k) => {
+    const e = removeProp(text, node, k);
+    delete obj[k];
+    return e ? [e] : [];
+  });
 }
 
 function replaceStatus(node: JsonNode): TextEdit {
@@ -180,6 +201,8 @@ export function applyChangesToCopy(text: string, scope: 'events' | 'timeline', c
       if (ev.status === 'unverified') continue;
       edits.push(prop(node, 'status') ? replaceStatus(node) : appendProp(text, node, 'status', 'unverified'));
       objs[i].status = 'unverified';
+    } else if (c.action === 'corroborated') {
+      edits.push(...liftMark(text, node, objs[i]));
     } else {
       const e = removeProp(text, node, 'status');
       if (e) edits.push(e);
@@ -189,7 +212,19 @@ export function applyChangesToCopy(text: string, scope: 'events' | 'timeline', c
   return spliceOrStringify(text, edits, data).text;
 }
 
-export function markAll(opts: { trackersDir: string; tracker?: string; write: boolean; clear: boolean }): { changes: MarkChange[]; files: number; reserialised: string[]; translations: number } {
+/** The events of the partitions that differ from `base`, as they were there: `<slug>/data/events/<day>.json` → id → event. */
+export function eventsAt(trackersDir: string, base: string): (rel: string) => Map<string, Record<string, unknown>> | undefined {
+  const git = (...args: string[]) => execFileSync('git', ['-C', trackersDir, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+  const changed = new Set(git('diff', '--name-only', '--relative', '--diff-filter=M', base, '--', '.').split('\n').filter((f) => /^[^/]+\/data\/events\//.test(f)));
+  return (rel) => {
+    if (!changed.has(rel)) return undefined;
+    const data = JSON.parse(git('show', `${base}:./${rel}`)) as unknown;
+    return new Map((Array.isArray(data) ? data : []).filter((e) => e && typeof e === 'object').map((e) => [String(e.id), e]));
+  };
+}
+
+export function markAll(opts: { trackersDir: string; tracker?: string; write: boolean; clear: boolean; base?: string }): { changes: MarkChange[]; files: number; reserialised: string[]; translations: number } {
+  const previousOf = opts.clear && opts.base ? eventsAt(opts.trackersDir, opts.base) : undefined;
   const res = { changes: [] as MarkChange[], files: 0, reserialised: [] as string[], translations: 0 };
   for (const slug of readdirSync(opts.trackersDir).sort()) {
     if (opts.tracker && slug !== opts.tracker) continue;
@@ -205,7 +240,7 @@ export function markAll(opts: { trackersDir: string; tracker?: string; write: bo
     for (const f of files) {
       let plan;
       try {
-        plan = planMarks(readFileSync(f.path, 'utf8'), f.scope, { tracker: slug, file: f.rel, clear: opts.clear });
+        plan = planMarks(readFileSync(f.path, 'utf8'), f.scope, { tracker: slug, file: f.rel, clear: opts.clear, previous: previousOf?.(`${slug}/data/${f.rel}`) });
       } catch (e) {
         console.warn(`[mark-unverified] skipping ${slug}/${f.rel}: ${(e as Error).message}`);
         continue;
@@ -252,14 +287,15 @@ function main(argv: string[]): number {
     return 2;
   }
   const write = !argv.includes('--dry-run');
-  const res = markAll({ trackersDir, tracker: arg('--tracker'), write, clear: argv.includes('--clear') });
+  const res = markAll({ trackersDir, tracker: arg('--tracker'), write, clear: argv.includes('--clear'), base: arg('--base') });
   const marked = res.changes.filter((c) => c.action === 'marked').length;
   const tier4 = res.changes.filter((c) => c.action === 'marked' && c.reason === 'every source is tier 4').length;
   const confidence = res.changes.filter((c) => c.action === 'confidence').length;
   const cleared = res.changes.filter((c) => c.action === 'cleared').length;
+  const corroborated = res.changes.filter((c) => c.action === 'corroborated').length;
   console.log(
     `[mark-unverified] ${write ? 'wrote' : 'dry run:'} ${marked} marked unverified (${tier4} because every source is tier 4), ` +
-      `${confidence} eventConfidence verified → unverified, ${cleared} cleared, in ${res.files} files` +
+      `${confidence} eventConfidence verified → unverified, ${cleared} cleared, ${corroborated} cleared by a second source, in ${res.files} files` +
       (write ? `; ${res.translations} current translation(s) kept current` : ''),
   );
   if (res.reserialised.length) console.log(`[mark-unverified] WARNING: ${res.reserialised.length} files re-serialised: ${res.reserialised.slice(0, 5).join(', ')}`);

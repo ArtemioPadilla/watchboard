@@ -176,7 +176,7 @@ export const READ_FAILURE =
  * denied, disputed, from partisan media. The table cannot overrule that.
  */
 export const CLAIM_DOUBT =
-  /\b(?:unconfirmed|attributed to|assertion|the claim is|not independently|independent(?:ly)? confirm|anonymous|propaganda|den(?:y|ies|ied)|disputed|contradict\w*|claim\w* (?:comes?|is|are) from|according to (?:\w+ )?(?:state |rebel |houthi |hamas |militant )?media)\b/i;
+  /\b(?:unconfirmed|attributed to|assertion|the claim is|not independently|independent(?:ly)? confirm|anonymous|propaganda|own claim|alleg(?:ation|ations|ed|es)|reject(?:s|ed)|den(?:y|ies|ied)|disputed|contradict\w*|claim\w* (?:comes?|is|are) from|according to (?:\w+ )?(?:state |rebel |houthi |hamas |militant )?media)\b/i;
 
 /** What the agent recorded in `confidenceReason`, as far as the mark is concerned. */
 export function agentReason(ev: { confidenceReason?: unknown }): { readFailure: boolean; claimDoubt: boolean; tierOnly: boolean; text: string } {
@@ -235,6 +235,30 @@ export function clearableMark(ev: EventInput & { confidenceReason?: unknown }): 
   const r = agentReason(ev);
   if (!r.text) return true;
   return r.tierOnly;
+}
+
+/**
+ * Did a source added since `previous` answer the reason for the mark? The
+ * note in `confidenceReason` was written about the sources the event had
+ * then ("single tier-3 source", "the page could not be opened"), and an agent
+ * that adds a second one seldom rewrites it, so `clearableMark` alone kept
+ * every mark the second-source pass had just answered (nightly of 2026-12-22:
+ * six events gained a source, none lost the mark).
+ *
+ * Only the added sources count when the old note says the earlier ones were
+ * not read. A doubt about the claim itself keeps the mark, and so does a note
+ * rewritten since that says a page still could not be read.
+ */
+export function corroboratedMark(ev: EventInput & { confidenceReason?: unknown }, previous: EventInput & { confidenceReason?: unknown }): boolean {
+  if (ev.status !== 'unverified' || previous.status !== 'unverified') return false;
+  const list = (e: EventInput): SourceInput[] => (Array.isArray(e.sources) ? e.sources.filter((s) => s && typeof s === 'object') : []);
+  const cited = new Set(list(previous).map((s) => s.url));
+  const added = list(ev).filter((s) => typeof s.url === 'string' && !cited.has(s.url));
+  if (!added.length) return false;
+  const now = agentReason(ev);
+  const before = agentReason(previous);
+  if (now.claimDoubt || (now.readFailure && now.text !== before.text)) return false;
+  return assessEvent({ ...ev, sources: before.readFailure ? added : list(ev) }, { breaking: true }).verified;
 }
 
 /**

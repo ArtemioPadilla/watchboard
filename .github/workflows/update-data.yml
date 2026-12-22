@@ -1160,7 +1160,7 @@ jobs:
             echo "::notice::scripts/mark-unverified-events.ts is not on this commit yet; skipping"
             exit 0
           fi
-          npx tsx scripts/mark-unverified-events.ts --clear --list
+          npx tsx scripts/mark-unverified-events.ts --clear --base HEAD --list
 
       - name: Accept happening links
         # ON-07 (owner decision O5: automatic, audited). An agent may set
