@@ -1,15 +1,15 @@
 {
  "version": 1,
- "generatedAt": "2026-12-22T05:56:14.868Z",
+ "generatedAt": "2026-12-22T07:01:48.791Z",
  "windowDays": 7,
  "stages": [
   {
    "id": "publish_to_detect",
    "label": "Publication → detection",
-   "n": 10094,
+   "n": 10151,
    "negative": 16,
-   "p50Min": 36.7,
-   "p90Min": 353.5
+   "p50Min": 36.3,
+   "p90Min": 352.4
   },
   {
    "id": "detect_to_alert",
@@ -32,7 +32,7 @@
   {
    "id": "detect_to_commit",
    "label": "Detection → tracker commit",
-   "n": 346,
+   "n": 347,
    "negative": 2,
    "p50Min": 1.9,
    "p90Min": 1200.4
@@ -40,36 +40,232 @@
   {
    "id": "commit_to_live",
    "label": "Commit → live on the site",
-   "n": 345,
+   "n": 349,
    "negative": 0,
-   "p50Min": 9.3,
+   "p50Min": 9.4,
    "p90Min": 12.2
   },
   {
    "id": "publish_to_live",
    "label": "Publication → live on the site",
-   "n": 344,
+   "n": 348,
    "negative": 1,
-   "p50Min": 82.9,
-   "p90Min": 1137.2,
+   "p50Min": 83.9,
+   "p90Min": 1225.6,
    "sloP50Min": 90,
    "sloP90Min": 180
   }
  ],
  "lead": {
-  "n": 566,
+  "n": 569,
   "p50Min": -10.8,
   "p90Min": 0,
-  "ahead": 35
+  "ahead": 37
  },
  "counts": {
-  "items": 10110,
-  "datedItems": 10110,
+  "items": 10167,
+  "datedItems": 10167,
   "alerted": 43,
-  "committed": 348,
-  "live": 345
+  "committed": 349,
+  "live": 349
  },
  "items": [
+  {
+   "url": "https://bsky.app/profile/euronews.com/post/3n5ahquayt32v",
+   "title": "Péter Magyar’s election victory in April ended years of bitter confrontation between Budapest and Brussels. But as Hungary heads into 2027, unresolved disputes could test the newfound goodwill.\n➡️ https://l.euronews.com/paFQ",
+   "tracker": "hungary-transition",
+   "source": "bsky:euronews.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T06:53:09.000Z",
+   "firstSeenAt": "2026-12-22T07:01:21.158Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://bsky.app/profile/cnn.com/post/3n5ahwaq7e624",
+   "title": "The US military is conducting a series of training events in the Caribbean, including near Cuba and the US naval base at Guantanamo Bay, a spokesperson for US Southern Command told CNN. https://cnn.it/4fOJoYQ",
+   "tracker": "cuba-crises",
+   "source": "bsky:cnn.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T06:56:14.907Z",
+   "firstSeenAt": "2026-12-22T07:01:21.153Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://bsky.app/profile/reuters.com/post/3n5ahudlrdc27",
+   "title": "Exclusive: Intel has won major purchase commitments for its new artificial intelligence chips in China, seizing an opening created by rival Nvidia's deepening troubles in the world's second-largest economy reut.rs/4BN8xLR",
+   "tracker": "china-tech-revolution",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T06:55:10.922Z",
+   "firstSeenAt": "2026-12-22T07:01:21.139Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://bsky.app/profile/reuters.com/post/3n5ai5tunzf2l",
+   "title": "South Korea to cut industrial electricity rates, with bigger cuts away from Seoul reut.rs/4u8z4kt",
+   "tracker": "south-korea",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T07:00:29.000Z",
+   "firstSeenAt": "2026-12-22T07:01:21.135Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://bsky.app/profile/thehindu.com/post/3n5ags6qozx2n",
+   "title": "U.S. Judge orders release of woman arrested by ICE on the jet bridge at Seattle's airport",
+   "tracker": "ice-history",
+   "source": "bsky:thehindu.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T06:36:03.998Z",
+   "firstSeenAt": "2026-12-22T06:46:16.599Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://bsky.app/profile/thehindu.com/post/3n5afoh4g462n",
+   "title": "Trump, Israel's Eisenkot to discuss Iran, Gaza, and Syria in their first face-to-face talks",
+   "tracker": "israel-palestine",
+   "source": "bsky:thehindu.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T06:16:04.371Z",
+   "firstSeenAt": "2026-12-22T06:31:11.879Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://bsky.app/profile/aljazeera.com/post/3n5aghh6mcg2s",
+   "title": "In its first full week, Israel's new government pledged restraint. But arrests, settlement approvals, killings carry on.",
+   "tracker": "israel",
+   "source": "bsky:aljazeera.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T06:30:04.425Z",
+   "firstSeenAt": "2026-12-22T06:31:11.862Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQc1p2V2hVSzNzV3o1TnZ2Wno4cU1XYkRwRlRzcmIxNkNQc1B5MGRnMFIwTnNLQmlBUmdTcjNKMDZDV21rQ3dGTmIwOGwwSEJJTGszM1ZUeUIwS1ZybzJLX3BFcHR2ckhGcERaSUs5cTh4RlFlREFpZFNRVzVZRzU2TEUwc040OUJtM053cEJ3YXN6UQ?oc=5",
+   "title": "UN renews MONUSCO mandate, urges DRC, Rwanda to stop hostilities - The Guardian Nigeria News",
+   "tracker": "drc-conflict",
+   "source": "",
+   "sourceTier": null,
+   "feedOrigin": "rss",
+   "decision": "update",
+   "publishedAt": "2026-12-22T03:23:50.000Z",
+   "firstSeenAt": "2026-12-22T06:24:24.527Z",
+   "alertedAt": null,
+   "committedAt": "2026-12-22T06:26:15.000Z",
+   "liveAt": "2026-12-22T06:35:23Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUzU0cHNyMXVtU3F0amJkaGoxN3V5bE1FWkZhYnRhdFJkSW8xY3h2VnZJdnB5aEpNQWt1OE40SDRaeU9wM2w1X1dza1U3S3lwdmJGUE1xUDNjSGJaTVFKR0xYWDNYbHBzbXJ4WUhKUmdSdDhVa1A0RDFiN0NodjlvOVFUUTRSdzhPT1FhYzl1RmdSb2pWUWpEUDJqaXlLZ9IBowFBVV95cUxQaFVHUm9fUTN6dmw3QmNwRlRPNDlIZFlrMlhYZnl1dzBaNVZpVkxaRmtlZUhqU25aUURVWEktVTZhaDY3bVpDdHRSc0k2S0lpcnZVTVpoTmlYVDVVcm13aWJOY1lJTXVvTFZTWFZNQ0tOcll0NEhSbGVNaERZa2VrcEtnZXVaS21rQUJ4VE9zYmRxUGVLYXNyUEhwVEZhQ1lycWRr?oc=5",
+   "title": "Mexican immigrant dies in ICE custody; Mexico demands answers - upi",
+   "tracker": "ice-history",
+   "source": "",
+   "sourceTier": null,
+   "feedOrigin": "rss",
+   "decision": "update",
+   "publishedAt": "2026-12-22T04:13:43.000Z",
+   "firstSeenAt": "2026-12-22T06:24:24.527Z",
+   "alertedAt": null,
+   "committedAt": "2026-12-22T06:25:55.000Z",
+   "liveAt": "2026-12-22T06:35:23Z"
+  },
+  {
+   "url": "https://www.straitstimes.com/asia/east-asia/japan-to-revise-fukushima-decommissioning-road-map-by-next-summer",
+   "title": "Japan to revise Fukushima decommissioning road map by next summer",
+   "tracker": "fukushima-disaster",
+   "source": "",
+   "sourceTier": null,
+   "feedOrigin": "rss",
+   "decision": "update",
+   "publishedAt": "2026-12-22T05:04:00.000Z",
+   "firstSeenAt": "2026-12-22T06:24:24.527Z",
+   "alertedAt": null,
+   "committedAt": "2026-12-22T06:25:49.000Z",
+   "liveAt": "2026-12-22T06:35:23Z"
+  },
+  {
+   "url": "https://www.ukrinform.net/rubric-ato/4197678-zelensky-says-russian-strikes-have-damaged-more-than-half-of-highrise-buildings-in-zaporizhzhia.html",
+   "title": "Zelensky says Russian strikes have damaged more than half of high-rise buildings in Zaporizhzhia",
+   "tracker": "ukraine-war",
+   "source": "",
+   "sourceTier": null,
+   "feedOrigin": "rss",
+   "decision": "update",
+   "publishedAt": "2026-12-22T05:36:00.000Z",
+   "firstSeenAt": "2026-12-22T06:24:24.527Z",
+   "alertedAt": null,
+   "committedAt": "2026-12-22T06:26:06.000Z",
+   "liveAt": "2026-12-22T06:35:23Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFAwSC1ZTW1nM0lDa1RJaEQzejVGd3g2aGE0d2JKbHZIN3FmYWtuMG0yS0k3cDBHUk1FbDJ6dVlfanJTZzJqdUVCcWdSRFBSZU5rY2pMUW9TTXZDS0IzVnBvYWZaQ1lPLWZGd0FjRVl5c2FEUQ?oc=5",
+   "title": "Three arrested over suspected West Bank extremist violence, including attack on Palestinian - The Jerusalem Post",
+   "tracker": "israel-palestine",
+   "source": "",
+   "sourceTier": null,
+   "feedOrigin": "rss",
+   "decision": "update",
+   "publishedAt": "2026-12-22T06:04:39.000Z",
+   "firstSeenAt": "2026-12-22T06:24:24.527Z",
+   "alertedAt": null,
+   "committedAt": "2026-12-22T06:26:11.000Z",
+   "liveAt": "2026-12-22T06:35:23Z"
+  },
+  {
+   "url": "https://bsky.app/profile/nytimes.com/post/3n5ae2kv3762p",
+   "title": "The Iraqi government has condemned a drone attack on a civilian vehicle in a southern governorate that the military said killed several Iranians and wounded the driver, calling it a “flagrant” violation of national sovereignty and international law.",
+   "tracker": "iran-conflict",
+   "source": "bsky:nytimes.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T05:47:04.736Z",
+   "firstSeenAt": "2026-12-22T06:01:08.547Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/22/palestine-weekly-new-israeli-government-talks-change-continue-attacks?traffic_source=rss",
+   "title": "Palestine Weekly: New Israeli government talks change, but attacks continue",
+   "tracker": "israel-palestine",
+   "source": "aljazeera",
+   "sourceTier": 2,
+   "feedOrigin": "rss",
+   "decision": "update",
+   "publishedAt": "2026-12-22T05:30:27.000Z",
+   "firstSeenAt": "2026-12-22T06:01:08.537Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
   {
    "url": "https://bsky.app/profile/japantimes.co.jp/post/3n5adgsemec2o",
    "title": "North Korean leader Kim Jong Un said he won't tolerate any attempts to change his country's nuclear status, state media has reported, days after U.S. President Donald Trump renewed his desire to engage with Kim.",
@@ -105,12 +301,12 @@
    "source": "bsky:reuters.com",
    "sourceTier": 2,
    "feedOrigin": "bluesky",
-   "decision": "defer",
+   "decision": "update",
    "publishedAt": "2026-12-22T05:40:09.000Z",
    "firstSeenAt": "2026-12-22T05:46:14.963Z",
    "alertedAt": null,
-   "committedAt": null,
-   "liveAt": null
+   "committedAt": "2026-12-22T06:25:59.000Z",
+   "liveAt": "2026-12-22T06:35:23Z"
   },
   {
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/death-toll-rises-to-19-as-search-for-ecuador-flood-victims-continues?traffic_source=rss",
@@ -395,11 +591,11 @@
   {
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOV09MTUpsalZSR1lPeWlqcE5laVdDdHppZHBxTGM2cmlqNllPSEJpWUtzTkEzSjlLbzZ0MmNVRi12eEJMR0dzQ18zdmNlcEJXTHA3amlqcVN2WEhNWEJOd0x3dldSOHJMOEdjSTVwOV9ZMVRvMERXajlEZlRTVm9iTURTZ0VFRjZmUkRvTDVlZUtfQmFrb2tLT3F6R3pldjJZNXc?oc=5",
    "title": "Rail traffic resumes on Crimea's Kerch Bridge a day after Ukrainian attack, Russian official says - AP News",
-   "tracker": "ukraine",
+   "tracker": "ukraine-war",
    "source": "google-news-en",
    "sourceTier": 2,
    "feedOrigin": "rss",
-   "decision": "defer",
+   "decision": "update",
    "publishedAt": "2026-12-21T19:12:00.000Z",
    "firstSeenAt": "2026-12-22T03:46:03.760Z",
    "alertedAt": null,
@@ -4898,7 +5094,7 @@
    "firstSeenAt": "2026-12-21T09:09:31.424Z",
    "alertedAt": null,
    "committedAt": "2026-12-22T05:50:43.000Z",
-   "liveAt": null
+   "liveAt": "2026-12-22T06:00:38Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOOUJpZUgtRU14VzNCOEpaaXpqekxGdXlHYWFvWFJjUER6WTN2b3BELWVCdFdMNzdqaEtfRExaVFluWHFCOU1mNkpoR1B6dldQcW5HVWVaNHNCS0RVanluc2djR09JQXRQSVhjekNrVFNpVVF2N0t0NTVNeUhYM0w5elJfVVFaTnRNTXp3eXVUVy16NXhyY0dQeFJJcERJOHNyOTBNUTRjSWloRlRLTEo4Sk95YlJpVGFiSkZmQUNMU2kySmFKR0k5aGRHTjVTYm9HRGVja3VZbEMzUnpNU19OZE5TWWRHYVQzSTMyX3BaNmpER0lwaXhB?oc=5",
@@ -5220,7 +5416,7 @@
    "firstSeenAt": "2026-12-21T07:38:40.273Z",
    "alertedAt": null,
    "committedAt": "2026-12-22T05:50:43.000Z",
-   "liveAt": null
+   "liveAt": "2026-12-22T06:00:38Z"
   },
   {
    "url": "https://www.infobae.com/america/agencias/2026/12/21/al-menos-19-civiles-muertos-en-bombardeos-y-enfrentamientos-en-yemen-en-ultimas-24-horas/",
@@ -7278,7 +7474,7 @@
    "firstSeenAt": "2026-12-20T17:53:51.304Z",
    "alertedAt": null,
    "committedAt": "2026-12-22T05:50:43.000Z",
-   "liveAt": null
+   "liveAt": "2026-12-22T06:00:38Z"
   },
   {
    "url": "https://www.infobae.com/espana/2026/12/20/vox-califica-de-tomadura-de-pelo-la-documentacion-entregada-por-el-psoe-para-el-traspaso-de-poderes-y-el-pp-afirma-que-el-98-esta-en-internet/",
@@ -18731,104 +18927,6 @@
    "alertedAt": null,
    "committedAt": null,
    "liveAt": null
-  },
-  {
-   "url": "https://bsky.app/profile/reuters.com/post/3n4oucyq3x52p",
-   "title": "Gold prices climb with US inflation data in focus reut.rs/4jCmdmW",
-   "tracker": "hormuz-food-security-crisis",
-   "source": "bsky:reuters.com",
-   "sourceTier": 2,
-   "feedOrigin": "bluesky",
-   "decision": "defer",
-   "publishedAt": "2026-12-15T06:50:12.000Z",
-   "firstSeenAt": "2026-12-15T07:00:49.231Z",
-   "alertedAt": null,
-   "committedAt": null,
-   "liveAt": null
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdlRvREdSczhOdFZZMXl5U3huU2dweFlHRFBOSU9WbElLbk96U0cwUHpaSkFGYTM0emlQRGlJc1RUSFViS0Q5X3RiM3VTMjF6UzdkTGpTOS1BdXVHTk9EcXBnbExGWHdVOF9Bd1lpT0I3a256Ty1HTEdSMzJ0aTJLdFRzbERZaVp1YWFMWUVlMS1mTjJkRFVNZlZ3NmpUZHBxMUhLZmh3?oc=5&hl=en-US&gl=US&ceid=US:en",
-   "title": "ICE offering $3K ‘Christmas bonus’ to illegal migrants who self-deport - New York Post",
-   "tracker": "ice-history",
-   "source": "",
-   "sourceTier": null,
-   "feedOrigin": "rss",
-   "decision": "update",
-   "publishedAt": "2026-12-15T02:49:00.000Z",
-   "firstSeenAt": "2026-12-15T06:55:19.582Z",
-   "alertedAt": null,
-   "committedAt": "2026-12-15T06:56:34.000Z",
-   "liveAt": "2026-12-15T07:03:10Z"
-  },
-  {
-   "url": "https://www.lemonde.fr/politique/live/2026/12/15/en-direct-presidentielle-2027-laurent-nunez-recoit-mardi-les-formations-politiques-pour-une-consultation-sur-les-dates-du-scrutin-presidentiel_6821351_823448.html",
-   "title": "EN DIRECT, présidentielle 2027 : Laurent Nuñez reçoit les partis politiques pour une « consultation » sur les dates du premier et second tour",
-   "tracker": "france",
-   "source": "",
-   "sourceTier": null,
-   "feedOrigin": "rss",
-   "decision": "update",
-   "publishedAt": "2026-12-15T05:30:28.000Z",
-   "firstSeenAt": "2026-12-15T06:55:19.582Z",
-   "alertedAt": null,
-   "committedAt": "2026-12-15T06:56:20.000Z",
-   "liveAt": "2026-12-15T07:03:10Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNWjhaSDNBTDRNQnhDZW1WRzRKbG8zWEFqYmxNb01MSHM4TmR2aUxXeWoxbFZMRUN1VUJqUzdDOWlMbjBhbXNtdUlUMW4tSDlZTFk2bURYNUE1cEVPcnkyU0J5M21BWE9xMTlaUU9vZ2VhajlPZ1ZtdjZlajVTdlhERmE3VEVndmNaeXpyQ29BN01tZGp6MkNOLVhqYzJLeC1LN1ZoX1NWT2dSa1AtU2RHX0U4UTFvRlItOWdaMFNSQ2FPQ1JSLUh0WUliZ0xmUQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-   "title": "US Satellite Firm Denies China Military Link After Taiwan Claims - Bloomberg",
-   "tracker": "taiwan-conflict",
-   "source": "",
-   "sourceTier": null,
-   "feedOrigin": "rss",
-   "decision": "update",
-   "publishedAt": "2026-12-15T05:53:00.000Z",
-   "firstSeenAt": "2026-12-15T06:55:19.582Z",
-   "alertedAt": null,
-   "committedAt": "2026-12-15T06:56:42.000Z",
-   "liveAt": "2026-12-15T07:03:10Z"
-  },
-  {
-   "url": "https://www.lemonde.fr/international/live/2026/12/15/en-direct-guerre-en-ukraine-des-bombardements-sur-zaporijia-font-au-moins-neuf-blesses_6821338_3210.html",
-   "title": "EN DIRECT, guerre en Ukraine : des bombardements sur Zaporijia font au moins neuf blessés",
-   "tracker": "ukraine-war",
-   "source": "",
-   "sourceTier": null,
-   "feedOrigin": "rss",
-   "decision": "update",
-   "publishedAt": "2026-12-15T05:58:52.000Z",
-   "firstSeenAt": "2026-12-15T06:55:19.582Z",
-   "alertedAt": null,
-   "committedAt": "2026-12-15T06:56:28.000Z",
-   "liveAt": "2026-12-15T07:03:10Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/colombia-severs-diplomatic-ties-with-cuba-and-nicaragua?traffic_source=rss",
-   "title": "Colombia severs diplomatic ties with Cuba and Nicaragua",
-   "tracker": "cuba-crises",
-   "source": "",
-   "sourceTier": null,
-   "feedOrigin": "rss",
-   "decision": "update",
-   "publishedAt": "2026-12-15T06:15:15.000Z",
-   "firstSeenAt": "2026-12-15T06:55:19.582Z",
-   "alertedAt": null,
-   "committedAt": null,
-   "liveAt": null
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNc2pSMnJvc09PUV9LREJyZ3JDTnJqcUhIZ2M1ZTZWY1lMRDI3X2ladFRuSEc1aVZTTzFFc1FxdDNSY24tRzFUbmRwemNHM2dBWkRsWEpxLW5vWEp6SklUSno4OFpPRENKR0ZuZW42ejJHVFluWjgtSnNab21VeEdCd1dLMVVQTXlGSnZyOHNQRlprNnpRNFUtYkR4WDk3MWFrczI2NVdYRWk3LUtDRDBkekdyazhGNkxGd0hBazRmQzdCd0E0YXRPcWdrem9KVE5RUHVHUjhB0gHbAUFVX3lxTE9mYXN1RlNuZDVSM0drV2lDdjAtNmVzOWxQRlo4Q282REI0VmxvWHpxbXZuUU42WUFsS0VibDdhS1pFNzk4VUEwMllwdEdxekk1RDRtX1J1dFZKUHA0TktEbjF0Y0FwVkRMdWhTeEJYUU1kcWFDTTZSWDFuMEcxdFhIS0d6QUxuaDJzVnB2azUxUlJUMkxTamR3UVRtdzBxOEZlTzJwdFQwSmxUWnNRSWF5ZnZMQVFoQm1tWkNPMi1jVG1zVGdKZ3NqSVpqaDFKNHhtS1dsalRJZk1tbw?oc=5&hl=en-US&gl=US&ceid=US:en",
-   "title": "SpaceX to launch Starship on December 21, attempt to catch both rocket and ship - India Today",
-   "tracker": "spacex-history",
-   "source": "",
-   "sourceTier": null,
-   "feedOrigin": "rss",
-   "decision": "update",
-   "publishedAt": "2026-12-15T06:27:27.000Z",
-   "firstSeenAt": "2026-12-15T06:55:19.582Z",
-   "alertedAt": null,
-   "committedAt": "2026-12-15T06:56:32.000Z",
-   "liveAt": "2026-12-15T07:03:10Z"
   }
  ],
  "notes": [

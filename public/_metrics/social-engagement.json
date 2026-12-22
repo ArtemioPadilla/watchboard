@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T05:56:12.311Z",
+  "generatedAt": "2026-12-22T07:01:44.916Z",
   "windowStart": "2026-11-23",
   "followers": {
     "bluesky": 22,
@@ -328,7 +328,7 @@
       "channel": "bluesky",
       "kind": "video_daily",
       "week": "2026-W51",
-      "posts": 7,
+      "posts": 4,
       "likes": 0,
       "reposts": 0,
       "replies": 0,
@@ -336,7 +336,7 @@
       "interactions": 0,
       "interactionsPerPost": 0,
       "langs": {
-        "en": 6,
+        "en": 3,
         "es": 1
       },
       "utmClicks": 0
@@ -354,6 +354,22 @@
       "interactionsPerPost": 0,
       "langs": {
         "en": 4
+      },
+      "utmClicks": 0
+    },
+    {
+      "channel": "bluesky",
+      "kind": "video_brief",
+      "week": "2026-W51",
+      "posts": 3,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 0,
+      "interactionsPerPost": 0,
+      "langs": {
+        "en": 3
       },
       "utmClicks": 0
     },
@@ -407,7 +423,7 @@
     },
     {
       "channel": "bluesky",
-      "kind": "video",
+      "kind": "video_deepdive",
       "week": "2026-W51",
       "posts": 1,
       "likes": 0,
@@ -439,7 +455,7 @@
     },
     {
       "channel": "bluesky",
-      "kind": "video_daily",
+      "kind": "video_brief",
       "week": "2026-W52",
       "posts": 2,
       "likes": 1,
@@ -695,20 +711,6 @@
     },
     {
       "channel": "telegram",
-      "kind": "video_daily",
-      "week": "2026-W51",
-      "posts": 6,
-      "likes": null,
-      "reposts": null,
-      "replies": null,
-      "quotes": null,
-      "interactions": null,
-      "interactionsPerPost": null,
-      "langs": {},
-      "utmClicks": 0
-    },
-    {
-      "channel": "telegram",
       "kind": "video_progress",
       "week": "2026-W51",
       "posts": 4,
@@ -723,9 +725,51 @@
     },
     {
       "channel": "telegram",
+      "kind": "video_brief",
+      "week": "2026-W51",
+      "posts": 3,
+      "likes": null,
+      "reposts": null,
+      "replies": null,
+      "quotes": null,
+      "interactions": null,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 0
+    },
+    {
+      "channel": "telegram",
+      "kind": "video_daily",
+      "week": "2026-W51",
+      "posts": 3,
+      "likes": null,
+      "reposts": null,
+      "replies": null,
+      "quotes": null,
+      "interactions": null,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 0
+    },
+    {
+      "channel": "telegram",
+      "kind": "video_deepdive",
+      "week": "2026-W51",
+      "posts": 1,
+      "likes": null,
+      "reposts": null,
+      "replies": null,
+      "quotes": null,
+      "interactions": null,
+      "interactionsPerPost": null,
+      "langs": {},
+      "utmClicks": 0
+    },
+    {
+      "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W52",
-      "posts": 78,
+      "posts": 81,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -751,7 +795,7 @@
     },
     {
       "channel": "telegram",
-      "kind": "video_daily",
+      "kind": "video_brief",
       "week": "2026-W52",
       "posts": 2,
       "likes": null,
@@ -894,10 +938,420 @@
       "worstTies": 10
     }
   ],
+  "history": [
+    {
+      "week": "2026-W15",
+      "start": "2026-04-06",
+      "bluesky": {
+        "posts": 5,
+        "interactions": 1,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W16",
+      "start": "2026-04-13",
+      "bluesky": {
+        "posts": 8,
+        "interactions": 3,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W17",
+      "start": "2026-04-20",
+      "bluesky": {
+        "posts": 16,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W18",
+      "start": "2026-04-27",
+      "bluesky": {
+        "posts": 15,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W19",
+      "start": "2026-05-04",
+      "bluesky": {
+        "posts": 14,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W20",
+      "start": "2026-05-11",
+      "bluesky": {
+        "posts": 14,
+        "interactions": 2,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W21",
+      "start": "2026-05-18",
+      "bluesky": {
+        "posts": 13,
+        "interactions": 1,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W22",
+      "start": "2026-05-25",
+      "bluesky": {
+        "posts": 14,
+        "interactions": 2,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W23",
+      "start": "2026-06-01",
+      "bluesky": {
+        "posts": 14,
+        "interactions": 10,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W24",
+      "start": "2026-06-08",
+      "bluesky": {
+        "posts": 8,
+        "interactions": 7,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W25",
+      "start": "2026-06-15",
+      "bluesky": {
+        "posts": 0,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W26",
+      "start": "2026-06-22",
+      "bluesky": {
+        "posts": 0,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W27",
+      "start": "2026-06-29",
+      "bluesky": {
+        "posts": 0,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W28",
+      "start": "2026-07-06",
+      "bluesky": {
+        "posts": 0,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W29",
+      "start": "2026-07-13",
+      "bluesky": {
+        "posts": 0,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W30",
+      "start": "2026-07-20",
+      "bluesky": {
+        "posts": 0,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W31",
+      "start": "2026-07-27",
+      "bluesky": {
+        "posts": 0,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W32",
+      "start": "2026-08-03",
+      "bluesky": {
+        "posts": 0,
+        "interactions": 0,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W33",
+      "start": "2026-08-10",
+      "bluesky": {
+        "posts": 14,
+        "interactions": 2,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W34",
+      "start": "2026-08-17",
+      "bluesky": {
+        "posts": 11,
+        "interactions": 2,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W35",
+      "start": "2026-08-24",
+      "bluesky": {
+        "posts": 14,
+        "interactions": 2,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W36",
+      "start": "2026-08-31",
+      "bluesky": {
+        "posts": 14,
+        "interactions": 3,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W37",
+      "start": "2026-09-07",
+      "bluesky": {
+        "posts": 11,
+        "interactions": 2,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W38",
+      "start": "2026-09-14",
+      "bluesky": {
+        "posts": 14,
+        "interactions": 3,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W39",
+      "start": "2026-09-21",
+      "bluesky": {
+        "posts": 9,
+        "interactions": 1,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W40",
+      "start": "2026-09-28",
+      "bluesky": {
+        "posts": 22,
+        "interactions": 3,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W41",
+      "start": "2026-10-05",
+      "bluesky": {
+        "posts": 30,
+        "interactions": 1,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W42",
+      "start": "2026-10-12",
+      "bluesky": {
+        "posts": 20,
+        "interactions": 1,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W43",
+      "start": "2026-10-19",
+      "bluesky": {
+        "posts": 22,
+        "interactions": 1,
+        "clicks": 0
+      },
+      "telegram": null
+    },
+    {
+      "week": "2026-W44",
+      "start": "2026-10-26",
+      "bluesky": {
+        "posts": 21,
+        "interactions": 10,
+        "clicks": 0
+      },
+      "telegram": {
+        "posts": 49,
+        "clicks": 0
+      }
+    },
+    {
+      "week": "2026-W45",
+      "start": "2026-11-02",
+      "bluesky": {
+        "posts": 23,
+        "interactions": 2,
+        "clicks": 0
+      },
+      "telegram": {
+        "posts": 47,
+        "clicks": 0
+      }
+    },
+    {
+      "week": "2026-W46",
+      "start": "2026-11-09",
+      "bluesky": {
+        "posts": 28,
+        "interactions": 2,
+        "clicks": 0
+      },
+      "telegram": {
+        "posts": 40,
+        "clicks": 0
+      }
+    },
+    {
+      "week": "2026-W47",
+      "start": "2026-11-16",
+      "bluesky": {
+        "posts": 27,
+        "interactions": 1,
+        "clicks": 0
+      },
+      "telegram": {
+        "posts": 40,
+        "clicks": 0
+      }
+    },
+    {
+      "week": "2026-W48",
+      "start": "2026-11-23",
+      "bluesky": {
+        "posts": 23,
+        "interactions": 5,
+        "clicks": 0
+      },
+      "telegram": {
+        "posts": 32,
+        "clicks": 0
+      }
+    },
+    {
+      "week": "2026-W49",
+      "start": "2026-11-30",
+      "bluesky": {
+        "posts": 17,
+        "interactions": 1,
+        "clicks": 0
+      },
+      "telegram": {
+        "posts": 47,
+        "clicks": 0
+      }
+    },
+    {
+      "week": "2026-W50",
+      "start": "2026-12-07",
+      "bluesky": {
+        "posts": 56,
+        "interactions": 2,
+        "clicks": 1
+      },
+      "telegram": {
+        "posts": 35,
+        "clicks": 0
+      }
+    },
+    {
+      "week": "2026-W51",
+      "start": "2026-12-14",
+      "bluesky": {
+        "posts": 106,
+        "interactions": 14,
+        "clicks": 5
+      },
+      "telegram": {
+        "posts": 125,
+        "clicks": 0
+      }
+    },
+    {
+      "week": "2026-W52",
+      "start": "2026-12-21",
+      "bluesky": {
+        "posts": 12,
+        "interactions": 3,
+        "clicks": 7
+      },
+      "telegram": {
+        "posts": 96,
+        "clicks": 0
+      }
+    }
+  ],
   "notes": [
     "Bluesky counts are read today for every post of the window, so recent weeks keep growing; weeks that leave the window stay frozen at their last reading.",
     "A thread (root post plus our own replies) counts as one post with the interactions of all its parts.",
     "Telegram: messages actually sent (alerts from the triage log, tracker updates with status \"sent\", video records); a bot cannot read views or reactions on a channel.",
+    "Weekly history: Bluesky totals cover the posts still on the account (deleted ones are not counted); older weeks were read once, on the day the history was built. Telegram updates are counted only since 2026-12-15, alerts since the first week shown.",
     "UTM clicks are counted in the week of the click, by utm_source and utm_medium (utm_campaign=tracker_update for Telegram updates)."
   ]
 }
