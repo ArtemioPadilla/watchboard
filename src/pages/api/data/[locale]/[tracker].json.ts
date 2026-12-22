@@ -10,6 +10,8 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadAllTrackers } from '../../../../lib/tracker-registry';
 import { loadTrackerData, servesLocaleData } from '../../../../lib/data';
 import { buildTrackerDataPayload } from '../../../../lib/tracker-data-payload';
+import { spanishPagesOf } from '../../../../lib/event-link';
+import { flattenTimelineEvents } from '../../../../lib/timeline-utils';
 import { eventPlacesFor } from '../../../../lib/event-places-build';
 import { alsoInForMap, mapItemIds } from '../../../../lib/also-in-build';
 import type { TrackerConfig } from '../../../../lib/tracker-config';
@@ -36,7 +38,8 @@ export const GET: APIRoute = ({ props }) => {
   const eventPlaces = eventPlacesFor(config, english);
   // Other trackers' titles are English: the card marks them lang="en".
   const alsoIn = alsoInForMap(config.slug, mapItemIds(english, eventPlaces));
-  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale), { englishFallback: true, eventPlaces, alsoIn });
+  const spanishPages = locale === 'es' ? spanishPagesOf(config.slug, flattenTimelineEvents(english.timeline)) : undefined;
+  const payload = buildTrackerDataPayload(loadTrackerData(config.slug, config.eraLabel, locale), { englishFallback: true, eventPlaces, alsoIn, spanishPages });
 
   return new Response(JSON.stringify(payload), {
     headers: { 'Content-Type': 'application/json' },

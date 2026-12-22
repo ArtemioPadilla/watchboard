@@ -70,6 +70,15 @@ export function entityLabel(labels: Labels, locale: PageLocale): string {
   return labels[locale] || labels.en;
 }
 
+/** A place's English name in the page locale when the catalog knows it ("Strait of Hormuz" → "Estrecho de Ormuz"), else as it is and marked. */
+export function placeName(pg: PageGraph, name: string, locale: PageLocale): { label: string; lang?: 'en' } {
+  if (locale === 'en') return { label: name };
+  for (const e of pg.graph.entities.values()) {
+    if ((e.kind === 'place' || e.kind === 'state') && e.labels.en === name && e.labels[locale]) return { label: e.labels[locale]! };
+  }
+  return { label: name, lang: 'en' };
+}
+
 /** `https://www.wikidata.org/wiki/Q…` for a Wikidata id; undefined for a local `x_…` id. */
 export function wikidataUrl(id: string): string | undefined {
   return /^Q\d+$/.test(id) ? `https://www.wikidata.org/wiki/${id}` : undefined;

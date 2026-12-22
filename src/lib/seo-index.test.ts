@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildSeoIndex } from './seo-index';
+import { projectionHash } from './locale-data';
+import { sha256 } from './translation-memory';
 
 const NOW = new Date('2026-12-08T12:00:00Z');
 let root: string;
@@ -71,6 +73,26 @@ describe('buildSeoIndex', () => {
       latestEventDate: '2026-12-07', lastmod: '2026-12-07', thin: null,
       dayCounts: new Map([['2020-01-05', 8], ['2026-12-06', 2], ['2026-12-07', 1]]),
     });
+  });
+
+  it('lists the events that are in Spanish, by the address of their English page', () => {
+    // The memory holds one of the two events of the 10th; the file of the 11th is translated whole.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-index-es-'));
+    const put = (rel: string, value: unknown) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), JSON.stringify(value)); };
+    const ev = (id: string, title: string, year = 'Dec 10') => ({ id, year, title, detail: `${title}.`, type: 'diplomatic', active: false, sources: [] });
+    const entries = Object.fromEntries(['One', 'One.'].map((en) => [sha256(en), { t: `${en} es`, d: '2026-12-10' }]));
+    try {
+      put('trackers/x/tracker.json', { slug: 'x', status: 'active' });
+      put('trackers/x/data/events/2026-12-10.json', [ev('A_one', 'One'), ev('two', 'Two')]);
+      const day = [ev('three', 'Three', '2026')];
+      put('trackers/x/data/events/2026-12-11.json', day);
+      put('trackers/x/data-es/events/2026-12-11.json', [{ ...day[0], title: 'Tres', detail: 'Tres.' }]);
+      put('trackers/x/translation-hashes.json', { version: 3, locales: { es: { lastTranslated: '2026-12-11', hashes: { 'events/2026-12-11.json': projectionHash('events/2026-12-11.json', day) } } } });
+      put('i18n/memory/es.json', { version: 1, locale: 'es', entries });
+      expect([...buildSeoIndex(dir, NOW).spanishEvents!]).toEqual(['/x/events/2026-12-11-three/', '/x/events/2026-12-10-a-one/']);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('sums every non-draft tracker\'s events per day for the briefings', () => {

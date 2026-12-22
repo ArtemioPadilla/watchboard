@@ -139,7 +139,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `NEWSLETTER_FROM` | CI scripts | `scripts/newsletter/send.ts` |
 | `NEWSLETTER_POSTAL_ADDRESS` | CI scripts | `scripts/newsletter/build.ts`, `scripts/newsletter/send.ts` |
 | `NIGHTLY_STRUCTURED_OUTPUT` | CI scripts | `scripts/nightly-run-report.ts` |
-| `OG_EVENT_LIMIT` | site build | `src/pages/og/[tracker]/[eventSlug].png.ts` |
+| `OG_EVENT_LIMIT` | site build | `src/lib/event-card.ts` |
 | `OG_PNG_TRUECOLOR` | site build | `src/lib/og-render-worker.mjs` |
 | `OPENAI_API_KEY` | CI scripts | `scripts/backfill.ts`, `scripts/update-data.ts` |
 | `OPENAI_MODEL` | CI scripts | `scripts/backfill-osint.ts`, `scripts/backfill.ts`, `scripts/update-data.ts` |

@@ -20,6 +20,7 @@ import {
   type EntityPageLocale,
 } from '../../lib/ontology/entity-pages';
 import { entityPath } from '../../lib/ontology/entity-path';
+import { eventLink, eventTitle } from '../../lib/event-link';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
 import { jsonLd } from '../../lib/json-ld';
@@ -46,11 +47,11 @@ const fmtDate = (day: string, month: 'short' | 'long' = 'short') =>
 const fmtNum = (n: number) => n.toLocaleString(intl);
 const eventsLabel = (n: number) => (n === 1 ? t('entity.eventsCountOne', loc) : tf('entity.eventsCount', loc, { count: fmtNum(n) }));
 
-// Titles and the description are English (event pages and the Wikidata
-// description exist in English only); mark them so screen readers and
-// search engines read them as English on the Spanish page.
+// The Wikidata description and the titles without a translation are English;
+// mark them so screen readers and search engines read them as such.
 const enLang = locale === 'en' ? undefined : 'en';
-const eventHref = (tracker: string, slug: string) => `${basePath}${tracker}/events/${slug}/`;
+const linkOf = (e: { tracker: string; event: string; date: string }) => eventLink({ tracker: e.tracker, id: e.event, day: e.date }, locale, basePath);
+const titleOf = (title: string) => eventTitle(title, locale);
 
 const pageUrl = `${siteUrl}${entityPath(page.id, locale, basePath)}`;
 const otherLocale: EntityPageLocale = locale === 'en' ? 'es' : 'en';
@@ -137,16 +138,16 @@ const breadcrumbLd = {
             <time datetime={item.date}>{fmtDate(item.date)}</time>
             {item.kind === 'event' ? (
               <div class="entity-item-body">
-                <a class="entity-item-title" href={eventHref(item.events[0].tracker, item.events[0].slug)} lang={enLang}>{item.events[0].title}</a>
+                <a class="entity-item-title" {...linkOf(item.events[0])} lang={titleOf(item.events[0].title).lang}>{titleOf(item.events[0].title).text}</a>
                 <a class="entity-item-tracker" href={trackerHref(basePath, item.events[0].tracker, loc)}>{item.events[0].trackerName}</a>
               </div>
             ) : (
               <div class="entity-item-body">
-                <span class="entity-item-title" lang={enLang}>{item.title}</span>
+                <span class="entity-item-title" lang={titleOf(item.title).lang}>{titleOf(item.title).text}</span>
                 <span class="entity-item-told">{tf('entity.toldBy', loc, { count: item.events.length })}:</span>
                 <ul class="entity-item-members">
                   {item.events.map((m) => (
-                    <li><a href={eventHref(m.tracker, m.slug)} title={m.title}>{m.trackerName}</a></li>
+                    <li><a {...linkOf(m)} title={titleOf(m.title).text}>{m.trackerName}</a></li>
                   ))}
                 </ul>
               </div>

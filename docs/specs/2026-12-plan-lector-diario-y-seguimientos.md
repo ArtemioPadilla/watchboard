@@ -30,7 +30,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 18 | 4.3 · Un aviso al día y newsletter visible | 1.3, 4.1 | ☑ |
 | 19 | 2.3 · Capítulos con mapa | 2.1 | ☑ |
 | 20 | 2.4 · Cuatro marcos de página | 2.1 | ☑ |
-| 21 | 3.2 · Páginas de evento en español | 3.1 | ☐ |
+| 21 | 3.2 · Páginas de evento en español | 3.1 | ☑ |
 | 22 | 5.1 · Siglas y quién es quién | 3.1 | ☐ |
 | 23 | 5.2 · Hilos: una historia contada una vez | 2.3, T3 | ☐ |
 | 24 | 6.1 · Texto legible y movimiento con sentido | 2.1, 3.1 | ☐ |
@@ -151,6 +151,8 @@ Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va
 *Cómo quedó (22 dic).* La página sigue el orden del plan. La frase de «cómo lo sabemos» cuenta medios independientes: de 1,531 eventos desde noviembre, 861 descansan en uno solo, 361 solo en publicaciones o agregadores y 309 en varios. Dos medios que imprimen la misma nota de agencia cuentan como uno. «Qué vino antes» y «qué pasó después» salen de las relaciones y los hilos de todo el corpus: 1,839 de 14,317 eventos tienen alguno, y en una muestra de 40 pares unos 35 eran claramente la misma historia. Los demás muestran sus vecinos por fecha, con un título que no promete más. El mapa usa la imagen que ya existe de cada tema; si el lugar queda fuera de ella, queda el nombre con su enlace. `whyItMatters` lo proponen los agentes y lo deja pasar `settle-why.ts`; mientras se llena, la página usa la frase de la edición que contó el evento.
 
 **3.2 · Páginas de evento en español.** `/es/{tema}/events/…` solo donde hay traducción vigente, con hreflang y mapa del sitio. Hoy serían unas 450 de los últimos 90 días: cerca de 34 MB sin comprimir y 10 MB en el paquete. El sitio pesa 0.77 GB estimados, con aviso en 0.85 y límite en 1.00; si se acerca, primero se aligera el briefing.
+
+*Cómo quedó (22 dic).* 380 páginas hoy, con el mismo diseño que en inglés. La regla es por evento, no por archivo: basta con que su título y su texto estén traducidos, aunque el resto del día espere; por archivo eran 311. Cada una tiene su par en hreflang, su entrada en el mapa del sitio y su tarjeta para compartir en español (16 KB). Los enlaces a eventos desde cualquier página en español (tema, edición, personas y lugares, cobertura, mapa) van a la versión en español si existe y, si no, a la inglesa, marcada. Si un texto cambia, su página espera la traducción nueva; quien llegue por un enlace viejo encuentra un aviso con la versión en inglés. De paso, el nombre del lugar sale en español cuando el catálogo lo tiene.
 
 ### Fase 4 · Volver
 

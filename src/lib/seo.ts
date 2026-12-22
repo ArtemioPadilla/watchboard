@@ -147,12 +147,13 @@ export function editionDay(path: string): string | null {
 
 /**
  * The locales a locale-less route exists in: all four for the home page and
- * the tracker dashboards, English and Spanish for the entity pages and the
- * daily edition, none
+ * the tracker dashboards, English and Spanish for the entity pages, the
+ * daily edition and the event pages with a current translation, none
  * (English only, no alternates) for everything else.
  */
-export function routeLocales(path: string, localizedSlugs: ReadonlySet<string>): readonly SeoLocale[] {
+export function routeLocales(path: string, localizedSlugs: ReadonlySet<string>, spanishEvents?: ReadonlySet<string>): readonly SeoLocale[] {
   if (isLocalizedRoute(path, localizedSlugs)) return SEO_LOCALES;
+  if (spanishEvents?.has(normalizePagePath(path))) return ENTITY_LOCALES;
   if (entityRoute(path)) return ENTITY_LOCALES;
   const seg = firstSegment(path);
   if (seg && EN_ES_SEGMENTS.has(seg) && !localizedSlugs.has(seg)) return ENTITY_LOCALES;
@@ -174,9 +175,10 @@ export function hreflangAlternates(opts: {
   basePath: string;
   path: string;
   localizedSlugs: ReadonlySet<string>;
+  spanishEvents?: ReadonlySet<string>;
 }): Alternate[] {
-  const { siteUrl, basePath, path, localizedSlugs } = opts;
-  const locales = routeLocales(path, localizedSlugs);
+  const { siteUrl, basePath, path, localizedSlugs, spanishEvents } = opts;
+  const locales = routeLocales(path, localizedSlugs, spanishEvents);
   if (locales.length < 2) return [];
   const alts: Alternate[] = locales.map((l) => ({
     hreflang: l,
@@ -195,11 +197,12 @@ export function pageSeoLinks(opts: {
   basePath: string;
   pathname: string;
   localizedSlugs: ReadonlySet<string>;
+  spanishEvents?: ReadonlySet<string>;
 }): { canonical: string; locale: SeoLocale; path: string; alternates: Alternate[] } {
-  const { siteUrl, basePath, pathname, localizedSlugs } = opts;
+  const { siteUrl, basePath, pathname, localizedSlugs, spanishEvents } = opts;
   const { locale, path } = splitLocale(pathname, basePath);
   const canonical = absoluteUrl(siteUrl, basePath, localizedPath(path, locale));
-  return { canonical, locale, path, alternates: hreflangAlternates({ siteUrl, basePath, path, localizedSlugs }) };
+  return { canonical, locale, path, alternates: hreflangAlternates({ siteUrl, basePath, path, localizedSlugs, spanishEvents }) };
 }
 
 /** `<title>` with the brand: "Iran — Intel Dashboard | Watchboard". */
@@ -353,6 +356,8 @@ export interface TrackerSeoEntry extends TrackerSeoInput {
   lastmod: string | null;
   /** Events per day-precise date (partitions by file name, timeline by `year`). */
   dayCounts?: ReadonlyMap<string, number>;
+  /** Its events served in Spanish, by the address of their page. */
+  spanishEvents?: readonly { path: string; day: string }[];
 }
 
 export interface EntitySeoEntry {
@@ -375,6 +380,11 @@ export interface SeoIndex {
    * (`briefingIndexable`).
    */
   briefingEvents?: ReadonlyMap<string, number>;
+  /**
+   * Event pages that exist in Spanish too, by their English address
+   * (`/x/events/2026-12-21-…/`): only events with a current translation.
+   */
+  spanishEvents?: ReadonlySet<string>;
   /** Day of the newest daily edition: what `/today/` and its archive show. */
   latestEdition?: string;
 }
@@ -508,7 +518,7 @@ export interface SitemapLink {
 /** The xhtml:link alternates for a sitemap URL — same rule as the HTML head. */
 export function sitemapLinks(url: string, siteUrl: string, basePath: string, index: SeoIndex): SitemapLink[] | undefined {
   const { path } = splitLocale(pathOfUrl(url), basePath);
-  const alts = hreflangAlternates({ siteUrl, basePath, path, localizedSlugs: index.localizedSlugs });
+  const alts = hreflangAlternates({ siteUrl, basePath, path, localizedSlugs: index.localizedSlugs, spanishEvents: index.spanishEvents });
   return alts.length ? alts.map((a) => ({ lang: a.hreflang, url: a.href })) : undefined;
 }
 

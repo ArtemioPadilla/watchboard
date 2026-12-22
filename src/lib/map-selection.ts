@@ -14,7 +14,7 @@
  */
 import type { MapLine, MapPoint } from './schemas';
 import type { FlatEvent } from './timeline-utils';
-import { eventPermalink } from './event-slug';
+import { eventPermalink, spanishBase } from './event-slug';
 
 export type MapSelection =
   | { kind: 'point'; id: string }
@@ -142,7 +142,8 @@ export function selectionDate(
 
 /**
  * The event page of a point or line, when its id is an event's (171 points
- * on 2026-12-20). Matching by title would guess; an id match does not.
+ * on 2026-12-20). Matching by title would guess; an id match does not. In
+ * Spanish where the event says it has that page (`esPage`), else in English.
  */
 export function eventHrefFor(
   id: string,
@@ -152,5 +153,5 @@ export function eventHrefFor(
 ): string | undefined {
   if (!trackerSlug) return undefined;
   const ev = events.find(e => e.id === id);
-  return ev ? eventPermalink(trackerSlug, ev.resolvedDate, ev.id, basePath) : undefined;
+  return ev ? eventPermalink(trackerSlug, ev.resolvedDate, ev.id, ev.esPage ? spanishBase(basePath) : basePath) : undefined;
 }

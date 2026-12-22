@@ -21,7 +21,8 @@ interface Props {
 const { locale = 'en', fallbackPath, class: className } = Astro.props;
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
-const links = languageLinks({ pathname: Astro.url.pathname, basePath, localizedSlugs: getSeoIndex().localizedSlugs, fallbackPath });
+const { localizedSlugs, spanishEvents } = getSeoIndex();
+const links = languageLinks({ pathname: Astro.url.pathname, basePath, localizedSlugs, spanishEvents, fallbackPath });
 ---
 {links.length > 1 && (
   <nav class:list={['lang-switch', className]} aria-label={t('lang.switcher', locale)}>

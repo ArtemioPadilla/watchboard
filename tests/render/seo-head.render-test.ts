@@ -93,4 +93,10 @@ describe('404 page', () => {
     expect(canonicals(html)).toEqual([]);
     expect(hreflangs(html)).toEqual({});
   });
+
+  it('keeps ready, and hidden, the way back from an event that is only in English', async () => {
+    const html = await container.renderToString(NotFound, { request: new Request(`${SITE}/404/`) });
+    expect(html).toMatch(/<div data-missing-event hidden[ >]/);
+    expect(html).toMatch(/<div data-missing-page[ >]/);
+  });
 });

@@ -145,6 +145,12 @@ describe('placeCounters', () => {
     }
   });
 
+  it('two counters on a diagonal do not overlap: their squares are 24 px', () => {
+    // 23 px each way are 32.5 in a straight line, and one pixel of overlap.
+    expect([...placeCounters([c('big', 100, 100, 25), c('diagonal', 123, 123, 3)])]).toEqual(['big']);
+    expect(placeCounters([c('big', 100, 100, 25), c('clear', 126, 126, 3)]).size).toBe(2);
+  });
+
   it('measures the angle from the view centre', () => {
     expect(centralAngleDeg({ lat: 0, lon: 0 }, { lat: 0, lon: 90 })).toBeCloseTo(90, 5);
   });

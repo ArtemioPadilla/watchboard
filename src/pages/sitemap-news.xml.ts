@@ -7,6 +7,7 @@ import type { APIRoute } from 'astro';
 import { loadAllTrackers } from '../lib/tracker-registry';
 import { loadTrackerData } from '../lib/data';
 import { flattenTimelineEvents } from '../lib/timeline-utils';
+import { eventTitle } from '../lib/event-link';
 import { getSeoIndex } from '../lib/seo-index';
 import { buildNewsSitemap, type NewsSitemapTracker } from '../lib/news-sitemap';
 
@@ -18,7 +19,10 @@ export const GET: APIRoute = ({ site }) => {
   for (const t of loadAllTrackers().filter(t => t.status !== 'draft')) {
     try {
       const data = loadTrackerData(t.slug, t.eraLabel);
-      trackers.push({ slug: t.slug, events: flattenTimelineEvents(data.timeline) });
+      trackers.push({ slug: t.slug, events: flattenTimelineEvents(data.timeline).map((ev) => {
+        const es = eventTitle(ev.title, 'es');
+        return { id: ev.id, title: ev.title, resolvedDate: ev.resolvedDate, ...(es.lang ? {} : { titleEs: es.text }) };
+      }) });
     } catch {
       continue;
     }

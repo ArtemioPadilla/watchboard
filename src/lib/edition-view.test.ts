@@ -32,6 +32,15 @@ describe('editionView', () => {
     expect(es.stories[0].alsoIn).toEqual([{ name: 'TOPIC-9', href: '/es/topic-9/' }]);
   });
 
+  it('a Spanish headline opens the event once its page exists in Spanish', () => {
+    const event: EditionDeps['event'] = (_t, id) => (id === 'ev-3' ? null : { day: '2026-12-21', ...(id === 'ev-2' ? {} : { es: true as const }) });
+    const es = editionView(edition(), 'es', deps({ event }));
+    expect(es.stories[0]).toMatchObject({ href: '/es/topic-1/events/2026-12-21-ev-1/', alsoIn: [{ name: 'TOPIC-9', href: '/es/topic-9/events/2026-12-21-ev-9/' }] });
+    expect(es.stories[0].eventHref).toBeUndefined();
+    expect(es.stories[1]).toMatchObject({ href: '/es/topic-2/', eventHref: '/topic-2/events/2026-12-21-ev-2/' });
+    expect(es.next[0].href).toBe('/es/topic-2/');
+  });
+
   it('an event that no longer exists sends the reader to its topic, never to a 404', () => {
     expect(editionView(edition(), 'en', deps()).stories[2].href).toBe('/topic-3/');
     expect(editionView(edition(), 'es', deps()).stories[2].eventHref).toBeUndefined();

@@ -1,0 +1,14 @@
+---
+/**
+ * An event's page in Spanish (plan 3.2): `/es/{tracker}/events/{day}-{id}/`,
+ * only for the events whose text is translated (`SeoIndex.spanishEvents`).
+ * Links to the others go to their English page (event-link.ts).
+ */
+import EventPage from '../../../../components/static/EventPage.astro';
+import { eventPagePaths, type EventPageProps } from '../../../../lib/event-page-node';
+
+export const getStaticPaths = () => eventPagePaths('es');
+
+type Props = EventPageProps;
+---
+<EventPage {...Astro.props} locale="es" />

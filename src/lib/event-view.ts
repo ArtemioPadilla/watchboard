@@ -134,9 +134,10 @@ export function sourceNote(reason: string | undefined, locale: EventLocale): { t
   };
 }
 
-export interface Place { label: string; lat: number; lon: number }
+export interface Place { label: string; /** Set when the name stays in English on a page in Spanish. */ lang?: 'en'; lat: number; lon: number }
 export interface PlaceView {
   label: string;
+  lang?: 'en';
   /** The interactive map there, on that day. */
   href: string;
   /** The topic's map picture and where on it, in percent; absent when the place is off that picture. */
@@ -165,6 +166,7 @@ export function placeView(place: Place | undefined, map: StaticMapInput | undefi
   const params = encodeViewState({ lat: place.lat, lon: place.lon, zoom: 8, date: opts.day });
   return {
     label: place.label,
+    ...(place.lang ? { lang: place.lang } : {}),
     href: `${topicPath(opts.slug, opts.locale, opts.basePath)}?${params.toString()}#sec-map`,
     ...(inside ? { picture: { src: `${opts.basePath}maps/${opts.slug}.svg`, left: Math.round(left * 1000) / 10, top: Math.round(top * 1000) / 10 } } : {}),
   };

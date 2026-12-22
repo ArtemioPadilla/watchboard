@@ -11,6 +11,15 @@ const data = (eventIds: string[]): TrackerData => ({
   englishFallback: { meta: true, kpis: false, eventIds, eras: ['Events'] },
 } as unknown as TrackerData);
 
+describe('buildTrackerDataPayload spanishPages', () => {
+  it('marks the events with a page in Spanish, and touches nothing else', () => {
+    const plain = buildTrackerDataPayload(data([]));
+    const es = buildTrackerDataPayload(data([]), { spanishPages: new Set(['b']) });
+    expect(es.events.filter((e) => e.esPage).map((e) => e.id)).toEqual(['b']);
+    expect(es.events.map(({ esPage: _, ...e }) => e)).toEqual(plain.events);
+  });
+});
+
 describe('buildTrackerDataPayload englishFallback', () => {
   it('is left out unless asked (the English payload and the equality tests)', () => {
     expect(buildTrackerDataPayload(data(['a'])).englishFallback).toBeUndefined();

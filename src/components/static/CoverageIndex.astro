@@ -7,7 +7,7 @@
  */
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { coverageIndex } from '../../lib/coverage/coverage-node';
-import { eventPermalink } from '../../lib/event-slug';
+import { eventLink, eventTitle } from '../../lib/event-link';
 import { methodologyPath } from '../../lib/ai-disclosure';
 
 interface Props { locale: 'en' | 'es' }
@@ -15,7 +15,8 @@ const { locale } = Astro.props;
 const es = locale === 'es';
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
-const rows = coverageIndex(loadAllTrackers().map((t) => ({ slug: t.slug, shortName: t.shortName, name: t.name, country: t.country, status: t.status })), { locale });
+const all = coverageIndex(loadAllTrackers().map((t) => ({ slug: t.slug, shortName: t.shortName, name: t.name, country: t.country, status: t.status })), { locale });
+const rows = all.map((r) => ({ ...r, title: eventTitle(r.title, locale), link: eventLink({ tracker: r.tracker, id: r.eventId, day: r.date }, locale, basePath) }));
 const gaps = rows.filter((r) => r.gaps.length);
 const top = rows.slice(0, 60);
 const date = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(es ? 'es-MX' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -29,7 +30,7 @@ const regions = (n: number) => (es ? `${n} ${n === 1 ? 'región' : 'regiones'}` 
       ? 'Qué medios reportaron cada historia de los últimos 14 días, desde dónde y cómo la titularon. Las historias aparecen cuando al menos 3 medios las cubrieron.'
       : 'Which outlets reported each story of the last 14 days, where they are based and how they headlined it. A story appears once at least 3 outlets covered it.'}
     {' '}<a href={`${methodologyPath(locale, basePath)}#story-coverage`}>{es ? 'Cómo se mide' : 'How this is measured'}</a>
-    {es && <span> · Las páginas de cada historia están en inglés.</span>}
+    {es && <span> · Las historias que aún no están traducidas llevan a su página en inglés.</span>}
   </p>
 
   <section aria-labelledby="cov-gaps-h">
@@ -38,7 +39,7 @@ const regions = (n: number) => (es ? `${n} ${n === 1 ? 'región' : 'regiones'}` 
       <ul class="cov-list" data-testid="coverage-gap-list">
         {gaps.map((r) => (
           <li>
-            <a href={eventPermalink(r.tracker, r.date, r.eventId, basePath)}>{r.title}</a>
+            <a {...r.link} lang={r.title.lang}>{r.title.text}</a>
             <span class="cov-meta">{r.trackerName} · {date(r.date)} · {outlets(r.outlets)}</span>
             {r.gaps.map((g) => <span class="cov-gap">{g}</span>)}
           </li>
@@ -55,7 +56,7 @@ const regions = (n: number) => (es ? `${n} ${n === 1 ? 'región' : 'regiones'}` 
       <ol class="cov-list" data-testid="coverage-top-list">
         {top.map((r) => (
           <li>
-            <a href={eventPermalink(r.tracker, r.date, r.eventId, basePath)}>{r.title}</a>
+            <a {...r.link} lang={r.title.lang}>{r.title.text}</a>
             <span class="cov-meta">{r.trackerName} · {date(r.date)} · {outlets(r.outlets)} · {regions(r.regions)}</span>
           </li>
         ))}

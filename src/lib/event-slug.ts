@@ -29,3 +29,8 @@ export function eventPermalink(
   const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
   return `${base}${trackerSlug}/events/${slug}/`;
 }
+
+/** `basePath` for the pages that exist in Spanish: `eventPermalink(…, spanishBase(base))`. */
+export function spanishBase(basePath = '/'): string {
+  return `${basePath.endsWith('/') ? basePath : `${basePath}/`}es/`;
+}

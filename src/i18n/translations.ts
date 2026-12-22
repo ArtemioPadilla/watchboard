@@ -1856,7 +1856,7 @@ const es: TranslationKeys = {
   'entity.eventsCountOne': '1 evento',
   'entity.timelineHeading': 'Hechos más recientes',
   'entity.timelineNote': 'Del más reciente al más antiguo: {shown} de {facts} hechos. Un hecho que cuentan varios trackers aparece una vez, con el evento de cada tracker.',
-  'entity.englishTitles': 'Los títulos de los eventos están en inglés, igual que en sus páginas.',
+  'entity.englishTitles': 'Los eventos que aún no están traducidos aparecen en inglés, igual que en sus páginas.',
   'entity.toldBy': 'Lo cuentan {count} trackers',
   'entity.metaDescription': '{label} en Watchboard: aparece en {events} eventos de {trackers} trackers, el más reciente del {date}. Cronología con enlaces a cada evento y sus fuentes.',
   'entity.entitiesCount': '{count} entidades',

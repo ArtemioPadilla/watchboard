@@ -7,6 +7,7 @@ import {
   eventEntitiesJsonLd,
   neighbourEvidence,
   onEventPages,
+  placeName,
   trackerActors,
   trackerSharedHappenings,
   wikidataUrl,
@@ -115,5 +116,15 @@ describe('page graph (ON-09)', () => {
     });
     expect(eventEntitiesJsonLd(pg, 'a', 'missing')).toEqual({});
     expect(wikidataUrl('x_local')).toBeUndefined();
+  });
+});
+
+describe('placeName', () => {
+  it('is the catalog\'s label in the page locale, else the English name, marked', () => {
+    expect(placeName(pg, 'Country', 'fr')).toEqual({ label: 'Pays' });
+    expect(placeName(pg, 'Country', 'es')).toEqual({ label: 'Country', lang: 'en' });
+    expect(placeName(pg, 'Country', 'en')).toEqual({ label: 'Country' });
+    // A person called like the place is not the place.
+    expect(placeName(pg, 'Ana Person', 'es')).toEqual({ label: 'Ana Person', lang: 'en' });
   });
 });

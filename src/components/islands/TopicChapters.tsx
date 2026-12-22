@@ -18,7 +18,8 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import type { Map as LeafletMapInstance } from 'leaflet';
 import { trackEvent } from '../../lib/analytics';
 import { chapterFromHash, chapterHash, dateSpan, eventWhen, type Chapter } from '../../lib/chapters';
-import { eventPermalink } from '../../lib/event-slug';
+import { eventPermalink, spanishBase } from '../../lib/event-slug';
+import type { PageMark } from '../../lib/tracker-data-payload';
 import { withEventPlaces } from '../../lib/event-places-view';
 import { englishLookup, fallbackLang } from '../../lib/fallback-lang';
 import { frameForPoints } from '../../lib/map-declutter';
@@ -85,6 +86,11 @@ export default function TopicChapters({ trackerSlug, basePath, chapters, dataUrl
     }
   }, [trackerSlug, total, stillRef]);
 
+  /** The event's page in the page's language, where there is one. */
+  const pageOf = (ev: TimelineEvent & PageMark) => {
+    const day = locale === 'en' || ev.esPage ? resolveEventDate(ev.year) : null;
+    return day ? eventPermalink(trackerSlug, day, ev.id, locale === 'en' ? basePath : spanishBase(basePath)) : undefined;
+  };
   const english = useMemo(() => englishLookup(data?.englishFallback, allEnglish), [data, allEnglish]);
   const events = data?.timeline[at]?.events;
   const rows = useMemo(() => (events ? inReadingOrder(events, chapter.daily) : undefined), [events, chapter]);
@@ -187,7 +193,7 @@ export default function TopicChapters({ trackerSlug, basePath, chapters, dataUrl
         )}
 
         {rows
-          ? <Events rows={rows} shown={shown} onMore={() => setShown(shown + MORE)} locale={locale} pageOf={locale === 'en' ? (ev) => { const day = resolveEventDate(ev.year); return day ? eventPermalink(trackerSlug, day, ev.id, basePath) : undefined; } : undefined} langOf={(ev) => fallbackLang(locale, english.event(ev.id))} />
+          ? <Events rows={rows} shown={shown} onMore={() => setShown(shown + MORE)} locale={locale} pageOf={locale === 'en' || locale === 'es' ? pageOf : undefined} langOf={(ev) => fallbackLang(locale, english.event(ev.id))} />
           : <p className="topic-map-note" role={error ? 'alert' : undefined} aria-busy={!error}>{t(error ? 'trackerData.loadError' : 'timeline.loading', locale)}</p>}
 
         {total > 1 && (

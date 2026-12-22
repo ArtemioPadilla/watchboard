@@ -7,14 +7,17 @@
  *    2026-12-19;
  *  - events of a thin tracker are left out: their pages carry `noindex`
  *    (`isNoindexPath`, the same index BaseLayout and the main sitemap use),
- *    and 7 of the 89 URLs were such pages.
+ *    and 7 of the 89 URLs were such pages;
+ *  - an event with a page in Spanish has an entry of its own for it (plan 3.2).
  */
-import { eventPermalink } from './event-slug';
+import { eventPermalink, spanishBase } from './event-slug';
 import { isNoindexPath, type SeoIndex } from './seo';
 
 export interface NewsSitemapEvent {
   id: string;
   title: string;
+  /** Its title in Spanish, when it is translated. */
+  titleEs?: string;
   resolvedDate: string;
 }
 
@@ -49,17 +52,21 @@ export function buildNewsSitemap(opts: {
       if (ev.resolvedDate < cutoffStr) continue;
       const path = eventPermalink(t.slug, ev.resolvedDate, ev.id, basePath);
       if (isNoindexPath(path, basePath, index)) continue;
-      entries.push(`  <url>
-    <loc>${escapeXml(`${siteUrl}${path}`)}</loc>
+      const pages = [{ path, language: 'en', title: ev.title }];
+      if (ev.titleEs && index.spanishEvents?.has(eventPermalink(t.slug, ev.resolvedDate, ev.id))) {
+        pages.push({ path: eventPermalink(t.slug, ev.resolvedDate, ev.id, spanishBase(basePath)), language: 'es', title: ev.titleEs });
+      }
+      entries.push(...pages.map((page) => `  <url>
+    <loc>${escapeXml(`${siteUrl}${page.path}`)}</loc>
     <news:news>
       <news:publication>
         <news:name>Watchboard</news:name>
-        <news:language>en</news:language>
+        <news:language>${page.language}</news:language>
       </news:publication>
       <news:publication_date>${ev.resolvedDate}</news:publication_date>
-      <news:title>${escapeXml(ev.title)}</news:title>
+      <news:title>${escapeXml(page.title)}</news:title>
     </news:news>
-  </url>`);
+  </url>`));
     }
   }
   return `<?xml version="1.0" encoding="UTF-8"?>

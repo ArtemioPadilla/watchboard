@@ -131,6 +131,20 @@ describe('canonical and hreflang (F-03)', () => {
     expect(hreflangAlternates({ siteUrl: SITE, basePath: '/', path: '/metrics/', localizedSlugs: IDX.localizedSlugs })).toEqual([]);
   });
 
+  it('an event with a page in Spanish pairs with it; the others stay alone', () => {
+    const spanishEvents = new Set(['/iran-conflict/events/2026-12-19-x/']);
+    const both = [
+      { hreflang: 'en', href: 'https://watchboard.dev/iran-conflict/events/2026-12-19-x/' },
+      { hreflang: 'es', href: 'https://watchboard.dev/es/iran-conflict/events/2026-12-19-x/' },
+      { hreflang: 'x-default', href: 'https://watchboard.dev/iran-conflict/events/2026-12-19-x/' },
+    ];
+    const at = (pathname: string) => pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname, localizedSlugs: IDX.localizedSlugs, spanishEvents });
+    expect(at('/iran-conflict/events/2026-12-19-x/').alternates).toEqual(both);
+    expect(at('/es/iran-conflict/events/2026-12-19-x/')).toMatchObject({ canonical: 'https://watchboard.dev/es/iran-conflict/events/2026-12-19-x/', alternates: both });
+    expect(at('/iran-conflict/events/2026-12-19-y/').alternates).toEqual([]);
+    expect(sitemapLinks(`${SITE}/es/iran-conflict/events/2026-12-19-x/`, SITE, '/', { ...IDX, spanishEvents })?.map((l) => l.lang)).toEqual(['en', 'es', 'x-default']);
+  });
+
   it('honours a non-root base path', () => {
     const seo = pageSeoLinks({ siteUrl: SITE, basePath: '/wb/', pathname: '/wb/pt/iran-conflict/', localizedSlugs: IDX.localizedSlugs });
     expect(seo.canonical).toBe('https://watchboard.dev/wb/pt/iran-conflict/');

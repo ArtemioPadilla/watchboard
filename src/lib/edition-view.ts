@@ -7,14 +7,14 @@
  */
 import type { Edition } from './edition';
 import { splitSentences } from './digest-text';
-import { eventPermalink } from './event-slug';
+import { eventPermalink, spanishBase } from './event-slug';
 import { toLocalePath } from './localized-paths';
 
 export type EditionLocale = 'en' | 'es';
 
 export interface TrackerInfo { name: string; icon?: string }
-/** An event as the site has it now: the day of its page and, when it has one large enough, its picture. */
-export interface EventInfo { day: string; image?: { src: string; credit?: string } }
+/** An event as the site has it now: the day of its page, whether there is one in Spanish too and, when it has one large enough, its picture. */
+export interface EventInfo { day: string; es?: true; image?: { src: string; credit?: string } }
 
 export interface EditionDeps {
   basePath: string;
@@ -28,7 +28,7 @@ export interface Piece { text: string; lang?: 'en' }
 
 export interface StoryView {
   n: number;
-  /** Where the headline goes: the event page in English, the tracker's dashboard in Spanish. */
+  /** Where the headline goes: the event's page in the page's language, or the tracker's dashboard when it has none. */
   href: string;
   title: Piece;
   text: Piece;
@@ -38,7 +38,7 @@ export interface StoryView {
   image?: { src: string; credit?: string };
   sources: { name: string; url: string; tier: number }[];
   outlets: string;
-  /** The event page, when the headline does not already go there. */
+  /** The event's page in English, when the headline of a Spanish edition cannot go to one in Spanish. */
   eventHref?: string;
   alsoIn: { name: string; href: string }[];
 }
@@ -113,9 +113,15 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
   const dashboard = (slug: string): string => `${base}${es ? 'es/' : ''}${slug}/`;
   const name = (slug: string): string => deps.tracker(slug)?.name ?? slug;
   // An event merged or withdrawn since then has no page: the link goes to its tracker.
-  const eventHref = (tracker: string, id: string): string | null => {
+  const englishHref = (tracker: string, id: string): string | null => {
     const day = deps.event(tracker, id)?.day;
     return day ? eventPermalink(tracker, day, id, base) : null;
+  };
+  /** The event's page in this edition's language, or null. */
+  const eventHref = (tracker: string, id: string): string | null => {
+    if (!es) return englishHref(tracker, id);
+    const ev = deps.event(tracker, id);
+    return ev?.es ? eventPermalink(tracker, ev.day, id, spanishBase(base)) : null;
   };
 
   const stories = e.stories.map((s, i): StoryView => {
@@ -127,7 +133,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
     const lang = es && own === 'en' ? { lang: 'en' as const } : {};
     return {
       n: i + 1,
-      href: es ? dashboard(s.tracker) : page ?? dashboard(s.tracker),
+      href: page ?? dashboard(s.tracker),
       title: { text: own === 'es' ? s.title.es! : s.title.en, ...lang },
       text: { text: own === 'es' ? s.text.es! : s.text.en, ...lang },
       ...(s.why ? { why: piece(s.why, locale) } : {}),
@@ -136,8 +142,8 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
       ...(image ? { image } : {}),
       sources: s.sources,
       outlets: es ? `${s.outlets} medios la publicaron` : `${s.outlets} outlets carried it`,
-      ...(es && page ? { eventHref: page } : {}),
-      alsoIn: (s.alsoIn ?? []).slice(0, 2).map((a) => ({ name: name(a.tracker), href: es ? dashboard(a.tracker) : eventHref(a.tracker, a.eventId) ?? dashboard(a.tracker) })),
+      ...(es && !page && englishHref(s.tracker, s.eventId) ? { eventHref: englishHref(s.tracker, s.eventId)! } : {}),
+      alsoIn: (s.alsoIn ?? []).slice(0, 2).map((a) => ({ name: name(a.tracker), href: eventHref(a.tracker, a.eventId) ?? dashboard(a.tracker) })),
     };
   });
 
@@ -160,7 +166,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
     year: e.date.slice(0, 4),
     lede,
     stories,
-    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), href: es ? dashboard(n.tracker) : eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker), topic: { slug: n.tracker, name: name(n.tracker), href: dashboard(n.tracker) } })),
+    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), href: eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker), topic: { slug: n.tracker, name: name(n.tracker), href: dashboard(n.tracker) } })),
     ...(previous ? { previous } : {}),
     ...(newer ? { newer } : {}),
     archiveHref: editionArchivePath(locale, base),

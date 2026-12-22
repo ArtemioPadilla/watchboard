@@ -3,7 +3,8 @@
  * validates everything through Zod schemas, and returns typed data object.
  * Supports locale parameter for i18n: each data-{locale}/ file is used only
  * while it is a translation of the current English file (see locale-data.ts);
- * otherwise that file comes from data/. On a non-English locale, what came
+ * otherwise that file comes from data/, with each event the translation memory
+ * holds whole still translated. On a non-English locale, what came
  * from data/ (meta, KPIs, events, era labels) is listed in `englishFallback`
  * so the page can mark it `lang="en"` (fallback-lang.ts).
  */
@@ -36,6 +37,8 @@ import { loadAllTrackers } from './tracker-registry';
 import { recordedTranslationHash, servedLocaleData, unwrapModule } from './locale-data';
 import { mergeFallbacks, type EnglishFallback, type FileSection } from './fallback-lang';
 import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
+import { partitionYear } from './timeline-utils';
+import { cachedMemory, eventFromMemory, type EventText } from './translation-memory';
 
 // ── Eagerly load all tracker data at build time ──
 const dataModules = import.meta.glob<{ default: unknown }>(
@@ -179,18 +182,16 @@ export function servesLocaleData(slug: string, locale: Locale): boolean {
     }
   }
   const enPrefix = `../../trackers/${slug}/data/events/`;
+  const memory = cachedMemory(locale);
+  const inMemory = (events: EventText[]) => events.some((ev) => eventFromMemory(memory, ev) !== null);
   return Object.keys(eventModules).some(p =>
     p.startsWith(enPrefix) &&
-    servableLocaleFile(slug, locale, `events/${p.slice(enPrefix.length)}`, unwrapModule(eventModules[p])) !== undefined,
-  );
+    (servableLocaleFile(slug, locale, `events/${p.slice(enPrefix.length)}`, unwrapModule(eventModules[p])) !== undefined ||
+      inMemory(unwrapModule(eventModules[p]) as EventText[])),
+  ) || ((unwrapModule(dataModules[`../../trackers/${slug}/data/timeline.json`]) ?? []) as { events: EventText[] }[]).some((era) => inMemory(era.events));
 }
 
 // ── Timeline assembly ──
-const MONTH_NAMES: Record<string, string> = {
-  '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr', '05': 'May', '06': 'Jun',
-  '07': 'Jul', '08': 'Aug', '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec',
-};
-
 function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
   eras: z.infer<typeof TimelineEraSchema>[];
   englishEventIds: string[];
@@ -200,10 +201,18 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
   const englishEras: string[] = [];
   const timelineServed = getServedTrackerData(slug, 'timeline.json', locale);
   const eras = z.array(TimelineEraSchema).parse(timelineServed.data ?? []);
+  // Served from the English file: each event whose text the translation memory
+  // holds whole is still served translated (translation-memory.ts).
+  const memory = locale && locale !== 'en' ? cachedMemory(locale) : undefined;
+  const translated = (events: z.infer<typeof TimelineEventSchema>[]) => events.map((ev) => {
+    const own = memory && eventFromMemory(memory, ev);
+    if (!own) englishEventIds.push(ev.id);
+    return own ?? ev;
+  });
   if (timelineServed.english) {
     for (const era of eras) {
       englishEras.push(era.era);
-      for (const ev of era.events) englishEventIds.push(ev.id);
+      era.events = translated(era.events);
     }
   }
 
@@ -234,24 +243,11 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
     .sort(([a], [b]) => a.localeCompare(b))
     .flatMap(([, { path, mod, english }]) => {
       const raw = 'default' in mod ? mod.default : mod;
-      const events = z.array(TimelineEventSchema).parse(raw);
-      if (english) for (const ev of events) englishEventIds.push(ev.id);
+      const parsed = z.array(TimelineEventSchema).parse(raw);
+      const events = english ? translated(parsed) : parsed;
 
-      const match = path.match(/(\d{4})-(\d{2})-(\d{2})\.json$/);
-      if (match) {
-        const fileYear = match[1];
-        const monLabel = MONTH_NAMES[match[2]];
-        const day = String(Number(match[3]));
-        if (monLabel) {
-          for (const ev of events) {
-            if (/^\d{4}$/.test(ev.year)) {
-              ev.year = `${monLabel} ${day}, ${fileYear}`;
-            } else if (/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}$/i.test(ev.year)) {
-              ev.year = `${ev.year}, ${fileYear}`;
-            }
-          }
-        }
-      }
+      const day = path.match(/(\d{4}-\d{2}-\d{2})\.json$/)?.[1];
+      if (day) for (const ev of events) ev.year = partitionYear(ev.year, day);
       return events;
     });
 

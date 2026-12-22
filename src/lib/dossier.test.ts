@@ -236,6 +236,8 @@ describe('nearbyHref (audit round 3, web #3)', () => {
   });
 
   it('drops a date that is not a day', () => {
+    expect(nearbyHref({ ...point, eventDate: '2026-11-17', es: true }, '/', 'es/')).toBe('/es/gaza-war/events/2026-11-17-rafah-crossing/');
+    expect(nearbyHref({ ...point, eventDate: '2026-11-17', es: true }, '/', 'fr/')).toBe('/gaza-war/events/2026-11-17-rafah-crossing/');
     const url = new URL(nearbyHref({ ...point, date: 'Nov 2026' }, '/'), 'https://watchboard.dev');
     expect(url.searchParams.has('date')).toBe(false);
   });

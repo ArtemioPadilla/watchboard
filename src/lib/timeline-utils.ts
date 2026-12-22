@@ -4,6 +4,8 @@ export interface FlatEvent extends TimelineEvent {
   resolvedDate: string; // "YYYY-MM-DD"
   /** 'en' when a localized page serves this event from the English file (fallback-lang.ts). */
   lang?: 'en';
+  /** Its page exists in Spanish: only in the Spanish payload (tracker-data-payload.ts). */
+  esPage?: true;
 }
 
 /**
@@ -26,6 +28,21 @@ export function flattenTimelineEvents(
   }
 
   return events;
+}
+
+const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * An event's `year` as its daily partition completes it: a bare "2026" is the
+ * partition's day, "Dec 5" is in the partition's year; anything else stays.
+ */
+export function partitionYear(year: string, fileDay: string): string {
+  const [y, m, d] = fileDay.split('-');
+  const month = MONTH_LABELS[Number(m) - 1];
+  if (!month) return year;
+  if (/^\d{4}$/.test(year)) return `${month} ${Number(d)}, ${y}`;
+  if (/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}$/i.test(year)) return `${year}, ${y}`;
+  return year;
 }
 
 /**
