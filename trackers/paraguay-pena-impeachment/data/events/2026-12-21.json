@@ -2,21 +2,46 @@
   {
     "id": "ueno-bank-report-merger-trust-not-transferable",
     "year": "Dec 21, 2026",
-    "title": "Report on Ueno Bank says 90% of the merger trust was not transferable",
+    "title": "Central bank report says 90% of Ueno Bank's merger trust was not transferable",
     "type": "legal.judicial",
-    "detail": "A report on Ueno Bank says 90% of the trust set up for its merger was not transferable and that loans went to 21 companies without guarantees, ABC Color reported on 21 December 2026.",
+    "detail": "A technical report of the Superintendencia de Bancos of the Banco Central del Paraguay, dated 9 December 2026, puts Ueno Bank's deficit at G. 12.7 trillion (US$2,019 million). The trust fund set up for the merger with Visión Banco held G. 1,962,037 million (US$314.38 million) on 2 November, and about 90% of it was not transferable assets. Of 22 companies reclassified to the highest risk category, 21 received loans without additional guarantees; provisions on those loans total G. 5,394,754 million (US$864.40 million), 64.5% of the bank's loan-loss provisions. The regulator says the classification does not mean the loans cannot be recovered. ABC Color reported it on 21 December 2026.",
     "sources": [
       {
-        "name": "ABC Color (via Google News)",
-        "tier": 4,
-        "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOOUJpZUgtRU14VzNCOEpaaXpqekxGdXlHYWFvWFJjUER6WTN2b3BELWVCdFdMNzdqaEtfRExaVFluWHFCOU1mNkpoR1B6dldQcW5HVWVaNHNCS0RVanluc2djR09JQXRQSVhjekNrVFNpVVF2N0t0NTVNeUhYM0w5elJfVVFaTnRNTXp3eXVUVy16NXhyY0dQeFJJcERJOHNyOTBNUTRjSWloRlRLTEo4Sk95YlJpVGFiSkZmQUNMU2kySmFKR0k5aGRHTjVTYm9HRGVja3VZbEMzUnpNU19OZE5TWWRHYVQzSTMyX3BaNmpER0lwaXhB?oc=5",
+        "name": "ABC Color",
+        "tier": 3,
+        "url": "https://www.abc.com.py/economia/2026/12/21/ueno-bank-informe-expone-que-90-del-fideicomiso-de-la-fusion-no-era-transferible-y-prestamos-a-21-empresas-sin-garantias/",
         "pole": "western"
       }
     ],
     "eventConfidence": "unverified",
     "status": "unverified",
-    "confidenceReason": "Only an aggregator link carrying the headline was available; the original ABC Color article could not be resolved or read.",
-    "confidence": "low",
+    "confidenceReason": "Single outlet (ABC Color, tier 3) reporting a regulator document; the BCP report itself was not read.",
+    "confidence": "medium",
+    "media": []
+  },
+  {
+    "id": "cgr-report-bcp-licensed-ueno-without-evaluation",
+    "year": "Dec 21, 2026",
+    "title": "Comptroller's preliminary report: central bank licensed Ueno without evaluation and despite money-laundering alerts",
+    "type": "legal.judicial",
+    "detail": "A preliminary report of the Contraloría General de la República on the Superintendencia de Bancos, with 11 initial findings sent to the Ministerio Público, says Ueno received its banking license on 22 November 2023, 83 days into Peña's term, without an updated evaluation of owners, fund origins or directors, and with suspicious-transaction reports ignored. Grupo Vázquez's stake rose from 62.19% to 89.56% of capital without evaluation. ABC Color reported it on 20–21 December 2026.",
+    "sources": [
+      {
+        "name": "ABC Color",
+        "tier": 3,
+        "url": "https://www.abc.com.py/politica/2026/12/21/los-vazquez-tenian-alertas-antilavado-y-la-sib-las-omitio-para-habilitar-a-ueno/",
+        "pole": "western"
+      },
+      {
+        "name": "ABC Color",
+        "tier": 3,
+        "url": "https://www.abc.com.py/politica/2026/12/20/cgr-confirma-que-bcp-habilito-a-ueno-sin-evaluacion-y-con-alertas-de-lavado/",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidenceReason": "Same outlet only; the CGR report itself was not read.",
+    "confidence": "medium",
     "media": []
   }
 ]
