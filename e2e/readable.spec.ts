@@ -16,6 +16,7 @@ const TOUR_DONE = () => {
 const READING = [
   'today/', 'es/hoy/', 'iran-conflict/', 'es/mexico/', 'world-war-2/', 'bts/', 'topics/', 'storylines/', 'entity/', 'coverage/',
   'methodology/', 'corrections/', 'about/', 'guide/', 'briefing/2026-12-20/', 'iran-conflict/about/', 'privacy/',
+  'world-war-2/events/1940-06-10-italy-enters-war/', 'es/hilos/reko-diq-mine-attack/',
 ];
 /** Lists, maps and tools: no paragraph rule, the same floor. */
 const TOOLS = ['#map', 'iran-conflict/globe/', 'metrics/', 'breaking-news-audit/', 'graph/', 'search/', 'geo/', 'vote/', 'feeds/', 'sources/', 'embed/iran-conflict/'];

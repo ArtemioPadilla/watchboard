@@ -182,7 +182,7 @@ Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va
 
 **6.1 · Texto y movimiento.** Lectura a 16 px y nada por debajo de 12 (hoy 98 % del texto de portada está por debajo). De 35 animaciones sin fin quedan solo las que indican un cambio real. Una prueba e2e mide ambos.
 
-*Cómo quedó (22 dic).* 487 tamaños por debajo de 12 px subieron a 12, y el texto corrido de las páginas de lectura quedó en 16. En la lista del mapa los titulares ocupan hasta dos líneas en vez de cortarse, y su cabecera ya no repite la marca ni los enlaces del pie. De las animaciones sin fin quedan seis, todas de «cargando»; en el globo siguen los anillos de los temas con noticias de última hora en 48 h. La prueba `e2e/readable.spec.ts` mide 28 direcciones en teléfono y computadora: tamaño, texto de lectura, movimiento y desborde horizontal.
+*Cómo quedó (22 dic).* 487 tamaños por debajo de 12 px subieron a 12, y el texto corrido de las páginas de lectura quedó en 16. En la lista del mapa los titulares ocupan hasta dos líneas en vez de cortarse, y su cabecera ya no repite la marca ni los enlaces del pie. De las animaciones sin fin quedan seis, todas de «cargando»; en el globo siguen los anillos de los temas con noticias de última hora en 48 h. La prueba `e2e/readable.spec.ts` mide 30 direcciones en teléfono y computadora: tamaño, texto de lectura, movimiento y desborde horizontal.
 
 **6.2 · Velocidad.** Contenido principal en teléfono por debajo de 2.5 s: hoy el tema tarda 5.2 y la portada 4.3. Primero se mide qué elemento manda y qué lo retrasa; después se toca.
 
