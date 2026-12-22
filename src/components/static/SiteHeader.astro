@@ -1,24 +1,23 @@
 ---
 /**
- * The site's menu, the same on every page that has it: Today, search and the
- * page's other language. 1.4 of the plan adds Topics and Map and mounts it
- * everywhere.
+ * The site's menu, the same on every page: Today, Topics, Map, Search and the
+ * page's other languages (plan 1.4). BaseLayout mounts it, so a new page has
+ * it without asking; the 3D globe and the home page opt out (its `menu` prop).
  */
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { siteMenu, type MenuItem } from '../../lib/site-menu';
+import { menuItemOf, siteMenu } from '../../lib/site-menu';
 import { t, type Locale } from '../../i18n/translations';
 
 interface Props {
   locale?: Locale;
-  /** The menu entry this page is. */
-  current?: MenuItem['id'];
   /** Locale-less path the language links go to when this page has only one language. */
   fallbackPath?: string;
 }
 
-const { locale = 'en', current, fallbackPath } = Astro.props;
+const { locale = 'en', fallbackPath } = Astro.props;
 const base = import.meta.env.BASE_URL || '/';
 const menu = siteMenu(locale, base);
+const current = menuItemOf(Astro.url.pathname, base);
 ---
 <header class="sh">
   <div class="sh-in">
@@ -28,7 +27,10 @@ const menu = siteMenu(locale, base);
     </a>
     <nav class="sh-nav" aria-label={t('menu.label', locale)}>
       {menu.items.map((m) => (
-        <a href={m.href} aria-current={m.id === current ? 'page' : undefined}>{m.label}</a>
+        <a href={m.href} aria-current={m.id === current ? 'page' : undefined} data-menu={m.id}>
+          {m.id === 'search' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.5" y2="16.5" /></svg>}
+          <span>{m.label}</span>
+        </a>
       ))}
     </nav>
     <LanguageSwitcher locale={locale} fallbackPath={fallbackPath} class="sh-lang" />
@@ -46,8 +48,8 @@ const menu = siteMenu(locale, base);
     gap: 4px 20px;
     max-width: 1080px;
     margin: 0 auto;
-    padding: 8px 20px;
-    min-height: 52px;
+    padding: 0 20px;
+    height: calc(var(--site-header-h) - 1px);
   }
   .sh-brand {
     display: inline-flex;
@@ -78,11 +80,17 @@ const menu = siteMenu(locale, base);
   }
   .sh-nav a:hover { color: var(--text-primary); background: var(--bg-card); }
   .sh-nav a[aria-current] { color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent-amber); border-radius: 0; }
-  /* The notifications bell is fixed at the top right corner of every page. */
+  .sh-nav svg { display: none; }
+  /* The notifications bell sits in the top right corner. */
   @media (max-width: 1200px) { .sh-in { padding-right: 64px; } }
   @media (max-width: 480px) {
     .sh-in { padding: 6px 60px 6px 14px; gap: 4px 8px; }
     .sh-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .sh-nav a { padding: 0 9px; }
+    .sh-nav { gap: 0; }
+    .sh-nav a { padding: 0 8px; }
+    /* Five entries, two languages and the bell in 360 px: the search is its icon. */
+    .sh-nav svg { display: block; }
+    .sh-nav [data-menu="search"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sh :global(.lang-switch-item.current), .sh :global([hreflang="fr"]), .sh :global([hreflang="pt"]) { display: none; }
   }
 </style>

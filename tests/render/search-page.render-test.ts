@@ -42,7 +42,7 @@ describe('search pages', () => {
     expect(html).toContain('Buscar en todos los trackers');
     expect(html).toContain('<title>Buscar — Watchboard</title>');
     expect(html).toContain('href="/es/entity/"');
-    expect(html).toMatch(/class="search-home-link" href="\/es\/"/);
+    expect(html).toMatch(/class="sh-brand" href="\/es\/"/);
     expect(html).toContain('pagefind-ui.js');
     // The meta description was the site's English default (audit 2026-12-19).
     const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';

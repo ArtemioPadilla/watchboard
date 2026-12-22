@@ -272,7 +272,7 @@ test.describe('mobile dashboard (audit round 3, SEO #2 / web #2)', () => {
     await expect(page.locator('.skip-link')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('main-content-mobile');
-    await expect(page.locator('.mtab-lang-link')).toHaveAttribute('href', '/gaza-war/');
+    await expect(page.locator('.sh [hreflang="en"]')).toHaveAttribute('href', '/gaza-war/');
   });
 
   test('the MAP tab draws the whole map, not one tile', async ({ page }) => {

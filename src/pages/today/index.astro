@@ -2,7 +2,6 @@
 /** /today/ — the latest edition of the day (plan 1.3). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EditionPage from '../../components/static/EditionPage.astro';
-import SiteHeader from '../../components/static/SiteHeader.astro';
 import { buildEditionView, loadEditions } from '../../lib/edition-page';
 import { editionJsonLd, editionMeta, editionCardPath } from '../../lib/edition-view';
 import { jsonLd } from '../../lib/json-ld';
@@ -16,9 +15,6 @@ const meta = edition ? editionMeta(edition, 'en') : { title: 'Today', descriptio
 <BaseLayout title={meta.title} description={meta.description} locale="en" ogImage={edition && `${siteUrl}${editionCardPath('en', base, edition.date)}`}>
   {view && <script slot="head" is:inline type="application/ld+json" set:html={jsonLd(editionJsonLd(view, 'en', siteUrl, base))} />}
   {view ? <EditionPage view={view} locale="en" latest /> : (
-    <Fragment>
-      <SiteHeader locale="en" current="today" />
-      <main id="main-content" style="max-width:700px;margin:0 auto;padding:40px 20px;"><h1>Today</h1><p>The first edition is out tomorrow morning.</p></main>
-    </Fragment>
+    <main id="main-content" style="max-width:700px;margin:0 auto;padding:40px 20px;"><h1>Today</h1><p>The first edition is out tomorrow morning.</p></main>
   )}
 </BaseLayout>

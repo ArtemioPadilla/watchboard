@@ -1,6 +1,5 @@
 ---
 /** Every edition, newest first, by month: /today/archive/ and /es/hoy/archivo/. */
-import SiteHeader from './SiteHeader.astro';
 import { archiveMonths, editionHeading, editionPath, type EditionLocale } from '../../lib/edition-view';
 import { loadEditions } from '../../lib/edition-node';
 
@@ -11,7 +10,6 @@ const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const months = archiveMonths(loadEditions(), locale);
 ---
-<SiteHeader locale={locale} current="today" />
 <main id="main-content" class="ea">
   <h1>{es ? 'Todas las ediciones' : 'Every edition'}</h1>
   <p class="ea-lede">

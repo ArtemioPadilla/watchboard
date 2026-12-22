@@ -3,7 +3,6 @@
  * One edition: /today/, /es/hoy/ and their dated pages (plan 1.3). It reads
  * from top to bottom and ends. Data and wording: src/lib/edition-view.ts.
  */
-import SiteHeader from './SiteHeader.astro';
 import type { EditionView, EditionLocale } from '../../lib/edition-view';
 import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
 import { newsletterPath } from '../../lib/newsletter';
@@ -36,7 +35,6 @@ const label = {
   latest: es ? 'Ir a la edición más reciente' : 'Go to the latest edition',
 };
 ---
-<SiteHeader locale={locale} current="today" />
 <main id="main-content" class="ed">
   <div hidden data-view="edition_opened" data-edition-date={v.date}></div>
   <header class="ed-head">

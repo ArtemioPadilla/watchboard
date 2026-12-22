@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { languageLinks, primaryAlternate } from './language-links';
+import { languageLinks } from './language-links';
 
 const SLUGS = new Set(['gaza-war', 'iran-conflict']);
 
@@ -33,15 +33,5 @@ describe('languageLinks', () => {
     const links = languageLinks({ pathname: '/wb/fr/iran-conflict/', basePath: '/wb/', localizedSlugs: SLUGS });
     expect(links[0].href).toBe('/wb/iran-conflict/');
     expect(links[2]).toMatchObject({ href: '/wb/fr/iran-conflict/', current: true });
-  });
-});
-
-describe('primaryAlternate', () => {
-  it('English offers Spanish; every other locale offers English', () => {
-    const en = languageLinks({ pathname: '/gaza-war/', basePath: '/', localizedSlugs: SLUGS });
-    expect(primaryAlternate(en)?.locale).toBe('es');
-    const fr = languageLinks({ pathname: '/fr/gaza-war/', basePath: '/', localizedSlugs: SLUGS });
-    expect(primaryAlternate(fr)?.href).toBe('/gaza-war/');
-    expect(primaryAlternate([])).toBeUndefined();
   });
 });

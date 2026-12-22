@@ -461,9 +461,9 @@ describe('a frozen tracker says it is paused', () => {
 });
 
 describe('round 3: language switcher, mobile structure, legend, localized description', () => {
-  const header = (p: string) => clean(/<header class="site-header"[\s\S]*?<\/header>/.exec(p)?.[0] ?? '');
+  const header = (p: string) => clean(/<header class="sh"[\s\S]*?<\/header>/.exec(p)?.[0] ?? '');
 
-  it('the header links the page in every other language, the current one marked (audit round 3, web #6)', () => {
+  it('the site menu links the page in every other language, the current one marked (audit round 3, web #6)', () => {
     for (const { locale, prefix } of ROUTES) {
       const h = header(html.get(locale)!);
       const nav = /<nav class="lang-switch[^"]*"[^>]*>[\s\S]*?<\/nav>/.exec(h)?.[0] ?? '';
@@ -475,13 +475,11 @@ describe('round 3: language switcher, mobile structure, legend, localized descri
     }
   });
 
-  it('the mobile layout has its own main region for the skip link, and the shell gets a language link (SEO #2)', () => {
+  it('the mobile layout has its own main region for the skip link (SEO #2)', () => {
     for (const { locale } of ROUTES) {
       const page = clean(html.get(locale)!);
       const mobile = /<div class="mobile-layout">[\s\S]*$/.exec(page)?.[0] ?? '';
       expect(mobile, locale).toMatch(/<div role="main" id="main-content-mobile" data-skip-target/);
-      const shell = islands(page).find((i) => i.name === 'MobileTabShellLoader')!;
-      expect(shell.props, locale).toMatch(/"languageLink":\[0,\{"href":\[0,"\/(es\/)?iran-conflict\/"\]/);
     }
     // One <main> element per page: the mobile region is a div.
     expect((html.get('en')!.match(/<main\b/g) ?? []).length).toBe(1);

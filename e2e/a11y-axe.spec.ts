@@ -65,6 +65,7 @@ const PAGES: PageSpec[] = [
   { id: 'search', path: './search/' },
   { id: 'today', path: './today/' },
   { id: 'today-mobile', path: './es/hoy/', mobile: true },
+  { id: 'topics', path: './topics/' },
 ];
 
 function readBaseline(): AxeBaseline {

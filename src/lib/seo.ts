@@ -134,8 +134,10 @@ export function entityRoute(path: string): { id: string | undefined } | null {
   }
 }
 
-/** First segments of the other pages built in English and Spanish only. */
-const EN_ES_SEGMENTS: ReadonlySet<string> = new Set(['today', 'privacy']);
+/** First segments of the other pages built in English and Spanish only (each has a file under `src/pages/es/`; a test checks both ways). */
+export const EN_ES_SEGMENTS: ReadonlySet<string> = new Set([
+  'today', 'topics', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'search', 'graph',
+]);
 
 /** The day of a `/today/{day}/` path (the daily edition), or null for any other path. */
 export function editionDay(path: string): string | null {
