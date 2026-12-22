@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-22T09:55:44Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.hindustantimes.com/world-news/scientist-assassinated-in-car-blast-near-tehran-led-irans-chemical-weapons-project-report-101797926164746.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
