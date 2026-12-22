@@ -74,7 +74,6 @@ const CONFINED: Record<string, string[]> = {
   // One file (round 3, N7): the directory is published as is.
   'update-data.yml#finalize#social': ['public/_social/raw-queue.json'],
   'hourly-scan.yml#act#update': ['trackers/$TRACKER/data/'],
-  'hourly-scan.yml#act#Create new tracker': ['trackers/$TRACKER/'],
   'kpi-refresh.yml#refresh#refresh': ['trackers/$SLUG/data/kpis.json'],
   'seed-tracker.yml#seed#Seed tracker with Claude Code': ['trackers/$TRACKER_SLUG/'],
   'init-tracker.yml#init#Initialize tracker with Claude Code': ['trackers/$TRACKER_SLUG/'],
@@ -109,7 +108,6 @@ const EDIT_RULES: Record<string, string[]> = {
   'update-data.yml#finalize#fix_agent': ['Edit(/trackers/**/*.json)'],
   'update-data.yml#finalize#social': ['Edit(/public/_social/raw-queue.json)'],
   'hourly-scan.yml#act#update': ['Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json)'],
-  'hourly-scan.yml#act#Create new tracker': ['Edit(/trackers/${{ matrix.entry.tracker }}/**/*.json)', 'Edit(//tmp/should-seed.txt)'],
   'kpi-refresh.yml#refresh#refresh': ['Edit(/trackers/${{ matrix.slug }}/data/kpis.json)'],
   'seed-tracker.yml#seed#Seed tracker with Claude Code': ['Edit(/trackers/${{ github.event.inputs.tracker_slug }}/**/*.json)'],
   'init-tracker.yml#init#Initialize tracker with Claude Code': ['Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json)'],
@@ -136,7 +134,6 @@ const EDIT_RULES: Record<string, string[]> = {
 const ABSOLUTE_RULES: Record<string, string[]> = {
   'hourly-scan.yml#scan#triage-agent': ['Edit(//tmp/hourly-action-plan.json)'],
   'hourly-scan.yml#scan#triage-retry': ['Edit(//tmp/hourly-action-plan.json)'],
-  'hourly-scan.yml#act#Create new tracker': ['Edit(//tmp/should-seed.txt)'],
 };
 
 /** Tools that write files. Bare, they reach the whole runner; as `X(path)` only `Edit(path)` works. */

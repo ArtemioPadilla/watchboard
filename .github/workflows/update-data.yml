@@ -2093,7 +2093,9 @@ jobs:
           # any more (the quota probe dropped it too: it calls no tool).
           # timeout_minutes is not a valid input for this action; the
           # job-level timeout-minutes (above) bounds the run instead.
-          claude_args: '--allowedTools "Read,Edit(/public/_social/raw-queue.json)" --max-turns 15'
+          claude_args: >-
+            --allowedTools "Read,Edit(/public/_social/raw-queue.json)"
+            --max-turns 15 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
           prompt: |
             Read the file public/_social/prompt-latest.txt — it contains a complete prompt for generating a social media queue.
 

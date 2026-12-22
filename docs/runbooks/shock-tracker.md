@@ -64,17 +64,14 @@ lists only the fields to fill and the KPI skeleton; it skips studying other
 trackers. The tracker is active at once, so after the commit the init job
 seeds it and the seed dispatches `deploy.yml`.
 
-## Path B — the hourly scan proposes it
+## Path B — the story queue proposes it
 
-The heavy scan's triage marks a story `new_tracker` (confidence ≥ 0.8). The
-act job's "Scaffold new tracker from template" step
-(`draft-tracker.ts scaffold`) picks the kind from the triage entry — an
-explicit `template` field if the model gave one, else hazard words → disaster,
-election words → election, coup/impeachment/protest words → political-crisis,
-domain `conflict` or war words → war, any other `governance` → political
-crisis — and writes the draft from it. A story no template fits (science, a
-one-off incident) is built from scratch exactly as before. The draft is
-committed with `status: "draft"` and an approval issue is opened.
+A story no tracker covers (Scout on Sundays, or the heavy scan's triage at
+confidence ≥ 0.8) waits in the board issue "Cola de trackers (historias
+ausentes)" (`scripts/story-queue.ts`). Ticking its box there dispatches
+`init-tracker.yml` with `draft=true`: the same job as path A without a
+template or a seed, forced to `status: "draft"` by `draft-tracker.ts mark`
+before the commit. The heavy scan itself creates no tracker.
 
 **Approve with one line:**
 
@@ -89,8 +86,8 @@ the tracker's `update-log.json`, pushes, dispatches `deploy.yml`, dispatches
 research minimum) and closes the approval issue. `-f first_update=false`
 skips the update dispatch. Reject by deleting `trackers/<slug>/` on `main`.
 
-Why `lastRun` is removed: the act job that created the draft stamps it, and
-the nightly skips a tracker whose `lastRun` is younger than its interval less
+Why `lastRun` is removed: the run that created the draft stamps it, and the
+nightly skips a tracker whose `lastRun` is younger than its interval less
 12 hours. Without the reset an approval in the afternoon waited for the
 second nightly.
 

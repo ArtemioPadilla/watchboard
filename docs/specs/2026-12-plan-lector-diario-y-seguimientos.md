@@ -37,7 +37,8 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 25 | 6.2 · Velocidad | 2.1, 1.5 | ☐ |
 | 26 | 6.3 · Español completo | 2.4 | ☐ |
 | 27 | 6.4 · Retirar lo que sobra | 1.5, 2.1 | ☐ |
-| 28–32 | T2 a T6 (sección 5) | se intercalan; T3 va antes de 5.2 | ☐ |
+| 28 | T5 · Limpieza | — | ☑ |
+| 29–32 | T2, T3, T4 y T6 (sección 5) | se intercalan; T3 va antes de 5.2 | ☐ |
 
 Todo lo que toca los prompts de `update-data.yml` (U1, 0.2, 0.3, 0.4, 3.1, 4.2) va en serie: en paralelo choca.
 
@@ -193,6 +194,7 @@ Son metas de dirección. Con 1,676 sesiones al mes, y casi un tercio desde Singa
 - **T3 · Ontología.** Falta Santiago Peña en el catálogo, y las relaciones `partOf` y `follows`. La cobertura de sucesos medida el 14 de diciembre era de 30.6 % frente a 90 %: se vuelve a medir y se decide si la meta tiene sentido.
 - **T4 · Lo que las pruebas no ven.** Los archivos `.astro` no pasan revisión de tipos; las pruebas de audio y subtítulos se saltan por falta de ffmpeg; varios scripts solo corren a mano. Cada uno se conecta o se retira.
 - **T5 · Limpieza.** Pasos inalcanzables de `new_tracker` en `hourly-scan.yml`, `scripts/generate-hook.ts` sin uso, el paso que falta por fijar modelo, y `ESTADO.md` y `CLAUDE.md` al día.
+  **Cómo quedó.** El escaneo horario perdió siete pasos que nada alcanzaba y, con ellos, el permiso de abrir issues y despachar flujos: el trabajo que lee noticias ahora solo puede guardar sus datos. También salieron el generador de ganchos, las partes de `draft-tracker.ts` que solo usaban esos pasos y la última excepción de modelo.
 - **T6 · Lectores reales (#527).** Separar tráfico probablemente automático, revisar qué temas se leen y ajustar prioridades. Cierra AUD-01.
 
 Issues que se cierran con evidencia: #761 (con U1 y U2), #544 (cuando baje la proporción de KPI viejos), #527 (con T6). #600 avanza solo cuando la cuota baje del 70 %. El PR #762 es de otra sesión y no se toca.

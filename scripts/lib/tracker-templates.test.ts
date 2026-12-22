@@ -14,7 +14,6 @@ import {
   leftoverMarkers,
   loadTemplate,
   parseTemplate,
-  pickTemplateKind,
   renderTemplateBrief,
   scaffoldFiles,
   unfilledFields,
@@ -152,41 +151,6 @@ describe('parseTemplate', () => {
 
   it('rejects unknown top-level keys', () => {
     expect(() => parseTemplate({ ...raw(), extra: 1 })).toThrow();
-  });
-});
-
-describe('pickTemplateKind', () => {
-  const e = (suggestedDomain: string, suggestedName: string, summary = '', extra: Record<string, unknown> = {}) => ({
-    suggestedDomain, suggestedName, suggestedSlug: suggestedName.toLowerCase().replace(/\W+/g, '-'), triggerEvent: { summary }, ...extra,
-  });
-
-  it('honours an explicit template field', () => {
-    expect(pickTemplateKind(e('science', 'Comet', '', { template: 'disaster' }))).toBe('disaster');
-    expect(pickTemplateKind(e('conflict', 'X', '', { template: 'nonsense' }))).toBe('war');
-  });
-
-  it('maps the stories the hourly scan has proposed before', () => {
-    expect(pickTemplateKind(e('disaster', 'Bangkok Floods 2026'))).toBe('disaster');
-    expect(pickTemplateKind(e('security', 'Poland Political Crisis'))).toBe('political-crisis');
-    expect(pickTemplateKind(e('governance', 'Paraguay Peña Impeachment', 'Congress votes to impeach President Peña'))).toBe('political-crisis');
-    expect(pickTemplateKind(e('conflict', 'Israel–Hezbollah War 2026'))).toBe('war');
-    expect(pickTemplateKind(e('security', 'Russia Biolab Incident 2026'))).toBeNull();
-    expect(pickTemplateKind(e('science', 'Interstellar Comet 3I/ATLAS'))).toBeNull();
-  });
-
-  it('puts the hazard first, then elections, then crises before war', () => {
-    expect(pickTemplateKind(e('conflict', 'Gaza flooding', 'Floods hit displacement camps'))).toBe('disaster');
-    expect(pickTemplateKind(e('governance', 'Brazil 2026', 'Runoff between Lula and Tarcísio'))).toBe('election');
-    expect(pickTemplateKind(e('conflict', 'Niger coup', 'Soldiers detain the president in a coup'))).toBe('political-crisis');
-    expect(pickTemplateKind(e('conflict', 'Sudan', 'RSF offensive on El Fasher; clashes and airstrikes'))).toBe('war');
-    expect(pickTemplateKind(e('', 'Terremoto en Oaxaca', 'Un sismo de magnitud 7.4'))).toBe('disaster');
-    expect(pickTemplateKind(e('', 'Elecciones en Honduras', 'Segunda vuelta'))).toBe('election');
-  });
-
-  it('survives garbage', () => {
-    expect(pickTemplateKind(undefined)).toBeNull();
-    expect(pickTemplateKind('war')).toBeNull();
-    expect(pickTemplateKind({ suggestedDomain: 42 })).toBeNull();
   });
 });
 
