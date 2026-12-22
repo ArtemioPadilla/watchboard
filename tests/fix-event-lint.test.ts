@@ -71,6 +71,21 @@ describe('repeated quiet digests', () => {
     expect(isQuietDigest(quiet('2026-12-08', 'Two events added.'))).toBe(false);
   });
 
+  it('takes sentences about the run out of the digests written since `since`, and no older one', () => {
+    const digests = [
+      { date: '2026-12-21', title: 'A', summary: 'Two died in Zawiya. The hero headline was updated.', sectionsUpdated: ['events'] },
+      { date: '2026-12-20', title: 'B', summary: 'No new verified events this run.', sectionsUpdated: ['events'] },
+      { date: '2026-12-01', title: 'C', summary: 'Talks resumed. No data sections were changed.', sectionsUpdated: ['events'] },
+    ];
+    const text = JSON.stringify(digests);
+    const plan = planDigests(text, { tracker: 't', file: 'digests.json', since: '2026-12-19' })!;
+    const out = JSON.parse(plan.text);
+    expect(out.map((d: { summary: string }) => d.summary)).toEqual(['Two died in Zawiya.', 'No new verified events this run.', 'Talks resumed. No data sections were changed.']);
+    expect(plan.spliced).toBe(true);
+    expect(plan.fixes).toMatchObject([{ kind: 'internal-text', id: '2026-12-21' }]);
+    expect(planDigests(text, { tracker: 't', file: 'digests.json' })).toBeNull();
+  });
+
   it('keeps the newest of the same "nothing new" note, and keeps notes that say something else', () => {
     const digests = [
       quiet('2026-12-08', Q),

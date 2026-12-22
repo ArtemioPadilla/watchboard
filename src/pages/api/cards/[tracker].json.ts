@@ -44,7 +44,7 @@ export const GET: APIRoute = ({ props }) => {
     const data = loadTrackerData(config.slug, config.eraLabel);
     const latestDigest = data.digests[0];
     if (latestDigest) {
-      digestSummary = latestDigest.summary;
+      digestSummary = latestDigest.summary || undefined;
       digestSectionsUpdated = latestDigest.sectionsUpdated;
     }
 

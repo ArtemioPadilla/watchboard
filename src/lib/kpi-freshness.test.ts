@@ -4,6 +4,9 @@ import {
   needsAsOf,
   isStaleKpi,
   kpiAsOfLabel,
+  dataDate,
+  isOldRow,
+  ROW_OLD_DAYS,
   KPI_AS_OF_DAYS,
   KPI_STALE_DAYS,
 } from './kpi-freshness';
@@ -21,6 +24,22 @@ describe('kpiAgeDays', () => {
   it('is null for a missing or unparseable date', () => {
     expect(kpiAgeDays({}, NOW)).toBeNull();
     expect(kpiAgeDays({ lastUpdated: 'mid-September' }, NOW)).toBeNull();
+  });
+});
+
+describe('row dates', () => {
+  it('writes the date in the page language, with the year', () => {
+    expect(dataDate('2026-03-04')).toBe('Mar 4, 2026');
+    expect(dataDate('2026-03-04T23:30:00Z', 'es')).toBe('4 mar 2026');
+    expect(dataDate(undefined)).toBeNull();
+    expect(dataDate('spring')).toBeNull();
+  });
+
+  it(`points at a row past ${ROW_OLD_DAYS} days only while the topic is open`, () => {
+    expect(isOldRow(daysAgo(ROW_OLD_DAYS), NOW, true)).toBe(false);
+    expect(isOldRow(daysAgo(ROW_OLD_DAYS + 1), NOW, true)).toBe(true);
+    expect(isOldRow(daysAgo(400), NOW, false)).toBe(false);
+    expect(isOldRow(undefined, NOW, true)).toBe(false);
   });
 });
 

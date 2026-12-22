@@ -2,6 +2,7 @@
 import type { CasualtyRow } from '../../lib/schemas';
 import { tierClass, tierLabel, contestedBadge } from '../../lib/tier-utils';
 import { t, type Locale } from '../../i18n/translations';
+import { dataDate, isOldRow } from '../../lib/kpi-freshness';
 import { fallbackLang } from '../../lib/fallback-lang';
 
 interface Props {
@@ -10,9 +11,14 @@ interface Props {
   locale?: Locale;
   /** The rows came from the English file on a localized page: mark them `lang="en"` (fallback-lang.ts). */
   english?: boolean;
+  /** The topic is still open: a row older than 90 days has its date highlighted. */
+  live?: boolean;
 }
 
-const { casualties, locale = 'en', english = false } = Astro.props;
+const { casualties, locale = 'en', english = false, live = false } = Astro.props;
+const now = new Date();
+/** Dates are in the page's language even where the rows around them are English. */
+const own = fallbackLang(locale, english) ? locale : undefined;
 
 function isHighKilled(killed: string): boolean {
   return parseInt(killed) > 50 || killed.includes('–');
@@ -28,25 +34,41 @@ function isHighKilled(killed: string): boolean {
       <caption class="sr-only">{t('casualties.caption', locale)}</caption>
       <thead>
         <tr>
-          <th>{t('casualties.category', locale)}</th><th>{t('casualties.killed', locale)}</th><th>{t('casualties.injured', locale)}</th><th>{t('casualties.source', locale)}</th><th>{t('casualties.tier', locale)}</th><th>{t('casualties.status', locale)}</th><th>{t('casualties.note', locale)}</th>
+          <th>{t('casualties.category', locale)}</th><th>{t('casualties.killed', locale)}</th><th>{t('casualties.injured', locale)}</th><th>{t('casualties.date', locale)}</th><th>{t('casualties.source', locale)}</th>
         </tr>
       </thead>
       <tbody lang={fallbackLang(locale, english)}>
         {casualties.map(c => {
           const badge = contestedBadge(c.contested);
           return (
-            <tr>
-              <td style="font-weight:500;color:var(--text-primary)">{c.category}</td>
-              <td><span class={`cas-val ${isHighKilled(c.killed) ? 'high' : ''}`}>{c.killed}</span></td>
-              <td><span class="cas-val">{c.injured}</span></td>
-              <td style="font-size:0.72rem">{c.source}</td>
-              <td><span class={`source-chip ${tierClass(c.tier)}`} style="font-size:0.5rem">{tierLabel(c.tier)}</span></td>
-              <td><span class={`contested-badge ${badge.className}`}>{badge.text}</span></td>
-              <td style="font-size:0.68rem;color:var(--text-muted)">{c.note}</td>
-            </tr>
+            <>
+              <tr class="cas-row">
+                <td class="cas-category">{c.category}</td>
+                <td><span class={`cas-val ${isHighKilled(c.killed) ? 'high' : ''}`}>{c.killed}</span></td>
+                <td><span class="cas-val">{c.injured}</span></td>
+                <td class:list={['row-date', { old: isOldRow(c.lastUpdated, now, live) }]} lang={own}>{dataDate(c.lastUpdated, locale) ?? '—'}</td>
+                <td class="cas-source">
+                  {c.source}
+                  <span class="cas-marks"><span class={`source-chip ${tierClass(c.tier)}`}>{tierLabel(c.tier)}</span> <span class={`contested-badge ${badge.className}`}>{badge.text}</span></span>
+                </td>
+              </tr>
+              {/* The note has the full width: as a ninth of the row it was one word a line, 700 px tall. */}
+              {c.note && <tr class="cas-note"><td colspan="5">{c.note}</td></tr>}
+            </>
           );
         })}
       </tbody>
     </table>
   </div>
 </section>
+
+<style>
+  .cas-table th, .cas-table td { padding-inline: 0.4rem; }
+  .cas-table td { vertical-align: top; }
+  .cas-row:has(+ .cas-note) td { border-bottom: none; padding-bottom: 0.2rem; }
+  .cas-category { font-weight: 500; color: var(--text-primary); }
+  .cas-source { font-size: 0.72rem; }
+  .cas-marks { display: block; margin-top: 0.25rem; }
+  .cas-marks .source-chip { font-size: 0.6rem; }
+  .cas-note td { padding-top: 0; font-size: 0.75rem; line-height: 1.5; color: var(--text-secondary); }
+</style>

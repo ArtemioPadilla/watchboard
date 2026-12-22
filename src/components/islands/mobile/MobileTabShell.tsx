@@ -5,6 +5,7 @@ import MobileHeader from './MobileHeader';
 import MobileTabBar, { TAB_LABEL_KEYS, type MobileTab } from './MobileTabBar';
 import MobileMapTab from './MobileMapTab';
 import MobileFeedTab from './MobileFeedTab';
+import { isLiveTracker } from '../../../lib/time-window';
 import MobileDataTab from './MobileDataTab';
 import MobileIntelTab from './MobileIntelTab';
 import { haptic } from '../../../lib/haptic';
@@ -222,6 +223,7 @@ function MobileTabShellInner(props: Props) {
               strikeTargets={props.strikeTargets}
               retaliationData={props.retaliationData}
               assetsData={props.assetsData}
+              live={isLiveTracker(!!props.isHistorical, props.endDate, new Date().toISOString().slice(0, 10))}
             />
           </div>
         )}

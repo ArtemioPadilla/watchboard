@@ -17,6 +17,7 @@
  * (`method: 'template'`). Bluesky posts it on the next slot; X only if the
  * owner lets auto-approved entries through (X_ALLOW_AUTO_APPROVED).
  */
+import { readerDigestText } from '../../src/lib/digest-text';
 import type { QueueEntry } from '../social-types.js';
 import { twitterWeightedLength } from '../social-types.js';
 import { isHollowDigest, type DigestLike } from './social-judge.js';
@@ -94,7 +95,7 @@ const NOTHING_SENTENCE = /^(no (new|other|further|verifi)|nightly review[^.]*\bn
  * events with 2+ sources were found."), which say nothing to a reader.
  */
 export function newsText(summary: string): string {
-  const flat = summary.replace(/\s+/g, ' ').trim();
+  const flat = readerDigestText(summary.replace(/\s+/g, ' ').trim()).text;
   const sentences = sentencesOf(flat);
   return sentences.map((s) => s.trim()).filter((s) => s && !NOTHING_SENTENCE.test(s)).join(' ');
 }

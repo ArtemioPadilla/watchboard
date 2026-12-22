@@ -780,11 +780,17 @@ jobs:
             {
               "date": "${{ steps.ctx.outputs.today }}",
               "title": "{Tracker Name} Update — Mon D, YYYY",
-              "summary": "3-5 sentences on what changed.",
+              "summary": "2-4 sentences for a reader: what happened and where things stand.",
               "sectionsUpdated": ["only", "files", "you", "changed"],
               "provenance": { "method": "llm", "model": "claude", "generatedAt": "${{ steps.ctx.outputs.now }}", "pipeline": "update-data" }
             }
             Keep only the latest 50 entries.
+            The summary is read on the site, in the feeds and in the newsletter: write the
+            news, never your work. No searches, runs, KPIs, sections, hero, files, tiers or
+            sibling trackers, and no "added", "updated", "re-verified" or "no new events".
+            A figure that moved is the news: "Inflation reached 7.8% (Rosstat, Dec 14)",
+            not "The inflation KPI was updated to 7.8%". What you looked for and did not
+            find goes in your closing report (quietReason).
 
             RULES:
             - Merge by id: never remove existing entries, only add or update. Every entry

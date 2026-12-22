@@ -14,7 +14,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 2 | U2 · Recuperar la noche del 21 | — | ☑ #765 |
 | 3 | 0.1 · Cifra de la ONU y comparador de muertes | — | ☑ |
 | 4 | 0.2 · Citas, curvas y posturas: solo con respaldo | — | ☑ |
-| 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☐ |
+| 5 | 0.3 · Fechas visibles y textos internos | 0.2 | ☑ |
 | 6 | 1.1 · Medir lo que hace el lector | — | ☐ |
 | 7 | T1 · Cola de noticias, triage e incidentes | U1 | ☐ |
 | 8 | 1.2 · Selección diaria de cinco historias | 1.1 | ☐ |
@@ -89,6 +89,7 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - Fecha en cada fila de víctimas y de economía. En los temas activos, 605 de 632 filas de víctimas y 719 de 753 de economía tienen más de 90 días y hoy no se dice.
 - 83 de 552 digests llevan lenguaje del proceso ("no se pudo abrir la fuente"): se extiende `scripts/lib/internal-text.ts` a los digests y se corrigen los existentes.
 - 28 de 45 temas históricos dicen "puede estar desactualizado", algo que no aplica a un hecho cerrado. 21 trackers no declaran procedencia. El conteo público de temas omite los 11 archivados.
+- **Cómo quedó.** Medidos de nuevo, 307 de los 1,111 digests de un mes hablaban de la corrida ("se actualizó el titular"). El sitio deja fuera esas frases al leer los archivos, así que las traducciones hechas siguen valiendo; la noche las quita de los digests nuevos y el prompt pide solo la noticia. La tabla de víctimas pasa de ocho columnas a cinco, con la nota debajo: ocho no cabían.
 
 **0.4 · Llenar fuentes y poner al día secciones.**
 - Una pasada rotativa, como la de KPI: cada noche unos pocos trackers rellenan `quoteSource`, `series` y `sources`. La cita se acepta solo si sus palabras aparecen en la página enlazada (`scripts/lib/source-text.ts`).

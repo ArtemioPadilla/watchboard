@@ -1198,6 +1198,10 @@ body::before {
 
 .cas-table tr:last-child td { border-bottom: none; }
 
+/* The date of a casualty or economy row; amber once it is over 90 days old on a live topic. */
+.row-date { white-space: nowrap; font-size: 0.72rem; color: var(--text-secondary); }
+.row-date.old { color: var(--accent-amber); }
+
 .cas-val {
   font-family: 'JetBrains Mono', monospace;
   font-weight: 500;

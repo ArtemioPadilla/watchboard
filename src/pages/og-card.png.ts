@@ -37,7 +37,8 @@ export const GET: APIRoute = async () => {
   if (!boldFont) boldFont = loadFont('JetBrainsMono-Regular.ttf'); // reuse if no bold variant
 
   const trackers = loadAllTrackers();
-  const activeCount = trackers.filter((t) => t.status === 'active').length;
+  // Every tracker with a page, archived ones included: the homepage's number.
+  const trackerCount = trackers.filter((t) => t.status !== 'draft').length;
 
   const card = el(
     {
@@ -92,8 +93,8 @@ export const GET: APIRoute = async () => {
             { flexDirection: 'row', alignItems: 'center', gap: 32, marginTop: 16, fontSize: 24 },
             [
               el({ flexDirection: 'row', alignItems: 'baseline', gap: 8 }, [
-                el({ fontSize: 44, fontWeight: 700, color: '#58a6ff' }, String(activeCount)),
-                el({ color: '#8b949e', letterSpacing: 1 }, 'ACTIVE TRACKERS'),
+                el({ fontSize: 44, fontWeight: 700, color: '#58a6ff' }, String(trackerCount)),
+                el({ color: '#8b949e', letterSpacing: 1 }, 'TRACKERS'),
               ]),
               el({ width: 1, height: 32, backgroundColor: '#30363d' }, []),
               el({ color: '#8b949e' }, 'updated daily'),

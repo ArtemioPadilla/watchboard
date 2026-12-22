@@ -46,6 +46,7 @@ import { selectLatestEvents } from '../../lib/latest-events';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
 import { FALLBACK_LANG, NO_FALLBACK, fallbackLang } from '../../lib/fallback-lang';
 import { eventPermalink } from '../../lib/event-slug';
+import { isLiveTracker } from '../../lib/time-window';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
@@ -151,6 +152,8 @@ const paused = frozenSince ? pausedNote(frozenSince, locale) : undefined;
 const temporalLabel = config.temporal === 'historical'
   ? statusText.historical
   : frozenSince ? PAUSED_STATUS[locale] : statusText.live;
+/** Open topic: its figures can go out of date. A closed one's do not (plan 0.3). */
+const live = isLiveTracker(config.temporal === 'historical', config.endDate, new Date().toISOString().slice(0, 10));
 const statusLabel = `${temporalLabel} ${statusText.domains[config.domain || ''] || statusText.fallback}`;
 
 // The mobile header has room for one language link (the desktop header lists all).
@@ -210,7 +213,7 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
 
   <!-- Desktop layout -->
   <div class="desktop-layout">
-    <Header meta={meta} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={showGlobe} statusLabel={statusLabel} pausedNote={paused} locale={locale} englishMeta={fallback.meta} />
+    <Header meta={meta} closed={!live} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={showGlobe} statusLabel={statusLabel} pausedNote={paused} locale={locale} englishMeta={fallback.meta} />
     <main id="main-content">
       {isEnglish && (
         <GeoBreadcrumb
@@ -255,8 +258,8 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
           <h2 class="sr-only" id="events">{heading.events}</h2>
           <LatestEvents client:visible events={latestEvents} />
           {config.sections.includes('military') && <><h2 class="sr-only" id="military">{heading.military}</h2><MilitaryTabs client:visible strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} langs={militaryLangs} locale={locale} /></>}
-          {config.sections.includes('casualties') && <><h2 class="sr-only" id="casualties">{heading.casualties}</h2><CasualtyTable casualties={data.casualties} locale={locale} english={englishSection.casualties} /></>}
-          {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} locale={locale} english={englishSection.econ} /></>}
+          {config.sections.includes('casualties') && <><h2 class="sr-only" id="casualties">{heading.casualties}</h2><CasualtyTable casualties={data.casualties} live={live} locale={locale} english={englishSection.casualties} /></>}
+          {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} live={live} locale={locale} english={englishSection.econ} /></>}
           {config.sections.includes('claims') && <><h2 class="sr-only" id="claims">{heading.claims}</h2><ClaimsMatrix claims={data.claims} locale={locale} english={englishSection.claims} /></>}
           {config.sections.includes('political') && <><h2 class="sr-only" id="political">{heading.political}</h2><PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale={locale} english={englishSection.political} trackerSlug={config.slug} /></>}
           {config.sections.includes('timeline') && <><h2 class="sr-only" id="timeline">{heading.timeline}</h2><TimelineSectionLoader client:visible dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} /></>}
