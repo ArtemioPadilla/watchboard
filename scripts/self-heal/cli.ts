@@ -112,8 +112,8 @@ export async function writeRepairContext(gh: Gh, a: PlannedAction, failure: Fail
   let excerpt = '(log not available)';
   if (runId) {
     try {
-      const { log } = await fetchFailedJob(gh, runId);
-      if (log) excerpt = failingStepExcerpt(log, 150).join('\n').slice(-12_000);
+      const { job, log } = await fetchFailedJob(gh, runId);
+      if (log) excerpt = failingStepExcerpt(log, 150, job?.steps?.find((s) => s.conclusion === 'failure')).join('\n').slice(-12_000);
     } catch (err) {
       gh.log(`::warning::self-heal: repair log not readable: ${String(err)}`);
     }

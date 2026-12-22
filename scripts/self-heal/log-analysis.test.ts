@@ -39,6 +39,23 @@ describe('failingStepExcerpt / firstErrorLine', () => {
     expect(firstErrorLine(ex)).toBe('Schema validation failed for tracker data files');
   });
 
+  // Run 50818801661, 2026-12-21, abridged: the linter is continue-on-error, so
+  // its exit marker is in the log although the job did not fail there.
+  it('looks only in the seconds of the step that failed, not at an earlier step that may fail', () => {
+    const night = [
+      '2026-12-21T14:37:15.0000000Z ##[group]Run npx tsx scripts/lint-new-events.ts',
+      '2026-12-21T14:37:16.0000000Z ##[error]trackers/haiti-collapse: duplicate',
+      '2026-12-21T14:37:16.7169608Z ##[error]Process completed with exit code 1.',
+      '2026-12-21T14:38:21.2410561Z ##[group]Run if [ "$PUSH_OUTCOME" = "success" ]; then',
+      '2026-12-21T14:38:21.2536085Z ##[error]Nightly data not committed: trackers/nato-us-tensions/data/meta.json:6 (invalid JSON)',
+      '2026-12-21T14:38:21.2540961Z ##[error]Process completed with exit code 1.',
+    ].join('\n');
+    const step = { started_at: '2026-12-21T14:38:21Z', completed_at: '2026-12-21T14:38:21Z' };
+    expect(firstErrorLine(failingStepExcerpt(night, 150, step))).toContain('nato-us-tensions/data/meta.json:6');
+    // Without the times, the old behaviour.
+    expect(firstErrorLine(failingStepExcerpt(night))).toContain('haiti-collapse');
+  });
+
   it('returns nothing for a log with no error', () => {
     expect(failingStepExcerpt(log(['##[group]Run echo ok', 'ok']))).toEqual([]);
   });

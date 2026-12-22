@@ -7,7 +7,11 @@
  *                       `##[group]Run …` before the first `##[error]Process
  *                       completed with exit code N` (the marker GitHub prints
  *                       when a step fails) down to that marker. Timestamps and
- *                       ANSI colour codes stripped.
+ *                       ANSI colour codes stripped. A continue-on-error step
+ *                       prints the same marker without failing the job, so
+ *                       with the failed step's times (`StepWindow`) only its
+ *                       own seconds are searched: on 2026-12-21 the watchdog
+ *                       blamed a linter for a night lost to a missing quote.
  *   firstErrorLine      the first `##[error]` of that step that is not the exit
  *                       code marker, else the last plain line before it.
  *   normaliseError      the error line with times, SHAs, numbers and long
@@ -37,10 +41,30 @@ export function cleanLines(log: string): string[] {
   return log.split(/\r?\n/).map((l) => l.replace(TS_PREFIX, '').replace(ANSI, '').replace(/\s+$/, ''));
 }
 
+/** When the failed step ran, as the jobs API gives it (whole seconds). */
+export interface StepWindow {
+  started_at?: string | null;
+  completed_at?: string | null;
+}
+
+/** Index of the exit marker printed while the failed step ran, or -1. */
+function markerInWindow(log: string, lines: string[], step?: StepWindow): number {
+  const from = Date.parse(step?.started_at ?? '');
+  const to = Date.parse(step?.completed_at ?? '');
+  if (Number.isNaN(from) || Number.isNaN(to)) return -1;
+  const raw = log.split(/\r?\n/);
+  return lines.findIndex((l, i) => {
+    if (!EXIT_MARKER.test(l)) return false;
+    const at = Date.parse(raw[i].slice(0, raw[i].indexOf(' ')).replace(/(\.\d{3})\d+Z$/, '$1Z'));
+    return at >= from && at < to + 1000;
+  });
+}
+
 /** Lines of the step that failed (see the header). Empty when the log has no error at all. */
-export function failingStepExcerpt(log: string, maxLines = 150): string[] {
+export function failingStepExcerpt(log: string, maxLines = 150, window?: StepWindow): string[] {
   const lines = cleanLines(log);
-  let end = lines.findIndex((l) => EXIT_MARKER.test(l));
+  let end = markerInWindow(log, lines, window);
+  if (end < 0) end = lines.findIndex((l) => EXIT_MARKER.test(l));
   if (end < 0) end = lines.findIndex((l) => l.startsWith('##[error]'));
   if (end < 0) return [];
   let start = end;

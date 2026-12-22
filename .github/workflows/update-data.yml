@@ -847,6 +847,15 @@ jobs:
           retention-days: 1
           if-no-files-found: ignore
 
+      - name: Repair JSON slips
+        # A missing quote or comma with one reading is fixed here, before the
+        # steps below read the files; finalize repairs or holds back the rest.
+        if: success()
+        continue-on-error: true
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: npx tsx scripts/ci/hold-broken-trackers.ts json --tracker "$SLUG" --repair-only
+
       - name: Stamp update-log
         # The prompt used to ask the agent to write update-log.json, and it
         # usually did not: the 2026-08-09 catch-up recovered real events for 23
@@ -974,6 +983,9 @@ jobs:
     # ~10-15 min on its own, then social-queue generation adds 1-3 min. Giving
     # 45 min of headroom so the rare slow run doesn't get killed mid-push.
     timeout-minutes: 45
+    outputs:
+      # Why nothing was committed, for notify-failure (empty on a good night).
+      cause: ${{ steps.held_all.outputs.cause }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1023,6 +1035,17 @@ jobs:
             CHANGED=true
           done
           echo "changed=$CHANGED" >> $GITHUB_OUTPUT
+
+      - name: Validate JSON syntax
+        id: json_check
+        # One broken file costs its tracker one night, not every tracker's
+        # data (scripts/ci/hold-broken-trackers.ts). On 2026-12-21 a missing
+        # quote in nato-us-tensions/data/meta.json held back 53 trackers
+        # (#761). A slip with one reading is repaired; a tracker that still
+        # has a broken file goes back to main whole and is due again tomorrow.
+        # First thing after the merge, so every step below reads valid files;
+        # `valid` is false only if main itself holds a broken file.
+        run: npx tsx scripts/ci/hold-broken-trackers.ts json --held-dir /tmp/held
 
       - name: Download activity pulse decision
         if: ${{ !cancelled() && needs.resolve.result == 'success' }}
@@ -1079,23 +1102,6 @@ jobs:
           else
             echo "changed=true" >> $GITHUB_OUTPUT
             echo "Changes detected"
-          fi
-
-      - name: Validate JSON syntax
-        id: json_check
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          invalid=0
-          while IFS= read -r f; do
-            if ! node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" 2>/dev/null; then
-              echo "INVALID JSON: $f"
-              invalid=$((invalid + 1))
-            fi
-          done < <(find trackers -name '*.json' -path '*/data/*' -type f ! -name 'review-manifest.json')
-          if [ "$invalid" -gt 0 ]; then
-            echo "valid=false" >> $GITHUB_OUTPUT
-          else
-            echo "valid=true" >> $GITHUB_OUTPUT
           fi
 
       - name: Normalise event enums
@@ -1555,12 +1561,44 @@ jobs:
           echo "valid=$( [ "$AFTER" -eq 0 ] && echo true || echo false )" >> $GITHUB_OUTPUT
           echo "error_count=$AFTER" >> $GITHUB_OUTPUT
 
+      - name: Hold back the trackers that still fail
+        id: hold_schema
+        # The fix agent had its turn (or could not run: no quota, a crash) and
+        # something still fails Zod. Only the trackers that fail go back to
+        # main; the others are committed.
+        if: steps.validate.outputs.valid == 'false' && steps.revalidate.outputs.valid != 'true'
+        run: npx tsx scripts/ci/hold-broken-trackers.ts schema --held-dir /tmp/held
+
+      - name: Keep what was held back
+        # What those trackers had written, for whoever wants to recover it.
+        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '') }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: held-trackers
+          path: /tmp/held/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Alert about held trackers
+        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '') }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
+          CAUSE_JSON: ${{ steps.json_check.outputs.cause }}
+          CAUSE_SCHEMA: ${{ steps.hold_schema.outputs.cause }}
+        run: |
+          bash scripts/ci/ops-alert.sh "⚠️ Nightly: held back $(echo "$HELD" | xargs) (the other trackers go on). ${CAUSE_JSON} ${CAUSE_SCHEMA} Their data is in this run's held-trackers artifact; they are due again tomorrow."
+
       - name: Build gate (catch runtime errors Zod misses)
         id: build_check
         if: |
           steps.changes.outputs.changed == 'true' && (
             steps.validate.outputs.valid == 'true' ||
-            steps.revalidate.outputs.valid == 'true'
+            steps.revalidate.outputs.valid == 'true' ||
+            steps.hold_schema.outputs.valid == 'true'
           )
         run: |
           # Capture exit code explicitly — piping through `tail` (the old form)
@@ -1853,6 +1891,8 @@ jobs:
         env:
           VALIDATE_VALID: ${{ steps.validate.outputs.valid }}
           REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid }}
+          HOLD_VALID: ${{ steps.hold_schema.outputs.valid }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
           VALIDATE_ERRORS: ${{ steps.validate.outputs.error_count || 0 }}
           REVALIDATE_ERRORS: ${{ steps.revalidate.outputs.error_count || 0 }}
           RESOLVED_SLUGS: ${{ needs.resolve.outputs.slugs || '' }}
@@ -1860,7 +1900,7 @@ jobs:
           TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           FILENAME=$(echo "$TIMESTAMP" | sed 's/:/-/g')
 
-          if [ "$VALIDATE_VALID" = "true" ] || [ "$REVALIDATE_VALID" = "true" ]; then
+          if [ "$VALIDATE_VALID" = "true" ] || [ "$REVALIDATE_VALID" = "true" ] || [ "$HOLD_VALID" = "true" ]; then
             STATUS="success"
           else
             STATUS="failure"
@@ -1913,6 +1953,8 @@ jobs:
               trigger: '$TRIGGER',
               pipeline: 'nightly',
               trackersResolved: $SLUGS_JSON,
+              // Trackers whose files did not pass: left as they were on main.
+              ...(process.env.HELD.trim() ? { heldTrackers: process.env.HELD.trim().split(/\s+/) } : {}),
               validation: {
                 jsonValid: ${{ steps.json_check.outputs.valid == 'true' || 'false' }},
                 schemaValid: ${{ steps.validate.outputs.valid == 'true' || 'false' }},
@@ -2202,7 +2244,7 @@ jobs:
             exit 0
           fi
           TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          STATUS="${{ steps.validate.outputs.valid == 'true' && 'success' || (steps.revalidate.outputs.valid == 'true' && 'success' || 'failure') }}"
+          STATUS="${{ steps.validate.outputs.valid == 'true' && 'success' || ((steps.revalidate.outputs.valid == 'true' || steps.hold_schema.outputs.valid == 'true') && 'success' || 'failure') }}"
           git commit -m "chore(metrics): ingestion run $TIMESTAMP [$STATUS]"
           # Tracker changes left in the tree (data commit skipped or dropped
           # above) are not part of any commit; the run's artifacts keep them.
@@ -2248,6 +2290,7 @@ jobs:
           SCHEMA_VALID: ${{ steps.validate.outputs.valid || 'skipped' }}
           FIX_OUTCOME: ${{ steps.fix_agent.outcome || 'skipped' }}
           REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid || 'skipped' }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
         run: |
           echo "## Nightly Data Update Report" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
@@ -2258,6 +2301,7 @@ jobs:
           echo "**Schema valid**: ${SCHEMA_VALID}" >> $GITHUB_STEP_SUMMARY
           echo "**Fix agent**: ${FIX_OUTCOME}" >> $GITHUB_STEP_SUMMARY
           echo "**Valid after fix**: ${REVALIDATE_VALID}" >> $GITHUB_STEP_SUMMARY
+          echo "**Held back**: $(echo "${HELD}" | xargs | sed 's/^$/none/')" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Data Inventory" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
@@ -2277,6 +2321,7 @@ jobs:
           done
 
       - name: Fail when the night's data was held back
+        id: held_all
         # Invalid JSON, a Zod failure the fix agent could not repair, a
         # crashed validator or a failed build gate all skip the data commit
         # without failing a step, so the run went green with nothing on main
@@ -2290,11 +2335,17 @@ jobs:
           FIX_OUTCOME: ${{ steps.fix_agent.outcome || 'skipped' }}
           REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid || 'skipped' }}
           BUILD_OK: ${{ steps.build_check.outputs.build_ok || 'skipped' }}
+          CAUSE: ${{ steps.hold_schema.outputs.cause || steps.json_check.outputs.cause }}
         run: |
           if [ "$PUSH_OUTCOME" = "success" ]; then
             echo "Data commit pushed"
             exit 0
           fi
+          # The first ::error:: of the failing step is what the watchdog and
+          # the alert repeat, so it names the file and line when there is one.
+          [ -z "$CAUSE" ] && [ "$BUILD_OK" = "false" ] && CAUSE="the build gate failed (see 'Build gate')"
+          echo "cause=${CAUSE:-see the step summary}" >> "$GITHUB_OUTPUT"
+          [ -n "$CAUSE" ] && echo "::error::Nightly data not committed: ${CAUSE}"
           echo "::error::Tracker changes were not committed (data push: ${PUSH_OUTCOME:-skipped}; JSON valid: ${JSON_VALID}; schema valid: ${SCHEMA_VALID}; fix agent: ${FIX_OUTCOME}; valid after fix: ${REVALIDATE_VALID}; build ok: ${BUILD_OK}). The night's data is only in this run's artifacts."
           exit 1
 
@@ -2322,6 +2373,7 @@ jobs:
           RESOLVE_RESULT: ${{ needs.resolve.result }}
           UPDATE_RESULT: ${{ needs.update.result }}
           FINALIZE_RESULT: ${{ needs.finalize.result }}
+          CAUSE: ${{ needs.finalize.outputs.cause }}
         run: |
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
             echo "TELEGRAM_BOT_TOKEN/CHAT_ID missing; skipping Telegram alert"
@@ -2335,7 +2387,7 @@ jobs:
           [ "$FINALIZE_RESULT" = "failure" ] && FAILED="$FAILED finalize"
           FAILED=$(echo "$FAILED" | xargs)
           [ -z "$FAILED" ] && FAILED="unknown"
-          TEXT=$(printf '🚨 Nightly Data Update FAILED\nJob(s): %s\nSHA: %s\n%s' "$FAILED" "$SHA_SHORT" "$RUN_URL")
+          TEXT=$(printf '🚨 Nightly Data Update FAILED\nJob(s): %s\nCause: %s\nSHA: %s\n%s' "$FAILED" "${CAUSE:-see the run}" "$SHA_SHORT" "$RUN_URL")
           PAYLOAD=$(jq -n --arg c "$TELEGRAM_CHAT_ID" --arg t "$TEXT" \
             '{chat_id: $c, text: $t, disable_web_page_preview: false}')
           curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
@@ -2345,6 +2397,7 @@ jobs:
       - name: Create failure issue (if not already open)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CAUSE: ${{ needs.finalize.outputs.cause || 'see the run' }}
         run: |
           TODAY=$(date -u +%Y-%m-%d)
           TITLE="⚠️ Nightly Data Update failed — $TODAY"
@@ -2366,7 +2419,7 @@ jobs:
             curl --fail-with-body -s -X POST -H "Authorization: token $GITHUB_TOKEN" \
               -H "Accept: application/vnd.github.v3+json" \
               "https://api.github.com/repos/${{ github.repository }}/issues/$EXISTING/comments" \
-              -d "$(node -e "console.log(JSON.stringify({body: 'Failed again on $TODAY.\\n\\nRun: $RUN_URL'}))")"
+              -d "$(node -e "console.log(JSON.stringify({body: 'Failed again on $TODAY.\\n\\nCause: ' + process.env.CAUSE + '\\n\\nRun: $RUN_URL'}))")"
           else
             echo "Creating new failure issue"
             curl --fail-with-body -s -X POST -H "Authorization: token $GITHUB_TOKEN" \
@@ -2374,7 +2427,7 @@ jobs:
               "https://api.github.com/repos/${{ github.repository }}/issues" \
               -d "$(node -e "console.log(JSON.stringify({
                 title: '$TITLE',
-                body: 'The Nightly Data Update workflow failed on $TODAY.\\n\\n**Run:** $RUN_URL\\n\\nDigests may be stale. The deploy workflow will use \`ensure-digests.ts\` as a fallback, but the root cause should be investigated.',
+                body: 'The Nightly Data Update workflow failed on $TODAY.\\n\\n**Cause:** ' + process.env.CAUSE + '\\n\\n**Run:** $RUN_URL\\n\\nDigests may be stale. The deploy workflow will use \`ensure-digests.ts\` as a fallback, but the root cause should be investigated.',
                 labels: ['bug', 'automation']
               }))")"
           fi

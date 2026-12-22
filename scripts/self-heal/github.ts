@@ -107,7 +107,7 @@ interface ApiJob {
   name: string;
   conclusion: string | null;
   completed_at: string | null;
-  steps?: { name: string; conclusion: string | null; number: number }[];
+  steps?: { name: string; conclusion: string | null; number: number; started_at?: string | null; completed_at?: string | null }[];
 }
 
 /** The job that failed first, notify-* jobs last (they fail because something else did). */
@@ -125,8 +125,9 @@ export function analyseFailure(workflow: string, run: RunInfo, job: ApiJob | und
     const error = run.conclusion === 'startup_failure' ? 'the workflow did not start (startup_failure: invalid workflow file?)' : 'no failed job found';
     return { runId: run.id, at: run.updatedAt, job: '-', step: '-', error, signature: `${workflow}|-|-|${error}`, transient: false, doNotRerun: false };
   }
-  const step = job.steps?.find((s) => s.conclusion === 'failure')?.name ?? (job.conclusion === 'timed_out' ? '(timed out)' : '(no failed step)');
-  const excerpt = log ? failingStepExcerpt(log) : [];
+  const failedStep = job.steps?.find((s) => s.conclusion === 'failure');
+  const step = failedStep?.name ?? (job.conclusion === 'timed_out' ? '(timed out)' : '(no failed step)');
+  const excerpt = log ? failingStepExcerpt(log, 150, failedStep) : [];
   const error = (excerpt.length ? firstErrorLine(excerpt) : '') || (job.conclusion === 'timed_out' ? 'job timed out' : 'log not available');
   return {
     runId: run.id,
