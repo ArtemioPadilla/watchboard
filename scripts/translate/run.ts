@@ -28,12 +28,26 @@ import {
   type StringTable,
   type TableItem,
 } from './string-table.js';
+import { namedThreads } from '../../src/lib/ontology/threads-node.js';
 import { audienceRank, readAudienceConfigs, readBehindDays, readTraffic } from './priority.js';
 import { readFrontFailures, recordFrontRun, writeFrontFailures, type FrontFailure } from './front-failures.js';
+
+/** tracker → ids of its events told in a published storyline. Only Spanish has those pages. */
+function storylineEvents(root: string, locale: string): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  if (locale !== 'es') return out;
+  for (const key of namedThreads(root).flatMap((t) => t.events)) {
+    const at = key.indexOf('/');
+    const slug = key.slice(0, at);
+    (out.get(slug) ?? out.set(slug, new Set()).get(slug)!).add(key.slice(at + 1));
+  }
+  return out;
+}
 
 /** Every pending English file of these trackers, parsed. Unparseable English is skipped (the validator would reject it). */
 export function loadPending(trackersDir: string, slugs: string[], locale: string): PendingFile[] {
   const out: PendingFile[] = [];
+  const storyline = storylineEvents(dirname(trackersDir), locale);
   for (const slug of slugs) {
     const dir = join(trackersDir, slug);
     for (const rel of pendingFiles(dir, locale)) {
@@ -45,7 +59,7 @@ export function loadPending(trackersDir: string, slugs: string[], locale: string
       } catch {
         continue;
       }
-      out.push({ slug, rel, patterns: FIELD_SPECS[spec].map((f) => f.path), data, missing: !existsSync(join(dir, `data-${locale}`, rel)) });
+      out.push({ slug, rel, patterns: FIELD_SPECS[spec].map((f) => f.path), data, missing: !existsSync(join(dir, `data-${locale}`, rel)), storyline: storyline.get(slug) });
     }
   }
   return out;

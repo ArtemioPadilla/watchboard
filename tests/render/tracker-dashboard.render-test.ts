@@ -108,7 +108,9 @@ describe(`/${SLUG}/ in every locale`, () => {
       const main = page.slice(page.indexOf('<main'));
       const at = (id: string) => main.indexOf(`id="${id}"`);
       const present = FRAME_ORDER.conflict.map((s) => SECTION_ANCHOR[s]).filter((id) => at(id) >= 0);
-      expect(present, 'iran-conflict has every section').toHaveLength(TOPIC_SECTIONS.length);
+      // Storylines are told in English and Spanish only (plan 5.2).
+      const told = TOPIC_SECTIONS.filter((s) => s !== 'storylines' || locale === 'en' || locale === 'es');
+      expect([...present].sort(), 'iran-conflict has every section').toEqual(told.map((s) => SECTION_ANCHOR[s]).sort());
       expect(present.map(at)).toEqual([...present.map(at)].sort((a, b) => a - b));
       expect(at('top')).toBeLessThan(at(SECTION_ANCHOR.latest));
       // The bar links exactly the sections the page has, in the same order.

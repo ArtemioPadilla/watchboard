@@ -43,11 +43,12 @@ import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { eventActors, eventEntitiesJsonLd, pageGraph } from '../../lib/ontology/page-graph';
 import { officesHeld } from '../../lib/ontology/statements-node';
 import { tierClass } from '../../lib/tier-utils';
+import { STORYLINE_TEXT } from '../../lib/storylines';
 import { TRACKER_NAMES_ES } from '../../lib/tracker-names-es';
 
 interface Props extends EventPageProps { locale?: EventLocale }
 
-const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], story = { before: [], after: [] }, place, why, meta, locale = 'en' } = Astro.props;
+const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], story = { before: [], after: [] }, storyline, place, why, meta, locale = 'en' } = Astro.props;
 const w = EVENT_TEXT[locale];
 // What the files keep in English only: captions and the note on the sources.
 const english = locale === 'en' ? undefined : 'en';
@@ -325,6 +326,9 @@ const pageDescription = eventMetaDescription(event.detail);
 
         {before.length + after.length > 0 && (
           <section class="event-story" aria-label={hasStory ? `${w.before} · ${w.next}` : topic} data-story={hasStory ? 'linked' : 'by-date'} data-testid="event-story">
+            {storyline && (
+              <p class="story-line" data-testid="event-storyline">{STORYLINE_TEXT[locale].at(storyline.n, storyline.of)}{' '}<a href={storyline.href}>{storyline.title}</a></p>
+            )}
             {before.length > 0 && <Fragment>
               <h2 class="block-heading">{hasStory ? w.before : w.earlier(topic)}</h2>
               <ol class="story-list">
@@ -587,6 +591,8 @@ const pageDescription = eventMetaDescription(event.detail);
   .event-story { position: relative; margin-bottom: 1.5rem; padding-left: 1.25rem; }
   .event-story::before { content: ''; position: absolute; left: 4px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--border-light); }
   .event-story .block-heading { margin-top: 0; }
+  .story-line { margin: 0 0 1.25rem; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+  .story-line a { color: var(--accent-amber); font-weight: 600; text-underline-offset: 3px; }
   .story-list { list-style: none; margin: 0 0 0.5rem; padding: 0; }
   .story-step { position: relative; display: block; padding: 0.4rem 0; text-decoration: none; }
   .story-step::before, .story-now::before { content: ''; position: absolute; left: -1.25rem; top: 0.85rem; width: 6px; height: 6px; margin-left: 2px; border-radius: 50%; background: var(--text-muted); }

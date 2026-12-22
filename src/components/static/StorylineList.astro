@@ -1,0 +1,26 @@
+---
+/** Storylines as rows: title, what it is about, how many steps and when the last one was. */
+import type { StorylineRow } from '../../lib/storylines';
+
+interface Props { rows: StorylineRow[]; level?: 'h2' | 'h3'; topics?: boolean }
+const { rows, level: Heading = 'h3', topics = false } = Astro.props;
+---
+<ul class="sl-list">
+  {rows.map((r) => (
+    <li data-storyline={r.id}>
+      <Heading><a href={r.href}>{r.title}</a></Heading>
+      <p>{r.intro}</p>
+      <small>{r.when}{topics && ` · ${r.topics.slice(0, 4).join(', ')}`}</small>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sl-list { list-style: none; margin: 0; padding: 0; }
+  .sl-list li { padding: 1rem 0 1.1rem; border-top: 1px solid var(--border); }
+  .sl-list h2, .sl-list h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+  .sl-list a { color: var(--text-primary); text-decoration: none; }
+  .sl-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .sl-list p { max-width: 65ch; margin: 0.4rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--text-secondary); }
+  .sl-list small { display: block; margin-top: 0.45rem; font-size: 0.875rem; color: var(--text-muted); }
+</style>

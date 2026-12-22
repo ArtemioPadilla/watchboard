@@ -44,6 +44,7 @@ const label = {
   context: es ? 'Todo el contexto' : 'Full context',
   event: es ? 'El hecho, en inglés' : 'The event',
   also: es ? 'También en' : 'Also in',
+  storyline: (n: number) => (es ? `La historia en ${n} pasos` : `The story in ${n} steps`),
   next: es ? 'Qué viene' : 'What comes next',
   end: es ? 'Eso es todo por hoy.' : "That's all for today.",
   archive: es ? 'Todas las ediciones' : 'Every edition',
@@ -93,6 +94,7 @@ const label = {
         <p class="ed-more">
           <a href={s.tracker.href}>{label.context}: {s.tracker.name}</a>
           {s.eventHref && <a href={s.eventHref} hreflang="en">{label.event}</a>}
+          {s.storyline && <a href={s.storyline.href}>{label.storyline(s.storyline.steps)}: {s.storyline.title}</a>}
           {s.alsoIn.map((a) => <a href={a.href}>{label.also} {a.name}</a>)}
         </p>
       </li>

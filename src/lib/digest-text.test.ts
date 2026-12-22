@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRunSentence, readerDigests, readerDigestText, footerNoteText } from './digest-text';
+import { isRunSentence, readerDigests, readerDigestText, footerNoteText, splitSentences } from './digest-text';
 
 // Sentences written by the nightly between August and December 2026.
 const ABOUT_THE_RUN = [
@@ -74,5 +74,12 @@ describe('footerNoteText', () => {
     expect(footerNoteText('Datos actualizados el 2026-08-31. Las fuentes incluyen CENTCOM.')).toBe('Las fuentes incluyen CENTCOM.');
     expect(footerNoteText('Dados atualizados em 31/08/2026. As fontes incluem CENTCOM.')).toBe('As fontes incluem CENTCOM.');
     expect(footerNoteText('Sources: AP, BBC.')).toBe('Sources: AP, BBC.');
+  });
+});
+
+describe('splitSentences', () => {
+  it('an abbreviation does not end a sentence', () => {
+    expect(splitSentences('El presidente de EE. UU. viaja a Miami. Vuelve el lunes.')).toEqual(['El presidente de EE. UU. viaja a Miami.', 'Vuelve el lunes.']);
+    expect(splitSentences('Gen. Smith spoke. He left.')).toEqual(['Gen. Smith spoke.', 'He left.']);
   });
 });

@@ -382,6 +382,17 @@ describe('entity pages (ontology ON-10)', () => {
   });
 });
 
+describe('storylines (plan 5.2)', () => {
+  it('have an address in each language and the day of their last step', () => {
+    expect(splitLocale('/es/hilos/reko-diq-mine-attack/')).toEqual({ locale: 'es', path: '/storylines/reko-diq-mine-attack/' });
+    expect(routeLocales('/storylines/reko-diq-mine-attack/', new Set(['iran-conflict']))).toEqual(['en', 'es']);
+    const idx = { ...IDX, storylines: new Map([['a', '2026-12-01'], ['b', '2026-12-04']]) };
+    expect(sitemapLastmod(`${SITE}/es/hilos/a/`, '/', idx, NOW)).toBe('2026-12-01');
+    expect(sitemapLastmod(`${SITE}/storylines/`, '/', idx, NOW)).toBe('2026-12-04');
+    expect(sitemapLastmod(`${SITE}/storylines/`, '/', IDX, NOW)).toBeUndefined();
+  });
+});
+
 describe('the daily edition (plan 1.3)', () => {
   it('is one page in two languages with an address in each', () => {
     expect(splitLocale('/es/hoy/2026-12-22/')).toEqual({ locale: 'es', path: '/today/2026-12-22/' });

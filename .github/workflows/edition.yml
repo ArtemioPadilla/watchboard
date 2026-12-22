@@ -6,7 +6,12 @@ name: Daily edition
 # scripts/edition/judge.ts decides what of that is kept. If the session fails
 # the edition goes out with the events' own text.
 #
-# Only writer of public/_edition/ (tests/ci/edition-workflow.test.ts).
+# The same session names the stories several topics share (plan 5.2): a rule
+# finds them and follows them (build-threads.ts), and nobody sees one until it
+# has a name that passed the same judge.
+#
+# Only writer of public/_edition/ and ontology/threads.json
+# (tests/ci/edition-workflow.test.ts).
 # It does not wait for the nightly (14:00 UTC): the heavy scan files events
 # around the clock, and a morning edition has to be there in the morning.
 on:
@@ -45,6 +50,22 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Before the edition, whose session names what this finds. A failure
+      # costs the storylines a day, never the edition.
+      - name: Follow the storylines
+        id: storylines
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npx tsx scripts/ontology/build-threads.ts | tee "$RUNNER_TEMP/storylines.txt"
+          { echo '### Storylines followed'; echo; echo '```'; cat "$RUNNER_TEMP/storylines.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Put back the storylines a failed run left half written
+        if: steps.storylines.outcome == 'failure'
+        run: |
+          echo "::warning::The storylines were not followed today; see the step above"
+          git checkout -- ontology/threads.json
 
       - name: Choose the stories
         id: plan
@@ -127,9 +148,9 @@ jobs:
             bash scripts/ci/ops-alert.sh "🗞️ Today's edition goes out without its Spanish and its 'why it matters': the session wrote nothing (${quota:-quota unknown})."
           fi
 
-      - name: Commit the edition
+      # Also on a day without an edition: the storylines move every day.
+      - name: Commit the edition and the storylines
         id: push
-        if: steps.plan.outputs.skip != 'true'
         env:
           DATE: ${{ steps.plan.outputs.date }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -142,7 +163,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # claude-code-action points git at its own token and revokes it when it ends.
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add "public/_edition/$DATE.json"
+          git add ontology/threads.json
+          if [ -f "public/_edition/$DATE.json" ]; then git add "public/_edition/$DATE.json"; fi
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "chore(edition): $DATE"
           bash scripts/ci/push-state.sh "edition-$DATE" 5

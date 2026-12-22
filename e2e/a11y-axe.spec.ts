@@ -70,6 +70,8 @@ const PAGES: PageSpec[] = [
   { id: 'today', path: './today/' },
   { id: 'today-mobile', path: './es/hoy/', mobile: true },
   { id: 'topics', path: './topics/' },
+  // A story several topics share (plan 5.2).
+  { id: 'storyline-mobile', path: './es/hilos/reko-diq-mine-attack/', mobile: true },
 ];
 
 function readBaseline(): AxeBaseline {

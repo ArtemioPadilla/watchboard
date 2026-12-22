@@ -13,6 +13,7 @@ import { coverageMethodNumbers } from '../../lib/coverage/coverage-node';
 import { MATCH_RULES } from '../../lib/coverage/cluster';
 import { MIN_OUTLETS, MIN_RATED_OUTLETS } from '../../lib/coverage/perspectives';
 import * as EDITION from '../../lib/edition';
+import * as THREADS from '../../lib/ontology/threads';
 import { correctionsPath, disclosureLabel, methodologyLabel } from '../../lib/ai-disclosure';
 
 interface Props {
@@ -60,6 +61,7 @@ const cov = coverageMethodNumbers();
     <a href="#tiers">{es ? 'Tiers de fuentes' : 'Source tiers'}</a>
     <a href="#unverified">{es ? '"Sin verificar"' : '"Unverified"'}</a>
     <a href="#daily-edition">{es ? 'La edición del día' : 'The daily edition'}</a>
+    <a href="#storylines">{es ? 'Los hilos' : 'Storylines'}</a>
     <a href="#limits">{es ? 'Límites conocidos' : 'Known limits'}</a>
     <a href="#report">{es ? 'Reportar un error' : 'Report an error'}</a>
   </nav>
@@ -362,6 +364,37 @@ const cov = coverageMethodNumbers();
         <p>
           Headline and text are the event's own. AI writes the Spanish version, "Why it matters" and the dates ahead. An automatic check
           removes every line with a figure, a proper name or a "first" that is not in the material it was given.
+        </p>
+      </>
+    )}
+  </section>
+
+  <section id="storylines">
+    <h2>{es ? 'Cómo se arma un hilo' : 'How a storyline is put together'}</h2>
+    {es ? (
+      <>
+        <p>
+          Un <a href={`${basePath}es/hilos/`}>hilo</a> es una historia que cuentan varios temas a la vez. Una regla la encuentra: un nombre
+          que casi nadie usaba aparece de pronto en los hechos de dos temas o más, y esos hechos comparten además otros nombres y palabras de
+          sus titulares. Se publica con {THREADS.MIN_STEPS} pasos o más. Los eventos que cuentan lo mismo son un solo paso.
+        </p>
+        <p>
+          El título y la entrada los escribe la IA que prepara la edición del día, que también saca los hechos que no son de esa historia; el
+          mismo control automático quita lo que no esté en los eventos. Los primeros 38 se leyeron uno por uno. Que un paso siga a otro no
+          significa que uno haya causado el otro: el orden es el de los días. Un hilo crece durante {THREADS.OPEN_DAYS} días después de su último paso.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          A <a href={`${basePath}storylines/`}>storyline</a> is a story that several topics tell at once. A rule finds it: a name hardly anyone
+          used shows up in the events of two topics or more, and those events also share other names and words of their headlines. It is
+          published with {THREADS.MIN_STEPS} steps or more. Events that tell the same fact are one step.
+        </p>
+        <p>
+          The title and the opening are written by the AI that prepares the daily edition, which also takes out events that are not part of that
+          story; the same automatic check removes what the events do not say. The first 38 were read one by one. That a step follows another
+          does not mean one caused the other: the order is that of the days. A storyline grows for {THREADS.OPEN_DAYS} days after its last step.
         </p>
       </>
     )}

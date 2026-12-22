@@ -72,6 +72,13 @@ const FAMILIES: Family[] = [
     },
     workflows: ['metrics-daily.yml'],
   },
+  {
+    family: 'ontology/threads.json',
+    marker: /ontology\/threads\.json|THREADS_FILE|writeThreads/,
+    writers: ['scripts/ontology/build-threads.ts'], // writeThreads, also for the edition's finish step
+    readers: { 'scripts/edition/cli.ts': 'names and updates storylines through writeThreads; writes the edition' },
+    workflows: ['edition.yml'],
+  },
 ];
 
 function files(dir: string, out: string[] = []): string[] {

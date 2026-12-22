@@ -3,6 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadTopicRows } from '../../lib/topics-node';
 import { searchable, topicGroups } from '../../lib/topics-page';
+import { storylinePath } from '../../lib/storylines';
 import { domainName, formatShortDate } from '../../i18n/translations';
 
 interface Props { locale: 'en' | 'es' }
@@ -28,6 +29,7 @@ const groupName = (id: string): string =>
     <p class="tp-lede">
       {es ? `${live} historias abiertas y ${closed} que ya terminaron. Cada una guarda su cronología, sus cifras y sus fuentes.`
         : `${live} open stories and ${closed} that have ended. Each keeps its timeline, its figures and its sources.`}
+      {' '}<a href={storylinePath(locale, base)}>{es ? 'Los hilos' : 'Storylines'}</a>{es ? ' cuentan en orden las que cruzan varios temas.' : ' tell in order the ones that cross several topics.'}
     </p>
     <div class="tp-filter" data-topic-filter hidden>
       <label for="topic-q">{es ? 'Filtrar por nombre' : 'Filter by name'}</label>
@@ -65,6 +67,7 @@ const groupName = (id: string): string =>
 <style>
   .tp { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
   .tp h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1.05; }
+  .tp-lede a { color: var(--accent-blue); text-underline-offset: 3px; }
   .tp-lede { margin: 12px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
   .tp-filter { margin: 24px 0 0; }
   .tp-filter label { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--text-secondary); }

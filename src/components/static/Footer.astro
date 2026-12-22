@@ -41,6 +41,8 @@ const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://git
       <span class="footer-sep">&middot;</span>
       <a href={`${basePath}feeds/`} title="All RSS feeds + OPML/JSON indexes"><span data-i18n data-es="Todas las fuentes" data-fr="Tous les flux" data-pt="Todos os feeds">All Feeds</span></a>
       <span class="footer-sep">&middot;</span>
+      <a href={pageLocale === 'es' ? `${basePath}es/hilos/` : `${basePath}storylines/`} data-footer-link="storylines"><span data-i18n data-es="Hilos" data-fr="Fils" data-pt="Fios">Storylines</span></a>
+      <span class="footer-sep">&middot;</span>
       <a href={methodologyHref} data-footer-link="methodology"><span data-i18n data-es="Metodología" data-fr="Méthodologie" data-pt="Metodologia">Methodology</span></a>
       <span class="footer-sep">&middot;</span>
       <a href={correctionsHref} data-footer-link="corrections"><span data-i18n data-es="Correcciones" data-fr="Corrections" data-pt="Correções">Corrections</span></a>
