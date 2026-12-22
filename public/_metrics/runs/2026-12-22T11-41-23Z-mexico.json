@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T11:41:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mexico"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.eltiempo.com/mundo/mexico/un-motin-durante-una-inspeccion-policial-en-una-carcel-de-acapulco-en-el-sur-de-mexico-deja-al-menos-un-muerto-32-heridos-y-dos-presos-profugos-3611120",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
