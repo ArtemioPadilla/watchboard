@@ -1,15 +1,15 @@
 {
  "version": 1,
- "generatedAt": "2026-12-22T05:31:22.958Z",
+ "generatedAt": "2026-12-22T05:56:14.868Z",
  "windowDays": 7,
  "stages": [
   {
    "id": "publish_to_detect",
    "label": "Publication → detection",
-   "n": 10098,
+   "n": 10094,
    "negative": 16,
-   "p50Min": 36.8,
-   "p90Min": 354.1
+   "p50Min": 36.7,
+   "p90Min": 353.5
   },
   {
    "id": "detect_to_alert",
@@ -32,10 +32,10 @@
   {
    "id": "detect_to_commit",
    "label": "Detection → tracker commit",
-   "n": 343,
+   "n": 346,
    "negative": 2,
    "p50Min": 1.9,
-   "p90Min": 1124.1
+   "p90Min": 1200.4
   },
   {
    "id": "commit_to_live",
@@ -57,19 +57,61 @@
   }
  ],
  "lead": {
-  "n": 565,
+  "n": 566,
   "p50Min": -10.8,
   "p90Min": 0,
   "ahead": 35
  },
  "counts": {
-  "items": 10114,
-  "datedItems": 10114,
+  "items": 10110,
+  "datedItems": 10110,
   "alerted": 43,
-  "committed": 345,
+  "committed": 348,
   "live": 345
  },
  "items": [
+  {
+   "url": "https://bsky.app/profile/japantimes.co.jp/post/3n5adgsemec2o",
+   "title": "North Korean leader Kim Jong Un said he won't tolerate any attempts to change his country's nuclear status, state media has reported, days after U.S. President Donald Trump renewed his desire to engage with Kim.",
+   "tracker": "north-korea",
+   "source": "bsky:japantimes.co.jp",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T05:36:01.467Z",
+   "firstSeenAt": "2026-12-22T05:46:14.977Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://bsky.app/profile/euronews.com/post/3n5adk2urer2v",
+   "title": "Will gold’s spectacular bull run return? With inflation, interest rates and the US dollar continuing to shape the outlook, we look at some of the factors that could reignite the precious metal’s rally.\n➡️ https://l.euronews.com/HuiZ",
+   "tracker": "global-recession-risk",
+   "source": "bsky:euronews.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T05:37:08.000Z",
+   "firstSeenAt": "2026-12-22T05:46:14.971Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
+  {
+   "url": "https://bsky.app/profile/reuters.com/post/3n5ado6z53w2a",
+   "title": "Chinese regulator to penalise fintech company over how it disclosed Nvidia chip purchase reut.rs/4k2WcvZ",
+   "tracker": "china-tech-revolution",
+   "source": "bsky:reuters.com",
+   "sourceTier": 2,
+   "feedOrigin": "bluesky",
+   "decision": "defer",
+   "publishedAt": "2026-12-22T05:40:09.000Z",
+   "firstSeenAt": "2026-12-22T05:46:14.963Z",
+   "alertedAt": null,
+   "committedAt": null,
+   "liveAt": null
+  },
   {
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/death-toll-rises-to-19-as-search-for-ecuador-flood-victims-continues?traffic_source=rss",
    "title": "Death toll rises to 19 as search for Ecuador flood victims continues",
@@ -4845,6 +4887,20 @@
    "liveAt": null
   },
   {
+   "url": "http://www.africanews.com/2026/12/21/france-reopens-its-consulate-in-libyas-benghazi-after-42-years/",
+   "title": "France reopens its consulate in Libya's Benghazi after 42 years",
+   "tracker": "libya-conflict",
+   "source": "",
+   "sourceTier": null,
+   "feedOrigin": "rss",
+   "decision": "discard",
+   "publishedAt": "2026-12-21T07:36:24.000Z",
+   "firstSeenAt": "2026-12-21T09:09:31.424Z",
+   "alertedAt": null,
+   "committedAt": "2026-12-22T05:50:43.000Z",
+   "liveAt": null
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOOUJpZUgtRU14VzNCOEpaaXpqekxGdXlHYWFvWFJjUER6WTN2b3BELWVCdFdMNzdqaEtfRExaVFluWHFCOU1mNkpoR1B6dldQcW5HVWVaNHNCS0RVanluc2djR09JQXRQSVhjekNrVFNpVVF2N0t0NTVNeUhYM0w5elJfVVFaTnRNTXp3eXVUVy16NXhyY0dQeFJJcERJOHNyOTBNUTRjSWloRlRLTEo4Sk95YlJpVGFiSkZmQUNMU2kySmFKR0k5aGRHTjVTYm9HRGVja3VZbEMzUnpNU19OZE5TWWRHYVQzSTMyX3BaNmpER0lwaXhB?oc=5",
    "title": "Ueno Bank: Informe expone que 90% del fideicomiso de la fusión no era transferible y préstamos a 21 empresas sin garantías - ABC Color",
    "tracker": "paraguay-pena-impeachment",
@@ -5151,6 +5207,20 @@
    "alertedAt": null,
    "committedAt": "2026-12-21T07:40:21.000Z",
    "liveAt": "2026-12-21T07:47:49Z"
+  },
+  {
+   "url": "https://www.elimparcial.com/mexico/2026/12/20/detienen-en-mazatlan-a-rodolfito-senalado-como-operador-de-los-aquiles-que-conectaba-a-la-faccion-de-los-mayos-con-un-mando-de-los-chapitos/",
+   "title": "Detienen en Mazatlán a Rodolfito, señalado como operador de Los Aquiles que conectaba a la facción de Los Mayos con un mando de Los Chapitos",
+   "tracker": "sinaloa-fragmentation",
+   "source": "elimparcial.com",
+   "sourceTier": null,
+   "feedOrigin": "gdelt",
+   "decision": "discard",
+   "publishedAt": "2026-12-21T07:00:00.000Z",
+   "firstSeenAt": "2026-12-21T07:38:40.273Z",
+   "alertedAt": null,
+   "committedAt": "2026-12-22T05:50:43.000Z",
+   "liveAt": null
   },
   {
    "url": "https://www.infobae.com/america/agencias/2026/12/21/al-menos-19-civiles-muertos-en-bombardeos-y-enfrentamientos-en-yemen-en-ultimas-24-horas/",
@@ -7195,6 +7265,20 @@
    "alertedAt": null,
    "committedAt": "2026-12-20T17:55:36.000Z",
    "liveAt": "2026-12-20T18:04:03Z"
+  },
+  {
+   "url": "https://www.wgauradio.com/news/world/who-chief-visits/J3CY3EP52Y2ILCBW7B3IKUPZC4/",
+   "title": "WHO chief visits eastern Congo as Ebola outbreak escalates",
+   "tracker": "ebola-outbreak",
+   "source": "wgauradio.com",
+   "sourceTier": null,
+   "feedOrigin": "gdelt",
+   "decision": "discard",
+   "publishedAt": "2026-12-20T17:15:00.000Z",
+   "firstSeenAt": "2026-12-20T17:53:51.304Z",
+   "alertedAt": null,
+   "committedAt": "2026-12-22T05:50:43.000Z",
+   "liveAt": null
   },
   {
    "url": "https://www.infobae.com/espana/2026/12/20/vox-califica-de-tomadura-de-pelo-la-documentacion-entregada-por-el-psoe-para-el-traspaso-de-poderes-y-el-pp-afirma-que-el-98-esta-en-internet/",
