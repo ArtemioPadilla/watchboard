@@ -60,7 +60,7 @@ function healthy(now = NOW): WatchInputs {
     latest: { date: ago(6, now).slice(0, 10), total: 136, ok: 135, small: 0, logo: 0, broken: 1, unknown: 0, failingShare: 0.007, failing: [], smallPhotos: [] },
     series: [],
   };
-  return { now, runs, failures: {}, commits, lastDataCommitAt: ago(0.1, lastDeploy.createdAt), triage, images };
+  return { now, runs, failures: {}, commits, lastDataCommitAt: ago(0.1, lastDeploy.createdAt), triage, images, visits: { updatedAt: ago(6, now), days: [{ date: ago(24, now).slice(0, 10), visits: 40 }] } };
 }
 
 describe('a healthy day', () => {
@@ -252,6 +252,15 @@ describe('output checks', () => {
     expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('ok');
     i.triage = null;
     expect(evaluateOutputs(i).find((o) => o.id === 'heavy-queue')!.status).toBe('unknown');
+  });
+
+  it('visits: alerts when the history stops growing, and never dispatches', () => {
+    const i = healthy();
+    expect(evaluateOutputs(i).find((o) => o.id === 'visits')).toMatchObject({ status: 'ok', remedy: 'alert' });
+    i.visits = { updatedAt: ago(6), days: [{ date: ago(96).slice(0, 10), visits: 40 }] };
+    const p = decide(i, emptyState());
+    expect(p.newProblems.map((x) => x.key)).toContain('out:visits');
+    expect(p.actions.filter((a) => a.key === 'out:visits')).toEqual([]);
   });
 
   it('images: alerts when more than 10 % of the homepage photos are broken or logos', () => {

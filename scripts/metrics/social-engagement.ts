@@ -391,10 +391,16 @@ export function mergeWithPrevious(prev: SocialEngagementFile | null, fresh: Soci
 
 /** The Bluesky account is newer than the site; the history backfill reads the feed back to here. */
 export const HISTORY_START = '2026-03-02';
+/**
+ * First week whose Bluesky and Telegram links carry their own utm_source
+ * (#415, #460, #538, all merged on 2026-12-07). Until then Bluesky links had
+ * none or X's, so a click could not be told apart: not measured, never 0.
+ */
+export const LINKS_TAGGED_FROM = '2026-W50';
 
 /**
  * Weekly totals per channel from per-kind rows. A week before the first post,
- * the first recorded Telegram message or PostHog's first day is null there,
+ * the first recorded Telegram message or LINKS_TAGGED_FROM (clicks) is null there,
  * not 0: nothing was measured.
  */
 export function weekTotals(
@@ -424,10 +430,12 @@ export function mergeHistory(prev: readonly SocialWeekTotals[], fresh: readonly 
   const by = new Map(prev.map((w) => [w.week, w]));
   for (const w of fresh) {
     const old = by.get(w.week);
+    // A week the links were not tagged in stays unmeasured, whatever an earlier run archived.
+    const clicks = (now: number | null, before: number | null | undefined) => (w.week < LINKS_TAGGED_FROM ? null : now ?? before ?? null);
     by.set(w.week, {
       ...w,
-      bluesky: w.bluesky ? { ...w.bluesky, clicks: w.bluesky.clicks ?? old?.bluesky?.clicks ?? null } : old?.bluesky ?? null,
-      telegram: w.telegram ? { ...w.telegram, clicks: w.telegram.clicks ?? old?.telegram?.clicks ?? null } : old?.telegram ?? null,
+      bluesky: w.bluesky ? { ...w.bluesky, clicks: clicks(w.bluesky.clicks, old?.bluesky?.clicks) } : old?.bluesky ?? null,
+      telegram: w.telegram ? { ...w.telegram, clicks: clicks(w.telegram.clicks, old?.telegram?.clicks) } : old?.telegram ?? null,
     });
   }
   return [...by.values()].sort((a, b) => a.week.localeCompare(b.week));
@@ -734,16 +742,13 @@ export async function collect(opts: { fetchFeed?: typeof fetchAuthorFeed; outPat
     sources.posthog = `error: ${String(err).slice(0, 120)}`;
   }
 
-  const rows = applyUtm([...aggregateBluesky(posts, weeks), ...aggregateTelegram(telegramEvents, weeks)], utm, weeks);
-  // Written by the step before this one; without it the clicks of old weeks stay unmeasured.
-  const siteFirstDay = readJson<{ firstDay?: string }>(join(dirname(outPath), 'traffic-history.json'), {}).firstDay;
+  const rows = applyUtm([...aggregateBluesky(posts, weeks), ...aggregateTelegram(telegramEvents, weeks)], utm, weeks.filter((w) => w >= LINKS_TAGGED_FROM));
   const firstWeek = (isoDates: string[]) => isoDates.map((d) => isoWeekKey(d)).sort()[0] ?? null;
   const known = {
     blueskyFrom: prevFile?.history?.find((w) => w.bluesky)?.week ?? firstWeek(histPosts.map((p) => p.createdAt)),
     // Alerts are most of what the channel gets: weeks before their log would count videos only.
     telegramFrom: prevFile?.history?.find((w) => w.telegram)?.week ?? firstWeek(alerts.map((a) => a.alertedAt)),
-    // The week PostHog began in is only partly measured: clicks count from the next one.
-    clicksFrom: utm != null && siteFirstDay ? isoWeekKey(new Date(mondayOf(new Date(`${siteFirstDay}T00:00:00Z`)).getTime() + 7 * DAY)) : null,
+    clicksFrom: utm != null ? LINKS_TAGGED_FROM : null,
   };
   const history = mergeHistory(
     prevFile?.history ?? [],

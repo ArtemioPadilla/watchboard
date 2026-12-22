@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { chunks, mergeDays, parseVisits, sessionsQuery, toDays, automatedCheck, likelyAutomated, type HistoryDay, type TrafficHistoryFile, type Visit } from './traffic-history-core';
+import { chunks, mergeDays, parseVisits, sessionsQuery, toDays, automatedCheck, likelyAutomated, weeklyVisitsLine, type HistoryDay, type TrafficHistoryFile, type Visit } from './traffic-history-core';
+import { evaluateVisits, lostDays } from './traffic-history-health';
 import { buildHistory, serialize } from './traffic-history';
 
 const row = (day: string, over: Partial<Record<'ref' | 'src' | 'pv' | 'ua', string | number>> = {}) =>
@@ -111,5 +112,22 @@ describe('buildHistory', () => {
     const s = serialize(f);
     expect(JSON.parse(s)).toEqual(f);
     expect(s.split('\n').filter((l) => l.includes('"date"'))).toHaveLength(2);
+  });
+});
+
+describe('watching the history', () => {
+  const at = '2026-12-22T12:00:00Z';
+  it('a day lost by PostHog is reported, a session or two is not', () => {
+    expect(lostDays([day('2026-12-10', 60), day('2026-12-11', 60)], [day('2026-12-10', 59), day('2026-12-11', 30)])).toEqual([{ date: '2026-12-11', had: 60, now: 30 }]);
+  });
+  it('fails when the history stops or a closed day changed, ok otherwise', () => {
+    expect(evaluateVisits(file([day('2026-12-21', 5)]), at).status).toBe('ok');
+    expect(evaluateVisits(file([day('2026-12-18', 5)]), at)).toMatchObject({ status: 'fail', detail: expect.stringContaining('2026-12-18') });
+    expect(evaluateVisits({ ...file([day('2026-12-21', 5)]), lost: [{ date: '2026-12-11', had: 60, now: 30 }] }, at).status).toBe('fail');
+    expect(evaluateVisits(null, at).status).toBe('unknown');
+  });
+  it('the Monday line has four whole weeks, without automated visits, and a dash for one not fully measured', () => {
+    const days = Array.from({ length: 24 }, (_, i) => ({ ...day(new Date(Date.UTC(2026, 10, 28 + i)).toISOString().slice(0, 10), 10), automated: { direct: 1 } }));
+    expect(weeklyVisitsLine(file(days), new Date('2026-12-21T06:00:00Z'))).toBe('Visits by week, last four whole weeks: — → 63 → 63 → 63 (+0% on the week before). Left out as likely automated: 21.');
   });
 });
