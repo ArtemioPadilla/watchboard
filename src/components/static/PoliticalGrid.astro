@@ -3,6 +3,7 @@
 import type { PolItem } from '../../lib/schemas';
 import type { Locale } from '../../i18n/translations';
 import { fallbackTextLang } from '../../lib/text-lang';
+import { localText } from '../../lib/local-text';
 import { seriesDateLabel } from '../../lib/evidence';
 import { politicalNotes } from '../../lib/ontology/statements-node';
 import { fold, ROLE_LEAD, SECTION_ANCHOR, sectionName, splitLead, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
@@ -32,8 +33,8 @@ const { first, rest } = fold(political, VISIBLE_ROWS.political);
       <div class="pol-grid">
         {group.map((p) => {
           const note = notes.get(p.id);
-          const role = splitLead(p.role, ROLE_LEAD);
-          const lang = fallbackTextLang(p.role, locale, english);
+          const { text, lang } = localText(p.role, locale, english);
+          const role = splitLead(text, ROLE_LEAD);
           return (
             <div class="pol-card" data-office-status={note?.kind}>
               <h3 class="pol-name">{p.name}</h3>

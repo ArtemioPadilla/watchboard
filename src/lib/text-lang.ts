@@ -35,3 +35,17 @@ export function fallbackTextLang(text: string | undefined, pageLocale: Locale | 
   if (readsAsSpanish(text)) return pageLocale === 'es' ? undefined : 'es';
   return FALLBACK_LANG;
 }
+
+const ES_NAME = /[áéíóúñ]|\b(de|del|la|las|los|el|en|y|con|por)\b/i;
+
+/**
+ * `lang` for a short name whose origin is not known where it is drawn: a map
+ * point is translated only while the memory holds its label (data.ts), and the
+ * payload does not say which are. A name is Spanish if it has a Spanish accent
+ * or small word, English otherwise; a place that is the same in both
+ * ("Kharkiv") loses nothing by being called English.
+ */
+export function nameLang(text: string, pageLocale: Locale): string | undefined {
+  if (pageLocale === 'en' || (pageLocale === 'es' && ES_NAME.test(text))) return undefined;
+  return FALLBACK_LANG;
+}

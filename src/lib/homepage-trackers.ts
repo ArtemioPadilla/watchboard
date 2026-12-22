@@ -33,6 +33,7 @@ import { resolveEventDate } from './timeline-utils';
 import { firstLargeThumbnail, LARGE_CARD_MIN_WIDTH } from './media-utils';
 import { globeOffered } from './globe-offer';
 import { topicOpen } from './page-frame';
+import { localText, localValue, topicName } from './local-text';
 
 /** Widest the homepage draws `latestEventMedia` (mobile story card at 2×). */
 export const HOMEPAGE_IMAGE_WIDTH = 640;
@@ -61,7 +62,7 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
   try {
     const data = loadTrackerData(t.slug, t.eraLabel);
     globeEnabled = globeOffered(t, data);
-    topKpis = data.kpis.slice(0, 3).map((k) => ({ value: k.value, label: k.label }));
+    topKpis = data.kpis.slice(0, 3).map((k) => ({ value: localValue(k.value, locale).text, label: localText(k.label, locale).text }));
     dayCount = data.meta.dayCount;
     lastUpdated = data.meta.lastUpdated;
     headline = plainHeadline(data.meta.heroHeadline);
@@ -146,7 +147,7 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
 
   return {
     slug: t.slug,
-    shortName: t.shortName,
+    shortName: topicName(t.slug, t.shortName, locale),
     name: t.name,
     description: t.description,
     icon: t.icon,

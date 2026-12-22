@@ -2,7 +2,7 @@ import { useRef, useCallback, useEffect, useMemo, useState } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { haptic } from '../../../lib/haptic';
 import { relativeTime } from '../../../lib/event-utils';
-import { t, trackerHref, type Locale } from '../../../i18n/translations';
+import { t, tf, trackerHref, type Locale } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import ImageCarousel from './ImageCarousel';
 import { useStoryState } from './useStoryState';
@@ -319,7 +319,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
               />
             </div>
           ) : (
-            <StoryImage tracker={tracker} slideIndex={story.slideIndex} />
+            <StoryImage tracker={tracker} slideIndex={story.slideIndex} locale={locale} />
           )}
           {(tracker.eventImages?.length ?? 0) > 1 && !story.paused && (
             <div className="story-slide-counter">{story.slideIndex + 1}/{tracker.eventImages!.length}</div>
@@ -404,7 +404,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
 
 // ── Story Image Sub-component (3-tier fallback) ──
 
-function StoryImage({ tracker, slideIndex = 0 }: { tracker: TrackerCardData; slideIndex?: number }) {
+function StoryImage({ tracker, slideIndex = 0, locale }: { tracker: TrackerCardData; slideIndex?: number; locale: Locale }) {
   // URLs that failed to load — onError pushes the render down to the next
   // tier (media → OSM tile → gradient) instead of leaving a black box.
   const [failedUrls, setFailedUrls] = useState<Set<string>>(new Set());
@@ -460,7 +460,7 @@ function StoryImage({ tracker, slideIndex = 0 }: { tracker: TrackerCardData; sli
       <>
         <img
           src={tileUrl}
-          alt={`Map near ${tracker.shortName}`}
+          alt={tf('cc.mapNear', locale, { name: tracker.shortName })}
           className="story-image-map"
           loading="lazy"
           referrerPolicy={thumbReferrerPolicy(tileUrl)}

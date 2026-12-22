@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { audienceGroup, audienceRank, behindBucket, priorityOf, readBehindDays, sessionsFromTraffic, TIERS } from './priority';
+import { audienceGroup, audienceRank, behindBucket, priorityOf, readBehindDays, sessionsFromTraffic, TIERS, FIGURES_FILE, NAMES_FILE } from './priority';
 
 const NOW = Date.parse('2026-12-19T12:00:00Z');
 
@@ -61,6 +61,10 @@ describe('priorityOf', () => {
     expect(p('kpis.json', { missing: true })).toMatchObject({ tier: TIERS.front, group: 2 });
     expect(p('kpis.json')).toMatchObject({ tier: TIERS.front, group: 3 });
     expect(p('events/2026-12-13.json').tier).toBe(TIERS.recentEvents);
+    // A topic's names, then its events, then its written figures (page-words.ts).
+    const second = [NAMES_FILE, 'events/2026-12-13.json', FIGURES_FILE].map((rel) => p(rel));
+    expect(second.map((x) => x.tier)).toEqual([TIERS.recentEvents, TIERS.recentEvents, TIERS.recentEvents]);
+    expect(second.map((x) => x.group)).toEqual([...second.map((x) => x.group)].sort((a, b) => a - b));
     expect(p('events/2026-12-01.json')).toMatchObject({ tier: TIERS.backlog, group: 0 });
     expect(p('timeline.json')).toMatchObject({ tier: TIERS.backlog, group: 1 });
     expect(p('events/2025-01-01.json')).toMatchObject({ tier: TIERS.backlog, group: 4 });

@@ -83,12 +83,17 @@ export const navSection = (id: string): TopicSection | undefined => NAV_ID[id.re
 
 export interface SectionName { label: string; /** The topic's own label exists in English only. */ lang?: 'en' }
 
-/** @param common what the topic's frame calls its blocks (page-frame.ts), where the usual name does not fit. */
-export function sectionName(section: TopicSection, nav: readonly NavSection[], locale: Locale, common: Partial<Record<TopicSection, string>> = {}): SectionName {
+/**
+ * @param common what the topic's frame calls its blocks (page-frame.ts), where the usual name does not fit.
+ * @param say the translation of a name only this topic uses ("Venues Map"), when the caller can look it up (local-text.ts).
+ */
+export function sectionName(section: TopicSection, nav: readonly NavSection[], locale: Locale, common: Partial<Record<TopicSection, string>> = {}, say?: Say['text']): SectionName {
   const own = nav.find((n) => navSection(n.id) === section)?.label;
   if (!own || USUAL.has(own.toLowerCase())) return { label: common[section] ?? NAMES[locale][section] };
   const label = navLabel(own, locale);
-  return { label, ...(locale === 'en' || label !== own ? {} : { lang: 'en' as const }) };
+  if (locale === 'en' || label !== own) return { label };
+  const said = say?.(own);
+  return said && !said.lang ? { label: said.text } : { label, lang: 'en' };
 }
 
 /** HTML entities and tags some opening texts still carry. */
@@ -193,36 +198,44 @@ export interface FigureView {
   /** How much room the value needs: a figure, a phrase or a sentence (KPI values go up to 80 characters). */
   size: 'l' | 'm' | 's';
   trend?: 'up' | 'down';
-  /** `value` and `change` are never translated (translation-fields.ts): a localized page says which words are English. */
+  labelLang?: string;
+  /** Set where `value` or `change` is still in English on a localized page. */
   valueLang?: string;
   /** What changed, in a line. */
   change?: string;
   changeLang?: string;
   /** The rest of a long change, and the note on it. */
   changeRest?: string;
-  changeNote?: string;
+  changeNote?: Said;
   date?: string;
   old: boolean;
   source?: string;
-  note?: string;
+  note?: Said;
 }
 
-const CHANGE_LEAD = 110;
-/** English words in a field that is served as written: "+1,299 ha" has none, "Blockade reinstated" does. */
-const asWritten = (text: string, locale: Locale) => /[a-z]{3,}/.test(text) ? fallbackTextLang(text, locale, true) : undefined;
+interface Said { text: string; lang?: string }
+/** How a text of the data reads on this page: local-text.ts, passed in because this module also runs in the browser. */
+export interface Say { text: (text: string) => Said; value: (text: string) => Said }
+const AS_WRITTEN: Say = { text: (text) => ({ text }), value: (text) => ({ text }) };
 
-export function figureViews(kpis: readonly KpiItem[], o: { now: Date; temporal: Temporal; locale: Locale }): FigureView[] {
+const CHANGE_LEAD = 110;
+
+export function figureViews(kpis: readonly KpiItem[], o: { now: Date; temporal: Temporal; locale: Locale; say?: Say }): FigureView[] {
+  const say = o.say ?? AS_WRITTEN;
   return kpis.map((k) => {
-    const value = String(k.value);
+    const { text: value, lang: valueLang } = say.value(String(k.value));
+    const { text: label, lang: labelLang } = say.text(k.label);
     const d = k.deltaDetail;
-    const full = k.delta || (d && d.value !== 0 ? `${d.value > 0 && d.direction !== 'down' ? '+' : ''}${d.value.toLocaleString(o.locale === 'es' ? 'es-MX' : o.locale)} / ${d.period}` : undefined);
-    const { lead: change, rest: changeRest } = splitLead(full ?? '', CHANGE_LEAD);
-    const valueLang = asWritten(value, o.locale);
-    const changeLang = asWritten(full ?? '', o.locale);
+    const period = d && d.value !== 0 ? say.value(d.period) : undefined;
+    const full: Said = k.delta ? say.value(k.delta)
+      : period ? { ...period, text: `${d!.value > 0 && d!.direction !== 'down' ? '+' : ''}${d!.value.toLocaleString(o.locale === 'es' ? 'es-MX' : o.locale)} / ${period.text}` } : { text: '' };
+    const { lead: change, rest: changeRest } = splitLead(full.text, CHANGE_LEAD);
+    const changeLang = full.lang;
     const date = k.dayCounter ? undefined : dataDate(k.lastUpdated, o.locale) ?? undefined;
     return {
       id: k.id,
-      label: k.label,
+      label,
+      ...(labelLang ? { labelLang } : {}),
       value,
       size: value.length <= 12 ? 'l' : value.length <= 30 ? 'm' : 's',
       ...(k.trend === 'up' || k.trend === 'down' ? { trend: k.trend } : {}),
@@ -230,11 +243,11 @@ export function figureViews(kpis: readonly KpiItem[], o: { now: Date; temporal: 
       ...(change ? { change } : {}),
       ...(changeLang ? { changeLang } : {}),
       ...(changeRest ? { changeRest } : {}),
-      ...(change && k.deltaNote ? { changeNote: k.deltaNote } : {}),
+      ...(change && k.deltaNote ? { changeNote: say.text(k.deltaNote) } : {}),
       ...(date ? { date } : {}),
       old: isStaleKpi(k, o.now, o.temporal) && !!date,
       ...(k.source ? { source: k.source } : {}),
-      ...(k.contested && k.contestNote ? { note: k.contestNote } : {}),
+      ...(k.contested && k.contestNote ? { note: say.text(k.contestNote) } : {}),
     };
   });
 }

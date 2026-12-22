@@ -1,12 +1,11 @@
 /**
  * Spanish short names of trackers, for Spanish-language posts (the Spanish
- * Telegram channel, Spanish social posts). The site itself shows tracker names
- * in English on /es/ pages (tracker.json has no Spanish name and the
- * translation pipeline does not touch it), so the Spanish channel printed
- * "Yemen Conflict" and "Saudi Arabia" over Spanish text (2026-12 audit).
+ * Telegram channel, Spanish social posts) and for the site (`topicName`,
+ * local-text.ts): tracker.json has no Spanish name, and the Spanish channel
+ * printed "Yemen Conflict" over Spanish text (2026-12 audit).
  *
- * A tracker missing here is shown by its English short name: a new tracker
- * never breaks a post, it only reads less well until a line is added.
+ * A tracker missing here is shown by the name the translation memory has for
+ * it, then by its English one: a new tracker never breaks a post or a page.
  */
 export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'afghanistan-pakistan-war': 'Guerra en Afganistán',
@@ -18,9 +17,12 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'ayotzinapa': 'Ayotzinapa',
   'bad-bunny': 'Bad Bunny',
   'battery-revolution': 'Revolución de las baterías',
+  'bolivia-crisis-2026': 'Crisis en Bolivia',
   'brazil': 'Brasil',
+  'brics': 'BRICS',
   'bts': 'BTS',
   'calderon-presidency': 'Calderón (2006–2012)',
+  'canada-wildfires-2026': 'Incendios en Canadá',
   'cancer-breakthroughs': 'Avances contra el cáncer',
   'cdmx': 'CDMX',
   'ceuta-schengen-crisis': 'Crisis de Ceuta y Schengen',
@@ -50,6 +52,7 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'fukushima-disaster': 'Fukushima',
   'fusion-energy': 'Energía de fusión',
   'gaza-war': 'Guerra en Gaza',
+  'georgia-crisis': 'Crisis en Georgia',
   'germany': 'Alemania',
   'global-recession-risk': 'Riesgo de recesión',
   'haiti-collapse': 'Haití',
@@ -61,12 +64,14 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'india-youth-uprising': 'Revuelta juvenil en India',
   'india': 'India',
   'indonesia': 'Indonesia',
+  'indonesia-flores-earthquake': 'Sismo en Flores (Indonesia)',
   'iran-conflict': 'Conflicto con Irán',
   'iran': 'Historia de Irán',
   'iraq': 'Irak',
   'israel-palestine': 'Israel-Palestina',
   'israel': 'Historia de Israel',
   'japan': 'Historia de Japón',
+  'kenya-genz-protests': 'Protestas de la Gen Z en Kenia',
   'lebanon-war-2026': 'Guerra en Líbano 2026',
   'lebanon': 'Líbano',
   'libya-conflict': 'Conflicto en Libia',
@@ -81,12 +86,14 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'myanmar-civil-war': 'Myanmar',
   'nato-airspace-incursions': 'Incursiones en el espacio aéreo de la OTAN',
   'nato-us-tensions': 'Tensiones OTAN-EE. UU.',
+  'nepal-china-flash-floods': 'Inundaciones entre Nepal y Tíbet',
   'nicaragua-ortega-crisis': 'Crisis en Nicaragua',
   'nigeria': 'Nigeria',
   'north-korea': 'Corea del Norte',
   'ocean-cleanup': 'Limpieza de los océanos',
   'october-7-attack': '7 de octubre',
   'pakistan': 'Pakistán',
+  'pakistan-kp-emergency-2026': 'Emergencia en Khyber Pakhtunkhwa',
   'papua-riots-2026': 'Disturbios en Papúa',
   'paraguay-pena-impeachment': 'Paraguay: juicio a Peña',
   'peace-processes': 'Procesos de paz',
@@ -99,6 +106,7 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'quebec-independence': 'Independencia de Quebec',
   'reforestation': 'Reforestación',
   'russia': 'Rusia',
+  'russia-biolab-incident-2026': 'Biolaboratorio ruso 2026',
   'russian-fuel-crisis': 'Crisis de combustible en Rusia',
   'sahel-insurgency': 'Insurgencia en el Sahel',
   'sara-duterte-impeachment': 'Juicio político a Duterte',
@@ -106,6 +114,7 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'september-11': '11-S',
   'serbia-explosives-factory-blast': 'Explosiones en fábrica de Serbia',
   'sheinbaum-presidency': 'Sheinbaum (2024–)',
+  'shield-of-the-americas': 'Escudo de las Américas',
   'sinaloa-fragmentation': 'Fractura en Sinaloa',
   'somalia-conflict': 'Somalia',
   'south-africa': 'Sudáfrica',
@@ -132,6 +141,7 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'usa-latam-interventions': 'Intervenciones de EE. UU. en América Latina',
   'usmca-trade-rupture': 'Ruptura del T-MEC',
   'venezuela': 'Venezuela',
+  'venezuela-earthquake-2026': 'Sismos en Venezuela',
   'vera-rubin-lsst': 'Rubin LSST',
   'world-cup-2026': 'Mundial 2026',
   'world-war-1': 'Primera Guerra Mundial',

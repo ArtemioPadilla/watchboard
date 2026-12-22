@@ -10,6 +10,7 @@ import { loadAllTrackers } from '../../lib/tracker-registry';
 import { t } from '../../i18n/translations';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
+import { topicName } from '../../lib/local-text';
 
 interface Props { locale?: 'en' | 'es' }
 const { locale = 'en' } = Astro.props;
@@ -27,7 +28,7 @@ const entityIndexPath = es ? `${basePath}es/entity/` : `${basePath}entity/`;
 const fallbackTrackers = loadAllTrackers()
   .filter(t => t.status !== 'draft')
   .map(t => ({
-    name: t.name,
+    name: es ? topicName(t.slug, t.shortName, 'es') : t.name,
     slug: t.slug,
     tags: [t.shortName, t.domain, t.region, ...(t.tags ?? [])].filter((x): x is string => !!x),
   }));
@@ -54,7 +55,7 @@ const fallbackTrackers = loadAllTrackers()
         Search index is built at deploy time and isn't available right now.
         In the meantime, filter trackers by name or tag below.
       </p>
-      <input id="search-fallback-input" class="search-fallback-input" type="search" placeholder="Filter trackers…" autocomplete="off" aria-label="Filter trackers by name or tag" />
+      <input id="search-fallback-input" class="search-fallback-input" type="search" placeholder={t('search.filterTopics', locale)} autocomplete="off" aria-label={t('search.filterTopics', locale)} />
       <!-- The tracker list rides in an attribute, not in the inline script below.
            Astro 5.18 has a known XSS in `define:vars` (incomplete `</script>`
            sanitisation), and these strings are tracker names and tags written

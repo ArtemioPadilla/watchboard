@@ -1,6 +1,8 @@
 import { useRef, useEffect, useMemo } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { scrollWithin } from '../../../lib/scroll-within';
+import { t, tf } from '../../../i18n/translations';
+import { useLocale } from '../../../i18n/useLocale';
 
 // ── Types ──
 
@@ -28,6 +30,7 @@ export default function DesktopStoryStrip({
   currentIndex,
   onCircleClick,
 }: Props) {
+  const locale = useLocale();
   const circlesRef = useRef<HTMLDivElement>(null);
   const seenRef = useRef<Set<string>>(new Set());
 
@@ -65,7 +68,7 @@ export default function DesktopStoryStrip({
   if (visibleCircles.length === 0) return null;
 
   return (
-    <div className="desktop-story-strip" aria-label="Broadcast tracker navigation">
+    <div className="desktop-story-strip" aria-label={t('cc.storyStrip', locale)}>
       <div className="desktop-story-circles" ref={circlesRef}>
         {visibleCircles.map((tr, i) => {
           const isActive = i === visibleActiveIndex;
@@ -80,7 +83,7 @@ export default function DesktopStoryStrip({
               }
               onClick={() => onCircleClick(tr.slug)}
               title={tr.shortName}
-              aria-label={`Jump broadcast to ${tr.shortName}`}
+              aria-label={tf('cc.jumpTo', locale, { name: tr.shortName })}
               aria-current={isActive ? 'true' : undefined}
               style={isActive && tr.color ? { borderColor: tr.color, boxShadow: `0 0 8px ${tr.color}55` } : undefined}
             >

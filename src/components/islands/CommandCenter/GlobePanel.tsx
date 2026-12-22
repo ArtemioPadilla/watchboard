@@ -1162,12 +1162,13 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       <button
         className="globe-lights-toggle"
         onClick={() => setCityLights(prev => !prev)}
-        title={`City lights: ${cityLights ? 'ON' : 'OFF'} (L)`}
+        title={`${t('cc.cityLights', locale)} (L)`}
         style={{
           ...styles.lightsToggle,
           opacity: cityLights ? 0.9 : 0.4,
         }}
-        aria-label={`Toggle city lights (currently ${cityLights ? 'on' : 'off'})`}
+        aria-label={t('cc.cityLights', locale)}
+        aria-pressed={cityLights}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 18h6"/><path d="M10 22h4"/>

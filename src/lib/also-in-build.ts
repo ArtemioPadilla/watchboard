@@ -18,7 +18,7 @@ import { loadTrackerData } from './data';
 import { eventTitle, hasSpanishPage } from './event-link';
 import { loadAllTrackers } from './tracker-registry';
 import { flattenTimelineEvents } from './timeline-utils';
-import { trackerNameEs } from './tracker-names-es';
+import { topicName } from './local-text';
 
 /** Entries kept per event; the event page lists them all. */
 export const ALSO_IN_MAX = 4;
@@ -58,11 +58,11 @@ export function alsoInForMap(slug: string, ids: Iterable<string>): Record<string
     if (!found) continue;
     const entries = onEventPages(found.entries.slice(0, ALSO_IN_MAX), (t, e) => eventPageDays(t).get(e))
       .map((e): MapAlsoInEntry => {
-        const es = trackerNameEs(e.tracker);
+        const es = topicName(e.tracker, e.trackerName, 'es');
         const title = eventTitle(e.title, 'es');
         return {
           ...e,
-          ...(es && es !== e.trackerName ? { trackerNameEs: es } : {}),
+          ...(es !== e.trackerName ? { trackerNameEs: es } : {}),
           ...(title.lang || title.text === e.title ? {} : { titleEs: title.text }),
           ...(e.hasPage && hasSpanishPage({ tracker: e.tracker, id: e.event, day: e.date }) ? { esPage: true as const } : {}),
         };

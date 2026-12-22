@@ -18,7 +18,7 @@ import { renderOgPng } from './og-render-pool';
 import { SATORI_LEGACY_DEFAULTS } from './satori-defaults';
 import type { FlatEvent } from './timeline-utils';
 import type { TrackerConfig } from './tracker-config';
-import { trackerNameEs } from './tracker-names-es';
+import { topicName } from './local-text';
 
 /** A type, not an interface: Astro wants the props of a path to be indexable. */
 export type EventCardProps = { config: TrackerConfig; event: FlatEvent; locale: EventLocale };
@@ -36,7 +36,7 @@ export function eventCardPath(tracker: string, event: Pick<FlatEvent, 'id' | 're
 export function eventCardText({ config, event, locale }: EventCardProps): { topic: string; day: string; headline: string; tiers: { tier: number; name: string }[] } {
   const tiers = [...new Set(event.sources.map((s) => Number(s.tier)))].slice(0, 3);
   return {
-    topic: (locale === 'es' ? trackerNameEs(config.slug) : null) ?? (config.shortName || config.name),
+    topic: topicName(config.slug, config.shortName || config.name, locale),
     day: shortDay(event.resolvedDate, locale),
     headline: clipAtWord(event.title, HEADLINE_MAX),
     tiers: tiers.map((tier) => ({ tier, name: EVENT_TEXT[locale].tierName[tier] ?? '' })),

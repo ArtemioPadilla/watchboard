@@ -2,7 +2,6 @@
 /** Military operations: each list newest first, each entry's text one press away. Three tabs of up to 78 open paragraphs before. */
 import type { Asset, StrikeItem } from '../../lib/schemas';
 import type { Locale } from '../../i18n/translations';
-import { fallbackLang } from '../../lib/fallback-lang';
 import { militaryLists } from '../../lib/military-list';
 import { fold, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
@@ -18,29 +17,28 @@ interface Props {
 }
 
 const { strikeTargets, retaliationData, assetsData, tabs, locale = 'en', title = sectionName('military', [], locale), english = {} } = Astro.props;
-const lists = militaryLists({ strikes: strikeTargets, retaliation: retaliationData, assets: assetsData }, tabs, locale);
+const lists = militaryLists({ strikes: strikeTargets, retaliation: retaliationData, assets: assetsData }, tabs, locale, english);
 const w = TOPIC_TEXT[locale];
 ---
 <section class="topic-section" id={SECTION_ANCHOR.military}>
   <h2 lang={title.lang}>{title.label}</h2>
   <div class="mil-lists">
     {lists.map((l) => {
-      const lang = fallbackLang(locale, english[l.kind] ?? false);
       const { first, rest } = fold(l.rows, VISIBLE_ROWS.military);
       return (
         <div data-military={l.kind}>
-          <h3 lang={l.labelLang}>{l.label}</h3>
+          <h3 lang={l.label.lang}>{l.label.text}</h3>
           {[first, rest].filter((g) => g.length > 0).map((group, i) => {
             const list = (
-              <ul class="mil-list" lang={lang}>
+              <ul class="mil-list">
                 {group.map((r) => (
                   <li>
                     <details>
                       <summary>
-                        <span class="mil-name">{r.name}</span>
-                        <span class="mil-when" lang={r.whenLang ? undefined : lang && locale}>{r.when ?? r.kind}</span>
+                        <span class="mil-name" lang={r.name.lang}>{r.name.text}</span>
+                        <span class="mil-when" lang={(r.when ?? r.kind)?.lang}>{(r.when ?? r.kind)?.text}</span>
                       </summary>
-                      <p>{r.detail}{r.tier && <span class="mil-tier" lang={lang && locale}> ({w.tier} {r.tier})</span>}</p>
+                      <p><span lang={r.detail.lang}>{r.detail.text}</span>{r.tier && <span class="mil-tier"> ({w.tier} {r.tier})</span>}</p>
                     </details>
                   </li>
                 ))}

@@ -2,6 +2,7 @@ import { buildCategoryIndex, type MapCategoryDef } from '../../lib/map-style';
 
 // Re-export tier helpers for backward compatibility — canonical source is tier-utils
 export { tierClass, tierLabelFull } from '../../lib/tier-utils';
+import { t, type Locale } from '../../i18n/translations';
 
 // Category colour from the tracker's own categories. Categories are threaded
 // as a parameter (no module-level singleton) so two maps on one page can't
@@ -28,21 +29,18 @@ export const WEAPON_TYPE_WEIGHTS: Record<string, number> = {
   unknown: 1.5,
 };
 
-export const WEAPON_TYPE_LABELS: Record<string, string> = {
-  ballistic: 'BALLISTIC',
-  cruise: 'CRUISE',
-  drone: 'DRONE/UAV',
-  rocket: 'ROCKET',
-  mixed: 'MIXED',
-  unknown: 'UNKNOWN',
-};
+const WEAPONS = ['ballistic', 'cruise', 'drone', 'rocket', 'mixed', 'unknown'] as const;
+const OUTCOMES = ['hit', 'intercepted', 'partial', 'unknown'] as const;
 
-export const STATUS_LABELS: Record<string, string> = {
-  hit: 'HIT',
-  intercepted: 'INTERCEPTED',
-  partial: 'PARTIAL',
-  unknown: 'UNCONFIRMED',
-};
+/** What was fired and what became of it, in the page's language; an unknown word as the data writes it. */
+export function weaponLabel(type: string, locale: Locale): string {
+  const known = WEAPONS.find((w) => w === type);
+  return known ? t(`weapon.${known}`, locale) : type.toUpperCase();
+}
+export function strikeStatusLabel(status: string, locale: Locale): string {
+  const known = OUTCOMES.find((o) => o === status);
+  return known ? t(`strike.${known}`, locale) : status.toUpperCase();
+}
 
 // ── Shared arc geometry ──
 

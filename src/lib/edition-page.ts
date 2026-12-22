@@ -12,7 +12,7 @@ import { firstLargeThumbnail } from './media-utils';
 import { flattenTimelineEvents } from './timeline-utils';
 import { storylinePath } from './storylines';
 import { storylineOf } from './storylines-node';
-import { trackerNameEs } from './tracker-names-es';
+import { topicName } from './local-text';
 import { loadAllTrackers } from './tracker-registry';
 import { dateRow, datesAhead, EDITION_DATES_DAYS, editionDates, type DateRow } from './upcoming';
 import { loadUpcoming } from './upcoming-node';
@@ -41,7 +41,7 @@ export function editionEvent(tracker: string, id: string): EventInfo | null {
 
 export function editionTracker(slug: string, locale: EditionLocale): TrackerInfo | null {
   const t = loadAllTrackers().find((x) => x.slug === slug);
-  return t ? { name: (locale === 'es' ? trackerNameEs(slug) : null) ?? t.shortName, ...(t.icon ? { icon: t.icon } : {}) } : null;
+  return t ? { name: topicName(slug, t.shortName, locale), ...(t.icon ? { icon: t.icon } : {}) } : null;
 }
 
 /**

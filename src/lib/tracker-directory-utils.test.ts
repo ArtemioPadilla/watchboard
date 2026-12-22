@@ -157,37 +157,37 @@ describe('computeFreshness', () => {
     vi.useRealTimers();
   });
 
-  it('returns LIVE/fresh when updated less than 24h ago', () => {
+  it('returns fresh when updated less than 24h ago', () => {
     /** TC-test-023: computeFreshness <24h = LIVE. Verifies: AC-freshness */
     vi.setSystemTime(new Date('2026-03-20T14:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z');
-    expect(result.label).toBe('LIVE');
+    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
+    expect(result.label).toBe('updated today');
     expect(result.className).toBe('fresh');
     expect(result.ageText).toBe('2h ago');
   });
 
-  it('returns "Just now" for updates less than 1h ago', () => {
+  it('returns "just now" for updates less than 1h ago', () => {
     /** TC-test-024: computeFreshness <1h = Just now. Verifies: AC-freshness */
     vi.setSystemTime(new Date('2026-03-20T12:30:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z');
-    expect(result.label).toBe('LIVE');
-    expect(result.ageText).toBe('Just now');
+    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
+    expect(result.label).toBe('updated today');
+    expect(result.ageText).toBe('just now');
   });
 
-  it('returns RECENT when updated 24-48h ago', () => {
+  it('returns recent when updated 24-48h ago', () => {
     /** TC-test-025: computeFreshness 24-48h = RECENT. Verifies: AC-freshness */
     vi.setSystemTime(new Date('2026-03-21T18:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z');
-    expect(result.label).toBe('RECENT');
+    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
+    expect(result.label).toBe('updated yesterday');
     expect(result.className).toBe('recent');
     expect(result.ageText).toBe('1d ago');
   });
 
-  it('returns STALE when updated more than 48h ago', () => {
+  it('returns stale when updated more than 48h ago', () => {
     /** TC-test-026: computeFreshness >48h = STALE. Verifies: AC-freshness */
     vi.setSystemTime(new Date('2026-03-25T12:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z');
-    expect(result.label).toBe('STALE');
+    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
+    expect(result.label).toBe('not updated in two days');
     expect(result.className).toBe('stale');
     expect(result.ageText).toBe('5d ago');
   });
@@ -195,16 +195,16 @@ describe('computeFreshness', () => {
   it('handles boundary at exactly 24h', () => {
     /** TC-test-027: computeFreshness exactly 24h = RECENT (not LIVE). Verifies: AC-freshness */
     vi.setSystemTime(new Date('2026-03-21T12:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z');
-    expect(result.label).toBe('RECENT');
+    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
+    expect(result.label).toBe('updated yesterday');
     expect(result.className).toBe('recent');
   });
 
   it('handles boundary at exactly 48h', () => {
     /** TC-test-028: computeFreshness exactly 48h = STALE. Verifies: AC-freshness */
     vi.setSystemTime(new Date('2026-03-22T12:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z');
-    expect(result.label).toBe('STALE');
+    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
+    expect(result.label).toBe('not updated in two days');
     expect(result.className).toBe('stale');
   });
 });
@@ -215,7 +215,7 @@ describe('buildDateline', () => {
   it('returns "DAY N" for live (non-historical) trackers', () => {
     /** TC-test-029: buildDateline live tracker. Verifies: AC-dateline */
     const tracker = makeTracker({ temporal: 'live', dayCount: 42 });
-    expect(buildDateline(tracker)).toBe('DAY 42');
+    expect(buildDateline(tracker, 'en')).toBe('DAY 42');
   });
 
   it('returns year range for historical trackers with different start/end years', () => {
@@ -225,7 +225,7 @@ describe('buildDateline', () => {
       startDate: '1986-04-26',
       endDate: '1986-12-14',
     });
-    expect(buildDateline(tracker)).toBe('1986');
+    expect(buildDateline(tracker, 'en')).toBe('1986');
   });
 
   it('returns "startYear-endYear" for historical with multi-year range', () => {
@@ -235,16 +235,20 @@ describe('buildDateline', () => {
       startDate: '2014-09-26',
       endDate: '2026-03-20',
     });
-    expect(buildDateline(tracker)).toBe('2014\u20132026');
+    expect(buildDateline(tracker, 'en')).toBe('2014\u20132026');
   });
 
-  it('returns "startYear-Present" for historical with no endDate', () => {
+  it('returns "startYear-present" for historical with no endDate', () => {
     /** TC-test-032: buildDateline historical no end date. Verifies: AC-dateline */
     const tracker = makeTracker({
       temporal: 'historical',
       startDate: '2014-09-26',
       endDate: undefined,
     });
-    expect(buildDateline(tracker)).toBe('2014\u2013Present');
+    expect(buildDateline(tracker, 'en')).toBe('2014\u2013present');
+  });
+  it('counts days for ten years, then gives the years', () => {
+    expect(buildDateline(makeTracker({ temporal: 'live', dayCount: 78_214, startDate: '1810-09-16', endDate: undefined }), 'es')).toBe('1810\u2013hoy');
+    expect(buildDateline(makeTracker({ temporal: 'live', dayCount: 1764, startDate: '2022-02-24' }), 'es')).toBe('D\u00cdA 1764');
   });
 });

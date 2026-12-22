@@ -6,7 +6,7 @@ import {
   computeFreshness,
   buildDateline,
 } from '../../../lib/tracker-directory-utils';
-import { t, trackerHref, SUPPORTED_LOCALES, type Locale } from '../../../i18n/translations';
+import { t, tf, trackerHref, SUPPORTED_LOCALES, type Locale } from '../../../i18n/translations';
 import { localizedHeadline } from '../../../lib/fallback-lang';
 import { takeOpenLinkFocus } from './keyboard-open';
 import ViewModeToggle from './ViewModeToggle';
@@ -91,7 +91,7 @@ const TrackerRow = memo(function TrackerRow({
   locale?: Locale;
 }) {
   const color = tracker.color || '#3498db';
-  const dateline = buildDateline(tracker);
+  const dateline = buildDateline(tracker, locale);
   const href = trackerHref(basePath, tracker.slug, locale);
   const rowRef = useRef<HTMLDivElement>(null);
   const openLinkRef = useRef<HTMLAnchorElement>(null);
@@ -173,8 +173,8 @@ const TrackerRow = memo(function TrackerRow({
               key={expandedThumbUrl}
               src={expandedThumbUrl}
               alt={showMediaThumb
-                ? `Latest event image for ${tracker.shortName}`
-                : `Map near ${tracker.shortName}`}
+                ? tf('cc.latestImage', locale, { name: tracker.shortName })
+                : tf('cc.mapNear', locale, { name: tracker.shortName })}
               style={S.mediaThumbnailImg}
               loading="lazy"
               referrerPolicy={thumbReferrerPolicy(expandedThumbUrl)}
@@ -264,7 +264,7 @@ const StatusBadge = memo(function StatusBadge({ tracker, locale = 'en' }: { trac
   if (tracker.temporal === 'historical') {
     return <span style={S.badge('stale')}>{t('status.historical', locale)}</span>;
   }
-  const { className } = computeFreshness(tracker.lastUpdated);
+  const { className } = computeFreshness(tracker.lastUpdated, locale);
   const statusKey = className === 'fresh' ? 'status.fresh' : className === 'recent' ? 'status.recent' : 'status.stale';
   return (
     <span style={S.badge(className)} suppressHydrationWarning>

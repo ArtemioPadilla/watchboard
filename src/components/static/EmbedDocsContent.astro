@@ -24,6 +24,7 @@ import {
 } from '../../lib/embed';
 import { correctionsPath, disclosureLabel, methodologyLabel, methodologyPath, shortDisclosureLabel } from '../../lib/ai-disclosure';
 import { CODE_LICENSE_URL, DATA_LICENSE_URL, correctionIssueUrl, reuseRequestIssueUrl } from '../../lib/methodology';
+import { topicName } from '../../lib/local-text';
 
 interface Props {
   locale?: 'en' | 'es';
@@ -41,7 +42,7 @@ const reuseUrl = reuseRequestIssueUrl();
 
 const trackers = loadAllTrackers()
   .filter((t) => t.status !== 'draft')
-  .map((t) => ({ slug: t.slug, name: t.shortName || t.name }))
+  .map((t) => ({ slug: t.slug, name: topicName(t.slug, t.shortName || t.name, locale) }))
   .sort((a, b) => a.name.localeCompare(b.name, locale));
 const first = trackers.find((t) => t.slug === 'iran-conflict') ?? trackers[0];
 const slug = first?.slug ?? 'iran-conflict';

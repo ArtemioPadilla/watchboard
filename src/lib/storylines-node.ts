@@ -16,7 +16,7 @@ import { isOpen, MIN_STEPS, threadSteps } from './ontology/threads';
 import { namedThreads } from './ontology/threads-node';
 import type { Storyline, StorylineDeps, StorylineEvent, StorylineLocale } from './storylines';
 import { flattenTimelineEvents } from './timeline-utils';
-import { trackerNameEs } from './tracker-names-es';
+import { topicName } from './local-text';
 import { loadAllTrackers } from './tracker-registry';
 import { cachedMemory, lookup } from './translation-memory';
 
@@ -78,7 +78,7 @@ export function storylineDeps(locale: StorylineLocale, basePath: string): Storyl
     basePath,
     topic: (slug) => {
       const t = loadAllTrackers().find((x) => x.slug === slug);
-      return { name: (locale === 'es' ? trackerNameEs(slug) : null) ?? t?.shortName ?? slug, ...(t?.icon ? { icon: t.icon } : {}) };
+      return { name: topicName(slug, t?.shortName ?? slug, locale), ...(t?.icon ? { icon: t.icon } : {}) };
     },
     link: (e) => eventLink({ tracker: e.tracker, id: e.id, day: e.date }, locale, basePath),
     translate: (english) => (memory ? lookup(memory, english) : english),

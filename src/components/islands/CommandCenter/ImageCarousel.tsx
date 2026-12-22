@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { t, tf } from '../../../i18n/translations';
+import { useLocale } from '../../../i18n/useLocale';
 import { useMotionPreference } from '../shared/useMotionPreference';
 
 interface ImageData {
@@ -28,6 +30,7 @@ export default function ImageCarousel({ images, autoAdvance: autoAdvanceProp = f
   // Reduced motion / pause button: never flip images on a timer.
   const { still } = useMotionPreference();
   const autoAdvance = autoAdvanceProp && !still;
+  const locale = useLocale();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [progress, setProgress] = useState(0);
   const [failedUrls, setFailedUrls] = useState<Set<string>>(new Set());
@@ -118,7 +121,7 @@ export default function ImageCarousel({ images, autoAdvance: autoAdvanceProp = f
         <div style={styles.controls}>
           <button
             type="button"
-            aria-label="Previous image"
+            aria-label={t('cc.prevImage', locale)}
             style={styles.arrow}
             onClick={(e) => { e.stopPropagation(); goTo((currentIdx - 1 + images.length) % images.length); }}
           >‹</button>
@@ -127,7 +130,7 @@ export default function ImageCarousel({ images, autoAdvance: autoAdvanceProp = f
               <button
                 key={i}
                 type="button"
-                aria-label={`Go to image ${i + 1} of ${images.length}`}
+                aria-label={tf('cc.imageOf', locale, { n: i + 1, total: images.length })}
                 aria-current={i === currentIdx ? 'true' : undefined}
                 style={{
                   ...styles.dot,
@@ -139,7 +142,7 @@ export default function ImageCarousel({ images, autoAdvance: autoAdvanceProp = f
           </div>
           <button
             type="button"
-            aria-label="Next image"
+            aria-label={t('cc.nextImage', locale)}
             style={styles.arrow}
             onClick={(e) => { e.stopPropagation(); goTo((currentIdx + 1) % images.length); }}
           >›</button>

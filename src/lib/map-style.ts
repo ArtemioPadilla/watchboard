@@ -23,6 +23,8 @@ export interface MapCategoryDef {
   id: string;
   label: string;
   color: string;
+  /** Set when `label` was translated (local-text.ts): the family is read from the words of the English one. */
+  family?: CategoryFamily;
 }
 
 export type CategoryFamily =
@@ -118,7 +120,7 @@ function createCategoryIndex(categories: readonly MapCategoryDef[]): CategoryInd
       if (hit) return hit;
       const def = declared.get(id);
       const resolved: ResolvedCategory = def
-        ? { ...def, filterId: def.id, declared: true, family: categoryFamily(def.id, def.label) }
+        ? { ...def, filterId: def.id, declared: true, family: def.family ?? categoryFamily(def.id, def.label) }
         : {
             id,
             label: humanizeCategoryId(id),
@@ -353,7 +355,7 @@ export const LEGEND_FAMILY_ORDER: readonly LegendFamily[] = [
 export function groupByFamily<T extends MapCategoryDef>(cats: readonly T[]): { family: LegendFamily; cats: T[] }[] {
   const by = new Map<LegendFamily, T[]>();
   for (const c of cats) {
-    const family: LegendFamily = c.id === OTHER_CATEGORY_ID ? 'other' : categoryFamily(c.id, c.label);
+    const family: LegendFamily = c.id === OTHER_CATEGORY_ID ? 'other' : c.family ?? categoryFamily(c.id, c.label);
     const list = by.get(family);
     if (list) list.push(c);
     else by.set(family, [c]);

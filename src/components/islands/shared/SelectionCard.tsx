@@ -18,8 +18,10 @@ import type { MapLine, MapPoint } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { buildCategoryIndex, formatLatLon, type MapCategoryDef } from '../../../lib/map-style';
 import { eventHrefFor, type MapSelection } from '../../../lib/map-selection';
-import { tierClass, tierLabelFull, WEAPON_TYPE_LABELS, STATUS_LABELS } from '../map-helpers';
+import { tierClass, tierLabelFull, weaponLabel, strikeStatusLabel } from '../map-helpers';
 import { t, tf } from '../../../i18n/translations';
+import { fallbackTextLang, nameLang } from '../../../lib/text-lang';
+import { formatDate } from '../../../lib/timeline-bar-utils';
 import { useLocale } from '../../../i18n/useLocale';
 import { alsoInHref, alsoInTitle, alsoInTrackerName } from '../../../lib/also-in';
 import { spanishBase } from '../../../lib/event-slug';
@@ -84,6 +86,10 @@ export default function SelectionCard({
   const alsoInIndex = useContext(AlsoInContext);
   const alsoHeadingId = useId();
   const also = alsoInIndex?.[point?.id ?? line?.id ?? ''];
+  // The map's words are translated one by one (data.ts): the rest is English and says so.
+  const name = (text: string | undefined) => (text ? nameLang(text, locale) : undefined);
+  const prose = (text: string | undefined) => fallbackTextLang(text, locale, true);
+  const sure = (c: string) => (c === 'high' || c === 'medium' || c === 'low' ? t(`confidence.${c}`, locale) : c);
   // A page in English opened from one that is not: say so in the link.
   const langOf = (to: string | undefined) => (locale === 'en' || !to || to.startsWith(spanishBase(base)) ? undefined : 'en');
 
@@ -104,11 +110,11 @@ export default function SelectionCard({
 
       {point && (
         <>
-          <h3 className="sel-card-title" ref={titleRef}>{point.label}</h3>
-          {point.sub && <p className="sel-card-body">{point.sub}</p>}
+          <h3 className="sel-card-title" ref={titleRef} lang={name(point.label)}>{point.label}</h3>
+          {point.sub && <p className="sel-card-body" lang={prose(point.sub)}>{point.sub}</p>}
           <div className="sel-card-meta">
-            <span className={`source-chip ${tierClass(point.tier)}`}>{tierLabelFull(point.tier)}</span>
-            <span>{point.date}</span>
+            <span className={`source-chip ${tierClass(point.tier)}`}>{tierLabelFull(point.tier, locale)}</span>
+            <span>{formatDate(point.date, locale)}</span>
             <span>{formatLatLon(point.lat, point.lon)}</span>
           </div>
         </>
@@ -116,20 +122,20 @@ export default function SelectionCard({
 
       {line && (
         <>
-          <h3 className="sel-card-title" ref={titleRef}>{line.label}</h3>
+          <h3 className="sel-card-title" ref={titleRef} lang={name(line.label)}>{line.label}</h3>
           <dl className="sel-card-facts">
-            <dt>{t('map.time', locale)}</dt><dd>{line.date}{line.time ? ` · ${line.time} UTC` : ''}</dd>
-            {line.weaponType && <><dt>{t('selection.weapon', locale)}</dt><dd>{WEAPON_TYPE_LABELS[line.weaponType] ?? line.weaponType}</dd></>}
-            {line.platform && <><dt>{t('map.platform', locale)}</dt><dd>{line.platform}</dd></>}
+            <dt>{t('map.time', locale)}</dt><dd>{formatDate(line.date, locale)}{line.time ? ` · ${line.time} UTC` : ''}</dd>
+            {line.weaponType && <><dt>{t('selection.weapon', locale)}</dt><dd>{weaponLabel(line.weaponType, locale)}</dd></>}
+            {line.platform && <><dt>{t('map.platform', locale)}</dt><dd lang={name(line.platform)}>{line.platform}</dd></>}
             {(line.launched != null || line.intercepted != null) && (
               <><dt>{t('map.launched', locale)} / {t('map.intercepted', locale)}</dt><dd>{line.launched ?? '—'} / {line.intercepted ?? '—'}</dd></>
             )}
-            {line.status && <><dt>{t('map.status', locale)}</dt><dd>{STATUS_LABELS[line.status] ?? line.status}</dd></>}
-            {line.damage && <><dt>{t('map.damage', locale)}</dt><dd>{line.damage}</dd></>}
-            {line.casualties && <><dt>{t('map.casualties', locale)}</dt><dd>{line.casualties}</dd></>}
-            {line.confidence && <><dt>{t('selection.confidence', locale)}</dt><dd>{line.confidence}</dd></>}
+            {line.status && <><dt>{t('map.status', locale)}</dt><dd>{strikeStatusLabel(line.status, locale)}</dd></>}
+            {line.damage && <><dt>{t('map.damage', locale)}</dt><dd lang={name(line.damage)}>{line.damage}</dd></>}
+            {line.casualties && <><dt>{t('map.casualties', locale)}</dt><dd lang={name(line.casualties)}>{line.casualties}</dd></>}
+            {line.confidence && <><dt>{t('selection.confidence', locale)}</dt><dd>{sure(line.confidence)}</dd></>}
           </dl>
-          {line.notes && <p className="sel-card-body"><strong>{t('selection.notes', locale)}:</strong> {line.notes}</p>}
+          {line.notes && <p className="sel-card-body"><strong>{t('selection.notes', locale)}:</strong> <span lang={prose(line.notes)}>{line.notes}</span></p>}
         </>
       )}
 
@@ -153,8 +159,8 @@ export default function SelectionCard({
                 <li key={p.id}>
                   <button type="button" onClick={() => onPick({ kind: 'point', id: p.id })}>
                     <span className="sel-card-dot" style={{ background: c.color }} aria-hidden="true" />
-                    <span className="sel-card-list-label">{p.label}</span>
-                    <span className="sel-card-list-date">{p.date}</span>
+                    <span className="sel-card-list-label" lang={name(p.label)}>{p.label}</span>
+                    <span className="sel-card-list-date">{formatDate(p.date, locale)}</span>
                   </button>
                 </li>
               );
@@ -173,7 +179,7 @@ export default function SelectionCard({
               return (
                 <li key={`${e.tracker}/${e.event}`}>
                   <span className="sel-card-also-tracker">{alsoInTrackerName(e, locale)}</span>
-                  <span className="sel-card-also-date">{e.date}</span>
+                  <span className="sel-card-also-date">{formatDate(e.date, locale)}</span>
                   {to
                     ? <a className="sel-card-also-title" href={to} hrefLang={langOf(to)} lang={title.lang}>{title.text}</a>
                     : <span className="sel-card-also-title" lang={title.lang}>{title.text}</span>}

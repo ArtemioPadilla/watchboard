@@ -20,7 +20,7 @@ export interface RelatedLink {
  * The related trackers worth linking: built (not draft, present), not the
  * tracker itself, one entry per slug, ordered by RELATION_ORDER then name.
  */
-export function relatedLinks(config: Pick<TrackerConfig, 'slug' | 'related'>, all: readonly TrackerConfig[]): RelatedLink[] {
+export function relatedLinks(config: Pick<TrackerConfig, 'slug' | 'related'>, all: readonly TrackerConfig[], nameOf: (t: TrackerConfig) => string = (t) => t.shortName || t.name): RelatedLink[] {
   const bySlug = new Map(all.map((t) => [t.slug, t]));
   const seen = new Set<string>();
   const out: RelatedLink[] = [];
@@ -28,7 +28,7 @@ export function relatedLinks(config: Pick<TrackerConfig, 'slug' | 'related'>, al
     const target = bySlug.get(r.slug);
     if (!target || target.status === 'draft' || r.slug === config.slug || seen.has(r.slug)) continue;
     seen.add(r.slug);
-    out.push({ slug: r.slug, name: target.shortName || target.name, relation: r.relation });
+    out.push({ slug: r.slug, name: nameOf(target), relation: r.relation });
   }
   return out.sort(
     (a, b) => RELATION_ORDER.indexOf(a.relation) - RELATION_ORDER.indexOf(b.relation) || a.name.localeCompare(b.name),
