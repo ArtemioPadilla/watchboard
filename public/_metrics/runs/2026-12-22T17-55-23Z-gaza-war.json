@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-22T17:55:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "gaza-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV2N2R09yWXdBWnRLMC1ab3lhQTE4UDhMZUQwdlVBMndTTFNXUnYwM2gtMlhkNnJmYWtWVWdYbDBtbm5RNUZfbFFNRWRvMFBkQUh4SFZpZ1NlR0FMYVQ3QUg0dmZoTVFuVjNEZy0tNndZcWRUelR3WTlUZV9JSnpRV3k2TGJnODFpRHZuVm5HR3ZFa091T2x5NVAtMGltT29NdTh5Uw?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
