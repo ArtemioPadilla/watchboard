@@ -1,10 +1,9 @@
 /**
  * Node-only tracker loader for tsx scripts (scripts/hourly-*.ts etc.).
  *
- * src/lib/tracker-registry.ts uses import.meta.glob (Vite-only) and is also
- * pulled into the browser bundle via constants.ts → MilitaryTabs.tsx, so it
- * can't be used outside Vite/Astro. This module mirrors loadAllTrackers()
- * for plain Node by reading the per-tracker tracker.json files off disk.
+ * src/lib/tracker-registry.ts uses import.meta.glob (Vite-only), so it can't
+ * be used outside Vite/Astro. This module mirrors loadAllTrackers() for plain
+ * Node by reading the per-tracker tracker.json files off disk.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';

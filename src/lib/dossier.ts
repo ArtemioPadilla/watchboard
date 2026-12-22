@@ -67,15 +67,16 @@ export interface NearbyEvent extends GeoIndexPoint {
   distanceKm: number;
 }
 
-export type DossierProvider = 'geocode' | 'facts' | 'extract';
+export type DossierProvider = 'geocode' | 'facts' | 'extract' | 'index';
 
 export interface Dossier {
   lat: number;
   lon: number;
   place: GeoPlace | null;
   facts: CountryFacts | null;
-  trackers: DossierTracker[];
-  nearby: NearbyEvent[];
+  /** Null while the site's own index has not arrived: "none here" is not known yet. */
+  trackers: DossierTracker[] | null;
+  nearby: NearbyEvent[] | null;
   degraded: DossierProvider[];
   fetchedAt: number;
   /** First paragraph of the country's English Wikipedia article, or null. */
@@ -315,6 +316,20 @@ export function eventsNear(lat: number, lon: number, points: GeoIndexPoint[], ra
 }
 
 /**
+ * The place joined with the site's own index (trackers and map points). Null
+ * for what has not been read: a slow connection used to read "No tracker
+ * covers this country yet" about Iraq, 3 s after the click, and stay so.
+ */
+export function withIndex(d: Dossier, index: { trackers: DossierTracker[] | null; points: GeoIndexPoint[] | null; failed?: boolean }): Dossier {
+  return {
+    ...d,
+    trackers: index.trackers && trackersForCountry(d.place?.countryCode ?? null, index.trackers),
+    nearby: index.points && eventsNear(d.lat, d.lon, index.points),
+    degraded: index.failed && !index.points && !d.degraded.includes('index') ? [...d.degraded, 'index'] : d.degraded,
+  };
+}
+
+/**
  * Composes the dossier. Geocoding and facts are fetched in sequence
  * (facts need the country code) but each failure is isolated: the result
  * always comes back, with `degraded` naming what could not be fetched.
@@ -322,7 +337,7 @@ export function eventsNear(lat: number, lon: number, points: GeoIndexPoint[], ra
 export async function buildDossier(
   lat: number,
   lon: number,
-  ctx: { trackers: DossierTracker[]; points: GeoIndexPoint[]; countryCode?: string | null },
+  ctx: { trackers: DossierTracker[] | null; points: GeoIndexPoint[] | null; countryCode?: string | null },
   deps: DossierDeps = {},
 ): Promise<Dossier> {
   const now = deps.now ?? Date.now;
@@ -360,13 +375,7 @@ export async function buildDossier(
       }
     }
   }
-  return {
-    lat, lon, place, facts, extract,
-    trackers: trackersForCountry(code, ctx.trackers),
-    nearby: eventsNear(lat, lon, ctx.points),
-    degraded,
-    fetchedAt: now(),
-  };
+  return withIndex({ lat, lon, place, facts, extract, trackers: null, nearby: null, degraded, fetchedAt: now() }, ctx);
 }
 
 export const _internal = { memoryStore };

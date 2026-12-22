@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { buildDossier, type Dossier, type DossierTracker, type GeoIndexPoint } from '../../../lib/dossier';
+import { buildDossier, withIndex, type Dossier, type DossierTracker, type GeoIndexPoint } from '../../../lib/dossier';
 import { useLiveSource } from '../../../lib/use-live-source';
 
 interface GeoIndex {
@@ -28,8 +28,9 @@ function basePath(): string {
 }
 
 /**
- * Owns the dossier lifecycle for one surface: `open(lat, lon)` fetches the
- * geo index (once, cached) and composes the dossier; `close()` clears it.
+ * Owns the dossier lifecycle for one surface: `open(lat, lon)` asks for the
+ * place and for the geo index (once, cached) at the same time; whichever comes
+ * last completes the dossier on screen. `close()` clears it.
  * A newer click supersedes an older in-flight one (sequence check), so a
  * slow Nominatim reply never overwrites a later selection.
  */
@@ -49,28 +50,12 @@ export function useDossier(overrideTrackers?: DossierTracker[]) {
     isEmpty: () => false,
   }), []);
   const index = useLiveSource<GeoIndex>(indexSpec, { enabled: state.target !== null });
-  const indexRef = useRef(index.data);
-  indexRef.current = index.data;
-  const indexStatusRef = useRef(index.status);
-  indexStatusRef.current = index.status;
 
   const run = useCallback(async (target: DossierTarget, mySeq: number) => {
-    // Wait briefly for the index if it is still loading; the dossier can
-    // still be built without it (fewer trackers/nearby events).
-    let idx = indexRef.current;
-    // Stop waiting as soon as the request has settled: a failed index must
-    // not cost every dossier a fixed 3 s stall.
-    // Right after open() the index hook may not have enabled itself yet
-    // ('disabled'/'idle'), so only a definite failure ends the wait early.
-    for (let i = 0; !idx && i < 20 && indexStatusRef.current !== 'error'; i++) {
-      await new Promise(r => setTimeout(r, 150));
-      idx = indexRef.current;
-    }
-    if (mySeq !== seq.current) return;
     try {
       const d = await buildDossier(target.lat, target.lon, {
-        trackers: overrideTrackers ?? idx?.trackers ?? [],
-        points: idx?.points ?? [],
+        trackers: null,
+        points: null,
         countryCode: target.countryCode ?? null,
       });
       if (mySeq !== seq.current) return;
@@ -79,7 +64,7 @@ export function useDossier(overrideTrackers?: DossierTracker[]) {
       if (mySeq !== seq.current) return;
       setState({ target, dossier: null, loading: false, error: err instanceof Error ? err.message : String(err) });
     }
-  }, [overrideTrackers]);
+  }, []);
 
   const open = useCallback((target: DossierTarget) => {
     seq.current += 1;
@@ -94,5 +79,10 @@ export function useDossier(overrideTrackers?: DossierTracker[]) {
 
   useEffect(() => () => { seq.current += 1; }, []);
 
-  return { ...state, open, close, indexStatus: index.status };
+  const failed = index.status === 'error';
+  const dossier = useMemo(() => state.dossier && withIndex(state.dossier, {
+    trackers: overrideTrackers ?? index.data?.trackers ?? null, points: index.data?.points ?? null, failed,
+  }), [state.dossier, overrideTrackers, index.data, failed]);
+
+  return { ...state, dossier, open, close };
 }

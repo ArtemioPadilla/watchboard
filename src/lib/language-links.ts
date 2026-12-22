@@ -1,6 +1,5 @@
 /**
- * The language switcher's links (`LanguageSwitcher.astro`, the mobile tab
- * shell's header): one per locale the page exists in, or, for an English-only
+ * The language switcher's links (`LanguageSwitcher.astro`): one per locale the page exists in, or, for an English-only
  * page, the locales of a page that has them (an event page offers its
  * tracker's dashboard). Before round 3 only the home page could change
  * language: from /es/gaza-war/ there was no way back to English (audit round

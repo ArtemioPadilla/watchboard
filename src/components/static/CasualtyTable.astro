@@ -1,12 +1,19 @@
 ---
+/**
+ * The human toll: who, killed, injured, when each figure was checked and by
+ * whom. A table on a computer; on a phone each row is a block with its own
+ * labels (the table did not fit and scrolled sideways inside the page).
+ */
 import type { CasualtyRow } from '../../lib/schemas';
-import { tierClass, tierLabel, contestedBadge } from '../../lib/tier-utils';
+import { tierClass } from '../../lib/tier-utils';
 import { t, type Locale } from '../../i18n/translations';
 import { dataDate, isOldRow } from '../../lib/kpi-freshness';
 import { fallbackLang } from '../../lib/fallback-lang';
+import { fold, NOTE_LEAD, SECTION_ANCHOR, sectionName, splitLead, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
 interface Props {
   casualties: CasualtyRow[];
+  title?: SectionName;
   /** Page locale for the section's own labels (data text is already localized). */
   locale?: Locale;
   /** The rows came from the English file on a localized page: mark them `lang="en"` (fallback-lang.ts). */
@@ -15,60 +22,74 @@ interface Props {
   live?: boolean;
 }
 
-const { casualties, locale = 'en', english = false, live = false } = Astro.props;
+const { casualties, locale = 'en', title = sectionName('casualties', [], locale), english = false, live = false } = Astro.props;
 const now = new Date();
+const w = TOPIC_TEXT[locale];
 /** Dates are in the page's language even where the rows around them are English. */
 const own = fallbackLang(locale, english) ? locale : undefined;
-
-function isHighKilled(killed: string): boolean {
-  return parseInt(killed) > 50 || killed.includes('–');
-}
+const { first, rest } = fold(casualties, VISIBLE_ROWS.casualties);
+const col = {
+  category: t('casualties.category', locale), killed: t('casualties.killed', locale), injured: t('casualties.injured', locale),
+  date: t('casualties.date', locale), source: t('casualties.source', locale),
+};
+/** Notes run up to 900 characters, four screens of a phone for five rows: the first sentences, and the rest one press away. */
+const note = (text: string) => splitLead(text, NOTE_LEAD);
+const doubt = (c: string) => w.doubt[(c in w.doubt ? c : 'yes') as keyof typeof w.doubt];
 ---
-<section class="section fade-in" id="sec-humanitarian">
-  <div class="section-header">
-    <span class="section-num">04</span>
-    <h2 class="section-title">{t('section.humanitarianImpact', locale)}</h2>
-  </div>
-  <div class="cas-table-wrap">
-    <table class="cas-table">
-      <caption class="sr-only">{t('casualties.caption', locale)}</caption>
-      <thead>
-        <tr>
-          <th>{t('casualties.category', locale)}</th><th>{t('casualties.killed', locale)}</th><th>{t('casualties.injured', locale)}</th><th>{t('casualties.date', locale)}</th><th>{t('casualties.source', locale)}</th>
-        </tr>
-      </thead>
-      <tbody lang={fallbackLang(locale, english)}>
-        {casualties.map(c => {
-          const badge = contestedBadge(c.contested);
-          return (
-            <>
-              <tr class="cas-row">
-                <td class="cas-category">{c.category}</td>
-                <td><span class={`cas-val ${isHighKilled(c.killed) ? 'high' : ''}`}>{c.killed}</span></td>
-                <td><span class="cas-val">{c.injured}</span></td>
-                <td class:list={['row-date', { old: isOldRow(c.lastUpdated, now, live) }]} lang={own}>{dataDate(c.lastUpdated, locale) ?? '—'}</td>
-                <td class="cas-source">
-                  {c.source}
-                  <span class="cas-marks"><span class={`source-chip ${tierClass(c.tier)}`}>{tierLabel(c.tier)}</span> <span class={`contested-badge ${badge.className}`}>{badge.text}</span></span>
-                </td>
+<section class="topic-section" id={SECTION_ANCHOR.casualties}>
+  <h2 lang={title.lang}>{title.label}</h2>
+  {[first, rest].filter((g) => g.length > 0).map((group, i) => {
+    const table = (
+      <table class="cas-table" role="table">
+        <caption class="sr-only">{t('casualties.caption', locale)}</caption>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">{col.category}</th><th role="columnheader" scope="col">{col.killed}</th><th role="columnheader" scope="col">{col.injured}</th><th role="columnheader" scope="col">{col.date}</th><th role="columnheader" scope="col">{col.source}</th></tr>
+        </thead>
+        <tbody role="rowgroup" lang={fallbackLang(locale, english)}>
+          {group.map((c) => (
+            <Fragment>
+              <tr class="cas-row" role="row">
+                <th class="cas-category" role="rowheader" scope="row">{c.category}</th>
+                <td role="cell" class="cas-num"><span class="cas-label" lang={own} aria-hidden="true">{col.killed}</span>{c.killed}</td>
+                <td role="cell" class="cas-num"><span class="cas-label" lang={own} aria-hidden="true">{col.injured}</span>{c.injured}</td>
+                <td role="cell" class:list={['row-date', { old: isOldRow(c.lastUpdated, now, live) }]} lang={own}>{dataDate(c.lastUpdated, locale) ?? '—'}</td>
+                <td role="cell" class="cas-source">{c.source} <span class={`cas-tier ${tierClass(c.tier)}`} lang={own}>({w.tier} {c.tier})</span>{c.contested !== 'no' && <span class="cas-doubt" lang={own}> · {doubt(c.contested)}</span>}</td>
               </tr>
               {/* The note has the full width: as a ninth of the row it was one word a line, 700 px tall. */}
-              {c.note && <tr class="cas-note"><td colspan="5">{c.note}</td></tr>}
-            </>
-          );
-        })}
-      </tbody>
-    </table>
-  </div>
+              {c.note && <tr class="cas-note" role="row"><td role="cell" colspan="5">{note(c.note).lead}{note(c.note).rest && <details class="topic-more"><summary lang={own}>{w.readMore}</summary>{note(c.note).rest}</details>}</td></tr>}
+            </Fragment>
+          ))}
+        </tbody>
+      </table>
+    );
+    return i === 0 ? table : <details class="topic-more"><summary>{w.more(group.length)}</summary>{table}</details>;
+  })}
 </section>
 
 <style>
-  .cas-table th, .cas-table td { padding-inline: 0.4rem; }
-  .cas-table td { vertical-align: top; }
-  .cas-row:has(+ .cas-note) td { border-bottom: none; padding-bottom: 0.2rem; }
-  .cas-category { font-weight: 500; color: var(--text-primary); }
-  .cas-source { font-size: 0.72rem; }
-  .cas-marks { display: block; margin-top: 0.25rem; }
-  .cas-marks .source-chip { font-size: 0.6rem; }
-  .cas-note td { padding-top: 0; font-size: 0.75rem; line-height: 1.5; color: var(--text-secondary); }
+  .cas-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+  .cas-table th, .cas-table td { padding: 0.8rem 1rem 0.8rem 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  thead th { width: 16%; border-bottom: 1px solid var(--border-light); font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); }
+  thead th:first-child { width: 28%; }
+  thead th:last-child { width: 24%; }
+  .cas-row > * { border-top: 1px solid var(--border); }
+  .cas-row:has(+ .cas-note) > * { padding-bottom: 0.25rem; }
+  .cas-category { font-weight: 600; color: var(--text-primary); }
+  .cas-num { font-size: 1.0625rem; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .cas-label { display: none; }
+  .row-date { font-size: 0.875rem; color: var(--text-secondary); }
+  .row-date.old { color: var(--accent-amber); }
+  .cas-source { font-size: 0.875rem; color: var(--text-secondary); }
+  .cas-doubt { color: var(--accent-amber); }
+  .cas-note td { padding-top: 0; font-size: 0.875rem; line-height: 1.55; color: var(--text-secondary); }
+  @media (max-width: 700px) {
+    .cas-table, .cas-table tbody { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .cas-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 1rem; padding: 0.9rem 0 0.25rem; border-top: 1px solid var(--border); }
+    .cas-row > *, .cas-row:has(+ .cas-note) > * { padding: 0; border: 0; }
+    .cas-category, .cas-source { grid-column: 1 / -1; }
+    .row-date { grid-column: 1 / -1; }
+    .cas-label { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--text-secondary); }
+    .cas-note, .cas-note td { display: block; padding: 0.25rem 0 0.9rem; }
+  }
 </style>

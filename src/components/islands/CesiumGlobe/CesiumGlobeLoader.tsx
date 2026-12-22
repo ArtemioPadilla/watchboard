@@ -1,7 +1,7 @@
 /**
  * The globe page's island. It used to receive every map point, line and event
  * (and artemis-2's 580 KB trajectory) as inline props: /iran-conflict/globe/
- * was 2.8 MB of HTML, the dashboard 0.5 MB. Like IntelMapLoader, it now
+ * was 2.8 MB of HTML, the dashboard 0.5 MB. Like TopicMap, it now
  * fetches the dashboard payload (/api/data/{slug}.json, shared with the
  * dashboard through the browser cache) and, for a mission, /api/mission/{slug}.json.
  *

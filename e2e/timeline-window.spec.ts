@@ -32,7 +32,7 @@ test.describe('Timeline window (desktop)', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test('a live tracker opens on today with a histogram, presets and LIVE', async ({ page }) => {
-    await page.goto('./iran-conflict/');
+    await page.goto('./iran-conflict/#map');
     const bar = await mapBar(page);
 
     await expect(bar.getByTestId('timeline-histogram').locator('rect').first()).toBeAttached();
@@ -70,7 +70,7 @@ test.describe('Timeline window (desktop)', () => {
   });
 
   test('a historical tracker has no LIVE and no wall clock, and opens on everything', async ({ page }) => {
-    await page.goto('./calderon-presidency/');
+    await page.goto('./calderon-presidency/#map');
     const bar = await mapBar(page);
     await expect(bar.locator('.utl-live')).toHaveCount(0);
     await expect(bar.locator('.utl-clocks')).toHaveCount(0);
@@ -94,7 +94,7 @@ test.describe('Timeline window (desktop)', () => {
   test('a finished story with a long epilogue shows its period, and what came after on its own', async ({ page }) => {
     // world-war-1 ends on 1918-11-11 but files commemorations up to 2026:
     // one range drew the war as a sliver at the left of 112 years.
-    await page.goto('./world-war-1/');
+    await page.goto('./world-war-1/#map');
     const bar = await mapBar(page);
     const spans = bar.getByTestId('timeline-spans');
     await expect(spans.locator('[data-span="period"]')).toHaveText('1914\u20131918');
@@ -114,7 +114,7 @@ test.describe('Timeline window (desktop)', () => {
   });
 
   test('the newest of a live window wears a ring; a window the map has nothing in says so', async ({ page }) => {
-    await page.goto('./iran-conflict/');
+    await page.goto('./iran-conflict/#map');
     const bar = await mapBar(page);
     await expect(bar.locator('.utl-preset')).toHaveCount(3);
     const map = page.locator('.leaflet-container:visible').first();
@@ -141,7 +141,7 @@ test.describe('Timeline window (desktop)', () => {
   });
 
   test('the events panel lists the whole window and works from the keyboard', async ({ page }) => {
-    await page.goto('./iran-conflict/');
+    await page.goto('./iran-conflict/#map');
     const bar = await mapBar(page);
     await bar.locator('[data-preset="30d"]').click();
     const map = page.locator('.map-container:visible').first();

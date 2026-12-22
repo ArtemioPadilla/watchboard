@@ -57,9 +57,9 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
   });
 });
 
-test('tracker page has one "Latest Events" heading (F-10)', async ({ page }) => {
+test('a topic page has one "What changed" heading (F-10)', async ({ page }) => {
   await page.goto('./iran-conflict/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('h2', { hasText: /^Latest Events$/ })).toHaveCount(1);
+  await expect(page.locator('h2', { hasText: /^What changed$/ })).toHaveCount(1);
 });
 
 test('/metrics/ run log is paginated (F-10)', async ({ page }) => {

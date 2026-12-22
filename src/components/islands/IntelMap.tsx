@@ -73,6 +73,8 @@ interface Props {
   /** `temporal: historical` (time-window.ts): no LIVE, opens on everything. */
   isHistorical?: boolean;
   endDate?: string;
+  /** The map sits in a page that scrolls: on a touch screen one finger scrolls it and two move the map. */
+  pageScroll?: boolean;
 }
 
 export default function IntelMap(props: Props) {
@@ -85,7 +87,7 @@ export default function IntelMap(props: Props) {
   );
 }
 
-function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, mapProfile, isHistorical = false, endDate }: Props) {
+function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, mapProfile, isHistorical = false, endDate, pageScroll = false }: Props) {
   // The tracker's own categories, passed down to LeafletMap so catColor()
   // resolves colours without a module singleton. An undeclared category is
   // grouped under one "Other" filter instead of vanishing (map-style.ts).
@@ -199,12 +201,20 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     ...timeViewParams(windowRef.current.win, windowRef.current.touched, live, dateRange.max),
     sel: selectionToParam(selectionRef.current),
   }), [live, dateRange.max]);
-  // The tracker page mounts this island twice (desktop layout + mobile tab
-  // shell) and CSS hides one; only the visible instance may write the URL,
-  // or the hidden one (with different props) overwrites the visible state.
   const rootRef = useRef<HTMLDivElement>(null);
-  const isHiddenInstance = () => { const el = rootRef.current; return !!el && (el.offsetParent === null || el.clientWidth === 0); };
-  useEffect(() => { if (!isHiddenInstance()) viewWriter.write(buildViewState()); }, [layers, extraLayers, timeWindow, timeTouched, selection, buildViewState, viewWriter]);
+  // The address says where the map is once the reader has used it, or if it
+  // already did when they arrived. Written on every load, a link copied by
+  // someone reading the page opened on the map instead.
+  const used = useRef(Object.keys(urlView).length > 0);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const kinds = ['pointerdown', 'keydown', 'wheel'] as const;
+    const mark = () => { used.current = true; };
+    for (const k of kinds) el.addEventListener(k, mark, { capture: true, passive: true });
+    return () => { for (const k of kinds) el.removeEventListener(k, mark, { capture: true }); };
+  }, []);
+  useEffect(() => { if (used.current) viewWriter.write(buildViewState()); }, [layers, extraLayers, timeWindow, timeTouched, selection, buildViewState, viewWriter]);
   useEffect(() => () => viewWriter.cancel(), [viewWriter]);
   // Live viewport for the flights bbox (E2.H2: "bbox de map.getBounds()").
   // Kept in state, not a ref, because the bbox is a hook input.
@@ -212,7 +222,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const handleViewChange = useCallback((lat: number, lon: number, zoom: number, bounds?: ViewBounds) => {
     cameraRef.current = { lat, lon, zoom };
     if (bounds) setViewBounds(prev => (prev && prev.latMin === bounds.latMin && prev.latMax === bounds.latMax && prev.lonMin === bounds.lonMin && prev.lonMax === bounds.lonMax) ? prev : bounds);
-    if (!isHiddenInstance()) viewWriter.write(buildViewState());
+    if (used.current) viewWriter.write(buildViewState());
   }, [buildViewState, viewWriter]);
   const buildShareUrl = useCallback(() => viewWriter.flush(buildViewState()), [buildViewState, viewWriter]);
 
@@ -512,7 +522,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   useEffect(() => {
     if (!selection) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || e.defaultPrevented || isHiddenInstance()) return;
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
       setSelection(null);
     };
     window.addEventListener('keydown', onKey);
@@ -534,19 +544,10 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     }
     return cnts;
   }, [filteredPoints, filterCats, catIndex]);
-  // The page mounts this island twice (desktop + mobile shell): unique ids.
   const skipTargetId = `map-end-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   return (
-    <section className="section" id="sec-map">
-      <div className="section-header">
-        <span className="section-num">02</span>
-        {/* Neutral for every tracker: "Theater of Operations" sat over vaccine
-            trial sites and K-pop venues (audit F0). */}
-        <h2 className="section-title">{t('map.sectionTitle', locale)}</h2>
-        <span className="section-count">{tf('map.locationsVectors', locale, { locations: filteredPoints.length, vectors: filteredLines.length })}</span>
-      </div>
-
+    <>
       {/* Past the map in one key press: its markers are one Tab stop now
           (map-keyboard.ts), but the zoom, layer and timeline controls are
           still a dozen (audit round 3, SEO #1). */}
@@ -560,6 +561,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
       <div className={`map-container${selection ? ' has-selection' : ''}${compare ? ' compare-active' : ''}`} ref={rootRef}>
         <LeafletMap
           onMap={setBaseMap}
+          pageScroll={pageScroll}
           initialView={urlView.lat !== undefined && urlView.lon !== undefined ? { lat: urlView.lat, lon: urlView.lon, zoom: urlView.zoom ?? 5 } : undefined}
           onViewChange={handleViewChange}
           onGroundClick={handleGroundClick}
@@ -755,6 +757,6 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
         />
       </div>
       <span id={skipTargetId} tabIndex={-1} className="map-skip-target" />
-    </section>
+    </>
   );
 }

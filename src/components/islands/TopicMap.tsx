@@ -1,0 +1,106 @@
+/**
+ * The topic's map, on every screen (plan 2.1). It replaces two mounts of the
+ * same map (the desktop column and the phone's MAP tab).
+ *
+ * - The data comes from the dashboard payload, on mount, not in the page
+ *   (~850 KB per topic).
+ * - On a touch screen one finger scrolls the page past the map and two move
+ *   it; full screen gives it one-finger panning. Full screen is a fixed layer
+ *   with the page behind it inert: iPhones have no Fullscreen API.
+ * - On a phone the filter column and the rarer time controls open from two
+ *   buttons, so the map itself is what shows.
+ */
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import type { MapCategory } from '../../lib/map-utils';
+import type { MapProfile } from '../../lib/map-profile';
+import { useTrackerData } from './shared/useTrackerData';
+import { AlsoInContext } from './shared/AlsoInContext';
+import { t, type Locale } from '../../i18n/translations';
+import { withEventPlaces } from '../../lib/event-places-view';
+import { inertAround } from '../../lib/dialog-a11y';
+
+const IntelMap = lazy(() => import('./IntelMap'));
+
+interface Props {
+  trackerSlug: string;
+  /** Payload URL (trackerDataUrl()); defaults to the English /api/data/{slug}.json. */
+  dataUrl?: string;
+  locale?: Locale;
+  weatherPoints?: { lat: number; lon: number; label: string }[];
+  liveLayers?: string[];
+  staticLayers?: string[];
+  categories?: MapCategory[];
+  mapCenter?: { lon: number; lat: number };
+  mapBounds?: { lonMin: number; lonMax: number; latMin: number; latMax: number };
+  radioCountryCodes?: string[];
+  /** resolveMapProfile(config): what the map draws besides the tracker's data. */
+  mapProfile?: MapProfile;
+  /** `temporal: historical`: no LIVE, no wall clock, opens on everything (time-window.ts). */
+  isHistorical?: boolean;
+  endDate?: string;
+}
+
+/** Something open over the map that takes Esc before full screen does. */
+const TAKES_ESC = '.sel-card, .map-dossier, .map-radio-card, .replay-bar, [data-testid="events-panel"]';
+
+export default function TopicMap({ trackerSlug, dataUrl, locale = 'en', categories, ...map }: Props) {
+  const { data, error } = useTrackerData(dataUrl ?? `/api/data/${trackerSlug}.json`);
+  const root = useRef<HTMLDivElement>(null);
+  const [full, setFull] = useState(false);
+  const [layers, setLayers] = useState(false);
+  const [more, setMore] = useState(false);
+  // Recent events placed from their titles (event-places.ts) join the points.
+  const merged = useMemo(
+    () => data ? withEventPlaces(data.mapPoints, categories ?? [], data.eventPlaces, data.events, locale) : null,
+    [data, categories, locale],
+  );
+
+  useEffect(() => {
+    const el = root.current;
+    if (!full || !el) return;
+    const undo = inertAround(el);
+    document.documentElement.classList.add('topic-map-full');
+    // Capture: the map's own Esc handlers run after this one looks at what is open.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !el.querySelector(TAKES_ESC)) setFull(false);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      document.documentElement.classList.remove('topic-map-full');
+      undo();
+      // Back where the reader was: the button they opened it with.
+      el.querySelector<HTMLButtonElement>('.topic-map-expand')?.focus();
+    };
+  }, [full]);
+
+  const cls = ['topic-map', full && 'is-full', layers && 'show-layers', more && 'show-more'].filter(Boolean).join(' ');
+  return (
+    <div ref={root} className={cls} data-testid="topic-map" {...(full ? { role: 'dialog', 'aria-modal': true, 'aria-label': t('map.sectionTitle', locale) } : {})}>
+      {data && merged ? (
+        <>
+          <div className="topic-map-tools">
+            <button type="button" className="topic-map-narrow" aria-expanded={layers} onClick={() => setLayers((v) => !v)}>{t('mobile.layers', locale)}</button>
+            <button type="button" className="topic-map-narrow" aria-expanded={more} aria-label={t(more ? 'mobile.lessLabel' : 'mobile.moreLabel', locale)} onClick={() => setMore((v) => !v)}>{t(more ? 'mobile.less' : 'mobile.more', locale)}</button>
+            <button type="button" className="topic-map-expand" onClick={() => setFull((v) => !v)}>{t(full ? 'map.exitFull' : 'map.full', locale)}</button>
+          </div>
+          <AlsoInContext.Provider value={data.alsoIn}>
+            <Suspense fallback={<p className="topic-map-note">{t('map.loading', locale)}</p>}>
+              <IntelMap
+                {...map}
+                trackerSlug={trackerSlug}
+                points={merged.points}
+                lines={data.mapLines}
+                events={data.events}
+                categories={merged.categories}
+                pageScroll={!full}
+              />
+            </Suspense>
+          </AlsoInContext.Provider>
+        </>
+      ) : (
+        <p className="topic-map-note" role={error ? 'alert' : undefined}>{t(error ? 'trackerData.loadError' : 'map.loading', locale)}</p>
+      )}
+    </div>
+  );
+}

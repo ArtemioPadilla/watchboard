@@ -63,6 +63,18 @@ export function inertSiblings<T extends { inert: boolean; contains(other: T): bo
   return () => { for (const el of changed) el.inert = false; };
 }
 
+/**
+ * Everything on the page but `el` and its ancestors made inert, wherever in
+ * the document `el` sits (a map shown full screen in place). Returns the undo.
+ */
+export function inertAround(el: HTMLElement): () => void {
+  const undo: (() => void)[] = [];
+  for (let node = el; node.parentElement && node !== document.body; node = node.parentElement) {
+    undo.push(inertSiblings<HTMLElement>(node, { children: Array.from(node.parentElement.children).filter((c): c is HTMLElement => c instanceof HTMLElement) }));
+  }
+  return () => { for (const u of undo) u(); };
+}
+
 /** Focusable, visible, non-inert descendants in DOM order. */
 export function focusableWithin(root: HTMLElement): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter((el) => {

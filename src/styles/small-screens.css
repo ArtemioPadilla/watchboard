@@ -1,0 +1,62 @@
+/*
+ * What the maps and the 3D globe leave out on a phone. The phone's own tab
+ * app, which this file held (mobile-tabs.css), went with plan 2.1.
+ */
+
+@media (max-width: 768px) {
+  /* Hide the map's built-in legend on mobile — the filter chips at top already show categories */
+  .map-legend-overlay { display: none !important; }
+
+  /* Hide the timeline bar's legend and stats on mobile — they overlap and clutter the small screen */
+  .utl-legend { display: none !important; }
+  .utl-stats { display: none !important; }
+
+  /* Globe controls: compact sizing */
+
+  .globe-toolbar-icons {
+    width: 30px;
+    gap: 2px;
+  }
+
+  .globe-toolbar-icon {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 0.65rem !important;
+  }
+
+  /* Globe flyout panels: constrain width on mobile */
+  .globe-flyout {
+    max-width: calc(100vw - 60px) !important;
+    max-height: 50vh !important;
+    overflow-y: auto !important;
+  }
+
+  /* Globe header: hide on mobile (the sheet has it) */
+  .globe-header { display: none !important; }
+
+  /* Globe KPI strip: hide on mobile (the sheet has it) */
+  .globe-kpi-strip { display: none !important; }
+
+  /* Globe events panel/toggle: hide on mobile (the sheet's Events tab) */
+  .globe-events-panel { display: none !important; }
+  .globe-events-toggle { display: none !important; }
+
+  /* Globe info panel: right slot is hidden on mobile; no sizing override needed */
+
+  /* HUD overlay: hide on mobile */
+  .hud-overlay { display: none !important; }
+}
+
+/* ─── Globe mobile sheet event card thumbnail ─── */
+.mobile-event-card-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* A phone on its side: the site menu takes less of the little height there is. */
+@media (max-width: 768px) and (orientation: landscape) {
+  :root { --site-header-h: 41px; }
+}

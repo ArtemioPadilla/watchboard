@@ -80,6 +80,8 @@ interface Props {
   passive?: boolean;
   /** The Leaflet map, once it exists. */
   onMap?: (map: L.Map) => void;
+  /** On a touch screen one finger scrolls the page past the map and two move it. */
+  pageScroll?: boolean;
 }
 
 /** Opacity factor of what is not selected while something is. */
@@ -264,6 +266,38 @@ function ScrollZoomGuard() {
   }, [map]);
 
   return null;
+}
+
+/**
+ * A map as wide as the phone caught every finger that meant to scroll the
+ * page. While `on`, one finger scrolls (Leaflet's own two-finger gesture still
+ * pans and zooms) and a line over the map says so. Mouse and pen drag as ever.
+ */
+function TouchPanGuard({ on }: { on: boolean }) {
+  const map = useMap();
+  const locale = useLocale();
+  const [hint, setHint] = useState(false);
+  useEffect(() => {
+    if (!on || typeof matchMedia === 'undefined' || !matchMedia('(pointer: coarse)').matches) return;
+    map.dragging.disable();
+    const el = map.getContainer();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onMove = (e: TouchEvent) => {
+      // A finger on a card or a control over the map is using that, not the map.
+      if (e.touches.length !== 1) { setHint(false); return; }
+      setHint(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => setHint(false), 1400);
+    };
+    el.addEventListener('touchmove', onMove, { passive: true });
+    return () => {
+      el.removeEventListener('touchmove', onMove);
+      clearTimeout(timer);
+      setHint(false);
+      map.dragging.enable();
+    };
+  }, [map, on]);
+  return hint ? <div className="map-touch-hint" aria-hidden="true">{t('map.twoFingers', locale)}</div> : null;
 }
 
 /**
@@ -503,9 +537,7 @@ function ViewReporter({ onViewChange }: { onViewChange?: (lat: number, lon: numb
   useEffect(() => {
     if (!onViewChange) return;
     const report = () => {
-      // The tracker page mounts the map twice (desktop layout + mobile tab
-      // shell) and CSS hides one. A hidden Leaflet has a 0x0 container and
-      // a meaningless centre; it must never write the URL.
+      // A Leaflet with no size yet has a meaningless centre.
       const el = map.getContainer();
       if (el.offsetParent === null || el.clientWidth === 0) return;
       const c = map.getCenter();
@@ -528,7 +560,7 @@ export default function LeafletMap({
   flights, terminatorPolygon, currentDate, timeWindow, aging = false, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
   onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
-  features = profileFeatures('neutral'), onSelectStack, passive = false, onMap,
+  features = profileFeatures('neutral'), onSelectStack, passive = false, onMap, pageScroll = false,
 }: Props) {
   const locale = useLocale();
   const center: LatLngExpression = mapCenter ? [mapCenter.lat, mapCenter.lon] : [29, 49];
@@ -661,6 +693,7 @@ export default function LeafletMap({
       {!passive && (
         <>
           <ScrollZoomGuard />
+          <TouchPanGuard on={pageScroll} />
           <MarkerKeyboardNav />
           <ViewReporter onViewChange={onViewChange} />
           <GroundClickReporter onGroundClick={onGroundClick} />

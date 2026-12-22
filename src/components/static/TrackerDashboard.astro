@@ -1,58 +1,55 @@
 ---
 /**
- * The tracker dashboard, in every locale. `src/pages/[tracker]/index.astro`
- * and `src/pages/{es,fr,pt}/[tracker]/index.astro` are one-line wrappers
- * around it; the localized routes used to be an older fork that inlined the
- * whole data set into the HTML (12.8 MB on /es/iran-conflict/, review
- * 2026-12 F-01).
+ * The page of a topic, in every locale and on every screen (plan 2.1): what is
+ * happening, what changed, the map, the figures, then the detail.
+ * `src/pages/[tracker]/index.astro` and its `es/`, `fr/`, `pt/` copies are
+ * one-line wrappers around it.
  *
- * Nothing big is serialized into island props: the map, the mobile shell and
- * the timeline fetch the dashboard payload (`/api/data/{slug}.json`, or the
- * localized sibling when the tracker has a current translation) once, on
- * mount, and LatestEvents gets the newest 20 events only.
+ * All of it is in the HTML but the map and the timeline, which fetch the
+ * dashboard payload (`/api/data/{slug}.json`, or the localized sibling when
+ * the tracker has a current translation) once, when they come into view.
  */
+import '../../styles/topic.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from './Header.astro';
-import HeroKpiCombo from './HeroKpiCombo.astro';
+import TopicBar from './TopicBar.astro';
+import TopicOpening from './TopicOpening.astro';
+import TopicFigures from './TopicFigures.astro';
 import CasualtyTable from './CasualtyTable.astro';
 import EconGrid from './EconGrid.astro';
 import ClaimsMatrix from './ClaimsMatrix.astro';
 import PoliticalGrid from './PoliticalGrid.astro';
+import MilitaryLists from './MilitaryLists.astro';
 import SourceLegend from './SourceLegend.astro';
 import EmbedModal from './EmbedModal.astro';
 import Footer from './Footer.astro';
 import GeoBreadcrumb from './GeoBreadcrumb.astro';
 import RelatedTrackers from './RelatedTrackers.astro';
 import KeyActors from './KeyActors.astro';
+import SharedHappenings from './SharedHappenings.astro';
+import SearchFacets from './SearchFacets.astro';
+import TimelineSectionLoader from '../islands/TimelineSectionLoader';
+import TopicMap from '../islands/TopicMap';
+import DegradedSources from '../islands/shared/DegradedSources';
+
+import { loadTrackerData, servesLocaleData } from '../../lib/data';
+import type { TrackerConfig } from '../../lib/tracker-config';
 import { entityPath, hasEntityPage } from '../../lib/ontology/entity-path';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
-import SharedHappenings from './SharedHappenings.astro';
 import { pageGraph, trackerActors, trackerSharedHappenings } from '../../lib/ontology/page-graph';
-import { pausedSince, pausedNote, PAUSED_STATUS } from '../../lib/paused-tracker';
-
-import TimelineSectionLoader from '../islands/TimelineSectionLoader';
-import IntelMapLoader from '../islands/IntelMapLoader';
-import MilitaryTabs from '../islands/MilitaryTabs';
-import DegradedSources from '../islands/shared/DegradedSources';
-import LatestEvents from '../islands/LatestEvents';
-import MobileTabShellLoader from '../islands/mobile/MobileTabShellLoader';
-
-import { loadTrackerData, servesLocaleData } from '../../lib/data';
+import { pausedSince, pausedNote } from '../../lib/paused-tracker';
 import { globeOffered } from '../../lib/globe-offer';
-import type { TrackerConfig } from '../../lib/tracker-config';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
-import { selectLatestEvents } from '../../lib/latest-events';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
-import { FALLBACK_LANG, NO_FALLBACK, fallbackLang } from '../../lib/fallback-lang';
-import { eventPermalink } from '../../lib/event-slug';
+import { FALLBACK_LANG, NO_FALLBACK } from '../../lib/fallback-lang';
 import { isLiveTracker } from '../../lib/time-window';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
-import SearchFacets from './SearchFacets.astro';
 import { dashboardDescription, dashboardFaqAnswers } from '../../lib/dashboard-seo';
 import { resolveMapProfile } from '../../lib/map-profile';
+import { trackerNameEs } from '../../lib/tracker-names-es';
+import { domainName, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
   config: TrackerConfig;
@@ -61,13 +58,12 @@ interface Props {
 
 const { config, locale = 'en' } = Astro.props;
 const isEnglish = locale === 'en';
-const data = loadTrackerData(config.slug, config.eraLabel, isEnglish ? undefined : locale);
+const { slug } = config;
+const data = loadTrackerData(slug, config.eraLabel, isEnglish ? undefined : locale);
 // Day count, dateline and day-counter KPIs are already computed from
 // startDate by loadTrackerData (E4-01, day-count.ts).
 const { meta, kpis } = data;
 const flatEvents = flattenTimelineEvents(data.timeline);
-// The 3D button only where the globe has places to show (globe-offer.ts).
-const showGlobe = globeOffered(config, data);
 // English text served on a localized page is marked lang="en" (WCAG 3.1.2,
 // fallback-lang.ts). The data stays as loaded; the marks ride beside it.
 const fallback = data.englishFallback ?? NO_FALLBACK;
@@ -75,23 +71,13 @@ const englishEventIds = new Set(fallback.eventIds);
 // Whole-file sections (casualties, econ, claims, political, military lists)
 // served from the English file: most trackers translate only meta, KPIs,
 // events and digests (audit round 2, #3). A served translation is never marked.
-const englishSection = fallback.sections ?? {};
-const militaryLangs = {
-  strikes: fallbackLang(locale, englishSection.strikeTargets),
-  retaliation: fallbackLang(locale, englishSection.retaliation),
-  assets: fallbackLang(locale, englishSection.assets),
-  // Tab labels are tracker.json text (or the English defaults).
-  tabs: fallbackLang(locale, true),
-};
-const latestEvents = selectLatestEvents(flatEvents).map((ev) =>
-  englishEventIds.has(ev.id) ? { ...ev, lang: FALLBACK_LANG } : ev);
-const categories = config.map?.categories ?? [];
-const mapProfile = resolveMapProfile(config);
+const english = fallback.sections ?? {};
 
 // Ontology graph (ON-09): built once per build, looked up by slug.
 const graph = pageGraph();
-const keyActors = trackerActors(graph, config.slug, locale);
-const sharedHappenings = trackerSharedHappenings(graph, config.slug);
+const sharedHappenings = trackerSharedHappenings(graph, slug);
+// The people and organisations the topic turns on; its related topics share their link to the explorer.
+const actors = trackerActors(graph, slug, locale);
 // The tracker's own events of those happenings, with the date of their page
 // and the title in the page locale (translated data when it is served).
 const sharedIds = new Set(sharedHappenings.map((h) => h.event));
@@ -101,58 +87,37 @@ const ownSharedEvents = new Map(
 
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
-const localizedPayload = servesLocaleData(config.slug, locale);
-const dataUrl = trackerDataUrl(basePath, config.slug, locale, localizedPayload);
+const localizedPayload = servesLocaleData(slug, locale);
+const dataUrl = trackerDataUrl(basePath, slug, locale, localizedPayload);
 // A localized page reading the English payload shows English text throughout;
 // otherwise the localized payload lists what is English (fallback-lang.ts).
 const payloadAllEnglish = !isEnglish && !localizedPayload;
 
-// Status label from temporal + domain, in the page's language.
-const STATUS_LABELS: Record<Locale, { live: string; historical: string; fallback: string; domains: Record<string, string> }> = {
-  en: {
-    live: 'ACTIVE', historical: 'HISTORICAL', fallback: 'TRACKER',
-    domains: {
-      conflict: 'CONFLICT', security: 'SECURITY', governance: 'GOVERNANCE',
-      disaster: 'DISASTER', 'human-rights': 'HUMAN RIGHTS', science: 'SCIENCE',
-      space: 'SPACE', economy: 'ECONOMY', culture: 'CULTURE', history: 'HISTORY',
-    },
-  },
-  es: {
-    live: 'ACTIVO', historical: 'HISTÓRICO', fallback: 'TRACKER',
-    domains: {
-      conflict: 'CONFLICTO', security: 'SEGURIDAD', governance: 'GOBIERNO',
-      disaster: 'DESASTRE', 'human-rights': 'DERECHOS HUMANOS', science: 'CIENCIA',
-      space: 'ESPACIO', economy: 'ECONOMÍA', culture: 'CULTURA', history: 'HISTORIA',
-    },
-  },
-  fr: {
-    live: 'ACTIF', historical: 'HISTORIQUE', fallback: 'DOSSIER',
-    domains: {
-      conflict: 'CONFLIT', security: 'SÉCURITÉ', governance: 'GOUVERNANCE',
-      disaster: 'CATASTROPHE', 'human-rights': 'DROITS HUMAINS', science: 'SCIENCE',
-      space: 'ESPACE', economy: 'ÉCONOMIE', culture: 'CULTURE', history: 'HISTOIRE',
-    },
-  },
-  pt: {
-    live: 'ATIVO', historical: 'HISTÓRICO', fallback: 'RASTREADOR',
-    domains: {
-      conflict: 'CONFLITO', security: 'SEGURANÇA', governance: 'GOVERNANÇA',
-      disaster: 'DESASTRE', 'human-rights': 'DIREITOS HUMANOS', science: 'CIÊNCIA',
-      space: 'ESPAÇO', economy: 'ECONOMIA', culture: 'CULTURA', history: 'HISTÓRIA',
-    },
-  },
-};
-const statusText = STATUS_LABELS[locale];
+const nameEs = locale === 'es' ? trackerNameEs(slug) : null;
+const name = nameEs ?? config.shortName;
+const nameLang = isEnglish || nameEs ? undefined : FALLBACK_LANG;
 // A frozen tracker (scripts/lib/freezer.ts) is not updated automatically:
-// say PAUSED, not ACTIVE, and why in the tooltip.
+// say paused, and why in the tooltip.
 const frozenSince = pausedSince(config);
 const paused = frozenSince ? pausedNote(frozenSince, locale) : undefined;
-const temporalLabel = config.temporal === 'historical'
-  ? statusText.historical
-  : frozenSince ? PAUSED_STATUS[locale] : statusText.live;
 /** Open topic: its figures can go out of date. A closed one's do not (plan 0.3). */
 const live = isLiveTracker(config.temporal === 'historical', config.endDate, new Date().toISOString().slice(0, 10));
-const statusLabel = `${temporalLabel} ${statusText.domains[config.domain || ''] || statusText.fallback}`;
+
+const uses = (id: string) => (config.sections as string[]).includes(id);
+const sections = topicSections({
+  latest: flatEvents.length > 0,
+  map: uses('map'),
+  figures: kpis.length > 0,
+  timeline: uses('timeline') && flatEvents.length > 0,
+  casualties: uses('casualties') && data.casualties.length > 0,
+  economic: uses('economic') && data.econ.length > 0,
+  claims: uses('claims') && data.claims.length > 0,
+  political: uses('political') && data.political.length > 0,
+  military: uses('military') && data.strikeTargets.length + data.retaliationData.length + data.assetsData.length > 0,
+}).map((id) => ({ id, name: sectionName(id, config.navSections, locale) }));
+const has = (id: string) => sections.some((s) => s.id === id);
+const title = (id: string) => sections.find((s) => s.id === id)!.name;
+const w = TOPIC_TEXT[locale];
 
 const TITLE_SUFFIX: Record<Locale, string> = {
   en: 'Intel Dashboard',
@@ -161,24 +126,8 @@ const TITLE_SUFFIX: Record<Locale, string> = {
   pt: 'Painel de Inteligência',
 };
 
-// Screen-reader headings that also anchor the header's #section links.
-const heading = isEnglish
-  ? {
-      events: 'Latest Events', military: 'Military Operations', casualties: 'Casualties',
-      economic: 'Economic Impact', claims: 'Contested Claims', political: 'Political Landscape',
-      timeline: 'Timeline',
-    }
-  : {
-      events: t('section.latestEvents', locale), military: t('section.militaryOperations', locale),
-      casualties: t('section.casualties', locale), economic: t('section.economicImpact', locale),
-      claims: t('nav.contested-claims', locale), political: t('section.politicalDiplomatic', locale),
-      timeline: t('section.timeline', locale),
-    };
-
-// English-only blocks: the FAQ schema, the crawlable event list (event
-// permalinks exist in English only), the geo breadcrumb (links to the English
-// /geo/ pages) and the embed modal (English UI). The localized pages never had
-// them; adding them is a separate, translated change.
+// English-only blocks: the FAQ schema, the geo breadcrumb (links to the
+// English /geo/ pages) and the embed modal (English UI).
 const faq = dashboardFaqAnswers({
   name: config.name, description: config.description, status: config.status, temporal: config.temporal,
   startDate: config.startDate, eventCount: flatEvents.length, pausedNote: paused,
@@ -197,7 +146,7 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
 <BaseLayout
   title={`${config.shortName} — ${TITLE_SUFFIX[locale]}`}
   description={pageDescription}
-  trackerSlug={config.slug}
+  trackerSlug={slug}
   githubRepo={config.githubRepo}
   locale={locale}
 >
@@ -205,173 +154,70 @@ const pageDescription = dashboardDescription({ locale, configDescription: config
     {faqSchema && <script is:inline type="application/ld+json" set:html={jsonLd(faqSchema)} />}
   </Fragment>
 
-  <!-- Desktop layout -->
-  <div class="desktop-layout">
-    <Header meta={meta} closed={!live} navSections={config.navSections} trackerSlug={config.slug} globeEnabled={showGlobe} statusLabel={statusLabel} pausedNote={paused} locale={locale} englishMeta={fallback.meta} />
-    <main id="main-content">
-      {isEnglish && (
-        <GeoBreadcrumb
-          geoPath={config.geoPath}
-          region={config.region}
-          country={config.country ? countryName(config.country) : undefined}
-          state={config.state}
-          city={config.city}
-          neighborhood={config.neighborhood}
-        />
-      )}
-
-      <HeroKpiCombo meta={meta} kpis={kpis} locale={locale} temporal={config.temporal} trackerName={config.shortName} englishMeta={fallback.meta} englishKpis={fallback.kpis} />
-
-      <DegradedSources client:idle trackerSlug={config.slug} />
-
-      {/* Server-rendered event previews for SEO crawlability */}
-      {isEnglish && (
-        <div class="seo-event-previews">
-          <p class="seo-events-heading" aria-hidden="true">Latest Events</p>
-          {flatEvents.slice(-5).reverse().map(ev => (
-            <a href={eventPermalink(config.slug, ev.resolvedDate, ev.id, basePath)} class="seo-event-link">
-              <time datetime={ev.resolvedDate}>
-                {new Date(ev.resolvedDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}
-              </time>
-              <span class="seo-event-title">{ev.title}</span>
-              <span class="seo-event-tier">
-                {ev.sources[0] && `Tier ${ev.sources[0].tier}`}
-              </span>
-            </a>
-          ))}
-        </div>
-      )}
-
-      <div class="theater-layout">
-        {config.sections.includes('map') && (
-          <div class="theater-map">
-            <IntelMapLoader client:only="react" trackerSlug={config.slug} dataUrl={dataUrl} locale={locale} categories={categories} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={mapProfile} isHistorical={config.temporal === 'historical'} endDate={config.endDate} />
-          </div>
-        )}
-        <div class={config.sections.includes('map') ? 'theater-scroll' : 'theater-scroll full-width'}>
-          <h2 class="sr-only" id="events">{heading.events}</h2>
-          <LatestEvents client:visible events={latestEvents} />
-          {config.sections.includes('military') && <><h2 class="sr-only" id="military">{heading.military}</h2><MilitaryTabs client:visible strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} langs={militaryLangs} locale={locale} /></>}
-          {config.sections.includes('casualties') && <><h2 class="sr-only" id="casualties">{heading.casualties}</h2><CasualtyTable casualties={data.casualties} live={live} locale={locale} english={englishSection.casualties} /></>}
-          {config.sections.includes('economic') && <><h2 class="sr-only" id="economic">{heading.economic}</h2><EconGrid econ={data.econ} live={live} locale={locale} english={englishSection.econ} /></>}
-          {config.sections.includes('claims') && <><h2 class="sr-only" id="claims">{heading.claims}</h2><ClaimsMatrix claims={data.claims} locale={locale} english={englishSection.claims} /></>}
-          {config.sections.includes('political') && <><h2 class="sr-only" id="political">{heading.political}</h2><PoliticalGrid political={data.political} avatarLabels={config.politicalAvatars} locale={locale} english={englishSection.political} trackerSlug={config.slug} /></>}
-          {config.sections.includes('timeline') && <><h2 class="sr-only" id="timeline">{heading.timeline}</h2><TimelineSectionLoader client:visible dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} /></>}
-        </div>
-      </div>
-
-      <RelatedTrackers config={config} locale={locale} basePath={basePath} />
-      <div class="graph-blocks">
-        <KeyActors
-          actors={keyActors}
-          heading={t('graph.keyActors', locale)}
-          headingId="tracker-key-actors-heading"
-          titleFor={(a) => (a.events ? tf('graph.actorEvents', locale, { n: a.events }) : undefined)}
-          hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)}
-          explore={{ href: explorerPagePath(locale, basePath, { k: 't', id: config.slug }), label: exploreLinkLabel(locale) }}
-        />
-      </div>
-      <SharedHappenings trackerSlug={config.slug} items={sharedHappenings} ownEvents={ownSharedEvents} locale={locale} basePath={basePath} />
-      {isEnglish && <EmbedModal trackerSlug={config.slug} trackerName={config.shortName} />}
-      <SourceLegend locale={locale} />
-      <SearchFacets kind="tracker" config={config} locale={locale} />
-    </main>
-    <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} englishMeta={fallback.meta} />
-  </div>
-
-  <!-- Mobile layout. Its own main region (a div: one <main> element per
-       page), found by the skip link when the desktop layout is hidden
-       (skip-link.ts). The tab shell renders the h1 and one h2 per tab. -->
-  <div class="mobile-layout">
-    <div role="main" id="main-content-mobile" data-skip-target aria-label={`${config.shortName} — ${TITLE_SUFFIX[locale]}`}>
-    <MobileTabShellLoader
-      client:only="react"
-      dataUrl={dataUrl}
-      allEnglish={payloadAllEnglish}
-      locale={locale}
-      operationName={meta.operationName}
-      trackerSlug={config.slug}
-      globeEnabled={showGlobe}
-      isHistorical={config.temporal === 'historical'}
-      categories={categories}
-      mapCenter={config.map?.center}
-      mapBounds={config.map?.bounds}
-      liveLayers={config.map?.liveLayers}
-      staticLayers={config.map?.staticLayers}
-      radioCountryCodes={config.map?.radioCountryCodes}
-      mapProfile={mapProfile}
-      cameraPresets={config.globe?.cameraPresets}
-      endDate={config.endDate}
-      clocks={config.globe?.clocks}
-      militaryTabs={config.militaryTabs}
+  <TopicBar name={name} nameLang={nameLang} sections={sections} locale={locale} />
+  <main id="main-content" class="topic-page">
+    <TopicOpening
+      slug={slug} name={name} nameLang={nameLang} meta={meta} events={flatEvents} locale={locale} basePath={basePath}
+      domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : 'closed'} pausedNote={paused}
+      englishMeta={fallback.meta} englishEvents={englishEventIds}
     />
-    </div>
-  </div>
+
+    {has('map') && (
+      <section class="topic-section" id={SECTION_ANCHOR.map}>
+        <div class="topic-map-head">
+          <h2 lang={title('map').lang}>{title('map').label}</h2>
+          {/* The 3D page only where the globe has places to show (globe-offer.ts). */}
+          {globeOffered(config, data) && <a href={`${basePath}${slug}/globe/`} class="topic-globe-link">{w.globe}</a>}
+        </div>
+        <TopicMap client:visible={{ rootMargin: '300px' }} trackerSlug={slug} dataUrl={dataUrl} locale={locale} categories={config.map?.categories ?? []} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={resolveMapProfile(config)} isHistorical={config.temporal === 'historical'} endDate={config.endDate} />
+      </section>
+    )}
+    <DegradedSources client:idle trackerSlug={slug} />
+
+    {has('figures') && <TopicFigures kpis={kpis} title={title('figures')} locale={locale} temporal={config.temporal} english={fallback.kpis} />}
+    {has('timeline') && (
+      <section class="topic-section" id={SECTION_ANCHOR.timeline}>
+        <h2 lang={title('timeline').lang}>{title('timeline').label}</h2>
+        <TimelineSectionLoader client:visible={{ rootMargin: '300px' }} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} />
+      </section>
+    )}
+    {has('casualties') && <CasualtyTable casualties={data.casualties} title={title('casualties')} live={live} locale={locale} english={english.casualties} />}
+    {has('economic') && <EconGrid econ={data.econ} title={title('economic')} live={live} locale={locale} english={english.econ} />}
+    {has('claims') && <ClaimsMatrix claims={data.claims} title={title('claims')} locale={locale} english={english.claims} />}
+    {has('political') && <PoliticalGrid political={data.political} title={title('political')} locale={locale} english={english.political} trackerSlug={slug} />}
+    {has('military') && <MilitaryLists strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} title={title('military')} locale={locale} english={{ strikes: english.strikeTargets, retaliation: english.retaliation, assets: english.assets }} />}
+
+    <RelatedTrackers config={config} locale={locale} basePath={basePath} explore={actors.length === 0} />
+    <KeyActors
+      actors={actors}
+      heading={t('graph.keyActors', locale)}
+      headingId="tracker-key-actors-heading"
+      titleFor={(a) => (a.events ? tf('graph.actorEvents', locale, { n: a.events }) : undefined)}
+      hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)}
+      explore={{ href: explorerPagePath(locale, basePath, { k: 't', id: slug }), label: exploreLinkLabel(locale) }}
+    />
+    <SharedHappenings trackerSlug={slug} items={sharedHappenings} ownEvents={ownSharedEvents} locale={locale} basePath={basePath} />
+    {isEnglish && (
+      <GeoBreadcrumb
+        geoPath={config.geoPath}
+        region={config.region}
+        country={config.country ? countryName(config.country) : undefined}
+        state={config.state}
+        city={config.city}
+        neighborhood={config.neighborhood}
+      />
+    )}
+    {isEnglish && <EmbedModal trackerSlug={slug} trackerName={config.shortName} />}
+    <SourceLegend locale={locale} />
+    <SearchFacets kind="tracker" config={config} locale={locale} />
+  </main>
+  <Footer meta={meta} trackerSlug={slug} githubRepo={config.githubRepo} englishMeta={fallback.meta} />
 
   {/* Read by installPageAnalytics() (src/lib/analytics.ts). */}
-  <div hidden data-view="tracker_viewed" data-tracker-slug={config.slug}></div>
+  <div hidden data-view="tracker_viewed" data-tracker-slug={slug}></div>
 </BaseLayout>
 
-<style>
-  .graph-blocks {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-  .seo-event-previews {
-    max-width: 900px;
-    margin: 0 auto 1.5rem;
-    padding: 0 1rem;
-  }
-  .seo-events-heading {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin-bottom: 0.5rem;
-  }
-  .seo-event-link {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.4rem 0;
-    border-bottom: 1px solid var(--border);
-    text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
-    transition: background 0.15s;
-  }
-  .seo-event-link:hover { background: var(--bg-card); }
-  .seo-event-link time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-    min-width: 50px;
-  }
-  .seo-event-title {
-    color: var(--text-secondary);
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .seo-event-tier {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-
-  /* Mobile: hide section headers to get map visible faster */
-  @media (max-width: 767px) {
-    .section-header {
-      display: none !important;
-    }
-    .map-container {
-      height: 300px !important;
-    }
-  }
-</style>
+<script>
+  import { installTopicPage } from '../../lib/topic-client';
+  installTopicPage(document, window);
+</script>

@@ -1,9 +1,10 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type KeyboardEvent } from 'react';
 import { trackEvent } from '../../lib/analytics';
 import type { TimelineEra, TimelineEvent } from '../../lib/schemas';
 import { tierClass, tierLabel } from '../../lib/tier-utils';
 import { t } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
+import { rovingTarget } from '../../lib/map-keyboard';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
 import { usableMedia, sizedThumbnail } from '../../lib/media-utils';
@@ -49,10 +50,10 @@ export function UnverifiedBadge({ locale }: { locale: Parameters<typeof t>[1] })
 
 /**
  * Derive the displayed year range from the timeline data itself.
- * Ends in "Present" when the latest event reaches the current year or the
+ * Ends in `present` when the latest event reaches the current year or the
  * timeline has an event flagged active; empty timelines render no range.
  */
-function computeYearRange(timeline: TimelineEra[]): string {
+function computeYearRange(timeline: TimelineEra[], present: string): string {
   const years: number[] = [];
   let hasActive = false;
   for (const era of timeline) {
@@ -65,7 +66,7 @@ function computeYearRange(timeline: TimelineEra[]): string {
   if (years.length === 0) return '';
   const min = Math.min(...years);
   const max = Math.max(...years);
-  const end = hasActive || max >= new Date().getFullYear() ? 'Present' : String(max);
+  const end = hasActive || max >= new Date().getFullYear() ? present : String(max);
   if (String(min) === end) return String(min);
   return `${min} – ${end}`;
 }
@@ -73,11 +74,7 @@ function computeYearRange(timeline: TimelineEra[]): string {
 export default function TimelineSection(props: Props) {
   return (
     <IslandErrorBoundary
-      fallback={
-        <section className="section" id="sec-timeline">
-          <IslandErrorFallback feature="the timeline" />
-        </section>
-      }
+      fallback={<IslandErrorFallback feature="the timeline" />}
     >
       <TimelineSectionInner {...props} />
     </IslandErrorBoundary>
@@ -91,7 +88,18 @@ function TimelineSectionInner({ timeline, pageLocale, englishFallback, allEnglis
   const english = useMemo(() => englishLookup(englishFallback, allEnglish), [englishFallback, allEnglish]);
   const eventLang = (ev: TimelineEvent) => fallbackLang(pageLocale, english.event(ev.id));
   const [selected, setSelected] = useState<TimelineEvent | null>(null);
-  const yearRange = useMemo(() => computeYearRange(timeline), [timeline]);
+  const yearRange = useMemo(() => computeYearRange(timeline, t('timeline.present', locale)), [timeline, locale]);
+  // Up to a few hundred events: one Tab stop for all of them, arrows inside
+  // (the map's rule, map-keyboard.ts).
+  const [stop, setStop] = useState(0);
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const nodes = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('.tl-node')];
+    const to = rovingTarget(nodes.indexOf(e.target as HTMLButtonElement), e.key, nodes.length);
+    if (to === null) return;
+    e.preventDefault();
+    setStop(to);
+    nodes[to].focus();
+  };
 
   const handleClick = (ev: TimelineEvent) => {
     trackEvent('timeline_event_expanded', { event_title: ev.title, year: ev.year });
@@ -106,12 +114,8 @@ function TimelineSectionInner({ timeline, pageLocale, englishFallback, allEnglis
   ];
 
   return (
-    <section className="section" id="sec-timeline">
-      <div className="section-header">
-        <span className="section-num">01</span>
-        <h2 className="section-title">{t('timeline.title', locale)}</h2>
-        {yearRange && <span className="section-count">{yearRange}</span>}
-      </div>
+    <div className="topic-timeline">
+      {yearRange && <p className="tl-range">{yearRange}</p>}
       <div className="tl-legend">
         {EVENT_TYPES.map(et => (
           <span key={et.type} className="tl-legend-item">
@@ -124,30 +128,36 @@ function TimelineSectionInner({ timeline, pageLocale, englishFallback, allEnglis
           {t('timeline.active', locale)}
         </span>
       </div>
-      <div className="timeline-container">
+      <div className="timeline-container" onKeyDown={onKeyDown}>
         <div className="timeline-track">
-          {timeline.map(era => (
+          {timeline.map((era, n) => {
+            const before = timeline.slice(0, n).reduce((sum, e) => sum + e.events.length, 0);
+            return (
             <div className="era-group" key={era.era}>
               <div className="era-label" lang={fallbackLang(pageLocale, english.era(era.era))}>{era.era}</div>
               <div className="tl-events">
                 {era.events.map((ev, i) => (
-                  <div
+                  <button
+                    type="button"
                     key={`${era.era}-${i}`}
                     className="tl-node"
+                    tabIndex={before + i === stop ? 0 : -1}
+                    aria-expanded={selected === ev}
                     style={{ opacity: selected && selected !== ev ? 0.5 : 1 }}
-                    onClick={() => handleClick(ev)}
+                    onClick={() => { setStop(before + i); handleClick(ev); }}
                   >
-                    <div className="tl-year">{ev.year}</div>
-                    <div className={`tl-dot ${ev.type}${ev.active ? ' active' : ''}`} />
-                    <div className="tl-title" lang={eventLang(ev)}>{ev.title}</div>
+                    <span className="tl-year">{ev.year}</span>
+                    <span className={`tl-dot ${ev.type}${ev.active ? ' active' : ''}`} />
+                    <span className="tl-title" lang={eventLang(ev)}>{ev.title}</span>
                     {ev.status === 'unverified' && (
                       <UnverifiedBadge locale={locale} />
                     )}
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
       {selected && (
@@ -200,6 +210,6 @@ function TimelineSectionInner({ timeline, pageLocale, englishFallback, allEnglis
           </div>
         </div>
       )}
-    </section>
+    </div>
   );
 }

@@ -213,8 +213,8 @@ test.describe('tracker map keyboard (audit round 3, SEO #1)', () => {
 
   test('the markers are one Tab stop: arrows move, Enter selects, "Skip map" jumps past it', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./iran-conflict/', { waitUntil: 'load' });
-    const map = page.locator('.desktop-layout .leaflet-container');
+    await page.goto('./iran-conflict/#map', { waitUntil: 'load' });
+    const map = page.locator('.topic-map .leaflet-container');
     await expect(map).toBeVisible({ timeout: 60_000 });
     const markers = map.locator('.leaflet-interactive[role="button"][aria-label]');
     await expect.poll(() => markers.count(), { timeout: 30_000 }).toBeGreaterThan(20);
@@ -224,7 +224,7 @@ test.describe('tracker map keyboard (audit round 3, SEO #1)', () => {
     // Real Tab presses: 226 stops before round 3; the container, one marker,
     // two zoom buttons and the attribution links now.
     await page.locator('body').focus();
-    const stops = await tabStopsInside(page, '.desktop-layout .leaflet-container');
+    const stops = await tabStopsInside(page, '.topic-map .leaflet-container');
     expect(stops.left, 'focus leaves the map').toBe(true);
     expect(stops.inside).toBeLessThanOrEqual(10);
 
@@ -239,14 +239,14 @@ test.describe('tracker map keyboard (audit round 3, SEO #1)', () => {
     await page.keyboard.press('Enter');
     // One selection card (audit F1): the marker's own title, or — when it
     // sits in a pile of points on one spot — the pile's list naming it.
-    const card = page.locator('.desktop-layout .sel-card');
+    const card = page.locator('.topic-map .sel-card');
     await expect(card).toBeVisible();
     await expect(card.getByText(moved.name!, { exact: true }).first()).toBeVisible();
     await expect(card.locator('[aria-live="polite"]')).toContainText(/\S/);
     await page.keyboard.press('Escape');
     await expect(card).toHaveCount(0);
 
-    const skip = page.locator('.desktop-layout .map-skip-link');
+    const skip = page.locator('.topic-map .map-skip-link');
     await skip.focus();
     await expect(skip).toBeVisible();
     await page.keyboard.press('Enter');
@@ -256,34 +256,28 @@ test.describe('tracker map keyboard (audit round 3, SEO #1)', () => {
   });
 });
 
-test.describe('mobile dashboard (audit round 3, SEO #2 / web #2)', () => {
+test.describe("a topic's page on a phone (audit round 3, SEO #2 / web #2)", () => {
   test.use(IPHONE_13);
 
-  test('has an h1, an h2 per tab, a main region the skip link reaches, and a language link', async ({ page }) => {
+  test('has one h1, one main region the skip link reaches, and a language link', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.addInitScript(() => { try { localStorage.setItem('mtab-coach-gaza-war', '1'); } catch {} });
     await page.goto('./es/gaza-war/', { waitUntil: 'load' });
-    await expect(page.locator('#tab-feed')).toBeVisible({ timeout: 120_000 });
-    const visible = (sel: string) => page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length > 0).map((e) => e.textContent?.trim() ?? ''), sel);
-    expect(await visible('h1')).toHaveLength(1);
-    expect((await visible('h2')).length).toBeGreaterThan(0);
-    expect(await visible('main, [role="main"]')).toHaveLength(1);
+    // Scoped to the page: under `astro dev` the dev toolbar adds its own <h1>s.
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.locator('main, [role="main"]')).toHaveCount(1);
     await page.keyboard.press('Tab');
     await expect(page.locator('.skip-link')).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('main-content-mobile');
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('main-content');
     await expect(page.locator('.sh [hreflang="en"]')).toHaveAttribute('href', '/gaza-war/');
   });
 
-  test('the MAP tab draws the whole map, not one tile', async ({ page }) => {
+  test('draws the whole map, not one tile', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.addInitScript(() => { try { localStorage.setItem('mtab-coach-gaza-war', '1'); } catch {} });
     await page.route('https://server.arcgisonline.com/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64') }));
-    await page.goto('./gaza-war/', { waitUntil: 'load' });
-    await page.locator('#tab-map').click({ timeout: 120_000 });
-    const map = page.locator('#tabpanel-map .leaflet-container');
+    await page.goto('./gaza-war/#map', { waitUntil: 'load' });
+    const map = page.locator('.topic-map .leaflet-container');
     await expect(map).toBeVisible({ timeout: 60_000 });
-    // Before round 3: one tile (the map was laid out while display:none).
     await expect.poll(() => map.locator('img.leaflet-tile').count(), { timeout: 20_000 }).toBeGreaterThan(4);
   });
 });

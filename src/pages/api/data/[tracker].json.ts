@@ -1,6 +1,6 @@
 /**
  * Static JSON endpoint — generates /api/data/{slug}.json at build time. Used
- * by the per-tracker dashboard islands (timeline, map, mobile shell) which
+ * by the per-tracker dashboard islands (timeline, map), which
  * fetch this on mount instead of receiving multi-MB inline props. Localized
  * dashboards of trackers with a current translation read the sibling
  * /api/data/{locale}/{slug}.json instead (./[locale]/[tracker].json.ts).

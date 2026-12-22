@@ -1,8 +1,8 @@
 /**
  * The dashboard payload served as `/api/data/{slug}.json` (English) and
  * `/api/data/{locale}/{slug}.json` (translated trackers only). The tracker
- * page inlines none of this: its islands (map, mobile shell, timeline) fetch
- * it on mount through `tracker-data-client.ts`, which is what keeps the page
+ * page inlines none of this: its islands (map, timeline) fetch it on
+ * mount through `tracker-data-client.ts`, which is what keeps the page
  * HTML small (review 2026-12, F-01).
  */
 import type { TrackerData } from './data';
