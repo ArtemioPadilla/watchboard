@@ -1,0 +1,188 @@
+/**
+ * event-view.ts — what the event page says around the event's own text (plan
+ * 3.1): how well sourced it is, why it matters, where it happened and how to
+ * cite it, in English and Spanish.
+ *
+ * Six of ten sessions start on an event page and most used to end there: the
+ * page gave the text, a list of sources and nothing about what they are worth
+ * (82 % of the recent events cite one). The sentence here says it next to the
+ * text, by the same count of independent publishers as the "Unverified" mark
+ * (event-verification.ts).
+ *
+ * Pure: no I/O. EventPage.astro draws it; event-page-node.ts loads the data.
+ */
+import type { Source, TimelineEvent } from './schemas';
+import { effectiveTier, READ_FAILURE, sourceOrigin } from './event-verification';
+import { splitSentences } from './digest-text';
+import { STATIC_MAP_SIZE, viewFor, type StaticMapInput } from './tracker-static-map';
+import { encodeViewState } from './view-state';
+
+export type EventLocale = 'en' | 'es';
+
+export const EVENT_TEXT = {
+  en: {
+    breadcrumb: 'Breadcrumb', openTopic: (n: string) => `Open the ${n} dashboard`, viewTopic: (n: string) => `View full ${n} dashboard`,
+    why: 'Why it matters', how: 'How we know', sources: 'Sources', noLink: 'No link recorded for this source',
+    tiers: 'What the source tiers mean', note: 'About these sources', before: 'What came before', next: 'What happened next',
+    earlier: (n: string) => `Earlier in ${n}`, later: (n: string) => `Later in ${n}`, now: 'This event',
+    where: 'Where it happened', mapLink: 'Open it on the interactive map', mapAlt: (p: string) => `Map of the region, with ${p} marked`,
+    more: 'More about', moreAbout: (n: string) => `More about ${n}`, latest: (n: string) => `Latest in ${n}`, all: (n: string) => `All ${n} events`,
+    follow: (n: string) => `Follow ${n}`, telegram: 'Telegram channel', rss: 'RSS feed of this topic',
+    cite: 'Cite this page', copy: 'Copy', copied: 'Copied', media: 'Pictures and links', watch: 'Watch video', read: 'Read article',
+    unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources',
+    confidence: { high: 'high confidence', medium: 'medium confidence', low: 'low confidence' } as Record<string, string>,
+    tierName: ['', 'official', 'major outlet', 'institutional', 'unverified origin'],
+    covered: (n: number) => (n === 1 ? 'One other outlet reported the same story' : `${n} other outlets reported the same story`), coveredLink: 'see how each told it',
+  },
+  es: {
+    breadcrumb: 'Ruta de navegación', openTopic: (n: string) => `Abrir el tablero de ${n}`, viewTopic: (n: string) => `Ver el tablero completo de ${n}`,
+    why: 'Por qué importa', how: 'Cómo lo sabemos', sources: 'Fuentes', noLink: 'Esta fuente no tiene enlace registrado',
+    tiers: 'Qué significan los niveles de fuente', note: 'Sobre estas fuentes', before: 'Qué vino antes', next: 'Qué pasó después',
+    earlier: (n: string) => `Antes en ${n}`, later: (n: string) => `Después en ${n}`, now: 'Este evento',
+    where: 'Dónde ocurrió', mapLink: 'Abrirlo en el mapa interactivo', mapAlt: (p: string) => `Mapa de la región con ${p} señalado`,
+    more: 'Más sobre', moreAbout: (n: string) => `Más sobre ${n}`, latest: (n: string) => `Lo último en ${n}`, all: (n: string) => `Todos los eventos de ${n}`,
+    follow: (n: string) => `Seguir ${n}`, telegram: 'Canal de Telegram (en inglés)', rss: 'RSS de este tema (en inglés)',
+    cite: 'Citar esta página', copy: 'Copiar', copied: 'Copiado', media: 'Imágenes y enlaces', watch: 'Ver el video', read: 'Leer el artículo',
+    unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes',
+    confidence: { high: 'confianza alta', medium: 'confianza media', low: 'confianza baja' } as Record<string, string>,
+    tierName: ['', 'oficial', 'medio principal', 'institucional', 'origen sin verificar'],
+    covered: (n: number) => (n === 1 ? 'Otro medio contó la misma historia' : `Otros ${n} medios contaron la misma historia`), coveredLink: 'ver cómo la contó cada uno',
+  },
+} as const;
+
+/** The tracker's page, its map and its timeline in the page's language. */
+export const topicPath = (slug: string, locale: EventLocale, basePath: string): string => `${basePath}${locale === 'en' ? '' : `${locale}/`}${slug}/`;
+
+export interface Sourcing {
+  /** Independent publishers among the sources, one name each, best tier first. */
+  publishers: { name: string; tier: number }[];
+  kind: 'none' | 'one' | 'several' | 'weak';
+  sentence: string;
+}
+
+/** "Kyiv Independent (Bluesky)" and "Infobae (EFE)" name the outlet first. */
+const outletName = (name: string): string => name.replace(/\s*\((?:Bluesky|Telegram|X|Twitter|aggregat[^)]*|via [^)]*)\)\s*$/i, '').trim();
+
+const join = (names: string[], locale: EventLocale): string => {
+  try { return new Intl.ListFormat(locale === 'es' ? 'es-MX' : 'en-US', { type: 'conjunction' }).format(names); } catch { return names.join(', '); }
+};
+
+/** How many independent publishers stand behind the event, in one sentence that says when it is only one. */
+export function sourcing(sources: readonly Pick<Source, 'name' | 'url' | 'tier'>[], locale: EventLocale): Sourcing {
+  const t = EVENT_TEXT[locale];
+  const byOrigin = new Map<string, { name: string; tier: number }>();
+  for (const s of sources) {
+    const origin = sourceOrigin(s) ?? s.name;
+    const tier = effectiveTier(s);
+    const had = byOrigin.get(origin);
+    if (!had) byOrigin.set(origin, { name: outletName(s.name), tier });
+    else if (tier < had.tier) had.tier = tier;
+  }
+  const publishers = [...byOrigin.values()].sort((a, b) => a.tier - b.tier);
+  const sound = publishers.filter((p) => p.tier <= 3);
+  const en = locale === 'en';
+  if (!publishers.length) return { publishers, kind: 'none', sentence: en ? 'No source is recorded for this event.' : 'Este evento no tiene ninguna fuente registrada.' };
+  if (!sound.length) {
+    const names = join(publishers.slice(0, 3).map((p) => p.name), locale);
+    return { publishers, kind: 'weak', sentence: en
+      ? `The only origin on record is ${names}: a post or an aggregator (tier 4). Take it as unconfirmed.`
+      : `El único origen registrado es ${names}: una publicación o un agregador (nivel 4). Tómalo como no confirmado.` };
+  }
+  if (publishers.length === 1) {
+    const [p] = publishers;
+    return { publishers, kind: 'one', sentence: en
+      ? `This rests on a single source: ${p.name} (tier ${p.tier}, ${t.tierName[p.tier]}). No second one is cited.`
+      : `Esto descansa en una sola fuente: ${p.name} (nivel ${p.tier}, ${t.tierName[p.tier]}). No se cita una segunda.` };
+  }
+  if (sound.length === 1) {
+    return { publishers, kind: 'one', sentence: en
+      ? `One publisher stands behind this: ${sound[0].name} (tier ${sound[0].tier}). The rest are posts or aggregators (tier 4).`
+      : `Un solo medio respalda esto: ${sound[0].name} (nivel ${sound[0].tier}). Lo demás son publicaciones o agregadores (nivel 4).` };
+  }
+  const names = join(sound.slice(0, 4).map((p) => p.name), locale);
+  const rest = sound.length - 4;
+  return { publishers, kind: 'several', sentence: en
+    ? `${sound.length} independent publishers are cited: ${names}${rest > 0 ? ` and ${rest} more` : ''}.`
+    : `Se citan ${sound.length} fuentes independientes: ${names}${rest > 0 ? ` y ${rest} más` : ''}.` };
+}
+
+/** What the claim is, when the pipeline recorded it: an official's word, or accounts that differ. */
+export function claimKind(event: Pick<TimelineEvent, 'eventConfidence'>, locale: EventLocale): string | undefined {
+  const en = locale === 'en';
+  if (event.eventConfidence === 'official_claim') return en ? 'It is what an official says, not something independently confirmed.' : 'Es lo que afirma una autoridad, no algo confirmado de forma independiente.';
+  if (event.eventConfidence === 'disputed') return en ? 'The parties give different accounts of it.' : 'Las partes dan versiones distintas.';
+  return undefined;
+}
+
+/** Notes about the run or the tier table: they say nothing about the event. */
+const HOUSEKEEPING = /\b(?:allowlist|in the (?:tier )?table|treated as tier|feed summary|aggregator link|tier 4 domain|(?:by|from|in) this (?:job|run|environment|session|entry)|Watchboard|WebFetch|WebSearch|URLs?|HTTP \d{3})\b/i;
+const SAYS_NOTHING = /^single[- ](?:outlet|source)(?: report)?\.?$/i;
+
+/**
+ * The pipeline's note on the event (`confidenceReason`), as a reader can use
+ * it: the sentences about the claim, without those about the run. A page
+ * that could not be opened is said in our words (`unread`), once.
+ */
+export function sourceNote(reason: string | undefined, locale: EventLocale): { text?: string; unread?: string } {
+  const sentences = splitSentences(reason ?? '');
+  const kept = sentences.filter((s) => !HOUSEKEEPING.test(s) && !READ_FAILURE.test(s) && !SAYS_NOTHING.test(s.trim()));
+  const text = kept.join(' ').trim();
+  return {
+    ...(text ? { text: /[.!?]["”’)]?$/.test(text) ? text : `${text}.` } : {}),
+    ...(sentences.some((s) => READ_FAILURE.test(s)) ? { unread: locale === 'es'
+      ? 'No pudimos abrir una de las páginas citadas: esa parte se basa en su titular o en su resumen.'
+      : 'We could not open one of the pages cited: that part rests on its headline or its summary.' } : {}),
+  };
+}
+
+export interface Place { label: string; lat: number; lon: number }
+export interface PlaceView {
+  label: string;
+  /** The interactive map there, on that day. */
+  href: string;
+  /** The topic's map picture and where on it, in percent; absent when the place is off that picture. */
+  picture?: { src: string; left: number; top: number };
+}
+
+/** Closer than this to the edge of the picture (a share of its side), the marker would say little about where it is. */
+const EDGE = 0.04;
+
+/**
+ * The place as a mark over the tracker's own map picture (`/maps/{slug}.svg`,
+ * already in the site), linked to the interactive map there. A worldwide
+ * topic's picture shows one region of its own: a place outside it keeps its
+ * name and the link.
+ */
+export function placeView(place: Place | undefined, map: StaticMapInput | undefined, opts: { slug: string; day: string; locale: EventLocale; basePath: string }): PlaceView | undefined {
+  if (!place || !map) return undefined;
+  const view = viewFor(map);
+  const mercY = (lat: number): number => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+  let d = place.lon - view.lon0;
+  while (d > 180) d -= 360;
+  while (d <= -180) d += 360;
+  const left = 0.5 + (((d * Math.PI) / 180) * view.k) / STATIC_MAP_SIZE;
+  const top = 0.5 - ((mercY(place.lat) - view.y0) * view.k) / STATIC_MAP_SIZE;
+  const inside = [left, top].every((v) => v >= EDGE && v <= 1 - EDGE);
+  const params = encodeViewState({ lat: place.lat, lon: place.lon, zoom: 8, date: opts.day });
+  return {
+    label: place.label,
+    href: `${topicPath(opts.slug, opts.locale, opts.basePath)}?${params.toString()}#sec-map`,
+    ...(inside ? { picture: { src: `${opts.basePath}maps/${opts.slug}.svg`, left: Math.round(left * 1000) / 10, top: Math.round(top * 1000) / 10 } } : {}),
+  };
+}
+
+export function longDay(day: string, locale: EventLocale): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString(locale === 'es' ? 'es-MX' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
+export function shortDay(day: string, locale: EventLocale): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString(locale === 'es' ? 'es-MX' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+
+/** The line a reader pastes into a document: what, who says so, where it was read. */
+export function citation(c: { title: string; day: string; url: string; updated?: string; sources: Sourcing; locale: EventLocale }): string {
+  const names = join(c.sources.publishers.slice(0, 4).map((p) => p.name), c.locale);
+  const updated = c.updated?.slice(0, 10);
+  if (c.locale === 'es') return `«${c.title}» (${longDay(c.day, 'es')}). Watchboard${names ? `, a partir de ${names}` : ''}.${updated ? ` Actualizado el ${longDay(updated, 'es')}.` : ''} ${c.url}`;
+  return `“${c.title}” (${longDay(c.day, 'en')}). Watchboard${names ? `, citing ${names}` : ''}.${updated ? ` Updated ${longDay(updated, 'en')}.` : ''} ${c.url}`;
+}

@@ -22,7 +22,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 10 | 1.4 · Menú común | 1.3 | ☑ |
 | 11 | 1.5 · Portada con la edición primero | 1.3, 1.4 | ☑ |
 | 12 | 0.4 · Llenar fuentes y poner al día secciones | 0.2 | ☑ |
-| 13 | 3.1 · Página de evento | 1.2, 1.4 | ☐ |
+| 13 | 3.1 · Página de evento | 1.2, 1.4 | ☑ |
 | 14 | 2.1 · Página de tema: resumen y orden | 1.4 | ☐ |
 | 15 | 2.2 · Desde tu última visita | 2.1 | ☐ |
 | 16 | 4.1 · Seguir desde cualquier página | 1.4 | ☐ |
@@ -139,6 +139,8 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va tras una página.
 
 **3.1 · Contexto y salida.** Orden: qué pasó, por qué importa (campo opcional `whyItMatters`, con las mismas reglas de cifras), cómo lo sabemos, qué vino antes (`arcs.ts`), mapa pequeño del lugar, seguir el tema, copiar la cita. 82 % de los eventos recientes citan una sola fuente: se dice claramente junto al dato. Meta: de 84 a 70 % (7 días; 81 % en 30).
+
+*Cómo quedó (22 dic).* La página sigue el orden del plan. La frase de «cómo lo sabemos» cuenta medios independientes: de 1,531 eventos desde noviembre, 861 descansan en uno solo, 361 solo en publicaciones o agregadores y 309 en varios. Dos medios que imprimen la misma nota de agencia cuentan como uno. «Qué vino antes» y «qué pasó después» salen de las relaciones y los hilos de todo el corpus: 1,839 de 14,317 eventos tienen alguno, y en una muestra de 40 pares unos 35 eran claramente la misma historia. Los demás muestran sus vecinos por fecha, con un título que no promete más. El mapa usa la imagen que ya existe de cada tema; si el lugar queda fuera de ella, queda el nombre con su enlace. `whyItMatters` lo proponen los agentes y lo deja pasar `settle-why.ts`; mientras se llena, la página usa la frase de la edición que contó el evento.
 
 **3.2 · Páginas de evento en español.** `/es/{tema}/events/…` solo donde hay traducción vigente, con hreflang y mapa del sitio. Hoy serían unas 450 de los últimos 90 días: cerca de 34 MB sin comprimir y 10 MB en el paquete. El sitio pesa 0.77 GB estimados, con aviso en 0.85 y límite en 1.00; si se acerca, primero se aligera el briefing.
 

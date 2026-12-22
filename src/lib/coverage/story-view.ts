@@ -3,6 +3,7 @@
  * shows, computed once from the stored coverage, the outlet registry and the
  * living summary. Pure: the .astro component only renders this.
  */
+import { decodeEntities } from '../html-entities';
 import type { StoryCoverage } from './cluster';
 import { summaryView, type Bullet } from './bullets';
 import { distinctiveWords, mainLanguage, type DistinctiveWord } from './framing';
@@ -57,6 +58,8 @@ export function buildStoryView(
 ): StoryView {
   const items = enrich(story?.items ?? [], lookup).map((i) => ({
     ...i,
+    // Stories filed before cleanHeadline decoded them keep "Crimea&apos;s".
+    headline: i.headline && decodeEntities(i.headline),
     regionLabel: groupLabel('region', groupOf(i, 'region', storyCountry), locale),
     ownershipLabel: groupLabel('ownership', i.ownership, locale),
     leanLabel: groupLabel('lean', groupOf(i, 'lean', storyCountry), locale),

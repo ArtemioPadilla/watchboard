@@ -18,7 +18,7 @@
  * `scripts/lib/event-lint.ts` (new events), the timeline and event page
  * (render `status`).
  */
-import { classifySource, hostOf } from './source-tiers';
+import { blueskyDomainHandle, classifySource, hostOf } from './source-tiers';
 
 export type EventStatus = 'unverified';
 
@@ -77,9 +77,21 @@ export function registrableDomain(host: string): string {
   return labels.slice(-n).join('.');
 }
 
-/** Who published this source: its domain, else the lead of its name ("Reuters / AP" → "reuters"). */
+/** News agencies whose story another outlet prints under "(AFP)": one voice, however many pages. */
+const WIRE_DOMAIN: Record<string, string> = { ap: 'apnews.com', reuters: 'reuters.com', afp: 'afp.com', efe: 'efe.com' };
+const WIRE_COPY = /\((?:via )?(ap|reuters|afp|efe)\)\s*$/i;
+
+/**
+ * Who published this source: the agency whose story it prints ("Arab News
+ * (AFP)"), its domain, else the lead of its name ("Reuters / AP" →
+ * "reuters"). A Bluesky post by an outlet's own domain handle is that outlet:
+ * two of them were counted as one publisher, bsky.app.
+ */
 export function sourceOrigin(src: SourceInput): string | null {
-  const host = hostOf(typeof src.url === 'string' ? src.url : null);
+  const wire = typeof src.name === 'string' ? WIRE_COPY.exec(src.name) : null;
+  if (wire) return WIRE_DOMAIN[wire[1].toLowerCase()];
+  const url = typeof src.url === 'string' ? src.url : null;
+  const host = blueskyDomainHandle(url) ?? hostOf(url);
   if (host) return registrableDomain(host);
   if (typeof src.name !== 'string') return null;
   const lead = src.name

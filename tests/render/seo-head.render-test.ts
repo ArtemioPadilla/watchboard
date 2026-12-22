@@ -66,7 +66,7 @@ describe('BaseLayout SEO head', () => {
 
   it('the event page passes its card to the layout instead of adding a second og:image', async () => {
     const { readFileSync } = await import('node:fs');
-    const src = readFileSync('src/pages/[tracker]/events/[...slug].astro', 'utf8');
+    const src = readFileSync('src/components/static/EventPage.astro', 'utf8');
     expect(src).toMatch(/<BaseLayout[^>]*ogImage=\{ogImageUrl\}[^>]*ogType="article"/);
     expect(src).not.toMatch(/<meta[^>]+(og:image|twitter:image|og:type)/);
   });

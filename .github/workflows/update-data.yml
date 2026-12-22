@@ -566,6 +566,7 @@ jobs:
           bash scripts/ci/set-output-file.sh storysummary /tmp/story-summary.txt
           # The fixed event-type vocabulary (scripts/prompts/event-types.ts).
           npx tsx scripts/prompts/event-types.ts > /tmp/event-types.txt && bash scripts/ci/set-output-file.sh event_types /tmp/event-types.txt
+          npx tsx scripts/prompts/why-it-matters.ts > /tmp/why.txt && bash scripts/ci/set-output-file.sh why /tmp/why.txt
 
       - name: Build statements context for prompt
         id: stmts
@@ -655,6 +656,8 @@ jobs:
             ${{ steps.onto.outputs.storysummary }}
 
             ${{ steps.onto.outputs.event_types }}
+
+            ${{ steps.onto.outputs.why }}
 
             GOAL: leave this tracker's data as current as the public record allows. A run
             that changes nothing is acceptable ONLY after the research minimum below was
@@ -1200,6 +1203,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: npx tsx scripts/settle-evidence.ts --base HEAD --budget-seconds 240
+
+      - name: Check each new event's "why it matters"
+        # Kept only when every figure and name in it is in the event or in
+        # what its tracker already says (scripts/settle-why.ts, no model).
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: npx tsx scripts/settle-why.ts --base HEAD
 
       - name: Set aside casualty rows that contradict their tracker
         id: casualty_rows

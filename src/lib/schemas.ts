@@ -158,6 +158,12 @@ export const TimelineEventSchema = z.object({
   type: z.string(),
   active: z.boolean().optional(),
   detail: z.string(),
+  /**
+   * One sentence on what the event changes and for whom (plan 3.1). Kept only
+   * when `scripts/settle-why.ts` finds every figure and name of it in the
+   * event or in what its tracker already says; absent = the page says nothing.
+   */
+  whyItMatters: z.string().optional(),
   sources: z.array(SourceSchema),
   media: z.array(MediaItemSchema).optional(),
   weaponTypes: z.array(WeaponTypeSchema).optional(),
