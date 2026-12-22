@@ -48,7 +48,7 @@ const lang = fallbackLang(locale, englishMeta);
       <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} closed={state === 'closed'} client:load />
     </p>
     <h1 class="topic-name" lang={nameLang}>{name}</h1>
-    <p class="topic-headline" lang={lang}>
+    <p class="topic-headline" lang={lang} data-event-id={told?.id}>
       {told && locale === 'en' ? <a href={eventPermalink(slug, told.resolvedDate, told.id, basePath)}>{headline}</a> : headline}
     </p>
     {lead && (
@@ -61,7 +61,7 @@ const lang = fallbackLang(locale, englishMeta);
     <p class="topic-about"><a href={`${basePath}${slug}/about/`} hreflang={locale === 'en' ? undefined : 'en'}>{w.about}</a></p>
   </div>
   <div class="topic-changed">
-    <TopicLatest rows={rows} locale={locale} />
+    <TopicLatest slug={slug} rows={rows} locale={locale} />
     <TopicAlerts trackerSlug={slug} locale={locale} client:idle />
   </div>
 </div>

@@ -24,7 +24,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 12 | 0.4 · Llenar fuentes y poner al día secciones | 0.2 | ☑ |
 | 13 | 3.1 · Página de evento | 1.2, 1.4 | ☑ |
 | 14 | 2.1 · Página de tema: resumen y orden | 1.4 | ☑ |
-| 15 | 2.2 · Desde tu última visita | 2.1 | ☐ |
+| 15 | 2.2 · Desde tu última visita | 2.1 | ☑ |
 | 16 | 4.1 · Seguir desde cualquier página | 1.4 | ☐ |
 | 17 | 4.2 · Próximas fechas | 1.3 | ☐ |
 | 18 | 4.3 · Un aviso al día y newsletter visible | 1.3, 4.1 | ☐ |
@@ -130,6 +130,8 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - **Cómo quedó.** Es la misma página en la computadora y en el teléfono; antes el teléfono tenía otra, de cuatro pestañas, que no mostraba nada hasta bajar todos los datos. Abre con el nombre, el titular una sola vez y el resumen completo; sigue lo que cambió, con fecha y medio; después el mapa y las cifras, cada una con su fuente a un clic; al final el detalle, con las primeras filas a la vista y el resto plegado. Guerra en Ucrania en el teléfono pasó de 22,628 a 11,372 píxeles de alto y ya no se desborda a los lados. En el mapa un dedo recorre la página y dos lo mueven; a pantalla completa basta uno. La cronología se maneja con el teclado. Los enlaces viejos a una sección siguen llegando. Falta traducir el texto de las cifras ("+2,822 since Jan 2026"): va en 6.3.
 
 **2.2 · Desde tu última visita.** Solo en el navegador (`src/lib/last-visit.ts`): guarda los ids vistos por tema, no la hora, porque un evento de ayer puede entrar hoy. Primera visita: no aparece nada.
+
+**Cómo quedó.** Junto a "Qué cambió" dice "3 nuevas para ti desde 19 dic" y cada una lleva "Nueva" antes del título; el titular cuenta si es un evento que no habías visto. Volver antes de 30 minutos es la misma visita, así que las marcas no se borran al recargar. El aviso de privacidad ya dice qué se guarda.
 
 **2.3 · Capítulos con mapa.** 122 temas ya tienen tres o más eras. Cada era es un capítulo, y al avanzar el mapa cambia su ventana de tiempo con el modelo existente (`time-window.ts`, `story-replay.ts`). Se puede usar con teclado y sin animación.
 

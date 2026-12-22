@@ -42,22 +42,22 @@ export const TOPIC_TEXT = {
   en: {
     sections: 'Sections of this page', readMore: 'Read the rest', more: (n: number) => `Show ${n} more`, sources: 'Sources',
     tier: 'tier', doubt: { yes: 'disputed', heavily: 'heavily disputed', partial: 'partly disputed', evolving: 'still changing' }, unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources', asOf: 'Checked', source: 'Source', disputed: 'Disputed figure', why: 'Source and notes', globe: 'Open in 3D', about: 'About this topic',
-    state: { open: 'Ongoing', paused: 'Paused', closed: 'Historical' }, latestNone: 'Nothing recorded yet.',
+    fresh: { one: '{n} new to you', many: '{n} new to you', since: 'since {when}', mark: 'New' }, state: { open: 'Ongoing', paused: 'Paused', closed: 'Historical' }, latestNone: 'Nothing recorded yet.',
   },
   es: {
     sections: 'Secciones de esta página', readMore: 'Leer el resto', more: (n: number) => `Ver ${n} más`, sources: 'Fuentes',
     tier: 'nivel', doubt: { yes: 'en disputa', heavily: 'muy disputada', partial: 'disputada en parte', evolving: 'aún cambia' }, unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes', asOf: 'Revisado', source: 'Fuente', disputed: 'Cifra en disputa', why: 'Fuente y notas', globe: 'Abrir en 3D', about: 'Acerca de este tema',
-    state: { open: 'En curso', paused: 'En pausa', closed: 'Histórico' }, latestNone: 'Todavía no hay nada registrado.',
+    fresh: { one: '{n} nueva para ti', many: '{n} nuevas para ti', since: 'desde {when}', mark: 'Nueva' }, state: { open: 'En curso', paused: 'En pausa', closed: 'Histórico' }, latestNone: 'Todavía no hay nada registrado.',
   },
   fr: {
     sections: 'Sections de cette page', readMore: 'Lire la suite', more: (n: number) => `Afficher ${n} de plus`, sources: 'Sources',
     tier: 'niveau', doubt: { yes: 'contesté', heavily: 'très contesté', partial: 'contesté en partie', evolving: 'évolue encore' }, unverified: 'Non vérifié', unverifiedTitle: 'Événement majeur sans source de niveau 1-2 ni deux sources indépendantes', asOf: 'Vérifié', source: 'Source', disputed: 'Chiffre contesté', why: 'Source et notes', globe: 'Ouvrir en 3D', about: 'À propos de ce sujet',
-    state: { open: 'En cours', paused: 'En pause', closed: 'Historique' }, latestNone: 'Rien d’enregistré pour l’instant.',
+    fresh: { one: '{n} nouveauté pour vous', many: '{n} nouveautés pour vous', since: 'depuis {when}', mark: 'Nouveau' }, state: { open: 'En cours', paused: 'En pause', closed: 'Historique' }, latestNone: 'Rien d’enregistré pour l’instant.',
   },
   pt: {
     sections: 'Seções desta página', readMore: 'Ler o resto', more: (n: number) => `Mostrar mais ${n}`, sources: 'Fontes',
     tier: 'nível', doubt: { yes: 'contestado', heavily: 'muito contestado', partial: 'contestado em parte', evolving: 'ainda muda' }, unverified: 'Não verificado', unverifiedTitle: 'Evento de alto impacto sem uma fonte de nível 1-2 nem duas fontes independentes', asOf: 'Verificado', source: 'Fonte', disputed: 'Número contestado', why: 'Fonte e notas', globe: 'Abrir em 3D', about: 'Sobre este tema',
-    state: { open: 'Em curso', paused: 'Em pausa', closed: 'Histórico' }, latestNone: 'Ainda não há nada registrado.',
+    fresh: { one: '{n} nova para você', many: '{n} novas para você', since: 'desde {when}', mark: 'Nova' }, state: { open: 'Em curso', paused: 'Em pausa', closed: 'Histórico' }, latestNone: 'Ainda não há nada registrado.',
   },
 } as const satisfies Record<Locale, unknown>;
 

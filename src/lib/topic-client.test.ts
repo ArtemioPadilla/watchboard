@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { arrivalStep, sectionInView, topicTarget } from './topic-client';
+import { arrivalStep, freshWords, sectionInView, topicTarget } from './topic-client';
 
 describe('topicTarget', () => {
   it('follows the section addresses of the old page', () => {
@@ -37,5 +37,18 @@ describe('arrivalStep', () => {
   it('follows a section the page pushed away, and lets go of a reader who went on', () => {
     expect(at(5966, 5898, 5898, true)).toBe('correct');
     expect(at(5966, 7200, 5966, true)).toBe('leave');
+  });
+});
+
+describe('freshWords', () => {
+  const es = { one: '{n} nueva para ti', many: '{n} nuevas para ti', since: 'desde {when}' };
+  const now = new Date(2026, 11, 22, 18, 0);
+  it('counts one and several, and names the day of the last visit', () => {
+    const since = new Date(2026, 11, 18, 9, 12).getTime();
+    expect(freshWords({ fresh: ['a'], since }, es, 'es', now)).toEqual({ count: '1 nueva para ti', since: 'desde 18 dic' });
+    expect(freshWords({ fresh: ['a', 'b'], since }, { ...es, since: 'since {when}' }, 'en', now)).toEqual({ count: '2 nuevas para ti', since: 'since 18 Dec' });
+  });
+  it('gives the hour when the last visit was today', () => {
+    expect(freshWords({ fresh: ['a'], since: new Date(2026, 11, 22, 9, 12).getTime() }, es, 'es', now).since).toBe('desde 9:12');
   });
 });

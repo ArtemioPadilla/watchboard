@@ -15,6 +15,35 @@ test.describe("A topic's page", () => {
     await expect(rows.first().locator('a')).toHaveAttribute('href', /\/iran-conflict\/events\/\d{4}-\d{2}-\d{2}-/);
   });
 
+  // Plan 2.2: what this reader has not seen yet, kept in their browser only.
+  for (const [path, line, mark] of [['./iran-conflict/', /^2 new to you/, 'New'], ['./es/iran-conflict/', /^2 nuevas para ti/, 'Nueva']] as const) {
+    test(`${path} marks what entered since the last visit, and nothing on the first`, async ({ page }) => {
+      await page.goto(path);
+      const note = page.locator('[data-topic-fresh]');
+      await expect.poll(() => page.evaluate(() => localStorage.getItem('watchboard-seen-v1'))).toContain('iran-conflict');
+      await expect(note).toBeEmpty();
+      await expect(page.locator('.topic-new')).toHaveCount(0);
+
+      // Three days later, with two events the reader had not seen.
+      const gone = await page.locator('#sec-latest li[data-event-id]:visible').evaluateAll((els) => els.slice(0, 2).map((e) => (e as HTMLElement).dataset.eventId!));
+      await page.evaluate((ids) => {
+        const all = JSON.parse(localStorage.getItem('watchboard-seen-v1')!);
+        const mine = all['iran-conflict'];
+        mine.seen = mine.seen.filter((id: string) => !ids.includes(id));
+        mine.at -= 3 * 86_400_000;
+        localStorage.setItem('watchboard-seen-v1', JSON.stringify(all));
+      }, gone);
+      await page.reload();
+      await expect(note).toHaveText(line);
+      await expect(page.locator('#sec-latest .topic-new')).toHaveText([mark, mark]);
+      for (const id of gone) await expect(page.locator(`#sec-latest li[data-event-id="${id}"] .topic-new`)).toBeVisible();
+
+      // A reload is the same visit: the marks stay.
+      await page.reload();
+      await expect(note).toHaveText(line);
+    });
+  }
+
   test('each figure says what it is, and its source on a press', async ({ page }) => {
     await page.goto('./iran-conflict/');
     const figures = page.locator('#sec-figures .fig:visible');
