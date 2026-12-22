@@ -189,7 +189,7 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
   /* Trackers grid */
   .geo-trackers-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 12px;
   }
   .geo-tracker-card {

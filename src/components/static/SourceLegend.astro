@@ -67,9 +67,10 @@ const POLES = [
   h3 { margin: 1.25rem 0 0; font-size: 1rem; font-weight: 600; color: var(--text-primary); }
   p { margin: 0.25rem 0; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
   dl { margin: 0.5rem 0; font-size: 1rem; line-height: 1.5; }
-  dl div { display: flex; gap: 0.75rem; padding: 0.25rem 0; }
+  dl div { display: flex; flex-wrap: wrap; gap: 0 0.75rem; padding: 0.25rem 0; }
   dt { flex: 0 0 8.5rem; color: var(--text-primary); }
-  dd { margin: 0; color: var(--text-secondary); }
+  /* Its own line when there is no room beside the name; a long address breaks. */
+  dd { flex: 1 1 9rem; min-width: 0; margin: 0; color: var(--text-secondary); overflow-wrap: anywhere; }
   .legend-method { margin-top: 0.75rem; }
   .legend-method a { display: inline-block; min-height: 24px; color: var(--text-primary); text-underline-offset: 4px; }
 </style>

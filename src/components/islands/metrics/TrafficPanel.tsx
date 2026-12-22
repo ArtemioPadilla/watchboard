@@ -159,7 +159,7 @@ function WindowView({ w, file, win }: { w: WindowStats; file: TrafficFile; win: 
       />
 
       <h3 style={subhead}>Top lists</h3>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem' }}>
         <ListTable label="Top entry pages" head={['Path', 'Sessions']} rows={w.topEntryPaths.map((p) => [p.path, p.sessions])} />
         <ListTable label="Top trackers (sessions that opened any of its pages; entered there)" head={['Tracker', 'Sessions']} rows={w.topTrackers.map((x) => [x.slug, `${fmtNum(x.sessions)} (${fmtNum(x.entrySessions)})`])} />
         <ListTable label="Top pages by pageviews" head={['Path', 'Pageviews']} rows={w.topPages.map((p) => [p.path, p.pageviews])} />
@@ -244,7 +244,7 @@ export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | n
         <details style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.75rem' }}>
           <summary style={{ cursor: 'pointer', minHeight: '24px' }}>GitHub repository traffic (not the website), snapshot {data.githubRepo.snapshotDate}</summary>
           <p style={{ color: 'var(--text-muted)' }}>{data.githubRepo.label}. Views in the last 14 archived days: {fmtNum(data.githubRepo.viewsLast14d)}.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem' }}>
             <ListTable label="Repository referrers (14 days)" head={['Referrer', 'Views (unique)']} rows={data.githubRepo.referrers.map((r) => [r.referrer, `${fmtNum(r.count)} (${fmtNum(r.uniques)})`])} />
             <ListTable label="Repository popular paths (14 days)" head={['Path', 'Views (unique)']} rows={data.githubRepo.paths.map((p) => [p.path, `${fmtNum(p.count)} (${fmtNum(p.uniques)})`])} />
           </div>

@@ -157,8 +157,8 @@ const allEntries = loadVideoArchive();
     border-radius: 3px;
     flex-shrink: 0;
   }
-  .video-item-body { flex: 1; min-width: 0; }
-  .video-item-title { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem; }
+  .video-item-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .video-item-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem; }
   .video-item-title a {
     color: var(--text-primary);
     text-decoration: none;

@@ -216,7 +216,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
   }
   .ms-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     gap: 12px;
   }
   .ms-card {

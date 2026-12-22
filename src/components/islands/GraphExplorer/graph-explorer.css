@@ -129,6 +129,7 @@
   .gx-body-list .gx-panel, .gx-body-network .gx-panel { order: -1; }
   .gx-views { width: 100%; margin-bottom: 0; }
   .gx-view-btn { flex: 1; }
-  .gx-filters select { max-width: 100%; }
-  .gx-filters label { flex: 1 1 40%; }
+  .gx-filters { min-width: 0; }
+  .gx-filters select { width: 100%; max-width: 100%; }
+  .gx-filters label { flex: 1 1 40%; min-width: 0; }
 }

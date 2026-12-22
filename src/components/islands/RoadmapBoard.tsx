@@ -322,7 +322,7 @@ function RoadmapStyles() {
 .rm-mstone-header { margin-bottom: 12px; }
 .rm-mstone-header h3 { margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; }
 .rm-mstone-header p { margin: 0; font-size: 0.75rem; color: var(--text-secondary, #8b949e); }
-.rm-mstone-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.rm-mstone-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
 
 /* Card */
 .rm-card {
