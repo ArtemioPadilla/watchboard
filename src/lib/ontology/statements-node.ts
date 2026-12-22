@@ -27,7 +27,8 @@ import {
   type StatementSubject,
   type SubjectProperty,
 } from './statements';
-import { politicalNote, type PoliticalNote } from './statements-display';
+import { outletName } from '../outlet-name';
+import { officeLine, politicalNote, type PoliticalNote } from './statements-display';
 import { countryResolver, roleStatus, type PoliticalEntryLike, type RoleStatus } from './statements-roles';
 
 export const STATEMENTS_DIR = 'ontology/statements';
@@ -188,6 +189,32 @@ export function politicalNotes(slug: string, locale: string, root: string = proc
   for (const [id, st] of politicalStatuses(slug, root)) {
     const note = politicalNote(st, locale, idx.subjectLabel);
     if (note) out.set(id, note);
+  }
+  return out;
+}
+
+/** An office with its date and source, for a person named on a page. */
+export interface OfficeHeld {
+  text: string;
+  source?: { name: string; url: string };
+}
+
+/**
+ * The offices a person held on `day`, by Wikidata id: an event page passes the
+ * event's day (who they were when it happened), an entity page today.
+ */
+export function officesHeld(personId: string, day: string, locale: 'en' | 'es' = 'en', root: string = process.cwd()): OfficeHeld[] {
+  const idx = loadStatementIndex(root);
+  const out: OfficeHeld[] = [];
+  for (const sp of idx.reduced.values()) {
+    if (sp.property !== 'headOfState' && sp.property !== 'headOfGovernment') continue;
+    const p = currentPeriod(sp, day);
+    if (!p || p.value.type !== 'item' || p.value.id !== personId) continue;
+    const source = [...p.sources].filter((s) => /^https?:/.test(s.url)).sort((a, b) => a.tier - b.tier)[0];
+    out.push({
+      text: officeLine({ property: sp.property, country: idx.subjectLabel(sp.subject, locale), since: p.validFrom }, locale),
+      ...(source ? { source: { name: outletName(source.name), url: source.url } } : {}),
+    });
   }
   return out;
 }

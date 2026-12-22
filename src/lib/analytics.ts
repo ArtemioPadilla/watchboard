@@ -39,6 +39,7 @@ export interface ReaderEvents {
   view_shared: { path: string };
   citation_copied: { path: string };
   date_saved: { tracker_slug: string };
+  term_explained: { term: string };
   search_performed: { query_length: number };
   newsletter_subscribed: { topics: number };
   push_subscribed: { trackers: number; edition: boolean };
@@ -147,6 +148,11 @@ export function installPageAnalytics(doc: Document = document): void {
   };
   doc.addEventListener('click', onClick, { capture: true });
   doc.addEventListener('auxclick', onClick, { capture: true });
+  // An acronym's note opened (GlossedText.astro): a popover's `toggle` does not bubble, so it is caught on the way down.
+  doc.addEventListener('toggle', (e) => {
+    const id = (e.target as Element | null)?.id;
+    if (id?.startsWith('gloss-') && (e as ToggleEvent).newState === 'open') trackEvent('term_explained', { term: id.slice(6) });
+  }, { capture: true });
   // SearchPage.astro is an inline script and cannot import this module; it says only the length.
   doc.addEventListener('wb:search', (e) => trackEvent('search_performed', { query_length: Number((e as CustomEvent).detail) || 0 }));
   // The last chance: PostHog keeps what it is given on pagehide.

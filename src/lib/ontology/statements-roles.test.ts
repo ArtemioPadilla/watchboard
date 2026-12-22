@@ -28,11 +28,15 @@ describe('officeClaim — the roles of political.json on 2026-12-20', () => {
       "Sep 24, 2026: addressed the UN General Assembly. Prime Minister of Israel (2022–present; also 1996–99, 2009–21); ICC arrest warrant active. Aug 29, 2026: broke his silence.",
       { country: 'Q801', claim: 'explicit', startYear: 2022 },
     ],
+    ['UK Prime Minister (2017–2021, 2025–); reversed the deal', { country: 'Q145', claim: 'explicit', startYear: 2025 }],
     // Not claims.
     ['Former Prime Minister of Hungary (2010–2026); lost to Péter Magyar', null],
     ['Prime Minister of Hungary 2010–2026, Fidesz party founder', null],
     ['President of Hungary 2022–February 2024; resigned', null],
     ['President of Hungary March 2024–July 20, 2026; former Constitutional Court President', null],
+    // Years after a slash or a spaced dash still say the term is over (Porfirio Díaz, Joe Biden).
+    ['President / Dictator of Indonesia 1876–1911 (Porfiriato); modernizer', null],
+    ['UK Prime Minister (Jan 2021 – Jan 2025)', null],
     ['Hungarian PM-designate / Tisza Party Leader (2026–present)', null],
     ['ANC President; President of South Africa (2018–present)', null],
     ['President, Peru National Fisheries Society (SNP)', null],

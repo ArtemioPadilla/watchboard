@@ -1,7 +1,8 @@
 #!/usr/bin/env tsx
 /**
- * why-it-matters.ts — how an agent fills an event's `whyItMatters`, for the
- * nightly and the heavy scan's act job (plan 3.1).
+ * why-it-matters.ts — how an agent writes an event for somebody who has not
+ * followed the subject, for the nightly and the heavy scan's act job: its
+ * `whyItMatters` (plan 3.1) and its acronyms (plan 5.1).
  *
  *   npx tsx scripts/prompts/why-it-matters.ts > /tmp/why.txt
  *
@@ -25,4 +26,13 @@ export function renderWhyPrompt(): string {
   ].join('\n');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) console.log(renderWhyPrompt());
+/** The page explains the acronyms of src/data/glossary.json; one that is new needs its name in the text. */
+export function renderAcronymPrompt(): string {
+  return [
+    'ACRONYMS — in "detail", write a name in full the first time and its acronym after it: "the Maritime Trade Operations',
+    'agency (UKMTO)". Leave out the acronym if you do not use it again. Only the ones everybody reads as words need no',
+    'name: US, UK, UN, EU, NATO, NASA, AI, GDP. The same for ranks, laws, weapons and programmes known by letters.',
+  ].join('\n');
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) console.log(`${renderWhyPrompt()}\n\n${renderAcronymPrompt()}`);

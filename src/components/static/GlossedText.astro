@@ -1,0 +1,31 @@
+---
+/**
+ * A text whose acronyms explain themselves (plan 5.1): each one, where it first
+ * appears on the page, is a button that opens a short note. The browser does
+ * all of it (`popover`): Enter or a tap opens the note, Esc or a tap elsewhere
+ * closes it, and no script loads. The notes go in a GlossNotes after the block,
+ * so the text a search engine or a copy takes away is the author's alone.
+ */
+import type { GlossPart } from '../../lib/glossary';
+interface Props { parts: GlossPart[] }
+const { parts } = Astro.props;
+---
+{parts.map((p) => typeof p === 'string' ? p : <button type="button" class="gloss" popovertarget={`gloss-${p.id}`} data-gloss={p.id}>{p.text}</button>)}
+
+<style>
+  .gloss {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline dotted 1px;
+    text-decoration-color: var(--text-muted);
+    text-underline-offset: 0.22em;
+    cursor: help;
+  }
+  .gloss:hover { text-decoration-color: currentColor; }
+</style>

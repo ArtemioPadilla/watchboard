@@ -19,7 +19,7 @@ type Lang = 'en' | 'es' | 'fr' | 'pt';
 
 const LABELS: Record<Lang, { since: string; former: string; source: string; office: Record<'headOfState' | 'headOfGovernment', string>; of: string }> = {
   en: { since: 'In office since {date}', former: 'No longer in office', source: 'Source', office: { headOfState: 'Head of state', headOfGovernment: 'Head of government' }, of: '{office} of {country} since {date}: {holder}' },
-  es: { since: 'En el cargo desde el {date}', former: 'Ya no ocupa el cargo', source: 'Fuente', office: { headOfState: 'Jefe de Estado', headOfGovernment: 'Jefe de gobierno' }, of: '{office} de {country} desde el {date}: {holder}' },
+  es: { since: 'En el cargo desde el {date}', former: 'Ya no ocupa el cargo', source: 'Fuente', office: { headOfState: 'Jefatura de Estado', headOfGovernment: 'Jefatura de gobierno' }, of: '{office} de {country} desde el {date}: {holder}' },
   fr: { since: 'En fonction depuis le {date}', former: 'N’est plus en fonction', source: 'Source', office: { headOfState: 'Chef de l’État', headOfGovernment: 'Chef du gouvernement' }, of: '{office} ({country}) depuis le {date} : {holder}' },
   pt: { since: 'No cargo desde {date}', former: 'Não ocupa mais o cargo', source: 'Fonte', office: { headOfState: 'Chefe de Estado', headOfGovernment: 'Chefe de governo' }, of: '{office} de {country} desde {date}: {holder}' },
 };
@@ -44,6 +44,16 @@ export interface PoliticalNote {
 function bestSource(p: Period): { name: string; url: string } | null {
   const s = [...p.sources].sort((a, b) => a.tier - b.tier)[0];
   return s ? { name: s.name, url: s.url } : null;
+}
+
+/**
+ * "Head of government, Hungary, since May 9, 2026" beside a person's name
+ * (event and entity pages). The Spanish names the office and not its holder,
+ * whose gender the statements do not record.
+ */
+export function officeLine(held: { property: 'headOfState' | 'headOfGovernment'; country: string; since: string }, locale: 'en' | 'es'): string {
+  const date = formatDay(held.since, locale);
+  return `${LABELS[locale].office[held.property]}, ${held.country}, ${locale === 'es' ? 'desde el' : 'since'} ${date}`;
 }
 
 export function politicalNote(status: RoleStatus, locale: string, countryLabel: (qid: string, locale: string) => string): PoliticalNote | null {

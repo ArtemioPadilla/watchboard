@@ -105,6 +105,14 @@ describe('installPageAnalytics', () => {
     expect(sent()).toEqual([['source_clicked', 'apnews.com'], ['source_clicked', 'apnews.com']]);
   });
 
+  it('counts an acronym explained when its note opens, not when it closes', () => {
+    installPageAnalytics(page());
+    listeners.toggle[0]({ target: { id: 'gloss-unifil' }, newState: 'open' });
+    listeners.toggle[0]({ target: { id: 'gloss-unifil' }, newState: 'closed' });
+    listeners.toggle[0]({ target: { id: 'some-details' }, newState: 'open' });
+    expect(win.posthog!.capture.mock.calls.map((c) => [c[0], c[1].term])).toEqual([['term_explained', 'unifil']]);
+  });
+
   it('hears a search as its length only', () => {
     installPageAnalytics(page());
     listeners['wb:search'][0]({ detail: 7 });

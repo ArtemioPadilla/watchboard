@@ -1,0 +1,50 @@
+---
+/** The notes the acronyms of a GlossedText open. Beside the acronym where the browser can place them, else at the foot of the screen. */
+import type { GlossPart } from '../../lib/glossary';
+interface Props { parts: GlossPart[] }
+const { parts } = Astro.props;
+---
+{parts.map((p) => typeof p === 'string' ? null : (
+  <div popover id={`gloss-${p.id}`} class="gloss-note" lang={p.lang} data-pagefind-ignore data-testid="gloss-note">
+    {p.name && <strong>{p.name}</strong>}
+    <p>{p.note}</p>
+  </div>
+))}
+
+<style>
+  .gloss-note {
+    inset: auto 1rem 1rem;
+    width: auto;
+    max-width: 22rem;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: 400 1rem/1.5 'DM Sans', sans-serif;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.5);
+  }
+  .gloss-note strong { font-weight: 600; }
+  .gloss-note p { margin: 0; color: var(--text-secondary); }
+  @supports (position-area: bottom) {
+    .gloss-note {
+      inset: auto;
+      width: max-content;
+      max-width: min(22rem, calc(100vw - 2rem));
+      margin: 0.4rem 0;
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline, bottom, top;
+    }
+    /* On a phone it takes the width of the text, above or below the acronym. */
+    @media (max-width: 600px) {
+      .gloss-note {
+        width: calc(100vw - 2rem);
+        max-width: none;
+        margin-inline: 1rem;
+        position-area: bottom span-all;
+        position-try-fallbacks: flip-block;
+      }
+    }
+  }
+</style>
