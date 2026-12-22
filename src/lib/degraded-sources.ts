@@ -8,7 +8,9 @@
 import type { LiveResult, LiveStatus } from './live-source';
 import { LIVE_LAYERS } from './live-layers';
 
-export const DEGRADED_STATUSES: readonly LiveStatus[] = ['stale', 'error', 'rate-limited'];
+export const DEGRADED_STATUSES = ['stale', 'error', 'rate-limited'] as const satisfies readonly LiveStatus[];
+export type DegradedStatus = (typeof DEGRADED_STATUSES)[number];
+const isDegraded = (s: LiveStatus): s is DegradedStatus => (DEGRADED_STATUSES as readonly LiveStatus[]).includes(s);
 
 export interface HealthTracker {
   lastEvent: string | null;
@@ -31,7 +33,7 @@ export interface DegradedItem {
   /** i18n key when the registry knows the layer. */
   labelKey?: string;
   kind: 'layer' | 'digest';
-  status: LiveStatus | 'gap';
+  status: DegradedStatus | 'gap';
   /** Epoch ms of the last good data, null if never. */
   lastGoodAt: number | null;
   detail?: string;
@@ -72,7 +74,7 @@ export function collectDegraded(
 ): DegradedItem[] {
   const byLayer = new Map<string, DegradedItem>();
   for (const { key, result } of sources) {
-    if (!DEGRADED_STATUSES.includes(result.status)) continue;
+    if (!isDegraded(result.status)) continue;
     const id = layerIdForKey(key);
     const existing = byLayer.get(id);
     // Keep the worst status per layer; error > rate-limited > stale.

@@ -149,7 +149,7 @@ export default function CesiumControls({
       {familyGroups.map(g => (
         <div key={g.family} className="globe-family-group" role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family}>
           {familyGroups.length > 1 && (
-            <div className="globe-family-title" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}` as TranslationKey, locale)}</div>
+            <div className="globe-family-title" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}`, locale)}</div>
           )}
           {g.cats.map(c => (
             <button

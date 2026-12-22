@@ -366,7 +366,7 @@ export default function GlobeMobileSheet(props: Props) {
       {familyGroups.map(g => (
         <div key={g.family} className="mobile-sheet-layer-group" role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family}>
           {familyGroups.length > 1 && (
-            <div className="mobile-sheet-layer-group-title" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}` as TranslationKey, locale)}</div>
+            <div className="mobile-sheet-layer-group-title" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}`, locale)}</div>
           )}
           <div className="mobile-sheet-filter-grid">
             {g.cats.map(c => (
