@@ -6,6 +6,7 @@
  * down (rules in traffic-history-core.ts).
  *
  *   collect
+ *   summary   print the last four whole weeks, for the Monday note
  *
  * Every run reads everything PostHog holds (a query a month, seconds): which
  * visits look automated depends on all of them, not on the last days. Without the PostHog credentials it warns, writes
@@ -16,9 +17,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { posthogFromEnv, type QueryFn } from './traffic';
 import {
-  AUTOMATED_RULE, MAX_ROWS, automatedCheck, chunks, firstDayQuery, isoDay, likelyAutomated, mergeDays, parseVisits, sessionsQuery, startOfDay, toDays,
+  AUTOMATED_RULE, MAX_ROWS, automatedCheck, chunks, firstDayQuery, isoDay, likelyAutomated, mergeDays, parseVisits, sessionsQuery, startOfDay, toDays, weeklyVisitsLine,
   type TrafficHistoryFile, type Visit,
 } from './traffic-history-core';
+import { lostDays } from './traffic-history-health';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const HISTORY_JSON = join(ROOT, 'public', '_metrics', 'traffic-history.json');
@@ -43,9 +45,12 @@ export async function buildHistory(opts: { query: QueryFn; prev: TrafficHistoryF
     for (const v of parseVisits(rows, c)) visits.push(v);
   }
   const automated = likelyAutomated(visits);
-  const { days, kept } = mergeDays(prev?.days ?? [], toDays(visits, range, automated));
+  const fresh = toDays(visits, range, automated);
+  const { days, kept } = mergeDays(prev?.days ?? [], fresh);
+  // Only the last month: older days shrink when PostHog drops them at the end of its retention, which is why the archive exists.
+  const lost = lostDays(prev?.days ?? [], fresh.slice(-30));
   const firstDay = prev && prev.firstDay < oldest ? prev.firstDay : oldest;
-  return { file: { version: 1, updatedAt: now.toISOString(), firstDay, automatedRule: AUTOMATED_RULE, days, notes: NOTES }, visits, automated, kept, read: `${range.from}..${range.to}` };
+  return { file: { version: 1, updatedAt: now.toISOString(), firstDay, automatedRule: AUTOMATED_RULE, days, ...(lost.length ? { lost } : {}), notes: NOTES }, visits, automated, kept, read: `${range.from}..${range.to}` };
 }
 
 function readPrev(): TrafficHistoryFile | null {
@@ -64,7 +69,9 @@ export function serialize(f: TrafficHistoryFile): string {
 }
 
 async function main() {
-  if (process.argv[2] !== 'collect') { console.error('usage: traffic-history.ts collect'); process.exit(2); }
+  const cmd = process.argv[2];
+  if (cmd === 'summary') { console.log(weeklyVisitsLine(readPrev(), new Date())); return; }
+  if (cmd !== 'collect') { console.error('usage: traffic-history.ts collect | summary'); process.exit(2); }
   const query = posthogFromEnv();
   if (!query) { console.log('::warning::traffic-history: missing secret POSTHOG_PERSONAL_API_KEY / variable POSTHOG_PROJECT_ID — nothing written'); return; }
   const prev = readPrev();

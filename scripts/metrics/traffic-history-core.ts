@@ -9,6 +9,7 @@
  * Traffic panel cannot disagree.
  */
 import { ENTRY_FIELDS, classifyChannel, isBotSession, type ChannelGroup } from './traffic-core';
+import type { LostDay } from './traffic-history-health';
 
 const DAY = 86_400_000;
 export const MAX_ROWS = 50_000;
@@ -122,6 +123,8 @@ export interface TrafficHistoryFile {
   /** What `automated` means, in words, for the chart. */
   automatedRule?: string;
   days: HistoryDay[];
+  /** Closed days PostHog returned with clearly fewer visits in the last run (traffic-history-health.ts). */
+  lost?: LostDay[];
   notes: string[];
 }
 
@@ -203,4 +206,25 @@ export function mergeDays(prev: readonly HistoryDay[], fresh: readonly HistoryDa
     by.set(d.date, d);
   }
   return { days: [...by.values()].sort((a, b) => (a.date < b.date ? -1 : 1)), kept };
+}
+
+// ── Monday line ──────────────────────────────────────────────────────────
+
+/** Visits of the last four whole weeks (Monday to Sunday), without the likely automated ones. */
+export function weeklyVisitsLine(file: TrafficHistoryFile | null, now: Date): string {
+  if (!file?.days.length) return 'Visits by week: not collected yet.';
+  const today = startOfDay(now);
+  const monday = today - ((new Date(today).getUTCDay() + 6) % 7) * DAY;
+  const by = new Map(file.days.map((d) => [d.date, d]));
+  let automated = 0;
+  const weeks = [4, 3, 2, 1].map((w) => {
+    const days = Array.from({ length: 7 }, (_, i) => by.get(isoDay(monday - w * 7 * DAY + i * DAY)));
+    if (days.some((d) => !d)) return null;
+    const auto = days.map((d) => Object.values(d!.automated ?? {}).reduce((a, b) => a + b, 0)).reduce((a, b) => a + b, 0);
+    automated += auto;
+    return days.reduce((n, d) => n + d!.visits, 0) - auto;
+  });
+  const [, , before, last] = weeks;
+  const change = before && last != null ? ` (${last >= before ? '+' : ''}${Math.round((100 * (last - before)) / before)}% on the week before)` : '';
+  return `Visits by week, last four whole weeks: ${weeks.map((n) => n ?? '—').join(' → ')}${change}. Left out as likely automated: ${automated}.`;
 }

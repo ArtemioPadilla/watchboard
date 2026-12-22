@@ -102,7 +102,14 @@ export async function gatherLive(gh: Gh, prev: SelfHealState, now: Date): Promis
   } catch (err) {
     gh.log(`::warning::self-heal: public/_metrics/images.json not readable: ${String(err)}`);
   }
-  return { now: now.toISOString(), runs, failures, commits, lastDataCommitAt: lastData, triage, images };
+  let visits: WatchInputs['visits'] = null;
+  try {
+    const p = join(ROOT, 'public', '_metrics', 'traffic-history.json');
+    if (existsSync(p)) visits = JSON.parse(readFileSync(p, 'utf8')) as WatchInputs['visits'];
+  } catch (err) {
+    gh.log(`::warning::self-heal: public/_metrics/traffic-history.json not readable: ${String(err)}`);
+  }
+  return { now: now.toISOString(), runs, failures, commits, lastDataCommitAt: lastData, triage, images, visits };
 }
 
 /** context.md for the repair session: what failed, where, and the failing step's log. */

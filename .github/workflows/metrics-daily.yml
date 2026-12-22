@@ -333,6 +333,7 @@ jobs:
           summary="$(npx tsx scripts/metrics/social-engagement.ts summary)" || { echo "::error::weekly social summary could not be built"; exit 1; }
           # Two or three lines on website traffic (traffic.json); never fatal.
           web="$(npx tsx scripts/metrics/traffic.ts summary)" || web="Web traffic: summary could not be built (see the step log)."
+          web="$web"$'\n'"$(npx tsx scripts/metrics/traffic-history.ts summary || echo 'Visits by week: could not be built (see the step log).')"
           summary="$(printf '%s\n\n%s\n%s' "$summary" "$web" "$(npx tsx scripts/check-data-freshness.ts weekly-line || echo 'KPIs viejos: sin resumen (ver el log).')")"
           printf '%s\n' "$summary"
           { echo '### Weekly social summary'; echo '```'; printf '%s\n' "$summary"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

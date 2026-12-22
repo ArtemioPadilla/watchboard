@@ -40,6 +40,7 @@
  *       what it would have done and when.
  */
 import { evaluateImages, type ImagesFile } from '../metrics/images-health';
+import { evaluateVisits, type VisitsHealthInput } from '../metrics/traffic-history-health';
 import { createHash } from 'node:crypto';
 
 // ── What is watched ─────────────────────────────────────────────────────
@@ -168,6 +169,8 @@ export interface WatchInputs {
   triage: TriageItem[] | null;
   /** public/_metrics/images.json (homepage photo health, metrics-daily.yml); null/absent = unreadable. */
   images?: ImagesFile | null;
+  /** public/_metrics/traffic-history.json (visits per day, metrics-daily.yml); null/absent = unreadable. */
+  visits?: VisitsHealthInput | null;
 }
 
 // ── State ───────────────────────────────────────────────────────────────
@@ -313,7 +316,7 @@ export function evaluateWorkflow(w: WatchedWorkflow, runs: RunInfo[] | undefined
 
 // ── 1b. Output checks: green, but nothing came out ───────────────────────
 
-export type OutputId = 'deploy-lag' | 'heavy-queue' | 'hourly-commits' | 'nightly-output' | 'videos' | 'images';
+export type OutputId = 'deploy-lag' | 'heavy-queue' | 'hourly-commits' | 'nightly-output' | 'videos' | 'images' | 'visits';
 
 export interface OutputCheck {
   id: OutputId;
@@ -408,6 +411,8 @@ export function evaluateOutputs(i: WatchInputs): OutputCheck[] {
 
   // images: more than IMAGES_FAIL_SHARE_MAX of the homepage photos broken or a logo (scripts/metrics/images-core.ts).
   out.push({ id: 'images', ...evaluateImages(i.images ?? null, now), producer: 'metrics-daily.yml', remedy: 'alert' });
+  // visits: the site's visits history stopped growing, or a closed day lost visits.
+  out.push({ id: 'visits', ...evaluateVisits(i.visits ?? null, now), producer: 'metrics-daily.yml', remedy: 'alert' });
   return out;
 }
 
