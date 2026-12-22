@@ -34,6 +34,26 @@
     }
   },
   {
+    "date": "2026-12-22",
+    "title": "Breaking: Brent crude topped $93 a barrel as tanker attacks spread to Iraq's Basra, The National…",
+    "summary": "Brent crude topped $93 a barrel as tanker attacks spread to Iraq's Basra, The National reported on 22 December.",
+    "summaryEs": "El Brent superó los 93 dólares por barril mientras los ataques a petroleros se extendieron a Basora, en Irak, informó The National el 22 de diciembre.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "brent-tops-93-tanker-attacks-spread-basra-dec-22"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-22T14:41:08.602Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
     "date": "2026-12-21",
     "title": "Hormuz Food Security Crisis Update — Dec 21, 2026",
     "summary": "The Dec 20 claim that two tankers hit sea mines is now relayed by Anadolu Agency as an IRGC Navy statement, alongside UKMTO reports of a bulk carrier and a tanker struck by projectiles. The Brent crude KPI was refreshed to $86.30 a barrel (Dec 16, Anadolu), down 7.35% over a month despite the tanker-fire reports. Al Jazeera reports Rubio saying the US is no closer to a resolution with Iran, with CENTCOM citing 174 vessels redirected under the blockade.",
@@ -794,6 +814,36 @@
       "method": "heuristic",
       "generatedAt": "2026-10-28T19:54:21.762Z",
       "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-10-26",
+    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Oct 26, 2026",
+    "summary": "Oil fell about 2% on Oct 26 (Brent ~$114.5) as Qatari mediators arrived in Tehran to try to restart US-Iran talks. The strait remains effectively closed to normal commercial traffic and Iran's tanker-strike claims remain unverified. No other verifiable events were found for Oct 20, 24 or 25.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-10-26T19:51:30.000Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-10-25",
+    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Oct 25, 2026",
+    "summary": "Brent settled near $117 on Oct 23 after spiking more than 9% intraday on Iran's claims that seven tankers were hit. Reports indicate the strait is effectively closed to commercial shipping, with a sharp rise in October tanker attacks. Only the Brent KPI was updated; no new verifiable events were found for Oct 20, 24 or 25.",
+    "sectionsUpdated": [
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-10-25T17:34:48.000Z",
+      "pipeline": "update-data"
     }
   }
 ]
