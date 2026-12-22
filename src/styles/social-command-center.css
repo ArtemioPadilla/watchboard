@@ -571,11 +571,13 @@
 /* ─── Tabs ─── */
 .scc-tabs {
   display: flex;
+  overflow-x: auto; /* the tabs scroll, the page does not */
   gap: 0;
   border-bottom: 1px solid rgba(88, 166, 255, 0.12);
   padding: 0 32px;
 }
 .scc-tab {
+  flex: none;
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   font-weight: 600;

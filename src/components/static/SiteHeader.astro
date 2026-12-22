@@ -65,8 +65,10 @@ const current = menuItemOf(Astro.url.pathname, base);
   .sh-nav {
     display: flex;
     gap: 2px;
+    min-width: 0;
     margin-right: auto;
   }
+  .sh :global(.sh-lang) { flex: none; }
   .sh-nav a {
     display: inline-flex;
     align-items: center;
@@ -86,11 +88,20 @@ const current = menuItemOf(Astro.url.pathname, base);
   @media (max-width: 480px) {
     .sh-in { padding: 6px 60px 6px 14px; gap: 4px 8px; }
     .sh-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .sh-nav { gap: 0; }
-    .sh-nav a { padding: 0 8px; }
+    /* What gives way on a narrow screen, or with the text or the page zoomed,
+       is the menu, which scrolls in its own place. The language and the bell
+       stay where a thumb finds them, and the page never grows sideways. */
+    .sh-nav { gap: 0; overflow: auto hidden; scrollbar-width: none; }
+    .sh-nav::-webkit-scrollbar { display: none; }
+    .sh-nav a { flex: none; padding: 0 8px; }
+    .sh-nav a:focus-visible { outline-offset: -2px; }
     /* Five entries, two languages and the bell in 360 px: the search is its icon. */
     .sh-nav svg { display: block; }
     .sh-nav [data-menu="search"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .sh :global(.lang-switch-item.current), .sh :global([hreflang="fr"]), .sh :global([hreflang="pt"]) { display: none; }
+  }
+  @media (max-width: 345px) {
+    .sh-in { padding-left: 10px; gap: 4px; }
+    .sh-nav a { padding: 0 4px; font-size: 0.875rem; }
   }
 </style>

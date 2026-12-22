@@ -73,7 +73,7 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
   .corr-page a { color: var(--accent-blue); }
   .corr-lead, .corr-empty { color: var(--text-secondary); font-size: 1rem; }
   .corr-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
-  .corr-entry { border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem 1rem; }
+  .corr-entry { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem 1rem; }
   .corr-head { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); }
   .corr-head time { color: var(--accent-amber); }
   .corr-entry dl { margin: 0.6rem 0; }

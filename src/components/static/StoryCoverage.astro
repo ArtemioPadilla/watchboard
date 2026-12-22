@@ -304,7 +304,7 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
   .sc-headline { margin: 0.35rem 0 0.25rem; color: var(--text-primary); line-height: 1.45; }
   .sc-item-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin: 0; font-size: 0.75rem; color: var(--text-secondary); }
   .sc-note { font-size: 0.8rem; color: var(--text-secondary); margin: 0.6rem 0; }
-  .sc-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem 1.5rem; }
+  .sc-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem 1.5rem; }
   .sc-chart { margin: 0; }
   .sc-chart figcaption { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
   .sc-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
@@ -318,7 +318,7 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
   .sc-bar-count { min-width: 1.5rem; text-align: right; font-variant-numeric: tabular-nums; }
   .sc-chart-empty p { font-size: 0.8rem; color: var(--text-secondary); margin: 0; }
   .sc-chart-empty a, .sc-foot a { color: var(--accent-blue); }
-  .sc-frame-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; }
+  .sc-frame-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.75rem; }
   .sc-frame-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 0.7rem 0.8rem; }
   .sc-frame-n { color: var(--text-muted); font-weight: 400; }
   .sc-words { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; font-size: 0.75rem; color: var(--text-secondary); margin: 0 0 0.5rem; }

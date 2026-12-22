@@ -22,6 +22,7 @@ import { neighbourEvidence, pageGraph, trackerActors, trackerSharedHappenings } 
 import { entityPath, hasEntityPage } from '../../src/lib/ontology/entity-path';
 import { eventLink, spanishPagesOf } from '../../src/lib/event-link';
 import { loadTrackerData } from '../../src/lib/data';
+import { topicName } from '../../src/lib/local-text';
 import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
 import { headlineEvent, latestRows, SECTION_ANCHOR, TOPIC_SECTIONS } from '../../src/lib/topic-view';
 import { FRAME_ORDER } from '../../src/lib/page-frame';
@@ -210,8 +211,8 @@ describe(`/${SLUG}/ in every locale`, () => {
       const h1s = [...page.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1].trim());
       expect(h1s, locale).toHaveLength(1);
       expect(h1s[0], locale).not.toMatch(/</);
-      // Spanish pages use the Spanish name where the topic has one (tracker-names-es.ts).
-      if (locale !== 'es') expect(h1s[0], locale).toBe(escapeHtml(name));
+      // In the page's language where the topic has a name in it; the daily translation adds them.
+      expect(h1s[0], locale).toBe(escapeHtml(topicName(SLUG, name, locale)));
       // The badge is still on the page, after the summary it is about.
       expect(page.indexOf('class="provenance-badge'), locale).toBeGreaterThan(page.indexOf('class="topic-summary"'));
     }

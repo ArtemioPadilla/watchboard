@@ -454,6 +454,8 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     flex-shrink: 0;
   }
 
+  .step-body { min-width: 0; overflow-wrap: anywhere; }
+
   .step-body strong {
     font-family: 'DM Sans', sans-serif;
     font-size: 1rem;
@@ -483,7 +485,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   /* ── Feature grid ── */
   .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
     gap: 0.75rem;
     margin: 1rem 0 1.25rem;
   }

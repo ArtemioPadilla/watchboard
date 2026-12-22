@@ -146,10 +146,10 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
   .nl-signup[data-state='soon'] .nl-message { color: var(--accent-amber, #f39c12); }
   .nl-signup[data-state='sent'] .nl-message { color: var(--accent-green, #2ecc71); }
   .nl-signup[data-state='error'] .nl-message { color: var(--accent-red, #e74c3c); }
-  .nl-fields { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .nl-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .nl-fields[disabled] { opacity: 0.55; }
-  .nl-email { display: grid; gap: 4px; }
-  .nl-email input { min-height: 40px; padding: 8px 10px; font-size: 16px; border-radius: 4px; border: 1px solid var(--border, #2a2d3a); background: var(--bg-primary, #0a0b0e); color: inherit; }
+  .nl-email { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .nl-email input { max-width: 100%; min-height: 40px; padding: 8px 10px; font-size: 16px; border-radius: 4px; border: 1px solid var(--border, #2a2d3a); background: var(--bg-primary, #0a0b0e); color: inherit; }
   .nl-topics { border: 1px solid var(--border, #2a2d3a); border-radius: 6px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .nl-topics legend { padding: 0 4px; color: var(--text-secondary, #9498a8); }
   .nl-topic, .nl-consent { display: flex; gap: 8px; align-items: flex-start; min-height: 24px; }

@@ -111,11 +111,19 @@
 
 html { scroll-behavior: smooth; }
 
+/* An iPhone zooms the page in when a field with text under 16 px takes the
+   focus, and leaves it wider than the screen. */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea { font-size: max(16px, 1em) !important; }
+}
+
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'DM Sans', sans-serif;
   line-height: 1.6;
+  /* A long address or word breaks instead of widening the page. */
+  overflow-wrap: break-word;
   /* clip, not hidden: hidden turns body into a scroll container, which makes
      Chrome's compositor swallow wheel/PageDown scrolling on tall pages
      (e.g. tracker dashboards). hidden kept as fallback for old browsers. */

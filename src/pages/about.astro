@@ -442,7 +442,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   /* ── Tier Grid ── */
   .tier-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 0.75rem;
     margin: 1rem 0 1.25rem;
   }
@@ -503,6 +503,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     text-align: center;
     margin-top: 0.1rem;
   }
+  .dist-body { min-width: 0; overflow-wrap: anywhere; }
   .dist-body strong {
     font-family: 'DM Sans', sans-serif;
     font-size: 1rem;
