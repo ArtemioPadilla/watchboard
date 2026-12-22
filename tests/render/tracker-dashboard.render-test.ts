@@ -350,7 +350,7 @@ describe('English fallback text on localized pages carries lang="en"', () => {
     expect(await figures({ locale: 'es', english: true })).toContain('<span class="fig-label" lang="en">Víctimas</span>');
     // Value and change are served as written, in English, whatever the file: only their words are marked.
     kpis[0] = { ...kpis[0], value: '1,299 ha', delta: 'Blockade reinstated' } as (typeof kpis)[0];
-    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value fig-l">1,299 ha<\/span><span class="fig-change" lang="en">Blockade reinstated</);
+    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value fig-l">1,299 ha<\/span>\s*<span class="fig-change" lang="en">Blockade reinstated</);
     // An English page never marks, whatever it is told.
     expect(await opening({ locale: 'en', englishMeta: true })).not.toMatch(/ lang="en"/);
     expect(await figures({ locale: 'en', english: true })).not.toContain('lang="en"');
@@ -463,6 +463,17 @@ describe('whole-file sections served in English carry lang="en" (audit round 2, 
     expect(english).toMatch(/Sin fuente enlazada/);
     const enPage = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale: 'en', english: true } }));
     expect(enPage).not.toMatch(/lang="/);
+  });
+
+  it('a disputed question with a source links it with its tier, in every language', async () => {
+    // No claim had one until the end of 2026, and this branch used a name nobody had defined.
+    const claims = [{ question: 'Who struck first?', sideA: { label: 'A', text: 'One.' }, sideB: { label: 'B', text: 'Two.' }, resolution: 'Unresolved', sources: [{ name: 'Reuters', url: 'https://www.reuters.com/x', tier: 2 }] }];
+    const ClaimsMatrix = (await import('../../src/components/static/ClaimsMatrix.astro')).default;
+    for (const [locale, tier] of [['en', 'tier'], ['es', 'nivel'], ['fr', 'niveau'], ['pt', 'nível']]) {
+      const page = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale } }));
+      expect(page).toMatch(/data-claim-sourced="yes"/);
+      expect(page).toMatch(new RegExp(`<a href="https://www\\.reuters\\.com/x"[^>]*>Reuters</a> \\(${tier} 2\\)`));
+    }
   });
 
   it('a Spanish quote in the English file is not declared English (audit round 3, SEO #11a)', async () => {

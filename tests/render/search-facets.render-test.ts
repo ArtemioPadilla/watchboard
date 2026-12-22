@@ -106,7 +106,7 @@ describe('event page facets', () => {
     const page = html.get('event')!;
     const block = /<div hidden[^>]*data-search-facets="event"[^>]*>([\s\S]*?)<\/div>/.exec(page);
     expect(block, 'hidden facet block').not.toBeNull();
-    expect(block![1].replace(/<span [^>]*><\/span>/g, '')).toBe('');
+    expect(block![1].replace(/<span [^>]*><\/span>/g, '').trim()).toBe('');
     expect(page.match(/data-search-facets=/g)).toHaveLength(1);
   });
 });

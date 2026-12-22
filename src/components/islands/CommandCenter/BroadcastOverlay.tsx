@@ -1,3 +1,4 @@
+import type { HomepageTickerItem } from '../../../lib/homepage-trackers';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { t, domainLabel, trackerHref } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
@@ -38,15 +39,6 @@ export function isLiveTracker(t: { temporal?: string; status?: string }): boolea
   return t.temporal === 'live' && t.status !== 'archived';
 }
 
-interface BreakingTracker {
-  slug: string;
-  shortName: string;
-  headline?: string;
-  headlineEs?: string;
-  icon: string;
-  color: string;
-  isBreaking: boolean;
-}
 
 interface BroadcastOverlayProps {
   featuredTracker: TrackerForOverlay | null;
@@ -62,7 +54,7 @@ interface BroadcastOverlayProps {
   onGoToNext: () => void;
   onGoToPrev: () => void;
   basePath: string;
-  breakingTrackers?: BreakingTracker[];
+  breakingTrackers?: HomepageTickerItem[];
 }
 
 const HOVER_GRACE_MS = 500;

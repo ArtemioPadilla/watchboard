@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm run dev          # Start dev server
 npm run build        # Build static site to dist/ — does NOT type-check (postbuild: strip-private-files, pagefind, csp-hashes)
-npm run check-types  # tsc --noEmit, failing only on errors absent from types-baseline.json
+npm run check-types  # tsc --noEmit plus the .astro files, failing only on errors absent from types-baseline.json
 npm test             # vitest (src/, tests/, scripts/), then the Astro container render tests (vitest.render.config.mts)
 npm run test:e2e     # Playwright (e2e/); npm run test:live runs the network tests in tests/live/
 npm run validate-data  # Zod + duplicate event/KPI ids across every tracker; warns on map categories a tracker does not declare
@@ -55,14 +55,17 @@ Signatures are `file|TScode|message` with the line and column dropped: an error
 that moves from line 42 to 87 is the same error, and a baseline that churns on
 every edit is one nobody keeps current.
 
-**The gate does not see `.astro` files.** `tsc` reads none of the 81 under
-`src/` (`npx tsc --listFilesOnly -p tsconfig.check.json | grep -c '\.astro$'`
-prints 0), and `astro check`, the tool that would, is the one that runs out of
-memory. The frontmatter of every page and static component — `getStaticPaths`,
-props, the data shaping in `TrackerDashboard.astro` — therefore has no type
-gate: only the build and the render tests execute it, and only for the pages
-they cover. Keep logic out of frontmatter: put it in `src/lib/*.ts`, where the
-gate and vitest reach it, and let the `.astro` file call it.
+**The gate reads the `.astro` files too** (T4, 2026-12-22): `tsc` reads none of
+them, so `scripts/check-astro-types.mjs` converts each one (and its browser
+scripts) with `@astrojs/astro2tsx` and type-checks the result in one program,
+~6 s, in the same line format and against the same baseline. `astro check`, the
+official tool, still runs out of memory here, and its converter does not load
+in this tree (npm hoists the wrong `@emnapi/runtime`; the script points it at
+the right one). The day it first ran it found a name nobody had defined in
+`ClaimsMatrix.astro` — the first claim with a source would have broken the
+build — and the edition's "Follow" buttons without a topic, live since that
+morning. It checks types, not behaviour: logic still belongs in `src/lib/*.ts`,
+where vitest reaches it, and the `.astro` file calls it.
 
 It checks `tsconfig.check.json`, which is the root config minus `video/` and
 `mcp/` — separate packages with their own `package.json`, lockfile and

@@ -29,6 +29,7 @@ import InterestChips from '../shared/InterestChips';
 import { interestOptions, hasInterests, loadInterests } from '../../../lib/interests';
 import { useBroadcastMode } from './useBroadcastMode';
 import BroadcastOverlay from './BroadcastOverlay';
+import type { HomepageTickerItem } from '../../../lib/homepage-trackers';
 import CoachMark from './CoachMark';
 import DesktopStoryStrip from './DesktopStoryStrip';
 import { getDiscoveredFeatures, markFeatureDiscovered, getNextCoachHint, getTourState, resetTour, shouldShowInterestsNudge, INTERESTS_FEATURE_KEY } from '../../../lib/onboarding';
@@ -95,15 +96,6 @@ function computeFeatureCentroidAndAltitude(feature: any): {
   return { centroid, altitude };
 }
 
-interface BreakingTracker {
-  slug: string;
-  shortName: string;
-  headline?: string;
-  headlineEs?: string;
-  icon: string;
-  color: string;
-  isBreaking: boolean;
-}
 
 interface Props {
   trackers: TrackerCardData[];
@@ -118,7 +110,7 @@ interface Props {
   historicalCount: number;
   trackerCount: number;
   updatedTodayCount: number;
-  breakingTrackers: BreakingTracker[];
+  breakingTrackers: HomepageTickerItem[];
 }
 
 export default function CommandCenter(props: Props) {

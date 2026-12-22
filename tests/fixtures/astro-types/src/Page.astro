@@ -1,0 +1,15 @@
+---
+import Card from './Card.astro';
+const topic = { name: 'Haiti' };
+---
+<main>
+  <h1>{topic.name}</h1>
+  <a data-slug={topic.slug}>Follow</a>
+  <p>({w.tier} 2)</p>
+  <Card title="One" tier={7} />
+  <Card title="Two" tier={2} />
+</main>
+<script>
+  const button = document.querySelector('a');
+  button.dataset.on = 'yes';
+</script>

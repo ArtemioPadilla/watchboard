@@ -69,11 +69,9 @@ jobs:
       # heap out of memory" on 18k pages. So nothing in CI had ever looked at
       # the types, while CLAUDE.md claimed "Type-check + build".
       #
-      # 56 errors exist today, mostly in the legacy scripts/update-data.ts and
-      # a lib variance in worker/web-push.ts. Gating on zero would mean never
-      # shipping a gate; starting red would mean the check gets ignored. So it
-      # is a ratchet: types-baseline.json records what exists and this fails on
-      # anything new. Signatures drop line numbers, so moved code is not new.
+      # The baseline (types-baseline.json) is empty since 2026-10-19: this fails
+      # on the first error, in a .ts file or in an .astro one (T4, 2026-12-22;
+      # scripts/check-astro-types.mjs).
       #
       # The script runs `astro sync` first. The ambient types behind src/env.d.ts
       # live in the gitignored .astro/types.d.ts, so a runner without it reports

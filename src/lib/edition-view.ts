@@ -33,7 +33,7 @@ export interface StoryView {
   title: Piece;
   text: Piece;
   why?: Piece;
-  tracker: { name: string; icon?: string; href: string };
+  tracker: { slug: string; name: string; icon?: string; href: string };
   day: string;
   image?: { src: string; credit?: string };
   sources: { name: string; url: string; tier: number }[];
@@ -131,7 +131,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
       title: { text: own === 'es' ? s.title.es! : s.title.en, ...lang },
       text: { text: own === 'es' ? s.text.es! : s.text.en, ...lang },
       ...(s.why ? { why: piece(s.why, locale) } : {}),
-      tracker: { name: info?.name ?? s.tracker, ...(info?.icon ? { icon: info.icon } : {}), href: dashboard(s.tracker) },
+      tracker: { slug: s.tracker, name: info?.name ?? s.tracker, ...(info?.icon ? { icon: info.icon } : {}), href: dashboard(s.tracker) },
       day: s.day,
       ...(image ? { image } : {}),
       sources: s.sources,

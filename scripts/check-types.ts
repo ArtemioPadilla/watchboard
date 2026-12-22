@@ -1,6 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * check-types.ts — run `tsc --noEmit` and fail only on errors that are not in
+ * check-types.ts — run `tsc --noEmit`, then the same over the `.astro` files
+ * (check-astro-types.mjs), and fail only on errors that are not in
  * `types-baseline.json`. See scripts/lib/type-baseline.ts for why a baseline
  * rather than a clean gate.
  *
@@ -42,12 +43,22 @@ if (!process.argv.includes('--no-sync')) {
 // package whose deps the root `npm ci` does not install. See that file.
 const tsc = spawnSync('npx', ['tsc', '-p', 'tsconfig.check.json', '--noEmit'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const output = `${tsc.stdout ?? ''}${tsc.stderr ?? ''}`;
-const errors = parseTscOutput(output);
+
+// `tsc` reads no `.astro` file. Same lines, same baseline; exit 2 means it found errors, anything else but 0 that it did not run.
+const astro = spawnSync('node', ['scripts/check-astro-types.mjs'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+if (astro.status !== 0 && astro.status !== 2) {
+  console.error('[check-types] the .astro files were not checked:');
+  console.error(`${astro.stdout ?? ''}${astro.stderr ?? ''}`.trim().slice(0, 4000));
+  process.exit(1);
+}
+console.log(astro.stderr.trim());
+const tscErrors = parseTscOutput(output);
+const errors = [...tscErrors, ...parseTscOutput(astro.stdout)];
 
 // tsc exits 1 or 2 with diagnostics and 0 when clean. A nonzero exit with no
 // parsed diagnostics means it did not get as far as type-checking (a bad
 // tsconfig, a crash) — that must not be read as "no new errors".
-if (tsc.status !== 0 && errors.length === 0) {
+if (tsc.status !== 0 && tscErrors.length === 0) {
   console.error('tsc failed without reporting diagnostics — not a type-check result:');
   console.error(output.trim().slice(0, 4000) || `(no output, status ${tsc.status})`);
   process.exit(1);
