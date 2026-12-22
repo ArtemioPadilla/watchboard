@@ -208,7 +208,7 @@ export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | n
       testId="traffic-panel"
       title="Website traffic"
       subtitle={data.status === 'ok'
-        ? `Sessions (the visits of the chart above) from PostHog by channel, entry page and depth. ${updated} A dash is "not measured", never zero.`
+        ? `Sessions (the visits of the chart above) from PostHog by channel, entry page and depth. ${updated} Likely automated visits are included here, and most desktop "search" visits are such; the chart above separates them. A dash is "not measured", never zero.`
         : `Not measured: ${data.reason ?? 'no PostHog numbers'}. ${updated}`}
     >
       {data.status === 'ok' && w && (
