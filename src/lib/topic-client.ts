@@ -1,10 +1,11 @@
 /**
  * topic-client.ts — what a topic's page does in the browser besides its
  * islands: open on the map when the address is of the map, follow old section
- * addresses, open the folded block a link points into, and mark in the bar the
- * section being read.
+ * addresses, open the folded block a link points into, mark in the bar the
+ * section being read, and say which events are new to this reader.
  */
 import { isMapAddress } from './home-client';
+import { parseSeen, SEEN_KEY, visitTopic, type Visit } from './last-visit';
 import { scrollWithin } from './scroll-within';
 import { SECTION_ANCHOR, TOPIC_SECTIONS } from './topic-view';
 
@@ -92,7 +93,53 @@ function arrive(el: HTMLElement, win: Window): () => void {
   return end;
 }
 
+/** "3 new to you", "since 18 Dec" (or the hour, when it was today): the words come from the page, in its language. */
+export function freshWords(visit: Visit, w: { one: string; many: string; since: string }, locale: string, now: Date): { count: string; since: string } {
+  const n = visit.fresh.length;
+  const then = new Date(visit.since);
+  const today = then.toDateString() === now.toDateString();
+  // Intl and not rowDay(): the dictionary behind it would come down with every topic.
+  const when = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, today ? { hour: 'numeric', minute: '2-digit' } : { day: 'numeric', month: 'short' }).format(then);
+  return { count: (n === 1 ? w.one : w.many).replace('{n}', String(n)), since: w.since.replace('{when}', when) };
+}
+
+/** Mark what this reader has not seen, and remember what the page shows now. */
+function markFresh(doc: Document, win: Window): void {
+  const line = doc.querySelector<HTMLElement>('[data-topic-fresh]');
+  const slug = line?.dataset.topicFresh;
+  if (!line || !slug) return;
+  const marked = [...doc.querySelectorAll<HTMLElement>('.topic-opening [data-event-id]')];
+  const now = Date.now();
+  let visit: Visit | null;
+  try {
+    const ids = [...new Set(marked.map((e) => e.dataset.eventId as string))];
+    const r = visitTopic(parseSeen(win.localStorage.getItem(SEEN_KEY)), slug, ids, now);
+    win.localStorage.setItem(SEEN_KEY, JSON.stringify(r.store));
+    visit = r.visit;
+  } catch {
+    return; // Storage closed or full: a page without the line.
+  }
+  if (!visit) return;
+  const { one = '', many = '', since = '', mark = '' } = line.dataset;
+  const words = freshWords(visit, { one, many, since }, doc.documentElement.lang, new Date(now));
+  const when = doc.createElement('span');
+  when.className = 'topic-fresh-since';
+  when.textContent = ` ${words.since}`;
+  line.append(words.count, when);
+  const fresh = new Set(visit.fresh);
+  for (const el of marked) {
+    if (!fresh.has(el.dataset.eventId as string)) continue;
+    const chip = doc.createElement('span');
+    chip.className = 'topic-new';
+    chip.lang = doc.documentElement.lang;
+    chip.textContent = mark;
+    // First in the text, so it is read before the title, not after.
+    (el.querySelector('.tl-row-title') ?? el).prepend(chip, ' ');
+  }
+}
+
 export function installTopicPage(doc: Document, win: Window): void {
+  markFresh(doc, win);
   // One arrival at a time: Back to another section while the first is still settling pulled between the two.
   let settled = () => {};
   const settle = (el: HTMLElement) => { settled(); settled = arrive(el, win); };

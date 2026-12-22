@@ -8,9 +8,9 @@ import type { Locale } from '../../i18n/translations';
 import { tierClass } from '../../lib/tier-utils';
 import { fold, rowDay, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type LatestRow } from '../../lib/topic-view';
 
-interface Props { rows: LatestRow[]; locale: Locale }
+interface Props { slug: string; rows: LatestRow[]; locale: Locale }
 
-const { rows, locale } = Astro.props;
+const { slug, rows, locale } = Astro.props;
 const w = TOPIC_TEXT[locale];
 const { first, rest } = fold(rows, VISIBLE_ROWS.latest);
 const now = new Date();
@@ -18,7 +18,11 @@ const day = (iso: string) => rowDay(iso, locale, now);
 const groups = [first, rest].filter((g) => g.length > 0);
 ---
 <section class="topic-latest" id={SECTION_ANCHOR.latest} aria-labelledby="topic-latest-heading" data-testid="topic-latest">
-  <h2 id="topic-latest-heading">{sectionName('latest', [], locale).label}</h2>
+  <div class="topic-latest-head">
+    <h2 id="topic-latest-heading">{sectionName('latest', [], locale).label}</h2>
+    {/* Filled in the browser for a reader who has been here before (last-visit.ts). */}
+    <p class="topic-fresh" data-topic-fresh={slug} data-one={w.fresh.one} data-many={w.fresh.many} data-since={w.fresh.since} data-mark={w.fresh.mark}></p>
+  </div>
   {rows.length === 0 && <p>{w.latestNone}</p>}
   {groups.map((group, i) => {
     const list = (
@@ -53,7 +57,10 @@ const groups = [first, rest].filter((g) => g.length > 0);
 </section>
 
 <style>
-  .topic-latest h2 { margin: 0 0 0.35rem; }
+  .topic-latest-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.35rem; }
+  .topic-latest h2 { margin: 0; }
+  .topic-fresh { margin: 0; font-size: 0.875rem; color: var(--text-primary); white-space: nowrap; overflow: hidden; }
+  .topic-fresh :global(.topic-fresh-since) { color: var(--text-secondary); }
   .topic-latest ol { list-style: none; margin: 0; padding: 0; }
   .topic-latest li { border-top: 1px solid var(--border); }
   .tl-row {
@@ -77,6 +84,7 @@ const groups = [first, rest].filter((g) => g.length > 0);
   .tl-sources { font-size: 0.8125rem; }
   .tl-sources a { color: inherit; }
   @media (max-width: 480px) {
+    .topic-fresh :global(.topic-fresh-since) { display: none; }
     .tl-row { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.6rem; }
     .tl-open { padding-left: 0; }
   }

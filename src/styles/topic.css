@@ -135,3 +135,6 @@ html.topic-map-full { overflow: hidden; }
   .topic-map:not(.show-more) .utl-controls .utl-settings,
   .topic-map:not(.show-more) .utl-clocks { display: none; }
 }
+
+/* What this reader has not seen (last-visit.ts writes it). */
+.topic-new { margin-right: 0.15rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; color: var(--accent-amber); }
