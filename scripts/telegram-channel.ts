@@ -18,6 +18,9 @@
  * Spanish, with its own log public/_hourly/telegram-sent-es.json. Without the
  * secret it is a warning and nothing else (scripts/lib/spanish-channels.ts).
  *
+ * Which updates get a post of their own is a relevance bar, not a daily number
+ * (scripts/lib/telegram-relevance.ts); the rest go in the evening roundup.
+ *
  * Replies: an update whose story the light scan already alerted in the same
  * channel is sent as a reply to that alert. The alert ids come from
  * public/_hourly/state.json `alerted`, which this script only READS — the
@@ -40,6 +43,7 @@ import {
   runChannelUpdates, type AlertLike, type ChannelLang, type EventLike, type KpiLike, type SentLog, type TrackerLike,
 } from './lib/telegram-updates.js';
 import { servedSpanishFile } from './lib/spanish-channels.js';
+import { outletCounter } from './lib/telegram-coverage-node.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SENT_LOGS: Record<ChannelLang, string> = {
@@ -134,10 +138,11 @@ const env = {
 let code = 0;
 let trackers: TrackerLike[] | null = null;
 const load = () => (trackers ??= loadTrackers());
+const countOutlets = outletCounter(ROOT);
 for (const lang of ['en', 'es'] as const) {
   try {
     const rc = await runChannelUpdates({
-      env, lang, loadTrackers: load, loadSentLog: loadSentLog(lang), saveSentLog: saveSentLog(lang), alert, loadAlerts,
+      env, lang, loadTrackers: load, loadSentLog: loadSentLog(lang), saveSentLog: saveSentLog(lang), alert, loadAlerts, countOutlets,
     });
     code = Math.max(code, rc);
   } catch (err) {

@@ -22,15 +22,20 @@
  * the fixed table, at most two KPIs that the update is about or that moved
  * this week (with their as-of date; none rather than unrelated ones), and a
  * link to the event page when the event is known and its page is live. Over
- * the cap, updates are ranked by source tier, tracker activity and recency
- * instead of arrival order (see updatePriority).
+ * the per-run limit, updates go in order of relevance, then source tier, tracker
+ * activity and recency (see updatePriority).
  *
- * Nothing worth posting is lost to the caps (2026-12-20, planRun): a run
- * posts at most MAX_PER_RUN; what does not fit waits for the next run instead
- * of being marked `capped` for good (36 updates of 19 Dec never went out). A
- * tier 1–2 update ignores the daily cap for HIGH_TIER_WINDOW_HOURS; the
- * lower-tier updates still waiting at ROUNDUP_HOUR_UTC go out together in one
- * labelled evening roundup per channel (formatRoundupMessage).
+ * What gets its own post (2026-12-22, owner decision): the updates that reach
+ * RELEVANCE_MIN (scripts/lib/telegram-relevance.ts: independent outlets,
+ * reported deaths, a completed event, against statements and repeats). There
+ * is no daily maximum: a heavy day posts more, a quiet one little. An update
+ * under the bar is scored again on every run while it is younger than
+ * UPDATE_WINDOW_HOURS and goes out when other outlets pick the story up; the
+ * ones still waiting at ROUNDUP_HOUR_UTC go in one labelled evening roundup
+ * per channel, most relevant first (formatRoundupMessage). A run posts at most
+ * MAX_PER_RUN, which only spaces them: the rest go out in the next run.
+ * Before this, every update with a tier 1–2 source had its own post, 68 on
+ * 21 December; before 2026-12-20, a cap of ten a day dropped good ones.
  *
  * Spanish (2026-12-15): the same updates go to a SEPARATE Spanish channel
  * (TELEGRAM_CHANNEL_ID_ES) when the digest carries `summaryEs`, the act
@@ -38,7 +43,7 @@
  * by scripts/lib/spanish-channels.ts checkSpanishSummary. Same layout, Spanish
  * labels, KPIs only from a served Spanish translation (never English lines in
  * a Spanish post), the /es/ tracker page or the English event page marked
- * "(en inglés)". Own sent log and the same caps. The English channel never
+ * "(en inglés)". Own sent log and the same bar. The English channel never
  * gets Spanish, and the Spanish one never gets English.
  *
  * Alert and confirmation together (2026-12-15): when the light scan alerted
@@ -56,6 +61,8 @@
  */
 import { classifyTelegramResponse, type TelegramOutcome } from './telegram-video.js';
 import { clipAtWord } from './breaking-digest.js';
+import { RELEVANCE_MIN, relevanceOf, reportedDeaths, type Relevance } from './telegram-relevance.js';
+import { sourceOrigin } from '../../src/lib/event-verification.js';
 import { disclosureLine } from '../../src/lib/ai-disclosure.js';
 import { classifySource } from '../../src/lib/source-tiers.js';
 import { computeActivity, countKpiDeltas } from '../../src/lib/activity-index.js';
@@ -71,29 +78,20 @@ import { trackerNameEs } from '../../src/lib/tracker-names-es.js';
 export const BASE_URL = 'https://watchboard.dev';
 /** Pipelines whose breaking digests are hourly tracker updates. */
 export const HOURLY_PIPELINES = ['hourly-scan', 'local-hourly'] as const;
-/** An update older than this is news nobody needs late; it is never posted. */
+/** An update older than this gets no post of its own; the evening roundup may still list it. */
 export const UPDATE_WINDOW_HOURS = 12;
-/** One hourly scan can update six trackers; three posts per run is the ceiling. */
+/** One hourly scan can update six trackers; three posts per run, the rest go out in the next one. */
 export const MAX_PER_RUN = 3;
-/** Max update posts per UTC day (light-scan alerts have their own cap of 6). */
-export const DAILY_CAP = 10;
-/**
- * An update whose event has a source of this tier or better (1 official,
- * 2 major outlet) and is not marked unverified is never held back by the
- * daily cap: it still waits for room in a run (MAX_PER_RUN) and stays
- * eligible for HIGH_TIER_WINDOW_HOURS.
- */
-export const HIGH_TIER_MAX = 2;
-export const HIGH_TIER_WINDOW_HOURS = 24;
 /**
  * The first run at or after this UTC hour sends one roundup message per
- * channel with every lower-tier update of the last ROUNDUP_WINDOW_HOURS
- * still waiting (over the daily cap, or too old to post on its own).
+ * channel with the updates of the last ROUNDUP_WINDOW_HOURS still waiting:
+ * under the relevance bar, or too old to post on their own. The window is
+ * wider than a day because the run that sends it starts at no fixed minute.
  */
 export const ROUNDUP_HOUR_UTC = 20;
-export const ROUNDUP_WINDOW_HOURS = 24;
-/** Items in one roundup message; the rest are named as a count. */
-export const ROUNDUP_MAX_ITEMS = 10;
+export const ROUNDUP_WINDOW_HOURS = 27;
+/** Items in one roundup message, most relevant first; the rest are named as a count. */
+export const ROUNDUP_MAX_ITEMS = 15;
 /** Telegram's limit for a text message (sendMessage). */
 export const MESSAGE_LIMIT = 4096;
 /** Telegram's limit for a photo caption (visible characters); every message fits it. */
@@ -282,11 +280,11 @@ const ageHours = (u: Pick<HourlyUpdate, 'generatedAt'>, now: Date) => (now.getTi
 export interface RunPlan {
   /** Post now, best first. */
   toSend: HourlyUpdate[];
-  /** The same story as a post (earlier, or taken this run): recorded, never posted. */
+  /** The same story as a post (earlier, or taken this run), or a toll a newer one replaced: recorded, never posted. */
   duplicates: Array<{ update: HourlyUpdate; of: string }>;
   /** Not posted this run and not settled: a later run (or the roundup) takes them. */
   waiting: HourlyUpdate[];
-  /** Waiting lower-tier updates for tonight's roundup (empty unless it is due). */
+  /** Waiting updates for tonight's roundup, most relevant first (empty unless it is due). */
   roundup: HourlyUpdate[];
 }
 
@@ -297,27 +295,26 @@ export interface RunPlan {
  * story as a post of the last DUPLICATE_WINDOW_HOURS (`posted`) or as an
  * update this run takes; one waiting for room is not an original, so its
  * copy waits too instead of being marked a duplicate of a post nobody saw.
- * A run takes at most `caps.perRun`. A high-tier update (`isHigh`, younger
- * than HIGH_TIER_WINDOW_HOURS) is taken whatever the daily count; any other
- * only while today's public posts plus this run's stay under `caps.daily`
- * and while it is younger than UPDATE_WINDOW_HOURS. Nothing is dropped: what
- * does not fit waits. When `roundupDue`, the waiting lower-tier updates of
- * the last ROUNDUP_WINDOW_HOURS (one per story) go to the roundup.
+ * A run takes the updates at or over the bar (`isRelevant`) that are younger
+ * than UPDATE_WINDOW_HOURS, at most `perRun` of them. There is no daily
+ * maximum. Nothing is dropped: what is not taken waits, and is scored again
+ * next run. When `roundupDue`, the waiting updates of the last
+ * ROUNDUP_WINDOW_HOURS (the best of each tracker, one per story) go to the
+ * roundup, except a relevant one that only waits for room.
  */
 export function planRun(input: {
   ranked: HourlyUpdate[];
   prints: Map<string, StoryPrint>;
   posted: ReadonlyArray<{ key: string; story: StoryPrint }>;
-  log: SentLog;
   now: Date;
-  isHigh: (u: HourlyUpdate) => boolean;
+  isRelevant: (u: HourlyUpdate) => boolean;
   roundupDue?: boolean;
-  caps?: { perRun: number; daily: number };
+  perRun?: number;
+  /** Key of the newer update that made this one out of date, if any (supersededToll). */
+  supersededBy?: (u: HourlyUpdate) => string | null;
 }): RunPlan {
-  const { ranked, prints, log, now, isHigh } = input;
-  const caps = input.caps ?? { perRun: MAX_PER_RUN, daily: DAILY_CAP };
-  const today = now.toISOString().slice(0, 10);
-  const publicToday = log.entries.filter((e) => e.sentAt.startsWith(today) && (e.status === 'sent' || e.status === 'unknown')).length;
+  const { ranked, prints, now, isRelevant, perRun = MAX_PER_RUN } = input;
+  const ownPost = (u: HourlyUpdate) => isRelevant(u) && ageHours(u, now) <= UPDATE_WINDOW_HOURS;
   const kept: Array<{ key: string; story: StoryPrint }> = [...input.posted];
   const toSend: HourlyUpdate[] = [];
   const duplicates: RunPlan['duplicates'] = [];
@@ -329,11 +326,12 @@ export function planRun(input: {
       duplicates.push({ update: u, of: hit.key });
       continue;
     }
-    const age = ageHours(u, now);
-    const high = isHigh(u) && age <= HIGH_TIER_WINDOW_HOURS;
-    const fits = toSend.length < caps.perRun
-      && (high || (age <= UPDATE_WINDOW_HOURS && publicToday + toSend.length < caps.daily));
-    if (fits) {
+    const newer = input.supersededBy?.(u);
+    if (newer) {
+      duplicates.push({ update: u, of: newer });
+      continue;
+    }
+    if (ownPost(u) && toSend.length < perRun) {
       toSend.push(u);
       if (print) kept.push({ key: u.key, story: print });
     } else {
@@ -343,11 +341,14 @@ export function planRun(input: {
   const roundup: HourlyUpdate[] = [];
   if (input.roundupDue) {
     const inRoundup: StoryPrint[] = [];
+    const trackersIn = new Set<string>();
     for (const u of waiting) {
-      if (isHigh(u) && ageHours(u, now) <= HIGH_TIER_WINDOW_HOURS) continue;
+      if (ownPost(u)) continue;
       if (ageHours(u, now) > ROUNDUP_WINDOW_HOURS) continue;
       const print = prints.get(u.key);
       if (print && inRoundup.some((p) => sameStory(print, p))) continue;
+      if (trackersIn.has(u.tracker)) continue;
+      trackersIn.add(u.tracker);
       roundup.push(u);
       if (print) inRoundup.push(print);
     }
@@ -697,7 +698,7 @@ export function asOfLabel(iso: string | undefined, now: Date): string | null {
   return Number(m[1]) === now.getUTCFullYear() ? label : `${label}, ${m[1]}`;
 }
 
-// ── Ranking over the cap ───────────────────────────────────────────────────
+// ── Order among updates of the same relevance ───────────────────────────────────────────────────
 
 export const PRIORITY = {
   /** Points by the event's best source tier; an unknown event sits with tier 3. */
@@ -730,7 +731,7 @@ export function trackerActivity(t: TrackerLike, now: Date): number {
 }
 
 /**
- * Rank of an update when there are more than the cap allows: the event's
+ * Order of updates with the same relevance (relevanceOf decides first): the event's
  * source tier first (official > major outlet > institutional; unverified
  * events lower), then the tracker's activity, then recency, and a penalty
  * for a tracker that already had a post in the window, so one busy story
@@ -978,6 +979,8 @@ export function formatUpdateMessageEs(
 
 /** A story posted this long ago or less is not posted again, from any tracker. */
 export const DUPLICATE_WINDOW_HOURS = 24;
+/** The same article is not posted again for longer: Macron's visit to Lebanon came back 25 h later (22 Dec 2026). */
+export const DUPLICATE_URL_WINDOW_HOURS = 72;
 /** Share of content words two summaries must have in common to be the same story. */
 export const DUPLICATE_WORD_OVERLAP = 0.6;
 
@@ -1008,6 +1011,21 @@ export function sameStory(a: StoryPrint, b: StoryPrint): boolean {
   return shared / (a.words.length + b.words.length - shared) >= DUPLICATE_WORD_OVERLAP;
 }
 
+/**
+ * Whether `newer` gives a later death toll of the story `older` counted: both
+ * headlines say "toll", the count did not go down and they share three words
+ * beyond the count's own. "17 dead" in the evening after "20 dead" at noon
+ * reads as a correction (Serbian factory blast, 2026-12-22).
+ */
+export function supersededToll(older: { title: string; at: string }, newer: { title: string; at: string }): boolean {
+  if (newer.at <= older.at || !/\btoll\b/i.test(older.title) || !/\btoll\b/i.test(newer.title)) return false;
+  if (reportedDeaths(newer.title) < reportedDeaths(older.title)) return false;
+  const words = (t: string) => contentWords(t, TOLL_WORDS);
+  const b = words(newer.title);
+  return [...words(older.title)].filter((w) => b.has(w)).length >= 3;
+}
+const TOLL_WORDS: ReadonlySet<string> = new Set(['toll', 'death', 'report', 'reache', 'dead', 'killed', 'rises', 'risen', 'rise', 'reaches', 'reports', 'says', 'reported']);
+
 // ── The evening roundup ────────────────────────────────────────────────────
 
 /** One roundup item as it is shown: tracker, summary, link. */
@@ -1019,16 +1037,17 @@ export interface RoundupItem { update: HourlyUpdate; tracker: Pick<TrackerLike, 
  * that do not fit MESSAGE_LIMIT, or past ROUNDUP_MAX_ITEMS, are counted, never
  * cut mid-line. Returns the text and how many items it shows.
  */
-export function formatRoundupMessage(items: RoundupItem[], lang: ChannelLang = 'en', caps = { daily: DAILY_CAP }): { text: string; shown: number } {
+export function formatRoundupMessage(items: RoundupItem[], lang: ChannelLang = 'en'): { text: string; shown: number } {
   const es = lang === 'es';
   const header = es
-    ? `🗞️ <b>Resumen de la tarde</b> · actualizaciones de trackers que no cupieron en las ${caps.daily} publicaciones de hoy`
-    : `🗞️ <b>Evening roundup</b> · tracker updates that did not fit today's ${caps.daily} posts`;
+    ? '🗞️ <b>Resumen de la tarde</b> · otras novedades de los trackers, de mayor a menor relevancia'
+    : '🗞️ <b>Evening roundup</b> · other tracker updates, most relevant first';
   const rule = es
-    ? 'Las actualizaciones con fuente oficial o de un medio mayor (tier 1–2) se publican siempre por separado.'
-    : 'Updates sourced to an official body or a major outlet (tier 1–2) are always posted on their own.';
+    ? 'Lo de mayor alcance se publica por separado: varios medios, víctimas o un hecho consumado.'
+    : 'The biggest stories get their own post: several outlets, casualties or a completed event.';
+  const todayUrl = es ? `${BASE_URL}/es/hoy/?${UTM_ES}` : `${BASE_URL}/today/?${UTM}`;
   const footer = (more: number) => [
-    ...(more > 0 ? ['', es ? `Y ${more} más en Watchboard.` : `And ${more} more on Watchboard.`] : []),
+    ...(more > 0 ? ['', es ? `Y ${more} más en <a href="${todayUrl}">Watchboard</a>.` : `And ${more} more on <a href="${todayUrl}">Watchboard</a>.`] : []),
     '',
     escapeHtml(rule),
     disclosureLine({ format: 'html', ...(es ? { locale: 'es' as const } : {}) }),
@@ -1148,6 +1167,14 @@ export interface RunDeps {
   lang?: ChannelLang;
   /** The light scan's `alerted` entries (state.json, read only); none → no replies. */
   loadAlerts?: () => readonly AlertLike[];
+  /**
+   * Independent outlets carrying each event right now, keyed `tracker/eventId`
+   * (scripts/lib/telegram-coverage-node.ts). None, or a failure → the event's
+   * own sources are counted, so a post is held for the roundup, never made up.
+   */
+  countOutlets?: (events: ReadonlyArray<{ tracker: string; event: EventLike }>) => ReadonlyMap<string, number>;
+  /** Relevance an update needs for its own post; default RELEVANCE_MIN (tests of the layout pass 0). */
+  relevanceMin?: number;
 }
 
 /**
@@ -1235,7 +1262,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
   // The Spanish channel posts only what has a Spanish summary: no
   // translation of ours, no English text.
   const updates = trackers
-    .flatMap((t) => hourlyUpdatesFor(t, started, Math.max(UPDATE_WINDOW_HOURS, HIGH_TIER_WINDOW_HOURS, ROUNDUP_WINDOW_HOURS)))
+    .flatMap((t) => hourlyUpdatesFor(t, started, Math.max(UPDATE_WINDOW_HOURS, ROUNDUP_WINDOW_HOURS)))
     .filter((u) => lang === 'en' || !!u.summaryEs);
   const postedRecently = recentlyPosted(sentLog, started);
   const activity = new Map<string, number>();
@@ -1244,35 +1271,54 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     if (t && !activity.has(t.slug)) activity.set(t.slug, trackerActivity(t, started));
     return updatePriority(u, t, started, { postedRecently, activity: activity.get(u.tracker) });
   };
-  // Tier 1–2 (and not marked unverified): never held back by the daily cap.
-  const highOf = new Map<string, boolean>();
-  const isHigh = (u: HourlyUpdate) => {
-    if (!highOf.has(u.key)) {
-      const t = bySlug.get(u.tracker);
-      const found = t ? eventForUpdate(u, t) : null;
-      const tier = found ? bestTier(found.event) : null;
-      highOf.set(u.key, tier !== null && tier <= HIGH_TIER_MAX && found?.event.status !== 'unverified');
-    }
-    return highOf.get(u.key)!;
-  };
   // The same story from two trackers (ukraine and ukraine-war), or again
   // within DUPLICATE_WINDOW_HOURS, is posted once: the best-ranked copy.
   const known = settledKeys(sentLog);
   const prints = new Map(updates.map((u) => [u.key, storyPrint(u, bySlug.get(u.tracker))]));
-  const windowStart = new Date(started.getTime() - DUPLICATE_WINDOW_HOURS * 3_600_000).toISOString();
+  const hoursAgo = (h: number) => new Date(started.getTime() - h * 3_600_000).toISOString();
   const posted = sentLog.entries
-    .filter((e) => (e.status === 'sent' || e.status === 'unknown' || e.status === 'roundup') && e.sentAt >= windowStart && e.story)
-    .map((e) => ({ key: e.key, story: e.story! }));
-  // High tier first, then the priority (source tier, activity, recency).
-  const ranked = updates.filter((u) => !known.has(u.key))
-    .map((u) => ({ u, h: isHigh(u) ? 1 : 0, p: priority(u) }))
-    .sort((a, b) => b.h - a.h || b.p - a.p || b.u.generatedAt.localeCompare(a.u.generatedAt))
+    .filter((e) => (e.status === 'sent' || e.status === 'unknown' || e.status === 'roundup') && e.sentAt >= hoursAgo(DUPLICATE_URL_WINDOW_HOURS) && e.story)
+    // Past DUPLICATE_WINDOW_HOURS only a shared article counts: a daily toll reads alike every day.
+    .map((e) => ({ key: e.key, story: e.sentAt >= hoursAgo(DUPLICATE_WINDOW_HOURS) ? e.story! : { urls: e.story!.urls, words: [] } }));
+  const fresh = updates.filter((u) => !known.has(u.key));
+  // How much each one matters: outlets on the story now, deaths, a completed event.
+  const found = new Map(fresh.map((u) => [u.key, bySlug.has(u.tracker) ? eventForUpdate(u, bySlug.get(u.tracker)!)?.event ?? null : null]));
+  let outlets: ReadonlyMap<string, number> = new Map();
+  try {
+    outlets = deps.countOutlets?.(fresh.flatMap((u) => (found.get(u.key) ? [{ tracker: u.tracker, event: found.get(u.key)! }] : []))) ?? outlets;
+  } catch (err) {
+    log(`::warning::${tag} could not count the outlets on each story (${String(err)}) — only the sources each event cites are counted`);
+  }
+  const postsOf = (slug: string) => sentLog.entries
+    .filter((e) => (e.status === 'sent' || e.status === 'unknown') && e.sentAt >= hoursAgo(UPDATE_WINDOW_HOURS) && e.key.split('::')[1] === slug).length;
+  const relevance = new Map<string, Relevance>(fresh.map((u) => {
+    const event = found.get(u.key);
+    const cited = new Set((event?.sources ?? []).filter((s) => (sourceTier(s) ?? 4) <= 3).map((s) => sourceOrigin(s)).filter(Boolean)).size;
+    return [u.key, relevanceOf({
+      title: event?.title || u.summary,
+      tracker: bySlug.get(u.tracker) ?? { slug: u.tracker },
+      outlets: Math.max(cited, event ? outlets.get(`${u.tracker}/${event.id}`) ?? 0 : 0),
+      unverified: event?.status === 'unverified',
+      recentPosts: postsOf(u.tracker),
+    })];
+  }));
+  const bar = deps.relevanceMin ?? RELEVANCE_MIN;
+  const scoreOf = (u: HourlyUpdate) => relevance.get(u.key)?.score ?? 0;
+  // Most relevant first, then the priority (source tier, activity, recency).
+  const ranked = fresh
+    .map((u) => ({ u, r: scoreOf(u), p: priority(u) }))
+    .sort((a, b) => b.r - a.r || b.p - a.p || b.u.generatedAt.localeCompare(a.u.generatedAt))
     .map((x) => x.u);
-  const plan = planRun({ ranked, prints, posted, log: sentLog, now: started, isHigh, roundupDue: roundupDue(sentLog, started) });
+  const titleOf = (u: HourlyUpdate) => {
+    const t = bySlug.get(u.tracker);
+    return { title: (t && eventForUpdate(u, t)?.event?.title) || u.summary, at: u.generatedAt };
+  };
+  const supersededBy = (u: HourlyUpdate) => updates.find((n) => n.tracker === u.tracker && n.key !== u.key && supersededToll(titleOf(u), titleOf(n)))?.key ?? null;
+  const plan = planRun({ ranked, prints, posted, supersededBy, now: started, isRelevant: (u) => scoreOf(u) >= bar, roundupDue: roundupDue(sentLog, started) });
   const { toSend, duplicates } = plan;
   const alreadySent = updates.length - ranked.length;
   log(`${tag} ${updates.length} hourly update(s)${lang === 'es' ? ' with a Spanish summary' : ''} in the last ${ROUNDUP_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
-    `${alreadySent} already handled, ${duplicates.length} duplicate(s), ${toSend.length} to post, ${plan.waiting.length} waiting for room` +
+    `${alreadySent} already handled, ${duplicates.length} duplicate(s), ${toSend.length} to post, ${plan.waiting.length} waiting` +
     `${plan.roundup.length ? ` (${plan.roundup.length} into tonight's roundup)` : ''}`);
 
   const record = (entry: SentEntry) => {
@@ -1294,7 +1340,8 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
 
   for (const u of plan.waiting) {
     if (plan.roundup.includes(u)) continue;
-    log(`${tag} waiting for room (not recorded, considered again next run): ${u.tracker} (${u.generatedAt})${isHigh(u) ? ', tier 1–2' : ''}`);
+    const r = relevance.get(u.key);
+    log(`${tag} waiting (${scoreOf(u) >= bar ? 'for room' : 'under the bar'}, not recorded, scored again next run): ${u.tracker} (${u.generatedAt}), relevance ${r?.score}: ${r?.why}`);
   }
 
   let failures = 0;
@@ -1329,7 +1376,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
       });
       log(`${tag} ✓ ${u.tracker} posted (message ${outcome.messageId}${outcome.viaPhoto ? ', with card' : ', text only'}` +
         `${eventLive ? `, event ${found!.how}` : linkEdit ? ', tracker link until the event page is live' : ', tracker link'}` +
-        `${reply ? `, reply to alert ${reply.messageId} by ${reply.how}` : ''}, priority ${priority(u)})`);
+        `${reply ? `, reply to alert ${reply.messageId} by ${reply.how}` : ''}, relevance ${scoreOf(u)}: ${relevance.get(u.key)?.why})`);
     } else if (outcome.status === 'unknown') {
       failures++;
       record({ key: u.key, status: 'unknown', telegramMessageId: null, sentAt, reason: outcome.reason, story: prints.get(u.key) });
@@ -1344,8 +1391,8 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
   }
   log(`${tag} done: ${toSend.length - failures}/${toSend.length} posted`);
 
-  // Tonight's roundup: one message with every lower-tier update still
-  // waiting, so nothing over the cap is lost. Sent as text (no card).
+  // Tonight's roundup: one message with the updates still waiting, so what
+  // stays under the bar is not lost. Sent as text (no card).
   if (plan.roundup.length) {
     if (toSend.length) await sleep(1500);
     const items: RoundupItem[] = [];
