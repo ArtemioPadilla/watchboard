@@ -159,5 +159,81 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "Zelensky's own statement, reported by Ukrinform (tier 2).",
     "media": []
+  },
+  {
+    "id": "russia-ballistic-missile-attack-kyiv-ahead-christmas-truce-dec-22-2026",
+    "year": "Dec 22, 2026",
+    "title": "Russia strikes Kyiv with ballistic missiles ahead of Christmas truce, causing fires and blackouts",
+    "type": "military",
+    "detail": "Russia launched a missile attack on Kyiv on the evening of Dec 22, damaging residential buildings and infrastructure and disrupting electricity, heating and water supplies, the Kyiv Independent reported. Mayor Vitali Klitschko said at least 14 people were injured, eight of them hospitalized. A nine-story residential building caught fire in the Solomianskyi district, with people believed to be trapped in an apartment. The Hindu, citing officials, reported ballistic missiles, at least one person killed and a school hit, and that rescuers were trying to reach a family trapped in their apartment; casualty counts differed between reports as the story developed. The attack came before the first of three agreed holiday truces: Dec. 24-25, Dec. 31-Jan. 1 and Jan. 5-7.",
+    "sources": [
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://bsky.app/profile/kyivindependent.com/post/3n5c6sbtd7s2e",
+        "pole": "western"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://bsky.app/profile/thehindu.com/post/3n5c7sxwbor2h",
+        "pole": "international"
+      },
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://bsky.app/profile/france24.com/post/3n5c77xmy2s2g",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/kyivindependent.com/post/3n5c6sbtd7s2e",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2026/12/photo_2026-12-22-17_31_27_20261222-233158_20261222-233537-16x9.jpeg",
+        "caption": "Russian missile attack on Kyiv",
+        "source": "Kyiv Independent",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 69741
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidenceReason": "Reported by the Kyiv Independent, The Hindu and France 24 (tier 2); casualty figures still changing."
+  },
+  {
+    "id": "russian-strike-zaporizhzhia-kills-six-dec-22-2026",
+    "year": "Dec 22, 2026",
+    "title": "Russian strikes on Zaporizhzhia kill six a day before the Christmas truce",
+    "type": "military",
+    "detail": "A barrage of nearly three hours by Russian forces on the southeastern city of Zaporizhzhia killed six people on Dec 22, according to emergency services cited by The Hindu and French authorities cited by France 24. The city has been under increasingly heavy attack in recent weeks and lies relatively close to the front line.",
+    "sources": [
+      {
+        "name": "Infobae",
+        "tier": 2,
+        "url": "https://www.infobae.com/america/mundo/2026/12/22/rusia-bombardea-una-ciudad-del-sureste-de-ucrania-y-mata-a-seis-personas-a-un-dia-de-la-tregua-navidena/",
+        "pole": "western"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://bsky.app/profile/thehindu.com/post/3n5c7sxwbor2h",
+        "pole": "international"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.infobae.com/america/mundo/2026/12/22/rusia-bombardea-una-ciudad-del-sureste-de-ucrania-y-mata-a-seis-personas-a-un-dia-de-la-tregua-navidena/",
+        "thumbnail": "https://www.infobae.com/resizer/v2/VFKVE7FX4FDCHKKJ5XXTJZZR2U.JPG?auth=1460c1f3e0a52a3c6283ad9a44b3b0949d67b6dcbb806c2a7ebace84322e3fd0&smart=true&width=1200&height=630&quality=85",
+        "caption": "Russian strike on Zaporizhzhia",
+        "source": "Infobae",
+        "format": "avif",
+        "bytes": 194477
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidenceReason": "Reported by Infobae and The Hindu (tier 2), citing emergency services."
   }
 ]
