@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import {
   alertAndRecord, postTelegram, postTelegramDetailed, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
   loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits, queueRouted, alsoQueuedNote,
+  expiredLogEntries,
 } from './hourly-light-scan';
 import { buildKeywordIndices, routeCandidate } from '../src/lib/keyword-match';
 import { topicKeyOf } from './lib/topic-key';
@@ -790,5 +791,18 @@ describe('source health (2026-12-20)', () => {
     expect(attempts).toBe(2);
     await recordSourceHealth([ok], { now: NOW, lightPath: lightPath2, heavyPath, send: flaky });
     expect(attempts).toBe(2);
+  });
+});
+
+describe('expiredLogEntries (plan T1)', () => {
+  const at = new Date('2026-12-21T06:00:00Z');
+  const candidate = { title: 'Blast at a factory', url: 'https://a.test/1', source: 'A', timestamp: '2026-12-19T05:00:00Z', matchedTracker: 'serbia', feedOrigin: 'rss' } as Candidate;
+  it('says why a candidate left the queue without a decision, and when it was queued', () => {
+    const [e] = expiredLogEntries([{ candidate, score: 0.62, recordedAt: '2026-12-19T05:10:00Z' }] as never, at);
+    expect(e).toMatchObject({ timestamp: at.toISOString(), decision: 'discard', confidence: 0.62, model: null, scanType: 'light', candidate });
+    expect(e.reason).toMatch(/^left the queue after \d+ h with no heavy triage \(queued 2026-12-19T05:10:00Z\)$/);
+  });
+  it('skips a broken entry instead of logging it without an address', () => {
+    expect(expiredLogEntries([{ score: 0.5 }, null] as never, at)).toEqual([]);
   });
 });

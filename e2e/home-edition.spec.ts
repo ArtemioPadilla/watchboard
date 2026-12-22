@@ -58,6 +58,10 @@ test.describe('the map', () => {
     await expect(page.locator('.cc-search-input')).toBeInViewport();
   });
 
+  // The press lands on whatever is over the middle of the globe: the globe, a
+  // pin, or the headline card, which opens under the mouse. All of them count:
+  // with the card there, the press did not, and the wheel took the page away
+  // from a reader who had just picked its topic (CI, 2026-12-22).
   test('the wheel scrolls the page over the globe until the globe is pressed', async ({ page }) => {
     await page.goto('./#map', { waitUntil: 'load' });
     await page.waitForFunction(() => (window as unknown as { __watchboardGlobe?: unknown }).__watchboardGlobe, null, { timeout: 90_000 });
@@ -76,5 +80,25 @@ test.describe('the map', () => {
     await page.mouse.wheel(0, -200);
     await page.waitForTimeout(500);
     expect(await scrollY(page)).toBe(at);
+  });
+
+  test('a press on the headline card counts: the wheel then zooms the globe', async ({ page }) => {
+    await page.goto('./#map', { waitUntil: 'load' });
+    await page.waitForFunction(() => (window as unknown as { __watchboardGlobe?: unknown }).__watchboardGlobe, null, { timeout: 90_000 });
+    const card = page.locator('.broadcast-lower-third.visible');
+    await expect(card).toBeVisible({ timeout: 30_000 });
+    const box = (await card.locator('.broadcast-lt-name').boundingBox())!;
+    const onCard = [box.x + box.width / 2, box.y + box.height / 2] as const;
+    await page.mouse.move(...onCard);
+    await page.mouse.down();
+    await page.mouse.up();
+    const at = await scrollY(page);
+    const globe = (await page.locator('#tour-globe').boundingBox())!;
+    for (const [x, y] of [onCard, [globe.x + globe.width / 2, globe.y + 120]]) {
+      await page.mouse.move(x, y);
+      await page.mouse.wheel(0, -200);
+      await page.waitForTimeout(500);
+      expect(await scrollY(page)).toBe(at);
+    }
   });
 });

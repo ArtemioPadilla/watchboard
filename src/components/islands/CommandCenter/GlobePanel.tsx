@@ -4,6 +4,7 @@ import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import type { AlertSeverity } from '../../../lib/alert-severity';
+import { scrollsItself } from '../../../lib/scroll-within';
 import {
   altitudeBucket,
   clusterByDistance,
@@ -769,7 +770,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       if (controls) {
         controls.autoRotate = !stillRef.current;
         controls.autoRotateSpeed = 0.3;
-        controls.enableDamping = true;
+        // Paused, the globe stops at once: the damping would carry the last
+        // turn on for dozens of frames, more than a minute on a slow machine.
+        controls.enableDamping = !stillRef.current;
         controls.dampingFactor = 0.1;
         controls.minDistance = 120;
         controls.maxDistance = 500;
@@ -784,18 +787,23 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         const el = containerRef.current;
         const canvas = globe.renderer?.()?.domElement as HTMLElement | undefined;
         if (canvas) canvas.style.touchAction = 'pan-y';
-        el?.addEventListener('pointerdown', () => { controls.enableZoom = true; }, { capture: true });
-        el?.addEventListener('pointerleave', (ev) => {
+        // The whole region, not only the canvas: the headline card lies over
+        // the middle of the globe, and a reader who picked its topic is using
+        // the map.
+        const region = (el?.closest('[role="region"]') as HTMLElement | null) ?? el;
+        region?.addEventListener('pointerdown', () => { controls.enableZoom = true; }, { capture: true });
+        region?.addEventListener('pointerleave', (ev) => {
           // Chrome also sends this when the drag's pointer capture ends, with the mouse still on the globe.
-          const r = el.getBoundingClientRect();
+          const r = region.getBoundingClientRect();
           const inside = ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom;
           if (ev.pointerType === 'mouse' && !inside) controls.enableZoom = false;
         });
-        el?.addEventListener('wheel', (ev) => {
+        region?.addEventListener('wheel', (ev) => {
           if (ev.ctrlKey || ev.metaKey) controls.enableZoom = true;
-          // A pin that turned under the mouse is not the canvas: pass it on.
+          // A pin that turned under the mouse, or that card, is not the canvas:
+          // pass it on, unless what is under the mouse scrolls by itself.
           const over = ev.target as Element;
-          if (!controls.enableZoom || !canvas || over === canvas || over.closest('.cc-cluster-list')) return;
+          if (!controls.enableZoom || !canvas || over === canvas || over.closest('.broadcast-ticker') || scrollsItself(over, region)) return;
           ev.preventDefault();
           canvas.dispatchEvent(new WheelEvent('wheel', ev));
         }, { capture: true, passive: false });
@@ -1068,6 +1076,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     globe.ringsData(still ? [] : ringsRef.current).arcDashAnimateTime(still ? 0 : 2000);
     const controls = globe.controls();
     if (!controls) return;
+    controls.enableDamping = !still;
     if (still) controls.autoRotate = false;
     else if (!activeRef.current && !broadcastMode) controls.autoRotate = true;
     // Only a change of `still` acts; the globe's own init reads stillRef.

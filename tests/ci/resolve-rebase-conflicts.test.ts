@@ -14,12 +14,12 @@ const RECENT = new Date(Date.now() - 3600_000).toISOString();
 const RECENT2 = new Date(Date.now() - 1800_000).toISOString();
 
 /** base → main commits `mainFiles`, job commits `jobFiles`, then the job runs `git pull --rebase` and stops on conflicts. */
-function conflicted(mainFiles: Record<string, string>, jobFiles: Record<string, string>) {
+function conflicted(mainFiles: Record<string, string>, jobFiles: Record<string, string>, baseFiles: Record<string, string> = {}) {
   const root = mkdtempSync(join(tmpdir(), 'rrc-'));
   const origin = join(root, 'o.git'); git(root, 'init', '-q', '--bare', '-b', 'main', origin);
   const a = join(root, 'a'); git(root, 'clone', '-q', origin, a);
   git(a, 'config', 'user.email', 'a@b'); git(a, 'config', 'user.name', 't');
-  for (const f of new Set([...Object.keys(mainFiles), ...Object.keys(jobFiles)])) put(a, f, 'base\n');
+  for (const f of new Set([...Object.keys(mainFiles), ...Object.keys(jobFiles)])) put(a, f, baseFiles[f] ?? 'base\n');
   git(a, 'add', '.'); git(a, 'commit', '-qm', 'base'); git(a, 'push', '-q', 'origin', 'main');
   const job = join(root, 'job'); git(root, 'clone', '-q', origin, job);
   git(job, 'config', 'user.email', 'a@b'); git(job, 'config', 'user.name', 't');
@@ -32,6 +32,27 @@ function conflicted(mainFiles: Record<string, string>, jobFiles: Record<string, 
 }
 
 describe('resolve-rebase-conflicts.sh', () => {
+  // 20 Dec 2026: a dispatched and a scheduled translation of one slot ended
+  // seconds apart, and the second lost its two trackers to this conflict.
+  it('merges two translation runs of the same tracker: both keep the files they recorded', () => {
+    const F = 'trackers/serbia-explosives-factory-blast/translation-hashes.json';
+    const hashes = (es: Record<string, string>, last: string, fr: Record<string, string> = { 'meta.json': 'f0' }) =>
+      J({ version: 3, locales: { es: { lastTranslated: last, hashes: es }, fr: { lastTranslated: '2026-12-15T22:00:00Z', hashes: fr } } });
+    const job = conflicted(
+      { [F]: hashes({ 'kpis.json': 'k1', 'meta.json': 'm-main' }, '2026-12-20T22:11:06Z', { 'meta.json': 'f1' }) },
+      { [F]: hashes({ 'digests.json': 'd-job', 'meta.json': 'm-job' }, '2026-12-20T22:20:56Z') },
+      { [F]: hashes({ 'claims.json': 'c0', 'meta.json': 'm0' }, '2026-12-19T22:00:00Z') },
+    );
+    const r = spawnSync('bash', [SCRIPT, '--all-trackers'], { cwd: job, encoding: 'utf8' });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    const out = read(job, F) as { version: number; locales: Record<string, { lastTranslated: string; hashes: Record<string, string> }> };
+    expect(out.version).toBe(3);
+    // Both changed meta.json: the job's file wins, and so does its hash. Both dropped claims.json.
+    expect(out.locales.es).toEqual({ lastTranslated: '2026-12-20T22:20:56Z', hashes: { 'digests.json': 'd-job', 'kpis.json': 'k1', 'meta.json': 'm-job' } });
+    // The job did not touch French: main's newer record stays.
+    expect(out.locales.fr.hashes).toEqual({ 'meta.json': 'f1' });
+  });
+
   it('keeps BOTH sides of the metrics index, the events partition and the digests', () => {
     const EV = 'trackers/gaza-war/data/events/2026-09-24.json';
     const DG = 'trackers/gaza-war/data/digests.json';

@@ -41,7 +41,7 @@ test.describe('Homepage ?tracker= selection', () => {
   test('ignores an unknown tracker slug', async ({ page }) => {
     await page.goto('./?tracker=does-not-exist', { waitUntil: 'load' });
     await expect(page.locator('.cc-search-input')).toBeVisible();
-    await page.waitForTimeout(800);
-    expect(new URL(page.url()).searchParams.get('tracker')).toBeNull();
+    // The address is rewritten once the island runs, which a slow machine does late.
+    await expect.poll(() => new URL(page.url()).searchParams.get('tracker'), { timeout: 15_000 }).toBeNull();
   });
 });

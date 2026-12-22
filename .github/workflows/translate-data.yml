@@ -569,20 +569,10 @@ jobs:
             -m "Published (${PUBLISHED}): ${TRACKERS}" \
             -m "Translation memory: +${MEMORY_ADDED} string(s)" \
             -m "Rejected: ${REJECTED} (see the run summary)"
-          # Retry up to 3 times in case remote has new commits
-          pushed=false
-          for i in 1 2 3; do
-            if git pull --rebase origin main && git push; then
-              pushed=true
-              break
-            fi
-            echo "Push attempt $i failed, retrying..."
-            sleep 2
-          done
-          if [ "$pushed" != "true" ]; then
-            echo "::error::Failed to push translated tracker data after 3 attempts"
-            exit 1
-          fi
+          # The same push as the nightly: another translation or write-back run
+          # may have landed first, and its files are merged instead of losing
+          # this run's (20 Dec 2026: two runs of one slot, 2 trackers dropped).
+          bash scripts/ci/push-state.sh "translated tracker data (${LOCALE})" 5 --resolve --all-trackers
           # Verify the artefact, not the exit code: the commit is on the remote.
           git fetch -q origin "$GITHUB_REF_NAME"
           if ! git merge-base --is-ancestor HEAD FETCH_HEAD; then

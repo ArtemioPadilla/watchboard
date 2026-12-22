@@ -46,6 +46,7 @@ const STEP_KINDS: Record<string, Kind> = {
   'batch-init-trackers.yml#init-all#Initialize trackers sequentially': 'tracker',
   'credential-canary.yml#canary#claude': 'probe',
   'hourly-scan.yml#scan#triage-agent': 'triage',
+  'hourly-scan.yml#scan#triage-retry': 'triage',
   'hourly-scan.yml#act#update': 'triage',
   'hourly-scan.yml#act#Create new tracker': 'tracker',
   'init-tracker.yml#init#Initialize tracker with Claude Code': 'tracker',
