@@ -1490,7 +1490,7 @@ jobs:
             URL NOT HTTP(S) ("must be an http(s) URL"): a source `url` or a media `thumbnail`
               that does not start with http:// or https:// → remove that field; a media item
               whose own `url` does not → remove the item. Never invent an address.
-            STRUCTURAL: object instead of array→wrap, sparkData <2 points→pad
+            STRUCTURAL: object instead of array→wrap, a quote, series or claim source that fails→remove that field, never invent a value
 
             STEP 4 — Write corrected files. Verify valid JSON.
 
