@@ -21,7 +21,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 9 | 1.3 · Páginas `/today/` y `/es/hoy/` | 1.2 | ☑ |
 | 10 | 1.4 · Menú común | 1.3 | ☑ |
 | 11 | 1.5 · Portada con la edición primero | 1.3, 1.4 | ☑ |
-| 12 | 0.4 · Llenar fuentes y poner al día secciones | 0.2 | ☐ |
+| 12 | 0.4 · Llenar fuentes y poner al día secciones | 0.2 | ☑ |
 | 13 | 3.1 · Página de evento | 1.2, 1.4 | ☐ |
 | 14 | 2.1 · Página de tema: resumen y orden | 1.4 | ☐ |
 | 15 | 2.2 · Desde tu última visita | 2.1 | ☐ |
@@ -95,6 +95,7 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 - Una pasada rotativa, como la de KPI: cada noche unos pocos trackers rellenan `quoteSource`, `series` y `sources`. La cita se acepta solo si sus palabras aparecen en la página enlazada (`scripts/lib/source-text.ts`).
 - Prioridad: los 38 titulares atrasados y los 10 cargos políticos señalados en la retro, luego los temas con más lectura.
 - Usa cuota sobrante, con la misma compuerta de `quota.ts`.
+- **Cómo quedó.** `sections-refresh.yml` corre a diario a las 04:37 UTC y solo si sobra cuota. Una sesión sin web pone al día hasta ocho textos de apertura: el titular es el título de un evento del tema, y del resumen (tres frases como máximo) se rechaza cualquier cifra, nombre o fecha que no estuviera en los datos. Otras tres buscan la página de citas, preguntas en disputa y curvas de los temas más leídos. Las sesiones proponen y un script decide: abre cada página, y sin las palabras o los valores no hay fila. Los cargos políticos no necesitaron pasada: la página ya dice, con fuente, quién dejó el cargo. Las citas y curvas aparecerán poco a poco, unas 30 filas intentadas al día.
 
 ### Fase 1 · Hoy
 

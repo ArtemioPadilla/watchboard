@@ -49,8 +49,8 @@ export function unknownNames(text: string, corpus: string): string[] {
         if (!/^\p{Lu}[\p{L}\p{N}]{2,}$/u.test(bare)) continue;
         const f = fold(bare);
         if (GENERIC.has(f)) continue;
-        // "February" is grounded by "Feb", and by a date in it.
-        const month = MONTHS.indexOf(f);
+        // "February" is grounded by "Feb", and either by a date in it.
+        const month = MONTHS.findIndex((m) => m === f || (m.slice(0, 3) === f && f.length === 3));
         if (month >= 0 && (known.has(f.slice(0, 3)) || new RegExp(`\\b\\d{4}-${String(month + 1).padStart(2, '0')}-\\d{2}\\b`).test(corpus))) continue;
         // "Ukrainian" is grounded by "Ukraine", "Venezuelans" by "Venezuela".
         if (known.has(f) || (f.length >= 5 && [...known].some((k) => k.length >= 4 && (k.startsWith(f.slice(0, 5)) || f.startsWith(k))))) continue;
@@ -108,11 +108,11 @@ const newFigures = (text: string, corpus: string): string[] => {
   return extractFigures(text).filter((f) => !isGrounded(f, known));
 };
 
-/** One English line grounded in `corpus`, or the reason it is not. */
-export function englishProblem(text: string, corpus: string, limits: { min: number; max: number }): string | null {
+/** English grounded in `corpus` (one sentence unless told otherwise), or the reason it is not. */
+export function englishProblem(text: string, corpus: string, limits: { min: number; max: number }, maxSentences = 1): string | null {
   const p = lineProblem(text, limits);
   if (p) return p;
-  if (splitSentences(text).length > 1) return 'more than one sentence';
+  if (splitSentences(text).length > maxSentences) return maxSentences === 1 ? 'more than one sentence' : `more than ${maxSentences} sentences`;
   const figures = newFigures(text, corpus);
   if (figures.length) return `figures not in the data: ${figures.join(', ')}`;
   const counted = missingNumbers(text, corpus);

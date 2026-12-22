@@ -1,0 +1,387 @@
+name: Sections Refresh
+
+# The parts of a tracker the nightly reaches last (plan 0.4): the text that
+# opens its page, and the page each quotation, disputed question and curve
+# comes from.
+#
+# On 2026-12-22 the opening text of 39 trackers was more than a week behind
+# their own events, and none of 3,177 quotations linked its source, so the
+# site shows none. This pass works on a few trackers a day, the most read
+# first, with quota that would go unused (fail-closed headroom check, like
+# kpi-refresh.yml). It never writes events, KPIs, digests, update-log.json or
+# `meta.lastUpdated`.
+#
+# The sessions only write proposals. scripts/sections/ decides: a headline is
+# the title of one of the tracker's events, every figure and name of a summary
+# is in what the session was shown, and a quotation stays only if its words
+# are on the page it links. Tests: tests/ci/sections-workflow.test.ts.
+#
+# 04:37 UTC: inside the five-hour window the 02:17 video opens, so it takes
+# none from the 08:29 KPI refresh or the 14:00 nightly.
+on:
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+    inputs:
+      tracker_slug:
+        description: 'One active tracker to work on now (ignores the cooldown). Blank = the daily pick.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sections-refresh
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+      proceed: ${{ steps.quota_gate.outputs.proceed }}
+      heroes: ${{ steps.pick.outputs.heroes }}
+      has_sources: ${{ steps.pick.outputs.has_sources }}
+      sources_json: ${{ steps.pick.outputs.sources_json }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Record the base commit
+        id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The input is validated by the script: an existing active tracker.
+      - name: Choose opening texts and rows
+        id: pick
+        env:
+          MANUAL_SLUG: ${{ inputs.tracker_slug }}
+        run: npx tsx scripts/sections/cli.ts pick --out "$RUNNER_TEMP/sections/plan.json" ${MANUAL_SLUG:+--slug "$MANUAL_SLUG"}
+
+      - name: Quota probe
+        id: quota_probe
+        if: steps.pick.outputs.has_work == 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          prompt: 'Reply with exactly: ok'
+
+      # Fail closed: this run only exists to use spare quota. Skipping is the
+      # intended outcome of a busy week, so the job stays green.
+      - name: Quota headroom
+        id: quota_gate
+        if: steps.pick.outputs.has_work == 'true'
+        env:
+          EXECUTION_FILE: ${{ steps.quota_probe.outputs.execution_file }}
+        run: |
+          npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source sections-refresh --out "$RUNNER_TEMP/quota/probe.json"
+          npx tsx scripts/metrics/quota.ts headroom --reading "$RUNNER_TEMP/quota/probe.json" --max 0.70 --what "Sections refresh"
+
+      - name: Upload plan
+        if: steps.quota_gate.outputs.proceed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/sections/plan.json
+          retention-days: 3
+
+  # One session, no web: everything it may say is in the context file.
+  heroes:
+    needs: resolve
+    if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.heroes == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/sections
+
+      - name: Build the context
+        id: ctx
+        run: |
+          npx tsx scripts/sections/cli.ts heroes-context --plan "$RUNNER_TEMP/sections/plan.json"
+          bash scripts/ci/set-output-file.sh rules .sections/prompt.txt
+
+      - name: Snapshot before the agent
+        id: confine
+        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine.json" --allow .sections/heroes.json
+
+      - name: Write the opening texts (Claude)
+        id: texts
+        continue-on-error: true
+        timeout-minutes: 12
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: >-
+            --allowedTools "Read,Edit(/.sections/heroes.json)"
+            --max-turns 16 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+          prompt: |
+            Write the opening texts of some Watchboard topics. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.
+
+            ${{ steps.ctx.outputs.rules }}
+
+      - name: Confine the agent's writes
+        id: confine_check
+        if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow .sections/heroes.json
+
+      # A copy outside the dot directory: upload-artifact skips hidden paths.
+      - name: Collect the proposals
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cp .sections/heroes-context.json "$RUNNER_TEMP/out/"
+          if [ -f .sections/heroes.json ]; then cp .sections/heroes.json "$RUNNER_TEMP/out/"; else echo "::warning::The session wrote nothing"; fi
+
+      - name: Upload the proposals
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sections-heroes
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+
+  sources:
+    needs: resolve
+    if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.has_sources == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      matrix:
+        slug: ${{ fromJson(needs.resolve.outputs.sources_json) }}
+      max-parallel: 3
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          # The agent reads web pages; this job never pushes.
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/sections
+
+      - name: Build the context
+        id: ctx
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: |
+          npx tsx scripts/sections/cli.ts sources-context --plan "$RUNNER_TEMP/sections/plan.json" --slug "$SLUG"
+          bash scripts/ci/set-output-file.sh rules .sections/prompt.txt
+          npx tsx scripts/check-source-tiers.ts --print-table > "$RUNNER_TEMP/tiers.txt"
+          bash scripts/ci/set-output-file.sh tiers "$RUNNER_TEMP/tiers.txt"
+
+      - name: Snapshot before the agent
+        id: confine
+        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine.json" --allow .sections/sources.json
+
+      # 70 turns: up to eleven rows, each a search and one or two pages.
+      - name: Find the sources (Claude)
+        id: find
+        continue-on-error: true
+        timeout-minutes: 25
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: >-
+            --allowedTools "Read,Edit(/.sections/sources.json),WebSearch,WebFetch"
+            --max-turns 70 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+          prompt: |
+            Find the page behind some rows of the Watchboard topic ${{ matrix.slug }}. Work alone: no sub-agents or background tasks.
+
+            ${{ steps.ctx.outputs.rules }}
+
+            ${{ steps.ctx.outputs.tiers }}
+
+      - name: Confine the agent's writes
+        id: confine_check
+        if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow .sections/sources.json
+
+      - name: Collect the proposals
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          if [ -f .sections/sources.json ]; then cp .sections/sources.json "$RUNNER_TEMP/out/"; else echo "::warning::The session wrote nothing"; fi
+
+      - name: Upload the proposals
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sections-sources-${{ matrix.slug }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  finalize:
+    needs: [resolve, heroes, sources]
+    # A failed or skipped half does not cost the other one its work.
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.proceed == 'true' && (needs.heroes.result == 'success' || needs.sources.result != 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      # `gh workflow run` after a data commit (a GITHUB_TOKEN push starts no workflow).
+      actions: write
+    steps:
+      # main as it is now: the accepted rows go into today's files.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/sections
+
+      - name: Download proposals
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: sections-*
+          path: ${{ runner.temp }}/results
+
+      - name: Judge and apply
+        id: apply
+        run: |
+          npx tsx scripts/sections/cli.ts apply --plan "$RUNNER_TEMP/sections/plan.json" \
+            --dir "$RUNNER_TEMP/results" --files-out "$RUNNER_TEMP/files.txt"
+
+      - name: Validate tracker data
+        run: npm run validate-data
+
+      - name: Commit and push
+        id: push
+        env:
+          TEXTS: ${{ steps.apply.outputs.texts }}
+          SOURCED: ${{ steps.apply.outputs.sourced }}
+          DATA: ${{ steps.apply.outputs.data }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: 'The new texts and sources are NOT on main. Tomorrow''s run picks the same trackers again.'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          while IFS= read -r f; do
+            [ -n "$f" ] && git add -- "$f"
+          done < "$RUNNER_TEMP/files.txt"
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "chore(sections): ${TEXTS:-0} opening text(s), ${SOURCED:-0} sourced row(s) $(date -u +%Y-%m-%d)"
+          bash scripts/ci/push-state.sh sections-refresh 5
+          if [ "$DATA" = "true" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; fi
+
+      # The Spanish of the new texts is in the translation memory: the daily
+      # write-back turns it into data-es/ files. Then the site.
+      - name: Write the Spanish back and deploy
+        if: steps.push.outputs.data == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SPANISH: ${{ steps.apply.outputs.spanish }}
+        run: |
+          if [ "$SPANISH" = "true" ]; then gh workflow run translate-materialise.yml --repo "$REPO" --ref main; fi
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+
+      # Red when a session left nothing to judge. Refused rows are the check
+      # working: they are in the summary table.
+      - name: Gate
+        env:
+          MISSING: ${{ steps.apply.outputs.missing }}
+        run: |
+          if [ -n "$MISSING" ]; then
+            echo "::error::Sections refresh: no proposals for $MISSING"
+            exit 1
+          fi
+
+  notify-failure:
+    needs: [resolve, heroes, sources, finalize]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci
+      # The PRIVATE ops chat, never the public channel.
+      - name: Alert the ops chat
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          HEROES: ${{ needs.heroes.result }}
+          SOURCES: ${{ needs.sources.result }}
+          FINALIZE: ${{ needs.finalize.result }}
+        run: |
+          bash scripts/ci/ops-alert.sh "$(printf '⚠️ Sections refresh failed\nopening texts: %s · sources: %s · finalize: %s' "$HEROES" "$SOURCES" "$FINALIZE")"
