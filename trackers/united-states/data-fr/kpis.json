@@ -29,13 +29,14 @@
     "label": "Objectif annuel d'expulsions de l'ICE (exercice 2026)",
     "value": "1 Million",
     "color": "amber",
-    "source": "ICE Congressional Budget Justification / Axios (Apr 15, 2026)",
+    "source": "Al Jazeera / DHS (Nov 13, 2026)",
     "contested": true,
-    "contestNote": "Le total de l'ICE pour l'exercice 2025 était de 442 637 — l'objectif représente 2,3 fois le rythme actuel ; 70,8 % des détenus n'ont aucune condamnation pénale",
-    "delta": "442,637 in FY2025",
-    "deltaNote": "Données officielles de l'exercice 2025 publiées le 15 avr. 2026 ; objectif de 500 000 expulsions criminelles par an",
+    "contestNote": "Le total du DHS pour l'exercice 2026, 483 200, représente environ la moitié de l'objectif ; les analystes jugent les chiffres du DHS ambigus (expulsions contre retours et refoulements)",
+    "delta": "483,200 in FY2026",
+    "deltaNote": "Le DHS a fait état d'un record de 483 200 expulsions pour l'exercice 2026 (ancien record : 442 640 pour l'exercice 2025) ; objectif de 1 M d'expulsions et de retours fixé dans les documents budgétaires de l'ICE d'avr. 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-18T14:05:00Z"
+    "deltaDetail": { "value": 40560, "direction": "up", "period": "since FY2025" },
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "steel-tariff-rate",
@@ -54,11 +55,11 @@
     "label": "Droit de douane sur les produits pharmaceutiques (importations brevetées)",
     "value": "Up to 100%",
     "color": "amber",
-    "source": "White House Executive Order (Apr 2, 2026)",
+    "source": "White House Fact Sheet (Apr 2, 2026)",
     "contested": true,
     "contestNote": "L'industrie pharmaceutique conteste le calendrier de mise en œuvre et le risque de chocs de prix",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "doge-claimed-savings",
@@ -80,11 +81,7 @@
     "delta": "+2.3% since Jul 15",
     "deltaNote": "Clôture à 7 743 le 25 sept. 2026, en hausse de 0,51 % sur la journée et d'environ 13 % depuis le début de l'année ; au moins 27 clôtures records jusqu'ici en 2026, les valeurs technologiques liées à l'IA menant la hausse ; les prix du pétrole ont reculé, des signes indiquant que les États-Unis et l'Iran se rapprochent d'un accord pour lever le blocus des pétroliers dans le détroit d'Ormuz",
     "trend": "up",
-    "deltaDetail": {
-      "value": 170.6,
-      "direction": "up",
-      "period": "since Jul 15, 2026"
-    },
+    "deltaDetail": { "value": 170.6, "direction": "up", "period": "since Jul 15, 2026" },
     "lastUpdated": "2026-09-25T14:00:00Z"
   },
   {
@@ -121,7 +118,8 @@
     "delta": "Bullseye splashdown 5:07 p.m. PDT",
     "deltaNote": "Les quatre membres d'équipage sains et saufs — Wiseman, Glover, Koch et Hansen récupérés par l'USS John P. Murtha au large de San Diego ; plus lointain vol spatial habité à 252 756 mi",
     "trend": "up",
-    "lastUpdated": "2026-04-12T12:00:00Z"
+    "lastUpdated": "2026-04-12T12:00:00Z",
+    "static": true
   },
   {
     "id": "iran-ceasefire-us-diplomatic",
@@ -139,15 +137,15 @@
   {
     "id": "ice-budget-reconciliation",
     "label": "Réconciliation budgétaire ICE/Patrouille frontalière",
-    "value": "$70B Approved (Senate)",
+    "value": "$70B Passed Congress (House 214–212)",
     "color": "red",
-    "source": "NPR / CNBC / Roll Call (Apr 23, 2026)",
+    "source": "OPB / NPR (Jun 9, 2026)",
     "contested": true,
     "contestNote": "Le Sénat a adopté la résolution de réconciliation budgétaire 50-48 à 3 h 30 le 23 avr., chargeant les commissions de produire 70 Md$ de financement supplémentaire pour l'ICE et la Border Patrol ; elle doit encore passer à la Chambre avant l'allocation des fonds ; contourne l'obstruction parlementaire des démocrates ; Rand Paul est le seul républicain à avoir voté pour la résolution sur les pouvoirs de guerre la même nuit",
-    "delta": "Senate 50–48 at 3:30 a.m.",
-    "deltaNote": "Le vote de nuit du Sénat le 23 avr. a adopté la résolution de réconciliation du DHS ; la Chambre doit encore l'approuver ; 70 Md$ financeraient l'expansion de l'ICE vers l'objectif d'1 M d'expulsions/an",
+    "delta": "House 214–212 on Jun 9",
+    "deltaNote": "La Chambre a adopté le projet de loi d'environ 70 Md$ pour l'ICE et la Border Patrol par 214 voix contre 212 le 9 juin 2026, après le Sénat ; financement disponible jusqu'à l'exercice 2029. Signature présidentielle non confirmée dans les sources lues",
     "trend": "up",
-    "lastUpdated": "2026-04-24T13:30:00Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "us-national-debt",
@@ -159,46 +157,32 @@
     "delta": "+$660B since Jul 2026",
     "deltaNote": "A franchi 40 000 milliards de dollars le 18 août 2026 ; 32 380 Md$ détenus par le public (80,7 %), 7 720 Md$ intragouvernementaux (19,3 %) ; se rapproche du plafond de la dette de 41 100 Md$ fixé par la loi de réconciliation de 2025",
     "trend": "up",
-    "deltaDetail": {
-      "value": 0.66,
-      "direction": "up",
-      "period": "since Jul 2026"
-    },
+    "deltaDetail": { "value": 0.66, "direction": "up", "period": "since Jul 2026" },
     "lastUpdated": "2026-09-23T14:00:00Z"
   },
   {
     "id": "federal-funds-rate",
     "label": "Taux des fonds fédéraux (cible)",
-    "value": "3.75–4.00%",
+    "value": "4.00–4.25%",
     "color": "amber",
-    "source": "Federal Reserve FOMC (Sep 16, 2026)",
+    "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "+25bps from 3.50–3.75%",
-    "deltaNote": "Le FOMC a voté 12-0 pour relever les taux d'un quart de point — la première hausse de la Fed en plus de trois ans — le président Kevin Warsh citant une inflation « trop élevée ... depuis trop longtemps » dans un contexte de flambée des prix du pétrole ; le nuage de points montrait 16 responsables sur 18 anticipant au moins une nouvelle hausse, quatre en anticipant deux",
     "trend": "up",
-    "deltaDetail": {
-      "value": 0.25,
-      "direction": "up",
-      "period": "since Jun 17, 2026"
-    },
-    "lastUpdated": "2026-09-16T18:00:00Z"
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"},
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "us-unemployment-rate",
-    "label": "Taux de chômage aux États-Unis (août 2026)",
-    "value": "4.1%",
+    "label": "Taux de chômage américain (nov. 2026)",
+    "value": "4.0%",
     "color": "amber",
-    "source": "Bureau of Labor Statistics (Sep 4, 2026)",
+    "source": "Fox Business reporting BLS jobs report (Dec 4, 2026)",
     "contested": false,
-    "delta": "+162,000 payrolls in August",
-    "deltaNote": "Les emplois non agricoles ont augmenté de 162 000 en août, bien au-delà des 53 000 attendus par le consensus et le plus fort gain mensuel depuis mars ; juin a été révisé à la hausse à +31 000 et juillet à +21 000 (précédemment annoncé comme une perte), ajoutant 55 000 emplois au total ; le taux d'activité a légèrement progressé à 61,6 %, encore 0,5 point en dessous de janvier",
+    "delta": "-6,000 payrolls in November",
+    "deltaNote": "Les emplois salariés de novembre ont reculé de 6 000 contre environ 90 000 attendus ; septembre et octobre ont été révisés à la baisse de 78 000 au total ; les gains horaires moyens ont progressé de 3 % sur un an",
     "trend": "down",
-    "deltaDetail": {
-      "value": -0.1,
-      "direction": "down",
-      "period": "since Jun 2026"
-    },
-    "lastUpdated": "2026-09-04T14:00:00Z"
+    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Aug 2026" },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "us-gdp-growth-q4-2025",
@@ -210,11 +194,7 @@
     "delta": "Down from +2.1% in Q1 2026 (final)",
     "deltaNote": "Le PIB réel du T2 2026 a progressé à un rythme annualisé de 1,5 %, inchangé par rapport à l'estimation préliminaire, tiré par la consommation, les exportations et l'investissement, en partie compensés par une baisse des dépenses publiques ; l'estimation finale du T2 est attendue fin septembre",
     "trend": "down",
-    "deltaDetail": {
-      "value": -0.6,
-      "direction": "down",
-      "period": "since Q1 2026 final"
-    },
+    "deltaDetail": { "value": -0.6, "direction": "down", "period": "since Q1 2026 final" },
     "lastUpdated": "2026-08-26T14:00:00Z"
   },
   {
@@ -227,11 +207,7 @@
     "delta": "−0.1pp from June's 3.5%",
     "deltaNote": "L'IPC a augmenté de 0,4 % en août, conformément aux prévisions, portant le taux sur 12 mois à 3,4 % ; l'IPC sous-jacent a accéléré de 0,3 % sur le mois (2,4 % sur un an) ; l'essence a augmenté de près de 4 % sur le mois et de plus de 27 % sur un an, expliquant plus d'un tiers de la hausse mensuelle, tandis que le diesel a atteint un record de 6 $/gallon — la lecture sous-jacente plus forte a porté à 89 % les probabilités de marché d'une hausse de taux de la Fed en septembre avant la réunion",
     "trend": "down",
-    "deltaDetail": {
-      "value": -0.1,
-      "direction": "down",
-      "period": "since Jun 2026"
-    },
+    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Jun 2026" },
     "lastUpdated": "2026-09-11T14:00:00Z"
   },
   {
@@ -262,13 +238,15 @@
   {
     "id": "drug-overdose-deaths-2023",
     "label": "Décès par surdose de drogue (2023)",
-    "value": "107,500",
+    "value": "105,007",
     "color": "red",
-    "source": "CDC / NCHS Provisional Data (2024)",
+    "source": "CDC / NCHS Data Brief 522 (final 2023 data)",
     "contested": false,
-    "delta": "−3% from 2022 record 111,000",
+    "delta": "−2,934 from 2022 (107,941)",
     "deltaNote": "Première baisse annuelle des décès par surdose de drogue depuis 2018 ; le fentanyl est impliqué dans environ 75 % des décès ; la DEA a saisi en 2023 assez de fentanyl pour tuer tous les Américains (376 M de doses) ; la répression sous l'ère Biden contre les précurseurs chimiques venus de Chine a donné des premiers résultats",
     "trend": "down",
-    "lastUpdated": "2026-04-26T20:00:00Z"
+    "deltaDetail": { "value": -2934, "direction": "down", "period": "since 2022" },
+    "lastUpdated": "2026-12-18",
+    "static": true
   }
 ]

@@ -8,7 +8,7 @@
     "contested": true,
     "contestNote": "Environ 60 % attribués à des causes indirectes (famine, maladie, manque de soins) ; la coalition dirigée par l'Arabie saoudite conteste la méthodologie des causes indirectes. Le décompte plus restreint d'ACLED, limité à la violence directe, a recensé séparément plus de 70 000 morts directes. Chiffre antérieur à l'escalade de 2026.",
     "trend": "up",
-    "lastUpdated": "2026-08-14T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "marib-hadramout-troops-killed-aug6",
@@ -20,7 +20,7 @@
     "contestNote": "Le gouvernement a confirmé 30 morts et 50 blessés ; une source militaire anonyme a indiqué à l'AFP que le bilan pourrait atteindre 58 ; les Houthis revendiquent 45 morts. L'épisode le plus meurtrier du conflit depuis des années.",
     "delta": "+30",
     "trend": "up",
-    "lastUpdated": "2026-08-07T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "tihamah-shipping-deaths",
@@ -32,7 +32,7 @@
     "delta": "+6",
     "deltaNote": "4 membres d'équipage (3 Pakistanais, 1 Indonésien) + 2 sauveteurs des garde-côtes yéménites tués sur le cargo Tihamah. Première attaque houthiste meurtrière contre la navigation depuis le début de la guerre en Iran le 28 févr.",
     "trend": "up",
-    "lastUpdated": "2026-08-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "najran-civilians-wounded",
@@ -43,7 +43,7 @@
     "contested": false,
     "deltaNote": "7 Saoudiens (dont un enfant de 4 ans avec des brûlures au 2e degré), 1 Yéménite, 2 Égyptiens, 1 Pakistanais. Le bilan civil le plus lourd en Arabie saoudite depuis plus de quatre ans.",
     "trend": "stable",
-    "lastUpdated": "2026-08-08T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "yemen-humanitarian-need",
@@ -54,21 +54,21 @@
     "contested": false,
     "deltaNote": "Comprend 5,2 millions de personnes déplacées internes, 329 000 migrants et 63 000 réfugiés/demandeurs d'asile. L'appel de 2026 est financé à 23,5 % (508,1 millions de dollars sur 2,16 milliards de dollars au 6 déc., selon l'OCHA via Al Jazeera).",
     "trend": "up",
-    "lastUpdated": "2026-12-15"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "brent-crude-price",
     "label": "Cours du Brent",
-    "value": "$89.70/bbl",
+    "value": "$83.17/bbl",
     "color": "amber",
-    "source": "Nation Thailand (Brent settle), Dec 9, 2026",
+    "source": "Nation Thailand (Brent settle), Dec 15, 2026",
     "contested": false,
-    "delta": "-1.05",
-    "deltaNote": "Clôture à 89,70 $ le 9 déc., un plus bas de deux semaines, alors que les stocks de brut américains ont augmenté de 2,4 millions de barils et que le dollar s'est raffermi ; le Brent avait gagné 1 % à 90,75 $ le 8 déc. après qu'un drone a touché une installation gazière à Khamis Mushait.",
+    "delta": "-1.61",
+    "deltaNote": "A clôturé à 83,17 $ le 15 déc., son plus bas de clôture en quatre mois, en baisse de 1,9 % par rapport à 84,78 $, les craintes sur la demande et les prévisions de surproduction pour 2027 l'emportant sur les risques pour la navigation au Moyen-Orient.",
     "trend": "down",
-    "lastUpdated": "2026-12-12",
+    "lastUpdated": "2026-12-19",
     "deltaDetail": {
-      "value": -1.05,
+      "value": -1.61,
       "direction": "down",
       "period": "24h"
     }
@@ -93,7 +93,8 @@
     "contested": true,
     "contestNote": "Première reconnaissance publique par l'administration Trump de dommages civils importants causés par les opérations américaines. Le Pentagone a conclu que 3 frappes d'avril 2025 avaient « plus probablement qu'improbablement » causé des dommages civils, mais a refusé les indemnités de condoléances ; 15 autres incidents restent sous enquête.",
     "trend": "stable",
-    "lastUpdated": "2026-08-11T00:00:00.000Z"
+    "lastUpdated": "2026-08-11T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "yemen-food-insecurity",
@@ -104,7 +105,7 @@
     "contested": false,
     "deltaNote": "Cité avec un avertissement selon lequel le Yémen risque un retour à un conflit de grande ampleur ; distinct du chiffre plus large de plus de 22 millions pour l'ensemble des besoins humanitaires.",
     "trend": "up",
-    "lastUpdated": "2026-12-15",
+    "lastUpdated": "2026-12-20",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
@@ -126,19 +127,19 @@
   {
     "id": "jazan-refinery-strikes-count",
     "label": "Frappes houthistes contre la raffinerie de Jazan depuis le 27 juil.",
-    "value": "3 confirmed",
+    "value": "4 confirmed",
     "color": "amber",
-    "source": "Al Jazeera / Bloomberg / NBC News",
+    "source": "Al Jazeera (Nov 26, 2026) / Bloomberg / NBC News",
     "contested": false,
     "delta": "+1",
     "deltaDetail": {
       "value": 1,
       "direction": "up",
-      "period": "since Aug 14"
+      "period": "since Sep 8"
     },
-    "deltaNote": "Les frappes du 27 juil., du 9 août et du 8 sept. 2026 ont toutes été confirmées par les autorités saoudiennes ; la raffinerie a de nouveau été mise hors service après la salve du 8 sept.",
+    "deltaNote": "Frappes des 27 juil., 9 août, 8 sept. et 26 nov. 2026 confirmées par les autorités saoudiennes ; le projectile du 26 nov. a tué un ouvrier et interrompu certaines opérations.",
     "trend": "up",
-    "lastUpdated": "2026-09-08T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "yemen-flareup-casualties-who",
@@ -165,22 +166,22 @@
     },
     "deltaNote": "73 blessés lors de la salve du 8 sept. sur Abha, Khamis Mushait, Jazan et Najran ; 13 autres blessés lors des frappes des 14-15 sept. sur Khamis Mushait, Abha et Taïf.",
     "trend": "up",
-    "lastUpdated": "2026-09-15T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "yemen-displaced-since-sep1",
     "label": "Déplacés par la reprise des combats depuis août",
-    "value": "340,000+",
+    "value": "378,000+",
     "color": "amber",
-    "source": "Al Jazeera / IOM (Nov 15, 2026)",
+    "source": "UNICEF Yemen flash update (Sep 3–Nov 29, 2026); The National, Nov 26, 2026",
     "contested": false,
-    "deltaNote": "Chiffre de l'OIM sur les déplacements depuis août ; le décompte précédent de plus de 86 000 couvrait la période à partir du 1er sept. et les combats de Taëz / de la côte ouest.",
+    "deltaNote": "L'UNICEF compte environ 378 000 personnes (63 000 ménages) déplacées du 3 sept. au 29 nov., dont 87 % accueillies à Taëz, Lahij et Aden ; l'OIM en avait précédemment indiqué plus de 340 000 depuis août. Les périodes diffèrent, les totaux ne sont donc pas strictement comparables.",
     "trend": "up",
-    "lastUpdated": "2026-11-17T22:10:44.000Z",
+    "lastUpdated": "2026-12-16",
     "deltaDetail": {
-      "value": 254000,
+      "value": 38000,
       "direction": "up",
-      "period": "since Sep 14"
+      "period": "since Nov 15"
     }
   },
   {

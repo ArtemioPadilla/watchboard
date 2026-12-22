@@ -1,0 +1,45 @@
+[
+  {
+    "id": "chinese-researcher-openai-ecc-attack-claim",
+    "year": "Dec 16, 2026",
+    "title": "Un chercheur de Tsinghua affirme que GPT-6.3 Astra d'OpenAI l'a aidé à concevoir une attaque théorique contre la cryptographie sur courbes elliptiques",
+    "type": "research",
+    "detail": "Kaiyi Zhang, chercheur à l'université Tsinghua, affirme avoir utilisé Codex d'OpenAI, fonctionnant avec GPT-6.3 Astra, pour mettre au point une nouvelle attaque classique contre le problème du logarithme discret sur courbe elliptique, publiée dans un preprint daté du 16 décembre 2026. Selon sa propre estimation, la méthode nécessite environ 2^151 opérations pour une courbe de 256 bits comme celle de Bitcoin, contre environ 2^128 pour le rho de Pollard ; elle est donc plus lente avec les tailles de clés actuelles ; il la qualifie de théorique, sans menace pratique pour le moment. Decrypt et The Next Web rapportent que les résultats n'ont pas été vérifiés de manière indépendante. Chris Peikert, de l'université du Michigan, cité par le Financial Times, a parlé d'une attaque « pas encore pratique » mais « extrêmement forte » en théorie ; le cryptographe Alfred Menezes a déclaré qu'il n'y avait pas lieu de paniquer. Zhang affirme qu'OpenAI a banni son compte le 15 décembre et qu'il a publié après avoir changé de compte.",
+    "status": "unverified",
+    "eventConfidence": "unverified",
+    "confidenceReason": "Reported by two independent tier 3 outlets (Decrypt, The Next Web) citing the author's preprint and the FT; the preprint and the FT article were not read directly.",
+    "sources": [
+      {
+        "name": "Decrypt",
+        "tier": 3,
+        "url": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
+        "pole": "western"
+      },
+      {
+        "name": "The Next Web",
+        "tier": 3,
+        "url": "https://thenextweb.com/news/gpt-6-3-astra-elliptic-curve-attack-kaiyi-zhang",
+        "pole": "western"
+      },
+      {
+        "name": "Insider Paper (Telegram)",
+        "tier": 4,
+        "url": "https://t.me/insiderpaper/46568",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
+        "thumbnail": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/02/bitcoin-crack-decrypt-style-gID_7.jpg@webp",
+        "caption": "Bitcoin cracked illustration",
+        "source": "Decrypt",
+        "width": 1920,
+        "height": 1080,
+        "format": "webp",
+        "bytes": 211276
+      }
+    ]
+  }
+]

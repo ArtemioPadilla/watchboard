@@ -40,15 +40,20 @@
   {
     "id": "food-insecure",
     "label": "Population en insécurité alimentaire",
-    "value": "5.4 million projected Crisis+ (Oct-Dec 2026)",
+    "value": "5.3 million projected Crisis+ (Oct-Dec 2026)",
     "color": "amber",
-    "source": "IPC Sep 23, 2026 (Reuters) / WFP / OCHA / UN Jul 2026",
+    "source": "FSNAU/IPC update Nov 25, 2026",
     "contested": false,
-    "contestNote": "MIS À JOUR le 23 sept. 2026 (IPC/Reuters) : un nouveau rapport de l'IPC projette que 5,4 millions de Somaliens (environ 26 % de la population analysée) seront confrontés à une faim de phase 3 (crise) de l'IPC ou pire entre octobre et décembre 2026, dont 1,5 million en situation d'urgence, avec environ 26 000 personnes déplacées à Baidoa (région de Bay, environ 5 % de la population déplacée de la ville) exposées à un risque réel de famine si les inondations attendues liées à El Niño sont plus graves que prévu et si le financement de l'aide reste insuffisant — première projection de risque de famine en fin d'année de la crise pour Baidoa spécifiquement. Seulement environ 70 400 personnes/mois (environ 1,3 % des personnes dans le besoin) sont actuellement atteintes par l'aide alimentaire ; 1,92 M d'enfants de 6 mois à 5 ans auront besoin d'un traitement contre la malnutrition aiguë jusqu'en juin 2027 (433 000 cas sévères). La Somalie a connu la famine pour la dernière fois en 2011 (environ 250 000 morts) et l'a évitée de justesse en 2017 et 2022. Le chiffre précédent (6,5 M, 14 juil.) reflétait une mesure de population concernée différente et plus large ; la conclusion du Coordonnateur humanitaire de l'ONU George Conway du 14 juil. sur un « risque réel et crédible de famine » pour le district de Burhakaba reste la référence au niveau du district sur laquelle s'appuie cette alerte pour Baidoa. Le niveau de financement du HRP n'a pas été reconfirmé depuis le 14 juil. (15,2 %).",
-    "delta": "NEW Sep 23, 2026: IPC projects Baidoa famine risk for ~26,000 IDPs by year-end; 5.4M projected Crisis+ Oct-Dec",
-    "deltaNote": "Reuters (23 sept. 2026) : l'IPC met en garde contre de possibles conditions de famine à Baidoa d'ici la fin de l'année sans aide suffisante et si les inondations liées à El Niño sont pires que prévu. Il s'agit d'une projection prospective pour octobre-décembre, distincte du chiffre de la charge actuelle de cas du 14 juil., si bien qu'aucune variation numérique directe n'est affichée.",
-    "trend": "up",
-    "lastUpdated": "2026-09-23T00:00:00.000Z"
+    "contestNote": "MIS À JOUR le 25 nov. 2026 (FSNAU/IPC) : 5,3 millions de personnes (27 % de la population analysée) sont projetées en phase 3 ou plus de l'IPC pour oct.–déc. 2026, contre 5,4 M ; environ 1,5 million (7 %) en phase 4, aucune en phase 5. Les déplacés internes de Baidoa ne sont plus exposés à un risque de famine car le pire scénario des inondations liées à El Niño ne s'est pas concrétisé, bien qu'ils restent en phase 4.",
+    "delta": "Baidoa famine risk lifted Nov 25; 5.3M projected Crisis+ (from 5.4M)",
+    "deltaNote": "La FSNAU a révisé la projection du 23 sept. : un peu moins de personnes en crise ou pire et la conclusion de risque de famine à Baidoa retirée.",
+    "trend": "down",
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": -0.1,
+      "direction": "down",
+      "period": "since Aug"
+    }
   },
   {
     "id": "shabaab-revenue",

@@ -9,7 +9,8 @@
     "contestNote": "Estimation statistique de la CVR ; l'armée et certains acteurs politiques avancent un chiffre inférieur ; les organisations autochtones soulignent que de nombreux décès ne sont toujours pas enregistrés",
     "delta": "75% Quechua-speaking victims",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "presidents_since_2016",
@@ -46,14 +47,20 @@
   },
   {
     "id": "poverty_rate",
-    "label": "Taux de pauvreté national (2024)",
-    "value": "29%",
+    "label": "Taux de pauvreté national (2025)",
+    "value": "25.7%",
     "color": "amber",
-    "source": "INEI, Encuesta Nacional de Hogares 2024",
+    "source": "INEI via Andina, May 5 2026",
     "contested": false,
-    "delta": "+4pp since 2019 pre-pandemic",
+    "delta": "-1.9pp vs 2024 (27.6%); still above 2019",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": -1.9,
+      "direction": "down",
+      "period": "since 2024"
+    },
+    "static": true
   },
   {
     "id": "mining_export_share",

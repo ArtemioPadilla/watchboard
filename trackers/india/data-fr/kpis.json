@@ -2,38 +2,47 @@
   {
     "id": "population",
     "label": "Population",
-    "value": "1.44 Billion",
+    "value": "1.46 Billion",
     "color": "blue",
-    "source": "UN World Population Prospects 2024",
+    "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "delta": "+7M/yr",
-    "deltaNote": "Nation la plus peuplée du monde depuis avril 2023",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-22",
+    "deltaDetail": {"value":0.02,"direction":"up","period":"since 2026-04-25"}
   },
   {
     "id": "gdp-nominal",
     "label": "PIB (nominal)",
-    "value": "$3.89 Trillion",
+    "value": "$4.15 Trillion",
     "color": "green",
-    "source": "IMF World Economic Outlook 2025",
+    "source": "IMF World Economic Outlook, Apr 2026 (via Business Today, Apr 17, 2026)",
     "contested": false,
-    "delta": "+$0.2T yr/yr",
-    "deltaNote": "5e économie mondiale ; devrait atteindre 5 000 Md$ d'ici 2027",
+    "delta": "6th largest economy",
+    "deltaNote": "A reculé de la 5e place en 2024 en raison de la chute de la roupie et de la révision de l'année de base ; projetée 3e d'ici 2031",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 0.26,
+      "direction": "up",
+      "period": "since 2025 (USD T)"
+    }
   },
   {
     "id": "gdp-growth",
     "label": "Taux de croissance du PIB",
-    "value": "6.5%",
+    "value": "7.9%",
     "color": "green",
-    "source": "Reserve Bank of India, IMF (FY2025-26)",
+    "source": "MoSPI, Q2 FY2026-27 (via Outlook Business, Nov 30, 2026)",
     "contested": false,
     "delta": "Fastest-growing major economy",
     "deltaNote": "Croissance tirée par les services, l'industrie manufacturière et l'économie numérique",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 7.9,
+      "direction": "up",
+      "period": "Jul-Sep 2026 y/y (%)"
+    }
   },
   {
     "id": "years-civilization",
@@ -58,14 +67,19 @@
   {
     "id": "nuclear-warheads",
     "label": "Ogives nucléaires",
-    "value": "~172",
+    "value": "~190",
     "color": "red",
-    "source": "SIPRI Yearbook 2024",
+    "source": "SIPRI Yearbook 2026 (via ThePrint, Jun 8, 2026)",
     "contested": true,
-    "contestNote": "Les estimations varient de 160 à 172 ; l'Inde ne divulgue pas officiellement la taille de son arsenal",
-    "delta": "+8 since 2020",
+    "contestNote": "Les estimations varient ; l'Inde ne divulgue pas officiellement la taille de son arsenal. Le SIPRI en compte 12 comme déployées pour la première fois",
+    "delta": "+10 since 2025",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 10,
+      "direction": "up",
+      "period": "since 2025"
+    }
   },
   {
     "id": "literacy-rate",

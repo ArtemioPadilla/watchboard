@@ -2,45 +2,52 @@
   {
     "id": "russian-casualties",
     "label": "Pertes militaires russes",
-    "value": "~1.526M+",
+    "value": "~1.699M",
     "color": "red",
-    "source": "Ukrainian General Staff / CSIS / BBC-Mediazona estimate (Sep 25, 2026)",
+    "source": "Ukrainian General Staff via La Tercera/Europa Press (Dec 21, 2026)",
     "contested": true,
-    "contestNote": "La Russie n'a jamais publié de chiffres officiels de pertes. L'état-major ukrainien a fait état d'environ 1 525 570 pertes totales en personnel au 25 septembre 2026 (jour 1 675), dont environ 1 590 soldats tués ou blessés au cours des 24 heures précédentes. Meduza/Mediazona ont confirmé nommément la mort de plus de 239 354 soldats russes. The Economist (17 mai) : 1,1 à 1,5 million de tués + blessés au total. MIVD néerlandais (avril 2026) : 1,2 million de pertes définitives, dont plus de 500 000 morts.",
-    "delta": "+~1,590/day (Sep 24-25)",
-    "deltaNote": "La Russie a frappé Kyiv avec des missiles balistiques et des drones le 24 sept. (2 morts, 8 blessés ; une maternité et une église historique de 1906 endommagées), puis à nouveau dans la nuit du 24 au 25 sept. avec une attaque massive de drones qui a tué 7 personnes (dont 2 enfants) et en a blessé 59 dans six arrondissements ainsi qu'à Brovary et Loutsk. L'Ukraine a frappé la raffinerie Lukoil de Perm (à environ 1 450 km à l'intérieur de la Russie), l'usine d'électronique de défense Iskra à Oulianovsk et l'usine de caoutchouc/propergol Voronezhsintezkauchuk à Voronej (25 sept.) ; des drones russes ont aussi touché un centre médical de Zaporijjia (25 sept.).",
-    "deltaDetail": { "value": 1590, "direction": "up", "period": "24h" },
+    "contestNote": "La Russie n'a jamais publié de chiffres officiels de pertes. L'état-major ukrainien a fait état d'environ 1 698 574 pertes totales de personnel russe au 21 déc. 2026 (+1 950 au cours des dernières 24 heures). L'ISW note que les pertes russes mensuelles dépassent 40 000 chaque mois depuis juillet 2026. Estimations antérieures : Meduza/Mediazona 239 354+ tués confirmés nommément (2026) ; The Economist (mai 2026) 1,1–1,5 M de tués et blessés ; MIVD néerlandais (avr. 2026) 1,2 M de pertes définitives.",
+    "deltaDetail": {
+      "value": 1950,
+      "direction": "up",
+      "period": "24h"
+    },
     "trend": "up",
-    "lastUpdated": "2026-09-25T19:20:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "ukrainian-casualties",
     "label": "Pertes militaires ukrainiennes",
-    "value": "~500\u2013600K",
+    "value": "~525–625K",
     "color": "amber",
-    "source": "CSIS estimate (Jan 2026)",
+    "source": "CSIS estimate (Jul 1, 2026)",
     "contested": true,
     "contestNote": "Zelensky a déclaré 55 000 tués (2026) ; le projet UALosses a documenté nommément 86 142 morts + plus de 89 000 disparus. Le CSIS estime entre 100 000 et 140 000 tués. Responsables occidentaux (févr. 2026) : 250 000 à 300 000 tués + blessés au total.",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "civilian-casualties-un",
     "label": "Civils tués vérifiés (ONU)",
-    "value": "15,172+",
+    "value": "17,994+",
     "color": "red",
-    "source": "UN OHCHR (through Jan 2026)",
+    "source": "UN HRMMU via Ukrainska Pravda (Nov 17, 2026; through Oct 2026)",
     "contested": true,
-    "contestNote": "L'ONU souligne que les chiffres réels sont considérablement plus élevés en raison d'une sous-déclaration. 2025 a été l'année la plus meurtrière pour les civils depuis 2022 ; hausse de 31 % par rapport à 2024.",
-    "delta": "+2,514 in 2025",
+    "contestNote": "L'ONU souligne que les chiffres réels sont nettement plus élevés en raison d'un sous-signalement. 2025 a été l'année la plus meurtrière pour les civils depuis 2022 ; hausse de 31 % par rapport à 2024. Janv.–oct. 2026 : 2 957 tués.",
+    "delta": "+2,822 since Jan 2026",
     "deltaNote": "Hausse de 31 % par rapport à 2024",
+    "deltaDetail": {
+      "value": 2822,
+      "direction": "up",
+      "period": "since Jan 2026"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "territory-occupied",
     "label": "Territoire ukrainien sous contrôle russe",
-    "value": "19.26% (116,250 km\u00b2)",
+    "value": "19.26% (116,250 km²)",
     "color": "red",
     "source": "ISW / Ukrainian MoD (Mar 2026)",
     "contested": true,
@@ -73,13 +80,19 @@
   },
   {
     "id": "war-day-count",
-    "dayCounter": { "from": "startDate" },
+    "dayCounter": {
+      "from": "startDate"
+    },
     "label": "Jours d'invasion à grande échelle",
     "value": "1,675",
     "color": "amber",
     "source": "Since Feb 24, 2022",
     "contested": false,
-    "deltaDetail": { "value": 2, "direction": "up", "period": "48h" },
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "48h"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-25T19:20:00.000Z"
   },

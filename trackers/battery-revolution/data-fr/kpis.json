@@ -9,19 +9,21 @@
     "delta": "+20% YoY",
     "deltaNote": "Les installations mondiales de batteries pour véhicules électriques ont atteint 608,5 GWh au premier semestre 2026, en hausse de 20 % sur un an. CATL arrive en tête avec 242,7 GWh (39,9 % de part de marché), consolidant son avance alors même que les fabricants chinois, pris collectivement, font face à une concurrence non chinoise croissante — la part mondiale de CATL dans le stockage stationnaire (réseau) est restée à 27,1 % au premier semestre 2026, tandis que les marchés du stockage hors Chine ont dépassé la Chine en volume installé pour la première fois.",
     "trend": "up",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "static": true
   },
   {
     "id": "battery-pack-price-2025",
     "label": "Prix moyen d'un pack de batterie",
-    "value": "$108/kWh",
-    "color": "green",
-    "source": "BloombergNEF Battery Price Survey 2025 (Dec 2025)",
+    "value": "$117/kWh",
+    "color": "amber",
+    "source": "BloombergNEF Battery Price Survey 2026 (via electrive, Dec 7, 2026)",
     "contested": false,
-    "delta": "-8% from $118/kWh (2024)",
-    "deltaNote": "Moyenne mondiale de fin 2025 de BNEF, tous types de packs confondus ; packs spécifiques aux véhicules électriques à batterie à environ 99 $/kWh ; packs de stockage sur réseau jusqu'à 70 $/kWh. La hausse des prix des métaux au 2e semestre 2025 a atténué la baisse par rapport aux projections antérieures.",
-    "trend": "down",
-    "lastUpdated": "2026-05-14"
+    "delta": "+5% real vs 2025",
+    "deltaDetail": { "value": 5, "direction": "up", "period": "since 2025" },
+    "deltaNote": "Enquête 2026 de BNEF : le prix moyen mondial pondéré par les volumes des packs a augmenté de 5 % en termes réels, seulement la deuxième hausse annuelle depuis 2010. Racks de stockage stationnaire +23 % à 89 $/kWh ; packs pour VE +2 % à 104 $/kWh ; packs LFP 88 $/kWh ; Chine 88 $, Amérique du Nord 145 $ (+16 %), Europe 130 $ (−4 %). BNEF s'attend à une baisse en 2027.",
+    "trend": "up",
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "china-battery-market-share",
@@ -33,7 +35,8 @@
     "delta": "Broadly steady vs. 40.2% (Jan–May 2026)",
     "deltaNote": "CATL détenait 39,9 % du marché mondial des batteries de véhicules électriques au premier semestre 2026, avec 242,7 GWh installés sur 608,5 GWh installés dans le monde (+20 % sur un an). CATL a par ailleurs indiqué avoir livré 125,0 GWh au marché du stockage sur réseau (ESS) au premier semestre 2026 (+81 % sur un an), portant sa part de l'ESS à 27,1 %, alors que les marchés ESS hors Chine ont dépassé la Chine en volume installé pour la première fois.",
     "trend": "stable",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "static": true
   },
   {
     "id": "lithium-carbonate-price",
@@ -43,11 +46,7 @@
     "source": "Benchmark Mineral Intelligence / Carbon Credits, Sep 24, 2026",
     "contested": false,
     "delta": "Down ~18% from the ~$24,086/tonne Aug 24 spike",
-    "deltaDetail": {
-      "value": -4256,
-      "direction": "down",
-      "period": "since Aug 24"
-    },
+    "deltaDetail": { "value": -4256, "direction": "down", "period": "since Aug 24" },
     "deltaNote": "Après le pic d'une seule séance du 24 août à environ 24 086 $/tonne (~160 500 ¥) sous l'effet de la demande de stockage d'énergie, le carbonate de lithium a cédé l'essentiel de ses gains, reculant d'environ 18 % pour atteindre ~19 830 $/tonne au 24 sept. 2026. Ce repli traduit la disparition de la prime liée aux perturbations d'approvisionnement de la mine Jianxiawo de CATL (plus grand gisement de lithium de Chine, à l'arrêt depuis la révocation d'un permis environnemental début août), ainsi que le ralentissement de la croissance de la demande de véhicules électriques à court terme.",
     "trend": "down",
     "lastUpdated": "2026-09-26"

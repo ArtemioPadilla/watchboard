@@ -6,22 +6,24 @@
     "color": "blue",
     "source": "UK Parliament / The National Archives",
     "contested": false,
-    "delta": "~1,099 years",
     "deltaNote": "De l'unification de l'Angleterre par Athelstan en 927 au 18 août 2026",
     "trend": "up",
-    "lastUpdated": "2026-08-18"
+    "lastUpdated": "2026-08-18",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "uk-population",
     "label": "Population du Royaume-Uni",
-    "value": "67.6 million",
+    "value": "69.5 million",
     "color": "blue",
-    "source": "Office for National Statistics (ONS), 2024",
+    "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "delta": "+0.7%",
-    "deltaNote": "Croissance démographique annuelle 2023–2024",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-22",
+    "deltaDetail": {"value":1.9,"direction":"up","period":"since 2026-04-25"}
   },
   {
     "id": "nhs-waiting-list",
@@ -41,17 +43,17 @@
     "label": "Inflation IPC du Royaume-Uni",
     "value": "3.6%",
     "color": "amber",
-    "source": "Office for National Statistics (ONS), October 2026",
+    "source": "Office for National Statistics (ONS), November 2026",
     "contested": false,
     "delta": "-7.5pp",
-    "deltaNote": "En baisse par rapport au pic de 11,1 % (oct. 2022) ; en hausse par rapport à 3,5 % en septembre 2026, un plus haut sur un an dû principalement aux prix des carburants",
+    "deltaNote": "En baisse par rapport au pic de 11,1 % (oct. 2022) ; inchangé par rapport à 3,6 % en octobre 2026 car la baisse des prix des carburants a compensé la hausse de l'alimentation et de l'habillement",
     "deltaDetail": {
       "value": 0.1,
       "direction": "up",
       "period": "1mo"
     },
     "trend": "up",
-    "lastUpdated": "2026-11-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "scotland-independence-polling",

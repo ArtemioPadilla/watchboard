@@ -1,19 +1,19 @@
 [
   {
     "id": "us-gdp-q1-2026-advance",
-    "label": "PIB des États-Unis, T3 2026 (estimation préliminaire)",
-    "value": "+3.4%",
+    "label": "PIB américain T3 2026 (deuxième estimation)",
+    "value": "+4.3%",
     "color": "green",
-    "source": "BEA GDP Advance Estimate, Q3 2026 (released October 29, 2026)",
+    "source": "BEA GDP Second Estimate, Q3 2026 (released November 25, 2026)",
     "contested": false,
-    "delta": "+1.2pp vs Q2 (+2.2%)",
-    "deltaNote": "29 OCT : PIB préliminaire du T3 à +3,4 % annualisé contre environ 3,2 % de consensus ; le T2 est désormais à +2,2 %. Prochaine révision le 25 nov. Précédent : deuxième estimation du T2 à +1,5 % (26 août).",
+    "delta": "+0.9pp vs advance estimate (+3.4%)",
+    "deltaNote": "25 NOV. : la deuxième estimation du T3 révisée à la hausse à +4,3 % en rythme annualisé contre +3,4 % en première estimation, grâce à l'investissement (logiciels) et aux dépenses en biens ; T2 +2,2 %. Troisième estimation attendue le 23 décembre.",
     "trend": "up",
-    "lastUpdated": "2026-10-29T12:30:00Z",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {
-      "value": 1.2,
+      "value": 0.9,
       "direction": "up",
-      "period": "since Q2 2026"
+      "period": "since advance estimate"
     }
   },
   {
@@ -78,7 +78,7 @@
     "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
   },
   {
@@ -89,7 +89,7 @@
     "source": "ECB deposit facility rate (ECB Data Portal), 2026-09-16",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-06-11"}
   },
   {
@@ -191,12 +191,12 @@
   {
     "id": "boj-policy-rate",
     "label": "Taux directeur de la BOJ",
-    "value": "1.25%",
+    "value": "1.50%",
     "color": "blue",
-    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
+    "source": "Bank of Japan decision via Al Jazeera, 2026-12-18",
     "contested": false,
-    "trend": "down",
+    "trend": "up",
     "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"}
   }
 ]

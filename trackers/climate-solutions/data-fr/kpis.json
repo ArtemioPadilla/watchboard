@@ -16,12 +16,12 @@
     "label": "Coût du solaire à l'échelle industrielle (LCOE)",
     "value": "$0.044/kWh",
     "color": "green",
-    "source": "IRENA Renewable Power Costs 2023",
+    "source": "IRENA Renewable Power Generation Costs in 2025 (via PV Tech)",
     "contested": false,
     "delta": "−89%",
     "deltaNote": "Baisse des coûts depuis 2010 (0,40 $/kWh)",
     "trend": "down",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "global-ev-share",
@@ -33,54 +33,59 @@
     "delta": "+5 pp",
     "deltaNote": "L'AIE a confirmé la vente de 20,2 M de VE en 2025 — 1 voiture neuve sur 4 dans le monde. Chine : ~55 % de part de VE ; Europe : 28 % ; États-Unis : ~10 %. Le parc mondial de VE évite désormais la consommation de 1,2 Mb/j de pétrole. Prévision 2026 : 23 M de VE (28 % de part).",
     "trend": "up",
-    "lastUpdated": "2026-05-21T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "clean-energy-investment",
     "label": "Investissement mondial dans l'énergie propre",
     "value": "$2.3 trillion",
     "color": "green",
-    "source": "BloombergNEF Energy Transition Investment Trends 2026",
+    "source": "BloombergNEF Energy Transition Investment Trends 2026 (Jan 26, 2026)",
     "contested": false,
-    "delta": "+10% vs 2024",
-    "deltaNote": "Record de 2 300 Md$ en 2025 — première fois au-delà de 2 300 Md$ ; plus du double des dépenses en combustibles fossiles",
+    "delta": "+8% vs 2024",
+    "deltaNote": "Record de 2 300 Md$ en 2025 ; l'investissement dans l'offre d'énergie propre a dépassé celui dans l'offre d'énergies fossiles pour la deuxième année",
     "trend": "up",
-    "lastUpdated": "2026-04-29T14:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "netzero-commitments",
     "label": "Pays dotés d'objectifs de neutralité carbone",
     "value": "140+",
     "color": "blue",
-    "source": "Energy & Climate Intelligence Unit (2024)",
+    "source": "Net Zero Tracker via Carbon Brief (May 2026): 140 of 198 countries",
     "contested": true,
     "contestNote": "De nombreux objectifs manquent de plans de mise en œuvre ou de législation crédibles",
     "trend": "up",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "india-nonfossil-power-share",
     "label": "Capacité installée d'électricité non fossile en Inde",
-    "value": ">50%",
+    "value": ">54%",
     "color": "green",
-    "source": "Government of India PIB / MNRE (May 2026)",
+    "source": "MNRE via Mercom (Jul 31, 2026 data)",
     "contested": false,
     "delta": "5 years early",
-    "deltaNote": "A dépassé l'objectif de 50 % de la NDC en mai 2026, cinq ans avant l'engagement de l'Accord de Paris pour 2030. Plus de 254 GW de capacité non fossile ; 55,3 GW ajoutés au cours de l'exercice 2025-26 (record d'ajout sur une seule année).",
+    "deltaNote": "A dépassé l'objectif de 50 % de la CDN en mai 2026, cinq ans avant l'engagement de 2030 de l'accord de Paris. 300,5 GW de capacité non fossile au 31 juil. 2026 sur environ 552 GW au total ; 55,3 GW ajoutés sur l'exercice 2025-26 (record d'ajout sur une seule année).",
     "trend": "up",
-    "lastUpdated": "2026-05-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "co2-captured-ccs",
     "label": "CO₂ capté par an (CSC + DAC)",
-    "value": "~50 MtCO₂/yr",
+    "value": "68 Mtpa capacity",
     "color": "amber",
-    "source": "IEA CCS Report 2023 / Global CCS Institute",
+    "source": "Global CCS Institute, Global Status of CCS 2026 (data at Jul 31, 2026)",
     "contested": false,
-    "delta": "+15%",
-    "deltaNote": "Toujours <1 % de ce qui sera nécessaire d'ici 2050 dans les scénarios de neutralité carbone",
+    "delta": "+6%",
+    "deltaDetail": {
+      "value": 4,
+      "direction": "up",
+      "period": "since GSR 2025 (64 Mtpa)"
+    },
+    "deltaNote": "Capacité de captage en service (113 projets), pas les tonnes réellement captées. Encore moins de 1 % de ce qui est nécessaire d'ici 2050 dans les scénarios de neutralité carbone",
     "trend": "up",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "amazon-deforestation",
@@ -99,12 +104,13 @@
     "label": "Stockage mondial par batteries déployé (2025)",
     "value": "112 GW / 307 GWh",
     "color": "green",
-    "source": "BloombergNEF Energy Storage Market Outlook 1H 2026",
+    "source": "BloombergNEF Energy Storage Market Outlook 1H 2026 (via pv magazine, May 11, 2026)",
     "contested": false,
     "delta": "+48% vs 2024",
     "deltaNote": "Le stockage d'énergie est entré dans l'« ère des 100 GW » en 2025. Le ratio solaire/stockage est passé de 56:1 (2016) à 6:1 (2025). BNEF prévoit 158 GW / 459 GWh installés en 2026 et 2,9 TW cumulés d'ici 2036.",
     "trend": "up",
-    "lastUpdated": "2026-05-21T00:00:00.000Z"
+    "lastUpdated": "2026-12-18",
+    "static": true
   },
   {
     "id": "wind-capacity-added-2024",
@@ -116,7 +122,8 @@
     "delta": "+36% vs 2024",
     "deltaNote": "2025 a pulvérisé le record de 2024 (117 GW) ; éolien + solaire = 96,8 % de toutes les nouvelles capacités renouvelables",
     "trend": "up",
-    "lastUpdated": "2026-04-20T12:30:00.000Z"
+    "lastUpdated": "2026-04-20T12:30:00.000Z",
+    "static": true
   },
   {
     "id": "renewables-share-global-electricity",
@@ -128,19 +135,25 @@
     "delta": "Overtook coal (33.0%)",
     "deltaNote": "Moyenne de l'année 2025 ; a dépassé le charbon à l'échelle mondiale pour la première fois depuis 1919. Jalon d'avril 2026 : l'éolien et le solaire seuls ont atteint 22 % de l'électricité mondiale contre 20 % pour le gaz — premier mois où l'éolien et le solaire combinés dépassent le gaz dans le monde (Ember, 22 mai 2026 ; 531 TWh contre 477 TWh). Juin 2026 : le solaire seul est devenu la première source d'électricité de l'UE avec 25 % (52 TWh) — premier mois où une source non fossile unique domine la production de l'UE (Ember, 14 juil. 2026).",
     "trend": "up",
-    "lastUpdated": "2026-07-14T00:00:00.000Z"
+    "lastUpdated": "2026-07-14T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "global-monthly-ev-sales-record",
     "label": "Record mondial de ventes mensuelles de VE",
-    "value": "2.0 million (June 2026)",
+    "value": "2.26 million (Nov 2026)",
     "color": "blue",
-    "source": "Rho Motion / Benchmark Mineral Intelligence (Jul 9, 2026)",
+    "source": "Benchmark Mineral Intelligence / Rho Motion (Dec 10, 2026)",
     "contested": false,
-    "delta": "+7% YoY",
-    "deltaNote": "Premier mois civil de l'histoire avec plus de 2 millions de VE vendus dans le monde. Premier semestre 2026 cumulé : 9,6 M, +27 % depuis le début de l'année. L'Europe a établi un record mensuel absolu (+31 % sur un an) ; l'Amérique du Nord a reculé depuis le début de l'année après l'expiration du crédit d'impôt fédéral américain sur les VE en sept. 2025.",
+    "delta": "+11% YoY",
+    "deltaDetail": {
+      "value": 11,
+      "direction": "up",
+      "period": "since Nov 2025"
+    },
+    "deltaNote": "Meilleur mois de 2026 (sept. 2,15 M, oct. 2,09 M, juin 2,0 M). Cumul 2026 : 19,9 M, +5 %. Europe +34 % sur un an à 550 000 ; Chine −6 % ; Amérique du Nord +22 %.",
     "trend": "up",
-    "lastUpdated": "2026-07-09T00:00:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "germany-solar-capacity-128gwp",

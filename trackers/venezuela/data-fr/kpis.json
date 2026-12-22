@@ -36,31 +36,28 @@
   {
     "id": "poverty-rate",
     "label": "Taux d'extrême pauvreté",
-    "value": "~65%",
+    "value": "~32% of households",
     "color": "red",
-    "source": "ENCOVI / Universidad Católica Andrés Bello (2023)",
+    "source": "ENCOVI 2025 / UCAB via La Patilla (May 7, 2026)",
     "contested": true,
-    "contestNote": "Le gouvernement conteste ces chiffres ; des enquêtes indépendantes montrent systématiquement 50 à 80 %",
+    "contestNote": "Le gouvernement conteste les chiffres ; le travail de terrain de l'ENCOVI 2025 (mars–juin 2025) précède la transition de 2026",
     "trend": "down",
-    "deltaNote": "En amélioration par rapport à ~80 % (2021) grâce à une dollarisation partielle",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "deltaNote": "En baisse par rapport à 36,5 % des ménages en 2024 ; 68 % des ménages en pauvreté monétaire totale",
+    "deltaDetail": { "value": -4.8, "direction": "down", "period": "vs 2024 (36.5%)" },
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "political-prisoners",
     "label": "Prisonniers politiques",
-    "value": "344 (Foro Penal, Sep 14 2026)",
+    "value": "<100 (Foro Penal, Dec 16 2026)",
     "color": "amber",
-    "source": "Foro Penal / El Diario (September 2026)",
+    "source": "Foro Penal / El Diario (Dec 16, 2026)",
     "contested": true,
-    "contestNote": "Foro Penal comptait 344 prisonniers politiques au 14 septembre (330 hommes, 14 femmes ; 200 civils, 144 militaires ; 153 condamnés, 191 sans condamnation ; 32 ressortissants étrangers) — contre 391 fin août, avec 7 libérations et 23 nouveaux ajouts à la liste sur la période. Cette libération porte le total des libérations depuis la détention de Maduro le 3 janvier à environ 1 046 et plus selon les décomptes gouvernementaux/de l'opposition. Le secrétaire d'État américain Rubio a qualifié les libérations de prisonniers d'« étape cruciale » vers la réconciliation ; des figures de l'opposition continuent d'exiger que tous les prisonniers restants soient libérés « sans exception, sans délai ».",
+    "contestNote": "Le directeur de Foro Penal, Alfredo Romero, a déclaré qu'un décompte préliminaire montre qu'il reste un peu moins de 100 prisonniers politiques, après que l'organisation a vérifié 225 libérations depuis le décret de grâce du 14 décembre ; elle en avait compté 319 au 8 décembre. Le gouvernement ne publie aucune liste officielle des bénéficiaires.",
     "trend": "down",
-    "delta": "−47 vs Aug 26 (391); 344 still detained per Foro Penal",
-    "deltaDetail": {
-      "value": -47,
-      "direction": "down",
-      "period": "since Aug 26"
-    },
-    "lastUpdated": "2026-09-18T00:00:00.000Z"
+    "delta": "−219 vs Dec 8 (319)",
+    "deltaDetail": { "value": -219, "direction": "down", "period": "since Dec 8" },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "gdp-decline",
@@ -70,7 +67,8 @@
     "source": "IMF / World Bank (2022)",
     "contested": false,
     "deltaNote": "Plus forte contraction économique en temps de paix de l'histoire moderne ; le T1 2026 montre un rebond d'environ 23 % en glissement annuel",
-    "lastUpdated": "2026-05-04T00:00:00Z"
+    "lastUpdated": "2026-05-04T00:00:00Z",
+    "static": true
   },
   {
     "id": "remittances",
@@ -87,13 +85,13 @@
   {
     "id": "minimum-wage",
     "label": "Salaire minimum mensuel",
-    "value": "$5.50",
+    "value": "Bs 130 (~$0.14)",
     "color": "amber",
-    "source": "BCV / Datanálisis (2024)",
+    "source": "La Patilla (Dec 4, 2026)",
     "contested": false,
-    "deltaNote": "Salaire nominal en bolivars ; la plupart des travailleurs dépendent des envois de fonds en dollars",
-    "trend": "up",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "deltaNote": "Salaire légal inchangé depuis mars 2022 ; salaire nominal en bolívars, la plupart des travailleurs dépendent de primes en dollars et de transferts de fonds",
+    "trend": "stable",
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "earthquake-death-toll",

@@ -34,19 +34,19 @@
   {
     "id": "russian-military-casualties",
     "label": "Pertes militaires russes estimées (tués + blessés)",
-    "value": "~1,678,639",
+    "value": "~1,698,574",
     "color": "amber",
-    "source": "Ukrainian General Staff via mod.gov.ua (as of Dec 10, 2026)",
+    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
     "contested": true,
-    "contestNote": "Le ministère russe de la Défense ne publie aucun chiffre ; des estimations russes indépendantes suggèrent 100 000 à 200 000 tués ; les chiffres britanniques/ukrainiens sont plus élevés. État-major ukrainien : environ 1 678 639 au 10 déc. 2026 (+2 274 sur ces 24 h). Zelensky (11 août) : la Russie a subi environ 225 500 pertes rien qu'en 2026 (131 000 tués, 93 000 blessés) contre seulement environ 221 000 recrutés — les pertes dépassent désormais le recrutement, alimentant les analyses d'une prochaine vague de mobilisation. Kyiv Independent : juillet 2026 a été le mois le plus coûteux de l'année pour la Russie (plus de 42 000). Les recherches indépendantes de Mediazona/Meduza ont confirmé la mort de plus de 352 000 hommes russes âgés de 18 à 59 ans via des sources publiques — un chiffre considéré comme une sous-estimation importante. MIVD néerlandais (avril 2026) : environ 1,2 million de pertes russes définitives, dont plus de 500 000 morts.",
-    "delta": "+2,274 in latest 24h (Dec 10, 2026)",
+    "contestNote": "Le ministère russe de la Défense ne publie pas de chiffres ; des estimations russes indépendantes suggèrent 100 000–200 000 tués ; les chiffres britanniques/ukrainiens sont plus élevés. État-major ukrainien : environ 1 686 822 au 14 déc. 2026 (+2 711 sur ces 24 h). Zelensky (11 août) : la Russie a subi environ 225 500 pertes rien qu'en 2026 (131 000 tués, 93 000 blessés) contre seulement environ 221 000 recrutés — les pertes dépassent désormais les recrutements, alimentant les évaluations d'une prochaine vague de mobilisation. Kyiv Independent : juillet 2026 a été le mois le plus coûteux de l'année pour la Russie (plus de 42 000). Les recherches indépendantes de Mediazona/Meduza ont confirmé plus de 352 000 hommes russes âgés de 18 à 59 ans tués d'après des registres publics — considéré comme un net sous-comptage. MIVD néerlandais (avril 2026) : environ 1,2 million de pertes russes définitives, dont plus de 500 000 morts.",
+    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
     "deltaDetail": {
-      "value": 2274,
+      "value": 1950,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-12"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "ukrainian-civilian-deaths",
@@ -58,7 +58,7 @@
     "contestNote": "Le chiffre de l'ONU de 17 994 tués et 57 854 blessés depuis le 24 févr. 2022 correspond aux victimes confirmées et documentées ; le bilan réel est estimé nettement plus élevé. Janv.–oct. 2026 : 2 957 tués, 17 218 blessés, soit 63 % de plus que la même période de 2025. Juillet 2026 a été le mois le plus meurtrier (448 tués, chiffre révisé).",
     "delta": "+1,120 since Aug 14, 2026 figure",
     "trend": "up",
-    "lastUpdated": "2026-12-15",
+    "lastUpdated": "2026-12-19",
     "deltaDetail": {
       "value": 1120,
       "direction": "up",
@@ -68,13 +68,13 @@
   {
     "id": "ukrainians-displaced",
     "label": "Ukrainiens déplacés par la guerre",
-    "value": "~10 million",
+    "value": "~9.4 million",
     "color": "amber",
-    "source": "UNHCR / IOM",
+    "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
     "contested": false,
-    "deltaNote": "Plus de 6 millions de réfugiés à l'étranger ; plus de 4 millions de déplacés internes",
+    "deltaNote": "5,7 M à l'étranger (dernière estimation) ; 3,7 M de déplacés internes",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "western-aid-total",
@@ -97,18 +97,24 @@
     "contested": false,
     "deltaNote": "Rebond après l'effondrement de -29 % en 2022 ; la guerre en cours limite une croissance durable",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "reconstruction-cost",
     "label": "Coût estimé de la reconstruction de l'Ukraine",
-    "value": "$524B",
+    "value": "$588B",
     "color": "amber",
-    "source": "World Bank – Ukraine Rapid Damage Assessment 2024",
+    "source": "World Bank / UN / EU / Ukraine govt – RDNA5 (Feb 23, 2026; needs 2026–2035, as of Dec 31, 2025)",
     "contested": true,
     "contestNote": "Les estimations du gouvernement ukrainien dépassent 750 Md$ en incluant les futurs coûts de sécurité ; augmente chaque année de guerre",
-    "delta": "+$100B from 2023 estimate",
+    "delta": "+$64B from RDNA4",
+    "deltaDetail": {
+      "value": 64,
+      "direction": "up",
+      "period": "since RDNA4 (Feb 2025)"
+    },
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   }
 ]

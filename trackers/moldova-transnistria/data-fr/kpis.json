@@ -24,7 +24,8 @@
       "direction": "up",
       "period": "since Sep 24"
     },
-    "lastUpdated": "2026-09-27T14:00:00.000Z"
+    "lastUpdated": "2026-09-27T14:00:00.000Z",
+    "static": true
   },
   {
     "id": "kpi-border-crossings-struck",
@@ -45,12 +46,17 @@
   {
     "id": "kpi-romania-drones-downed-2026",
     "label": "Drones abattus au-dessus de la Roumanie (total 2026)",
-    "value": "4",
+    "value": "6",
     "color": "amber",
-    "source": "Romanian Ministry of National Defence",
+    "source": "Romanian Ministry of National Defence via Agerpres (Oct 19, 2026); unchanged at Dec 2 per Liga",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 16"
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-ogrf-troop-strength",
@@ -66,35 +72,46 @@
   {
     "id": "kpi-cobasna-depot-tonnage",
     "label": "Stock du dépôt de munitions de Cobasna",
-    "value": "~19,000-22,000 tonnes",
+    "value": "~14,000 tonnes (gross)",
     "color": "amber",
-    "source": "Balkan Insight / regional security analysts",
+    "source": "Moldpres citing AIM director Radu Cîșleanu / SIS-AIM report (Aug 21, 2026)",
     "contested": true,
-    "contestNote": "Aucune inspection indépendante récente ; les estimations varient selon les sources.",
+    "contestNote": "Pas d'inspection indépendante récente ; les estimations varient selon les sources. Les chiffres plus anciens étaient d'environ 19 000–22 000 tonnes ; SIS/AIM situent la masse explosive nette à environ 2 800 tonnes.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": {
+      "value": -5000,
+      "direction": "down",
+      "period": "vs prior ~19,000 estimate"
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-eu-clusters-opened",
     "label": "Groupes de négociation d'adhésion à l'UE ouverts",
-    "value": "2 of 6",
+    "value": "All clusters open",
     "color": "green",
-    "source": "Council of the European Union",
+    "source": "Euronews, Dec 18, 2026",
     "contested": false,
-    "trend": "stable",
-    "delta": "Sep 9: Hungary did not extend its Ukraine veto to Moldova's cluster 3, opening a possible procedural path to decouple the two tracks; no formal cluster-opening ceremony confirmed yet, and Ukraine's parallel cluster remains blocked",
-    "lastUpdated": "2026-09-10T00:00:00.000Z"
+    "trend": "up",
+    "delta": "Hungary lifted its veto; the last two clusters were marked open on Dec 18",
+    "deltaDetail": {
+      "value": 0,
+      "direction": "up",
+      "period": "since Sep 10"
+    },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-pas-election-margin",
     "label": "Majorité parlementaire du PAS (élections de sept. 2025)",
     "value": "50.2% / 55 seats",
     "color": "green",
-    "source": "OSW Centre for Eastern Studies",
+    "source": "International IDEA Democracy Tracker (Sep 2025 result, confirmed Dec 2026)",
     "contested": true,
     "contestNote": "Résultat certifié par la CEC moldave ; le chef du Bloc patriotique, Igor Dodon, conteste sa légitimité sans le soutien d'observateurs internationaux.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19",
+    "static": true
   },
   {
     "id": "kpi-electricity-cuciurgan-share",
@@ -117,7 +134,7 @@
     "contestNote": "La Moldavie n'a autorisé que le bureau de vote de l'ambassade de Russie à Chisinau ; la Russie et les autorités transnistriennes ont ouvert 17 bureaux supplémentaires (15 adresses divulguées) dans 8 villes sans le consentement de Chisinau pour les élections à la Douma d'État du 18 au 20 sept.",
     "trend": "up",
     "delta": "Voting closed Sep 20 after more than 21,000 people voted by midday; Romania's Foreign Ministry formally condemned the vote on Sep 19 as a violation of Moldovan sovereignty, while Russian MFA spokeswoman Maria Zakharova told Chisinau to stop actions 'against democracy, international law and common sense'. Final official turnout not yet published.",
-    "lastUpdated": "2026-09-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-citizenship-applications-filed",

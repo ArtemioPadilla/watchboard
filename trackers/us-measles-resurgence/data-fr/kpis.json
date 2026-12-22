@@ -2,20 +2,20 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "Cas de rougeole confirmés en 2026 (États-Unis)",
-    "value": "6,943",
+    "value": "9,210",
     "color": "red",
-    "source": "CDC via Contagion Live, Dec 4, 2026 update (data through Dec 3)",
+    "source": "CDC measles data page, Dec 18, 2026 update (data through Dec 17)",
     "contested": true,
     "contestNote": "Le CDC ne publie que les cas confirmés en laboratoire à une date limite hebdomadaire ; les tableaux de bord des États et les trackers indépendants affichent souvent des chiffres plus élevés.",
-    "delta": "+904",
-    "deltaNote": "contre 6 039 lors de la mise à jour précédente (période de neuf jours)",
+    "delta": "+2,267",
+    "deltaNote": "contre 6 943 dans la mise à jour du 4 déc.",
     "deltaDetail": {
-      "value": 904,
+      "value": 2267,
       "direction": "up",
-      "period": "since Nov 24"
+      "period": "since Dec 4"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-06T23:00:00.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-2025-national-cases",
@@ -25,45 +25,46 @@
     "source": "CDC year-end 2025 measles data",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "lastUpdated": "2026-08-20T04:28:03Z",
+    "static": true
   },
   {
     "id": "kpi-states-affected",
     "label": "Juridictions avec des cas en 2026",
     "value": "47",
     "color": "amber",
-    "source": "CDC measles case count dashboard, Nov 6, 2026 update",
+    "source": "CDC measles data page, Dec 18, 2026 update",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-11-07T18:36:52.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-outbreak-associated-share",
     "label": "Cas liés à des foyers épidémiques (2026)",
     "value": "96%",
     "color": "red",
-    "source": "CDC via Contagion Live, Nov 13, 2026 (5,216 of 5,412)",
+    "source": "CDC measles data page, Dec 18, 2026 (8,868 of 9,210)",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-11-21T20:30:56.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-deaths-total",
     "label": "Décès confirmés dus à la rougeole",
-    "value": "CDC: 17 (now matches state counts)",
+    "value": "CDC: 22",
     "color": "red",
-    "source": "STAT News (AP), Dec 11, 2026: CDC adopts state-style death definition",
+    "source": "CDC measles data page, Dec 18, 2026 update; Reuters Dec 18",
     "contested": true,
-    "contestNote": "La Pennsylvanie utilise une classification large de « lié à la rougeole » (test positif quelle que soit la cause immédiate). Le coroner du comté de Lancaster a jugé le 9 sept. qu'un seul des 2 premiers décès en Pennsylvanie avait été directement causé par la rougeole. Le décompte fédéral du CDC exclut les nourrissons de Pennsylvanie sur instruction du secrétaire à la Santé Kennedy.",
-    "delta": "+4 CDC",
-    "deltaNote": "Le CDC est passé de 13 à 17 le 11 déc. après avoir adopté la définition du CSTE",
+    "contestNote": "La Pennsylvanie utilise une classification large de décès « associés à la rougeole » (test positif quelle que soit la cause immédiate). Le médecin légiste du comté de Lancaster a conclu le 9 sept. que seul 1 des 2 premiers décès de Pennsylvanie était directement causé par la rougeole. Le CDC a adopté une définition de décès de type étatique le 11 déc.",
+    "delta": "+5 CDC",
+    "deltaNote": "Le CDC est passé de 17 (11 déc.) à 22 (18 déc.)",
     "deltaDetail": {
-      "value": 4,
+      "value": 5,
       "direction": "up",
-      "period": "Dec 11 update"
+      "period": "7d"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-11"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",

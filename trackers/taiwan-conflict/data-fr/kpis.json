@@ -9,7 +9,8 @@
     "delta": "+79%",
     "deltaNote": "Sur un an, par rapport à 2021",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-03-22T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "median-line-days-2024",
@@ -22,7 +23,8 @@
     "delta": "+42 days",
     "deltaNote": "contre 271 jours en 2023",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-03-22T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "pla-sorties-2024",
@@ -33,7 +35,8 @@
     "contested": true,
     "contestNote": "La RPC ne publie pas de données sur les sorties ; les chiffres du ministère de la Défense de Taïwan ne sont pas vérifiés par l'APL",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-03-22T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "taiwan-defense-budget-2026",
@@ -50,15 +53,20 @@
   {
     "id": "tsmc-foundry-share",
     "label": "Part de TSMC dans la fonderie mondiale",
-    "value": "~72%",
+    "value": "~74%",
     "color": "green",
-    "source": "Focus Taiwan / TSMC Q2 2025",
+    "source": "TrendForce (Dec 10, 2026) / Q3 2026",
     "contested": false,
     "contestNote": "92 % de part des puces logiques avancées (< 7 nm)",
-    "delta": "+1.8%",
-    "deltaNote": "contre 70,2 % au T2 2025",
+    "delta": "+1.5 pts",
+    "deltaNote": "contre 72,5 % au T2 2026 (TrendForce)",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-17",
+    "deltaDetail": {
+      "value": 1.5,
+      "direction": "up",
+      "period": "since Q2 2026"
+    }
   },
   {
     "id": "us-arms-sales-total",
@@ -81,7 +89,8 @@
     "contested": true,
     "contestNote": "Les chiffres de la RPC diffèrent ; le décompte du ministère de la Défense de Taïwan inclut les garde-côtes",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-03-22T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "ballistic-missiles-aug2022",
@@ -92,7 +101,8 @@
     "contested": false,
     "contestNote": "2 fois plus que lors de la troisième crise du détroit de Taïwan de 1995-1996",
     "trend": "stable",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-03-22T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "pla-resumption-jul2026",
@@ -110,7 +120,8 @@
       "value": -8,
       "direction": "down",
       "period": "since Sep 23"
-    }
+    },
+    "static": true
   },
   {
     "id": "taiwan-defense-budget-2027",
@@ -123,18 +134,19 @@
     "delta": "+18% YoY",
     "deltaNote": "Annoncé par le président Lai le 17 août, formellement approuvé par le cabinet le 20 août ; 3,93 % du PIB (projection 2026) ou 3,01 % (projection 2027) ; transmis au Yuan législatif pour examen d'ici fin août. Fait partie de l'objectif de Lai de 5 % du PIB d'ici 2030.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-17",
+    "static": true
   },
   {
     "id": "us-intel-2027-invasion-assessment",
     "label": "Évaluation du renseignement américain sur une invasion en 2027",
     "value": "No imminent plan",
     "color": "amber",
-    "source": "US Intelligence Community Annual Threat Report 2026",
+    "source": "US Intelligence Community Annual Threat Report 2026 (Mar 18, 2026; confirmed by USNI News / Al Jazeera)",
     "contested": true,
     "contestNote": "Estime que la Chine cherche à obtenir le contrôle « sans recours à la force » à court terme ; n'évalue pas le risque comme nul. Le jalon de capacité de l'APL est toujours attendu en 2027.",
     "trend": "stable",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-17"
   },
   {
     "id": "taiwan-drone-budget-legislative-outcome-aug2026",
@@ -147,6 +159,7 @@
     "delta": "vs. NT$210B / 210,000-drone special budget sought by the Cabinet",
     "deltaNote": "La majorité d'opposition KMT/TPP a adopté son propre projet de loi finançant les drones via le budget annuel ordinaire (27 août) ; le cabinet le contresignerait et intégrerait le financement au budget supplémentaire de cette année plutôt que de pousser sa propre dotation spéciale (29 août)",
     "trend": "stable",
-    "lastUpdated": "2026-08-29T00:00:00.000Z"
+    "lastUpdated": "2026-08-29T00:00:00.000Z",
+    "static": true
   }
 ]
