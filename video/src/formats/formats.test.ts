@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { camBox, clipRing, DETAIL_SCALE, orient, regionsFor, simplify } from './geo-crop';
 import { BRIEF_TIMING, briefTimeline, CAPTION_RULES, captionChunks, captionWindows, DEEP_TIMING, deepTimeline, estimateSegment, framesOf, FPS, SILENT_CPS, spreadWords, VOICE_SPEED } from './timing';
-import { dateWords, dropOutletAttribution, placeOfEvent, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
+import { dateWords, dropOutletAttribution, placeOfEvent, shortHeadline, styleProblem, toKpi, trimTo, ungrounded } from './judge';
 import { COUNTRY_FRAME_MAX_DEG, countryAt, featureByName, isWater, MIN_SCALE, POINT_CONTEXT_DEG, scaleForRadius, storyCam, worldName } from './places';
 import { labelBox, layoutLabels } from './labels';
 import { BEAT, beatTime, camAt, contextCam, detailCover, keysThrough, regionUnder } from './camera';
@@ -376,6 +376,19 @@ describe('judge helpers', () => {
     const status = toKpi({ id: 'e', label: 'Status', value: '3 of 5' });
     expect(status.value).toBe('3 of 5');
     expect(status.num).toBeUndefined();
+  });
+});
+
+describe('trimTo', () => {
+  const scenes = [['hook', 170], ['where', 170], ['timeline', 244], ['numbers', 156], ['quote', 167], ['caveat', 194], ['next', 58]].map(([kind, n]) => ({ kind: kind as string, say: 'x'.repeat(n as number) }));
+  it('takes out the quote of the 2026-12-22 script (1,159 characters) and nothing else', () => {
+    expect(trimTo(scenes, 1150).map(([i]) => scenes[i].kind)).toEqual(['quote']);
+    expect(trimTo(scenes, 1200)).toEqual([]);
+  });
+  it('never takes the hook, the map, the timeline or the caveat', () => {
+    const left = [...scenes];
+    for (const [i] of trimTo(scenes, 10)) left.splice(i, 1);
+    expect(left.map((s) => s.kind)).toEqual(['hook', 'where', 'timeline', 'caveat']);
   });
 });
 

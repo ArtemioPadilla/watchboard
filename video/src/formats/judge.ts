@@ -250,6 +250,24 @@ const ORDER: DeepScene['kind'][] = ['hook', 'where', 'timeline', 'numbers', 'quo
 
 export const DEEP_OUTRO = 'Follow this story, with every source, on watchboard dot dev.';
 
+/** What a deep dive can lose when it runs long, first to go first. */
+const TRIM: DeepScriptScene['kind'][] = ['quote', 'list', 'numbers', 'next'];
+
+/** The scenes to take out, one at a time and in order, for the narration to fit; each index is into the list left by the ones before. */
+export function trimTo(scenes: readonly { kind: string; say: string }[], max: number): [number, string][] {
+  const left = [...scenes];
+  const out: [number, string][] = [];
+  for (const kind of TRIM) {
+    const total = left.reduce((n, s) => n + s.say.length, 0);
+    if (total <= max) break;
+    const i = left.findIndex((s) => s.kind === kind);
+    if (i < 0) continue;
+    left.splice(i, 1);
+    out.push([i, `left out, the narration was ${total} characters (> ${max})`]);
+  }
+  return out;
+}
+
 export function deepGrounding(ctx: DeepContext): string {
   return [
     ctx.trackerName,
@@ -485,6 +503,8 @@ export function judgeDeep(ctx: DeepContext, raw: unknown, world: FeatureCollecti
   }
   for (const k of REQUIRED) if (!kept.some((s) => s.kind === k) && !problems.some((p) => p.startsWith(`${k}:`))) problems.push(`${k}: missing`);
   if (!kept.some((s) => s.kind === 'where' || s.kind === 'timeline')) problems.push('neither a "where" nor a timeline scene survived');
+  // Too long loses an optional scene, not the day's video: on 2026-12-22 nine characters too many rejected one.
+  for (const [i, why] of trimTo(kept, DEEP_LIMITS.totalMax)) dropped.push(`${kept.splice(i, 1)[0].kind}: ${why}`);
   const total = kept.reduce((n, s) => n + s.say.length, 0);
   if (total < DEEP_LIMITS.totalMin) problems.push(`narration is ${total} characters (< ${DEEP_LIMITS.totalMin})`);
   if (total > DEEP_LIMITS.totalMax) problems.push(`narration is ${total} characters (> ${DEEP_LIMITS.totalMax})`);
