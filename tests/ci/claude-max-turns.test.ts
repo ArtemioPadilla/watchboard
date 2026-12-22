@@ -66,6 +66,7 @@ const STEP_KINDS: Record<string, Kind> = {
   'update-data.yml#finalize#fix_agent': 'agent',
   'update-data.yml#finalize#social': 'writer',
   'video-formats.yml#video#script': 'writer',
+  'video-formats.yml#video#translate': 'writer',
 };
 
 /** Known gaps in files another change owns; warned, not failed. Empty: keep it so. */

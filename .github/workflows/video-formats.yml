@@ -18,8 +18,17 @@ name: Video formats (brief + deep dive)
 # The legacy breaking brief (daily-video.yml, job `video`) runs only while the
 # repo variable VIDEO_FORMAT is `legacy`; this workflow publishes unless it is.
 # The progress brief (daily-video.yml, job `video-progress`) is unchanged.
-# English channels only: the Spanish cut waits for the separate Spanish
-# channels (docs/runbooks/secrets-and-variables.md, Canales en español).
+#
+# Before anything is posted, `cli.ts check` measures the finished video (text
+# cut off, overlapping, under the apps' buttons or unreadable; black
+# stretches; loudness; silent voice). A video that fails is kept as an
+# artifact, not published, and the private ops chat is told.
+#
+# The Spanish cut (localize.ts) is a translation of the judged English plan
+# with its own voice. It is made only while a SEPARATE Spanish channel exists
+# (docs/runbooks/secrets-and-variables.md, Canales en español) and goes only
+# there; the English channels never get it. Instagram and Facebook stay off
+# until META_PAGE_ACCESS_TOKEN exists.
 
 on:
   schedule:
@@ -46,6 +55,10 @@ on:
         description: 'Render and upload the videos as artifacts, post nothing, commit nothing'
         type: boolean
         default: true
+      spanish:
+        description: 'Also make the Spanish cut in a dry run (artifact only), with or without Spanish channels'
+        type: boolean
+        default: false
 
 # The video job declares its own write; the script step passes the job's
 # token to claude-code-action (github_token), so no OIDC exchange.
@@ -269,6 +282,59 @@ jobs:
             bash scripts/ci/ops-alert.sh "🎬 The ${FORMAT} video was not made: ${reason} (see the run's summary)."
           fi
 
+      # Made for the SEPARATE Spanish channels only: without one, no session is
+      # spent on a cut nobody receives. A dry run can ask for it as an artifact.
+      - name: Is there a Spanish cut to make
+        id: es
+        if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        env:
+          HAS_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES != '' || (secrets.BLUESKY_HANDLE_ES != '' && secrets.BLUESKY_PASSWORD_ES != '') }}
+          ASKED: ${{ inputs.spanish }}
+        run: |
+          if [ "$PUBLISH" = "true" ] && [ "$HAS_ES" != "true" ]; then
+            echo "::warning::No Spanish channel configured (TELEGRAM_CHANNEL_ID_ES, or BLUESKY_HANDLE_ES + BLUESKY_PASSWORD_ES) — no Spanish cut is made or posted (setup: docs/runbooks/secrets-and-variables.md, Canales en español)"
+          fi
+          if { [ "$PUBLISH" = "true" ] && [ "$HAS_ES" = "true" ]; } || { [ "$PUBLISH" != "true" ] && [ "$ASKED" = "true" ]; }; then
+            (cd video && npx tsx src/formats/cli.ts es-request)
+            bash scripts/ci/set-output-file.sh rules video/output/formats/es-prompt.txt
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Snapshot before the translator
+        id: confine_es
+        if: steps.es.outputs.on == 'true'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-es.json" --allow video/output/formats/es-strings.json
+
+      # Translates a list of strings the judge already passed; localize.ts
+      # checks every one. No translation = no Spanish cut, never a red job.
+      - name: Translate the script (Claude)
+        id: translate
+        if: steps.es.outputs.on == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: >-
+            --allowedTools "Read,Edit(/video/output/formats/es-strings.json)"
+            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+          prompt: |
+            Translate the text of a Watchboard video. Work alone: no sub-agents or background tasks, and read no file other than the request file named below.
+
+            ${{ steps.es.outputs.rules }}
+
+      - name: Confine the translator's writes
+        if: ${{ !cancelled() && steps.confine_es.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine_es.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_es.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-es.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-es.json.mjs" check --state "$RUNNER_TEMP/confine-es.json" --sha "$CONFINE_SHA" --allow video/output/formats/es-strings.json
+
       - name: Restore pinned maps and voice model
         if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -311,6 +377,29 @@ jobs:
           npx tsx src/formats/cli.ts publish-data --out output/formats/post-data.json
           echo "VIDEO_FILE=video/output/watchboard-${FORMAT}-${DATE}.mp4" >> "$GITHUB_ENV"
 
+      # Nobody watches these videos before they go out: this step is that look
+      # (video/src/formats/qa.ts). A failed check stops the posting steps, not
+      # the artifact, so the video can be seen.
+      - name: Check the video
+        id: qa
+        if: steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          if (cd video && npx tsx src/formats/cli.ts check --in "../${VIDEO_FILE}" --name "${FORMAT} check"); then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ok=false" >> "$GITHUB_OUTPUT"
+          echo "::error::The ${FORMAT} video failed its check and is not published — see the summary; the video is in the run's artifact."
+          if [ "$PUBLISH" = "true" ]; then
+            why=$(grep -m 2 '❌ [a-z]' video/output/formats/qa.md | cut -c 1-200 || true)
+            bash scripts/ci/ops-alert.sh "🎬 The ${FORMAT} video was made but not published: it failed its check.
+          ${why:-the check itself did not finish}"
+          fi
+
       - name: Upload the video and its working files
         if: steps.plan.outputs.skip != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -324,7 +413,7 @@ jobs:
           retention-days: 30
 
       - name: Caption
-        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true' && steps.qa.outputs.ok == 'true'
         env:
           DATE: ${{ steps.date.outputs.date }}
         run: |
@@ -333,17 +422,38 @@ jobs:
             --out /tmp/telegram-caption.txt \
             || echo "::warning::Caption builder failed — the Telegram post falls back to its default caption"
 
+      # Instagram Reels and the Facebook Page take the file from a public URL.
+      # A no-op until META_PAGE_ACCESS_TOKEN exists (#234).
+      - name: Host the video for Meta (release asset)
+        id: host_video
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true' && steps.qa.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$META_PAGE_ACCESS_TOKEN" ]; then
+            echo "Meta not configured — no public hosting needed"
+            exit 0
+          fi
+          URL=$(npx tsx scripts/ci/host-release-asset.ts --file "$VIDEO_FILE" --tag daily-video --keep 14)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
       # Exits 2 when an enabled platform did not get the video (record still
       # saved, a re-run retries only the missing ones); the gate below turns
       # the job red.
       - name: Post to social media
         id: social_post
-        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true' && steps.qa.outputs.ok == 'true'
         continue-on-error: true
         env:
           VIDEO_DATA_PATH: video/output/formats/post-data.json
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+          META_FB_PAGE_ID: ${{ vars.META_FB_PAGE_ID }}
+          META_VIDEO_URL: ${{ steps.host_video.outputs.url }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           # ops-alert.sh: PRIVATE ops chat only (refuses if equal to the channel).
@@ -359,7 +469,7 @@ jobs:
       # Exit 1 = rejected (nothing public); 2 = may be public — do not re-run.
       - name: Post to Telegram
         id: telegram
-        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true' && steps.qa.outputs.ok == 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -378,9 +488,84 @@ jobs:
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           exit $rc
 
+      # After the English posts, so nothing here can delay or stop them, and
+      # before the commit, which carries the Spanish entries of the record too.
+      # Time-boxed: the commit must still happen.
+      - name: Make the Spanish cut
+        id: es_cut
+        if: steps.es.outputs.on == 'true' && steps.translate.outcome == 'success' && steps.qa.outputs.ok == 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          DATE: ${{ steps.date.outputs.date }}
+        run: |
+          cd video
+          cli() { npx tsx src/formats/cli.ts "$@"; }
+          rc=0
+          cli localize --out output/formats-es || rc=$?
+          if [ -f output/formats-es/localize.md ]; then cat output/formats-es/localize.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$rc" -eq 78 ]; then
+            echo "::warning::No Spanish cut of the ${FORMAT} today (see the summary)"
+            exit 0
+          fi
+          [ "$rc" -eq 0 ] || exit "$rc"
+          OUT="output/watchboard-${FORMAT}-${DATE}-es.mp4"
+          KOKORO_PYTHON="$(command -v python)" cli voice --dir output/formats-es
+          RENDER_CONCURRENCY=100% cli render --dir output/formats-es --out output/formats-es/raw.mp4
+          cli finish --dir output/formats-es --in output/formats-es/raw.mp4 --out "$OUT" --name "${FORMAT} (es)"
+          cli check --dir output/formats-es --in "$OUT" --name "${FORMAT} (es) check"
+          cli publish-data --dir output/formats-es --out output/formats-es/post-data.json
+          echo "file=video/${OUT}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the Spanish cut
+        if: ${{ !cancelled() && steps.es.outputs.on == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: video-${{ matrix.format }}-es-${{ github.run_id }}
+          path: |
+            video/output/watchboard-${{ matrix.format }}-*-es.mp4
+            video/output/formats/es-*.json
+            video/output/formats-es/*.json
+            video/output/formats-es/*.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      # The Spanish Bluesky account and the Spanish Telegram channel, and only
+      # those: post-video-social.ts --lang es and --channel es refuse a Spanish
+      # id equal to an English one. Each records what it posted.
+      - name: Post the Spanish cut to the Spanish channels
+        id: post_es
+        if: env.PUBLISH == 'true' && steps.es_cut.outputs.file != ''
+        continue-on-error: true
+        env:
+          VIDEO_DATA_PATH: video/output/formats-es/post-data.json
+          ES_FILE: ${{ steps.es_cut.outputs.file }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # TELEGRAM_CHANNEL_ID only for the guard that refuses a Spanish channel equal to it.
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          DATE: ${{ steps.date.outputs.date }}
+        run: |
+          CAP=/tmp/telegram-caption-es.txt
+          npx tsx scripts/lib/video-caption.ts --kind "$CAPTION_KIND" --lang es --data "$VIDEO_DATA_PATH" --date "$DATE" --out "$CAP"
+          rc=0
+          npx tsx scripts/post-video-social.ts "$ES_FILE" --lang es || rc=$?
+          trc=0
+          npx tsx scripts/telegram-video-post.ts "$ES_FILE" \
+            --record "public/_social/${RECORD_PREFIX}${DATE}.json" \
+            --caption-file "$CAP" --channel es || trc=$?
+          if [ "$rc" -ne 0 ] || [ "$trc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ The Spanish ${FORMAT} video was not posted to every Spanish channel (bluesky-es exit ${rc}, telegram-es exit ${trc})."
+            exit 1
+          fi
+
       - name: Commit the post record and the daily log
         id: commit_state
-        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true'
+        if: env.PUBLISH == 'true' && steps.plan.outputs.skip != 'true' && steps.judge.outputs.skip != 'true' && steps.qa.outputs.ok == 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -416,8 +601,23 @@ jobs:
           SOCIAL: ${{ steps.social_post.outcome }}
           TELEGRAM: ${{ steps.telegram.outcome }}
           COMMIT: ${{ steps.commit_state.outcome }}
+          QA: ${{ steps.qa.outputs.ok }}
+          ES_CUT: ${{ steps.es_cut.outcome }}
+          ES_POST: ${{ steps.post_es.outcome }}
         run: |
           failed=0
+          if [ "$QA" = "false" ]; then
+            echo "::error::The video failed its check — see 'Check the video'. Nothing was published."
+            failed=1
+          fi
+          if [ "$ES_CUT" = "failure" ]; then
+            echo "::error::The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected."
+            failed=1
+          fi
+          if [ "$ES_POST" = "failure" ]; then
+            echo "::error::The Spanish cut did not reach every Spanish channel — see 'Post the Spanish cut to the Spanish channels'."
+            failed=1
+          fi
           if [ "$COMMIT" = "failure" ]; then
             echo "::error::DO NOT RE-RUN — the post record or the daily log did not reach main (see 'Commit the post record and the daily log'); the video is already public."
             failed=1

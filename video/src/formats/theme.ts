@@ -33,9 +33,9 @@ export const C = {
   paperInk: '#14161A',
 };
 
-export const TIER: Record<number, {color: string; label: string}> = {
-  1: {color: '#3DD68C', label: 'OFFICIAL'},
-  2: {color: '#4C8DFF', label: 'MAJOR OUTLET'},
-  3: {color: '#FFB224', label: 'INSTITUTIONAL'},
-  4: {color: '#8D97A8', label: 'UNVERIFIED'},
+export const TIER: Record<number, {color: string}> = {
+  1: {color: '#3DD68C'},
+  2: {color: '#4C8DFF'},
+  3: {color: '#FFB224'},
+  4: {color: '#8D97A8'},
 };

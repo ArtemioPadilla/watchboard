@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SocialEngagementFileSchema, type SocialEngagementFile } from '../../src/lib/schemas';
+import { loadVideoRecords, newBriefDays } from './social-engagement';
 import {
   classifyFeed, classifyPost, aggregateBluesky, aggregateTelegram, applyUtm, utmTarget, weeklyHighlights,
   mergeWithPrevious, buildWeeklySummary, excerpt, alertSentAt, weeksBetween, windowStartOf, mondayOf,
@@ -292,5 +293,17 @@ describe('telegramMembersSource (2026-12-19: "ok" after a failed read)', () => {
     expect(telegramMembersSource(6, 'ok')).toBe('ok (audience.json)');
     expect(telegramMembersSource(6, 'error: TypeError: fetch failed')).toBe("last known value; today's read: error: TypeError: fetch failed (audience.json)");
     expect(telegramMembersSource(null, 'error: TypeError: fetch failed')).toMatch(/^not in audience\.json/);
+  });
+});
+
+describe('video records', () => {
+  it('keeps the legacy brief, the new brief, the deep dive and the progress brief apart', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'video-records-'));
+    const post = (name: string) => writeFileSync(join(dir, name), JSON.stringify({ posted: { bluesky: { url: `https://bsky.app/profile/x/post/${name}`, postedAt: '2026-12-17T03:00:00Z' } } }));
+    ['video-post-2026-12-16.json', 'video-post-2026-12-17.json', 'video-post-deepdive-2026-12-18.json', 'video-post-progress-2026-12-17.json', 'video-post-other-2026-12-17.json'].forEach(post);
+    const log = join(dir, 'daily-log.json');
+    writeFileSync(log, JSON.stringify([{ date: '2026-12-16', cut: 'daily' }, { date: '2026-12-17', format: 'brief' }, { date: '2026-12-18', format: 'deepdive' }]));
+    expect(loadVideoRecords(dir, newBriefDays(log)).bluesky.map((b) => b.kind).sort()).toEqual(['video_brief', 'video_daily', 'video_deepdive', 'video_progress']);
+    expect(newBriefDays(join(dir, 'none.json')).size).toBe(0);
   });
 });

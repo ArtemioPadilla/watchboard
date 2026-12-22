@@ -88,6 +88,7 @@ const CONFINED: Record<string, string[]> = {
   'translate-data.yml#translate#translate2': ['.translate/'],
   'translate-data.yml#translate#translate3': ['.translate/'],
   'video-formats.yml#video#script': ['video/output/formats/script.json'],
+  'video-formats.yml#video#translate': ['video/output/formats/es-strings.json'],
   // Its edits are the product; the check still fails on .git/ and
   // node_modules/, and the publisher runs from a clean checkout.
   'self-heal.yml#repair#session': ['.'],
@@ -116,6 +117,7 @@ const EDIT_RULES: Record<string, string[]> = {
   'translate-data.yml#translate#translate2': ['Edit(/.translate/out-*.json)'],
   'translate-data.yml#translate#translate3': ['Edit(/.translate/out-*.json)'],
   'video-formats.yml#video#script': ['Edit(/video/output/formats/script.json)'],
+  'video-formats.yml#video#translate': ['Edit(/video/output/formats/es-strings.json)'],
   'self-heal.yml#repair#session': ['Edit(/**)'],
 };
 

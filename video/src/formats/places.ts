@@ -60,8 +60,23 @@ export function placesIn(text: string, slug: string, gz: Gazetteer, max = 12): P
 
 export const nameOf = (f: Feature): string => String((f.properties as { name?: unknown; NAME?: unknown } | null)?.name ?? (f.properties as { NAME?: unknown } | null)?.NAME ?? '');
 
+/**
+ * Places the 1:110m shapes put in the wrong country: they have no Gaza Strip
+ * (its points fell in Israel) and draw Crimea with Russia, against the UN
+ * General Assembly's 68/262. West, south, east, north.
+ */
+const TERRITORIES: { box: [number, number, number, number]; name: string }[] = [
+  { box: [34.2, 31.21, 34.57, 31.6], name: 'Palestine' },
+  { box: [32.4, 44.3, 36.65, 46.1], name: 'Ukraine' },
+];
+
+/** "Red Sea", "Strait of Hormuz": no country to tint. */
+export const isWater = (name: string) => /\b(sea|strait|straits|gulf|ocean|channel|canal)\b/i.test(name);
+
 /** The country a point is in, by the shapes given (first match), else the nearest centroid within 2°. */
 export function countryAt(lon: number, lat: number, ...layers: (FeatureCollection | null | undefined)[]): string | null {
+  const known = TERRITORIES.find(({ box: [w, s, e, n] }) => lon >= w && lon <= e && lat >= s && lat <= n);
+  if (known && featureByName(known.name, ...layers)) return known.name;
   for (const fc of layers) {
     if (!fc) continue;
     for (const f of fc.features) if (f.geometry && geoContains(f, [lon, lat])) return nameOf(f) || null;
@@ -113,6 +128,40 @@ const WORLD_ALIASES: Record<string, string> = {
 export function worldName(name: string, world: FeatureCollection): string | null {
   for (const n of [name, WORLD_ALIASES[name]]) if (n && featureByName(n, world)) return n;
   return null;
+}
+
+/** "in Iraq", "into southern Lebanon": the text says it happened in that country, not that the country acted. */
+const LOCATIVE = '(?:in|into|inside|across|near)(?: (?:the|north|south|east|west|northern|southern|eastern|western|central))*';
+
+/**
+ * Where an event happened, by whole words only ("Israeli shells" does not name
+ * Israel): a place named in the title, then in the opening of the detail, then
+ * one of the tracker's own places further down; the first named wins. A
+ * country is only a place after a locative, since "Israel strikes" says who
+ * acted and its pin would sit in the wrong country. Undefined rather than a
+ * guess: on 2026-12-22 a shelling in Gaza City was pinned on Tel Aviv.
+ */
+export function whereItHappened(title: string, detail: string, places: PlaceHit[], world: FeatureCollection): PlaceHit | undefined {
+  const isCountry = (p: PlaceHit) => p.kind === 'country' || worldName(p.name, world) !== null;
+  const firstIn = (text: string, pool: PlaceHit[]): PlaceHit | undefined => {
+    const hay = ` ${normalizeName(text)} `;
+    return pool
+      .map((p) => {
+        const name = normalizeName(p.name);
+        const at = isCountry(p) ? hay.search(new RegExp(` ${LOCATIVE} ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} `)) : hay.indexOf(` ${name} `);
+        return { p, at: name ? at : -1 };
+      })
+      .filter((x) => x.at >= 0)
+      .sort((a, b) => a.at - b.at)[0]?.p;
+  };
+  const cities = places.filter((p) => !isCountry(p));
+  const countries = places.filter(isCountry);
+  const own = cities.filter((p) => p.own);
+  const opening = detail.slice(0, 300);
+  const hit =
+    firstIn(title, own) ?? firstIn(title, cities) ?? firstIn(opening, own) ?? firstIn(opening, cities) ??
+    firstIn(title, countries) ?? firstIn(detail, own) ?? firstIn(opening, countries);
+  return hit && isCountry(hit) ? { ...hit, kind: 'country' } : hit;
 }
 
 /** Half the frame, in pixels, that the framed points may use (the rest is headline and captions). */

@@ -69,6 +69,17 @@ export const detailCover = (cam: Cam, bbox: [number, number, number, number]): n
   return Math.max(0, Math.min(1, 1 - spill / 0.03));
 };
 
+/** The detailed area to draw under a camera: the one that covers its view best, the smaller (finer) one on a tie. */
+export const regionUnder = <R extends {bbox?: [number, number, number, number]}>(cam: Cam, regions: R[]): {region: R; cover: number} | null => {
+  const size = (r: R) => (r.bbox ? (r.bbox[2] - r.bbox[0]) * (r.bbox[3] - r.bbox[1]) : Infinity);
+  let best: {region: R; cover: number} | null = null;
+  for (const region of regions) {
+    const cover = region.bbox ? detailCover(cam, region.bbox) : 1;
+    if (cover > 0 && (!best || cover > best.cover || (cover === best.cover && size(region) < size(best.region)))) best = {region, cover};
+  }
+  return best;
+};
+
 export const visible = (cam: Cam, lon: number, lat: number) =>
   geoDistance([cam.lon, cam.lat], [lon, lat]) < Math.PI / 2 - 0.05;
 

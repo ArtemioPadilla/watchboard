@@ -94,6 +94,10 @@ export const AI_LABEL = 'AI-generated summary from cited sources · synthetic vo
 
 // ── Brief ────────────────────────────────────────────────────────────────────
 
+/** Another verified event of the story's tracker this week, somewhere else: the second fact of a story without a photo. */
+export const ElsewhereSchema = z.object({ date: z.string(), text: z.string().min(8), place: PlaceSchema, source: SourceSchema });
+export type Elsewhere = z.infer<typeof ElsewhereSchema>;
+
 export const BriefStorySchema = z.object({
   slug: z.string(),
   tracker: z.string(),
@@ -112,6 +116,7 @@ export const BriefStorySchema = z.object({
   arcs: z.array(ArcSchema).default([]),
   photo: PhotoSchema.extend({ mode: z.enum(['pip', 'band']) }).optional(),
   kpi: KpiSchema.optional(),
+  elsewhere: z.array(ElsewhereSchema).max(2).default([]),
   source: SourceSchema,
   caveat: z.string().optional(),
   /** The model's text failed the judge: this story is the deterministic version. */
@@ -127,6 +132,10 @@ export const BriefPlanSchema = z.object({
   /** One per story, then the outro. Absent before the voice step. */
   segments: z.array(SegmentSchema).optional(),
   geo: z.array(GeoRegionSchema).default([]),
+  /** The assets step wrote the pin and cut sounds (sfx.ts) under video/public. */
+  sfx: z.boolean().optional(),
+  /** Language of the cut: Spanish goes only to the separate Spanish channels. */
+  lang: z.enum(['en', 'es']).default('en'),
   aiLabel: z.string().default(AI_LABEL),
 });
 export type BriefPlan = z.infer<typeof BriefPlanSchema>;
@@ -149,7 +158,7 @@ export const DeepSceneSchema = z.discriminatedUnion('kind', [
     kind: z.literal('where'),
     ...sceneBase,
     places: z.array(PlaceSchema).max(6),
-    highlights: z.array(z.object({ name: z.string(), color: z.enum(['red', 'amber', 'blue', 'green']) })).max(4),
+    highlights: z.array(z.object({ name: z.string(), /** How the voice says it, when not as `name`. */ label: z.string().optional(), color: z.enum(['red', 'amber', 'blue', 'green']) })).max(4),
     arcs: z.array(ArcSchema).max(3),
   }),
   z.object({
@@ -196,6 +205,10 @@ export const DeepPlanSchema = z.object({
   scenes: z.array(DeepSceneSchema).min(4).max(9),
   segments: z.array(SegmentSchema).optional(),
   geo: z.array(GeoRegionSchema).default([]),
+  /** The assets step wrote the pin and cut sounds (sfx.ts) under video/public. */
+  sfx: z.boolean().optional(),
+  /** Language of the cut: Spanish goes only to the separate Spanish channels. */
+  lang: z.enum(['en', 'es']).default('en'),
   aiLabel: z.string().default(AI_LABEL),
 });
 export type DeepPlan = z.infer<typeof DeepPlanSchema>;

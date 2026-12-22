@@ -2,7 +2,7 @@
 
     python -I tts_kokoro.py <segments.json> <out_dir>
 
-segments.json: {"voice": "am_michael", "speed": 1.0, "segments": ["text", ...]}
+segments.json: {"voice": "am_michael", "speed": 1.0, "lang": "en-us", "segments": ["text", ...]}
 Writes <out_dir>/seg-<i>.wav and <out_dir>/timing.json:
     {"voice", "speed", "segments": [{"file", "duration", "words": [{"w", "s", "e"}]}]}
 
@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 import numpy as np
 import soundfile as sf
@@ -36,14 +37,23 @@ SPOKEN = [
 ]
 
 
-def spoken(text):
-    for pat, rep in SPOKEN:
+SPOKEN_ES = [
+    (re.compile(r"(\d),(?=\d{3}\b)"), r"\1"),  # 74,944: a comma would be read as the decimal one
+    (re.compile(r"(\d)\.(\d)"), r"\1 punto \2"),
+    (re.compile(r"(\d) ?%"), r"\1 por ciento"),
+    (re.compile(r"\bUE\b"), "Unión Europea"),
+    (re.compile(r"\bwatchboard\.dev\b", re.I), "watchboard punto dev"),
+]
+
+
+def spoken(text, lang="en-us"):
+    for pat, rep in SPOKEN_ES if lang.startswith("es") else SPOKEN:
         text = pat.sub(rep, text)
     return text
 
 
 def syllables(w):
-    x = re.sub(r"[^a-z0-9]", "", w.lower())
+    x = re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w).lower())
     if re.fullmatch(r"[0-9]+", x):
         return max(2, len(x))
     return max(1, len(re.findall(r"[aeiouy]+", x)))
@@ -73,6 +83,7 @@ def main():
     spec = json.load(open(spec_path, encoding="utf-8"))
     voice = spec.get("voice", "am_michael")
     speed = float(spec.get("speed", 1.0))
+    lang = spec.get("lang", "en-us")
     k_dir = os.environ.get("KOKORO_DIR", ".").rstrip("/") + "/"
     kok = Kokoro(k_dir + "kokoro-v1.0.onnx", k_dir + "voices-v1.0.bin")
     os.makedirs(out_dir, exist_ok=True)
@@ -81,7 +92,7 @@ def main():
         sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
         parts, words, t = [], [], 0.0
         for n, s in enumerate(sentences):
-            a, sr = kok.create(spoken(s), voice=voice, speed=speed, lang="en-us")
+            a, sr = kok.create(spoken(s, lang), voice=voice, speed=speed, lang=lang)
             if sr != SR:
                 raise SystemExit(f"unexpected sample rate {sr}")
             a = trim(a)

@@ -53,7 +53,7 @@ export const framesOf = (seconds: number) => Math.max(1, Math.ceil(seconds * FPS
 
 /** Syllables of a word, roughly: what the voice spends its time on. */
 export function syllables(w: string): number {
-  const x = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const x = w.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
   if (/^[0-9]+$/.test(x)) return Math.max(2, x.length);
   return Math.max(1, (x.match(/[aeiouy]+/g) ?? []).length);
 }
@@ -107,9 +107,13 @@ const GLUE = new Set(
   'a an the of to in on at for from by with into onto over under about as and or but nor so than that which who whose whom it he she they we its his her their our your my is are was were be been being has have had will would can could may might must shall should do does did not no this these those very more most such per via'.split(' '),
 );
 
+const GLUE_ES = new Set(
+  'el la los las un una unos unas lo al del de a en con por para sin sobre entre desde hasta hacia tras ante bajo según contra durante y e o u ni que quien cuyo cuya donde cuando como si pero su sus se le les me te nos es son era eran fue fueron ha han había hay está están ser muy más menos este esta estos estas ese esa cada no'.split(' '),
+);
+
 const bare = (w: string) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 const endsPhrase = (w: string) => /[.,;:?!…)"”]$/.test(w);
-const isGlue = (w: string) => !endsPhrase(w) && GLUE.has(bare(w).toLowerCase());
+const isGlue = (w: string, lang: 'en' | 'es') => !endsPhrase(w) && (lang === 'es' ? GLUE_ES : GLUE).has(bare(w).toLowerCase());
 const MONTH = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?$/i;
 /** A capitalised word inside a sentence (not after a full stop), or a day after its month ("October 7"): part of a name. */
 const isNamePart = (w: string, prev?: string) =>
@@ -122,7 +126,7 @@ const isNamePart = (w: string, prev?: string) =>
  * pause (punctuation or a silence of `pause` seconds) and never ends on a
  * glue word, which moves to the next chunk instead.
  */
-export function captionChunks(words: Word[], rules = CAPTION_RULES): Word[][] {
+export function captionChunks(words: Word[], rules = CAPTION_RULES, lang: 'en' | 'es' = 'en'): Word[][] {
   const chunks: Word[][] = [];
   let cur: Word[] = [];
   const chars = (c: Word[]) => c.reduce((n, w) => n + w.w.length, 0) + Math.max(0, c.length - 1);
@@ -130,7 +134,7 @@ export function captionChunks(words: Word[], rules = CAPTION_RULES): Word[][] {
     if (!cur.length) return;
     // Hand trailing glue words to the next chunk, keeping at least one word.
     const carry: Word[] = [];
-    while (cur.length > 1 && isGlue(cur[cur.length - 1].w)) carry.unshift(cur.pop()!);
+    while (cur.length > 1 && isGlue(cur[cur.length - 1].w, lang)) carry.unshift(cur.pop()!);
     chunks.push(cur);
     cur = carry;
   };

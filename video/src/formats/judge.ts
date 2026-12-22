@@ -20,12 +20,11 @@
  */
 import { geoCentroid, geoContains } from 'd3-geo';
 import type { FeatureCollection } from 'geojson';
-import { normalizeName } from '../../../src/lib/gazetteer.js';
 import { extractFigures, figureSet, isGrounded } from '../../../scripts/lib/social-judge.js';
 import type { KpiRecord, SourceRef } from './data.js';
 import type { BriefContext, DeepContext, StoryContext } from './context.js';
 import { MONTHS, shortDate } from './dates.js';
-import { featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace, worldName, type PlaceHit } from './places.js';
+import { featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace, whereItHappened, worldName, type PlaceHit } from './places.js';
 import {
   AI_LABEL,
   BriefScriptSchema,
@@ -73,7 +72,7 @@ const squash = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'").replace(
 export const TIER_ORDER = (a: SourceRef, b: SourceRef) => a.tier - b.tier;
 export const bestSource = (sources: SourceRef[]): Source => {
   const s = [...sources].sort(TIER_ORDER)[0];
-  return s ? { name: s.name, tier: s.tier, ...(s.url ? { url: s.url } : {}) } : { name: 'Unattributed', tier: 4 };
+  return s ? { name: s.name.replace(/ \(Bluesky post\)$/, ' (Bluesky)'), tier: s.tier, ...(s.url ? { url: s.url } : {}) } : { name: 'Unattributed', tier: 4 };
 };
 
 /**
@@ -111,7 +110,7 @@ export interface Verdict<P> {
 
 // ── Brief ────────────────────────────────────────────────────────────────────
 
-export const BRIEF_LIMITS = { headline: 90, context: 110, say: 280, sayMin: 30, caveat: 34 };
+export const BRIEF_LIMITS = { headline: 90, context: 110, say: 280, sayMin: 30, caveat: 34, elsewhere: 84, kpiValue: 18 };
 
 /** The story built from the event alone — used when the model's text fails, or there is no model. */
 /** A long title cut at its last clause break before `max` ("…new government after violent protests" → "…new government"); unchanged when there is none. */
@@ -185,7 +184,8 @@ export function checkBriefEntry(s: StoryContext, e: BriefEntry): string[] {
 
 export function briefStory(s: StoryContext, e: BriefEntry | null, world: FeatureCollection): BriefStory {
   const fb = fallbackText(s);
-  const kpi = e?.kpiId ? s.kpis.find((k) => k.id === e.kpiId) : undefined;
+  // A value too long for its line ("~18% (front largely frozen since…)") is left out rather than run off the frame.
+  const kpi = e?.kpiId ? s.kpis.find((k) => k.id === e.kpiId && k.value.length <= BRIEF_LIMITS.kpiValue) : undefined;
   const link = e?.link ? s.places.find((x) => x.id === e.link!.placeId) : undefined;
   const place = toPlace(s.place);
   const arcs: Arc[] = link ? [{ from: place, to: toPlace(link), kind: e!.link!.kind }] : [];
@@ -207,6 +207,8 @@ export function briefStory(s: StoryContext, e: BriefEntry | null, world: Feature
     cam,
     arcs,
     ...(kpi ? { kpi: toKpi(kpi) } : {}),
+    // Whole titles only: a cut could drop who says so ("…, Houthis say") and leave a claim standing as fact.
+    elsewhere: (s.elsewhere ?? []).map((x) => ({ date: x.date, text: dropOutletAttribution(x.title, x.sources), place: toPlace(x.place), source: bestSource(x.sources) })).filter((x) => x.text.length <= BRIEF_LIMITS.elsewhere),
     source: bestSource(s.sources),
     ...((e ? e.caveat ?? fb.caveat : fb.caveat) ? { caveat: (e ? e.caveat ?? fb.caveat : fb.caveat)! } : {}),
     ...(e ? {} : { fallback: true }),
@@ -233,7 +235,7 @@ export function judgeBrief(ctx: BriefContext, raw: unknown, world: FeatureCollec
     return briefStory(s, e, world);
   });
   return {
-    plan: { format: 'brief', date: ctx.date, stories, outro: { say: BRIEF_OUTRO, trackers: ctx.trackers }, geo: [], aiLabel: AI_LABEL },
+    plan: { format: 'brief', date: ctx.date, stories, outro: { say: BRIEF_OUTRO, trackers: ctx.trackers }, geo: [], lang: 'en', aiLabel: AI_LABEL },
     problems,
     fallbacks,
   };
@@ -343,40 +345,10 @@ const sourcesOf = (ctx: DeepContext, ids: string[]): Source[] => {
   return [...seen.values()].sort((a, b) => a.tier - b.tier).slice(0, 4);
 };
 
-/** "in Iraq", "into southern Lebanon": the text says it happened in that country, not that the country acted. */
-const LOCATIVE = String.raw`(?:in|into|inside|across|near)(?: (?:the|north|south|east|west|northern|southern|eastern|western|central))*`;
-
-/**
- * Where an event happened, by whole words only ("Israeli shells" does not name
- * Israel): a place named in the title, then in the opening of the detail, then
- * one of the tracker's own places further down; the first named wins. A
- * country is only a place after a locative, since "Israel strikes" says who
- * acted and its pin would sit in the wrong country. Undefined rather than a
- * guess: on 2026-12-22 a shelling in Gaza City was pinned on Tel Aviv.
- */
+/** Where an event of the deep dive happened (places.ts whereItHappened), or undefined rather than a guess. */
 export function placeOfEvent(ctx: DeepContext, id: string, world: FeatureCollection): PlaceHit | undefined {
   const e = ctx.events.find((x) => x.id === id);
-  if (!e) return undefined;
-  const isCountry = (p: PlaceHit) => p.kind === 'country' || worldName(p.name, world) !== null;
-  const firstIn = (text: string, pool: PlaceHit[]): PlaceHit | undefined => {
-    const hay = ` ${normalizeName(text)} `;
-    return pool
-      .map((p) => {
-        const name = normalizeName(p.name);
-        const at = isCountry(p) ? hay.search(new RegExp(` ${LOCATIVE} ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} `)) : hay.indexOf(` ${name} `);
-        return { p, at: name ? at : -1 };
-      })
-      .filter((x) => x.at >= 0)
-      .sort((a, b) => a.at - b.at)[0]?.p;
-  };
-  const cities = ctx.places.filter((p) => !isCountry(p));
-  const countries = ctx.places.filter(isCountry);
-  const own = cities.filter((p) => p.own);
-  const opening = e.detail.slice(0, 300);
-  const hit =
-    firstIn(e.title, own) ?? firstIn(e.title, cities) ?? firstIn(opening, own) ?? firstIn(opening, cities) ??
-    firstIn(e.title, countries) ?? firstIn(e.detail, own) ?? firstIn(opening, countries);
-  return hit && isCountry(hit) ? { ...hit, kind: 'country' } : hit;
+  return e && whereItHappened(e.title, e.detail, ctx.places, world);
 }
 
 /** The tracker's country as a place: its centre when that falls inside the country, else the country's own centroid. */
@@ -535,6 +507,7 @@ export function judgeDeep(ctx: DeepContext, raw: unknown, world: FeatureCollecti
       home,
       scenes,
       geo: [],
+      lang: 'en',
       aiLabel: AI_LABEL,
     },
     problems,
