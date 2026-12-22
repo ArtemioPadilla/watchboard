@@ -4,8 +4,6 @@
  */
 
 @media (max-width: 768px) {
-  /* Hide the map's built-in legend on mobile — the filter chips at top already show categories */
-  .map-legend-overlay { display: none !important; }
 
   /* Hide the timeline bar's legend and stats on mobile — they overlap and clutter the small screen */
   .utl-legend { display: none !important; }
@@ -22,13 +20,6 @@
     width: 30px !important;
     height: 30px !important;
     font-size: 0.65rem !important;
-  }
-
-  /* Globe flyout panels: constrain width on mobile */
-  .globe-flyout {
-    max-width: calc(100vw - 60px) !important;
-    max-height: 50vh !important;
-    overflow-y: auto !important;
   }
 
   /* Globe header: hide on mobile (the sheet has it) */

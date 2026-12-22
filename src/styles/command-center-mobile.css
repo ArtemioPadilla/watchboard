@@ -30,25 +30,6 @@
 
   /* ─── Touch targets: minimum 44px for all interactive elements ─── */
 
-  /* Domain filter tabs — larger touch area */
-  .cc-domain-tab {
-    min-height: 44px !important;
-    padding: 8px 10px !important;
-    font-size: 0.55rem !important;
-  }
-
-  /* Feed items — larger touch area */
-  .cc-feed-item {
-    padding: 8px 10px !important;
-    margin-bottom: 4px !important;
-  }
-
-  /* Tracker rows — ensure touch target */
-  .cc-tracker-row {
-    min-height: 44px !important;
-    padding: 8px 12px !important;
-  }
-
   /* ─── KPI chips: wrap instead of overflow ─── */
   .cc-kpi-row {
     flex-wrap: wrap !important;
@@ -63,16 +44,6 @@
 
   /* ─── Better text legibility ─── */
 
-  /* Tracker names in collapsed rows */
-  .cc-tracker-name {
-    font-size: max(0.78rem, 14px) !important;
-  }
-
-  /* Status / freshness labels */
-  .cc-tracker-status {
-    font-size: 0.55rem !important;
-  }
-
   /* KPI values — ensure readable */
   .cc-kpi-value {
     font-size: 0.75rem !important;
@@ -81,16 +52,6 @@
   /* KPI labels — slightly larger */
   .cc-kpi-label {
     font-size: 0.5rem !important;
-  }
-
-  /* ─── Series strip: scroll improvements ─── */
-  .cc-series-strip {
-    scroll-snap-type: x proximity;
-    padding-right: 24px !important;
-  }
-
-  .cc-series-strip > div {
-    scroll-snap-align: start;
   }
 
   /* ─── Expanded tracker card: better mobile layout ─── */

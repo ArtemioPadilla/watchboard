@@ -30,9 +30,8 @@ import { interestOptions, hasInterests, loadInterests } from '../../../lib/inter
 import { useBroadcastMode } from './useBroadcastMode';
 import BroadcastOverlay from './BroadcastOverlay';
 import type { HomepageTickerItem } from '../../../lib/homepage-trackers';
-import CoachMark from './CoachMark';
 import DesktopStoryStrip from './DesktopStoryStrip';
-import { getDiscoveredFeatures, markFeatureDiscovered, getNextCoachHint, getTourState, resetTour, shouldShowInterestsNudge, INTERESTS_FEATURE_KEY } from '../../../lib/onboarding';
+import { getDiscoveredFeatures, markFeatureDiscovered, getTourState, resetTour, shouldShowInterestsNudge, INTERESTS_FEATURE_KEY } from '../../../lib/onboarding';
 import OnboardingTour, { TOUR_REPLAY_EVENT } from '../Onboarding/OnboardingTour';
 import IslandErrorBoundary from '../shared/IslandErrorBoundary';
 import ShareViewButton from '../shared/ShareViewButton';
@@ -218,8 +217,6 @@ function CommandCenterInner({
   // real value right after mount.
   const [isMobile, setIsMobile] = useState(false);
   const [mobileTab, setMobileTab] = useState<'live' | 'trackers'>('live');
-  const [coachHint, setCoachHint] = useState<ReturnType<typeof getNextCoachHint>>(null);
-  const [discoveredFeatures, setDiscoveredFeatures] = useState<Set<string>>(new Set());
   // Interests nudge (spec 2026-09-23 §2): resolved after mount so SSR and the first render match.
   const [interestsNudge, setInterestsNudge] = useState<'pending' | 'show' | 'hide'>('pending');
   const dismissInterestsNudge = useCallback(() => {
@@ -316,11 +313,8 @@ function CommandCenterInner({
     setFollowedSlugs(loadFollows());
     const stopFollows = onFollowsChange(setFollowedSlugs);
     setLocale(getPreferredLocale());
-    const discovered = getDiscoveredFeatures();
-    setDiscoveredFeatures(discovered);
-    setCoachHint(getNextCoachHint(discovered));
     setInterestsNudge(shouldShowInterestsNudge({
-      discovered,
+      discovered: getDiscoveredFeatures(),
       hasInterests: hasInterests(loadInterests()),
     }) ? 'show' : 'hide');
 
@@ -335,23 +329,8 @@ function CommandCenterInner({
       setSidebarCollapsed(false);
     }
     setSidebarPrefApplied(true);
+    return stopFollows;
   }, []);
-
-  const handleDiscoverFeature = useCallback((feature: string) => {
-    markFeatureDiscovered(feature);
-    setDiscoveredFeatures(prev => {
-      const next = new Set(prev);
-      next.add(feature);
-      setCoachHint(getNextCoachHint(next));
-      return next;
-    });
-  }, []);
-
-  const handleDismissCoachHint = useCallback(() => {
-    if (coachHint) {
-      handleDiscoverFeature(coachHint.featureKey);
-    }
-  }, [coachHint, handleDiscoverFeature]);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -514,7 +493,6 @@ function CommandCenterInner({
   }, [trackers, handleGeoClick]);
 
   const handleToggleFollow = useCallback((slug: string) => {
-    handleDiscoverFeature('follow');
     // onFollowsChange brings the new list back to this state.
     trackEvent('tracker_followed', { tracker_slug: slug, following: toggleFollow(slug).includes(slug), from: 'map' });
   }, []);
@@ -595,7 +573,6 @@ function CommandCenterInner({
         case '/':
           e.preventDefault();
           searchRef.current?.focus();
-          handleDiscoverFeature('search');
           break;
         case '?':
           e.preventDefault();
@@ -819,15 +796,9 @@ function CommandCenterInner({
             progress={broadcast.progress}
             trackerQueue={broadcast.trackerQueue}
             currentIndex={broadcast.currentIndex}
-            onJumpTo={(slug) => {
-              broadcast.jumpTo(slug);
-              handleDiscoverFeature('ticker-click');
-            }}
+            onJumpTo={broadcast.jumpTo}
             isUserPaused={broadcast.isUserPaused}
-            onUserPause={() => {
-              broadcast.userPause();
-              handleDiscoverFeature('broadcast-pause');
-            }}
+            onUserPause={broadcast.userPause}
             onUserResume={broadcast.userResume}
             onGoToNext={broadcast.goToNext}
             onGoToPrev={broadcast.goToPrev}
@@ -911,7 +882,6 @@ function CommandCenterInner({
                 onCircleClick={(slug) => {
                   broadcastRef.current.jumpTo(slug);
                   if (broadcastRef.current.isUserPaused) broadcastRef.current.userResume();
-                  handleDiscoverFeature('story-circle');
                 }}
               />
             ) : (
@@ -1136,11 +1106,6 @@ function CommandCenterInner({
             <div style={styles.helpClose}><kbd style={styles.helpKeyInline}>?</kbd> / <kbd style={styles.helpKeyInline}>Esc</kbd> {t('shortcuts.close', locale)}</div>
           </div>
         </div>
-      )}
-
-      {/* Coach marks */}
-      {coachHint && !isMobile && (
-        <CoachMark hint={coachHint} onDismiss={handleDismissCoachHint} />
       )}
 
       {!isMobile && <OnboardingTour interestOptions={options} />}

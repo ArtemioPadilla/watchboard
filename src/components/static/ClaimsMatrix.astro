@@ -1,6 +1,6 @@
 ---
 /** What is disputed: the question, what each side says and who is cited for it. Each one opens on a press. */
-import type { Claim } from '../../lib/schemas';
+import type { Claim, ClaimStatus } from '../../lib/schemas';
 import { claimStatusMeta } from '../../lib/claim-status';
 import { t, type Locale } from '../../i18n/translations';
 import { fallbackTextLang } from '../../lib/text-lang';
@@ -21,7 +21,7 @@ const { claims, locale = 'en', title = sectionName('claims', [], locale), englis
 // in Spanish (text-lang.ts, audit round 3 SEO #11a).
 const lang = (text: string | undefined) => fallbackTextLang(text, locale, english);
 const w = TOPIC_TEXT[locale];
-const statusLabel = (status: string) => t(`claims.status.${status}` as Parameters<typeof t>[0], locale);
+const statusLabel = (status: ClaimStatus) => t(`claims.status.${status}`, locale);
 const { first, rest } = fold(claims, VISIBLE_ROWS.claims);
 ---
 <section class="topic-section" id={SECTION_ANCHOR.claims}>

@@ -36,7 +36,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 24 | 6.1 · Texto legible y movimiento con sentido | 2.1, 3.1 | ☐ |
 | 25 | 6.2 · Velocidad | 2.1, 1.5 | ☐ |
 | 26 | 6.3 · Español completo | 2.4 | ☐ |
-| 27 | 6.4 · Retirar lo que sobra | 1.5, 2.1 | ☐ |
+| 27 | 6.4 · Retirar lo que sobra | 1.5, 2.1 | ☑ |
 | 28 | T5 · Limpieza | — | ☑ |
 | 29–32 | T2, T3, T4 y T6 (sección 5) | se intercalan; T3 va antes de 5.2 | T3 ☑ |
 
@@ -187,6 +187,8 @@ Es la entrada de 59 % de las sesiones de la última semana, y 84 % de esas se va
 **6.3 · Español completo.** 681 categorías de mapa, nombres de tema y nombres de sección, con la memoria de traducción actual.
 
 **6.4 · Retirar lo que sobra.** `HeroSection`, `StartHereRow`, `TrustStrip`, `KpiStrip` y `Hero` no los importa nadie. También salen las tarjetas de ayuda superpuestas, el número rojo sin explicación, y `/videos/` del pie hasta que se puedan reproducir.
+
+*Cómo quedó (22 dic).* Salieron siete componentes que ninguna página importaba, las tarjetas de ayuda que flotaban sobre el mapa, 154 textos de interfaz que nada mostraba (en cada uno de los cuatro idiomas) y las reglas de estilo que solo servían a lo anterior. El número rojo ya no está: al ordenar la lista por actividad, cada tema dice cuántos eventos tuvo en 7 días. `/videos/` salió del pie; la página sigue en su dirección.
 
 ## 4. Qué se mide
 

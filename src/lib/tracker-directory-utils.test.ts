@@ -1,12 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   filterTrackers,
-  groupTrackers,
   computeFreshness,
   buildDateline,
-  computeDomainCounts,
   matchesSearch,
-  getVisibleDomains,
   type TrackerCardData,
 } from './tracker-directory-utils';
 
@@ -23,7 +20,6 @@ function makeTracker(overrides: Partial<TrackerCardData> = {}): TrackerCardData 
     domain: 'conflict',
     region: 'Middle East',
     startDate: '2026-01-01',
-    sections: ['timeline', 'map'],
     dayCount: 80,
     lastUpdated: '2026-03-20T12:00:00Z',
     topKpis: [],
@@ -150,91 +146,6 @@ describe('filterTrackers', () => {
   });
 });
 
-// ── groupTrackers ──
-
-describe('groupTrackers', () => {
-  it('groups live (non-historical, non-archived, no series) trackers', () => {
-    /** TC-test-016: groupTrackers creates live group. Verifies: AC-group */
-    const trackers = [
-      makeTracker({ slug: 'iran', temporal: 'live', status: 'active' }),
-      makeTracker({ slug: 'mh17', temporal: 'live', status: 'active' }),
-    ];
-    const groups = groupTrackers(trackers);
-    expect(groups).toHaveLength(1);
-    expect(groups[0].type).toBe('live');
-    expect(groups[0].trackers).toHaveLength(2);
-  });
-
-  it('groups historical trackers separately', () => {
-    /** TC-test-017: groupTrackers creates historical group. Verifies: AC-group */
-    const trackers = [
-      makeTracker({ slug: 'iran', temporal: 'live', status: 'active' }),
-      makeTracker({ slug: 'chernobyl', temporal: 'historical', status: 'active' }),
-    ];
-    const groups = groupTrackers(trackers);
-    expect(groups).toHaveLength(2);
-    expect(groups[0].type).toBe('live');
-    expect(groups[1].type).toBe('historical');
-    expect(groups[1].trackers).toHaveLength(1);
-    expect(groups[1].trackers[0].slug).toBe('chernobyl');
-  });
-
-  it('groups archived trackers separately', () => {
-    /** TC-test-018: groupTrackers creates archived group. Verifies: AC-group */
-    const trackers = [
-      makeTracker({ slug: 'iran', status: 'active' }),
-      makeTracker({ slug: 'old', status: 'archived' }),
-    ];
-    const groups = groupTrackers(trackers);
-    const archivedGroup = groups.find(g => g.type === 'archived');
-    expect(archivedGroup).toBeDefined();
-    expect(archivedGroup!.trackers).toHaveLength(1);
-    expect(archivedGroup!.trackers[0].slug).toBe('old');
-  });
-
-  it('groups series trackers together, sorted by hub then seriesOrder', () => {
-    /** TC-test-019: groupTrackers handles series with hub + order. Verifies: AC-group */
-    const trackers = [
-      makeTracker({ slug: 'ep2', seriesId: 'japan-nuclear', seriesName: 'Japan Nuclear', seriesOrder: 2 }),
-      makeTracker({ slug: 'hub', seriesId: 'japan-nuclear', seriesName: 'Japan Nuclear', isHub: true, seriesOrder: 0 }),
-      makeTracker({ slug: 'ep1', seriesId: 'japan-nuclear', seriesName: 'Japan Nuclear', seriesOrder: 1 }),
-    ];
-    const groups = groupTrackers(trackers);
-    const seriesGroup = groups.find(g => g.type === 'series');
-    expect(seriesGroup).toBeDefined();
-    expect(seriesGroup!.seriesName).toBe('Japan Nuclear');
-    expect(seriesGroup!.trackers.map(t => t.slug)).toEqual(['hub', 'ep1', 'ep2']);
-  });
-
-  it('does not include archived trackers in series groups', () => {
-    /** TC-test-020: groupTrackers excludes archived from series. Verifies: AC-group */
-    const trackers = [
-      makeTracker({ slug: 'ep1', seriesId: 'series-a', seriesName: 'Series A', status: 'active' }),
-      makeTracker({ slug: 'ep2', seriesId: 'series-a', seriesName: 'Series A', status: 'archived' }),
-    ];
-    const groups = groupTrackers(trackers);
-    const seriesGroup = groups.find(g => g.type === 'series');
-    expect(seriesGroup).toBeDefined();
-    expect(seriesGroup!.trackers).toHaveLength(1);
-    expect(seriesGroup!.trackers[0].slug).toBe('ep1');
-  });
-
-  it('returns empty array when no trackers provided', () => {
-    /** TC-test-021: groupTrackers with empty input. Verifies: AC-group */
-    expect(groupTrackers([])).toEqual([]);
-  });
-
-  it('omits groups with zero members', () => {
-    /** TC-test-022: groupTrackers only emits non-empty groups. Verifies: AC-group */
-    const trackers = [
-      makeTracker({ slug: 'hist', temporal: 'historical', status: 'active' }),
-    ];
-    const groups = groupTrackers(trackers);
-    expect(groups).toHaveLength(1);
-    expect(groups[0].type).toBe('historical');
-  });
-});
-
 // ── computeFreshness ──
 
 describe('computeFreshness', () => {
@@ -335,52 +246,5 @@ describe('buildDateline', () => {
       endDate: undefined,
     });
     expect(buildDateline(tracker)).toBe('2014\u2013Present');
-  });
-});
-
-// ── computeDomainCounts ──
-
-describe('computeDomainCounts', () => {
-  it('counts trackers per domain', () => {
-    /** TC-test-033: computeDomainCounts basic counting. Verifies: AC-domain-counts */
-    const trackers = [
-      makeTracker({ domain: 'conflict' }),
-      makeTracker({ domain: 'conflict' }),
-      makeTracker({ domain: 'disaster' }),
-      makeTracker({ domain: 'security' }),
-    ];
-    const counts = computeDomainCounts(trackers);
-    expect(counts).toEqual({ conflict: 2, disaster: 1, security: 1 });
-  });
-
-  it('skips trackers without a domain', () => {
-    /** TC-test-034: computeDomainCounts skips undefined domain. Verifies: AC-domain-counts */
-    const trackers = [
-      makeTracker({ domain: 'conflict' }),
-      makeTracker({ domain: undefined }),
-    ];
-    const counts = computeDomainCounts(trackers);
-    expect(counts).toEqual({ conflict: 1 });
-  });
-
-  it('returns empty object for empty array', () => {
-    /** TC-test-035: computeDomainCounts empty input. Verifies: AC-domain-counts */
-    expect(computeDomainCounts([])).toEqual({});
-  });
-});
-
-// ── getVisibleDomains ──
-
-describe('getVisibleDomains', () => {
-  it('returns only domains that have a count > 0 in DOMAIN_ORDER order', () => {
-    /** TC-test-036: getVisibleDomains filters and orders. Verifies: AC-domain-counts */
-    const counts = { disaster: 3, conflict: 1, science: 2 };
-    const visible = getVisibleDomains(counts);
-    expect(visible).toEqual(['conflict', 'disaster', 'science']);
-  });
-
-  it('returns empty array when no counts', () => {
-    /** TC-test-037: getVisibleDomains with empty counts. Verifies: AC-domain-counts */
-    expect(getVisibleDomains({})).toEqual([]);
   });
 });

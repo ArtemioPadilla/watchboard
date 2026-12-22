@@ -5,7 +5,7 @@ import { eventGroupColor, weaponColorHex } from '../../../lib/map-style';
 import { eventTypeBadge, eventTypeGroupId } from '../../../lib/ontology/event-types';
 import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
 import { formatDate, formatDateRange } from '../../../lib/timeline-bar-utils';
-import { t, tf, type TranslationKey } from '../../../i18n/translations';
+import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 
 /**
@@ -110,7 +110,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
     );
   }
 
-  const confidenceKey = (c: string) => `confidence.${c}` as TranslationKey;
+  const confidenceKey = (c: NonNullable<FlatEvent['confidence']>) => `confidence.${c}` as const;
 
   return (
     <section

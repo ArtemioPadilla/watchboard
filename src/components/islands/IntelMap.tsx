@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback, useRef, useId } from 'react';
-import { t, tf, type TranslationKey } from '../../i18n/translations';
+import { t, tf } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import { trackEvent } from '../../lib/analytics';
 import type { MapPoint, MapLine } from '../../lib/schemas';
@@ -629,7 +629,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
         {/* Overlay: filter controls (top-left) */}
         <div className="map-controls-overlay">
           {groupByFamily(filterCats).map(g => (
-            <div key={g.family} className="map-filter-group" role="group" aria-label={t(`family.${g.family}` as TranslationKey, locale)} title={t(`family.${g.family}` as TranslationKey, locale)} data-family={g.family}>
+            <div key={g.family} className="map-filter-group" role="group" aria-label={t(`family.${g.family}`, locale)} title={t(`family.${g.family}`, locale)} data-family={g.family}>
               {g.cats.map(c => (
                 <button
                   key={c.id}

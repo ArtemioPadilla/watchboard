@@ -3,12 +3,10 @@ import type { CSSProperties } from 'react';
 import {
   type TrackerCardData,
   filterTrackers,
-  groupTrackers,
   computeFreshness,
   buildDateline,
 } from '../../../lib/tracker-directory-utils';
 import { t, trackerHref, SUPPORTED_LOCALES, type Locale } from '../../../i18n/translations';
-import { isNewTabClick } from '../../../lib/link-click';
 import { localizedHeadline } from '../../../lib/fallback-lang';
 import { takeOpenLinkFocus } from './keyboard-open';
 import ViewModeToggle from './ViewModeToggle';
@@ -94,7 +92,6 @@ const TrackerRow = memo(function TrackerRow({
 }) {
   const color = tracker.color || '#3498db';
   const dateline = buildDateline(tracker);
-  const freshness = computeFreshness(tracker.lastUpdated);
   const href = trackerHref(basePath, tracker.slug, locale);
   const rowRef = useRef<HTMLDivElement>(null);
   const openLinkRef = useRef<HTMLAnchorElement>(null);
@@ -277,69 +274,6 @@ const StatusBadge = memo(function StatusBadge({ tracker, locale = 'en' }: { trac
   );
 });
 
-// ── Series Strip ──
-
-const SeriesStrip = memo(function SeriesStrip({
-  group,
-  basePath,
-  activeTracker,
-  hoveredTracker,
-  onSelect,
-  onHover,
-  locale = 'en',
-}: {
-  group: import('../../../lib/tracker-directory-utils').TrackerGroup;
-  locale?: Locale;
-  basePath: string;
-  activeTracker: string | null;
-  hoveredTracker: string | null;
-  onSelect: (slug: string | null) => void;
-  onHover: (slug: string | null) => void;
-}) {
-  return (
-    <div>
-      <div style={S.seriesHeader}>
-        <div style={S.seriesLine} />
-        <span style={S.seriesLabel}>{group.label}</span>
-        <div style={S.seriesLine} />
-      </div>
-      <div className="cc-series-strip" style={S.seriesStrip}>
-        {group.trackers.map((t, i) => (
-          <div key={t.slug} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            {i > 0 && <span style={S.seriesArrow}>→</span>}
-            <a
-              href={trackerHref(basePath, t.slug, locale)}
-              style={{
-                ...S.seriesCard(t.color || '#3498db', !!t.isHub),
-                background: activeTracker === t.slug ? `${t.color || '#3498db'}15` : hoveredTracker === t.slug ? 'var(--bg-card-hover)' : 'var(--bg-card)',
-                textDecoration: 'none',
-                color: 'inherit',
-              }}
-              onClick={(e) => {
-                if (isNewTabClick(e)) return;
-                e.preventDefault();
-                onSelect(activeTracker === t.slug ? null : t.slug);
-              }}
-              onMouseEnter={() => onHover(t.slug)}
-              onMouseLeave={() => onHover(null)}
-              onDoubleClick={() => { window.location.href = trackerHref(basePath, t.slug, locale); }}
-            >
-              <span style={{ fontSize: '0.8rem' }}>{t.icon || ''}</span>
-              <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-                <span style={S.seriesCardName}>{t.shortName}</span>
-                <span style={{ ...S.seriesCardYear, color: t.color || '#3498db' }}>
-                  {t.startDate.slice(0, 4)}{t.endDate ? `–${t.endDate.slice(0, 4)}` : ''}
-                </span>
-              </div>
-              {t.isHub && <span style={S.hubBadge}>HUB</span>}
-            </a>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-});
-
 // ── FeedList ──
 
 interface FeedListProps {
@@ -415,6 +349,7 @@ const FeedList = memo(function FeedList({
         isCompared={compared.has(tracker.slug)}
         isLive={featuredSlug === tracker.slug}
         isDimmed={isDimmed && !isSearching}
+        showEvents={flat}
         basePath={basePath}
         locale={locale}
         onSelect={onSelectTracker}
@@ -553,8 +488,6 @@ export default function SidebarPanel({
     () => sortMode === 'activity' ? sortByActivity(filtered) : sortByRelevance(filtered, followedSlugs, interests),
     [filtered, followedSlugs, interests, sortMode],
   );
-
-  const groups = useMemo(() => groupTrackers(sortedFiltered), [sortedFiltered]);
 
   const heroTracker = useMemo(
     () => selectHeroTracker(trackers, followedSlugs, interests),
@@ -1215,90 +1148,6 @@ const S = {
   },
 
   // Series strip styles
-  seriesHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '8px 12px 4px',
-    marginTop: 8,
-  } as CSSProperties,
-
-  seriesLine: {
-    flex: 1,
-    height: 1,
-    background: 'var(--border)',
-  } as CSSProperties,
-
-  seriesLabel: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.48rem',
-    fontWeight: 600,
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.1em',
-    color: 'var(--text-muted)',
-    whiteSpace: 'nowrap' as const,
-  } as CSSProperties,
-
-  seriesStrip: {
-    display: 'flex',
-    gap: '4px',
-    overflowX: 'auto' as const,
-    padding: '4px 12px 8px',
-    scrollbarWidth: 'thin' as const,
-    scrollbarColor: 'var(--border) transparent',
-  } as CSSProperties,
-
-  seriesArrow: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.6rem',
-    color: 'var(--text-muted)',
-    opacity: 0.3,
-    flexShrink: 0,
-  } as CSSProperties,
-
-  seriesCard: (color: string, isHub: boolean): CSSProperties => ({
-    display: 'flex',
-    alignItems: 'center',
-    gap: '5px',
-    padding: '4px 8px',
-    border: `1px solid ${isHub ? color + '40' : 'var(--border)'}`,
-    borderRadius: 5,
-    cursor: 'pointer',
-    transition: 'all 0.15s',
-    flexShrink: 0,
-    borderTop: `2px solid ${color}80`,
-  }),
-
-  seriesCardName: {
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.7rem',
-    fontWeight: 600,
-    color: 'var(--text-primary)',
-    whiteSpace: 'nowrap' as const,
-    lineHeight: 1.2,
-  } as CSSProperties,
-
-  seriesCardYear: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.45rem',
-    letterSpacing: '0.06em',
-    marginTop: 1,
-  } as CSSProperties,
-
-  hubBadge: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.38rem',
-    fontWeight: 600,
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.06em',
-    padding: '1px 3px',
-    borderRadius: 2,
-    background: 'rgba(52,152,219,0.15)',
-    color: 'var(--accent-blue)',
-    border: '1px solid rgba(52,152,219,0.3)',
-    flexShrink: 0,
-  } as CSSProperties,
-
   footer: {
     display: 'flex',
     justifyContent: 'space-between',

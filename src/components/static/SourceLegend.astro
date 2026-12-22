@@ -25,9 +25,9 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const rows = tierRows(6);
 // /methodology/ exists in English and Spanish.
 const methodologyHref = `${methodologyPath(locale === 'es' ? 'es' : 'en', basePath)}#tiers`;
-type Key = Parameters<typeof t>[0];
-const tierName = (tier: number) => t(`legend.tier${tier}Name` as Key, locale);
-const tierDesc = (tier: number) => t(`legend.tier${tier}Desc` as Key, locale);
+type Tier = 1 | 2 | 3 | 4;
+const tierName = (tier: Tier) => t(`legend.tier${tier}Name`, locale);
+const tierDesc = (tier: Tier) => t(`legend.tier${tier}Desc`, locale);
 const level = (n: number) => `${TOPIC_TEXT[locale].tier.replace(/^./, (c) => c.toUpperCase())} ${n}`;
 const POLES = [
   { key: 'legend.poleWestern', examples: 'Reuters, AP, BBC, CNN, The New York Times, Le Monde, El País' },
@@ -54,7 +54,7 @@ const POLES = [
     <h3>{t('legend.poleTitle', locale)}</h3>
     <p>{t('legend.poleSubtitle', locale)}</p>
     <dl>
-      {POLES.map((p) => <div><dt>{t(p.key as Key, locale)}</dt><dd>{p.examples}</dd></div>)}
+      {POLES.map((p) => <div><dt>{t(p.key, locale)}</dt><dd>{p.examples}</dd></div>)}
     </dl>
   </details>
   <p class="legend-method"><a href={methodologyHref}>{t('legend.methodology', locale)}</a></p>

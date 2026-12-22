@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ACTIVITY_WEIGHTS, activityWindowDays, computeActivity, countKpiDeltas, describeFactors, type ActivityInput } from './activity-index';
+import { ACTIVITY_WEIGHTS, activityWindowDays, computeActivity, countKpiDeltas, type ActivityInput } from './activity-index';
 
 const NOW = new Date('2026-09-07T12:00:00Z');
 const day = (n: number) => new Date(NOW.getTime() - n * 86_400_000).toISOString().slice(0, 10);
@@ -89,9 +89,5 @@ describe('helpers', () => {
   it('countKpiDeltas counts non-zero structured deltas only', () => {
     expect(countKpiDeltas([{ deltaDetail: { value: 2 } }, { deltaDetail: { value: 0 } }, {}, { deltaDetail: null }])).toBe(1);
     expect(countKpiDeltas(undefined)).toBe(0);
-  });
-  it('describeFactors lists only contributing factors', () => {
-    const s = describeFactors(computeActivity(FIXTURES.noEvents, NOW));
-    expect(s).toBe('digest 0.5d ago (+15)');
   });
 });

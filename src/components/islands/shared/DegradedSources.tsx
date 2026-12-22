@@ -84,7 +84,7 @@ function DegradedSourcesInner({ trackerSlug, healthOverride }: DegradedSourcesPr
         {items.map((it) => (
           <li key={it.id} className={`degraded-item degraded-${it.status}`} data-layer={it.id}>
             <span className="degraded-label">{it.labelKey ? t(it.labelKey as TranslationKey, locale) : it.label}</span>
-            <span className="degraded-status">{t(`degraded.status.${it.status}` as TranslationKey, locale)}</span>
+            <span className="degraded-status">{t(`degraded.status.${it.status}`, locale)}</span>
             <span className="degraded-last">{t('degraded.lastGood', locale)} {ago(it.lastGoodAt, tick, locale)}</span>
             {it.detail && <span className="degraded-detail" title={it.detail}>{it.detail}</span>}
           </li>
