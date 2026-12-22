@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T23:55:19Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-23/ty-article/.premium/israel-police-chief-vows-crackdown-on-attacks-against-arabs-journalists-police/000001a2-9eef-dcd0-adbf-9eff3e310000",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
