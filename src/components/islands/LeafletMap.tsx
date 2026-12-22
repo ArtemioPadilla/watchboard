@@ -78,6 +78,12 @@ interface Props {
    * zoom the main map passes through); its markers still answer clicks.
    */
   passive?: boolean;
+  /**
+   * A picture of one chapter (TopicChapters): what came before its window never
+   * joins a group of the window, so a count says how many places the chapter
+   * has, and its lines are only drawn (no hover card).
+   */
+  story?: boolean;
   /** The Leaflet map, once it exists. */
   onMap?: (map: L.Map) => void;
   /** On a touch screen one finger scrolls the page past the map and two move it. */
@@ -560,7 +566,7 @@ export default function LeafletMap({
   flights, terminatorPolygon, currentDate, timeWindow, aging = false, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
   onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
-  features = profileFeatures('neutral'), onSelectStack, passive = false, onMap, pageScroll = false,
+  features = profileFeatures('neutral'), onSelectStack, passive = false, story = false, onMap, pageScroll = false,
 }: Props) {
   const locale = useLocale();
   const center: LatLngExpression = mapCenter ? [mapCenter.lat, mapCenter.lon] : [29, 49];
@@ -615,11 +621,21 @@ export default function LeafletMap({
     const isPinned = (p: MapPoint) => !!selectedPointIds?.has(p.id) || freshIds.has(p.id);
     const free = regularPoints.filter(p => !isPinned(p));
     const pinned = regularPoints.filter(isPinned);
+    const group = (pts: MapPoint[]) => clusterByPixels(pts, zoom, CLUSTER_RADIUS_PX, p => labelPriority(p, newest));
+    if (story) {
+      const now = group(free.filter(inWindow));
+      // A spot the chapter marks needs no second, faint mark of what was there before.
+      const at = now.map(c => worldPx(c.lat, c.lon, zoom));
+      const clear = (c: PixelCluster<MapPoint>) => { const w = worldPx(c.lat, c.lon, zoom); return !at.some(n => Math.hypot(n.x - w.x, n.y - w.y) < 2 * CLUSTER_RADIUS_PX); };
+      return [...group(free.filter(p => !inWindow(p))).filter(clear), ...now, ...pinned.map(single)];
+    }
     return [
-      ...clusterByPixels(free, zoom, CLUSTER_RADIUS_PX, p => labelPriority(p, newest)),
+      ...group(free),
       ...pinned.map(single),
     ];
-  }, [regularPoints, zoom, selectedPointIds, freshIds, newest]);
+    // inWindow reads timeWindow; only a story groups by it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [regularPoints, zoom, selectedPointIds, freshIds, newest, story, story && timeWindow?.start, story && timeWindow?.end]);
   // Permanent labels never overlap: the highest priority is placed first and
   // one that would collide stays a hover tooltip. The selection's name is
   // placed first, whatever its rank.
@@ -860,6 +876,7 @@ export default function LeafletMap({
         return (
           <Polyline
             key={`line-${i}`}
+            interactive={!story}
             positions={positions}
             bubblingMouseEvents={false}
             pathOptions={{
@@ -939,7 +956,7 @@ export default function LeafletMap({
       {/* Regular map points -- one marker per screen spot (plan F3), the
           lead's tier on top */}
       {[...clusters]
-        .sort((a, b) => b.members[0].tier - a.members[0].tier)
+        .sort((a, b) => (story ? Number(a.members.some(inWindow)) - Number(b.members.some(inWindow)) : 0) || b.members[0].tier - a.members[0].tier)
         .map(c => {
           const pt = c.members[0];
           const color = catColor(pt.cat, categories);

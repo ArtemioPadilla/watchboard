@@ -257,7 +257,7 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
 
   if (dailyEvents.length > 0) {
     const label = eraLabel || 'Events';
-    eras.push({ era: label, events: dailyEvents });
+    eras.push({ era: label, events: dailyEvents, daily: true });
     // The partition era's label is tracker.json text, which is English.
     if (useLocale) englishEras.push(label);
   }

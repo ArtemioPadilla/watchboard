@@ -28,7 +28,7 @@ Son **32 entregas**, cada una un PR: 2 urgentes, 24 de las siete fases y 6 de se
 | 16 | 4.1 · Seguir desde cualquier página | 1.4 | ☑ |
 | 17 | 4.2 · Próximas fechas | 1.3 | ☑ |
 | 18 | 4.3 · Un aviso al día y newsletter visible | 1.3, 4.1 | ☑ |
-| 19 | 2.3 · Capítulos con mapa | 2.1 | ☐ |
+| 19 | 2.3 · Capítulos con mapa | 2.1 | ☑ |
 | 20 | 2.4 · Cuatro marcos de página | 2.1 | ☐ |
 | 21 | 3.2 · Páginas de evento en español | 3.1 | ☐ |
 | 22 | 5.1 · Siglas y quién es quién | 3.1 | ☐ |
@@ -135,6 +135,8 @@ La noche retenida trae **45 eventos nuevos en 28 trackers, 36 cambios de KPI y 1
 **Cómo quedó.** Junto a "Qué cambió" dice "3 nuevas para ti desde 19 dic" y cada una lleva "Nueva" antes del título; el titular cuenta si es un evento que no habías visto. Volver antes de 30 minutos es la misma visita, así que las marcas no se borran al recargar. El aviso de privacidad ya dice qué se guarda.
 
 **2.3 · Capítulos con mapa.** 122 temas ya tienen tres o más eras. Cada era es un capítulo, y al avanzar el mapa cambia su ventana de tiempo con el modelo existente (`time-window.ts`, `story-replay.ts`). Se puede usar con teclado y sin animación.
+
+- **Cómo quedó.** Un capítulo a la vez: su nombre, sus fechas, un mapa de lo que pasó ahí y sus eventos en orden. De los 908 capítulos de esos 122 temas, 771 tienen algo en el mapa; los demás lo dicen. Lo anterior queda tenue y lo posterior no se dibuja. El último capítulo, «Lo más reciente», va de hoy hacia atrás y su mapa muestra los días que la lista tiene a la vista. El mapa no toma gestos, así que nunca detiene el desplazamiento de la página; el mapa para explorar sigue siendo el del tema. Cada capítulo tiene su dirección (`#chapter-3`). Los nombres de los capítulos siguen en inglés donde el archivo no está traducido (6.3).
 
 **2.4 · Cuatro marcos de página.** `src/lib/page-frame.ts`, igual que el perfil del mapa: conflicto, país, historia, cultura y ciencia. Cambian el orden, los nombres de sección y el tono. BTS deja de verse como un parte de guerra.
 

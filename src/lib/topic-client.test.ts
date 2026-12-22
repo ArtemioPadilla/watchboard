@@ -4,6 +4,7 @@ import { arrivalStep, freshWords, sectionInView, topicTarget } from './topic-cli
 describe('topicTarget', () => {
   it('follows the section addresses of the old page', () => {
     expect(topicTarget('#timeline')).toBe('sec-timeline');
+    expect(topicTarget('#chapter-3')).toBe('sec-timeline');
     expect(topicTarget('#events')).toBe('sec-latest');
     expect(topicTarget('#casualties')).toBe('sec-humanitarian');
   });

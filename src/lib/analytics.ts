@@ -45,6 +45,7 @@ export interface ReaderEvents {
   // Maps, timelines, home.
   home_map_reached: Record<string, never>;
   timeline_event_expanded: { event_title: string; year: string };
+  chapter_opened: { tracker_slug: string; chapter: number; of: number };
   map_filter_toggled: { category: string };
   map_point_selected: { category: string };
   map_replay_started: { steps: number; context: '2d' | '3d' };

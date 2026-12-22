@@ -4,6 +4,7 @@
  * addresses, open the folded block a link points into, mark in the bar the
  * section being read, and say which events are new to this reader.
  */
+import { chapterFromHash } from './chapters';
 import { isMapAddress } from './home-client';
 import { parseSeen, SEEN_KEY, visitTopic, type Visit } from './last-visit';
 import { scrollWithin } from './scroll-within';
@@ -18,6 +19,8 @@ const OLD: Record<string, string> = {
 /** The element an address names on this page, whichever way it was written. */
 export function topicTarget(hash: string): string | null {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
+  // A chapter is drawn after the page: go to where they are read.
+  if (chapterFromHash(id, 999) !== null) return SECTION_ANCHOR.timeline;
   return id ? OLD[id] ?? id : null;
 }
 

@@ -18,6 +18,11 @@
   animation: fadeSlideIn 0.2s ease;
 }
 
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* 2D: bottom-left, above the timeline bar, under the category chips. */
 .sel-card--2d {
   left: 12px;

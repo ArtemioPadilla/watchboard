@@ -44,6 +44,32 @@ test.describe("A topic's page", () => {
     });
   }
 
+  // Plan 2.3: the history is read a chapter at a time, beside a map of it.
+  test('the history is told in chapters, each with its map', async ({ page }) => {
+    await page.goto('./es/crispr-gene-therapy/#chapter-2', { waitUntil: 'load' });
+    const chapters = page.getByTestId('topic-chapters');
+    await expect(chapters).toBeInViewport({ timeout: 30_000 });
+    await expect(chapters.locator('.chap-count')).toHaveText(/^Capítulo 2 de \d+ · \S/);
+    const map = page.getByTestId('chapter-map');
+    await expect(map.locator('path.leaflet-interactive, .map-cluster').first()).toBeVisible({ timeout: 30_000 });
+    // A picture of the chapter: nothing in it takes the keyboard or the wheel.
+    await expect(map.locator('a, button, [tabindex="0"]')).toHaveCount(0);
+
+    const name = chapters.locator('h3');
+    const next = chapters.locator('.chap-next');
+    const comes = await next.locator('b').textContent();
+    await next.click();
+    await expect(name).toHaveText(comes!);
+    await expect(name).toBeFocused();
+    await expect(name).toBeInViewport();
+    await expect(page).toHaveURL(/#chapter-3$/);
+    await expect(chapters.locator('[aria-current="step"] .chap-name')).toHaveText(comes!);
+
+    const event = chapters.locator('.chap-events details').first();
+    await event.locator('summary').click();
+    await expect(event.locator('.chap-ev-sources')).toContainText(/nivel \d/);
+  });
+
   test('each figure says what it is, and its source on a press', async ({ page }) => {
     await page.goto('./iran-conflict/');
     const figures = page.locator('#sec-figures .fig:visible');

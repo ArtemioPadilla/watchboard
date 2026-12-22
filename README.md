@@ -377,7 +377,7 @@ watchboard/
 │   │   │   └── ...
 │   │   └── islands/                   # Client-hydrated React components
 │   │       ├── IntelMap.tsx           # Leaflet 2D map
-│   │       ├── TimelineSection.tsx    # Click-to-expand timeline
+│   │       ├── TopicChapters.tsx      # The history in chapters, each with its map
 │   │       ├── MilitaryTabs.tsx       # Tabbed military view
 │   │       └── CesiumGlobe/           # 3D globe + hooks
 │   ├── lib/
