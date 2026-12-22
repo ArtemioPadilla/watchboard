@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T06:25:44Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "fukushima-disaster"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.straitstimes.com/asia/east-asia/japan-to-revise-fukushima-decommissioning-road-map-by-next-summer",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
