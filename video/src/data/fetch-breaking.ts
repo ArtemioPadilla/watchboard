@@ -655,13 +655,6 @@ export function escalationScore(
   const dir = join(trackersDir, slug, 'data', 'events');
   if (!existsSync(dir)) return { recent: 0, baseline: 0, ratio: 0, bonus: 0 };
 
-  let files: string[];
-  try {
-    files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-  } catch {
-    return { recent: 0, baseline: 0, ratio: 0, bonus: 0 };
-  }
-
   const countOn = (date: string): number => {
     const f = join(dir, `${date}.json`);
     if (!existsSync(f)) return 0;

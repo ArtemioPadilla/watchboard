@@ -12,7 +12,8 @@
  *      ontology/outlets/wikidata-cache.json (`--offline` reads only that):
  *      the item whose official website (P856) is the publisher's host, else
  *      the item whose label or alias is the publisher's name and whose
- *      "instance of" says it is a news outlet (most sitelinks wins).
+ *      "instance of" says it is a news outlet (most sitelinks wins), unless
+ *      the host's country ending says otherwise.
  *   3. Fields: country (P17, else P495) as ISO 3166 (P297), language (P407,
  *      else P364) as ISO 639-1 (P218), ownership from P31/P127 labels
  *      (src/lib/coverage/outlets.ts), lean only from a referenced P1387.
@@ -20,6 +21,10 @@
  *      reason) is applied last; ontology/outlets/audit.json records every
  *      decision. A publisher with no match is still listed (origin "seen")
  *      so its tier and name resolve; its country and ownership stay unknown.
+ *      A matched outlet that left the most-seen list keeps its last record.
+ *
+ * Weekly in ontology-refresh.yml. Nothing is written when Wikidata cannot be
+ * reached for so long that the step runs out of time.
  *
  * Usage: npx tsx scripts/coverage/build-outlets.ts [--offline] [--top 400] [--dry-run]
  */
@@ -28,8 +33,8 @@ import path from 'node:path';
 import { publisherOf, splitOutletSuffix } from '../lib/alert-format';
 import { blueskyDomainHandle, classifySource, hostOf, majorOutletForHost } from '../../src/lib/source-tiers';
 import {
-  classifyOwnership, hostKey, isNewsItem, leanFromLabel, mergeRegistry, nameKey,
-  OutletRegistrySchema, type OutletOverride, type OutletRecord,
+  classifyOwnership, hostContradictsCountry, hostKey, isNewsItem, leanFromLabel, mergeRegistry, nameKey,
+  OutletRegistrySchema, withPrevious, type OutletOverride, type OutletRecord,
 } from '../../src/lib/coverage/outlets';
 
 const ROOT = process.cwd();
@@ -234,7 +239,7 @@ async function main(): Promise<void> {
     }
     cands = [...new Set(cands)];
     try { await fetchEntities(cands); } catch (e) { console.warn(`entities: ${(e as Error).message}`); }
-    const classIds = cands.flatMap((q) => cache.entities[q]?.p31 ?? []);
+    const classIds = cands.flatMap((q) => [...(cache.entities[q]?.p31 ?? []), ...(cache.entities[q]?.p17.slice(0, 1) ?? [])]);
     try { await fetchEntities(classIds); } catch { /* labels only */ }
 
     const rejected: AuditRow['rejected'] = [];
@@ -256,6 +261,11 @@ async function main(): Promise<void> {
         if (!isNewsItem(e.p31.map(label))) { rejected.push({ qid: q, label: label(q), why: `not a news outlet (${e.p31.map(label).join(', ') || 'no P31'})` }); return false; }
         if (hosts.length && e.p856.length && !e.p856.some((u) => hosts.some((h) => hostKey(hostOf(u) ?? '').endsWith(h) || h.endsWith(hostKey(hostOf(u) ?? ''))))) {
           rejected.push({ qid: q, label: label(q), why: `website ${e.p856[0]} is not ${hosts[0]}` });
+          return false;
+        }
+        const country = cache.entities[e.p17[0] ?? e.p495[0]]?.p297;
+        if (hosts.length && hostContradictsCountry(hosts[0], country)) {
+          rejected.push({ qid: q, label: label(q), why: `${hosts[0]} is not from ${country}` });
           return false;
         }
         return true;
@@ -302,7 +312,8 @@ async function main(): Promise<void> {
     else cur.names = [...new Set([...cur.names, ...r.names])];
   }
   const overrides: OutletOverride[] = fs.existsSync(OVERRIDES) ? JSON.parse(fs.readFileSync(OVERRIDES, 'utf8')).overrides : [];
-  const outlets = mergeRegistry([...byId.values()], overrides);
+  const previous: OutletRecord[] = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')).outlets : [];
+  const outlets = mergeRegistry(withPrevious(previous, [...byId.values()]), overrides);
   const registry = OutletRegistrySchema.parse({ version: 1, generatedAt: new Date().toISOString().slice(0, 10), license: 'Outlet facts from Wikidata (CC0) and ontology/outlets/overrides.json', outlets });
 
   const matched = outlets.filter((o) => o.wikidata);

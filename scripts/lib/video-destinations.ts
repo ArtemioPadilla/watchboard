@@ -57,8 +57,7 @@ export const DESTINATIONS: readonly DestinationSpec[] = [
       { name: 'YOUTUBE_CLIENT_ID', kind: 'secret', missing: 'the YouTube adapter stays off' },
       { name: 'YOUTUBE_CLIENT_SECRET', kind: 'secret', missing: 'the YouTube adapter stays off' },
       // An API key cannot upload: uploading writes to a channel, which needs
-      // an OAuth refresh token. backfill-youtube.ts gets by with a key because
-      // it only reads.
+      // an OAuth refresh token.
       { name: 'YOUTUBE_REFRESH_TOKEN', kind: 'secret', missing: 'the YouTube adapter stays off' },
     ],
   },

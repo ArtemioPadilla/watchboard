@@ -1144,6 +1144,15 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/fix-event-lint.ts --since "$(date -u -d '-3 days' +%F)" || echo "::warning::fix-event-lint failed; the linter below still reports what it would have fixed"
 
+      - name: Settle source tiers
+        # Every source at the tier the fixed table gives it: a news outlet
+        # filed at tier 1, an aggregator link above 4, Reuters' own Bluesky
+        # account at 4 (scripts/settle-source-tiers.ts). Before the unverified
+        # marks, which are decided by tier.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-source-tiers.ts
+
       - name: Mark unverified high-impact events
         # Breaking or deaths-reporting events without one tier <= 2 source or
         # two independent tier <= 3 sources get `status: "unverified"`, set

@@ -2,12 +2,11 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fixAll, fixSource, nameForResolved, offlineResolve, planFile, tierForResolved } from '../scripts/fix-aggregator-sources';
+import { fixAll, fixSource, nameForResolved, offlineResolve, planFile, tierForResolved } from '../scripts/settle-source-tiers';
 import { scanAll, strictFailures } from '../scripts/check-source-tiers';
 import { classifySource } from '../src/lib/source-tiers';
 
 const GN = 'https://news.google.com/rss/articles/CBMi-AFBVV95cUxQNW5zNDdadE1W?oc=5';
-const none = new Map<string, string>();
 
 /** A legacy Google News id: base64url of 08 13 22 <len> <url>. */
 function legacyGoogleNewsUrl(target: string): string {
@@ -31,35 +30,41 @@ describe('offlineResolve', () => {
 
 describe('fixSource', () => {
   it('downgrades an unresolved aggregator link to tier 4 whatever its name says', () => {
-    expect(fixSource({ name: 'Reuters', tier: 2, url: GN }, none)).toMatchObject({ action: 'downgraded', next: { tier: 4 } });
-    expect(fixSource({ name: 'Yahoo Finance', tier: 1, url: 'https://finance.yahoo.com/news/x.html' }, none)?.next.tier).toBe(4);
-    expect(fixSource({ name: 'Google News', tier: 4, url: GN }, none)).toBeNull();
+    expect(fixSource({ name: 'Reuters', tier: 2, url: GN })).toMatchObject({ action: 'downgraded', next: { tier: 4 } });
+    expect(fixSource({ name: 'Yahoo Finance', tier: 1, url: 'https://finance.yahoo.com/news/x.html' })?.next.tier).toBe(4);
+    expect(fixSource({ name: 'Google News', tier: 4, url: GN })).toBeNull();
   });
 
-  it('resolves through the cache and takes the tier the table gives the outlet', () => {
-    const cache = new Map([[GN, 'https://www.reuters.com/world/story-2026-12-01/']]);
-    expect(fixSource({ name: 'Google News', tier: 3, url: GN }, cache)).toMatchObject({
+  it('takes the outlet a link carries, at the tier the table gives it', () => {
+    const url = legacyGoogleNewsUrl('https://www.reuters.com/world/story-2026-12-01/');
+    expect(fixSource({ name: 'Google News', tier: 3, url })).toMatchObject({
       action: 'resolved',
       next: { name: 'Reuters', url: 'https://www.reuters.com/world/story-2026-12-01/', tier: 2 },
     });
   });
 
   it('does not "resolve" to another aggregator', () => {
-    const cache = new Map([[GN, 'https://news.yahoo.com/x.html']]);
-    expect(fixSource({ name: 'Google News', tier: 2, url: GN }, cache)?.action).toBe('downgraded');
+    expect(fixSource({ name: 'Google News', tier: 2, url: legacyGoogleNewsUrl('https://news.yahoo.com/x.html') })?.action).toBe('downgraded');
+  });
+
+  it('gives a post by an outlet’s own Bluesky account the outlet’s tier, and nobody else’s', () => {
+    // As the act agent filed it in trackers/yemen-conflict on 16 Dec 2026.
+    expect(fixSource({ name: 'Reuters (Bluesky)', tier: 4, url: 'https://bsky.app/profile/reuters.com/post/3n4seegyvc52p' })).toMatchObject({ action: 'raised', next: { tier: 2 } });
+    expect(fixSource({ name: 'Reuters (Bluesky)', tier: 2, url: 'https://bsky.app/profile/reuters.com/post/3n4seegyvc52p' })).toBeNull();
+    expect(fixSource({ name: 'OSINT account', tier: 4, url: 'https://bsky.app/profile/someone.bsky.social/post/3x' })).toBeNull();
   });
 
   it('caps wikis, social posts and outlets at the table tier', () => {
-    expect(fixSource({ name: 'Wikipedia', tier: 3, url: 'https://en.wikipedia.org/wiki/X' }, none)).toMatchObject({ action: 'retiered', next: { tier: 4 } });
-    expect(fixSource({ name: 'Le Monde', tier: 1, url: 'https://www.lemonde.fr/x' }, none)?.next.tier).toBe(2);
-    expect(fixSource({ name: 'Google News', tier: 2 }, none)?.next.tier).toBe(4); // named aggregator, no URL
+    expect(fixSource({ name: 'Wikipedia', tier: 3, url: 'https://en.wikipedia.org/wiki/X' })).toMatchObject({ action: 'retiered', next: { tier: 4 } });
+    expect(fixSource({ name: 'Le Monde', tier: 1, url: 'https://www.lemonde.fr/x' })?.next.tier).toBe(2);
+    expect(fixSource({ name: 'Google News', tier: 2 })?.next.tier).toBe(4); // named aggregator, no URL
   });
 
   it('leaves defensible and merely doubtful tiers alone', () => {
-    expect(fixSource({ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/x' }, none)).toBeNull();
-    expect(fixSource({ name: 'Wikipedia', tier: 4, url: 'https://en.wikipedia.org/wiki/X' }, none)).toBeNull();
+    expect(fixSource({ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/x' })).toBeNull();
+    expect(fixSource({ name: 'Wikipedia', tier: 4, url: 'https://en.wikipedia.org/wiki/X' })).toBeNull();
     // Unlisted domain at tier 1: an allowlist gap (warning), not certain.
-    expect(fixSource({ name: 'Some Observatory', tier: 1, url: 'https://observatory.example/x' }, none)).toBeNull();
+    expect(fixSource({ name: 'Some Observatory', tier: 1, url: 'https://observatory.example/x' })).toBeNull();
   });
 });
 
@@ -90,7 +95,7 @@ describe('planFile', () => {
   }
 ]
 `;
-    const plan = planFile(text, 'events', { tracker: 't', file: 'events/2026-12-01.json', resolutions: none })!;
+    const plan = planFile(text, 'events', { tracker: 't', file: 'events/2026-12-01.json' })!;
     expect(plan.spliced).toBe(true);
     expect(plan.changes).toHaveLength(1);
     expect(plan.text).toBe(text.replace('"tier": 2, "url": "https://news', '"tier": 4, "url": "https://news'));
@@ -98,9 +103,9 @@ describe('planFile', () => {
 
   it('walks timeline eras and returns null when nothing changes', () => {
     const tl = JSON.stringify([{ era: 'x', events: [{ id: 'a', sources: [{ name: 'W', tier: 2, url: 'https://en.wikipedia.org/wiki/A' }] }] }], null, 2);
-    const plan = planFile(tl, 'timeline', { tracker: 't', file: 'timeline.json', resolutions: none })!;
+    const plan = planFile(tl, 'timeline', { tracker: 't', file: 'timeline.json' })!;
     expect(JSON.parse(plan.text)[0].events[0].sources[0].tier).toBe(4);
-    expect(planFile(plan.text, 'timeline', { tracker: 't', file: 'timeline.json', resolutions: none })).toBeNull();
+    expect(planFile(plan.text, 'timeline', { tracker: 't', file: 'timeline.json' })).toBeNull();
   });
 });
 
@@ -121,12 +126,12 @@ describe('fixAll on a corpus', () => {
 
   it('takes check-source-tiers from errors to none, and a second run is a no-op', () => {
     expect(strictFailures(scanAll(dir))).toHaveLength(3);
-    const dry = fixAll({ trackersDir: dir, write: false, resolutions: none });
+    const dry = fixAll({ trackersDir: dir, write: false });
     expect(dry.changes).toHaveLength(3);
     expect(strictFailures(scanAll(dir))).toHaveLength(3); // dry run wrote nothing
-    fixAll({ trackersDir: dir, write: true, resolutions: none });
+    fixAll({ trackersDir: dir, write: true });
     expect(strictFailures(scanAll(dir))).toHaveLength(0);
-    expect(fixAll({ trackersDir: dir, write: true, resolutions: none }).changes).toHaveLength(0);
+    expect(fixAll({ trackersDir: dir, write: true }).changes).toHaveLength(0);
     expect(JSON.parse(readFileSync(join(dir, 'demo', 'data', 'events', '2026-12-01.json'), 'utf8'))[0].sources.map((s: { tier: number }) => s.tier)).toEqual([4, 2]);
   });
 });

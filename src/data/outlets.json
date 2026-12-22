@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20",
+ "generatedAt": "2026-12-22",
  "license": "Outlet facts from Wikidata (CC0) and ontology/outlets/overrides.json",
  "outlets": [
   {
@@ -13,12 +13,13 @@
     "1news",
     "1news co nz"
    ],
-   "country": "MY",
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": "Q59555158",
+   "country": "NZ",
+   "language": "en",
+   "ownership": "public-broadcaster",
+   "ownershipBasis": "news service of Television New Zealand",
+   "wikidata": null,
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override"
   },
   {
    "id": "247wallst.com",
@@ -36,20 +37,6 @@
    "wikidata": "Q68896999",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "6abc-philadelphia",
-   "name": "6abc Philadelphia",
-   "domains": [],
-   "names": [
-    "6abc philadelphia"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "9to5google.com",
@@ -119,6 +106,22 @@
    "wikidata": "Q724844",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "abc.com.py",
+   "name": "abc.com.py",
+   "domains": [
+    "abc.com.py"
+   ],
+   "names": [
+    "abc com py"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "abc.net.au",
@@ -542,12 +545,13 @@
   },
   {
    "id": "antaranews.com",
-   "name": "ANTARA News",
+   "name": "Antara",
    "domains": [
     "antaranews.com",
     "antarafoto.com"
    ],
    "names": [
+    "en antaranews com",
     "antara news",
     "antara"
    ],
@@ -558,6 +562,22 @@
    "wikidata": "Q571116",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "aol.co.uk",
+   "name": "aol.co.uk",
+   "domains": [
+    "aol.co.uk"
+   ],
+   "names": [
+    "aol co uk"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "aol.com",
@@ -742,6 +762,22 @@
    "origin": "wikidata"
   },
   {
+   "id": "article.wn.com",
+   "name": "article.wn.com",
+   "domains": [
+    "article.wn.com"
+   ],
+   "names": [
+    "article wn com"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "arynews.tv",
    "name": "ARY News",
    "domains": [
@@ -758,20 +794,6 @@
    "wikidata": "Q4653979",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "auto-test",
-   "name": "Auto Test",
-   "domains": [],
-   "names": [
-    "auto test"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "axadletimes.com",
@@ -927,11 +949,11 @@
    "origin": "wikidata"
   },
   {
-   "id": "bgr",
-   "name": "BGR",
+   "id": "biggo-finance",
+   "name": "BigGo Finance",
    "domains": [],
    "names": [
-    "bgr"
+    "biggo finance"
    ],
    "country": null,
    "language": null,
@@ -973,6 +995,20 @@
    "wikidata": "Q6096198",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "bioengineer-org",
+   "name": "Bioengineer.org",
+   "domains": [],
+   "names": [
+    "bioengineer org"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "bloomberg.com",
@@ -1187,6 +1223,36 @@
    "origin": "wikidata"
   },
   {
+   "id": "cedarnews.net",
+   "name": "cedarnews.net",
+   "domains": [
+    "cedarnews.net"
+   ],
+   "names": [
+    "cedarnews net"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
+   "id": "chinadailyhk",
+   "name": "chinadailyhk",
+   "domains": [],
+   "names": [
+    "chinadailyhk"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "cidrap.umn.edu",
    "name": "CIDRAP",
    "domains": [
@@ -1218,6 +1284,39 @@
    "ownership": "private",
    "ownershipBasis": "owned by: media company; conglomerate; Clarín Group",
    "wikidata": "Q878108",
+   "lean": null,
+   "origin": "wikidata"
+  },
+  {
+   "id": "clashreport",
+   "name": "ClashReport",
+   "domains": [],
+   "names": [
+    "clashreport"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
+   "id": "click2houston.com",
+   "name": "KPRC-TV",
+   "domains": [
+    "click2houston.com"
+   ],
+   "names": [
+    "click2houston com",
+    "click2houston",
+    "kprc tv"
+   ],
+   "country": "US",
+   "language": null,
+   "ownership": "private",
+   "ownershipBasis": "owned by: business; Graham Media Group",
+   "wikidata": "Q6335827",
    "lean": null,
    "origin": "wikidata"
   },
@@ -1273,22 +1372,6 @@
    "wikidata": "Q1544247",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "cnevpost.com",
-   "name": "CnEVPost",
-   "domains": [
-    "cnevpost.com"
-   ],
-   "names": [
-    "cnevpost"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "cnn.com",
@@ -1401,8 +1484,8 @@
     "cp24.com"
    ],
    "names": [
-    "cp24",
-    "cp24 com"
+    "cp24 com",
+    "cp24"
    ],
    "country": "CA",
    "language": null,
@@ -1467,6 +1550,20 @@
    "origin": "wikidata"
   },
   {
+   "id": "cwibc-co-id",
+   "name": "cwibc.co.id",
+   "domains": [],
+   "names": [
+    "cwibc co id"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "dabangasudan.org",
    "name": "Radio Dabanga",
    "domains": [
@@ -1497,6 +1594,22 @@
    "wikidata": "Q5209324",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "dailynewshungary.com",
+   "name": "Daily News Hungary",
+   "domains": [
+    "dailynewshungary.com"
+   ],
+   "names": [
+    "daily news hungary"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "dailypakistan.com.pk",
@@ -1584,6 +1697,20 @@
    "origin": "wikidata"
   },
   {
+   "id": "debate",
+   "name": "Debate",
+   "domains": [],
+   "names": [
+    "debate"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "defensenews.com",
    "name": "Defense News",
    "domains": [
@@ -1601,6 +1728,22 @@
    "wikidata": "Q3021206",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "democrata.es",
+   "name": "Democrata",
+   "domains": [
+    "democrata.es"
+   ],
+   "names": [
+    "democrata"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "detroitnews.com",
@@ -1638,20 +1781,6 @@
    "wikidata": "Q11231",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "diario-cambio",
-   "name": "Diario Cambio",
-   "domains": [],
-   "names": [
-    "diario cambio"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "dvb.no",
@@ -1710,6 +1839,20 @@
    "origin": "wikidata"
   },
   {
+   "id": "economic-times",
+   "name": "The Economic Times",
+   "domains": [],
+   "names": [
+    "economic times"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "economist.com",
    "name": "The Economist",
    "domains": [
@@ -1741,6 +1884,23 @@
    "origin": "seen"
   },
   {
+   "id": "elcomercio.pe",
+   "name": "El Comercio (Perú)",
+   "domains": [
+    "elcomercio.pe"
+   ],
+   "names": [
+    "el comercio peru",
+    "el comercio"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "eldiario.es",
    "name": "El Diario",
    "domains": [
@@ -1756,6 +1916,23 @@
    "wikidata": "Q8774265",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "eleconomista.com.mx",
+   "name": "eleconomista.com.mx",
+   "domains": [
+    "eleconomista.com.mx"
+   ],
+   "names": [
+    "eleconomista com mx",
+    "el economista"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "eleconomista.es",
@@ -1856,6 +2033,23 @@
    "origin": "wikidata"
   },
   {
+   "id": "elnacional.com",
+   "name": "elnacional.com",
+   "domains": [
+    "elnacional.com"
+   ],
+   "names": [
+    "elnacional com",
+    "el nacional"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "elnorte.com",
    "name": "El Norte",
    "domains": [
@@ -1954,6 +2148,22 @@
    "wikidata": "Q1321495",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "eluniverso.com",
+   "name": "El Universo",
+   "domains": [
+    "eluniverso.com"
+   ],
+   "names": [
+    "el universo"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "emol.com",
@@ -2201,6 +2411,20 @@
    "origin": "wikidata"
   },
   {
+   "id": "firstpost",
+   "name": "Firstpost",
+   "domains": [],
+   "names": [
+    "firstpost"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "focustaiwan.tw",
    "name": "Focus Taiwan (CNA)",
    "domains": [
@@ -2211,6 +2435,7 @@
    ],
    "names": [
     "focus taiwan cna",
+    "focus taiwan",
     "central news agency"
    ],
    "country": "TW",
@@ -2294,28 +2519,14 @@
    "origin": "wikidata"
   },
   {
-   "id": "fox-8-news",
-   "name": "FOX 8 News",
-   "domains": [],
-   "names": [
-    "fox 8 news"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
    "id": "foxbusiness.com",
    "name": "Fox Business",
    "domains": [
     "foxbusiness.com"
    ],
    "names": [
-    "foxbusiness com",
-    "fox business"
+    "fox business",
+    "foxbusiness com"
    ],
    "country": "US",
    "language": null,
@@ -2397,6 +2608,22 @@
    "wikidata": "Q5499915",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "freepressjournal.in",
+   "name": "Free Press Journal",
+   "domains": [
+    "freepressjournal.in"
+   ],
+   "names": [
+    "free press journal"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "ft.com",
@@ -2555,6 +2782,22 @@
    "origin": "wikidata"
   },
   {
+   "id": "globalnews.ca",
+   "name": "Global News",
+   "domains": [
+    "globalnews.ca"
+   ],
+   "names": [
+    "global news"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "globalsecurity.org",
    "name": "GlobalSecurity.org",
    "domains": [
@@ -2635,23 +2878,6 @@
    "wikidata": "Q278458",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "gvwire.com",
-   "name": "gvwire.com",
-   "domains": [
-    "gvwire.com"
-   ],
-   "names": [
-    "gvwire com",
-    "gv wire"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "haaretz.com",
@@ -2831,8 +3057,24 @@
    "origin": "wikidata"
   },
   {
+   "id": "hungarytoday.hu",
+   "name": "Hungary Today",
+   "domains": [
+    "hungarytoday.hu"
+   ],
+   "names": [
+    "hungary today"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "hurriyetdailynews.com",
-   "name": "Hurriyet Daily News",
+   "name": "Hürriyet Daily News",
    "domains": [
     "hurriyetdailynews.com"
    ],
@@ -2846,6 +3088,23 @@
    "wikidata": "Q1507755",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "i24news.tv",
+   "name": "i24news.tv",
+   "domains": [
+    "i24news.tv"
+   ],
+   "names": [
+    "i24news tv",
+    "i24news"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "ibtimes.co.uk",
@@ -2883,6 +3142,20 @@
    "wikidata": "Q6510653",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "il-sole-24-ore",
+   "name": "Il Sole 24 ORE",
+   "domains": [],
+   "names": [
+    "il sole 24 ore"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "imdb.com",
@@ -2952,6 +3225,23 @@
    "origin": "wikidata"
   },
   {
+   "id": "indiatoday.in",
+   "name": "India Today",
+   "domains": [
+    "indiatoday.in"
+   ],
+   "names": [
+    "india today"
+   ],
+   "country": "IN",
+   "language": "en",
+   "ownership": "private",
+   "ownershipBasis": "owned by: publishing house; conglomerate; book publisher; company; holding company; media conglomerate; India Today Group",
+   "wikidata": "Q1661219",
+   "lean": null,
+   "origin": "wikidata"
+  },
+  {
    "id": "indiewire.com",
    "name": "IndieWire",
    "domains": [
@@ -2986,20 +3276,6 @@
    "origin": "wikidata"
   },
   {
-   "id": "informabtl",
-   "name": "InformaBTL",
-   "domains": [],
-   "names": [
-    "informabtl"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
    "id": "informador.mx",
    "name": "El Informador",
    "domains": [
@@ -3015,22 +3291,6 @@
    "wikidata": "Q5351440",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "insideworldfootball.com",
-   "name": "Inside World Football",
-   "domains": [
-    "insideworldfootball.com"
-   ],
-   "names": [
-    "inside world football"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "instyle.com",
@@ -3058,8 +3318,8 @@
     "internazionale.it"
    ],
    "names": [
-    "internazionale",
-    "internazionale it"
+    "internazionale it",
+    "internazionale"
    ],
    "country": "IT",
    "language": "it",
@@ -3152,16 +3412,34 @@
    "origin": "wikidata"
   },
   {
+   "id": "israelhayom.com",
+   "name": "Israel Hayom",
+   "domains": [
+    "israelhayom.com",
+    "israelhayom.co.il"
+   ],
+   "names": [
+    "israel hayom"
+   ],
+   "country": "IL",
+   "language": "he",
+   "ownership": "private",
+   "ownershipBasis": "owned by: human; Miriam Adelson",
+   "wikidata": "Q1632726",
+   "lean": null,
+   "origin": "wikidata"
+  },
+  {
    "id": "israelnationalnews.com",
-   "name": "Israel National News",
+   "name": "Arutz Sheva",
    "domains": [
     "israelnationalnews.com",
     "inn.co.il",
     "7kanal.co.il"
    ],
    "names": [
-    "israel national news",
     "israelnationalnews com",
+    "israel national news",
     "arutz sheva"
    ],
    "country": "IL",
@@ -3171,6 +3449,22 @@
    "wikidata": "Q716861",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "jamaica-gleaner.com",
+   "name": "Jamaica Gleaner",
+   "domains": [
+    "jamaica-gleaner.com"
+   ],
+   "names": [
+    "jamaica gleaner"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "japantimes.co.jp",
@@ -3191,13 +3485,13 @@
   },
   {
    "id": "jns.org",
-   "name": "JNS",
+   "name": "Jewish News Syndicate",
    "domains": [
     "jns.org"
    ],
    "names": [
-    "jns",
     "jns org",
+    "jns",
     "jewish news syndicate"
    ],
    "country": "US",
@@ -3313,22 +3607,6 @@
    "origin": "wikidata"
   },
   {
-   "id": "khaosodenglish.com",
-   "name": "Khaosod English",
-   "domains": [
-    "khaosodenglish.com"
-   ],
-   "names": [
-    "khaosod english"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
    "id": "khmertimeskh.com",
    "name": "Khmer Times",
    "domains": [
@@ -3346,7 +3624,7 @@
   },
   {
    "id": "koreaherald.com",
-   "name": "Korea Herald",
+   "name": "The Korea Herald",
    "domains": [
     "koreaherald.com"
    ],
@@ -3379,7 +3657,7 @@
   },
   {
    "id": "koreatimes.co.kr",
-   "name": "Korea Times",
+   "name": "The Korea Times",
    "domains": [
     "koreatimes.co.kr"
    ],
@@ -3481,29 +3759,15 @@
    "origin": "wikidata"
   },
   {
-   "id": "la-verdad-noticias",
-   "name": "La Verdad Noticias",
-   "domains": [],
-   "names": [
-    "la verdad noticias"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
    "id": "lanacion.com.ar",
-   "name": "La Nación",
+   "name": "La Nación (Argentina)",
    "domains": [
     "lanacion.com.ar",
     "lanacion.com"
    ],
    "names": [
-    "la nacion",
-    "la nacion argentina"
+    "la nacion argentina",
+    "la nacion"
    ],
    "country": "AR",
    "language": "es",
@@ -3515,11 +3779,12 @@
   },
   {
    "id": "larepublica.pe",
-   "name": "La República",
+   "name": "La República (Perú)",
    "domains": [
     "larepublica.pe"
    ],
    "names": [
+    "la republica peru",
     "la republica"
    ],
    "country": "PE",
@@ -3561,6 +3826,20 @@
    "wikidata": "Q2601390",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "latest-news-from-azerbaijan",
+   "name": "Latest news from Azerbaijan",
+   "domains": [],
+   "names": [
+    "latest news from azerbaijan"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "latimes.com",
@@ -3693,12 +3972,27 @@
    "origin": "wikidata"
   },
   {
+   "id": "linea-directa-portal",
+   "name": "Línea Directa Portal",
+   "domains": [],
+   "names": [
+    "linea directa portal"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "lineadirectaportal.com",
    "name": "Línea Directa",
    "domains": [
     "lineadirectaportal.com"
    ],
    "names": [
+    "lineadirectaportal com",
     "linea directa"
    ],
    "country": null,
@@ -3716,7 +4010,6 @@
    ],
    "names": [
     "local10 com",
-    "local10",
     "local 10",
     "wplg"
    ],
@@ -4018,6 +4311,22 @@
    "origin": "wikidata"
   },
   {
+   "id": "military.com",
+   "name": "military.com",
+   "domains": [
+    "military.com"
+   ],
+   "names": [
+    "military com"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "militarytimes.com",
    "name": "Military Times",
    "domains": [
@@ -4131,6 +4440,20 @@
    "origin": "wikidata"
   },
   {
+   "id": "nacionale",
+   "name": "Nacionale",
+   "domains": [],
+   "names": [
+    "nacionale"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "naharnet.com",
    "name": "Naharnet",
    "domains": [
@@ -4232,11 +4555,11 @@
    "origin": "wikidata"
   },
   {
-   "id": "ndtv.in",
+   "id": "ndtv.com",
    "name": "NDTV",
    "domains": [
-    "ndtv.in",
-    "ndtv.com"
+    "ndtv.com",
+    "ndtv.in"
    ],
    "names": [
     "ndtv"
@@ -4422,6 +4745,23 @@
    "origin": "seen"
   },
   {
+   "id": "nknews.org",
+   "name": "nknews.org",
+   "domains": [
+    "nknews.org"
+   ],
+   "names": [
+    "nknews org",
+    "nk news"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "nmas.com.mx",
    "name": "N+",
    "domains": [
@@ -4486,22 +4826,6 @@
    "wikidata": "Q142167586",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "noticieroaltavoz.com",
-   "name": "Noticiero Altavoz",
-   "domains": [
-    "noticieroaltavoz.com"
-   ],
-   "names": [
-    "noticiero altavoz"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "npr.org",
@@ -4608,6 +4932,22 @@
    "wikidata": "Q7090140",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "oncodaily.com",
+   "name": "OncoDaily",
+   "domains": [
+    "oncodaily.com"
+   ],
+   "names": [
+    "oncodaily"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "outlookindia.com",
@@ -4743,13 +5083,13 @@
   },
   {
    "id": "philstar.com",
-   "name": "Philstar",
+   "name": "The Philippine Star",
    "domains": [
     "philstar.com"
    ],
    "names": [
-    "philstar",
-    "philippine star"
+    "philippine star",
+    "philstar"
    ],
    "country": "PH",
    "language": "en",
@@ -4879,6 +5219,22 @@
    "origin": "wikidata"
   },
   {
+   "id": "premiumtimesng.com",
+   "name": "Premium Times",
+   "domains": [
+    "premiumtimesng.com"
+   ],
+   "names": [
+    "premium times"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "press.un.org",
    "name": "press.un.org",
    "domains": [
@@ -4918,8 +5274,8 @@
     "prnewswire.com"
    ],
    "names": [
-    "pr newswire",
-    "prnewswire com"
+    "prnewswire com",
+    "pr newswire"
    ],
    "country": "US",
    "language": null,
@@ -4960,13 +5316,13 @@
    "origin": "seen"
   },
   {
-   "id": "radio.uchile.cl",
-   "name": "radio.uchile.cl",
+   "id": "punchng.com",
+   "name": "Punch",
    "domains": [
-    "radio.uchile.cl"
+    "punchng.com"
    ],
    "names": [
-    "radio uchile cl"
+    "punch"
    ],
    "country": null,
    "language": null,
@@ -5073,22 +5429,6 @@
    "wikidata": "Q11348577",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "reporter.cd",
-   "name": "Reporter.cd",
-   "domains": [
-    "reporter.cd"
-   ],
-   "names": [
-    "reporter cd"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "reuters.com",
@@ -5326,20 +5666,6 @@
    "origin": "wikidata"
   },
   {
-   "id": "semanario-zeta",
-   "name": "Semanario ZETA",
-   "domains": [],
-   "names": [
-    "semanario zeta"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
    "id": "setlist.fm",
    "name": "setlist.fm",
    "domains": [
@@ -5395,22 +5721,6 @@
    "origin": "wikidata"
   },
   {
-   "id": "shafaq.com",
-   "name": "Shafaq News",
-   "domains": [
-    "shafaq.com"
-   ],
-   "names": [
-    "shafaq news"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
    "id": "sinaloahoy.com.mx",
    "name": "Sinaloahoy",
    "domains": [
@@ -5418,20 +5728,6 @@
    ],
    "names": [
     "sinaloahoy"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
-   "id": "sinembargo-mx",
-   "name": "SinEmbargo MX",
-   "domains": [],
-   "names": [
-    "sinembargo mx"
    ],
    "country": null,
    "language": null,
@@ -5571,6 +5867,20 @@
    "origin": "wikidata"
   },
   {
+   "id": "starlust-org",
+   "name": "Starlust.org",
+   "domains": [],
+   "names": [
+    "starlust org"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "starnewskorea.com",
    "name": "StarNews Korea",
    "domains": [
@@ -5579,6 +5889,7 @@
    ],
    "names": [
     "starnews korea",
+    "star news korea",
     "starnews"
    ],
    "country": "KR",
@@ -5705,6 +6016,23 @@
    "origin": "wikidata"
   },
   {
+   "id": "taiwannews.com.tw",
+   "name": "taiwannews.com.tw",
+   "domains": [
+    "taiwannews.com.tw"
+   ],
+   "names": [
+    "taiwannews com tw",
+    "taiwan news"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "targetedonc.com",
    "name": "Targeted Oncology",
    "domains": [
@@ -5738,22 +6066,6 @@
    "origin": "seen"
   },
   {
-   "id": "techafricanews.com",
-   "name": "techafricanews.com",
-   "domains": [
-    "techafricanews.com"
-   ],
-   "names": [
-    "techafricanews com"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
    "id": "techcrunch.com",
    "name": "TechCrunch",
    "domains": [
@@ -5775,22 +6087,6 @@
     "references": 1
    },
    "origin": "wikidata"
-  },
-  {
-   "id": "technode.com",
-   "name": "TechNode",
-   "domains": [
-    "technode.com"
-   ],
-   "names": [
-    "technode"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "techpowerup",
@@ -5896,6 +6192,23 @@
    "origin": "seen"
   },
   {
+   "id": "theglobeandmail.com",
+   "name": "theglobeandmail.com",
+   "domains": [
+    "theglobeandmail.com"
+   ],
+   "names": [
+    "theglobeandmail com",
+    "globe and mail"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "theguardian.com",
    "name": "The Guardian",
    "domains": [
@@ -5918,6 +6231,22 @@
     "source": "Wikidata P1387",
     "references": 1
    },
+   "origin": "wikidata"
+  },
+  {
+   "id": "thehansindia.com",
+   "name": "The Hans India",
+   "domains": [
+    "thehansindia.com"
+   ],
+   "names": [
+    "hans india"
+   ],
+   "country": "IN",
+   "language": "en",
+   "ownership": "unknown",
+   "wikidata": "Q5170037",
+   "lean": null,
    "origin": "wikidata"
   },
   {
@@ -6015,14 +6344,31 @@
    "origin": "wikidata"
   },
   {
+   "id": "theprint.in",
+   "name": "ThePrint",
+   "domains": [
+    "theprint.in"
+   ],
+   "names": [
+    "theprint",
+    "print"
+   ],
+   "country": "IN",
+   "language": "en",
+   "ownership": "unknown",
+   "wikidata": "Q85806279",
+   "lean": null,
+   "origin": "wikidata"
+  },
+  {
    "id": "thestar.com.my",
-   "name": "The Star",
+   "name": "The Star (Malaysia)",
    "domains": [
     "thestar.com.my"
    ],
    "names": [
-    "star",
-    "star malaysia"
+    "star malaysia",
+    "star"
    ],
    "country": "MY",
    "language": null,
@@ -6300,11 +6646,43 @@
    "origin": "seen"
   },
   {
+   "id": "turkiyetoday.com",
+   "name": "Turkiye Today",
+   "domains": [
+    "turkiyetoday.com"
+   ],
+   "names": [
+    "turkiye today"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "tv-azteca",
    "name": "TV Azteca",
    "domains": [],
    "names": [
     "tv azteca"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
+   "id": "ua.news",
+   "name": "UA.news",
+   "domains": [
+    "ua.news"
+   ],
+   "names": [
+    "ua news"
    ],
    "country": null,
    "language": null,
@@ -6370,14 +6748,14 @@
   },
   {
    "id": "unn.ua",
-   "name": "Ukrainian National News",
+   "name": "UNN",
    "domains": [
     "unn.ua",
     "unn.com.ua"
    ],
    "names": [
-    "unn ua",
     "unn",
+    "unn ua",
     "ukrainian national news"
    ],
    "country": "UA",
@@ -6573,6 +6951,20 @@
    "origin": "wikidata"
   },
   {
+   "id": "volcano-discovery",
+   "name": "Volcano Discovery",
+   "domains": [],
+   "names": [
+    "volcano discovery"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
    "id": "wafa.ps",
    "name": "WAFA",
    "domains": [
@@ -6588,6 +6980,20 @@
    "wikidata": "Q2915969",
    "lean": null,
    "origin": "wikidata"
+  },
+  {
+   "id": "wana-news-agency",
+   "name": "WANA News Agency",
+   "domains": [],
+   "names": [
+    "wana news agency"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
   },
   {
    "id": "washingtonpost.com",
@@ -6791,11 +7197,25 @@
    "origin": "wikidata"
   },
   {
-   "id": "yahoo-tech",
-   "name": "Yahoo Tech",
+   "id": "yemen-online",
+   "name": "Yemen Online",
    "domains": [],
    "names": [
-    "yahoo tech"
+    "yemen online"
+   ],
+   "country": null,
+   "language": null,
+   "ownership": "unknown",
+   "wikidata": null,
+   "lean": null,
+   "origin": "seen"
+  },
+  {
+   "id": "yeni-safak-english",
+   "name": "Yeni Safak English",
+   "domains": [],
+   "names": [
+    "yeni safak english"
    ],
    "country": null,
    "language": null,

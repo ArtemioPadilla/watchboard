@@ -42,7 +42,7 @@ export const QID_RE = /^Q[1-9]\d*$/;
  * The closed property vocabulary. Small on purpose (owner decision
  * 2026-12-20: start with government offices and interest rates). Adding one
  * means: an entry here, a value type, and the extraction patterns that may
- * produce it (statements-seed.ts) — never a free-form string.
+ * produce it (the seed of 2026-12-20) — never a free-form string.
  */
 export const PROPERTIES = {
   /** A state's head of state (president, monarch). Value: a person. */

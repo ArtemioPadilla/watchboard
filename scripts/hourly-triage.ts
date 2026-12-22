@@ -7,7 +7,7 @@
  */
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
-import { join, dirname } from 'path';
+import { join } from 'path';
 import { fileURLToPath } from 'url';
 import {
   type Candidate,
@@ -22,7 +22,6 @@ import { resolveClaudeModel } from './lib/model';
 
 // --- Constants ---
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_CANDIDATES_PATH = '/tmp/hourly-candidates.json';
 const DEFAULT_ACTION_PLAN_PATH = '/tmp/hourly-action-plan.json';
 const MODEL = resolveClaudeModel();

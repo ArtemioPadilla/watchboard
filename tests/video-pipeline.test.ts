@@ -137,7 +137,7 @@ describe('video/mix-narration.sh', () => {
 
   const hasFfmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
 
-  describe.skipIf(!hasFfmpeg)('on real audio', () => {
+  describe.skipIf(!hasFfmpeg && !process.env.REQUIRE_FFMPEG)('on real audio', () => {
     let dir: string;
     const ff = (args: string[]) => {
       const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { cwd: dir });

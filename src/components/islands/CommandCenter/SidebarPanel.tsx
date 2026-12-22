@@ -1092,5 +1092,4 @@ const S = {
     };
   },
 
-  // Series strip styles
 };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classifyOwnership, indexRegistry, isNewsItem, leanFromLabel, lookupOutlet, mergeRegistry, type OutletRecord } from './outlets';
+import { classifyOwnership, hostContradictsCountry, indexRegistry, isNewsItem, leanFromLabel, lookupOutlet, mergeRegistry, withPrevious, type OutletRecord } from './outlets';
 import { breakdown, coverageGaps, enrich, regionOf, type EnrichedItem } from './perspectives';
 import { distinctiveWords, mainLanguage } from './framing';
 import { buildStoryView } from './story-view';
@@ -37,6 +37,23 @@ describe('outlet registry', () => {
     expect(out[0]).toMatchObject({ country: 'GB', origin: 'override' });
     expect(out[0].names.sort()).toEqual(['a', 'a news']);
     expect(out[1]).toMatchObject({ ownership: 'nonprofit', names: ['c'] });
+  });
+  it('keeps what the last registry matched when this week does not see it or cannot match it', () => {
+    const old = [
+      rec({ id: 'a.com', wikidata: 'Q1' }),
+      rec({ id: 'b.com', domains: ['b.com', 'b.org'], wikidata: 'Q2' }),
+      rec({ id: 'c.com', name: 'The C', wikidata: 'Q3' }),
+      rec({ id: 'd.com', origin: 'seen' }),
+    ];
+    const out = withPrevious(old, [rec({ id: 'b.org', domains: ['b.org'], wikidata: 'Q2' }), rec({ id: 'c.com', origin: 'seen' }), rec({ id: 'e.com', origin: 'seen' })]);
+    expect(out.map((o) => `${o.id}:${o.wikidata}`).sort()).toEqual(['a.com:Q1', 'b.org:Q2', 'c.com:Q3', 'e.com:null']);
+    expect(withPrevious(old, [rec({ id: 'c.com', wikidata: 'Q3' })]).find((o) => o.id === 'c.com')?.name).toBe('The C');
+  });
+  it('reads a country off the host only where the ending is that country’s', () => {
+    expect(hostContradictsCountry('1news.co.nz', 'MY')).toBe(true);
+    expect(hostContradictsCountry('bbc.co.uk', 'GB')).toBe(false);
+    expect(hostContradictsCountry('arise.tv', 'NG')).toBe(false);
+    expect(hostContradictsCountry('cnn.com', 'US')).toBe(false);
   });
   it('looks outlets up by host suffix or by name', () => {
     const idx = indexRegistry([rec({ id: 'bbc.co.uk', name: 'BBC', domains: ['bbc.co.uk', 'bbc.com'], names: ['bbc news'] })]);

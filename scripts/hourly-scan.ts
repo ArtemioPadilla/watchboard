@@ -37,7 +37,7 @@ import {
   TRANSLATION_LAG_MS,
   type GkgRow,
 } from './lib/gdelt-gkg.js';
-import { buildKeywordIndices, routeCandidate, MODERATE_THRESHOLD, type KeywordIndex } from '../src/lib/keyword-match.js';
+import { buildKeywordIndices, routeCandidate, type KeywordIndex } from '../src/lib/keyword-match.js';
 import { classifySource } from '../src/lib/source-tiers.js';
 import { parsePublishedAt } from './hourly-types.js';
 import {
@@ -51,8 +51,6 @@ import {
 import { loadHealthFile, saveHealthFile } from './lib/source-health-node.js';
 
 // --- Constants ---
-
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const STOPWORDS = new Set([
   'that', 'this', 'with', 'from', 'have', 'been', 'were', 'they', 'their',

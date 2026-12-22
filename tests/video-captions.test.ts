@@ -124,7 +124,7 @@ describe('video/burn-captions.sh', () => {
     return r.status === 0 && /\sass\s/.test(r.stdout);
   })();
 
-  describe.skipIf(!hasLibass)('on a real (tiny) video', () => {
+  describe.skipIf(!hasLibass && !process.env.REQUIRE_FFMPEG)('on a real (tiny) video', () => {
     const ff = (dir: string, args: string[]) => {
       const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { cwd: dir });
       expect(r.status, r.stderr?.toString()).toBe(0);

@@ -19,7 +19,7 @@
  * Usage: npx tsx scripts/local-hourly.ts
  */
 
-import { execSync, spawnSync } from 'child_process';
+import { execSync } from 'child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -30,7 +30,6 @@ import {
 import {
   type Candidate,
   type ActionPlan,
-  PATHS,
   loadManifest,
   saveManifest,
 } from './hourly-types.js';

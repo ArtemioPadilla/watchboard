@@ -27,7 +27,6 @@ import {
   existsSync,
   mkdirSync,
   rmSync,
-  statSync,
 } from 'fs';
 import { computeActivity, countKpiDeltas, type ActivityIndex } from '../src/lib/activity-index.js';
 import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
@@ -37,7 +36,7 @@ import { resolveTypeId } from '../src/lib/ontology/event-types.js';
 import { loadGraph } from '../src/lib/ontology/graph-node.js';
 import { graphApiFiles } from '../src/lib/ontology/graph-api.js';
 import { writeExplorerFiles } from '../src/lib/ontology/explorer-node.js';
-import { join, basename, dirname } from 'path';
+import { join, dirname } from 'path';
 
 const TRACKERS_DIR = join(process.cwd(), 'trackers');
 const OUTPUT_DIR = join(process.cwd(), 'public', 'api', 'v1');

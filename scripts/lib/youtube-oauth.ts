@@ -1,9 +1,8 @@
 /**
  * youtube-oauth.ts — the pure half of getting a YouTube refresh token.
  *
- * Uploading writes to a channel, so `YOUTUBE_API_KEY` cannot do it — that is
- * why backfill-youtube.ts gets by with a key and the publisher does not. What
- * the publisher needs is an OAuth refresh token, and the only way to mint one
+ * Uploading writes to a channel, so an API key cannot do it. What the
+ * publisher needs is an OAuth refresh token, and the only way to mint one
  * is a consent flow in a browser, as the channel's owner. This builds the URL
  * and reads the response; scripts/youtube-oauth.ts runs the server.
  */

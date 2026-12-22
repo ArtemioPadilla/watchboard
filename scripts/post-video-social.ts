@@ -40,7 +40,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'fs
 import { join, basename, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
-import { todayDateString, PATHS } from './social-types.js';
+import { PATHS } from './social-types.js';
 import { buildIgCaption, metaConfigFromEnv, publishFacebookVideo, publishInstagramReel } from './lib/meta-publish.js';
 import { createWithRetry, makeTid } from './lib/bsky-retry.js';
 import { disclosureLine } from '../src/lib/ai-disclosure.js';

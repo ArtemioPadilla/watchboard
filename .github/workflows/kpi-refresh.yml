@@ -67,6 +67,17 @@ jobs:
         id: feeds
         run: npx tsx scripts/kpi-data/cli.ts update --files-out "$RUNNER_TEMP/kpi-feed-files.txt"
 
+      # A figure of a closed period ("ADIZ Incursions (2022)") or of a story
+      # that ended is not stale and asks for no check: marked `static` by the
+      # rules of scripts/lib/kpi-static.ts, so the rotation below spends its
+      # sessions on figures that can move. Borderline labels are only listed
+      # in the summary. A person had to remember this until 2026-12-22.
+      - name: Mark the figures of closed periods
+        continue-on-error: true
+        run: |
+          npx tsx scripts/kpi-refresh-static.ts --write >> "$GITHUB_STEP_SUMMARY"
+          git diff --name-only -- 'trackers/*/data/kpis.json' >> "$RUNNER_TEMP/kpi-feed-files.txt"
+
       - name: Commit and push
         id: push
         env:

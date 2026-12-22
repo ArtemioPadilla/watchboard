@@ -1,45 +1,35 @@
 #!/usr/bin/env tsx
 /**
- * fix-aggregator-sources.ts — bring every event source's tier in line with the
- * fixed table in `src/lib/source-tiers.ts` (review item E4-04).
+ * settle-source-tiers.ts — every event source at the tier the fixed table
+ * (`src/lib/source-tiers.ts`) gives it. No model, no network.
  *
- * `scripts/check-source-tiers.ts` reports ~2,100 certain errors on the corpus:
- * Google News / Yahoo / AllAfrica links at tier 1-3, Wikipedia at tier 2-3,
- * news outlets at tier 1. This is the one-off (re-runnable) fix:
+ * Runs in the nightly finalize, before the unverified marks (they are decided
+ * by tier), and in the hourly act job. Until 2026-12-22 the same corrections
+ * were two scripts a person had to remember: in between, 56 news agencies sat
+ * at tier 1 and four Reuters and Al Jazeera posts read "tier 4, unverified".
  *
- *   1. Aggregator URL → try to resolve it to the outlet's own URL. Offline
- *      only: `google.com/url?q=` redirects and legacy Google News ids that
- *      embed the URL are decoded; anything else is looked up in the
- *      resolution cache (`--resolutions`, gitignored), which any resolver may
- *      fill with `{ "<aggregator url>": "<outlet url>" }`. A resolved source
- *      gets the outlet URL and the tier the table gives that domain.
- *   2. Aggregator URL that does not resolve → tier 4. The table says an
- *      aggregator link is where a headline was found, not who reported it.
- *   3. Any other certain error (wiki, social, a news outlet at tier 1, an
+ *   1. Aggregator URL that carries the outlet's own (`google.com/url?q=`,
+ *      legacy Google News ids) → the outlet's URL, at the outlet's tier.
+ *   2. Any other aggregator URL → tier 4: it is where a headline was found,
+ *      not who reported it.
+ *   3. A post by a listed outlet's own Bluesky account → the outlet's tier.
+ *   4. Any other certain error (wiki, social, a news outlet at tier 1, an
  *      aggregator named without a URL) → the best tier the table allows.
  *
- * Allowlist gaps (`warning` severity: an unlisted domain at tier 1, a think
- * tank at tier 2) are left alone: the table is not certain about them.
- * Under-claiming is never changed.
- *
- * Current-format Google News ids (`CBMi…` decoding to `AU_yqL…`) are opaque:
- * the outlet URL is only available from Google's own page scripts, so they are
- * not resolved here and fall under rule 2. Their URLs are listed in the cache
- * file's `unresolved` section so a later resolver knows what to look up.
- *
- * Files are edited in place token by token (`scripts/lib/json-splice.ts`), so
- * the diff shows only the changed values whatever the file's layout.
+ * What the table only doubts (`warning`: an unlisted domain at tier 1, a think
+ * tank at tier 2) is left alone, and nothing else is raised. Files are edited
+ * token by token (`scripts/lib/json-splice.ts`). Translations need nothing:
+ * the site takes tiers from the English file.
  *
  * Usage:
- *   npx tsx scripts/fix-aggregator-sources.ts --dry-run [--tracker <slug>] [--json] [--sample 20]
- *   npx tsx scripts/fix-aggregator-sources.ts            # write
- *   options: --resolutions <path> (default scripts/state/aggregator-resolutions.json)
+ *   npx tsx scripts/settle-source-tiers.ts [--tracker <slug>] [--dry-run] [--json] [--sample 20]
  */
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   AGGREGATOR_NAME_PATTERNS,
+  blueskyDomainHandle,
   checkSourceTier,
   classifySource,
   hostOf,
@@ -51,9 +41,8 @@ import {
 import { parseLocated, prop, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_RESOLUTIONS = join(ROOT, 'scripts', 'state', 'aggregator-resolutions.json');
 
-export type FixAction = 'resolved' | 'downgraded' | 'retiered';
+export type FixAction = 'resolved' | 'downgraded' | 'raised' | 'retiered';
 
 export interface SourceLike {
   name?: unknown;
@@ -165,8 +154,15 @@ export function nameForResolved(name: string, resolvedUrl: string): string {
   return stripped.length > 2 ? stripped : host;
 }
 
+/** The tier the table gives a post by a listed outlet's own Bluesky account, or null for any other source. */
+export function blueskyOutletTier(url: string): Tier | null {
+  if (!blueskyDomainHandle(url)) return null;
+  const c = classifySource({ url });
+  return c.kind === 'social' ? null : c.bestTier;
+}
+
 /** The fix one source needs, or null when its tier is already defensible. */
-export function fixSource(src: SourceLike, resolutions: ReadonlyMap<string, string>): SourceFix | null {
+export function fixSource(src: SourceLike): SourceFix | null {
   const tier = src.tier;
   if (tier !== 1 && tier !== 2 && tier !== 3 && tier !== 4) return null;
   const url = typeof src.url === 'string' ? src.url.trim() : '';
@@ -174,7 +170,7 @@ export function fixSource(src: SourceLike, resolutions: ReadonlyMap<string, stri
   const host = hostOf(url);
 
   if (host && isAggregatorHost(host)) {
-    const target = offlineResolve(url) ?? resolutions.get(url) ?? null;
+    const target = offlineResolve(url);
     const targetHost = target ? hostOf(target) : null;
     if (target && targetHost && !isAggregatorHost(targetHost)) {
       const c = classifySource({ name, url: target });
@@ -188,6 +184,9 @@ export function fixSource(src: SourceLike, resolutions: ReadonlyMap<string, stri
     if (tier === 4) return null;
     return { action: 'downgraded', next: { tier: 4 }, rule: `${host} is an aggregator and the link did not resolve to the outlet: tier 4` };
   }
+
+  const outlet = blueskyOutletTier(url);
+  if (outlet && tier > outlet) return { action: 'raised', next: { tier: outlet }, rule: `${blueskyDomainHandle(url)} is the outlet's own account` };
 
   const v = checkSourceTier(src);
   if (!v || v.severity !== 'error') return null;
@@ -224,7 +223,7 @@ function eventObjects(data: unknown, scope: 'events' | 'timeline'): Record<strin
 export function planFile(
   text: string,
   scope: 'events' | 'timeline',
-  ctx: { tracker: string; file: string; resolutions: ReadonlyMap<string, string> },
+  ctx: { tracker: string; file: string },
 ): FilePlan | null {
   const data = JSON.parse(text) as unknown;
   const root = parseLocated(text);
@@ -240,7 +239,7 @@ export function planFile(
     ev.sources.forEach((s: SourceLike, j: number) => {
       if (!s || typeof s !== 'object') return;
       const node = srcNode.items[j];
-      const fix = fixSource(s, ctx.resolutions);
+      const fix = fixSource(s);
       if (!fix || !node) return;
       changes.push({
         ...fix,
@@ -268,19 +267,10 @@ export interface RunResult {
   changes: FixChange[];
   files: number;
   reserialised: string[];
-  unresolved: string[];
 }
 
-export function loadResolutions(path: string): Map<string, string> {
-  if (!existsSync(path)) return new Map();
-  const raw = JSON.parse(readFileSync(path, 'utf8')) as { resolved?: Record<string, unknown> };
-  const out = new Map<string, string>();
-  for (const [k, v] of Object.entries(raw.resolved ?? {})) if (typeof v === 'string' && /^https?:\/\//.test(v)) out.set(k, v);
-  return out;
-}
-
-export function fixAll(opts: { trackersDir: string; tracker?: string; write: boolean; resolutions: ReadonlyMap<string, string> }): RunResult {
-  const result: RunResult = { changes: [], files: 0, reserialised: [], unresolved: [] };
+export function fixAll(opts: { trackersDir: string; tracker?: string; write: boolean }): RunResult {
+  const result: RunResult = { changes: [], files: 0, reserialised: [] };
   for (const slug of readdirSync(opts.trackersDir).sort()) {
     if (opts.tracker && slug !== opts.tracker) continue;
     const dataDir = join(opts.trackersDir, slug, 'data');
@@ -295,16 +285,15 @@ export function fixAll(opts: { trackersDir: string; tracker?: string; write: boo
       const text = readFileSync(f.path, 'utf8');
       let plan: FilePlan | null;
       try {
-        plan = planFile(text, f.scope, { tracker: slug, file: f.rel, resolutions: opts.resolutions });
+        plan = planFile(text, f.scope, { tracker: slug, file: f.rel });
       } catch (e) {
-        console.warn(`[fix-sources] skipping ${slug}/${f.rel}: ${(e as Error).message}`);
+        console.warn(`[source-tiers] skipping ${slug}/${f.rel}: ${(e as Error).message}`);
         continue;
       }
       if (!plan) continue;
       result.files++;
       result.changes.push(...plan.changes);
       if (!plan.spliced) result.reserialised.push(`${slug}/${f.rel}`);
-      for (const c of plan.changes) if (c.action === 'downgraded' && c.before.url) result.unresolved.push(c.before.url);
       if (opts.write) writeFileSync(f.path, plan.text);
     }
   }
@@ -345,43 +334,22 @@ function main(argv: string[]): number {
   };
   const trackersDir = resolve(arg('--dir') ?? join(ROOT, 'trackers'));
   if (!existsSync(trackersDir)) {
-    console.error(`[fix-sources] ERROR: trackers directory not found: ${trackersDir}`);
+    console.error(`[source-tiers] ERROR: trackers directory not found: ${trackersDir}`);
     return 2;
   }
-  const resolutionsPath = resolve(arg('--resolutions') ?? DEFAULT_RESOLUTIONS);
-  const resolutions = loadResolutions(resolutionsPath);
-  const result = fixAll({ trackersDir, tracker: arg('--tracker'), write, resolutions });
+  const result = fixAll({ trackersDir, tracker: arg('--tracker'), write });
 
   if (argv.includes('--json')) {
     console.log(JSON.stringify(result, null, 2));
   } else {
-    console.log(`[fix-sources] ${write ? 'wrote' : 'dry run:'} ${result.changes.length} source fixes in ${result.files} files (${resolutions.size} cached resolutions loaded)`);
+    console.log(`[source-tiers] ${write ? 'wrote' : 'dry run:'} ${result.changes.length} source fixes in ${result.files} files`);
     if (result.changes.length) {
-      console.log(`[fix-sources] by action: ${countBy(result.changes, (c) => c.action)}`);
-      console.log(`[fix-sources] by tier:   ${countBy(result.changes, (c) => `${c.before.tier}->${c.next.tier}`)}`);
+      console.log(`[source-tiers] by action: ${countBy(result.changes, (c) => c.action)}`);
+      console.log(`[source-tiers] by tier:   ${countBy(result.changes, (c) => `${c.before.tier}->${c.next.tier}`)}`);
     }
-    if (result.reserialised.length) console.log(`[fix-sources] WARNING: ${result.reserialised.length} files re-serialised (splice not provable): ${result.reserialised.slice(0, 5).join(', ')}`);
+    if (result.reserialised.length) console.log(`[source-tiers] WARNING: ${result.reserialised.length} files re-serialised (splice not provable): ${result.reserialised.slice(0, 5).join(', ')}`);
     const n = Number(arg('--sample') ?? 0);
     if (n > 0) console.log(`\n${sampleTable(sampleChanges(result.changes, n))}\n`);
-  }
-
-  // Remember what could not be resolved, so a resolver run elsewhere knows
-  // what to look up; keep any resolutions already recorded.
-  if (write) {
-    const prev = existsSync(resolutionsPath) ? (JSON.parse(readFileSync(resolutionsPath, 'utf8')) as Record<string, unknown>) : {};
-    mkdirSync(dirname(resolutionsPath), { recursive: true });
-    writeFileSync(
-      resolutionsPath,
-      JSON.stringify(
-        {
-          note: 'Gitignored cache for scripts/fix-aggregator-sources.ts. Add "<aggregator url>": "<outlet url>" pairs under "resolved" and re-run the script.',
-          resolved: (prev.resolved as Record<string, string>) ?? {},
-          unresolved: [...new Set([...((prev.unresolved as string[]) ?? []), ...result.unresolved])].sort(),
-        },
-        null,
-        2,
-      ) + '\n',
-    );
   }
   return 0;
 }

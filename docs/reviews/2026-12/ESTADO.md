@@ -232,7 +232,7 @@ El nightly de las 14:12 UTC (run 50635820760) fue el primero con todo el plan. C
 
 ## Issues que quedan para el dueño
 
-- **#477 D-04** (lanzamiento) y **#478 D-05** (ofrecer los embeds a medios), después del 21 de diciembre. **#527 AUD-01** (revisar PostHog) ya se puede hacer: hay datos desde el 15 de diciembre.
+- **#477 D-04** (lanzamiento) y **#478 D-05** (ofrecer los embeds a medios), después del 21 de diciembre. **#527 AUD-01** (revisar PostHog) ya no depende del dueño: `/metrics/` cuenta quién lee, qué temas y cuántos vuelven (seguimiento T6 del plan del lector).
 - Las propuestas de `docs/proposals/` ya aplicadas: newsletter (#594), Scout (#593) y video (#592, subtítulos). Queda la de herramientas de video (`video-tools.md`), sin decisión pendiente.
 
 ## Verificado en producción (2026-12-08, tras el deploy de #555)

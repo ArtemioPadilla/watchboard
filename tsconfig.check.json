@@ -22,5 +22,8 @@
   // subpackage-types.yml installs each package and runs its own `tsc` (and
   // video's tests); mcp-smoke.yml also builds and starts the MCP server.
   "extends": "./tsconfig.json",
+  // A name nobody uses is an error here (plan T4): 21 had piled up, and one
+  // was a listener the map never removed.
+  "compilerOptions": { "noUnusedLocals": true },
   "exclude": ["functions", "video", "mcp", "dist", "node_modules"]
 }

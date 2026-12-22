@@ -149,7 +149,6 @@ const sections = topicSections({
   political: uses('political') && data.political.length > 0,
   military: uses('military') && data.strikeTargets.length + data.retaliationData.length + data.assetsData.length > 0,
 }, order).map((id) => ({ id, name: sectionName(id, config.navSections, locale, FRAME_NAMES[frame][locale], (text) => localText(text, locale)) }));
-const has = (id: string) => sections.some((s) => s.id === id);
 const w = TOPIC_TEXT[locale];
 
 /** What a story that ended was; its newest rows then keep the event the headline tells. */

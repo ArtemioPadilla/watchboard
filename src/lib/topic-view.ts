@@ -19,7 +19,6 @@ import { splitSentences } from './digest-text';
 import { dataDate, isStaleKpi, type Temporal } from './kpi-freshness';
 import { selectLatestEvents } from './latest-events';
 import { outletName } from './outlet-name';
-import { fallbackTextLang } from './text-lang';
 
 /** The blocks of the page; page-frame.ts has the order each kind of topic shows them in. */
 export const TOPIC_SECTIONS = ['latest', 'upcoming', 'storylines', 'map', 'figures', 'timeline', 'casualties', 'economic', 'claims', 'political', 'military'] as const;

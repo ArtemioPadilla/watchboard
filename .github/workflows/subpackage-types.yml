@@ -6,7 +6,8 @@
 # defect. The consequence was that a real type error in either reached main
 # unseen: nothing in CI had ever compiled them.
 #
-# The same job runs video's own 35 tests, which no workflow ran either: the
+# The video job also runs the root suite's ffmpeg tests (last step), and
+# video's own 35 tests, which no workflow ran either: the
 # root vitest `include` is src/, tests/ and scripts/ only. mcp has no tests.
 #
 # Path-filtered because it is two more npm installs. src/lib is in the filter
@@ -23,6 +24,7 @@ on:
       - 'scripts/lib/social-judge.ts'
       - 'scripts/lib/image-probe.ts'
       - 'scripts/lib/source-text.ts'
+      - 'tests/video-*.test.ts'
       - '.github/workflows/subpackage-types.yml'
   push:
     branches: [main]
@@ -33,6 +35,7 @@ on:
       - 'scripts/lib/social-judge.ts'
       - 'scripts/lib/image-probe.ts'
       - 'scripts/lib/source-text.ts'
+      - 'tests/video-*.test.ts'
       - '.github/workflows/subpackage-types.yml'
   workflow_dispatch:
 
@@ -90,3 +93,15 @@ jobs:
         if: matrix.test != ''
         working-directory: ${{ matrix.pkg }}
         run: ${{ matrix.test }}
+      # The tests that run mix-narration.sh and burn-captions.sh on real sound
+      # and picture live in the root suite, whose workflow has no ffmpeg: they
+      # were skipped on every run until 2026-12-22. REQUIRE_FFMPEG makes a
+      # missing tool a failure here instead of a skip.
+      - name: Install ffmpeg
+        if: matrix.pkg == 'video'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Test the sound mix and the burned captions
+        if: matrix.pkg == 'video'
+        env:
+          REQUIRE_FFMPEG: '1'
+        run: npx vitest run tests/video-pipeline.test.ts tests/video-captions.test.ts
