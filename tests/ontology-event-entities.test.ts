@@ -63,8 +63,16 @@ describe('labelled sample', () => {
     for (const e of sample.events) {
       const committed = files.get(e.tracker)?.events[e.event];
       expect(committed, `${e.tracker}/${e.event}`).toBeDefined();
-      // Entities the candidate queue added later are not part of the labelled sample.
-      expect(e.rows.map((r) => r.id)).toEqual(committed!.entities.filter((id) => !discoveredIds.has(id)));
+      const now = committed!.entities.filter((id) => !discoveredIds.has(id));
+      const labelled = e.rows.map((r) => r.id);
+      // Entities the candidate queue added later are not part of the labelled
+      // sample. One of them may also take the place of a broader labelled one,
+      // since the longest name wins ("West Kordofan" for "Kordofan",
+      // 2026-12-22): at most one labelled entity may go per addition, and
+      // nothing outside the queue may appear.
+      const gone = labelled.filter((id) => !now.includes(id));
+      expect(labelled.filter((id) => now.includes(id)), `${e.tracker}/${e.event}`).toEqual(now);
+      expect(gone.length, `${e.tracker}/${e.event} lost ${gone.join(', ')}`).toBeLessThanOrEqual(committed!.entities.length - now.length);
     }
   });
 });
