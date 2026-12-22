@@ -604,7 +604,7 @@ async function posthogUtm(since: Date): Promise<UtmCount[] | null> {
   const project = process.env.POSTHOG_PROJECT_ID;
   if (!key || !project) return null;
   const host = (process.env.POSTHOG_API_HOST || 'https://us.posthog.com').replace(/\/$/, '');
-  const sql = `SELECT properties.utm_source, properties.utm_medium, properties.utm_campaign, toString(toDate(timestamp)) AS day, count() FROM events WHERE event = '$pageview' AND properties.utm_source IN ('bluesky', 'telegram') AND timestamp >= toDateTime('${since.toISOString().slice(0, 19).replace('T', ' ')}') GROUP BY 1, 2, 3, 4`;
+  const sql = `SELECT properties.utm_source, properties.utm_medium, properties.utm_campaign, toString(toDate(timestamp)) AS day, count() FROM events WHERE event = '$pageview' AND properties.utm_source IN ('bluesky', 'telegram') AND timestamp >= toDateTime('${since.toISOString().slice(0, 19).replace('T', ' ')}') GROUP BY 1, 2, 3, 4 LIMIT 10000`;
   const body = await getJson<{ results?: unknown[][] }>(`${host}/api/projects/${encodeURIComponent(project)}/query/`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },

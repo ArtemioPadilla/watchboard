@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import {
-  mergeDays, mergeTraffic, upsertRow, applyDaily, emptyRow, computeTotals, attributeClicks, trackerFromPath, withOneRetry,
+  mergeDays, mergeTraffic, upsertRow, applyDaily, applyClosedDays, dailyVisitorsQuery, emptyRow, computeTotals, attributeClicks, trackerFromPath, withOneRetry,
   type TrafficFile,
 } from './audience';
 
@@ -52,6 +52,33 @@ describe('audience series', () => {
     ];
     const t = computeTotals(series, new Date('2026-12-08T06:00:00Z'));
     expect(t).toMatchObject({ telegramMembers: 7, githubViews: 15, githubViewsDays: 2, visitors7d: null, blueskyFollowers: null });
+  });
+});
+
+describe('closed days only (the history lost visitors every night, 2026-12-22)', () => {
+  const now = new Date('2026-12-21T05:31:00Z');
+
+  it('asks for whole UTC days, ending before today, with an explicit row limit', () => {
+    const q = dailyVisitorsQuery(now, 14);
+    expect(q).toContain("timestamp >= toDateTime('2026-12-07 00:00:00')");
+    expect(q).toContain("timestamp < toDateTime('2026-12-21 00:00:00')");
+    expect(q).not.toContain('now()');
+    expect(q).toMatch(/LIMIT \d+$/);
+  });
+
+  it('a lower count never replaces a closed day, a higher one repairs it, and today stays unmeasured', () => {
+    const series = [
+      { ...emptyRow('2026-12-04'), visitors: 13 },
+      { ...emptyRow('2026-12-05'), visitors: 52 },
+      { ...emptyRow('2026-12-21'), visitors: 25 },
+    ];
+    const out = applyClosedDays(series, 'visitors', new Map([['2026-12-04', 43], ['2026-12-05', 34], ['2026-12-21', 30]]), '2026-12-21');
+    expect(out.map((r) => r.visitors)).toEqual([43, 52, null]);
+  });
+
+  it('the 7-day total is the last seven closed days', () => {
+    const series = ['13', '14', '15', '16', '17', '18', '19', '20', '21'].map((d) => ({ ...emptyRow(`2026-12-${d}`), visitors: 10 }));
+    expect(computeTotals(series, now).visitors7d).toBe(70);
   });
 });
 

@@ -45,6 +45,10 @@ on:
         description: 'Send the weekly social summary to the private ops chat even if today is not Monday'
         type: boolean
         default: false
+      rebuild_history:
+        description: 'Re-read every day PostHog holds into traffic-history.json and print the behaviour profile'
+        type: boolean
+        default: false
 
 concurrency:
   group: metrics-daily
@@ -216,6 +220,22 @@ jobs:
           POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
         run: npx tsx scripts/metrics/traffic.ts collect
 
+      # Visits per closed UTC day and channel, for the history chart. The first
+      # run reads all PostHog holds; later ones the last two weeks. A closed
+      # day never goes down.
+      - name: Website visits history
+        id: history
+        continue-on-error: true
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
+          REBUILD: ${{ inputs.rebuild_history }}
+        run: |
+          args=()
+          [ "${REBUILD:-false}" = "true" ] && args+=(--rebuild)
+          npx tsx scripts/metrics/traffic-history.ts collect "${args[@]}"
+
       # The scan state is not on main (ADR-0005): triage-log.json (light-scan
       # alerts) and state.json (alerted) are on state/light-scan,
       # telegram-sent.json on state/telegram. Both the engagement count and
@@ -273,7 +293,7 @@ jobs:
           # One path at a time: a single missing pathspec makes `git add a b c`
           # stage nothing at all (silent-failure-patterns.md), and
           # github-traffic.json does not exist until TRAFFIC_TOKEN does.
-          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_metrics/traffic.json public/_metrics/images.json public/_social/history.json; do
+          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_metrics/traffic.json public/_metrics/traffic-history.json public/_metrics/images.json public/_social/history.json; do
             [ -f "$f" ] && git add -- "$f"
           done
           # Verify the artefact, not the exit code: say what is actually staged.
@@ -330,7 +350,7 @@ jobs:
         if: always()
         run: |
           failed=""
-          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "webtraffic:${{ steps.webtraffic.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "images:${{ steps.images.outcome }}" "summary:${{ steps.summary.outcome }}"; do
+          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "webtraffic:${{ steps.webtraffic.outcome }}" "history:${{ steps.history.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "images:${{ steps.images.outcome }}" "summary:${{ steps.summary.outcome }}"; do
             [ "${s#*:}" = "failure" ] && failed="$failed ${s%%:*}"
           done
           if [ -n "$failed" ]; then
