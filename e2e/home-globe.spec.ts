@@ -95,6 +95,39 @@ test.describe('Homepage globe markers', () => {
     await expect.poll(nearest, { timeout: 15_000 }).toBeGreaterThanOrEqual(24);
   });
 
+  test('while the globe flies, no frame has one counter over another', async ({ page }) => {
+    // They used to be placed for the camera of another frame. At five frames a
+    // second that camera is far away: 20 to 29 frames of every 110 were wrong.
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto('./#map', { waitUntil: 'load' });
+    await aim(page, 31, 35, 1.95);
+    await expect.poll(() => page.locator('.cc-cluster').count(), { timeout: 30_000 }).toBeGreaterThan(4);
+    await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const seen = await page.evaluate(async () => {
+      const globe = (window as unknown as { __watchboardGlobe: { pointOfView(v: object, ms: number): void } }).__watchboardGlobe;
+      let frames = 0, withTwo = 0, wrong = 0, flying = true;
+      const look = () => {
+        const at = [...document.querySelectorAll<HTMLElement>('.cc-cluster-count')]
+          .filter((el) => getComputedStyle(el).visibility === 'visible' && getComputedStyle(el.parentElement!).display !== 'none')
+          .map((el) => el.getBoundingClientRect());
+        frames++;
+        if (at.length > 1) withTwo++;
+        if (at.some((a, i) => at.slice(i + 1).some((b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) < 24))) wrong++;
+        if (flying) requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+      for (const [lat, lng, altitude] of [[20, -100, 2.4], [35, 105, 1.8], [48, 30, 2.9], [15, 45, 1.8]]) {
+        globe.pointOfView({ lat, lng, altitude }, 1500);
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+      flying = false;
+      return { frames, withTwo, wrong };
+    });
+    expect(seen.withTwo, JSON.stringify(seen)).toBeGreaterThan(5);
+    expect(seen.wrong, JSON.stringify(seen)).toBe(0);
+  });
+
   test('unverified candidates at one place merge into one pin of the worst severity', async ({ page }) => {
     const now = Date.now();
     const entry = (id: string, severity: string, minutes: number) => ({

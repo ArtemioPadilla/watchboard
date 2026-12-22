@@ -519,7 +519,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   function buildClusterBadge(d: { id: string; lat: number; lon: number; members: { slug: string; name: string; color: string }[] }): HTMLElement {
     const loc = localeRef.current;
     const wrap = document.createElement('div');
-    wrap.className = 'cc-cluster';
+    // Hidden until placeCounters() has seen it.
+    wrap.className = 'cc-cluster cc-cluster--crowded';
     wrap.dataset.clusterId = d.id;
     // Read by declutterCounters() to place the counters in screen space.
     wrap.dataset.lat = String(d.lat);
@@ -587,7 +588,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     list.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     wrap.classList.toggle('cc-cluster--open', open);
-    scheduleDeclutter();
+    countersDirtyRef.current = true;
     if (!open) return;
     for (const item of list.querySelectorAll<HTMLElement>('.cc-cluster-item')) {
       if (item.dataset.slug === activeRef.current) item.setAttribute('aria-current', 'true');
@@ -609,12 +610,17 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   // Counters that would touch one another are hidden, biggest group first
   // (placeCounters). The cluster radius keeps markers apart at the view
   // centre only: towards the limb the sphere squeezes them together.
-  const declutterFrameRef = useRef(0);
+  //
+  // They are placed while the globe draws the frame they belong to
+  // (scene.onAfterRender, below), never in the next one: a slow phone moves
+  // the globe a long way between two frames, and counters placed for another
+  // camera sat on top of each other during the whole flight.
+  const countersDirtyRef = useRef(true);
   function declutterCounters() {
-    declutterFrameRef.current = 0;
     const globe = globeRef.current;
     const root = containerRef.current;
     if (!globe || !root || typeof globe.getScreenCoords !== 'function') return;
+    countersDirtyRef.current = false;
     const pov = globe.pointOfView() as { lat: number; lng: number };
     const centre = { lat: pov.lat, lon: pov.lng };
     const wraps = Array.from(root.querySelectorAll<HTMLElement>('.cc-cluster[data-cluster-id]'));
@@ -633,21 +639,16 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     const shown = placeCounters(cands);
     wraps.forEach((el, i) => el.classList.toggle('cc-cluster--crowded', !shown.has(cands[i].id)));
   }
-  function scheduleDeclutter() {
-    if (declutterFrameRef.current) return;
-    declutterFrameRef.current = requestAnimationFrame(declutterCounters);
-  }
+
   // globe.gl puts a new badge in the page whenever it next draws, and the
-  // camera may never move again: place the counters when they come and go, not
-  // some milliseconds after asking for them (on a slow machine 60 ms was too
-  // soon, and they stayed on top of one another).
+  // camera may never move again: place the counters when they come and go.
   useEffect(() => {
     if (!containerRef.current) return;
     const seen = new MutationObserver((changes) => {
-      if (changes.some((c) => [...c.addedNodes, ...c.removedNodes].some((n) => n instanceof HTMLElement && n.classList.contains('cc-cluster')))) scheduleDeclutter();
+      if (changes.some((c) => [...c.addedNodes, ...c.removedNodes].some((n) => n instanceof HTMLElement && n.classList.contains('cc-cluster')))) countersDirtyRef.current = true;
     });
     seen.observe(containerRef.current, { childList: true, subtree: true });
-    return () => { seen.disconnect(); cancelAnimationFrame(declutterFrameRef.current); };
+    return () => seen.disconnect();
   }, []);
 
   // Initialize globe
@@ -669,7 +670,12 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       // (`new(element, configOptions?): GlobeInstance`). The legacy Kapsule
       // call `Globe()(el)` still works at runtime, which is why this went
       // unnoticed as the last entry in the type baseline.
-      const globe = new Globe(containerRef.current)
+      //
+      // `animateIn` is the library's own entrance: a whole turn in 1.2 s when
+      // the texture arrives. It ignored the reader's motion preference, and
+      // everything placed on the screen meanwhile (the counters) was placed
+      // for a globe that had already stopped.
+      const globe = new Globe(containerRef.current, { animateIn: false })
         .globeImageUrl(EARTH_LIGHTS_URL)
         .bumpImageUrl(BUMP_URL)
         .backgroundColor('rgba(0,0,0,0)')
@@ -734,7 +740,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .onZoom((pov: { altitude: number }) => {
           // Same bucket → React bails out, nothing is rebuilt.
           setAltBucket(altitudeBucket(pov.altitude));
-          scheduleDeclutter();
+          countersDirtyRef.current = true;
         })
         .onGlobeClick(() => {
           closeClusterLists();
@@ -829,6 +835,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       }
 
       globeRef.current = globe;
+      // After the scene and before the badges, which are drawn next from the same camera.
+      globe.scene().onAfterRender = () => { if (countersDirtyRef.current) declutterCounters(); };
       // e2e hook, dev server only: `import.meta.env.DEV` is false in `astro
       // build`, so this is compiled out of the published site. It lets
       // e2e/dossier.spec.ts aim the camera at an empty spot before its
@@ -849,6 +857,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           globeRef.current
             .width(containerRef.current.clientWidth)
             .height(containerRef.current.clientHeight);
+          countersDirtyRef.current = true;
           // Same bucket → React bails out, nothing is rebuilt.
           if (!destroyed) setViewPx(viewHeightBucket(containerRef.current.clientHeight));
         }
