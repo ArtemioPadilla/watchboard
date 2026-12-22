@@ -181,7 +181,9 @@
         "format": "png"
       }
     ],
-    "weaponTypes": ["ballistic"],
+    "weaponTypes": [
+      "ballistic"
+    ],
     "eventConfidence": "official_claim",
     "confidenceReason": "Two tier 2 sources relaying Zelensky's statement; target location comes from Ukrainian OSINT projects and is not independently confirmed.",
     "lastUpdated": "2026-12-22T09:55:12Z"
@@ -212,7 +214,9 @@
         "format": "jpeg"
       }
     ],
-    "weaponTypes": ["drone"],
+    "weaponTypes": [
+      "drone"
+    ],
     "eventConfidence": "official_claim",
     "confidenceReason": "One tier 2 source relaying a claim by a Russian-installed official; Ukraine has not commented and damage is unverified.",
     "lastUpdated": "2026-12-22T09:55:12Z"
@@ -246,5 +250,27 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "One tier 2 source (Ukrinform) relaying regional and city officials; casualty figures are preliminary.",
     "lastUpdated": "2026-12-22T11:40:15Z"
+  },
+  {
+    "id": "zelensky-vows-develop-fp-9-ballistic-missile-dec-22-2026",
+    "year": "Dec 22, 2026",
+    "title": "Zelensky vows Ukraine will develop its FP-9 ballistic missile 'whatever happens'",
+    "type": "military",
+    "detail": "President Volodymyr Zelensky confirmed on Dec. 22 that Ukraine's FP-9 ballistic missile programme is continuing, promising Kyiv will develop the weapon \"whatever happens\", Le Monde reported in its live coverage. Several production sites involved in developing the weapon have been hit by Russian strikes recently. The FP-9's range could reach 1,000 km, against 300 to 350 km for the FP-7 missiles now being deployed.",
+    "sources": [
+      {
+        "name": "Le Monde (Bluesky)",
+        "tier": 2,
+        "url": "https://bsky.app/profile/lemonde.fr/post/3n5ba7zqtxb2w",
+        "pole": "western"
+      }
+    ],
+    "weaponTypes": [
+      "ballistic"
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "One tier 2 source (Le Monde) relaying Zelensky's statement; only the post and link-card text were read.",
+    "lastUpdated": "2026-12-22T14:40:18Z",
+    "media": []
   }
 ]
