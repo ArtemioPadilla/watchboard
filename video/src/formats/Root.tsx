@@ -9,6 +9,7 @@ import React from 'react';
 import {Composition, type CalculateMetadataFunction} from 'remotion';
 import {Brief} from './Brief';
 import {DeepDive} from './DeepDive';
+import {LayoutProbe} from './LayoutProbe';
 import {H, W} from './theme';
 import {FPS, briefTimeline, deepTimeline, estimateSegment, framesOf} from './timing';
 import {BriefPlanSchema, DeepPlanSchema, type BriefPlan, type DeepPlan} from './types';
@@ -27,9 +28,15 @@ const deepMeta: CalculateMetadataFunction<DeepPlan> = ({props}) => {
   return {durationInFrames: framesOf(deepTimeline(segs).total), props: plan};
 };
 
+// The same pictures, measured (cli.ts check).
+const BriefProbe: React.FC<BriefPlan> = (p) => <LayoutProbe><Brief {...p} /></LayoutProbe>;
+const DeepDiveProbe: React.FC<DeepPlan> = (p) => <LayoutProbe><DeepDive {...p} /></LayoutProbe>;
+
 export const FormatsRoot: React.FC = () => (
   <>
     <Composition id="Brief" component={Brief} defaultProps={BriefPlanSchema.parse(briefFixture)} calculateMetadata={briefMeta} durationInFrames={FPS * 30} fps={FPS} width={W} height={H} />
     <Composition id="DeepDive" component={DeepDive} defaultProps={DeepPlanSchema.parse(deepFixture)} calculateMetadata={deepMeta} durationInFrames={FPS * 70} fps={FPS} width={W} height={H} />
+    <Composition id="BriefProbe" component={BriefProbe} defaultProps={BriefPlanSchema.parse(briefFixture)} calculateMetadata={briefMeta} durationInFrames={FPS * 30} fps={FPS} width={W} height={H} />
+    <Composition id="DeepDiveProbe" component={DeepDiveProbe} defaultProps={DeepPlanSchema.parse(deepFixture)} calculateMetadata={deepMeta} durationInFrames={FPS * 70} fps={FPS} width={W} height={H} />
   </>
 );

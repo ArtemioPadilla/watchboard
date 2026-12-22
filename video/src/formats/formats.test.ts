@@ -6,10 +6,10 @@ import { join } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { camBox, clipRing, DETAIL_SCALE, orient, regionsFor, simplify } from './geo-crop';
 import { BRIEF_TIMING, briefTimeline, CAPTION_RULES, captionChunks, captionWindows, DEEP_TIMING, deepTimeline, estimateSegment, framesOf, FPS, SILENT_CPS, spreadWords, VOICE_SPEED } from './timing';
-import { dateWords, dropOutletAttribution, placeOfEvent, shortHeadline, styleProblem, toKpi, ungrounded } from './judge';
-import { COUNTRY_FRAME_MAX_DEG, featureByName, MIN_SCALE, POINT_CONTEXT_DEG, scaleForRadius, storyCam, worldName } from './places';
+import { dateWords, dropOutletAttribution, placeOfEvent, shortHeadline, styleProblem, toKpi, trimTo, ungrounded } from './judge';
+import { COUNTRY_FRAME_MAX_DEG, countryAt, featureByName, isWater, MIN_SCALE, POINT_CONTEXT_DEG, scaleForRadius, storyCam, worldName } from './places';
 import { labelBox, layoutLabels } from './labels';
-import { BEAT, beatTime, camAt, contextCam, detailCover, keysThrough } from './camera';
+import { BEAT, beatTime, camAt, contextCam, detailCover, keysThrough, regionUnder } from './camera';
 import { colorProblems, DELIVERY_COLOR } from './delivery';
 import { changedShare, paceReport, paceSamples } from './pace';
 import { photoGate } from './photos';
@@ -17,7 +17,9 @@ import { ensurePinned, type Pinned } from './pinned';
 import { dayNumber, fmtDay, shortDate } from './dates';
 import { pickBrief, shownSets, type BriefCandidate } from './select';
 import { toEvent, type TrackerEvent, type TrackerInfo } from './data';
-import type { DeepContext } from './context';
+import { elsewhereOf, type DeepContext } from './context';
+import { elsewhereTiming } from './beats';
+import type { Gazetteer } from '../../../src/lib/gazetteer';
 import { BriefPlanSchema, DeepPlanSchema } from './types';
 
 const fixture = (name: string) => JSON.parse(readFileSync(join(__dirname, 'fixtures', name), 'utf8'));
@@ -66,13 +68,24 @@ describe('geo-crop', () => {
   });
 
   it('regionsFor merges nearby cameras and keeps far-apart stories as separate small regions', () => {
-    const levant = [{ lon: 35, lat: 31, scale: 8000 }, { lon: 35.5, lat: 33.5, scale: 9000 }];
+    const levant = [{ lon: 35, lat: 31, scale: 8000 }, { lon: 35.5, lat: 32.5, scale: 9000 }];
     const korea = { lon: 127, lat: 37.5, scale: 6000 };
     const globe = { lon: 0, lat: 0, scale: 470 };
     const r = regionsFor([...levant, korea, globe]);
     expect(r).toHaveLength(2);
     expect(r[0].scale).toBe(9000);
     expect(r[0].bbox[2]).toBeLessThan(r[1].bbox[0]);
+  });
+
+  it('regionsFor never writes a wide area at the detail of a close-up inside it', () => {
+    const country = { lon: 45, lat: 24, scale: 1500 };
+    const city = { lon: 44, lat: 15, scale: 12000 };
+    const r = regionsFor([country, city]);
+    expect(r.map((x) => x.scale)).toEqual([1500, 12000]);
+    // The camera over the city draws the fine crop; the wide one, the coarse.
+    expect(regionUnder(city, r)!.region.scale).toBe(12000);
+    expect(regionUnder(country, r)!.region.scale).toBe(1500);
+    expect(regionUnder({ lon: -100, lat: 40, scale: 5000 }, r)).toBeNull();
   });
 });
 
@@ -366,6 +379,19 @@ describe('judge helpers', () => {
   });
 });
 
+describe('trimTo', () => {
+  const scenes = [['hook', 170], ['where', 170], ['timeline', 244], ['numbers', 156], ['quote', 167], ['caveat', 194], ['next', 58]].map(([kind, n]) => ({ kind: kind as string, say: 'x'.repeat(n as number) }));
+  it('takes out the quote of the 2026-12-22 script (1,159 characters) and nothing else', () => {
+    expect(trimTo(scenes, 1150).map(([i]) => scenes[i].kind)).toEqual(['quote']);
+    expect(trimTo(scenes, 1200)).toEqual([]);
+  });
+  it('never takes the hook, the map, the timeline or the caveat', () => {
+    const left = [...scenes];
+    for (const [i] of trimTo(scenes, 10)) left.splice(i, 1);
+    expect(left.map((s) => s.kind)).toEqual(['hook', 'where', 'timeline', 'caveat']);
+  });
+});
+
 describe('placeOfEvent', () => {
   const world = JSON.parse(readFileSync(join(__dirname, 'geo', 'world-110m.json'), 'utf8')) as FeatureCollection;
   const at = (title: string, detail = '') => {
@@ -387,6 +413,49 @@ describe('placeOfEvent', () => {
   it('takes a country only after a locative, and the title before the detail', () => {
     expect(at('US drone strike on a car in southern Iraq')).toBe('Iraq');
     expect(at('Talks held in Jerusalem', 'Shelling in Gaza City continued.')).toBe('Jerusalem');
+  });
+});
+
+describe('countryAt', () => {
+  const world = JSON.parse(readFileSync(join(__dirname, 'geo', 'world-110m.json'), 'utf8')) as FeatureCollection;
+  it('puts Gaza in Palestine and Crimea in Ukraine, which the 1:110m shapes do not', () => {
+    expect(countryAt(34.42, 31.42, world)).toBe('Palestine');
+    expect(countryAt(34.1, 45.0, world)).toBe('Ukraine');
+    expect(countryAt(34.6, 31.67, world)).toBe('Israel');
+    expect(countryAt(37.6, 55.7, world)).toBe('Russia');
+  });
+  it('a sea or a strait has no country to tint', () => {
+    expect(isWater('Red Sea')).toBe(true);
+    expect(isWater('Strait of Hormuz')).toBe(true);
+    expect(isWater('Seattle')).toBe(false);
+  });
+});
+
+describe('elsewhere (the second fact of a story without a photo)', () => {
+  const world = JSON.parse(readFileSync(join(__dirname, 'geo', 'world-110m.json'), 'utf8')) as FeatureCollection;
+  const entry = (name: string, lon: number, lat: number) => ({ name, normalized: name.toLowerCase(), lon, lat, trackers: ['y'], kind: 'point', aliases: [] });
+  const gz = { entries: [entry('Sanaa', 44.2, 15.35), entry('Taiz', 44.02, 13.58), entry('Jeddah', 39.2, 21.5)] } as unknown as Gazetteer;
+  const ev = (id: string, title: string, date: string, over: Partial<TrackerEvent> = {}): TrackerEvent => ({ slug: 'y', id, title, detail: '', date, sources: [{ name: 'Reuters', tier: 2 }], ...over });
+  const main = ev('main', 'Strikes kill ten in Sanaa, Houthis say', '2026-12-19');
+  const pick = { tracker: { slug: 'y' }, event: main } as unknown as BriefCandidate;
+  const run = (events: TrackerEvent[]) => elsewhereOf(pick, { lon: 44.2, lat: 15.35 }, [main, ...events], '2026-12-19', gz, world).map((x) => x.eventId);
+  it('takes verified events of the week at other places, newest first', () => {
+    expect(run([ev('a', 'Shelling kills two in Taiz', '2026-12-17'), ev('b', 'Drone hits gas plant in Jeddah', '2026-12-18')])).toEqual(['b', 'a']);
+  });
+  it('leaves out the unverified, the weakly sourced, the old, the same place and the same story', () => {
+    expect(run([
+      ev('u', 'Shelling kills two in Taiz', '2026-12-18', { status: 'unverified' }),
+      ev('t', 'Shelling kills two in Taiz', '2026-12-18', { sources: [{ name: 'Blog', tier: 4 }] }),
+      ev('o', 'Shelling kills two in Taiz', '2026-12-10'),
+      ev('p', 'Airport reopens at Sanaa', '2026-12-18'),
+      ev('s', 'Strikes kill ten, Houthis say, as Taiz waits', '2026-12-18'),
+    ])).toEqual([]);
+  });
+  it('shows only the rows there is time to read', () => {
+    expect(elsewhereTiming(2, 5, 13)).toMatchObject({ rows: 2 });
+    expect(elsewhereTiming(2, 5, 10.5)).toMatchObject({ rows: 1 });
+    expect(elsewhereTiming(2, 5, 8)).toBeNull();
+    expect(elsewhereTiming(0, 5, 20)).toBeNull();
   });
 });
 

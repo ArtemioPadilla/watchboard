@@ -12,7 +12,8 @@ import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useVideoConfig} 
 import {MapView, type Region} from './MapView';
 import {camAt, keysThrough, type Key} from './camera';
 import {C, FONT, MONO, SAFE, W} from './theme';
-import {AiLabel, Arc, Captions, Kicker, Pin, Progress, SourceLine, TierBadge, Wordmark, fitSize, kpiText, reveal, saidAt, sentenceStarts, useT, wordTime} from './ui';
+import {AiLabel, Arc, Captions, Kicker, Pin, Progress, Sounds, SourceLine, TierBadge, Wordmark, fitSize, kpiText, reveal, saidAt, sentenceStarts, useT, LangContext, useLang, useUI} from './ui';
+import {UI} from './l10n';
 import {deepTimeline, estimateSegment} from './timing';
 import {dayNumber, fmtDay, shortDate} from './dates';
 import {layoutLabels, type LabelSpot} from './labels';
@@ -22,17 +23,6 @@ type SceneOf<K extends DeepScene['kind']> = Extract<DeepScene, {kind: K}>;
 
 const COLOR = {red: C.red, amber: C.amber, blue: C.blue, green: C.green} as const;
 const ARC = {strike: {color: C.red, lift: 0.35}, cut: {color: C.amber, lift: 0.14}, link: {color: C.blue, lift: 0.22}} as const;
-const CHAPTER: Record<DeepScene['kind'], string> = {
-  hook: '',
-  where: 'WHERE',
-  timeline: 'HOW WE GOT HERE',
-  numbers: 'THE NUMBERS',
-  quote: 'IN THEIR WORDS',
-  list: 'WHAT IT SAYS',
-  caveat: 'WHO SAYS SO',
-  next: "WHAT'S NEXT",
-  outro: '',
-};
 /** How much the map dims under each scene's card, so the card reads. */
 const DIM: Record<DeepScene['kind'], number> = {hook: 0, where: 0, timeline: 0, numbers: 0.72, quote: 0.62, list: 0.55, caveat: 0.74, next: 0.15, outro: 0.4};
 const CAPTIONS: Record<DeepScene['kind'], boolean> = {hook: false, where: true, timeline: true, numbers: true, quote: true, list: true, caveat: true, next: true, outro: false};
@@ -46,7 +36,14 @@ const when = (c: Clock, name: string, fallback: number) => {
   return s === null ? c.start + fallback : c.voice + s;
 };
 
-export const DeepDive: React.FC<DeepPlan> = (plan) => {
+export const DeepDive: React.FC<DeepPlan> = (plan) => (
+  <LangContext.Provider value={plan.lang}>
+    <DeepDiveBody {...plan} />
+  </LangContext.Provider>
+);
+
+const DeepDiveBody: React.FC<DeepPlan> = (plan) => {
+  const ui = UI[plan.lang];
   const t = useT();
   const {fps} = useVideoConfig();
   const segs = useMemo(() => plan.segments ?? plan.scenes.map((s) => estimateSegment(s.say)), [plan]);
@@ -71,6 +68,12 @@ export const DeepDive: React.FC<DeepPlan> = (plan) => {
   const cam = camAt(keys, t);
   const durations = starts.slice(1).map((s, k) => s - starts[k]);
 
+  // A soft knock when the hook's pin lands and at each milestone of the timeline.
+  const ticks = useMemo(
+    () => plan.scenes.flatMap((s, k) => (s.kind === 'hook' ? [starts[k] + 1.1] : s.kind === 'timeline' ? timelinePlay(s, {t: 0, start: starts[k], end: starts[k + 1], voice: voice[k], seg: segs[k]}).times : [])),
+    [plan, starts, voice, segs],
+  );
+
   // Dim eases from the previous scene's level to this one's.
   const prevDim = i > 0 ? DIM[plan.scenes[i - 1].kind] : 0;
   const dim = interpolate(t, [starts[i], starts[i] + 0.45], [prevDim, DIM[scene.kind]], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -80,7 +83,7 @@ export const DeepDive: React.FC<DeepPlan> = (plan) => {
   const highlights = where
     ? where.highlights.map((h, k) => {
         const w = clock(whereIdx);
-        const on = reveal(t, when(w, h.name, 0.6 + k * 0.5) - 0.2, 0.5);
+        const on = reveal(t, when(w, h.label ?? h.name, 0.6 + k * 0.5) - 0.2, 0.5);
         const off = reveal(t, w.end - 0.2, 0.6);
         return {name: h.name, color: COLOR[h.color], amount: on * (1 - off)};
       })
@@ -111,7 +114,7 @@ export const DeepDive: React.FC<DeepPlan> = (plan) => {
       {scene.kind !== 'hook' && scene.kind !== 'outro' ? (
         <>
           {scene.kind === 'where' || scene.kind === 'next' ? <TopShade a={1} /> : null}
-          <Kicker left={plan.tracker.toUpperCase()} right={CHAPTER[scene.kind]} />
+          <Kicker left={plan.tracker.toUpperCase()} right={ui.chapter[scene.kind]} />
         </>
       ) : null}
       <Progress durations={durations} t={t} />
@@ -129,6 +132,7 @@ export const DeepDive: React.FC<DeepPlan> = (plan) => {
           </Sequence>
         ) : null,
       )}
+      <Sounds on={plan.sfx} ticks={ticks} />
       <Audio src={staticFile('bg-music.mp3')} loop volume={(f) => interpolate(f / fps, [0, 0.5, total - 1.2, total], [0, 0.06, 0.06, 0], {extrapolateRight: 'clamp'})} />
     </AbsoluteFill>
   );
@@ -215,15 +219,20 @@ const WhereArcs: React.FC<{p: Parameters<NonNullable<React.ComponentProps<typeof
 // ── Scenes ───────────────────────────────────────────────────────────────────
 
 const Hook: React.FC<{s: SceneOf<'hook'>; c: Clock; tracker: string; date: string}> = ({s, c, tracker, date}) => {
-  const know = s.say.match(/\bknow\b/i) ? c.voice + wordTime(c.seg.words, /^know\b/i, 2.5) : null;
-  const dont = s.say.match(/\bdon['’]t\b/i) ? c.voice + wordTime(c.seg.words, /^don['’]?t\b/i, 3.2) : null;
+  const ui = useUI();
+  const lang = useLang();
+  // "what we know… what we don't": each tag comes in on its word, the second only after the first.
+  const knowAt = c.seg.words.find((w) => ui.knowSaid.test(w.w));
+  const dontAt = c.seg.words.find((w) => ui.dontSaid.test(w.w) && (lang === 'en' || (!!knowAt && w.s > knowAt.s)));
+  const know = knowAt ? c.voice + knowAt.s : null;
+  const dont = dontAt ? c.voice + dontAt.s : null;
   const size = fitSize(Math.min(s.headline.length, 26), SAFE.right - SAFE.left, 112, 80);
   const parts = s.highlight && s.headline.includes(s.highlight) ? s.headline.split(s.highlight) : null;
   const a = reveal(c.t, 0.1, 0.5);
   return (
     <>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,8,12,.94) 0%, rgba(6,8,12,.6) 36%, rgba(6,8,12,0) 54%, rgba(6,8,12,0) 66%, rgba(6,8,12,.85) 100%)'}} />
-      <Kicker left={`${tracker.toUpperCase()} · EXPLAINED`} right={shortDate(date)} />
+      <Kicker left={`${tracker.toUpperCase()} · ${ui.explained}`} right={shortDate(date, lang)} />
       <div style={{position: 'absolute', top: 346, left: SAFE.left, width: SAFE.right - SAFE.left, opacity: a, transform: `translateY(${(1 - a) * 30}px)`}}>
         <div style={{fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 0.98, color: C.ink, letterSpacing: -3}}>
           {parts ? (
@@ -239,8 +248,8 @@ const Hook: React.FC<{s: SceneOf<'hook'>; c: Clock; tracker: string; date: strin
         <div style={{marginTop: 28, fontFamily: MONO, fontSize: 28, color: C.mute}}>{s.sub}</div>
       </div>
       <div style={{position: 'absolute', top: 1230, left: SAFE.left, right: W - SAFE.right, display: 'flex', gap: 22, justifyContent: 'center'}}>
-        {know !== null ? <Tag text="WHAT WE KNOW" color={C.green} a={reveal(c.t, know - 0.25, 0.3)} /> : null}
-        {dont !== null ? <Tag text="WHAT WE DON'T" color={C.red} a={reveal(c.t, dont - 0.2, 0.3)} outline /> : null}
+        {know !== null ? <Tag text={ui.know} color={C.green} a={reveal(c.t, know - 0.25, 0.3)} /> : null}
+        {dont !== null ? <Tag text={ui.dont} color={C.red} a={reveal(c.t, dont - 0.2, 0.3)} outline /> : null}
       </div>
     </>
   );
@@ -273,6 +282,7 @@ export function timelinePlay(s: SceneOf<'timeline'>, c: Pick<Clock, 't' | 'start
 }
 
 const Timeline: React.FC<{s: SceneOf<'timeline'>; c: Clock}> = ({s, c}) => {
+  const lang = useLang();
   const play = timelinePlay(s, c);
   const n = s.items.length;
   const x0 = SAFE.left + 20;
@@ -286,7 +296,7 @@ const Timeline: React.FC<{s: SceneOf<'timeline'>; c: Clock}> = ({s, c}) => {
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,8,12,.9) 0%, rgba(6,8,12,.5) 26%, rgba(6,8,12,0) 36%)', opacity: a}} />
       <div style={{position: 'absolute', top: 340, left: SAFE.left, right: W - SAFE.right, opacity: a}}>
         <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 92, color: C.ink, letterSpacing: -2, fontVariantNumeric: 'tabular-nums'}}>
-          {fmtDay(play.day)}
+          {fmtDay(play.day, lang)}
           <span style={{color: C.dim}}> {year}</span>
         </div>
         <div style={{minHeight: 58, marginTop: 4, fontFamily: FONT, fontWeight: 800, fontSize: 50, lineHeight: 1.08, color: C.amber, opacity: cur ? reveal(c.t, play.times[play.index] - 0.1, 0.25) : 0}}>{cur ? cur.label : ''}</div>
@@ -300,7 +310,7 @@ const Timeline: React.FC<{s: SceneOf<'timeline'>; c: Clock}> = ({s, c}) => {
         })}
         {s.items.map((it, k) => (
           <text key={`d${k}`} x={X(k)} y={96} textAnchor={k === 0 && n > 1 ? 'start' : k === n - 1 && n > 1 ? 'end' : 'middle'} fontFamily={MONO} fontSize={24} fill={k <= play.pos + 0.001 ? C.ink : C.mute}>
-            {shortDate(it.date)}
+            {shortDate(it.date, lang)}
           </text>
         ))}
       </svg>
@@ -309,6 +319,7 @@ const Timeline: React.FC<{s: SceneOf<'timeline'>; c: Clock}> = ({s, c}) => {
 };
 
 const Numbers: React.FC<{s: SceneOf<'numbers'>; c: Clock}> = ({s, c}) => {
+  const ui = useUI();
   const nums = c.seg.words.filter((w) => /\d/.test(w.w));
   const accent = [C.red, C.blue, C.amber];
   return (
@@ -317,14 +328,14 @@ const Numbers: React.FC<{s: SceneOf<'numbers'>; c: Clock}> = ({s, c}) => {
         const t0 = (nums[j] ? c.voice + nums[j].s : c.start + 0.4 + j * 2.2) - 0.3;
         const a = reveal(c.t, t0, 0.4);
         const shown = kpiText(k, reveal(c.t, t0, 0.9));
-        const size = fitSize(k.value.length + 1, SAFE.right - SAFE.left - 40, s.kpis.length === 3 ? 124 : 148, 64);
+        const size = fitSize(Math.max(k.value.length, kpiText(k, 1).length) + 1, SAFE.right - SAFE.left - 40, s.kpis.length === 3 ? 124 : 148, 64);
         return (
           <div key={k.id} style={{opacity: a, transform: `translateX(${(1 - a) * -40}px)`, borderLeft: `6px solid ${accent[j]}`, paddingLeft: 30}}>
             <div style={{fontFamily: MONO, fontSize: 26, letterSpacing: 2, color: C.mute, lineHeight: 1.2}}>{k.label.toUpperCase()}</div>
             <div style={{fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.02, color: C.ink, fontVariantNumeric: 'tabular-nums', letterSpacing: -4, whiteSpace: 'nowrap'}}>{shown}</div>
             <div style={{display: 'flex', alignItems: 'center', gap: 14, marginTop: 6, flexWrap: 'wrap'}}>
               {k.tier ? <TierBadge tier={k.tier} size={20} /> : null}
-              <span style={{fontFamily: MONO, fontSize: 22, color: C.mute, lineHeight: 1.25}}>{[k.source, k.asOf ? `as of ${k.asOf}` : ''].filter(Boolean).join(' · ')}</span>
+              <span style={{fontFamily: MONO, fontSize: 22, color: C.mute, lineHeight: 1.25}}>{[k.source, k.asOf ? `${ui.asOf} ${k.asOf}` : ''].filter(Boolean).join(' · ')}</span>
             </div>
           </div>
         );
@@ -334,6 +345,8 @@ const Numbers: React.FC<{s: SceneOf<'numbers'>; c: Clock}> = ({s, c}) => {
 };
 
 const Quote: React.FC<{s: SceneOf<'quote'>; c: Clock}> = ({s, c}) => {
+  const ui = useUI();
+  const lang = useLang();
   const a = reveal(c.t, c.start + 0.2, 0.45);
   const size = s.text.length <= 40 ? 92 : s.text.length <= 90 ? 70 : 54;
   const words = s.text.split(/\s+/);
@@ -351,17 +364,18 @@ const Quote: React.FC<{s: SceneOf<'quote'>; c: Clock}> = ({s, c}) => {
         ))}
         <span style={{color: C.amber}}>”</span>
       </div>
-      <SourceLine name={s.source.name} tier={s.source.tier} date={shortDate(s.date)} style={{marginTop: 44, opacity: reveal(c.t, c.start + 1.4, 0.4)}} />
+      <SourceLine name={s.source.name} tier={s.source.tier} date={[shortDate(s.date, lang), ui.translated].filter(Boolean).join(' · ')} style={{marginTop: 44, opacity: reveal(c.t, c.start + 1.4, 0.4)}} />
     </div>
   );
 };
 
 const List: React.FC<{s: SceneOf<'list'>; c: Clock}> = ({s, c}) => {
+  const ui = useUI();
   const a = reveal(c.t, c.start, 0.5);
   const sent = sentenceStarts(c.seg.words);
   return (
     <div style={{position: 'absolute', top: 360, left: SAFE.left + 10, width: SAFE.right - SAFE.left - 20, transform: `rotate(-1.2deg) translateY(${(1 - a) * 80}px)`, opacity: a, background: C.paper, borderRadius: 10, padding: '50px 48px 54px', boxShadow: '0 30px 80px rgba(0,0,0,.6)'}}>
-      <div style={{fontFamily: MONO, fontSize: 22, letterSpacing: 3, color: '#6B6457'}}>{s.source ? `AS REPORTED BY ${s.source.name.toUpperCase()}` : 'AS REPORTED'}</div>
+      <div style={{fontFamily: MONO, fontSize: 22, letterSpacing: 3, color: '#6B6457'}}>{ui.asReported(s.source?.name)}</div>
       <div style={{fontFamily: FONT, fontWeight: 800, fontSize: s.title.length > 40 ? 54 : 64, lineHeight: 1.02, color: C.paperInk, marginTop: 16, letterSpacing: -1.5}}>{s.title}</div>
       <div style={{height: 3, background: '#C9C0AE', margin: '30px 0 22px'}} />
       {s.items.map((it, k) => {
@@ -380,8 +394,9 @@ const List: React.FC<{s: SceneOf<'list'>; c: Clock}> = ({s, c}) => {
 };
 
 const Caveat: React.FC<{s: SceneOf<'caveat'>; c: Clock}> = ({s, c}) => {
+  const ui = useUI();
   // The unknowns arrive when the voice turns to them ("not", "unclear", "open question"…), else half-way.
-  const turn = c.seg.words.find((w) => /^(not|no|unclear|unknown|unconfirmed|open|whether|how|why|don['’]?t|isn['’]?t|hasn['’]?t|cannot|can['’]t)\b/i.test(w.w));
+  const turn = c.seg.words.find((w) => ui.unknownSaid.test(w.w));
   const tUnknown = turn ? c.voice + turn.s - 0.3 : c.start + c.seg.duration * 0.45;
   const Row: React.FC<{text: string; ok: boolean; t0: number}> = ({text, ok, t0}) => {
     const a = reveal(c.t, t0, 0.3);
@@ -397,13 +412,13 @@ const Caveat: React.FC<{s: SceneOf<'caveat'>; c: Clock}> = ({s, c}) => {
     <div style={{position: 'absolute', top: 360, left: SAFE.left, right: W - SAFE.right}}>
       {s.known.length ? (
         <>
-          <div style={{fontFamily: MONO, fontSize: 28, letterSpacing: 3, color: C.green, opacity: reveal(c.t, c.start + 0.1, 0.3)}}>WHAT WE KNOW</div>
+          <div style={{fontFamily: MONO, fontSize: 28, letterSpacing: 3, color: C.green, opacity: reveal(c.t, c.start + 0.1, 0.3)}}>{ui.know}</div>
           {s.known.map((k, j) => <Row key={`k${j}`} text={k} ok t0={c.start + 0.3 + j * 0.35} />)}
         </>
       ) : null}
-      <div style={{marginTop: s.known.length ? 44 : 0, fontFamily: MONO, fontSize: 28, letterSpacing: 3, color: C.red, opacity: reveal(c.t, tUnknown - 0.1, 0.3)}}>WHAT WE DON'T</div>
+      <div style={{marginTop: s.known.length ? 44 : 0, fontFamily: MONO, fontSize: 28, letterSpacing: 3, color: C.red, opacity: reveal(c.t, tUnknown - 0.1, 0.3)}}>{ui.dont}</div>
       {s.unknown.map((k, j) => <Row key={`u${j}`} text={k} ok={false} t0={tUnknown + j * 0.4} />)}
-      <div style={{marginTop: 44, fontFamily: MONO, fontSize: 24, letterSpacing: 3, color: C.mute, opacity: reveal(c.t, c.start + 0.8, 0.3)}}>SOURCES</div>
+      <div style={{marginTop: 44, fontFamily: MONO, fontSize: 24, letterSpacing: 3, color: C.mute, opacity: reveal(c.t, c.start + 0.8, 0.3)}}>{ui.sources}</div>
       <div style={{display: 'flex', flexWrap: 'wrap', gap: '12px 26px', marginTop: 12}}>
         {s.sources.map((src, j) => (
           <span key={src.name} style={{display: 'inline-flex', alignItems: 'center', gap: 12, opacity: reveal(c.t, c.start + 1.0 + j * 0.2, 0.3)}}>
@@ -417,6 +432,8 @@ const Caveat: React.FC<{s: SceneOf<'caveat'>; c: Clock}> = ({s, c}) => {
 };
 
 const Next: React.FC<{s: SceneOf<'next'>; c: Clock}> = ({s, c}) => {
+  const ui = useUI();
+  const lang = useLang();
   const a = reveal(c.t, c.start + 0.9, 0.4);
   return (
     <div style={{position: 'absolute', top: 350, left: SAFE.left, right: W - SAFE.right, opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
@@ -426,10 +443,10 @@ const Next: React.FC<{s: SceneOf<'next'>; c: Clock}> = ({s, c}) => {
           {s.days !== undefined && s.days > 0 ? (
             <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 120, lineHeight: 1, color: C.blue, letterSpacing: -4}}>
               {Math.round(s.days * reveal(c.t, c.start + 1.1, 0.8))}
-              <span style={{fontSize: 52, color: C.mute}}> {s.days === 1 ? 'day' : 'days'}</span>
+              <span style={{fontSize: 52, color: C.mute}}> {ui.days(s.days)}</span>
             </span>
           ) : null}
-          <span style={{fontFamily: MONO, fontSize: 32, color: C.mute}}>{shortDate(s.date)}</span>
+          <span style={{fontFamily: MONO, fontSize: 32, color: C.mute}}>{shortDate(s.date, lang)}</span>
         </div>
       ) : null}
     </div>
@@ -437,16 +454,17 @@ const Next: React.FC<{s: SceneOf<'next'>; c: Clock}> = ({s, c}) => {
 };
 
 const Outro: React.FC<{c: Clock; slug: string; tracker: string; label: string}> = ({c, slug, tracker, label}) => {
+  const ui = useUI();
   const a = reveal(c.t, c.start + 0.2, 0.5);
   return (
     <div style={{opacity: a}}>
       <div style={{position: 'absolute', top: 420, left: SAFE.left, right: W - SAFE.right, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 62, lineHeight: 1.08, color: C.ink, letterSpacing: -1.5}}>
-        Follow {tracker}
+        {ui.follow(tracker)[0]}
         <br />
-        <span style={{color: C.mute}}>with every source.</span>
+        <span style={{color: C.mute}}>{ui.follow(tracker)[1]}</span>
       </div>
       <Wordmark top={1190} size={52} />
-      <div style={{position: 'absolute', top: 1268, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontSize: 28, color: C.mute}}>watchboard.dev/{slug}</div>
+      <div style={{position: 'absolute', top: 1268, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontSize: 28, color: C.mute}}>watchboard.dev/{ui.path}{slug}</div>
       <AiLabel top={1330} text={label} />
     </div>
   );

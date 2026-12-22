@@ -26,7 +26,7 @@
  *   1. the post's URI is a social-queue entry (`postedTo.bluesky.id` / `tweetId`
  *      in public/_social/queue-*.json, or history.json) → that entry's `type`;
  *   2. a reply in our own thread → folded into the thread's root post;
- *   3. a video embed → video_daily / video_progress by the video post records
+ *   3. a video embed → video_daily / video_brief / video_deepdive / video_progress by the video post records
  *      (public/_social/video-post[-progress]-*.json: rkey, then send time);
  *   4. a light-scan alert: links to a URL the light scan alerted within 30 min
  *      (triage log `alertedAt`), a link with utm_medium=alert, or the alert's
@@ -60,6 +60,7 @@ export function telegramMembersSource(members: number | null, audienceTelegram: 
 export const ENGAGEMENT_PATH = join(ROOT, 'public', '_metrics', 'social-engagement.json');
 const SOCIAL_DIR = join(ROOT, 'public', '_social');
 const HOURLY_DIR = join(ROOT, 'public', '_hourly');
+const VIDEO_LOG = join(ROOT, 'video', 'state', 'daily-log.json');
 const AUDIENCE_PATH = join(ROOT, 'public', '_metrics', 'audience.json');
 export const BLUESKY_ACTOR = 'watchboard.bsky.social';
 const API = 'https://public.api.bsky.app/xrpc';
@@ -91,7 +92,8 @@ export interface FeedPost {
 }
 export interface FeedItem { post: FeedPost; reason?: unknown }
 
-export type VideoKind = 'video_daily' | 'video_progress';
+/** `video_daily` is the legacy breaking brief, `video_brief` the format that replaced it on 2026-12-17: kept apart so the two can be compared. */
+export type VideoKind = 'video_daily' | 'video_brief' | 'video_deepdive' | 'video_progress';
 export interface ClassifyContext {
   /** at:// URI → social-queue type. */
   queueKinds: Map<string, string>;
@@ -505,14 +507,20 @@ export function loadQueueKinds(socialDir = SOCIAL_DIR): Map<string, string> {
 
 interface VideoRecordLite { posted?: { bluesky?: { url?: string; postedAt?: string }; telegram?: { postedAt?: string } } }
 
-export function loadVideoRecords(socialDir = SOCIAL_DIR): { bluesky: ClassifyContext['videoPosts']; telegram: TelegramEvent[] } {
+/** Days whose daily brief was the new format (video/state/daily-log.json, `format: 'brief'`). */
+export function newBriefDays(logPath = VIDEO_LOG): Set<string> {
+  const log = readJson<unknown>(logPath, []);
+  return new Set((Array.isArray(log) ? log : []).flatMap((e: { date?: string; format?: string }) => (e?.format === 'brief' && e.date ? [e.date] : [])));
+}
+
+export function loadVideoRecords(socialDir = SOCIAL_DIR, briefDays = newBriefDays()): { bluesky: ClassifyContext['videoPosts']; telegram: TelegramEvent[] } {
   const bluesky: ClassifyContext['videoPosts'] = [];
   const telegram: TelegramEvent[] = [];
   if (!existsSync(socialDir)) return { bluesky, telegram };
   for (const f of readdirSync(socialDir)) {
-    const m = f.match(/^video-post-(progress-)?\d{4}-\d{2}-\d{2}\.json$/);
+    const m = f.match(/^video-post-(progress-|deepdive-)?(\d{4}-\d{2}-\d{2})\.json$/);
     if (!m) continue;
-    const kind: VideoKind = m[1] ? 'video_progress' : 'video_daily';
+    const kind: VideoKind = m[1] === 'progress-' ? 'video_progress' : m[1] ? 'video_deepdive' : briefDays.has(m[2]) ? 'video_brief' : 'video_daily';
     const r = readJson<VideoRecordLite | null>(join(socialDir, f), null);
     const b = r?.posted?.bluesky;
     if (b?.postedAt) bluesky.push({ kind, rkey: b.url ? rkeyOf(b.url) : null, postedAt: Date.parse(b.postedAt) });

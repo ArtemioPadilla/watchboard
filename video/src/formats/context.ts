@@ -3,12 +3,13 @@
  * kept for the judge, which resolves every id the model returns against it
  * and checks every figure the model writes against its text.
  */
+import { geoDistance } from 'd3-geo';
 import type { FeatureCollection } from 'geojson';
 import type { Gazetteer } from '../../../src/lib/gazetteer.js';
 import type { KpiRecord, MapPointRecord, SourceRef, TrackerEvent, TrackerInfo } from './data.js';
 import { countryName } from '../../../src/lib/country-names.js';
-import { countryAt, placesIn, worldName, type PlaceHit } from './places.js';
-import { bestTier, publisherCount, type BriefCandidate, type DeepCandidate } from './select.js';
+import { countryAt, isWater, placesIn, whereItHappened, worldName, type PlaceHit } from './places.js';
+import { SAME_STORY_OVERLAP, bestTier, dayDiff, publisherCount, titleOverlap, type BriefCandidate, type DeepCandidate } from './select.js';
 
 export interface StoryContext {
   eventId: string;
@@ -22,13 +23,15 @@ export interface StoryContext {
   sources: SourceRef[];
   publishers: number;
   bestTier: number;
-  /** Where the story is drawn: the first place named in the title, else the detail, else the tracker's centre. */
+  /** Where the story is drawn: the place the text says it happened at (places.ts whereItHappened), else the tracker's centre. */
   place: PlaceHit;
   /** The country it is in, as the map names it (null at sea or off the map). */
   focus: string | null;
   /** Other places the event names: candidates for one link or strike arc. */
   places: PlaceHit[];
   kpis: KpiRecord[];
+  /** Other verified events of the tracker this week, each somewhere else (newest first, ≤ 2). */
+  elsewhere: { eventId: string; date: string; title: string; place: PlaceHit; sources: TrackerEvent['sources'] }[];
   thumbnail?: string;
   thumbnailSource?: string;
 }
@@ -69,16 +72,40 @@ function centrePlace(t: TrackerInfo, world: FeatureCollection): PlaceHit {
   return { id: 'p0', name: countryAt(c.lon, c.lat, world) ?? t.shortName, lon: c.lon, lat: c.lat, kind: 'center', own: true };
 }
 
+export const ELSEWHERE = { days: 7, max: 2, minDeg: 0.3 };
+
+/**
+ * What else happened in the same tracker this week, at another place: events
+ * under the brief's own bar (not unverified, a tier 1-2 source) whose title
+ * names a specific place, far enough from the story's to be another pin.
+ */
+export function elsewhereOf(c: BriefCandidate, place: Pick<PlaceHit, 'lon' | 'lat'>, events: TrackerEvent[], today: string, gz: Gazetteer, world: FeatureCollection): StoryContext['elsewhere'] {
+  const out: StoryContext['elsewhere'] = [];
+  const far = (a: Pick<PlaceHit, 'lon' | 'lat'>, b: Pick<PlaceHit, 'lon' | 'lat'>) => geoDistance([a.lon, a.lat], [b.lon, b.lat]) * (180 / Math.PI) >= ELSEWHERE.minDeg;
+  for (const e of [...events].sort((a, b) => b.date.localeCompare(a.date))) {
+    if (out.length >= ELSEWHERE.max) break;
+    const age = dayDiff(e.date, today);
+    if (e.id === c.event.id || e.status === 'unverified' || bestTier(e) > 2 || age < 0 || age > ELSEWHERE.days) continue;
+    if ([c.event.title, ...out.map((x) => x.title)].some((t) => titleOverlap(t, e.title) >= SAME_STORY_OVERLAP)) continue;
+    const at = placesIn(e.title, c.tracker.slug, gz).find((p) => p.kind === 'point' && worldName(p.name, world) === null);
+    if (!at || !far(at, place) || out.some((x) => !far(at, x.place))) continue;
+    out.push({ eventId: e.id, date: e.pageDate ?? e.date, title: e.title, place: at, sources: e.sources });
+  }
+  return out;
+}
+
 export function storyContext(
   c: BriefCandidate,
   kpis: KpiRecord[],
   gz: Gazetteer,
   world: FeatureCollection,
+  events: TrackerEvent[] = [],
+  today: string = c.event.date,
 ): StoryContext {
   const { event: e, tracker: t } = c;
   const fromTitle = placesIn(e.title, t.slug, gz);
   const fromDetail = placesIn(e.detail.slice(0, 600), t.slug, gz);
-  const place = fromTitle[0] ?? fromDetail[0] ?? centrePlace(t, world);
+  const place = whereItHappened(e.title, e.detail, placesIn(`${e.title}\n${e.detail}`, t.slug, gz, 40), world) ?? centrePlace(t, world);
   const others = [...fromTitle, ...fromDetail].filter((p, i, all) => p.name !== place.name && all.findIndex((q) => q.name === p.name) === i);
   return {
     eventId: e.id,
@@ -93,9 +120,10 @@ export function storyContext(
     publishers: publisherCount(e),
     bestTier: bestTier(e),
     place: { ...place, id: 'p0' },
-    focus: countryAt(place.lon, place.lat, world),
+    focus: isWater(place.name) ? null : countryAt(place.lon, place.lat, world),
     places: others.slice(0, 6).map((p, i) => ({ ...p, id: `p${i + 1}` })),
     kpis: kpis.slice(0, 8),
+    elsewhere: elsewhereOf(c, place, events, today, gz, world),
     ...(e.thumbnail ? { thumbnail: e.thumbnail } : {}),
     ...(e.thumbnailSource ? { thumbnailSource: e.thumbnailSource } : {}),
   };
@@ -108,12 +136,13 @@ export function briefContext(
   gz: Gazetteer,
   world: FeatureCollection,
   trackers: number,
+  eventsBySlug: Map<string, TrackerEvent[]> = new Map(),
 ): BriefContext {
   return {
     format: 'brief',
     date,
     trackers,
-    stories: picks.map((p) => storyContext(p, kpisBySlug.get(p.tracker.slug) ?? [], gz, world)),
+    stories: picks.map((p) => storyContext(p, kpisBySlug.get(p.tracker.slug) ?? [], gz, world, eventsBySlug.get(p.tracker.slug) ?? [], date)),
   };
 }
 

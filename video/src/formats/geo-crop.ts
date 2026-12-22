@@ -9,7 +9,7 @@
  * on the 110m shapes alone, coarser but never wrong.
  *
  * Rings are clipped to the crop box (Sutherland–Hodgman), simplified
- * (Douglas–Peucker at about one pixel of the deepest zoom), rounded to 3
+ * (Douglas–Peucker at about one pixel of the deepest zoom), rounded to 2 or 3
  * decimals and re-oriented to d3-geo's convention (exterior clockwise), or
  * d3 fills the whole sphere instead of the country.
  */
@@ -45,19 +45,38 @@ export function camBox(cam: Cam, margin = 1.25): BBox | null {
 
 export const unionBox = (a: BBox, b: BBox): BBox => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
 
-/** Group camera boxes into regions: boxes closer than `gapDeg` merge, so three far-apart stories crop three small areas, not one continent. */
-export function regionsFor(cams: Cam[], gapDeg = 6): { bbox: BBox; scale: number }[] {
-  const out: { bbox: BBox; scale: number }[] = [];
+const boxArea = (b: BBox) => Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]);
+
+/** Merge only when the merged area is no bigger than its parts together, and their zooms are close. */
+export const MERGE = { waste: 1, zoom: 1.5 };
+
+/**
+ * Group camera boxes into regions. Two merge only when one area costs about
+ * what the two would, at a similar zoom: every point of a region is cut at
+ * its deepest zoom, so merging a city with the continent next to it wrote the
+ * whole continent at street detail (the 2026-12-21 brief: one region from
+ * Yemen to Ukraine, 779 KB of plan.json in every render page).
+ */
+export function regionsFor(cams: Cam[]): { bbox: BBox; scale: number }[] {
+  // `parts`: the summed area of the boxes merged so far, so waste cannot build up merge by merge.
+  const out: { bbox: BBox; scale: number; parts: number }[] = [];
   for (const cam of cams) {
-    const b = camBox(cam);
-    if (!b) continue;
-    const near = out.find((r) => !(b[0] > r.bbox[2] + gapDeg || b[2] < r.bbox[0] - gapDeg || b[1] > r.bbox[3] + gapDeg || b[3] < r.bbox[1] - gapDeg));
-    if (near) {
-      near.bbox = unionBox(near.bbox, b);
-      near.scale = Math.max(near.scale, cam.scale);
-    } else out.push({ bbox: b, scale: cam.scale });
+    const box = camBox(cam);
+    if (!box) continue;
+    let cur = { bbox: box, scale: cam.scale, parts: boxArea(box) };
+    // A merge can make the result fit another region: repeat until none does.
+    for (;;) {
+      const k = out.findIndex((r) => {
+        const zoom = Math.max(r.scale, cur.scale) / Math.min(r.scale, cur.scale);
+        return zoom <= MERGE.zoom && boxArea(unionBox(r.bbox, cur.bbox)) <= MERGE.waste * (r.parts + cur.parts);
+      });
+      if (k < 0) break;
+      const [r] = out.splice(k, 1);
+      cur = { bbox: unionBox(r.bbox, cur.bbox), scale: Math.max(r.scale, cur.scale), parts: r.parts + cur.parts };
+    }
+    out.push(cur);
   }
-  return out;
+  return out.map(({ bbox, scale }) => ({ bbox, scale }));
 }
 
 type Pt = [number, number];
@@ -156,8 +175,16 @@ const hits = (ring: Position[], b: BBox) => {
 const polygonsOf = (g: Geometry | null): Position[][][] =>
   !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
 
-/** One pixel at the region's deepest zoom, in degrees. */
-export const toleranceFor = (scale: number) => (0.8 / scale) * (180 / Math.PI);
+/** About one pixel at the region's deepest zoom, in degrees (borders are drawn 1.4-2.2 px wide). */
+export const toleranceFor = (scale: number) => (1.2 / scale) * (180 / Math.PI);
+/** Decimals that keep the rounding well under the tolerance: 0.01° is 0.4 px at zoom 2,300. */
+export const decimalsFor = (tol: number) => (tol > 0.025 ? 2 : 3);
+/** An island smaller than ~3 px each way is a dot of border colour: not worth its points. */
+const tooSmall = (r: Pt[], tol: number) => {
+  const xs = r.map((p) => p[0]);
+  const ys = r.map((p) => p[1]);
+  return Math.max(...xs) - Math.min(...xs) < tol * 2.5 && Math.max(...ys) - Math.min(...ys) < tol * 2.5;
+};
 
 export function cropCountries(src: FeatureCollection, b: BBox, tol: number): FeatureCollection {
   const features: Feature[] = [];
@@ -171,8 +198,8 @@ export function cropCountries(src: FeatureCollection, b: BBox, tol: number): Fea
       poly.forEach((ring, i) => {
         const c = clipRing(ring as Pt[], b);
         if (!c) return;
-        const r = round(simplify(c, tol), 3);
-        if (r.length < 4) return;
+        const r = round(simplify(c, tol), decimalsFor(tol));
+        if (r.length < 4 || tooSmall(r, tol)) return;
         rings.push(orient(r, i === 0));
       });
       if (rings.length) out.push(rings);
@@ -198,11 +225,11 @@ export function cropRivers(src: FeatureCollection, b: BBox, tol: number, maxRank
         const inside = p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3];
         if (inside) run.push(p);
         else if (run.length) {
-          if (run.length >= 2) keep.push(round(simplify(run, tol), 3));
+          if (run.length >= 2) keep.push(round(simplify(run, tol), decimalsFor(tol)));
           run = [];
         }
       }
-      if (run.length >= 2) keep.push(round(simplify(run, tol), 3));
+      if (run.length >= 2) keep.push(round(simplify(run, tol), decimalsFor(tol)));
     }
     const good = keep.filter((l) => l.length >= 2);
     if (good.length) features.push({ type: 'Feature', properties: { name: String(props.name ?? '') }, geometry: { type: 'MultiLineString', coordinates: good } });

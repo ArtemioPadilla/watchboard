@@ -155,9 +155,10 @@ quita el destello que ya tenía el zoom de apertura.
 
 No adoptadas: su biblioteca de efectos de composición en Python/Skia (otra
 pila de render), la música de Mixkit/Incompetech (ya tenemos una pista) y los
-efectos de sonido (Kenney CC0 sería gratis; queda pendiente, abajo).
+efectos de sonido (los nuestros se calculan en `sfx.ts`, abajo).
 Pendiente por lo que mostró el ritmo: una noticia larga sin foto (Ucrania,
-12.8 s de voz) sigue con ~7 s en un encuadre; le falta contenido, no cámara.
+12.8 s de voz) seguía con ~7 s en un encuadre; le faltaba contenido, no cámara (resuelto
+abajo, "El segundo hecho").
 
 ## Horario y cuota
 
@@ -197,17 +198,62 @@ cd video && npx tsx src/formats/cli.ts plan --format brief && npx tsx src/format
 y abrir `output/formats/plan.json` como props en Studio. El a fondo necesita
 un `script.json`: sin él, el juez lo rechaza.
 
+## Revisión automática antes de publicar
+
+`cli.ts check` (reglas en `qa.ts`, medidas en `LayoutProbe.tsx`) corre después
+de `finish` y antes de cualquier publicación. Mide en tres cuadros por noticia
+o escena las cajas de texto que dibujó el navegador: texto cortado, encimado,
+fuera de la zona que dejan libre los botones de las apps, o ilegible contra su
+fondo; y en el archivo final: que dure lo que dice su plan, que no tenga
+tramos en negro, el volumen, y que la voz de cada segmento se oiga y no esté
+cortada. Lo que no se pudo medir cuenta como falla. Si falla, no se publica
+nada, el video queda como artefacto, el chat privado de operaciones recibe el
+motivo y el job queda en rojo.
+
+La primera corrida encontró un error que ya se publicaba: en toda noticia del
+resumen con cifra, la línea de la fuente caía a 1415–1437 px, debajo de los
+botones de TikTok y Reels.
+
+## El segundo hecho y los sonidos
+
+Una noticia sin foto muestra "ALSO THIS WEEK": hasta dos hechos verificados de
+los últimos 7 días del mismo tracker, de otro lugar, con fecha, medio y tier, y
+su pin en el mapa (`elsewhereOf` en `context.ts`, `beats.ts`).
+
+Los dos sonidos (el pin que cae, la cámara que se va) se calculan en `sfx.ts`
+en vez de descargarse: sin licencia que cuidar ni archivo que desaparezca. Muy
+bajos a propósito, y ninguno en el cierre.
+
+## Corte en español
+
+`localize.ts` traduce el plan que el juez ya aprobó: una sesión corta recibe
+solo la lista de textos (nunca lugares, fechas, tiers ni valores) y cada
+traducción se revisa: los mismos números, en cifra o en palabra, que se lea en
+español y que quepa. Lo que falla se quita (una línea, una cifra, una noticia);
+nunca queda inglés en su lugar. Voz de Kokoro (`ef_dora` el resumen, `em_alex`
+el a fondo), textos de pantalla en `l10n.ts`, y la misma revisión automática.
+
+Se hace solo si existe un canal en español SEPARADO (`TELEGRAM_CHANNEL_ID_ES`,
+o `BLUESKY_HANDLE_ES` + `BLUESKY_PASSWORD_ES`) y va solo ahí, después de los
+canales en inglés. Para verlo sin publicar, el workflow acepta
+`dry_run=true spanish=true`.
+
+## Instagram y Facebook
+
+El workflow ya hospeda el MP4 y pasa los datos de Meta; no hace nada hasta que
+existan `META_PAGE_ACCESS_TOKEN`, `META_IG_USER_ID` y `META_FB_PAGE_ID`.
+
+## Anterior contra nuevo (2026-12-22)
+
+Bluesky, `public/_metrics/social-engagement.json`: el resumen anterior sumó
+4 interacciones en las semanas 47 a 50 (28 publicaciones) y cero clics. El
+nuevo lleva seis días y también cero clics. Con 17 seguidores no hay muestra para decir cuál
+retiene mejor, y ni Bluesky ni un bot de Telegram dan reproducciones o tiempo
+visto. Desde ahora las métricas separan `video_daily` (anterior),
+`video_brief`, `video_deepdive` y `video_progress`. La retención real solo se
+podrá comparar con Instagram o TikTok.
+
 ## Pendiente
 
-1. Corte en español cuando existan `TELEGRAM_CHANNEL_ID_ES` y la cuenta de
-   Bluesky en español.
-2. Instagram/Facebook (hospedar el MP4 en el release `daily-video`, como el
-   workflow anterior) cuando exista `META_PAGE_ACCESS_TOKEN`.
-3. Comparar retención entre el video anterior y los nuevos con
-   `social-engagement.json` antes de retirar `daily-video.yml`.
-4. Una noticia larga sin foto necesita un segundo hecho en pantalla: por
-   ejemplo los puntos del mapa del tracker de esa semana apareciendo en orden
-   ("dónde más"), con su fuente. El reporte de ritmo de `finish` dice cuáles.
-5. Efectos de sonido secos en los momentos que ya existen (el pin que cae, el
-   corte entre noticias), de Kenney (CC0), fijados por sha256 como Natural
-   Earth; ninguno en el cierre.
+1. Retirar el job anterior de `daily-video.yml` (decisión del dueño).
+2. Los secretos de Meta y de los canales en español (los crea el dueño).

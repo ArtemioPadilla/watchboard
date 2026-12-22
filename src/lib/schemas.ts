@@ -470,7 +470,7 @@ export const SocialChannelSchema = z.enum(['bluesky', 'telegram']);
 export const SocialEngagementRowSchema = z.object({
   channel: SocialChannelSchema,
   /** Post kind: a social-queue type (breaking, digest, contested, thread…),
-   *  alert, video_daily, video_progress, video, tracker_update, reply, other. */
+   *  alert, video_daily, video_brief, video_deepdive, video_progress, video, tracker_update, reply, other. */
   kind: z.string().min(1),
   /** ISO week, e.g. "2026-W50". */
   week: z.string().regex(/^\d{4}-W\d{2}$/),

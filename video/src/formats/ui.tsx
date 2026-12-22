@@ -1,8 +1,15 @@
 import React from 'react';
-import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {GeoProjection} from 'd3-geo';
 import {C, FONT, MONO, SAFE, TIER, W} from './theme';
+import {UI, type Lang} from './l10n';
+import {SFX, SFX_VOLUME} from './sfx';
 import {captionChunks, captionWindows} from './timing';
+
+/** Language of the cut being drawn (l10n.ts). */
+export const LangContext = React.createContext<Lang>('en');
+export const useLang = () => React.useContext(LangContext);
+export const useUI = () => UI[useLang()];
 
 export type Word = {w: string; s: number; e: number};
 
@@ -24,7 +31,8 @@ export const wordTime = (words: Word[], re: RegExp, fallback = 0) => words.find(
  * narration started. Chunking rules: captionChunks (timing.ts).
  */
 export const Captions: React.FC<{words: Word[]; t: number; top?: number; size?: number}> = ({words, t, top = 1236, size = 60}) => {
-  const chunks = React.useMemo(() => captionChunks(words), [words]);
+  const lang = useLang();
+  const chunks = React.useMemo(() => captionChunks(words, undefined, lang), [words, lang]);
   const windows = React.useMemo(() => captionWindows(chunks), [chunks]);
   const at = windows.findIndex((w) => t >= w.from && t < w.to);
   if (at < 0) return null;
@@ -75,20 +83,27 @@ export const Kicker: React.FC<{left: string; right?: string; top?: number; color
 
 export const TierBadge: React.FC<{tier: number; size?: number}> = ({tier, size = 24}) => {
   const t = TIER[tier] ?? TIER[4];
+  const label = useUI().tier[tier] ?? useUI().tier[4];
   return (
     <span style={{display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap', flexShrink: 0, padding: `${size * 0.25}px ${size * 0.5}px`, borderRadius: 999, border: `2px solid ${t.color}`, color: t.color, fontFamily: MONO, fontWeight: 700, fontSize: size, letterSpacing: 1}}>
-      TIER {tier} · {t.label}
+      TIER {tier} · {label}
     </span>
   );
 };
 
-export const SourceLine: React.FC<{name: string; tier: number; date?: string; style?: React.CSSProperties}> = ({name, tier, date, style}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', ...style}}>
-    <TierBadge tier={tier} />
-    <span style={{fontFamily: FONT, fontWeight: 600, fontSize: 30, color: C.ink}}>{name}</span>
-    {date ? <span style={{fontFamily: MONO, fontSize: 26, color: C.mute}}>{date}</span> : null}
+/** One line always: long names and longer languages shrink it (to 3/4) before it wraps. */
+export const SourceLine: React.FC<{name: string; tier: number; date?: string; style?: React.CSSProperties}> = ({name, tier, date, style}) => {
+  const label = useUI().tier[tier] ?? '';
+  const width = (9 + label.length) * 15.4 + 28 + 16 + name.length * 16.5 + (date ? 16 + date.length * 15.7 : 0);
+  const k = Math.max(0.75, Math.min(1, (SAFE.right - SAFE.left) / width));
+  return (
+  <div style={{display: 'flex', alignItems: 'center', gap: 16 * k, flexWrap: 'wrap', ...style}}>
+    <TierBadge tier={tier} size={24 * k} />
+    <span style={{fontFamily: FONT, fontWeight: 600, fontSize: 30 * k, color: C.ink}}>{name}</span>
+    {date ? <span style={{fontFamily: MONO, fontSize: 26 * k, color: C.mute}}>{date}</span> : null}
   </div>
-);
+  );
+};
 
 export const Wordmark: React.FC<{top?: number; size?: number}> = ({top = 1650, size = 30}) => (
   <div style={{position: 'absolute', top, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: size, letterSpacing: 6, color: C.mute}}>
@@ -110,7 +125,7 @@ export const Pin: React.FC<{p: GeoProjection; lon: number; lat: number; label?: 
   if (a <= 0) return null;
   const pulse = ((t - t0) % 1.6) / 1.6;
   return (
-    <div style={{position: 'absolute', left: xy[0], top: xy[1], opacity: a}}>
+    <div data-layer="map" style={{position: 'absolute', left: xy[0], top: xy[1], opacity: a}}>
       {kind !== 'label' ? (
         <>
           <div style={{position: 'absolute', left: -12, top: -12, width: 24, height: 24, borderRadius: 12, background: color, border: '3px solid #fff', boxShadow: `0 0 18px ${color}`}} />
@@ -194,3 +209,20 @@ export function kpiText(k: {value: string; num?: number; prefix?: string; suffix
 export const fitSize = (chars: number, width: number, max: number, min = 40) => Math.max(min, Math.min(max, Math.floor(width / (Math.max(1, chars) * 0.56))));
 
 export const springIn = (frame: number, fps: number, delay = 0) => spring({frame: frame - delay, fps, config: {damping: 200, stiffness: 120, mass: 0.6}});
+
+/** The formats' two sounds at the times given (seconds); silent when the plan carries none (Studio fixtures). */
+export const Sounds: React.FC<{on?: boolean; ticks: number[]; passes?: number[]}> = ({on, ticks, passes = []}) => {
+  const {fps} = useVideoConfig();
+  if (!on) return null;
+  const at = (kind: 'tick' | 'pass') => (t: number, k: number) => (
+    <Sequence key={`${kind}${k}`} from={Math.max(0, Math.round(t * fps))} durationInFrames={Math.ceil(fps * 0.6)} layout="none">
+      <Audio src={staticFile(`formats/run/${SFX[kind]}`)} volume={SFX_VOLUME[kind]} />
+    </Sequence>
+  );
+  return (
+    <>
+      {ticks.map(at('tick'))}
+      {passes.map(at('pass'))}
+    </>
+  );
+};

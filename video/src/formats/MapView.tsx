@@ -4,7 +4,7 @@ import {geoGraticule10, geoPath, type GeoProjection} from 'd3-geo';
 import type {FeatureCollection} from 'geojson';
 import world from './geo/world-110m.json';
 import {C, H, W} from './theme';
-import {detailCover, makeProjection, type Cam} from './camera';
+import {makeProjection, regionUnder, type Cam} from './camera';
 
 /** Detailed shapes of one area (geo-crop.ts); `bbox` is west, south, east, north. */
 export type Region = {bbox?: [number, number, number, number]; countries: FeatureCollection; rivers?: FeatureCollection};
@@ -29,11 +29,11 @@ const WORLD = world as unknown as FeatureCollection;
 export const MapView: React.FC<Props> = ({cam, cx = W / 2, cy = H * 0.47, regions = [], focus = [], focusAmount = 1, highlights = [], dim = 0, svg, html}) => {
   const projection = useMemo(() => makeProjection(cam, cx, cy), [cam.lon, cam.lat, cam.scale, cx, cy]);
   const path = geoPath(projection);
-  // The detailed area the camera is over (its box, with a margin), if any.
-  const region = regions.find((r) => !r.bbox || (cam.lon >= r.bbox[0] - 3 && cam.lon <= r.bbox[2] + 3 && cam.lat >= r.bbox[1] - 3 && cam.lat <= r.bbox[3] + 3));
   // Detailed regional coastlines fade in once the globe is zoomed past ~1,400 px radius,
   // and only while the view stays inside the area they were cut for (no crop edge in a wider frame).
-  const detail = region ? interpolate(cam.scale, [1400, 2600], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * (region.bbox ? detailCover(cam, region.bbox) : 1) : 0;
+  const under = regionUnder(cam, regions);
+  const region = under?.region;
+  const detail = under ? interpolate(cam.scale, [1400, 2600], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * under.cover : 0;
   const sphere = path({type: 'Sphere'}) ?? '';
   const isFocus = (name: string) => focus.includes(name);
   const hl = (name: string) => highlights.find((h) => h.name === name && h.amount > 0);

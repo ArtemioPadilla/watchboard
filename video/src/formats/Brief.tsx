@@ -11,10 +11,11 @@ import {MapView, type Region} from './MapView';
 import {camAt, keysThrough, makeProjection} from './camera';
 import {C, FONT, H, MONO, SAFE, W} from './theme';
 import {layoutLabels} from './labels';
-import {AiLabel, Arc, Kicker, Pin, Progress, SourceLine, Wordmark, kpiText, reveal, useT} from './ui';
+import {AiLabel, Arc, Kicker, Pin, Progress, Sounds, SourceLine, LangContext, useLang, useUI, Wordmark, fitSize, kpiText, reveal, useT} from './ui';
 import {BRIEF_TIMING, briefTimeline, estimateSegment} from './timing';
-import type {BriefPlan, BriefStory, Word} from './types';
+import type {BriefPlan, BriefStory, Elsewhere, Word} from './types';
 import {shortDate} from './dates';
+import {ALSO_STEP, elsewhereTiming, kpiMeta} from './beats';
 
 /** The map's centre line, and the lowest a pin may sit while the photo band (from y 830) shows. */
 const MAP_CY = H * 0.47;
@@ -22,7 +23,13 @@ const PIN_ABOVE_PHOTO = 770;
 
 const ARC = {strike: {color: C.red, lift: 0.35}, cut: {color: C.amber, lift: 0.14}, link: {color: C.blue, lift: 0.22}} as const;
 
-export const Brief: React.FC<BriefPlan> = (plan) => {
+export const Brief: React.FC<BriefPlan> = (plan) => (
+  <LangContext.Provider value={plan.lang}>
+    <BriefBody {...plan} />
+  </LangContext.Provider>
+);
+
+const BriefBody: React.FC<BriefPlan> = (plan) => {
   const t = useT();
   const {fps} = useVideoConfig();
   const segs = plan.segments ?? [...plan.stories.map((s) => estimateSegment(s.say)), estimateSegment(plan.outro.say)];
@@ -45,8 +52,12 @@ export const Brief: React.FC<BriefPlan> = (plan) => {
   const cam = camAt(keys, t);
   // While a photo shows, the map slides up so the story's pin stays above it.
   const photoIn = !isOutro && st.photo ? reveal(t, firstEnd - 0.1, 0.5) * (1 - reveal(t, starts[i + 1] - 0.55, 0.45)) : 0;
-  const pinY = photoIn > 0 ? makeProjection(cam, W / 2, MAP_CY)([st.place.lon, st.place.lat])?.[1] ?? 0 : 0;
-  const cy = MAP_CY - Math.min(320, Math.max(0, pinY - PIN_ABOVE_PHOTO)) * photoIn;
+  // No photo: what else happened in this tracker this week takes its slot, once the camera has pushed in.
+  const also = isOutro || st.photo ? null : elsewhereTiming(st.elsewhere?.length ?? 0, firstEnd, starts[i + 1]);
+  const alsoIn = also ? reveal(t, also.t0, 0.5) * (1 - reveal(t, starts[i + 1] - 0.55, 0.45)) : 0;
+  const slotIn = Math.max(photoIn, alsoIn);
+  const pinY = slotIn > 0 ? makeProjection(cam, W / 2, MAP_CY)([st.place.lon, st.place.lat])?.[1] ?? 0 : 0;
+  const cy = MAP_CY - Math.min(320, Math.max(0, pinY - PIN_ABOVE_PHOTO)) * slotIn;
   const enter = i === 0 ? 1 : reveal(t, starts[i] + BRIEF_TIMING.hop * 0.55, 0.35);
   const durations = starts.slice(1).map((s, k) => s - starts[k]);
   const landed = i === 0 ? -1 : BRIEF_TIMING.hop * 0.8;
@@ -69,7 +80,9 @@ export const Brief: React.FC<BriefPlan> = (plan) => {
         }
         html={(p) => {
           if (isOutro) return null;
-          const all = [st.place, ...st.arcs.map((a) => a.to)].map((pl) => ({pl, xy: p([pl.lon, pl.lat])}));
+          // Pins of the "also this week" card, only where the map is still in the clear.
+          const extra = also ? st.elsewhere.slice(0, also.rows).filter((x) => { const q = p([x.place.lon, x.place.lat]); return q && q[0] > 20 && q[0] < W - 20 && q[1] > 560 && q[1] < ALSO_TOP - 20; }) : [];
+          const all = [st.place, ...st.arcs.map((a) => a.to), ...extra.map((x) => x.place)].map((pl) => ({pl, xy: p([pl.lon, pl.lat])}));
           const laid = layoutLabels(all.flatMap(({pl, xy}) => (xy ? [{x: xy[0], y: xy[1], label: pl.name.toUpperCase()}] : [])));
           let n = 0;
           const spots = all.map(({xy}) => (xy ? laid[n++] : {show: false, align: 'right' as const, dy: 0}));
@@ -79,6 +92,10 @@ export const Brief: React.FC<BriefPlan> = (plan) => {
               {st.arcs.map((a, k) => (
                 <Pin key={k} p={p} lon={a.to.lon} lat={a.to.lat} label={spots[k + 1].show ? a.to.name.toUpperCase() : undefined} t={t} t0={starts[i] + BRIEF_TIMING.hop + 0.6 + k * 0.3} kind="dot" color={C.ink} align={spots[k + 1].align} dy={spots[k + 1].dy} />
               ))}
+              {extra.map((x, k) => {
+                const spot = spots[1 + st.arcs.length + k];
+                return <Pin key={`x${k}`} p={p} lon={x.place.lon} lat={x.place.lat} label={spot.show ? x.place.name.toUpperCase() : undefined} t={t} t0={also!.t0 + 0.2 + k * ALSO_STEP} kind="dot" color={C.amber} align={spot.align} dy={spot.dy} />;
+              })}
             </>
           );
         }}
@@ -87,11 +104,12 @@ export const Brief: React.FC<BriefPlan> = (plan) => {
         <>
           <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,8,12,.94) 0%, rgba(6,8,12,.75) 28%, rgba(6,8,12,0) 42%, rgba(6,8,12,0) 58%, rgba(6,8,12,.88) 72%)'}} />
           <div style={{opacity: enter}}>
-            <Kicker left={st.tracker.toUpperCase()} right={`${i + 1}/${n} · ${shortDate(st.eventDate)}`} />
+            <Kicker left={st.tracker.toUpperCase()} right={`${i + 1}/${n} · ${shortDate(st.eventDate, plan.lang)}`} />
             <Headline text={st.headline} highlight={st.highlight} a={enter} />
             {st.context ? <Context text={st.context} headline={st.headline} a={reveal(t, firstEnd - 0.2, 0.35)} /> : null}
           </div>
           {st.photo ? <Band src={st.photo.src} credit={st.photo.credit} a={photoIn} /> : null}
+          {also ? <Also items={st.elsewhere.slice(0, also.rows)} a={alsoIn} t={t} t0={also.t0} /> : null}
           <Bottom st={st} t={t} t0={starts[i] + (i === 0 ? 1.2 : BRIEF_TIMING.hop + 1.0)} />
         </>
       ) : (
@@ -105,6 +123,7 @@ export const Brief: React.FC<BriefPlan> = (plan) => {
           </Sequence>
         ) : null,
       )}
+      <Sounds on={plan.sfx} passes={starts.slice(1, n)} ticks={starts.slice(1, n).map((x) => x + BRIEF_TIMING.hop * 0.8)} />
       <Audio src={staticFile('bg-music.mp3')} loop volume={(f) => interpolate(f / fps, [0, 0.3, tl.total - 1, tl.total], [0, 0.07, 0.07, 0], {extrapolateRight: 'clamp'})} />
     </AbsoluteFill>
   );
@@ -147,6 +166,27 @@ const Context: React.FC<{text: string; headline: string; a: number}> = ({text, h
   );
 };
 
+/** Top of the "also this week" card: the photo band's slot. */
+const ALSO_TOP = 830;
+const Also: React.FC<{items: Elsewhere[]; a: number; t: number; t0: number}> = ({items, a, t, t0}) => {
+  const lang = useLang();
+  const ui = useUI();
+  return (
+  <div style={{position: 'absolute', top: ALSO_TOP, left: SAFE.left - 20, right: W - SAFE.right - 20, padding: '24px 28px 26px', boxSizing: 'border-box', opacity: a, transform: `translateY(${(1 - a) * 60}px)`, borderRadius: 14, background: 'rgba(10,15,24,.93)', border: `2px solid ${C.border}`}}>
+    <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, color: C.amber}}>{ui.also}</div>
+    {items.map((x, k) => {
+      const r = reveal(t, t0 + 0.2 + k * ALSO_STEP, 0.4);
+      return (
+        <div key={k} style={{marginTop: 18, opacity: r, transform: `translateX(${(1 - r) * -24}px)`}}>
+          <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 36, lineHeight: 1.14, color: C.ink}}>{x.text}</div>
+          <div style={{marginTop: 6, fontFamily: MONO, fontSize: 24, color: C.mute}}>{`${shortDate(x.date, lang)} · ${x.source.name} · tier ${x.source.tier}`}</div>
+        </div>
+      );
+    })}
+  </div>
+  );
+};
+
 const Band: React.FC<{src: string; credit: string; a: number}> = ({src, credit, a}) => (
   <div style={{position: 'absolute', top: 830, left: SAFE.left - 20, right: W - SAFE.right - 20, height: 380, opacity: a, transform: `translateY(${(1 - a) * 60}px)`, borderRadius: 14, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,.7)'}}>
     <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.02 + 0.06 * a})`}} />
@@ -155,34 +195,39 @@ const Band: React.FC<{src: string; credit: string; a: number}> = ({src, credit, 
 );
 
 const Bottom: React.FC<{st: BriefStory; t: number; t0: number}> = ({st, t, t0}) => {
+  const ui = useUI();
   const a = reveal(t, t0, 0.4);
+  const full = st.kpi ? kpiText(st.kpi, 1) : '';
+  const size = fitSize(full.length, 484, 76, 40);
   return (
     <div style={{position: 'absolute', top: 1218, left: SAFE.left, right: W - SAFE.right, opacity: a, transform: `translateY(${(1 - a) * 20}px)`}}>
       {st.kpi ? (
-        <div style={{display: 'flex', alignItems: 'baseline', gap: 20}}>
-          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: st.kpi.num === undefined ? 64 : 96, color: C.ink, letterSpacing: -3, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{kpiText(st.kpi, reveal(t, t0, 0.9))}</span>
-          <span style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, color: C.ink, lineHeight: 1.15}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
+          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1, color: C.ink, letterSpacing: -2, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{kpiText(st.kpi, reveal(t, t0, 0.9))}</span>
+          <span style={{fontFamily: FONT, fontWeight: 700, fontSize: 28, color: C.ink, lineHeight: 1.12}}>
             {st.kpi.label}
             <br />
-            <span style={{fontFamily: MONO, fontSize: 22, color: C.mute}}>{[st.kpi.source, st.kpi.asOf ? `as of ${st.kpi.asOf}` : ''].filter(Boolean).join(' · ')}</span>
+            <span style={{fontFamily: MONO, fontSize: 22, fontWeight: 500, color: C.mute}}>{kpiMeta(st.kpi.source, st.kpi.asOf ? `${ui.asOf} ${st.kpi.asOf}` : undefined, SAFE.right - SAFE.left - 20 - full.length * size * 0.6)}</span>
           </span>
         </div>
       ) : null}
-      <SourceLine name={st.source.name} tier={st.source.tier} date={st.caveat ? `· ${st.caveat}` : undefined} style={{marginTop: st.kpi ? 10 : 30}} />
+      <SourceLine name={st.source.name} tier={st.source.tier} date={st.caveat ? `· ${st.caveat}` : undefined} style={{marginTop: st.kpi ? 8 : 30}} />
     </div>
   );
 };
 
 const OutroCard: React.FC<{t: number; t0: number; trackers: number; label: string}> = ({t, t0, trackers, label}) => {
+  const ui = useUI();
   const a = reveal(t, t0 + 0.2, 0.5);
   return (
     <div style={{opacity: a}}>
       <div style={{position: 'absolute', top: 400, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 64, color: C.ink, letterSpacing: -1.5, lineHeight: 1.1}}>
-        Every story has
-        <br />a timeline and its sources.
+        {ui.everyStory[0]}
+        <br />
+        {ui.everyStory[1]}
       </div>
       <Wordmark top={1200} size={52} />
-      <div style={{position: 'absolute', top: 1280, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontSize: 28, color: C.mute}}>{trackers} live trackers · updated daily</div>
+      <div style={{position: 'absolute', top: 1280, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontSize: 28, color: C.mute}}>{ui.live(trackers)}</div>
       <AiLabel top={1340} text={label} />
     </div>
   );

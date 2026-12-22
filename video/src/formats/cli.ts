@@ -11,9 +11,15 @@
  *              deepdive: exit 1 when the script is rejected
  *   assets   [--geo-dir DIR] → detailed coastlines + article photos into the plan
  *   voice    [--silent] → Kokoro narration into public/formats/run/, word times into the plan
+ *   es-request → es-request.json, es-prompt.txt: the judged plan's strings to translate
+ *   localize --out DIR → the Spanish plan from es-strings.json (localize.ts); run after
+ *            assets. exit 78: no Spanish cut. Its voice, render… steps take --dir DIR
  *   render   --out FILE → Remotion render of the plan (Brief | DeepDive)
  *   finish   --in FILE --out FILE [--name N] → loudness to -14 LUFS, BT.709 tags,
  *            faststart, checked; a pace report (where the picture stands still)
+ *   check    --in FILE [--name N] → qa.md, qa.json: text cut off, overlapping,
+ *            outside the safe area or unreadable on sample frames; black
+ *            stretches, loudness, silent or cut voice. Exit 1: do not publish
  *   publish-data --out FILE → the post scripts' input (breaking.json shape)
  *   log      --video FILE [--run-id ID] → append to video/state/daily-log.json
  *   fetch-assets [--geo-dir DIR] [--kokoro-dir DIR] → the pinned Natural Earth
@@ -33,6 +39,9 @@ import { GEO, KOKORO, ensurePinned } from './pinned.js';
 import { buildPrompt } from './prompt.js';
 import { BT709_TAGS, colorProblems } from './delivery.js';
 import { PACE, paceLines, paceReport, paceSamples } from './pace.js';
+import { layoutProblems, mediaProblems, qaLines, parseLoudness, sampleTimes, PROBE, type Problem, type TextBox } from './qa.js';
+import { SFX, passSamples, tickSamples, wav } from './sfx.js';
+import { ES_PROMPT, localizePlan, slotsOf } from './localize.js';
 import { pickBrief, pickDeepDive, BRIEF_MIN } from './select.js';
 import { VOICE_SPEED, briefTimeline, deepTimeline, estimateSegment } from './timing.js';
 import { BriefPlanSchema, DeepPlanSchema, type Cam, type Plan, type Segment } from './types.js';
@@ -73,7 +82,7 @@ function cmdPlan(): number {
   mkdirSync(dir, { recursive: true });
   const trackers = loadTrackers(now);
   const eventsBySlug = new Map<string, TrackerEvent[]>();
-  for (const t of trackers) eventsBySlug.set(t.slug, loadEvents(t.slug, format === 'brief' ? 4 : 50));
+  for (const t of trackers) eventsBySlug.set(t.slug, loadEvents(t.slug, format === 'brief' ? 10 : 50));
   const videos = loadShownVideos();
   const gz = buildGazetteer(gazetteerInputs());
   const md: string[] = [];
@@ -93,7 +102,7 @@ function cmdPlan(): number {
       return SKIP;
     }
     const kpis = new Map(picks.map((p) => [p.tracker.slug, loadKpis(p.tracker.slug)]));
-    ctx = briefContext(date, picks, kpis, gz, world, trackers.length);
+    ctx = briefContext(date, picks, kpis, gz, world, trackers.length, eventsBySlug);
   } else {
     const kpiCount = new Map(trackers.map((t) => [t.slug, loadKpis(t.slug).length]));
     const { pick, ranked, excluded } = pickDeepDive(trackers, eventsBySlug, kpiCount, videos, date, opt('slug') || undefined);
@@ -171,6 +180,9 @@ async function cmdAssets(): Promise<number> {
   const runDir = join(VIDEO_DIR, 'public', PUBLIC_RUN);
   rmSync(runDir, { recursive: true, force: true });
   mkdirSync(runDir, { recursive: true });
+  writeFileSync(join(runDir, SFX.tick), wav(tickSamples()));
+  writeFileSync(join(runDir, SFX.pass), wav(passSamples()));
+  plan.sfx = true;
   if (plan.format === 'brief') {
     const ctx = readJson<BriefContext>(file('context.json'));
     for (const [i, s] of plan.stories.entries()) {
@@ -202,6 +214,9 @@ export function narrationOf(plan: Plan): string[] {
   return plan.format === 'brief' ? [...plan.stories.map((s) => s.say), plan.outro.say] : plan.scenes.map((s) => s.say);
 }
 
+/** Kokoro voices per language and format. */
+const VOICES = { en: { brief: 'af_heart', deepdive: 'am_michael' }, es: { brief: 'ef_dora', deepdive: 'em_alex' } } as const;
+
 function cmdVoice(): number {
   const plan = loadPlan();
   const texts = narrationOf(plan);
@@ -211,10 +226,12 @@ function cmdVoice(): number {
     console.log(`[voice] silent: ${texts.length} estimated segments`);
     return 0;
   }
-  const runDir = join(VIDEO_DIR, 'public', PUBLIC_RUN);
+  // The Spanish narration in its own folder: the English cut may still be rendering from the other.
+  const run = plan.lang === 'es' ? `${PUBLIC_RUN}/es` : PUBLIC_RUN;
+  const runDir = join(VIDEO_DIR, 'public', run);
   mkdirSync(runDir, { recursive: true });
-  const voice = process.env.KOKORO_VOICE || (plan.format === 'brief' ? 'af_heart' : 'am_michael');
-  writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || VOICE_SPEED), segments: texts });
+  const voice = process.env.KOKORO_VOICE || VOICES[plan.lang][plan.format];
+  writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || VOICE_SPEED), lang: plan.lang === 'es' ? 'es-419' : 'en-us', segments: texts });
   const py = process.env.KOKORO_PYTHON || 'python3';
   const r = spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_kokoro.py'), file('tts.json'), runDir], { stdio: 'inherit' });
   if (r.status !== 0) {
@@ -226,8 +243,39 @@ function cmdVoice(): number {
     console.error(`::error::${timing.segments.length} narration segments for ${texts.length} texts`);
     return 1;
   }
-  plan.segments = timing.segments.map((s) => ({ file: `${PUBLIC_RUN}/${s.file}`, duration: s.duration, words: s.words }));
+  plan.segments = timing.segments.map((s) => ({ file: `${run}/${s.file}`, duration: s.duration, words: s.words }));
   writeJson(file('plan.json'), plan, false);
+  return 0;
+}
+
+// ── Spanish cut ──────────────────────────────────────────────────────────────
+
+/** es-request: what the translation session reads, and its prompt. */
+function cmdEsRequest(): number {
+  writeJson(file('es-request.json'), { strings: slotsOf(loadPlan()).map(({ id, text, max, note }) => ({ id, text, max, ...(note ? { note } : {}) })) });
+  writeFileSync(file('es-prompt.txt'), ES_PROMPT + '\n');
+  return 0;
+}
+
+/** localize --out DIR: the Spanish plan of a finished English one; exit 78 when there is none. */
+function cmdLocalize(): number {
+  const out = resolve(opt('out')!);
+  let raw: unknown = null;
+  const md = ['### Spanish cut', ''];
+  try {
+    raw = readJson(file('es-strings.json'));
+  } catch (e) {
+    md.push(`- ⚠️ no translation: ${(e as Error).message}`);
+  }
+  const { plan, problems } = localizePlan(loadPlan(), raw);
+  if (raw) md.push(...problems.map((p) => `- ${p}`));
+  md.push('', plan ? `Made: ${plan.format === 'brief' ? `${plan.stories.length} stories` : `${plan.scenes.length} scenes`}.` : 'No Spanish cut today: too little of it can be said in Spanish.');
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, 'localize.md'), md.join('\n') + '\n');
+  console.log(md.join('\n'));
+  if (!plan) return SKIP;
+  writeJson(join(out, 'plan.json'), plan, false);
+  writeJson(join(out, 'context.json'), readJson(file('context.json')));
   return 0;
 }
 
@@ -319,6 +367,137 @@ function cmdFinish(): number {
   return 0;
 }
 
+/** The frame (theme.ts W, H: not imported, that module loads browser fonts). */
+const W = 1080;
+const H = 1920;
+
+// ── check ────────────────────────────────────────────────────────────────────
+
+/** The frames of a plan worth measuring: three per story or scene. */
+export function checkTimes(plan: Plan): number[] {
+  const segs = plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x));
+  const { starts } = plan.format === 'brief' ? briefTimeline(segs) : deepTimeline(segs);
+  return starts.slice(1).flatMap((end, k) => sampleTimes(starts[k], end));
+}
+
+/** The median colour behind a text: the frame's pixels under it that are not the text's own. */
+export function colourBehind(frame: Uint8Array, box: TextBox, width = W, height = H): [number, number, number] | undefined {
+  const px: [number, number, number][] = [];
+  let total = 0;
+  for (const r of box.lines) {
+    for (let y = Math.max(0, Math.round(r.y)); y < Math.min(height, r.y + r.h); y += 2) {
+      for (let x = Math.max(0, Math.round(r.x)); x < Math.min(width, r.x + r.w); x += 2) {
+        const o = (y * width + x) * 3;
+        const c: [number, number, number] = [frame[o], frame[o + 1], frame[o + 2]];
+        total++;
+        if (Math.hypot(c[0] - box.color[0], c[1] - box.color[1], c[2] - box.color[2]) > 40) px.push(c);
+      }
+    }
+  }
+  if (!total) return undefined;
+  // Almost every pixel is the text's own colour: it is drawn on itself.
+  if (px.length < total * 0.2) return box.color;
+  const mid = (i: 0 | 1 | 2) => px.map((c) => c[i]).sort((a, b) => a - b)[px.length >> 1];
+  return [mid(0), mid(1), mid(2)];
+}
+
+/** Renders the sample frames through the probe compositions and returns what each one shows. */
+async function layoutFrames(plan: Plan): Promise<{ t: number; boxes: TextBox[] }[]> {
+  const { bundle } = await import('@remotion/bundler');
+  const { openBrowser, renderStill, selectComposition } = await import('@remotion/renderer');
+  const serveUrl = await bundle({ entryPoint: join(VIDEO_DIR, 'src', 'formats', 'index.ts'), publicDir: join(VIDEO_DIR, 'public') });
+  const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null;
+  const browser = await openBrowser('chrome', { browserExecutable });
+  const still = join(dir, 'check.png');
+  const inputProps = plan as unknown as Record<string, unknown>;
+  const out: { t: number; boxes: TextBox[] }[] = [];
+  try {
+    const composition = await selectComposition({ serveUrl, id: plan.format === 'brief' ? 'BriefProbe' : 'DeepDiveProbe', inputProps, puppeteerInstance: browser, browserExecutable });
+    for (const t of checkTimes(plan)) {
+      const frame = Math.min(composition.durationInFrames - 1, Math.round(t * composition.fps));
+      let boxes: TextBox[] | null = null;
+      await renderStill({
+        serveUrl, composition, inputProps, frame, output: still, puppeteerInstance: browser, browserExecutable, overwrite: true,
+        onBrowserLog: (l) => {
+          const at = l.text.indexOf(PROBE);
+          if (at < 0) return;
+          const got = JSON.parse(l.text.slice(at + PROBE.length)) as { frame: number; boxes: TextBox[] };
+          if (got.frame === frame) boxes = got.boxes;
+        },
+      });
+      if (!boxes) throw new Error(`no layout was measured at ${t} s`);
+      const rgb = execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-i', still, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1 << 26 });
+      if (rgb.length !== W * H * 3) throw new Error(`the still at ${t} s is not ${W}×${H}`);
+      out.push({ t, boxes: (boxes as TextBox[]).map((b) => ({ ...b, behind: colourBehind(rgb, b) })) });
+    }
+  } finally {
+    await browser.close({ silent: true });
+    rmSync(still, { force: true });
+  }
+  return out;
+}
+
+/** Integrated loudness and true peak of the file, or of one narration segment its RMS level. */
+function loudness(f: string): { lufs: number | null; truePeak: number | null } {
+  const r = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-i', f, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' });
+  return parseLoudness(r.stderr ?? '');
+}
+function rmsOf(f: string): number {
+  const r = spawnSync('ffmpeg', ['-nostdin', '-hide_banner', '-i', f, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' });
+  const m = (r.stderr ?? '').match(/mean_volume:\s*(-?[\d.]+) dB/);
+  return m ? Number(m[1]) : -Infinity;
+}
+
+/** Brightest 1 % of a preview frame. */
+function brightOf(frame: Uint8Array): number {
+  const v: number[] = [];
+  for (let i = 0; i < frame.length; i += 3) v.push(Math.max(frame[i], frame[i + 1], frame[i + 2]));
+  return v.sort((a, b) => b - a)[Math.floor(v.length / 100)];
+}
+
+/**
+ * The gate before publishing (qa.ts). A check that cannot be made fails the
+ * step: an unmeasured video is not a good one.
+ */
+async function cmdCheck(): Promise<number> {
+  const plan = loadPlan();
+  const input = resolve(opt('in')!);
+  const texts = narrationOf(plan);
+  const frames: { t: number; problems: Problem[] }[] = [];
+  const attempt = async (what: string, run: () => Promise<void> | void) => {
+    try {
+      await run();
+    } catch (e) {
+      frames.push({ t: -1, problems: [{ level: 'error', rule: 'not-checked', text: `${what}: ${(e as Error).message.split('\n')[0]}` }] });
+    }
+  };
+  await attempt('the finished file', () => {
+    const segs = plan.segments ?? [];
+    if (segs.length !== texts.length || segs.some((s) => !s.file)) throw new Error('the plan has no recorded narration');
+    frames.push({
+      t: -1,
+      problems: mediaProblems({
+        duration: Number(probe(input).format.duration),
+        expected: durationOf(plan),
+        bytes: statSync(input).size,
+        bright: previewFrames(input).map(brightOf),
+        fps: PACE.fps,
+        ...loudness(input),
+        voice: segs.map((s, i) => ({ chars: texts[i].length, seconds: s.duration, rms: rmsOf(join(VIDEO_DIR, 'public', s.file!)) })),
+      }),
+    });
+  });
+  await attempt('the text on screen', async () => {
+    for (const f of await layoutFrames(plan)) frames.push({ t: f.t, problems: layoutProblems(f.boxes) });
+  });
+  const lines = qaLines(opt('name', plan.format)!, frames);
+  console.log(lines.join('\n'));
+  writeFileSync(file('qa.md'), lines.join('\n') + '\n');
+  writeJson(file('qa.json'), frames);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n\n');
+  return frames.some((f) => f.problems.some((p) => p.level === 'error')) ? 1 : 0;
+}
+
 // ── publish-data / log ───────────────────────────────────────────────────────
 
 /**
@@ -327,6 +506,7 @@ function cmdFinish(): number {
  * dive, the one tracker with the video's title as its headline.
  */
 export function publishData(plan: Plan, ctx: BriefContext | DeepContext) {
+  const es = plan.lang === 'es';
   if (plan.format === 'brief') {
     return {
       date: plan.date,
@@ -336,9 +516,11 @@ export function publishData(plan: Plan, ctx: BriefContext | DeepContext) {
         const c = (ctx as BriefContext).stories.find((x) => x.eventId === s.eventId);
         return {
           slug: s.slug,
-          name: c?.trackerName ?? s.tracker,
+          name: es ? s.tracker : c?.trackerName ?? s.tracker,
           icon: '',
-          headline: s.headline,
+          // The Spanish cut's headline goes where the Spanish captions read it; the English one stays the record's.
+          headline: es ? c?.title ?? s.headline : s.headline,
+          ...(es ? { headlineEs: s.headline } : {}),
           headlineSource: 'event',
           eventId: s.eventId,
           eventDate: s.eventDate,
@@ -362,9 +544,10 @@ export function publishData(plan: Plan, ctx: BriefContext | DeepContext) {
     title: plan.title,
     trackers: [{
       slug: plan.slug,
-      name: d.trackerName,
+      name: es ? plan.tracker : d.trackerName,
       icon: '',
-      headline: plan.title,
+      headline: es ? anchor?.title ?? plan.title : plan.title,
+      ...(es ? { headlineEs: plan.title } : {}),
       headlineSource: 'event',
       eventId: plan.anchorEventId,
       eventDate: anchor?.date ?? plan.date,
@@ -452,8 +635,11 @@ const COMMANDS: Record<string, () => number | Promise<number>> = {
   judge: cmdJudge,
   assets: cmdAssets,
   voice: cmdVoice,
+  'es-request': cmdEsRequest,
+  localize: cmdLocalize,
   render: cmdRender,
   finish: cmdFinish,
+  check: cmdCheck,
   'publish-data': cmdPublishData,
   log: cmdLog,
   'fetch-assets': cmdFetchAssets,
