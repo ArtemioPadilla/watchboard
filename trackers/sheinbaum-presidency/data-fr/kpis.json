@@ -52,14 +52,14 @@
   {
     "id": "inflation-rate",
     "label": "Inflation annuelle",
-    "value": "3.26%",
-    "color": "green",
-    "source": "INEGI, first half of August 2026 (released August 24, 2026)",
+    "value": "3.88%",
+    "color": "amber",
+    "source": "INEGI via Rio Times, November 2026 annual rate (released Dec 9, 2026)",
     "contested": false,
-    "delta": "+0.14pp vs the July full-month reading (3.12%); up from 3.14% in the second half of July, still below the 3.30% analysts forecast",
-    "deltaNote": "Les 3,12 % de juillet restent la lecture mensuelle la plus basse depuis mai 2020 ; la hausse à 3,26 % durant la première quinzaine d'août a été tirée par les coûts de scolarité de la rentrée, les prix des œufs et du bétail et les droits de douane autorisés par le gouvernement, et reste dans la fourchette cible de la Banxico de 3 % ± 1 point.",
+    "delta": "Up from 3.26% in first half of August 2026",
+    "deltaDetail": {"value": 0.62, "direction": "up", "period": "since 2026-08-24"},
     "trend": "up",
-    "lastUpdated": "2026-08-24T12:00:00Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "fdi-2025",
@@ -83,19 +83,19 @@
     "contested": false,
     "delta": "−25 bp (Nov 5, 2026)",
     "trend": "down",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "deltaDetail": {"value":-0.25,"direction":"down","period":"since Aug 6, 2026"}
   },
   {
     "id": "peso-usd-rate",
     "label": "Taux de change peso / USD",
-    "value": "19.99 MXN",
+    "value": "19.98 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), 2026-12-18",
+    "source": "ECB reference rate USD/MXN (Frankfurter), 2026-12-21",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":2.99,"direction":"up","period":"since 2026-08-31"}
+    "trend": "down",
+    "lastUpdated": "2026-12-22",
+    "deltaDetail": {"value":-0.01,"direction":"down","period":"since 2026-12-21"}
   },
   {
     "id": "budget-deficit-2024",

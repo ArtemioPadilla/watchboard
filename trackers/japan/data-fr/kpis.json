@@ -7,7 +7,7 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "deltaDetail": {"value":0.8,"direction":"up","period":"since 2026-04-26"}
   },
   {
@@ -98,23 +98,24 @@
   {
     "id": "boj-policy-rate",
     "label": "Taux directeur de la BOJ",
-    "value": "1.25%",
+    "value": "1.50%",
     "color": "amber",
-    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
+    "source": "Al Jazeera, Dec 18, 2026",
     "contested": false,
-    "trend": "down",
-    "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
+    "trend": "up",
+    "lastUpdated": "2026-12-18T00:00:00Z",
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since Dec 15, 2026"},
+    "delta": "+25 bp (Dec 18, 2026)"
   },
   {
     "id": "yen-exchange-rate",
     "label": "Yen / dollar US",
-    "value": "¥161.5",
+    "value": "¥161.6",
     "color": "amber",
-    "source": "ECB reference rate USD/JPY (Frankfurter), 2026-12-18",
+    "source": "ECB reference rate USD/JPY (Frankfurter), 2026-12-21",
     "contested": false,
-    "deltaDetail": {"value":7.9,"direction":"up","period":"since 2026-09-09"},
+    "deltaDetail": {"value":0.1,"direction":"up","period":"since 2026-12-21"},
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-22"
   }
 ]
