@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T08:57:44.111Z",
+  "generatedAt": "2026-12-22T20:45:28.002Z",
   "windowStart": "2026-11-23",
   "followers": {
-    "bluesky": 22,
+    "bluesky": 21,
     "telegram": 6
   },
   "sources": {
@@ -14,7 +14,7 @@
     "posthog": "ok"
   },
   "coverageStart": {
-    "telegram/tracker_update": "2026-12-15"
+    "telegram/tracker_update": "2026-12-18"
   },
   "rows": [
     {
@@ -441,15 +441,15 @@
       "channel": "bluesky",
       "kind": "alert",
       "week": "2026-W52",
-      "posts": 9,
-      "likes": 2,
+      "posts": 12,
+      "likes": 3,
       "reposts": 1,
       "replies": 0,
       "quotes": 0,
-      "interactions": 3,
+      "interactions": 4,
       "interactionsPerPost": 0.33,
       "langs": {
-        "en": 9
+        "en": 12
       },
       "utmClicks": 0
     },
@@ -489,28 +489,32 @@
       "channel": "bluesky",
       "kind": "breaking",
       "week": "2026-W52",
-      "posts": 0,
+      "posts": 1,
       "likes": 0,
       "reposts": 0,
       "replies": 0,
       "quotes": 0,
       "interactions": 0,
-      "interactionsPerPost": null,
-      "langs": {},
+      "interactionsPerPost": 0,
+      "langs": {
+        "en": 1
+      },
       "utmClicks": 6
     },
     {
       "channel": "bluesky",
       "kind": "digest",
       "week": "2026-W52",
-      "posts": 0,
+      "posts": 1,
       "likes": 0,
       "reposts": 0,
       "replies": 0,
       "quotes": 0,
       "interactions": 0,
-      "interactionsPerPost": null,
-      "langs": {},
+      "interactionsPerPost": 0,
+      "langs": {
+        "en": 1
+      },
       "utmClicks": 1
     },
     {
@@ -685,7 +689,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W51",
-      "posts": 72,
+      "posts": 68,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -769,7 +773,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W52",
-      "posts": 83,
+      "posts": 127,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -783,7 +787,7 @@
       "channel": "telegram",
       "kind": "alert",
       "week": "2026-W52",
-      "posts": 12,
+      "posts": 15,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -935,7 +939,7 @@
         "createdAt": "2026-12-21T00:01:08.407Z",
         "interactions": 0
       },
-      "worstTies": 10
+      "worstTies": 15
     }
   ],
   "history": [
@@ -1329,7 +1333,7 @@
         "clicks": 5
       },
       "telegram": {
-        "posts": 122,
+        "posts": 118,
         "clicks": 0
       }
     },
@@ -1337,12 +1341,12 @@
       "week": "2026-W52",
       "start": "2026-12-21",
       "bluesky": {
-        "posts": 13,
-        "interactions": 4,
+        "posts": 18,
+        "interactions": 5,
         "clicks": 7
       },
       "telegram": {
-        "posts": 99,
+        "posts": 146,
         "clicks": 0
       }
     }
