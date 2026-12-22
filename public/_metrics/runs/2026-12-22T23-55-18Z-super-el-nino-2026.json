@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T23:55:18Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "super-el-nino-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.abc.com.py/internacionales/2026/12/22/peru-declarara-en-emergencia-su-sistema-electrico-para-evitar-que-colapse-por-el-nino/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
