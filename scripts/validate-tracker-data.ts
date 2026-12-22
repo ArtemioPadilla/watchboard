@@ -69,7 +69,7 @@ type Warning = {
   message: string;
 };
 
-const SCHEMA_MAP: Record<string, z.ZodTypeAny> = {
+export const SCHEMA_MAP: Record<string, z.ZodTypeAny> = {
   'kpis.json': z.array(S.KpiSchema),
   'timeline.json': z.array(S.TimelineEraSchema),
   'map-points.json': z.array(S.MapPointSchema),
@@ -84,7 +84,7 @@ const SCHEMA_MAP: Record<string, z.ZodTypeAny> = {
   'meta.json': S.MetaSchema,
   'digests.json': z.array(S.DigestEntrySchema),
 };
-const EVENT_SCHEMA = z.array(S.TimelineEventSchema);
+export const EVENT_SCHEMA = z.array(S.TimelineEventSchema);
 
 const SKIP_FILES = new Set(['review-manifest.json', 'update-log.json']);
 

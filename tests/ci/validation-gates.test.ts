@@ -247,6 +247,48 @@ describe('update-data.yml post-fix Zod revalidation (#384)', () => {
   }, REAL_TSX_TIMEOUT);
 });
 
+describe('update-data.yml: one broken file does not hold back the night (#761)', () => {
+  const all = () => steps('update-data.yml', 'finalize');
+  const at = (name: string) => {
+    const i = all().findIndex((s) => s.name === name);
+    expect(i, `finalize has a "${name}" step`).toBeGreaterThanOrEqual(0);
+    return i;
+  };
+
+  it('checks the JSON right after the artifacts are merged, before anything reads them, on every run', () => {
+    expect(at('Validate JSON syntax')).toBe(at('Apply tracker changes') + 1);
+    const gate = all()[at('Validate JSON syntax')];
+    expect(gate.if).toBeUndefined();
+    expect(gate.run).toContain('hold-broken-trackers.ts json');
+  });
+
+  it('holds back what still fails Zod after the fix agent, and the build gate takes the rest', () => {
+    const hold = all()[at('Hold back the trackers that still fail')];
+    expect(at('Hold back the trackers that still fail')).toBeGreaterThan(at('Re-validate after fix'));
+    expect(hold.run).toContain('hold-broken-trackers.ts schema');
+    // Also when the fix agent never ran (no quota): its re-validation is skipped, not "false".
+    expect(hold.if).toContain("steps.revalidate.outputs.valid != 'true'");
+    expect(all()[at('Build gate (catch runtime errors Zod misses)')].if).toContain("steps.hold_schema.outputs.valid == 'true'");
+  });
+
+  it('tells the ops chat which trackers and why, and keeps their data', () => {
+    const alert = all()[at('Alert about held trackers')];
+    expect(alert.env?.CAUSE_JSON).toBe('${{ steps.json_check.outputs.cause }}');
+    expect(alert.run).toContain('ops-alert.sh');
+    at('Keep what was held back');
+  });
+
+  it('a night that commits nothing names its cause first, for the watchdog and the alert', () => {
+    const script = all()[at("Fail when the night's data was held back")].run!;
+    const r = run(script, { PUSH_OUTCOME: 'skipped', CAUSE: 'trackers/x/data/meta.json:6 (invalid JSON)' });
+    expect(r.status).toBe(1);
+    expect(r.outputs.cause).toBe('trackers/x/data/meta.json:6 (invalid JSON)');
+    expect(r.log.split('\n').find((l) => l.startsWith('::error::'))).toContain('trackers/x/data/meta.json:6');
+    const build = run(script, { PUSH_OUTCOME: 'skipped', CAUSE: '', BUILD_OK: 'false' });
+    expect(build.outputs.cause).toContain('build gate');
+  });
+});
+
 describe('update-data.yml finalize ends red when the data commit did not happen', () => {
   const finalize = () => steps('update-data.yml', 'finalize');
   const gate = () => finalize().find((s) => s.name === "Fail when the night's data was held back");

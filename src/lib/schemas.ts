@@ -401,6 +401,8 @@ export const MetricsRunSchema = z.object({
   status: z.enum(['success', 'failure', 'degraded']),
   trigger: z.enum(['schedule', 'workflow_dispatch']),
   trackersResolved: z.array(z.string()),
+  /** Trackers left as they were because a file of theirs did not pass (scripts/ci/hold-broken-trackers.ts). */
+  heldTrackers: z.array(z.string()).optional(),
   validation: z.object({
     jsonValid: z.boolean(),
     schemaValid: z.boolean(),
