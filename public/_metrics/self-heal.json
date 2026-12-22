@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T20:49:36.767Z",
+  "updatedAt": "2026-12-22T21:49:16.542Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -19,12 +19,7 @@
       "outcome": "ok"
     }
   ],
-  "problems": {
-    "out:heavy-queue": {
-      "since": "2026-12-20T00:51:42.334Z",
-      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 24.6 h ago)"
-    }
-  },
+  "problems": {},
   "resolved": [
     {
       "key": "wf:telegram-notify.yml",
@@ -55,6 +50,12 @@
       "since": "2026-12-21T14:38:58.505Z",
       "at": "2026-12-22T14:49:17.095Z",
       "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Fail when the night's data was held back\": bukele-fund-families-salvadoran-soldiers-haiti-police-consolidate: reports deaths but best source is tier 3 and 1 independent source of tier ≤ 3: needs one tier"
+    },
+    {
+      "key": "out:heavy-queue",
+      "since": "2026-12-20T00:51:42.334Z",
+      "at": "2026-12-22T21:49:16.542Z",
+      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 24.6 h ago)"
     }
   ],
   "failures": {
