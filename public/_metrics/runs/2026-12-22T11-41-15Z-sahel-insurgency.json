@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-22T11:41:15Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sahel-insurgency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA3UF9LT0R2NjBVNXJNN1lBcTJSWmdZLVp2SVNDcW5hMFpvdWxLcVdfU0dyandjU0Vqb2pMbUU5Uk9CLXBFekpkbVE5TlJvT0ZvNWo2SlhDMTFITjlpWVHSAWNBVV95cUxQa25CS1M5OHN4RU1RUTkxeEU4NlM5eFh2QnZDQTNmYW9icG9pTkUxdXdXRVRwQURTUVFYSEl6WVIxN1BtZGxDYlcySVlnSk9UZzdJQW0tVXlldXVmY21Ea0JfRkk?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPaWJCUHpnY3B0SkR2aWpwUEhiRF85X280VWRUTThKZ1pMVmlDN0pNdGppcmR4dmdlV3VsUGxGQ2VpN2ZSTjQ5UmY1ZTUtVHZVZWd5azFGZGphMjNybDRfT0hUR3R2M2J3MlBneXFRLVRvbEpnTlIyNk5LZkhSNldrRllGLWUwQkVwSHZHWTVpeURwNU51TTRQVTZR0gGYAUFVX3lxTE4teE9zRXNYYkJyYWZjTWstTWcxYjJWa1k1UGJiT0hMVFNOZmdETVJjanlSUkpFdEtxQ1pKaVRkdXpiRlV0bENEMUJORXB3Vm1WNzlmMVplWTluLXZqX2pHazMyZjlkT2ZTeXQzNDFOVHZ2LVBYblZraldzNUpKM1BDR21QdFRCYUk5UG11MUVYejh4X2ZwZ0tC?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
