@@ -48,9 +48,9 @@ async function firstEventPath(page: Page): Promise<string> {
 // The pages of the audit's table (§A.1). /metrics/ and the audit page read
 // committed JSON at runtime, so `ready` waits for it.
 const PAGES: PageSpec[] = [
-  { id: 'home', path: './#map' },
-  { id: 'home-mobile', path: './#map', mobile: true },
-  { id: 'es-home', path: './es/#map' },
+  { id: 'home', path: './#map', visit: ['#map'] },
+  { id: 'home-mobile', path: './#map', mobile: true, visit: ['#map'] },
+  { id: 'es-home', path: './es/#map', visit: ['#map'] },
   { id: 'tracker', path: './iran-conflict/' },
   { id: 'tracker-mobile', path: './iran-conflict/', mobile: true },
   { id: 'globe', path: './iran-conflict/globe/' },
@@ -79,7 +79,8 @@ function readBaseline(): AxeBaseline {
 /**
  * Every client:load / client:idle island hydrated (Astro drops `ssr` from
  * <astro-island> once it has), then a beat for first effects. Auditing the
- * server HTML alone would miss everything the islands render.
+ * server HTML alone would miss everything the islands render. The islands that
+ * load when seen are a page's `visit`.
  */
 async function settle(page: Page): Promise<void> {
   await expect
@@ -89,6 +90,17 @@ async function settle(page: Page): Promise<void> {
     })
     .toBe(0);
   await page.waitForTimeout(2_000);
+}
+
+/**
+ * Nothing part-way through appearing. A story card fades in for 0.3 s when the
+ * home map puts the day's stories in order, a second or so after it loads;
+ * measured then, its text is a blend with what is behind (the LIVE badge read
+ * 3.7:1 instead of 5.8:1, on both attempts of one CI run).
+ */
+async function atRest(page: Page): Promise<void> {
+  await page.waitForTimeout(2_000);
+  await page.waitForFunction(() => document.getAnimations().every((a) => !(a instanceof CSSAnimation) || a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity));
 }
 
 for (const spec of PAGES) {
@@ -105,6 +117,7 @@ for (const spec of PAGES) {
       await page.goto(path, { waitUntil: 'load' });
       await settle(page);
       if (spec.ready) await expect(page.locator(spec.ready).first()).toBeVisible({ timeout: 60_000 });
+      await atRest(page);
 
       const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       // A run that checked nothing would pass any baseline.
