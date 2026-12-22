@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "Russia Update — Dec 22, 2026",
+    "summary": "The EU adopted its 22nd sanctions package on Dec 17 and extended economic sanctions to the end of 2029. On Dec 21 Moscow rejected reports, based on US intelligence, that it was behind the Dec 12 Serbian factory blast, and asked to join the investigation.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-22T14:29:11Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-21",
     "title": "Russia Update — Dec 21, 2026",
     "summary": "Added Putin's Dec 10 year-end press conference, where he claimed the strategic initiative and set spring as the target for Donetsk. The Dec 18 key-rate hold at 14% is now confirmed by the Bank of Russia and TASS, which put inflation at 7.8% and said a hike is possible. The inflation KPI was updated to 7.8%.",
@@ -44,6 +58,20 @@
     }
   },
   {
+    "date": "2026-12-17",
+    "title": "Russia: History & Power Update — Thu Dec 17, 2026",
+    "summary": "The Council of the EU approved a 22nd package on 17 December 2026 and extended the existing economic sanctions by 36 months, to the end of December 2029.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-22T14:40:45.386Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-14",
     "title": "Russia: History & Power Update — Mon Dec 14, 2026",
     "summary": "Vladimir Putin addressed the G20 leaders' summit in Miami by video on 14 December 2026, with Foreign Minister Sergey Lavrov leading Russia's delegation. Russian Defence Ministry announces three holiday pauses in hostilities, adding Dec 24-26.",
@@ -71,6 +99,20 @@
       "model": "claude",
       "generatedAt": "2026-12-13T12:30:30.707Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Russia: History & Power Update — Thu Dec 10, 2026",
+    "summary": "Putin claims battlefield initiative and sets spring goal for Donetsk at year-end press conference.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-22T14:40:45.386Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -713,23 +755,5 @@
       "meta"
     ],
     "source": "breaking"
-  },
-  {
-    "date": "2026-08-27",
-    "title": "Breaking: Russia warns UK it is 'playing with fire' after reports that CIA Director Ratcli",
-    "summary": "Russia warns UK it is 'playing with fire' after reports that CIA Director Ratcliffe warned the Kremlin not to attack NATO infrastructure amid escalating Russia-UK tensions over Ukraine support.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking"
-  },
-  {
-    "date": "2026-08-21",
-    "title": "Russia: History & Power Update — Fri Aug 21, 2026",
-    "summary": "Russia Says It Is Open to 'New Ideas' on Ukraine War That Match Putin's Goals.",
-    "sectionsUpdated": [
-      "events"
-    ]
   }
 ]

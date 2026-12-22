@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "nightly",
+  "at": "2026-12-22T14:34:47.647Z",
+  "scope": "nightly",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"ukraine/eu-disburses-9-82-billion-ukraine-support-loan-dec-22-2026","date":"2026-12-22","title":"EU disburses €9.82 billion to Ukraine under its support loan, €8.37 billion of it for defence","proposed":"hp_20261222_d4e941","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["ukraine-war/eu-disburses-9-82-billion-ukraine-support-loan-dec-22-2026"],"articles":["pravda.com.ua/eng/news/2026/12/22/8068900"],"reason":"same article as ukraine-war/eu-disburses-9-82-billion-ukraine-support-loan-dec-22-2026 within 0 days"}
+  ]
+}

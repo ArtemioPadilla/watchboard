@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "Global Recession Risk Update — Dec 22, 2026",
+    "summary": "Gold fell to about $3,532 an ounce on Dec 22 as traders priced an 85% chance of another Fed hike in January, with the 10-year yield above 5%. The US third-quarter GDP third estimate is due Dec 23.",
+    "sectionsUpdated": [
+      "events",
+      "upcoming"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-22T14:24:45Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-21",
     "title": "Global Recession Risk Update — Dec 21, 2026",
     "summary": "Added the Dec 17 rally, when the S&P 500 jumped 3.2% to 7,196.60 and Nvidia rose 11.9%, with the 10-year yield at 4.99%. The US Q3 GDP KPI now shows the second estimate of 4.3%, revised up from 3.4%. The Bank of Japan policy-rate KPI now reads 1.50% after the Dec 18 hike. The third GDP estimate is due Dec 23.",
@@ -17,7 +32,7 @@
   {
     "date": "2026-12-20",
     "title": "Global Recession Risk Update — Dec 20, 2026",
-    "summary": "The Bank of Japan raised its policy rate to 1.5% on Dec 18 in a 7-2 vote, the highest since 1995. US stocks rallied for a third day, with the S&P 500 at 7,301 and the Nasdaq up 5.5% on the week. The hero was rewritten to match.",
+    "summary": "The Bank of Japan raised its policy rate to 1.5% on Dec 18 in a 7-2 vote, the highest since 1995. US stocks rallied for a third day, with the S&P 500 at 7,301 and the Nasdaq up 5.5% on the week.",
     "sectionsUpdated": [
       "events",
       "kpis",
@@ -41,6 +56,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-20T14:46:22.197Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Global Recession Risk Tracker Update — Thu Dec 17, 2026",
+    "summary": "S&P 500 jumps 3.2% to 7,196.60 as Nvidia surges 11.9%, its second-best day of the year.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-22T14:40:45.342Z",
       "pipeline": "ensure-digests"
     }
   },
@@ -697,20 +726,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-21T20:32:27.295Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "Global Recession Risk Tracker Update — Fri Sep 18, 2026",
-    "summary": "Iran Strikes Togo-Flagged Tanker in Hormuz, Warns of 'Destruction' for Unauthorized Vessels; 10Y Yield Climbs Back Toward 5% on October Hike Bets.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.838Z",
       "pipeline": "ensure-digests"
     }
   }

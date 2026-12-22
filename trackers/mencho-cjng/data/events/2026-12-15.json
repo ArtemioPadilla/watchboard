@@ -2,10 +2,16 @@
   {
     "id": "la-rana-cjng-ringleader-trial-opened-jalisco-dec-2026",
     "year": "Dec 15, 2026",
-    "title": "Trial opened against 'La Rana', described as a CJNG ringleader in Jalisco",
-    "type": "political",
-    "detail": "La Jornada reported on 15 December 2026 that a trial was opened against 'La Rana', described as a CJNG ringleader in Jalisco.",
+    "title": "'La Rana', alleged CJNG cell leader in Jalisco, bound over for trial on firearms charges",
+    "type": "legal.judicial",
+    "detail": "A federal control judge bound Jonathan Alexis Ramírez García, alias 'La Rana,' over for trial on charges under the Federal Firearms and Explosives Law and ordered pretrial detention at the Puente Grande prison complex. He had been arrested in flagrante during raids on homes in Ocotlán, Jalisco, where authorities seized firearms, a drone, radios, a bill counter and six vehicles. The judge set three months to close the complementary investigation.",
     "sources": [
+      {
+        "name": "Tiempo.com.mx",
+        "tier": 3,
+        "url": "https://www.tiempo.com.mx/nacional/vincularon-a-proceso-a-la-rana-presunto-lider-de-celula-del-cjng/",
+        "pole": "western"
+      },
       {
         "name": "La Jornada",
         "tier": 2,
@@ -13,9 +19,9 @@
         "pole": "western"
       }
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only the outlet's feed summary was available; the article could not be read to confirm court, charges or date. The article itself could not be opened (HTTP 403), so the court, the charges, the person's full identity and the date of the hearing have not been checked beyond the outlet's feed summary.",
+    "confidenceReason": "The Tiempo.com.mx page was read (Dec 14 ruling); the La Jornada page could not be opened (HTTP 403), so it does not count as read.",
     "status": "unverified",
     "media": []
   }

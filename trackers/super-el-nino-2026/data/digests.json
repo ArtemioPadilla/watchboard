@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-22",
+    "title": "Super El Niño 2026 Update — Dec 22, 2026",
+    "summary": "NOAA's weekly Niño 3.4 anomaly reached +3.6°C for the week centered Dec 9, the highest in its file since 1981. The WMO said the El Niño is nearing its peak and its impacts will last through 2027.",
+    "sectionsUpdated": [
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-22T14:20:20Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-22",
     "title": "Breaking: The World Meteorological Organization announced on Tuesday that the super El Niño is…",
     "summary": "The World Meteorological Organization announced on Tuesday that the super El Niño is approaching its peak before gradually weakening, with impacts lasting through 2027.",
     "summaryEs": "La Organización Meteorológica Mundial anunció que el súper El Niño se acerca a su punto máximo antes de debilitarse gradualmente, con efectos que durarán hasta 2027.",
@@ -745,34 +760,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-14T20:33:45.423Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-13",
-    "title": "Super El Niño 2026 Tracker Update — Sun Sep 13, 2026",
-    "summary": "Air quality across Sarawak continued improving on Sept.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-13T18:47:55.438Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-12",
-    "title": "Super El Niño 2026 Tracker Update — Sat Sep 12, 2026",
-    "summary": "A wire report published Sept. Sarawak's Serian district recorded a 'very unhealthy' API of 258 as of 9am on Sept.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-13T18:47:55.438Z",
       "pipeline": "ensure-digests"
     }
   }

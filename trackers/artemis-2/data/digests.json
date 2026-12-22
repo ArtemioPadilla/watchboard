@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "Artemis II Mission Tracker Update — Dec 22, 2026",
+    "summary": "Kazakhstan signed the Artemis Accords on Dec 13 in Miami Beach, becoming the 79th signatory; NASA says 20 countries joined in 2026, a record. Artemis III remains targeted for no earlier than June 2027 as a low-Earth-orbit docking test.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-22T14:31:35Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Artemis II Mission Tracker Update — Sun Dec 13, 2026",
+    "summary": "Kazakhstan Becomes 79th Signatory of the Artemis Accords.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-22T14:40:45.315Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-03",
     "title": "Artemis II Mission Tracker Update — Dec 03, 2026",
     "summary": "No new verifiable developments were found this cycle. Searches returned only the October 23 NASA acceleration briefing already covered and an undated-source reprint of the same plan; no item from Nov 19–Dec 3 had two independent sources. No event, map or KPI data was changed.",
@@ -509,29 +539,5 @@
     "sectionsUpdated": [
       "events"
     ]
-  },
-  {
-    "date": "2026-05-22",
-    "title": "Artemis II Mission Tracker Update — Fri May 22, 2026",
-    "summary": "SpaceX scrubbed IFT-12 (Starship V3 debut) on May 21 at T-40 seconds — a hydraulic pin in the Ship Quick Disconnect tower arm failed to retract, with secondary water diverter and QD issues also found. All three faults were resolved overnight. The retry window opens tonight at 6:30 PM EDT (22:30 UTC) from Orbital Launch Pad 2 at Starbase. IFT-12 will be the first flight of Starship V3 (Block 3, Booster 19 + Ship 39), the inaugural OLP-2 launch, and the first Starship to carry NASA-required docking port and propellant-transfer hardware for Artemis III HLS qualification. The Artemis II crew continue Day 42 post-splashdown reconditioning at JSC. KPIs, claims, and meta updated to reflect the scrub details and retry status.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "claims",
-      "meta"
-    ],
-    "source": "daily"
-  },
-  {
-    "date": "2026-05-21",
-    "title": "Artemis II Mission Tracker Update — Thu May 21, 2026",
-    "summary": "SpaceX Starship IFT-12 — the maiden flight of Starship V3 (Block 3), Booster 19 + Ship 39 — reached launch day on May 21, 2026 with a 6:30 PM EDT (22:30 UTC) window from the new Orbital Launch Pad 2 at Starbase. After two one-day schedule adjustments (NET shifted May 19→20→21, no technical anomalies), the vehicle is fully stacked and GO. Ship 39 carries the first-ever Starship docking port and propellant-transfer hardware, required by NASA for Artemis III HLS qualification. This is also the inaugural OLP-2 launch and the first Starship flight in approximately seven months. Three gap-day event files were created (May 19 delay announcement, May 20 final countdown confirmation, May 21 launch day), KPIs updated to reflect Day 41 post-splashdown and imminent launch, claims updated, and meta updated with breaking status.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "claims",
-      "meta"
-    ],
-    "source": "daily"
   }
 ]
