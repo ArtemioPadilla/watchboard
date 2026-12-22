@@ -419,8 +419,6 @@ const en = {
   // Coach mark
   'globe.dismissHint': 'Dismiss hint',
   // Notifications
-  'notify.updated': 'updated',
-  'notify.newData': 'New data available for',
 
   // Social Command Center
   'social.loadingQueue': 'Loading queue...',
@@ -1360,8 +1358,6 @@ const es: TranslationKeys = {
   'globe.gpsJam': 'Interf. GPS',
   'globe.internet': 'Internet',
   'globe.dismissHint': 'Descartar pista',
-  'notify.updated': 'actualizado',
-  'notify.newData': 'Nuevos datos disponibles para',
 
   // Social Command Center
   'social.loadingQueue': 'Cargando cola...',
@@ -2293,8 +2289,6 @@ const fr: TranslationKeys = {
   'globe.gpsJam': 'Brouill. GPS',
   'globe.internet': 'Internet',
   'globe.dismissHint': 'Fermer l\'indice',
-  'notify.updated': 'mis à jour',
-  'notify.newData': 'Nouvelles données disponibles pour',
 
   // Social Command Center
   'social.loadingQueue': 'Chargement de la file...',
@@ -3226,8 +3220,6 @@ const pt: TranslationKeys = {
   'globe.gpsJam': 'Interf. GPS',
   'globe.internet': 'Internet',
   'globe.dismissHint': 'Descartar dica',
-  'notify.updated': 'atualizado',
-  'notify.newData': 'Novos dados disponíveis para',
 
   // Social Command Center
   'social.loadingQueue': 'Carregando fila...',

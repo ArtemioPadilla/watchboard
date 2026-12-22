@@ -1,0 +1,33 @@
+---
+/** The topics this reader follows and how many stories are new to them; hidden until there are some (plan 4.1). */
+import type { Locale } from '../../i18n/translations';
+import { FOLLOW_TEXT } from '../../lib/follow-text';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const w = FOLLOW_TEXT[locale];
+const base = import.meta.env.BASE_URL || '/';
+---
+<section class="followed" data-followed data-base={base.endsWith('/') ? base : `${base}/`} data-one={w.one} data-many={w.many} aria-labelledby="followed-h" data-testid="followed" hidden>
+  <h2 id="followed-h">{w.list}</h2>
+  <ul></ul>
+</section>
+
+<script>
+  import { installFollows } from '../../lib/follow-client';
+  installFollows(document, window);
+</script>
+
+<style>
+  .followed { --followed-row: 3.6rem; margin: 0; padding: 1.4rem 0 0.4rem; border-top: 1px solid var(--border); }
+  .followed h2 { margin: 0 0 0.3rem; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; }
+  .followed ul { list-style: none; margin: 0; padding: 0; }
+  .followed :global(li) { display: flex; align-items: center; gap: 1rem; min-height: var(--followed-row); border-top: 1px solid var(--border); }
+  .followed :global(li:first-child) { border-top: 0; }
+  .followed :global(li a) { flex: 1; min-width: 0; color: var(--text-primary); text-decoration: none; }
+  .followed :global(li a:hover .followed-name) { text-decoration: underline; text-underline-offset: 3px; }
+  .followed :global(.followed-name) { display: block; font-size: 1rem; font-weight: 600; }
+  .followed :global(.followed-headline) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; color: var(--text-secondary); }
+  .followed :global(.followed-when) { flex: none; font-size: 0.875rem; color: var(--text-secondary); }
+  .followed :global(.followed-when.is-new) { font-weight: 600; color: var(--accent-amber); }
+</style>

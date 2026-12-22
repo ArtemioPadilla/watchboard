@@ -15,6 +15,7 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AlsoIn from './AlsoIn.astro';
+import FollowButton from './FollowButton.astro';
 import Footer from './Footer.astro';
 import KeyActors from './KeyActors.astro';
 import ProvenanceBadge from './ProvenanceBadge.astro';
@@ -370,6 +371,7 @@ const pageDescription = eventMetaDescription(event.detail);
         {/* Follow: where the next update arrives. */}
         <section class="event-follow" aria-labelledby="follow-heading">
           <h2 class="block-heading" id="follow-heading">{w.follow(topic)}</h2>
+          <p class="follow-here"><FollowButton slug={config.slug} name={topic} locale={locale} from="event" hint /></p>
           <p class="follow-links">
             <a href="https://t.me/watchboard_dev" target="_blank" rel="noopener noreferrer" data-follow="telegram">{w.telegram}</a>
             <a href={`${basePath}${config.slug}/rss.xml`} data-follow="rss">{w.rss}</a>

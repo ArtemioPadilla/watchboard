@@ -1,0 +1,52 @@
+/**
+ * Words of the alerts panel (PushSubscriptionManager.tsx). A table of its own:
+ * the panel is on every page, and translations.ts is far heavier than it.
+ */
+import type { Locale } from '../i18n/translations';
+
+export interface AlertsText {
+  bell: string; bellOn: string; title: string; close: string; blocked: string; about: string;
+  breaking: string; daily: string; topics: string; all: string; none: string;
+  loading: string; failed: string; retry: string; pickOne: string; error: string;
+  enable: string; enabling: string; save: string; saving: string; stop: string;
+  domains: Record<string, string>;
+}
+
+export const ALERTS_TEXT: Record<Locale, AlertsText> = {
+  en: {
+    bell: 'Turn on alerts', bellOn: 'Your alerts', title: 'Alerts in this browser', close: 'Close',
+    blocked: 'Your browser blocks alerts from this site. Allow them in its settings and reload the page.',
+    about: 'Alert me about', breaking: 'Urgent news', daily: 'Every update',
+    topics: 'Topics', all: 'All', none: 'None', loading: 'Loading topics…', failed: 'The topics could not be loaded.', retry: 'Try again',
+    pickOne: 'Choose at least one topic.', error: 'That did not work. Check your connection and try again.',
+    enable: 'Turn on alerts', enabling: 'Turning on…', save: 'Save', saving: 'Saving…', stop: 'Turn off alerts',
+    domains: { conflict: 'Conflict', security: 'Security', governance: 'Government', disaster: 'Disasters', 'human-rights': 'Human rights', science: 'Science', space: 'Space', economy: 'Economy', culture: 'Culture', history: 'History', other: 'Other' },
+  },
+  es: {
+    bell: 'Activar avisos', bellOn: 'Tus avisos', title: 'Avisos en este navegador', close: 'Cerrar',
+    blocked: 'Tu navegador bloquea los avisos de este sitio. Permítelos en su configuración y vuelve a cargar la página.',
+    about: 'Avísame de', breaking: 'Noticias urgentes', daily: 'Cada actualización',
+    topics: 'Temas', all: 'Todos', none: 'Ninguno', loading: 'Cargando temas…', failed: 'No se pudieron cargar los temas.', retry: 'Reintentar',
+    pickOne: 'Elige al menos un tema.', error: 'No funcionó. Revisa tu conexión e inténtalo de nuevo.',
+    enable: 'Activar avisos', enabling: 'Activando…', save: 'Guardar', saving: 'Guardando…', stop: 'Desactivar avisos',
+    domains: { conflict: 'Conflicto', security: 'Seguridad', governance: 'Gobierno', disaster: 'Desastres', 'human-rights': 'Derechos humanos', science: 'Ciencia', space: 'Espacio', economy: 'Economía', culture: 'Cultura', history: 'Historia', other: 'Otros' },
+  },
+  fr: {
+    bell: 'Activer les alertes', bellOn: 'Vos alertes', title: 'Alertes dans ce navigateur', close: 'Fermer',
+    blocked: 'Votre navigateur bloque les alertes de ce site. Autorisez-les dans ses réglages et rechargez la page.',
+    about: 'M’avertir pour', breaking: 'Nouvelles urgentes', daily: 'Chaque mise à jour',
+    topics: 'Sujets', all: 'Tous', none: 'Aucun', loading: 'Chargement des sujets…', failed: 'Les sujets n’ont pas pu être chargés.', retry: 'Réessayer',
+    pickOne: 'Choisissez au moins un sujet.', error: 'Cela n’a pas fonctionné. Vérifiez votre connexion et réessayez.',
+    enable: 'Activer les alertes', enabling: 'Activation…', save: 'Enregistrer', saving: 'Enregistrement…', stop: 'Désactiver les alertes',
+    domains: { conflict: 'Conflit', security: 'Sécurité', governance: 'Gouvernement', disaster: 'Catastrophes', 'human-rights': 'Droits humains', science: 'Science', space: 'Espace', economy: 'Économie', culture: 'Culture', history: 'Histoire', other: 'Autres' },
+  },
+  pt: {
+    bell: 'Ativar avisos', bellOn: 'Seus avisos', title: 'Avisos neste navegador', close: 'Fechar',
+    blocked: 'Seu navegador bloqueia os avisos deste site. Permita-os nas configurações e recarregue a página.',
+    about: 'Avise-me sobre', breaking: 'Notícias urgentes', daily: 'Cada atualização',
+    topics: 'Temas', all: 'Todos', none: 'Nenhum', loading: 'Carregando temas…', failed: 'Não foi possível carregar os temas.', retry: 'Tentar de novo',
+    pickOne: 'Escolha pelo menos um tema.', error: 'Não funcionou. Verifique sua conexão e tente de novo.',
+    enable: 'Ativar avisos', enabling: 'Ativando…', save: 'Salvar', saving: 'Salvando…', stop: 'Desativar avisos',
+    domains: { conflict: 'Conflito', security: 'Segurança', governance: 'Governo', disaster: 'Desastres', 'human-rights': 'Direitos humanos', science: 'Ciência', space: 'Espaço', economy: 'Economia', culture: 'Cultura', history: 'História', other: 'Outros' },
+  },
+};

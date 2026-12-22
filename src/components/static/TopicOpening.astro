@@ -10,6 +10,7 @@ import type { Locale } from '../../i18n/translations';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import FreshnessBadge from '../islands/FreshnessBadge.tsx';
 import TopicAlerts from '../islands/TopicAlerts';
+import FollowButton from './FollowButton.astro';
 import TopicLatest from './TopicLatest.astro';
 import { eventPermalink } from '../../lib/event-slug';
 import { fallbackLang } from '../../lib/fallback-lang';
@@ -57,6 +58,7 @@ const lang = fallbackLang(locale, englishMeta);
         {rest && <details class="topic-more"><summary lang={lang ? locale : undefined}>{w.readMore}</summary><p>{rest}</p></details>}
       </div>
     )}
+    <p class="topic-follow"><FollowButton slug={slug} name={name} nameLang={nameLang} locale={locale} from="topic" hint /></p>
     <p class="topic-provenance"><ProvenanceBadge provenance={meta.provenance} locale={locale} /></p>
     <p class="topic-about"><a href={`${basePath}${slug}/about/`} hreflang={locale === 'en' ? undefined : 'en'}>{w.about}</a></p>
   </div>
@@ -116,6 +118,7 @@ const lang = fallbackLang(locale, englishMeta);
   .topic-summary { max-width: 65ch; font-size: 1.0625rem; line-height: 1.65; color: var(--text-secondary); }
   .topic-summary p { margin: 0; }
   .topic-summary details p { margin-top: 0.6rem; }
+  .topic-follow { margin: 1.1rem 0 0; }
   .topic-provenance { margin: 1rem 0 0; font-size: 0.875rem; color: var(--text-secondary); }
   .topic-about { margin: 0.5rem 0 0; font-size: 0.9375rem; }
   .topic-about a { display: inline-block; min-height: 24px; color: var(--text-primary); text-underline-offset: 4px; }

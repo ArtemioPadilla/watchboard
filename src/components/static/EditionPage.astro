@@ -6,6 +6,8 @@
 import type { EditionView, EditionLocale } from '../../lib/edition-view';
 import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
 import { newsletterPath } from '../../lib/newsletter';
+import FollowButton from './FollowButton.astro';
+import FollowedTopics from './FollowedTopics.astro';
 
 interface Props {
   view: EditionView;
@@ -56,6 +58,7 @@ const label = {
         <p class="ed-topic">
           <span class="ed-n" aria-hidden="true">{s.n}</span>
           <a href={s.tracker.href}>{s.tracker.icon && <span aria-hidden="true">{s.tracker.icon} </span>}{s.tracker.name}</a>
+          <FollowButton slug={s.tracker.slug} name={s.tracker.name} locale={locale} from="edition" />
         </p>
         <h2 lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
         {s.image && (
@@ -81,6 +84,8 @@ const label = {
       </li>
     ))}
   </ol>
+
+  {latest && <FollowedTopics locale={locale} />}
 
   {v.next.length > 0 && (
     <section class="ed-next" aria-labelledby="ed-next-h" data-testid="edition-next">
@@ -146,7 +151,7 @@ const label = {
   }
   .ed-stories { list-style: none; margin: 34px 0 0; padding: 0; }
   .ed-story { padding: 30px 0 34px; border-top: 1px solid var(--border); scroll-margin-top: 16px; }
-  .ed-topic { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 0.95rem; }
+  .ed-topic { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font-size: 0.95rem; }
   .ed-topic a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; color: var(--text-secondary); text-decoration: none; }
   .ed-topic a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
   .ed-n {

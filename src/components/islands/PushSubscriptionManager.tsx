@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   isPushSupported,
   subscribeToPush,
@@ -9,22 +10,17 @@ import {
 } from '../../lib/push-client';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
-
-// Domain categories for grouping trackers in the picker
-const DOMAIN_LABELS: Record<string, string> = {
-  conflict: 'Conflicts',
-  security: 'Security',
-  disaster: 'Disasters',
-  culture: 'Culture',
-  science: 'Science',
-  historical: 'Historical',
-  sports: 'Sports',
-  other: 'Other',
-};
+import { useFocusTrap } from './Onboarding/useFocusTrap';
+import { ALERTS_TEXT } from '../../lib/alerts-text';
+import { OPEN_ALERTS_EVENT, takePendingAlerts } from '../../lib/open-alerts';
+import { loadFollows } from '../../lib/follows';
+import { scrollWithin } from '../../lib/scroll-within';
+import type { Locale } from '../../i18n/translations';
 
 interface TrackerInfo {
   slug: string;
   shortName: string;
+  nameEs?: string;
   icon?: string;
   domain?: string;
 }
@@ -37,15 +33,16 @@ type SubscriptionState = 'loading' | 'unsupported' | 'denied' | 'unsubscribed' |
  * every page of the site as this island's prop: 24 KB in each of 21,000 pages,
  * for a panel most readers never open.
  */
-export default function PushSubscriptionManager() {
+export default function PushSubscriptionManager({ locale = 'en' }: { locale?: Locale }) {
   return (
     <IslandErrorBoundary fallback={<IslandErrorFallback feature="push notification settings" />}>
-      <PushSubscriptionManagerInner />
+      <PushSubscriptionManagerInner locale={locale} />
     </IslandErrorBoundary>
   );
 }
 
-function PushSubscriptionManagerInner() {
+function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
+  const w = ALERTS_TEXT[locale] ?? ALERTS_TEXT.en;
   const [trackers, setTrackers] = useState<TrackerInfo[]>([]);
   const [list, setList] = useState<ListState>('idle');
   const [state, setState] = useState<SubscriptionState>('loading');
@@ -54,6 +51,8 @@ function PushSubscriptionManagerInner() {
   const [isOpen, setIsOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** The topic the panel was opened for: kept when the saved choice arrives after it. */
+  const askedFor = useRef<string | undefined>(undefined);
 
   // Group trackers by domain
   const grouped = useMemo(() => {
@@ -83,7 +82,7 @@ function PushSubscriptionManagerInner() {
         setState('subscribed');
         const prefs = getLocalPrefs();
         if (prefs) {
-          setSelectedTrackers(new Set(prefs.trackers));
+          setSelectedTrackers(new Set(askedFor.current ? [...prefs.trackers, askedFor.current] : prefs.trackers));
           setCategories(new Set(prefs.categories));
         }
       } else {
@@ -105,10 +104,37 @@ function PushSubscriptionManagerInner() {
     }
   }, []);
 
-  const open = useCallback(() => {
+  /** From the bell, or from a topic's "alert me if something urgent happens". */
+  const open = useCallback((topic?: string) => {
     setIsOpen(true);
+    setError(null);
+    askedFor.current = topic;
+    if (topic) setSelectedTrackers((prev) => new Set(prev).add(topic));
+    // 'loading' may last: it waits for the service worker, and a slow one must
+    // not leave the press without an answer.
+    if (state !== 'subscribed') {
+      if (topic) setCategories(new Set(['breaking']));
+      // Who follows topics most likely wants alerts of those; nothing is sent until they press the button.
+      else setSelectedTrackers((prev) => (prev.size ? prev : new Set(loadFollows())));
+    }
     if (state !== 'denied' && (list === 'idle' || list === 'failed')) void loadList();
   }, [state, list, loadList]);
+
+  // The topic it was opened for, in sight among a hundred others.
+  useEffect(() => {
+    if (!isOpen || list !== 'ready' || !askedFor.current) return;
+    const chip = document.querySelector<HTMLElement>(`.push-tracker-chip[data-slug="${CSS.escape(askedFor.current)}"]`);
+    if (chip) scrollWithin(chip, { behavior: 'instant' });
+  }, [isOpen, list]);
+
+  // Another part of the page may ask for the panel, even before this island was ready.
+  useEffect(() => {
+    if (state === 'unsupported') return;
+    const asked = () => { const topic = takePendingAlerts(); if (topic) open(topic); };
+    asked();
+    window.addEventListener(OPEN_ALERTS_EVENT, asked);
+    return () => window.removeEventListener(OPEN_ALERTS_EVENT, asked);
+  }, [state, open]);
 
   const toggleTracker = useCallback((slug: string) => {
     setSelectedTrackers(prev => {
@@ -138,7 +164,7 @@ function PushSubscriptionManagerInner() {
 
   const handleSubscribe = useCallback(async () => {
     if (selectedTrackers.size === 0) {
-      setError('Select at least one tracker');
+      setError(w.pickOne);
       return;
     }
     setSaving(true);
@@ -148,18 +174,16 @@ function PushSubscriptionManagerInner() {
       setState('subscribed');
       setIsOpen(false);
     } catch (e: any) {
-      if (e.message?.includes('denied')) {
-        setState('denied');
-      }
-      setError(e.message || 'Failed to subscribe');
+      if (e.message?.includes('denied')) setState('denied');
+      else setError(w.error);
     } finally {
       setSaving(false);
     }
-  }, [selectedTrackers, categories]);
+  }, [selectedTrackers, categories, w]);
 
   const handleUpdate = useCallback(async () => {
     if (selectedTrackers.size === 0) {
-      setError('Select at least one tracker');
+      setError(w.pickOne);
       return;
     }
     setSaving(true);
@@ -167,12 +191,12 @@ function PushSubscriptionManagerInner() {
     try {
       await updatePreferences([...selectedTrackers], [...categories]);
       setIsOpen(false);
-    } catch (e: any) {
-      setError(e.message || 'Failed to update');
+    } catch {
+      setError(w.error);
     } finally {
       setSaving(false);
     }
-  }, [selectedTrackers, categories]);
+  }, [selectedTrackers, categories, w]);
 
   const handleUnsubscribe = useCallback(async () => {
     setSaving(true);
@@ -182,145 +206,112 @@ function PushSubscriptionManagerInner() {
       setState('unsubscribed');
       setSelectedTrackers(new Set());
       setIsOpen(false);
-    } catch (e: any) {
-      setError(e.message || 'Failed to unsubscribe');
+    } catch {
+      setError(w.error);
     } finally {
       setSaving(false);
     }
-  }, []);
+  }, [w]);
 
   // Don't render anything if push isn't supported
   if (state === 'unsupported') return null;
 
+  const chosen = selectedTrackers.size;
   return (
     <>
-      {/* Bell button */}
       <button
-        onClick={open}
+        type="button"
+        onClick={() => open()}
         className="push-bell-btn"
-        title={state === 'subscribed' ? 'Notification preferences' : 'Enable notifications'}
-        aria-label="Push notifications"
+        title={state === 'subscribed' ? w.bellOn : w.bell}
+        aria-label={state === 'subscribed' ? w.bellOn : w.bell}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
           <path d="M13.73 21a2 2 0 0 1-3.46 0" />
         </svg>
         {state === 'subscribed' && <span className="push-bell-dot" />}
       </button>
 
-      {/* Modal overlay */}
-      {isOpen && (
-        <div className="push-overlay" onClick={() => setIsOpen(false)}>
-          <div className="push-modal" onClick={e => e.stopPropagation()}>
-            <div className="push-modal-header">
-              <h3>Push Notifications</h3>
-              <button onClick={() => setIsOpen(false)} className="push-close-btn" aria-label="Close">
-                &times;
-              </button>
-            </div>
-
-            {state === 'denied' ? (
-              <div className="push-modal-body">
-                <p className="push-denied-msg">
-                  Notifications are blocked. Please enable them in your browser settings and reload.
-                </p>
+      {isOpen && createPortal(
+        <Panel title={w.title} close={w.close} onClose={() => setIsOpen(false)}>
+          {state === 'denied' ? <p className="push-denied-msg">{w.blocked}</p> : (
+            <>
+              <div className="push-categories" role="group" aria-labelledby="push-about">
+                <span className="push-label" id="push-about">{w.about}</span>
+                <div className="push-cat-toggles">
+                  {(['breaking', 'daily'] as const).map((cat) => (
+                    <button key={cat} type="button" aria-pressed={categories.has(cat)} className={`push-cat-btn ${categories.has(cat) ? 'active' : ''}`} onClick={() => toggleCategory(cat)}>{w[cat]}</button>
+                  ))}
+                </div>
               </div>
-            ) : (
-              <div className="push-modal-body">
-                {/* Category toggles */}
-                <div className="push-categories">
-                  <span className="push-label">Notify me for:</span>
-                  <div className="push-cat-toggles">
-                    <button
-                      className={`push-cat-btn ${categories.has('breaking') ? 'active' : ''}`}
-                      onClick={() => toggleCategory('breaking')}
-                    >
-                      Breaking News
-                    </button>
-                    <button
-                      className={`push-cat-btn ${categories.has('daily') ? 'active' : ''}`}
-                      onClick={() => toggleCategory('daily')}
-                    >
-                      Daily Digests
-                    </button>
+
+              <div className="push-tracker-picker">
+                <div className="push-picker-header">
+                  <span className="push-label">{w.topics} ({chosen}{list === 'ready' ? `/${trackers.length}` : ''})</span>
+                  <div className="push-select-btns">
+                    <button type="button" onClick={selectAll} className="push-link-btn">{w.all}</button>
+                    <button type="button" onClick={selectNone} className="push-link-btn">{w.none}</button>
                   </div>
                 </div>
 
-                {/* Tracker picker */}
-                <div className="push-tracker-picker">
-                  <div className="push-picker-header">
-                    <span className="push-label">
-                      Trackers ({selectedTrackers.size}{list === 'ready' ? `/${trackers.length}` : ''})
-                    </span>
-                    <div className="push-select-btns">
-                      <button onClick={selectAll} className="push-link-btn">All</button>
-                      <button onClick={selectNone} className="push-link-btn">None</button>
-                    </div>
-                  </div>
-
-                  <div className="push-tracker-groups" aria-busy={list === 'loading'}>
-                    {list === 'loading' && <p className="push-denied-msg">Loading trackers…</p>}
-                    {list === 'failed' && (
-                      <p className="push-denied-msg">
-                        The list of trackers could not be loaded.{' '}
-                        <button type="button" className="push-link-btn" onClick={() => void loadList()}>Try again</button>
-                      </p>
-                    )}
-                    {Object.entries(grouped).map(([domain, items]) => (
-                      <div key={domain} className="push-group">
-                        <div className="push-group-label">{DOMAIN_LABELS[domain] || domain}</div>
-                        <div className="push-group-items">
-                          {items.map(t => (
-                            <button
-                              key={t.slug}
-                              className={`push-tracker-chip ${selectedTrackers.has(t.slug) ? 'selected' : ''}`}
-                              onClick={() => toggleTracker(t.slug)}
-                            >
-                              {t.icon && <span className="push-tracker-icon">{t.icon}</span>}
-                              {t.shortName}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {error && <p className="push-error">{error}</p>}
-
-                <div className="push-modal-actions">
-                  {state === 'subscribed' ? (
-                    <>
-                      <button
-                        className="push-action-btn primary"
-                        onClick={handleUpdate}
-                        disabled={saving}
-                      >
-                        {saving ? 'Saving...' : 'Update Preferences'}
-                      </button>
-                      <button
-                        className="push-action-btn danger"
-                        onClick={handleUnsubscribe}
-                        disabled={saving}
-                      >
-                        Unsubscribe
-                      </button>
-                    </>
-                  ) : (
-                    <button
-                      className="push-action-btn primary"
-                      onClick={handleSubscribe}
-                      disabled={saving || selectedTrackers.size === 0}
-                    >
-                      {saving ? 'Enabling...' : 'Enable Notifications'}
-                    </button>
+                <div className="push-tracker-groups" aria-busy={list === 'loading'}>
+                  {list === 'loading' && <p className="push-denied-msg">{w.loading}</p>}
+                  {list === 'failed' && (
+                    <p className="push-denied-msg">{w.failed}{' '}<button type="button" className="push-link-btn" onClick={() => void loadList()}>{w.retry}</button></p>
                   )}
+                  {Object.entries(grouped).map(([domain, items]) => (
+                    <div key={domain} className="push-group">
+                      <div className="push-group-label">{w.domains[domain] ?? domain}</div>
+                      <div className="push-group-items">
+                        {items.map((t) => (
+                          <button key={t.slug} type="button" data-slug={t.slug} aria-pressed={selectedTrackers.has(t.slug)} className={`push-tracker-chip ${selectedTrackers.has(t.slug) ? 'selected' : ''}`} onClick={() => toggleTracker(t.slug)}>
+                            {t.icon && <span className="push-tracker-icon" aria-hidden="true">{t.icon}</span>}
+                            {(locale === 'es' && t.nameEs) || t.shortName}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            )}
-          </div>
-        </div>
+
+              {error && <p className="push-error" role="alert">{error}</p>}
+
+              <div className="push-modal-actions">
+                {state === 'subscribed' ? (
+                  <>
+                    <button type="button" className="push-action-btn primary" onClick={handleUpdate} disabled={saving}>{saving ? w.saving : w.save}</button>
+                    <button type="button" className="push-action-btn danger" onClick={handleUnsubscribe} disabled={saving}>{w.stop}</button>
+                  </>
+                ) : (
+                  <button type="button" className="push-action-btn primary" onClick={handleSubscribe} disabled={saving || chosen === 0}>{saving ? w.enabling : w.enable}</button>
+                )}
+              </div>
+            </>
+          )}
+        </Panel>,
+        document.body,
       )}
     </>
+  );
+}
+
+/** The dialog: the page behind is inert, Esc and a press outside close it, focus goes back to the opener. */
+function Panel({ title, close, onClose, children }: { title: string; close: string; onClose: () => void; children: React.ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useFocusTrap(root);
+  useEffect(() => { heading.current?.focus(); }, []);
+  return (
+    <div ref={root} className="push-overlay" onClick={onClose} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
+      <div className="push-modal" role="dialog" aria-modal="true" aria-labelledby="push-title" onClick={(e) => e.stopPropagation()}>
+        <div className="push-modal-header">
+          <h3 id="push-title" ref={heading} tabIndex={-1}>{title}</h3>
+          <button type="button" onClick={onClose} className="push-close-btn" aria-label={close}>&times;</button>
+        </div>
+        <div className="push-modal-body">{children}</div>
+      </div>
+    </div>
   );
 }

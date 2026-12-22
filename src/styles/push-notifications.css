@@ -157,11 +157,6 @@
 }
 .push-link-btn:hover { opacity: 0.8; }
 
-.push-tracker-groups {
-  max-height: 320px;
-  overflow-y: auto;
-}
-
 .push-group {
   margin-bottom: 12px;
 }
@@ -225,6 +220,12 @@
 
 /* Actions */
 .push-modal-actions {
+  /* In reach however long the list of topics is. */
+  position: sticky;
+  bottom: -16px;
+  background: var(--bg-secondary);
+  padding-bottom: 16px;
+  margin-bottom: -16px;
   display: flex;
   gap: 10px;
   padding-top: 12px;

@@ -306,7 +306,7 @@ const ogImageUrl = ogImage ?? (trackerSlug
   </a>
   
   <!-- Push Notifications Bell -->
-  <PushSubscriptionManager client:idle />
+  <PushSubscriptionManager client:idle locale={locale as Locale} />
   
   {/* A page of a topic with no other language of its own offers the topic's. */}
   {menu && <SiteHeader locale={locale as Locale} fallbackPath={trackerSlug ? `/${trackerSlug}/` : undefined} />}

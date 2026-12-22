@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef, useMemo, lazy, Suspense } from 'react';
 import { trackEvent } from '../../../lib/analytics';
+import { loadFollows, onFollowsChange, toggleFollow } from '../../../lib/follows';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import { computeCountryDensity } from '../../../lib/geo-utils';
@@ -26,7 +27,6 @@ import { useDossier } from '../shared/useDossier';
 import { useInterests } from '../shared/useInterests';
 import InterestChips from '../shared/InterestChips';
 import { interestOptions, hasInterests, loadInterests } from '../../../lib/interests';
-import NotificationManager from './NotificationManager';
 import { useBroadcastMode } from './useBroadcastMode';
 import BroadcastOverlay from './BroadcastOverlay';
 import CoachMark from './CoachMark';
@@ -38,22 +38,10 @@ import ShareViewButton from '../shared/ShareViewButton';
 import { readViewState, createViewStateWriter } from '../../../lib/view-state';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
 
-const FOLLOWS_KEY = 'watchboard-follows';
 // Stable reference while the radio layer is off: a fresh [] per render would
 // make GlobePanel rebuild every DOM pin on the globe each time.
 const NO_RADIO_STATIONS: GlobeRadioStation[] = [];
 const SIDEBAR_PREF_KEY = 'watchboard-sidebar-pref'; // 'expanded' | 'collapsed'
-
-function loadFollows(): string[] {
-  try {
-    const raw = localStorage.getItem(FOLLOWS_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch { return []; }
-}
-
-function saveFollows(slugs: string[]) {
-  try { localStorage.setItem(FOLLOWS_KEY, JSON.stringify(slugs)); } catch {}
-}
 
 const SHORTCUTS = [
   { key: '/', tKey: 'shortcuts.search' },
@@ -334,6 +322,7 @@ function CommandCenterInner({
 
   useEffect(() => {
     setFollowedSlugs(loadFollows());
+    const stopFollows = onFollowsChange(setFollowedSlugs);
     setLocale(getPreferredLocale());
     const discovered = getDiscoveredFeatures();
     setDiscoveredFeatures(discovered);
@@ -534,15 +523,8 @@ function CommandCenterInner({
 
   const handleToggleFollow = useCallback((slug: string) => {
     handleDiscoverFeature('follow');
-    // Read from storage, not from the updater: React may run an updater twice.
-    trackEvent('tracker_followed', { tracker_slug: slug, following: !loadFollows().includes(slug) });
-    setFollowedSlugs(prev => {
-      const next = prev.includes(slug)
-        ? prev.filter(s => s !== slug)
-        : [...prev, slug];
-      saveFollows(next);
-      return next;
-    });
+    // onFollowsChange brings the new list back to this state.
+    trackEvent('tracker_followed', { tracker_slug: slug, following: toggleFollow(slug).includes(slug), from: 'map' });
   }, []);
 
   const handleToggleCompare = useCallback((slug: string) => {
@@ -704,7 +686,6 @@ function CommandCenterInner({
 
   return (
     <div className={`command-center-root cc-mobile-tab-${mobileTab}`} role="application" aria-label="Watchboard Command Center" style={styles.container} ref={rootRef}>
-      <NotificationManager trackers={trackers} followedSlugs={followedSlugs} />
 
       {/* Overlay Nav */}
       <div ref={navRef} style={{
