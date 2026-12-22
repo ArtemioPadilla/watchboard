@@ -132,6 +132,15 @@ export interface CounterCandidate {
   open?: boolean;
 }
 
+/** The drawn square of a counter (.cc-cluster-count) and a pixel of rounding on each side. */
+const COUNTER_BOX_PX = 26;
+
+const apart = (a: CounterCandidate, b: CounterCandidate, minPx: number): boolean => {
+  const dx = Math.abs(a.x - b.x);
+  const dy = Math.abs(a.y - b.y);
+  return Math.hypot(dx, dy) >= minPx && Math.max(dx, dy) >= COUNTER_BOX_PX;
+};
+
 /**
  * Which cluster counters to show at the current camera, Mapbox-style: the
  * one standing for the most trackers is placed first and a counter closer
@@ -140,7 +149,9 @@ export interface CounterCandidate {
  * markers apart at the view centre; towards the limb the sphere squeezes
  * them together, so only a screen-space check keeps the counters from
  * covering each other there (two groups 1,800 km apart were 8 px apart on
- * a phone).
+ * a phone). A counter is a square and `minPx` a straight line: 32 px on the
+ * diagonal leave two 24 px squares a pixel over each other, so the squares
+ * are kept apart too.
  */
 export function placeCounters(cands: readonly CounterCandidate[], minPx: number = CLUSTER_MIN_PX): Set<string> {
   const order = cands
@@ -148,7 +159,7 @@ export function placeCounters(cands: readonly CounterCandidate[], minPx: number 
     .sort((a, b) => Number(!!b.open) - Number(!!a.open) || b.weight - a.weight);
   const placed: CounterCandidate[] = [];
   for (const c of order) {
-    if (c.open || placed.every(p => Math.hypot(p.x - c.x, p.y - c.y) >= minPx)) placed.push(c);
+    if (c.open || placed.every(p => apart(p, c, minPx))) placed.push(c);
   }
   return new Set(placed.map(p => p.id));
 }

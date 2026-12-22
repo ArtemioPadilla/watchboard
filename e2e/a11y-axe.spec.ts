@@ -154,7 +154,7 @@ for (const spec of PAGES) {
         const rule = sig.split('|')[0];
         const v = results.violations.find((x) => x.id === rule);
         const node = v?.nodes.find((n) => sig.endsWith(`|${normalizeSelector(n.target.join(' >>> '))}`));
-        return `${sig}\n    ${v?.help ?? ''} (${v?.impact ?? '?'}) ${v?.helpUrl ?? ''}\n    ${node?.html.slice(0, 200) ?? ''}`;
+        return `${sig}\n    ${v?.help ?? ''} (${v?.impact ?? '?'}) ${v?.helpUrl ?? ''}\n    ${node?.html.slice(0, 200) ?? ''}\n    ${node?.failureSummary?.replace(/\s+/g, ' ') ?? ''}`;
       });
       expect(detail, `new accessibility violations on ${spec.id} (${page.url()})`).toEqual([]);
     });
