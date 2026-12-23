@@ -75,7 +75,7 @@ const FEATURES: Record<MapProfile, ProfileFeatures> = {
     sensorLooks: true,
     factCards: true,
     traffic: new Set<TrafficLayer>(['satellites', 'flights', 'ships']),
-    trafficOn: new Set<TrafficLayer>(['satellites', 'flights', 'ships']),
+    trafficOn: new Set<TrafficLayer>(['flights', 'ships']),
   },
   space: {
     profile: 'space',
@@ -148,24 +148,23 @@ export function offeredGlobeLayers(
 }
 
 /**
- * Which offered toggles are on when the page opens. Before profiles the
- * airspace closures were on for any tracker with a "strike" category, so
- * gaza-war opened with Iran's March closures drawn over the Levant.
+ * Which offered toggles are on when the page opens. The dated snapshots
+ * (airspace closures, GPS jamming, blackouts: March 2026) and the satellites
+ * covered what the tracker itself had to say, so they wait to be asked for.
  */
 export function defaultGlobeLayers(
   features: ProfileFeatures,
   offered: ReadonlySet<GlobeLayerKey>,
 ): Record<GlobeLayerKey, boolean> {
-  const conflict = features.profile === 'conflict';
   return {
     satellites: offered.has('satellites') && features.trafficOn.has('satellites'),
     flights: offered.has('flights') && features.trafficOn.has('flights'),
     ships: offered.has('ships') && features.trafficOn.has('ships'),
     quakes: false,
     weather: false,
-    nfz: conflict && offered.has('nfz'),
-    gpsJam: conflict && offered.has('gpsJam'),
-    internetBlackout: conflict && offered.has('internetBlackout'),
+    nfz: false,
+    gpsJam: false,
+    internetBlackout: false,
     groundTruth: offered.has('groundTruth'),
   };
 }

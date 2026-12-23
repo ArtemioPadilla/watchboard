@@ -16,6 +16,7 @@ import {
   type WeatherGridPoint, type WeatherReading,
 } from '../../../lib/geo-sources';
 import type { Bbox } from '../../../lib/flights-source';
+import { LAYER_COLORS } from '../../../lib/layer-colors';
 
 const WEATHER_TTL_MS = 60 * 60_000;
 
@@ -88,7 +89,7 @@ export function useWeather(
         label: {
           text,
           show: false,
-          fillColor: Color.fromCssColorString('#88ccff').withAlpha(0.7),
+          fillColor: Color.fromCssColorString(LAYER_COLORS.weather).withAlpha(0.7),
           outlineColor: Color.BLACK,
           outlineWidth: 2,
           style: LabelStyle.FILL_AND_OUTLINE,

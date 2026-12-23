@@ -78,6 +78,7 @@ import { useCountryBorders } from './useCountryBorders';
 import { staticLayerMeta } from '../../../lib/geo-layer-schema';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
 import { clipLabel, SELECTED_LABEL_MAX_CHARS } from '../../../lib/map-declutter';
+import { GLOBE_COLORS } from '../../../lib/layer-colors';
 import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import {
@@ -117,13 +118,6 @@ export interface CesiumGlobeProps {
   mapProfile?: MapProfile;
 }
 
-
-const KPI_COLORS: Record<string, string> = {
-  red: '#e74c3c',
-  amber: '#f39c12',
-  blue: '#3498db',
-  green: '#2ecc71',
-};
 
 // Today's date for mode detection
 const TODAY = new Date().toISOString().split('T')[0];
@@ -596,8 +590,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     Camera.DEFAULT_VIEW_RECTANGLE = Rectangle.fromDegrees(
       initLon - 20, initLat - 15, initLon + 20, initLat + 15,
     );
-    viewer.scene.backgroundColor = Color.fromCssColorString('#0a0b0e');
-    viewer.scene.globe.baseColor = Color.fromCssColorString('#0d0f14');
+    viewer.scene.backgroundColor = Color.fromCssColorString(GLOBE_COLORS.space);
+    viewer.scene.globe.baseColor = Color.fromCssColorString(GLOBE_COLORS.sea);
 
 
     // Lighting — day/night terminator
@@ -792,7 +786,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     setIsPlaying(false);
     handleDateChange(date);
   }, [handleDateChange]);
-  // An event with a map point of its own id: opening it in the Intel panel selects that point.
+  // An event with a map point of its own id: opening it in the events panel selects that point.
   const locatableIds = useMemo(() => {
     const ids = new Set(points.map(p => p.id));
     return new Set(events.filter(e => ids.has(e.id)).map(e => e.id));
@@ -1058,8 +1052,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       {/* Operation header */}
       <div className="globe-slot globe-slot--top-center">
         <div className="globe-header">
-          <div className="globe-header-dateline">{meta.dateline}</div>
           <div className="globe-header-op">{meta.operationName}</div>
+          <div className="globe-header-dateline">{meta.dateline}</div>
         </div>
       </div>
 
@@ -1119,10 +1113,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
       {/* Cinematic mode overlay */}
       {cinematicMode && currentShot && (
-        <div className="cinematic-overlay">
-          <div className="cinematic-shot-counter">
-            SHOT {cinematicShotIndex + 1} / {totalShots}
-          </div>
+        <div className="cinematic-overlay wb-panel">
+          <div className="cinematic-shot-counter">{tf('globe.shotOf', locale, { n: cinematicShotIndex + 1, total: totalShots })}</div>
           <div className="cinematic-shot-label">{shotLabel}</div>
         </div>
       )}
@@ -1157,7 +1149,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
         {/* Telemetry (mission preset only) */}
         {hasPanelInSlot('right', 'telemetry') && missionTrajectory && (
-          <CollapsiblePanel id="telemetry" icon={'\uD83D\uDCE1'} label="Telemetry" defaultExpanded={true}>
+          <CollapsiblePanel id="telemetry" label={t('globe.telemetry', locale)} defaultExpanded={true}>
             <MissionTelemetry telemetryRef={telemetryRef} vectorsRef={vectorsRef} vectorToggles={vectorToggles} />
           </CollapsiblePanel>
         )}
@@ -1223,8 +1215,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             {kpis.slice(0, showAllKpis ? kpis.length : 4).map(k => {
               const detail = kpiChipDetail(k);
               return (
-                <div key={k.id} className="globe-kpi" style={{ borderColor: KPI_COLORS[k.color] || '#555' }} title={detail}>
-                  <span className="globe-kpi-value" style={{ color: KPI_COLORS[k.color] }} aria-hidden="true">{kpiChipValue(k.value)}</span>
+                <div key={k.id} className="globe-kpi wb-panel" title={detail}>
+                  <span className="globe-kpi-value" aria-hidden="true">{kpiChipValue(k.value)}</span>
                   <span className="globe-kpi-label" aria-hidden="true">{k.label}</span>
                   <span className="sr-only">{detail}</span>
                 </div>
@@ -1232,7 +1224,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             })}
             {kpis.length > 4 && (
               <button
-                className="globe-kpi-more"
+                type="button"
+                className="wb-pill wb-pill--over"
                 onClick={() => setShowAllKpis(p => !p)}
                 aria-expanded={showAllKpis}
                 aria-label={showAllKpis ? t('a11y.fewerIndicators', locale) : `+${kpis.length - 4} ${t('a11y.moreIndicators', locale)}`}

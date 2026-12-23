@@ -96,8 +96,12 @@ test('tracker globe never calls celestrak.org and loads the borders file (F-06)'
   await page.goto('./iran-conflict/globe/');
   await expect(page.locator('.globe-toolbar')).toBeVisible({ timeout: 45_000 });
   await expect.poll(() => bordersStatus, { timeout: 45_000 }).toBe(200);
-  // Satellites are on by default: the six groups come from the same-origin
-  // snapshot (a 404 in a dev server without one is fine — it is our origin).
+  // Satellites wait to be asked for (mapas 5/6) and a layer that is off fetches
+  // nothing. Turned on, the six groups come from the same-origin snapshot (a
+  // 404 in a dev server without one is fine — it is our origin).
+  expect(tle).toEqual([]);
+  await page.locator('.globe-toolbar-icon[title="Layers"]').click();
+  await page.locator('[data-layer="satellites"], .map-layer-item').filter({ hasText: 'Satellites' }).first().click();
   await expect.poll(() => tle.length, { timeout: 45_000 }).toBeGreaterThanOrEqual(6);
   expect(celestrak).toEqual([]);
 });

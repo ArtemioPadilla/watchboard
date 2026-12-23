@@ -24,6 +24,7 @@ import type { GdacsFile } from '../../../../scripts/lib/gdacs';
 import { GeoLayerSchema, staticLayerMeta, type GeoLayer } from '../../../lib/geo-layer-schema';
 import { getLiveLayer } from '../../../lib/live-layers';
 import { radioIconSvgFor, svgDataUri, filterByCountry } from '../../../lib/radio-icons';
+import { GDACS_COLORS, MARK_LIGHT } from '../../../lib/layer-colors';
 
 function basePath(): string {
   const raw = (import.meta as any).env?.BASE_URL ?? '/';
@@ -82,7 +83,6 @@ export function useFrontline(viewer: CesiumViewer | null, enabled: boolean): Lay
   return { count, status: active ? status : 'disabled', updatedAt, error, label: data?.datetime };
 }
 
-const GDACS_COLORS: Record<string, string> = { Red: '#ff1744', Orange: '#ff9100' };
 const GDACS_GLYPH: Record<string, string> = { EQ: '◉', TC: '๑', FL: '≋', VO: '▲', WF: '✦', DR: '☼', TS: '≈', OTHER: '●' };
 
 export function useGdacs(viewer: CesiumViewer | null, enabled: boolean): LayerResult {
@@ -109,7 +109,7 @@ export function useGdacs(viewer: CesiumViewer | null, enabled: boolean): LayerRe
     const labels = new Map<Entity, GlobeLabelSpec>();
     const gdacsLabel = readableLabelWithScaling({ px: 10 }, 1e5, 1.0, 1e7, 0.5, 2.5e7);
     for (const a of data.alerts) {
-      const color = Color.fromCssColorString(GDACS_COLORS[a.level] ?? '#ffffff');
+      const color = Color.fromCssColorString(GDACS_COLORS[a.level] ?? MARK_LIGHT);
       const text = `${GDACS_GLYPH[a.eventType] ?? '●'} ${a.eventType}${a.severityValue != null && a.severityUnit ? ` ${a.severityValue}${a.severityUnit}` : ''}`;
       const entity = viewer.entities.add({
         name: `GDACS ${a.level} ${a.eventType}: ${a.title}`,
@@ -167,7 +167,7 @@ export function useStaticGeoLayer(viewer: CesiumViewer | null, id: string | null
     clear();
     const labels = new Map<Entity, GlobeLabelSpec>();
     const nameLabel = readableLabelWithScaling({ px: MIN_LABEL_PX }, 1e5, 1, 3e6, 1, 3e6);
-    const color = Color.fromCssColorString(meta?.color ?? '#ffffff');
+    const color = Color.fromCssColorString(meta?.color ?? MARK_LIGHT);
     // Radio layers (filterByCountry: true) are scoped to the tracker's own
     // countries by exact countryCode match; every other static layer
     // (nuclear plants, cables, chokepoints) renders every feature.

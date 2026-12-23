@@ -85,7 +85,7 @@ export function useLabelDeclutter(
           const px = spec.scaling ? renderedLabelPx(spec.scaling, dist) : spec.px;
           if (!px) continue;
           const lines = spec.text.split('\n');
-          const boxW = Math.max(...lines.map(l => estimateLabelWidth(l, px, 0.6)));
+          const boxW = Math.max(...lines.map(l => estimateLabelWidth(l, px)));
           const boxH = Math.ceil(lines.length * px * LINE_HEIGHT) + 4;
           cands.push({
             id,

@@ -71,12 +71,12 @@ test.describe('E5 geo layers on the Cesium globe', () => {
     await page.goto('./ukraine-war/globe/?lat=49&lon=31&alt=1500000');
     await expect(page.locator('.globe-toolbar')).toBeVisible({ timeout: 60_000 });
     // Open the intel-layers section (closed by default) by its titled icon.
-    await page.locator('.globe-toolbar-icon[title="Intel Layers"]').click();
+    await page.locator('.globe-toolbar-icon[title="Layers"]').click();
     const toggle = page.locator('.globe-toolbar [data-layer="gdacs-alerts"]');
     await expect(toggle).toBeVisible();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    await expect(toggle.locator('.globe-filter-count')).toHaveText('1', { timeout: 15_000 });
+    await expect(toggle.locator('.map-layer-count')).toHaveText('1', { timeout: 15_000 });
     await page.waitForFunction(() => (new URLSearchParams(location.search).get('layers') ?? '').includes('gdacs-alerts'), null, { timeout: 5_000 });
   });
 });

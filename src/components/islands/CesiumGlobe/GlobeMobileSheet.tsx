@@ -5,7 +5,7 @@
  * snap states: peek (timeline controls visible), half (active tab content),
  * and full (scrollable content at ~85vh).
  *
- * Tabs: Timeline | Mission | Intel | Filters
+ * Tabs: Time | Mission | Events | Filters
  * Mission tab only appears when missionTrajectory is provided.
  */
 import ShareViewButton from '../shared/ShareViewButton';
@@ -16,7 +16,10 @@ import { groupLayers, layerOrigin, type LayerOrigin } from '../../../lib/layer-g
 import { eventGroupColor, groupByFamily } from '../../../lib/map-style';
 import { eventTypeGroupId } from '../../../lib/ontology/event-types';
 import { formatDate } from '../../../lib/timeline-bar-utils';
-import { LayerDate, LayerGroupHeading, LayerInfoButton, LayerInfoNote, useLayerInfo } from '../shared/LayerInfo';
+import { LayerGroupHeading, useLayerInfo } from '../shared/LayerInfo';
+import LayerRow from '../shared/LayerRow';
+import { GLOBE_LAYER_COLORS, LAYER_COLORS, REFERENCE_LAYER_COLOR, VECTOR_COLORS } from '../../../lib/layer-colors';
+import { VECTORS, VISUAL_MODES, visualModeName } from './globe-choices';
 import { useLocale } from '../../../i18n/useLocale';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
@@ -33,7 +36,7 @@ type SheetState = 'peek' | 'half' | 'full';
 type TabId = 'timeline' | 'mission' | 'intel' | 'filters' | 'detail';
 
 interface Props {
-  /* Timeline: the bar itself comes in `timelineBar`; the Intel tab lists the window's events (plan F5). */
+  /* Timeline: the bar itself comes in `timelineBar`; the Events tab lists the window's events (plan F5). */
   timeWindow: TimeWindow;
   events: FlatEvent[];
 
@@ -93,61 +96,6 @@ function getSnapY(state: SheetState, vh: number): number {
     case 'peek': return vh - PEEK_HEIGHT;
     case 'half': return vh * (1 - HALF_RATIO);
     case 'full': return vh * (1 - FULL_RATIO);
-  }
-}
-
-/* ── Visual mode list ─────────────────────────────── */
-
-const VISUAL_MODES: { id: VisualMode; label: string }[] = [
-  { id: 'normal', label: 'globe.standard' },
-  { id: 'crt', label: 'CRT' },
-  { id: 'nvg', label: 'globe.nightVision' },
-  { id: 'thermal', label: 'FLIR' },
-  { id: 'panoptic', label: 'globe.panoptic' },
-];
-
-/* ── Event type colors ────────────────────────────── */
-
-/* ── Tab icons (SVG inline) ───────────────────────── */
-
-function TabIcon({ tab }: { tab: TabId }) {
-  const size = 18;
-  switch (tab) {
-    case 'timeline':
-      return (
-        <svg viewBox="0 0 16 16" width={size} height={size}>
-          <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.3"/>
-          <path d="M8 4v4l3 2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-        </svg>
-      );
-    case 'mission':
-      return (
-        <svg viewBox="0 0 16 16" width={size} height={size}>
-          <path d="M8 1l2 5h-1.5v7h-1V6H6z" fill="currentColor"/>
-          <path d="M5 13h6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-          <circle cx="4" cy="14" r="1" fill="currentColor" opacity="0.5"/>
-          <circle cx="12" cy="14" r="1" fill="currentColor" opacity="0.5"/>
-        </svg>
-      );
-    case 'intel':
-      return (
-        <svg viewBox="0 0 16 16" width={size} height={size}>
-          <path d="M2 3h12M2 7h12M2 11h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-      );
-    case 'filters':
-      return (
-        <svg viewBox="0 0 16 16" width={size} height={size}>
-          <path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-      );
-    case 'detail':
-      return (
-        <svg viewBox="0 0 16 16" width={size} height={size}>
-          <rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.3"/>
-          <path d="M5 6h6M5 9h4" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-        </svg>
-      );
   }
 }
 
@@ -293,7 +241,6 @@ export default function GlobeMobileSheet(props: Props) {
   const renderMissionContent = () => {
     if (!missionTrajectory || !telemetryRef) return null;
     return (
-      <div className="mobile-sheet-mission">
         <MissionCompact
           telemetryRef={telemetryRef}
           vehicle={missionTrajectory.vehicle}
@@ -302,24 +249,23 @@ export default function GlobeMobileSheet(props: Props) {
           vectorToggles={vectorToggles}
           onToggleVector={onToggleVector}
         />
-      </div>
     );
   };
 
   const renderIntelContent = () => (
-    <div className="mobile-sheet-intel">
-      <div className="mobile-sheet-section-title">
+    <>
+      <h2 className="mobile-sheet-title">
         {t('globe.intelFeed', locale)}
-        <span className="mobile-sheet-badge">{windowEvents.total}</span>
-      </div>
+        <span className="wb-count">{windowEvents.total}</span>
+      </h2>
       {windowEvents.total === 0 ? (
         <div className="mobile-sheet-empty">{t('globe.noEvents', locale)}</div>
       ) : (
-        <div className="mobile-sheet-event-list">
+        <>
           {windowEvents.days.map(day => (
-            <div key={day.day} className="mobile-sheet-event-day">
+            <div key={day.day}>
               {windowEvents.days.length > 1 && (
-                <h3 className="mobile-sheet-day-title">{formatDate(day.day, locale)}</h3>
+                <h3 className="mobile-sheet-sub">{formatDate(day.day, locale)}</h3>
               )}
               {day.events.map(ev => (
                 <MobileEventCard key={ev.id} event={ev} isActive={activeEventId === ev.id} />
@@ -329,31 +275,31 @@ export default function GlobeMobileSheet(props: Props) {
           {windowEvents.total > windowEvents.shown && (
             <div className="mobile-sheet-empty">{tf('globe.eventsShown', locale, { n: windowEvents.shown, total: windowEvents.total })}</div>
           )}
-        </div>
+        </>
       )}
-    </div>
+    </>
   );
 
   type LayerToggleKey = Parameters<typeof onToggleLayer>[0];
-  const MOBILE_LAYERS: { key: LayerToggleKey; label: TranslationKey; color: string; registryId?: string }[] = [
-    { key: 'groundTruth', label: 'globe.factCards', color: '#ffaa00' },
-    { key: 'nfz', label: 'globe.airspace', color: '#e74c3c', registryId: 'nfz' },
-    { key: 'gpsJam', label: 'globe.gpsJam', color: '#ff2244', registryId: 'gps-jamming' },
-    { key: 'internetBlackout', label: 'globe.internet', color: '#ff6644', registryId: 'internet-blackouts' },
-    { key: 'satellites', label: 'globe.satellites', color: '#00ffcc' },
-    { key: 'flights', label: 'globe.flights', color: '#00aaff' },
-    { key: 'ships', label: 'globe.ships', color: '#00ddaa' },
-    { key: 'quakes', label: 'globe.seismic', color: '#ff6644' },
-    { key: 'weather', label: 'globe.weather', color: '#88ccff' },
+  const MOBILE_LAYERS: { key: LayerToggleKey; label: TranslationKey; registryId?: string }[] = [
+    { key: 'groundTruth', label: 'globe.factCards' },
+    { key: 'nfz', label: 'globe.airspaceClosures', registryId: 'nfz' },
+    { key: 'gpsJam', label: 'globe.gpsJamming', registryId: 'gps-jamming' },
+    { key: 'internetBlackout', label: 'globe.internetBlackout', registryId: 'internet-blackouts' },
+    { key: 'satellites', label: 'globe.satellites' },
+    { key: 'flights', label: 'globe.flights' },
+    { key: 'ships', label: 'globe.ships' },
+    { key: 'quakes', label: 'globe.seismic' },
+    { key: 'weather', label: 'globe.weather' },
   ];
   const mobileLayerRows: { key: string; name: string; color: string; on: boolean; origin?: LayerOrigin; onToggle: () => void }[] = [
     ...MOBILE_LAYERS
       .filter(l => (!offeredLayers || offeredLayers.has(l.key)) && (!l.registryId || !scopedLayerIds || scopedLayerIds.includes(l.registryId)))
-      .map(l => ({ key: l.key, name: t(l.label, locale), color: l.color, on: layers[l.key], origin: layerOrigin(l.key), onToggle: () => onToggleLayer(l.key) })),
+      .map(l => ({ key: l.key, name: t(l.label, locale), color: GLOBE_LAYER_COLORS[l.key], on: layers[l.key], origin: layerOrigin(l.key), onToggle: () => onToggleLayer(l.key) })),
     ...extraLayers.map(l => ({
       key: l.id,
       name: l.label.startsWith('layers.') ? t(l.label as TranslationKey, locale) : l.label,
-      color: l.id === 'gdacs-alerts' ? '#ff9100' : l.id === 'deepstate-frontline' ? '#c62828' : '#4fc3f7',
+      color: (LAYER_COLORS as Record<string, string>)[l.id] ?? REFERENCE_LAYER_COLOR,
       on: l.on,
       origin: layerOrigin(l.id, l.snapshotDate),
       onToggle: () => onToggleExtraLayer?.(l.id),
@@ -361,85 +307,60 @@ export default function GlobeMobileSheet(props: Props) {
   ];
 
   const renderFiltersContent = () => (
-    <div className="mobile-sheet-filters">
-      <div className="mobile-sheet-section-title">{t('globe.categoryFilters', locale)}</div>
+    <>
+      <h2 className="mobile-sheet-title">{t('globe.categoryFilters', locale)}</h2>
       {familyGroups.map(g => (
-        <div key={g.family} className="mobile-sheet-layer-group" role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family}>
+        <div key={g.family} role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family}>
           {familyGroups.length > 1 && (
-            <div className="mobile-sheet-layer-group-title" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}`, locale)}</div>
+            <div className="mobile-sheet-sub" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}`, locale)}</div>
           )}
-          <div className="mobile-sheet-filter-grid">
-            {g.cats.map(c => (
-              <button
-                key={c.id}
-                className={`mobile-sheet-filter-btn${activeFilters.has(c.id) ? ' active' : ''}`}
-                onClick={() => onToggleFilter(c.id)}
-                aria-pressed={activeFilters.has(c.id)}
-                data-cat={c.id}
-              >
-                <span className="mobile-sheet-fdot" style={{ background: c.color }} />
-                {c.label}
-                {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
-                  <span className="mobile-sheet-filter-count">{pointCounts[c.id]}</span>
-                )}
-              </button>
-            ))}
-          </div>
+          {g.cats.map(c => (
+            <button
+              key={c.id}
+              type="button"
+              className={`map-layer-item${activeFilters.has(c.id) ? ' active' : ''}`}
+              onClick={() => onToggleFilter(c.id)}
+              aria-pressed={activeFilters.has(c.id)}
+              data-cat={c.id}
+            >
+              <span className="map-layer-dot" style={{ background: activeFilters.has(c.id) ? c.color : 'transparent', borderColor: c.color }} />
+              <span className="map-layer-text">{c.label}</span>
+              {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
+                <span className="map-layer-count">{pointCounts[c.id]}</span>
+              )}
+            </button>
+          ))}
         </div>
       ))}
 
-      {sensorLooks && (<>
-      <div className="mobile-sheet-section-title" style={{ marginTop: 16 }}>{t('globe.visualMode', locale)}</div>
-      <div className="mobile-sheet-mode-row">
-        {VISUAL_MODES.map(m => (
-          <button
-            key={m.id}
-            className={`mobile-sheet-mode-btn${visualMode === m.id ? ' active' : ''}`}
-            onClick={() => onVisualMode(m.id)}
-          >
-            {t(m.label as any, locale)}
-          </button>
-        ))}
-      </div>
-      </>)}
-
-      <div className="mobile-sheet-section-title" style={{ marginTop: 16 }}>{t('globe.intelLayers', locale)}</div>
+      <h2 className="mobile-sheet-title">{t('globe.intelLayers', locale)}</h2>
       {sources && sources.length > 0 && (
-        <div className="mobile-sheet-sources" data-testid="mobile-source-status">
+        <div data-testid="mobile-source-status">
           <SourceStatusSummary items={sources} />
         </div>
       )}
-      {groupLayers(mobileLayerRows, r => r.key).map(g => {
-        const openRow = g.rows.find(r => r.key === info.open);
-        return (
-          <div key={g.group} className="mobile-sheet-layer-group" role="group" aria-labelledby={`${uid}-group-${g.group}`} data-group={g.group}>
-            <LayerGroupHeading group={g.group} id={`${uid}-group-${g.group}`} className="mobile-sheet-layer-group-title" />
-            <div className="mobile-sheet-filter-grid">
-              {g.rows.map(r => (
-                <div key={r.key} className="mobile-sheet-layer-cell">
-                  <button
-                    className={`mobile-sheet-filter-btn${r.on ? ' active' : ''}`}
-                    onClick={r.onToggle}
-                    aria-pressed={r.on}
-                    data-layer={r.key}
-                  >
-                    <span className="mobile-sheet-fdot" style={{ background: r.color }} />
-                    <span className="mobile-sheet-layer-name">
-                      {r.name}
-                      <LayerDate origin={r.origin} className="mobile-sheet-layer-date" />
-                    </span>
-                  </button>
-                  {r.origin && (
-                    <LayerInfoButton name={r.name} open={info.open === r.key} onToggle={() => info.toggle(r.key)} controls={`${uid}-info-${r.key}`} />
-                  )}
-                </div>
-              ))}
-            </div>
-            {openRow?.origin && <LayerInfoNote id={`${uid}-info-${openRow.key}`} origin={openRow.origin} />}
+      {groupLayers(mobileLayerRows, r => r.key).map(g => (
+        <div key={g.group} role="group" aria-labelledby={`${uid}-group-${g.group}`} data-group={g.group}>
+          <LayerGroupHeading group={g.group} id={`${uid}-group-${g.group}`} className="mobile-sheet-sub" />
+          {g.rows.map(r => (
+            <LayerRow key={r.key} id={r.key} name={r.name} color={r.color} on={r.on} onToggle={r.onToggle} origin={r.origin} infoOpen={info.open === r.key} onInfo={() => info.toggle(r.key)} />
+          ))}
+        </div>
+      ))}
+
+      {sensorLooks && (
+        <>
+          <h2 className="mobile-sheet-title">{t('globe.visualMode', locale)}</h2>
+          <div className="globe-choices">
+            {VISUAL_MODES.map(m => (
+              <button key={m.id} type="button" className="wb-pill" onClick={() => onVisualMode(m.id)} aria-pressed={visualMode === m.id}>
+                {visualModeName(m.id, locale)}
+              </button>
+            ))}
           </div>
-        );
-      })}
-    </div>
+        </>
+      )}
+    </>
   );
 
   const renderDetailContent = () => detail ?? null;
@@ -472,15 +393,6 @@ export default function GlobeMobileSheet(props: Props) {
     transform: `translateY(${currentY}px)`,
     transition: isAnimating ? 'transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)' : 'none',
     zIndex: 200,
-    display: 'flex',
-    flexDirection: 'column',
-    background: 'rgba(10, 11, 14, 0.95)',
-    backdropFilter: 'blur(12px)',
-    WebkitBackdropFilter: 'blur(12px)',
-    borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-    borderRadius: '12px 12px 0 0',
-    touchAction: 'none',
-    willChange: 'transform',
   };
 
   return (
@@ -503,19 +415,18 @@ export default function GlobeMobileSheet(props: Props) {
       {/* Tab bar */}
       <div className="mobile-sheet-tabs">
         {onShareView && (
-          <ShareViewButton buildUrl={onShareView} trigger={shareTrigger} compact className="mobile-sheet-share" />
+          <ShareViewButton buildUrl={onShareView} trigger={shareTrigger} compact className="mobile-sheet-share wb-pill wb-pill--icon" />
         )}
         {tabs.map(tab => (
           <button
             key={tab}
-            className={`mobile-sheet-tab${activeTab === tab ? ' active' : ''}`}
+            type="button"
+            className="mobile-sheet-tab"
             onClick={() => handleTabClick(tab)}
+            aria-pressed={activeTab === tab}
           >
-            <TabIcon tab={tab} />
-            <span className="mobile-sheet-tab-label">{tabLabels[tab]}</span>
-            {tab === 'intel' && windowEvents.total > 0 && (
-              <span className="mobile-sheet-tab-badge">{windowEvents.total}</span>
-            )}
+            {tabLabels[tab]}
+            {tab === 'intel' && windowEvents.total > 0 && <span className="wb-count">{windowEvents.total}</span>}
           </button>
         ))}
       </div>
@@ -548,9 +459,9 @@ function MissionCompact({
 }) {
   const locale = useLocale();
   const phaseRef = useRef<HTMLSpanElement>(null);
-  const altRef = useRef<HTMLSpanElement>(null);
-  const velRef = useRef<HTMLSpanElement>(null);
-  const moonDistRef = useRef<HTMLSpanElement>(null);
+  const altRef = useRef<HTMLElement>(null);
+  const velRef = useRef<HTMLElement>(null);
+  const moonDistRef = useRef<HTMLElement>(null);
   const rafRef = useRef<number>(0);
 
   useEffect(() => {
@@ -567,56 +478,37 @@ function MissionCompact({
   }, [telemetryRef]);
 
   return (
-    <div className="mobile-mission-compact">
+    <>
       <div className="mobile-mission-header">
-        <div className="mobile-mission-vehicle">{vehicle}</div>
-        <div className="mobile-mission-phase">
-          <span className="mobile-mission-phase-dot" />
-          <span ref={phaseRef}>{t('globe.preLaunch', locale)}</span>
-        </div>
+        <span className="mission-name">{vehicle}</span>
+        <span ref={phaseRef} className="mission-note">{t('globe.preLaunch', locale)}</span>
         {onTrackSpacecraft && (
-          <button className="mobile-mission-track-btn" onClick={onTrackSpacecraft}>
-            {t('globe.track', locale)}
-          </button>
+          <button type="button" className="wb-pill" onClick={onTrackSpacecraft}>{t('globe.track', locale)}</button>
         )}
       </div>
-      <div className="mobile-mission-telemetry">
-        <div className="mobile-mission-metric">
-          <span className="mobile-mission-metric-label" style={{ color: '#60a5fa' }}>ALT</span>
-          <span ref={altRef} className="mobile-mission-metric-value">0 km</span>
-        </div>
-        <div className="mobile-mission-metric">
-          <span className="mobile-mission-metric-label" style={{ color: '#00ffaa' }}>VEL</span>
-          <span ref={velRef} className="mobile-mission-metric-value">0 m/s</span>
-        </div>
-        <div className="mobile-mission-metric">
-          <span className="mobile-mission-metric-label" style={{ color: '#a78bfa' }}>MOON</span>
-          <span ref={moonDistRef} className="mobile-mission-metric-value">0 km</span>
-        </div>
-      </div>
+      <dl className="mobile-mission-figures">
+        <div><dt>{t('globe.altitude', locale)}</dt><dd ref={altRef}>0 km</dd></div>
+        <div><dt>{t('globe.velocity', locale)}</dt><dd ref={velRef}>0 m/s</dd></div>
+        <div><dt>{t('globe.moonDistance', locale)}</dt><dd ref={moonDistRef}>0 km</dd></div>
+      </dl>
       {vectorToggles && onToggleVector && (
-        <div className="mobile-mission-vectors">
-          <div className="mobile-sheet-section-title" style={{ marginTop: 12 }}>{t('globe.vectors', locale)}</div>
-          <div className="mobile-sheet-filter-grid">
-            {([
-              { key: 'velocity' as const, label: 'globe.velocity' as const, color: '#00ffaa' },
-              { key: 'gravityEarth' as const, label: 'globe.earthGravity' as const, color: '#ff9500' },
-              { key: 'gravityMoon' as const, label: 'globe.moonGravity' as const, color: '#bf7fff' },
-              { key: 'thrust' as const, label: 'globe.thrust' as const, color: '#ff3333' },
-            ]).map(v => (
-              <button
-                key={v.key}
-                className={`mobile-sheet-filter-btn${vectorToggles[v.key] ? ' active' : ''}`}
-                onClick={() => onToggleVector(v.key)}
-              >
-                <span className="mobile-sheet-fdot" style={{ background: v.color }} />
-                {t(v.label as any, locale)}
-              </button>
-            ))}
-          </div>
-        </div>
+        <>
+          <h2 className="mobile-sheet-title">{t('globe.vectors', locale)}</h2>
+          {VECTORS.map(v => (
+            <button
+              key={v.key}
+              type="button"
+              className={`map-layer-item${vectorToggles[v.key] ? ' active' : ''}`}
+              onClick={() => onToggleVector(v.key)}
+              aria-pressed={vectorToggles[v.key]}
+            >
+              <span className="map-layer-dot" style={{ background: vectorToggles[v.key] ? VECTOR_COLORS[v.key] : 'transparent', borderColor: VECTOR_COLORS[v.key] }} />
+              <span className="map-layer-text">{t(v.label, locale)}</span>
+            </button>
+          ))}
+        </>
       )}
-    </div>
+    </>
   );
 }
 
@@ -640,7 +532,7 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
             src={thumb}
             alt=""
             width={60}
-            height={60}
+            height={44}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
@@ -659,13 +551,13 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
         <div className="mobile-event-detail">
           <p>{event.detail}</p>
           {event.sources && event.sources.length > 0 && (
-            <div className="mobile-event-sources">
+            <div className="map-event-sources">
               {event.sources.map((src, i) => (
                 <span key={i} className={`source-chip t${src.tier}`}>
                   {src.url ? (
                     <a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a>
                   ) : src.name}
-                  <span className="mobile-event-tier">T{src.tier}</span>
+                  <span className="map-event-tier">T{src.tier}</span>
                 </span>
               ))}
             </div>
@@ -681,7 +573,7 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
 function formatDistanceCompact(km: number): string {
   if (km < 1) return `${(km * 1000).toFixed(0)} m`;
   if (km < 1000) return `${km.toFixed(0)} km`;
-  return `${(km / 1000).toFixed(1)}K km`;
+  return `${Math.round(km).toLocaleString('en-US')} km`;
 }
 
 function formatVelocityCompact(kmS: number): string {

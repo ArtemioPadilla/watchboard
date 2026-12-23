@@ -14,6 +14,7 @@ import {
   interpolateVelocityAtOffset,
   type VectorSet,
 } from './mission-vectors';
+import { VECTOR_COLORS } from '../../../lib/layer-colors';
 // Arrow scaling uses camera distance directly (not spacecraft-scale)
 
 export interface VectorToggles {
@@ -43,10 +44,10 @@ interface VectorConfig {
 // Arrow length = minLen + normalized * (maxLen - minLen)
 // minLen = 3× ship scale (always visible), maxLen = multiplier × ship scale
 const VECTOR_CONFIGS: VectorConfig[] = [
-  { key: 'velocity', color: '#00ffaa', width: 14, lengthMultiplier: 10, maxMagnitude: 11000 },    // cyan-green (distinct from trajectory blue)
-  { key: 'gravityEarth', color: '#ff9500', width: 12, lengthMultiplier: 8, maxMagnitude: 10 },    // bright orange
-  { key: 'gravityMoon', color: '#bf7fff', width: 12, lengthMultiplier: 8, maxMagnitude: 1.6 },    // bright purple
-  { key: 'thrust', color: '#ff3333', width: 16, lengthMultiplier: 12, maxMagnitude: 10 },          // bright red, thickest
+  { key: 'velocity', color: VECTOR_COLORS.velocity, width: 14, lengthMultiplier: 10, maxMagnitude: 11000 },    // cyan-green (distinct from trajectory blue)
+  { key: 'gravityEarth', color: VECTOR_COLORS.gravityEarth, width: 12, lengthMultiplier: 8, maxMagnitude: 10 },    // bright orange
+  { key: 'gravityMoon', color: VECTOR_COLORS.gravityMoon, width: 12, lengthMultiplier: 8, maxMagnitude: 1.6 },    // bright purple
+  { key: 'thrust', color: VECTOR_COLORS.thrust, width: 16, lengthMultiplier: 12, maxMagnitude: 10 },          // bright red, thickest
 ];
 
 const THRUST_DT = 30;

@@ -58,17 +58,6 @@ function useMission(url: string | undefined): MissionState {
   return state;
 }
 
-const STATUS_STYLE = {
-  position: 'fixed',
-  inset: 0,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  color: 'var(--text-muted, #9498a8)',
-  fontFamily: "'JetBrains Mono', monospace",
-  fontSize: '0.75rem',
-} as const;
-
 export default function CesiumGlobeLoader({ dataUrl, missionUrl, ...rest }: Props) {
   const locale = useLocale();
   const { data, error } = useTrackerData(dataUrl ?? `/api/data/${rest.trackerSlug}.json`);
@@ -81,14 +70,14 @@ export default function CesiumGlobeLoader({ dataUrl, missionUrl, ...rest }: Prop
   );
 
   if (failed) {
-    return <div role="alert" style={STATUS_STYLE} data-testid="globe-load-error">{t('trackerData.loadError', locale)}</div>;
+    return <div role="alert" className="globe-status" data-testid="globe-load-error">{t('trackerData.loadError', locale)}</div>;
   }
   if (!data || !merged || !mission.done) {
-    return <div role="status" style={STATUS_STYLE} data-testid="globe-loading">{t('mobile.loadingGlobe', locale)}</div>;
+    return <div role="status" className="globe-status" data-testid="globe-loading">{t('mobile.loadingGlobe', locale)}</div>;
   }
   return (
     <AlsoInContext.Provider value={data.alsoIn}>
-      <Suspense fallback={<div role="status" style={STATUS_STYLE}>{t('mobile.loadingGlobe', locale)}</div>}>
+      <Suspense fallback={<div role="status" className="globe-status">{t('mobile.loadingGlobe', locale)}</div>}>
         <CesiumGlobe
           {...rest}
           categories={merged.categories}

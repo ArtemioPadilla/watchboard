@@ -66,9 +66,20 @@ describe('globe layers by profile', () => {
     const gaza = offeredGlobeLayers(conflict, ['flights', 'satellites']);
     expect(gaza.has('nfz')).toBe(false);
     expect(gaza.has('gpsJam')).toBe(false);
-    // gaza-war used to open with Iran's March airspace closures on.
-    expect(defaultGlobeLayers(conflict, gaza).nfz).toBe(false);
-    expect(defaultGlobeLayers(conflict, offeredGlobeLayers(conflict, IRAN_SCOPE)).nfz).toBe(true);
+  });
+
+  it('opens a conflict globe without satellites or the dated snapshots, one press away in the panel', () => {
+    const conflict = profileFeatures('conflict');
+    const offered = offeredGlobeLayers(conflict, IRAN_SCOPE);
+    const opening = defaultGlobeLayers(conflict, offered);
+    for (const k of ['satellites', 'nfz', 'gpsJam', 'internetBlackout'] as const) {
+      expect(offered.has(k)).toBe(true);
+      expect(opening[k]).toBe(false);
+    }
+    expect(opening.flights).toBe(true);
+    expect(opening.groundTruth).toBe(true);
+    // A shared link that names one still opens with it.
+    expect(initialGlobeLayers(conflict, offered, ['nfz']).nfz).toBe(true);
   });
 
   it('opens a neutral globe with no traffic, no Fact Cards and nothing to offer of either', () => {

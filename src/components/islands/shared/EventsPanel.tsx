@@ -13,8 +13,8 @@ import { CONFIDENCE_COLORS } from '../../../lib/layer-colors';
  * The events panel of the 2D map and of the globe (plan F5). They were two
  * copies that had drifted apart: the map's showed four fixed event types in
  * English and every other one grey, both listed only the window's last day,
- * and a card opened only on a mouse click. One component now, styled by the
- * prefix of each view's existing classes (`map-events-*`, `globe-events-*`).
+ * and a card opened only on a mouse click. One component now, with one set of
+ * classes (`map-event*`); each view places its toggle and its panel.
  *
  * - Lists the whole time window, newest day first, under day headings
  *   (`eventsInWindow`, at most EVENTS_LIST_MAX with a count of the rest).
@@ -89,17 +89,17 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
       <button
         ref={toggleRef}
         type="button"
-        className={`${p}-events-toggle${p === 'map' ? ' wb-pill wb-pill--over' : ''}`}
+        className={`${p}-events-toggle wb-pill wb-pill--over`}
         onClick={onToggle}
         aria-expanded={false}
         data-testid={p === 'globe' ? 'globe-intel-toggle' : 'map-events-toggle'}
       >
-        <span className={`${p}-events-toggle-icon`} aria-hidden="true">&#9776;</span>
+        <span className="map-events-toggle-icon" aria-hidden="true">&#9776;</span>
         {p === 'globe'
-          ? <span className="globe-events-toggle-label">{t('globe.intel', locale)}</span>
+          ? <span>{t('globe.intel', locale)}</span>
           : <span className="sr-only">{t('a11y.openEventsPanel', locale)}</span>}
         {list.total > 0 && (
-          <span className={`${p}-events-toggle-badge${p === 'map' ? ' wb-count' : ''}`}>{list.total}</span>
+          <span className="wb-count">{list.total}</span>
         )}
       </button>
     );
@@ -109,7 +109,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
 
   return (
     <section
-      className={`${p}-events-panel${p === 'map' ? ' wb-panel' : ''}`}
+      className={`${p}-events-panel wb-panel`}
       aria-labelledby={`${uid}-title`}
       data-testid="events-panel"
       onKeyDown={e => {
@@ -119,28 +119,28 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
         }
       }}
     >
-      <div className={`${p}-events-header`}>
+      <div className="map-events-header">
         <div>
-          <h2 id={`${uid}-title`} ref={headingRef} tabIndex={-1} className={`${p}-events-title`}>
+          <h2 id={`${uid}-title`} ref={headingRef} tabIndex={-1} className="map-events-title">
             {t('globe.intelFeed', locale)}
           </h2>
-          <div className={`${p}-events-date`}>
+          <div className="map-events-date">
             {formatDateRange(win.start, win.end, locale)}
           </div>
         </div>
-        <button type="button" className={`${p}-events-close`} onClick={onToggle} aria-label={t('a11y.closeEventsPanel', locale)}>
+        <button type="button" className="map-events-close" onClick={onToggle} aria-label={t('a11y.closeEventsPanel', locale)}>
           &times;
         </button>
       </div>
 
-      <div className={`${p}-events-list`}>
+      <div className="map-events-list">
         {list.total === 0 ? (
-          <div className={`${p}-events-empty`}>{t('globe.noEvents', locale)}</div>
+          <div className="map-events-empty">{t('globe.noEvents', locale)}</div>
         ) : (
           list.days.map(day => (
             <Fragment key={day.day}>
               {list.days.length > 1 && (
-                <h3 className={`${p}-events-day`}>{formatDate(day.day, locale)}</h3>
+                <h3 className="map-events-day">{formatDate(day.day, locale)}</h3>
               )}
               {day.events.map(ev => {
                 const isExpanded = expandedId === ev.id;
@@ -152,17 +152,17 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                   <div
                     key={ev.id}
                     ref={isActive ? activeRef : undefined}
-                    className={`${p}-event-card${isActive ? ' cinematic-highlight' : ''}`}
+                    className={`map-event-card${isActive ? ' is-active' : ''}`}
                   >
                     <div
-                      className={`${p}-event-card-header`}
+                      className="map-event-card-header"
                       // The whole header opens the card for a pointer; the
                       // title's button is the keyboard's way in.
                       onClick={e => { if (!(e.target as Element).closest('button, a')) toggleCard(ev); }}
                       style={ev.confidence === 'low' ? { opacity: 0.6 } : undefined}
                     >
                       <span
-                        className={`${p}-event-type-badge`}
+                        className="map-event-type-badge"
                         style={{ color: eventGroupColor(eventTypeGroupId(ev.type)) }}
                         title={badge.title}
                         data-type-id={badge.id}
@@ -171,15 +171,15 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                       </span>
                       {ev.confidence && (
                         <span
-                          className={`${p}-event-confidence-dot`}
+                          className="map-event-confidence-dot"
                           style={{ background: CONFIDENCE_COLORS[ev.confidence] }}
                           title={`${t('selection.confidence', locale)}: ${t(confidenceKey(ev.confidence), locale)}`}
                         />
                       )}
-                      <h4 className={`${p}-event-title`}>
+                      <h4 className="map-event-title">
                         <button
                           type="button"
-                          className={`${p}-event-toggle`}
+                          className="map-event-toggle"
                           aria-expanded={isExpanded}
                           aria-controls={isExpanded ? detailId : undefined}
                           onClick={() => toggleCard(ev)}
@@ -188,26 +188,26 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                         </button>
                       </h4>
                       {ev.weaponTypes && ev.weaponTypes.length > 0 && (
-                        <span className={`${p}-event-weapon-badges`}>
+                        <span className="map-event-weapon-badges">
                           {ev.weaponTypes.map(wt => (
                             <span
                               key={wt}
-                              className={`${p}-event-weapon-badge`}
+                              className="map-event-weapon-badge"
                               style={{ color: weaponColorHex(wt), borderColor: weaponColorHex(wt) }}
                             >
-                              {wt.toUpperCase()}
+                              {wt}
                             </span>
                           ))}
                         </span>
                       )}
-                      <span className={`${p}-event-expand`} aria-hidden="true">{isExpanded ? '\u2212' : '+'}</span>
+                      <span className="map-event-expand" aria-hidden="true">{isExpanded ? '\u2212' : '+'}</span>
                     </div>
 
                     {isExpanded && (
-                      <div id={detailId} className={`${p}-event-detail`}>
-                        <p className={`${p}-event-body`}>{ev.detail}</p>
+                      <div id={detailId} className="map-event-detail">
+                        <p className="map-event-body">{ev.detail}</p>
 
-                        <div className={`${p}-event-sources`}>
+                        <div className="map-event-sources">
                           {ev.sources.map((src, i) => (
                             <span key={i} className={`source-chip t${src.tier}`}>
                               {src.url ? (
@@ -215,26 +215,26 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                               ) : (
                                 src.name
                               )}
-                              <span className={`${p}-event-tier`}>T{src.tier}</span>
+                              <span className="map-event-tier">T{src.tier}</span>
                               {src.pole && (
-                                <span className={`${p}-event-pole`}>{POLE_LABELS[src.pole] || src.pole}</span>
+                                <span className="map-event-pole">{POLE_LABELS[src.pole] || src.pole}</span>
                               )}
                             </span>
                           ))}
                         </div>
 
                         {media.length > 0 && (
-                          <div className={`${p}-event-media`}>
+                          <div className="map-event-media">
                             {media.map((m, i) => (
-                              <a key={i} href={m.url} target="_blank" rel="noopener noreferrer" className={`${p}-event-media-link`}>
+                              <a key={i} href={m.url} target="_blank" rel="noopener noreferrer" className="map-event-media-link">
                                 {m.thumbnail ? (
                                   <span style={{ position: 'relative', display: 'inline-block', lineHeight: 0 }}>
                                     <img
                                       src={sizedThumbnail(m.thumbnail, SMALL_THUMB_WIDTH)}
                                       alt={m.caption || ''}
-                                      className={`${p}-event-thumb`}
+                                      className="map-event-thumb"
                                       width={60}
-                                      height={p === 'globe' ? 60 : 40}
+                                      height={40}
                                       loading="lazy"
                                       decoding="async"
                                       referrerPolicy="no-referrer"
@@ -250,9 +250,9 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                                     )}
                                   </span>
                                 ) : m.type === 'video' ? (
-                                  <span className={`${p}-event-video-icon`}>&#9654; {t('events.video', locale)}</span>
+                                  <span className="map-event-video-icon">&#9654; {t('events.video', locale)}</span>
                                 ) : (
-                                  <span className={`${p}-event-article-icon`}>&#128196; {m.source || t('events.article', locale)}</span>
+                                  <span className="map-event-article-icon">&#128196; {m.source || t('events.article', locale)}</span>
                                 )}
                               </a>
                             ))}
@@ -267,7 +267,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
           ))
         )}
         {list.total > list.shown && (
-          <div className={`${p}-events-more`}>{tf('globe.eventsShown', locale, { n: list.shown, total: list.total })}</div>
+          <div className="map-events-more">{tf('globe.eventsShown', locale, { n: list.shown, total: list.total })}</div>
         )}
       </div>
     </section>

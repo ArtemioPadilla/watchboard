@@ -5,6 +5,9 @@ import {
   Cartesian3,
 } from 'cesium';
 import type { VisualMode } from './cesium-shaders';
+import { t } from '../../../i18n/translations';
+import { useLocale } from '../../../i18n/useLocale';
+import { visualModeName } from './globe-choices';
 import SourceStatusSummary, { type SourceStatusItem } from '../shared/SourceStatusChip';
 
 interface Props {
@@ -102,20 +105,17 @@ const HUD_INTERVAL_MS = 250;
 
 /** Format distance for scale bar */
 function formatDistance(meters: number): string {
-  if (meters >= 1000000) return `${(meters / 1000000).toFixed(0)}K km`;
+  if (meters >= 1000000) return `${(meters / 1000).toLocaleString('en-US')} km`;
   if (meters >= 1000) return `${(meters / 1000).toFixed(0)} km`;
   return `${meters.toFixed(0)} m`;
 }
 
-const VISUAL_MODE_LABELS: Record<VisualMode, string> = {
-  normal: 'NORMAL',
-  crt: 'CRT',
-  nvg: 'NVG',
-  thermal: 'FLIR',
-  panoptic: 'PANOPTIC',
-};
+/** Camera height: metres near the ground, kilometres above. */
+function formatAltitude(m: number): string {
+  return m >= 10_000 ? `${Math.round(m / 1000).toLocaleString('en-US')} km` : `${m.toLocaleString('en-US')} m`;
+}
 
-/** Military-grade HUD overlay — MGRS, GSD, NIIRS, sun elevation, classification banner */
+/** What the globe reads out over itself: sensor look, time, scale and, when asked for, coordinates. */
 export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, currentDate, hudMode, hideBottomLeftHud, hideTopRightHud, showCoords = false, sources = [] }: Props) {
   const [hudData, setHudData] = useState({
     mgrs: '',
@@ -130,6 +130,7 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
     scaleWidth: 0,
   });
   const rafRef = useRef<number>(0);
+  const locale = useLocale();
 
   useEffect(() => {
     if (!viewer || !visible || viewer.isDestroyed()) {
@@ -222,19 +223,13 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
 
   if (!visible) return null;
 
-  const altStr = hudData.altitude >= 1000000
-    ? `${Math.round(hudData.altitude)}M`
-    : hudData.altitude >= 1000
-      ? `${Math.round(hudData.altitude)}M`
-      : `${hudData.altitude}M`;
-
   return (
     <div className="hud-overlay">
       {/* Top-left — the sensor look (military only), named only when one is
           on: "NORMAL" sat over the toolbar and the labels saying nothing. */}
       {hudMode !== 'civilian' && visualMode !== 'normal' && (
         <div className="hud-top-left">
-          <div className="hud-mode-label">{VISUAL_MODE_LABELS[visualMode]}</div>
+          <div className="hud-mode-label">{visualModeName(visualMode, locale)}</div>
         </div>
       )}
 
@@ -242,9 +237,7 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
       {!hideTopRightHud && (
         <div className="hud-top-right">
           {sources.length > 0 && <SourceStatusSummary items={sources} className="hud-sources" />}
-          <div className="hud-rec">
-            {hudData.recTime}
-          </div>
+          <div>{hudData.recTime}</div>
         </div>
       )}
 
@@ -252,14 +245,14 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
       {showCoords && hudMode !== 'civilian' && !hideBottomLeftHud && (
         <div className="hud-bottom-left">
           <div className="hud-mgrs">{hudData.mgrs}</div>
-          <div className="hud-coords">{hudData.latDms} {hudData.lonDms}</div>
+          <div>{hudData.latDms} {hudData.lonDms}</div>
         </div>
       )}
 
       {/* Bottom-right — altitude + sun (with the coordinates, off by default) */}
       {showCoords && (
         <div className="hud-bottom-right">
-          <div className="hud-alt">ALT: {altStr} SUN: {hudData.sunElevation.toFixed(1)}°</div>
+          {t('globe.cameraHeight', locale)} {formatAltitude(hudData.altitude)} · {t('globe.sunHeight', locale)} {hudData.sunElevation.toFixed(1)}°
         </div>
       )}
 
@@ -267,7 +260,7 @@ export default function CesiumHud({ viewer, visible, visualMode, simTimeRef, cur
       {hudData.scaleDistance && (
         <div className="hud-scale-bar">
           <div className="hud-scale-line" style={{ width: hudData.scaleWidth + 'px' }} />
-          <div className="hud-scale-label">{hudData.scaleDistance}</div>
+          <div>{hudData.scaleDistance}</div>
         </div>
       )}
     </div>

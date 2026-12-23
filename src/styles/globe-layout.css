@@ -119,408 +119,45 @@
   }
 }
 
-/* ══════════════════════════════════════════════
-   Mobile Bottom Sheet — Swipeable panel styles
-   ══════════════════════════════════════════════ */
+/* ── The sheet on phones ── */
+.globe-mobile-sheet { display: flex; flex-direction: column; border: 1px solid var(--border-light); border-width: 1px 0 0; border-radius: var(--radius-panel) var(--radius-panel) 0 0; background: var(--panel-solid); color: var(--text-primary); font-family: var(--font-text); touch-action: none; will-change: transform; }
+.mobile-sheet-drag-area { display: flex; justify-content: center; padding: 8px 0 4px; cursor: grab; touch-action: none; }
+.mobile-sheet-drag-handle { width: 32px; height: 4px; border-radius: 2px; background: var(--border-light); }
 
-/* ── Drag area + handle ── */
-.mobile-sheet-drag-area {
-  display: flex;
-  justify-content: center;
-  padding: 8px 0 4px;
-  cursor: grab;
-  touch-action: none;
-}
+/* Its tabs: names, the one on screen underlined, as in the site's menus. */
+.mobile-sheet-tabs { display: flex; flex-shrink: 0; align-items: stretch; padding: 0 4px; border-bottom: 1px solid var(--border); }
+.mobile-sheet-tab { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 4px; min-width: 0; height: 44px; padding: 0 6px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-secondary); font: 500 var(--size-control)/1 var(--font-text); white-space: nowrap; cursor: pointer; }
+.mobile-sheet-tab[aria-pressed='true'] { border-bottom-color: var(--here); color: var(--text-primary); }
+.mobile-sheet-share { align-self: center; }
 
-.mobile-sheet-drag-handle {
-  width: 32px;
-  height: 4px;
-  border-radius: 2px;
-  background: #333;
-}
+.mobile-sheet-content { flex: 1; min-height: 0; padding: 10px 12px 24px; overflow: hidden auto; -webkit-overflow-scrolling: touch; }
+.mobile-sheet-timeline { width: 100%; }
+/* The sheet is the panel: the bar needs no second one inside it. */
+.mobile-sheet-timeline .utl-bar[data-context='3d'] { padding: 0; border: 0; border-radius: 0; background: none; }
+.mobile-sheet-timeline .utl-controls { flex-wrap: wrap; row-gap: 8px; }
+.mobile-sheet-timeline .utl-current-date { font-size: 1.0625rem; }
+.mobile-sheet-title { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font: 600 var(--size-title)/1.25 var(--font-title); }
+.mobile-sheet-title ~ .mobile-sheet-title { margin-top: 18px; }
+.mobile-sheet-empty { padding: 20px 0; text-align: center; color: var(--text-secondary); font-size: var(--size-control); }
+.mobile-sheet-sub { margin: 10px 0 6px; font-size: var(--size-note); font-weight: 600; color: var(--text-secondary); }
+.globe-mobile-sheet .wb-pill { min-height: 40px; }
+.globe-mobile-sheet .map-layer-item { min-height: 44px; }
+.globe-mobile-sheet .layer-info-btn { width: 32px; height: 32px; }
 
-/* ── Tab bar ── */
-.mobile-sheet-tabs {
-  display: flex;
-  flex-direction: row;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0 4px;
-  flex-shrink: 0;
-}
+/* An event: its picture or its colour, its title, and the rest on a press. */
+.mobile-event-card { margin-bottom: 6px; border: 1px solid var(--border); border-radius: var(--radius-panel); overflow: hidden; }
+.mobile-event-card.active { border-color: var(--border-light); background: var(--fill-hover); }
+.mobile-event-card-header { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; background: none; color: inherit; font: 500 var(--size-control)/1.35 var(--font-text); text-align: left; cursor: pointer; }
+.mobile-event-card-thumb { flex: none; width: 60px; height: 44px; border-radius: 4px; object-fit: cover; }
+.mobile-event-type-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.mobile-event-title { flex: 1; min-width: 0; }
+.mobile-event-expand { flex: none; width: 20px; color: var(--text-secondary); text-align: center; }
+.mobile-event-detail { padding: 0 10px 10px; color: var(--text-secondary); font-size: var(--size-control); line-height: 1.55; }
+.mobile-event-detail p { margin: 0 0 8px; }
 
-.mobile-sheet-tab {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  height: 44px;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--text-muted, #8b8fa2); /* #6b7280 was 3.8:1 on the sheet (A11Y-05) */
-  font-size: 12px;
-  font-family: 'DM Mono', 'JetBrains Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  padding: 0 4px;
-  transition: color 0.2s, border-color 0.2s;
-  position: relative;
-}
-
-.mobile-sheet-tab.active {
-  color: var(--accent-blue, #3498db);
-  border-bottom-color: var(--accent-blue, #3498db);
-}
-
-.mobile-sheet-tab-label {
-  font-size: 12px;
-  line-height: 1;
-}
-
-.mobile-sheet-tab-badge {
-  position: absolute;
-  top: 4px;
-  right: calc(50% - 16px);
-  min-width: 14px;
-  height: 14px;
-  border-radius: 7px;
-  background: var(--accent-red, #e74c3c);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 3px;
-  line-height: 1;
-}
-
-/* ── Content area ── */
-.mobile-sheet-content {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  padding: 8px 12px 24px;
-  min-height: 0;
-}
-
-/* ── Timeline tab ── */
-.mobile-sheet-timeline {
-  /* The UnifiedTimelineBar is rendered inside; give it room */
-  width: 100%;
-}
-
-/* ── Section titles ── */
-.mobile-sheet-section-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.mobile-sheet-badge {
-  min-width: 16px;
-  height: 16px;
-  border-radius: 8px;
-  background: rgba(52, 152, 219, 0.2);
-  color: var(--accent-blue, #3498db);
-  font-size: 12px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 4px;
-}
-
-.mobile-sheet-empty {
-  color: #4b5563;
-  font-size: 12px;
-  text-align: center;
-  padding: 24px 0;
-}
-
-/* ── Intel event list ── */
-.mobile-sheet-event-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.mobile-sheet-event-day {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.mobile-sheet-day-title {
-  margin: 6px 2px 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(232, 233, 237, 0.65);
-}
-
-/* ── Event cards ── */
-.mobile-event-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.mobile-event-card.active {
-  border-color: var(--accent-blue, #3498db);
-  box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
-}
-
-.mobile-event-card-header {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  background: none;
-  border: none;
-  color: #e2e8f0;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.mobile-event-type-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.mobile-event-title {
-  flex: 1;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mobile-event-expand {
-  color: #6b7280;
-  font-size: 14px;
-  flex-shrink: 0;
-  width: 20px;
-  text-align: center;
-}
-
-.mobile-event-detail {
-  padding: 4px 10px 10px;
-  font-size: 12px;
-  color: #94a3b8;
-  line-height: 1.5;
-}
-
-.mobile-event-detail p {
-  margin: 0 0 6px;
-}
-
-.mobile-event-sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 4px;
-}
-
-.mobile-event-tier {
-  font-size: 12px;
-  opacity: 0.7;
-  margin-left: 3px;
-}
-
-/* ── Filter grid ── */
-.mobile-sheet-filter-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.mobile-sheet-filter-btn {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
-  color: #94a3b8;
-  font-size: 12px;
-  font-family: 'DM Mono', 'JetBrains Mono', monospace;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-
-.mobile-sheet-filter-btn.active {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
-  color: #e2e8f0;
-}
-
-.mobile-sheet-fdot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.mobile-sheet-filter-count {
-  font-size: 12px;
-  color: #6b7280;
-  margin-left: 2px;
-}
-
-/* ── Visual mode row ── */
-.mobile-sheet-mode-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.mobile-sheet-mode-btn {
-  padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
-  color: #94a3b8;
-  font-size: 12px;
-  font-family: 'DM Mono', 'JetBrains Mono', monospace;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-
-.mobile-sheet-mode-btn.active {
-  background: rgba(52, 152, 219, 0.15);
-  border-color: var(--accent-blue, #3498db);
-  color: var(--accent-blue, #3498db);
-}
-
-/* ── Mission compact panel ── */
-.mobile-mission-compact {
-  padding: 4px 0;
-}
-
-.mobile-mission-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.mobile-mission-vehicle {
-  font-size: 12px;
-  font-weight: 600;
-  color: #e2e8f0;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.mobile-mission-phase {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: #94a3b8;
-}
-
-.mobile-mission-phase-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4ade80;
-}
-
-.mobile-mission-track-btn {
-  margin-left: auto;
-  padding: 4px 10px;
-  background: rgba(52, 152, 219, 0.15);
-  border: 1px solid var(--accent-blue, #3498db);
-  border-radius: 4px;
-  color: var(--accent-blue, #3498db);
-  font-size: 12px;
-  font-weight: 600;
-  font-family: 'DM Mono', 'JetBrains Mono', monospace;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-}
-
-.mobile-mission-telemetry {
-  display: flex;
-  gap: 12px;
-}
-
-.mobile-mission-metric {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.mobile-mission-metric-label {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.mobile-mission-metric-value {
-  font-size: 13px;
-  font-weight: 500;
-  color: #e2e8f0;
-  font-family: 'DM Mono', 'JetBrains Mono', monospace;
-}
-
-.mobile-mission-vectors {
-  margin-top: 4px;
-}
-
-/* ── Layer groups in the mobile sheet (layer-groups.ts) ── */
-.mobile-sheet-layer-group + .mobile-sheet-layer-group {
-  margin-top: 10px;
-}
-
-.mobile-sheet-layer-group-title {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #94a3b8;
-  margin-bottom: 6px;
-}
-
-.mobile-sheet-layer-cell {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.mobile-sheet-layer-name {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.25;
-}
-
-.mobile-sheet-layer-date {
-  font-size: 12px;
-  color: var(--accent-amber, #f0a030);
-}
-
-.mobile-sheet-layer-group .layer-info {
-  margin: 8px 0 0;
-}
+/* A mission on a phone. */
+.mobile-mission-header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+.mobile-mission-header .wb-pill { margin-left: auto; }
+.mobile-mission-figures { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-variant-numeric: tabular-nums; }
+.mobile-mission-figures dt { font-size: var(--size-note); color: var(--text-secondary); }
+.mobile-mission-figures dd { margin: 0; font-size: var(--size-body); }

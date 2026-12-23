@@ -16,6 +16,7 @@ import { readableLabel } from './cesium-helpers';
 import { getIconDataUri } from './cesium-icons';
 import * as satellite from 'satellite.js';
 import { TLE_GROUPS, tleSnapshotPath, type SatGroup } from '../../../lib/tle-groups';
+import { SATELLITE_COLORS, SENSOR_COLORS } from '../../../lib/layer-colors';
 
 interface SatRecord {
   name: string;
@@ -53,12 +54,12 @@ export const SAT_GROUPS: SatGroupInfo[] = TLE_GROUPS.map(g => ({
 }));
 
 export const GROUP_COLORS: Record<SatGroup, Color> = {
-  gps: Color.fromCssColorString('#00ffcc').withAlpha(0.9),
-  military: Color.fromCssColorString('#ffcc00').withAlpha(0.9),
-  recon: Color.fromCssColorString('#ff8844').withAlpha(0.8),
-  starlink: Color.fromCssColorString('#ffffff').withAlpha(0.5),
-  geo: Color.fromCssColorString('#ff44ff').withAlpha(0.85),
-  gnss: Color.fromCssColorString('#44ff44').withAlpha(0.8),
+  gps: Color.fromCssColorString(SATELLITE_COLORS.gps).withAlpha(0.9),
+  military: Color.fromCssColorString(SATELLITE_COLORS.military).withAlpha(0.9),
+  recon: Color.fromCssColorString(SATELLITE_COLORS.recon).withAlpha(0.8),
+  starlink: Color.fromCssColorString(SATELLITE_COLORS.starlink).withAlpha(0.5),
+  geo: Color.fromCssColorString(SATELLITE_COLORS.geo).withAlpha(0.85),
+  gnss: Color.fromCssColorString(SATELLITE_COLORS.gnss).withAlpha(0.8),
 };
 
 export type SatGroupCounts = Record<SatGroup, number>;
@@ -328,7 +329,7 @@ export function useSatellites(
       const color = GROUP_COLORS[sat.group];
       const showLabel = showLabelForGroup(sat.group);
       const groupInfo = SAT_GROUPS.find(g => g.group === sat.group);
-      const iconUri = getIconDataUri('satellite', groupInfo?.color || '#00ffcc');
+      const iconUri = getIconDataUri('satellite', groupInfo?.color || SATELLITE_COLORS.gps);
       const bbSize = billboardSizeForGroup(sat.group);
 
       const entity = viewer.entities.add({
@@ -481,7 +482,7 @@ export function useSatellites(
       const halfAngle = FOV_HALF_ANGLE[sat.group];
       if (!halfAngle) continue;
 
-      const cssColor = sat.group === 'recon' ? '#ff8844' : '#ffcc00';
+      const cssColor = sat.group === 'recon' ? SENSOR_COLORS.recon : SENSOR_COLORS.military;
       const color = Color.fromCssColorString(cssColor);
       const fillAlpha = FOV_FILL_ALPHA[sat.group] ?? 0.07;
       const outlineAlpha = FOV_OUTLINE_ALPHA[sat.group] ?? 0.35;
@@ -558,7 +559,7 @@ export function useSatellites(
               ];
             }, false) as any,
             width: 1.5,
-            material: Color.fromCssColorString('#ff2244').withAlpha(0.35),
+            material: Color.fromCssColorString(SENSOR_COLORS.target).withAlpha(0.35),
           },
         });
         fovEntitiesRef.current.push(targetLineEntity);

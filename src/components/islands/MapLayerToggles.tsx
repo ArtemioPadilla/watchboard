@@ -6,7 +6,8 @@ import type { OverlayStatuses } from './useMapOverlays';
 import type { LiveStatus } from '../../lib/live-source';
 import { getLiveLayer } from '../../lib/live-layers';
 import { groupLayers, layerOrigin, registryIdFor, type LayerOrigin } from '../../lib/layer-groups';
-import { LayerDate, LayerGroupHeading, LayerInfoButton, LayerInfoNote, useLayerInfo } from './shared/LayerInfo';
+import { LayerGroupHeading, useLayerInfo } from './shared/LayerInfo';
+import LayerRow from './shared/LayerRow';
 import { t, type TranslationKey } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
 import { LAYER_COLORS, REFERENCE_LAYER_COLOR } from '../../lib/layer-colors';
@@ -161,39 +162,21 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
         {groups.map(g => (
           <div key={g.group} className="map-layers-group" role="group" aria-labelledby={`${uid}-group-${g.group}`} data-group={g.group}>
             <LayerGroupHeading group={g.group} id={`${uid}-group-${g.group}`} className="map-layers-group-title" />
-            {g.rows.map(r => {
-              const noteId = `${uid}-info-${r.key}`;
-              const open = info.open === r.key;
-              return (
-                <div key={r.key} className="map-layer-row">
-                  <button
-                    className={`map-layer-item${r.active ? ' active' : ''}`}
-                    onClick={r.onToggle}
-                    aria-pressed={r.active}
-                    data-layer={r.key}
-                  >
-                    <span
-                      className="map-layer-dot"
-                      style={{ background: r.active ? r.color : 'transparent', borderColor: r.color }}
-                    />
-                    <span className="map-layer-text">
-                      <span className="map-layer-label">{r.label}</span>
-                      <LayerDate origin={r.origin} className="map-layer-date" />
-                    </span>
-                    {r.chip && !r.chip.snapshotDate && <SourceStatusChip item={r.chip} compact />}
-                    {r.active && r.count > 0 && (
-                      <span className="map-layer-count">
-                        {r.count}
-                      </span>
-                    )}
-                  </button>
-                  {r.origin && (
-                    <LayerInfoButton name={r.label} open={open} onToggle={() => info.toggle(r.key)} controls={noteId} />
-                  )}
-                  {open && r.origin && <LayerInfoNote id={noteId} origin={r.origin} />}
-                </div>
-              );
-            })}
+            {g.rows.map(r => (
+              <LayerRow
+                key={r.key}
+                id={r.key}
+                name={r.label}
+                color={r.color}
+                on={r.active}
+                onToggle={r.onToggle}
+                count={r.count}
+                origin={r.origin}
+                infoOpen={info.open === r.key}
+                onInfo={() => info.toggle(r.key)}
+                chip={r.chip && !r.chip.snapshotDate && <SourceStatusChip item={r.chip} compact />}
+              />
+            ))}
           </div>
         ))}
       </div>

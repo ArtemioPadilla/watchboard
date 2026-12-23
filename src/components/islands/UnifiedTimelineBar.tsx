@@ -1,5 +1,6 @@
 import { useMemo, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import type { FlatEvent } from '../../lib/timeline-utils';
+import { clockLabel } from '../../lib/clock-label';
 import type { MapLine, MissionTrajectory } from '../../lib/schemas';
 import { t, tf } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
@@ -340,7 +341,7 @@ export default function UnifiedTimelineBar(props: Props) {
           <div className="utl-clocks">
             {(clocks ?? [{ label: 'UTC', offsetHours: 0 }]).map(c => (
               <span key={c.label} className="utl-clock">
-                <span className="utl-clock-label">{c.label}</span> {formatTZ(simMs, c.offsetHours)}
+                <span className="utl-clock-label">{clockLabel(c.label)}</span> {formatTZ(simMs, c.offsetHours)}
               </span>
             ))}
           </div>

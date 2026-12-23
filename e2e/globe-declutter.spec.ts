@@ -27,7 +27,7 @@ test.describe('Tracker globe chrome (desktop)', () => {
     // "NORMAL" said nothing: the sensor look is named only when one is on.
     await expect(page.locator('.hud-mode-label')).toHaveCount(0);
 
-    await page.locator('.globe-toolbar-icon[title="Camera & HUD"]').click();
+    await page.locator('.globe-toolbar-icon[title="Camera and readouts"]').click();
     const coords = page.getByTestId('globe-coords-toggle');
     await expect(coords).toHaveAttribute('aria-pressed', 'false');
     await coords.click();
@@ -51,7 +51,7 @@ test.describe('Tracker globe chrome (desktop)', () => {
     // A single Intel control (no "Intel" pill wrapping the feed's own button).
     const intel = page.getByTestId('globe-intel-toggle');
     await expect(intel).toHaveCount(1);
-    await expect(page.getByRole('button', { name: /Expand Intel panel/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Expand Events panel/ })).toHaveCount(0);
     await intel.click();
     await expect(page.locator('.globe-events-panel')).toBeVisible();
   });
@@ -71,8 +71,8 @@ test.describe('Tracker globe chrome (desktop)', () => {
     // toolbar does not promise one (plan F5).
     const toolbar = page.locator('.globe-toolbar-icons');
     await expect(toolbar.getByRole('button', { name: 'Camera', exact: true })).toHaveAttribute('aria-expanded', 'false');
-    await expect(toolbar.getByRole('button', { name: /HUD/ })).toHaveCount(0);
-    await expect(toolbar.getByRole('button', { name: /Visual/i })).toHaveCount(0);
+    await expect(toolbar.getByRole('button', { name: /readouts/ })).toHaveCount(0);
+    await expect(toolbar.getByRole('button', { name: /^Look$/ })).toHaveCount(0);
   });
 });
 
