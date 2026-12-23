@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T19:26:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "peru"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/23/aumentan-a-54-los-muertos-por-el-deslizamiento-de-tierras-de-este-lunes-en-el-sureste-de-peru/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
