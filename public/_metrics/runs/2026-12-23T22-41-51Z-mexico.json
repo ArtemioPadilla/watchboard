@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-23T22:41:51Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mexico"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://english.news.cn/20261224/4abfa9038a43474ab1a554c6060e44ec/c.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.arabnews.com/world/at-least-11-killed-in-traffic-accident-in-mexicos-chiapas-state-3017586",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ekwrxk6q2q",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
