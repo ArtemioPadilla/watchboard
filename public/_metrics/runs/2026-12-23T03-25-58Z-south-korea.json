@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-23T03:25:58Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "south-korea"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.straitstimes.com/asia/east-asia/south-korea-announces-plans-to-move-central-bank-outside-seoul",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.japantimes.co.jp/news/2026/12/23/asia-pacific/politics/korea-financial-relocation-seoul/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
