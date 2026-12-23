@@ -43,8 +43,10 @@ export const QA = {
   safe: { top: 262, bottom: 1376, left: 60, right: 974 },
   /** Below this opacity a text is arriving or leaving. */
   settled: 0.6,
-  /** Share of the smaller text covered by another before it counts. */
+  /** Share of a map label covered by another text before it counts. */
   overlap: 0.12,
+  /** Two texts of the interface may not share even this many pixels: their lines are already measured without their slack. */
+  touch: 2,
   minFont: 18,
   /** WCAG's floor for large text is 3; under 2 it cannot be read at all. */
   contrast: { error: 2, warning: 3 },
@@ -91,10 +93,13 @@ export function layoutProblems(boxes: TextBox[], q = QA): Problem[] {
   for (let i = 0; i < written.length; i++) {
     for (let k = i + 1; k < written.length; k++) {
       const [a, b] = [written[i], written[k]];
+      const ui = a.layer === 'ui' && b.layer === 'ui';
+      const touching = ui && a.lines.some((x) => b.lines.some((y) =>
+        Math.min(x.x + x.w, y.x + y.w) - Math.max(x.x, y.x) >= q.touch && Math.min(x.y + x.h, y.y + y.h) - Math.max(x.y, y.y) >= q.touch));
       const covered = a.lines.reduce((n, x) => n + b.lines.reduce((m, y) => m + shared(x, y), 0), 0);
       const smaller = Math.min(a.lines.reduce((n, r) => n + areaOf(r), 0), b.lines.reduce((n, r) => n + areaOf(r), 0));
-      if (smaller > 0 && covered / smaller > q.overlap) {
-        out.push({ level: a.layer === 'ui' && b.layer === 'ui' ? 'error' : 'warning', rule: 'overlap', text: `${quote(a.text)} and ${quote(b.text)} overlap` });
+      if (touching || (smaller > 0 && covered / smaller > q.overlap)) {
+        out.push({ level: ui ? 'error' : 'warning', rule: 'overlap', text: `${quote(a.text)} and ${quote(b.text)} overlap` });
       }
     }
   }

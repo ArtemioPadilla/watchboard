@@ -2,6 +2,7 @@ import React from 'react';
 import {Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {GeoProjection} from 'd3-geo';
 import {C, FONT, MONO, SAFE, TIER, W} from './theme';
+import {kickerScale} from './beats';
 import {UI, type Lang} from './l10n';
 import {SFX, SFX_VOLUME} from './sfx';
 import {captionChunks, captionWindows} from './timing';
@@ -73,13 +74,17 @@ export const Progress: React.FC<{durations: number[]; t: number; top?: number}> 
   );
 };
 
-export const Kicker: React.FC<{left: string; right?: string; top?: number; color?: string}> = ({left, right, top = 276, color = C.red}) => (
-  <div style={{position: 'absolute', top, left: SAFE.left, right: W - SAFE.right, display: 'flex', alignItems: 'center', gap: 16, fontFamily: MONO, fontSize: 28, fontWeight: 700, letterSpacing: 2}}>
-    <span style={{width: 14, height: 14, borderRadius: 7, background: color, boxShadow: `0 0 14px ${color}`}} />
-    <span style={{color: C.ink}}>{left}</span>
-    {right ? <span style={{color: C.mute, marginLeft: 'auto'}}>{right}</span> : null}
-  </div>
-);
+/** One line always, like the source: a second one would sit on the headline (2026-12-23, "Explosiones en fábrica de Serbia"). */
+export const Kicker: React.FC<{left: string; right?: string; top?: number; color?: string}> = ({left, right, top = 276, color = C.red}) => {
+  const k = kickerScale(left, right, SAFE.right - SAFE.left);
+  return (
+    <div style={{position: 'absolute', top, left: SAFE.left, right: W - SAFE.right, height: 37, display: 'flex', alignItems: 'center', gap: 16, whiteSpace: 'nowrap', fontFamily: MONO, fontSize: 28 * k, fontWeight: 700, letterSpacing: 2 * k}}>
+      <span style={{width: 14, height: 14, flexShrink: 0, borderRadius: 7, background: color, boxShadow: `0 0 14px ${color}`}} />
+      <span style={{color: C.ink}}>{left}</span>
+      {right ? <span style={{color: C.mute, marginLeft: 'auto'}}>{right}</span> : null}
+    </div>
+  );
+};
 
 export const TierBadge: React.FC<{tier: number; size?: number}> = ({tier, size = 24}) => {
   const t = TIER[tier] ?? TIER[4];

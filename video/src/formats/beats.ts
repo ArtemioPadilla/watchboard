@@ -25,3 +25,7 @@ export function kpiMeta(source: string | undefined, asOf: string | undefined, wi
   const both = [short, asOf].filter(Boolean).join(' · ');
   return fits(both) ? both : asOf ?? (short && fits(short) ? short : '');
 }
+
+/** How much the row above a headline shrinks to stay on one line: 28 px JetBrains Mono is 16.8 px a character plus 2 of spacing. */
+export const kickerScale = (left: string, right: string | undefined, width: number): number =>
+  Math.max(0.65, Math.min(1, (width - 14 - (right ? 48 : 16)) / ((left.length + (right?.length ?? 0)) * 18.8)));

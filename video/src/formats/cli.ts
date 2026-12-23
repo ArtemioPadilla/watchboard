@@ -516,7 +516,7 @@ export function publishData(plan: Plan, ctx: BriefContext | DeepContext) {
         const c = (ctx as BriefContext).stories.find((x) => x.eventId === s.eventId);
         return {
           slug: s.slug,
-          name: es ? s.tracker : c?.trackerName ?? s.tracker,
+          name: s.tracker, // the short name, as in the video: the long ones ("… Explosions Tracker") read badly in a post
           icon: '',
           // The Spanish cut's headline goes where the Spanish captions read it; the English one stays the record's.
           headline: es ? c?.title ?? s.headline : s.headline,
