@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T08:40:41Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "afghanistan-pakistan-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n5d5mx2o5h2h",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
