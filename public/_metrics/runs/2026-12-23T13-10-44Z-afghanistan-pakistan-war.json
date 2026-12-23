@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-23T13:10:44Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "afghanistan-pakistan-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiOkFVX3lxTFAtQmp4UUpSWV9mcDB5VTQ2OFR1VEQ0bkJEb1VWYkYxbGF3dHE1R0pVcWgySjdEcGFKSXc?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
