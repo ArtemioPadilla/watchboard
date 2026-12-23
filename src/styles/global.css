@@ -102,6 +102,28 @@
   --tier-3: #f39c12;
   --tier-4: #9498a8;
   --text-muted-accessible: #8b8fa2;
+  /* The look, in DESIGN.md: what follows is all a component needs. */
+  --font-text: 'DM Sans', sans-serif;
+  --font-title: 'Cormorant Garamond', serif;
+  --font-code: 'JetBrains Mono', monospace;
+  --size-note: 0.75rem;
+  --size-control: 0.875rem;
+  --size-body: 1rem;
+  --size-title: 1.25rem;
+  --size-headline: 1.75rem;
+  --radius-mark: 3px;
+  --radius-panel: 8px;
+  --radius-pill: 999px;
+  --panel: rgba(10,11,14,0.92);
+  --panel-solid: #0c0e13;
+  --scrim: rgba(10,11,14,0.6);
+  --fill-soft: rgba(255,255,255,0.04);
+  --fill-hover: rgba(255,255,255,0.08);
+  --selected-bg: var(--text-primary);
+  --selected-text: var(--bg-primary);
+  --here: var(--accent-amber);
+  --alert: var(--accent-red);
+  --live: var(--accent-green);
   --gradient-red: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
   --gradient-amber: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
   --gradient-blue: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
