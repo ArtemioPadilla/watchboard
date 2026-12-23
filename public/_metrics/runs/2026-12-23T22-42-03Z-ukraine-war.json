@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-23T22:42:03Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5QUGNMV3d0RnEwY0FsbzFEdUtNOXhYaHlERE9uX3Y3UmQ0NHA0NERVSDdaSFhuaTlvdWsweEpqZ3llS1ZjbWVFcGFTQlZtR19YNGlhNW9DVkluS0VPSUJTY0QxT1dweVVkNFVpRXlxVnBjYXZCcnFnNXQySTQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQUlNVMFE5MktvR3FERUkzRzZCRE1iTEtUX29TZUY5NXFNU3NHSGZkOWxhY25qR2MtaUxMWjJOT2tBcGRRN2VOVXRxQzR1RXd1QWRjU3NGM3JsT3lySEhnUDFXSFBVVFBlakRGUldadmlQN3IyT2ZGWlBqOE5BSG9UUlRlSGFoelhTMWRDYk9TOUZlVTNHY3Z6NVd3X0M2UVFmUlNjQVdWNHVQX2NIU3FQVzNtQVdxWTVGa3FJdEJ1ZGlMQ3RNUHl4SGoxZnBYRDgtLUJnQ2RUSzNPSVdLcVRtMUlwblV4YmFIWWZwbWZWS1d4LWtPTFJpLUotTEk1RElVbHhkUHBn0gGLAkFVX3lxTE1sMHZfbmhjRkNBTTlWMVpvMENnVFpYTmtnWXRrVFh4LTItRHgtdnhXcHBzUmVidmpuaWdFcVZ5cUhmTUdKQjBLcUtlV2FUZWpxdmVDYVhfTnhHWnFqWWVPWWdWRW1qd291NV9DZzhSX3lMalFWa21FMUVlaEhfckVaXzRFSUtlbUUtUHFiU1A3dkhFa3BYUW5RR1NRRFBnLXFJb1c1LUJBcEF6NkVSblk5eDBJRlZnZ29tcEFWMUJXWnlpdlpuZkN2YmhrWEw5ZGtiWHVQRkdtTEdlV0wxSEFFY0ttVG9QUG12d1lfZkhvMlk4WDlQNWtXZTdXMXJ3WkV5b0gwQ2ExT2VnRQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
