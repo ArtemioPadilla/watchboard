@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T07:49:20.515Z",
+  "updatedAt": "2026-12-23T21:49:27.677Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -19,7 +19,12 @@
       "outcome": "ok"
     }
   ],
-  "problems": {},
+  "problems": {
+    "wf:telegram-notify.yml": {
+      "since": "2026-12-23T21:49:27.677Z",
+      "detail": "Telegram updates (telegram-notify.yml) failing: 1 failed run in a row at \"Fail job if a post failed\": A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted "
+    }
+  },
   "resolved": [
     {
       "key": "wf:translate-data.yml",
@@ -128,6 +133,16 @@
       "step": "Validate modified JSON",
       "error": "-: Expected ',' or ']' after array element in JSON at position 2678 (line 33 column 7)",
       "signature": "hourly-scan.yml|act (update, lebanon-war-2026, {\"tracker\":\"lebanon-war-2026\",\"events\":[{\"summary\":\"French Preside...|Validate modified JSON|-: Expected ',' or ']' after array element in JSON at position N (line N column N)",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51438183725": {
+      "runId": 51438183725,
+      "at": "2026-12-23T21:07:34Z",
+      "job": "notify",
+      "step": "Fail job if a post failed",
+      "error": "A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted post is in telegram-sent.json, so a re-run does not re-post it.",
+      "signature": "telegram-notify.yml|notify|Fail job if a post failed|A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted post is in telegram-sent.json, so a re-r",
       "transient": false,
       "doNotRerun": false
     }
