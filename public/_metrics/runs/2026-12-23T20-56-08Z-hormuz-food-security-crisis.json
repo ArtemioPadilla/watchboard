@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-23T20:56:08Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "hormuz-food-security-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 1,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "hormuz-food-security-crisis/drones-hit-three-tankers-basra-iraq-halts-exports-dec-23",
+        "other": "iraq/three-oil-tankers-hit-drone-attacks-off-basra-port-dec-23",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
