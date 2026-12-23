@@ -2,7 +2,7 @@
   "version": 1,
   "model": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
   "revision": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
-  "lastWindowEnd": "2026-12-21T01:46:02.913Z",
+  "lastWindowEnd": "2026-12-21T08:46:32.514Z",
   "days": {
     "2026-12-11": {
       "runs": 4,
@@ -3879,6 +3879,189 @@
         }
       ],
       "latencyP50": 1732
+    },
+    "2026-12-23": {
+      "runs": 1,
+      "candidates": 150,
+      "asked": 109,
+      "transitions": {
+        "discard→discard": 103,
+        "discard→queue": 23,
+        "queue→queue": 14,
+        "queue→discard": 7,
+        "alert→alert": 3
+      },
+      "vsHeavy": {
+        "n": 24,
+        "kwRight": 4,
+        "bRight": 9,
+        "droppedHeavyAgreed": 6,
+        "droppedHeavyDisagreed": 1
+      },
+      "latencyMs": [
+        2732,
+        2132,
+        2400,
+        2291,
+        4380,
+        1893,
+        2623,
+        1711,
+        1731,
+        2545,
+        1889,
+        3624,
+        2043,
+        2411,
+        2248,
+        2669,
+        3876,
+        1733,
+        1957,
+        1905,
+        1801,
+        2952,
+        3489,
+        3950,
+        1979,
+        1635,
+        1947,
+        2855,
+        3883,
+        2858,
+        2004,
+        2059,
+        1976,
+        3280,
+        3491,
+        1861,
+        2851,
+        3498,
+        1905,
+        3706,
+        1795,
+        3295,
+        2930,
+        1627,
+        1907,
+        1635,
+        1657,
+        2521,
+        3334,
+        3266,
+        1785,
+        2376,
+        3906,
+        1962,
+        1723,
+        2748,
+        2506,
+        3629,
+        1915,
+        3820,
+        3891,
+        2727,
+        2654,
+        2822,
+        2599,
+        1685,
+        2774,
+        1830,
+        1695,
+        2749,
+        3438,
+        1759,
+        2126,
+        2292,
+        1623,
+        1666,
+        1695,
+        1704,
+        1943,
+        1658,
+        1921,
+        1761,
+        2436,
+        2119,
+        1852,
+        1762,
+        1727,
+        2372,
+        2796,
+        1715,
+        2140,
+        1587,
+        2555,
+        2386,
+        2676,
+        3331,
+        1900,
+        3396,
+        2698,
+        3340,
+        3436,
+        1596,
+        1648,
+        2650,
+        2681,
+        2071,
+        1635,
+        1594,
+        2340
+      ],
+      "rescued": [
+        {
+          "title": "Holiday spending is set to rise across nine European countries, led by the UK and Czechia, as more shoppers buy online, late at night, and with the help of AI.",
+          "url": "https://bsky.app/profile/euronews.com/post/3n55ueedsy32v",
+          "tracker": "european-union"
+        },
+        {
+          "title": "Senate confirms more than 100 Trump nominees in one of the Republican majority's final acts - PBS",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPR1pWWEdLRmQyT25QNDVUS3E2Wk5BMEtBVmpDQklhVjRrOEsxTG82bjJyZGZDNnpBRXBveFZDcjQ3NUpFaVFqa3J3UWhBRWo1WWt5MHFxa2FDNFZ1cDZyRjF5ZU5PVVloSFhLZW1LX2JJTHRCSDJoLVVsWnRiUzZISlJNTi1aOE9RQUNzbklVUHZiUnpycWVnMk9jQ0NKLTdSOGxMS2tRMGlqTzYxQnFGSVZyVGVzV1kxeXdid21WR3UzR0xBWnNB?oc=5",
+          "tracker": "trump-presidencies"
+        },
+        {
+          "title": "Postula Morena a activista muxe para Alcaldía de Juchitán - Reforma",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQ3NON2VTODZZOWVCWV9uRXZpcVdPajZwZlVoRlVSMnFSVHZac3hMSjBBVm83ekM1eWNyQ2NjVFd4cWswVzlRMjhzXzJta1ZtQlR0RXpxaFBwd29MYmEyc3IzbnloTmNKMHRYcG5vc0tWajBveUZRdTdGcmFoN284alJPYjB4a095bXpEa29zekVoemVMaGc?oc=5",
+          "tracker": "amlo-presidency"
+        },
+        {
+          "title": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique - The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSnh6WTI4V1N3c1Z3U1RnZ2tBZGc2MFNJRmFKVGVsQVRqYVhVNzhpaXFWZl9JVW4wU1ZXb2J2M1k1WF90MFBJWHdDUlRsVGNVR1BCSUhvS1piYmI4MEdNaTUwQ1AxMDBHelMxT2w1MlVZbkZRc1BPYW56THEtWmd2bnlWY0x1NkkxME0teV9NOUl4UTRIaVBnX08wbGI1R2hNUVZueXVPVQ?oc=5",
+          "tracker": "trump-presidencies"
+        },
+        {
+          "title": "Trump pushes election conspiracy, says report on fraud will be declassified soon - The Independent",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQLVBab3A1OF9CNDRDV2FQc2V6YXdwYVlLeVZCY0pqWHpiMnBVbHBBM0tvaGd5N1RLeE95MkM5ZmUyaWY3b3FreFdta1pJMmZ4NDV3UnRxTldWbENkam5weDFmWkVKTjRGQUR6M3ZXRTRWQ1labDFUZkVzaGJYSmVOUjRrdXU5dWtVcVlsdkF6WG8xYU05MXJjTFlFUkdpd3lMZmc1QVlaNEZldmRKQVcyOEk5Qmk?oc=5",
+          "tracker": "trump-presidencies"
+        },
+        {
+          "title": "He studied AI’s inner mind at Google. He wants the world to know what he’s seeing. - The Washington Post",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV0hkaG4zRndWRTExR2dxaTEwd2lTejMzc0c2dlZTVTk4UGhvN1ZVaER4UTg0VXBXLTJDcHpQWEVWYWhOLWVtWk94dFFKQXNLd3pvSGh1SFlHN1V3MlBMcEo5dFpYNUNzSHJINktac0xLNG1PYnFnYW1VLUJPVkFxZ3dnV3FsRVp1TVc3WmdIQkZXY0RYRVgtbnAzRU9KQXU4RU8tR29kbHNSVVhrV2ppWVFzU3Q?oc=5",
+          "tracker": "ai-for-good"
+        },
+        {
+          "title": "Kashmir’s papier-mache Christmas craft caught in crossfire of distant wars",
+          "url": "https://www.aljazeera.com/features/2026/12/21/kashmirs-papier-mache-christmas-craft-caught-in-crossfire-of-distant-wars?traffic_source=rss",
+          "tracker": "india-pakistan-conflict"
+        },
+        {
+          "title": "For two years Trump has bullied Europe – but as I learned in Washington DC, the worst may be over | Paul Taylor",
+          "url": "https://bsky.app/profile/theguardian.com/post/3n55xpevjzg25",
+          "tracker": "nato-us-tensions"
+        },
+        {
+          "title": "Five takeaways stand out after Prime Minister Sanae Takaichi's Cabinet greenlit a major overhaul in Japan's security policy in approving what are known as the \"three defense documents.\"",
+          "url": "https://bsky.app/profile/japantimes.co.jp/post/3n55xdywet42l",
+          "tracker": "japan"
+        },
+        {
+          "title": "A month ago, France's presidential race appeared all but destined to become a contest between the extremes. For those hoping that Paris might chart a more predictable course, the outlook was bleak.\n\nT",
+          "url": "https://bsky.app/profile/kyivindependent.com/post/3n55xtd3h7k2l",
+          "tracker": "france"
+        }
+      ],
+      "latencyP50": 2291
     }
   }
 }
