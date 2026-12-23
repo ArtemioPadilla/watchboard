@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T11:41:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sudan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/23/al-menos-seis-muertos-en-un-ataque-de-las-far-en-el-este-de-sudan-fronterizo-con-etiopia/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
