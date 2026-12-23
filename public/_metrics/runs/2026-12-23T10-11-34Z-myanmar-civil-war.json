@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-23T10:11:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "myanmar-civil-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdHBHMGtNT0dHSm5pM2tnaFRVNDE1VkVTNjBpZEJDTHFFcHAzQzRfdXk2S2xmVi1GckowWmZodHhqSFZoZmdROWZmZXh2bDlORFpJYXJQckp4TnpYRzFKLWFKRW1KWHNPZHE4MjhESEVPNWREVmlQR2xxeENhNVR3Y2x3eTZFT3pkNUxxOWNhNG5pcDhuOEU3MFFyOWtBQQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
