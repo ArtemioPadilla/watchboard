@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-23T22:42:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "us-measles-resurgence"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNYkctc2ozeDdwRXRvT01sY3VYTXA0ajV2dHRRVU1HMGxMOHZRTDZhOEpKWGo3OXgxZG9qQ1FZdXdibFE3VHZRN2QzTDhySW1aU2JUdHVWaXk5OUZTMDF2UWxtRFpHcFBlNGhNSHFkQms4QXgyaDJkLWs2Z1dCVzFEMGtNdE5vdG9kLWxRcHZCNDhTelA5bWFDcWlmNDhoQVlUTF9wMEkzaEZacWdaMG0xYXBrWEp5eVJHU0NkTDdlSlRxZzY4LW51RGI0cG02d01jTlNxZVR2alI?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
