@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T20:56:06Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mexico"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.straitstimes.com/world/mexico-prosecutors-move-to-drop-case-against-novelist-accused-of-inspiring-killing",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
