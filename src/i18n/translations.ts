@@ -253,13 +253,11 @@ const en = {
   'shortcuts.broadcast': 'Toggle broadcast mode',
 
   // Stories (MobileStoryCarousel)
-  'story.briefing': 'Briefing',
   'story.readMore': 'Read more →',
   'story.tapToResume': 'Tap to resume',
   'story.swipeHint': '← Swipe → · tap to pause',
   'story.paused': 'Paused',
   'story.resumingIn': 'Resuming in',
-  'story.sectionsUpdated': 'sections updated',
   'story.live': 'Live',
   'story.day': 'Day',
 
@@ -1091,13 +1089,11 @@ const es: TranslationKeys = {
   'motion.play': 'Reanudar movimiento',
   'shortcuts.broadcast': 'Alternar modo transmisión',
 
-  'story.briefing': 'Resumen',
   'story.readMore': 'Leer más →',
   'story.tapToResume': 'Toca para reanudar',
   'story.swipeHint': '← Desliza → · toca para pausar',
   'story.paused': 'Pausado',
   'story.resumingIn': 'Reanudando en',
-  'story.sectionsUpdated': 'secciones actualizadas',
   'story.live': 'En vivo',
   'story.day': 'Día',
 
@@ -1920,13 +1916,11 @@ const fr: TranslationKeys = {
   'motion.play': 'Reprendre le mouvement',
   'shortcuts.broadcast': 'Alterner le mode diffusion',
 
-  'story.briefing': 'Briefing',
   'story.readMore': 'Lire la suite →',
   'story.tapToResume': 'Appuyez pour reprendre',
   'story.swipeHint': '← Glisser → · appuyez pour pause',
   'story.paused': 'En pause',
   'story.resumingIn': 'Reprise dans',
-  'story.sectionsUpdated': 'sections mises à jour',
   'story.live': 'En direct',
   'story.day': 'Jour',
 
@@ -2749,13 +2743,11 @@ const pt: TranslationKeys = {
   'motion.play': 'Retomar movimento',
   'shortcuts.broadcast': 'Alternar modo transmissão',
 
-  'story.briefing': 'Resumo',
   'story.readMore': 'Leia mais →',
   'story.tapToResume': 'Toque para retomar',
   'story.swipeHint': '← Deslize → · toque para pausar',
   'story.paused': 'Pausado',
   'story.resumingIn': 'Retomando em',
-  'story.sectionsUpdated': 'seções atualizadas',
   'story.live': 'Ao vivo',
   'story.day': 'Dia',
 

@@ -735,20 +735,22 @@ function CommandCenterInner({
         )}
       </div>
       {isMobile && (
-        <div style={styles.mobileTabBar}>
+        <div className="cc-phone-tabs">
           <button
             data-testid="mobile-tab-live"
             onClick={() => setMobileTab('live')}
-            style={mobileTab === 'live' ? styles.mobileTabActive : styles.mobileTab}
+            className={`cc-feed-tab${mobileTab === 'live' ? ' is-active' : ''}`}
+            aria-pressed={mobileTab === 'live'}
           >
-            ⚡ {t('cc.tabLive', locale)}
+            {t('cc.tabLive', locale)}
           </button>
           <button
             data-testid="mobile-tab-trackers"
             onClick={() => setMobileTab('trackers')}
-            style={mobileTab === 'trackers' ? styles.mobileTabActive : styles.mobileTab}
+            className={`cc-feed-tab${mobileTab === 'trackers' ? ' is-active' : ''}`}
+            aria-pressed={mobileTab === 'trackers'}
           >
-            📋 {t('cc.tabTrackers', locale)}
+            {t('cc.tabTrackers', locale)}
           </button>
         </div>
       )}
@@ -1124,40 +1126,6 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-  } as React.CSSProperties,
-
-  mobileTabBar: {
-    display: 'flex',
-    width: '100%',
-    borderBottom: '1px solid var(--border)',
-    background: 'var(--bg-primary, #0d1117)',
-    flexShrink: 0,
-  } as React.CSSProperties,
-
-  mobileTab: {
-    flex: 1,
-    padding: '10px 0',
-    border: 'none',
-    background: 'transparent',
-    color: 'var(--text-muted)',
-    fontSize: '0.75rem',
-    fontFamily: "var(--font-text)",
-    fontWeight: 600,
-    cursor: 'pointer',
-    borderBottom: '2px solid transparent',
-  } as React.CSSProperties,
-
-  mobileTabActive: {
-    flex: 1,
-    padding: '10px 0',
-    border: 'none',
-    background: 'transparent',
-    color: 'var(--text-primary)',
-    fontSize: '0.75rem',
-    fontFamily: "var(--font-text)",
-    fontWeight: 600,
-    cursor: 'pointer',
-    borderBottom: '2px solid var(--accent-red)',
   } as React.CSSProperties,
 };
 

@@ -75,7 +75,8 @@ body:has(> .topic-page) { height: auto; min-height: 100dvh; }
 /* ── Map ── */
 .topic-map-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
 .topic-map-head a { font-size: 0.9375rem; color: var(--text-primary); text-underline-offset: 4px; }
-.topic-map { position: relative; height: clamp(420px, 72vh, 680px); }
+/* Its layers stay among themselves: the topic's bar passes over the map's buttons. */
+.topic-map { position: relative; isolation: isolate; height: clamp(420px, 72vh, 680px); }
 .topic-map .map-container { height: 100%; margin: 0; }
 .topic-map-note { margin: 0; padding: 1rem 0; color: var(--text-secondary); }
 /* Most of the room a chapter takes once loaded: what is under it jumps less. */

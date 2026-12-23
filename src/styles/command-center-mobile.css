@@ -1,42 +1,17 @@
-/* The home map on phones and tablets. What the list and its cards look like is in global.css. */
-
-/* ─── Safe area handling for notched phones ─── */
-@supports (padding: env(safe-area-inset-top)) {
-  @media (max-width: 767px) {
-    .command-center-root > div:last-child {
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-  }
-}
+/* The home map on phones. What the list and its cards look like is in global.css. */
 
 @media (max-width: 767px) {
   .cc-tracker-expanded { margin: 4px 6px; padding: 12px; }
+  .cc-sidebar { padding-bottom: env(safe-area-inset-bottom, 0px); }
 }
 
-/* ─── Tablet tweaks (768-1024) ─── */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .command-center-root > div:last-child {
-    max-width: 380px !important;
-    min-width: 320px !important;
-  }
-}
-
-/* ─── Landscape phone: give globe more room ─── */
+/* A phone on its side: the globe on the left with the map's bar, the stories or the list on the right. */
 @media (max-width: 767px) and (orientation: landscape) {
-  .command-center-root {
-    flex-direction: row !important;
-  }
-  .command-center-root > div:first-child {
-    flex: 1 !important;
-    height: 100% !important;
-    min-height: unset !important;
-  }
-  .command-center-root > div:last-child {
-    flex: none !important;
-    width: 55% !important;
-    max-width: none !important;
-    height: 100% !important;
-    border-top: none !important;
-    border-left: 1px solid var(--border) !important;
-  }
+  .command-center-root { display: grid !important; grid-template: auto minmax(0, 1fr) / 45% minmax(0, 1fr); }
+  .command-center-root > .cc-globe { grid-area: 1 / 1 / -1 / 2; height: 100% !important; max-height: none !important; }
+  .command-center-root > .cc-nav { right: 55%; }
+  .cc-nav-tools { padding-right: 0; }
+  .command-center-root > .cc-phone-tabs { grid-area: 1 / 2; padding-right: 56px; /* the site's bell */ }
+  .command-center-root > .cc-mobile-live-slot,
+  .command-center-root > .cc-sidebar { grid-area: 2 / 2; border-left: 1px solid var(--border) !important; }
 }

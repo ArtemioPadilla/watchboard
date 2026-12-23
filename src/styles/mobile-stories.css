@@ -1,461 +1,176 @@
-/* ─── Mobile Story Carousel ─── */
+/* ─── Stories on a phone (MobileStoryCarousel.tsx) ─── */
 
-/* Hidden on desktop by default */
-.story-carousel {
-  display: none;
-}
+.story-carousel { display: none; } /* phones only */
 
 @media (max-width: 767px) {
-
-  /* ── Carousel wrapper ── */
   .story-carousel {
+    position: relative;
     display: flex;
     flex-direction: column;
-    width: 100%;
-    padding: 12px 0 0;
-    position: relative;
-    overflow: hidden;
     flex: 1 1 0%;
-    min-height: 0;
+    width: 100%;
     height: 100%;
+    min-height: 0;
+    padding-top: 12px;
+    overflow: hidden;
+    font-family: var(--font-text);
   }
 
-  /* ── Circle row (horizontal scroll) ── */
+  /* ── The row of topics ── */
+  .story-row { display: flex; align-items: flex-start; }
   .story-circles {
+    flex: 1;
+    min-width: 0;
     display: flex;
     gap: 12px;
-    padding: 0 24px 12px 16px;
+    padding: 2px 12px 12px 16px;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
-  .story-circles::-webkit-scrollbar {
-    display: none;
-  }
+  .story-circles::-webkit-scrollbar { display: none; }
+  .story-controls { flex: none; display: grid; gap: 6px; padding: 0 12px 0 8px; }
 
-  /* ── Individual circle ── */
   .story-circle {
+    flex: none;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    /* A link to the dashboard since 2026-12-19; looks as it did as a div. */
-    color: inherit;
+    gap: 6px;
+    color: var(--text-secondary);
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
   }
-  .story-circle:focus-visible .story-circle-ring {
-    outline: 2px solid var(--accent-blue);
-    outline-offset: 2px;
-  }
+  .story-circle:focus-visible { outline: none; }
+  .story-circle:focus-visible .story-circle-ring { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  .story-circle[aria-current='true'] { color: var(--text-primary); }
 
+  /* Light ring: the story on screen. Outline: not seen yet. None: seen. */
   .story-circle-ring {
     display: block;
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--border-light);
     border-radius: 50%;
-    padding: 2px;
-    background: linear-gradient(135deg, var(--accent-red), var(--accent-amber));
-    opacity: 0.7;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.2s;
   }
-  .story-circle-ring.active {
-    background: linear-gradient(135deg, #58a6ff, #3fb950);
-    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 10px rgba(88,166,255,0.4);
-    opacity: 1;
-    transform: none;
-  }
-  .story-circle-ring.seen {
-    background: var(--border);
-    opacity: 0.4;
-  }
-
+  .story-circle-ring.seen { border-color: transparent; }
+  .story-circle-ring.active { border-color: var(--selected-bg); }
   .story-circle-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     height: 100%;
     border-radius: 50%;
     background: var(--bg-card);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    overflow: hidden;
+    font-size: var(--size-title);
   }
-
+  .story-circle-ring.seen .story-circle-inner { opacity: 0.6; }
   .story-circle-label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    color: var(--text-muted);
-    text-align: center;
-    max-width: 60px;
+    max-width: 64px;
     overflow: hidden;
+    font-size: var(--size-note);
+    line-height: 1.2;
+    text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  /* ── Story card ── */
-  /* I3 fix: touch-action prevents native overscroll competing with swipe handlers */
+  /* ── The story ── */
   .story-card {
     position: relative;
-    width: 100%;
     flex: 1 1 0%;
+    width: 100%;
     min-height: 0;
-    background: var(--bg-card);
+    padding-bottom: 12px;
     border-top: 1px solid var(--border);
-    overflow-y: auto;
+    background: var(--bg-card);
     overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-    padding-bottom: 8px;
+    overflow-y: auto;
+    touch-action: pan-y; /* the browser's own overscroll competes with the swipes */
   }
+  .story-card-enter { animation: storyFadeIn 0.2s ease-out; }
+  @keyframes storyFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  /* ── Progress bar ── */
-  .story-progress {
-    display: flex;
-    gap: 3px;
-    padding: 8px 12px 4px;
-    position: relative;
-    z-index: 10;
-  }
-  .story-progress-segment {
-    flex: 1;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 1px;
-    overflow: hidden;
-  }
-  .story-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--text-primary);
-    border-radius: 1px;
-    transition: width 0.1s linear;
-  }
-  .story-progress-fill.complete {
-    width: 100%;
-  }
-  .story-progress-fill.upcoming {
-    width: 0%;
-  }
+  .story-progress { display: flex; gap: 4px; padding: 10px 16px 0; }
+  .story-progress-segment { flex: 1; height: 2px; overflow: hidden; border-radius: 1px; background: var(--border-light); }
+  .story-progress-fill { width: 0%; height: 100%; background: var(--text-secondary); transition: width 0.1s linear; }
+  .story-progress-fill.complete { width: 100%; }
+  .story-progress-fill.upcoming { width: 0%; }
 
-  /* ── Story header ── */
-  .story-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 12px;
-    position: relative;
-    z-index: 10;
-  }
-  .story-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--bg-secondary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-  .story-meta {
-    flex: 1;
-    min-width: 0;
-  }
+  .story-paused-badge { padding: 8px 16px 0; font-size: var(--size-note); color: var(--text-secondary); }
+
+  .story-header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; }
+  .story-avatar { flex: none; font-size: var(--size-title); line-height: 1; }
+  .story-meta { flex: 1; min-width: 0; }
   .story-name {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
+    overflow: hidden;
+    font-size: var(--size-control);
+    font-weight: 600;
+    line-height: 1.3;
     color: var(--text-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .story-date {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-muted);
-    letter-spacing: 0.02em;
-  }
-  .story-live-badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    /* Lighter than --accent-red, which is 3.9:1 on its own dim background */
-    color: #ff7b6b;
-    background: var(--accent-red-dim);
-    padding: 2px 6px;
-    border-radius: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    flex-shrink: 0;
-  }
+  .story-date { font-size: var(--size-note); line-height: 1.3; color: var(--text-secondary); }
 
-  /* ── Story image area ── */
-  .story-image {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 21 / 9;
-    max-height: 100px;
-    overflow: hidden;
-    background: var(--bg-secondary);
-  }
-  .story-image-map {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .story-image-gradient {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 60%;
-    background: linear-gradient(to top, var(--bg-card) 0%, transparent 100%);
-    pointer-events: none;
-  }
-  .story-image-attribution {
-    position: absolute;
-    bottom: 6px;
-    right: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.5);
-    letter-spacing: 0.02em;
-    z-index: 2;
-  }
-
-  /* ── Slide counter badge ── */
+  /* ── Picture ── */
+  .story-image { position: relative; width: 100%; height: 132px; overflow: hidden; background: var(--bg-secondary); }
+  .story-image-map { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .story-image-attribution,
   .story-slide-counter {
     position: absolute;
-    top: 8px;
     right: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.8);
-    background: rgba(0, 0, 0, 0.5);
-    padding: 2px 6px;
-    border-radius: 8px;
-    z-index: 3;
-    letter-spacing: 0.04em;
+    z-index: 2;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--panel);
+    font-size: var(--size-note);
+    line-height: 1.4;
+    color: var(--text-primary);
   }
-
-  /* ── Map markers overlay ── */
-  .story-map-markers {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
+  .story-image-attribution { bottom: 8px; }
+  .story-slide-counter { top: 8px; font-variant-numeric: tabular-nums; }
   .story-map-marker {
     position: absolute;
+    top: 50%;
+    left: 50%;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent-red);
-    box-shadow: 0 0 6px var(--accent-red-dim);
+    background: var(--text-primary);
     transform: translate(-50%, -50%);
   }
+  .story-image-none { display: flex; align-items: center; justify-content: center; font-size: 64px; }
+  .story-image-carousel-wrap { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 8px; }
+  .story-image-carousel-wrap .img-carousel { width: 100% !important; }
 
-  /* ── Story content ── */
-  .story-content {
-    padding: 12px 16px 8px;
-  }
+  /* ── Words ── */
+  .story-content { padding: 12px 16px 0; }
   .story-headline {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-primary);
-    line-height: 1.35;
-    margin: 0 0 6px;
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  /* ── Briefing block ── */
-  .story-briefing {
-    margin: 0 12px;
-    padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 2px solid var(--accent-amber);
-    border-radius: 0 4px 4px 0;
-  }
-  .story-briefing-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent-amber);
-    letter-spacing: 0.1em;
-    margin-bottom: 6px;
-  }
-  .story-briefing-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent-amber);
-    flex-shrink: 0;
-  }
-  .story-briefing-sections {
-    color: var(--text-muted);
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    margin-left: auto;
-  }
-  .story-briefing-text {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    color: var(--text-secondary);
-    line-height: 1.5;
     margin: 0;
-  }
-
-  /* ── KPI strip ── */
-  .story-kpis {
-    display: flex;
-    gap: 0;
-    padding: 10px 16px 14px;
-    border-top: 1px solid var(--border-light);
-    margin-top: 10px;
-  }
-  .story-kpi {
-    flex: 1;
-    text-align: center;
-    position: relative;
-  }
-  .story-kpi + .story-kpi::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 2px;
-    bottom: 2px;
-    width: 1px;
-    background: var(--border-light);
-  }
-  .story-kpi-value {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 18px;
-    font-weight: 700;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    font: 600 var(--size-title)/1.25 var(--font-title);
     color: var(--text-primary);
-    line-height: 1.1;
   }
-  .story-kpi-label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    line-height: 1.25;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
+  .story-headline-expanded { -webkit-line-clamp: unset; }
+  .story-briefing-text { margin: 8px 0 0; font-size: var(--size-body); line-height: 1.5; color: var(--text-secondary); }
 
-  /* ── Swipe hint ── */
-  .story-swipe-hint {
-    text-align: center;
-    padding: 6px 0 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-muted);
-    opacity: 0.5;
-    letter-spacing: 0.04em;
-  }
+  .story-kpis { display: flex; gap: 16px; margin: 14px 16px 0; padding-top: 12px; border-top: 1px solid var(--border); }
+  .story-kpi { flex: 1; min-width: 0; }
+  .story-kpi-value { font: 600 var(--size-title)/1.1 var(--font-title); color: var(--text-primary); }
+  .story-kpi-label { margin-top: 2px; font-size: var(--size-note); line-height: 1.3; color: var(--text-secondary); }
 
-  /* ── Touch zones (invisible tap areas) ── */
+  /* Above the two tap zones, which would swallow the press. */
+  .story-actions { position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 16px 0; }
+  .story-swipe-hint { font-size: var(--size-note); color: var(--text-secondary); }
+
   .story-touch-left,
-  .story-touch-right {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 30%;
-    z-index: 5;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .story-touch-left {
-    left: 0;
-    cursor: w-resize;
-  }
-  .story-touch-right {
-    right: 0;
-    cursor: e-resize;
-  }
-
-  /* ── Paused state ── */
-  .story-card-paused {
-    border-color: rgba(88, 166, 255, 0.2);
-  }
-
-  .story-paused-badge {
-    text-align: center;
-    padding: 4px 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-    background: rgba(88, 166, 255, 0.06);
-  }
-
-  /* Expanded headline when paused */
-  .story-headline-expanded {
-    -webkit-line-clamp: unset !important;
-  }
-
-  /* Open Dashboard link */
-  .story-open-link {
-    display: block;
-    text-align: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--accent-blue);
-    text-decoration: none;
-    padding: 8px 16px;
-    margin: 0 16px 8px;
-    border: 1px solid rgba(88, 166, 255, 0.25);
-    border-radius: 6px;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .story-open-link:active {
-    background: rgba(88, 166, 255, 0.1);
-  }
-
-  /* Image carousel wrapper in paused mode */
-  .story-image-carousel-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    padding: 8px;
-  }
-  .story-image-carousel-wrap .img-carousel {
-    width: 100% !important;
-  }
-  .story-image-carousel-wrap .img-carousel > div:first-child {
-    aspect-ratio: 16 / 9 !important;
-  }
-
-  /* ── Card enter animation ── */
-  .story-card-enter {
-    animation: storyFadeIn 0.3s ease-out;
-  }
-  @keyframes storyFadeIn {
-    from {
-      opacity: 0;
-      transform: scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
+  .story-touch-right { position: absolute; top: 0; bottom: 0; z-index: 5; width: 30%; -webkit-tap-highlight-color: transparent; }
+  .story-touch-left { left: 0; }
+  .story-touch-right { right: 0; }
 }
