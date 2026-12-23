@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T03:26:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ecuador-narco-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.abc.com.py/tecnologia/2026/12/22/detienen-a-12-presuntos-integrantes-de-los-lobos-vinculados-a-la-mineria-ilegal-en-ecuador/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
