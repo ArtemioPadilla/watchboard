@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-23T17:55:44Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "hormuz-food-security-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
