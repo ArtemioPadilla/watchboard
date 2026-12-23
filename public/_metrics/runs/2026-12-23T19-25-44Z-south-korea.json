@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-23T19:25:44Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "south-korea"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPRHo3QkhYX2JBX29VOHdleThZUHRrSXlUQlQxUTVpRmgtbThVbGhxWW9aSllYZHZqdEFveVJVRF8tRmdOcjk5TzZKMkFONm9odGZabWo4RzNtbTlXR051VTFaOW5SQThRbWZTejJETUNUNzhTNGI5VXUwZ0hkX3BpbHl2RnhfaFN5eFJHeHB1aURQSDNnQkdpOVhMSUdsX1F4RGhCVzhJZGdfelRucHNiWGJBZnhTSi1Lc2RNNGxieW53LUJtNGtGdm0zSUg?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
