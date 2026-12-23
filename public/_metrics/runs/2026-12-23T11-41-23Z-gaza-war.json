@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-23T11:41:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "gaza-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://aa.com.tr/en/middle-east/death-toll-from-cold-weather-in-gaza-rises-to-21-including-5-children/4168100",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
