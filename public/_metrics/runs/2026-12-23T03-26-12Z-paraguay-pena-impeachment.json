@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T03:26:12Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "paraguay-pena-impeachment"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.diariosigloxxi.com/texto-ep/mostrar/20261222231146/fiscalia-ordena-detencion-expresidente-seguridad-social-paraguay-caso-ueno-bank",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
