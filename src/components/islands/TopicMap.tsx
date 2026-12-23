@@ -80,9 +80,9 @@ export default function TopicMap({ trackerSlug, dataUrl, locale = 'en', categori
       {data && merged ? (
         <>
           <div className="topic-map-tools">
-            <button type="button" className="topic-map-narrow" aria-expanded={layers} onClick={() => setLayers((v) => !v)}>{t('mobile.layers', locale)}</button>
-            <button type="button" className="topic-map-narrow" aria-expanded={more} aria-label={t(more ? 'mobile.lessLabel' : 'mobile.moreLabel', locale)} onClick={() => setMore((v) => !v)}>{t(more ? 'mobile.less' : 'mobile.more', locale)}</button>
-            <button type="button" className="topic-map-expand" onClick={() => setFull((v) => !v)}>{t(full ? 'map.exitFull' : 'map.full', locale)}</button>
+            <button type="button" className="topic-map-narrow wb-pill wb-pill--over" aria-expanded={layers} onClick={() => setLayers((v) => !v)}>{t('mobile.layers', locale)}</button>
+            <button type="button" className="topic-map-narrow wb-pill wb-pill--over" aria-expanded={more} aria-label={t(more ? 'mobile.lessLabel' : 'mobile.moreLabel', locale)} onClick={() => setMore((v) => !v)}>{t(more ? 'mobile.less' : 'mobile.more', locale)}</button>
+            <button type="button" className="topic-map-expand wb-pill wb-pill--over" onClick={() => setFull((v) => !v)}>{t(full ? 'map.exitFull' : 'map.full', locale)}</button>
           </div>
           <AlsoInContext.Provider value={data.alsoIn}>
             <Suspense fallback={<p className="topic-map-note">{t('map.loading', locale)}</p>}>

@@ -7,6 +7,7 @@ import type { GeoLayer } from '../../lib/geo-layer-schema';
 import { staticLayerMeta } from '../../lib/geo-layer-schema';
 import { radioIconSvgFor } from '../../lib/radio-icons';
 import { textElement } from '../../lib/text-element';
+import { GDACS_COLORS, MARK_DARK, MARK_LIGHT } from '../../lib/layer-colors';
 
 interface Props {
   frontline?: Frontline | null;
@@ -16,7 +17,6 @@ interface Props {
   onSelectRadioFeature?: (properties: any) => void;
 }
 
-const GDACS_COLORS: Record<string, string> = { Red: '#ff1744', Orange: '#ff9100' };
 
 /** Leaflet renderers for the E5 layers; data comes from the same hooks as the globe. */
 export default function GeoLayersLeaflet({ frontline, gdacs, statics = [], onSelectRadioFeature }: Props) {
@@ -43,7 +43,7 @@ export default function GeoLayersLeaflet({ frontline, gdacs, statics = [], onSel
       )}
       {statics.map(({ id, layer }) => {
         const meta = staticLayerMeta(id);
-        const color = meta?.color ?? '#ffffff';
+        const color = meta?.color ?? MARK_LIGHT;
         const radioSvg = radioIconSvgFor(id);
         return (
           <Pane key={id} name={`static-${id}`} style={{ zIndex: 360 }}>
@@ -53,7 +53,7 @@ export default function GeoLayersLeaflet({ frontline, gdacs, statics = [], onSel
               style={() => ({ color, weight: 1.2, opacity: 0.7, fillColor: color, fillOpacity: 0.2 })}
               pointToLayer={(_f: any, latlng: any) => radioSvg
                 ? L.marker(latlng, { icon: L.divIcon({ html: radioSvg, className: 'radio-map-icon', iconSize: [22, 22], iconAnchor: [11, 11] }), pane: `static-${id}` })
-                : L.circleMarker(latlng, { pane: `static-${id}`, radius: 4, color: '#000', weight: 1, fillColor: color, fillOpacity: 0.9 })}
+                : L.circleMarker(latlng, { pane: `static-${id}`, radius: 4, color: MARK_DARK, weight: 1, fillColor: color, fillOpacity: 0.9 })}
               onEachFeature={(f: any, l: any) => {
                 const n = f?.properties?.name;
                 // As text: Leaflet renders a string as HTML, and these names are
@@ -72,7 +72,7 @@ export default function GeoLayersLeaflet({ frontline, gdacs, statics = [], onSel
           key={a.id}
           center={[a.lat, a.lon]}
           radius={a.level === 'Red' ? 8 : 6}
-          pathOptions={{ color: '#000', weight: 1, fillColor: GDACS_COLORS[a.level] ?? '#fff', fillOpacity: 0.9 }}
+          pathOptions={{ color: MARK_DARK, weight: 1, fillColor: GDACS_COLORS[a.level] ?? MARK_LIGHT, fillOpacity: 0.9 }}
         >
           <Tooltip className="dark-tooltip" sticky>
             <strong>GDACS {a.level} {a.eventType}</strong><br />{a.title}{a.severity ? <><br />{a.severity}</> : null}

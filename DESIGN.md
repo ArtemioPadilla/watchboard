@@ -64,8 +64,8 @@ the data only three colours mean something:
 **Selected** looks the same everywhere: `--selected-bg` with `--selected-text`.
 A tab in a row of tabs is the one exception: amber underline, as in the menu.
 
-**Panels over a map** use `--panel` with an outline: opaque enough to read, no blur
-needed. Nothing glows.
+**Panels over a map** are opaque (`--panel-solid`) with an outline, no blur; pills over
+it use `--panel`. Nothing glows. Shared classes: `.wb-pill`, `.wb-panel`, `.wb-count`.
 
 **Motion.** Name what changes (`transition: border-color 0.15s`), never `all`. What
 may repeat for ever is listed in `tests/motion-inventory.test.ts`.
@@ -77,7 +77,7 @@ may repeat for ever is listed in `tests/motion-inventory.test.ts`.
 | `--font-text`, `--font-title`, `--font-code` | the three families |
 | `--size-note` … `--size-headline` | the five sizes |
 | `--radius-mark`, `--radius-panel`, `--radius-pill` | the three corners |
-| `--panel`, `--panel-solid`, `--scrim` | surfaces over a map; what dims the page |
+| `--panel-solid`, `--panel`, `--scrim` | a panel; a pill over a map; what dims the page |
 | `--fill-soft`, `--fill-hover` | a quiet block; the row under the pointer |
 | `--selected-bg`, `--selected-text` | what is selected |
 | `--here`, `--alert`, `--live` | the three colours with a meaning |
