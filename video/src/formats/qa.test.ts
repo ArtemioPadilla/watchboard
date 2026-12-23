@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { layoutProblems, mediaProblems, parseLoudness, qaLines, sampleTimes, type MediaFacts, type TextBox } from './qa';
 import { SFX, passSamples, tickSamples, wav } from './sfx';
-import { kpiMeta } from './beats';
+import { kickerScale, kpiMeta } from './beats';
+import { TRACKER_NAMES_ES } from '../../../src/lib/tracker-names-es';
 
 const box = (over: Partial<TextBox> = {}, x = 100, y = 400, w = 300, h = 40): TextBox => ({
   text: 'Some text', lines: [{ x, y, w, h }], layer: 'ui', fontSize: 30, color: [255, 255, 255], opacity: 1, clipped: false, behind: [10, 12, 20], ...over,
@@ -30,6 +31,23 @@ describe('layoutProblems', () => {
     expect(rules([box(), box({ text: '“' }, 150, 410)])).toEqual([]);
     expect(rules([box(), box({ text: 'Another', opacity: 0.3 }, 150, 410)])).toEqual([]);
     expect(rules([box(), box({ text: 'Another' }, 100, 460)])).toEqual([]);
+  });
+
+  // Published on 2026-12-23: "SERBIA", the label's second line, 3 px into the headline, 2 % of the label's area.
+  it('fails a second line that only grazes the text below it', () => {
+    const label = box({ text: 'EXPLOSIONES EN FÁBRICA DE SERBIA', lines: [{ x: 114, y: 282, w: 470, h: 26 }, { x: 114, y: 319, w: 113, h: 26 }] });
+    expect(rules([label, box({ text: 'Sube a 20 el saldo' }, 84, 342, 682, 63)])).toEqual(['overlap']);
+    expect(rules([box({ text: 'CUBA' }, 114, 282, 70, 26), box({ text: 'Sube a 20 el saldo' }, 84, 342, 682, 63)])).toEqual([]);
+  });
+
+  it('keeps the row above the headline on one line for every tracker name', () => {
+    const free = 866; // theme.ts SAFE
+    const width = (l: string, r: string) => (l.length + r.length) * 18.8 * kickerScale(l, r, free) + 14 + 48;
+    for (const name of Object.values(TRACKER_NAMES_ES)) {
+      expect(width(name, '2/3 · 22 DIC'), name).toBeLessThanOrEqual(free);
+      expect(width(`${name} · EXPLICADO`, '22 DIC'), name).toBeLessThanOrEqual(free);
+    }
+    expect(kickerScale('CUBA', '3/3 · 22 DIC', free)).toBe(1);
   });
 
   it('fails a text nobody can read against what is behind it', () => {

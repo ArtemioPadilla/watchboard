@@ -23,7 +23,8 @@ import type { FeatureCollection } from 'geojson';
 import { extractFigures, figureSet, isGrounded } from '../../../scripts/lib/social-judge.js';
 import type { KpiRecord, SourceRef } from './data.js';
 import type { BriefContext, DeepContext, StoryContext } from './context.js';
-import { MONTHS, shortDate } from './dates.js';
+import { MONTHS, dataDate, dataDay, shortDate } from './dates.js';
+import { saidTimes, spreadWords } from './timing.js';
 import { featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace, whereItHappened, worldName, type PlaceHit } from './places.js';
 import {
   AI_LABEL,
@@ -76,16 +77,17 @@ export const bestSource = (sources: SourceRef[]): Source => {
 };
 
 /**
- * A KPI ready to draw: the tracker's display value verbatim, plus a number to
- * count up to when the value is one plain figure ("4,386", "~50", "-6.4%",
+ * A KPI ready to draw: the tracker's display value verbatim, plus its number
+ * when the value is one plain figure ("4,386", "~50", "-6.4%",
  * "1.2M", "$100B"). Anything else ("3 of 5", "Ongoing") is shown as is.
  */
 export function toKpi(k: KpiRecord): Kpi {
+  const of = dataDate(k.source, k.lastUpdated);
   const base: Kpi = {
     id: k.id,
     label: k.label,
     value: k.value,
-    ...(k.lastUpdated ? { asOf: shortDate(k.lastUpdated.slice(0, 10)) } : {}),
+    ...(of ? { asOf: dataDay(of, k.lastUpdated ?? of) } : k.lastUpdated ? { asOf: shortDate(k.lastUpdated.slice(0, 10)), checked: true } : {}),
     ...(k.source ? { source: k.source } : {}),
     ...(k.tier ? { tier: k.tier } : {}),
   };
@@ -157,8 +159,14 @@ export function fallbackText(s: StoryContext): { headline: string; say: string; 
   };
 }
 
+/** The date a text may give a figure: the data's own, and the check's only when the source states none. */
+const kpiDay = (k: KpiRecord) => {
+  const day = (dataDate(k.source, k.lastUpdated) ?? k.lastUpdated ?? '').slice(0, 10);
+  return day.length === 7 ? `${MONTHS[Number(day.slice(5)) - 1]} ${day.slice(0, 4)}` : day && dateWords(day);
+};
+
 export function storyGrounding(s: StoryContext, kpi?: KpiRecord): string {
-  return [s.title, s.detail, s.trackerName, ...s.sources.map((x) => x.name), dateWords(s.eventDate), kpi ? `${kpi.label} ${kpi.value} ${kpi.lastUpdated ?? ''}` : ''].join('\n');
+  return [s.title, s.detail, s.trackerName, ...s.sources.map((x) => x.name), dateWords(s.eventDate), kpi ? `${kpi.label} ${kpi.value} ${kpiDay(kpi)}` : ''].join('\n');
 }
 
 type BriefEntry = NonNullable<ReturnType<typeof BriefScriptSchema.safeParse>['data']>['stories'][number];
@@ -192,6 +200,10 @@ export function briefStory(s: StoryContext, e: BriefEntry | null, world: Feature
   const pts: [number, number][] = [[place.lon, place.lat], ...arcs.map((a) => [a.to.lon, a.to.lat] as [number, number])];
   const feature = s.focus ? featureByName(s.focus, world) : null;
   const cam = offsetCam(arcs.length ? fitCam(pts, 1.5) : storyCam(s.place, feature), 0, 70);
+  // Whole titles only: a cut could drop who says so ("…, Houthis say") and leave a claim standing as fact.
+  const row = (x: { date: string; title: string; sources: SourceRef[] }) => ({ date: x.date, text: dropOutletAttribution(x.title, x.sources), source: bestSource(x.sources) });
+  const fits = (x: { text: string }) => x.text.length <= BRIEF_LIMITS.elsewhere;
+  const elsewhere = (s.elsewhere ?? []).map((x) => ({ ...row(x), place: toPlace(x.place) })).filter(fits);
   const highlight = e?.highlight && e.headline.includes(e.highlight) ? e.highlight : undefined;
   return {
     slug: s.slug,
@@ -207,8 +219,8 @@ export function briefStory(s: StoryContext, e: BriefEntry | null, world: Feature
     cam,
     arcs,
     ...(kpi ? { kpi: toKpi(kpi) } : {}),
-    // Whole titles only: a cut could drop who says so ("…, Houthis say") and leave a claim standing as fact.
-    elsewhere: (s.elsewhere ?? []).map((x) => ({ date: x.date, text: dropOutletAttribution(x.title, x.sources), place: toPlace(x.place), source: bestSource(x.sources) })).filter((x) => x.text.length <= BRIEF_LIMITS.elsewhere),
+    elsewhere,
+    earlier: elsewhere.length ? [] : (s.earlier ?? []).map(row).filter(fits).slice(0, 2).sort((a, b) => b.date.localeCompare(a.date)),
     source: bestSource(s.sources),
     ...((e ? e.caveat ?? fb.caveat : fb.caveat) ? { caveat: (e ? e.caveat ?? fb.caveat : fb.caveat)! } : {}),
     ...(e ? {} : { fallback: true }),
@@ -272,7 +284,7 @@ export function deepGrounding(ctx: DeepContext): string {
   return [
     ctx.trackerName,
     ...ctx.events.map((e) => `${e.title}\n${e.detail}\n${dateWords(e.date)}\n${e.sources.map((s) => s.name).join(', ')}`),
-    ...ctx.kpis.map((k) => `${k.label} ${k.value} ${k.source ?? ''} ${k.lastUpdated ? dateWords(k.lastUpdated.slice(0, 10)) : ''}`),
+    ...ctx.kpis.map((k) => `${k.label} ${k.value} ${k.source ?? ''} ${kpiDay(k)}`),
     dateWords(ctx.date),
   ].join('\n');
 }
@@ -433,6 +445,9 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
           return { date: ev(i.eventId).date, label: i.label, ...(at ? { place: toPlace(at) } : {}) };
         })
         .sort((a, b) => a.date.localeCompare(b.date));
+      // Only what the voice names, or the picture runs ahead of it: "DEC 21" showed while it spoke of December 18 (2026-12-23).
+      const times = saidTimes(spreadWords(s.say, 0, 10), items);
+      const said = items.filter((_, k) => times[k] !== null);
       const from = items[0].date;
       const to = items[items.length - 1].date;
       const points = ctx.mapPoints
@@ -442,7 +457,7 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
       const pts: [number, number][] = [...items.flatMap((i) => (i.place ? [[i.place.lon, i.place.lat] as [number, number]] : [])), ...points.map((p) => [p.lon, p.lat] as [number, number])];
       // Fewer than two places: the tracker's country, not the whole globe.
       const country = ctx.focus[0] ? featureByName(ctx.focus[0], world) : null;
-      return { kind: 'timeline', say: s.say, items, points, cam: pts.length >= 2 ? fitCam(pts, 1.0) : country ? fitFeature(country, pts) : home };
+      return { kind: 'timeline', say: s.say, items: said.length >= 2 ? said : items, points, cam: pts.length >= 2 ? fitCam(pts, 1.0) : country ? fitFeature(country, pts) : home };
     }
     case 'numbers':
       return { kind: 'numbers', say: s.say, kpis: s.kpiIds.map((id) => toKpi(ctx.kpis.find((k) => k.id === id)!)), cam: home };

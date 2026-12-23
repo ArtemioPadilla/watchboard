@@ -12,6 +12,8 @@
  * failure, never a pass.
  */
 
+import { readSeconds } from './beats';
+
 /** Prefix of the console line LayoutProbe prints and the CLI reads. */
 export const PROBE = 'WB_LAYOUT ';
 
@@ -43,8 +45,10 @@ export const QA = {
   safe: { top: 262, bottom: 1376, left: 60, right: 974 },
   /** Below this opacity a text is arriving or leaving. */
   settled: 0.6,
-  /** Share of the smaller text covered by another before it counts. */
+  /** Share of a map label covered by another text before it counts. */
   overlap: 0.12,
+  /** Two texts of the interface may not share even this many pixels: their lines are already measured without their slack. */
+  touch: 2,
   minFont: 18,
   /** WCAG's floor for large text is 3; under 2 it cannot be read at all. */
   contrast: { error: 2, warning: 3 },
@@ -91,14 +95,31 @@ export function layoutProblems(boxes: TextBox[], q = QA): Problem[] {
   for (let i = 0; i < written.length; i++) {
     for (let k = i + 1; k < written.length; k++) {
       const [a, b] = [written[i], written[k]];
+      const ui = a.layer === 'ui' && b.layer === 'ui';
+      const touching = ui && a.lines.some((x) => b.lines.some((y) =>
+        Math.min(x.x + x.w, y.x + y.w) - Math.max(x.x, y.x) >= q.touch && Math.min(x.y + x.h, y.y + y.h) - Math.max(x.y, y.y) >= q.touch));
       const covered = a.lines.reduce((n, x) => n + b.lines.reduce((m, y) => m + shared(x, y), 0), 0);
       const smaller = Math.min(a.lines.reduce((n, r) => n + areaOf(r), 0), b.lines.reduce((n, r) => n + areaOf(r), 0));
-      if (smaller > 0 && covered / smaller > q.overlap) {
-        out.push({ level: a.layer === 'ui' && b.layer === 'ui' ? 'error' : 'warning', rule: 'overlap', text: `${quote(a.text)} and ${quote(b.text)} overlap` });
+      if (touching || (smaller > 0 && covered / smaller > q.overlap)) {
+        out.push({ level: ui ? 'error' : 'warning', rule: 'overlap', text: `${quote(a.text)} and ${quote(b.text)} overlap` });
       }
     }
   }
   return out;
+}
+
+/** The first frame is the cover the apps show before anyone presses play: its headline must already be there. */
+export function coverProblems(boxes: TextBox[]): Problem[] {
+  const headline = boxes.some((b) => b.layer === 'ui' && b.fontSize >= 50 && b.opacity >= 0.95 && /\p{L}{3}/u.test(b.text));
+  return headline ? [] : [{ level: 'error', rule: 'cover', text: 'the first frame, which posts show as the cover, has no headline' }];
+}
+
+/** Texts that leave the screen before they can be read. A warning: the voice usually says them too. */
+export function readingProblems(texts: { text: string; from: number; to: number }[]): Problem[] {
+  return texts.flatMap((x) => {
+    const need = readSeconds(x.text);
+    return x.to - x.from + 0.05 >= need ? [] : [{ level: 'warning' as const, rule: 'reading-time', text: `${quote(x.text)} shows for ${(x.to - x.from).toFixed(1)} s and takes ${need.toFixed(1)} s to read` }];
+  });
 }
 
 /** Sample times of one segment's slot: the entrance done, the middle, and just before the next one. */

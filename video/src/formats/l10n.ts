@@ -9,7 +9,9 @@ export type Lang = 'en' | 'es';
 export const UI = {
   en: {
     also: 'ALSO THIS WEEK',
-    asOf: 'as of',
+    earlier: 'EARLIER ON THIS TOPIC',
+    /** A figure's date: the data's own, or (`checked`) the day it was verified. */
+    dated: (day: string, checked?: boolean) => `${checked ? 'checked' : 'as of'} ${day}`,
     everyStory: ['Every story has', 'a timeline and its sources.'],
     live: (n: number) => `${n} live trackers · updated daily`,
     explained: 'EXPLAINED',
@@ -31,7 +33,8 @@ export const UI = {
   },
   es: {
     also: 'TAMBIÉN ESTA SEMANA',
-    asOf: 'al',
+    earlier: 'ANTES EN ESTE TEMA',
+    dated: (day: string, checked?: boolean) => `${checked ? 'verificado el' : /^\d/.test(day) ? 'al' : 'a'} ${day}`,
     everyStory: ['Cada noticia tiene', 'su cronología y sus fuentes.'],
     live: (n: number) => `${n} trackers en vivo · datos diarios`,
     explained: 'EXPLICADO',

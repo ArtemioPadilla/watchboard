@@ -39,11 +39,12 @@ import { GEO, KOKORO, ensurePinned } from './pinned.js';
 import { buildPrompt } from './prompt.js';
 import { BT709_TAGS, colorProblems } from './delivery.js';
 import { PACE, paceLines, paceReport, paceSamples } from './pace.js';
-import { layoutProblems, mediaProblems, qaLines, parseLoudness, sampleTimes, PROBE, type Problem, type TextBox } from './qa.js';
+import { coverProblems, layoutProblems, readingProblems, mediaProblems, qaLines, parseLoudness, sampleTimes, PROBE, type Problem, type TextBox } from './qa.js';
 import { SFX, passSamples, tickSamples, wav } from './sfx.js';
 import { ES_PROMPT, localizePlan, slotsOf } from './localize.js';
 import { pickBrief, pickDeepDive, BRIEF_MIN } from './select.js';
-import { VOICE_SPEED, briefTimeline, deepTimeline, estimateSegment } from './timing.js';
+import { cardTiming, secondBeat } from './beats.js';
+import { VOICE_SPEED, briefTimeline, deepTimeline, estimateSegment, milestoneTimes, saidTimes } from './timing.js';
 import { BriefPlanSchema, DeepPlanSchema, type Cam, type Plan, type Segment } from './types.js';
 
 export const SKIP = 78;
@@ -373,11 +374,40 @@ const H = 1920;
 
 // ── check ────────────────────────────────────────────────────────────────────
 
-/** The frames of a plan worth measuring: three per story or scene. */
+/** The frames of a plan worth measuring: the first one, then three per story or scene. */
 export function checkTimes(plan: Plan): number[] {
   const segs = plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x));
   const { starts } = plan.format === 'brief' ? briefTimeline(segs) : deepTimeline(segs);
-  return starts.slice(1).flatMap((end, k) => sampleTimes(starts[k], end));
+  return [0, ...starts.slice(1).flatMap((end, k) => sampleTimes(starts[k], end))];
+}
+
+/** What a plan puts on screen to be read, and from when to when. */
+export function readTimes(plan: Plan): { text: string; from: number; to: number }[] {
+  const segs = plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x));
+  if (plan.format === 'brief') {
+    const { starts, voice } = briefTimeline(segs);
+    return plan.stories.flatMap((s, k) => {
+      const end = starts[k + 1];
+      const second = voice[k] + secondBeat(segs[k]);
+      const rows = (s.photo ? [] : s.elsewhere.length ? s.elsewhere : s.earlier).map((x) => x.text);
+      const card = cardTiming(rows, second, end);
+      return [
+        { text: s.headline, from: starts[k], to: end },
+        ...(s.context ? [{ text: s.context, from: second, to: end }] : []),
+        ...(card ? card.at.map((from, r) => ({ text: rows[r], from, to: end - 0.55 })) : []),
+      ];
+    });
+  }
+  const { starts, voice } = deepTimeline(segs);
+  return plan.scenes.flatMap((s, k) => {
+    const [start, end] = [starts[k], starts[k + 1]];
+    if (s.kind === 'hook') return [{ text: s.headline, from: start, to: end }];
+    if (s.kind === 'list') return [{ text: [s.title, ...s.items].join(' '), from: start, to: end }];
+    if (s.kind === 'caveat') return [{ text: [...s.known, ...s.unknown].join(' '), from: start, to: end }];
+    if (s.kind !== 'timeline') return [];
+    const at = milestoneTimes(saidTimes(segs[k].words, s.items), 0.2, segs[k].duration - 0.6).map((x) => voice[k] + x);
+    return s.items.map((x, j) => ({ text: x.label, from: at[j], to: at[j + 1] ?? end }));
+  });
 }
 
 /** The median colour behind a text: the frame's pixels under it that are not the text's own. */
@@ -487,8 +517,11 @@ async function cmdCheck(): Promise<number> {
       }),
     });
   });
+  await attempt('the reading times', () => {
+    frames.push({ t: -1, problems: readingProblems(readTimes(plan)) });
+  });
   await attempt('the text on screen', async () => {
-    for (const f of await layoutFrames(plan)) frames.push({ t: f.t, problems: layoutProblems(f.boxes) });
+    for (const f of await layoutFrames(plan)) frames.push({ t: f.t, problems: [...layoutProblems(f.boxes), ...(f.t === 0 ? coverProblems(f.boxes) : [])] });
   });
   const lines = qaLines(opt('name', plan.format)!, frames);
   console.log(lines.join('\n'));
@@ -516,7 +549,7 @@ export function publishData(plan: Plan, ctx: BriefContext | DeepContext) {
         const c = (ctx as BriefContext).stories.find((x) => x.eventId === s.eventId);
         return {
           slug: s.slug,
-          name: es ? s.tracker : c?.trackerName ?? s.tracker,
+          name: s.tracker, // the short name, as in the video: the long ones ("… Explosions Tracker") read badly in a post
           icon: '',
           // The Spanish cut's headline goes where the Spanish captions read it; the English one stays the record's.
           headline: es ? c?.title ?? s.headline : s.headline,

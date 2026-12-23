@@ -15,6 +15,7 @@ Rules that apply to every word:
 - Use only facts stated in the context file. Do not search, fetch or read anything else. Do not use sub-agents or background tasks.
 - Every number you write (counts, percentages, money, years) must appear in the context exactly as a number. Write dates as words ("December 14", never "12/14"). Never estimate, round up or combine figures.
 - Attribute claims: "according to Reuters", "the health ministry said", "Israel's army says". A claim by one side is stated as that side's claim.
+- A KPI's asOf is the day its figure is of: you may say "as of December 20". A checkedOn is only the day we verified it: never give it as the figure's date.
 - When a story rests on one publisher, or on state media, or on an anonymous official, say so.
 - Plain, calm newsroom English. Present tense for what is happening now. No hype ("shocking", "huge", "slams"), no "breaking", no questions to the viewer, no emoji, no hashtags, no URLs, no exclamation marks.
 - The narration is read by a synthetic voice: write numbers as digits ("4,386", "6.4 percent"), spell out abbreviations the first time unless universally known (UN, US, EU, NATO).
@@ -41,7 +42,7 @@ Format: the deep dive — one story explained in about 70 seconds, for someone w
 
 1. {"kind":"hook","eventId":"<anchorEventId>","headline":"…","highlight":"…","say":"…"} — headline at most 48 characters; say: 1-2 sentences that state the news and promise what we know and what we don't.
 2. {"kind":"where","placeIds":["p1","p2"],"highlights":[{"country":"…","color":"red|amber|blue|green"}],"arcs":[{"from":"p1","to":"p2","kind":"strike|link|cut"}],"say":"…"} — where this happens and who is involved. Place ids and country names only from the context lists.
-3. {"kind":"timeline","items":[{"eventId":"…","label":"…"}],"say":"…"} — 2 to 5 earlier events that led here, oldest first; label at most 28 characters. The video shows each event's own date: do not put dates in labels.
+3. {"kind":"timeline","items":[{"eventId":"…","label":"…"}],"say":"…"} — 2 to 5 earlier events that led here, oldest first; label at most 28 characters. In say, name every item in that order with its date ("On December 18, …"), one short sentence each: an item the voice does not name is left out, so list only what fits. The video shows each event's own date: do not put dates in labels.
 4. {"kind":"numbers","kpiIds":["…"],"say":"…"} — 1 to 3 KPIs that measure the situation; say the figures with what they measure and who counted them.
 5. optional, one of:
    {"kind":"quote","eventId":"…","text":"…","say":"…"} — text copied word for word from that event's detail (at most 160 characters), or
