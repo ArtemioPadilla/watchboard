@@ -1897,6 +1897,8 @@ body::before {
 .cc-feed-tab:hover { color: var(--text-primary); }
 /* Amber says where you are, as in the site menu. */
 .cc-feed-tab.is-active { color: var(--text-primary); border-bottom-color: var(--here); }
+.cc-phone-tabs { display: flex; flex-shrink: 0; border-bottom: 1px solid var(--border); background: var(--bg-primary); }
+.cc-phone-tabs .cc-feed-tab { flex: 1; min-height: 44px; }
 .cc-feed-tab:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
 .cc-compare-count { font: 500 var(--size-note)/1.2 var(--font-text); color: var(--text-secondary); }
 
@@ -2423,6 +2425,8 @@ body::before {
   cursor: pointer;
 }
 .cc-cluster-chip {
+  flex: none;
+  white-space: nowrap;
   min-width: 18px;
   height: 18px;
   padding: 0 4px;

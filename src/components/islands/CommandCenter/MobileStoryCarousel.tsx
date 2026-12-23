@@ -41,12 +41,6 @@ interface Props {
 
 const SWIPE_THRESHOLD_PX = 50;
 
-const KPI_COLORS = [
-  'var(--accent-red)',
-  'var(--accent-amber)',
-  'var(--accent-blue)',
-] as const;
-
 const LIVE_THRESHOLD_MS = 6 * 3600_000;
 
 // ── Helpers ──
@@ -176,77 +170,46 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
           mobile tour there put a second aria-modal dialog behind the desktop
           one and stole the first Tab (A11Y-01 / F-05). */}
       {enabled && <MobileOnboarding />}
-      <MotionToggle
-        className="story-motion-toggle"
-        style={{
-          position: 'absolute',
-          top: 6,
-          right: 42,
-          zIndex: 10,
-          background: 'rgba(0,0,0,0.4)',
-          border: '1px solid rgba(255,255,255,0.15)',
-          borderRadius: '50%',
-          width: 28,
-          height: 28,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: 'rgba(255,255,255,0.7)',
-          cursor: 'pointer',
-          fontSize: '0.75rem',
-        }}
-      />
-      <button
-        type="button"
-        aria-label={t('tour.replay', locale)}
-        title={t('tour.replay', locale)}
-        onClick={() => {
-          resetTour('mobile');
-          window.dispatchEvent(new CustomEvent(MOBILE_TOUR_REPLAY_EVENT));
-        }}
-        style={{
-          position: 'absolute',
-          top: 6,
-          right: 8,
-          zIndex: 10,
-          background: 'rgba(0,0,0,0.4)',
-          border: '1px solid rgba(255,255,255,0.15)',
-          borderRadius: '50%',
-          width: 28,
-          height: 28,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: 'rgba(255,255,255,0.7)',
-          cursor: 'pointer',
-          fontSize: '0.85rem',
-        }}
-      >↻</button>
       {/* Circle row. Each circle is a real link to its dashboard (audit
           2026-12-19: the homepage HTML linked to no tracker): a tap shows
           the story, a new-tab click or a crawler follows the link. */}
-      <div className="story-circles" ref={circlesRef}>
-        {story.eligible.map((t, i) => (
-          <a
-            key={t.slug}
-            className="story-circle"
-            href={trackerHref(basePath, t.slug, locale)}
-            aria-current={i === story.currentIndex ? 'true' : undefined}
-            onClick={(e) => {
-              if (isNewTabClick(e)) return;
-              e.preventDefault();
-              story.goTo(i);
-              if (story.paused) story.handleResume();
-            }}
-          >
-            <span
-              className={`story-circle-ring${i === story.currentIndex ? ' active' : ''}${story.seenSlugs.has(t.slug) && i !== story.currentIndex ? ' seen' : ''}`}
+      <div className="story-row">
+        <div className="story-circles" ref={circlesRef}>
+          {story.eligible.map((t, i) => (
+            <a
+              key={t.slug}
+              className="story-circle"
+              href={trackerHref(basePath, t.slug, locale)}
+              aria-current={i === story.currentIndex ? 'true' : undefined}
+              onClick={(e) => {
+                if (isNewTabClick(e)) return;
+                e.preventDefault();
+                story.goTo(i);
+                if (story.paused) story.handleResume();
+              }}
             >
-              <span className="story-circle-inner" aria-hidden="true">{t.icon ?? '?'}</span>
-            </span>
-            <span className="story-circle-label">{t.shortName}</span>
-          </a>
-        ))}
+              <span
+                className={`story-circle-ring${i === story.currentIndex ? ' active' : ''}${story.seenSlugs.has(t.slug) && i !== story.currentIndex ? ' seen' : ''}`}
+              >
+                <span className="story-circle-inner" aria-hidden="true">{t.icon ?? '?'}</span>
+              </span>
+              <span className="story-circle-label">{t.shortName}</span>
+            </a>
+          ))}
+        </div>
+        <div className="story-controls">
+          <MotionToggle className="wb-pill wb-pill--icon" />
+          <button
+            type="button"
+            className="wb-pill wb-pill--icon"
+            aria-label={t('tour.replay', locale)}
+            title={t('tour.replay', locale)}
+            onClick={() => {
+              resetTour('mobile');
+              window.dispatchEvent(new CustomEvent(MOBILE_TOUR_REPLAY_EVENT));
+            }}
+          >↻</button>
+        </div>
       </div>
 
       {/* Story card */}
@@ -286,11 +249,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
               {t('story.day', locale)} {tracker.dayCount} &middot; {relativeTime(tracker.lastUpdated, locale)}
             </div>
           </div>
-          {isLive(tracker.lastUpdated) ? (
-            <span className="story-live-badge" suppressHydrationWarning>{story.paused ? t('story.paused', locale) : t('story.live', locale)}</span>
-          ) : (
-            <span className="story-date" suppressHydrationWarning>{relativeTime(tracker.lastUpdated, locale)}</span>
-          )}
+          {isLive(tracker.lastUpdated) && <span className="cc-live" suppressHydrationWarning>{t('story.live', locale)}</span>}
         </div>
 
         {/* Image area — carousel when paused, slide-indexed image otherwise */}
@@ -323,28 +282,11 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
           const headlineLang = eventSlide ? fallbackLang(locale, true) : hero.lang;
           const displayBriefing = (story.slideIndex > 0 && currentSlideImage?.eventDetail) ? currentSlideImage.eventDetail : (tracker.digestSummary ?? tracker.description);
           return (
-            <>
               <div className="story-content">
                 {displayHeadline && <p className={`story-headline ${story.paused ? 'story-headline-expanded' : ''}`} lang={headlineLang}>{displayHeadline}</p>}
+                {/* Digest summaries, event details and descriptions are English data. */}
+                {displayBriefing && <p className="story-briefing-text" lang={fallbackLang(locale, true)}>{displayBriefing}</p>}
               </div>
-              {displayBriefing && (
-                <div className={`story-briefing ${story.paused ? 'story-briefing-expanded' : ''}`}>
-                  <div className="story-briefing-label">
-                    <span className="story-briefing-dot" />
-                    {t('story.briefing', locale)}
-                    {story.slideIndex === 0 && tracker.digestSectionsUpdated && tracker.digestSectionsUpdated.length > 0 && (
-                      <span className="story-briefing-sections">
-                        {tracker.digestSectionsUpdated.length} {t('story.sectionsUpdated', locale)}
-                      </span>
-                    )}
-                  </div>
-                  {/* Digest summaries, event details and descriptions are English data. */}
-                  <p className="story-briefing-text" lang={fallbackLang(locale, true)}>
-                    {displayBriefing}
-                  </p>
-                </div>
-              )}
-            </>
           );
         })()}
 
@@ -353,7 +295,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
           <div className="story-kpis">
             {tracker.topKpis.slice(0, 3).map((kpi, i) => (
               <div key={i} className="story-kpi">
-                <div className="story-kpi-value" style={{ color: KPI_COLORS[i % KPI_COLORS.length] }}>
+                <div className="story-kpi-value">
                   {kpi.value}
                 </div>
                 <div className="story-kpi-label">{kpi.label}</div>
@@ -362,18 +304,11 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
           </div>
         )}
 
-        {/* Read more link (always visible) */}
-        <a
-          className="story-open-link"
-          href={trackerHref(basePath, tracker.slug, locale)}
-          onClick={(e) => e.stopPropagation()}
-        >
-          {t('story.readMore', locale)}
-        </a>
-
-        {/* Swipe hint */}
-        <div className="story-swipe-hint">
-          {story.paused ? t('story.tapToResume', locale) : t('story.swipeHint', locale)}
+        <div className="story-actions">
+          <a className="wb-pill story-open-link" href={trackerHref(basePath, tracker.slug, locale)} onClick={(e) => e.stopPropagation()}>
+            {t('story.readMore', locale)}
+          </a>
+          <span className="story-swipe-hint">{story.paused ? t('story.tapToResume', locale) : t('story.swipeHint', locale)}</span>
         </div>
 
         {/* Touch zones (hidden when paused to allow full card tap) */}
@@ -410,7 +345,6 @@ function StoryImage({ tracker, slideIndex = 0, locale }: { tracker: TrackerCardD
           referrerPolicy="no-referrer"
           onError={() => markFailed(slideImage.url)}
         />
-        <div className="story-image-gradient" />
         <span className="story-image-attribution">
           {slideImage.source} &middot; T{slideImage.tier}
         </span>
@@ -431,7 +365,6 @@ function StoryImage({ tracker, slideIndex = 0, locale }: { tracker: TrackerCardD
           referrerPolicy="no-referrer"
           onError={() => markFailed(media.url)}
         />
-        <div className="story-image-gradient" />
         <span className="story-image-attribution">
           {media.source} &middot; T{media.tier}
         </span>
@@ -453,11 +386,8 @@ function StoryImage({ tracker, slideIndex = 0, locale }: { tracker: TrackerCardD
           onError={() => markFailed(tileUrl)}
         />
         {isOsmTile(tileUrl) && (
-          <div className="story-map-markers">
-            <div className="story-map-marker" style={{ top: '50%', left: '50%' }} />
-          </div>
+          <div className="story-map-marker" />
         )}
-        <div className="story-image-gradient" />
       </>
     );
   }
@@ -466,20 +396,11 @@ function StoryImage({ tracker, slideIndex = 0, locale }: { tracker: TrackerCardD
   return (
     <>
       <div
-        className="story-image-map"
-        style={{
-          background: domainGradient(tracker.domain),
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '64px',
-          width: '100%',
-          height: '100%',
-        }}
+        className="story-image-map story-image-none"
+        style={{ background: domainGradient(tracker.domain) }}
       >
         {tracker.icon ?? '?'}
       </div>
-      <div className="story-image-gradient" />
     </>
   );
 }

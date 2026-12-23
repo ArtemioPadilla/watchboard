@@ -51,6 +51,17 @@ test.describe('on a phone', () => {
     await expect.poll(() => pane(page)).not.toBe(inFull);
   });
 
+  test('the bar of the topic passes over the map\'s buttons', async ({ page }) => {
+    await openMap(page);
+    const over = await page.evaluate(() => {
+      const button = document.querySelector('.topic-map-expand')!;
+      scrollBy({ top: button.getBoundingClientRect().top - 4, behavior: 'instant' });
+      const r = button.getBoundingClientRect();
+      return Boolean(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('.topic-bar'));
+    });
+    expect(over).toBe(true);
+  });
+
   test('the filters open from a button and leave the map in sight', async ({ page }) => {
     await openMap(page);
     const filters = page.locator('.topic-map .map-controls-overlay');
