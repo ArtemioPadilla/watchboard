@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-23T17:55:46Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "somalia-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcFFVZG85c2ZrdkhQeGVxcl9YamdpTTgySlR3ZGtUMEgtd3U3ZTlXUmdGd0ZGNTZ5NjhKM2JwN05yTDk0SmNKRXRhZExLTDhjMDNHd0dVY1h3dTFsVzhuaENHWTM0Q2ptTUdYZ0Nwd1ZPSDk1LUlqQ2NMYnBvN3JGYzRaSF94N2dZY3JqR1J5a1VBRi1GbHI1SXV2bnFJdHVkN2FYa3cyWnNmaFlRa2hV?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
