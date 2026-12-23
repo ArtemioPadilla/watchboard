@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T01:10:07Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sara-duterte-impeachment"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1013451/robin-padilla-bong-go-ask-sc-to-stop-sotto-s-confirmation-as-vp/story/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
