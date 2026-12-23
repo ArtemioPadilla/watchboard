@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T08:40:37Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nigeria"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/23/el-ejercito-de-nigeria-mata-a-14-terroristas-tras-repeler-un-ataque-en-el-este-del-pais/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
