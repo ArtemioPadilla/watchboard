@@ -47,7 +47,7 @@
     },
     "deltaNote": "Monitoreo semanal de Rosstat: AI-95 a 78.61 RUB/L el 14 de dic frente a 77.86 el 7 de dic; la gasolina al menudeo subió 1.0% en la semana",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "crude-throughput",
@@ -64,7 +64,7 @@
     },
     "deltaNote": "Por debajo de ~4.2 millones de barriles diarios en octubre; al menos 18 refinerías atacadas desde finales de octubre; Kpler prevé una recuperación parcial a 3.5-3.6 millones en diciembre; la primera mitad de diciembre promedió ~3.3 millones de barriles diarios (fuentes de Reuters vía OilPrice, 17 de dic)",
     "trend": "down",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "states-of-emergency",
@@ -79,25 +79,35 @@
   {
     "id": "belarus-gasoline-imports",
     "label": "Importaciones de gasolina desde Bielorrusia",
-    "value": "~141,000 tonnes/month",
+    "value": "~144,000 tonnes/month (Nov 2026)",
     "color": "blue",
-    "source": "Meduza / Belarusian export data, Jun 2026",
+    "source": "The Moscow Times / Reuters calculations, Dec 4 2026",
     "contested": false,
-    "delta": "~20x YoY",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "delta": "-15% m/m",
+    "deltaDetail": {
+      "value": -15,
+      "direction": "down",
+      "period": "since Oct 2026"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "inflation-forecast-2026",
     "label": "Pronóstico de inflación a fines de 2026",
-    "value": "6.2%",
+    "value": "7.1–7.6%",
     "color": "amber",
-    "source": "Analyst consensus / Bank of Russia commentary, Jul 2026",
+    "source": "Bank of Russia forecast, Oct 23 2026",
     "contested": false,
-    "delta": "+4.2pp",
-    "deltaNote": "La inflación mensual de junio llegó a 10.6% anualizada, frente a 2% en mayo",
+    "delta": "+1.1–0.6pp",
+    "deltaDetail": {
+      "value": 0.6,
+      "direction": "up",
+      "period": "since Jul 2026 (6.0–7.0%)"
+    },
+    "deltaNote": "El Banco de Rusia elevó su rango para 2026 de 6.0–7.0% a 7.1–7.6%",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "petrol-station-availability",
@@ -143,14 +153,14 @@
   {
     "id": "gasoline-output-vs-demand",
     "label": "Producción de gasolina frente a la demanda interna",
-    "value": "~70% (80,000 vs 115,000 t/day)",
+    "value": "~80% (2.5 vs 3.1 Mt, Nov 2026)",
     "color": "red",
-    "source": "Reuters, Aug 29 2026",
+    "source": "Reuters industry sources via Cyprus Mail, Dec 2 2026",
     "contested": false,
-    "delta": "-35,000 t/day gap",
-    "deltaNote": "Baja desde ~80% (promedio de 90,000 t/día) a principios de agosto, tras nuevos ataques con drones contra las refinerías de Perm, Nizhni Nóvgorod y Yaroslavl; otro ataque el 30 de ago alcanzó Kirishi (KINEF), la segunda mayor refinería de Rusia, justo cuando se preparaba para reanudar la producción tras reparaciones anteriores",
+    "delta": "-24% m/m output",
+    "deltaNote": "Producción de gasolina de noviembre: 2.5 Mt frente a 3.4 Mt en octubre; unas 20% por debajo de la demanda interna de hasta 3.1 Mt",
     "trend": "down",
-    "lastUpdated": "2026-08-30T00:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "diesel-refineries-curtailed",

@@ -2,16 +2,22 @@
   {
     "id": "jpmorgan-dimon-post-quantum-july-target",
     "year": "Dec 18, 2026",
-    "title": "Reuters: Dimon, de JPMorgan, dice a directores de bancos que el banco apunta a julio para el cifrado poscuántico",
+    "title": "Dimon, de JPMorgan, dice a directores generales de bancos que el banco apunta al 1 de julio de 2027 para el cifrado poscuántico",
     "type": "deployment",
-    "detail": "Una publicación de Reuters en Bluesky (publicada el 18 de diciembre de 2026) dice que el director ejecutivo de JPMorgan, Jamie Dimon, dijo a directores de bancos que el banco apunta a julio para el cifrado poscuántico, en un reporte exclusivo de Reuters. No fue posible leer el artículo de Reuters: la página de Bluesky no devolvió texto de la publicación, por lo que aquí no se confirman el alcance de la migración ni el año de la meta de julio.",
+    "detail": "Reuters informó el 18 de diciembre de 2026, citando a dos personas familiarizadas con el asunto, que Jamie Dimon dijo a otros directores generales de bancos en una reunión privada que JPMorgan aspira a tener cifrado poscuántico implementado para el 1 de julio de 2027. El banco no espera tener todo el trabajo terminado para entonces, pero algunas áreas adoptarán el nuevo cifrado en esa fecha, y trabaja con sus proveedores. El impulso sigue a advertencias de la Agencia de Seguridad Nacional de EE. UU. y de una coalición de empresas tecnológicas estadounidenses, y a la preocupación de que los avances de la IA puedan acelerar la ruptura del cifrado clásico.",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only a tier 4 Bluesky post by Reuters was cited; the Reuters article itself was not seen. Needs the tier 2 Reuters article URL.",
+    "confidenceReason": "Read via Reuters' text republished on Euronext (tier 3); Reuters' own Bluesky post was not readable. Two anonymous sources.",
     "sources": [
       {
         "name": "Reuters (Bluesky)",
         "tier": 2,
         "url": "https://bsky.app/profile/reuters.com/post/3n4wk6nhq3m2q",
+        "pole": "western"
+      },
+      {
+        "name": "Reuters via Euronext",
+        "tier": 3,
+        "url": "https://live.euronext.com/en/financial-news/exclusive-dimon-told-bank-ceos-jpmorgan-targeting-july-post-quantum-encryption",
         "pole": "western"
       }
     ],
@@ -22,15 +28,21 @@
     "year": "Dec 18, 2026",
     "title": "Reuters: Microsoft acelera su renovación del cifrado poscuántico tras una advertencia de la NSA sobre amenazas de la IA",
     "type": "deployment",
-    "detail": "Una publicación de Reuters en Bluesky (18 de diciembre de 2026) informa que Microsoft acelera su renovación del cifrado poscuántico tras una advertencia de la NSA sobre amenazas de la IA. La página de Bluesky no devolvió texto de la publicación y no fue posible leer el artículo de Reuters, por lo que aquí no se confirman el calendario, el alcance de la migración ni el contenido de la advertencia de la NSA.",
+    "detail": "Microsoft adelantó de 2029 a fines de 2027 su meta de transición de productos y servicios críticos a la criptografía híbrida poscuántica, informó Anadolu el 18 de diciembre de 2026; Reuters lo presentó como consecuencia de una advertencia de la NSA sobre las amenazas de la IA. El director de tecnología de Azure, Mark Russinovich, citó el riesgo impulsado por la IA en una publicación del blog de seguridad de la empresa, y advirtió que la IA podría descubrir una debilidad crítica en los algoritmos clásicos actuales. Microsoft se unió a la Alianza de Criptografía Poscuántica, planea un estándar de agilidad criptográfica y compartirá una hoja de ruta actualizada a fines de enero de 2027.",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only a tier 4 Bluesky post by Reuters was cited; the Reuters article itself was not seen. Needs the tier 2 Reuters article URL.",
+    "confidenceReason": "Timeline read in Anadolu (tier 2), which does not mention the NSA; the NSA link comes from Reuters' headline, whose article was not readable.",
     "sources": [
       {
         "name": "Reuters (Bluesky)",
         "tier": 2,
         "url": "https://bsky.app/profile/reuters.com/post/3n4xtax5dua2q",
         "pole": "western"
+      },
+      {
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://aa.com.tr/en/economy/microsoft-speeds-up-post-quantum-cryptography-transition-to-2027/4164256",
+        "pole": "international"
       }
     ],
     "media": []

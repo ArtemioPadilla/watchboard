@@ -11,12 +11,17 @@
         "tier": 4,
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA0Wm9JaUlEaF9MbktoSm1MRjB5elIzenV0MnBKeFhEMnhIYlRKVGFZZThibDhRVWxYUFhtNS1JSFV5bXFGazZ0eW1ZbUk5TmplSVNWc1RDUU1lREl3UktqcmVlVkptZFVHaHE5cVdOb25IelVsVUHSAXtBVV95cUxOT1JsZmZOQ3RpNVFUNFNPaWN1bW9VXzh5UHliNVVfMXMtcFk0bzRpeGJhZ2ZmUm13OGpIdjZWYXlyZjJOOHI4cmpEVERNYmprdGxkXzI5cHFpUnNTelU5N29PaW41ZHoxdXlfS1NONldELWFFcjBib252Ulk?oc=5",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant",
+        "pole": "international"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only the aggregator link and headline were available; the CNBC article itself was not opened, so the source is tier 4.",
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The CNBC article itself was not opened; the statement is confirmed by the Al Jazeera report of 21 December.",
     "media": []
   },
   {
@@ -31,12 +36,17 @@
         "tier": 4,
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NYUktTTdWQjhMM0tPTXVpZlMxclNGM1QxcVFBX01sZTVUc0pLR1plNGtUUk5pYm9QeW1sRTFWZjV2cU84Z0liWnE4dkt1SGU0OWZ6UVl5X09JUQ?oc=5",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant",
+        "pole": "international"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only the aggregator link and headline were available; the original article and any CENTCOM release were not read, so the source is tier 4.",
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Al Jazeera, read in full, reports CENTCOM's figures; no CENTCOM release was opened.",
     "media": []
   },
   {
@@ -98,7 +108,8 @@
         "source": "Al Jazeera",
         "width": 1620,
         "height": 1080,
-        "format": "webp"
+        "format": "webp",
+        "bytes": 79836
       }
     ]
   },
@@ -107,18 +118,24 @@
     "year": "Dec 21, 2026",
     "title": "Irán acusa a los EAU de 'injerencia' tras las afirmaciones de un excomandante sobre ataques aéreos emiratíes, informa Euronews",
     "type": "diplomacy.statement",
-    "detail": "El portavoz de la Cancillería iraní, Ismail Baghaei, dijo que el relato de Khaled Mazrouei sobre ataques aéreos emiratíes contra Irán aumenta la 'responsabilidad internacional' de los EAU, informó Euronews el 21 de diciembre de 2026. Los EAU no han comentado las afirmaciones, que siguen sin verificarse, y la entrevista en pódcast en la que Mazrouei las hizo fue retirada.",
+    "detail": "El portavoz del Ministerio de Relaciones Exteriores de Irán, Ismail Baghaei, dijo que el relato de Khaled Mazrouei sobre ataques aéreos emiratíes contra Irán aumenta la 'responsabilidad internacional' de los EAU, informó Euronews el 21 de diciembre de 2026. Los EAU no han comentado las afirmaciones, que siguen sin verificarse, y la entrevista de podcast en la que Mazrouei las hizo fue retirada. El 22 de diciembre Al Jazeera informó que el viceministro de Relaciones Exteriores Kazem Gharibabadi dijo que Irán llevará a los EAU ante el Consejo de Seguridad de la ONU, lo considera responsable de una compensación por los daños y transmitió formalmente una protesta al gobierno emiratí.",
     "sources": [
       {
         "name": "Euronews",
         "tier": 2,
         "url": "https://bsky.app/profile/euronews.com/post/3n56tt6vkhd2h",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/22/iran-to-refer-uae-to-un-security-council-over-officials-claim-on-strikes",
+        "pole": "middle_eastern"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "disputed",
-    "confidenceReason": "Single tier 2 source; the underlying claims of Emirati strikes are unverified and the UAE has not responded.",
+    "confidenceReason": "Two tier 2 sources; the underlying claims of Emirati strikes are unverified and the UAE has not responded.",
     "media": [
       {
         "type": "image",
@@ -128,7 +145,8 @@
         "source": "Euronews",
         "width": 1000,
         "height": 524,
-        "format": "webp"
+        "format": "webp",
+        "bytes": 34328
       }
     ]
   },
@@ -137,18 +155,42 @@
     "year": "Dec 21, 2026",
     "title": "Ataque con dron de EE. UU. contra un auto cerca de Nasiriya, en el sur de Irak, mataría a cuatro, entre ellos dos iraníes y un comandante de Kataib Hezbolá, informa Al-Monitor",
     "type": "conflict.assault",
-    "detail": "El ejército de EE. UU. realizó un ataque con dron contra un auto cerca de la ciudad iraquí de Nasiriya, dijo a Al-Monitor un funcionario estadounidense, quien se negó a dar más detalles. Medios iraquíes informaron que el ataque alcanzó la carretera Bagdad-Basora en la gobernación de Dhi Qar, y Rudaw informó de cuatro pasajeros, entre ellos al menos un funcionario afiliado a milicias respaldadas por Irán. Sabrereen News de Irán, con vínculos con la IRGC, informó que murieron dos asesores militares iraníes y un comandante iraquí afiliado a Kataib Hezbolá. Haaretz informó que una fuente de seguridad iraquí dijo que no estaba claro si el vehículo había sido atacado desde el aire. El ataque ocurre mientras el primer ministro Ali al-Zaidi presiona a milicias respaldadas por Irán, como Kataib Hezbolá, para que se desarmen.",
+    "detail": "El ejército de EE. UU. realizó un ataque con dron contra un automóvil cerca de la ciudad iraquí de Nasiriyah, dijo un funcionario estadounidense a Al-Monitor, sin dar más detalles. Medios iraquíes informaron que el ataque alcanzó la autopista Bagdad-Basora en la gobernación de Dhi Qar, y Rudaw informó de cuatro pasajeros, entre ellos al menos un funcionario afiliado a milicias respaldadas por Irán. Sabrereen News de Irán, con vínculos con la IRGC, informó que murieron dos asesores militares iraníes y un comandante iraquí afiliado a Kataib Hezbollah. Haaretz informó que una fuente de seguridad iraquí dijo que no estaba claro si el vehículo fue atacado desde el aire. The Washington Post informó que un funcionario estadounidense familiarizado con la operación dijo que era la primera acción de este tipo reconocida en casi un año y que ocurrió mientras la guerra con Irán sigue sin resolverse. El ataque ocurre mientras el primer ministro Ali al-Zaidi presiona a milicias respaldadas por Irán, como Kataib Hezbollah, para que se desarmen. El blog en vivo de Al Jazeera del 22 de diciembre informó de cuatro muertos en el ataque con dron en la provincia de Dhi Qar, tres de ellos ciudadanos iraníes, y que Irak condenó el ataque. El 22 de diciembre Al Jazeera informó que el Ministerio de Relaciones Exteriores de Irán culpó a EE. UU. del ataque al vehículo, lo calificó de \"ataque terrorista\" y de violación de la soberanía de Irak, y exigió una investigación; el primer ministro de Irak ordenó una. Mohsen Rezaei, secretario del Consejo Supremo de Seguridad Nacional de Irán, dijo que los enemigos de Irán habían recurrido a \"asesinatos apresurados\", y el jefe de seguridad iraní prometió una \"venganza dolorosa\". Al Jazeera contó entre los muertos a tres iraníes y un comandante de Kataib Hezbollah. A última hora del 22 de diciembre, informó The Hindu, la Guardia Revolucionaria de Irán prometió una \"respuesta decisiva y dura\" en virtud del \"derecho legítimo a la defensa propia\", y describió a los tres iraníes como \"peregrinos iraníes\"; tres fuentes iraquíes dijeron a AFP que eran miembros de la Guardia.",
     "sources": [
       {
         "name": "Al-Monitor",
         "tier": 2,
         "url": "https://www.al-monitor.com/originals/2026/12/us-strike-southern-iraq-reportedly-kills-iran-backed-militia-figures",
         "pole": "middle_eastern"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/iran-war-live-irgc-claims-kuwait-attack-3-iranians-killed-in-iraq-strike",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Washington Post",
+        "tier": 2,
+        "url": "https://bsky.app/profile/washingtonpost.com/post/3n57ksdnnpg2s",
+        "pole": "western"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://bsky.app/profile/thehindu.com/post/3n5covtr27m2z",
+        "pole": "international"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Single tier 2 source citing an anonymous US official; the victims' identities come from Iranian IRGC-linked media and are not independently confirmed.",
+    "confidenceReason": "Two tier 2 sources citing an anonymous US official; the victims' identities come from Iranian IRGC-linked media and are not independently confirmed.",
     "media": [
       {
         "type": "image",
@@ -158,7 +200,8 @@
         "source": "Al-Monitor",
         "width": 1200,
         "height": 628,
-        "format": "jpeg"
+        "format": "jpeg",
+        "bytes": 183893
       }
     ]
   }

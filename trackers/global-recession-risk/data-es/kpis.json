@@ -1,19 +1,19 @@
 [
   {
     "id": "us-gdp-q1-2026-advance",
-    "label": "PIB de EE. UU. 3T 2026 (estimación adelantada)",
-    "value": "+3.4%",
+    "label": "PIB de EE. UU. T3 2026 (segunda estimación)",
+    "value": "+4.3%",
     "color": "green",
-    "source": "BEA GDP Advance Estimate, Q3 2026 (released October 29, 2026)",
+    "source": "BEA GDP Second Estimate, Q3 2026 (released November 25, 2026)",
     "contested": false,
-    "delta": "+1.2pp vs Q2 (+2.2%)",
-    "deltaNote": "29 OCT: PIB adelantado del 3T +3.4% anualizado frente a ~3.2% de consenso; el 2T se muestra ahora en +2.2%. Próxima revisión el 25 de nov. Antes: segunda estimación del 2T +1.5% (26 ago).",
+    "delta": "+0.9pp vs advance estimate (+3.4%)",
+    "deltaNote": "25 NOV: la segunda estimación del T3 se revisó al alza a +4.3% anualizado desde +3.4% en el avance, por inversión (software) y gasto en bienes; T2 +2.2%. Tercera estimación prevista el 23 de dic.",
     "trend": "up",
-    "lastUpdated": "2026-10-29T12:30:00Z",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {
-      "value": 1.2,
+      "value": 0.9,
       "direction": "up",
-      "period": "since Q2 2026"
+      "period": "since advance estimate"
     }
   },
   {
@@ -78,36 +78,36 @@
     "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-23",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
   },
   {
     "id": "ecb-deposit-rate",
     "label": "Tasa de la facilidad de depósito del BCE",
-    "value": "2.50%",
+    "value": "2.75%",
     "color": "blue",
-    "source": "ECB deposit facility rate (ECB Data Portal), 2026-09-16",
+    "source": "ECB deposit facility rate (ECB Data Portal), 2026-12-23",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-06-11"}
+    "lastUpdated": "2026-12-23",
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"}
   },
   {
     "id": "us-10y-treasury-yield",
     "label": "Rendimiento del Tesoro de EE. UU. a 10 / 30 años",
-    "value": "10Y near 5% (Sept 18)",
+    "value": "5.01% (10Y, Dec 22)",
     "color": "red",
-    "source": "CNBC / Federal Reserve H.15 / FRED / Yahoo Finance / TheStreet; July 23 - September 18, 2026",
+    "source": "Korea Times, Dec 22 2026 (10Y 5.01% vs 4.98% Dec 19)",
     "contested": false,
-    "delta": "+~5bp Sept 18 (back toward 5%) after -~5bp Sept 17 (to ~4.94-4.96%, snapping an eight-session rising streak) \u2014 a round trip around the Sept 16 FOMC decision",
+    "delta": "+3bp vs Dec 19 close (4.98%)",
     "deltaDetail": {
-      "value": 0.05,
+      "value": 0.03,
       "direction": "up",
-      "period": "24h"
+      "period": "since Dec 19"
     },
     "deltaNote": "ARCO 4-10 SEP: el sólido informe de empleo del 4 de sep llevó el bono a 10 años de vuelta a 4.79%, cerca de su máximo del ciclo del 2 de sep, mientras las probabilidades de alza de CME subían a ~58%. Los rendimientos siguieron subiendo en la nueva semana: una cuarta sesión seguida a la baja para las bolsas el 9 de sep coincidió con el bono a 10 años tocando su nivel más alto desde 2023, incluso después de que el secretario del Tesoro, Bessent, presentara un plan de recompra de bonos de 6 mil millones de dólares para apoyar la liquidez. El movimiento culminó el 10 de sep, cuando el IPP de agosto mostró una inflación mayorista que se acelera a 5.4% interanual (energía +4.2%, diésel +24.1%) por el choque petrolero del conflicto del Golfo — el mismo día en que el Brent superó los 105-107 dólares/barril (el más alto en ~4 meses) y el diésel llegó a un récord de 5.94 dólares/galón —, lo que llevó el bono a 10 años a cerca de 4.97%, su nivel más firme desde octubre de 2023. El IPC del 11 de sep (subyacente 0.3% mensual, alto) elevó las probabilidades de alza de la Fed a ~87%, aunque los rendimientos se moderaron algo al retroceder el petróleo y subir las bolsas. El máximo del bono a 30 años del 17 de ago, de 5.31-5.32% (el más alto desde junio de 2007), sigue siendo el máximo del ciclo para ese plazo. 14-16 SEP: las conversaciones de Salalah sobre Ormuz, pospuestas el lunes, llevaron el bono a 10 años a ~5.00% intradía (14 sep); una tercera sesión a la baja de las bolsas el 15 de sep tocó 5.02% intradía, superando el pico de 2023 hasta el nivel más alto desde julio de 2007, antes de que el propio alza de la Fed del 16 de sep hiciera bajar el bono a 10 años de nuevo de 5%, a ~4.95% al cierre. 17-18 SEP: el bono a 10 años bajó otros ~5 pb a ~4.94-4.96% el 17 de sep al retroceder el petróleo y subir las bolsas, cortando una racha de ocho sesiones al alza — solo para revertir el 18 de sep después de que la Guardia Revolucionaria de Irán atacara el petrolero Trend, con bandera de Togo, en el estrecho de Ormuz y advirtiera que los buques no autorizados enfrentan \"destrucción\", lo que empujó el rendimiento de nuevo hacia 5% mientras los operadores subían sus apuestas por otra alza de la Fed en octubre. La preocupación por la deuda nacional (cerca de 40 billones), la inflación persistente por encima de la meta y el conflicto no resuelto entre EE. UU. e Irán en el Golfo siguen siendo el piso estructural de los rendimientos de largo plazo.",
     "trend": "up",
-    "lastUpdated": "2026-09-18T13:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "us-consumer-confidence",
@@ -191,12 +191,12 @@
   {
     "id": "boj-policy-rate",
     "label": "Tasa de política del BOJ",
-    "value": "1.25%",
+    "value": "1.50%",
     "color": "blue",
-    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
+    "source": "Bank of Japan decision via Al Jazeera, 2026-12-18",
     "contested": false,
-    "trend": "down",
+    "trend": "up",
     "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"}
   }
 ]

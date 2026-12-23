@@ -22,18 +22,48 @@
     "year": "Dec 19, 2026",
     "title": "Francia despliega 70,000 policías e impone restricciones ante las protestas nacionales por el costo de la vida",
     "type": "social",
-    "detail": "France 24 informó el 19 de diciembre de 2026 que Francia desplegó 70,000 policías en todo el país e impuso restricciones ante las protestas por el costo de la vida, en medio del temor a la violencia durante la temporada de compras navideñas. No fue posible leer el cuerpo del artículo al redactar esto: no se confirman las restricciones específicas ni los organizadores, y la cobertura relacionada apunta a la participación de estudiantes.",
+    "detail": "France 24 informó el 19 de diciembre de 2026 que Francia desplegó a 70,000 policías en todo el país e impuso restricciones antes de protestas por el costo de la vida, ante el temor de violencia durante la temporada de compras navideñas. Al Jazeera informó después, el 19 de diciembre, que las protestas se extendieron por Francia por el alza del costo de la vida: la policía lanzó gas lacrimógeno y arrestó a cientos de personas, y unas 73,000 personas participaron pese a las prohibiciones. Un reporte en vivo de news.az del 20 de diciembre fijó en 662 el número de detenidos, con 73,000 en las calles. Daily Sabah informó que, según el Ministerio del Interior, unas 73,000 personas se sumaron a las manifestaciones, 5,500 de ellas en París, con grupos de unas decenas a varios cientos marchando en ciudades como Marsella y Lyon; no se reportó violencia ni saqueos graves. El ministro del Interior, Laurent Nunez, dijo \"misión cumplida\" y que 662 personas habían sido arrestadas, y advirtió que la policía permanecería \"extremadamente vigilante\" durante la noche.",
     "sources": [
       {
         "name": "France 24",
         "tier": 2,
         "url": "https://www.france24.com/en/france-deploys-70-000-police-and-imposes-restrictions-on-cost-of-living",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "news.az",
+        "tier": 3,
+        "url": "https://news.az/news/france-cost-of-living-protests-live-662-arrested-as-73-000-take-to-streets",
+        "pole": "eastern"
+      },
+      {
+        "name": "Daily Sabah",
+        "tier": 2,
+        "url": "https://www.dailysabah.com/world/europe/hundreds-arrested-as-protests-disrupt-frances-holiday-shopping",
+        "pole": "middle_eastern"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "verified",
-    "confidenceReason": "Headline and summary from a tier 2 outlet; article body unreadable, so details are unconfirmed.",
-    "media": []
+    "confidenceReason": "Two tier 2 outlets; Al Jazeera adds the protests' scale, but cities are not named. The article body could not be read when this was written: the specific restrictions and the organisers are not confirmed, and related coverage points to student participation.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1797717216.jpg?resize=1620%2C1080&quality=80",
+        "caption": "Police fire tear gas as anti-government protests sweep France",
+        "source": "Al Jazeera",
+        "width": 1620,
+        "height": 1080,
+        "format": "webp",
+        "bytes": 111446
+      }
+    ]
   }
 ]

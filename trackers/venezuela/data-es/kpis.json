@@ -36,14 +36,15 @@
   {
     "id": "poverty-rate",
     "label": "Tasa de pobreza extrema",
-    "value": "~65%",
+    "value": "~32% of households",
     "color": "red",
-    "source": "ENCOVI / Universidad Católica Andrés Bello (2023)",
+    "source": "ENCOVI 2025 / UCAB via La Patilla (May 7, 2026)",
     "contested": true,
-    "contestNote": "El gobierno disputa las cifras; las encuestas independientes muestran de forma constante entre 50 y 80 %",
+    "contestNote": "El gobierno disputa las cifras; el trabajo de campo de ENCOVI 2025 (mar–jun de 2025) es anterior a la transición de 2026",
     "trend": "down",
-    "deltaNote": "Mejoró desde ~80 % (2021) por la dolarización parcial",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "deltaNote": "Baja desde 36.5% de los hogares en 2024; 68% de los hogares en pobreza monetaria total",
+    "deltaDetail": { "value": -4.8, "direction": "down", "period": "vs 2024 (36.5%)" },
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "political-prisoners",
@@ -84,13 +85,13 @@
   {
     "id": "minimum-wage",
     "label": "Salario mínimo mensual",
-    "value": "$5.50",
+    "value": "Bs 130 (~$0.14)",
     "color": "amber",
-    "source": "BCV / Datanálisis (2024)",
+    "source": "La Patilla (Dec 4, 2026)",
     "contested": false,
-    "deltaNote": "Salario nominal en bolívares; la mayoría de los trabajadores depende de remesas en dólares",
-    "trend": "up",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "deltaNote": "Salario legal sin cambios desde marzo de 2022; salario nominal en bolívares, la mayoría de los trabajadores depende de bonos en dólares y remesas",
+    "trend": "stable",
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "earthquake-death-toll",

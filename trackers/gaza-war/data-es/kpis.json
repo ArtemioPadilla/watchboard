@@ -39,9 +39,9 @@
     "color": "amber",
     "source": "UN OCHA Humanitarian Situation Report (Dec 10, 2026)",
     "contested": false,
-    "contestNote": "Unos 1.6 millones de personas en 1,721 sitios de desplazamiento a octubre de 2026; 899,000 en sitios con riesgo de inundación; ~90% de la población desplazada en el punto máximo",
+    "contestNote": "Alrededor de 1.6 millones de personas en 1,721 sitios de desplazamiento a oct. de 2026; 899,000 en sitios con riesgo de inundación; ~90% de la población desplazada en el pico. Informe de OCHA del 17 de dic.: casi 1.4 millones (65%) viven en tiendas y refugios improvisados",
     "trend": "down",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-21",
     "deltaDetail": {
       "value": -300000,
       "direction": "down",
@@ -63,10 +63,10 @@
     "label": "Rehenes tomados el 7 de octubre",
     "value": "251",
     "color": "amber",
-    "source": "IDF / Israeli PM Office",
+    "source": "IDF / Israeli PM Office; confirmed by Times of Israel (Oct 7, 2026)",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "hostages-remaining",
@@ -136,11 +136,16 @@
   {
     "id": "reconstruction-cost-estimate",
     "label": "Costo estimado de reconstrucción de Gaza",
-    "value": "$80–$90B",
+    "value": "$71.4B",
     "color": "amber",
-    "source": "World Bank / UNDP",
+    "source": "EU / UN / World Bank final Gaza RDNA (Apr 20, 2026)",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "deltaDetail": {
+      "value": -13600,
+      "direction": "down",
+      "period": "since earlier $80–$90B estimate (midpoint $85B)"
+    },
+    "lastUpdated": "2026-12-23"
   }
 ]

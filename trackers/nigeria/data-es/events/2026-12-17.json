@@ -4,7 +4,7 @@
     "year": "Dec 17, 2026",
     "title": "Nigeria sufre un apagón nacional tras el colapso de la red eléctrica",
     "type": "economic",
-    "detail": "La BBC informó el 17 de diciembre de 2026 que Nigeria sufrió un apagón nacional tras el colapso de su red eléctrica. La página leída para esta entrada no confirmó la causa, la duración ni los detalles de la restauración. Una publicación de Reuters en Bluesky, citando datos del operador, lo describe como el segundo colapso de la red en 24 horas (no fue posible obtener el texto de la publicación; se tomó del resumen de la clasificación).",
+    "detail": "La red eléctrica nacional de Nigeria colapsó el 16 de diciembre y de nuevo el 17 de diciembre de 2026, causando un apagón en todo el país. Africanews informó el 18 de diciembre que el operador de la red, NISO, atribuyó el segundo colapso a una pérdida repentina de generación y dijo que no podía descartarse del todo el sabotaje o la interferencia externa; las investigaciones continuaban. La BBC y Reuters (citando datos del operador) también informaron del segundo colapso en menos de 24 horas.",
     "sources": [
       {
         "name": "BBC News",
@@ -17,6 +17,12 @@
         "tier": 2,
         "url": "https://bsky.app/profile/reuters.com/post/3n4v4ngcmih2h",
         "pole": "western"
+      },
+      {
+        "name": "Africanews",
+        "tier": 2,
+        "url": "https://www.africanews.com/2026/12/18/nigerias-repeated-power-grid-failures-hit-businesses-and-households",
+        "pole": "international"
       }
     ],
     "media": [
@@ -28,9 +34,8 @@
         "source": "BBC News"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single tier-2 BBC source; the article could not be fetched to confirm the date and details, so the entry rests on the triage summary only.",
-    "lastUpdated": "2026-12-18"
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Cause attributed by the grid operator; investigation ongoing.",
+    "lastUpdated": "2026-12-20"
   }
 ]
