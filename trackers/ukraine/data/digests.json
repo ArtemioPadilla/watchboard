@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-12-23",
+    "title": "Ukraine Update — Dec 23, 2026",
+    "summary": "Russian strikes on Zaporizhzhia early on Dec 19 killed one person and injured at least three, Al Jazeera reported, with Russia saying it downed 180 Ukrainian drones overnight. The first of three holiday ceasefires is due to start at 12:01am Moscow time on Dec 24.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-23T14:13:13Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-23",
     "title": "Breaking: Russian attacks killed at least 15 and injured 66 across Ukraine as a mass missile and…",
     "summary": "Russian attacks killed at least 15 and injured 66 across Ukraine as a mass missile and drone attack continued ahead of the Christmas ceasefire, Kyiv Independent reported, citing Zelensky on Dec. 23.",
     "summaryEs": "Los ataques rusos mataron al menos a 15 personas y dejaron 66 heridas en Ucrania mientras continuaba un ataque masivo con misiles y drones antes del alto el fuego de Navidad, según Kyiv Independent, que cita a Zelensky el 23 de diciembre.",
@@ -742,34 +756,6 @@
       "model": "claude",
       "generatedAt": "2026-10-30T19:14:36.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-28",
-    "title": "Ukraine Update — Oct 28, 2026",
-    "summary": "Nightly review of Oct 19–28 found no new independently verified developments. Searches returned mostly undated or prior-year coverage; reports of a Zelensky interview about freezing the front line could not be dated or confirmed by two reliable sources, so nothing was added. The Oct 18 exchange of strikes on power infrastructure remains the latest confirmed event.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-28T19:32:12.381Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-27",
-    "title": "Ukraine History Tracker Update — Tue Oct 27, 2026",
-    "summary": "The localized ceasefire around Oleshky took effect on Oct 27 (3 a.m. A Russian drone attack overnight Oct 27 injured five in Kharkiv's Osnovianskyi district, including a four-year-old; on Oct 28 a second drone killed a 60-year-old man and injured three.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-30T19:44:45.852Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

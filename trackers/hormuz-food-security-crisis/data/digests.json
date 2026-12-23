@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-23",
+    "title": "Hormuz Disruption Update — Dec 23, 2026",
+    "summary": "The US military said it disabled the cargo ship Ken G in the Gulf of Oman, the eighth vessel it has disabled under its blockade of Iran since July. Brent crude fell 2% to $92.06 a barrel after Trump said he had no intention of imminent military action against Iran.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-23T14:14:41Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-23",
     "title": "Breaking: Iran's IRGC said three tankers exploded after hitting mines in the Strait of Hormuz…",
     "summary": "Iran's IRGC said three tankers exploded after hitting mines in the Strait of Hormuz, while CENTCOM and UKMTO had not commented, Euronews reported on 2026-12-23.",
     "summaryEs": "La Guardia Revolucionaria de Irán dijo que tres petroleros explotaron tras chocar con minas en el estrecho de Ormuz, mientras que el CENTCOM y el UKMTO no han comentado, informó Euronews el 23 de diciembre de 2026.",
@@ -789,81 +804,6 @@
       "model": "claude",
       "generatedAt": "2026-10-29T12:01:26.655Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-28",
-    "title": "Breaking: Erdogan tells Trump Turkey is making diplomatic efforts on the Strait of Hormuz ",
-    "summary": "Erdogan tells Trump Turkey is making diplomatic efforts on the Strait of Hormuz and Yemen",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-28T22:02:47.978Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-28",
-    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Oct 28, 2026",
-    "summary": "Qatar publicly urged Iran to show goodwill and reopen the Strait of Hormuz on Oct 27, as Tehran reviews a new mediator draft with a seven-day confidence-building sequence. Brent settled near $114, with Hormuz crude flows estimated around 60% of normal. No other verifiable new events were found for Oct 24-25.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-28T20:00:00.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-27",
-    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Tue Oct 27, 2026",
-    "summary": "Qatar Urges Iran to Show Goodwill and Reopen Hormuz; Brent Settles Near $114.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-28T19:54:21.762Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-26",
-    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Oct 26, 2026",
-    "summary": "Oil fell about 2% on Oct 26 (Brent ~$114.5) as Qatari mediators arrived in Tehran to try to restart US-Iran talks. The strait remains effectively closed to normal commercial traffic and Iran's tanker-strike claims remain unverified. No other verifiable events were found for Oct 20, 24 or 25.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-26T19:51:30.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-25",
-    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Oct 25, 2026",
-    "summary": "Brent settled near $117 on Oct 23 after spiking more than 9% intraday on Iran's claims that seven tankers were hit. Reports indicate the strait is effectively closed to commercial shipping, with a sharp rise in October tanker attacks. Only the Brent KPI was updated; no new verifiable events were found for Oct 20, 24 or 25.",
-    "sectionsUpdated": [
-      "kpis",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-25T17:34:48.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

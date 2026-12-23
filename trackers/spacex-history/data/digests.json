@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "SpaceX Update — Dec 23, 2026",
+    "summary": "Starship's 16th test flight is complete: the Super Heavy booster was caught Dec 21 and the upper stage, which released 24 Starlink V3 satellites, was caught at the Texas tower Dec 22, the first recovery of both stages from one flight.",
+    "sectionsUpdated": [
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-23T14:18:31Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-22",
     "title": "Breaking: SpaceX recovered its entire Starship rocket for the first time in a double catch of the…",
     "summary": "SpaceX recovered its entire Starship rocket for the first time in a double catch of the Super Heavy booster and the Starship upper stage at its Texas launch site, AP and AFP reported on December 22.",
@@ -718,36 +732,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-21T20:32:27.380Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-20",
-    "title": "SpaceX History Tracker Update — Sun Sep 20, 2026",
-    "summary": "SpaceX launched Starlink 15-27 (27 V2 Mini satellites) from Vandenberg SLC-4E on Sept 19, its 109th Falcon-family launch and 81st Starlink mission of 2026; booster B1093 flew its 17th mission and landed on the OCISLY droneship. SPCX shares closed at $152.71 on Sept 18, down 1.36% from Sept 17, ahead of the Nasdaq-100 reweighting taking effect Sept 21. Starship Flight 14 remains targeted for no earlier than Sept 28.",
-    "sectionsUpdated": [
-      "kpis",
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-20T19:00:00.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "SpaceX History Tracker Update — Fri Sep 18, 2026",
-    "summary": "SpaceX's Nasdaq-100 Weighting More Than Doubles as Quarterly Rebalance Trades Execute.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.881Z",
       "pipeline": "ensure-digests"
     }
   }

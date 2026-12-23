@@ -1,10 +1,32 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Sahel Insurgency Update — Dec 23, 2026",
+    "summary": "A Malian military drone strike on December 19 killed 10 civilians in the Taoudénit region near the Mauritanian border, AFP reported; the army has not responded. Mali's army said it put more than 1,500 fighters out of action between November 1 and December 14, a self-reported figure. Algeria said it took custody of six Chinese nationals held for over a year in Mali by an Islamic State affiliate.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-23T14:24:51Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-22",
     "title": "Sahel Insurgency Update — Dec 22, 2026",
     "summary": "Mali's army said on December 16 it freed 18 Chinese nationals abducted from mining sites in the south of the country, without naming the captors. In Nigeria, Yobe state counts 12,998 Mahamid Arabs expelled from Niger, and the government has closed selected border crossings.",
-    "sectionsUpdated": ["events", "meta"],
-    "provenance": { "method": "llm", "model": "claude", "generatedAt": "2026-12-22T14:12:20Z", "pipeline": "update-data" }
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-22T14:12:20Z",
+      "pipeline": "update-data"
+    }
   },
   {
     "date": "2026-12-22",
@@ -45,6 +67,20 @@
       "model": "claude",
       "generatedAt": "2026-12-21T23:25:56.526Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Sahel Insurgency Tracker Update — Sun Dec 20, 2026",
+    "summary": "Algeria receives six Chinese nationals held hostage for more than a year in Mali.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-23T14:39:43.190Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -559,57 +595,5 @@
     "sectionsUpdated": [
       "events"
     ]
-  },
-  {
-    "date": "2026-07-22",
-    "title": "Sahel Insurgency Tracker Update — Wed Jul 22, 2026",
-    "summary": "Reports crystallized in mid-to-late July 2026 around an internal power struggle within Burkina Faso's ruling junta.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-18",
-    "title": "Sahel Insurgency Tracker Update — Sat Jul 18, 2026",
-    "summary": "FLA-JNIM Ambush FAMa/Africa Corps Convoy Near Tabankort on Anéfis–Gao Road.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-17",
-    "title": "Sahel Insurgency Tracker Update — Fri Jul 17, 2026",
-    "summary": "A Niger Armed Forces liaison detachment was ambushed near Doungouro village on the Bankilaré–Téra road in western Tillabéri Region on July 17, 2026 — contested ground between ISSP/ISGS and JNIM. First Confirmed Shahed-136-Type Loitering Munition Strikes in Mali — Inafarak (Jul 12) and Talahandak (Jul 17).",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-07-14",
-    "title": "Sahel Insurgency Tracker Update — Tue Jul 14, 2026",
-    "summary": "Burkina Faso Declares Two EU Diplomats Persona Non Grata.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.982Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-07-09",
-    "title": "Sahel Insurgency Tracker Update — Thu Jul 9, 2026",
-    "summary": "Russian FM Lavrov Meets AES Foreign Ministers in Niamey — Pledges Continued Africa Corps Support.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.982Z",
-      "pipeline": "ensure-digests"
-    }
   }
 ]

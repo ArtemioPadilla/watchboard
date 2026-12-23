@@ -35,14 +35,14 @@
   {
     "id": "migrants_remaining",
     "label": "Migrants Still in Ceuta",
-    "value": "9,000-10,000",
-    "color": "red",
-    "source": "Spanish government officials via port-transfer operation coverage (Sep 18)",
+    "value": "3,572 in state reception (Dec 21)",
+    "color": "amber",
+    "source": "La Moncloa, government final report (Dec 21)",
     "contested": true,
     "contestNote": "Officials revised the working estimate sharply upward on Sep 18, roughly doubling the previous 5,000 figure, after the Poniente port camp transfer exposed a larger-than-assumed street population; ~6,000 are now in official facilities and 3,000-4,000 remain on streets or beaches. Ceuta president Vivas had already put his own estimate around 13,000 as of Sep 13, while security-force sources cited Sep 15 put it closer to 16,000. Ceuta's Assembly unanimously declared the city in an 'extreme situation, on the verge of collapse' on Aug 28.",
-    "delta": "revised up (~2x)",
-    "trend": "up",
-    "lastUpdated": "2026-09-18T20:00:00Z"
+    "delta": "down from 9,000-10,000 (Sep 18)",
+    "trend": "down",
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "el_trampolin_relocation",
@@ -126,15 +126,15 @@
   {
     "id": "voluntary_returns_program_aug10",
     "label": "Voluntary Returns to Morocco (Since Aug 10 Program)",
-    "value": "6,791 (+318 expelled)",
+    "value": "20,031 returned or removed",
     "color": "blue",
-    "source": "Minister Ángel Víctor Torres, post-Council of Ministers presser (Sep 22)",
+    "source": "El Español citing the Spanish government's final report (Dec 21)",
     "contested": false,
-    "contestNote": "Distinct from the earlier '~70,000 returned' KPI, which captured the mass same-day/same-week turnbacks immediately after the Jul 30-31 crossing. This figure tracks a formal government return program for migrants who remained in Ceuta, running since Aug 10: 6,791 voluntary returns as of Sep 22, plus 318 formal expulsions — up from 5,482 returns as of Sep 15.",
-    "delta": "+1,309",
-    "deltaDetail": { "value": 1309, "direction": "up", "period": "since Sep 15" },
+    "contestNote": "Distinct from the earlier '~70,000 returned' KPI (mass same-week turnbacks after the Jul 30-31 crossing). Counts voluntary returns, expulsions and devoluciones since Aug 10 per the government's report; El País counts 19,780 and the Moncloa note about 20,000, depending on start date and category. Was 6,791 voluntary returns plus 318 expulsions on Sep 22.",
+    "delta": "+13,240",
+    "deltaDetail": { "value": 13240, "direction": "up", "period": "since Sep 22" },
     "trend": "up",
-    "lastUpdated": "2026-09-23T18:30:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "ceuta_business_losses",

@@ -2,15 +2,25 @@
   {
     "id": "finland-air-force-shoots-down-suspected-drone-dec23",
     "year": "Dec 23, 2026",
-    "title": "Finland's air force says it shot down a suspected drone",
+    "title": "Finnish fighter jets shoot down a suspected drone over Central Finland",
     "type": "conflict.assault",
-    "detail": "Finland's air force said on Dec. 23 that it had shot down a suspected drone, according to a Telegram post by the Insider Paper channel. No location, drone type or origin was given in the post.",
+    "detail": "Finland's Air Force said Finnish fighter jets shot down a suspected drone in Finnish airspace on Dec. 23, around 11:55 local time, over an area chosen to minimise risk to civilians near Pihtipudas in Central Finland. Defence Minister Antti Häkkänen said he had authorised the Air Force to open fire and that allies were informed immediately. The origin of the drone has not been confirmed. The Finnish Border Guard opened a preliminary investigation and said it contacted Russia's Border Guard Service; authorities are searching for the wreckage and asked the public to stay away.",
     "weaponTypes": ["drone"],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single tier 4 source (a Telegram channel post); no official Finnish statement or major outlet confirmation was available.",
-    "status": "unverified",
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
     "sources": [
+      {
+        "name": "ABC News (AP)",
+        "tier": 3,
+        "url": "https://abcnews.com/International/wireStory/finnish-fighter-jets-shoot-suspected-drone-flying-finlands-139143095",
+        "pole": "western"
+      },
+      {
+        "name": "Yle",
+        "tier": 3,
+        "url": "https://yle.fi/a/74-20263893",
+        "pole": "western"
+      },
       {
         "name": "Insider Paper (Telegram)",
         "tier": 4,
