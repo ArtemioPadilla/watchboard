@@ -104,7 +104,7 @@ test.describe('Alerts panel', () => {
     const panel = page.getByTestId('alerts-panel');
     const quakesTab = panel.getByRole('tab', { name: /Earthquakes|Sismos/ });
     // Count is fetched as soon as the panel opens, before the tab is chosen.
-    await expect(quakesTab.locator('.alerts-filter-count')).toHaveText('2');
+    await expect(quakesTab.locator('.wb-count')).toHaveText('2');
     await quakesTab.click();
     const rows = panel.locator('.alerts-item');
     await expect(rows).toHaveCount(2);

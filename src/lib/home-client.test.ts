@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isMapAddress } from './home-client';
+import { isMapAddress, sameViewHref } from './home-client';
 import { scrollDelta } from './scroll-within';
 
 describe('the home page in the browser', () => {
@@ -10,6 +10,12 @@ describe('the home page in the browser', () => {
     expect(isMapAddress({ search: '', hash: '' })).toBe(false);
     expect(isMapAddress({ search: '?utm_source=telegram', hash: '' })).toBe(false);
     expect(isMapAddress({ search: '?tracker=gaza-war', hash: '#main-content' })).toBe(false);
+  });
+
+  it('the menu takes the view to the other language', () => {
+    expect(sameViewHref('/es/', { search: '?tracker=gaza-war', hash: '#map' })).toBe('/es/?tracker=gaza-war#map');
+    expect(sameViewHref('/es/', { search: '', hash: '#map' })).toBe('/es/#map');
+    expect(sameViewHref('/es/', { search: '', hash: '' })).toBe('/es/');
   });
 
   it('scrolls a list only as far as its row needs', () => {

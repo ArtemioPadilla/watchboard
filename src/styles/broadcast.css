@@ -1,33 +1,27 @@
 /* ── Broadcast Mode: TV News-style overlay ── */
 
-/* News Ticker (sits above globe status bar at bottom: 28px) */
+/* News ticker */
 .broadcast-ticker {
   position: absolute;
-  bottom: 28px;
-  left: 0;
-  right: 0;
-  height: 32px;
-  background: rgba(10, 11, 14, 0.95);
+  inset: auto 0 0;
+  height: 36px;
+  background: var(--panel-solid);
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   z-index: 20;
   overflow: hidden;
+  font: 400 var(--size-control)/1.2 var(--font-text);
 }
 
 .broadcast-ticker-label {
   flex-shrink: 0;
-  padding: 0 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--accent-red);
-  background: rgba(231, 76, 60, 0.12);
-  height: 100%;
   display: flex;
   align-items: center;
+  height: 100%;
+  padding: 0 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
   border-right: 1px solid var(--border);
 }
 
@@ -53,12 +47,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0 20px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
+  padding: 0 14px;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: color 0.2s;
 }
 
 .broadcast-ticker-item:hover {
@@ -66,43 +57,22 @@
 }
 
 .broadcast-ticker-item.active {
-  color: var(--accent-blue);
-  background: rgba(88, 166, 255, 0.08);
-  padding: 4px 10px;
-  border-radius: 4px;
-  border: 1px solid rgba(88, 166, 255, 0.2);
+  color: var(--text-primary);
 }
 
 .broadcast-ticker-separator {
   color: var(--border-light);
-  margin: 0 4px;
-  font-size: 0.75rem;
+  margin-left: 14px;
 }
 
 /* Breaking ticker items */
 .broadcast-ticker-item.breaking {
-  color: var(--accent-red);
-  font-weight: 600;
-}
-
-.broadcast-ticker-item.breaking:hover {
-  color: #ff6b6b;
+  color: var(--text-primary);
 }
 
 .broadcast-ticker-breaking-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 5px;
-  margin-right: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #fff;
-  /* Darker than --accent-red: white on #e74c3c is 3.8:1, on #c0392b 5.4:1 */
-  background: #c0392b;
-  border-radius: 2px;
-  line-height: 1.4;
+  font-weight: 600;
+  color: var(--alert);
 }
 
 /* Lower-Third (CNN-style info card) */
@@ -117,7 +87,7 @@
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease-out;
   z-index: 20;
   pointer-events: none;
-  border-radius: 10px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
 }
 
@@ -129,7 +99,6 @@
 .broadcast-lt-accent {
   width: 4px;
   flex-shrink: 0;
-  border-radius: 2px 0 0 2px;
 }
 
 /* Compact layout (unexpanded lower-third with inline thumbnail) */
@@ -154,37 +123,35 @@
 }
 
 .broadcast-lt-body {
-  background: rgba(10, 11, 14, 0.94);
-  border: 1px solid var(--border);
+  background: var(--panel-solid);
+  border: 1px solid var(--border-light);
   border-left: none;
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
   padding: 12px 16px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  font-family: var(--font-text);
 }
 
 .broadcast-lt-category {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  color: var(--text-muted);
-  margin-bottom: 4px;
+  font-size: var(--size-note);
+  color: var(--text-secondary);
+  margin-bottom: 2px;
 }
 
 .broadcast-lt-name {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: var(--size-body);
+  font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .broadcast-lt-headline {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--size-control);
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.45;
   margin-bottom: 8px;
   max-width: 420px;
 }
@@ -197,18 +164,13 @@
 }
 
 .broadcast-lt-kpi-value {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--accent-red);
+  font: 600 var(--size-title)/1.1 var(--font-title);
+  color: var(--text-primary);
 }
 
 .broadcast-lt-kpi-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  font-size: var(--size-note);
   color: var(--text-secondary);
-  text-transform: uppercase;
 }
 
 .broadcast-lt-progress {
@@ -220,8 +182,7 @@
 
 .broadcast-lt-progress-fill {
   height: 100%;
-  background: var(--accent-blue);
-  border-radius: 1px;
+  background: var(--text-secondary);
   transition: width 0.3s linear;
 }
 
@@ -239,76 +200,18 @@
   z-index: 20;
 }
 
-.broadcast-motion-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 6px;
-  background: rgba(10, 11, 14, 0.85);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text-secondary);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.broadcast-motion-toggle:hover {
-  color: var(--text-primary);
-}
-
-.broadcast-motion-toggle:focus-visible {
-  outline: 2px solid var(--accent-blue);
-  outline-offset: 2px;
-}
-
+/* What the tour is doing, in words: it is no topic's state, so it has no colour. */
 .broadcast-live-badge {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  background: rgba(10, 11, 14, 0.85);
-  border: 1px solid rgba(231, 76, 60, 0.3);
-  border-radius: 4px;
-  z-index: 20;
-  transition: opacity 0.3s;
-}
-
-.broadcast-live-badge.paused {
-  opacity: 0.3;
-}
-
-.broadcast-live-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--accent-red);
-  border-radius: 50%;
-}
-
-.broadcast-live-badge.paused .broadcast-live-dot {
-  background: var(--text-muted);
-}
-
-.broadcast-live-text {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--accent-red);
-}
-
-.broadcast-live-badge.paused .broadcast-live-text {
-  color: var(--text-muted);
+  padding: 0 6px;
+  font: 500 var(--size-control)/1.2 var(--font-text);
+  color: var(--text-secondary);
 }
 
 /* ── Dim Overlay (user-paused state) ── */
 .broadcast-dim-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--scrim);
   z-index: 15;
   pointer-events: none;
   animation: dimFadeIn 0.3s ease-out;
@@ -325,22 +228,8 @@
 .broadcast-resume-btn {
   position: absolute;
   top: calc(var(--cc-nav-h, 46px) + 10px);
-  right: 12px;
+  right: 52px;
   z-index: 25;
-  min-height: 28px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  color: var(--text-primary, #e8e9ed);
-  background: rgba(10, 11, 14, 0.9);
-  border: 1px solid var(--accent-blue, #3498db);
-  border-radius: 6px;
-  padding: 4px 10px;
-  cursor: pointer;
-}
-.broadcast-resume-btn:hover,
-.broadcast-resume-btn:focus-visible {
-  background: rgba(52, 152, 219, 0.18);
 }
 
 /* ── Expanded card (paused state) ── */
@@ -354,9 +243,6 @@
 }
 
 .broadcast-lower-third.expanded .broadcast-lt-body {
-  background: rgba(10, 11, 14, 0.96);
-  border-color: rgba(231, 76, 60, 0.2);
-  backdrop-filter: blur(12px);
   padding: 16px 20px;
 }
 
@@ -375,8 +261,7 @@
 }
 
 .broadcast-lt-digest {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--size-control);
   color: var(--text-secondary);
   line-height: 1.5;
   margin-bottom: 12px;
@@ -391,9 +276,9 @@
 .broadcast-lt-digest-skeleton {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.04) 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(255, 255, 255, 0.04) 100%
+    var(--fill-soft) 0%,
+    var(--fill-hover) 50%,
+    var(--fill-soft) 100%
   );
   background-size: 200% 100%;
   animation: broadcast-lt-skeleton-shimmer 1.4s ease-in-out infinite;
@@ -406,77 +291,8 @@
   100% { background-position: -200% 0; }
 }
 
-.broadcast-lt-kpis-row {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 12px;
-  align-items: baseline;
-}
-
-.broadcast-lt-kpi-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  position: relative;
-}
-
-.broadcast-lt-kpi-item .broadcast-lt-kpi-value {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.broadcast-lt-kpi-item .broadcast-lt-kpi-value.kpi-color-0 {
-  color: var(--accent-red);
-}
-
-.broadcast-lt-kpi-item .broadcast-lt-kpi-value.kpi-color-1 {
-  color: var(--accent-amber, #f39c12);
-}
-
-.broadcast-lt-kpi-item .broadcast-lt-kpi-value.kpi-color-2 {
-  color: var(--accent-blue);
-}
-
-.broadcast-lt-kpi-item .broadcast-lt-kpi-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.broadcast-lt-kpi-divider {
-  position: absolute;
-  right: -9px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--border);
-}
-
-.broadcast-lt-open-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #fff;
-  text-decoration: none;
-  padding: 6px 14px;
-  background: rgba(31, 111, 235, 0.2);
-  border: 1px solid rgba(88, 166, 255, 0.25);
-  border-radius: 6px;
-  cursor: pointer;
-  letter-spacing: 0.04em;
-  margin-top: 4px;
-  transition: background 0.2s;
-}
-
-.broadcast-lt-open-link:hover {
-  background: rgba(31, 111, 235, 0.35);
-}
+.broadcast-lt-kpis-row { display: flex; gap: 18px; margin-bottom: 12px; align-items: baseline; }
+.broadcast-lt-kpi-item { display: flex; flex-direction: column; gap: 2px; }
 
 /* Mobile: hide broadcast overlay */
 @media (max-width: 767px) {
@@ -484,7 +300,7 @@
   .broadcast-lower-third,
   .broadcast-status-row,
   .broadcast-dim-overlay,
-  .broadcast-resume-btn {
+  .wb-pill.broadcast-resume-btn {
     display: none;
   }
 }
@@ -498,19 +314,4 @@
     max-width: 100%;
     right: 12px;
   }
-}
-
-/* LIVE belongs to a live tracker, not to the tour (audit F1). */
-.broadcast-lt-live {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 1px 5px;
-  vertical-align: middle;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #ff6b6b;
-  border: 1px solid rgba(231, 76, 60, 0.6);
-  border-radius: 3px;
 }

@@ -111,8 +111,8 @@ describe('ticker (F-10: no double BREAKING)', () => {
   it('says BREAKING once per breaking tracker, never as the label next to it', () => {
     const html = renderToStaticMarkup(createElement(Ticker, { breaking }));
     const label = /<div class="broadcast-ticker-label">([^<]*)<\/div>/.exec(html)?.[1];
-    expect(label).toBe('WATCHBOARD');
-    expect(html.match(/BREAKING/g)).toHaveLength(1);
+    expect(label).toBe('Watchboard');
+    expect(html.match(/Breaking/g)).toHaveLength(1);
     expect(html.match(/broadcast-ticker-breaking-tag/g)).toHaveLength(1);
   });
 

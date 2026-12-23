@@ -6,7 +6,7 @@ import {
   computeFreshness,
   buildDateline,
 } from '../../../lib/tracker-directory-utils';
-import { t, tf, trackerHref, SUPPORTED_LOCALES, type Locale } from '../../../i18n/translations';
+import { domainLabel, t, tf, trackerHref, type Locale, type TranslationKey } from '../../../i18n/translations';
 import { localizedHeadline } from '../../../lib/fallback-lang';
 import { takeOpenLinkFocus } from './keyboard-open';
 import ViewModeToggle from './ViewModeToggle';
@@ -22,6 +22,7 @@ import InterestChips from '../shared/InterestChips';
 import { useTrackerDetail } from './useTrackerDetail';
 import { cardMapUrls, thumbReferrerPolicy } from '../../../lib/map-tile';
 import { scrollWithin } from '../../../lib/scroll-within';
+import { TOPIC_FALLBACK_COLOR } from '../../../lib/home-globe-colors';
 
 interface Props {
   trackers: TrackerCardData[];
@@ -38,15 +39,12 @@ interface Props {
   interestsNudge?: 'pending' | 'show' | 'hide';
   onDismissInterestsNudge?: () => void;
   compareSlugs: string[];
-  liveCount: number;
-  historicalCount: number;
   isMobile?: boolean;
   onSelectTracker: (slug: string | null) => void;
   onHoverTracker: (slug: string | null) => void;
   onToggleFollow: (slug: string) => void;
   onToggleCompare: (slug: string) => void;
   locale?: import('../../../i18n/translations').Locale;
-  onToggleLocale?: () => void;
   searchRef?: React.RefObject<HTMLInputElement | null>;
   viewMode?: ViewMode;
   onChangeViewMode?: (mode: ViewMode) => void;
@@ -90,7 +88,7 @@ const TrackerRow = memo(function TrackerRow({
   onToggleCompare: (slug: string) => void;
   locale?: Locale;
 }) {
-  const color = tracker.color || '#3498db';
+  const color = tracker.color || TOPIC_FALLBACK_COLOR;
   const dateline = buildDateline(tracker, locale);
   const href = trackerHref(basePath, tracker.slug, locale);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -140,32 +138,31 @@ const TrackerRow = memo(function TrackerRow({
         data-tracker-slug={tracker.slug}
         data-domain={tracker.domain ?? ''}
         data-region={tracker.region ?? ''}
-        style={{
-          ...S.expandedRow,
-          borderColor: `${color}50`,
-          borderTopColor: color,
-          background: `${color}0a`,
-        }}
         onMouseEnter={() => onHover(tracker.slug)}
         onMouseLeave={() => onHover(null)}
       >
-        <div style={S.expandedTop}>
-          <div style={S.expandedIdent}>
-            <span style={S.icon}>{tracker.icon || ''}</span>
-            <div>
-              <div style={S.expandedName}>{tracker.shortName}</div>
-              <div style={{ ...S.expandedDateline, color }}>{dateline} · {tracker.region || ''}</div>
+        <div className="cc-sel-head">
+          <span style={S.icon} aria-hidden="true">{tracker.icon || ''}</span>
+          <div>
+            {/* The dot is the topic's colour, the one its marker has on the globe. */}
+            <div className="cc-sel-name"><span className="cc-sel-dot" style={{ background: color }} aria-hidden="true" />{tracker.shortName}</div>
+            <div className="cc-sel-when">
+              {[dateline, tracker.region && t(`region.${tracker.region}` as TranslationKey, locale)].filter(Boolean).join(' · ')}
+              <StatusBadge tracker={tracker} locale={locale} />
             </div>
           </div>
-          <StatusBadge tracker={tracker} />
+          <button
+            type="button"
+            className="wb-pill wb-pill--icon cc-sel-close"
+            onClick={e => { e.stopPropagation(); onSelect(null); }}
+            aria-label={t('cc.deselect', locale)}
+            title={t('cc.deselect', locale)}
+          >
+            ×
+          </button>
         </div>
 
-        {truncatedHeadline && (
-          <div style={{ ...S.headline, borderLeftColor: `${color}50` }}>
-            <span style={{ color, fontWeight: 700, flexShrink: 0 }}>›</span>
-            <span lang={headlineLang}>{truncatedHeadline}</span>
-          </div>
-        )}
+        {truncatedHeadline && <p className="cc-sel-headline" lang={headlineLang}>{truncatedHeadline}</p>}
 
         {tracker.latestEventMedia && expandedThumbUrl && (
           <div style={S.mediaThumbnail}>
@@ -189,44 +186,39 @@ const TrackerRow = memo(function TrackerRow({
         )}
 
         {tracker.topKpis.length > 0 && (
-          <div className="cc-kpi-row" style={S.kpiRow}>
+          <div className="cc-kpi-row">
             {tracker.topKpis.map((k, i) => (
-              <div key={i} style={S.kpiChip}>
-                <span className="cc-kpi-value" style={S.kpiValue}>{k.value}</span>
-                <span className="cc-kpi-label" style={S.kpiLabel}>{k.label}</span>
+              <div key={i}>
+                <span className="cc-kpi-value">{k.value}</span>
+                <span className="cc-kpi-label">{k.label}</span>
               </div>
             ))}
           </div>
         )}
 
-        <div style={S.expandedActions}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span
-              style={S.deselectBtn}
-              onClick={e => { e.stopPropagation(); onSelect(null); }}
-            >
-              ✕ {t('cc.deselect', locale)}
-            </span>
-            <span
-              style={{ ...S.followBtn, color: isFollowed ? '#f39c12' : 'var(--text-muted)' }}
-              onClick={e => { e.stopPropagation(); onToggleFollow(tracker.slug); }}
-              title={isFollowed ? t('sidebar.unfollow', locale) : t('sidebar.follow', locale)}
-            >
-              {isFollowed ? '★' : '☆'} {isFollowed ? t('status.following', locale) : t('status.follow', locale)}
-            </span>
-            <span
-              style={{ ...S.compareBtn, color: isCompared ? 'var(--accent-blue, #58a6ff)' : 'var(--text-muted)' }}
-              onClick={e => { e.stopPropagation(); onToggleCompare(tracker.slug); }}
-              title={isCompared ? t('sidebar.removeFromComparison', locale) : t('sidebar.addToComparison', locale)}
-            >
-              {isCompared ? '◆' : '◇'} {isCompared ? t('cc.compare', locale) : t('cc.compare', locale)}
-            </span>
-          </div>
+        <div className="cc-sel-actions">
+          <button
+            type="button"
+            className="wb-pill"
+            aria-pressed={isFollowed}
+            onClick={e => { e.stopPropagation(); onToggleFollow(tracker.slug); }}
+            title={isFollowed ? t('sidebar.unfollow', locale) : t('sidebar.follow', locale)}
+          >
+            {isFollowed ? '★' : '☆'} {isFollowed ? t('status.following', locale) : t('status.follow', locale)}
+          </button>
+          <button
+            type="button"
+            className="wb-pill"
+            aria-pressed={isCompared}
+            onClick={e => { e.stopPropagation(); onToggleCompare(tracker.slug); }}
+            title={isCompared ? t('sidebar.removeFromComparison', locale) : t('sidebar.addToComparison', locale)}
+          >
+            {isCompared ? '◆' : '◇'} {t('cc.compare', locale)}
+          </button>
           <a
             ref={openLinkRef}
             href={href}
-            className="cc-open-link"
-            style={S.openLink}
+            className="wb-pill cc-open-link"
             onClick={e => e.stopPropagation()}
           >
             {t('cc.openDashboard', locale)} →
@@ -259,16 +251,15 @@ const TrackerRow = memo(function TrackerRow({
 
 const StatusBadge = memo(function StatusBadge({ tracker, locale = 'en' }: { tracker: TrackerCardData; locale?: Locale }) {
   if (tracker.status === 'archived') {
-    return <span style={S.badge('stale')}>{t('status.archived', locale)}</span>;
+    return <span className="cc-state">{t('status.archived', locale)}</span>;
   }
   if (tracker.temporal === 'historical') {
-    return <span style={S.badge('stale')}>{t('status.historical', locale)}</span>;
+    return <span className="cc-state">{t('status.historical', locale)}</span>;
   }
   const { className } = computeFreshness(tracker.lastUpdated, locale);
   const statusKey = className === 'fresh' ? 'status.fresh' : className === 'recent' ? 'status.recent' : 'status.stale';
   return (
-    <span style={S.badge(className)} suppressHydrationWarning>
-      {className === 'fresh' && <span style={S.freshDot} />}
+    <span className={className === 'fresh' ? 'cc-live' : 'cc-state'} suppressHydrationWarning>
       {t(statusKey as any, locale)}
     </span>
   );
@@ -362,15 +353,7 @@ const FeedList = memo(function FeedList({
 
   if (trackers.length === 0) {
     return (
-      <div style={{
-        padding: '24px 12px',
-        textAlign: 'center',
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '0.75rem',
-        color: 'var(--text-muted)',
-      }}>
-        No trackers match.
-      </div>
+      <div className="cc-feed-none">{t('cc.searchNone', locale)}</div>
     );
   }
 
@@ -387,8 +370,8 @@ const FeedList = memo(function FeedList({
       <>
         {Array.from(byDomain.entries()).map(([domain, list]) => (
           <div key={domain}>
-            <div className="cc-feed-group-divider" aria-label={domain.toUpperCase()}>
-              {domain.toUpperCase()}
+            <div className="cc-feed-group-divider" aria-label={domainLabel(domain, locale)}>
+              {domainLabel(domain as never, locale)}
             </div>
             {list.map(tr => renderOne(tr, false))}
           </div>
@@ -408,7 +391,7 @@ const FeedList = memo(function FeedList({
   const segments = feedSegments(bucketFeed(trackers, {
     followedSlugs, interests, now, ...(isSearching ? { bandMax: 0 } : {}),
   }));
-  const bandLabel = t('interests.title', locale).toUpperCase();
+  const bandLabel = t('interests.title', locale);
   return (
     <>
       {segments.map((seg, i) => {
@@ -444,15 +427,12 @@ export default function SidebarPanel({
   interestsNudge,
   onDismissInterestsNudge,
   compareSlugs,
-  liveCount,
-  historicalCount,
   isMobile,
   onSelectTracker,
   onHoverTracker,
   onToggleFollow,
   onToggleCompare,
   locale = 'en',
-  onToggleLocale,
   searchRef,
   viewMode,
   onChangeViewMode,
@@ -556,55 +536,8 @@ export default function SidebarPanel({
 
   return (
     <div className="cc-sidebar-inner" style={S.sidebar} onKeyDown={handleKeyDown} tabIndex={-1} data-interests-nudge={interestsNudge ?? 'hide'}>
-      {!isMobile && (
-        <div style={S.header}>
-          <div style={S.headerLeft}>
-            <span style={S.liveIndicator}>● {liveCount} {t('cc.live', locale)}</span>
-            <span style={S.histCount}>{historicalCount} {t('cc.hist', locale)}</span>
-          </div>
-          <div style={S.headerRight}>
-            <a
-              href="https://github.com/sponsors/ArtemioPadilla"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={S.supportBtn}
-              title={t('sidebar.supportProject', locale)}
-              aria-label={t('sidebar.supportProject', locale)}
-            >
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.565 20.565 0 008 13.393a20.561 20.561 0 003.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 01-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5zM8 14.25l-.345.666-.002-.001-.006-.003-.018-.01a7.643 7.643 0 01-.31-.17 22.075 22.075 0 01-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.08 22.08 0 01-3.744 2.584l-.018.01-.006.003h-.002L8 14.25z"/></svg>
-              <span>{t('sidebar.support', locale)}</span>
-            </a>
-            {compareSlugs.length > 0 && (
-              <span style={S.compareBadge}>
-                {compareSlugs.length} {t('sidebar.cmp', locale)}
-              </span>
-            )}
-            {onToggleLocale && (
-              <button
-                type="button"
-                onClick={onToggleLocale}
-                style={S.langBtn}
-                title={t('sidebar.changeLanguage', locale)}
-                // The title is localised, so it changes under any test that
-                // clicks this. The test id is the stable handle.
-                data-testid="language-toggle"
-              >
-                {SUPPORTED_LOCALES.map((loc, i) => (
-                  <span key={loc}>
-                    {i > 0 && <span style={{ opacity: 0.3 }}>/</span>}
-                    {/* 0.6, not 0.4: the inactive codes were 3.4:1 (A11Y-05) */}
-                    <span style={{ opacity: locale === loc ? 1 : 0.6 }}>{loc.toUpperCase()}</span>
-                  </span>
-                ))}
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
       {/* Search */}
-      <div style={S.searchWrap}>
-        <span style={S.searchIcon}>&gt;_</span>
+      <div className="cc-search">
         <input
           ref={searchRef}
           type="text"
@@ -612,16 +545,18 @@ export default function SidebarPanel({
           placeholder={t('cc.search', locale)}
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
-          style={S.searchInput}
-          onFocus={e => { e.currentTarget.style.borderColor = 'var(--accent-blue)'; }}
-          onBlur={e => { e.currentTarget.style.borderColor = ''; }}
           aria-label={t('sidebar.searchTrackers', locale)}
         />
       </div>
 
       {/* View mode toggle */}
       {onChangeViewMode && (
-        <ViewModeToggle mode={viewMode || 'operations'} onChange={onChangeViewMode} />
+        <div className="cc-feed-tabrow">
+          <ViewModeToggle mode={viewMode || 'operations'} onChange={onChangeViewMode} />
+          {compareSlugs.length > 0 && (
+            <span className="cc-compare-count" role="status">{t('compare.comparing', locale)} {compareSlugs.length}</span>
+          )}
+        </div>
       )}
 
       {/* Sort order (E7) */}
@@ -634,7 +569,7 @@ export default function SidebarPanel({
               type="button"
               role="radio"
               aria-checked={sortMode === m}
-              className={`cc-sort-option${sortMode === m ? ' active' : ''}`}
+              className={`wb-pill cc-sort-option${sortMode === m ? ' active' : ''}`}
               onClick={() => changeSort(m)}
               data-sort={m}
             >
@@ -646,7 +581,7 @@ export default function SidebarPanel({
         {onToggleInterest && interestOptions && (
           <button
             type="button"
-            className={`cc-sort-option cc-interests-toggle${activeInterestCount > 0 ? ' active' : ''}`}
+            className={`wb-pill cc-sort-option cc-interests-toggle${activeInterestCount > 0 ? ' active' : ''}`}
             aria-expanded={showInterests}
             aria-controls="cc-interest-chips"
             onClick={() => {
@@ -665,7 +600,7 @@ export default function SidebarPanel({
           <span className="cc-interests-nudge-text">{t('interests.nudge', locale)}</span>
           <button
             type="button"
-            className="cc-sort-option"
+            className="wb-pill cc-sort-option"
             data-testid="interests-nudge-pick"
             onClick={() => {
               // The band only exists in OPS + Relevance (feedLayout); a visitor whose
@@ -680,7 +615,7 @@ export default function SidebarPanel({
           </button>
           <button
             type="button"
-            className="cc-sort-option"
+            className="wb-pill cc-sort-option"
             data-testid="interests-nudge-dismiss"
             aria-label={t('interests.nudgeDismiss', locale)}
             title={t('interests.nudgeDismiss', locale)}
@@ -769,178 +704,19 @@ const S = {
     background: 'var(--bg-primary)',
   } as CSSProperties,
 
-  header: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '8px 12px',
-    borderBottom: '1px solid var(--border)',
-    background: 'rgba(22,27,34,0.5)',
-    flexShrink: 0,
-  } as CSSProperties,
-
-  headerLeft: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    fontSize: '0.875rem',
-  } as CSSProperties,
-
-  supportBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 3,
-    padding: '2px 6px',
-    borderRadius: 3,
-    border: '1px solid rgba(219,39,119,0.25)',
-    background: 'rgba(219,39,119,0.06)',
-    // pink-400, not #db2777: 6.8:1 on this background instead of 3.9:1 (A11Y-05)
-    color: '#f472b6',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    letterSpacing: '0.04em',
-    textDecoration: 'none',
-    cursor: 'pointer',
-    transition: 'background 0.15s, border-color 0.15s',
-  } as CSSProperties,
-
-  headerRight: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-  } as CSSProperties,
-
-  liveIndicator: {
-    color: 'var(--accent-green)',
-  } as CSSProperties,
-
-  histCount: {
-    color: 'var(--text-muted)',
-  } as CSSProperties,
-
-  langBtn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 2,
-    padding: '2px 5px',
-    border: '1px solid var(--border)',
-    borderRadius: 3,
-    background: 'transparent',
-    cursor: 'pointer',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    color: 'var(--text-primary)',
-    letterSpacing: '0.04em',
-  } as CSSProperties,
-
-  searchWrap: {
-    position: 'relative' as const,
-    padding: '8px 12px',
-    flexShrink: 0,
-  } as CSSProperties,
-
-  searchIcon: {
-    position: 'absolute' as const,
-    left: 22,
-    top: '50%',
-    transform: 'translateY(-50%)',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--accent-blue)',
-    opacity: 0.7,
-    pointerEvents: 'none' as const,
-  } as CSSProperties,
-
-  searchInput: {
-    width: '100%',
-    padding: '6px 10px 6px 30px',
-    background: 'var(--bg-secondary)',
-    border: '1px solid var(--border)',
-    borderRadius: 5,
-    color: 'var(--text-primary)',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    outline: 'none',
-    transition: 'border-color 0.2s',
-    boxSizing: 'border-box' as const,
-  } as CSSProperties,
-
   list: {
     flex: 1,
     overflowY: 'auto' as const,
-    padding: '4px 0',
+    // The last row clears the site's round button in that corner.
+    padding: '4px 0 60px',
     scrollbarWidth: 'thin' as const,
     scrollbarColor: 'var(--border) transparent',
   } as CSSProperties,
 
   icon: {
-    fontSize: '0.9rem',
+    fontSize: 'var(--size-control)',
     lineHeight: 1,
     flexShrink: 0,
-  } as CSSProperties,
-
-  freshDot: {
-    width: 4,
-    height: 4,
-    background: 'var(--accent-green)',
-    borderRadius: '50%',
-    flexShrink: 0,
-    boxShadow: '0 0 4px rgba(46,204,113,0.5)',
-  } as CSSProperties,
-
-  // Expanded row
-  expandedRow: {
-    margin: '2px 8px',
-    padding: '10px',
-    border: '1px solid',
-    borderTop: '2px solid',
-    borderRadius: 6,
-    transition: 'all 0.2s',
-  } as CSSProperties,
-
-  expandedTop: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  } as CSSProperties,
-
-  expandedIdent: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-  } as CSSProperties,
-
-  expandedName: {
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.85rem',
-    fontWeight: 700,
-    color: 'var(--text-primary)',
-    lineHeight: 1.2,
-  } as CSSProperties,
-
-  expandedDateline: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 500,
-    letterSpacing: '0.08em',
-    marginTop: 2,
-  } as CSSProperties,
-
-  headline: {
-    display: 'flex',
-    gap: '6px',
-    padding: '6px 8px',
-    borderLeft: '2px solid',
-    borderRadius: '0 4px 4px 0',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
-    color: 'var(--text-secondary)',
-    lineHeight: 1.4,
-    marginTop: 8,
   } as CSSProperties,
 
   mediaThumbnail: {
@@ -965,131 +741,14 @@ const S = {
     position: 'absolute' as const,
     bottom: 3,
     right: 3,
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
-    color: 'rgba(255, 255, 255, 0.8)',
-    background: 'rgba(0, 0, 0, 0.6)',
+    color: 'var(--text-secondary)',
+    background: 'var(--scrim)',
     padding: '1px 5px',
     borderRadius: 2,
-    letterSpacing: '0.05em',
+    
   } as CSSProperties,
 
-  kpiRow: {
-    display: 'flex',
-    gap: '5px',
-    marginTop: 8,
-  } as CSSProperties,
-
-  kpiChip: {
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: 1,
-    padding: '3px 6px',
-    background: 'var(--bg-secondary)',
-    border: '1px solid var(--border)',
-    borderRadius: 4,
-  } as CSSProperties,
-
-  kpiValue: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    color: 'var(--text-primary)',
-    whiteSpace: 'nowrap' as const,
-  } as CSSProperties,
-
-  kpiLabel: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-muted)',
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.05em',
-    whiteSpace: 'nowrap' as const,
-  } as CSSProperties,
-
-  expandedActions: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 8,
-    paddingTop: 6,
-    borderTop: '1px solid var(--border)',
-  } as CSSProperties,
-
-  deselectBtn: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-muted)',
-    cursor: 'pointer',
-    opacity: 0.6,
-    transition: 'opacity 0.2s',
-    letterSpacing: '0.04em',
-  } as CSSProperties,
-
-  followBtn: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    cursor: 'pointer',
-    opacity: 0.8,
-    transition: 'color 0.2s',
-    letterSpacing: '0.04em',
-    userSelect: 'none' as const,
-  } as CSSProperties,
-
-  compareBtn: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    cursor: 'pointer',
-    opacity: 0.8,
-    transition: 'color 0.2s',
-    letterSpacing: '0.04em',
-    userSelect: 'none' as const,
-  } as CSSProperties,
-
-  compareBadge: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    color: 'var(--accent-blue, #58a6ff)',
-    background: 'rgba(88,166,255,0.1)',
-    border: '1px solid rgba(88,166,255,0.25)',
-    borderRadius: 3,
-    padding: '1px 5px',
-    letterSpacing: '0.06em',
-  } as CSSProperties,
-
-  openLink: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--accent-blue)',
-    textDecoration: 'none',
-    fontWeight: 600,
-    letterSpacing: '0.04em',
-  } as CSSProperties,
-
-  badge: (className: string): CSSProperties => {
-    const colors: Record<string, { bg: string; fg: string; border: string }> = {
-      fresh: { bg: 'rgba(46,204,113,0.1)', fg: 'var(--accent-green)', border: 'rgba(46,204,113,0.25)' },
-      recent: { bg: 'rgba(243,156,18,0.1)', fg: 'var(--accent-amber)', border: 'rgba(243,156,18,0.25)' },
-      stale: { bg: 'rgba(148,152,168,0.1)', fg: 'var(--text-muted)', border: 'var(--border)' },
-    };
-    const c = colors[className] || colors.stale;
-    return {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '4px',
-      fontFamily: "'JetBrains Mono', monospace",
-      fontSize: '0.75rem',
-      fontWeight: 600,
-      textTransform: 'uppercase',
-      letterSpacing: '0.06em',
-      padding: '2px 6px',
-      borderRadius: 3,
-      whiteSpace: 'nowrap',
-      background: c.bg,
-      color: c.fg,
-      border: `1px solid ${c.border}`,
-    };
-  },
 
 };

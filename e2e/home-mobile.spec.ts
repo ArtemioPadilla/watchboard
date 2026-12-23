@@ -9,8 +9,8 @@ import { RADIO_GLOBAL_PATH, RADIO_LAYER_PREF_KEY } from '../src/lib/radio-global
 // e2e.yml with if-no-files-found: error, so a spec that took none cannot pass.
 const VIEWPORTS = [{ width: 360, height: 740 }, { width: 390, height: 844 }];
 const LOCALES = [
-  { tag: 'en', path: './#map', browserLocale: 'en-US', interests: /^Interests/, live: /LIVE/ },
-  { tag: 'fr', path: './fr/#map', browserLocale: 'fr-FR', interests: /^Intérêts/, live: /DIRECT/ },
+  { tag: 'en', path: './#map', browserLocale: 'en-US', interests: /^Interests/, live: /Live/ },
+  { tag: 'fr', path: './fr/#map', browserLocale: 'fr-FR', interests: /^Intérêts/, live: /Direct/ },
 ];
 const FIXTURE = JSON.stringify({
   type: 'FeatureCollection',
@@ -169,7 +169,7 @@ test.describe('home mobile 360x740 pt error pill', () => {
     await page.addInitScript(key => localStorage.setItem(key, 'on'), RADIO_LAYER_PREF_KEY);
     await page.goto('./pt/#map', { waitUntil: 'load' });
     await hydrated(page);
-    await expect(page.getByTestId('mobile-tab-live')).toHaveText(/AO VIVO/);
+    await expect(page.getByTestId('mobile-tab-live')).toHaveText(/Ao vivo/);
     await assertRetryReachable(page, 360, testInfo.outputPath('mobile-radio-error-360-pt.png'));
   });
 });
@@ -182,6 +182,6 @@ test.describe('home mobile /fr/ with an en-US browser', () => {
     await page.addInitScript(TOUR_DONE);
     await page.goto('./fr/#map', { waitUntil: 'load' });
     await hydrated(page);
-    await expect(page.getByTestId('mobile-tab-live')).toHaveText(/DIRECT/);
+    await expect(page.getByTestId('mobile-tab-live')).toHaveText(/Direct/);
   });
 });

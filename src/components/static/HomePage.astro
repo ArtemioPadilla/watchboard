@@ -55,8 +55,6 @@ const lead = loadHomeLead(locale, basePath);
       <CommandCenter
         trackers={payload.trackers}
         basePath={basePath}
-        liveCount={payload.liveCount}
-        historicalCount={payload.historicalCount}
         trackerCount={payload.trackerCount}
         updatedTodayCount={payload.updatedTodayCount}
         breakingTrackers={payload.breakingTrackers}
@@ -130,13 +128,6 @@ const lead = loadHomeLead(locale, basePath);
       align-items: center !important;
       justify-content: center !important;
     }
-    /* Lights toggle: push below overlay nav so it's not covered */
-    .cc-globe .globe-lights-toggle {
-      top: 48px !important;
-      z-index: 60 !important;
-      width: 44px !important;
-      height: 44px !important;
-    }
     .cc-sidebar {
       flex: 1 1 0% !important;
       max-width: none !important;
@@ -155,10 +146,6 @@ const lead = loadHomeLead(locale, basePath);
       flex: 0 0 35vh !important;
       height: 35vh !important;
       max-height: 35vh !important;
-    }
-    .cc-sidebar .cc-search-input {
-      font-size: 0.75rem !important;
-      padding: 5px 8px 5px 28px !important;
     }
   }
 

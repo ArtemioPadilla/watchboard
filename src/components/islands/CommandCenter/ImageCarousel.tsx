@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
+import { domainGradient } from '../../../lib/domain-gradients';
 import { useMotionPreference } from '../shared/useMotionPreference';
 
 interface ImageData {
@@ -15,14 +16,6 @@ interface ImageCarouselProps {
   fallbackIcon?: string;
   fallbackDomain?: string;
 }
-
-const DOMAIN_GRADIENTS: Record<string, string> = {
-  conflict: 'linear-gradient(135deg, #1a0a0a, #2c1010, #0d1117)',
-  security: 'linear-gradient(135deg, #1a0a1a, #2c102c, #0d1117)',
-  governance: 'linear-gradient(135deg, #0a0a1a, #101030, #0d1117)',
-  disaster: 'linear-gradient(135deg, #1a0f00, #2c1a05, #0d1117)',
-  default: 'linear-gradient(135deg, #12141a, #181b23, #0d1117)',
-};
 
 const AUTO_ADVANCE_MS = 4000;
 
@@ -67,7 +60,7 @@ export default function ImageCarousel({ images, autoAdvance: autoAdvanceProp = f
 
   // Fallback: no images
   if (images.length === 0) {
-    const gradient = DOMAIN_GRADIENTS[fallbackDomain ?? ''] ?? DOMAIN_GRADIENTS.default;
+    const gradient = domainGradient(fallbackDomain);
     return (
       <div className="img-carousel" style={styles.container}>
         <div style={{ ...styles.fallback, background: gradient }}>
@@ -97,7 +90,7 @@ export default function ImageCarousel({ images, autoAdvance: autoAdvanceProp = f
       )}
       <div style={styles.imageWrap}>
         {failedUrls.has(current.url) ? (
-          <div style={{ ...styles.fallback, background: DOMAIN_GRADIENTS[fallbackDomain ?? ''] ?? DOMAIN_GRADIENTS.default }}>
+          <div style={{ ...styles.fallback, background: domainGradient(fallbackDomain) }}>
             <span style={styles.fallbackIcon}>{fallbackIcon ?? '?'}</span>
             <span style={styles.fallbackSource}>{current.source}</span>
           </div>
@@ -169,12 +162,12 @@ const styles = {
     flex: 1,
     height: 2,
     borderRadius: 1,
-    background: 'rgba(255, 255, 255, 0.15)',
+    background: 'var(--fill-hover)',
     overflow: 'hidden',
   } as React.CSSProperties,
   progressFill: {
     height: '100%',
-    background: 'var(--accent-blue, #58a6ff)',
+    background: 'var(--accent-blue)',
     borderRadius: 1,
     transition: 'width 0.1s linear',
   } as React.CSSProperties,
@@ -183,8 +176,8 @@ const styles = {
     aspectRatio: '3 / 4',
     borderRadius: 8,
     overflow: 'hidden',
-    border: '1px solid var(--border, #30363d)',
-    background: '#0d1117',
+    border: '1px solid var(--border)',
+    background: 'var(--bg-card)',
   } as React.CSSProperties,
   image: {
     width: '100%',
@@ -201,21 +194,21 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
-    border: '1px solid var(--border, #30363d)',
+    border: '1px solid var(--border)',
   } as React.CSSProperties,
   fallbackSource: {
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
-    color: 'var(--text-muted, #484f58)',
+    color: 'var(--text-muted)',
     textAlign: 'center' as const,
   } as React.CSSProperties,
   fallbackIcon: {
     fontSize: 48,
   } as React.CSSProperties,
   attribution: {
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
-    color: 'var(--text-muted, #484f58)',
+    color: 'var(--text-muted)',
     textAlign: 'center' as const,
   } as React.CSSProperties,
   controls: {
@@ -237,14 +230,14 @@ const styles = {
     width: 6,
     height: 6,
     borderRadius: '50%',
-    background: 'var(--text-primary, #e6edf3)',
+    background: 'var(--text-primary)',
     cursor: 'pointer',
     transition: 'opacity 0.2s',
   } as React.CSSProperties,
   arrow: {
     background: 'none',
     border: 'none',
-    color: 'var(--text-secondary, #8b949e)',
+    color: 'var(--text-secondary)',
     fontSize: '1rem',
     cursor: 'pointer',
     padding: '0 2px',

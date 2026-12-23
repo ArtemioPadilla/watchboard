@@ -1,8 +1,7 @@
 import { memo } from 'react';
-import type { CSSProperties } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { buildDateline } from '../../../lib/tracker-directory-utils';
-import { t, trackerHref } from '../../../i18n/translations';
+import { t, trackerHref, type TranslationKey } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 
 interface Props {
@@ -66,17 +65,17 @@ const ComparePanel = memo(function ComparePanel({
   const kpiRows = buildKpiRows(compared);
 
   return (
-    <div style={S.overlay}>
-      <div style={S.panel}>
+    <div className="cc-compare">
+      <div className="cc-compare-panel">
         {/* Header */}
-        <div style={S.header}>
-          <span style={S.title}>
+        <div className="cc-compare-head">
+          <span className="cc-compare-title">
             {t('compare.comparing', locale)} {compared.length} {t('compare.trackers', locale)}
           </span>
           <button
             type="button"
             onClick={onClose}
-            style={S.closeBtn}
+            className="wb-pill"
             aria-label={t('compare.closePanel', locale)}
           >
             {t('compare.close', locale)}
@@ -84,34 +83,26 @@ const ComparePanel = memo(function ComparePanel({
         </div>
 
         {/* Table */}
-        <div style={S.tableWrap}>
-          <table style={S.table}>
+        <div className="cc-compare-scroll">
+          <table>
             <thead>
               <tr>
-                <th style={S.labelCell} />
+                <th />
                 {compared.map(tr => (
-                  <th key={tr.slug} style={S.trackerHeader}>
-                    <div style={S.trackerHeaderInner}>
-                      <span style={{ fontSize: '0.8rem' }}>{tr.icon || ''}</span>
-                      <span style={{ ...S.trackerName, color: tr.color || '#3498db' }}>
-                        {tr.shortName}
-                      </span>
+                  <th key={tr.slug} scope="col">
+                    <div className="cc-compare-name">
+                      <span aria-hidden="true">{tr.icon || ''}</span>
+                      <a href={trackerHref(basePath, tr.slug, locale)}>{tr.shortName}</a>
                       <button
                         type="button"
                         onClick={() => onRemove(tr.slug)}
-                        style={S.removeBtn}
+                        className="cc-compare-remove"
                         aria-label={`${t('compare.removeFrom', locale)} — ${tr.shortName}`}
                         title={t('compare.remove', locale)}
                       >
-                        x
+                        ×
                       </button>
                     </div>
-                    <a
-                      href={trackerHref(basePath, tr.slug, locale)}
-                      style={S.dashLink}
-                    >
-                      {t('compare.open', locale)}
-                    </a>
                   </th>
                 ))}
               </tr>
@@ -119,9 +110,9 @@ const ComparePanel = memo(function ComparePanel({
             <tbody>
               {/* Duration row */}
               <tr>
-                <td style={S.labelCell}>{t('compare.duration', locale)}</td>
+                <th scope="row">{t('compare.duration', locale)}</th>
                 {compared.map(tr => (
-                  <td key={tr.slug} style={S.valueCell}>
+                  <td key={tr.slug}>
                     {buildDateline(tr, locale)}
                   </td>
                 ))}
@@ -129,20 +120,20 @@ const ComparePanel = memo(function ComparePanel({
               {/* KPI rows */}
               {kpiRows.map(row => (
                 <tr key={row.label}>
-                  <td style={S.labelCell}>{row.label}</td>
+                  <th scope="row">{row.label}</th>
                   {row.values.map((val, i) => (
-                    <td key={compared[i].slug} style={S.valueCell}>
-                      {val ?? <span style={S.noData}>--</span>}
+                    <td key={compared[i].slug}>
+                      {val ?? <span className="cc-compare-none">—</span>}
                     </td>
                   ))}
                 </tr>
               ))}
               {/* Region row */}
               <tr>
-                <td style={S.labelCell}>{t('compare.region', locale)}</td>
+                <th scope="row">{t('compare.region', locale)}</th>
                 {compared.map(tr => (
-                  <td key={tr.slug} style={S.valueCell}>
-                    {tr.region || <span style={S.noData}>--</span>}
+                  <td key={tr.slug}>
+                    {tr.region ? t(`region.${tr.region}` as TranslationKey, locale) : <span className="cc-compare-none">—</span>}
                   </td>
                 ))}
               </tr>
@@ -155,147 +146,3 @@ const ComparePanel = memo(function ComparePanel({
 });
 
 export default ComparePanel;
-
-// ── Styles ──
-
-const S: Record<string, CSSProperties> = {
-  overlay: {
-    position: 'fixed',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 90,
-    pointerEvents: 'none',
-  },
-
-  panel: {
-    pointerEvents: 'auto',
-    height: 240,
-    background: 'var(--bg-primary, #0d1117)',
-    borderTop: '1px solid var(--border, #30363d)',
-    display: 'flex',
-    flexDirection: 'column',
-    overflow: 'hidden',
-    backdropFilter: 'blur(12px)',
-    boxShadow: '0 -4px 24px rgba(0,0,0,0.4)',
-  },
-
-  header: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '8px 16px',
-    borderBottom: '1px solid var(--border, #30363d)',
-    flexShrink: 0,
-  },
-
-  title: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.12em',
-    color: 'var(--accent-blue, #58a6ff)',
-  },
-
-  closeBtn: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    letterSpacing: '0.08em',
-    color: 'var(--text-muted, #484f58)',
-    background: 'transparent',
-    border: '1px solid var(--border, #30363d)',
-    borderRadius: 4,
-    padding: '3px 10px',
-    cursor: 'pointer',
-    transition: 'color 0.15s, border-color 0.15s',
-  },
-
-  tableWrap: {
-    flex: 1,
-    overflowX: 'auto',
-    overflowY: 'auto',
-    padding: '0 16px 8px',
-    scrollbarWidth: 'thin',
-    scrollbarColor: 'var(--border) transparent',
-  },
-
-  table: {
-    width: '100%',
-    borderCollapse: 'collapse',
-    tableLayout: 'fixed',
-    marginTop: 8,
-  },
-
-  trackerHeader: {
-    textAlign: 'center',
-    padding: '4px 8px',
-    verticalAlign: 'bottom',
-    borderBottom: '1px solid var(--border, #30363d)',
-    minWidth: 110,
-  },
-
-  trackerHeaderInner: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-  },
-
-  trackerName: {
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
-    fontWeight: 700,
-  },
-
-  removeBtn: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-muted, #484f58)',
-    background: 'transparent',
-    border: 'none',
-    cursor: 'pointer',
-    opacity: 0.5,
-    padding: '0 2px',
-    lineHeight: 1,
-  },
-
-  dashLink: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--accent-blue, #58a6ff)',
-    textDecoration: 'none',
-    letterSpacing: '0.06em',
-    opacity: 0.7,
-  },
-
-  labelCell: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    color: 'var(--text-muted, #484f58)',
-    textTransform: 'uppercase',
-    letterSpacing: '0.08em',
-    padding: '5px 8px 5px 0',
-    whiteSpace: 'nowrap',
-    textAlign: 'left',
-    borderBottom: '1px solid rgba(48,54,61,0.3)',
-    width: 90,
-  },
-
-  valueCell: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    color: 'var(--text-primary, #e6edf3)',
-    textAlign: 'center',
-    padding: '5px 8px',
-    borderBottom: '1px solid rgba(48,54,61,0.3)',
-    whiteSpace: 'nowrap',
-  },
-
-  noData: {
-    color: 'var(--text-muted, #484f58)',
-    opacity: 0.4,
-  },
-};

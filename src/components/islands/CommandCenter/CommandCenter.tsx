@@ -4,7 +4,7 @@ import { loadFollows, onFollowsChange, toggleFollow } from '../../../lib/follows
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import { computeCountryDensity } from '../../../lib/geo-utils';
-import { type Locale, SUPPORTED_LOCALES, getPreferredLocale, setPreferredLocale, t, tf, localizedPath, trackerHref } from '../../../i18n/translations';
+import { type Locale, getPreferredLocale, t, tf, trackerHref } from '../../../i18n/translations';
 import { localizedHeadline } from '../../../lib/fallback-lang';
 import { useOnScreen } from '../shared/useOnScreen';
 import { deferImport } from '../../../lib/defer-load';
@@ -105,8 +105,6 @@ interface Props {
    * defaulting to English and making the visitor change it back.
    */
   initialLocale?: Locale;
-  liveCount: number;
-  historicalCount: number;
   trackerCount: number;
   updatedTodayCount: number;
   breakingTrackers: HomepageTickerItem[];
@@ -130,8 +128,6 @@ export default function CommandCenter(props: Props) {
 function CommandCenterInner({
   trackers,
   basePath,
-  liveCount,
-  historicalCount,
   trackerCount,
   updatedTodayCount,
   breakingTrackers,
@@ -354,20 +350,6 @@ function CommandCenterInner({
     ro.observe(el);
     return () => ro.disconnect();
   }, [isMobile]);
-
-  // The page's language is its URL (/, /es/, /fr/, /pt/), so switching
-  // language navigates to the same view in the next locale rather than
-  // re-labelling this page in place: re-labelling left `<html lang>`, the
-  // server-rendered text and every shared link in the old language
-  // (review 2026-12, F-04/T-05). The choice is remembered only to suggest it
-  // on unprefixed pages (static/LocaleOffer.astro).
-  const handleToggleLocale = useCallback(() => {
-    const idx = SUPPORTED_LOCALES.indexOf(locale);
-    const next = SUPPORTED_LOCALES[(idx + 1) % SUPPORTED_LOCALES.length];
-    setPreferredLocale(next);
-    const { pathname, search, hash } = window.location;
-    window.location.assign(`${localizedPath(pathname, next)}${search}${hash || '#map'}`);
-  }, [locale]);
 
   // Dragging, rotating or zooming the globe is a first interaction too.
   const handleGlobeInteract = useCallback(() => {
@@ -656,15 +638,12 @@ function CommandCenterInner({
     <div className={`command-center-root cc-mobile-tab-${mobileTab}`} role="application" aria-label={t('cc.appLabel', locale)} style={styles.container} ref={rootRef}>
 
       {/* Overlay Nav */}
-      <div ref={navRef} style={{
-        ...styles.overlayNav,
-        ...(isMobile ? { position: 'absolute' as const } : {}),
-      }} role="group" aria-label={t('cc.navLabel', locale)} data-testid="map-bar">
-        <h2 style={styles.overlayNavLogo}>{t('homeEd.mapTitle', locale)}</h2>
-        <div style={styles.overlayNavBadges}>
+      <div ref={navRef} className="cc-nav" role="group" aria-label={t('cc.navLabel', locale)} data-testid="map-bar">
+        <h2 className="cc-nav-title">{t('homeEd.mapTitle', locale)}</h2>
+        <div className="cc-nav-tools">
           <button
             type="button"
-            className={`cc-alerts-btn${showAlerts ? ' active' : ''}${criticalCount > 0 ? ' has-critical' : ''}`}
+            className={`wb-pill wb-pill--over cc-alerts-btn${criticalCount > 0 ? ' has-critical' : ''}`}
             onClick={() => { dossier.close(); setShowAlerts(prev => !prev); }}
             aria-pressed={showAlerts}
             title={t('alerts.title', locale)}
@@ -673,27 +652,15 @@ function CommandCenterInner({
             <span aria-hidden="true">⚠</span>
             <span className="cc-alerts-count" data-testid="alerts-count">{alertsFeed.entries.length}</span>
           </button>
-          <ShareViewButton buildUrl={buildShareUrl} trigger={shareTrigger} compact className="cc-share-btn" />
+          <ShareViewButton buildUrl={buildShareUrl} trigger={shareTrigger} compact />
           {!isMobile && (
-            <button type="button" className="cc-help-btn" onClick={() => setShowHelp(prev => !prev)} aria-pressed={showHelp} aria-label={t('cc.help', locale)} title={t('cc.help', locale)} data-testid="help-toggle">?</button>
+            <button type="button" className="wb-pill wb-pill--icon wb-pill--over cc-help-btn" onClick={() => setShowHelp(prev => !prev)} aria-pressed={showHelp} aria-label={t('cc.help', locale)} title={t('cc.help', locale)} data-testid="help-toggle">?</button>
           )}
-          {isMobile ? (
+          {/* On a phone the counts would push the buttons off the bar. */}
+          {!isMobile && (
             <>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', color: 'var(--accent-green)' }}>
-                ● {liveCount} {t('cc.live', locale)}
-              </span>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
-                {historicalCount} {t('cc.hist', locale)}
-              </span>
-            </>
-          ) : (
-            <>
-              <span style={styles.overlayNavBadge}>
-                <span style={styles.badgeCount}>{trackerCount}</span> {t('cc.trackersBadge', locale)}
-              </span>
-              <span style={{ ...styles.overlayNavBadge, background: 'rgba(46,160,67,0.25)', borderColor: 'rgba(46,160,67,0.4)' }}>
-                <span style={{ ...styles.badgeCount, color: '#3fb950' }}>{updatedTodayCount}</span> {t('cc.updatedToday', locale)}
-              </span>
+              <span className="cc-nav-fact"><b>{trackerCount}</b> {t('cc.trackersBadge', locale)}</span>
+              <span className="cc-nav-fact"><b>{updatedTodayCount}</b> {t('cc.updatedToday', locale)}</span>
             </>
           )}
         </div>
@@ -713,7 +680,7 @@ function CommandCenterInner({
               {/* Scanning line */}
               <div style={{
                 position: 'absolute', inset: -10, borderRadius: '50%',
-                background: 'conic-gradient(from 0deg, transparent 0%, transparent 70%, rgba(52,152,219,0.4) 85%, transparent 100%)',
+                background: 'conic-gradient(from 0deg, transparent 0%, transparent 70%, var(--accent-blue-dim) 85%, transparent 100%)',
                 animation: 'globeScan 3s linear infinite',
               }} />
             </div>
@@ -818,7 +785,8 @@ function CommandCenterInner({
                 setSidebarCollapsed(false);
                 try { localStorage.setItem(SIDEBAR_PREF_KEY, 'expanded'); } catch {}
               }}
-              style={{ ...styles.sidebarToggleBtn, position: 'relative' as const }}
+              className="wb-pill wb-pill--over wb-pill--icon"
+              style={{ position: 'relative' }}
               aria-label={interestsNudge === 'show' ? `${t('cc.expandSidebar', locale)}. ${t('interests.nudge', locale)}` : t('cc.expandSidebar', locale)}
               title={t('cc.expandSidebar', locale)}
               data-interests-nudge={interestsNudge}
@@ -848,16 +816,6 @@ function CommandCenterInner({
               <div style={styles.collapsedTrackerIcons}>
                 {trackers.filter(t => t.status === 'active').slice(0, 12).map(tr => {
                   const freshness = computeFreshness(tr.lastUpdated, locale);
-                  const freshnessColor = freshness.className === 'fresh'
-                    ? 'var(--accent-green, #2ecc71)'
-                    : freshness.className === 'recent'
-                      ? 'var(--accent-amber, #f39c12)'
-                      : 'var(--text-muted, #484f58)';
-                  const freshnessShadow = freshness.className === 'fresh'
-                    ? 'rgba(46,160,67,0.37)'
-                    : freshness.className === 'recent'
-                      ? 'rgba(210,153,34,0.37)'
-                      : 'rgba(231,76,60,0.37)';
                   const isSelected = activeTracker === tr.slug;
                   return (
                     <button
@@ -866,14 +824,13 @@ function CommandCenterInner({
                       style={{
                         ...styles.collapsedTrackerIcon,
                         position: 'relative' as const,
-                        borderColor: isSelected ? tr.color || freshnessColor : freshnessColor,
-                        boxShadow: isSelected ? `0 0 6px ${freshnessShadow}` : 'none',
+                        borderColor: isSelected ? 'var(--selected-bg)' : 'var(--border)',
                         opacity: freshness.className === 'stale' ? 0.5 : 1,
                       }}
                       title={`${tr.shortName} — ${freshness.label}`}
                       aria-label={tf('cc.selectTopic', locale, { name: tr.shortName, state: freshness.label })}
                     >
-                      <span style={{ fontSize: '1rem' }}>{tr.icon}</span>
+                      <span style={{ fontSize: 'var(--size-body)' }}>{tr.icon}</span>
                       {freshness.className === 'fresh' && (
                         <span style={{
                           position: 'absolute',
@@ -882,8 +839,7 @@ function CommandCenterInner({
                           width: 6,
                           height: 6,
                           borderRadius: '50%',
-                          background: 'var(--accent-green)',
-                          boxShadow: '0 0 4px rgba(46,160,67,0.5)',
+                          background: 'var(--live)',
                         }} />
                       )}
                     </button>
@@ -900,7 +856,7 @@ function CommandCenterInner({
                   setSidebarCollapsed(true);
                   try { localStorage.setItem(SIDEBAR_PREF_KEY, 'collapsed'); } catch {}
                 }}
-                style={styles.sidebarCollapseBtn}
+                className="wb-pill wb-pill--icon cc-list-close"
                 aria-label={t('cc.collapseSidebar', locale)}
                 title={t('cc.collapseSidebar', locale)}
               >
@@ -922,15 +878,12 @@ function CommandCenterInner({
               interestsNudge={interestsNudge === 'show' && hasInterests(interests) ? 'hide' : interestsNudge}
               onDismissInterestsNudge={dismissInterestsNudge}
               onClearInterests={clearInterests}
-              liveCount={liveCount}
-              historicalCount={historicalCount}
               onSelectTracker={handleSelect}
               onHoverTracker={handleHover}
               onToggleFollow={handleToggleFollow}
               compareSlugs={compareSlugs}
               onToggleCompare={handleToggleCompare}
               locale={locale}
-              onToggleLocale={handleToggleLocale}
               searchRef={searchRef}
               viewMode={viewMode}
               onChangeViewMode={setViewMode}
@@ -948,32 +901,25 @@ function CommandCenterInner({
 
       {/* Breaking News Ticker */}
       {breakingTrackers.length > 0 && !broadcastEnabled && (
-        <div style={{
-          ...styles.ticker,
-          ...(isMobile ? { position: 'relative' as const, bottom: 'auto', flexShrink: 0 } : {})
-        }} role="group" aria-label={t('cc.tickerLabel', locale)}>
-          <div style={styles.tickerLabel}>
+        <div className="cc-ticker" role="group" aria-label={t('cc.tickerLabel', locale)}>
+          <div className={`cc-ticker-label${breakingTrackers.some(bt => bt.isBreaking) ? ' is-breaking' : ''}`}>
             {breakingTrackers.some(bt => bt.isBreaking) ? t('cc.breaking', locale) : t('cc.latest', locale)}
           </div>
-          <div style={styles.tickerTrack}>
-            <div style={styles.tickerContent}>
-              {breakingTrackers.map((bt) => (
+          <div className="cc-ticker-track">
+            {breakingTrackers.map((bt) => {
+              const h = localizedHeadline(locale, bt.headline, bt.headlineEs);
+              return (
                 <a
                   key={bt.slug}
                   href={trackerHref(basePath, bt.slug, locale)}
-                  style={styles.tickerItem}
+                  className="cc-ticker-item"
                   title={tf('cc.goTo', locale, { name: bt.shortName })}
                 >
-                  <span style={{ marginRight: '0.35rem' }}>{bt.icon}</span>
-                  <span style={{ color: bt.color, fontWeight: 600, marginRight: '0.35rem' }}>{bt.shortName}</span>
-                  {(() => {
-                    const h = localizedHeadline(locale, bt.headline, bt.headlineEs);
-                    return h.text ? <span style={styles.tickerHeadline} lang={h.lang}>{h.text}</span> : null;
-                  })()}
-                  <span style={styles.tickerDivider}>|</span>
+                  <span aria-hidden="true">{bt.icon}</span> <b>{bt.shortName}</b>
+                  {h.text && <span className="cc-ticker-headline" lang={h.lang}>{h.text}</span>}
                 </a>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       )}
@@ -1020,21 +966,21 @@ function CommandCenterInner({
 
       {/* Keyboard shortcuts help overlay */}
       {showHelp && (
-        <div style={styles.helpOverlay} onClick={() => setShowHelp(false)}>
-          <div style={styles.helpPanel} onClick={e => e.stopPropagation()}>
-            <div style={styles.replayBlock}>
+        <div className="cc-help" onClick={() => setShowHelp(false)}>
+          <div className="wb-panel cc-help-panel" onClick={e => e.stopPropagation()}>
+            <div className="cc-help-tour">
               <div>
-                <div style={styles.replayLabel}>{t('tour.newHere', locale)}</div>
+                <div>{t('tour.newHere', locale)}</div>
                 {(() => {
                   const ts = getTourState('desktop').completedAt;
                   if (!ts) return null;
                   const date = new Date(ts).toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' });
-                  return <div style={styles.replayMeta}>{t('tour.lastCompleted', locale)} {date}</div>;
+                  return <div className="cc-help-note">{t('tour.lastCompleted', locale)} {date}</div>;
                 })()}
               </div>
               <button
                 type="button"
-                style={styles.replayButton}
+                className="wb-pill"
                 onClick={() => {
                   resetTour('desktop');
                   setShowHelp(false);
@@ -1044,8 +990,8 @@ function CommandCenterInner({
                 ▶ {t('tour.replay', locale)}
               </button>
             </div>
-            <div style={styles.helpTitle}>{t('interests.title', locale)}</div>
-            <div style={styles.helpInterests}>
+            <div className="cc-help-title">{t('interests.title', locale)}</div>
+            <div className="cc-help-interests">
               <InterestChips
                 interests={interests}
                 options={options}
@@ -1054,16 +1000,16 @@ function CommandCenterInner({
                 onClear={clearInterests}
               />
             </div>
-            <div style={styles.helpTitle}>{t('shortcuts.title', locale)}</div>
-            <div style={styles.helpGrid}>
+            <div className="cc-help-title">{t('shortcuts.title', locale)}</div>
+            <div className="cc-help-keys">
               {SHORTCUTS.map(s => (
-                <div key={s.key} style={styles.helpRow}>
-                  <kbd style={styles.helpKey}>{s.key}</kbd>
-                  <span style={styles.helpLabel}>{t(s.tKey as any, locale)}</span>
+                <div key={s.key}>
+                  <kbd>{s.key}</kbd>
+                  <span>{t(s.tKey as any, locale)}</span>
                 </div>
               ))}
             </div>
-            <div style={styles.helpClose}><kbd style={styles.helpKeyInline}>?</kbd> / <kbd style={styles.helpKeyInline}>Esc</kbd> {t('shortcuts.close', locale)}</div>
+            <div className="cc-help-note cc-help-close"><kbd>?</kbd> / <kbd>Esc</kbd> {t('shortcuts.close', locale)}</div>
           </div>
         </div>
       )}
@@ -1104,7 +1050,7 @@ const styles = {
     justifyContent: 'center',
     width: '100%',
     height: '100%',
-    background: 'radial-gradient(ellipse at 50% 40%, #0f1923 0%, #0a0b0e 60%)',
+    background: 'radial-gradient(ellipse at 50% 40%, #0f1923 0%, var(--bg-primary) 60%)',
     position: 'relative' as const,
     overflow: 'hidden',
   } as React.CSSProperties,
@@ -1115,19 +1061,17 @@ const styles = {
     borderRadius: '50%',
     background: 'radial-gradient(circle at 38% 32%, #1a4a7a 0%, #122a4a 30%, #0a1628 60%, #050a12 100%)',
     position: 'relative' as const,
-    boxShadow: '0 0 60px rgba(52,152,219,0.15), inset 0 0 30px rgba(0,0,0,0.5)',
+    boxShadow: 'var(--shadow-panel)',
   } as React.CSSProperties,
 
   globeLoadingText: {
     marginTop: 16,
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
     // Full-opacity muted grey (~6:1 on the dark background). At 60 % it failed
     // WCAG AA contrast and made the axe gate flaky whenever it scanned before
     // the globe finished loading.
-    color: '#8b949e',
-    letterSpacing: '0.15em',
-    textTransform: 'uppercase' as const,
+    color: 'var(--text-secondary)',
   } as React.CSSProperties,
 
   sidebar: {
@@ -1161,36 +1105,6 @@ const styles = {
     scrollbarWidth: 'none' as const,
   } as React.CSSProperties,
 
-  sidebarToggleBtn: {
-    background: 'none',
-    border: 'none',
-    color: 'var(--text-secondary)',
-    cursor: 'pointer',
-    padding: '6px',
-    borderRadius: '6px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transition: 'background 0.15s',
-  } as React.CSSProperties,
-
-  sidebarCollapseBtn: {
-    position: 'absolute' as const,
-    top: '0.5rem',
-    right: '0.5rem',
-    background: 'var(--bg-secondary)',
-    border: '1px solid var(--border)',
-    color: 'var(--text-secondary)',
-    cursor: 'pointer',
-    padding: '4px',
-    borderRadius: '4px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 10,
-    transition: 'background 0.15s',
-  } as React.CSSProperties,
-
   collapsedTrackerIcons: {
     display: 'flex',
     flexDirection: 'column' as const,
@@ -1202,7 +1116,7 @@ const styles = {
   collapsedTrackerIcon: {
     background: 'none',
     border: '2px solid transparent',
-    borderRadius: '8px',
+    borderRadius: 'var(--radius-panel)',
     cursor: 'pointer',
     padding: '3px',
     width: '36px',
@@ -1210,253 +1124,12 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    transition: 'border-color 0.2s, box-shadow 0.2s, transform 0.15s, opacity 0.2s',
-  } as React.CSSProperties,
-
-  overlayNav: {
-    position: 'fixed' as const,
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 50,
-    background: 'rgba(0,0,0,0.3)',
-    backdropFilter: 'blur(8px)',
-    WebkitBackdropFilter: 'blur(8px)',
-    padding: '0.75rem 1.5rem',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    pointerEvents: 'auto',
-  } as React.CSSProperties,
-
-  overlayNavLogo: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.2em',
-    color: '#e6edf3',
-    textTransform: 'uppercase' as const,
-    margin: 0,
-  } as React.CSSProperties,
-
-  overlayNavBadges: {
-    display: 'flex',
-    gap: '0.5rem',
-    alignItems: 'center',
-    paddingRight: '36px',
-  } as React.CSSProperties,
-
-  overlayNavBadge: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-secondary, #8b949e)',
-    background: 'rgba(88,166,255,0.12)',
-    border: '1px solid rgba(88,166,255,0.25)',
-    borderRadius: '999px',
-    padding: '0.2rem 0.6rem',
-    letterSpacing: '0.04em',
-  } as React.CSSProperties,
-
-  badgeCount: {
-    fontWeight: 700,
-    color: 'var(--accent-blue, #58a6ff)',
-  } as React.CSSProperties,
-
-  ticker: {
-    position: 'fixed' as const,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 50,
-    background: 'rgba(0,0,0,0.7)',
-    backdropFilter: 'blur(4px)',
-    WebkitBackdropFilter: 'blur(4px)',
-    height: '36px',
-    overflow: 'hidden',
-    display: 'flex',
-    alignItems: 'center',
-    borderTop: '1px solid rgba(255,255,255,0.06)',
-  } as React.CSSProperties,
-
-  tickerLabel: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.1em',
-    color: '#f85149',
-    background: 'rgba(248,81,73,0.15)',
-    padding: '0.2rem 0.6rem',
-    flexShrink: 0,
-    borderRight: '1px solid rgba(255,255,255,0.08)',
-    height: '100%',
-    display: 'flex',
-    alignItems: 'center',
-  } as React.CSSProperties,
-
-  tickerTrack: {
-    flex: 1,
-    minWidth: 0,
-    overflowX: 'auto' as const,
-    scrollbarWidth: 'none' as const,
-    position: 'relative' as const,
-  } as React.CSSProperties,
-
-  tickerContent: {
-    display: 'flex',
-    alignItems: 'center',
-    whiteSpace: 'nowrap' as const,
-    width: 'max-content',
-  } as React.CSSProperties,
-
-  tickerItem: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-secondary, #8b949e)',
-    textDecoration: 'none',
-    padding: '0 0.75rem',
-    cursor: 'pointer',
-    transition: 'color 0.15s',
-  } as React.CSSProperties,
-
-  tickerHeadline: {
-    color: 'var(--text-primary, #e6edf3)',
-    fontWeight: 400,
-    maxWidth: '300px',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-  } as React.CSSProperties,
-
-  tickerDivider: {
-    color: 'rgba(255,255,255,0.15)',
-    margin: '0 0.5rem',
-  } as React.CSSProperties,
-
-  helpOverlay: {
-    position: 'fixed' as const,
-    inset: 0,
-    background: 'rgba(0,0,0,0.6)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 100,
-    backdropFilter: 'blur(4px)',
-  } as React.CSSProperties,
-
-  helpPanel: {
-    background: 'var(--bg-card, #161b22)',
-    border: '1px solid var(--border, #30363d)',
-    borderRadius: 10,
-    padding: '1.5rem 2rem',
-    maxWidth: 340,
-    width: '90%',
-    // Interest chips made the panel taller than short viewports.
-    maxHeight: '90vh',
-    overflowY: 'auto' as const,
-  } as React.CSSProperties,
-
-  helpTitle: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.12em',
-    color: 'var(--accent-blue, #58a6ff)',
-    marginBottom: '1rem',
-  } as React.CSSProperties,
-
-  helpInterests: {
-    margin: '-0.5rem -12px 1rem',
-  } as React.CSSProperties,
-
-  helpGrid: {
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: '0.5rem',
-  } as React.CSSProperties,
-
-  helpRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.75rem',
-  } as React.CSSProperties,
-
-  helpKey: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    background: 'var(--bg-secondary, #0d1117)',
-    border: '1px solid var(--border, #30363d)',
-    borderRadius: 4,
-    padding: '2px 8px',
-    color: 'var(--text-primary, #e6edf3)',
-    minWidth: 36,
-    textAlign: 'center' as const,
-  } as React.CSSProperties,
-
-  helpKeyInline: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    background: 'var(--bg-secondary, #0d1117)',
-    border: '1px solid var(--border, #30363d)',
-    borderRadius: 3,
-    padding: '1px 5px',
-    color: 'var(--text-primary, #e6edf3)',
-  } as React.CSSProperties,
-
-  helpLabel: {
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.78rem',
-    color: 'var(--text-secondary, #8b949e)',
-  } as React.CSSProperties,
-
-  helpClose: {
-    marginTop: '1rem',
-    paddingTop: '0.75rem',
-    borderTop: '1px solid var(--border, #30363d)',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-muted, #484f58)',
-    textAlign: 'center' as const,
-  } as React.CSSProperties,
-
-  replayBlock: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    background: 'var(--bg-secondary, #0d1117)',
-    border: '1px solid var(--border, #30363d)',
-    borderRadius: 6,
-    padding: '8px 12px',
-    marginBottom: '0.75rem',
-  } as React.CSSProperties,
-  replayLabel: {
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
-    color: 'var(--text-secondary, #8b949e)',
-  } as React.CSSProperties,
-  replayMeta: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-muted, #484f58)',
-    marginTop: 2,
-  } as React.CSSProperties,
-  replayButton: {
-    background: '#1f6feb',
-    color: '#fff',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    padding: '4px 10px',
-    borderRadius: 4,
-    border: 'none',
-    cursor: 'pointer',
   } as React.CSSProperties,
 
   mobileTabBar: {
     display: 'flex',
     width: '100%',
-    borderBottom: '1px solid var(--border, #30363d)',
+    borderBottom: '1px solid var(--border)',
     background: 'var(--bg-primary, #0d1117)',
     flexShrink: 0,
   } as React.CSSProperties,
@@ -1466,11 +1139,10 @@ const styles = {
     padding: '10px 0',
     border: 'none',
     background: 'transparent',
-    color: 'var(--text-muted, #8b949e)',
+    color: 'var(--text-muted)',
     fontSize: '0.75rem',
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontWeight: 600,
-    letterSpacing: '0.05em',
     cursor: 'pointer',
     borderBottom: '2px solid transparent',
   } as React.CSSProperties,
@@ -1480,13 +1152,12 @@ const styles = {
     padding: '10px 0',
     border: 'none',
     background: 'transparent',
-    color: 'var(--text-primary, #e8e9ed)',
+    color: 'var(--text-primary)',
     fontSize: '0.75rem',
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontWeight: 600,
-    letterSpacing: '0.05em',
     cursor: 'pointer',
-    borderBottom: '2px solid var(--accent-red, #e74c3c)',
+    borderBottom: '2px solid var(--accent-red)',
   } as React.CSSProperties,
 };
 

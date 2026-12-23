@@ -14,6 +14,7 @@ import MotionToggle from '../shared/MotionToggle';
 import { useMotionPreference } from '../shared/useMotionPreference';
 import { isNewTabClick } from '../../../lib/link-click';
 import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
+import { domainGradient } from '../../../lib/domain-gradients';
 import { cardMapUrls, isOsmTile, thumbReferrerPolicy } from '../../../lib/map-tile';
 import { scrollWithin } from '../../../lib/scroll-within';
 
@@ -46,27 +47,12 @@ const KPI_COLORS = [
   'var(--accent-blue)',
 ] as const;
 
-const DOMAIN_GRADIENTS: Record<string, string> = {
-  military: 'linear-gradient(135deg, #1a0a0a, #2c1010, #0d1117)',
-  conflict: 'linear-gradient(135deg, #1a0a0a, #2c1010, #0d1117)',
-  politics: 'linear-gradient(135deg, #0a0a1a, #101030, #0d1117)',
-  sports: 'linear-gradient(135deg, #0a1a0a, #102010, #0d1117)',
-  crisis: 'linear-gradient(135deg, #1a0f00, #2c1a05, #0d1117)',
-  culture: 'linear-gradient(135deg, #1a0a1a, #2c102c, #0d1117)',
-  default: 'linear-gradient(135deg, #12141a, #181b23, #0d1117)',
-};
-
 const LIVE_THRESHOLD_MS = 6 * 3600_000;
 
 // ── Helpers ──
 
 function isLive(dateStr: string): boolean {
   return Date.now() - new Date(dateStr).getTime() < LIVE_THRESHOLD_MS;
-}
-
-function domainGradient(domain?: string): string {
-  if (!domain) return DOMAIN_GRADIENTS.default;
-  return DOMAIN_GRADIENTS[domain] ?? DOMAIN_GRADIENTS.default;
 }
 
 // ── Component ──

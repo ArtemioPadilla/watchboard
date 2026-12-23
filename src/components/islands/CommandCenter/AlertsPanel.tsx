@@ -61,7 +61,7 @@ export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, 
           staleHours={6}
           locale={locale}
         />
-        <button type="button" className="alerts-close" onClick={onClose} aria-label={t('alerts.close', locale)}>×</button>
+        <button type="button" className="wb-pill wb-pill--icon" onClick={onClose} aria-label={t('alerts.close', locale)}>×</button>
       </header>
       {status === 'error' && (
         <div className="alerts-empty" data-testid="alerts-error">{t('alerts.unavailable', locale)}{error ? ` (${error})` : ''}</div>

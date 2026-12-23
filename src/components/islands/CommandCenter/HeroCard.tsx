@@ -3,16 +3,7 @@ import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { relativeTime } from '../../../lib/event-utils';
 import { t, domainLabel, type Locale } from '../../../i18n/translations';
 import { localizedHeadline } from '../../../lib/fallback-lang';
-
-const DOMAIN_GRADIENTS: Record<string, string> = {
-  military: 'linear-gradient(135deg, #1a0a0a, #2c1010, #0d1117)',
-  conflict: 'linear-gradient(135deg, #1a0a0a, #2c1010, #0d1117)',
-  politics: 'linear-gradient(135deg, #0a0a1a, #101030, #0d1117)',
-  sports: 'linear-gradient(135deg, #0a1a0a, #102010, #0d1117)',
-  crisis: 'linear-gradient(135deg, #1a0f00, #2c1a05, #0d1117)',
-  culture: 'linear-gradient(135deg, #1a0a1a, #2c102c, #0d1117)',
-  default: 'linear-gradient(135deg, #12141a, #181b23, #0d1117)',
-};
+import { domainGradient } from '../../../lib/domain-gradients';
 
 interface Props {
   tracker: TrackerCardData;
@@ -30,7 +21,7 @@ export default memo(function HeroCard({
   onSelect,
 }: Props) {
   const thumbUrl = tracker.latestEventMedia?.url ?? tracker.eventImages?.[0]?.url ?? null;
-  const gradient = DOMAIN_GRADIENTS[tracker.domain ?? 'default'] ?? DOMAIN_GRADIENTS.default;
+  const gradient = domainGradient(tracker.domain);
   const { text: headline, lang: headlineLang } = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
   const source = tracker.latestEventMedia?.source;
   const tier = tracker.latestEventMedia?.tier;
@@ -45,7 +36,7 @@ export default memo(function HeroCard({
 
   return (
     <div
-      className={`cc-hero-card${isBroadcastFeatured ? ' cc-hero-card-live' : ''}`}
+      className="cc-hero-card"
       role="button"
       tabIndex={0}
       onClick={handleClick}
@@ -79,9 +70,7 @@ export default memo(function HeroCard({
         <div className="cc-hero-name-row">
           <span className="cc-hero-name">{tracker.shortName}</span>
           {isBroadcastFeatured && (
-            <span className="cc-hero-live" role="status" aria-label={t('cc.featuredByBroadcast', locale)}>
-              <span className="cc-hero-live-dot" />{t('cc.live', locale)}
-            </span>
+            <span className="cc-live" role="status" aria-label={t('cc.featuredByBroadcast', locale)}>{t('cc.live', locale)}</span>
           )}
         </div>
         {headline && <div className="cc-hero-headline" lang={headlineLang}>{headline}</div>}
@@ -90,7 +79,7 @@ export default memo(function HeroCard({
             <span className="cc-hero-source">T{tier} · {source}</span>
           )}
           <span className="cc-hero-time" suppressHydrationWarning>
-            {relativeTime(tracker.lastUpdated, locale).toUpperCase()}
+            {relativeTime(tracker.lastUpdated, locale)}
           </span>
         </div>
       </div>

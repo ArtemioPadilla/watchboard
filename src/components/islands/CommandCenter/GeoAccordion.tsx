@@ -3,12 +3,26 @@ import type { CSSProperties } from 'react';
 import { buildGeoTree, type GeoNode } from '../../../lib/geo-utils';
 import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
-import { trackerHref, type Locale } from '../../../i18n/translations';
+import { t, trackerHref, type Locale, type TranslationKey } from '../../../i18n/translations';
 import { isNewTabClick } from '../../../lib/link-click';
 import { scrollWithin } from '../../../lib/scroll-within';
+import { TOPIC_FALLBACK_COLOR } from '../../../lib/home-globe-colors';
 
 /** The page locale, for the leaves' dashboard links (no prop drilling through the tree). */
 const LocaleContext = createContext<Locale>('en');
+
+/** A region or country in the page's language; a state keeps the name its data gives. */
+function placeName(node: GeoNode, locale: Locale): string {
+  if (node.level === 'region') {
+    const key = `region.${node.id}` as TranslationKey;
+    const name = t(key, locale);
+    return name === key ? node.label : name;
+  }
+  if (node.level === 'country' && /^[A-Z]{2}$/.test(node.id) && locale !== 'en') {
+    return new Intl.DisplayNames([locale], { type: 'region' }).of(node.id) ?? node.label;
+  }
+  return node.label;
+}
 
 // ── Props ──
 
@@ -48,15 +62,10 @@ const TrackerLeaf = memo(function TrackerLeaf({
   onHover: (slug: string | null) => void;
 }) {
   const locale = useContext(LocaleContext);
-  const color = tracker.color || '#3498db';
+  const color = tracker.color || TOPIC_FALLBACK_COLOR;
   const freshness = computeFreshness(tracker.lastUpdated, locale);
 
-  const freshnessColor =
-    freshness.className === 'fresh'
-      ? 'var(--accent-green)'
-      : freshness.className === 'recent'
-        ? 'var(--accent-amber)'
-        : 'var(--text-muted)';
+  const freshnessColor = freshness.className === 'fresh' ? 'var(--live)' : 'var(--text-secondary)';
 
   // A real link to the dashboard (audit 2026-12-19): a plain click selects
   // the tracker on the globe, a new-tab click or a crawler follows the link.
@@ -67,7 +76,7 @@ const TrackerLeaf = memo(function TrackerLeaf({
       style={{
         ...S.leaf,
         borderLeftColor: isActive ? color : `${color}55`,
-        background: isActive ? `${color}12` : 'transparent',
+        background: isActive ? 'var(--fill-hover)' : 'transparent',
       }}
       onClick={(e) => {
         if (isNewTabClick(e)) return;
@@ -83,7 +92,7 @@ const TrackerLeaf = memo(function TrackerLeaf({
     >
       <div style={S.leafLeft}>
         {tracker.icon && <span style={S.leafIcon}>{tracker.icon}</span>}
-        <span style={{ ...S.leafName, color: isActive ? color : 'var(--text-primary)' }}>
+        <span style={{ ...S.leafName, fontWeight: isActive ? 600 : 400, color: 'var(--text-primary)' }}>
           {tracker.shortName}
         </span>
       </div>
@@ -109,11 +118,12 @@ const SecondarySection = memo(function SecondarySection({
   onSelect: (slug: string | null) => void;
   onHover: (slug: string | null) => void;
 }) {
+  const locale = useContext(LocaleContext);
   if (trackers.length === 0) return null;
 
   return (
     <div style={S.secondarySection}>
-      <div style={S.secondaryLabel}>Also covers:</div>
+      <div style={S.secondaryLabel}>{t('geo.alsoCovers', locale)}</div>
       {trackers.map(tracker => (
         <TrackerLeaf
           key={tracker.slug}
@@ -159,6 +169,7 @@ const RegionNode = memo(function RegionNode({
   activeGeoPath?: string[] | null;
   scrollTargetKey?: string | null;
 }) {
+  const locale = useContext(LocaleContext);
   const nodeKey = `${depth}-${node.id}`;
   const isExpanded = expandedKeys.has(nodeKey);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -166,13 +177,6 @@ const RegionNode = memo(function RegionNode({
   const chevron = isExpanded ? '▾' : '▸';
 
   const isActiveNode = activeGeoPath?.includes(node.id) ?? false;
-
-  const levelColor =
-    node.level === 'region'
-      ? 'var(--accent-blue)'
-      : node.level === 'country'
-        ? 'var(--accent-amber)'
-        : 'var(--text-muted)';
 
   const hasChildren =
     node.children.length > 0 ||
@@ -199,8 +203,8 @@ const RegionNode = memo(function RegionNode({
         ref={headerRef}
         style={{
           ...S.nodeHeader,
-          color: isActiveNode ? 'var(--accent-blue)' : levelColor,
-          borderLeft: isActiveNode ? '2px solid var(--accent-blue)' : '2px solid transparent',
+          color: node.level === 'region' ? 'var(--text-primary)' : 'var(--text-secondary)',
+          borderLeft: isActiveNode ? '2px solid var(--here)' : '2px solid transparent',
           cursor: hasChildren ? 'pointer' : 'default',
         }}
         // Keyboard-operable (A11Y-02): Enter on a country flies the globe
@@ -226,10 +230,7 @@ const RegionNode = memo(function RegionNode({
             <span style={S.chevron}>{chevron}</span>
           )}
           {!hasChildren && <span style={S.chevronPlaceholder} />}
-          <span style={S.nodeLabel}>{node.label}</span>
-          {node.aggregateTracker && (
-            <span style={S.hubBadge}>HUB</span>
-          )}
+          <span style={S.nodeLabel}>{placeName(node, locale)}</span>
         </div>
         <span style={S.nodeCount}>{node.trackerCount}</span>
       </div>
@@ -359,7 +360,7 @@ const GeoAccordion = memo(function GeoAccordion(props: Props) {
         <div style={S.globalSection}>
           <div style={S.globalHeader}>
             <span style={S.globalDot}>◎</span>
-            <span>GLOBAL</span>
+            <span>{t('region.global', props.locale ?? 'en')}</span>
             <span style={S.nodeCount}>{tree.global.length}</span>
           </div>
           {tree.global.map(tracker => (
@@ -399,7 +400,7 @@ const GeoAccordion = memo(function GeoAccordion(props: Props) {
       {tree.ungrouped.length > 0 && (
         <div style={S.ungroupedSection}>
           <div style={{ ...S.globalHeader, color: 'var(--text-muted)' }}>
-            <span>OTHER</span>
+            <span>{t('geo.other', props.locale ?? 'en')}</span>
             <span style={S.nodeCount}>{tree.ungrouped.length}</span>
           </div>
           {tree.ungrouped.map(tracker => (
@@ -435,11 +436,11 @@ const S = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: '5px 12px 5px 8px',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
+    minHeight: 32,
+    padding: '0 12px 0 8px',
+    fontFamily: 'var(--font-text)',
+    fontSize: 'var(--size-control)',
     fontWeight: 600,
-    letterSpacing: '0.1em',
     userSelect: 'none' as const,
     transition: 'background 0.12s',
   } as CSSProperties,
@@ -452,7 +453,7 @@ const S = {
   } as CSSProperties,
 
   chevron: {
-    fontSize: '0.75rem',
+    fontSize: 'var(--size-note)',
     lineHeight: 1,
     flexShrink: 0,
     width: 12,
@@ -472,25 +473,11 @@ const S = {
   } as CSSProperties,
 
   nodeCount: {
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
-    color: 'var(--text-muted)',
-    opacity: 0.7,
+    color: 'var(--text-secondary)',
     flexShrink: 0,
     marginLeft: 4,
-  } as CSSProperties,
-
-  hubBadge: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.08em',
-    color: 'var(--accent-blue)',
-    background: 'rgba(52,152,219,0.12)',
-    border: '1px solid rgba(52,152,219,0.25)',
-    borderRadius: 3,
-    padding: '0 4px',
-    flexShrink: 0,
   } as CSSProperties,
 
   // Tracker leaf row
@@ -501,7 +488,6 @@ const S = {
     padding: '5px 12px 5px 20px',
     borderLeft: '2px solid transparent',
     cursor: 'pointer',
-    transition: 'background 0.12s, border-color 0.12s',
     userSelect: 'none' as const,
     textDecoration: 'none',
     color: 'inherit',
@@ -515,21 +501,21 @@ const S = {
   } as CSSProperties,
 
   leafIcon: {
-    fontSize: '0.75rem',
+    fontSize: 'var(--size-note)',
     lineHeight: 1,
     flexShrink: 0,
   } as CSSProperties,
 
   leafName: {
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
+    fontFamily: 'var(--font-text)',
+    fontSize: 'var(--size-control)',
     whiteSpace: 'nowrap' as const,
     overflow: 'hidden',
     textOverflow: 'ellipsis',
   } as CSSProperties,
 
   leafAge: {
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
     flexShrink: 0,
     marginLeft: 6,
@@ -547,15 +533,14 @@ const S = {
     alignItems: 'center',
     gap: '6px',
     padding: '6px 12px 4px 8px',
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
     fontWeight: 600,
-    letterSpacing: '0.1em',
-    color: 'var(--accent-blue)',
+    color: 'var(--text-secondary)',
   } as CSSProperties,
 
   globalDot: {
-    fontSize: '0.75rem',
+    fontSize: 'var(--size-note)',
     lineHeight: 1,
   } as CSSProperties,
 
@@ -572,15 +557,13 @@ const S = {
     border: '1px dashed var(--border)',
     borderRadius: 4,
     padding: '4px 0',
-    background: 'var(--bg-card, #161b22)',
+    background: 'var(--bg-card)',
   } as CSSProperties,
 
   secondaryLabel: {
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
-    color: 'var(--text-muted)',
-    letterSpacing: '0.06em',
+    color: 'var(--text-secondary)',
     padding: '0 8px 3px',
-    opacity: 0.7,
   } as CSSProperties,
 };

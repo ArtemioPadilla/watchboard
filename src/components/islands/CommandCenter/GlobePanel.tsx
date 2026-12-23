@@ -20,6 +20,7 @@ import {
 import type { RadioStationProperties } from '../../../lib/radio-station';
 import { RADIO_STATION_SVG } from '../../../lib/radio-icons';
 import type { GlobeRadioStation } from '../../../lib/radio-global';
+import { countryFill, countryStroke, GLOBE_ATMOSPHERE, GLOBE_TRANSPARENT, TOPIC_FALLBACK_COLOR } from '../../../lib/home-globe-colors';
 
 export type { GlobeRadioStation };
 export type RadioLayerStatus = 'idle' | 'loading' | 'ready' | 'error';
@@ -141,7 +142,7 @@ function hubInputs(trackers: TrackerCardData[]): HubInput[] {
       slug: t.slug,
       lat: t.mapCenter.lat,
       lon: t.mapCenter.lon,
-      color: t.color || '#3498db',
+      color: t.color || TOPIC_FALLBACK_COLOR,
       name: t.shortName,
       // A breaking tracker leads its marker, then the most active one.
       priority: (t.isBreaking ? 1000 : 0) + (t.activity?.score ?? 0),
@@ -213,7 +214,7 @@ function buildArcs(trackers: TrackerCardData[], hubOf: Map<string, GlobePoint>):
         startLng: a.lng,
         endLat: b.lat,
         endLng: b.lng,
-        color: members[i].color || '#3498db',
+        color: members[i].color || TOPIC_FALLBACK_COLOR,
         seriesId,
       });
     }
@@ -359,20 +360,13 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     const density = countryDensityRef.current;
     const maxD = maxDensityRef.current;
     const count = density?.get(iso) ?? 0;
-    const baseOpacity = 0.04 + 0.22 * (count / maxD);
     const hovered = hoveredCountryRef.current;
     const active = activeCountryRef.current;
 
     if (iso === hovered || (hovered?.startsWith('region:') && isCountryInRegion(iso, hovered))) {
-      return 'rgba(52,152,219,0.35)';
+      return countryFill('hovered', count, maxD);
     }
-    if (iso === active) {
-      return 'rgba(52,152,219,0.28)';
-    }
-    if (count > 0) {
-      return `rgba(52,152,219,${baseOpacity.toFixed(3)})`;
-    }
-    return 'rgba(52,152,219,0.04)';
+    return countryFill(iso === active ? 'active' : 'idle', count, maxD);
   }
 
   function getPolygonStrokeColor(feature: any): string {
@@ -384,12 +378,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
 
     if (iso === hovered || iso === active ||
         (hovered?.startsWith('region:') && isCountryInRegion(iso, hovered))) {
-      return 'rgba(52,152,219,0.6)';
+      return countryStroke('active', count);
     }
-    if (count > 0) {
-      return 'rgba(52,152,219,0.18)';
-    }
-    return 'rgba(255,255,255,0.06)';
+    return countryStroke('idle', count);
   }
 
   // Clusters follow the camera: the radius is about what a marker covers on
@@ -672,9 +663,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       const globe = new Globe(containerRef.current, { animateIn: false })
         .globeImageUrl(EARTH_LIGHTS_URL)
         .bumpImageUrl(BUMP_URL)
-        .backgroundColor('rgba(0,0,0,0)')
+        .backgroundColor(GLOBE_TRANSPARENT)
         .showAtmosphere(true)
-        .atmosphereColor('#3498db')
+        .atmosphereColor(GLOBE_ATMOSPHERE)
         .atmosphereAltitude(0.18)
         .pointsData(pointsRef.current)
         .pointLat('lat')
@@ -691,19 +682,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
             .map(slug => inputBySlugRef.current.get(slug)?.name ?? slug);
           const more = members.length - names.length;
           const lines = names.map(n => `<div style="font-weight: 600;">${escapeHtml(n)}</div>`).join('')
-            + (more > 0 ? `<div style="color: #8b949e;">${escapeHtml(tf('globe.clusterMore', localeRef.current, { n: more }))}</div>` : '');
+            + (more > 0 ? `<div style="color: var(--text-secondary);">${escapeHtml(tf('globe.clusterMore', localeRef.current, { n: more }))}</div>` : '');
           return `
-            <div style="
-              background: rgba(13,17,23,0.95);
-              border: 1px solid ${d.color}50;
-              border-radius: 6px;
-              padding: 6px 10px;
-              font-family: 'JetBrains Mono', monospace;
-              font-size: 12px;
-              color: #e6edf3;
-              backdrop-filter: blur(8px);
-              pointer-events: none;
-            ">${lines}</div>
+            <div class="wb-panel cc-globe-tip">${lines}</div>
           `;
         })
         .onPointClick((point: any) => {
@@ -926,7 +907,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       lon: h.lng,
       members: h.members!.map(slug => {
         const tr = inputBySlug.get(slug);
-        return { slug, name: tr?.name ?? slug, color: tr?.color ?? '#3498db' };
+        return { slug, name: tr?.name ?? slug, color: tr?.color ?? TOPIC_FALLBACK_COLOR };
       }),
     })), [hubPoints, inputBySlug]);
   const pendingPins = useMemo(
@@ -1112,7 +1093,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .polygonsData(countriesGeoJSON.features)
         .polygonGeoJsonGeometry((d: any) => d.geometry)
         .polygonCapColor(getPolygonCapColor)
-        .polygonSideColor(() => 'rgba(0,0,0,0)')
+        .polygonSideColor(() => GLOBE_TRANSPARENT)
         .polygonStrokeColor(getPolygonStrokeColor)
         .polygonAltitude(0.001)
         .onPolygonClick((polygon: any) => {
@@ -1153,20 +1134,16 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           <div style={styles.loadingText}>{t('cc.initGlobe', locale)}</div>
         </div>
       )}
-      <div ref={containerRef} style={styles.globeWrap} data-testid="globe-canvas-wrap" />
+      <div ref={containerRef} className="cc-globe-canvas" style={styles.globeWrap} data-testid="globe-canvas-wrap" />
       {!broadcastMode && (
-        <div style={styles.statusBar}>
+        <div className="cc-globe-hint">
           <span>{t('cc.globeHint', locale)}</span>
         </div>
       )}
       <button
-        className="globe-lights-toggle"
+        className="wb-pill wb-pill--icon wb-pill--over globe-lights-toggle"
         onClick={() => setCityLights(prev => !prev)}
         title={`${t('cc.cityLights', locale)} (L)`}
-        style={{
-          ...styles.lightsToggle,
-          opacity: cityLights ? 0.9 : 0.4,
-        }}
         aria-label={t('cc.cityLights', locale)}
         aria-pressed={cityLights}
       >
@@ -1177,16 +1154,10 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       </button>
       {onToggleRadioLayer && (
         <button
-          className="globe-radio-toggle"
+          className="wb-pill wb-pill--icon wb-pill--over globe-radio-toggle"
           data-testid="radio-layer-toggle"
           onClick={onToggleRadioLayer}
           title={`${t('layers.radioStations', locale)}: ${radioLayerOn ? 'ON' : 'OFF'} (R)`}
-          style={{
-            ...styles.lightsToggle,
-            top: 44,
-            opacity: radioLayerOn ? 0.9 : 0.4,
-            color: radioLayerOn ? '#ff66cc' : styles.lightsToggle.color,
-          }}
           aria-pressed={radioLayerOn}
           aria-label={t('layers.radioStations', locale)}
         >
@@ -1222,7 +1193,7 @@ const styles = {
     position: 'relative' as const,
     width: '100%',
     height: '100%',
-    background: '#000',
+    background: 'var(--bg-primary)',
     overflow: 'hidden',
   },
   loadingOverlay: {
@@ -1233,14 +1204,13 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 10,
-    background: '#000',
+    background: 'var(--bg-primary)',
   },
   loadingGlobe: {
     width: 120,
     height: 120,
     borderRadius: '50%',
-    background: 'radial-gradient(circle at 35% 30%, #1e3a5f 0%, #0e1f35 50%, #060a10 100%)',
-    boxShadow: '0 0 40px rgba(52,152,219,0.15)',
+    background: 'var(--bg-card)',
     position: 'relative' as const,
     display: 'flex',
     alignItems: 'center',
@@ -1251,52 +1221,17 @@ const styles = {
     inset: -8,
     borderRadius: '50%',
     border: '2px solid transparent',
-    borderTopColor: 'rgba(52,152,219,0.5)',
+    borderTopColor: 'var(--accent-blue)',
     animation: 'spin 1.5s linear infinite',
   },
   loadingText: {
     marginTop: 20,
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-muted)',
-    letterSpacing: '0.15em',
+    fontFamily: 'var(--font-text)',
+    fontSize: 'var(--size-control)',
+    color: 'var(--text-secondary)',
   },
   globeWrap: {
     width: '100%',
     height: '100%',
-  },
-  statusBar: {
-    position: 'absolute' as const,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    padding: '5px 12px',
-    background: 'rgba(13,17,23,0.7)',
-    borderTop: '1px solid var(--border)',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-secondary)',
-    opacity: 0.85,
-    backdropFilter: 'blur(4px)',
-    pointerEvents: 'none' as const,
-  },
-  lightsToggle: {
-    position: 'absolute' as const,
-    top: 10,
-    right: 10,
-    zIndex: 15,
-    background: 'rgba(13,17,23,0.7)',
-    border: '1px solid rgba(255,255,255,0.12)',
-    borderRadius: 6,
-    color: '#e6edf3',
-    cursor: 'pointer',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: 28,
-    height: 28,
-    padding: 0,
-    transition: 'opacity 0.2s',
-    backdropFilter: 'blur(4px)',
   },
 };

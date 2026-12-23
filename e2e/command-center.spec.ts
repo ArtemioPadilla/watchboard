@@ -73,7 +73,7 @@ test.describe('Command Center', () => {
 
     const openLink = expanded.locator('.cc-open-link');
     await expect(openLink).toBeVisible();
-    await expect(openLink).toContainText('OPEN DASHBOARD');
+    await expect(openLink).toContainText('Open dashboard');
 
     // `base` is '/' — this used to assert the `/watchboard/` prefix the site
     // served from GitHub Pages' project path before the custom domain.
@@ -82,7 +82,7 @@ test.describe('Command Center', () => {
   });
 
   test('keyboard shortcut ? opens the help overlay, Escape closes it', async ({ page }) => {
-    const helpTitle = page.getByText('KEYBOARD SHORTCUTS');
+    const helpTitle = page.getByText('Keyboard shortcuts');
     await expect(helpTitle).not.toBeVisible();
 
     // Focus has to leave the search input, or `?` is just a character.
@@ -97,10 +97,10 @@ test.describe('Command Center', () => {
     await expect(helpTitle).not.toBeVisible();
   });
 
-  // The language is the URL's (review 2026-12, F-04/T-05): the toggle moves to
-  // the same view in the next locale instead of re-labelling this page, which
+  // The language is the URL's (review 2026-12, F-04/T-05): the site menu, the
+  // one place to change it, moves to the same view in the next locale instead of re-labelling this page, which
   // left <html lang> and the server-rendered text in the old language.
-  test('the language toggle cycles / → /es/ → /fr/ → /pt/ → /, and stays on the map', async ({ page }) => {
+  test('the languages of the site menu go / → /es/ → /fr/ → /pt/ → /, and stay on the map', async ({ page }) => {
     const searchInput = page.locator('.cc-search-input');
     await expect(searchInput).toHaveAttribute('placeholder', /Search trackers/);
 
@@ -111,7 +111,7 @@ test.describe('Command Center', () => {
       [/:\d+\/#map$/, 'en', /Search trackers/],
     ];
     for (const [url, lang, placeholder] of steps) {
-      await page.getByTestId('language-toggle').click();
+      await page.locator(`.lang-switch a[hreflang="${lang}"]`).click();
       await page.waitForURL(url);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', placeholder);
