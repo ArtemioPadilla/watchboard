@@ -236,20 +236,102 @@
     "year": "Dec 23, 2026",
     "title": "Russia strikes Kyiv offices of the International Committee of the Red Cross, Ukrainian minister says",
     "type": "military",
-    "detail": "Russia struck the Kyiv offices of the International Committee of the Red Cross, a Ukrainian minister said, Reuters reported on Dec. 23.",
+    "detail": "Russian forces struck the premises of the International Committee of the Red Cross (ICRC) delegation in central Kyiv, Ukrainian Foreign Minister Andrii Sybiha said on Dec. 23, the Kyiv Independent reported. Russia's waves of attacks on Kyiv killed at least seven people and injured 30 ahead of the Christmas ceasefire.",
     "sources": [
       {
         "name": "Reuters (via Google News)",
         "tier": 4,
         "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdmpkNmVHUDV1Q0hwZVFaTGRBNXNsU3pFdXItWnNabld4a213UGhoN2twZGhtZEdGeFhieFJPVVpnd1p6ZzRJSVNUXzlSQ1h0SG42cWt5T3hDY2N0TFVjMHpGVmNmQkFDU2lER3VRRU1sOXcwd2JweFpLNzJQNGNHdzlOUkNVUks5QjB1WFM1WnhkWmREWmRiSk1wN2xYZmUzbVdUeG9sTHZEQjVvNDI2WXRtZHlYVmlWOGUwbnVmSQ?oc=5",
         "pole": "western"
+      },
+      {
+        "name": "Kyiv Independent (Bluesky)",
+        "tier": 2,
+        "url": "https://bsky.app/profile/kyivindependent.com/post/3n5efyt65z22v",
+        "pole": "western"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) carrying the Reuters headline was available; the original article was not read.",
-    "lastUpdated": "2026-12-23T19:25:09Z",
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/kyivindependent.com/post/3n5efyt65z22v",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2026/12/AP26357024838066_20261223-115941_20261223-130708-16x9.jpg",
+        "caption": "Russian strike aftermath in Kyiv",
+        "source": "kyivindependent.com",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 146912
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "One tier 2 source (Kyiv Independent) relaying Foreign Minister Sybiha.",
+    "lastUpdated": "2026-12-23T20:55:17Z"
+  },
+  {
+    "id": "russian-drone-attack-zaporizhzhia-injures-13-dec-23-2026",
+    "year": "Dec 23, 2026",
+    "title": "Russian drone attacks on Zaporizhzhia injure 13, including three children",
+    "type": "military",
+    "detail": "Thirteen people were injured in Russian drone attacks on Zaporizhzhia on the evening of Dec. 23, the State Emergency Service (SES) said, Ukrinform reported. At one location apartments on the second to fourth floors caught fire over 150 square meters, with ten people injured, among them two children. At another location three people were injured and nearby buildings were damaged. The SES said the number of injured was being clarified. Over 30,000 consumers who lost power in the attack were reconnected.",
+    "sources": [
+      {
+        "name": "Ukrinform",
+        "tier": 2,
+        "url": "https://www.ukrinform.net/rubric-ato/4198396-russian-attacks-on-zaporizhzhia-injure-13-including-three-children.html",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.ukrinform.net/rubric-ato/4198396-russian-attacks-on-zaporizhzhia-injure-13-including-three-children.html",
+        "thumbnail": "https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1798054538-723.jpg",
+        "caption": "Zaporizhzhia attack",
+        "source": "ukrinform.net",
+        "width": 630,
+        "height": 360,
+        "format": "jpeg",
+        "bytes": 78697
+      }
+    ],
+    "weaponTypes": [
+      "drone"
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "One tier 2 source (Ukrinform) relaying the State Emergency Service; toll still being clarified.",
+    "lastUpdated": "2026-12-23T20:55:17Z"
+  },
+  {
+    "id": "zelensky-ukraine-ready-extend-ceasefire-beyond-jan-8-dec-23-2026",
+    "year": "Dec 23, 2026",
+    "title": "Zelensky says Ukraine is ready to extend the ceasefire beyond Jan. 8",
+    "type": "diplomatic",
+    "detail": "Ukraine told the Trump administration it is willing to extend its ceasefire with Russia beyond Jan. 8, President Volodymyr Zelensky said in an interview with Axios on Wednesday, Arab News reported. \"If it's possible to continue, we are all ready,\" he said, while adding he was skeptical Russian President Vladimir Putin would agree.",
+    "sources": [
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/world/ukraine-ready-to-extend-ceasefire-past-holidays-zelensky-tells-axios-3017582",
+        "pole": "international"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.arabnews.com/world/ukraine-ready-to-extend-ceasefire-past-holidays-zelensky-tells-axios-3017582",
+        "thumbnail": "https://assets.maestronewsroom.com/media/shared/arabnews-import/2026/08/4738042-501045773.jpg",
+        "caption": "Zelensky",
+        "source": "arabnews.com",
+        "width": 670,
+        "height": 447,
+        "format": "jpeg",
+        "bytes": 31631
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "One tier 2 source (Arab News) relaying Zelensky's interview with Axios.",
+    "lastUpdated": "2026-12-23T20:55:17Z"
   },
   {
     "id": "zaluzhnyi-leaves-ambassador-post-return-ukraine-tension-zelensky-dec-23-2026",
