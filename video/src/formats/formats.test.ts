@@ -18,7 +18,7 @@ import { dayNumber, fmtDay, shortDate } from './dates';
 import { pickBrief, shownSets, type BriefCandidate } from './select';
 import { toEvent, type TrackerEvent, type TrackerInfo } from './data';
 import { elsewhereOf, type DeepContext } from './context';
-import { elsewhereTiming } from './beats';
+import { cardTiming } from './beats';
 import type { Gazetteer } from '../../../src/lib/gazetteer';
 import { BriefPlanSchema, DeepPlanSchema } from './types';
 
@@ -452,10 +452,11 @@ describe('elsewhere (the second fact of a story without a photo)', () => {
     ])).toEqual([]);
   });
   it('shows only the rows there is time to read', () => {
-    expect(elsewhereTiming(2, 5, 13)).toMatchObject({ rows: 2 });
-    expect(elsewhereTiming(2, 5, 10.5)).toMatchObject({ rows: 1 });
-    expect(elsewhereTiming(2, 5, 8)).toBeNull();
-    expect(elsewhereTiming(0, 5, 20)).toBeNull();
+    const two = ['Shelling kills two in Taiz', 'Drone hits gas plant in Jeddah']; // 5 and 6 words: 2.2 and 2.5 s
+    expect(cardTiming(two, 5, 13)!.at.map((x) => Math.round(x * 10) / 10)).toEqual([6.4, 8.6]);
+    expect(cardTiming(two, 5, 10.5)!.at).toHaveLength(1);
+    expect(cardTiming(two, 5, 8)).toBeNull();
+    expect(cardTiming([], 5, 20)).toBeNull();
   });
 });
 

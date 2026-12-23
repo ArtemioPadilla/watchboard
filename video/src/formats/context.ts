@@ -8,6 +8,7 @@ import type { FeatureCollection } from 'geojson';
 import type { Gazetteer } from '../../../src/lib/gazetteer.js';
 import type { KpiRecord, MapPointRecord, SourceRef, TrackerEvent, TrackerInfo } from './data.js';
 import { countryName } from '../../../src/lib/country-names.js';
+import { dataDate } from './dates.js';
 import { countryAt, isWater, placesIn, whereItHappened, worldName, type PlaceHit } from './places.js';
 import { SAME_STORY_OVERLAP, bestTier, dayDiff, publisherCount, titleOverlap, type BriefCandidate, type DeepCandidate } from './select.js';
 
@@ -32,6 +33,8 @@ export interface StoryContext {
   kpis: KpiRecord[];
   /** Other verified events of the tracker this week, each somewhere else (newest first, ≤ 2). */
   elsewhere: { eventId: string; date: string; title: string; place: PlaceHit; sources: TrackerEvent['sources'] }[];
+  /** Earlier verified events of the tracker, the ones closest to the story first (≤ 12): what fills the slot when `elsewhere` is empty. */
+  earlier: { eventId: string; date: string; title: string; sources: TrackerEvent['sources'] }[];
   thumbnail?: string;
   thumbnailSource?: string;
 }
@@ -94,6 +97,35 @@ export function elsewhereOf(c: BriefCandidate, place: Pick<PlaceHit, 'lon' | 'la
   return out;
 }
 
+export const EARLIER = { days: 45, max: 12 };
+
+/** Words of a title long enough to say what it is about. */
+const topicWords = (s: string) => new Set(s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').split(/[^a-z0-9]+/).filter((w) => w.length >= 5));
+
+/**
+ * What came before in the same tracker: verified, tier 1-2 events of earlier
+ * days that do not tell the story again. The ones whose title shares most
+ * words with the story's go first, then the newest; the judge keeps those
+ * whose title fits.
+ */
+export function earlierOf(c: BriefCandidate, events: TrackerEvent[], today: string): StoryContext['earlier'] {
+  const about = topicWords(c.event.title);
+  const shared = (t: string) => [...topicWords(t)].filter((w) => about.has(w)).length;
+  const pool = events
+    .filter((e) => {
+      const age = dayDiff(e.date, today);
+      return e.id !== c.event.id && e.status !== 'unverified' && bestTier(e) <= 2 && e.date < c.event.date && age <= EARLIER.days && titleOverlap(c.event.title, e.title) < SAME_STORY_OVERLAP;
+    })
+    .sort((a, b) => shared(b.title) - shared(a.title) || b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const out: StoryContext['earlier'] = [];
+  for (const e of pool) {
+    if (out.length >= EARLIER.max) break;
+    if (out.some((x) => titleOverlap(x.title, e.title) >= SAME_STORY_OVERLAP)) continue;
+    out.push({ eventId: e.id, date: e.pageDate ?? e.date, title: e.title, sources: e.sources });
+  }
+  return out;
+}
+
 export function storyContext(
   c: BriefCandidate,
   kpis: KpiRecord[],
@@ -124,6 +156,7 @@ export function storyContext(
     places: others.slice(0, 6).map((p, i) => ({ ...p, id: `p${i + 1}` })),
     kpis: kpis.slice(0, 8),
     elsewhere: elsewhereOf(c, place, events, today, gz, world),
+    earlier: earlierOf(c, events, today),
     ...(e.thumbnail ? { thumbnail: e.thumbnail } : {}),
     ...(e.thumbnailSource ? { thumbnailSource: e.thumbnailSource } : {}),
   };
@@ -214,6 +247,12 @@ export function deepContext(
   };
 }
 
+/** The day a figure is of when its source says it; else only the day it was checked, under that name. */
+const dated = (k: KpiRecord) => {
+  const of = dataDate(k.source, k.lastUpdated);
+  return of ? { asOf: of } : k.lastUpdated ? { checkedOn: k.lastUpdated.slice(0, 10) } : {};
+};
+
 /** What the model is shown: the context minus coordinates and bookkeeping it does not need. */
 export function modelView(ctx: BriefContext | DeepContext): unknown {
   if (ctx.format === 'brief') {
@@ -230,7 +269,7 @@ export function modelView(ctx: BriefContext | DeepContext): unknown {
         independentPublishers: s.publishers,
         drawnAt: s.place.name,
         places: s.places.map((p) => ({ id: p.id, name: p.name })),
-        kpis: s.kpis.map((k) => ({ id: k.id, label: k.label, value: k.value, ...(k.lastUpdated ? { asOf: k.lastUpdated.slice(0, 10) } : {}) })),
+        kpis: s.kpis.map((k) => ({ id: k.id, label: k.label, value: k.value, ...dated(k) })),
       })),
     };
   }
@@ -240,7 +279,7 @@ export function modelView(ctx: BriefContext | DeepContext): unknown {
     tracker: ctx.trackerName,
     anchorEventId: ctx.anchorEventId,
     events: ctx.events.map((e) => ({ ...e, sources: e.sources.map((x) => `${x.name} (tier ${x.tier})`) })),
-    kpis: ctx.kpis.map((k) => ({ id: k.id, label: k.label, value: k.value, ...(k.source ? { source: k.source } : {}), ...(k.lastUpdated ? { asOf: k.lastUpdated.slice(0, 10) } : {}) })),
+    kpis: ctx.kpis.map((k) => ({ id: k.id, label: k.label, value: k.value, ...(k.source ? { source: k.source } : {}), ...dated(k) })),
     places: ctx.places.map((p) => ({ id: p.id, name: p.name })),
     countries: ctx.countries,
   };

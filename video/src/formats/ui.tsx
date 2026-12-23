@@ -39,9 +39,11 @@ export const Captions: React.FC<{words: Word[]; t: number; top?: number; size?: 
   if (at < 0) return null;
   const chunk = chunks[at];
   const pop = reveal(t, windows[at].from, 0.12);
+  // One line always: a long name (captionChunks lets it run over) shrinks instead of wrapping onto what is below.
+  const px = Math.min(size, Math.floor((SAFE.right - SAFE.left) / (chunk.reduce((n, w) => n + w.w.length + 1, -1) * 0.56)));
   return (
     <div style={{position: 'absolute', top, left: SAFE.left, width: SAFE.right - SAFE.left, textAlign: 'center', transform: `scale(${0.96 + 0.04 * pop})`, opacity: pop}}>
-      <span style={{fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.18, color: C.ink, textShadow: '0 3px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)', letterSpacing: -0.5}}>
+      <span style={{fontFamily: FONT, fontWeight: 800, fontSize: px, lineHeight: 1.18, whiteSpace: 'nowrap', color: C.ink, textShadow: '0 3px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9)', letterSpacing: -0.5}}>
         {chunk.map((w, i) => {
           const active = t >= w.s && t < w.e + 0.05;
           const numeric = /\d/.test(w.w);
@@ -148,7 +150,7 @@ export const Pin: React.FC<{p: GeoProjection; lon: number; lat: number; label?: 
 };
 
 /** A curved strike / link arc in screen space that draws itself between t0 and t0+dur. */
-export const Arc: React.FC<{p: GeoProjection; from: [number, number]; to: [number, number]; t: number; t0: number; dur?: number; color?: string; lift?: number; dashed?: boolean; cut?: number}> = ({p, from, to, t, t0, dur = 0.9, color = C.red, lift = 0.28, dashed, cut}) => {
+export const Arc: React.FC<{p: GeoProjection; from: [number, number]; to: [number, number]; t: number; t0: number; dur?: number; color?: string; lift?: number; dashed?: boolean; cut?: number; arrow?: boolean}> = ({p, from, to, t, t0, dur = 0.9, color = C.red, lift = 0.28, dashed, cut, arrow}) => {
   const a = p(from);
   const b = p(to);
   if (!a || !b) return null;
@@ -167,9 +169,16 @@ export const Arc: React.FC<{p: GeoProjection; from: [number, number]; to: [numbe
   const cutK = cut === undefined ? 0 : reveal(t, cut, 0.4);
   const midX = 0.25 * a[0] + 0.5 * cx + 0.25 * b[0];
   const midY = 0.25 * a[1] + 0.5 * cy + 0.25 * b[1];
+  // Who hit whom: a head on the pin's edge, along the curve's last stretch, once the line has arrived.
+  const end = Math.hypot(b[0] - cx, b[1] - cy) || 1;
+  const [ux, uy] = [(b[0] - cx) / end, (b[1] - cy) / end];
+  const head = arrow ? reveal(t, t0 + dur * 0.6, 0.25) : 0;
   return (
     <g>
       <path d={d} fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" strokeDasharray={dashed ? '14 12' : `${L} ${L}`} strokeDashoffset={dashed ? 0 : L * (1 - k)} opacity={dashed ? k * (1 - cutK * 0.6) : 1 - cutK * 0.6} style={{filter: `drop-shadow(0 0 8px ${color})`}} />
+      {head > 0 && len > 90 ? (
+        <path d="M 0 0 L -34 -17 L -26 0 L -34 17 Z" transform={`translate(${b[0] - ux * 20} ${b[1] - uy * 20}) rotate(${(Math.atan2(uy, ux) * 180) / Math.PI}) scale(${head})`} fill={color} />
+      ) : null}
       {cutK > 0 ? (
         <g transform={`translate(${midX} ${midY}) scale(${0.6 + 0.4 * cutK})`} opacity={cutK}>
           <circle r={30} fill={C.bg} stroke={color} strokeWidth={5} />
@@ -201,10 +210,13 @@ export const saidAt = (words: Word[], name: string): number | null => {
   return w ? w.s : null;
 };
 
-/** A KPI's figure at progress 0..1: counts up when the value is one plain number, else the value as written. */
-export function kpiText(k: {value: string; num?: number; prefix?: string; suffix?: string; decimals?: number}, progress: number): string {
+/**
+ * A KPI's figure, whole from its first frame. It used to count up from zero,
+ * and a paused or shared frame read "11,724+ civilian deaths" for 17,994.
+ */
+export function kpiText(k: {value: string; num?: number; prefix?: string; suffix?: string; decimals?: number}): string {
   if (k.num === undefined) return k.value;
-  const v = k.num * progress;
+  const v = k.num;
   const d = k.decimals ?? 0;
   const body = Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
   return `${v < 0 ? '−' : ''}${k.prefix ?? ''}${body}${k.suffix ?? ''}`;

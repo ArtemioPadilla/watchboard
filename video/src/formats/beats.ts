@@ -1,14 +1,45 @@
-/** Small layout rules of the brief: the "also this week" card's timing, a KPI's source line. Pure, so the tests read it without the composition's fonts. */
+/** Small layout rules of the brief: when its second beat comes, the card that fills a story without a photo, a KPI's source line. Pure, so the tests read it without the composition's fonts. */
+import type { Word } from './types.js';
 
-/** Seconds between its rows, and what one row needs on screen to be read. */
-export const ALSO_STEP = 1.4;
-export const ALSO_READ = 3;
+/** When the first sentence of a segment ends (seconds after its voice starts). */
+export const firstSentenceEnd = (words: Word[]) => {
+  const w = words.find((x) => /[.!?]$/.test(x.w));
+  return w ? w.e + 0.25 : 2;
+};
 
-/** When the card arrives (after the push-in) and how many rows there is time to read; null when not even one. */
-export function elsewhereTiming(n: number, secondAt: number, end: number): { t0: number; rows: number } | null {
+/** The photo and the context line arrive with the second sentence, or ~40% in when the first one runs long. */
+export const secondBeat = (seg: { duration: number; words: Word[] }): number => Math.max(2.5, Math.min(firstSentenceEnd(seg.words), seg.duration * 0.42));
+
+/** The captions' line in the brief, between the picture and the figure: what sits above ends at SLOT_BOTTOM. */
+export const BRIEF_CAPTION = { top: 1138, size: 54 };
+export const SLOT_BOTTOM = 1122;
+
+/** The card's type and spacing, in pixels; a line holds at least 42 characters. */
+export const CARD = { pad: 22, label: 34, gap: 14, line: 40, meta: 34, chars: 42, max: 350 };
+const rowHeight = (text: string) => CARD.gap + Math.ceil(text.length / CARD.chars) * CARD.line + CARD.meta;
+export const cardHeight = (texts: string[]) => 2 * CARD.pad + CARD.label + texts.reduce((n, x) => n + rowHeight(x), 0);
+/** How many of the rows the slot has room for. */
+export const cardRows = (texts: string[]) => texts.filter((_, k) => cardHeight(texts.slice(0, k + 1)) <= CARD.max).length;
+
+/** Seconds a text needs to be read: three words a second and half a second to find it (after Leonxlnx/cinetic, MIT). */
+export const readSeconds = (text: string) => text.split(/\s+/).filter(Boolean).length / 3 + 0.5;
+
+/**
+ * When the card arrives (after the push-in) and when each of its rows does:
+ * the voice does not say them, so the next one waits until the one before
+ * can have been read, and one there is no time to read stays out. Null when
+ * not even the first fits.
+ */
+export function cardTiming(texts: string[], secondAt: number, end: number): { t0: number; at: number[] } | null {
   const t0 = secondAt + 1.2;
-  const rows = Math.min(n, 1 + Math.floor((end - 0.55 - t0 - ALSO_READ) / ALSO_STEP));
-  return rows >= 1 ? { t0, rows } : null;
+  const at: number[] = [];
+  let t = t0 + 0.2;
+  for (const text of texts.slice(0, cardRows(texts))) {
+    if (t + readSeconds(text) > end - 0.55) break;
+    at.push(t);
+    t += readSeconds(text);
+  }
+  return at.length ? { t0, at } : null;
 }
 
 /** Width of one character of the 22 px mono line under a KPI's label. */
@@ -22,7 +53,9 @@ const MONO_22 = 13.3;
 export function kpiMeta(source: string | undefined, asOf: string | undefined, width: number): string {
   const short = source?.replace(/\s*\([^)]*\)/g, '').trim();
   const fits = (x: string) => x.length * MONO_22 <= width;
-  const both = [short, asOf].filter(Boolean).join(' · ');
+  // "…via CNN, Dec 22 · as of DEC 22" says the day twice.
+  const day = asOf?.match(/(?:[A-Z]{3} \d{1,2}|\d{1,2} [A-Z]{3})$/)?.[0].toLowerCase();
+  const both = [short, short && day && short.toLowerCase().includes(day) ? undefined : asOf].filter(Boolean).join(' · ');
   return fits(both) ? both : asOf ?? (short && fits(short) ? short : '');
 }
 

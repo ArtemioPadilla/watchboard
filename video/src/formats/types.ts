@@ -56,7 +56,9 @@ export const KpiSchema = z.object({
   prefix: z.string().optional(),
   suffix: z.string().optional(),
   decimals: z.number().int().min(0).max(3).optional(),
+  /** The day or month the figure is of (dates.ts dataDate), or, with `checked`, the day it was verified. */
   asOf: z.string().optional(),
+  checked: z.boolean().optional(),
   source: z.string().optional(),
   tier: z.number().int().min(1).max(4).optional(),
 });
@@ -97,6 +99,9 @@ export const AI_LABEL = 'AI-generated summary from cited sources · synthetic vo
 /** Another verified event of the story's tracker this week, somewhere else: the second fact of a story without a photo. */
 export const ElsewhereSchema = z.object({ date: z.string(), text: z.string().min(8), place: PlaceSchema, source: SourceSchema });
 export type Elsewhere = z.infer<typeof ElsewhereSchema>;
+/** An earlier verified event of the story's tracker: shown when nothing else happened elsewhere this week. */
+export const EarlierSchema = ElsewhereSchema.omit({ place: true });
+export type Earlier = z.infer<typeof EarlierSchema>;
 
 export const BriefStorySchema = z.object({
   slug: z.string(),
@@ -117,6 +122,7 @@ export const BriefStorySchema = z.object({
   photo: PhotoSchema.extend({ mode: z.enum(['pip', 'band']) }).optional(),
   kpi: KpiSchema.optional(),
   elsewhere: z.array(ElsewhereSchema).max(2).default([]),
+  earlier: z.array(EarlierSchema).max(2).default([]),
   source: SourceSchema,
   caveat: z.string().optional(),
   /** The model's text failed the judge: this story is the deterministic version. */

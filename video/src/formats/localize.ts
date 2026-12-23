@@ -67,6 +67,7 @@ export function slotsOf(plan: Plan): Slot[] {
       add(`${id}.caveat`, s.caveat, 38);
       if (s.kpi) kpi(`${id}.kpi`, s.kpi);
       s.elsewhere.forEach((x, k) => add(`${id}.also${k + 1}`, x.text, 100));
+      s.earlier.forEach((x, k) => add(`${id}.before${k + 1}`, x.text, 100));
     });
   } else {
     add('title', plan.title, 80);
@@ -154,8 +155,8 @@ export function checkTranslations(slots: Slot[], raw: unknown): { texts: Texts; 
 
 const MONTHS_ES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 const MONTHS_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-/** "DEC 14" → "14 DIC". */
-export const dayEs = (s: string) => s.replace(/^([A-Z]{3}) (\d{1,2})$/i, (all, m: string, d: string) => (MONTHS_EN.includes(m.toUpperCase()) ? `${d} ${MONTHS_ES[MONTHS_EN.indexOf(m.toUpperCase())]}` : all));
+/** "DEC 14" → "14 DIC", "JAN 2026" → "ENE 2026". */
+export const dayEs = (s: string) => s.replace(/^([A-Z]{3}) (\d{4})$/i, (all, m: string, y: string) => (MONTHS_EN.includes(m.toUpperCase()) ? `${MONTHS_ES[MONTHS_EN.indexOf(m.toUpperCase())]} ${y}` : all)).replace(/^([A-Z]{3}) (\d{1,2})$/i, (all, m: string, d: string) => (MONTHS_EN.includes(m.toUpperCase()) ? `${d} ${MONTHS_ES[MONTHS_EN.indexOf(m.toUpperCase())]}` : all));
 
 const SUFFIX: Record<string, string> = { K: ' mil', M: ' millones', B: ' mil millones', ' million': ' millones', ' billion': ' mil millones', ' bn': ' mil millones' };
 function kpiEs(k: Kpi, id: string, t: Texts): Kpi | null {
@@ -201,6 +202,7 @@ export function localizePlan(plan: Plan, raw: unknown): { plan: Plan | null; pro
         place: place(s.place),
         arcs: s.arcs.map(arc),
         elsewhere: s.elsewhere.flatMap((x, k) => (t[`${id}.also${k + 1}`] ? [{ ...x, text: t[`${id}.also${k + 1}`]!, place: place(x.place) }] : [])),
+        earlier: s.earlier.flatMap((x, k) => (t[`${id}.before${k + 1}`] ? [{ ...x, text: t[`${id}.before${k + 1}`]! }] : [])),
         ...(s.photo ? { photo: { ...s.photo, credit: s.photo.credit.replace(/^Photo:/, 'Foto:') } } : {}),
       }];
     });

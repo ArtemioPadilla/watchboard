@@ -253,6 +253,31 @@ visto. Desde ahora las métricas separan `video_daily` (anterior),
 `video_brief`, `video_deepdive` y `video_progress`. La retención real solo se
 podrá comparar con Instagram o TikTok.
 
+## Auditoría del 2026-12-23
+
+Se midieron los cuatro videos del día y se vieron cuadro por cuadro. Lo que se
+corrigió, con su regla (`audit.test.ts`):
+
+- **Portada**: el "a fondo" abría sin titular, y el primer cuadro es la portada
+  que muestran las apps. Ahora está completo desde el cuadro 0 y `check` falla
+  (`cover`) si no hay titular ahí.
+- **Línea de tiempo**: cada hito entra cuando la voz lo nombra (`saidTimes`),
+  no a intervalos iguales, y la fecha escrita es siempre la suya. El juez quita
+  los hitos que la voz no nombra si quedan dos o más.
+- **Cifras fijas**: nada cuenta desde cero. Un cuadro pausado decía 11,724
+  muertes donde eran 17,994.
+- **Fecha del dato**: `lastUpdated` es el día en que alguien lo verificó. La
+  fecha en pantalla sale del texto de la fuente (`dataDate`: "through Oct
+  2026" → "as of OCT 2026"); si no la dice, se lee "checked DEC 21".
+- **Subtítulos en el resumen** y en la apertura del "a fondo". El resumen en
+  inglés pasó de 81 % a 51 % de imagen quieta.
+- **Noticia sin foto**: "Earlier on this topic", hasta dos hechos anteriores
+  del tema con fecha, fuente y tier (`earlierOf`: verificados, tier ≤ 2, de
+  los últimos 45 días). Cada renglón espera a que el anterior se haya podido
+  leer (`cardTiming`, tres palabras por segundo).
+- **Punta de flecha** en los arcos de ataque, y un aviso (`reading-time`, no
+  bloquea) cuando un texto dura menos de lo que toma leerlo.
+
 ## Pendiente
 
 1. Retirar el job anterior de `daily-video.yml` (decisión del dueño).

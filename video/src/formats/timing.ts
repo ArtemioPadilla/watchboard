@@ -3,6 +3,8 @@
  * function for the composition, the CLI and the tests, so the picture, the
  * reported duration and the voice cannot drift apart.
  */
+// No .js: the compositions import this file too, and Remotion's bundler does not map it to the .ts.
+import { MONTHS } from './dates';
 import type { Segment, Word } from './types.js';
 
 export const FPS = 30;
@@ -165,6 +167,77 @@ export function captionWindows(chunks: Word[][], hold = CAPTION_RULES.hold): { f
     const to = c[c.length - 1].e + hold;
     return { from, to: next === undefined ? to : Math.min(to, next - 0.05) };
   });
+}
+
+// ── The deep dive's timeline ─────────────────────────────────────────────────
+
+const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const plain = (w: string) => bare(w).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const monthOf = (w: string) => {
+  const x = plain(w);
+  const es = MONTHS_ES.indexOf(x);
+  return es >= 0 ? es : MONTHS.findIndex((m) => x === m.toLowerCase() || (x.length >= 3 && x.length <= 4 && m.toLowerCase().startsWith(x)));
+};
+
+/**
+ * When the voice names each milestone: its date ("December 18", "18 de
+ * diciembre", or its month alone when no other milestone shares it), else
+ * the words of its label inside one sentence. Null for one it never names, or
+ * names out of order.
+ */
+export function saidTimes(words: Word[], items: { date: string; label: string }[]): (number | null)[] {
+  const dates = words.flatMap((w, i) => {
+    const month = monthOf(w.w);
+    if (month < 0) return [];
+    const near = [[i + 1, i], [i - 1, i - 1], ...(plain(words[i - 1]?.w ?? '') === 'de' ? [[i - 2, i - 2]] : [])];
+    const hit = near.find(([k]) => /^\d{1,2}(st|nd|rd|th)?$/.test(plain(words[k]?.w ?? '')));
+    return [{ month, day: hit ? parseInt(plain(words[hit[0]].w), 10) : null, at: words[hit ? hit[1] : i].s }];
+  });
+  const sentences: Word[][] = [[]];
+  for (const w of words) {
+    sentences[sentences.length - 1].push(w);
+    if (/[.!?]["”]?$/.test(w.w)) sentences.push([]);
+  }
+  const byLabel = (label: string): number | null => {
+    const stems = [...new Set(label.split(/\s+/).map(plain).filter((x) => x.length >= 4).map((x) => x.slice(0, 5)))];
+    if (!stems.length) return null;
+    for (const s of sentences) {
+      const hits = stems.flatMap((x) => s.filter((w) => plain(w.w).startsWith(x)).slice(0, 1));
+      if (hits.length >= Math.min(2, stems.length)) return Math.min(...hits.map((w) => w.s));
+    }
+    return null;
+  };
+  let last = -Infinity;
+  return items.map((it, k) => {
+    const [month, day] = [Number(it.date.slice(5, 7)) - 1, Number(it.date.slice(8, 10))];
+    const twins = items.filter((x) => x.date === it.date);
+    const label = byLabel(it.label);
+    const dated = dates.find((d) => d.month === month && d.day === day)
+      ?? (items.filter((x) => x.date.slice(0, 7) === it.date.slice(0, 7)).length === 1 ? dates.find((d) => d.month === month && d.day === null) : undefined);
+    // Two milestones of one day: the date belongs to the first, unless the voice names one of them.
+    const mine = twins.length === 1 || (items.findIndex((x) => x.date === it.date) === k && twins.every((x) => byLabel(x.label) === null));
+    const at = mine && dated ? dated.at : label;
+    if (at === null || at < last) return null;
+    last = at;
+    return at;
+  });
+}
+
+/** A time for every milestone: when it is said, the others spread evenly between their neighbours. */
+export function milestoneTimes(said: (number | null)[], from: number, to: number): number[] {
+  const at = [...said];
+  const n = at.length;
+  if (at.every((x) => x === null)) return at.map((_, k) => from + ((to - from) * k) / Math.max(1, n - 1));
+  for (let k = 0; k < n; k++) {
+    if (at[k] !== null) continue;
+    let end = k;
+    while (end < n && at[end] === null) end++;
+    const lo = k ? at[k - 1]! : from;
+    const hi = end < n ? at[end]! : Math.max(lo, to);
+    const step = (hi - lo) / (end - k + (k ? 1 : 0));
+    for (let j = k; j < end; j++) at[j] = lo + step * (j - k + (k ? 1 : 0));
+  }
+  return at as number[];
 }
 
 const round = (x: number) => Math.round(x * 1000) / 1000;

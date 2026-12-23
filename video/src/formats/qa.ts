@@ -12,6 +12,8 @@
  * failure, never a pass.
  */
 
+import { readSeconds } from './beats';
+
 /** Prefix of the console line LayoutProbe prints and the CLI reads. */
 export const PROBE = 'WB_LAYOUT ';
 
@@ -104,6 +106,20 @@ export function layoutProblems(boxes: TextBox[], q = QA): Problem[] {
     }
   }
   return out;
+}
+
+/** The first frame is the cover the apps show before anyone presses play: its headline must already be there. */
+export function coverProblems(boxes: TextBox[]): Problem[] {
+  const headline = boxes.some((b) => b.layer === 'ui' && b.fontSize >= 50 && b.opacity >= 0.95 && /\p{L}{3}/u.test(b.text));
+  return headline ? [] : [{ level: 'error', rule: 'cover', text: 'the first frame, which posts show as the cover, has no headline' }];
+}
+
+/** Texts that leave the screen before they can be read. A warning: the voice usually says them too. */
+export function readingProblems(texts: { text: string; from: number; to: number }[]): Problem[] {
+  return texts.flatMap((x) => {
+    const need = readSeconds(x.text);
+    return x.to - x.from + 0.05 >= need ? [] : [{ level: 'warning' as const, rule: 'reading-time', text: `${quote(x.text)} shows for ${(x.to - x.from).toFixed(1)} s and takes ${need.toFixed(1)} s to read` }];
+  });
 }
 
 /** Sample times of one segment's slot: the entrance done, the middle, and just before the next one. */
