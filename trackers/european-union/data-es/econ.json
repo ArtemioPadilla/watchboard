@@ -1,0 +1,123 @@
+[
+  {
+    "id": "eu-gdp-growth",
+    "label": "Crecimiento real del PIB de la UE",
+    "value": "+0.4% q/q Q2 2026 (Eurostat); Q1 revised to flat 0.0%",
+    "change": "Eurozone Q2 2026 GDP grew +0.4% q/q — ahead of the +0.2% consensus — rebounding from a flat Q1 (revised up from the earlier -0.2% contraction estimate); annual growth reached +1.0% (euro area) / +1.2% (EU); Germany, France and Italy each posted +0.2% q/q, Spain +0.7%, Ireland led at +3.9%",
+    "direction": "up",
+    "sparkData": [2.3, 5.9, 3.5, 0.5, -0.4, 0.9, 1.0, 0.0, 0.4],
+    "color": "green",
+    "source": "Eurostat — National Accounts Q2 2026 (released July 30, 2026)",
+    "lastUpdated": "2026-08-26T14:32:00.000Z"
+  },
+  {
+    "id": "eurozone-inflation",
+    "label": "Inflación IAPC de la eurozona",
+    "value": "3.3% (August 2026 flash)",
+    "change": "+0.4pp vs July's 2.9%, the highest reading since September 2023; energy +14.3% y/y (vs +10.3% in July) as Strait of Hormuz shipping disruption and the Iran war pushed oil prices higher; services eased to 3.0% (from 3.3%), core inflation slipped to 2.4%; Spain highest among majors at 4.5%",
+    "direction": "up",
+    "sparkData": [8.1, 10.6, 8.0, 5.2, 2.9, 2.3, 2.2, 3.0, 3.2, 2.8, 2.9, 3.3],
+    "color": "amber",
+    "source": "Eurostat — HICP flash estimate, August 2026 (released Sep 1)",
+    "lastUpdated": "2026-09-10T17:46:26.000Z"
+  },
+  {
+    "id": "ecb-interest-rate",
+    "label": "Tasa de la facilidad de depósito del BCE",
+    "value": "2.50% (raised Sep 10, effective Sep 16)",
+    "change": "Governing Council raised all three key rates +25bp on September 10 (deposit facility to 2.50%, main refinancing to 2.65%, marginal lending to 2.90%, effective September 16) — the second hike of 2026 after June's increase and July's pause — citing Middle East conflict-driven energy inflation; new staff projections see headline HICP averaging 3.0% in 2026, 2.5% in 2027, 2.1% in 2028",
+    "direction": "up",
+    "sparkData": [0.0, 0.0, 0.0, 0.5, 2.0, 3.5, 4.0, 3.25, 2.5, 2.0, 2.25, 2.25, 2.50],
+    "color": "amber",
+    "source": "ECB — Monetary policy decisions, 10 September 2026",
+    "lastUpdated": "2026-09-10T17:46:26.000Z"
+  },
+  {
+    "id": "eu-unemployment",
+    "label": "Desempleo en la UE",
+    "value": "5.9% (Feb 2025)",
+    "change": "Near historical low",
+    "direction": "down",
+    "sparkData": [6.7, 7.1, 6.2, 6.0, 6.1, 6.0, 5.9],
+    "color": "green",
+    "source": "Eurostat — Labour Force Survey",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "eu-trade-surplus",
+    "label": "Balanza comercial de bienes de la UE (2024)",
+    "value": "+€29B surplus",
+    "change": "Swing from -€432B deficit in 2022 (energy crisis peak)",
+    "direction": "up",
+    "sparkData": [-432, -310, -200, -100, 10, 29],
+    "color": "green",
+    "source": "Eurostat — International Trade in Goods",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "nextgenerationeu-disbursed",
+    "label": "NextGenerationEU desembolsado",
+    "value": "€269B disbursed of €723B committed (2021–2026)",
+    "change": "+€70B vs 2023",
+    "direction": "up",
+    "sparkData": [0, 18, 60, 145, 200, 269],
+    "color": "blue",
+    "source": "European Commission — NGEU Dashboard",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "eu-energy-dependency",
+    "label": "Dependencia energética exterior de la UE",
+    "value": "~55% (2024 est.)",
+    "change": "-8pp since 2021 as Russia gas replaced",
+    "direction": "down",
+    "sparkData": [63, 61, 58, 55],
+    "color": "amber",
+    "source": "Eurostat — Energy Statistics",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "eu-renewable-energy-share",
+    "label": "Parte de las renovables en la energía de la UE",
+    "value": "44.7% of electricity generation (2024 est.)",
+    "change": "+5pp vs 2022",
+    "direction": "up",
+    "sparkData": [35, 37, 39, 41, 44.7],
+    "color": "green",
+    "source": "European Commission / EMBER Energy",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "eu-intraeu-trade",
+    "label": "Parte del comercio dentro de la UE",
+    "value": "~61% of total EU trade",
+    "change": "Stable since Single Market completion",
+    "direction": "up",
+    "sparkData": [52, 55, 58, 60, 62, 61, 61],
+    "color": "blue",
+    "source": "Eurostat — International Trade in Goods",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "eu-investment-gap",
+    "label": "Brecha de inversión de la UE con EE. UU. (informe Draghi)",
+    "value": "€750–800B/year shortfall",
+    "change": "Identified in September 2024 Draghi Report; Savings & Investments Union (SIU) reform underway",
+    "direction": "down",
+    "sparkData": [100, 200, 350, 500, 650, 750],
+    "color": "red",
+    "source": "Draghi Report — The Future of European Competitiveness (2024)",
+    "lastUpdated": "2026-04-26T00:00:00.000Z"
+  },
+  {
+    "id": "eu-us-trade-deal-tariffs",
+    "label": "Comercio UE-EE. UU.: tope arancelario acordado",
+    "value": "15% max on most EU goods (US side)",
+    "change": "Down from 25% threatened tariff; EU scraps all tariffs on US industrial goods",
+    "direction": "down",
+    "sparkData": [3, 3, 3, 25, 25, 15],
+    "color": "green",
+    "source": "Council of the EU — EU-US Trade Deal, May 20, 2026",
+    "lastUpdated": "2026-05-24T00:00:00.000Z"
+  }
+]

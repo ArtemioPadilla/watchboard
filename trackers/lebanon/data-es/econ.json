@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gdp-collapse",
+    "label": "PIB (miles de millones de USD corrientes)",
+    "value": "$18.8B (2023 est.)",
+    "change": "-66% from 2018 peak; World Bank projects a 6.4% contraction in 2026 (vs. 4.2% growth in 2025) as the March 2026 conflict reversed the recovery",
+    "direction": "down",
+    "sparkData": [55.2, 54.9, 52.7, 18.5, 17.4, 18.8, 19.2],
+    "color": "red",
+    "source": "World Bank National Accounts (2018–2024); World Bank Lebanon Economic Monitor (Aug 21, 2026)",
+    "lastUpdated": "2026-09-17"
+  },
+  {
+    "id": "lira-exchange-rate",
+    "label": "Tipo de cambio LBP/USD (mercado paralelo)",
+    "value": "~89,500 LBP/$",
+    "change": "+5,839% from 1,507 peg (2019)",
+    "direction": "down",
+    "sparkData": [1507, 3500, 8000, 25000, 60000, 89500, 89500],
+    "color": "red",
+    "source": "Banque du Liban / Sayrafa platform (2019–2024)",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "inflation-rate",
+    "label": "Tasa de inflación anual",
+    "value": "~17.5% (2026 World Bank projection)",
+    "change": "Reaccelerating from earlier 2026 forecasts due to conflict-driven supply disruptions, shipping costs and fuel price volatility; still down from the 221% 2022 peak",
+    "direction": "up",
+    "sparkData": [2.9, 11.4, 84.9, 154.8, 221.3, 80.4, 22.0, 17.5],
+    "color": "amber",
+    "source": "Central Administration of Statistics (CAS) Lebanon; World Bank Lebanon Economic Monitor (Aug 21, 2026)",
+    "lastUpdated": "2026-09-17"
+  },
+  {
+    "id": "poverty-rate-econ",
+    "label": "Población en pobreza",
+    "value": ">74% (2023)",
+    "change": "From ~28% in 2019",
+    "direction": "down",
+    "sparkData": [28, 55, 74, 82, 80, 76, 74],
+    "color": "red",
+    "source": "World Bank Lebanese Economic Monitor (2022–2024)",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "remittances",
+    "label": "Remesas (miles de millones de USD al año)",
+    "value": "$7.2B (2023)",
+    "change": "+18% from 2020",
+    "direction": "up",
+    "sparkData": [5.8, 6.1, 6.5, 7.0, 7.2, 7.2, 7.2],
+    "color": "green",
+    "source": "World Bank / Banque du Liban",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "frozen-deposits",
+    "label": "Depósitos bancarios congelados (miles de millones de USD)",
+    "value": "~$86B",
+    "change": "Trapped since 2019 capital controls",
+    "direction": "down",
+    "sparkData": [120, 115, 105, 96, 90, 87, 86],
+    "color": "red",
+    "source": "IMF / Association of Banks in Lebanon",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "reconstruction-cost-2026",
+    "label": "Costo total de la reconstrucción (miles de millones de USD)",
+    "value": "$11B+",
+    "change": "2026 war adds ~$2.5B to 2024 damage; on top of pre-existing $72B financial sector losses",
+    "direction": "down",
+    "sparkData": [0, 0, 0, 0, 8.5, 9.5, 11.0],
+    "color": "red",
+    "source": "World Bank / IMF Lebanon Recovery Assessment (2026)",
+    "lastUpdated": "2026-05-21"
+  },
+  {
+    "id": "unemployment-rate",
+    "label": "Tasa de desempleo",
+    "value": "~40% (2023 est.)",
+    "change": "From ~11% in 2019",
+    "direction": "down",
+    "sparkData": [11, 20, 29, 36, 40, 40, 39],
+    "color": "red",
+    "source": "ILO / CAS Lebanon estimates",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "electricity-generation",
+    "label": "Electricidad media al día (horas)",
+    "value": "2–4 hours/day",
+    "change": "Down from 12+ hours pre-2019",
+    "direction": "down",
+    "sparkData": [12, 10, 8, 4, 2, 2, 3],
+    "color": "red",
+    "source": "Electricité du Liban / World Bank",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "public-debt-pre-crisis",
+    "label": "Deuda pública al caer en impago (miles de millones de USD)",
+    "value": "$92B (2019)",
+    "change": "300% of GDP at time of default (2020)",
+    "direction": "down",
+    "sparkData": [40, 54, 68, 80, 92, 93, 91],
+    "color": "red",
+    "source": "Lebanese Finance Ministry / IMF",
+    "lastUpdated": "2026-04-25"
+  }
+]

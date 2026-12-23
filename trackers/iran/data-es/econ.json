@@ -1,0 +1,123 @@
+[
+  {
+    "id": "oil-production",
+    "label": "Producción de petróleo",
+    "value": "~1.0 mb/d (est., Sep 2026)",
+    "change": "US naval blockade, reimposed mid-July after the interim Hormuz reopening deal collapsed, still holding as of Sep 11 — no supertankers loading at Kharg Island for at least two weeks",
+    "direction": "down",
+    "sparkData": [2.0, 1.8, 2.1, 2.4, 2.5, 2.7, 3.0, 1.5, 1.2, 1.0],
+    "color": "#e74c3c",
+    "source": "US EIA / OPEC / Bloomberg (Sep 11, 2026)",
+    "lastUpdated": "2026-09-11"
+  },
+  {
+    "id": "inflation-rate",
+    "label": "Tasa de inflación anual",
+    "value": "84.4% (point-to-point, Aug 2026)",
+    "change": "Eased from 87.9% in July and 88.6% in June, though still far above the ~54% official 12-month figure reported in May; food inflation alone hit 128% in August",
+    "direction": "down",
+    "sparkData": [9, 15, 20, 30, 47, 44, 40, 54, 88.6, 87.9, 84.4],
+    "color": "#e74c3c",
+    "source": "Statistical Centre of Iran / IranWire (Sep 2026)",
+    "lastUpdated": "2026-09-26"
+  },
+  {
+    "id": "rial-exchange-rate",
+    "label": "Rial por dólar (mercado libre)",
+    "value": "~2,335,000 IRR/USD",
+    "change": "Further record low set late September, up from ~2,287,000 on Sep 17, as 'Operation Economic Outcast' sanctions and the UAE's Sep 24 suspension of Iranian airline flights continue to squeeze trade; basic goods prices up 400%+ since the conflict began",
+    "direction": "down",
+    "sparkData": [42000, 80000, 250000, 420000, 500000, 560000, 900000, 1800000, 1854000, 2020000, 2287000, 2335000],
+    "color": "#e74c3c",
+    "source": "Alanchand / Bonbast market data (Sep 26, 2026)",
+    "lastUpdated": "2026-09-26"
+  },
+  {
+    "id": "gasoline-shortage",
+    "label": "Déficit diario de gasolina",
+    "value": "14-15 million liters/day",
+    "change": "Nationwide shortage against ~135M liters/day demand; queues spread from Tehran to Kerman and Mashhad, panic buying ~30% above normal",
+    "direction": "up",
+    "sparkData": [2, 4, 6, 8, 10, 12, 14, 15],
+    "color": "#e74c3c",
+    "source": "The Washington Post / The National (Aug 25-26, 2026)",
+    "lastUpdated": "2026-08-26"
+  },
+  {
+    "id": "gdp-ppp",
+    "label": "PIB (PPA)",
+    "value": "$1.4 trillion (2026 est.)",
+    "change": "-5.4% to -10% real GDP contraction reported (estimates diverge by source); Fortune (Aug 8) cites -5.4% for the year",
+    "direction": "down",
+    "sparkData": [700, 800, 1000, 1050, 900, 1100, 1300, 1600, 1400, 1400],
+    "color": "#e74c3c",
+    "source": "IMF / Iranian economists symposium, Tehran (May 30) / Fortune (Aug 8, 2026)",
+    "lastUpdated": "2026-08-08"
+  },
+  {
+    "id": "oil-revenue",
+    "label": "Ingresos estimados por exportar petróleo",
+    "value": "~$9B/year (est., Sep 2026)",
+    "change": "Exports remain a fraction of pre-war levels; blockade reimposed mid-July after the interim Hormuz reopening deal collapsed continues to hold as of Sep 11",
+    "direction": "down",
+    "sparkData": [100, 40, 20, 15, 20, 25, 35, 15, 11, 9],
+    "color": "#e74c3c",
+    "source": "US EIA / Bloomberg oil sanctions coverage (Sep 11, 2026)",
+    "lastUpdated": "2026-09-11"
+  },
+  {
+    "id": "unemployment-rate",
+    "label": "Tasa de desempleo",
+    "value": "7.5% men / 16.7% women (spring 2026)",
+    "change": "Female unemployment climbed from 13.7% to 16.7% YoY, more than double the male rate (up 1.5pp to 7.5%); nearly 800,000 joined the economically inactive population in the quarter, pushing that total past 39 million",
+    "direction": "up",
+    "sparkData": [11, 13, 14, 12, 11, 10.5, 10, 9.5, 13.5, 9.1, 16.7],
+    "color": "#e74c3c",
+    "source": "Statistical Centre of Iran / WNCRI (Sep 19, 2026)",
+    "lastUpdated": "2026-09-19"
+  },
+  {
+    "id": "natural-gas-reserves",
+    "label": "Reservas probadas de gas natural",
+    "value": "34 trillion m³ (#1 World)",
+    "change": "Stable — world's largest proven reserves",
+    "direction": "up",
+    "sparkData": [27, 28, 29, 30, 31, 32, 33, 34, 34],
+    "color": "#2ecc71",
+    "source": "BP Statistical Review of World Energy 2024",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "sanctions-impact-gdp",
+    "label": "PIB perdido por sanciones y guerra (est. acumulada)",
+    "value": "$1.2T+ (2012–2026)",
+    "change": "Accelerated dramatically since June 2025 conflict",
+    "direction": "down",
+    "sparkData": [10, 30, 80, 120, 150, 200, 250, 350, 450],
+    "color": "#9b59b6",
+    "source": "Atlantic Council / CNBC / IMF 2026 estimates",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "non-oil-exports",
+    "label": "Exportaciones no petroleras",
+    "value": "~$40B (2026 est.)",
+    "change": "-20% from 2024 ($50B) — sanctions tightening, Hormuz disruption",
+    "direction": "down",
+    "sparkData": [20, 25, 30, 35, 40, 42, 45, 50, 40],
+    "color": "#e74c3c",
+    "source": "Iran Trade Promotion Organization / Reuters 2026",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "petrochemical-sector",
+    "label": "Exportaciones petroquímicas",
+    "value": "~$12B (2026 est.)",
+    "change": "Down from $17B (2024) — US sanctions on Chinese buyers hit hard",
+    "direction": "down",
+    "sparkData": [5, 6, 8, 9, 10, 12, 14, 17, 12],
+    "color": "#e74c3c",
+    "source": "NPC / Reuters / US Treasury OFAC May 2026",
+    "lastUpdated": "2026-05-09"
+  }
+]

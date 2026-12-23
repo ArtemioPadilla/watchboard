@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gdp-nominal",
+    "label": "PIB (nominal, USD)",
+    "value": "$4.03 trillion",
+    "change": "Fell from 3rd to 4th globally in 2023; Q2 2026 growth revised up to annualized 1.4%",
+    "direction": "down",
+    "sparkData": [5.1, 4.9, 5.0, 4.2, 4.9, 4.2, 4.03],
+    "color": "blue",
+    "source": "World Bank National Accounts, 2024; Cabinet Office Q2 2026 revision (Sept 7, 2026)",
+    "lastUpdated": "2026-09-07T00:00:00Z"
+  },
+  {
+    "id": "govt-debt-gdp",
+    "label": "Deuda gubernamental / PIB",
+    "value": "236.7%",
+    "change": "+2.5 pp YoY",
+    "direction": "up",
+    "sparkData": [220, 225, 228, 231, 234, 236, 237],
+    "color": "red",
+    "source": "IMF Fiscal Monitor 2024",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "fertility-rate-econ",
+    "label": "Tasa global de fecundidad",
+    "value": "1.15",
+    "change": "-0.05 from 2023",
+    "direction": "down",
+    "sparkData": [1.36, 1.30, 1.26, 1.22, 1.20, 1.17, 1.15],
+    "color": "red",
+    "source": "Ministry of Health, Labour and Welfare, 2024",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "defense-spending-pct-gdp",
+    "label": "Gasto en defensa (% del PIB)",
+    "value": "~1.7%",
+    "change": "FY2027 request: ¥8.9T (~$56B), detailed Aug 31 as an 'AI orchestrator' command platform, submarine-launched hypersonic missiles and mass-produced attack drones — final year of the 5-year ¥43T buildup plan",
+    "direction": "up",
+    "sparkData": [0.9, 0.9, 1.0, 1.1, 1.2, 1.4, 1.7],
+    "color": "amber",
+    "source": "Japanese Ministry of Defense, FY2026-27",
+    "lastUpdated": "2026-08-31T00:00:00Z"
+  },
+  {
+    "id": "cpi-inflation-econ",
+    "label": "Inflación subyacente (previsión del año fiscal 2026)",
+    "value": "2.8%",
+    "change": "BOJ raised FY2026 forecast from 1.9% to 2.8%",
+    "direction": "up",
+    "sparkData": [-0.3, 0.1, -0.4, 2.5, 3.3, 2.7, 2.8],
+    "color": "amber",
+    "source": "Bank of Japan Outlook Report, April 2026",
+    "lastUpdated": "2026-05-27T00:00:00Z"
+  },
+  {
+    "id": "unemployment-rate-econ",
+    "label": "Tasa de desempleo",
+    "value": "2.5%",
+    "change": "-0.1 pp YoY",
+    "direction": "down",
+    "sparkData": [3.0, 2.8, 2.8, 2.6, 2.5, 2.4, 2.5],
+    "color": "green",
+    "source": "Statistics Bureau of Japan, 2024",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "trade-balance-econ",
+    "label": "Balanza comercial (billones de ¥)",
+    "value": "-¥5.5T deficit",
+    "change": "Persistent deficit since 2011 energy shift",
+    "direction": "down",
+    "sparkData": [6.9, 4.5, 1.8, -1.9, -5.2, -6.3, -5.5],
+    "color": "red",
+    "source": "Ministry of Finance Japan; Customs Bureau, 2024",
+    "lastUpdated": "2026-04-26T00:00:00Z"
+  },
+  {
+    "id": "nikkei-225",
+    "label": "Índice Nikkei 225",
+    "value": "~65,143",
+    "change": "Eased as the yen strengthened to a ~7-month high on Sept 18 BOJ hike bets",
+    "direction": "down",
+    "sparkData": [52000, 58000, 65000, 72800, 66245, 65607, 65143],
+    "color": "amber",
+    "source": "Tokyo Stock Exchange / Nikkei Indexes, September 9, 2026",
+    "lastUpdated": "2026-09-09T00:00:00Z"
+  },
+  {
+    "id": "boj-policy-rate-econ",
+    "label": "Tasa de política del BOJ",
+    "value": "1.00%",
+    "change": "Held at 1.00% since July 31, 2026 — highest since 1995; swaps price ~98% odds of a 25bp hike to 1.25% at the Sept 18 meeting after Q2 GDP was revised up to 1.4%",
+    "direction": "up",
+    "sparkData": [0, 0.1, 0.25, 0.5, 0.75, 1.0, 1.0],
+    "color": "amber",
+    "source": "Bank of Japan; Reuters, September 7, 2026",
+    "lastUpdated": "2026-09-07T00:00:00Z"
+  },
+  {
+    "id": "yen-exchange-rate-econ",
+    "label": "Yen / dólar estadounidense",
+    "value": "¥153.6",
+    "change": "Strengthened to a ~7-month high from ¥157.6 (Aug 3 post-intervention level) on near-certain Sept 18 BOJ hike bets",
+    "direction": "down",
+    "sparkData": [156, 160, 161, 162.6, 163.7, 157.6, 153.6],
+    "color": "amber",
+    "source": "Bloomberg; Reuters, September 9, 2026",
+    "lastUpdated": "2026-09-09T00:00:00Z"
+  }
+]
