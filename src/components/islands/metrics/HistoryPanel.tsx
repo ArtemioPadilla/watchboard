@@ -11,7 +11,8 @@ import {
   ORIGINS, axisTicks, measuredFrom, placeAnnotations, shortDate, socialBars, visitBars,
   type HistoryRange, type Period, type SocialMetric, type ReadersLite, type SocialWeekLite, type TrafficHistoryLite,
 } from '../../../lib/metrics-history';
-import { Panel, cell, num, FONT_MONO, isStale } from './ObservabilityPanels';
+import { CHANNEL_COLORS } from '../../../lib/metrics-colors';
+import { Panel, cell, num, isStale } from './ObservabilityPanels';
 
 const fmt = (v: number | null) => (v == null ? '—' : v.toLocaleString('en-US'));
 
@@ -20,8 +21,8 @@ interface Bar extends Period { values: Record<string, number | null> }
 
 const VISIT_SERIES: Series[] = ORIGINS.map(({ key, label, color }) => ({ key, label, color }));
 const SOCIAL_SERIES: Series[] = [
-  { key: 'bluesky', label: 'Bluesky', color: '#338ced' },
-  { key: 'telegram', label: 'Telegram', color: '#e76624' },
+  { key: 'bluesky', label: 'Bluesky', color: CHANNEL_COLORS.bluesky },
+  { key: 'telegram', label: 'Telegram', color: CHANNEL_COLORS.telegram },
 ];
 
 /** Drawn width of the container, so text keeps its size on a phone instead of shrinking with the viewBox. */
@@ -87,7 +88,7 @@ function Bars({ bars, series, unit, height, selected, onSelect, marks = [], rese
         {ticks.map((t) => (
           <g key={t}>
             <line x1={L} x2={width - R} y1={y(t)} y2={y(t)} stroke="var(--border)" strokeWidth={1} />
-            <text x={L - 6} y={y(t) + 3.5} textAnchor="end" fontSize={11} fontFamily={FONT_MONO} fill="var(--text-muted)">{t.toLocaleString('en-US')}</text>
+            <text x={L - 6} y={y(t) + 3.5} textAnchor="end" fontSize={12} fill="var(--text-muted)">{t.toLocaleString('en-US')}</text>
           </g>
         ))}
         {b && <rect x={L + selected * band} y={T} width={band} height={plotH} fill="var(--text-primary)" opacity={0.08} />}
@@ -112,14 +113,14 @@ function Bars({ bars, series, unit, height, selected, onSelect, marks = [], rese
           );
         })}
         {bars.map((bar, i) => (i % every === 0 ? (
-          <text key={bar.start} x={L + i * band + band / 2} y={height - 6} textAnchor={i === 0 ? 'start' : 'middle'} dx={i === 0 ? -band / 2 : 0} fontSize={11} fontFamily={FONT_MONO} fill="var(--text-muted)">{shortDate(bar.start)}</text>
+          <text key={bar.start} x={L + i * band + band / 2} y={height - 6} textAnchor={i === 0 ? 'start' : 'middle'} dx={i === 0 ? -band / 2 : 0} fontSize={12} fill="var(--text-muted)">{shortDate(bar.start)}</text>
         ) : null))}
-        {gapUntil > 0 && gapUntil * band > 90 && <text x={L + (gapUntil * band) / 2} y={T + plotH / 2} textAnchor="middle" fontSize={11} fill="var(--text-muted)">not measured</text>}
+        {gapUntil > 0 && gapUntil * band > 90 && <text x={L + (gapUntil * band) / 2} y={T + plotH / 2} textAnchor="middle" fontSize={12} fill="var(--text-muted)">not measured</text>}
         {marks.map((m) => (
           <g key={m.n}>
             <line x1={L + m.index * band + band / 2} x2={L + m.index * band + band / 2} y1={T - 4} y2={T + plotH} stroke="var(--text-secondary)" strokeWidth={1} opacity={0.5} />
             <circle cx={L + m.index * band + band / 2} cy={T - 12} r={8} fill="var(--bg-card)" stroke="var(--text-secondary)" />
-            <text x={L + m.index * band + band / 2} y={T - 8} textAnchor="middle" fontSize={11} fontFamily={FONT_MONO} fill="var(--text-primary)">{m.n}</text>
+            <text x={L + m.index * band + band / 2} y={T - 8} textAnchor="middle" fontSize={12} fill="var(--text-primary)">{m.n}</text>
           </g>
         ))}
       </svg>
@@ -245,10 +246,7 @@ export function HistoryPanel({ traffic, social, now = new Date() }: { traffic: T
         {RANGES.map(({ key, label }) => (
           <button
             key={key} type="button" aria-pressed={range === key} onClick={() => setRange(key)}
-            style={{
-              minHeight: '28px', padding: '0.25rem 0.75rem', fontFamily: FONT_MONO, fontSize: '0.75rem', cursor: 'pointer', borderRadius: '4px', border: '1px solid var(--accent-blue)',
-              background: range === key ? 'var(--accent-blue)' : 'transparent', color: range === key ? 'var(--bg-primary, #000)' : 'var(--text-secondary)',
-            }}
+            className="wb-pill"
           >{label}</button>
         ))}
       </div>

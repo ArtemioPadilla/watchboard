@@ -25,7 +25,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 <BaseLayout title={`About — ${config.shortName} — Watchboard`} trackerSlug={config.slug} githubRepo={config.githubRepo}>
   <main id="main-content">
   <div class="about-page">
-    <a class="about-back" href={`${basePath}${config.slug}/`} data-i18n data-es="&larr; Panel" data-fr="&larr; Tableau de bord" data-pt="&larr; Painel">&larr; Dashboard</a>
+    <a class="about-back wb-pill" href={`${basePath}${config.slug}/`} data-i18n data-es="&larr; Panel" data-fr="&larr; Tableau de bord" data-pt="&larr; Painel">&larr; Dashboard</a>
 
     <article class="about-content">
       <h1><span data-i18n data-es="Acerca de" data-fr="&Agrave; propos" data-pt="Sobre">About</span> {config.name}</h1>
@@ -102,45 +102,21 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     padding: 2rem 1.5rem 4rem;
   }
 
-  .about-back {
-    display: inline-block;
-    margin-bottom: 2rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-family: 'DM Sans', sans-serif;
-    border: 1px solid var(--border);
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-  .about-back:hover {
-    color: var(--text-primary);
-    border-color: var(--border-light);
-    background: var(--bg-card);
-  }
+  .about-back { margin-bottom: 2rem; }
+
 
   .about-content h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-title);
     font-size: clamp(1.5rem, 5vw, 2rem);
     font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 2rem;
-    letter-spacing: -0.02em;
   }
 
-  .about-content h2 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 2rem 0 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
+  .about-content h2 { font-family: var(--font-title); font-size: 1.5rem; font-weight: 600; color: var(--text-primary); margin: 2rem 0 0.75rem; }
 
   .about-content p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.75;
@@ -153,7 +129,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     margin: 0.75rem 0;
   }
   .about-content ul li {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.7;
@@ -167,7 +143,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     top: 0.75rem;
     width: 5px;
     height: 5px;
-    background: var(--accent-red);
+    background: var(--text-muted);
     border-radius: 50%;
   }
 
@@ -190,19 +166,18 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   .credit-item {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
   }
   .credit-item strong {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.95rem;
     color: var(--text-primary);
   }
   .credit-item span {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.875rem;
     color: var(--text-muted);
   }

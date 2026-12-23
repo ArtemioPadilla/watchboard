@@ -7,7 +7,7 @@
  */
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { TrafficFile, WindowKey, WindowStats, NamedCount, Depth } from '../../../../scripts/metrics/traffic-core';
-import { Panel, cell, num, FONT_MONO, isStale } from './ObservabilityPanels';
+import { Panel, cell, num, isStale } from './ObservabilityPanels';
 
 /* ── Pure helpers (tested) ── */
 
@@ -88,7 +88,7 @@ function DepthTable({ label, captionText, first, rows, labels }: { label: string
             <tr key={r.name} data-row={r.name}>
               <th scope="row" style={rowHead}>{labels[r.name] ?? r.name}</th>
               <td style={num}>{fmtNum(r.sessions)}</td>
-              <td style={{ ...cell, whiteSpace: 'nowrap' }}><Bar share={r.share} /> <span style={{ fontFamily: FONT_MONO }}>{pct(r.share)}</span></td>
+              <td style={{ ...cell, whiteSpace: 'nowrap' }}><Bar share={r.share} /> <span>{pct(r.share)}</span></td>
               <td style={num}>{fmtPages(r.meanPages)}</td>
               <td style={num}>{fmtPages(r.medianPages)}</td>
               <td style={num}>{pct(r.singlePageShare)}</td>
@@ -109,7 +109,7 @@ function ListTable({ label, head, rows }: { label: string; head: [string, string
         <tbody>
           {rows.length === 0 && <tr><td colSpan={2} style={cell}>None.</td></tr>}
           {rows.map(([k, v]) => (
-            <tr key={k}><td style={{ ...cell, fontFamily: FONT_MONO, wordBreak: 'break-all' }}>{k}</td><td style={num}>{typeof v === 'number' ? fmtNum(v) : v}</td></tr>
+            <tr key={k}><td style={{ ...cell, wordBreak: 'break-all' }}>{k}</td><td style={num}>{typeof v === 'number' ? fmtNum(v) : v}</td></tr>
           ))}
         </tbody>
       </table>
@@ -133,7 +133,7 @@ function WindowView({ w, file, win }: { w: WindowStats; file: TrafficFile; win: 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1px', background: 'var(--border)', marginBottom: '1rem' }}>
         {tiles.map(([label, value, sub]) => (
           <div key={label} style={{ background: 'var(--bg-card)', padding: '0.75rem' }}>
-            <div style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{label}</div>
             <div style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
             {sub && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{sub}</div>}
           </div>
@@ -195,11 +195,7 @@ export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | n
   const btn = (k: WindowKey, label: string) => (
     <button
       key={k} type="button" aria-pressed={win === k} onClick={() => setWin(k)}
-      style={{
-        minHeight: '28px', minWidth: '28px', padding: '0.25rem 0.75rem', fontFamily: FONT_MONO, fontSize: '0.75rem', cursor: 'pointer',
-        background: win === k ? 'var(--accent-blue)' : 'transparent', color: win === k ? 'var(--bg-primary, #000)' : 'var(--text-secondary)',
-        border: '1px solid var(--accent-blue)', borderRadius: '4px',
-      }}
+      className="wb-pill"
     >{label}</button>
   );
 

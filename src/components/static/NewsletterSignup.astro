@@ -137,25 +137,25 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
 </script>
 
 <style>
-  .nl-signup { background: var(--bg-card, #181b23); border: 1px solid var(--border, #2a2d3a); border-radius: 8px; padding: 20px; margin: 24px 0; }
+  .nl-signup { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin: 24px 0; }
   .nl-compact { max-width: 460px; margin: 34px auto 0; text-align: left; }
   .nl-title { margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
-  .nl-pick summary { min-height: 28px; cursor: pointer; font-size: 0.95rem; color: var(--text-secondary, #9498a8); }
+  .nl-pick summary { min-height: 28px; cursor: pointer; font-size: 0.95rem; color: var(--text-secondary); }
   .nl-message:empty { display: none; }
-  .nl-message { margin: 0 0 12px; color: var(--text-secondary, #9498a8); }
-  .nl-signup[data-state='soon'] .nl-message { color: var(--accent-amber, #f39c12); }
-  .nl-signup[data-state='sent'] .nl-message { color: var(--accent-green, #2ecc71); }
-  .nl-signup[data-state='error'] .nl-message { color: var(--accent-red, #e74c3c); }
+  .nl-message { margin: 0 0 12px; color: var(--text-secondary); }
+  .nl-signup[data-state='soon'] .nl-message { color: var(--accent-amber); }
+  .nl-signup[data-state='sent'] .nl-message { color: var(--accent-green); }
+  .nl-signup[data-state='error'] .nl-message { color: var(--accent-red); }
   .nl-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .nl-fields[disabled] { opacity: 0.55; }
   .nl-email { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .nl-email input { max-width: 100%; min-height: 40px; padding: 8px 10px; font-size: 16px; border-radius: 4px; border: 1px solid var(--border, #2a2d3a); background: var(--bg-primary, #0a0b0e); color: inherit; }
-  .nl-topics { border: 1px solid var(--border, #2a2d3a); border-radius: 6px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
-  .nl-topics legend { padding: 0 4px; color: var(--text-secondary, #9498a8); }
+  .nl-email input { max-width: 100%; min-height: 40px; padding: 8px 10px; font-size: 16px; border-radius: var(--radius-panel); border: 1px solid var(--border); background: var(--bg-primary); color: inherit; }
+  .nl-topics { border: 1px solid var(--border); border-radius: var(--radius-panel); padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .nl-topics legend { padding: 0 4px; color: var(--text-secondary); }
   .nl-topic, .nl-consent { display: flex; gap: 8px; align-items: flex-start; min-height: 24px; }
   .nl-topic input, .nl-consent input { width: 20px; height: 20px; margin: 0; flex: none; }
   .nl-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  .nl-fields button { justify-self: start; min-height: 40px; padding: 8px 20px; border: 0; border-radius: 4px; background: var(--accent-red, #c0392b); color: #fff; font-size: 15px; cursor: pointer; }
+  .nl-fields button { justify-self: start; min-height: 40px; padding: 8px 20px; border: 0; border-radius: var(--radius-pill); background: var(--selected-bg); color: var(--selected-text); font: 500 var(--size-control)/1.4 var(--font-text); cursor: pointer; }
   .nl-fields[disabled] button { cursor: not-allowed; }
-  .nl-consent a { color: var(--accent-blue, #3498db); }
+  .nl-consent a { color: var(--accent-blue); }
 </style>

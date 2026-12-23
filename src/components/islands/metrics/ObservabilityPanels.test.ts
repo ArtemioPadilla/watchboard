@@ -71,7 +71,7 @@ describe('panels', () => {
 
   it('quota strip names the level', () => {
     const html = renderToStaticMarkup(createElement(QuotaStrip, { data: { latest: { observedAt: '2026-12-06T14:00:00Z', level: 'critical', utilization: 0.98, rateLimitType: 'seven_day', resetsAt: '2026-12-08T02:00:00Z' }, history: [] } }));
-    expect(html).toContain('CRITICAL');
+    expect(html).toContain('Claude quota: Critical');
     expect(html).toContain('98%');
   });
 });

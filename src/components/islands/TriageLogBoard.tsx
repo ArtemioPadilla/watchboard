@@ -98,7 +98,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
   if (!log) return <div>Loading…</div>;
 
   return (
-    <div style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--text-primary, #e6edf3)' }}>
+    <div style={{ fontFamily: 'var(--font-text)', color: 'var(--text-primary)' }}>
       <div style={{ marginBottom: 16 }}>
         <FreshnessBadge lastUpdated={lastActivity} label="Last scan:" freshHours={1} staleHours={6} />
       </div>
@@ -123,9 +123,9 @@ function TriageLogBoardInner({ logUrl }: Props) {
             style={{ minHeight: 24 }}
             value={minScore} onChange={(e) => setMinScore(parseFloat(e.target.value))}
           />
-          <span style={{ fontFamily: 'JetBrains Mono, monospace', minWidth: 36 }}>{minScore.toFixed(2)}</span>
+          <span style={{minWidth: 36 }}>{minScore.toFixed(2)}</span>
         </label>
-        <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
+        <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           {entries.length} of {allEntries.length} entries
         </span>
       </div>
@@ -134,8 +134,8 @@ function TriageLogBoardInner({ logUrl }: Props) {
         {entries.length === 0 && <div style={{ opacity: 0.6 }}>No entries match these filters.</div>}
         {entries.slice(0, visibleCount).map((e, i) => (
           <article key={`${e.timestamp}-${i}`} style={{
-            background: 'var(--bg-card, #161b22)',
-            border: '1px solid var(--border, #30363d)',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border)',
             borderLeft: `3px solid ${decisionColor(e.decision)}`,
             borderRadius: 6,
             padding: '8px 10px',
@@ -147,7 +147,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
                 {e.decision}
               </span>
               <span style={badge}>{e.scanType}</span>
-              <span style={{ ...badge, color: 'var(--accent-blue, #58a6ff)' }}>
+              <span style={{ ...badge, color: 'var(--accent-blue)' }}>
                 {e.confidence.toFixed(2)}
               </span>
               {(e.decision === 'update' || e.decision === 'new_tracker') && (() => {
@@ -155,39 +155,39 @@ function TriageLogBoardInner({ logUrl }: Props) {
                 return <span style={{ ...badge, color: SEVERITY_COLORS[sev], borderColor: SEVERITY_COLORS[sev] }} title="Severity as shown in the homepage alerts panel">{sev}</span>;
               })()}
               {e.candidate.matchedTracker && (
-                <span style={{ ...badge, color: 'var(--text-muted, #8b949e)' }}>
+                <span style={{ ...badge, color: 'var(--text-muted)' }}>
                   → {e.candidate.matchedTracker}
                 </span>
               )}
-              <span style={{ marginLeft: 'auto', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
+              <span style={{ marginLeft: 'auto',fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                 {e.timestamp.replace('T', ' ').replace(/\..+/, '')}
               </span>
             </div>
             <div style={{ marginBottom: 2 }}>
               {safeHref(e.candidate.url) ? (
-                <a href={safeHref(e.candidate.url)} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary, #e6edf3)' }}>
+                <a href={safeHref(e.candidate.url)} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)' }}>
                   {e.candidate.title}
                 </a>
               ) : (
-                <span style={{ color: 'var(--text-primary, #e6edf3)' }}>{e.candidate.title}</span>
+                <span style={{ color: 'var(--text-primary)' }}>{e.candidate.title}</span>
               )}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
               {e.candidate.source} · {e.candidate.feedOrigin} · {e.reason}
             </div>
           </article>
         ))}
         {entries.length > visibleCount && (
           <div style={{ textAlign: 'center', marginTop: 12 }}>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)', marginRight: 12 }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginRight: 12 }}>
               Showing {Math.min(visibleCount, entries.length)} of {entries.length} entries
             </span>
             <button
               onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
               style={{
-                background: 'var(--bg-card, #161b22)',
-                border: '1px solid var(--border, #30363d)',
-                color: 'var(--text-primary, #e6edf3)',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border)',
+                color: 'var(--text-primary)',
                 borderRadius: 6,
                 padding: '4px 12px',
                 fontSize: '0.75rem',
@@ -199,7 +199,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
           </div>
         )}
         {entries.length <= visibleCount && entries.length > 0 && (
-          <div style={{ textAlign: 'center', marginTop: 12, fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
+          <div style={{ textAlign: 'center', marginTop: 12, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
             Showing all {entries.length} entries
           </div>
         )}
@@ -209,9 +209,9 @@ function TriageLogBoardInner({ logUrl }: Props) {
               onClick={loadOlderWeek}
               disabled={loadingWeek}
               style={{
-                background: 'var(--bg-card, #161b22)',
-                border: '1px solid var(--border, #30363d)',
-                color: 'var(--text-primary, #e6edf3)',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border)',
+                color: 'var(--text-primary)',
                 borderRadius: 6,
                 padding: '4px 12px',
                 fontSize: '0.75rem',
@@ -223,7 +223,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
                 ? `Loading ${remainingWeeks[0]}…`
                 : `Load older entries (${remainingWeeks[0]})`}
             </button>
-            <span style={{ marginLeft: 10, fontSize: '0.75rem', color: 'var(--text-muted, #8b949e)' }}>
+            <span style={{ marginLeft: 10, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
               {remainingWeeks.length} archived week{remainingWeeks.length === 1 ? '' : 's'} available
             </span>
           </div>
@@ -234,9 +234,9 @@ function TriageLogBoardInner({ logUrl }: Props) {
 }
 
 const selectStyle: CSSProperties = {
-  background: 'var(--bg-secondary, #0d1117)',
-  color: 'var(--text-primary, #e6edf3)',
-  border: '1px solid var(--border, #30363d)',
+  background: 'var(--bg-secondary)',
+  color: 'var(--text-primary)',
+  border: '1px solid var(--border)',
   borderRadius: 6,
   padding: '4px 8px',
   fontFamily: 'inherit',
@@ -244,23 +244,20 @@ const selectStyle: CSSProperties = {
 };
 
 const badge: CSSProperties = {
-  fontFamily: 'JetBrains Mono, monospace',
   fontSize: '0.75rem',
   fontWeight: 600,
-  letterSpacing: '0.04em',
-  border: '1px solid var(--border, #30363d)',
+  border: '1px solid var(--border)',
   borderRadius: 4,
   padding: '1px 6px',
-  textTransform: 'uppercase',
-  color: 'var(--text-muted, #8b949e)',
+  color: 'var(--text-muted)',
   background: 'transparent',
 };
 
 function decisionColor(d: Decision): string {
   switch (d) {
-    case 'update':      return 'var(--accent-green,  #2ecc71)';
-    case 'new_tracker': return 'var(--accent-blue,   #58a6ff)';
-    case 'defer':       return 'var(--accent-amber,  #f39c12)';
-    case 'discard':     return 'var(--text-muted,    #8b949e)';
+    case 'update':      return 'var(--accent-green)';
+    case 'new_tracker': return 'var(--accent-blue)';
+    case 'defer':       return 'var(--accent-amber)';
+    case 'discard':     return 'var(--text-muted)';
   }
 }

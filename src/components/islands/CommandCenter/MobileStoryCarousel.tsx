@@ -1,5 +1,6 @@
 import { useRef, useCallback, useEffect, useMemo, useState } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
+import { showsDayCount } from '../../../lib/day-count';
 import { haptic } from '../../../lib/haptic';
 import { relativeTime } from '../../../lib/event-utils';
 import { t, tf, trackerHref, type Locale } from '../../../i18n/translations';
@@ -246,7 +247,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
           <div className="story-meta">
             <div className="story-name">{tracker.shortName}</div>
             <div className="story-date" suppressHydrationWarning>
-              {t('story.day', locale)} {tracker.dayCount} &middot; {relativeTime(tracker.lastUpdated, locale)}
+              {showsDayCount(tracker.dayCount) && `${t('story.day', locale)} ${tracker.dayCount} · `}{relativeTime(tracker.lastUpdated, locale)}
             </div>
           </div>
           {isLive(tracker.lastUpdated) && <span className="cc-live" suppressHydrationWarning>{t('story.live', locale)}</span>}

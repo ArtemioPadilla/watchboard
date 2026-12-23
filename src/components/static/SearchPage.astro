@@ -192,14 +192,14 @@ const fallbackTrackers = loadAllTrackers()
   /* ── Pagefind dark theme overrides ── */
   :root {
     --pagefind-ui-scale: 0.9;
-    --pagefind-ui-primary: #58a6ff;
-    --pagefind-ui-text: #e6edf3;
-    --pagefind-ui-background: #0d1117;
-    --pagefind-ui-border: #30363d;
-    --pagefind-ui-tag: #161b22;
+    --pagefind-ui-primary: var(--accent-blue);
+    --pagefind-ui-text: var(--text-primary);
+    --pagefind-ui-background: var(--bg-secondary);
+    --pagefind-ui-border: var(--border);
+    --pagefind-ui-tag: var(--bg-card);
     --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 6px;
-    --pagefind-ui-font: 'DM Sans', sans-serif;
+    --pagefind-ui-border-radius: var(--radius-panel);
+    --pagefind-ui-font: var(--font-text);
   }
 
   .search-page {
@@ -223,7 +223,7 @@ const fallbackTrackers = loadAllTrackers()
   }
 
   .search-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-title);
     font-size: clamp(1.5rem, 5vw, 2rem);
     font-weight: 700;
     color: var(--text-primary);
@@ -243,17 +243,17 @@ const fallbackTrackers = loadAllTrackers()
     color: var(--text-secondary);
     font-size: 0.95rem;
     margin: 0;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
   }
 
   /* ── Fallback filter (shown when Pagefind fails to load) ── */
   .search-fallback-notice {
     color: var(--text-secondary);
     font-size: 0.88rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 10px 14px;
     margin: 0 0 16px;
   }
@@ -262,9 +262,9 @@ const fallbackTrackers = loadAllTrackers()
     width: 100%;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     color: var(--text-primary);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.95rem;
     padding: 10px 14px;
   }
@@ -288,7 +288,7 @@ const fallbackTrackers = loadAllTrackers()
     gap: 10px;
     padding: 10px 0;
     border-top: 1px solid var(--border);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
   }
 
   .search-fallback-list a {
@@ -319,7 +319,7 @@ const fallbackTrackers = loadAllTrackers()
     background: var(--bg-card) !important;
     border-color: var(--border) !important;
     color: var(--text-primary) !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: var(--font-text);
   }
 
   .pagefind-ui .pagefind-ui__search-input::placeholder {
@@ -346,7 +346,7 @@ const fallbackTrackers = loadAllTrackers()
 
   .pagefind-ui .pagefind-ui__result-link {
     color: var(--accent-blue) !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: var(--font-text);
   }
 
   .pagefind-ui .pagefind-ui__result-link:hover {
@@ -355,7 +355,7 @@ const fallbackTrackers = loadAllTrackers()
 
   .pagefind-ui .pagefind-ui__result-excerpt {
     color: var(--text-secondary) !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: var(--font-text);
   }
 
   .pagefind-ui .pagefind-ui__result-title {
@@ -369,14 +369,14 @@ const fallbackTrackers = loadAllTrackers()
 
   .pagefind-ui .pagefind-ui__message {
     color: var(--text-secondary) !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: var(--font-text);
   }
 
   .pagefind-ui .pagefind-ui__button {
     background: var(--bg-card) !important;
     border-color: var(--border) !important;
     color: var(--text-primary) !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: var(--font-text);
   }
 
   .pagefind-ui .pagefind-ui__button:hover {
@@ -384,8 +384,7 @@ const fallbackTrackers = loadAllTrackers()
   }
 
   .pagefind-ui mark {
-    background-color: rgba(88, 166, 255, 0.2) !important;
-    color: #58a6ff !important;
+    background-color: var(--accent-amber-dim) !important; color: var(--text-primary) !important;
   }
 
   .pagefind-ui .pagefind-ui__suppressed {
@@ -414,11 +413,11 @@ const fallbackTrackers = loadAllTrackers()
 
   .pagefind-ui .pagefind-ui__filter-name {
     color: var(--text-primary) !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: var(--font-text);
   }
 
   .pagefind-ui .pagefind-ui__filter-label {
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: var(--font-text);
   }
 
   .pagefind-ui .pagefind-ui__filter-name:focus-visible,

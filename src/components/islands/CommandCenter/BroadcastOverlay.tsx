@@ -1,4 +1,5 @@
 import type { HomepageTickerItem } from '../../../lib/homepage-trackers';
+import { showsDayCount } from '../../../lib/day-count';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { t, domainLabel, trackerHref } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
@@ -392,7 +393,7 @@ function BroadcastOverlayInner({
                 <div className="broadcast-lt-expanded-text">
                   <div className="broadcast-lt-category">
                     {domainLabel(featuredTracker.domain, locale)}
-                    {featuredTracker.dayCount != null && ` · ${t('broadcast.day', locale)} ${featuredTracker.dayCount}`}
+                    {showsDayCount(featuredTracker.dayCount) && ` · ${t('broadcast.day', locale)} ${featuredTracker.dayCount}`}
                   </div>
                   <div className="broadcast-lt-name">
                     {featuredTracker.icon} {featuredTracker.shortName}

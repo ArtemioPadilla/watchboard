@@ -12,7 +12,7 @@ body:has(> .topic-page) { height: auto; min-height: 100dvh; }
 }
 .topic-page h2 {
   margin: 0 0 1rem;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-title);
   font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.2;
@@ -104,8 +104,8 @@ html.topic-map-full { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 11, 14, 0.6);
-  font-family: 'DM Sans', sans-serif;
+  background: var(--scrim);
+  font-family: var(--font-text);
   font-size: 1.0625rem;
   color: var(--text-primary);
   text-align: center;

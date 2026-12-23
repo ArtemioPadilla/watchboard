@@ -18,7 +18,7 @@ const { rows, level: Heading = 'h3', topics = false } = Astro.props;
 <style>
   .sl-list { list-style: none; margin: 0; padding: 0; }
   .sl-list li { padding: 1rem 0 1.1rem; border-top: 1px solid var(--border); }
-  .sl-list h2, .sl-list h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+  .sl-list h2, .sl-list h3 { margin: 0; font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
   .sl-list a { color: var(--text-primary); text-decoration: none; }
   .sl-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .sl-list p { max-width: 65ch; margin: 0.4rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--text-secondary); }

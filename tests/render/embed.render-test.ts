@@ -142,15 +142,15 @@ describe('/embed/{slug}/ labels and freshness script', () => {
     expect(ai.attrs.href).toBe('/es/methodology/');
     const dash = i18n.find((e) => e.attrs.class === 'embed-link')!;
     expect(dash.attrs.href).toBe(`/es/${SLUG}/`);
-    expect(badge.textContent).toBe('FRESCO');
+    expect(badge.textContent).toBe('Al día');
   });
 
   it('recomputes freshness against the reader clock, not the build', async () => {
     const { badge } = await run('', '2026-11-01T00:00:00Z', '2026-12-08T00:00:00Z');
     expect(badge.className).toBe('embed-badge badge-stale');
-    expect(badge.textContent).toBe('STALE');
+    expect(badge.textContent).toBe('Out of date');
     const recent = await run('?theme=light&lang=fr', '2026-12-05T00:00:00Z', '2026-12-08T00:00:00Z');
-    expect(recent.badge.textContent).toBe('RÉCENT');
+    expect(recent.badge.textContent).toBe('Récent');
   });
 
   it('falls back to the browser language without ?lang=', async () => {

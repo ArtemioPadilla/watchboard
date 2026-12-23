@@ -65,8 +65,8 @@ const groupName = (id: string): string =>
 </script>
 
 <style>
-  .tp { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
-  .tp h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1.05; }
+  .tp { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; font-family: var(--font-text); color: var(--text-primary); }
+  .tp h1 { margin: 0; font-family: var(--font-title); font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1.05; }
   .tp-lede a { color: var(--accent-blue); text-underline-offset: 3px; }
   .tp-lede { margin: 12px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
   .tp-filter { margin: 24px 0 0; }
@@ -99,7 +99,7 @@ const groupName = (id: string): string =>
   .tp-jump a:hover { color: var(--text-primary); border-color: var(--border-light); }
   .tp-jump span { color: var(--text-muted); }
   .tp section { margin-top: 40px; }
-  .tp h2 { margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; scroll-margin-top: 16px; }
+  .tp h2 { margin: 0 0 4px; font-family: var(--font-title); font-size: 1.75rem; scroll-margin-top: 16px; }
   .tp ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 36px; margin: 0; padding: 0; list-style: none; }
   .tp li { padding: 14px 0; border-top: 1px solid var(--border); }
   .tp li[hidden], .tp section[hidden] { display: none; }

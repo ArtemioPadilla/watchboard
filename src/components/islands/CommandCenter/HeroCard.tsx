@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { relativeTime } from '../../../lib/event-utils';
+import { showsDayCount } from '../../../lib/day-count';
 import { t, domainLabel, type Locale } from '../../../i18n/translations';
 import { localizedHeadline } from '../../../lib/fallback-lang';
 import { domainGradient } from '../../../lib/domain-gradients';
@@ -64,7 +65,7 @@ export default memo(function HeroCard({
       </div>
       <div className="cc-hero-body">
         <div className="cc-hero-context">
-          {tracker.dayCount > 0 && `${t('hero.day', locale)} ${tracker.dayCount} · `}
+          {showsDayCount(tracker.dayCount) && `${t('hero.day', locale)} ${tracker.dayCount} · `}
           {domainLabel(tracker.domain, locale)}
         </div>
         <div className="cc-hero-name-row">

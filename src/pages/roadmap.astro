@@ -17,12 +17,11 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
 >
   <main id="main-content">
     <div class="roadmap-page">
-      <a class="roadmap-back" href={`${basePath}about/`}>&larr; About</a>
+      <a class="roadmap-back wb-pill" href={`${basePath}about/`}>&larr; About</a>
 
       <header class="roadmap-hero">
         <div class="roadmap-eyebrow">
-          <span class="roadmap-pulse" aria-hidden="true"></span>
-          OPERATIONS STATUS · UNCLASSIFIED · UPDATED {lastShipped}
+          Updated {lastShipped}
         </div>
         <h1>Roadmap</h1>
         <p class="roadmap-lede">
@@ -98,16 +97,16 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
           <code>roadmap</code> or <code>tracker-vote</code>:
         </p>
         <div class="roadmap-cta-row">
-          <a class="roadmap-cta" href="https://github.com/ArtemioPadilla/watchboard/issues/new" target="_blank" rel="noopener noreferrer">
-            ➕ Open an issue
+          <a class="wb-pill wb-pill--main" href="https://github.com/ArtemioPadilla/watchboard/issues/new" target="_blank" rel="noopener noreferrer">
+            Open an issue
           </a>
-          <a class="roadmap-cta secondary" href={`${basePath}vote/`}>
-            🗳 Vote on tracker requests
+          <a class="wb-pill" href={`${basePath}vote/`}>
+            Vote on tracker requests
           </a>
         </div>
       </section>
 
-      <a class="roadmap-back" href={`${basePath}about/`}>&larr; Back to About</a>
+      <a class="roadmap-back wb-pill" href={`${basePath}about/`}>&larr; Back to About</a>
     </div>
   </main>
 </BaseLayout>
@@ -117,89 +116,45 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
     max-width: 1280px;
     margin: 0 auto;
     padding: 2rem 1.5rem 4rem;
-    color: var(--text-primary, #e6edf3);
+    color: var(--text-primary);
   }
 
-  .roadmap-back {
-    display: inline-block;
-    margin: 0 0 2rem;
-    color: var(--text-muted, #8b949e);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-family: 'DM Sans', sans-serif;
-    border: 1px solid var(--border, #30363d);
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-  .roadmap-back:hover {
-    color: var(--text-primary, #e6edf3);
-    border-color: var(--border-light, #484f58);
-    background: var(--bg-card, #161b22);
-  }
 
   .roadmap-hero {
-    margin-bottom: 2rem;
+    margin: 2rem 0;
   }
-  .roadmap-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    color: var(--accent-red, #e74c3c);
-    background: rgba(231, 76, 60, 0.1);
-    border: 1px solid rgba(231, 76, 60, 0.3);
-    padding: 4px 10px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-  .roadmap-pulse {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent-red, #e74c3c);
-  }
-  .roadmap-hero h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 6vw, 3rem);
-    font-weight: 700;
-    margin: 0 0 0.5rem;
-    letter-spacing: -0.02em;
-  }
+  .roadmap-eyebrow { font-size: var(--size-note); color: var(--text-secondary); }
+  .roadmap-hero h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.5rem; }
   .roadmap-lede {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
-    color: var(--text-secondary, #8b949e);
+    color: var(--text-secondary);
     line-height: 1.6;
     max-width: 640px;
   }
   .roadmap-lede code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.85em;
-    background: var(--bg-secondary, #0d1117);
-    border: 1px solid var(--border, #30363d);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
     padding: 1px 6px;
-    border-radius: 3px;
+    border-radius: var(--radius-mark);
   }
 
   .roadmap-summary {
     margin-bottom: 1.5rem;
     font-size: 1rem;
-    color: var(--text-secondary, #8b949e);
-    font-family: 'DM Sans', sans-serif;
+    color: var(--text-secondary);
+    font-family: var(--font-text);
   }
   .roadmap-summary strong {
-    color: var(--text-primary, #e6edf3);
-    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-primary);
   }
 
   .ms-note {
     margin: 0.75rem 0 0;
     font-size: 1rem;
-    color: var(--text-muted, #8b949e);
+    color: var(--text-muted);
     max-width: 62ch;
   }
   .roadmap-milestones-overview {
@@ -208,11 +163,10 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
   .roadmap-milestones-overview h2,
   .roadmap-how h2,
   .roadmap-suggest h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-title);
     font-size: 1.5rem;
     font-weight: 700;
     margin: 0 0 1rem;
-    letter-spacing: -0.01em;
   }
   .ms-grid {
     display: grid;
@@ -220,39 +174,30 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
     gap: 12px;
   }
   .ms-card {
-    background: var(--bg-card, #161b22);
-    border: 1px solid var(--border, #30363d);
-    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
     padding: 14px 16px;
   }
   .ms-card header { margin-bottom: 6px; }
   .ms-card h3 {
     margin: 4px 0 0;
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--text-primary, #e6edf3);
+    color: var(--text-primary);
   }
   .ms-card p {
     margin: 0;
     font-size: 0.9375rem;
-    color: var(--text-secondary, #8b949e);
+    color: var(--text-secondary);
     line-height: 1.4;
   }
   .ms-tag {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: var(--radius-mark);
   }
   /* One class per horizon id, so the card colours follow MILESTONE_ORDER. */
-  .ms-card-done  .ms-tag { background: rgba(46,204,113,0.15);  color: var(--accent-green, #2ecc71); }
-  .ms-card-now   .ms-tag { background: rgba(243,156,18,0.15);  color: var(--accent-amber, #f39c12); }
-  .ms-card-next  .ms-tag { background: rgba(88,166,255,0.15);  color: var(--accent-blue,  #58a6ff); }
-  .ms-card-later .ms-tag { background: rgba(163,113,247,0.15); color: var(--accent-purple,#a371f7); }
 
   .roadmap-how {
     margin-top: 3rem;
@@ -267,71 +212,48 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
   }
   .roadmap-how li {
     font-size: 1rem;
-    color: var(--text-secondary, #8b949e);
+    color: var(--text-secondary);
     line-height: 1.6;
     padding-left: 1rem;
-    border-left: 2px solid var(--border, #30363d);
+    border-left: 2px solid var(--border);
   }
-  .roadmap-how strong { color: var(--text-primary, #e6edf3); font-weight: 600; }
-  .roadmap-how em { color: var(--accent-blue, #58a6ff); font-style: normal; }
-  .roadmap-how a { color: var(--accent-blue, #58a6ff); }
+  .roadmap-how strong { color: var(--text-primary); font-weight: 600; }
+  .roadmap-how em { color: var(--accent-blue); font-style: normal; }
+  .roadmap-how a { color: var(--accent-blue); }
   .roadmap-how code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.85em;
-    background: var(--bg-secondary, #0d1117);
-    border: 1px solid var(--border, #30363d);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
     padding: 1px 6px;
-    border-radius: 3px;
+    border-radius: var(--radius-mark);
   }
 
   .roadmap-suggest {
     margin-top: 3rem;
     padding: 1.5rem;
-    background: var(--bg-card, #161b22);
-    border: 1px solid var(--border, #30363d);
-    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
   }
   .roadmap-suggest p {
-    color: var(--text-secondary, #8b949e);
+    color: var(--text-secondary);
     font-size: 1rem;
     line-height: 1.6;
     margin: 0 0 1rem;
   }
   .roadmap-suggest code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.85em;
-    background: var(--bg-secondary, #0d1117);
-    border: 1px solid var(--border, #30363d);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
     padding: 1px 6px;
-    border-radius: 3px;
+    border-radius: var(--radius-mark);
   }
   .roadmap-cta-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-  }
-  .roadmap-cta {
-    display: inline-block;
-    background: var(--accent-blue, #58a6ff);
-    color: white;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: filter 0.15s;
-  }
-  .roadmap-cta:hover { filter: brightness(1.1); }
-  .roadmap-cta.secondary {
-    background: transparent;
-    border: 1px solid var(--border, #30363d);
-    color: var(--text-secondary, #8b949e);
-  }
-  .roadmap-cta.secondary:hover {
-    color: var(--text-primary, #e6edf3);
-    border-color: var(--border-light, #484f58);
-    background: var(--bg-secondary, #0d1117);
   }
 
   .sr-only {

@@ -16,7 +16,7 @@
  * only workflow problems whose failure analysis is still kept have one.
  */
 import type { ReactNode } from 'react';
-import { Panel, cell, num, FONT_MONO, formatMinutes, isStale } from './ObservabilityPanels';
+import { Panel, cell, num, formatMinutes, isStale } from './ObservabilityPanels';
 
 const REPO_URL = 'https://github.com/ArtemioPadilla/watchboard';
 const HOUR_MS = 3_600_000;
@@ -261,15 +261,15 @@ const KIND_LABEL: Record<SelfHealActionKind, string> = {
 function Tile({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode }) {
   return (
     <div style={{ background: 'var(--bg-card)', padding: '0.75rem' }}>
-      <div style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
-      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
+      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{label}</div>
+      <div style={{ fontFamily: 'var(--font-title)', fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
       {sub && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{sub}</div>}
     </div>
   );
 }
 
 const tilesGrid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1px', background: 'var(--border)', marginBottom: '1rem' } as const;
-const h3Style = { fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '1rem 0 0.4rem' } as const;
+const h3Style = { fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '1rem 0 0.4rem' } as const;
 const noteStyle = { fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0.25rem 0' } as const;
 
 function IncidentTable({ rows, open, caption }: { rows: IncidentRow[]; open: boolean; caption: string }) {
@@ -289,7 +289,7 @@ function IncidentTable({ rows, open, caption }: { rows: IncidentRow[]; open: boo
         <tbody>
           {rows.map((r) => (
             <tr key={`${r.key}-${r.since}`} data-incident={r.key} data-state={open ? 'open' : 'closed'}>
-              <td style={{ ...cell, fontFamily: FONT_MONO }}>
+              <td style={{ ...cell }}>
                 <span style={{ color: open ? 'var(--accent-red)' : 'var(--accent-green)' }} aria-hidden="true">{open ? '■ ' : '✓ '}</span>
                 {r.subject}
               </td>
@@ -356,12 +356,12 @@ function SelfHealBody({ data, now }: { data: SelfHealFileLite; now: Date }) {
                 return (
                   <tr key={`${a.at}-${a.key}`} data-action={a.kind}>
                     <td style={cell}>{utc(a.at)}</td>
-                    <td style={{ ...cell, fontFamily: FONT_MONO }}>
+                    <td style={{ ...cell }}>
                       {a.kind}
                       {link && <> · <a href={link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-blue)' }}>PR or issue<span className="sr-only"> for {a.workflow} (opens GitHub)</span></a></>}
                     </td>
-                    <td style={{ ...cell, fontFamily: FONT_MONO }}>{a.workflow}</td>
-                    <td style={{ ...cell, fontFamily: FONT_MONO, color: failed ? 'var(--accent-red)' : 'var(--text-secondary)' }}>
+                    <td style={{ ...cell }}>{a.workflow}</td>
+                    <td style={{ ...cell, color: failed ? 'var(--accent-red)' : 'var(--text-secondary)' }}>
                       {a.outcome === undefined ? 'pending' : failed ? `failed: ${a.outcome}` : a.outcome}
                     </td>
                     <td style={{ ...cell, fontSize: '0.75rem' }}>{a.reason}</td>
@@ -411,7 +411,7 @@ function MonitorsBody({ hero, kpi, now }: { hero: HeroFreshnessLite | null; kpi:
           <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem' }}>
             {kpi.contradictions.slice(0, 20).map((c) => (
               <li key={`${c.tracker}-${c.label}`}>
-                <span style={{ fontFamily: FONT_MONO }}>{c.tracker}</span> · {c.label}: {c.value} vs {c.eventFigures.join(', ')} ({c.event.date}: {c.event.title})
+                <span>{c.tracker}</span> · {c.label}: {c.value} vs {c.eventFigures.join(', ')} ({c.event.date}: {c.event.title})
               </li>
             ))}
           </ul>

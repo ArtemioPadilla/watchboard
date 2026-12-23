@@ -29,7 +29,7 @@
 .chap-count { margin: 0 0 0.25rem; font-size: 0.875rem; color: var(--text-secondary); }
 .chap-head h3 {
   margin: 0 0 1rem;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-title);
   font-size: 1.6rem;
   font-weight: 600;
   line-height: 1.2;
@@ -38,7 +38,7 @@
 .chap-head h3:focus { outline: none; }
 
 .chap-map { margin: 0 0 1.25rem; }
-.chap-map-box { position: relative; height: clamp(240px, 42vh, 400px); border-radius: 8px; overflow: hidden; background: #0d0f14; isolation: isolate; }
+.chap-map-box { position: relative; height: clamp(240px, 42vh, 400px); border-radius: 8px; overflow: hidden; background: var(--bg-secondary); isolation: isolate; }
 /* Between two zoom levels the browser leaves hairlines around the tiles: they overlap by a pixel. */
 .chap-map .leaflet-container img.leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal; }
 .chap-map figcaption { min-height: 1.4em; margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); }

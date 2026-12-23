@@ -202,7 +202,7 @@ export default function GraphExplorer({ locale, basePath, starters, entityIndexP
         <SearchBox locale={locale} nodes={search.status === 'ready' ? search.data.nodes : null} failed={search.status === 'error'} onNeedIndex={loadSearch} onSelect={focusNode} />
         <div className="gx-views" role="group" aria-label={xs('viewsLabel', locale)}>
           {views.map((v) => (
-            <button key={v} type="button" className="gx-view-btn" aria-pressed={state.view === v} onClick={() => update({ view: v })} data-view={v}>
+            <button key={v} type="button" className="gx-view-btn wb-pill" aria-pressed={state.view === v} onClick={() => update({ view: v })} data-view={v}>
               {xs(viewLabel[v], locale)}
             </button>
           ))}
@@ -239,7 +239,7 @@ export default function GraphExplorer({ locale, basePath, starters, entityIndexP
             </select>
           </label>
           {filtered && (
-            <button type="button" className="gx-clear" onClick={() => update({ topic: undefined, type: undefined, period: 'all' })}>
+            <button type="button" className="gx-clear wb-pill" onClick={() => update({ topic: undefined, type: undefined, period: 'all' })}>
               {xs('clearFilters', locale)}
             </button>
           )}

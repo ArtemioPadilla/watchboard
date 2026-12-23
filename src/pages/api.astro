@@ -16,7 +16,7 @@ const apiBase = 'https://watchboard.dev/api/v1';
 
       <article class="api-content">
         <div class="api-header">
-          <div class="api-badge">PUBLIC API</div>
+          <div class="api-badge">Public API</div>
           <h1>Watchboard JSON API</h1>
           <p class="api-subtitle">
             Static JSON API served from GitHub Pages, free to query. No API key required.
@@ -207,28 +207,12 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
       margin-bottom: 3rem;
     }
 
-    .api-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      padding: 0.3rem 0.8rem;
-      border-radius: 4px;
-      margin-bottom: 1rem;
-    }
+    .api-badge { margin-bottom: 0.75rem; font-size: var(--size-note); color: var(--text-secondary); }
 
-    .api-header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #f1f5f9;
-      margin: 0 0 0.75rem;
-      line-height: 1.2;
-    }
+    .api-header h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); color: var(--text-primary); margin: 0 0 0.75rem; }
 
     .api-subtitle {
-      color: #94a3b8;
+      color: var(--text-secondary);
       font-size: 1.05rem;
       line-height: 1.6;
       margin: 0;
@@ -238,33 +222,27 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
       margin-bottom: 2.5rem;
     }
 
-    .api-section h2 {
-      font-size: 1.3rem;
-      color: #e2e8f0;
-      margin: 0 0 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-    }
+    .api-section h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
 
     .api-section h3 {
       font-size: 1rem;
-      color: #cbd5e1;
+      color: var(--text-secondary);
       margin: 1.5rem 0 0.5rem;
     }
 
     .api-section p {
-      color: #94a3b8;
+      color: var(--text-secondary);
       line-height: 1.6;
     }
 
     .api-section ul {
-      color: #94a3b8;
+      color: var(--text-secondary);
       padding-left: 1.5rem;
       line-height: 1.8;
     }
 
     .api-section a {
-      color: #60a5fa;
+      color: var(--accent-blue);
       text-decoration: none;
     }
     .api-section a:hover {
@@ -272,8 +250,8 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
     }
 
     .api-endpoint {
-      background: rgba(15, 23, 42, 0.5);
-      border: 1px solid rgba(148, 163, 184, 0.1);
+      background: var(--fill-soft);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 1.25rem;
       margin-bottom: 1rem;
@@ -288,7 +266,7 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
     }
 
     .api-endpoint h3 code {
-      color: #e2e8f0;
+      color: var(--text-primary);
       font-size: 0.9rem;
     }
 
@@ -302,7 +280,7 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
     }
 
     .api-endpoint details summary {
-      color: #60a5fa;
+      color: var(--accent-blue);
       cursor: pointer;
       font-size: 0.85rem;
     }
@@ -316,18 +294,15 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
       display: inline-block;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      padding: 0.2rem 0.5rem;
-      border-radius: 3px;
+      color: var(--text-secondary);
+      border-radius: var(--radius-mark);
       flex-shrink: 0;
     }
 
     .api-code {
-      background: #0f172a;
-      border: 1px solid rgba(148, 163, 184, 0.1);
-      border-radius: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
       padding: 0.75rem 1rem;
       overflow-x: auto;
       font-size: 0.85rem;
@@ -335,16 +310,13 @@ cd watchboard/mcp && npm install && npm start`}</code></pre>
     }
 
     .api-code code {
-      color: #e2e8f0;
+      color: var(--text-primary);
       white-space: pre;
     }
 
     @media (max-width: 640px) {
       .api-page {
         padding: 1rem 1rem 3rem;
-      }
-      .api-header h1 {
-        font-size: 1.5rem;
       }
       .api-endpoint h3 {
         flex-direction: column;

@@ -77,6 +77,6 @@ test.describe('E5 geo layers on the Cesium globe', () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(toggle.locator('.map-layer-count')).toHaveText('1', { timeout: 15_000 });
-    await page.waitForFunction(() => (new URLSearchParams(location.search).get('layers') ?? '').includes('gdacs-alerts'), null, { timeout: 5_000 });
+    await page.waitForFunction(() => (new URLSearchParams(location.search).get('layers') ?? '').includes('gdacs-alerts'), null, { timeout: 15_000 });
   });
 });

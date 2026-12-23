@@ -50,7 +50,7 @@ const toastStyles: React.CSSProperties = {
   left: '50%',
   transform: 'translateX(-50%)',
   background: 'var(--bg-card)',
-  border: '1px solid var(--border, #30363d)',
+  border: '1px solid var(--border)',
   borderRadius: 8,
   padding: '8px 14px',
   fontFamily: "var(--font-text)",

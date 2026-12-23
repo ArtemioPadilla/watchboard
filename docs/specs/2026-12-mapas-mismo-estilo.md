@@ -23,3 +23,21 @@ Colores a mano en los mapas: menos de 40. En cada entrega: contraste, teclado,
 320 px de ancho y los cuatro idiomas.
 
 **Fuera.** El globo 3D existe solo en inglés; traducirlo es otro trabajo.
+
+## Resultado (23 dic 2026)
+
+| | Antes | Después |
+|---|---|---|
+| Letra de terminal, mapa de un tema | 70 % del texto | 0 % |
+| Mayúsculas, mapa de un tema | 23 % | solo siglas |
+| Colores a mano en los mapas | 247 | 37, casi todos en los íconos del globo |
+| Colores a mano en todo el sitio | 1,630 | 93 |
+
+Los números de todo el sitio están en `design-baseline.json` y solo pueden bajar.
+Quedan fuera a propósito: las tarjetas que se comparten (`/og/`), que se dibujan
+sin hoja de estilo; la letra de código en `/guide/`, `/api/` y `/skill/`; y el
+recuadro para otros sitios, que no puede leer nuestras variables.
+
+Dos fallas que salieron al revisar: un panel del todo opaco que se desplaza hacía
+que Chromium dejara de dibujar el globo detrás (de ahí el 98.5 % de `--panel-solid`),
+y «Day 418194» en temas cuya historia empieza hace siglos (`showsDayCount`).

@@ -131,7 +131,7 @@ const toastStyles: React.CSSProperties = {
   bottom: 24,
   right: 24,
   background: 'var(--bg-card)',
-  border: '1px solid var(--border, #30363d)',
+  border: '1px solid var(--border)',
   borderRadius: 8,
   padding: '10px 14px',
   fontFamily: "var(--font-text)",

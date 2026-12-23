@@ -20,7 +20,7 @@ const base = import.meta.env.BASE_URL || '/';
 
 <style>
   .followed { --followed-row: 3.6rem; margin: 0; padding: 1.4rem 0 0.4rem; border-top: 1px solid var(--border); }
-  .followed h2 { margin: 0 0 0.3rem; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; }
+  .followed h2 { margin: 0 0 0.3rem; font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; }
   .followed ul { list-style: none; margin: 0; padding: 0; }
   .followed :global(li) { display: flex; align-items: center; gap: 1rem; min-height: var(--followed-row); border-top: 1px solid var(--border); }
   .followed :global(li:first-child) { border-top: 0; }

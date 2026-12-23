@@ -6,6 +6,7 @@ import {
   deriveKpis,
   deriveMeta,
   inheritDayCounters,
+  showsDayCount,
   utcDayIndexOfIsoDate,
 } from './day-count';
 import { KpiSchema, type KpiItem } from './schemas';
@@ -193,5 +194,12 @@ describe('inheritDayCounters', () => {
     const own = { from: '2022-02-24', mode: 'daysSince' as const };
     const out = inheritDayCounters([kpi({ id: 'a', dayCounter: own })], [kpi({ id: 'a', dayCounter: { from: 'startDate' } })]);
     expect(out[0].dayCounter).toBe(own);
+  });
+});
+
+describe('showsDayCount', () => {
+  it('keeps the age of a story and drops the age of a country', () => {
+    expect([1, 299, 1154, 3650].every(showsDayCount)).toBe(true);
+    expect([0, -3, 3651, 418194, null, undefined].some(showsDayCount)).toBe(false);
   });
 });

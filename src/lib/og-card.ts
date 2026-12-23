@@ -5,13 +5,12 @@
  * 12, iran-conflict included), "DAY 256317" on Mexico and CDMX and "DAY 78696"
  * on Venezuela, a vertical seam at x≈696, and the description cut mid-word.
  */
+import { showsDayCount } from './day-count';
 import { clipAtWord } from './event-page';
 
 /** A value this long fits the 420 px KPI box at 40 px on one line. */
 export const OG_KPI_VALUE_MAX = 14;
 export const OG_DESCRIPTION_MAX = 70;
-/** A day counter past ten years counts a country's history, not a story. */
-export const OG_DAY_BADGE_MAX = 3650;
 
 export function ogDescription(description: string): string {
   return clipAtWord(description, OG_DESCRIPTION_MAX);
@@ -24,7 +23,7 @@ export function ogCardKpis<K extends { value: string }>(kpis: readonly K[], n = 
 
 /** The "DAY N" badge: live trackers only, and only for a count that is a story's age. */
 export function ogDayBadge(temporal: string | undefined, dayCount: number | null | undefined): string | null {
-  if (temporal !== 'live' || !dayCount || dayCount < 1 || dayCount > OG_DAY_BADGE_MAX) return null;
+  if (temporal !== 'live' || !showsDayCount(dayCount)) return null;
   return `DAY ${dayCount}`;
 }
 
