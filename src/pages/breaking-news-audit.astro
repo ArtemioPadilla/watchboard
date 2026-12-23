@@ -9,7 +9,7 @@ const logUrl = `${basePath}_hourly/triage-log.json`;
 <BaseLayout title="Breaking News Audit" description="Triage decisions from the last 14 days. Scroll and use filters to explore — load more to page through all entries.">
   <main id="main-content">
     <div class="audit-page">
-      <a class="audit-back" href={`${basePath}about/`}>&larr; About</a>
+      <a class="audit-back wb-pill" href={`${basePath}about/`}>&larr; About</a>
       <h1>Breaking News Audit</h1>
       <p class="audit-lede">
         Triage decisions from the last 14 days. Scroll and use filters to explore — load more to page through all entries. Use this to spot rejected candidates that look like they should have been accepted, and tune thresholds in <code>scripts/hourly-triage.ts</code>.
@@ -20,21 +20,15 @@ const logUrl = `${basePath}_hourly/triage-log.json`;
 </BaseLayout>
 
 <style>
-  .audit-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; color: var(--text-primary, #e6edf3); }
-  .audit-back {
-    display: inline-block; margin-bottom: 2rem;
-    color: var(--text-muted, #8b949e); text-decoration: none;
-    font-size: 0.85rem; font-family: 'DM Sans', sans-serif;
-    border: 1px solid var(--border, #30363d); padding: 0.4rem 0.8rem; border-radius: 6px;
-    transition: all 0.2s;
-  }
-  .audit-back:hover { color: var(--text-primary); background: var(--bg-card); }
-  h1 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin: 0 0 0.5rem; }
-  .audit-lede { color: var(--text-secondary, #8b949e); margin-bottom: 1.5rem; max-width: 640px; }
+  .audit-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; color: var(--text-primary); }
+  .audit-back { margin-bottom: 1.5rem; }
+
+  h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.5rem; }
+  .audit-lede { color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 640px; }
   code {
-    font-family: 'JetBrains Mono', monospace; font-size: 0.85em;
-    background: var(--bg-secondary, #0d1117);
-    border: 1px solid var(--border, #30363d);
-    padding: 1px 6px; border-radius: 3px;
+    font-family: var(--font-code); font-size: 0.85em;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: var(--radius-mark);
   }
 </style>

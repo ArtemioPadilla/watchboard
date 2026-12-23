@@ -50,7 +50,7 @@ function RoadmapBoardInner() {
         <Stat label="In progress" value={c.inProgress} color={STATUS_META['in-progress'].color} />
         <Stat label="Planned"     value={c.planned}    color={STATUS_META.planned.color} />
         <Stat label="Ideas"       value={c.idea}       color={STATUS_META.idea.color} />
-        <Stat label="Total"       value={c.total}      color="var(--text-primary, #e6edf3)" muted />
+        <Stat label="Total"       value={c.total}      color="var(--text-primary)" muted />
       </div>
 
       {/* View toggle + area filters */}
@@ -60,29 +60,30 @@ function RoadmapBoardInner() {
             type="button"
             role="tab"
             aria-selected={view === 'kanban'}
-            className={view === 'kanban' ? 'rm-view-btn active' : 'rm-view-btn'}
+            className="wb-pill"
             onClick={() => setView('kanban')}
           >
-            ▦ Kanban
+            Board
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={view === 'timeline'}
-            className={view === 'timeline' ? 'rm-view-btn active' : 'rm-view-btn'}
+            className="wb-pill"
             onClick={() => setView('timeline')}
           >
-            ▭ Timeline
+            Timeline
           </button>
         </div>
 
         <div className="rm-area-filters" role="group" aria-label="Filter by area">
           <button
             type="button"
-            className={areaFilter === 'all' ? 'rm-chip active' : 'rm-chip'}
+            className="wb-pill"
+            aria-pressed={areaFilter === 'all'}
             onClick={() => setAreaFilter('all')}
           >
-            All ({ROADMAP_ITEMS.length})
+            All <span className="wb-count">{ROADMAP_ITEMS.length}</span>
           </button>
           {(Object.keys(AREA_META) as RoadmapArea[]).map((area) => {
             const meta = AREA_META[area];
@@ -92,11 +93,11 @@ function RoadmapBoardInner() {
               <button
                 key={area}
                 type="button"
-                className={areaFilter === area ? 'rm-chip active' : 'rm-chip'}
+                className="wb-pill"
+                aria-pressed={areaFilter === area}
                 onClick={() => setAreaFilter(area)}
-                style={{ borderColor: meta.color, color: meta.color }}
               >
-                {meta.emoji} {meta.label} ({count})
+                <span className="rm-dot" style={{ background: meta.color }} aria-hidden="true" />{meta.label} <span className="wb-count">{count}</span>
               </button>
             );
           })}
@@ -168,7 +169,7 @@ function RoadmapBoardInner() {
 function Stat({ label, value, color, muted }: { label: string; value: number; color: string; muted?: boolean }) {
   return (
     <div className="rm-stat" style={muted ? { opacity: 0.7 } : undefined}>
-      <div className="rm-stat-value" style={{ color }}>{value}</div>
+      <div className="rm-stat-value">{value}</div>
       <div className="rm-stat-label">{label}</div>
     </div>
   );
@@ -209,12 +210,12 @@ function ItemCard({
           <span className="rm-card-chevron" aria-hidden="true">{expanded ? '▾' : '▸'}</span>
         </div>
         <div className="rm-card-badges">
-          <span className="rm-badge" style={{ color: area.color, borderColor: area.color }}>
-            {area.emoji} {area.label}
+          <span className="rm-badge">
+            <span className="rm-dot" style={{ background: area.color }} aria-hidden="true" />{area.label}
           </span>
           <span className="rm-badge rm-badge-priority" data-priority={item.priority}>{item.priority}</span>
           <span className="rm-badge rm-badge-effort">{item.effort}</span>
-          <span className="rm-badge" style={{ color: status.color, borderColor: status.color }}>{status.label}</span>
+          <span className="rm-badge">{status.label}</span>
         </div>
       </button>
       {expanded && (
@@ -264,36 +265,24 @@ function ItemCard({
 function RoadmapStyles() {
   return (
     <style>{`
-.rm-root { font-family: 'DM Sans', sans-serif; color: var(--text-primary, #e6edf3); }
+.rm-root { font-family: var(--font-text); color: var(--text-primary); }
 
 /* Stats */
 .rm-stats {
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
   margin-bottom: 24px; padding: 16px;
-  background: var(--bg-card, #161b22); border: 1px solid var(--border, #30363d); border-radius: 10px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-panel);
 }
 @media (max-width: 640px) { .rm-stats { grid-template-columns: repeat(2, 1fr); } }
 .rm-stat { text-align: center; }
-.rm-stat-value { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
-.rm-stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted, #8b949e); margin-top: 4px; }
+.rm-stat-value { font: 600 var(--size-headline)/1.1 var(--font-title); font-variant-numeric: lining-nums; }
+.rm-stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
 
 /* Controls */
 .rm-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
-.rm-view-toggle { display: inline-flex; gap: 0; border: 1px solid var(--border, #30363d); border-radius: 8px; overflow: hidden; align-self: flex-start; }
-.rm-view-btn {
-  background: transparent; border: none; padding: 6px 14px;
-  color: var(--text-secondary, #8b949e); font-family: inherit; font-size: 0.75rem; font-weight: 600;
-  cursor: pointer; transition: background 0.15s, color 0.15s;
-}
-.rm-view-btn.active { background: var(--accent-blue, #58a6ff); color: white; }
+.rm-view-toggle { display: flex; gap: 6px; }
 .rm-area-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.rm-chip {
-  background: transparent; border: 1px solid var(--border, #30363d); border-radius: 999px;
-  padding: 4px 10px; font-family: inherit; font-size: 0.75rem; font-weight: 500;
-  color: var(--text-secondary, #8b949e); cursor: pointer; transition: background 0.15s, color 0.15s;
-}
-.rm-chip.active { background: rgba(255,255,255,0.06); }
-.rm-chip:hover { background: rgba(255,255,255,0.04); }
+.rm-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
 
 /* Kanban */
 .rm-kanban {
@@ -303,80 +292,69 @@ function RoadmapStyles() {
 @media (max-width: 1100px) { .rm-kanban { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px)  { .rm-kanban { grid-template-columns: 1fr; } }
 .rm-column {
-  background: var(--bg-card, #161b22); border: 1px solid var(--border, #30363d);
-  border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-panel); padding: 14px; display: flex; flex-direction: column; gap: 10px;
 }
 .rm-column-header { display: flex; align-items: center; gap: 8px; }
 .rm-column-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
-.rm-column-title { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.rm-column-count { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted, #8b949e); }
-.rm-column-desc { margin: 0; font-size: 0.75rem; color: var(--text-muted, #8b949e); }
+.rm-column-title { font-size: var(--size-control); font-weight: 700; }
+.rm-column-count { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); }
+.rm-column-desc { margin: 0; font-size: 0.75rem; color: var(--text-muted); }
 .rm-column-cards { display: flex; flex-direction: column; gap: 8px; }
 
 /* Timeline */
 .rm-timeline { display: flex; flex-direction: column; gap: 24px; }
 .rm-mstone {
-  background: var(--bg-card, #161b22); border: 1px solid var(--border, #30363d);
-  border-radius: 10px; padding: 16px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-panel); padding: 16px;
 }
 .rm-mstone-header { margin-bottom: 12px; }
-.rm-mstone-header h3 { margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; }
-.rm-mstone-header p { margin: 0; font-size: 0.75rem; color: var(--text-secondary, #8b949e); }
+.rm-mstone-header h3 { margin: 0 0 4px; font-family: var(--font-title); font-size: 1.3rem; font-weight: 700; }
+.rm-mstone-header p { margin: 0; font-size: 0.75rem; color: var(--text-secondary); }
 .rm-mstone-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
 
 /* Card */
 .rm-card {
-  background: var(--bg-secondary, #0d1117);
-  border: 1px solid var(--border, #30363d);
-  border-left: 3px solid var(--border, #30363d);
-  border-radius: 6px; transition: transform 0.15s, box-shadow 0.15s;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius-panel); 
 }
-.rm-card:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
-.rm-card.expanded { box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+.rm-card:hover { border-color: var(--border-light); }
 .rm-card-toggle {
   width: 100%; background: transparent; border: none; padding: 10px 12px;
   text-align: left; cursor: pointer; color: inherit; font-family: inherit;
 }
 .rm-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.rm-card-title { font-size: 0.78rem; font-weight: 600; line-height: 1.3; flex: 1; }
-.rm-card-chevron { font-size: 0.75rem; color: var(--text-muted, #8b949e); flex: 0 0 auto; }
+.rm-card-title { font-size: var(--size-control); font-weight: 600; line-height: 1.3; flex: 1; }
+.rm-card-chevron { font-size: 0.75rem; color: var(--text-muted); flex: 0 0 auto; }
 .rm-card-badges { display: flex; flex-wrap: wrap; gap: 4px; }
-.rm-badge {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600;
-  letter-spacing: 0.04em; padding: 2px 6px; border: 1px solid var(--border, #30363d);
-  border-radius: 4px; color: var(--text-muted, #8b949e); background: transparent;
-}
-.rm-badge-priority[data-priority="P0"] { color: var(--tier-4, #e74c3c); border-color: var(--tier-4, #e74c3c); }
-.rm-badge-priority[data-priority="P1"] { color: var(--tier-3, #f39c12); border-color: var(--tier-3, #f39c12); }
-.rm-badge-priority[data-priority="P2"] { color: var(--tier-2, #58a6ff); border-color: var(--tier-2, #58a6ff); }
-.rm-badge-priority[data-priority="P3"] { color: var(--text-muted, #8b949e); border-color: var(--text-muted, #8b949e); }
-.rm-badge-effort { color: var(--text-muted, #8b949e); }
+.rm-badge { display: inline-flex; align-items: center; padding: 0 8px 0 0; font-size: var(--size-note); color: var(--text-secondary); }
 
 .rm-card-body {
   padding: 0 12px 12px;
-  border-top: 1px solid var(--border, #30363d);
+  border-top: 1px solid var(--border);
   margin-top: 6px;
   font-size: 0.75rem;
-  color: var(--text-secondary, #8b949e);
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 .rm-card-body > * { margin: 10px 0 0; }
-.rm-card-body strong { color: var(--text-primary, #e6edf3); font-weight: 600; }
+.rm-card-body strong { color: var(--text-primary); font-weight: 600; }
 .rm-card-outcome {
-  background: rgba(46,160,113,0.08); border-left: 2px solid var(--accent-green, #2ecc71);
+  background: var(--accent-green-dim); border-left: 2px solid var(--accent-green);
   padding: 6px 10px; border-radius: 0 4px 4px 0;
 }
-.rm-card-prs a { color: var(--accent-blue, #58a6ff); text-decoration: none; }
+.rm-card-prs a { color: var(--accent-blue); text-decoration: none; }
 .rm-card-prs a:hover { text-decoration: underline; }
 .rm-card-meta {
-  display: flex; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
-  letter-spacing: 0.04em; color: var(--text-muted, #8b949e); padding-top: 8px;
-  border-top: 1px solid var(--border, #30363d);
+  display: flex; gap: 6px; font-size: 0.75rem; color: var(--text-muted); padding-top: 8px;
+  border-top: 1px solid var(--border);
 }
 
 .rm-empty {
-  font-size: 0.75rem; color: var(--text-muted, #8b949e);
-  text-align: center; padding: 16px; border: 1px dashed var(--border, #30363d); border-radius: 6px;
+  font-size: 0.75rem; color: var(--text-muted);
+  text-align: center; padding: 16px; border: 1px dashed var(--border); border-radius: var(--radius-panel);
 }
 `}</style>
   );

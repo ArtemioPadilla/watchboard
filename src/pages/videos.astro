@@ -96,44 +96,31 @@ const allEntries = loadVideoArchive();
     padding: 2rem 1.5rem 4rem;
     color: var(--text-primary);
     background: var(--bg-primary);
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: var(--font-text);
     min-height: 100vh;
   }
   body:has(.videos-page) { overflow: auto !important; height: auto !important; }
-  .videos-header h1 { margin: 1.5rem 0 0.5rem; font-size: 2rem; letter-spacing: -0.02em; }
+  .videos-header h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 1.5rem 0 0.5rem; }
   .videos-subtitle { color: var(--text-secondary); max-width: 720px; line-height: 1.6; }
-  .videos-meta { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; margin-top: 0.5rem; letter-spacing: 0.04em; }
+  .videos-meta { color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; }
   .videos-empty { color: var(--text-muted); margin: 3rem 0; font-style: italic; }
 
   .videos-list { list-style: none; padding: 0; margin: 2rem 0 0; }
   .video-day {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 1.25rem;
     margin-bottom: 1rem;
   }
   .video-day-header { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
   .video-day-date {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 1.1rem;
     margin: 0;
-    color: var(--accent-amber);
-    letter-spacing: 0.04em;
+    font-family: var(--font-title);
   }
-  .video-day-mode {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--accent-blue);
-    background: rgba(52,152,219,0.12);
-    border: 1px solid rgba(52,152,219,0.3);
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
+  .video-day-mode { font-size: var(--size-note); color: var(--text-secondary); }
   .video-day-size, .video-day-run {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
   }
@@ -148,13 +135,13 @@ const allEntries = loadVideoArchive();
     padding: 0.75rem;
     background: var(--bg-secondary);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-panel);
   }
   .video-item-thumb {
     width: 96px;
     height: 64px;
     object-fit: cover;
-    border-radius: 3px;
+    border-radius: var(--radius-mark);
     flex-shrink: 0;
   }
   .video-item-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -168,19 +155,19 @@ const allEntries = loadVideoArchive();
   .video-item-title a:hover { color: var(--accent-blue); }
   .video-item-icon { font-size: 1.1rem; }
   .video-item-headline { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; margin: 0.25rem 0; }
-  .video-item-kpi { color: var(--accent-amber); font-size: 0.75rem; margin: 0.25rem 0; font-family: 'JetBrains Mono', monospace; }
+  .video-item-kpi { color: var(--text-secondary); font-size: 0.75rem; margin: 0.25rem 0; }
   .video-item-kpi strong { color: var(--text-primary); }
-  .video-item-source { color: var(--text-muted); font-size: 0.75rem; margin: 0.15rem 0 0; font-family: 'JetBrains Mono', monospace; }
+  .video-item-source { color: var(--text-muted); font-size: 0.75rem; margin: 0.15rem 0 0; }
   .tier-pill {
     display: inline-block;
     padding: 0.05rem 0.4rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     font-size: 0.75rem;
     font-weight: 600;
     margin-right: 0.25rem;
   }
-  .tier-pill.t1 { background: rgba(231,76,60,0.15); color: var(--tier-1); border: 1px solid rgba(231,76,60,0.4); }
-  .tier-pill.t2 { background: rgba(52,152,219,0.15); color: var(--tier-2); border: 1px solid rgba(52,152,219,0.4); }
-  .tier-pill.t3 { background: rgba(243,156,18,0.15); color: var(--tier-3); border: 1px solid rgba(243,156,18,0.4); }
-  .tier-pill.t4 { background: rgba(148,152,168,0.15); color: var(--tier-4); border: 1px solid rgba(148,152,168,0.4); }
+  .tier-pill.t1 { color: var(--tier-1); }
+  .tier-pill.t2 { color: var(--tier-2); }
+  .tier-pill.t3 { color: var(--tier-3); }
+  .tier-pill.t4 { color: var(--tier-4); }
 </style>

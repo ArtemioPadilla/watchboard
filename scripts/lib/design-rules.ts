@@ -71,3 +71,16 @@ export function totals(b: DesignBaseline): DesignCount {
   for (const c of Object.values(b)) for (const k of Object.keys(t) as (keyof DesignCount)[]) t[k] += c[k] ?? 0;
   return t;
 }
+
+/**
+ * Custom properties a file reads with no fallback and nobody sets. The browser
+ * says nothing: it drops the whole declaration, so a heading with a mistyped
+ * size quietly loses its typeface too.
+ */
+export function undefinedTokens(sources: string[]): string[] {
+  const set = new Set<string>();
+  for (const s of sources) for (const m of s.matchAll(/(--[\w-]+)['"]?\]?\s*:|['"`](--[\w-]+)['"`]/g)) set.add(m[1] ?? m[2]);
+  const missing = new Set<string>();
+  for (const s of sources) for (const m of s.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)) if (!set.has(m[1])) missing.add(m[1]);
+  return [...missing].sort();
+}

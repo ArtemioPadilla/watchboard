@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import { compareDesign, countDesign, measureDesign, type DesignBaseline } from '../scripts/lib/design-rules';
+import { compareDesign, countDesign, measureDesign, undefinedTokens, type DesignBaseline } from '../scripts/lib/design-rules';
 
 const css = fs.readFileSync('src/styles/global.css', 'utf8');
 const root = css.match(/:root\s*\{([^}]*)\}/)![1];
@@ -52,6 +52,12 @@ describe('the design rules', () => {
   it('do not count tokens, comments, anchors or entities', () => {
     const clean = ':root { --x: #fff; } /* #abc */ .a { color: var(--x); transition: color .2s; } <a href="/map#add">&#8594;</a>\n// was #000\n';
     expect(countDesign(clean)).toEqual({ colors: 0, mono: 0, uppercase: 0, transitionAll: 0 });
+  });
+
+  it('read only tokens somebody sets', () => {
+    expect(undefinedTokens(["a { font: 600 var(--size-heading)/1.2 var(--here); gap: var(--gone, 4px); } :root { --here: x; }"])).toEqual(['--size-heading']);
+    const files = (fs.readdirSync('src', { recursive: true }) as string[]).filter((f) => /\.(css|astro|tsx?)$/.test(f) && !/\.test\.tsx?$/.test(f));
+    expect(undefinedTokens(files.map((f) => fs.readFileSync(`src/${f}`, 'utf8')))).toEqual([]);
   });
 
   it('are kept: no file goes over what design-baseline.json allows', () => {

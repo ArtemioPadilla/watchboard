@@ -4,22 +4,10 @@ import GeoIndex from '../../components/static/GeoIndex.astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import { countryName } from '../../lib/country-names';
+import { t as translate, type TranslationKey } from '../../i18n/translations';
 import type { GetStaticPaths } from 'astro';
 
-const REGION_LABELS: Record<string, string> = {
-  'north-america': 'North America',
-  'central-america': 'Central America',
-  'south-america': 'South America',
-  'europe': 'Europe',
-  'middle-east': 'Middle East',
-  'africa': 'Africa',
-  'central-asia': 'Central Asia',
-  'south-asia': 'South Asia',
-  'east-asia': 'East Asia',
-  'southeast-asia': 'Southeast Asia',
-  'oceania': 'Oceania',
-  'global': 'Global',
-};
+const regionName = (region: string) => translate(`region.${region}` as TranslationKey, 'en');
 
 export const getStaticPaths: GetStaticPaths = () => {
   const allTrackers = loadAllTrackers().filter(t => t.status !== 'draft');
@@ -116,7 +104,7 @@ const childNodes = [...childMap.entries()]
 // Build breadcrumb from segments
 const breadcrumb = pathSegments.map((seg, i) => ({
   label: i === 0
-    ? (REGION_LABELS[seg] || seg)
+    ? regionName(seg)
     : i === 1
       ? countryName(seg)
       : seg,
@@ -125,7 +113,7 @@ const breadcrumb = pathSegments.map((seg, i) => ({
 
 // Compute label for current level
 const currentLabel = pathSegments.length === 1
-  ? (REGION_LABELS[region] || region)
+  ? regionName(region)
   : pathSegments.length === 2
     ? countryName(pathSegments[1])
     : pathSegments[pathSegments.length - 1];

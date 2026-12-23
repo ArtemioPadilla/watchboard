@@ -8,6 +8,7 @@ import {
 } from '../../../lib/tracker-directory-utils';
 import { domainLabel, t, tf, trackerHref, type Locale, type TranslationKey } from '../../../i18n/translations';
 import { localizedHeadline } from '../../../lib/fallback-lang';
+import { clipAtWord } from '../../../lib/event-page';
 import { takeOpenLinkFocus } from './keyboard-open';
 import ViewModeToggle from './ViewModeToggle';
 import type { ViewMode } from './ViewModeToggle';
@@ -124,11 +125,7 @@ const TrackerRow = memo(function TrackerRow({
   // surfaces (broadcast lower-third, mobile carousel) have it ready.
   void detail;
   const { text: rawHeadline, lang: headlineLang } = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
-  const truncatedHeadline = rawHeadline
-    ? rawHeadline.length > 120
-      ? rawHeadline.slice(0, 120) + '…'
-      : rawHeadline
-    : null;
+  const truncatedHeadline = rawHeadline ? clipAtWord(rawHeadline, 120) : null;
 
   if (isActive) {
     return (

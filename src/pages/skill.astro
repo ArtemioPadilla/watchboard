@@ -170,7 +170,7 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
     </article>
 
     <div class="skill-cta">
-      <a class="skill-back" href={`${basePath}`}>&larr; Back to Watchboard</a>
+      <a class="skill-back wb-pill" href={`${basePath}`}>&larr; Back to Watchboard</a>
     </div>
 
     <footer class="platform-footer">
@@ -197,28 +197,11 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
     padding: 2rem 1.5rem 4rem;
   }
 
-  .skill-back {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    margin-bottom: 2rem;
-    transition: color 0.2s;
-  }
-  .skill-back:hover { color: var(--accent-blue); }
 
-  .skill-content h1 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin: 0 0 1rem;
-    line-height: 1.2;
-  }
+  .skill-content h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); color: var(--text-primary); margin: 0 0 1rem; }
 
   .skill-lead {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-muted);
     line-height: 1.7;
@@ -232,16 +215,10 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
   }
   section:last-of-type { border-bottom: none; }
 
-  h2 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin: 0 0 0.75rem;
-  }
+  h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 0 0 0.75rem; }
 
   h3 {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--text-secondary);
@@ -249,7 +226,7 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
   }
 
   p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-muted);
     line-height: 1.7;
@@ -262,24 +239,24 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
   pre {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
     overflow-x: auto;
     margin: 0.5rem 0;
   }
   pre code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.78rem;
     color: var(--text-primary);
     background: none;
     padding: 0;
   }
   code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.875em;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-mark);
     padding: 0.1em 0.3em;
     color: var(--text-primary);
   }
@@ -295,11 +272,8 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
   }
   .install-option { display: flex; flex-direction: column; gap: 0.3rem; }
   .install-label {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
 
   /* Example queries */
@@ -312,9 +286,9 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
   .example-item {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.6rem 0.85rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.95rem;
     color: var(--text-muted);
     font-style: italic;
@@ -333,7 +307,7 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
     gap: 0.75rem;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.55rem 0.85rem;
   }
   .tool-item code {
@@ -345,7 +319,7 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
     overflow-wrap: anywhere;
   }
   .tool-item span {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.9375rem;
     color: var(--text-muted);
   }
@@ -355,7 +329,7 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
   .api-table {
     width: 100%;
     border-collapse: collapse;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.9rem;
   }
   .api-table th {
@@ -365,8 +339,6 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
     color: var(--text-muted);
     font-weight: 600;
     font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
   .api-table td {
     padding: 0.5rem 0.75rem;
@@ -390,24 +362,23 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
     gap: 0.75rem;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.55rem 0.85rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.95rem;
     color: var(--text-muted);
   }
   .tier-badge {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.2em 0.5em;
-    border-radius: 4px;
+    border-radius: var(--radius-panel);
     white-space: nowrap;
   }
-  .tier-1 { background: #1a3a2a; color: #4ade80; }
-  .tier-2 { background: #1a2a3a; color: #60a5fa; }
-  .tier-3 { background: #2a2a1a; color: #facc15; }
-  .tier-4 { background: #2a1a1a; color: #f87171; }
+  .tier-1 { color: var(--tier-1); }
+  .tier-2 { color: var(--tier-2); }
+  .tier-3 { color: var(--tier-3); }
+  .tier-4 { color: var(--tier-4); }
 
   /* CTA / footer */
   .skill-cta {
@@ -421,7 +392,6 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
     padding: 1.5rem 0;
     border-top: 1px solid var(--border);
     text-align: center;
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
     display: flex;
@@ -438,7 +408,6 @@ python3 scripts/watchboard.py list --domain conflict</code></pre>
 
   @media (max-width: 640px) {
     .skill-page { padding: 1.5rem 1rem 3rem; }
-    .skill-content h1 { font-size: 1.6rem; }
     .example-grid { grid-template-columns: 1fr; }
     .tool-item { flex-direction: column; gap: 0.2rem; }
   }

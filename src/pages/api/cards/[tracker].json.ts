@@ -13,6 +13,7 @@
  */
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadAllTrackers } from '../../../lib/tracker-registry';
+import { clipAtWord } from '../../../lib/event-page';
 import { loadTrackerData } from '../../../lib/data';
 import type { TrackerCardDetail } from '../../../lib/tracker-directory-utils';
 import { firstLargeThumbnail } from '../../../lib/media-utils';
@@ -64,7 +65,7 @@ export const GET: APIRoute = ({ props }) => {
           source: image.source || bestSource.name,
           tier: bestSource.tier,
           eventTitle: evt.title,
-          eventDetail: evt.detail?.slice(0, 150),
+          eventDetail: evt.detail ? clipAtWord(evt.detail, 160) : undefined,
         });
       }
     }

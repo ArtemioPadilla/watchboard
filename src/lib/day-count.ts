@@ -150,6 +150,10 @@ export interface PeriodConfig {
   endDate?: string;
 }
 
+/** Past ten years "Day N" is no story's age: Ukraine's page starts in 882 and read "Day 418194". */
+export const DAY_COUNT_MAX = 3650;
+export const showsDayCount = (n: number | null | undefined): n is number => n != null && n >= 1 && n <= DAY_COUNT_MAX;
+
 /** Meta with `dayCount` and `dateline` computed for `now`; stored values are the fallback. */
 export function deriveMeta<M extends Pick<Meta, 'dayCount' | 'dateline' | 'lastUpdated'>>(
   meta: M,

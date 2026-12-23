@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { t, getPreferredLocale } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
+import { INVENTORY_COLORS } from '../../lib/metrics-colors';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
 import {
@@ -76,30 +77,12 @@ interface DayBucket {
 /* ── Constants ── */
 
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-const FONT_MONO = "'JetBrains Mono', monospace";
-/**
- * Red text that is legible on --accent-red-dim: --accent-red itself is 3.9:1
- * there, under the 4.5:1 AA minimum (A11Y-05). Same value as the mobile
- * story LIVE badge.
- */
-const RED_ON_DIM = '#ff7b6b';
 /** White on --accent-blue is 3.2:1; this blue gives 5.3:1 (A11Y-05). */
-const ACTIVE_BG = '#2471a3';
 const FONT_SERIF = "'Cormorant Garamond', serif";
 const FONT_SANS = "'DM Sans', sans-serif";
 const INVENTORY_KEYS: (keyof InventoryRow)[] = [
   'kpis', 'timeline', 'mapPoints', 'mapLines', 'claims', 'political', 'casualties', 'events',
 ];
-const INVENTORY_COLORS: Record<string, string> = {
-  kpis: '#3498db',
-  timeline: '#a86cc1',
-  mapPoints: '#2ecc71',
-  mapLines: '#1abc9c',
-  claims: '#f39c12',
-  political: '#e74c3c',
-  casualties: '#e67e22',
-  events: '#9b59b6',
-};
 
 /* ── Keyframes injected once ── */
 
@@ -270,10 +253,8 @@ function SystemStatusBanner({ summary }: { summary: SummaryStats }) {
       </div>
       {summary.lastRunIso && (
         <span style={{
-          fontFamily: FONT_MONO,
           fontSize: '0.75rem',
           color: 'var(--text-muted)',
-          letterSpacing: '0.03em',
         }}>
           {t('metrics.lastSuccessfulUpdate', locale)} {formatFullDate(summary.lastRunIso)}
         </span>
@@ -301,10 +282,7 @@ function KpiCard({ label, value, color, subtext }: {
       transition: 'background 0.2s',
     }}>
       <div style={{
-        fontFamily: FONT_MONO,
         fontSize: '0.75rem',
-        letterSpacing: '0.12em',
-        textTransform: 'uppercase' as const,
         color: 'var(--text-muted)',
         marginBottom: '0.5rem',
       }}>
@@ -400,10 +378,7 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
       marginBottom: '1.5rem',
     }}>
       <div style={{
-        fontFamily: FONT_MONO,
         fontSize: '0.75rem',
-        letterSpacing: '0.12em',
-        textTransform: 'uppercase' as const,
         color: 'var(--text-muted)',
         marginBottom: '1rem',
       }}>
@@ -459,7 +434,7 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
                   bottom: 'calc(100% + 8px)',
                   left: '50%',
                   transform: 'translateX(-50%)',
-                  background: '#1a1d28',
+                  background: 'var(--panel-solid)',
                   border: '1px solid var(--border-light)',
                   borderRadius: '6px',
                   padding: '6px 10px',
@@ -469,7 +444,6 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
                   animation: 'md-fadeSlideIn 0.15s ease',
                 }}>
                   <div style={{
-                    fontFamily: FONT_MONO,
                     fontSize: '0.75rem',
                     color: 'var(--text-primary)',
                     marginBottom: '2px',
@@ -479,7 +453,6 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
                     })}
                   </div>
                   <div style={{
-                    fontFamily: FONT_MONO,
                     fontSize: '0.75rem',
                     color: day.runs === 0
                       ? 'var(--text-muted)'
@@ -506,10 +479,10 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
         justifyContent: 'space-between',
         marginTop: '6px',
       }}>
-        <span style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           {new Date(days[0].date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
         </span>
-        <span style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           {t('metrics.today', locale)}
         </span>
       </div>
@@ -541,10 +514,7 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
   const thBase: React.CSSProperties = {
     textAlign: 'left',
     padding: '0.65rem 1rem',
-    fontFamily: FONT_MONO,
     fontSize: '0.75rem',
-    letterSpacing: '0.08em',
-    textTransform: 'uppercase',
     color: 'var(--text-muted)',
     borderBottom: '1px solid var(--border)',
     whiteSpace: 'nowrap',
@@ -552,7 +522,6 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
 
   const tdBase: React.CSSProperties = {
     padding: '0.65rem 1rem',
-    fontFamily: FONT_MONO,
     fontSize: '0.75rem',
     color: 'var(--text-primary)',
     borderBottom: '1px solid var(--border)',
@@ -569,10 +538,7 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
     }}>
       <div style={{
         padding: '1rem 1.25rem 0.75rem',
-        fontFamily: FONT_MONO,
         fontSize: '0.75rem',
-        letterSpacing: '0.12em',
-        textTransform: 'uppercase' as const,
         color: 'var(--text-muted)',
       }}>
         Per-Tracker Data Health
@@ -648,18 +614,9 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
                   </td>
                   <td style={{ ...tdBase, textAlign: 'center' }}>
                     <span style={{
-                      fontFamily: FONT_MONO,
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      letterSpacing: '0.06em',
-                      padding: '2px 8px',
-                      borderRadius: '3px',
-                      background: healthColor === 'var(--accent-green)'
-                        ? 'var(--accent-green-dim)'
-                        : healthColor === 'var(--accent-amber)'
-                          ? 'var(--accent-amber-dim)'
-                          : 'var(--accent-red-dim)',
-                      color: healthColor === 'var(--accent-red)' ? RED_ON_DIM : healthColor,
+                      color: healthColor,
                     }}>
                       {healthLabel}
                     </span>
@@ -689,7 +646,6 @@ function TrackerHealthTable({ latestRun }: { latestRun: MetricsRun | null }) {
               flexShrink: 0,
             }} />
             <span style={{
-              fontFamily: FONT_MONO,
               fontSize: '0.75rem',
               color: 'var(--text-muted)',
               textTransform: 'capitalize' as const,
@@ -718,13 +674,11 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
 
   // Determine badge style: SUCCESS, FAILURE, or FIXED (if fix agent was invoked and succeeded)
   let badgeLabel = isSuccess ? 'SUCCESS' : 'FAILURE';
-  let badgeBg = isSuccess ? 'var(--accent-green-dim)' : 'var(--accent-red-dim)';
-  let badgeColor = isSuccess ? 'var(--accent-green)' : RED_ON_DIM;
+  let badgeColor = isSuccess ? 'var(--accent-green)' : 'var(--accent-red)';
 
   // We can only know about fix-agent from the expanded run data
   if (run?.validation.fixAgentInvoked && run.validation.fixAgentResult === 'success') {
     badgeLabel = 'FIXED';
-    badgeBg = 'var(--accent-amber-dim)';
     badgeColor = 'var(--accent-amber)';
   }
 
@@ -757,7 +711,6 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
       >
         {/* Expand indicator */}
         <span style={{
-          fontFamily: FONT_MONO,
           fontSize: '0.75rem',
           color: 'var(--text-muted)',
           width: '12px',
@@ -772,7 +725,6 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
         {/* Date/time */}
         <div style={{ minWidth: '120px' }}>
           <div style={{
-            fontFamily: FONT_MONO,
             fontSize: '0.75rem',
             color: 'var(--text-primary)',
             lineHeight: 1.3,
@@ -780,7 +732,6 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
             {formatShortDate(entry.timestamp)}
           </div>
           <div style={{
-            fontFamily: FONT_MONO,
             fontSize: '0.75rem',
             color: 'var(--text-muted)',
             lineHeight: 1.3,
@@ -791,13 +742,8 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
 
         {/* Status badge */}
         <span style={{
-          fontFamily: FONT_MONO,
           fontSize: '0.75rem',
           fontWeight: 600,
-          letterSpacing: '0.06em',
-          padding: '3px 10px',
-          borderRadius: '3px',
-          background: badgeBg,
           color: badgeColor,
         }}>
           {badgeLabel}
@@ -806,24 +752,11 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
         {/* Pipeline badge */}
         {(() => {
           const pipeline = entry.pipeline ?? 'nightly';
-          const pipelineColors: Record<string, { bg: string; color: string }> = {
-            nightly: { bg: 'rgba(155, 89, 182, 0.15)', color: '#b98ce0' },
-            hourly: { bg: 'rgba(52, 152, 219, 0.15)', color: '#5dade2' },
-            seed: { bg: 'rgba(46, 204, 113, 0.15)', color: '#58d68d' },
-            init: { bg: 'rgba(243, 156, 18, 0.15)', color: '#f5b041' },
-          };
-          const style = pipelineColors[pipeline] ?? pipelineColors.nightly;
           return (
             <span style={{
-              fontFamily: FONT_MONO,
               fontSize: '0.75rem',
               fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase' as const,
-              padding: '2px 8px',
-              borderRadius: '3px',
-              background: style.bg,
-              color: style.color,
+              color: 'var(--text-secondary)',
             }}>
               {pipeline}
             </span>
@@ -832,10 +765,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
 
         {/* Trigger badge */}
         <span style={{
-          fontFamily: FONT_MONO,
           fontSize: '0.75rem',
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase' as const,
           padding: '2px 8px',
           borderRadius: '3px',
           border: '1px solid var(--border)',
@@ -851,7 +781,6 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
 
         {/* Tracker count */}
         <span style={{
-          fontFamily: FONT_MONO,
           fontSize: '0.75rem',
           color: 'var(--text-secondary)',
           padding: '2px 8px',
@@ -864,12 +793,9 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
         {/* Error count */}
         {entry.errorCount > 0 && (
           <span style={{
-            fontFamily: FONT_MONO,
             fontSize: '0.75rem',
             fontWeight: 600,
-            color: RED_ON_DIM,
-            padding: '2px 8px',
-            background: 'var(--accent-red-dim)',
+            color: 'var(--accent-red)',
             borderRadius: '4px',
           }}>
             {entry.errorCount} error{entry.errorCount > 1 ? 's' : ''}
@@ -920,10 +846,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
   const thStyle: React.CSSProperties = {
     textAlign: 'left',
     padding: '0.65rem 1rem',
-    fontFamily: FONT_MONO,
     fontSize: '0.75rem',
-    letterSpacing: '0.08em',
-    textTransform: 'uppercase',
     color: 'var(--text-muted)',
     borderBottom: '1px solid var(--border)',
     whiteSpace: 'nowrap',
@@ -931,7 +854,6 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
 
   const tdStyle: React.CSSProperties = {
     padding: '0.65rem 1rem',
-    fontFamily: FONT_MONO,
     fontSize: '0.75rem',
     color: 'var(--text-primary)',
     borderBottom: '1px solid var(--border)',
@@ -948,17 +870,13 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
         marginBottom: '1rem',
       }}>
         <span style={{
-          fontFamily: FONT_MONO,
           fontSize: '0.75rem',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase' as const,
           color: 'var(--text-muted)',
         }}>
           Resolved:
         </span>
         {run.trackersResolved.map(t => (
           <span key={t} style={{
-            fontFamily: FONT_MONO,
             fontSize: '0.75rem',
             padding: '2px 8px',
             borderRadius: '3px',
@@ -973,14 +891,10 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
         {/* Fix agent badge */}
         {run.validation.fixAgentInvoked && (
           <span style={{
-            fontFamily: FONT_MONO,
             fontSize: '0.75rem',
             fontWeight: 600,
-            letterSpacing: '0.05em',
-            textTransform: 'uppercase' as const,
             padding: '3px 10px',
             borderRadius: '3px',
-            background: 'var(--accent-amber-dim)',
             color: 'var(--accent-amber)',
             border: '1px solid var(--accent-amber)',
           }}>
@@ -1001,22 +915,17 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
             marginBottom: '0.5rem',
           }}>
             <span style={{
-              fontFamily: FONT_MONO,
               fontSize: '0.75rem',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase' as const,
               color: 'var(--accent-red)',
             }}>
               Validation Errors
             </span>
             <span style={{
-              fontFamily: FONT_MONO,
               fontSize: '0.75rem',
               fontWeight: 600,
               padding: '1px 6px',
               borderRadius: '3px',
-              background: 'var(--accent-red-dim)',
-              color: RED_ON_DIM,
+              color: 'var(--accent-red)',
             }}>
               {run.validation.errors.length}
             </span>
@@ -1066,10 +975,7 @@ function RunExpandedDetail({ run }: { run: MetricsRun }) {
       {inventoryEntries.length > 0 && (
         <div>
           <div style={{
-            fontFamily: FONT_MONO,
             fontSize: '0.75rem',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase' as const,
             color: 'var(--text-muted)',
             marginBottom: '0.5rem',
           }}>
@@ -1147,10 +1053,8 @@ export function runLogPage(total: number, page: number, size: number = RUN_LOG_P
 }
 
 const pagerButtonStyle = (disabled: boolean): React.CSSProperties => ({
-  fontFamily: FONT_MONO,
   fontSize: '0.75rem',
   fontWeight: 600,
-  letterSpacing: '0.08em',
   padding: '6px 12px',
   borderRadius: '6px',
   border: '1px solid var(--border)',
@@ -1188,10 +1092,7 @@ export function RunLog({ entries, expandedFile, loadedRuns, loadingFile, onToggl
     }}>
       <div style={{
         padding: '1rem 1.25rem 0',
-        fontFamily: FONT_MONO,
         fontSize: '0.75rem',
-        letterSpacing: '0.12em',
-        textTransform: 'uppercase' as const,
         color: 'var(--text-muted)',
         marginBottom: '0.75rem',
       }}>
@@ -1221,7 +1122,6 @@ export function RunLog({ entries, expandedFile, loadedRuns, loadingFile, onToggl
             gap: '0.75rem',
             padding: '0.75rem 1.25rem',
             borderTop: '1px solid var(--border)',
-            fontFamily: FONT_MONO,
             fontSize: '0.75rem',
             color: 'var(--text-muted)',
           }}
@@ -1299,16 +1199,12 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
         marginBottom: '0.75rem',
       }}>
         <span style={{
-          fontFamily: FONT_MONO,
           fontSize: '0.75rem',
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase' as const,
           color: 'var(--text-muted)',
         }}>
           Error Trend
         </span>
         <span style={{
-          fontFamily: FONT_MONO,
           fontSize: '0.75rem',
           // No extra opacity: --text-muted is already the lightest colour that
           // passes WCAG AA contrast, and axe failed /metrics/ on this label once
@@ -1390,7 +1286,6 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
           textAnchor="end"
           fill="var(--text-muted)"
           fontSize="12"
-          fontFamily={FONT_MONO}
         >
           {maxErrors}
         </text>
@@ -1400,7 +1295,6 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
           textAnchor="end"
           fill="var(--text-muted)"
           fontSize="12"
-          fontFamily={FONT_MONO}
         >
           0
         </text>
@@ -1412,7 +1306,6 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
           textAnchor="start"
           fill="var(--text-muted)"
           fontSize="12"
-          fontFamily={FONT_MONO}
         >
           {formatShortDate(recent[0].timestamp)}
         </text>
@@ -1422,7 +1315,6 @@ function ErrorTrendChart({ entries }: { entries: MetricsIndexEntry[] }) {
           textAnchor="end"
           fill="var(--text-muted)"
           fontSize="12"
-          fontFamily={FONT_MONO}
         >
           {formatShortDate(recent[recent.length - 1].timestamp)}
         </text>
@@ -1460,10 +1352,10 @@ function HealthStrip({ health }: { health: HealthStatus }) {
         display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center',
         padding: '0.6rem 1.25rem', marginBottom: '1rem',
         background: 'var(--bg-card)', border: '1px solid var(--border)', borderLeft: `3px solid ${color}`,
-        fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', color: 'var(--text-secondary)',
+        fontFamily: 'var(--font-text)', fontSize: '0.75rem', color: 'var(--text-secondary)',
       }}
     >
-      <span style={{ color, fontWeight: 700, letterSpacing: '0.08em' }}>
+      <span style={{ color, fontWeight: 700 }}>
         {health.healthy ? '● BUILD HEALTHY' : '● DIGEST GAPS'}
       </span>
       <span>Last build: {builtLabel}</span>
@@ -1703,17 +1595,15 @@ function MetricsDashboardInner() {
               key={key}
               onClick={() => setPipelineFilter(key)}
               style={{
-                fontFamily: FONT_MONO,
                 fontSize: '0.75rem',
                 fontWeight: 600,
-                letterSpacing: '0.08em',
                 padding: '6px 14px',
                 borderRadius: '6px',
                 border: 'none',
                 cursor: 'pointer',
-                transition: 'all 0.15s',
-                background: isActive ? ACTIVE_BG : 'transparent',
-                color: isActive ? '#fff' : 'var(--text-muted)',
+                transition: 'background-color 0.15s, color 0.15s',
+                background: isActive ? 'var(--selected-bg)' : 'transparent',
+                color: isActive ? 'var(--selected-text)' : 'var(--text-secondary)',
               }}
             >
               {label}

@@ -45,7 +45,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   <main id="main-content" class="social-page">
     <header class="social-header">
       <div class="social-title-row">
-        <span class="section-num">S</span>
         <h1 class="social-title" data-i18n data-es="Centro de mando social" data-fr="Centre de commande social" data-pt="Central de comando social">Social Command Center</h1>
       </div>
       <p class="social-subtitle" data-i18n data-es="Cola de redes sociales redactada por IA, con verificación de cifras por reglas, presupuesto de X y aprobación por lotes." data-fr="File de publications rédigée par IA, avec vérification des chiffres par règles, budget X et approbation par lots." data-pt="Fila de posts redigida por IA, com verificação de números por regras, orçamento do X e aprovação em lote.">AI-drafted social media queue with a rules-based figure check, X budget tracking, and batch approval.</p>
@@ -70,7 +69,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 <style>
   .social-page {
     min-height: 100vh;
-    background: var(--bg-primary, #0d1117);
+    background: var(--bg-primary);
     max-width: 1400px;
     margin: 0 auto;
     padding: 40px 20px 80px;
@@ -87,23 +86,9 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     margin-bottom: 8px;
   }
 
-  .section-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    background: var(--accent-blue);
-    color: #000;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
 
   .social-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-title);
     font-size: clamp(1.5rem, 5vw, 2rem);
     font-weight: 700;
     color: var(--text-primary);
@@ -114,19 +99,19 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     color: var(--text-secondary);
     font-size: 0.95rem;
     margin: 0;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
   }
   .platform-footer {
     text-align: center;
     padding: 24px;
     font-size: 12px;
-    color: var(--text-muted, #484f58);
+    color: var(--text-muted);
   }
   .platform-footer a {
-    color: var(--text-muted, #484f58);
+    color: var(--text-muted);
     text-decoration: none;
   }
   .platform-footer a:hover {
-    color: var(--accent-blue, #58a6ff);
+    color: var(--accent-blue);
   }
 </style>

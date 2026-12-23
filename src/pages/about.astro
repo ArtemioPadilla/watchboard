@@ -311,11 +311,11 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     color: var(--text-muted);
     text-decoration: none;
     font-size: 0.85rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     border: 1px solid var(--border);
     padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    transition: all 0.2s;
+    border-radius: var(--radius-panel);
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   }
   .about-back:hover {
     color: var(--text-primary);
@@ -323,27 +323,12 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     background: var(--bg-card);
   }
 
-  .about-content h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.5rem, 5vw, 2rem);
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 2rem;
-    letter-spacing: -0.02em;
-  }
+  .about-content h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); color: var(--text-primary); margin-bottom: 2rem; }
 
-  .about-content h2 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 2rem 0 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
+  .about-content h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2rem 0 0.75rem; }
 
   .about-content p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.75;
@@ -356,7 +341,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     margin: 0.75rem 0;
   }
   .about-content ul li {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.7;
@@ -375,13 +360,13 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   .about-content code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.875em;
     background: var(--bg-card);
     border: 1px solid var(--border);
     padding: 0.15rem 0.4rem;
-    border-radius: 3px;
-    color: var(--accent-amber);
+    border-radius: var(--radius-mark);
+    color: var(--text-primary);
   }
 
   .about-content a {
@@ -407,7 +392,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     align-items: flex-start;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
   }
   .step-number {
@@ -417,22 +402,21 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     min-width: 24px;
     height: 24px;
     background: var(--accent-blue);
-    color: #fff;
-    font-family: 'JetBrains Mono', monospace;
+    color: var(--selected-text);
     font-size: 0.75rem;
     font-weight: 700;
     border-radius: 50%;
     margin-top: 0.1rem;
   }
   .step-body strong {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-primary);
     display: block;
     margin-bottom: 0.2rem;
   }
   .step-body p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-muted);
     line-height: 1.6;
@@ -449,33 +433,30 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   .tier-item {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
     border-left: 3px solid var(--border);
   }
-  .tier-item.tier-1 { border-left-color: var(--tier-1, #4caf50); }
-  .tier-item.tier-2 { border-left-color: var(--tier-2, #2196f3); }
-  .tier-item.tier-3 { border-left-color: var(--tier-3, #ff9800); }
-  .tier-item.tier-4 { border-left-color: var(--tier-4, #f44336); }
+  .tier-item.tier-1 { border-left-color: var(--tier-1); }
+  .tier-item.tier-2 { border-left-color: var(--tier-2); }
+  .tier-item.tier-3 { border-left-color: var(--tier-3); }
+  .tier-item.tier-4 { border-left-color: var(--tier-4); }
 
   .tier-label {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
     color: var(--text-muted);
   }
   .tier-item strong {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.95rem;
     color: var(--text-primary);
   }
   .tier-item span {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.875rem;
     color: var(--text-muted);
     line-height: 1.5;
@@ -494,7 +475,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     align-items: flex-start;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
   }
   .dist-icon {
@@ -505,14 +486,14 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
   .dist-body { min-width: 0; overflow-wrap: anywhere; }
   .dist-body strong {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-primary);
     display: block;
     margin-bottom: 0.2rem;
   }
   .dist-body p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-muted);
     line-height: 1.6;
@@ -529,19 +510,18 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   .credit-item {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
   }
   .credit-item strong {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.95rem;
     color: var(--text-primary);
   }
   .credit-item span {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.875rem;
     color: var(--text-muted);
   }
@@ -555,7 +535,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 
   @media (max-width: 640px) {
     .about-page { padding: 1.5rem 1rem 3rem; }
-    .about-content h1 { font-size: 1.6rem; }
     .credits-grid { grid-template-columns: 1fr; }
     .tier-grid { grid-template-columns: 1fr; }
     .pipeline-step { padding: 0.6rem 0.75rem; }
@@ -566,7 +545,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     padding: 1.5rem 0;
     border-top: 1px solid var(--border);
     text-align: center;
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
     display: flex;

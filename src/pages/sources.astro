@@ -91,14 +91,15 @@ const fmtTtl = (ms: number) => ms >= 3_600_000 ? `${Math.round(ms / 3_600_000)} 
 </BaseLayout>
 
 <style>
+  .sources-page h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.75rem; }
+  .sources-page h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2rem 0 0.5rem; }
   .sources-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); }
   .sources-intro, .sources-note { color: var(--text-muted); font-size: 1rem; }
   .sources-table-wrap { overflow-x: auto; margin: 0.5rem 0 2rem; }
-  .sources-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; }
+  .sources-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
   .sources-table th, .sources-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  .sources-table th { color: var(--accent-amber); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
+  .sources-table th { color: var(--text-secondary); font-weight: 500; }
   .sources-table a { color: var(--accent-blue); text-decoration: none; }
   .sources-subhead { font-size: 0.95rem; color: var(--text-secondary); margin: 0 0 0.5rem; }
-  .sources-country-table tr.row-overdue { background: rgba(243, 156, 18, 0.08); }
-  .sources-country-table .freshness-indicator { display: inline-block; }
+  .sources-country-table .freshness-indicator { display: inline-block; padding: 0; border: 0; }
 </style>

@@ -10,7 +10,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { LatencyFile, StageStat } from '../../../lib/latency';
 
-export const FONT_MONO = "'JetBrains Mono', monospace";
 const FONT_SERIF = "'Cormorant Garamond', serif";
 
 export interface AudienceRowLite {
@@ -89,7 +88,7 @@ export function Panel({ title, subtitle, children, testId }: { title: string; su
 }
 
 export const cell: CSSProperties = { padding: '6px 10px', borderBottom: '1px solid var(--border)', fontSize: '0.78rem', textAlign: 'left' };
-export const num: CSSProperties = { ...cell, fontFamily: FONT_MONO, textAlign: 'right' };
+export const num: CSSProperties = { ...cell, textAlign: 'right' };
 
 /* ── Latency (O-01) ── */
 
@@ -130,7 +129,7 @@ export function LatencyPanel({ data, now = new Date() }: { data: LatencyFile | n
                   <td style={num}>{formatMinutes(s.p50Min)}</td>
                   <td style={num}>{formatMinutes(s.p90Min)}</td>
                   <td style={num}>{s.sloP50Min != null ? `${formatMinutes(s.sloP50Min)} / ${formatMinutes(s.sloP90Min ?? null)}` : '—'}</td>
-                  <td style={{ ...cell, color: st.color, fontFamily: FONT_MONO }}>{st.icon} {st.label}</td>
+                  <td style={{ ...cell, color: st.color }}>{st.icon} {st.label}</td>
                 </tr>
               );
             })}
@@ -140,7 +139,7 @@ export function LatencyPanel({ data, now = new Date() }: { data: LatencyFile | n
               <td style={num}>{data.lead.p50Min == null ? '—' : `${data.lead.p50Min > 0 ? '+' : ''}${formatMinutes(Math.abs(data.lead.p50Min))}${data.lead.p50Min < 0 ? ' behind' : ''}`}</td>
               <td style={num}>{data.lead.p90Min == null ? '—' : `${data.lead.p90Min > 0 ? '+' : ''}${formatMinutes(Math.abs(data.lead.p90Min))}${data.lead.p90Min < 0 ? ' behind' : ''}`}</td>
               <td style={num}>—</td>
-              <td style={{ ...cell, fontFamily: FONT_MONO }}>{data.lead.ahead} of {data.lead.n} ahead</td>
+              <td style={{ ...cell }}>{data.lead.ahead} of {data.lead.n} ahead</td>
             </tr>
           </tbody>
         </table>
@@ -190,12 +189,12 @@ function MiniLine({ rows, k, label }: { rows: AudienceRowLite[]; k: SeriesKey; l
             onMouseEnter={() => setHover(j)} onMouseLeave={() => setHover(null)} />
         ))}
       </svg>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
         <span>{pts[0].date.slice(5)}: {pts[0].v.toLocaleString('en-US')}</span>
         <span>{pts[pts.length - 1].date.slice(5)}: {pts[pts.length - 1].v.toLocaleString('en-US')}</span>
       </div>
       {h && (
-        <div style={{ position: 'absolute', top: -4, right: 0, fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-secondary)', background: 'var(--bg-card)', padding: '0 4px' }}>
+        <div style={{ position: 'absolute', top: -4, right: 0, fontSize: '0.75rem', color: 'var(--text-secondary)', background: 'var(--bg-card)', padding: '0 4px' }}>
           {h.date}: {h.v}
         </div>
       )}
@@ -228,7 +227,7 @@ export function AudiencePanel({ data, visits7d = null }: { data: AudienceFileLit
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1px', background: 'var(--border)', marginBottom: '1rem' }}>
         {tiles.map(([label, value, sub]) => (
           <div key={label} style={{ background: 'var(--bg-card)', padding: '0.75rem' }}>
-            <div style={{ fontFamily: FONT_MONO, fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{label}</div>
             <div style={{ fontFamily: FONT_SERIF, fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
             {sub && <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{sub}</div>}
           </div>
@@ -269,11 +268,11 @@ export function AudiencePanel({ data, visits7d = null }: { data: AudienceFileLit
 /* ── Quota (AI-07) ── */
 
 const QUOTA_STYLE: Record<QuotaReadingLite['level'], { label: string; color: string; icon: string }> = {
-  unknown: { label: 'UNKNOWN', color: 'var(--text-muted)', icon: '○' },
+  unknown: { label: 'Unknown', color: 'var(--text-muted)', icon: '○' },
   ok: { label: 'OK', color: 'var(--accent-green)', icon: '●' },
-  warn: { label: 'WARNING ≥ 85%', color: 'var(--accent-amber)', icon: '▲' },
-  critical: { label: 'CRITICAL ≥ 95% — slow trackers skipped', color: 'var(--accent-red)', icon: '■' },
-  rejected: { label: 'CUT OFF', color: 'var(--accent-red)', icon: '■' },
+  warn: { label: 'Warning, 85% or more', color: 'var(--accent-amber)', icon: '▲' },
+  critical: { label: 'Critical, 95% or more: slow trackers skipped', color: 'var(--accent-red)', icon: '■' },
+  rejected: { label: 'Cut off', color: 'var(--accent-red)', icon: '■' },
 };
 
 export function QuotaStrip({ data }: { data: QuotaFileLite | null }) {
@@ -283,11 +282,11 @@ export function QuotaStrip({ data }: { data: QuotaFileLite | null }) {
   const pct = r.utilization != null ? `${Math.round(r.utilization * 100)}%` : r.level === 'ok' ? 'below 75% (no figure reported)' : 'no figure';
   return (
     <div data-testid="quota-strip" style={{
-      display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center', padding: '0.6rem 1.25rem', marginBottom: '1rem',
+      display: 'flex', flexWrap: 'wrap', gap: '0.35rem 1.25rem', alignItems: 'center', padding: '0.6rem 1.25rem', marginBottom: '1rem',
       background: 'var(--bg-card)', border: '1px solid var(--border)', borderLeft: `3px solid ${st.color}`,
-      fontFamily: FONT_MONO, fontSize: '0.75rem', color: 'var(--text-secondary)',
+      fontSize: '0.75rem', color: 'var(--text-secondary)',
     }}>
-      <span style={{ color: st.color, fontWeight: 700, letterSpacing: '0.08em' }}>{st.icon} CLAUDE QUOTA {st.label}</span>
+      <span style={{ color: st.color, fontWeight: 700 }}>{st.icon} Claude quota: {st.label}</span>
       <span>{pct}{r.rateLimitType ? ` of ${r.rateLimitType}` : ''}</span>
       {r.resetsAt && <span>resets {r.resetsAt.slice(0, 16).replace('T', ' ')} UTC</span>}
       <span>read {r.observedAt.slice(0, 16).replace('T', ' ')} UTC</span>

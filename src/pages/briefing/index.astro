@@ -100,8 +100,8 @@ const collectionPageSchema = {
 
       <!-- Header -->
       <header class="index-header">
-        <div class="index-label" data-i18n data-es="ARCHIVO DE INTELIGENCIA" data-fr="ARCHIVES DU RENSEIGNEMENT" data-pt="ARQUIVO DE INTELIGÊNCIA">INTELLIGENCE ARCHIVE</div>
-        <h1 class="index-title" data-i18n data-es="Informes diarios" data-fr="Briefings quotidiens" data-pt="Briefings diários">Daily Briefings</h1>
+        <div class="index-label" data-i18n data-es="Archivo" data-fr="Archives" data-pt="Arquivo">Archive</div>
+        <h1 class="index-title" data-i18n data-es="Informes diarios" data-fr="Briefings quotidiens" data-pt="Briefings diários">Daily briefings</h1>
         <p class="index-desc" data-i18n data-es="Resúmenes cruzados de trackers agregados cada día en todos los trackers activos de Watchboard. Cada informe enlaza a permalinks de eventos individuales con atribución completa de fuentes." data-fr="Résumés inter-trackers agrégés chaque jour sur tous les trackers actifs de Watchboard. Chaque briefing renvoie aux permaliens des événements individuels avec attribution complète des sources." data-pt="Resumos cruzados de rastreadores agregados diariamente em todos os rastreadores ativos do Watchboard. Cada briefing liga a permalinks de eventos individuais com atribuição completa de fontes.">
           Cross-tracker summaries aggregated each day across all active Watchboard trackers.
           Each briefing links to individual event permalinks with full source attribution.
@@ -122,7 +122,7 @@ const collectionPageSchema = {
             <li class="briefing-entry">
               <a href={`${basePath}briefing/${entry.date}/`} class="entry-link">
                 <div class="entry-left">
-                  <span class="entry-date-mono">{entry.date}</span>
+                  <span class="entry-date-iso">{entry.date}</span>
                   <span class="entry-date-human">{formatDateDisplay(entry.date)}</span>
                 </div>
                 <div class="entry-right">
@@ -164,26 +164,17 @@ const collectionPageSchema = {
   .index-header {
     margin-bottom: 2rem;
   }
-  .index-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--accent-red);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
+  .index-label { margin-bottom: 0.4rem; font-size: var(--size-note); color: var(--text-secondary); }
   .index-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-title);
     font-size: clamp(1.6rem, 5vw, 2.2rem);
     font-weight: 700;
     color: var(--text-primary);
-    letter-spacing: -0.02em;
     line-height: 1.1;
     margin-bottom: 0.75rem;
   }
   .index-desc {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.7;
@@ -191,12 +182,11 @@ const collectionPageSchema = {
     margin-bottom: 0.5rem;
   }
   .index-count {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.875rem;
     color: var(--text-muted);
   }
   .count-num {
-    font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
     color: var(--text-primary);
   }
@@ -240,14 +230,12 @@ const collectionPageSchema = {
     flex: 1;
     min-width: 0;
   }
-  .entry-date-mono {
-    font-family: 'JetBrains Mono', monospace;
+  .entry-date-iso {
     font-size: 0.75rem;
     color: var(--text-muted);
-    letter-spacing: 0.04em;
   }
   .entry-date-human {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-primary);
     white-space: nowrap;
@@ -269,18 +257,17 @@ const collectionPageSchema = {
     gap: 0.25rem;
   }
   .stat-val {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--text-primary);
   }
   .stat-lbl {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.75rem;
     color: var(--text-muted);
   }
   .entry-sep {
-    color: var(--border-light);
+    color: var(--text-secondary);
     font-size: 0.75rem;
   }
   .entry-arrow {
@@ -303,7 +290,7 @@ const collectionPageSchema = {
     background: var(--bg-card);
   }
   .empty-state p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-muted);
   }
@@ -318,14 +305,14 @@ const collectionPageSchema = {
     border-top: 1px solid var(--border);
   }
   .footer-link {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.82rem;
     color: var(--text-muted);
     text-decoration: none;
     border: 1px solid var(--border);
     padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    transition: all 0.15s;
+    border-radius: var(--radius-panel);
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
   }
   .footer-link:hover {
     color: var(--text-primary);

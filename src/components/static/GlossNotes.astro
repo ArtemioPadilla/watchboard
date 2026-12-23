@@ -19,11 +19,11 @@ const { parts } = Astro.props;
     margin: 0 auto;
     padding: 0.75rem 1rem;
     border: 1px solid var(--border-light);
-    border-radius: 10px;
+    border-radius: var(--radius-panel);
     background: var(--bg-card);
     color: var(--text-primary);
-    font: 400 1rem/1.5 'DM Sans', sans-serif;
-    box-shadow: 0 8px 28px rgb(0 0 0 / 0.5);
+    font: 400 1rem/1.5 var(--font-text);
+    box-shadow: var(--shadow-panel);
   }
   .gloss-note strong { font-weight: 600; }
   .gloss-note p { margin: 0; color: var(--text-secondary); }

@@ -127,7 +127,7 @@ const NodePanel = forwardRef<HTMLHeadingElement, Props>(function NodePanel({ fil
                 <span className="gx-event-title" lang={en}>{e.ti}</span>
               )}
               {e.a && (
-                <button type="button" className="gx-arc-btn" onClick={() => onOpenArc(e.a!)}>
+                <button type="button" className="gx-arc-btn wb-pill" onClick={() => onOpenArc(e.a!)}>
                   {xs('inArc', locale)}<span className="sr-only">: {e.ti}</span>
                 </button>
               )}

@@ -106,9 +106,9 @@ const typeColors: Record<string, string> = {
   military: 'var(--accent-red)',
   diplomatic: 'var(--accent-blue)',
   humanitarian: 'var(--accent-amber)',
-  political: 'var(--accent-purple, #a78bfa)',
+  political: 'var(--accent-purple)',
   economic: 'var(--accent-green)',
-  cyber: 'var(--accent-purple, #a78bfa)',
+  cyber: 'var(--accent-purple)',
   nuclear: 'var(--accent-red)',
   infrastructure: 'var(--accent-amber)',
   disaster: 'var(--accent-red)',
@@ -446,7 +446,7 @@ const pageDescription = eventMetaDescription(event.detail);
 </script>
 
 <style>
-  .event-page { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; font-family: 'DM Sans', sans-serif; }
+  .event-page { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; font-family: var(--font-text); }
 
   .breadcrumbs ol {
     display: flex;
@@ -455,14 +455,14 @@ const pageDescription = eventMetaDescription(event.detail);
     list-style: none;
     padding: 0;
     margin: 0 0 1.5rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.8rem;
     color: var(--text-muted);
   }
   .breadcrumbs li:not(:last-child)::after {
     content: '/';
     margin-left: 0.4rem;
-    color: var(--border-light);
+    color: var(--text-secondary);
   }
   .breadcrumbs a {
     color: var(--text-muted);
@@ -485,24 +485,23 @@ const pageDescription = eventMetaDescription(event.detail);
   .event-header { margin-bottom: 1.25rem; }
   .event-badges { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
   .type-badge, .confidence-badge {
-    display: inline-flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.04em; padding: 0.2rem 0.55rem; border-radius: 3px;
+    display: inline-flex; align-items: center; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: var(--radius-mark);
     border: 1px solid var(--badge-color); color: var(--badge-color); background: color-mix(in srgb, var(--badge-color) 8%, transparent);
   }
-  .event-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 700; color: var(--text-primary); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 0.75rem; text-wrap: balance; }
+  .event-title { font-family: var(--font-title); font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 700; color: var(--text-primary); line-height: 1.2; margin: 0 0 0.75rem; text-wrap: balance; }
   .event-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.875rem; color: var(--text-muted); }
   .event-date { color: var(--text-secondary); font-weight: 500; }
-  .meta-separator { color: var(--border-light); }
+  .meta-separator { color: var(--text-secondary); }
   .event-tracker { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .event-provenance { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--text-muted); }
 
   .event-detail { margin-bottom: 1.75rem; }
   .event-detail p { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--text-primary); }
 
-  .block-heading { font-size: 1.0625rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.6rem; }
+  .block-heading { font: 600 var(--size-title)/1.25 var(--font-title); color: var(--text-primary); margin: 0 0 0.6rem; }
 
   .event-why { margin: 0 0 1.75rem; padding: 0.9rem 1.1rem; background: var(--bg-card); border-radius: 8px; }
-  .event-why h2 { margin: 0 0 0.35rem; font-size: 0.9375rem; font-weight: 600; color: var(--accent-amber); }
+  .event-why h2 { margin: 0 0 0.35rem; font: 600 var(--size-title)/1.25 var(--font-title); color: var(--text-primary); }
   .event-why p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--text-primary); }
 
   .event-how { margin-bottom: 2rem; }
@@ -527,8 +526,8 @@ const pageDescription = eventMetaDescription(event.detail);
     padding: 0.45rem 0.65rem;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 5px;
-    font-family: 'DM Sans', sans-serif;
+    border-radius: var(--radius-panel);
+    font-family: var(--font-text);
     font-size: 0.875rem;
   }
   .source-item a {
@@ -544,11 +543,10 @@ const pageDescription = eventMetaDescription(event.detail);
     color: var(--text-secondary);
   }
   .tier-badge {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.12rem 0.35rem;
-    border-radius: 3px;
+    border-radius: var(--radius-mark);
     flex-shrink: 0;
   }
   .tier-badge.t1 {
@@ -616,7 +614,7 @@ const pageDescription = eventMetaDescription(event.detail);
 
   .event-cite summary { cursor: pointer; font-size: 0.875rem; min-height: 24px; line-height: 24px; color: var(--text-secondary); }
   .event-cite p { margin: 0.5rem 0; font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
-  .event-cite button { min-height: 32px; padding: 0 0.9rem; border-radius: 6px; border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 0.8125rem; cursor: pointer; }
+  .event-cite button { min-height: 32px; padding: 0 0.9rem; border-radius: var(--radius-panel); border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 0.8125rem; cursor: pointer; }
 
   .event-media, .event-more-about { margin-bottom: 2rem; }
   .media-grid {
@@ -628,7 +626,7 @@ const pageDescription = eventMetaDescription(event.detail);
     margin: 0;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     overflow: hidden;
   }
   .media-item img {
@@ -640,7 +638,7 @@ const pageDescription = eventMetaDescription(event.detail);
   }
   .media-item figcaption {
     padding: 0.5rem 0.75rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.8rem;
     color: var(--text-muted);
     line-height: 1.5;
@@ -657,7 +655,7 @@ const pageDescription = eventMetaDescription(event.detail);
     padding: 1.5rem;
     color: var(--text-secondary);
     text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.85rem;
     transition: color 0.2s;
   }
@@ -679,7 +677,7 @@ const pageDescription = eventMetaDescription(event.detail);
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 4px;
+    border-radius: var(--radius-panel);
   }
   .video-poster-play {
     position: absolute;
@@ -687,20 +685,16 @@ const pageDescription = eventMetaDescription(event.detail);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: var(--text-primary);
     font-size: 3rem;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
-    background: rgba(0,0,0,0.18);
-    border-radius: 4px;
-    transition: background 0.15s;
+    background: var(--scrim);
+    border-radius: var(--radius-panel);
   }
-  .video-poster:hover .video-poster-play {
-    background: rgba(0,0,0,0.4);
-  }
+  .video-poster:hover .video-poster-play { color: var(--accent-amber); }
 
   #coverage { scroll-margin-top: 5rem; }
   .event-cta { margin: 1.5rem 0 0; }
-  .cta-button { display: inline-flex; align-items: center; padding: 0.6rem 1.1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+  .cta-button { display: inline-flex; align-items: center; padding: 0.6rem 1.1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-panel); color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
   .cta-button:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
   /* Sticky dashboard bar (phones only) */

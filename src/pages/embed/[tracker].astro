@@ -17,6 +17,7 @@
  * with no policy at all. scripts/csp-hashes.ts rewrites it like every other.
  */
 import { loadAllTrackers } from '../../lib/tracker-registry';
+import { showsDayCount } from '../../lib/day-count';
 import { loadTrackerData } from '../../lib/data';
 import type { TrackerConfig } from '../../lib/tracker-config';
 import { EMBED_CSP, EMBED_FRESHNESS_LABELS, EMBED_FRESH_HOURS, EMBED_RECENT_HOURS, embedFreshness } from '../../lib/embed';
@@ -71,13 +72,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const dashboardUrl = `${basePath}${config.slug}/`;
 const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
 
-// KPI color map (matches Watchboard theme)
-const kpiColors: Record<string, string> = {
-  red: '#e74c3c',
-  amber: '#f39c12',
-  blue: '#3498db',
-  green: '#2ecc71',
-};
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -89,17 +83,24 @@ const kpiColors: Record<string, string> = {
   <title>{config.shortName} — Watchboard Embed</title>
   <style set:html={`:root{--accent:${accentColor}}`}></style>
   <style is:inline>
+    /* The site's own face, only the Latin half (39 KB, cached with the site's). */
+    @font-face {
+      font-family: 'DM Sans';
+      font-weight: 300 700;
+      font-display: swap;
+      src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+    }
+
     /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     /* ── Dark theme (default) ── */
     :root {
-      --bg: #0a0a0f;
-      --card-bg: #12121a;
-      --border: #1e1e2e;
-      --text-primary: #e0e0e6;
-      --text-secondary: #8888a0;
-      --text-muted: #555566;
+      --bg: #0a0b0e;
+      --card-bg: #12141a;
+      --border: #2a2d3a;
+      --text-primary: #e8e9ed;
+      --text-secondary: #9498a8;
     }
 
     /* ── Light theme ── */
@@ -109,11 +110,10 @@ const kpiColors: Record<string, string> = {
       --border: #d0d0d8;
       --text-primary: #1a1a2e;
       --text-secondary: #555566;
-      --text-muted: #8888a0;
     }
 
     body {
-      font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-family: 'DM Sans', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text-primary);
       min-height: 100vh;
@@ -167,49 +167,35 @@ const kpiColors: Record<string, string> = {
     }
 
     .embed-name {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      letter-spacing: 0.02em;
     }
 
     .embed-day-count {
       font-size: 12px;
       color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       margin-top: 2px;
     }
 
     /* ── Freshness badge ── */
     .embed-badge {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 3px;
-      letter-spacing: 0.08em;
       flex-shrink: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
-    .badge-fresh {
-      background: rgba(46, 204, 113, 0.15);
-      color: #2ecc71;
-      border: 1px solid rgba(46, 204, 113, 0.3);
-    }
-
-    .badge-recent {
-      background: rgba(243, 156, 18, 0.15);
-      color: #f39c12;
-      border: 1px solid rgba(243, 156, 18, 0.3);
-    }
-
-    .badge-stale {
-      background: rgba(136, 136, 160, 0.15);
-      color: #8888a0;
-      border: 1px solid rgba(136, 136, 160, 0.3);
+    .badge-fresh::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 5px;
+      border-radius: 50%;
+      background: #2ecc71;
     }
 
     /* ── KPI strip ── */
@@ -230,7 +216,6 @@ const kpiColors: Record<string, string> = {
     .embed-kpi-value {
       font-size: 14px;
       font-weight: 700;
-      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -238,9 +223,7 @@ const kpiColors: Record<string, string> = {
 
     .embed-kpi-label {
       font-size: 12px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      color: var(--text-secondary);
       margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
@@ -258,7 +241,6 @@ const kpiColors: Record<string, string> = {
       font-size: 12px;
       color: var(--accent);
       text-decoration: none;
-      letter-spacing: 0.04em;
       font-weight: 600;
       transition: opacity 0.15s;
     }
@@ -269,8 +251,7 @@ const kpiColors: Record<string, string> = {
 
     .embed-ai-label {
       font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
+      color: var(--text-secondary);
       text-decoration: none;
       margin-top: -6px;
     }
@@ -281,9 +262,7 @@ const kpiColors: Record<string, string> = {
 
     .embed-wb-mark {
       font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      color: var(--text-secondary);
     }
   </style>
   <script is:inline>
@@ -296,7 +275,7 @@ const kpiColors: Record<string, string> = {
       {config.icon && <span class="embed-icon">{config.icon}</span>}
       <div class="embed-title-group">
         <div class="embed-name">{config.shortName}</div>
-        <div class="embed-day-count"><span data-i18n data-es="Día" data-fr="Jour" data-pt="Dia">Day</span> {dayCount}</div>
+        {showsDayCount(dayCount) && <div class="embed-day-count"><span data-i18n data-es="Día" data-fr="Jour" data-pt="Dia">Day</span> {dayCount}</div>}
       </div>
       <span class={`embed-badge badge-${freshness}`} data-updated={lastUpdated}>{L.en[freshness]}</span>
     </div>
@@ -305,7 +284,7 @@ const kpiColors: Record<string, string> = {
       <div class="embed-kpis">
         {topKpis.map(kpi => (
           <div class="embed-kpi">
-            <div class="embed-kpi-value" style={`color: ${kpiColors[kpi.color] || kpiColors.blue}`}>
+            <div class="embed-kpi-value">
               {kpi.value}
             </div>
             <div class="embed-kpi-label">{kpi.label}</div>
@@ -320,7 +299,7 @@ const kpiColors: Record<string, string> = {
         data-href-es={localizedDashboard('es')} data-href-fr={localizedDashboard('fr')} data-href-pt={localizedDashboard('pt')}>
         Open on Watchboard &#8594;
       </a>
-      <span class="embed-wb-mark">WB</span>
+      <span class="embed-wb-mark">Watchboard</span>
     </div>
 
     <a class="embed-ai-label" data-ai-label href={methodologyPath('en', basePath)} target="_blank" rel="noopener" data-i18n

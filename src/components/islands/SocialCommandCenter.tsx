@@ -109,21 +109,21 @@ interface Props {
 /* ── Constants ── */
 
 const VERDICT_COLORS: Record<Verdict, string> = {
-  PUBLISH: '#3fb950',
-  REVIEW: '#d29922',
-  HOLD: '#8b949e',
-  KILL: '#f85149',
+  PUBLISH: 'var(--accent-green)',
+  REVIEW: 'var(--accent-amber)',
+  HOLD: 'var(--text-secondary)',
+  KILL: 'var(--accent-red)',
 };
 
 const TYPE_COLORS: Record<TweetType, string> = {
-  digest: '#58a6ff',
-  breaking: '#f85149',
-  thread: '#a371f7',
-  data_viz: '#3fb950',
-  contested: '#f778ba',
-  stale_data: '#d29922',
-  escalation: '#ff7b72',
-  cross_tracker: '#79c0ff',
+  digest: 'var(--accent-blue)',
+  breaking: 'var(--accent-red)',
+  thread: 'var(--accent-purple)',
+  data_viz: 'var(--accent-green)',
+  contested: 'var(--accent-purple)',
+  stale_data: 'var(--accent-amber)',
+  escalation: 'var(--accent-red)',
+  cross_tracker: 'var(--accent-blue)',
 };
 
 const FC_ICONS: Record<FactCheckStatus, string> = {
@@ -134,10 +134,10 @@ const FC_ICONS: Record<FactCheckStatus, string> = {
 };
 
 const FC_COLORS: Record<FactCheckStatus, string> = {
-  verified: '#3fb950',
-  warning: '#d29922',
-  unverifiable: '#8b949e',
-  failed: '#f85149',
+  verified: 'var(--accent-green)',
+  warning: 'var(--accent-amber)',
+  unverifiable: 'var(--text-secondary)',
+  failed: 'var(--accent-red)',
 };
 
 const STATUS_FILTERS: Array<{ key: string; labelKey: TranslationKey }> = [
@@ -250,7 +250,7 @@ function highlightTweetText(text: string): JSX.Element[] {
 
 function XLogoSvg({ size = 18 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="#e7e9ea">
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="var(--text-primary)">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   );
@@ -260,7 +260,7 @@ function VerifiedBadgeSvg() {
   return (
     <svg viewBox="0 0 22 22" width={18} height={18} className="scc-x-verified">
       <path
-        fill="#1d9bf0"
+        fill="var(--accent-blue)"
         d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.607-.274 1.264-.144 1.897.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.706 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"
       />
     </svg>
@@ -277,32 +277,13 @@ const TABS: Array<{ id: TabId; labelKey: TranslationKey }> = [
   { id: 'queue', labelKey: 'social.tabQueue' },
 ];
 
-/* ── Tracker colors ── */
-
-const TRACKER_COLORS: Record<string, string> = {
-  'iran-conflict': '#e74c3c',
-  'ukraine-war': '#f1c40f',
-  'gaza-war': '#e67e22',
-  'israel-palestine': '#e67e22',
-  'october-7-attack': '#e67e22',
-  'sudan-conflict': '#9b59b6',
-  'artemis-2': '#3498db',
-  'uap-disclosure': '#6c3483',
-  'ice-history': '#2980b9',
-  'sinaloa-cartel-war': '#c0392b',
-};
-
-function trackerColor(slug: string): string {
-  return TRACKER_COLORS[slug] ?? '#58a6ff';
-}
-
 function trackerLabel(slug: string): string {
   return slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
 /* ── Mini sparkline (inline SVG) ── */
 
-function MiniBar({ data, color = '#58a6ff', width = 120, height = 32 }: { data: number[]; color?: string; width?: number; height?: number }) {
+function MiniBar({ data, color = 'var(--accent-blue)', width = 120, height = 32 }: { data: number[]; color?: string; width?: number; height?: number }) {
   if (data.length === 0) return null;
   const max = Math.max(...data, 1);
   const barW = Math.max(2, (width - (data.length - 1) * 2) / data.length);
@@ -709,7 +690,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
         <span>{t('social.budget', locale)} <b>${budget?.monthlyTarget.toFixed(2) ?? '—'}</b>/mo</span>
         <span>{t('social.spent', locale)} <b>${budget?.spent.toFixed(2) ?? '—'}</b></span>
         <div className="scc-cost-meter">
-          <div className="scc-cost-fill" style={{ width: `${budgetPercent}%`, background: budgetPercent > 90 ? '#f85149' : undefined }} />
+          <div className="scc-cost-fill" style={{ width: `${budgetPercent}%`, background: budgetPercent > 90 ? 'var(--accent-red)' : undefined }} />
         </div>
         <span>{t('social.remaining', locale)} <b>${budget?.remaining.toFixed(2) ?? '—'}</b></span>
         <span>{t('social.tweets', locale)} <b>{budget?.tweetsPosted ?? 0}</b></span>
@@ -717,8 +698,8 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
         <div className="scc-auth-area">
           {ghToken ? (
             <>
-              <span className="scc-auth-badge authenticated">{t('social.authenticated', locale)}</span>
-              <button className="scc-auth-btn logout" onClick={handleLogout}>{t('social.logOut', locale)}</button>
+              <span className="scc-note">{t('social.authenticated', locale)}</span>
+              <button className="wb-pill" onClick={handleLogout}>{t('social.logOut', locale)}</button>
             </>
           ) : showTokenInput ? (
             <form
@@ -734,34 +715,34 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
                 autoFocus
                 autoComplete="off"
                 style={{
-                  background: 'var(--bg-card, #161b22)',
-                  border: '1px solid var(--border, #30363d)',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border)',
                   borderRadius: 6,
-                  color: 'var(--text-primary, #e6edf3)',
+                  color: 'var(--text-primary)',
                   fontSize: '0.75rem',
                   padding: '4px 8px',
                   width: 220,
                 }}
               />
-              <button type="submit" className="scc-auth-btn login" disabled={!tokenDraft.trim() || tokenChecking}>
+              <button type="submit" className="wb-pill" disabled={!tokenDraft.trim() || tokenChecking}>
                 {tokenChecking ? t('social.checkingToken', locale) : 'OK'}
               </button>
               <button
                 type="button"
-                className="scc-auth-btn logout"
+                className="wb-pill"
                 onClick={() => { setShowTokenInput(false); setTokenDraft(''); }}
               >
                 ✕
               </button>
             </form>
           ) : (
-            <button className="scc-auth-btn login" onClick={() => setShowTokenInput(true)}>{t('social.authenticate', locale)}</button>
+            <button className="wb-pill" onClick={() => setShowTokenInput(true)}>{t('social.authenticate', locale)}</button>
           )}
         </div>
       </div>
       {(showTokenInput || tokenError) && !ghToken && (
-        <div className="scc-token-help" role={tokenError ? 'alert' : undefined} style={{ fontSize: '0.75rem', color: 'var(--text-secondary, #8b949e)', margin: '4px 0 8px' }}>
-          {tokenError && <div style={{ color: '#f85149' }}>{t('social.patInvalid', locale)} {tokenError}</div>}
+        <div className="scc-token-help" role={tokenError ? 'alert' : undefined} style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '4px 0 8px' }}>
+          {tokenError && <div style={{ color: 'var(--accent-red)' }}>{t('social.patInvalid', locale)} {tokenError}</div>}
           <div>{t('social.patHelp', locale)}</div>
         </div>
       )}
@@ -769,10 +750,10 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
       {/* Tabs */}
       <div className="scc-tabs">
         {TABS.map(tab => (
-          <button key={tab.id} className={`scc-tab${activeTab === tab.id ? ' active' : ''}`} onClick={() => setActiveTab(tab.id)}>
+          <button key={tab.id} className={`scc-tab${activeTab === tab.id ? ' active' : ''}`} aria-current={activeTab === tab.id ? 'true' : undefined} onClick={() => setActiveTab(tab.id)}>
             {t(tab.labelKey, locale)}
-            {tab.id === 'activity' && <span className="scc-tab-count">{history.length}</span>}
-            {tab.id === 'queue' && <span className="scc-tab-count">{queue.length}</span>}
+            {tab.id === 'activity' && <span className="wb-count">{history.length}</span>}
+            {tab.id === 'queue' && <span className="wb-count">{queue.length}</span>}
           </button>
         ))}
       </div>
@@ -789,12 +770,12 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
             </div>
             <div className="scc-stat-card">
               <div className="scc-stat-label">{t('social.projectedMonthly', locale)}</div>
-              <div className="scc-stat-value" style={{ color: stats.projectedCost > (budget?.monthlyTarget ?? 1) ? '#f85149' : '#3fb950' }}>{stats.projectedMonthly}</div>
+              <div className="scc-stat-value" style={{ color: stats.projectedCost > (budget?.monthlyTarget ?? 1) ? 'var(--accent-red)' : 'var(--accent-green)' }}>{stats.projectedMonthly}</div>
               <div className="scc-stat-sub">~${stats.projectedCost.toFixed(2)} {t('social.cost', locale)}</div>
             </div>
             <div className="scc-stat-card">
               <div className="scc-stat-label">{t('social.dailyCapToday', locale)}</div>
-              <div className="scc-stat-value">{stats.todayBreaking}<span style={{ color: '#484f58', fontSize: '0.75rem' }}>/4</span></div>
+              <div className="scc-stat-value">{stats.todayBreaking}<span style={{ color: 'var(--text-secondary)', fontSize: '0.75rem' }}>/4</span></div>
               <div className="scc-stat-sub">{t('social.breakingTweets', locale)}</div>
             </div>
             <div className="scc-stat-card">
@@ -821,10 +802,10 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
               <div className="scc-breakdown-list">
                 {stats.trackerRanked.slice(0, 8).map(([slug, count]) => (
                   <div key={slug} className="scc-breakdown-row">
-                    <span className="scc-breakdown-dot" style={{ background: trackerColor(slug) }} />
+                    <span className="scc-breakdown-dot" style={{ background: 'var(--accent-blue)' }} />
                     <span className="scc-breakdown-label">{trackerLabel(slug)}</span>
                     <span className="scc-breakdown-bar-wrap">
-                      <span className="scc-breakdown-bar" style={{ width: `${(count / Math.max(...stats.trackerRanked.map(r => r[1]), 1)) * 100}%`, background: trackerColor(slug) }} />
+                      <span className="scc-breakdown-bar" style={{ width: `${(count / Math.max(...stats.trackerRanked.map(r => r[1]), 1)) * 100}%`, background: 'var(--accent-blue)' }} />
                     </span>
                     <span className="scc-breakdown-count">{count}</span>
                   </div>
@@ -838,10 +819,10 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
               <div className="scc-breakdown-list">
                 {Object.entries(stats.byType).sort((a, b) => b[1] - a[1]).map(([type, count]) => (
                   <div key={type} className="scc-breakdown-row">
-                    <span className="scc-breakdown-dot" style={{ background: TYPE_COLORS[type as TweetType] ?? '#8b949e' }} />
+                    <span className="scc-breakdown-dot" style={{ background: TYPE_COLORS[type as TweetType] ?? 'var(--text-secondary)' }} />
                     <span className="scc-breakdown-label">{type.replace('_', ' ')}</span>
                     <span className="scc-breakdown-bar-wrap">
-                      <span className="scc-breakdown-bar" style={{ width: `${(count / Math.max(...Object.values(stats.byType), 1)) * 100}%`, background: TYPE_COLORS[type as TweetType] ?? '#8b949e' }} />
+                      <span className="scc-breakdown-bar" style={{ width: `${(count / Math.max(...Object.values(stats.byType), 1)) * 100}%`, background: TYPE_COLORS[type as TweetType] ?? 'var(--text-secondary)' }} />
                     </span>
                     <span className="scc-breakdown-count">{count}</span>
                   </div>
@@ -890,25 +871,25 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
             </label>
             <div className="scc-filter-sep" />
             {STATUS_FILTERS.map((f) => (
-              <button key={f.key} className={`scc-fbtn${statusFilter === f.key ? ' active' : ''}`} onClick={() => setStatusFilter(f.key)}>{t(f.labelKey, locale)}</button>
+              <button key={f.key} className="wb-pill" aria-pressed={statusFilter === f.key} onClick={() => setStatusFilter(f.key)}>{t(f.labelKey, locale)}</button>
             ))}
             <div className="scc-filter-sep" />
             {TYPE_FILTERS.map((f) => (
-              <button key={f.key} className={`scc-fbtn${typeFilter === f.key ? ' active' : ''}`} onClick={() => setTypeFilter(f.key)}>{t(f.labelKey, locale)}</button>
+              <button key={f.key} className="wb-pill" aria-pressed={typeFilter === f.key} onClick={() => setTypeFilter(f.key)}>{t(f.labelKey, locale)}</button>
             ))}
             {languages.length > 1 && (
               <>
                 <div className="scc-filter-sep" />
-                <button className={`scc-fbtn${langFilter === 'all' ? ' active' : ''}`} onClick={() => setLangFilter('all')}>{t('social.allLangs', locale)}</button>
+                <button className="wb-pill" aria-pressed={langFilter === 'all'} onClick={() => setLangFilter('all')}>{t('social.allLangs', locale)}</button>
                 {languages.map((lang) => (
-                  <button key={lang} className={`scc-fbtn${langFilter === lang ? ' active' : ''}`} onClick={() => setLangFilter(lang)}>{lang.toUpperCase()}</button>
+                  <button key={lang} className="wb-pill" aria-pressed={langFilter === lang} onClick={() => setLangFilter(lang)}>{lang.toUpperCase()}</button>
                 ))}
               </>
             )}
           </div>
 
           {ghToken && !isEditableQueueDate(queueDate, new Date()) && (
-            <div className="scc-readonly-note" style={{ fontSize: '0.75rem', color: 'var(--text-secondary, #8b949e)', margin: '4px 0' }}>
+            <div className="scc-readonly-note" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '4px 0' }}>
               {t('social.pastQueueReadOnly', locale)}
             </div>
           )}
@@ -944,7 +925,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
           {/* Bottom bar */}
           <div className="scc-bottom">
             <div className="scc-bottom-left">
-              <button className="scc-fbtn" onClick={selectAll} style={{ fontSize: '12px' }}>
+              <button className="wb-pill" onClick={selectAll} style={{ fontSize: '12px' }}>
                 {filteredQueue.length > 0 && filteredQueue.every((e) => selected.has(e.id)) ? t('social.deselectAll', locale) : t('social.selectAll', locale)}
               </button>
               <span><b>{selected.size}</b> {t('social.selected', locale)}</span>
@@ -952,10 +933,10 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
               {budget && <span>{t('social.after', locale)} <b>${Math.max(0, budget.remaining - selectedCost).toFixed(3)}</b> {t('social.remainingSub', locale)}</span>}
             </div>
             <div className="scc-bottom-right">
-              <button className="scc-batch-btn" disabled={selected.size === 0 || !canWrite || batchSaving} title={!ghToken ? t('social.authToEnable', locale) : !canWrite ? t('social.pastQueueReadOnly', locale) : undefined} onClick={handleBatchApprove}>
+              <button className="wb-pill" disabled={selected.size === 0 || !canWrite || batchSaving} title={!ghToken ? t('social.authToEnable', locale) : !canWrite ? t('social.pastQueueReadOnly', locale) : undefined} onClick={handleBatchApprove}>
                 {batchSaving ? t('social.saving', locale) : `${t('social.batchApprove', locale)} (${selected.size})`}
               </button>
-              <button className="scc-batch-btn scc-publish-btn" disabled={!ghToken || publishing || queue.filter(e => e.status === 'approved' || e.status === 'auto_approved').length === 0} title={!ghToken ? t('social.authToEnable', locale) : undefined} onClick={handlePublishNow}>
+              <button className="wb-pill wb-pill--main" disabled={!ghToken || publishing || queue.filter(e => e.status === 'approved' || e.status === 'auto_approved').length === 0} title={!ghToken ? t('social.authToEnable', locale) : undefined} onClick={handlePublishNow}>
                 {publishing ? t('social.triggering', locale) : `${t('social.publishNow', locale)} (${queue.filter(e => e.status === 'approved' || e.status === 'auto_approved').length})`}
               </button>
             </div>
@@ -978,16 +959,15 @@ function postUrl(id: string | null | undefined): string | null {
 }
 
 function ActivityRow({ entry, expanded, onToggle }: { entry: HistoryEntry; expanded: boolean; onToggle: () => void }) {
-  const typeColor = TYPE_COLORS[entry.type] ?? '#8b949e';
-  const tColor = trackerColor(entry.tracker);
+  const typeColor = TYPE_COLORS[entry.type] ?? 'var(--text-secondary)';
   const time = entry.publishedAt ? new Date(entry.publishedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : entry.date;
   const tweetUrl = postUrl(entry.tweetId);
 
   return (
     <div className="scc-activity-row" onClick={onToggle}>
       <div className="scc-activity-meta">
-        <span className="scc-type-badge" style={{ background: `${typeColor}22`, color: typeColor }}>{entry.type.replace('_', ' ')}</span>
-        <span className="scc-tracker-badge" style={{ background: `${tColor}22`, color: tColor }}>{trackerLabel(entry.tracker)}</span>
+        <span className="scc-type-badge" style={{ color: typeColor }}>{entry.type.replace('_', ' ')}</span>
+        <span className="scc-tracker-badge">{trackerLabel(entry.tracker)}</span>
         <span className="scc-activity-time">{time}</span>
         <span className="scc-activity-cost">${entry.cost.toFixed(3)}</span>
         {tweetUrl && <a href={tweetUrl} target="_blank" rel="noopener noreferrer" className="scc-activity-link" onClick={e => e.stopPropagation()}>↗</a>}
@@ -1034,8 +1014,8 @@ function QueueCard({
     : judgeMethod === 'template' ? 'social.templateJudge' : 'social.selfAssessment';
   const figureTotal = entry.judge.factChecks.length;
   const figuresFound = entry.judge.factChecks.filter((fc) => fc.status === 'verified').length;
-  const typeColor = TYPE_COLORS[entry.type] ?? '#8b949e';
-  const verdictColor = VERDICT_COLORS[verdict] ?? '#8b949e';
+  const typeColor = TYPE_COLORS[entry.type] ?? 'var(--text-secondary)';
+  const verdictColor = VERDICT_COLORS[verdict] ?? 'var(--text-secondary)';
   const trackerDisplay = entry.tracker.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
   return (
@@ -1053,7 +1033,7 @@ function QueueCard({
           />
           <span
             className="scc-type-badge"
-            style={{ background: `${typeColor}22`, color: typeColor }}
+            style={{ color: typeColor }}
           >
             {entry.type.replace('_', ' ')}
           </span>
@@ -1068,7 +1048,7 @@ function QueueCard({
 
         {/* Publishing is by rules: say why one did not go out. */}
         {(entry.dropReason || entry.droppedOn?.bluesky) && (
-          <div className="scc-drop-reason" data-status={entry.status} style={{ fontSize: '0.75rem', color: '#8b949e' }}>
+          <div className="scc-drop-reason" data-status={entry.status} style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
             {entry.status} — {entry.dropReason ?? entry.droppedOn?.bluesky}
           </div>
         )}
@@ -1083,7 +1063,7 @@ function QueueCard({
           ) : <span />}
           <span
             className="scc-verdict-badge"
-            style={{ background: `${verdictColor}22`, color: verdictColor }}
+            style={{ color: verdictColor }}
           >
             {verdict}
           </span>
@@ -1125,7 +1105,7 @@ function QueueCard({
         {/* Action buttons */}
         <div className="scc-actions">
           <button
-            className="scc-action-btn approve"
+            className="wb-pill"
             disabled={!isAuthenticated || isSaving}
             title={!isAuthenticated ? t('social.authToEnable', locale) : undefined}
             onClick={onApprove}
@@ -1133,7 +1113,7 @@ function QueueCard({
             {isSaving ? t('social.saving', locale) : t('social.approve', locale)}
           </button>
           <button
-            className="scc-action-btn edit"
+            className="wb-pill"
             disabled={!isAuthenticated || isSaving}
             title={!isAuthenticated ? t('social.authToEnable', locale) : undefined}
             onClick={onEdit}
@@ -1141,7 +1121,7 @@ function QueueCard({
             {t('social.edit', locale)}
           </button>
           <button
-            className="scc-action-btn reject"
+            className="wb-pill"
             disabled={!isAuthenticated || isSaving}
             title={!isAuthenticated ? t('social.authToEnable', locale) : undefined}
             onClick={onReject}
@@ -1216,25 +1196,25 @@ function QueueCard({
             {/* Engagement bar (placeholder) */}
             <div className="scc-x-engage">
               <span>
-                <svg viewBox="0 0 24 24" width={16} height={16} fill="#71767b">
+                <svg viewBox="0 0 24 24" width={16} height={16} fill="var(--text-secondary)">
                   <path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.25-.893 4.41-2.481 6L12 24l-7.77-7.87C2.644 14.41 1.751 12.25 1.751 10zm8.005-6c-3.317 0-6.005 2.69-6.005 6 0 1.66.644 3.24 1.812 4.42L12 20.89l6.437-6.47C19.556 13.24 20.2 11.66 20.2 10.13c0-3.39-2.744-6.13-6.129-6.13H9.756z" />
                 </svg>
                 —
               </span>
               <span>
-                <svg viewBox="0 0 24 24" width={16} height={16} fill="#71767b">
+                <svg viewBox="0 0 24 24" width={16} height={16} fill="var(--text-secondary)">
                   <path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z" />
                 </svg>
                 —
               </span>
               <span>
-                <svg viewBox="0 0 24 24" width={16} height={16} fill="#71767b">
+                <svg viewBox="0 0 24 24" width={16} height={16} fill="var(--text-secondary)">
                   <path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21v-5.5h2V21H4z" />
                 </svg>
                 —
               </span>
               <span>
-                <svg viewBox="0 0 24 24" width={16} height={16} fill="#71767b">
+                <svg viewBox="0 0 24 24" width={16} height={16} fill="var(--text-secondary)">
                   <path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z" />
                 </svg>
               </span>

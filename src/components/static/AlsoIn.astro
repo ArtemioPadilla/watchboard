@@ -44,18 +44,16 @@ const rows = entries.map((e) => ({ ...e, link: eventLink({ tracker: e.tracker, i
 <style>
   .also-in { margin: 0 0 2rem; }
   .also-in-heading {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--text-muted);
     margin: 0 0 0.25rem;
     padding-bottom: 0.4rem;
     border-bottom: 1px solid var(--border);
   }
   .also-in-note {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.75rem;
     color: var(--text-muted);
     margin: 0.4rem 0 0.6rem;
@@ -76,25 +74,22 @@ const rows = entries.map((e) => ({ ...e, link: eventLink({ tracker: e.tracker, i
     padding: 0.45rem 0.65rem;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 5px;
-    font-family: 'DM Sans', sans-serif;
+    border-radius: var(--radius-panel);
+    font-family: var(--font-text);
     font-size: 0.82rem;
   }
   .also-in-tracker {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
-    text-transform: uppercase;
     color: var(--text-secondary);
   }
   .also-in-date {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
   }
   a.also-in-link { color: var(--accent-blue); text-decoration: none; }
   a.also-in-link:hover { text-decoration: underline; }
   span.also-in-link { color: var(--text-secondary); }
-  .graph-explore-link { margin: 0.5rem 0 0; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; }
+  .graph-explore-link { margin: 0.5rem 0 0; font-family: var(--font-text); font-size: 0.78rem; }
   .graph-explore-link a { color: var(--accent-blue); }
   @media (max-width: 600px) {
     .also-in-item { grid-template-columns: auto 1fr; }

@@ -15,7 +15,7 @@ const text = locale === 'es'
 ---
 
 <button
-  class="share-btn"
+  class="share-btn wb-pill"
   data-share-url={url}
   data-share-title={title}
   data-share-copied={text.copied}
@@ -62,31 +62,11 @@ const text = locale === 'es'
 </script>
 
 <style>
-  .share-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 0.35rem 0.7rem;
-    color: var(--text-muted);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-  }
-  .share-btn:hover {
-    border-color: var(--border-light);
-    color: var(--text-secondary);
-  }
   .share-btn.copied {
     border-color: var(--accent-green);
     color: var(--accent-green);
   }
   .share-toast {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--accent-green);
     margin-left: 0.3rem;

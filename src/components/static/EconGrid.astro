@@ -65,7 +65,7 @@ const { first, rest } = fold(econ.map((e) => ({
   .econ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 2rem; }
   .econ-card { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 0 1.15rem; border-top: 1px solid var(--border); }
   .econ-label { margin: 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; color: var(--text-secondary); }
-  .econ-value { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--text-primary); overflow-wrap: anywhere; }
+  .econ-value { font-family: var(--font-title); font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--text-primary); overflow-wrap: anywhere; }
   .econ-change { font-size: 0.9375rem; line-height: 1.45; color: var(--text-primary); }
   .econ-source { font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); }
   .row-date.old { color: var(--accent-amber); }

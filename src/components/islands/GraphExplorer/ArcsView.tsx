@@ -127,7 +127,7 @@ export default function ArcsView({ arcs, failed, file, selected, locale, basePat
             ))}
           </ul>
           {list.length > shown && (
-            <button type="button" className="gx-more" onClick={() => setShown((n) => n + PAGE)}>{xs('showMore', locale)}</button>
+            <button type="button" className="gx-more wb-pill" onClick={() => setShown((n) => n + PAGE)}>{xs('showMore', locale)}</button>
           )}
         </div>
       )}

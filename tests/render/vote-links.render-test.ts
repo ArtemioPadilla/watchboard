@@ -62,7 +62,7 @@ describe('/vote/ (T-b, T-c)', () => {
     });
     const html = await render(Vote, '/vote/');
     expect(html).toContain('3 / 10');
-    expect(html).toMatch(/<a class="vote-btn" href="https:\/\/github\.com\/ArtemioPadilla\/watchboard\/issues\/601"[^>]*data-vote-slug="ecuador"/);
+    expect(html).toMatch(/<a class="vote-btn[^"]*" href="https:\/\/github\.com\/ArtemioPadilla\/watchboard\/issues\/601"[^>]*data-vote-slug="ecuador"/);
     // Every other candidate still opens a pre-filled issue carrying its marker.
     const newIssueLinks = html.match(/issues\/new\?labels=tracker-vote&amp;title=[^"]+vote-slug%3A%20[a-z-]+/g) ?? [];
     expect(newIssueLinks.length).toBe(VOTE_CANDIDATES.length - 1);
@@ -71,7 +71,7 @@ describe('/vote/ (T-b, T-c)', () => {
   it('with an empty tally every button opens a new issue', async () => {
     withTally({ lastUpdated: '', totalVotes: 0, threshold: 10, candidates: [] });
     const html = await render(Vote, '/vote/');
-    expect((html.match(/class="vote-btn"/g) ?? []).length).toBe(VOTE_CANDIDATES.length);
-    expect(html).not.toMatch(/vote-btn" href="https:\/\/github\.com\/[^"]+\/issues\/\d/);
+    expect((html.match(/class="vote-btn[ "]/g) ?? []).length).toBe(VOTE_CANDIDATES.length);
+    expect(html).not.toMatch(/vote-btn[^"]*" href="https:\/\/github\.com\/[^"]+\/issues\/\d/);
   });
 });

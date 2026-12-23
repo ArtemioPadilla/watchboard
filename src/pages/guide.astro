@@ -13,7 +13,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 
       <article class="guide-content">
         <div class="guide-header">
-          <div class="guide-badge">25 MIN SETUP</div>
+          <div class="guide-badge">25 minutes to set up</div>
           <h1>Build Your Own Tracker</h1>
           <p class="guide-subtitle">
             Any ongoing topic — a conflict, a political crisis, an environmental event, a historical case —
@@ -37,7 +37,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
             populated, the tracker publishes itself.
           </p>
           <div class="info-box">
-            <span class="info-label">AUTO-DISCOVERY</span>
+            <span class="info-label">Found automatically</span>
             Any directory added to <code>trackers/</code> is automatically picked up by
             <code>getStaticPaths()</code> in the dynamic routes. No manual registration needed.
           </div>
@@ -267,14 +267,14 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
       <div class="guide-cta">
         <p class="cta-text">Have a topic in mind? Open a tracker request on GitHub.</p>
         <a
-          class="cta-button"
+          class="wb-pill wb-pill--main"
           href="https://github.com/ArtemioPadilla/watchboard/issues/new?template=tracker-request.yml"
           target="_blank"
           rel="noopener noreferrer"
         >
           Request a Tracker
         </a>
-        <a class="guide-back" href={`${basePath}`}>&larr; Back to Watchboard</a>
+        <a class="guide-back wb-pill" href={`${basePath}`}>&larr; Back to Watchboard</a>
       </div>
 
       <footer class="platform-footer">
@@ -304,54 +304,18 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   /* ── Back link ── */
-  .guide-back {
-    display: inline-block;
-    margin-bottom: 2rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-family: 'DM Sans', sans-serif;
-    border: 1px solid var(--border);
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-  .guide-back:hover {
-    color: var(--text-primary);
-    border-color: var(--border-light);
-    background: var(--bg-card);
-  }
 
   /* ── Page header ── */
   .guide-header {
     margin-bottom: 2.5rem;
   }
 
-  .guide-badge {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--accent-green);
-    background: var(--accent-green-dim);
-    border: 1px solid rgba(46, 204, 113, 0.25);
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-  }
+  .guide-badge { margin-bottom: 0.75rem; font-size: var(--size-note); color: var(--text-secondary); }
 
-  .guide-content h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.5rem, 5vw, 2rem);
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.02em;
-  }
+  .guide-content h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); color: var(--text-primary); margin-bottom: 0.75rem; }
 
   .guide-subtitle {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1.05rem;
     color: var(--text-secondary);
     line-height: 1.7;
@@ -360,18 +324,10 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   /* ── Section headings and body text ── */
-  .guide-content h2 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 2rem 0 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
+  .guide-content h2 { font: 600 var(--size-title)/1.2 var(--font-title); color: var(--text-primary); margin: 2rem 0 0.75rem; }
 
   .guide-content p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.75;
@@ -379,13 +335,13 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   .guide-content code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.875em;
     background: var(--bg-card);
     border: 1px solid var(--border);
     padding: 0.15rem 0.4rem;
-    border-radius: 3px;
-    color: var(--accent-amber);
+    border-radius: var(--radius-mark);
+    color: var(--text-primary);
   }
 
   /* ── Info box ── */
@@ -393,29 +349,27 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent-blue);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.65;
     margin: 1rem 0 1.25rem;
   }
   .info-box code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.875em;
-    background: rgba(52, 152, 219, 0.1);
-    border: 1px solid rgba(52, 152, 219, 0.2);
+    background: var(--fill-soft);
+    border: 1px solid var(--border-light);
     padding: 0.1rem 0.35rem;
-    border-radius: 3px;
-    color: var(--accent-blue);
+    border-radius: var(--radius-mark);
+    color: var(--text-primary);
   }
   .info-label {
     display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
     color: var(--accent-blue);
     margin-bottom: 0.4rem;
   }
@@ -434,7 +388,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     align-items: flex-start;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
   }
 
@@ -445,8 +399,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     min-width: 26px;
     height: 26px;
     background: var(--accent-blue);
-    color: #fff;
-    font-family: 'JetBrains Mono', monospace;
+    color: var(--selected-text);
     font-size: 0.75rem;
     font-weight: 700;
     border-radius: 50%;
@@ -457,7 +410,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   .step-body { min-width: 0; overflow-wrap: anywhere; }
 
   .step-body strong {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-primary);
     display: block;
@@ -465,7 +418,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   .step-body p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-muted);
     line-height: 1.6;
@@ -473,13 +426,13 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   .step-body code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-code);
     font-size: 0.875em;
     background: var(--bg-secondary);
     border: 1px solid var(--border);
     padding: 0.1rem 0.35rem;
-    border-radius: 3px;
-    color: var(--accent-amber);
+    border-radius: var(--radius-mark);
+    color: var(--text-primary);
   }
 
   /* ── Feature grid ── */
@@ -493,7 +446,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   .feature-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 1rem;
     display: flex;
     flex-direction: column;
@@ -510,10 +463,9 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     justify-content: center;
     width: 32px;
     height: 32px;
-    background: var(--accent-blue-dim);
-    border: 1px solid rgba(52, 152, 219, 0.2);
-    border-radius: 6px;
-    font-family: 'JetBrains Mono', monospace;
+    background: var(--fill-soft);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-panel);
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--accent-blue);
@@ -521,13 +473,13 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   .feature-card strong {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-primary);
   }
 
   .feature-card span {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 0.9375rem;
     color: var(--text-muted);
     line-height: 1.55;
@@ -541,7 +493,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   .guide-content ul li {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.7;
@@ -576,31 +528,12 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   .cta-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 1rem;
     color: var(--text-secondary);
     margin: 0;
   }
 
-  .cta-button {
-    display: inline-block;
-    background: var(--accent-blue);
-    color: #fff;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.55rem 1.2rem;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.1s;
-  }
-  .cta-button:hover {
-    background: #2980b9;
-    transform: translateY(-1px);
-  }
-  .cta-button:active {
-    transform: translateY(0);
-  }
 
   /* ── Platform footer ── */
   .platform-footer {
@@ -608,7 +541,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     padding: 1.5rem 0;
     border-top: 1px solid var(--border);
     text-align: center;
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
     display: flex;
@@ -628,7 +560,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   /* ── Responsive ── */
   @media (max-width: 640px) {
     .guide-page { padding: 1.5rem 1rem 3rem; }
-    .guide-content h1 { font-size: 1.6rem; }
     .feature-grid { grid-template-columns: 1fr 1fr; }
     .step-item { padding: 0.6rem 0.75rem; }
   }

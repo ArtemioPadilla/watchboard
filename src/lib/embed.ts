@@ -36,7 +36,7 @@ export interface EmbedOptions {
 /**
  * Freshness thresholds, in hours since `meta.lastUpdated`. The widget computes
  * the badge again in the reader's browser with the same numbers, because the
- * page is static: a badge computed only at build time says FRESH for as long
+ * page is static: a badge computed only at build time says "Up to date" for as long
  * as the site goes without a rebuild (it once went 16 days).
  */
 export const EMBED_FRESH_HOURS = 24;
@@ -55,10 +55,10 @@ export function embedFreshness(updatedAt: string, now: Date = new Date()): Embed
 
 /** Badge text per state and language. Index order matches the inline script in the widget. */
 export const EMBED_FRESHNESS_LABELS: Readonly<Record<EmbedLang, Readonly<Record<EmbedFreshness, string>>>> = {
-  en: { fresh: 'FRESH', recent: 'RECENT', stale: 'STALE' },
-  es: { fresh: 'FRESCO', recent: 'RECIENTE', stale: 'DESACTUALIZADO' },
-  fr: { fresh: 'FRAIS', recent: 'RÉCENT', stale: 'OBSOLÈTE' },
-  pt: { fresh: 'FRESCO', recent: 'RECENTE', stale: 'DESATUALIZADO' },
+  en: { fresh: 'Up to date', recent: 'Recent', stale: 'Out of date' },
+  es: { fresh: 'Al día', recent: 'Reciente', stale: 'Desactualizado' },
+  fr: { fresh: 'À jour', recent: 'Récent', stale: 'Pas à jour' },
+  pt: { fresh: 'Em dia', recent: 'Recente', stale: 'Desatualizado' },
 };
 
 function escapeAttr(s: string): string {

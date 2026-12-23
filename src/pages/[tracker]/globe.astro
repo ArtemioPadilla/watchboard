@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { showsDayCount } from '../../lib/day-count';
 import CesiumGlobeLoader from '../../components/islands/CesiumGlobe/CesiumGlobeLoader';
 import { loadTrackerData } from '../../lib/data';
 import { loadAllTrackers } from '../../lib/tracker-registry';
@@ -84,15 +85,10 @@ const missionUrl = data.missionTrajectory ? `${basePath}api/mission/${config.slu
 
   {/* Read by installPageAnalytics() (src/lib/analytics.ts). */}
   <div hidden data-view="globe_opened" data-tracker-slug={config.slug}></div>
-  <script define:vars={{ startDate: config.startDate ?? null, serverDayCount: meta.dayCount ?? null, trackerSlug: config.slug }}>
+  <script define:vars={{ dayCount: showsDayCount(meta.dayCount) ? meta.dayCount : null, trackerSlug: config.slug }}>
     // Day count for mini-HUD
-    if (startDate) {
-      const el = document.getElementById('globe-day-count');
-      if (el) {
-        const days = serverDayCount ?? Math.floor((Date.now() - new Date(startDate).getTime()) / 86400000);
-        el.textContent = `Day ${days.toLocaleString()}`;
-      }
-    }
+    const count = document.getElementById('globe-day-count');
+    if (count && dayCount) count.textContent = `Day ${dayCount.toLocaleString()}`;
 
     // Gesture hint — show once per tracker on mobile
     if (window.innerWidth <= 768) {

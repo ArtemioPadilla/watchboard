@@ -8,7 +8,7 @@
  */
 import type { CSSProperties } from 'react';
 import type { SocialEngagementFile, SocialEngagementRow, SocialPostRef } from '../../../lib/schemas';
-import { Panel, cell, num, FONT_MONO, isStale } from './ObservabilityPanels';
+import { Panel, cell, num, isStale } from './ObservabilityPanels';
 
 type Channel = SocialEngagementRow['channel'];
 
@@ -92,7 +92,7 @@ export function safeHref(url: string): string | null {
 
 const link: CSSProperties = { color: 'var(--accent-blue)', textDecoration: 'underline' };
 const caption: CSSProperties = { textAlign: 'left', fontSize: '0.75rem', color: 'var(--text-muted)', paddingBottom: '0.4rem' };
-const rowHead: CSSProperties = { ...cell, fontFamily: FONT_MONO, fontWeight: 400 };
+const rowHead: CSSProperties = { ...cell, fontWeight: 400 };
 
 function PostLine({ label, post, ties }: { label: string; post: SocialPostRef | null; ties?: number }) {
   if (!post) return <li><strong>{label}:</strong> no post had any interaction.</li>;
@@ -154,7 +154,7 @@ export function SocialEngagementPanel({ data, now = new Date() }: { data: Social
                 <td style={num}>{fmtRate(c.cur?.interactionsPerPost)}</td>
                 <td style={num}>{c.prev ? c.prev.posts : c.prevNotRecorded ? '—' : 0}</td>
                 <td style={num}>{fmtRate(c.prev?.interactionsPerPost)}</td>
-                <td style={{ ...cell, fontFamily: FONT_MONO }}>{rateChange(c)}</td>
+                <td style={{ ...cell }}>{rateChange(c)}</td>
               </tr>
             ))}
           </tbody>

@@ -39,13 +39,13 @@ const links = languageLinks({ pathname: Astro.url.pathname, basePath: base.endsW
     align-items: center;
     gap: 6px;
     padding: 4px 6px 4px 14px;
-    background: rgba(13, 17, 23, 0.92);
-    border: 1px solid rgba(88, 166, 255, 0.45);
-    border-radius: 999px;
-    font-family: 'DM Sans', sans-serif;
+    background: var(--panel);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-text);
     font-size: 0.95rem;
   }
   .locale-offer[hidden] { display: none; }
-  .locale-offer a { display: inline-flex; align-items: center; min-height: 36px; color: #58a6ff; text-decoration: none; font-weight: 600; white-space: nowrap; }
-  .locale-offer button { min-width: 36px; min-height: 36px; border: none; background: transparent; color: #c9d1d9; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+  .locale-offer a { display: inline-flex; align-items: center; min-height: 36px; color: var(--accent-blue); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .locale-offer button { min-width: 36px; min-height: 36px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 1.1rem; line-height: 1; }
 </style>

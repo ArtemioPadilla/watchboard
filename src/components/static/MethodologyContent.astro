@@ -440,23 +440,23 @@ const cov = coverageMethodNumbers();
 
 <style>
   .method-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
-  .method-page h1 { font-size: 1.8rem; margin: 0.25rem 0 0.75rem; }
-  .method-page h2 { font-size: 1.3rem; margin: 2.25rem 0 0.5rem; color: var(--accent-amber); }
+  .method-page h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0.25rem 0 0.75rem; }
+  .method-page h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2.25rem 0 0.5rem; }
   .method-page h3 { font-size: 1.05rem; margin: 1.25rem 0 0.25rem; }
   .method-page p { color: var(--text-secondary); font-size: 1rem; margin: 0.4rem 0; }
   .method-page a { color: var(--accent-blue); }
-  .method-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem !important; color: var(--accent-purple) !important; letter-spacing: 0.04em; }
+  .method-label { font-size: 0.75rem !important; color: var(--accent-purple) !important; }
   .method-lead { font-size: 1rem !important; color: var(--text-primary) !important; }
   .method-toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.9rem; margin: 1rem 0; }
   .method-table-wrap { overflow-x: auto; margin: 0.5rem 0 1rem; }
   .method-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   .method-table th, .method-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  .method-table th { color: var(--accent-amber); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
-  .method-listed { font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; color: var(--text-muted); }
-  .method-tier { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  .method-table th { color: var(--text-secondary); font-size: 0.75rem; }
+  .method-listed { font-size: 0.8125rem; color: var(--text-muted); }
+  .method-tier { font-weight: 700; }
   .method-tier.tier-1 { color: var(--tier-1); }
   .method-tier.tier-2 { color: var(--tier-2); }
   .method-tier.tier-3 { color: var(--tier-3); }
   .method-tier.tier-4 { color: var(--tier-4); }
-  .method-code-ref { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem !important; }
+  .method-code-ref { font-family: var(--font-code); font-size: 0.75rem !important; }
 </style>

@@ -68,16 +68,15 @@ const edition = data?.kind === 'edition';
 </section>
 
 <style>
-  .he { max-width: 1080px; margin: 0 auto; padding: 30px 20px 40px; font-family: 'DM Sans', sans-serif; color: var(--text-primary); }
+  .he { max-width: 1080px; margin: 0 auto; padding: 30px 20px 40px; font-family: var(--font-text); color: var(--text-primary); }
   .he a { color: inherit; }
   .he-head h1 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--accent-amber); }
   .he-day {
     margin: 6px 0 0;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-title);
     font-size: clamp(2.1rem, 6vw, 3.2rem);
     font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.015em;
   }
   .he-intro { margin: 8px 0 0; font-size: 1.05rem; line-height: 1.5; color: var(--text-secondary); }
   .he-lead { display: grid; gap: 18px 32px; margin: 24px 0 0; padding: 24px 0 26px; border-top: 1px solid var(--border); }
@@ -86,7 +85,7 @@ const edition = data?.kind === 'edition';
   .he-topic { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 0.95rem; text-decoration: none; }
   .he .he-topic { color: var(--text-secondary); }
   .he .he-topic:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
-  .he h2 { margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+  .he h2 { margin: 4px 0 0; font-family: var(--font-title); font-weight: 700; text-wrap: balance; }
   .he h2 a { text-decoration: none; }
   .he h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .he-lead h2 { font-size: clamp(1.7rem, 4.4vw, 2.35rem); line-height: 1.1; }
@@ -95,7 +94,7 @@ const edition = data?.kind === 'edition';
   .he-why strong { color: var(--text-primary); }
   .he-source { margin: 10px 0 0; font-size: 0.92rem; color: var(--text-secondary); }
   .he-source a { display: inline-block; padding: 3px 0; text-underline-offset: 3px; text-decoration-color: var(--text-muted); }
-  .he-tier { padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; font-size: 0.78rem; white-space: nowrap; }
+  .he-tier { padding: 1px 7px; border-radius: var(--radius-pill); border: 1px solid currentColor; font-size: 0.78rem; white-space: nowrap; }
   .he-tier.t1 { color: var(--tier-1); }
   .he-tier.t2 { color: var(--tier-2); }
   .he-tier.t3 { color: var(--tier-3); }
@@ -105,8 +104,8 @@ const edition = data?.kind === 'edition';
   .he-more li + li { border-top: 1px solid var(--border); }
   .he-more h2 { font-size: 1.32rem; line-height: 1.18; }
   .he-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 12px 0 0; }
-  .he-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 700; text-decoration: none; }
-  .he .he-button { background: var(--accent-amber); color: #14100a; }
+  .he-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--radius-pill); font-weight: 700; text-decoration: none; }
+  .he .he-button { background: var(--accent-amber); color: var(--selected-text); }
   .he-button:hover { filter: brightness(1.08); }
   .he-map { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: 4px; text-decoration-color: var(--text-muted); }
   .he-ai { margin: 18px 0 0; font-size: 0.88rem; color: var(--text-muted); }

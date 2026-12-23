@@ -69,7 +69,7 @@ const tierLabels: Record<number, string> = {
               <li class={'candidate-card' + (ready ? ' candidate-ready' : '')}>
                 <div class="candidate-head">
                   <span class="candidate-name">{c.name}</span>
-                  <span class={'candidate-votes' + (ready ? ' candidate-votes-ready' : '')}>{c.votes}</span>
+                  <span class={'wb-count candidate-votes'}>{c.votes}</span>
                 </div>
                 <p class="candidate-desc">{c.description}</p>
                 <div class="candidate-progress" title={ready ? 'Threshold reached' : (VOTE_THRESHOLD - c.votes) + ' more vote(s) to graduate'}>
@@ -78,7 +78,7 @@ const tierLabels: Record<number, string> = {
                     {ready ? 'Ready to ship' : c.votes + ' / ' + VOTE_THRESHOLD}
                   </span>
                 </div>
-                <a class="vote-btn" href={c.voteUrl} target="_blank" rel="noopener noreferrer" data-vote-slug={c.slug}>
+                <a class="vote-btn wb-pill" href={c.voteUrl} target="_blank" rel="noopener noreferrer" data-vote-slug={c.slug}>
                   {c.hasIssue ? 'Vote with 👍 on GitHub' : 'Vote on GitHub'} &rarr;
                 </a>
               </li>
@@ -104,24 +104,15 @@ const tierLabels: Record<number, string> = {
     padding: 2rem 1.5rem 4rem;
     color: var(--text-primary);
     background: var(--bg-primary);
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: var(--font-text);
     min-height: 100vh;
   }
   body:has(.vote-page) { overflow: auto !important; height: auto !important; }
-  .vote-header h1 { margin: 1.5rem 0 0.5rem; font-size: 2rem; letter-spacing: -0.02em; }
+  .vote-header h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 1.5rem 0 0.5rem; }
   .vote-subtitle { color: var(--text-secondary); max-width: 720px; line-height: 1.6; }
-  .vote-meta { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; margin-top: 0.5rem; letter-spacing: 0.04em; }
+  .vote-meta { color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; }
   .vote-tier { margin-top: 2.5rem; }
-  .vote-tier h2 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--accent-blue);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.5rem;
-  }
+  .vote-tier h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
   .candidate-grid {
     list-style: none;
     padding: 0;
@@ -133,7 +124,7 @@ const tierLabels: Record<number, string> = {
   .candidate-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-panel);
     padding: 1rem;
     display: flex;
     flex-direction: column;
@@ -142,37 +133,29 @@ const tierLabels: Record<number, string> = {
   }
   .candidate-card:hover { border-color: var(--border-light); }
   .candidate-ready {
-    border-color: rgba(46,204,113,0.55) !important;
-    box-shadow: 0 0 0 1px rgba(46,204,113,0.25) inset;
+    border-color: var(--border-light) !important;
   }
   .candidate-progress {
     position: relative;
     height: 4px;
     background: var(--bg-secondary);
-    border-radius: 2px;
+    border-radius: var(--radius-mark);
     margin-top: 0.25rem;
     overflow: hidden;
   }
   .candidate-progress-bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+    background: var(--text-secondary);
     transition: width 0.3s ease;
   }
   .candidate-progress-label {
     position: absolute;
     right: 0;
     top: 6px;
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
-    letter-spacing: 0.04em;
   }
   .candidate-ready .candidate-progress-label { color: var(--accent-green); font-weight: 600; }
-  .candidate-votes-ready {
-    color: var(--accent-green) !important;
-    background: rgba(46,204,113,0.12) !important;
-    border-color: rgba(46,204,113,0.4) !important;
-  }
   .candidate-head {
     display: flex;
     justify-content: space-between;
@@ -180,17 +163,7 @@ const tierLabels: Record<number, string> = {
     gap: 0.5rem;
   }
   .candidate-name { font-weight: 600; font-size: 0.95rem; }
-  .candidate-votes {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--accent-amber);
-    background: rgba(243,156,18,0.1);
-    border: 1px solid rgba(243,156,18,0.25);
-    border-radius: 999px;
-    padding: 0.1rem 0.5rem;
-    min-width: 28px;
-    text-align: center;
-  }
+  .candidate-votes { flex: none; }
   .candidate-desc {
     color: var(--text-secondary);
     font-size: 0.8rem;
@@ -198,21 +171,6 @@ const tierLabels: Record<number, string> = {
     flex: 1;
     margin: 0;
   }
-  .vote-btn {
-    display: inline-block;
-    align-self: flex-start;
-    padding: 0.4rem 0.8rem;
-    background: rgba(52,152,219,0.15);
-    border: 1px solid rgba(52,152,219,0.4);
-    color: #5dade2; /* --accent-blue is 4.4:1 on this fill, #5dade2 5.7:1 (A11Y-05) */
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    text-decoration: none;
-    border-radius: 4px;
-    letter-spacing: 0.04em;
-    transition: background 0.15s;
-  }
-  .vote-btn:hover { background: rgba(52,152,219,0.25); }
   .vote-footer {
     margin-top: 3rem;
     padding-top: 1.5rem;
