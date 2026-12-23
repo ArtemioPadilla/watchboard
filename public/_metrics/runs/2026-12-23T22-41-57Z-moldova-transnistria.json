@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-23T22:41:57Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "moldova-transnistria"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMDJwOUNQdENTaDVEZE9pVE1GMksxaGlDeENmcGhBTnJrQ1RIWVY2Z09paG15aE02dm9oUFBQMTZhcXRwQnU1ZVAxNU4zZmxYZ19tYWsyN0ZDVjhBbGk1RnViWjMxT2ZIYVhteURMWXlFSU9DT05aS0lFNERpV2EwbXZYTld6TmVxYzd4SUhwOGY3dw?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
