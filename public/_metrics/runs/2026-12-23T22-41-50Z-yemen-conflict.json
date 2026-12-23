@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T22:41:50Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "yemen-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://english.news.cn/20261224/5efa6f6fc3d740f08c0a7a4aa793b814/c.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
