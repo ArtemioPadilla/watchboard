@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-23T13:11:13Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "philippines-disasters-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOT0J4MnNrUFlEQWctbS1pOW92R2MtYkVmWXJaUDJlVFhkNC1qSW5YdDc1MDJJTjFwYUpNc2pVR0JqZnBpanhMMDFsNjUzemtPaEhpOUw2dHl4cnp6TEJuUVF2V0xoR2ZXOFc2SzRmM0NHUGRSUlZqVE9SSEpMQjRrVUlmZllUdWVOOFhUcFZjT2piZzZEWEJ4RTg5WjdlcktBRmJTLW42dGlhWjZ1aWkxS2NXeTJtXzhxVXY0Wld6NWVNd1dCRWhKYXIxdjdDQlBoYl96Qkh2Y09aalJvZGFDRDcwWQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
