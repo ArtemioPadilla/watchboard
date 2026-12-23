@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-23T22:41:33Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSUdLaVVYVWxHTmYwQ0RaQUpRSG1rV0dIWlI3NkNGRGxWdEF6QmlOdTJycHdkT1NMVVlFVVFzWmlEQmkzbS1XajJJeTlUNzhVLWtvOHV5b2JvQ3cwbVFoa2lIQUZYTnBULWRzbi1acGkzOUhkOGdqSFc0UTF5VC1aSGtoMHBHdU1pVXh2S3BQTmVWSHFYMWItbUNwRk1PempJbXFPeVVvdzNmVEZPTjZNa3ZTWHZkVmFqZmpXanhSdmtJQWJxN2sxUEh2ajg?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
