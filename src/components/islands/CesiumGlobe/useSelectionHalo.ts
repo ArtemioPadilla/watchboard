@@ -25,10 +25,11 @@ import {
   type PositionProperty,
   type Viewer as CesiumViewer,
 } from 'cesium';
+import { GLOBE_MARK_COLORS, MARK_LIGHT } from '../../../lib/layer-colors';
 
 const RING_SIZE = 46;
 const RING_URI = `data:image/svg+xml;base64,${typeof btoa === 'function'
-  ? btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="${RING_SIZE}" height="${RING_SIZE}" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="#0a0b0e" stroke-width="5" opacity="0.7"/><circle cx="23" cy="23" r="19" fill="none" stroke="#ffffff" stroke-width="2.5"/></svg>`)
+  ? btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="${RING_SIZE}" height="${RING_SIZE}" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="${GLOBE_MARK_COLORS.edge}" stroke-width="5" opacity="0.7"/><circle cx="23" cy="23" r="19" fill="none" stroke="${MARK_LIGHT}" stroke-width="2.5"/></svg>`)
   : ''}`;
 
 export interface HaloTarget {
@@ -58,11 +59,11 @@ export function useSelectionHalo(viewer: CesiumViewer | null, target: HaloTarget
       text,
       font: "600 13px 'DM Sans', sans-serif",
       fillColor: Color.WHITE,
-      outlineColor: Color.fromCssColorString('#0a0b0e'),
+      outlineColor: Color.fromCssColorString(GLOBE_MARK_COLORS.edge),
       outlineWidth: 3,
       style: LabelStyle.FILL_AND_OUTLINE,
       showBackground: true,
-      backgroundColor: Color.fromCssColorString('#0a0b0e').withAlpha(0.82),
+      backgroundColor: Color.fromCssColorString(GLOBE_MARK_COLORS.edge).withAlpha(0.82),
       backgroundPadding: new Cartesian2(7, 4),
       verticalOrigin: VerticalOrigin.BOTTOM,
       horizontalOrigin: HorizontalOrigin.CENTER,

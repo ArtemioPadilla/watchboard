@@ -146,7 +146,7 @@ test.describe('Timeline window (desktop)', () => {
     await bar.locator('[data-preset="30d"]').click();
     const map = page.locator('.map-container:visible').first();
     const toggle = map.getByTestId('map-events-toggle');
-    const count = Number((await toggle.locator('.map-events-toggle-badge').textContent()) ?? '0');
+    const count = Number((await toggle.locator('.wb-count').textContent()) ?? '0');
     expect(count).toBeGreaterThan(0);
 
     await toggle.click();

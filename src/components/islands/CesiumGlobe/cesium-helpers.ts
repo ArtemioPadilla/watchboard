@@ -38,7 +38,7 @@ export function readableLabelWithScaling(
   const s = readableLabelScaling(font.px, near, nearScale, far, farScale, maxDistance);
   return {
     graphics: {
-      font: `${font.bold ? 'bold ' : ''}${s.fontPx}px ${font.family ?? "'JetBrains Mono', monospace"}`,
+      font: `${font.bold ? 'bold ' : ''}${s.fontPx}px ${font.family ?? "'DM Sans', sans-serif"}`,
       scaleByDistance: new NearFarScalar(s.near, s.nearScale, s.far, s.farScale),
       distanceDisplayCondition: Number.isFinite(s.maxDistance) ? new DistanceDisplayCondition(0, s.maxDistance) : undefined,
     },

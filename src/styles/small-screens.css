@@ -9,19 +9,6 @@
   .utl-legend { display: none !important; }
   .utl-stats { display: none !important; }
 
-  /* Globe controls: compact sizing */
-
-  .globe-toolbar-icons {
-    width: 30px;
-    gap: 2px;
-  }
-
-  .globe-toolbar-icon {
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 0.75rem !important;
-  }
-
   /* Globe header: hide on mobile (the sheet has it) */
   .globe-header { display: none !important; }
 
@@ -31,20 +18,6 @@
   /* Globe events panel/toggle: hide on mobile (the sheet's Events tab) */
   .globe-events-panel { display: none !important; }
   .globe-events-toggle { display: none !important; }
-
-  /* Globe info panel: right slot is hidden on mobile; no sizing override needed */
-
-  /* HUD overlay: hide on mobile */
-  .hud-overlay { display: none !important; }
-}
-
-/* ─── Globe mobile sheet event card thumbnail ─── */
-.mobile-event-card-thumb {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 6px;
-  flex-shrink: 0;
 }
 
 /* A phone on its side: the site menu takes less of the little height there is. */

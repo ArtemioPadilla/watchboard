@@ -1,54 +1,19 @@
 @import './unified-timeline.css';
 @import './globe-layout.css';
 
-/* ── Globe page — full viewport CesiumJS experience ── */
+/* ── Globe page: the 3D globe fills the window ──
+   The look is DESIGN.md's: pills, panels, list rows and counts come from
+   global.css; here is only what the globe page places and sizes. */
 
-/* Override body for globe page */
 body:has(.globe-wrapper) {
   overflow: hidden;
   margin: 0;
   padding: 0;
-  background: #000;
+  background: var(--bg-primary);
 }
 
-/* Back link */
-.globe-back-link {
-  color: var(--text-primary, #e8e9ed);
-  background: rgba(10, 11, 14, 0.85);
-  backdrop-filter: blur(8px);
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.8rem;
-  text-decoration: none;
-  transition: background 0.2s;
-}
-
-.globe-back-link:hover {
-  background: rgba(10, 11, 14, 0.95);
-}
-
-.globe-about-link {
-  color: var(--text-muted, #8b8fa2);
-  background: rgba(10, 11, 14, 0.85);
-  backdrop-filter: blur(8px);
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.8rem;
-  text-decoration: none;
-  transition: background 0.2s, color 0.2s;
-}
-.globe-about-link:hover {
-  background: rgba(10, 11, 14, 0.95);
-  color: var(--text-primary, #e8e9ed);
-}
-
-/* .globe-wrapper uses display:contents (see globe-layout.css)
-   to promote its children into .globe-layout grid participants.
-   Background is on body:has(.globe-wrapper). */
+/* .globe-wrapper uses display:contents (globe-layout.css) to promote its
+   children into the grid of .globe-layout. */
 
 /* Hide Cesium default chrome */
 .cesium-viewer-toolbar,
@@ -59,67 +24,17 @@ body:has(.globe-wrapper) {
   display: none !important;
 }
 
-/* ══════════════════════════════════════════════
-   Vertical Icon Toolbar (replaces old .globe-controls)
-   ══════════════════════════════════════════════ */
-
-.globe-toolbar {
-  display: flex;
-  align-items: flex-start;
-  gap: 0;
-}
-
-.globe-toolbar-icons {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 36px;
-  flex-shrink: 0;
-}
-
-.globe-toolbar-icon {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(10, 11, 14, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
-  color: rgba(232, 233, 237, 0.5);
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.globe-toolbar-icon:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e8e9ed;
-}
-
-.globe-toolbar-icon.active {
-  background: rgba(255, 255, 255, 0.12);
-  color: #e8e9ed;
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.globe-toolbar-icon svg {
-  width: 16px;
-  height: 16px;
-}
+/* ── Tools: a column of buttons and the panel each one opens ── */
+.globe-toolbar { display: flex; align-items: flex-start; gap: 6px; }
+.globe-toolbar-icons { display: flex; flex-direction: column; flex-shrink: 0; gap: 6px; }
+.globe-toolbar .globe-toolbar-icon { width: 36px; min-height: 36px; }
+.globe-toolbar-icon svg { width: 16px; height: 16px; }
+.globe-toolbar-icon[aria-expanded='true'] { border-color: var(--selected-bg); background: var(--selected-bg); color: var(--selected-text); }
 
 .globe-toolbar-flyout {
-  width: 240px;
-  margin-left: 6px;
-  background: rgba(10, 11, 14, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  width: 272px;
   max-height: calc(100vh - 100px);
+  padding: 10px;
   overflow-y: auto;
   animation: flyoutSlideIn 0.2s ease-out;
 }
@@ -129,870 +44,116 @@ body:has(.globe-wrapper) {
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* ── Shared control styles ── */
+.globe-panel-title { margin: 0 0 6px; font: 600 var(--size-title)/1.25 var(--font-title); color: var(--text-primary); }
+.globe-panel-sub { margin: 14px 0 6px; font-size: var(--size-note); font-weight: 600; color: var(--text-secondary); }
+.globe-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.globe-key-form { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 6px; }
+.globe-key-form input { flex: 1; min-width: 0; min-height: 32px; padding: 0 0.75rem; border: 1px solid var(--border-light); border-radius: var(--radius-pill); background: transparent; color: var(--text-primary); font: 400 var(--size-control)/1.2 var(--font-text); }
+.globe-key-form input:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+.globe-key-form p { flex-basis: 100%; margin: 0; }
+.globe-key-form a { color: var(--text-primary); }
 
-.globe-control-label {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(232, 233, 237, 0.5);
-  margin-bottom: 2px;
-}
+/* ── What this globe is about (top centre) ── */
+.globe-header { text-align: center; pointer-events: none; }
+.globe-header-op { font: 600 var(--size-title)/1.2 var(--font-title); color: var(--text-primary); white-space: nowrap; }
+.globe-header-dateline { margin-top: 2px; font-size: var(--size-note); color: var(--text-secondary); }
 
-/* Filter buttons */
-.globe-filter {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 5px;
-  color: rgba(232, 233, 237, 0.5);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  padding: 5px 8px;
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}
-
-.globe-filter:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.globe-filter.active {
-  color: var(--text-primary, #e8e9ed);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.globe-fdot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.globe-filter-count {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 1px 5px;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  margin-left: auto;
-}
-
-.globe-fov-toggle {
-  margin-top: 2px;
-  font-size: 0.75rem;
-}
-
-/* Sub-label for feed color legends */
-.globe-sublabel {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  padding: 1px 8px 2px;
-  display: flex;
-  gap: 6px;
-  opacity: 0.8;
-}
-
-.globe-sublabel-wrap {
-  flex-wrap: wrap;
-  row-gap: 2px;
-}
-
-/* AIS API key input */
-.globe-ais-key-input {
-  padding: 4px 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  align-items: center;
-}
-.globe-ais-key-input input {
-  flex: 1;
-  min-width: 0;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-  color: #e8e9ed;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  padding: 3px 6px;
-  outline: none;
-}
-.globe-ais-key-input input:focus {
-  border-color: #00ddaa;
-}
-.globe-ais-key-save {
-  background: rgba(0, 221, 170, 0.15);
-  border: 1px solid rgba(0, 221, 170, 0.3);
-  border-radius: 3px;
-  color: #00ddaa;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  padding: 3px 8px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.globe-ais-key-save:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-.globe-ais-key-save:not(:disabled):hover {
-  background: rgba(0, 221, 170, 0.25);
-}
-.globe-ais-key-hint {
-  width: 100%;
-  font-size: 0.75rem;
-  color: #6b7080;
-  font-family: 'JetBrains Mono', monospace;
-}
-.globe-ais-key-hint a {
-  color: #00ddaa;
-  text-decoration: none;
-}
-.globe-ais-key-hint a:hover {
-  text-decoration: underline;
-}
-.globe-ais-key-clear {
-  background: none;
-  border: none;
-  color: #888;
-  font-size: 0.75rem;
-  cursor: pointer;
-  padding: 0 2px;
-  line-height: 1;
-}
-.globe-ais-key-clear:hover {
-  color: #e74c3c;
-}
-
-/* Camera presets */
-.globe-preset-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-}
-
-.globe-preset-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 4px;
-  color: rgba(232, 233, 237, 0.7);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  padding: 4px 6px;
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}
-
-.globe-preset-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e8e9ed;
-}
-
-/* Visual mode buttons */
-.globe-mode-row {
-  display: flex;
-  gap: 3px;
-  flex-wrap: wrap;
-}
-
-.globe-mode-btn {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 4px;
-  color: rgba(232, 233, 237, 0.5);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  padding: 4px 6px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.globe-mode-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.globe-mode-btn.active {
-  color: #0a0b0e;
-  background: #e8e9ed;
-  border-color: #e8e9ed;
-}
-
-/* ── Info panel (right side) ── */
-.globe-info-panel {
-  width: 280px;
-  background: rgba(10, 11, 14, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 16px;
-  animation: slideInRight 0.25s ease-out;
-}
-
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.globe-info-close {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  background: none;
-  border: none;
-  color: rgba(232, 233, 237, 0.5);
-  font-size: 1.2rem;
-  cursor: pointer;
-  line-height: 1;
-}
-
-.globe-info-close:hover {
-  color: #e8e9ed;
-}
-
-.globe-info-type {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 4px;
-}
-
-.globe-info-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #e8e9ed;
-  line-height: 1.2;
-  margin-bottom: 8px;
-}
-
-.globe-info-body {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.7);
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.globe-info-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.4);
-}
-
-.globe-info-date,
-.globe-info-coords {
-  font-size: 0.75rem;
-}
-
-/* ── Operation header (top-center) ── */
-.globe-header {
-  text-align: center;
-  pointer-events: none;
-}
-
-.globe-header-dateline {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #e74c3c;
-  margin-bottom: 2px;
-}
-
-.globe-header-op {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: rgba(232, 233, 237, 0.85);
-  white-space: nowrap;
-}
-
-/* ── KPI strip (top-right) — compact by default ── */
-.globe-kpi-strip {
-  display: flex;
-  gap: 6px;
-  flex-wrap: nowrap;
-  justify-content: flex-end;
-  align-items: flex-start;
-  max-width: 50vw;
-  overflow: hidden;
-}
-
-.globe-kpi-strip.expanded {
-  flex-wrap: wrap;
-  max-width: 520px;
-  overflow: visible;
-}
-
+/* ── Figures (top right): the number, then its name, on one line ── */
+.globe-kpi-strip { display: flex; flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: 50vw; margin-right: 44px; /* the site's bell stands there */ overflow: hidden; }
+.globe-kpi-strip.expanded { flex-wrap: wrap; max-width: 520px; overflow: visible; }
 .globe-kpi {
-  background: rgba(10, 11, 14, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-left: 2px solid;
-  border-radius: 6px;
-  padding: 4px 8px;
-  /* One line: the figure, then its label (audit F3, kpi-chip.ts). */
   display: flex;
-  flex-direction: row;
   align-items: baseline;
   gap: 6px;
-  white-space: nowrap;
-  max-width: 240px;
-  /* Chips shrink (the label ellipsises) rather than the strip clipping the
+  /* Chips shrink (the name ellipsises) rather than the strip clipping the
      first one: with justify-content: flex-end the overflow went off the left
      edge, value and all (mrna-revolution). */
   flex: 0 1 auto;
   min-width: 0;
+  max-width: 240px;
+  padding: 2px 10px;
+  white-space: nowrap;
   cursor: help;
 }
+.globe-kpi-value { flex: none; font: 600 var(--size-title)/1.2 var(--font-title); font-variant-numeric: lining-nums; }
+.globe-kpi-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--size-note); color: var(--text-secondary); }
 
-.globe-kpi-value {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
-  flex: none;
-}
+/* ── Events: the 2D map's list (.map-event-*), in the globe's own place ── */
+.globe-events-toggle { align-self: flex-end; }
+.globe-events-panel { display: flex; flex-direction: column; width: 340px; max-height: calc(100vh - 200px); overflow: hidden; animation: mapPanelSlideIn 0.3s ease; }
 
-.globe-kpi-label {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
+/* ── Scale and readouts over the globe ── */
+.hud-overlay { position: fixed; inset: 0; z-index: 85; pointer-events: none; font: 400 var(--size-note)/1.5 var(--font-text); font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.hud-top-left { position: absolute; top: 60px; left: 60px; }
+.hud-mode-label { font-weight: 600; color: var(--text-primary); }
+.hud-top-right { position: absolute; top: 60px; right: 16px; text-align: right; }
+/* Above the time bar and, on a mission, above its name. */
+.hud-bottom-left { position: absolute; bottom: 240px; left: 16px; }
+.hud-mgrs { font-weight: 600; color: var(--text-primary); }
+.hud-bottom-right { position: absolute; bottom: 240px; right: 16px; text-align: right; }
+.hud-scale-bar { position: absolute; bottom: 240px; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 2px; transform: translateX(-50%); }
+.hud-scale-line { min-width: 30px; max-width: 200px; height: 6px; border: solid var(--text-secondary); border-width: 0 1px 1px; }
 
-.globe-kpi-more {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(10, 11, 14, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  color: rgba(232, 233, 237, 0.6);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  cursor: pointer;
-  transition: all 0.2s;
-  align-self: center;
-}
+/* ── A mission: its name and phase, and its figures ── */
+.mission-panel { padding: 10px 14px; font-variant-numeric: tabular-nums; }
+.mission-name { font: 600 var(--size-title)/1.25 var(--font-title); }
+.mission-note { font-size: var(--size-note); color: var(--text-secondary); }
+.mission-panel .wb-pill { margin-top: 8px; }
+.mission-figures { display: grid; gap: 6px; margin: 0; }
+.mission-figures dt { font-size: var(--size-note); color: var(--text-secondary); }
+.mission-figures dd { margin: 0; font-size: var(--size-body); }
+.mission-figures > div + .mission-force { padding-top: 6px; border-top: 1px solid var(--border); }
+.mission-bar { padding: 6px 10px 4px; border-bottom: 1px solid var(--border); font-size: var(--size-note); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.mission-bar-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 4px; }
+.mission-bar-now b { font-weight: 500; color: var(--text-primary); }
+.mission-bar-phases { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+.mission-bar-track { height: 3px; overflow: hidden; border-radius: 2px; background: var(--border); }
+/* Where the mission is now. */
+.mission-bar-track > div { width: 0; height: 100%; background: var(--here); }
 
-.globe-kpi-more:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e8e9ed;
-}
+/* ── Tour of the shots ── */
+.cinematic-overlay { position: fixed; top: 60px; left: 50%; z-index: 20; max-width: 420px; padding: 6px 14px; text-align: center; pointer-events: none; transform: translateX(-50%); }
+.cinematic-shot-counter { font-size: var(--size-note); color: var(--text-secondary); }
+.cinematic-shot-label { font: 600 var(--size-title)/1.25 var(--font-title); }
 
-/* ── Source chips (reuse from global.css) ── */
-.source-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 600;
-}
+/* A panel that folds into a button (CollapsiblePanel.tsx). */
+.globe-fold { position: relative; }
+.globe-fold-close { position: absolute; top: 4px; right: 4px; z-index: 10; min-width: 24px; min-height: 24px; padding: 0; border: 0; background: none; color: var(--text-secondary); font-size: var(--size-control); line-height: 1; cursor: pointer; }
+.globe-fold-close:hover { color: var(--text-primary); }
 
-.source-chip.t1 { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
-.source-chip.t2 { background: rgba(243, 156, 18, 0.2); color: #f39c12; }
-.source-chip.t3 { background: rgba(52, 152, 219, 0.2); color: #3498db; }
-.source-chip.t4 { background: rgba(255, 255, 255, 0.08); color: rgba(232, 233, 237, 0.5); }
+/* A tracker with nothing mapped: the 2D map's notice, fixed over the globe. */
+.map-empty.globe-empty { position: fixed; z-index: 95; }
 
-/* ══════════════════════════════════════════════
-   Events / Intel Feed Panel
-   ══════════════════════════════════════════════ */
+/* While the globe loads. */
+.globe-status { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font: 400 var(--size-control)/1.4 var(--font-text); }
 
-.globe-events-toggle {
-  background: rgba(10, 11, 14, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
-  color: #e8e9ed;
-  font-size: 0.75rem;
-  padding: 6px 10px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.2s;
-}
-
-.globe-events-toggle:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.globe-events-toggle-icon {
-  font-size: 0.9rem;
-}
-
-.globe-events-toggle-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(232, 233, 237, 0.6);
-}
-
-.globe-events-toggle-badge {
-  background: rgba(231, 76, 60, 0.3);
-  color: #e74c3c;
-  border-radius: 8px;
-  padding: 1px 5px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.globe-events-panel {
-  width: 340px;
-  max-height: calc(100vh - 200px);
-  background: rgba(10, 11, 14, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: panelSlideIn 0.3s ease;
-}
-
-@keyframes panelSlideIn {
-  from { opacity: 0; transform: translateX(20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.globe-events-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 12px 14px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.globe-events-title {
-  margin: 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  line-height: 1.3;
-  font-weight: 700;
-  color: #e74c3c;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.globe-events-title:focus { outline: none; }
-.globe-events-title:focus-visible { outline: 1px solid #3498db; outline-offset: 2px; }
-
-.globe-events-date {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.5);
-  margin-top: 2px;
-}
-
-.globe-events-close {
-  background: none;
-  border: none;
-  color: rgba(232, 233, 237, 0.5);
-  font-size: 1.2rem;
-  cursor: pointer;
-  padding: 0 4px;
-  line-height: 1;
-}
-
-.globe-events-close:hover {
-  color: #e8e9ed;
-}
-
-.globe-events-list {
-  overflow-y: auto;
-  padding: 8px 10px;
-  flex: 1;
-}
-
-/* Day headings of a window that spans several days (plan F5). */
-.globe-events-day {
-  margin: 10px 2px 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(232, 233, 237, 0.65);
-}
-.globe-events-day:first-child { margin-top: 2px; }
-
-.globe-events-more {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.55);
-  text-align: center;
-  padding: 8px 4px 2px;
-}
-
-.globe-events-empty {
-  text-align: center;
-  color: rgba(232, 233, 237, 0.3);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  padding: 20px 0;
-}
-
-.globe-event-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  margin-bottom: 6px;
-  overflow: hidden;
-  transition: border-color 0.2s;
-}
-
-.globe-event-card:hover {
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.globe-event-card-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 10px;
-  cursor: pointer;
-}
-
-.globe-event-type-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-  margin-top: 2px;
-}
-
-.globe-event-title {
-  flex: 1;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #e8e9ed;
-  line-height: 1.3;
-  margin: 0;
-}
-
-.globe-event-expand {
-  color: rgba(232, 233, 237, 0.3);
-  font-size: 0.8rem;
-  margin-top: 1px;
-}
-
-.globe-event-confidence-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  display: inline-block;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.globe-event-weapon-badges {
-  display: flex;
-  gap: 3px;
-  flex-wrap: wrap;
-}
-
-.globe-event-weapon-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 1px 4px;
-  border: 1px solid;
-  border-radius: 2px;
-  white-space: nowrap;
-}
-
-.globe-event-detail {
-  padding: 0 10px 10px;
-  animation: fadeSlideIn 0.2s ease;
-}
-
-@keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.globe-event-body {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.7);
-  line-height: 1.5;
-  margin: 0 0 8px;
-}
-
-.globe-event-sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.globe-event-sources .source-chip {
-  font-size: 0.75rem;
-  gap: 3px;
-}
-
-.globe-event-sources .source-chip a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.globe-event-sources .source-chip a:hover {
-  text-decoration: underline;
-}
-
-.globe-event-tier {
-  opacity: 0.6;
-  font-size: 0.75rem;
-}
-
-.globe-event-pole {
-  opacity: 0.5;
-  font-size: 0.75rem;
-  margin-left: 1px;
-}
-
-.globe-event-media {
-  display: flex;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.globe-event-media-link {
-  color: rgba(232, 233, 237, 0.6);
-  text-decoration: none;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-}
-
-.globe-event-media-link:hover {
-  color: #e8e9ed;
-}
-
-.globe-event-thumb {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.globe-event-video-icon,
-.globe-event-article-icon {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 6px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 3px;
-}
-
-/* ══════════════════════════════════════════════
-   Military HUD Overlay
-   ══════════════════════════════════════════════ */
-
-.hud-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 85;
-  pointer-events: none;
-  font-family: 'JetBrains Mono', monospace;
-}
-
-/* Top-left — mode */
-.hud-top-left {
-  position: absolute;
-  top: 60px;
-  left: 60px;
-  color: rgba(0, 255, 170, 0.7);
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.hud-mode-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: rgba(232, 233, 237, 0.6);
-}
-
-/* Top-right — REC + orbital */
-.hud-top-right {
-  position: absolute;
-  top: 60px;
-  right: 16px;
-  text-align: right;
-  color: rgba(0, 255, 170, 0.7);
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.hud-rec {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 5px;
-}
-
-/* Bottom-left — coords (pushed up to avoid timeline + mission identity) */
-.hud-bottom-left {
-  position: absolute;
-  bottom: 220px;
-  left: 16px;
-  color: rgba(0, 255, 170, 0.7);
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-.hud-mgrs {
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.hud-coords {
-  font-size: 0.75rem;
-  color: rgba(0, 255, 170, 0.5);
-}
-
-/* Bottom-right — altitude + sun (pushed up to avoid timeline) */
-.hud-bottom-right {
-  position: absolute;
-  bottom: 220px;
-  right: 16px;
-  text-align: right;
-  color: rgba(0, 255, 170, 0.5);
-  font-size: 0.75rem;
-  line-height: 1.6;
-}
-
-/* Scale bar — bottom center (pushed up to avoid timeline) */
-.hud-scale-bar {
-  position: absolute;
-  bottom: 210px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.hud-scale-line {
-  height: 2px;
-  background: rgba(0, 255, 170, 0.6);
-  border-left: 2px solid rgba(0, 255, 170, 0.8);
-  border-right: 2px solid rgba(0, 255, 170, 0.8);
-  min-width: 30px;
-  max-width: 200px;
-}
-
-.hud-scale-label {
-  font-size: 0.75rem;
-  color: rgba(0, 255, 170, 0.5);
-  letter-spacing: 0.04em;
-}
-
-/* Hidden on desktop — shown via mobile media query */
+/* Shown on phones only (below). */
 .globe-mobile-hud,
-.globe-gesture-hint {
-  display: none;
-}
-
-/* ══════════════════════════════════════════════
-   Mobile Responsive
-   ══════════════════════════════════════════════ */
+.globe-gesture-hint { display: none; }
 
 @media (max-width: 768px) {
-  /* Hide desktop overlays — replaced by bottom sheet */
-  .hud-overlay {
-    display: none !important;
-  }
-
-  /* Compact header */
-  .globe-header-op {
-    font-size: 0.8rem;
-  }
-
-  .globe-header-dateline {
-    font-size: 0.75rem;
-  }
-
-  /* Info panel — auto width inside hidden right slot */
-  .globe-info-panel {
-    width: auto;
-  }
-
-  /* Back + About links visible on mobile */
+  /* The sheet holds what the desktop lays over the globe. */
+  .hud-overlay { display: none; }
   .globe-back-link,
-  .globe-about-link {
-    font-size: 0.75rem;
-    padding: 8px 12px;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
+  .globe-about-link { min-height: 44px; }
 
-  /* Mini HUD — tracker name + day count */
   .globe-mobile-hud {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    z-index: 205;
+    z-index: 90; /* under the bell */
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: center;
     gap: 8px;
     padding: 6px 12px;
-    background: rgba(10, 11, 14, 0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: var(--panel);
     pointer-events: none;
   }
-  .globe-mobile-hud-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: rgba(232, 233, 237, 0.9);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .globe-mobile-hud-day {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: rgba(231, 76, 60, 0.9);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-  }
+  .globe-mobile-hud-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 var(--size-title)/1.25 var(--font-title); }
+  .globe-mobile-hud-day { font-size: var(--size-note); color: var(--text-secondary); white-space: nowrap; }
 
-  /* Gesture hint overlay */
   .globe-gesture-hint {
     position: fixed;
     inset: 0;
@@ -1000,154 +161,12 @@ body:has(.globe-wrapper) {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.5);
-    pointer-events: auto;
+    background: var(--scrim);
     animation: gestureHintFade 3s ease-in-out forwards;
   }
-  .globe-gesture-hint-inner {
-    text-align: center;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    color: rgba(232, 233, 237, 0.9);
-    line-height: 1.8;
-    padding: 20px 24px;
-    background: rgba(10, 11, 14, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-  }
+  .globe-gesture-hint-inner { padding: 16px 20px; text-align: center; font-size: var(--size-body); line-height: 1.7; }
   @keyframes gestureHintFade {
     0%, 70% { opacity: 1; }
     100% { opacity: 0; pointer-events: none; }
   }
-
-  /* Ensure touch-friendly filter buttons */
-  .globe-filter {
-    min-height: 44px;
-    padding: 8px 10px;
-  }
-
-  .globe-preset-btn {
-    min-height: 44px;
-    padding: 8px 10px;
-  }
-
-  .globe-mode-btn {
-    min-height: 44px;
-    padding: 8px 10px;
-  }
-}
-
-/* ══════════════════════════════════════════════
-   Cinematic Mode
-   ══════════════════════════════════════════════ */
-
-.cinematic-overlay {
-  position: fixed;
-  top: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  pointer-events: none;
-  z-index: 20;
-}
-
-.cinematic-shot-counter {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 12px;
-  color: rgba(0, 255, 136, 0.6);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.cinematic-shot-label {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 14px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.6);
-  max-width: 400px;
-}
-
-.cinematic-highlight {
-  border-color: rgba(0, 255, 136, 0.6) !important;
-  box-shadow: 0 0 8px rgba(0, 255, 136, 0.3), inset 0 0 4px rgba(0, 255, 136, 0.1);
-}
-
-/* ── Layer panel groups (layer-groups.ts): from this tracker, live, reference ── */
-.globe-layers-flyout {
-  width: 268px;
-}
-
-.globe-layer-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.globe-layer-group + .globe-layer-group {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  margin-top: 6px;
-  padding-top: 6px;
-}
-
-.globe-layer-group-title {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(232, 233, 237, 0.6);
-}
-
-.globe-layer-row {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.globe-layer-line {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.globe-layer-line .globe-filter {
-  flex: 1;
-  min-width: 0;
-}
-
-.globe-layer-date {
-  font-size: 0.75rem;
-  color: var(--accent-amber, #f0a030);
-  margin-left: auto;
-}
-
-.globe-layer-row .layer-info {
-  margin: 0 0 2px 10px;
-}
-
-/* ── Category filters grouped by family (map-style.ts groupByFamily) ── */
-.globe-family-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.globe-family-group + .globe-family-group {
-  margin-top: 4px;
-}
-
-.globe-family-title {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.55);
-  margin-top: 2px;
-}
-
-/* A tracker with nothing mapped: the 2D map's notice, fixed over the globe. */
-.map-empty.globe-empty {
-  position: fixed;
-  z-index: 95;
 }

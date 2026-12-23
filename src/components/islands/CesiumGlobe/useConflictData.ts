@@ -34,6 +34,7 @@ import { lineTimeFactor, newestInWindow, pointTimeFactor, type TimeWindow } from
 import { labelPriority, shortLabel } from '../../../lib/map-declutter';
 import { setGlobeLabels, type GlobeLabelSpec } from './globe-labels';
 import { clusterIdsOf, useGlobeClusters } from './useGlobeClusters';
+import { GLOBE_MARK_COLORS } from '../../../lib/layer-colors';
 
 // ── Point helpers ──
 
@@ -189,8 +190,8 @@ export function useConflictData(
       const labelPx = isShip ? 13 : 11;
 
       let markerColor = color;
-      if (isShip) markerColor = Color.fromCssColorString('#00ccff');
-      else if (isBase) markerColor = Color.fromCssColorString('#4aa3df');
+      if (isShip) markerColor = Color.fromCssColorString(GLOBE_MARK_COLORS.ship);
+      else if (isBase) markerColor = Color.fromCssColorString(GLOBE_MARK_COLORS.base);
 
       // Ships get a small altitude to float above ocean surface with terrain
       const altitude = isShip ? 500 : 0;
@@ -228,8 +229,8 @@ export function useConflictData(
           text: labelText,
           show: false,
           font: isShip ? `bold ${labelPx}px 'DM Sans', sans-serif` : `${labelPx}px 'DM Sans', sans-serif`,
-          fillColor: isShip ? Color.fromCssColorString('#00eeff') : Color.fromCssColorString('#e8e9ed'),
-          outlineColor: Color.fromCssColorString('#0a0b0e'),
+          fillColor: isShip ? Color.fromCssColorString(GLOBE_MARK_COLORS.shipName) : Color.fromCssColorString(GLOBE_MARK_COLORS.name),
+          outlineColor: Color.fromCssColorString(GLOBE_MARK_COLORS.edge),
           outlineWidth: 2,
           style: LabelStyle.FILL_AND_OUTLINE,
           verticalOrigin: VerticalOrigin.BOTTOM,

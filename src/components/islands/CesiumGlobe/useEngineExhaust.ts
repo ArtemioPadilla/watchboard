@@ -9,6 +9,7 @@ import {
   type Viewer as CesiumViewer,
 } from 'cesium';
 import type { VectorSet } from './mission-vectors';
+import { MISSION_COLORS } from '../../../lib/layer-colors';
 
 const THRUST_VISIBLE_THRESHOLD = 0.01; // m/s² — same as mission-vectors.ts
 
@@ -30,8 +31,8 @@ export function useEngineExhaust(
     // Create particle system (initially hidden — no emission when no thrust)
     const ps = new ParticleSystem({
       image: createExhaustImage(),
-      startColor: Color.fromCssColorString('#ff6600').withAlpha(0.9),
-      endColor: Color.fromCssColorString('#ffaa00').withAlpha(0.0),
+      startColor: Color.fromCssColorString(MISSION_COLORS.exhaustStart).withAlpha(0.9),
+      endColor: Color.fromCssColorString(MISSION_COLORS.exhaustEnd).withAlpha(0.0),
       startScale: 1.0,
       endScale: 4.0,
       minimumParticleLife: 0.3,

@@ -36,7 +36,8 @@ the 3D globe. The values above are the ones in `:root` (`src/styles/global.css`)
 ## Rules
 
 **Type.** DM Sans for everything a reader reads or presses. Cormorant Garamond for
-titles and for the date the map is showing. No terminal typeface: figures that
+titles, for the date the map is showing and for a figure that stands alone (with
+`font-variant-numeric: lining-nums`: its old-style 1 reads as an I). No terminal typeface: figures that
 change in place (clocks, counters) use DM Sans with `font-variant-numeric:
 tabular-nums`. JetBrains Mono is for code only (`/api/`, `/guide/`).
 
@@ -64,7 +65,7 @@ the data only three colours mean something:
 **Selected** looks the same everywhere: `--selected-bg` with `--selected-text`.
 A tab in a row of tabs is the one exception: amber underline, as in the menu.
 
-**Panels over a map** are opaque (`--panel-solid`) with an outline, no blur; pills over
+**Panels over a map** are all but opaque (`--panel-solid`, 98.5 %: under a fully opaque one that scrolls, Chromium stops drawing the globe) with an outline, no blur; pills over
 it use `--panel`. Nothing glows. Shared classes: `.wb-pill`, `.wb-panel`, `.wb-count`.
 In a dialog the one thing to press is `.wb-pill--main` (the light fill) and what only
 undoes or skips is `.wb-pill--text`.

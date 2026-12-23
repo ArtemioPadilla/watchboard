@@ -24,6 +24,7 @@ import type { MissionTrajectory } from '../../../lib/schemas';
 import { createSpacecraftIcon } from './cesium-icons';
 import { computeSpacecraftOrientation } from './spacecraft-orientation';
 import { computeAdaptiveScale, MIN_PIXEL_SIZE } from './spacecraft-scale';
+import { MISSION_COLORS } from '../../../lib/layer-colors';
 
 interface UseLunarMissionResult {
   telemetryRef: MutableRefObject<TelemetryState>;
@@ -91,11 +92,11 @@ export function useLunarMission(
           width: 3,
           material: new PolylineGlowMaterialProperty({
             glowPower: 0.4,
-            color: Color.fromCssColorString('#60a5fa').withAlpha(0.8),
+            color: Color.fromCssColorString(MISSION_COLORS.path).withAlpha(0.8),
           }),
           depthFailMaterial: new PolylineGlowMaterialProperty({
             glowPower: 0.2,
-            color: Color.fromCssColorString('#60a5fa').withAlpha(0.4),
+            color: Color.fromCssColorString(MISSION_COLORS.path).withAlpha(0.4),
           }),
         },
       });
@@ -126,11 +127,11 @@ export function useLunarMission(
           width: 1.5,
           material: new PolylineGlowMaterialProperty({
             glowPower: 0.3,
-            color: Color.fromCssColorString('#94a3b8').withAlpha(0.4),
+            color: Color.fromCssColorString(MISSION_COLORS.moon).withAlpha(0.4),
           }),
           depthFailMaterial: new PolylineGlowMaterialProperty({
             glowPower: 0.15,
-            color: Color.fromCssColorString('#94a3b8').withAlpha(0.2),
+            color: Color.fromCssColorString(MISSION_COLORS.moon).withAlpha(0.2),
           }),
         },
       });
@@ -178,8 +179,8 @@ export function useLunarMission(
         }, false) as any,
         label: {
           text: 'MOON',
-          font: '12px JetBrains Mono',
-          fillColor: Color.fromCssColorString('#94a3b8'),
+          font: "12px 'DM Sans', sans-serif",
+          fillColor: Color.fromCssColorString(MISSION_COLORS.moon),
           outlineColor: Color.BLACK,
           outlineWidth: 2,
           style: 2,
@@ -200,15 +201,15 @@ export function useLunarMission(
         }, false) as any,
         point: {
           pixelSize: 20,
-          color: Color.fromCssColorString('#fff4b8'),
-          outlineColor: Color.fromCssColorString('#ffdd00'),
+          color: Color.fromCssColorString(MISSION_COLORS.sun),
+          outlineColor: Color.fromCssColorString(MISSION_COLORS.sunEdge),
           outlineWidth: 4,
           scaleByDistance: new NearFarScalar(1e9, 20, 1e12, 6),
         },
         label: {
           text: 'SUN',
-          font: '12px JetBrains Mono',
-          fillColor: Color.fromCssColorString('#ffdd00'),
+          font: "12px 'DM Sans', sans-serif",
+          fillColor: Color.fromCssColorString(MISSION_COLORS.sunEdge),
           outlineColor: Color.BLACK,
           outlineWidth: 2,
           style: 2,
@@ -250,8 +251,8 @@ export function useLunarMission(
       // Common label config shared by model and billboard entities
       const labelConfig = {
         text: 'ORION',
-        font: '14px JetBrains Mono',
-        fillColor: Color.fromCssColorString('#4ade80'),
+        font: "600 14px 'DM Sans', sans-serif",
+        fillColor: Color.fromCssColorString(MISSION_COLORS.craft),
         outlineColor: Color.BLACK,
         outlineWidth: 3,
         style: 2,
@@ -290,7 +291,7 @@ export function useLunarMission(
             if (!pos) return 1_000;
             return computeAdaptiveScale(viewer, pos);
           }, false) as any,
-          silhouetteColor: Color.fromCssColorString('#4ade80'),
+          silhouetteColor: Color.fromCssColorString(MISSION_COLORS.craft),
           silhouetteSize: 1.0,
           colorBlendMode: ColorBlendMode.HIGHLIGHT,
         };

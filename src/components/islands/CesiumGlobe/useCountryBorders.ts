@@ -20,10 +20,11 @@ import {
   type Viewer as CesiumViewer,
 } from 'cesium';
 import { countryBorderRings, withHeight } from './country-borders';
+import { GLOBE_COLORS } from '../../../lib/layer-colors';
 
 /** Lifted a little off the ellipsoid so the lines never z-fight the globe surface. */
 const BORDER_HEIGHT_M = 800;
-const BORDER_COLOR = '#7f93b3';
+const BORDER_COLOR = GLOBE_COLORS.border;
 const BORDER_ALPHA = 0.55;
 const BORDER_WIDTH_PX = 1.25;
 

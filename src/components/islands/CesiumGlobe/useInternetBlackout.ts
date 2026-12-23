@@ -11,14 +11,15 @@ import {
 import { readableLabelWithScaling } from './cesium-helpers';
 import { setGlobeLabels, OVERLAY_LABEL_PRIORITY, type GlobeLabelSpec } from './globe-labels';
 import { INTERNET_BLACKOUTS } from '../../../lib/snapshots';
+import { SEVERITY_COLORS } from '../../../lib/layer-colors';
 
 
 
 
 const SEVERITY_STYLES: Record<string, { color: string; fillAlpha: number; outlineAlpha: number; fontSize: string }> = {
-  total: { color: '#ff2244', fillAlpha: 0.15, outlineAlpha: 0.6, fontSize: '14px' },
-  major: { color: '#ff6644', fillAlpha: 0.10, outlineAlpha: 0.5, fontSize: '12px' },
-  partial: { color: '#ff9944', fillAlpha: 0.07, outlineAlpha: 0.4, fontSize: '12px' },
+  total: { color: SEVERITY_COLORS.high, fillAlpha: 0.15, outlineAlpha: 0.6, fontSize: '14px' },
+  major: { color: SEVERITY_COLORS.medium, fillAlpha: 0.10, outlineAlpha: 0.5, fontSize: '12px' },
+  partial: { color: SEVERITY_COLORS.low, fillAlpha: 0.07, outlineAlpha: 0.4, fontSize: '12px' },
 };
 
 /** Internet blackout overlays synced to timeline */

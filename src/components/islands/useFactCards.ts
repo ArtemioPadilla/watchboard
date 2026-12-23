@@ -9,6 +9,8 @@ const FACT_CARD_THUMB_WIDTH = 480;
 //  Types
 // ────────────────────────────────────────────
 
+import { FACT_CARD_COLORS } from '../../lib/layer-colors';
+
 export type FactCardCategory = 'KINETIC' | 'INFRASTRUCTURE' | 'CIVILIAN IMPACT' | 'ESCALATION';
 
 export interface FactCard {
@@ -28,12 +30,10 @@ export interface FactCard {
 //  Constants
 // ────────────────────────────────────────────
 
-const CATEGORY_COLORS: Record<FactCardCategory, string> = {
-  KINETIC: '#ff2244',
-  INFRASTRUCTURE: '#ff8844',
-  'CIVILIAN IMPACT': '#ffaa00',
-  ESCALATION: '#ff44ff',
-};
+/** What the card says of its kind, in sentence case. */
+export function factCardLabel(category: FactCardCategory): string {
+  return category.charAt(0) + category.slice(1).toLowerCase();
+}
 
 // ────────────────────────────────────────────
 //  Helpers
@@ -119,7 +119,7 @@ export function buildFactCards(
       lon: pt.lon,
       lat: pt.lat,
       category,
-      categoryColor: CATEGORY_COLORS[category],
+      categoryColor: FACT_CARD_COLORS[category],
       utcTime,
       title: pt.label.toUpperCase(),
       thumbnail,

@@ -3,7 +3,7 @@ import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
-import { useFactCards } from './useFactCards';
+import { factCardLabel, useFactCards } from './useFactCards';
 import type { FactCard } from './useFactCards';
 
 // ────────────────────────────────────────────
@@ -34,7 +34,7 @@ function cardHtml(card: FactCard): string {
 
   return `<div class="fact-card">
   <div class="fact-card-header">
-    <span class="fact-card-category" style="color:${esc(card.categoryColor)}">${esc(card.category)}</span>
+    <span class="fact-card-category" style="color:${esc(card.categoryColor)}">${esc(factCardLabel(card.category))}</span>
     ${card.utcTime ? `<span class="fact-card-time">${esc(card.utcTime)}</span>` : ''}
   </div>
   <div class="fact-card-title">${esc(card.title)}</div>

@@ -20,6 +20,7 @@ import {
   type Bbox, type FlightRecord,
 } from '../../../lib/flights-source';
 import { getIconDataUri } from './cesium-icons';
+import { LAYER_COLORS } from '../../../lib/layer-colors';
 
 /**
  * Poll cadence. OpenSky's anonymous quota is 400 credits/day and a request
@@ -157,7 +158,7 @@ export function useFlights(
             },
             label: isMil && cs ? {
               text: cs,
-              fillColor: Color.fromCssColorString('#ffdd00'),
+              fillColor: Color.fromCssColorString(LAYER_COLORS.militaryFlights),
               outlineColor: Color.BLACK,
               outlineWidth: 2,
               style: LabelStyle.FILL_AND_OUTLINE,
@@ -176,8 +177,8 @@ export function useFlights(
         const behindLon = f.lon - (trailM / (111000 * Math.cos(f.lat * Math.PI / 180))) * Math.sin(headingRad);
         const trailStart = Cartesian3.fromDegrees(behindLon, behindLat, alt);
         const trailColor = isMil
-          ? Color.fromCssColorString('#ffdd00').withAlpha(0.35)
-          : Color.fromCssColorString('#00aaff').withAlpha(0.18);
+          ? Color.fromCssColorString(LAYER_COLORS.militaryFlights).withAlpha(0.35)
+          : Color.fromCssColorString(LAYER_COLORS.flights).withAlpha(0.18);
         const trailEntity = viewer.entities.add({
           polyline: { positions: [trailStart, pos], width: isMil ? 1.5 : 1.0, material: trailColor },
         });

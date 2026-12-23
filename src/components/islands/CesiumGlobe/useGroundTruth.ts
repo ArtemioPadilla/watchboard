@@ -12,7 +12,8 @@ import {
 } from 'cesium';
 import type { MapPoint } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
-import { buildFactCards, type FactCard, type FactCardCategory } from '../useFactCards';
+import { buildFactCards, factCardLabel, type FactCard } from '../useFactCards';
+import { FACT_CARD_COLORS, GLOBE_MARK_COLORS } from '../../../lib/layer-colors';
 
 // Re-export for consumers
 export type { FactCard as GroundTruthCard };
@@ -26,13 +27,6 @@ const CARD_PADDING = 12;
 const HEADER_HEIGHT = 20;
 const TITLE_HEIGHT = 24;
 const CARD_HEIGHT = HEADER_HEIGHT + TITLE_HEIGHT + CARD_PADDING * 2 + 4;
-
-const CATEGORY_COLORS: Record<FactCardCategory, string> = {
-  KINETIC: '#ff2244',
-  INFRASTRUCTURE: '#ff8844',
-  'CIVILIAN IMPACT': '#ffaa00',
-  ESCALATION: '#ff44ff',
-};
 
 /** Draw a rounded rectangle path (compatible with older browsers) */
 function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -59,29 +53,29 @@ function renderFactCardCanvas(card: FactCard): HTMLCanvasElement {
 
   // Background
   ctx.fillStyle = 'rgba(12, 14, 18, 0.92)';
-  roundRectPath(ctx, 0, 0, CARD_WIDTH, CARD_HEIGHT, 6);
+  roundRectPath(ctx, 0, 0, CARD_WIDTH, CARD_HEIGHT, 8);
   ctx.fill();
 
   // Border
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
   ctx.lineWidth = 1;
-  roundRectPath(ctx, 0.5, 0.5, CARD_WIDTH - 1, CARD_HEIGHT - 1, 6);
+  roundRectPath(ctx, 0.5, 0.5, CARD_WIDTH - 1, CARD_HEIGHT - 1, 8);
   ctx.stroke();
 
   // Category accent line (top)
-  const catColor = CATEGORY_COLORS[card.category] || '#ff4444';
+  const catColor = FACT_CARD_COLORS[card.category];
   ctx.fillStyle = catColor;
   ctx.fillRect(CARD_PADDING, CARD_PADDING, 3, HEADER_HEIGHT);
 
   // Category label
-  ctx.font = "bold 12px 'JetBrains Mono', monospace";
+  ctx.font = "600 12px 'DM Sans', sans-serif";
   ctx.fillStyle = catColor;
   ctx.textBaseline = 'middle';
-  ctx.fillText(card.category, CARD_PADDING + 8, CARD_PADDING + HEADER_HEIGHT / 2);
+  ctx.fillText(factCardLabel(card.category), CARD_PADDING + 8, CARD_PADDING + HEADER_HEIGHT / 2);
 
   // UTC time (right-aligned)
   if (card.utcTime) {
-    ctx.font = "12px 'JetBrains Mono', monospace";
+    ctx.font = "12px 'DM Sans', sans-serif";
     ctx.fillStyle = 'rgba(232, 233, 237, 0.5)';
     ctx.textAlign = 'right';
     ctx.fillText(card.utcTime, CARD_WIDTH - CARD_PADDING, CARD_PADDING + HEADER_HEIGHT / 2);
@@ -89,12 +83,12 @@ function renderFactCardCanvas(card: FactCard): HTMLCanvasElement {
   }
 
   // Title
-  ctx.font = "bold 12px 'JetBrains Mono', monospace";
-  ctx.fillStyle = '#e8e9ed';
+  ctx.font = "600 12px 'DM Sans', sans-serif";
+  ctx.fillStyle = GLOBE_MARK_COLORS.name;
   // Truncate title to fit
   let title = card.title;
   while (ctx.measureText(title).width > CARD_WIDTH - CARD_PADDING * 2 && title.length > 3) {
-    title = title.slice(0, -4) + '...';
+    title = title.slice(0, -2) + '…';
   }
   ctx.fillText(title, CARD_PADDING, CARD_PADDING + HEADER_HEIGHT + TITLE_HEIGHT / 2 + 4);
 
@@ -137,7 +131,7 @@ export function useGroundTruth(
     setCount(builtCards.length);
 
     for (const card of builtCards) {
-      const cssColor = CATEGORY_COLORS[card.category] || '#ff4444';
+      const cssColor = FACT_CARD_COLORS[card.category];
       const color = Color.fromCssColorString(cssColor);
 
       // Canvas-rendered card billboard (convert to data URI to avoid Cesium loading errors)

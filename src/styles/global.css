@@ -115,7 +115,8 @@
   --radius-panel: 8px;
   --radius-pill: 999px;
   --panel: rgba(10,11,14,0.92);
-  --panel-solid: #0c0e13;
+  /* Never quite opaque: under an opaque panel that scrolls, Chromium stops drawing the globe, past the panel's edge too. */
+  --panel-solid: rgba(12,14,19,0.985);
   --shadow-panel: 0 8px 28px rgba(0,0,0,0.45);
   --scrim: rgba(10,11,14,0.6);
   --fill-soft: rgba(255,255,255,0.04);
@@ -771,12 +772,6 @@ body::before {
   line-height: 1;
 }
 
-.map-events-toggle-badge {
-  font-size: var(--size-note);
-  color: var(--text-secondary);
-  font-weight: 400;
-}
-
 .map-events-panel {
   position: absolute;
   top: 86px; /* aligned with .map-events-toggle, clear of the zoom control */
@@ -811,7 +806,7 @@ body::before {
   flex-shrink: 0;
 }
 
-.map-events-panel .map-events-title {
+.map-events-header .map-events-title {
   margin: 0;
   font: 600 var(--size-title)/1.25 var(--font-title);
   color: var(--text-primary);
@@ -917,9 +912,9 @@ body::before {
   transition: border-color 0.15s;
 }
 
-.map-event-card:hover {
-  border-color: var(--border-light);
-}
+.map-event-card:hover,
+.map-event-card.is-active { border-color: var(--border-light); }
+.map-event-card.is-active { background: var(--fill-hover); }
 
 .map-event-card-header {
   display: flex;
@@ -1277,6 +1272,11 @@ body::before {
   overflow-wrap: anywhere;
   line-height: 1.3;
 }
+
+/* What a layer offers once it is on: a key to its colours, a choice. */
+.map-layer-more { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 0 8px 6px 26px; color: var(--text-secondary); font-size: var(--size-note); }
+.map-key { display: inline-flex; align-items: center; gap: 6px; }
+.map-key::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--key); }
 
 .map-layer-count {
   color: var(--text-secondary);
@@ -1719,7 +1719,7 @@ body::before {
 .cc-sel-headline { margin: 8px 0 0; font-size: var(--size-control); line-height: 1.4; color: var(--text-primary); }
 .cc-kpi-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
 .cc-kpi-row > div { min-width: 0; }
-.cc-kpi-value { display: block; font: 600 var(--size-title)/1.1 var(--font-title); color: var(--text-primary); }
+.cc-kpi-value { display: block; font: 600 var(--size-title)/1.1 var(--font-title); font-variant-numeric: lining-nums; color: var(--text-primary); }
 .cc-kpi-label { display: block; font-size: var(--size-note); line-height: 1.3; color: var(--text-secondary); }
 .cc-sel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
 .cc-open-link { margin-left: auto; }
@@ -1959,7 +1959,8 @@ body::before {
   pointer-events: none;
 }
 .map-layers-share { margin-left: auto; margin-right: 8px; padding: 2px 6px; border-color: transparent; }
-.globe-toolbar-icon.share-view-btn { padding: 0; gap: 0; border-radius: 8px; }
+.globe-toolbar-icon.share-view-btn,
+.mobile-sheet-share.share-view-btn { padding: 0; color: var(--text-primary); }
 
 /* ── Source status chips (islands/shared/SourceStatusChip.tsx) ── */
 .source-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
@@ -2357,7 +2358,6 @@ body::before {
 .dossier-panel { z-index: 61; }
 .globe-toolbar-icon.share-view-btn--copied { color: var(--accent-green); border-color: var(--accent-green); }
 .globe-toolbar-icon.share-view-btn--failed { color: var(--accent-amber); border-color: var(--accent-amber); }
-.mobile-sheet-share { margin: 0 4px; padding: 4px 6px; align-self: center; }
 
 /* ── Homepage globe reticles (audit F1) ──
    Selected tracker: solid ring with its name. The tour's current stop:

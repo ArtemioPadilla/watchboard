@@ -11,15 +11,7 @@ import {
 import { readableLabelWithScaling } from './cesium-helpers';
 import { setGlobeLabels, OVERLAY_LABEL_PRIORITY, type GlobeLabelSpec } from './globe-labels';
 import { GPS_JAMMING_ZONES } from '../../../lib/snapshots';
-
-
-
-
-const SEVERITY_COLORS: Record<string, string> = {
-  high: '#ff2244',
-  medium: '#ff6644',
-  low: '#ff9944',
-};
+import { LAYER_COLORS, SEVERITY_COLORS } from '../../../lib/layer-colors';
 
 const SEVERITY_ALPHA: Record<string, number> = {
   high: 0.18,
@@ -80,7 +72,7 @@ export function useGpsJamming(
       if (zone.endDate && dateStr > zone.endDate) continue;
 
       active++;
-      const cssColor = SEVERITY_COLORS[zone.severity] || '#ff4444';
+      const cssColor = SEVERITY_COLORS[zone.severity] ?? LAYER_COLORS.gpsJamming;
       const color = Color.fromCssColorString(cssColor);
       const fillAlpha = SEVERITY_ALPHA[zone.severity] || 0.12;
 

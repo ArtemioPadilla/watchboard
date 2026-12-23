@@ -11,6 +11,7 @@ import {
   type Entity,
 } from 'cesium';
 import { readableLabel } from './cesium-helpers';
+import { SHIP_COLORS } from '../../../lib/layer-colors';
 
 /** AIS position report from AISStream.io WebSocket */
 interface AisPositionReport {
@@ -42,12 +43,12 @@ interface ShipState {
 /** NavigationStatus: 0=underway engine, 1=at anchor, 5=moored, 7=fishing, 8=sailing */
 function classifyShip(navStatus: number, speed: number): { color: string; size: number; isAnchored: boolean } {
   if (navStatus === 1 || navStatus === 5 || speed < 0.5) {
-    return { color: '#888888', size: 3, isAnchored: true };
+    return { color: SHIP_COLORS.anchored, size: 3, isAnchored: true };
   }
   if (navStatus === 0 && speed > 0.5) {
-    return { color: '#00ddaa', size: 5, isAnchored: false };
+    return { color: SHIP_COLORS.underway, size: 5, isAnchored: false };
   }
-  return { color: '#00aa88', size: 3, isAnchored: false };
+  return { color: SHIP_COLORS.slow, size: 3, isAnchored: false };
 }
 
 const LS_KEY = 'aisstream-api-key';

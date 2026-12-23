@@ -33,6 +33,14 @@ describe('DESIGN.md', () => {
   });
 });
 
+describe('a panel over a map', () => {
+  it('is never fully opaque: Chromium would stop drawing the globe under one that scrolls', () => {
+    const alpha = Number(token('panel-solid')!.match(/^rgba\([^)]*,\s*([\d.]+)\)$/)?.[1]);
+    expect(alpha).toBeGreaterThan(0.95);
+    expect(alpha).toBeLessThan(1);
+  });
+});
+
 describe('the design rules', () => {
   it('count what they say', () => {
     expect(countDesign("a { color: #fff; background: rgba(0, 0, 0, .5); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; transition: all .2s }"))
