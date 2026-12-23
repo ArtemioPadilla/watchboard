@@ -14,9 +14,9 @@ const entries = Array.from({ length: 60 }, (_, i) => ({
 
 const render = (list = entries, initialPage = 0) => renderToStaticMarkup(createElement(RunLog, {
   entries: list,
-  expandedTimestamp: null,
+  expandedFile: null,
   loadedRuns: new Map(),
-  loadingTimestamp: null,
+  loadingFile: null,
   onToggle: () => {},
   initialPage,
 }));
@@ -45,6 +45,12 @@ describe('RunLog (F-10: /metrics/ was 79,400 px of unpaginated rows)', () => {
     const html = render(entries, 2);
     expect(html.match(/data-run-entry=/g)).toHaveLength(10);
     expect(html).toContain('51–60 of 60');
+  });
+
+  it('names each row by its file: two runs of the same second stay two rows', () => {
+    const twins = entries.slice(0, 4).map((e) => ({ ...e, timestamp: '2026-12-23T17:56:00Z' }));
+    const names = [...render(twins).matchAll(/data-run-entry="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(names).size).toBe(4);
   });
 
   it('no pager when everything fits', () => {
