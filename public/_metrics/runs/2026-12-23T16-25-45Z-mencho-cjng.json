@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T16:25:45Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mencho-cjng"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/mexico/2026/12/23/enfrentamiento-entre-militares-y-sicarios-del-cjng-deja-cuatro-muertos-hay-un-soldado-entre-las-victimas-l-video/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
