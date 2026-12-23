@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T17:55:51Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "paraguay-pena-impeachment"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/america-latina/2026/12/23/el-gobierno-paraguayo-abono-el-anticipo-de-las-liquidaciones-a-los-empleados-de-ueno-bank/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
