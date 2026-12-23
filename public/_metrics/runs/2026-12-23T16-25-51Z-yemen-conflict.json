@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T16:25:51Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "yemen-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.naharnet.com/stories/en/324630-airstrikes-in-yemen-kill-1-and-injure-11-others",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
