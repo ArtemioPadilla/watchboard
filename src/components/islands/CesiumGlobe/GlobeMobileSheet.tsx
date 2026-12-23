@@ -84,7 +84,7 @@ interface Props {
 
 /* ── Snap points (px from bottom of viewport) ─────── */
 
-const PEEK_HEIGHT = 80;
+const PEEK_HEIGHT = 116;
 const HALF_RATIO = 0.50;
 const FULL_RATIO = 0.85;
 

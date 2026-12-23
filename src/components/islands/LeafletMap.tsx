@@ -28,6 +28,7 @@ import { useLocale } from '../../i18n/useLocale';
 import { isMotionStill } from '../../lib/motion';
 import { nameLang } from '../../lib/text-lang';
 import { lineTimeFactor, newestInWindow, pointTimeFactor, type TimeWindow } from '../../lib/time-window';
+import { FRONT_ZONE_COLOR, LAYER_COLORS, MAP_BACKGROUND, MARK_DARK, MARK_LIGHT } from '../../lib/layer-colors';
 
 // ────────────────────────────────────────────
 //  Types
@@ -529,7 +530,7 @@ function OffMapChip({ points }: { points: readonly MapPoint[] }) {
     <button
       ref={ref}
       type="button"
-      className="map-offmap-chip"
+      className="map-offmap-chip wb-pill wb-pill--over"
       data-testid="map-offmap-chip"
       title={tf('map.offMapTitle', locale, { names })}
       onClick={() => {
@@ -699,7 +700,7 @@ export default function LeafletMap({
         : bounds ? { bounds } : { center, zoom: 5 })}
       minZoom={3}
       maxZoom={12}
-      style={{ width: '100%', height: '100%', background: '#0d0f14' }}
+      style={{ width: '100%', height: '100%', background: MAP_BACKGROUND }}
       scrollWheelZoom={false}
       zoomControl={false}
       {...(passive ? {
@@ -739,7 +740,7 @@ export default function LeafletMap({
           <Polygon
             positions={terminatorPolygon}
             pathOptions={{
-              fillColor: '#000',
+              fillColor: MARK_DARK,
               fillOpacity: 0.15,
               weight: 0,
               stroke: false,
@@ -837,8 +838,8 @@ export default function LeafletMap({
             center={[w.lat, w.lon]}
             radius={Math.max(15000, w.cloudCover * 800)}
             pathOptions={{
-              color: '#88ccff',
-              fillColor: '#88ccff',
+              color: LAYER_COLORS.weather,
+              fillColor: LAYER_COLORS.weather,
               fillOpacity: Math.min(0.25, w.cloudCover / 400),
               weight: 0.5,
               opacity: Math.min(0.3, w.cloudCover / 300),
@@ -857,8 +858,8 @@ export default function LeafletMap({
           center={[pt.lat, pt.lon]}
           radius={pt.zoneRadius ?? 40000}
           pathOptions={{
-            color: '#9b59b6',
-            fillColor: '#9b59b6',
+            color: FRONT_ZONE_COLOR,
+            fillColor: FRONT_ZONE_COLOR,
             fillOpacity: 0.08,
             weight: 1,
             opacity: 0.3,
@@ -1032,7 +1033,7 @@ export default function LeafletMap({
           radius={markerRadius(pt.cat, pt.tier) + 5}
           interactive={false}
           className="map-newest-ring"
-          pathOptions={{ color: '#ffffff', weight: 1.5, fill: false, opacity: 0.8 }}
+          pathOptions={{ color: MARK_LIGHT, weight: 1.5, fill: false, opacity: 0.8 }}
         />
       ))}
 
@@ -1047,7 +1048,7 @@ export default function LeafletMap({
               center={[ringPoint.lat, ringPoint.lon]}
               radius={markerRadius(ringPoint.cat, ringPoint.tier) + 7}
               interactive={false}
-              pathOptions={{ color: '#ffffff', weight: 2, fill: false, opacity: 0.95 }}
+              pathOptions={{ color: MARK_LIGHT, weight: 2, fill: false, opacity: 0.95 }}
             >
               {/* The selected point's own label is not drawn (labelled skips it): this is its name. */}
               <Tooltip pane="tooltipPane" permanent direction="top" offset={[0, -14]} className="dark-tooltip sel-tooltip">
@@ -1061,7 +1062,7 @@ export default function LeafletMap({
               center={selectedLineMid}
               radius={4}
               interactive={false}
-              pathOptions={{ color: '#ffffff', weight: 2, fillColor: lineColor(selectedLine.cat, categories), fillOpacity: 1 }}
+              pathOptions={{ color: MARK_LIGHT, weight: 2, fillColor: lineColor(selectedLine.cat, categories), fillOpacity: 1 }}
             >
               <Tooltip pane="tooltipPane" permanent direction="top" offset={[0, -8]} className="dark-tooltip sel-tooltip">
                 {clipLabel(selectedLine.label, SELECTED_LABEL_MAX_CHARS)}
@@ -1078,8 +1079,8 @@ export default function LeafletMap({
           center={[f.lat, f.lon]}
           radius={f.isMilitary ? 5 : 3}
           pathOptions={{
-            color: f.isMilitary ? '#ffdd00' : '#00aaff',
-            fillColor: f.isMilitary ? '#ffdd00' : '#00aaff',
+            color: f.isMilitary ? LAYER_COLORS.militaryFlights : LAYER_COLORS.flights,
+            fillColor: f.isMilitary ? LAYER_COLORS.militaryFlights : LAYER_COLORS.flights,
             fillOpacity: 0.8,
             weight: f.isMilitary ? 2 : 1,
           }}

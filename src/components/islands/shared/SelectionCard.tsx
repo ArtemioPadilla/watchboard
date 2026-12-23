@@ -94,7 +94,7 @@ export default function SelectionCard({
   const langOf = (to: string | undefined) => (locale === 'en' || !to || to.startsWith(spanishBase(base)) ? undefined : 'en');
 
   return (
-    <aside className={`sel-card sel-card--${variant}`} aria-label={t('selection.region', locale)}>
+    <aside className={`sel-card wb-panel sel-card--${variant}`} aria-label={t('selection.region', locale)}>
       <div className="sel-card-sr" aria-live="polite">{announced ? tf('selection.announce', locale, { name: announced }) : ''}</div>
       <div className="sel-card-head">
         <span className="sel-card-cat">
@@ -196,13 +196,13 @@ export default function SelectionCard({
       )}
 
       <div className="sel-card-actions">
-        {(!other || other.position) && <button type="button" onClick={onCenter}>{t('selection.center', locale)}</button>}
-        {date && !other && <button type="button" onClick={() => onShowOnTimeline(date)}>{t('selection.showOnTimeline', locale)}</button>}
+        {(!other || other.position) && <button type="button" className="wb-pill" onClick={onCenter}>{t('selection.center', locale)}</button>}
+        {date && !other && <button type="button" className="wb-pill" onClick={() => onShowOnTimeline(date)}>{t('selection.showOnTimeline', locale)}</button>}
         {pile.length > 1 && onReplayPile && !replay && (
-          <button type="button" onClick={onReplayPile} data-testid="selection-replay-pile">{t('selection.replayPile', locale)}</button>
+          <button type="button" className="wb-pill" onClick={onReplayPile} data-testid="selection-replay-pile">{t('selection.replayPile', locale)}</button>
         )}
         {!other && (
-          <button type="button" onClick={onToggleIsolate} aria-pressed={isolated}>
+          <button type="button" className="wb-pill" onClick={onToggleIsolate} aria-pressed={isolated}>
             {isolated ? t('selection.showAll', locale) : t('selection.isolate', locale)}
           </button>
         )}

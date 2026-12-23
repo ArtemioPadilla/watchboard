@@ -1,36 +1,34 @@
 /* ReplayBar — "How it unfolded" (audit F6), at the top of the selection card. */
 .replay-bar {
-  margin: 0 0 0.65rem;
-  padding: 0.45rem 0.55rem 0.5rem;
-  border: 1px solid rgba(52, 152, 219, 0.55);
-  border-radius: 6px;
-  background: rgba(52, 152, 219, 0.08);
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.65rem 0.6rem;
+  border-radius: var(--radius-panel);
+  background: var(--fill-soft);
   outline: none;
 }
-.replay-bar:focus-visible { box-shadow: 0 0 0 2px var(--accent-blue, #3498db); }
+.replay-bar:focus-visible { box-shadow: 0 0 0 2px var(--accent-blue); }
 
 .replay-bar-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted, #8b8fa2);
+  font-size: var(--size-note);
+  color: var(--text-secondary);
 }
 .replay-bar-name {
-  text-transform: uppercase;
   font-weight: 600;
-  color: var(--accent-blue, #3498db);
+  color: var(--text-primary);
 }
-.replay-bar-day { margin-left: auto; color: var(--text-secondary, #9498a8); }
+.replay-bar-day {
+  margin-left: auto;
+}
 
 .replay-bar-title {
   margin: 0.3rem 0 0.4rem;
-  font-size: 0.8rem;
+  font-size: var(--size-control);
   line-height: 1.35;
-  color: var(--text-primary, #e8e9ed);
+  color: var(--text-primary);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -54,23 +52,6 @@
   align-items: center;
   gap: 6px;
 }
-.replay-bar-actions button {
-  min-width: 30px;
-  min-height: 28px;
-  padding: 3px 8px;
-  border: 1px solid var(--border-light, #363a4a);
-  border-radius: 6px;
-  background: var(--bg-card, #181b23);
-  color: var(--text-primary, #e8e9ed);
-  font-size: 0.75rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.replay-bar-actions button:hover:not(:disabled),
-.replay-bar-actions button:focus-visible { background: var(--bg-card-hover, #1e2130); }
-.replay-bar-actions button:disabled { opacity: 0.4; cursor: default; }
 .replay-bar-actions .replay-bar-close {
   margin-left: auto;
-  font-family: 'JetBrains Mono', monospace;
-  letter-spacing: 0.03em;
 }

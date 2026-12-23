@@ -7,6 +7,7 @@ import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
 import { formatDate, formatDateRange } from '../../../lib/timeline-bar-utils';
 import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
+import { CONFIDENCE_COLORS } from '../../../lib/layer-colors';
 
 /**
  * The events panel of the 2D map and of the globe (plan F5). They were two
@@ -40,12 +41,6 @@ const POLE_LABELS: Record<string, string> = {
   middle_eastern: 'ME',
   eastern: 'E',
   international: 'I',
-};
-
-const CONFIDENCE_COLORS: Record<string, string> = {
-  high: '#2ecc71',
-  medium: '#f39c12',
-  low: '#e74c3c',
 };
 
 export default function EventsPanel({ events, window: win, isOpen, onToggle, variant, activeEventId, locatableIds, onLocate }: Props) {
@@ -94,7 +89,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
       <button
         ref={toggleRef}
         type="button"
-        className={`${p}-events-toggle`}
+        className={`${p}-events-toggle${p === 'map' ? ' wb-pill wb-pill--over' : ''}`}
         onClick={onToggle}
         aria-expanded={false}
         data-testid={p === 'globe' ? 'globe-intel-toggle' : 'map-events-toggle'}
@@ -104,7 +99,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
           ? <span className="globe-events-toggle-label">{t('globe.intel', locale)}</span>
           : <span className="sr-only">{t('a11y.openEventsPanel', locale)}</span>}
         {list.total > 0 && (
-          <span className={`${p}-events-toggle-badge`}>{list.total}</span>
+          <span className={`${p}-events-toggle-badge${p === 'map' ? ' wb-count' : ''}`}>{list.total}</span>
         )}
       </button>
     );
@@ -114,7 +109,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
 
   return (
     <section
-      className={`${p}-events-panel`}
+      className={`${p}-events-panel${p === 'map' ? ' wb-panel' : ''}`}
       aria-labelledby={`${uid}-title`}
       data-testid="events-panel"
       onKeyDown={e => {
@@ -177,7 +172,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                       {ev.confidence && (
                         <span
                           className={`${p}-event-confidence-dot`}
-                          style={{ background: CONFIDENCE_COLORS[ev.confidence] || '#888' }}
+                          style={{ background: CONFIDENCE_COLORS[ev.confidence] }}
                           title={`${t('selection.confidence', locale)}: ${t(confidenceKey(ev.confidence), locale)}`}
                         />
                       )}
@@ -247,7 +242,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                                     />
                                     {m.type === 'video' && (
                                       <span
-                                        style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '1.6rem', textShadow: '0 1px 4px rgba(0,0,0,0.8)', background: 'rgba(0,0,0,0.18)', pointerEvents: 'none' }}
+                                        className="event-video-mark"
                                         aria-hidden="true"
                                       >
                                         &#9654;

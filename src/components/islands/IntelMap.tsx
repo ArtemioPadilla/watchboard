@@ -619,7 +619,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
         )}
 
         {shown.points.length === 0 && shown.lines.length === 0 && (
-          <div className="map-empty" role="status" data-testid="map-empty">
+          <div className="map-empty wb-panel" role="status" data-testid="map-empty">
             {points.length === 0 && lines.length === 0
               ? t('map.emptyTracker', locale)
               : tf('map.emptyDate', locale, { date: formatSnapshotDate(currentDate, locale) })}
@@ -638,7 +638,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
                   onClick={() => toggleFilter(c.id)}
                   aria-pressed={activeFilters.has(c.id)}
                 >
-                  <span className="fdot" style={{ background: c.color }} />
+                  <span className="fdot" style={{ background: activeFilters.has(c.id) ? c.color : undefined, boxShadow: `inset 0 0 0 2px ${c.color}` }} />
                   {c.label}
                   {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
                     <span className="filter-count">{pointCounts[c.id]}</span>
@@ -733,7 +733,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           tools={hasEarlier || compare ? (
             <button
               type="button"
-              className="utl-compare"
+              className="utl-compare wb-pill"
               aria-pressed={!!compare}
               onClick={toggleCompare}
               title={t('compare.startTitle', locale)}

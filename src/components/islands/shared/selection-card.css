@@ -5,16 +5,10 @@
   /* The globe's layout grid sets pointer-events: none; without this every
      click on the card fell through to the globe. */
   pointer-events: auto;
-  width: 300px;
+  width: 320px;
+  box-shadow: var(--shadow-panel);
   overflow-y: auto;
-  background: rgba(18, 20, 26, 0.94);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-light, #363a4a);
-  border-left: 3px solid var(--text-secondary, #9498a8);
-  border-radius: 8px;
   padding: 0.75rem 0.9rem 0.85rem;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-  color: var(--text-primary, #e8e9ed);
   animation: fadeSlideIn 0.2s ease;
 }
 
@@ -45,10 +39,7 @@
   max-height: none;
   box-shadow: none;
   background: transparent;
-  backdrop-filter: none;
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
+  border: 0;
   border-radius: 0;
   animation: none;
 }
@@ -78,12 +69,9 @@ html[data-motion='still'] .sel-card { animation: none; }
 .sel-card-cat {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary, #9498a8);
+  gap: 8px;
+  font-size: var(--size-note);
+  color: var(--text-secondary);
 }
 
 .sel-card-dot {
@@ -91,41 +79,40 @@ html[data-motion='still'] .sel-card { animation: none; }
   height: 9px;
   border-radius: 50%;
   flex: none;
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
 }
 
 .sel-card-close {
   min-width: 28px;
   min-height: 28px;
-  border: 1px solid var(--border, #2a2d3a);
-  border-radius: 6px;
+  border: 0;
+  border-radius: 50%;
   background: transparent;
-  color: var(--text-secondary, #9498a8);
-  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-size: var(--size-title);
   line-height: 1;
   cursor: pointer;
 }
 .sel-card-close:hover,
-.sel-card-close:focus-visible { color: var(--text-primary, #e8e9ed); border-color: var(--border-light, #363a4a); }
+.sel-card-close:focus-visible {
+  color: var(--text-primary);
+  background: var(--fill-hover);
+}
 
 .sel-card-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.08rem;
-  font-weight: 600;
-  line-height: 1.25;
-  margin: 0 0 0.35rem;
+  font: 600 var(--size-title)/1.25 var(--font-title);
+  margin: 0 0 0.4rem;
 }
 
 .sel-card-body {
-  font-size: 0.8rem;
+  font-size: var(--size-control);
   line-height: 1.45;
-  color: var(--text-secondary, #9498a8);
+  color: var(--text-secondary);
   margin: 0 0 0.5rem;
 }
 
 .sel-card-hint {
-  font-size: 0.75rem;
-  color: var(--text-secondary, #9498a8);
+  font-size: var(--size-note);
+  color: var(--text-secondary);
   margin: 0 0 0.4rem;
 }
 
@@ -134,26 +121,21 @@ html[data-motion='still'] .sel-card { animation: none; }
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--text-muted, #8b8fa2);
+  font-size: var(--size-note);
+  color: var(--text-secondary);
   margin-bottom: 0.6rem;
 }
-.sel-card-meta .source-chip { font-size: 0.75rem; }
+.sel-card-meta .source-chip { font-size: var(--size-note); }
 
 .sel-card-facts {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 3px 10px;
   margin: 0 0 0.5rem;
-  font-size: 0.75rem;
+  font-size: var(--size-note);
 }
 .sel-card-facts dt {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted, #8b8fa2);
+  color: var(--text-secondary);
   align-self: center;
 }
 .sel-card-facts dd { margin: 0; }
@@ -176,58 +158,44 @@ html[data-motion='still'] .sel-card { animation: none; }
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
-  color: var(--text-primary, #e8e9ed);
+  color: var(--text-primary);
   text-align: left;
-  font-size: 0.78rem;
+  font-size: var(--size-note);
   cursor: pointer;
 }
 .sel-card-list button:hover,
-.sel-card-list button:focus-visible { background: var(--bg-card-hover, #1e2130); border-color: var(--border, #2a2d3a); }
+.sel-card-list button:focus-visible { background: var(--bg-card-hover); border-color: var(--border); }
 .sel-card-list-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sel-card-list-date { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted, #8b8fa2); }
+.sel-card-list-date {
+  font-size: var(--size-note);
+  color: var(--text-secondary);
+}
 
 .sel-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-.sel-card-actions button {
-  min-height: 28px;
-  padding: 4px 10px;
-  border: 1px solid var(--border-light, #363a4a);
-  border-radius: 6px;
-  background: var(--bg-card, #181b23);
-  color: var(--text-primary, #e8e9ed);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-}
-.sel-card-actions button:hover,
-.sel-card-actions button:focus-visible { background: var(--bg-card-hover, #1e2130); }
-.sel-card-actions button[aria-pressed='true'] { border-color: var(--accent-blue, #3498db); color: var(--accent-blue, #3498db); }
 
 .sel-card-link {
   display: inline-block;
-  margin-top: 0.55rem;
-  font-size: 0.75rem;
-  color: var(--accent-blue, #3498db);
+  margin-top: 0.6rem;
+  font-size: var(--size-control);
+  color: var(--text-primary);
+  text-underline-offset: 3px;
 }
 
 /* "Also in…" (F6): the same happening in other trackers. */
 .sel-card-also {
   margin: 0 0 0.6rem;
   padding-top: 0.5rem;
-  border-top: 1px solid var(--border, #2a2d3a);
+  border-top: 1px solid var(--border);
 }
 .sel-card-also-h {
   margin: 0 0 0.3rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  font-size: var(--size-note);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted, #8b8fa2);
+  color: var(--text-secondary);
 }
 .sel-card-also-list {
   list-style: none;
@@ -241,25 +209,26 @@ html[data-motion='still'] .sel-card { animation: none; }
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0 8px;
-  font-size: 0.75rem;
+  font-size: var(--size-note);
   line-height: 1.35;
 }
-.sel-card-also-tracker { font-weight: 600; color: var(--text-primary, #e8e9ed); }
+.sel-card-also-tracker { font-weight: 600; color: var(--text-primary); }
 .sel-card-also-date {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--text-muted, #8b8fa2);
+  font-size: var(--size-note);
+  color: var(--text-secondary);
   align-self: center;
 }
-.sel-card-also-title { grid-column: 1 / -1; color: var(--text-secondary, #9498a8); }
-a.sel-card-also-title { color: var(--accent-blue, #3498db); }
+.sel-card-also-title { grid-column: 1 / -1; color: var(--text-secondary); }
+a.sel-card-also-title {
+  color: var(--text-primary);
+}
 a.sel-card-also-title:hover,
 a.sel-card-also-title:focus-visible { text-decoration: underline; }
 .sel-card-also-more {
   display: inline-block;
   margin-top: 0.35rem;
-  font-size: 0.75rem;
-  color: var(--accent-blue, #3498db);
+  font-size: var(--size-note);
+  color: var(--text-primary);
 }
 
 /* Phones: a bottom sheet over the map. */
@@ -270,9 +239,9 @@ a.sel-card-also-title:focus-visible { text-decoration: underline; }
     width: auto;
     top: auto;
     max-height: 46%;
-    border-radius: 12px 12px 8px 8px;
+    border-radius: var(--radius-panel);
   }
-  .sel-card--2d { bottom: 8px; max-height: 60%; }
+  .sel-card--2d { bottom: 8px; }
   .sel-card--3d { position: fixed; bottom: 8px; max-height: 46vh; }
   /* The phone map tab is short: keep the description to three lines and the
      actions in view at the bottom of the scrolling card. */
@@ -287,8 +256,11 @@ a.sel-card-also-title:focus-visible { text-decoration: underline; }
     bottom: -0.85rem;
     margin: 0 -0.9rem -0.85rem;
     padding: 0.5rem 0.9rem 0.6rem;
-    background: rgba(18, 20, 26, 0.98);
+    background: var(--panel-solid);
   }
+  .sel-card-actions .wb-pill { min-height: 28px; padding-inline: 0.6rem; font-size: var(--size-note); }
+  /* In a replay the card is for reading: the actions wait at its end. */
+  .sel-card:not(.sel-card--sheet):has(.replay-bar) .sel-card-actions { position: static; }
 }
 
 /* While something is selected, the other permanent labels step back so the
@@ -298,6 +270,5 @@ a.sel-card-also-title:focus-visible { text-decoration: underline; }
 }
 .leaflet-tooltip.sel-tooltip {
   font-weight: 600;
-  border-color: rgba(255, 255, 255, 0.7);
   z-index: 1;
 }

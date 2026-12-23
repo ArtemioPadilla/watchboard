@@ -9,6 +9,7 @@ import { groupLayers, layerOrigin, registryIdFor, type LayerOrigin } from '../..
 import { LayerDate, LayerGroupHeading, LayerInfoButton, LayerInfoNote, useLayerInfo } from './shared/LayerInfo';
 import { t, type TranslationKey } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
+import { LAYER_COLORS, REFERENCE_LAYER_COLOR } from '../../lib/layer-colors';
 
 // ────────────────────────────────────────────
 //  Layer metadata
@@ -18,28 +19,24 @@ interface LayerDef {
   key: keyof LayerState;
   label: TranslationKey;
   color: string;
-  icon: string;
 }
 
 const LAYER_DEFS: LayerDef[] = [
-  { key: 'factCards', label: 'globe.factCards', color: '#ffaa00', icon: '\u25A3' },
-  { key: 'noFlyZones', label: 'layers.nfz', color: '#e74c3c', icon: '\u2718' },
-  { key: 'gpsJamming', label: 'layers.gpsJam', color: '#ff4444', icon: '\u25C9' },
-  { key: 'internetBlackout', label: 'layers.internetBlackout', color: '#ff6644', icon: '\u25A0' },
-  { key: 'flights', label: 'layers.flights', color: '#00aaff', icon: '\u2708' },
-  { key: 'earthquakes', label: 'layers.earthquakes', color: '#ff9900', icon: '\u25B2' },
-  { key: 'weather', label: 'layers.weather', color: '#88ccff', icon: '\u2601' },
-  { key: 'terminator', label: 'layers.dayNight', color: '#4488aa', icon: '\u25D1' },
+  { key: 'factCards', label: 'globe.factCards', color: LAYER_COLORS.factCards },
+  { key: 'noFlyZones', label: 'layers.nfz', color: LAYER_COLORS.noFlyZones },
+  { key: 'gpsJamming', label: 'layers.gpsJam', color: LAYER_COLORS.gpsJamming },
+  { key: 'internetBlackout', label: 'layers.internetBlackout', color: LAYER_COLORS.internetBlackout },
+  { key: 'flights', label: 'layers.flights', color: LAYER_COLORS.flights },
+  { key: 'earthquakes', label: 'layers.earthquakes', color: LAYER_COLORS.earthquakes },
+  { key: 'weather', label: 'layers.weather', color: LAYER_COLORS.weather },
+  { key: 'terminator', label: 'layers.dayNight', color: LAYER_COLORS.terminator },
 ];
-
-const EXTRA_COLOR: Record<string, string> = { 'gdacs-alerts': '#ff9100', 'deepstate-frontline': '#c62828' };
 
 /** One row of the panel, whatever kind of layer it is. */
 interface Row {
   key: string;
   label: string;
   color: string;
-  icon: string;
   active: boolean;
   count: number;
   chip?: SourceStatusItem;
@@ -104,15 +101,15 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
   if (!expanded) {
     return (
       <button
-        className="map-layers-toggle"
+        className="map-layers-toggle wb-pill wb-pill--over"
         onClick={toggleExpanded}
         aria-expanded={false}
         title={t('map.overlayLayers', locale)}
       >
         <span className="map-layers-toggle-icon" aria-hidden="true">{'\u25A3'}</span>
-        <span className="map-layers-toggle-text">{t('map.layersToggle', locale)}</span>
+        {t('map.layersToggle', locale)}
         {activeCount > 0 && (
-          <span className="map-layers-toggle-badge">{activeCount}</span>
+          <span className="wb-count">{activeCount}</span>
         )}
       </button>
     );
@@ -125,7 +122,6 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
         key: def.key,
         label: t(def.label, locale),
         color: def.color,
-        icon: def.icon,
         active: layers[def.key],
         count: counts[def.key],
         chip: items.find(i => i.id === rid),
@@ -136,8 +132,7 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
     ...extraLayers.map((l): Row => ({
       key: l.id,
       label: l.label.startsWith('layers.') ? t(l.label as TranslationKey, locale) : l.label,
-      color: EXTRA_COLOR[l.id] ?? '#4fc3f7',
-      icon: '\u25C8',
+      color: (LAYER_COLORS as Record<string, string>)[l.id] ?? REFERENCE_LAYER_COLOR,
       active: l.on,
       count: l.count,
       chip: extraItems.find(i => i.id === l.id),
@@ -148,7 +143,7 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
   const groups = groupLayers(rows, r => r.key);
 
   return (
-    <div className="map-layers-panel" role="region" aria-label={t('map.overlayLayers', locale)}>
+    <div className="map-layers-panel wb-panel" role="region" aria-label={t('map.overlayLayers', locale)}>
       <div className="map-layers-header">
         <span className="map-layers-title">{t('map.overlayLayers', locale)}</span>
         {(items.length + extraItems.length) > 0 && <SourceStatusSummary items={[...items, ...extraItems]} className="map-layers-sources" />}
@@ -181,16 +176,13 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
                       className="map-layer-dot"
                       style={{ background: r.active ? r.color : 'transparent', borderColor: r.color }}
                     />
-                    <span className="map-layer-icon" aria-hidden="true" style={{ color: r.active ? r.color : 'var(--text-muted)' }}>
-                      {r.icon}
-                    </span>
                     <span className="map-layer-text">
                       <span className="map-layer-label">{r.label}</span>
                       <LayerDate origin={r.origin} className="map-layer-date" />
                     </span>
                     {r.chip && !r.chip.snapshotDate && <SourceStatusChip item={r.chip} compact />}
                     {r.active && r.count > 0 && (
-                      <span className="map-layer-count" style={{ background: r.color }}>
+                      <span className="map-layer-count">
                         {r.count}
                       </span>
                     )}
