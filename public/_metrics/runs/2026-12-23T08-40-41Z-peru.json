@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T08:40:41Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "peru"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/23/aumentan-a-32-los-muertos-incluidos-seis-ninos-por-el-deslizamiento-de-tierra-en-el-sureste-de-peru/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

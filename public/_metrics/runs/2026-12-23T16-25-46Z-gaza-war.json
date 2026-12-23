@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T16:25:46Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "gaza-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.middleeasteye.net/news/egypt-refuses-entry-hundreds-approved-urgent-medical-evacuation-gaza",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

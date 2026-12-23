@@ -1,0 +1,230 @@
+[
+  {
+    "id": "inflation-annual-2023",
+    "label": "Inflación anual (pico de dic 2023)",
+    "value": "211.4%",
+    "change": "+116.6 pts vs 2022",
+    "direction": "up",
+    "sparkData": [
+      36.1,
+      53.8,
+      84.5,
+      94.8,
+      94.8,
+      136.2,
+      211.4
+    ],
+    "color": "#e74c3c",
+    "source": "INDEC",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "inflation-annual-2026",
+    "label": "Inflación anual (sep 2026)",
+    "value": "33.4%",
+    "change": "-177.9 pts vs Dec 2023 peak",
+    "direction": "up",
+    "sparkData": [
+      113.4,
+      87.0,
+      54.9,
+      38.0,
+      32.4,
+      33.2,
+      33.5,
+      33.8,
+      33.5,
+      33.4
+    ],
+    "color": "#f39c12",
+    "source": "INDEC / IMF WEO 2026",
+    "lastUpdated": "2026-10-13"
+  },
+  {
+    "id": "gdp-per-capita-usd-2024",
+    "label": "PIB per cápita (USD de 2024)",
+    "value": "$13,400",
+    "change": "-14% vs 2023",
+    "direction": "down",
+    "sparkData": [
+      10200,
+      12200,
+      14200,
+      15200,
+      13500,
+      12800,
+      13400
+    ],
+    "color": "#f39c12",
+    "source": "World Bank / IMF WEO 2024",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "poverty-rate-trend",
+    "label": "Población bajo la línea de pobreza",
+    "value": "32.3% (H1 2026)",
+    "change": "+4.1 pts vs H2 2025",
+    "direction": "up",
+    "sparkData": [
+      25.7,
+      30.3,
+      35.4,
+      37.3,
+      40.1,
+      41.7,
+      52.9,
+      28.2,
+      32.3
+    ],
+    "color": "#e74c3c",
+    "source": "INDEC — EPH Survey",
+    "lastUpdated": "2026-09-24"
+  },
+  {
+    "id": "primary-fiscal-balance",
+    "label": "Balance fiscal primario (% del PIB)",
+    "value": "+1.4% projected (2026)",
+    "change": "IMF 2nd review approved May 21",
+    "direction": "up",
+    "sparkData": [
+      -4.8,
+      -3.9,
+      -3.0,
+      -4.4,
+      -2.5,
+      -4.8,
+      1.4
+    ],
+    "color": "#27ae60",
+    "source": "Argentine Ministry of Economy / IMF",
+    "lastUpdated": "2026-05-31"
+  },
+  {
+    "id": "external-debt-gdp",
+    "label": "Deuda externa / PIB",
+    "value": "~88%",
+    "change": "+30 pts since 2018",
+    "direction": "up",
+    "sparkData": [
+      35.0,
+      45.0,
+      57.0,
+      73.0,
+      85.0,
+      86.0,
+      88.0
+    ],
+    "color": "#e74c3c",
+    "source": "World Bank / Argentine Treasury",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "vaca-muerta-oil-output",
+    "label": "Producción de petróleo en Vaca Muerta (miles de barriles al día)",
+    "value": "~874 kb/d (Feb 2026)",
+    "change": "+424 kb/d since 2020",
+    "direction": "up",
+    "sparkData": [
+      80,
+      150,
+      300,
+      400,
+      450,
+      650,
+      874
+    ],
+    "color": "#27ae60",
+    "source": "Secretaría de Energía Argentina / Buenos Aires Times",
+    "lastUpdated": "2026-05-31"
+  },
+  {
+    "id": "imf-outstanding-debt",
+    "label": "Deuda pendiente con el FMI (gobierno de Milei)",
+    "value": "$15.8B disbursed",
+    "change": "2nd review released $1B (May 21, 2026)",
+    "direction": "up",
+    "sparkData": [
+      44.0,
+      43.5,
+      42.0,
+      40.0,
+      40.0,
+      12.0,
+      15.8
+    ],
+    "color": "#e74c3c",
+    "source": "IMF / BCRA",
+    "lastUpdated": "2026-05-31"
+  },
+  {
+    "id": "gdp-crisis-2001-2002",
+    "label": "Crecimiento del PIB, pico de la crisis de 2001–2002",
+    "value": "-10.9% (2002)",
+    "change": "Worst modern contraction",
+    "direction": "down",
+    "sparkData": [
+      8.1,
+      3.9,
+      -0.8,
+      -4.4,
+      -10.9,
+      8.8,
+      9.0
+    ],
+    "color": "#e74c3c",
+    "source": "World Bank / INDEC Historical",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "energy-fdi-rigi-2026",
+    "label": "Inversión extranjera en energía vía RIGI (2026)",
+    "value": ">$17B",
+    "change": "Chevron $13.8B + TGS $3B (Jun 2026)",
+    "direction": "up",
+    "sparkData": [
+      0.5,
+      1.2,
+      2.0,
+      3.5,
+      5.0,
+      10.0,
+      17.0
+    ],
+    "color": "#27ae60",
+    "source": "Secretaría de Energía / Bloomberg / GuruFocus",
+    "lastUpdated": "2026-06-07"
+  },
+  {
+    "id": "gdp-qoq-growth-q2-2026",
+    "label": "Crecimiento del PIB trimestral (2T de 2026)",
+    "value": "-0.6% (Apr-Jun 2026)",
+    "change": "First quarterly contraction since 2024",
+    "direction": "down",
+    "sparkData": [
+      0.3,
+      0.6,
+      0.7,
+      -0.6
+    ],
+    "color": "#e74c3c",
+    "source": "INDEC",
+    "lastUpdated": "2026-09-17"
+  },
+  {
+    "id": "country-risk-reversal-aug-2026",
+    "label": "Riesgo país de Argentina (EMBI+)",
+    "value": "533 pts (Sep 25)",
+    "change": "Sixth straight daily rise, up from 512 (Aug 27)",
+    "direction": "up",
+    "sparkData": [
+      500,
+      438,
+      403,
+      512,
+      533
+    ],
+    "color": "#e74c3c",
+    "source": "JP Morgan EMBI+ / Bloomberg",
+    "lastUpdated": "2026-09-25"
+  }
+]

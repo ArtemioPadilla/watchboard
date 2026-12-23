@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T14:56:24Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "colombia"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/23/mueren-dos-policias-tiroteados-a-las-puertas-de-una-comisaria-en-el-suroeste-de-colombia/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

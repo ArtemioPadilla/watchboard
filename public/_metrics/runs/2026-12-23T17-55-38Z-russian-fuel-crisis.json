@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-23T17:55:38Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "russian-fuel-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaTV5d3l3Q3hQVmhJajZPVW1nTUc1YVlyb3NVLTFFM1NqRUVKWWNwUHI3bldSZk8yd0oxbWY5NkRqb213YlVfMGgyTlg3Nk9YN3o3Tlp0UW1rMjF2V3hTX2oxRWdQSkJxS2x6QVhka2ltMTdjX3hDZmVmYU5XaE1ER3BUZUZQQUhmdGRwNXVuUUhscjFkV3BkaGYtLVBRcWxEd1dfWGFmcTNKVUJ4N0pqM3JmaE0?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

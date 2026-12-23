@@ -63,10 +63,10 @@
     "label": "Otages pris le 7 octobre",
     "value": "251",
     "color": "amber",
-    "source": "IDF / Israeli PM Office",
+    "source": "IDF / Israeli PM Office; confirmed by Times of Israel (Oct 7, 2026)",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "hostages-remaining",
@@ -136,11 +136,16 @@
   {
     "id": "reconstruction-cost-estimate",
     "label": "Estimation du coût de reconstruction de Gaza",
-    "value": "$80–$90B",
+    "value": "$71.4B",
     "color": "amber",
-    "source": "World Bank / UNDP",
+    "source": "EU / UN / World Bank final Gaza RDNA (Apr 20, 2026)",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "deltaDetail": {
+      "value": -13600,
+      "direction": "down",
+      "period": "since earlier $80–$90B estimate (midpoint $85B)"
+    },
+    "lastUpdated": "2026-12-23"
   }
 ]

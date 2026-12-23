@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-23T17:55:50Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/france24.com/post/3n5e3vga4tk2o",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://t.me/insiderpaper/46674",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.ukrinform.net/rubric-ato/4198351-ceasefire-to-begin-at-1101-pm-arakhamia-publishes-updated-schedule-following-further-talks-with-russia.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaGVrTXhXWlA5UHVxT190MkFIMlFMTGtDVHNpSHdlRDhUVjBtRlRPeV9CNWlSM0VRVlhQUXlNSGNPYVpPZlhPejNiZ3hPS01WeGJSUmtJRGE2SlQxeExCTHU1V29RR3pCMDMyQTFiOTdmcmFELTM3QjJ1NUg1NjJkdXVFUzBxbXVPSzRESjQ2UnlmYkJZSVo0OWNXTVdCNTJIcGNGNzBXVU42cVRD?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

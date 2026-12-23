@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T08:36:56.764Z",
+  "updatedAt": "2026-12-23T08:36:25.584Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-16T08:36:51.633Z",
@@ -715,6 +715,160 @@
         "junta-territory": 1,
         "townships-resistance": 1
       }
+    },
+    "russian-fuel-crisis": {
+      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "notFound": [
+        "diesel-refineries-curtailed",
+        "moscow-station-availability",
+        "population-affected",
+        "refining-capacity-offline",
+        "regions-affected",
+        "regions-under-rationing",
+        "states-of-emergency"
+      ],
+      "checked": 10,
+      "found": 3,
+      "searches": 5,
+      "fetches": 4,
+      "notFoundStreak": {
+        "diesel-refineries-curtailed": 1,
+        "moscow-station-availability": 1,
+        "population-affected": 1,
+        "refining-capacity-offline": 1,
+        "regions-affected": 1,
+        "regions-under-rationing": 1,
+        "states-of-emergency": 1
+      }
+    },
+    "battery-revolution": {
+      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "notFound": [
+        "ev-max-range-wltp",
+        "lithium-carbonate-price",
+        "peak-ev-battery-charging-catl-qilin3",
+        "sodium-ion-annual-production",
+        "solid-state-energy-density-lab",
+        "world-largest-grid-battery"
+      ],
+      "checked": 6,
+      "found": 0,
+      "searches": 6,
+      "fetches": 2,
+      "notFoundStreak": {
+        "ev-max-range-wltp": 1,
+        "lithium-carbonate-price": 1,
+        "peak-ev-battery-charging-catl-qilin3": 1,
+        "sodium-ion-annual-production": 1,
+        "solid-state-energy-density-lab": 1,
+        "world-largest-grid-battery": 1
+      }
+    },
+    "gaza-war": {
+      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "notFound": [
+        "buildings-destroyed-gaza",
+        "famine-risk-ipc",
+        "healthcare-facilities-damaged",
+        "hostages-remaining",
+        "idf-soldiers-killed",
+        "israelis-killed-oct7"
+      ],
+      "checked": 8,
+      "found": 2,
+      "searches": 7,
+      "fetches": 5,
+      "notFoundStreak": {
+        "buildings-destroyed-gaza": 1,
+        "famine-risk-ipc": 1,
+        "healthcare-facilities-damaged": 1,
+        "hostages-remaining": 1,
+        "idf-soldiers-killed": 1,
+        "israelis-killed-oct7": 1
+      }
+    },
+    "hungary-transition": {
+      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "notFound": [
+        "orban-years-democratic-backsliding"
+      ],
+      "checked": 6,
+      "found": 5,
+      "searches": 4,
+      "fetches": 5,
+      "notFoundStreak": {
+        "orban-years-democratic-backsliding": 1
+      }
+    },
+    "nicaragua-ortega-crisis": {
+      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "notFound": [
+        "kpi-civil-society-orgs-closed",
+        "kpi-dioceses-without-bishop",
+        "kpi-forced-disappearances",
+        "kpi-political-prisoners",
+        "kpi-stripped-nationality",
+        "kpi-us-sanctioned-officials"
+      ],
+      "checked": 8,
+      "found": 2,
+      "searches": 8,
+      "fetches": 2,
+      "notFoundStreak": {
+        "kpi-civil-society-orgs-closed": 1,
+        "kpi-dioceses-without-bishop": 1,
+        "kpi-forced-disappearances": 1,
+        "kpi-political-prisoners": 1,
+        "kpi-stripped-nationality": 1,
+        "kpi-us-sanctioned-officials": 1
+      }
+    },
+    "turkey": {
+      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "notFound": [],
+      "checked": 1,
+      "found": 1,
+      "searches": 1,
+      "fetches": 1,
+      "notFoundStreak": {}
+    },
+    "philippines-disasters-2026": {
+      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "notFound": [
+        "aftershock-count",
+        "cascade-total-deaths",
+        "energy-emergency-status",
+        "eq-economic-loss",
+        "eq-magnitude",
+        "homes-damaged-earthquake",
+        "people-affected-aug-storms"
+      ],
+      "checked": 8,
+      "found": 1,
+      "searches": 6,
+      "fetches": 4,
+      "notFoundStreak": {
+        "aftershock-count": 1,
+        "cascade-total-deaths": 1,
+        "energy-emergency-status": 1,
+        "eq-economic-loss": 1,
+        "eq-magnitude": 1,
+        "homes-damaged-earthquake": 1,
+        "people-affected-aug-storms": 1
+      }
+    },
+    "saudi-arabia": {
+      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "notFound": [
+        "yemen-war-deaths"
+      ],
+      "checked": 6,
+      "found": 5,
+      "searches": 6,
+      "fetches": 6,
+      "notFoundStreak": {
+        "yemen-war-deaths": 1
+      }
     }
   },
   "runs": [
@@ -777,12 +931,22 @@
       "notFound": 46,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-23T08:36:25.584Z",
+      "trackers": 8,
+      "checked": 53,
+      "changed": 10,
+      "verified": 9,
+      "notFound": 34,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "under 50 % in 8 days at 25.9 KPIs/day",
+    "reason": "under 50 % in 7 days at 27 KPIs/day",
     "ran": 8
   }
 }

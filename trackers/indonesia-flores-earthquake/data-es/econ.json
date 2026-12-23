@@ -1,0 +1,338 @@
+[
+  {
+    "id": "homes-damaged-trend",
+    "label": "Casas dañadas (acumulado)",
+    "value": "102,384",
+    "change": "+6,817 since 30 Aug (95,567→102,384); 51,591 units (50.39%) now field-verified",
+    "direction": "up",
+    "sparkData": [
+      1300,
+      5600,
+      11925,
+      19297,
+      44946,
+      53971,
+      73818,
+      77912,
+      95567,
+      99568,
+      102384
+    ],
+    "color": "#e74c3c",
+    "source": "BNPB",
+    "lastUpdated": "2026-09-07T19:00:00Z"
+  },
+  {
+    "id": "displaced-persons-trend",
+    "label": "Personas desplazadas (acumulado)",
+    "value": "46,461",
+    "change": "-14,111 since 10 Sep (60,572→46,461, 15 Sep) as verified light/moderate-damage households return home",
+    "direction": "down",
+    "sparkData": [
+      2000,
+      12800,
+      40000,
+      92735,
+      110785,
+      150576,
+      185131,
+      179037,
+      176621,
+      188161,
+      166829,
+      72864,
+      70382,
+      60572,
+      46461
+    ],
+    "color": "#3498db",
+    "source": "BNPB",
+    "lastUpdated": "2026-09-15T00:00:00Z"
+  },
+  {
+    "id": "economic-loss-estimate",
+    "label": "Pérdidas económicas estimadas (% del PIB)",
+    "value": "<1% of GDP (preliminary)",
+    "change": "Official rupiah figure not yet published",
+    "direction": "up",
+    "sparkData": [
+      0,
+      0.3,
+      0.6,
+      0.9
+    ],
+    "color": "#f39c12",
+    "source": "Market analysts / BNPB",
+    "lastUpdated": "2026-08-20T04:15:00Z"
+  },
+  {
+    "id": "world-bank-pledge",
+    "label": "Promesa de fondos de emergencia del Banco Mundial",
+    "value": "US$50 million",
+    "change": "Conditional on 25 Aug damage assessment",
+    "direction": "up",
+    "sparkData": [
+      0,
+      0,
+      50
+    ],
+    "color": "#27ae60",
+    "source": "World Bank / Tempo.co",
+    "lastUpdated": "2026-08-20T04:15:00Z"
+  },
+  {
+    "id": "fuel-stations-operational",
+    "label": "Gasolineras en servicio (de 52)",
+    "value": "32",
+    "change": "-20 stations offline",
+    "direction": "down",
+    "sparkData": [
+      52,
+      45,
+      38,
+      32
+    ],
+    "color": "#f39c12",
+    "source": "BNPB",
+    "lastUpdated": "2026-08-20T04:15:00Z"
+  },
+  {
+    "id": "homes-severely-damaged",
+    "label": "Casas con daños graves",
+    "value": "27,414",
+    "change": "Subset of 95,567 total damaged, per 30 Aug BNPB tally; BNPB says these families urgently need temporary shelter or relocation",
+    "direction": "up",
+    "sparkData": [
+      0,
+      2000,
+      4900,
+      6463,
+      19006,
+      23276,
+      24597,
+      27414
+    ],
+    "color": "#e74c3c",
+    "source": "BNPB",
+    "lastUpdated": "2026-08-30T16:00:00Z"
+  },
+  {
+    "id": "public-facilities-damaged",
+    "label": "Edificios públicos dañados",
+    "value": "1,915",
+    "change": "Schools, houses of worship, government offices and other infrastructure",
+    "direction": "up",
+    "sparkData": [
+      0,
+      500,
+      1915
+    ],
+    "color": "#9b59b6",
+    "source": "BNPB",
+    "lastUpdated": "2026-08-25T15:01:22Z"
+  },
+  {
+    "id": "reconstruction-fund-request",
+    "label": "Solicitud de reconstrucción de la provincia de NTT",
+    "value": "~Rp2.59 trillion estimated (pending validation)",
+    "change": "Reconfirmed 17 Sep at NTT's 'satu data' consolidation forum in Kupang, now grounded in 3,886 damaged strategic facilities (653 health, 2,633 education, 600 worship) across the 7 regencies; still contingent on reconciling this figure with the diverging casualty/displacement counts before the Jitupasna-based R3P plan is finalized (targeted mid-November). Rp200bn presidential emergency aid disbursed 26 Aug remains the only disbursed sum so far.",
+    "direction": "up",
+    "sparkData": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "color": "#9b59b6",
+    "source": "NTT Provincial Government / BNPB",
+    "lastUpdated": "2026-09-17T00:00:00Z"
+  },
+  {
+    "id": "tourism-activity-index",
+    "label": "Actividad turística en Labuan Bajo / Komodo (% de lo normal)",
+    "value": "~75%",
+    "change": "Kelimutu, Wae Rebo, Maumere Bay Islands park still closed; 6 of Flores' airports reopened and operating normally as of 24 Aug",
+    "direction": "down",
+    "sparkData": [
+      100,
+      60,
+      70,
+      75
+    ],
+    "color": "#3498db",
+    "source": "ANTARA News / Komodo Luxury",
+    "lastUpdated": "2026-08-31T20:21:25Z"
+  },
+  {
+    "id": "tourism-sites-reopened",
+    "label": "Destinos turísticos reabiertos (de 18 evaluados)",
+    "value": "7 of 18",
+    "change": "54 hotels/restaurants/cafes affected (7 lightly, 47 severely damaged); 2,854 ship departures and 32,692 tourist movements recorded since 15 Aug (as of 28 Aug)",
+    "direction": "up",
+    "sparkData": [
+      0,
+      3,
+      7
+    ],
+    "color": "#3498db",
+    "source": "BPOLBF / Ministry of Tourism (Putri Wardhana)",
+    "lastUpdated": "2026-08-31T20:21:25Z"
+  },
+  {
+    "id": "aid-distributed-tons",
+    "label": "Ayuda total entregada",
+    "value": "2,178 tons",
+    "change": "+13 tons since 9 Sep (2,165→2,178, 10 Sep); 1,379 tons via Labuan Bajo, 664 tons via Maumere",
+    "direction": "up",
+    "sparkData": [
+      0,
+      900,
+      1500,
+      1954,
+      2142,
+      2165,
+      2178
+    ],
+    "color": "#27ae60",
+    "source": "BNPB / TNI AU",
+    "lastUpdated": "2026-09-10T19:13:00Z"
+  },
+  {
+    "id": "home-damage-verification-progress",
+    "label": "Avance en la verificación de casas dañadas",
+    "value": "~71,669 of 102,384 units (70%)",
+    "change": "Up from 51,591 units (50.39%) on 7 Sep; Panjaitan (BNPB) says verification is targeted for completion the following week to unlock reconstruction-aid disbursement",
+    "direction": "up",
+    "sparkData": [
+      0,
+      25,
+      50.39,
+      70
+    ],
+    "color": "#9b59b6",
+    "source": "BNPB Data Center",
+    "lastUpdated": "2026-09-10T19:13:00Z"
+  },
+  {
+    "id": "housing-rebuild-aid-scheme",
+    "label": "Apoyo para reconstruir, por casa",
+    "value": "Rp15M–30M (US$842–1,685)",
+    "change": "New tiered scheme announced 20 Aug; severe damage gets full government-funded rebuild",
+    "direction": "up",
+    "sparkData": [
+      0,
+      0,
+      1
+    ],
+    "color": "#27ae60",
+    "source": "BNPB (Suharyanto) / ANTARA News",
+    "lastUpdated": "2026-08-20T10:09:00Z"
+  },
+  {
+    "id": "presidential-aid-rp200b",
+    "label": "Paquete de ayuda de emergencia de la presidencia",
+    "value": "Rp200 billion (~US$12M)",
+    "change": "Rp40bn to NTT province + Rp20bn to each of 8 regencies, distributed 26 Aug during Prabowo's Nagekeo visit",
+    "direction": "up",
+    "sparkData": [
+      0,
+      0,
+      200
+    ],
+    "color": "#27ae60",
+    "source": "Sekretariat Presiden RI / ANTARA News",
+    "lastUpdated": "2026-08-28T15:10:00Z"
+  },
+  {
+    "id": "road-repair-budget",
+    "label": "Presupuesto para reparar carreteras nacionales",
+    "value": "Rp810 billion",
+    "change": "Allocated by the Ministry of Public Works for 155km of earthquake-damaged Trans-Flores roads",
+    "direction": "up",
+    "sparkData": [
+      0,
+      0,
+      810
+    ],
+    "color": "#f39c12",
+    "source": "Ministry of Public Works",
+    "lastUpdated": "2026-08-28T15:10:00Z"
+  },
+  {
+    "id": "transport-infra-repair-status",
+    "label": "Reparación de terminales, aeropuertos y puertos",
+    "value": "Staged repairs underway",
+    "change": "Damage described as generally minor; sea transport promoted as an alternative route around landslide-blocked roads",
+    "direction": "up",
+    "sparkData": [
+      0,
+      0,
+      1
+    ],
+    "color": "#f39c12",
+    "source": "Ministry of Transportation (Dudy Purwagandhi)",
+    "lastUpdated": "2026-08-30T16:00:00Z"
+  },
+  {
+    "id": "food-aid-rice-oil-distributed",
+    "label": "Alimentos entregados (arroz y aceite)",
+    "value": "1,321.55 tons rice + 7,000 L oil",
+    "change": "100% of cooking-oil target reached as of 1-2 September; rice sourced from the Emergency Food Reserve (881.98t), local government reserves (101.8t) and national food-assistance programs (472.98t)",
+    "direction": "up",
+    "sparkData": [
+      0,
+      500,
+      900,
+      1321.55
+    ],
+    "color": "#27ae60",
+    "source": "Ministry of Agriculture / ANTARA News",
+    "lastUpdated": "2026-09-02T14:00:00Z"
+  },
+  {
+    "id": "huntara-temporary-housing-program",
+    "label": "Vivienda temporal (huntara) en construcción",
+    "value": "2,418 units (East Manggarai)",
+    "change": "Expanded from 2,029 to 2,418 units across 12 subdistricts as of 23 Sep (six complete), budgeted at up to Rp34 million/unit (~Rp82.212 billion total), 3-4 months to finish, per BNPB Regional Director II Riswandi. Construction began 17 Sep in Kampung Bugis, Kota Ndora (Borong); first unit handed over same day. Seven completed units in Desa Gurung Liwut were handed over 21 Sep and withstood that day's M5.3 aftershock undamaged; a separate still-under-construction steel frame collapsed the same day in Satar Kampas, attributed to incomplete construction rather than substandard materials — no casualties either way.",
+    "direction": "up",
+    "sparkData": [
+      0,
+      0,
+      1,
+      2029,
+      2418
+    ],
+    "color": "#27ae60",
+    "source": "BNPB / Manggarai Timur Regency Government",
+    "lastUpdated": "2026-09-23T18:46:42.000Z"
+  },
+  {
+    "id": "manggarai-timur-verified-damage-breakdown",
+    "label": "Casas dañadas verificadas en Manggarai Timur",
+    "value": "26,185 units verified",
+    "change": "Up from 7,167 verified (1,078 severe) on 8 Sep; now 2,458 severe, 4,198 moderate, 7,769 light, plus 11,760 inspected units found not to meet BNPB's damage criteria",
+    "direction": "up",
+    "sparkData": [
+      7167,
+      26185
+    ],
+    "color": "#9b59b6",
+    "source": "Manggarai Timur Disaster Task Force / BNPB",
+    "lastUpdated": "2026-09-23T18:46:42.000Z"
+  },
+  {
+    "id": "sikka-verified-damage-complete",
+    "label": "Casas dañadas verificadas en Sikka",
+    "value": "4,026 units verified",
+    "change": "Factual verification (Verfal) of all 4,026 assessed homes in Sikka Regency completed 25 Sep; more than 200 objections (sanggahan) were filed by residents disputing their assigned damage category during the mandatory four-day public review process.",
+    "direction": "up",
+    "sparkData": [
+      0,
+      4026
+    ],
+    "color": "#9b59b6",
+    "source": "Sikka Regency Flores Earthquake Disaster Response Post / FloresPos Net",
+    "lastUpdated": "2026-09-25T18:45:50.000Z"
+  }
+]

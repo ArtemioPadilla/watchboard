@@ -41,6 +41,12 @@
         "tier": 3,
         "url": "https://www.abc.com.py/internacionales/2026/12/22/peru-declarara-en-emergencia-su-sistema-electrico-para-evitar-que-colapse-por-el-nino/",
         "pole": "western"
+      },
+      {
+        "name": "Infobae (EFE)",
+        "tier": 2,
+        "url": "https://www.infobae.com/america/agencias/2026/12/22/peru-declarara-en-emergencia-su-sistema-electrico-para-evitar-que-colapse-por-el-nino/",
+        "pole": "western"
       }
     ],
     "media": [
@@ -54,8 +60,23 @@
         "bytes": 7215
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single tier 3 source (ABC Color carrying an EFE wire report); no tier 1-2 or second independent source yet."
+    "eventConfidence": "official_claim"
+  },
+  {
+    "id": "west-coast-king-tides-el-nino-christmas-dec-22",
+    "year": "Dec 22, 2026",
+    "title": "New round of El Niño-boosted king tides forecast for the US West Coast around Christmas",
+    "type": "disaster.hazard",
+    "detail": "FOX Weather reported on 22 December 2026 that another round of king tides is expected to peak around Christmas Day on the US West Coast, with the worst impacts forecast from Wednesday through Saturday and the greatest flooding concern from San Francisco to San Diego. Coastal Flood Advisories and High Surf Advisories and Warnings are in place across much of southern California, where the warning cites breaking waves of 15 to 22 feet. December's baseline tides are predicted to run higher than November's, when king tides set records, including San Francisco's 8.23-foot high tide on 24 November. Oregon and Washington coastal communities could also see tidal flooding.",
+    "sources": [
+      {
+        "name": "FOX Weather",
+        "tier": 3,
+        "url": "https://www.foxweather.com/weather-news/dangerous-king-tides-return-west-coast-just-time-christmas",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "media": []
   }
 ]

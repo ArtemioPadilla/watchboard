@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-23T13:11:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYjlRMFd2bl9VdE1hVVJkV0Y0VEx4RFphemNtNzhUV0VzTG1zZUJkdzQwbVN1WUctNU1kTHB1NkxjMzVNcDdGSkZ6SUx4MUJvLTNxZEttM3Y0SWVneHFfaFlKaG9KNmxaZHJNMWg1STIwQWJXS2FYY3Jfb1JoS1k0WG9LdG5IcE5BVmRZQUJzUjJYYjFUMnJoRHZmWTdnQQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBGdE1IUnBqRS1ta05mYjJjYUhSVTVZdjc2YjhrN0JhR3loZlROejFHeDNnM29CNWpCb1ExeW1VdDdEYUdCYkY0YzY4NA?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5dis3vzyc2h",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

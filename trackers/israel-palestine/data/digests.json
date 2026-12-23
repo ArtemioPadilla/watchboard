@@ -1,21 +1,35 @@
 [
   {
     "date": "2026-12-23",
-    "title": "Breaking: Trump said US military aid to Israel would not be maintained, pledged support for…",
-    "summary": "Trump said US military aid to Israel would not be maintained, pledged support for Israeli action against Hamas if it refuses to disarm, and said he believes Israel will withdraw from Syrian territory, Haaretz reported.",
-    "summaryEs": "Trump dijo que no hay un plan inmediato de nuevos ataques contra Irán tras reunirse con Eisenkot, y Haaretz informa que descartó más ayuda militar estadounidense a Israel.",
+    "title": "Israel-Palestine Update — Dec 23, 2026",
+    "summary": "Defense Minister Avigdor Liberman told Board of Peace envoys Nickolay Mladenov and Tony Blair on Dec 20 that Israel will act to disarm Hamas by all means if it has not disarmed within 90 days, the Times of Israel reported. Hamas has so far refused to disarm.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-23T14:11:14Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Breaking: Anadolu reported on 23 December that the UN recorded record-high attacks by Israeli…",
+    "summary": "Anadolu reported on 23 December that the UN recorded record-high attacks by Israeli settlers in the West Bank in 2026.",
+    "summaryEs": "Anadolu informó el 23 de diciembre que la ONU registró en 2026 un nivel récord de ataques de colonos israelíes en Cisjordania.",
     "sectionsUpdated": [
       "events",
       "meta"
     ],
     "source": "breaking",
     "eventIds": [
-      "trump-eisenkot-mar-a-lago-no-immediate-iran-plan-us-aid-dec-22"
+      "un-record-high-settler-attacks-west-bank-2026-dec-23"
     ],
     "provenance": {
       "method": "llm",
       "model": "claude",
-      "generatedAt": "2026-12-23T01:10:08.134Z",
+      "generatedAt": "2026-12-23T17:55:41.043Z",
       "pipeline": "hourly-scan"
     }
   },
@@ -776,36 +790,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-11-04T23:01:55.404Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-03",
-    "title": "Israel-Palestine Conflict Tracker Update — Nov 03, 2026",
-    "summary": "Nightly review found no new verifiable developments beyond the Nov 2 reports already logged: Al Jazeera on the tenth day of the Hebron siege with a threatened wider offensive, and the Washington Post on the Israeli military withdrawing from Hebron after a 10-day operation. Searches for Oct 31, Nov 1 and Nov 3 did not return two independent sources, so those gap days were left empty rather than filled with unconfirmed events. No data sections other than metadata were changed.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-03T20:29:16.681Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-02",
-    "title": "Breaking: Israeli military withdraws from West Bank city of Hebron after 10-day operation ",
-    "summary": "Israeli military withdraws from West Bank city of Hebron after 10-day operation (Washington Post)",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-02T14:16:18.337Z",
       "pipeline": "hourly-scan"
     }
   }

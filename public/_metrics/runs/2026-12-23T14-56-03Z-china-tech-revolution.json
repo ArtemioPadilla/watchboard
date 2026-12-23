@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-23T14:56:03Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "china-tech-revolution"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOeWdsaFRoLXN3dVpXT1dfRUluX3I4eWF6N0w5cElQaXV4dnM5X1pBNURRNXZtSWlvSUE0N3JuYnNueVExWnR2VEozc21GemJJSlBYeWVSbW1aRmkxOUVzNi1GeUVleUlaTUg1cXJwSWdpcFFEQjZYeDJOV09BeVFwVnpOczJ3dmJT?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://bsky.app/profile/japantimes.co.jp/post/3n5dnv4lr662v",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

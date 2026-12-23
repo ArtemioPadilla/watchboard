@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T17:55:48Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "chile"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elcomercio.pe/mundo/latinoamerica/chile-kast-destituye-al-jefe-de-petrolera-estatal-enap-cristian-muga-por-nexo-con-minera-que-contamino-rio-mapocho-anglo-american-noticia/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

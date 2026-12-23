@@ -81,23 +81,11 @@ body:has(> .topic-page) { height: auto; min-height: 100dvh; }
 /* Most of the room a chapter takes once loaded: what is under it jumps less. */
 #sec-timeline .topic-map-note { min-height: 640px; }
 .topic-map-tools { position: absolute; top: 12px; right: 12px; z-index: 1002; display: flex; gap: 6px; }
-.topic-map-tools button {
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid var(--border-light);
-  border-radius: 6px;
-  background: rgba(10, 11, 14, 0.92);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.875rem;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-.topic-map-tools button:hover, .topic-map-tools button[aria-expanded='true'] { border-color: var(--text-secondary); }
-.topic-map-narrow { display: none; }
+.topic-map-tools .topic-map-narrow { display: none; }
 /* The map's own corner starts under the tools: zoom, then the list of events. */
 .topic-map .leaflet-top.leaflet-right { top: 48px; }
-.topic-map .map-events-toggle, .topic-map .map-events-panel { top: 134px; }
-.topic-map .map-events-panel { max-height: calc(100% - 146px - var(--map-bar-h, 160px)); }
+.topic-map .map-events-toggle, .topic-map .map-events-panel { top: 136px; }
+.topic-map .map-events-panel { max-height: calc(100% - 148px - var(--map-bar-h, 160px)); }
 .topic-page .key-actors { padding-top: 1.75rem; }
 .topic-map.is-full {
   position: fixed;
@@ -118,7 +106,7 @@ html.topic-map-full { overflow: hidden; }
   background: rgba(10, 11, 14, 0.6);
   font-family: 'DM Sans', sans-serif;
   font-size: 1.0625rem;
-  color: #fff;
+  color: var(--text-primary);
   text-align: center;
   pointer-events: none;
 }
@@ -129,7 +117,7 @@ html.topic-map-full { overflow: hidden; }
   .topic-section { padding-top: 1.75rem; }
   .topic-map { height: min(76svh, 560px); margin: 0 -1rem; }
   .topic-map .map-container { border-inline: 0; border-radius: 0; }
-  .topic-map-narrow { display: block; }
+  .topic-map-tools .topic-map-narrow { display: inline-flex; }
   .topic-map .leaflet-control-zoom { display: none; }
   .topic-map .map-offmap-chip { top: 58px; }
   .topic-map .map-events-toggle, .topic-map .map-events-panel { top: 58px; }
@@ -137,8 +125,10 @@ html.topic-map-full { overflow: hidden; }
   /* The filters and the rarer time controls open from their buttons. */
   .topic-map .map-controls-overlay { display: none; }
   .topic-map.show-layers .map-controls-overlay { display: flex; top: 54px; }
+  .topic-map.show-layers .map-offmap-chip, .topic-map.show-layers .map-events-toggle { display: none; }
   .topic-map:not(.show-more) .utl-controls .utl-btn:not(.utl-play),
   .topic-map:not(.show-more) .utl-controls .utl-settings,
+  .topic-map:not(.show-more) .utl-compare[aria-pressed='false'],
   .topic-map:not(.show-more) .utl-clocks { display: none; }
 }
 

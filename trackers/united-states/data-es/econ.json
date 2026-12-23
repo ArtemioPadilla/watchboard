@@ -1,0 +1,134 @@
+[
+  {
+    "id": "us-gdp-nominal",
+    "label": "PIB de EE. UU. (nominal, 2025)",
+    "value": "$29.2 trillion",
+    "change": "+2.3% (2024 full-year)",
+    "direction": "up",
+    "sparkData": [21.4, 20.9, 23.3, 25.5, 27.4, 28.2, 29.2],
+    "color": "blue",
+    "source": "BEA (Bureau of Economic Analysis) / IMF World Economic Outlook 2025",
+    "lastUpdated": "2026-04-26T22:00:00Z"
+  },
+  {
+    "id": "national-debt",
+    "label": "Deuda nacional de EE. UU.",
+    "value": "$40.07 trillion",
+    "change": "+$660B since Jul 2026; crossed $40T on Aug 18",
+    "direction": "up",
+    "sparkData": [20.2, 22.7, 24.3, 26.9, 30.9, 36.6, 40.07],
+    "color": "red",
+    "source": "US Treasury Fiscal Data — Debt to the Penny (Sep 23, 2026)",
+    "lastUpdated": "2026-09-23T22:00:00Z"
+  },
+  {
+    "id": "unemployment-rate",
+    "label": "Desempleo (U-3)",
+    "value": "4.1%",
+    "change": "August payrolls +162,000, well above forecast",
+    "direction": "up",
+    "sparkData": [14.7, 6.4, 3.9, 3.6, 3.4, 3.9, 4.1],
+    "color": "amber",
+    "source": "BLS Current Population Survey (August 2026)",
+    "lastUpdated": "2026-09-04T22:00:00Z"
+  },
+  {
+    "id": "cpi-inflation",
+    "label": "Inflación al consumidor (IPC anual)",
+    "value": "3.4%",
+    "change": "Down from 3.5% (June 2026) as core inflation firms",
+    "direction": "down",
+    "sparkData": [1.2, 7.1, 6.5, 3.7, 3.4, 3.5, 3.4],
+    "color": "red",
+    "source": "BLS Consumer Price Index (August 2026)",
+    "lastUpdated": "2026-09-11T22:00:00Z"
+  },
+  {
+    "id": "federal-funds-rate",
+    "label": "Tasa de fondos federales (objetivo)",
+    "value": "3.75–4.00%",
+    "change": "First hike in 3+ years, 12-0, under Chair Warsh",
+    "direction": "up",
+    "sparkData": [0.25, 0.25, 4.25, 5.25, 5.50, 3.625, 3.875],
+    "color": "amber",
+    "source": "Federal Reserve FOMC Statement (September 16, 2026)",
+    "lastUpdated": "2026-09-16T22:00:00Z"
+  },
+  {
+    "id": "federal-deficit-fy2025",
+    "label": "Déficit federal (proyección del año fiscal 2025)",
+    "value": "$1.9 trillion",
+    "change": "+$300B vs FY2024 ($1.6T)",
+    "direction": "up",
+    "sparkData": [0.67, 3.13, 2.78, 1.38, 1.70, 1.60, 1.90],
+    "color": "red",
+    "source": "CBO Budget and Economic Outlook (Feb 2026)",
+    "lastUpdated": "2026-04-26T22:00:00Z"
+  },
+  {
+    "id": "sp500-index",
+    "label": "Índice S&P 500",
+    "value": "7,743.00",
+    "change": "+13% YTD; 27+ record closes in 2026",
+    "direction": "up",
+    "sparkData": [3231, 4766, 3839, 4769, 5881, 7165, 7743],
+    "color": "green",
+    "source": "S&P Dow Jones Indices (Sep 25, 2026)",
+    "lastUpdated": "2026-09-25T22:00:00Z"
+  },
+  {
+    "id": "trade-goods-deficit",
+    "label": "Déficit comercial de bienes de EE. UU. (anual)",
+    "value": "$1.21 trillion",
+    "change": "+6.5% vs 2023 ($1.14T); tariffs not yet reflected",
+    "direction": "up",
+    "sparkData": [0.67, 0.86, 1.10, 1.06, 1.14, 1.17, 1.21],
+    "color": "red",
+    "source": "US Census Bureau / BEA International Trade Data (2024)",
+    "lastUpdated": "2026-04-26T22:00:00Z"
+  },
+  {
+    "id": "real-wage-growth",
+    "label": "Crecimiento del salario real (anual, trabajadores de producción)",
+    "value": "+0.8%",
+    "change": "Slowing from +1.4% (2024) as tariff inflation erodes purchasing power",
+    "direction": "down",
+    "sparkData": [-2.1, -3.8, -1.9, 0.6, 1.4, 1.4, 0.8],
+    "color": "amber",
+    "source": "BLS Employment Cost Index / CPI (March 2026)",
+    "lastUpdated": "2026-04-26T22:00:00Z"
+  },
+  {
+    "id": "us-manufacturing-jobs",
+    "label": "Empleo manufacturero en EE. UU.",
+    "value": "12.9 million",
+    "change": "+45,000 jobs since Jan 2025 (tariff reshoring narrative vs actual)",
+    "direction": "up",
+    "sparkData": [12.3, 12.2, 12.6, 12.9, 12.8, 12.85, 12.9],
+    "color": "green",
+    "source": "BLS Current Employment Statistics (March 2026)",
+    "lastUpdated": "2026-04-26T22:00:00Z"
+  },
+  {
+    "id": "median-household-income",
+    "label": "Ingreso medio por hogar (dólares de 2023)",
+    "value": "$80,610",
+    "change": "+4.0% real increase in 2023 (latest Census data)",
+    "direction": "up",
+    "sparkData": [68.7, 74.6, 70.8, 74.6, 77.5, 77.5, 80.6],
+    "color": "green",
+    "source": "US Census Bureau Current Population Survey (Sep 2024, 2023 data)",
+    "lastUpdated": "2026-04-26T22:00:00Z"
+  },
+  {
+    "id": "student-loan-debt-total",
+    "label": "Deuda total de préstamos estudiantiles federales",
+    "value": "$1.74 trillion",
+    "change": "+$20B since Biden forgiveness halted (Jan 2025)",
+    "direction": "up",
+    "sparkData": [1.1, 1.37, 1.57, 1.63, 1.74, 1.72, 1.74],
+    "color": "red",
+    "source": "Federal Student Aid / Education Department (Q4 2025)",
+    "lastUpdated": "2026-04-26T22:00:00Z"
+  }
+]

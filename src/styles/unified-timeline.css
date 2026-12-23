@@ -18,7 +18,8 @@
 /* ── Context: 3D (inside bottom grid slot) ── */
 .utl-bar[data-context="3d"] {
   width: 100%;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
 }
 
 /* ══════════════════════════════════════════════
@@ -26,10 +27,13 @@
    ══════════════════════════════════════════════ */
 
 .utl-bar {
-  background: rgba(10, 11, 14, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 6px 12px 8px;
+  background: var(--panel-solid);
+  border-top: 1px solid var(--border);
+  padding: 10px 14px;
+  font-family: var(--font-text);
+  font-size: var(--size-note);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 /* ── Controls row ── */
@@ -37,51 +41,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 6px;
-}
-
-.utl-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  color: #e8e9ed;
-  font-size: 0.75rem;
-  padding: 3px 8px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.utl-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.utl-btn:disabled {
-  opacity: 0.25;
-  cursor: default;
-}
-
-.utl-play {
-  font-size: 0.75rem;
-  padding: 3px 10px;
+  margin-bottom: 8px;
 }
 
 /* Speed selector — gear icon + popup */
 .utl-settings {
   position: relative;
-  margin-left: 4px;
-}
-
-.utl-gear {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.utl-speed-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: #e74c3c;
-  font-weight: 700;
 }
 
 .utl-speed-popup {
@@ -89,95 +54,47 @@
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(10, 11, 14, 0.95);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
   padding: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  width: 200px;
+  gap: 6px;
+  width: max-content;
+  max-width: 240px;
   animation: flyoutSlideIn 0.15s ease-out;
   z-index: 30;
 }
 
-.utl-speed-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
-  color: rgba(232, 233, 237, 0.4);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  padding: 4px 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.utl-speed-btn.active {
-  background: rgba(231, 76, 60, 0.2);
-  color: #ff7b6b; /* #e74c3c on its own tint is ~4:1 (A11Y-05) */
-  border-color: rgba(231, 76, 60, 0.3);
-}
-
-.utl-speed-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e8e9ed;
-}
-
 /* ── Live button ── */
-.utl-live {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  color: rgba(232, 233, 237, 0.7); /* 0.4 failed contrast (A11Y-05) */
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  margin-left: 4px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.utl-live.active {
-  background: rgba(231, 76, 60, 0.15);
-  color: #ff7b6b; /* #e74c3c on its own tint is ~4:1 (A11Y-05) */
-  border-color: rgba(231, 76, 60, 0.3);
-}
 
 .utl-live-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: rgba(232, 233, 237, 0.3);
+  background: var(--text-muted);
 }
 
-.utl-live.active .utl-live-dot {
-  background: #e74c3c;
+.utl-live[aria-pressed='true'] .utl-live-dot {
+  background: var(--live);
 }
+
+/* Live is a state, not a choice among others: the green dot says it. */
+.utl-live.wb-pill[aria-pressed='true'] { border-color: var(--border-light); background: none; color: var(--text-primary); }
 
 /* ── Current date + event badge ── */
 .utl-current-date {
   margin-left: auto;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: #e8e9ed;
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: baseline;
+  gap: 8px;
+  font: 600 1.25rem/1.2 var(--font-title);
+  color: var(--text-primary);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
 }
 
 .utl-event-badge {
-  background: rgba(231, 76, 60, 0.3);
-  color: #ff7b6b; /* #e74c3c on its own tint is 3.5:1 (A11Y-05) */
-  border-radius: 8px;
-  padding: 1px 5px;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font: 400 var(--size-note)/1 var(--font-text);
+  color: var(--text-secondary);
 }
 
 /* ── Track container ── */
@@ -188,9 +105,7 @@
 }
 
 .utl-date-edge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.3);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
@@ -199,14 +114,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
-  margin-bottom: 4px;
+  gap: 6px 10px;
+  margin-bottom: 8px;
 }
 
 .utl-presets {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 /* The row's right end: compare dates (2D) and "How it unfolded" (story-replay.ts). */
@@ -217,87 +132,13 @@
   gap: 6px;
 }
 
-.utl-compare {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 3px;
-  color: var(--text-secondary, #b0b4c0);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.utl-compare:hover { background: rgba(255, 255, 255, 0.1); }
-.utl-compare[aria-pressed='true'] {
-  background: rgba(241, 196, 15, 0.14);
-  border-color: rgba(241, 196, 15, 0.55);
-  color: #f4d03f;
-}
-.utl-compare:focus-visible {
-  outline: 2px solid var(--accent-blue, #3498db);
-  outline-offset: 1px;
-}
-
-.utl-replay {
-  background: rgba(52, 152, 219, 0.1);
-  border: 1px solid rgba(52, 152, 219, 0.45);
-  border-radius: 3px;
-  color: #5dade2;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.utl-replay:hover { background: rgba(52, 152, 219, 0.22); }
-.utl-replay:focus-visible {
-  outline: 2px solid var(--accent-blue, #3498db);
-  outline-offset: 1px;
-}
-
-.utl-preset,
-.utl-span {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-  color: rgba(232, 233, 237, 0.75);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-}
-
-.utl-preset:hover,
-.utl-span:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e8e9ed;
-}
-
-.utl-preset.active,
-.utl-span.active {
-  background: rgba(52, 152, 219, 0.2);
-  color: #5dade2;
-  border-color: rgba(52, 152, 219, 0.45);
-}
-
-.utl-preset:focus-visible,
-.utl-span:focus-visible {
-  outline: 2px solid var(--accent-blue, #3498db);
-  outline-offset: 1px;
-}
-
 /* Period | Afterwards (time-window.ts timelineSpans): a group of its own. */
 .utl-spans {
   display: inline-flex;
-  gap: 4px;
-  margin-left: 6px;
-  padding-left: 8px;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 6px;
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-light);
 }
 
 /* ── Histogram + window handles (audit F4) ── */
@@ -317,14 +158,14 @@
   width: 100%;
   height: 24px;
   /* A baseline under the bars: a quiet stretch still reads as time. */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .utl-hist-out {
   position: absolute;
   top: 0;
   height: 25px;
-  background: rgba(10, 11, 14, 0.62);
+  background: var(--scrim);
   pointer-events: none;
 }
 
@@ -333,9 +174,9 @@
   top: 0;
   height: 25px;
   box-sizing: border-box;
-  border-left: 1px solid rgba(93, 173, 226, 0.8);
-  border-right: 1px solid rgba(93, 173, 226, 0.8);
-  background: rgba(52, 152, 219, 0.08);
+  border: solid var(--text-secondary);
+  border-width: 0 1px;
+  background: var(--fill-soft);
   pointer-events: none;
 }
 
@@ -345,8 +186,7 @@
   height: 29px;
   width: 2px;
   margin-left: -1px;
-  background: #ffffff;
-  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  background: var(--here);
   pointer-events: none;
 }
 
@@ -370,10 +210,9 @@
   width: 12px;
   height: 18px;
   margin-top: -7px;
-  border-radius: 3px;
-  background: #5dade2;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 6px rgba(52, 152, 219, 0.6);
+  border-radius: var(--radius-mark);
+  background: var(--text-primary);
+  border: 2px solid var(--bg-primary);
   cursor: ew-resize;
 }
 
@@ -381,15 +220,10 @@
   pointer-events: auto;
   width: 12px;
   height: 18px;
-  border-radius: 3px;
-  background: #5dade2;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 6px rgba(52, 152, 219, 0.6);
+  border-radius: var(--radius-mark);
+  background: var(--text-primary);
+  border: 2px solid var(--bg-primary);
   cursor: ew-resize;
-}
-
-.utl-stats-muted {
-  color: #8b8fa2;
 }
 
 .utl-slider {
@@ -409,19 +243,19 @@
 
 .utl-slider::-webkit-slider-runnable-track {
   height: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--fill-hover);
   border-radius: 2px;
 }
 
 .utl-slider::-moz-range-track {
   height: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--fill-hover);
   border-radius: 2px;
 }
 
 /* It had outline: none and nothing in its place (A11Y-07). */
 .utl-slider:focus-visible {
-  outline: 2px solid var(--accent-blue, #3498db);
+  outline: 2px solid var(--accent-blue);
   outline-offset: 1px;
   border-radius: 4px;
 }
@@ -429,14 +263,13 @@
 .utl-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  margin-top: -5px; /* centres the 14px thumb on the 4px track */
-  width: 14px;
+  margin-top: -5px;
+  /* centres the 14px thumb on the 4px track */ width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #e74c3c;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: var(--text-primary);
+  border: 2px solid var(--bg-primary);
   cursor: grab;
-  box-shadow: 0 0 8px rgba(231, 76, 60, 0.5);
   z-index: 2;
   position: relative;
 }
@@ -445,10 +278,9 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #e74c3c;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: var(--text-primary);
+  border: 2px solid var(--bg-primary);
   cursor: grab;
-  box-shadow: 0 0 8px rgba(231, 76, 60, 0.5);
 }
 
 /* ── Stats row ── */
@@ -459,38 +291,33 @@
   justify-content: center;
   gap: 4px 8px;
   margin-top: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--accent-amber, #f39c12);
+  color: var(--accent-amber);
 }
 
 .utl-stale-show {
   min-height: 24px;
   padding: 2px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(243, 156, 18, 0.5);
-  background: rgba(243, 156, 18, 0.1);
-  color: inherit;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--text-primary);
   font: inherit;
   cursor: pointer;
 }
 
 .utl-stale-show:hover,
 .utl-stale-show:focus-visible {
-  border-color: var(--accent-amber, #f39c12);
-  background: rgba(243, 156, 18, 0.2);
-  outline: none;
+  border-color: var(--text-secondary);
 }
 
 .utl-stats {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 0 6px;
   margin-top: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.4);
+  color: var(--text-secondary);
 }
 
 .utl-stats-sep {
@@ -500,25 +327,18 @@
 /* ── Timezone clocks ── */
 .utl-clocks {
   display: flex;
-  gap: 8px;
+  gap: 12px;
   margin-left: auto;
   flex-shrink: 0;
 }
 
 .utl-clock {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.7);
-  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .utl-clock-label {
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.7); /* 0.35 measured 3.5:1 (A11Y-05) */
   margin-right: 2px;
   font-weight: 600;
-  letter-spacing: 0.05em;
 }
 
 /* ── Intra-day timeline ── */
@@ -528,13 +348,11 @@
   gap: 6px;
   margin-top: 2px;
   padding: 3px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-top: 1px solid var(--border);
 }
 
 .utl-intraday-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.35);
+  color: var(--text-secondary);
   white-space: nowrap;
   min-width: 42px;
   text-align: center;
@@ -550,9 +368,7 @@
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: rgba(232, 233, 237, 0.2);
+  color: var(--text-muted);
   pointer-events: none;
 }
 
@@ -590,15 +406,13 @@
   margin-top: -3.5px; /* centres the 10px thumb on the 3px track */
   width: 10px !important;
   height: 10px !important;
-  background: #f39c12 !important;
-  box-shadow: 0 0 6px rgba(243, 156, 18, 0.5) !important;
+  background: var(--accent-amber) !important;
 }
 
 .utl-intraday-slider::-moz-range-thumb {
   width: 10px !important;
   height: 10px !important;
-  background: #f39c12 !important;
-  box-shadow: 0 0 6px rgba(243, 156, 18, 0.5) !important;
+  background: var(--accent-amber) !important;
 }
 
 /* ── Event type legend row ── */
@@ -606,21 +420,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-top: 3px;
+  gap: 2px 14px;
+  margin-top: 4px;
   flex-wrap: wrap;
 }
 
 .utl-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  gap: 6px;
   white-space: nowrap;
-  color: var(--text-secondary, #b8bcc8);
 }
 
 /* The colour is on the dot, the text stays readable on every theme. */
@@ -646,20 +455,11 @@
     display: none;
   }
 
-  /* Touch targets of at least 24×24 (WCAG 2.5.8; the audit measured 14
-     controls under that on the iPhone 13 globe, A8). Desktop keeps its
-     compact bar: there the spacing exception holds. */
-  .utl-btn,
-  .utl-preset,
-  .utl-span,
-  .utl-replay,
-  .utl-compare,
-  .utl-live,
-  .utl-speed-btn {
-    min-height: 24px;
-    min-width: 24px;
-    /* An explicit min-width replaces flex's min-width: auto, which is what
-       kept these from shrinking under their label in a crowded row. */
-    flex-shrink: 0;
-  }
+  /* Compact on a phone, where the bar shares the screen with the map: 28 px is
+     still over the 24 of WCAG 2.5.8 (A8). An explicit min-width replaces flex's
+     min-width: auto, which is what kept these from shrinking under their label. */
+  .utl-bar .wb-pill { min-width: 28px; min-height: 28px; padding: 0.1rem 0.55rem; flex-shrink: 0; }
+  .utl-bar { padding: 8px 12px; }
+  .utl-controls, .utl-presets, .utl-presets-row { gap: 5px; }
+  .utl-bar .wb-pill--icon { width: 28px; padding: 0; }
 }

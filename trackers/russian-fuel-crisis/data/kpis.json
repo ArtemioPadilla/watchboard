@@ -47,7 +47,7 @@
     },
     "deltaNote": "Rosstat weekly monitoring: AI-95 78.61 RUB/L on Dec 14 vs 77.86 on Dec 7; retail gasoline +1.0% in the week",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "crude-throughput",
@@ -64,7 +64,7 @@
     },
     "deltaNote": "Down from ~4.2M bbl/day in October; at least 18 refineries attacked since late October; Kpler expects a partial recovery to 3.5-3.6M in December; first half of December averaged ~3.3M bbl/day (Reuters sources via OilPrice, Dec 17)",
     "trend": "down",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "states-of-emergency",
@@ -79,25 +79,35 @@
   {
     "id": "belarus-gasoline-imports",
     "label": "Gasoline imports from Belarus",
-    "value": "~141,000 tonnes/month",
+    "value": "~144,000 tonnes/month (Nov 2026)",
     "color": "blue",
-    "source": "Meduza / Belarusian export data, Jun 2026",
+    "source": "The Moscow Times / Reuters calculations, Dec 4 2026",
     "contested": false,
-    "delta": "~20x YoY",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "delta": "-15% m/m",
+    "deltaDetail": {
+      "value": -15,
+      "direction": "down",
+      "period": "since Oct 2026"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "inflation-forecast-2026",
     "label": "End-2026 inflation forecast",
-    "value": "6.2%",
+    "value": "7.1–7.6%",
     "color": "amber",
-    "source": "Analyst consensus / Bank of Russia commentary, Jul 2026",
+    "source": "Bank of Russia forecast, Oct 23 2026",
     "contested": false,
-    "delta": "+4.2pp",
-    "deltaNote": "June monthly inflation hit 10.6% annualized, up from 2% in May",
+    "delta": "+1.1–0.6pp",
+    "deltaDetail": {
+      "value": 0.6,
+      "direction": "up",
+      "period": "since Jul 2026 (6.0–7.0%)"
+    },
+    "deltaNote": "Bank of Russia raised its 2026 range from 6.0–7.0% to 7.1–7.6%",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "petrol-station-availability",
@@ -143,14 +153,14 @@
   {
     "id": "gasoline-output-vs-demand",
     "label": "Gasoline output vs. domestic demand",
-    "value": "~70% (80,000 vs 115,000 t/day)",
+    "value": "~80% (2.5 vs 3.1 Mt, Nov 2026)",
     "color": "red",
-    "source": "Reuters, Aug 29 2026",
+    "source": "Reuters industry sources via Cyprus Mail, Dec 2 2026",
     "contested": false,
-    "delta": "-35,000 t/day gap",
-    "deltaNote": "Down from ~80% (90,000 t/day average) earlier in August, after fresh drone strikes on Perm, Nizhny Novgorod and Yaroslavl refineries; a further Aug 30 strike hit Kirishi (KINEF), Russia's second-largest refinery, just as it was preparing to resume output from earlier repairs",
+    "delta": "-24% m/m output",
+    "deltaNote": "November gasoline output 2.5 Mt vs 3.4 Mt in October; about 20% short of domestic demand of up to 3.1 Mt",
     "trend": "down",
-    "lastUpdated": "2026-08-30T00:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "diesel-refineries-curtailed",

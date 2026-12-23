@@ -264,7 +264,7 @@ export default function UnifiedTimelineBar(props: Props) {
       {/* ── Row 1: controls ── */}
       <div className="utl-controls">
         <button
-          className="utl-btn"
+          className="utl-btn wb-pill wb-pill--icon"
           onClick={() => onWindowChange(endOn(prevEventDate(win.end, eventDates)))}
           disabled={prevEventDate(win.end, eventDates) === win.end}
           aria-label={t('timeline.prevEvent', locale)}
@@ -273,7 +273,7 @@ export default function UnifiedTimelineBar(props: Props) {
           &#9664;
         </button>
         <button
-          className="utl-btn utl-play"
+          className="utl-btn utl-play wb-pill wb-pill--icon"
           onClick={onTogglePlay}
           aria-label={isPlaying ? t('timeline.pause', locale) : t('timeline.play', locale)}
           aria-pressed={isPlaying}
@@ -281,7 +281,7 @@ export default function UnifiedTimelineBar(props: Props) {
           {isPlaying ? '\u275A\u275A' : '\u25B6'}
         </button>
         <button
-          className="utl-btn"
+          className="utl-btn wb-pill wb-pill--icon"
           onClick={() => onWindowChange(endOn(nextEventDate(win.end, eventDates)))}
           disabled={nextEventDate(win.end, eventDates) === win.end}
           aria-label={t('timeline.nextEvent', locale)}
@@ -292,20 +292,20 @@ export default function UnifiedTimelineBar(props: Props) {
 
         <div className="utl-settings">
           <button
-            className="utl-btn utl-gear"
+            className="utl-btn utl-gear wb-pill"
             onClick={() => setShowSpeeds(prev => !prev)}
             title={t('timeline.playbackSpeed', locale)}
             aria-label={`${t('timeline.playbackSpeed', locale)}: ${currentSpeedLabel}`}
             aria-expanded={showSpeeds}
           >
-            <span aria-hidden="true">&#9881;</span> <span className="utl-speed-badge">{currentSpeedLabel}</span>
+            <span aria-hidden="true">&#9881;</span> {currentSpeedLabel}
           </button>
           {showSpeeds && (
-            <div className="utl-speed-popup">
+            <div className="utl-speed-popup wb-panel">
               {speedOptions.map(s => (
                 <button
                   key={s.value}
-                  className={`utl-speed-btn${playbackSpeed === s.value ? ' active' : ''}`}
+                  className="wb-pill"
                   aria-pressed={playbackSpeed === s.value}
                   onClick={() => { onSpeedChange(s.value); setShowSpeeds(false); }}
                 >
@@ -318,7 +318,7 @@ export default function UnifiedTimelineBar(props: Props) {
 
         {live && (
           <button
-            className={`utl-live${isLive ? ' active' : ''}`}
+            className="utl-live wb-pill"
             onClick={onGoLive}
             aria-pressed={isLive}
           >
@@ -355,7 +355,7 @@ export default function UnifiedTimelineBar(props: Props) {
           return (
             <button
               key={p.id}
-              className={`utl-preset${preset === p.id ? ' active' : ''}`}
+              className="utl-preset wb-pill"
               aria-pressed={preset === p.id}
               // "All" alone says nothing out of context; the name keeps the visible word (WCAG 2.5.3).
               aria-label={`${t('timeline.windowGroup', locale)}: ${label}`}
@@ -376,7 +376,7 @@ export default function UnifiedTimelineBar(props: Props) {
           {onReplay && (replayCount ?? 0) > 1 && (
             <button
               type="button"
-              className="utl-replay"
+              className="utl-replay wb-pill"
               onClick={onReplay}
               title={tf('replay.startTitle', locale, { n: replayCount ?? 0 })}
               data-testid="replay-start"
@@ -530,82 +530,82 @@ export default function UnifiedTimelineBar(props: Props) {
           {stats.sats != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#00ff88' }}>{stats.sats} sats</span>
+              <span>{stats.sats} satellites</span>
             </>
           )}
           {stats.fov != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#ff8844' }}>{stats.fov} FOV</span>
+              <span>{stats.fov} in view</span>
             </>
           )}
           {stats.flights != null ? (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#00aaff' }}>{stats.flights} {t('timeline.flights', locale)}</span>
+              <span>{stats.flights} {t('timeline.flights', locale)}</span>
             </>
           ) : stats.flightStatus === 'rate-limited' ? (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span className="utl-stats-muted">{t('timeline.flightsRetrying', locale)}</span>
+              <span>{t('timeline.flightsRetrying', locale)}</span>
             </>
           ) : stats.flightStatus === 'loading' ? (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span className="utl-stats-muted">{t('timeline.flightsLoading', locale)}</span>
+              <span>{t('timeline.flightsLoading', locale)}</span>
             </>
           ) : null}
           {stats.quakes != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#ff6644' }}>{stats.quakes} {t('timeline.quakes', locale)}</span>
+              <span>{stats.quakes} {t('timeline.quakes', locale)}</span>
             </>
           )}
           {stats.wx != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#88ccff' }}>{stats.wx} wx</span>
+              <span>{stats.wx} weather points</span>
             </>
           )}
           {stats.nfz != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#e74c3c' }}>{stats.nfz} NFZ</span>
+              <span>{stats.nfz} no-fly zones</span>
             </>
           )}
           {stats.ships != null ? (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#00ddaa' }}>{stats.ships} {t('timeline.ships', locale)}</span>
+              <span>{stats.ships} {t('timeline.ships', locale)}</span>
             </>
           ) : stats.shipNoKey ? (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span className="utl-stats-muted">{t('timeline.shipsNeedKey', locale)}</span>
+              <span>{t('timeline.shipsNeedKey', locale)}</span>
             </>
           ) : null}
           {stats.gpsJam != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#ff2244' }}>{stats.gpsJam} GPS JAM</span>
+              <span>{stats.gpsJam} GPS jamming</span>
             </>
           )}
           {stats.internetBlackout != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#ff6644' }}>{stats.internetBlackout} BLACKOUT</span>
+              <span>{stats.internetBlackout} blackouts</span>
             </>
           )}
           {stats.groundTruth != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#ffaa00' }}>{stats.groundTruth} GT</span>
+              <span>{stats.groundTruth} ground truth</span>
             </>
           )}
           {stats.historical && (
             <>
               <span className="utl-stats-sep">&middot;</span>
-              <span style={{ color: '#9498a8' }}>{t('timeline.historicalLabel', locale)}</span>
+              <span>{t('timeline.historicalLabel', locale)}</span>
             </>
           )}
         </div>
@@ -652,7 +652,7 @@ function SpanSwitch({ spans, range, events, locale, onWindowChange }: {
   return (
     <span className="utl-spans" role="group" aria-label={group} data-testid="timeline-spans">
       <button
-        className={`utl-span${onAfter ? '' : ' active'}`}
+        className="utl-span wb-pill"
         aria-pressed={!onAfter}
         aria-label={`${group}: ${periodLabel}`}
         data-span="period"
@@ -661,7 +661,7 @@ function SpanSwitch({ spans, range, events, locale, onWindowChange }: {
         {periodLabel}
       </button>
       <button
-        className={`utl-span${onAfter ? ' active' : ''}`}
+        className="utl-span wb-pill"
         aria-pressed={onAfter}
         aria-label={`${group}: ${afterLabel} (${years(after)})`}
         title={years(after)}

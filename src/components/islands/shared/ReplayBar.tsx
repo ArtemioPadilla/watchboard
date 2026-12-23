@@ -65,12 +65,12 @@ export default function ReplayBar({ step, index, total, playing, onPrev, onNext,
         {step.title}
       </p>
       <div className="replay-bar-actions">
-        <button type="button" onClick={onPrev} disabled={index === 0} aria-label={t('replay.prev', locale)} title={t('replay.prev', locale)}>&#9664;</button>
-        <button type="button" onClick={onToggle} aria-label={playing ? t('timeline.pause', locale) : t('timeline.play', locale)} title={playing ? t('timeline.pause', locale) : t('timeline.play', locale)} data-testid="replay-toggle">
+        <button type="button" className="wb-pill wb-pill--icon" onClick={onPrev} disabled={index === 0} aria-label={t('replay.prev', locale)} title={t('replay.prev', locale)}>&#9664;</button>
+        <button type="button" className="wb-pill wb-pill--icon" onClick={onToggle} aria-label={playing ? t('timeline.pause', locale) : t('timeline.play', locale)} title={playing ? t('timeline.pause', locale) : t('timeline.play', locale)} data-testid="replay-toggle">
           {playing ? '❚❚' : '▶'}
         </button>
-        <button type="button" onClick={onNext} disabled={index >= total - 1} aria-label={t('replay.next', locale)} title={t('replay.next', locale)} data-testid="replay-next">&#9654;&#9654;</button>
-        <button type="button" className="replay-bar-close" onClick={onClose} data-testid="replay-close">{t('replay.close', locale)}</button>
+        <button type="button" className="wb-pill wb-pill--icon" onClick={onNext} disabled={index >= total - 1} aria-label={t('replay.next', locale)} title={t('replay.next', locale)} data-testid="replay-next">&#9654;&#9654;</button>
+        <button type="button" className="replay-bar-close wb-pill" onClick={onClose} data-testid="replay-close">{t('replay.close', locale)}</button>
       </div>
     </div>
   );

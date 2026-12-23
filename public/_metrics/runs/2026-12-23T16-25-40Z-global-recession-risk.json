@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T16:25:40Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "global-recession-risk"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.ft.com/content/59e770d3-5796-426e-8d5a-384eb91b2446",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}

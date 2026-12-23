@@ -729,7 +729,7 @@ function RunLogEntry({ entry, onExpand, isExpanded, run, loadingRun }: {
   }
 
   return (
-    <div data-run-entry={entry.timestamp} style={{
+    <div data-run-entry={entry.file} style={{
       borderBottom: '1px solid var(--border)',
     }}>
       {/* Summary row */}
@@ -1160,11 +1160,11 @@ const pagerButtonStyle = (disabled: boolean): React.CSSProperties => ({
   cursor: disabled ? 'default' : 'pointer',
 });
 
-export function RunLog({ entries, expandedTimestamp, loadedRuns, loadingTimestamp, onToggle, initialPage = 0 }: {
+export function RunLog({ entries, expandedFile, loadedRuns, loadingFile, onToggle, initialPage = 0 }: {
   entries: MetricsIndexEntry[];
-  expandedTimestamp: string | null;
+  expandedFile: string | null;
   loadedRuns: Map<string, MetricsRun>;
-  loadingTimestamp: string | null;
+  loadingFile: string | null;
   onToggle: (entry: MetricsIndexEntry) => void;
   initialPage?: number;
 }) {
@@ -1199,12 +1199,15 @@ export function RunLog({ entries, expandedTimestamp, loadedRuns, loadingTimestam
       </div>
       {visible.map(entry => (
         <RunLogEntry
-          key={entry.timestamp}
+          // The file, not the time: two act jobs of one scan can end in the
+          // same second, and with one key for both React kept the first on
+          // the next page (and opened the two together).
+          key={entry.file}
           entry={entry}
-          isExpanded={expandedTimestamp === entry.timestamp}
+          isExpanded={expandedFile === entry.file}
           onExpand={() => onToggle(entry)}
-          run={loadedRuns.get(entry.timestamp) ?? null}
-          loadingRun={loadingTimestamp === entry.timestamp}
+          run={loadedRuns.get(entry.file) ?? null}
+          loadingRun={loadingFile === entry.file}
         />
       ))}
       {pageCount > 1 && (
@@ -1485,8 +1488,8 @@ function MetricsDashboardInner() {
   const locale = useLocale();
   const [index, setIndex] = useState<MetricsIndexEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [expandedTimestamp, setExpandedTimestamp] = useState<string | null>(null);
-  const [loadingTimestamp, setLoadingTimestamp] = useState<string | null>(null);
+  const [expandedFile, setExpandedFile] = useState<string | null>(null);
+  const [loadingFile, setLoadingFile] = useState<string | null>(null);
   const [loadedRuns, setLoadedRuns] = useState<Map<string, MetricsRun>>(new Map());
   const [latestRun, setLatestRun] = useState<MetricsRun | null>(null);
   const [pipelineFilter, setPipelineFilter] = useState<'all' | 'nightly' | 'hourly'>('all');
@@ -1572,7 +1575,7 @@ function MetricsDashboardInner() {
               setLatestRun(run);
               setLoadedRuns(prev => {
                 const next = new Map(prev);
-                next.set(sorted[0].timestamp, run);
+                next.set(sorted[0].file, run);
                 return next;
               });
             })
@@ -1600,32 +1603,32 @@ function MetricsDashboardInner() {
 
   const handleToggle = useCallback(async (entry: MetricsIndexEntry) => {
     // Collapse if already expanded
-    if (expandedTimestamp === entry.timestamp) {
-      setExpandedTimestamp(null);
+    if (expandedFile === entry.file) {
+      setExpandedFile(null);
       return;
     }
 
-    setExpandedTimestamp(entry.timestamp);
+    setExpandedFile(entry.file);
 
     // Already loaded
-    if (loadedRuns.has(entry.timestamp)) return;
+    if (loadedRuns.has(entry.file)) return;
 
     // Fetch
-    setLoadingTimestamp(entry.timestamp);
+    setLoadingFile(entry.file);
     try {
       const r = await fetch(`${BASE}/_metrics/runs/${entry.file}`);
       const data: MetricsRun = await r.json();
       if (!mountedRef.current) return;
       setLoadedRuns(prev => {
         const next = new Map(prev);
-        next.set(entry.timestamp, data);
+        next.set(entry.file, data);
         return next;
       });
     } catch {
       // leave as null
     }
-    if (mountedRef.current) setLoadingTimestamp(null);
-  }, [expandedTimestamp, loadedRuns]);
+    if (mountedRef.current) setLoadingFile(null);
+  }, [expandedFile, loadedRuns]);
 
   if (loading) {
     return (
@@ -1741,9 +1744,9 @@ function MetricsDashboardInner() {
       {/* Section 5: Run Log */}
       <RunLog
         entries={sortedEntries}
-        expandedTimestamp={expandedTimestamp}
+        expandedFile={expandedFile}
         loadedRuns={loadedRuns}
-        loadingTimestamp={loadingTimestamp}
+        loadingFile={loadingFile}
         onToggle={handleToggle}
       />
 

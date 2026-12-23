@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T06:25:17Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "trump-presidencies"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/estados-unidos/2026/12/23/trump-nombro-a-jarrod-agen-su-asesor-de-politica-energetica-como-nuevo-director-de-comunicacion-de-la-casa-blanca/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

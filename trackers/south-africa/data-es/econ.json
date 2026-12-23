@@ -1,0 +1,90 @@
+[
+  {
+    "id": "gdp-growth-rate",
+    "label": "Tasa de crecimiento del PIB",
+    "value": "1.9%",
+    "change": "Q1 2026 y/y",
+    "direction": "up",
+    "sparkData": [-7.0, 4.9, 2.0, 1.9, 0.7, 0.6, 1.9],
+    "color": "#27ae60",
+    "source": "Statistics South Africa / SARB, Q1 2026",
+    "lastUpdated": "2026-08-10T00:00:00Z"
+  },
+  {
+    "id": "unemployment-rate-econ",
+    "label": "Desempleo (definición estricta)",
+    "value": "32.7%",
+    "change": "Q1 2026",
+    "direction": "up",
+    "sparkData": [26.7, 29.2, 32.6, 35.3, 33.5, 32.9, 31.4, 32.7],
+    "color": "#e74c3c",
+    "source": "Statistics South Africa, QLFS Q1 2026",
+    "lastUpdated": "2026-08-10T00:00:00Z"
+  },
+  {
+    "id": "rand-usd-exchange",
+    "label": "Tipo de cambio rand / USD",
+    "value": "R16.13",
+    "change": "9 Aug 2026 spot",
+    "direction": "down",
+    "sparkData": [16.4, 15.7, 17.1, 17.8, 18.6, 18.9, 16.13],
+    "color": "#27ae60",
+    "source": "South African Reserve Bank, 9 August 2026",
+    "lastUpdated": "2026-08-10T00:00:00Z"
+  },
+  {
+    "id": "inflation-rate",
+    "label": "Inflación al consumidor",
+    "value": "5.0%",
+    "change": "Jun 2026",
+    "direction": "up",
+    "sparkData": [4.6, 5.9, 6.9, 5.3, 4.7, 4.4, 4.5, 5.0],
+    "color": "#e67e22",
+    "source": "Statistics South Africa, CPI June 2026",
+    "lastUpdated": "2026-08-10T00:00:00Z"
+  },
+  {
+    "id": "mining-sector-gdp-share",
+    "label": "Parte de la minería en el PIB",
+    "value": "~7.5%",
+    "change": "2023",
+    "direction": "down",
+    "sparkData": [11.2, 10.5, 9.8, 9.2, 8.6, 8.1, 7.5],
+    "color": "#8e44ad",
+    "source": "Statistics South Africa GDP by sector, 2023",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  },
+  {
+    "id": "debt-to-gdp",
+    "label": "Deuda gubernamental / PIB",
+    "value": "74.1%",
+    "change": "2024/25 estimate",
+    "direction": "up",
+    "sparkData": [44.1, 56.6, 69.0, 71.1, 73.1, 73.8, 74.1],
+    "color": "#e74c3c",
+    "source": "National Treasury – MTBPS 2024",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  },
+  {
+    "id": "foreign-direct-investment",
+    "label": "Entradas de inversión extranjera directa",
+    "value": "$4.3 bn",
+    "change": "2023 (UNCTAD)",
+    "direction": "down",
+    "sparkData": [5.8, 2.7, 9.0, 4.6, 3.9, 8.9, 4.3],
+    "color": "#2980b9",
+    "source": "UNCTAD World Investment Report 2024",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  },
+  {
+    "id": "eskom-load-shedding-stage",
+    "label": "Nivel medio de cortes de luz (pico de 2023)",
+    "value": "Stage 4–6",
+    "change": "2023 annual; improving 2024",
+    "direction": "down",
+    "sparkData": [0.5, 1.2, 2.0, 3.5, 5.2, 5.8, 2.1],
+    "color": "#e67e22",
+    "source": "Eskom Annual Report 2023; CSIR Energy Centre",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  }
+]

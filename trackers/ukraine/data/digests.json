@@ -1,5 +1,39 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Ukraine Update — Dec 23, 2026",
+    "summary": "Russian strikes on Zaporizhzhia early on Dec 19 killed one person and injured at least three, Al Jazeera reported, with Russia saying it downed 180 Ukrainian drones overnight. The first of three holiday ceasefires is due to start at 12:01am Moscow time on Dec 24.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-23T14:13:13Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Breaking: A Russian ballistic missile struck Kyiv in a sustained barrage on Dec.",
+    "summary": "A Russian ballistic missile struck Kyiv in a sustained barrage on Dec. 23, killing five people according to the city administration, per AP; the BBC and the Kyiv Independent reported damage to homes, a school and a kindergarten and more injured.",
+    "summaryEs": "Un misil balístico ruso impactó Kiev el 23 de diciembre en un bombardeo prolongado y mató a cinco personas, según la administración de la ciudad, informó AP; la BBC y el Kyiv Independent reportaron daños en viviendas, una escuela y un jardín de infantes, y más heridos.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "russian-mass-attack-kills-15-injures-66-ahead-christmas-ceasefire-dec-23-2026"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-23T14:56:05.765Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
     "date": "2026-12-22",
     "title": "Ukraine Update — Dec 22, 2026",
     "summary": "The European Commission disbursed €9.82 billion to Ukraine under the EU support loan, €8.37 billion of it for defence including Patriot PAC-3 missiles; the decision on a further €45 billion for 2027 waits for the January summit. Zelensky said Russian strikes have damaged more than half of Zaporizhzhia's apartment blocks.",
@@ -722,34 +756,6 @@
       "model": "claude",
       "generatedAt": "2026-10-30T19:14:36.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-28",
-    "title": "Ukraine Update — Oct 28, 2026",
-    "summary": "Nightly review of Oct 19–28 found no new independently verified developments. Searches returned mostly undated or prior-year coverage; reports of a Zelensky interview about freezing the front line could not be dated or confirmed by two reliable sources, so nothing was added. The Oct 18 exchange of strikes on power infrastructure remains the latest confirmed event.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-28T19:32:12.381Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-27",
-    "title": "Ukraine History Tracker Update — Tue Oct 27, 2026",
-    "summary": "The localized ceasefire around Oleshky took effect on Oct 27 (3 a.m. A Russian drone attack overnight Oct 27 injured five in Kharkiv's Osnovianskyi district, including a four-year-old; on Oct 28 a second drone killed a 60-year-old man and injured three.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-30T19:44:45.852Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

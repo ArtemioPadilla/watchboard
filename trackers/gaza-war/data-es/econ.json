@@ -1,0 +1,145 @@
+[
+  {
+    "id": "gaza-gdp-collapse",
+    "label": "Desplome del PIB de Gaza",
+    "value": "-83%",
+    "change": "vs. pre-war baseline",
+    "direction": "down",
+    "sparkData": [100, 90, 75, 50, 30, 20, 17, 17],
+    "color": "red",
+    "source": "World Bank (2024 Assessment)",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "gaza-unemployment",
+    "label": "Desempleo en Gaza",
+    "value": "~80%",
+    "change": "+60pp vs pre-war",
+    "direction": "up",
+    "sparkData": [45, 50, 62, 70, 78, 80, 80, 80],
+    "color": "red",
+    "source": "ILO / World Bank (2024)",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "gaza-infrastructure-damage",
+    "label": "Valor de los daños a la infraestructura de Gaza",
+    "value": "$18.5B+",
+    "change": "cumulative",
+    "direction": "up",
+    "sparkData": [0, 2, 5, 8, 11, 15, 17, 18.5],
+    "color": "red",
+    "source": "UNDP / World Bank (2024 Rapid Damage Assessment)",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "gaza-gdp-low-base-rebound",
+    "label": "Crecimiento real del PIB de Gaza (2026, rebote desde muy abajo)",
+    "value": "+30%+",
+    "change": "vs. 2025, after the 83% contraction in 2024 -- not a meaningful recovery",
+    "direction": "up",
+    "sparkData": [100, 90, 75, 17, 17, 22, 28, 30],
+    "color": "amber",
+    "source": "World Bank Palestinian Economic Monitor (May 19, 2026)",
+    "lastUpdated": "2026-08-31T00:00:00.000Z"
+  },
+  {
+    "id": "reconstruction-cost",
+    "label": "Costo estimado de reconstrucción de Gaza",
+    "value": "$71–90B",
+    "change": "over 10 years; $26.3B needed in first 18 months",
+    "direction": "up",
+    "sparkData": [60, 65, 70, 71, 75, 80, 85, 90],
+    "color": "amber",
+    "source": "EU-UN Joint Assessment (Apr 21, 2026) / World Bank / UNDP (2024)",
+    "lastUpdated": "2026-04-21T14:30:00.000Z"
+  },
+  {
+    "id": "aid-funding-gap",
+    "label": "Fondos que faltan en el llamado de la ONU para Gaza",
+    "value": "$3.70B",
+    "change": "2026 Flash Appeal: $4.1B req, only 9.7% funded (Apr 2026)",
+    "direction": "up",
+    "sparkData": [0.5, 1.2, 1.6, 2.0, 2.6, 3.0, 3.5, 3.70],
+    "color": "red",
+    "source": "OCHA Financial Tracking Service / OCHA Situation Report (Apr 17, 2026)",
+    "lastUpdated": "2026-04-19T13:00:00.000Z"
+  },
+  {
+    "id": "red-sea-trade-disruption",
+    "label": "Alza del costo de envío por el mar Rojo (efecto hutí)",
+    "value": "+300%",
+    "change": "container rates peak vs. pre-Oct 7",
+    "direction": "up",
+    "sparkData": [100, 120, 180, 250, 350, 400, 380, 350],
+    "color": "amber",
+    "source": "Drewry / Freightos (2024)",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "israel-gdp-impact",
+    "label": "Efecto en el crecimiento de Israel (2024)",
+    "value": "-1.9%",
+    "change": "vs. pre-war forecast",
+    "direction": "down",
+    "sparkData": [3.5, 3.2, 2.8, 2.2, 1.8, 1.5, 1.7, 1.6],
+    "color": "amber",
+    "source": "Bank of Israel (2024 Annual Report)",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "israel-defense-spending-surge",
+    "label": "Presupuesto de defensa de Israel (costo de la guerra, 2024)",
+    "value": "$46B",
+    "change": "+67% vs 2022",
+    "direction": "up",
+    "sparkData": [18, 20, 22, 25, 30, 38, 44, 46],
+    "color": "amber",
+    "source": "Israeli Ministry of Finance / SIPRI",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "unrwa-annual-budget",
+    "label": "Presupuesto anual de la UNRWA (año de la crisis de Gaza)",
+    "value": "$2.1B",
+    "change": "+40% emergency needs",
+    "direction": "up",
+    "sparkData": [1.2, 1.3, 1.4, 1.6, 1.8, 2.0, 2.1, 2.1],
+    "color": "blue",
+    "source": "UNRWA (2024 Budget Report)",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "west-bank-economy-decline",
+    "label": "Crecimiento del PIB de Cisjordania (2024)",
+    "value": "-25%",
+    "change": "severe contraction",
+    "direction": "down",
+    "sparkData": [3.0, 2.0, 0, -5, -10, -18, -22, -25],
+    "color": "red",
+    "source": "World Bank / Palestinian Authority Ministry of Finance",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "tourism-israel-drop",
+    "label": "Caída de ingresos por turismo en Israel (2024 vs. 2022)",
+    "value": "-76%",
+    "change": "vs. pre-war peak",
+    "direction": "down",
+    "sparkData": [100, 95, 80, 55, 35, 25, 24, 24],
+    "color": "red",
+    "source": "Israeli Central Bureau of Statistics / Ministry of Tourism",
+    "lastUpdated": "2026-03-20T00:00:00Z"
+  },
+  {
+    "id": "aid-trucks-peak-vs-current",
+    "label": "Camiones de ayuda al día hacia Gaza (pico vs. actual)",
+    "value": "~35% of expected volume (Aug 2026)",
+    "change": "vs. 600+ required; Gaza Government Media Office said Aug 6, 2026 only ~35% of expected aid trucks have entered since the Oct 2025 ceasefire, alongside 4,091 documented ceasefire violations over 300 days",
+    "direction": "down",
+    "sparkData": [500, 450, 380, 200, 50, 0, 60, 35],
+    "color": "red",
+    "source": "Gaza Government Media Office (Aug 6, 2026) / WFP / UN OCHA",
+    "lastUpdated": "2026-08-06T00:00:00.000Z"
+  }
+]

@@ -24,19 +24,20 @@
     "source": "IMF World Economic Outlook (DataMapper NGDPD), 2026 projection",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "deltaDetail": {"value":0.03,"direction":"up","period":"since 2026-05-08"}
   },
   {
     "id": "aramco-market-cap",
     "label": "Saudi Aramco Market Cap",
-    "value": "$1.76 trillion",
+    "value": "$1.7 trillion",
     "color": "amber",
-    "source": "companiesmarketcap.com, Apr 2026; Q1 net income $33.6B (+26% YoY)",
+    "source": "multiples.vc (Dec 23, 2026); Q1 net income $33.6B (+26% YoY)",
     "contested": false,
     "delta": "Q1 2026 profit +26% YoY to $33.6B as higher oil prices offset volume shortfall",
-    "trend": "up",
-    "lastUpdated": "2026-05-10T00:00:00.000Z"
+    "trend": "down",
+    "lastUpdated": "2026-12-23",
+    "deltaDetail": {"value": -0.06, "direction": "down", "period": "since Apr 2026 (trillion USD)"}
   },
   {
     "id": "population-2026",
@@ -45,7 +46,7 @@
     "color": "blue",
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "deltaDetail": {"value":1.8,"direction":"up","period":"since 2026-04-26"},
     "trend": "up"
   },
@@ -62,24 +63,25 @@
   {
     "id": "non-oil-gdp-share",
     "label": "Non-Oil Share of Real GDP",
-    "value": "55%",
+    "value": "57.7%",
     "color": "green",
-    "source": "Saudi Vision 2030 Annual Report 2024",
+    "source": "Arab News citing GASTAT data / Al Rajhi Capital (Dec 21, 2026), Jan-Sep 2026",
     "contested": true,
     "contestNote": "Oil revenues still fund ~87% of government budget; Carnegie Endowment notes limited accountability in Vision 2030 self-reporting.",
-    "delta": "+10pp since 2016 baseline",
+    "delta": "Record share; oil activity fell sharply in 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-12-23",
+    "deltaDetail": {"value": 2.7, "direction": "up", "period": "since 55% (2024 report)"}
   },
   {
     "id": "proven-oil-reserves",
     "label": "Proven Oil Reserves",
     "value": "267 billion barrels",
     "color": "amber",
-    "source": "OPEC / EIA (2025)",
+    "source": "OPEC ASB 2026 (end-2025), reported by Zawya/OAPEC",
     "contested": true,
     "contestNote": "Reserve figures have remained almost unchanged since 1990 despite decades of production; independent analysts question methodology of Saudi Aramco's reserve audits.",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "military-budget",
@@ -101,17 +103,18 @@
     "contested": false,
     "delta": "Largest single-quarter shortfall since 2018; driven by 26% military spending surge and Hormuz-driven oil revenue collapse",
     "trend": "down",
-    "lastUpdated": "2026-05-22T00:00:00.000Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "imf-2026-gdp-forecast",
     "label": "IMF 2026 GDP Growth Forecast",
-    "value": "3.1%",
-    "color": "amber",
-    "source": "IMF World Economic Outlook, May 2026",
+    "value": "-3.3%",
+    "color": "red",
+    "source": "IMF World Economic Outlook, Oct 2026 (via Arab News, Oct 13, 2026)",
     "contested": false,
-    "delta": "Downgraded 1.4pp from prior forecast due to Iran war impact on oil exports and FDI",
+    "delta": "Contraction projected after 4.6% growth in 2025, due to Hormuz closure and the Middle East conflict",
     "trend": "down",
-    "lastUpdated": "2026-05-22T00:00:00.000Z"
+    "lastUpdated": "2026-12-23",
+    "deltaDetail": {"value": -6.4, "direction": "down", "period": "since Apr 2026 WEO (3.1%)"}
   }
 ]

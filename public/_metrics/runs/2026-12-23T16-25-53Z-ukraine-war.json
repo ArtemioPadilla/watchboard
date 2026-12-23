@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-23T16:25:53Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQb2hlZEFWcmpxTUgtVmxVTEoxaFU1ZDEtaGU1YjBaRDYzbml1RFBJVnpmMXFQSzlwUHp4OUxpR2VSR2dHSXprY1ZGNjZQMnlJUnBHOGlnWjJBNC1TQlRDNnlaczNucnIxbF94SlEzaHpzWTNoRFNIWjEzcTJGdXBROU9pUEhfbVlzNTEzZF96OFBMaERycDVkWXZFdnFKNlNOclVaVFE3VV9ZNkVRMUdGeFAySWFnRF81bmtoOFVOZXBmd3E5TEpvUWNia3JUYmc?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-23T14:56:26Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.latercera.com/mundo/noticia/israel-confirma-un-bombardeo-contra-una-instalacion-de-hezbola-usada-para-fabricar-misiles-en-libano/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
