@@ -135,7 +135,7 @@ export default function SpotlightStep({
           y="0"
           width="100%"
           height="100%"
-          fill="rgba(0,0,0,0.65)"
+          fill="var(--scrim)"
           mask="url(#watchboard-tour-spotlight)"
         />
       </svg>
@@ -145,16 +145,16 @@ export default function SpotlightStep({
         <h2 id={titleId} style={styles.title}>{title}</h2>
         <p id={bodyId} style={styles.body}>{body}</p>
         <div style={styles.footer}>
-          <button type="button" onClick={onSkip} style={styles.skip}>
+          <button type="button" onClick={onSkip} className="wb-pill wb-pill--text">
             {skipLabel}
           </button>
           <div style={styles.navButtons}>
             {!isFirst && (
-              <button type="button" onClick={onBack} style={styles.secondary}>
+              <button type="button" onClick={onBack} className="wb-pill">
                 {backLabel}
               </button>
             )}
-            <button type="button" data-tour-next onClick={onNext} style={styles.primary}>
+            <button type="button" data-tour-next onClick={onNext} className="wb-pill wb-pill--main">
               {nextLabel}
             </button>
           </div>
@@ -201,30 +201,30 @@ const styles: Record<string, React.CSSProperties> = {
   },
   tooltip: {
     position: 'fixed',
-    background: 'var(--bg-card, #161b22)',
-    border: '1px solid var(--border, #30363d)',
-    borderRadius: 10,
+    background: 'var(--bg-card)',
+    border: '1px solid var(--border-light)',
+    borderRadius: 'var(--radius-panel)',
     padding: '14px 16px',
     pointerEvents: 'auto',
-    boxShadow: '0 8px 32px rgba(0,0,0,0.45)',
-    fontFamily: "'DM Sans', sans-serif",
+    boxShadow: 'var(--shadow-panel)',
+    fontFamily: 'var(--font-text)',
   },
   stepLabel: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-muted, #8b949e)',
-    letterSpacing: '0.1em',
+    fontFamily: 'var(--font-text)',
+    fontSize: 'var(--size-note)',
+    color: 'var(--text-secondary)',
     marginBottom: 6,
   },
   title: {
-    fontSize: '0.95rem',
-    fontWeight: 700,
-    color: 'var(--text-primary, #e6edf3)',
+    fontFamily: 'var(--font-title)',
+    fontSize: 'var(--size-title)',
+    fontWeight: 600,
+    color: 'var(--text-primary)',
     margin: '0 0 6px',
   },
   body: {
-    fontSize: '0.78rem',
-    color: 'var(--text-secondary, #8b949e)',
+    fontSize: 'var(--size-control)',
+    color: 'var(--text-secondary)',
     lineHeight: 1.45,
     margin: '0 0 12px',
   },
@@ -237,38 +237,5 @@ const styles: Record<string, React.CSSProperties> = {
   navButtons: {
     display: 'flex',
     gap: 6,
-  },
-  primary: {
-    background: '#1f6feb',
-    color: '#fff',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    padding: '6px 14px',
-    borderRadius: 6,
-    border: 'none',
-    cursor: 'pointer',
-  },
-  secondary: {
-    background: 'transparent',
-    color: 'var(--text-secondary, #8b949e)',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
-    fontWeight: 500,
-    padding: '6px 12px',
-    borderRadius: 6,
-    border: '1px solid var(--border, #30363d)',
-    cursor: 'pointer',
-  },
-  skip: {
-    background: 'transparent',
-    color: 'var(--text-muted, #8b949e)',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
-    fontWeight: 500,
-    padding: '4px 8px',
-    border: 'none',
-    cursor: 'pointer',
-    textDecoration: 'underline',
   },
 };

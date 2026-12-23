@@ -33,8 +33,8 @@ test('a topic is followed from its page, stays followed, and alerts are offered,
   const panel = page.getByRole('dialog', { name: 'Avisos en este navegador' });
   await expect(panel).toBeVisible({ timeout: 15_000 });
   await expect(panel.getByRole('button', { name: 'Noticias urgentes' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(panel.locator('.push-tracker-chip.selected')).toHaveCount(1);
-  await expect(panel.locator('.push-tracker-chip.selected')).toContainText('Chern');
+  await expect(panel.locator('.push-tracker-chip[aria-pressed="true"]')).toHaveCount(1);
+  await expect(panel.locator('.push-tracker-chip[aria-pressed="true"]')).toContainText('Chern');
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   expect(await asked(page)).toBe(0);
@@ -88,7 +88,7 @@ test('the edition ends by offering one alert a day, which needs no topic, and th
   await page.getByRole('button', { name: 'Avísame cuando salga la próxima' }).click();
   const panel = page.getByRole('dialog', { name: 'Avisos en este navegador' });
   await expect(panel.getByRole('button', { name: /La edición del día/ })).toHaveAttribute('aria-pressed', 'true', { timeout: 15_000 });
-  await expect(panel.locator('.push-tracker-chip.selected')).toHaveCount(0);
+  await expect(panel.locator('.push-tracker-chip[aria-pressed="true"]')).toHaveCount(0);
   await expect(panel.getByRole('button', { name: 'Activar avisos' })).toBeEnabled();
   await panel.getByRole('button', { name: /La edición del día/ }).click();
   await expect(panel.getByRole('button', { name: 'Activar avisos' })).toBeDisabled();

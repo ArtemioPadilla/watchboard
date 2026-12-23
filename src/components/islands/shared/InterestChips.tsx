@@ -37,11 +37,11 @@ export default function InterestChips({ interests, options, locale, onToggle, on
                   aria-pressed={selected}
                   data-kind={g.kind}
                   data-value={value}
-                  className={'interest-chip' + (selected ? ' active' : '')}
+                  className={'wb-pill interest-chip' + (selected ? ' active' : '')}
                   onClick={() => onToggle(g.kind, value)}
                 >
                   {t(`${g.prefix}.${value}` as TranslationKey, locale)}
-                  <span className="interest-chip-count">{count}</span>
+                  <span className="wb-count">{count}</span>
                 </button>
               );
             })}
@@ -49,7 +49,7 @@ export default function InterestChips({ interests, options, locale, onToggle, on
         </div>
       ))}
       {onClear && hasInterests(interests) && (
-        <button type="button" className="interest-chip interest-chips-clear" onClick={onClear}>
+        <button type="button" className="wb-pill interest-chip interest-chips-clear" onClick={onClear}>
           {t('interests.clear', locale)}
         </button>
       )}

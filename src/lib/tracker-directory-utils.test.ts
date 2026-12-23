@@ -212,10 +212,10 @@ describe('computeFreshness', () => {
 // ── buildDateline ──
 
 describe('buildDateline', () => {
-  it('returns "DAY N" for live (non-historical) trackers', () => {
+  it('returns "Day N" for live (non-historical) trackers', () => {
     /** TC-test-029: buildDateline live tracker. Verifies: AC-dateline */
     const tracker = makeTracker({ temporal: 'live', dayCount: 42 });
-    expect(buildDateline(tracker, 'en')).toBe('DAY 42');
+    expect(buildDateline(tracker, 'en')).toBe('Day 42');
   });
 
   it('returns year range for historical trackers with different start/end years', () => {
@@ -249,6 +249,6 @@ describe('buildDateline', () => {
   });
   it('counts days for ten years, then gives the years', () => {
     expect(buildDateline(makeTracker({ temporal: 'live', dayCount: 78_214, startDate: '1810-09-16', endDate: undefined }), 'es')).toBe('1810\u2013hoy');
-    expect(buildDateline(makeTracker({ temporal: 'live', dayCount: 1764, startDate: '2022-02-24' }), 'es')).toBe('D\u00cdA 1764');
+    expect(buildDateline(makeTracker({ temporal: 'live', dayCount: 1764, startDate: '2022-02-24' }), 'es')).toBe('D\u00eda 1764');
   });
 });

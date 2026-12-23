@@ -46,7 +46,7 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     // The ticker is filled after hydration.
     await waitForCommandCenter(page);
     const label = page.locator('.broadcast-ticker-label');
-    await expect(label).toHaveText('WATCHBOARD');
+    await expect(label).toHaveText('Watchboard');
     // Each breaking item carries the tag once; trending items carry none.
     const items = page.locator('.broadcast-ticker-item:has(.broadcast-ticker-breaking-tag)');
     const n = await items.count();

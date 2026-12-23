@@ -66,6 +66,8 @@ A tab in a row of tabs is the one exception: amber underline, as in the menu.
 
 **Panels over a map** are opaque (`--panel-solid`) with an outline, no blur; pills over
 it use `--panel`. Nothing glows. Shared classes: `.wb-pill`, `.wb-panel`, `.wb-count`.
+In a dialog the one thing to press is `.wb-pill--main` (the light fill) and what only
+undoes or skips is `.wb-pill--text`.
 
 **Motion.** Name what changes (`transition: border-color 0.15s`), never `all`. What
 may repeat for ever is listed in `tests/motion-inventory.test.ts`.

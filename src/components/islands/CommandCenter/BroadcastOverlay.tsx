@@ -356,20 +356,17 @@ function BroadcastOverlayInner({
 
       {/* LIVE / PAUSED Badge + the visible pause control (WCAG 2.2.2) */}
       <div className="broadcast-status-row">
-        <div className={`broadcast-live-badge ${isPaused ? 'paused' : ''}`}>
-          <div className="broadcast-live-dot" />
-          <span className="broadcast-live-text">
-            {/* "Tour", not "LIVE": the tour cycles archived and historical
-                trackers too (audit F1). Live trackers say so on their card. */}
-            {isPaused ? t('broadcast.paused', locale) : t('broadcast.tour', locale)}
-          </span>
-        </div>
-        <MotionToggle className="broadcast-motion-toggle" />
+        <span className={`broadcast-live-badge${isPaused ? ' paused' : ''}`}>
+          {/* "Tour", not "LIVE": the tour cycles archived and historical
+              trackers too (audit F1). Live trackers say so on their card. */}
+          {isPaused ? t('broadcast.paused', locale) : t('broadcast.tour', locale)}
+        </span>
+        <MotionToggle className="wb-pill wb-pill--icon wb-pill--over broadcast-motion-toggle" />
       </div>
 
       {/* Paused by the visitor: only this resumes the tour. */}
       {isUserPaused && (
-        <button type="button" className="broadcast-resume-btn" onClick={() => { pausedByHoverRef.current = false; onUserResume(); }}>
+        <button type="button" className="wb-pill wb-pill--over broadcast-resume-btn" onClick={() => { pausedByHoverRef.current = false; onUserResume(); }}>
           ▶ {t('broadcast.resumeTour', locale)}
         </button>
       )}
@@ -399,7 +396,7 @@ function BroadcastOverlayInner({
                   </div>
                   <div className="broadcast-lt-name">
                     {featuredTracker.icon} {featuredTracker.shortName}
-                    {isLiveTracker(featuredTracker) && <span className="broadcast-lt-live">{t('broadcast.live', locale)}</span>}
+                    {isLiveTracker(featuredTracker) && <span className="cc-live">{t('broadcast.live', locale)}</span>}
                   </div>
                   {featuredHeadline.text && (
                     <div className="broadcast-lt-headline" lang={featuredHeadline.lang}>{featuredHeadline.text}</div>
@@ -415,17 +412,14 @@ function BroadcastOverlayInner({
                     <div className="broadcast-lt-kpis-row">
                       {featuredTracker.topKpis.slice(0, 3).map((kpi, i) => (
                         <div key={i} className="broadcast-lt-kpi-item">
-                          <span className={`broadcast-lt-kpi-value kpi-color-${i}`}>{kpi.value}</span>
+                          <span className="broadcast-lt-kpi-value">{kpi.value}</span>
                           <span className="broadcast-lt-kpi-label">{kpi.label}</span>
-                          {i < Math.min(featuredTracker.topKpis.length, 3) - 1 && (
-                            <div className="broadcast-lt-kpi-divider" />
-                          )}
                         </div>
                       ))}
                     </div>
                   )}
                   <a
-                    className="broadcast-lt-open-link"
+                    className="wb-pill broadcast-lt-open-link"
                     href={trackerHref(basePath, featuredTracker.slug, locale)}
                     onClick={(e) => e.stopPropagation()}
                   >
@@ -464,7 +458,7 @@ function BroadcastOverlayInner({
                   )}
                   <div className="broadcast-lt-name">
                     {featuredTracker.icon} {featuredTracker.shortName}
-                    {isLiveTracker(featuredTracker) && <span className="broadcast-lt-live">{t('broadcast.live', locale)}</span>}
+                    {isLiveTracker(featuredTracker) && <span className="cc-live">{t('broadcast.live', locale)}</span>}
                   </div>
                   {featuredHeadline.text && (
                     <div className="broadcast-lt-headline" lang={featuredHeadline.lang}>{featuredHeadline.text}</div>
@@ -499,7 +493,7 @@ function BroadcastOverlayInner({
           {/* The label names the ticker; each breaking item carries its own
               tag. A "BREAKING" label sat right next to the first item's
               "BREAKING" tag and read as "BREAKING BREAKING" (F-10). */}
-          <div className="broadcast-ticker-label">WATCHBOARD</div>
+          <div className="broadcast-ticker-label">Watchboard</div>
           <div
             className="broadcast-ticker-track"
             ref={tickerTrackRef}

@@ -22,20 +22,20 @@ function dict(locale: Locale): Record<string, string> {
 describe('t', () => {
   it('returns English translation by default', () => {
     /** TC-i18n-001: t() defaults to English. Verifies: AC-t-default */
-    expect(t('header.unclassified')).toBe('UNCLASSIFIED');
+    expect(t('header.unclassified')).toBe('Unclassified');
     expect(t('footer.about')).toBe('About & Credits');
   });
 
   it('returns English when explicitly passed "en"', () => {
     /** TC-i18n-002: t() with explicit English locale. Verifies: AC-t-default */
-    expect(t('header.unclassified', 'en')).toBe('UNCLASSIFIED');
+    expect(t('header.unclassified', 'en')).toBe('Unclassified');
   });
 
   it('returns Spanish translation for locale "es"', () => {
     /** TC-i18n-003: t() returns Spanish. Verifies: AC-t-es */
-    expect(t('header.unclassified', 'es')).toBe('NO CLASIFICADO');
+    expect(t('header.unclassified', 'es')).toBe('No clasificado');
     expect(t('footer.about', 'es')).toBe('Acerca de y Créditos');
-    expect(t('status.active', 'es')).toBe('ACTIVO');
+    expect(t('status.active', 'es')).toBe('Activo');
   });
 
   it('returns English fallback for a valid key with no Spanish override', () => {
@@ -54,10 +54,10 @@ describe('t', () => {
 
   it('covers all domain keys in both languages', () => {
     /** TC-i18n-005: t() domain translations. Verifies: AC-t-complete */
-    expect(t('domain.conflict', 'en')).toBe('CONFLICT');
-    expect(t('domain.conflict', 'es')).toBe('CONFLICTO');
-    expect(t('domain.disaster', 'en')).toBe('DISASTER');
-    expect(t('domain.disaster', 'es')).toBe('DESASTRE');
+    expect(t('domain.conflict', 'en')).toBe('Conflict');
+    expect(t('domain.conflict', 'es')).toBe('Conflicto');
+    expect(t('domain.disaster', 'en')).toBe('Disaster');
+    expect(t('domain.disaster', 'es')).toBe('Desastre');
   });
 
   it('covers section keys in both languages', () => {
@@ -68,56 +68,56 @@ describe('t', () => {
 
   it('returns French translation for locale "fr"', () => {
     /** TC-i18n-017: t() returns French. Verifies: AC-t-fr */
-    expect(t('header.unclassified', 'fr')).toBe('NON CLASSIFIÉ');
+    expect(t('header.unclassified', 'fr')).toBe('Non classifié');
     expect(t('footer.about', 'fr')).toBe('À propos et Crédits');
-    expect(t('status.active', 'fr')).toBe('ACTIF');
-    expect(t('status.fresh', 'fr')).toBe('EN DIRECT');
-    expect(t('status.follow', 'fr')).toBe('SUIVRE');
-    expect(t('status.following', 'fr')).toBe('SUIVI');
-    expect(t('domain.conflict', 'fr')).toBe('CONFLIT');
-    expect(t('domain.security', 'fr')).toBe('SÉCURITÉ');
-    expect(t('domain.governance', 'fr')).toBe('GOUVERNANCE');
+    expect(t('status.active', 'fr')).toBe('Actif');
+    expect(t('status.fresh', 'fr')).toBe('En direct');
+    expect(t('status.follow', 'fr')).toBe('Suivre');
+    expect(t('status.following', 'fr')).toBe('Suivi');
+    expect(t('domain.conflict', 'fr')).toBe('Conflit');
+    expect(t('domain.security', 'fr')).toBe('Sécurité');
+    expect(t('domain.governance', 'fr')).toBe('Gouvernance');
     expect(t('cc.search', 'fr')).toBe('Rechercher des trackers... (appuyez /)');
   });
 
   it('returns Portuguese translation for locale "pt"', () => {
     /** TC-i18n-018: t() returns Portuguese. Verifies: AC-t-pt */
-    expect(t('header.unclassified', 'pt')).toBe('NÃO CLASSIFICADO');
+    expect(t('header.unclassified', 'pt')).toBe('Não classificado');
     expect(t('footer.about', 'pt')).toBe('Sobre e Créditos');
-    expect(t('status.active', 'pt')).toBe('ATIVO');
-    expect(t('status.fresh', 'pt')).toBe('AO VIVO');
-    expect(t('status.follow', 'pt')).toBe('SEGUIR');
-    expect(t('status.following', 'pt')).toBe('SEGUINDO');
-    expect(t('domain.conflict', 'pt')).toBe('CONFLITO');
-    expect(t('domain.security', 'pt')).toBe('SEGURANÇA');
-    expect(t('domain.governance', 'pt')).toBe('GOVERNANÇA');
+    expect(t('status.active', 'pt')).toBe('Ativo');
+    expect(t('status.fresh', 'pt')).toBe('Ao vivo');
+    expect(t('status.follow', 'pt')).toBe('Seguir');
+    expect(t('status.following', 'pt')).toBe('Seguindo');
+    expect(t('domain.conflict', 'pt')).toBe('Conflito');
+    expect(t('domain.security', 'pt')).toBe('Segurança');
+    expect(t('domain.governance', 'pt')).toBe('Governança');
     expect(t('cc.search', 'pt')).toBe('Buscar trackers... (pressione /)');
   });
 
   it('covers all domain keys in French', () => {
     /** TC-i18n-019: t() French domain translations. Verifies: AC-t-fr-domains */
-    expect(t('domain.disaster', 'fr')).toBe('CATASTROPHE');
-    expect(t('domain.human-rights', 'fr')).toBe('DROITS HUMAINS');
-    expect(t('domain.science', 'fr')).toBe('SCIENCE');
-    expect(t('domain.economy', 'fr')).toBe('ÉCONOMIE');
+    expect(t('domain.disaster', 'fr')).toBe('Catastrophe');
+    expect(t('domain.human-rights', 'fr')).toBe('Droits humains');
+    expect(t('domain.science', 'fr')).toBe('Science');
+    expect(t('domain.economy', 'fr')).toBe('Économie');
   });
 
   it('covers all domain keys in Portuguese', () => {
     /** TC-i18n-020: t() Portuguese domain translations. Verifies: AC-t-pt-domains */
-    expect(t('domain.disaster', 'pt')).toBe('DESASTRE');
-    expect(t('domain.human-rights', 'pt')).toBe('DIREITOS HUMANOS');
-    expect(t('domain.science', 'pt')).toBe('CIÊNCIA');
-    expect(t('domain.economy', 'pt')).toBe('ECONOMIA');
+    expect(t('domain.disaster', 'pt')).toBe('Desastre');
+    expect(t('domain.human-rights', 'pt')).toBe('Direitos humanos');
+    expect(t('domain.science', 'pt')).toBe('Ciência');
+    expect(t('domain.economy', 'pt')).toBe('Economia');
   });
 
   it('covers time keys in French and Portuguese', () => {
     /** TC-i18n-021: t() time translations across all locales. Verifies: AC-t-time */
     expect(t('time.justNow', 'fr')).toBe('À l\'instant');
-    expect(t('time.day', 'fr')).toBe('JOUR');
-    expect(t('time.days', 'fr')).toBe('JOURS');
+    expect(t('time.day', 'fr')).toBe('Jour');
+    expect(t('time.days', 'fr')).toBe('Jours');
     expect(t('time.justNow', 'pt')).toBe('Agora mesmo');
-    expect(t('time.day', 'pt')).toBe('DIA');
-    expect(t('time.days', 'pt')).toBe('DIAS');
+    expect(t('time.day', 'pt')).toBe('Dia');
+    expect(t('time.days', 'pt')).toBe('Dias');
   });
 });
 
@@ -298,9 +298,9 @@ describe('navLabel / domainLabel / formatShortDate', () => {
   });
 
   it('translates domains', () => {
-    expect(domainLabel('conflict', 'es')).toBe('CONFLICTO');
-    expect(domainLabel('conflict', 'en')).toBe('CONFLICT');
-    expect(domainLabel('unknown-domain', 'es')).toBe('UNKNOWN-DOMAIN');
+    expect(domainLabel('conflict', 'es')).toBe('Conflicto');
+    expect(domainLabel('conflict', 'en')).toBe('Conflict');
+    expect(domainLabel('unknown-domain', 'es')).toBe('Unknown-domain');
     expect(domainLabel(undefined, 'es')).toBe('');
   });
 

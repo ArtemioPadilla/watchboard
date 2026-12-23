@@ -85,10 +85,10 @@ export default function HeroStep({
         <h2 id={titleId} style={styles.inviteTitle}>{title}</h2>
         <p id={bodyId} style={styles.inviteBody}>{body}</p>
         <div style={styles.inviteFooter}>
-          <button type="button" onClick={onSkip} style={styles.secondary}>
+          <button type="button" onClick={onSkip} className="wb-pill">
             {skipLabel}
           </button>
-          <button ref={primaryRef} type="button" onClick={onPrimary} style={styles.primary}>
+          <button ref={primaryRef} type="button" onClick={onPrimary} className="wb-pill wb-pill--main">
             {primaryLabel}
           </button>
         </div>
@@ -112,10 +112,10 @@ export default function HeroStep({
         {variant === 'intro' && <div style={styles.iconRow}>🌐 📺 🔍</div>}
         {variant === 'tiers' && (
           <div style={styles.tiersRow}>
-            <TierBadge color="var(--tier-1, #2ecc71)" label="T1" />
-            <TierBadge color="var(--tier-2, #58a6ff)" label="T2" />
-            <TierBadge color="var(--tier-3, #f39c12)" label="T3" />
-            <TierBadge color="var(--tier-4, #e74c3c)" label="T4" />
+            <TierBadge color="var(--tier-1)" label="T1" />
+            <TierBadge color="var(--tier-2)" label="T2" />
+            <TierBadge color="var(--tier-3)" label="T3" />
+            <TierBadge color="var(--tier-4)" label="T4" />
           </div>
         )}
         <h2 id={titleId} style={styles.title}>{title}</h2>
@@ -123,16 +123,16 @@ export default function HeroStep({
         {children}
         <div style={styles.footer}>
           {!isFirst && !isMobileSheet && (
-            <button type="button" onClick={onBack} style={styles.secondary}>
+            <button type="button" onClick={onBack} className="wb-pill">
               {backLabel}
             </button>
           )}
-          <button ref={primaryRef} type="button" onClick={onPrimary} style={styles.primary}>
+          <button ref={primaryRef} type="button" onClick={onPrimary} className="wb-pill wb-pill--main">
             {primaryLabel}
           </button>
         </div>
         {!isLast && (
-          <button type="button" onClick={onSkip} style={styles.skip}>
+          <button type="button" onClick={onSkip} className="wb-pill wb-pill--text tour-skip">
             {skipLabel}
           </button>
         )}
@@ -154,14 +154,14 @@ const tierBadgeStyles: Record<string, React.CSSProperties> = {
   cell: {
     flex: 1,
     border: '1px solid',
-    borderRadius: 6,
+    borderRadius: 'var(--radius-panel)',
     padding: '10px 4px',
     textAlign: 'center',
   },
   label: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.95rem',
-    fontWeight: 700,
+    fontFamily: 'var(--font-text)',
+    fontSize: 'var(--size-body)',
+    fontWeight: 600,
   },
 };
 
@@ -169,7 +169,7 @@ const styles: Record<string, React.CSSProperties> = {
   backdrop: {
     position: 'fixed',
     inset: 0,
-    background: 'rgba(0, 0, 0, 0.7)',
+    background: 'var(--scrim)',
     backdropFilter: 'blur(6px)',
     display: 'flex',
     alignItems: 'center',
@@ -185,23 +185,23 @@ const styles: Record<string, React.CSSProperties> = {
     zIndex: 2000,
     width: 360,
     maxWidth: 'calc(100vw - 48px)',
-    background: 'var(--bg-card, #161b22)',
-    border: '1px solid var(--border, #30363d)',
-    borderRadius: 10,
+    background: 'var(--bg-card)',
+    border: '1px solid var(--border-light)',
+    borderRadius: 'var(--radius-panel)',
     padding: '16px 18px 14px',
-    boxShadow: '0 8px 32px rgba(0,0,0,0.45)',
-    fontFamily: "'DM Sans', sans-serif",
+    boxShadow: 'var(--shadow-panel)',
+    fontFamily: 'var(--font-text)',
   },
   inviteTitle: {
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.95rem',
-    fontWeight: 700,
-    color: 'var(--text-primary, #e6edf3)',
+    fontFamily: 'var(--font-title)',
+    fontSize: 'var(--size-title)',
+    fontWeight: 600,
+    color: 'var(--text-primary)',
     margin: '0 0 6px',
   },
   inviteBody: {
-    fontSize: '0.78rem',
-    color: 'var(--text-secondary, #8b949e)',
+    fontSize: 'var(--size-control)',
+    color: 'var(--text-secondary)',
     lineHeight: 1.45,
     margin: '0 0 12px',
   },
@@ -211,19 +211,19 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'flex-end',
   },
   panel: {
-    background: 'var(--bg-card, #161b22)',
-    border: '1px solid var(--border, #30363d)',
-    borderRadius: 12,
+    background: 'var(--bg-card)',
+    border: '1px solid var(--border-light)',
+    borderRadius: 'var(--radius-panel)',
     padding: '28px 28px 20px',
     maxWidth: 480,
     width: '90%',
     textAlign: 'center',
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: 'var(--font-text)',
     position: 'relative',
   },
   mobileSheet: {
-    background: 'var(--bg-card, #161b22)',
-    border: '1px solid var(--border, #30363d)',
+    background: 'var(--bg-card)',
+    border: '1px solid var(--border-light)',
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     padding: '24px 20px 32px',
@@ -234,17 +234,16 @@ const styles: Record<string, React.CSSProperties> = {
     left: 0,
     right: 0,
     textAlign: 'center',
-    fontFamily: "'DM Sans', sans-serif",
+    fontFamily: 'var(--font-text)',
   },
   stepLabel: {
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.75rem',
-    color: 'var(--text-muted, #8b949e)',
-    letterSpacing: '0.12em',
+    fontFamily: 'var(--font-text)',
+    fontSize: 'var(--size-note)',
+    color: 'var(--text-secondary)',
     marginBottom: 12,
   },
   iconRow: {
-    fontSize: '1.4rem',
+    fontSize: 'var(--size-headline)',
     letterSpacing: '0.5rem',
     marginBottom: 16,
   },
@@ -254,15 +253,15 @@ const styles: Record<string, React.CSSProperties> = {
     margin: '8px 0 16px',
   },
   title: {
-    fontFamily: "'Cormorant Garamond', serif",
-    fontSize: '1.4rem',
-    fontWeight: 700,
-    color: 'var(--text-primary, #e6edf3)',
+    fontFamily: 'var(--font-title)',
+    fontSize: 'var(--size-headline)',
+    fontWeight: 600,
+    color: 'var(--text-primary)',
     margin: '0 0 10px',
   },
   body: {
-    fontSize: '0.85rem',
-    color: 'var(--text-secondary, #8b949e)',
+    fontSize: 'var(--size-control)',
+    color: 'var(--text-secondary)',
     lineHeight: 1.5,
     margin: '0 0 20px',
   },
@@ -270,41 +269,5 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     gap: 10,
     justifyContent: 'center',
-  },
-  primary: {
-    background: '#1f6feb',
-    color: '#fff',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.78rem',
-    fontWeight: 600,
-    padding: '8px 18px',
-    borderRadius: 6,
-    border: 'none',
-    cursor: 'pointer',
-  },
-  secondary: {
-    background: 'transparent',
-    color: 'var(--text-secondary, #8b949e)',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.78rem',
-    fontWeight: 500,
-    padding: '8px 14px',
-    borderRadius: 6,
-    border: '1px solid var(--border, #30363d)',
-    cursor: 'pointer',
-  },
-  skip: {
-    position: 'absolute',
-    top: 8,
-    right: 12,
-    background: 'transparent',
-    color: 'var(--text-muted, #8b949e)',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '0.75rem',
-    fontWeight: 500,
-    padding: '4px 8px',
-    border: 'none',
-    cursor: 'pointer',
-    textDecoration: 'underline',
   },
 };

@@ -92,11 +92,11 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
               key={f.id}
               role="tab"
               aria-selected={filter === f.id}
-              className={`alerts-filter${filter === f.id ? ' active' : ''}`}
+              className="wb-pill alerts-filter"
               onClick={() => onFilter(f.id)}
             >
               {f.label}
-              <span className="alerts-filter-count">{f.count}</span>
+              <span className="wb-count">{f.count}</span>
             </button>
           ))}
         </div>
@@ -110,7 +110,7 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
             {quakes.map(q => {
               const sev = quakeSeverity(q.mag);
               return (
-                <li key={q.id} className="alerts-item" style={{ borderLeftColor: SEVERITY_COLORS[sev] }}>
+                <li key={q.id} className="alerts-item">
                   <button type="button" className="alerts-item-main" onClick={() => onLocate?.(q.lat, q.lon, q.place)}>
                     <span className="alerts-sev" style={{ color: SEVERITY_COLORS[sev] }}>M{q.mag.toFixed(1)}</span>
                     <span className="alerts-title">{q.place}</span>
@@ -128,7 +128,7 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
           {visible.map(e => {
             const open = expanded === e.id;
             return (
-              <li key={e.id} className={`alerts-item sev-${e.severity}${newIds.has(e.id) ? ' alerts-item-new' : ''}`} style={{ borderLeftColor: SEVERITY_COLORS[e.severity] }} data-severity={e.severity} data-new={newIds.has(e.id) ? 'true' : undefined}>
+              <li key={e.id} className={`alerts-item sev-${e.severity}${newIds.has(e.id) ? ' alerts-item-new' : ''}`} data-severity={e.severity} data-new={newIds.has(e.id) ? 'true' : undefined}>
                 <button
                   type="button"
                   className="alerts-item-main"

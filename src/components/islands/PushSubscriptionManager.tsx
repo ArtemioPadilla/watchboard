@@ -247,7 +247,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
             <span className="push-label" id="push-about">{w.about}</span>
             <div className="push-cat-toggles">
               {(['breaking', 'daily'] as const).map((cat) => (
-                <button key={cat} type="button" aria-pressed={categories.has(cat)} className={`push-cat-btn ${categories.has(cat) ? 'active' : ''}`} onClick={() => toggleCategory(cat)}>{w[cat]}</button>
+                <button key={cat} type="button" aria-pressed={categories.has(cat)} className="wb-pill push-cat-btn" onClick={() => toggleCategory(cat)}>{w[cat]}</button>
               ))}
             </div>
           </div>
@@ -256,22 +256,22 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
             <div className="push-picker-header">
               <span className="push-label">{w.topics} ({chosen}{list === 'ready' ? `/${trackers.length}` : ''})</span>
               <div className="push-select-btns">
-                <button type="button" onClick={selectAll} className="push-link-btn">{w.all}</button>
-                <button type="button" onClick={selectNone} className="push-link-btn">{w.none}</button>
+                <button type="button" onClick={selectAll} className="wb-pill wb-pill--text">{w.all}</button>
+                <button type="button" onClick={selectNone} className="wb-pill wb-pill--text">{w.none}</button>
               </div>
             </div>
 
             <div className="push-tracker-groups" aria-busy={list === 'loading'}>
               {list === 'loading' && <p className="push-denied-msg">{w.loading}</p>}
               {list === 'failed' && (
-                <p className="push-denied-msg">{w.failed}{' '}<button type="button" className="push-link-btn" onClick={() => void loadList()}>{w.retry}</button></p>
+                <p className="push-denied-msg">{w.failed}{' '}<button type="button" className="wb-pill wb-pill--text" onClick={() => void loadList()}>{w.retry}</button></p>
               )}
               {Object.entries(grouped).map(([domain, items]) => (
                 <div key={domain} className="push-group">
                   <div className="push-group-label">{w.domains[domain] ?? domain}</div>
                   <div className="push-group-items">
                     {items.map((t) => (
-                      <button key={t.slug} type="button" data-slug={t.slug} aria-pressed={selectedTrackers.has(t.slug)} className={`push-tracker-chip ${selectedTrackers.has(t.slug) ? 'selected' : ''}`} onClick={() => toggleTracker(t.slug)}>
+                      <button key={t.slug} type="button" data-slug={t.slug} aria-pressed={selectedTrackers.has(t.slug)} className="wb-pill push-tracker-chip" onClick={() => toggleTracker(t.slug)}>
                         {t.icon && <span className="push-tracker-icon" aria-hidden="true">{t.icon}</span>}
                         {(locale === 'es' && t.nameEs) || t.shortName}
                       </button>
@@ -287,11 +287,11 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
           <div className="push-modal-actions">
             {state === 'subscribed' ? (
               <>
-                <button type="button" className="push-action-btn primary" onClick={handleUpdate} disabled={saving}>{saving ? w.saving : w.save}</button>
-                <button type="button" className="push-action-btn danger" onClick={handleUnsubscribe} disabled={saving}>{w.stop}</button>
+                <button type="button" className="wb-pill wb-pill--main" onClick={handleUpdate} disabled={saving}>{saving ? w.saving : w.save}</button>
+                <button type="button" className="wb-pill push-stop" onClick={handleUnsubscribe} disabled={saving}>{w.stop}</button>
               </>
             ) : (
-              <button type="button" className="push-action-btn primary" onClick={handleSubscribe} disabled={saving || (chosen === 0 && !edition)}>{saving ? w.enabling : w.enable}</button>
+              <button type="button" className="wb-pill wb-pill--main" onClick={handleSubscribe} disabled={saving || (chosen === 0 && !edition)}>{saving ? w.enabling : w.enable}</button>
             )}
           </div>
         </>
@@ -312,7 +312,7 @@ function Panel({ title, close, onClose, children }: { title: string; close: stri
       <div className="push-modal" role="dialog" aria-modal="true" aria-labelledby="push-title" onClick={(e) => e.stopPropagation()}>
         <div className="push-modal-header">
           <h3 id="push-title" ref={heading} tabIndex={-1}>{title}</h3>
-          <button type="button" onClick={onClose} className="push-close-btn" aria-label={close}>&times;</button>
+          <button type="button" onClick={onClose} className="wb-pill wb-pill--icon push-close-btn" aria-label={close}>&times;</button>
         </div>
         <div className="push-modal-body">{children}</div>
       </div>
