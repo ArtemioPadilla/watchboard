@@ -78,36 +78,36 @@
     "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
   },
   {
     "id": "ecb-deposit-rate",
     "label": "Taux de la facilité de dépôt de la BCE",
-    "value": "2.50%",
+    "value": "2.75%",
     "color": "blue",
-    "source": "ECB deposit facility rate (ECB Data Portal), 2026-09-16",
+    "source": "ECB deposit facility rate (ECB Data Portal), 2026-12-23",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-22",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-06-11"}
+    "lastUpdated": "2026-12-23",
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"}
   },
   {
     "id": "us-10y-treasury-yield",
     "label": "Rendement du Trésor américain 10 ans / 30 ans",
-    "value": "10Y near 5% (Sept 18)",
+    "value": "5.01% (10Y, Dec 22)",
     "color": "red",
-    "source": "CNBC / Federal Reserve H.15 / FRED / Yahoo Finance / TheStreet; July 23 - September 18, 2026",
+    "source": "Korea Times, Dec 22 2026 (10Y 5.01% vs 4.98% Dec 19)",
     "contested": false,
-    "delta": "+~5bp Sept 18 (back toward 5%) after -~5bp Sept 17 (to ~4.94-4.96%, snapping an eight-session rising streak) \u2014 a round trip around the Sept 16 FOMC decision",
+    "delta": "+3bp vs Dec 19 close (4.98%)",
     "deltaDetail": {
-      "value": 0.05,
+      "value": 0.03,
       "direction": "up",
-      "period": "24h"
+      "period": "since Dec 19"
     },
     "deltaNote": "ARC DU 4 AU 10 SEPT. : les excellents chiffres de l'emploi du 4 sept. ont ramené le 10 ans à 4,79 %, près de son plus haut de cycle du 2 sept., alors que les probabilités de hausse du CME montaient à environ 58 %. Les rendements ont continué de grimper la semaine suivante : une quatrième séance de baisse d'affilée pour les actions le 9 sept. est survenue alors que le 10 ans touchait son plus haut niveau depuis 2023, même après que le secrétaire au Trésor Bessent a dévoilé un plan de rachat d'obligations de 6 Md$ visant à soutenir la liquidité. Le mouvement a culminé le 10 sept. quand l'IPP d'août a montré une inflation de gros qui s'accélère à 5,4 % sur un an (énergie +4,2 %, diesel +24,1 %) sous l'effet du choc pétrolier du conflit du Golfe — le jour même où le Brent dépassait 105-107 $/baril (plus haut en environ 4 mois) et où le diesel atteignait un record de 5,94 $/gallon — portant le 10 ans à environ 4,97 %, son niveau le plus ferme depuis octobre 2023. L'IPC du 11 sept. (sous-jacent +0,3 % sur un mois, élevé) a poussé les probabilités de hausse de la Fed à environ 87 %, même si les rendements se sont modérément détendus alors que le pétrole refluait et que les actions rebondissaient. Le pic du 30 ans du 17 août, à 5,31-5,32 % (plus haut depuis juin 2007), reste le plus haut du cycle pour cette échéance. DU 14 AU 16 SEPT. : les pourparlers de Salalah sur Ormuz reportés lundi ont poussé le 10 ans à environ 5,00 % en séance (14 sept.) ; une troisième séance de baisse des actions le 15 sept. a touché 5,02 % en séance, dépassant le pic de 2023, au plus haut depuis juillet 2007, avant que la hausse du FOMC du 16 sept. ne voie le 10 ans repasser sous 5 %, à environ 4,95 % en clôture. 17-18 SEPT. : le 10 ans a reculé d'environ 5 points de base supplémentaires à environ 4,94-4,96 % le 17 sept. alors que le pétrole refluait et que les actions rebondissaient, mettant fin à une série de huit séances de hausse — avant de repartir à la hausse le 18 sept. après que les Gardiens de la révolution iraniens ont frappé le pétrolier Trend, battant pavillon togolais, dans le détroit d'Ormuz et averti que les navires non autorisés s'exposent à la « destruction », ce qui a ramené le rendement vers 5 % alors que les opérateurs relevaient leurs paris sur une nouvelle hausse de la Fed en octobre. Les inquiétudes sur la dette nationale (proche de 40 000 Md$), l'inflation persistante supérieure à l'objectif et le conflit non résolu entre les États-Unis et l'Iran dans le Golfe restent le plancher structurel des rendements longs.",
     "trend": "up",
-    "lastUpdated": "2026-09-18T13:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "us-consumer-confidence",
