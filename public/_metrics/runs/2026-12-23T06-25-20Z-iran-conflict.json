@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-23T06:25:20Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0tdGdQTHRPTzd5ZTZtVTRWRUwxSXgxd2tNYXcyaGFhRVcwMXlEcEdPS3JhY2x0Zm01T3A1RE1Oa1VhNzQ0SUtGODNtaUJVX1l2NHJQNXZXZ2VFRUkzVHdSeDZFckNSbUtKZE5HSzVpZURQdjZWNFJuUQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5covtr27m2z",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
