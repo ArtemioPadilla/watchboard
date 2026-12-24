@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T11:55:46Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.haaretz.com/west-bank/2026-12-24/ty-article/.premium/idf-west-bank-chief-ashamed-of-failure-to-curb-settler-attacks-on-palestinians/000001a2-a773-da91-afeb-efff32090000",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
