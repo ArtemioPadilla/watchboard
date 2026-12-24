@@ -43,7 +43,7 @@ export const SEVERITY_COLORS = { high: '#ff2244', medium: '#ff6644', low: '#ff99
 /** A tracker's own bases, ships and names on the globe. */
 export const GLOBE_MARK_COLORS = { ship: '#00ccff', shipName: '#00eeff', base: '#4aa3df', name: '#e8e9ed', edge: '#0a0b0e' } as const;
 /** The globe itself: space, sea, and the borders drawn on it. */
-export const GLOBE_COLORS = { space: '#0a0b0e', sea: '#0d0f14', border: '#7f93b3' } as const;
+export const GLOBE_COLORS = { space: '#0a0b0e', sea: '#0d0f14', border: '#7f93b3', name: '#a9b8d0' } as const;
 /** A mission: its path, the Moon, the Sun, the spacecraft and the forces on it. */
 export const MISSION_COLORS = { path: '#60a5fa', moon: '#94a3b8', sun: '#fff4b8', sunEdge: '#ffdd00', craft: '#4ade80', exhaustStart: '#ff6600', exhaustEnd: '#ffaa00' } as const;
 export const VECTOR_COLORS = { velocity: '#00ffaa', gravityEarth: '#ff9500', gravityMoon: '#bf7fff', thrust: '#ff3333' } as const;

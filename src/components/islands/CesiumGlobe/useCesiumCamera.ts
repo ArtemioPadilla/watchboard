@@ -4,6 +4,14 @@ import type { CesiumComponentRef } from 'resium';
 import type { Viewer as CesiumViewer } from 'cesium';
 import type { CameraPresetKey, CameraPresetsMap } from '../../../lib/cesium-config';
 import { isMotionStill } from '../../../lib/motion';
+import { presetCamera } from '../../../lib/preset-camera';
+
+/** The canvas, and how much of its bottom the time bar or the phone's sheet covers. */
+export function freeView(viewer: CesiumViewer) {
+  const canvas = viewer.scene.canvas.getBoundingClientRect();
+  const over = document.querySelector('.globe-slot--bottom, .globe-mobile-sheet')?.getBoundingClientRect();
+  return { width: canvas.width, height: canvas.height, coveredBelow: over ? Math.max(0, canvas.bottom - over.top) : 0 };
+}
 
 export type OrbitMode = 'off' | 'flat' | 'spiral_in' | 'spiral_out';
 
@@ -19,8 +27,8 @@ export function useCesiumCamera(viewerRef: React.RefObject<CesiumComponentRef<Ce
     const viewer = viewerRef.current?.cesiumElement;
     if (!viewer) return;
 
-    const preset = cameraPresets[presetKey];
-    if (!preset) return;
+    if (!cameraPresets[presetKey]) return;
+    const preset = presetCamera(cameraPresets[presetKey], freeView(viewer));
     viewer.camera.flyTo({
       destination: Cartesian3.fromDegrees(preset.lon, preset.lat, preset.alt),
       orientation: {

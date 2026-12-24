@@ -39,6 +39,8 @@ export interface GlobeLabelSpec {
  */
 export const OVERLAY_LABEL_PRIORITY = 500;
 export const WEATHER_LABEL_PRIORITY = 100;
+/** Country names: the ground everything else is written on. */
+export const COUNTRY_LABEL_PRIORITY = 10;
 
 type Layer = Map<Entity, GlobeLabelSpec>;
 
