@@ -4,7 +4,7 @@ import {
   trackerImageUrl,
   hourlyUpdatesFor, planRun, supersededToll, roundupDue, roundupKey, formatRoundupMessage, settledKeys, visibleLength, formatUpdateMessage, sendUpdate, runChannelUpdates, updateKey,
   tidySummary, eventForUpdate, eventUrl, eventPageDate, sourceTier, bestTier, relevantKpis, topicWords, displayName,
-  updatePriority, recentlyPosted, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
+  updatePriority, recentlyPosted, eventText, summaryIsAbout, updateText, asOfLabel, contentWords, formatUpdateMessageEs, spanishKpis,
   alertForUpdate, editUpdate, clipAtSpace, valueIsLanguageNeutral, displayNameEs, LINK_EDIT_WINDOW_MINUTES, ALERT_REPLY_WINDOW_HOURS, type AlertLike,
   CAPTION_LIMIT, MAX_PER_RUN, ROUNDUP_MAX_ITEMS, ROUNDUP_HOUR_UTC, MESSAGE_LIMIT, type TrackerLike, type SentLog, type HourlyUpdate, type EventLike, type KpiLike,
 } from './telegram-updates';
@@ -383,11 +383,11 @@ describe('relevantKpis', () => {
     expect(relevantKpis(NG_SUMMARY, { ...t, kpis: NG_KPIS.map(({ lastUpdated: _drop, ...k }) => k) }, NG_NOW)).toEqual([]);
   });
 
-  it('keeps KPIs the update is about and those that moved this week, at most two', () => {
+  it('keeps the KPIs the update is about, and none that only moved this week', () => {
     expect(relevantKpis(NG_SUMMARY, t, NG_NOW).map((k) => k.id)).toEqual(['kpi-conflict']);
     expect(relevantKpis('Nigeria inflation eased in November, the statistics bureau said.', t, NG_NOW).map((k) => k.id)).toEqual(['kpi-inflation']);
     const moved = { ...t, kpis: [...t.kpis, { id: 'kpi-naira', label: 'Naira/USD', value: '₦1,380', lastUpdated: '2026-12-12', deltaDetail: { value: 12, direction: 'up' } }] };
-    expect(relevantKpis(NG_SUMMARY, moved, NG_NOW).map((k) => k.id)).toEqual(['kpi-conflict', 'kpi-naira']);
+    expect(relevantKpis(NG_SUMMARY, moved, NG_NOW).map((k) => k.id)).toEqual(['kpi-conflict']);
     expect(relevantKpis('Lagos traffic changes announced.', t, NG_NOW)).toEqual([]);
   });
 
@@ -1071,5 +1071,45 @@ describe('trackerImageUrl', () => {
     expect(a).toBe('https://watchboard.dev/og/ukraine-war.png?v=2026122003');
     expect(trackerImageUrl('ukraine-war', new Date('2026-12-20T03:59:59Z'))).toBe(a);
     expect(trackerImageUrl('ukraine-war', new Date('2026-12-20T04:00:00Z'))).not.toBe(a);
+  });
+});
+
+describe('the message says what its page says (24 Dec 2026)', () => {
+  const tankers: EventLike = {
+    id: 'iran-tankers', partitionDate: '2026-12-24', year: 'Dec 24, 2026',
+    title: 'Iran says four more oil tankers hit sea mines and caught fire in the Strait of Hormuz, Euronews reports',
+    detail: 'Iran said four more oil tankers caught fire after hitting sea mines in the Strait of Hormuz, Euronews reported on December 24. The crews were evacuated.',
+    sources: [{ name: 'Euronews', url: 'https://www.euronews.com/x', tier: 2 }],
+  };
+  const t: TrackerLike = {
+    slug: 'iran-conflict', name: 'Iran Conflict Tracker', shortName: 'Iran Conflict', domain: 'conflict', status: 'active',
+    digests: [], kpis: [], events: [tankers],
+  };
+  const chemist = {
+    key: 'k', tracker: 'iran-conflict', generatedAt: '2026-12-24T11:50:00Z', date: '2026-12-24',
+    summary: 'An Iranian chemist tied to a weapons programme was assassinated in Tehran, The Jerusalem Post reported.', eventIds: ['iran-tankers'],
+  };
+
+  it('a note about something else than the linked event is not the text', () => {
+    const m = formatUpdateMessage(chemist, t);
+    expect(m).not.toMatch(/chemist/i);
+    expect(m).toContain('four more oil tankers caught fire after hitting sea mines');
+    expect(m).toContain('/iran-conflict/events/');
+  });
+
+  it('a note that adds to an event we had keeps its own words', () => {
+    const news = 'The United States urged the humanitarian release of Jimmy Lai, Reuters reported.';
+    const lai = { ...tankers, title: 'Jailed Hong Kong media tycoon Jimmy Lai hospitalised', detail: 'Lai was admitted to Queen Mary Hospital, a source confirmed to AFP.' };
+    expect(updateText(news, lai, true)).toBe(news);
+  });
+
+  it('nor does it reach the Spanish channel', () => {
+    expect(summaryIsAbout(chemist.summary, tankers, topicWords(t))).toBe(false);
+    expect(summaryIsAbout('Four oil tankers hit mines in the Strait of Hormuz, Iran says.', tankers, topicWords(t))).toBe(true);
+  });
+
+  it('the title goes before a text that does not repeat it', () => {
+    expect(eventText({ title: 'Finland shoots down a suspected drone', detail: 'The Air Force said the minister authorised the shot.' }))
+      .toBe('Finland shoots down a suspected drone. The Air Force said the minister authorised the shot.');
   });
 });
