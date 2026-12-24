@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T14:45:00.601Z",
+  "generatedAt": "2026-12-24T14:41:27.775Z",
   "windowDays": 45,
   "trackersChecked": 83,
   "kpisChecked": 1070,
-  "count": 3,
+  "count": 4,
   "contradictions": [
     {
       "tracker": "china-tech-revolution",
@@ -26,6 +26,26 @@
         "title": "Japan chip-equipment stocks fall on worries over US export curbs on China"
       },
       "sentence": "Shares of Tokyo Electron and Kokusai Electric, chip equipment makers with high exposure to China, fell as much as 2.1% and 6.6% respectively, on concern that Japanese firms will come under pressure to limit shipments to China after the US Senate passed new export control legislation on advanced …"
+    },
+    {
+      "tracker": "israel-palestine",
+      "kpiId": "idf-soldiers-killed-gaza",
+      "label": "IDF Soldiers Killed (Gaza War)",
+      "value": "~852",
+      "kpiLastUpdated": "2026-09-25",
+      "kind": "count",
+      "kpiFigures": [
+        "852"
+      ],
+      "eventFigures": [
+        "1,833 killed"
+      ],
+      "event": {
+        "id": "khan-younis-strike-kills-couple-rantisi-generator-fails-dec-24",
+        "date": "2026-12-24",
+        "title": "Israeli strike kills two in Khan Younis as a second generator fails at Gaza's al-Rantisi children's hospital, Al Jazeera reports"
+      },
+      "sentence": "The ministry's post-ceasefire toll stands at 1,833 killed and 6,583 wounded."
     },
     {
       "tracker": "ukraine",
@@ -68,31 +88,8 @@
       "sentence": "Zelensky said Canada has provided 5.62 billion euros ($6 billion) in budget support since the 2022 invasion, plus 3.28 billion euros ($3.5 billion) from proceeds of Russian assets frozen in Canada."
     }
   ],
-  "heroCount": 1,
-  "hero": [
-    {
-      "tracker": "ebola-outbreak",
-      "kpiId": "kpi-deaths-2026",
-      "label": "Deaths (2026 Outbreak)",
-      "value": "~6,800 deaths (Africa CDC, 19 Dec)",
-      "kpiLastUpdated": "2026-12-22",
-      "kind": "count",
-      "kpiFigures": [
-        "6,800 deaths"
-      ],
-      "eventFigures": [
-        "6,700 Deaths"
-      ],
-      "event": {
-        "id": "meta.hero",
-        "date": "2026-12-20",
-        "title": "Ebola Outbreak Tops 13,400 Confirmed Cases and 6,700 Deaths as WHO Chief Presses for a Truce in Eastern DRC"
-      },
-      "sentence": "Ebola Outbreak Tops 13,400 Confirmed Cases and 6,700 Deaths as WHO Chief Presses for a Truce in Eastern DRC",
-      "newer": "kpi",
-      "heroGeneratedAt": "2026-12-20T14:24:37Z"
-    }
-  ],
+  "heroCount": 0,
+  "hero": [],
   "casualtyCount": 0,
   "casualties": [],
   "statements": [],

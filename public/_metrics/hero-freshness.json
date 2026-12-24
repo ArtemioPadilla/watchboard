@@ -1,41 +1,26 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T14:45:00.000Z",
+  "generatedAt": "2026-12-24T14:41:26.900Z",
   "maxLagDays": 7,
   "politicalDays": 30,
   "trackersChecked": 126,
-  "staleCount": 30,
+  "staleCount": 15,
   "stale": [
     "brazil",
-    "usa-latam-interventions",
-    "fukushima-disaster",
-    "mrna-revolution",
     "european-union",
-    "october-7-attack",
-    "uap-disclosure",
-    "amlo-presidency",
-    "egypt",
-    "bad-bunny",
-    "colombia",
-    "south-korea",
     "cdmx",
     "southeast-asia-escalation",
-    "united-kingdom",
-    "reforestation",
-    "nicaragua-ortega-crisis",
     "chile",
+    "reforestation",
     "chernobyl-disaster",
     "covid-pandemic",
-    "peru",
-    "myanmar-civil-war",
     "ai-for-good",
     "digital-inclusion",
     "pena-nieto-presidency",
     "india-youth-uprising",
-    "vera-rubin-lsst",
     "ocean-cleanup",
-    "crispr-gene-therapy",
-    "ebola-outbreak"
+    "thailand-cambodia-border-war",
+    "crispr-gene-therapy"
   ],
   "undated": [
     "ai-crypto-encryption-shock",
@@ -54,12 +39,12 @@
   "trackers": [
     {
       "slug": "afghanistan-pakistan-war",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-21",
-      "subtitleDate": "2026-12-21",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-23",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "heroLagDays": 1,
+      "subtitleLagDays": 1,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -94,25 +79,23 @@
     {
       "slug": "amlo-presidency",
       "newestEvent": "2026-09-30",
-      "heroGeneratedAt": null,
-      "subtitleDate": "2026-07-09",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-09-30",
       "headlineDate": null,
-      "heroLagDays": null,
-      "subtitleLagDays": 83,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "subtitle's latest date 2026-07-09 is 83 days before the newest event (2026-09-30)"
-      ]
+      "reasons": []
     },
     {
       "slug": "argentina",
-      "newestEvent": "2026-12-17",
-      "heroGeneratedAt": "2026-12-21",
-      "subtitleDate": null,
+      "newestEvent": "2026-12-22",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-22",
       "headlineDate": null,
       "heroLagDays": 0,
-      "subtitleLagDays": null,
+      "subtitleLagDays": 0,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -144,17 +127,14 @@
     {
       "slug": "bad-bunny",
       "newestEvent": "2026-12-11",
-      "heroGeneratedAt": "2026-10-09",
-      "subtitleDate": "2026-09-27",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-11",
       "headlineDate": null,
-      "heroLagDays": 63,
-      "subtitleLagDays": 75,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-10-09, 63 days before the newest event (2026-12-11)",
-        "subtitle's latest date 2026-09-27 is 75 days before the newest event (2026-12-11)"
-      ]
+      "reasons": []
     },
     {
       "slug": "battery-revolution",
@@ -170,17 +150,17 @@
     },
     {
       "slug": "brazil",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-11-21",
       "subtitleDate": "2026-01-08",
       "headlineDate": null,
-      "heroLagDays": 31,
-      "subtitleLagDays": 348,
+      "heroLagDays": 32,
+      "subtitleLagDays": 349,
       "stale": true,
       "undated": false,
       "reasons": [
-        "hero written 2026-11-21, 31 days before the newest event (2026-12-22)",
-        "subtitle's latest date 2026-01-08 is 348 days before the newest event (2026-12-22)"
+        "hero written 2026-11-21, 32 days before the newest event (2026-12-23)",
+        "subtitle's latest date 2026-01-08 is 349 days before the newest event (2026-12-23)"
       ]
     },
     {
@@ -209,39 +189,39 @@
     },
     {
       "slug": "cancer-breakthroughs",
-      "newestEvent": "2026-12-15",
+      "newestEvent": "2026-12-22",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-15",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "heroLagDays": 2,
+      "subtitleLagDays": 7,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "cdmx",
-      "newestEvent": "2026-12-13",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-10-16",
       "subtitleDate": "2026-11-16",
       "headlineDate": null,
-      "heroLagDays": 58,
-      "subtitleLagDays": 27,
+      "heroLagDays": 68,
+      "subtitleLagDays": 37,
       "stale": true,
       "undated": false,
       "reasons": [
-        "hero written 2026-10-16, 58 days before the newest event (2026-12-13)",
-        "subtitle's latest date 2026-11-16 is 27 days before the newest event (2026-12-13)"
+        "hero written 2026-10-16, 68 days before the newest event (2026-12-23)",
+        "subtitle's latest date 2026-11-16 is 37 days before the newest event (2026-12-23)"
       ]
     },
     {
       "slug": "ceuta-schengen-crisis",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-22",
+      "newestEvent": "2026-12-22",
+      "heroGeneratedAt": "2026-12-23",
       "subtitleDate": "2026-12-21",
-      "headlineDate": null,
+      "headlineDate": "2025-12-31",
       "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "subtitleLagDays": 1,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -262,17 +242,17 @@
     },
     {
       "slug": "chile",
-      "newestEvent": "2026-12-15",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-11-24",
       "subtitleDate": "2026-11-13",
       "headlineDate": null,
-      "heroLagDays": 21,
-      "subtitleLagDays": 32,
+      "heroLagDays": 30,
+      "subtitleLagDays": 41,
       "stale": true,
       "undated": false,
       "reasons": [
-        "hero written 2026-11-24, 21 days before the newest event (2026-12-15)",
-        "subtitle's latest date 2026-11-13 is 32 days before the newest event (2026-12-15)"
+        "hero written 2026-11-24, 30 days before the newest event (2026-12-24)",
+        "subtitle's latest date 2026-11-13 is 41 days before the newest event (2026-12-24)"
       ]
     },
     {
@@ -301,12 +281,12 @@
     },
     {
       "slug": "china-tech-revolution",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-18",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 4,
+      "heroLagDays": 4,
+      "subtitleLagDays": 6,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -325,27 +305,24 @@
     },
     {
       "slug": "colombia",
-      "newestEvent": "2026-12-20",
-      "heroGeneratedAt": "2026-10-19",
-      "subtitleDate": "2026-10-11",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-22",
       "headlineDate": null,
-      "heroLagDays": 62,
-      "subtitleLagDays": 70,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 1,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-10-19, 62 days before the newest event (2026-12-20)",
-        "subtitle's latest date 2026-10-11 is 70 days before the newest event (2026-12-20)"
-      ]
+      "reasons": []
     },
     {
       "slug": "colombia-earthquake-2026",
-      "newestEvent": null,
-      "heroGeneratedAt": "2026-09-25",
-      "subtitleDate": "2026-09-20",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-24",
       "headlineDate": null,
-      "heroLagDays": null,
-      "subtitleLagDays": null,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -431,23 +408,9 @@
     },
     {
       "slug": "ebola-outbreak",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-18",
-      "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 4,
-      "stale": true,
-      "undated": false,
-      "reasons": [
-        "headline says 6,700 Deaths; KPI \"Deaths (2026 Outbreak)\" (2026-12-22) says 6,800 deaths"
-      ]
-    },
-    {
-      "slug": "ecuador-narco-conflict",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-21",
-      "subtitleDate": "2026-12-21",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-23",
       "headlineDate": null,
       "heroLagDays": 0,
       "subtitleLagDays": 0,
@@ -456,19 +419,28 @@
       "reasons": []
     },
     {
-      "slug": "egypt",
-      "newestEvent": "2026-12-15",
-      "heroGeneratedAt": "2026-10-27",
-      "subtitleDate": "2026-09-30",
+      "slug": "ecuador-narco-conflict",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-21",
+      "subtitleDate": "2026-12-21",
       "headlineDate": null,
-      "heroLagDays": 49,
-      "subtitleLagDays": 76,
-      "stale": true,
+      "heroLagDays": 2,
+      "subtitleLagDays": 2,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-10-27, 49 days before the newest event (2026-12-15)",
-        "subtitle's latest date 2026-09-30 is 76 days before the newest event (2026-12-15)"
-      ]
+      "reasons": []
+    },
+    {
+      "slug": "egypt",
+      "newestEvent": "2026-12-21",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-21",
+      "headlineDate": null,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
+      "undated": false,
+      "reasons": []
     },
     {
       "slug": "ethiopia-conflict",
@@ -548,16 +520,14 @@
     {
       "slug": "fukushima-disaster",
       "newestEvent": "2026-12-22",
-      "heroGeneratedAt": null,
-      "subtitleDate": "2026-07-06",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-22",
       "headlineDate": null,
-      "heroLagDays": null,
-      "subtitleLagDays": 169,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "subtitle's latest date 2026-07-06 is 169 days before the newest event (2026-12-22)"
-      ]
+      "reasons": []
     },
     {
       "slug": "fusion-energy",
@@ -573,11 +543,11 @@
     },
     {
       "slug": "gaza-war",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": null,
       "headlineDate": null,
-      "heroLagDays": 2,
+      "heroLagDays": 4,
       "subtitleLagDays": null,
       "stale": false,
       "undated": false,
@@ -597,36 +567,36 @@
     },
     {
       "slug": "global-recession-risk",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-18",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 4,
+      "heroLagDays": 3,
+      "subtitleLagDays": 5,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "haiti-collapse",
-      "newestEvent": "2026-12-18",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-15",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-21",
       "headlineDate": null,
       "heroLagDays": 0,
-      "subtitleLagDays": 3,
+      "subtitleLagDays": 2,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "hormuz-food-security-crisis",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-19",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 3,
+      "heroLagDays": 4,
+      "subtitleLagDays": 5,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -657,12 +627,12 @@
     },
     {
       "slug": "ice-history",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-18",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 4,
+      "heroLagDays": 4,
+      "subtitleLagDays": 6,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -681,12 +651,12 @@
     },
     {
       "slug": "india-pakistan-conflict",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-12-21",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-24",
       "subtitleDate": "2026-12-21",
       "headlineDate": null,
-      "heroLagDays": 1,
-      "subtitleLagDays": 1,
+      "heroLagDays": 0,
+      "subtitleLagDays": 2,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -719,11 +689,11 @@
     },
     {
       "slug": "iran",
-      "newestEvent": "2026-12-20",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": null,
       "headlineDate": null,
-      "heroLagDays": 0,
+      "heroLagDays": 3,
       "subtitleLagDays": null,
       "stale": false,
       "undated": false,
@@ -731,9 +701,33 @@
     },
     {
       "slug": "iran-conflict",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-22",
-      "subtitleDate": "2026-12-22",
+      "subtitleDate": "2026-12-24",
+      "headlineDate": null,
+      "heroLagDays": 2,
+      "subtitleLagDays": 0,
+      "stale": false,
+      "undated": false,
+      "reasons": []
+    },
+    {
+      "slug": "iraq",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-20",
+      "subtitleDate": "2026-12-20",
+      "headlineDate": null,
+      "heroLagDays": 4,
+      "subtitleLagDays": 4,
+      "stale": false,
+      "undated": false,
+      "reasons": []
+    },
+    {
+      "slug": "israel",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-23",
       "headlineDate": null,
       "heroLagDays": 0,
       "subtitleLagDays": 0,
@@ -742,37 +736,13 @@
       "reasons": []
     },
     {
-      "slug": "iraq",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-20",
+      "slug": "israel-palestine",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-22",
       "headlineDate": null,
       "heroLagDays": 1,
-      "subtitleLagDays": 1,
-      "stale": false,
-      "undated": false,
-      "reasons": []
-    },
-    {
-      "slug": "israel",
-      "newestEvent": "2026-12-12",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-10",
-      "headlineDate": null,
-      "heroLagDays": 0,
       "subtitleLagDays": 2,
-      "stale": false,
-      "undated": false,
-      "reasons": []
-    },
-    {
-      "slug": "israel-palestine",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-19",
-      "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 3,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -791,56 +761,32 @@
     },
     {
       "slug": "lebanon",
-      "newestEvent": "2026-12-21",
+      "newestEvent": "2026-12-22",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-20",
       "headlineDate": null,
-      "heroLagDays": 1,
-      "subtitleLagDays": 1,
+      "heroLagDays": 2,
+      "subtitleLagDays": 2,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "lebanon-war-2026",
-      "newestEvent": "2026-12-21",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-21",
       "subtitleDate": "2026-12-20",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 1,
+      "heroLagDays": 3,
+      "subtitleLagDays": 4,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "libya-conflict",
-      "newestEvent": "2026-12-20",
-      "heroGeneratedAt": "2026-12-21",
-      "subtitleDate": "2026-12-20",
-      "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
-      "stale": false,
-      "undated": false,
-      "reasons": []
-    },
-    {
-      "slug": "mecca-defense-pact",
-      "newestEvent": "2026-12-12",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-12",
-      "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
-      "stale": false,
-      "undated": false,
-      "reasons": []
-    },
-    {
-      "slug": "mencho-cjng",
       "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-12-22",
+      "heroGeneratedAt": "2026-12-23",
       "subtitleDate": "2026-12-22",
       "headlineDate": null,
       "heroLagDays": 0,
@@ -850,13 +796,37 @@
       "reasons": []
     },
     {
-      "slug": "mexico",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-19",
+      "slug": "mecca-defense-pact",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-24",
+      "headlineDate": null,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
+      "undated": false,
+      "reasons": []
+    },
+    {
+      "slug": "mencho-cjng",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-22",
+      "subtitleDate": "2026-12-22",
       "headlineDate": null,
       "heroLagDays": 1,
-      "subtitleLagDays": 2,
+      "subtitleLagDays": 1,
+      "stale": false,
+      "undated": false,
+      "reasons": []
+    },
+    {
+      "slug": "mexico",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-19",
+      "headlineDate": null,
+      "heroLagDays": 0,
+      "subtitleLagDays": 4,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -875,34 +845,31 @@
     },
     {
       "slug": "moldova-transnistria",
-      "newestEvent": "2026-12-18",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-18",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "heroLagDays": 3,
+      "subtitleLagDays": 5,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "mrna-revolution",
-      "newestEvent": "2026-12-17",
-      "heroGeneratedAt": "2026-10-13",
-      "subtitleDate": "2026-08-05",
+      "newestEvent": "2026-12-22",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-17",
       "headlineDate": null,
-      "heroLagDays": 65,
-      "subtitleLagDays": 134,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 5,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-10-13, 65 days before the newest event (2026-12-17)",
-        "subtitle's latest date 2026-08-05 is 134 days before the newest event (2026-12-17)"
-      ]
+      "reasons": []
     },
     {
       "slug": "mx-political-history",
-      "newestEvent": "2026-12-19",
+      "newestEvent": "2026-12-22",
       "heroGeneratedAt": null,
       "subtitleDate": null,
       "headlineDate": null,
@@ -914,61 +881,45 @@
     },
     {
       "slug": "myanmar-civil-war",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-11-28",
-      "subtitleDate": null,
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-23",
       "headlineDate": null,
-      "heroLagDays": 24,
-      "subtitleLagDays": null,
-      "stale": true,
+      "heroLagDays": 1,
+      "subtitleLagDays": 1,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-11-28, 24 days before the newest event (2026-12-22)"
-      ]
+      "reasons": []
     },
     {
       "slug": "nato-airspace-incursions",
-      "newestEvent": "2026-12-21",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-19",
+      "subtitleDate": "2026-12-23",
       "headlineDate": null,
-      "heroLagDays": 1,
-      "subtitleLagDays": 2,
+      "heroLagDays": 3,
+      "subtitleLagDays": 0,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "nato-us-tensions",
-      "newestEvent": "2026-12-11",
-      "heroGeneratedAt": "2026-12-21",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-24",
       "subtitleDate": "2026-12-21",
       "headlineDate": "2026-12-10",
       "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "subtitleLagDays": 3,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "nicaragua-ortega-crisis",
-      "newestEvent": "2026-12-15",
-      "heroGeneratedAt": "2026-12-21",
-      "subtitleDate": "2026-11-09",
-      "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 36,
-      "stale": true,
-      "undated": false,
-      "reasons": [
-        "subtitle's latest date 2026-11-09 is 36 days before the newest event (2026-12-15)"
-      ]
-    },
-    {
-      "slug": "nigeria",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-22",
-      "subtitleDate": "2026-12-21",
+      "newestEvent": "2026-12-22",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-22",
       "headlineDate": null,
       "heroLagDays": 0,
       "subtitleLagDays": 0,
@@ -977,13 +928,25 @@
       "reasons": []
     },
     {
-      "slug": "north-korea",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-18",
+      "slug": "nigeria",
+      "newestEvent": "2026-12-22",
+      "heroGeneratedAt": "2026-12-22",
+      "subtitleDate": "2026-12-21",
       "headlineDate": null,
-      "heroLagDays": 1,
-      "subtitleLagDays": 3,
+      "heroLagDays": 0,
+      "subtitleLagDays": 1,
+      "stale": false,
+      "undated": false,
+      "reasons": []
+    },
+    {
+      "slug": "north-korea",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-20",
+      "subtitleDate": "2026-12-21",
+      "headlineDate": null,
+      "heroLagDays": 3,
+      "subtitleLagDays": 2,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1005,21 +968,18 @@
     {
       "slug": "october-7-attack",
       "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-10-10",
-      "subtitleDate": "2026-09-28",
-      "headlineDate": "2026-10-27",
-      "heroLagDays": 72,
-      "subtitleLagDays": 84,
-      "stale": true,
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-21",
+      "headlineDate": "2026-10-07",
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-10-10, 72 days before the newest event (2026-12-21)",
-        "subtitle's latest date 2026-09-28 is 84 days before the newest event (2026-12-21)"
-      ]
+      "reasons": []
     },
     {
       "slug": "pakistan",
-      "newestEvent": "2026-12-21",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": null,
       "subtitleDate": null,
       "headlineDate": null,
@@ -1031,33 +991,33 @@
     },
     {
       "slug": "papua-riots-2026",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-22",
       "subtitleDate": "2026-12-22",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "heroLagDays": 1,
+      "subtitleLagDays": 1,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "paraguay-pena-impeachment",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-22",
       "subtitleDate": "2026-12-22",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "heroLagDays": 2,
+      "subtitleLagDays": 2,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "peace-processes",
-      "newestEvent": "2026-11-18",
-      "heroGeneratedAt": "2026-11-24",
-      "subtitleDate": "2026-11-18",
+      "newestEvent": "2026-12-22",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-24",
       "headlineDate": null,
       "heroLagDays": 0,
       "subtitleLagDays": 0,
@@ -1081,27 +1041,24 @@
     },
     {
       "slug": "peru",
-      "newestEvent": "2026-12-10",
-      "heroGeneratedAt": "2026-11-18",
-      "subtitleDate": "2026-11-11",
-      "headlineDate": null,
-      "heroLagDays": 22,
-      "subtitleLagDays": 29,
-      "stale": true,
-      "undated": false,
-      "reasons": [
-        "hero written 2026-11-18, 22 days before the newest event (2026-12-10)",
-        "subtitle's latest date 2026-11-11 is 29 days before the newest event (2026-12-10)"
-      ]
-    },
-    {
-      "slug": "philippines-disasters-2026",
-      "newestEvent": "2026-12-17",
-      "heroGeneratedAt": "2026-12-21",
-      "subtitleDate": "2026-12-17",
+      "newestEvent": "2026-12-21",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-23",
       "headlineDate": null,
       "heroLagDays": 0,
       "subtitleLagDays": 0,
+      "stale": false,
+      "undated": false,
+      "reasons": []
+    },
+    {
+      "slug": "philippines-disasters-2026",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-21",
+      "subtitleDate": "2026-12-17",
+      "headlineDate": null,
+      "heroLagDays": 2,
+      "subtitleLagDays": 6,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1182,7 +1139,7 @@
     },
     {
       "slug": "russian-fuel-crisis",
-      "newestEvent": "2026-12-17",
+      "newestEvent": "2026-12-18",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": null,
       "headlineDate": null,
@@ -1194,21 +1151,21 @@
     },
     {
       "slug": "sahel-insurgency",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-22",
       "subtitleDate": "2026-12-21",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 1,
+      "heroLagDays": 2,
+      "subtitleLagDays": 3,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "sara-duterte-impeachment",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-22",
-      "subtitleDate": "2026-12-21",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-24",
       "headlineDate": null,
       "heroLagDays": 0,
       "subtitleLagDays": 0,
@@ -1218,12 +1175,12 @@
     },
     {
       "slug": "saudi-arabia",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-20",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 2,
+      "heroLagDays": 4,
+      "subtitleLagDays": 4,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1242,23 +1199,23 @@
     },
     {
       "slug": "serbia-explosives-factory-blast",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-22",
       "subtitleDate": "2026-12-22",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "heroLagDays": 1,
+      "subtitleLagDays": 1,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "sheinbaum-presidency",
-      "newestEvent": "2026-12-21",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": null,
       "headlineDate": null,
-      "heroLagDays": 1,
+      "heroLagDays": 3,
       "subtitleLagDays": null,
       "stale": false,
       "undated": false,
@@ -1266,24 +1223,24 @@
     },
     {
       "slug": "sinaloa-fragmentation",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-21",
       "subtitleDate": "2026-12-19",
       "headlineDate": null,
-      "heroLagDays": 1,
-      "subtitleLagDays": 3,
+      "heroLagDays": 2,
+      "subtitleLagDays": 4,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "somalia-conflict",
-      "newestEvent": "2026-12-20",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-20",
       "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
+      "heroLagDays": 3,
+      "subtitleLagDays": 3,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1302,17 +1259,15 @@
     },
     {
       "slug": "south-korea",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-10-16",
-      "subtitleDate": null,
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-23",
       "headlineDate": null,
-      "heroLagDays": 67,
-      "subtitleLagDays": null,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 1,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-10-16, 67 days before the newest event (2026-12-22)"
-      ]
+      "reasons": []
     },
     {
       "slug": "southeast-asia-escalation",
@@ -1331,24 +1286,24 @@
     },
     {
       "slug": "spacex-history",
-      "newestEvent": "2026-12-21",
-      "heroGeneratedAt": "2026-12-21",
-      "subtitleDate": "2026-12-20",
-      "headlineDate": "2026-12-21",
-      "heroLagDays": 0,
-      "subtitleLagDays": 1,
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-22",
+      "subtitleDate": "2026-12-22",
+      "headlineDate": "2026-12-22",
+      "heroLagDays": 2,
+      "subtitleLagDays": 2,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "spain-snap-election-puigdemont-return",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-18",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-23",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 4,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1367,45 +1322,21 @@
     },
     {
       "slug": "sudan-conflict",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-19",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 3,
+      "heroLagDays": 4,
+      "subtitleLagDays": 5,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "super-el-nino-2026",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-12-22",
+      "newestEvent": "2026-12-23",
+      "heroGeneratedAt": "2026-12-24",
       "subtitleDate": "2026-12-22",
-      "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 0,
-      "stale": false,
-      "undated": false,
-      "reasons": []
-    },
-    {
-      "slug": "syria",
-      "newestEvent": "2026-12-20",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-16",
-      "headlineDate": null,
-      "heroLagDays": 0,
-      "subtitleLagDays": 4,
-      "stale": false,
-      "undated": false,
-      "reasons": []
-    },
-    {
-      "slug": "taiwan-conflict",
-      "newestEvent": "2026-12-19",
-      "heroGeneratedAt": "2026-12-21",
-      "subtitleDate": "2026-12-18",
       "headlineDate": null,
       "heroLagDays": 0,
       "subtitleLagDays": 1,
@@ -1414,25 +1345,51 @@
       "reasons": []
     },
     {
-      "slug": "thailand-cambodia-border-war",
-      "newestEvent": "2026-12-21",
+      "slug": "syria",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-14",
+      "subtitleDate": "2026-12-16",
       "headlineDate": null,
-      "heroLagDays": 1,
+      "heroLagDays": 3,
       "subtitleLagDays": 7,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
+      "slug": "taiwan-conflict",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-21",
+      "subtitleDate": "2026-12-18",
+      "headlineDate": null,
+      "heroLagDays": 3,
+      "subtitleLagDays": 6,
+      "stale": false,
+      "undated": false,
+      "reasons": []
+    },
+    {
+      "slug": "thailand-cambodia-border-war",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-20",
+      "subtitleDate": "2026-12-14",
+      "headlineDate": null,
+      "heroLagDays": 4,
+      "subtitleLagDays": 10,
+      "stale": true,
+      "undated": false,
+      "reasons": [
+        "subtitle's latest date 2026-12-14 is 10 days before the newest event (2026-12-24)"
+      ]
+    },
+    {
       "slug": "trump-presidencies",
-      "newestEvent": "2026-12-21",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-17",
       "headlineDate": null,
-      "heroLagDays": 1,
-      "subtitleLagDays": 4,
+      "heroLagDays": 3,
+      "subtitleLagDays": 6,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1452,38 +1409,35 @@
     {
       "slug": "uap-disclosure",
       "newestEvent": "2026-12-11",
-      "heroGeneratedAt": "2026-09-18",
-      "subtitleDate": "2026-09-18",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-11",
       "headlineDate": null,
-      "heroLagDays": 84,
-      "subtitleLagDays": 84,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-09-18, 84 days before the newest event (2026-12-11)",
-        "subtitle's latest date 2026-09-18 is 84 days before the newest event (2026-12-11)"
-      ]
+      "reasons": []
     },
     {
       "slug": "ukraine",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-18",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-24",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 4,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
       "stale": false,
       "undated": false,
       "reasons": []
     },
     {
       "slug": "ukraine-war",
-      "newestEvent": "2026-12-22",
-      "heroGeneratedAt": "2026-12-20",
-      "subtitleDate": "2026-12-20",
+      "newestEvent": "2026-12-24",
+      "heroGeneratedAt": "2026-12-23",
+      "subtitleDate": "2026-12-24",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 2,
+      "heroLagDays": 1,
+      "subtitleLagDays": 0,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1491,17 +1445,14 @@
     {
       "slug": "united-kingdom",
       "newestEvent": "2026-12-17",
-      "heroGeneratedAt": "2026-11-10",
-      "subtitleDate": "2026-10-28",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-17",
       "headlineDate": null,
-      "heroLagDays": 37,
-      "subtitleLagDays": 50,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-11-10, 37 days before the newest event (2026-12-17)",
-        "subtitle's latest date 2026-10-28 is 50 days before the newest event (2026-12-17)"
-      ]
+      "reasons": []
     },
     {
       "slug": "united-states",
@@ -1529,12 +1480,12 @@
     },
     {
       "slug": "us-measles-resurgence",
-      "newestEvent": "2026-12-21",
+      "newestEvent": "2026-12-23",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-18",
       "headlineDate": null,
-      "heroLagDays": 1,
-      "subtitleLagDays": 3,
+      "heroLagDays": 3,
+      "subtitleLagDays": 5,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1542,17 +1493,14 @@
     {
       "slug": "usa-latam-interventions",
       "newestEvent": "2026-12-06",
-      "heroGeneratedAt": "2026-10-09",
-      "subtitleDate": "2026-05-14",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-06",
       "headlineDate": null,
-      "heroLagDays": 58,
-      "subtitleLagDays": 206,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-10-09, 58 days before the newest event (2026-12-06)",
-        "subtitle's latest date 2026-05-14 is 206 days before the newest event (2026-12-06)"
-      ]
+      "reasons": []
     },
     {
       "slug": "usmca-trade-rupture",
@@ -1581,17 +1529,14 @@
     {
       "slug": "vera-rubin-lsst",
       "newestEvent": "2026-12-11",
-      "heroGeneratedAt": "2026-12-01",
-      "subtitleDate": "2026-11-30",
+      "heroGeneratedAt": "2026-12-24",
+      "subtitleDate": "2026-12-11",
       "headlineDate": null,
-      "heroLagDays": 10,
-      "subtitleLagDays": 11,
-      "stale": true,
+      "heroLagDays": 0,
+      "subtitleLagDays": 0,
+      "stale": false,
       "undated": false,
-      "reasons": [
-        "hero written 2026-12-01, 10 days before the newest event (2026-12-11)",
-        "subtitle's latest date 2026-11-30 is 11 days before the newest event (2026-12-11)"
-      ]
+      "reasons": []
     },
     {
       "slug": "world-cup-2026",
@@ -1631,12 +1576,12 @@
     },
     {
       "slug": "yemen-conflict",
-      "newestEvent": "2026-12-22",
+      "newestEvent": "2026-12-24",
       "heroGeneratedAt": "2026-12-20",
       "subtitleDate": "2026-12-20",
       "headlineDate": null,
-      "heroLagDays": 2,
-      "subtitleLagDays": 2,
+      "heroLagDays": 4,
+      "subtitleLagDays": 4,
       "stale": false,
       "undated": false,
       "reasons": []
@@ -1734,51 +1679,6 @@
       }
     },
     {
-      "slug": "october-7-attack",
-      "entryId": "netanyahu-benjamin",
-      "name": "Benjamin Netanyahu",
-      "office": "prime minister",
-      "rule": "statement",
-      "event": {
-        "id": "eisenkot-wins-confidence-vote-sworn-in-pm-dec-10-2026",
-        "date": "2026-12-10",
-        "title": "Gadi Eisenkot holds headOfGovernment of Israel since 2026-12-10"
-      },
-      "statement": {
-        "subject": "Q801",
-        "property": "headOfGovernment",
-        "holder": "Gadi Eisenkot",
-        "validFrom": "2026-12-10",
-        "sources": [
-          "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-sworn-in-as-israels-next-prime-minister",
-          "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o"
-        ]
-      }
-    },
-    {
-      "slug": "peru",
-      "entryId": "dina_boluarte",
-      "name": "Dina Boluarte",
-      "office": "president",
-      "rule": "statement",
-      "event": {
-        "id": "keiko-fujimori-inaugurated-president-2026-07-28",
-        "date": "2026-07-28",
-        "title": "Keiko Fujimori holds headOfState of Peru since 2026-07-28"
-      },
-      "statement": {
-        "subject": "Q419",
-        "property": "headOfState",
-        "holder": "Keiko Fujimori",
-        "validFrom": "2026-07-28",
-        "sources": [
-          "https://www.aljazeera.com/news/2026/7/28/keiko-fujimori-sworn-in-as-peru-president-after-narrow-election-win",
-          "https://www.france24.com/en/americas/20260728-peru-s-fujimori-vows-military-led-crackdown-on-crime-after-taking-office",
-          "https://www.npr.org/2026/07/28/nx-s1-5910830/peru-president-keiko-fujimori-inaugurated"
-        ]
-      }
-    },
-    {
       "slug": "syria",
       "entryId": "benjamin-netanyahu",
       "name": "Benjamin Netanyahu",
@@ -1797,29 +1697,6 @@
         "sources": [
           "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-sworn-in-as-israels-next-prime-minister",
           "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o"
-        ]
-      }
-    },
-    {
-      "slug": "vera-rubin-lsst",
-      "entryId": "gabriel-boric",
-      "name": "Gabriel Boric",
-      "office": "president",
-      "rule": "statement",
-      "event": {
-        "id": "kast-inaugurated-pinochet-legacy-mar2026",
-        "date": "2026-03-11",
-        "title": "José Antonio Kast holds headOfState of Chile since 2026-03-11"
-      },
-      "statement": {
-        "subject": "Q298",
-        "property": "headOfState",
-        "holder": "José Antonio Kast",
-        "validFrom": "2026-03-11",
-        "sources": [
-          "https://www.aljazeera.com/news/2026/3/11/chiles-new-president-has-praised-pinochet-a-dictator-what-does-it-mean",
-          "https://resumen-english.org/2026/03/chile-will-president-kast-pardon-one-of-pinochets-executioners/",
-          "https://www.thenation.com/article/world/human-rights-chile-dictatorship-trump/"
         ]
       }
     }
