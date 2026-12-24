@@ -25,6 +25,10 @@ on:
         description: 'Comma-separated branches of CLOSED, unmerged PRs that another PR replaced'
         required: false
         default: ''
+      retired:
+        description: 'Comma-separated branch@sha a person read and gave up (deleted only at that commit)'
+        required: false
+        default: ''
 
 permissions: {}
 
@@ -52,9 +56,10 @@ jobs:
           APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
           KEEP: ${{ inputs.keep }}
           ALSO_CLOSED: ${{ inputs.also_closed }}
+          RETIRED: ${{ inputs.retired }}
         run: |
           set -o pipefail
           MODE=--dry-run
           if [ "$APPLY" = "true" ]; then MODE=--apply; fi
           # No dependencies: the script imports node built-ins only.
-          npx --yes tsx@4 scripts/ci/prune-merged-branches.ts "$MODE" --keep "$KEEP" --also-closed "$ALSO_CLOSED" | tee -a "$GITHUB_STEP_SUMMARY"
+          npx --yes tsx@4 scripts/ci/prune-merged-branches.ts "$MODE" --keep "$KEEP" --also-closed "$ALSO_CLOSED" --retired "$RETIRED" | tee -a "$GITHUB_STEP_SUMMARY"
