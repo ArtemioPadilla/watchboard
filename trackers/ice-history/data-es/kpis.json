@@ -36,13 +36,14 @@
   },
   {
     "id": "peak-annual-removals",
-    "label": "Pico anual de remociones (año fiscal 2013)",
+    "label": "Récord anual de expulsiones de todo el DHS (año fiscal 2013)",
     "value": "432,201",
     "color": "amber",
     "source": "DHS OHSS Yearbook Table 39",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "contestNote": "Incluye a todo el Departamento de Seguridad Nacional, no solo a ICE. ICE informó 368,644 expulsiones en el año fiscal 2013; su propio récord hasta entonces era de 409,849, en 2012."
   },
   {
     "id": "fy2025-deaths-custody",
@@ -180,13 +181,13 @@
   },
   {
     "id": "fy2021-removals",
-    "label": "Remociones del año fiscal 2021 (mínimo de Biden)",
+    "label": "Expulsiones de todo el DHS en el año fiscal 2021 (mínimo con Biden)",
     "value": "89,191",
     "color": "green",
     "source": "DHS OHSS Yearbook Table 39",
     "contested": false,
     "delta": "-79%",
-    "deltaNote": "frente al pico del año fiscal 2013 de 432,201",
+    "deltaNote": "frente al máximo de 432,201 del año fiscal 2013 (todo el DHS, no solo ICE); ICE informó 59,011 en 2021",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
     "static": true
@@ -198,7 +199,7 @@
     "color": "red",
     "source": "ICE.gov / Axios (Apr 15, 2026)",
     "contested": true,
-    "contestNote": "ICE combina ~330,000 remociones formales y ~110,000 retornos voluntarios — una metodología que infla las comparaciones con gobiernos anteriores. Las remociones formales por sí solas no superan el récord del año fiscal 2013 de 432,201. ICE ha fijado ahora una meta oficial de 1 millón de remociones al año. Total desde la investidura (ene 2025 hasta ~7 de mayo de 2026): ~570,000, según el zar fronterizo Tom Homan (NPR, 7 de mayo de 2026). Ritmo del año fiscal 2026: ~1,286 remociones/día al 4 de abril — ~470,000 anualizadas.",
+    "contestNote": "ICE suma ~330,000 expulsiones formales y ~110,000 retornos voluntarios, un método que infla las comparaciones con gobiernos anteriores. Las expulsiones formales por sí solas no superan el récord de ICE de 409,849, del año fiscal 2012. ICE tiene ahora la meta oficial de 1 millón de expulsiones al año. Total desde la toma de posesión (de enero de 2025 a ~7 de mayo de 2026): ~570,000, según el zar de la frontera, Tom Homan (NPR, 7 de mayo de 2026). Ritmo del año fiscal 2026: ~1,286 expulsiones al día al 4 de abril, ~470,000 al año.",
     "delta": "+171K",
     "deltaNote": "frente a ~271,000 en el año fiscal 2024; total desde la investidura: ~570,000 (Homan, 7 de mayo de 2026)",
     "trend": "up",
