@@ -14,7 +14,7 @@ export const canAlert = (win: Window): boolean => 'serviceWorker' in win.navigat
 
 let topics: Promise<TopicNow[]> | undefined;
 /** Every topic in a line, asked for once and only when the reader follows something. */
-function topicsNow(base: string): Promise<TopicNow[]> {
+export function topicsNow(base: string): Promise<TopicNow[]> {
   topics ??= fetch(`${base}api/topics-now.json`)
     .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() as Promise<TopicNow[]>; })
     .catch((e: unknown) => { topics = undefined; throw e; });

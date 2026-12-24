@@ -38,7 +38,7 @@ export interface FollowedRow {
   name: { text: string; lang?: 'en' };
   headline?: { text: string; lang?: 'en' };
   day: string;
-  /** What another topic tells of this country, when it is at least as new. */
+  /** What another topic tells of this country, when it is at least as new and has no row of its own. */
   also?: { href: string; name: { text: string; lang?: 'en' }; headline: { text: string; lang?: 'en' }; day: string };
   /** Stories the reader has not seen; absent when they never opened the topic. */
   fresh?: number;
@@ -64,7 +64,7 @@ export function followedRows(topics: readonly TopicNow[], follows: readonly stri
       name: text(t.name, t.nameEs) ?? { text: slug },
       ...(t.headline ? { headline: text(t.headline, t.headlineEs) } : {}),
       day: t.day,
-      ...(t.also && t.also.day >= t.day ? { also: { href: page(t.also.slug), name: text(t.also.name, t.also.nameEs)!, headline: text(t.also.headline, t.also.headlineEs)!, day: t.also.day } } : {}),
+      ...(t.also && t.also.day >= t.day && !follows.includes(t.also.slug) ? { also: { href: page(t.also.slug), name: text(t.also.name, t.also.nameEs)!, headline: text(t.also.headline, t.also.headlineEs)!, day: t.also.day } } : {}),
       ...(fresh === undefined ? {} : { fresh }),
       more: fresh === t.ids.length && fresh >= NOW_IDS,
     }];

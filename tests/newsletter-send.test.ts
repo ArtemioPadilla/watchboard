@@ -8,8 +8,8 @@ import { describe, it, expect, vi } from 'vitest';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import { buildAllIssues, loadCorrectionsFile, loadIssueTrackers, parseNow } from '../scripts/newsletter/build';
-import { runSend, summaryMarkdown } from '../scripts/newsletter/send';
-import { NEWSLETTER_TOPICS, resendSegmentName, resendTopicName } from '../src/lib/newsletter';
+import { chosenStories, runSend, summaryMarkdown } from '../scripts/newsletter/send';
+import { NEWSLETTER_TOPICS, resendSegmentName, resendStoryName, resendTopicName } from '../src/lib/newsletter';
 
 const FIXTURE = path.resolve(__dirname, 'fixtures/newsletter');
 const NOW = parseNow('2026-12-13');
@@ -102,6 +102,24 @@ describe('newsletter send — configured', () => {
     expect(es).toMatchObject({ segment_id: 'seg-es', topic_id: 'top-conflict', send: false, from: 'Watchboard <newsletter@watchboard.dev>' });
     expect(String(es.html)).toContain('{{{RESEND_UNSUBSCRIBE_URL}}}');
     expect(r.created.every((c) => c.status === 'draft')).toBe(true);
+  });
+
+  it('writes an issue for each single story somebody chose, and only for those (plan 4.3)', async () => {
+    const slug = issues()[0].rows[0].slug;
+    const json = (body: unknown) => new Response(JSON.stringify(body));
+    const topics = [...NEWSLETTER_TOPICS.map((t) => ({ id: t, name: resendTopicName(t) })), { id: 'story', name: resendStoryName(slug) }];
+    expect(await chosenStories(env, async () => json({ data: topics }))).toEqual([slug]);
+    expect(await chosenStories({})).toEqual([]);
+
+    const built = buildAllIssues(loadIssueTrackers(FIXTURE, NOW), { now: NOW, corrections: [], postalAddress: ADDRESS, stories: [slug] });
+    const mine = built.filter((i) => i.topic === `topic:${slug}`);
+    expect(mine.map((i) => i.name)).toEqual([`watchboard-weekly-2026-12-13-en-topic-${slug}`, `watchboard-weekly-2026-12-13-es-topic-${slug}`]);
+    expect(mine.every((i) => i.rows.length === 1 && i.rows[0].slug === slug)).toBe(true);
+
+    const { fetch, created } = fakeResend();
+    const withStory = async (input: string, init?: RequestInit) => (new URL(input).pathname === '/topics' ? json({ data: topics }) : fetch(input, init));
+    expect((await runSend('draft', mine, env, { fetch: withStory, ...quiet })).status).toBe('ok');
+    expect(created.map((b) => b.topic_id)).toEqual(['story', 'story']);
   });
 
   it('send mode sends, and fails when the provider does not report the broadcast as queued/sent', async () => {

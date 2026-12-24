@@ -13,6 +13,13 @@ describe('newsletter form', () => {
     expect(r.payload).toEqual({ email: 'a@b.co', locale: 'es', topics: ['overview', 'science'], consent: true, website: '' });
   });
 
+  // Plan 4.3: with three topics followed, the form could not ask for just Colombia.
+  it('sends single stories, alone or beside the fields, up to the limit', () => {
+    const base = { email: 'a@b.co', locale: 'en' as const, topics: [], consent: true, website: '' };
+    expect(signupPayload({ ...base, stories: ['colombia'] }).payload).toMatchObject({ topics: [], stories: ['colombia'] });
+    expect(signupPayload({ ...base, stories: Array.from({ length: 11 }, (_, i) => `t${i}`) }).problem).toBe('stories');
+  });
+
   it('says what is missing', () => {
     const base = { email: 'a@b.co', locale: 'en' as const, topics: ['overview'], consent: true, website: '' };
     expect(signupPayload({ ...base, email: 'nope' }).problem).toBe('email');

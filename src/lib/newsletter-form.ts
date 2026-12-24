@@ -4,7 +4,7 @@
  * The page renders "coming soon" on the server; the form opens only after
  * GET /newsletter/status says `configured: true` (worker/handlers/newsletter.ts).
  */
-import { NEWSLETTER_TOPICS, type NewsletterLocale, type NewsletterTopic } from './newsletter';
+import { MAX_NEWSLETTER_STORIES, NEWSLETTER_TOPICS, type NewsletterLocale, type NewsletterTopic } from './newsletter';
 
 export type FormState = 'soon' | 'open' | 'sending' | 'sent' | 'error';
 
@@ -12,6 +12,8 @@ export interface SignupInput {
   email: string;
   locale: NewsletterLocale;
   topics: readonly string[];
+  /** Single stories of the ones the reader follows, by slug. */
+  stories?: readonly string[];
   consent: boolean;
   website: string;
 }
@@ -20,19 +22,22 @@ export interface SignupPayload {
   email: string;
   locale: NewsletterLocale;
   topics: NewsletterTopic[];
+  stories?: string[];
   consent: true;
   website: string;
 }
 
-export type SignupProblem = 'email' | 'topics' | 'consent';
+export type SignupProblem = 'email' | 'topics' | 'stories' | 'consent';
 
 export function signupPayload(input: SignupInput): { payload?: SignupPayload; problem?: SignupProblem } {
   const email = input.email.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return { problem: 'email' };
   const topics = NEWSLETTER_TOPICS.filter((t) => input.topics.includes(t));
-  if (topics.length === 0) return { problem: 'topics' };
+  const stories = [...(input.stories ?? [])];
+  if (topics.length === 0 && stories.length === 0) return { problem: 'topics' };
+  if (stories.length > MAX_NEWSLETTER_STORIES) return { problem: 'stories' };
   if (!input.consent) return { problem: 'consent' };
-  return { payload: { email, locale: input.locale, topics, consent: true, website: input.website } };
+  return { payload: { email, locale: input.locale, topics, ...(stories.length ? { stories } : {}), consent: true, website: input.website } };
 }
 
 /** Only an explicit `configured: true` opens the form; anything else stays "coming soon". */
@@ -62,6 +67,7 @@ export const FORM_TEXT: Record<NewsletterLocale, Record<SubmitOutcome | 'soonBan
     error: 'Something went wrong. Please try again later.',
     email: 'Please enter a valid email address.',
     topics: 'Choose at least one topic.',
+    stories: `Choose at most ${MAX_NEWSLETTER_STORIES} of the topics you follow: each is its own email.`,
     consent: 'Please confirm you have read the privacy notice.',
   },
   es: {
@@ -74,6 +80,7 @@ export const FORM_TEXT: Record<NewsletterLocale, Record<SubmitOutcome | 'soonBan
     error: 'Algo salió mal. Intenta más tarde.',
     email: 'Escribe una dirección de correo válida.',
     topics: 'Elige al menos un tema.',
+    stories: `Elige como mucho ${MAX_NEWSLETTER_STORIES} de los temas que sigues: cada uno es un correo aparte.`,
     consent: 'Confirma que leíste el aviso de privacidad.',
   },
 };

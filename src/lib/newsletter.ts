@@ -67,6 +67,41 @@ export function resendTopicName(topic: NewsletterTopic): string {
   return `Watchboard · ${l.en} / ${l.es}`;
 }
 
+/**
+ * One story by itself ("Mexico", "Cancer breakthroughs"), for who does not
+ * want a whole field (plan 4.3). Its topic is made in Resend when the first
+ * reader confirms it, and the weekly sender writes an issue only for the ones
+ * that exist there: nobody has to set up 139 of them.
+ */
+export type StorySubject = `topic:${string}`;
+export type NewsletterSubject = NewsletterTopic | StorySubject;
+const STORY_NAME = 'Watchboard topic: ';
+/** Stories one address can ask for: each is an email of its own. */
+export const MAX_NEWSLETTER_STORIES = 10;
+
+export const storySubject = (slug: string): StorySubject => `topic:${slug}`;
+export function storySlug(subject: NewsletterSubject): string | undefined {
+  return subject.startsWith('topic:') ? subject.slice('topic:'.length) : undefined;
+}
+export const resendStoryName = (slug: string): string => `${STORY_NAME}${slug}`;
+/** The slug of a topic of the Resend account, when it is one story's. */
+export function storyOfResendName(name: string): string | undefined {
+  return name.startsWith(STORY_NAME) ? name.slice(STORY_NAME.length) : undefined;
+}
+export function resendSubjectName(subject: NewsletterSubject): string {
+  const slug = storySlug(subject);
+  return slug === undefined ? resendTopicName(subject as NewsletterTopic) : resendStoryName(slug);
+}
+export function resendStoryTopic(slug: string): Record<string, string> {
+  return {
+    name: resendStoryName(slug),
+    // opt_out: only people who chose this story get it.
+    default_subscription: 'opt_out',
+    visibility: 'public',
+    description: 'One short email on Sunday, when there is news / Un correo breve el domingo, si hay noticias',
+  };
+}
+
 export function resendSegmentName(locale: NewsletterLocale): string {
   return locale === 'es' ? 'Watchboard weekly (es)' : 'Watchboard weekly (en)';
 }

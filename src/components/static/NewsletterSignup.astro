@@ -14,6 +14,7 @@
  * folded, so it asks for an address and nothing else.
  */
 import {
+  MAX_NEWSLETTER_STORIES,
   NEWSLETTER_API_BASE,
   NEWSLETTER_TOPICS,
   TOPIC_LABELS,
@@ -55,6 +56,11 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
           </label>
         ))}
       </fieldset>
+      {/* Filled with what this reader follows; the site knows it only in their browser. */}
+      <fieldset class="nl-topics nl-stories" data-nl-stories data-base={basePath} hidden>
+        <legend>{es ? `Solo un tema de los que sigues (hasta ${MAX_NEWSLETTER_STORIES}, un correo cada uno)` : `Just one of the topics you follow (up to ${MAX_NEWSLETTER_STORIES}, one email each)`}</legend>
+      </fieldset>
+      {!compact && <p class="nl-hint" data-nl-hint>{es ? '¿Quieres solo un tema, como Colombia o el clima? ' : 'Want just one topic, like Colombia or the climate? '}<a href={`${basePath}${es ? 'es/temas/' : 'topics/'}`}>{es ? 'Síguelo' : 'Follow it'}</a>{es ? ' y aparecerá aquí.' : ' and it will be listed here.'}</p>}
       </Topics>
       <label class="nl-hp" aria-hidden="true">
         <span>Website</span>
@@ -79,6 +85,24 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
   import { FORM_TEXT, isOpen, signupPayload, submitOutcome } from '../../lib/newsletter-form';
   import type { NewsletterLocale } from '../../lib/newsletter';
   import { trackEvent } from '../../lib/analytics';
+  import { topicsNow } from '../../lib/follow-client';
+  import { loadFollows, onFollowsChange } from '../../lib/follows';
+
+  /** One box for each topic the reader follows, in the language of the page. */
+  async function drawStories(box: HTMLElement, hint: HTMLElement | null, es: boolean): Promise<void> {
+    const follows = loadFollows();
+    const rows = follows.length ? (await topicsNow(box.dataset.base ?? '/')).filter((t) => follows.includes(t.slug)) : [];
+    const chosen = new Set([...box.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value));
+    box.querySelectorAll('label').forEach((l) => l.remove());
+    for (const t of rows) {
+      const label = Object.assign(document.createElement('label'), { className: 'nl-topic' });
+      const input = Object.assign(document.createElement('input'), { type: 'checkbox', name: 'stories', value: t.slug, checked: chosen.has(t.slug) });
+      label.append(input, Object.assign(document.createElement('span'), { textContent: (es && t.nameEs) || t.name }));
+      box.append(label);
+    }
+    box.hidden = rows.length === 0;
+    if (hint) hint.hidden = rows.length > 0;
+  }
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-newsletter]')) {
     const locale = (root.dataset.locale === 'es' ? 'es' : 'en') as NewsletterLocale;
@@ -88,6 +112,12 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
     const fields = root.querySelector<HTMLFieldSetElement>('[data-nl-fieldset]');
     const message = root.querySelector<HTMLElement>('[data-nl-message]');
     if (!form || !fields || !message) continue;
+    const stories = root.querySelector<HTMLElement>('[data-nl-stories]');
+    if (stories) {
+      const draw = () => { drawStories(stories, root.querySelector<HTMLElement>('[data-nl-hint]'), locale === 'es').catch(() => { /* the fields above still work */ }); };
+      draw();
+      onFollowsChange(draw);
+    }
     const say = (s: string) => { message.textContent = s; };
     const set = (state: string) => { root.dataset.state = state; };
 
@@ -109,6 +139,7 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
         email: String(data.get('email') ?? ''),
         locale,
         topics: data.getAll('topics').map(String),
+        stories: data.getAll('stories').map(String),
         consent: data.get('consent') !== null,
         website: String(data.get('website') ?? ''),
       });
@@ -124,7 +155,7 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
         });
         const outcome = submitOutcome(res.status, await res.json().catch(() => null));
         say(text[outcome]);
-        if (outcome === 'sent') trackEvent('newsletter_subscribed', { topics: payload.topics.length });
+        if (outcome === 'sent') trackEvent('newsletter_subscribed', { topics: payload.topics.length + (payload.stories?.length ?? 0) });
         set(outcome === 'sent' ? 'sent' : outcome === 'soon' ? 'soon' : 'error');
         if (outcome !== 'sent' && outcome !== 'soon') fields.disabled = false;
       } catch {
@@ -151,9 +182,15 @@ const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
   .nl-email { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .nl-email input { max-width: 100%; min-height: 40px; padding: 8px 10px; font-size: 16px; border-radius: var(--radius-panel); border: 1px solid var(--border); background: var(--bg-primary); color: inherit; }
   .nl-topics { border: 1px solid var(--border); border-radius: var(--radius-panel); padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .nl-stories { margin-top: 12px; }
+  .nl-stories[hidden], .nl-hint[hidden] { display: none; }
+  .nl-hint { margin: 10px 0 0; font-size: 0.95rem; color: var(--text-secondary); }
+  .nl-hint a { color: var(--accent-blue); }
+  .nl-topics :global(.nl-topic) { display: flex; gap: 8px; align-items: flex-start; min-height: 24px; }
+  .nl-topics :global(.nl-topic input) { width: 20px; height: 20px; margin: 0; flex: none; }
   .nl-topics legend { padding: 0 4px; color: var(--text-secondary); }
-  .nl-topic, .nl-consent { display: flex; gap: 8px; align-items: flex-start; min-height: 24px; }
-  .nl-topic input, .nl-consent input { width: 20px; height: 20px; margin: 0; flex: none; }
+  .nl-consent { display: flex; gap: 8px; align-items: flex-start; min-height: 24px; }
+  .nl-consent input { width: 20px; height: 20px; margin: 0; flex: none; }
   .nl-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .nl-fields button { justify-self: start; min-height: 40px; padding: 8px 20px; border: 0; border-radius: var(--radius-pill); background: var(--selected-bg); color: var(--selected-text); font: 500 var(--size-control)/1.4 var(--font-text); cursor: pointer; }
   .nl-fields[disabled] button { cursor: not-allowed; }
