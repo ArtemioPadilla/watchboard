@@ -8,7 +8,8 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.8,"direction":"up","period":"since 2026-04-26"}
+    "deltaDetail": {"value":0.8,"direction":"up","period":"since 2026-04-26"},
+    "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP"
   },
   {
     "id": "nominal-gdp",
@@ -105,7 +106,8 @@
     "trend": "up",
     "lastUpdated": "2026-12-18T00:00:00Z",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since Dec 15, 2026"},
-    "delta": "+25 bp (Dec 18, 2026)"
+    "delta": "+25 bp (Dec 18, 2026)",
+    "sourceUrl": "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
   },
   {
     "id": "yen-exchange-rate",
@@ -116,6 +118,7 @@
     "contested": false,
     "deltaDetail": {"value":0.1,"direction":"up","period":"since 2026-12-23"},
     "trend": "up",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY"
   }
 ]
