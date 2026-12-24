@@ -39,7 +39,8 @@
     "delta": "-0.2pp",
     "deltaNote": "Da base de jan. de 2026 de 3,3%; cenários adverso/severo de -0,8 p.p. a -1,3 p.p. em relação à base",
     "trend": "down",
-    "lastUpdated": "2026-04-18T12:00:00Z"
+    "lastUpdated": "2026-04-18T12:00:00Z",
+    "sourceUrl": "https://www.imf.org/en/publications/weo/issues/2026/04/14/world-economic-outlook-april-2026"
   },
   {
     "id": "us-unemployment",
@@ -68,7 +69,8 @@
       "value": 0.1,
       "direction": "up",
       "period": "since previous reading"
-    }
+    },
+    "sourceUrl": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html"
   },
   {
     "id": "fed-funds-rate",
@@ -79,7 +81,8 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"},
+    "sourceUrl": "https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.US"
   },
   {
     "id": "ecb-deposit-rate",
@@ -90,7 +93,8 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"},
+    "sourceUrl": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV"
   },
   {
     "id": "us-10y-treasury-yield",
@@ -107,7 +111,8 @@
     },
     "deltaNote": "ARCO DE 4 A 10 DE SET.: o forte relatório de empregos de 4 de set. levou o Tesouro de 10 anos de volta a 4,79%, perto da máxima do ciclo de 2 de set., com as probabilidades de alta do CME subindo para cerca de 58%. Os rendimentos continuaram subindo na nova semana: uma quarta sessão seguida de queda das ações em 9 de set. veio junto com o Tesouro de 10 anos tocando seu maior nível desde 2023, mesmo depois de o secretário do Tesouro, Bessent, apresentar um plano de recompra de títulos de US$ 6 bi para apoiar a liquidez. O movimento culminou em 10 de set., quando o PPI de agosto mostrou a inflação no atacado acelerando para 5,4% a/a (energia +4,2%, diesel +24,1%) com o choque do petróleo do conflito no Golfo — no mesmo dia em que o Brent superou US$ 105-107/barril (máxima em cerca de 4 meses) e o diesel atingiu o recorde de US$ 5,94/galão —, levando o Tesouro de 10 anos a cerca de 4,97%, seu nível mais firme desde outubro de 2023. O CPI de 11 de set. (núcleo 0,3% m/m, quente) elevou as probabilidades de alta do Fed para cerca de 87%, embora os rendimentos tenham recuado modestamente com o recuo do petróleo e a alta das ações. O pico de 17 de ago. do título de 30 anos, de 5,31-5,32% (maior desde junho de 2007), continua sendo a máxima do ciclo para esse prazo. 14-16 DE SET.: as conversas adiadas de Salalah sobre Ormuz, na segunda-feira, levaram o Tesouro de 10 anos a cerca de 5,00% durante o dia (14 de set.); uma terceira sessão de queda das ações em 15 de set. tocou 5,02% durante o dia, superando o pico de 2023 e atingindo o maior nível desde julho de 2007, antes de a alta do FOMC de 16 de set. levar o Tesouro de 10 anos de volta para menos de 5%, a cerca de 4,95% no fechamento. 17-18 DE SET.: O Tesouro de 10 anos cedeu mais cerca de 5 pb, para cerca de 4,94-4,96%, em 17 de set., com o recuo do petróleo e a alta das ações, interrompendo uma sequência de oito sessões de alta — apenas para reverter em 18 de set., depois que a Guarda Revolucionária do Irã atingiu o petroleiro Trend, com bandeira do Togo, no Estreito de Ormuz e alertou que embarcações não autorizadas enfrentam 'destruição', levando o rendimento de volta para perto de 5%, com os operadores ampliando apostas em nova alta do Fed em outubro. As preocupações com a dívida nacional (perto de US$ 40 tri), a inflação persistente acima da meta e o conflito não resolvido entre EUA e Irã no Golfo continuam sendo o piso estrutural dos rendimentos de longo prazo.",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://www.koreatimes.co.kr/world/20261222/us-stocks-tick-higher-as-wall-street-heads-for-4th-straight-gain"
   },
   {
     "id": "us-consumer-confidence",
@@ -161,7 +166,8 @@
     "delta": "Announced tariffs (Aug 25) became operative Sept 8 \u2014 status moved from threat to enforced two-way trade barrier",
     "deltaNote": "8 DE SET.: as tarifas retaliatórias do Canadá entraram em vigor exatamente como anunciado em 25 de ago., sem acordo de última hora. Bens já em trânsito em 8 de set. estão isentos.",
     "trend": "up",
-    "lastUpdated": "2026-09-08T04:00:00Z"
+    "lastUpdated": "2026-09-08T04:00:00Z",
+    "sourceUrl": "https://www.cnbc.com/2026/09/08/canada-retaliatory-tariffs.html"
   },
   {
     "id": "china-gdp-2025",
@@ -197,6 +203,7 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"},
+    "sourceUrl": "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
   }
 ]

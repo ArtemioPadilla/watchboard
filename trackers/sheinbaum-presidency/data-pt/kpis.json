@@ -84,7 +84,8 @@
     "delta": "−25 bp (Nov 5, 2026)",
     "trend": "down",
     "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value":-0.25,"direction":"down","period":"since Aug 6, 2026"}
+    "deltaDetail": {"value":-0.25,"direction":"down","period":"since Aug 6, 2026"},
+    "sourceUrl": "https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.MX"
   },
   {
     "id": "peso-usd-rate",
@@ -95,7 +96,8 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.02,"direction":"up","period":"since 2026-12-23"}
+    "deltaDetail": {"value":0.02,"direction":"up","period":"since 2026-12-23"},
+    "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN"
   },
   {
     "id": "budget-deficit-2024",
