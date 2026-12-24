@@ -1356,7 +1356,7 @@ function HealthStrip({ health }: { health: HealthStatus }) {
       }}
     >
       <span style={{ color, fontWeight: 700 }}>
-        {health.healthy ? '● BUILD HEALTHY' : '● DIGEST GAPS'}
+        {health.healthy ? '● Build healthy' : '● Digest gaps'}
       </span>
       <span>Last build: {builtLabel}</span>
       <span>{trackerCount} trackers checked</span>

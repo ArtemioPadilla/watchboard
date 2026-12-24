@@ -28,6 +28,10 @@
  *              (scripts/lib/internal-text.ts). Only when unambiguous: a
  *              sentence that also states a figure, or a title, is left to the
  *              linter (2026-12-20 audit: 178 of 435 December files).
+ *   headline   `heroHeadline` of meta.json typed in capitals → sentence case
+ *              (`sentenceCase`, with the corpus as evidence of which words
+ *              are names). Two topics opened in capitals for days in December
+ *              2026: a run copies the style of the headline it replaces.
  *   stray      a non-JSON file anywhere under the tracker's `data/` or
  *              `data-<locale>/` (an editor's `2026-12-14.json.new`, a
  *              script an agent left next to the data), or a symbolic link
@@ -55,6 +59,7 @@ import { normalizeUrl } from './lib/event-lint';
 import { readerDigestText } from '../src/lib/digest-text';
 import { cleanEventText } from './lib/internal-text';
 import { strayDataFiles } from './lib/stray-data-files';
+import { isAllCaps, loadCaseLexicon, sentenceCase, type CaseLexicon } from './lib/video-caption';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,7 +67,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export type FixKind = 'year' | 'thumbnail' | 'digest' | 'stray' | 'internal-text';
+export type FixKind = 'year' | 'thumbnail' | 'digest' | 'stray' | 'internal-text' | 'headline';
 
 export interface LintFix {
   kind: FixKind;
@@ -270,6 +275,19 @@ export function planDigests(text: string, ctx: { tracker: string; file: string; 
   return { text: out.text, fixes, spliced: out.spliced };
 }
 
+/** A hero headline in capitals, rewritten in sentence case; null when there is nothing to do. */
+export function planHeadline(text: string, tracker: string, lexicon: () => CaseLexicon): { text: string; fixes: LintFix[]; spliced: boolean } | null {
+  const meta = JSON.parse(text) as { heroHeadline?: unknown };
+  const root = parseLocated(text);
+  if (root.kind !== 'object' || typeof meta?.heroHeadline !== 'string' || !isAllCaps(meta.heroHeadline)) return null;
+  const next = sentenceCase(meta.heroHeadline, lexicon());
+  if (next === meta.heroHeadline) return null;
+  const edit = replaceValue(root, 'heroHeadline', next)!;
+  meta.heroHeadline = next;
+  const out = spliceOrStringify(text, [edit], meta);
+  return { text: out.text, fixes: [{ kind: 'headline', tracker, file: 'meta.json', id: 'heroHeadline', detail: next }], spliced: out.spliced };
+}
+
 export function fixAll(opts: {
   trackersDir: string;
   trackers?: string[];
@@ -280,6 +298,9 @@ export function fixAll(opts: {
 }): { fixes: LintFix[]; reserialised: string[] } {
   const res = { fixes: [] as LintFix[], reserialised: [] as string[] };
   const only = opts.trackers?.length ? new Set(opts.trackers) : null;
+  // Read once, and only if a headline needs it: every tracker's recent prose.
+  let words: CaseLexicon | undefined;
+  const lexicon = () => (words ??= loadCaseLexicon(opts.trackersDir));
   for (const slug of readdirSync(opts.trackersDir).sort()) {
     if (only && !only.has(slug)) continue;
     const trackerDir = join(opts.trackersDir, slug);
@@ -309,6 +330,19 @@ export function fixAll(opts: {
         res.fixes.push(...plan.fixes);
         if (!plan.spliced) res.reserialised.push(`${slug}/events/${f}`);
         if (opts.write) writeFileSync(path, plan.text);
+      }
+    }
+    const metaPath = join(dataDir, 'meta.json');
+    if (existsSync(metaPath)) {
+      try {
+        const plan = planHeadline(readFileSync(metaPath, 'utf8'), slug, lexicon);
+        if (plan) {
+          res.fixes.push(...plan.fixes);
+          if (!plan.spliced) res.reserialised.push(`${slug}/meta.json`);
+          if (opts.write) writeFileSync(metaPath, plan.text);
+        }
+      } catch (e) {
+        console.warn(`[fix-event-lint] skipping ${slug}/meta.json: ${(e as Error).message}`);
       }
     }
     const digestsPath = join(dataDir, 'digests.json');
@@ -350,14 +384,14 @@ function main(argv: string[]): number {
   const write = !argv.includes('--dry-run');
   const res = fixAll({ trackersDir, trackers, since, thumbnailsSince, write });
   const count = (k: FixKind) => res.fixes.filter((f) => f.kind === k).length;
-  const summary = { year: count('year'), thumbnail: count('thumbnail'), internalText: count('internal-text'), digest: count('digest'), stray: count('stray'), reserialised: res.reserialised };
+  const summary = { year: count('year'), thumbnail: count('thumbnail'), internalText: count('internal-text'), headline: count('headline'), digest: count('digest'), stray: count('stray'), reserialised: res.reserialised };
   if (argv.includes('--json')) {
     console.log(JSON.stringify({ write, ...summary, fixes: res.fixes }, null, 2));
   } else {
     console.log(
       `[fix-event-lint] ${write ? 'fixed' : 'dry run:'} ${summary.year} imprecise years, ${summary.thumbnail} page-URL thumbnails, ` +
         `${summary.internalText} events with pipeline notes in their text, ` +
-        `${summary.digest} repeated quiet digests, ${summary.stray} stray files`,
+        `${summary.headline} headlines in capitals, ${summary.digest} repeated quiet digests, ${summary.stray} stray files`,
     );
     if (argv.includes('--list')) for (const f of res.fixes) console.log(`  ${f.kind.padEnd(9)} ${f.tracker}/${f.file} ${f.id} — ${f.detail}`);
     if (res.reserialised.length) console.log(`[fix-event-lint] WARNING: ${res.reserialised.length} files re-serialised: ${res.reserialised.slice(0, 5).join(', ')}`);

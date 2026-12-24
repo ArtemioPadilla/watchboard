@@ -46,6 +46,22 @@ test.describe('2D map declutter', () => {
     await expect(chip).toBeHidden();
   });
 
+  test('iran-conflict: "show everything" ends above the time bar, not behind it', async ({ page }) => {
+    await page.goto('./iran-conflict/?from=2026-02-28&date=2026-03-02#map');
+    const map = page.locator('.leaflet-container:visible').first();
+    const chip = map.locator('[data-testid="map-offmap-chip"]');
+    await expect(chip).toBeVisible({ timeout: 30_000 });
+    // The base where the B-2s take off, 4,500 km south of the rest.
+    await expect(chip).toHaveAttribute('title', /Diego Garcia/);
+    await chip.click();
+    await expect(chip).toBeHidden();
+    const base = map.locator('[aria-label^="Diego Garcia"]').first();
+    await expect(base).toBeVisible();
+    const top = async (l: typeof base) => (await l.boundingBox())!;
+    const [mark, bar] = [await top(base), await top(page.locator('.utl-bar:visible').first())];
+    expect(mark.y + mark.height).toBeLessThanOrEqual(bar.y);
+  });
+
   test('a tracker with nothing mapped says so and offers no 3D globe', async ({ page }) => {
     await page.goto('./sara-duterte-impeachment/#map');
     const map = page.locator('.leaflet-container:visible').first();

@@ -458,26 +458,36 @@ function MapReady({ onMap }: { onMap: (map: L.Map) => void }) {
   return null;
 }
 
+/** Height of the time bar, which IntelMap lays over the bottom of the map and measures as `--map-bar-h`. */
+function coveredBelow(map: L.Map): number {
+  return parseFloat(getComputedStyle(map.getContainer()).getPropertyValue('--map-bar-h')) || 0;
+}
+
 /**
  * A map laid out while hidden (the mobile MAP tab is mounted with
  * `display:none`) has a 0×0 size and draws one tile when shown (audit round 3,
  * web #2). Leaflet re-reads its size only when told: tell it whenever the
- * container's size changes, and refit the tracker's bounds the first time it
- * gets a real size if it was created without one.
+ * container's size changes. The first view is fitted here, once there is a
+ * size and the time bar's height is known: `MapContainer` centres the bounds
+ * in the whole container, and on a computer the bar hid the southern third of
+ * them (47 of sudan-conflict's places, 2026-12-24).
  */
 function SizeWatcher({ bounds, refit }: { bounds?: L.LatLngBounds; refit: boolean }) {
   const map = useMap();
+  const fitted = useRef(false);
   useEffect(() => {
     const container = map.getContainer();
+    const fitOnce = () => {
+      if (fitted.current || container.clientWidth === 0 || container.clientHeight === 0) return;
+      fitted.current = true;
+      if (refit && bounds) map.fitBounds(bounds, { paddingBottomRight: [0, coveredBelow(map)], animate: false });
+    };
+    fitOnce();
     if (typeof ResizeObserver === 'undefined') return;
-    let laidOut = container.clientWidth > 0 && container.clientHeight > 0;
     const observer = new ResizeObserver(() => {
       if (container.clientWidth === 0 || container.clientHeight === 0) return;
       map.invalidateSize({ pan: false });
-      if (!laidOut) {
-        laidOut = true;
-        if (refit && bounds) map.fitBounds(bounds);
-      }
+      fitOnce();
     });
     observer.observe(container);
     return () => observer.disconnect();
@@ -512,8 +522,10 @@ function OffMapChip({ points }: { points: readonly MapPoint[] }) {
     const update = () => {
       const el = map.getContainer();
       if (el.clientWidth === 0 || el.clientHeight === 0) { setOutside([]); return; }
-      const b = map.getBounds();
-      setOutside(points.filter(p => !b.contains([p.lat, p.lon])));
+      // What the reader sees ends where the time bar begins, not at the
+      // container's edge: Diego Garcia was "on the map", behind the bar.
+      const seen = L.bounds([0, 0], [el.clientWidth, el.clientHeight - coveredBelow(map)]);
+      setOutside(points.filter(p => !seen.contains(map.latLngToContainerPoint([p.lat, p.lon]))));
     };
     map.on('moveend', update);
     update();
@@ -535,7 +547,7 @@ function OffMapChip({ points }: { points: readonly MapPoint[] }) {
       title={tf('map.offMapTitle', locale, { names })}
       onClick={() => {
         const b = boundsOf(points);
-        if (b) map.fitBounds([[b.latMin, b.lonMin], [b.latMax, b.lonMax]], { padding: [40, 40], animate: !isMotionStill() });
+        if (b) map.fitBounds([[b.latMin, b.lonMin], [b.latMax, b.lonMax]], { paddingTopLeft: [40, 40], paddingBottomRight: [40, 40 + coveredBelow(map)], animate: !isMotionStill() });
       }}
     >
       {tf('map.offMap', locale, { n: outside.length })}
@@ -698,7 +710,7 @@ export default function LeafletMap({
       {...(initialView
         ? { center: [initialView.lat, initialView.lon] as LatLngExpression, zoom: initialView.zoom }
         : bounds ? { bounds } : { center, zoom: 5 })}
-      minZoom={3}
+      minZoom={2}
       maxZoom={12}
       style={{ width: '100%', height: '100%', background: MAP_BACKGROUND }}
       scrollWheelZoom={false}
