@@ -4,6 +4,7 @@
  */
 import { t, tf, type Locale } from '../i18n/translations';
 import { yearLabel } from './chapters';
+import { rank, score, type Doc } from './match';
 
 // ── Types ──
 
@@ -117,36 +118,29 @@ export const DOMAIN_COLORS: Record<string, string> = {
 
 // ── Filtering ──
 
-export function matchesSearch(tracker: TrackerCardData, query: string): boolean {
-  const q = query.toLowerCase();
-  return (
-    tracker.name.toLowerCase().includes(q) ||
-    tracker.shortName.toLowerCase().includes(q) ||
-    tracker.description.toLowerCase().includes(q) ||
-    (tracker.domain?.toLowerCase().includes(q) ?? false) ||
-    (tracker.region?.toLowerCase().includes(q) ?? false) ||
-    (tracker.country?.toLowerCase().includes(q) ?? false) ||
-    (tracker.state?.toLowerCase().includes(q) ?? false) ||
-    (tracker.city?.toLowerCase().includes(q) ?? false) ||
-    (tracker.neighborhood?.toLowerCase().includes(q) ?? false) ||
-    (tracker.geoPath?.some(seg => seg.toLowerCase().includes(q)) ?? false)
-  );
+/** What the list knows of a topic by itself, with every name it goes by once they are here (`/api/topic-names.json`). */
+function searchDoc(t: TrackerCardData, names?: ReadonlyMap<string, Doc>): Doc {
+  const more = names?.get(t.slug);
+  return {
+    names: [t.shortName, t.name, ...(more?.names ?? [])],
+    also: more?.also,
+    about: [t.domain, t.region, t.country, t.state, t.city, t.neighborhood, ...(t.geoPath ?? []), more ? more.about : t.description].filter(Boolean).join(' '),
+  };
 }
 
+export function matchesSearch(tracker: TrackerCardData, query: string, names?: ReadonlyMap<string, Doc>): boolean {
+  return score(searchDoc(tracker, names), query) > 0;
+}
+
+/** The topics of a field that answer to `query`, best first; all of them, as they came, without one. */
 export function filterTrackers(
   trackers: TrackerCardData[],
   domain: string | null,
   query: string,
+  names?: ReadonlyMap<string, Doc>,
 ): TrackerCardData[] {
-  let result = trackers;
-  if (domain) {
-    result = result.filter(t => t.domain === domain);
-  }
-  const trimmed = query.trim();
-  if (trimmed) {
-    result = result.filter(t => matchesSearch(t, trimmed));
-  }
-  return result;
+  const result = domain ? trackers.filter(t => t.domain === domain) : trackers;
+  return query.trim() ? rank(result, query, (t) => searchDoc(t, names)).map((x) => x.item) : result;
 }
 
 // ── Freshness ──

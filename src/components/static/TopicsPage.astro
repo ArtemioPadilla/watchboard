@@ -2,7 +2,7 @@
 /** /topics/ and /es/temas/: every topic, by field, with what it says today (plan 1.4). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadTopicRows } from '../../lib/topics-node';
-import { searchable, topicGroups } from '../../lib/topics-page';
+import { topicGroups } from '../../lib/topics-page';
 import { storylinePath } from '../../lib/storylines';
 import { domainName, formatShortDate } from '../../i18n/translations';
 
@@ -10,12 +10,13 @@ interface Props { locale: 'en' | 'es' }
 const { locale } = Astro.props;
 const es = locale === 'es';
 const base = import.meta.env.BASE_URL || '/';
-const rows = loadTopicRows(locale, base.endsWith('/') ? base : `${base}/`);
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const rows = loadTopicRows(locale, basePath);
 const groups = topicGroups(rows, locale);
 const live = rows.filter((r) => r.state === 'live' || r.state === 'paused').length;
 const closed = rows.length - live;
 const groupName = (id: string): string =>
-  id === 'closed' ? (es ? 'Historias cerradas' : 'Closed stories') : id === 'archived' ? (es ? 'Archivo' : 'Archive') : domainName(id, locale);
+  id === 'archived' ? (es ? 'Archivo' : 'Archive') : domainName(id, locale);
 ---
 <BaseLayout
   locale={locale}
@@ -31,11 +32,16 @@ const groupName = (id: string): string =>
         : `${live} open stories and ${closed} that have ended. Each keeps its timeline, its figures and its sources.`}
       {' '}<a href={storylinePath(locale, base)}>{es ? 'Los hilos' : 'Storylines'}</a>{es ? ' cuentan en orden las que cruzan varios temas.' : ' tell in order the ones that cross several topics.'}
     </p>
-    <div class="tp-filter" data-topic-filter hidden>
+    <div class="tp-filter" data-topic-filter data-base={basePath} hidden>
       <label for="topic-q">{es ? 'Filtrar por nombre' : 'Filter by name'}</label>
       <input id="topic-q" type="search" autocomplete="off" placeholder={es ? 'México, Ucrania, clima…' : 'Mexico, Ukraine, climate…'} />
       <p role="status" data-topic-count data-one={es ? '{n} tema' : '{n} topic'} data-many={es ? '{n} temas' : '{n} topics'}></p>
+      <p class="tp-none" data-topic-none hidden>
+        <button type="button" class="wb-pill" data-topic-meant hidden>{es ? '¿Quisiste decir' : 'Did you mean'} <strong></strong>?</button>
+        <a href={`${basePath}${es ? 'es/' : ''}search/`} data-topic-search>{es ? 'Buscar en todo el sitio' : 'Search the whole site'}</a>
+      </p>
     </div>
+    <ul data-topic-found hidden></ul>
     <nav class="tp-jump" aria-label={es ? 'Grupos' : 'Groups'}>
       {groups.map((g) => <a href={`#g-${g.id}`}>{groupName(g.id)} <span>{g.rows.length}</span></a>)}
     </nav>
@@ -44,7 +50,7 @@ const groupName = (id: string): string =>
         <h2 id={`g-${g.id}`}>{groupName(g.id)}</h2>
         <ul>
           {g.rows.map((r) => (
-            <li data-topic={searchable(`${r.name} ${r.slug.replace(/-/g, ' ')} ${groupName(g.id)} ${r.headline?.text ?? ''}`)}>
+            <li data-topic={r.slug}>
               <a href={r.href}>{r.icon && <span aria-hidden="true">{r.icon}</span>}{r.name}</a>
               {r.headline && <p lang={r.headline.lang}>{r.headline.text}</p>}
               <small>
@@ -83,6 +89,9 @@ const groupName = (id: string): string =>
     font-size: 1rem;
   }
   .tp-filter p { min-height: 1.5em; margin: 6px 0 0; font-size: 0.95rem; color: var(--text-secondary); }
+  .tp-none { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .tp-none a { color: var(--accent-blue); text-underline-offset: 3px; }
+  .tp-none[hidden], .tp-jump[hidden], .tp ul[hidden] { display: none; }
   .tp-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
   .tp-jump a {
     display: inline-flex;
