@@ -13,6 +13,7 @@ import type { Edition, EditionNext, EditionStory, Upcoming } from '../../src/lib
 import { NEXT_MAX } from '../../src/lib/edition.js';
 import { splitSentences } from '../../src/lib/digest-text.js';
 import { extractFigures, figureSet, isGrounded, pipelineSpeak } from '../lib/social-judge.js';
+import { misleadingTerm } from '../lib/spanish-terms.js';
 import { checkSpanishSummary } from '../lib/spanish-channels.js';
 
 export const TITLE_ES = { min: 15, max: 170 };
@@ -128,7 +129,7 @@ export function spanishProblem(text: string, english: string, limits: { min: num
   const p = lineProblem(text, limits);
   if (p) return p;
   const figures = [...newFigures(text, english), ...missingNumbers(text, english)];
-  return figures.length ? `figures the English does not have: ${figures.join(', ')}` : null;
+  return figures.length ? `figures the English does not have: ${figures.join(', ')}` : misleadingTerm(english, text);
 }
 
 export function judgeTexts(

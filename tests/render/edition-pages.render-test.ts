@@ -24,7 +24,7 @@ vi.mock('../../src/lib/upcoming-node', () => {
 // One event that still exists, of the first story. The real loader reads every file of every tracker.
 vi.mock('../../src/lib/data', () => ({
   loadTrackerData: (slug: string) => ({
-    timeline: slug === 'mexico' ? [{ era: 'E', events: [{ id: 'ev-1', title: 'x', year: 'Dec 21, 2026', type: 'other', sources: [], media: [{ type: 'image', url: 'https://img.example/a.jpg', thumbnail: 'https://img.example/a.jpg', width: 1200, height: 675, source: 'EFE' }] }] }] : [],
+    timeline: slug === 'markets' ? [{ era: 'E', events: [{ id: 'oil', title: 'Oil passes ninety dollars', year: days(-1), type: 'market', sources: [{ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/oil' }], detail: 'x' }] }] : slug === 'mexico' ? [{ era: 'E', events: [{ id: 'ev-1', title: 'x', year: 'Dec 21, 2026', type: 'other', sources: [], media: [{ type: 'image', url: 'https://img.example/a.jpg', thumbnail: 'https://img.example/a.jpg', width: 1200, height: 675, source: 'EFE' }] }] }] : [],
   }),
 }));
 
@@ -95,6 +95,15 @@ describe('the latest edition', () => {
       expect(/<section[^>]*data-newsletter[^>]*>/.exec(end)![0]).toMatch(/\bhidden\b/);
       expect(end.match(/name="topics"[^>]*checked/g)).toHaveLength(1);
     }
+  });
+
+  it('says what else moved in the economy, only on the latest edition', async () => {
+    const block = (html: string) => /<section[^>]*data-testid="edition-economy"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    expect(text(block(en))).toMatch(/Also in the economy Oil passes ninety dollars Markets/);
+    expect(block(es)).toMatch(/lang="en"[^>]*>Oil passes ninety dollars/);
+    expect(text(block(es))).toContain('Mercados');
+    expect(block(es)).toContain('href="/es/temas/#g-economy"');
+    expect(block(await render(() => import('../../src/pages/today/[date].astro'), '/today/2026-12-21/', { edition: mocked.editions[1] }))).toBe('');
   });
 
   it('lists the dates of every topic in the next two weeks, each once, with a file for the calendar', () => {

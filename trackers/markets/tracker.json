@@ -1,0 +1,115 @@
+{
+  "slug": "markets",
+  "name": "Markets: Rates, Currencies, Oil, Gold and Crypto",
+  "shortName": "Markets",
+  "description": "What money costs and what moves it: the interest rates of five central banks; the dollar, euro, yen and Mexican peso; oil, gold, bitcoin and US Treasury yields, each with its last 90 days and the page it comes from; and the events that moved them.",
+  "icon": "💹",
+  "color": "#3fae8f",
+  "status": "active",
+  "temporal": "live",
+  "tone": "neutral",
+  "domain": "economy",
+  "region": "global",
+  "startDate": "2026-01-01",
+  "eraLabel": "Markets 2026–",
+  "tags": [
+    "Wall Street",
+    "stock market",
+    "bond yields",
+    "oil prices",
+    "exchange rates",
+    "gold price",
+    "bitcoin price"
+  ],
+  "topics": [
+    "inflation-money",
+    "energy-security",
+    "trade"
+  ],
+  "related": [
+    {
+      "slug": "global-recession-risk",
+      "relation": "parallel"
+    },
+    {
+      "slug": "hormuz-food-security-crisis",
+      "relation": "context"
+    },
+    {
+      "slug": "mexico",
+      "relation": "context"
+    },
+    {
+      "slug": "united-states",
+      "relation": "context"
+    }
+  ],
+  "sections": [
+    "hero",
+    "kpis",
+    "timeline",
+    "economic"
+  ],
+  "map": {
+    "enabled": false,
+    "bounds": {
+      "lonMin": -130,
+      "lonMax": 150,
+      "latMin": -40,
+      "latMax": 65
+    },
+    "center": {
+      "lon": -74.01,
+      "lat": 40.71
+    },
+    "categories": [
+      {
+        "id": "market",
+        "label": "Financial centres",
+        "color": "#3fae8f"
+      }
+    ]
+  },
+  "navSections": [
+    {
+      "id": "sec-kpis",
+      "label": "Interest rates"
+    },
+    {
+      "id": "sec-economic",
+      "label": "Prices, last 90 days"
+    },
+    {
+      "id": "sec-timeline",
+      "label": "Timeline"
+    }
+  ],
+  "eventTypes": [
+    "economic",
+    "policy",
+    "market",
+    "trade"
+  ],
+  "ai": {
+    "systemPrompt": "You update Watchboard's Markets topic: what moved interest rates, currencies, oil, gold, bonds, shares and crypto. Today's date is {{today}}. An event is a decision, a data release or a move that a named outlet reports, with its figures as the outlet gives them; never a forecast, a tip or a price you computed. If another topic already has the event, propose the link instead of telling it again.\nEvery figure in kpis.json and econ.json comes from a public data feed every day (scripts/kpi-data): never edit those two files here, in any section or pass.\nSource tiers: 1 official (central banks, BLS, BEA, EIA, Treasury, INEGI), 2 major outlet, 3 specialised or institutional, 4 unverified.",
+    "searchContext": "central bank interest rate decision, dollar euro yen Mexican peso exchange rate, Brent WTI oil price, gold, bitcoin, Treasury yields, S&P 500 Nasdaq Wall Street close",
+    "enabledSections": [
+      "timeline"
+    ],
+    "updateIntervalDays": 1,
+    "backfillTargets": {
+      "timeline": 40
+    },
+    "rssFeeds": [
+      "https://news.google.com/rss/search?q=(%22Wall%20Street%22%20OR%20%22oil%20prices%22%20OR%20%22interest%20rate%22%20OR%20bitcoin%20OR%20%22gold%20price%22)%20(close%20OR%20rises%20OR%20falls%20OR%20raises%20OR%20cuts%20OR%20holds)%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "relatedTrackers": [
+      "global-recession-risk",
+      "hormuz-food-security-crisis",
+      "united-states",
+      "japan",
+      "mexico"
+    ]
+  },
+  "githubRepo": "ArtemioPadilla/watchboard"
+}

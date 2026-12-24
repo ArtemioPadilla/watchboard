@@ -36,6 +36,7 @@
  *
  * Pure apart from the `*FromDisk` helpers at the bottom.
  */
+import { misleadingTerm } from '../lib/spanish-terms.js';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseLocated, applyEdits, type JsonNode, type TextEdit } from '../lib/json-splice.js';
@@ -344,7 +345,7 @@ export function rejectReason(english: string, translation: unknown, locale: stri
     const found = findUntranslated({ v: english }, { v: translation }, ['v'], locale as CheckedLocale);
     if (found.length) return found[0].reason;
   }
-  return null;
+  return locale === 'es' ? misleadingTerm(english, translation) : null;
 }
 
 /**

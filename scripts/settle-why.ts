@@ -27,7 +27,7 @@ const DAY = 86_400_000;
 export interface WhyOutcome { tracker: string; id: string; kept: boolean; reason?: string }
 
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
-const dayOf = (e: RawEvent): string => e.partitionDate ?? resolveEventDate(str(e.event.year)) ?? '';
+export const dayOf = (e: RawEvent): string => e.partitionDate ?? resolveEventDate(str(e.event.year)) ?? '';
 const words = (s: string): Set<string> => new Set(s.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []);
 
 /** A sentence that says the title again explains nothing. */
@@ -67,7 +67,7 @@ export function contextAround(root: string, slug: string, events: readonly RawEv
 }
 
 /** The located objects of the events in a file, in the order `eventsOfFile` returns them. */
-function eventNodes(doc: JsonNode, partition: boolean): JsonNode[] {
+export function eventNodes(doc: JsonNode, partition: boolean): JsonNode[] {
   if (doc.kind !== 'array') return [];
   const objects = (n: JsonNode | undefined): JsonNode[] => (n?.kind === 'array' ? n.items.filter((i) => i.kind === 'object') : []);
   if (partition) return objects(doc);

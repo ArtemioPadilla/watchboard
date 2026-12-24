@@ -8,7 +8,7 @@
     "sources": [
       {
         "name": "CNBC via Google News",
-        "tier": 4,
+        "tier": 2,
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA0Wm9JaUlEaF9MbktoSm1MRjB5elIzenV0MnBKeFhEMnhIYlRKVGFZZThibDhRVWxYUFhtNS1JSFV5bXFGazZ0eW1ZbUk5TmplSVNWc1RDUU1lREl3UktqcmVlVkptZFVHaHE5cVdOb25IelVsVUHSAXtBVV95cUxOT1JsZmZOQ3RpNVFUNFNPaWN1bW9VXzh5UHliNVVfMXMtcFk0bzRpeGJhZ2ZmUm13OGpIdjZWYXlyZjJOOHI4cmpEVERNYmprdGxkXzI5cHFpUnNTelU5N29PaW41ZHoxdXlfS1NONldELWFFcjBib252Ulk?oc=5",
         "pole": "western"
       },
@@ -33,7 +33,7 @@
     "sources": [
       {
         "name": "Israel National News via Google News",
-        "tier": 4,
+        "tier": 3,
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NYUktTTdWQjhMM0tPTXVpZlMxclNGM1QxcVFBX01sZTVUc0pLR1plNGtUUk5pYm9QeW1sRTFWZjV2cU84Z0liWnE4dkt1SGU0OWZ6UVl5X09JUQ?oc=5",
         "pole": "western"
       },
@@ -57,22 +57,19 @@
     "detail": "Iran said it shot down a US drone in the western Strait of Hormuz, Anadolu Agency reported on 21 December 2026.",
     "sources": [
       {
-        "name": "Anadolu Agency via Google News",
-        "tier": 4,
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSHRfcnFTT2s2R0E4RFJYVUZGTGZJaFZKQ20ycXNTS3FwSkV5czdkVkk0UGkwUFRHUlRSUDJLRmRqRXppYjA2dmpNc2NibHVXZmZHRUZuZThnNTROem9yanQxN1hVV3l2ekR6aENZMWQ2a3lZbVJTbGFHcmVIc0lvWWtfcERGeWhnLU1zVXYwR3h4b1FPY0dxdXJ6cC1xZFpXODc4?oc=5",
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://www.aa.com.tr/en/middle-east/iran-says-it-downed-us-drone-in-western-strait-of-hormuz/4166169",
         "pole": "middle_eastern"
       },
       {
-        "name": "Anadolu Agency via Google News",
-        "tier": 4,
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVVVXX1R2OTAyTzdVM1NaSVgxYkN5Q05uT0JNUWJXYjdRa1JsNVFKNk9lMDM3LXhQckZ2dXh3c1hBdFY5TUk0Vjl6Sk14TVl2YU5ocWRTc3VKdWdUVFFSWG5iMDVBOXRja19kU29RZk5zRldrX2dxdk5QVFhJbURmNzRCUXdtS3BiOXVhY1gwUVlWTFZfRDRXdDlqMEtMODJlam5DSFl4eUtHSk5uRTE0ZHZn?oc=5",
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://www.aa.com.tr/en/middle-east/iran-says-it-shot-down-2nd-us-drone-near-strait-of-hormuz-on-monday/4166468",
         "pole": "middle_eastern"
       }
     ],
     "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only the aggregator link and headline were available; the Anadolu article could not be opened, so the source is tier 4 and the US position is not known.",
     "media": [],
     "lastUpdated": "2026-12-21T20:10:36.955Z"
   },
@@ -123,7 +120,7 @@
       {
         "name": "Euronews",
         "tier": 2,
-        "url": "https://bsky.app/profile/euronews.com/post/3n56tt6vkhd2h",
+        "url": "https://l.euronews.com/v8bC",
         "pole": "western"
       },
       {
@@ -139,7 +136,7 @@
     "media": [
       {
         "type": "image",
-        "url": "https://bsky.app/profile/euronews.com/post/3n56tt6vkhd2h",
+        "url": "https://l.euronews.com/v8bC",
         "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:6uybbvnd3pfjh5oztjngzdss/bafkreigrhcgbgls72cq2yibbi3o2i3ojcs3kgwcajmtf6rbhjheph6zgmy",
         "caption": "Iran accuses UAE of 'interference' after ex-commander's strike claims",
         "source": "Euronews",
@@ -178,13 +175,13 @@
       {
         "name": "Washington Post",
         "tier": 2,
-        "url": "https://bsky.app/profile/washingtonpost.com/post/3n57ksdnnpg2s",
+        "url": "https://www.washingtonpost.com/world/2026/12/21/us-forces-launch-strike-iraq-against-iran-backed-militia-official-says/",
         "pole": "western"
       },
       {
         "name": "The Hindu",
         "tier": 2,
-        "url": "https://bsky.app/profile/thehindu.com/post/3n5covtr27m2z",
+        "url": "https://www.thehindu.com/news/international/iran-vows-decisive-and-harsh-response-after-attack-in-iraq/article71847656.ece",
         "pole": "international"
       },
       {

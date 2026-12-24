@@ -37,6 +37,12 @@ export const SourceSchema = z.object({
   tier: TierSchema,
   url: HttpUrlSchema.optional(), // TODO: make required once existing data is backfilled
   pole: PoleSchema.optional(),
+  /**
+   * When the source itself was published, to the minute, from its feed or its
+   * page (scripts/settle-published.ts; never from a model). A value that is
+   * not a time is no value: it must not cost the event.
+   */
+  publishedAt: z.iso.datetime({ offset: true }).optional().catch(undefined),
 });
 
 // ── KPI items ──
@@ -403,7 +409,7 @@ export const EconItemSchema = z.object({
  * Epistemic status of a contested claim. Missing = `contested` (legacy data
  * predates the field and every existing row is, by construction, a dispute).
  */
-export const ClaimStatusSchema = z.enum(['confirmed', 'contested', 'unverifiable', 'retracted']);
+export const ClaimStatusSchema = z.enum(['confirmed', 'contested', 'resolved', 'unsupported', 'unverifiable', 'retracted']);
 export const ClaimSchema = z.object({
   id: z.string(),
   question: z.string(),

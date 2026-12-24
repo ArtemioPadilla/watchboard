@@ -72,7 +72,9 @@ describe('the 2026-12 fact-check, replayed', () => {
   // (general #1), a date error with no date in the URL (general #16, #29).
   // Conflicto #14 cites only a Google News link: its date is still not
   // checkable, but since 2026-12-20 the one "unverified" rule rejects it for
-  // resting on tier 4 alone. Pinned so a future rule
+  // resting on tier 4 alone. Conflicto #5 is Reuters found through Google News,
+  // which since 2026-12-24 is Reuters by the table (outletBehindGoogleNews).
+  // Pinned so a future rule
   // that starts catching them updates the fixture deliberately.
   it.each(undetectable.map((c) => [c.tag, c.verdict, c] as const))('%s (%s) is not detectable offline', (_tag, _verdict, c) => {
     expect(lintCase(c).filter((i) => i.severity === 'error')).toEqual([]);
@@ -135,6 +137,7 @@ describe('lintRepo on a git checkout', () => {
       ['trackers/demo/data/events/2026-12-02.json', 'gn-tier2', 'source-tier', 'error'],
       // Its only source is tier 4 by the table: the one "unverified" rule marks it (2026-12-20).
       ['trackers/demo/data/events/2026-12-02.json', 'gn-tier2', 'unverified-high-impact', 'error'],
+      ['trackers/demo/data/events/2026-12-02.json', 'gn-tier2', 'report-date', 'warning'],
     ]);
   });
 
@@ -160,6 +163,7 @@ describe('lintRepo on a git checkout', () => {
     expect(out.filter((l) => l.startsWith('::'))).toEqual([
       expect.stringMatching(/^::error file=trackers\/demo\/data\/events\/2026-12-02\.json,title=source-tier::gn-tier2: /),
       expect.stringMatching(/^::error file=trackers\/demo\/data\/events\/2026-12-02\.json,title=unverified-high-impact::gn-tier2: /),
+      expect.stringMatching(/^::warning file=trackers\/demo\/data\/events\/2026-12-02\.json,title=report-date::gn-tier2: /),
     ]);
   });
 });

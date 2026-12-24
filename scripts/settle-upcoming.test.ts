@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { namesDate } from './lib/date-named';
 import { renderUpcomingPrompt } from './prompts/upcoming';
-import { settleUpcoming } from './settle-upcoming';
+import { judgeRow, settleUpcoming } from './settle-upcoming';
 
 const TODAY = '2026-12-22';
 const AJ = { name: 'Al Jazeera', url: 'https://www.aljazeera.com/news/2026/12/18/unifil', tier: 2 as const };
@@ -103,4 +103,20 @@ it('the prompt asks what happened on the days that have come', () => {
   expect(ahead).not.toContain('2026-12-20');
   expect(over).toContain('2026-12-20 · old');
   expect(renderUpcomingPrompt('x', [], TODAY)).not.toContain('THEIR DAY');
+});
+
+it('the last day may be in the second source', async () => {
+  const other = { name: 'Reuters', url: 'https://www.reuters.com/x', tier: 2 as const };
+  const read = async (url: string) => ({ status: 200, text: url === AJ.url ? 'The mandate of the UN force in Lebanon ends on Dec 31, 2026.' : 'Troops leave through January 5, 2027.' });
+  const v = await judgeRow(row({ until: '2027-01-05', sources: [AJ, other] }), { today: TODAY, read, ownEvents: [], context: () => '' });
+  expect(v).toMatchObject({ row: { until: '2027-01-05' } });
+});
+
+it('the agent is told what is happening now, and which rows a calendar keeps', () => {
+  const text = renderUpcomingPrompt('markets', [row({ id: 'truce', date: '2026-12-21', until: '2026-12-23' }), row()] as never, TODAY);
+  const now = text.split('IT IS HAPPENING NOW')[1];
+  expect(now).toContain('· truce');
+  expect(now).not.toContain('mandate-ends');
+  expect(text).toContain('fomc-<day>');
+  expect(renderUpcomingPrompt('lebanon', [row()] as never, TODAY)).not.toMatch(/HAPPENING NOW|fomc/);
 });

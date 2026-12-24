@@ -117,6 +117,9 @@ describe('write-time ingestion equals the weekly full rebuild', () => {
     const t = touchedEvents(a, 'HEAD');
     expect([...t.keys].sort()).toEqual(['alpha/talks', 'beta/muscat-talks', 'beta/riyadh-strike']);
     expect(touchedEvents(a, 'HEAD', 'alpha').keys).toEqual(new Set(['alpha/talks']));
+    // A day whose only event was joined to another leaves no file, and its event goes too.
+    fs.rmSync(path.join(a, 'trackers/beta/data/events/2026-12-10.json'));
+    expect([...touchedEvents(a, 'HEAD').removed]).toContain('beta/riyadh-strike');
   });
 });
 

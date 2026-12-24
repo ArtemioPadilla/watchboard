@@ -293,7 +293,7 @@ describe('event page: the story around the event (plan 3.1)', () => {
 
   it('says when an event rests on one source, and leaves out what it does not know', async () => {
     const h = await render(linked, { event: { ...linked.props.event, sources: [{ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/x' }] }, place: undefined, why: undefined });
-    expect(h).toContain('This rests on a single source: Reuters');
+    expect(h).toContain('Only one source is cited: Reuters (tier 2');
     expect(h).toContain('data-sourcing="one"');
     expect(h).not.toContain('data-testid="event-why"');
     expect(h).not.toContain('data-testid="event-place"');

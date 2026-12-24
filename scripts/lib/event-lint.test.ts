@@ -65,8 +65,8 @@ describe('a clean event', () => {
 });
 
 describe('source-tier', () => {
-  it('rejects a Google News link labelled tier 2', () => {
-    const ev = base({ sources: [{ name: 'Reuters (via Google News)', tier: 2, url: 'https://news.google.com/rss/articles/CBMi1' }] });
+  it('rejects a Google News link that names nobody labelled tier 2', () => {
+    const ev = base({ sources: [{ name: 'Google News (aggregated headline)', tier: 2, url: 'https://news.google.com/rss/articles/CBMi1' }] });
     // Its only source is tier 4 by the table, so the one "unverified" rule also wants the mark.
     expect(rules(lint(ev, '2026-12-05'), 'error')).toEqual(['source-tier', 'unverified-high-impact']);
     expect(rules(lint({ ...ev, status: 'unverified' }, '2026-12-05'), 'error')).toEqual(['source-tier']);
@@ -97,7 +97,9 @@ describe('unverified-high-impact', () => {
   it('rejects a deadly event backed by one tier 4 source unless it is marked unverified', () => {
     const ev = base({ title: 'Gunmen kill 20 in Plateau State', sources: lone });
     expect(rules(lint(ev, '2026-12-05'), 'error')).toEqual(['unverified-high-impact']);
-    expect(rules(lint({ ...ev, status: 'unverified' }, '2026-12-05'))).toEqual([]);
+    // The day of a headline is the report's: the linter asks for it in words.
+    expect(rules(lint({ ...ev, status: 'unverified' }, '2026-12-05'))).toEqual(['report-date']);
+    expect(rules(lint({ ...ev, status: 'unverified', detail: 'Vanguard reported on December 5 that gunmen killed 20 people.' }, '2026-12-05'))).toEqual([]);
   });
   it('treats every event of a breaking run as high impact', () => {
     const ev = base({ sources: [{ name: 'Blog', tier: 3, url: 'https://blog.example/a' }] });

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { applyObservation, formatValue, leadingNumber, spliceKpi, type Mapping } from './apply';
 import { parseCsv, parseSource, sourceUrl, SourceError, type SourceSpec } from './sources';
-import { readMappings, runUpdate } from './cli';
+import { readMappings, readSeriesMappings, restoreFed, runUpdate } from './cli';
+import { parseSeries, seriesCard, seriesUrls, type SeriesMapping } from './series';
+import { figureEs } from '../../src/lib/figure-es';
 import type { KpiItem } from '../../src/lib/schemas';
 
 const fx = (name: string) => readFileSync(join(import.meta.dirname, 'fixtures', name), 'utf8');
@@ -172,4 +175,59 @@ describe('mappings.json', () => {
     }
     expect(problems).toEqual([]);
   });
+});
+
+describe('curves', () => {
+  const day = (n: number) => new Date(Date.parse(`${TODAY}T00:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10);
+  const candles = (first: number) => JSON.stringify(Array.from({ length: 100 }, (_, i) => [Date.parse(`${day(i)}T00:00:00Z`) / 1000, 1, 1, 1, first + i, 1]));
+  const btc = readSeriesMappings().find((m) => m.econ === 'bitcoin')!;
+
+  it('coinbase: closes of finished days, the last 90, oldest first', () => {
+    const p = parseSeries(btc.source, [candles(100)], TODAY);
+    expect([p[0], p.at(-1), p.length]).toEqual([{ date: day(90), value: 190 }, { date: day(1), value: 101 }, 90]);
+  });
+  it('EIA: a week a row, Monday to Friday, with its gaps, across New Year', () => {
+    const cell = (v: string) => `<td class='B3'>${v}</td> `;
+    const week = (label: string, v: string[]) => `<tr> <td class='B6'>&nbsp;&nbsp;${label}</td> ${v.map(cell).join('')}</tr>`;
+    const html = [week('2025 Dec-29 to Jan- 2', ['63.10', '62.30', '61.35', '', '61.98']), ...['Jan- 5', 'Jan-12', 'Jan-19', 'Jan-26', 'Feb- 2'].map((d) => week(`2026 ${d} to X`, ['60', '61', '62', '63', '64']))].join('');
+    const p = parseSeries({ type: 'eia-spot', series: 'RBRTE' }, [html], '2026-02-08');
+    expect(p.slice(0, 5)).toEqual([{ date: '2025-12-29', value: 63.1 }, { date: '2025-12-30', value: 62.3 }, { date: '2025-12-31', value: 61.35 }, { date: '2026-01-02', value: 61.98 }, { date: '2026-01-05', value: 60 }]);
+  });
+  it('Treasury: the ten-year of each day, not its neighbour', () => {
+    const xml = Array.from({ length: 25 }, (_, i) => `<m:properties><d:NEW_DATE m:type="Edm.DateTime">${day(i)}T00:00:00</d:NEW_DATE><d:BC_1YEAR m:type="Edm.Double">1</d:BC_1YEAR><d:BC_10YEAR m:type="Edm.Double">5.0${i % 10}</d:BC_10YEAR></m:properties>`).join('');
+    expect(parseSeries({ type: 'treasury', field: 'BC_10YEAR' }, [xml], TODAY).at(-1)).toEqual({ date: TODAY, value: 5 });
+    expect(seriesUrls({ type: 'treasury', field: 'BC_10YEAR' }, '2027-01-15')).toHaveLength(2);
+  });
+  it('refuses a source that stopped or gives a handful of days', () => {
+    expect(() => parseSeries(btc.source, [candles(1)], '2027-02-20')).toThrow(/ends on|only/);
+    expect(() => parseSeries(btc.source, ['<html>'], TODAY)).toThrow('not the expected format');
+  });
+  it('the change is one the page can say in Spanish, and the curve ends in the card’s figure', () => {
+    const jpy = readSeriesMappings().find((m) => m.econ === 'usd-jpy')!;
+    const card = seriesCard(jpy, [{ date: day(90), value: 157.6 }, { date: day(31), value: 159 }, { date: day(1), value: 161.8 }, { date: TODAY, value: 161.95 }], TODAY);
+    expect(card.value).toBe('¥162.0');
+    expect(card.series!.at(-1)!.value).toBe(162);
+    expect(figureEs(card.change)).toMatch(/^\+0\.1 % desde \d+ dic, \+1\.9 % en 30 días, \+2\.8 % en 90 días$/);
+  });
+  it('every mapped card belongs to a topic that exists', () => {
+    for (const m of readSeriesMappings()) expect(JSON.parse(readFileSync(`trackers/${m.tracker}/data/econ.json`, 'utf8')).map((r: { id: string }) => r.id), m.econ).toContain(m.econ);
+  });
+});
+
+it('the Fed range and Bank Rate from their own banks', () => {
+  expect(parseSource({ type: 'nyfed-target' }, '{"refRates":[{"effectiveDate":"2026-12-17","targetRateFrom":4.00,"targetRateTo":4.25}]}', TODAY)).toEqual({ value: 4.125, date: '2026-12-17', period: '2026-12-17' });
+  expect(parseSource({ type: 'boe-bank-rate' }, 'DATE,IUDBEDR\r\n16 Dec 2026,4\r\n17 Dec 2026,4\r\n', TODAY)).toEqual({ value: 4, date: '2026-12-17', period: '2026-12-17' });
+});
+
+it('restore: a feed’s figure goes back, a row of the agent’s own stays', () => {
+  const root = mkdtempSync(join(tmpdir(), 'fed-'));
+  const put = (f: string, v: unknown) => { mkdirSync(join(root, 'trackers/m/data'), { recursive: true }); writeFileSync(join(root, 'trackers/m/data', f), `${JSON.stringify(v, null, 2)}\n`); };
+  const git = (...a: string[]) => execFileSync('git', a, { cwd: root, stdio: 'pipe' });
+  put('kpis.json', [{ id: 'fed', value: '4%' }]); put('econ.json', [{ id: 'oil', value: '$93' }]);
+  git('init', '-q'); git('add', '-A'); git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'base');
+  put('kpis.json', [{ id: 'fed', value: '9%' }, { id: 'own', value: '1' }]);
+  const files = restoreFed(root, 'HEAD', [{ tracker: 'm', kpi: 'fed' } as Mapping], [{ tracker: 'm', econ: 'oil' } as SeriesMapping]);
+  expect(files).toEqual(['trackers/m/data/kpis.json']);
+  expect(JSON.parse(readFileSync(join(root, files[0]), 'utf8'))).toEqual([{ id: 'fed', value: '4%' }, { id: 'own', value: '1' }]);
+  rmSync(root, { recursive: true, force: true });
 });

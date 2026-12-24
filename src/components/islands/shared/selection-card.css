@@ -7,7 +7,9 @@
   pointer-events: auto;
   width: 320px;
   box-shadow: var(--shadow-panel);
-  overflow-y: auto;
+  /* Only the middle scrolls: the head and the buttons stay in sight. */
+  display: flex;
+  flex-direction: column;
   padding: 0.75rem 0.9rem 0.85rem;
   animation: fadeSlideIn 0.2s ease;
 }
@@ -23,6 +25,15 @@
   bottom: calc(var(--map-bar-h, 170px) + 12px);
   max-height: calc(100% - 130px - var(--map-bar-h, 170px));
   min-height: 0;
+}
+
+.sel-card-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* A low window (a laptop): under the filters there was room for one line of the
+   card. It takes their corner while something is selected. */
+@media (max-height: 880px) and (min-width: 769px) {
+  .sel-card--2d { max-height: calc(100% - 24px - var(--map-bar-h, 170px)); }
+  .map-container.has-selection .map-controls-overlay { visibility: hidden; }
 }
 
 /* Globe: right of the left tool rail. */
@@ -163,26 +174,34 @@ html[data-motion='still'] .sel-card { animation: none; }
   background: transparent;
   color: var(--text-primary);
   text-align: left;
-  font-size: var(--size-note);
+  font: 400 var(--size-note)/1.35 var(--font-text);
   cursor: pointer;
 }
 .sel-card-list button:hover,
 .sel-card-list button:focus-visible { background: var(--bg-card-hover); border-color: var(--border); }
-.sel-card-list-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-card-list-label { flex: 1; min-width: 0; line-height: 1.35; }
+.sel-card-part-h {
+  margin: 0 0 0.2rem;
+  font-size: var(--size-note);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
 .sel-card-list-date {
+  flex: none;
   font-size: var(--size-note);
   color: var(--text-secondary);
 }
 
 .sel-card-actions {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 6px 8px;
+  padding-top: 0.6rem;
 }
 
 .sel-card-link {
-  display: inline-block;
-  margin-top: 0.6rem;
   font-size: var(--size-control);
   color: var(--text-primary);
   text-underline-offset: 3px;
@@ -241,31 +260,14 @@ a.sel-card-also-title:focus-visible { text-decoration: underline; }
     right: 8px;
     width: auto;
     top: auto;
-    max-height: 46%;
+    max-height: 62%;
     border-radius: var(--radius-panel);
   }
   /* A list shows its rows: at 46 % the third was cut and nothing said so. */
   .sel-card--pile:not(.sel-card--sheet) { max-height: 64%; }
   .sel-card--2d { bottom: 8px; }
-  .sel-card--3d { position: fixed; bottom: 8px; max-height: 46vh; }
-  /* The phone map tab is short: keep the description to three lines and the
-     actions in view at the bottom of the scrolling card. */
-  .sel-card:not(.sel-card--sheet) .sel-card-body {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .sel-card:not(.sel-card--sheet) .sel-card-actions {
-    position: sticky;
-    bottom: -0.85rem;
-    margin: 0 -0.9rem -0.85rem;
-    padding: 0.5rem 0.9rem 0.6rem;
-    background: var(--panel-solid);
-  }
+  .sel-card--3d { position: fixed; bottom: 8px; max-height: 62vh; }
   .sel-card-actions .wb-pill { min-height: 28px; padding-inline: 0.6rem; font-size: var(--size-note); }
-  /* In a replay the card is for reading: the actions wait at its end. */
-  .sel-card:not(.sel-card--sheet):has(.replay-bar) .sel-card-actions { position: static; }
 }
 
 /* While something is selected, the other permanent labels step back so the

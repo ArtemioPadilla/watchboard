@@ -28,6 +28,9 @@ test.describe('Place dossier (E4)', () => {
     await expect(page.getByTestId('dossier-extract')).toContainText('West Asia');
     await expect(panel).toContainText(/Trackers|trackers/i);
     await expect(panel.locator('.dossier-list a.dossier-link').first()).toBeVisible();
+    // Over the filters, above the time bar, with its × in reach.
+    const [box, bar] = [(await panel.boundingBox())!, (await page.locator('.topic-map .utl-bar').boundingBox())!];
+    expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
 
     // "Nearby events" links: map points are not events, and every link built
     // as an event URL was a 404 (audit round 3, web #3). Each one now opens a
@@ -39,7 +42,7 @@ test.describe('Place dossier (E4)', () => {
       expect(res.status(), href).toBe(200);
     }
 
-    await page.keyboard.press('Escape');
+    await panel.locator('.dossier-close').click();
     await expect(panel).toHaveCount(0);
   });
 
@@ -60,6 +63,8 @@ test.describe('Place dossier (E4)', () => {
     await expect(panel).not.toContainText(/No tracker covers|No curated events/);
     deliver();
     await expect(panel.locator('.dossier-list a.dossier-link').first()).toBeVisible({ timeout: 30_000 });
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
   });
 
   test('a failing geocoder degrades honestly instead of hiding the panel', async ({ page }) => {

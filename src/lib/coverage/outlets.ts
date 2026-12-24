@@ -19,7 +19,7 @@
 import { z } from 'zod';
 import { fold } from './text';
 
-export const OWNERSHIP = ['state', 'public-broadcaster', 'private', 'nonprofit', 'unknown'] as const;
+export const OWNERSHIP = ['state', 'state-funded', 'public-broadcaster', 'private', 'nonprofit', 'unknown'] as const;
 export type Ownership = (typeof OWNERSHIP)[number];
 
 export const LEANS = ['far-left', 'left', 'centre-left', 'centre', 'centre-right', 'right', 'far-right'] as const;
@@ -139,7 +139,25 @@ export function mergeRegistry(auto: OutletRecord[], overrides: OutletOverride[])
       byId.set(o.id, { domains: [], names: [nameKey(o.name)], country: null, language: null, ownership: 'unknown', wikidata: null, lean: null, ...fields, name: o.name, id: o.id, origin: 'override' } as OutletRecord);
     }
   }
-  return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
+  return onePerOutlet([...byId.values()]).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * Two records of one outlet become one: the same Wikidata item (BBC under
+ * bbc.com and bbc.co.uk), or the same name when one of them was never
+ * matched (ABC News under abcnews.com, counted as "another outlet" beside
+ * ABC News). A person's edit wins, then the matched record.
+ */
+export function onePerOutlet(records: OutletRecord[]): OutletRecord[] {
+  const rank = (r: OutletRecord): number => (r.origin === 'override' ? 0 : r.wikidata ? 1 : 2);
+  const out: OutletRecord[] = [];
+  for (const r of [...records].sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id))) {
+    const same = out.find((o) => (r.wikidata ? o.wikidata === r.wikidata : nameKey(o.name) === nameKey(r.name)));
+    if (!same) { out.push({ ...r }); continue; }
+    same.domains = [...new Set([...same.domains, ...r.domains])];
+    same.names = [...new Set([...same.names, ...r.names])];
+  }
+  return out;
 }
 
 /**

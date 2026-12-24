@@ -27,8 +27,10 @@ describe('heroStatus', () => {
     expect(s.reasons).toHaveLength(2);
   });
   it('is fresh within the lag, and undated without provenance or a dated subtitle', () => {
-    expect(heroStatus('t', { heroSubtitle: 'As of Dec 15', provenance: { generatedAt: '2026-12-15' } }, '2026-12-19', today).stale).toBe(false);
-    expect(heroStatus('t', { heroSubtitle: 'No dates' }, '2026-12-19', today)).toMatchObject({ stale: false, undated: true });
+    expect(heroStatus('t', { heroSubtitle: 'As of Dec 16', provenance: { generatedAt: '2026-12-16' } }, '2026-12-19', today).stale).toBe(false);
+    expect(heroStatus('t', { heroSubtitle: 'No dates' }, '2026-10-19', today)).toMatchObject({ stale: false, undated: true });
+    // Undated above this month's news is behind too (Pakistan opened with a bombing of May).
+    expect(heroStatus('t', { heroSubtitle: 'No dates' }, '2026-12-19', today)).toMatchObject({ stale: true, undated: true });
   });
 });
 

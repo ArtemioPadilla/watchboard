@@ -8,8 +8,9 @@
  *                        link card; then the linked article, once, for its
  *                        meta and body; picture from the article, else the
  *                        card's or the post's own picture, never the avatar;
- *   - aggregator link → not opened (an undocumented Google News resolver is
- *                        an owner decision): the feed's title and description;
+ *   - aggregator link → the outlet's own page, looked up by its headline in
+ *                        the outlet's sitemap (scripts/lib/find-original.ts);
+ *                        not found: the feed's title and description;
  *   - any other page  → og:/article: meta and the first ~1,500 body characters.
  * Every picture passes `imageGate()` and a probe of its first bytes (image,
  * at least 200×100, scripts/lib/image-probe.ts); otherwise the source has none.
@@ -44,12 +45,16 @@ import {
   type SourceRead,
 } from '../lib/source-text.js';
 import { findCorroborators, renderCorroborators, type PoolItem } from '../lib/corroboration.js';
+import { splitOutletSuffix } from '../lib/alert-format.js';
+import { findOriginal, hostsOfOutlet, sitemapGetter } from '../lib/find-original.js';
+import { loadOutletIndex } from '../../src/lib/coverage/coverage-node.js';
+import { lookupOutlet } from '../../src/lib/coverage/outlets.js';
 import { hostOf } from '../../src/lib/source-tiers.js';
 
 export const MAX_SOURCES = 6;
 const FETCH_TIMEOUT_MS = 10_000;
 const HTML_MAX_BYTES = 800_000;
-const UA = 'Mozilla/5.0 (compatible; WatchboardBot/1.0; +https://watchboard.dev/methodology/)';
+export const UA = 'Mozilla/5.0 (compatible; WatchboardBot/1.0; +https://watchboard.dev/methodology/)';
 
 type Obj = Record<string, unknown>;
 
@@ -57,6 +62,8 @@ export interface Deps {
   fetchJson: (url: string) => Promise<{ status: number; json: unknown }>;
   fetchHtml: (url: string) => Promise<{ status: number; html: string; finalUrl: string }>;
   probe: (url: string) => Promise<{ ok: boolean; reason?: string }>;
+  /** The outlet's page for a headline an aggregator carries, or null. */
+  original?: (headline: string, hosts: readonly string[], day: string | undefined) => Promise<{ url: string } | null>;
 }
 
 async function readCapped(res: Response, max: number): Promise<string> {
@@ -82,7 +89,18 @@ async function readCapped(res: Response, max: number): Promise<string> {
   return new TextDecoder('utf-8', { fatal: false }).decode(buf);
 }
 
+const getSitemap = sitemapGetter(FETCH_TIMEOUT_MS);
+
+/** Where the outlet of an aggregator item publishes: the feed says, else its name does. */
+function outletHosts(feed: PoolItem): string[] {
+  const { outlet } = splitOutletSuffix(feed.title);
+  const said = hostOf(feed.outletUrl);
+  const known = outlet ? hostsOfOutlet(outlet, (n) => lookupOutlet(loadOutletIndex(), { name: n })?.domains ?? []) : [];
+  return [...new Set([...(said ? [said] : []), ...known])];
+}
+
 export const realDeps: Deps = {
+  original: (headline, hosts, day) => findOriginal(headline, hosts, getSitemap, { around: day }),
   async fetchJson(url) {
     const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     const text = await res.text();
@@ -135,6 +153,11 @@ export async function readSource(url: string, feed: PoolItem | undefined, deps: 
   const kind = sourceKindOf(url);
   const feedSummary = feed?.summary ? cleanText(feed.summary) : undefined;
   if (kind === 'aggregator') {
+    const found = feed?.title ? await deps.original?.(splitOutletSuffix(cleanText(feed.title)).headline, outletHosts(feed), feed.timestamp?.slice(0, 10)).catch(() => null) : null;
+    if (found) {
+      const page = await readSource(found.url, undefined, deps);
+      if (page.ok) return { ...page, url, linkedUrl: found.url, original: true, feedSummary, publishedAt: page.publishedAt ?? feed?.timestamp };
+    }
     return { url, kind, ok: !!(feed?.title || feedSummary), title: feed?.title ? cleanText(feed.title) : undefined, feedSummary, publishedAt: feed?.timestamp, image: null };
   }
   if (kind === 'bluesky') {

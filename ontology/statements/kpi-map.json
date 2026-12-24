@@ -5,6 +5,11 @@
     { "tracker": "japan", "kpiId": "boj-policy-rate", "subject": "local:bank-of-japan", "property": "policyRate" },
     { "tracker": "global-recession-risk", "kpiId": "boj-policy-rate", "subject": "local:bank-of-japan", "property": "policyRate" },
     { "tracker": "global-recession-risk", "kpiId": "fed-funds-rate", "subject": "Q53536", "property": "policyRate" },
-    { "tracker": "united-states", "kpiId": "federal-funds-rate", "subject": "Q53536", "property": "policyRate" }
+    { "tracker": "united-states", "kpiId": "federal-funds-rate", "subject": "Q53536", "property": "policyRate" },
+    { "tracker": "markets", "kpiId": "fed-rate", "subject": "Q53536", "property": "policyRate" },
+    { "tracker": "markets", "kpiId": "ecb-rate", "subject": "Q8901", "property": "policyRate" },
+    { "tracker": "markets", "kpiId": "boe-rate", "subject": "local:bank-of-england", "property": "policyRate" },
+    { "tracker": "markets", "kpiId": "boj-rate", "subject": "local:bank-of-japan", "property": "policyRate" },
+    { "tracker": "markets", "kpiId": "banxico-rate", "subject": "local:banxico", "property": "policyRate" }
   ]
 }

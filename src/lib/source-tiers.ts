@@ -15,7 +15,13 @@
  *     (governments, militaries, courts, central banks, UN and other
  *     intergovernmental bodies). No other domain can be tier 1.
  *   - Aggregators (Google News, Yahoo, MSN, AllAfrica...) are fixed at tier 4:
- *     they are where a story was found, not who reported it.
+ *     they are where a story was found, not who reported it. One exception
+ *     (2026-12-24): a Google News link whose source name says which outlet
+ *     published the item gets that outlet's tier, as story coverage and the
+ *     alerts already did. The links of outlets whose own feed we cannot read
+ *     (every Israeli one) all came through Google News, so their stories read
+ *     "tier 4, unverified" beside Al Jazeera's at tier 2. A page nobody
+ *     opened is a matter for event-verification.ts, the same for all.
  *   - Social platforms and wikis are tier 4. One exception: a Bluesky post
  *     by an account whose handle is a listed outlet's or official domain
  *     (`bsky.app/profile/reuters.com/...`) is that outlet speaking — Bluesky
@@ -66,7 +72,7 @@ export interface SourceClassification {
 export const TIER_SCALE: Readonly<Record<Tier, string>> = {
   1: 'Official / primary: a government, military, court, central bank, UN agency or other intergovernmental body speaking for itself, on its own domain.',
   2: 'Major outlet: a news organisation reporting the story itself (Reuters, AP, BBC, Al Jazeera, Le Monde...). A news outlet is never tier 1, whoever it quotes.',
-  3: 'Institutional: think tanks, NGOs, research groups and universities (CSIS, ISW, HRW, Amnesty...).',
+  3: 'Other outlets and institutions: news sites this table does not list, think tanks, NGOs, research groups and universities (CSIS, ISW, HRW, Amnesty...).',
   4: 'Unverified: aggregators (Google News, Yahoo, MSN, AllAfrica...), social media, wikis, blogs and anything unattributed.',
 };
 
@@ -96,6 +102,26 @@ export const AGGREGATOR_HOSTS: readonly string[] = [
   'archive.ph',
   'archive.org',
 ];
+
+/** What a source name adds around the outlet when the link is Google News's. */
+const VIA_GOOGLE = /\s*\(?\b(?:via|from|on) Google News\b[^)]*\)?\s*/i;
+const GOOGLE_WRAP = /^Google News\s*\((?:citing|relaying|link to|via|aggregated)?\s*(.*?)\s*\)?$/i;
+const ITEM_WORD = /\s*(?:,\s*original not resolved)?\s*\b(?:listing|report|item|exclusive|headline|feed|figures|aggregat\w*|aggregator|original not resolved)\b.*$/i;
+
+/**
+ * The outlet a source name gives for a Google News link: "Haaretz (via Google
+ * News)", "Google News (Arab News listing)". Null when it names none ("Google
+ * News (aggregated headline)", "Google News (multiple outlets)") and when it
+ * does not say Google News: a bare "Reuters" on such a link hides that nobody
+ * opened Reuters' page.
+ */
+export function outletBehindGoogleNews(name: unknown): string | null {
+  if (typeof name !== 'string' || !/\bgoogle news\b/i.test(name)) return null;
+  const wrapped = GOOGLE_WRAP.exec(name.trim());
+  const bare = (wrapped ? wrapped[1].replace(ITEM_WORD, '') : name.replace(VIA_GOOGLE, ' ')).split(/,\s+(?:citing|quoting)\b/i)[0].trim();
+  if (!/\p{L}{2}/u.test(bare) || /\b(?:google news|aggregat\w*|multiple|several|various|outlets|headline)\b/i.test(bare)) return null;
+  return bare;
+}
 
 /** Name fragments that mark an aggregator when there is no URL to go by. */
 export const AGGREGATOR_NAME_PATTERNS: readonly RegExp[] = [
@@ -211,6 +237,52 @@ export interface MajorOutlet {
   /** Lowercased names the outlet appears under in `source.name`. */
   aliases: readonly string[];
 }
+
+export interface StateAgency {
+  name: string;
+  hosts: readonly string[];
+  /** ISO country of the government that owns, runs or mainly funds it. */
+  country: string;
+  /** Paid by the government, not run by it as its agency. */
+  funded?: true;
+  /** How the event's text names that government or its country. */
+  own: RegExp;
+}
+
+/**
+ * News outlets a government owns, runs or mainly pays for. They are outlets
+ * like any other about the rest of the world; about their own government they
+ * repeat it, so they are not a second, independent voice (audit h1b 32: "2
+ * independent publishers: Ukrinform and Kyiv Independent" on what Zelensky
+ * said). The test is the same for every country: who pays, not what it says.
+ * Public broadcasters with editorial independence in law (BBC, DW, NPR, NHK)
+ * are not here. Ownership with its basis: ontology/outlets/overrides.json.
+ */
+export const STATE_AGENCIES: readonly StateAgency[] = [
+  { name: 'TASS', hosts: ['tass.com', 'tass.ru'], country: 'RU', own: /\b(?:Russia\w*|Kremlin|Putin|Moscow|Lavrov|Peskov)\b/ },
+  { name: 'RIA Novosti / Sputnik / RT', hosts: ['ria.ru', 'sputniknews.com', 'sputnikglobe.com', 'rt.com'], country: 'RU', own: /\b(?:Russia\w*|Kremlin|Putin|Moscow|Lavrov|Peskov)\b/ },
+  { name: 'Ukrinform', hosts: ['ukrinform.net', 'ukrinform.ua', 'ukrinform.com'], country: 'UA', own: /\b(?:Ukrain\w*|Zelensk\w*|Kyiv|Syrskyi|Sybiha|SBU)\b/ },
+  { name: 'Xinhua', hosts: ['xinhuanet.com', 'news.cn'], country: 'CN', own: /\b(?:China|Chinese|Beijing|Xi Jinping|PLA|Taiwan)\b/ },
+  { name: 'CGTN / Global Times / China Daily / CCTV', hosts: ['cgtn.com', 'globaltimes.cn', 'chinadaily.com.cn', 'cctv.com', 'people.cn'], country: 'CN', own: /\b(?:China|Chinese|Beijing|Xi Jinping|PLA|Taiwan)\b/ },
+  { name: 'IRNA', hosts: ['irna.ir'], country: 'IR', own: /\b(?:Iran\w*|Tehran|IRGC|Khamenei|Pezeshkian|Araghchi)\b/ },
+  { name: 'Press TV', hosts: ['presstv.ir', 'presstv.co.uk', 'presstv.com'], country: 'IR', own: /\b(?:Iran\w*|Tehran|IRGC|Khamenei|Pezeshkian|Araghchi)\b/ },
+  { name: 'Tasnim / Fars / Mehr', hosts: ['tasnimnews.com', 'tasnimnews.ir', 'farsnews.ir', 'mehrnews.com'], country: 'IR', own: /\b(?:Iran\w*|Tehran|IRGC|Khamenei|Pezeshkian|Araghchi)\b/ },
+  { name: 'Anadolu Agency', hosts: ['aa.com.tr'], country: 'TR', own: /\b(?:T(?:ü|u)rk\w*|Ankara|Erdo(?:ğ|g)an|Fidan)\b/ },
+  { name: 'TRT World', hosts: ['trtworld.com'], country: 'TR', own: /\b(?:T(?:ü|u)rk\w*|Ankara|Erdo(?:ğ|g)an|Fidan)\b/ },
+  { name: 'WAFA', hosts: ['wafa.ps'], country: 'PS', own: /\b(?:Palestin\w*|West Bank|Gaza|Abbas|Ramallah)\b/ },
+  { name: 'SANA', hosts: ['sana.sy'], country: 'SY', own: /\b(?:Syria\w*|Damascus|Sharaa)\b/ },
+  { name: 'SPA', hosts: ['spa.gov.sa'], country: 'SA', own: /\b(?:Saudi\w*|Riyadh|MBS|bin Salman)\b/ },
+  { name: 'Al Jazeera', hosts: ['aljazeera.com', 'aljazeera.net', 'aje.news'], country: 'QA', funded: true, own: /\b(?:Qatar\w*|Doha)\b/ },
+  { name: 'Al Arabiya', hosts: ['alarabiya.net'], country: 'SA', funded: true, own: /\b(?:Saudi\w*|Riyadh|bin Salman)\b/ },
+  { name: 'Radio Free Europe/Radio Liberty', hosts: ['rferl.org'], country: 'US', funded: true, own: /\b(?:U\.?S\.?(?!\w)|United States|American?|White House|Trump|Pentagon|Washington)\b/ },
+  { name: 'Voice of America', hosts: ['voanews.com'], country: 'US', own: /\b(?:U\.?S\.?(?!\w)|United States|American?|White House|Trump|Pentagon|Washington)\b/ },
+  { name: 'Associated Press of Pakistan', hosts: ['app.com.pk'], country: 'PK', own: /\b(?:Pakistan\w*|Islamabad|Sharif)\b/ },
+  { name: 'Bernama', hosts: ['bernama.com'], country: 'MY', own: /\b(?:Malaysia\w*|Kuala Lumpur|Anwar)\b/ },
+  { name: 'Ahram Online', hosts: ['ahram.org.eg'], country: 'EG', own: /\b(?:Egypt\w*|Cairo|Sisi)\b/ },
+  { name: 'KCNA', hosts: ['kcna.kp'], country: 'KP', own: /\b(?:North Korea\w*|DPRK|Pyongyang|Kim Jong)\b/ },
+  { name: 'teleSUR', hosts: ['telesurtv.net', 'telesurenglish.net'], country: 'VE', own: /\b(?:Venezuela\w*|Caracas|Maduro)\b/ },
+  { name: 'Prensa Latina / Granma', hosts: ['prensa-latina.cu', 'plenglish.com', 'granma.cu'], country: 'CU', own: /\b(?:Cuba\w*|Havana|D(?:í|i)az-Canel)\b/ },
+];
 
 /**
  * News outlets: tier 2, never tier 1. Since 2026-12-20 the list is also what
@@ -494,6 +566,29 @@ export function majorOutletForName(name: string): MajorOutlet | null {
   return MAJOR_OUTLETS.find((o) => o.aliases.includes(lead)) ?? null;
 }
 
+/** The host a source speaks from: the page's, a Bluesky account's own domain, or the outlet Google News names. */
+export function publisherHost(source: { name?: unknown; url?: unknown }): string | null {
+  const url = typeof source.url === 'string' ? source.url : null;
+  const host = hostOf(url);
+  if (host === 'news.google.com') {
+    const outlet = outletBehindGoogleNews(source.name);
+    return (outlet && majorOutletForName(outlet)?.hosts[0]) || null;
+  }
+  if (host) return blueskyDomainHandle(url) ?? host;
+  return (typeof source.name === 'string' && majorOutletForName(source.name)?.hosts[0]) || null;
+}
+
+/** The government behind the outlet, when one owns, runs or mainly funds it. */
+export function stateAgencyOf(source: { name?: unknown; url?: unknown }): StateAgency | null {
+  const host = publisherHost(source);
+  return (host && STATE_AGENCIES.find((a) => a.hosts.some((d) => hostMatches(host, d)))) || null;
+}
+
+/** Is this a state outlet telling what concerns its own government? */
+export function speaksForItself(source: { name?: unknown; url?: unknown }, text: string): boolean {
+  return stateAgencyOf(source)?.own.test(text) ?? false;
+}
+
 /**
  * The handle of a `bsky.app/profile/<handle>/...` URL when it is a domain
  * handle (`reuters.com`), lowercased; null for any other URL and for
@@ -521,14 +616,20 @@ function rule(kind: SourceKind, bestTier: Tier, host: string | null, by: SourceC
 
 /**
  * Classify one source. The URL decides when there is one; the name is only
- * consulted without a URL (a "Reuters" label on a news.google.com link is an
- * aggregator link, whatever it is called).
+ * consulted without a URL, and on a Google News link, where it is the only
+ * record of who published.
  */
 export function classifySource(source: { name?: unknown; url?: unknown }): SourceClassification {
   const name = typeof source.name === 'string' ? source.name : '';
   const host = hostOf(typeof source.url === 'string' ? source.url : null);
 
   if (host) {
+    if (host === 'news.google.com') {
+      const outlet = outletBehindGoogleNews(name);
+      const own = outlet ? classifySource({ name: outlet }) : null;
+      if (outlet && own?.kind === 'major-outlet') return rule('major-outlet', 2, host, 'name', `${outlet}, as named by Google News: ${own.rule}`);
+      if (outlet && own?.kind === 'unknown') return rule('unknown', 3, host, 'name', `${outlet}, as named by Google News, is not a listed outlet: tier 3 at best`);
+    }
     if (isAggregatorHost(host)) return rule('aggregator', 4, host, 'host', `${host} is an aggregator: tier 4 until the original outlet's URL is cited`);
     if (inList(host, REFERENCE_HOSTS)) return rule('reference', 4, host, 'host', `${host} is a wiki: tier 4`);
     if (inList(host, SOCIAL_HOSTS)) {
@@ -599,9 +700,11 @@ export function renderTierTableForPrompt(): string {
     `- Tier 2 — ${TIER_SCALE[2]} Only the listed outlets are tier 2: ${MAJOR_OUTLETS.map((o) => o.hosts[0]).join(', ')}.`,
     `- Tier 3 — ${TIER_SCALE[3]} Any news site or domain NOT listed above is also tier 3 at best, however well known it seems.`,
     `- Tier 4 — ${TIER_SCALE[4]}`,
-    `- Aggregator domains, always tier 4: ${AGGREGATOR_HOSTS.filter((h) => h !== 'google.com').join(', ')}. Open the article and cite the original outlet's own URL instead; if you cannot, the source stays tier 4 and does not support an event on its own.`,
+    `- Aggregator domains, always tier 4: ${AGGREGATOR_HOSTS.filter((h) => h !== 'google.com').join(', ')}. Open the article and cite the original outlet's own URL instead (search its headline on the outlet's site).`,
+    '- Google News only: when you cannot find the original, name the source "<Outlet> (via Google News)", with the outlet the item names, and give it that outlet\'s tier (listed: 2; unlisted: 3). Without an outlet it stays tier 4.',
     `- Social and wiki domains, always tier 4: ${[...SOCIAL_HOSTS.slice(0, 10), ...REFERENCE_HOSTS.slice(0, 2)].join(', ')} and similar.`,
     '- One exception: a Bluesky post by an account whose handle is a listed outlet\'s or official domain (bsky.app/profile/reuters.com/..., bsky.app/profile/apnews.com/...) is that outlet speaking: give it the outlet\'s tier (Reuters, AP, Al Jazeera: tier 2). Any other Bluesky account (*.bsky.social, unlisted domains) is tier 4.',
+    `- State outlets (${STATE_AGENCIES.map((a) => a.name.split(' / ')[0]).join(', ')}...) are not an independent source for what concerns their own government: find another outlet for it.`,
     '- `tier` is the tier of the page you cite (its URL), not of whoever that page quotes: Reuters quoting the Pentagon is tier 2.',
   ];
   return lines.join('\n');

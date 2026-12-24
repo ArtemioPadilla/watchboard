@@ -494,7 +494,7 @@ jobs:
         run: |
           if [ -f /tmp/hero/hero-stale.txt ] && grep -qxF "$SLUG" /tmp/hero/hero-stale.txt; then
             cat > /tmp/hero-line.txt <<'TXT'
-          HERO IS BEHIND: heroHeadline and heroSubtitle in data/meta.json are more than 7 days
+          HERO IS BEHIND: heroHeadline and heroSubtitle in data/meta.json are more than 3 days
           behind this tracker's newest events. This run, rewrite BOTH together so they describe the
           current state from the newest events (the ones you add or the ones already filed), and set
           meta.json provenance as META below says. Also read data/political.json: when an event shows
@@ -779,7 +779,9 @@ jobs:
               trackers alike), and then set "provenance": { "method": "llm", "model": "claude",
               "generatedAt": "${{ steps.ctx.outputs.now }}", "pipeline": "update-data" } on meta.json.
             - heroHeadline is written in sentence case ("NATO members raise defence spending"),
-              never in capitals, whatever the one it replaces looks like.
+              never in capitals, whatever the one it replaces looks like, and says who did
+              what to whom ("Russian strikes kill seven", not "Strikes kill seven"). A count in
+              it is the count in heroSubtitle, of the same day.
             - heroSubtitle opens the page: at most 420 characters and 3 sentences for a reader
               who has not followed the story (what is happening, with its date, and what led to
               it or is pending). Not a list of everything this run found.
@@ -826,8 +828,8 @@ jobs:
               "mixed", "unknown". Never free text like "airstrike".
             - map-lines `launched` and `intercepted` are numbers, not booleans; `status` is
               "hit" | "intercepted" | "partial" | "unknown".
-            - claims.json `status`, if present: "confirmed" | "contested" | "unverifiable" |
-              "retracted".
+            - claims.json `status`: "confirmed" | "contested" | "resolved" | "unsupported" |
+              "unverifiable" | "retracted".
             Read back every file you wrote and confirm it is valid JSON.
 
             FINAL REPORT (your structured output — the workflow checks it against git and
@@ -1150,6 +1152,20 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/fix-event-lint.ts --since "$(date -u -d '-3 days' +%F)" || echo "::warning::fix-event-lint failed; the linter below still reports what it would have fixed"
 
+      - name: Cite the original pages
+        # The last three days' events that still cite a Google News link or a
+        # Bluesky post: the outlet's own article, from its sitemap or the
+        # post's card (scripts/settle-original-links.ts, no model). What the
+        # hourly scan could not find is tried again here. Never fails.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          timeout 120 npx tsx scripts/ci/state-branch.ts pull light-scan --optional || echo "::warning::light-scan state not pulled; headlines come from the events"
+          npx tsx scripts/settle-original-links.ts --budget 300
+
       - name: Settle source tiers
         # Every source at the tier the fixed table gives it: a news outlet
         # filed at tier 1, an aggregator link above 4, Reuters' own Bluesky
@@ -1189,6 +1205,13 @@ jobs:
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         continue-on-error: true
         run: npx tsx scripts/ontology/ingest-accept.ts --pipeline nightly
+
+      - name: Keep the figures of the data feeds
+        # markets takes every figure from public data feeds (scripts/kpi-data);
+        # an agent's edit to one goes back. Before the dated statements, which
+        # may set a rate a feed has not published yet.
+        continue-on-error: true
+        run: npx tsx scripts/kpi-data/cli.ts restore --base HEAD
 
       - name: Record dated statements
         # Plan phase 6 (scripts/ontology/statements-write.ts, the only writer
@@ -1249,6 +1272,25 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: npx tsx scripts/settle-why.ts --base HEAD
+
+      - name: Settle notes
+        # A note that announces a day two weeks gone loses that sentence, and
+        # the answer to a disputed question that became a log keeps the two a
+        # reader is shown (scripts/settle-notes.ts, no model). Before Zod.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-notes.ts
+
+      - name: Open every topic with its newest facts
+        # A topic whose opening text is more than three days behind its own
+        # events, or counts one thing twice, takes it from those events: the
+        # title and first sentences of the one most outlets carry
+        # (scripts/settle-heroes.ts, plan 2.8, no model). The nightly agents
+        # and the sections pass had their turn first; a topic nobody visited
+        # tonight is the case. Before Zod.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-heroes.ts
 
       - name: Check that a source names each date ahead
         # A new or changed row of upcoming.json stays only if its page, or an
@@ -1455,6 +1497,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: npx tsx scripts/validate-tracker-data.ts --dates
+      - name: When each source came out
+        # `publishedAt` on the sources of the last days' events: from the feeds
+        # the light scan read (pulled above), else from the page or post, never
+        # from the agent (scripts/settle-published.ts, no model). A new event
+        # without a day goes out when its own source names it.
+        continue-on-error: true
+        timeout-minutes: 4
+        run: npx tsx scripts/settle-published.ts --base HEAD --budget-seconds 150
 
       - name: Lint new events
         id: lint_events

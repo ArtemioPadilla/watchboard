@@ -4,5 +4,5 @@
  * brought the whole validator (26 KB) before the first picture.
  */
 export const VIEW_STATE_KEYS = [
-  'lat', 'lon', 'alt', 'zoom', 'heading', 'pitch', 'layers', 'event', 'from', 'date', 'tracker', 'sel',
+  'lat', 'lon', 'alt', 'zoom', 'heading', 'pitch', 'layers', 'event', 'from', 'date', 'tracker', 'sel', 'hide',
 ] as const;

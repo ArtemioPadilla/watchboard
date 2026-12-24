@@ -1015,6 +1015,15 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/ontology/ingest-accept.ts --pipeline hourly-scan --tracker "$TRACKER"
 
+      # An event cites the outlet's page, not the Google News link or the
+      # Bluesky post where its headline was found (no model; needs the triage
+      # log's headlines, pulled by "Read the sources").
+      - name: Cite the original pages
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: npx tsx scripts/settle-original-links.ts --tracker "$TRACKER" --budget 150
+
       # Before the rules below, which read the tiers.
       - name: Settle source tiers
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
@@ -1031,6 +1040,12 @@ jobs:
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
         continue-on-error: true
         run: npx tsx scripts/ci/settle-new-events.ts --tracker "$TRACKER" --out /tmp/merged-events.json
+
+      - name: Keep the figures of the data feeds
+        # scripts/kpi-data/cli.ts restore: markets' figures are the feeds'.
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        run: npx tsx scripts/kpi-data/cli.ts restore --base HEAD
 
       - name: Record dated statements
         # Plan phase 6: the agent's `statements`, checked against its events
@@ -1060,6 +1075,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
+
+      - name: When each source came out
+        # The feed item's or the page's own time, never the agent's
+        # (scripts/settle-published.ts); a new event without a day goes out
+        # when its own source names it. After the pull: the light scan's log
+        # holds the time of most feed items.
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: npx tsx scripts/settle-published.ts --base HEAD --tracker "$TRACKER" --candidates /tmp/hourly-candidates.json --budget-seconds 45
 
       - name: Lint new events
         # The checks Zod cannot make (AI-03 / AI-05, scripts/lint-new-events.ts):
@@ -1209,6 +1234,13 @@ jobs:
         # (scripts/lib/death-rows.ts). Rows already published are reported.
         continue-on-error: true
         run: npx tsx scripts/settle-casualty-rows.ts --base HEAD --tracker "$TRACKER"
+
+      # Notes that announce a day long gone, answers that became a log
+      # (scripts/settle-notes.ts, no model). Before the validation.
+      - name: Settle notes
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        run: npx tsx scripts/settle-notes.ts --tracker "$TRACKER"
 
       - name: Validate modified JSON
         id: validate-json

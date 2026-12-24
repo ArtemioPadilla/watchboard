@@ -35,6 +35,8 @@ const { first, rest } = fold(econ.map((e) => ({
         {group.map((e) => {
           const svgPoints = e.series && e.seriesSource ? generateSparkline(e.series.map((p) => p.value), 200, 50) : null;
           const date = dataDate(e.lastUpdated, locale);
+          // The curve already names and links who publishes the figure.
+          const own = !!svgPoints && e.source.startsWith(e.seriesSource!.name);
           return (
             <div class="econ-card">
               <h3 class="econ-label" lang={e.name.lang}>{e.name.text}</h3>
@@ -47,12 +49,12 @@ const { first, rest } = fold(econ.map((e) => ({
                     <polyline points={svgPoints} />
                   </svg>
                   <figcaption>
-                    <span class="econ-curve-ends"><span>{e.series![0].value} · {seriesDateLabel(e.series![0].date, locale)}</span><span>{e.series!.at(-1)!.value} · {seriesDateLabel(e.series!.at(-1)!.date, locale)}</span></span>
+                    <span class="econ-curve-ends"><span>{e.series![0].value.toLocaleString(locale === 'es' ? 'es-MX' : locale, { maximumFractionDigits: 6 })} · {seriesDateLabel(e.series![0].date, locale)}</span><span>{e.series!.at(-1)!.value.toLocaleString(locale === 'es' ? 'es-MX' : locale, { maximumFractionDigits: 6 })} · {seriesDateLabel(e.series!.at(-1)!.date, locale)}</span></span>
                     <a href={e.seriesSource!.url} rel="noopener nofollow" target="_blank">{e.seriesSource!.name}</a>
                   </figcaption>
                 </figure>
               )}
-              <div class="econ-source"><FigureSource row={e} locale={locale} />{date && <Fragment> · <span class:list={['row-date', { old: isOldRow(e.lastUpdated, now, live) }]}>{tf('data.asOf', locale, { date })}</span></Fragment>}</div>
+              <div class="econ-source">{!own && <FigureSource row={e} locale={locale} />}{date && <Fragment>{!own && ' · '}<span class:list={['row-date', { old: isOldRow(e.lastUpdated, now, live) }]}>{tf('data.asOf', locale, { date })}</span></Fragment>}</div>
             </div>
           );
         })}

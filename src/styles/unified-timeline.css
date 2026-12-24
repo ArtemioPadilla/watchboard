@@ -39,6 +39,8 @@
 /* ── Controls row ── */
 .utl-controls {
   display: flex;
+  /* The dates take a line of their own before they are cut. */
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   margin-bottom: 8px;
@@ -157,6 +159,8 @@
   top: 0;
   width: 100%;
   height: 24px;
+  /* One colour: colours are the categories of the map above. */
+  fill: var(--text-secondary);
   /* A baseline under the bars: a quiet stretch still reads as time. */
   border-bottom: 1px solid var(--border-light);
 }
@@ -177,8 +181,12 @@
   border: solid var(--text-secondary);
   border-width: 0 1px;
   background: var(--fill-soft);
-  pointer-events: none;
 }
+/* Dragged by its middle: it lies under the bars, which keep their tooltips. */
+.utl-hist-window.is-movable { cursor: grab; }
+.utl-hist-window.is-movable:active { cursor: grabbing; }
+.utl-hist-bars { pointer-events: none; }
+.utl-hist-bars rect { pointer-events: auto; cursor: inherit; }
 
 .utl-hist-mark {
   position: absolute;
@@ -413,31 +421,6 @@
   width: 10px !important;
   height: 10px !important;
   background: var(--accent-amber) !important;
-}
-
-/* ── Event type legend row ── */
-.utl-legend {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px 14px;
-  margin-top: 4px;
-  flex-wrap: wrap;
-}
-
-.utl-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-/* The colour is on the dot, the text stays readable on every theme. */
-.utl-legend-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex: none;
 }
 
 /* ══════════════════════════════════════════════

@@ -91,6 +91,21 @@ describe('followThreads', () => {
     expect(isOpen({ end: '2026-12-01' }, `2026-12-${2 + OPEN_DAYS}`)).toBe(false);
   });
 
+  it('one matter under two names is one story, and the newer address leads to it (audit h3b 23)', () => {
+    const war = [
+      ev('ukraine-war', 'p', '2026-12-11', 'Trump says Putin agreed to holiday ceasefires'), ev('ukraine', 'q', '2026-12-14', 'Russia confirms three holiday ceasefires'),
+      ev('ukraine-war', 'r', '2026-12-23', 'Christmas truce begins across the front'), ev('ukraine', 's', '2026-12-24', 'Zelensky asks to extend the Christmas truce'),
+    ];
+    const two = indexEvents([...noise, ...war]);
+    const story = (id: string, anchor: string[], events: string[], foundOn: string): ThreadRecord => ({ id, anchor, phrase: anchor.join(' '), title: { en: id, es: id }, intro: { en: 'x', es: 'x' }, trackers: ['ukraine', 'ukraine-war'], start: '2026-12-11', end: '2026-12-24', events, foundOn });
+    const out = followThreads(two, [
+      story('christmas-truce', ['christma', 'truce'], ['ukraine-war/r', 'ukraine/s'], '2026-12-24'),
+      story('holiday-ceasefires', ['holiday', 'ceasefire'], ['ukraine-war/p', 'ukraine/q', 'ukraine/s'], '2026-12-15'),
+    ], '2026-12-24');
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ id: 'holiday-ceasefires', aliases: ['christmas-truce'], events: ['ukraine-war/p', 'ukraine/q', 'ukraine-war/r', 'ukraine/s'] });
+  });
+
   it('an event that no longer exists leaves the story', () => {
     expect(followThreads(ix, [{ ...named, events: [...named.events, 'pakistan/gone'] }], at)[0].events).toEqual(found.events);
   });

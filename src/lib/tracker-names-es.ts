@@ -75,6 +75,7 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'lebanon-war-2026': 'Guerra en Líbano 2026',
   'lebanon': 'Líbano',
   'libya-conflict': 'Conflicto en Libia',
+  'markets': 'Mercados',
   'mecca-defense-pact': 'Pacto de La Meca',
   'mencho-cjng': 'Crisis del CJNG',
   'mexico-us-conflict': 'Guerras México-EE. UU.',

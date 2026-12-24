@@ -59,11 +59,14 @@ const fingerprint = (e: Record<string, unknown>): string => JSON.stringify(FINGE
 /** The events of the changed event files that are new or changed against `base`. */
 export function touchedEvents(root: string, base: string, tracker?: string): Touched {
   const out: Touched = { keys: new Set(), removed: new Set(), trackers: new Set() };
-  for (const file of changedEventFiles(root, base)) {
+  for (const file of changedEventFiles(root, base, { deleted: true })) {
     const m = file.match(EVENT_FILE)!;
     if (tracker && m[1] !== tracker) continue;
-    let current;
-    try { current = eventsOfFile(JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')), file); } catch { continue; } // the JSON gate reports it
+    // A day whose only event was joined or moved leaves no file: all of it is gone.
+    let current: ReturnType<typeof eventsOfFile> = [];
+    if (fs.existsSync(path.join(root, file))) {
+      try { current = eventsOfFile(JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')), file); } catch { continue; } // the JSON gate reports it
+    }
     const before = new Map<string, string>();
     const baseText = readAtRef(root, base, file);
     if (baseText) {

@@ -11,6 +11,7 @@ export interface TopicNow {
   name: string;
   nameEs?: string;
   icon?: string;
+  /** What `day` is the day of: its newest event, or its opening text when it has none. */
   headline?: string;
   headlineEs?: string;
   /** YYYY-MM-DD of its newest event, or of its last update. */

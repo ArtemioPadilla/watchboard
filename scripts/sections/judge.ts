@@ -31,7 +31,7 @@ export interface HeroContext {
   closed: boolean;
   now: { headline: string; subtitle: string };
   events: HeroEvent[];
-  figures: { label: string; value: string; asOf: string }[];
+  figures: { label: string; value: string; source: string; checkedOn: string }[];
 }
 export interface RawHero { tracker?: unknown; headlineEvent?: unknown; subtitle?: unknown; headlineEs?: unknown; subtitleEs?: unknown }
 export interface JudgedHero { slug: string; headline: string; subtitle: string; es?: { headline: string; subtitle: string } }
@@ -39,7 +39,7 @@ export interface JudgedHero { slug: string; headline: string; subtitle: string; 
 const clean = (s: unknown): string => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : '');
 
 export const heroCorpus = (c: HeroContext): string =>
-  [c.name, c.about, ...(c.mode === 'condense' || c.closed ? [c.now.headline, c.now.subtitle] : []), ...c.events.map((e) => `${e.date} ${e.title}. ${e.detail}`), ...c.figures.map((f) => `${f.label}: ${f.value} (${f.asOf})`)].join('\n');
+  [c.name, c.about, ...(c.mode === 'condense' || c.closed ? [c.now.headline, c.now.subtitle] : []), ...c.events.map((e) => `${e.date} ${e.title}. ${e.detail}`), ...c.figures.map((f) => `${f.label}: ${f.value} (${f.source})`)].join('\n');
 
 export function judgeHero(c: HeroContext, raw: RawHero | undefined, today: string, maxLag: number): { hero?: JudgedHero; reason?: string; spanish?: string } {
   if (!raw) return { reason: 'the session wrote nothing for it' };

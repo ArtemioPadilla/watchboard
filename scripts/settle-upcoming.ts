@@ -23,7 +23,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { sourceOrigin } from '../src/lib/event-verification';
 import { UPCOMING_TITLE_MAX, UpcomingSchema, type UpcomingItem } from '../src/lib/schemas';
-import { classifySource } from '../src/lib/source-tiers';
+import { classifySource, isAggregatorHost, hostOf } from '../src/lib/source-tiers';
 import { lastDay } from '../src/lib/upcoming';
 import { englishProblem, spanishProblem } from './edition/judge';
 import { namesDate } from './lib/date-named';
@@ -55,7 +55,7 @@ function rowsOf(text: string | null): Raw[] | null {
 function sourced(row: UpcomingItem): UpcomingItem | string {
   const sources = row.sources.flatMap((s) => {
     const c = classifySource(s);
-    return c.kind === 'aggregator' ? [] : [{ ...s, tier: Math.max(s.tier, c.bestTier) as 1 | 2 | 3 | 4 }];
+    return isAggregatorHost(hostOf(s.url) ?? '') ? [] : [{ ...s, tier: Math.max(s.tier, c.bestTier) as 1 | 2 | 3 | 4 }];
   });
   const origins = new Set(sources.filter((s) => s.tier <= 3).map((s) => sourceOrigin(s)));
   if (!sources.some((s) => s.tier <= 2) && origins.size < 2) return 'no tier 1-2 source and no two independent ones';
@@ -80,8 +80,9 @@ export async function judgeRow(raw: Raw, o: { today: string; read: Fetcher; ownE
   };
   // The topic's own events first; a page only when they do not say it all.
   let problem = missing();
+  const endUnsaid = (): boolean => !!row.until && !namesDate(grounds, row.until);
   for (const s of row.sources) {
-    if (!problem) break;
+    if (!problem && !endUnsaid()) break;
     try {
       const p = await o.read(s.url);
       if (p.status < 200 || p.status >= 300 || !p.text) continue;

@@ -56,7 +56,7 @@ import { t, tf, type Locale } from '../../i18n/translations';
 import { dashboardDescription, dashboardFaqAnswers } from '../../lib/dashboard-seo';
 import { resolveMapProfile } from '../../lib/map-profile';
 import { localCategories, localText, topicName } from '../../lib/local-text';
-import { dateRow, datesAhead, TOPIC_DATES_SHOWN } from '../../lib/upcoming';
+import { dateRow, datesAhead, TOPIC_DATES_SHOWN, UPCOMING_TEXT } from '../../lib/upcoming';
 import { loadUpcoming } from '../../lib/upcoming-node';
 import { eventLink, spanishPagesOf } from '../../lib/event-link';
 import DateList from './DateList.astro';
@@ -149,7 +149,8 @@ const order = contents ? FRAME_ORDER[frame] : ['latest' as const, ...FRAME_ORDER
 const sections = topicSections({
   latest: flatEvents.length > 0,
   video: Boolean(video),
-  upcoming: dates.length > 0,
+  // An open topic with none says so: silence read as if nothing were due.
+  upcoming: dates.length > 0 || live,
   storylines: storylineRows.length > 0,
   map: uses('map'),
   figures: kpis.length > 0,
@@ -221,7 +222,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'upcoming': return (
           <section class="topic-section" id={SECTION_ANCHOR.upcoming} data-testid="topic-upcoming">
             <h2>{title.label}</h2>
-            <DateList rows={dates} shown={TOPIC_DATES_SHOWN} locale={locale} />
+            {dates.length > 0 ? <DateList rows={dates} shown={TOPIC_DATES_SHOWN} locale={locale} /> : <p>{UPCOMING_TEXT[locale].none}</p>}
           </section>
         );
         case 'storylines': return storyLocale && <TopicStorylines rows={storylineRows} title={title.label} locale={storyLocale} />;

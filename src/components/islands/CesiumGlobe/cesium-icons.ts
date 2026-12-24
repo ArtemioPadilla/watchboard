@@ -50,6 +50,7 @@ export function iconTypeForCategory(cat: string, family: CategoryFamily): IconTy
 
 import type { CategoryFamily } from '../../../lib/map-style';
 import { tierOutline } from '../../../lib/map-style';
+import { shapeMarkup } from '../../../lib/map-shapes';
 
 const iconCache = new Map<string, HTMLCanvasElement>();
 
@@ -330,23 +331,7 @@ function generateSvg(type: IconType, color?: string): string {
 // category without a drawing of its own used to get an empty canvas (no
 // default branch), so 94 % of points were invisible on the 3D globe. ──
 function svgFamily(family: CategoryFamily, c: string): string {
-  const o = 'stroke="white" stroke-width="2" stroke-linejoin="round"';
-  switch (family) {
-    case 'kinetic':
-      return svgWrap(`<polygon points="16,3 29,16 16,29 3,16" fill="${c}" ${o}/>`);
-    case 'front':
-      return svgWrap(`<polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="${c}" ${o}/>`);
-    case 'military':
-      return svgWrap(`<rect x="5" y="5" width="22" height="22" rx="2" fill="${c}" ${o}/>`);
-    case 'civilian':
-      return svgWrap(`<polygon points="16,4 29,27 3,27" fill="${c}" ${o}/>`);
-    case 'infrastructure':
-      return svgWrap(`<polygon points="16,3 28.5,12 24,27 8,27 3.5,12" fill="${c}" ${o}/>`);
-    case 'political':
-      return svgWrap(`<circle cx="16" cy="16" r="12" fill="${c}" ${o}/><circle cx="16" cy="16" r="4.5" fill="white"/>`);
-    default:
-      return svgWrap(`<circle cx="16" cy="16" r="11" fill="${c}" ${o}/>`);
-  }
+  return svgWrap(shapeMarkup(family, { fill: c, stroke: 'white', strokeWidth: 2 }));
 }
 
 // ── Strike: Diamond frame + crosshair reticle ──

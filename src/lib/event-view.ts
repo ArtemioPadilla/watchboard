@@ -14,6 +14,7 @@
 import { outletName } from './outlet-name';
 import type { Source, TimelineEvent } from './schemas';
 import { effectiveTier, READ_FAILURE, sourceOrigin } from './event-verification';
+import { classifySource, isAggregatorHost, hostOf, speaksForItself, stateAgencyOf } from './source-tiers';
 import { splitSentences } from './digest-text';
 import { STATIC_MAP_SIZE, viewFor, type StaticMapInput } from './tracker-static-map';
 import { encodeViewState } from './view-state';
@@ -33,7 +34,8 @@ export const EVENT_TEXT = {
     cite: 'Cite this page', copy: 'Copy', copied: 'Copied', media: 'Pictures and links', watch: 'Watch video', read: 'Read article',
     unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources',
     confidence: { high: 'high confidence', medium: 'medium confidence', low: 'low confidence' } as Record<string, string>,
-    tierName: ['', 'official', 'major outlet', 'institutional', 'unverified origin'],
+    tierName: ['', 'official', 'major outlet', 'another outlet', 'unverified origin'], institution: 'research body or NGO',
+    state: (c: string) => `state outlet (${c})`, stateFunded: (c: string) => `outlet funded by the government of ${c}`,
     covered: (n: number) => (n === 1 ? 'One other outlet reported the same story' : `${n} other outlets reported the same story`), coveredLink: 'see how each told it',
   },
   es: {
@@ -48,7 +50,8 @@ export const EVENT_TEXT = {
     cite: 'Citar esta página', copy: 'Copiar', copied: 'Copiado', media: 'Imágenes y enlaces', watch: 'Ver el video', read: 'Leer el artículo',
     unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes',
     confidence: { high: 'confianza alta', medium: 'confianza media', low: 'confianza baja' } as Record<string, string>,
-    tierName: ['', 'oficial', 'medio principal', 'institucional', 'origen sin verificar'],
+    tierName: ['', 'oficial', 'medio principal', 'otro medio', 'origen sin verificar'], institution: 'centro de estudios u ONG',
+    state: (c: string) => `medio del Estado (${c})`, stateFunded: (c: string) => `medio financiado por el gobierno (${c})`,
     covered: (n: number) => (n === 1 ? 'Otro medio contó la misma historia' : `Otros ${n} medios contaron la misma historia`), coveredLink: 'ver cómo la contó cada uno',
   },
 } as const;
@@ -68,70 +71,118 @@ const join = (names: string[], locale: EventLocale): string => {
   try { return new Intl.ListFormat(locale === 'es' ? 'es-MX' : 'en-US', { type: 'conjunction' }).format(names); } catch { return names.join(', '); }
 };
 
+type ViewSource = Pick<Source, 'name' | 'url' | 'tier'>;
+
 /**
  * How many independent publishers stand behind the event, in one sentence that
  * says when it is only one. A name without a page is no publisher a reader can
  * check: it is said apart and never counted (half of the history had only names).
  */
-export function sourcing(all: readonly Pick<Source, 'name' | 'url' | 'tier'>[], locale: EventLocale): Sourcing {
+export function sourcing(all: readonly ViewSource[], locale: EventLocale, text = ''): Sourcing {
   const linked = all.filter((s) => s.url);
-  if (linked.length === all.length) return byPublisher(linked, locale);
-  const named = byPublisher(all.filter((s) => !s.url), locale).publishers;
+  if (linked.length === all.length) return byPublisher(linked, locale, text);
+  const named = byPublisher(all.filter((s) => !s.url), locale, text).publishers;
   if (!linked.length) {
     const names = join(named.slice(0, 4).map((p) => p.name), locale);
     return { publishers: named, kind: 'unlinked', sentence: locale === 'en'
       ? `Recorded as the source: ${names}. No page is linked, so it cannot be checked from here.`
       : `Fuente registrada: ${names}. No hay enlace a ninguna página, así que desde aquí no se puede comprobar.` };
   }
-  const s = byPublisher(linked, locale);
+  const s = byPublisher(linked, locale, text);
   const rest = named.filter((n) => !s.publishers.some((p) => p.name === n.name));
   if (!rest.length) return s;
   const names = join(rest.slice(0, 4).map((p) => p.name), locale);
   return { ...s, sentence: `${s.sentence} ${locale === 'en' ? `Also named, without a link: ${names}.` : `También se nombran, sin enlace: ${names}.`}` };
 }
 
-function byPublisher(sources: readonly Pick<Source, 'name' | 'url' | 'tier'>[], locale: EventLocale): Sourcing {
+/** What a source is, in words: tier 3 is "another outlet" unless the table lists it as a research body or an NGO. */
+export function sourceWord(source: ViewSource, locale: EventLocale): string {
   const t = EVENT_TEXT[locale];
-  const byOrigin = new Map<string, { name: string; tier: number }>();
+  const state = stateAgencyOf(source);
+  if (state) {
+    const country = new Intl.DisplayNames([locale === 'es' ? 'es-MX' : 'en-US'], { type: 'region' }).of(state.country) ?? state.country;
+    return state.funded ? t.stateFunded(country) : t.state(country);
+  }
+  const tier = effectiveTier(source);
+  return tier === 3 && classifySource(source).kind === 'institutional' ? t.institution : t.tierName[tier];
+}
+
+/** How many of the outlets that carried the story are not among the sources already cited. */
+export function otherOutlets(items: readonly { name: string; url: string | null; via?: string }[], sources: readonly ViewSource[]): number {
+  const cited = new Set(sources.map((s) => sourceOrigin(s) ?? s.name));
+  const names = new Set(sources.map((s) => outletName(s.name).toLowerCase()));
+  return new Set(items
+    .filter((i) => !names.has(i.name.toLowerCase()))
+    .map((i) => sourceOrigin(i.via ? { name: `${i.name} (via Google News)`, url: i.url } : i) ?? i.name)
+    .filter((o) => !cited.has(o))).size;
+}
+
+/** The publishers among some sources. `text` is what the event says: a state outlet on its own government is that government speaking, not a publisher more. */
+function byPublisher(sources: readonly ViewSource[], locale: EventLocale, text: string): Sourcing {
+  const byOrigin = new Map<string, { name: string; tier: number; word: string; own: boolean }>();
   for (const s of sources) {
     const origin = sourceOrigin(s) ?? s.name;
     const tier = effectiveTier(s);
     const had = byOrigin.get(origin);
-    if (!had) byOrigin.set(origin, { name: outletName(s.name), tier });
-    else if (tier < had.tier) had.tier = tier;
+    if (!had) byOrigin.set(origin, { name: outletName(s.name), tier, word: sourceWord(s, locale), own: speaksForItself(s, text) });
+    else if (tier < had.tier) Object.assign(had, { tier, word: sourceWord(s, locale) });
   }
-  const publishers = [...byOrigin.values()].sort((a, b) => a.tier - b.tier);
-  const sound = publishers.filter((p) => p.tier <= 3);
+  const all = [...byOrigin.values()].sort((a, b) => Number(a.own) - Number(b.own) || a.tier - b.tier);
+  const publishers = all.map(({ name, tier }) => ({ name, tier }));
+  const sound = all.filter((p) => p.tier <= 3 && !p.own);
+  const own = all.filter((p) => p.tier <= 3 && p.own);
   const en = locale === 'en';
-  if (!publishers.length) return { publishers, kind: 'none', sentence: en ? 'No source is recorded for this event.' : 'Este evento no tiene ninguna fuente registrada.' };
+  const state = !own.length ? '' : en
+    ? ` ${join(own.map((p) => p.name), locale)} ${own.length === 1 ? 'belongs to or is paid by' : 'belong to or are paid by'} a government this is about, so ${own.length === 1 ? 'it does' : 'they do'} not count as independent.`
+    : ` ${join(own.map((p) => p.name), locale)} ${own.length === 1 ? 'pertenece a un gobierno del que habla la nota, o vive de él: no cuenta' : 'pertenecen a un gobierno del que habla la nota, o viven de él: no cuentan'} como fuente independiente.`;
+  if (!all.length) return { publishers, kind: 'none', sentence: en ? 'No source is recorded for this event.' : 'Este evento no tiene ninguna fuente registrada.' };
+  if (!sound.length && own.length) return { publishers, kind: 'weak', sentence: (en ? 'No independent source is cited.' : 'No se cita ninguna fuente independiente.') + state };
   if (!sound.length) {
     const names = join(publishers.slice(0, 3).map((p) => p.name), locale);
     return { publishers, kind: 'weak', sentence: en
       ? `The only origin on record is ${names}: a post or an aggregator (tier 4). Take it as unconfirmed.`
       : `El único origen registrado es ${names}: una publicación o un agregador (nivel 4). Tómalo como no confirmado.` };
   }
-  if (publishers.length === 1) {
-    const [p] = publishers;
+  if (all.length === 1) {
+    const [p] = sound;
     return { publishers, kind: 'one', sentence: en
-      ? `This rests on a single source: ${p.name} (tier ${p.tier}, ${t.tierName[p.tier]}). No second one is cited.`
-      : `Esto descansa en una sola fuente: ${p.name} (nivel ${p.tier}, ${t.tierName[p.tier]}). No se cita una segunda.` };
+      ? `Only one source is cited: ${p.name} (tier ${p.tier}, ${p.word}).`
+      : `Solo se cita una fuente: ${p.name} (nivel ${p.tier}, ${p.word}).` };
   }
   if (sound.length === 1) {
-    return { publishers, kind: 'one', sentence: en
-      ? `One publisher stands behind this: ${sound[0].name} (tier ${sound[0].tier}). The rest are posts or aggregators (tier 4).`
-      : `Un solo medio respalda esto: ${sound[0].name} (nivel ${sound[0].tier}). Lo demás son publicaciones o agregadores (nivel 4).` };
+    const posts = all.length > 1 + own.length;
+    return { publishers, kind: 'one', sentence: (en
+      ? `One publisher stands behind this: ${sound[0].name} (tier ${sound[0].tier}).${posts ? ' The rest are posts or aggregators (tier 4).' : ''}`
+      : `Un solo medio respalda esto: ${sound[0].name} (nivel ${sound[0].tier}).${posts ? ' Lo demás son publicaciones o agregadores (nivel 4).' : ''}`) + state };
   }
   const names = join(sound.slice(0, 4).map((p) => p.name), locale);
   const rest = sound.length - 4;
-  return { publishers, kind: 'several', sentence: en
+  return { publishers, kind: 'several', sentence: (en
     ? `${sound.length} independent publishers are cited: ${names}${rest > 0 ? ` and ${rest} more` : ''}.`
-    : `Se citan ${sound.length} fuentes independientes: ${names}${rest > 0 ? ` y ${rest} más` : ''}.` };
+    : `Se citan ${sound.length} fuentes independientes: ${names}${rest > 0 ? ` y ${rest} más` : ''}.`) + state };
 }
 
-/** What the claim is, when the pipeline recorded it: an official's word, or accounts that differ. */
+/**
+ * When every link is an aggregator's, the only day on record is the one the
+ * item was published: 175 of the 1,258 events of a month, and three of four
+ * read by hand had happened earlier.
+ */
+export function dateNote(sources: readonly ViewSource[], locale: EventLocale): string | undefined {
+  if (!sources.length || !sources.every((s) => isAggregatorHost(hostOf(s.url) ?? ''))) return undefined;
+  return locale === 'es'
+    ? 'La fecha es la del día en que se publicó la nota; el hecho pudo ocurrir antes.'
+    : 'The date is the day the report was published; it may have happened earlier.';
+}
+
+/**
+ * What the claim is, when the pipeline recorded it. `official_claim` is set
+ * for anything that rests on one outlet's report too, so the sentence names
+ * no authority: it read "It is what an official says" above "authorities have
+ * not confirmed it".
+ */
 export function claimKind(event: Pick<TimelineEvent, 'eventConfidence'>, locale: EventLocale): string | undefined {
   const en = locale === 'en';
-  if (event.eventConfidence === 'official_claim') return en ? 'It is what an official says, not something independently confirmed.' : 'Es lo que afirma una autoridad, no algo confirmado de forma independiente.';
+  if (event.eventConfidence === 'official_claim') return en ? 'It is what the cited source says, not something independently confirmed.' : 'Es lo que dice la fuente citada, no algo confirmado de forma independiente.';
   if (event.eventConfidence === 'disputed') return en ? 'The parties give different accounts of it.' : 'Las partes dan versiones distintas.';
   return undefined;
 }

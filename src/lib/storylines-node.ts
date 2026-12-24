@@ -51,7 +51,7 @@ function found(): Found {
     const steps = threadSteps(own);
     if (steps.length < MIN_STEPS) continue;
     const end = own.reduce((d, e) => (e.date > d ? e.date : d), '');
-    const story: Storyline = { id: t.id, title: t.title, intro: t.intro, trackers: byCount(own), start: steps[0][0].date, end, open: isOpen({ end }, today), steps };
+    const story: Storyline = { id: t.id, ...(t.aliases?.length ? { aliases: t.aliases } : {}), title: t.title, intro: t.intro, trackers: byCount(own), start: steps[0][0].date, end, open: isOpen({ end }, today), steps };
     all.push(story);
     steps.forEach((step, i) => step.forEach((e) => { const k = key(e.tracker, e.id); if (!byEvent.has(k)) byEvent.set(k, { story, n: i + 1 }); }));
   }
@@ -68,6 +68,9 @@ function byCount(events: readonly StorylineEvent[]): string[] {
 
 /** Every story with a page, the latest first. */
 export const storylines = (): Storyline[] => found().all;
+/** One page per story, and one more for each address it had before (`/storylines/{id}/`, `/es/hilos/{id}/`). */
+export const storylinePaths = (): { params: { id: string }; props: { story: Storyline } }[] =>
+  found().all.flatMap((story) => [story.id, ...(story.aliases ?? [])].map((id) => ({ params: { id }, props: { story } })));
 /** The story an event is a step of, and which step. */
 export const storylineOf = (tracker: string, id: string): { story: Storyline; n: number } | undefined => found().byEvent.get(key(tracker, id));
 export const storylinesOfTopic = (slug: string): Storyline[] => found().all.filter((s) => s.trackers.includes(slug));

@@ -14,7 +14,7 @@ export type EditionLocale = 'en' | 'es';
 
 export interface TrackerInfo { name: string; icon?: string }
 /** An event as the site has it now: the day of its page, whether there is one in Spanish too and, when it has one large enough, its picture. */
-export interface EventInfo { day: string; es?: true; image?: { src: string; credit?: string } }
+export interface EventInfo { day: string; es?: true; /** When its first source came out (published-at.ts). */ published?: string; image?: { src: string; credit?: string } }
 
 export interface EditionDeps {
   basePath: string;
@@ -39,6 +39,7 @@ export interface StoryView {
   image?: { src: string; credit?: string };
   sources: { name: string; url: string; tier: number }[];
   outlets: string;
+  published?: string;
   /** The event's page in English, when the headline of a Spanish edition cannot go to one in Spanish. */
   eventHref?: string;
   /** The storyline its event is a step of (plan 5.2). */
@@ -146,6 +147,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
       ...(image ? { image } : {}),
       sources: s.sources,
       outlets: es ? `${s.outlets} medios la publicaron` : `${s.outlets} outlets carried it`,
+      ...(deps.event(s.tracker, s.eventId)?.published ? { published: deps.event(s.tracker, s.eventId)!.published } : {}),
       ...(es && !page && englishHref(s.tracker, s.eventId) ? { eventHref: englishHref(s.tracker, s.eventId)! } : {}),
       ...(storyline ? { storyline } : {}),
       alsoIn: (s.alsoIn ?? []).slice(0, 2).map((a) => ({ name: name(a.tracker), href: eventHref(a.tracker, a.eventId) ?? dashboard(a.tracker) })),

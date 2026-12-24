@@ -14,6 +14,8 @@
  *   imf              IMF DataMapper (WEO), a given year (projections included)
  *   eurostat         Eurostat dissemination API, JSON-stat, latest period
  *   unhcr            UNHCR Refugee Data Finder population API, latest year
+ *   nyfed-target     New York Fed, the FOMC target range in force (mid-point)
+ *   boe-bank-rate    Bank of England database, Bank Rate by day, CSV
  *   usgs-count       USGS earthquake catalogue, count over the last N days
  *
  * Not here, because they need a key: FRED, EIA, ACLED, Banxico SIE (its API
@@ -29,6 +31,8 @@ export type SourceSpec =
   | { type: 'imf'; indicator: string; country: string; year: number }
   | { type: 'eurostat'; dataset: string; filters: Record<string, string> }
   | { type: 'unhcr'; coo: string; coa?: string; fields: string[] }
+  | { type: 'nyfed-target' }
+  | { type: 'boe-bank-rate' }
   | { type: 'usgs-count'; days: number; minMagnitude: number };
 
 export interface Observation {
@@ -76,6 +80,7 @@ export function parseCsv(text: string): Array<Record<string, string>> {
   return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const isoDate = (s: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(s);
 
 /** The latest row dated on or before `today` (a central bank publishes a change before it takes effect). */
@@ -117,6 +122,12 @@ export function sourceUrl(s: SourceSpec, today: string): string {
       const year = Number(today.slice(0, 4));
       return `https://api.unhcr.org/population/v1/population/?limit=20&yearFrom=${year - 3}&yearTo=${year}&coo=${enc(s.coo)}${s.coa ? `&coa=${enc(s.coa)}` : ''}&cf_type=ISO`;
     }
+    case 'nyfed-target':
+      return 'https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json';
+    case 'boe-bank-rate': {
+      const [y, m, d] = today.split('-');
+      return `https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/${Number(y) - 1}&Dateto=${d}/${MONTHS[Number(m) - 1]}/${y}&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N`;
+    }
     case 'usgs-count': {
       const from = new Date(Date.parse(`${today}T00:00:00Z`) - s.days * 86_400_000).toISOString().slice(0, 10);
       return `https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=${from}&endtime=${today}&minmagnitude=${s.minMagnitude}`;
@@ -143,6 +154,10 @@ export function publicUrl(s: SourceSpec, today: string): string {
       return `https://ec.europa.eu/eurostat/databrowser/view/${enc(s.dataset)}/default/table`;
     case 'unhcr':
       return 'https://www.unhcr.org/refugee-statistics/';
+    case 'nyfed-target':
+      return 'https://www.newyorkfed.org/markets/reference-rates/effr';
+    case 'boe-bank-rate':
+      return 'https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate';
     case 'frankfurter':
     case 'usgs-count':
       return sourceUrl(s, today);
@@ -203,6 +218,18 @@ export function parseSource(s: SourceSpec, body: string, today: string): Observa
       // The current year's rows are UNHCR's mid-year figures.
       const mid = year >= Number(today.slice(0, 4));
       return { value, date: mid ? `${year}-06-30` : `${year}-12-31`, period: mid ? `mid-${year}` : `end-${year}` };
+    }
+    case 'nyfed-target': {
+      const r = (json() as { refRates?: Array<{ effectiveDate?: string; targetRateFrom?: number; targetRateTo?: number }> }).refRates?.[0];
+      if (!r?.effectiveDate || typeof r.targetRateFrom !== 'number' || typeof r.targetRateTo !== 'number') throw new SourceError('no target range');
+      return { value: (r.targetRateFrom + r.targetRateTo) / 2, date: r.effectiveDate, period: r.effectiveDate };
+    }
+    case 'boe-bank-rate': {
+      const row = parseCsv(body).filter((r) => r.IUDBEDR).at(-1);
+      const [d, m, y] = row?.DATE.split(' ') ?? [];
+      const date = `${y}-${String(MONTHS.indexOf(m) + 1).padStart(2, '0')}-${d?.padStart(2, '0')}`;
+      if (!row || !isoDate(date) || date > today) throw new SourceError('no Bank Rate');
+      return { value: Number(row.IUDBEDR), date, period: date };
     }
     case 'usgs-count': {
       const n = Number(body.trim());

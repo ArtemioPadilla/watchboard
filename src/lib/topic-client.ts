@@ -31,6 +31,21 @@ export function sectionInView(tops: readonly { id: string; top: number }[], line
   return current;
 }
 
+/**
+ * Whether the address still names the section the reader has just left. A
+ * browser that threw the page away opens it again at that name: back from a
+ * news story read at the top, the reader landed on the map they had passed.
+ */
+export function leftBehind(hash: string, from: string | null, to: string | null): boolean {
+  return !!hash && from !== to && topicTarget(hash) === from;
+}
+
+/** Back, forward and reload: the browser puts the reader where they were. */
+export function browserRestores(win: Window): boolean {
+  const nav = win.performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  return nav?.type === 'back_forward' || nav?.type === 'reload';
+}
+
 /** Closer than this to where they were going, the reader is there. */
 const NEAR = 8;
 
@@ -157,7 +172,7 @@ export function installTopicPage(doc: Document, win: Window): void {
   };
   const map = doc.getElementById(SECTION_ANCHOR.map);
   if (win.location.hash) goTo(win.location.hash);
-  else if (map && isMapAddress(win.location)) { map.scrollIntoView({ behavior: 'instant' }); settle(map); }
+  else if (map && !browserRestores(win) && isMapAddress(win.location)) { map.scrollIntoView({ behavior: 'instant' }); settle(map); }
   win.addEventListener('hashchange', () => goTo(win.location.hash));
 
   const bar = doc.querySelector<HTMLElement>('[data-topic-bar]');
@@ -166,11 +181,16 @@ export function installTopicPage(doc: Document, win: Window): void {
   // The bar has them in the order of the page.
   const sections = [...links.keys()].map((id) => doc.getElementById(id)).filter((e): e is HTMLElement => !!e);
   let shown: string | null = null;
+  /** The address while in that section. */
+  let named = '';
   let queued = false;
   const mark = () => {
     queued = false;
     const id = sectionInView(sections.map((e) => ({ id: e.id, top: e.getBoundingClientRect().top })), bar.offsetHeight + win.innerHeight * 0.25);
-    if (id === shown) return;
+    if (id === shown) { named = win.location.hash; return; }
+    // Not one just pressed: its own scroll has not begun.
+    if (win.location.hash === named && leftBehind(named, shown, id)) win.history.replaceState(win.history.state, '', win.location.pathname + win.location.search);
+    named = win.location.hash;
     if (shown) links.get(shown)?.removeAttribute('aria-current');
     shown = id;
     const link = id ? links.get(id) : undefined;

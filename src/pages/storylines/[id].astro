@@ -3,10 +3,10 @@
 import type { GetStaticPaths } from 'astro';
 import StorylinePage from '../../components/static/StorylinePage.astro';
 import type { Storyline } from '../../lib/storylines';
-import { storylines } from '../../lib/storylines-node';
+import { storylinePaths } from '../../lib/storylines-node';
 
 type Props = { story: Storyline };
-export const getStaticPaths = (() => storylines().map((story) => ({ params: { id: story.id }, props: { story } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (() => storylinePaths()) satisfies GetStaticPaths;
 const { story } = Astro.props;
 ---
 <StorylinePage story={story} locale="en" />

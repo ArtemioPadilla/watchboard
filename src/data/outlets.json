@@ -77,15 +77,17 @@
     "aa.com.tr"
    ],
    "names": [
-    "anadolu agency"
+    "anadolu agency",
+    "anadolu ajansi",
+    "anadolu ajans"
    ],
    "country": "TR",
    "language": "tr",
    "ownership": "state",
-   "ownershipBasis": "instance of: state-owned enterprise",
+   "ownershipBasis": "state-run news agency of Turkey",
    "wikidata": "Q477436",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override"
   },
   {
    "id": "aawsat.com",
@@ -192,17 +194,20 @@
    "id": "abcnews.com",
    "name": "ABC News",
    "domains": [
-    "abcnews.com"
+    "abcnews.com",
+    "abcnews.go.com"
    ],
    "names": [
-    "abc news"
+    "abc news",
+    "breaking news latest news and videos"
    ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
+   "country": "US",
+   "language": "en",
+   "ownership": "private",
+   "wikidata": "Q287171",
    "lean": null,
-   "origin": "seen"
+   "origin": "override",
+   "ownershipBasis": "owned by: The Walt Disney Company"
   },
   {
    "id": "abna-english",
@@ -325,12 +330,13 @@
    "names": [
     "ahram online"
    ],
-   "country": null,
+   "country": "EG",
    "language": null,
-   "ownership": "unknown",
+   "ownership": "state",
    "wikidata": null,
    "lean": null,
-   "origin": "seen"
+   "origin": "override",
+   "ownershipBasis": "Al-Ahram, majority state-owned (National Press Authority of Egypt)"
   },
   {
    "id": "akp.gov.kh",
@@ -396,11 +402,11 @@
    ],
    "country": "SA",
    "language": null,
-   "ownership": "private",
-   "ownershipBasis": "owned by: business; MBC Group",
+   "ownership": "state-funded",
+   "ownershipBasis": "MBC Group, majority-owned by Saudi state entities",
    "wikidata": "Q310172",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override"
   },
   {
    "id": "aljazeera.com",
@@ -416,11 +422,11 @@
    ],
    "country": "QA",
    "language": null,
-   "ownership": "private",
-   "ownershipBasis": "owned by: business; Al Jazeera Media Network",
+   "ownership": "state-funded",
+   "ownershipBasis": "funded mainly by the government of Qatar (Al Jazeera Media Network, a private foundation for public benefit under Qatari law)",
    "wikidata": "Q13477",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override"
   },
   {
    "id": "ambito.com",
@@ -458,20 +464,6 @@
    "wikidata": "Q42970",
    "lean": null,
    "origin": "wikidata"
-  },
-  {
-   "id": "anadolu-ajans",
-   "name": "Anadolu Ajansı",
-   "domains": [],
-   "names": [
-    "anadolu ajans"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
   },
   {
    "id": "androidauthority.com",
@@ -641,10 +633,11 @@
    ],
    "country": "PK",
    "language": null,
-   "ownership": "unknown",
+   "ownership": "state",
    "wikidata": "Q4809229",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override",
+   "ownershipBasis": "government-operated news agency of Pakistan"
   },
   {
    "id": "appleinsider.com",
@@ -895,24 +888,6 @@
    "origin": "wikidata"
   },
   {
-   "id": "bbc.com",
-   "name": "BBC",
-   "domains": [
-    "bbc.com",
-    "bbc.co.uk"
-   ],
-   "names": [
-    "bbc"
-   ],
-   "country": "GB",
-   "language": null,
-   "ownership": "public-broadcaster",
-   "ownershipBasis": "instance of: public broadcaster",
-   "wikidata": "Q9531",
-   "lean": null,
-   "origin": "wikidata"
-  },
-  {
    "id": "benzinga.com",
    "name": "Benzinga",
    "domains": [
@@ -943,10 +918,11 @@
    ],
    "country": "MY",
    "language": null,
-   "ownership": "unknown",
+   "ownership": "state",
    "wikidata": "Q822202",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override",
+   "ownershipBasis": "national news agency under Malaysia's Ministry of Communications"
   },
   {
    "id": "biggo-finance",
@@ -1083,25 +1059,6 @@
    "origin": "wikidata"
   },
   {
-   "id": "breaking-news-latest-news-and-videos",
-   "name": "ABC News",
-   "domains": [
-    "abcnews.go.com",
-    "abcnews.com"
-   ],
-   "names": [
-    "breaking news latest news and videos",
-    "abc news"
-   ],
-   "country": "US",
-   "language": "en",
-   "ownership": "private",
-   "ownershipBasis": "owned by: The Walt Disney Company",
-   "wikidata": "Q287171",
-   "lean": null,
-   "origin": "override"
-  },
-  {
    "id": "brecorder.com",
    "name": "Business Recorder",
    "domains": [
@@ -1198,11 +1155,11 @@
    ],
    "country": "CA",
    "language": null,
-   "ownership": "private",
-   "ownershipBasis": "owned by: broadcaster; production company; Crown corporation; business; Canadian Broadcasting Corporation",
+   "ownership": "public-broadcaster",
+   "ownershipBasis": "Canadian Broadcasting Corporation, a Crown corporation",
    "wikidata": "Q5008982",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override"
   },
   {
    "id": "cbsnews.com",
@@ -2588,10 +2545,11 @@
    ],
    "country": "FR",
    "language": null,
-   "ownership": "unknown",
+   "ownership": "public-broadcaster",
    "wikidata": "Q30097304",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override",
+   "ownershipBasis": "France Médias Monde, French public broadcasting"
   },
   {
    "id": "freemalaysiatoday.com",
@@ -3115,24 +3073,6 @@
    ],
    "names": [
     "ibtimes co uk",
-    "international business times"
-   ],
-   "country": "US",
-   "language": "en",
-   "ownership": "private",
-   "ownershipBasis": "owned by: business; IBT Media",
-   "wikidata": "Q6510653",
-   "lean": null,
-   "origin": "wikidata"
-  },
-  {
-   "id": "ibtimes.com",
-   "name": "International Business Times",
-   "domains": [
-    "ibtimes.com",
-    "ibtimes.co.uk"
-   ],
-   "names": [
     "international business times"
    ],
    "country": "US",
@@ -4392,20 +4332,6 @@
    "origin": "wikidata"
   },
   {
-   "id": "motley-fool",
-   "name": "The Motley Fool",
-   "domains": [],
-   "names": [
-    "motley fool"
-   ],
-   "country": null,
-   "language": null,
-   "ownership": "unknown",
-   "wikidata": null,
-   "lean": null,
-   "origin": "seen"
-  },
-  {
    "id": "msnbc.com",
    "name": "MS NOW",
    "domains": [
@@ -5252,7 +5178,7 @@
   },
   {
    "id": "presstv.co.uk",
-   "name": "PressTV",
+   "name": "Press TV",
    "domains": [
     "presstv.co.uk"
    ],
@@ -5260,12 +5186,13 @@
     "presstv",
     "press tv"
    ],
-   "country": null,
+   "country": "IR",
    "language": null,
-   "ownership": "unknown",
+   "ownership": "state",
    "wikidata": null,
    "lean": null,
-   "origin": "seen"
+   "origin": "override",
+   "ownershipBasis": "channel of IRIB, Iran's state broadcaster"
   },
   {
    "id": "prnewswire.com",
@@ -5481,11 +5408,11 @@
    ],
    "country": "US",
    "language": null,
-   "ownership": "state",
-   "ownershipBasis": "instance of: state media",
+   "ownership": "state-funded",
+   "ownershipBasis": "private nonprofit corporation funded by a grant from the US Congress through USAGM",
    "wikidata": "Q485500",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override"
   },
   {
    "id": "rfi.fr",
@@ -5499,11 +5426,11 @@
    ],
    "country": "FR",
    "language": null,
-   "ownership": "state",
-   "ownershipBasis": "instance of: state-owned enterprise",
+   "ownership": "public-broadcaster",
+   "ownershipBasis": "France Médias Monde, French public broadcasting",
    "wikidata": "Q19912",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override"
   },
   {
    "id": "riotimesonline.com",
@@ -6058,12 +5985,13 @@
    "names": [
     "tass"
    ],
-   "country": null,
+   "country": "RU",
    "language": null,
-   "ownership": "unknown",
+   "ownership": "state",
    "wikidata": null,
    "lean": null,
-   "origin": "seen"
+   "origin": "override",
+   "ownershipBasis": "federal state unitary enterprise of Russia"
   },
   {
    "id": "techcrunch.com",
@@ -6623,11 +6551,11 @@
    ],
    "country": "TR",
    "language": null,
-   "ownership": "private",
-   "ownershipBasis": "owned by: public broadcaster; Turkish Radio and Television Corporation",
+   "ownership": "state",
+   "ownershipBasis": "channel of TRT, Turkey's state broadcaster",
    "wikidata": "Q6063045",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override"
   },
   {
    "id": "turkishminute.com",
@@ -6976,10 +6904,11 @@
    ],
    "country": "PS",
    "language": null,
-   "ownership": "unknown",
+   "ownership": "state",
    "wikidata": "Q2915969",
    "lean": null,
-   "origin": "wikidata"
+   "origin": "override",
+   "ownershipBasis": "official news agency of the Palestinian Authority"
   },
   {
    "id": "wana-news-agency",

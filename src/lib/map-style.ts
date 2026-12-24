@@ -136,23 +136,20 @@ function createCategoryIndex(categories: readonly MapCategoryDef[]): CategoryInd
 }
 
 /**
- * The categories a filter offers: the declared ones, then "Other" when some
- * item uses a category the tracker did not declare.
+ * The categories a filter offers: the declared ones that hold something (33
+ * were declared and empty on 2026-12-24: a button that does nothing), then
+ * "Other" when some item uses a category the tracker did not declare.
  */
 export function filterCategories(
   categories: readonly MapCategoryDef[] | undefined,
   usedIds: Iterable<string>,
   otherLabel: string,
 ): MapCategoryDef[] {
-  const declared = [...(categories ?? [])];
-  const known = new Set(declared.map(c => c.id));
-  for (const id of usedIds) {
-    if (!known.has(id)) {
-      declared.push({ id: OTHER_CATEGORY_ID, label: otherLabel, color: OTHER_CATEGORY_COLOR });
-      break;
-    }
-  }
-  return declared;
+  const used = new Set(usedIds);
+  const known = new Set((categories ?? []).map(c => c.id));
+  const offered = (categories ?? []).filter(c => used.has(c.id));
+  if ([...used].some(id => !known.has(id))) offered.push({ id: OTHER_CATEGORY_ID, label: otherLabel, color: OTHER_CATEGORY_COLOR });
+  return offered;
 }
 
 /** Category ids used by a tracker's map points and lines that it did not declare. */
@@ -168,7 +165,7 @@ export function undeclaredCategories(
   return missing;
 }
 
-// ── Event-type groups (timeline ticks, legend) ──
+// ── Event-type groups (the globe's phone list) ──
 
 /**
  * Colours of the event-type groups of ontology/event-types.json. The timeline
@@ -318,11 +315,11 @@ export function colorDistance(a: string, b: string): number {
 }
 
 /**
- * Below this ΔE two categories are hard to tell apart as 10 px dots on the
- * dark basemap. 12 flags one pair in the corpus (reforestation's mangrove
- * #16a085 and recovery #1abc9c, ΔE 11).
+ * Below this ΔE two categories are hard to tell apart as 10 px marks on the
+ * dark basemap. At 12 the pair #e74c3c / #c0392b (ΔE 12.3) passed in twenty
+ * topics, ukraine-war's strikes and front line among them.
  */
-export const MIN_CATEGORY_COLOR_DISTANCE = 12;
+export const MIN_CATEGORY_COLOR_DISTANCE = 15;
 
 /** Pairs of a tracker's categories whose colours look alike. */
 export function similarCategoryColors(

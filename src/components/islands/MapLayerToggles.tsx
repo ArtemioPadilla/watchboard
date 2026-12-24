@@ -64,6 +64,8 @@ interface Props {
   /** E5 layers (frontline / GDACS / static GeoJSON) offered on this tracker. */
   extraLayers?: { id: string; label: string; count: number; on: boolean; status: string; updatedAt: number | null; error?: string; snapshotDate?: string }[];
   onToggleExtraLayer?: (id: string) => void;
+  /** Set when a button outside already opened this column: the panel is open from the start and × calls this. */
+  onClose?: () => void;
 }
 
 // ────────────────────────────────────────────
@@ -71,7 +73,7 @@ interface Props {
 // ────────────────────────────────────────────
 
 
-export default function MapLayerToggles({ layers, onToggle, counts, onShareView, statuses = {}, scopedLayerIds, hiddenLayers, extraLayers = [], onToggleExtraLayer }: Props) {
+export default function MapLayerToggles({ layers, onToggle, counts, onShareView, statuses = {}, scopedLayerIds, hiddenLayers, extraLayers = [], onToggleExtraLayer, onClose }: Props) {
   const locale = useLocale();
   const visibleDefs = LAYER_DEFS.filter(def => {
     if (hiddenLayers?.has(def.key)) return false;
@@ -99,7 +101,7 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
 
   const activeCount = visibleDefs.filter(d => layers[d.key]).length + extraLayers.filter(l => l.on).length;
 
-  if (!expanded) {
+  if (!expanded && !onClose) {
     return (
       <button
         className="map-layers-toggle wb-pill wb-pill--over"
@@ -151,7 +153,7 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
         {onShareView && <ShareViewButton buildUrl={onShareView} compact className="map-layers-share" />}
         <button
           className="map-layers-close"
-          onClick={toggleExpanded}
+          onClick={onClose ?? toggleExpanded}
           aria-label={t('layers.closePanel', locale)}
           title={t('layers.closePanel', locale)}
         >

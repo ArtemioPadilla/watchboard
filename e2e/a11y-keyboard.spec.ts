@@ -131,7 +131,7 @@ test.describe('homepage tracker links and layout (audit 2026-12-19)', () => {
 test.describe('tracker map (A11Y-06)', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('base markers are named by their label, not by the ⬟ glyph', async ({ page }) => {
+  test('base markers are named by their label, not by their drawing', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
     // `#map`: the map loads as the reader comes near it, and how far down it is depends on the blocks above.
     await page.goto('./iran-conflict/#map', { waitUntil: 'load' });
@@ -139,8 +139,8 @@ test.describe('tracker map (A11Y-06)', () => {
     await expect(markers.first()).toBeAttached({ timeout: 60_000 });
     const names = await markers.evaluateAll((els) =>
       els.map((el) => ({
-        title: el.getAttribute('title') ?? '',
-        glyphHidden: el.querySelector('.base-marker-inner')?.getAttribute('aria-hidden') === 'true',
+        title: el.getAttribute('aria-label') ?? '',
+        glyphHidden: el.querySelector('svg')?.getAttribute('aria-hidden') === 'true',
       })),
     );
     for (const n of names) {

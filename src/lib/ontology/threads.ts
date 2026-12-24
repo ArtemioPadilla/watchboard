@@ -383,6 +383,8 @@ export const ThreadRecordSchema = z.object({
   namedOn: Day.optional(),
   /** The last day its `intro` knows of: a later event asks for a new one. */
   introAsOf: Day.optional(),
+  /** Addresses of stories that turned out to be this one: they lead here. */
+  aliases: z.array(z.string()).optional(),
   /** Not one story, and why. Kept so it is not proposed again. */
   dropped: z.string().optional(),
 });
@@ -423,6 +425,23 @@ function continuation(ix: ThreadIndex, r: ThreadRecord, asOf: string): string[] 
   }).map((i) => eventKey(ix.events[i]));
 }
 
+/** Two words for one thing: "the Christmas truce" and "the holiday ceasefires" were two stories of the same pause. */
+const SAME_WORD: Record<string, string> = { truce: 'ceasefire', armistice: 'ceasefire', christma: 'holiday', blast: 'explosion', bombing: 'attack', strike: 'attack', quake: 'earthquake', vote: 'election', summit: 'meeting' };
+const meaning = (anchor: readonly string[]): string => [...new Set(anchor.map((w) => SAME_WORD[w] ?? w))].sort().join(' ');
+
+/** The stories with one name in other words, the same topics and overlapping dates are one: the first found keeps its address. */
+function oneStoryEach(ix: ThreadIndex, records: ThreadRecord[]): ThreadRecord[] {
+  const out: ThreadRecord[] = [];
+  for (const r of [...records].sort((a, b) => a.foundOn.localeCompare(b.foundOn) || a.start.localeCompare(b.start))) {
+    const at = r.dropped ? -1 : out.findIndex((o) => !o.dropped && meaning(o.anchor) === meaning(r.anchor)
+      && r.trackers.every((t) => o.trackers.includes(t)) && r.start <= o.end && o.start <= r.end);
+    if (at < 0) { out.push(r); continue; }
+    const kept = { ...out[at], aliases: [...new Set([...(out[at].aliases ?? []), r.id, ...(r.aliases ?? [])])], ...(r.removed || out[at].removed ? { removed: (out[at].removed ?? []).filter((k) => !r.events.includes(k)) } : {}) };
+    out[at] = withEvents(ix, kept, [...out[at].events, ...r.events]) ?? out[at];
+  }
+  return out;
+}
+
 export function followThreads(ix: ThreadIndex, known: ThreadRecord[], asOf: string, { forget = true }: { forget?: boolean } = {}): ThreadRecord[] {
   const records = known.flatMap((r) => {
     if (r.dropped) return [r];
@@ -443,7 +462,7 @@ export function followThreads(ix: ThreadIndex, known: ThreadRecord[], asOf: stri
     ids.add(id);
     records.push({ id, anchor: t.anchor, phrase: t.phrase, trackers: t.trackers, start: t.start, end: t.end, events: t.events, foundOn: asOf });
   }
-  return records
+  return oneStoryEach(ix, records)
     .filter((r) => !forget || isNamed(r) || dayNum(asOf) - dayNum(r.end) <= UNNAMED_DAYS)
     .sort((a, b) => b.end.localeCompare(a.end) || a.id.localeCompare(b.id));
 }

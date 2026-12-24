@@ -74,6 +74,115 @@ test.describe('on a phone', () => {
   });
 });
 
+test('on a phone the full screen is as wide as the phone, and "More" cuts nothing', async ({ browser }) => {
+  const page = await (await browser.newContext({ ...PIXEL_7 })).newPage();
+  await openMap(page);
+  await page.locator('.topic-map-expand').click();
+  await page.locator('.topic-map-tools button').nth(1).click();
+  const width = page.viewportSize()!.width;
+  const box = (await page.locator('.topic-map.is-full').boundingBox())!;
+  expect([Math.round(box.x), Math.round(box.width)]).toEqual([0, width]);
+  for (const part of ['.topic-map-expand', '.utl-current-date', '.utl-event-badge', '.utl-play', '.topic-map .map-events-toggle']) {
+    const b = (await page.locator(part).first().boundingBox())!;
+    expect(b.x, part).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width, part).toBeLessThanOrEqual(width);
+  }
+  await page.context().close();
+});
+
+test.describe('a page at 200 % on a laptop', () => {
+  test.use({ viewport: { width: 683, height: 500 } });
+
+  test('has the zoom buttons, the chip in a corner and one button of layers', async ({ page }) => {
+    await openMap(page);
+    await page.locator('.topic-map-expand').click();
+    await expect(page.locator('.topic-map .leaflet-control-zoom-in')).toBeVisible();
+    const chip = (await page.getByTestId('map-offmap-chip').first().boundingBox())!;
+    expect(chip.x).toBeLessThan(20);
+    await page.locator('.topic-map-tools button').first().click();
+    await expect(page.locator('.topic-map .map-layers-toggle')).toHaveCount(0);
+    await expect(page.locator('.topic-map .map-layers-panel')).toHaveCount(1);
+    const column = (await page.locator('.topic-map .map-controls-overlay').boundingBox())!;
+    const bar = (await page.locator('.topic-map .utl-bar').boundingBox())!;
+    expect(column.y + column.height).toBeLessThanOrEqual(bar.y);
+    await page.locator('.topic-map .map-layers-close').click();
+    await expect(page.locator('.topic-map .map-controls-overlay')).toBeHidden();
+    // No page to scroll behind it: the wheel zooms at once.
+    await expect(page).not.toHaveURL(/zoom=/);
+    await page.mouse.move(400, 250);
+    await page.mouse.wheel(0, -300);
+    await expect(page).toHaveURL(/zoom=/);
+  });
+});
+
+test.describe('on a laptop', () => {
+  test.use({ viewport: { width: 1366, height: 768 } });
+
+  test('a filter turned off travels in the address', async ({ page }) => {
+    await openMap(page);
+    await page.locator('.map-filter[data-cat="strike"]').click();
+    await expect(page).toHaveURL(/[?&]hide=strike(&|#|$)/);
+    await page.reload({ waitUntil: 'load' });
+    await expect(page.locator('.map-filter[data-cat="strike"]')).toHaveAttribute('aria-pressed', 'false', { timeout: 60_000 });
+    await expect(page.locator('.map-filter[data-cat="ua-strike"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('the card keeps its buttons in sight and its text whole', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./sudan-conflict/?sel=p.dilling-south-kordofan#sec-map', { waitUntil: 'load' });
+    const card = page.locator('.topic-map .sel-card');
+    await expect(card).toBeVisible({ timeout: 60_000 });
+    const box = (await card.boundingBox())!;
+    for (const b of await card.locator('.sel-card-actions .wb-pill').all()) {
+      const r = (await b.boundingBox())!;
+      expect(r.y + r.height).toBeLessThanOrEqual(box.y + box.height);
+    }
+    expect(await card.locator('.sel-card-body').evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  });
+
+  test('the window drags by its middle, keeping its length', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./hormuz-food-security-crisis/?from=2026-10-07&date=2026-11-27#sec-map', { waitUntil: 'load' });
+    const win = page.locator('.topic-map .utl-hist-window');
+    await expect(win).toBeVisible({ timeout: 60_000 });
+    const from = (await win.boundingBox())!;
+    const [x, y] = [from.x + from.width / 2, from.y + 4];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    expect((await win.boundingBox())!.x).toBeCloseTo(from.x, 0);
+    await page.mouse.move(x - 100, y, { steps: 5 });
+    await page.mouse.up();
+    const to = (await win.boundingBox())!;
+    expect(from.x - to.x).toBeGreaterThan(90);
+    expect(from.x - to.x).toBeLessThan(110);
+    expect(to.width).toBeCloseTo(from.width, 0);
+  });
+
+  test('full screen and back keeps the country in the middle', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./colombia/?lat=4.6&lon=-74.1&zoom=5#sec-map', { waitUntil: 'load' });
+    await expect(page.locator('.topic-map .leaflet-interactive').first()).toBeVisible({ timeout: 60_000 });
+    const lat = () => Number(new URL(page.url()).searchParams.get('lat'));
+    const button = page.locator('.topic-map-expand');
+    for (let i = 0; i < 2; i++) {
+      await button.click();
+      await page.waitForTimeout(1200);
+      expect(Math.abs(lat() - 4.6)).toBeLessThan(0.5);
+    }
+    // The credit is words, not a flag.
+    await expect(page.locator('.topic-map .leaflet-control-attribution')).toContainText('Leaflet');
+    await expect(page.locator('.topic-map .leaflet-control-attribution svg')).toHaveCount(0);
+  });
+
+  test('back from a story, a page thrown away opens where it was read', async ({ page }) => {
+    await openMap(page);
+    await expect(page).toHaveURL(/#map$/);
+    await page.mouse.move(5, 400);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(page).not.toHaveURL(/#/);
+  });
+});
+
 test('full screen covers the page, keeps the focus inside and gives it back with Esc', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openMap(page);

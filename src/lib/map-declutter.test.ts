@@ -2,9 +2,36 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  boundsOf, clusterByPixels, contains, estimateLabelWidth, frameForPoints, FRAME_MAX_OUTSIDE,
+  boundsOf, clusterByPixels, contains, countSpot, IN_WINDOW_PRIORITY, estimateLabelWidth, frameForPoints, FRAME_MAX_OUTSIDE,
   labelBox, labelPriority, markerBox, placeLabels, worldPx, type LabelCandidate,
 } from './map-declutter';
+
+describe('what a marker counts', () => {
+  const win = { start: '2026-12-18', end: '2026-12-24' };
+  const inWindow = (p: { date: string }) => p.date >= win.start && p.date <= win.end;
+  const at = (id: string, date: string, tier = 3) => ({ id, date, tier, lat: 26.57, lon: 56.25 });
+  // Hormuz with "7 days" chosen: one spot, five places of the week over thirty from before.
+  const spot = [
+    ...Array.from({ length: 30 }, (_, i) => at(`old-${i}`, '2026-10-01', 1)),
+    ...['2026-12-23', '2026-12-23', '2026-12-22', '2026-12-20', '2026-12-19'].map((d, i) => at(`now-${i}`, d)),
+  ];
+
+  it('is what falls in the window, and the rest is listed apart', () => {
+    const { counted, earlier } = countSpot(spot, inWindow);
+    expect(counted.map(p => p.id)).toEqual(['now-0', 'now-1', 'now-2', 'now-3', 'now-4']);
+    expect(earlier).toHaveLength(30);
+  });
+  it('is everything when nothing falls in the window', () => {
+    expect(countSpot(spot.slice(0, 30), inWindow)).toEqual({ counted: spot.slice(0, 30), earlier: [] });
+  });
+  it('one marker holds the newest too, led by one of the window whatever its tier', () => {
+    const [only, ...others] = clusterByPixels(spot, 5, 10, p => labelPriority(p, '2026-12-23') + (inWindow(p) ? IN_WINDOW_PRIORITY : 0));
+    expect(others).toEqual([]);
+    expect(only.members).toHaveLength(35);
+    expect(only.id).toBe('now-0');
+    expect(labelPriority({ tier: 1, date: '2026-12-23', base: true }, '2026-12-23')).toBeLessThan(IN_WINDOW_PRIORITY);
+  });
+});
 
 describe('worldPx', () => {
   it('matches Leaflet’s projection at zoom 0', () => {

@@ -67,6 +67,14 @@ jobs:
         id: feeds
         run: npx tsx scripts/kpi-data/cli.ts update --files-out "$RUNNER_TEMP/kpi-feed-files.txt"
 
+      # The next days central banks decide and statistics come out, from the
+      # calendars their publishers keep, into the topics' upcoming.json
+      # (scripts/economic-calendar.ts, no model). One that cannot be read
+      # keeps the days it had.
+      - name: Read the economic calendars
+        continue-on-error: true
+        run: npx tsx scripts/economic-calendar.ts --files-out "$RUNNER_TEMP/kpi-feed-files.txt"
+
       # A figure of a closed period ("ADIZ Incursions (2022)") or of a story
       # that ended is not stale and asks for no check: marked `static` by the
       # rules of scripts/lib/kpi-static.ts, so the rotation below spends its

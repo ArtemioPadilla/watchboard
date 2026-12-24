@@ -50,7 +50,7 @@ import {
   STRONG_PENDING_SCORE,
   STRONG_PENDING_ALERT_HOURS,
   normalizeCandidate,
-  feedSummary,
+  feedSummary, outletUrl,
   parsePublishedAt,
   checkFreshness,
   withTimeout,
@@ -171,11 +171,12 @@ export function parseLightFeedItems(
     const stale = checkFreshness(ts, now);
     if (stale || !ts) { bump(skipped, stale ?? 'undated'); continue; }
     const summary = feedSummary(item.description ?? item.summary ?? item['media:description'], String(title));
+    const outlet = outletUrl(item.source);
     out.push(normalizeCandidate(
       { title: String(title), url: link, source: feed.source, timestamp: ts },
       null,
       'rss',
-      { sourceTier: feed.tier, ...(summary ? { summary } : {}) },
+      { sourceTier: feed.tier, ...(summary ? { summary } : {}), ...(outlet ? { outletUrl: outlet } : {}) },
     ));
   }
   return out;

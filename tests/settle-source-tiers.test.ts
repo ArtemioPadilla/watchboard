@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fixAll, fixSource, nameForResolved, offlineResolve, planFile, tierForResolved } from '../scripts/settle-source-tiers';
+import { fixAll, fixSource, nameForResolved, offlineResolve, planCasualties, planFile, tierForResolved } from '../scripts/settle-source-tiers';
 import { scanAll, strictFailures } from '../scripts/check-source-tiers';
 import { classifySource } from '../src/lib/source-tiers';
 
@@ -80,6 +80,19 @@ describe('tierForResolved / nameForResolved', () => {
     expect(nameForResolved('Defense Analysis (via Google News)', 'https://defense.example/x')).toBe('Defense Analysis');
     expect(nameForResolved('Google News', 'https://defense.example/x')).toBe('defense.example');
     expect(nameForResolved('Kyiv Post', 'https://www.kyivpost.com/x')).toBe('Kyiv Post');
+  });
+});
+
+describe('Google News items and casualty rows', () => {
+  it('lifts an item to the tier of the outlet it names', () => {
+    expect(fixSource({ name: 'The Jerusalem Post (via Google News)', tier: 4, url: GN })).toMatchObject({ action: 'raised', next: { tier: 2 } });
+    expect(fixSource({ name: 'Khao Sod (via Google News)', tier: 2, url: GN })).toMatchObject({ next: { tier: 3 } });
+    expect(fixSource({ name: 'Google News (aggregated headline)', tier: 3, url: GN })).toMatchObject({ next: { tier: 4 } });
+  });
+  it('puts a figure taken from Wikipedia at tier 4', () => {
+    const text = JSON.stringify([{ id: 'a', source: 'NDRRMA / Nepal Police via Wikipedia (4 Oct)', tier: 1 }, { id: 'b', source: 'Nepal Police', tier: 1 }], null, 2);
+    const plan = planCasualties(text, { tracker: 't', file: 'casualties.json' })!;
+    expect(JSON.parse(plan.text).map((r: { tier: number }) => r.tier)).toEqual([4, 1]);
   });
 });
 

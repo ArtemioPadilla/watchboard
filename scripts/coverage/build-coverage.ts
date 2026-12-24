@@ -22,7 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { publisherOf } from '../lib/alert-format';
-import { classifySource, hostOf, type Tier } from '../../src/lib/source-tiers';
+import { classifySource, hostOf, type Tier, isAggregatorHost, outletBehindGoogleNews } from '../../src/lib/source-tiers';
 import { buildCoverage, buildPool, mergeStored, urlKey, type CoverageEventInput, type HeadlineInput, type OutletResolver, type StoryCoverage } from '../../src/lib/coverage/cluster';
 import { lookupOutlet, type OutletIndex } from '../../src/lib/coverage/outlets';
 import { COVERAGE_DIR, loadOutletIndex, readCoverageFile, storyKey, type CoverageFile } from '../../src/lib/coverage/coverage-node';
@@ -87,7 +87,7 @@ export function makeResolver(idx: OutletIndex): OutletResolver {
       // A cited event source: its own tier, never better than the table allows.
       const cls = classifySource({ name: i.name, url: i.url });
       const host = hostOf(i.url);
-      const rec = cls.kind === 'aggregator' ? lookupOutlet(idx, { name: i.name }) : lookupOutlet(idx, { host, name: i.name });
+      const rec = isAggregatorHost(host ?? '') ? lookupOutlet(idx, { name: outletBehindGoogleNews(i.name) ?? i.name }) : lookupOutlet(idx, { host, name: i.name });
       const tier = worse(cls.bestTier, i.tier ?? 4);
       return { key: rec?.id ?? (host ?? (i.name ?? 'unknown').toLowerCase()), name: rec?.name ?? i.name ?? host ?? 'unknown', tier, country: rec?.country ?? null, lang: rec?.language ?? null };
     }

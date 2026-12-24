@@ -74,18 +74,21 @@ describe('editionDates', () => {
   ];
   const next = [{ day: '2026-12-31', text: { text: 'The UN force leaves Lebanon.' }, href: '/lebanon/events/x/', topic: { slug: 'lebanon', name: 'Lebanon', href: '/lebanon/' } }];
   it('the edition’s own line wins and takes the calendar file of the same topic and day', () => {
-    const { rows, shown } = editionDates(next, ahead, o);
+    const rows = editionDates(next, ahead, o);
     expect(rows.map((r) => [r.day, r.text, r.calendar])).toEqual([
       ['2026-12-31', 'The UN force leaves Lebanon.', '/dates/lebanon/mandate-ends.ics'],
       ['2027-01-05', 'The mandate of the UN force in Lebanon ends', '/dates/nigeria/vote.ics'],
     ]);
-    expect(shown).toBe(3);
   });
   it('a date of several topics is told once', () => {
     const twice = [...ahead, { slug: 'lebanon-war-2026', row: { ...ahead[1].row, topic: { name: 'War', href: '/lebanon-war-2026/' } } }];
-    expect(editionDates([], twice, o).rows).toHaveLength(2);
-    expect(editionDates(next, twice, o).rows).toHaveLength(2);
+    expect(editionDates([], twice, o)).toHaveLength(2);
+    expect(editionDates(next, twice, o)).toHaveLength(2);
   });
-  it('without a line of its own, the edition still has the dates', () => expect(editionDates([], ahead, o).rows.map((r) => r.day)).toEqual(['2026-12-31', '2027-01-05']));
-  it('a line whose day has passed is not ahead', () => expect(editionDates(next, [], { ...o, today: '2027-01-02' }).rows).toEqual([]));
+  it('without a line of its own, the edition still has the dates', () => expect(editionDates([], ahead, o).map((r) => r.day)).toEqual(['2026-12-31', '2027-01-05']));
+  it('a line whose day has passed is not ahead', () => expect(editionDates(next, [], { ...o, today: '2027-01-02' })).toEqual([]));
+  it('is one list by day: what is on today comes before the edition’s own later date', () => {
+    const truce = { slug: 'ukraine-war', row: dateRow('ukraine-war', item({ id: 'truce', date: '2026-12-21', until: '2026-12-23' }), { ...o, basePath: '/' }) };
+    expect(editionDates(next, [...ahead, truce], o).map((r) => r.day)).toEqual(['2026-12-21', '2026-12-31', '2027-01-05']);
+  });
 });

@@ -32,7 +32,7 @@ import { appendFileSync, existsSync, readFileSync, readdirSync, writeFileSync } 
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { EvidenceSourceSchema, QuoteSourceSchema, SeriesSchema } from '../src/lib/schemas';
-import { classifySource } from '../src/lib/source-tiers';
+import { classifySource, isAggregatorHost, hostOf } from '../src/lib/source-tiers';
 import { resolveEventDate } from '../src/lib/timeline-utils';
 import { realDeps } from './ci/prefetch-sources';
 import { newestDay } from '../src/lib/figure-date';
@@ -58,7 +58,7 @@ export const fetchPage: Fetcher = async (url) => {
 /** The tier the table allows; an aggregator link names no publisher, so it is no evidence. */
 function tiered<T extends { name: string; url: string; tier: 1 | 2 | 3 | 4 }>(s: T): T | null {
   const c = classifySource(s);
-  if (c.kind === 'aggregator') return null;
+  if (isAggregatorHost(hostOf(s.url) ?? '')) return null;
   return { ...s, tier: Math.max(s.tier, c.bestTier) as T['tier'] };
 }
 

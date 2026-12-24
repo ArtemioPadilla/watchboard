@@ -2,8 +2,14 @@
   {
     "id": "claim-source-of-contamination",
     "question": "Was Taylor Farms de México iceberg lettuce actually the source of the outbreak?",
-    "sideA": { "label": "FDA / CDC", "text": "Epidemiologic case-control data and supply-chain traceback both converge on Taylor Farms de México iceberg lettuce sourced from central Mexico as the vehicle of contamination, sufficient to justify a nationwide recall and outbreak declaration." },
-    "sideB": { "label": "Mexican Regulators (COFEPRIS/SENASICA) / Taylor Farms", "text": "A July 18-20 inspection of the Guanajuato facility found no Cyclospora cayetanensis or fecal coliforms in lettuce or water samples, and the company maintains the conclusion rests on traceback and interviews rather than a confirmed positive product test." },
+    "sideA": {
+      "label": "FDA / CDC",
+      "text": "Epidemiologic case-control data and supply-chain traceback both converge on Taylor Farms de México iceberg lettuce sourced from central Mexico as the vehicle of contamination, sufficient to justify a nationwide recall and outbreak declaration."
+    },
+    "sideB": {
+      "label": "Mexican Regulators (COFEPRIS/SENASICA) / Taylor Farms",
+      "text": "A July 18-20 inspection of the Guanajuato facility found no Cyclospora cayetanensis or fecal coliforms in lettuce or water samples, and the company maintains the conclusion rests on traceback and interviews rather than a confirmed positive product test."
+    },
     "resolution": "Unresolved. FDA has not reversed its traceback conclusion; Mexican authorities maintain their inspection found no contamination. No lettuce sample from the implicated lots has tested positive for Cyclospora as of mid-August. CDC and FDA declared the outbreak itself over on Sept 11, 2026 at 12,883 illnesses, but explicitly said the root-cause contamination mechanism remains under investigation — the outbreak's closure and the unresolved source question are separate findings.",
     "status": "contested",
     "lastUpdated": "2026-09-11T00:00:00Z"
@@ -11,168 +17,294 @@
   {
     "id": "claim-false-positive-significance",
     "question": "Does the retracted 'false positive' border sample undermine the traceback case?",
-    "sideA": { "label": "Food-safety critics / Marler Blog", "text": "FDA's retraction of its one positive Cyclospora sample at the Laredo border, combined with no other product testing positive, weakens confidence in the specific-supplier traceback and shows testing methodology problems." },
-    "sideB": { "label": "FDA", "text": "The retracted sample was one data point among a much larger epidemiological and supply-chain traceback; case-control interviews and distribution records independently support the same conclusion regardless of the retracted test." },
+    "sideA": {
+      "label": "Food-safety critics / Marler Blog",
+      "text": "FDA's retraction of its one positive Cyclospora sample at the Laredo border, combined with no other product testing positive, weakens confidence in the specific-supplier traceback and shows testing methodology problems."
+    },
+    "sideB": {
+      "label": "FDA",
+      "text": "The retracted sample was one data point among a much larger epidemiological and supply-chain traceback; case-control interviews and distribution records independently support the same conclusion regardless of the retracted test."
+    },
     "resolution": "Unresolved. FDA has stood by its traceback conclusion despite the retraction; critics continue to cite the episode as a transparency and rigor concern.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-case-count-discrepancy",
     "question": "Why do Michigan's state case totals (13,909) differ so sharply from CDC's national multistate outbreak count (9,481)?",
-    "sideA": { "label": "CDC", "text": "The 9,481 figure applies a specific multistate outbreak case definition tied to confirmed exposure to the recalled lettuce; Michigan's broader state total includes all domestically acquired cyclosporiasis cases regardless of confirmed link to this specific outbreak." },
-    "sideB": { "label": "Michigan Department of Health and Human Services", "text": "Michigan's dashboard reflects the full burden of illness the state is managing and should be read alongside, not instead of, the narrower federal multistate count." },
+    "sideA": {
+      "label": "CDC",
+      "text": "The 9,481 figure applies a specific multistate outbreak case definition tied to confirmed exposure to the recalled lettuce; Michigan's broader state total includes all domestically acquired cyclosporiasis cases regardless of confirmed link to this specific outbreak."
+    },
+    "sideB": {
+      "label": "Michigan Department of Health and Human Services",
+      "text": "Michigan's dashboard reflects the full burden of illness the state is managing and should be read alongside, not instead of, the narrower federal multistate count."
+    },
     "resolution": "Both figures are independently accurate; they measure different denominators. CDC has not disputed Michigan's state-level count, only clarified the methodological difference.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-political-influence",
     "question": "Did Taylor Farms attempt to use political donations to influence the FDA's investigation?",
-    "sideA": { "label": "Rep. Robert Garcia (D-CA), House Oversight", "text": "Taylor Farms CEO Bruce Taylor made a donation to Trump less than a week after the administration delayed a food-traceability rule (FSMA 204), raising concerns the company sought favorable treatment during the outbreak response." },
-    "sideB": { "label": "Taylor Farms", "text": "The company denies any attempt to influence the federal investigation and says its cooperation with FDA and Mexican regulators has been transparent and in line with standard outbreak protocols." },
+    "sideA": {
+      "label": "Rep. Robert Garcia (D-CA), House Oversight",
+      "text": "Taylor Farms CEO Bruce Taylor made a donation to Trump less than a week after the administration delayed a food-traceability rule (FSMA 204), raising concerns the company sought favorable treatment during the outbreak response."
+    },
+    "sideB": {
+      "label": "Taylor Farms",
+      "text": "The company denies any attempt to influence the federal investigation and says its cooperation with FDA and Mexican regulators has been transparent and in line with standard outbreak protocols."
+    },
     "resolution": "Unresolved. Garcia's letter demands full disclosure of Taylor Farms' communications with FDA and the White House; the company has not fully complied as of mid-August, and no independent finding of impropriety has been made public. On Aug 13, Sen. Elizabeth Warren escalated the inquiry with a letter directly to HHS Secretary RFK Jr., citing FEC records of a $1 million Taylor Fresh Foods donation to the pro-Trump PAC MAGA Inc. and a Wall Street Journal report that Taylor Farms lobbyists asked the White House to delay public warnings.",
     "lastUpdated": "2026-08-21T00:00:00Z"
   },
   {
     "id": "claim-fda-inspection-lapse",
     "question": "Did FDA's failure to inspect the Taylor Farms Mexico facility for seven years contribute to the outbreak's scale?",
-    "sideA": { "label": "Food-safety advocates / AP, CBS News reporting", "text": "FDA had not inspected the Guanajuato facility since 2019, despite the company's history of a prior major cyclosporiasis outbreak in 2013. A Sept 8 AP investigation places this in a systemic pattern: foreign food-site inspections have fallen nearly 35% since a 2019 peak of ~1,700, dropping a further 17% in FY2025 to 1,140 — far short of the 19,000-plus sites FDA is statutorily required to inspect annually — with a chronic 10-15% vacancy rate in the inspection workforce. Former senior FDA inspector Michael Rogers says 'the agency just can't achieve what is required.'" },
-    "sideB": { "label": "FDA / former officials", "text": "Inspection frequency for foreign facilities is governed by risk-based prioritization across thousands of suppliers and budget constraints; the agency says it responded promptly once the 2026 outbreak was identified, including a rapid on-site inspection in August. Former FDA food safety chief Susan Mayne says inspections alone 'will never be the only way to ensure safety of imported products given massive volume.'" },
+    "sideA": {
+      "label": "Food-safety advocates / AP, CBS News reporting",
+      "text": "FDA had not inspected the Guanajuato facility since 2019, despite the company's history of a prior major cyclosporiasis outbreak in 2013. A Sept 8 AP investigation places this in a systemic pattern: foreign food-site inspections have fallen nearly 35% since a 2019 peak of ~1,700, dropping a further 17% in FY2025 to 1,140 — far short of the 19,000-plus sites FDA is statutorily required to inspect annually — with a chronic 10-15% vacancy rate in the inspection workforce. Former senior FDA inspector Michael Rogers says 'the agency just can't achieve what is required.'"
+    },
+    "sideB": {
+      "label": "FDA / former officials",
+      "text": "Inspection frequency for foreign facilities is governed by risk-based prioritization across thousands of suppliers and budget constraints; the agency says it responded promptly once the 2026 outbreak was identified, including a rapid on-site inspection in August. Former FDA food safety chief Susan Mayne says inspections alone 'will never be the only way to ensure safety of imported products given massive volume.'"
+    },
     "resolution": "Unresolved. FDA has not disputed the seven-year inspection gap or the AP's inspection-volume figures, but defends its overall foreign-inspection prioritization framework as risk-based rather than negligent. Former top FDA food safety official Frank Yiannas argues the agency was still too slow to respond once the outbreak emerged: 'it took us too long to get boots on the ground.' As of CDC's Sept 15 case-data update, FDA's onsite inspections and sample collection at the Guanajuato facility have concluded, but laboratory analysis of those samples still has not been completed or published.",
     "lastUpdated": "2026-09-18T00:00:00Z"
   },
   {
     "id": "claim-nc-cluster-separate",
     "question": "Is the North Carolina parsley/cilantro cluster truly unrelated to the Taylor Farms/Taco Bell outbreak?",
-    "sideA": { "label": "North Carolina DHHS", "text": "State epidemiologists say patient interviews and exposure patterns in North Carolina point to parsley and cilantro, not the recalled Taylor Farms iceberg lettuce, and the cases do not overlap with the Taco Bell-linked multistate outbreak." },
-    "sideB": { "label": "Some public-health observers", "text": "Given that many North Carolina patients did not report eating parsley or cilantro either, and multiple concurrent Cyclospora clusters were active nationally in the same weeks, some observers say a shared or overlapping source hasn't been fully ruled out." },
+    "sideA": {
+      "label": "North Carolina DHHS",
+      "text": "State epidemiologists say patient interviews and exposure patterns in North Carolina point to parsley and cilantro, not the recalled Taylor Farms iceberg lettuce, and the cases do not overlap with the Taco Bell-linked multistate outbreak."
+    },
+    "sideB": {
+      "label": "Some public-health observers",
+      "text": "Given that many North Carolina patients did not report eating parsley or cilantro either, and multiple concurrent Cyclospora clusters were active nationally in the same weeks, some observers say a shared or overlapping source hasn't been fully ruled out."
+    },
     "resolution": "Unresolved. NCDHHS maintains the cluster is distinct; CDC's six-investigation tally treats it as a separate cluster, but exact source attribution for many North Carolina cases remains under investigation.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-import-alert-needed",
     "question": "Should FDA have placed Taylor Farms de México or iceberg lettuce under an import alert requiring border detention?",
-    "sideA": { "label": "eFoodAlert / Bill Marler (food-safety attorney)", "text": "Given the outbreak's unprecedented scale and the company's history of prior outbreaks, FDA should have placed Taylor Farms de México on its import 'Red List' for detention without physical examination, as it has done for other repeat-offender commodities like Guatemalan raspberries and Puebla cilantro." },
-    "sideB": { "label": "FDA", "text": "The agency says its investigation, including the recall and on-site inspection, is an adequate and proportionate response, and that an import alert is not automatically triggered by an active outbreak investigation absent a confirmed positive product sample." },
+    "sideA": {
+      "label": "eFoodAlert / Bill Marler (food-safety attorney)",
+      "text": "Given the outbreak's unprecedented scale and the company's history of prior outbreaks, FDA should have placed Taylor Farms de México on its import 'Red List' for detention without physical examination, as it has done for other repeat-offender commodities like Guatemalan raspberries and Puebla cilantro."
+    },
+    "sideB": {
+      "label": "FDA",
+      "text": "The agency says its investigation, including the recall and on-site inspection, is an adequate and proportionate response, and that an import alert is not automatically triggered by an active outbreak investigation absent a confirmed positive product sample."
+    },
     "resolution": "Unresolved as of Aug 20, 2026. No import alert has been issued against Taylor Farms de México or iceberg lettuce specifically.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-total-case-scope-confusion",
     "question": "What is the outbreak's true case total — 11,458, 17,180, or 29,024?",
-    "sideA": { "label": "CDC (multistate outbreak definition)", "text": "The rigorously defined multistate outbreak linked specifically to Taylor Farms lettuce stands at 11,458 confirmed illnesses across 20 states as of Aug 27." },
-    "sideB": { "label": "CDC (season-wide surveillance)", "text": "Season-wide domestic surveillance, which includes unrelated clusters like North Carolina's and additional probable cases still under review, shows 29,024 combined reports and 17,180 lab-confirmed cases nationally as of Aug 25." },
+    "sideA": {
+      "label": "CDC (multistate outbreak definition)",
+      "text": "The rigorously defined multistate outbreak linked specifically to Taylor Farms lettuce stands at 11,458 confirmed illnesses across 20 states as of Aug 27."
+    },
+    "sideB": {
+      "label": "CDC (season-wide surveillance)",
+      "text": "Season-wide domestic surveillance, which includes unrelated clusters like North Carolina's and additional probable cases still under review, shows 29,024 combined reports and 17,180 lab-confirmed cases nationally as of Aug 25."
+    },
     "resolution": "Not a genuine dispute but a frequent source of public confusion — both figures come from CDC but answer different questions (single-outbreak attribution vs. total seasonal surveillance).",
     "lastUpdated": "2026-08-28T00:00:00Z"
   },
   {
     "id": "claim-taco-bell-response-timing",
     "question": "Did Taco Bell act too slowly in pulling produce given cases dating back to June?",
-    "sideA": { "label": "Plaintiffs' attorneys / lawsuit filings", "text": "Michigan cases were already climbing past 500 by early July, yet Taco Bell did not remove fresh produce from affected stores until July 9, and a formal recall didn't follow until July 17 — a gap plaintiffs say reflects delayed corporate response." },
-    "sideB": { "label": "Taco Bell / Taylor Farms", "text": "The companies say they acted once credible epidemiological links were established, consistent with standard outbreak-response protocol, and that earlier action without confirmed traceback data would have been premature." },
+    "sideA": {
+      "label": "Plaintiffs' attorneys / lawsuit filings",
+      "text": "Michigan cases were already climbing past 500 by early July, yet Taco Bell did not remove fresh produce from affected stores until July 9, and a formal recall didn't follow until July 17 — a gap plaintiffs say reflects delayed corporate response."
+    },
+    "sideB": {
+      "label": "Taco Bell / Taylor Farms",
+      "text": "The companies say they acted once credible epidemiological links were established, consistent with standard outbreak-response protocol, and that earlier action without confirmed traceback data would have been premature."
+    },
     "resolution": "Unresolved; the timing question is central to the fourteen-plus federal lawsuits filed against both companies as of Aug 11.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-death-transparency",
     "question": "Should Michigan have disclosed more detail about the underlying health conditions in the two reported deaths?",
-    "sideA": { "label": "Public-health transparency advocates", "text": "Withholding details about the underlying conditions makes it harder for the public and other clinicians to assess true outbreak severity and risk stratification." },
-    "sideB": { "label": "Michigan Department of Health and Human Services", "text": "The state cites patient privacy protections (HIPAA) as the basis for not disclosing specific medical details about the deceased." },
+    "sideA": {
+      "label": "Public-health transparency advocates",
+      "text": "Withholding details about the underlying conditions makes it harder for the public and other clinicians to assess true outbreak severity and risk stratification."
+    },
+    "sideB": {
+      "label": "Michigan Department of Health and Human Services",
+      "text": "The state cites patient privacy protections (HIPAA) as the basis for not disclosing specific medical details about the deceased."
+    },
     "resolution": "Unresolved; Michigan has not released additional details as of Aug 20, 2026.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-recall-scope-overbroad",
     "question": "Was recalling all central-Mexico iceberg lettuce from Taylor Farms an overbroad response?",
-    "sideA": { "label": "Produce industry groups", "text": "A blanket recall covering an entire growing region and all output from the facility, rather than specific implicated lots, unnecessarily damaged other unaffected growers and suppliers in the same region and drove consumer fear beyond the actual risk." },
-    "sideB": { "label": "FDA / consumer-safety advocates", "text": "Given the difficulty of isolating specific contaminated lots after the fact and the severity of ongoing illnesses, a broad precautionary recall was the appropriate and standard public-health response." },
+    "sideA": {
+      "label": "Produce industry groups",
+      "text": "A blanket recall covering an entire growing region and all output from the facility, rather than specific implicated lots, unnecessarily damaged other unaffected growers and suppliers in the same region and drove consumer fear beyond the actual risk."
+    },
+    "sideB": {
+      "label": "FDA / consumer-safety advocates",
+      "text": "Given the difficulty of isolating specific contaminated lots after the fact and the severity of ongoing illnesses, a broad precautionary recall was the appropriate and standard public-health response."
+    },
     "resolution": "Unresolved; no changes to the recall's scope have been announced as of Aug 20, 2026.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-outbreak-truly-slowing",
     "question": "Is the outbreak actually slowing, as CDC suggested on August 12?",
-    "sideA": { "label": "CDC", "text": "New weekly case growth dropped from over 10,000 in one week to about 2,000 the next, suggesting the outbreak curve is bending downward following the recall." },
-    "sideB": { "label": "Epidemiology watchdogs", "text": "Because it can take up to six weeks to confirm whether a sick person belongs to the outbreak, the apparent slowdown could be a reporting-lag artifact rather than a true decline, and case totals are likely to keep rising retroactively." },
-    "resolution": "Mixed picture as of Aug 27: Michigan's Aug 20 weekly increase fell to 368 cases (from ~1,400 the prior week), the smallest weekly gain since late June, and the state's chief medical executive said 'the worst is behind us, at least based on the data we have available to us today.' But CDC's Aug 27 update added three new states (Georgia, Tennessee, Texas) to the multistate outbreak, and case growth continued (+528 to 11,458) even though the pace remains well below mid-August's peak. CDC and Michigan both continue to caution that the six-week reporting lag means cumulative totals will keep climbing for weeks even as new infections decline.",
+    "sideA": {
+      "label": "CDC",
+      "text": "New weekly case growth dropped from over 10,000 in one week to about 2,000 the next, suggesting the outbreak curve is bending downward following the recall."
+    },
+    "sideB": {
+      "label": "Epidemiology watchdogs",
+      "text": "Because it can take up to six weeks to confirm whether a sick person belongs to the outbreak, the apparent slowdown could be a reporting-lag artifact rather than a true decline, and case totals are likely to keep rising retroactively."
+    },
+    "resolution": "Mixed picture as of Aug 27: Michigan's Aug 20 weekly increase fell to 368 cases (from ~1,400 the prior week), the smallest weekly gain since late June, and the state's chief medical executive said 'the worst is behind us, at least based on the data we have available to us today.'",
     "lastUpdated": "2026-08-28T00:00:00Z"
   },
   {
     "id": "claim-walmart-reputational-exposure",
     "question": "Should Walmart bear reputational responsibility for the Marketside-brand recall given Taylor Farms was the supplier?",
-    "sideA": { "label": "Consumer advocates", "text": "As the retailer that put its own private-label brand on the product, Walmart bears responsibility for supplier vetting and should be held to the same standard of accountability as Taylor Farms." },
-    "sideB": { "label": "Walmart", "text": "Walmart says it acted immediately to pull the Marketside-brand product upon notification from its supplier and FDA, and that responsibility for the contamination lies with the processor, Taylor Farms de México." },
+    "sideA": {
+      "label": "Consumer advocates",
+      "text": "As the retailer that put its own private-label brand on the product, Walmart bears responsibility for supplier vetting and should be held to the same standard of accountability as Taylor Farms."
+    },
+    "sideB": {
+      "label": "Walmart",
+      "text": "Walmart says it acted immediately to pull the Marketside-brand product upon notification from its supplier and FDA, and that responsibility for the contamination lies with the processor, Taylor Farms de México."
+    },
     "resolution": "Unresolved; Walmart has not been named as a defendant in the same volume of litigation as Taco Bell and Taylor Farms as of mid-August.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-traceability-rule-delay-impact",
     "question": "Did the Trump administration's delay of the FSMA Rule 204 food-traceability requirement slow the outbreak response?",
-    "sideA": { "label": "House Oversight Democrats", "text": "Had the traceability rule — which would make it easier to trace contaminated produce back to specific suppliers and lots — been in effect, the traceback to Taylor Farms could plausibly have happened faster and with more precision." },
-    "sideB": { "label": "Administration / produce industry", "text": "The rule's delay was a routine compliance-timeline extension unrelated to this specific outbreak, and traceback was ultimately completed via existing systems within about three weeks of the cluster being identified." },
+    "sideA": {
+      "label": "House Oversight Democrats",
+      "text": "Had the traceability rule — which would make it easier to trace contaminated produce back to specific suppliers and lots — been in effect, the traceback to Taylor Farms could plausibly have happened faster and with more precision."
+    },
+    "sideB": {
+      "label": "Administration / produce industry",
+      "text": "The rule's delay was a routine compliance-timeline extension unrelated to this specific outbreak, and traceback was ultimately completed via existing systems within about three weeks of the cluster being identified."
+    },
     "resolution": "Unresolved and contested along partisan lines; it is one of the specific issues Rep. Garcia's oversight letter to Taylor Farms raises.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-hospitalization-severity-comparison",
     "question": "Is this outbreak more clinically severe than past U.S. cyclosporiasis outbreaks, or simply larger in scale?",
-    "sideA": { "label": "CDC epidemiologists", "text": "The roughly 4% hospitalization rate and two deaths are broadly consistent with the historically mild clinical course of cyclosporiasis; the outbreak's severity lies primarily in its unprecedented case volume (13x the 2025 season), not in a more virulent strain." },
-    "sideB": { "label": "Some clinicians / state health officials", "text": "The occurrence of deaths at all is notable given cyclosporiasis is rarely fatal in the U.S., and officials in Michigan have not ruled out that co-morbidities combined with delayed diagnosis (due to testing backlogs) contributed to worse outcomes than in prior outbreaks." },
+    "sideA": {
+      "label": "CDC epidemiologists",
+      "text": "The roughly 4% hospitalization rate and two deaths are broadly consistent with the historically mild clinical course of cyclosporiasis; the outbreak's severity lies primarily in its unprecedented case volume (13x the 2025 season), not in a more virulent strain."
+    },
+    "sideB": {
+      "label": "Some clinicians / state health officials",
+      "text": "The occurrence of deaths at all is notable given cyclosporiasis is rarely fatal in the U.S., and officials in Michigan have not ruled out that co-morbidities combined with delayed diagnosis (due to testing backlogs) contributed to worse outcomes than in prior outbreaks."
+    },
     "resolution": "Unresolved; no formal comparative severity analysis against prior outbreaks (e.g., 2013, 2018, 2020) has been published as of Aug 20, 2026.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
     "id": "claim-recall-distribution-transparency",
     "question": "Did FDA and the newly identified states adequately notify the public that recalled lettuce may have reached 9 more jurisdictions?",
-    "sideA": { "label": "Food-safety watchdogs / Bill Marler", "text": "FDA quietly revised its distribution list on August 13 to add California, Washington, D.C., Delaware, North Dakota, Puerto Rico, Rhode Island, South Dakota, Vermont, and Washington state — but as of August 23, none of those nine newly listed jurisdictions had issued a public notice to residents who may have been exposed." },
-    "sideB": { "label": "FDA", "text": "The distribution list reflects supply-chain tracing of where implicated lettuce may have shipped, not confirmed illnesses in those states; the recalled product's shelf life has long since expired, and the update was made publicly available on FDA's investigation page." },
+    "sideA": {
+      "label": "Food-safety watchdogs / Bill Marler",
+      "text": "FDA quietly revised its distribution list on August 13 to add California, Washington, D.C., Delaware, North Dakota, Puerto Rico, Rhode Island, South Dakota, Vermont, and Washington state — but as of August 23, none of those nine newly listed jurisdictions had issued a public notice to residents who may have been exposed."
+    },
+    "sideB": {
+      "label": "FDA",
+      "text": "The distribution list reflects supply-chain tracing of where implicated lettuce may have shipped, not confirmed illnesses in those states; the recalled product's shelf life has long since expired, and the update was made publicly available on FDA's investigation page."
+    },
     "resolution": "Unresolved as of Aug 23, 2026. No formal response from FDA or the nine newly listed jurisdictions has been reported addressing the transparency gap Marler identified.",
     "lastUpdated": "2026-08-25T15:21:54Z"
   },
   {
     "id": "claim-class-1-classification-timing",
     "question": "Should FDA have classified the Taylor Farms recall as Class I earlier, given the outbreak's scale was already apparent by mid-August?",
-    "sideA": { "label": "Food-safety watchdogs", "text": "Cyclospora recalls are typically classified Class II; by the time FDA upgraded this one to Class I on Aug 28, the outbreak had already grown to 11,458 confirmed illnesses and 495 hospitalizations across 20 states, and the recalled product's shelf life had long since expired — raising questions about whether the classification came too late to have practical effect." },
-    "sideB": { "label": "FDA", "text": "The Class I designation reflects the strength of epidemiological evidence and the outbreak's unprecedented scope relative to prior Cyclospora incidents, not a response to any new positive product test; the agency says it remains confident all recalled lettuce is already off the market regardless of classification timing." },
+    "sideA": {
+      "label": "Food-safety watchdogs",
+      "text": "Cyclospora recalls are typically classified Class II; by the time FDA upgraded this one to Class I on Aug 28, the outbreak had already grown to 11,458 confirmed illnesses and 495 hospitalizations across 20 states, and the recalled product's shelf life had long since expired — raising questions about whether the classification came too late to have practical effect."
+    },
+    "sideB": {
+      "label": "FDA",
+      "text": "The Class I designation reflects the strength of epidemiological evidence and the outbreak's unprecedented scope relative to prior Cyclospora incidents, not a response to any new positive product test; the agency says it remains confident all recalled lettuce is already off the market regardless of classification timing."
+    },
     "resolution": "Unresolved as of Aug 28, 2026. FDA has not addressed why the classification came six weeks after the initial July 17 recall.",
     "lastUpdated": "2026-08-29T18:33:30Z"
   },
   {
     "id": "claim-states-stop-reporting-after-season-close",
     "question": "Should state health departments keep publishing public Cyclospora case updates now that CDC's official May 1-Aug 31 surveillance season has ended?",
-    "sideA": { "label": "Bill Marler (food-safety attorney)", "text": "Virginia, New York, and Ohio all stopped publishing public case updates within days of the season's Aug 31 close — even though the roughly six-week reporting lag means true case totals in those states will keep rising for weeks. Treating the calendar cutoff as a 'permission slip' to stop tracking obscures the outbreak's real ongoing toll from the public." },
-    "sideB": { "label": "State health departments", "text": "State surveillance dashboards are generally built around the CDC's defined cyclosporiasis season (May 1-Aug 31) and staffing for expanded weekly public updates is not sustainable indefinitely; departments say case data continues to be collected and reported to CDC even where public-facing dashboards go quiet." },
-    "resolution": "Unresolved as of Sept 1, 2026. No state has publicly committed to resuming the same cadence of public updates it maintained during the official season. The trend has since deepened: Indiana closed its own count at 2,104 cases on Sept 3, and by Sept 4 only 13 of the 41 states that ever published a Cyclospora number still maintained an active dashboard, even as Bill Marler's independent fifty-state tally climbed to roughly 33,525. CDC itself confirmed Sept 4 it is 'reducing the frequency of web updates... as the number of new cases reported declines,' with its federal outbreak page unchanged since Aug 27.",
+    "sideA": {
+      "label": "Bill Marler (food-safety attorney)",
+      "text": "Virginia, New York, and Ohio all stopped publishing public case updates within days of the season's Aug 31 close — even though the roughly six-week reporting lag means true case totals in those states will keep rising for weeks. Treating the calendar cutoff as a 'permission slip' to stop tracking obscures the outbreak's real ongoing toll from the public."
+    },
+    "sideB": {
+      "label": "State health departments",
+      "text": "State surveillance dashboards are generally built around the CDC's defined cyclosporiasis season (May 1-Aug 31) and staffing for expanded weekly public updates is not sustainable indefinitely; departments say case data continues to be collected and reported to CDC even where public-facing dashboards go quiet."
+    },
+    "resolution": "No state has publicly committed to resuming the same cadence of public updates it maintained during the official season. The trend has since deepened: Indiana closed its own count at 2,104 cases on Sept 3, and by Sept 4 only 13 of the 41 states that ever published a Cyclospora number still maintained an active dashboard, even as Bill Marler's independent fifty-state tally climbed to roughly 33,525.",
     "lastUpdated": "2026-09-06T17:55:41.000Z"
   },
   {
     "id": "claim-congressional-oversight-inaction",
     "question": "Has Congress translated its outbreak inquiries into meaningful oversight action?",
-    "sideA": { "label": "Bill Marler (food-safety attorney)", "text": "Thirteen letters from House and Senate members to CDC, FDA, HHS Secretary RFK Jr., and Taylor Farms CEO Bruce Taylor between July 14 and August 13 — including Rep. Garcia's and Sen. Warren's — have all gone unanswered, with every one of the eight letters that specified a deadline passing without a published reply. No hearing has been scheduled, despite available tools like Senate Permanent Subcommittee on Investigations subpoena authority and House Oversight document-request powers." },
-    "sideB": { "label": "Congressional offices / agencies", "text": "No congressional office or federal agency named in the letters has publicly disputed Marler's tally or explained the lack of responses; several inquiries remain formally open even without a public reply." },
+    "sideA": {
+      "label": "Bill Marler (food-safety attorney)",
+      "text": "Thirteen letters from House and Senate members to CDC, FDA, HHS Secretary RFK Jr., and Taylor Farms CEO Bruce Taylor between July 14 and August 13 — including Rep. Garcia's and Sen. Warren's — have all gone unanswered, with every one of the eight letters that specified a deadline passing without a published reply. No hearing has been scheduled, despite available tools like Senate Permanent Subcommittee on Investigations subpoena authority and House Oversight document-request powers."
+    },
+    "sideB": {
+      "label": "Congressional offices / agencies",
+      "text": "No congressional office or federal agency named in the letters has publicly disputed Marler's tally or explained the lack of responses; several inquiries remain formally open even without a public reply."
+    },
     "resolution": "Unresolved as of Sept 5, 2026. No agency or congressional office has published a response to any of the thirteen letters, and no hearing has been announced.",
     "lastUpdated": "2026-09-06T17:55:41.000Z"
   },
   {
     "id": "claim-investigation-count-vs-surveillance-total",
     "question": "How many distinct Cyclospora outbreaks are actually underway, and why do FDA's and CDC's headline totals not match?",
-    "sideA": { "label": "FDA (CORE Outbreak Table)", "text": "FDA's outbreak table lists seven specific, actively investigated Cyclospora clusters as of Sept 3, together totaling 11,739 cases — a narrower count limited to clusters FDA is formally tracing to a suspected food source, each with its own traceback start date between June 3 and Aug 8." },
-    "sideB": { "label": "CDC (Season-Wide Surveillance)", "text": "CDC's broader May 1-Aug 31 surveillance figure, which folds in travel-associated illness and clusters not yet tied to any specific food, put the season total at 18,445 lab-confirmed and 31,950 combined cases — nearly three times FDA's outbreak-specific tally." },
+    "sideA": {
+      "label": "FDA (CORE Outbreak Table)",
+      "text": "FDA's outbreak table lists seven specific, actively investigated Cyclospora clusters as of Sept 3, together totaling 11,739 cases — a narrower count limited to clusters FDA is formally tracing to a suspected food source, each with its own traceback start date between June 3 and Aug 8."
+    },
+    "sideB": {
+      "label": "CDC (Season-Wide Surveillance)",
+      "text": "CDC's broader May 1-Aug 31 surveillance figure, which folds in travel-associated illness and clusters not yet tied to any specific food, put the season total at 18,445 lab-confirmed and 31,950 combined cases — nearly three times FDA's outbreak-specific tally."
+    },
     "resolution": "Both figures are accurate for what they measure, but neither agency publishes a plain-language explainer reconciling them. Food Safety News (Sept 2) and a CIDRAP commentary have both argued the resulting confusion over which number describes the outbreak's true scope is itself a communications failure, separate from the underlying epidemiology.",
     "lastUpdated": "2026-09-07T19:45:25.000Z"
   },
   {
     "id": "claim-fda-guidance-non-binding-value",
     "question": "Does FDA's newly finalized fresh-cut produce guidance meaningfully reduce future Cyclospora risk if compliance is voluntary?",
-    "sideA": { "label": "Bill Marler (food-safety attorney)", "text": "FDA's 'Guide to Minimize Biological Hazards in Ready-to-Eat Fresh-Cut Produce,' finalized Aug 12 to supersede 2008 guidance, is non-binding — a guidance document industry can choose to follow rather than an enforceable rule. Taylor Farms says it already met the guidance's requirements before publication, which Marler argues shows the document changes nothing for the company at the center of the outbreak." },
-    "sideB": { "label": "FDA", "text": "Guidance documents reflect current science and industry best practice and are faster to issue than formal rulemaking; recommendations in the guide are enforceable indirectly through existing hazard-analysis and preventive-controls inspections, and the document supersedes guidance that had gone unrevised since 2008." },
+    "sideA": {
+      "label": "Bill Marler (food-safety attorney)",
+      "text": "FDA's 'Guide to Minimize Biological Hazards in Ready-to-Eat Fresh-Cut Produce,' finalized Aug 12 to supersede 2008 guidance, is non-binding — a guidance document industry can choose to follow rather than an enforceable rule. Taylor Farms says it already met the guidance's requirements before publication, which Marler argues shows the document changes nothing for the company at the center of the outbreak."
+    },
+    "sideB": {
+      "label": "FDA",
+      "text": "Guidance documents reflect current science and industry best practice and are faster to issue than formal rulemaking; recommendations in the guide are enforceable indirectly through existing hazard-analysis and preventive-controls inspections, and the document supersedes guidance that had gone unrevised since 2008."
+    },
     "resolution": "Unresolved as of Sept 9, 2026. FDA has not disputed that the guidance is non-binding; no evidence has emerged that any processor's practices changed as a direct result of its publication.",
     "lastUpdated": "2026-09-09T00:00:00Z"
   },
   {
     "id": "claim-outbreak-closure-premature",
     "question": "Was it appropriate for CDC and FDA to declare the outbreak over on Sept 11 while the root-cause contamination source remains unidentified?",
-    "sideA": { "label": "CDC / FDA", "text": "The recalled lettuce's shelf life has long since expired and is confirmed off the market, new case reports tied to this specific outbreak have stopped, and there is no ongoing exposure risk from this source — meeting the standard criteria for declaring a foodborne outbreak over, independent of whether the contamination mechanism has been fully explained." },
-    "sideB": { "label": "Food-safety advocates / Bill Marler", "text": "Closing the investigation without identifying how sewage or another contamination pathway reached the lettuce in sufficient quantity to sicken nearly 13,000 people leaves the underlying vulnerability in the supply chain unaddressed and unexplained, risking a repeat outbreak from the same facility or growing region." },
+    "sideA": {
+      "label": "CDC / FDA",
+      "text": "The recalled lettuce's shelf life has long since expired and is confirmed off the market, new case reports tied to this specific outbreak have stopped, and there is no ongoing exposure risk from this source — meeting the standard criteria for declaring a foodborne outbreak over, independent of whether the contamination mechanism has been fully explained."
+    },
+    "sideB": {
+      "label": "Food-safety advocates / Bill Marler",
+      "text": "Closing the investigation without identifying how sewage or another contamination pathway reached the lettuce in sufficient quantity to sicken nearly 13,000 people leaves the underlying vulnerability in the supply chain unaddressed and unexplained, risking a repeat outbreak from the same facility or growing region."
+    },
     "resolution": "Unresolved. FDA says its root-cause investigation at the Taylor Farms de México facility continues even though the outbreak itself is closed; no timeline for concluding that separate investigation has been given.",
     "status": "unverifiable",
     "lastUpdated": "2026-09-11T00:00:00Z"

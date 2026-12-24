@@ -55,6 +55,8 @@ export function nextEventDate(current: string, dates: string[]): string {
 
 export interface StatsData {
   locations: number; vectors: number;
+  /** What the 2D map draws, told apart: dated inside the window, standing bases, and fainter from before. Said instead of the two above. */
+  onMap?: { inWindow: number; bases: number; earlier: number };
   sats?: number; fov?: number; flights?: number; flightStatus?: string;
   quakes?: number; wx?: number; nfz?: number;
   ships?: number; shipNoKey?: boolean;

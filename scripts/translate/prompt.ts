@@ -64,6 +64,8 @@ const GLOSSARY: Array<[string, string, string, string]> = [
   ['Present (in "2016–Present")', 'presente', "aujourd'hui", 'presente'],
   ['casualties (military)', 'bajas', 'pertes', 'baixas'],
   ['an estimated N', 'unos N, alrededor de N (not "un estimado de N")', 'environ N', 'cerca de N'],
+  ['impeachment / impeached (accused by parliament, not removed)', 'juicio político / sometido a juicio político (never "destituido")', 'procédure de destitution / mis en accusation (not "destitué")', 'processo de impeachment (not "destituído")'],
+  ['year-end chart, year-end tour gross (Billboard)', 'lista anual, recaudación en la lista anual de giras (not "gira de fin de año")', 'classement annuel', 'lista anual'],
   ['curated', 'seleccionado (not "curado")', 'sélectionné', 'selecionado'],
   ['tracker (the product)', 'tracker', 'tracker', 'rastreador'],
 ];

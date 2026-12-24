@@ -29,8 +29,8 @@ const issueUrl = correctionIssueUrl();
 const correctionsHref = correctionsPath(locale, basePath);
 
 const TIER_NAME = {
-  en: { 1: 'Official / primary', 2: 'Major outlet', 3: 'Institutional', 4: 'Unverified' },
-  es: { 1: 'Oficial / primaria', 2: 'Medio importante', 3: 'Institucional', 4: 'No verificada' },
+  en: { 1: 'Official / primary', 2: 'Major outlet', 3: 'Other outlets and institutions', 4: 'Unverified' },
+  es: { 1: 'Oficial / primaria', 2: 'Medio importante', 3: 'Otros medios e instituciones', 4: 'No verificada' },
 } as const;
 
 const es = locale === 'es';
@@ -232,12 +232,20 @@ const cov = coverageMethodNumbers();
     </div>
     {es ? (
       <p>
-        Solo los medios que la tabla lista son nivel 2; cualquier otro dominio es nivel 3 como mucho. La tabla completa está en
+        Solo los medios que la tabla lista son nivel 2; cualquier otro dominio es nivel 3 como mucho. La cuenta de Bluesky
+        de un medio de la lista, con su dominio verificado, lleva el nivel del medio, y una nota que llegó por Google News,
+        el del medio que la publicó. Un medio que un gobierno posee, dirige o paga (TASS, Ukrinform, Xinhua, Al Jazeera,
+        Radio Free Europe…) lo dice junto a su nombre y no cuenta como fuente independiente de lo que toca a ese gobierno.
+        En las tablas de víctimas, una cifra tomada de Wikipedia es nivel 4. La tabla completa está en
         {' '}<a href={`${REPO_URL}/blob/main/src/lib/source-tiers.ts`}>src/lib/source-tiers.ts</a>.
       </p>
     ) : (
       <p>
-        Only the outlets the table lists are tier 2; any other domain is tier 3 at best. The full table is in
+        Only the outlets the table lists are tier 2; any other domain is tier 3 at best. A listed outlet's Bluesky account,
+        under its verified domain, carries the outlet's tier, and an item that came through Google News that of the outlet
+        that published it. An outlet a government owns, runs or pays for (TASS, Ukrinform, Xinhua, Al Jazeera, Radio Free
+        Europe…) says so beside its name and does not count as an independent source on what concerns that government. In
+        the tables of victims, a figure taken from Wikipedia is tier 4. The full table is in
         {' '}<a href={`${REPO_URL}/blob/main/src/lib/source-tiers.ts`}>src/lib/source-tiers.ts</a>.
       </p>
     )}

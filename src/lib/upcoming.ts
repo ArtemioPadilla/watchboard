@@ -15,11 +15,11 @@ export const EDITION_DATES_DAYS = 14;
 export const EDITION_DATES_MAX = 14;
 export const EDITION_DATES_SHOWN = 3;
 
-export const UPCOMING_TEXT: Record<Locale, { save: string; tentative: string; tentativeTitle: string; more: (n: number) => string; source: string }> = {
-  en: { save: 'Add to calendar', tentative: 'may move', tentativeTitle: 'Announced, not confirmed: the date can still change', more: (n) => `${n} more dates`, source: 'Source' },
-  es: { save: 'Guardar en el calendario', tentative: 'puede moverse', tentativeTitle: 'Anunciado, sin confirmar: la fecha todavía puede cambiar', more: (n) => `${n} fechas más`, source: 'Fuente' },
-  fr: { save: 'Ajouter à l’agenda', tentative: 'peut changer', tentativeTitle: 'Annoncé, non confirmé : la date peut encore changer', more: (n) => `${n} autres dates`, source: 'Source' },
-  pt: { save: 'Salvar no calendário', tentative: 'pode mudar', tentativeTitle: 'Anunciado, não confirmado: a data ainda pode mudar', more: (n) => `mais ${n} datas`, source: 'Fonte' },
+export const UPCOMING_TEXT: Record<Locale, { save: string; tentative: string; tentativeTitle: string; more: (n: number) => string; source: string; none: string }> = {
+  en: { save: 'Add to calendar', tentative: 'may move', tentativeTitle: 'Announced, not confirmed: the date can still change', more: (n) => `${n} more dates`, source: 'Source', none: 'We have no confirmed dates for this topic.' },
+  es: { save: 'Guardar en el calendario', tentative: 'puede moverse', tentativeTitle: 'Anunciado, sin confirmar: la fecha todavía puede cambiar', more: (n) => `${n} fechas más`, source: 'Fuente', none: 'No tenemos fechas confirmadas para este tema.' },
+  fr: { save: 'Ajouter à l’agenda', tentative: 'peut changer', tentativeTitle: 'Annoncé, non confirmé : la date peut encore changer', more: (n) => `${n} autres dates`, source: 'Source', none: 'Nous n’avons aucune date confirmée pour ce sujet.' },
+  pt: { save: 'Salvar no calendário', tentative: 'pode mudar', tentativeTitle: 'Anunciado, não confirmado: a data ainda pode mudar', more: (n) => `mais ${n} datas`, source: 'Fonte', none: 'Não temos datas confirmadas para este tema.' },
 };
 
 /** The last day a row is about: its end, its day, or the end of its month. */
@@ -95,12 +95,12 @@ export function dateRow(slug: string, r: UpcomingItem, o: { locale: Locale; base
   };
 }
 
-/** Dates of every topic, by day; those the edition already tells (same topic, same day) lend it their calendar file. */
+/** Dates of every topic and of the edition in one list by day; a date the edition tells itself (same topic, same day) lends it its calendar file. */
 export function editionDates(
   next: readonly { day: string; text: { text: string; lang?: 'en' }; href: string; topic: { slug: string; name: string; href: string } }[],
   ahead: readonly { slug: string; row: DateRow }[],
   o: { locale: Locale; today: string },
-): { rows: DateRow[]; shown: number } {
+): DateRow[] {
   // One date can belong to several topics (a truce, to both sides): it is told once.
   const key = (r: DateRow) => `${r.day}|${r.text}`;
   const told = new Set<string>();
@@ -118,7 +118,8 @@ export function editionDates(
     told.add(key(row));
     others.push(row);
   }
-  return { rows: [...own, ...others], shown: Math.max(own.length, EDITION_DATES_SHOWN) };
+  // The edition's own came first and unexplained: 28 Dec, 31 Dec, 1 Jan in sight, and today's truce folded under them.
+  return [...own, ...others].sort((a, b) => a.day.localeCompare(b.day));
 }
 
 const icsText = (s: string): string => s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');

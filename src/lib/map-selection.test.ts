@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { MapLine, MapPoint } from './schemas';
 import type { FlatEvent } from './timeline-utils';
 import {
+  clearOfCard,
   eventHrefFor,
   isolate,
   reconcileSelection,
@@ -15,6 +16,21 @@ import {
   stackKey,
 } from './map-selection';
 import { ViewStateSchema, decodeViewState, encodeViewState } from './view-state';
+
+describe('clearOfCard', () => {
+  it('leaves a place the card does not cover where it is', () => {
+    expect(clearOfCard({ x: 700, y: 200 }, { left: 12, right: 332, top: 150, bottom: 400 }, 1100)).toBeNull();
+  });
+  it('moves it to the room beside a narrow card', () => {
+    const by = clearOfCard({ x: 200, y: 300 }, { left: 12, right: 332, top: 150, bottom: 400 }, 1100)!;
+    expect(200 - by[0]).toBe(716);
+    expect(by[1]).toBe(0);
+  });
+  it('moves it above a card as wide as the phone', () => {
+    const by = clearOfCard({ x: 200, y: 300 }, { left: 8, right: 382, top: 220, bottom: 550 }, 390)!;
+    expect([200 - by[0], 300 - by[1]]).toEqual([200, 110]);
+  });
+});
 
 const pt = (id: string, lat: number, lon: number, date = '2026-12-01', label = id): MapPoint =>
   ({ id, lat, lon, date, label, cat: 'strike', sub: '', tier: 2 }) as MapPoint;

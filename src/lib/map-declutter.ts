@@ -195,6 +195,27 @@ export function clusterByPixels<T extends LatLon & { id: string }>(
   return groups.map(members => ({ id: members[0].id, lat: members[0].lat, lon: members[0].lon, members }));
 }
 
+/** What a marker on a screen spot stands for: its number is of the window alone. */
+export interface SpotCount<T> {
+  /** Members the number counts: the window's, or all of them when none is in it. */
+  counted: T[];
+  /** Members from before the window, listed after those of it. */
+  earlier: T[];
+}
+
+/**
+ * The window's members of a group and the rest. With "7 days" chosen, the
+ * bright marker of Hormuz said 35 with five of them of that week.
+ */
+export function countSpot<T>(members: readonly T[], inWindow: (item: T) => boolean): SpotCount<T> {
+  const counted = members.filter(inWindow);
+  if (counted.length === 0) return { counted: [...members], earlier: [] };
+  return { counted, earlier: members.filter(m => !inWindow(m)) };
+}
+
+/** What the window holds leads its group: more than any `labelPriority`. */
+export const IN_WINDOW_PRIORITY = 100_000;
+
 /** Points closer than this on screen share one numbered marker, on the 2D map and the globe. */
 export const CLUSTER_RADIUS_PX = 10;
 

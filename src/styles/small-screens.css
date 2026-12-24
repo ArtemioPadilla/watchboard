@@ -5,8 +5,7 @@
 
 @media (max-width: 768px) {
 
-  /* Hide the timeline bar's legend and stats on mobile — they overlap and clutter the small screen */
-  .utl-legend { display: none !important; }
+  /* Hide the timeline bar's stats on mobile: the room is the map's */
   .utl-stats { display: none !important; }
 
   /* Globe header: hide on mobile (the sheet has it) */
