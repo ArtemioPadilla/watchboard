@@ -9,18 +9,22 @@
         "iran-conflict/kpis/brent_crude",
         "yemen-conflict/kpis/brent-crude-price",
         "trump-presidencies/econ/brent-crude-oil-price",
-        "ukraine-war/econ/russia-oil-price-brent"
+        "ukraine-war/econ/russia-oil-price-brent",
+        "markets/econ/brent"
       ],
-      "labels": "\\bbrent\\b"
+      "labels": "\\bbrent\\b",
+      "feed": "markets/econ/brent"
     },
     {
       "id": "wti-crude",
       "what": "Price of a barrel of WTI crude, US dollars",
       "members": [
         "united-states/kpis/oil-price-wti",
-        "iran-conflict/econ/wti_crude"
+        "iran-conflict/econ/wti_crude",
+        "markets/econ/wti"
       ],
-      "labels": "\\bwti\\b"
+      "labels": "\\bwti\\b",
+      "feed": "markets/econ/wti"
     },
     {
       "id": "us-gasoline",
@@ -37,36 +41,44 @@
       "members": [
         "global-recession-risk/kpis/fed-funds-rate",
         "united-states/kpis/federal-funds-rate",
-        "trump-presidencies/econ/federal-reserve-rate"
+        "trump-presidencies/econ/federal-reserve-rate",
+        "markets/kpis/fed-rate"
       ],
-      "labels": "\\bfed(?:eral)? funds\\b"
+      "labels": "\\bfed(?:eral)? funds\\b",
+      "feed": "markets/kpis/fed-rate"
     },
     {
       "id": "ecb-deposit-rate",
       "what": "ECB deposit facility rate",
       "members": [
         "global-recession-risk/kpis/ecb-deposit-rate",
-        "european-union/econ/ecb-interest-rate"
+        "european-union/econ/ecb-interest-rate",
+        "markets/kpis/ecb-rate"
       ],
-      "labels": "\\becb\\b.*\\brate\\b"
+      "labels": "\\becb\\b.*\\brate\\b",
+      "feed": "markets/kpis/ecb-rate"
     },
     {
       "id": "boj-policy-rate",
       "what": "Bank of Japan policy rate",
       "members": [
         "japan/kpis/boj-policy-rate",
-        "global-recession-risk/kpis/boj-policy-rate"
+        "global-recession-risk/kpis/boj-policy-rate",
+        "markets/kpis/boj-rate"
       ],
-      "labels": "\\bboj\\b"
+      "labels": "\\bboj\\b",
+      "feed": "markets/kpis/boj-rate"
     },
     {
       "id": "banxico-rate",
       "what": "Banco de México target rate",
       "members": [
         "sheinbaum-presidency/kpis/banxico-rate",
-        "mexico/kpis/banxico-rate"
+        "mexico/kpis/banxico-rate",
+        "markets/kpis/banxico-rate"
       ],
-      "labels": "\\bbanxico\\b"
+      "labels": "\\bbanxico\\b",
+      "feed": "markets/kpis/banxico-rate"
     },
     {
       "id": "usd-mxn",
@@ -74,9 +86,11 @@
       "members": [
         "sheinbaum-presidency/kpis/peso-usd-rate",
         "mexico/kpis/peso-usd-rate",
-        "usmca-trade-rupture/econ/mexico-peso-usd"
+        "usmca-trade-rupture/econ/mexico-peso-usd",
+        "markets/econ/usd-mxn"
       ],
-      "labels": "\\bmexican peso\\b|\\bpeso / usd exchange rate$"
+      "labels": "\\bmexican peso\\b|\\bpeso / usd exchange rate$",
+      "feed": "markets/econ/usd-mxn"
     },
     {
       "id": "mexico-inflation",
@@ -145,9 +159,11 @@
       "what": "Yield of the 10-year US Treasury note",
       "members": [
         "global-recession-risk/kpis/us-10y-treasury-yield",
-        "trump-presidencies/econ/10yr-treasury-yield"
+        "trump-presidencies/econ/10yr-treasury-yield",
+        "markets/econ/us-10y"
       ],
-      "labels": "\\b10[- ]?y(?:ea)?r?\\b.*\\btreasury\\b"
+      "labels": "\\b10[- ]?y(?:ea)?r?\\b.*\\btreasury\\b",
+      "feed": "markets/econ/us-10y"
     },
     {
       "id": "us-national-debt",

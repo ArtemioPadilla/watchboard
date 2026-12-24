@@ -30,7 +30,7 @@ import { pathToFileURL } from 'node:url';
 import { casualtyTier, figureProblem, sameMeasure, tidyFigure } from '../src/lib/figures';
 import type { CasualtyRow, EconItem, KpiItem } from '../src/lib/schemas';
 import { editRows, type Row } from './lib/rows-file';
-import { FiguresSchema, jumps, memberValue, newest, parseMember, withFigure, type FigureFile, type SharedFigure } from './lib/shared-figures';
+import { FiguresSchema, jumps, memberValue, parseMember, standing, withFigure, type FigureFile, type SharedFigure } from './lib/shared-figures';
 
 export interface Outcome { ref: string; what: 'restored' | 'left-out' | 'standing' | 'one-per-page' | 'shared'; detail: string }
 
@@ -145,7 +145,7 @@ export function settle(root: string, opts: { base: string | null; tracker?: stri
       const row = files.rows(member.tracker, member.file).find((r) => r.id === member.id);
       return row && memberValue(member, row) ? [{ member, row }] : [];
     });
-    return { figure, members, from: members.length > 1 ? newest(members) : undefined };
+    return { figure, ...standing(figure, members) };
   });
   for (const { figure, members, from } of chosen) {
     if (!from) continue;

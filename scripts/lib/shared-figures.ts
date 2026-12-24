@@ -25,6 +25,8 @@ export const FiguresSchema = z.object({
     what: z.string().min(8),
     /** `tracker/kpis|econ|casualties/row-id`, and for a casualty row's injured `…/injured`. The first is the reference on a tie. */
     members: z.array(z.string().regex(/^[a-z0-9-]+\/(?:kpis|econ|casualties)\/[^/]+(?:\/injured)?$/)).min(2),
+    /** A member that public data keeps (kpi-data/): it gives its figure like any other when it is the newest and never takes one, which `cli.ts restore` would undo. */
+    feed: z.string().optional(),
     /** Labels that sound like this figure: a row outside the list that matches is reported. */
     labels: z.string().optional(),
   })),
@@ -63,6 +65,16 @@ export function newest<T extends { member: Member; row: Row }>(all: readonly T[]
     const [bd, bt] = rank(best);
     return d > bd || (d === bd && t > bt) ? m : best;
   });
+}
+
+/** The members that must say the same and who they say it after. A feed that is behind the others stands aside until it catches up. */
+export function standing<T extends { member: Member; row: Row }>(figure: SharedFigure, all: readonly T[]): { members: T[]; from?: T } {
+  if (all.length < 2) return { members: [...all] };
+  let from = newest(all);
+  // A market price of the same day is the feed's; a rate may have been decided since the feed was read.
+  const feed = all.find((m) => m.member.ref === figure.feed && m.member.file === 'econ');
+  if (feed && str(feed.row.lastUpdated).slice(0, 10) >= str(from.row.lastUpdated).slice(0, 10)) from = feed;
+  return { members: all.filter((m) => m.member.ref !== figure.feed || m === from), from };
 }
 
 /** A figure five times what it was overnight is a unit gone wrong, not news to spread to seven pages. */

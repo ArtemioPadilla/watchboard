@@ -7,7 +7,7 @@
 import { casualtyTier, figureProblem, sameMeasure } from '../../src/lib/figures';
 import type { CasualtyRow, EconItem, KpiItem } from '../../src/lib/schemas';
 import type { Row } from './rows-file';
-import { FIGURE_FILES, memberValue, parseMember, type FigureFile, type SharedFigure } from './shared-figures';
+import { FIGURE_FILES, memberValue, parseMember, standing, type FigureFile, type SharedFigure } from './shared-figures';
 
 export type Corpus = ReadonlyMap<string, Partial<Record<FigureFile, readonly Row[]>>>;
 export interface FigureIssue { ref: string; message: string }
@@ -36,13 +36,14 @@ export function figureIssues(corpus: Corpus, figures: readonly SharedFigure[]): 
     }
   }
   for (const figure of figures) {
-    const values = figure.members.flatMap((ref) => {
+    const all = figure.members.flatMap((ref) => {
       const m = parseMember(ref);
       const row = corpus.get(m.tracker)?.[m.file]?.find((r) => r.id === m.id);
       if (!row) warnings.push({ ref, message: `ontology/figures.json lists it under "${figure.id}" and the row does not exist` });
       const value = row && memberValue(m, row);
-      return value ? [{ ref, value }] : [];
+      return row && value ? [{ member: m, row, ref, value }] : [];
     });
+    const values = standing(figure, all).members;
     const other = values.find((v) => v.value !== values[0].value);
     if (other) errors.push({ ref: other.ref, message: `${figure.what}: "${other.value}" here and "${values[0].value}" in ${values[0].ref} (npx tsx scripts/settle-figures.ts gives both the newest)` });
     if (!figure.labels) continue;

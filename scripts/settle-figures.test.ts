@@ -47,6 +47,15 @@ describe('settle', () => {
     expect(figureIssues(corpus(), loadFigures(root)).errors).toEqual([]);
     expect(settle(root, { base: 'HEAD' }).files).toEqual([]);
   });
+  it('a feed gives its figure and never takes one: behind the others, it stands aside', () => {
+    put('ontology/figures.json', { figures: [{ id: 'brent', what: 'Brent crude price', members: ['a/kpis/brent', 'b/econ/oil'], feed: 'b/econ/oil' }] });
+    expect(figureIssues(corpus(), loadFigures(root)).errors.filter((e) => e.ref.endsWith('oil'))).toEqual([]);
+    settle(root, { base: 'HEAD' });
+    expect(get('trackers/b/data/econ.json')[0].value).toBe('$103/bbl');
+    put('trackers/b/data/econ.json', [econ('oil', 'Oil Benchmark', '$95.10', '2026-12-24')]);
+    settle(root, { base: 'HEAD' });
+    expect(get('trackers/a/data/kpis.json')[0].value).toBe('$95.10');
+  });
   it('a status goes back to the figure it replaced; a new one is left out', () => {
     const rows = get('trackers/b/data/kpis.json');
     put('trackers/b/data/kpis.json', [rows[0], { ...rows[1], value: 'Raised on Dec 10' }, kpi('new', 'Talks', 'Suspended', '2026-12-24')]);
