@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T15:11:05Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sudan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.arabnews.com/middle-east/drone-attack-kills-12-in-sudans-darfur-medical-source-3017659",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
