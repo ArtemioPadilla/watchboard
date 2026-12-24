@@ -39,7 +39,8 @@
     "delta": "-0.2pp",
     "deltaNote": "From Jan 2026 baseline 3.3%; adverse/severe scenarios -0.8pp to -1.3pp from baseline",
     "trend": "down",
-    "lastUpdated": "2026-04-18T12:00:00Z"
+    "lastUpdated": "2026-04-18T12:00:00Z",
+    "sourceUrl": "https://www.imf.org/en/publications/weo/issues/2026/04/14/world-economic-outlook-april-2026"
   },
   {
     "id": "us-unemployment",
@@ -68,7 +69,8 @@
       "value": 0.1,
       "direction": "up",
       "period": "since previous reading"
-    }
+    },
+    "sourceUrl": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html"
   },
   {
     "id": "fed-funds-rate",
@@ -79,7 +81,8 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"},
+    "sourceUrl": "https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.US"
   },
   {
     "id": "ecb-deposit-rate",
@@ -90,7 +93,8 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"},
+    "sourceUrl": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV"
   },
   {
     "id": "us-10y-treasury-yield",
@@ -107,7 +111,8 @@
     },
     "deltaNote": "SEPT 4-10 ARC: The Sept 4 jobs blowout sent the 10Y back to 4.79%, near its Sept 2 cycle high, as CME hike odds rose to ~58%. Yields kept climbing into the new week: a fourth straight losing session for stocks on Sept 9 came alongside the 10Y touching its highest level since 2023 even after Treasury Secretary Bessent unveiled a $6B bond buyback plan aimed at supporting liquidity. The move culminated Sept 10 when the Aug PPI showed wholesale inflation accelerating to 5.4% YoY (energy +4.2%, diesel +24.1%) on the Gulf conflict's oil shock \u2014 the same day Brent topped $105-107/bbl (highest in ~4 months) and diesel hit a record $5.94/gal \u2014 sending the 10Y to roughly 4.97%, its firmest level since October 2023. The Sept 11 CPI (core 0.3% MoM, hot) pushed Fed hike odds to ~87%, though yields eased modestly as oil pulled back and stocks rallied. The 30-year's Aug 17 peak of 5.31-5.32% (highest since June 2007) remains the cycle high for that tenor. SEPT 14-16: Monday's postponed Salalah Hormuz talks pushed the 10Y to an intraday ~5.00% (Sept 14); a third losing session for stocks Sept 15 touched an intraday 5.02%, surpassing the 2023 peak to the highest since July 2007, before the Sept 16 FOMC hike itself saw the 10Y ease back below 5% to ~4.95% at the close. SEPT 17-18: The 10Y eased a further ~5bp to ~4.94-4.96% on Sept 17 as oil retreated and stocks rallied, snapping an eight-session rising streak \u2014 only to reverse Sept 18 after Iran's Revolutionary Guard struck the Togo-flagged tanker Trend in the Strait of Hormuz and warned unauthorized vessels face 'destruction,' pushing the yield back toward 5% as traders raised bets on a further October Fed hike. National debt concerns (nearing $40T), stubborn above-target inflation, and the unresolved US-Iran Gulf conflict remain the structural floor under long-end yields.",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://www.koreatimes.co.kr/world/20261222/us-stocks-tick-higher-as-wall-street-heads-for-4th-straight-gain"
   },
   {
     "id": "us-consumer-confidence",
@@ -161,7 +166,8 @@
     "delta": "Announced tariffs (Aug 25) became operative Sept 8 \u2014 status moved from threat to enforced two-way trade barrier",
     "deltaNote": "SEPT 8: Canada's retaliatory tariffs took effect exactly as announced Aug 25, with no last-minute deal reached. Goods already in transit on Sept 8 are exempt.",
     "trend": "up",
-    "lastUpdated": "2026-09-08T04:00:00Z"
+    "lastUpdated": "2026-09-08T04:00:00Z",
+    "sourceUrl": "https://www.cnbc.com/2026/09/08/canada-retaliatory-tariffs.html"
   },
   {
     "id": "china-gdp-2025",
@@ -197,6 +203,7 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"},
+    "sourceUrl": "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
   }
 ]
