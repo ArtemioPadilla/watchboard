@@ -31,7 +31,7 @@ Format: the daily brief. The context lists the stories already chosen, in order.
 - context: optional, at most 100 characters, one line under the headline: why it matters or what led to it.
 - say: what the voice reads for this story, 2 sentences, at most 230 characters. The first sentence states the news (it may repeat the headline in other words); the second gives one fact of context or says who reported it.
 - kpiId: optional, the id of ONE kpi of that story whose figure helps understand the news. Leave it out when none is directly related.
-- link: optional, when the event connects the place it is drawn at to one other listed place (a strike from one to the other, a broken relation, an agreement). kind is "strike", "cut" (a relation broken) or "link".
+- link: optional, when the event connects the place it is drawn at to one other listed place (a strike from one to the other, a broken relation, an agreement). kind is "strike", "cut" (a relation broken) or "link". For a strike, placeId is where it came FROM (the attacker's country, never the target): the arrow lands at drawnAt. Leave it out when the event does not say who struck.
 - caveat: optional, at most 30 characters, e.g. "Single source", "Based on state media", "Army's own figures".
 `.trim();
 
@@ -41,7 +41,7 @@ Format: the deep dive — one story explained in about 70 seconds, for someone w
 {"format":"deepdive","title":"…","scenes":[ … ]}
 
 1. {"kind":"hook","eventId":"<anchorEventId>","headline":"…","highlight":"…","say":"…"} — headline at most 48 characters; say: 1-2 sentences that state the news and promise what we know and what we don't.
-2. {"kind":"where","placeIds":["p1","p2"],"highlights":[{"country":"…","color":"red|amber|blue|green"}],"arcs":[{"from":"p1","to":"p2","kind":"strike|link|cut"}],"say":"…"} — where this happens and who is involved. Place ids and country names only from the context lists.
+2. {"kind":"where","placeIds":["p1","p2"],"highlights":[{"country":"…","color":"red|amber|blue|green"}],"arcs":[{"from":"p1","to":"p2","kind":"strike|link|cut"}],"say":"…"} — where this happens and who is involved. Place ids and country names only from the context lists. A strike's "from" is the attacker and its "to" is what was hit; one no event states is not drawn.
 3. {"kind":"timeline","items":[{"eventId":"…","label":"…"}],"say":"…"} — 2 to 5 earlier events that led here, oldest first; label at most 28 characters. In say, name every item in that order with its date ("On December 18, …"), one short sentence each: an item the voice does not name is left out, so list only what fits. The video shows each event's own date: do not put dates in labels.
 4. {"kind":"numbers","kpiIds":["…"],"say":"…"} — 1 to 3 KPIs that measure the situation; say the figures with what they measure and who counted them.
 5. optional, one of:

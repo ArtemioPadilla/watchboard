@@ -62,3 +62,22 @@ export function kpiMeta(source: string | undefined, asOf: string | undefined, wi
 /** How much the row above a headline shrinks to stay on one line: 28 px JetBrains Mono is 16.8 px a character plus 2 of spacing. */
 export const kickerScale = (left: string, right: string | undefined, width: number): number =>
   Math.max(0.65, Math.min(1, (width - 14 - (right ? 48 : 16)) / ((left.length + (right?.length ?? 0)) * 18.8)));
+
+/** Longer headlines get a smaller size so four lines still fit above the map. */
+export const headlineSize = (text: string) => (text.length <= 48 ? 84 : text.length <= 66 ? 74 : text.length <= 84 ? 64 : 56);
+export const HEADLINE = { top: 336, width: 866 };
+/** Where the headline ends, by its likely height (lines × size). */
+export function headlineBottom(headline: string): number {
+  const size = headlineSize(headline);
+  const lines = Math.min(5, Math.ceil(headline.length / Math.floor(HEADLINE.width / (size * 0.52))));
+  return HEADLINE.top + lines * size * 1.03;
+}
+/** The context line under it: 40 px type, 1.2 line height, at least 40 characters a line. */
+export const CONTEXT = { gap: 36, size: 40, leading: 48, chars: 40 };
+export const contextBottom = (headline: string, context: string) => headlineBottom(headline) + CONTEXT.gap + Math.ceil(context.length / CONTEXT.chars) * CONTEXT.leading;
+
+/** How visible a pin and its name are between the text above and the card or captions below: they fade before they touch either. */
+export function pinFade(y: number, top: number, bottom: number): number {
+  const clamp = (x: number) => Math.max(0, Math.min(1, x));
+  return clamp((y - 22 - top) / 24) * clamp((bottom - 22 - y) / 24);
+}
