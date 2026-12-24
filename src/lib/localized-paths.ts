@@ -44,3 +44,8 @@ export function toLocalePath(path: string, locale: string): string {
 export function fromLocalePath(path: string, locale: string): string {
   return PATHS[locale] ? swap(path, PATHS[locale].map(([en, local]) => [local, en] as const)) : path;
 }
+
+/** The language an address without a prefix is written in: `/hoy/` is Spanish, `/carte/` French, `/today/` none in particular. */
+export function localeOfPath(path: string): 'es' | 'fr' | 'pt' | null {
+  return (['es', 'fr', 'pt'] as const).find((l) => PATHS[l].some(([, local]) => path === local)) ?? null;
+}

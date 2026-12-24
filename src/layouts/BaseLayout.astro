@@ -8,7 +8,7 @@ import LocaleOffer from '../components/static/LocaleOffer.astro';
 import { jsonLd } from '../lib/json-ld';
 import { pageSeoLinks, brandTitle, isNoindexPath } from '../lib/seo';
 import { getSeoIndex } from '../lib/seo-index';
-import type { Locale } from '../i18n/translations';
+import { SUPPORTED_LOCALES, type Locale } from '../i18n/locales';
 
 interface Props {
   title: string;
@@ -30,11 +30,13 @@ interface Props {
   ogImage?: string;
   /** `false` leaves out the site menu: the 3D globe and the home page fill the screen. */
   menu?: boolean;
+  /** The menu in each language, for the 404 page to show the one of the address (not-found.ts). */
+  menuPerLocale?: boolean;
   /** og:type, "website" unless the page says otherwise (event pages: "article"). */
   ogType?: string;
 }
 
-const { title, description, trackerSlug, githubRepo, locale = 'en', noindex = false, canonical = true, ogImage, ogType = 'website', menu = true } = Astro.props;
+const { title, description, trackerSlug, githubRepo, locale = 'en', noindex = false, canonical = true, ogImage, ogType = 'website', menu = true, menuPerLocale = false } = Astro.props;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
@@ -312,8 +314,9 @@ const ogImageUrl = ogImage ?? (trackerSlug
   <AlertsBell locale={locale as Locale} />
   
   {/* A page of a topic with no other language of its own offers the topic's. */}
-  {menu && <SiteHeader locale={locale as Locale} fallbackPath={trackerSlug ? `/${trackerSlug}/` : undefined} />}
-  {menu && locale === 'en' && <LocaleOffer />}
+  {menuPerLocale && SUPPORTED_LOCALES.map((l) => <div data-missing-lang={l} hidden={l !== 'en'}><SiteHeader locale={l} fallbackPath="/" /></div>)}
+  {menu && !menuPerLocale && <SiteHeader locale={locale as Locale} fallbackPath={trackerSlug ? `/${trackerSlug}/` : undefined} />}
+  {menu && !menuPerLocale && locale === 'en' && <LocaleOffer />}
   <slot />
   {canonical && <p class="print-only">{pageUrl}</p>}
 

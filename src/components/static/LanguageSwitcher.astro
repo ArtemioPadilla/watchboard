@@ -8,6 +8,7 @@
  * in the site menu (SiteHeader).
  */
 import { languageLinks } from '../../lib/language-links';
+import { localizedPath, splitLocale } from '../../lib/seo';
 import { getSeoIndex } from '../../lib/seo-index';
 import { t, type Locale } from '../../i18n/translations';
 
@@ -22,7 +23,9 @@ const { locale = 'en', fallbackPath, class: className } = Astro.props;
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const { localizedSlugs, spanishEvents } = getSeoIndex();
-const links = languageLinks({ pathname: Astro.url.pathname, basePath, localizedSlugs, spanishEvents, fallbackPath });
+// The page's own language is the prop's: the 404 page has one menu per language at one address.
+const pathname = `${basePath}${localizedPath(splitLocale(Astro.url.pathname, basePath).path, locale).slice(1)}`;
+const links = languageLinks({ pathname, basePath, localizedSlugs, spanishEvents, fallbackPath });
 ---
 {links.length > 1 && (
   <nav class:list={['lang-switch', className]} aria-label={t('lang.switcher', locale)}>

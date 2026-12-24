@@ -96,7 +96,19 @@ describe('404 page', () => {
 
   it('keeps ready, and hidden, the way back from an event that is only in English', async () => {
     const html = await container.renderToString(NotFound, { request: new Request(`${SITE}/404/`) });
-    expect(html).toMatch(/<div data-missing-event hidden[ >]/);
-    expect(html).toMatch(/<div data-missing-page[ >]/);
+    expect(html).toMatch(/<div class="not-found-event" data-missing-event hidden[ >]/);
+  });
+
+  it('has its menu, its words and its search in the four languages, English in sight', async () => {
+    const html = await container.renderToString(NotFound, { request: new Request(`${SITE}/404/`) });
+    for (const [l, today, search] of [['en', '/today/', '/search/'], ['es', '/es/hoy/', '/es/search/'], ['fr', '/today/', '/fr/search/'], ['pt', '/today/', '/pt/search/']]) {
+      const [menu, words] = html.split(`data-missing-lang="${l}"`).slice(1);
+      expect(menu.slice(0, 5000), l).toContain(`href="${today}"`);
+      expect(words.slice(0, 1500), l).toContain(`action="${search}"`);
+      expect(/^[^>]*\bhidden/.test(menu), l).toBe(l !== 'en');
+      expect(/^[^>]*\bhidden/.test(words), l).toBe(l !== 'en');
+    }
+    // The menu in Spanish is on a page in Spanish: from it the reader goes to the other three.
+    expect(html.split('data-missing-lang="es"')[1].slice(0, 5000)).toMatch(/href="\/"[^>]*hreflang="en"/);
   });
 });

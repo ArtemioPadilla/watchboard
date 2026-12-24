@@ -1,40 +1,46 @@
 ---
+/**
+ * GitHub Pages serves this file for every unknown address, so it is not a page
+ * of its own: no canonical (it used to claim /404/) and noindex. It carries
+ * its few words in the four languages, and src/lib/not-found.ts shows the ones
+ * of the address, leads to the page it meant or offers the topic most like it.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES } from '../i18n/locales';
+import { localePrefix, t } from '../i18n/translations';
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
-// GitHub Pages serves this file for every unknown URL, so it is not a page of
-// its own: no canonical (it used to claim /404/) and noindex. Its language, and
-// the way out of an event that is not in Spanish, are settled in the browser
-// (src/lib/not-found.ts).
 ---
-<BaseLayout title="Page Not Found — Watchboard" noindex canonical={false}>
-  <main id="main-content">
-    <div class="not-found">
-      <div class="not-found-code" aria-hidden="true">404</div>
-      <div data-missing-event hidden>
-        <h1 class="not-found-title">Este evento no tiene página en español</h1>
-        <p class="not-found-desc">Está en inglés: su texto aún no se traduce, o cambió y espera una traducción nueva.</p>
-        <div class="not-found-actions">
-          <a href={basePath} class="wb-pill wb-pill--main" hreflang="en" data-english>Leerlo en inglés</a>
-          <a href={basePath} class="wb-pill" data-topic>Ir al tema en español</a>
-        </div>
-      </div>
-      <div data-missing-page>
-        <h1 class="not-found-title" data-i18n data-es="Página no encontrada" data-fr="Page non trouvée" data-pt="Página não encontrada">Page Not Found</h1>
-        <p class="not-found-desc" data-i18n data-es="La página que buscas no existe o ha sido movida." data-fr="La page que vous recherchez n'existe pas ou a été déplacée." data-pt="A página que você procura não existe ou foi movida.">The page you're looking for doesn't exist or has been moved.</p>
-        <div class="not-found-actions">
-          <a href={basePath} class="wb-pill wb-pill--main" data-i18n data-es="← Volver a Watchboard" data-fr="← Retour à Watchboard" data-pt="← Voltar ao Watchboard">← Back to Watchboard</a>
-          <a href={`${basePath}search/`} class="wb-pill" data-i18n data-es="Buscar trackers" data-fr="Rechercher des trackers" data-pt="Pesquisar rastreadores">Search Trackers</a>
-        </div>
-      </div>
+<BaseLayout title="Page not found" noindex canonical={false} menuPerLocale>
+  <main id="main-content" class="not-found">
+    <div class="not-found-code" aria-hidden="true">404</div>
+    <div class="not-found-event" data-missing-event hidden>
+      <h1>Este evento no tiene página en español</h1>
+      <p>Está en inglés: su texto aún no se traduce, o cambió y espera una traducción nueva.</p>
+      <p class="not-found-go">
+        <a href={basePath} class="wb-pill wb-pill--main" hreflang="en" data-english>Leerlo en inglés</a>
+        <a href={basePath} class="wb-pill" data-topic>Ir al tema en español</a>
+      </p>
     </div>
+    {SUPPORTED_LOCALES.map((l) => (
+      <div data-missing-lang={l} lang={l} hidden={l !== 'en'}>
+        <h1>{t('missing.title', l)}</h1>
+        <p>{t('missing.text', l)}</p>
+        <p class="not-found-topic" data-missing-topic hidden>{t('missing.topic', l)} <a href={basePath}></a>?</p>
+        <form action={`${basePath}${localePrefix(l)}search/`} role="search">
+          <input name="q" type="search" aria-label={t('missing.search', l)} placeholder={t('missing.search', l)} />
+          <button type="submit" class="wb-pill wb-pill--main">{t('search.go', l)}</button>
+        </form>
+        <p class="not-found-go"><a href={`${basePath}${localePrefix(l)}`} class="wb-pill">{t('missing.home', l)}</a></p>
+      </div>
+    ))}
   </main>
 </BaseLayout>
 
 <script>
   import { installNotFound } from '../lib/not-found';
-  installNotFound(document, window, import.meta.env.BASE_URL);
+  void installNotFound(document, window, import.meta.env.BASE_URL);
 </script>
 
 <style>
@@ -44,21 +50,29 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     align-items: center;
     justify-content: center;
     min-height: 60vh;
-    text-align: center;
     padding: 2rem 1rem;
+    text-align: center;
     font-family: var(--font-text);
+    color: var(--text-secondary);
   }
-
-  .not-found-code { font-family: var(--font-title); font-size: 5rem; font-weight: 600; line-height: 1; color: var(--text-muted); margin-bottom: 0.5rem; }
-
-  .not-found-title { font-family: var(--font-title); font-size: var(--size-title); font-weight: 600; color: var(--text-primary); margin: 0 0 0.75rem; }
-
-  .not-found-desc { font-size: 1rem; color: var(--text-secondary); margin: 0 auto 2rem; max-width: 400px; }
-
-  .not-found-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
+  .not-found-code { font-family: var(--font-title); font-size: 5rem; font-weight: 600; line-height: 1; color: var(--text-muted); }
+  .not-found h1 { margin: 0.5rem 0 0.75rem; font-family: var(--font-title); font-size: var(--size-headline); font-weight: 600; color: var(--text-primary); }
+  .not-found p { max-width: 400px; margin: 0 auto; }
+  .not-found .not-found-topic { margin-top: 1rem; font-size: 1.15rem; color: var(--text-primary); }
+  .not-found-topic a { color: var(--accent-blue); font-weight: 600; text-underline-offset: 3px; }
+  .not-found form { display: flex; gap: 8px; max-width: 400px; margin: 1.5rem auto 1rem; }
+  .not-found input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-panel);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit;
   }
+  .not-found form .wb-pill { min-height: 44px; }
+  .not-found-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .not-found-event p + p { margin-top: 1.5rem; }
 </style>

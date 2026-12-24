@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { addressLanguage, missingSpanishEvent } from './not-found';
+import { addressesLike, addressLanguage, addressWords, missingSpanishEvent, topicLike } from './not-found';
+import type { TopicNames } from './topic-names';
 
 describe('the 404 page', () => {
   it('knows an event that is not in Spanish by its address', () => {
@@ -14,5 +15,50 @@ describe('the 404 page', () => {
     expect(addressLanguage('/es/nada/')).toBe('es');
     expect(addressLanguage('/wb/pt/nada/', '/wb/')).toBe('pt');
     expect(addressLanguage('/estonia/')).toBeNull();
+    // An address of ours without its prefix: the word says which language.
+    expect(addressLanguage('/hoy/2026-12-23/')).toBe('es');
+    expect(addressLanguage('/carte/')).toBe('fr');
+  });
+
+  it.each([
+    ['/hoy/', '/es/hoy/'],
+    ['/hoy/2026-12-23/', '/es/hoy/2026-12-23/'],
+    ['/temas/', '/es/temas/'],
+    ['/temas', '/es/temas/'],
+    ['/mapa/', '/es/mapa/'],
+    ['/carte/', '/fr/carte/'],
+    ['/es/today/', '/es/hoy/'],
+    ['/es/topics/', '/es/temas/'],
+    ['/es/map/', '/es/mapa/'],
+    ['/es/about/', '/about/'],
+    ['/es/ukraine/about/', '/ukraine/about/'],
+    ['/es/ukraine/globe/', '/ukraine/globe/'],
+    ['/fr/today/', '/today/'],
+    ['/pt/methodology/', '/methodology/'],
+  ])('%s leads to %s', (from, to) => {
+    expect(addressesLike(from)[0]).toBe(to);
+    // Never back to itself: the page would load for ever.
+    expect(addressesLike(from)).not.toContain(from);
+  });
+
+  it('asks nothing for an address in no language, nor for an event, which has its own way out', () => {
+    expect(addressesLike('/nada/')).toEqual([]);
+    expect(addressesLike('/es/gaza-war/events/2026-12-19-rafah-crossing/')).toEqual([]);
+    expect(addressesLike('/wb/es/today/', '/wb/')[0]).toBe('/wb/es/hoy/');
+  });
+
+  it('finds the topic an address was written for', () => {
+    const topics: TopicNames[] = [
+      { slug: 'ice-history', names: ['ICE', 'ice history'], label: {} },
+      { slug: 'spacex-history', names: ['SpaceX', 'spacex history'], label: {} },
+      { slug: 'ukraine-war', names: ['Ukraine War', 'Guerra en Ucrania'], label: {} },
+    ];
+    const like = (path: string) => topicLike(addressWords(path), topics)?.slug;
+    expect(like('/es/ice/')).toBe('ice-history');
+    expect(like('/es/spacex/')).toBe('spacex-history');
+    expect(like('/guerra-ucrania/algo/')).toBe('ukraine-war');
+    expect(like('/ukrane-war.html')).toBe('ukraine-war');
+    expect(like('/zzqxj/')).toBeUndefined();
+    expect(like('/es/')).toBeUndefined();
   });
 });
