@@ -1,0 +1,73 @@
+---
+/** /videos/ and /es/videos/: the recent videos, playable, and what the earlier ones told. */
+import VideoPlayer from './VideoPlayer.astro';
+import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
+import { homeDay } from '../../lib/home-edition';
+import { topicName } from '../../lib/local-text';
+import { VIDEO_TEXT, videosIn, type VideoLocale } from '../../lib/site-videos';
+import { loadSiteVideos } from '../../lib/site-videos-node';
+import { loadVideoArchive } from '../../lib/static-page-data';
+import { loadTrackerConfig } from '../../lib/tracker-registry';
+
+interface Props { locale: VideoLocale }
+const { locale } = Astro.props;
+const w = VIDEO_TEXT[locale];
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const topicBase = `${basePath}${locale === 'es' ? 'es/' : ''}`;
+const videos = videosIn(loadSiteVideos(), locale);
+
+/** Days of the log to list: a longer list is a list nobody reads. */
+const EARLIER = 40;
+const shown = new Set(videos.map((v) => `${v.format} ${v.date}`));
+// The log holds the English headlines only: they are marked as English on the Spanish page.
+const earlier = loadVideoArchive()
+  .filter((e) => !shown.has(`${e.format ?? 'brief'} ${e.date}`) && e.items.some((i) => i.headline))
+  .slice(0, EARLIER)
+  .map((e) => ({
+    date: e.date,
+    items: e.items.filter((i) => i.headline).map((i) => {
+      const config = loadTrackerConfig(i.slug);
+      return { name: config ? topicName(i.slug, config.shortName, locale) : i.name, headline: i.headline, href: config && config.status !== 'draft' ? `${topicBase}${i.slug}/` : undefined };
+    }),
+  }));
+---
+<main id="main-content" class="vids">
+  <h1>{w.page}</h1>
+  <p class="vids-lede">{w.lede}</p>
+  {videos.length === 0 ? <p data-testid="videos-none">{w.none}</p> : (
+    <ul class="vids-list">{videos.map((v) => <li><VideoPlayer video={v} locale={locale} level={2} /></li>)}</ul>
+  )}
+  {videos.length > 0 && <p class="vids-note">{w.kept}</p>}
+  <p class="vids-note">{disclosureLabel('ai', locale)} · <a href={methodologyPath(locale, basePath)}>{methodologyLabel(locale)}</a></p>
+  {earlier.length > 0 && (
+    <details class="vids-earlier">
+      <summary>{w.earlier}</summary>
+      <p>{w.earlierNote}</p>
+      <dl>
+        {earlier.map((e) => (
+          <div>
+            <dt><time datetime={e.date}>{homeDay(e.date, locale)}</time></dt>
+            {e.items.map((i) => <dd>{i.href ? <a href={i.href}>{i.name}</a> : i.name}: <span lang={locale === 'es' ? 'en' : undefined}>{i.headline}</span></dd>)}
+          </div>
+        ))}
+      </dl>
+    </details>
+  )}
+</main>
+
+<style>
+  .vids { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; font-family: var(--font-text); color: var(--text-primary); }
+  .vids h1 { margin: 0; font-family: var(--font-title); font-size: 2.6rem; line-height: 1.1; }
+  .vids a { color: inherit; }
+  .vids-lede { margin: 10px 0 32px; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
+  .vids-list { margin: 0; padding: 0; list-style: none; }
+  .vids-list li { margin: 0; }
+  .vids-list > li { padding: 0 0 36px; }
+  .vids-note { margin: 0 0 8px; font-size: 0.9rem; color: var(--text-secondary); }
+  .vids-earlier { margin-top: 32px; }
+  .vids-earlier summary { min-height: 24px; cursor: pointer; font-weight: 600; }
+  .vids-earlier dl { margin: 0; }
+  .vids-earlier dt { margin: 18px 0 4px; font-weight: 600; }
+  .vids-earlier dd { margin: 0 0 6px; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+</style>

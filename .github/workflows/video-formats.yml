@@ -612,6 +612,35 @@ jobs:
           PUSH_STATE_DETAIL="The ${FORMAT} video is already posted — DO NOT re-run; commit by hand: ${REC}, video/state/daily-log.json" \
             bash scripts/ci/push-state.sh "video-${FORMAT}-${DATE}" 5
 
+      # The site plays them too: /videos/, the edition of the day and the topic's
+      # page. deploy.yml takes these artifacts by name (fetch-site-videos.ts),
+      # so nothing is added to the repository and the days below are how long
+      # a video stays on the site.
+      - name: Make the site's copies
+        id: site
+        if: ${{ !cancelled() && env.PUBLISH == 'true' && steps.qa.outputs.ok == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          ES_FILE: ${{ steps.es_cut.outputs.file }}
+        run: |
+          cd video
+          npx tsx src/formats/cli.ts site --in "../${VIDEO_FILE}" --out output/site
+          if [ -n "$ES_FILE" ]; then
+            npx tsx src/formats/cli.ts site --dir output/formats-es --in "../${ES_FILE}" --out output/site
+          fi
+
+      - name: Hand them to the next deploy
+        if: ${{ !cancelled() && env.PUBLISH == 'true' && steps.qa.outputs.ok == 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-video-${{ matrix.format }}
+          path: video/output/site/
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: ${{ matrix.format == 'deepdive' && 14 || 7 }}
+
       - name: Fail the job if something did not go out
         if: always()
         env:
@@ -622,6 +651,7 @@ jobs:
           QA: ${{ steps.qa.outputs.ok }}
           ES_CUT: ${{ steps.es_cut.outcome }}
           ES_POST: ${{ steps.post_es.outcome }}
+          SITE: ${{ steps.site.outcome }}
         run: |
           failed=0
           if [ "$QA" = "false" ]; then
@@ -630,6 +660,10 @@ jobs:
           fi
           if [ "$ES_CUT" = "failure" ]; then
             echo "::error::The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected."
+            failed=1
+          fi
+          if [ "$SITE" = "failure" ]; then
+            echo "::error::DO NOT RE-RUN — the site's copy of the video was not made (see 'Make the site's copies'); the video is already on the channels."
             failed=1
           fi
           if [ "$ES_POST" = "failure" ]; then
@@ -653,3 +687,19 @@ jobs:
             fi
           fi
           exit $failed
+
+  # A bot's commit starts no deploy, and this run's commits are in paths the
+  # deploy ignores: without this the video would wait for the next data deploy.
+  deploy-site:
+    needs: [setup, video]
+    if: ${{ !cancelled() && needs.setup.result == 'success' && needs.setup.outputs.publish == 'true' && needs.video.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write  # gh workflow run
+    steps:
+      - name: Dispatch the deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yml --repo "$REPO" --ref main

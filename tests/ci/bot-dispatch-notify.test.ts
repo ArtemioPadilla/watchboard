@@ -47,7 +47,7 @@ describe('telegram-notify is dispatched by its upstreams (N1)', () => {
     expect(job.steps).toHaveLength(1);
     expect(job.steps[0].run).toBe('gh workflow run telegram-notify.yml --repo "$REPO" --ref main');
     expect(deploy.permissions.actions).toBeUndefined();
-    for (const [name, j] of Object.entries<any>(deploy.jobs)) if (name !== 'notify-telegram') expect(j.permissions?.actions, name).toBeUndefined();
+    for (const [name, j] of Object.entries<any>(deploy.jobs)) if (name !== 'notify-telegram') expect(j.permissions?.actions, name).not.toBe('write');
   });
 
   it('a dispatch and a workflow_run for the same upstream cannot double-post', () => {
