@@ -95,7 +95,7 @@
         "year": "Nov 2002",
         "title": "Department of Homeland Security Created — Largest Government Reorganization Since 1947",
         "type": "policy",
-        "detail": "The Homeland Security Act of 2002 created the Department of Homeland Security, merging 22 federal agencies and over 187,000 employees — the largest US government reorganization since the National Security Act of 1947. The DHS consolidated CBP, ICE, FEMA, TSA, the Secret Service, and Coast Guard under a single cabinet department. The 9/11 Commission had identified communications failures between agencies as a key factor enabling the attacks.",
+        "detail": "The Homeland Security Act of 2002 created the Department of Homeland Security, merging 22 federal agencies and over 187,000 employees — the largest US government reorganization since the National Security Act of 1947. The DHS consolidated CBP, ICE, FEMA, TSA, the Secret Service, and Coast Guard under a single cabinet department. The 9/11 Commission, created on November 27, 2002, two days after the act was signed, later identified communications failures between agencies as a key factor enabling the attacks.",
         "sources": [
           {
             "name": "DHS",
@@ -194,15 +194,25 @@
       {
         "id": "hurricane-katrina-aug2005",
         "year": "Aug 29, 2005",
-        "title": "Hurricane Katrina — 1,833 Killed; Levee Failures Flood 80% of New Orleans",
+        "title": "Hurricane Katrina — 1,392 Killed; Levee Failures Flood 80% of New Orleans",
         "type": "security",
-        "detail": "Hurricane Katrina made landfall on the Gulf Coast on August 29, 2005 as a Category 4 storm. New Orleans levee failures flooded 80% of the city; over 1,833 people died and more than one million were displaced. The federal government's catastrophically slow response — FEMA Director Michael Brown's 'Brownie, you're doing a heckuva job' moment — became a defining failure of the Bush administration, exposing deep racial and economic inequalities in disaster preparedness and federal emergency management.",
+        "detail": "Hurricane Katrina made landfall on the Gulf Coast on August 29, 2005 as a Category 3 storm. New Orleans levee failures flooded 80% of the city; 1,392 people died, according to the National Hurricane Center's count as revised in 2023 (previously 1,833), and more than one million were displaced. The federal government's catastrophically slow response — FEMA Director Michael Brown's 'Brownie, you're doing a heckuva job' moment — became a defining failure of the Bush administration, exposing deep racial and economic inequalities in disaster preparedness and federal emergency management.",
         "sources": [
           {
             "name": "FEMA",
             "tier": 1,
             "url": "https://www.fema.gov/disaster/1603",
             "pole": "western"
+          },
+          {
+            "name": "National Hurricane Center, Tropical Cyclone Report",
+            "tier": 1,
+            "url": "https://www.nhc.noaa.gov/data/tcr/AL122005_Katrina.pdf"
+          },
+          {
+            "name": "National Weather Service Mobile",
+            "tier": 1,
+            "url": "https://www.weather.gov/mob/katrina"
           }
         ],
         "lastUpdated": "2026-04-26T20:00:00Z",
@@ -297,13 +307,18 @@
         "year": "Jan 20, 2009",
         "title": "Obama Inaugurated — First African American President; 1.8 Million at National Mall",
         "type": "political",
-        "detail": "Barack Obama was inaugurated as the 44th President on January 20, 2009, becoming the first African American to hold the office. An estimated 1.8 million people attended the National Mall ceremony. Obama inherited two wars, a collapsing economy (-5.4% GDP growth in Q4 2008), and an unemployment rate rising toward 10%. He entered office with a 67% approval rating and a Democratic supermajority in the Senate.",
+        "detail": "Barack Obama was inaugurated as the 44th President on January 20, 2009, becoming the first African American to hold the office. An estimated 1.8 million people attended the National Mall ceremony. Obama inherited two wars, a collapsing economy (-5.4% GDP growth in Q4 2008), and an unemployment rate rising toward 10%. He entered office with a 67% approval rating and a Democratic majority in the Senate, which reached the 60 votes needed to overcome filibusters on July 7, 2009, when Al Franken was sworn in.",
         "sources": [
           {
             "name": "White House",
             "tier": 1,
             "url": "https://obamawhitehouse.archives.gov/",
             "pole": "western"
+          },
+          {
+            "name": "Roll Call",
+            "tier": 3,
+            "url": "https://www.rollcall.com/2009/07/07/franken-takes-seat-in-the-senate/"
           }
         ],
         "lastUpdated": "2026-04-26T20:00:00Z",
@@ -439,15 +454,20 @@
       {
         "id": "boston-marathon-bombing-apr2013",
         "year": "Apr 15, 2013",
-        "title": "Boston Marathon Bombing — 3 Killed, 264 Injured; City Locked Down for 4 Days",
+        "title": "Boston Marathon Bombing — 3 Killed, 264 Injured; Boston Area Locked Down for a Day",
         "type": "security",
-        "detail": "Chechen-American brothers Dzhokhar and Tamerlan Tsarnaev detonated two homemade pressure cooker bombs near the Boston Marathon finish line on April 15, 2013, killing 3 and injuring 264. Tamerlan was killed in a police confrontation three days later; Dzhokhar was captured after a massive manhunt that locked down the Boston metropolitan area. Dzhokhar Tsarnaev was convicted on all 30 counts in 2015 and sentenced to death — a sentence upheld by the Supreme Court in 2022.",
+        "detail": "Chechen-American brothers Dzhokhar and Tamerlan Tsarnaev detonated two homemade pressure cooker bombs near the Boston Marathon finish line on April 15, 2013, killing 3 and injuring 264. Tamerlan was killed in a police confrontation early on April 19, four days later; Dzhokhar was captured after a massive manhunt that locked down the Boston metropolitan area for one day, April 19. Dzhokhar Tsarnaev was convicted on all 30 counts in 2015 and sentenced to death — a sentence upheld by the Supreme Court in 2022.",
         "sources": [
           {
             "name": "FBI",
             "tier": 1,
             "url": "https://www.fbi.gov/history/famous-cases/boston-marathon-bombing",
             "pole": "western"
+          },
+          {
+            "name": "The Harvard Crimson",
+            "tier": 3,
+            "url": "https://www.thecrimson.com/article/2013/4/19/violence-cambridge-linked-marathon"
           }
         ],
         "lastUpdated": "2026-04-26T20:00:00Z",

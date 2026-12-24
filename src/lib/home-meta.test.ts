@@ -60,7 +60,7 @@ describe('homeMeta', () => {
       expect(readFileSync(join(process.cwd(), 'src/pages', rel, 'index.astro'), 'utf8'), rel).toContain(`<HomePage locale="${locale}" />`);
     }
     const page = readFileSync(join(process.cwd(), 'src/components/static/HomePage.astro'), 'utf8');
-    expect(page).toContain('homeMeta(locale, payload.trackerCount)');
+    expect(page).toContain('homeMeta(locale, topicCount)');
     expect(page).toContain('title={home.title} description={home.description}');
     expect(page).toContain('"description": home.jsonLdDescription');
   });

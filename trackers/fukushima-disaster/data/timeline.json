@@ -8,11 +8,12 @@
         "title": "M9.0 Earthquake Strikes Off Tōhoku Coast",
         "type": "seismic",
         "active": false,
-        "detail": "At 14:46 JST on March 11, 2011, a magnitude 9.0–9.1 megathrust earthquake—the most powerful ever recorded in Japan—struck 70 km east of the Oshika Peninsula at a depth of ~30 km. The earthquake lasted approximately 6 minutes and triggered a massive tsunami warning across the Pacific. The Fukushima Daiichi plant experienced ground acceleration well beyond its design basis. All six reactor units scrammed (emergency shutdown) automatically.",
+        "detail": "At 14:46 JST on March 11, 2011, a magnitude 9.0–9.1 megathrust earthquake—the most powerful ever recorded in Japan—struck 70 km east of the Oshika Peninsula at a depth of ~30 km. The earthquake lasted approximately 6 minutes and triggered a massive tsunami warning across the Pacific. The Fukushima Daiichi plant experienced ground acceleration well beyond its design basis. Units 1, 2 and 3, the only ones operating, scrammed (emergency shutdown) automatically; Units 4, 5 and 6 were already in planned outage.",
         "sources": [
           { "name": "Japan Meteorological Agency", "tier": 1 },
           { "name": "IAEA", "tier": 1 },
-          { "name": "NHK", "tier": 2 }
+          { "name": "NHK", "tier": 2 },
+          {"name": "IAEA — The Fukushima Daiichi Accident, Technical Volume 1", "tier": 1, "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/AdditionalVolumes/P1710/Pub1710-TV1-Web.pdf"}
         ],
         "confidence": "high",
         "lastUpdated": "2026-03-17"
@@ -49,14 +50,15 @@
       {
         "id": "initial-evacuation-3km",
         "year": "2011-03-11",
-        "title": "PM Kan Orders 3 km Evacuation; Extended to 10 km Within Hours",
+        "title": "PM Kan Orders 3 km Evacuation; Extended to 10 km the Next Morning",
         "type": "humanitarian",
         "active": false,
-        "detail": "At 19:03 JST, Prime Minister Naoto Kan declared a Nuclear Emergency and ordered residents within 3 km of Fukushima Daiichi to evacuate. By 21:23 JST the zone was expanded to 10 km, affecting approximately 45,000 residents. The order was issued under the Act on Special Measures Concerning Nuclear Emergency Preparedness. Evacuees had little time to prepare; many left without medications, documents, or adequate supplies, conditions that would later contribute to excess morbidity and mortality.",
+        "detail": "At 19:03 JST, Prime Minister Naoto Kan declared a Nuclear Emergency. At 21:23 JST he ordered residents within 3 km of Fukushima Daiichi to evacuate, and at 05:44 JST on March 12 the zone was expanded to 10 km, affecting approximately 45,000 residents. The order was issued under the Act on Special Measures Concerning Nuclear Emergency Preparedness. Evacuees had little time to prepare; many left without medications, documents, or adequate supplies, conditions that would later contribute to excess morbidity and mortality.",
         "sources": [
           { "name": "Cabinet Office of Japan", "tier": 1 },
           { "name": "NHK", "tier": 2 },
-          { "name": "AP", "tier": 2 }
+          { "name": "AP", "tier": 2 },
+          {"name": "World Nuclear Association — Fukushima Daiichi Accident", "tier": 3, "url": "https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident"}
         ],
         "confidence": "high",
         "lastUpdated": "2026-03-17"
@@ -152,11 +154,12 @@
         "title": "IAEA Deploys Emergency Response Team; 58 Nations Mobilize Aid",
         "type": "political",
         "active": false,
-        "detail": "The International Atomic Energy Agency activated its Incident and Emergency Centre and deployed a mission to Japan. Director General Yukiya Amano traveled to Japan and met with PM Kan on March 16. The US dispatched the Ronald Reagan carrier strike group offshore; the aircraft carrier conducted decontamination operations after sailors were exposed to radioactive plume. France, Russia, and China offered nuclear emergency assistance. The EU discussed emergency measures and the incident prompted Germany to shut down seven nuclear plants for safety review.",
+        "detail": "The International Atomic Energy Agency activated its Incident and Emergency Centre and deployed a mission to Japan. Director General Yukiya Amano traveled to Japan and met with PM Kan on March 18. The US dispatched the Ronald Reagan carrier strike group offshore; the aircraft carrier conducted decontamination operations after sailors were exposed to radioactive plume. France, Russia, and China offered nuclear emergency assistance. The EU discussed emergency measures and the incident prompted Germany to shut down seven nuclear plants for safety review.",
         "sources": [
           { "name": "IAEA", "tier": 1 },
           { "name": "AP", "tier": 2 },
-          { "name": "Reuters", "tier": 2 }
+          { "name": "Reuters", "tier": 2 },
+          {"name": "Prime Minister of Japan and His Cabinet — Courtesy call from IAEA Director General Amano", "tier": 1, "url": "https://japan.kantei.go.jp/kan/actions/201103/18HYOKEI_IAEA_e.html"}
         ],
         "confidence": "high",
         "lastUpdated": "2026-03-17"
@@ -213,13 +216,14 @@
       {
         "id": "nitrogen-injection-prevents-explosion",
         "year": "2011-04-07",
-        "title": "Nitrogen Injection Begins to Prevent Re-Criticality and Hydrogen Buildup",
+        "title": "Nitrogen Injection Begins to Prevent Hydrogen Buildup",
         "type": "nuclear",
         "active": false,
-        "detail": "To prevent recurrence of hydrogen explosions and the theoretical risk of re-criticality, TEPCO began injecting nitrogen gas into the reactor pressure vessels (RPVs) of Units 1, 2, and 3. Nitrogen injection displaced residual hydrogen and oxygen, creating an inert atmosphere. This was one of the first successful stabilization measures at the plant, demonstrating that while the cores were badly damaged, they could be managed.",
+        "detail": "To prevent recurrence of hydrogen explosions, TEPCO began injecting nitrogen gas into the primary containment vessel (PCV) of Unit 1 on April 7, 2011. Injection began at Unit 2 on June 28 and at Unit 3 on July 14. Nitrogen injection displaced residual hydrogen and oxygen, creating an inert atmosphere. This was one of the first successful stabilization measures at the plant, demonstrating that while the cores were badly damaged, they could be managed.",
         "sources": [
           { "name": "TEPCO", "tier": 1 },
-          { "name": "IAEA Status Reports", "tier": 1 }
+          { "name": "IAEA Status Reports", "tier": 1 },
+          {"name": "Government of Japan — Additional Report to the IAEA, Chapter II", "tier": 1, "url": "https://www.iaea.org/sites/default/files/ajr-chapter-2-2.pdf"}
         ],
         "confidence": "high",
         "lastUpdated": "2026-03-17"
@@ -344,11 +348,12 @@
         "title": "Underground Water Bypass Opens to Reduce Groundwater Inflow",
         "type": "nuclear",
         "active": false,
-        "detail": "TEPCO began pumping uncontaminated groundwater intercepted upstream of the reactor buildings via a bypass system, releasing it directly to the sea after confirming it met NRA safety limits. The bypass addressed ~100 tonnes per day of groundwater flowing into reactor buildings, mixing with contaminated water and increasing storage volumes. The bypass reduced but did not eliminate groundwater inflow. Local fishermen's associations, having protested the move, ultimately agreed to the bypass after TEPCO and government pledges of transparency.",
+        "detail": "TEPCO began pumping uncontaminated groundwater intercepted upstream of the reactor buildings via a bypass system, releasing it directly to the sea after confirming it met NRA safety limits. About 400 tonnes of groundwater per day were flowing into the reactor buildings, mixing with contaminated water and increasing storage volumes; the bypass was expected to cut that inflow by up to 100 tonnes per day. The bypass reduced but did not eliminate groundwater inflow. Local fishermen's associations, having protested the move, ultimately agreed to the bypass after TEPCO and government pledges of transparency.",
         "sources": [
           { "name": "TEPCO", "tier": 1 },
           { "name": "Japan NRA", "tier": 1 },
-          { "name": "Kyodo News", "tier": 2 }
+          { "name": "Kyodo News", "tier": 2 },
+          {"name": "World Nuclear News — Extraction of Fukushima groundwater starts", "tier": 3, "url": "https://world-nuclear-news.org/Articles/Extraction-of-Fukushima-groundwater-starts"}
         ],
         "confidence": "high",
         "lastUpdated": "2026-03-17"
