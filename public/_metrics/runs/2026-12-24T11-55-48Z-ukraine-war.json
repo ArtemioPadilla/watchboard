@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-24T11:55:48Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFAyQVZlX2ZnYWdGdDNsU2ZvUk5zQks1WWlla2h2SDVpbC0xeVZGMWRFVDQxNk1LSDYzT3JrRXBDRENuYWZnTk1PZmduWQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-ceasefire-begins-history-suggests-these-deals-rarely-hold?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
