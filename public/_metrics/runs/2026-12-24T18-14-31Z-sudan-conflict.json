@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T18:14:31Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sudan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/24/etiopia-dice-que-no-se-lanzaran-ataques-de-paramilitares-sudaneses-desde-territorio-etiope/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
