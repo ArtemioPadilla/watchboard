@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-24T11:55:59Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 1,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "iran-conflict/iran-says-four-more-tankers-hit-mines-hormuz-fourth-us-unmanned-vessel-destroyed-2026-12-24",
+        "other": "hormuz-food-security-crisis/iran-says-four-more-tankers-hit-mines-hormuz-dec-24",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9fS3hSWHdwUG5MTlhmYmtpOEFiU3Q0YXEyRmY0cXJCYm44cDRsb3ktY2xjcUVLSmVTUE5KY1RvaXRRZGI0WERwZDl2RXBOUHhaeF96blpqMVFRd0txSlgtZ3U3NUlCUkdVa1E?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://bsky.app/profile/euronews.com/post/3n5fuymuqnn2c",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
