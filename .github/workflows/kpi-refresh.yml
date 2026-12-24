@@ -78,6 +78,16 @@ jobs:
           npx tsx scripts/kpi-refresh-static.ts --write >> "$GITHUB_STEP_SUMMARY"
           git diff --name-only -- 'trackers/*/data/kpis.json' >> "$RUNNER_TEMP/kpi-feed-files.txt"
 
+      # A figure that only names its source gets the page of an event of its
+      # topic that cites that source and tells the same number, once the page
+      # was opened (scripts/link-figure-sources.ts, no model).
+      - name: Link the figures to the pages their topics cite
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          npx tsx scripts/link-figure-sources.ts --budget-seconds 240
+          git diff --name-only -- 'trackers/*/data/kpis.json' 'trackers/*/data/econ.json' 'trackers/*/data/casualties.json' >> "$RUNNER_TEMP/kpi-feed-files.txt"
+
       - name: Commit and push
         id: push
         env:
@@ -349,22 +359,24 @@ jobs:
               turns to look.
             - A KPI that measures a current state (a running total, a rate, a price, a
               status) needs a source published in the last 30 days, or the latest edition
-              of an official release. A KPI that records a fixed past fact (a vote on a given
+              of an official release: before you call it verified, search for a newer edition
+              than the one it cites. A KPI that records a fixed past fact (a vote on a given
               day, a signed agreement) is verified by any tier 1-3 source confirming it,
               provided nothing later corrected it; say so in `note`.
             - Only tier 1-3 sources per the table below count. Tier 4 (aggregators, social
               media, wikis) never verifies a figure.
 
             STEP 3 — WRITE (Edit trackers/${{ matrix.slug }}/data/kpis.json):
-            - Found and different: update `value` and `source` (outlet and date, e.g.
-              "UNHCR (Dec 12, 2026)"), set "deltaDetail": { "value": <signed change>,
+            - Found and different: update `value`, `source` (outlet and date, e.g.
+              "UNHCR (Dec 12, 2026)") and `sourceUrl` (the page you read it on, whose
+              publisher `source` names), set "deltaDetail": { "value": <signed change>,
               "direction": "up"|"down"|"flat", "period": "since <date>" } when the change is
               a number, refresh `delta` if the KPI has one, and set `lastUpdated` to
               "${{ steps.ctx.outputs.today }}". Outcome "changed". If the KPI has a `trend`,
               it is only "up", "down" or "stable" (not "flat").
-            - Found and unchanged: set `lastUpdated` to "${{ steps.ctx.outputs.today }}"; you
-              may update `source` to the outlet and date you confirmed it with. Change
-              nothing else. Outcome "verified".
+            - Found and unchanged: set `lastUpdated` to "${{ steps.ctx.outputs.today }}"; set
+              `source` and `sourceUrl` to the outlet, date and page you confirmed it with.
+              Change nothing else. Outcome "verified".
             - Not found, or only tier 4 sources: leave the KPI exactly as it is. Outcome
               "not_found". Never write a date on a figure you did not confirm today: a
               date is a claim that someone checked.

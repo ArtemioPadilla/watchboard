@@ -7,7 +7,7 @@
  * page gave the text, a list of sources and nothing about what they are worth
  * (82 % of the recent events cite one). The sentence here says it next to the
  * text, by the same count of independent publishers as the "Unverified" mark
- * (event-verification.ts).
+ * (event-verification.ts), over the sources that have a page to open.
  *
  * Pure: no I/O. EventPage.astro draws it; event-page-node.ts loads the data.
  */
@@ -23,7 +23,7 @@ export type EventLocale = 'en' | 'es';
 export const EVENT_TEXT = {
   en: {
     breadcrumb: 'Breadcrumb', openTopic: (n: string) => `Open the ${n} dashboard`, viewTopic: (n: string) => `View full ${n} dashboard`,
-    why: 'Why it matters', how: 'How we know', sources: 'Sources', noLink: 'No link recorded for this source',
+    why: 'Why it matters', how: 'How we know', sources: 'Sources', noLink: 'source not linked',
     tiers: 'What the source tiers mean', note: 'About these sources', before: 'What came before', next: 'What happened next',
     earlier: (n: string) => `Earlier in ${n}`, later: (n: string) => `Later in ${n}`, now: 'This event',
     where: 'Where it happened', mapLink: 'Open it on the interactive map', mapAlt: (p: string) => `Map of the region, with ${p} marked`,
@@ -38,7 +38,7 @@ export const EVENT_TEXT = {
   },
   es: {
     breadcrumb: 'Ruta de navegación', openTopic: (n: string) => `Abrir el tablero de ${n}`, viewTopic: (n: string) => `Ver el tablero completo de ${n}`,
-    why: 'Por qué importa', how: 'Cómo lo sabemos', sources: 'Fuentes', noLink: 'Esta fuente no tiene enlace registrado',
+    why: 'Por qué importa', how: 'Cómo lo sabemos', sources: 'Fuentes', noLink: 'fuente sin enlace',
     tiers: 'Qué significan los niveles de fuente', note: 'Sobre estas fuentes', before: 'Qué vino antes', next: 'Qué pasó después',
     earlier: (n: string) => `Antes en ${n}`, later: (n: string) => `Después en ${n}`, now: 'Este evento',
     where: 'Dónde ocurrió', mapLink: 'Abrirlo en el mapa interactivo', mapAlt: (p: string) => `Mapa de la región con ${p} señalado`,
@@ -57,9 +57,9 @@ export const EVENT_TEXT = {
 export const topicPath = (slug: string, locale: EventLocale, basePath: string): string => `${basePath}${locale === 'en' ? '' : `${locale}/`}${slug}/`;
 
 export interface Sourcing {
-  /** Independent publishers among the sources, one name each, best tier first. */
+  /** Independent publishers among the sources a reader can open, one name each, best tier first; when none has a link, the ones named. */
   publishers: { name: string; tier: number }[];
-  kind: 'none' | 'one' | 'several' | 'weak';
+  kind: 'none' | 'one' | 'several' | 'weak' | 'unlinked';
   sentence: string;
 }
 
@@ -68,8 +68,29 @@ const join = (names: string[], locale: EventLocale): string => {
   try { return new Intl.ListFormat(locale === 'es' ? 'es-MX' : 'en-US', { type: 'conjunction' }).format(names); } catch { return names.join(', '); }
 };
 
-/** How many independent publishers stand behind the event, in one sentence that says when it is only one. */
-export function sourcing(sources: readonly Pick<Source, 'name' | 'url' | 'tier'>[], locale: EventLocale): Sourcing {
+/**
+ * How many independent publishers stand behind the event, in one sentence that
+ * says when it is only one. A name without a page is no publisher a reader can
+ * check: it is said apart and never counted (half of the history had only names).
+ */
+export function sourcing(all: readonly Pick<Source, 'name' | 'url' | 'tier'>[], locale: EventLocale): Sourcing {
+  const linked = all.filter((s) => s.url);
+  if (linked.length === all.length) return byPublisher(linked, locale);
+  const named = byPublisher(all.filter((s) => !s.url), locale).publishers;
+  if (!linked.length) {
+    const names = join(named.slice(0, 4).map((p) => p.name), locale);
+    return { publishers: named, kind: 'unlinked', sentence: locale === 'en'
+      ? `Recorded as the source: ${names}. No page is linked, so it cannot be checked from here.`
+      : `Fuente registrada: ${names}. No hay enlace a ninguna página, así que desde aquí no se puede comprobar.` };
+  }
+  const s = byPublisher(linked, locale);
+  const rest = named.filter((n) => !s.publishers.some((p) => p.name === n.name));
+  if (!rest.length) return s;
+  const names = join(rest.slice(0, 4).map((p) => p.name), locale);
+  return { ...s, sentence: `${s.sentence} ${locale === 'en' ? `Also named, without a link: ${names}.` : `También se nombran, sin enlace: ${names}.`}` };
+}
+
+function byPublisher(sources: readonly Pick<Source, 'name' | 'url' | 'tier'>[], locale: EventLocale): Sourcing {
   const t = EVENT_TEXT[locale];
   const byOrigin = new Map<string, { name: string; tier: number }>();
   for (const s of sources) {

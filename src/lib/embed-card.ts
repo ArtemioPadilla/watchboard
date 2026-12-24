@@ -10,7 +10,7 @@
  *
  * Build only (local-text.ts reads the translation memory from disk).
  */
-import type { Locale } from '../i18n/translations';
+import { t, type Locale } from '../i18n/translations';
 import { EMBED_LANGS, type EmbedLang } from './embed';
 import { localText, localValue, type Said } from './local-text';
 import { kpiChipValue } from './kpi-chip';
@@ -29,7 +29,10 @@ export interface EmbedText { text: string; attrs: Record<string, string> }
 
 export interface EmbedCardTexts {
   name: EmbedText;
-  figures: Array<{ value: EmbedText; label: EmbedText; /** Its sources disagree. */ contested: boolean }>;
+  /** `url`: the page the figure comes from; without one the card says so. */
+  figures: Array<{ value: EmbedText; label: EmbedText; url?: string; /** Its sources disagree. */ contested: boolean }>;
+  /** "Source not linked", on the figures without a page. */
+  noLink: EmbedText;
   /** "Figures checked: Nov 12 – Dec 23, 2026"; absent when no figure has a date of its own. */
   checked?: EmbedText;
   /** The oldest of those days (YYYY-MM-DD…): what the freshness badge measures. */
@@ -91,7 +94,9 @@ export function embedCardTexts(topic: { slug: string; shortName: string }, kpis:
       value: inEvery(kpiChipValue(String(k.value), FIGURE_MAX), (l) => bare(localValue(String(k.value), l))),
       label: inEvery(k.label, (l) => localText(k.label, l)),
       contested: k.contested === true,
+      ...(k.sourceUrl ? { url: k.sourceUrl } : {}),
     })),
+    noLink: inEvery(t('sources.noLink', 'en'), (l) => ({ text: t('sources.noLink', l) })),
     ...(checked ? { checked, oldest: new Date(Math.min(...days)).toISOString() } : {}),
   };
 }

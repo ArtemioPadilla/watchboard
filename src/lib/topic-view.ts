@@ -17,7 +17,10 @@ import { formatDayMonth, navLabel, type Locale } from '../i18n/translations';
 import { eventPermalink, spanishBase } from './event-slug';
 import { sourceOrigin } from './event-verification';
 import { splitSentences } from './digest-text';
-import { dataDate, isStaleKpi, type Temporal } from './kpi-freshness';
+import { seriesDateLabel } from './evidence';
+import { dataDate } from './figure-date';
+import { figureSource } from './figure-source';
+import { dataDate as dayLabel, isStaleKpi, type Temporal } from './kpi-freshness';
 import { selectLatestEvents } from './latest-events';
 import { outletName } from './outlet-name';
 
@@ -42,25 +45,25 @@ export const TOPIC_TEXT = {
   en: {
     officesThen: 'Each person with the office they held in this story.',
     sections: 'Sections of this page', readMore: 'Read the rest', more: (n: number) => `Show ${n} more`, sources: 'Sources',
-    tier: 'tier', doubt: { yes: 'disputed', heavily: 'heavily disputed', partial: 'partly disputed', evolving: 'still changing' }, unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources', asOf: 'Checked', source: 'Source', disputed: 'Disputed figure', why: 'Source and notes', globe: 'Open in 3D', about: 'About this topic',
+    tier: 'tier', doubt: { yes: 'disputed', heavily: 'heavily disputed', partial: 'partly disputed', evolving: 'still changing' }, unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources', asOf: 'Checked', dataOf: 'Data', source: 'Source', disputed: 'Disputed figure', why: 'Notes', globe: 'Open in 3D', about: 'About this topic',
     fresh: { one: '{n} new to you', many: '{n} new to you', since: 'since {when}', mark: 'New' }, state: { open: 'Ongoing', paused: 'Paused', closed: 'Historical', archived: 'Archived' }, archivedNote: 'This topic is no longer updated.', latestNone: 'Nothing recorded yet.',
   },
   es: {
     officesThen: 'Cada persona, con el cargo que tenía en esta historia.',
     sections: 'Secciones de esta página', readMore: 'Leer el resto', more: (n: number) => `Ver ${n} más`, sources: 'Fuentes',
-    tier: 'nivel', doubt: { yes: 'en disputa', heavily: 'muy disputada', partial: 'disputada en parte', evolving: 'aún cambia' }, unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes', asOf: 'Revisado', source: 'Fuente', disputed: 'Cifra en disputa', why: 'Fuente y notas', globe: 'Abrir en 3D', about: 'Acerca de este tema',
+    tier: 'nivel', doubt: { yes: 'en disputa', heavily: 'muy disputada', partial: 'disputada en parte', evolving: 'aún cambia' }, unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes', asOf: 'Revisado', dataOf: 'Dato', source: 'Fuente', disputed: 'Cifra en disputa', why: 'Notas', globe: 'Abrir en 3D', about: 'Acerca de este tema',
     fresh: { one: '{n} nueva para ti', many: '{n} nuevas para ti', since: 'desde {when}', mark: 'Nueva' }, state: { open: 'En curso', paused: 'En pausa', closed: 'Histórico', archived: 'Archivado' }, archivedNote: 'Este tema ya no se actualiza.', latestNone: 'Todavía no hay nada registrado.',
   },
   fr: {
     officesThen: 'Chaque personne, avec la fonction qu’elle occupait dans cette histoire.',
     sections: 'Sections de cette page', readMore: 'Lire la suite', more: (n: number) => `Afficher ${n} de plus`, sources: 'Sources',
-    tier: 'niveau', doubt: { yes: 'contesté', heavily: 'très contesté', partial: 'contesté en partie', evolving: 'évolue encore' }, unverified: 'Non vérifié', unverifiedTitle: 'Événement majeur sans source de niveau 1-2 ni deux sources indépendantes', asOf: 'Vérifié', source: 'Source', disputed: 'Chiffre contesté', why: 'Source et notes', globe: 'Ouvrir en 3D', about: 'À propos de ce sujet',
+    tier: 'niveau', doubt: { yes: 'contesté', heavily: 'très contesté', partial: 'contesté en partie', evolving: 'évolue encore' }, unverified: 'Non vérifié', unverifiedTitle: 'Événement majeur sans source de niveau 1-2 ni deux sources indépendantes', asOf: 'Vérifié', dataOf: 'Donnée', source: 'Source', disputed: 'Chiffre contesté', why: 'Notes', globe: 'Ouvrir en 3D', about: 'À propos de ce sujet',
     fresh: { one: '{n} nouveauté pour vous', many: '{n} nouveautés pour vous', since: 'depuis {when}', mark: 'Nouveau' }, state: { open: 'En cours', paused: 'En pause', closed: 'Historique', archived: 'Archivé' }, archivedNote: 'Ce sujet n’est plus mis à jour.', latestNone: 'Rien d’enregistré pour l’instant.',
   },
   pt: {
     officesThen: 'Cada pessoa, com o cargo que tinha nesta história.',
     sections: 'Seções desta página', readMore: 'Ler o resto', more: (n: number) => `Mostrar mais ${n}`, sources: 'Fontes',
-    tier: 'nível', doubt: { yes: 'contestado', heavily: 'muito contestado', partial: 'contestado em parte', evolving: 'ainda muda' }, unverified: 'Não verificado', unverifiedTitle: 'Evento de alto impacto sem uma fonte de nível 1-2 nem duas fontes independentes', asOf: 'Verificado', source: 'Fonte', disputed: 'Número contestado', why: 'Fonte e notas', globe: 'Abrir em 3D', about: 'Sobre este tema',
+    tier: 'nível', doubt: { yes: 'contestado', heavily: 'muito contestado', partial: 'contestado em parte', evolving: 'ainda muda' }, unverified: 'Não verificado', unverifiedTitle: 'Evento de alto impacto sem uma fonte de nível 1-2 nem duas fontes independentes', asOf: 'Verificado', dataOf: 'Dado', source: 'Fonte', disputed: 'Número contestado', why: 'Notas', globe: 'Abrir em 3D', about: 'Sobre este tema',
     fresh: { one: '{n} nova para você', many: '{n} novas para você', since: 'desde {when}', mark: 'Nova' }, state: { open: 'Em curso', paused: 'Em pausa', closed: 'Histórico', archived: 'Arquivado' }, archivedNote: 'Este tema não é mais atualizado.', latestNone: 'Ainda não há nada registrado.',
   },
 } as const satisfies Record<Locale, unknown>;
@@ -156,7 +159,10 @@ export interface LatestRow {
   unverified: boolean;
 }
 
-function publisherOf(sources: LatestRow['sources']): string | undefined {
+function publisherOf(all: LatestRow['sources']): string | undefined {
+  // A name without a page adds nobody to the count beside a source that can be opened.
+  const linked = all.filter((s) => s.url);
+  const sources = linked.length ? linked : all;
   const byOrigin = new Map<string, { name: string; tier: number }>();
   for (const s of sources) {
     const key = sourceOrigin(s) ?? s.name;
@@ -203,7 +209,7 @@ export function latestRows(events: readonly FlatEvent[], o: { slug: string; loca
 
 /** "21 Dec", and the year once it is not this one. */
 export function rowDay(iso: string, locale: Locale, now: Date): string {
-  return (iso.startsWith(`${now.getUTCFullYear()}-`) ? formatDayMonth(iso, locale) : dataDate(iso, locale)) ?? iso;
+  return (iso.startsWith(`${now.getUTCFullYear()}-`) ? formatDayMonth(iso, locale) : dayLabel(iso, locale)) ?? iso;
 }
 
 export interface FigureView {
@@ -224,7 +230,13 @@ export interface FigureView {
   changeNote?: Said;
   date?: string;
   old: boolean;
-  source?: string;
+  /** The day or month the figure is of, when its source line says one other than the day of the check. */
+  dataDay?: string;
+  source: Pick<KpiItem, 'source' | 'sourceUrl'>;
+  /** The whole source line, when the figure shows only its start. */
+  sourceFull?: string;
+  /** A day count the site computes: no page says it. */
+  computed: boolean;
   note?: Said;
 }
 
@@ -246,7 +258,9 @@ export function figureViews(kpis: readonly KpiItem[], o: { now: Date; temporal: 
       : period ? { ...period, text: `${d!.value > 0 && d!.direction !== 'down' ? '+' : ''}${d!.value.toLocaleString(o.locale === 'es' ? 'es-MX' : o.locale)} / ${period.text}` } : { text: '' };
     const { lead: change, rest: changeRest } = splitLead(full.text, CHANGE_LEAD);
     const changeLang = full.lang;
-    const date = k.dayCounter ? undefined : dataDate(k.lastUpdated, o.locale) ?? undefined;
+    const day = k.dayCounter ? null : dataDate(k.source, k.lastUpdated);
+    const sourceFull = figureSource(k)?.full;
+    const date = k.dayCounter ? undefined : dayLabel(k.lastUpdated, o.locale) ?? undefined;
     return {
       id: k.id,
       label,
@@ -261,7 +275,10 @@ export function figureViews(kpis: readonly KpiItem[], o: { now: Date; temporal: 
       ...(change && k.deltaNote ? { changeNote: say.text(k.deltaNote) } : {}),
       ...(date ? { date } : {}),
       old: isStaleKpi(k, o.now, o.temporal) && !!date,
-      ...(k.source ? { source: k.source } : {}),
+      ...(day && day !== k.lastUpdated?.slice(0, 10) ? { dataDay: seriesDateLabel(day, o.locale) } : {}),
+      source: { source: k.source, ...(k.sourceUrl ? { sourceUrl: k.sourceUrl } : {}) },
+      ...(sourceFull ? { sourceFull } : {}),
+      computed: !!k.dayCounter,
       ...(k.contested && k.contestNote ? { note: say.text(k.contestNote) } : {}),
     };
   });

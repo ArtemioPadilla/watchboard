@@ -86,3 +86,16 @@ describe('the citation', () => {
     expect([topicPath('sudan', 'en', '/'), topicPath('sudan', 'es', '/')]).toEqual(['/sudan/', '/es/sudan/']);
   });
 });
+
+describe('sources without a page', () => {
+  const named = (name: string, tier: number) => ({ name, tier }) as never;
+  it('are said and never counted as publishers', () => {
+    const s = sourcing([named('SEDENA', 1), named('Reuters', 2), { name: 'Al Jazeera', tier: 2, url: 'https://www.aljazeera.com/a' }], 'es');
+    expect(s.kind).toBe('one');
+    expect(s.publishers.map((p) => p.name)).toEqual(['Al Jazeera']);
+    expect(s.sentence).toContain('También se nombran, sin enlace: SEDENA y Reuters.');
+    const none = sourcing([named('SEDENA', 1), named('Reuters', 2)], 'en');
+    expect(none.kind).toBe('unlinked');
+    expect(none.sentence).toBe('Recorded as the source: SEDENA and Reuters. No page is linked, so it cannot be checked from here.');
+  });
+});

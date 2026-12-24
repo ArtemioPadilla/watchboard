@@ -475,6 +475,7 @@ export function applyKpis(root: string, opts: { tracker?: string; dryRun?: boole
       };
       set('value', newValue);
       set('source', source);
+      if (srcs[0]?.url) set('sourceUrl', srcs[0].url);
       set('lastUpdated', `${asOf}T00:00:00Z`);
       if (!agrees) {
         const prev = percentOf(value);

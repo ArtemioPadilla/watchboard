@@ -12,6 +12,7 @@
 import type { Claim, EconItem, PolItem } from '../../src/lib/schemas.js';
 import { claimHasSource } from '../../src/lib/evidence.js';
 import { isDatedCard } from './evidence.js';
+import type { HistoryFailed, HistoryProgress } from './history.js';
 
 /** Opening texts one session rewrites (it reads no web page). */
 export const HEROES_PER_RUN = 8;
@@ -41,10 +42,14 @@ export interface SectionsState {
   trackers: Record<string, { lastAttempt: string; failed?: Record<string, string> }>;
   /** Slug → when its opening text was last tried and refused. */
   heroes: Record<string, string>;
+  /** Facts of the timelines whose page was not found (topic → fact → day). */
+  history?: HistoryFailed;
+  /** How many facts still only name their source, and when none will (plan 1.4). */
+  historyProgress?: HistoryProgress;
   /** One reading a day: what readers can check. */
   series: SectionsReading[];
 }
-export interface SectionsReading { date: string; staleHeroes: number; longSubtitles: number; quotes: number; claims: number; curves: number; claimsTotal: number }
+export interface SectionsReading { date: string; staleHeroes: number; longSubtitles: number; quotes: number; claims: number; curves: number; claimsTotal: number; /** Facts of the timelines without a page to open, and all of them (since 2026-12-24). */ historyUnlinked?: number; historyTotal?: number }
 export const SERIES_MAX = 120;
 export const emptyState = (): SectionsState => ({ version: 1, updatedAt: '', trackers: {}, heroes: {}, series: [] });
 

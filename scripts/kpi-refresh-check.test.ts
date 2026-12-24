@@ -468,3 +468,16 @@ describe('static candidates (not found twice in a row)', () => {
     expect(renderStaticCandidates([])).toBe('');
   });
 });
+
+describe('the page of an accepted KPI', () => {
+  it('is kept in the figure, of the source it names before any other, and reaches main', () => {
+    const before = [kpi('a')];
+    const after = [kpi('a', { value: '12', lastUpdated: DATE })];
+    const other = 'https://www.bbc.com/news/world-1';
+    const check = checkKpiEdits({ before, after, report: { kpis: [{ id: 'a', outcome: 'changed', sources: [other, REUTERS] }] }, date: DATE, now: NOW, seen: [normalizeUrl(other)!, normalizeUrl(REUTERS)!] });
+    expect(check.accepted.get('a')!.sourceUrl).toBe(REUTERS);
+    const main = `${JSON.stringify(before, null, 2)}\n`;
+    const out = mergeOntoMain(main, before, `${JSON.stringify(after, null, 2)}\n`, check.accepted);
+    expect(JSON.parse(out.text)[0]).toMatchObject({ value: '12', sourceUrl: REUTERS });
+  });
+});

@@ -316,9 +316,9 @@ const pageDescription = eventMetaDescription(event.detail);
                 {src.url ? (
                   <a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a>
                 ) : (
-                  <span class="source-name" title={w.noLink}>{src.name}</span>
+                  <span class="source-name">{src.name}</span>
                 )}
-                <span class="tier-label">{w.tierName[src.tier]}</span>
+                <span class="tier-label">{w.tierName[src.tier]}{!src.url && ` · ${w.noLink}`}</span>
               </li>
             ))}
           </ul>

@@ -2,7 +2,7 @@
  * From an observation to a KPI edit (scripts/kpi-data/). Pure.
  *
  * Only the fields a data feed can vouch for are touched: `value`, `source`,
- * `lastUpdated` and, when the figure moved, `deltaDetail` and `trend`. The
+ * `sourceUrl`, `lastUpdated` and, when the figure moved, `deltaDetail` and `trend`. The
  * free-text `delta` and `deltaNote` described the previous change, so they go
  * when the value changes (`deltaNote` is translatable: its removal sends the
  * locale kpis.json through the next write-back, which covers it from the
@@ -11,7 +11,7 @@
  */
 import { KpiSchema, KPI_VALUE_MAX_LENGTH, type KpiItem } from '../../src/lib/schemas';
 import { appendProp, applyEdits, parseLocated, removeProp, replaceValue, spliceOrStringify } from '../lib/json-splice';
-import type { Observation, SourceSpec } from './sources';
+import { publicUrl, type Observation, type SourceSpec } from './sources';
 
 export interface ValueFormat {
   /** Divide the raw figure by this first (1e6 for "216.4 million"). */
@@ -79,7 +79,7 @@ export interface KpiUpdate {
 export function applyObservation(kpi: KpiItem, obs: Observation, m: Mapping, today: string): KpiUpdate {
   const value = formatValue(obs.value, m.format);
   if (value.length > KPI_VALUE_MAX_LENGTH) throw new Error(`${m.tracker}/${m.kpi}: formatted value over ${KPI_VALUE_MAX_LENGTH} characters`);
-  const next: KpiItem = { ...kpi, source: `${m.publisher}, ${obs.period}`, lastUpdated: today };
+  const next: KpiItem = { ...kpi, source: `${m.publisher}, ${obs.period}`, sourceUrl: publicUrl(m.source, today), lastUpdated: today };
   const removed: string[] = [];
   let outcome: Outcome = 'verified';
   if (value !== kpi.value) {

@@ -216,6 +216,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                                 src.name
                               )}
                               <span className="map-event-tier">T{src.tier}</span>
+                              {!src.url && <span className="map-event-pole">{t('sources.noLink', locale)}</span>}
                               {src.pole && (
                                 <span className="map-event-pole">{POLE_LABELS[src.pole] || src.pole}</span>
                               )}

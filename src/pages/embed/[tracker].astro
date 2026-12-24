@@ -228,6 +228,11 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       font-weight: 700;
     }
 
+    a.embed-kpi-value { color: inherit; text-underline-offset: 3px; }
+
+    /* The asterisk the footer explains: a third column for the words would leave none for the label. */
+    .embed-kpi-nolink::after { content: '*'; color: var(--text-secondary); }
+
     .embed-disputed { color: var(--amber); }
 
     .embed-kpi-name {
@@ -298,9 +303,11 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
 
     {card.figures.length > 0 && (
       <ul class="embed-kpis">
-        {card.figures.map(({ value, label, contested }) => (
+        {card.figures.map(({ value, label, url, contested }) => (
           <li class="embed-kpi">
-            <span class="embed-kpi-value" {...value.attrs}>{value.text}</span>
+            {url
+              ? <a class="embed-kpi-value" href={url} target="_blank" rel="noopener noreferrer" {...value.attrs}>{value.text}</a>
+              : <span class="embed-kpi-value embed-kpi-nolink" {...value.attrs}>{value.text}</span>}
             <span class="embed-kpi-name"><span class="embed-kpi-label" {...label.attrs}>{label.text}</span>{contested && <> · <span class="embed-disputed" data-i18n data-es="en disputa" data-fr="contesté" data-pt="contestado">disputed</span></>}</span>
           </li>
         ))}
@@ -314,7 +321,9 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
         data-href-es={localizedDashboard('es')} data-href-fr={localizedDashboard('fr')} data-href-pt={localizedDashboard('pt')}>
         Open on Watchboard &#8594;
       </a>
-      <span class="embed-wb-mark">Watchboard</span>
+      {card.figures.some((f) => !f.url)
+        ? <span class="embed-wb-mark">*&nbsp;<span data-source-linked="false" {...card.noLink.attrs}>{card.noLink.text}</span></span>
+        : <span class="embed-wb-mark">Watchboard</span>}
     </div>
 
     <a class="embed-ai-label" data-ai-label href={methodologyPath('en', basePath)} target="_blank" rel="noopener" data-i18n

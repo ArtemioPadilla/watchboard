@@ -17,6 +17,8 @@
  *     least one URL that the fixed tier table (src/lib/source-tiers.ts) rates
  *     tier 1-3, and that URL was fetched or returned by a search in the same
  *     session (when the execution file can tell);
+ *   - the accepted KPI keeps that URL as its `sourceUrl`, the page the reader
+ *     opens (plan 2.3): a page of the source it names before any other;
  *   - a report entry claiming `changed`/`verified` whose KPI has no new
  *     `lastUpdated` in the diff is a mismatch, reported, not applied.
  * Anything else is reverted KPI by KPI; the accepted KPIs are spliced into the
@@ -41,6 +43,8 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { KpiSchema } from '../src/lib/schemas';
 import { classifySource } from '../src/lib/source-tiers';
+import { isPublisherNamed } from '../src/lib/figure-source';
+import { spliceKpi } from './kpi-data/apply';
 import { parseLocated, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 import { countToolCalls } from './nightly-run-report';
 import { MAX_LOST_SESSIONS, MAX_RUNS, STATE_PATH, readState, type KpiRefreshState, type Plan, type TrackerAttempt } from './kpi-refresh-pick';
@@ -305,7 +309,10 @@ export function checkKpiEdits(input: CheckInput): CheckResult {
     }
     const valueMoved = a.value !== b.value;
     if (e.outcome === 'verified' && valueMoved) out.mismatches.push(`${b.id}: reported verified, but its value changed — counted as changed`);
-    out.accepted.set(b.id, a);
+    const read = seen ? tiered.filter((u) => seen.has(normalizeUrl(u)!)) : tiered;
+    const source = String(a.source ?? '');
+    const page = read.find((u) => u === a!.sourceUrl) ?? read.find((u) => isPublisherNamed(u, source)) ?? read[0];
+    out.accepted.set(b.id, { ...a, sourceUrl: page });
     out.results.push({ id: b.id, outcome: valueMoved ? 'changed' : 'verified', sources: tiered, note: e.note });
   }
   for (const e of entries.values()) if (!beforeById.has(e.id)) out.mismatches.push(`${e.id}: reported, but no KPI has that id`);
@@ -330,6 +337,8 @@ export function mergeOntoMain(mainText: string, before: unknown, agentText: stri
   const beforeById = new Map(asKpis(before).map((k) => [k.id, k]));
   const mainArr = JSON.parse(mainText) as Kpi[];
   const mainNode = parseLocated(mainText);
+  // What the check decided (the page, a plain date) is in `accepted`, not in the agent's file.
+  for (const [id, kpi] of accepted) agentText = spliceKpi(agentText, id, kpi);
   const agentNode = parseLocated(agentText);
   const agentArr = JSON.parse(agentText) as Kpi[];
   if (mainNode.kind !== 'array' || agentNode.kind !== 'array' || !Array.isArray(mainArr) || !Array.isArray(agentArr)) {

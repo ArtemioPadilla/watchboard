@@ -7,8 +7,8 @@
  *   public/api/v1/trackers.json           — directory of all trackers
  *   public/api/v1/trackers/{slug}.json    — full tracker data per slug
  *   public/api/v1/breaking.json           — current breaking news items
- *   public/api/v1/kpis/{slug}.json        — KPIs for a tracker
- *   public/api/v1/events/{slug}.json      — last 30 events for a tracker (each with `type` and its vocabulary `typeId`, ON-01)
+ *   public/api/v1/kpis/{slug}.json        — KPIs for a tracker (`sourceUrl`: the page each comes from, null when none is recorded)
+ *   public/api/v1/events/{slug}.json      — last 30 events for a tracker (each with `type` and its vocabulary `typeId`, ON-01; a source without a page says `linked: false`)
  *   public/api/v1/events/{slug}/{n}.json  — every event, 500 a page (src/lib/public-api.ts)
  *   public/api/v1/search-index.json       — flattened event titles for search
  *   public/api/v1/graph/…                 — ontology graph (ON-08): index, per-tracker
@@ -30,6 +30,7 @@ import {
   rmSync,
 } from 'fs';
 import { computeActivity, countKpiDeltas, type ActivityIndex } from '../src/lib/activity-index.js';
+import { withCheckedDay } from '../src/lib/figure-date.js';
 import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
 import type { KpiItem, Meta, TimelineEvent } from '../src/lib/schemas.js';
 import { apiDisclaimer } from '../src/lib/ai-disclosure.js';
@@ -239,7 +240,9 @@ async function generate(): Promise<void> {
     );
     const storedKpis = safeReadJSON(join(dataDir, 'kpis.json'));
     const kpis = Array.isArray(storedKpis)
-      ? deriveKpis(storedKpis as KpiItem[], config, buildNow)
+      ? withCheckedDay(deriveKpis(storedKpis as KpiItem[], config, buildNow), buildNow.toISOString().slice(0, 10))
+        // Said, not left out: a figure without a page is one nobody can check from here.
+        .map((k) => ({ ...k, sourceUrl: k.sourceUrl ?? null }))
       : storedKpis;
     const digests: DigestEntry[] = safeReadJSON(join(dataDir, 'digests.json'));
     const timeline = loadTimeline(slug, config.eraLabel);

@@ -9,6 +9,7 @@
  * so the page can mark it `lang="en"` (fallback-lang.ts).
  */
 import { readerDigests } from './digest-text';
+import { withCheckedDay } from './figure-date';
 import { publishedEcon, publishedPolitical } from './evidence';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -311,7 +312,8 @@ export function loadTrackerData(
     const enKpis = z.array(KpiSchema).safeParse(getTrackerData(slug, 'kpis.json') ?? []);
     if (enKpis.success) storedKpis = inheritDayCounters(storedKpis, enKpis.data);
   }
-  const kpis = ownConfig ? deriveKpis(storedKpis, ownConfig, buildNow) : storedKpis;
+  const today = buildNow.toISOString().slice(0, 10);
+  const kpis = withCheckedDay(ownConfig ? deriveKpis(storedKpis, ownConfig, buildNow) : storedKpis, today);
   const { eras: timeline, englishEventIds, englishEras } = loadTimeline(slug, eraLabel, locale);
   const pointsServed = getServedTrackerData(slug, 'map-points.json', locale);
   const mapPoints = z.array(MapPointSchema).parse(pointsServed.data ?? []);
@@ -357,8 +359,8 @@ export function loadTrackerData(
   const strikeTargets = z.array(StrikeItemSchema).parse(servedSection('strikeTargets', 'strike-targets.json') ?? []);
   const retaliationData = z.array(StrikeItemSchema).parse(servedSection('retaliation', 'retaliation.json') ?? []);
   const assetsData = z.array(AssetSchema).parse(servedSection('assets', 'assets.json') ?? []);
-  const casualties = z.array(CasualtyRowSchema).parse(servedSection('casualties', 'casualties.json') ?? []);
-  const econ = publishedEcon(z.array(EconItemSchema).parse(servedSection('econ', 'econ.json') ?? []));
+  const casualties = withCheckedDay(z.array(CasualtyRowSchema).parse(servedSection('casualties', 'casualties.json') ?? []), today);
+  const econ = withCheckedDay(publishedEcon(z.array(EconItemSchema).parse(servedSection('econ', 'econ.json') ?? [])), today);
   const claims = z.array(ClaimSchema).parse(servedSection('claims', 'claims.json') ?? []);
   const political = publishedPolitical(z.array(PolItemSchema).parse(servedSection('political', 'political.json') ?? []));
   const metaServed = getServedTrackerData(slug, 'meta.json', locale);

@@ -3,13 +3,16 @@
  * The daily sections pass (plan 0.4), `.github/workflows/sections-refresh.yml`.
  *
  *   npx tsx scripts/sections/cli.ts pick --out <plan.json> [--slug <tracker>]
- *     which opening texts and which unsourced rows (plan.ts)
+ *     which opening texts, which unsourced rows (plan.ts) and which facts of the
+ *     timelines without a page (history.ts)
  *   npx tsx scripts/sections/cli.ts heroes-context  --plan <plan.json>
  *   npx tsx scripts/sections/cli.ts sources-context --plan <plan.json> --slug <tracker>
+ *   npx tsx scripts/sections/cli.ts history-context --plan <plan.json> --batch <n>
  *     what each session reads, in .sections/ (gitignored), and its prompt
  *   npx tsx scripts/sections/cli.ts apply --plan <plan.json> --dir <results> --files-out <list>
  *     judges what the sessions wrote onto today's main and writes meta.json,
- *     political.json, claims.json, econ.json, the Spanish memory and the state
+ *     political.json, claims.json, econ.json, timeline.json (sources only), the
+ *     Spanish memory and the state
  *
  * The sessions write proposals and never a data file. Only writer of
  * public/_metrics/sections-refresh.json.
@@ -17,8 +20,8 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { z } from 'zod';
-import { ClaimSchema, EconItemSchema, MetaSchema, PolItemSchema, type Claim, type EconItem, type PolItem } from '../../src/lib/schemas.js';
+import { z } from 'zod';
+import { ClaimSchema, EconItemSchema, MetaSchema, PolItemSchema, TimelineEraSchema, type Claim, type EconItem, type PolItem, type Source, type TimelineEra } from '../../src/lib/schemas.js';
 import type { TrackerConfig } from '../../src/lib/tracker-config.js';
 import { checkAll, MAX_LAG_DAYS } from '../check-hero-freshness.js';
 import { applyEdits, parseLocated, replaceValue, spliceOrStringify, appendProp, type TextEdit } from '../lib/json-splice.js';
@@ -27,12 +30,13 @@ import { topicReaders } from '../lib/topic-readers.js';
 import { memoryPath, readMemory, serializeMemory, sha256 } from '../translate/string-table.js';
 import { fetchPage, type Fetcher } from '../settle-evidence.js';
 import { applySources, type RowResult } from './evidence.js';
+import { batches, historyProgress, HISTORY_RETRY_DAYS, judgeHistory, pickHistory, unlinkedFacts, writeSources, type Fact, type HistoryRef, type HistoryResult } from './history.js';
 import { judgeHero, type HeroContext, type RawHero } from './judge.js';
 import {
   emptyState, pickHeroes, pickSources, reading, rowKey, ROW_RETRY_DAYS, SERIES_MAX, SUBTITLE_LONG,
   type HeroNeed, type SectionsState, type SourcePlan, type TrackerRows,
 } from './plan.js';
-import { HEROES_CONTEXT, heroesPrompt, SOURCES_CONTEXT, sourcesPrompt, WORK_DIR } from './prompt.js';
+import { HEROES_CONTEXT, heroesPrompt, HISTORY_CONTEXT, historyPrompt, SOURCES_CONTEXT, sourcesPrompt, WORK_DIR } from './prompt.js';
 
 export const STATE_FILE = 'public/_metrics/sections-refresh.json';
 const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
@@ -42,7 +46,7 @@ const FIGURES_OFFERED = 8;
 const FIGURE_MAX_AGE_DAYS = 30;
 const DETAIL_MAX = 700;
 
-export interface Plan { version: 1; day: string; heroes: string[]; sources: SourcePlan[] }
+export interface Plan { version: 1; day: string; heroes: string[]; sources: SourcePlan[]; /** One list per session. */ history?: HistoryRef[][] }
 
 const readJson = <T>(p: string, fallback: T): T => {
   try { return JSON.parse(readFileSync(p, 'utf8')) as T; } catch { return fallback; }
@@ -86,11 +90,24 @@ export function survey(root: string, configs: readonly TrackerConfig[], now: Dat
   return { trackers, needs };
 }
 
+/** Every topic with a page, archived ones too: the facts of its timeline without a link, and how many facts there are. */
+export function historyOf(root: string, configs: readonly TrackerConfig[]): { topics: Map<string, Fact[]>; total: number; unlinked: number } {
+  const topics = new Map<string, Fact[]>();
+  let total = 0;
+  for (const t of configs.filter((c) => c.status !== 'draft')) {
+    const eras = rows<TimelineEra>(root, t.slug, 'timeline.json').filter((e) => Array.isArray(e?.events));
+    total += eras.reduce((n, e) => n + e.events.length, 0);
+    const facts = unlinkedFacts(t.slug, eras);
+    if (facts.length) topics.set(t.slug, facts);
+  }
+  return { topics, total, unlinked: [...topics.values()].reduce((n, f) => n + f.length, 0) };
+}
+
 export function makePlan(root: string, configs: readonly TrackerConfig[], now: Date, only?: string): Plan {
   const { trackers, needs } = survey(root, configs, now);
   const state = readState(root);
   const sessions = topicReaders(root);
-  return { version: 1, day: now.toISOString().slice(0, 10), heroes: pickHeroes(needs, state, sessions, now, { only }), sources: pickSources(trackers, state, sessions, now, { only }) };
+  return { version: 1, day: now.toISOString().slice(0, 10), heroes: pickHeroes(needs, state, sessions, now, { only }), sources: pickSources(trackers, state, sessions, now, { only }), history: batches(pickHistory(historyOf(root, configs).topics, state.history ?? {}, sessions, now, { only })) };
 }
 
 interface RawEvent { id?: string; title?: string; detail?: string; status?: string }
@@ -160,7 +177,7 @@ function editObject(text: string, changes: Record<string, unknown>): string {
 }
 
 export interface HeroResult { slug: string; written: boolean; reason?: string; spanish: boolean; spanishReason?: string }
-export interface ApplyReport { heroes: HeroResult[]; sources: { slug: string; answered: boolean; rows: RowResult[] }[]; files: string[]; missing: string[] }
+export interface ApplyReport { heroes: HeroResult[]; sources: { slug: string; answered: boolean; rows: RowResult[] }[]; history: HistoryResult[]; files: string[]; missing: string[] }
 
 const TARGETS: { name: 'political' | 'claims' | 'econ'; file: string; schema: z.ZodType }[] = [
   { name: 'political', file: 'political.json', schema: PolItemSchema },
@@ -171,7 +188,7 @@ const TARGETS: { name: 'political' | 'claims' | 'econ'; file: string; schema: z.
 export async function apply(root: string, configs: readonly TrackerConfig[], plan: Plan, dir: string, now: Date, read: Fetcher = fetchPage): Promise<ApplyReport> {
   const today = now.toISOString().slice(0, 10);
   const state = readState(root);
-  const report: ApplyReport = { heroes: [], sources: [], files: [], missing: [] };
+  const report: ApplyReport = { heroes: [], sources: [], history: [], files: [], missing: [] };
   const files = new Set<string>();
   const cache = new Map<string, ReturnType<Fetcher>>();
   const once: Fetcher = (url) => { const p = cache.get(url) ?? read(url); cache.set(url, p); return p; };
@@ -251,13 +268,47 @@ export async function apply(root: string, configs: readonly TrackerConfig[], pla
     report.sources.push({ slug: p.slug, answered: true, rows: results });
   }
 
+  await applyHistory(root, configs, plan, dir, now, once, state, report, files);
+
   const after = survey(root, configs, now);
-  state.series = [...state.series.filter((s) => s.date !== today), reading(after.trackers, after.needs, today)].slice(-SERIES_MAX);
+  const history = historyOf(root, configs);
+  state.series = [...state.series.filter((s) => s.date !== today), { ...reading(after.trackers, after.needs, today), historyUnlinked: history.unlinked, historyTotal: history.total }].slice(-SERIES_MAX);
+  state.historyProgress = historyProgress(state.series, report.history.filter((h) => h.kept).length);
   state.updatedAt = now.toISOString();
   writeJson(join(root, STATE_FILE), state);
   files.add(STATE_FILE);
   report.files = [...files];
   return report;
+}
+
+/** The pages found for the facts of the timelines, added to today's timeline.json. */
+async function applyHistory(root: string, configs: readonly TrackerConfig[], plan: Plan, dir: string, now: Date, read: Fetcher, state: SectionsState, report: ApplyReport, files: Set<string>): Promise<void> {
+  const facts = new Map([...historyOf(root, configs).topics.values()].flat().map((f) => [`${f.tracker}/${f.id}`, f]));
+  for (const [i, refs] of (plan.history ?? []).entries()) {
+    const raw = readJson<unknown>(join(dir, `sections-history-${i}`, 'history.json'), null);
+    if (!Array.isArray(raw)) { report.missing.push(`history ${i + 1}`); continue; }
+    report.history.push(...await judgeHistory(refs, facts, raw, read));
+  }
+  const byTopic = new Map<string, Map<string, Source[]>>();
+  for (const h of report.history) if (h.kept && h.sources) byTopic.set(h.tracker, (byTopic.get(h.tracker) ?? new Map<string, Source[]>()).set(h.id, h.sources));
+  for (const [slug, changes] of byTopic) {
+    const rel = `trackers/${slug}/data/timeline.json`;
+    const out = writeSources(readFileSync(join(root, rel), 'utf8'), changes);
+    if (!z.array(TimelineEraSchema).safeParse(JSON.parse(out)).success) {
+      for (const h of report.history) if (h.tracker === slug && h.kept) { h.kept = false; h.reason = 'timeline.json would not pass its schema'; }
+      continue;
+    }
+    writeFileSync(join(root, rel), out);
+    files.add(rel);
+  }
+  const failed = state.history ?? {};
+  for (const h of report.history) {
+    if (h.kept) delete failed[h.tracker]?.[h.id];
+    else (failed[h.tracker] ??= {})[h.id] = now.toISOString().slice(0, 10);
+  }
+  state.history = Object.fromEntries(Object.entries(failed)
+    .map(([slug, ids]) => [slug, Object.fromEntries(Object.entries(ids).filter(([, day]) => (now.getTime() - Date.parse(day)) / 86_400_000 < HISTORY_RETRY_DAYS))] as const)
+    .filter(([, ids]) => Object.keys(ids).length));
 }
 
 /** One table cell: ids and reasons carry text from the web. */
@@ -279,6 +330,13 @@ export function reportMarkdown(r: ApplyReport, state: SectionsState): string {
     }
     out.push('');
   }
+  if (r.history.length) {
+    out.push('| Fact of a timeline | Result |', '|---|---|');
+    for (const h of r.history) out.push(`| ${h.tracker}/${cell(h.id)} | ${h.kept ? cell(h.url ?? '') : cell(h.reason ?? '')} |`);
+    out.push('');
+  }
+  const p = state.historyProgress;
+  if (p) out.push(`**${p.unlinked}** of ${p.total} facts of the timelines still link no page${p.perDay ? `; at ${p.perDay} a day, none by ${p.done}` : ''}.`, '');
   if (s) out.push(`Readers can check **${s.quotes}** quotations, **${s.claims}** of ${s.claimsTotal} disputed questions and **${s.curves}** curves. ${s.staleHeroes} opening texts are behind their events and ${s.longSubtitles} are longer than ${SUBTITLE_LONG} characters.`, '');
   return out.join('\n');
 }
@@ -300,13 +358,17 @@ export async function main(argv: string[], root = resolve(import.meta.dirname, '
   }
   if (cmd === 'pick') {
     const plan = makePlan(root, configs, now, slug);
+    const history = plan.history ?? [];
     writeJson(flag('out') ?? join(root, WORK_DIR, 'plan.json'), plan);
     output('heroes', plan.heroes.length > 0);
     output('sources_json', JSON.stringify(plan.sources.map((p) => p.slug)));
     output('has_sources', plan.sources.length > 0);
-    output('has_work', plan.heroes.length + plan.sources.length > 0);
+    output('history_json', JSON.stringify(history.map((_, i) => i)));
+    output('has_history', history.length > 0);
+    output('has_work', plan.heroes.length + plan.sources.length + history.length > 0);
     console.log(`opening texts: ${plan.heroes.join(', ') || 'none'}`);
     for (const p of plan.sources) console.log(`${p.slug}: ${p.quotes.length} quotation(s), ${p.claims.length} question(s), ${p.curves.length} curve(s)`);
+    console.log(`facts of the timelines: ${history.flat().map((h) => `${h.tracker}/${h.id}`).join(', ') || 'none'}`);
     return 0;
   }
   const plan = readJson<Plan | null>(flag('plan') ?? '', null);
@@ -332,6 +394,21 @@ export async function main(argv: string[], root = resolve(import.meta.dirname, '
     writeFileSync(join(root, WORK_DIR, 'prompt.txt'), sourcesPrompt(now.toISOString().slice(0, 10)));
     return 0;
   }
+  if (cmd === 'history-context') {
+    const batch = /^\d$/.test(flag('batch') ?? '') ? plan.history?.[Number(flag('batch'))] : undefined;
+    if (!batch) {
+      console.error('::error::--batch is not in the plan');
+      return 2;
+    }
+    const facts = new Map([...historyOf(root, configs).topics.values()].flat().map((f) => [`${f.tracker}/${f.id}`, f]));
+    const list = batch.flatMap((r) => {
+      const f = facts.get(`${r.tracker}/${r.id}`);
+      return f ? [{ tracker: f.tracker, topic: configs.find((c) => c.slug === f.tracker)?.name, id: f.id, date: f.year, title: f.title, detail: f.detail.slice(0, DETAIL_MAX), sources: f.sources.map((s) => s.name) }] : [];
+    });
+    writeJson(join(root, HISTORY_CONTEXT), list);
+    writeFileSync(join(root, WORK_DIR, 'prompt.txt'), historyPrompt(list.length));
+    return 0;
+  }
   if (cmd === 'apply') {
     const r = await apply(root, configs, plan, flag('dir') ?? '', now);
     writeFileSync(flag('files-out') ?? join(root, WORK_DIR, 'files.txt'), r.files.map((f) => `${f}\n`).join(''));
@@ -342,10 +419,11 @@ export async function main(argv: string[], root = resolve(import.meta.dirname, '
     output('spanish', r.heroes.some((h) => h.spanish));
     output('texts', r.heroes.filter((h) => h.written).length);
     output('sourced', r.sources.reduce((n, t) => n + t.rows.filter((x) => x.kept).length, 0));
+    output('linked', r.history.filter((h) => h.kept).length);
     output('missing', r.missing.join(', '));
     return 0;
   }
-  console.error('usage: cli.ts pick|heroes-context|sources-context|apply');
+  console.error('usage: cli.ts pick|heroes-context|sources-context|history-context|apply');
   return 2;
 }
 

@@ -1,8 +1,9 @@
 ---
 /** The economy: each figure with what changed, when and by whose count; a curve only from dated, sourced values (plan 0.2). */
+import FigureSource from './FigureSource.astro';
 import type { EconItem } from '../../lib/schemas';
 import { generateSparkline } from '../../lib/map-utils';
-import { t, tf, type Locale } from '../../i18n/translations';
+import { tf, type Locale } from '../../i18n/translations';
 import { dataDate, isOldRow } from '../../lib/kpi-freshness';
 import { localText, localValue } from '../../lib/local-text';
 import { seriesDateLabel } from '../../lib/evidence';
@@ -51,7 +52,7 @@ const { first, rest } = fold(econ.map((e) => ({
                   </figcaption>
                 </figure>
               )}
-              <div class="econ-source">{t('casualties.source', locale)}: {e.source}{date && <Fragment> · <span class:list={['row-date', { old: isOldRow(e.lastUpdated, now, live) }]}>{tf('data.asOf', locale, { date })}</span></Fragment>}</div>
+              <div class="econ-source"><FigureSource row={e} locale={locale} />{date && <Fragment> · <span class:list={['row-date', { old: isOldRow(e.lastUpdated, now, live) }]}>{tf('data.asOf', locale, { date })}</span></Fragment>}</div>
             </div>
           );
         })}

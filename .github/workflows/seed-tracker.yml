@@ -205,18 +205,20 @@ jobs:
             - initial: first letter of the person's name
 
             **kpis.json** (array of Kpi objects — see KpiSchema):
-            - Each KPI: { id, label, value, color (red/amber/blue/green), source, contested }
+            - Each KPI: { id, label, value, color (red/amber/blue/green), source, sourceUrl, contested }
+            - `sourceUrl` here and in casualties and econ: the page you opened that prints the figure (never a front
+              page), whose publisher `source` names. A script opens it; no such page: leave it out
             - Cover the most important quantitative metrics for the topic
             - Use up-to-date figures from reliable sources
 
             **casualties.json** (array of CasualtyRow objects — see CasualtyRowSchema):
             - Only populate if relevant to the tracker topic
-            - Each row: { id, category, killed, injured, source, tier, contested, note, lastUpdated }
+            - Each row: { id, category, killed, injured, source, sourceUrl?, tier, contested, note, lastUpdated }
             - `killed` is deaths only. "Casualties" in a source means killed AND injured: never copy that figure there
 
             **econ.json** (array of EconItem objects — see EconItemSchema):
             - Only populate if relevant to the tracker topic
-            - Each item: { id, label, value, change, direction, color, source, series?, seriesSource? }
+            - Each item: { id, label, value, change, direction, color, source, sourceUrl?, series?, seriesSource? }
             - `series` [{date, value}] (oldest first, ending in `value`) only from a page that prints the figures, with
               seriesSource { name, url, tier }; a script checks them. Never write sparkData
 

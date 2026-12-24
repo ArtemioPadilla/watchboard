@@ -716,12 +716,16 @@ jobs:
             touch a KPI only when its figure was revised.
             For EVERY KPI without a `dayCounter` field (those are computed by the site):
             - Search for its current value (the KPI queries of STEP 2 count).
-            - Found and different: update `value` and `source` (outlet and date), set
-              "deltaDetail": { "value": <signed change>, "direction": "up"|"down"|"flat",
+            - Found and different: update `value`, `source` (outlet and date) and
+              `sourceUrl`, set "deltaDetail": { "value": <signed change>, "direction": "up"|"down"|"flat",
               "period": "24h"|"7d"|"since <date>" }, refresh `delta` if it exists, and set
               `lastUpdated` to "${{ steps.ctx.outputs.today }}".
             - Found and unchanged: set `lastUpdated` to "${{ steps.ctx.outputs.today }}"
-              and change nothing else.
+              and change nothing else, except `sourceUrl` when it has none.
+            - `sourceUrl` is the page you opened that prints the figure (tier 1-3, never a
+              front page), and `source` names whose page it is. A program opens it and
+              drops a link that does not show the figure. Same field on every casualties
+              and econ row you change.
             - Not found: leave the KPI untouched and list its id in kpisUnverified.
             - `value` is a figure or a short status, at most 80 characters ("12,484",
               "3.75–4.00%", "Signed Sep 21"). Never a sentence or a list of dated

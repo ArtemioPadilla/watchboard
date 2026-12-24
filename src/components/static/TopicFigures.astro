@@ -1,9 +1,10 @@
 ---
 /**
- * The topic's figures, each with its date, its change and, one press away, its
- * source and what is said against it. They were a strip of seven values under
+ * The topic's figures, each with its dates, its change, the page it comes
+ * from and, one press away, what is said against it. They were a strip of seven values under
  * labels in 7 px capitals; the rest was only on the phone.
  */
+import FigureSource from './FigureSource.astro';
 import type { KpiItem } from '../../lib/schemas';
 import type { Locale } from '../../i18n/translations';
 import type { Temporal } from '../../lib/kpi-freshness';
@@ -27,14 +28,15 @@ const { first, rest } = fold(figureViews(kpis, { now, temporal, locale, say }), 
             <span class="fig-label" lang={f.labelLang}>{f.label}</span>
             <span class={`fig-value fig-${f.size}`} lang={f.valueLang}>{f.value}{f.trend && <span class="fig-trend" aria-hidden="true">{f.trend === 'up' ? ' ▲' : ' ▼'}</span>}</span>
             {f.change && <span class="fig-change" lang={f.changeLang}>{f.change}</span>}
-            {f.date && <span class:list={['fig-date', { old: f.old }]} data-kpi-as-of={f.date}>{w.asOf}: {f.date}</span>}
-            {(f.source || f.note || f.changeNote || f.changeRest) && (
+            {f.date && <span class:list={['fig-date', { old: f.old }]} data-kpi-as-of={f.date}>{f.dataDay && `${w.dataOf}: ${f.dataDay} · `}{w.asOf}: {f.date}</span>}
+            <span class="fig-source"><FigureSource row={f.source} locale={locale} computed={f.computed} /></span>
+            {(f.sourceFull || f.note || f.changeNote || f.changeRest) && (
               <details class="fig-more">
-                <summary>{f.note ? w.disputed : f.changeNote || f.changeRest ? w.why : w.source}</summary>
+                <summary>{f.note ? w.disputed : w.why}</summary>
                 {f.changeRest && <p lang={f.changeLang}>{f.changeRest}</p>}
                 {f.note && <p lang={f.note.lang}>{f.note.text}</p>}
                 {f.changeNote && <p lang={f.changeNote.lang}>{f.changeNote.text}</p>}
-                {f.source && <p>{w.source}: {f.source}</p>}
+                {f.sourceFull && <p>{w.source}: {f.sourceFull}</p>}
               </details>
             )}
           </li>
@@ -64,6 +66,7 @@ const { first, rest } = fold(figureViews(kpis, { now, temporal, locale, say }), 
   .fig-change { font-size: 0.875rem; line-height: 1.35; color: var(--text-primary); }
   .fig-date { font-size: 0.8125rem; color: var(--text-secondary); }
   .fig-date.old { color: var(--accent-amber); }
+  .fig-source { font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
   .fig-more { font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); }
   .fig-more summary { width: fit-content; min-height: 24px; cursor: pointer; }
   .fig-more p { margin: 0.35rem 0 0; }

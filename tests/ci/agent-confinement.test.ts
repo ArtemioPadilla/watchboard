@@ -92,6 +92,7 @@ const CONFINED: Record<string, string[]> = {
   'edition.yml#edition#texts': ['.edition/raw.json'],
   'sections-refresh.yml#heroes#texts': ['.sections/heroes.json'],
   'sections-refresh.yml#sources#find': ['.sections/sources.json'],
+  'sections-refresh.yml#history#find': ['.sections/history.json'],
   // Its edits are the product; the check still fails on .git/ and
   // node_modules/, and the publisher runs from a clean checkout.
   'self-heal.yml#repair#session': ['.'],
@@ -124,6 +125,7 @@ const EDIT_RULES: Record<string, string[]> = {
   'edition.yml#edition#texts': ['Edit(/.edition/raw.json)'],
   'sections-refresh.yml#heroes#texts': ['Edit(/.sections/heroes.json)'],
   'sections-refresh.yml#sources#find': ['Edit(/.sections/sources.json)'],
+  'sections-refresh.yml#history#find': ['Edit(/.sections/history.json)'],
   'self-heal.yml#repair#session': ['Edit(/**)'],
 };
 

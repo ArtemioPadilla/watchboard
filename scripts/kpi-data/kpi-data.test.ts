@@ -78,7 +78,7 @@ describe('formatting and applying', () => {
   it('a moved figure: new value, source and date, deltaDetail and trend; the old free-text delta goes', () => {
     const u = applyObservation(kpi, { value: 4.125, date: '2026-12-15', period: '2026-12-15' }, mapping, TODAY);
     expect(u.outcome).toBe('changed');
-    expect(u.kpi).toMatchObject({ value: '4.00–4.25%', source: 'Federal Reserve (BIS), 2026-12-15', lastUpdated: TODAY, trend: 'up', deltaDetail: { value: 0.25, direction: 'up', period: 'since 2026-09-18' } });
+    expect(u.kpi).toMatchObject({ value: '4.00–4.25%', source: 'Federal Reserve (BIS), 2026-12-15', lastUpdated: TODAY, sourceUrl: 'https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.US', trend: 'up', deltaDetail: { value: 0.25, direction: 'up', period: 'since 2026-09-18' } });
     expect(u.kpi.delta).toBeUndefined();
     expect(u.kpi.deltaNote).toBeUndefined();
     expect(u.removed).toEqual(['delta', 'deltaNote']);

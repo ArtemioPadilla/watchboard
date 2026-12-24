@@ -514,6 +514,7 @@ function MissionCompact({
 
 /** Compact mobile event card */
 function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: boolean }) {
+  const locale = useLocale();
   const [expanded, setExpanded] = useState(false);
   const thumb = firstThumbnail(event.media, { width: SMALL_THUMB_WIDTH })?.thumbnail;
   const [imgFailed, setImgFailed] = useState(false);
@@ -558,6 +559,7 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
                     <a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a>
                   ) : src.name}
                   <span className="map-event-tier">T{src.tier}</span>
+                  {!src.url && <span className="map-event-pole">{t('sources.noLink', locale)}</span>}
                 </span>
               ))}
             </div>

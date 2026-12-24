@@ -1,8 +1,8 @@
 name: Sections Refresh
 
 # The parts of a tracker the nightly reaches last (plan 0.4): the text that
-# opens its page, and the page each quotation, disputed question and curve
-# comes from.
+# opens its page, the page each quotation, disputed question and curve comes
+# from, and a page for the facts of the timelines that only name their source.
 #
 # On 2026-12-22 the opening text of 39 trackers was more than a week behind
 # their own events, and none of 3,177 quotations linked its source, so the
@@ -45,6 +45,8 @@ jobs:
       heroes: ${{ steps.pick.outputs.heroes }}
       has_sources: ${{ steps.pick.outputs.has_sources }}
       sources_json: ${{ steps.pick.outputs.sources_json }}
+      has_history: ${{ steps.pick.outputs.has_history }}
+      history_json: ${{ steps.pick.outputs.history_json }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -66,7 +68,7 @@ jobs:
         run: npm ci
 
       # The input is validated by the script: an existing active tracker.
-      - name: Choose opening texts and rows
+      - name: Choose opening texts, rows and facts
         id: pick
         env:
           MANUAL_SLUG: ${{ inputs.tracker_slug }}
@@ -274,10 +276,104 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # The facts of the timelines that only name their source (plan 1.4): about 60 a
+  # night, 15 a session. A session writes where the page is and the sentence
+  # that tells the fact; scripts/sections/history.ts opens the page.
+  history:
+    needs: resolve
+    if: needs.resolve.outputs.proceed == 'true' && needs.resolve.outputs.has_history == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      matrix:
+        batch: ${{ fromJson(needs.resolve.outputs.history_json) }}
+      max-parallel: 2
+      fail-fast: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          # The agent reads web pages; this job never pushes.
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/sections
+
+      - name: Build the context
+        id: ctx
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          npx tsx scripts/sections/cli.ts history-context --plan "$RUNNER_TEMP/sections/plan.json" --batch "$BATCH"
+          bash scripts/ci/set-output-file.sh rules .sections/prompt.txt
+          npx tsx scripts/check-source-tiers.ts --print-table > "$RUNNER_TEMP/tiers.txt"
+          bash scripts/ci/set-output-file.sh tiers "$RUNNER_TEMP/tiers.txt"
+
+      - name: Snapshot before the agent
+        id: confine
+        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine.json" --allow .sections/history.json
+
+      # 70 turns: fifteen facts, their searches several at a time.
+      - name: Find the pages (Claude)
+        id: find
+        continue-on-error: true
+        timeout-minutes: 25
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: >-
+            --allowedTools "Read,Edit(/.sections/history.json),WebSearch,WebFetch"
+            --max-turns 70 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+          prompt: |
+            Find the page that tells some facts of the timelines of Watchboard. Work alone: no sub-agents or background tasks.
+
+            ${{ steps.ctx.outputs.rules }}
+
+            ${{ steps.ctx.outputs.tiers }}
+
+      - name: Confine the agent's writes
+        id: confine_check
+        if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow .sections/history.json
+
+      - name: Collect the proposals
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          if [ -f .sections/history.json ]; then cp .sections/history.json "$RUNNER_TEMP/out/"; else echo "::warning::The session wrote nothing"; fi
+
+      - name: Upload the proposals
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sections-history-${{ matrix.batch }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+          if-no-files-found: ignore
+
   finalize:
-    needs: [resolve, heroes, sources]
+    needs: [resolve, heroes, sources, history]
     # A failed or skipped half does not cost the other one its work.
-    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.proceed == 'true' && (needs.heroes.result == 'success' || needs.sources.result != 'skipped') }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.proceed == 'true' && (needs.heroes.result == 'success' || needs.sources.result != 'skipped' || needs.history.result != 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -327,6 +423,7 @@ jobs:
         env:
           TEXTS: ${{ steps.apply.outputs.texts }}
           SOURCED: ${{ steps.apply.outputs.sourced }}
+          LINKED: ${{ steps.apply.outputs.linked }}
           DATA: ${{ steps.apply.outputs.data }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
@@ -339,7 +436,7 @@ jobs:
             [ -n "$f" ] && git add -- "$f"
           done < "$RUNNER_TEMP/files.txt"
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
-          git commit -m "chore(sections): ${TEXTS:-0} opening text(s), ${SOURCED:-0} sourced row(s) $(date -u +%Y-%m-%d)"
+          git commit -m "chore(sections): ${TEXTS:-0} opening text(s), ${SOURCED:-0} sourced row(s), ${LINKED:-0} fact(s) linked $(date -u +%Y-%m-%d)"
           bash scripts/ci/push-state.sh sections-refresh 5
           if [ "$DATA" = "true" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; fi
 
@@ -367,7 +464,7 @@ jobs:
           fi
 
   notify-failure:
-    needs: [resolve, heroes, sources, finalize]
+    needs: [resolve, heroes, sources, history, finalize]
     # A timed-out job reports as cancelled, not failed — see update-data.yml.
     if: failure() || contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
@@ -383,6 +480,7 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           HEROES: ${{ needs.heroes.result }}
           SOURCES: ${{ needs.sources.result }}
+          HISTORY: ${{ needs.history.result }}
           FINALIZE: ${{ needs.finalize.result }}
         run: |
-          bash scripts/ci/ops-alert.sh "$(printf '⚠️ Sections refresh failed\nopening texts: %s · sources: %s · finalize: %s' "$HEROES" "$SOURCES" "$FINALIZE")"
+          bash scripts/ci/ops-alert.sh "$(printf '⚠️ Sections refresh failed\nopening texts: %s · sources: %s · history: %s · finalize: %s' "$HEROES" "$SOURCES" "$HISTORY" "$FINALIZE")"

@@ -255,7 +255,7 @@ function Events({ rows, shown, onMore, locale, pageOf, langOf }: {
                   {(ev.sources ?? []).length > 0 && (
                     <p className="chap-ev-sources">
                       {t('chapters.sources', locale)}: {ev.sources.map((s, i) => (
-                        <span key={i}>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{outletName(s.name)}</a> : outletName(s.name)} ({t('chapters.tier', locale)} {s.tier})</span>
+                        <span key={i}>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{outletName(s.name)}</a> : outletName(s.name)} ({t('chapters.tier', locale)} {s.tier}{!s.url && ` · ${t('sources.noLink', locale)}`})</span>
                       ))}
                     </p>
                   )}

@@ -23,6 +23,15 @@ export function isHttpUrlOrEmpty(v: string): boolean {
 /** A string that is an http(s) address (or empty: no link). */
 export const HttpUrlSchema = z.string().refine(isHttpUrlOrEmpty, { message: 'must be an http(s) URL' });
 
+const RequiredUrlSchema = z.string().regex(/^https?:\/\/\S+$/i, 'must be an http(s) URL');
+
+/**
+ * The page a figure was read on (plan 2.3). Agents propose it, a data feed
+ * writes its own, and `scripts/settle-evidence.ts` opens a new one before it
+ * is kept. Absent = the site says the source is not linked.
+ */
+const FigureUrlSchema = RequiredUrlSchema.optional();
+
 export const SourceSchema = z.object({
   name: z.string(),
   tier: TierSchema,
@@ -49,6 +58,7 @@ export const KpiSchema = z.object({
   ),
   color: z.enum(['red', 'amber', 'blue', 'green']),
   source: z.string(),
+  sourceUrl: FigureUrlSchema,
   contested: z.boolean(),
   contestNote: z.string().optional(),
   delta: z.string().optional(),
@@ -312,6 +322,7 @@ export const CasualtyRowSchema = z.object({
   killed: z.string(),
   injured: z.string(),
   source: z.string(),
+  sourceUrl: FigureUrlSchema,
   tier: z.union([TierSchema, z.literal('all')]),
   contested: z.enum(['yes', 'no', 'evolving', 'heavily', 'partial']),
   note: z.string(),
@@ -325,7 +336,6 @@ export const CasualtyRowSchema = z.object({
  * propose one; `scripts/settle-evidence.ts` opens the page and keeps it only
  * when the page says it. `src/lib/evidence.ts` shows nothing without it.
  */
-const RequiredUrlSchema = z.string().regex(/^https?:\/\/\S+$/i, 'must be an http(s) URL');
 const PastDaySchema = z.string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be YYYY-MM-DD')
   .refine((d) => !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && Date.parse(`${d}T00:00:00Z`) <= Date.now() + 86_400_000, { message: 'must be a real day, not in the future' });
@@ -382,6 +392,7 @@ export const EconItemSchema = z.object({
   seriesSource: EvidenceSourceSchema.optional(),
   color: z.string(),
   source: z.string(),
+  sourceUrl: FigureUrlSchema,
   lastUpdated: z.string().optional(),
 });
 

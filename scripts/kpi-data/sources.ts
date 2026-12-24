@@ -124,6 +124,31 @@ export function sourceUrl(s: SourceSpec, today: string): string {
   }
 }
 
+/** The World Bank's pages take two-letter codes; the API, three. */
+const WB_PAGE: Record<string, string> = { BRA: 'BR', DEU: 'DE', IND: 'IN', IRN: 'IR', JPN: 'JP', ZAF: 'ZA', TUR: 'TR', GBR: 'GB', SAU: 'SA', EUU: 'EU' };
+
+/** The page a reader opens to see the figure (its KPI's `sourceUrl`): the publisher's own where there is one, else what the API answers. */
+export function publicUrl(s: SourceSpec, today: string): string {
+  const enc = encodeURIComponent;
+  switch (s.type) {
+    case 'bis-policy-rate':
+      return `https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.${enc(s.area)}`;
+    case 'ecb':
+      return `https://data.ecb.europa.eu/data/datasets/${enc(s.flow)}/${enc(s.flow)}.${enc(s.key)}`;
+    case 'worldbank':
+      return `https://data.worldbank.org/indicator/${enc(s.indicator)}${WB_PAGE[s.country] ? `?locations=${WB_PAGE[s.country]}` : ''}`;
+    case 'imf':
+      return `https://www.imf.org/external/datamapper/${enc(s.indicator)}@WEO/${enc(s.country)}`;
+    case 'eurostat':
+      return `https://ec.europa.eu/eurostat/databrowser/view/${enc(s.dataset)}/default/table`;
+    case 'unhcr':
+      return 'https://www.unhcr.org/refugee-statistics/';
+    case 'frankfurter':
+    case 'usgs-count':
+      return sourceUrl(s, today);
+  }
+}
+
 /** Parse a source's response body into one observation; throws SourceError on anything unexpected. */
 export function parseSource(s: SourceSpec, body: string, today: string): Observation {
   const json = (): unknown => {
