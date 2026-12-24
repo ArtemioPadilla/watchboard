@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T13:25:30Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.i24news.tv/en/news/middle-east/iran-eastern-states/artc-iranian-scientist-killed-near-tehran-worked-on-the-nuclear-program-and-helped-produce-ballistic-missiles-report",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
