@@ -73,7 +73,6 @@ const en = {
   'cc.tabTrackers': 'Topics',
 
   // Hero Card
-  'hero.day': 'Day',
 
   // Sections
   'section.timeline': 'Timeline',
@@ -960,7 +959,6 @@ const es: TranslationKeys = {
   'cc.tabLive': 'Historias',
   'cc.tabTrackers': 'Temas',
 
-  'hero.day': 'Día',
 
   'section.timeline': 'Línea de Tiempo',
 
@@ -1832,7 +1830,6 @@ const fr: TranslationKeys = {
   'cc.tabLive': 'Actualités',
   'cc.tabTrackers': 'Sujets',
 
-  'hero.day': 'Jour',
 
   'section.timeline': 'Chronologie',
 
@@ -2704,7 +2701,6 @@ const pt: TranslationKeys = {
   'cc.tabLive': 'Histórias',
   'cc.tabTrackers': 'Temas',
 
-  'hero.day': 'Dia',
 
   'section.timeline': 'Linha do Tempo',
 

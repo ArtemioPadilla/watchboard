@@ -39,7 +39,8 @@ test.describe('Command Center', () => {
   test('page loads with globe and sidebar visible', async ({ page }) => {
     await expect(page.locator('.cc-globe')).toBeVisible();
     await expect(page.locator('.cc-sidebar')).toBeVisible();
-    await expect(page.locator('.command-center-root')).toHaveAttribute('role', 'application');
+    // Not an "application": a screen reader has to read the list as a list (plan 3.7).
+    await expect(page.locator('.command-center-root')).not.toHaveAttribute('role', 'application');
   });
 
   test('search input filters tracker list', async ({ page }) => {
@@ -73,7 +74,7 @@ test.describe('Command Center', () => {
 
     const openLink = expanded.locator('.cc-open-link');
     await expect(openLink).toBeVisible();
-    await expect(openLink).toContainText('Open dashboard');
+    await expect(openLink).toContainText('Open the topic');
 
     // `base` is '/' — this used to assert the `/watchboard/` prefix the site
     // served from GitHub Pages' project path before the custom domain.
@@ -102,13 +103,13 @@ test.describe('Command Center', () => {
   // left <html lang> and the server-rendered text in the old language.
   test('the languages of the site menu go / → /es/ → /fr/ → /pt/ → /, and stay on the map', async ({ page }) => {
     const searchInput = page.locator('.cc-search-input');
-    await expect(searchInput).toHaveAttribute('placeholder', /Search trackers/);
+    await expect(searchInput).toHaveAttribute('placeholder', /Search topics/);
 
     const steps: Array<[RegExp, string, RegExp]> = [
-      [/\/es\/mapa\/$/, 'es', /Buscar trackers/],
-      [/\/fr\/carte\/$/, 'fr', /Rechercher/],
-      [/\/pt\/mapa\/$/, 'pt', /Buscar trackers/],
-      [/:\d+\/map\/$/, 'en', /Search trackers/],
+      [/\/es\/mapa\/$/, 'es', /Buscar temas/],
+      [/\/fr\/carte\/$/, 'fr', /Chercher un sujet/],
+      [/\/pt\/mapa\/$/, 'pt', /Buscar temas/],
+      [/:\d+\/map\/$/, 'en', /Search topics/],
     ];
     for (const [url, lang, placeholder] of steps) {
       await page.locator(`.lang-switch a[hreflang="${lang}"]`).click();
@@ -123,13 +124,13 @@ test.describe('Command Center', () => {
     const expanded = page.locator(EXPANDED);
     await expect(expanded).toBeVisible();
 
-    const followBtn = expanded.getByText(/FOLLOW$/i).first();
+    const followBtn = expanded.getByRole('button', { name: /Follow/ });
     await expect(followBtn).toBeVisible();
     await expect(followBtn).toContainText('☆'); // ☆
 
     await followBtn.click();
 
-    const followedBtn = expanded.getByText(/FOLLOWING/i).first();
+    const followedBtn = expanded.getByRole('button', { name: /Following/ });
     await expect(followedBtn).toBeVisible();
     await expect(followedBtn).toContainText('★'); // ★
   });
@@ -159,7 +160,7 @@ test.describe('UI language follows the URL', () => {
       await page.goto('./es/mapa/', { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('lang', 'es');
       await expect(page.locator('main h1')).toHaveText('Mapa de todos los temas');
-      await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Buscar trackers/);
+      await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Buscar temas/);
       await expect(page.getByTestId('locale-suggestion')).toHaveCount(0);
     });
   });
@@ -171,7 +172,7 @@ test.describe('UI language follows the URL', () => {
       await skipTour(page);
       await page.goto('./map/', { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-      await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Search trackers/);
+      await expect(page.locator('.cc-search-input')).toHaveAttribute('placeholder', /Search topics/);
       const offer = page.getByTestId('locale-suggestion');
       await expect(offer).toHaveAttribute('lang', 'es');
       await expect(offer.getByRole('link')).toHaveText('Ver en español');

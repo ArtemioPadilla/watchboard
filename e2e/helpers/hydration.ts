@@ -37,27 +37,22 @@ export const TOUR_DONE = () => {
 };
 
 /**
- * Turns the homepage broadcast mode off and confirms it went off.
+ * Stops the tour of the globe and closes its card.
  *
- * Broadcast auto-cycles through trackers with camera fly-tos and keeps the
- * globe auto-rotating, so anything that clicks a fixed point on the canvas is
- * racing the camera: by the time the click lands, the sphere may no longer be
- * under that point and the handler never fires. That is what made
- * `dossier.spec.ts` right-click flaky — three failures and three passing
- * re-runs of identical code in one day.
+ * The tour flies from topic to topic and keeps the globe turning, so anything
+ * that clicks a fixed point on the canvas is racing the camera: by the time
+ * the click lands, the sphere may no longer be under that point and the
+ * handler never fires. That is what made `dossier.spec.ts` right-click flaky —
+ * three failures and three passing re-runs of identical code in one day.
  *
- * A user pause used to be 15 s long before the tour resumed on its own (the
- * "Resuming in 3s" badge in the failure snapshots). Since audit F1 it holds
- * until the "Resume tour" button, but the `b` shortcut still unmounts the
- * overlay outright, which no click can undo by accident.
- *
- * Verifies rather than assumes — it waits for the LIVE badge to disappear, so
- * a silently-changed shortcut fails the helper instead of producing a flake
- * somewhere else.
+ * Verifies rather than assumes: the button has to say it is paused.
  */
 export async function disableBroadcast(page: Page): Promise<void> {
-  const liveBadge = page.locator('.broadcast-live-badge');
-  if ((await liveBadge.count()) === 0) return; // already off, or no broadcast here
-  await page.keyboard.press('b');
-  await expect(liveBadge).toHaveCount(0, { timeout: 10_000 });
+  const toggle = page.getByTestId('tour-toggle');
+  if ((await toggle.count()) === 0) return; // a phone has no tour
+  if ((await toggle.getAttribute('data-paused')) === null) await page.keyboard.press('b');
+  await expect(toggle).toHaveAttribute('data-paused', 'true', { timeout: 10_000 });
+  const close = page.locator('.broadcast-lt-close');
+  if (await close.count()) await close.click();
+  await expect(page.getByTestId('tour-card')).toHaveCount(0);
 }

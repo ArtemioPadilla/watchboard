@@ -76,10 +76,9 @@ test.describe('Reduced motion (desktop homepage)', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await openHome(page);
 
-    const toggle = page.locator('.broadcast-status-row').getByTestId('motion-toggle');
+    const toggle = page.getByTestId('tour-toggle');
     await expect(toggle).toBeVisible();
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.broadcast-live-badge')).toHaveClass(/paused/);
+    await expect(toggle).toHaveAttribute('data-paused', 'true');
     await waitForStillGlobe(page);
 
     const before = await sample(page);
@@ -103,12 +102,17 @@ test.describe('Reduced motion (desktop homepage)', () => {
     const first = (await sample(page)).lowerThird;
     await expect.poll(async () => (await sample(page)).lowerThird, { timeout: 45_000, intervals: [1_000] }).not.toBe(first);
 
-    const toggle = page.locator('.broadcast-status-row').getByTestId('motion-toggle');
+    // The tour's own button stops the tour; the animations have theirs in the help panel (plan 3.4).
+    await page.getByTestId('tour-toggle').click();
+    await expect(page.getByTestId('tour-toggle')).toHaveAttribute('data-paused', 'true');
+    await page.getByTestId('help-toggle').click();
+    const toggle = page.locator('.cc-help').getByTestId('motion-toggle');
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'still');
-    // Move the mouse off the overlay: hovering it is a separate (15 s) pause.
+    await page.keyboard.press('Escape');
+    // Move the mouse off the overlay: resting on it holds the tour.
     await page.mouse.move(700, 450);
     // A fly-to that was under way when we paused still lands; at CI's software-GL
     // frame rate that takes longer than the reduced-motion case above.
@@ -123,7 +127,8 @@ test.describe('Reduced motion (desktop homepage)', () => {
     // The choice survives a reload.
     await page.reload({ waitUntil: 'load' });
     await waitForCommandCenter(page);
-    await expect(page.locator('.broadcast-status-row').getByTestId('motion-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'still');
+    await expect(page.getByTestId('tour-toggle')).toHaveAttribute('data-paused', 'true');
   });
 });
 
@@ -139,16 +144,15 @@ test.describe('Reduced motion (mobile stories)', () => {
     const name = page.locator('.story-carousel .story-name').first();
     await expect(name).toBeVisible({ timeout: 90_000 });
     await expect(page.locator('astro-island:not([ssr]) .story-carousel')).toBeVisible({ timeout: 90_000 });
-    await expect(page.locator('.story-carousel').getByTestId('motion-toggle')).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 });
+    await expect(page.getByTestId('story-toggle')).toHaveAttribute('data-paused', '', { timeout: 30_000 });
     // Hydration re-sorts the stories once (client-side relevance); that is
     // not auto-advance, so sample after it.
     await page.waitForTimeout(2_000);
 
     const before = await name.textContent();
-    const fill = page.locator('.story-progress-fill').first();
     await page.waitForTimeout(WINDOW_MS);
     expect(await name.textContent()).toBe(before);
-    // The segment timer never started.
-    expect(await fill.evaluate(el => (el as HTMLElement).style.width)).toBe('0%');
+    // Nothing says it is about to move on.
+    await expect(page.locator('.story-progress')).toHaveCount(0);
   });
 });

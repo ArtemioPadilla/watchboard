@@ -34,13 +34,15 @@ test.describe('Alerts panel', () => {
   });
 
   test('nav button shows the count and opens the panel with severities and filters', async ({ page }) => {
-    await expect(page.getByTestId('alerts-count')).toHaveText('3');
+    await expect(page.getByTestId('alerts-count')).toHaveText('3 alerts');
     await page.getByTestId('alerts-toggle').click();
     const panel = page.getByTestId('alerts-panel');
     await expect(panel).toBeVisible();
     await expect(panel.locator('.alerts-item')).toHaveCount(3);
     await expect(panel.locator('.alerts-item').first()).toHaveAttribute('data-severity', 'critical');
     await expect(panel.locator('.alerts-item').first()).toContainText('Isfahan');
+    // The topic by its name, not its address in the site.
+    await expect(panel.locator('.alerts-item').first()).not.toContainText('iran-conflict');
 
     await panel.getByRole('tab', { name: /Critical|Críticas/ }).click();
     await expect(panel.locator('.alerts-item')).toHaveCount(2);
@@ -59,6 +61,9 @@ test.describe('Alerts panel', () => {
   test('clicking an alert selects its tracker', async ({ page }) => {
     await page.getByTestId('alerts-toggle').click();
     await page.getByTestId('alerts-panel').locator('.alerts-item-main').first().click();
+    // Its card is in the list, which the panel covered.
+    await expect(page.getByTestId('alerts-panel')).toHaveCount(0);
+    await expect(page.getByTestId('topic-card')).toHaveAttribute('data-tracker-slug', 'iran-conflict');
     // The URL writer is debounced; poll instead of sleeping a fixed time.
     await expect.poll(() => new URL(page.url()).searchParams.get('tracker'), { timeout: 5_000 }).toBe('iran-conflict');
   });
@@ -129,12 +134,12 @@ test.describe('Alerts panel', () => {
     await waitForCommandCenter(page);
     await page.getByTestId('alerts-toggle').click();
     await expect(page.getByTestId('alerts-panel').locator('.alerts-item')).toHaveCount(3);
-    await expect(page.getByTestId('alerts-count')).toHaveText('3');
+    await expect(page.getByTestId('alerts-count')).toHaveText('3 alerts');
     // useLiveSource polls at the 5-minute TTL; jump past it. fastForward fires
     // each pending timer once — runFor would replay five minutes of globe
     // animation frames and never return.
     await page.clock.fastForward(5 * 60_000 + 1_000);
-    await expect(page.getByTestId('alerts-count')).toHaveText('4');
+    await expect(page.getByTestId('alerts-count')).toHaveText('4 alerts');
     const first = page.getByTestId('alerts-panel').locator('.alerts-item').first();
     await expect(first).toContainText('brand new alert');
     await expect(first).toHaveAttribute('data-new', 'true');

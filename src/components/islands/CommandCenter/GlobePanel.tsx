@@ -309,6 +309,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   const containerRef = useRef<HTMLDivElement>(null);
   const globeRef = useRef<any>(null);
   const startRef = useRef<{ lat: number; lng: number; altitude: number } | null>(null);
+  const rotateRef = useRef(true);
   const activeRef = useRef(activeTracker);
   const hoveredRef = useRef(hoveredTracker);
 
@@ -446,6 +447,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       else startRef.current = { lat, lng, altitude };
     },
     setAutoRotate: (enabled: boolean, speed = 0.3) => {
+      rotateRef.current = enabled;
       if (globeRef.current) {
         const controls = globeRef.current.controls();
         if (controls) {
@@ -710,7 +712,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       // Auto-rotate
       const controls = globe.controls();
       if (controls) {
-        controls.autoRotate = !stillRef.current && !startRef.current;
+        controls.autoRotate = !stillRef.current && rotateRef.current;
         controls.autoRotateSpeed = 0.3;
         // Paused, the globe stops at once: the damping would carry the last
         // turn on for dozens of frames, more than a minute on a slow machine.
