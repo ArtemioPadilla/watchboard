@@ -1,0 +1,69 @@
+---
+/**
+ * One of our videos, in the browser's own player: nothing is downloaded but
+ * the cover until the reader presses play. Its captions are part of the
+ * picture; what the voice says is also there as text.
+ */
+import { duration, VIDEO_TEXT, videoStem, videoTitle, type SiteVideo, type VideoLocale } from '../../lib/site-videos';
+import { topicName } from '../../lib/local-text';
+import { loadTrackerConfig } from '../../lib/tracker-registry';
+import { homeDay } from '../../lib/home-edition';
+
+interface Props {
+  video: SiteVideo;
+  locale: VideoLocale;
+  /** 2 on the topic's page (its section has no other title), 3 inside a section. */
+  level?: 2 | 3;
+  /** The topic whose page this is: it does not link itself. */
+  on?: string;
+}
+const { video: v, locale, level = 3, on } = Astro.props;
+const w = VIDEO_TEXT[locale];
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const file = `${basePath}_videos/${videoStem(v)}`;
+const Title = `h${level}` as 'h2' | 'h3';
+const title = videoTitle(v, locale);
+const stories = v.stories.map((s) => {
+  const config = loadTrackerConfig(s.slug);
+  const page = config && config.status !== 'draft' && s.slug !== on;
+  return { ...s, name: config ? topicName(s.slug, config.shortName, locale) : s.name, href: page ? `${basePath}${locale === 'es' ? 'es/' : ''}${s.slug}/` : undefined };
+});
+// A deep dive tells one story, and its title is the headline.
+const list = v.format === 'brief' ? stories : stories.filter((s) => s.href);
+---
+<article class:list={['vp', on && 'in-topic']} data-testid="video-player">
+  <video controls playsinline preload="none" width="720" height="1280" poster={`${file}.jpg`} src={`${file}.mp4`} data-video={videoStem(v)} aria-label={`${title}, ${homeDay(v.date, locale)}`}></video>
+  <div class="vp-about">
+    <p class="vp-kind">{v.format === 'deepdive' && `${w.explained} · `}<time datetime={v.date}>{homeDay(v.date, locale)}</time> · {duration(v.seconds)}</p>
+    <Title class="vp-title">{title}</Title>
+    {list.length > 0 && (
+      <ul class="vp-stories">
+        {list.map((s) => <li>{s.href ? <a href={s.href}>{s.name}</a> : <strong>{s.name}</strong>}{v.format === 'brief' && <span>{s.headline}</span>}</li>)}
+      </ul>
+    )}
+    <details class="vp-script"><summary>{w.script}</summary>{v.script.map((p) => <p>{p}</p>)}</details>
+  </div>
+</article>
+{on && <p class="vp-all"><a href={`${basePath}${locale === 'es' ? 'es/' : ''}videos/`}>{w.all}</a></p>}
+
+<style>
+  .vp { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .vp video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius-panel); background: var(--bg-card); }
+  .vp-all { margin: 14px 0 0; }
+  .vp-all a { color: inherit; }
+  .vp-kind { margin: 0 0 4px; font-size: var(--size-control); color: var(--text-secondary); }
+  .vp-title { margin: 0 0 12px; font-family: var(--font-title); font-size: 1.5rem; line-height: 1.2; }
+  .vp-stories { margin: 0 0 12px; padding: 0; list-style: none; }
+  .vp-stories li { margin: 0 0 10px; line-height: 1.45; }
+  .vp-stories a, .vp-stories strong { display: block; font-weight: 600; color: var(--text-primary); }
+  .vp-stories span { color: var(--text-secondary); }
+  .vp-script summary { min-height: 24px; cursor: pointer; font-size: var(--size-control); font-weight: 600; }
+  .vp-script p { margin: 10px 0 0; font-size: 1rem; line-height: 1.55; color: var(--text-secondary); }
+  @media (max-width: 560px) {
+    .vp { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .vp video { width: min(100%, 300px); }
+    /* One block among many: the topic's news and map come first. */
+    .vp.in-topic video { width: min(100%, 220px); }
+  }
+</style>

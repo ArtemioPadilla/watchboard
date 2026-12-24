@@ -20,7 +20,7 @@ const READING = [
   'world-war-2/events/1940-06-10-italy-enters-war/', 'es/hilos/reko-diq-mine-attack/',
 ];
 /** Lists, maps and tools: no paragraph rule, the same floor. */
-const TOOLS = ['#map', 'iran-conflict/globe/', 'metrics/', 'breaking-news-audit/', 'graph/', 'es/graph/?node=e:Q30', 'search/', 'geo/', 'vote/', 'feeds/', 'sources/', 'newsletter/', 'skill/', 'videos/', 'embed/iran-conflict/'];
+const TOOLS = ['#map', 'iran-conflict/globe/', 'metrics/', 'breaking-news-audit/', 'graph/', 'es/graph/?node=e:Q30', 'search/', 'geo/', 'vote/', 'feeds/', 'sources/', 'newsletter/', 'skill/', 'videos/', 'es/videos/', 'embed/iran-conflict/'];
 
 const VIEWPORTS = { desktop: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } } as const;
 

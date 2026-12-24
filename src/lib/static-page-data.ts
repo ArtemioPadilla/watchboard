@@ -53,6 +53,8 @@ export type VideoLogEntry = {
   date: string;
   renderedAt?: string;
   mode?: string;
+  /** `brief` | `deepdive` since 2026-12-16. */
+  format?: string;
   note?: string;
   items: VideoItem[];
   file?: string | null;

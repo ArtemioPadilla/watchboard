@@ -49,7 +49,7 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
   return (
     <aside className={`dossier-panel ${className}`.trim()} role="dialog" aria-labelledby={headingId} data-testid="dossier-panel">
       <header className="dossier-header">
-        {facts?.flagUrl && <img className="dossier-flag" src={facts.flagUrl} alt="" width={28} height={18} loading="lazy" referrerPolicy="no-referrer" />}
+        {facts?.flagUrl && <img className="dossier-flag" src={facts.flagUrl} alt="" width={28} height={18} loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
         <h2 id={headingId} className="dossier-title" data-testid="dossier-title" ref={headingRef} tabIndex={-1}>
           <span className="sr-only">{t('dossier.title', locale)}: </span>
           {loading ? t('dossier.loading', locale) : title}

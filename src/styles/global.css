@@ -442,6 +442,8 @@ body::before {
 .wb-pill:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .wb-pill:disabled { opacity: 0.35; cursor: default; }
 .wb-pill:is([aria-pressed='true'], [aria-selected='true']) { border-color: var(--selected-bg); background: var(--selected-bg); color: var(--selected-text); }
+/* The press itself is seen at once, before what it does: on a phone there is no hover. */
+:where(button, summary, [role='button'], .wb-pill, .he-button):active:not(:disabled) { opacity: 0.7; }
 /* On a map or a picture. */
 .wb-pill--over:not([aria-pressed='true']) { background: var(--panel); }
 /* One sign, no words. */

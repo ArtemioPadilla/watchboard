@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, videoArchiveThumbnail, VIDEO_ARCHIVE_THUMB_WIDTH, eventPageMedia, EVENT_PAGE_IMAGE_WIDTH, largeEnough, namedWidth, firstLargeThumbnail, LARGE_CARD_MIN_WIDTH, MAX_PICTURE_BYTES, tooHeavy } from './media-utils';
+import { firstThumbnail, usableMedia, thumbnailProblem, sizedThumbnail, hasUsableThumbnail, SMALL_THUMB_WIDTH, eventPageMedia, EVENT_PAGE_IMAGE_WIDTH, largeEnough, namedWidth, firstLargeThumbnail, LARGE_CARD_MIN_WIDTH, MAX_PICTURE_BYTES, tooHeavy } from './media-utils';
 import { MediaItemSchema } from './schemas';
 
 describe('usableMedia', () => {
@@ -170,17 +170,6 @@ describe('sizedThumbnail', () => {
     const hit = firstThumbnail(media, { width: SMALL_THUMB_WIDTH });
     expect(hit?.thumbnail).toBe('https://www.aljazeera.com/wp-content/uploads/a.jpg?w=160');
     expect(media[0].thumbnail).toContain('resize=1920');
-  });
-});
-
-describe('videoArchiveThumbnail', () => {
-  it('drops article pages, upgrades http and sizes known CDNs', () => {
-    expect(videoArchiveThumbnail('https://www.thehindu.com/news/international/story/article70412345.ece')).toBeUndefined();
-    expect(videoArchiveThumbnail('https://www.youtube.com/watch?v=abc')).toBeUndefined();
-    expect(videoArchiveThumbnail(undefined)).toBeUndefined();
-    expect(videoArchiveThumbnail('http://www.naharnet.com/images/a.jpg')).toBe('https://www.naharnet.com/images/a.jpg');
-    expect(videoArchiveThumbnail('https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?resize=1920%2C1080'))
-      .toBe(`https://www.aljazeera.com/wp-content/uploads/2026/12/x.jpg?w=${VIDEO_ARCHIVE_THUMB_WIDTH}`);
   });
 });
 

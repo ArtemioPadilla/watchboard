@@ -4,6 +4,7 @@
  * reader reached the end. The page reads whole without it.
  */
 import { trackEvent } from './analytics';
+import { dropBrokenImages } from './drop-broken-images';
 import { EDITION_ALERT, editionCategoriesOf } from './edition-alerts';
 import { canAlert } from './follow-client';
 import { openAlerts } from './open-alerts';
@@ -27,20 +28,6 @@ export function publishTime(utc: string, now: Date): Date | null {
   const at = new Date(now);
   at.setUTCHours(h, m + PUBLISH_DELAY_MIN, 0, 0);
   return at > now ? at : null;
-}
-
-/** A picture its publisher no longer serves leaves no gap (an onerror attribute would be refused by the CSP). */
-export function dropBrokenImages(doc: Document, images: string, holder: string, onDrop?: (holder: Element) => void): void {
-  for (const img of doc.querySelectorAll<HTMLImageElement>(images)) {
-    const drop = () => {
-      const el = img.closest(holder);
-      if (!el) return;
-      onDrop?.(el);
-      el.remove();
-    };
-    if (img.complete && img.naturalWidth === 0) drop();
-    else img.addEventListener('error', drop, { once: true });
-  }
 }
 
 /** "Tell me when the next one is out": opens the alerts panel, or says it is already on. */

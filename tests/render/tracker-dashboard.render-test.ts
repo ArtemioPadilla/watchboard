@@ -41,6 +41,12 @@ vi.mock('../../src/lib/upcoming-node', () => {
   ] };
 });
 
+// The videos are not in the repository: one per language that tells of this topic, one that does not.
+vi.mock('../../src/lib/site-videos-node', () => {
+  const video = (lang: string, slug: string, date: string) => ({ version: 1, format: 'brief', date, lang, seconds: 50, stories: [{ slug, name: slug, headline: 'x' }], script: ['x'] });
+  return { loadSiteVideos: () => [video('en', 'mexico', '2026-12-24'), video('en', 'iran-conflict', '2026-12-23'), video('es', 'iran-conflict', '2026-12-23')] };
+});
+
 const SITE = 'https://watchboard.dev';
 const SLUG = 'iran-conflict';
 const BUDGET_GZ = 300 * 1024;
@@ -113,8 +119,9 @@ describe(`/${SLUG}/ in every locale`, () => {
       const main = page.slice(page.indexOf('<main'));
       const at = (id: string) => main.indexOf(`id="${id}"`);
       const present = FRAME_ORDER.conflict.map((s) => SECTION_ANCHOR[s]).filter((id) => at(id) >= 0);
-      // Storylines are told in English and Spanish only (plan 5.2).
-      const told = TOPIC_SECTIONS.filter((s) => s !== 'storylines' || locale === 'en' || locale === 'es');
+      // Storylines are told in English and Spanish only (plan 5.2), and so are the videos.
+      const told = TOPIC_SECTIONS.filter((s) => (s !== 'storylines' && s !== 'video') || locale === 'en' || locale === 'es');
+      expect(main.match(/<video[^>]*src="([^"]*)"/)?.[1]).toBe(locale === 'en' || locale === 'es' ? `/_videos/brief-2026-12-23.${locale}.mp4` : undefined);
       expect([...present].sort(), 'iran-conflict has every section').toEqual(told.map((s) => SECTION_ANCHOR[s]).sort());
       expect(present.map(at)).toEqual([...present.map(at)].sort((a, b) => a - b));
       expect(at('top')).toBeLessThan(at(SECTION_ANCHOR.latest));

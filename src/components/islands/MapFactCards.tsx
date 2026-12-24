@@ -27,8 +27,8 @@ function esc(s: string): string {
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function cardHtml(card: FactCard): string {
-  const thumbHtml = card.thumbnail
+function cardHtml(card: FactCard, withThumb: boolean): string {
+  const thumbHtml = withThumb && card.thumbnail
     ? `<img class="fact-card-thumb" src="${esc(card.thumbnail)}" alt="" width="240" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
     : '';
 
@@ -47,6 +47,16 @@ const CARD_H_NO_THUMB = 52;
 const CARD_H_THUMB = 138;
 const CONNECTOR_H = 20;
 
+/** Anchored by its height, so a card that loses its picture is drawn again, not cut. */
+function cardIcon(card: FactCard, withThumb: boolean): L.DivIcon {
+  return L.divIcon({
+    className: 'fact-card-wrapper',
+    html: cardHtml(card, withThumb),
+    iconSize: [220, 0],
+    iconAnchor: [110, (withThumb && card.thumbnail ? CARD_H_THUMB : CARD_H_NO_THUMB) + CONNECTOR_H],
+  });
+}
+
 // ────────────────────────────────────────────
 //  Component (renders nothing — imperative)
 // ────────────────────────────────────────────
@@ -64,21 +74,14 @@ export default function MapFactCards({ points, events, lines, currentDate, maxCa
     markersRef.current = [];
 
     for (const card of cards) {
-      const anchorY = (card.thumbnail ? CARD_H_THUMB : CARD_H_NO_THUMB) + CONNECTOR_H;
-      const icon = L.divIcon({
-        className: 'fact-card-wrapper',
-        html: cardHtml(card),
-        iconSize: [220, 0],
-        iconAnchor: [110, anchorY],
-      });
-
       const marker = L.marker([card.lat, card.lon], {
-        icon,
+        icon: cardIcon(card, true),
         interactive: false,
         zIndexOffset: 1000,
       });
 
       marker.addTo(map);
+      marker.getElement()?.querySelector('img')?.addEventListener('error', () => marker.setIcon(cardIcon(card, false)), { once: true });
       markersRef.current.push(marker);
     }
 

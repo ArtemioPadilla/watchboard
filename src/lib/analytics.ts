@@ -41,6 +41,8 @@ export interface ReaderEvents {
   citation_copied: { path: string };
   date_saved: { tracker_slug: string };
   term_explained: { term: string };
+  /** Once per video and page: `brief-2026-12-24.es`. */
+  video_played: { video: string };
   search_performed: { query_length: number };
   newsletter_subscribed: { topics: number };
   push_subscribed: { trackers: number; edition: boolean };
@@ -154,6 +156,14 @@ export function installPageAnalytics(doc: Document = document): void {
   doc.addEventListener('toggle', (e) => {
     const id = (e.target as Element | null)?.id;
     if (id?.startsWith('gloss-') && (e as ToggleEvent).newState === 'open') trackEvent('term_explained', { term: id.slice(6) });
+  }, { capture: true });
+  // A video of ours started (VideoPlayer.astro); `play` does not bubble either.
+  const played = new Set<string>();
+  doc.addEventListener('play', (e) => {
+    const video = (e.target as HTMLElement | null)?.dataset?.video;
+    if (!video || played.has(video)) return;
+    played.add(video);
+    trackEvent('video_played', { video });
   }, { capture: true });
   // SearchPage.astro is an inline script and cannot import this module; it says only the length.
   doc.addEventListener('wb:search', (e) => trackEvent('search_performed', { query_length: Number((e as CustomEvent).detail) || 0 }));

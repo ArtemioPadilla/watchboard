@@ -82,6 +82,9 @@ jobs:
       github.event.workflow_run.conclusion == 'success' ||
       github.event.workflow_run.conclusion == 'cancelled'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read  # the videos are artifacts of video-formats.yml
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -131,6 +134,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan telegram --optional
+
+      # The recent videos (video-formats.yml), for /videos/, the edition and the
+      # topics' pages. Without them the site is the same minus the players.
+      - name: Bring the recent videos
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/fetch-site-videos.ts
 
       - name: Build Astro site
         env:

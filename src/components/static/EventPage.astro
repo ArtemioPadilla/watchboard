@@ -263,7 +263,7 @@ const pageDescription = eventMetaDescription(event.detail);
                 <figure class="media-item">
                   {item.image && item.type !== 'video' ? (
                     <a href={item.url} target="_blank" rel="noopener noreferrer">
-                      <img src={item.image} alt={item.caption || event.title} loading="lazy" width="600" height="338" />
+                      <img src={item.image} alt={item.caption || event.title} loading="lazy" width="600" height="338" referrerpolicy="no-referrer" />
                     </a>
                   ) : item.type === 'video' ? (
                     item.image ? (
@@ -442,7 +442,12 @@ const pageDescription = eventMetaDescription(event.detail);
 
 <script>
   import { installCitationCopy } from '../../lib/event-client';
+  import { dropBrokenImages } from '../../lib/drop-broken-images';
   installCitationCopy();
+  // The article itself stays among the sources.
+  dropBrokenImages(document, '.event-media .media-item img', '.media-item', (item) => {
+    if (item.parentElement?.children.length === 1) item.closest('.event-media')?.remove();
+  });
 </script>
 
 <style>

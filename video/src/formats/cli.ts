@@ -21,6 +21,8 @@
  *            outside the safe area or unreadable on sample frames; black
  *            stretches, loudness, silent or cut voice. Exit 1: do not publish
  *   publish-data --out FILE → the post scripts' input (breaking.json shape)
+ *   site     --in FILE --out DIR → the site's copy (720p), its cover and its record
+ *            (src/lib/site-videos.ts), named by format, day and language
  *   log      --video FILE [--run-id ID] → append to video/state/daily-log.json
  *   fetch-assets [--geo-dir DIR] [--kokoro-dir DIR] → the pinned Natural Earth
  *            and Kokoro files (pinned.ts), checked by sha256
@@ -30,6 +32,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, 
 import { dirname, join, resolve } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { buildGazetteer } from '../../../src/lib/gazetteer.js';
+import { SiteVideoSchema, videoStem, type SiteVideo } from '../../../src/lib/site-videos.js';
 import { briefContext, deepContext, modelView, type BriefContext, type DeepContext } from './context.js';
 import { categoryColors, gazetteerInputs, loadEvents, loadKpis, loadMapPoints, loadShownVideos, loadTrackers, type TrackerEvent } from './data.js';
 import { cropForCams, loadGeoSources } from './geo-crop.js';
@@ -603,6 +606,46 @@ function cmdPublishData(): number {
   return 0;
 }
 
+/** What the site says of the video beside its player. */
+export function siteRecord(plan: Plan, seconds: number): SiteVideo {
+  return SiteVideoSchema.parse({
+    version: 1, format: plan.format, date: plan.date, lang: plan.lang === 'es' ? 'es' : 'en', seconds: Math.round(seconds * 10) / 10,
+    ...(plan.format === 'deepdive' ? { title: plan.title } : {}),
+    stories: plan.format === 'brief'
+      ? plan.stories.map((s) => ({ slug: s.slug, name: s.tracker, headline: s.headline }))
+      : [{ slug: plan.slug, name: plan.tracker, headline: plan.title }],
+    script: narrationOf(plan),
+  });
+}
+
+/**
+ * 720p at a fifth of the weight: a phone draws it no larger, and the site
+ * keeps some twenty of them under the 1 GB of Pages. The cover is the first
+ * frame, which the check holds to having the headline on it.
+ */
+function cmdSite(): number {
+  const input = resolve(opt('in')!);
+  const out = resolve(opt('out')!);
+  const record = siteRecord(loadPlan(), Number(probe(input).format.duration));
+  const stem = join(out, videoStem(record));
+  mkdirSync(out, { recursive: true });
+  execFileSync('ffmpeg', [
+    '-nostdin', '-y', '-v', 'error', '-i', input, '-vf', 'scale=720:1280',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-bsf:v', BT709_TAGS,
+    '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', `${stem}.mp4`,
+  ], { stdio: 'inherit' });
+  execFileSync('ffmpeg', ['-nostdin', '-y', '-v', 'error', '-i', input, '-frames:v', '1', '-vf', 'scale=720:1280', '-q:v', '5', `${stem}.jpg`], { stdio: 'inherit' });
+  const made = probe(`${stem}.mp4`);
+  const types = made.streams.map((s) => s.codec_type);
+  if (!types.includes('video') || !types.includes('audio') || Math.abs(Number(made.format.duration) - record.seconds) > 0.5) {
+    console.error(`::error::${stem}.mp4 is not the whole video: streams [${types.join(', ')}], ${made.format.duration} s of ${record.seconds}`);
+    return 1;
+  }
+  writeJson(`${stem}.json`, record);
+  console.log(`[site] ${stem}.mp4: ${(statSync(`${stem}.mp4`).size / 1e6).toFixed(1)} MB`);
+  return 0;
+}
+
 function cmdLog(): number {
   const plan = loadPlan();
   const ctx = readJson<BriefContext | DeepContext>(file('context.json'));
@@ -674,6 +717,7 @@ const COMMANDS: Record<string, () => number | Promise<number>> = {
   finish: cmdFinish,
   check: cmdCheck,
   'publish-data': cmdPublishData,
+  site: cmdSite,
   log: cmdLog,
   'fetch-assets': cmdFetchAssets,
 };

@@ -121,7 +121,7 @@ describe('pages do not resolve data files relative to their module', () => {
   });
 
   it('/videos/ and /vote/ read through the shared loaders', () => {
-    expect(readFileSync(join(REPO_ROOT, 'src/pages/videos.astro'), 'utf8')).toMatch(/loadVideoArchive\(\)/);
+    expect(readFileSync(join(REPO_ROOT, 'src/components/static/VideosPage.astro'), 'utf8')).toMatch(/loadVideoArchive\(\)/);
     expect(readFileSync(join(REPO_ROOT, 'src/pages/vote.astro'), 'utf8')).toMatch(/loadVoteTally\(\)/);
   });
 });

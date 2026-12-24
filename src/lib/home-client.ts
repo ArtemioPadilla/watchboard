@@ -4,7 +4,7 @@
  * serves, and count that the reader reached the map.
  */
 import { trackEvent } from './analytics';
-import { dropBrokenImages } from './edition-client';
+import { dropBrokenImages } from './drop-broken-images';
 import { VIEW_STATE_KEYS } from './view-state-keys';
 import { setPreferredLocale, type Locale } from '../i18n/locales';
 

@@ -11,7 +11,7 @@ const NOW = new Date('2026-12-22T10:00:00Z');
 describe('sections', () => {
   it('keeps the page order whatever the topic has', () => {
     expect(topicSections({ military: true, latest: true, figures: true })).toEqual(['latest', 'figures', 'military']);
-    expect(TOPIC_SECTIONS.slice(0, 5)).toEqual(['latest', 'upcoming', 'storylines', 'map', 'figures']);
+    expect(TOPIC_SECTIONS.slice(0, 5)).toEqual(['latest', 'video', 'upcoming', 'storylines', 'map']);
   });
 
   it('keeps the addresses links across the site use', () => {
