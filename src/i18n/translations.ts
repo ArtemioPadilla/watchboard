@@ -284,7 +284,7 @@ const en = {
   'tour.closing.body': 'Press / to search · B to pause broadcast · ? for shortcuts and to replay this tour.',
   'tour.closing.toast': 'Tour done. Replay anytime from the ? menu.',
 
-  'tour.replay': 'Replay tour',
+  'tour.replay': 'Guide to the map',
   'tour.newHere': 'New here?',
   'tour.lastCompleted': 'Last completed:',
 
@@ -1163,7 +1163,7 @@ const es: TranslationKeys = {
   'tour.closing.body': 'Presiona / para buscar · B para pausar la transmisión · ? para ver los atajos y repetir este tour.',
   'tour.closing.toast': 'Tour completado. Repítelo desde el menú ?.',
 
-  'tour.replay': 'Repetir tour',
+  'tour.replay': 'Guía del mapa',
   'tour.newHere': '¿Nuevo aquí?',
   'tour.lastCompleted': 'Última vez:',
 
@@ -2034,7 +2034,7 @@ const fr: TranslationKeys = {
   'tour.closing.body': 'Appuyez sur / pour chercher · B pour mettre en pause · ? pour les raccourcis et pour rejouer ce tour.',
   'tour.closing.toast': 'Tour terminé. Rejouez-le depuis le menu ?.',
 
-  'tour.replay': 'Rejouer le tour',
+  'tour.replay': 'Guide de la carte',
   'tour.newHere': 'Nouveau ici ?',
   'tour.lastCompleted': 'Dernière fois :',
 
@@ -2905,7 +2905,7 @@ const pt: TranslationKeys = {
   'tour.closing.body': 'Pressione / para buscar · B para pausar a transmissão · ? para atalhos e para repetir este tour.',
   'tour.closing.toast': 'Tour concluído. Repita pelo menu ?.',
 
-  'tour.replay': 'Repetir tour',
+  'tour.replay': 'Guia do mapa',
   'tour.newHere': 'Novo por aqui?',
   'tour.lastCompleted': 'Última vez:',
 
