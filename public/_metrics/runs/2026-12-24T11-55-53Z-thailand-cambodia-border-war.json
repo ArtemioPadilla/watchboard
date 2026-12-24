@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-24T11:55:53Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "thailand-cambodia-border-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZnFZQnhEeFp1NEpraEFyOENYNG0ydFd0cVoyMWZiVTVqQkVUY3FmcXQzb1o1MWlWOXMwMGpaclJja0VaYWRzZkYzRndyd1M0bTQ0d3dxTG4wdUlRYTJrNUVWUGk0ZVhNZXliYkxNOTlUT21pMzFUcHZpWmRKZXA3VFNkTzRaOEN0WGdJYy02TEJNQ21YWGJDLWl2cnV2ZFVRcVBvbDdmSGdOZVJkMEQwME1aWQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
