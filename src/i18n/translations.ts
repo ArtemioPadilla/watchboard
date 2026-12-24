@@ -2519,7 +2519,7 @@ const fr: TranslationKeys = {
   // Entity pages (ontology ON-10).
   'entity.indexTitle': 'Personnes, organisations et lieux',
   'entity.indexDescription': 'Chaque personne, organisation, pays et lieu cité dans au moins {minFacts} faits de {minTrackers} trackers Watchboard ou plus, avec ses derniers événements.',
-  'entity.indexIntro': 'Les noms et les identifiants viennent de Wikidata ; les événements qui citent chacune sont repérés dans les textes des trackers sans modèle. Seules celles citées dans au moins {minFacts} faits de {minTrackers} trackers ou plus ont une page : {count} aujourd’hui.',
+  'entity.indexIntro': '{count} noms qui reviennent dans les sujets : qui est chacun et où il apparaît.',
   'entity.breadcrumb': 'Entités',
   'entity.kind.person': 'Personne',
   'entity.kind.organization': 'Organisation',
@@ -3382,7 +3382,7 @@ const pt: TranslationKeys = {
   // Entity pages (ontology ON-10).
   'entity.indexTitle': 'Pessoas, organizações e lugares',
   'entity.indexDescription': 'Cada pessoa, organização, país e lugar citado em pelo menos {minFacts} fatos de {minTrackers} ou mais trackers do Watchboard, com seus eventos mais recentes.',
-  'entity.indexIntro': 'Os nomes e os identificadores vêm do Wikidata; quais eventos citam cada uma é obtido dos textos dos trackers sem um modelo. Só têm página as citadas em pelo menos {minFacts} fatos de {minTrackers} ou mais trackers: {count} hoje.',
+  'entity.indexIntro': '{count} nomes que se repetem nos temas: quem é cada um e onde aparece.',
   'entity.breadcrumb': 'Entidades',
   'entity.kind.person': 'Pessoa',
   'entity.kind.organization': 'Organização',
