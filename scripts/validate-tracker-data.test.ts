@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { frozenDayCountKpis, similarColorIssues } from './validate-tracker-data';
+import { frozenDayCountKpis, similarColorIssues, whoIssues } from './validate-tracker-data';
 
 const ROOT = resolve(__dirname, '..');
 const SCRIPT = join(ROOT, 'scripts/validate-tracker-data.ts');
@@ -181,5 +181,23 @@ describe('similarColorIssues', () => {
       { id: 'b', label: 'B', color: '#3498db' },
     ])).toEqual([]);
     expect(similarColorIssues('x', 'f', undefined)).toEqual([]);
+  });
+});
+
+describe('whoIssues', () => {
+  const row = (id: string, name: string, role: string) => ({ id, name, role });
+  it('a news log and a second row for the same person are errors', () => {
+    const rows = [row('a', 'Donald Trump', 'US President'), row('b', 'Donald Trump', 'US President — Day 17'), row('c', 'X Y', 'Minister. '.repeat(12))];
+    const r = whoIssues([{ slug: 'iran-conflict', open: true, rows }], new Map());
+    expect(r.issues.map((i) => i.field).sort()).toEqual(['b', 'c']);
+  });
+  it('two topics with different offices for one person, or an office the statements gave to another, are warnings', () => {
+    const r = whoIssues([
+      { slug: 'lebanon', open: true, rows: [row('a', 'Ann Lee', 'Finance Minister of X')] },
+      { slug: 'gaza-war', open: true, rows: [row('a', 'Ann Lee', 'Former Finance Minister of X (2020–2026)')] },
+      { slug: 'old-war', open: false, rows: [row('a', 'Ann Lee', 'Student leader')] },
+    ], new Map(), (slug) => (slug === 'lebanon' ? ['netanyahu: Gadi Eisenkot holds that office'] : []));
+    expect(r.issues).toEqual([]);
+    expect(r.warnings.map((w) => [w.tracker, w.count])).toEqual([['lebanon', 1], ['lebanon', 2]]);
   });
 });

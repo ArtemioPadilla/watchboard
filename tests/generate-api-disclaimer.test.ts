@@ -52,6 +52,7 @@ describe('public API disclaimer', () => {
     expect(files.map((f) => f.slice(dir.length)).sort()).toEqual([
       '/public/api/v1/breaking.json',
       '/public/api/v1/events/test-tracker.json',
+      '/public/api/v1/events/test-tracker/1.json',
       '/public/api/v1/graph/entities.json',
       '/public/api/v1/graph/entities/Q794.json',
       '/public/api/v1/graph/explorer/arcs.json',

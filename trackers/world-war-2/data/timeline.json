@@ -136,12 +136,7 @@
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Anschluss_Vienna_1938.jpg/330px-Anschluss_Vienna_1938.jpg"
           }
         ]
-      }
-    ]
-  },
-  {
-    "era": "Pre-War Crisis & Outbreak (1939)",
-    "events": [
+      },
       {
         "id": "munich-agreement",
         "year": "Sep 29, 1938",
@@ -168,6 +163,42 @@
           }
         ]
       },
+      {
+        "id": "kristallnacht",
+        "year": "Nov 9, 1938",
+        "title": "Kristallnacht — Night of Broken Glass",
+        "type": "holocaust",
+        "detail": "Nazi authorities and party members carried out a coordinated pogrom against Jews throughout Germany, Austria, and the Sudetenland over the nights of November 9–10, 1938. Named for the shattered glass of Jewish shop windows that blanketed streets, the pogrom burned more than 1,400 synagogues, ransacked 7,500 Jewish-owned businesses, killed at least 91 Jews directly (with hundreds more dying of injuries), and arrested approximately 30,000 Jewish men who were sent to concentration camps. Kristallnacht marked the open brutalization of German Jews and signaled the acceleration from economic persecution toward physical violence. International condemnation intensified emigration pressure on German Jews.",
+        "sources": [
+          {
+            "name": "US Holocaust Memorial Museum — Kristallnacht Documentation",
+            "tier": 1
+          },
+          {
+            "name": "Thalmann, R. & Feinermann, E., 'Crystal Night: 9–10 November 1938'",
+            "tier": 2
+          },
+          {
+            "name": "US Holocaust Memorial Museum — Kristallnacht",
+            "tier": 3,
+            "url": "https://encyclopedia.ushmm.org/content/en/article/kristallnacht"
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Kristallnacht",
+            "source": "Wikipedia / Kristallnacht",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Kristallnacht.jpg/330px-Kristallnacht.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "era": "Pre-War Crisis & Outbreak (1939)",
+    "events": [
       {
         "id": "molotov-ribbentrop-pact",
         "year": "Aug 23, 1939",
@@ -351,63 +382,6 @@
         ]
       },
       {
-        "id": "katyn-massacre",
-        "year": "Apr 1940",
-        "title": "Katyn Massacre — Soviet Execution of Polish Officers",
-        "type": "battle",
-        "detail": "NKVD agents executed approximately 22,000 Polish military officers, police, intellectuals, and other prisoners in Katyn Forest and other sites by order of Stalin and the Politburo. The massacre decapitated Poland's leadership class and was concealed by the USSR until 1990. In 2010, Russia formally acknowledged Soviet responsibility.",
-        "sources": [
-          {
-            "name": "Soviet Politburo Order No. 794/B, March 5, 1940 – declassified 1992",
-            "tier": 1
-          },
-          {
-            "name": "IPN (Institute of National Remembrance, Poland)",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Katyn_massacre",
-            "source": "Wikipedia / Katyn massacre",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Katyn_Massacre_-_Mass_Graves_2.jpg/330px-Katyn_Massacre_-_Mass_Graves_2.jpg"
-          }
-        ]
-      },
-      {
-        "id": "kristallnacht",
-        "year": "Nov 9, 1938",
-        "title": "Kristallnacht — Night of Broken Glass",
-        "type": "holocaust",
-        "detail": "Nazi authorities and party members carried out a coordinated pogrom against Jews throughout Germany, Austria, and the Sudetenland over the nights of November 9–10, 1938. Named for the shattered glass of Jewish shop windows that blanketed streets, the pogrom burned more than 1,400 synagogues, ransacked 7,500 Jewish-owned businesses, killed at least 91 Jews directly (with hundreds more dying of injuries), and arrested approximately 30,000 Jewish men who were sent to concentration camps. Kristallnacht marked the open brutalization of German Jews and signaled the acceleration from economic persecution toward physical violence. International condemnation intensified emigration pressure on German Jews.",
-        "sources": [
-          {
-            "name": "US Holocaust Memorial Museum — Kristallnacht Documentation",
-            "tier": 1
-          },
-          {
-            "name": "Thalmann, R. & Feinermann, E., 'Crystal Night: 9–10 November 1938'",
-            "tier": 2
-          },
-          {
-            "name": "US Holocaust Memorial Museum — Kristallnacht",
-            "tier": 3,
-            "url": "https://encyclopedia.ushmm.org/content/en/article/kristallnacht"
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Kristallnacht",
-            "source": "Wikipedia / Kristallnacht",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Kristallnacht.jpg/330px-Kristallnacht.jpg"
-          }
-        ]
-      },
-      {
         "id": "czechoslovakia-occupation",
         "year": "Mar 15, 1939",
         "title": "Germany Occupies Czechoslovakia — Appeasement Collapses",
@@ -455,6 +429,32 @@
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "katyn-massacre",
+        "year": "Apr 1940",
+        "title": "Katyn Massacre — Soviet Execution of Polish Officers",
+        "type": "battle",
+        "detail": "NKVD agents executed approximately 22,000 Polish military officers, police, intellectuals, and other prisoners in Katyn Forest and other sites by order of Stalin and the Politburo. The massacre decapitated Poland's leadership class and was concealed by the USSR until 1990. In 2010, Russia formally acknowledged Soviet responsibility.",
+        "sources": [
+          {
+            "name": "Soviet Politburo Order No. 794/B, March 5, 1940 – declassified 1992",
+            "tier": 1
+          },
+          {
+            "name": "IPN (Institute of National Remembrance, Poland)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Katyn_massacre",
+            "source": "Wikipedia / Katyn massacre",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Katyn_Massacre_-_Mass_Graves_2.jpg/330px-Katyn_Massacre_-_Mass_Graves_2.jpg"
+          }
+        ]
       },
       {
         "id": "churchill-becomes-pm",
@@ -505,6 +505,32 @@
             "url": "https://en.wikipedia.org/wiki/Battle_of_France",
             "source": "Wikipedia / Battle of France",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Battle_of_France_Infobox.png/330px-Battle_of_France_Infobox.png"
+          }
+        ]
+      },
+      {
+        "id": "rotterdam-bombing",
+        "year": "May 14, 1940",
+        "title": "Luftwaffe Bombs Rotterdam — Dutch Surrender Follows",
+        "type": "strategic-bombing",
+        "detail": "German aircraft bombed the Dutch city of Rotterdam while surrender negotiations were underway, killing approximately 900 civilians and destroying 24,000 homes, leaving 78,000 homeless. The bombing was partly the result of a communications failure — orders to abort the attack were not received by all aircraft — but was used by Germany to threaten Utrecht with the same fate, forcing the Netherlands to surrender within hours. The Rotterdam bombing shocked international opinion and was presented as evidence of Germany's willingness to massacre civilians from the air — helping to justify British reprisal bombing of German cities later in the war.",
+        "sources": [
+          {
+            "name": "NIOD Institute for War, Holocaust and Genocide Studies, Amsterdam",
+            "tier": 2
+          },
+          {
+            "name": "Dutch National Archives – 1940 Rotterdam bombing records",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Bombing_of_Rotterdam",
+            "source": "Wikipedia / Bombing of Rotterdam",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Rotterdam_May_1940_Leuvehaven.jpg/330px-Rotterdam_May_1940_Leuvehaven.jpg"
           }
         ]
       },
@@ -641,34 +667,6 @@
         ]
       },
       {
-        "id": "tripartite-pact",
-        "year": "Sep 27, 1940",
-        "title": "Tripartite Pact — Axis Alliance Formalized",
-        "type": "diplomatic",
-        "detail": "Germany, Italy, and Japan signed the Tripartite Pact in Berlin, formalizing the Axis alliance. The pact created a mutual defense obligation and divided spheres of influence: Europe under Germany and Italy, Asia under Japan. Spain, Hungary, Romania, and Slovakia later adhered to the pact.",
-        "sources": [
-          {
-            "name": "German Foreign Ministry Archives – Tripartite Pact text",
-            "tier": 1
-          },
-          {
-            "name": "Yale Avalon Project",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Anti-Comintern_Pact",
-            "source": "Wikipedia / Anti-Comintern Pact",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Anti-Comintern_Pact_signing_1936.jpg/330px-Anti-Comintern_Pact_signing_1936.jpg",
-            "suspect": true,
-            "suspectReason": "wikimedia-mismatch: article \"Anti-Comintern Pact\" shares too little with the event (28%)"
-          }
-        ]
-      },
-      {
         "id": "north-africa-campaign-opens",
         "year": "Sep 9, 1940",
         "title": "North Africa Campaign Opens",
@@ -700,28 +698,30 @@
         ]
       },
       {
-        "id": "rotterdam-bombing",
-        "year": "May 14, 1940",
-        "title": "Luftwaffe Bombs Rotterdam — Dutch Surrender Follows",
-        "type": "strategic-bombing",
-        "detail": "German aircraft bombed the Dutch city of Rotterdam while surrender negotiations were underway, killing approximately 900 civilians and destroying 24,000 homes, leaving 78,000 homeless. The bombing was partly the result of a communications failure — orders to abort the attack were not received by all aircraft — but was used by Germany to threaten Utrecht with the same fate, forcing the Netherlands to surrender within hours. The Rotterdam bombing shocked international opinion and was presented as evidence of Germany's willingness to massacre civilians from the air — helping to justify British reprisal bombing of German cities later in the war.",
+        "id": "tripartite-pact",
+        "year": "Sep 27, 1940",
+        "title": "Tripartite Pact — Axis Alliance Formalized",
+        "type": "diplomatic",
+        "detail": "Germany, Italy, and Japan signed the Tripartite Pact in Berlin, formalizing the Axis alliance. The pact created a mutual defense obligation and divided spheres of influence: Europe under Germany and Italy, Asia under Japan. Spain, Hungary, Romania, and Slovakia later adhered to the pact.",
         "sources": [
           {
-            "name": "NIOD Institute for War, Holocaust and Genocide Studies, Amsterdam",
-            "tier": 2
+            "name": "German Foreign Ministry Archives – Tripartite Pact text",
+            "tier": 1
           },
           {
-            "name": "Dutch National Archives – 1940 Rotterdam bombing records",
-            "tier": 1
+            "name": "Yale Avalon Project",
+            "tier": 2
           }
         ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
+        "lastUpdated": "2026-03-20T00:00:00Z",
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Bombing_of_Rotterdam",
-            "source": "Wikipedia / Bombing of Rotterdam",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Rotterdam_May_1940_Leuvehaven.jpg/330px-Rotterdam_May_1940_Leuvehaven.jpg"
+            "url": "https://en.wikipedia.org/wiki/Anti-Comintern_Pact",
+            "source": "Wikipedia / Anti-Comintern Pact",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Anti-Comintern_Pact_signing_1936.jpg/330px-Anti-Comintern_Pact_signing_1936.jpg",
+            "suspect": true,
+            "suspectReason": "wikimedia-mismatch: article \"Anti-Comintern Pact\" shares too little with the event (28%)"
           }
         ]
       }
@@ -889,31 +889,36 @@
         ]
       },
       {
-        "id": "fall-singapore",
-        "year": "Feb 15, 1942",
-        "title": "Fall of Singapore — Britain's Greatest Military Defeat",
-        "type": "battle",
-        "detail": "Japanese forces under General Yamashita captured Singapore after a 70-day campaign down the Malay Peninsula, forcing 85,000 British, Australian, and Indian troops to surrender — Britain's greatest military disaster. Churchill called it 'the worst disaster and largest capitulation in British history.' Singapore's capture gave Japan control of Southeast Asia.",
+        "id": "us-oil-embargo-japan",
+        "year": "Jul 26, 1941",
+        "title": "US Freezes Japanese Assets — Oil Embargo Cuts 80% of Japan's Supply",
+        "type": "diplomatic",
+        "detail": "President Roosevelt froze Japanese assets in the United States on July 26, 1941, following Japan's occupation of southern Indochina. The British Empire and Netherlands East Indies followed suit, effectively cutting off 80% of Japan's imported oil and 75% of its trade. Japan's military planners calculated their oil reserves would last roughly 18 months, after which the navy would be immobilized. The embargo was the decisive trigger for Japan's decision to attack Pearl Harbor and seize the oil-rich Dutch East Indies — accepting war with the US rather than submit to Western demands to withdraw from China.",
         "sources": [
           {
-            "name": "UK National Archives WO 172 – Malaya Command records",
+            "name": "US Department of State – Foreign Relations of the United States (FRUS), 1941, Vol. IV",
             "tier": 1
           },
           {
-            "name": "Elphick, P., 'Singapore: The Pregnable Fortress'",
-            "tier": 3
+            "name": "Ike, N. (ed.), 'Japan's Decision for War: Records of the 1941 Policy Conferences'",
+            "tier": 2
           }
         ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
+        "lastUpdated": "2026-05-21T00:00:00Z",
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Fall_of_Singapore",
-            "source": "Wikipedia / Fall of Singapore",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Surrender_Singapore.jpg/330px-Surrender_Singapore.jpg"
+            "url": "https://en.wikipedia.org/wiki/Japan%E2%80%93United_States_relations",
+            "source": "Wikipedia / Japan–United States relations",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/USS_Panay_incident.jpg/330px-USS_Panay_incident.jpg"
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "era": "Turning Points (1942–1943)",
+    "events": [
       {
         "id": "wannsee-conference",
         "year": "Jan 20, 1942",
@@ -941,6 +946,32 @@
         ]
       },
       {
+        "id": "fall-singapore",
+        "year": "Feb 15, 1942",
+        "title": "Fall of Singapore — Britain's Greatest Military Defeat",
+        "type": "battle",
+        "detail": "Japanese forces under General Yamashita captured Singapore after a 70-day campaign down the Malay Peninsula, forcing 85,000 British, Australian, and Indian troops to surrender — Britain's greatest military disaster. Churchill called it 'the worst disaster and largest capitulation in British history.' Singapore's capture gave Japan control of Southeast Asia.",
+        "sources": [
+          {
+            "name": "UK National Archives WO 172 – Malaya Command records",
+            "tier": 1
+          },
+          {
+            "name": "Elphick, P., 'Singapore: The Pregnable Fortress'",
+            "tier": 3
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Fall_of_Singapore",
+            "source": "Wikipedia / Fall of Singapore",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Surrender_Singapore.jpg/330px-Surrender_Singapore.jpg"
+          }
+        ]
+      },
+      {
         "id": "japanese-internment-us",
         "year": "Feb 19, 1942",
         "title": "US Executive Order 9066 — Japanese-American Internment",
@@ -963,37 +994,6 @@
             "url": "https://en.wikipedia.org/wiki/Executive_Order_9066",
             "source": "Wikipedia / Executive Order 9066",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Instructions_to_japanese.png/330px-Instructions_to_japanese.png"
-          }
-        ]
-      },
-      {
-        "id": "operation-torch-planning",
-        "year": "Jul 1942",
-        "title": "Allied Decision to Invade North Africa (Operation Torch)",
-        "type": "diplomatic",
-        "detail": "Roosevelt, Churchill, and their commanders agreed to launch a second front in North Africa rather than France in 1942, over strong Soviet objections. Operation Torch would land in Morocco and Algeria in November 1942, aiming to squeeze Axis forces between the US and British forces landing in the west and the British Eighth Army advancing from Egypt in the east. The decision shaped Allied Mediterranean strategy for 1943.",
-        "sources": [
-          {
-            "name": "Combined Chiefs of Staff records – NARA RG 218",
-            "tier": 1
-          },
-          {
-            "name": "Atkinson, R., 'An Army at Dawn'",
-            "tier": 2
-          },
-          {
-            "name": "National Army Museum — The struggle for North Africa, 1940-43",
-            "tier": 3,
-            "url": "https://www.nam.ac.uk/explore/struggle-north-africa-1940-43"
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Operation_Torch",
-            "source": "Wikipedia / Operation Torch",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Operation_Torch_-_map.jpg/330px-Operation_Torch_-_map.jpg"
           }
         ]
       },
@@ -1076,37 +1076,6 @@
         ]
       },
       {
-        "id": "us-oil-embargo-japan",
-        "year": "Jul 26, 1941",
-        "title": "US Freezes Japanese Assets — Oil Embargo Cuts 80% of Japan's Supply",
-        "type": "diplomatic",
-        "detail": "President Roosevelt froze Japanese assets in the United States on July 26, 1941, following Japan's occupation of southern Indochina. The British Empire and Netherlands East Indies followed suit, effectively cutting off 80% of Japan's imported oil and 75% of its trade. Japan's military planners calculated their oil reserves would last roughly 18 months, after which the navy would be immobilized. The embargo was the decisive trigger for Japan's decision to attack Pearl Harbor and seize the oil-rich Dutch East Indies — accepting war with the US rather than submit to Western demands to withdraw from China.",
-        "sources": [
-          {
-            "name": "US Department of State – Foreign Relations of the United States (FRUS), 1941, Vol. IV",
-            "tier": 1
-          },
-          {
-            "name": "Ike, N. (ed.), 'Japan's Decision for War: Records of the 1941 Policy Conferences'",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Japan%E2%80%93United_States_relations",
-            "source": "Wikipedia / Japan–United States relations",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/USS_Panay_incident.jpg/330px-USS_Panay_incident.jpg"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "era": "Turning Points (1942–1943)",
-    "events": [
-      {
         "id": "battle-midway",
         "year": "Jun 4, 1942",
         "title": "Battle of Midway — Pacific War's Turning Point",
@@ -1134,6 +1103,91 @@
             "url": "https://en.wikipedia.org/wiki/Battle_of_Midway",
             "source": "Wikipedia / Battle of Midway",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/USS_Yorktown_%28CV-5%29_is_hit_by_a_torpedo_on_4_June_1942.jpg/330px-USS_Yorktown_%28CV-5%29_is_hit_by_a_torpedo_on_4_June_1942.jpg"
+          }
+        ]
+      },
+      {
+        "id": "operation-torch-planning",
+        "year": "Jul 1942",
+        "title": "Allied Decision to Invade North Africa (Operation Torch)",
+        "type": "diplomatic",
+        "detail": "Roosevelt, Churchill, and their commanders agreed to launch a second front in North Africa rather than France in 1942, over strong Soviet objections. Operation Torch would land in Morocco and Algeria in November 1942, aiming to squeeze Axis forces between the US and British forces landing in the west and the British Eighth Army advancing from Egypt in the east. The decision shaped Allied Mediterranean strategy for 1943.",
+        "sources": [
+          {
+            "name": "Combined Chiefs of Staff records – NARA RG 218",
+            "tier": 1
+          },
+          {
+            "name": "Atkinson, R., 'An Army at Dawn'",
+            "tier": 2
+          },
+          {
+            "name": "National Army Museum — The struggle for North Africa, 1940-43",
+            "tier": 3,
+            "url": "https://www.nam.ac.uk/explore/struggle-north-africa-1940-43"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Operation_Torch",
+            "source": "Wikipedia / Operation Torch",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Operation_Torch_-_map.jpg/330px-Operation_Torch_-_map.jpg"
+          }
+        ]
+      },
+      {
+        "id": "guadalcanal-campaign",
+        "year": "Aug 7, 1942",
+        "title": "Guadalcanal Campaign — First US Ground Offensive in Pacific",
+        "type": "battle",
+        "detail": "US Marines landed on Guadalcanal in the Solomon Islands, beginning a six-month campaign to seize the island and its vital airstrip. The campaign involved intense ground fighting in jungle conditions, major naval battles, and sustained aerial combat. Japan's defeat at Guadalcanal in February 1943 marked the first significant US ground victory in the Pacific.",
+        "sources": [
+          {
+            "name": "NARA – 1st Marine Division records",
+            "tier": 1
+          },
+          {
+            "name": "Frank, R., 'Guadalcanal: The Definitive Account of the Landmark Battle'",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Guadalcanal_campaign",
+            "source": "Wikipedia / Guadalcanal campaign",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Marines_rest_in_the_field_on_Guadalcanal.jpg/330px-Marines_rest_in_the_field_on_Guadalcanal.jpg"
+          }
+        ]
+      },
+      {
+        "id": "battle-stalingrad",
+        "year": "Aug 23, 1942",
+        "title": "Battle of Stalingrad — War's Bloodiest Battle Begins",
+        "type": "battle",
+        "detail": "Germany's 6th Army under General Paulus launched an all-out assault on Stalingrad on the Volga River, where fighting devolved into brutal street combat for every building. Soviet forces under General Chuikov defended the city in savage close-quarters battles. The battle lasted six months and became the bloodiest single engagement in human history.",
+        "sources": [
+          {
+            "name": "Russian State Military Archive RGVA",
+            "tier": 1
+          },
+          {
+            "name": "Beevor, A., 'Stalingrad'",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Battle_of_the_Bulge",
+            "source": "Wikipedia / Battle of the Bulge",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/117th_Infantry_North_Carolina_NG_at_St._Vith_1945.jpg/330px-117th_Infantry_North_Carolina_NG_at_St._Vith_1945.jpg",
+            "suspect": true,
+            "suspectReason": "wikimedia-mismatch: article \"Battle of the Bulge\" shares only generic words with the event (0% of the distinctive ones)"
           }
         ]
       },
@@ -1190,34 +1244,6 @@
         ]
       },
       {
-        "id": "battle-stalingrad",
-        "year": "Aug 23, 1942",
-        "title": "Battle of Stalingrad — War's Bloodiest Battle Begins",
-        "type": "battle",
-        "detail": "Germany's 6th Army under General Paulus launched an all-out assault on Stalingrad on the Volga River, where fighting devolved into brutal street combat for every building. Soviet forces under General Chuikov defended the city in savage close-quarters battles. The battle lasted six months and became the bloodiest single engagement in human history.",
-        "sources": [
-          {
-            "name": "Russian State Military Archive RGVA",
-            "tier": 1
-          },
-          {
-            "name": "Beevor, A., 'Stalingrad'",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Battle_of_the_Bulge",
-            "source": "Wikipedia / Battle of the Bulge",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/117th_Infantry_North_Carolina_NG_at_St._Vith_1945.jpg/330px-117th_Infantry_North_Carolina_NG_at_St._Vith_1945.jpg",
-            "suspect": true,
-            "suspectReason": "wikimedia-mismatch: article \"Battle of the Bulge\" shares only generic words with the event (0% of the distinctive ones)"
-          }
-        ]
-      },
-      {
         "id": "operation-uranus-stalingrad",
         "year": "Nov 19, 1942",
         "title": "Operation Uranus — Soviet Counteroffensive Encircles German 6th Army",
@@ -1240,6 +1266,32 @@
             "url": "https://en.wikipedia.org/wiki/Operation_Uranus",
             "source": "Wikipedia / Operation Uranus",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Operation_Uranus.svg/330px-Operation_Uranus.svg.png"
+          }
+        ]
+      },
+      {
+        "id": "casablanca-conference",
+        "year": "Jan 14, 1943",
+        "title": "Casablanca Conference — Allies Demand Unconditional Surrender",
+        "type": "diplomatic",
+        "detail": "Roosevelt and Churchill met in Casablanca, Morocco for ten days of strategic planning. The most consequential decision was their public announcement of a policy of 'unconditional surrender' for all Axis powers — a declaration that foreclosed any negotiated peace. Stalin was invited but could not attend, citing the ongoing Stalingrad battle. The conference also resolved the debate over a cross-Channel invasion: the Allies agreed to continue in the Mediterranean with an invasion of Sicily rather than France in 1943. Churchill and Roosevelt also agreed on the Combined Bomber Offensive against Germany.",
+        "sources": [
+          {
+            "name": "US Department of State – FRUS: The Conferences at Washington and Casablanca, 1943",
+            "tier": 1
+          },
+          {
+            "name": "Churchill Archives Centre – Casablanca Papers",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Casablanca_Conference",
+            "source": "Wikipedia / Casablanca Conference",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Casablanca_Conference.jpg/330px-Casablanca_Conference.jpg"
           }
         ]
       },
@@ -1430,44 +1482,18 @@
         ]
       },
       {
-        "id": "guadalcanal-campaign",
-        "year": "Aug 7, 1942",
-        "title": "Guadalcanal Campaign — First US Ground Offensive in Pacific",
+        "id": "battle-tarawa",
+        "year": "Nov 20, 1943",
+        "title": "Battle of Tarawa — 76 Hours of Carnage in the Central Pacific",
         "type": "battle",
-        "detail": "US Marines landed on Guadalcanal in the Solomon Islands, beginning a six-month campaign to seize the island and its vital airstrip. The campaign involved intense ground fighting in jungle conditions, major naval battles, and sustained aerial combat. Japan's defeat at Guadalcanal in February 1943 marked the first significant US ground victory in the Pacific.",
+        "detail": "US Marines assaulted Betio Island in the Tarawa Atoll in the Gilbert Islands, encountering the most heavily fortified Pacific island they had yet attacked. Of approximately 4,700 Japanese defenders, only 146 survived; they fought almost to the last man. US Marines suffered approximately 1,000 killed and 2,100 wounded in 76 hours. The battle shocked American public opinion when graphic photographs and film footage were released — the first time the US government allowed images of American dead. The costly lessons of Tarawa — about amphibious equipment, naval gunfire support, and reef obstacles — directly shaped subsequent Pacific island assaults.",
         "sources": [
           {
-            "name": "NARA – 1st Marine Division records",
+            "name": "NARA – 2nd Marine Division records",
             "tier": 1
           },
           {
-            "name": "Frank, R., 'Guadalcanal: The Definitive Account of the Landmark Battle'",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Guadalcanal_campaign",
-            "source": "Wikipedia / Guadalcanal campaign",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Marines_rest_in_the_field_on_Guadalcanal.jpg/330px-Marines_rest_in_the_field_on_Guadalcanal.jpg"
-          }
-        ]
-      },
-      {
-        "id": "casablanca-conference",
-        "year": "Jan 14, 1943",
-        "title": "Casablanca Conference — Allies Demand Unconditional Surrender",
-        "type": "diplomatic",
-        "detail": "Roosevelt and Churchill met in Casablanca, Morocco for ten days of strategic planning. The most consequential decision was their public announcement of a policy of 'unconditional surrender' for all Axis powers — a declaration that foreclosed any negotiated peace. Stalin was invited but could not attend, citing the ongoing Stalingrad battle. The conference also resolved the debate over a cross-Channel invasion: the Allies agreed to continue in the Mediterranean with an invasion of Sicily rather than France in 1943. Churchill and Roosevelt also agreed on the Combined Bomber Offensive against Germany.",
-        "sources": [
-          {
-            "name": "US Department of State – FRUS: The Conferences at Washington and Casablanca, 1943",
-            "tier": 1
-          },
-          {
-            "name": "Churchill Archives Centre – Casablanca Papers",
+            "name": "Alexander, J., 'Utmost Savagery: The Three Days of Tarawa'",
             "tier": 2
           }
         ],
@@ -1475,9 +1501,9 @@
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Casablanca_Conference",
-            "source": "Wikipedia / Casablanca Conference",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Casablanca_Conference.jpg/330px-Casablanca_Conference.jpg"
+            "url": "https://en.wikipedia.org/wiki/Battle_of_Tarawa",
+            "source": "Wikipedia / Battle of Tarawa",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/TarawaMarines.jpg/330px-TarawaMarines.jpg"
           }
         ]
       },
@@ -1504,32 +1530,6 @@
             "url": "https://en.wikipedia.org/wiki/Tehran_Conference",
             "source": "Wikipedia / Tehran Conference",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Tehran_Conference%2C_1943_TR205.jpg/330px-The_Tehran_Conference%2C_1943_TR205.jpg"
-          }
-        ]
-      },
-      {
-        "id": "battle-tarawa",
-        "year": "Nov 20, 1943",
-        "title": "Battle of Tarawa — 76 Hours of Carnage in the Central Pacific",
-        "type": "battle",
-        "detail": "US Marines assaulted Betio Island in the Tarawa Atoll in the Gilbert Islands, encountering the most heavily fortified Pacific island they had yet attacked. Of approximately 4,700 Japanese defenders, only 146 survived; they fought almost to the last man. US Marines suffered approximately 1,000 killed and 2,100 wounded in 76 hours. The battle shocked American public opinion when graphic photographs and film footage were released — the first time the US government allowed images of American dead. The costly lessons of Tarawa — about amphibious equipment, naval gunfire support, and reef obstacles — directly shaped subsequent Pacific island assaults.",
-        "sources": [
-          {
-            "name": "NARA – 2nd Marine Division records",
-            "tier": 1
-          },
-          {
-            "name": "Alexander, J., 'Utmost Savagery: The Three Days of Tarawa'",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Battle_of_Tarawa",
-            "source": "Wikipedia / Battle of Tarawa",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/TarawaMarines.jpg/330px-TarawaMarines.jpg"
           }
         ]
       }
@@ -1765,110 +1765,6 @@
         ]
       },
       {
-        "id": "liberation-auschwitz",
-        "year": "Jan 27, 1945",
-        "title": "Soviet Forces Liberate Auschwitz-Birkenau",
-        "type": "holocaust",
-        "detail": "Soldiers of the Soviet 60th Army liberated the Auschwitz-Birkenau concentration camp complex, finding 7,000 surviving prisoners amid evidence of mass murder on an industrial scale. Over 1.1 million people, predominantly Jews, had been murdered at Auschwitz. January 27 is now designated International Holocaust Remembrance Day by the United Nations.",
-        "sources": [
-          {
-            "name": "Yad Vashem – Auschwitz documentation",
-            "tier": 2
-          },
-          {
-            "name": "USHMM – Liberation of the Camps",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp",
-            "source": "Wikipedia / Auschwitz concentration camp",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Auschwitz_I_%2822_May_2010%29_b.jpg/330px-Auschwitz_I_%2822_May_2010%29_b.jpg"
-          }
-        ]
-      },
-      {
-        "id": "yalta-conference",
-        "year": "Feb 4, 1945",
-        "title": "Yalta Conference — Big Three Shape Post-War World",
-        "type": "diplomatic",
-        "detail": "Roosevelt, Churchill, and Stalin met at Yalta in Crimea to plan the final defeat of Germany and design the post-war international order. Stalin secured control over Eastern Europe and a Soviet role in the Pacific war in exchange for agreeing to the United Nations. The agreements made at Yalta were contested as a Western betrayal of Eastern European nations.",
-        "sources": [
-          {
-            "name": "US Department of State – Foreign Relations of the United States, Yalta Conference 1945",
-            "tier": 1
-          },
-          {
-            "name": "Churchill Archives Centre – Yalta records",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Yalta_Conference",
-            "source": "Wikipedia / Yalta Conference",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Yalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg/330px-Yalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg"
-          }
-        ]
-      },
-      {
-        "id": "iwo-jima",
-        "year": "Feb 19, 1945",
-        "title": "Battle of Iwo Jima",
-        "type": "battle",
-        "detail": "US Marines assaulted the heavily fortified island of Iwo Jima, defended by 21,000 Japanese troops in a labyrinth of tunnels and bunkers. The 36-day battle cost nearly 7,000 Marine dead and 19,000 wounded. The iconic flag-raising on Mount Suribachi became one of WWII's most famous images. Almost all Japanese defenders died.",
-        "sources": [
-          {
-            "name": "NARA – 5th Marine Division records",
-            "tier": 1
-          },
-          {
-            "name": "Bradley, J., 'Flags of Our Fathers'",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Battle_of_Iwo_Jima",
-            "source": "Wikipedia / Battle of Iwo Jima",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Raising_the_Flag_on_Iwo_Jima%2C_larger_-_edit1.jpg/330px-Raising_the_Flag_on_Iwo_Jima%2C_larger_-_edit1.jpg"
-          }
-        ]
-      },
-      {
-        "id": "dresden-bombing",
-        "year": "Feb 13, 1945",
-        "title": "Firebombing of Dresden",
-        "type": "strategic-bombing",
-        "detail": "British and American bombers conducted four raids on the German city of Dresden, creating massive firestorms that destroyed the city center. Post-war estimates of deaths ranged from 22,700 to 25,000 (confirmed by a 2010 German commission) though wartime propaganda inflated figures to 200,000+. The bombing's military necessity and proportionality remains debated by historians.",
-        "sources": [
-          {
-            "name": "Dresden Historical Commission Report, 2010",
-            "tier": 1
-          },
-          {
-            "name": "Taylor, F., 'Dresden: Tuesday, 13 February 1945'",
-            "tier": 3
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Bombing_of_Dresden",
-            "source": "Wikipedia / Bombing of Dresden",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Bundesarchiv_Bild_146-1994-041-07%2C_Dresden%2C_zerst%C3%B6rtes_Stadtzentrum.jpg/330px-Bundesarchiv_Bild_146-1994-041-07%2C_Dresden%2C_zerst%C3%B6rtes_Stadtzentrum.jpg"
-          }
-        ]
-      },
-      {
         "id": "liberation-rome",
         "year": "Jun 4, 1944",
         "title": "Liberation of Rome — First Axis Capital Falls",
@@ -2006,8 +1902,228 @@
     ]
   },
   {
-    "era": "Final Campaigns & Victory (1945)",
+    "era": "Final Campaigns & Victory (1945–1946)",
     "events": [
+      {
+        "id": "liberation-auschwitz",
+        "year": "Jan 27, 1945",
+        "title": "Soviet Forces Liberate Auschwitz-Birkenau",
+        "type": "holocaust",
+        "detail": "Soldiers of the Soviet 60th Army liberated the Auschwitz-Birkenau concentration camp complex, finding 7,000 surviving prisoners amid evidence of mass murder on an industrial scale. Over 1.1 million people, predominantly Jews, had been murdered at Auschwitz. January 27 is now designated International Holocaust Remembrance Day by the United Nations.",
+        "sources": [
+          {
+            "name": "Yad Vashem – Auschwitz documentation",
+            "tier": 2
+          },
+          {
+            "name": "USHMM – Liberation of the Camps",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp",
+            "source": "Wikipedia / Auschwitz concentration camp",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Auschwitz_I_%2822_May_2010%29_b.jpg/330px-Auschwitz_I_%2822_May_2010%29_b.jpg"
+          }
+        ]
+      },
+      {
+        "id": "yalta-conference",
+        "year": "Feb 4, 1945",
+        "title": "Yalta Conference — Big Three Shape Post-War World",
+        "type": "diplomatic",
+        "detail": "Roosevelt, Churchill, and Stalin met at Yalta in Crimea to plan the final defeat of Germany and design the post-war international order. Stalin secured control over Eastern Europe and a Soviet role in the Pacific war in exchange for agreeing to the United Nations. The agreements made at Yalta were contested as a Western betrayal of Eastern European nations.",
+        "sources": [
+          {
+            "name": "US Department of State – Foreign Relations of the United States, Yalta Conference 1945",
+            "tier": 1
+          },
+          {
+            "name": "Churchill Archives Centre – Yalta records",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Yalta_Conference",
+            "source": "Wikipedia / Yalta Conference",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Yalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg/330px-Yalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg"
+          }
+        ]
+      },
+      {
+        "id": "dresden-bombing",
+        "year": "Feb 13, 1945",
+        "title": "Firebombing of Dresden",
+        "type": "strategic-bombing",
+        "detail": "British and American bombers conducted four raids on the German city of Dresden, creating massive firestorms that destroyed the city center. Post-war estimates of deaths ranged from 22,700 to 25,000 (confirmed by a 2010 German commission) though wartime propaganda inflated figures to 200,000+. The bombing's military necessity and proportionality remains debated by historians.",
+        "sources": [
+          {
+            "name": "Dresden Historical Commission Report, 2010",
+            "tier": 1
+          },
+          {
+            "name": "Taylor, F., 'Dresden: Tuesday, 13 February 1945'",
+            "tier": 3
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Bombing_of_Dresden",
+            "source": "Wikipedia / Bombing of Dresden",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Bundesarchiv_Bild_146-1994-041-07%2C_Dresden%2C_zerst%C3%B6rtes_Stadtzentrum.jpg/330px-Bundesarchiv_Bild_146-1994-041-07%2C_Dresden%2C_zerst%C3%B6rtes_Stadtzentrum.jpg"
+          }
+        ]
+      },
+      {
+        "id": "iwo-jima",
+        "year": "Feb 19, 1945",
+        "title": "Battle of Iwo Jima",
+        "type": "battle",
+        "detail": "US Marines assaulted the heavily fortified island of Iwo Jima, defended by 21,000 Japanese troops in a labyrinth of tunnels and bunkers. The 36-day battle cost nearly 7,000 Marine dead and 19,000 wounded. The iconic flag-raising on Mount Suribachi became one of WWII's most famous images. Almost all Japanese defenders died.",
+        "sources": [
+          {
+            "name": "NARA – 5th Marine Division records",
+            "tier": 1
+          },
+          {
+            "name": "Bradley, J., 'Flags of Our Fathers'",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Battle_of_Iwo_Jima",
+            "source": "Wikipedia / Battle of Iwo Jima",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Raising_the_Flag_on_Iwo_Jima%2C_larger_-_edit1.jpg/330px-Raising_the_Flag_on_Iwo_Jima%2C_larger_-_edit1.jpg"
+          }
+        ]
+      },
+      {
+        "id": "us-firebombing-tokyo",
+        "year": "Mar 9, 1945",
+        "title": "Operation Meetinghouse — Firebombing of Tokyo",
+        "type": "strategic-bombing",
+        "detail": "In the single most destructive air raid in history, 279 B-29 Superfortresses dropped 1,665 tons of incendiary bombs on Tokyo's densely packed residential districts over the night of March 9–10, 1945. The resulting firestorm destroyed 16 square miles of the city, killed 80,000–100,000 civilians, and left approximately 1 million homeless. General Curtis LeMay's shift from high-altitude precision bombing to low-altitude incendiary raids against Japanese cities would eventually destroy 67 cities before the atomic bomb attacks. Tokyo was struck again in May 1945; five raids on the capital alone killed more civilians than the atomic bombs at Hiroshima and Nagasaki combined.",
+        "sources": [
+          {
+            "name": "US Strategic Bombing Survey – Summary Report (Pacific War), 1946",
+            "tier": 1
+          },
+          {
+            "name": "Selden, M. & Selden, K. (eds.), 'The Atomic Bomb: Voices from Hiroshima and Nagasaki'",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Bombing_of_Tokyo_(10_March_1945)",
+            "source": "Wikipedia / Bombing of Tokyo (10 March 1945)",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Tokyo_1945-3-10-US.jpg/330px-Tokyo_1945-3-10-US.jpg"
+          }
+        ]
+      },
+      {
+        "id": "okinawa-campaign",
+        "year": "Apr 1, 1945",
+        "title": "Battle of Okinawa — Bloodiest Pacific Battle",
+        "type": "battle",
+        "detail": "The last major battle of the Pacific War, Okinawa involved 287,000 US troops assaulting an island defended by 100,000 Japanese. The 82-day campaign produced catastrophic casualties: more than 12,000 US dead, about 37,000 wounded, 100,000+ Japanese military dead, and an estimated 100,000–150,000 Okinawan civilian dead. Kamikaze attacks sank 36 US ships.",
+        "sources": [
+          {
+            "name": "NARA – 10th Army records",
+            "tier": 1
+          },
+          {
+            "name": "Feifer, G., 'The Battle of Okinawa'",
+            "tier": 3
+          },
+          {
+            "name": "History.com — Battle of Okinawa",
+            "tier": 3,
+            "url": "https://www.history.com/articles/battle-of-okinawa"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Battle_of_Okinawa",
+            "source": "Wikipedia / Battle of Okinawa",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Ww2_158.jpg/330px-Ww2_158.jpg"
+          }
+        ]
+      },
+      {
+        "id": "liberation-buchenwald",
+        "year": "Apr 11, 1945",
+        "title": "Liberation of Buchenwald — Eisenhower Orders Commanders to Witness Nazi Crimes",
+        "type": "holocaust",
+        "detail": "US forces of the 6th Armored Division liberated Buchenwald concentration camp near Weimar, Germany on April 11, 1945, discovering approximately 21,000 surviving prisoners — many barely alive from starvation, disease, and forced labor. On April 12, General Eisenhower visited Ohrdruf, a Buchenwald subcamp near Gotha, and ordered all available US commanders and soldiers, as well as German civilians from nearby towns, to see the camps. He also arranged for members of Congress and reporters to visit, stating he wanted the evidence documented because 'the world will not believe it.' Survivor Elie Wiesel, a teenager at liberation, later wrote of the experience in his memoir 'Night.'",
+        "sources": [
+          {
+            "name": "US Holocaust Memorial Museum — Buchenwald liberation records",
+            "tier": 1
+          },
+          {
+            "name": "Eisenhower, D.D., 'Crusade in Europe', 1948",
+            "tier": 2
+          },
+          {
+            "name": "US Holocaust Memorial Museum — Ohrdruf",
+            "tier": 3,
+            "url": "https://encyclopedia.ushmm.org/content/en/article/ohrdruf"
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Buchenwald_concentration_camp",
+            "source": "Wikipedia / Buchenwald concentration camp",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Buchenwald_Survivors_05763.jpg/330px-Buchenwald_Survivors_05763.jpg"
+          }
+        ]
+      },
+      {
+        "id": "death-of-roosevelt",
+        "year": "Apr 12, 1945",
+        "title": "President Roosevelt Dies — Truman Assumes Presidency",
+        "type": "diplomatic",
+        "detail": "President Franklin D. Roosevelt died of a cerebral hemorrhage at Warm Springs, Georgia, just three weeks before Germany's surrender. He had served as president through the entire US involvement in WWII. Vice President Harry S. Truman was sworn in and would make the fateful decision to use atomic bombs against Japan.",
+        "sources": [
+          {
+            "name": "National Archives – FDR Presidential Library, Hyde Park",
+            "tier": 1
+          },
+          {
+            "name": "McCullough, D., 'Truman'",
+            "tier": 3
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States",
+            "source": "Wikipedia / List of presidents of the United States",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/White_House_Washington.JPG/330px-White_House_Washington.JPG",
+            "suspect": true,
+            "suspectReason": "wikimedia-mismatch: article \"List of presidents of the United States\" shares too little with the event (30%)"
+          }
+        ]
+      },
       {
         "id": "battle-berlin",
         "year": "Apr 16, 1945",
@@ -2031,6 +2147,37 @@
             "url": "https://en.wikipedia.org/wiki/Battle_in_Berlin",
             "source": "Wikipedia / Battle in Berlin",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Raising_a_flag_over_the_Reichstag_-_Restoration.jpg/330px-Raising_a_flag_over_the_Reichstag_-_Restoration.jpg"
+          }
+        ]
+      },
+      {
+        "id": "death-mussolini",
+        "year": "Apr 28, 1945",
+        "title": "Mussolini Captured and Executed by Italian Partisans",
+        "type": "surrender",
+        "detail": "Benito Mussolini was captured by Communist partisans while attempting to flee to Switzerland disguised in a German military overcoat. On April 28, 1945 — just two days before Hitler's suicide — he was summarily executed at Giulino di Mezzegra on Lake Como, according to the most widely accepted account by the partisan Walter Audisio. His body and that of his mistress Clara Petacci were transported to Milan's Piazzale Loreto — the same site where partisans had been publicly executed months earlier — and hung upside down from a metal girder. The manner of his death was seen as symbolic justice for fascism's victims. Mussolini's 21-year rule had brought Italy into an alliance that cost 457,000 Italian lives.",
+        "sources": [
+          {
+            "name": "Italian National Archives – Archivio Centrale dello Stato",
+            "tier": 1
+          },
+          {
+            "name": "Mack Smith, D., 'Mussolini: A Biography'",
+            "tier": 2
+          },
+          {
+            "name": "History.com — Mussolini's Final Hours",
+            "tier": 3,
+            "url": "https://www.history.com/news/mussolinis-final-hours"
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Execution_of_Mussolini",
+            "source": "Wikipedia / Execution of Mussolini",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Mussolini_e_Petacci_a_Piazzale_Loreto.jpg/330px-Mussolini_e_Petacci_a_Piazzale_Loreto.jpg"
           }
         ]
       },
@@ -2061,6 +2208,94 @@
         ]
       },
       {
+        "id": "germany-surrenders-italy",
+        "year": "May 2, 1945",
+        "title": "Germany Surrenders in Italy — First Major Axis Force to Capitulate",
+        "type": "surrender",
+        "detail": "The German Army Group C in Italy signed an unconditional instrument of surrender at the Royal Palace of Caserta on April 29, 1945. The surrender came into effect at noon on May 2 — the same day Berlin fell to Soviet forces — ending 20 months of fighting in Italy that cost the Allies 313,000 casualties and Germany approximately 430,000. The Italian campaign had tied down 26 German divisions that could otherwise have reinforced the Eastern or Western Front. The Caserta surrender was negotiated partly through Operation Sunrise, a controversial secret contact between Allen Dulles of the OSS and SS General Karl Wolff.",
+        "sources": [
+          {
+            "name": "NARA – Allied Forces HQ Italy (AFHQ) surrender records",
+            "tier": 1
+          },
+          {
+            "name": "Jackson, W.G.F., 'The Battle for Italy', 1967",
+            "tier": 2
+          },
+          {
+            "name": "Avalon Project, Yale — Instrument of Local Surrender signed at Caserta, April 29, 1945",
+            "tier": 3,
+            "url": "https://avalon.law.yale.edu/wwii/gs9.asp"
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Instrument_of_surrender_of_Italy_(1945)",
+            "source": "Wikipedia / Instrument of surrender of Italy (1945)",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Caserta_surrender.jpg/330px-Caserta_surrender.jpg"
+          }
+        ]
+      },
+      {
+        "id": "liberation-netherlands-denmark-1945",
+        "year": "May 5, 1945",
+        "title": "Liberation of the Netherlands and Denmark",
+        "type": "surrender",
+        "detail": "On May 5, 1945, the German forces occupying the Netherlands surrendered to Canadian General Charles Foulkes at Hotel De Wereld in Wageningen, ending five years of brutal occupation that killed approximately 270,000 Dutch civilians — including 102,000 Jews murdered in the Holocaust, the highest percentage of any Western European Jewish community. The same day, German forces in Denmark capitulated as part of the general German collapse, while those in Norway surrendered on May 8; Danish citizens emerged to place lit candles in their windows, a spontaneous act of celebration that has become an annual remembrance tradition. The Netherlands had suffered severely in the 'Hunger Winter' of 1944–45, when the German administration cut off food supplies, killing 18,000–22,000 civilians from starvation.",
+        "sources": [
+          {
+            "name": "Dutch National Archives – Liberation records",
+            "tier": 1
+          },
+          {
+            "name": "Schrijvers, P., 'The Margraten Boys: How a Dutch Community Adopted America's WWII Dead'",
+            "tier": 2
+          },
+          {
+            "name": "Avalon Project, Yale — Instrument of Surrender in Holland, Northwest Germany and Denmark, May 4, 1945",
+            "tier": 3,
+            "url": "https://avalon.law.yale.edu/wwii/gs10.asp"
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Liberation_of_the_Netherlands",
+            "source": "Wikipedia / Liberation of the Netherlands",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Liberation_of_Netherlands_1945.jpg/330px-Liberation_of_Netherlands_1945.jpg"
+          }
+        ]
+      },
+      {
+        "id": "germany-surrenders-reims",
+        "year": "May 7, 1945",
+        "title": "Germany's First Unconditional Surrender Signed at Reims",
+        "type": "surrender",
+        "detail": "At 02:41 CET on May 7, 1945, General Alfred Jodl signed Germany's unconditional surrender at Supreme Headquarters Allied Expeditionary Force (SHAEF) in Reims, France, in the presence of representatives from the US, Britain, France, and the USSR. The Soviet Union, however, refused to accept the Reims document as the final surrender, demanding a more elaborate ceremony in Berlin. A second, formal surrender was signed at Berlin-Karlshorst on May 8–9, 1945 — explaining why Western nations observe VE Day on May 8 while Russia commemorates Victory Day on May 9.",
+        "sources": [
+          {
+            "name": "NARA SHAEF – Surrender document original",
+            "tier": 1
+          },
+          {
+            "name": "Musée de la Reddition, Reims – Exhibition records",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/German_Instrument_of_Surrender",
+            "source": "Wikipedia / German Instrument of Surrender",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Reims_surrender_1945.jpg/330px-Reims_surrender_1945.jpg"
+          }
+        ]
+      },
+      {
         "id": "germany-surrenders-v-e-day",
         "year": "May 8, 1945",
         "title": "Germany Surrenders — V-E Day",
@@ -2087,6 +2322,63 @@
         ]
       },
       {
+        "id": "united-nations-charter",
+        "year": "Jun 26, 1945",
+        "title": "United Nations Charter Signed in San Francisco",
+        "type": "diplomatic",
+        "detail": "Representatives of 50 nations signed the UN Charter in San Francisco, creating the United Nations as the primary international organization for maintaining peace and security. The Charter created the Security Council with five permanent members (US, UK, USSR, France, China) holding veto power. The UN formally came into existence on October 24, 1945.",
+        "sources": [
+          {
+            "name": "UN Charter – Authenticated original text, UN Archives",
+            "tier": 1
+          },
+          {
+            "name": "United Nations Secretariat records",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations",
+            "source": "Wikipedia / Charter of the United Nations",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Uncharter.pdf/page1-330px-Uncharter.pdf.jpg"
+          }
+        ]
+      },
+      {
+        "id": "trinity-nuclear-test",
+        "year": "Jul 16, 1945",
+        "title": "Trinity Test — First Nuclear Weapon Detonated",
+        "type": "battle",
+        "detail": "At 5:29 AM Mountain War Time on July 16, 1945, the world's first nuclear weapon was detonated at the Trinity test site in the Jornada del Muerto desert of New Mexico. The 'Gadget' (a plutonium implosion device similar to the Nagasaki bomb) yielded approximately 21 kilotons. A blinding flash was seen 250 miles away; the blast wave knocked observers off their feet at 10 miles. J. Robert Oppenheimer, director of the Los Alamos Laboratory, recalled the Bhagavad Gita: 'Now I am become Death, the destroyer of worlds.' The successful test confirmed that atomic bombs were ready for operational use against Japan.",
+        "sources": [
+          {
+            "name": "US Department of Energy – Manhattan Project Historical Overview",
+            "tier": 1
+          },
+          {
+            "name": "Rhodes, R., 'The Making of the Atomic Bomb', Pulitzer Prize 1987",
+            "tier": 2
+          },
+          {
+            "name": "Atomic Heritage Foundation — J. Robert Oppenheimer",
+            "tier": 3,
+            "url": "https://ahf.nuclearmuseum.org/ahf/profile/j-robert-oppenheimer/"
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)",
+            "source": "Wikipedia / Trinity (nuclear test)",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Trinity_shot_color.jpg/330px-Trinity_shot_color.jpg"
+          }
+        ]
+      },
+      {
         "id": "potsdam-conference",
         "year": "Jul 17, 1945",
         "title": "Potsdam Conference — Final Allied Summit",
@@ -2109,6 +2401,32 @@
             "url": "https://en.wikipedia.org/wiki/Potsdam_Conference",
             "source": "Wikipedia / Potsdam Conference",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Attlee%2C_Truman_and_Stalin_at_Potsdam.jpg/330px-Attlee%2C_Truman_and_Stalin_at_Potsdam.jpg"
+          }
+        ]
+      },
+      {
+        "id": "potsdam-declaration",
+        "year": "Jul 26, 1945",
+        "title": "Potsdam Declaration — Allies Demand Japan's Surrender or 'Prompt and Utter Destruction'",
+        "type": "diplomatic",
+        "detail": "The Potsdam Declaration, issued by Truman, Churchill (replaced mid-conference by Attlee), and Chiang Kai-shek on July 26, 1945, warned Japan to surrender unconditionally or face 'prompt and utter destruction.' The declaration specified Allied occupation, war crimes trials, and peaceful Japanese sovereignty over the home islands but did not mention the atomic bomb or the Soviet declaration of war. Japan's Supreme War Council and Prime Minister Suzuki publicly rejected the ultimatum on July 28 (mokusatsu), though the Emperor and some ministers were looking for a way out. The rejection provided the political justification for the atomic bomb attacks ten days later.",
+        "sources": [
+          {
+            "name": "US Department of State – Potsdam Declaration text, July 26, 1945",
+            "tier": 1
+          },
+          {
+            "name": "Hasegawa, T., 'Racing the Enemy: Stalin, Truman, and the Surrender of Japan'",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Potsdam_Declaration",
+            "source": "Wikipedia / Potsdam Declaration",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Potsdam_conference_1945-8.jpg/330px-Potsdam_conference_1945-8.jpg"
           }
         ]
       },
@@ -2219,352 +2537,6 @@
         ]
       },
       {
-        "id": "nuremberg-trials",
-        "year": "Nov 20, 1945",
-        "title": "Nuremberg Trials Begin — Nazi Leaders on Trial",
-        "type": "diplomatic",
-        "detail": "The International Military Tribunal convened at Nuremberg to try 24 major Nazi war criminals for crimes against peace, war crimes, and crimes against humanity. Twelve were sentenced to death, including Göring and Ribbentrop; seven received prison sentences. The trials established the Nuremberg Principles and the modern concept of international criminal law.",
-        "sources": [
-          {
-            "name": "Nuremberg Tribunal Records – NARA RG 238",
-            "tier": 1
-          },
-          {
-            "name": "Tusa, A. & J., 'The Nuremberg Trial'",
-            "tier": 3
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Nuremberg_(2025_film)",
-            "source": "Wikipedia / Nuremberg (2025 film)",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/en/2/25/Nuremberg_2025_film_theatrical_poster.jpg",
-            "suspect": true,
-            "suspectReason": "wikimedia-mismatch: article \"Nuremberg (2025 film)\" is about 2025, event is 1945"
-          }
-        ]
-      },
-      {
-        "id": "okinawa-campaign",
-        "year": "Apr 1, 1945",
-        "title": "Battle of Okinawa — Bloodiest Pacific Battle",
-        "type": "battle",
-        "detail": "The last major battle of the Pacific War, Okinawa involved 287,000 US troops assaulting an island defended by 100,000 Japanese. The 82-day campaign produced catastrophic casualties: more than 12,000 US dead, about 37,000 wounded, 100,000+ Japanese military dead, and an estimated 100,000–150,000 Okinawan civilian dead. Kamikaze attacks sank 36 US ships.",
-        "sources": [
-          {
-            "name": "NARA – 10th Army records",
-            "tier": 1
-          },
-          {
-            "name": "Feifer, G., 'The Battle of Okinawa'",
-            "tier": 3
-          },
-          {
-            "name": "History.com — Battle of Okinawa",
-            "tier": 3,
-            "url": "https://www.history.com/articles/battle-of-okinawa"
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Battle_of_Okinawa",
-            "source": "Wikipedia / Battle of Okinawa",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Ww2_158.jpg/330px-Ww2_158.jpg"
-          }
-        ]
-      },
-      {
-        "id": "death-of-roosevelt",
-        "year": "Apr 12, 1945",
-        "title": "President Roosevelt Dies — Truman Assumes Presidency",
-        "type": "diplomatic",
-        "detail": "President Franklin D. Roosevelt died of a cerebral hemorrhage at Warm Springs, Georgia, just three weeks before Germany's surrender. He had served as president through the entire US involvement in WWII. Vice President Harry S. Truman was sworn in and would make the fateful decision to use atomic bombs against Japan.",
-        "sources": [
-          {
-            "name": "National Archives – FDR Presidential Library, Hyde Park",
-            "tier": 1
-          },
-          {
-            "name": "McCullough, D., 'Truman'",
-            "tier": 3
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States",
-            "source": "Wikipedia / List of presidents of the United States",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/White_House_Washington.JPG/330px-White_House_Washington.JPG",
-            "suspect": true,
-            "suspectReason": "wikimedia-mismatch: article \"List of presidents of the United States\" shares too little with the event (30%)"
-          }
-        ]
-      },
-      {
-        "id": "united-nations-charter",
-        "year": "Jun 26, 1945",
-        "title": "United Nations Charter Signed in San Francisco",
-        "type": "diplomatic",
-        "detail": "Representatives of 50 nations signed the UN Charter in San Francisco, creating the United Nations as the primary international organization for maintaining peace and security. The Charter created the Security Council with five permanent members (US, UK, USSR, France, China) holding veto power. The UN formally came into existence on October 24, 1945.",
-        "sources": [
-          {
-            "name": "UN Charter – Authenticated original text, UN Archives",
-            "tier": 1
-          },
-          {
-            "name": "United Nations Secretariat records",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations",
-            "source": "Wikipedia / Charter of the United Nations",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Uncharter.pdf/page1-330px-Uncharter.pdf.jpg"
-          }
-        ]
-      },
-      {
-        "id": "us-firebombing-tokyo",
-        "year": "Mar 9, 1945",
-        "title": "Operation Meetinghouse — Firebombing of Tokyo",
-        "type": "strategic-bombing",
-        "detail": "In the single most destructive air raid in history, 279 B-29 Superfortresses dropped 1,665 tons of incendiary bombs on Tokyo's densely packed residential districts over the night of March 9–10, 1945. The resulting firestorm destroyed 16 square miles of the city, killed 80,000–100,000 civilians, and left approximately 1 million homeless. General Curtis LeMay's shift from high-altitude precision bombing to low-altitude incendiary raids against Japanese cities would eventually destroy 67 cities before the atomic bomb attacks. Tokyo was struck again in May 1945; five raids on the capital alone killed more civilians than the atomic bombs at Hiroshima and Nagasaki combined.",
-        "sources": [
-          {
-            "name": "US Strategic Bombing Survey – Summary Report (Pacific War), 1946",
-            "tier": 1
-          },
-          {
-            "name": "Selden, M. & Selden, K. (eds.), 'The Atomic Bomb: Voices from Hiroshima and Nagasaki'",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Bombing_of_Tokyo_(10_March_1945)",
-            "source": "Wikipedia / Bombing of Tokyo (10 March 1945)",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Tokyo_1945-3-10-US.jpg/330px-Tokyo_1945-3-10-US.jpg"
-          }
-        ]
-      },
-      {
-        "id": "liberation-buchenwald",
-        "year": "Apr 11, 1945",
-        "title": "Liberation of Buchenwald — Eisenhower Orders Commanders to Witness Nazi Crimes",
-        "type": "holocaust",
-        "detail": "US forces of the 6th Armored Division liberated Buchenwald concentration camp near Weimar, Germany on April 11, 1945, discovering approximately 21,000 surviving prisoners — many barely alive from starvation, disease, and forced labor. On April 12, General Eisenhower visited Ohrdruf, a Buchenwald subcamp near Gotha, and ordered all available US commanders and soldiers, as well as German civilians from nearby towns, to see the camps. He also arranged for members of Congress and reporters to visit, stating he wanted the evidence documented because 'the world will not believe it.' Survivor Elie Wiesel, a teenager at liberation, later wrote of the experience in his memoir 'Night.'",
-        "sources": [
-          {
-            "name": "US Holocaust Memorial Museum — Buchenwald liberation records",
-            "tier": 1
-          },
-          {
-            "name": "Eisenhower, D.D., 'Crusade in Europe', 1948",
-            "tier": 2
-          },
-          {
-            "name": "US Holocaust Memorial Museum — Ohrdruf",
-            "tier": 3,
-            "url": "https://encyclopedia.ushmm.org/content/en/article/ohrdruf"
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Buchenwald_concentration_camp",
-            "source": "Wikipedia / Buchenwald concentration camp",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Buchenwald_Survivors_05763.jpg/330px-Buchenwald_Survivors_05763.jpg"
-          }
-        ]
-      },
-      {
-        "id": "death-mussolini",
-        "year": "Apr 28, 1945",
-        "title": "Mussolini Captured and Executed by Italian Partisans",
-        "type": "surrender",
-        "detail": "Benito Mussolini was captured by Communist partisans while attempting to flee to Switzerland disguised in a German military overcoat. On April 28, 1945 — just two days before Hitler's suicide — he was summarily executed at Giulino di Mezzegra on Lake Como, according to the most widely accepted account by the partisan Walter Audisio. His body and that of his mistress Clara Petacci were transported to Milan's Piazzale Loreto — the same site where partisans had been publicly executed months earlier — and hung upside down from a metal girder. The manner of his death was seen as symbolic justice for fascism's victims. Mussolini's 21-year rule had brought Italy into an alliance that cost 457,000 Italian lives.",
-        "sources": [
-          {
-            "name": "Italian National Archives – Archivio Centrale dello Stato",
-            "tier": 1
-          },
-          {
-            "name": "Mack Smith, D., 'Mussolini: A Biography'",
-            "tier": 2
-          },
-          {
-            "name": "History.com — Mussolini's Final Hours",
-            "tier": 3,
-            "url": "https://www.history.com/news/mussolinis-final-hours"
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Execution_of_Mussolini",
-            "source": "Wikipedia / Execution of Mussolini",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Mussolini_e_Petacci_a_Piazzale_Loreto.jpg/330px-Mussolini_e_Petacci_a_Piazzale_Loreto.jpg"
-          }
-        ]
-      },
-      {
-        "id": "germany-surrenders-italy",
-        "year": "May 2, 1945",
-        "title": "Germany Surrenders in Italy — First Major Axis Force to Capitulate",
-        "type": "surrender",
-        "detail": "The German Army Group C in Italy signed an unconditional instrument of surrender at the Royal Palace of Caserta on April 29, 1945. The surrender came into effect at noon on May 2 — the same day Berlin fell to Soviet forces — ending 20 months of fighting in Italy that cost the Allies 313,000 casualties and Germany approximately 430,000. The Italian campaign had tied down 26 German divisions that could otherwise have reinforced the Eastern or Western Front. The Caserta surrender was negotiated partly through Operation Sunrise, a controversial secret contact between Allen Dulles of the OSS and SS General Karl Wolff.",
-        "sources": [
-          {
-            "name": "NARA – Allied Forces HQ Italy (AFHQ) surrender records",
-            "tier": 1
-          },
-          {
-            "name": "Jackson, W.G.F., 'The Battle for Italy', 1967",
-            "tier": 2
-          },
-          {
-            "name": "Avalon Project, Yale — Instrument of Local Surrender signed at Caserta, April 29, 1945",
-            "tier": 3,
-            "url": "https://avalon.law.yale.edu/wwii/gs9.asp"
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Instrument_of_surrender_of_Italy_(1945)",
-            "source": "Wikipedia / Instrument of surrender of Italy (1945)",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Caserta_surrender.jpg/330px-Caserta_surrender.jpg"
-          }
-        ]
-      },
-      {
-        "id": "liberation-netherlands-denmark-1945",
-        "year": "May 5, 1945",
-        "title": "Liberation of the Netherlands and Denmark",
-        "type": "surrender",
-        "detail": "On May 5, 1945, the German forces occupying the Netherlands surrendered to Canadian General Charles Foulkes at Hotel De Wereld in Wageningen, ending five years of brutal occupation that killed approximately 270,000 Dutch civilians — including 102,000 Jews murdered in the Holocaust, the highest percentage of any Western European Jewish community. The same day, German forces in Denmark capitulated as part of the general German collapse, while those in Norway surrendered on May 8; Danish citizens emerged to place lit candles in their windows, a spontaneous act of celebration that has become an annual remembrance tradition. The Netherlands had suffered severely in the 'Hunger Winter' of 1944–45, when the German administration cut off food supplies, killing 18,000–22,000 civilians from starvation.",
-        "sources": [
-          {
-            "name": "Dutch National Archives – Liberation records",
-            "tier": 1
-          },
-          {
-            "name": "Schrijvers, P., 'The Margraten Boys: How a Dutch Community Adopted America's WWII Dead'",
-            "tier": 2
-          },
-          {
-            "name": "Avalon Project, Yale — Instrument of Surrender in Holland, Northwest Germany and Denmark, May 4, 1945",
-            "tier": 3,
-            "url": "https://avalon.law.yale.edu/wwii/gs10.asp"
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Liberation_of_the_Netherlands",
-            "source": "Wikipedia / Liberation of the Netherlands",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Liberation_of_Netherlands_1945.jpg/330px-Liberation_of_Netherlands_1945.jpg"
-          }
-        ]
-      },
-      {
-        "id": "germany-surrenders-reims",
-        "year": "May 7, 1945",
-        "title": "Germany's First Unconditional Surrender Signed at Reims",
-        "type": "surrender",
-        "detail": "At 02:41 CET on May 7, 1945, General Alfred Jodl signed Germany's unconditional surrender at Supreme Headquarters Allied Expeditionary Force (SHAEF) in Reims, France, in the presence of representatives from the US, Britain, France, and the USSR. The Soviet Union, however, refused to accept the Reims document as the final surrender, demanding a more elaborate ceremony in Berlin. A second, formal surrender was signed at Berlin-Karlshorst on May 8–9, 1945 — explaining why Western nations observe VE Day on May 8 while Russia commemorates Victory Day on May 9.",
-        "sources": [
-          {
-            "name": "NARA SHAEF – Surrender document original",
-            "tier": 1
-          },
-          {
-            "name": "Musée de la Reddition, Reims – Exhibition records",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/German_Instrument_of_Surrender",
-            "source": "Wikipedia / German Instrument of Surrender",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Reims_surrender_1945.jpg/330px-Reims_surrender_1945.jpg"
-          }
-        ]
-      },
-      {
-        "id": "trinity-nuclear-test",
-        "year": "Jul 16, 1945",
-        "title": "Trinity Test — First Nuclear Weapon Detonated",
-        "type": "battle",
-        "detail": "At 5:29 AM Mountain War Time on July 16, 1945, the world's first nuclear weapon was detonated at the Trinity test site in the Jornada del Muerto desert of New Mexico. The 'Gadget' (a plutonium implosion device similar to the Nagasaki bomb) yielded approximately 21 kilotons. A blinding flash was seen 250 miles away; the blast wave knocked observers off their feet at 10 miles. J. Robert Oppenheimer, director of the Los Alamos Laboratory, recalled the Bhagavad Gita: 'Now I am become Death, the destroyer of worlds.' The successful test confirmed that atomic bombs were ready for operational use against Japan.",
-        "sources": [
-          {
-            "name": "US Department of Energy – Manhattan Project Historical Overview",
-            "tier": 1
-          },
-          {
-            "name": "Rhodes, R., 'The Making of the Atomic Bomb', Pulitzer Prize 1987",
-            "tier": 2
-          },
-          {
-            "name": "Atomic Heritage Foundation — J. Robert Oppenheimer",
-            "tier": 3,
-            "url": "https://ahf.nuclearmuseum.org/ahf/profile/j-robert-oppenheimer/"
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)",
-            "source": "Wikipedia / Trinity (nuclear test)",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Trinity_shot_color.jpg/330px-Trinity_shot_color.jpg"
-          }
-        ]
-      },
-      {
-        "id": "potsdam-declaration",
-        "year": "Jul 26, 1945",
-        "title": "Potsdam Declaration — Allies Demand Japan's Surrender or 'Prompt and Utter Destruction'",
-        "type": "diplomatic",
-        "detail": "The Potsdam Declaration, issued by Truman, Churchill (replaced mid-conference by Attlee), and Chiang Kai-shek on July 26, 1945, warned Japan to surrender unconditionally or face 'prompt and utter destruction.' The declaration specified Allied occupation, war crimes trials, and peaceful Japanese sovereignty over the home islands but did not mention the atomic bomb or the Soviet declaration of war. Japan's Supreme War Council and Prime Minister Suzuki publicly rejected the ultimatum on July 28 (mokusatsu), though the Emperor and some ministers were looking for a way out. The rejection provided the political justification for the atomic bomb attacks ten days later.",
-        "sources": [
-          {
-            "name": "US Department of State – Potsdam Declaration text, July 26, 1945",
-            "tier": 1
-          },
-          {
-            "name": "Hasegawa, T., 'Racing the Enemy: Stalin, Truman, and the Surrender of Japan'",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Potsdam_Declaration",
-            "source": "Wikipedia / Potsdam Declaration",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Potsdam_conference_1945-8.jpg/330px-Potsdam_conference_1945-8.jpg"
-          }
-        ]
-      },
-      {
         "id": "hirohito-surrender-broadcast",
         "year": "Aug 15, 1945",
         "title": "Hirohito's Surrender Broadcast — The Voice of the Emperor",
@@ -2617,28 +2589,30 @@
         ]
       },
       {
-        "id": "nuremberg-verdicts",
-        "year": "Oct 1, 1946",
-        "title": "Nuremberg Verdicts — International Military Tribunal Sentences Nazi Leaders",
+        "id": "nuremberg-trials",
+        "year": "Nov 20, 1945",
+        "title": "Nuremberg Trials Begin — Nazi Leaders on Trial",
         "type": "diplomatic",
-        "detail": "The International Military Tribunal at Nuremberg delivered its verdicts on October 1, 1946, after nearly 10 months of proceedings against 22 major Nazi defendants. Twelve were sentenced to death by hanging (including Göring, Ribbentrop, Keitel, Kaltenbrunner, Rosenberg, Frank, Frick, Streicher, Sauckel, Jodl, Seyss-Inquart, and Bormann in absentia); three were acquitted; seven received prison sentences including Hess (life), Funk (life), and Speer (20 years). Hermann Göring escaped execution by swallowing a smuggled cyanide capsule hours before his scheduled hanging. The proceedings established that crimes against humanity and crimes against peace were internationally prosecutable — a precedent that would underpin all subsequent international criminal law.",
+        "detail": "The International Military Tribunal convened at Nuremberg to try 24 major Nazi war criminals for crimes against peace, war crimes, and crimes against humanity. Twelve were sentenced to death, including Göring and Ribbentrop; seven received prison sentences. The trials established the Nuremberg Principles and the modern concept of international criminal law.",
         "sources": [
           {
-            "name": "Avalon Project, Yale Law School – Nuremberg Trial Judgment text",
+            "name": "Nuremberg Tribunal Records – NARA RG 238",
             "tier": 1
           },
           {
-            "name": "Taylor, T., 'The Anatomy of the Nuremberg Trials', 1992",
-            "tier": 2
+            "name": "Tusa, A. & J., 'The Nuremberg Trial'",
+            "tier": 3
           }
         ],
-        "lastUpdated": "2026-05-21T00:00:00Z",
+        "lastUpdated": "2026-03-20T00:00:00Z",
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Nuremberg_trials",
-            "source": "Wikipedia / Nuremberg trials",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Nuremberg_Trials_retouched.jpg/330px-Nuremberg_Trials_retouched.jpg"
+            "url": "https://en.wikipedia.org/wiki/Nuremberg_(2025_film)",
+            "source": "Wikipedia / Nuremberg (2025 film)",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/en/2/25/Nuremberg_2025_film_theatrical_poster.jpg",
+            "suspect": true,
+            "suspectReason": "wikimedia-mismatch: article \"Nuremberg (2025 film)\" is about 2025, event is 1945"
           }
         ]
       },
@@ -2670,6 +2644,32 @@
             "url": "https://en.wikipedia.org/wiki/International_Military_Tribunal_for_the_Far_East",
             "source": "Wikipedia / International Military Tribunal for the Far East",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Tokyo_War_Crimes_Trial.jpg/330px-Tokyo_War_Crimes_Trial.jpg"
+          }
+        ]
+      },
+      {
+        "id": "nuremberg-verdicts",
+        "year": "Oct 1, 1946",
+        "title": "Nuremberg Verdicts — International Military Tribunal Sentences Nazi Leaders",
+        "type": "diplomatic",
+        "detail": "The International Military Tribunal at Nuremberg delivered its verdicts on October 1, 1946, after nearly 10 months of proceedings against 22 major Nazi defendants. Twelve were sentenced to death by hanging (including Göring, Ribbentrop, Keitel, Kaltenbrunner, Rosenberg, Frank, Frick, Streicher, Sauckel, Jodl, Seyss-Inquart, and Bormann in absentia); three were acquitted; seven received prison sentences including Hess (life), Funk (life), and Speer (20 years). Hermann Göring escaped execution by swallowing a smuggled cyanide capsule hours before his scheduled hanging. The proceedings established that crimes against humanity and crimes against peace were internationally prosecutable — a precedent that would underpin all subsequent international criminal law.",
+        "sources": [
+          {
+            "name": "Avalon Project, Yale Law School – Nuremberg Trial Judgment text",
+            "tier": 1
+          },
+          {
+            "name": "Taylor, T., 'The Anatomy of the Nuremberg Trials', 1992",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-05-21T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Nuremberg_trials",
+            "source": "Wikipedia / Nuremberg trials",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Nuremberg_Trials_retouched.jpg/330px-Nuremberg_Trials_retouched.jpg"
           }
         ]
       }

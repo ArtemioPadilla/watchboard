@@ -101,26 +101,27 @@ describe('/embed/{slug}/ CSP', () => {
 
 describe('/embed/{slug}/ labels and freshness script', () => {
   /** Runs the end-of-body script against a stub DOM built from the rendered attributes. */
-  async function run(query: string, updated: string, now: string, browserLang = 'en-US') {
+  async function run(query: string, updated: string, now: string, browserLang = 'en-US', height = 100) {
     const html = await render(EmbedPage, `/embed/${SLUG}/`, { config: loadTrackerConfig(SLUG) });
-    const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((b) => b.includes('data-updated'))!;
+    const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((b) => b.includes('data-measured'))!;
     expect(script).toBeTruthy();
     const el = (tag: string) => {
       const attrs: Record<string, string> = {};
       for (const m of tag.matchAll(/([\w-]+)="([^"]*)"/g)) attrs[m[1]] = decode(m[2]);
       return {
-        attrs, textContent: '', className: attrs.class ?? '',
+        attrs, textContent: '', hidden: 'hidden' in attrs, offsetHeight: 200, className: attrs.class ?? '',
         getAttribute: (n: string) => (n in attrs ? attrs[n] : null),
         setAttribute: (n: string, v: string) => { attrs[n] = v; },
       };
     };
     const i18n = [...html.matchAll(/<\w+\b[^>]*\bdata-i18n\b[^>]*>/g)].map((m) => el(m[0]));
-    const badgeTag = html.match(/<span\b[^>]*\bdata-updated="[^"]*"[^>]*>/)![0].replace(/data-updated="[^"]*"/, `data-updated="${updated}"`);
+    const badgeTag = html.match(/<span\b[^>]*\bdata-measured="[^"]*"[^>]*>/)![0].replace(/data-measured="[^"]*"/, `data-measured="${updated}"`);
     const badge = el(badgeTag);
+    const figures = [{ hidden: false }, { hidden: false }, { hidden: false }];
     const doc = {
       documentElement: { lang: 'en', classList: { add() {} } },
-      querySelectorAll: (sel: string) => (sel === '[data-i18n]' ? i18n : []),
-      querySelector: (sel: string) => (sel === '[data-updated]' ? badge : null),
+      querySelectorAll: (sel: string) => (sel === '[data-i18n]' ? i18n : sel === '.embed-kpi' ? figures : []),
+      querySelector: (sel: string) => (sel === '[data-measured]' ? badge : sel === '.embed-card' ? { get offsetHeight() { return height + 40 * figures.filter((f) => !f.hidden).length; } } : null),
     };
     const fixed = Date.parse(now);
     class FixedDate extends Date { static now() { return fixed; } }
@@ -130,8 +131,10 @@ describe('/embed/{slug}/ labels and freshness script', () => {
       navigator: { language: browserLang },
       localStorage: { getItem() { throw new Error('SecurityError: third-party storage blocked'); } },
       Date: FixedDate,
+      innerHeight: 240,
+      addEventListener() {},
     });
-    return { doc, i18n, badge };
+    return { doc, i18n, badge, figures };
   }
 
   it('?lang=es translates the card and its links even when storage throws', async () => {
@@ -147,26 +150,30 @@ describe('/embed/{slug}/ labels and freshness script', () => {
 
   it('names the topic and its figures in the language asked for, and marks what is still in English', async () => {
     const { i18n } = await run('?lang=es', '2026-12-08T10:00:00Z', '2026-12-08T12:00:00Z');
-    const texts = i18n.filter((e) => /^embed-(name|kpi-label|checked)$/.test(e.attrs.class));
+    const texts = i18n.filter((e) => /^embed-(name|kpi-label|checked)( is-old)?$/.test(e.attrs.class));
     expect(texts.find((e) => e.attrs.class === 'embed-name')!.textContent).toBe('Conflicto con Irán');
-    expect(texts.find((e) => e.attrs.class === 'embed-checked')!.textContent).toMatch(/^Cifras revisadas: \d/);
+    expect(texts.find((e) => e.attrs.class.startsWith('embed-checked'))!.textContent).toMatch(/^Cifras revisadas: \d/);
     for (const e of texts) expect(Boolean(e.textContent) !== (e.attrs.lang === 'en'), JSON.stringify(e.attrs)).toBe(true);
   });
 
   it('dates the figures and says nothing of being out of date on a story that ended', async () => {
     const open = await render(EmbedPage, `/embed/${SLUG}/`, { config: loadTrackerConfig(SLUG) });
     expect(text(open)).toMatch(/Figures checked: [A-Z][a-z]{2} \d/);
-    expect(open).toContain('data-updated=');
+    expect(open).toContain('data-measured=');
     const closed = await render(EmbedPage, '/embed/world-war-2/', { config: loadTrackerConfig('world-war-2') });
     expect(closed).not.toMatch(/<span class="embed-badge/);
   });
 
-  it('recomputes freshness against the reader clock, not the build', async () => {
+  it('measures the figures against the reader clock, not the build', async () => {
     const { badge } = await run('', '2026-11-01T00:00:00Z', '2026-12-08T00:00:00Z');
-    expect(badge.className).toBe('embed-badge badge-stale');
-    expect(badge.textContent).toBe('Out of date');
+    expect(badge.hidden).toBe(true);
     const recent = await run('?theme=light&lang=fr', '2026-12-05T00:00:00Z', '2026-12-08T00:00:00Z');
-    expect(recent.badge.textContent).toBe('Récent');
+    expect(recent.badge).toMatchObject({ hidden: false, textContent: 'À jour' });
+  });
+
+  it('a frame too low shows fewer figures, never a cut one', async () => {
+    const { figures } = await run('', '2026-12-05T00:00:00Z', '2026-12-08T00:00:00Z', 'en-US', 130);
+    expect(figures.map((f) => f.hidden)).toEqual([false, false, true]);
   });
 
   it('falls back to the browser language without ?lang=', async () => {

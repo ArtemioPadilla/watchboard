@@ -365,6 +365,21 @@
         "lastUpdated": "2026-08-20T04:20:00Z"
       },
       {
+        "id": "nyc-flash-flooding-air-quality",
+        "year": "2026-07-18",
+        "title": "NYC Air Quality Spikes, Then Flash Flooding Grounds Flights",
+        "type": "air-quality",
+        "detail": "New York City's air quality index reached 173 before overnight rain cleared the smoke \u2014 but the same storm system caused flash flooding, hundreds of flight delays and a ground stop at Newark Liberty International Airport.",
+        "sources": [
+          {
+            "name": "Medical Daily",
+            "tier": 3,
+            "url": "https://www.medicaldaily.com/canada-wildfire-smoke-health-effects-pm25-body-2026-476183"
+          }
+        ],
+        "lastUpdated": "2026-08-20T04:20:00Z"
+      },
+      {
         "id": "first-nations-leaders-press-conference",
         "year": "2026-07-21",
         "title": "First Nations Leaders Demand Inquiry, Call Response \"Unacceptable\"",
@@ -395,21 +410,6 @@
             "name": "Prime Minister of Canada",
             "tier": 1,
             "url": "https://www.pm.gc.ca/en/news/readouts/2026/07/22/prime-minister-carney-convenes-incident-response-group"
-          }
-        ],
-        "lastUpdated": "2026-08-20T04:20:00Z"
-      },
-      {
-        "id": "nyc-flash-flooding-air-quality",
-        "year": "2026-07-18",
-        "title": "NYC Air Quality Spikes, Then Flash Flooding Grounds Flights",
-        "type": "air-quality",
-        "detail": "New York City's air quality index reached 173 before overnight rain cleared the smoke \u2014 but the same storm system caused flash flooding, hundreds of flight delays and a ground stop at Newark Liberty International Airport.",
-        "sources": [
-          {
-            "name": "Medical Daily",
-            "tier": 3,
-            "url": "https://www.medicaldaily.com/canada-wildfire-smoke-health-effects-pm25-body-2026-476183"
           }
         ],
         "lastUpdated": "2026-08-20T04:20:00Z"
@@ -459,6 +459,35 @@
           }
         ],
         "lastUpdated": "2026-08-20T04:20:00Z"
+      },
+      {
+        "id": "bradley-creek-fire-vernon",
+        "year": "2026-07-31",
+        "title": "Bradley Creek Wildfire Erupts Near Vernon, BC",
+        "type": "wildfire",
+        "detail": "A human-caused wildfire ignited off Westside Road near Vernon, BC on July 31 and grew rapidly to over 2,600 hectares within days, jumping Highway 97. The Okanagan Indian Band and Splatsin First Nation issued evacuation orders covering IR 1 lands and surrounding properties at the north end of Okanagan Lake; BC Wildfire Service classified the fire as \"being held\" by August 9.",
+        "sources": [
+          {
+            "name": "Kelowna Capital News",
+            "tier": 2,
+            "url": "https://kelownacapnews.com/2026/08/01/update-10-hectare-wildfire-sparks-off-westside-road-near-vernon/"
+          },
+          {
+            "name": "City of Vernon \u2014 Bradley Creek Wildfire Updates",
+            "tier": 1,
+            "url": "https://www.vernon.ca/bradley-creek"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://kelownacapnews.com/2026/08/01/update-10-hectare-wildfire-sparks-off-westside-road-near-vernon/",
+            "caption": "Bradley Creek wildfire burns near Westside Road, Vernon, BC",
+            "source": "Kelowna Capital News",
+            "thumbnail": "https://kelownacapnews.com/wp-content/uploads/sites/5/2026/08/SophieIsaac_Wilfdire_K41351_205.jpg?w=1024"
+          }
+        ],
+        "lastUpdated": "2026-08-21T14:45:21Z"
       }
     ]
   },
@@ -494,6 +523,38 @@
           }
         ],
         "lastUpdated": "2026-08-20T04:20:00Z"
+      },
+      {
+        "id": "neskantaga-second-evacuation-sewage-crisis",
+        "year": "2026-08-04",
+        "title": "Neskantaga First Nation Evacuated a Second Time After Sewage Floods Its Only Nursing Station",
+        "type": "evacuation",
+        "detail": "Neskantaga First Nation's chief and council declared a local state of emergency on Aug 4 and evacuated the fly-in community of 350 in Northwestern Ontario after raw sewage backed up into the basement of its only nursing station, forcing the health centre to close. Chief Gary Quisess said a federal contractor performing repairs caused the backup after declining the community's offer to use its own sewage pumping truck first \u2014 the second evacuation of the community in a single summer, coming just days after residents had returned home from the wildfire evacuation that displaced them in July. It was also the second condemnation of the health centre in two years, after 2025 diesel contamination forced a similar closure. A temporary duplex-trailer nursing station has since been set up.",
+        "sources": [
+          {
+            "name": "The Globe and Mail",
+            "tier": 2,
+            "url": "https://www.theglobeandmail.com/canada/toronto/article-ontario-neskantaga-first-nation-evacuated/",
+            "pole": "western"
+          },
+          {
+            "name": "APTN News",
+            "tier": 3,
+            "url": "https://www.aptnnews.ca/national-news/neskantaga-first-nation-forced-to-evacuate-after-septic-system-damaged/",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://ricochet.media/indigenous/from-wildfire-to-sewage-crisis-neskantagas-nightmare-isnt-over/",
+            "caption": "Temporary duplex-trailer nursing station used after Neskantaga's health centre was flooded",
+            "source": "Ricochet Media",
+            "thumbnail": "https://ricochet.media/wp-content/uploads/2026/08/Screenshot-2026-08-04-at-3.26.54-PM-1437x1080.png"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-08-26T15:02:41Z"
       },
       {
         "id": "bald-range-fire-explosive-growth",
@@ -588,80 +649,6 @@
         "lastUpdated": "2026-08-20T04:20:00Z"
       },
       {
-        "id": "summerland-evacuation-lifted",
-        "year": "2026-08-19",
-        "title": "Summerland Evacuation Orders Lifted; 150 Structures Confirmed Lost",
-        "type": "evacuation",
-        "detail": "Most evacuation orders around the Bald Range fire came down as residents began returning to Summerland, though the BC Wildfire Service still classified the roughly 220 km\u00b2 blaze as burning out of control. Regional officials confirmed 150 structures damaged or destroyed \u2014 about 110 in the Faulder and Meadow Valley areas and 40 in the District of Summerland.",
-        "sources": [
-          {
-            "name": "Canada's National Observer",
-            "tier": 2,
-            "url": "https://www.nationalobserver.com/2026/08/19/news/relief-summerland-bc-fire-evacuations-end-150-structures-damaged-or-destroyed"
-          }
-        ],
-        "lastUpdated": "2026-08-20T04:20:00Z"
-      },
-      {
-        "id": "federal-firefighting-funding-tally",
-        "year": "2026-08-15",
-        "title": "Ottawa's Season Funding Tally: $630M Across Aerial Fleet, Equipment, FireSmart",
-        "type": "firefighting",
-        "detail": "Cumulative federal commitments for the season reached roughly $316.7 million over five years for a national aerial firefighting fleet through CIFFC, $256 million over five years for firefighting equipment, and $57.2 million over five years for Indigenous FireSmart programs \u2014 funding First Nations leaders say still arrived too slowly to prevent community losses.",
-        "sources": [
-          {
-            "name": "CTV News",
-            "tier": 2,
-            "url": "https://www.ctvnews.ca/northern-ontario/article/unacceptable-first-nations-leaders-urge-ontario-ottawa-to-help-remote-communities-affected-by-wildfires/"
-          }
-        ],
-        "lastUpdated": "2026-08-20T04:20:00Z"
-      },
-      {
-        "id": "thunder-bay-evacuation-orders-revoked",
-        "year": "2026-08-20",
-        "title": "Thunder Bay 36, 56 and Dryden 34/35 Evacuation Orders Revoked",
-        "type": "evacuation",
-        "detail": "Effective 9:00am EDT, the evacuation order around active wildland fires Thunder Bay 36 & 56 and Dryden 34 & 35 was revoked, allowing displaced residents in the affected zones to begin returning after weeks of displacement.",
-        "sources": [
-          {
-            "name": "Wikipedia \u2014 Thunder Bay 36 Fire",
-            "tier": 4,
-            "url": "https://en.wikipedia.org/wiki/Thunder_Bay_36_Fire"
-          }
-        ],
-        "lastUpdated": "2026-08-20T04:20:00Z"
-      },
-      {
-        "id": "bradley-creek-fire-vernon",
-        "year": "2026-07-31",
-        "title": "Bradley Creek Wildfire Erupts Near Vernon, BC",
-        "type": "wildfire",
-        "detail": "A human-caused wildfire ignited off Westside Road near Vernon, BC on July 31 and grew rapidly to over 2,600 hectares within days, jumping Highway 97. The Okanagan Indian Band and Splatsin First Nation issued evacuation orders covering IR 1 lands and surrounding properties at the north end of Okanagan Lake; BC Wildfire Service classified the fire as \"being held\" by August 9.",
-        "sources": [
-          {
-            "name": "Kelowna Capital News",
-            "tier": 2,
-            "url": "https://kelownacapnews.com/2026/08/01/update-10-hectare-wildfire-sparks-off-westside-road-near-vernon/"
-          },
-          {
-            "name": "City of Vernon \u2014 Bradley Creek Wildfire Updates",
-            "tier": 1,
-            "url": "https://www.vernon.ca/bradley-creek"
-          }
-        ],
-        "media": [
-          {
-            "type": "image",
-            "url": "https://kelownacapnews.com/2026/08/01/update-10-hectare-wildfire-sparks-off-westside-road-near-vernon/",
-            "caption": "Bradley Creek wildfire burns near Westside Road, Vernon, BC",
-            "source": "Kelowna Capital News",
-            "thumbnail": "https://kelownacapnews.com/wp-content/uploads/sites/5/2026/08/SophieIsaac_Wilfdire_K41351_205.jpg?w=1024"
-          }
-        ],
-        "lastUpdated": "2026-08-21T14:45:21Z"
-      },
-      {
         "id": "peachland-evacuation-downgraded",
         "year": "2026-08-14",
         "title": "Peachland Evacuation Orders Downgraded to Alert as Bald Range Fire Eases",
@@ -689,6 +676,21 @@
           }
         ],
         "lastUpdated": "2026-08-21T14:45:21Z"
+      },
+      {
+        "id": "federal-firefighting-funding-tally",
+        "year": "2026-08-15",
+        "title": "Ottawa's Season Funding Tally: $630M Across Aerial Fleet, Equipment, FireSmart",
+        "type": "firefighting",
+        "detail": "Cumulative federal commitments for the season reached roughly $316.7 million over five years for a national aerial firefighting fleet through CIFFC, $256 million over five years for firefighting equipment, and $57.2 million over five years for Indigenous FireSmart programs \u2014 funding First Nations leaders say still arrived too slowly to prevent community losses.",
+        "sources": [
+          {
+            "name": "CTV News",
+            "tier": 2,
+            "url": "https://www.ctvnews.ca/northern-ontario/article/unacceptable-first-nations-leaders-urge-ontario-ottawa-to-help-remote-communities-affected-by-wildfires/"
+          }
+        ],
+        "lastUpdated": "2026-08-20T04:20:00Z"
       },
       {
         "id": "federal-wildfire-update-aug18",
@@ -720,41 +722,34 @@
         "lastUpdated": "2026-08-21T14:45:21Z"
       },
       {
-        "id": "bald-range-fire-grows-24820-hectares",
-        "year": "2026-08-22",
-        "title": "Bald Range Fire Grows to 24,820 Hectares Amid Erratic Winds, Still Out of Control",
-        "type": "wildfire",
-        "detail": "BC Wildfire Service's August 22 update put the Bald Range fire west of Summerland at 24,820 hectares \u2014 up from roughly 22,000 hectares a week earlier \u2014 after 49 straight days without rain in the area. Eight evacuation orders and 13 evacuation alerts remain in place, with 32 properties still under order even as many Summerland and Peachland residents have returned home. The incident management team of 382 personnel, 15 helicopters and 77 pieces of heavy equipment maintained 24-hour operations ahead of a forecast Saturday thunderstorm with gusts to 70 km/h, prioritizing structure protection and Highway 97.",
+        "id": "summerland-evacuation-lifted",
+        "year": "2026-08-19",
+        "title": "Summerland Evacuation Orders Lifted; 150 Structures Confirmed Lost",
+        "type": "evacuation",
+        "detail": "Most evacuation orders around the Bald Range fire came down as residents began returning to Summerland, though the BC Wildfire Service still classified the roughly 220 km\u00b2 blaze as burning out of control. Regional officials confirmed 150 structures damaged or destroyed \u2014 about 110 in the Faulder and Meadow Valley areas and 40 in the District of Summerland.",
         "sources": [
           {
-            "name": "BC Wildfire Service \u2014 Bald Range Incident (K51490)",
-            "tier": 1,
-            "url": "https://wildfiresituation.nrs.gov.bc.ca/incidents?fireYear=2026&incidentNumber=K51490"
-          },
-          {
-            "name": "CastanetKamloops.net",
+            "name": "Canada's National Observer",
             "tier": 2,
-            "url": "https://www.castanetkamloops.net/news/Summerland/628855/Bald-Range-wildfire-grows-to-24-820-hectares-as-crews-prepare-for-storms",
-            "pole": "western"
-          },
-          {
-            "name": "Mission City Record / Black Press Media",
-            "tier": 2,
-            "url": "https://missioncityrecord.com/2026/08/22/bald-range-wildfire-sits-at-24622-hectares-west-of-summerland/",
-            "pole": "western"
+            "url": "https://www.nationalobserver.com/2026/08/19/news/relief-summerland-bc-fire-evacuations-end-150-structures-damaged-or-destroyed"
           }
         ],
-        "media": [
+        "lastUpdated": "2026-08-20T04:20:00Z"
+      },
+      {
+        "id": "thunder-bay-evacuation-orders-revoked",
+        "year": "2026-08-20",
+        "title": "Thunder Bay 36, 56 and Dryden 34/35 Evacuation Orders Revoked",
+        "type": "evacuation",
+        "detail": "Effective 9:00am EDT, the evacuation order around active wildland fires Thunder Bay 36 & 56 and Dryden 34 & 35 was revoked, allowing displaced residents in the affected zones to begin returning after weeks of displacement.",
+        "sources": [
           {
-            "type": "image",
-            "url": "https://missioncityrecord.com/2026/08/22/bald-range-wildfire-sits-at-24622-hectares-west-of-summerland/",
-            "caption": "Bald Range wildfire burning west of Summerland, BC",
-            "source": "Mission City Record",
-            "thumbnail": "https://missioncityrecord.com/wp-content/uploads/sites/14/2026/08/bytes201_97a04c.jpeg?w=1024"
+            "name": "Wikipedia \u2014 Thunder Bay 36 Fire",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Thunder_Bay_36_Fire"
           }
         ],
-        "confidence": "high",
-        "lastUpdated": "2026-08-23T14:32:41Z"
+        "lastUpdated": "2026-08-20T04:20:00Z"
       },
       {
         "id": "bc-first-august-rainfall-forecast",
@@ -812,6 +807,43 @@
         ],
         "confidence": "high",
         "lastUpdated": "2026-08-24T14:58:42Z"
+      },
+      {
+        "id": "bald-range-fire-grows-24820-hectares",
+        "year": "2026-08-22",
+        "title": "Bald Range Fire Grows to 24,820 Hectares Amid Erratic Winds, Still Out of Control",
+        "type": "wildfire",
+        "detail": "BC Wildfire Service's August 22 update put the Bald Range fire west of Summerland at 24,820 hectares \u2014 up from roughly 22,000 hectares a week earlier \u2014 after 49 straight days without rain in the area. Eight evacuation orders and 13 evacuation alerts remain in place, with 32 properties still under order even as many Summerland and Peachland residents have returned home. The incident management team of 382 personnel, 15 helicopters and 77 pieces of heavy equipment maintained 24-hour operations ahead of a forecast Saturday thunderstorm with gusts to 70 km/h, prioritizing structure protection and Highway 97.",
+        "sources": [
+          {
+            "name": "BC Wildfire Service \u2014 Bald Range Incident (K51490)",
+            "tier": 1,
+            "url": "https://wildfiresituation.nrs.gov.bc.ca/incidents?fireYear=2026&incidentNumber=K51490"
+          },
+          {
+            "name": "CastanetKamloops.net",
+            "tier": 2,
+            "url": "https://www.castanetkamloops.net/news/Summerland/628855/Bald-Range-wildfire-grows-to-24-820-hectares-as-crews-prepare-for-storms",
+            "pole": "western"
+          },
+          {
+            "name": "Mission City Record / Black Press Media",
+            "tier": 2,
+            "url": "https://missioncityrecord.com/2026/08/22/bald-range-wildfire-sits-at-24622-hectares-west-of-summerland/",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://missioncityrecord.com/2026/08/22/bald-range-wildfire-sits-at-24622-hectares-west-of-summerland/",
+            "caption": "Bald Range wildfire burning west of Summerland, BC",
+            "source": "Mission City Record",
+            "thumbnail": "https://missioncityrecord.com/wp-content/uploads/sites/14/2026/08/bytes201_97a04c.jpeg?w=1024"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-08-23T14:32:41Z"
       },
       {
         "id": "pear-lake-fire-165k-evacuation-expansion",
@@ -879,38 +911,6 @@
         "lastUpdated": "2026-08-26T15:02:41Z"
       },
       {
-        "id": "bald-range-fire-peachland-alerts-rescinded",
-        "year": "2026-08-25",
-        "title": "Bald Range Fire Grows to 25,171 Hectares as Peachland Evacuation Alerts Fully Rescinded",
-        "type": "evacuation",
-        "detail": "The Bald Range fire near Summerland, BC grew slightly to 25,171 hectares as of a 4pm update on Aug 25, with the BC Wildfire Service warning that progressively warmer, drier conditions over the following 24 hours would make smoke and flame more visible on the active west flank near Isintok Lake. All remaining evacuation alerts for properties in and around Peachland were rescinded after officials determined the threat had passed, leaving 6 evacuation orders and 10 evacuation alerts in place \u2014 down from 8 orders and 13 alerts a week earlier. An evacuation order remains for Faulder, where dozens of homes were destroyed earlier in the fire's run. 322 firefighters are assigned to the blaze with 24-hour coverage.",
-        "sources": [
-          {
-            "name": "Keremeos Review / Black Press Media",
-            "tier": 2,
-            "url": "https://keremeosreview.com/2026/08/25/rising-temperature-could-increase-activity-at-bald-range-blaze-by-summerland/",
-            "pole": "western"
-          },
-          {
-            "name": "Global News",
-            "tier": 2,
-            "url": "https://globalnews.ca/news/12028874/activity-picks-up-bald-range-wildfire-summerland-peachland/",
-            "pole": "western"
-          }
-        ],
-        "media": [
-          {
-            "type": "image",
-            "url": "https://keremeosreview.com/2026/08/25/rising-temperature-could-increase-activity-at-bald-range-blaze-by-summerland/",
-            "caption": "Bald Range wildfire activity near Summerland, BC",
-            "source": "Keremeos Review",
-            "thumbnail": "https://keremeosreview.com/wp-content/uploads/sites/32/2026/08/bald20range20.jpg?w=1024"
-          }
-        ],
-        "confidence": "high",
-        "lastUpdated": "2026-08-26T15:02:41Z"
-      },
-      {
         "id": "pear-lake-fire-warming-trend-firefighters",
         "year": "2026-08-24",
         "title": "476 Firefighters Battle Pear Lake Blaze as Warming Trend Threatens Renewed Growth",
@@ -931,38 +931,6 @@
             "caption": "Pear Lake wildfire in the Cariboo region of BC",
             "source": "Trail Times",
             "thumbnail": "https://trailtimes.ca/wp-content/uploads/sites/9/2026/08/Pear20Lake20fire_f28069.jpg?w=1024"
-          }
-        ],
-        "confidence": "high",
-        "lastUpdated": "2026-08-26T15:02:41Z"
-      },
-      {
-        "id": "bc-wildfires-of-note-down-to-three",
-        "year": "2026-08-25",
-        "title": "B.C. Down to Three 'Wildfires of Note' as Lightning-Sparked Surge Recedes",
-        "type": "wildfire",
-        "detail": "British Columbia's list of 'wildfires of note' shrank to three \u2014 Ainslie Creek, Pear Lake and Bald Range \u2014 after the Brunswick Creek blaze west of the Fraser Canyon was removed following a reduced spread threat and downgraded evacuation orders. Provincewide active wildfires fell to roughly 160, down from a peak above 180 after a weekend storm produced about 11,000 lightning strikes across the province. Rain over the same weekend helped crews gain ground on several fronts even as officials warned of a warming, drying trend into the following week.",
-        "sources": [
-          {
-            "name": "CFJC Today Kamloops",
-            "tier": 2,
-            "url": "https://cfjctoday.com/2026/08/25/b-c-down-to-three-wildfires-of-note-as-brunswick-creek-removed-from-list/",
-            "pole": "western"
-          },
-          {
-            "name": "Canada's National Observer",
-            "tier": 2,
-            "url": "https://www.nationalobserver.com/2026/08/25/news/wildfires-surge-bc-recording-11000-lightning-strikes-rain-helps-battle",
-            "pole": "western"
-          }
-        ],
-        "media": [
-          {
-            "type": "image",
-            "url": "https://cfjctoday.com/2026/08/25/b-c-down-to-three-wildfires-of-note-as-brunswick-creek-removed-from-list/",
-            "caption": "Wildfire activity in British Columbia",
-            "source": "CFJC Today",
-            "thumbnail": "https://media-cdn.socastsrm.com/wpRssService/imageRedirect?url=http%3A%2F%2Fmapi.cp.org%2Fasset-photos%2F9be8ca8f-bb57-4c3f-9f53-e629186ac3a9%2Ff820c72b750f84cbb0b460f73b542708f37c1e7baa03afd5580bb68ac8df5c4b.jpg"
           }
         ],
         "confidence": "high",
@@ -1018,68 +986,100 @@
         "lastUpdated": "2026-08-26T15:02:41Z"
       },
       {
-        "id": "neskantaga-second-evacuation-sewage-crisis",
-        "year": "2026-08-04",
-        "title": "Neskantaga First Nation Evacuated a Second Time After Sewage Floods Its Only Nursing Station",
-        "type": "evacuation",
-        "detail": "Neskantaga First Nation's chief and council declared a local state of emergency on Aug 4 and evacuated the fly-in community of 350 in Northwestern Ontario after raw sewage backed up into the basement of its only nursing station, forcing the health centre to close. Chief Gary Quisess said a federal contractor performing repairs caused the backup after declining the community's offer to use its own sewage pumping truck first \u2014 the second evacuation of the community in a single summer, coming just days after residents had returned home from the wildfire evacuation that displaced them in July. It was also the second condemnation of the health centre in two years, after 2025 diesel contamination forced a similar closure. A temporary duplex-trailer nursing station has since been set up.",
+        "id": "behchoko-zf028-controlled-burn",
+        "year": "2026-08-24",
+        "title": "Crews Conduct Controlled Burn on ZF028 Fire North of Behchok\u01eb\u0300, NWT",
+        "type": "firefighting",
+        "detail": "NWT Fire crews conducted a planned ignition north of Russell Channel, roughly 13 km north of Behchok\u01eb\u0300, to burn out fuel ahead of wildfire ZF028 and create a buffer for the community. The operation reached 50% completion on August 21 before changing weather forced a pause, then resumed and reached 50% again by August 24 after at least 7mm of weekend rain aided the fight; crews planned to continue when conditions allow. NWT Fire described the burn as a pro-active tactic and said there is no threat to communities or infrastructure at this time, though smoke remains visible from Behchok\u01eb\u0300.",
+        "confidence": "medium",
         "sources": [
           {
-            "name": "The Globe and Mail",
+            "name": "Cabin Radio",
             "tier": 2,
-            "url": "https://www.theglobeandmail.com/canada/toronto/article-ontario-neskantaga-first-nation-evacuated/",
+            "url": "https://cabinradio.ca/306308/news/environment/wildfires/controlled-burn-near-behchok%c7%ab-50-percent-complete/",
             "pole": "western"
           },
           {
-            "name": "APTN News",
+            "name": "CKLB Radio",
             "tier": 3,
-            "url": "https://www.aptnnews.ca/national-news/neskantaga-first-nation-forced-to-evacuate-after-septic-system-damaged/",
+            "url": "https://cklbradio.com/2026/08/23/some-weekend-rain-helps-wildfire-fight-across-channel-from-behchok%C7%AB/",
             "pole": "western"
           }
         ],
         "media": [
           {
             "type": "image",
-            "url": "https://ricochet.media/indigenous/from-wildfire-to-sewage-crisis-neskantagas-nightmare-isnt-over/",
-            "caption": "Temporary duplex-trailer nursing station used after Neskantaga's health centre was flooded",
-            "source": "Ricochet Media",
-            "thumbnail": "https://ricochet.media/wp-content/uploads/2026/08/Screenshot-2026-08-04-at-3.26.54-PM-1437x1080.png"
+            "url": "https://cabinradio.ca/306308/news/environment/wildfires/controlled-burn-near-behchok%c7%ab-50-percent-complete/",
+            "caption": "Controlled burn operation on the ZF028 fire near Behchok\u01e7\u00e0, NWT",
+            "source": "Cabin Radio / NWT Fire",
+            "thumbnail": "https://cabinradio.ca/wp-content/uploads/2026/08/ZF028-Aug-22-770x513.jpeg"
+          }
+        ],
+        "lastUpdated": "2026-08-27T00:00:00Z"
+      },
+      {
+        "id": "bald-range-fire-peachland-alerts-rescinded",
+        "year": "2026-08-25",
+        "title": "Bald Range Fire Grows to 25,171 Hectares as Peachland Evacuation Alerts Fully Rescinded",
+        "type": "evacuation",
+        "detail": "The Bald Range fire near Summerland, BC grew slightly to 25,171 hectares as of a 4pm update on Aug 25, with the BC Wildfire Service warning that progressively warmer, drier conditions over the following 24 hours would make smoke and flame more visible on the active west flank near Isintok Lake. All remaining evacuation alerts for properties in and around Peachland were rescinded after officials determined the threat had passed, leaving 6 evacuation orders and 10 evacuation alerts in place \u2014 down from 8 orders and 13 alerts a week earlier. An evacuation order remains for Faulder, where dozens of homes were destroyed earlier in the fire's run. 322 firefighters are assigned to the blaze with 24-hour coverage.",
+        "sources": [
+          {
+            "name": "Keremeos Review / Black Press Media",
+            "tier": 2,
+            "url": "https://keremeosreview.com/2026/08/25/rising-temperature-could-increase-activity-at-bald-range-blaze-by-summerland/",
+            "pole": "western"
+          },
+          {
+            "name": "Global News",
+            "tier": 2,
+            "url": "https://globalnews.ca/news/12028874/activity-picks-up-bald-range-wildfire-summerland-peachland/",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://keremeosreview.com/2026/08/25/rising-temperature-could-increase-activity-at-bald-range-blaze-by-summerland/",
+            "caption": "Bald Range wildfire activity near Summerland, BC",
+            "source": "Keremeos Review",
+            "thumbnail": "https://keremeosreview.com/wp-content/uploads/sites/32/2026/08/bald20range20.jpg?w=1024"
           }
         ],
         "confidence": "high",
         "lastUpdated": "2026-08-26T15:02:41Z"
       },
       {
-        "id": "ezra-creek-fire-castlegar-bc",
-        "year": "2026-08-26",
-        "title": "Lightning-Caused Ezra Creek Fire Erupts North of Castlegar, BC",
+        "id": "bc-wildfires-of-note-down-to-three",
+        "year": "2026-08-25",
+        "title": "B.C. Down to Three 'Wildfires of Note' as Lightning-Sparked Surge Recedes",
         "type": "wildfire",
-        "detail": "A new lightning-caused wildfire, Ezra Creek, was discovered August 25 on Mount Sentinel above the Tarrys and Thrums area, north of Castlegar in BC's Southeast Fire Centre. It grew rapidly to an initial estimate of 200 hectares within a day, prompting BC Wildfire Service to deploy initial-attack rappel crews, 9 airtankers (4 Q400s and 3 CL-215T skimmers) and 2 birddog coordination aircraft; more accurate mapping later revised the size down to 116 hectares. Retardant lines held the fire's eastern flank overnight into August 27 with no outside growth observed, though it remains classified as out of control. No structures or infrastructure are currently threatened and no evacuation orders or alerts have been issued.",
-        "confidence": "high",
+        "detail": "British Columbia's list of 'wildfires of note' shrank to three \u2014 Ainslie Creek, Pear Lake and Bald Range \u2014 after the Brunswick Creek blaze west of the Fraser Canyon was removed following a reduced spread threat and downgraded evacuation orders. Provincewide active wildfires fell to roughly 160, down from a peak above 180 after a weekend storm produced about 11,000 lightning strikes across the province. Rain over the same weekend helped crews gain ground on several fronts even as officials warned of a warming, drying trend into the following week.",
         "sources": [
           {
-            "name": "Grand Forks Gazette / Black Press Media",
+            "name": "CFJC Today Kamloops",
             "tier": 2,
-            "url": "https://grandforksgazette.ca/2026/08/27/wildfire-near-castlegar-held-to-116-hectares-overnight/",
+            "url": "https://cfjctoday.com/2026/08/25/b-c-down-to-three-wildfires-of-note-as-brunswick-creek-removed-from-list/",
             "pole": "western"
           },
           {
-            "name": "Global News",
+            "name": "Canada's National Observer",
             "tier": 2,
-            "url": "https://globalnews.ca/news/12036999/wildfire-north-castlegar-grows-ezra-creek/",
+            "url": "https://www.nationalobserver.com/2026/08/25/news/wildfires-surge-bc-recording-11000-lightning-strikes-rain-helps-battle",
             "pole": "western"
           }
         ],
         "media": [
           {
             "type": "image",
-            "url": "https://grandforksgazette.ca/2026/08/27/wildfire-near-castlegar-held-to-116-hectares-overnight/",
-            "caption": "Ezra Creek wildfire burning north of Castlegar, BC",
-            "source": "BC Wildfire Service / Grand Forks Gazette",
-            "thumbnail": "https://grandforksgazette.ca/wp-content/uploads/sites/22/2026/08/Ezra_a31f98.jpg?w=1024"
+            "url": "https://cfjctoday.com/2026/08/25/b-c-down-to-three-wildfires-of-note-as-brunswick-creek-removed-from-list/",
+            "caption": "Wildfire activity in British Columbia",
+            "source": "CFJC Today",
+            "thumbnail": "https://media-cdn.socastsrm.com/wpRssService/imageRedirect?url=http%3A%2F%2Fmapi.cp.org%2Fasset-photos%2F9be8ca8f-bb57-4c3f-9f53-e629186ac3a9%2Ff820c72b750f84cbb0b460f73b542708f37c1e7baa03afd5580bb68ac8df5c4b.jpg"
           }
         ],
-        "lastUpdated": "2026-08-27T00:00:00Z"
+        "confidence": "high",
+        "lastUpdated": "2026-08-26T15:02:41Z"
       },
       {
         "id": "rinker-lake-complex-command-transition",
@@ -1116,33 +1116,33 @@
         "lastUpdated": "2026-08-27T00:00:00Z"
       },
       {
-        "id": "behchoko-zf028-controlled-burn",
-        "year": "2026-08-24",
-        "title": "Crews Conduct Controlled Burn on ZF028 Fire North of Behchok\u01eb\u0300, NWT",
-        "type": "firefighting",
-        "detail": "NWT Fire crews conducted a planned ignition north of Russell Channel, roughly 13 km north of Behchok\u01eb\u0300, to burn out fuel ahead of wildfire ZF028 and create a buffer for the community. The operation reached 50% completion on August 21 before changing weather forced a pause, then resumed and reached 50% again by August 24 after at least 7mm of weekend rain aided the fight; crews planned to continue when conditions allow. NWT Fire described the burn as a pro-active tactic and said there is no threat to communities or infrastructure at this time, though smoke remains visible from Behchok\u01eb\u0300.",
-        "confidence": "medium",
+        "id": "ezra-creek-fire-castlegar-bc",
+        "year": "2026-08-26",
+        "title": "Lightning-Caused Ezra Creek Fire Erupts North of Castlegar, BC",
+        "type": "wildfire",
+        "detail": "A new lightning-caused wildfire, Ezra Creek, was discovered August 25 on Mount Sentinel above the Tarrys and Thrums area, north of Castlegar in BC's Southeast Fire Centre. It grew rapidly to an initial estimate of 200 hectares within a day, prompting BC Wildfire Service to deploy initial-attack rappel crews, 9 airtankers (4 Q400s and 3 CL-215T skimmers) and 2 birddog coordination aircraft; more accurate mapping later revised the size down to 116 hectares. Retardant lines held the fire's eastern flank overnight into August 27 with no outside growth observed, though it remains classified as out of control. No structures or infrastructure are currently threatened and no evacuation orders or alerts have been issued.",
+        "confidence": "high",
         "sources": [
           {
-            "name": "Cabin Radio",
+            "name": "Grand Forks Gazette / Black Press Media",
             "tier": 2,
-            "url": "https://cabinradio.ca/306308/news/environment/wildfires/controlled-burn-near-behchok%c7%ab-50-percent-complete/",
+            "url": "https://grandforksgazette.ca/2026/08/27/wildfire-near-castlegar-held-to-116-hectares-overnight/",
             "pole": "western"
           },
           {
-            "name": "CKLB Radio",
-            "tier": 3,
-            "url": "https://cklbradio.com/2026/08/23/some-weekend-rain-helps-wildfire-fight-across-channel-from-behchok%C7%AB/",
+            "name": "Global News",
+            "tier": 2,
+            "url": "https://globalnews.ca/news/12036999/wildfire-north-castlegar-grows-ezra-creek/",
             "pole": "western"
           }
         ],
         "media": [
           {
             "type": "image",
-            "url": "https://cabinradio.ca/306308/news/environment/wildfires/controlled-burn-near-behchok%c7%ab-50-percent-complete/",
-            "caption": "Controlled burn operation on the ZF028 fire near Behchok\u01e7\u00e0, NWT",
-            "source": "Cabin Radio / NWT Fire",
-            "thumbnail": "https://cabinradio.ca/wp-content/uploads/2026/08/ZF028-Aug-22-770x513.jpeg"
+            "url": "https://grandforksgazette.ca/2026/08/27/wildfire-near-castlegar-held-to-116-hectares-overnight/",
+            "caption": "Ezra Creek wildfire burning north of Castlegar, BC",
+            "source": "BC Wildfire Service / Grand Forks Gazette",
+            "thumbnail": "https://grandforksgazette.ca/wp-content/uploads/sites/22/2026/08/Ezra_a31f98.jpg?w=1024"
           }
         ],
         "lastUpdated": "2026-08-27T00:00:00Z"
@@ -1304,6 +1304,60 @@
         ],
         "confidence": "medium",
         "lastUpdated": "2026-08-31T20:00:54Z"
+      },
+      {
+        "id": "national-total-passes-4-49m-hectares-aug31",
+        "year": "2026-08-31",
+        "title": "National Season Total Reaches 5,248 Fires and 4.49 Million Hectares",
+        "type": "wildfire",
+        "detail": "CIFFC's season-to-date figures as of August 31 put Canada at 5,248 fires and 4,492,283 hectares burned nationally \u2014 up from 4,793 fires and 4.1 million hectares on August 18. The Northwest Territories remained the single largest contributor at 1,694,002 hectares across 288 fires, followed by Quebec (753,935 ha), Ontario (743,066 ha) and British Columbia (476,586 ha, reflecting the Bald Range, Pear Lake and Ainslie Creek fires).",
+        "sources": [
+          {
+            "name": "Wikipedia \u2014 2026 Canadian Wildfires",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/2026_Canadian_wildfires",
+            "pole": "western"
+          },
+          {
+            "name": "Public Safety Canada \u2014 August Update",
+            "tier": 1,
+            "url": "https://www.canada.ca/en/public-safety-canada/news/2026/08/the-government-of-canada-provides-an-update-regarding-the-2026-wildfire-season--august-update.html"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-09-04T18:30:00Z"
+      },
+      {
+        "id": "bald-range-fire-declared-under-control",
+        "year": "2026-08-31",
+        "title": "Bald Range Fire Downgraded to 'Under Control' as Summerland Recovery Measures Begin",
+        "type": "wildfire",
+        "detail": "BC Wildfire Service classified the Bald Range fire west of Summerland as 'under control' as of Aug 31, its most advanced status tier since erupting Aug 7 and forcing the evacuation of over 20,000 people across the Regional District of Okanagan-Similkameen. The fire remains mapped at more than 25,000 hectares. Separately, the regional district approved recovery measures for residents who lost homes \u2014 including 5-year allowances to live in RVs on their properties and halved permit fees for rebuilding \u2014 after the fire destroyed roughly 150 structures.",
+        "sources": [
+          {
+            "name": "CBC News",
+            "tier": 2,
+            "url": "https://www.cbc.ca/news/canada/british-columbia/major-bc-wildfires-downgraded-9.7331655",
+            "pole": "western"
+          },
+          {
+            "name": "Energeticcity.ca",
+            "tier": 2,
+            "url": "https://energeticcity.ca/2026/09/03/major-b-c-fires-including-summerland-blaze-are-downgraded-with-fall-weather-on-way/",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://keremeosreview.com/2026/09/04/area-restriction-order-rescinded-for-bald-range-wildfire-near-summerland/",
+            "caption": "The Bald Range wildfire west of Summerland, BC",
+            "source": "Keremeos Review",
+            "thumbnail": "https://keremeosreview.com/wp-content/uploads/sites/32/2026/08/bytes2010.jpeg?w=1024"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-09-06T16:54:33Z"
       }
     ]
   },
@@ -1343,28 +1397,6 @@
         ],
         "confidence": "medium",
         "lastUpdated": "2026-09-02T17:57:19Z"
-      },
-      {
-        "id": "national-total-passes-4-49m-hectares-aug31",
-        "year": "2026-08-31",
-        "title": "National Season Total Reaches 5,248 Fires and 4.49 Million Hectares",
-        "type": "wildfire",
-        "detail": "CIFFC's season-to-date figures as of August 31 put Canada at 5,248 fires and 4,492,283 hectares burned nationally \u2014 up from 4,793 fires and 4.1 million hectares on August 18. The Northwest Territories remained the single largest contributor at 1,694,002 hectares across 288 fires, followed by Quebec (753,935 ha), Ontario (743,066 ha) and British Columbia (476,586 ha, reflecting the Bald Range, Pear Lake and Ainslie Creek fires).",
-        "sources": [
-          {
-            "name": "Wikipedia \u2014 2026 Canadian Wildfires",
-            "tier": 4,
-            "url": "https://en.wikipedia.org/wiki/2026_Canadian_wildfires",
-            "pole": "western"
-          },
-          {
-            "name": "Public Safety Canada \u2014 August Update",
-            "tier": 1,
-            "url": "https://www.canada.ca/en/public-safety-canada/news/2026/08/the-government-of-canada-provides-an-update-regarding-the-2026-wildfire-season--august-update.html"
-          }
-        ],
-        "confidence": "high",
-        "lastUpdated": "2026-09-04T18:30:00Z"
       },
       {
         "id": "nw-ontario-two-new-fires-kenora35-red028",
@@ -1479,38 +1511,6 @@
         ],
         "confidence": "high",
         "lastUpdated": "2026-09-04T18:30:00Z"
-      },
-      {
-        "id": "bald-range-fire-declared-under-control",
-        "year": "2026-08-31",
-        "title": "Bald Range Fire Downgraded to 'Under Control' as Summerland Recovery Measures Begin",
-        "type": "wildfire",
-        "detail": "BC Wildfire Service classified the Bald Range fire west of Summerland as 'under control' as of Aug 31, its most advanced status tier since erupting Aug 7 and forcing the evacuation of over 20,000 people across the Regional District of Okanagan-Similkameen. The fire remains mapped at more than 25,000 hectares. Separately, the regional district approved recovery measures for residents who lost homes \u2014 including 5-year allowances to live in RVs on their properties and halved permit fees for rebuilding \u2014 after the fire destroyed roughly 150 structures.",
-        "sources": [
-          {
-            "name": "CBC News",
-            "tier": 2,
-            "url": "https://www.cbc.ca/news/canada/british-columbia/major-bc-wildfires-downgraded-9.7331655",
-            "pole": "western"
-          },
-          {
-            "name": "Energeticcity.ca",
-            "tier": 2,
-            "url": "https://energeticcity.ca/2026/09/03/major-b-c-fires-including-summerland-blaze-are-downgraded-with-fall-weather-on-way/",
-            "pole": "western"
-          }
-        ],
-        "media": [
-          {
-            "type": "image",
-            "url": "https://keremeosreview.com/2026/09/04/area-restriction-order-rescinded-for-bald-range-wildfire-near-summerland/",
-            "caption": "The Bald Range wildfire west of Summerland, BC",
-            "source": "Keremeos Review",
-            "thumbnail": "https://keremeosreview.com/wp-content/uploads/sites/32/2026/08/bytes2010.jpeg?w=1024"
-          }
-        ],
-        "confidence": "high",
-        "lastUpdated": "2026-09-06T16:54:33Z"
       },
       {
         "id": "pear-lake-tnrd-evacuation-orders-downgraded-alerts",

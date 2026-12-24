@@ -952,6 +952,7 @@ function CommandCenterInner({
         onLocate={(lat, lng) => globeRef.current?.flyTo?.(lat, lng, 1.2, 1200)}
         locale={locale}
         knownSlugs={knownSlugs}
+        topicName={(slug) => trackers.find((x) => x.slug === slug)?.shortName}
         auditHref={`${basePath}breaking-news-audit/`}
       />
 

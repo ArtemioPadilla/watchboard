@@ -3,40 +3,31 @@ import type { APIContext } from 'astro';
 import { loadAllTrackers } from '../lib/tracker-registry';
 import { loadTrackerData } from '../lib/data';
 import type { FeedMeta } from '../lib/feed-registry';
-import { disclosureLine, withDisclosure } from '../lib/ai-disclosure';
-import { digestFeedItems } from '../lib/rss-digests';
+import { disclosureLine } from '../lib/ai-disclosure';
+import { topicFeedItems, type FeedItem } from '../lib/rss-digests';
 
 export const feedMeta: FeedMeta = {
-  title: 'All trackers — global digest',
-  description: 'Every digest entry from every active tracker, sorted newest-first. The default site-wide feed.',
-  cadence: 'on each nightly data update (~daily)',
+  title: 'Every topic',
+  description: 'What changed in every topic in the last three days, newest first. The default site-wide feed.',
+  cadence: 'several times a day',
   category: 'global',
   path: 'rss.xml',
 };
+
+/** A busy day files 200 events: a cut at 50 lost what a reader who looks once a day had not seen. */
+const DAYS = 3;
+const MAX_ITEMS = 500;
 
 export async function GET(context: APIContext) {
   const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
   const base = import.meta.env.BASE_URL || '/';
   const basePath = base.endsWith('/') ? base : `${base}/`;
 
-  // Collect digest entries from all trackers
-  const items: { title: string; pubDate: Date; description: string; link: string; customData: string }[] = [];
-
+  const items: FeedItem[] = [];
   for (const tracker of trackers) {
     try {
       const data = loadTrackerData(tracker.slug, tracker.eraLabel);
-      // Links the digest's event page (else the dashboard), dated by
-      // generatedAt, hollow digests left out (src/lib/rss-digests.ts).
-      for (const item of digestFeedItems(tracker.slug, data.digests, data.timeline ?? [], basePath, context.site!)) {
-        items.push({
-          title: item.title,
-          pubDate: item.pubDate,
-          // E6-01: every AI-written item carries the label line.
-          description: withDisclosure(item.digest.summary),
-          link: item.link,
-          customData: item.customData,
-        });
-      }
+      items.push(...topicFeedItems(tracker.slug, data.digests, data.timeline ?? [], basePath, context.site!, { days: DAYS }));
     } catch {
       // Tracker may not have data or digests yet
     }
@@ -46,10 +37,10 @@ export async function GET(context: APIContext) {
   items.sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 
   return rss({
-    title: 'Watchboard — Intelligence Dashboard Updates',
-    description: `Latest data updates across all Watchboard trackers. ${disclosureLine()}`,
+    title: 'Watchboard — every topic',
+    description: `What changed in every topic. ${disclosureLine()}`,
     site: context.site!,
-    items: items.slice(0, 50),
+    items: items.slice(0, MAX_ITEMS),
     customData: '<language>en-us</language>',
   });
 }

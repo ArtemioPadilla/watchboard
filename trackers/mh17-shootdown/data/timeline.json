@@ -87,8 +87,15 @@
         "type": "diplomatic",
         "detail": "The UN Security Council unanimously adopts Resolution 2166, calling for a full, thorough and independent international investigation; demanding safe, full and unrestricted access to the crash site for investigators; and calling on all parties to cooperate. Australia sponsors the resolution. Russia — which normally would veto — votes in favor after text is negotiated (replacing 'shooting down' with 'downing').",
         "sources": [
-          { "name": "UN Security Council", "tier": 1, "url": "https://press.un.org/en/2014/sc11483.doc.htm" },
-          { "name": "Australian Government DFAT", "tier": 1 }
+          {
+            "name": "UN Security Council",
+            "tier": 1,
+            "url": "https://press.un.org/en/2014/sc11483.doc.htm"
+          },
+          {
+            "name": "Australian Government DFAT",
+            "tier": 1
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00Z"
       },
@@ -99,8 +106,14 @@
         "type": "investigation",
         "detail": "Separatist forces hand over the Flight Data Recorder (FDR) and Cockpit Voice Recorder (CVR) — the 'black boxes' — to Malaysian aviation officials after international pressure. The black boxes, recovered from the crash site, show no evidence of tampering. They are analyzed in the United Kingdom by the Air Accidents Investigation Branch and later in the Netherlands.",
         "sources": [
-          { "name": "Malaysian Ministry of Transport", "tier": 1 },
-          { "name": "BBC News", "tier": 2 }
+          {
+            "name": "Malaysian Ministry of Transport",
+            "tier": 1
+          },
+          {
+            "name": "BBC News",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00Z"
       },
@@ -111,9 +124,18 @@
         "type": "memorial",
         "detail": "The first aircraft carrying the remains of MH17 victims arrives at Eindhoven Air Base in the Netherlands. Dutch King Willem-Alexander, Queen Máxima, and Prime Minister Mark Rutte attend the solemn ceremony. The repatriation process takes many months as victim identification — complicated by the wide debris field — proceeds through DNA and dental analysis.",
         "sources": [
-          { "name": "Dutch Government", "tier": 1 },
-          { "name": "NOS News", "tier": 2 },
-          { "name": "Reuters", "tier": 2 }
+          {
+            "name": "Dutch Government",
+            "tier": 1
+          },
+          {
+            "name": "NOS News",
+            "tier": 2
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00Z"
       },
@@ -124,8 +146,14 @@
         "type": "investigation",
         "detail": "OSCE Special Monitoring Mission observers are granted intermittent access to the crash site in eastern Ukraine, where fighting between Ukrainian forces and Russian-backed separatists continues. Observers document bodies left unrecovered and evidence scattered across farmland. The chaotic conditions and ongoing fighting severely hamper early evidence collection and cause international outrage.",
         "sources": [
-          { "name": "OSCE Special Monitoring Mission", "tier": 1 },
-          { "name": "The Guardian", "tier": 2 }
+          {
+            "name": "OSCE Special Monitoring Mission",
+            "tier": 1
+          },
+          {
+            "name": "The Guardian",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00Z"
       },
@@ -136,9 +164,47 @@
         "type": "investigation",
         "detail": "The Netherlands, Australia, Belgium, and Ukraine formally establish the Joint Investigation Team (JIT) to conduct the criminal investigation into the crash. Malaysia officially joins on December 4, 2014. The Netherlands — as the state with the most victims — leads the JIT. The Dutch National Prosecutor's Office, led by Fred Westerbeke (and later Dedy Woei-A-Sioe), heads the prosecution. Russia is notably absent despite invitations to join.",
         "sources": [
-          { "name": "Dutch Public Prosecution Service", "tier": 1, "url": "https://www.prosecutionservice.nl/topics/mh17-plane-crash/criminal-investigation-jit-mh17" },
-          { "name": "Government of the Netherlands", "tier": 1 },
-          {"name": "Dutch Public Prosecution Service, Why did Malaysia only join the JIT later?", "tier": 1, "url": "https://www.prosecutionservice.nl/faq/mh17/why-did-malaysia-only-join-the-jit-later"}
+          {
+            "name": "Dutch Public Prosecution Service",
+            "tier": 1,
+            "url": "https://www.prosecutionservice.nl/topics/mh17-plane-crash/criminal-investigation-jit-mh17"
+          },
+          {
+            "name": "Government of the Netherlands",
+            "tier": 1
+          },
+          {
+            "name": "Dutch Public Prosecution Service, Why did Malaysia only join the JIT later?",
+            "tier": 1,
+            "url": "https://www.prosecutionservice.nl/faq/mh17/why-did-malaysia-only-join-the-jit-later"
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "era": "OSINT & Forensic Investigation — 2014–2015",
+    "events": [
+      {
+        "id": "russia-alternative-theories",
+        "year": "Jul–Dec 2014",
+        "title": "Russia Presents Multiple Contradictory Alternative Theories",
+        "type": "diplomatic",
+        "detail": "Russian authorities and state media advance several mutually contradictory alternative theories for MH17: (1) a Ukrainian Su-25 fighter shot down the plane; (2) a Ukrainian Buk fired the missile; (3) the missile was fired from Ukrainian army-controlled territory. Russian Ministry of Defence presents radar data and press conferences. JIT and independent analysts systematically debunk each theory.",
+        "sources": [
+          {
+            "name": "Russian Ministry of Defence",
+            "tier": 1
+          },
+          {
+            "name": "Bellingcat",
+            "tier": 3
+          },
+          {
+            "name": "BBC News",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00Z"
       },
@@ -149,15 +215,14 @@
         "type": "investigation",
         "detail": "The Dutch Safety Board (DSB) releases its preliminary safety report, confirming that MH17 broke apart in flight as a result of structural damage caused by 'a large number of high-energy objects that penetrated the aircraft from outside.' The report stops short of identifying the weapon but eliminates mechanical failure and pilot error, pointing decisively to an external projectile.",
         "sources": [
-          { "name": "Dutch Safety Board (Onderzoeksraad voor Veiligheid)", "tier": 1, "url": "https://www.onderzoeksraad.nl/en/onderzoek/crash-mh17-17-july-2014/" }
+          {
+            "name": "Dutch Safety Board (Onderzoeksraad voor Veiligheid)",
+            "tier": 1,
+            "url": "https://www.onderzoeksraad.nl/en/onderzoek/crash-mh17-17-july-2014/"
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00Z"
-      }
-    ]
-  },
-  {
-    "era": "OSINT & Forensic Investigation — 2014–2015",
-    "events": [
+      },
       {
         "id": "bellingcat-first-buk-report",
         "year": "Nov 2014",
@@ -165,46 +230,15 @@
         "type": "investigation",
         "detail": "Open-source investigative outlet Bellingcat publishes 'Origin of the Separatists' Buk', using geolocated social media photos to trace the specific Buk TELAR (identified by unique markings) from Russia into eastern Ukraine on July 17 and back. Bellingcat's work — combining satellite imagery, social media posts, and photo analysis — eventually identifies the vehicle as belonging to the Russian military's 53rd Anti-Aircraft Missile Brigade in Kursk.",
         "sources": [
-          { "name": "Bellingcat", "tier": 3, "url": "https://www.bellingcat.com/news/uk-and-europe/2014/11/08/origin-of-the-separatists-buk/" },
-          { "name": "The Guardian", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00Z"
-      },
-      {
-        "id": "russia-alternative-theories",
-        "year": "Jul–Dec 2014",
-        "title": "Russia Presents Multiple Contradictory Alternative Theories",
-        "type": "diplomatic",
-        "detail": "Russian authorities and state media advance several mutually contradictory alternative theories for MH17: (1) a Ukrainian Su-25 fighter shot down the plane; (2) a Ukrainian Buk fired the missile; (3) the missile was fired from Ukrainian army-controlled territory. Russian Ministry of Defence presents radar data and press conferences. JIT and independent analysts systematically debunk each theory.",
-        "sources": [
-          { "name": "Russian Ministry of Defence", "tier": 1 },
-          { "name": "Bellingcat", "tier": 3 },
-          { "name": "BBC News", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00Z"
-      },
-      {
-        "id": "russia-vetoes-tribunal",
-        "year": "Jul 29, 2015",
-        "title": "Russia Vetoes UN International Tribunal for MH17",
-        "type": "legal",
-        "detail": "Russia vetoes a UN Security Council resolution (sponsored by Malaysia, Australia, the Netherlands, Belgium, and Ukraine) that would have established an international criminal tribunal to prosecute those responsible for shooting down MH17. Russia casts the only vote against; China abstains. The veto forces the investigation to proceed through national Dutch courts. The Netherlands and Australia formally condemn Russia's veto.",
-        "sources": [
-          { "name": "UN Security Council", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "The Guardian", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00Z"
-      },
-      {
-        "id": "dsb-final-report",
-        "year": "Oct 13, 2015",
-        "title": "DSB Final Safety Report: Buk 9N314M Warhead Confirmed",
-        "type": "investigation",
-        "detail": "The Dutch Safety Board publishes its comprehensive 279-page final safety report. The report confirms that MH17 was struck by a 9N314M-type warhead carried by a 9M38-series Buk surface-to-air missile, detonating above and to the left of the cockpit. The report also criticizes Ukrainian authorities for not closing higher altitudes and notes inadequate risk assessment by airlines and aviation authorities.",
-        "sources": [
-          { "name": "Dutch Safety Board (Onderzoeksraad voor Veiligheid)", "tier": 1, "url": "https://www.onderzoeksraad.nl/en/onderzoek/crash-mh17-17-july-2014/" },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "Bellingcat",
+            "tier": 3,
+            "url": "https://www.bellingcat.com/news/uk-and-europe/2014/11/08/origin-of-the-separatists-buk/"
+          },
+          {
+            "name": "The Guardian",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00Z"
       },
@@ -215,8 +249,55 @@
         "type": "investigation",
         "detail": "The Dutch Forensic Institute (NFI) leads a painstaking identification process using DNA analysis, dental records, and fingerprints. The wide scatter of remains across the conflict zone, ongoing fighting, and looting at the crash site severely complicate efforts. The last victim was identified in 2019 — five years after the crash. The identification effort involves forensic teams from all victim nations.",
         "sources": [
-          { "name": "Dutch Forensic Institute (NFI)", "tier": 1 },
-          { "name": "NRC Handelsblad", "tier": 2 }
+          {
+            "name": "Dutch Forensic Institute (NFI)",
+            "tier": 1
+          },
+          {
+            "name": "NRC Handelsblad",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00Z"
+      },
+      {
+        "id": "russia-vetoes-tribunal",
+        "year": "Jul 29, 2015",
+        "title": "Russia Vetoes UN International Tribunal for MH17",
+        "type": "legal",
+        "detail": "Russia vetoes a UN Security Council resolution (sponsored by Malaysia, Australia, the Netherlands, Belgium, and Ukraine) that would have established an international criminal tribunal to prosecute those responsible for shooting down MH17. Russia casts the only vote against; China abstains. The veto forces the investigation to proceed through national Dutch courts. The Netherlands and Australia formally condemn Russia's veto.",
+        "sources": [
+          {
+            "name": "UN Security Council",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "The Guardian",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00Z"
+      },
+      {
+        "id": "dsb-final-report",
+        "year": "Oct 13, 2015",
+        "title": "DSB Final Safety Report: Buk 9N314M Warhead Confirmed",
+        "type": "investigation",
+        "detail": "The Dutch Safety Board publishes its comprehensive 279-page final safety report. The report confirms that MH17 was struck by a 9N314M-type warhead carried by a 9M38-series Buk surface-to-air missile, detonating above and to the left of the cockpit. The report also criticizes Ukrainian authorities for not closing higher altitudes and notes inadequate risk assessment by airlines and aviation authorities.",
+        "sources": [
+          {
+            "name": "Dutch Safety Board (Onderzoeksraad voor Veiligheid)",
+            "tier": 1,
+            "url": "https://www.onderzoeksraad.nl/en/onderzoek/crash-mh17-17-july-2014/"
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00Z"
       }

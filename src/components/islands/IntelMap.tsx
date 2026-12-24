@@ -18,7 +18,7 @@ import { replaySteps, replayWindow, type ReplayStep } from '../../lib/story-repl
 import { COMPARE_START_PCT, defaultCompareDays, earlierWindow, itemsInWindow, linesFor, pointsUpTo, type CompareOffset } from '../../lib/map-compare';
 import type { Map as LeafletMapInstance } from 'leaflet';
 import {
-  timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
+  timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow, isAncient,
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../lib/time-window';
 import { useWindowPlayback } from './shared/useWindowPlayback';
@@ -514,7 +514,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   // Offered once something is dated before the window: else the left half
   // would be the bare basemap.
   const hasEarlier = useMemo(
-    () => points.some(p => !p.base && p.date < timeWindow.start) || lines.some(l => l.date < timeWindow.start),
+    () => points.some(p => !p.base && !isAncient(p.date) && p.date < timeWindow.start) || lines.some(l => l.date < timeWindow.start),
     [points, lines, timeWindow.start],
   );
 

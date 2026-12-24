@@ -1,4 +1,5 @@
 ---
+import { channelsFor } from '../../lib/channels';
 /**
  * One event (plan 3.1): what happened, why it matters, how we know, what came
  * before and what happened next; beside it, where it happened, the topic's
@@ -392,7 +393,7 @@ const pageDescription = eventMetaDescription(event.detail);
           <h2 class="block-heading" id="follow-heading">{w.follow(topic)}</h2>
           <p class="follow-here"><FollowButton slug={config.slug} name={topic} locale={locale} from="event" hint /></p>
           <p class="follow-links">
-            <a href="https://t.me/watchboard_dev" target="_blank" rel="noopener noreferrer" data-follow="telegram">{w.telegram}</a>
+            <a href={channelsFor(locale).telegram} target="_blank" rel="noopener noreferrer" data-follow="telegram">{w.telegram}</a>
             <a href={`${basePath}${config.slug}/rss.xml`} data-follow="rss">{w.rss}</a>
           </p>
         </section>

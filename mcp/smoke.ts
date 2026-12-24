@@ -71,10 +71,10 @@ function readJson(path: string): unknown {
 const onDisk = readdirSync(join(REPO_ROOT, "trackers"), { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(REPO_ROOT, "trackers", d.name, "tracker.json")))
   .map((d) => {
-    const cfg = readJson(join(REPO_ROOT, "trackers", d.name, "tracker.json")) as { slug: string; status: string };
+    const cfg = readJson(join(REPO_ROOT, "trackers", d.name, "tracker.json")) as { slug: string; status: string; frozen?: unknown };
     const metaPath = join(REPO_ROOT, "trackers", d.name, "data", "meta.json");
     const meta = existsSync(metaPath) ? (readJson(metaPath) as { breaking?: boolean }) : {};
-    return { slug: cfg.slug, status: cfg.status, breaking: meta.breaking === true };
+    return { slug: cfg.slug, status: cfg.status, breaking: meta.breaking === true && !cfg.frozen };
   });
 const expectedTrackers = onDisk.filter((t) => t.status !== "draft");
 const expectedBreaking = onDisk.filter((t) => t.status === "active" && t.breaking);

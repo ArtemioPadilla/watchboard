@@ -58,6 +58,14 @@ export function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY_MS);
 }
 
+/**
+ * A point dated before the year 1000 is a place, not a moment: the format has
+ * no years before our era, so the pyramids say 0001-01-01 and Persepolis (518
+ * BCE) 0518-01-01. It stays drawn whatever the window, never makes the time
+ * bar start at "1 Jan 1", and its card gives no date.
+ */
+export const isAncient = (day: string): boolean => day < '1000-01-01';
+
 const minDay = (a: string, b: string) => (a < b ? a : b);
 const maxDay = (a: string, b: string) => (a > b ? a : b);
 
@@ -82,7 +90,7 @@ export function timelineRange({ dates, today, live, endDate }: RangeInput): Date
   let newest: string | undefined;
   for (const raw of dates) {
     const d = raw?.slice(0, 10);
-    if (!d || !isIsoDay(d) || d > today) continue;
+    if (!d || !isIsoDay(d) || d > today || isAncient(d)) continue;
     if (!min || d < min) min = d;
     if (!newest || d > newest) newest = d;
   }
@@ -223,7 +231,7 @@ export function timeState(date: string, win: TimeWindow): TimeState {
 export function latestBeforeWindow(dates: Iterable<string | undefined>, win: TimeWindow): string | null {
   let newest = '';
   for (const raw of dates) {
-    if (!raw) continue;
+    if (!raw || isAncient(raw)) continue;
     const d = raw.slice(0, 10);
     const s = timeState(d, win);
     if (s === 'in') return null;
@@ -320,7 +328,7 @@ export function newestInWindow<T extends { date: string; base?: boolean; tier?: 
  * tracker, or a replay), a point inside the window recedes with its age.
  */
 export function pointTimeFactor(date: string, win: TimeWindow, base = false, aging = false): number {
-  if (base) return 1;
+  if (base || isAncient(date)) return 1;
   const s = timeState(date, win);
   if (s === 'in') return aging ? ageFactor(date, win, AGED_POINT) : 1;
   return s === 'after' ? 0 : BEFORE_WINDOW_POINT;

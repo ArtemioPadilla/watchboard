@@ -37,6 +37,7 @@ import { loadAllTrackers } from './tracker-registry';
 import { recordedTranslationHash, servedLocaleData, unwrapModule } from './locale-data';
 import { mergeFallbacks, type EnglishFallback, type FileSection } from './fallback-lang';
 import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
+import { inOrder } from './chapters';
 import { partitionYear } from './timeline-utils';
 import { cachedMemory, eventFromMemory, lookup, type EventText } from './translation-memory';
 
@@ -201,6 +202,7 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
   const englishEras: string[] = [];
   const timelineServed = getServedTrackerData(slug, 'timeline.json', locale);
   const eras = z.array(TimelineEraSchema).parse(timelineServed.data ?? []);
+  for (const era of eras) era.events = inOrder(era.events);
   // Served from the English file: each event whose text the translation memory
   // holds whole is still served translated (translation-memory.ts).
   const memory = locale && locale !== 'en' ? cachedMemory(locale) : undefined;

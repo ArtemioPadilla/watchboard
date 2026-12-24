@@ -22,6 +22,7 @@ import { tierClass, tierLabelFull, weaponLabel, strikeStatusLabel } from '../map
 import { t, tf } from '../../../i18n/translations';
 import { fallbackTextLang, nameLang } from '../../../lib/text-lang';
 import { formatDate } from '../../../lib/timeline-bar-utils';
+import { isAncient } from '../../../lib/time-window';
 import { useLocale } from '../../../i18n/useLocale';
 import { alsoInHref, alsoInTitle, alsoInTrackerName } from '../../../lib/also-in';
 import { spanishBase } from '../../../lib/event-slug';
@@ -80,7 +81,8 @@ export default function SelectionCard({
   useEffect(() => { titleRef.current?.scrollIntoView?.({ block: 'nearest' }); }, [announced]);
 
   const cat = index.resolve(point?.cat ?? line?.cat ?? pile[0]?.cat ?? '');
-  const date = point?.date ?? line?.date ?? pile[0]?.date;
+  const dated = point?.date ?? line?.date ?? pile[0]?.date;
+  const date = dated && !isAncient(dated) ? dated : undefined;
   const href = point ? eventHrefFor(point.id, events, trackerSlug, base)
     : line ? eventHrefFor(line.id, events, trackerSlug, base) : undefined;
   const alsoInIndex = useContext(AlsoInContext);
@@ -114,7 +116,7 @@ export default function SelectionCard({
           {point.sub && <p className="sel-card-body" lang={prose(point.sub)}>{point.sub}</p>}
           <div className="sel-card-meta">
             <span className={`source-chip ${tierClass(point.tier)}`}>{tierLabelFull(point.tier, locale)}</span>
-            <span>{formatDate(point.date, locale)}</span>
+            {date && <span>{formatDate(date, locale)}</span>}
             <span>{formatLatLon(point.lat, point.lon)}</span>
           </div>
         </>
@@ -160,7 +162,7 @@ export default function SelectionCard({
                   <button type="button" onClick={() => onPick({ kind: 'point', id: p.id })}>
                     <span className="sel-card-dot" style={{ background: c.color }} aria-hidden="true" />
                     <span className="sel-card-list-label" lang={name(p.label)}>{p.label}</span>
-                    <span className="sel-card-list-date">{formatDate(p.date, locale)}</span>
+                    {!isAncient(p.date) && <span className="sel-card-list-date">{formatDate(p.date, locale)}</span>}
                   </button>
                 </li>
               );

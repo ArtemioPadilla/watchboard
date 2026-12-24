@@ -80,32 +80,8 @@
     ]
   },
   {
-    "era": "Initial Response & 'Historical Truth' (Oct–Nov 2014)",
+    "era": "Initial Response & 'Historical Truth' (Oct–Dec 2014)",
     "events": [
-      {
-        "id": "initial_search",
-        "year": "Oct 2014",
-        "title": "Mass Graves Discovered — But Not the Students",
-        "type": "investigation",
-        "detail": "Security forces and families began searching the mountains around Iguala. Mass graves containing bodies were discovered, but DNA testing ultimately revealed they belonged to other victims of cartel violence in Guerrero—not the 43 missing students. The discovery underscored the scale of disappearances in the region.",
-        "sources": [
-          { "name": "Proceso", "tier": 2 },
-          { "name": "Argentine Forensic Anthropology Team (EAAF)", "tier": 1 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      },
-      {
-        "id": "abarca_arrested",
-        "year": "Nov 4, 2014",
-        "title": "Mayor José Luis Abarca and Wife Arrested",
-        "type": "legal",
-        "detail": "Iguala Mayor José Luis Abarca and his wife María de los Ángeles Pineda Villa were arrested in Mexico City after going into hiding. They were accused of ordering the attacks on the students. Abarca was allegedly linked to the Guerreros Unidos cartel. Both were charged with organized crime and murder.",
-        "sources": [
-          { "name": "PGR Mexico", "tier": 1 },
-          { "name": "El Universal", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      },
       {
         "id": "national_protests_oct",
         "year": "Oct 22, 2014",
@@ -113,32 +89,14 @@
         "type": "political",
         "detail": "Hundreds of thousands of Mexicans marched in cities across the country, particularly in Mexico City, demanding the return of the 43 students alive. The slogan 'Vivos se los llevaron, vivos los queremos' ('They were taken alive, we want them back alive') became the rallying cry for the movement.",
         "sources": [
-          { "name": "La Jornada", "tier": 2 },
-          { "name": "Reuters", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      },
-      {
-        "id": "historical_truth",
-        "year": "Nov 7, 2014",
-        "title": "Government Announces 'Historical Truth'",
-        "type": "political",
-        "detail": "Attorney General Jesús Murillo Karam presents the 'historical truth' (verdad histórica): students were captured by Guerreros Unidos cartel members based on a mistaken order, killed, and incinerated at the Cocula garbage dump over 15 hours. Ashes were dumped in the San Juan River. This version implicated local police and cartel but exonerated federal and military authorities. It was later comprehensively debunked.",
-        "sources": [
-          { "name": "PGR Mexico", "tier": 1 },
-          { "name": "El Universal", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      },
-      {
-        "id": "zeron_evidence_planting",
-        "year": "Nov 2014",
-        "title": "CISEN Official Tomás Zerón Allegedly Plants Evidence",
-        "type": "investigation",
-        "detail": "Tomás Zerón de Lucio, head of the Criminal Investigation Agency (AIC) under the Attorney General, allegedly visited the San Juan River before the official search and planted a bag containing a bone fragment. The GIEI later identified this as evidence tampering. Zerón fled to Israel in 2020 when arrest warrants were issued.",
-        "sources": [
-          { "name": "GIEI Sixth Report", "tier": 1 },
-          { "name": "Proceso", "tier": 2 }
+          {
+            "name": "La Jornada",
+            "tier": 2
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00.000Z"
       },
@@ -149,10 +107,119 @@
         "type": "investigation",
         "detail": "A plastic bag was 'discovered' in the San Juan River containing a bone fragment. The government claimed this was part of the incinerated remains. The University of Innsbruck in Austria later identified DNA from this fragment as belonging to Alexander Mora Venancio, a result announced on December 6–7, 2014, making him one of only three students identified. However, the GIEI determined the bag had been planted there by investigators.",
         "sources": [
-          { "name": "EAAF Report", "tier": 1 },
-          { "name": "GIEI First Report", "tier": 1 },
-          {"name": "El Universal, La bolsa del río San Juan", "tier": 2, "url": "https://www.eluniversal.com.mx/opinion/hector-de-mauleon/la-bolsa-del-rio-san-juan"},
-          {"name": "El Dínamo / EFE, Fiscalía mexicana confirma", "tier": 3, "url": "https://www.eldinamo.cl/mundo/2014/12/07/fiscalia-mexicana-confirma-identifican-a-uno-de-los-desaparecidos-en-iguala/"}
+          {
+            "name": "EAAF Report",
+            "tier": 1
+          },
+          {
+            "name": "GIEI First Report",
+            "tier": 1
+          },
+          {
+            "name": "El Universal, La bolsa del río San Juan",
+            "tier": 2,
+            "url": "https://www.eluniversal.com.mx/opinion/hector-de-mauleon/la-bolsa-del-rio-san-juan"
+          },
+          {
+            "name": "El Dínamo / EFE, Fiscalía mexicana confirma",
+            "tier": 3,
+            "url": "https://www.eldinamo.cl/mundo/2014/12/07/fiscalia-mexicana-confirma-identifican-a-uno-de-los-desaparecidos-en-iguala/"
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      },
+      {
+        "id": "initial_search",
+        "year": "Oct 2014",
+        "title": "Mass Graves Discovered — But Not the Students",
+        "type": "investigation",
+        "detail": "Security forces and families began searching the mountains around Iguala. Mass graves containing bodies were discovered, but DNA testing ultimately revealed they belonged to other victims of cartel violence in Guerrero—not the 43 missing students. The discovery underscored the scale of disappearances in the region.",
+        "sources": [
+          {
+            "name": "Proceso",
+            "tier": 2
+          },
+          {
+            "name": "Argentine Forensic Anthropology Team (EAAF)",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      },
+      {
+        "id": "abarca_arrested",
+        "year": "Nov 4, 2014",
+        "title": "Mayor José Luis Abarca and Wife Arrested",
+        "type": "legal",
+        "detail": "Iguala Mayor José Luis Abarca and his wife María de los Ángeles Pineda Villa were arrested in Mexico City after going into hiding. They were accused of ordering the attacks on the students. Abarca was allegedly linked to the Guerreros Unidos cartel. Both were charged with organized crime and murder.",
+        "sources": [
+          {
+            "name": "PGR Mexico",
+            "tier": 1
+          },
+          {
+            "name": "El Universal",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      },
+      {
+        "id": "historical_truth",
+        "year": "Nov 7, 2014",
+        "title": "Government Announces 'Historical Truth'",
+        "type": "political",
+        "detail": "Attorney General Jesús Murillo Karam presents the 'historical truth' (verdad histórica): students were captured by Guerreros Unidos cartel members based on a mistaken order, killed, and incinerated at the Cocula garbage dump over 15 hours. Ashes were dumped in the San Juan River. This version implicated local police and cartel but exonerated federal and military authorities. It was later comprehensively debunked.",
+        "sources": [
+          {
+            "name": "PGR Mexico",
+            "tier": 1
+          },
+          {
+            "name": "El Universal",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      },
+      {
+        "id": "zeron_evidence_planting",
+        "year": "Nov 2014",
+        "title": "CISEN Official Tomás Zerón Allegedly Plants Evidence",
+        "type": "investigation",
+        "detail": "Tomás Zerón de Lucio, head of the Criminal Investigation Agency (AIC) under the Attorney General, allegedly visited the San Juan River before the official search and planted a bag containing a bone fragment. The GIEI later identified this as evidence tampering. Zerón fled to Israel in 2020 when arrest warrants were issued.",
+        "sources": [
+          {
+            "name": "GIEI Sixth Report",
+            "tier": 1
+          },
+          {
+            "name": "Proceso",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      },
+      {
+        "id": "mora_venancio_identified",
+        "year": "Dec 2014",
+        "title": "Alexander Mora Venancio — First Student Identified",
+        "type": "investigation",
+        "detail": "The University of Innsbruck in Austria determined that DNA from a bone fragment said to have been found in the San Juan River matched Alexander Mora Venancio, making him the first of the 43 to be positively identified. However, the GIEI later determined the fragment was found in suspicious circumstances suggesting evidence tampering.",
+        "sources": [
+          {
+            "name": "EAAF Report",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "El Dínamo / EFE, Fiscalía mexicana confirma",
+            "tier": 3,
+            "url": "https://www.eldinamo.cl/mundo/2014/12/07/fiscalia-mexicana-confirma-identifican-a-uno-de-los-desaparecidos-en-iguala/"
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00.000Z"
       }
@@ -162,14 +229,38 @@
     "era": "GIEI Independent Investigation (2015–2016)",
     "events": [
       {
+        "id": "peña_nieto_dismissal",
+        "year": "Jan 2015",
+        "title": "President Peña Nieto Tells Journalist He's 'Tired' of Ayotzinapa",
+        "type": "political",
+        "detail": "In an interview, President Enrique Peña Nieto expressed fatigue with questions about Ayotzinapa, saying he was 'hartado' (fed up) with the subject. The remark provoked national outrage and was seen as emblematic of the government's dismissive attitude toward the case and the families' suffering.",
+        "sources": [
+          {
+            "name": "El Universal",
+            "tier": 2
+          },
+          {
+            "name": "Proceso",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      },
+      {
         "id": "giei_established",
         "year": "Mar 2015",
         "title": "IACHR Establishes GIEI — Interdisciplinary Expert Group",
         "type": "investigation",
         "detail": "The Inter-American Commission on Human Rights (IACHR) established the Interdisciplinary Group of Independent Experts (GIEI) at the request of families and Mexican government. Led by experts including Claudia Paz y Paz (Guatemala), Francisco Cox Vial (Chile), Carlos Martín Beristain (Spain), Angela Buitrago (Colombia), and Alejandro Valencia Villa (Colombia).",
         "sources": [
-          { "name": "IACHR / GIEI", "tier": 1 },
-          { "name": "Animal Político", "tier": 2 }
+          {
+            "name": "IACHR / GIEI",
+            "tier": 1
+          },
+          {
+            "name": "Animal Político",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00.000Z"
       },
@@ -180,8 +271,14 @@
         "type": "investigation",
         "detail": "The GIEI published its first comprehensive report concluding the government's version was scientifically impossible. Fire experiments by Austrian experts proved the Cocula dump could not reach temperatures needed to incinerate 43 bodies. The dump showed no evidence of a large fire. The report also revealed serious omissions in the official investigation and identified a fifth bus that authorities had ignored.",
         "sources": [
-          { "name": "GIEI / IACHR", "tier": 1 },
-          { "name": "Proceso", "tier": 2 }
+          {
+            "name": "GIEI / IACHR",
+            "tier": 1
+          },
+          {
+            "name": "Proceso",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00.000Z"
       },
@@ -192,74 +289,14 @@
         "type": "investigation",
         "detail": "The GIEI found that a fifth bus (the Estrella Roja #1531) — ignored by authorities — may have been carrying a heroin shipment for the Guerreros Unidos cartel. This introduced a new theory: the students may have been targeted because their bus inadvertently contained a drug shipment, implicating more complex cartel-government networks.",
         "sources": [
-          { "name": "GIEI First Report", "tier": 1 },
-          { "name": "Proceso", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      },
-      {
-        "id": "giei_second_report",
-        "year": "Apr 24, 2016",
-        "title": "GIEI Second Report — Military Intelligence Documented",
-        "type": "investigation",
-        "detail": "The GIEI's second and final report under its first mandate documented that the 27th Infantry Battalion had extensive intelligence on the events as they unfolded and failed to intervene. The report identified new crime scenes and witnesses. It also condemned the use of torture to extract confessions from suspects and raised concerns about evidence tampering by investigators.",
-        "sources": [
-          { "name": "GIEI / IACHR", "tier": 1 },
-          { "name": "Animal Político", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      },
-      {
-        "id": "giei_expelled",
-        "year": "Apr 30, 2016",
-        "title": "GIEI Mandate Ends After Government Fails to Extend It",
-        "type": "political",
-        "detail": "The Mexican government under President Peña Nieto declined to extend the GIEI's mandate beyond its original term, effectively ending their access. The GIEI experts expressed frustration at government obstruction and unresolved questions. Families and civil society condemned the move as further evidence of a cover-up.",
-        "sources": [
-          { "name": "IACHR", "tier": 1 },
-          { "name": "La Jornada", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      },
-      {
-        "id": "peña_nieto_dismissal",
-        "year": "Jan 2015",
-        "title": "President Peña Nieto Tells Journalist He's 'Tired' of Ayotzinapa",
-        "type": "political",
-        "detail": "In an interview, President Enrique Peña Nieto expressed fatigue with questions about Ayotzinapa, saying he was 'hartado' (fed up) with the subject. The remark provoked national outrage and was seen as emblematic of the government's dismissive attitude toward the case and the families' suffering.",
-        "sources": [
-          { "name": "El Universal", "tier": 2 },
-          { "name": "Proceso", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      }
-    ]
-  },
-  {
-    "era": "Peña Nieto Era Stagnation (2016–2018)",
-    "events": [
-      {
-        "id": "mora_venancio_identified",
-        "year": "Dec 2014",
-        "title": "Alexander Mora Venancio — First Student Identified",
-        "type": "investigation",
-        "detail": "The University of Innsbruck in Austria determined that DNA from a bone fragment said to have been found in the San Juan River matched Alexander Mora Venancio, making him the first of the 43 to be positively identified. However, the GIEI later determined the fragment was found in suspicious circumstances suggesting evidence tampering.",
-        "sources": [
-          { "name": "EAAF Report", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          {"name": "El Dínamo / EFE, Fiscalía mexicana confirma", "tier": 3, "url": "https://www.eldinamo.cl/mundo/2014/12/07/fiscalia-mexicana-confirma-identifican-a-uno-de-los-desaparecidos-en-iguala/"}
-        ],
-        "lastUpdated": "2026-03-17T00:00:00.000Z"
-      },
-      {
-        "id": "eaaf_suspends_work",
-        "year": "2016",
-        "title": "EAAF Suspends Work Citing Lack of Cooperation",
-        "type": "investigation",
-        "detail": "The Argentine Forensic Anthropology Team (EAAF) suspended its independent forensic work on the case, citing the Mexican government's lack of cooperation, incomplete transfer of evidence, and conditions that compromised the integrity of their investigation. The EAAF had been working with families since 2014.",
-        "sources": [
-          { "name": "EAAF Statement", "tier": 1 },
-          { "name": "Proceso", "tier": 2 }
+          {
+            "name": "GIEI First Report",
+            "tier": 1
+          },
+          {
+            "name": "Proceso",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00.000Z"
       },
@@ -270,8 +307,73 @@
         "type": "political",
         "detail": "On the first anniversary, massive protests erupted across Mexico and in cities worldwide including Buenos Aires, Madrid, London, Los Angeles, and New York. Families of the students led marches, maintaining their demand for the students' return alive and justice for those responsible.",
         "sources": [
-          { "name": "La Jornada", "tier": 2 },
-          { "name": "Animal Político", "tier": 2 }
+          {
+            "name": "La Jornada",
+            "tier": 2
+          },
+          {
+            "name": "Animal Político",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      },
+      {
+        "id": "giei_second_report",
+        "year": "Apr 24, 2016",
+        "title": "GIEI Second Report — Military Intelligence Documented",
+        "type": "investigation",
+        "detail": "The GIEI's second and final report under its first mandate documented that the 27th Infantry Battalion had extensive intelligence on the events as they unfolded and failed to intervene. The report identified new crime scenes and witnesses. It also condemned the use of torture to extract confessions from suspects and raised concerns about evidence tampering by investigators.",
+        "sources": [
+          {
+            "name": "GIEI / IACHR",
+            "tier": 1
+          },
+          {
+            "name": "Animal Político",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      },
+      {
+        "id": "giei_expelled",
+        "year": "Apr 30, 2016",
+        "title": "GIEI Mandate Ends After Government Fails to Extend It",
+        "type": "political",
+        "detail": "The Mexican government under President Peña Nieto declined to extend the GIEI's mandate beyond its original term, effectively ending their access. The GIEI experts expressed frustration at government obstruction and unresolved questions. Families and civil society condemned the move as further evidence of a cover-up.",
+        "sources": [
+          {
+            "name": "IACHR",
+            "tier": 1
+          },
+          {
+            "name": "La Jornada",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-17T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "era": "Peña Nieto Era Stagnation (2016–2018)",
+    "events": [
+      {
+        "id": "eaaf_suspends_work",
+        "year": "2016",
+        "title": "EAAF Suspends Work Citing Lack of Cooperation",
+        "type": "investigation",
+        "detail": "The Argentine Forensic Anthropology Team (EAAF) suspended its independent forensic work on the case, citing the Mexican government's lack of cooperation, incomplete transfer of evidence, and conditions that compromised the integrity of their investigation. The EAAF had been working with families since 2014.",
+        "sources": [
+          {
+            "name": "EAAF Statement",
+            "tier": 1
+          },
+          {
+            "name": "Proceso",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00.000Z"
       },
@@ -282,8 +384,14 @@
         "type": "investigation",
         "detail": "The Institute of Legal Medicine at the University of Innsbruck, Austria, performed independent DNA analysis on remains recovered from the Cocula area. Their work was crucial in the forensic investigation. Scientists including Walther Parson led the analysis. Results confirmed that the Cocula dump scenario was scientifically implausible.",
         "sources": [
-          { "name": "University of Innsbruck Research", "tier": 3 },
-          { "name": "GIEI Reports", "tier": 1 }
+          {
+            "name": "University of Innsbruck Research",
+            "tier": 3
+          },
+          {
+            "name": "GIEI Reports",
+            "tier": 1
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00.000Z"
       },
@@ -294,8 +402,14 @@
         "type": "investigation",
         "detail": "Mexico's Attorney General's Office (PGR) under the Peña Nieto government repeatedly denied GIEI access to evidence, witnesses, and military records. Files were hidden, witnesses were intimidated, and military files were classified. The GIEI documented 17 cases of torture among suspects, confessions used to build the 'historical truth' narrative.",
         "sources": [
-          { "name": "GIEI Second Report", "tier": 1 },
-          { "name": "Human Rights Watch", "tier": 3 }
+          {
+            "name": "GIEI Second Report",
+            "tier": 1
+          },
+          {
+            "name": "Human Rights Watch",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-03-17T00:00:00.000Z"
       }

@@ -14,9 +14,8 @@
  */
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import {
-  EMBED_FRESH_HOURS,
+  EMBED_FRESH_DAYS,
   EMBED_MIN_SIZE,
-  EMBED_RECENT_HOURS,
   EMBED_SITE_URL,
   EMBED_SIZE,
   embedUrl,
@@ -91,11 +90,10 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
         <>
           <li>El nombre y el icono del tracker, y el número de día (días desde la fecha de inicio del tracker).</li>
           <li>
-            En los temas que siguen abiertos, una marca de frescura calculada en el navegador del lector: <strong>Al día</strong> si los datos se
-            actualizaron en las últimas {EMBED_FRESH_HOURS} horas, <strong>Reciente</strong> hasta {EMBED_RECENT_HOURS / 24} días y
-            {' '}<strong>Desactualizado</strong> después.
+            En los temas que siguen abiertos, una marca de frescura calculada en el navegador del lector: <strong>Al día</strong> si todas las
+            cifras que muestra se revisaron en los últimos {EMBED_FRESH_DAYS} días. Si alguna es más vieja no hay marca, y los días en que se revisaron salen en ámbar.
           </li>
-          <li>Las tres primeras cifras clave (KPI) del tracker, las mismas que encabezan su panel, y los días en que se revisaron.</li>
+          <li>Las tres primeras cifras clave (KPI) del tracker, las mismas que encabezan su panel, sin sus notas, «en disputa» si las fuentes no coinciden, y los días en que se revisaron.</li>
           <li>Un enlace «Abrir en Watchboard» al panel completo, con fuentes, mapa y cronología.</li>
           <li>La etiqueta «{shortDisclosureLabel('ai', 'es')}», que enlaza a la metodología.</li>
         </>
@@ -103,10 +101,10 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
         <>
           <li>The tracker's name and icon, and its day count (days since the tracker's start date).</li>
           <li>
-            On topics still followed, a freshness badge computed in the reader's browser: <strong>Up to date</strong> if the data was updated in the
-            last {EMBED_FRESH_HOURS} hours, <strong>Recent</strong> up to {EMBED_RECENT_HOURS / 24} days, <strong>Out of date</strong> after that.
+            On topics still followed, a freshness badge computed in the reader's browser: <strong>Up to date</strong> if every figure
+            it shows was checked in the last {EMBED_FRESH_DAYS} days. If one is older there is no badge, and the days they were checked are in amber.
           </li>
-          <li>The tracker's first three key figures (KPIs), the same ones that head its dashboard, and the days they were checked.</li>
+          <li>The tracker's first three key figures (KPIs), the same ones that head its dashboard, without their notes, "disputed" where sources disagree, and the days they were checked.</li>
           <li>An "Open on Watchboard" link to the full dashboard, with sources, map and timeline.</li>
           <li>The label "{shortDisclosureLabel('ai', 'en')}", linking to the methodology.</li>
         </>

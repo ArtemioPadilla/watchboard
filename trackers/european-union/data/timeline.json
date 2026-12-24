@@ -149,22 +149,6 @@
         "lastUpdated": "2026-04-26T00:00:00.000Z"
       },
       {
-        "id": "spain-portugal-join-1986",
-        "year": "Jan 1, 1986",
-        "title": "Spain and Portugal Join the Community",
-        "type": "enlargement",
-        "detail": "Spain and Portugal acceded to the European Communities as the 11th and 12th members, completing the Mediterranean enlargement. Both countries had emerged from long authoritarian regimes — Spain under Franco and Portugal under Salazar/Caetano — and accession was seen as a democratic anchor. Their entry also significantly expanded the EEC's southern agricultural sector and prompted complex negotiations over fishing rights and structural funds.",
-        "sources": [
-          {
-            "name": "EUR-Lex — Acts of Accession 1985",
-            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L:1985:302:TOC",
-            "tier": 1,
-            "pole": "western"
-          }
-        ],
-        "lastUpdated": "2026-04-26T00:00:00.000Z"
-      },
-      {
         "id": "european-parliament-direct-election-1979",
         "year": "Jun 7, 1979",
         "title": "First Direct Elections to the European Parliament",
@@ -201,6 +185,22 @@
           {
             "name": "European Commission — Schengen Area",
             "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en",
+            "tier": 1,
+            "pole": "western"
+          }
+        ],
+        "lastUpdated": "2026-04-26T00:00:00.000Z"
+      },
+      {
+        "id": "spain-portugal-join-1986",
+        "year": "Jan 1, 1986",
+        "title": "Spain and Portugal Join the Community",
+        "type": "enlargement",
+        "detail": "Spain and Portugal acceded to the European Communities as the 11th and 12th members, completing the Mediterranean enlargement. Both countries had emerged from long authoritarian regimes — Spain under Franco and Portugal under Salazar/Caetano — and accession was seen as a democratic anchor. Their entry also significantly expanded the EEC's southern agricultural sector and prompted complex negotiations over fishing rights and structural funds.",
+        "sources": [
+          {
+            "name": "EUR-Lex — Acts of Accession 1985",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L:1985:302:TOC",
             "tier": 1,
             "pole": "western"
           }
@@ -662,7 +662,12 @@
           }
         ],
         "lastUpdated": "2026-04-26T00:00:00.000Z"
-      },
+      }
+    ]
+  },
+  {
+    "era": "Von der Leyen II & Current Affairs (2024–present)",
+    "events": [
       {
         "id": "eu-ai-act-2024",
         "year": "Mar 13, 2024",
@@ -678,12 +683,7 @@
           }
         ],
         "lastUpdated": "2026-04-26T00:00:00.000Z"
-      }
-    ]
-  },
-  {
-    "era": "Von der Leyen II & Current Affairs (2024–present)",
-    "events": [
+      },
       {
         "id": "ep-elections-june-2024",
         "year": "Jun 6, 2024",
@@ -694,22 +694,6 @@
           {
             "name": "European Parliament — 2024 election results",
             "url": "https://www.europarl.europa.eu/election-results-2024/en/",
-            "tier": 1,
-            "pole": "western"
-          }
-        ],
-        "lastUpdated": "2026-04-26T00:00:00.000Z"
-      },
-      {
-        "id": "draghi-report-2024",
-        "year": "Sep 9, 2024",
-        "title": "Draghi Competitiveness Report — €800B Annual Investment Gap Identified",
-        "type": "legislation",
-        "detail": "Former ECB President and Italian Prime Minister Mario Draghi presented his landmark report 'The future of European competitiveness' to the European Commission. The report identified an annual investment gap of €750-800 billion relative to the US and China, called for a new approach to industrial policy, and recommended reforming state aid rules, completing the Capital Markets Union, and issuing common EU safe assets. It framed EU competitiveness as an existential challenge.",
-        "sources": [
-          {
-            "name": "European Commission — Draghi Report",
-            "url": "https://commission.europa.eu/topics/strengthening-european-competitiveness/eu-competitiveness-looking-ahead_en",
             "tier": 1,
             "pole": "western"
           }
@@ -733,22 +717,16 @@
         "lastUpdated": "2026-04-26T00:00:00.000Z"
       },
       {
-        "id": "eu-us-tariff-tensions-2025",
-        "year": "Mar 2025",
-        "title": "EU-US Tariff Tensions — Trump 2.0 Trade War Threat",
-        "type": "crisis",
-        "detail": "The return of Donald Trump to the US presidency in January 2025 reignited transatlantic trade tensions. The US announced 25% tariffs on European steel and aluminium and threatened broader tariffs across all European goods. The EU prepared retaliatory counter-measures targeting American agricultural products and consumer goods in swing states. The dispute raised concerns about the future of the WTO's dispute settlement system and the long-term resilience of the transatlantic trading relationship.",
+        "id": "draghi-report-2024",
+        "year": "Sep 9, 2024",
+        "title": "Draghi Competitiveness Report — €800B Annual Investment Gap Identified",
+        "type": "legislation",
+        "detail": "Former ECB President and Italian Prime Minister Mario Draghi presented his landmark report 'The future of European competitiveness' to the European Commission. The report identified an annual investment gap of €750-800 billion relative to the US and China, called for a new approach to industrial policy, and recommended reforming state aid rules, completing the Capital Markets Union, and issuing common EU safe assets. It framed EU competitiveness as an existential challenge.",
         "sources": [
           {
-            "name": "European Commission — Trade Policy",
-            "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/united-states_en",
+            "name": "European Commission — Draghi Report",
+            "url": "https://commission.europa.eu/topics/strengthening-european-competitiveness/eu-competitiveness-looking-ahead_en",
             "tier": 1,
-            "pole": "western"
-          },
-          {
-            "name": "Financial Times — EU-US trade war coverage",
-            "url": "https://www.ft.com/us-trade",
-            "tier": 2,
             "pole": "western"
           }
         ],
@@ -786,6 +764,28 @@
           {
             "name": "Reuters — EU defence spending plan",
             "url": "https://www.reuters.com/world/europe/eu-unveils-rearm-europe-plan-2025-03-19/",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "lastUpdated": "2026-04-26T00:00:00.000Z"
+      },
+      {
+        "id": "eu-us-tariff-tensions-2025",
+        "year": "Mar 2025",
+        "title": "EU-US Tariff Tensions — Trump 2.0 Trade War Threat",
+        "type": "crisis",
+        "detail": "The return of Donald Trump to the US presidency in January 2025 reignited transatlantic trade tensions. The US announced 25% tariffs on European steel and aluminium and threatened broader tariffs across all European goods. The EU prepared retaliatory counter-measures targeting American agricultural products and consumer goods in swing states. The dispute raised concerns about the future of the WTO's dispute settlement system and the long-term resilience of the transatlantic trading relationship.",
+        "sources": [
+          {
+            "name": "European Commission — Trade Policy",
+            "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/united-states_en",
+            "tier": 1,
+            "pole": "western"
+          },
+          {
+            "name": "Financial Times — EU-US trade war coverage",
+            "url": "https://www.ft.com/us-trade",
             "tier": 2,
             "pole": "western"
           }
@@ -959,7 +959,7 @@
       },
       {
         "id": "eu-us-turnberry-trade-deal-ratified-2026",
-        "year": "2026",
+        "year": "Jun 16, 2026",
         "title": "EU-US 'Turnberry' Trade Deal Ratified — 15% Tariff Ceiling Locked In",
         "type": "treaty",
         "detail": "The European Parliament voted 440-151 (50 abstentions) on June 16 to approve legislation implementing the 2025 EU-US Turnberry framework agreement, eliminating EU tariffs on US industrial goods in exchange for a 15% US tariff ceiling on most European exports (cars, pharma, chips) — down from the 30% Trump had threatened. The Council of the EU formally adopted the regulation on June 25, just ahead of Trump's July 4 deadline. Full US compliance, including fixing outstanding steel and aluminium duties, is required by December 31, 2026, with suspension/sunset safeguard clauses available to the EU if Washington fails to deliver.",
@@ -989,7 +989,7 @@
       },
       {
         "id": "european-council-june-2026-summit",
-        "year": "2026",
+        "year": "Jun 18, 2026",
         "title": "European Council Reaches Unified 27-State Conclusions on Ukraine, Defence and Enlargement",
         "type": "legislation",
         "detail": "At the June 18-19 summit in Brussels — attended by President Zelenskyy — the European Council adopted conclusions on Ukraine agreed by all 27 member states for the first time since December 2024, now that Hungary's Magyar government no longer blocks the text. Leaders also addressed the next Multiannual Financial Framework (2028-2034), European defence readiness ('decisively ramped up by 2030'), migration, enlargement, Moldova and the Western Balkans, tasking the incoming Irish presidency (from July 1) with advancing the MFF Negotiating Box toward an October summit and year-end budget deal.",
@@ -1011,7 +1011,7 @@
       },
       {
         "id": "eu-ai-omnibus-adopted-2026",
-        "year": "2026",
+        "year": "Jun 29, 2026",
         "title": "Council Adopts 'AI Omnibus', Easing AI Act Compliance Deadlines",
         "type": "legislation",
         "detail": "The Council gave final approval on June 29 to the Digital Omnibus on AI, amending the 2024 AI Act to extend high-risk AI compliance deadlines (December 2027 for standalone systems, August 2028 for embedded systems), add a prohibition on non-consensual intimate AI-generated imagery, and grant a watermarking grace period to December 2026 for generative AI already on the market. The act entered into force July 27 after July 24 Official Journal publication.",
@@ -1033,7 +1033,7 @@
       },
       {
         "id": "eu-ukraine-moldova-cluster6-hungary-veto-saga-2026",
-        "year": "2026",
+        "year": "Jul 14, 2026",
         "title": "Ukraine/Moldova Accession Stalls: Cluster 6 Opens, But Hungary Blocks Clusters 2 and 3 Twice",
         "type": "enlargement",
         "detail": "Following June's Cluster 1 opening, the EU opened Cluster 6 ('External Relations') with Ukraine and Moldova on July 14. But Hungary's Péter Magyar — despite lifting his predecessor Orbán's blanket veto — refused on two separate occasions (including July 22) to approve the screening results needed to open Clusters 2 and 3, arguing a faster Ukrainian track would be unfair to longer-waiting Western Balkans candidates. The European Commission considers both Ukraine and Moldova technically ready to open all six clusters; a third attempt to unblock Clusters 2 and 3 was scheduled for September 1, leaving the pace of accession a political rather than technical question.",
@@ -1065,7 +1065,7 @@
       },
       {
         "id": "eu-21st-russia-sanctions-ecb-hold-2026",
-        "year": "2026",
+        "year": "Jul 23, 2026",
         "title": "ECB Holds Rates While EU Adopts Largest Russia Sanctions Round in Four Years",
         "type": "legislation",
         "detail": "On July 23, the ECB Governing Council held rates at 2.25%/2.40%/2.65% following June's hike, a 'hawkish hold' with President Lagarde warning inflation would likely stay above target into H1 2027 given persistently elevated post-Middle-East-war energy prices. The same day, the Council adopted its 21st Russia sanctions package — 218 new designations, transaction bans on 33 Russian banks and 11 crypto-asset service providers, four Russian airports and two ports blacklisted, further shadow-fleet vessels listed, and a 12-month freeze of the Russian oil price cap (with a renewable Greek LNG-transport exemption).",
@@ -1096,7 +1096,7 @@
       },
       {
         "id": "eu-right-to-repair-ai-act-transparency-2026",
-        "year": "2026",
+        "year": "Jul 31, 2026",
         "title": "Right to Repair Directive and AI Act Transparency Rules Both Take Effect",
         "type": "legislation",
         "detail": "Two long-planned EU regulatory milestones landed within days of each other: the Right to Repair Directive became applicable July 31, obliging manufacturers of appliances and electronics to offer affordable repairs and free repair manuals across all 27 member states (though several states, including the Netherlands, missed national transposition deadlines); and on August 2, the AI Act's Article 50 transparency rules took effect, requiring AI-generated content to be machine-labelled and chatbots/deepfakes to disclose their AI nature, enforced by the AI Office.",
@@ -1127,7 +1127,7 @@
       },
       {
         "id": "ceuta-migration-crisis-2026",
-        "year": "2026",
+        "year": "Aug 4, 2026",
         "title": "Ceuta Migration Crisis: Record Surge Tests EU Solidarity",
         "type": "crisis",
         "detail": "An estimated 50,000-60,000 migrants crossed from Morocco into Spain's Ceuta enclave (population 84,000) over three days at the end of July/start of August — the largest mass-crossing event in the territory's history — with at least 72 deaths, after online rumours misread a Spanish Supreme Court ruling as guaranteeing onward travel to mainland Spain. Twenty-two EU leaders demanded an emergency response; the Irish presidency convened home affairs ministers on August 4, who voiced 'full solidarity' with Spain. The crisis reignited intra-EU friction — Spain briefly reimposed border checks on arrivals from Italy — just weeks after the EU's Pact on Migration and Asylum entered full application (June 12), and protests continued in Ceuta through August 9.",
@@ -1159,7 +1159,7 @@
       },
       {
         "id": "eu-iris2-satellite-agreement-2026",
-        "year": "2026",
+        "year": "Aug 7, 2026",
         "title": "Commission Signs IRIS² Satellite Constellation Deal — Europe's Answer to Starlink Expands",
         "type": "legislation",
         "detail": "The European Commission and the SpaceRISE consortium signed the 'Rendezvous 1' implementation agreement on August 7, expanding the IRIS² sovereign satellite-connectivity constellation to 348 satellites (330 LEO, 18 MEO) and moving the programme from planning into full-scale deployment with ESA support. IRIS² will provide secure, encrypted connectivity for EU government, defence and emergency services, with first launches scheduled for 2029.",
@@ -1189,39 +1189,8 @@
         "lastUpdated": "2026-08-10T00:00:00.000Z"
       },
       {
-        "id": "ecb-rate-hike-250-september-2026",
-        "year": "2026",
-        "title": "ECB Raises Rates to 2.50% as Middle East Conflict Drives Inflation to Three-Year High",
-        "type": "legislation",
-        "detail": "The ECB Governing Council raised all three key interest rates by 25bp on September 10 — deposit facility to 2.50%, main refinancing to 2.65%, marginal lending to 2.90%, effective September 16 — its second hike of 2026, after eurozone HICP inflation hit 3.3% in August, the highest since September 2023, driven by energy costs linked to the Iran war and Strait of Hormuz shipping disruption. President Christine Lagarde declined to commit to a further rate path, but new staff projections put headline inflation at 3.0% for 2026 before easing to 2.1% by 2028.",
-        "sources": [
-          {
-            "name": "European Central Bank — Monetary policy decisions, 10 September 2026",
-            "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
-            "tier": 1,
-            "pole": "western"
-          },
-          {
-            "name": "Associated Press (via WSLS) — European Central Bank raises interest rates a quarter point to quell energy-fueled inflation",
-            "url": "https://www.wsls.com/business/2026/09/10/european-central-bank-raises-interest-rates-a-quarter-point-to-quell-energy-fueled-inflation/",
-            "tier": 2,
-            "pole": "western"
-          }
-        ],
-        "media": [
-          {
-            "type": "image",
-            "url": "https://www.wsls.com/business/2026/09/10/european-central-bank-raises-interest-rates-a-quarter-point-to-quell-energy-fueled-inflation/",
-            "caption": "ECB President Christine Lagarde announces the September 10, 2026 rate decision",
-            "source": "Associated Press",
-            "thumbnail": "https://res.cloudinary.com/graham-media-group/image/upload/q_auto,d_https%3A%3A%3Amedia.wsls.com%3Atheme%3Aimages%3Aplaceholder-16x9-wsls.png,c_lfill,w_5481,h_3654,f_auto/media/gmg/VJDOFX6VHBDTRED52IWPGUKZAQ.jpg"
-          }
-        ],
-        "lastUpdated": "2026-09-10T17:46:26.000Z"
-      },
-      {
         "id": "kallas-von-der-leyen-institutional-rivalry-2026",
-        "year": "2026",
+        "year": "Sep 9, 2026",
         "title": "Kallas-Von der Leyen Rivalry Deepens as EEAS Reform Fight Intensifies",
         "type": "crisis",
         "detail": "High Representative Kaja Kallas's standing weakened after EU capitals torpedoed her planned high-level expert group on European defence at the last minute — Italy objected to a member seen as a domestic political rival, France cited a lack of prior ministerial discussion — deepening an ongoing power struggle with Commission President Ursula von der Leyen over control of EU foreign policy. France and Germany have proposed placing the EEAS under Commission authority; Kallas publicly opposed the move, warning smaller member states would lose their 'steering wheel' on foreign policy if diplomacy were centralised in the Commission.",
@@ -1247,6 +1216,37 @@
             "caption": "EU High Representative Kaja Kallas, whose institutional authority is under growing pressure from member states and the Commission",
             "source": "Euronews",
             "thumbnail": "https://images.euronews.com/articles/stories/09/90/62/06/1536x864_cmsv2_244dac86-aeb8-5411-b54b-45010d64b717-9906206.jpg"
+          }
+        ],
+        "lastUpdated": "2026-09-10T17:46:26.000Z"
+      },
+      {
+        "id": "ecb-rate-hike-250-september-2026",
+        "year": "Sep 10, 2026",
+        "title": "ECB Raises Rates to 2.50% as Middle East Conflict Drives Inflation to Three-Year High",
+        "type": "legislation",
+        "detail": "The ECB Governing Council raised all three key interest rates by 25bp on September 10 — deposit facility to 2.50%, main refinancing to 2.65%, marginal lending to 2.90%, effective September 16 — its second hike of 2026, after eurozone HICP inflation hit 3.3% in August, the highest since September 2023, driven by energy costs linked to the Iran war and Strait of Hormuz shipping disruption. President Christine Lagarde declined to commit to a further rate path, but new staff projections put headline inflation at 3.0% for 2026 before easing to 2.1% by 2028.",
+        "sources": [
+          {
+            "name": "European Central Bank — Monetary policy decisions, 10 September 2026",
+            "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+            "tier": 1,
+            "pole": "western"
+          },
+          {
+            "name": "Associated Press (via WSLS) — European Central Bank raises interest rates a quarter point to quell energy-fueled inflation",
+            "url": "https://www.wsls.com/business/2026/09/10/european-central-bank-raises-interest-rates-a-quarter-point-to-quell-energy-fueled-inflation/",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://www.wsls.com/business/2026/09/10/european-central-bank-raises-interest-rates-a-quarter-point-to-quell-energy-fueled-inflation/",
+            "caption": "ECB President Christine Lagarde announces the September 10, 2026 rate decision",
+            "source": "Associated Press",
+            "thumbnail": "https://res.cloudinary.com/graham-media-group/image/upload/q_auto,d_https%3A%3A%3Amedia.wsls.com%3Atheme%3Aimages%3Aplaceholder-16x9-wsls.png,c_lfill,w_5481,h_3654,f_auto/media/gmg/VJDOFX6VHBDTRED52IWPGUKZAQ.jpg"
           }
         ],
         "lastUpdated": "2026-09-10T17:46:26.000Z"

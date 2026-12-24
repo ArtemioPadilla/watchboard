@@ -508,6 +508,19 @@ describe('sections of a file served in English: each text in the page language o
     expect(bare).not.toMatch(/No vamos/);
   });
 
+  it('who is who: the shared office in Spanish, the note under it, and a closed topic says so (plan 2.5)', async () => {
+    const { loadOffices } = await import('../../src/lib/ontology/offices-node');
+    const { officeRole } = await import('../../src/lib/ontology/offices');
+    const PoliticalGrid = (await import('../../src/components/static/PoliticalGrid.astro')).default;
+    const role = officeRole(loadOffices().get('benjamin netanyahu')!);
+    const political = [{ name: 'Benjamin Netanyahu', role, note: 'A note that nobody translated', initial: 'N', avatar: 'il-gov' }];
+    const es = clean(await container.renderToString(PoliticalGrid, { props: { political, locale: 'es', english: true, closed: true } }));
+    expect(es).toMatch(/<div class="pol-role">Primer ministro de Israel \(/);
+    expect(es).toMatch(/<p class="pol-note" lang="en">A note that nobody translated<\/p>/);
+    expect(es).toMatch(/con el cargo que tenía en esta historia/);
+    expect(clean(await container.renderToString(PoliticalGrid, { props: { political, locale: 'en' } }))).not.toMatch(/pol-closed/);
+  });
+
   it('every casualty and economy row carries its date, highlighted once old on an open topic (plan 0.3)', async () => {
     const old = { id: 'civilians', category: 'Civilians', killed: '10', injured: '5', source: 'OHCHR', tier: 1, contested: 'no', note: '', lastUpdated: '2026-03-04' };
     const CasualtyTable = (await import('../../src/components/static/CasualtyTable.astro')).default;

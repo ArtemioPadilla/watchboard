@@ -6,14 +6,41 @@ import type { FlatEvent } from './timeline-utils';
  */
 export const LATEST_EVENTS_LIMIT = 20;
 
+const words = (title: string): Set<string> => new Set(title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().match(/[a-z]{4,}|\d[\d,.]*/g) ?? []);
+
+/** Two titles of one day or the next that tell the same: most words of the shorter one, and no figure that disagrees. */
+function sameStory(a: Set<string>, b: Set<string>): boolean {
+  const figures = (s: Set<string>) => [...s].filter((w) => /^\d/.test(w));
+  const [fa, fb] = [figures(a), figures(b)];
+  if (fa.length && fb.length && !fa.some((f) => b.has(f))) return false;
+  const shared = [...a].filter((w) => b.has(w)).length;
+  return shared >= 3 && shared / Math.min(a.size, b.size) >= 0.6;
+}
+
 /**
- * The newest `limit` events, newest first. The sort is the one LatestEvents
- * runs (stable, by `resolvedDate` descending), so for any day with at most
- * `limit` events the widget shows exactly what it showed with the full list.
+ * The events without the ones told twice: an agent files a fact in the day's
+ * file and again, shorter, in the topic's history. The day's stays (it comes
+ * last in a topic's events and has the sources).
  */
-export function selectLatestEvents(events: FlatEvent[], limit = LATEST_EVENTS_LIMIT): FlatEvent[] {
-  return events
-    .slice()
+export function withoutRepeats(events: readonly FlatEvent[]): FlatEvent[] {
+  const kept = new Map<string, { ev: FlatEvent; words: Set<string> }[]>();
+  const next = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+  const dropped = new Set<FlatEvent>();
+  for (const ev of events) {
+    const own = words(ev.title);
+    for (const day of [ev.resolvedDate, next(ev.resolvedDate, -1), next(ev.resolvedDate, 1)]) {
+      const list = kept.get(day);
+      const at = list?.findIndex((k) => sameStory(k.words, own)) ?? -1;
+      if (at >= 0) { dropped.add(list![at].ev); list!.splice(at, 1); }
+    }
+    kept.set(ev.resolvedDate, [...(kept.get(ev.resolvedDate) ?? []), { ev, words: own }]);
+  }
+  return events.filter((ev) => !dropped.has(ev));
+}
+
+/** The newest `limit` events, newest first (a stable sort, by `resolvedDate` descending). */
+export function selectLatestEvents(events: readonly FlatEvent[], limit = LATEST_EVENTS_LIMIT): FlatEvent[] {
+  return withoutRepeats(events)
     .sort((a, b) => b.resolvedDate.localeCompare(a.resolvedDate))
     .slice(0, limit);
 }

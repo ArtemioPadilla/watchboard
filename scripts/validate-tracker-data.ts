@@ -6,6 +6,7 @@
  *   tsx scripts/validate-tracker-data.ts             # JSON syntax + Zod schemas
  *   tsx scripts/validate-tracker-data.ts --syntax    # JSON syntax only (fast)
  *   tsx scripts/validate-tracker-data.ts --json      # machine-readable output
+ *   tsx scripts/validate-tracker-data.ts --dates     # only the two checks of dates below
  *
  * Exit code:
  *   0 — all data files valid
@@ -25,6 +26,18 @@
  * images (`thumbnailProblem` in src/lib/media-utils.ts) — surfaces already drop
  * them, so they are reported once per tracker for whoever cleans the data —
  * and "Days since" KPIs without a `dayCounter` (`frozenDayCountKpis`).
+ *
+ * Dates (plan 1.5): an event filed under an era whose years are not its own is
+ * an error when another era has them (`fix-event-lint.ts` moves it, nightly
+ * and after each breaking update) and a warning when none has; so is, as a
+ * warning, a fact two topics tell with two dates (`scripts/lib/date-conflicts.ts`),
+ * until someone reads the pair: fix the wrong date, or add the pair to
+ * `scripts/lib/date-pairs-read.json`.
+ * "Who is who" (`whoIssues`): a role over 80 characters or a second row for
+ * the same person is an error; a person with one office here and another
+ * there, or one the register or the dated statements contradict, is a
+ * warning, because it lasts until the nightly settles every topic at once
+ * (scripts/settle-political.ts) and must not hold back a deploy.
  *
  * Duplicate event IDs: an event's page and OG image live at
  * /{tracker}/events/{date}-{kebab(id)}, so two events whose IDs kebab to the
@@ -49,13 +62,21 @@ import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
 import { strayDataFiles } from './lib/stray-data-files.js';
+import { dateConflicts, pairKey, type DatedEvent } from './lib/date-conflicts.js';
+import { erasOutOfOrder, strayEvents, type Era } from './lib/timeline-eras.js';
+import { partitionYear } from '../src/lib/timeline-utils.js';
+import datePairsRead from './lib/date-pairs-read.json';
 import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.js';
+import { disagreements, officeRegister, whoProblems, type OfficeRegister, type WhoRow } from '../src/lib/ontology/offices.js';
+import { readOffices } from '../src/lib/ontology/offices-node.js';
+import { politicalStatuses } from '../src/lib/ontology/statements-node.js';
+import { topicOpen } from '../src/lib/page-frame.js';
 import { undeclaredCategories, similarCategoryColors, MIN_CATEGORY_COLOR_DISTANCE, type MapCategoryDef } from '../src/lib/map-style.js';
 
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color';
+  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era' | 'who';
   line?: number;
   field?: string;
   message: string;
@@ -64,7 +85,7 @@ type Issue = {
 type Warning = {
   tracker: string;
   file: string;
-  kind: 'thumbnail' | 'day-counter' | 'category';
+  kind: 'thumbnail' | 'day-counter' | 'category' | 'date' | 'who';
   count: number;
   message: string;
 };
@@ -298,10 +319,71 @@ function readSimilarColorIssues(slug: string, trackerDir: string): Issue[] {
   }
 }
 
+/** Events filed under an era of other years: an error when another era has theirs, else a warning. */
+export function eraIssues(slug: string, file: string, timeline: readonly Era[]): { issues: Issue[]; warnings: Warning[] } {
+  const strays = strayEvents(timeline);
+  const issues = strays.filter((s) => s.to !== undefined).map((s): Issue => ({
+    tracker: slug, file, kind: 'era', field: s.id,
+    message: `"${s.id}" (${s.year}) is under "${timeline[s.era].era}" and belongs in "${timeline[s.to!].era}". Fix: npx tsx scripts/fix-event-lint.ts --tracker ${slug}`,
+  }));
+  const lost = strays.filter((s) => s.to === undefined);
+  const warnings: Warning[] = lost.length ? [{
+    tracker: slug, file, kind: 'date', count: lost.length,
+    message: `${lost.length} event(s) outside the years of every era (first: "${lost[0].id}", ${lost[0].year}, under "${timeline[lost[0].era].era}"): widen the era's name or give them one.`,
+  }] : [];
+  for (const [i, j] of erasOutOfOrder(timeline)) {
+    warnings.push({ tracker: slug, file, kind: 'date', count: 1, message: `Era "${timeline[j].era}" comes after "${timeline[i].era}", which begins later.` });
+  }
+  return { issues, warnings };
+}
+
+export interface WhoTopic { slug: string; open: boolean; rows: WhoRow[] }
+
+/** Problems of every topic's "Who is who", and people whose office differs from topic to topic. */
+export function whoIssues(topics: readonly WhoTopic[], register: OfficeRegister, contradicted: (slug: string) => string[] = () => []): { issues: Issue[]; warnings: Warning[] } {
+  const issues: Issue[] = [];
+  const warnings: Warning[] = [];
+  const file = (slug: string) => `trackers/${slug}/data/political.json`;
+  for (const t of topics) {
+    const found = whoProblems(t.rows, { open: t.open, register });
+    for (const p of found.filter((x) => x.level === 'error')) issues.push({ tracker: t.slug, file: file(t.slug), kind: 'who', field: p.id, message: `${p.message}. Fix: npx tsx scripts/settle-political.ts --tracker ${t.slug}` });
+    const warn = [...found.filter((x) => x.level === 'warning').map((x) => x.message), ...(t.open ? contradicted(t.slug) : [])];
+    if (warn.length) warnings.push({ tracker: t.slug, file: file(t.slug), kind: 'who', count: warn.length, message: `${warn.length} office(s) out of date: ${warn.slice(0, 3).join('; ')}` });
+  }
+  const spread = disagreements(topics.filter((t) => t.open).flatMap((t) => t.rows.map((r) => ({ topic: t.slug, name: r.name, role: r.role }))), register);
+  for (const d of spread) {
+    warnings.push({ tracker: d.roles[0].topic, file: file(d.roles[0].topic), kind: 'who', count: d.roles.length, message: `${d.name} has different offices: ${d.roles.map((r) => `${r.topic}: "${r.role}"`).join(' · ')}. Add the person to ontology/statements/offices.json` });
+  }
+  return { issues, warnings };
+}
+
+/** One warning per fact two topics tell with two dates and nobody has read (date-conflicts.ts). */
+export function dateWarnings(events: readonly (DatedEvent & { file: string })[], read: ReadonlySet<string> = new Set(datePairsRead.pairs)): Warning[] {
+  const files = new Map(events.map((e) => [`${e.tracker}/${e.id}`, e.file]));
+  return dateConflicts(events, read).map(({ a, b, days }) => ({
+    tracker: a.tracker, file: files.get(`${a.tracker}/${a.id}`)!, kind: 'date' as const, count: 1,
+    message: `The same fact with two dates, ${days} days apart? ${a.tracker} ${a.year} "${a.title}" and ${b.tracker} ${b.year} "${b.title}". Fix the wrong one, or add "${pairKey(a, b)}" to scripts/lib/date-pairs-read.json.`,
+  }));
+}
+
+function readWhoTopics(trackersDir: string, slugs: readonly string[], today: string): WhoTopic[] {
+  return slugs.flatMap((slug) => {
+    try {
+      const rows = JSON.parse(fs.readFileSync(path.join(trackersDir, slug, 'data', 'political.json'), 'utf8'));
+      const cfg = JSON.parse(fs.readFileSync(path.join(trackersDir, slug, 'tracker.json'), 'utf8'));
+      if (!Array.isArray(rows)) return [];
+      return [{ slug, open: topicOpen(cfg, today), rows: rows.filter((r) => typeof r?.name === 'string' && typeof r?.role === 'string') }];
+    } catch {
+      return []; // unreadable files are reported by visit()
+    }
+  });
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   const syntaxOnly = args.has('--syntax') || args.has('--syntax-only');
   const jsonOutput = args.has('--json');
+  const datesOnly = args.has('--dates');
 
   const issues: Issue[] = [];
   const warnings: Warning[] = [];
@@ -318,6 +400,7 @@ async function main() {
     .sort();
 
   let filesChecked = 0;
+  const dated: (DatedEvent & { file: string })[] = [];
 
   for (const slug of slugs) {
     const dataDir = path.join(trackersDir, slug, 'data');
@@ -383,6 +466,15 @@ async function main() {
       }
 
       const result = schema.safeParse(parsed.value);
+      if (result.success && base === 'timeline.json') {
+        const eras = parsed.value as Era<DatedEvent>[];
+        const found = eraIssues(slug, relFile, eras);
+        issues.push(...found.issues);
+        warnings.push(...found.warnings);
+        for (const era of eras) for (const e of era.events) dated.push({ tracker: slug, id: e.id, year: e.year, title: e.title, file: relFile });
+      } else if (result.success && rel.startsWith('events' + path.sep)) {
+        for (const e of parsed.value as DatedEvent[]) dated.push({ tracker: slug, id: e.id, year: partitionYear(e.year, base.slice(0, 10)), title: e.title, file: relFile });
+      }
       if (!result.success) {
         for (const err of result.error.issues.slice(0, 5)) {
           issues.push({
@@ -418,12 +510,26 @@ async function main() {
     }
   }
 
+  if (!syntaxOnly) warnings.push(...dateWarnings(dated));
+  if (datesOnly) {
+    issues.splice(0, issues.length, ...issues.filter((i) => i.kind === 'era'));
+    warnings.splice(0, warnings.length, ...warnings.filter((w) => w.kind === 'date'));
+  }
+  if (!syntaxOnly && !datesOnly) {
+    const today = new Date().toISOString().slice(0, 10);
+    const who = whoIssues(readWhoTopics(trackersDir, slugs, today), officeRegister(readOffices()), (slug) =>
+      [...politicalStatuses(slug, process.cwd(), today)].flatMap(([id, st]) =>
+        st.kind === 'former' && st.period.value.type === 'item' ? [`${id}: ${st.period.value.label} holds that office since ${st.period.validFrom}`] : []));
+    issues.push(...who.issues);
+    warnings.push(...who.warnings);
+  }
+
   if (jsonOutput) {
     console.log(JSON.stringify({ ok: issues.length === 0, filesChecked, issues, warnings }, null, 2));
   } else {
     // Warnings go to stdout and never change the exit code.
     for (const w of warnings) {
-      const label = w.kind === 'thumbnail' ? 'THUMBNAIL' : w.kind === 'category' ? 'MAP CATEGORY' : 'DAY COUNTER';
+      const label = { thumbnail: 'THUMBNAIL', category: 'MAP CATEGORY', date: 'DATE', who: 'WHO IS WHO', 'day-counter': 'DAY COUNTER' }[w.kind];
       console.log(`::warning file=${w.file}::${label}: ${w.message}`);
     }
     if (issues.length === 0) {

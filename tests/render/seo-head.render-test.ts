@@ -60,7 +60,7 @@ describe('BaseLayout SEO head', () => {
     expect(metas(ev, 'name="twitter:image"')).toEqual([card]);
     expect(metas(ev, 'property="og:type"')).toEqual(['article']);
     const dash = await layoutAt('/iran-conflict/', { trackerSlug: 'iran-conflict' });
-    expect(metas(dash, 'property="og:image"')).toEqual([`${SITE}/og/iran-conflict.png`]);
+    expect(metas(dash, 'property="og:image"')).toEqual([expect.stringMatching(/\/og\/iran-conflict\.png\?v=\d{8}$/)]);
     expect(metas(dash, 'property="og:type"')).toEqual(['website']);
   });
 

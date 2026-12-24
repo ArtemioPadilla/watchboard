@@ -32,6 +32,9 @@
  *              (`sentenceCase`, with the corpus as evidence of which words
  *              are names). Two topics opened in capitals for days in December
  *              2026: a run copies the style of the headline it replaces.
+ *   era        an event of timeline.json filed under an era whose years are not
+ *              its own → the era that has them (scripts/lib/timeline-eras.ts;
+ *              validate-tracker-data fails on it).
  *   stray      a non-JSON file anywhere under the tracker's `data/` or
  *              `data-<locale>/` (an editor's `2026-12-14.json.new`, a
  *              script an agent left next to the data), or a symbolic link
@@ -59,6 +62,7 @@ import { normalizeUrl } from './lib/event-lint';
 import { readerDigestText } from '../src/lib/digest-text';
 import { cleanEventText } from './lib/internal-text';
 import { strayDataFiles } from './lib/stray-data-files';
+import { moveStrays, type Era } from './lib/timeline-eras';
 import { isAllCaps, loadCaseLexicon, sentenceCase, type CaseLexicon } from './lib/video-caption';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
 
@@ -67,7 +71,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export type FixKind = 'year' | 'thumbnail' | 'digest' | 'stray' | 'internal-text' | 'headline';
+export type FixKind = 'year' | 'thumbnail' | 'digest' | 'stray' | 'internal-text' | 'headline' | 'era';
 
 export interface LintFix {
   kind: FixKind;
@@ -288,6 +292,26 @@ export function planHeadline(text: string, tracker: string, lexicon: () => CaseL
   return { text: out.text, fixes: [{ kind: 'headline', tracker, file: 'meta.json', id: 'heroHeadline', detail: next }], spliced: out.spliced };
 }
 
+/** Events of `timeline.json` in the era of their years; null when all are. */
+export function planEras(text: string, tracker: string): { text: string; fixes: LintFix[]; spliced: boolean } | null {
+  const before = JSON.parse(text) as Era[];
+  const root = parseLocated(text);
+  if (!Array.isArray(before) || root.kind !== 'array') return null;
+  const { timeline, moved } = moveStrays(before);
+  if (!moved.length) return null;
+  const edits: TextEdit[] = [];
+  // An era left with nothing goes too: then the list is written again whole.
+  if (timeline.length === before.length) {
+    timeline.forEach((era, i) => {
+      const node = root.items[i];
+      if (JSON.stringify(era.events) !== JSON.stringify(before[i].events) && node.kind === 'object') edits.push({ ...replaceValue(node, 'events', null)!, text: JSON.stringify(era.events, null, 2).replace(/\n/g, '\n    ') });
+    });
+  }
+  const out = spliceOrStringify(text, edits, timeline);
+  const fixes = moved.map((s): LintFix => ({ kind: 'era', tracker, file: 'timeline.json', id: s.id, detail: `${s.year}: "${before[s.era].era}" → "${before[s.to!].era}"` }));
+  return { text: out.text, fixes, spliced: out.spliced };
+}
+
 export function fixAll(opts: {
   trackersDir: string;
   trackers?: string[];
@@ -330,6 +354,19 @@ export function fixAll(opts: {
         res.fixes.push(...plan.fixes);
         if (!plan.spliced) res.reserialised.push(`${slug}/events/${f}`);
         if (opts.write) writeFileSync(path, plan.text);
+      }
+    }
+    const timelinePath = join(dataDir, 'timeline.json');
+    if (existsSync(timelinePath)) {
+      try {
+        const plan = planEras(readFileSync(timelinePath, 'utf8'), slug);
+        if (plan) {
+          res.fixes.push(...plan.fixes);
+          if (!plan.spliced) res.reserialised.push(`${slug}/timeline.json`);
+          if (opts.write) writeFileSync(timelinePath, plan.text);
+        }
+      } catch (e) {
+        console.warn(`[fix-event-lint] skipping ${slug}/timeline.json: ${(e as Error).message}`);
       }
     }
     const metaPath = join(dataDir, 'meta.json');
@@ -384,14 +421,14 @@ function main(argv: string[]): number {
   const write = !argv.includes('--dry-run');
   const res = fixAll({ trackersDir, trackers, since, thumbnailsSince, write });
   const count = (k: FixKind) => res.fixes.filter((f) => f.kind === k).length;
-  const summary = { year: count('year'), thumbnail: count('thumbnail'), internalText: count('internal-text'), headline: count('headline'), digest: count('digest'), stray: count('stray'), reserialised: res.reserialised };
+  const summary = { year: count('year'), thumbnail: count('thumbnail'), internalText: count('internal-text'), headline: count('headline'), digest: count('digest'), era: count('era'), stray: count('stray'), reserialised: res.reserialised };
   if (argv.includes('--json')) {
     console.log(JSON.stringify({ write, ...summary, fixes: res.fixes }, null, 2));
   } else {
     console.log(
       `[fix-event-lint] ${write ? 'fixed' : 'dry run:'} ${summary.year} imprecise years, ${summary.thumbnail} page-URL thumbnails, ` +
         `${summary.internalText} events with pipeline notes in their text, ` +
-        `${summary.headline} headlines in capitals, ${summary.digest} repeated quiet digests, ${summary.stray} stray files`,
+        `${summary.headline} headlines in capitals, ${summary.digest} repeated quiet digests, ${summary.era} events in another era's years, ${summary.stray} stray files`,
     );
     if (argv.includes('--list')) for (const f of res.fixes) console.log(`  ${f.kind.padEnd(9)} ${f.tracker}/${f.file} ${f.id} — ${f.detail}`);
     if (res.reserialised.length) console.log(`[fix-event-lint] WARNING: ${res.reserialised.length} files re-serialised: ${res.reserialised.slice(0, 5).join(', ')}`);

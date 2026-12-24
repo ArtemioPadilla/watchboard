@@ -186,7 +186,24 @@ const FEATURE_PATTERNS: RegExp[] = [
   // London and Dubai, Reuters traced…"
   /\b(?:a|the) list of\b/,
   /^from [^,]{3,80} to [^,]{3,80},/,
+  // Colour of a long war and commemorations: "Since the start of Russia's
+  // full-scale invasion, more parishioners…", "a monument in Russia is
+  // honoring those killed", "Throughout 2026, …" (alerts panel, 24 Dec 2026).
+  /^(?:since the start of|throughout|in the years? since|desde el inicio de)\b/,
+  /\b(?:monument|commemorat\w+|monumento|conmemora\w*)\b/,
 ];
+
+/**
+ * "The disaster at the plant, which produces high-powered explosives, killed
+ * at least 20": the second line of a thread, that never says which plant
+ * (Kyiv Independent, 23 Dec 2026). It opens pointing at something already
+ * named, and names nobody before its first comma.
+ */
+export function refersBack(headline: string): boolean {
+  const clause = headline.split(/[,.;:]\s/)[0];
+  if (!/^(?:The|This|These|That|Those|It|They|He|She|El|La|Los|Las|Est[aeo]s?|Es[aeo]s?)\s/.test(clause)) return false;
+  return !/\p{Lu}/u.test(clause.replace(/^\S+/, ''));
+}
 
 /** The headline without the outlet suffix ("… - Reuters") and without links. */
 function headlineText(title: string): string {
@@ -235,8 +252,11 @@ export function worthinessSignals(
 ): WorthinessSignals {
   const identity = trackerIdentityWords(tracker);
   const raw = fold(headlineText(title)).trim();
-  const feature = FEATURE_PATTERNS.some((re) => re.test(raw));
+  // "… | Analysis: https://…" says what it is in the part that is cut off.
+  const feature = FEATURE_PATTERNS.some((re) => re.test(raw)) || /\|\s*(?:analysis|opinion)\b/i.test(title);
   const text = raw
+    // "the war takes a toll on society" counts nobody
+    .replace(/\btak(?:es?|en|ing) (?:a|its|their) (?:\w+ )?toll\b/g, ' ')
     // "won't" is not "won"
     .replace(/\b(won|don|can|isn|aren|wasn|weren|doesn|didn)['’]t\b/g, ' ')
     // designators: F-16, S-400, Covid-19

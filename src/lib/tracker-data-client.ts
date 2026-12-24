@@ -5,18 +5,18 @@
  * rejects rather than resolving to nothing: a loader must show the failure
  * instead of "Loading…" forever (docs/silent-failure-patterns.md).
  */
-import type { TrackerDataPayload } from './tracker-data-payload';
+import { withEvents, type TrackerDataPayload, type TrackerDataView } from './tracker-data-payload';
 
 type FetchLike = (url: string) => Promise<Pick<Response, 'ok' | 'status' | 'json'>>;
 
-const inflight = new Map<string, Promise<TrackerDataPayload>>();
+const inflight = new Map<string, Promise<TrackerDataView>>();
 
-export function fetchTrackerData(url: string, fetchImpl: FetchLike = (u) => fetch(u)): Promise<TrackerDataPayload> {
+export function fetchTrackerData(url: string, fetchImpl: FetchLike = (u) => fetch(u)): Promise<TrackerDataView> {
   const cached = inflight.get(url);
   if (cached) return cached;
   const request = fetchImpl(url).then(async (res) => {
     if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-    return (await res.json()) as TrackerDataPayload;
+    return withEvents((await res.json()) as TrackerDataPayload);
   });
   inflight.set(url, request);
   request.catch(() => {

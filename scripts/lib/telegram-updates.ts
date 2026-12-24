@@ -18,9 +18,11 @@
  * ops chat by the caller-supplied `alert` (scripts/ci/ops-alert.sh).
  *
  * What a post says (2026-12 communications review, finding 11-12): the
- * tracker's short name, the update, the event's sources with their tier from
- * the fixed table, at most two KPIs that the update is about or that moved
- * this week (with their as-of date; none rather than unrelated ones), and a
+ * tracker's short name, the event as it was filed (its title and the first
+ * lines of its text, see eventText; the digest's summary only when no event is
+ * known), the event's sources with their tier from
+ * the fixed table, at most two KPIs the update is about (with their as-of
+ * date; none rather than unrelated ones), and a
  * link to the event page when the event is known and its page is live. Over
  * the per-run limit, updates go in order of relevance, then source tier, tracker
  * activity and recency (see updatePriority).
@@ -105,8 +107,6 @@ export const LEGACY_SUMMARY_CUT = 200;
 export const SUMMARY_LIMIT = 400;
 /** At most this many KPIs per post. */
 export const MAX_KPIS = 2;
-/** A KPI "moved recently" when updated with a non-zero structured delta within this many days. */
-export const KPI_RECENT_DAYS = 7;
 /** A KPI last verified longer ago than this is not shown under today's news (2026-12 audit). */
 export const KPI_MAX_AGE_DAYS = 30;
 /** An event belongs to an update when filed within this many days before the digest date. */
@@ -140,6 +140,7 @@ export interface EventLike {
   id?: string;
   year?: string;
   title?: string;
+  detail?: string;
   status?: string;
   sources?: EventSourceLike[];
   /** Date of the daily partition the event is filed in (YYYY-MM-DD). */
@@ -513,6 +514,44 @@ export function bestRecordedEvent(summary: string, events: EventLike[], exclude:
   return best.e;
 }
 
+/** Whether a summary is about the event: two words of it in the title or the text (topic words aside). */
+export function summaryIsAbout(summary: string, e: EventLike, exclude: ReadonlySet<string>): boolean {
+  const own = contentWords(`${e.title ?? ''} ${e.detail ?? ''}`, exclude);
+  return [...contentWords(summary, exclude)].filter((w) => own.has(w)).length >= 2;
+}
+
+/**
+ * What the English post says of a known event: the event as it was filed, not
+ * the note the scan left on the way. The note spoke of an Iranian chemist over
+ * a link about tankers (24 Dec 2026), and called unverified what the page
+ * attributes to the Finnish air force: the page is written after reading the
+ * sources, the note from the first post seen. The text alone when it opens
+ * with what the title says, else the title and then the text.
+ */
+export function eventText(e: Pick<EventLike, 'title' | 'detail'>): string {
+  const title = (e.title ?? '').replace(/\s+/g, ' ').trim();
+  const detail = (e.detail ?? '').replace(/\s+/g, ' ').trim();
+  if (!detail) return title;
+  const head = contentWords(title);
+  const lead = contentWords(clipAtWord(detail, 300));
+  const told = head.size > 0 && [...head].filter((w) => lead.has(w)).length / head.size >= 0.6;
+  return clipAtWord(told ? detail : `${title.replace(/[.\s]+$/, '')}. ${detail}`, SUMMARY_LIMIT);
+}
+
+/**
+ * The text of an update: the event's (eventText) when the note tells the same
+ * fact or another one altogether; the note's when it adds something to an
+ * event we already had ("the US urged the release of" somebody whose event is
+ * his going to hospital), since the page opens with what was known before.
+ */
+export function updateText(summary: string, event: EventLike | null, about: boolean): string {
+  if (!event?.title) return summary;
+  const own = contentWords(`${event.title} ${clipAtWord(event.detail ?? '', 300)}`);
+  const said = [...contentWords(summary)];
+  const shared = said.filter((w) => own.has(w)).length;
+  return about && shared / Math.max(1, said.length) < 0.5 ? summary : eventText(event);
+}
+
 /** The date the event page is built under (src/lib/data.ts completes partial years from the partition). */
 export function eventPageDate(e: EventLike): string | null {
   const year = (e.year ?? '').trim();
@@ -662,10 +701,9 @@ const COUNTER_LABEL = /^\s*days?\s+(since|of|in)\b/i;
 const kpiLabel = (label: string) => label.replace(/\s*\(as of [^)]*\)/gi, '').trim() || label.trim();
 
 /**
- * At most MAX_KPIS KPIs: first those the update is about (kpiMatch, the
- * strongest first), then those updated within
- * KPI_RECENT_DAYS with a non-zero structured delta (newest first). Nothing
- * else: a population KPI under a story about an attack is noise. A KPI not
+ * At most MAX_KPIS KPIs the update is about (kpiMatch, the strongest first).
+ * Nothing else: until 24 Dec 2026 a KPI that had moved in the week filled the
+ * place, and Brazil's population stood under a story about its cabinet. A KPI not
  * re-verified within KPI_MAX_AGE_DAYS (or never dated) is left out: a figure
  * from August under today's news reads as today's. KPIs with a
  * `dayCounter`, or labelled as a day counter, are skipped (their stored value
@@ -676,18 +714,14 @@ export function relevantKpis(
 ): KpiLike[] {
   const exclude = topicWords(t);
   const words = contentWords(text, exclude);
-  const recentCutoff = now.getTime() - KPI_RECENT_DAYS * DAY_MS;
   const staleCutoff = now.getTime() - KPI_MAX_AGE_DAYS * DAY_MS;
   const rows = (t.kpis || []).filter((k) => k?.label && k?.value && !k.dayCounter && !COUNTER_LABEL.test(k.label)).map((k, i) => {
     const shared = kpiMatch(k, words, exclude);
     const updated = k.lastUpdated ? Date.parse(k.lastUpdated.length === 10 ? `${k.lastUpdated}T00:00:00Z` : k.lastUpdated) : NaN;
-    const moved = Number.isFinite(updated) && updated >= recentCutoff && updated <= now.getTime() + DAY_MS
-      && typeof k.deltaDetail?.value === 'number' && k.deltaDetail.value !== 0;
-    return { k, i, shared, moved, updated: Number.isFinite(updated) ? updated : 0 };
+    return { k, i, shared, updated: Number.isFinite(updated) ? updated : 0 };
   }).filter((r) => r.updated >= staleCutoff);
   const matched = rows.filter((r) => r.shared > 0).sort((a, b) => b.shared - a.shared || b.updated - a.updated || a.i - b.i);
-  const moved = rows.filter((r) => r.shared === 0 && r.moved).sort((a, b) => b.updated - a.updated || a.i - b.i);
-  return [...matched, ...moved].slice(0, MAX_KPIS).map((r) => r.k);
+  return matched.slice(0, MAX_KPIS).map((r) => r.k);
 }
 
 /** "Dec 14", or "Dec 14, 2025" outside the current year. */
@@ -919,12 +953,14 @@ export function formatUpdateMessage(
   const src = event ? sourceLine(event) : null;
   if (src) context.push(src);
   if (event?.status === 'unverified') context.push("Marked unverified: below Watchboard's sourcing bar so far.");
-  const kpis = relevantKpis(`${update.summary} ${event?.title ?? ''}`, tracker, now);
+  const about = !event || summaryIsAbout(update.summary, event, topicWords(tracker));
+  const text = updateText(update.summary, event, about);
+  const kpis = relevantKpis(`${about ? update.summary : ''} ${event?.title ?? ''}`, tracker, now);
   for (const k of kpis) context.push(kpiLine(k, now));
   const lines = [
     `${emoji} <b>${escapeHtml(clipAtWord(displayName(tracker), 60))}</b> · tracker update`,
     '',
-    escapeHtml(clipAtWord(update.summary, SUMMARY_LIMIT)),
+    escapeHtml(clipAtWord(text, SUMMARY_LIMIT)),
     '',
     ...(context.length ? [...context.map(escapeHtml), ''] : []),
     // URLs as before (raw "&" between UTM parameters, which Telegram accepts):
@@ -1056,7 +1092,8 @@ export function formatRoundupMessage(items: RoundupItem[], lang: ChannelLang = '
   for (const it of items.slice(0, ROUNDUP_MAX_ITEMS)) {
     const emoji = DOMAIN_EMOJI[it.tracker.domain ?? ''] ?? DEFAULT_EMOJI;
     const name = es ? displayNameEs(it.tracker) : displayName(it.tracker);
-    const summary = es ? (it.update.summaryEs ?? '') : it.update.summary;
+    const event = es ? null : eventForUpdate(it.update, it.tracker)?.event ?? null;
+    const summary = es ? (it.update.summaryEs ?? '') : event?.title || it.update.summary;
     const line = `• ${emoji} <b>${escapeHtml(clipAtSpace(name, 40))}</b>: ${escapeHtml(clipAtWord(summary, 220))} <a href="${it.link}">→</a>`;
     const next = [header, '', ...lines, line].join('\n') + '\n' + footer(items.length - lines.length - 1);
     if (visibleLength(next) > MESSAGE_LIMIT || next.length > MESSAGE_LIMIT * 2) break;
@@ -1263,7 +1300,13 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
   // translation of ours, no English text.
   const updates = trackers
     .flatMap((t) => hourlyUpdatesFor(t, started, Math.max(UPDATE_WINDOW_HOURS, ROUNDUP_WINDOW_HOURS)))
-    .filter((u) => lang === 'en' || !!u.summaryEs);
+    // Nor a summary of something else than the event it would link.
+    .filter((u) => {
+      if (lang === 'en') return true;
+      const t = bySlug.get(u.tracker)!;
+      const event = eventForUpdate(u, t)?.event;
+      return !!u.summaryEs && (!event || summaryIsAbout(u.summary, event, topicWords(t)));
+    });
   const postedRecently = recentlyPosted(sentLog, started);
   const activity = new Map<string, number>();
   const priority = (u: HourlyUpdate) => {

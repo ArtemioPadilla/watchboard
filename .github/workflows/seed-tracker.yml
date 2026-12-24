@@ -168,7 +168,7 @@ jobs:
             **timeline.json** (array of TimelineEra objects — see TimelineEraSchema):
             - Each era: { id, label, range, events: [...] }
             - Organize into chronological eras covering the FULL timeline from startDate to present
-            - Each event in an era: { id, year (display label like "Sep 26, 2014" or "Mar 2015"), title, type (from tracker's eventTypes), detail (2-3 sentences with specifics), sources: [{name, url, tier}] }
+            - Each event in an era: { id, year (display label like "Sep 26, 2014" or "Mar 2015"; the day whenever the source gives it, never a bare year for an event since 2000; always within the years in its era's name), title, type (from tracker's eventTypes), detail (2-3 sentences with specifics), sources: [{name, url, tier}] }
             - Aim for backfillTargets.timeline TOTAL events distributed across eras
             - Cover ALL major milestones — legal decisions, investigations, discoveries, political changes
             - **SOURCE URL POLICY (powers thumbnail enrichment):**
@@ -195,8 +195,10 @@ jobs:
             - resolution: current status (e.g., "Under investigation", "Debunked by GIEI", "Pending trial")
 
             **political.json** (array of PolItem objects — see PolItemSchema):
-            - Each item: { id, name, role, avatar (from tracker's politicalAvatars), initial, quote?, quoteSource? }
-            - Cover key political actors across ALL sides and factions
+            - Each item: { id, name, role, note?, avatar (from tracker's politicalAvatars), initial, quote?, quoteSource? }
+            - One item per person. `role` is an office and its years, at most 80 characters ("President of France
+              (1981–1995)"), never a list of news; `note`, at most 240, says who they are in this topic
+            - Cover key political actors across ALL sides and factions, with both sides among the first six
             - `quote` only with words you read on a page, copied exactly in the page's own language, with
               quoteSource: { name: outlet, url: that page, date: "YYYY-MM-DD" they were said, tier }. A script
               opens the page and drops a quote it does not print. No such page: leave both out
@@ -331,6 +333,21 @@ jobs:
             echo "valid=true" >> $GITHUB_OUTPUT
             echo "All JSON files have valid syntax"
           fi
+
+      - name: Put each event in the era of its years
+        # fix-event-lint.ts moves an event filed under an era of other years:
+        # validate-tracker-data fails on one, and with it the deploy.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/fix-event-lint.ts --tracker "$TRACKER_SLUG"
+      - name: Settle who is who
+        # One row per person, a role of at most 80 characters that is an office
+        # and not a news log, and the register's office for the people several
+        # topics share (scripts/settle-political.ts, no model). Before Zod.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx tsx scripts/settle-political.ts --base HEAD --tracker "$TRACKER_SLUG"
 
       - name: Check quotations, curves and claim sources against their page
         # Kept only if the page each one links says it (scripts/settle-evidence.ts).

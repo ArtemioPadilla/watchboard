@@ -46,6 +46,8 @@ export interface TrackerConfig {
   /** Topic vocabulary ids (ontology/topics.json). */
   topics?: string[];
   series?: string;
+  /** The topic is paused: no news for weeks, not updated until there is. */
+  frozen?: { since: string; reason: string };
 }
 
 export interface KpiItem {
@@ -104,6 +106,10 @@ export interface TimelineEvent {
    */
   typeId?: string;
   detail: string;
+  /** "unverified": below the sourcing bar, as the event's page says. */
+  status?: string;
+  confidence?: string;
+  confidenceReason?: string;
   sources: Array<{ name: string; tier: number; url?: string; pole?: string }>;
   media?: Array<{ type: string; url: string; caption?: string; source?: string }>;
 }
@@ -297,7 +303,28 @@ export function createStore(repoRoot: string, onParseError?: ParseErrorReporter)
     });
   }
 
-  function loadTrackerEvents(slug: string, limit: number = DEFAULT_EVENT_LIMIT): TimelineEvent[] {
+  /**
+   * The events of timeline.json, the last era first: what a topic had before
+   * its daily files, dated by a year or a month as often as by a day. Until
+   * 24 Dec 2026 no tool saw them, and a topic told by years had no event.
+   */
+  function loadTimelineEvents(slug: string): TimelineEvent[] {
+    return loadArray<{ events?: TimelineEvent[] }>(slug, "timeline.json")
+      .flatMap((era) => (Array.isArray(era?.events) ? era.events : []))
+      .reverse()
+      .map((evt) => (typeIdOf ? { ...evt, typeId: typeIdOf(evt.type) } : evt));
+  }
+
+  function countEvents(slug: string): number {
+    return listEventPartitions(slug).reduce((n, p) => n + readPartition(p).length, 0) + loadTimelineEvents(slug).length;
+  }
+
+  function loadTrackerEvents(slug: string, limit: number = DEFAULT_EVENT_LIMIT, offset = 0): TimelineEvent[] {
+    const events = collectEvents(slug, offset + limit);
+    return events.slice(offset);
+  }
+
+  function collectEvents(slug: string, limit: number): TimelineEvent[] {
     const events: TimelineEvent[] = [];
     for (const p of listEventPartitions(slug)) {
       for (const evt of readPartition(p)) {
@@ -305,7 +332,7 @@ export function createStore(repoRoot: string, onParseError?: ParseErrorReporter)
         events.push(evt);
       }
     }
-    return events;
+    return [...events, ...loadTimelineEvents(slug).slice(0, limit - events.length)];
   }
 
   function countEventDays(slug: string): number {
@@ -343,6 +370,14 @@ export function createStore(repoRoot: string, onParseError?: ParseErrorReporter)
           results.push({ ...evt, tracker: p.tracker });
           if (results.length >= limit) return results;
         }
+      }
+    }
+    // Then the ones known by year or month, which no day orders.
+    for (const slug of slugs) {
+      for (const evt of loadTimelineEvents(slug)) {
+        if (![evt.title, evt.detail, evt.type].some((s) => typeof s === "string" && s.toLowerCase().includes(needle))) continue;
+        results.push({ ...evt, tracker: slug });
+        if (results.length >= limit) return results;
       }
     }
     return results;
@@ -405,6 +440,7 @@ export function createStore(repoRoot: string, onParseError?: ParseErrorReporter)
     loadTrackerMeta,
     loadTrackerEvents,
     countEventDays,
+    countEvents,
     searchEvents,
     loadActivityIndex,
     getLastUpdated,
@@ -480,6 +516,11 @@ export function boundedList<T>(
   if (text.length <= limit) return text;
   // Only reachable when the envelope alone exceeds the limit.
   return JSON.stringify({ error: "Response too large to return.", total, returned: 0, truncated: true });
+}
+
+/** `paused` and why, as the topic's page says it. */
+export function pausedOf(t: TrackerConfig): { paused: boolean; pausedSince?: string; pausedReason?: string } {
+  return t.frozen ? { paused: true, pausedSince: t.frozen.since, pausedReason: t.frozen.reason?.replace(/^Prune:\s*/, "") } : { paused: false };
 }
 
 /** Serialise a single object, refusing (as valid JSON) rather than cutting it mid-way. */

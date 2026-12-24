@@ -16,7 +16,13 @@ describe('pin-intro.yml', () => {
     expect(wf).toContain('DRY_RUN: ${{ inputs.dry_run }}');
     expect(wf).toContain('if [ "$DRY_RUN" = "false" ]; then');
     expect(wf).toContain('npx tsx scripts/pin-intro.ts --dry-run');
-    expect(wf.split('run: |')[1]).not.toContain('${{');
+    for (const run of wf.split('run: |').slice(1)) expect(run.split(/\n      - /)[0]).not.toContain('${{');
+  });
+
+  it('sets the description of the group only when asked to, and never by default', () => {
+    expect(wf).toMatch(/what:\n(\s+[^\n]+\n)*?\s+default: intro\n/);
+    expect(wf).toContain("if: inputs.what == 'description'");
+    expect(wf).toContain('npx tsx scripts/channel-description.ts --dry-run');
   });
 
   it('gets the public channels; the ops chat id only to refuse it', () => {

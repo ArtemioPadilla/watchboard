@@ -47,7 +47,8 @@ export function partitionYear(year: string, fileDay: string): string {
 
 /**
  * Resolve a human-readable date string to "YYYY-MM-DD".
- * Supports: "Mar 1" (assumes current year), "Sep 26, 2014", "2026-03-01".
+ * Supports: "Mar 1" (assumes current year), "Sep 26, 2014", "2026-03-01", and
+ * days in a row by the first ("Jun 11–24, 2026", "Aug 27–Sep 1, 2026").
  */
 export function resolveEventDate(yearField: string): string | null {
   const months: Record<string, string> = {
@@ -56,7 +57,7 @@ export function resolveEventDate(yearField: string): string | null {
   };
 
   // Try "Mon DD, YYYY" format (e.g., "Sep 26, 2014", "Mar 1, 2026")
-  const monthDayYear = yearField.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),?\s+(\d{4})/i);
+  const monthDayYear = yearField.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})(?:\s*[–-]\s*(?:[A-Z][a-z]{2}\s+)?\d{1,2})?,?\s+(\d{4})/i);
   if (monthDayYear) {
     const m = months[monthDayYear[1].toLowerCase()];
     const d = monthDayYear[2].padStart(2, '0');

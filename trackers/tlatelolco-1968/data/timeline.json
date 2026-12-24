@@ -177,35 +177,6 @@
         ],
         "confidence": "high",
         "lastUpdated": "2026-03-19"
-      },
-      {
-        "id": "rally-planned-oct-2",
-        "year": "1968-10-01",
-        "title": "CNH Announces Rally at Tlatelolco for October 2",
-        "type": "protest",
-        "detail": "The CNH announces a peaceful rally at Plaza de las Tres Culturas in Tlatelolco for the evening of October 2, 1968. The location — a public housing complex with a large central plaza — is chosen for its accessibility. Student leaders later state they had no advance warning of government plans to use lethal force, though intelligence reports show the DFS was monitoring all CNH communications.",
-        "sources": [
-          {
-            "name": "CNH public announcement, October 1, 1968",
-            "tier": 1
-          },
-          {
-            "name": "DFS surveillance files, later declassified",
-            "tier": 1
-          }
-        ],
-        "confidence": "high",
-        "lastUpdated": "2026-03-19",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Claudia_Sheinbaum",
-            "source": "Wikipedia / Claudia Sheinbaum",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Claudia_Sheinbaum_in_2025_%283x4_cropped%29.jpg/330px-Claudia_Sheinbaum_in_2025_%283x4_cropped%29.jpg",
-            "suspect": true,
-            "suspectReason": "wikimedia-mismatch: article \"Claudia Sheinbaum\" shares too little with the event (0%)"
-          }
-        ]
       }
     ]
   },
@@ -364,6 +335,35 @@
     "era": "Immediate Aftermath & Coverup (October–December 1968)",
     "events": [
       {
+        "id": "rally-planned-oct-2",
+        "year": "1968-10-01",
+        "title": "CNH Announces Rally at Tlatelolco for October 2",
+        "type": "protest",
+        "detail": "The CNH announces a peaceful rally at Plaza de las Tres Culturas in Tlatelolco for the evening of October 2, 1968. The location — a public housing complex with a large central plaza — is chosen for its accessibility. Student leaders later state they had no advance warning of government plans to use lethal force, though intelligence reports show the DFS was monitoring all CNH communications.",
+        "sources": [
+          {
+            "name": "CNH public announcement, October 1, 1968",
+            "tier": 1
+          },
+          {
+            "name": "DFS surveillance files, later declassified",
+            "tier": 1
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-03-19",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Claudia_Sheinbaum",
+            "source": "Wikipedia / Claudia Sheinbaum",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Claudia_Sheinbaum_in_2025_%283x4_cropped%29.jpg/330px-Claudia_Sheinbaum_in_2025_%283x4_cropped%29.jpg",
+            "suspect": true,
+            "suspectReason": "wikimedia-mismatch: article \"Claudia Sheinbaum\" shares too little with the event (0%)"
+          }
+        ]
+      },
+      {
         "id": "govt-claims-provocation",
         "year": "1968-10-03",
         "title": "Government Claims Students Fired First — Press Blackout",
@@ -437,7 +437,12 @@
         ],
         "confidence": "high",
         "lastUpdated": "2026-03-19"
-      },
+      }
+    ]
+  },
+  {
+    "era": "Impunity & Suppressed Memory (1969–1993)",
+    "events": [
       {
         "id": "poniatowska-interviews",
         "year": "1969-01-01",
@@ -456,12 +461,7 @@
         ],
         "confidence": "high",
         "lastUpdated": "2026-03-19"
-      }
-    ]
-  },
-  {
-    "era": "Impunity & Suppressed Memory (1969–1993)",
-    "events": [
+      },
       {
         "id": "echeverria-president-1970",
         "year": "1970-12-01",
@@ -611,25 +611,6 @@
         ]
       },
       {
-        "id": "agn-opens-dfs-files-2002",
-        "year": "2002-01-01",
-        "title": "Mexico Opens DFS Secret Police Files at AGN",
-        "type": "investigation",
-        "detail": "Under President Vicente Fox's government, the Archivo General de la Nación (AGN) begins releasing files from the Dirección Federal de Seguridad (DFS — the Mexican secret police). The files reveal systematic surveillance of students and political activists in 1968, intelligence sharing with the CIA, and internal documents confirming the scale of the operation at Tlatelolco. The Galería 1 collection at AGN becomes a critical resource for researchers.",
-        "sources": [
-          {
-            "name": "AGN press release, January 2002",
-            "tier": 1
-          },
-          {
-            "name": "Animal Político investigation, 2014",
-            "tier": 2
-          }
-        ],
-        "confidence": "high",
-        "lastUpdated": "2026-03-19"
-      },
-      {
         "id": "fox-creates-femospp-2001",
         "year": "2001-11-27",
         "title": "Fox Creates FEMOSPP Special Prosecutor for 1968",
@@ -655,6 +636,44 @@
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/L%27ex%C3%A8rcit_al_carrer_30_de_juliol.jpg/330px-L%27ex%C3%A8rcit_al_carrer_30_de_juliol.jpg"
           }
         ]
+      },
+      {
+        "id": "agn-opens-dfs-files-2002",
+        "year": "2002-01-01",
+        "title": "Mexico Opens DFS Secret Police Files at AGN",
+        "type": "investigation",
+        "detail": "Under President Vicente Fox's government, the Archivo General de la Nación (AGN) begins releasing files from the Dirección Federal de Seguridad (DFS — the Mexican secret police). The files reveal systematic surveillance of students and political activists in 1968, intelligence sharing with the CIA, and internal documents confirming the scale of the operation at Tlatelolco. The Galería 1 collection at AGN becomes a critical resource for researchers.",
+        "sources": [
+          {
+            "name": "AGN press release, January 2002",
+            "tier": 1
+          },
+          {
+            "name": "Animal Político investigation, 2014",
+            "tier": 2
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-03-19"
+      },
+      {
+        "id": "femospp-report-leaked-2006",
+        "year": "2006-02-26",
+        "title": "FEMOSPP Report Leaked — Names Díaz Ordaz, Echeverría for Genocide",
+        "type": "investigation",
+        "detail": "A draft of the FEMOSPP's final report is leaked to the National Security Archive and published online before the official release. The 800-page report concludes that the massacres of 1968 (Tlatelolco) and 1971 (Halconazo) constitute genocide and crimes against humanity. It names President Díaz Ordaz and Interior Secretary Echeverría as primarily responsible for Tlatelolco, and Echeverría as primarily responsible for the Halconazo. The official final report, subsequently released, is shorter and less explicit, prompting accusations of political interference.",
+        "sources": [
+          {
+            "name": "FEMOSPP draft report, leaked February 2006 via National Security Archive",
+            "tier": 1
+          },
+          {
+            "name": "Kate Doyle, National Security Archive, February 2006",
+            "tier": 3
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-03-19"
       },
       {
         "id": "echeverria-arrested-2006",
@@ -693,24 +712,39 @@
         ]
       },
       {
-        "id": "femospp-report-leaked-2006",
-        "year": "2006-02-26",
-        "title": "FEMOSPP Report Leaked — Names Díaz Ordaz, Echeverría for Genocide",
+        "id": "memorial-inauguration-2007",
+        "year": "2007-10-02",
+        "title": "Memorial Permanent Exhibition Opens at Tlatelolco",
         "type": "investigation",
-        "detail": "A draft of the FEMOSPP's final report is leaked to the National Security Archive and published online before the official release. The 800-page report concludes that the massacres of 1968 (Tlatelolco) and 1971 (Halconazo) constitute genocide and crimes against humanity. It names President Díaz Ordaz and Interior Secretary Echeverría as primarily responsible for Tlatelolco, and Echeverría as primarily responsible for the Halconazo. The official final report, subsequently released, is shorter and less explicit, prompting accusations of political interference.",
+        "detail": "A permanent memorial exhibition opens at the Centro Cultural Universitario Tlatelolco, operated by UNAM, on the 39th anniversary of the massacre. The exhibition — '68 — includes thousands of photographs, documents, audiovisuals, and testimonies from survivors. The site becomes a major human rights education center and draws tens of thousands of visitors each year.",
         "sources": [
           {
-            "name": "FEMOSPP draft report, leaked February 2006 via National Security Archive",
+            "name": "UNAM / Centro Cultural Tlatelolco press release, October 2007",
             "tier": 1
           },
           {
-            "name": "Kate Doyle, National Security Archive, February 2006",
-            "tier": 3
+            "name": "La Jornada, October 3, 2007",
+            "tier": 2
           }
         ],
         "confidence": "high",
-        "lastUpdated": "2026-03-19"
-      },
+        "lastUpdated": "2026-03-19",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)",
+            "source": "Wikipedia / National Museum of Anthropology (Mexico)",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Musee_National_Anthropologie-Entree.jpg/330px-Musee_National_Anthropologie-Entree.jpg",
+            "suspect": true,
+            "suspectReason": "wikimedia-mismatch: article \"National Museum of Anthropology (Mexico)\" shares too little with the event (0%)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "era": "Memory, Justice & Legacy (2009–2026)",
+    "events": [
       {
         "id": "echeverria-charges-dismissed-2009",
         "year": "2009-03-26",
@@ -740,40 +774,6 @@
             "url": "https://en.wikipedia.org/wiki/Luis_Echeverr%C3%ADa",
             "source": "Wikipedia / Luis Echeverr%C3%ADa",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Luis_Echeverr%C3%ADa_CAC_CC_001_18_13_0000_1280_%28cropped%29.jpg/330px-Luis_Echeverr%C3%ADa_CAC_CC_001_18_13_0000_1280_%28cropped%29.jpg"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "era": "Memory, Justice & Legacy (2009–2026)",
-    "events": [
-      {
-        "id": "memorial-inauguration-2007",
-        "year": "2007-10-02",
-        "title": "Memorial Permanent Exhibition Opens at Tlatelolco",
-        "type": "investigation",
-        "detail": "A permanent memorial exhibition opens at the Centro Cultural Universitario Tlatelolco, operated by UNAM, on the 39th anniversary of the massacre. The exhibition — '68 — includes thousands of photographs, documents, audiovisuals, and testimonies from survivors. The site becomes a major human rights education center and draws tens of thousands of visitors each year.",
-        "sources": [
-          {
-            "name": "UNAM / Centro Cultural Tlatelolco press release, October 2007",
-            "tier": 1
-          },
-          {
-            "name": "La Jornada, October 3, 2007",
-            "tier": 2
-          }
-        ],
-        "confidence": "high",
-        "lastUpdated": "2026-03-19",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/National_Museum_of_Anthropology_(Mexico)",
-            "source": "Wikipedia / National Museum of Anthropology (Mexico)",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Musee_National_Anthropologie-Entree.jpg/330px-Musee_National_Anthropologie-Entree.jpg",
-            "suspect": true,
-            "suspectReason": "wikimedia-mismatch: article \"National Museum of Anthropology (Mexico)\" shares too little with the event (0%)"
           }
         ]
       },

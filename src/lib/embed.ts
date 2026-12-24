@@ -11,6 +11,8 @@
  * Pure: no I/O. Safe to import from Astro pages and from browser scripts.
  */
 
+import { KPI_AS_OF_DAYS } from './kpi-freshness';
+
 /** Production origin, used in the snippet people paste on other sites. */
 export const EMBED_SITE_URL = 'https://watchboard.dev';
 
@@ -34,32 +36,22 @@ export interface EmbedOptions {
 }
 
 /**
- * Freshness thresholds, in hours since `meta.lastUpdated`. The widget computes
- * the badge again in the reader's browser with the same numbers, because the
- * page is static: a badge computed only at build time says "Up to date" for as long
- * as the site goes without a rebuild (it once went 16 days).
+ * Days after which a figure on the card is old: the ones of the topic's page
+ * (kpi-freshness.ts). The badge measures the oldest figure the card shows, not
+ * the last time the topic was touched: it said "Up to date" in green over a
+ * death toll checked three months before (Iran, 24 Dec 2026). Past it there is
+ * no badge and the dates of the figures turn amber. The card computes it again
+ * in the reader's browser, because the page is static.
  */
-export const EMBED_FRESH_HOURS = 24;
-export const EMBED_RECENT_HOURS = 168;
+export const EMBED_FRESH_DAYS = KPI_AS_OF_DAYS;
 
-export type EmbedFreshness = 'fresh' | 'recent' | 'stale';
-
-export function embedFreshness(updatedAt: string, now: Date = new Date()): EmbedFreshness {
-  const t = Date.parse(updatedAt);
-  if (Number.isNaN(t)) return 'stale';
-  const hours = (now.getTime() - t) / 3_600_000;
-  if (hours <= EMBED_FRESH_HOURS) return 'fresh';
-  if (hours <= EMBED_RECENT_HOURS) return 'recent';
-  return 'stale';
+export function embedIsFresh(oldestFigure: string, now: Date = new Date()): boolean {
+  const t = Date.parse(oldestFigure);
+  return !Number.isNaN(t) && now.getTime() - t <= (EMBED_FRESH_DAYS + 1) * 86_400_000;
 }
 
-/** Badge text per state and language. Index order matches the inline script in the widget. */
-export const EMBED_FRESHNESS_LABELS: Readonly<Record<EmbedLang, Readonly<Record<EmbedFreshness, string>>>> = {
-  en: { fresh: 'Up to date', recent: 'Recent', stale: 'Out of date' },
-  es: { fresh: 'Al día', recent: 'Reciente', stale: 'Desactualizado' },
-  fr: { fresh: 'À jour', recent: 'Récent', stale: 'Pas à jour' },
-  pt: { fresh: 'Em dia', recent: 'Recente', stale: 'Desatualizado' },
-};
+/** The badge, per language. Read by the inline script in the widget too. */
+export const EMBED_FRESH_LABEL: Readonly<Record<EmbedLang, string>> = { en: 'Up to date', es: 'Al día', fr: 'À jour', pt: 'Em dia' };
 
 function escapeAttr(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

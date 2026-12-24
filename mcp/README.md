@@ -72,7 +72,7 @@ If no repository is found — or `WATCHBOARD_ROOT` points somewhere without trac
 |------|-----------|-------------|
 | `list_trackers` | `domain?`, `status?` (`active`\|`archived`), `sort?` (`name`\|`lastUpdated`\|`activity`) | Trackers with slugs, domains, status, last update and activity index |
 | `get_tracker_summary` | `slug` | Headline, day count, KPI and claim counts, latest digest |
-| `get_tracker_events` | `slug`, `limit?` (1-100, default 20) | Recent events, newest first, with sources and media links |
+| `get_tracker_events` | `slug`, `limit?` (1-100, default 20), `offset?` | Events, newest first, with sources, media links and `status: "unverified"` when they are below the sourcing bar; the ones known only by month or year come last |
 | `get_breaking_news` | `limit?` (1-50, default 10), `digestsPerTracker?` (0-20, default 3) | Active trackers flagged breaking, most recently updated first, with their latest breaking digests |
 | `search_events` | `query`, `tracker?`, `limit?` (1-100, default 20) | Keyword search over titles, details and types, newest first across all trackers |
 | `get_tracker_kpis` | `slug` | Structured KPI data: casualty counts, economic indicators, metrics |

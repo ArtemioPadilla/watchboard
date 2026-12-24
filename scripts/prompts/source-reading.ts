@@ -33,6 +33,18 @@ export const INTERNAL_TEXT_RULE = [
   'unverified rule reads. Leave out a detail you do not have instead of explaining why you do not have it. A check moves any such note.',
 ].join('\n');
 
+/** What a row of political.json is; scripts/settle-political.ts enforces it (src/lib/ontology/offices.ts). */
+export const WHO_RULE = [
+  'WHO IS WHO (political.json): one row per person, never a second row for somebody already listed.',
+  '- `role`: the office and its years, at most 80 characters: "Prime Minister of Israel (since Dec 2026)", "Former Foreign Minister of Sweden (2024–Dec 2026)".',
+  '  It is not a news log: no dated headlines, no "Day N", no quotations. What the person did goes in an event.',
+  '- `note` (optional, at most 240 characters): who they are in this topic, in one or two plain clauses that will still be true next month.',
+  '- Many people share one office across topics (ontology/statements/offices.json) and a script puts it back if you reword it. When a page of tier 1-2',
+  '  says that somebody took or left an office, write the new `role` in the form above and add `roleSource`: { "name": "<outlet>", "url": "<that page>", "date": "<YYYY-MM-DD>" }.',
+  '  A president, prime minister or chancellor goes in the `statements` of your report instead.',
+  '- When a topic has two sides, both are among the first six rows, and a quotation from one side calls for one from the other.',
+].join('\n');
+
 /** What the site shows of a quotation, a curve or a claim (src/lib/evidence.ts), and what scripts/settle-evidence.ts checks. */
 export const EVIDENCE_RULE = [
   'QUOTES, CURVES AND CLAIMS (a script opens each page you name and drops what it does not say; the site never shows them without a source):',
@@ -60,6 +72,8 @@ export function renderAct(): string {
     INTERNAL_TEXT_RULE,
     '',
     EVIDENCE_RULE,
+    '',
+    WHO_RULE,
   ].join('\n');
 }
 
@@ -177,6 +191,8 @@ export function renderNightly(retry: readonly FailedSource[], unverified: readon
     INTERNAL_TEXT_RULE,
     '',
     EVIDENCE_RULE,
+    '',
+    WHO_RULE,
   ];
   if (retry.length) {
     lines.push(

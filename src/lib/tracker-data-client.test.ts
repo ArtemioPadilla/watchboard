@@ -10,7 +10,7 @@ describe('fetchTrackerData', () => {
   beforeEach(() => resetTrackerDataCache());
 
   it('makes one request per URL however many islands ask', async () => {
-    const fetchImpl = vi.fn(() => okResponse({ events: [] }));
+    const fetchImpl = vi.fn(() => okResponse({ timeline: [] }));
     const [a, b, c] = await Promise.all([
       fetchTrackerData('/api/data/x.json', fetchImpl),
       fetchTrackerData('/api/data/x.json', fetchImpl),
@@ -31,9 +31,9 @@ describe('fetchTrackerData', () => {
   it('does not cache a failure, so the next mount retries', async () => {
     const fetchImpl = vi.fn()
       .mockImplementationOnce(() => Promise.reject(new Error('offline')))
-      .mockImplementationOnce(() => okResponse({ events: [1] }));
+      .mockImplementationOnce(() => okResponse({ timeline: [{ era: 'x', events: [{ id: 'a', year: 'Dec 24, 2026' }] }] }));
     await expect(fetchTrackerData('/api/data/x.json', fetchImpl)).rejects.toThrow('offline');
-    await expect(fetchTrackerData('/api/data/x.json', fetchImpl)).resolves.toEqual({ events: [1] });
+    await expect(fetchTrackerData('/api/data/x.json', fetchImpl)).resolves.toMatchObject({ events: [{ id: 'a', resolvedDate: '2026-12-24' }] });
     expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 });

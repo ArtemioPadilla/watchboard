@@ -128,6 +128,27 @@
         "lastUpdated": "2026-03-20"
       },
       {
+        "id": "chinland-defence-force",
+        "year": "Mar 2021",
+        "title": "Chinland Defence Force Forms in Chin State",
+        "type": "military",
+        "active": false,
+        "detail": "The Chinland Defence Force (CDF) formed rapidly in Chin State in March 2021, becoming one of the earliest armed resistance groups to emerge after the coup. Chin State, bordering India, saw intense fighting as CDF fighters launched ambushes on SAC patrols using improvised weapons and hunting rifles. The existing Chin National Front (CNF) provided support and coordination. The town of Hakha and surrounding townships became active conflict zones throughout 2021.",
+        "sources": [
+          {
+            "name": "Irrawaddy",
+            "tier": 2,
+            "pole": "western"
+          },
+          {
+            "name": "DVB",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "lastUpdated": "2026-03-20"
+      },
+      {
         "id": "nug-formed",
         "year": "Apr 16, 2021",
         "title": "National Unity Government (NUG) Declared",
@@ -232,27 +253,6 @@
             "name": "ACLED",
             "tier": 3,
             "pole": "international"
-          }
-        ],
-        "lastUpdated": "2026-03-20"
-      },
-      {
-        "id": "chinland-defence-force",
-        "year": "Mar 2021",
-        "title": "Chinland Defence Force Forms in Chin State",
-        "type": "military",
-        "active": false,
-        "detail": "The Chinland Defence Force (CDF) formed rapidly in Chin State in March 2021, becoming one of the earliest armed resistance groups to emerge after the coup. Chin State, bordering India, saw intense fighting as CDF fighters launched ambushes on SAC patrols using improvised weapons and hunting rifles. The existing Chin National Front (CNF) provided support and coordination. The town of Hakha and surrounding townships became active conflict zones throughout 2021.",
-        "sources": [
-          {
-            "name": "Irrawaddy",
-            "tier": 2,
-            "pole": "western"
-          },
-          {
-            "name": "DVB",
-            "tier": 2,
-            "pole": "western"
           }
         ],
         "lastUpdated": "2026-03-20"
@@ -632,6 +632,32 @@
         "lastUpdated": "2026-03-20"
       },
       {
+        "id": "aa-rakhine-offensive-nov2023",
+        "year": "Nov 13, 2023",
+        "title": "Arakan Army Launches Rakhine State Offensive",
+        "type": "military",
+        "active": false,
+        "detail": "Exploiting the momentum of Operation 1027, the Arakan Army (AA) launched a simultaneous offensive across Rakhine State on November 13, 2023 — dubbed 'Operation 1027 Phase 2.' Within weeks, AA forces captured multiple towns, police stations, and military bases. The AA's offensive opened a second major front far from northern Shan State, stretching SAC resources across the country. By early 2024, AA had captured most of Rakhine's townships.",
+        "sources": [
+          {
+            "name": "AA/ULA Official",
+            "tier": 1,
+            "pole": "western"
+          },
+          {
+            "name": "Irrawaddy",
+            "tier": 2,
+            "pole": "western"
+          },
+          {
+            "name": "Myanmar Now",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "lastUpdated": "2026-03-20"
+      },
+      {
         "id": "chin-shwe-haw-captured",
         "year": "Nov 2023",
         "title": "MNDAA Captures Chin Shwe Haw Border Town",
@@ -677,32 +703,6 @@
           },
           {
             "name": "RFA",
-            "tier": 2,
-            "pole": "western"
-          }
-        ],
-        "lastUpdated": "2026-03-20"
-      },
-      {
-        "id": "aa-rakhine-offensive-nov2023",
-        "year": "Nov 13, 2023",
-        "title": "Arakan Army Launches Rakhine State Offensive",
-        "type": "military",
-        "active": false,
-        "detail": "Exploiting the momentum of Operation 1027, the Arakan Army (AA) launched a simultaneous offensive across Rakhine State on November 13, 2023 — dubbed 'Operation 1027 Phase 2.' Within weeks, AA forces captured multiple towns, police stations, and military bases. The AA's offensive opened a second major front far from northern Shan State, stretching SAC resources across the country. By early 2024, AA had captured most of Rakhine's townships.",
-        "sources": [
-          {
-            "name": "AA/ULA Official",
-            "tier": 1,
-            "pole": "western"
-          },
-          {
-            "name": "Irrawaddy",
-            "tier": 2,
-            "pole": "western"
-          },
-          {
-            "name": "Myanmar Now",
             "tier": 2,
             "pole": "western"
           }
@@ -786,12 +786,7 @@
           }
         ],
         "lastUpdated": "2026-03-20"
-      }
-    ]
-  },
-  {
-    "era": "Territorial Collapse & Conscription (Apr–Dec 2024)",
-    "events": [
+      },
       {
         "id": "conscription-law-enacted",
         "year": "Feb 10, 2024",
@@ -817,7 +812,12 @@
           }
         ],
         "lastUpdated": "2026-03-20"
-      },
+      }
+    ]
+  },
+  {
+    "era": "Territorial Collapse & Conscription (Apr–Dec 2024)",
+    "events": [
       {
         "id": "myawaddy-siege-apr2024",
         "year": "Apr 11, 2024",
@@ -951,7 +951,7 @@
     ]
   },
   {
-    "era": "Earthquake, Elections & Ongoing War (2025)",
+    "era": "Earthquake, Elections & Ongoing War (2025–2026)",
     "events": [
       {
         "id": "earthquake-mar-2025",

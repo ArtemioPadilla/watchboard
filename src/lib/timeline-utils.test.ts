@@ -16,6 +16,12 @@ describe('resolveEventDate', () => {
       expect(resolveEventDate('Sep 26, 2014')).toBe('2014-09-26');
     });
 
+    it('takes days in a row by the first', () => {
+      expect(resolveEventDate('Jun 11–24, 2026')).toBe('2026-06-11');
+      expect(resolveEventDate('Aug 27-Sep 1, 2026')).toBe('2026-08-27');
+      expect(resolveEventDate('Oct 2025–Mar 2026')).toBeNull();
+    });
+
     it('resolves "Dec 31, 1999" to "1999-12-31"', () => {
       /** TC-timeline-003: resolveEventDate year boundary. Verifies: AC-date-resolve */
       expect(resolveEventDate('Dec 31, 1999')).toBe('1999-12-31');

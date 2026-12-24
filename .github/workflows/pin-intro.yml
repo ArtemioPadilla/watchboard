@@ -21,6 +21,12 @@ on:
         required: false
         default: true
         type: boolean
+      what:
+        description: 'What to do: pin the intros, or set the description of the English Telegram group'
+        required: false
+        default: intro
+        type: choice
+        options: [intro, description]
 
 concurrency:
   group: pin-intro
@@ -42,6 +48,7 @@ jobs:
       - run: npm ci
 
       - name: Post and pin the intros
+        if: inputs.what != 'description'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
@@ -59,4 +66,20 @@ jobs:
             npx tsx scripts/pin-intro.ts
           else
             npx tsx scripts/pin-intro.ts --dry-run
+          fi
+
+      # setChatDescription, from src/lib/channels.ts: the group still said
+      # "dashboards for 51 world events" in December 2026.
+      - name: Set the description of the English Telegram group
+        if: inputs.what == 'description'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "false" ]; then
+            npx tsx scripts/channel-description.ts
+          else
+            npx tsx scripts/channel-description.ts --dry-run
           fi

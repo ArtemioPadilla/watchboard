@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { selectLatestEvents, LATEST_EVENTS_LIMIT } from './latest-events';
+import { selectLatestEvents, LATEST_EVENTS_LIMIT, withoutRepeats } from './latest-events';
 import type { FlatEvent } from './timeline-utils';
 
 function ev(id: string, resolvedDate: string): FlatEvent {
@@ -26,5 +26,19 @@ describe('selectLatestEvents', () => {
     const events = [ev('a', '2026-12-01'), ev('b', '2026-12-07')];
     selectLatestEvents(events);
     expect(events.map(e => e.id)).toEqual(['a', 'b']);
+  });
+});
+
+describe('withoutRepeats', () => {
+  const titled = (id: string, day: string, title: string) => ({ ...ev(id, day), title }) as FlatEvent;
+  it('keeps the last telling of a fact, and two figures as two facts', () => {
+    const list = [
+      titled('taiz-tl', '2026-09-14', 'Government Forces Advance in Western Taiz Amid 86,000 Displaced'),
+      titled('toll-1', '2026-09-14', 'Death Toll Reaches 103 Dead in Flores'),
+      titled('toll-2', '2026-09-15', 'Death Toll Reaches 111 Dead in Flores'),
+      titled('taiz', '2026-09-15', 'Government Forces Advance in Western Taiz After Repelling Houthi Offensive'),
+      titled('later', '2026-09-20', 'Government Forces Advance in Western Taiz Again'),
+    ];
+    expect(withoutRepeats(list).map((e) => e.id)).toEqual(['toll-1', 'toll-2', 'taiz', 'later']);
   });
 });

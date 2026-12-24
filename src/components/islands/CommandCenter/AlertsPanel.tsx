@@ -16,6 +16,7 @@ interface Props {
   onLocate?: (lat: number, lon: number, label: string) => void;
   locale: Locale;
   knownSlugs: Set<string>;
+  topicName?: (slug: string) => string | undefined;
   auditHref: string;
 }
 
@@ -24,9 +25,9 @@ interface Props {
  * decisions from the last 72 h with severity, filters and click-to-fly.
  * Earthquakes tab reads today's USGS M≥4.5 feed through live-source.
  */
-export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, locale, knownSlugs, auditHref }: Props) {
+export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, locale, knownSlugs, topicName, auditHref }: Props) {
   const [filter, setFilter] = useState<AlertFilter>('all');
-  const { entries, generated, status, error } = useAlerts(open);
+  const { entries, hours, generated, status, error } = useAlerts(open);
   const headingRef = useRef<HTMLHeadingElement>(null);
   // Focus the heading on open; give it back to the ⚠ toggle (or whatever
   // opened the panel) on close — A11Y-02.
@@ -68,6 +69,8 @@ export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, 
       )}
       <AlertsList
         entries={entries}
+        hours={hours}
+        topicName={topicName}
         quakes={quakes}
         filter={filter}
         onFilter={setFilter}

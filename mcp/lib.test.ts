@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   boundedList,
+  pausedOf,
   boundedObject,
   createStore,
   filterTrackers,
@@ -215,4 +216,21 @@ test("filterTrackers drops drafts and filters by domain, status and topic", () =
   assert.deepEqual(slugs({ topic: "nuclear-weapons" }), ["a"]);
   assert.deepEqual(slugs({ topic: "armed-conflict", status: "archived" }), ["b"]);
   assert.deepEqual(slugs({ domain: "science", topic: "armed-conflict" }), []);
+});
+
+test("loadTrackerEvents and countEvents include what a topic had before its daily files", () => {
+  const root = mkdtempSync(join(tmpdir(), "wb-mcp-tl-"));
+  const data = join(root, "trackers", "old", "data");
+  mkdirSync(join(data, "events"), { recursive: true });
+  writeFileSync(join(root, "trackers", "old", "tracker.json"), JSON.stringify({ slug: "old", name: "Old", shortName: "Old", status: "active", frozen: { since: "2026-12-15", reason: "Prune: no event in 88 days" } }));
+  const ev = (id: string, year: string, extra = {}) => ({ id, year, title: id, type: "x", detail: "needle", sources: [], ...extra });
+  writeFileSync(join(data, "events", "2026-12-24.json"), JSON.stringify([ev("today", "Dec 24, 2026", { status: "unverified" })]));
+  writeFileSync(join(data, "timeline.json"), JSON.stringify([{ era: "A", events: [ev("first", "1916"), ev("second", "1917")] }]));
+  const store = createStore(root);
+  assert.equal(store.countEvents("old"), 3);
+  assert.deepEqual(store.loadTrackerEvents("old", 10).map((e) => e.id), ["today", "second", "first"]);
+  assert.deepEqual(store.loadTrackerEvents("old", 2, 1).map((e) => e.id), ["second", "first"]);
+  assert.equal(store.loadTrackerEvents("old", 1)[0].status, "unverified");
+  assert.deepEqual(store.searchEvents("needle", undefined, 10).map((e) => e.id), ["today", "second", "first"]);
+  assert.deepEqual(pausedOf(store.loadTrackerConfig("old")!), { paused: true, pausedSince: "2026-12-15", pausedReason: "no event in 88 days" });
 });

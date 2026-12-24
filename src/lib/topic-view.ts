@@ -10,6 +10,7 @@
  * Pure: no I/O. TrackerDashboard.astro and the Topic*.astro blocks draw it.
  */
 import type { KpiItem, Source } from './schemas';
+import { MIN_CHAPTERS } from './chapters';
 import type { NavSection } from './tracker-config';
 import type { FlatEvent } from './timeline-utils';
 import { formatDayMonth, navLabel, type Locale } from '../i18n/translations';
@@ -39,21 +40,25 @@ const NAMES: Record<Locale, Record<TopicSection, string>> = {
 
 export const TOPIC_TEXT = {
   en: {
+    officesThen: 'Each person with the office they held in this story.',
     sections: 'Sections of this page', readMore: 'Read the rest', more: (n: number) => `Show ${n} more`, sources: 'Sources',
     tier: 'tier', doubt: { yes: 'disputed', heavily: 'heavily disputed', partial: 'partly disputed', evolving: 'still changing' }, unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources', asOf: 'Checked', source: 'Source', disputed: 'Disputed figure', why: 'Source and notes', globe: 'Open in 3D', about: 'About this topic',
     fresh: { one: '{n} new to you', many: '{n} new to you', since: 'since {when}', mark: 'New' }, state: { open: 'Ongoing', paused: 'Paused', closed: 'Historical', archived: 'Archived' }, archivedNote: 'This topic is no longer updated.', latestNone: 'Nothing recorded yet.',
   },
   es: {
+    officesThen: 'Cada persona, con el cargo que tenía en esta historia.',
     sections: 'Secciones de esta página', readMore: 'Leer el resto', more: (n: number) => `Ver ${n} más`, sources: 'Fuentes',
     tier: 'nivel', doubt: { yes: 'en disputa', heavily: 'muy disputada', partial: 'disputada en parte', evolving: 'aún cambia' }, unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes', asOf: 'Revisado', source: 'Fuente', disputed: 'Cifra en disputa', why: 'Fuente y notas', globe: 'Abrir en 3D', about: 'Acerca de este tema',
     fresh: { one: '{n} nueva para ti', many: '{n} nuevas para ti', since: 'desde {when}', mark: 'Nueva' }, state: { open: 'En curso', paused: 'En pausa', closed: 'Histórico', archived: 'Archivado' }, archivedNote: 'Este tema ya no se actualiza.', latestNone: 'Todavía no hay nada registrado.',
   },
   fr: {
+    officesThen: 'Chaque personne, avec la fonction qu’elle occupait dans cette histoire.',
     sections: 'Sections de cette page', readMore: 'Lire la suite', more: (n: number) => `Afficher ${n} de plus`, sources: 'Sources',
     tier: 'niveau', doubt: { yes: 'contesté', heavily: 'très contesté', partial: 'contesté en partie', evolving: 'évolue encore' }, unverified: 'Non vérifié', unverifiedTitle: 'Événement majeur sans source de niveau 1-2 ni deux sources indépendantes', asOf: 'Vérifié', source: 'Source', disputed: 'Chiffre contesté', why: 'Source et notes', globe: 'Ouvrir en 3D', about: 'À propos de ce sujet',
     fresh: { one: '{n} nouveauté pour vous', many: '{n} nouveautés pour vous', since: 'depuis {when}', mark: 'Nouveau' }, state: { open: 'En cours', paused: 'En pause', closed: 'Historique', archived: 'Archivé' }, archivedNote: 'Ce sujet n’est plus mis à jour.', latestNone: 'Rien d’enregistré pour l’instant.',
   },
   pt: {
+    officesThen: 'Cada pessoa, com o cargo que tinha nesta história.',
     sections: 'Seções desta página', readMore: 'Ler o resto', more: (n: number) => `Mostrar mais ${n}`, sources: 'Fontes',
     tier: 'nível', doubt: { yes: 'contestado', heavily: 'muito contestado', partial: 'contestado em parte', evolving: 'ainda muda' }, unverified: 'Não verificado', unverifiedTitle: 'Evento de alto impacto sem uma fonte de nível 1-2 nem duas fontes independentes', asOf: 'Verificado', source: 'Fonte', disputed: 'Número contestado', why: 'Fonte e notas', globe: 'Abrir em 3D', about: 'Sobre este tema',
     fresh: { one: '{n} nova para você', many: '{n} novas para você', since: 'desde {when}', mark: 'Nova' }, state: { open: 'Em curso', paused: 'Em pausa', closed: 'Histórico', archived: 'Arquivado' }, archivedNote: 'Este tema não é mais atualizado.', latestNone: 'Ainda não há nada registrado.',
@@ -163,6 +168,17 @@ function publisherOf(sources: LatestRow['sources']): string | undefined {
 }
 
 /**
+ * What a topic's page opens with under its summary: what changed, or the
+ * chapters of its story when it ended, or when none of what it has recorded
+ * carries a day. Two topics with 78 and 107 events said "Nothing recorded yet"
+ * because every one was dated "2026" (24 Dec 2026).
+ */
+export function openingBlock(o: { frame: string; chapters: number; dated: number; recorded: number }): 'contents' | 'latest' | undefined {
+  if (o.chapters >= MIN_CHAPTERS && (o.frame === 'history' || !o.dated)) return 'contents';
+  return o.dated || !o.recorded ? 'latest' : undefined;
+}
+
+/**
  * What changed: the newest events, without the one the headline above already
  * tells. Dates, not "3 hours ago": the page is built once and read for hours.
  */
@@ -258,9 +274,8 @@ export function topicSections(has: Partial<Record<TopicSection, boolean>>, order
 
 /** Rows a long section shows before "Show N more". */
 export const VISIBLE_ROWS = { latest: 5, storylines: 3, figures: 8, casualties: 5, economic: 6, claims: 4, political: 6, military: 5 } as const;
-/** Characters of the opening summary and of a person's role before the rest folds. */
+/** Characters of the opening summary before the rest folds. */
 export const SUMMARY_LEAD = 520;
-export const ROLE_LEAD = 180;
 export const NOTE_LEAD = 220;
 
 /** The first rows, and the rest: never a "show 1 more". */

@@ -74,11 +74,19 @@ export function buildBreakingDigest(opts: {
   };
 }
 
-/** Replaces the same day's breaking digest, or puts the entry first. */
-export function upsertBreakingDigest<T extends { source?: string; date?: string }>(digests: T[], entry: T): T[] {
+/**
+ * Replaces the same day's breaking digest, or puts the entry first. The events
+ * of the ones it replaces stay named in `dayEventIds`: the feed of urgent news
+ * lost five of the six Port Sudan stories of 24 Dec 2026.
+ */
+export function upsertBreakingDigest<T extends { source?: string; date?: string; eventIds?: string[]; dayEventIds?: string[] }>(digests: T[], entry: T): T[] {
   const out = [...digests];
   const i = out.findIndex((d) => d?.source === 'breaking' && d?.date === entry.date);
-  if (i >= 0) out[i] = entry;
+  const before = i >= 0 ? out[i] : undefined;
+  if (before) {
+    const day = [...new Set([...(entry.eventIds ?? []), ...(before.eventIds ?? []), ...(before.dayEventIds ?? [])])];
+    out[i] = day.length > (entry.eventIds?.length ?? 0) ? { ...entry, dayEventIds: day } : entry;
+  }
   else out.unshift(entry);
   return out;
 }

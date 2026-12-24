@@ -407,7 +407,12 @@ export const ClaimSchema = z.object({
 export const PolItemSchema = z.object({
   id: z.string(),
   name: z.string(),
+  /** An office and its years, ≤ ROLE_MAX characters; never a news log (src/lib/ontology/offices.ts). */
   role: z.string(),
+  /** What matters of the person in this topic, ≤ NOTE_MAX characters. */
+  note: z.string().optional(),
+  /** Only on a changed role: the page that reports the change of office. The nightly checks it, updates the register and removes it. */
+  roleSource: z.object({ name: z.string(), url: z.string(), date: z.string() }).optional(),
   avatar: z.string(),
   initial: z.string(),
   /** Literal words, in the language of the page. Shown only with `quoteSource`. */
@@ -440,6 +445,8 @@ export const DigestEntrySchema = z.object({
   provenance: ProvenanceSchema.optional(),
   /** Events the update wrote (breaking digests since 2026-12); the Telegram post links the first one's page. */
   eventIds: z.array(z.string()).optional(),
+  /** Every event the breaking updates of the same day wrote: this digest replaced theirs (rss/breaking.xml). */
+  dayEventIds: z.array(z.string()).optional(),
   /** One-sentence Spanish summary of a breaking digest, for the Spanish Telegram channel (2026-12-15). */
   summaryEs: z.string().optional(),
 });

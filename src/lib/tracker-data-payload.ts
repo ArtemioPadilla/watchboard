@@ -4,6 +4,10 @@
  * page inlines none of this: its islands (map, timeline) fetch it on
  * mount through `tracker-data-client.ts`, which is what keeps the page
  * HTML small (review 2026-12, F-01).
+ *
+ * Only what a map, the chapters or the globe draws, and once: until 24 Dec
+ * 2026 every event came twice (`events` beside `timeline`) with the tables the
+ * page already has in its HTML, 480 KB compressed for sudan-conflict.
  */
 import type { TrackerData } from './data';
 import type { Locale } from '../i18n/translations';
@@ -15,17 +19,9 @@ import type { MapAlsoIn } from './also-in';
 export interface TrackerDataPayload {
   mapPoints: TrackerData['mapPoints'];
   mapLines: TrackerData['mapLines'];
-  events: FlatEvent[];
   timeline: TrackerData['timeline'];
   kpis: TrackerData['kpis'];
   meta: TrackerData['meta'];
-  strikeTargets: TrackerData['strikeTargets'];
-  retaliationData: TrackerData['retaliationData'];
-  assetsData: TrackerData['assetsData'];
-  casualties: TrackerData['casualties'];
-  econ: TrackerData['econ'];
-  claims: TrackerData['claims'];
-  political: TrackerData['political'];
   /**
    * Recent events placed on the map from their titles (event-places.ts):
    * live trackers only, from the English data in every locale.
@@ -43,6 +39,11 @@ export interface TrackerDataPayload {
    */
   englishFallback?: PayloadEnglishFallback;
 }
+
+/** The payload as the islands read it: the events of the chapters in one list, made in the browser (tracker-data-client.ts). */
+export type TrackerDataView = TrackerDataPayload & { events: FlatEvent[] };
+
+export const withEvents = (p: TrackerDataPayload): TrackerDataView => ({ ...p, events: flattenTimelineEvents(p.timeline) });
 
 /** An event of the Spanish payload whose page exists in Spanish too (plan 3.2). */
 export interface PageMark { esPage?: true }
@@ -75,17 +76,9 @@ export function buildTrackerDataPayload(
   const payload: TrackerDataPayload = {
     mapPoints: data.mapPoints,
     mapLines: data.mapLines,
-    events: flattenTimelineEvents(timeline),
     timeline,
     kpis: data.kpis,
     meta: data.meta,
-    strikeTargets: data.strikeTargets,
-    retaliationData: data.retaliationData,
-    assetsData: data.assetsData,
-    casualties: data.casualties,
-    econ: data.econ,
-    claims: data.claims,
-    political: data.political,
   };
   if (opts.eventPlaces?.length) payload.eventPlaces = opts.eventPlaces;
   if (opts.alsoIn && Object.keys(opts.alsoIn).length) payload.alsoIn = opts.alsoIn;

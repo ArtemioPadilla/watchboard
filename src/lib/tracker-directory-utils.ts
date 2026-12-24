@@ -3,6 +3,7 @@
  * Extracted for testability and reuse.
  */
 import { t, tf, type Locale } from '../i18n/translations';
+import { yearLabel } from './chapters';
 
 // ── Types ──
 
@@ -175,7 +176,7 @@ export function buildDateline(tracker: TrackerCardData, locale: Locale): string 
   if (tracker.temporal !== 'historical' && tracker.dayCount <= COUNTED_DAYS) {
     return tf('cc.dayN', locale, { n: tracker.dayCount });
   }
-  const startYear = tracker.startDate.slice(0, 4);
-  const endYear = tracker.endDate ? tracker.endDate.slice(0, 4) : t('cc.present', locale);
+  const startYear = yearLabel(tracker.startDate, locale);
+  const endYear = tracker.endDate ? yearLabel(tracker.endDate, locale) : t('cc.present', locale);
   return startYear === endYear ? startYear : `${startYear}–${endYear}`;
 }

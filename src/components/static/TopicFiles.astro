@@ -1,0 +1,29 @@
+---
+/** What a reader can take from a topic: its figures and events as CSV, and the page to print. Browser side: src/lib/topic-files.ts. */
+import { t, type Locale } from '../../i18n/translations';
+
+interface Props { slug: string; dataUrl: string; locale: Locale }
+const { slug, dataUrl, locale } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+---
+<section class="topic-section topic-files no-print" data-topic-files={dataUrl} data-slug={slug} data-failed={t('files.failed', locale)}>
+  <h2>{t('files.title', locale)}</h2>
+  <p class="topic-files-row">
+    <button type="button" class="wb-pill" data-file="figures">{t('files.figures', locale)}</button>
+    <button type="button" class="wb-pill" data-file="events">{t('files.events', locale)}</button>
+    <button type="button" class="wb-pill" data-file="print">{t('files.print', locale)}</button>
+  </p>
+  <p class="topic-files-note">{t('files.note', locale)} <a href={`${basePath}api/`} hreflang={locale === 'en' ? undefined : 'en'}>{t('files.api', locale)}</a></p>
+  <p role="status" class="topic-files-note"></p>
+</section>
+
+<style>
+  .topic-files-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .topic-files-note { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+  .topic-files-note a { color: inherit; }
+</style>
+<script>
+  import { installTopicFiles } from '../../lib/topic-files';
+  installTopicFiles(document, window);
+</script>

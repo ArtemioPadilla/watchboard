@@ -4,15 +4,15 @@
  * return is checked item by item. The light-scan feed is keyword scoring, not
  * AI: its items say "automated, unverified" and never "AI-generated".
  */
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { disclosureLabel, methodologyUrl } from '../src/lib/ai-disclosure';
 
-const TRACKER = { slug: 'test-tracker', name: 'Test Tracker', status: 'active' };
+const TRACKER = { slug: 'test-tracker', name: 'Test Tracker', shortName: 'Test', status: 'active' };
 const DIGESTS = [
-  { date: '2026-12-07', title: 'Daily update', summary: 'Strikes resumed overnight.', sectionsUpdated: ['timeline'] },
+  { date: '2026-12-07', title: 'Daily update', summary: 'Strikes resumed overnight.', sectionsUpdated: ['kpis'] },
   { date: '2026-12-06', title: 'Breaking update', summary: 'Ceasefire announced.', sectionsUpdated: ['kpis'], source: 'breaking' },
 ];
 
@@ -36,6 +36,9 @@ async function feed(mod: { GET: unknown }, props: unknown = {}): Promise<{ chann
 const description = (item: string) => item.match(/<description>([\s\S]*?)<\/description>/)?.[1] ?? '';
 
 describe('RSS feeds carry the AI label (E6-01)', () => {
+  beforeAll(() => { vi.useFakeTimers({ now: new Date('2026-12-08T12:00:00Z'), toFake: ['Date'] }); });
+  afterAll(() => { vi.useRealTimers(); });
+
   it('/rss.xml: every item and the channel', async () => {
     const { channel, items } = await feed(await import('../src/pages/rss.xml'));
     expect(items).toHaveLength(2);

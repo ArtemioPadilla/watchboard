@@ -39,6 +39,8 @@ export interface ReaderEvents {
   tracker_followed: { tracker_slug: string; following: boolean; /** The map, or the page its button is on. */ from: string };
   view_shared: { path: string };
   citation_copied: { path: string };
+  /** A topic's figures or events as CSV, or its page to print. */
+  topic_file: { tracker_slug: string; kind: string };
   date_saved: { tracker_slug: string };
   term_explained: { term: string };
   /** Once per video and page: `brief-2026-12-24.es`. */

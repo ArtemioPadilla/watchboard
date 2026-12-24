@@ -30,7 +30,7 @@ describe('event places in the dashboard payload', () => {
     const places = en.eventPlaces ?? [];
     expect(places.length).toBeGreaterThan(0);
     expect(places.length).toBeLessThanOrEqual(EVENT_PLACES_MAX);
-    const eventIds = new Set(en.events.map((e) => e.id));
+    const eventIds = new Set(en.timeline.flatMap((era) => era.events.map((e) => e.id)));
     const cutoff = new Date(Date.now() - (EVENT_PLACES_DAYS + 1) * 86_400_000).toISOString().slice(0, 10);
     for (const p of places) {
       expect(eventIds.has(p.id), p.id).toBe(true);

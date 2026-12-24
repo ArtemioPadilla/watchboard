@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildTrackerDataPayload } from './tracker-data-payload';
+import { buildTrackerDataPayload, withEvents } from './tracker-data-payload';
 import type { TrackerData } from './data';
 
 const ev = (id: string) => ({ id, year: 'Dec 1, 2026', title: id, type: 'military', active: false, detail: '', sources: [] });
@@ -13,10 +13,19 @@ const data = (eventIds: string[]): TrackerData => ({
 
 describe('buildTrackerDataPayload spanishPages', () => {
   it('marks the events with a page in Spanish, and touches nothing else', () => {
-    const plain = buildTrackerDataPayload(data([]));
-    const es = buildTrackerDataPayload(data([]), { spanishPages: new Set(['b']) });
+    const plain = withEvents(buildTrackerDataPayload(data([])));
+    const es = withEvents(buildTrackerDataPayload(data([]), { spanishPages: new Set(['b']) }));
     expect(es.events.filter((e) => e.esPage).map((e) => e.id)).toEqual(['b']);
     expect(es.events.map(({ esPage: _, ...e }) => e)).toEqual(plain.events);
+  });
+});
+
+describe('buildTrackerDataPayload weight', () => {
+  it('carries each event once, and none of the tables the page has in its HTML', () => {
+    const p = buildTrackerDataPayload(data([]));
+    expect(JSON.stringify(p).match(/"id":"a"/g)).toHaveLength(1);
+    expect(Object.keys(p).sort()).toEqual(['kpis', 'mapLines', 'mapPoints', 'meta', 'timeline']);
+    expect(withEvents(p).events.map((e) => [e.id, e.resolvedDate])).toEqual([['a', '2026-12-01'], ['b', '2026-12-01']]);
   });
 });
 

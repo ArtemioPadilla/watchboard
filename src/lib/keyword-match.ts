@@ -388,7 +388,7 @@ const CONFLICT_WORDS = new Set([
   'strike', 'strikes', 'struck', 'airstrike', 'airstrikes', 'missile', 'missiles',
   'bomb', 'bombs', 'bombing', 'bombed', 'shelling', 'shelled', 'artillery', 'frontline', 'front',
   'ceasefire', 'truce', 'offensive', 'fighting',
-  'hostage', 'hostages', 'warplanes', 'intercepted', 'downed', 'shootdown',
+  'hostage', 'hostages', 'warplanes', 'intercepted', 'intercepts', 'downed', 'downs', 'shootdown',
   'peacekeepers', 'peacekeeper', 'peacekeeping', 'raid', 'raids', 'besiege', 'besieged', 'occupied',
   'guerra', 'ataque', 'ataques', 'bombardeo', 'bombardeos', 'misil', 'misiles', 'combates',
 ]);
@@ -411,6 +411,10 @@ const GENERAL_KILLED = /\b(?:kill\w*|dead|dies|died|assassinat\w*)\b.*\bgeneral\
 
 /** A death told with the person's age, the form of an obituary. */
 const OBITUARY = /\b(?:dies|died|dead) (?:at|aged) \d{2,3}\b|\b(?:muere|fallece|murio|fallecio)\b.*\ba los \d{2,3} anos\b/;
+
+/** "Muere Fulano, de 'MasterChef'…": a person's death with no violence in the headline. */
+const DEATH_OF_SOMEBODY = /^(?:muere|fallece|murio|fallecio)\s+(?!en\b|al menos\b|un[ao]?\b|\d)/;
+const VIOLENT = /\b(?:asesin\w*|baleado|balazos|tiros|tiroteo|disparos|ataque|atentado|enfrentamiento|bombardeo|emboscada|abatido|explosion)\b/;
 
 /** "13 year old Iranian girl invades pitch to hug favourite player" is no invasion. */
 const PITCH_INVASION = /\binva\w+ (?:the |la )?(?:pitch|field|court|stage|cancha|escenario)\b|\bpitch inva\w+/;
@@ -439,7 +443,7 @@ const DOMESTIC_WORDS = new Set([
  */
 const CIVIL_WORDS = new Set([
   'court', 'judge', 'judges', 'warrant', 'warrants', 'prosecutor', 'prosecutors', 'trial',
-  'indicted', 'convicted', 'sentenced', 'arrests', 'arrested', 'inquiry',
+  'indicted', 'indicts', 'convicted', 'sentenced', 'arrests', 'arrested', 'inquiry', 'murder', 'verdict',
   'protest', 'protests', 'protesters', 'demonstrate', 'demonstrators',
   'corte', 'juez', 'justicia', 'fiscalia', 'protestas',
   'justice', 'judiciaire', 'juge', 'manifestation',
@@ -1089,7 +1093,10 @@ export function routeCandidate(
   // "Muere Daniel Betancourth, de 'MasterChef' y 'La Voz Ecuador', a los 46
   // años" is not news of the country's narco conflict: a death with an age on
   // it waits for the heavy scan when all there is for it is a conflict tracker.
-  const obituary = indices.get(tracker)?.conflictTracker === true && OBITUARY.test(fold(candidate.title).toLowerCase());
+  // With or without the age, unless the topic follows whoever died.
+  const folded = fold(candidate.title).toLowerCase();
+  const obituary = indices.get(tracker)?.conflictTracker === true && (OBITUARY.test(folded) ||
+    (DEATH_OF_SOMEBODY.test(folded) && !VIOLENT.test(folded) && !best.entities?.length));
   if (tracker && substance && best.score >= HIGH_THRESHOLD && !obituary) decision = 'alert';
   else if (tracker && substance && best.score >= MODERATE_THRESHOLD) decision = 'queue';
   const alsoTrackers = decision === 'discard' ? [] : focusTrackersOf(best.entities, tracker, indices, scores);

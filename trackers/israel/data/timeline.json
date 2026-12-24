@@ -236,7 +236,12 @@
           }
         ],
         "lastUpdated": "2026-04-25T00:00:00Z"
-      },
+      }
+    ]
+  },
+  {
+    "era": "Neolithic Revolution & Chalcolithic (~11,500–3,300 BCE)",
+    "events": [
       {
         "id": "natufian_culture_origin",
         "year": "c. 14,500–11,500 BCE",
@@ -258,12 +263,25 @@
           }
         ],
         "lastUpdated": "2026-04-25T00:00:00Z"
-      }
-    ]
-  },
-  {
-    "era": "Neolithic Revolution & Chalcolithic (~11,500–3,300 BCE)",
-    "events": [
+      },
+      {
+        "id": "ppnb_agricultural_revolution",
+        "year": "c. 8,500–6,000 BCE",
+        "title": "Pre-Pottery Neolithic B: Agriculture Spreads Across the Levant",
+        "type": "archaeological",
+        "detail": "The Pre-Pottery Neolithic B (PPNB) represents the consolidation of the agricultural revolution in the Southern Levant. Emmer wheat, einkorn, barley, lentils, peas, and flax were all domesticated, along with goats, sheep, and later cattle and pigs. PPNB villages spread from Jericho and 'Ain Ghazal to the Galilee and Negev, establishing the food-production economy that would support all subsequent Near Eastern civilizations.",
+        "sources": [
+          {
+            "name": "Science (Weiss & Zohary, 2011)",
+            "tier": 1
+          },
+          {
+            "name": "Oxford Journal of Archaeology",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-04-25T00:00:00Z"
+      },
       {
         "id": "jericho_proto_neolithic",
         "year": "c. 8,000 BCE",
@@ -314,24 +332,6 @@
             "name": "University of Texas — 'Ain Ghazal monumental figures (Schmandt-Besserat)",
             "tier": 3,
             "url": "https://sites.utexas.edu/dsb/ain-ghazal/ain-ghazal-monumental-figures-a-stylistic-analysis/"
-          }
-        ],
-        "lastUpdated": "2026-04-25T00:00:00Z"
-      },
-      {
-        "id": "ppnb_agricultural_revolution",
-        "year": "c. 8,500–6,000 BCE",
-        "title": "Pre-Pottery Neolithic B: Agriculture Spreads Across the Levant",
-        "type": "archaeological",
-        "detail": "The Pre-Pottery Neolithic B (PPNB) represents the consolidation of the agricultural revolution in the Southern Levant. Emmer wheat, einkorn, barley, lentils, peas, and flax were all domesticated, along with goats, sheep, and later cattle and pigs. PPNB villages spread from Jericho and 'Ain Ghazal to the Galilee and Negev, establishing the food-production economy that would support all subsequent Near Eastern civilizations.",
-        "sources": [
-          {
-            "name": "Science (Weiss & Zohary, 2011)",
-            "tier": 1
-          },
-          {
-            "name": "Oxford Journal of Archaeology",
-            "tier": 1
           }
         ],
         "lastUpdated": "2026-04-25T00:00:00Z"
@@ -1031,37 +1031,6 @@
           }
         ],
         "lastUpdated": "2026-07-16T16:58:48Z"
-      },
-      {
-        "id": "kiryat_gat_mikveh_2026",
-        "year": "2026",
-        "title": "Second Temple-Era Mikveh Extracted Intact at Kiryat Gat",
-        "type": "archaeological",
-        "detail": "The Israel Antiquities Authority lifted a ~2,000-year-old, 25-tonne ritual bath (mikveh) intact from the Carmei Gat neighborhood of Kiryat Gat using a 300-tonne crane, after a two-week operation. IAA archaeologists say the find indicates a previously unknown Jewish settlement in the area during the Second Temple period; the bath goes to the National Treasures Department and is planned to return as a public display.",
-        "sources": [
-          {
-            "name": "Israel National News",
-            "tier": 3,
-            "url": "https://www.israelnationalnews.com/news/433295",
-            "pole": "middle_eastern"
-          },
-          {
-            "name": "The Jewish Chronicle",
-            "tier": 3,
-            "url": "https://www.thejc.com/news/israel/archaeologists-discover-2-000-year-old-mikveh-in-southern-israel-vuqg5k56",
-            "pole": "western"
-          }
-        ],
-        "media": [
-          {
-            "type": "article",
-            "url": "https://www.israelnationalnews.com/news/433295",
-            "caption": "2,000-year-old mikveh extracted intact at Kiryat Gat",
-            "source": "Israel National News",
-            "thumbnail": "https://www.israelnationalnews.com/news/433295"
-          }
-        ],
-        "lastUpdated": "2026-10-04T18:07:30.000Z"
       }
     ]
   },
@@ -1257,7 +1226,7 @@
       },
       {
         "id": "balfour_declaration",
-        "year": "1917",
+        "year": "Nov 2, 1917",
         "title": "Balfour Declaration: Britain Promises 'National Home' for Jews",
         "type": "political",
         "detail": "British Foreign Secretary Arthur James Balfour wrote to Lord Walter Rothschild on November 2, 1917, stating that 'His Majesty's Government view with favour the establishment in Palestine of a national home for the Jewish people.' The same letter pledged that 'nothing shall be done which may prejudice the civil and religious rights of existing non-Jewish communities in Palestine.' The Declaration, later incorporated into the British Mandate, became the legal cornerstone of Zionist claims to Palestine and is bitterly contested by Palestinians.",
@@ -1301,7 +1270,7 @@
       },
       {
         "id": "un_partition_plan_181",
-        "year": "1947",
+        "year": "Nov 29, 1947",
         "title": "UN Partition Plan (Resolution 181) Proposes Two States",
         "type": "political",
         "detail": "On November 29, 1947, the UN General Assembly adopted Resolution 181 by 33–13–10 votes, proposing the partition of Mandatory Palestine into separate Jewish and Arab states with Jerusalem under international trusteeship. The Zionist leadership (Ben-Gurion) accepted the plan; the Arab Higher Committee and Arab states rejected it. Civil war erupted immediately. The plan was never formally implemented but became the legal reference point for all subsequent two-state solution proposals.",
@@ -1328,7 +1297,7 @@
     "events": [
       {
         "id": "israeli_declaration_independence",
-        "year": "1948",
+        "year": "May 14, 1948",
         "title": "David Ben-Gurion Declares the State of Israel",
         "type": "political",
         "active": true,
@@ -1374,7 +1343,7 @@
       },
       {
         "id": "yom_kippur_war_1973",
-        "year": "1973",
+        "year": "Oct 6, 1973",
         "title": "Yom Kippur War: Egypt and Syria Launch Surprise Attack",
         "type": "military",
         "detail": "On October 6, 1973 — Yom Kippur (Day of Atonement) and Ramadan — Egypt and Syria launched coordinated surprise attacks. Egypt crossed the Suez Canal breaching the Bar Lev Line; Syria overran the Golan Heights. After initial Israeli reverses, a US airlift and Israeli counteroffensives stabilised the front. The war led to the 1973 oil embargo, significant geopolitical shifts, and eventually the Camp David Accords (1978) and Egypt-Israel Peace Treaty (1979).",
@@ -1396,7 +1365,7 @@
       },
       {
         "id": "oslo_accords_1993",
-        "year": "1993",
+        "year": "Sep 13, 1993",
         "title": "Oslo Accords: First Israeli-PLO Peace Framework",
         "type": "political",
         "active": true,
@@ -1424,7 +1393,7 @@
       },
       {
         "id": "rabin_assassination",
-        "year": "1995",
+        "year": "Nov 4, 1995",
         "title": "Assassination of Prime Minister Yitzhak Rabin",
         "type": "political",
         "detail": "Israeli Prime Minister Yitzhak Rabin was assassinated on November 4, 1995, at a peace rally in Tel Aviv's Kings of Israel Square by Yigal Amir, a far-right Israeli who opposed the Oslo peace process. Rabin's death profoundly disrupted the Israeli-Palestinian peace process. Oslo II had been signed just weeks earlier (September 1995). The assassination is widely regarded as a turning point that accelerated the collapse of the peace process and the rise of Israeli political polarisation.",
@@ -1492,7 +1461,7 @@
       },
       {
         "id": "iaa_national_archaeology_database_2025",
-        "year": "2025",
+        "year": "Sep 9, 2025",
         "title": "IAA Launches National Archaeological Database with 3.9 Million Records",
         "type": "archaeological",
         "detail": "The Israel Antiquities Authority launched a publicly accessible National Archaeological Database on September 9, 2025, containing over 3.9 million records, nearly one million artifacts, more than 1.2 million images, and 15,000+ 3D models of sites and finds spanning the full spectrum of Levantine prehistory and history. The database represents the most comprehensive digitisation of archaeological heritage in the region and makes decades of excavation data freely accessible to researchers and the public worldwide.",
@@ -1594,6 +1563,37 @@
           }
         ],
         "lastUpdated": "2026-05-25T14:30:00Z"
+      },
+      {
+        "id": "kiryat_gat_mikveh_2026",
+        "year": "Sep 17, 2026",
+        "title": "Second Temple-Era Mikveh Extracted Intact at Kiryat Gat",
+        "type": "archaeological",
+        "detail": "The Israel Antiquities Authority lifted a ~2,000-year-old, 25-tonne ritual bath (mikveh) intact from the Carmei Gat neighborhood of Kiryat Gat using a 300-tonne crane, after a two-week operation. IAA archaeologists say the find indicates a previously unknown Jewish settlement in the area during the Second Temple period; the bath goes to the National Treasures Department and is planned to return as a public display.",
+        "sources": [
+          {
+            "name": "Israel National News",
+            "tier": 3,
+            "url": "https://www.israelnationalnews.com/news/433295",
+            "pole": "middle_eastern"
+          },
+          {
+            "name": "The Jewish Chronicle",
+            "tier": 3,
+            "url": "https://www.thejc.com/news/israel/archaeologists-discover-2-000-year-old-mikveh-in-southern-israel-vuqg5k56",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://www.israelnationalnews.com/news/433295",
+            "caption": "2,000-year-old mikveh extracted intact at Kiryat Gat",
+            "source": "Israel National News",
+            "thumbnail": "https://www.israelnationalnews.com/news/433295"
+          }
+        ],
+        "lastUpdated": "2026-10-04T18:07:30.000Z"
       }
     ]
   }

@@ -54,11 +54,23 @@ describe('replaySteps', () => {
     expect(steps.map((s) => s.id)).toEqual(['a', 'c']);
   });
 
-  it('keeps the most recent steps when there are too many', () => {
-    const points = Array.from({ length: REPLAY_MAX_STEPS + 5 }, (_, i) => pt(`p${String(i).padStart(2, '0')}`, '2026-12-05'));
-    const steps = replaySteps({ points, lines: [], events: [], window: win });
+  it('goes from the first to the last when there are too many, by the days the map says most about', () => {
+    const points = Array.from({ length: 60 }, (_, i) => pt(`p${String(i).padStart(2, '0')}`, `2026-${String(i / 5 + 1 | 0).padStart(2, '0')}-${String(i % 5 + 10)}`));
+    points.push(pt('x1', '2026-06-13'), pt('x2', '2026-06-13'), pt('x3', '2026-06-13'));
+    const steps = replaySteps({ points, lines: [], events: [], window: { start: '2026-01-01', end: '2026-12-31' } });
     expect(steps).toHaveLength(REPLAY_MAX_STEPS);
-    expect(steps[0].id).toBe('p05');
+    expect([steps[0].id, steps[REPLAY_MAX_STEPS - 1].id]).toEqual(['p00', 'p59']);
+    expect(steps.some((s) => s.day === '2026-06-13')).toBe(true);
+  });
+
+  it('knows the event of an item by its day and a word they share, and tells a day in the topic\'s order', () => {
+    const steps = replaySteps({
+      points: [pt('la-moneda', '2026-12-05', { label: 'La Moneda Palace' }), pt('naval-base', '2026-12-05', { label: 'Valparaíso Naval Base' }), pt('elsewhere', '2026-12-06', { label: 'La Moneda Palace' })],
+      lines: [],
+      events: [{ id: 'dawn', title: 'Navy Seizes Valparaiso', resolvedDate: '2026-12-05' }, { id: 'jets', title: 'Jets Bomb La Moneda', resolvedDate: '2026-12-05' }],
+      window: win,
+    });
+    expect(steps.map((s) => [s.id, s.title])).toEqual([['naval-base', 'Navy Seizes Valparaiso'], ['la-moneda', 'Jets Bomb La Moneda'], ['elsewhere', 'La Moneda Palace']]);
   });
 });
 

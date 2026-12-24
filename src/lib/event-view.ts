@@ -43,7 +43,7 @@ export const EVENT_TEXT = {
     earlier: (n: string) => `Antes en ${n}`, later: (n: string) => `Después en ${n}`, now: 'Este evento',
     where: 'Dónde ocurrió', mapLink: 'Abrirlo en el mapa interactivo', mapAlt: (p: string) => `Mapa de la región con ${p} señalado`,
     more: 'Más sobre', moreAbout: (n: string) => `Más sobre ${n}`, latest: (n: string) => `Lo último en ${n}`, all: (n: string) => `Todos los eventos de ${n}`,
-    follow: (n: string) => `Seguir ${n}`, telegram: 'Canal de Telegram (en inglés)', rss: 'RSS de este tema (en inglés)',
+    follow: (n: string) => `Seguir ${n}`, telegram: 'Canal de Telegram', rss: 'RSS de este tema (en inglés)',
     offices: 'El día de este evento:',
     cite: 'Citar esta página', copy: 'Copiar', copied: 'Copiado', media: 'Imágenes y enlaces', watch: 'Ver el video', read: 'Leer el artículo',
     unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes',

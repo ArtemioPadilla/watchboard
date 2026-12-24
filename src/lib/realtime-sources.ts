@@ -11,7 +11,8 @@ import {
 import { AtpAgent } from '@atproto/api';
 import { observeDates, failedObservation, type SourceObservation } from '../../scripts/lib/source-health';
 
-export interface BlueskyAccount { handle: string; tier: 1 | 2 | 3 }
+/** `lang` when it does not write in English: no short title says it by itself. */
+export interface BlueskyAccount { handle: string; tier: 1 | 2 | 3; lang?: 'es' | 'fr' | 'pt' }
 export interface TelegramChannel { slug: string; tier: 1 | 2 | 3 }
 
 /** Bluesky accounts polled by both scans (public API, no login).
@@ -31,18 +32,18 @@ export const BLUESKY_ACCOUNTS: BlueskyAccount[] = [
   { handle: 'apnews.com',           tier: 2 },
   { handle: 'aljazeera.com',        tier: 2 },
   { handle: 'theintercept.com',     tier: 2 },
-  { handle: 'afp.com',              tier: 2 },
+  { handle: 'afp.com',              tier: 2, lang: 'fr' },
   { handle: 'nytimes.com',          tier: 2 },
   { handle: 'washingtonpost.com',   tier: 2 },
   { handle: 'theguardian.com',      tier: 2 },
   { handle: 'npr.org',              tier: 2 },
   { handle: 'cnn.com',              tier: 2 },
   { handle: 'bloomberg.com',        tier: 2 },
-  { handle: 'france24.com',         tier: 2 },
+  { handle: 'france24.com',         tier: 2, lang: 'fr' },
   { handle: 'euronews.com',         tier: 2 },
-  { handle: 'lemonde.fr',           tier: 2 },
-  { handle: 'elpais.com',           tier: 2 },
-  { handle: 'folha.com',            tier: 2 },
+  { handle: 'lemonde.fr',           tier: 2, lang: 'fr' },
+  { handle: 'elpais.com',           tier: 2, lang: 'es' },
+  { handle: 'folha.com',            tier: 2, lang: 'pt' },
   { handle: 'kyivindependent.com',  tier: 2 },
   { handle: 'thehindu.com',         tier: 2 },
   { handle: 'japantimes.co.jp',     tier: 2 },
@@ -106,7 +107,7 @@ export function blueskyFeedToCandidates(
     const post = item.post;
     const author = post.author?.handle;
     if (author && author.toLowerCase() !== acct.handle.toLowerCase()) { bump(skipped, 'repost'); continue; }
-    const record = (post.record ?? {}) as { text?: string; createdAt?: string };
+    const record = (post.record ?? {}) as { text?: string; createdAt?: string; embed?: { external?: { title?: string } } };
     const text = record.text;
     if (!text) continue;
     const ts = parsePublishedAt(record.createdAt) ?? parsePublishedAt(post.indexedAt);
@@ -114,11 +115,12 @@ export function blueskyFeedToCandidates(
     const stale = checkFreshness(ts, now);
     if (stale || !ts) { bump(skipped, stale ?? 'undated'); continue; }
     const url = `https://bsky.app/profile/${acct.handle}/post/${post.uri.split('/').pop()}`;
+    const articleTitle = record.embed?.external?.title?.trim();
     out.push(normalizeCandidate(
       { title: text.slice(0, 280), url, source: `bsky:${acct.handle}`, timestamp: ts },
       null,
       'bluesky',
-      { sourceTier: acct.tier },
+      { sourceTier: acct.tier, ...(acct.lang ? { language: acct.lang } : {}), ...(articleTitle ? { articleTitle } : {}) },
     ));
   }
   return out;

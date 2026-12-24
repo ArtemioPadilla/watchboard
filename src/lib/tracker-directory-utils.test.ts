@@ -247,6 +247,9 @@ describe('buildDateline', () => {
     });
     expect(buildDateline(tracker, 'en')).toBe('2014\u2013present');
   });
+  it('gives years before our era whole', () => {
+    expect(buildDateline(makeTracker({ temporal: 'historical', startDate: '-3100-01-01', endDate: undefined }), 'en')).toBe('3100 BCE\u2013present');
+  });
   it('counts days for ten years, then gives the years', () => {
     expect(buildDateline(makeTracker({ temporal: 'live', dayCount: 78_214, startDate: '1810-09-16', endDate: undefined }), 'es')).toBe('1810\u2013hoy');
     expect(buildDateline(makeTracker({ temporal: 'live', dayCount: 1764, startDate: '2022-02-24' }), 'es')).toBe('D\u00eda 1764');

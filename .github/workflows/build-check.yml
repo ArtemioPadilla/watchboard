@@ -30,6 +30,7 @@ on:
       - 'package-lock.json'
       - 'scripts/csp-hashes.ts'
       - 'scripts/generate-api.ts'
+      - 'scripts/ci/page-weight.ts'
   workflow_dispatch:
   # PRs are rare here and bot pushes start no workflow, so this went from
   # 2026-10-19 to December without a run. Weekly is enough to keep the sampled
@@ -102,6 +103,11 @@ jobs:
       # skips for want of a dist/; here the step above guarantees one.
       - name: Check the SEO head and sitemap
         run: npx vitest run tests/seo-build.test.ts
+
+      # What each kind of page costs to open, compressed (plan 10.6): over the
+      # limits written in the script, the build is red.
+      - name: Check the weight of the pages
+        run: npx tsx scripts/ci/page-weight.ts dist
 
       # A scheduled run has no PR to turn red in front of anyone.
       - name: Alert the private ops chat on a failed scheduled run
