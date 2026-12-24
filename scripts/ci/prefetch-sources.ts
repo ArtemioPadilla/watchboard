@@ -54,7 +54,7 @@ import { hostOf } from '../../src/lib/source-tiers.js';
 export const MAX_SOURCES = 6;
 const FETCH_TIMEOUT_MS = 10_000;
 const HTML_MAX_BYTES = 800_000;
-const UA = 'Mozilla/5.0 (compatible; WatchboardBot/1.0; +https://watchboard.dev/methodology/)';
+export const UA = 'Mozilla/5.0 (compatible; WatchboardBot/1.0; +https://watchboard.dev/methodology/)';
 
 type Obj = Record<string, unknown>;
 

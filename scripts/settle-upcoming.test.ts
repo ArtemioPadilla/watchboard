@@ -104,3 +104,12 @@ it('the prompt asks what happened on the days that have come', () => {
   expect(over).toContain('2026-12-20 · old');
   expect(renderUpcomingPrompt('x', [], TODAY)).not.toContain('THEIR DAY');
 });
+
+it('the agent is told what is happening now, and which rows a calendar keeps', () => {
+  const text = renderUpcomingPrompt('markets', [row({ id: 'truce', date: '2026-12-21', until: '2026-12-23' }), row()] as never, TODAY);
+  const now = text.split('IT IS HAPPENING NOW')[1];
+  expect(now).toContain('· truce');
+  expect(now).not.toContain('mandate-ends');
+  expect(text).toContain('fomc-<day>');
+  expect(renderUpcomingPrompt('lebanon', [row()] as never, TODAY)).not.toMatch(/HAPPENING NOW|fomc/);
+});
