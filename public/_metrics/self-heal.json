@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T07:49:33.830Z",
+  "updatedAt": "2026-12-24T14:49:20.782Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -19,19 +19,8 @@
       "outcome": "ok"
     }
   ],
-  "problems": {
-    "wf:update-data.yml": {
-      "since": "2026-12-24T03:49:15.085Z",
-      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Validate media URLs\": the job ran out of its time limit (45m0s)"
-    }
-  },
+  "problems": {},
   "resolved": [
-    {
-      "key": "wf:update-data.yml",
-      "since": "2026-12-21T14:38:58.505Z",
-      "at": "2026-12-22T14:49:17.095Z",
-      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Fail when the night's data was held back\": bukele-fund-families-salvadoran-soldiers-haiti-police-consolidate: reports deaths but best source is tier 3 and 1 independent source of tier ≤ 3: needs one tier"
-    },
     {
       "key": "out:heavy-queue",
       "since": "2026-12-20T00:51:42.334Z",
@@ -43,6 +32,12 @@
       "since": "2026-12-23T21:49:27.677Z",
       "at": "2026-12-23T22:49:39.482Z",
       "detail": "Telegram updates (telegram-notify.yml) failing: 1 failed run in a row at \"Fail job if a post failed\": A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted "
+    },
+    {
+      "key": "wf:update-data.yml",
+      "since": "2026-12-24T03:49:15.085Z",
+      "at": "2026-12-24T14:49:20.782Z",
+      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Validate media URLs\": the job ran out of its time limit (45m0s)"
     }
   ],
   "failures": {
