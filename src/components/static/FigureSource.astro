@@ -11,3 +11,7 @@ const s = figureSource(row);
 {s && <Fragment>{!bare && `${t('casualties.source', locale)}: `}{s.url
   ? <Fragment><a class="src-link" href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>{s.site && ` (${s.site})`}</Fragment>
   : <Fragment>{s.name}{!computed && <span data-source-linked="false">{` · ${t('sources.noLink', locale)}`}</span>}</Fragment>}</Fragment>}
+
+<style>
+  .src-link { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--text-secondary); text-underline-offset: 3px; }
+</style>

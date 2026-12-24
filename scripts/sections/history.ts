@@ -81,9 +81,11 @@ export function checkFact(fact: Fact, phrase: string, page: string): Verdict {
     if (found < wanted.length / 2) return no('the page does not give the figures of the fact');
   }
   // The sentence itself has to be about it: a true line of a page on something else proves nothing.
-  if (sharedWords(phrase, `${fact.title} ${fact.detail}`).hit < 2) return no('the sentence is about something else');
+  const told = sharedWords(phrase, `${fact.title} ${fact.detail}`).hit;
+  if (told < 2) return no('the sentence is about something else');
   const share = aboutLabel(fact.title, page);
-  if (share >= 0.5) return { ok: true };
+  // A title of three words ("Bucha Massacre Discovered") may share one with the page that tells it best.
+  if (share >= 0.5 || (share > 0 && told >= 4)) return { ok: true };
   // In another language only the names match, so the day has to.
   const day = resolveEventDate(fact.year);
   return share >= 0.25 && day && /\d.*\d{4}/.test(fact.year) && namesDate(page, day) ? { ok: true } : no('the page is about something else');
