@@ -31,14 +31,14 @@ export function assertRef(root: string, ref: string): void {
 }
 
 /** Event files (partitions and timeline.json) that differ from `ref`, including untracked ones. */
-export function changedEventFiles(root: string, ref: string): string[] {
+export function changedEventFiles(root: string, ref: string, opts: { deleted?: boolean } = {}): string[] {
   assertRef(root, ref);
   const diff = git(root, ['diff', '--name-only', '-z', '--no-renames', ref, '--', 'trackers']);
   if (diff.status !== 0) throw new GitError(`git diff failed: ${diff.stderr.trim()}`);
   const untracked = git(root, ['ls-files', '--others', '--exclude-standard', '-z', '--', 'trackers']);
   if (untracked.status !== 0) throw new GitError(`git ls-files failed: ${untracked.stderr.trim()}`);
   const all = [...diff.stdout.split('\0'), ...untracked.stdout.split('\0')].filter(Boolean);
-  return [...new Set(all)].filter((f) => EVENT_FILE.test(f) && existsSync(join(root, f))).sort();
+  return [...new Set(all)].filter((f) => EVENT_FILE.test(f) && (opts.deleted || existsSync(join(root, f)))).sort();
 }
 
 /** File content at `ref`, or null when the file did not exist there. */
