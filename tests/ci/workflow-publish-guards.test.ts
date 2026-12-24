@@ -9,97 +9,106 @@ describe('daily-video state pushes', () => {
   it('push through push-state.sh (autostash), never a bare pull --rebase loop', () => {
     const src = wf('daily-video.yml');
     expect(src).not.toMatch(/git pull --rebase origin main && git push/);
-    expect((src.match(/bash scripts\/ci\/push-state\.sh/g) ?? []).length).toBeGreaterThanOrEqual(1);
+    expect((src.match(/bash scripts\/ci\/push-state\.sh/g) ?? []).length).toBeGreaterThanOrEqual(3);
   });
 });
 
 // Task 6: the daily video's Telegram post is idempotent (recorded in the same
 // video-post-<date>.json as Bluesky) and is recorded before the state push.
 describe('daily-video Telegram post', () => {
-  const allSteps = () => wf('daily-video.yml').split(/\n\s+- name: /);
+  const jobs = () => {
+    const src = wf('daily-video.yml');
+    const progressAt = src.indexOf('\n  video-progress:\n');
+    expect(progressAt).toBeGreaterThan(0);
+    return { video: src.slice(0, progressAt), progress: src.slice(progressAt) };
+  };
 
   it('daily-video.yml never posts to Telegram with a bare curl', () => {
     const src = wf('daily-video.yml');
     expect(src).not.toMatch(/api\.telegram\.org\/bot[^\n]*\/sendVideo/);
-    // One English post, plus the Spanish channel's (--channel es).
-    expect((src.match(/npx tsx scripts\/telegram-video-post\.ts /g) ?? []).length).toBe(2);
+    // One English post per job, plus the Spanish channel's (--channel es) per job.
+    expect((src.match(/npx tsx scripts\/telegram-video-post\.ts /g) ?? []).length).toBe(4);
     const spanish = src.split('\n').filter((l) => l.includes('--channel es'));
-    expect(spanish).toHaveLength(1);
+    expect(spanish).toHaveLength(2);
   });
 
-  it('posts to Telegram before committing the post record, with the record path', () => {
-    const steps = allSteps();
-    const tgIdx = steps.findIndex(s => s.includes('scripts/telegram-video-post.ts'));
-    const commitIdx = steps.findIndex(s => s.startsWith('Commit social post record\n'));
-    expect(tgIdx).toBeGreaterThan(0);
-    expect(commitIdx).toBeGreaterThan(tgIdx);
-    const tg = steps[tgIdx];
-    expect(tg).toMatch(/\n\s+id: telegram\n/);
-    expect(tg).toMatch(/\n\s+continue-on-error: true\n/);
-    expect(tg).toContain('--record "public/_social/video-post-progress-${DATE}.json"');
-    // ops-alert.sh needs the private chat id for an unknown outcome.
-    expect(tg).toContain('TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
-    expect(steps[commitIdx]).toContain('DO NOT re-run');
-  });
-
-  it('fails loudly: push failure says DO NOT RE-RUN, a Telegram rejection says a re-run is safe', () => {
-    const gate = allSteps().find(s => s.startsWith('Fail job if a state commit/push failed\n'));
-    expect(gate).toBeDefined();
-    expect(gate).toContain('::error::DO NOT RE-RUN — the video is already public.');
-    expect(gate).toMatch(/if \[ "\$\{\{ steps\.telegram\.outcome \}\}" = "failure" \]; then/);
-    expect(gate).toContain('a re-run is safe');
-  });
-
-  it('the Telegram step exposes its exit code as steps.telegram.outputs.rc', () => {
-    const tg = allSteps().find(s => s.includes('scripts/telegram-video-post.ts'))!;
-    expect(tg).toMatch(/--caption-file [^\n]+ \|\| rc=\$\?\n/);
-    expect(tg).toContain('echo "rc=$rc" >> "$GITHUB_OUTPUT"');
-    expect(tg).toMatch(/\n\s+exit \$rc(\n|$)/);
-  });
-
-  // Runs the gate's shell with the step outcomes substituted in.
-  describe('gate advice', () => {
-    const runGate = (o: { telegram: string; rc: string; commit: string }) => {
-      const gate = allSteps().find(s => s.startsWith('Fail job if a state commit/push failed\n'))!;
-      const body = gate.slice(gate.indexOf('run: |\n') + 'run: |\n'.length);
-      const script = body.split('\n').map(l => l.replace(/^ {10}/, '')).join('\n')
-        .replace(/\$\{\{ steps\.(\w+)\.(outcome|outputs\.rc) \}\}/g, (_m, id: string, what: string) => {
-          if (id === 'telegram') return what === 'outcome' ? o.telegram : o.rc;
-          if (id === 'commit_progress_social') return o.commit;
-          return 'success';
-        });
-      // The exit code reaches the script as $TELEGRAM_RC (S-03).
-      const r = spawnSync('bash', ['-c', script], { encoding: 'utf8', env: { ...process.env, TELEGRAM_RC: o.rc } });
-      return { code: r.status, out: r.stdout };
-    };
-    const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
-
-    it('says a re-run is safe only for a rejection with the record on main', () => {
-      const r = runGate({ telegram: 'failure', rc: '1', commit: 'success' });
-      expect(r.code).toBe(1);
-      expect(r.out).toContain('a re-run is safe');
-      expect(r.out).not.toContain('DO NOT RE-RUN');
+  for (const job of ['video', 'progress'] as const) {
+    it(`${job} job posts to Telegram before committing the post record, with the record path`, () => {
+      const steps = jobs()[job].split(/\n\s+- name: /);
+      const tgIdx = steps.findIndex(s => s.includes('scripts/telegram-video-post.ts'));
+      const commitIdx = steps.findIndex(s => s.startsWith('Commit social post record\n'));
+      expect(tgIdx).toBeGreaterThan(0);
+      expect(commitIdx).toBeGreaterThan(tgIdx);
+      const tg = steps[tgIdx];
+      expect(tg).toMatch(/\n\s+id: telegram\n/);
+      expect(tg).toMatch(/\n\s+continue-on-error: true\n/);
+      const rec = job === 'video' ? 'video-post-\\$\\{DATE\\}\\.json' : 'video-post-progress-\\$\\{DATE\\}\\.json';
+      expect(tg).toMatch(new RegExp(`--record "public/_social/${rec}"`));
+      // ops-alert.sh needs the private chat id for an unknown outcome.
+      expect(tg).toContain('TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
+      expect(steps[commitIdx]).toContain('DO NOT re-run');
     });
-    it('a rejection plus a failed record push: one DO NOT RE-RUN, never "re-run is safe"', () => {
-      const r = runGate({ telegram: 'failure', rc: '1', commit: 'failure' });
-      expect(r.code).toBe(1);
-      expect(r.out).not.toContain('a re-run is safe');
-      expect(count(r.out, /DO NOT RE-RUN/g)).toBe(1);
+
+    it(`${job} job fails loudly: push failure says DO NOT RE-RUN, a Telegram rejection says a re-run is safe`, () => {
+      const gate = jobs()[job].split(/\n\s+- name: /).find(s => s.startsWith('Fail job if a state commit/push failed\n'));
+      expect(gate).toBeDefined();
+      expect(gate).toContain('::error::DO NOT RE-RUN — the video is already public.');
+      expect(gate).toMatch(/if \[ "\$\{\{ steps\.telegram\.outcome \}\}" = "failure" \]; then/);
+      expect(gate).toContain('a re-run is safe');
     });
-    it('a non-rejection failure (crash after send, exit 2) says DO NOT RE-RUN even with the record pushed', () => {
-      for (const rc of ['2', '']) {
-        const r = runGate({ telegram: 'failure', rc, commit: 'success' });
+
+    it(`${job} job's Telegram step exposes its exit code as steps.telegram.outputs.rc`, () => {
+      const tg = jobs()[job].split(/\n\s+- name: /).find(s => s.includes('scripts/telegram-video-post.ts'))!;
+      expect(tg).toMatch(/--caption-file [^\n]+ \|\| rc=\$\?\n/);
+      expect(tg).toContain('echo "rc=$rc" >> "$GITHUB_OUTPUT"');
+      expect(tg).toMatch(/\n\s+exit \$rc(\n|$)/);
+    });
+
+    // Runs the gate's shell with the step outcomes substituted in.
+    describe(`${job} job gate advice`, () => {
+      const commitIds = job === 'video' ? ['commit_social', 'commit_video_state'] : ['commit_progress_social'];
+      const runGate = (o: { telegram: string; rc: string; commit: string }) => {
+        const gate = jobs()[job].split(/\n\s+- name: /).find(s => s.startsWith('Fail job if a state commit/push failed\n'))!;
+        const body = gate.slice(gate.indexOf('run: |\n') + 'run: |\n'.length);
+        const script = body.split('\n').map(l => l.replace(/^ {10}/, '')).join('\n')
+          .replace(/\$\{\{ steps\.(\w+)\.(outcome|outputs\.rc) \}\}/g, (_m, id: string, what: string) => {
+            if (id === 'telegram') return what === 'outcome' ? o.telegram : o.rc;
+            if (commitIds.includes(id)) return o.commit;
+            return 'success';
+          });
+        // The exit code reaches the script as $TELEGRAM_RC (S-03).
+        const r = spawnSync('bash', ['-c', script], { encoding: 'utf8', env: { ...process.env, TELEGRAM_RC: o.rc } });
+        return { code: r.status, out: r.stdout };
+      };
+      const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
+
+      it('says a re-run is safe only for a rejection with the record on main', () => {
+        const r = runGate({ telegram: 'failure', rc: '1', commit: 'success' });
+        expect(r.code).toBe(1);
+        expect(r.out).toContain('a re-run is safe');
+        expect(r.out).not.toContain('DO NOT RE-RUN');
+      });
+      it('a rejection plus a failed record push: one DO NOT RE-RUN, never "re-run is safe"', () => {
+        const r = runGate({ telegram: 'failure', rc: '1', commit: 'failure' });
         expect(r.code).toBe(1);
         expect(r.out).not.toContain('a re-run is safe');
         expect(count(r.out, /DO NOT RE-RUN/g)).toBe(1);
-      }
+      });
+      it('a non-rejection failure (crash after send, exit 2) says DO NOT RE-RUN even with the record pushed', () => {
+        for (const rc of ['2', '']) {
+          const r = runGate({ telegram: 'failure', rc, commit: 'success' });
+          expect(r.code).toBe(1);
+          expect(r.out).not.toContain('a re-run is safe');
+          expect(count(r.out, /DO NOT RE-RUN/g)).toBe(1);
+        }
+      });
+      it('all green passes silently', () => {
+        const r = runGate({ telegram: 'success', rc: '0', commit: 'success' });
+        expect(r.code).toBe(0);
+        expect(r.out).toBe('');
+      });
     });
-    it('all green passes silently', () => {
-      const r = runGate({ telegram: 'success', rc: '0', commit: 'success' });
-      expect(r.code).toBe(0);
-      expect(r.out).toBe('');
-    });
-  });
+  }
 });
 
 describe('hourly-scan push', () => {
@@ -293,52 +302,65 @@ describe('tracker-lifecycle: Scout feeds the story queue, which is the only writ
 // narration was written to a remembered ~30 s against a 23.06 s render, so the
 // voice lagged the slides and `amix duration=first` cut its closing line.
 describe('daily-video narration reaches every destination, and fits the picture', () => {
-  const stepWith = (needle: string) =>
-    wf('daily-video.yml').split(/\n\s+- name: /).find((s) => s.includes(needle))!;
+  const jobsOf = () => {
+    const src = wf('daily-video.yml');
+    const progressAt = src.indexOf('\n  video-progress:\n');
+    expect(progressAt).toBeGreaterThan(0);
+    return { video: src.slice(0, progressAt), progress: src.slice(progressAt) };
+  };
+  const stepWith = (job: string, needle: string) =>
+    job.split(/\n\s+- name: /).find((s) => s.includes(needle))!;
   const mixScript = () => readFileSync('video/mix-narration.sh', 'utf8');
 
-  it('sends Telegram the narrated cut when there is one', () => {
-    const tg = stepWith('scripts/telegram-video-post.ts');
-    expect(tg).toMatch(/NARRATED=/);
-    expect(tg).toMatch(/\[ -f "\$NARRATED" \]/);
-  });
+  for (const job of ['video', 'progress'] as const) {
+    it(`${job} job sends Telegram the narrated cut when there is one`, () => {
+      const tg = stepWith(jobsOf()[job], 'scripts/telegram-video-post.ts');
+      expect(tg).toMatch(/NARRATED=/);
+      expect(tg).toMatch(/\[ -f "\$NARRATED" \]/);
+    });
 
-  it('writes the script to the measured render, not a remembered duration', () => {
-    const narrate = stepWith('narrate-elevenlabs.ts --mode');
-    expect(narrate).toMatch(/ffprobe .*format=duration/s);
-    expect((narrate.match(/--video-seconds/g) ?? []).length).toBeGreaterThanOrEqual(1);
-    // English always, Spanish only with a Spanish channel (ES_ON), both
-    // fitted to the picture.
-    const invocations = narrate.split('\n').filter((l) => l.includes('narrate-elevenlabs.ts --mode'));
-    expect(invocations).toHaveLength(2);
-    expect(invocations[0]).toContain('--lang en');
-    expect(invocations[1]).toContain('--lang es');
-    for (const line of invocations) expect(line).toContain('$FIT');
-  });
+    it(`${job} job writes the script to the measured render, not a remembered duration`, () => {
+      const narrate = stepWith(jobsOf()[job], 'narrate-elevenlabs.ts --mode');
+      expect(narrate).toMatch(/ffprobe .*format=duration/s);
+      expect((narrate.match(/--video-seconds/g) ?? []).length).toBeGreaterThanOrEqual(1);
+      // English always, Spanish only with a Spanish channel (ES_ON), both
+      // fitted to the picture.
+      const invocations = narrate.split('\n').filter((l) => l.includes('narrate-elevenlabs.ts --mode'));
+      expect(invocations).toHaveLength(2);
+      expect(invocations[0]).toContain('--lang en');
+      expect(invocations[1]).toContain('--lang es');
+      for (const line of invocations) expect(line).toContain('$FIT');
+    });
 
-  it('starts the voice where the script says, not at frame 0', () => {
-    const narrate = stepWith('narrate-elevenlabs.ts --mode');
-    // The lead-in is the script's to decide (DEFAULT_LEAD_IN).
-    expect(narrate).not.toMatch(/LEAD=\d/);
-    const merge = stepWith('bash video/mix-narration.sh');
-    expect(merge).toMatch(/\.delay-ms/);
-    expect(merge).toMatch(/mix-narration\.sh "\$VIDEO" "\$NARR" "\$DELAY" "\$OUT"/);
-    expect(mixScript()).toMatch(/adelay=delays=\$\{DELAY\}ms:all=1/);
-    // A missing or junk sidecar must mean "no delay", never an ffmpeg error.
-    expect(merge).toMatch(/\|\|\s*echo 0/);
-    expect(merge).toMatch(/\*\[!0-9\]\*\) DELAY=0/);
-  });
+    it(`${job} job starts the voice where the script says, not at frame 0`, () => {
+      const narrate = stepWith(jobsOf()[job], 'narrate-elevenlabs.ts --mode');
+      // The lead-in is the script's to decide (leadInForCut mirrors
+      // selectCut): the hook cut never applies to the progress brief, and a
+      // `[ "$VIDEO_CUT" = hook ]` line copied into both jobs got that wrong.
+      expect(narrate).toContain('VIDEO_CUT:');
+      expect(narrate).not.toMatch(/LEAD=\d/);
+      const merge = stepWith(jobsOf()[job], 'bash video/mix-narration.sh');
+      expect(merge).toMatch(/\.delay-ms/);
+      expect(merge).toMatch(/mix-narration\.sh "\$VIDEO" "\$NARR" "\$DELAY" "\$OUT"/);
+      expect(mixScript()).toMatch(/adelay=delays=\$\{DELAY\}ms:all=1/);
+      // A missing or junk sidecar must mean "no delay", never an ffmpeg error.
+      expect(merge).toMatch(/\|\|\s*echo 0/);
+      expect(merge).toMatch(/\*\[!0-9\]\*\) DELAY=0/);
+    });
 
-  it('verifies the mix produced audio, and the gate reads its outcome', () => {
-    const merge = stepWith('bash video/mix-narration.sh');
-    // The script's failure must reach the step's exit status.
-    expect(merge).toMatch(/mix-narration\.sh [^\n]*\|\| rc=1/);
-    expect(merge).toMatch(/exit \$rc/);
-    expect(mixScript()).toMatch(/ffprobe .*select_streams a:0/s);
-    expect(mixScript()).toMatch(/::error::/);
-    expect(merge).toContain('id: merge_progress');
-    expect(wf('daily-video.yml')).toContain('steps.merge_progress.outcome');
-  });
+    it(`${job} job verifies the mix produced audio, and the gate reads its outcome`, () => {
+      const j = jobsOf()[job];
+      const merge = stepWith(j, 'bash video/mix-narration.sh');
+      // The script's failure must reach the step's exit status.
+      expect(merge).toMatch(/mix-narration\.sh [^\n]*\|\| rc=1/);
+      expect(merge).toMatch(/exit \$rc/);
+      expect(mixScript()).toMatch(/ffprobe .*select_streams a:0/s);
+      expect(mixScript()).toMatch(/::error::/);
+      const id = job === 'video' ? 'merge' : 'merge_progress';
+      expect(merge).toContain(`id: ${id}`);
+      expect(j).toContain(`steps.${id}.outcome`);
+    });
+  }
 });
 
 // A scheduled workflow that fails in private fails for as long as nobody
@@ -371,6 +393,39 @@ describe('workflows that can stop without anyone noticing', () => {
     expect(job).toContain('bash scripts/ci/ops-alert.sh');
     expect(job).toContain('TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
     expect(job).toContain('TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}');
+  });
+});
+
+// Owner decision V1 (2026-12-09, #243): the breaking brief alternates
+// WatchboardDaily and WatchboardDaily-Hook a week each. The cut is resolved
+// once and handed, concrete, to the render, the narration (whose lead-in
+// depends on it) and the daily log; reading vars.VIDEO_CUT in any of those
+// would let them disagree on a hook week.
+describe('daily-video.yml cut alternation', () => {
+  const video = () => {
+    const src = wf('daily-video.yml');
+    return src.slice(0, src.indexOf('\n  video-progress:\n'));
+  };
+  const steps = () => video().split(/\n\s+- name: /);
+  const step = (name: string) => steps().find((s) => s.startsWith(name))!;
+
+  it('resolves the cut before the render, from the variable', () => {
+    const names = steps().map((s) => s.split('\n')[0]);
+    expect(names.indexOf('Choose the cut')).toBeGreaterThan(0);
+    expect(names.indexOf('Choose the cut')).toBeLessThan(names.indexOf('Render video'));
+    expect(step('Choose the cut')).toMatch(/\n\s+id: cut\n/);
+    expect(step('Choose the cut')).toContain('VIDEO_CUT: ${{ vars.VIDEO_CUT }}');
+    expect(step('Choose the cut')).toContain('npx tsx src/resolve-cut.ts');
+  });
+
+  it('renders, narrates and logs the resolved cut, never the raw variable', () => {
+    expect(step('Render video')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+    expect(step('Generate narration with ElevenLabs')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+    const log = step('Append to daily-log.json');
+    expect(log).toContain('CUT: ${{ steps.cut.outputs.cut }}');
+    expect(log).toContain('video/src/daily-log.ts');
+    expect(log).toMatch(/--cut "\$CUT"/);
+    expect(video().match(/vars\.VIDEO_CUT/g)).toHaveLength(1);
   });
 });
 

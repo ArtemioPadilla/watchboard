@@ -14,21 +14,24 @@ situación y explicándola a fondo**.
 | Cuándo | diario, 02:17 UTC | lunes, miércoles y viernes, después del resumen |
 | Duración | 35–45 s (2–3 noticias) | 60–90 s (6–8 escenas) |
 | Voz | Kokoro `af_heart` | Kokoro `am_michael` |
-| Registro de publicación | `public/_social/video-post-<fecha>.json` (el mismo nombre que usaba el resumen anterior) | `public/_social/video-post-deepdive-<fecha>.json` |
+| Registro de publicación | `public/_social/video-post-<fecha>.json` (el mismo que el resumen anterior) | `public/_social/video-post-deepdive-<fecha>.json` |
 | Texto del post | `video-caption.ts --kind breaking` | `--kind deepdive` ("🔎 Explained", `utm_campaign=explainer`) |
 
-Canales: Telegram y Bluesky en inglés. El corte en español se hace solo
-mientras existan los canales en español separados (decisión del dueño,
-2026-12-14). Instagram y Facebook están conectados y no hacen nada hasta que
-exista `META_PAGE_ACCESS_TOKEN`.
+Canales: Telegram y Bluesky en inglés. Sin corte en español hasta que existan
+los canales en español separados (decisión del dueño, 2026-12-14). Instagram y
+Facebook no están conectados en este workflow (el anterior los tiene, pero
+siguen sin `META_PAGE_ACCESS_TOKEN`).
 
-## El video anterior
+## Cambiar entre el video anterior y los nuevos
 
-El job `video` de `daily-video.yml` (el resumen de diapositivas, con dos cortes
-que se alternaban por semana) se retiró el 24-dic-2026, tras ocho días de los
-formatos nuevos en producción. Con él se fueron las variables `VIDEO_FORMAT` y
-`VIDEO_CUT`. Para volver habría que revertir ese cambio. `daily-video.yml` hace
-solo el resumen de avances.
+Variable de repositorio `VIDEO_FORMAT`:
+
+- sin definir (o cualquier valor que no sea `legacy`): publican los formatos
+  nuevos y el job `video` de `daily-video.yml` (el resumen anterior) no corre;
+- `legacy`: vuelve el resumen anterior, y `video-formats.yml` solo renderiza y
+  sube los videos como artefactos, sin publicar.
+
+El resumen de avances (`daily-video.yml`, job `video-progress`) no cambia.
 
 `workflow_dispatch` con `dry_run=true` (el valor por defecto) renderiza y sube
 los MP4 como artefactos sin publicar ni hacer commit; `format` elige uno y
@@ -288,7 +291,8 @@ titular, la línea de contexto, la tarjeta o los subtítulos (`pinFade`).
 
 ## Pendiente
 
-1. Los secretos de Meta y de los canales en español (los crea el dueño).
+1. Retirar el job anterior de `daily-video.yml` (decisión del dueño).
+2. Los secretos de Meta y de los canales en español (los crea el dueño).
 
 ## En el sitio (24 dic 2026)
 

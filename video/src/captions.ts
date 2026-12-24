@@ -308,7 +308,7 @@ export interface AssStyle {
  *   `textBlock.topPct*`), and the players' controls, caption and buttons sit
  *   over the bottom 20–25 %. The image card starts at 40 %.
  * - 300 px down clears the status bar / channel header the Reels, Telegram and
- *   Bluesky players draw over the top ~250 px.
+ *   Bluesky players draw over the top ~250 px, and the hook cut's kicker.
  *   Two lines at 68 px end near 480 px, well above the card at 768 px.
  * - White bold with a 6 px black outline and a shadow: readable over the
  *   globe, a photo or the dark background alike.

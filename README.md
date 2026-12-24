@@ -270,18 +270,17 @@ Contested figures are explicitly flagged with `'yes'`, `'evolving'`, `'heavily'`
 
 ---
 
-## Daily video
+## Daily Intelligence Brief Video
 
-A vertical (1080×1920) brief of the day's verified events ships every day to Telegram and Bluesky, a deep dive into one topic on Mondays, Wednesdays and Fridays, and a progress brief when there are at least two new headlines. Built with [Remotion](https://remotion.dev) — code-driven video, hot-reload editor, programmatic rendering.
+A 30-second vertical (1080×1920) video summarising the top breaking trackers ships every day to Telegram + Bluesky. Built with [Remotion](https://remotion.dev) — code-driven video, hot-reload editor, programmatic rendering.
 
 ```bash
-make video-formats         # Remotion Studio on the brief and the deep dive
-make video-prep            # Pull latest news + thumbnails for the slide preview (progress brief)
-make video                 # Remotion Studio on the slides
-make video-render-progress # Render today's progress brief → video/output/
+make video-prep   # Pull latest news + bundle thumbnails for the Studio preview
+make video        # Open Remotion Studio (timeline editor, like After Effects but code-driven)
+make video-render # Render today's MP4 → video/output/
 ```
 
-For the slides, the Studio at `http://localhost:3000` exposes every typography, position, color, and animation value as live-editable sliders/colour pickers via the right-hand "Props" panel. Tunable trees:
+The Studio at `http://localhost:3000` exposes every typography, position, color, and animation value as live-editable sliders/colour pickers via the right-hand "Props" panel. Tunable trees:
 
 - `slideStyle` — TrackerSlide elements (image card, headline, KPI block, source row)
 - `introStyle` — opening logo + subtitle + date animation

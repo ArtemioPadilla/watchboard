@@ -2,8 +2,6 @@
 
 **Fecha:** 2026-12-09 · **Ítem:** nota del dueño en V1 ("también han habido muchas herramientas recientes para hacer videos con Claude, sería bueno ver qué hay y siempre mejorar"). Decisión V1: **alternar una semana el brief de 23 s y otra el hook de 18 s**.
 
-> **Estado al 24-dic-2026:** el resumen de diapositivas y su alternancia de cortes, de los que habla esta propuesta, se retiraron. Los formatos que publican ahora están en `docs/proposals/video-formats.md`. Los subtítulos quemados siguen en el resumen de avances.
-
 ## Recomendación
 
 **Seguir con Remotion.** Ninguna herramienta nueva justifica migrar: Remotion ya renderiza las tres composiciones, tiene Agent Skills oficiales para Claude Code y su licencia es gratuita para un proyecto individual. Lo que más vale ahora, en este orden:

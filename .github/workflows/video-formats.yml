@@ -15,7 +15,9 @@ name: Video formats (brief + deep dive)
 # the tracker data; a brief story that fails uses its deterministic version,
 # a deep dive whose hook, caveat or map scenes fail is not published.
 #
-# The progress brief ("good news") is daily-video.yml.
+# The legacy breaking brief (daily-video.yml, job `video`) runs only while the
+# repo variable VIDEO_FORMAT is `legacy`; this workflow publishes unless it is.
+# The progress brief (daily-video.yml, job `video-progress`) is unchanged.
 #
 # Before anything is posted, `cli.ts check` measures the finished video (text
 # cut off, overlapping, under the apps' buttons or unreadable; black
@@ -83,6 +85,7 @@ jobs:
           INPUT_FORMAT: ${{ inputs.format }}
           DRY_RUN: ${{ inputs.dry_run }}
           EVENT: ${{ github.event_name }}
+          VIDEO_FORMAT: ${{ vars.VIDEO_FORMAT }}
         run: |
           fmt="${INPUT_FORMAT:-auto}"
           dow=$(date -u +%u)   # 1 = Monday
@@ -98,6 +101,10 @@ jobs:
           esac
           publish=true
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" != "false" ]; then publish=false; fi
+          if [ "$VIDEO_FORMAT" = "legacy" ]; then
+            publish=false
+            echo "::notice::VIDEO_FORMAT=legacy — the legacy brief publishes; these formats render as artifacts only"
+          fi
           echo "formats=$formats" >> "$GITHUB_OUTPUT"
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
           echo "formats: $formats · publish: $publish"
@@ -180,7 +187,7 @@ jobs:
       # A skipped day is green, which is right once and wrong for a week: on
       # the third skipped brief in a row (then weekly) one line goes to the
       # PRIVATE ops chat. The streak is read from the post records on main
-      # (video-post-<date>.json).
+      # (video-post-<date>.json, shared with the legacy brief).
       - name: Alert when the brief keeps being skipped
         if: steps.plan.outputs.skip == 'true' && matrix.format == 'brief' && env.PUBLISH == 'true'
         env:

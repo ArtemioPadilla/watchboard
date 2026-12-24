@@ -1,8 +1,4 @@
-name: Daily Progress Video
-
-# The progress brief ("good news"). The daily brief and the deep dive are
-# video-formats.yml; the breaking brief this file also made until 2026-12-16
-# was removed on 2026-12-24 (docs/proposals/video-formats.md).
+name: Daily Intelligence Brief Video
 
 on:
   schedule:
@@ -27,16 +23,624 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  video-progress:
-    name: Daily Progress Video (positive mode)
+  # The legacy breaking brief. Since the video formats (video-formats.yml,
+  # docs/proposals/video-formats.md) it runs only while the repo variable
+  # VIDEO_FORMAT is `legacy` — the rollback switch; unset, the brief and deep
+  # dive formats publish instead. The progress job below is unchanged.
+  video:
     runs-on: ubuntu-latest
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && vars.VIDEO_FORMAT == 'legacy'
     timeout-minutes: 40
     steps:
       # `ref: main`, not the default github.sha: a GitHub re-run reuses the
-      # original SHA and would not see the video-post-progress-<date>.json
-      # attempt 1 pushed, so it would post again; and the render modifies
-      # tracker-history.json, which other jobs push in the meantime.
+      # original SHA and would not see the video-post-<date>.json attempt 1
+      # pushed, so post-video-social.ts and telegram-video-post.ts would both
+      # post again.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      # fonts-dejavu-core: the font the burned-in captions are drawn in
+      # (video/src/captions.ts DEFAULT_ASS_STYLE), so libass never falls back
+      # to whatever fontconfig finds first.
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Install video dependencies
+        run: cd video && npm ci --legacy-peer-deps
+
+      - name: Ensure browser for Remotion
+        run: cd video && npx remotion browser ensure
+
+      # Which composition publishes (#243). Owner decision V1 (2026-12-09):
+      # a week each — odd ISO weeks the daily brief (WatchboardDaily, 23 s),
+      # even ISO weeks the hook cut (WatchboardDaily-Hook, 18 s), by the
+      # run's UTC date (video/src/select-cut.ts `resolveCut`). The repo
+      # variable VIDEO_CUT still pins one (`hook`, or `daily`/`brief`); unset
+      # alternates. Resolved once here and passed as a concrete VIDEO_CUT to
+      # the render and to the narration, so the voice's lead-in matches the
+      # picture, and recorded in daily-log.json so the cuts can be compared.
+      - name: Choose the cut
+        id: cut
+        env:
+          VIDEO_CUT: ${{ vars.VIDEO_CUT }}
+        run: cd video && npx tsx src/resolve-cut.ts --date "$(date -u +%Y-%m-%d)"
+
+      - name: Render video
+        id: render
+        # Exit 78 = nothing new enough to brief (every candidate was shown in
+        # the last 14 days or is stale — fetch-breaking.ts). That is a skipped
+        # day, not a failure: `skip=true`, and every step below stands down
+        # instead of publishing a repeat or the sample data render.ts used to
+        # fall back to.
+        env:
+          VIDEO_CUT: ${{ steps.cut.outputs.cut }}
+        run: |
+          rc=0
+          (cd video && npx tsx render.ts) || rc=$?
+          if [ "$rc" -eq 78 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::No breaking brief today — nothing new enough to publish (see the [skip] line above)"
+            exit 0
+          fi
+          exit "$rc"
+
+      # A skipped day is green, which is right once and wrong for a week: the
+      # progress brief skipped every day from 2026-12-08 and nothing turned
+      # red. On the third skipped day in a row (then weekly while it lasts)
+      # one line goes to the PRIVATE ops chat. Runs only on a skipped day, so
+      # it publishes nothing; the streak is read from the post records on main.
+      - name: Alert when the brief keeps being skipped
+        if: steps.render.outputs.skip == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          MSG=$(cd video && npx tsx src/skip-streak.ts --kind breaking --date "$(date -u +%Y-%m-%d)") || MSG=""
+          if [ -n "$MSG" ]; then
+            echo "::warning::${MSG}"
+            bash scripts/ci/ops-alert.sh "$MSG"
+          fi
+
+      # Root deps are needed here (tsx for the caption and narration scripts)
+      # and again below for the social post; installing once, before all of
+      # them, changes nothing else in the order.
+      - name: Install root dependencies
+        if: steps.render.outputs.skip != 'true'
+        run: npm ci
+
+      # The SEPARATE Spanish channels (2026-12-15): Spanish narration, a
+      # Spanish caption and the Spanish posts happen only while at least one
+      # of them exists. The English channels never get the Spanish cut.
+      - name: Spanish channels configured
+        id: es
+        if: steps.render.outputs.skip != 'true'
+        env:
+          HAS_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES != '' || (secrets.BLUESKY_HANDLE_ES != '' && secrets.BLUESKY_PASSWORD_ES != '') }}
+        run: |
+          if [ "$HAS_ES" = "true" ]; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No Spanish channel configured (TELEGRAM_CHANNEL_ID_ES, or BLUESKY_HANDLE_ES + BLUESKY_PASSWORD_ES) — no Spanish cut is made or posted (setup: docs/runbooks/secrets-and-variables.md, Canales en español)"
+          fi
+
+      # Snapshot the caption RIGHT after the render — before any git pull/rebase
+      # can clobber breaking.json. Fix for: caption was reading a stale
+      # breaking.json that the rebase reverted to main's older version.
+      # npm ci above does not touch it. The text is built by
+      # scripts/lib/video-caption.ts (unit-tested): headlines in sentence case,
+      # each tracker linked to its event page when the selection matched one,
+      # whole items dropped (never cut) to stay inside Telegram's 1024
+      # characters with the AI label. It used to be ~40 lines of inline JS here.
+      # A failure here must not stop the posts: telegram-video-post.ts has a
+      # default caption for a missing file.
+      - name: Snapshot Telegram caption from breaking.json
+        if: steps.render.outputs.skip != 'true'
+        env:
+          ES_ON: ${{ steps.es.outputs.on }}
+        run: |
+          npx tsx scripts/lib/video-caption.ts --kind breaking \
+            --data video/src/data/breaking.json --date "$(date -u +%Y-%m-%d)" \
+            --out /tmp/telegram-caption-breaking.txt \
+            || echo "::warning::Caption builder failed — the Telegram post falls back to its default caption"
+          # The Spanish channel's caption, from the trackers' own Spanish
+          # headlines only; exit 4 = none today, so no file and no Spanish post.
+          if [ "$ES_ON" = "true" ]; then
+            npx tsx scripts/lib/video-caption.ts --kind breaking --lang es \
+              --data video/src/data/breaking.json --date "$(date -u +%Y-%m-%d)" \
+              --out /tmp/telegram-caption-breaking-es.txt || true
+          fi
+
+      # Narration moved from AWS Polly to ElevenLabs (#244). Polly had failed
+      # with NoCredentials on every run — this workflow never configured AWS —
+      # and `continue-on-error` + `|| echo` kept the run green while every
+      # video shipped silent. The script writes the same files the merge step
+      # expects; the text lives in scripts/narrate-elevenlabs.ts so it is
+      # unit-tested and shell quoting cannot mangle a headline.
+      #
+      # Beside each MP3 it also leaves `.delay-ms` (the mix's lead-in) and
+      # `.alignment.json` (ElevenLabs' per-character times, from the
+      # `/with-timestamps` endpoint), which the captions step below burns in.
+      #
+      # The English track always; the Spanish one only while a SEPARATE
+      # Spanish channel exists (steps.es) — the English channels stay English
+      # (owner decision 2026-12-14), so no ElevenLabs characters are spent on
+      # a Spanish file nobody receives.
+      #
+      # Exit codes: 0 audio written · 3 no API key (ship without voice, warn) ·
+      # 4 (Spanish only) no tracker has a current Spanish headline: no Spanish
+      # track today, no API call ·
+      # anything else is a real failure: private ops alert, and the final
+      # gate turns the job red. The video still renders and posts.
+      - name: Generate narration with ElevenLabs
+        id: narrate
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_EN: ${{ vars.ELEVENLABS_VOICE_EN }}
+          ELEVENLABS_VOICE_ES: ${{ vars.ELEVENLABS_VOICE_ES }}
+          VIDEO_CUT: ${{ steps.cut.outputs.cut }}
+          ES_ON: ${{ steps.es.outputs.on }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          set +e
+          # Write the script to fit the picture: the render ran two steps ago,
+          # so the real duration is available rather than remembered. It used
+          # to be assumed at ~30 s against a 23 s brief, so the voice ran ~6.5 s
+          # long every night — drifting behind the slides and losing its closing
+          # line to `amix duration=first`.
+          DATE=$(date -u +%Y-%m-%d)
+          SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 \
+            "video/output/watchboard-${DATE}.mp4" 2>/dev/null || echo "")
+          FIT=""
+          [ -n "$SECS" ] && FIT="--video-seconds $SECS"
+          # The voice starts on the first slide rather than over the intro;
+          # how much intro there is depends on the cut, which the script works
+          # out from VIDEO_CUT above (leadInForCut, mirroring selectCut) — the
+          # cut "Choose the cut" resolved, the same one the render used.
+          echo "[narrate] video is ${SECS:-unknown} s, cut ${VIDEO_CUT:-daily}"
+          # shellcheck disable=SC2086 # FIT is flag pairs, deliberately split
+          npx tsx scripts/narrate-elevenlabs.ts --mode breaking --lang en $FIT --out video/output/narration-en.mp3
+          rc_en=$?
+          rc_es=0
+          if [ "$ES_ON" = "true" ] && [ "$rc_en" -ne 3 ]; then
+            # shellcheck disable=SC2086
+            npx tsx scripts/narrate-elevenlabs.ts --mode breaking --lang es $FIT --out video/output/narration-es.mp3
+            rc_es=$?
+            if [ "$rc_es" -eq 4 ]; then
+              echo "::notice::No tracker in today's breaking brief has a current Spanish headline — no Spanish cut today"
+              rc_es=0
+            fi
+          fi
+          set -e
+          if [ "$rc_en" -eq 3 ]; then
+            echo "::warning::ELEVENLABS_API_KEY is not set — the daily brief ships without narration"
+            exit 0
+          fi
+          if [ "$rc_en" -ne 0 ] || [ "$rc_es" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video narration failed (breaking: en=${rc_en} es=${rc_es}). The video was still rendered and posted, without that voice."
+            exit 1
+          fi
+          ls -la video/output/narration-*.mp3
+
+      # video/mix-narration.sh mixes at the same music/voice balance as
+      # before, then loudness-normalises (two-pass loudnorm) to -14 LUFS and
+      # checks the result: an audio stream, and a measured loudness within
+      # 1 LU of target. The old inline `amix` (default normalize, /2) left the
+      # narrated brief at -25.2 LUFS, quieter than the silent cut.
+      - name: Merge narration into video
+        id: merge
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          VIDEO="video/output/watchboard-${DATE}.mp4"
+          rc=0
+
+          # es exists only when a Spanish channel is configured (steps.es).
+          for lang in en es; do
+            NARR="video/output/narration-${lang}.mp3"
+            [ -f "$NARR" ] && [ -f "$VIDEO" ] || continue
+            OUT="video/output/watchboard-${DATE}-narrated-${lang}.mp4"
+            # Start the voice on the first slide, not over the intro. The
+            # offset is computed where the script is written (it depends on how
+            # long the script turned out) and left beside the mp3, so the
+            # arithmetic is not repeated here in shell.
+            DELAY=$(cat "${NARR}.delay-ms" 2>/dev/null || echo 0)
+            case "$DELAY" in ''|*[!0-9]*) DELAY=0 ;; esac
+            echo "[merge] ${lang}: voice starts at ${DELAY}ms"
+            bash video/mix-narration.sh "$VIDEO" "$NARR" "$DELAY" "$OUT" || rc=1
+          done
+          exit $rc
+
+      # Burned-in subtitles (docs/proposals/video-tools.md, improvement 1): most
+      # short video is watched muted, and the voice only reached viewers who
+      # turned the sound on. The narration step saved, beside each MP3, the
+      # time of every character ElevenLabs spoke (`/with-timestamps`, same
+      # request and characters); build-captions.ts cuts it into pages of two
+      # short lines shifted by the same `.delay-ms` lead-in the mix used, and
+      # burn-captions.sh draws them into the narrated file in place, checking
+      # the result (streams, duration, a frame that really changed).
+      #
+      # A second pass after the mix, not a Remotion prop: the script is written
+      # to fit the rendered duration, so the render has to come first; this
+      # keeps that order, one render a day and both cuts as they are. Each
+      # language is burned from its own narration's alignment.
+      #
+      # No narrated file (no key, failed narration or mix) = nothing to caption:
+      # the video ships as before, never with subtitles of a voice it lacks. A
+      # failure here leaves the narrated file uncaptioned and still posted; the
+      # private ops chat is told and the final gate turns the job red.
+      - name: Burn captions into the narrated video
+        id: captions
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          VIDEO="video/output/watchboard-${DATE}.mp4"
+          SECS=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO" 2>/dev/null || echo "")
+          rc=0
+          # es exists only when a Spanish channel is configured (steps.es).
+          for lang in en es; do
+            NARRATED="video/output/watchboard-${DATE}-narrated-${lang}.mp4"
+            [ -f "$NARRATED" ] || continue
+            NARR="video/output/narration-${lang}.mp3"
+            ALIGN="${NARR}.alignment.json"
+            if [ ! -f "$ALIGN" ]; then
+              echo "::error::${NARRATED} has a voice but no ${ALIGN} — posted without captions"
+              rc=1
+              continue
+            fi
+            DELAY=$(cat "${NARR}.delay-ms" 2>/dev/null || echo 0)
+            case "$DELAY" in ''|*[!0-9]*) DELAY=0 ;; esac
+            ASS="video/output/captions-${lang}.ass"
+            echo "[captions] ${lang}: voice at ${DELAY}ms, video ${SECS:-unknown} s"
+            npx tsx video/src/build-captions.ts --alignment "$ALIGN" --delay-ms "$DELAY" \
+              --video-seconds "$SECS" --out "$ASS" || { rc=1; continue; }
+            bash video/burn-captions.sh "$NARRATED" "$ASS" "$NARRATED" || rc=1
+          done
+          if [ "$rc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video captions failed (breaking) — the narrated video was posted without captions. See 'Burn captions into the narrated video'."
+          fi
+          exit $rc
+
+      # Meta (Instagram Reels / Facebook Page) cannot take a file upload: it
+      # fetches the MP4 from a public URL. Workflow artifacts are not public, so
+      # the file is uploaded as an asset on the rolling `daily-video` release
+      # (scripts/ci/host-release-asset.ts; assets older than 14 days pruned).
+      # Runs only once the Meta secret exists — nothing changes before that.
+      - name: Host video for Meta (release asset)
+        id: host_video
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$META_PAGE_ACCESS_TOKEN" ]; then
+            echo "Meta not configured — no public hosting needed"
+            exit 0
+          fi
+          DATE=$(date -u +%Y-%m-%d)
+          VIDEO="video/output/watchboard-${DATE}.mp4"
+          NARRATED="video/output/watchboard-${DATE}-narrated-en.mp4"
+          FILE="$VIDEO"; [ -f "$NARRATED" ] && FILE="$NARRATED"
+          if [ ! -f "$FILE" ]; then echo "::warning::no video file to host"; exit 0; fi
+          URL=$(npx tsx scripts/ci/host-release-asset.ts --file "$FILE" --tag daily-video --keep 14)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "Hosted at $URL"
+
+      # Exits 2 when an enabled platform did not get the video (record still
+      # saved). continue-on-error keeps the record commit and Telegram going;
+      # the final gate turns the job red. On 2026-09-29 Bluesky dropped the
+      # post after the upload and this step stayed green with 0/1 posted.
+      - name: Post to social media
+        id: social_post
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+          META_FB_PAGE_ID: ${{ vars.META_FB_PAGE_ID }}
+          META_VIDEO_URL: ${{ steps.host_video.outputs.url }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # ops-alert.sh: PRIVATE ops chat only (refuses if equal to the channel).
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          VIDEO="video/output/watchboard-${DATE}.mp4"
+          NARRATED="video/output/watchboard-${DATE}-narrated-en.mp4"
+          # Prefer narrated version if available, fall back to base video
+          if [ -f "$NARRATED" ]; then
+            FILE="$NARRATED"
+          elif [ -f "$VIDEO" ]; then
+            FILE="$VIDEO"
+          else
+            echo "No video file found — skipping social post"
+            exit 0
+          fi
+          # The English cut, langs ['en'], to the English channels only (owner
+          # decision 2026-12-14); the Spanish cut has its own step below.
+          rc=0
+          npx tsx scripts/post-video-social.ts "$FILE" || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Daily video was not posted to every social platform (exit ${rc}) — see 'Post to social media'."
+            exit "$rc"
+          fi
+
+      # Before "Commit social post record": telegram-video-post.ts writes
+      # posted.telegram into the same video-post-<date>.json record, so the
+      # commit below carries it and a re-run (which checks out main) skips the
+      # post. Response is checked (ok:true + message_id); a 4xx exits 1
+      # (nothing went public), any crash exits 2 (may be public); an unknown outcome
+      # (timeout/5xx) is recorded, NOT retried, and alerted privately.
+      - name: Post video to Telegram
+        id: telegram
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          # ops-alert.sh: PRIVATE ops chat only (refuses if equal to the channel).
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          # The `secrets` context is not available to step-level `if:`, so gate
+          # on the env vars here instead. Using it in `if:` made the whole
+          # workflow fail to start.
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHANNEL_ID" ]; then
+            echo "Telegram secrets not configured — skipping"
+            exit 0
+          fi
+          DATE=$(date -u +%Y-%m-%d)
+          # The narrated cut when there is one, matching what goes to Bluesky
+          # and what the progress job already sends. Until this was fixed, the
+          # public Telegram channel got the silent cut every night while every
+          # other destination got the voiced one.
+          VIDEO="video/output/watchboard-${DATE}.mp4"
+          NARRATED="video/output/watchboard-${DATE}-narrated-en.mp4"
+          [ -f "$NARRATED" ] && VIDEO="$NARRATED"
+          # Caption snapshot taken right after the render, before any git
+          # pull/rebase could revert the data file: it matches the video.
+          # Exit 1 = rejected (nothing public); 2 = may be public. The gate at
+          # the end of the job reads `rc` to tell the two apart.
+          rc=0
+          npx tsx scripts/telegram-video-post.ts "$VIDEO" \
+            --record "public/_social/video-post-${DATE}.json" \
+            --caption-file /tmp/telegram-caption-breaking.txt || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      # The Spanish-narrated cut, to the SEPARATE Spanish channels only:
+      # the Spanish Bluesky account (post-video-social.ts in Spanish mode,
+      # recorded as bluesky-es) and the Spanish Telegram channel
+      # (telegram-video-post.ts on the Spanish channel, recorded as
+      # telegram-es), with the caption built from the trackers' own Spanish
+      # headlines. No Spanish
+      # cut (no Spanish headline, no narration) = nothing posted in Spanish.
+      # Each script records before it returns, so a re-run skips what went out.
+      - name: Post the Spanish cut to the Spanish channels
+        id: post_es
+        if: steps.render.outputs.skip != 'true' && steps.es.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          VIDEO_TYPE: conflict
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # TELEGRAM_CHANNEL_ID only for the guard that refuses a Spanish channel equal to it.
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          # ops-alert.sh: PRIVATE ops chat only.
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          ES_FILE="video/output/watchboard-${DATE}-narrated-es.mp4"
+          CAP=/tmp/telegram-caption-breaking-es.txt
+          if [ ! -f "$ES_FILE" ] || [ ! -f "$CAP" ]; then
+            echo "::notice::No Spanish cut today (no current Spanish headline, or no Spanish narration) — nothing posted in Spanish"
+            exit 0
+          fi
+          rc=0
+          npx tsx scripts/post-video-social.ts "$ES_FILE" --lang es || rc=$?
+          trc=0
+          npx tsx scripts/telegram-video-post.ts "$ES_FILE" \
+            --record "public/_social/video-post-${DATE}.json" \
+            --caption-file "$CAP" --channel es || trc=$?
+          if [ "$rc" -ne 0 ] || [ "$trc" -ne 0 ]; then
+            bash scripts/ci/ops-alert.sh "⚠️ The Spanish breaking video was not posted to every Spanish channel (bluesky-es exit ${rc}, telegram-es exit ${trc})."
+            exit 1
+          fi
+
+      - name: Commit social post record
+        id: commit_social
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          # push-state.sh alerts the PRIVATE ops chat on final failure;
+          # TELEGRAM_CHANNEL_ID is passed only so it can refuse if the two are equal.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          if [ -f "public/_social/video-post-${DATE}.json" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add "public/_social/video-post-${DATE}.json"
+            git diff --cached --quiet || git commit -m "chore(social): video post record ${DATE}"
+            # The render leaves tracked files modified (video/src/data/breaking.json,
+            # video/state/tracker-history.json); push-state.sh pulls with --autostash.
+            PUSH_STATE_DETAIL="Daily video already posted to Bluesky/Telegram — DO NOT re-run; commit by hand: public/_social/video-post-${DATE}.json" \
+              bash scripts/ci/push-state.sh "video-post-${DATE}" 5
+          fi
+
+      - name: Append to daily-log.json
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        # `cut` and `compositionId` say which cut went out (decision V1), so
+        # the two can be compared later. video/src/daily-log.ts, unit-tested.
+        env:
+          CUT: ${{ steps.cut.outputs.cut }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          npx tsx video/src/daily-log.ts --date "$DATE" --cut "$CUT" --run-id "$RUN_ID" \
+            --video "video/output/watchboard-${DATE}.mp4" \
+            --narrated "video/output/watchboard-${DATE}-narrated-en.mp4"
+
+      - name: Commit tracker history + daily log
+        id: commit_video_state
+        if: steps.render.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          changed=0
+          for f in video/state/tracker-history.json video/state/daily-log.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+              changed=1
+            fi
+          done
+          if [ $changed -eq 1 ]; then
+            if git diff --cached --quiet; then
+              echo "No video state to commit"
+            else
+              git commit -m "chore(video): update tracker history + daily log $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              PUSH_STATE_DETAIL="files: video/state/tracker-history.json, video/state/daily-log.json" \
+                bash scripts/ci/push-state.sh "video-state" 5
+            fi
+          else
+            echo "No video state to commit"
+          fi
+
+      - name: Upload video artifacts
+        if: steps.render.outputs.skip != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: daily-video-${{ github.run_id }}
+          path: |
+            video/output/*.mp4
+            video/output/*.mp3
+            video/output/*.ass
+          retention-days: 30
+
+      - name: Summary
+        if: steps.render.outputs.skip != 'true'
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          echo "## 🎬 Daily Video Generated" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Date:** ${DATE}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          ls -lh video/output/*.mp4 2>/dev/null | while read line; do
+            echo "- ${line}" >> $GITHUB_STEP_SUMMARY
+          done
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Download from the Artifacts section above." >> $GITHUB_STEP_SUMMARY
+
+      - name: Fail job if a state commit/push failed
+        # The two commit steps above run with continue-on-error: true so that
+        # artifact upload and the Telegram post still happen even when the git
+        # push fails — but that means their own `exit 1` never turns the job
+        # red on its own. This step is the loud signal: it runs regardless of
+        # what happened above (if: always()) and fails the whole run when
+        # either commit/push step's outcome was failure, so a silently-dropped
+        # push (video-post record or tracker-history/daily-log) is visible
+        # instead of hiding behind a green run. The narration step is gated the
+        # same way: Polly failed silently for months behind continue-on-error.
+        # There is no notify-failure job in this workflow, so a red run here is
+        # the only alert.
+        if: always()
+        env:
+          # Step output via env, not `${{ }}` pasted into the script (S-03).
+          TELEGRAM_RC: ${{ steps.telegram.outputs.rc }}
+        run: |
+          # "A re-run is safe" is printed only when Telegram exited 1
+          # (rejected: nothing public) AND every state commit reached main
+          # (so a re-run skips Bluesky). Anything else gets ONE "DO NOT RE-RUN".
+          failed=0
+          dnr=""
+          if [ "${{ steps.commit_social.outcome }}" = "failure" ] || [ "${{ steps.commit_video_state.outcome }}" = "failure" ]; then
+            dnr="${dnr} A state commit/push step failed — see 'Commit social post record' and/or 'Commit tracker history + daily log' above; bot state was not saved to main."
+            failed=1
+          fi
+          if [ "${{ steps.narrate.outcome }}" = "failure" ]; then
+            echo "::error::Narration failed — see 'Generate narration with ElevenLabs' above. The video posted without voice."
+            failed=1
+          fi
+          if [ "${{ steps.merge.outcome }}" = "failure" ]; then
+            echo "::error::The narration was generated but not merged — see 'Merge narration into video' above. The brief shipped silent."
+            failed=1
+          fi
+          if [ "${{ steps.captions.outcome }}" = "failure" ]; then
+            echo "::error::Captions were not burned in — see 'Burn captions into the narrated video' above. The brief shipped with voice but without captions."
+            failed=1
+          fi
+          if [ "${{ steps.social_post.outcome }}" = "failure" ]; then
+            echo "::error::The video did not reach every enabled social platform — see 'Post to social media' above. Platforms in the post record are skipped on a re-run."
+            failed=1
+          fi
+          if [ "${{ steps.post_es.outcome }}" = "failure" ]; then
+            echo "::error::The Spanish cut did not reach every Spanish channel — see 'Post the Spanish cut to the Spanish channels' above. Channels in the post record are skipped on a re-run."
+            failed=1
+          fi
+          if [ "${{ steps.telegram.outcome }}" = "failure" ]; then
+            failed=1
+            if [ "$TELEGRAM_RC" = "1" ] && [ "${{ steps.commit_social.outcome }}" = "success" ] && [ "${{ steps.commit_video_state.outcome }}" = "success" ]; then
+              echo "::error::Telegram rejected the daily video (4xx) — nothing was published there and the post record is on main; a re-run is safe"
+            elif [ "$TELEGRAM_RC" = "1" ]; then
+              dnr="${dnr} Telegram rejected the video (4xx, nothing published there), but the post record is not on main, so a re-run would post to Bluesky again."
+            else
+              dnr="${dnr} The Telegram step failed (exit '${TELEGRAM_RC}', not a rejection) — the video may already be public on Telegram without a record."
+            fi
+          fi
+          if [ -n "$dnr" ]; then
+            echo "::error::DO NOT RE-RUN — the video is already public.${dnr}"
+          fi
+          exit $failed
+
+  video-progress:
+    name: Daily Progress Video (positive mode)
+    runs-on: ubuntu-latest
+    needs: video
+    # `needs: video` orders the two jobs' pushes; it must not gate this one.
+    # Since #628 the `video` job is skipped unless VIDEO_FORMAT is `legacy`,
+    # and a plain `needs` skips its dependents too: the progress brief went
+    # silent on 2026-12-17.
+    if: ${{ !cancelled() && github.event_name != 'push' && (needs.video.result == 'success' || needs.video.result == 'skipped' || needs.video.result == 'failure') }}
+    timeout-minutes: 40
+    steps:
+      # `ref: main`, not the default github.sha: the "video" job above has
+      # already pushed two commits (video-post record, tracker-history +
+      # daily-log) by the time this job starts. Checking out the SHA the run
+      # was triggered on left this job two commits behind on a file the
+      # progress render also modifies (tracker-history.json), so every
+      # `pull --rebase --autostash` in push-state.sh conflicted and the
+      # progress post record never reached main — daily, since April.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
@@ -62,9 +666,8 @@ jobs:
       - name: Render progress video
         id: render
         # Exit 78 = fewer than two progress headlines that are new, recent and
-        # actually progress (fetch-breaking.ts MIN_ITEMS). That is a skipped
-        # day, not a failure: `skip=true`, and every step below stands down
-        # instead of publishing a repeat.
+        # actually progress (fetch-breaking.ts MIN_ITEMS). The brief is skipped
+        # rather than padded; see the "Render video" step of the breaking job.
         run: |
           rc=0
           (cd video && npx tsx render.ts --mode positive) || rc=$?
@@ -75,10 +678,8 @@ jobs:
           fi
           exit "$rc"
 
-      # A skipped day is green, which is right once and wrong for a week: this
-      # brief skipped every day from 2026-12-08 and nothing turned red. The
-      # third skipped day in a row (then weekly) is one line in the PRIVATE
-      # ops chat; the streak is read from the post records on main.
+      # Same guard as the breaking job's: the third skipped day in a row (then
+      # weekly) is one line in the PRIVATE ops chat, not a silent green run.
       - name: Alert when the brief keeps being skipped
         if: steps.render.outputs.skip == 'true'
         env:
@@ -115,7 +716,9 @@ jobs:
       # Snapshot the progress caption immediately after the progress render
       # (npm ci above does not touch the data). Reads
       # breaking-data-progress.json (written by render.ts --mode positive),
-      # NOT breaking.json, which any render overwrites (#141).
+      # NOT breaking.json, which belongs to the conflict job and may carry
+      # stale or conflict-mode trackers (#141). Same builder as the breaking
+      # caption: scripts/lib/video-caption.ts.
       - name: Snapshot Telegram caption (progress) from breaking-data-progress.json
         if: steps.render.outputs.skip != 'true'
         env:
@@ -136,15 +739,7 @@ jobs:
               --out /tmp/telegram-caption-progress-es.txt || true
           fi
 
-      # scripts/narrate-elevenlabs.ts writes the MP3 and, beside it, `.delay-ms`
-      # (the mix's lead-in) and `.alignment.json` (ElevenLabs' per-character
-      # times), which the captions step burns in. The English track always; the
-      # Spanish one only while a SEPARATE Spanish channel exists (steps.es).
-      #
-      # Exit codes: 0 audio written · 3 no API key (ship without voice, warn) ·
-      # 4 (Spanish only) no tracker has a current Spanish headline: no Spanish
-      # track today, no API call · anything else is a real failure: private ops
-      # alert, and the final gate turns the job red. The video still posts.
+      # Same contract as the "video" job's narration step (see the comment there).
       - name: Generate narration with ElevenLabs (progress tone)
         id: narrate_progress
         if: steps.render.outputs.skip != 'true'
@@ -153,6 +748,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_EN: ${{ vars.ELEVENLABS_VOICE_EN }}
           ELEVENLABS_VOICE_ES: ${{ vars.ELEVENLABS_VOICE_ES }}
+          VIDEO_CUT: ${{ vars.VIDEO_CUT }}
           ES_ON: ${{ steps.es.outputs.on }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
@@ -164,8 +760,9 @@ jobs:
             "video/output/watchboard-${DATE}-progress.mp4" 2>/dev/null || echo "")
           FIT=""
           [ -n "$SECS" ] && FIT="--video-seconds $SECS"
-          # The script is written to fit the picture, so its real duration is
-          # measured; the voice starts after the intro (DEFAULT_LEAD_IN).
+          # The progress brief always renders Video.tsx, so its lead-in is the
+          # 90-frame intro whatever VIDEO_CUT says — selectCut() ignores the
+          # hook for this mode, and so does leadInForCut().
           echo "[narrate] progress video is ${SECS:-unknown} s"
           # shellcheck disable=SC2086
           npx tsx scripts/narrate-elevenlabs.ts --mode progress --lang en $FIT --out video/output/narration-progress-en.mp3
@@ -191,9 +788,8 @@ jobs:
           fi
           ls -la video/output/narration-progress-*.mp3
 
-      # video/mix-narration.sh mixes music and voice, normalises to -14 LUFS and
-      # checks the result, for every track the narration step made (Spanish only
-      # with a Spanish channel).
+      # Same mix and checks as the breaking job (video/mix-narration.sh), for
+      # every track the narration step made (Spanish only with a Spanish channel).
       - name: Merge narration into progress video
         id: merge_progress
         if: steps.render.outputs.skip != 'true'
@@ -228,7 +824,7 @@ jobs:
       #
       # A second pass after the mix, not a Remotion prop: the script is written
       # to fit the rendered duration, so the render has to come first; this
-      # keeps that order and one render a day. Each
+      # keeps that order, one render a day and both cuts as they are. Each
       # language is burned from its own narration's alignment.
       #
       # No narrated file (no key, failed narration or mix) = nothing to caption:
@@ -298,8 +894,8 @@ jobs:
           echo "url=$URL" >> "$GITHUB_OUTPUT"
           echo "Hosted at $URL"
 
-      # Exits 2 when an enabled platform did not get the video (record still
-      # saved): the final gate turns the job red.
+      # Same contract as the breaking job's "Post to social media": exit 2 =
+      # an enabled platform did not get the video; the final gate goes red.
       - name: Post to social media (progress)
         id: social_post_progress
         if: steps.render.outputs.skip != 'true'
@@ -328,7 +924,7 @@ jobs:
             echo "No progress video file found — skipping social post"
             exit 0
           fi
-          # English only: the Spanish cut has its own step below.
+          # English only (see the breaking job).
           rc=0
           VIDEO_TYPE=progress npx tsx scripts/post-video-social.ts "$FILE" || rc=$?
           if [ "$rc" -ne 0 ]; then
@@ -432,7 +1028,7 @@ jobs:
           # render.ts --mode positive calls saveUsedTrackers(), so the progress
           # picks land in tracker-history.json and are needed for tomorrow's
           # cooldown. Commit that file here instead of leaving it dirty for the
-          # autostash to trip over. breaking.json is the render's scratch data
+          # autostash to trip over. breaking.json is the *breaking* job's data
           # and is never committed by CI; restore it so the tree is clean.
           git checkout -- video/src/data/breaking.json 2>/dev/null || true
           [ -f "public/_social/video-post-progress-${DATE}.json" ] && git add "public/_social/video-post-progress-${DATE}.json"

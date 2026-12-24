@@ -56,7 +56,7 @@ _Generated from `src/data/roadmap-items.ts` by `scripts/sync-roadmap-doc.ts`. Do
 
 Last reviewed: **2026-10-19** · 79 items
 
-✅ 58 shipped · 📋 12 planned · 💡 6 idea · 🚧 3 in progress
+✅ 57 shipped · 📋 13 planned · 💡 6 idea · 🚧 3 in progress
 
 ## Now — Being built, or waiting on one named decision or credential
 
@@ -73,7 +73,7 @@ Last reviewed: **2026-10-19** · 79 items
 
 ## Next — The queue
 
-6 items. committed, not started
+7 items. committed, not started
 
 | | Title | Area | Priority | Effort | PRs |
 | --- | --- | --- | --- | --- | --- |
@@ -81,10 +81,12 @@ Last reviewed: **2026-10-19** · 79 items
 | 📋 | **Globe discoverability CTA** | UX | P1 | XS | — |
 | 📋 | **Per-section "last updated" indicators** | UX | P0 | S | — |
 | 📋 | **Accessibility audit (WCAG 2.1 AA)** | Accessibility | P1 | L | — |
+| 📋 | **Decide whether the hook-first cut replaces the daily brief** | Growth | P2 | S | #228, #229, #353 |
 | 📋 | **Investigate the alerts-panel e2e flake** | Reliability | P2 | S | — |
 | 📋 | **Wire or revoke CLOUDFLARE_API_TOKEN** | Infrastructure | P2 | XS | — |
 
 - **Cut homepage HTML payload** — Re-measured starting point: 735,734 B raw / 168,003 B gzipped, 90 per cent of it in two island props attributes.
+- **Decide whether the hook-first cut replaces the daily brief** — The decision is a variable now, not a code change. Both files are rendered in video/output/ for a look.
 
 ## Later — Captured so it is not forgotten
 
@@ -114,7 +116,7 @@ Last reviewed: **2026-10-19** · 79 items
 
 ## Shipped — What the site does today
 
-58 items. live in production
+57 items. live in production
 
 | | Title | Area | Priority | Effort | PRs |
 | --- | --- | --- | --- | --- | --- |
@@ -172,7 +174,6 @@ Last reviewed: **2026-10-19** · 79 items
 | ✅ | **Migrate astro 5 → 7** | Infrastructure | P2 | L | #348, #354, #355, #358 |
 | ✅ | **Ratchet the type baseline down** | Infrastructure | P2 | M | #342, #346, #347, #355, #360 |
 | ✅ | **Repair or delete the legacy data updater** | Infrastructure | P2 | S | #347 |
-| ✅ | **Decide whether the hook-first cut replaces the daily brief** | Growth | P2 | S | #228, #229, #353 |
 | ✅ | **Gate the production build on pull requests** | Reliability | P1 | S | #352 |
 | ✅ | **Nothing compiled or ran video/ or mcp/** | Infrastructure | P2 | S | #346, #361, #365 |
 | ✅ | **Rewrite the parked command-center e2e spec** | Reliability | P2 | S | #346, #362 |
@@ -213,7 +214,6 @@ Last reviewed: **2026-10-19** · 79 items
 - **Migrate astro 5 → 7** — Merged on astro 7.0 with the full suite green, playwright included: 20+ specs that had reported "element(s) not found" were islands that never hydrated, not markup that had moved
 - **Ratchet the type baseline down** — 0 baselined errors, from 56. `types-baseline.json` is now an empty list, so the gate fails on the first error anyone adds rather than on the twenty-sixth. The homepage globe was rechecked in a real browser after the globe.gl change — canvas, texture, pins and atmosphere — because that one was a runtime call shape, not an annotation.
 - **Repair or delete the legacy data updater** — The repair cost one line. The delete decision stays open and no longer blocks anything.
-- **Decide whether the hook-first cut replaces the daily brief** — Neither: a new daily brief and a deep dive replaced both on 16 December 2026, and the old job, its two cuts and VIDEO_CUT were removed on 24 December.
 - **Gate the production build on pull requests** — Full build ~31 min, sampled build 4m13s, same 18,316 pages. The job also asserts the artefact rather than the exit code: page count, a non-empty homepage, and that csp-hashes.ts actually removed unsafe-inline.
 - **Nothing compiled or ran video/ or mcp/** — Both packages compile in CI, and video/ runs its own tests there. Getting the job green took three attempts and a git worktree with no root node_modules to reproduce what CI saw: the error named `../src/lib/activity-index.ts`, but the file that was missing is `astro/tsconfigs/strict`, which the ROOT tsconfig extends and only the root install provides.
 - **Rewrite the parked command-center e2e spec** — All 7 tests pass and the spec runs in CI, so the EXCLUDED map in tests/e2e-workflow-coverage.test.ts is empty — which is the state worth keeping, since a spec parked there is a spec nobody runs.
