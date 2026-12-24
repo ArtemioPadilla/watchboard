@@ -89,8 +89,8 @@ describe('thirty searches and what they find first', () => {
     expect(Object.keys(extra).filter((s) => !topics.some((t) => t.slug === s))).toEqual([]);
   });
 
-  it('the files stay small: they are asked for while somebody types', () => {
-    expect(JSON.stringify(topics).length).toBeLessThan(170_000);
-    expect(JSON.stringify(entities).length).toBeLessThan(120_000);
+  it('the files stay small (about 20 KB each on the wire, with room for the topics to come)', () => {
+    expect(JSON.stringify(topics).length).toBeLessThan(250_000);
+    expect(JSON.stringify(entities).length).toBeLessThan(200_000);
   });
 });

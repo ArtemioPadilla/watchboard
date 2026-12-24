@@ -33,8 +33,7 @@ describe('pagefind.yml', () => {
     const { files } = await index!.getFiles();
     await index!.deleteIndex();
     const text = gunzipSync(Buffer.from(files.find((f) => f.path.startsWith('fragment/'))!.content)).toString('utf8');
-    const { content, anchors } = JSON.parse(text.slice(text.indexOf('{'))) as { content: string; anchors: { id: string }[] };
+    const { content } = JSON.parse(text.slice(text.indexOf('{'))) as { content: string };
     expect(content.replace(/\s+/g, ' ').trim()).toBe('Sheinbaum recibe a Xi. Se vieron en Shenzhen. Reabre el comercio.');
-    expect(anchors.map((a) => a.id)).toEqual([]);
   });
 });

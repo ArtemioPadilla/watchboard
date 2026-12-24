@@ -28,8 +28,9 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
     loadTopicNames(base),
     fetch(`${base}api/entity-names.json`).then((r): Promise<EntityNames[]> => r.json()).catch((): EntityNames[] => []),
   ]);
+  // Asked for its filters once, or no answer says which values its pages have.
   const index = (import(/* @vite-ignore */ `${base}pagefind/pagefind.js`) as Promise<SearchIndex & { options(o: object): Promise<void>; init(): Promise<void>; filters(): Promise<Record<string, Record<string, number>>> }>)
-    .then(async (pf) => { await pf.options({ baseUrl: base, excerptLength: 26 }); await pf.init(); return pf; })
+    .then(async (pf) => { await pf.options({ baseUrl: base, excerptLength: 26 }); await pf.init(); await pf.filters(); return pf; })
     .catch(() => null);
 
   const day = (iso: string): string => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale === 'es' ? 'es-MX' : locale === 'pt' ? 'pt-BR' : locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

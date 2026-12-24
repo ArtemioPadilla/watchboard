@@ -29,6 +29,7 @@ test.describe('search page without an index', () => {
     await input.fill('zzzzzzzz');
     await expect(page.locator('[data-search-count]')).toHaveText('Nada en el sitio dice «zzzzzzzz».');
     await expect(items).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Más resultados' })).toBeHidden();
   });
 
   test('no tracker name is serialised into a script element', async ({ page }) => {

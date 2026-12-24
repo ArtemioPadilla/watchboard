@@ -13,7 +13,7 @@ export function mapPath(locale: Locale, basePath = '/'): string {
 }
 
 /**
- * French and Portuguese readers have the home page, the map and the dashboards in their
+ * French and Portuguese readers have the home page, the map, the search and the dashboards in their
  * language; the rest opens in English for them.
  */
 export function siteMenu(locale: Locale, basePath = '/'): { home: string; items: MenuItem[] } {
