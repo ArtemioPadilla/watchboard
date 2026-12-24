@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T21:25:25Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "india-pakistan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.pakistantoday.com.pk/2026/12/24/pakistan-rejects-indian-criticism-of-counterterrorism-strikes-in-afghanistan",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
