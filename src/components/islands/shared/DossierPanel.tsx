@@ -67,8 +67,6 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
             <dl className="dossier-facts">
               {facts.capital && <><dt>{t('dossier.capital', locale)}</dt><dd>{facts.capital}</dd></>}
               <dt>{t('dossier.population', locale)}</dt><dd>{fmtPop(facts.population, locale)}</dd>
-              {facts.headOfState && <><dt>{t('dossier.headOfState', locale)}</dt><dd>{facts.headOfState}</dd></>}
-              {facts.headOfGovernment && facts.headOfGovernment !== facts.headOfState && <><dt>{t('dossier.headOfGovernment', locale)}</dt><dd>{facts.headOfGovernment}</dd></>}
             </dl>
           ) : dossier.degraded.includes('facts') ? (
             <div className="dossier-note">{t('dossier.noFacts', locale)}</div>
