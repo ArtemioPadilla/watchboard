@@ -145,6 +145,22 @@ describe('/embed/{slug}/ labels and freshness script', () => {
     expect(badge.textContent).toBe('Al día');
   });
 
+  it('names the topic and its figures in the language asked for, and marks what is still in English', async () => {
+    const { i18n } = await run('?lang=es', '2026-12-08T10:00:00Z', '2026-12-08T12:00:00Z');
+    const texts = i18n.filter((e) => /^embed-(name|kpi-label|checked)$/.test(e.attrs.class));
+    expect(texts.find((e) => e.attrs.class === 'embed-name')!.textContent).toBe('Conflicto con Irán');
+    expect(texts.find((e) => e.attrs.class === 'embed-checked')!.textContent).toMatch(/^Cifras revisadas: \d/);
+    for (const e of texts) expect(Boolean(e.textContent) !== (e.attrs.lang === 'en'), JSON.stringify(e.attrs)).toBe(true);
+  });
+
+  it('dates the figures and says nothing of being out of date on a story that ended', async () => {
+    const open = await render(EmbedPage, `/embed/${SLUG}/`, { config: loadTrackerConfig(SLUG) });
+    expect(text(open)).toMatch(/Figures checked: [A-Z][a-z]{2} \d/);
+    expect(open).toContain('data-updated=');
+    const closed = await render(EmbedPage, '/embed/world-war-2/', { config: loadTrackerConfig('world-war-2') });
+    expect(closed).not.toMatch(/<span class="embed-badge/);
+  });
+
   it('recomputes freshness against the reader clock, not the build', async () => {
     const { badge } = await run('', '2026-11-01T00:00:00Z', '2026-12-08T00:00:00Z');
     expect(badge.className).toBe('embed-badge badge-stale');
