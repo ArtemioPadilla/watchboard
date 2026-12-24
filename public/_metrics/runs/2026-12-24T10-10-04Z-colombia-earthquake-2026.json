@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T10:10:04Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "colombia-earthquake-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/colombia/2026/12/24/reconstruccion-por-terremoto-en-colombia-recibe-mas-de-222000-millones-del-sector-empresarial/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
