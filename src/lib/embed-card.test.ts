@@ -8,7 +8,9 @@ const kpi = (over: Partial<KpiItem>): KpiItem => ({ id: 'k', label: 'Zzz label n
 describe('embedCardTexts', () => {
   it('takes the Spanish name from the table, also when it is written the same', () => {
     expect(embedCardTexts({ slug: 'ukraine-war', shortName: 'Ukraine War' }, []).name.attrs['data-es']).toBe('Guerra en Ucrania');
-    expect(embedCardTexts({ slug: 'cdmx', shortName: 'CDMX' }, []).name.attrs['data-es']).toBe('CDMX');
+    // Once every language's memory has the name, and it is the same in all, it needs no attribute.
+    const same = embedCardTexts({ slug: 'cdmx', shortName: 'CDMX' }, []).name;
+    expect('data-i18n' in same.attrs ? same.attrs['data-es'] : same.text).toBe('CDMX');
   });
 
   it('leaves out the languages that have no translation, so the script marks them as English', () => {
