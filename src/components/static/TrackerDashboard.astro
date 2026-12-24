@@ -24,6 +24,7 @@ import PoliticalGrid from './PoliticalGrid.astro';
 import MilitaryLists from './MilitaryLists.astro';
 import SourceLegend from './SourceLegend.astro';
 import EmbedModal from './EmbedModal.astro';
+import TopicFiles from './TopicFiles.astro';
 import Footer from './Footer.astro';
 import GeoBreadcrumb from './GeoBreadcrumb.astro';
 import RelatedTrackers from './RelatedTrackers.astro';
@@ -269,6 +270,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         neighborhood={config.neighborhood}
       />
     )}
+    <TopicFiles slug={slug} dataUrl={dataUrl} locale={locale} />
     {isEnglish && <EmbedModal trackerSlug={slug} trackerName={config.shortName} />}
     <SourceLegend locale={locale} />
     <SearchFacets kind="tracker" config={config} locale={locale} />

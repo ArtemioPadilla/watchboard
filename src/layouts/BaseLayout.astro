@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/print.css';
 import CriticalCSS from '../components/static/CriticalCSS.astro';
 import SiteHeader from '../components/static/SiteHeader.astro';
 import AlertsBell from '../components/static/AlertsBell.astro';
@@ -314,6 +315,7 @@ const ogImageUrl = ogImage ?? (trackerSlug
   {menu && <SiteHeader locale={locale as Locale} fallbackPath={trackerSlug ? `/${trackerSlug}/` : undefined} />}
   {menu && locale === 'en' && <LocaleOffer />}
   <slot />
+  {canonical && <p class="print-only">{pageUrl}</p>}
 
   <script>
     // ── i18n: swap content for locale-specific data attributes ──

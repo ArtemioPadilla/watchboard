@@ -1,0 +1,45 @@
+/* Any page on paper: dark on white, the reading and nothing to press, with its
+   address at the end. What a topic keeps folded is opened by topic-files.ts. */
+.print-only { display: none; }
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg-primary: white;
+    --bg-secondary: white;
+    --bg-card: white;
+    --bg-card-hover: white;
+    --panel: white;
+    --panel-solid: white;
+    --fill-soft: transparent;
+    --fill-hover: transparent;
+    --border: silver;
+    --border-light: silver;
+    --text-primary: black;
+    --text-secondary: darkslategray;
+    --text-muted: darkslategray;
+    --text-muted-accessible: darkslategray;
+    --accent-red: darkred;
+    --accent-amber: saddlebrown;
+    --accent-blue: navy;
+    --accent-green: darkgreen;
+    --accent-purple: indigo;
+    --selected-bg: white;
+    --selected-text: black;
+  }
+  html, body { background: white; color: black; }
+  body { font-size: 11pt; }
+
+  .no-print, .sh, .skip-link, .tooltip, .feedback-fab, .push-bell-btn, .topic-bar, #sec-map,
+  .chap, .embed-trigger, dialog, video, iframe, .site-footer .footer-links, .topic-alerts, .follow, .topic-globe-link { display: none !important; }
+
+  .print-only { display: block; margin-top: 16pt; font-size: 9pt; overflow-wrap: anywhere; }
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  .topic-more > summary, .dates-more > summary { display: none; }
+  h1, h2, h3 { break-after: avoid; }
+  li, tr, figure, .fig-card, .claim-card { break-inside: avoid; }
+  .print-chapters ul { list-style: none; margin: 0 0 10pt; padding: 0; }
+  .print-chapters li { margin: 0 0 3pt; font-size: 10pt; }
+  .print-chapters h3 { margin: 12pt 0 4pt; }
+}

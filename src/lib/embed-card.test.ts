@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { embedCardTexts, EMBED_FIGURES } from './embed-card';
+import { embedIsFresh } from './embed';
 import type { KpiItem } from './schemas';
 
 const kpi = (over: Partial<KpiItem>): KpiItem => ({ id: 'k', label: 'Zzz label nobody translated', value: '12', color: '#fff', source: 'UN', lastUpdated: '2026-12-01', ...over }) as KpiItem;
@@ -27,6 +28,19 @@ describe('embedCardTexts', () => {
     expect(figures).toHaveLength(EMBED_FIGURES);
     expect(checked!.text.replace(/\s/g, ' ')).toBe('Figures checked: Sep 13 – Oct 30, 2026');
     expect(checked!.attrs['data-es']).toContain('Cifras revisadas: 13');
+  });
+
+  it('keeps the number and leaves its note to the page', () => {
+    const { figures } = embedCardTexts({ slug: 'x', shortName: 'X' }, [kpi({ value: '13,759 confirmed in DRC (Dec 22, WHO)', contested: true }), kpi({ value: '23 (Pentagon tally, per Oct 30 reports)' })]);
+    expect(figures.map((f) => f.value.text)).toEqual(['13,759 confirmed in DRC', '23']);
+    expect(figures.map((f) => f.contested)).toEqual([true, false]);
+  });
+
+  it('is as old as its oldest figure', () => {
+    const { oldest } = embedCardTexts({ slug: 'x', shortName: 'X' }, [kpi({ lastUpdated: '2026-12-23' }), kpi({ lastUpdated: '2026-09-13' })]);
+    expect(oldest).toBe('2026-09-13T00:00:00.000Z');
+    expect(embedIsFresh(oldest!, new Date('2026-12-24T12:00:00Z'))).toBe(false);
+    expect(embedIsFresh('2026-12-11', new Date('2026-12-24T12:00:00Z'))).toBe(true);
   });
 
   it('one day is one date; counters and closed figures give none', () => {

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { fetchTrackerData } from '../../../lib/tracker-data-client';
-import type { TrackerDataPayload } from '../../../lib/tracker-data-payload';
+import type { TrackerDataView } from '../../../lib/tracker-data-payload';
 
 export interface TrackerDataState {
-  data: TrackerDataPayload | null;
+  data: TrackerDataView | null;
   error: Error | null;
 }
 

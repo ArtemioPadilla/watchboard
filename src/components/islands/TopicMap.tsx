@@ -2,8 +2,9 @@
  * The topic's map, on every screen (plan 2.1). It replaces two mounts of the
  * same map (the desktop column and the phone's MAP tab).
  *
- * - The data comes from the dashboard payload, on mount, not in the page
- *   (~850 KB per topic).
+ * - The data comes from the dashboard payload, on mount, not in the page: the
+ *   page mounts it when the reader comes near. On a slow connection, or with
+ *   the browser's data saver on, not even then: a button asks for it.
  * - On a touch screen one finger scrolls the page past the map and two move
  *   it; full screen gives it one-finger panning. Full screen is a fixed layer
  *   with the page behind it inert: iPhones have no Fullscreen API.
@@ -18,6 +19,7 @@ import { AlsoInContext } from './shared/AlsoInContext';
 import { t, type Locale } from '../../i18n/translations';
 import { withEventPlaces } from '../../lib/event-places-view';
 import { inertAround } from '../../lib/dialog-a11y';
+import { isMapAddress } from '../../lib/home-client';
 
 const IntelMap = lazy(() => import('./IntelMap'));
 
@@ -43,7 +45,29 @@ interface Props {
 /** Something open over the map that takes Esc before full screen does. */
 const TAKES_ESC = '.sel-card, .map-dossier, .map-radio-card, .replay-bar, [data-testid="events-panel"]';
 
-export default function TopicMap({ trackerSlug, dataUrl, locale = 'en', categories, ...map }: Props) {
+/** Data saver on, or a connection that takes many seconds for a map (Chromium says; others get the map). */
+export function savesData(nav: { connection?: { saveData?: boolean; effectiveType?: string } } = navigator as never): boolean {
+  const c = nav.connection;
+  return !!c && (c.saveData === true || /^(slow-2g|2g|3g)$/.test(c.effectiveType ?? ''));
+}
+
+export default function TopicMap(props: Props) {
+  const [asked, setAsked] = useState(false);
+  const [wait, setWait] = useState<boolean | null>(null);
+  // An address that is of the map asked for it already.
+  useEffect(() => { setWait(savesData() && !isMapAddress(window.location)); }, []);
+  const { locale = 'en' } = props;
+  if (wait === false || asked) return <LoadedMap {...props} />;
+  return (
+    <div className="topic-map" data-testid="topic-map">
+      <p className="topic-map-note">
+        {wait ? <button type="button" className="wb-pill" onClick={() => setAsked(true)}>{t('map.load', locale)}</button> : t('map.loading', locale)}
+      </p>
+    </div>
+  );
+}
+
+function LoadedMap({ trackerSlug, dataUrl, locale = 'en', categories, ...map }: Props) {
   const { data, error } = useTrackerData(dataUrl ?? `/api/data/${trackerSlug}.json`);
   const root = useRef<HTMLDivElement>(null);
   const [full, setFull] = useState(false);

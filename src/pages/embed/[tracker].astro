@@ -22,7 +22,7 @@ import { showsDayCount } from '../../lib/day-count';
 import { loadTrackerData } from '../../lib/data';
 import type { KpiItem } from '../../lib/schemas';
 import type { TrackerConfig } from '../../lib/tracker-config';
-import { EMBED_CSP, EMBED_FRESHNESS_LABELS, EMBED_FRESH_HOURS, EMBED_RECENT_HOURS, embedFreshness } from '../../lib/embed';
+import { EMBED_CSP, EMBED_FRESH_DAYS, EMBED_FRESH_LABEL, embedIsFresh } from '../../lib/embed';
 import { embedCardTexts } from '../../lib/embed-card';
 import { topicOpen } from '../../lib/page-frame';
 import { methodologyPath, shortDisclosureLabel } from '../../lib/ai-disclosure';
@@ -58,10 +58,11 @@ try {
 }
 const card = embedCardTexts(config, kpis);
 
-// Build-time freshness: what a reader without JS sees. The end-of-body script
-// recomputes it against the reader's clock from data-updated.
-const freshness = embedFreshness(lastUpdated);
-const L = EMBED_FRESHNESS_LABELS;
+// What a reader without JS sees; the script at the end of the body measures it
+// again with the reader's clock. A story that ended is not out of date.
+const open = topicOpen(config, new Date().toISOString().slice(0, 10));
+const measured = card.oldest ?? lastUpdated;
+const fresh = embedIsFresh(measured);
 
 // Resolve accent color — validate as a hex color before interpolating into
 // the inline <style> below (CSS injection guard); fallback to neutral blue.
@@ -102,6 +103,7 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       --border: #2a2d3a;
       --text-primary: #e8e9ed;
       --text-secondary: #9498a8;
+      --amber: #f39c12;
     }
 
     /* ── Light theme ── */
@@ -111,6 +113,7 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       --border: #d0d0d8;
       --text-primary: #1a1a2e;
       --text-secondary: #555566;
+      --amber: #8a5300;
     }
 
     body {
@@ -189,7 +192,9 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       color: var(--text-secondary);
     }
 
-    .badge-fresh::before {
+    .embed-badge[hidden] { display: none; }
+
+    .embed-badge::before {
       content: '';
       display: inline-block;
       width: 7px;
@@ -206,32 +211,35 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       list-style: none;
     }
 
+    .embed-kpi[hidden] { display: none; }
+
     .embed-kpi {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      line-height: 21px;
+      line-height: 18px;
+      padding: 2px 0;
     }
 
     .embed-kpi-value {
       flex: 0 1 auto;
-      max-width: 60%;
+      max-width: 62%;
       font-size: 14px;
       font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .embed-kpi-label {
+    .embed-disputed { color: var(--amber); }
+
+    .embed-kpi-name {
       flex: 1 1 0;
       min-width: 0;
       font-size: 12px;
+      line-height: 15px;
       color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow-wrap: anywhere;
     }
+
+    .embed-checked.is-old { color: var(--amber); }
 
     .embed-checked {
       font-size: 12px;
@@ -285,21 +293,20 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
         <div class="embed-name" {...card.name.attrs}>{card.name.text}</div>
         {showsDayCount(dayCount) && <div class="embed-day-count"><span data-i18n data-es="Día" data-fr="Jour" data-pt="Dia">Day</span> {dayCount}</div>}
       </div>
-      {/* A story that ended is not out of date: its figures carry the day they were checked. */}
-      {topicOpen(config, new Date().toISOString().slice(0, 10)) && <span class={`embed-badge badge-${freshness}`} data-updated={lastUpdated}>{L.en[freshness]}</span>}
+      {open && <span class="embed-badge" data-measured={measured} hidden={!fresh}>{EMBED_FRESH_LABEL.en}</span>}
     </div>
 
     {card.figures.length > 0 && (
       <ul class="embed-kpis">
-        {card.figures.map(({ value, label }) => (
+        {card.figures.map(({ value, label, contested }) => (
           <li class="embed-kpi">
             <span class="embed-kpi-value" {...value.attrs}>{value.text}</span>
-            <span class="embed-kpi-label" {...label.attrs}>{label.text}</span>
+            <span class="embed-kpi-name"><span class="embed-kpi-label" {...label.attrs}>{label.text}</span>{contested && <> · <span class="embed-disputed" data-i18n data-es="en disputa" data-fr="contesté" data-pt="contestado">disputed</span></>}</span>
           </li>
         ))}
       </ul>
     )}
-    {card.checked && <div class="embed-checked" {...card.checked.attrs}>{card.checked.text}</div>}
+    {card.checked && <div class:list={['embed-checked', open && !fresh && 'is-old']} {...card.checked.attrs}>{card.checked.text}</div>}
 
     <div class="embed-footer">
       <a class="embed-link" href={dashboardUrl} target="_blank" rel="noopener" data-i18n
@@ -314,7 +321,7 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       data-es={shortDisclosureLabel('ai', 'es')} data-fr={shortDisclosureLabel('ai', 'fr')} data-pt={shortDisclosureLabel('ai', 'pt')}
       data-href-es={methodologyPath('es', basePath)}>{shortDisclosureLabel('ai', 'en')}</a>
   </div>
-  <script is:inline define:vars={{ labels: L, freshHours: EMBED_FRESH_HOURS, recentHours: EMBED_RECENT_HOURS }}>
+  <script is:inline define:vars={{ labels: EMBED_FRESH_LABEL, freshDays: EMBED_FRESH_DAYS }}>
     (function(){
       var m=/[?&]lang=(en|es|fr|pt)(?:&|$)/.exec(location.search),l=m?m[1]:'';
       if(!l){try{l=localStorage.getItem('watchboard-locale')||''}catch(e){}}
@@ -327,14 +334,23 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
           var h=el.getAttribute('data-href-'+l);if(h)el.setAttribute('href',h);
         });
       }
-      var b=document.querySelector('[data-updated]');
+      var b=document.querySelector('[data-measured]');
       if(b){
-        var t=Date.parse(b.getAttribute('data-updated'));
-        var h=(Date.now()-t)/36e5;
-        var k=isNaN(t)?'stale':h<=freshHours?'fresh':h<=recentHours?'recent':'stale';
-        b.className='embed-badge badge-'+k;
-        b.textContent=labels[l][k];
+        var fresh=Date.now()-Date.parse(b.getAttribute('data-measured'))<=(freshDays+1)*864e5;
+        b.hidden=!fresh;
+        b.textContent=labels[l];
+        var c=document.querySelector('.embed-checked');
+        if(c)c.classList.toggle('is-old',!fresh);
       }
+      // A frame too low for long names shows fewer figures, never a cut one.
+      var card=document.querySelector('.embed-card'),rows=document.querySelectorAll('.embed-kpi');
+      var fit=function(){
+        rows.forEach(function(r){r.hidden=false});
+        for(var i=rows.length-1;i>0&&card.offsetHeight+16>innerHeight;i--)rows[i].hidden=true;
+      };
+      fit();
+      addEventListener('resize',fit);
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
     })();
   </script>
 </body>

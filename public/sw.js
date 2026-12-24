@@ -89,31 +89,58 @@ async function cacheFirst(request, cacheName) {
   }
 }
 
+/**
+ * A page is the same file whatever follows its "?": the map writes the view in
+ * the address as it is used, and the topic just read did not open without a
+ * network because that exact address had never been fetched.
+ */
+function pageKey(request) {
+  const url = new URL(request.url);
+  return url.origin + url.pathname;
+}
+
 async function networkFirst(request, cacheName) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    // A redirect cannot be answered from a cache to a navigation.
+    if (response.ok && !response.redirected) {
       const cache = await caches.open(cacheName);
-      cache.put(request, response.clone());
+      cache.put(pageKey(request), response.clone());
     }
     return response;
   } catch {
-    // Network failed — try cache
-    const cached = await caches.match(request);
-    if (cached) return cached;
-
-    // Nothing in cache either — return a minimal offline page
-    return new Response(
-      '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Offline</title>'
-      + '<style>body{background:#0d1117;color:#c9d1d9;font-family:system-ui;display:flex;'
-      + 'align-items:center;justify-content:center;min-height:100vh;margin:0}'
-      + 'div{text-align:center}h1{font-size:1.5rem;margin-bottom:.5rem}'
-      + 'p{opacity:.7;font-size:.9rem}</style></head>'
-      + '<body><div><h1>Watchboard is offline</h1>'
-      + '<p>Check your connection and try again.</p></div></body></html>',
-      { status: 503, headers: { 'Content-Type': 'text/html' } }
-    );
+    const key = pageKey(request);
+    for (const at of key.endsWith('/') ? [key] : [key, key + '/']) {
+      const cached = await caches.match(at, { ignoreSearch: true });
+      if (cached) return cached;
+    }
+    return offlinePage(new URL(request.url).pathname);
   }
+}
+
+const OFFLINE_WORDS = {
+  en: ['You are offline', 'This page has not been opened on this device before, so there is no copy of it. The ones you have read do open.', 'Back to what I was reading', 'Try again'],
+  es: ['Sin conexión', 'Esta página no se había abierto en este dispositivo, así que no hay copia. Las que ya leíste sí abren.', 'Volver a lo que leía', 'Reintentar'],
+  fr: ['Hors connexion', 'Cette page n’avait jamais été ouverte sur cet appareil : il n’y en a pas de copie. Celles que vous avez lues s’ouvrent.', 'Revenir à ma lecture', 'Réessayer'],
+  pt: ['Sem conexão', 'Esta página ainda não tinha sido aberta neste aparelho, então não há cópia. As que você já leu abrem.', 'Voltar ao que eu lia', 'Tentar de novo'],
+};
+
+/** Nothing saved for the address: say so in the language of the page, with a way back. */
+function offlinePage(pathname) {
+  const lang = (/^\/(es|fr|pt)\//.exec(pathname) || [])[1] || 'en';
+  const [title, text, back, retry] = OFFLINE_WORDS[lang];
+  const home = lang === 'en' ? '/' : `/${lang}/`;
+  return new Response(
+    `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · Watchboard</title>`
+    + '<style>body{background:#0a0b0e;color:#e8e9ed;font:1rem/1.5 "DM Sans",system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh}'
+    + 'main{max-width:30rem;padding:24px}h1{font-size:1.75rem;line-height:1.2;margin:0 0 12px}p{margin:0 0 24px}'
+    + 'button,a{display:inline-block;font:inherit;color:inherit;background:none;border:1px solid #9498a8;border-radius:999px;padding:10px 18px;margin:0 8px 8px 0;cursor:pointer;text-decoration:none}'
+    + '.main{background:#e8e9ed;color:#0a0b0e;border-color:#e8e9ed}</style></head>'
+    + `<body><main><h1>${title}</h1><p>${text}</p>`
+    + `<button class="main" type="button" onclick="history.length>1?history.back():location.assign('${home}')">${back}</button>`
+    + `<button type="button" onclick="location.reload()">${retry}</button></main></body></html>`,
+    { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+  );
 }
 
 async function staleWhileRevalidate(request, cacheName) {

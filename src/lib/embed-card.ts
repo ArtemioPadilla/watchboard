@@ -13,6 +13,7 @@
 import type { Locale } from '../i18n/translations';
 import { EMBED_LANGS, type EmbedLang } from './embed';
 import { localText, localValue, type Said } from './local-text';
+import { kpiChipValue } from './kpi-chip';
 import type { KpiItem } from './schemas';
 import { trackerNameEs } from './tracker-names-es';
 
@@ -28,10 +29,20 @@ export interface EmbedText { text: string; attrs: Record<string, string> }
 
 export interface EmbedCardTexts {
   name: EmbedText;
-  figures: Array<{ value: EmbedText; label: EmbedText }>;
+  figures: Array<{ value: EmbedText; label: EmbedText; /** Its sources disagree. */ contested: boolean }>;
   /** "Figures checked: Nov 12 – Dec 23, 2026"; absent when no figure has a date of its own. */
   checked?: EmbedText;
+  /** The oldest of those days (YYYY-MM-DD…): what the freshness badge measures. */
+  oldest?: string;
 }
+
+/**
+ * The figure without its note ("13,759 confirmed in DRC (…", "23 (Pentagon
+ * tally, per Oct 30 reports)"): the card has no room for it and cut both the
+ * number and its name. The page has the note.
+ */
+const FIGURE_MAX = 26;
+const bare = (s: Said): Said => ({ ...s, text: kpiChipValue(s.text, FIGURE_MAX) });
 
 const OTHERS = EMBED_LANGS.filter((l) => l !== 'en');
 
@@ -53,10 +64,12 @@ const CHECKED: Record<EmbedLang, (dates: string) => string> = {
 };
 const DATES: Record<EmbedLang, string> = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' };
 
+/** Days of the figures that can go out of date: a day counter is computed on every build, and the figure of a closed period is not checked again. */
+const checkedDays = (kpis: readonly KpiItem[]): number[] =>
+  kpis.filter((k) => !k.dayCounter && !k.static).map((k) => Date.parse(k.lastUpdated ?? '')).filter((t) => !Number.isNaN(t));
+
 /** The days the figures were last checked, first to last: one date when it is the same day. */
-function checkedText(kpis: readonly KpiItem[]): EmbedText | undefined {
-  // A day counter is computed on every build, and the figure of a closed period is not checked again.
-  const days = kpis.filter((k) => !k.dayCounter && !k.static).map((k) => Date.parse(k.lastUpdated ?? '')).filter((t) => !Number.isNaN(t));
+function checkedText(days: readonly number[]): EmbedText | undefined {
   if (days.length === 0) return undefined;
   const say = (l: EmbedLang) => CHECKED[l](
     new Intl.DateTimeFormat(DATES[l], { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).formatRange(Math.min(...days), Math.max(...days)),
@@ -66,7 +79,8 @@ function checkedText(kpis: readonly KpiItem[]): EmbedText | undefined {
 
 export function embedCardTexts(topic: { slug: string; shortName: string }, kpis: readonly KpiItem[]): EmbedCardTexts {
   const top = kpis.slice(0, EMBED_FIGURES);
-  const checked = checkedText(top);
+  const days = checkedDays(top);
+  const checked = checkedText(days);
   return {
     // The table of Spanish names answers for "CDMX" too, which is no English name left as it was.
     name: inEvery(topic.shortName, (l) => {
@@ -74,9 +88,10 @@ export function embedCardTexts(topic: { slug: string; shortName: string }, kpis:
       return es ? { text: es } : localText(topic.shortName, l);
     }),
     figures: top.map((k) => ({
-      value: inEvery(String(k.value), (l) => localValue(String(k.value), l)),
+      value: inEvery(kpiChipValue(String(k.value), FIGURE_MAX), (l) => bare(localValue(String(k.value), l))),
       label: inEvery(k.label, (l) => localText(k.label, l)),
+      contested: k.contested === true,
     })),
-    ...(checked ? { checked } : {}),
+    ...(checked ? { checked, oldest: new Date(Math.min(...days)).toISOString() } : {}),
   };
 }
