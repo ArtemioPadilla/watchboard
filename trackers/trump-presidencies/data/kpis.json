@@ -26,17 +26,15 @@
   },
   {
     "id": "avg-tariff-rate",
-    "label": "Average US Tariff Rate",
-    "value": "~10–12.5%",
+    "label": "Average Effective US Tariff Rate",
+    "value": "6.9%",
     "color": "amber",
-    "source": "Peterson Institute for International Economics / USTR",
+    "source": "USAFacts, from US customs data (August 2026)",
     "contested": true,
-    "contestNote": "Sep 18: Trump signed the Lindsey O. Graham Sanctioning Russia and Iran Act, giving him standing authority to impose tariffs up to 100% on countries — chiefly China and India — that buy Russian crude oil or natural gas or help Russia evade sanctions; no country has yet been tariffed under it. Aug 21: US-Canada trade talks collapsed hours before a midnight deadline; the 50% Section 338 tariffs on ~$20B of Canadian dairy/alcohol/furniture/vehicles (paused Aug 19) took effect. Aug 24: Trump said Canada auto, parts, and steel tariffs would rise to 50% on Jan 1, 2027. Aug 25: Canada retaliated with C$27.6B (~$19.94B) in dollar-for-dollar counter-tariffs on ~700 US products (15/25/50% tiers on steel, aluminum, cheese, appliances, electronics), effective Sept 8, plus a C$7.5B business/worker support package. Jul 23: USTR finalized Section 301 forced-labor tariffs (10-12.5%) on 80+ trading partners; China rate remains 145% via Section 301. SCOTUS struck IEEPA tariffs Feb 2026; $166B in refunds processing.",
-    "delta": "+11pp vs pre-Trump baseline; new 100% authority unexercised",
-    "deltaNote": "US-Canada trade war escalated Aug 21-25: talks collapsed, 50% sectoral tariffs took effect, Trump threatened further 50% auto/steel duties for 2027, and Canada answered with ~$20B in dollar-for-dollar retaliation effective Sept 8. Sep 18 Graham Act adds a new, not-yet-used lever targeting Russian-oil buyers.",
+    "delta": "22.8% on goods from China",
     "trend": "up",
-    "lastUpdated": "2026-09-18T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://usafacts.org/answers/what-is-the-average-us-tariff-rate-overall/countries/china/"
   },
   {
     "id": "border-crossings-2025",
@@ -133,8 +131,8 @@
   },
   {
     "id": "trump-approval-rating",
-    "label": "Trump Approval Rating (Dec 7, 2026 — Reuters/Ipsos 32%)",
-    "value": "32% approve (Reuters/Ipsos, Dec 7)",
+    "label": "Trump Approval Rating (Reuters/Ipsos)",
+    "value": "32%",
     "color": "red",
     "source": "Reuters/Ipsos via Korea Times, Dec 8 2026",
     "contested": true,

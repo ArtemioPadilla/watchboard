@@ -9,6 +9,7 @@
  * validate-tracker-data.ts fails when two members still differ. Pure.
  */
 import { z } from 'zod';
+import { splitSentences } from '../../src/lib/digest-text';
 import { magnitude } from '../../src/lib/figures';
 import { classifySource } from '../../src/lib/source-tiers';
 import type { Row } from './rows-file';
@@ -75,7 +76,7 @@ export function jumps(before: string, after: string): boolean {
 /** A note without the sentences that quote the figure it no longer goes with. */
 function noteWithout(note: string, old: string): string {
   const n = /\d[\d,.]*\d/.exec(old)?.[0];
-  return n ? note.split(/(?<=[.!?])\s+(?=[\p{Lu}\d'"“(~])/u).filter((x) => !x.includes(n)).join(' ') : note;
+  return n && note.includes(n) ? splitSentences(note).filter((x) => !x.includes(n)).join(' ').trim() : note;
 }
 
 const KPI_CHANGE = ['delta', 'deltaNote', 'deltaDetail', 'trend', 'contested', 'contestNote'] as const;

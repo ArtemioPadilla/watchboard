@@ -675,6 +675,23 @@
         "sudan-conflict/kpis/aid-workers-killed",
         "sudan-conflict/casualties/aid-workers-killed"
       ]
+    },
+    {
+      "id": "us-gdp-quarter",
+      "what": "US GDP growth in the latest quarter, annualized",
+      "members": [
+        "global-recession-risk/kpis/us-gdp-q1-2026-advance",
+        "united-states/kpis/us-gdp-growth-q4-2025"
+      ]
+    },
+    {
+      "id": "us-consumer-sentiment",
+      "what": "University of Michigan consumer sentiment index",
+      "members": [
+        "global-recession-risk/kpis/michigan-consumer-sentiment",
+        "united-states/kpis/umich-consumer-sentiment"
+      ],
+      "labels": "\\bmichigan\\b.*\\bsentiment\\b|\\bsentiment\\b.*\\bmichigan\\b"
     }
   ]
 }

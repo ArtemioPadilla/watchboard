@@ -108,15 +108,19 @@
   },
   {
     "id": "umich-consumer-sentiment",
-    "label": "UMich Consumer Sentiment (Final Jun 2026)",
-    "value": "49.5",
+    "label": "US Consumer Sentiment (University of Michigan)",
+    "value": "56.4",
     "color": "red",
-    "source": "University of Michigan Surveys of Consumers — Final June Reading (Jun 26, 2026)",
+    "source": "University of Michigan, final December (Dec 18, 2026)",
     "contested": false,
-    "delta": "+10.5% from April's low",
-    "deltaNote": "June final reading 49.5, up from April's low as gasoline prices moderated; still 13% below February 2026 (pre-Iran-conflict) and ~20% below a year earlier; year-ahead inflation expectations eased to 4.6% (from 4.8%); next release Jul 31, 2026",
     "trend": "up",
-    "lastUpdated": "2026-06-26T13:30:00Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/",
+    "deltaDetail": {
+      "value": 4.9,
+      "direction": "up",
+      "period": "since Nov 2026"
+    }
   },
   {
     "id": "iran-ceasefire-us-diplomatic",
@@ -193,20 +197,20 @@
   },
   {
     "id": "us-gdp-growth-q4-2025",
-    "label": "GDP Growth — Q2 2026 (Second Estimate)",
-    "value": "+1.5%",
+    "label": "US GDP Growth (Latest Quarter, Annualized)",
+    "value": "+4.3%",
     "color": "blue",
-    "source": "Bureau of Economic Analysis — Second Estimate (Aug 26, 2026)",
+    "source": "BEA GDP Second Estimate, Q3 2026 (released November 25, 2026)",
     "contested": false,
-    "delta": "Down from +2.1% in Q1 2026 (final)",
-    "deltaNote": "Q2 2026 real GDP grew at a 1.5% annualized rate, unchanged from the advance estimate, driven by consumer spending, exports and investment, partly offset by a decline in government spending; the final Q2 estimate is due in late September",
-    "trend": "down",
+    "delta": "+0.9pp vs advance estimate (+3.4%)",
+    "deltaNote": "NOV 25: Q3 second estimate revised up to +4.3% annualized from +3.4% advance, on investment (software) and goods spending; Q2 +2.2%. Third estimate on Dec 23 left growth at +4.3% (CNBC).",
+    "trend": "up",
     "deltaDetail": {
-      "value": -0.6,
-      "direction": "down",
-      "period": "since Q1 2026 final"
+      "value": 0.9,
+      "direction": "up",
+      "period": "since advance estimate"
     },
-    "lastUpdated": "2026-08-26T14:00:00Z"
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "cpi-inflation-june-2026",
