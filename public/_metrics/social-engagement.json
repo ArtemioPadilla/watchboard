@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T05:31:48.833Z",
+  "generatedAt": "2026-12-24T05:31:30.777Z",
   "windowStart": "2026-11-23",
   "followers": {
-    "bluesky": 21,
+    "bluesky": 19,
     "telegram": 6
   },
   "sources": {
@@ -441,17 +441,49 @@
       "channel": "bluesky",
       "kind": "alert",
       "week": "2026-W52",
-      "posts": 18,
+      "posts": 23,
       "likes": 3,
       "reposts": 1,
       "replies": 0,
       "quotes": 0,
       "interactions": 4,
-      "interactionsPerPost": 0.22,
+      "interactionsPerPost": 0.17,
       "langs": {
-        "en": 18
+        "en": 23
       },
-      "utmClicks": 1
+      "utmClicks": 2
+    },
+    {
+      "channel": "bluesky",
+      "kind": "video_brief",
+      "week": "2026-W52",
+      "posts": 4,
+      "likes": 1,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 1,
+      "interactionsPerPost": 0.25,
+      "langs": {
+        "en": 4
+      },
+      "utmClicks": 0
+    },
+    {
+      "channel": "bluesky",
+      "kind": "video_progress",
+      "week": "2026-W52",
+      "posts": 4,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 0,
+      "interactionsPerPost": 0,
+      "langs": {
+        "en": 4
+      },
+      "utmClicks": 0
     },
     {
       "channel": "bluesky",
@@ -468,38 +500,6 @@
         "en": 3
       },
       "utmClicks": 1
-    },
-    {
-      "channel": "bluesky",
-      "kind": "video_brief",
-      "week": "2026-W52",
-      "posts": 3,
-      "likes": 1,
-      "reposts": 0,
-      "replies": 0,
-      "quotes": 0,
-      "interactions": 1,
-      "interactionsPerPost": 0.33,
-      "langs": {
-        "en": 3
-      },
-      "utmClicks": 0
-    },
-    {
-      "channel": "bluesky",
-      "kind": "video_progress",
-      "week": "2026-W52",
-      "posts": 3,
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "quotes": 0,
-      "interactions": 0,
-      "interactionsPerPost": 0,
-      "langs": {
-        "en": 3
-      },
-      "utmClicks": 0
     },
     {
       "channel": "bluesky",
@@ -789,7 +789,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W52",
-      "posts": 133,
+      "posts": 153,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -803,7 +803,7 @@
       "channel": "telegram",
       "kind": "alert",
       "week": "2026-W52",
-      "posts": 21,
+      "posts": 28,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -817,7 +817,7 @@
       "channel": "telegram",
       "kind": "video_brief",
       "week": "2026-W52",
-      "posts": 3,
+      "posts": 4,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -831,7 +831,7 @@
       "channel": "telegram",
       "kind": "video_progress",
       "week": "2026-W52",
-      "posts": 3,
+      "posts": 4,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -969,7 +969,7 @@
         "createdAt": "2026-12-21T00:01:08.407Z",
         "interactions": 0
       },
-      "worstTies": 25
+      "worstTies": 32
     }
   ],
   "history": [
@@ -1371,12 +1371,12 @@
       "week": "2026-W52",
       "start": "2026-12-21",
       "bluesky": {
-        "posts": 29,
+        "posts": 36,
         "interactions": 6,
-        "clicks": 8
+        "clicks": 9
       },
       "telegram": {
-        "posts": 161,
+        "posts": 190,
         "clicks": 0
       }
     }
