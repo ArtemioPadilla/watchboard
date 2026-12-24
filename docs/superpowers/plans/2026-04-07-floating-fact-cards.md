@@ -1,5 +1,7 @@
 # Floating Fact Cards with Carousel — Implementation Plan
 
+> **Status (2026-12-24):** done, then replaced. Shipped in #33 (2026-04-07); the 2D map and the globe now share one `SelectionCard.tsx` (globe plan F1, December 2026).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace slot-based fact cards with floating panels anchored to clicked globe entities, with a carousel to cycle through recently clicked items.
@@ -35,7 +37,7 @@
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/useEntityScreenPosition.ts`
 
-- [ ] **Step 1: Create the hook**
+- [x] **Step 1: Create the hook**
 
 ```typescript
 import { useState, useEffect, useRef } from 'react';
@@ -118,7 +120,7 @@ export function useEntityScreenPosition(
 }
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/useEntityScreenPosition.ts
@@ -132,7 +134,7 @@ git commit -m "feat(globe): add useEntityScreenPosition hook for tracking entiti
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/FloatingFactCard.tsx`
 
-- [ ] **Step 1: Create the component**
+- [x] **Step 1: Create the component**
 
 ```tsx
 import { useMemo, useCallback } from 'react';
@@ -487,7 +489,7 @@ const S: Record<string, React.CSSProperties> = {
 };
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/FloatingFactCard.tsx
@@ -504,7 +506,7 @@ git commit -m "feat(globe): add FloatingFactCard component with carousel"
 
 This task replaces the old selectedPoint/selectedEntity system with the carousel and floating card.
 
-- [ ] **Step 1: Export entity position from useConflictData**
+- [x] **Step 1: Export entity position from useConflictData**
 
 In `src/components/islands/CesiumGlobe/useConflictData.ts`, update the `GenericEntityInfo` interface to include a position:
 
@@ -520,7 +522,7 @@ Then find where `onEntitySelect` is called (in the click handler). Pass the enti
 
 The entity's position is stored in the `pointMapRef` for map points. For generic entities (flights, satellites), the position is available from the entity itself via `entity.position.getValue(viewer.clock.currentTime)`. Extract lat/lon from the Cartesian3.
 
-- [ ] **Step 2: Replace state in CesiumGlobe.tsx**
+- [x] **Step 2: Replace state in CesiumGlobe.tsx**
 
 In CesiumGlobe.tsx, replace the old state (around lines 107-108):
 
@@ -541,7 +543,7 @@ import FloatingFactCard, { type CarouselEntity } from './FloatingFactCard';
 import { Cartesian3 } from 'cesium';
 ```
 
-- [ ] **Step 3: Update click handlers**
+- [x] **Step 3: Update click handlers**
 
 Replace the existing `handlePointSelect` and `handleEntitySelect` callbacks (around lines 415-424):
 
@@ -593,7 +595,7 @@ const handleEntitySelect = useCallback((info: GenericEntityInfo) => {
 }, []);
 ```
 
-- [ ] **Step 4: Remove fact cards from the right column**
+- [x] **Step 4: Remove fact cards from the right column**
 
 In the right column JSX (around lines 577-594), remove the `selectedPoint` and `selectedEntity` conditional blocks. The right column should only contain Intel feed + Telemetry:
 
@@ -618,7 +620,7 @@ In the right column JSX (around lines 577-594), remove the `selectedPoint` and `
 </div>
 ```
 
-- [ ] **Step 5: Add FloatingFactCard render**
+- [x] **Step 5: Add FloatingFactCard render**
 
 After the right column div, add the floating card (still inside `.globe-wrapper`):
 
@@ -635,7 +637,7 @@ After the right column div, add the floating card (still inside `.globe-wrapper`
 )}
 ```
 
-- [ ] **Step 6: Update KPI strip visibility check**
+- [x] **Step 6: Update KPI strip visibility check**
 
 The old code hid KPIs when `selectedPoint || selectedEntity`. Replace with carousel check:
 
@@ -643,7 +645,7 @@ The old code hid KPIs when `selectedPoint || selectedEntity`. Replace with carou
 {carouselEntities.length === 0 && hasPanelInSlot('top-right', 'kpi-strip') && (
 ```
 
-- [ ] **Step 7: Handle entity removal (filter toggle)**
+- [x] **Step 7: Handle entity removal (filter toggle)**
 
 When filters change and entities are removed from the globe, stale carousel entries should be cleaned up. Add an effect that prunes the carousel when `filteredPoints` changes:
 
@@ -663,7 +665,7 @@ useEffect(() => {
 }, [filteredPoints, carouselEntities.length]);
 ```
 
-- [ ] **Step 8: Add Escape key handler**
+- [x] **Step 8: Add Escape key handler**
 
 In the existing keyboard handler (or add one), dismiss the card on Escape:
 
@@ -679,12 +681,12 @@ useEffect(() => {
 }, [carouselEntities.length]);
 ```
 
-- [ ] **Step 9: Verify tests pass**
+- [x] **Step 9: Verify tests pass**
 
 Run: `npx vitest run 2>&1 | tail -5`
 Expected: All tests pass
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx src/components/islands/CesiumGlobe/useConflictData.ts
@@ -697,17 +699,17 @@ git commit -m "feat(globe): wire FloatingFactCard with carousel into CesiumGlobe
 
 **Files:** None (testing only)
 
-- [ ] **Step 1: Run all tests**
+- [x] **Step 1: Run all tests**
 
 Run: `npx vitest run 2>&1 | tail -10`
 Expected: All tests pass
 
-- [ ] **Step 2: Build**
+- [x] **Step 2: Build**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds
 
-- [ ] **Step 3: Visual verification on dev server**
+- [x] **Step 3: Visual verification on dev server**
 
 Start dev server and test on `/iran-conflict/globe/`:
 - Click a map point → floating card appears next to it with connecting line
@@ -723,11 +725,11 @@ Test on `/artemis-2/globe/`:
 - Telemetry panel in right column stays visible
 - Mission Identity in bottom-left stays visible
 
-- [ ] **Step 4: Remove unused CesiumInfoPanel import if no longer needed**
+- [x] **Step 4: Remove unused CesiumInfoPanel import if no longer needed**
 
 Check if `CesiumInfoPanel` is still imported in CesiumGlobe.tsx. If the floating card fully replaces it, remove the import. If it's used elsewhere, keep it.
 
-- [ ] **Step 5: Final commit**
+- [x] **Step 5: Final commit**
 
 ```bash
 git add -A

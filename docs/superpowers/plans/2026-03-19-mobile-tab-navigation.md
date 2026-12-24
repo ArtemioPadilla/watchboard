@@ -1,5 +1,7 @@
 # Mobile Tab Navigation Implementation Plan
 
+> **Status (2026-12-24):** done, then replaced. Shipped in #4 (2026-03-20); since 2026-12-22 a phone gets the same page as a computer (`TrackerDashboard.astro`), so the four-tab app and `src/components/islands/mobile/` no longer exist.
+
 > **For agentic workers:** REQUIRED: Use superpowers:subagent-driven-development (if subagents available) or superpowers:executing-plans to implement this plan. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the scroll-based 2D mobile layout and the 3D MobileBottomSheet with a unified app-like tab navigation (MAP / FEED / DATA / INTEL) that works across both 2D and 3D views.
@@ -39,7 +41,7 @@
 **Files:**
 - Create: `src/styles/mobile-tabs.css`
 
-- [ ] **Step 1: Create the mobile tab CSS file**
+- [x] **Step 1: Create the mobile tab CSS file**
 
 This file defines all `mtab-*` styles plus the media query rules that toggle between desktop and mobile layouts.
 
@@ -77,7 +79,7 @@ Media queries at the bottom:
 
 Read `src/styles/globe.css` for the existing `.mobile-sheet-*` styles (around lines 830-860) as reference for the dark theme color palette and spacing conventions. Use the same CSS custom properties (`--bg-primary`, `--bg-secondary`, `--accent-red`, etc.) from `src/styles/global.css`.
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/styles/mobile-tabs.css
@@ -92,13 +94,13 @@ git commit -m "feat: create mobile-tabs.css with mtab-* namespace and media quer
 - Create: `src/components/islands/mobile/MobileHeader.tsx`
 - Create: `src/components/islands/mobile/MobileTabBar.tsx`
 
-- [ ] **Step 1: Create the mobile directory**
+- [x] **Step 1: Create the mobile directory**
 
 ```bash
 mkdir -p src/components/islands/mobile
 ```
 
-- [ ] **Step 2: Create MobileHeader.tsx**
+- [x] **Step 2: Create MobileHeader.tsx**
 
 ```typescript
 // src/components/islands/mobile/MobileHeader.tsx
@@ -144,7 +146,7 @@ export default function MobileHeader({ meta, mapMode, onToggleMapMode, globeEnab
 }
 ```
 
-- [ ] **Step 3: Create MobileTabBar.tsx**
+- [x] **Step 3: Create MobileTabBar.tsx**
 
 ```typescript
 // src/components/islands/mobile/MobileTabBar.tsx
@@ -188,13 +190,13 @@ export default function MobileTabBar({ activeTab, onTabChange, feedBadge }: Prop
 }
 ```
 
-- [ ] **Step 4: Verify compilation**
+- [x] **Step 4: Verify compilation**
 
 ```bash
 npx tsc --noEmit 2>&1 | head -20
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/mobile/
@@ -210,7 +212,7 @@ git commit -m "feat: create MobileHeader and MobileTabBar components"
 
 This is the main orchestrator. It manages shared state (activeTab, mapMode, timeline state) and renders header + tab bar + active tab content.
 
-- [ ] **Step 1: Create MobileTabShell.tsx**
+- [x] **Step 1: Create MobileTabShell.tsx**
 
 ```typescript
 // src/components/islands/mobile/MobileTabShell.tsx
@@ -343,7 +345,7 @@ export default function MobileTabShell({ config, kpis, meta, mapPoints, mapLines
 }
 ```
 
-- [ ] **Step 2: Verify compilation**
+- [x] **Step 2: Verify compilation**
 
 ```bash
 npx tsc --noEmit 2>&1 | head -20
@@ -351,7 +353,7 @@ npx tsc --noEmit 2>&1 | head -20
 
 This will have errors because the tab content components don't exist yet. That's expected — they are created in Tasks 4-7.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/mobile/MobileTabShell.tsx
@@ -369,7 +371,7 @@ git commit -m "feat: create MobileTabShell orchestrator component"
 
 The MAP tab wraps the existing `IntelMap` component (2D) and provides the full-viewport map experience. 3D Cesium support is deferred — the initial implementation shows a placeholder when 3D is selected, since lazy-loading Cesium into the mobile shell is complex and can be a follow-up.
 
-- [ ] **Step 1: Create MobileMapTab.tsx**
+- [x] **Step 1: Create MobileMapTab.tsx**
 
 This wraps `IntelMap` from `../IntelMap` with a compact KPI row above it. The map fills the remaining viewport. The `UnifiedTimelineBar` is already rendered inside `IntelMap`.
 
@@ -429,7 +431,7 @@ export default function MobileMapTab({ mode, points, lines, events, categories, 
 
 Note: Full Cesium integration in the mobile shell is deferred. The 2D/3D toggle on mobile shows 2D map by default. When 3D is selected, it links to the dedicated globe page. This avoids loading ~3MB of Cesium on mobile.
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/mobile/MobileMapTab.tsx
@@ -443,7 +445,7 @@ git commit -m "feat: create MobileMapTab with compact KPI row and IntelMap"
 **Files:**
 - Create: `src/components/islands/mobile/MobileFeedTab.tsx`
 
-- [ ] **Step 1: Create MobileFeedTab.tsx**
+- [x] **Step 1: Create MobileFeedTab.tsx**
 
 The FEED tab shows the situation brief and latest events as expandable cards.
 
@@ -535,7 +537,7 @@ export default function MobileFeedTab({ meta, events }: Props) {
 }
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/mobile/MobileFeedTab.tsx
@@ -549,7 +551,7 @@ git commit -m "feat: create MobileFeedTab with situation brief and event cards"
 **Files:**
 - Create: `src/components/islands/mobile/MobileDataTab.tsx`
 
-- [ ] **Step 1: Create MobileDataTab.tsx**
+- [x] **Step 1: Create MobileDataTab.tsx**
 
 Sub-tabbed view: CASUALTIES / ECONOMIC / MILITARY.
 
@@ -666,7 +668,7 @@ export default function MobileDataTab({ kpis, casualties, econ, strikeTargets, r
 }
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/mobile/MobileDataTab.tsx
@@ -680,7 +682,7 @@ git commit -m "feat: create MobileDataTab with casualties/economic/military sub-
 **Files:**
 - Create: `src/components/islands/mobile/MobileIntelTab.tsx`
 
-- [ ] **Step 1: Create MobileIntelTab.tsx**
+- [x] **Step 1: Create MobileIntelTab.tsx**
 
 Sub-tabbed view: CLAIMS / POLITICAL / TIMELINE.
 
@@ -782,13 +784,13 @@ export default function MobileIntelTab({ claims, political, timeline, avatarLabe
 }
 ```
 
-- [ ] **Step 2: Verify all tab components compile**
+- [x] **Step 2: Verify all tab components compile**
 
 ```bash
 npx tsc --noEmit 2>&1 | head -20
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/mobile/MobileIntelTab.tsx
@@ -805,14 +807,14 @@ git commit -m "feat: create MobileIntelTab with claims/political/timeline sub-ta
 - Modify: `src/pages/[tracker]/index.astro`
 - Modify: `src/styles/global.css` (add CSS import)
 
-- [ ] **Step 1: Add CSS import to global.css**
+- [x] **Step 1: Add CSS import to global.css**
 
 At the top of `src/styles/global.css`, add:
 ```css
 @import './mobile-tabs.css';
 ```
 
-- [ ] **Step 2: Modify index.astro to render both layouts**
+- [x] **Step 2: Modify index.astro to render both layouts**
 
 In `src/pages/[tracker]/index.astro`:
 
@@ -868,13 +870,13 @@ The modified template section should look like:
 
 Note: Use `client:load` (not `client:only`) so the shell SSRs a skeleton.
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 ```bash
 npm run build 2>&1 | tail -10
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/[tracker]/index.astro src/styles/global.css
@@ -891,7 +893,7 @@ git commit -m "feat: integrate MobileTabShell into dashboard page with dual-layo
 - Delete: `src/components/islands/CesiumGlobe/MobileBottomSheet.tsx`
 - Modify: `src/styles/globe.css`
 
-- [ ] **Step 1: Add mobile redirect to globe.astro**
+- [x] **Step 1: Add mobile redirect to globe.astro**
 
 In `src/pages/[tracker]/globe.astro`, add a client-side redirect script in the `<head>` or before `</body>`:
 
@@ -906,20 +908,20 @@ In `src/pages/[tracker]/globe.astro`, add a client-side redirect script in the `
 
 Actually, since this is Astro SSG, add the script inline in the globe page template. Read the existing `globe.astro` to find the right insertion point.
 
-- [ ] **Step 2: Remove MobileBottomSheet from CesiumGlobe.tsx**
+- [x] **Step 2: Remove MobileBottomSheet from CesiumGlobe.tsx**
 
 In `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`:
 1. Remove the `import MobileBottomSheet` line
 2. Remove the `<MobileBottomSheet>` JSX usage
 3. Remove any state/props that were only used by MobileBottomSheet (grep for `isMobileSheetOpen`, `sheetState`, etc.)
 
-- [ ] **Step 3: Delete MobileBottomSheet.tsx**
+- [x] **Step 3: Delete MobileBottomSheet.tsx**
 
 ```bash
 rm src/components/islands/CesiumGlobe/MobileBottomSheet.tsx
 ```
 
-- [ ] **Step 4: Remove `.mobile-sheet-*` CSS from globe.css**
+- [x] **Step 4: Remove `.mobile-sheet-*` CSS from globe.css**
 
 Search for all `.mobile-sheet-*` rules in `src/styles/globe.css` and remove them:
 
@@ -933,7 +935,7 @@ grep -c 'mobile-sheet' src/styles/globe.css
 ```
 Expected: 0.
 
-- [ ] **Step 5: Build and verify**
+- [x] **Step 5: Build and verify**
 
 ```bash
 npm run build 2>&1 | tail -10
@@ -942,7 +944,7 @@ grep -r "MobileBottomSheet" src/ --include="*.tsx" --include="*.ts"
 
 Expected: Build succeeds, no references to MobileBottomSheet remain.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -u
@@ -953,13 +955,13 @@ git commit -m "refactor: remove MobileBottomSheet, add globe mobile redirect"
 
 ### Task 10: Visual verification
 
-- [ ] **Step 1: Start dev server**
+- [x] **Step 1: Start dev server**
 
 ```bash
 npm run dev
 ```
 
-- [ ] **Step 2: Verify mobile view (resize browser to ≤768px)**
+- [x] **Step 2: Verify mobile view (resize browser to ≤768px)**
 
 Open `http://localhost:4321/watchboard/iran-conflict/` at mobile width. Verify:
 - Header shows live dot + operation name + 2D/3D toggle
@@ -970,25 +972,25 @@ Open `http://localhost:4321/watchboard/iran-conflict/` at mobile width. Verify:
 - INTEL tab: sub-tabs (CLAIMS/POLITICAL/TIMELINE), political cards with quotes
 - Tab bar never moves regardless of content
 
-- [ ] **Step 3: Verify desktop view**
+- [x] **Step 3: Verify desktop view**
 
 Open `http://localhost:4321/watchboard/iran-conflict/` at full width. Verify:
 - Desktop theater layout unchanged
 - No mobile tab bar visible
 - All sections render as before
 
-- [ ] **Step 4: Verify other trackers**
+- [x] **Step 4: Verify other trackers**
 
 Open `http://localhost:4321/watchboard/ayotzinapa/` at mobile width — verify tabs work.
 Open `http://localhost:4321/watchboard/september-11/` at mobile width — verify historical tracker (no live dot).
 
-- [ ] **Step 5: Full build**
+- [x] **Step 5: Full build**
 
 ```bash
 npm run build 2>&1 | tail -5
 ```
 
-- [ ] **Step 6: Commit any fixes**
+- [x] **Step 6: Commit any fixes**
 
 ```bash
 git add -A

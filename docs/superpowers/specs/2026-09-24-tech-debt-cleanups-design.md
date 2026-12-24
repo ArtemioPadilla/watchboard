@@ -1,6 +1,6 @@
 # Diseño: limpieza de deuda técnica (radio, i18n, reenvíos a canales públicos)
 
-**Estado:** Propuesto
+**Estado (2026-12-24):** cerrado; qué se hizo, qué se sustituyó y qué no se hace está en el plan del mismo nombre
 **Fecha:** 2026-09-24
 **Contexto:** después de #290 (capa de radio), #291 (refresco de torres
 por país), #293 (toggle de radio en la home) y #294 (intereses del

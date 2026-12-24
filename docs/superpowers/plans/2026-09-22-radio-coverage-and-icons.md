@@ -1,5 +1,7 @@
 # Radio Coverage Expansion + Custom Icons — Implementation Plan
 
+> **Status (2026-12-24):** done in #290 (2026-09-23). 22 trackers and the homepage globe have the radio layers with their icons.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development. Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** Extend the radio layer (shipped in PR #287) from Ukraine-only to 22 conflict trackers plus a worldwide homepage layer, and replace the generic colored dots with custom SVG icons.
@@ -40,11 +42,11 @@
 - Produces: `STATIC_LAYERS` entry `{ id: 'radio-stations-global', label: 'layers.radioStationsGlobal', color: '#ff66cc', kind: 'point' }` plus i18n key `layers.radioStationsGlobal` in all four locales (en "Radio stations (world)", es "Emisoras de radio (mundo)", fr "Stations de radio (monde)", pt "Estações de rádio (mundo)").
 
 Steps (TDD):
-- [ ] Tests first in `refresh-layers.test.ts`: (a) `overpassTowersToFeatures(els, 'IR')` sets `countryCode: 'IR'`; (b) `capTowersPerCountry` with 3 IR + 2 UA features and cap 2 keeps named-first then tallest per country and never mixes countries; (c) ties broken by `osmId` ascending. Run, confirm fail.
-- [ ] Implement. `radioTowers.run()` iterates the de-duplicated union of `map.radioCountryCodes` from every tracker whose `map.staticLayers` includes `radio-towers`, one area query per code, 5 s spacing, one 30 s retry on 429/504, throws if a code still fails; dedupes by osm id (first code wins); applies `capTowersPerCountry(…, 800)`. `_provenance.transform` names the country list and the cap.
-- [ ] Add the `radioStationsGlobal` adapter per Global Constraints; `_provenance.transform` says "top 500 by votes worldwide, HTTPS MP3/AAC with geo coordinates".
-- [ ] Do NOT regenerate `radio-towers`/`radio-stations` data in this task (the 22 trackers aren't configured yet — Task 2 does that). DO generate `public/geo/layers/radio-stations-global.geojson` (`npx tsx scripts/geo/refresh-layers.ts --layer radio-stations-global`) and commit it; the `STATIC_LAYERS` existence test requires it.
-- [ ] `npx vitest run scripts/geo/refresh-layers.test.ts src/i18n/translations.test.ts` green; YAML valid. Commit.
+- [x] Tests first in `refresh-layers.test.ts`: (a) `overpassTowersToFeatures(els, 'IR')` sets `countryCode: 'IR'`; (b) `capTowersPerCountry` with 3 IR + 2 UA features and cap 2 keeps named-first then tallest per country and never mixes countries; (c) ties broken by `osmId` ascending. Run, confirm fail.
+- [x] Implement. `radioTowers.run()` iterates the de-duplicated union of `map.radioCountryCodes` from every tracker whose `map.staticLayers` includes `radio-towers`, one area query per code, 5 s spacing, one 30 s retry on 429/504, throws if a code still fails; dedupes by osm id (first code wins); applies `capTowersPerCountry(…, 800)`. `_provenance.transform` names the country list and the cap.
+- [x] Add the `radioStationsGlobal` adapter per Global Constraints; `_provenance.transform` says "top 500 by votes worldwide, HTTPS MP3/AAC with geo coordinates".
+- [x] Do NOT regenerate `radio-towers`/`radio-stations` data in this task (the 22 trackers aren't configured yet — Task 2 does that). DO generate `public/geo/layers/radio-stations-global.geojson` (`npx tsx scripts/geo/refresh-layers.ts --layer radio-stations-global`) and commit it; the `STATIC_LAYERS` existence test requires it.
+- [x] `npx vitest run scripts/geo/refresh-layers.test.ts src/i18n/translations.test.ts` green; YAML valid. Commit.
 
 ### Task 2: Enable 22 trackers and regenerate data
 
@@ -78,10 +80,10 @@ Steps (TDD):
 | yemen-conflict | YE |
 
 Steps:
-- [ ] Edit the 21 tracker.json files (ukraine-war is already done). Preserve existing formatting (2-space JSON, trailing newline).
-- [ ] `npx vitest run tests/tracker-static-layers.test.ts` green (no tracker exceeds 3).
-- [ ] Regenerate: `npx tsx scripts/geo/refresh-layers.ts --layer radio-stations` then `--layer radio-towers` (the latter takes several minutes; Overpass may throttle — the adapter's retry handles one 429 per country; if it still fails, wait a few minutes and rerun rather than hand-editing data). Report feature counts per country from each file.
-- [ ] `npx vitest run scripts/geo/refresh-layers.test.ts` green. `npm run build` passes (tracker.json changes go through Zod). Commit.
+- [x] Edit the 21 tracker.json files (ukraine-war is already done). Preserve existing formatting (2-space JSON, trailing newline).
+- [x] `npx vitest run tests/tracker-static-layers.test.ts` green (no tracker exceeds 3).
+- [x] Regenerate: `npx tsx scripts/geo/refresh-layers.ts --layer radio-stations` then `--layer radio-towers` (the latter takes several minutes; Overpass may throttle — the adapter's retry handles one 429 per country; if it still fails, wait a few minutes and rerun rather than hand-editing data). Report feature counts per country from each file.
+- [x] `npx vitest run scripts/geo/refresh-layers.test.ts` green. `npm run build` passes (tracker.json changes go through Zod). Commit.
 
 ### Task 3: Renderers — SVG icons, bounds clipping, homepage global layer
 
@@ -108,8 +110,8 @@ export const RADIO_TOWER_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox=
 ```
 
 Steps:
-- [ ] Tests first in `radio-icons.test.ts`: `radioIconSvgFor` mapping (incl. null for `nuclear-plants`); `svgDataUri` round-trips (decodeURIComponent of the payload equals the SVG); `withinBounds` inside/outside/padding edge cases. Run, confirm fail; implement; pass.
-- [ ] Leaflet: in `GeoLayersLeaflet.tsx`'s static layer `pointToLayer`, when `radioIconSvgFor(id)` is non-null return `L.marker(latlng, { icon: L.divIcon({ html: svg, className: 'radio-map-icon', iconSize: [22, 22], iconAnchor: [11, 11] }), pane })` instead of the circle marker; keep click + tooltip behaviour. Clip radio layers: filter `layer.features` with `withinBounds` (via a `bounds` prop) before rendering when `staticLayerMeta(id)?.clipToBounds`.
-- [ ] Cesium: in `useStaticGeoLayer`, for radio layer ids create `billboard: { image: svgDataUri(svg), width: 22, height: 22, verticalOrigin: CENTER, scaleByDistance: new NearFarScalar(2e5, 1.1, 8e6, 0.55) }` instead of `point`; entity `description` stays `JSON.stringify(properties)` (click routing in `CesiumGlobe.tsx` depends on it). Clip with `withinBounds` using the tracker's `mapBounds` (thread it in as a hook arg).
-- [ ] Homepage: `CommandCenter.tsx` fetches `geo/layers/radio-stations-global.geojson`. `GlobePanel.tsx` radio pin element's innerHTML = `RADIO_STATION_SVG` at 20 px inside a `.cc-radio-pin` wrapper with class `pulse`; CSS pulse ring in `global.css` (`@keyframes` ring scale 1→2.3, opacity .8→0, 2.2 s ease-out infinite; `@media (prefers-reduced-motion: reduce)` disables it). Keep `data-testid="radio-pin"`, aria-label ref, click handler.
-- [ ] `npx vitest run` green; `npm run build` passes; Playwright (webapp-testing) spot-check is done by the reviewer. Commit.
+- [x] Tests first in `radio-icons.test.ts`: `radioIconSvgFor` mapping (incl. null for `nuclear-plants`); `svgDataUri` round-trips (decodeURIComponent of the payload equals the SVG); `withinBounds` inside/outside/padding edge cases. Run, confirm fail; implement; pass.
+- [x] Leaflet: in `GeoLayersLeaflet.tsx`'s static layer `pointToLayer`, when `radioIconSvgFor(id)` is non-null return `L.marker(latlng, { icon: L.divIcon({ html: svg, className: 'radio-map-icon', iconSize: [22, 22], iconAnchor: [11, 11] }), pane })` instead of the circle marker; keep click + tooltip behaviour. Clip radio layers: filter `layer.features` with `withinBounds` (via a `bounds` prop) before rendering when `staticLayerMeta(id)?.clipToBounds`.
+- [x] Cesium: in `useStaticGeoLayer`, for radio layer ids create `billboard: { image: svgDataUri(svg), width: 22, height: 22, verticalOrigin: CENTER, scaleByDistance: new NearFarScalar(2e5, 1.1, 8e6, 0.55) }` instead of `point`; entity `description` stays `JSON.stringify(properties)` (click routing in `CesiumGlobe.tsx` depends on it). Clip with `withinBounds` using the tracker's `mapBounds` (thread it in as a hook arg).
+- [x] Homepage: `CommandCenter.tsx` fetches `geo/layers/radio-stations-global.geojson`. `GlobePanel.tsx` radio pin element's innerHTML = `RADIO_STATION_SVG` at 20 px inside a `.cc-radio-pin` wrapper with class `pulse`; CSS pulse ring in `global.css` (`@keyframes` ring scale 1→2.3, opacity .8→0, 2.2 s ease-out infinite; `@media (prefers-reduced-motion: reduce)` disables it). Keep `data-testid="radio-pin"`, aria-label ref, click handler.
+- [x] `npx vitest run` green; `npm run build` passes; Playwright (webapp-testing) spot-check is done by the reviewer. Commit.

@@ -1,5 +1,7 @@
 # Tech-debt cleanups (radio, i18n, public re-send) — Implementation Plan
 
+> **Status (2026-12-24):** closed. **Done:** Tasks 1, 2 and 2b (#296), 4 to 7 (#310), 3 (the channel was wired again in #415), 11, 13, 15 and 16. **Replaced:** 8 to 10b, by `layersWithData()` (`src/lib/static-layers-node.ts`), which does not offer a layer with nothing to draw; 12, because the phone no longer has a map component of its own. **Not doing:** 17, 18 and 20, internal tidying that no reader would notice; 14 and 19 were their rollouts. The steps of what was not done as written are a plain list.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** The hourly pipeline stops losing breaking updates and the daily video job stops going red (PR-0). No retry, cancellation or failed push can post twice to the public Telegram channel or to Bluesky. A radio layer that is empty for a tracker says so instead of showing a silent toggle. The mobile 3D globe gets the same layers as desktop. Dead code and the four TS1117 errors go away; which sort label survives is the owner's call (Q5).
@@ -124,7 +126,7 @@ Branch `fix/hourly-scan-conflicts`. Ships first and alone, independent of every 
 - Produces: `bash scripts/ci/push-state.sh <label> [attempts=5]`. It reads env `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID`, `TELEGRAM_CHANNEL_ID` (guard only), `PUSH_STATE_DETAIL` (free text added to the alert), `TELEGRAM_API_BASE`, `PUSH_STATE_NO_SLEEP` and `GITHUB_SERVER_URL`/`GITHUB_REPOSITORY`/`GITHUB_RUN_ID`. Exit 0 = pushed, 1 = not pushed.
 - Consumed by Tasks 4, 5 and 6.
 
-- [ ] **Step 1: Write the failing test** `tests/ci/push-state.test.ts`:
+- [x] **Step 1: Write the failing test** `tests/ci/push-state.test.ts`:
 
 ```ts
 import { describe, it, expect, beforeEach } from 'vitest';
@@ -226,9 +228,9 @@ describe('push-state.sh', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run tests/ci/push-state.test.ts`. Expected: 5 failures (the script does not exist yet; `bash` exits 127).
+- [x] **Step 2: Run it and watch it fail.** `npx vitest run tests/ci/push-state.test.ts`. Expected: 5 failures (the script does not exist yet; `bash` exits 127).
 
-- [ ] **Step 3: Implement** `scripts/ci/push-state.sh` (then run `chmod +x`):
+- [x] **Step 3: Implement** `scripts/ci/push-state.sh` (then run `chmod +x`):
 
 ```bash
 #!/usr/bin/env bash
@@ -282,9 +284,9 @@ fi
 exit 1
 ```
 
-- [ ] **Step 4: Run the test.** `npx vitest run tests/ci/push-state.test.ts`. Expected: 5 passed. (If `tests/ci/` is new, `vitest.config.ts:11` already collects `tests/**/*.test.ts`.)
+- [x] **Step 4: Run the test.** `npx vitest run tests/ci/push-state.test.ts`. Expected: 5 passed. (If `tests/ci/` is new, `vitest.config.ts:11` already collects `tests/**/*.test.ts`.)
 
-- [ ] **Step 5: Commit.** `git add scripts/ci/push-state.sh tests/ci/push-state.test.ts && git commit -m "feat(ci): push-state.sh — retried state push with private ops alert"`
+- [x] **Step 5: Commit.** `git add scripts/ci/push-state.sh tests/ci/push-state.test.ts && git commit -m "feat(ci): push-state.sh — retried state push with private ops alert"`
 
 ### Task 2: hourly-scan conflict resolution (N1 / F5)
 
@@ -294,7 +296,7 @@ exit 1
 - Produces: `bash scripts/ci/resolve-rebase-conflicts.sh <tracker-slug>`, run while a `git pull --rebase` is stopped on conflicts. Exit 0 means the rebase completed with the policy applied (Global Constraints). Exit 1 means it aborted because an unknown path conflicted.
 - Produces: `node scripts/ci/merge-json.mjs <mode> <ours-file> <theirs-file> <out-file>`, `mode ∈ metrics-index | by-id | digests`. Exit 2 when either side is not a JSON array (the resolver then aborts instead of guessing).
 
-- [ ] **Step 1: Write the failing test** `tests/ci/resolve-rebase-conflicts.test.ts`:
+- [x] **Step 1: Write the failing test** `tests/ci/resolve-rebase-conflicts.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -377,9 +379,9 @@ describe('resolve-rebase-conflicts.sh', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run tests/ci/resolve-rebase-conflicts.test.ts`. Expected: all three fail (the script is missing).
+- [x] **Step 2: Run it and watch it fail.** `npx vitest run tests/ci/resolve-rebase-conflicts.test.ts`. Expected: all three fail (the script is missing).
 
-- [ ] **Step 3: Implement** `scripts/ci/merge-json.mjs`:
+- [x] **Step 3: Implement** `scripts/ci/merge-json.mjs`:
 
 ```js
 #!/usr/bin/env node
@@ -409,7 +411,7 @@ if (mode === 'digests') out.sort((a, b) => String(b.date).localeCompare(String(a
 writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n');
 ```
 
-- [ ] **Step 4: Implement** `scripts/ci/resolve-rebase-conflicts.sh` (then `chmod +x`):
+- [x] **Step 4: Implement** `scripts/ci/resolve-rebase-conflicts.sh` (then `chmod +x`):
 
 ```bash
 #!/usr/bin/env bash
@@ -448,9 +450,9 @@ GIT_EDITOR=true git rebase --continue
 
 `abort` inside the `while` runs in the main shell (process substitution, not a pipe), so its `exit 1` ends the script.
 
-- [ ] **Step 5: Run the test.** `npx vitest run tests/ci/resolve-rebase-conflicts.test.ts`. Expected: 3 passed.
+- [x] **Step 5: Run the test.** `npx vitest run tests/ci/resolve-rebase-conflicts.test.ts`. Expected: 3 passed.
 
-- [ ] **Step 6: Wire it into `hourly-scan.yml`.** Replace lines 1033-1044 (from `echo "Rebase conflict on attempt $i — resolving..."` through `git rebase --continue --no-edit || git rebase --abort`) with:
+- [x] **Step 6: Wire it into `hourly-scan.yml`.** Replace lines 1033-1044 (from `echo "Rebase conflict on attempt $i — resolving..."` through `git rebase --continue --no-edit || git rebase --abort`) with:
 
 ```yaml
               echo "Rebase conflict on attempt $i — applying scripts/ci/resolve-rebase-conflicts.sh"
@@ -459,11 +461,11 @@ GIT_EDITOR=true git rebase --continue
 
 The surrounding 5-attempt loop (`:1026-1051`) stays unchanged. After a successful resolution, the next iteration's `git pull --rebase` is a no-op and `git push` runs.
 
-- [ ] **Step 7: Lint the workflow.** `npx --yes @action-validator/cli .github/workflows/hourly-scan.yml`. If that package is unavailable offline, run `python3 -c "import yaml,sys; yaml.safe_load(open('.github/workflows/hourly-scan.yml'))"` instead. Expected: no error.
+- [x] **Step 7: Lint the workflow.** `npx --yes @action-validator/cli .github/workflows/hourly-scan.yml`. If that package is unavailable offline, run `python3 -c "import yaml,sys; yaml.safe_load(open('.github/workflows/hourly-scan.yml'))"` instead. Expected: no error.
 
-- [ ] **Step 8: Commit.** `git add scripts/ci/resolve-rebase-conflicts.sh scripts/ci/merge-json.mjs tests/ci/resolve-rebase-conflicts.test.ts .github/workflows/hourly-scan.yml && git commit -m "fix(hourly-scan): working rebase conflict policy — union metrics index, events and digests"`
+- [x] **Step 8: Commit.** `git add scripts/ci/resolve-rebase-conflicts.sh scripts/ci/merge-json.mjs tests/ci/resolve-rebase-conflicts.test.ts .github/workflows/hourly-scan.yml && git commit -m "fix(hourly-scan): working rebase conflict policy — union metrics index, events and digests"`
 
-- [ ] **Step 9: After the merge, verify the artefact and list what was lost.**
+- [x] **Step 9: After the merge, verify the artefact and list what was lost.**
   1. Wait for the next scheduled run, then `gh run list --workflow hourly-scan.yml --limit 1 --json conclusion,databaseId`. Expected: `success`. Then `gh run view <id> --log | grep -c 'Failed to push hourly update'` must print `0`, and `gh run view <id> --log | grep -c 'Merge conflict in public/_metrics/index.json'` may be non-zero (the conflict still happens; it is now resolved).
   2. `git fetch origin && git log origin/main --since=<run start> --format=%s | grep -c 'chore(hourly): update'` must equal the number of `act` jobs that had changes.
   3. List the updates lost since 2026-09-23T02:27Z for the owner (PR comment): `for id in $(gh run list --workflow hourly-scan.yml --status failure --created '>=2026-09-23' --json databaseId -q '.[].databaseId'); do gh run view "$id" --log | grep -o 'Failed to push hourly update for [a-z0-9-]*'; done | sort | uniq -c`. There is no automatic replay: those trackers catch up through the next nightly `update-data` run, whose review manifest backfills gaps (window `min(max(days_since_last_run, 7), 30)`). The owner decides whether to dispatch `update-data.yml` for the affected slugs sooner.
@@ -476,9 +478,9 @@ The surrounding 5-attempt loop (`:1026-1051`) stays unchanged. After a successfu
 
 Evidence: run `36090465310`, step "Commit social post record": `error: cannot pull with rebase: You have unstaged changes.` ×5. The step before it wrote tracked files that no step stages. The record still reached `main` only because "Commit tracker history + daily log" ran `git reset --hard HEAD` after its own first failure and then pushed both commits; the job ends red every day at "Fail job if a state commit/push failed".
 
-- [ ] **Step 1: Name the dirty file (diagnostic, before changing anything).** Add a temporary first line `git status --porcelain` to `commit_social`, dispatch `gh workflow run daily-video.yml`, and read it: `gh run view <id> --log | grep -A10 'Commit social post record' | grep -E '^\S+\s+\S+\s+\S+Z [ MADRCU?]{2} '`. Expected candidates, from `video/render.ts:192-196` and the render step: `video/src/data/breaking-data-*.json` or `video/state/tracker-history.json`. Record the paths in the PR description. Remove the diagnostic line.
-- [ ] **Step 2: Decide per path.** A render-time snapshot nobody needs on `main` → add it to `.gitignore` and `git rm --cached` it in this PR. A state file that must reach `main` (`video/state/*.json`) → it is already committed by `commit_video_state`; nothing to add. Whatever remains dirty is handled by `--autostash` in `push-state.sh`.
-- [ ] **Step 3: Write the failing guard test** `tests/ci/workflow-publish-guards.test.ts`:
+- [x] **Step 1: Name the dirty file (diagnostic, before changing anything).** Add a temporary first line `git status --porcelain` to `commit_social`, dispatch `gh workflow run daily-video.yml`, and read it: `gh run view <id> --log | grep -A10 'Commit social post record' | grep -E '^\S+\s+\S+\s+\S+Z [ MADRCU?]{2} '`. Expected candidates, from `video/render.ts:192-196` and the render step: `video/src/data/breaking-data-*.json` or `video/state/tracker-history.json`. Record the paths in the PR description. Remove the diagnostic line.
+- [x] **Step 2: Decide per path.** A render-time snapshot nobody needs on `main` → add it to `.gitignore` and `git rm --cached` it in this PR. A state file that must reach `main` (`video/state/*.json`) → it is already committed by `commit_video_state`; nothing to add. Whatever remains dirty is handled by `--autostash` in `push-state.sh`.
+- [x] **Step 3: Write the failing guard test** `tests/ci/workflow-publish-guards.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -495,11 +497,11 @@ describe('daily-video state pushes', () => {
 });
 ```
 
-- [ ] **Step 4: Run it.** `npx vitest run tests/ci/workflow-publish-guards.test.ts`. Expected: 1 failure.
-- [ ] **Step 5: Rewire the three push loops.** In `commit_social` (`:204-217`), `commit_video_state` (`:290-302`) and the progress `Commit social post record` (`:547-551`), replace the loop with `bash scripts/ci/push-state.sh "<label>" 5` (labels `video-post-${DATE}`, `video-state`, `video-post-progress-${DATE}`). Add to each step's `env:` `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID`, `TELEGRAM_CHANNEL_ID` from secrets.
-- [ ] **Step 6: Run the test again.** Expected: pass. Then `python3 -c "import yaml; yaml.safe_load(open('.github/workflows/daily-video.yml'))"`: no error.
-- [ ] **Step 7: Commit.** `git add .github/workflows/daily-video.yml tests/ci/workflow-publish-guards.test.ts .gitignore && git commit -m "fix(daily-video): state pushes survive a dirty tree (push-state.sh --autostash)"`
-- [ ] **Step 8: After the merge, verify.** The next 00:00 UTC run: `gh run list --workflow daily-video.yml --limit 1` must be `success`, its log must contain `push-state: video-post-<date> pushed on attempt 1`, and `git log origin/main -1 --format=%s -- public/_social/` must show the record for that date. Report to the owner that the record was never lost on 09-23..09-25 (only the job colour), so no channel duplicates came from this.
+- [x] **Step 4: Run it.** `npx vitest run tests/ci/workflow-publish-guards.test.ts`. Expected: 1 failure.
+- [x] **Step 5: Rewire the three push loops.** In `commit_social` (`:204-217`), `commit_video_state` (`:290-302`) and the progress `Commit social post record` (`:547-551`), replace the loop with `bash scripts/ci/push-state.sh "<label>" 5` (labels `video-post-${DATE}`, `video-state`, `video-post-progress-${DATE}`). Add to each step's `env:` `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID`, `TELEGRAM_CHANNEL_ID` from secrets.
+- [x] **Step 6: Run the test again.** Expected: pass. Then `python3 -c "import yaml; yaml.safe_load(open('.github/workflows/daily-video.yml'))"`: no error.
+- [x] **Step 7: Commit.** `git add .github/workflows/daily-video.yml tests/ci/workflow-publish-guards.test.ts .gitignore && git commit -m "fix(daily-video): state pushes survive a dirty tree (push-state.sh --autostash)"`
+- [x] **Step 8: After the merge, verify.** The next 00:00 UTC run: `gh run list --workflow daily-video.yml --limit 1` must be `success`, its log must contain `push-state: video-post-<date> pushed on attempt 1`, and `git log origin/main -1 --format=%s -- public/_social/` must show the record for that date. Report to the owner that the record was never lost on 09-23..09-25 (only the job colour), so no channel duplicates came from this.
 
 ## PR-1 · Ops: no public re-send (f)
 
@@ -527,7 +529,7 @@ Branch `fix/no-public-resend`. The same principle applies to every task: *record
   ```
 - Consumed by: `scripts/telegram-channel.ts` `main()`.
 
-- [ ] **Step 1: Write the failing test** `scripts/lib/telegram-send-loop.test.ts`:
+- [x] **Step 1: Write the failing test** `scripts/lib/telegram-send-loop.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -576,9 +578,9 @@ describe('sendPending', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run scripts/lib/telegram-send-loop.test.ts`. Expected: fails with a module-not-found error.
+- [x] **Step 2: Run it and watch it fail.** `npx vitest run scripts/lib/telegram-send-loop.test.ts`. Expected: fails with a module-not-found error.
 
-- [ ] **Step 3: Implement** `scripts/lib/telegram-send-loop.ts`:
+- [x] **Step 3: Implement** `scripts/lib/telegram-send-loop.ts`:
 
 ```ts
 /**
@@ -627,9 +629,9 @@ export async function sendPending<U>(deps: {
 }
 ```
 
-- [ ] **Step 4: Run the test.** `npx vitest run scripts/lib/telegram-send-loop.test.ts`. Expected: 6 passed.
+- [x] **Step 4: Run the test.** `npx vitest run scripts/lib/telegram-send-loop.test.ts`. Expected: 6 passed.
 
-- [ ] **Step 5: Rewire `scripts/telegram-channel.ts`.**
+- [x] **Step 5: Rewire `scripts/telegram-channel.ts`.**
   1. Delete the local `TelegramSentLog`/`TelegramSentEntry` interfaces (`:35-44`). Add `import { classifyTelegramResponse, sendPending, type SendOutcome, type SentLog as TelegramSentLog } from './lib/telegram-send-loop.js';`.
   2. Change `sendTelegramMessage` (`:93-151`) to return `Promise<SendOutcome>`. In the photo branch: `const photo = classifyTelegramResponse(photoRes.status, await photoRes.json().catch(() => null)); if (photo.status !== 'rejected') return photo;` so only a definite 4xx falls back to text. A photo 5xx or a thrown fetch returns `unknown` and sends nothing else (it may already be public). Add a unit test in `scripts/lib/telegram-send-loop.test.ts` against an exported `sendTelegramMessage(text, photoUrl, { fetchFn })` with a fake fetch: photo `502` → result `unknown` and **zero** `sendMessage` calls; photo `400` → exactly one `sendMessage` call. In the text branch, return `classifyTelegramResponse(res.status, res.ok ? await res.json() : null)` after logging the error body when `!res.ok`. In `catch`, return `{ status: 'unknown', reason: String(err) }`.
   3. Replace the `for (const update of toSend) { … }` loop plus the trailing `saveSentLog(sentLog)` (`:436-476`) with:
@@ -667,11 +669,11 @@ export async function sendPending<U>(deps: {
      ```
      with `SentEntry` gaining `terminal?: true`. Test: three runs that each return `rejected` for key `a` leave exactly one entry `{ key: 'a', terminal: true }` and a fourth run does not call `send`.
 
-- [ ] **Step 6: Type-check the touched files.** `npx tsc --noEmit -p . 2>&1 | grep -E 'scripts/(telegram-channel|lib/telegram-send-loop)'`. Expected: no output.
+- [x] **Step 6: Type-check the touched files.** `npx tsc --noEmit -p . 2>&1 | grep -E 'scripts/(telegram-channel|lib/telegram-send-loop)'`. Expected: no output.
 
-- [ ] **Step 7: Dry smoke.** `TELEGRAM_BOT_TOKEN= npx tsx scripts/telegram-channel.ts; echo $?`. Expected: the existing "missing token" error path, exit 1, and no network call.
+- [x] **Step 7: Dry smoke.** `TELEGRAM_BOT_TOKEN= npx tsx scripts/telegram-channel.ts; echo $?`. Expected: the existing "missing token" error path, exit 1, and no network call.
 
-- [ ] **Step 8: Commit.** `git add scripts/lib/telegram-send-loop.ts scripts/lib/telegram-send-loop.test.ts scripts/telegram-channel.ts && git commit -m "fix(telegram): save sent-log after each post; never log rejected sends, never re-send uncertain ones"`
+- [x] **Step 8: Commit.** `git add scripts/lib/telegram-send-loop.ts scripts/lib/telegram-send-loop.test.ts scripts/telegram-channel.ts && git commit -m "fix(telegram): save sent-log after each post; never log rejected sends, never re-send uncertain ones"`
 
 ### Task 4: `telegram-notify.yml` and `light-scan.yml` — no cancellation mid-publish, robust push (F1, F3a)
 
@@ -681,7 +683,7 @@ export async function sendPending<U>(deps: {
 
 The `telegram-notify.yml` parts of this task (the first loop entry below, Step 3) are **held on owner question 6**; if the path is retired, drop `'telegram-notify.yml'` from both lists in the test. The `light-scan.yml` and `post-social-queue.yml` parts proceed.
 
-- [ ] **Step 1: Extend the guard test** `tests/ci/workflow-publish-guards.test.ts` (created in Task 2b). The workflows cannot run under vitest, so this test pins the properties that matter. Append:
+- [x] **Step 1: Extend the guard test** `tests/ci/workflow-publish-guards.test.ts` (created in Task 2b). The workflows cannot run under vitest, so this test pins the properties that matter. Append:
 
 ```ts
 describe('workflows that publish to public channels', () => {
@@ -712,9 +714,9 @@ describe('workflows that publish to public channels', () => {
 });
 ```
 
-- [ ] **Step 2: Run it.** `npx vitest run tests/ci/workflow-publish-guards.test.ts`. Expected: the three `ref: main` tests, the `telegram-notify`/`light-scan` cancellation tests, the push-state tests for `telegram-notify` and `light-scan` and `post-social-queue`, and the daily-video `sendVideo` test fail. The hourly-scan test and the Task 2b test pass (PR-0 is merged).
+- [x] **Step 2: Run it.** `npx vitest run tests/ci/workflow-publish-guards.test.ts`. Expected: the three `ref: main` tests, the `telegram-notify`/`light-scan` cancellation tests, the push-state tests for `telegram-notify` and `light-scan` and `post-social-queue`, and the daily-video `sendVideo` test fail. The hourly-scan test and the Task 2b test pass (PR-0 is merged).
 
-- [ ] **Step 3: Edit `telegram-notify.yml`.**
+- [x] **Step 3: Edit `telegram-notify.yml`.**
   - `:18` → `cancel-in-progress: false`. Put this comment on the line **above `concurrency:`**, not between `group:` and `cancel-in-progress:`, because the guard regex expects those two lines to be adjacent: `# Never cancel: a cancelled run may already have posted to the public channel but not yet pushed telegram-sent.json; the next run would post again. concurrency queues one pending run.`
   - Replace the `Commit sent log` step body (`:86-110`) with:
 
@@ -742,7 +744,7 @@ describe('workflows that publish to public channels', () => {
 
   - Also make the "Send Telegram notifications" step (`:78-83`) run the sent-log commit even when the send step fails half-way: add `id: send` to it, and change the commit step's `if:` to `if: always() && steps.check.outputs.has_updates == 'true'`. This works because `sendPending` saves after every message.
 
-- [ ] **Step 4: Edit `light-scan.yml`.**
+- [x] **Step 4: Edit `light-scan.yml`.**
   - `:10` → `cancel-in-progress: false`, with the same comment adapted ("may already have alerted the public channel but not yet pushed state.alerted").
   - `:20` → `- uses: actions/checkout@v5` followed by `with:` / `ref: main`, so a re-run sees the `state.alerted` an earlier attempt pushed.
   - Add `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID` and `TELEGRAM_CHANNEL_ID` (from secrets) to the commit step's `env:`, and `if: always()` to that step. Give the `Run light scan` step `id: scan`. Wrap the existing "alerts.json was not staged" guard (`:58-59`) in `if [ "${{ steps.scan.outcome }}" = "success" ]; then … fi`. Rationale (corrected): today `saveState` runs only at `hourly-light-scan.ts:462`, after the posting loop (`:385-386`) and after the alerts.json write (`:458-459`), so a crash after an alert leaves nothing new on disk and `if: always()` alone would push nothing. Task 4b makes the scan save `state.json` right after each alert; only with that change does `if: always()` carry the alert record to `main`, and then the alerts.json guard must not block it on a crashed scan.
@@ -754,7 +756,7 @@ describe('workflows that publish to public channels', () => {
             bash scripts/ci/push-state.sh light-scan-state 5
 ```
 
-- [ ] **Step 4c: Manifest freshness check (applies whatever Q6 decides, unless the workflow is deleted).** In `telegram-notify.yml`, before the send step, add:
+- [x] **Step 4c: Manifest freshness check (applies whatever Q6 decides, unless the workflow is deleted).** In `telegram-notify.yml`, before the send step, add:
 
 ```yaml
       - name: Warn when the update manifest is stale
@@ -768,16 +770,16 @@ describe('workflows that publish to public channels', () => {
 
   Add a case to the guard test: `expect(wf('telegram-notify.yml')).toContain('today-updates.json is ${age} days old')`.
 
-- [ ] **Step 5: Edit `post-social-queue.yml`.** Change `:26` to `actions/checkout@v5` with `with: ref: main`. In the `Commit and push` step, add `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID` and `TELEGRAM_CHANNEL_ID` to `env:`, add `if: always()` to the step, and replace `:54-66` with:
+- [x] **Step 5: Edit `post-social-queue.yml`.** Change `:26` to `actions/checkout@v5` with `with: ref: main`. In the `Commit and push` step, add `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALERT_CHAT_ID` and `TELEGRAM_CHANNEL_ID` to `env:`, add `if: always()` to the step, and replace `:54-66` with:
 
 ```yaml
           export PUSH_STATE_DETAIL="Bluesky queue/history/budget $(date -u +%F) — posted entries will be re-found by the feed dedupe, but check the account"
           bash scripts/ci/push-state.sh social-queue 5
 ```
 
-- [ ] **Step 6: Run the guard test again.** `npx vitest run tests/ci/workflow-publish-guards.test.ts`. Expected: everything passes except the `daily-video.yml` test, which Task 6 fixes.
+- [x] **Step 6: Run the guard test again.** `npx vitest run tests/ci/workflow-publish-guards.test.ts`. Expected: everything passes except the `daily-video.yml` test, which Task 6 fixes.
 
-- [ ] **Step 7: Commit.** `git add .github/workflows/telegram-notify.yml .github/workflows/light-scan.yml .github/workflows/post-social-queue.yml tests/ci/workflow-publish-guards.test.ts && git commit -m "fix(ci): never cancel public publishers mid-run; push state via push-state.sh"`
+- [x] **Step 7: Commit.** `git add .github/workflows/telegram-notify.yml .github/workflows/light-scan.yml .github/workflows/post-social-queue.yml tests/ci/workflow-publish-guards.test.ts && git commit -m "fix(ci): never cancel public publishers mid-run; push state via push-state.sh"`
 
 ### Task 4b: light scan saves `state.json` right after each public alert (F2 for the live publisher)
 
@@ -792,7 +794,7 @@ export async function alertAndRecord(
 ```
 It posts, and on success pushes to `state.alerted` **and calls `save(state)` before returning**.
 
-- [ ] **Step 1: Write the failing test** `scripts/hourly-light-scan.test.ts`:
+- [x] **Step 1: Write the failing test** `scripts/hourly-light-scan.test.ts`:
 
 ```ts
 import { describe, it, expect, vi } from 'vitest';
@@ -820,8 +822,8 @@ describe('alertAndRecord', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run scripts/hourly-light-scan.test.ts`. Expected: `alertAndRecord is not a function`. Importing is safe: the module already has a direct-run guard (last lines of `hourly-light-scan.ts`), which `tests/hourly-topic-dedup.test.ts` relies on.
-- [ ] **Step 3: Implement** in `scripts/hourly-light-scan.ts`:
+- [x] **Step 2: Run it and watch it fail.** `npx vitest run scripts/hourly-light-scan.test.ts`. Expected: `alertAndRecord is not a function`. Importing is safe: the module already has a direct-run guard (last lines of `hourly-light-scan.ts`), which `tests/hourly-topic-dedup.test.ts` relies on.
+- [x] **Step 3: Implement** in `scripts/hourly-light-scan.ts`:
 
 ```ts
 export async function alertAndRecord(state: HourlyState, cand: { title: string; url: string; score: number; tracker: string; topicKey: string },
@@ -835,8 +837,8 @@ export async function alertAndRecord(state: HourlyState, cand: { title: string; 
 ```
 
   Replace `:385-386` with `tgOk = await alertAndRecord(state, { title: cand.title, url: cand.url, score: bestScore, tracker: bestSlug, topicKey: key }, { post: postTelegram, save: saveState });`. In the retry loop (`:260-266`), call `saveState(state)` after each `ok` retry, once `state.telegramFailed` has been updated for that entry, so a retried alert is never re-sent. Keep the final `saveState(state)` at `:462`.
-- [ ] **Step 4: Run it.** `npx vitest run scripts/hourly-light-scan.test.ts` → 2 passed. `npx tsc --noEmit -p . 2>&1 | grep hourly-light-scan` → no new errors.
-- [ ] **Step 5: Commit.** `git add scripts/hourly-light-scan.ts scripts/hourly-light-scan.test.ts && git commit -m "fix(light-scan): persist state.alerted right after each public alert"`
+- [x] **Step 4: Run it.** `npx vitest run scripts/hourly-light-scan.test.ts` → 2 passed. `npx tsc --noEmit -p . 2>&1 | grep hourly-light-scan` → no new errors.
+- [x] **Step 5: Commit.** `git add scripts/hourly-light-scan.ts scripts/hourly-light-scan.test.ts && git commit -m "fix(light-scan): persist state.alerted right after each public alert"`
 
 ### Task 5: Bluesky queue — check own feed before posting, persist after each post (F2, F3c)
 
@@ -853,7 +855,7 @@ export async function alertAndRecord(state: HourlyState, cand: { title: string; 
   export async function postFromQueue(dryRun: boolean, deps?: { getAgent?: () => Promise<BskyAgent | null> }): Promise<void>;
   ```
 
-- [ ] **Step 1: Write the failing dedupe test** `scripts/lib/bluesky-feed-dedupe.test.ts`:
+- [x] **Step 1: Write the failing dedupe test** `scripts/lib/bluesky-feed-dedupe.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -887,9 +889,9 @@ describe('recentOwnPostIndex', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run scripts/lib/bluesky-feed-dedupe.test.ts`. Expected: module not found.
+- [x] **Step 2: Run it and watch it fail.** `npx vitest run scripts/lib/bluesky-feed-dedupe.test.ts`. Expected: module not found.
 
-- [ ] **Step 3: Implement** `scripts/lib/bluesky-feed-dedupe.ts`:
+- [x] **Step 3: Implement** `scripts/lib/bluesky-feed-dedupe.ts`:
 
 ```ts
 /**
@@ -920,9 +922,9 @@ export async function recentOwnPostIndex(agent: FeedAgentLike, actor: string, no
 }
 ```
 
-- [ ] **Step 4: Run it.** `npx vitest run scripts/lib/bluesky-feed-dedupe.test.ts`. Expected: 3 passed.
+- [x] **Step 4: Run it.** `npx vitest run scripts/lib/bluesky-feed-dedupe.test.ts`. Expected: 3 passed.
 
-- [ ] **Step 5: Write the failing integration test** `scripts/bluesky-post.test.ts`:
+- [x] **Step 5: Write the failing integration test** `scripts/bluesky-post.test.ts`:
 
 ```ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -980,9 +982,9 @@ describe('postFromQueue', () => {
 });
 ```
 
-- [ ] **Step 6: Run it and watch it fail.** `npx vitest run scripts/bluesky-post.test.ts`. Expected: failure. Importing the module runs `main()` (`:717`), and `postFromQueue` is not exported.
+- [x] **Step 6: Run it and watch it fail.** `npx vitest run scripts/bluesky-post.test.ts`. Expected: failure. Importing the module runs `main()` (`:717`), and `postFromQueue` is not exported.
 
-- [ ] **Step 7: Implement in `scripts/bluesky-post.ts`.**
+- [x] **Step 7: Implement in `scripts/bluesky-post.ts`.**
   1. Replace `main().catch(…)` (`:717-720`) with a direct-run guard, following `check-source-tiers.ts:125`: `import { pathToFileURL } from 'url';` and `if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { main().catch(err => { console.error('[bluesky] Fatal error:', err); process.exit(1); }); }`.
   2. Change the signature to `export async function postFromQueue(dryRun: boolean, deps: { getAgent?: () => Promise<BskyAgent | null>; sleep?: (ms: number) => Promise<void> } = {}): Promise<void>`. Replace `getBlueskyAgent()` (`:448`) with `(deps.getAgent ?? getBlueskyAgent)()`, and the two `sleep(...)` calls inside the loop with `(deps.sleep ?? sleep)(...)`.
   3. After `if (!agent) return;`, add:
@@ -1007,13 +1009,13 @@ describe('postFromQueue', () => {
   5. Directly after each of the two `posted++;` lines (`:524` thread branch, `:572` single branch), add `persist();`.
   6. Keep the final save (`:589-592`) as it is. It still covers the no-post case.
 
-- [ ] **Step 8: Run both test files.** `npx vitest run scripts/bluesky-post.test.ts scripts/lib/bluesky-feed-dedupe.test.ts`. Expected: 5 passed. If `RichText.detectFacets` tries to call the fake agent, add `resolveHandle: async () => ({ data: { did: 'did:plc:x' } })` to the fake. The test texts contain no `@mentions`, so this should not be needed.
+- [x] **Step 8: Run both test files.** `npx vitest run scripts/bluesky-post.test.ts scripts/lib/bluesky-feed-dedupe.test.ts`. Expected: 5 passed. If `RichText.detectFacets` tries to call the fake agent, add `resolveHandle: async () => ({ data: { did: 'did:plc:x' } })` to the fake. The test texts contain no `@mentions`, so this should not be needed.
 
-- [ ] **Step 9: Confirm the CLI still runs.** `npx tsx scripts/bluesky-post.ts --dry-run; echo $?`. Expected: prints `No queue for …` or the dry-run list, then exit 0. This proves the direct-run guard fires under `tsx`.
+- [x] **Step 9: Confirm the CLI still runs.** `npx tsx scripts/bluesky-post.ts --dry-run; echo $?`. Expected: prints `No queue for …` or the dry-run list, then exit 0. This proves the direct-run guard fires under `tsx`.
 
-- [ ] **Step 10: Type-check.** `npx tsc --noEmit -p . 2>&1 | grep -E 'scripts/(bluesky-post|lib/bluesky-feed-dedupe)'`. Expected: no new errors compared with `origin/main`.
+- [x] **Step 10: Type-check.** `npx tsc --noEmit -p . 2>&1 | grep -E 'scripts/(bluesky-post|lib/bluesky-feed-dedupe)'`. Expected: no new errors compared with `origin/main`.
 
-- [ ] **Step 11: Commit.** `git add scripts/lib/bluesky-feed-dedupe.ts scripts/lib/bluesky-feed-dedupe.test.ts scripts/bluesky-post.ts scripts/bluesky-post.test.ts && git commit -m "fix(bluesky): dedupe against own feed and persist queue after each post"`
+- [x] **Step 11: Commit.** `git add scripts/lib/bluesky-feed-dedupe.ts scripts/lib/bluesky-feed-dedupe.test.ts scripts/bluesky-post.ts scripts/bluesky-post.test.ts && git commit -m "fix(bluesky): dedupe against own feed and persist queue after each post"`
 
 ### Task 6: Daily video — idempotent Telegram post, checked response, retried push (F4, N2)
 
@@ -1034,7 +1036,7 @@ describe('postFromQueue', () => {
 - CLI: `npx tsx scripts/telegram-video-post.ts <video> --record <path> --caption-file <path>`. It reads `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHANNEL_ID`. Exit 0 on `skipped`, `sent` or `unknown` (unknown prints `::warning::`), and 1 on `rejected`.
 - Consumes: `classifyTelegramResponse` from Task 3.
 
-- [ ] **Step 1: Write the failing test** `scripts/lib/telegram-video.test.ts`:
+- [x] **Step 1: Write the failing test** `scripts/lib/telegram-video.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1079,9 +1081,9 @@ describe('postVideoOnce', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run scripts/lib/telegram-video.test.ts`. Expected: module not found.
+- [x] **Step 2: Run it and watch it fail.** `npx vitest run scripts/lib/telegram-video.test.ts`. Expected: module not found.
 
-- [ ] **Step 3: Implement** `scripts/lib/telegram-video.ts`:
+- [x] **Step 3: Implement** `scripts/lib/telegram-video.ts`:
 
 ```ts
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -1128,9 +1130,9 @@ export async function postVideoOnce(deps: {
 }
 ```
 
-- [ ] **Step 4: Run it.** `npx vitest run scripts/lib/telegram-video.test.ts`. Expected: 3 passed.
+- [x] **Step 4: Run it.** `npx vitest run scripts/lib/telegram-video.test.ts`. Expected: 3 passed.
 
-- [ ] **Step 5: Create the CLI** `scripts/telegram-video-post.ts`:
+- [x] **Step 5: Create the CLI** `scripts/telegram-video-post.ts`:
 
 ```ts
 #!/usr/bin/env tsx
@@ -1155,14 +1157,14 @@ if (r === 'unknown') console.log('::warning::Telegram video post outcome unknown
 if (r === 'rejected') { console.log('::error::Telegram rejected the video post'); process.exit(1); }
 ```
 
-- [ ] **Step 6: Tolerate a Telegram-only record in `post-video-social.ts`.** If Bluesky failed fatally, the Telegram step may create the record first, with only `{date, posted}`. Replace `:504` with:
+- [x] **Step 6: Tolerate a Telegram-only record in `post-video-social.ts`.** If Bluesky failed fatally, the Telegram step may create the record first, with only `{date, posted}`. Replace `:504` with:
 
 ```ts
   const initial = buildInitialRecord(meta, platforms);
   const record: VideoPostRecord = existingRecord ? { ...initial, ...existingRecord, posted: existingRecord.posted ?? {} } : initial;
 ```
 
-- [ ] **Step 7: Rewire `daily-video.yml`, `video` job.**
+- [x] **Step 7: Rewire `daily-video.yml`, `video` job.**
   1. Move the "Post video to Telegram" step (`:330-368`) so that it sits directly after "Post to social media" (`:175-191`) and **before** "Commit social post record" (`:193`). The Telegram entry is then part of the committed record.
   2. Replace its `curl` block (`:361-368`) with the lines below. The video choice is unchanged: the base `$VIDEO`, as today.
      ```yaml
@@ -1174,17 +1176,17 @@ if (r === 'rejected') { console.log('::error::Telegram rejected the video post')
   3. "Commit social post record" already uses `push-state.sh` (Task 2b). Add `PUSH_STATE_DETAIL: "Daily video already posted to Bluesky/Telegram — DO NOT re-run; commit public/_social/video-post-<date>.json by hand"` to its `env:`.
   4. Change the `::error::` text of "Fail job if a state commit/push failed" (`:383`) so that it starts with `DO NOT RE-RUN — the video is already public.` Add a second check to the same step: `if [ "${{ steps.telegram.outcome }}" = "failure" ]; then echo "::error::Telegram rejected the daily video (4xx) — nothing was published there; a re-run is safe"; exit 1; fi`. A rejected post never went public, so the text says a re-run is safe, unlike the push case.
   5. `:26` → `- uses: actions/checkout@v5` with `with:` / `ref: main`. A GitHub re-run reuses the original `GITHUB_SHA`; without `ref: main` attempt 2 would not see the `video-post-<date>.json` that attempt 1 pushed, and `loadPostRecord` (`post-video-social.ts:503`) and `postVideoOnce` would both post again.
-- [ ] **Step 8: Rewire the `video-progress` job the same way.** Move "Post progress video to Telegram" (`:564-604`) to before "Commit social post record" (`:534`). Replace the `curl` (`:597-604`) with `npx tsx scripts/telegram-video-post.ts "$SEND" --record "public/_social/video-post-progress-${DATE}.json" --caption-file /tmp/telegram-caption-progress.txt`. The single-try push (`:547-551`) already became `push-state.sh` in Task 2b; add the same `PUSH_STATE_DETAIL`. Prefix the `:628` message with `DO NOT RE-RUN — `, give the Telegram step `id: telegram` and add the same Telegram-outcome check. `:394` → `actions/checkout@v5` with `ref: main`.
-- [ ] **Step 9: Run the guard test.** `npx vitest run tests/ci/workflow-publish-guards.test.ts`. Expected: all pass, including `daily-video.yml never posts to Telegram with a bare curl`.
-- [ ] **Step 10: Full suite and type-check.** `npm test`, then `npx tsc --noEmit -p . 2>&1 | grep -E 'scripts/(lib/telegram-video|telegram-video-post|post-video-social)'`. Expected: all green and no new errors.
-- [ ] **Step 11: Commit.** `git add scripts/lib/telegram-video.ts scripts/lib/telegram-video.test.ts scripts/telegram-video-post.ts scripts/post-video-social.ts .github/workflows/daily-video.yml && git commit -m "fix(daily-video): idempotent, checked Telegram post recorded before the state push"`
+- [x] **Step 8: Rewire the `video-progress` job the same way.** Move "Post progress video to Telegram" (`:564-604`) to before "Commit social post record" (`:534`). Replace the `curl` (`:597-604`) with `npx tsx scripts/telegram-video-post.ts "$SEND" --record "public/_social/video-post-progress-${DATE}.json" --caption-file /tmp/telegram-caption-progress.txt`. The single-try push (`:547-551`) already became `push-state.sh` in Task 2b; add the same `PUSH_STATE_DETAIL`. Prefix the `:628` message with `DO NOT RE-RUN — `, give the Telegram step `id: telegram` and add the same Telegram-outcome check. `:394` → `actions/checkout@v5` with `ref: main`.
+- [x] **Step 9: Run the guard test.** `npx vitest run tests/ci/workflow-publish-guards.test.ts`. Expected: all pass, including `daily-video.yml never posts to Telegram with a bare curl`.
+- [x] **Step 10: Full suite and type-check.** `npm test`, then `npx tsc --noEmit -p . 2>&1 | grep -E 'scripts/(lib/telegram-video|telegram-video-post|post-video-social)'`. Expected: all green and no new errors.
+- [x] **Step 11: Commit.** `git add scripts/lib/telegram-video.ts scripts/lib/telegram-video.test.ts scripts/telegram-video-post.ts scripts/post-video-social.ts .github/workflows/daily-video.yml && git commit -m "fix(daily-video): idempotent, checked Telegram post recorded before the state push"`
 
 ### Task 7: PR-1 rollout checks
 
-- [ ] **Step 1:** `git push -u origin fix/no-public-resend && gh pr create --fill`. The PR body must list the behaviour changes readers will notice: no cancellation of publishers, publishers check out `main` (re-runs see earlier records), light-scan saves after each alert, uncertain sends are not retried (per Q7's answer), and the private alert on push failure. It ends with the attribution line from the session reminder.
-- [ ] **Step 2:** `gh pr checks <n> --watch --fail-fast`. Merge by hand only when it is green.
-- [ ] **Step 3:** After the merge, do **not** use a `telegram-notify` dispatch as a rollout check: its manifest is dead (Q6), so "All updates already sent" proves nothing. Run `gh workflow run post-social-queue.yml` and expect green with `No queue for …` or `0 posts due`, and its log must show `push-state: social-queue pushed on attempt 1` or "No changes to commit". Also confirm the next scheduled `light-scan` run is green: `gh run list --workflow=light-scan.yml --limit 3`.
-- [ ] **Step 4:** Verify the artefact, not the exit code. `git log origin/main -3 --format='%s' -- public/_hourly/state.json` must show a light-scan commit made after the merge.
+- [x] **Step 1:** `git push -u origin fix/no-public-resend && gh pr create --fill`. The PR body must list the behaviour changes readers will notice: no cancellation of publishers, publishers check out `main` (re-runs see earlier records), light-scan saves after each alert, uncertain sends are not retried (per Q7's answer), and the private alert on push failure. It ends with the attribution line from the session reminder.
+- [x] **Step 2:** `gh pr checks <n> --watch --fail-fast`. Merge by hand only when it is green.
+- [x] **Step 3:** After the merge, do **not** use a `telegram-notify` dispatch as a rollout check: its manifest is dead (Q6), so "All updates already sent" proves nothing. Run `gh workflow run post-social-queue.yml` and expect green with `No queue for …` or `0 posts due`, and its log must show `push-state: social-queue pushed on attempt 1` or "No changes to commit". Also confirm the next scheduled `light-scan` run is green: `gh run list --workflow=light-scan.yml --limit 3`.
+- [x] **Step 4:** Verify the artefact, not the exit code. `git log origin/main -3 --format='%s' -- public/_hourly/state.json` must show a light-scan commit made after the merge.
 ## PR-2 · Radio UX (c, d)
 
 Branch `fix/radio-empty-state-mobile-globe`. Implements **C2**, the spec's recommendation. If the owner picks C1 instead (open question 2), skip Tasks 8-10. Then remove `"radio-towers"` from `map.staticLayers` in `trackers/gaza-war/tracker.json`, `trackers/israel-palestine/tracker.json` and `trackers/yemen-conflict/tracker.json`, and keep `radioCountryCodes`, which `radio-stations` still uses. Task 11 applies either way.
@@ -1200,7 +1202,7 @@ Branch `fix/radio-empty-state-mobile-globe`. Implements **C2**, the spec's recom
 
 Why a per-layer key: `radio-stations` also has `filterByCountry: true` (`geo-layer-schema.ts:89`), and a generic "towers" sentence would be wrong for it. Only a layer that declares `emptyStateKey` ever shows the empty state.
 
-- [ ] **Step 1: Write the failing test.** Append to `src/lib/geo-layer-schema.test.ts`:
+- **Step 1: Write the failing test.** Append to `src/lib/geo-layer-schema.test.ts`:
 
 ```ts
 import { emptyScopeReason } from './geo-layer-schema';
@@ -1244,9 +1246,9 @@ describe('countryListLabel', () => {
 
 Add `countryListLabel` to the import. If Node's ICU spells a name differently (`Intl.DisplayNames` output depends on the ICU version), update the expected string to the observed one once, and keep the assertion that the output is not the bare code.
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run src/lib/geo-layer-schema.test.ts`. Expected: `emptyScopeReason is not a function`.
+- **Step 2: Run it and watch it fail.** `npx vitest run src/lib/geo-layer-schema.test.ts`. Expected: `emptyScopeReason is not a function`.
 
-- [ ] **Step 3: Implement.** Append to `src/lib/geo-layer-schema.ts`:
+- **Step 3: Implement.** Append to `src/lib/geo-layer-schema.ts`:
 
 ```ts
 /**
@@ -1278,16 +1280,16 @@ export function countryListLabel(codes: string[], locale: string): string {
 }
 ```
 
-- [ ] **Step 4: Add the two i18n keys** directly after each `'layers.radioStationsGlobal'` line, using the exact strings in Global Constraints: en `:193`, es `:910`, fr `:1609`, pt `:2308`. For example, in `en`:
+- **Step 4: Add the two i18n keys** directly after each `'layers.radioStationsGlobal'` line, using the exact strings in Global Constraints: en `:193`, es `:910`, fr `:1609`, pt `:2308`. For example, in `en`:
   ```ts
     'layers.radioTowersNoneShort': 'none tagged',
     'layers.radioTowersNone': 'No radio-tagged towers in OpenStreetMap for {codes}',
   ```
   The wording states the filter (`communication:radio`), because IL has 484 tower/mast nodes in OSM, just none tagged for radio (spec §3). The type `TranslationKeys = Record<keyof typeof en, string>` (`translations.ts:6`) makes a missing locale a compile error, and the existing parity test in `translations.test.ts` also fails on one.
 
-- [ ] **Step 5: Run the tests.** `npx vitest run src/lib/geo-layer-schema.test.ts src/i18n/translations.test.ts`. Expected: all pass.
+- **Step 5: Run the tests.** `npx vitest run src/lib/geo-layer-schema.test.ts src/i18n/translations.test.ts`. Expected: all pass.
 
-- [ ] **Step 6: Commit.** `git add src/lib/geo-layer-schema.ts src/lib/geo-layer-schema.test.ts src/i18n/translations.ts && git commit -m "feat(layers): emptyScopeReason + localized country list for radio towers with no radio-tagged OSM features"`
+- **Step 6: Commit.** `git add src/lib/geo-layer-schema.ts src/lib/geo-layer-schema.test.ts src/i18n/translations.ts && git commit -m "feat(layers): emptyScopeReason + localized country list for radio towers with no radio-tagged OSM features"`
 
 ### Task 9: 2D map shows "none mapped" (MapLayerToggles + IntelMap)
 
@@ -1295,7 +1297,7 @@ export function countryListLabel(codes: string[], locale: string): string {
 
 **Interfaces:** the `extraLayers` item type in both files gains `emptyCodes?: string[]`.
 
-- [ ] **Step 1: Write the failing e2e spec.** Append inside `test.describe('E5 geo layers on the 2D map', …)` in `e2e/geo-layers.spec.ts`:
+- **Step 1: Write the failing e2e spec.** Append inside `test.describe('E5 geo layers on the 2D map', …)` in `e2e/geo-layers.spec.ts`:
 
 ```ts
   test('radio towers on gaza-war say "none tagged", readable without hover, with country names', async ({ page }) => {
@@ -1315,9 +1317,9 @@ export function countryListLabel(codes: string[], locale: string): string {
 
 Also create `e2e/fixtures/radio-towers-empty.geojson`: a valid `GeoLayer` with `_provenance.id: 'radio-towers'`, `countries: { IL: {count:0,status:'fresh',retrievedAt:'2026-09-24T00:00:00Z'}, PS: {…same}, UA: {count:1,…} }` and one UA feature. The spec therefore tests the UI contract, not live OSM data; a real OSM change on the monthly refresh (which commits straight to `main`, where `e2e.yml` runs on push) cannot turn `main` red. The build-time half (the label before any click) is covered by the unit test in Task 10b and by the live check in Task 14 Step 5, not by e2e, because it reads the committed file. Add a mobile case in a separate `test.describe` with `test.use({ viewport: { width: 390, height: 844 } })` that opens the tracker's mobile MAP tab and asserts the same text and accessible description (the mobile 2D map is `MobileMapTab` → `IntelMap` → `MapLayerToggles`, `MobileMapTab.tsx:100-111`).
 
-- [ ] **Step 2: Run it and watch it fail.** `npx playwright test e2e/geo-layers.spec.ts -g "none mapped" --reporter=list`. `playwright.config.ts:31-38` starts `npm run dev` on :4321 or reuses one that is already running. Expected: `.map-layer-empty` is not found.
+- **Step 2: Run it and watch it fail.** `npx playwright test e2e/geo-layers.spec.ts -g "none mapped" --reporter=list`. `playwright.config.ts:31-38` starts `npm run dev` on :4321 or reuses one that is already running. Expected: `.map-layer-empty` is not found.
 
-- [ ] **Step 3: IntelMap.** In the `extraLayerDefs` memo (`:185-188`), compute and pass the reason:
+- **Step 3: IntelMap.** In the `extraLayerDefs` memo (`:185-188`), compute and pass the reason:
 
 ```ts
     [s0, s1, s2].forEach((r, i) => {
@@ -1328,7 +1330,7 @@ Also create `e2e/fixtures/radio-towers-empty.geojson`: a valid `GeoLayer` with `
 
 Add `emptyCodes?: string[]; emptyKey?: string` to the `defs` element type (`:182`), `radioCountryCodes` and `emptyScopes` to that memo's deps (`:190`), `emptyScopes?: Record<string, string[]>` to `IntelMap`'s props, and `emptyScopeReason` to the existing `geo-layer-schema` import. `emptyScopeReason` takes the **unfiltered** `r.data`, because it filters by itself; before the layer is fetched, the build-time `emptyScopes[id]` (Task 10b) is used, so the toggle is marked before it is clicked.
 
-- [ ] **Step 4: MapLayerToggles.** Add `emptyCodes?: string[]; emptyKey?: string` to the `extraLayers` item type (`:49`). On the toggle element for each extra layer (the one carrying `data-layer`), add `aria-describedby={l.emptyCodes ? `empty-${l.id}` : undefined}`. Directly after the count line (`:128`), add:
+- **Step 4: MapLayerToggles.** Add `emptyCodes?: string[]; emptyKey?: string` to the `extraLayers` item type (`:49`). On the toggle element for each extra layer (the one carrying `data-layer`), add `aria-describedby={l.emptyCodes ? `empty-${l.id}` : undefined}`. Directly after the count line (`:128`), add:
 
 ```tsx
               {l.count === 0 && l.emptyCodes && l.emptyKey && (() => {
@@ -1344,7 +1346,7 @@ Add `emptyCodes?: string[]; emptyKey?: string` to the `defs` element type (`:182
 
   The short label is visible on touch devices; the full sentence is the toggle's accessible description. No `l.on` condition: with the build-time scope the label shows before the first click. Import `countryListLabel` from `../../lib/geo-layer-schema`. If `.sr-only` does not exist in `global.css` (`grep -n '\.sr-only' src/styles/global.css`), add the standard rule (`position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0`).
 
-- [ ] **Step 5: CSS.** After `.map-layer-count { … }` in `src/styles/global.css`:
+- **Step 5: CSS.** After `.map-layer-count { … }` in `src/styles/global.css`:
 
 ```css
 .map-layer-empty {
@@ -1360,9 +1362,9 @@ Add `emptyCodes?: string[]; emptyKey?: string` to the `defs` element type (`:182
 }
 ```
 
-- [ ] **Step 6: Run the e2e again.** Expected: pass. Also run the whole file: `npx playwright test e2e/geo-layers.spec.ts --reporter=list`, and expect everything green.
+- **Step 6: Run the e2e again.** Expected: pass. Also run the whole file: `npx playwright test e2e/geo-layers.spec.ts --reporter=list`, and expect everything green.
 
-- [ ] **Step 7: Commit.** `git add src/components/islands/IntelMap.tsx src/components/islands/MapLayerToggles.tsx src/styles/global.css e2e/geo-layers.spec.ts && git commit -m "fix(map): radio layer with no OSM towers shows an explicit none-mapped chip"`
+- **Step 7: Commit.** `git add src/components/islands/IntelMap.tsx src/components/islands/MapLayerToggles.tsx src/styles/global.css e2e/geo-layers.spec.ts && git commit -m "fix(map): radio layer with no OSM towers shows an explicit none-mapped chip"`
 
 ### Task 10: 3D globe shows "none mapped" (useStaticGeoLayer + CesiumGlobe + CesiumControls)
 
@@ -1370,7 +1372,7 @@ Add `emptyCodes?: string[]; emptyKey?: string` to the `defs` element type (`:182
 
 **Interfaces:** `LayerResult` (`useGeoLayers.ts:32`) gains `emptyCodes?: string[]`. The globe's `extraLayerDefs` item, the `CesiumControls` `extraLayers` item **and the `GlobeMobileSheet` `extraLayers` item** gain `emptyCodes?: string[]; emptyKey?: string`. On phones (`isMobile = window.innerWidth <= 768`, `CesiumGlobe.tsx:224-226`) the globe renders `GlobeMobileSheet` (`:993-1034`), not `CesiumControls` (`:899`), and TypeScript's excess-property check does not fire on a `.map` callback's return, so forgetting the sheet's type would silently drop the field.
 
-- [ ] **Step 1: Write the failing e2e spec.** Append a new describe block to `e2e/geo-layers.spec.ts`:
+- **Step 1: Write the failing e2e spec.** Append a new describe block to `e2e/geo-layers.spec.ts`:
 
 ```ts
 test.describe('E5 geo layers on the 3D globe', () => {
@@ -1407,13 +1409,13 @@ If the sheet's filter buttons are collapsed behind a handle at 390 px, open it f
 
 `?layers=radio-towers` turns the layer on at mount (`CesiumGlobe.tsx:186-187`). The layer only fetches once `!!viewer`, so the long timeout is deliberate: SwiftShader is slow in CI.
 
-- [ ] **Step 2: Run it and watch it fail.** `npx playwright test e2e/geo-layers.spec.ts -g "gaza-war globe" --reporter=list`. Expected: `.globe-filter-empty` is not found.
+- **Step 2: Run it and watch it fail.** `npx playwright test e2e/geo-layers.spec.ts -g "gaza-war globe" --reporter=list`. Expected: `.globe-filter-empty` is not found.
 
-- [ ] **Step 3: `useGeoLayers.ts`.** Change `:32` to `interface LayerResult { count: number; status: LiveStatus; updatedAt: number | null; error?: string; label?: string; emptyCodes?: string[] }`. In `useStaticGeoLayer`, before the `return`, add `const emptyCodes = useMemo(() => (enabled ? emptyScopeReason(data ?? null, radioCountryCodes, meta) ?? undefined : undefined), [enabled, data, radioCountryCodes, meta]);`, and add `emptyCodes` to the returned object (`:207`). Import `emptyScopeReason` next to `staticLayerMeta`.
+- **Step 3: `useGeoLayers.ts`.** Change `:32` to `interface LayerResult { count: number; status: LiveStatus; updatedAt: number | null; error?: string; label?: string; emptyCodes?: string[] }`. In `useStaticGeoLayer`, before the `return`, add `const emptyCodes = useMemo(() => (enabled ? emptyScopeReason(data ?? null, radioCountryCodes, meta) ?? undefined : undefined), [enabled, data, radioCountryCodes, meta]);`, and add `emptyCodes` to the returned object (`:207`). Import `emptyScopeReason` next to `staticLayerMeta`.
 
-- [ ] **Step 4: `CesiumGlobe.tsx`.** In `extraLayerDefs` (`:646-651`), add `emptyCodes?: string[]; emptyKey?: string` to the element type and `emptyCodes: staticResults[i].emptyCodes ?? emptyScopes?.[id], emptyKey: staticLayerMeta(id)?.emptyStateKey` to the static push (`emptyScopes?: Record<string, string[]>` is a new `CesiumGlobe` prop, Task 10b). At both render sites (`:967` CesiumControls, `:1034` GlobeMobileSheet), change the map to `extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id], emptyCodes: d.emptyCodes, emptyKey: d.emptyKey }))`.
+- **Step 4: `CesiumGlobe.tsx`.** In `extraLayerDefs` (`:646-651`), add `emptyCodes?: string[]; emptyKey?: string` to the element type and `emptyCodes: staticResults[i].emptyCodes ?? emptyScopes?.[id], emptyKey: staticLayerMeta(id)?.emptyStateKey` to the static push (`emptyScopes?: Record<string, string[]>` is a new `CesiumGlobe` prop, Task 10b). At both render sites (`:967` CesiumControls, `:1034` GlobeMobileSheet), change the map to `extraLayerDefs.map(d => ({ id: d.id, label: d.label, count: d.count, on: !!extraLayers[d.id], emptyCodes: d.emptyCodes, emptyKey: d.emptyKey }))`.
 
-- [ ] **Step 5: `CesiumControls.tsx`.** Change the `extraLayers` type (`:33`) to `{ id: string; label: string; count: number; on: boolean; emptyCodes?: string[]; emptyKey?: string }[]`. On the `.globe-filter` element add `aria-describedby={l.emptyCodes ? `globe-empty-${l.id}` : undefined}`. After `:392`, add:
+- **Step 5: `CesiumControls.tsx`.** Change the `extraLayers` type (`:33`) to `{ id: string; label: string; count: number; on: boolean; emptyCodes?: string[]; emptyKey?: string }[]`. On the `.globe-filter` element add `aria-describedby={l.emptyCodes ? `globe-empty-${l.id}` : undefined}`. After `:392`, add:
 
 ```tsx
           {l.count === 0 && l.emptyCodes && l.emptyKey && (() => {
@@ -1427,9 +1429,9 @@ If the sheet's filter buttons are collapsed behind a handle at 390 px, open it f
           })()}
 ```
 
-- [ ] **Step 5b: `GlobeMobileSheet.tsx`.** Change the `extraLayers` type (`:82`) to the same shape as CesiumControls. In the render at `:415-423`, add `data-layer={l.id}` and `aria-describedby={l.emptyCodes ? `sheet-empty-${l.id}` : undefined}` to the `<button>`, and after `{t(l.label as any, locale)}` insert the same fragment as Step 5 with ids prefixed `sheet-empty-`. Import `countryListLabel`. `data-layer` is also what the phone e2e selects on.
+- **Step 5b: `GlobeMobileSheet.tsx`.** Change the `extraLayers` type (`:82`) to the same shape as CesiumControls. In the render at `:415-423`, add `data-layer={l.id}` and `aria-describedby={l.emptyCodes ? `sheet-empty-${l.id}` : undefined}` to the `<button>`, and after `{t(l.label as any, locale)}` insert the same fragment as Step 5 with ids prefixed `sheet-empty-`. Import `countryListLabel`. `data-layer` is also what the phone e2e selects on.
 
-- [ ] **Step 6: CSS** in `src/styles/globe.css`, after `.globe-filter-count`:
+- **Step 6: CSS** in `src/styles/globe.css`, after `.globe-filter-count`:
 
 ```css
 .globe-filter-empty {
@@ -1443,9 +1445,9 @@ If the sheet's filter buttons are collapsed behind a handle at 390 px, open it f
 }
 ```
 
-- [ ] **Step 7: Run the e2e spec and the type-check.** `npx playwright test e2e/geo-layers.spec.ts --reporter=list` should be all green. `npx tsc --noEmit -p . 2>&1 | grep -E 'CesiumGlobe/(useGeoLayers|CesiumGlobe|CesiumControls|GlobeMobileSheet)|IntelMap|MapLayerToggles'` should show no errors that are not also present on `origin/main`.
+- **Step 7: Run the e2e spec and the type-check.** `npx playwright test e2e/geo-layers.spec.ts --reporter=list` should be all green. `npx tsc --noEmit -p . 2>&1 | grep -E 'CesiumGlobe/(useGeoLayers|CesiumGlobe|CesiumControls|GlobeMobileSheet)|IntelMap|MapLayerToggles'` should show no errors that are not also present on `origin/main`.
 
-- [ ] **Step 8: Commit.** `git add src/components/islands/CesiumGlobe src/styles/globe.css e2e/geo-layers.spec.ts && git commit -m "fix(globe): none-tagged state for radio towers on desktop controls and the mobile sheet"`
+- **Step 8: Commit.** `git add src/components/islands/CesiumGlobe src/styles/globe.css e2e/geo-layers.spec.ts && git commit -m "fix(globe): none-tagged state for radio towers on desktop controls and the mobile sheet"`
 
 ### Task 10b: build-time empty scopes, so the toggle is marked before it is clicked
 
@@ -1459,7 +1461,7 @@ Why: both layer hooks fetch only when the layer is on (`useGeoLayersData.ts:39` 
 export function computeEmptyScopes(staticLayers: string[] | undefined, codes: string[] | undefined, readLayer?: (id: string) => GeoLayer | null): Record<string, string[]>;
 ```
 
-- [ ] **Step 1: Write the failing test** `src/lib/empty-scopes-node.test.ts`:
+- **Step 1: Write the failing test** `src/lib/empty-scopes-node.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1485,8 +1487,8 @@ describe('computeEmptyScopes', () => {
 ```
 
   Copy the exact `_provenance` required fields from the `prov` fixture at the top of `src/lib/geo-layer-schema.test.ts` if the schema demands more than shown.
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run src/lib/empty-scopes-node.test.ts` → module not found.
-- [ ] **Step 3: Implement** `src/lib/empty-scopes-node.ts`:
+- **Step 2: Run it and watch it fail.** `npx vitest run src/lib/empty-scopes-node.test.ts` → module not found.
+- **Step 3: Implement** `src/lib/empty-scopes-node.ts`:
 
 ```ts
 import { readFileSync, existsSync } from 'node:fs';
@@ -1513,9 +1515,9 @@ export function computeEmptyScopes(staticLayers: string[] | undefined, codes: st
 }
 ```
 
-- [ ] **Step 4: Wire it.** In `src/pages/[tracker]/index.astro` frontmatter: `const emptyScopes = computeEmptyScopes(config.map?.staticLayers, config.map?.radioCountryCodes);`. Pass `emptyScopes={emptyScopes}` to `IntelMapLoader` (`:132`) and `MobileTabShellLoader` (`:155-170`); thread it through `MobileTabShell` to `MobileMapTab` (add to their props). Same frontmatter line and prop in `globe.astro` for `CesiumGlobe`. The per-page cost is one JSON parse of `radio-towers.geojson` per tracker that has the layer (22 trackers); if the build time grows noticeably, memoize `readCommitted` in a module-level `Map`.
-- [ ] **Step 5: Run it.** `npx vitest run src/lib/empty-scopes-node.test.ts` → 2 passed. `npm run build`, then verify the serialized island prop (client-only islands carry props in `astro-island` attributes, HTML-escaped): `node -e "const h=require('fs').readFileSync('dist/gaza-war/index.html','utf8').replace(/&quot;/g,'\"');process.exit(/emptyScopes[\s\S]{0,200}radio-towers[\s\S]{0,60}IL/.test(h)?0:1)"; echo $?` must print `0`.
-- [ ] **Step 6: Commit.** `git add src/lib/empty-scopes-node.ts src/lib/empty-scopes-node.test.ts 'src/pages/[[]tracker]/' src/components/islands/mobile && git commit -m "feat(layers): build-time empty scopes so an empty radio toggle is marked before it is clicked"` (the `[[]tracker]` spelling avoids the pathspec bracket trap; check `git status` afterwards).
+- **Step 4: Wire it.** In `src/pages/[tracker]/index.astro` frontmatter: `const emptyScopes = computeEmptyScopes(config.map?.staticLayers, config.map?.radioCountryCodes);`. Pass `emptyScopes={emptyScopes}` to `IntelMapLoader` (`:132`) and `MobileTabShellLoader` (`:155-170`); thread it through `MobileTabShell` to `MobileMapTab` (add to their props). Same frontmatter line and prop in `globe.astro` for `CesiumGlobe`. The per-page cost is one JSON parse of `radio-towers.geojson` per tracker that has the layer (22 trackers); if the build time grows noticeably, memoize `readCommitted` in a module-level `Map`.
+- **Step 5: Run it.** `npx vitest run src/lib/empty-scopes-node.test.ts` → 2 passed. `npm run build`, then verify the serialized island prop (client-only islands carry props in `astro-island` attributes, HTML-escaped): `node -e "const h=require('fs').readFileSync('dist/gaza-war/index.html','utf8').replace(/&quot;/g,'\"');process.exit(/emptyScopes[\s\S]{0,200}radio-towers[\s\S]{0,60}IL/.test(h)?0:1)"; echo $?` must print `0`.
+- **Step 6: Commit.** `git add src/lib/empty-scopes-node.ts src/lib/empty-scopes-node.test.ts 'src/pages/[[]tracker]/' src/components/islands/mobile && git commit -m "feat(layers): build-time empty scopes so an empty radio toggle is marked before it is clicked"` (the `[[]tracker]` spelling avoids the pathspec bracket trap; check `git status` afterwards).
 
 ### Task 11: `::notice::` for zero-tower countries in the refresh log
 
@@ -1523,7 +1525,7 @@ export function computeEmptyScopes(staticLayers: string[] | undefined, codes: st
 
 **Interfaces:** no signature change. `runRadioTowers` routes the new line through the existing `noticeFn` dep (`:614-615`).
 
-- [ ] **Step 1: Write the failing test.** Append to `scripts/geo/refresh-layers.test.ts`:
+- [x] **Step 1: Write the failing test.** Append to `scripts/geo/refresh-layers.test.ts`:
 
 ```ts
 describe('runRadioTowers zero-country notice', () => {
@@ -1558,9 +1560,9 @@ describe('runRadioTowers zero-country notice', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run scripts/geo/refresh-layers.test.ts -t "zero-country notice"`. Expected: `notices` is `[]`.
+- [x] **Step 2: Run it and watch it fail.** `npx vitest run scripts/geo/refresh-layers.test.ts -t "zero-country notice"`. Expected: `notices` is `[]`.
 
-- [ ] **Step 3: Implement.** In `runRadioTowers`, after the `acceptedDrops` notice loop (`:680-682`), add:
+- [x] **Step 3: Implement.** In `runRadioTowers`, after the `acceptedDrops` notice loop (`:680-682`), add:
 
 ```ts
   // Keyed on the MERGED status: a zero fetch that mergeCountryTowers kept stale
@@ -1575,9 +1577,9 @@ describe('runRadioTowers zero-country notice', () => {
 
 Also extend the doc comment above `runRadioTowers` (`:644-647`) with one sentence: "Prints one `::notice::` per country whose fetch succeeded with zero towers — a real, verified empty (IL/PS/YE/BF/NE on 2026-09-24), which the UI explains with `emptyScopeReason`."
 
-- [ ] **Step 4: Run the whole file.** `npx vitest run scripts/geo/refresh-layers.test.ts`. Expected: all pass. The only existing test that asserts on notices (`refresh-layers.test.ts:651-672`) fetches one tower, so the new line does not affect it.
+- [x] **Step 4: Run the whole file.** `npx vitest run scripts/geo/refresh-layers.test.ts`. Expected: all pass. The only existing test that asserts on notices (`refresh-layers.test.ts:651-672`) fetches one tower, so the new line does not affect it.
 
-- [ ] **Step 5: Commit.** `git add scripts/geo/refresh-layers.ts scripts/geo/refresh-layers.test.ts && git commit -m "feat(geo): notice for countries with zero OSM radio towers"`
+- [x] **Step 5: Commit.** `git add scripts/geo/refresh-layers.ts scripts/geo/refresh-layers.test.ts && git commit -m "feat(geo): notice for countries with zero OSM radio towers"`
 
 ### Task 12: Mobile 3D globe gets the same layer props as the 2D map (d)
 
@@ -1591,7 +1593,7 @@ Also extend the doc comment above `runRadioTowers` (`:644-647`) with one sentenc
   export function pickLayerProps(p: LayerProps & Record<string, unknown>): LayerProps;
   ```
 
-- [ ] **Step 1: Write the failing test** `src/components/islands/mobile/mobile-layer-props.test.ts`. Vitest cannot render the component, so the test pins the picker and scans the source to prove both map instances spread the same object:
+- **Step 1: Write the failing test** `src/components/islands/mobile/mobile-layer-props.test.ts`. Vitest cannot render the component, so the test pins the picker and scans the source to prove both map instances spread the same object:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1621,9 +1623,9 @@ describe('MobileMapTab source', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run src/components/islands/mobile/mobile-layer-props.test.ts`. Expected: module not found.
+- **Step 2: Run it and watch it fail.** `npx vitest run src/components/islands/mobile/mobile-layer-props.test.ts`. Expected: module not found.
 
-- [ ] **Step 3: Implement** `src/components/islands/mobile/mobile-layer-props.ts`:
+- **Step 3: Implement** `src/components/islands/mobile/mobile-layer-props.ts`:
 
 ```ts
 /**
@@ -1646,19 +1648,19 @@ export function pickLayerProps(p: LayerProps & Record<string, unknown>): LayerPr
 }
 ```
 
-- [ ] **Step 4: Use it in `MobileMapTab.tsx`.** Import `pickLayerProps`. After the destructuring (`:38-42`), add `const layerProps = useMemo(() => pickLayerProps({ trackerSlug, mapBounds, liveLayers, staticLayers, radioCountryCodes, emptyScopes }), [trackerSlug, mapBounds, liveLayers, staticLayers, radioCountryCodes, emptyScopes]);` (`emptyScopes` is the prop added in Task 10b). In `<IntelMap>` (`:100-111`), delete the five lines `mapBounds=`, `trackerSlug=`, `liveLayers=`, `staticLayers=`, `radioCountryCodes=` and add `{...layerProps}`. In `<CesiumGlobe>` (`:141-153`), add `{...layerProps}`.
+- **Step 4: Use it in `MobileMapTab.tsx`.** Import `pickLayerProps`. After the destructuring (`:38-42`), add `const layerProps = useMemo(() => pickLayerProps({ trackerSlug, mapBounds, liveLayers, staticLayers, radioCountryCodes, emptyScopes }), [trackerSlug, mapBounds, liveLayers, staticLayers, radioCountryCodes, emptyScopes]);` (`emptyScopes` is the prop added in Task 10b). In `<IntelMap>` (`:100-111`), delete the five lines `mapBounds=`, `trackerSlug=`, `liveLayers=`, `staticLayers=`, `radioCountryCodes=` and add `{...layerProps}`. In `<CesiumGlobe>` (`:141-153`), add `{...layerProps}`.
 
-- [ ] **Step 5: Run the test and the type-check.** `npx vitest run src/components/islands/mobile/mobile-layer-props.test.ts` should give 3 passed. `npx tsc --noEmit -p . 2>&1 | grep -E 'mobile/(MobileMapTab|mobile-layer-props)'` should show no new errors.
+- **Step 5: Run the test and the type-check.** `npx vitest run src/components/islands/mobile/mobile-layer-props.test.ts` should give 3 passed. `npx tsc --noEmit -p . 2>&1 | grep -E 'mobile/(MobileMapTab|mobile-layer-props)'` should show no new errors.
 
-- [ ] **Step 6: OWNER GATE — real-phone check (a subagent cannot do this; stop and hand off).** The implementing agent opens the PR as draft and asks the owner to run: `npm run build && npx astro preview --host`, open `http://<lan-ip>:4321/ukraine-war/` on a phone, switch to 3D and tap "Load 3D Globe"; confirm nuclear plants, radio towers and radio stations are listed; turn on radio towers and pan for 10 s. **Second path, required:** reload, turn on radio towers in the **2D** map first, then tap "Load 3D Globe". The 2D map writes `layers=` into the URL (`IntelMap.tsx:135`) and the lazily mounted globe reads it (`CesiumGlobe.tsx:148`, `:181-187`), so towers come up already on in 3D and default globe layers not in `layers=` (satellites, flights) are off (`:165-175`); "layers start off" does not hold on this path. The owner records the phone model and fluid/not fluid for both paths in the PR, and decides: ship; hide radio layers on the mobile globe; or batch billboards first (follow-up issue). The agent does not decide this.
+- **Step 6: OWNER GATE — real-phone check (a subagent cannot do this; stop and hand off).** The implementing agent opens the PR as draft and asks the owner to run: `npm run build && npx astro preview --host`, open `http://<lan-ip>:4321/ukraine-war/` on a phone, switch to 3D and tap "Load 3D Globe"; confirm nuclear plants, radio towers and radio stations are listed; turn on radio towers and pan for 10 s. **Second path, required:** reload, turn on radio towers in the **2D** map first, then tap "Load 3D Globe". The 2D map writes `layers=` into the URL (`IntelMap.tsx:135`) and the lazily mounted globe reads it (`CesiumGlobe.tsx:148`, `:181-187`), so towers come up already on in 3D and default globe layers not in `layers=` (satellites, flights) are off (`:165-175`); "layers start off" does not hold on this path. The owner records the phone model and fluid/not fluid for both paths in the PR, and decides: ship; hide radio layers on the mobile globe; or batch billboards first (follow-up issue). The agent does not decide this.
 
-- [ ] **Step 7: Commit.** `git add src/components/islands/mobile && git commit -m "fix(mobile): 3D globe receives the tracker's live/static/radio layers"`
+- **Step 7: Commit.** `git add src/components/islands/mobile && git commit -m "fix(mobile): 3D globe receives the tracker's live/static/radio layers"`
 
 ### Task 13: `staticLayers` capped at 3 in the config schema
 
 **Files:** modify `src/lib/tracker-config.ts:46`; create `src/lib/tracker-config.test.ts`.
 
-- [ ] **Step 1: Write the failing test** `src/lib/tracker-config.test.ts`:
+- [x] **Step 1: Write the failing test** `src/lib/tracker-config.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1681,21 +1683,21 @@ describe('map.staticLayers', () => {
 });
 ```
 
-- [ ] **Step 2: Run it.** `npx vitest run src/lib/tracker-config.test.ts`. Expected: the first case passes and the second fails.
+- [x] **Step 2: Run it.** `npx vitest run src/lib/tracker-config.test.ts`. Expected: the first case passes and the second fails.
 
-- [ ] **Step 3: Implement.** Change `:46` to `staticLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).max(3, 'CesiumGlobe/IntelMap render at most 3 static layers (fixed slots s0..s2); a 4th would be silently ignored').optional(),`.
+- [x] **Step 3: Implement.** Change `:46` to `staticLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).max(3, 'CesiumGlobe/IntelMap render at most 3 static layers (fixed slots s0..s2); a 4th would be silently ignored').optional(),`.
 
-- [ ] **Step 4: Run the test and the build.** `npx vitest run src/lib/tracker-config.test.ts` should give 2 passed. Then `npm run build`: it must succeed, because no tracker has more than 3 (verified: 21 trackers have 2, `ukraine-war` has 3).
+- [x] **Step 4: Run the test and the build.** `npx vitest run src/lib/tracker-config.test.ts` should give 2 passed. Then `npm run build`: it must succeed, because no tracker has more than 3 (verified: 21 trackers have 2, `ukraine-war` has 3).
 
-- [ ] **Step 5: Commit.** `git add src/lib/tracker-config.ts src/lib/tracker-config.test.ts && git commit -m "fix(config): cap map.staticLayers at the 3 slots the renderers have"`
+- [x] **Step 5: Commit.** `git add src/lib/tracker-config.ts src/lib/tracker-config.test.ts && git commit -m "fix(config): cap map.staticLayers at the 3 slots the renderers have"`
 
 ### Task 14: PR-2 rollout
 
-- [ ] **Step 1:** Confirm the new specs run in CI. `e2e/geo-layers.spec.ts` is already in the explicit list at `e2e.yml:37`, so `grep -c 'geo-layers.spec.ts' .github/workflows/e2e.yml` must print `1`. No workflow change is needed.
-- [ ] **Step 2:** `npm test && npm run build`. Both must be green.
-- [ ] **Step 3:** `git push -u origin fix/radio-empty-state-mobile-globe && gh pr create --draft --fill`. The PR stays draft until the owner has recorded the Task 12 Step 6 result and decision.
-- [ ] **Step 4:** `gh pr checks <n> --watch --fail-fast`. Merge by hand when green **and** the owner gate is answered.
-- [ ] **Step 5:** After the deploy, load `https://watchboard.dev/gaza-war/` and open the layer panel **without** turning Radio towers on: the toggle must already read "none tagged" (build-time scope from the committed file), and a screen reader / DevTools Accessibility pane must expose "No radio-tagged towers in OpenStreetMap for Israel, Palestinian Territories". Repeat on a phone-sized viewport (MAP tab and 3D globe).
+- **Step 1:** Confirm the new specs run in CI. `e2e/geo-layers.spec.ts` is already in the explicit list at `e2e.yml:37`, so `grep -c 'geo-layers.spec.ts' .github/workflows/e2e.yml` must print `1`. No workflow change is needed.
+- **Step 2:** `npm test && npm run build`. Both must be green.
+- **Step 3:** `git push -u origin fix/radio-empty-state-mobile-globe && gh pr create --draft --fill`. The PR stays draft until the owner has recorded the Task 12 Step 6 result and decision.
+- **Step 4:** `gh pr checks <n> --watch --fail-fast`. Merge by hand when green **and** the owner gate is answered.
+- **Step 5:** After the deploy, load `https://watchboard.dev/gaza-war/` and open the layer panel **without** turning Radio towers on: the toggle must already read "none tagged" (build-time scope from the committed file), and a screen reader / DevTools Accessibility pane must expose "No radio-tagged towers in OpenStreetMap for Israel, Palestinian Territories". Repeat on a phone-sized viewport (MAP tab and 3D globe).
 
 ## PR-3 · Cleanup (a, b, e1, e2)
 
@@ -1705,7 +1707,7 @@ Branch `chore/tech-debt-cleanup`. **Task 15 waits for owner question 5** (which 
 
 **Files:** create `src/i18n/translations-source.test.ts`; modify `src/i18n/translations.ts` (delete the first `'sidebar.sortBy'` line in each locale: `:515`, `:1221`, `:1920`, `:2619`).
 
-- [ ] **Step 1: Write the failing test** `src/i18n/translations-source.test.ts`. The runtime object is already deduplicated, because in an object literal the last key wins, so the test has to read the source text:
+- [x] **Step 1: Write the failing test** `src/i18n/translations-source.test.ts`. The runtime object is already deduplicated, because in an object literal the last key wins, so the test has to read the source text:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1739,35 +1741,35 @@ describe('translations.ts source', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run src/i18n/translations-source.test.ts`. Expected: the second case fails with `{ en: ['sidebar.sortBy'], es: ['sidebar.sortBy'], fr: ['sidebar.sortBy'], pt: ['sidebar.sortBy'] }`. The other two pass. If the first case fails, the block regex does not match `const es: TranslationKeys = {`; fix the regex, not the source.
+- [x] **Step 2: Run it and watch it fail.** `npx vitest run src/i18n/translations-source.test.ts`. Expected: the second case fails with `{ en: ['sidebar.sortBy'], es: ['sidebar.sortBy'], fr: ['sidebar.sortBy'], pt: ['sidebar.sortBy'] }`. The other two pass. If the first case fails, the block regex does not match `const es: TranslationKeys = {`; fix the regex, not the source.
 
-- [ ] **Step 3: Delete the four shadowed lines chosen by the owner (Q5).** Default if the owner keeps today's text: delete the earlier lines and keep "Sort by" / "Ordenar por" / "Trier par" / "Ordenar por". If the owner picks E7's short labels ("Sort" / "Orden" / "Tri" / "Ordem"), delete the **later** four lines instead (`grep -n "'sidebar.sortBy': '\(Sort by\|Ordenar por\|Trier par\)'," src/i18n/translations.ts` prints 4 lines) and note the visible change in the PR. Either way, before merging, load the homepage at 1280 px and 390 px in all 4 locales (`/`, `/es/`, `/fr/`, `/pt/`) and confirm `.cc-sort-label` (`global.css:4153`) plus the two buttons fit on one line.
+- [x] **Step 3: Delete the four shadowed lines chosen by the owner (Q5).** Default if the owner keeps today's text: delete the earlier lines and keep "Sort by" / "Ordenar por" / "Trier par" / "Ordenar por". If the owner picks E7's short labels ("Sort" / "Orden" / "Tri" / "Ordem"), delete the **later** four lines instead (`grep -n "'sidebar.sortBy': '\(Sort by\|Ordenar por\|Trier par\)'," src/i18n/translations.ts` prints 4 lines) and note the visible change in the PR. Either way, before merging, load the homepage at 1280 px and 390 px in all 4 locales (`/`, `/es/`, `/fr/`, `/pt/`) and confirm `.cc-sort-label` (`global.css:4153`) plus the two buttons fit on one line.
   ```bash
   grep -n "'sidebar.sortBy': '\(Sort\|Orden\|Tri\|Ordem\)'," src/i18n/translations.ts
   ```
   Expected output: exactly four lines (`515`, `1221`, `1920`, `2619` on `main`). Delete each of them with the Edit tool, matching the full line (`  'sidebar.sortBy': 'Sort',` and so on). Do not use `sed -i`, whose syntax differs between GNU and BSD.
 
-- [ ] **Step 4: Run the tests and the type-check.** `npx vitest run src/i18n/` should be all green. `npx tsc --noEmit -p . 2>&1 | grep -c TS1117` must print `0`, down from `4`.
+- [x] **Step 4: Run the tests and the type-check.** `npx vitest run src/i18n/` should be all green. `npx tsc --noEmit -p . 2>&1 | grep -c TS1117` must print `0`, down from `4`.
 
-- [ ] **Step 5: Commit.** `git add src/i18n/translations.ts src/i18n/translations-source.test.ts && git commit -m "fix(i18n): drop shadowed sidebar.sortBy duplicates; guard against duplicate keys"`
+- [x] **Step 5: Commit.** `git add src/i18n/translations.ts src/i18n/translations-source.test.ts && git commit -m "fix(i18n): drop shadowed sidebar.sortBy duplicates; guard against duplicate keys"`
 
 ### Task 16: Remove the dead `TrackerDirectory.tsx` (b) and correct CLAUDE.md
 
 **Files:** delete `src/components/islands/TrackerDirectory.tsx`; modify `src/lib/tracker-directory-utils.ts:1-4`, `CLAUDE.md:15`, `CLAUDE.md:108`.
 
-- [ ] **Step 1: Prove it is dead right before deleting.** Run `grep -rn "TrackerDirectory\b" src --include='*.ts' --include='*.tsx' --include='*.astro' | grep -v 'tracker-directory-utils'`. Expected: only `src/components/islands/TrackerDirectory.tsx:862`, the component's own definition. Any other hit means stop: the component is mounted somewhere.
+- [x] **Step 1: Prove it is dead right before deleting.** Run `grep -rn "TrackerDirectory\b" src --include='*.ts' --include='*.tsx' --include='*.astro' | grep -v 'tracker-directory-utils'`. Expected: only `src/components/islands/TrackerDirectory.tsx:862`, the component's own definition. Any other hit means stop: the component is mounted somewhere.
 
-- [ ] **Step 2: Delete it.** `git rm src/components/islands/TrackerDirectory.tsx`, then `git status --short`. Expected: exactly `D  src/components/islands/TrackerDirectory.tsx`. The path has no `[...]`, so the pathspec trap does not apply, but check anyway.
+- [x] **Step 2: Delete it.** `git rm src/components/islands/TrackerDirectory.tsx`, then `git status --short`. Expected: exactly `D  src/components/islands/TrackerDirectory.tsx`. The path has no `[...]`, so the pathspec trap does not apply, but check anyway.
 
-- [ ] **Step 3: Fix the utils header.** In `src/lib/tracker-directory-utils.ts:2`, change ` * Pure business logic for the TrackerDirectory component.` to ` * Pure business logic for tracker cards (CommandCenter, hero selection, /api/cards).`. The module is live: `src/pages/api/cards/[tracker].json.ts:17` and the CommandCenter islands import it. Do not rename it.
+- [x] **Step 3: Fix the utils header.** In `src/lib/tracker-directory-utils.ts:2`, change ` * Pure business logic for the TrackerDirectory component.` to ` * Pure business logic for tracker cards (CommandCenter, hero selection, /api/cards).`. The module is live: `src/pages/api/cards/[tracker].json.ts:17` and the CommandCenter islands import it. Do not rename it.
 
-- [ ] **Step 4: Fix CLAUDE.md.**
+- [x] **Step 4: Fix CLAUDE.md.**
   - Delete line 108: ``- `TrackerDirectory.tsx` — card image (event media → OSM tile)``.
   - Change line 15 from `npm run build        # Type-check + build static site to dist/ (postbuild runs pagefind indexing)` to `npm run build        # Build static site to dist/ — no type-check (run npx tsc --noEmit -p .; astro check OOMs locally). Postbuild runs pagefind + CSP hashes`.
 
-- [ ] **Step 5: Verify.** `grep -rn "TrackerDirectory" src CLAUDE.md | grep -v tracker-directory-utils` must print nothing. `npm run build` must succeed. Also run `npm test`, because the vitest suite imports `tracker-directory-utils` and must be unaffected.
+- [x] **Step 5: Verify.** `grep -rn "TrackerDirectory" src CLAUDE.md | grep -v tracker-directory-utils` must print nothing. `npm run build` must succeed. Also run `npm test`, because the vitest suite imports `tracker-directory-utils` and must be unaffected.
 
-- [ ] **Step 6: Commit.** `git add -A src/components/islands/TrackerDirectory.tsx src/lib/tracker-directory-utils.ts CLAUDE.md && git commit -m "chore: remove unmounted TrackerDirectory island; CLAUDE.md build wording"`
+- [x] **Step 6: Commit.** `git add -A src/components/islands/TrackerDirectory.tsx src/lib/tracker-directory-utils.ts CLAUDE.md && git commit -m "chore: remove unmounted TrackerDirectory island; CLAUDE.md build wording"`
 
 ### Task 17: `LAYER_IDS` replaces the never-run `radioTowers` adapter (e1)
 
@@ -1776,7 +1778,7 @@ describe('translations.ts source', () => {
 **Interfaces:**
 - Produces: `export const LAYER_IDS: readonly string[]`, which is every id `--check` and the fetch loop know about. `ADAPTERS` keeps only the generic adapters. `main()` routes `'radio-towers'` to `runAndWriteRadioTowers`, and treats any other id without an adapter as a failure (`failed++`), never a skip.
 
-- [ ] **Step 1: Write the failing test.** Add `LAYER_IDS` to the import list (`refresh-layers.test.ts:4-11`) and append:
+- **Step 1: Write the failing test.** Add `LAYER_IDS` to the import list (`refresh-layers.test.ts:4-11`) and append:
 
 ```ts
 describe('LAYER_IDS', () => {
@@ -1786,9 +1788,9 @@ describe('LAYER_IDS', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail.** `npx vitest run scripts/geo/refresh-layers.test.ts -t LAYER_IDS`. Expected: `LAYER_IDS` is undefined, so it throws.
+- **Step 2: Run it and watch it fail.** `npx vitest run scripts/geo/refresh-layers.test.ts -t LAYER_IDS`. Expected: `LAYER_IDS` is undefined, so it throws.
 
-- [ ] **Step 3: Implement.**
+- **Step 3: Implement.**
   1. Delete the `radioTowers` doc comment and adapter (`:733-754`). Move the comment's first two sentences, which describe the query and the ≥5 s spacing, to the top of the existing `runAndWriteRadioTowers` doc comment (`:771`).
   2. Change `:924` to:
      ```ts
@@ -1814,9 +1816,9 @@ describe('LAYER_IDS', () => {
      ```
   4. Also add `if (only && !LAYER_IDS.includes(only)) { console.error(`[geo] unknown --layer ${only}`); process.exit(1); }` right after `only` is parsed. Today a typo in `--layer` matches nothing and exits 0, a silent success.
 
-- [ ] **Step 4: Run the tests and a real `--check`.** `npx vitest run scripts/geo/refresh-layers.test.ts` should be all green. `npx tsx scripts/geo/refresh-layers.ts --check; echo $?` should print six `[geo] ok …` lines and exit 0. `npx tsx scripts/geo/refresh-layers.ts --check --layer radio-tower; echo $?` should print `unknown --layer radio-tower` and exit 1.
+- **Step 4: Run the tests and a real `--check`.** `npx vitest run scripts/geo/refresh-layers.test.ts` should be all green. `npx tsx scripts/geo/refresh-layers.ts --check; echo $?` should print six `[geo] ok …` lines and exit 0. `npx tsx scripts/geo/refresh-layers.ts --check --layer radio-tower; echo $?` should print `unknown --layer radio-tower` and exit 1.
 
-- [ ] **Step 5: Commit.** `git add scripts/geo/refresh-layers.ts scripts/geo/refresh-layers.test.ts && git commit -m "refactor(geo): LAYER_IDS instead of a dead radio-towers adapter; reject unknown --layer"`
+- **Step 5: Commit.** `git add scripts/geo/refresh-layers.ts scripts/geo/refresh-layers.test.ts && git commit -m "refactor(geo): LAYER_IDS instead of a dead radio-towers adapter; reject unknown --layer"`
 
 ### Task 18: One injection path for the previous radio-towers layer (e2)
 
@@ -1824,7 +1826,7 @@ describe('LAYER_IDS', () => {
 
 **Interfaces:** `RunAndWriteRadioTowersDeps` loses `previous`. Callers inject `readPreviousFn: (id: string) => GeoLayer | null`. `RadioTowersRunDeps.previous` (`:604`), which `runRadioTowers` takes, is unchanged.
 
-- [ ] **Step 1: Write the failing test.** Append inside `describe('runAndWriteRadioTowers …')`:
+- **Step 1: Write the failing test.** Append inside `describe('runAndWriteRadioTowers …')`:
 
 ```ts
   it('reads the previous layer only through readPreviousFn (never from disk in tests)', async () => {
@@ -1855,19 +1857,19 @@ describe('LAYER_IDS', () => {
 
   Also add `readPreviousFn: () => null,` to the four existing calls at `:752-811`, so none of them reads `public/geo/layers/radio-towers.geojson`.
 
-- [ ] **Step 2: Run it and watch it fail.** Vitest does not type-check, so the red signal comes from tsc: `npx tsc --noEmit -p . 2>&1 | grep refresh-layers.test`. Expected: `error TS2578: Unused '@ts-expect-error' directive.`, which proves `previous` is still accepted. `npx vitest run scripts/geo/refresh-layers.test.ts` is already green; the runtime behaviour does not change.
+- **Step 2: Run it and watch it fail.** Vitest does not type-check, so the red signal comes from tsc: `npx tsc --noEmit -p . 2>&1 | grep refresh-layers.test`. Expected: `error TS2578: Unused '@ts-expect-error' directive.`, which proves `previous` is still accepted. `npx vitest run scripts/geo/refresh-layers.test.ts` is already green; the runtime behaviour does not change.
 
-- [ ] **Step 3: Implement.** Delete the two `previous` lines from `RunAndWriteRadioTowersDeps` (`:758-759`: the doc comment and `previous?: GeoLayer | null;`). Change `:796` to `const previous = readPreviousFn('radio-towers');`.
+- **Step 3: Implement.** Delete the two `previous` lines from `RunAndWriteRadioTowersDeps` (`:758-759`: the doc comment and `previous?: GeoLayer | null;`). Change `:796` to `const previous = readPreviousFn('radio-towers');`.
 
-- [ ] **Step 4: Verify.** `npx tsc --noEmit -p . 2>&1 | grep refresh-layers` should print nothing. `npx vitest run scripts/geo/refresh-layers.test.ts` should be all green. `grep -n "'previous' in deps" scripts/geo/refresh-layers.ts` should print nothing.
+- **Step 4: Verify.** `npx tsc --noEmit -p . 2>&1 | grep refresh-layers` should print nothing. `npx vitest run scripts/geo/refresh-layers.test.ts` should be all green. `grep -n "'previous' in deps" scripts/geo/refresh-layers.ts` should print nothing.
 
-- [ ] **Step 5: Commit.** `git add scripts/geo/refresh-layers.ts scripts/geo/refresh-layers.test.ts && git commit -m "refactor(geo): drop the 'previous' in deps idiom; tests inject readPreviousFn"`
+- **Step 5: Commit.** `git add scripts/geo/refresh-layers.ts scripts/geo/refresh-layers.test.ts && git commit -m "refactor(geo): drop the 'previous' in deps idiom; tests inject readPreviousFn"`
 
 ### Task 19: PR-3 rollout
 
-- [ ] **Step 1:** `npm test && npm run build`. Both must be green.
-- [ ] **Step 2:** `git push -u origin chore/tech-debt-cleanup && gh pr create --fill`, then `gh pr checks <n> --watch --fail-fast`, then merge by hand when green.
-- [ ] **Step 3:** After the merge, run `gh workflow run refresh-radio-layers.yml -f stations=true -f towers=false` (the inputs are defined at `refresh-radio-layers.yml:8-20`). A stations-only run is enough: its `--check --layer radio-stations` steps (`:45-46`) now go through `LAYER_IDS`, and the run must be green. Then run `git log origin/main -1 --format=%s -- public/geo/layers/radio-stations.geojson` and confirm a commit dated today.
+- **Step 1:** `npm test && npm run build`. Both must be green.
+- **Step 2:** `git push -u origin chore/tech-debt-cleanup && gh pr create --fill`, then `gh pr checks <n> --watch --fail-fast`, then merge by hand when green.
+- **Step 3:** After the merge, run `gh workflow run refresh-radio-layers.yml -f stations=true -f towers=false` (the inputs are defined at `refresh-radio-layers.yml:8-20`). A stations-only run is enough: its `--check --layer radio-stations` steps (`:45-46`) now go through `LAYER_IDS`, and the run must be green. Then run `git log origin/main -1 --format=%s -- public/geo/layers/radio-stations.geojson` and confirm a commit dated today.
 
 ## PR-4 · Leaflet radio icon cost (e3)
 
@@ -1879,7 +1881,7 @@ Branch `perf/leaflet-radio-icons`. This is a behaviour-preserving refactor, so t
 
 **Interfaces:** module-private `function radioDivIcon(id: string, svg: string): L.DivIcon`, cached per layer id.
 
-- [ ] **Step 1: Pin today's rendering with an e2e spec.** Append inside `test.describe('E5 geo layers on the 2D map', …)`:
+- **Step 1: Pin today's rendering with an e2e spec.** Append inside `test.describe('E5 geo layers on the 2D map', …)`:
 
 ```ts
   test('radio towers render as radio icons on the Ukraine map', async ({ page }) => {
@@ -1897,9 +1899,9 @@ Branch `perf/leaflet-radio-icons`. This is a behaviour-preserving refactor, so t
   });
 ```
 
-- [ ] **Step 2: Run it before changing any code.** `npx playwright test e2e/geo-layers.spec.ts -g "radio icons" --reporter=list`. Expected: **pass**. First create `e2e/fixtures/radio-towers-ua.geojson`: a valid `GeoLayer` (`_provenance.id: 'radio-towers'`, `countries.UA: {count: 20, status: 'fresh', …}`) with 20 point features around 49°N 31°E, each `properties.countryCode: 'UA'` (generate once with `node -e` and commit it). If the spec fails, stop and investigate: the premise is wrong.
+- **Step 2: Run it before changing any code.** `npx playwright test e2e/geo-layers.spec.ts -g "radio icons" --reporter=list`. Expected: **pass**. First create `e2e/fixtures/radio-towers-ua.geojson`: a valid `GeoLayer` (`_provenance.id: 'radio-towers'`, `countries.UA: {count: 20, status: 'fresh', …}`) with 20 point features around 49°N 31°E, each `properties.countryCode: 'UA'` (generate once with `node -e` and commit it). If the spec fails, stop and investigate: the premise is wrong.
 
-- [ ] **Step 3: Implement.** In `GeoLayersLeaflet.tsx`, above the component:
+- **Step 3: Implement.** In `GeoLayersLeaflet.tsx`, above the component:
 
 ```ts
 /** One DivIcon per radio layer id, created lazily and reused by every marker in that layer.
@@ -1919,13 +1921,13 @@ function radioDivIcon(id: string, svg: string): L.DivIcon {
 
   Then change `:54` to `? L.marker(latlng, { icon: radioDivIcon(id, radioSvg), pane: `static-${id}` })`.
 
-- [ ] **Step 4: Run the e2e again.** Run `npx playwright test e2e/geo-layers.spec.ts --reporter=list` and expect everything green, including the Step 1 spec. Then run `npx tsc --noEmit -p . 2>&1 | grep GeoLayersLeaflet` and expect no output.
+- **Step 4: Run the e2e again.** Run `npx playwright test e2e/geo-layers.spec.ts --reporter=list` and expect everything green, including the Step 1 spec. Then run `npx tsc --noEmit -p . 2>&1 | grep GeoLayersLeaflet` and expect no output.
 
-- [ ] **Step 5: Measure. This step decides whether a follow-up is needed.** Run `npm run build && npx astro preview`. In Chrome DevTools, open Performance with CPU throttling at 4×. Load `/nato-airspace-incursions/` (PL 317 + RO 101 + Baltic towers, about 470 in total) and turn on Radio towers and Radio stations. Record 10 s of continuous pan and zoom. Repeat on `/southeast-asia-escalation/` (PH 373). Put the median FPS and the longest task for both pages in the PR description.
+- **Step 5: Measure. This step decides whether a follow-up is needed.** Run `npm run build && npx astro preview`. In Chrome DevTools, open Performance with CPU throttling at 4×. Load `/nato-airspace-incursions/` (PL 317 + RO 101 + Baltic towers, about 470 in total) and turn on Radio towers and Radio stations. Record 10 s of continuous pan and zoom. Repeat on `/southeast-asia-escalation/` (PH 373). Put the median FPS and the longest task for both pages in the PR description.
   - Median ≥ 50 fps: done. No follow-up.
   - Median < 50 fps: open an issue titled "perf: radio-towers as canvas circleMarkers". Its body must contain the numbers and the proposal from spec §5 e3: towers as `L.circleMarker` with `renderer: L.canvas()`, stations keeping the icon, and no clustering (a spec non-goal). Do not implement that in this PR.
 
-- [ ] **Step 6: Commit and ship.** `git add src/components/islands/GeoLayersLeaflet.tsx e2e/geo-layers.spec.ts e2e/fixtures/radio-towers-ua.geojson && git commit -m "perf(map): share one radio DivIcon per layer"`, then `git push -u origin perf/leaflet-radio-icons && gh pr create --fill`, then `gh pr checks <n> --watch --fail-fast`, then merge by hand when green.
+- **Step 6: Commit and ship.** `git add src/components/islands/GeoLayersLeaflet.tsx e2e/geo-layers.spec.ts e2e/fixtures/radio-towers-ua.geojson && git commit -m "perf(map): share one radio DivIcon per layer"`, then `git push -u origin perf/leaflet-radio-icons && gh pr create --fill`, then `gh pr checks <n> --watch --fail-fast`, then merge by hand when green.
 
 ## Open questions for the owner
 

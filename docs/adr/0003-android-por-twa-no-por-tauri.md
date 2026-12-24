@@ -1,6 +1,6 @@
 # ADR-0003: La app de Android se publica como Trusted Web Activity, no como shell de Tauri
 
-**Estado:** Propuesto
+**Estado:** Retirado (2026-12-24). El dueño decidió que no habrá app de Android por ahora: la web ya se instala desde el navegador y nada del producto depende de estar en Play. No se construyó nada; si se retoma, el análisis de abajo sirve como punto de partida.
 **Fecha:** 2026-10-19
 **Autores:** Watchboard
 

@@ -1,5 +1,7 @@
 # Breaking News Pipeline Redesign Implementation Plan
 
+> **Status (2026-12-24):** done. `light-scan.yml`, `tracker-feeds.ts`, `realtime-sources.ts`, `triage-log.ts` and `/breaking-news-audit/` are live; its state files moved to `state/*` branches (ADR-0005).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add a 15-min light scan + per-tracker dynamic feeds + realtime (Bluesky/Telegram) sources + persistent triage audit log + a public `/breaking-news-audit/` page, on top of the existing 6h heavy scan.
@@ -44,9 +46,9 @@
 **Files:**
 - Modify: `scripts/hourly-types.ts`
 
-- [ ] **Step 1: Read the current `Candidate` interface and confirm it has `feedOrigin: 'rss' | 'gdelt'`** (line 40-41).
+- [x] **Step 1: Read the current `Candidate` interface and confirm it has `feedOrigin: 'rss' | 'gdelt'`** (line 40-41).
 
-- [ ] **Step 2: Replace the `Candidate` interface to widen `feedOrigin` and add `language`**
+- [x] **Step 2: Replace the `Candidate` interface to widen `feedOrigin` and add `language`**
 
 ```ts
 export interface Candidate {
@@ -63,7 +65,7 @@ export interface Candidate {
 }
 ```
 
-- [ ] **Step 3: Append `PendingCandidate` and `TriageLogEntry` types at the bottom of the types section (before `// --- Paths ---`)**
+- [x] **Step 3: Append `PendingCandidate` and `TriageLogEntry` types at the bottom of the types section (before `// --- Paths ---`)**
 
 ```ts
 /** A candidate the light scan saw with moderate confidence. The next heavy
@@ -99,7 +101,7 @@ export interface TriageLog {
 }
 ```
 
-- [ ] **Step 4: Add new entries to `PATHS`** — find the existing `PATHS = { ... }` block (line 80) and add three keys before the closing brace:
+- [x] **Step 4: Add new entries to `PATHS`** — find the existing `PATHS = { ... }` block (line 80) and add three keys before the closing brace:
 
 ```ts
   pendingCandidates: join(ROOT, 'public', '_hourly', 'pending-candidates.json'),
@@ -107,7 +109,7 @@ export interface TriageLog {
   realtimeState:     join(ROOT, 'public', '_hourly', 'realtime-state.json'),
 ```
 
-- [ ] **Step 5: Update `normalizeCandidate` signature to accept the wider `feedOrigin`**
+- [x] **Step 5: Update `normalizeCandidate` signature to accept the wider `feedOrigin`**
 
 Find the function at line 148 and replace its signature parameter:
 
@@ -130,12 +132,12 @@ export function normalizeCandidate(
 }
 ```
 
-- [ ] **Step 6: Type-check**
+- [x] **Step 6: Type-check**
 
 Run: `npx tsc --noEmit 2>&1 | grep -E "hourly-types|hourly-scan|hourly-triage|hourly-post"`
 Expected: no errors in any of these files. The widened `feedOrigin` is a superset, so existing call sites stay valid.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add scripts/hourly-types.ts
@@ -150,7 +152,7 @@ git commit -m "feat(types): extend Candidate sources + add pending-candidates an
 - Create: `src/lib/tracker-feeds.ts`
 - Create: `src/lib/tracker-feeds.test.ts`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `src/lib/tracker-feeds.test.ts`:
 
@@ -232,12 +234,12 @@ describe('tracker-feeds', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests — expect fail (module not found)**
+- [x] **Step 2: Run tests — expect fail (module not found)**
 
 Run: `npx vitest run src/lib/tracker-feeds.test.ts`
 Expected: FAIL — Cannot find module './tracker-feeds'.
 
-- [ ] **Step 3: Create `src/lib/tracker-feeds.ts`**
+- [x] **Step 3: Create `src/lib/tracker-feeds.ts`**
 
 ```ts
 import type { TrackerConfig } from './tracker-config';
@@ -339,12 +341,12 @@ export function resolveFeedsForActiveTrackers(
 }
 ```
 
-- [ ] **Step 4: Run tests — expect pass**
+- [x] **Step 4: Run tests — expect pass**
 
 Run: `npx vitest run src/lib/tracker-feeds.test.ts`
 Expected: 6 tests pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/tracker-feeds.ts src/lib/tracker-feeds.test.ts
@@ -359,7 +361,7 @@ git commit -m "feat(scan): per-tracker dynamic feed registry (region + domain)"
 - Create: `src/lib/keyword-match.ts`
 - Create: `src/lib/keyword-match.test.ts`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `src/lib/keyword-match.test.ts`:
 
@@ -442,12 +444,12 @@ describe('keyword-match', () => {
 });
 ```
 
-- [ ] **Step 2: Run — expect fail**
+- [x] **Step 2: Run — expect fail**
 
 Run: `npx vitest run src/lib/keyword-match.test.ts`
 Expected: FAIL.
 
-- [ ] **Step 3: Create `src/lib/keyword-match.ts`**
+- [x] **Step 3: Create `src/lib/keyword-match.ts`**
 
 ```ts
 import type { TrackerConfig } from './tracker-config';
@@ -534,12 +536,12 @@ export function scoreCandidate(candidate: Candidate, index: KeywordIndex): numbe
 }
 ```
 
-- [ ] **Step 4: Run tests — expect pass**
+- [x] **Step 4: Run tests — expect pass**
 
 Run: `npx vitest run src/lib/keyword-match.test.ts`
 Expected: 7 tests pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/keyword-match.ts src/lib/keyword-match.test.ts
@@ -554,7 +556,7 @@ git commit -m "feat(scan): pure keyword-match scoring for the light scan"
 - Create: `src/lib/triage-log.ts`
 - Create: `src/lib/triage-log.test.ts`
 
-- [ ] **Step 1: Write tests**
+- [x] **Step 1: Write tests**
 
 Create `src/lib/triage-log.test.ts`:
 
@@ -625,12 +627,12 @@ describe('triage-log', () => {
 });
 ```
 
-- [ ] **Step 2: Run — expect fail**
+- [x] **Step 2: Run — expect fail**
 
 Run: `npx vitest run src/lib/triage-log.test.ts`
 Expected: FAIL.
 
-- [ ] **Step 3: Create `src/lib/triage-log.ts`**
+- [x] **Step 3: Create `src/lib/triage-log.ts`**
 
 ```ts
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
@@ -673,12 +675,12 @@ export function pruneTriageLog(path: string, keepDays: number): number {
 }
 ```
 
-- [ ] **Step 4: Run tests — expect pass**
+- [x] **Step 4: Run tests — expect pass**
 
 Run: `npx vitest run src/lib/triage-log.test.ts`
 Expected: 5 tests pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/triage-log.ts src/lib/triage-log.test.ts
@@ -695,13 +697,13 @@ git commit -m "feat(scan): triage-log append + prune helpers"
 
 This task has no unit tests because the implementations are thin network wrappers; we exercise them via the integration smoke in Task 11.
 
-- [ ] **Step 1: Install `@atproto/api`**
+- [x] **Step 1: Install `@atproto/api`**
 
 ```bash
 npm install @atproto/api
 ```
 
-- [ ] **Step 2: Create `src/lib/realtime-sources.ts`**
+- [x] **Step 2: Create `src/lib/realtime-sources.ts`**
 
 ```ts
 import type { Candidate } from '../../scripts/hourly-types';
@@ -803,12 +805,12 @@ export async function pollRealtimeSources(): Promise<Candidate[]> {
 }
 ```
 
-- [ ] **Step 3: Type-check**
+- [x] **Step 3: Type-check**
 
 Run: `npx tsc --noEmit 2>&1 | grep "realtime-sources"`
 Expected: no output.
 
-- [ ] **Step 4: Smoke check (manual; not blocking)**
+- [x] **Step 4: Smoke check (manual; not blocking)**
 
 Run a quick local probe (optional, requires network):
 ```bash
@@ -816,7 +818,7 @@ npx tsx -e "import('./src/lib/realtime-sources.js').then(m => m.pollRealtimeSour
 ```
 Expect a number ≥ 0. If it errors, the per-source try/catch should still let the function return.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add package.json package-lock.json src/lib/realtime-sources.ts
@@ -830,7 +832,7 @@ git commit -m "feat(scan): bluesky + telegram realtime source pollers"
 **Files:**
 - Create: `scripts/hourly-light-scan.ts`
 
-- [ ] **Step 1: Create `scripts/hourly-light-scan.ts`**
+- [x] **Step 1: Create `scripts/hourly-light-scan.ts`**
 
 ```ts
 /**
@@ -1012,12 +1014,12 @@ async function main() {
 main().catch((err) => { console.error('[light-scan] fatal:', err); process.exit(1); });
 ```
 
-- [ ] **Step 2: Type-check**
+- [x] **Step 2: Type-check**
 
 Run: `npx tsc --noEmit 2>&1 | grep "hourly-light-scan"`
 Expected: no output.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add scripts/hourly-light-scan.ts
@@ -1031,7 +1033,7 @@ git commit -m "feat(scan): hourly light-scan script (15-min cadence, keyword-onl
 **Files:**
 - Create: `.github/workflows/light-scan.yml`
 
-- [ ] **Step 1: Create the workflow file**
+- [x] **Step 1: Create the workflow file**
 
 ```yaml
 name: Hourly Light Scan
@@ -1080,7 +1082,7 @@ jobs:
           fi
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add .github/workflows/light-scan.yml
@@ -1094,7 +1096,7 @@ git commit -m "ci: add 15-min light-scan workflow"
 **Files:**
 - Modify: `scripts/hourly-scan.ts`
 
-- [ ] **Step 1: Add imports at the top of `scripts/hourly-scan.ts` (after existing imports)**
+- [x] **Step 1: Add imports at the top of `scripts/hourly-scan.ts` (after existing imports)**
 
 Find the existing import block (around line 7-18) and add:
 
@@ -1104,7 +1106,7 @@ import { pollRealtimeSources } from '../src/lib/realtime-sources.js';
 import { loadAllTrackers } from '../src/lib/tracker-registry.js';
 ```
 
-- [ ] **Step 2: Find the function that returns the RSS feed list**
+- [x] **Step 2: Find the function that returns the RSS feed list**
 
 Look for `GENERAL_RSS_FEEDS` (around line 38). After the `const GENERAL_RSS_FEEDS = [ ... ]` block, add a helper:
 
@@ -1117,7 +1119,7 @@ function buildFeedList(): string[] {
 }
 ```
 
-- [ ] **Step 3: Replace the references to `GENERAL_RSS_FEEDS` inside the polling loop with `buildFeedList()`**
+- [x] **Step 3: Replace the references to `GENERAL_RSS_FEEDS` inside the polling loop with `buildFeedList()`**
 
 Find where `GENERAL_RSS_FEEDS` is iterated (look for `for (const feedUrl of GENERAL_RSS_FEEDS)` or similar). Replace with:
 
@@ -1125,7 +1127,7 @@ Find where `GENERAL_RSS_FEEDS` is iterated (look for `for (const feedUrl of GENE
 for (const feedUrl of buildFeedList()) {
 ```
 
-- [ ] **Step 4: After the RSS poll completes, also poll realtime sources and merge in pending-candidates**
+- [x] **Step 4: After the RSS poll completes, also poll realtime sources and merge in pending-candidates**
 
 Find the location where the candidates are written to `/tmp/hourly-candidates.json`. Just before that write:
 
@@ -1152,12 +1154,12 @@ try {
 
 Make sure `existsSync`, `readFileSync`, `writeFileSync`, and `PATHS` are imported at the top of the file (they should already be).
 
-- [ ] **Step 5: Type-check**
+- [x] **Step 5: Type-check**
 
 Run: `npx tsc --noEmit 2>&1 | grep "hourly-scan\.ts"`
 Expected: no output.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add scripts/hourly-scan.ts
@@ -1171,7 +1173,7 @@ git commit -m "feat(scan): heavy scan reads dynamic feeds + realtime + pending"
 **Files:**
 - Modify: `scripts/hourly-triage.ts`
 
-- [ ] **Step 1: Add the import**
+- [x] **Step 1: Add the import**
 
 At the top of `scripts/hourly-triage.ts`:
 
@@ -1179,7 +1181,7 @@ At the top of `scripts/hourly-triage.ts`:
 import { appendTriageEntries, pruneTriageLog } from '../src/lib/triage-log.js';
 ```
 
-- [ ] **Step 2: After the triage results are computed, write them to the audit log**
+- [x] **Step 2: After the triage results are computed, write them to the audit log**
 
 Find where `TriageResult[]` is finalized (after the LLM response is parsed, before writing the action plan). Add:
 
@@ -1202,12 +1204,12 @@ if (removed > 0) console.log(`[triage] pruned ${removed} log entries older than 
 
 (`MODEL` and `PATHS` already exist in this file; `candidates` and `results` are already in scope at this point.)
 
-- [ ] **Step 3: Type-check**
+- [x] **Step 3: Type-check**
 
 Run: `npx tsc --noEmit 2>&1 | grep "hourly-triage\.ts"`
 Expected: no output.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add scripts/hourly-triage.ts
@@ -1222,7 +1224,7 @@ git commit -m "feat(triage): persist every decision to triage-log.json"
 - Create: `src/pages/breaking-news-audit.astro`
 - Create: `src/components/islands/TriageLogBoard.tsx`
 
-- [ ] **Step 1: Create the React island `src/components/islands/TriageLogBoard.tsx`**
+- [x] **Step 1: Create the React island `src/components/islands/TriageLogBoard.tsx`**
 
 ```tsx
 import { useEffect, useMemo, useState } from 'react';
@@ -1367,7 +1369,7 @@ function decisionColor(d: Decision): string {
 }
 ```
 
-- [ ] **Step 2: Create the Astro page `src/pages/breaking-news-audit.astro`**
+- [x] **Step 2: Create the Astro page `src/pages/breaking-news-audit.astro`**
 
 ```astro
 ---
@@ -1412,14 +1414,14 @@ const logUrl = `${basePath}_hourly/triage-log.json`;
 </style>
 ```
 
-- [ ] **Step 3: Type-check + smoke build**
+- [x] **Step 3: Type-check + smoke build**
 
 ```bash
 npx tsc --noEmit 2>&1 | grep -E "TriageLogBoard|breaking-news-audit" || echo "clean"
 ```
 Expected: `clean` (or no output).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/breaking-news-audit.astro src/components/islands/TriageLogBoard.tsx
@@ -1434,7 +1436,7 @@ git commit -m "feat(audit): public /breaking-news-audit/ page + interactive boar
 - Modify: `src/pages/about.astro`
 - Modify: `CLAUDE.md`
 
-- [ ] **Step 1: Add audit link to the About Roadmap section**
+- [x] **Step 1: Add audit link to the About Roadmap section**
 
 In `src/pages/about.astro`, find the existing Roadmap section. Just below the existing roadmap link paragraph, add:
 
@@ -1444,7 +1446,7 @@ In `src/pages/about.astro`, find the existing Roadmap section. Just below the ex
         </p>
 ```
 
-- [ ] **Step 2: Add Audit link to the About footer**
+- [x] **Step 2: Add Audit link to the About footer**
 
 Find the footer block:
 ```astro
@@ -1456,7 +1458,7 @@ Add directly after it:
       <a href={`${basePath}breaking-news-audit/`}>Audit</a>
 ```
 
-- [ ] **Step 3: Update CLAUDE.md to register the new pieces**
+- [x] **Step 3: Update CLAUDE.md to register the new pieces**
 
 Find the `### Pages & Routing` section in `CLAUDE.md` and add a line:
 ```md
@@ -1476,7 +1478,7 @@ Find the `### Scripts (`scripts/`)` section and add:
 - `hourly-light-scan.ts` — 15-min cron via `.github/workflows/light-scan.yml`. Polls a curated subset + realtime sources, scores via `keyword-match.ts`, posts to Telegram on score ≥ 0.85, defers 0.5–0.85 to `pending-candidates.json`, discards below 0.5. No LLM call.
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/about.astro CLAUDE.md
@@ -1489,35 +1491,35 @@ git commit -m "docs(audit): link audit page from About + update CLAUDE.md"
 
 **Files:** none modified — verification only.
 
-- [ ] **Step 1: Run all unit tests**
+- [x] **Step 1: Run all unit tests**
 
 ```bash
 npx vitest run
 ```
 Expected: previous tests pass + 6 (tracker-feeds) + 7 (keyword-match) + 5 (triage-log) = 18 new tests pass. Pre-existing French translation failures unchanged.
 
-- [ ] **Step 2: Type-check the whole project**
+- [x] **Step 2: Type-check the whole project**
 
 ```bash
 npx tsc --noEmit 2>&1 | grep -E "(hourly|triage|tracker-feeds|keyword-match|realtime|breaking-news-audit|TriageLogBoard)" | head
 ```
 Expected: no errors in any of the new/modified files. Pre-existing errors in `GlobePanel.tsx` and `SocialCommandCenter.tsx` are out of scope.
 
-- [ ] **Step 3: Build**
+- [x] **Step 3: Build**
 
 ```bash
 npm run build
 ```
 Expected: succeeds. The new page `dist/breaking-news-audit/index.html` exists.
 
-- [ ] **Step 4: Verify the audit page route + JSON expectation**
+- [x] **Step 4: Verify the audit page route + JSON expectation**
 
 ```bash
 test -f dist/breaking-news-audit/index.html && echo "audit page built"
 ```
 Expected: `audit page built`.
 
-- [ ] **Step 5: Manual workflow dispatch (after PR merge)**
+- [x] **Step 5: Manual workflow dispatch (after PR merge)**
 
 Once merged, manually trigger the new light scan to confirm it runs:
 ```bash
@@ -1526,7 +1528,7 @@ gh run list --workflow=light-scan.yml --limit 1
 ```
 Expect a run within 1 minute, completing in <5 minutes with exit 0.
 
-- [ ] **Step 6: Final commit (only if smoke surfaced something)**
+- [x] **Step 6: Final commit (only if smoke surfaced something)**
 
 If the smoke pass surfaced a fixable issue, commit the fix. Otherwise this task produces no commit.
 

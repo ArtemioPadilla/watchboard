@@ -1,6 +1,6 @@
 # Diseño: chat en vivo propio (Worker + Durable Objects)
 
-**Estado:** Propuesto — pendiente de las decisiones del dueño (sección 14)
+**Estado (2026-12-24):** no se hace por ahora, decisión del dueño; no se construyó nada
 **Fecha:** 2026-09-26 (revisado el mismo día tras una revisión adversarial
 de 42 hallazgos; registro al final, "Adversarial review log")
 **Contexto:** decisión del dueño del 2026-09-25: construir un chat

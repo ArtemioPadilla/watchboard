@@ -1,6 +1,6 @@
 # Diseño: capa de radio y contribución comunitaria sin backend
 
-**Estado:** Propuesto
+**Estado (2026-12-24):** la capa de radio está hecha (#287, #290, #291); la parte de comunidad (comentarios y chat) no se hace por ahora, decisión del dueño
 **Fecha:** 2026-09-21
 **Contexto:** inspirado por `gods-eye-view` (bilawalsidhu/gods-eye-view,
 MIT), pero adopta patrones, no código — es JS vanilla con proxies de

@@ -1,5 +1,7 @@
 # Adaptive Update Frequency + Tracker Lifecycle Implementation Plan
 
+> **Status (2026-12-24):** done. `ai.updatePolicy` with its escalation steps and `tracker-lifecycle.yml` are live; the scout and prune halves have since moved to the story queue and the freezer.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace static `updateIntervalDays` with adaptive escalation-based frequency, and add weekly scout/prune automation via GitHub Issues.
@@ -27,7 +29,7 @@
 **Files:**
 - Modify: `src/lib/tracker-config.ts:58-71`
 
-- [ ] **Step 1: Add UpdatePolicySchema before AiConfigSchema**
+- [x] **Step 1: Add UpdatePolicySchema before AiConfigSchema**
 
 In `src/lib/tracker-config.ts`, insert after line 56 (after `GlobeConfigSchema`):
 
@@ -39,7 +41,7 @@ const UpdatePolicySchema = z.object({
 });
 ```
 
-- [ ] **Step 2: Add updatePolicy field to AiConfigSchema**
+- [x] **Step 2: Add updatePolicy field to AiConfigSchema**
 
 In the `AiConfigSchema` object (line 59-71), add after the `updateIntervalDays` line (line 69):
 
@@ -48,7 +50,7 @@ In the `AiConfigSchema` object (line 59-71), add after the `updateIntervalDays` 
   updatePolicy: UpdatePolicySchema.optional(),
 ```
 
-- [ ] **Step 3: Export the UpdatePolicy type**
+- [x] **Step 3: Export the UpdatePolicy type**
 
 After the existing type exports at the bottom of the file (line 166), add:
 
@@ -56,12 +58,12 @@ After the existing type exports at the bottom of the file (line 166), add:
 export type UpdatePolicy = z.infer<typeof UpdatePolicySchema>;
 ```
 
-- [ ] **Step 4: Run build to verify schema compiles**
+- [x] **Step 4: Run build to verify schema compiles**
 
 Run: `npm run build`
 Expected: Build succeeds with no TypeScript errors. All 48 trackers validate (they don't have `updatePolicy` yet, which is fine since it's optional).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/tracker-config.ts
@@ -75,7 +77,7 @@ git commit -m "feat(schema): add UpdatePolicySchema for adaptive update frequenc
 **Files:**
 - Create: `scripts/migrate-update-policy.ts`
 
-- [ ] **Step 1: Create the migration script**
+- [x] **Step 1: Create the migration script**
 
 Create `scripts/migrate-update-policy.ts`:
 
@@ -133,7 +135,7 @@ for (const slug of fs.readdirSync(trackersDir)) {
 console.log(`\nDone: ${migrated} migrated, ${skipped} skipped`);
 ```
 
-- [ ] **Step 2: Run the migration in dry-run mode (manual review)**
+- [x] **Step 2: Run the migration in dry-run mode (manual review)**
 
 Run: `npx tsx scripts/migrate-update-policy.ts`
 Expected: Output listing each tracker with its assigned profile. Verify:
@@ -141,7 +143,7 @@ Expected: Output listing each tracker with its assigned profile. Verify:
 - `artemis-2` (interval=7) → steady
 - `chernobyl-disaster` (interval=30) → historical
 
-- [ ] **Step 3: Verify a few migrated tracker.json files**
+- [x] **Step 3: Verify a few migrated tracker.json files**
 
 Run: `node -e "const c=JSON.parse(require('fs').readFileSync('trackers/iran-conflict/tracker.json','utf8')); console.log(JSON.stringify(c.ai.updatePolicy, null, 2))"`
 Expected: `{"escalation": [1, 1, 1, 7, 7, 30, 60, 90], "quietThreshold": 0}`
@@ -149,12 +151,12 @@ Expected: `{"escalation": [1, 1, 1, 7, 7, 30, 60, 90], "quietThreshold": 0}`
 Run: `node -e "const c=JSON.parse(require('fs').readFileSync('trackers/chernobyl-disaster/tracker.json','utf8')); console.log(JSON.stringify(c.ai.updatePolicy, null, 2))"`
 Expected: `{"escalation": [30, 60, 90, 180], "quietThreshold": 0}`
 
-- [ ] **Step 4: Run build to validate all configs**
+- [x] **Step 4: Run build to validate all configs**
 
 Run: `npm run build`
 Expected: Build succeeds. All tracker configs pass Zod validation with the new optional field.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/migrate-update-policy.ts trackers/
@@ -168,7 +170,7 @@ git commit -m "feat(config): migrate all trackers to adaptive updatePolicy"
 **Files:**
 - Modify: `.github/workflows/update-data.yml:62-65`
 
-- [ ] **Step 1: Replace the static INTERVAL lookup with adaptive logic**
+- [x] **Step 1: Replace the static INTERVAL lookup with adaptive logic**
 
 In `.github/workflows/update-data.yml`, replace lines 62-65:
 
@@ -200,7 +202,7 @@ With:
             ")
 ```
 
-- [ ] **Step 2: Also skip archived trackers**
+- [x] **Step 2: Also skip archived trackers**
 
 In `.github/workflows/update-data.yml`, find line 67:
 
@@ -214,7 +216,7 @@ Replace with:
             [ "$STATUS" != "active" ] && continue
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .github/workflows/update-data.yml
@@ -228,7 +230,7 @@ git commit -m "feat(pipeline): adaptive interval resolution from updatePolicy"
 **Files:**
 - Modify: `.github/workflows/update-data.yml` (finalize job, after "Apply tracker changes" step)
 
-- [ ] **Step 1: Add a new step after "Apply tracker changes" (after line 331)**
+- [x] **Step 1: Add a new step after "Apply tracker changes" (after line 331)**
 
 Insert a new step between "Apply tracker changes" and "Check for changes" in the finalize job:
 
@@ -275,7 +277,7 @@ Insert a new step between "Apply tracker changes" and "Check for changes" in the
           done
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add .github/workflows/update-data.yml
@@ -289,7 +291,7 @@ git commit -m "feat(pipeline): track consecutiveQuietRuns in finalize phase"
 **Files:**
 - Create: `.github/workflows/tracker-lifecycle.yml`
 
-- [ ] **Step 1: Create the workflow file**
+- [x] **Step 1: Create the workflow file**
 
 Create `.github/workflows/tracker-lifecycle.yml`:
 
@@ -537,14 +539,14 @@ jobs:
           echo "Prune complete: $CANDIDATES archive candidates found"
 ```
 
-- [ ] **Step 2: Validate the workflow YAML syntax**
+- [x] **Step 2: Validate the workflow YAML syntax**
 
 Run: `node -e "require('fs').readFileSync('.github/workflows/tracker-lifecycle.yml', 'utf8'); console.log('YAML file is valid UTF-8')"`
 
 Also verify no tabs (YAML requires spaces):
 Run: `grep -P '\t' .github/workflows/tracker-lifecycle.yml && echo 'TABS FOUND' || echo 'No tabs - OK'`
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .github/workflows/tracker-lifecycle.yml
@@ -558,23 +560,23 @@ git commit -m "feat(lifecycle): add weekly scout + prune workflow"
 **Files:**
 - Modify: `scripts/migrate-update-policy.ts` (delete after use)
 
-- [ ] **Step 1: Run full build**
+- [x] **Step 1: Run full build**
 
 Run: `npm run build`
 Expected: Build succeeds. All tracker pages generated. No schema validation errors.
 
-- [ ] **Step 2: Spot-check adaptive state in a few update-log.json files**
+- [x] **Step 2: Spot-check adaptive state in a few update-log.json files**
 
 Verify that existing update-log.json files don't have `consecutiveQuietRuns` yet (expected — it gets added by the finalize phase on next nightly run):
 
 Run: `node -e "const l=JSON.parse(require('fs').readFileSync('trackers/iran-conflict/data/update-log.json','utf8')); console.log('consecutiveQuietRuns:', l.consecutiveQuietRuns ?? 'not set (expected)')"`
 Expected: `consecutiveQuietRuns: not set (expected)`
 
-- [ ] **Step 3: Delete the migration script (one-shot, no longer needed)**
+- [x] **Step 3: Delete the migration script (one-shot, no longer needed)**
 
 Run: `rm scripts/migrate-update-policy.ts`
 
-- [ ] **Step 4: Commit cleanup**
+- [x] **Step 4: Commit cleanup**
 
 ```bash
 git add -A

@@ -1,5 +1,7 @@
 # Globe Layout System Implementation Plan
 
+> **Status (2026-12-24):** done, then refined by [2026-04-06-globe-layout-system](2026-04-06-globe-layout-system.md). `globe-layout.css` is live; `MissionPhaseBar` became `MissionTimelineHeader`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the CesiumGlobe's pile of `position: fixed` overlays with a CSS Grid layout system that prevents UI collisions between default and tracker-specific panels.
@@ -17,7 +19,7 @@
 **Files:**
 - Create: `src/styles/globe-layout.css`
 
-- [ ] **Step 1: Create the grid layout CSS file**
+- [x] **Step 1: Create the grid layout CSS file**
 
 ```css
 /* ══════════════════════════════════════════════
@@ -102,12 +104,12 @@
 }
 ```
 
-- [ ] **Step 2: Verify file exists**
+- [x] **Step 2: Verify file exists**
 
 Run: `ls -la src/styles/globe-layout.css`
 Expected: File listed with the correct size.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/styles/globe-layout.css
@@ -122,7 +124,7 @@ git commit -m "feat(globe): add slot-based CSS grid layout system"
 - Modify: `src/pages/[tracker]/globe.astro:34-67`
 - Modify: `src/styles/globe.css:1`
 
-- [ ] **Step 1: Import `globe-layout.css` at the top of `globe.css`**
+- [x] **Step 1: Import `globe-layout.css` at the top of `globe.css`**
 
 In `src/styles/globe.css`, at line 1, change:
 
@@ -137,7 +139,7 @@ to:
 @import './globe-layout.css';
 ```
 
-- [ ] **Step 2: Wrap globe.astro content in `.globe-layout` and slot the back/about links**
+- [x] **Step 2: Wrap globe.astro content in `.globe-layout` and slot the back/about links**
 
 In `src/pages/[tracker]/globe.astro`, replace the `<main>` block (lines 35-66):
 
@@ -182,7 +184,7 @@ In `src/pages/[tracker]/globe.astro`, replace the `<main>` block (lines 35-66):
 </BaseLayout>
 ```
 
-- [ ] **Step 3: Remove old fixed positioning from `.globe-back-link` and `.globe-about-link` in `globe.css`**
+- [x] **Step 3: Remove old fixed positioning from `.globe-back-link` and `.globe-about-link` in `globe.css`**
 
 In `src/styles/globe.css`, replace the `.globe-back-link` rule (lines 21-36):
 
@@ -220,12 +222,12 @@ Replace the `.globe-about-link` rule (lines 42-57):
 
 Key changes: Remove `position: fixed`, `top`, `left`, and `z-index` from both. The `.globe-slot--top-left` flex container handles positioning.
 
-- [ ] **Step 4: Build and verify**
+- [x] **Step 4: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds. Back/about links are now grid-positioned.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/pages/\[tracker\]/globe.astro src/styles/globe.css src/styles/globe-layout.css
@@ -242,7 +244,7 @@ git commit -m "feat(globe): wire layout grid into globe.astro, slot back/about l
 
 **Context:** CSS Grid only works on direct children. The React island's `.globe-wrapper` sits between `.globe-layout` and the `.globe-slot` elements. With `display: contents` on `.globe-wrapper` (added in Task 1's CSS), its children become direct grid participants. But `display: contents` removes the box, so `.globe-wrapper`'s background/sizing duties move elsewhere.
 
-- [ ] **Step 1: Move body background to handle the black backdrop**
+- [x] **Step 1: Move body background to handle the black backdrop**
 
 In `src/styles/globe.css`, replace the body override (lines 6-10):
 
@@ -265,7 +267,7 @@ body:has(.globe-wrapper) {
 }
 ```
 
-- [ ] **Step 2: Remove `.globe-wrapper` styling from globe.css**
+- [x] **Step 2: Remove `.globe-wrapper` styling from globe.css**
 
 Replace the `.globe-wrapper` rule (lines 64-70):
 
@@ -287,7 +289,7 @@ with:
    Background is on body:has(.globe-wrapper). */
 ```
 
-- [ ] **Step 3: Wrap the Cesium Viewer in a `.globe-canvas` div and move header into slot**
+- [x] **Step 3: Wrap the Cesium Viewer in a `.globe-canvas` div and move header into slot**
 
 In `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`, replace the beginning of the return block (lines 492-498):
 
@@ -336,7 +338,7 @@ Add a closing `</div>` right after it:
       </div>
 ```
 
-- [ ] **Step 4: Remove fixed positioning from `.globe-header` in globe.css**
+- [x] **Step 4: Remove fixed positioning from `.globe-header` in globe.css**
 
 In `src/styles/globe.css`, replace the `.globe-header` rule:
 
@@ -361,12 +363,12 @@ with:
 }
 ```
 
-- [ ] **Step 5: Build and verify**
+- [x] **Step 5: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx src/styles/globe.css
@@ -381,7 +383,7 @@ git commit -m "refactor(globe): display:contents on globe-wrapper, canvas wrappe
 - Modify: `src/components/islands/CesiumGlobe/CesiumGlobe.tsx:594-612`
 - Modify: `src/styles/globe.css:464-476`
 
-- [ ] **Step 1: Wrap KPI strip in a slot div in CesiumGlobe.tsx**
+- [x] **Step 1: Wrap KPI strip in a slot div in CesiumGlobe.tsx**
 
 In `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`, replace the KPI strip block (lines 594-612):
 
@@ -435,7 +437,7 @@ with:
       )}
 ```
 
-- [ ] **Step 2: Remove fixed positioning from `.globe-kpi-strip` in globe.css**
+- [x] **Step 2: Remove fixed positioning from `.globe-kpi-strip` in globe.css**
 
 In `src/styles/globe.css`, replace the `.globe-kpi-strip` rule (lines 464-476):
 
@@ -469,12 +471,12 @@ with:
 }
 ```
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx src/styles/globe.css
@@ -489,7 +491,7 @@ git commit -m "refactor(globe): move KPI strip into top-right grid slot"
 - Modify: `src/components/islands/CesiumGlobe/CesiumGlobe.tsx:614-640`
 - Modify: `src/styles/globe.css:85-94`
 
-- [ ] **Step 1: Wrap CesiumControls in a slot div in CesiumGlobe.tsx**
+- [x] **Step 1: Wrap CesiumControls in a slot div in CesiumGlobe.tsx**
 
 In `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`, replace lines 614-640 (the `<CesiumControls ... />` block):
 
@@ -513,7 +515,7 @@ with:
 
 Keep all existing props on CesiumControls unchanged — only wrap it.
 
-- [ ] **Step 2: Remove fixed positioning from `.globe-toolbar` in globe.css**
+- [x] **Step 2: Remove fixed positioning from `.globe-toolbar` in globe.css**
 
 In `src/styles/globe.css`, replace lines 85-94:
 
@@ -542,12 +544,12 @@ with:
 
 Note: `padding-top: 42px` is removed — the grid row separation now provides spacing between the `top-left` back link and the `left` toolbar.
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx src/styles/globe.css
@@ -562,7 +564,7 @@ git commit -m "refactor(globe): move toolbar into left grid slot"
 - Modify: `src/components/islands/CesiumGlobe/CesiumGlobe.tsx:551-569,642-654`
 - Modify: `src/styles/globe.css:359-371,564-568,609-624`
 
-- [ ] **Step 1: Wrap info panel, entity panel, and events panel in a single `right` slot div**
+- [x] **Step 1: Wrap info panel, entity panel, and events panel in a single `right` slot div**
 
 In `CesiumGlobe.tsx`, the info panel (lines 551-569) and events panel (lines 642-654) are currently separate siblings. Replace both blocks with a single `right` slot wrapper:
 
@@ -649,7 +651,7 @@ Replace with:
       </div>
 ```
 
-- [ ] **Step 2: Remove fixed positioning from panel CSS classes in globe.css**
+- [x] **Step 2: Remove fixed positioning from panel CSS classes in globe.css**
 
 Replace `.globe-info-panel` (lines 359-371):
 ```css
@@ -733,7 +735,7 @@ with:
 }
 ```
 
-- [ ] **Step 3: Update mobile override in globe.css**
+- [x] **Step 3: Update mobile override in globe.css**
 
 In the `@media (max-width: 768px)` block (lines 959-1007), the `.globe-events-panel`, `.globe-events-toggle` are already hidden via the grid slot (`globe-slot--right` gets `display: none`). Remove these from the explicit mobile hide rule:
 
@@ -778,12 +780,12 @@ with:
 
 The info panel is inside `.globe-slot--right` which is hidden on mobile. If it needs to show on mobile in the future, its slot visibility can be toggled. For now it matches existing behavior (hidden on mobile).
 
-- [ ] **Step 4: Build and verify**
+- [x] **Step 4: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx src/styles/globe.css
@@ -798,7 +800,7 @@ git commit -m "refactor(globe): move events/info panels into right grid slot"
 - Modify: `src/components/islands/CesiumGlobe/CesiumGlobe.tsx:571-592`
 - Modify: `src/styles/unified-timeline.css:19-28`
 
-- [ ] **Step 1: Wrap UnifiedTimelineBar in a slot div in CesiumGlobe.tsx**
+- [x] **Step 1: Wrap UnifiedTimelineBar in a slot div in CesiumGlobe.tsx**
 
 In `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`, wrap the timeline block (lines 571-592):
 
@@ -824,7 +826,7 @@ with:
 
 Keep all existing props on UnifiedTimelineBar unchanged.
 
-- [ ] **Step 2: Remove fixed positioning from `[data-context="3d"]` in unified-timeline.css**
+- [x] **Step 2: Remove fixed positioning from `[data-context="3d"]` in unified-timeline.css**
 
 In `src/styles/unified-timeline.css`, replace lines 19-28:
 
@@ -852,12 +854,12 @@ with:
 
 The slot `.globe-slot--bottom` handles centering, max-width (900px), and 90% width. The timeline just fills its slot.
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx src/styles/unified-timeline.css
@@ -874,7 +876,7 @@ git commit -m "refactor(globe): move timeline bar into bottom grid slot"
 - Create: `src/components/islands/CesiumGlobe/MissionPhaseBar.tsx`
 - Delete: `src/components/islands/CesiumGlobe/MissionHUD.tsx`
 
-- [ ] **Step 1: Create `MissionIdentity.tsx`**
+- [x] **Step 1: Create `MissionIdentity.tsx`**
 
 This is the top-left panel from MissionHUD (vehicle name, phase, MET, TRACK button), now targeting the `left-aux` slot.
 
@@ -939,7 +941,7 @@ export default function MissionIdentity({ telemetryRef, vehicle, onTrackSpacecra
 }
 ```
 
-- [ ] **Step 2: Create `MissionTelemetry.tsx`**
+- [x] **Step 2: Create `MissionTelemetry.tsx`**
 
 This is the top-right panel from MissionHUD (altitude, velocity, distance to Moon), now targeting the `right-aux` slot.
 
@@ -992,7 +994,7 @@ export default function MissionTelemetry({ telemetryRef }: Props) {
 }
 ```
 
-- [ ] **Step 3: Create `MissionPhaseBar.tsx`**
+- [x] **Step 3: Create `MissionPhaseBar.tsx`**
 
 This is the bottom panel from MissionHUD (phase timeline), now targeting the `bottom-aux` slot. Also includes mobile compact mode.
 
@@ -1104,7 +1106,7 @@ export default function MissionPhaseBar({ telemetryRef, vehicle, phases, onTrack
 }
 ```
 
-- [ ] **Step 4: Add mobile visibility rules for the phase bar variants to `globe-layout.css`**
+- [x] **Step 4: Add mobile visibility rules for the phase bar variants to `globe-layout.css`**
 
 Append to `src/styles/globe-layout.css`, before the closing of the file:
 
@@ -1118,16 +1120,16 @@ Append to `src/styles/globe-layout.css`, before the closing of the file:
 }
 ```
 
-- [ ] **Step 5: Delete `MissionHUD.tsx`**
+- [x] **Step 5: Delete `MissionHUD.tsx`**
 
 Run: `rm src/components/islands/CesiumGlobe/MissionHUD.tsx`
 
-- [ ] **Step 6: Build to verify the new files compile (will fail on CesiumGlobe.tsx import — expected)**
+- [x] **Step 6: Build to verify the new files compile (will fail on CesiumGlobe.tsx import — expected)**
 
 Run: `npx tsc --noEmit 2>&1 | head -20`
 Expected: Error about missing MissionHUD import in CesiumGlobe.tsx. This is expected and will be fixed in Task 9.
 
-- [ ] **Step 7: Commit the new components (before wiring them up)**
+- [x] **Step 7: Commit the new components (before wiring them up)**
 
 ```bash
 git add src/components/islands/CesiumGlobe/MissionIdentity.tsx \
@@ -1145,7 +1147,7 @@ git commit -m "refactor(globe): split MissionHUD into Identity, Telemetry, Phase
 **Files:**
 - Modify: `src/components/islands/CesiumGlobe/CesiumGlobe.tsx:42-43,532-539`
 
-- [ ] **Step 1: Update imports in CesiumGlobe.tsx**
+- [x] **Step 1: Update imports in CesiumGlobe.tsx**
 
 Replace:
 ```tsx
@@ -1163,7 +1165,7 @@ import MissionPhaseBar from './MissionPhaseBar';
 import type { MissionTrajectory } from '../../../lib/schemas';
 ```
 
-- [ ] **Step 2: Replace MissionHUD rendering with slotted components**
+- [x] **Step 2: Replace MissionHUD rendering with slotted components**
 
 In CesiumGlobe.tsx, find the MissionHUD block (lines 531-539):
 ```tsx
@@ -1205,12 +1207,12 @@ Replace with:
       )}
 ```
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds with no type errors.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx
@@ -1224,7 +1226,7 @@ git commit -m "feat(globe): wire mission components into auxiliary grid slots"
 **Files:**
 - Modify: `src/styles/globe.css`
 
-- [ ] **Step 1: Audit and remove stale z-index declarations**
+- [x] **Step 1: Audit and remove stale z-index declarations**
 
 Search `src/styles/globe.css` for any remaining `z-index` declarations on elements that are now inside grid slots. The following should have had their z-index removed in earlier tasks. Verify and clean up any that were missed:
 
@@ -1241,12 +1243,12 @@ Elements that keep their positioning (outside the grid):
 - `.hud-overlay` — keeps `position: fixed; z-index: 85` (full viewport, outside grid)
 - `.cinematic-overlay` — keeps `position: fixed; z-index: 20` (full viewport, outside grid)
 
-- [ ] **Step 2: Build and verify**
+- [x] **Step 2: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/styles/globe.css
@@ -1259,11 +1261,11 @@ git commit -m "chore(globe): clean up stale z-index and positioning artifacts"
 
 **Files:** None (verification only)
 
-- [ ] **Step 1: Start dev server**
+- [x] **Step 1: Start dev server**
 
 Run: `npm run dev`
 
-- [ ] **Step 2: Verify Iran Conflict globe (default tracker, no mission HUD)**
+- [x] **Step 2: Verify Iran Conflict globe (default tracker, no mission HUD)**
 
 Open `http://localhost:4321/watchboard/iran-conflict/globe/` in a browser. Verify:
 - Back link and About link visible in top-left
@@ -1275,7 +1277,7 @@ Open `http://localhost:4321/watchboard/iran-conflict/globe/` in a browser. Verif
 - No overlapping elements
 - Toolbar flyouts open without being clipped
 
-- [ ] **Step 3: Verify Artemis 2 globe (with mission HUD)**
+- [x] **Step 3: Verify Artemis 2 globe (with mission HUD)**
 
 Open `http://localhost:4321/watchboard/artemis-2/globe/` in a browser. Verify:
 - MissionIdentity panel visible in left-aux (below toolbar, not overlapping it)
@@ -1284,7 +1286,7 @@ Open `http://localhost:4321/watchboard/artemis-2/globe/` in a browser. Verify:
 - All default controls still accessible: toolbar, KPIs, events, timeline
 - TRACK ORION button is clickable
 
-- [ ] **Step 4: Verify mobile layout**
+- [x] **Step 4: Verify mobile layout**
 
 Use browser DevTools responsive mode at 375px width. Verify:
 - Toolbar, KPIs, events panel, left-aux, right-aux all hidden
@@ -1292,10 +1294,10 @@ Use browser DevTools responsive mode at 375px width. Verify:
 - On Artemis 2: mobile compact mission strip visible above timeline
 - Timeline bar functional at bottom
 
-- [ ] **Step 5: Verify cinematic mode on Iran Conflict globe**
+- [x] **Step 5: Verify cinematic mode on Iran Conflict globe**
 
 Click the cinematic mode button in the toolbar. Verify the cinematic overlay (shot counter + label) is visible and not blocked by any grid element.
 
-- [ ] **Step 6: Stop dev server, commit any fixes if needed**
+- [x] **Step 6: Stop dev server, commit any fixes if needed**
 
 If any visual issues were found, fix them and commit before proceeding.

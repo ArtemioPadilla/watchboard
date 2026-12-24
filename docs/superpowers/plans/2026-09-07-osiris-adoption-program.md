@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED: Use superpowers:subagent-driven-development (if subagents available) or superpowers:executing-plans to implement this plan. Steps use checkbox (`- [ ]`) syntax for tracking. Cada historia es una unidad de entrega independiente (una rama, un PR); cada épica es un milestone.
 
 **Fecha:** 2026-09-07
-**Estado:** Draft, pendiente de priorización por Prometeo
+**Estado (2026-12-24):** hecho. E0 a E9 están en `main`: #268 (E0), #269 (E1), #271 (E2), #272 (E3), #273 (E4), #274 (E5), #276 (E6), #277 (E7), #270 (E8) y #275 (E9). E10 (filtro espacial) no se hace: era una épica diferida, sin historias escritas y sin nadie que la pida. Algunos archivos cambiaron de nombre al hacerse o después (`snapshot-schema.ts` es `snapshots.ts`; las alertas del teléfono están en `TopicAlerts.tsx`). La capa DeepState (E5.H1) está hecha y apagada: el permiso se pidió el 2026-09-07 y no hay respuesta registrada (`docs/licenses/deepstate.md`).
 **Spec:** `docs/competitive-analysis-osiris.md` (v2)
 **Autor:** análisis de código de `simplifaisoul/osiris@d2c08c8` y `watchboard@feead12`
 
@@ -95,11 +95,11 @@ saber qué es un ADR en este repo.
 
 **Tareas** (XS)
 
-- [ ] Crear `docs/adr/0000-template.md`
-- [ ] Crear `docs/adr/0001-url-view-state-is-island-local.md`
-- [ ] Crear `docs/adr/0002-live-layer-registry.md`
-- [ ] Enlazar `docs/adr/` desde `CONTRIBUTING.md` y `CLAUDE.md` (sección Architecture)
-- [ ] Actualizar `BACKLOG.md`: BL-003 pasa de M-H a S, elimina "depende de BL-001"; BL-001 referencia el ADR-0001 como modelo
+- [x] Crear `docs/adr/0000-template.md`
+- [x] Crear `docs/adr/0001-url-view-state-is-island-local.md`
+- [x] Crear `docs/adr/0002-live-layer-registry.md`
+- [x] Enlazar `docs/adr/` desde `CONTRIBUTING.md` y `CLAUDE.md` (sección Architecture)
+- [x] Actualizar `BACKLOG.md`: BL-003 pasa de M-H a S, elimina "depende de BL-001"; BL-001 referencia el ADR-0001 como modelo
 
 ### E0.H2 — Tests de red opt-in
 
@@ -114,10 +114,10 @@ dependa de DeepState o Nominatim.
 
 **Tareas** (XS)
 
-- [ ] Crear `tests/helpers/live.ts` exportando `liveIt` y `liveDescribe`
-- [ ] Añadir script `test:live` a `package.json`
-- [ ] Añadir `testTimeout` condicional en `vitest.config.ts`
-- [ ] Documentar en `CONTRIBUTING.md`
+- [x] Crear `tests/helpers/live.ts` exportando `liveIt` y `liveDescribe`
+- [x] Añadir script `test:live` a `package.json`
+- [x] Añadir `testTimeout` condicional en `vitest.config.ts`
+- [x] Documentar en `CONTRIBUTING.md`
 
 ### E0.H3 — Registro declarativo de capas en vivo
 
@@ -134,10 +134,10 @@ estado, el CSP y la página de fuentes se deriven de un solo lugar.
 
 **Tareas** (S)
 
-- [ ] Crear `src/lib/live-layers.ts` con `LiveLayerSpecSchema`, tipo `LiveLayerSpec`, `LIVE_LAYERS` (inicialmente: flights, earthquakes, satellites, weather, ships, nfz, gps-jamming, blackouts)
+- [x] Crear `src/lib/live-layers.ts` con `LiveLayerSpecSchema`, tipo `LiveLayerSpec`, `LIVE_LAYERS` (inicialmente: flights, earthquakes, satellites, weather, ships, nfz, gps-jamming, blackouts)
 - [x] Marcar nfz / gps-jamming / blackouts como `kind: 'snapshot'` con `snapshotDate: '2026-03-01'` (fecha de captura, igual o posterior a todo `startDate`) y `scope: ['iran-conflict']`. El clima sigue siendo `feed` (sí consulta Open-Meteo); su grilla hardcodeada se sustituye en E2.H3
-- [ ] Crear `src/lib/live-layers.test.ts` incluyendo la comprobación de CSP contra `BaseLayout.astro` y `public/_headers`
-- [ ] Extraer a `scripts/lib/csp-hosts.ts` una función que lea los hosts del meta CSP para reutilizarla en el test y en `csp-hashes.ts`
+- [x] Crear `src/lib/live-layers.test.ts` incluyendo la comprobación de CSP contra `BaseLayout.astro` y `public/_headers`
+- [x] Extraer a `scripts/lib/csp-hosts.ts` una función que lea los hosts del meta CSP para reutilizarla en el test y en `csp-hashes.ts`
 
 ---
 
@@ -165,9 +165,9 @@ y testeadas, para que globo, mapa y homepage compartan formato.
 
 **Tareas** (S)
 
-- [ ] Crear `src/lib/view-state.ts` con `ViewStateSchema` (Zod), `encodeViewState(state): URLSearchParams`, `decodeViewState(search, allowedLayers): Partial<ViewState>`, `mergeIntoUrl(state)` que preserva otros parámetros
-- [ ] Crear `src/lib/view-state.test.ts` con ida y vuelta, BVA en rangos, layers desconocidos, parámetros ajenos preservados
-- [ ] Añadir `writeViewStateDebounced(state, 500)` con `history.replaceState` (nunca `pushState`, para no llenar el historial)
+- [x] Crear `src/lib/view-state.ts` con `ViewStateSchema` (Zod), `encodeViewState(state): URLSearchParams`, `decodeViewState(search, allowedLayers): Partial<ViewState>`, `mergeIntoUrl(state)` que preserva otros parámetros
+- [x] Crear `src/lib/view-state.test.ts` con ida y vuelta, BVA en rangos, layers desconocidos, parámetros ajenos preservados
+- [x] Añadir `writeViewStateDebounced(state, 500)` con `history.replaceState` (nunca `pushState`, para no llenar el historial)
 
 ### E1.H2 — Globo: leer y escribir la vista
 
@@ -184,13 +184,13 @@ misma cámara y capas, para compartir un hallazgo exacto.
 
 **Tareas** (S-M)
 
-- [ ] `useCesiumCamera.ts`: exponer `getCameraState(): {lat, lon, alt, heading, pitch}` y suscribir `camera.moveEnd` con debounce
-- [ ] `CesiumGlobe.tsx:388-428`: en `handleViewerReady`, si `decodeViewState` trae cámara, usar `flyToPosition({duration: 0})` en lugar del preset
-- [ ] `CesiumGlobe.tsx:129-136`: inicializar toggles desde `layers` de la URL; escribir al cambiar
-- [ ] Manejar `event` con `event-slug.ts` y el `onSelect` existente de `useConflictData`
-- [ ] Manejar `date` con el estado de `currentDate`
-- [ ] Añadir `e2e/globe-share.spec.ts`
-- [ ] Añadir el workflow `e2e.yml` (Playwright en PR, solo specs `*-share.spec.ts` al principio) porque hoy ningún workflow ejecuta Playwright (BL-022)
+- [x] `useCesiumCamera.ts`: exponer `getCameraState(): {lat, lon, alt, heading, pitch}` y suscribir `camera.moveEnd` con debounce
+- [x] `CesiumGlobe.tsx:388-428`: en `handleViewerReady`, si `decodeViewState` trae cámara, usar `flyToPosition({duration: 0})` en lugar del preset
+- [x] `CesiumGlobe.tsx:129-136`: inicializar toggles desde `layers` de la URL; escribir al cambiar
+- [x] Manejar `event` con `event-slug.ts` y el `onSelect` existente de `useConflictData`
+- [x] Manejar `date` con el estado de `currentDate`
+- [x] Añadir `e2e/globe-share.spec.ts`
+- [x] Añadir el workflow `e2e.yml` (Playwright en PR, solo specs `*-share.spec.ts` al principio) porque hoy ningún workflow ejecuta Playwright (BL-022)
 
 ### E1.H3 — Mapa 2D: leer y escribir la vista
 
@@ -203,9 +203,9 @@ Como lector, quiero lo mismo en el mapa Leaflet del tracker.
 
 **Tareas** (S)
 
-- [ ] `IntelMap.tsx:42-75`: leer estado inicial desde URL; `LeafletMap.tsx` expone `onMoveEnd` con centro y zoom
-- [ ] `MapLayerToggles.tsx`: al alternar, escribir `layers`
-- [ ] Test unitario de la fusión con el hash existente en `view-state.test.ts`
+- [x] `IntelMap.tsx:42-75`: leer estado inicial desde URL; `LeafletMap.tsx` expone `onMoveEnd` con centro y zoom
+- [x] `MapLayerToggles.tsx`: al alternar, escribir `layers`
+- [x] Test unitario de la fusión con el hash existente en `view-state.test.ts`
 
 ### E1.H4 — Botón "Compartir vista" y homepage
 
@@ -220,19 +220,19 @@ Como lector, quiero un botón que copie la URL con estado y un aviso
 
 **Tareas** (XS-S)
 
-- [ ] Componente `src/components/islands/shared/ShareViewButton.tsx` (usa `navigator.clipboard`, fallback `execCommand`)
-- [ ] Montar en `CesiumControls.tsx` y `MapLayerToggles.tsx`
-- [ ] `CommandCenter.tsx:145-198`: aceptar `?tracker=` además de `#geo`/`#domain`, y escribirlo en `handleSelect`
-- [ ] Añadir fila a `SHORTCUTS` en `CommandCenter.tsx:40-52` y al panel del globo
-- [ ] i18n en/es/fr/pt para "Compartir vista" y "Enlace copiado"
+- [x] Componente `src/components/islands/shared/ShareViewButton.tsx` (usa `navigator.clipboard`, fallback `execCommand`)
+- [x] Montar en `CesiumControls.tsx` y `MapLayerToggles.tsx`
+- [x] `CommandCenter.tsx:145-198`: aceptar `?tracker=` además de `#geo`/`#domain`, y escribirlo en `handleSelect`
+- [x] Añadir fila a `SHORTCUTS` en `CommandCenter.tsx:40-52` y al panel del globo
+- [x] i18n en/es/fr/pt para "Compartir vista" y "Enlace copiado"
 
 ### E1.H5 — Documentación y roadmap
 
 **Tareas** (XS)
 
-- [ ] `docs/product-roadmap.md`: mover "Shareable deep links" a M3 con esfuerzo S y estado ✅ al cerrar
-- [ ] `src/data/roadmap-items.ts`: reflejar el cambio (protocolo de doble escritura en `product-roadmap.md:121-127`)
-- [ ] `CLAUDE.md`: párrafo sobre `view-state.ts` en Utilities
+- [x] `docs/product-roadmap.md`: mover "Shareable deep links" a M3 con esfuerzo S y estado ✅ al cerrar
+- [x] `src/data/roadmap-items.ts`: reflejar el cambio (protocolo de doble escritura en `product-roadmap.md:121-127`)
+- [x] `CLAUDE.md`: párrafo sobre `view-state.ts` en Utilities
 
 ---
 
@@ -268,10 +268,10 @@ lógica de red.
 
 **Tareas** (M)
 
-- [ ] Crear `src/lib/live-source.ts`: tipos `LiveStatus`, `LiveResult<T>`, `fetchLiveSource`, `subscribeLiveSource` (para hooks), `getLiveStatus(key)`, tope de 200 claves
-- [ ] Crear `src/lib/use-live-source.ts`: hook React `useLiveSource(spec, params, {enabled, intervalMs})` que devuelve `{data, status, updatedAt, error, refresh}` y respeta `visibilitychange`
-- [ ] Crear `src/lib/live-source.test.ts` (fake timers, fetch mock) con los casos anteriores
-- [ ] Documentar la regla "respuesta vacía = fallo" en el header del archivo
+- [x] Crear `src/lib/live-source.ts`: tipos `LiveStatus`, `LiveResult<T>`, `fetchLiveSource`, `subscribeLiveSource` (para hooks), `getLiveStatus(key)`, tope de 200 claves
+- [x] Crear `src/lib/use-live-source.ts`: hook React `useLiveSource(spec, params, {enabled, intervalMs})` que devuelve `{data, status, updatedAt, error, refresh}` y respeta `visibilitychange`
+- [x] Crear `src/lib/live-source.test.ts` (fake timers, fetch mock) con los casos anteriores
+- [x] Documentar la regla "respuesta vacía = fallo" en el header del archivo
 
 ### E2.H2 — Vuelos: un solo hook, bbox de cámara, cadencia sana
 
@@ -287,11 +287,11 @@ región que estoy mirando y no consuma la cuota de OpenSky en minutos.
 
 **Tareas** (S-M)
 
-- [ ] Crear `src/lib/flights-source.ts` con `parseOpenSky`, `isMilitaryCallsign`, `openSkyUrl(bbox)`
-- [ ] Reescribir `CesiumGlobe/useFlights.ts` sobre `useLiveSource`, bbox de `camera.computeViewRectangle()`, intervalo 30 s, cuantizar bbox a 1° para que la clave de caché sea estable
-- [ ] Reescribir `useMapFlights.ts` igual, bbox de `map.getBounds()`
-- [ ] Test unitario de `flights-source.test.ts` (parseo, cuantización de bbox)
-- [ ] Verificar cuota: documentar en el header que OpenSky anónimo da 400 créditos/día y que 30 s con bbox pequeño cabe
+- [x] Crear `src/lib/flights-source.ts` con `parseOpenSky`, `isMilitaryCallsign`, `openSkyUrl(bbox)`
+- [x] Reescribir `CesiumGlobe/useFlights.ts` sobre `useLiveSource`, bbox de `camera.computeViewRectangle()`, intervalo 30 s, cuantizar bbox a 1° para que la clave de caché sea estable
+- [x] Reescribir `useMapFlights.ts` igual, bbox de `map.getBounds()`
+- [x] Test unitario de `flights-source.test.ts` (parseo, cuantización de bbox)
+- [x] Verificar cuota: documentar en el header que OpenSky anónimo da 400 créditos/día y que 30 s con bbox pequeño cabe
 
 ### E2.H3 — Sismos, clima, satélites, overlays 2D sobre `live-source`
 
@@ -307,11 +307,11 @@ datos desde hace X" en vez de desaparecer.
 
 **Tareas** (M)
 
-- [ ] `useEarthquakes.ts`: usar `useLiveSource`, bbox de tracker (`map.bounds`) o de cámara, eliminar `if (!res.ok) return;`
-- [ ] `useWeather.ts`: grilla derivada de bounds; conservar las 14 ciudades solo como override opcional en `tracker.json` (`globe.weatherPoints`)
-- [ ] `useSatellites.ts`: TLE con TTL 6 h en caché; `Promise.allSettled` reporta qué grupo falló en `status`
-- [ ] `useMapOverlays.ts:159-231`: migrar sismos y clima
-- [ ] Extender `TrackerConfigSchema` con `globe.weatherPoints?` (opcional) en `tracker-config.ts`
+- [x] `useEarthquakes.ts`: usar `useLiveSource`, bbox de tracker (`map.bounds`) o de cámara, eliminar `if (!res.ok) return;`
+- [x] `useWeather.ts`: grilla derivada de bounds; conservar las 14 ciudades solo como override opcional en `tracker.json` (`globe.weatherPoints`)
+- [x] `useSatellites.ts`: TLE con TTL 6 h en caché; `Promise.allSettled` reporta qué grupo falló en `status`
+- [x] `useMapOverlays.ts:159-231`: migrar sismos y clima
+- [x] Extender `TrackerConfigSchema` con `globe.weatherPoints?` (opcional) en `tracker-config.ts`
 
 ### E2.H4 — Chip de estado de fuentes (cierra BL-020)
 
@@ -327,11 +327,11 @@ viva, retrasada o caída.
 
 **Tareas** (S)
 
-- [ ] Componente `src/components/islands/shared/SourceStatusChip.tsx` (props: `LiveLayerSpec`, `LiveStatus`, `updatedAt`)
-- [ ] Montar en `CesiumHud.tsx` y `MapLayerToggles.tsx:102-106`
-- [ ] Contenedor "Fuentes degradadas" colapsable en `CesiumControls.tsx` que lista solo las que no están ok (patrón ChainBrief)
-- [ ] i18n de los estados
-- [ ] Marcar BL-020 como hecho en `BACKLOG.md`
+- [x] Componente `src/components/islands/shared/SourceStatusChip.tsx` (props: `LiveLayerSpec`, `LiveStatus`, `updatedAt`)
+- [x] Montar en `CesiumHud.tsx` y `MapLayerToggles.tsx:102-106`
+- [x] Contenedor "Fuentes degradadas" colapsable en `CesiumControls.tsx` que lista solo las que no están ok (patrón ChainBrief)
+- [x] i18n de los estados
+- [x] Marcar BL-020 como hecho en `BACKLOG.md`
 
 ### E2.H5 — Instantáneas curadas: un solo origen y fecha visible
 
@@ -348,11 +348,11 @@ Leaflet no diverjan y el lector sepa que no es tiempo real.
 
 **Tareas** (S)
 
-- [ ] Crear `src/data/snapshots/*.json` + `src/lib/snapshot-schema.ts`
-- [ ] Reescribir `useNoFlyZones.ts`, `useGpsJamming.ts`, `useInternetBlackout.ts` y `MapOverlayData.ts` para importar del JSON
-- [ ] Filtrar por `scope` en `CesiumControls.tsx:21` y `MapLayerToggles.tsx:16-25`
-- [ ] Test `snapshot-schema.test.ts`
-- [ ] Actualizar `TECH_DEBT.md` (TD-024)
+- [x] Crear `src/data/snapshots/*.json` + `src/lib/snapshot-schema.ts`
+- [x] Reescribir `useNoFlyZones.ts`, `useGpsJamming.ts`, `useInternetBlackout.ts` y `MapOverlayData.ts` para importar del JSON
+- [x] Filtrar por `scope` en `CesiumControls.tsx:21` y `MapLayerToggles.tsx:16-25`
+- [x] Test `snapshot-schema.test.ts`
+- [x] Actualizar `TECH_DEBT.md` (TD-024)
 
 ### E2.H6 — Consumir `_health/status.json`
 
@@ -366,8 +366,8 @@ deploy tenga al menos un consumidor.
 
 **Tareas** (XS)
 
-- [ ] `MetricsDashboard.tsx`: fetch de `${BASE}/_health/status.json` con try/catch y franja `HealthStrip`
-- [ ] Añadir estado `degraded` al tipo de run en `MetricsDashboard.tsx:10` y a `MetricsRunSchema` (para runs con fix agent exitoso tras fallo Zod)
+- [x] `MetricsDashboard.tsx`: fetch de `${BASE}/_health/status.json` con try/catch y franja `HealthStrip`
+- [x] Añadir estado `degraded` al tipo de run en `MetricsDashboard.tsx:10` y a `MetricsRunSchema` (para runs con fix agent exitoso tras fallo Zod)
 
 ---
 
@@ -393,11 +393,11 @@ con las últimas alertas, para que el homepage no descargue 4.4 MB.
 
 **Tareas** (S)
 
-- [ ] `src/lib/alert-severity.ts`: `severityFromScore(score, tier)` → `critical ≥ 0.85 tier ≤ 2 | high ≥ 0.85 | elevated ≥ MODERATE | low`; exportar umbrales desde `keyword-match.ts` para no duplicarlos
-- [ ] `src/lib/alerts-file.ts`: `buildAlertsFile`
-- [ ] `hourly-light-scan.ts`: llamar a `buildAlertsFile` tras escribir el triage log; commit del archivo en `light-scan.yml` (verificar que el `git add` incluya la ruta, ver post-mortem en ese workflow)
-- [ ] Tests `alert-severity.test.ts`, `alerts-file.test.ts`
-- [ ] Añadir `alerts.json` a `public/_headers` con `max-age=300`
+- [x] `src/lib/alert-severity.ts`: `severityFromScore(score, tier)` → `critical ≥ 0.85 tier ≤ 2 | high ≥ 0.85 | elevated ≥ MODERATE | low`; exportar umbrales desde `keyword-match.ts` para no duplicarlos
+- [x] `src/lib/alerts-file.ts`: `buildAlertsFile`
+- [x] `hourly-light-scan.ts`: llamar a `buildAlertsFile` tras escribir el triage log; commit del archivo en `light-scan.yml` (verificar que el `git add` incluya la ruta, ver post-mortem en ese workflow)
+- [x] Tests `alert-severity.test.ts`, `alerts-file.test.ts`
+- [x] Añadir `alerts.json` a `public/_headers` con `max-age=300`
 
 ### E3.H2 — `AlertsPanel` en el homepage
 
@@ -415,19 +415,19 @@ severidad y tipo, que al hacer clic vuele al tracker.
 
 **Tareas** (S-M)
 
-- [ ] `src/components/islands/CommandCenter/AlertsPanel.tsx`
-- [ ] Montar en `CommandCenter.tsx` junto a `ComparePanel` (`:882-891`); estado `showAlerts`; atajo `A` en el switch `:430-501` y fila en `SHORTCUTS`
-- [ ] Contador en la barra superior del homepage
-- [ ] `MobileFeedTab.tsx`: sección "Alertas" arriba del feed
-- [ ] i18n
-- [ ] E2E `e2e/alerts-panel.spec.ts` con `alerts.json` fixture
+- [x] `src/components/islands/CommandCenter/AlertsPanel.tsx`
+- [x] Montar en `CommandCenter.tsx` junto a `ComparePanel` (`:882-891`); estado `showAlerts`; atajo `A` en el switch `:430-501` y fila en `SHORTCUTS`
+- [x] Contador en la barra superior del homepage
+- [x] `MobileFeedTab.tsx`: sección "Alertas" arriba del feed
+- [x] i18n
+- [x] E2E `e2e/alerts-panel.spec.ts` con `alerts.json` fixture
 
 ### E3.H3 — Página de auditoría enlaza con el panel
 
 **Tareas** (XS)
 
-- [ ] `TriageLogBoard.tsx`: usar `alert-severity.ts` para colorear igual que el panel
-- [ ] Enlace "Ver auditoría completa" desde el panel a `/breaking-news-audit/`
+- [x] `TriageLogBoard.tsx`: usar `alert-severity.ts` para colorear igual que el panel
+- [x] Enlace "Ver auditoría completa" desde el panel a `/breaking-news-audit/`
 
 ---
 
@@ -458,11 +458,11 @@ trackers, para testearla sin red.
 
 **Tareas** (M)
 
-- [ ] `src/lib/dossier.ts` con `reverseGeocode`, `countryFacts`, `trackersForCountry`, `eventsNear`, `buildDossier`
-- [ ] `src/lib/rate-limiter.ts` (cola 1 req/s) con test
-- [ ] `src/lib/dossier.test.ts` + `tests/live/dossier.live.test.ts`
-- [ ] Añadir `nominatim.openstreetmap.org` y `query.wikidata.org` a `connect-src` en `BaseLayout.astro` y `public/_headers` (el test de E0.H3 obliga)
-- [ ] Atribución "© OpenStreetMap contributors" y "Wikidata CC0" en el panel
+- [x] `src/lib/dossier.ts` con `reverseGeocode`, `countryFacts`, `trackersForCountry`, `eventsNear`, `buildDossier`
+- [x] `src/lib/rate-limiter.ts` (cola 1 req/s) con test
+- [x] `src/lib/dossier.test.ts` + `tests/live/dossier.live.test.ts`
+- [x] Añadir `nominatim.openstreetmap.org` y `query.wikidata.org` a `connect-src` en `BaseLayout.astro` y `public/_headers` (el test de E0.H3 obliga)
+- [x] Atribución "© OpenStreetMap contributors" y "Wikidata CC0" en el panel
 
 ### E4.H2 — Clic de fondo en globo y mapa
 
@@ -477,9 +477,9 @@ obtener lat/lon del punto.
 
 **Tareas** (S)
 
-- [ ] `useConflictData.ts`: añadir `RIGHT_CLICK` y `pickEllipsoid` para lat/lon; callback `onGroundClick`
-- [ ] `LeafletMap.tsx`: `map.on('contextmenu')`
-- [ ] Pulsación larga en móvil en ambos (`GlobeMobileSheet`, `MobileMapTab`)
+- [x] `useConflictData.ts`: añadir `RIGHT_CLICK` y `pickEllipsoid` para lat/lon; callback `onGroundClick`
+- [x] `LeafletMap.tsx`: `map.on('contextmenu')`
+- [x] Pulsación larga en móvil en ambos (`GlobeMobileSheet`, `MobileMapTab`)
 
 ### E4.H3 — `DossierPanel`
 
@@ -497,12 +497,12 @@ homepage, con enlaces a los trackers.
 
 **Tareas** (M)
 
-- [ ] `src/components/islands/shared/DossierPanel.tsx`
-- [ ] Añadir `'dossier'` a `PanelId` (`layout-presets.ts:7-14`) y al slot; render en `CesiumGlobe.tsx` guardado por `hasPanelInSlot`
-- [ ] Montar en `IntelMap.tsx` como overlay
-- [ ] `CommandCenter.tsx`: en `handleGeoClick` (`:311-338`) abrir el dossier del país además del acordeón; usar `serializedTrackers` como fuente de trackers
-- [ ] i18n
-- [ ] E2E `e2e/dossier.spec.ts` con fetch mockeado vía `page.route`
+- [x] `src/components/islands/shared/DossierPanel.tsx`
+- [x] Añadir `'dossier'` a `PanelId` (`layout-presets.ts:7-14`) y al slot; render en `CesiumGlobe.tsx` guardado por `hasPanelInSlot`
+- [x] Montar en `IntelMap.tsx` como overlay
+- [x] `CommandCenter.tsx`: en `handleGeoClick` (`:311-338`) abrir el dossier del país además del acordeón; usar `serializedTrackers` como fuente de trackers
+- [x] i18n
+- [x] E2E `e2e/dossier.spec.ts` con fetch mockeado vía `page.route`
 
 ---
 
@@ -532,14 +532,14 @@ sobre el mapa y el globo.
 
 **Tareas** (M)
 
-- [ ] Extender `TrackerConfigSchema`: `map.liveLayers?: LiveLayerId[]` (`tracker-config.ts:33-42`)
-- [ ] Registrar `deepstate-frontline` en `LIVE_LAYERS` con `kind: 'feed'`, `ttlMs: 1_800_000`, `license: 'permission-pending'`
-- [ ] `src/lib/deepstate.ts`: `parseDeepState(json): FeatureCollection` con Zod, límite de tamaño, test con fixture recortada
-- [ ] Cesium: `useGeoJsonLayer(spec)` genérico con `GeoJsonDataSource` (reutilizable por E5.H3); Leaflet: `L.geoJSON` en `LeafletMap.tsx`
-- [ ] Toggle y leyenda en `CesiumControls.tsx` y `MapLayerToggles.tsx`, derivados del registro
-- [ ] CSP: `deepstatemap.live`
-- [ ] Test live opt-in
-- [ ] `docs/licenses/deepstate.md` y solicitud de permiso
+- [x] Extender `TrackerConfigSchema`: `map.liveLayers?: LiveLayerId[]` (`tracker-config.ts:33-42`)
+- [x] Registrar `deepstate-frontline` en `LIVE_LAYERS` con `kind: 'feed'`, `ttlMs: 1_800_000`, `license: 'permission-pending'`
+- [x] `src/lib/deepstate.ts`: `parseDeepState(json): FeatureCollection` con Zod, límite de tamaño, test con fixture recortada
+- [x] Cesium: `useGeoJsonLayer(spec)` genérico con `GeoJsonDataSource` (reutilizable por E5.H3); Leaflet: `L.geoJSON` en `LeafletMap.tsx`
+- [x] Toggle y leyenda en `CesiumControls.tsx` y `MapLayerToggles.tsx`, derivados del registro
+- [x] CSP: `deepstatemap.live`
+- [x] Test live opt-in
+- [x] `docs/licenses/deepstate.md` y solicitud de permiso
 
 ### E5.H2 — GDACS: ingesta en el light scan y capa de desastres
 
@@ -556,13 +556,13 @@ que el scan las considere candidatas para los trackers de la región.
 
 **Tareas** (M)
 
-- [ ] `scripts/lib/gdacs.ts`: `fetchGdacs`, `parseGdacsRss(xml)` (sin dependencia nueva: `fast-xml-parser` no está; usar regex robusta o añadir `fast-xml-parser` justificándolo), `toCandidates`, `buildGdacsFile`
-- [ ] Tests con fixture XML recortada
-- [ ] `hourly-light-scan.ts`: fase GDACS con presupuesto de 10 s; `hourly-types.ts:63-74` gana `feedOrigin: 'gdacs'` y `geo?`
-- [ ] `light-scan.yml`: incluir `public/_hourly/gdacs.json` en el commit
-- [ ] Registrar `gdacs-alerts` en `LIVE_LAYERS` (`kind: 'feed'`, `url: '/_hourly/gdacs.json'`, TTL 15 min)
-- [ ] Hook `useGdacs` sobre `useLiveSource` + iconos en `cesium-icons.ts`; Leaflet markers
-- [ ] `public/_headers`: `gdacs.json` `max-age=300`
+- [x] `scripts/lib/gdacs.ts`: `fetchGdacs`, `parseGdacsRss(xml)` (sin dependencia nueva: `fast-xml-parser` no está; usar regex robusta o añadir `fast-xml-parser` justificándolo), `toCandidates`, `buildGdacsFile`
+- [x] Tests con fixture XML recortada
+- [x] `hourly-light-scan.ts`: fase GDACS con presupuesto de 10 s; `hourly-types.ts:63-74` gana `feedOrigin: 'gdacs'` y `geo?`
+- [x] `light-scan.yml`: incluir `public/_hourly/gdacs.json` en el commit
+- [x] Registrar `gdacs-alerts` en `LIVE_LAYERS` (`kind: 'feed'`, `url: '/_hourly/gdacs.json'`, TTL 15 min)
+- [x] Hook `useGdacs` sobre `useLiveSource` + iconos en `cesium-icons.ts`; Leaflet markers
+- [x] `public/_headers`: `gdacs.json` `max-age=300`
 
 ### E5.H3 — Capas estáticas de infraestructura con procedencia
 
@@ -579,19 +579,19 @@ nucleares, chokepoints marítimos) con fuente y fecha visibles.
 
 **Tareas** (M)
 
-- [ ] `src/lib/geo-layer-schema.ts` + test
-- [ ] `scripts/geo/refresh-layers.ts` con adaptadores `telegeography-cables`, `wikidata-nuclear`, `maritime-chokepoints` (10 puntos curados a mano con fuente)
-- [ ] `public/geo/layers/*.geojson` iniciales
-- [ ] `TrackerConfigSchema`: `map.staticLayers?`
-- [ ] Reutilizar `useGeoJsonLayer` de E5.H1 y `L.geoJSON`
-- [ ] `docs/licenses/` con cada licencia
+- [x] `src/lib/geo-layer-schema.ts` + test
+- [x] `scripts/geo/refresh-layers.ts` con adaptadores `telegeography-cables`, `wikidata-nuclear`, `maritime-chokepoints` (10 puntos curados a mano con fuente)
+- [x] `public/geo/layers/*.geojson` iniciales
+- [x] `TrackerConfigSchema`: `map.staticLayers?`
+- [x] Reutilizar `useGeoJsonLayer` de E5.H1 y `L.geoJSON`
+- [x] `docs/licenses/` con cada licencia
 
 ### E5.H4 — Página de fuentes de capas
 
 **Tareas** (XS-S)
 
-- [ ] `src/pages/sources.astro` (o sección en `/about`) que lista `LIVE_LAYERS` con licencia, atribución, TTL y tipo, generada del registro
-- [ ] Enlace desde el panel "Fuentes degradadas" (E2.H4)
+- [x] `src/pages/sources.astro` (o sección en `/about`) que lista `LIVE_LAYERS` con licencia, atribución, TTL y tipo, generada del registro
+- [x] Enlace desde el panel "Fuentes degradadas" (E2.H4)
 
 ---
 
@@ -707,10 +707,10 @@ GHCR, con compose y documentación honesta de variables.
 
 **Tareas** (S)
 
-- [ ] `Dockerfile`, `.dockerignore`
-- [ ] `scripts/headers-to-nginx.ts` que convierte `public/_headers` a `docker/nginx.conf` (test de ida y vuelta con dos reglas)
-- [ ] `docker-compose.yml` con `x-casaos`
-- [ ] Smoke test en `tests/docker.smoke.sh` (curl a 4 rutas)
+- [x] `Dockerfile`, `.dockerignore`
+- [x] `scripts/headers-to-nginx.ts` que convierte `public/_headers` a `docker/nginx.conf` (test de ida y vuelta con dos reglas)
+- [x] `docker-compose.yml` con `x-casaos`
+- [x] Smoke test en `tests/docker.smoke.sh` (curl a 4 rutas)
 
 ### E8.H2 — Publicación en GHCR
 
@@ -721,8 +721,8 @@ GHCR, con compose y documentación honesta de variables.
 
 **Tareas** (S)
 
-- [ ] Workflow con `docker/build-push-action`, QEMU, cache GHA
-- [ ] Smoke test dentro del workflow contra la imagen recién construida
+- [x] Workflow con `docker/build-push-action`, QEMU, cache GHA
+- [x] Smoke test dentro del workflow contra la imagen recién construida
 
 ### E8.H3 — Documentación y listados
 
@@ -734,8 +734,8 @@ GHCR, con compose y documentación honesta de variables.
 
 **Tareas** (XS-S)
 
-- [ ] `scripts/list-env-vars.ts` + salida en `docs/self-hosting.md`
-- [ ] README y `docs/osint-list-submissions.md`
+- [x] `scripts/list-env-vars.ts` + salida en `docs/self-hosting.md`
+- [x] README y `docs/osint-list-submissions.md`
 
 ---
 
@@ -804,7 +804,7 @@ confiado.
 
 ---
 
-## E10 — Filtro espacial del directorio (diferida)
+## E10 — Filtro espacial del directorio (no se hace)
 
 **Objetivo:** dibujar un área en el globo y obtener los trackers y
 eventos dentro. Se pospone hasta que E4 y E7 existan, porque su valor
@@ -871,13 +871,13 @@ la entrada del registro o el campo desactiva la feature sin migración.
 
 ## Definición de hecho (aplica a toda historia)
 
-- [ ] Criterios de aceptación cubiertos por tests unitarios (vitest) y, cuando hay UI, por un spec Playwright con fixtures sin red.
-- [ ] `npm run build` verde, incluido `csp-hashes.ts`; el test de CSP de E0.H3 pasa.
-- [ ] Ningún `fetch` nuevo sin estado expuesto (principio 1) ni sin entrada en `LIVE_LAYERS`.
-- [ ] i18n en/es/fr/pt de cualquier texto visible.
-- [ ] `CLAUDE.md` actualizado si hay archivo nuevo en `src/lib/` o `scripts/`.
-- [ ] `BACKLOG.md`, `docs/product-roadmap.md` y `src/data/roadmap-items.ts` actualizados en la misma PR (protocolo de doble escritura).
-- [ ] Verificación del artefacto, no del exit code: el PR incluye captura o salida que muestre el archivo generado, la capa pintada o la URL restaurada (`docs/silent-failure-patterns.md`).
+- Criterios de aceptación cubiertos por tests unitarios (vitest) y, cuando hay UI, por un spec Playwright con fixtures sin red.
+- `npm run build` verde, incluido `csp-hashes.ts`; el test de CSP de E0.H3 pasa.
+- Ningún `fetch` nuevo sin estado expuesto (principio 1) ni sin entrada en `LIVE_LAYERS`.
+- i18n en/es/fr/pt de cualquier texto visible.
+- `CLAUDE.md` actualizado si hay archivo nuevo en `src/lib/` o `scripts/`.
+- `BACKLOG.md`, `docs/product-roadmap.md` y `src/data/roadmap-items.ts` actualizados en la misma PR (protocolo de doble escritura).
+- Verificación del artefacto, no del exit code: el PR incluye captura o salida que muestre el archivo generado, la capa pintada o la URL restaurada (`docs/silent-failure-patterns.md`).
 
 ---
 

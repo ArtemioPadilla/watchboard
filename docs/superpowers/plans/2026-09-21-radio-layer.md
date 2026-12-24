@@ -1,5 +1,7 @@
 # Radio Layer Implementation Plan
 
+> **Status (2026-12-24):** done in #287 (2026-09-22). Both layers, the player and `refresh-radio-layers.yml` are live.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship a provenance-stamped, opt-in radio layer — communication towers (OSM) and internet-stream radio stations (radio-browser.info) — clickable on the tracker globe/map and on the homepage globe, with an in-browser player.
@@ -68,7 +70,7 @@
 - Produces: `export function overpassTowersToFeatures(elements: any[]): GeoLayer['features']` in `scripts/geo/refresh-layers.ts` — pure, importable by tests.
 - Produces: `public/geo/layers/radio-towers.geojson`, a real file validated by `GeoLayerSchema`, with `properties: { osmId: string, name: string | null, heightM: number | null, radioBand: string }`.
 
-- [ ] **Step 1: Add the `radio-towers` entry to `STATIC_LAYERS`**
+- [x] **Step 1: Add the `radio-towers` entry to `STATIC_LAYERS`**
 
 In `src/lib/geo-layer-schema.ts`, edit the array:
 
@@ -84,7 +86,7 @@ export const STATIC_LAYERS: StaticLayerMeta[] = [
 
 (Both new ids are added together here so Task 2 doesn't have to touch this array again.)
 
-- [ ] **Step 2: Write the failing test for `overpassTowersToFeatures`**
+- [x] **Step 2: Write the failing test for `overpassTowersToFeatures`**
 
 Add to `scripts/geo/refresh-layers.test.ts`, inside the existing `describe('adapters (pure parsing)', ...)` block:
 
@@ -113,12 +115,12 @@ Also add the import at the top of the test file:
 import { validateLayerFile, wikidataPlantsToFeatures, cableGeoToFeatures, overpassTowersToFeatures } from './refresh-layers';
 ```
 
-- [ ] **Step 3: Run the test to verify it fails**
+- [x] **Step 3: Run the test to verify it fails**
 
 Run: `npx vitest run scripts/geo/refresh-layers.test.ts`
 Expected: FAIL — `overpassTowersToFeatures` is not exported.
 
-- [ ] **Step 4: Implement `overpassTowersToFeatures` and the `radioTowers` adapter**
+- [x] **Step 4: Implement `overpassTowersToFeatures` and the `radioTowers` adapter**
 
 In `scripts/geo/refresh-layers.ts`, add after `cableGeoToFeatures`:
 
@@ -194,12 +196,12 @@ const radioTowers: Adapter = {
 
 Register it: `const ADAPTERS: Adapter[] = [nuclearPlants, submarineCables, chokepoints, radioTowers];`
 
-- [ ] **Step 5: Run the test to verify it passes**
+- [x] **Step 5: Run the test to verify it passes**
 
 Run: `npx vitest run scripts/geo/refresh-layers.test.ts`
 Expected: PASS for the new test. The `${meta.id}.geojson exists` loop test will still FAIL for `radio-towers` until Step 6 generates the file — that's expected at this point.
 
-- [ ] **Step 6: Generate the real file**
+- [x] **Step 6: Generate the real file**
 
 Run: `npx tsx scripts/geo/refresh-layers.ts --layer radio-towers`
 
@@ -214,12 +216,12 @@ This requires `trackers/ukraine-war/tracker.json` (or any tracker) to already ha
 
 Expected output: `[geo] wrote radio-towers: N features → .../radio-towers.geojson (~XX KB)`. If the query times out, retry — Overpass occasionally throttles; the script's `throw` on non-200 makes a failed run visible instead of silently writing nothing.
 
-- [ ] **Step 7: Run the full geo test suite**
+- [x] **Step 7: Run the full geo test suite**
 
 Run: `npx vitest run scripts/geo/refresh-layers.test.ts`
 Expected: PASS, including the `radio-towers.geojson exists, validates and carries provenance` case.
 
-- [ ] **Step 8: Document the license**
+- [x] **Step 8: Document the license**
 
 Append to `docs/licenses/openstreetmap.md`:
 
@@ -239,7 +241,7 @@ Edit `docs/licenses/README.md`, add a row:
 | OSM communication towers (Overpass) | ODbL 1.0 | attribution shown | `openstreetmap.md` |
 ```
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add src/lib/geo-layer-schema.ts scripts/geo/refresh-layers.ts scripts/geo/refresh-layers.test.ts public/geo/layers/radio-towers.geojson docs/licenses/openstreetmap.md docs/licenses/README.md trackers/ukraine-war/tracker.json
@@ -264,7 +266,7 @@ git commit -m "feat(geo): add radio-towers static layer (OSM Overpass, communica
 - Produces: `public/geo/layers/radio-stations.geojson` with `properties: { stationUuid: string, name: string, country: string, countryCode: string, language: string | null, freqLabel: string | null, streamUrl: string, codec: string, votes: number }`.
 - Produces (consumed by Task 5/6): every station feature's `properties.stationUuid` is how the UI layer tells a radio-station entity apart from any other static-layer entity.
 
-- [ ] **Step 1: Add `radioCountryCodes` to the map config schema**
+- [x] **Step 1: Add `radioCountryCodes` to the map config schema**
 
 In `src/lib/tracker-config.ts`, edit `MapConfigSchema` (right after `staticLayers`):
 
@@ -278,7 +280,7 @@ In `src/lib/tracker-config.ts`, edit `MapConfigSchema` (right after `staticLayer
 
 (Replaces the closing `});` of `MapConfigSchema` — the new field goes before it.)
 
-- [ ] **Step 2: Write the failing test for `radioBrowserToFeatures`**
+- [x] **Step 2: Write the failing test for `radioBrowserToFeatures`**
 
 Add to `scripts/geo/refresh-layers.test.ts`:
 
@@ -307,12 +309,12 @@ Add to `scripts/geo/refresh-layers.test.ts`:
 
 Add the import: `radioBrowserToFeatures` alongside `overpassTowersToFeatures` in the test file's import line.
 
-- [ ] **Step 3: Run the test to verify it fails**
+- [x] **Step 3: Run the test to verify it fails**
 
 Run: `npx vitest run scripts/geo/refresh-layers.test.ts`
 Expected: FAIL — `radioBrowserToFeatures` not exported.
 
-- [ ] **Step 4: Implement `radioBrowserToFeatures` and the `radioStations` adapter**
+- [x] **Step 4: Implement `radioBrowserToFeatures` and the `radioStations` adapter**
 
 In `scripts/geo/refresh-layers.ts`, add:
 
@@ -392,12 +394,12 @@ const radioStations: Adapter = {
 
 Register it: `const ADAPTERS: Adapter[] = [nuclearPlants, submarineCables, chokepoints, radioTowers, radioStations];`
 
-- [ ] **Step 5: Run the test to verify it passes**
+- [x] **Step 5: Run the test to verify it passes**
 
 Run: `npx vitest run scripts/geo/refresh-layers.test.ts`
 Expected: PASS for the new test.
 
-- [ ] **Step 6: Opt `ukraine-war` into `radio-stations` and generate the file**
+- [x] **Step 6: Opt `ukraine-war` into `radio-stations` and generate the file**
 
 Edit `trackers/ukraine-war/tracker.json`'s `map` block (from Task 1's temporary `radio-towers`-only state):
 
@@ -415,17 +417,17 @@ Edit `trackers/ukraine-war/tracker.json`'s `map` block (from Task 1's temporary 
 Run: `npx tsx scripts/geo/refresh-layers.ts --layer radio-stations`
 Expected: `[geo] wrote radio-stations: N features → .../radio-stations.geojson`.
 
-- [ ] **Step 7: Run the full geo test suite**
+- [x] **Step 7: Run the full geo test suite**
 
 Run: `npx vitest run scripts/geo/refresh-layers.test.ts`
 Expected: PASS, including the new `radio-stations.geojson exists...` case.
 
-- [ ] **Step 8: Run the site build to confirm `tracker.json` still validates**
+- [x] **Step 8: Run the site build to confirm `tracker.json` still validates**
 
 Run: `npm run build`
 Expected: succeeds — `radioCountryCodes` is a recognized `MapConfigSchema` field.
 
-- [ ] **Step 9: Document the license**
+- [x] **Step 9: Document the license**
 
 Create `docs/licenses/radio-browser.md`:
 
@@ -445,7 +447,7 @@ Edit `docs/licenses/README.md`, add a row:
 | radio-browser.info stations | PDDL 1.0 (directory); streams are third-party | attribution shown; IP exposure disclosed to listener | `radio-browser.md` |
 ```
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add src/lib/tracker-config.ts scripts/geo/refresh-layers.ts scripts/geo/refresh-layers.test.ts public/geo/layers/radio-stations.geojson trackers/ukraine-war/tracker.json docs/licenses/radio-browser.md docs/licenses/README.md
@@ -467,7 +469,7 @@ git commit -m "feat(geo): add radio-stations static layer (radio-browser.info)"
 - Consumes: `GeoLayer['features']` shape from Tasks 1–2.
 - Produces: `export const RadioOverrideSchema` (Zod), `export type RadioOverride`, `export function loadRadioOverrides(): RadioOverride[]`, `export function applyRadioOverrides(features: GeoLayer['features'], overrides: RadioOverride[]): GeoLayer['features']` — all pure except the JSON import itself.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Create `src/lib/radio-overrides.test.ts`:
 
@@ -505,12 +507,12 @@ describe('applyRadioOverrides', () => {
 });
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `npx vitest run src/lib/radio-overrides.test.ts`
 Expected: FAIL — module does not exist.
 
-- [ ] **Step 3: Create the empty overrides file**
+- [x] **Step 3: Create the empty overrides file**
 
 Create `src/data/radio-stations-overrides.json`:
 
@@ -518,7 +520,7 @@ Create `src/data/radio-stations-overrides.json`:
 []
 ```
 
-- [ ] **Step 4: Implement `src/lib/radio-overrides.ts`**
+- [x] **Step 4: Implement `src/lib/radio-overrides.ts`**
 
 ```ts
 /**
@@ -581,12 +583,12 @@ export function applyRadioOverrides(features: GeoLayer['features'], overrides: R
 }
 ```
 
-- [ ] **Step 5: Run the test to verify it passes**
+- [x] **Step 5: Run the test to verify it passes**
 
 Run: `npx vitest run src/lib/radio-overrides.test.ts`
 Expected: PASS.
 
-- [ ] **Step 6: Wire overrides into the `radioStations` adapter**
+- [x] **Step 6: Wire overrides into the `radioStations` adapter**
 
 In `scripts/geo/refresh-layers.ts`, import and apply after building `features`:
 
@@ -600,12 +602,12 @@ In `radioStations.run`, replace `const features = radioBrowserToFeatures(rows);`
     const features = applyRadioOverrides(radioBrowserToFeatures(rows), loadRadioOverrides());
 ```
 
-- [ ] **Step 7: Regenerate and re-validate**
+- [x] **Step 7: Regenerate and re-validate**
 
 Run: `npx tsx scripts/geo/refresh-layers.ts --layer radio-stations && npx vitest run scripts/geo/refresh-layers.test.ts src/lib/radio-overrides.test.ts`
 Expected: both PASS; `radio-stations.geojson` unchanged in content (the overrides file is empty) but freshly stamped.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add src/lib/radio-overrides.ts src/lib/radio-overrides.test.ts src/data/radio-stations-overrides.json scripts/geo/refresh-layers.ts public/geo/layers/radio-stations.geojson
@@ -625,7 +627,7 @@ git commit -m "feat(radio): community overrides file for station curation"
 - Consumes: `extractPolicies` from `scripts/lib/csp-hosts.ts` (already exists, used by `src/lib/live-layers.test.ts`).
 - Produces: nothing new consumed elsewhere — this task only needs to make `<audio src="https://...">` not get blocked.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Create `src/lib/csp-media.test.ts`:
 
@@ -651,12 +653,12 @@ describe('CSP allows direct-to-broadcaster audio playback', () => {
 });
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `npx vitest run src/lib/csp-media.test.ts`
 Expected: FAIL — no `media-src` directive exists yet (CSP falls back to `default-src 'self'`, which blocks the third-party audio origin).
 
-- [ ] **Step 3: Add `media-src` to both CSP declarations**
+- [x] **Step 3: Add `media-src` to both CSP declarations**
 
 In `src/layouts/BaseLayout.astro`, edit the `<meta http-equiv="Content-Security-Policy" ...>` content attribute: insert `media-src 'self' https:;` right after the `img-src` directive and before `connect-src` (exact insertion point — after `img-src 'self' data: blob: https:;` and before `connect-src 'self' ...`):
 
@@ -666,17 +668,17 @@ img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' h
 
 In `public/_headers`, make the identical edit to the `Content-Security-Policy:` line (same insertion point, same value).
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run src/lib/csp-media.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Run the existing CSP-coverage test to confirm no regression**
+- [x] **Step 5: Run the existing CSP-coverage test to confirm no regression**
 
 Run: `npx vitest run src/lib/live-layers.test.ts`
 Expected: PASS (unchanged — that test only checks `connect-src`, not `media-src`).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/layouts/BaseLayout.astro public/_headers src/lib/csp-media.test.ts
@@ -695,7 +697,7 @@ git commit -m "feat(radio): allow direct-to-broadcaster audio playback in CSP"
 - Consumes: nothing new.
 - Produces: `export interface RadioStationProperties` (the shape of a `radio-stations` feature's `properties`, matching Task 2's adapter output), `export function hasAcceptedRadioPrivacyNotice(): boolean`, `export function setAcceptedRadioPrivacyNotice(): void`, `export function buildRadioStreamIssueUrl(station: RadioStationProperties): string`, `export function isRadioStationProperties(v: unknown): v is RadioStationProperties` (the type guard `RadioStationCard`/click handlers use to tell a radio-station entity apart from any other static-layer entity).
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Create `src/lib/radio-station.test.ts`:
 
@@ -738,12 +740,12 @@ describe('isRadioStationProperties', () => {
 });
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `npx vitest run src/lib/radio-station.test.ts`
 Expected: FAIL — module does not exist.
 
-- [ ] **Step 3: Implement `src/lib/radio-station.ts`**
+- [x] **Step 3: Implement `src/lib/radio-station.ts`**
 
 ```ts
 /**
@@ -793,12 +795,12 @@ export function buildRadioStreamIssueUrl(station: RadioStationProperties): strin
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run src/lib/radio-station.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/radio-station.ts src/lib/radio-station.test.ts
@@ -817,7 +819,7 @@ git commit -m "feat(radio): shared station helpers (privacy consent, report-issu
 - Consumes: `RadioStationProperties`, `isRadioStationProperties`, `hasAcceptedRadioPrivacyNotice`, `setAcceptedRadioPrivacyNotice`, `buildRadioStreamIssueUrl` from Task 5.
 - Produces: `export default function RadioStationCard(props: { station: RadioStationProperties | { osmId: string; name: string | null; heightM: number | null; radioBand: string } | null; onClose: () => void; className?: string })` — a single component that renders either a station card (with player) or a tower card (info only), used identically by Leaflet, Cesium and the home globe in Tasks 7–9.
 
-- [ ] **Step 1: Add i18n keys**
+- [x] **Step 1: Add i18n keys**
 
 In `src/i18n/translations.ts`, add to the `en` block right after `'layers.chokepoints': 'Maritime chokepoints',` (around line 165):
 
@@ -903,12 +905,12 @@ Portuguese:
   'radio.close': 'Fechar',
 ```
 
-- [ ] **Step 2: Run the i18n completeness test**
+- [x] **Step 2: Run the i18n completeness test**
 
 Run: `npx vitest run src/i18n/translations.test.ts`
 Expected: PASS — confirms every locale has the same key set (this is what the existing test already checks).
 
-- [ ] **Step 3: Implement `RadioStationCard.tsx`**
+- [x] **Step 3: Implement `RadioStationCard.tsx`**
 
 ```tsx
 import { useEffect, useRef, useState } from 'react';
@@ -1027,12 +1029,12 @@ export default function RadioStationCard({ station, onClose, className = '' }: P
 }
 ```
 
-- [ ] **Step 4: Type-check**
+- [x] **Step 4: Type-check**
 
 Run: `npm run build`
 Expected: succeeds (the component isn't mounted anywhere yet, but must still compile cleanly).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/shared/RadioStationCard.tsx src/i18n/translations.ts
@@ -1051,7 +1053,7 @@ git commit -m "feat(radio): shared RadioStationCard (player, privacy notice, rep
 - Consumes: `RadioStationCard` (Task 6), `staticLayerMeta` (existing).
 - Produces: `GeoLayersLeaflet` gains an optional `onSelectRadioFeature?: (properties: any) => void` prop.
 
-- [ ] **Step 1: Add the click branch in `GeoLayersLeaflet.tsx`**
+- [x] **Step 1: Add the click branch in `GeoLayersLeaflet.tsx`**
 
 Edit the `statics.map(...)` block's `onEachFeature` — keep the existing tooltip for every static layer, and additionally fire a click callback for the two radio layers:
 
@@ -1077,7 +1079,7 @@ to:
               }}
 ```
 
-- [ ] **Step 2: Thread the callback and render the card in `IntelMap.tsx`**
+- [x] **Step 2: Thread the callback and render the card in `IntelMap.tsx`**
 
 Add state near the other selection state (alongside `selectedPoint`):
 
@@ -1101,13 +1103,13 @@ Render the card near the other floating panels (right after the `MapEventsPanel`
 
 Add the import at the top of the file: `import RadioStationCard from './shared/RadioStationCard';`
 
-- [ ] **Step 3: Opt `ukraine-war` render check**
+- [x] **Step 3: Opt `ukraine-war` render check**
 
 Run: `npm run dev` (or `npm run build && npm run preview`) and open `/ukraine-war/` — toggle "Radio stations" / "Radio towers" in the layer panel, click a station pin, confirm the card opens with a working "Escuchar" button and a station pin's popup no longer shows only a bare tooltip.
 
 This is a manual verification step (no automated test exists for Leaflet DOM interaction in this repo) — confirm it before committing.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/islands/GeoLayersLeaflet.tsx src/components/islands/IntelMap.tsx
@@ -1124,7 +1126,7 @@ git commit -m "feat(radio): click-to-listen on the tracker 2D map"
 **Interfaces:**
 - Consumes: `RadioStationCard` (Task 6), `isRadioStationProperties`, `RadioStationProperties` (Task 5), `handleEntitySelect`/`GenericEntityInfo` (existing, `useConflictData.ts`).
 
-- [ ] **Step 1: Add radio selection state and the import**
+- [x] **Step 1: Add radio selection state and the import**
 
 Near the top of `CesiumGlobe.tsx`, add:
 
@@ -1139,7 +1141,7 @@ Near `carouselEntities`/`activeCardIndex` state:
   const [selectedRadioFeature, setSelectedRadioFeature] = useState<RadioStationProperties | { osmId: string; name: string | null; heightM: number | null; radioBand: string } | null>(null);
 ```
 
-- [ ] **Step 2: Branch `handleEntitySelect` before it falls into the generic carousel**
+- [x] **Step 2: Branch `handleEntitySelect` before it falls into the generic carousel**
 
 Edit the existing `handleEntitySelect` (around line 576) — add the radio check at the top of the callback, before the `const entity: CarouselEntity = ...` construction:
 
@@ -1176,7 +1178,7 @@ Edit the existing `handleEntitySelect` (around line 576) — add the radio check
   }, []);
 ```
 
-- [ ] **Step 3: Render the card**
+- [x] **Step 3: Render the card**
 
 Find the component's returned JSX and add, alongside the other overlays (e.g. near where the fact-card carousel renders):
 
@@ -1186,14 +1188,14 @@ Find the component's returned JSX and add, alongside the other overlays (e.g. ne
       )}
 ```
 
-- [ ] **Step 4: Type-check and manual verification**
+- [x] **Step 4: Type-check and manual verification**
 
 Run: `npm run build`
 Expected: succeeds.
 
 Run: `npm run dev`, open `/ukraine-war/globe`, enable the radio layers, click a station and a tower entity on the 3D globe, confirm the card opens (and no longer falls into the generic fact-card carousel for these two layers specifically — other static layers like nuclear plants must keep their current behavior unchanged).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx
@@ -1212,7 +1214,7 @@ git commit -m "feat(radio): click-to-listen on the tracker 3D globe"
 - Consumes: `public/geo/layers/radio-stations.geojson` (Task 2), `RadioStationCard`, `RadioStationProperties` (Tasks 5–6).
 - Produces: `GlobePanel` gains `radioStations?: RadioStationProperties[]` and `onSelectRadioStation?: (s: RadioStationProperties) => void` props.
 
-- [ ] **Step 1: Fetch and cap the dataset in `CommandCenter.tsx`**
+- [x] **Step 1: Fetch and cap the dataset in `CommandCenter.tsx`**
 
 `RadioStationProperties` (Task 5) has no coordinates — they live in the GeoJSON `geometry`, not `properties`. Define a local type that carries both, and use it for `CommandCenter.tsx`'s state and `GlobePanel`'s new props.
 
@@ -1260,7 +1262,7 @@ Render the card as a sibling of `GlobePanel` (same level as other overlay panels
 
 Add the import: `import RadioStationCard from './shared/RadioStationCard';` (adjust the relative path if `shared/` sits one level up from `CommandCenter/` — it does: `../shared/RadioStationCard`).
 
-- [ ] **Step 2: Render radio stations as a second html-pin layer in `GlobePanel.tsx`**
+- [x] **Step 2: Render radio stations as a second html-pin layer in `GlobePanel.tsx`**
 
 `globe.gl` supports one `htmlElementsData`/`htmlElement` pair per globe instance, already used by `pendingCandidates`. Merge both datasets into one array with a `kind` discriminator instead of adding a second layer.
 
@@ -1339,16 +1341,16 @@ Replace the `pendingCandidates`-only html-pin effect (the block starting `const 
   }, [htmlPins, loading]);
 ```
 
-- [ ] **Step 3: Type-check**
+- [x] **Step 3: Type-check**
 
 Run: `npm run build`
 Expected: succeeds.
 
-- [ ] **Step 4: Manual verification**
+- [x] **Step 4: Manual verification**
 
 Run: `npm run dev`, open the homepage, confirm pink radio-station dots render on the globe (alongside any pending-candidate dotted pins), click one, confirm `RadioStationCard` opens and plays.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/GlobePanel.tsx src/components/islands/CommandCenter/CommandCenter.tsx
@@ -1365,7 +1367,7 @@ git commit -m "feat(radio): capped radio-station pins on the homepage globe"
 **Interfaces:**
 - Consumes: the query params built by `buildRadioStreamIssueUrl` (Task 5): `station-uuid`, `stream-url`, `station-name`.
 
-- [ ] **Step 1: Create the template**
+- [x] **Step 1: Create the template**
 
 Model it on the existing `.github/ISSUE_TEMPLATE/data-correction.yml` structure:
 
@@ -1413,11 +1415,11 @@ body:
       description: Anything else that helps a maintainer verify and fix this (a src/data/radio-stations-overrides.json PR closes most of these)
 ```
 
-- [ ] **Step 2: Confirm the field ids match the query params Task 5 builds**
+- [x] **Step 2: Confirm the field ids match the query params Task 5 builds**
 
 `buildRadioStreamIssueUrl` sets `station-uuid`, `stream-url`, `station-name` — GitHub issue-form prefill matches on each `type: input`/`type: dropdown` block's `id`. Re-read `src/lib/radio-station.ts`'s `buildRadioStreamIssueUrl` and this file side by side; the three ids must match exactly (they do: `station-uuid`, `station-name`, `stream-url`).
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .github/ISSUE_TEMPLATE/radio-stream-issue.yml
@@ -1434,7 +1436,7 @@ git commit -m "feat(radio): issue template for broken-stream reports"
 **Interfaces:**
 - Consumes: `scripts/geo/refresh-layers.ts --layer radio-towers` / `--layer radio-stations` (Tasks 1–2).
 
-- [ ] **Step 1: Create the workflow**
+- [x] **Step 1: Create the workflow**
 
 ```yaml
 name: Refresh Radio Layers
@@ -1465,12 +1467,12 @@ jobs:
           git diff --staged --quiet || git push
 ```
 
-- [ ] **Step 2: Validate YAML syntax**
+- [x] **Step 2: Validate YAML syntax**
 
 Run: `python3 -c "import yaml; yaml.safe_load(open('.github/workflows/refresh-radio-layers.yml'))"`
 Expected: no output (parses cleanly). If `pyyaml` isn't installed, use `npx js-yaml .github/workflows/refresh-radio-layers.yml` instead.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .github/workflows/refresh-radio-layers.yml
@@ -1481,16 +1483,16 @@ git commit -m "feat(radio): weekly automated refresh of radio layers"
 
 ## Final Verification
 
-- [ ] **Run the full test suite**
+- [x] **Run the full test suite**
 
 Run: `npm test`
 Expected: all tests pass, including every new file above.
 
-- [ ] **Run the full build**
+- [x] **Run the full build**
 
 Run: `npm run build`
 Expected: succeeds, including Zod validation of every `tracker.json` and every `public/geo/layers/*.geojson`.
 
-- [ ] **Manual pass**
+- [x] **Manual pass**
 
 On `/ukraine-war/` (2D map) and `/ukraine-war/globe` (3D globe) and the homepage: toggle radio layers on, click a station and a tower, confirm the privacy notice appears once, confirm audio plays, confirm the "report broken stream" link opens a prefilled GitHub issue.

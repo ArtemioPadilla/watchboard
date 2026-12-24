@@ -1,5 +1,7 @@
 # Desktop Home Unified Broadcast Sync — Implementation Plan
 
+> **Status (2026-12-24):** done in #106 (2026-04-22). `useBroadcastMode` drives the strip, the sidebar and the globe.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make `useBroadcastMode` the single source of truth for the desktop homepage, so `DesktopStoryStrip`, `BroadcastOverlay`, `SidebarPanel`, and the globe camera all reflect the same featured tracker on every tick.
@@ -34,7 +36,7 @@
 **Files:**
 - Modify (rewrite): `src/components/islands/CommandCenter/DesktopStoryStrip.tsx`
 
-- [ ] **Step 1.1: Replace DesktopStoryStrip with props-driven version**
+- [x] **Step 1.1: Replace DesktopStoryStrip with props-driven version**
 
 Overwrite the file with:
 
@@ -283,13 +285,13 @@ Notes:
 - The previous internal nav-zone overlays (left/right click zones), multi-slide progress segments, and internal `useStoryState` are all removed. Navigation back/forward happens via circle clicks and the broadcast cycle itself.
 - `onCircleClick` and `onCardClick` are the only interaction callbacks, both routed through broadcast in `CommandCenter`.
 
-- [ ] **Step 1.2: Type-check**
+- [x] **Step 1.2: Type-check**
 
 Run: `npm run build`
 
 Expected: build fails in `CommandCenter.tsx` because the call site still passes old props (`trackers`, `followedSlugs`, `onTrackerChange`). That's expected — we fix it in Task 2.
 
-- [ ] **Step 1.3: Commit**
+- [x] **Step 1.3: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/DesktopStoryStrip.tsx
@@ -310,7 +312,7 @@ the call site in CommandCenter."
 **Files:**
 - Modify: `src/components/islands/CommandCenter/CommandCenter.tsx`
 
-- [ ] **Step 2.1: Change `broadcastEnabled` to only depend on `broadcastOff`**
+- [x] **Step 2.1: Change `broadcastEnabled` to only depend on `broadcastOff`**
 
 Find the line (currently ~line 148):
 
@@ -324,11 +326,11 @@ Replace with:
 const broadcastEnabled = !broadcastOff;
 ```
 
-- [ ] **Step 2.2: Delete `handleStoryTrackerChange`**
+- [x] **Step 2.2: Delete `handleStoryTrackerChange`**
 
 Find the block starting at `const handleStoryTrackerChange = useCallback((slug: string) => {` (roughly lines 336–368) and delete the entire `useCallback` assignment (from `const handleStoryTrackerChange` through its closing `}, [trackers]);`). This function is no longer called anywhere after we rewire the strip.
 
-- [ ] **Step 2.3: Rewire DesktopStoryStrip call site**
+- [x] **Step 2.3: Rewire DesktopStoryStrip call site**
 
 Find the block (currently ~line 664) that renders `<DesktopStoryStrip ...>`:
 
@@ -371,7 +373,7 @@ Notes:
 - The `as typeof trackers` casts are because `useBroadcastMode`'s internal `TrackerForBroadcast` is structurally a subset of `TrackerCardData` but TypeScript sees them as different types. The cast is safe because `trackerQueue` is filtered from the same `trackers` array passed into `useBroadcastMode`.
 - `handleDiscoverFeature('story-circle')` is OK even if that feature key isn't in the coach hint list; the onboarding util will just record an unknown key.
 
-- [ ] **Step 2.4: Thread `featuredSlug` into SidebarPanel**
+- [x] **Step 2.4: Thread `featuredSlug` into SidebarPanel**
 
 Find both `<SidebarPanel ... />` call sites. There is one main usage (currently ~line 732). Add a `featuredSlug` prop:
 
@@ -407,13 +409,13 @@ Find both `<SidebarPanel ... />` call sites. There is one main usage (currently 
 
 The only addition is the final `featuredSlug` line. Leave the other props unchanged.
 
-- [ ] **Step 2.5: Type-check**
+- [x] **Step 2.5: Type-check**
 
 Run: `npm run build`
 
 Expected: build still fails because `SidebarPanel` doesn't accept `featuredSlug` yet — we add the prop in Task 4. The `DesktopStoryStrip` call should now type-check. If it doesn't, the cast expression in Step 2.3 may need adjustment.
 
-- [ ] **Step 2.6: Commit**
+- [x] **Step 2.6: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/CommandCenter.tsx
@@ -434,7 +436,7 @@ still breaks until Task 4."
 **Files:**
 - Modify: `src/components/islands/CommandCenter/CommandCenter.tsx`
 
-- [ ] **Step 3.1: Replace `handleSelect` body**
+- [x] **Step 3.1: Replace `handleSelect` body**
 
 Find `handleSelect` (currently ~line 239):
 
@@ -471,7 +473,7 @@ Notes:
 - `setActiveTracker(slug)` is preserved so the `O` and `C` hotkeys continue to work against a user-selected tracker.
 - If broadcast is off, selection behaves as before (no broadcast interaction).
 
-- [ ] **Step 3.2: Verify Escape still clears active**
+- [x] **Step 3.2: Verify Escape still clears active**
 
 Look at the existing keydown handler (`useEffect` near line 371). The `Escape` branch currently does:
 
@@ -510,7 +512,7 @@ Change to:
 }, [activeTracker, showHelp, compareSlugs.length, handleToggleFollow, handleToggleCompare, basePath, locale, broadcast]);
 ```
 
-- [ ] **Step 3.3: Commit**
+- [x] **Step 3.3: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/CommandCenter.tsx
@@ -530,7 +532,7 @@ position."
 - Modify: `src/components/islands/CommandCenter/SidebarPanel.tsx`
 - Modify: `src/styles/global.css`
 
-- [ ] **Step 4.1: Add LIVE pulse animation to global.css**
+- [x] **Step 4.1: Add LIVE pulse animation to global.css**
 
 Open `src/styles/global.css`. Append at the end of the file:
 
@@ -575,7 +577,7 @@ Open `src/styles/global.css`. Append at the end of the file:
 }
 ```
 
-- [ ] **Step 4.2: Add `featuredSlug` to SidebarPanel Props**
+- [x] **Step 4.2: Add `featuredSlug` to SidebarPanel Props**
 
 In `src/components/islands/CommandCenter/SidebarPanel.tsx`, find the `interface Props` (currently ~line 18) and add one field near the end (before the closing `}`):
 
@@ -584,7 +586,7 @@ In `src/components/islands/CommandCenter/SidebarPanel.tsx`, find the `interface 
 featuredSlug?: string | null;
 ```
 
-- [ ] **Step 4.3: Add `featuredSlug` to TrackerRow Props + rendering**
+- [x] **Step 4.3: Add `featuredSlug` to TrackerRow Props + rendering**
 
 Find the `TrackerRow` component's props type (currently ~line 60–71). Add one field:
 
@@ -630,7 +632,7 @@ const TrackerRow = memo(function TrackerRow({
 }: {
 ```
 
-- [ ] **Step 4.4: Apply `cc-tracker-live` class + LIVE badge in TrackerRow**
+- [x] **Step 4.4: Apply `cc-tracker-live` class + LIVE badge in TrackerRow**
 
 The LIVE badge shows only in the collapsed-row case. In the expanded row, `isActive` is true and the existing active styling already highlights it — only the pulse class gets added there.
 
@@ -679,7 +681,7 @@ Add a LIVE badge right after it:
 )}
 ```
 
-- [ ] **Step 4.5: Pass `featuredSlug` through and compute `isLive`**
+- [x] **Step 4.5: Pass `featuredSlug` through and compute `isLive`**
 
 In the main `SidebarPanel` function, destructure the new prop. Find the signature (currently ~line 577):
 
@@ -729,7 +731,7 @@ e.g., the main one becomes:
 />
 ```
 
-- [ ] **Step 4.6: Add `data-tracker-slug` attributes to TrackerRow**
+- [x] **Step 4.6: Add `data-tracker-slug` attributes to TrackerRow**
 
 In `TrackerRow` (both the expanded and collapsed branches), add `data-tracker-slug={tracker.slug}` to the outer `<div>`:
 
@@ -751,7 +753,7 @@ Collapsed branch `<div>`:
   style={{
 ```
 
-- [ ] **Step 4.7: Add auto-scroll effect in SidebarPanel**
+- [x] **Step 4.7: Add auto-scroll effect in SidebarPanel**
 
 In `SidebarPanel`'s main function, after the existing `useMemo`s and `flatSlugs`, before `handleKeyDown`, add:
 
@@ -770,13 +772,13 @@ useEffect(() => {
 
 The `.cc-sidebar` class is applied by `CommandCenter.tsx` to the `<nav>` wrapping the sidebar, which scopes the query correctly. No new ref or wrapper needed. Ensure `useEffect` is imported (already is — check the existing imports at the top of the file).
 
-- [ ] **Step 4.8: Type-check and build**
+- [x] **Step 4.8: Type-check and build**
 
 Run: `npm run build`
 
 Expected: PASS. If type errors remain about missing `isLive` in any `<TrackerRow`, add it. If the build complains about unused imports, remove them.
 
-- [ ] **Step 4.9: Commit**
+- [x] **Step 4.9: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/SidebarPanel.tsx src/styles/global.css
@@ -795,7 +797,7 @@ broadcast surface as the globe and lower-third."
 **Files:**
 - Modify: `src/styles/desktop-stories.css`
 
-- [ ] **Step 5.1: Ensure progress-fill transitions smoothly**
+- [x] **Step 5.1: Ensure progress-fill transitions smoothly**
 
 In `src/styles/desktop-stories.css`, the existing `.desktop-story-progress-fill` rule is:
 
@@ -811,7 +813,7 @@ In `src/styles/desktop-stories.css`, the existing `.desktop-story-progress-fill`
 
 Change `transition: width 0.1s linear;` to `transition: width 0.15s linear;` — because broadcast `progress` updates on RAF (~60Hz) but re-renders may be less frequent. A slightly longer transition smooths visual jitter. If jitter isn't observed in manual testing (Task 6), revert this.
 
-- [ ] **Step 5.2: Remove `.complete` / `.upcoming` rules (dead code)**
+- [x] **Step 5.2: Remove `.complete` / `.upcoming` rules (dead code)**
 
 These classes are no longer set by the component after Task 1. Delete these two rules:
 
@@ -824,7 +826,7 @@ These classes are no longer set by the component after Task 1. Delete these two 
 }
 ```
 
-- [ ] **Step 5.3: Commit**
+- [x] **Step 5.3: Commit**
 
 ```bash
 git add src/styles/desktop-stories.css
@@ -841,19 +843,19 @@ duration slightly to absorb render jitter."
 
 **Files:** none (uses running dev server + browser)
 
-- [ ] **Step 6.1: Start the dev server**
+- [x] **Step 6.1: Start the dev server**
 
 Run: `npm run dev`
 
 Expected: Astro reports dev server at `http://localhost:4321/` (or similar). Leave it running.
 
-- [ ] **Step 6.2: Open the homepage in a desktop-width viewport**
+- [x] **Step 6.2: Open the homepage in a desktop-width viewport**
 
 Open `http://localhost:4321/` (base path: `/watchboard/` on prod; locally depends on `ASTRO_BASE`). If the page is blank, check the console for hydration errors.
 
 Resize the window to >= 1280×900 to guarantee desktop layout.
 
-- [ ] **Step 6.3: Wait for broadcast to start and observe sync**
+- [x] **Step 6.3: Wait for broadcast to start and observe sync**
 
 Expected within ~5 seconds:
 - Globe begins auto-rotate and flies to a tracker.
@@ -863,14 +865,14 @@ Expected within ~5 seconds:
 
 If the strip card differs from the lower-third, Step 1/2 wiring is wrong. Check that `broadcast.featuredTracker` is the prop driving both.
 
-- [ ] **Step 6.4: Expand the sidebar (click hamburger)**
+- [x] **Step 6.4: Expand the sidebar (click hamburger)**
 
 Expected:
 - Sidebar expands to full panel.
 - The row matching the current broadcast tracker has a `LIVE` badge with a pulsing green ring.
 - As the cycle advances, the pulsing badge moves to the new row and the list scrolls that row into view.
 
-- [ ] **Step 6.5: Click a tracker row in the sidebar**
+- [x] **Step 6.5: Click a tracker row in the sidebar**
 
 Expected:
 - Globe flies to that tracker.
@@ -882,13 +884,13 @@ Expected:
 
 Press `Esc`. Expected: selection clears AND broadcast resumes cycling from the paused position.
 
-- [ ] **Step 6.6: Click a circle in the story strip**
+- [x] **Step 6.6: Click a circle in the story strip**
 
 Collapse the sidebar (click collapse button). With broadcast running, click any circle in the strip.
 
 Expected: globe + lower-third + strip card all jump to that tracker; broadcast resumes dwelling on it (no pause, since we called `userResume` after `jumpTo` in Step 2.3's `onCircleClick`).
 
-- [ ] **Step 6.7: Press B to toggle broadcast off**
+- [x] **Step 6.7: Press B to toggle broadcast off**
 
 Expected:
 - Lower-third disappears.
@@ -900,7 +902,7 @@ Press `B` again.
 
 Expected: broadcast resumes from the start of the queue; all surfaces re-sync within ~5s.
 
-- [ ] **Step 6.8: Mobile regression check**
+- [x] **Step 6.8: Mobile regression check**
 
 Resize the window to ≤ 767px.
 
@@ -909,13 +911,13 @@ Expected:
 - `MobileStoryCarousel` appears on the LIVE mobile tab exactly as before.
 - No console errors.
 
-- [ ] **Step 6.9: Lighthouse benchmark (optional, recommended)**
+- [x] **Step 6.9: Lighthouse benchmark (optional, recommended)**
 
 Run Lighthouse (Chrome DevTools → Lighthouse tab) on `http://localhost:4321/` in desktop mode. Record the Performance score.
 
 Expected: score within ±3 points of the pre-change baseline. If it drops substantially, the strip's re-render frequency is the most likely culprit — memoize the circles list or switch `progress` to ref-based rendering.
 
-- [ ] **Step 6.10: Commit any final tweaks**
+- [x] **Step 6.10: Commit any final tweaks**
 
 If manual testing surfaces small issues (CSS spacing, z-index, etc.), fix and commit in one cleanup commit:
 
@@ -930,11 +932,11 @@ git commit -m "fix(home): post-verification polish for broadcast sync"
 
 ## Post-implementation checklist
 
-- [ ] `npm run build` passes
-- [ ] `npm run test` (vitest) passes — no existing UI tests, but safety check
-- [ ] All manual verification steps in Task 6 pass
-- [ ] Commits are clean and incremental (one per task step, not squashed)
-- [ ] Mobile layout untouched (visual check)
+- [x] `npm run build` passes
+- [x] `npm run test` (vitest) passes — no existing UI tests, but safety check
+- [x] All manual verification steps in Task 6 pass
+- [x] Commits are clean and incremental (one per task step, not squashed)
+- [x] Mobile layout untouched (visual check)
 
 ## Rollback plan
 

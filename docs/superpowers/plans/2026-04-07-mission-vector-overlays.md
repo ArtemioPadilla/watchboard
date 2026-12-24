@@ -1,5 +1,7 @@
 # Mission Vector Overlays — Implementation Plan
 
+> **Status (2026-12-24):** done. `mission-vectors.ts` and `useMissionVectors.ts` are live.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add toggleable physics vector arrows (velocity, Earth gravity, Moon gravity, thrust) on the Artemis globe spacecraft, computed physically per-frame.
@@ -28,7 +30,7 @@
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/mission-vectors.ts`
 
-- [ ] **Step 1: Create the physics module**
+- [x] **Step 1: Create the physics module**
 
 Create `src/components/islands/CesiumGlobe/mission-vectors.ts`:
 
@@ -177,7 +179,7 @@ export function interpolateVelocityAtOffset(
 }
 ```
 
-- [ ] **Step 2: Verify it compiles**
+- [x] **Step 2: Verify it compiles**
 
 ```bash
 npx tsc --noEmit 2>&1 | grep mission-vectors
@@ -185,7 +187,7 @@ npx tsc --noEmit 2>&1 | grep mission-vectors
 
 Expected: no errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/mission-vectors.ts
@@ -199,7 +201,7 @@ git commit -m "feat(artemis): add mission vector physics module (gravity, thrust
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/useMissionVectors.ts`
 
-- [ ] **Step 1: Create the hook**
+- [x] **Step 1: Create the hook**
 
 Create `src/components/islands/CesiumGlobe/useMissionVectors.ts`:
 
@@ -399,7 +401,7 @@ export function useMissionVectors(
 }
 ```
 
-- [ ] **Step 2: Verify it compiles**
+- [x] **Step 2: Verify it compiles**
 
 ```bash
 npx tsc --noEmit 2>&1 | grep useMissionVectors
@@ -407,7 +409,7 @@ npx tsc --noEmit 2>&1 | grep useMissionVectors
 
 Expected: no errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/useMissionVectors.ts
@@ -421,7 +423,7 @@ git commit -m "feat(artemis): add useMissionVectors hook with per-frame arrow en
 **Files:**
 - Modify: `src/components/islands/CesiumGlobe/CesiumControls.tsx`
 
-- [ ] **Step 1: Add vector props to the Props interface**
+- [x] **Step 1: Add vector props to the Props interface**
 
 In `CesiumControls.tsx`, add these to the `Props` interface (after `onToggleCinematic`):
 
@@ -442,7 +444,7 @@ Add `'vectors'` to the `ToolbarSection` union:
 type ToolbarSection = 'filters' | 'camera' | 'visual' | 'layers' | 'vectors';
 ```
 
-- [ ] **Step 2: Add the Vectors dropdown in the toolbar JSX**
+- [x] **Step 2: Add the Vectors dropdown in the toolbar JSX**
 
 Find the toolbar section in the JSX (look for the camera/visual/layers buttons). Add the vectors button and dropdown after the existing toolbar buttons, inside the toolbar `div`. Only render if `vectorToggles` is provided:
 
@@ -498,7 +500,7 @@ Find the toolbar section in the JSX (look for the camera/visual/layers buttons).
 )}
 ```
 
-- [ ] **Step 3: Destructure new props**
+- [x] **Step 3: Destructure new props**
 
 In the function parameter destructuring (around line 54-79), add:
 
@@ -507,7 +509,7 @@ In the function parameter destructuring (around line 54-79), add:
   onToggleVector,
 ```
 
-- [ ] **Step 4: Verify it compiles**
+- [x] **Step 4: Verify it compiles**
 
 ```bash
 npx tsc --noEmit 2>&1 | grep CesiumControls
@@ -515,7 +517,7 @@ npx tsc --noEmit 2>&1 | grep CesiumControls
 
 Expected: no errors (new props are optional).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumControls.tsx
@@ -529,7 +531,7 @@ git commit -m "feat(artemis): add vectors dropdown to globe controls toolbar"
 **Files:**
 - Modify: `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`
 
-- [ ] **Step 1: Add imports**
+- [x] **Step 1: Add imports**
 
 Add at the top with the other hook imports:
 
@@ -537,7 +539,7 @@ Add at the top with the other hook imports:
 import { useMissionVectors, DEFAULT_VECTOR_TOGGLES, type VectorToggles } from './useMissionVectors';
 ```
 
-- [ ] **Step 2: Add vector toggle state**
+- [x] **Step 2: Add vector toggle state**
 
 After the existing state declarations (around line 136, near `showHud`), add:
 
@@ -546,7 +548,7 @@ After the existing state declarations (around line 136, near `showHud`), add:
   const [vectorToggles, setVectorToggles] = useState<VectorToggles>(DEFAULT_VECTOR_TOGGLES);
 ```
 
-- [ ] **Step 3: Add toggle handler**
+- [x] **Step 3: Add toggle handler**
 
 After the state declaration, add:
 
@@ -556,7 +558,7 @@ After the state declaration, add:
   };
 ```
 
-- [ ] **Step 4: Wire the hook**
+- [x] **Step 4: Wire the hook**
 
 After the existing `useLunarMission` call (around line 461), add:
 
@@ -564,7 +566,7 @@ After the existing `useLunarMission` call (around line 461), add:
   useMissionVectors(cesiumViewer, missionTrajectory ?? null, simTimeRef, vectorToggles);
 ```
 
-- [ ] **Step 5: Pass props to CesiumControls**
+- [x] **Step 5: Pass props to CesiumControls**
 
 Find the `<CesiumControls` JSX (around line 620+). Add these props:
 
@@ -573,7 +575,7 @@ Find the `<CesiumControls` JSX (around line 620+). Add these props:
   onToggleVector={handleToggleVector}
 ```
 
-- [ ] **Step 6: Verify the full build**
+- [x] **Step 6: Verify the full build**
 
 ```bash
 npm run build
@@ -581,7 +583,7 @@ npm run build
 
 Expected: clean build.
 
-- [ ] **Step 7: Manual smoke test**
+- [x] **Step 7: Manual smoke test**
 
 ```bash
 npm run dev
@@ -598,7 +600,7 @@ Open the Artemis-2 globe. Verify:
 8. Dropdown closes when clicking outside
 9. Green dot appears on the V⃗ button when any vector is active
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx
@@ -612,7 +614,7 @@ git commit -m "feat(artemis): wire mission vector overlays into globe"
 **Files:**
 - Modify: `src/components/islands/CesiumGlobe/useMissionVectors.ts`
 
-- [ ] **Step 1: Test and adjust unitScale values**
+- [x] **Step 1: Test and adjust unitScale values**
 
 Open the globe with all vectors enabled. The `unitScale` values in `VECTOR_CONFIGS` control how physical magnitudes map to visual arrow length:
 
@@ -628,7 +630,7 @@ Adjust these values until:
 
 The camera-adaptive division `cameraScale / 50000` may also need tuning — adjust the denominator.
 
-- [ ] **Step 2: Verify no regressions**
+- [x] **Step 2: Verify no regressions**
 
 ```bash
 npm run build
@@ -636,7 +638,7 @@ npm run build
 
 The vector code only activates when `missionTrajectory` is provided (Artemis tracker only). Other trackers unaffected.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/useMissionVectors.ts

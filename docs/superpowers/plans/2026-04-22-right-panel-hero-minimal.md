@@ -1,5 +1,7 @@
 # Right Panel — Hero + Minimal Feed Implementation Plan
 
+> **Status (2026-12-24):** done in #116 (2026-04-23). `HeroCard.tsx`, `FeedRow.tsx` and `hero-selection.ts` are live.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the decoration-heavy tracker list in the homepage sidebar with a two-part layout — one editorial hero card on top (static, highest-relevance tracker) and a minimal two-line feed below. Drop tier chips, colored borders, freshness dots, and group-header labels; tabs become inline text-only with an underline indicator.
@@ -38,7 +40,7 @@
 - Create: `src/lib/hero-selection.ts`
 - Create: `src/lib/hero-selection.test.ts`
 
-- [ ] **Step 1.1: Write the failing tests**
+- [x] **Step 1.1: Write the failing tests**
 
 Create `src/lib/hero-selection.test.ts`:
 
@@ -151,13 +153,13 @@ describe('selectHeroTracker', () => {
 });
 ```
 
-- [ ] **Step 1.2: Run tests — confirm they fail**
+- [x] **Step 1.2: Run tests — confirm they fail**
 
 Run: `npm test -- --run src/lib/hero-selection.test.ts`
 
 Expected: FAIL with "Cannot find module './hero-selection'".
 
-- [ ] **Step 1.3: Implement the pure function**
+- [x] **Step 1.3: Implement the pure function**
 
 Create `src/lib/hero-selection.ts`:
 
@@ -187,13 +189,13 @@ export function selectHeroTracker(
 }
 ```
 
-- [ ] **Step 1.4: Run tests — confirm they pass**
+- [x] **Step 1.4: Run tests — confirm they pass**
 
 Run: `npm test -- --run src/lib/hero-selection.test.ts`
 
 Expected: PASS — all 8 tests.
 
-- [ ] **Step 1.5: Commit**
+- [x] **Step 1.5: Commit**
 
 ```bash
 git add src/lib/hero-selection.ts src/lib/hero-selection.test.ts
@@ -213,7 +215,7 @@ pair — broadcast cycling does not change the hero."
 - Create: `src/components/islands/CommandCenter/HeroCard.tsx`
 - Modify: `src/styles/global.css` (append)
 
-- [ ] **Step 2.1: Write the component**
+- [x] **Step 2.1: Write the component**
 
 Create `src/components/islands/CommandCenter/HeroCard.tsx`:
 
@@ -315,7 +317,7 @@ export default memo(function HeroCard({
 });
 ```
 
-- [ ] **Step 2.2: Append CSS to `global.css`**
+- [x] **Step 2.2: Append CSS to `global.css`**
 
 Add to the end of `/Users/artemiopadilla/Documents/repos/GitHub/personal/watchboard/src/styles/global.css`:
 
@@ -448,7 +450,7 @@ Add to the end of `/Users/artemiopadilla/Documents/repos/GitHub/personal/watchbo
 }
 ```
 
-- [ ] **Step 2.3: Add i18n key for hero**
+- [x] **Step 2.3: Add i18n key for hero**
 
 Open `/Users/artemiopadilla/Documents/repos/GitHub/personal/watchboard/src/i18n/translations.ts` and add a `hero.day` entry.
 
@@ -460,13 +462,13 @@ Find the English block (search for `"cc.day"` or similar short keys near the top
 
 Mirror it in `es`, `fr`, `pt` blocks (same key, same value — "DAY" is a common-enough English term that the untranslated fallback is acceptable; if you prefer localized, use "DÍA" / "JOUR" / "DIA").
 
-- [ ] **Step 2.4: Build check**
+- [x] **Step 2.4: Build check**
 
 Run: `npm run build 2>&1 | tail -10`
 
 Expected: TypeScript compiles. Pre-existing Zod/data errors may remain — those are unrelated.
 
-- [ ] **Step 2.5: Commit**
+- [x] **Step 2.5: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/HeroCard.tsx src/styles/global.css src/i18n/translations.ts
@@ -487,7 +489,7 @@ Responsive thumb size at 768-1279px."
 - Create: `src/components/islands/CommandCenter/FeedRow.tsx`
 - Modify: `src/styles/global.css` (append + update existing `.cc-tracker-live` rule)
 
-- [ ] **Step 3.1: Write the component**
+- [x] **Step 3.1: Write the component**
 
 Create `src/components/islands/CommandCenter/FeedRow.tsx`:
 
@@ -599,7 +601,7 @@ export default memo(function FeedRow({
 });
 ```
 
-- [ ] **Step 3.2: Append feed-row CSS + update PR #106 live pulse selector**
+- [x] **Step 3.2: Append feed-row CSS + update PR #106 live pulse selector**
 
 First, find the PR #106 live pulse rule in `global.css` (search for `.cc-tracker-row.cc-tracker-live`). It should look like:
 
@@ -754,13 +756,13 @@ Now append at the end of the file:
 }
 ```
 
-- [ ] **Step 3.3: Build check**
+- [x] **Step 3.3: Build check**
 
 Run: `npm run build 2>&1 | tail -10`
 
 Expected: TypeScript compiles.
 
-- [ ] **Step 3.4: Commit**
+- [x] **Step 3.4: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/FeedRow.tsx src/styles/global.css
@@ -783,7 +785,7 @@ target to .cc-feed-row; disable row-level box-shadow pulse
 - Modify: `src/components/islands/CommandCenter/ViewModeToggle.tsx`
 - Modify: `src/styles/global.css`
 
-- [ ] **Step 4.1: Rewrite ViewModeToggle to a class-based underline layout**
+- [x] **Step 4.1: Rewrite ViewModeToggle to a class-based underline layout**
 
 Open `src/components/islands/CommandCenter/ViewModeToggle.tsx` and replace the entire file content with:
 
@@ -823,7 +825,7 @@ export default memo(function ViewModeToggle({ mode, onChange }: Props) {
 });
 ```
 
-- [ ] **Step 4.2: Append tab CSS to `global.css`**
+- [x] **Step 4.2: Append tab CSS to `global.css`**
 
 Append:
 
@@ -863,13 +865,13 @@ Append:
 }
 ```
 
-- [ ] **Step 4.3: Build check**
+- [x] **Step 4.3: Build check**
 
 Run: `npm run build 2>&1 | tail -10`
 
 Expected: TypeScript compiles (file imports are simpler now, no inline styles).
 
-- [ ] **Step 4.4: Commit**
+- [x] **Step 4.4: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/ViewModeToggle.tsx src/styles/global.css
@@ -890,7 +892,7 @@ This is the largest task — the `SidebarPanel` body currently uses `RecentEvent
 **Files:**
 - Modify: `src/components/islands/CommandCenter/SidebarPanel.tsx`
 
-- [ ] **Step 5.1: Import new components and helper**
+- [x] **Step 5.1: Import new components and helper**
 
 Near the top of `SidebarPanel.tsx`, add imports:
 
@@ -900,7 +902,7 @@ import HeroCard from './HeroCard';
 import { selectHeroTracker } from '../../../lib/hero-selection';
 ```
 
-- [ ] **Step 5.2: Remove the collapsed branch from `TrackerRow`; delegate to `FeedRow`**
+- [x] **Step 5.2: Remove the collapsed branch from `TrackerRow`; delegate to `FeedRow`**
 
 Find the `TrackerRow` component (around line 48) and the collapsed-row return block (around line 195, starts with `// Collapsed row`).
 
@@ -930,7 +932,7 @@ The `TrackerRow` expanded branch (the `if (isActive) { return ( ... ) }` block) 
 
 Clean up now-unused locals in `TrackerRow` if lint flags them (e.g., `getFreshnessDot`, `computeFreshness` usage in the collapsed block). Leave them if still used elsewhere.
 
-- [ ] **Step 5.3: Compute hero tracker in `SidebarPanel`**
+- [x] **Step 5.3: Compute hero tracker in `SidebarPanel`**
 
 Inside the main `SidebarPanel` function body, after the existing `useMemo` calls for `filtered`, `sortedFiltered`, `groups`, etc., add:
 
@@ -943,7 +945,7 @@ const heroTracker = useMemo(
 
 Place this before the `return` statement. `trackers` is the full directory prop, NOT `filtered` — the hero is independent of search/filter state.
 
-- [ ] **Step 5.4: Remove the sort dropdown block**
+- [x] **Step 5.4: Remove the sort dropdown block**
 
 Find the "Sort dropdown" block (search for `{(viewMode || 'operations') !== 'geographic' && (`). Delete the entire block including the closing `)}`.
 
@@ -964,7 +966,7 @@ And delete the `sortKey` state line. Ensure `sortByRelevance` is imported (add `
 
 Also remove `SortKey`, `getSortOptions`, `sortTrackers`, and `RecentEventsFeed` if they're unused after this edit (check with grep). If `RecentEventsFeed` is only referenced from its render site, delete its declaration too — it's a large ~150 line block.
 
-- [ ] **Step 5.5: Remove the domain-tabs block from the render (replaced by inline tabs)**
+- [x] **Step 5.5: Remove the domain-tabs block from the render (replaced by inline tabs)**
 
 Find the "Domain tabs — only in domain mode" block (search for `(viewMode || 'operations') === 'domain' && (`). Delete the entire block.
 
@@ -986,7 +988,7 @@ const filtered = useMemo(
 );
 ```
 
-- [ ] **Step 5.6: Replace the list render block with the new hero + feed layout**
+- [x] **Step 5.6: Replace the list render block with the new hero + feed layout**
 
 Find the `{/* Tracker list */}` block. Replace the entire `<div style={S.list}>...</div>` with:
 
@@ -1039,7 +1041,7 @@ Find the `{/* Tracker list */}` block. Replace the entire `<div style={S.list}>.
 </div>
 ```
 
-- [ ] **Step 5.7: Add the `FeedList` subcomponent inside `SidebarPanel.tsx`**
+- [x] **Step 5.7: Add the `FeedList` subcomponent inside `SidebarPanel.tsx`**
 
 Near the other sub-component declarations at the top of the file (after `TrackerRow`, before `SidebarPanel`), add:
 
@@ -1196,7 +1198,7 @@ const FeedList = memo(function FeedList({
 
 Ensure `ViewMode` and `Locale` types are imported at the top of the file (check — they likely already are).
 
-- [ ] **Step 5.8: Add divider CSS**
+- [x] **Step 5.8: Add divider CSS**
 
 Append to `global.css`:
 
@@ -1222,7 +1224,7 @@ Append to `global.css`:
 }
 ```
 
-- [ ] **Step 5.9: Build + verify**
+- [x] **Step 5.9: Build + verify**
 
 Run: `npm run build 2>&1 | tail -10`
 
@@ -1233,7 +1235,7 @@ If there are TS errors about unused imports or props on the now-deleted blocks, 
 - `computeDomainCounts`, `getVisibleDomains` usage in the old domain-tabs block — deleted with the block
 - The `tab` and `tabCount` style functions in `S = { ... }` — delete
 
-- [ ] **Step 5.10: Commit**
+- [x] **Step 5.10: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/SidebarPanel.tsx src/styles/global.css
@@ -1255,13 +1257,13 @@ git commit -m "feat(home): rewrite SidebarPanel body around hero + feed
 
 **Files:** none (uses dev server + browser)
 
-- [ ] **Step 6.1: Start the dev server**
+- [x] **Step 6.1: Start the dev server**
 
 Run: `npm run dev`
 
 Wait for Astro to print the local URL (typically `http://localhost:4321/`).
 
-- [ ] **Step 6.2: Open the homepage at 1440×900**
+- [x] **Step 6.2: Open the homepage at 1440×900**
 
 Open `http://localhost:4321/`. Default sidebar state after PR #115: expanded (~440 px).
 
@@ -1274,13 +1276,13 @@ Open `http://localhost:4321/`. Default sidebar state after PR #115: expanded (~4
 - No tier chips, no colored left borders, no freshness dots on rows.
 - Tabs row shows OPS / GEO / DOMAIN as text with an underline under the active tab.
 
-- [ ] **Step 6.3: Click tabs — verify view transitions**
+- [x] **Step 6.3: Click tabs — verify view transitions**
 
 - Click `GEO`: hero remains at top; below it, the `GeoAccordion` renders with expandable region groups.
 - Click `DOMAIN`: hero remains at top; below it, rows are grouped by domain with small `CULTURE`, `CONFLICT`, etc. labels.
 - Click `OPS`: back to the divided layout.
 
-- [ ] **Step 6.4: Type in search — verify hero + tabs hide**
+- [x] **Step 6.4: Type in search — verify hero + tabs hide**
 
 Press `/` to focus search. Type `ir` (or any query).
 
@@ -1289,19 +1291,19 @@ Press `/` to focus search. Type `ir` (or any query).
 - Tabs remain visible (they're part of the chrome; the spec's "hide tabs during search" line was a design draft — keeping tabs visible is the pragmatic choice because filter still applies within the current tab). If you prefer hiding tabs during search, simply wrap the `<ViewModeToggle>` in `{!isSearching && (...)}`. **Your call in this step — pick one and proceed.**
 - Feed shows only matching rows.
 
-- [ ] **Step 6.5: Click the hero — verify navigation**
+- [x] **Step 6.5: Click the hero — verify navigation**
 
 Click anywhere on the hero card. It should set the hero's tracker as `activeTracker`, which causes the corresponding `TrackerRow` expanded view to appear inline in the list below. Then click "Open Dashboard →" in that expanded view — verify it navigates to `/mencho-cjng/` (or whatever tracker slug the hero picked).
 
-- [ ] **Step 6.6: Broadcast cycle — verify hero stays put**
+- [x] **Step 6.6: Broadcast cycle — verify hero stays put**
 
 Wait ~10 seconds. The lower-third on the globe should cycle through trackers. The LIVE pulse dot should move between feed rows (and the hero's LIVE badge should flash off/on when the hero tracker coincides with the broadcast-featured tracker). **The hero card itself must NOT change tracker** — that's the "static hero" contract from the spec.
 
-- [ ] **Step 6.7: Hover a row — verify follow/compare buttons appear**
+- [x] **Step 6.7: Hover a row — verify follow/compare buttons appear**
 
 Hover a feed row. The ☆ follow and ◇ compare buttons should fade in at the right edge. Click ☆ — the row moves to the "followed" section at the top (above the first divider).
 
-- [ ] **Step 6.8: Narrow viewport — 800×800**
+- [x] **Step 6.8: Narrow viewport — 800×800**
 
 Resize to 800×800.
 
@@ -1310,7 +1312,7 @@ Resize to 800×800.
 - Headline clamp is 2 lines instead of 3.
 - Feed rows remain readable.
 
-- [ ] **Step 6.9: Mobile viewport — 375×812**
+- [x] **Step 6.9: Mobile viewport — 375×812**
 
 Resize to 375×812.
 
@@ -1318,17 +1320,17 @@ Resize to 375×812.
 - `MobileStoryCarousel` and existing mobile tabs behavior unchanged.
 - No visual regressions.
 
-- [ ] **Step 6.10: Console check**
+- [x] **Step 6.10: Console check**
 
 DevTools console should be clean of errors related to these new components. Pre-existing THREE.Clock deprecation warnings and unrelated 500s can be ignored.
 
-- [ ] **Step 6.11: Run Vitest suite**
+- [x] **Step 6.11: Run Vitest suite**
 
 Run: `npm test -- --run 2>&1 | tail -10`
 
 Expected: all tests pass, including the 8 new `selectHeroTracker` tests. Pre-existing i18n translation test failures (accent assertions) are unrelated.
 
-- [ ] **Step 6.12: Final polish commit (if needed)**
+- [x] **Step 6.12: Final polish commit (if needed)**
 
 If steps 6.4's tabs-during-search decision went the "hide tabs" way, or step 6.5 revealed an ordering issue, commit a focused fix:
 
@@ -1343,12 +1345,12 @@ Skip if no tweaks required.
 
 ## Post-implementation checklist
 
-- [ ] `npm run build` passes
-- [ ] `npm test -- --run` passes (except pre-existing i18n failures on accented characters — unrelated)
-- [ ] All Task 6 manual checks pass
-- [ ] Commits are clean and incremental (5 feature commits + maybe 1 polish)
-- [ ] GEO view and mobile layout unchanged from user perspective
-- [ ] Lighthouse Performance score within ±3 points of main
+- [x] `npm run build` passes
+- [x] `npm test -- --run` passes (except pre-existing i18n failures on accented characters — unrelated)
+- [x] All Task 6 manual checks pass
+- [x] Commits are clean and incremental (5 feature commits + maybe 1 polish)
+- [x] GEO view and mobile layout unchanged from user perspective
+- [x] Lighthouse Performance score within ±3 points of main
 
 ## Rollback plan
 

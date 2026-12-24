@@ -1,5 +1,7 @@
 # Onboarding Redesign Implementation Plan
 
+> **Status (2026-12-24):** done in #122 (2026-04-25). The tour is live; since plan 1.5 (December 2026) it opens only when asked for.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the existing single-toast welcome with a 6-step desktop guided tour and a 3-step mobile bottom-sheet intro, both backed by versioned localStorage keys, replayable from the `?` shortcuts panel.
@@ -47,7 +49,7 @@
 - Modify: `src/lib/onboarding.ts`
 - Create: `src/lib/onboarding.test.ts`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `src/lib/onboarding.test.ts`:
 
@@ -126,12 +128,12 @@ describe('onboarding tour persistence', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests, verify they fail**
+- [x] **Step 2: Run tests, verify they fail**
 
 Run: `npx vitest run src/lib/onboarding.test.ts`
 Expected: FAIL — symbols `getTourState`, `markTourComplete`, etc. are not exported yet.
 
-- [ ] **Step 3: Add the persistence implementation to `src/lib/onboarding.ts`**
+- [x] **Step 3: Add the persistence implementation to `src/lib/onboarding.ts`**
 
 Append the following at the bottom of the existing `src/lib/onboarding.ts` (do not delete the existing `COACH_HINTS` API — it stays for post-tour micro-discovery hints):
 
@@ -234,7 +236,7 @@ export function __resetMigrationForTests(): void {
 }
 ```
 
-- [ ] **Step 4: Adjust the test file to call `__resetMigrationForTests` in `beforeEach`**
+- [x] **Step 4: Adjust the test file to call `__resetMigrationForTests` in `beforeEach`**
 
 Edit `src/lib/onboarding.test.ts` — add the import and call:
 
@@ -258,12 +260,12 @@ describe('onboarding tour persistence', () => {
 });
 ```
 
-- [ ] **Step 5: Run tests, verify they pass**
+- [x] **Step 5: Run tests, verify they pass**
 
 Run: `npx vitest run src/lib/onboarding.test.ts`
 Expected: 8 tests pass.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/lib/onboarding.ts src/lib/onboarding.test.ts
@@ -278,7 +280,7 @@ git commit -m "feat(onboarding): add tour persistence with legacy migration"
 - Create: `src/lib/onboarding-steps.ts`
 - Create: `src/lib/onboarding-steps.test.ts`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `src/lib/onboarding-steps.test.ts`:
 
@@ -329,12 +331,12 @@ describe('onboarding step configs', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests, verify they fail**
+- [x] **Step 2: Run tests, verify they fail**
 
 Run: `npx vitest run src/lib/onboarding-steps.test.ts`
 Expected: FAIL — module does not exist.
 
-- [ ] **Step 3: Create the step config**
+- [x] **Step 3: Create the step config**
 
 Create `src/lib/onboarding-steps.ts`:
 
@@ -365,12 +367,12 @@ export const MOBILE_STEPS: OnboardingStep[] = [
 ];
 ```
 
-- [ ] **Step 4: Run tests, verify they pass**
+- [x] **Step 4: Run tests, verify they pass**
 
 Run: `npx vitest run src/lib/onboarding-steps.test.ts`
 Expected: 5 tests pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/onboarding-steps.ts src/lib/onboarding-steps.test.ts
@@ -386,7 +388,7 @@ git commit -m "feat(onboarding): add desktop + mobile step config"
 
 The file uses a `const en = {...}` object as the source of truth, then `type TranslationKeys = Record<keyof typeof en, string>` for `es`, `fr`, `pt`. Adding a key to `en` requires adding it to the other three or TypeScript will fail to compile.
 
-- [ ] **Step 1: Add tour keys to the `en` block**
+- [x] **Step 1: Add tour keys to the `en` block**
 
 Find the existing `// Welcome overlay` section in `src/i18n/translations.ts` (around line 103). Insert the following block right after the existing `welcome.*` keys (do not delete those — they may still be referenced by the dead `WelcomeOverlay.tsx` until Task 9 removes it):
 
@@ -430,7 +432,7 @@ Find the existing `// Welcome overlay` section in `src/i18n/translations.ts` (ar
   'tour.mobile.dive.body': 'Tap any story to open the full tracker.',
 ```
 
-- [ ] **Step 2: Add the same keys to the `es` block**
+- [x] **Step 2: Add the same keys to the `es` block**
 
 Find `const es: TranslationKeys = {` (around line 558). After the welcome keys, add:
 
@@ -474,7 +476,7 @@ Find `const es: TranslationKeys = {` (around line 558). After the welcome keys, 
   'tour.mobile.dive.body': 'Toca cualquier historia para abrir el tracker completo.',
 ```
 
-- [ ] **Step 3: Add the same keys to the `fr` block**
+- [x] **Step 3: Add the same keys to the `fr` block**
 
 Find `const fr: TranslationKeys = {` (around line 1082). After the welcome keys, add:
 
@@ -518,7 +520,7 @@ Find `const fr: TranslationKeys = {` (around line 1082). After the welcome keys,
   'tour.mobile.dive.body': 'Touchez n\'importe quelle story pour ouvrir le tracker complet.',
 ```
 
-- [ ] **Step 4: Add the same keys to the `pt` block**
+- [x] **Step 4: Add the same keys to the `pt` block**
 
 Find `const pt: TranslationKeys = {` (around line 1606). After the welcome keys, add:
 
@@ -562,12 +564,12 @@ Find `const pt: TranslationKeys = {` (around line 1606). After the welcome keys,
   'tour.mobile.dive.body': 'Toque em qualquer história para abrir o tracker completo.',
 ```
 
-- [ ] **Step 5: Type-check**
+- [x] **Step 5: Type-check**
 
 Run: `npx tsc --noEmit`
 Expected: 0 errors. (If any locale block is missing a key, TypeScript will fail with `Property 'tour.X' is missing in type ...`.)
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/i18n/translations.ts
@@ -585,7 +587,7 @@ git commit -m "feat(onboarding): add tour translation keys for en/es/fr/pt"
 
 These IDs let `SpotlightStep` find anchors via `document.querySelector('#tour-globe')`.
 
-- [ ] **Step 1: Add `id="tour-globe"` to the globe wrapper**
+- [x] **Step 1: Add `id="tour-globe"` to the globe wrapper**
 
 In `src/components/islands/CommandCenter/CommandCenter.tsx`, find the existing `<div className="cc-globe" ...>` block (around line 563):
 
@@ -599,7 +601,7 @@ Change to:
 <div id="tour-globe" className="cc-globe" style={{...}}
 ```
 
-- [ ] **Step 2: Add `id="tour-sidebar"` to the sidebar nav**
+- [x] **Step 2: Add `id="tour-sidebar"` to the sidebar nav**
 
 In `src/components/islands/CommandCenter/CommandCenter.tsx`, find the existing `<nav className="cc-sidebar" ...>` block (around line 690):
 
@@ -613,7 +615,7 @@ Change to:
 <nav id="tour-sidebar" className="cc-sidebar" style={sidebarStyle} aria-label="Tracker directory">
 ```
 
-- [ ] **Step 3: Add `id="tour-ticker"` to the broadcast LIVE badge**
+- [x] **Step 3: Add `id="tour-ticker"` to the broadcast LIVE badge**
 
 `BroadcastOverlay` returns a React fragment (`<>…</>`) at line 233 — it has multiple absolute-positioned children, not a single root, so wrapping in a div would break layout. The most prominent always-visible broadcast element is the `broadcast-live-badge` div at line 240. Add the id there:
 
@@ -629,7 +631,7 @@ Change to:
 
 This means the step 4 spotlight highlights the LIVE badge when broadcast is on. If the user has broadcast turned off, the anchor is missing → SpotlightStep falls back to a centered modal (already-implemented degraded path). Acceptable for v1.
 
-- [ ] **Step 4: Smoke check the anchors render**
+- [x] **Step 4: Smoke check the anchors render**
 
 Run: `npm run dev`
 Open the homepage in a browser. In DevTools console, run:
@@ -644,7 +646,7 @@ Expected: all three log `true`. (`#tour-ticker` only when broadcast mode is on; 
 
 Stop the dev server.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/CommandCenter.tsx \
@@ -659,7 +661,7 @@ git commit -m "feat(onboarding): add tour anchor ids to globe, sidebar, ticker"
 **Files:**
 - Create: `src/components/islands/Onboarding/SpotlightStep.tsx`
 
-- [ ] **Step 1: Create the file**
+- [x] **Step 1: Create the file**
 
 ```tsx
 import { useEffect, useRef, useState, useCallback, useLayoutEffect } from 'react';
@@ -925,12 +927,12 @@ const styles: Record<string, React.CSSProperties> = {
 };
 ```
 
-- [ ] **Step 2: Type-check**
+- [x] **Step 2: Type-check**
 
 Run: `npx tsc --noEmit`
 Expected: 0 errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/Onboarding/SpotlightStep.tsx
@@ -944,7 +946,7 @@ git commit -m "feat(onboarding): add SpotlightStep primitive (svg-mask + tooltip
 **Files:**
 - Create: `src/components/islands/Onboarding/HeroStep.tsx`
 
-- [ ] **Step 1: Create the file**
+- [x] **Step 1: Create the file**
 
 ```tsx
 import { useEffect, useRef } from 'react';
@@ -1174,12 +1176,12 @@ const styles: Record<string, React.CSSProperties> = {
 };
 ```
 
-- [ ] **Step 2: Type-check**
+- [x] **Step 2: Type-check**
 
 Run: `npx tsc --noEmit`
 Expected: 0 errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/Onboarding/HeroStep.tsx
@@ -1193,7 +1195,7 @@ git commit -m "feat(onboarding): add HeroStep primitive (intro/tiers/closing/mob
 **Files:**
 - Create: `src/components/islands/Onboarding/OnboardingTour.tsx`
 
-- [ ] **Step 1: Create the file**
+- [x] **Step 1: Create the file**
 
 ```tsx
 import { useEffect, useState, useCallback } from 'react';
@@ -1335,12 +1337,12 @@ const toastStyles: React.CSSProperties = {
 };
 ```
 
-- [ ] **Step 2: Type-check**
+- [x] **Step 2: Type-check**
 
 Run: `npx tsc --noEmit`
 Expected: 0 errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/Onboarding/OnboardingTour.tsx
@@ -1354,7 +1356,7 @@ git commit -m "feat(onboarding): add desktop OnboardingTour controller"
 **Files:**
 - Create: `src/components/islands/Onboarding/MobileOnboarding.tsx`
 
-- [ ] **Step 1: Create the file**
+- [x] **Step 1: Create the file**
 
 ```tsx
 import { useEffect, useState, useCallback } from 'react';
@@ -1457,12 +1459,12 @@ const toastStyles: React.CSSProperties = {
 };
 ```
 
-- [ ] **Step 2: Type-check**
+- [x] **Step 2: Type-check**
 
 Run: `npx tsc --noEmit`
 Expected: 0 errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/Onboarding/MobileOnboarding.tsx
@@ -1477,7 +1479,7 @@ git commit -m "feat(onboarding): add MobileOnboarding controller (3-step bottom-
 - Modify: `src/components/islands/CommandCenter/CommandCenter.tsx`
 - Delete: `src/components/islands/CommandCenter/WelcomeOverlay.tsx`
 
-- [ ] **Step 1: Add the OnboardingTour import**
+- [x] **Step 1: Add the OnboardingTour import**
 
 In `src/components/islands/CommandCenter/CommandCenter.tsx`, after the existing onboarding import:
 
@@ -1494,7 +1496,7 @@ import OnboardingTour, { TOUR_REPLAY_EVENT } from '../../Onboarding/OnboardingTo
 
 (Note the relative path: from `src/components/islands/CommandCenter/` up two to `src/components/`.)
 
-- [ ] **Step 2: Remove the inline welcome-toast state and effect**
+- [x] **Step 2: Remove the inline welcome-toast state and effect**
 
 Find and delete these blocks in `CommandCenter.tsx`:
 
@@ -1519,7 +1521,7 @@ Find and delete these blocks in `CommandCenter.tsx`:
 
 (Removal of the legacy `watchboard-welcomed` flag is intentional — Task 1's migration handles existing users.)
 
-- [ ] **Step 3: Add a "Replay tour" affordance to the `?` help panel**
+- [x] **Step 3: Add a "Replay tour" affordance to the `?` help panel**
 
 Add an import for `getTourState` to the existing onboarding import line:
 
@@ -1591,7 +1593,7 @@ Then add the corresponding style entries to the `styles` object at the bottom of
   } as React.CSSProperties,
 ```
 
-- [ ] **Step 4: Mount the OnboardingTour island**
+- [x] **Step 4: Mount the OnboardingTour island**
 
 Just before the closing `</div>` of the root `command-center-root` container (right after the `{coachHint && !isMobile && (...)}` block, around line 876), add:
 
@@ -1601,13 +1603,13 @@ Just before the closing `</div>` of the root `command-center-root` container (ri
 
 (Mobile mounts its own tour from MobileStoryCarousel — see Task 10.)
 
-- [ ] **Step 5: Delete the dead WelcomeOverlay file**
+- [x] **Step 5: Delete the dead WelcomeOverlay file**
 
 ```bash
 git rm src/components/islands/CommandCenter/WelcomeOverlay.tsx
 ```
 
-- [ ] **Step 6: Type-check + build**
+- [x] **Step 6: Type-check + build**
 
 ```bash
 npx tsc --noEmit
@@ -1616,7 +1618,7 @@ npm run build
 
 Expected: both succeed. (`npm run build` is the final correctness gate before any UI testing.)
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/CommandCenter.tsx
@@ -1632,7 +1634,7 @@ git commit -m "feat(onboarding): mount desktop tour, remove legacy welcome toast
 
 The mobile carousel has no settings menu. The simplest, lowest-disruption replay surface is a tiny "↻" button placed in the top-right of the story circles row. Tapping it dispatches the mobile-replay event.
 
-- [ ] **Step 1: Add imports**
+- [x] **Step 1: Add imports**
 
 At the top of `src/components/islands/CommandCenter/MobileStoryCarousel.tsx`, add:
 
@@ -1641,7 +1643,7 @@ import { resetTour } from '../../../lib/onboarding';
 import MobileOnboarding, { MOBILE_TOUR_REPLAY_EVENT } from '../../Onboarding/MobileOnboarding';
 ```
 
-- [ ] **Step 2: Mount `<MobileOnboarding />` and add the replay button inside the returned JSX**
+- [x] **Step 2: Mount `<MobileOnboarding />` and add the replay button inside the returned JSX**
 
 Find the `return (` block (around line 130) that begins:
 
@@ -1688,7 +1690,7 @@ return (
     <div className="story-circles" ref={circlesRef}>
 ```
 
-- [ ] **Step 3: Type-check + build**
+- [x] **Step 3: Type-check + build**
 
 ```bash
 npx tsc --noEmit
@@ -1697,7 +1699,7 @@ npm run build
 
 Expected: both succeed.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/MobileStoryCarousel.tsx
@@ -1712,7 +1714,7 @@ git commit -m "feat(onboarding): mount mobile tour + add replay-intro affordance
 
 This task validates the full feature against the spec's manual smoke checklist. Do not skip — the previous tasks have unit coverage for the pure modules but no automated coverage for the React components.
 
-- [ ] **Step 1: Build and start preview**
+- [x] **Step 1: Build and start preview**
 
 ```bash
 npm run build
@@ -1721,7 +1723,7 @@ npm run preview
 
 Open the preview URL in Chrome.
 
-- [ ] **Step 2: Run smoke test 1 — fresh-visit auto-launch**
+- [x] **Step 2: Run smoke test 1 — fresh-visit auto-launch**
 
 In a Chrome window with cleared site data (DevTools → Application → Storage → Clear site data):
 
@@ -1735,7 +1737,7 @@ In a Chrome window with cleared site data (DevTools → Application → Storage 
 
 If any step fails, file a failure note and STOP — do not proceed.
 
-- [ ] **Step 3: Run smoke test 2 — replay**
+- [x] **Step 3: Run smoke test 2 — replay**
 
 1. Press `?` on the keyboard. The help panel opens.
 2. **Expect:** at the top of the panel, a "New here? ▶ Replay tour" row is visible.
@@ -1744,13 +1746,13 @@ If any step fails, file a failure note and STOP — do not proceed.
 5. Walk through to completion.
 6. **Expect:** NO toast on this completion (it's a replay).
 
-- [ ] **Step 4: Run smoke test 3 — spotlight follows resize**
+- [x] **Step 4: Run smoke test 3 — spotlight follows resize**
 
 1. Trigger the tour replay again (steps 1–3 above), advance to step 2 (globe).
 2. Resize the browser window narrower then wider.
 3. **Expect:** the spotlight rect smoothly tracks the globe bounding box.
 
-- [ ] **Step 5: Run smoke test 4 — mobile tour, separate key**
+- [x] **Step 5: Run smoke test 4 — mobile tour, separate key**
 
 1. Open Chrome DevTools, switch to a mobile viewport (e.g. iPhone 14).
 2. Clear site data again.
@@ -1759,21 +1761,21 @@ If any step fails, file a failure note and STOP — do not proceed.
 5. After completion, switch back to desktop viewport and reload.
 6. **Expect:** the desktop tour DOES auto-launch (mobile completion did not satisfy the desktop key).
 
-- [ ] **Step 6: Run smoke test 5 — locale rendering**
+- [x] **Step 6: Run smoke test 5 — locale rendering**
 
 1. Replay the tour.
 2. Change the language via the language toggle (🌐 in the nav).
 3. Replay the tour again.
 4. **Expect:** copy renders in the selected locale (es / fr / pt).
 
-- [ ] **Step 7: Run smoke test 6 — legacy migration**
+- [x] **Step 7: Run smoke test 6 — legacy migration**
 
 1. Open the homepage in a fresh browser.
 2. In DevTools console, run: `localStorage.setItem('watchboard-welcomed', '1')`.
 3. Reload.
 4. **Expect:** the tour does NOT auto-launch. The legacy key is gone (`localStorage.getItem('watchboard-welcomed')` is `null`). Both new keys exist with `completed: true`.
 
-- [ ] **Step 8: Final build + unit-test gate**
+- [x] **Step 8: Final build + unit-test gate**
 
 ```bash
 npx vitest run
@@ -1782,7 +1784,7 @@ npm run build
 
 Expected: all unit tests pass, build succeeds.
 
-- [ ] **Step 9: Commit a smoke-test summary (optional but recommended)**
+- [x] **Step 9: Commit a smoke-test summary (optional but recommended)**
 
 If any smoke step revealed a follow-up issue and was fixed inline, ensure those fixes are committed. Otherwise, this task produces no commit; the previous task commits represent the feature.
 

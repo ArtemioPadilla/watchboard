@@ -1,5 +1,7 @@
 # Hourly Breaking News Pipeline Implementation Plan
 
+> **Status (2026-12-24):** done, then redesigned ([2026-04-27 plan](2026-04-27-breaking-news-pipeline-redesign.md), ADR-0004, ADR-0005). `hourly-scan.yml` is live; Task 5's direct X poster (`hourly-post.ts`) was built and later removed.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build an hourly workflow that detects breaking news via RSS/GDELT, triages with AI, updates tracker data, posts to X immediately, and auto-creates new trackers for out-of-scope events.
@@ -40,7 +42,7 @@
 **Files:**
 - Modify: `src/lib/tracker-config.ts:65-78`
 
-- [ ] **Step 1: Add rssFeeds field to AiConfigSchema**
+- [x] **Step 1: Add rssFeeds field to AiConfigSchema**
 
 In `src/lib/tracker-config.ts`, the `AiConfigSchema` at line 65 currently ends with `backfillTargets`. Add `rssFeeds`:
 
@@ -62,12 +64,12 @@ const AiConfigSchema = z.object({
 });
 ```
 
-- [ ] **Step 2: Verify build still passes**
+- [x] **Step 2: Verify build still passes**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds (optional field, no existing tracker.json breaks)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/lib/tracker-config.ts
@@ -82,7 +84,7 @@ git commit -m "feat(config): add optional rssFeeds to AiConfigSchema"
 - Create: `scripts/hourly-types.ts`
 - Create: `tests/hourly-types.test.ts`
 
-- [ ] **Step 1: Write tests for state I/O and manifest operations**
+- [x] **Step 1: Write tests for state I/O and manifest operations**
 
 Create `tests/hourly-types.test.ts`:
 
@@ -166,12 +168,12 @@ describe('hourly-types', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `npx vitest run tests/hourly-types.test.ts 2>&1 | tail -20`
 Expected: FAIL — module not found
 
-- [ ] **Step 3: Implement hourly-types.ts**
+- [x] **Step 3: Implement hourly-types.ts**
 
 Create `scripts/hourly-types.ts`:
 
@@ -338,12 +340,12 @@ export function normalizeCandidate(
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `npx vitest run tests/hourly-types.test.ts 2>&1 | tail -30`
 Expected: All 4 tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/hourly-types.ts tests/hourly-types.test.ts
@@ -358,7 +360,7 @@ git commit -m "feat(hourly): add types, state I/O, and manifest utilities"
 - Create: `scripts/hourly-scan.ts`
 - Create: `tests/hourly-scan.test.ts`
 
-- [ ] **Step 1: Write tests for keyword matching and URL dedup**
+- [x] **Step 1: Write tests for keyword matching and URL dedup**
 
 Create `tests/hourly-scan.test.ts`:
 
@@ -452,12 +454,12 @@ describe('hourly-scan', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `npx vitest run tests/hourly-scan.test.ts 2>&1 | tail -20`
 Expected: FAIL — module not found
 
-- [ ] **Step 3: Implement hourly-scan.ts**
+- [x] **Step 3: Implement hourly-scan.ts**
 
 Create `scripts/hourly-scan.ts`:
 
@@ -750,12 +752,12 @@ if (process.argv[1]?.endsWith('hourly-scan.ts') || process.argv[1]?.endsWith('ho
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `npx vitest run tests/hourly-scan.test.ts 2>&1 | tail -30`
 Expected: All 6 tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/hourly-scan.ts tests/hourly-scan.test.ts
@@ -770,7 +772,7 @@ git commit -m "feat(hourly): add RSS/GDELT polling with keyword matching and URL
 - Create: `scripts/hourly-triage.ts`
 - Create: `tests/hourly-triage.test.ts`
 
-- [ ] **Step 1: Write tests for prompt building and response parsing**
+- [x] **Step 1: Write tests for prompt building and response parsing**
 
 Create `tests/hourly-triage.test.ts`:
 
@@ -848,12 +850,12 @@ describe('hourly-triage', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `npx vitest run tests/hourly-triage.test.ts 2>&1 | tail -20`
 Expected: FAIL — module not found
 
-- [ ] **Step 3: Implement hourly-triage.ts**
+- [x] **Step 3: Implement hourly-triage.ts**
 
 Create `scripts/hourly-triage.ts`:
 
@@ -1074,12 +1076,12 @@ if (process.argv[1]?.endsWith('hourly-triage.ts') || process.argv[1]?.endsWith('
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `npx vitest run tests/hourly-triage.test.ts 2>&1 | tail -30`
 Expected: All 5 tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/hourly-triage.ts tests/hourly-triage.test.ts
@@ -1093,7 +1095,7 @@ git commit -m "feat(hourly): add AI triage prompt builder and action plan assemb
 **Files:**
 - Create: `scripts/hourly-post.ts`
 
-- [ ] **Step 1: Implement hourly-post.ts**
+- [x] **Step 1: Implement hourly-post.ts**
 
 Create `scripts/hourly-post.ts` (reuses pattern from `scripts/post-social-queue.ts:17-61`):
 
@@ -1279,12 +1281,12 @@ export async function postNewTracker(
 }
 ```
 
-- [ ] **Step 2: Verify module compiles**
+- [x] **Step 2: Verify module compiles**
 
 Run: `npx tsx --eval "import './scripts/hourly-post.js'" 2>&1`
 Expected: No errors (module loads without executing)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add scripts/hourly-post.ts
@@ -1300,7 +1302,7 @@ git commit -m "feat(hourly): add direct X posting for breaking news"
 - Create: `public/_hourly/today-updates.json`
 - Modify: `social-config.json`
 
-- [ ] **Step 1: Create _hourly directory and initial files**
+- [x] **Step 1: Create _hourly directory and initial files**
 
 Create `public/_hourly/state.json`:
 
@@ -1320,7 +1322,7 @@ Create `public/_hourly/today-updates.json`:
 }
 ```
 
-- [ ] **Step 2: Add hourly cost category to social-config.json**
+- [x] **Step 2: Add hourly cost category to social-config.json**
 
 In `social-config.json`, add a `hourlyCosts` key after the existing `apiCosts`:
 
@@ -1331,7 +1333,7 @@ In `social-config.json`, add a `hourlyCosts` key after the existing `apiCosts`:
 },
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add public/_hourly/state.json public/_hourly/today-updates.json social-config.json
@@ -1345,7 +1347,7 @@ git commit -m "feat(hourly): bootstrap state files and update social config"
 **Files:**
 - Create: `.github/workflows/hourly-scan.yml`
 
-- [ ] **Step 1: Create the workflow**
+- [x] **Step 1: Create the workflow**
 
 Create `.github/workflows/hourly-scan.yml`:
 
@@ -1712,7 +1714,7 @@ jobs:
           fi
 ```
 
-- [ ] **Step 2: Validate YAML syntax**
+- [x] **Step 2: Validate YAML syntax**
 
 Run: `node -e "const yaml = require('yaml'); yaml.parse(require('fs').readFileSync('.github/workflows/hourly-scan.yml','utf8')); console.log('Valid YAML')" 2>&1`
 
@@ -1720,7 +1722,7 @@ If `yaml` not available: `npx yaml-lint .github/workflows/hourly-scan.yml` or ju
 
 Expected: No errors
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .github/workflows/hourly-scan.yml
@@ -1734,7 +1736,7 @@ git commit -m "feat(hourly): add hourly-scan workflow with scan + act jobs"
 **Files:**
 - Modify: `.github/workflows/update-data.yml`
 
-- [ ] **Step 1: Add hourly manifest reading to the resolve phase**
+- [x] **Step 1: Add hourly manifest reading to the resolve phase**
 
 In `update-data.yml`, in the resolve job after the eligible trackers step (around line 114), add a new step:
 
@@ -1766,7 +1768,7 @@ In `update-data.yml`, in the resolve job after the eligible trackers step (aroun
           fi
 ```
 
-- [ ] **Step 2: Inject hourly context into the update job prompt**
+- [x] **Step 2: Inject hourly context into the update job prompt**
 
 In the update job, in the step that builds the Claude Code prompt (around line 188 where sibling context is injected), add the hourly dedup block. Find the prompt section and add after the sibling context:
 
@@ -1776,7 +1778,7 @@ In the update job, in the step that builds the Claude Code prompt (around line 1
             If sections listed were already updated hourly, focus your effort on OTHER sections not listed.
 ```
 
-- [ ] **Step 3: Add manifest cleanup to finalize phase**
+- [x] **Step 3: Add manifest cleanup to finalize phase**
 
 In the finalize job, after the metrics commit step (around line 795), add:
 
@@ -1790,7 +1792,7 @@ In the finalize job, after the metrics commit step (around line 795), add:
           fi
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add .github/workflows/update-data.yml
@@ -1806,7 +1808,7 @@ git commit -m "feat(hourly): integrate hourly manifest dedup into nightly pipeli
 - Modify: `trackers/gaza-war/tracker.json`
 - Modify: `trackers/ukraine-war/tracker.json`
 
-- [ ] **Step 1: Add rssFeeds to iran-conflict**
+- [x] **Step 1: Add rssFeeds to iran-conflict**
 
 In `trackers/iran-conflict/tracker.json`, inside the `ai` object, add after `backfillTargets`:
 
@@ -1817,7 +1819,7 @@ In `trackers/iran-conflict/tracker.json`, inside the `ai` object, add after `bac
 ]
 ```
 
-- [ ] **Step 2: Add rssFeeds to gaza-war**
+- [x] **Step 2: Add rssFeeds to gaza-war**
 
 In `trackers/gaza-war/tracker.json`, inside the `ai` object, add after `backfillTargets`:
 
@@ -1828,7 +1830,7 @@ In `trackers/gaza-war/tracker.json`, inside the `ai` object, add after `backfill
 ]
 ```
 
-- [ ] **Step 3: Add rssFeeds to ukraine-war**
+- [x] **Step 3: Add rssFeeds to ukraine-war**
 
 In `trackers/ukraine-war/tracker.json`, inside the `ai` object, add after `backfillTargets`:
 
@@ -1838,12 +1840,12 @@ In `trackers/ukraine-war/tracker.json`, inside the `ai` object, add after `backf
 ]
 ```
 
-- [ ] **Step 4: Verify build passes**
+- [x] **Step 4: Verify build passes**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds (rssFeeds is optional, valid URL arrays)
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add trackers/iran-conflict/tracker.json trackers/gaza-war/tracker.json trackers/ukraine-war/tracker.json
@@ -1856,31 +1858,31 @@ git commit -m "feat(hourly): add RSS feeds to key conflict trackers"
 
 **Files:** None (verification only)
 
-- [ ] **Step 1: Run all hourly tests**
+- [x] **Step 1: Run all hourly tests**
 
 Run: `npx vitest run tests/hourly-*.test.ts 2>&1`
 Expected: All tests PASS
 
-- [ ] **Step 2: Verify build passes with all changes**
+- [x] **Step 2: Verify build passes with all changes**
 
 Run: `npm run build 2>&1 | tail -30`
 Expected: Build succeeds
 
-- [ ] **Step 3: Verify workflow YAML is valid**
+- [x] **Step 3: Verify workflow YAML is valid**
 
 Run: `python3 -c "import yaml; yaml.safe_load(open('.github/workflows/hourly-scan.yml')); print('Valid')" 2>&1`
 Expected: "Valid"
 
-- [ ] **Step 4: Dry-run the scan script locally (will fail on GDELT network call, but verifies imports)**
+- [x] **Step 4: Dry-run the scan script locally (will fail on GDELT network call, but verifies imports)**
 
 Run: `npx tsx -e "import { extractKeywords, matchTrackerByKeywords, dedup, parseRssFeed } from './scripts/hourly-scan.js'; console.log('All exports OK')" 2>&1`
 Expected: "All exports OK"
 
-- [ ] **Step 5: Verify hourly-types exports**
+- [x] **Step 5: Verify hourly-types exports**
 
 Run: `npx tsx -e "import { loadState, loadManifest, saveState, saveManifest, PATHS } from './scripts/hourly-types.js'; console.log('Paths:', Object.keys(PATHS).join(', '))" 2>&1`
 Expected: Lists all path keys
 
-- [ ] **Step 6: Final commit with any fixups**
+- [x] **Step 6: Final commit with any fixups**
 
 Only if previous steps revealed issues. Otherwise, skip.

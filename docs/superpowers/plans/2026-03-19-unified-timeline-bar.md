@@ -1,5 +1,7 @@
 # UnifiedTimelineBar Implementation Plan (Phase 1)
 
+> **Status (2026-12-24):** done. `UnifiedTimelineBar.tsx` and `timeline-bar-utils.ts` are what the 2D map and the globe use today.
+
 > **For agentic workers:** REQUIRED: Use superpowers:subagent-driven-development (if subagents available) or superpowers:executing-plans to implement this plan. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the 2D `TimelineSlider.tsx` (218 lines) and 3D `CesiumTimelineBar.tsx` (684 lines) with a single shared `UnifiedTimelineBar` component, giving the 2D map zoom levels, always-visible intra-day timeline, minimap, and clocks.
@@ -35,7 +37,7 @@
 **Files:**
 - Create: `src/lib/timeline-bar-utils.ts`
 
-- [ ] **Step 1: Create the shared utils file**
+- [x] **Step 1: Create the shared utils file**
 
 Extract all duplicated pure functions from `CesiumTimelineBar.tsx` (lines 7-104, 128-210) and `TimelineSlider.tsx` (lines 28-69). These are identical or near-identical between both files.
 
@@ -185,12 +187,12 @@ export const SPEEDS_3D = [
 ];
 ```
 
-- [ ] **Step 2: Verify the file compiles**
+- [x] **Step 2: Verify the file compiles**
 
 Run: `npx tsc --noEmit src/lib/timeline-bar-utils.ts 2>&1 | head -20`
 Expected: No errors (or Astro project-level check: `npm run build` later)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/lib/timeline-bar-utils.ts
@@ -206,7 +208,7 @@ git commit -m "refactor: extract shared timeline-bar-utils from 2D and 3D timeli
 
 This task merges `TimelineSlider.tsx` (218 lines) and `CesiumTimelineBar.tsx` (684 lines) into one component. The source of truth for the render logic is the existing `CesiumTimelineBar.tsx` (the richer component), with additions from `TimelineSlider.tsx` (prev/next event buttons, persist toggle).
 
-- [ ] **Step 1: Create UnifiedTimelineBar.tsx**
+- [x] **Step 1: Create UnifiedTimelineBar.tsx**
 
 The component structure:
 1. **Props**: Discriminated union on `context: '2d' | '3d'`
@@ -297,12 +299,12 @@ Key modifications to the merge:
 7. Remove the `zoomLevel !== 'day' && hasIntradayEvents` conditional — always render intra-day row below the day slider
 8. When `zoomLevel === 'day'`, show ONLY the intra-day row (existing behavior). Otherwise, show day slider THEN intra-day row below it (new: always visible).
 
-- [ ] **Step 2: Verify the file compiles**
+- [x] **Step 2: Verify the file compiles**
 
 Run: `npx tsc --noEmit 2>&1 | head -20`
 Expected: No errors
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/UnifiedTimelineBar.tsx
@@ -316,7 +318,7 @@ git commit -m "feat: create UnifiedTimelineBar merging 2D and 3D timeline compon
 **Files:**
 - Create: `src/styles/unified-timeline.css`
 
-- [ ] **Step 1: Create the unified CSS file**
+- [x] **Step 1: Create the unified CSS file**
 
 Consolidate all timeline styles from `global.css` (`map-tl-*` classes) and `globe.css` (`globe-tl-*` classes) into `utl-*` namespace. The globe CSS is the superset — use it as the base and add 2D-specific overrides.
 
@@ -386,7 +388,7 @@ Context-specific overrides at the top of the file:
 
 Copy all `globe-tl-*` rule bodies from `src/styles/globe.css` (lines 562-1000), renaming classes to `utl-*`. Add the `utl-persist` button styles from `map-tl-persist` in `global.css`.
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/styles/unified-timeline.css
@@ -402,7 +404,7 @@ git commit -m "feat: create unified-timeline.css with utl-* namespace"
 **Files:**
 - Modify: `src/components/islands/IntelMap.tsx`
 
-- [ ] **Step 1: Replace TimelineSlider import and usage**
+- [x] **Step 1: Replace TimelineSlider import and usage**
 
 In `src/components/islands/IntelMap.tsx`:
 
@@ -437,12 +439,12 @@ In `src/components/islands/IntelMap.tsx`:
 
 3. Remove the `map-stats-overlay` div (lines 232-248) since stats are now in the timeline bar.
 
-- [ ] **Step 2: Verify 2D dashboard builds**
+- [x] **Step 2: Verify 2D dashboard builds**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds, no type errors
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/IntelMap.tsx
@@ -456,7 +458,7 @@ git commit -m "feat: wire UnifiedTimelineBar into 2D IntelMap"
 **Files:**
 - Modify: `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`
 
-- [ ] **Step 1: Replace CesiumTimelineBar import and usage**
+- [x] **Step 1: Replace CesiumTimelineBar import and usage**
 
 In `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`:
 
@@ -496,12 +498,12 @@ In `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`:
 
 3. Keep the existing `zoomLevel` state in CesiumGlobe.tsx — do NOT remove it. The `TimelineZoomLevel` type import (line 28) changes from `'./CesiumTimelineBar'` to `'../../../lib/timeline-bar-utils'`. There is no `StatsData` import to change — CesiumGlobe constructs stats via structural typing.
 
-- [ ] **Step 2: Verify 3D globe builds**
+- [x] **Step 2: Verify 3D globe builds**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds, no type errors
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx
@@ -516,14 +518,14 @@ git commit -m "feat: wire UnifiedTimelineBar into 3D CesiumGlobe"
 - Modify: `src/styles/global.css`
 - Modify: `src/styles/globe.css`
 
-- [ ] **Step 1: Add @import to global.css**
+- [x] **Step 1: Add @import to global.css**
 
 At the top of `src/styles/global.css` (after any existing imports), add:
 ```css
 @import './unified-timeline.css';
 ```
 
-- [ ] **Step 2: Add @import to globe.css**
+- [x] **Step 2: Add @import to globe.css**
 
 At the top of `src/styles/globe.css` (after any existing imports), add:
 ```css
@@ -532,12 +534,12 @@ At the top of `src/styles/globe.css` (after any existing imports), add:
 
 Both `globe.css` and `unified-timeline.css` live in `src/styles/`, so the path is `./`.
 
-- [ ] **Step 3: Build and verify both pages render**
+- [x] **Step 3: Build and verify both pages render**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/styles/global.css src/styles/globe.css
@@ -554,14 +556,14 @@ git commit -m "feat: import unified-timeline.css in both page stylesheets"
 - Modify: `src/styles/global.css` (remove `map-tl-*` rules)
 - Modify: `src/styles/globe.css` (remove `globe-tl-*` rules)
 
-- [ ] **Step 1: Delete old component files**
+- [x] **Step 1: Delete old component files**
 
 ```bash
 rm src/components/islands/TimelineSlider.tsx
 rm src/components/islands/CesiumGlobe/CesiumTimelineBar.tsx
 ```
 
-- [ ] **Step 2: Remove map-tl-* CSS from global.css**
+- [x] **Step 2: Remove map-tl-* CSS from global.css**
 
 Search for all `.map-tl-` rules in `src/styles/global.css` and remove them. These are the rules for the old 2D timeline slider. Use grep to find the line range:
 
@@ -583,7 +585,7 @@ Expected after removal: 0 matches.
 
 Also remove the now-dead `.map-stats-overlay`, `.map-stats-sep`, `.map-stats-overlays`, `.map-stats-flights` rules (stats moved into timeline bar).
 
-- [ ] **Step 3: Remove globe-tl-* CSS from globe.css**
+- [x] **Step 3: Remove globe-tl-* CSS from globe.css**
 
 Search for all `.globe-tl-` and `.globe-timeline-enhanced` rules in `src/styles/globe.css` and remove them. These are the rules for the old 3D timeline bar. Use grep to find the range:
 
@@ -602,7 +604,7 @@ grep -c 'globe-tl-\|globe-timeline-enhanced' src/styles/globe.css
 ```
 Expected after removal: 0 matches.
 
-- [ ] **Step 4: Verify build succeeds with no references to old files**
+- [x] **Step 4: Verify build succeeds with no references to old files**
 
 ```bash
 npm run build 2>&1 | tail -20
@@ -616,7 +618,7 @@ grep -r "TimelineSlider\|CesiumTimelineBar" src/ --include="*.tsx" --include="*.
 
 Expected: No matches (all references replaced in Tasks 4-5).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A
@@ -627,7 +629,7 @@ git commit -m "refactor: delete old TimelineSlider and CesiumTimelineBar, remove
 
 ### Task 8: Visual verification
 
-- [ ] **Step 1: Start dev server and verify 2D dashboard**
+- [x] **Step 1: Start dev server and verify 2D dashboard**
 
 ```bash
 npm run dev
@@ -643,7 +645,7 @@ Open `http://localhost:4321/watchboard/iran-conflict/` in browser. Verify:
 - Play/pause advances dates
 - LIVE jumps to latest date
 
-- [ ] **Step 2: Verify 3D globe**
+- [x] **Step 2: Verify 3D globe**
 
 Open `http://localhost:4321/watchboard/iran-conflict/globe/` in browser. Verify:
 - Timeline bar at bottom of viewport (fixed, centered, rounded)
@@ -654,13 +656,13 @@ Open `http://localhost:4321/watchboard/iran-conflict/globe/` in browser. Verify:
 - Legend row shows event type dots
 - Playback works at all speed levels
 
-- [ ] **Step 3: Verify other trackers**
+- [x] **Step 3: Verify other trackers**
 
 Open `http://localhost:4321/watchboard/ayotzinapa/` — verify 2D timeline works (long-range tracker, should show ALL/YR/QTR/MO/WK/DAY zoom levels).
 
 Open `http://localhost:4321/watchboard/september-11/globe/` — verify historical tracker: no LIVE button, SIM clock instead of timezone clocks.
 
-- [ ] **Step 4: Run full build**
+- [x] **Step 4: Run full build**
 
 ```bash
 npm run build 2>&1 | tail -5
@@ -668,7 +670,7 @@ npm run build 2>&1 | tail -5
 
 Expected: Build succeeds, all pages generated (25 pages).
 
-- [ ] **Step 5: Commit any fixes**
+- [x] **Step 5: Commit any fixes**
 
 If visual verification revealed issues, fix and commit:
 ```bash

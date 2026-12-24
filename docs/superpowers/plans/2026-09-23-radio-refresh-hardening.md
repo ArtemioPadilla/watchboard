@@ -1,5 +1,7 @@
 # Radio Refresh Hardening — Implementation Plan
 
+> **Status (2026-12-24):** done in #291 (2026-09-23). Per-country merge, staleness on `/sources/` and the failure alert are live.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development. Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** Make the radio-towers refresh survive a flaky Overpass without going stale silently: merge per country, bound and surface staleness, fail loudly with an ops alert, and stop one layer's failure from blocking another.
@@ -39,9 +41,9 @@
 - `main()` — after writing a radio-towers file, if unhealthy: print `::error::radio-towers unhealthy: <problems>` and set a non-zero exit code (other adapters in the same run still complete).
 
 Steps (TDD):
-- [ ] Tests first: `isSuspiciousDrop` boundaries (prev 9 → never; prev 100 → 19 true / 20 false); `mergeCountryTowers` — fresh country replaced, failed country keeps previous features with previous `retrievedAt`, never-succeeded country gets `retrievedAt: null` and 0 features, suspicious drop kept old, budget-missing code stale; `assessRadioTowerHealth` — 36-day-old country unhealthy, `null` unhealthy, 1 of 5 stale (20%) healthy, 2 of 5 (40%) unhealthy; fallback mirror host on retry; `GeoLayerSchema` accepts the new `countries` field and rejects an unknown status. Run; confirm failing.
-- [ ] Implement. Keep `--check` passing on the existing committed `radio-towers.geojson` (it has no `countries` field — the field is optional).
-- [ ] Do NOT run a live regeneration (Overpass rate-limits; the monthly job will). `npx vitest run scripts/geo/refresh-layers.test.ts src/lib/live-layers.test.ts` green; `npx tsx scripts/geo/refresh-layers.ts --check` green. Commit.
+- [x] Tests first: `isSuspiciousDrop` boundaries (prev 9 → never; prev 100 → 19 true / 20 false); `mergeCountryTowers` — fresh country replaced, failed country keeps previous features with previous `retrievedAt`, never-succeeded country gets `retrievedAt: null` and 0 features, suspicious drop kept old, budget-missing code stale; `assessRadioTowerHealth` — 36-day-old country unhealthy, `null` unhealthy, 1 of 5 stale (20%) healthy, 2 of 5 (40%) unhealthy; fallback mirror host on retry; `GeoLayerSchema` accepts the new `countries` field and rejects an unknown status. Run; confirm failing.
+- [x] Implement. Keep `--check` passing on the existing committed `radio-towers.geojson` (it has no `countries` field — the field is optional).
+- [x] Do NOT run a live regeneration (Overpass rate-limits; the monthly job will). `npx vitest run scripts/geo/refresh-layers.test.ts src/lib/live-layers.test.ts` green; `npx tsx scripts/geo/refresh-layers.ts --check` green. Commit.
 
 ### Task 2: Workflow split, schedules, lock scope, ops alert
 
@@ -57,8 +59,8 @@ Structure:
 - `permissions: contents: write` kept.
 
 Steps:
-- [ ] Rewrite the workflow per the structure. Read `light-scan.yml`'s `notify-failure` and PR #289's loop in the current file and reuse them.
-- [ ] Validate: `SHELLCHECK_OPTS="-S warning" actionlint` (install via brew if missing) and YAML parse. Reason through: weekly run (towers job skipped → commit still runs with station artifacts only), monthly run (stations skipped), towers unhealthy (file committed, run red, alert fires), stations fetch fails (towers unaffected on its own schedule; run red, alert). Commit.
+- [x] Rewrite the workflow per the structure. Read `light-scan.yml`'s `notify-failure` and PR #289's loop in the current file and reuse them.
+- [x] Validate: `SHELLCHECK_OPTS="-S warning" actionlint` (install via brew if missing) and YAML parse. Reason through: weekly run (towers job skipped → commit still runs with station artifacts only), monthly run (stations skipped), towers unhealthy (file committed, run red, alert fires), stations fetch fails (towers unaffected on its own schedule; run red, alert). Commit.
 
 ### Task 3: Per-country freshness on `/sources/`
 
@@ -66,5 +68,5 @@ Steps:
 - Modify: `src/pages/sources.astro`
 
 Steps:
-- [ ] Under the static-layers table, when a layer's `_provenance.countries` exists, render a compact table: country code, towers count, last successful fetch date (or "never"), status (fresh/stale), with stale rows visually flagged (reuse existing tier/amber classes from `global.css`, e.g. the freshness `.stale` styling). Sorted stale-first, then by code.
-- [ ] Verify with `npm run build` (≈25 min; run in background and poll) and check `dist/sources/index.html` contains the table when fed a fixture: since the committed file has no `countries` yet, add a small unit-testable helper (e.g. `src/lib/radio-freshness.ts` → `countryFreshnessRows(prov, now)`) with tests, and have the page use it. Commit.
+- [x] Under the static-layers table, when a layer's `_provenance.countries` exists, render a compact table: country code, towers count, last successful fetch date (or "never"), status (fresh/stale), with stale rows visually flagged (reuse existing tier/amber classes from `global.css`, e.g. the freshness `.stale` styling). Sorted stale-first, then by code.
+- [x] Verify with `npm run build` (≈25 min; run in background and poll) and check `dist/sources/index.html` contains the table when fed a fixture: since the committed file has no `countries` yet, add a small unit-testable helper (e.g. `src/lib/radio-freshness.ts` → `countryFreshnessRows(prov, now)`) with tests, and have the page use it. Commit.
