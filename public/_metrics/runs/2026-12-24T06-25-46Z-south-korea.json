@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-24T06:25:46Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "south-korea"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.moneycontrol.com/world/south-korean-students-march-on-parliament-for-democracy-over-judge-impeachment-article-14110717.html",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
