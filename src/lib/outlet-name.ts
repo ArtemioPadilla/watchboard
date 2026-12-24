@@ -7,12 +7,15 @@
  * full name stays wherever the source itself is listed.
  */
 
+import { outletBehindGoogleNews } from './source-tiers';
+
 /** Long enough for "House Science, Space & Technology Committee". */
 const NAME_MAX = 60;
 const CHANNEL = /\s*\((?:(?:Bluesky|Telegram|X|Twitter)(?: post)?|aggregat[^)]*|(?:via|relaying) [^)]*|live(?:blog| updates)?)\)\s*$/i;
 
 export function outletName(name: string): string {
-  const whole = name.trim();
+  // "Google News (Arab News listing)" is Arab News, found there.
+  const whole = outletBehindGoogleNews(name) ?? name.trim();
   // A dash between spaces, a colon with a phrase after it or a quote opens the title.
   const cut = whole.search(/\s+[—–-]\s+|:\s+(?=\S+\s+\S+)|,\s+['"‘“]/);
   const head = cut >= 2 && cut <= NAME_MAX ? whole.slice(0, cut) : whole;

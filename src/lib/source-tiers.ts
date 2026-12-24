@@ -72,7 +72,7 @@ export interface SourceClassification {
 export const TIER_SCALE: Readonly<Record<Tier, string>> = {
   1: 'Official / primary: a government, military, court, central bank, UN agency or other intergovernmental body speaking for itself, on its own domain.',
   2: 'Major outlet: a news organisation reporting the story itself (Reuters, AP, BBC, Al Jazeera, Le Monde...). A news outlet is never tier 1, whoever it quotes.',
-  3: 'Institutional: think tanks, NGOs, research groups and universities (CSIS, ISW, HRW, Amnesty...).',
+  3: 'Other outlets and institutions: news sites this table does not list, think tanks, NGOs, research groups and universities (CSIS, ISW, HRW, Amnesty...).',
   4: 'Unverified: aggregators (Google News, Yahoo, MSN, AllAfrica...), social media, wikis, blogs and anything unattributed.',
 };
 

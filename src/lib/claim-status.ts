@@ -75,7 +75,7 @@ const SHOUTED = /^[A-Z][A-Z' ]{6,}(?=\s+[—–-]|:)/;
  */
 export function claimStanding(resolution: string): string | undefined {
   let text = resolution.replace(/\s+/g, ' ').trim();
-  for (let i = 0; i < 3; i++) text = text.replace(ONLY_OPEN, '').replace(STILL_OPEN, '').replace(LOG_HEADING, '').replace(LOG_DAY, '').trim();
+  for (let i = 0; i < 3; i++) text = text.replace(ONLY_OPEN, '').replace(/^\W*unresolved,?\s+(?:and|but)\s+(?:is\s+)?(?:now\s+)?/i, '').replace(STILL_OPEN, '').replace(LOG_HEADING, '').replace(LOG_DAY, '').trim();
   text = text.replace(SHOUTED, (m) => m[0] + m.slice(1).toLowerCase());
   const out: string[] = [];
   for (const s of splitSentences(text)) {

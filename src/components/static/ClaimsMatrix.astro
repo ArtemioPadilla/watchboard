@@ -44,6 +44,7 @@ const { first, rest } = fold(openFirst(claims), VISIBLE_ROWS.claims);
                 </span>
               </summary>
               <div class="claim-body">
+                {standing && <div class="claim-resolution"><strong>{t('claims.resolution', locale)}{asOf && ` (${asOf})`}:</strong> <span lang={answer.lang}>{standing}</span></div>}
                 <div class="claim-sides">
                   {[{ side: c.sideA, tag: t('claims.sourceA', locale) }, { side: c.sideB, tag: t('claims.sourceB', locale) }].map(({ side, tag }) => ({ tag, label: say(sideName(side.label)), text: say(side.text) })).map(({ tag, label, text }) => (
                     <div>
@@ -52,7 +53,6 @@ const { first, rest } = fold(openFirst(claims), VISIBLE_ROWS.claims);
                     </div>
                   ))}
                 </div>
-                {standing && <div class="claim-resolution"><strong>{t('claims.resolution', locale)}{asOf && ` (${asOf})`}:</strong> <span lang={answer.lang}>{standing}</span></div>}
                 <div class="claim-sources" data-claim-sourced={claimHasSource(c) ? 'yes' : 'no'}>
                   {claimHasSource(c)
                     ? <Fragment>{t('claims.sources', locale)}: {c.sources!.map((s, j) => <Fragment>{j > 0 && ' · '}<a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a> ({`${w.tier} ${s.tier}`})</Fragment>)}</Fragment>
@@ -80,7 +80,7 @@ const { first, rest } = fold(openFirst(claims), VISIBLE_ROWS.claims);
   .claim-body { padding: 0 0 1.2rem 1.1rem; font-size: 0.9375rem; line-height: 1.6; color: var(--text-secondary); }
   .claim-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem 2.5rem; }
   .claim-side-label { margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
-  .claim-resolution { margin-top: 1rem; }
+  .claim-resolution { margin-bottom: 1rem; }
   .claim-resolution strong { color: var(--text-primary); }
   .claim-sources { margin-top: 0.6rem; font-size: 0.8125rem; }
   .claim-sources a { color: inherit; text-decoration: underline; }

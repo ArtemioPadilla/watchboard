@@ -24,4 +24,9 @@ describe('outletName', () => {
     expect(outletName(long)).toBe(long);
     expect(outletName('(Bluesky)')).toBe('(Bluesky)');
   });
+  it('names the outlet behind a Google News link', () => {
+    expect(outletName('Google News (Arab News listing)')).toBe('Arab News');
+    expect(outletName('Haaretz (via Google News)')).toBe('Haaretz');
+    expect(outletName('Google News (aggregated headline)')).toBe('Google News');
+  });
 });
