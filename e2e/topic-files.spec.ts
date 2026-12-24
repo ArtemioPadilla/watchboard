@@ -16,21 +16,22 @@ test.describe('a topic to take away', () => {
 
   test('on paper every fold is open and every chapter is there, and afterwards the page is as it was', async ({ page }) => {
     await page.goto('./es/world-war-2/');
-    // Nobody has scrolled: the chapters' own list has not loaded.
-    const folded = await page.locator('main details:not([open])').count();
+    // The chapters' own list, which may load meanwhile, is hidden on paper and stays as it is.
+    const closed = () => page.locator('main details:not([open])').evaluateAll((all) => all.filter((d) => !d.closest('.chap')).length);
+    const folded = await closed();
     expect(folded).toBeGreaterThan(0);
     await page.waitForLoadState('load');
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
     expect(await page.locator('.print-chapters h3').count()).toBeGreaterThan(5);
-    expect(await page.locator('main details:not([open])').evaluateAll((all) => all.filter((d) => !d.closest('.chap')).length)).toBe(0);
+    expect(await closed()).toBe(0);
     await expect(page.locator('#sec-map')).toBeHidden();
     await expect(page.locator('.sh')).toBeHidden();
     await expect(page.locator('.print-only')).toContainText('/es/world-war-2/');
     expect(await page.evaluate(() => getComputedStyle(document.querySelector('h1')!).color)).toBe('rgb(0, 0, 0)');
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await expect(page.locator('.print-chapters')).toHaveCount(0);
-    expect(await page.locator('main details:not([open])').count()).toBe(folded);
+    expect(await closed()).toBe(folded);
   });
 
   test('with the data saver on, the map waits to be asked for', async ({ page }) => {

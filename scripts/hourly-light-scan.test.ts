@@ -450,7 +450,7 @@ describe('buildPublicAlert + sameStoryPool (C-05)', () => {
       '',
       '<i>Automated alert, not yet verified · Reuters via Google News (tier 2) · 2 sources · <a href="https://news.google.com/rss/articles/abc">source</a></i>',
     ]);
-    expect(a.telegramPreviewUrl).toBe('https://watchboard.dev/israel-lebanon/?utm_source=telegram&utm_medium=alert');
+    expect(a.telegramPreviewUrl).toBe('https://watchboard.dev/israel-lebanon/?utm_source=telegram&utm_medium=alert&v=20261208');
     expect(a.telegramText).not.toContain('0.95');
     expect(a.bluesky.langs).toEqual(['en']);
     expect(a.bluesky.card?.thumbUrl).toBe('https://watchboard.dev/og/israel-lebanon.png');

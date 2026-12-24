@@ -28,7 +28,7 @@
     --selected-text: black;
   }
   html, body { background: white; color: black; }
-  body { font-size: 11pt; }
+  body { font-size: 1rem; }
   /* The grain over the page is a fixed layer: on paper it came out as a white sheet on top of the text. */
   body::before, body::after { display: none !important; }
   [data-frame] { --topic-accent: saddlebrown !important; }
@@ -36,13 +36,13 @@
   .no-print, .sh, .skip-link, .tooltip, .feedback-fab, .push-bell-btn, .topic-bar, #sec-map,
   .chap, .embed-trigger, dialog, video, iframe, .site-footer .footer-links, .topic-alerts, .follow, .topic-globe-link { display: none !important; }
 
-  .print-only { display: block; margin: 16pt 16px 0; font-size: 9pt; overflow-wrap: anywhere; }
+  .print-only { display: block; margin: 16pt 16px 0; font-size: var(--size-note); overflow-wrap: anywhere; }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
   .topic-more > summary, .dates-more > summary { display: none; }
   h1, h2, h3 { break-after: avoid; }
   li, tr, figure, .fig-card, .claim-card { break-inside: avoid; }
   .print-chapters ul { list-style: none; margin: 0 0 10pt; padding: 0; }
-  .print-chapters li { margin: 0 0 3pt; font-size: 10pt; }
+  .print-chapters li { margin: 0 0 3pt; font-size: var(--size-control); }
   .print-chapters h3 { margin: 12pt 0 4pt; }
 }
