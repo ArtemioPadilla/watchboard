@@ -6,7 +6,7 @@
     "sections": ["timeline"],
     "wrong": {
       "en": "Source tiers were chosen by the AI model. 2,090 event sources overstated their tier: Google News and other aggregator links labelled tier 1-3, wikis and social posts above tier 4, news outlets labelled tier 1 (official).",
-      "es": "El tier de las fuentes lo elegía el modelo de IA. 2.090 fuentes de eventos declaraban un tier mejor del que les corresponde: enlaces de Google News y otros agregadores con tier 1-3, wikis y redes sociales por encima de tier 4 y medios de comunicación con tier 1 (oficial)."
+      "es": "El tier de las fuentes lo elegía el modelo de IA. 2,090 fuentes de eventos declaraban un tier mejor del que les corresponde: enlaces de Google News y otros agregadores con tier 1-3, wikis y redes sociales por encima de tier 4 y medios de comunicación con tier 1 (oficial)."
     },
     "fixed": {
       "en": "Every source now carries the tier of the fixed outlet table: unresolved aggregator links are tier 4 and outlets are tier 2 at best. 207 breaking or deadly events below the sourcing bar are marked \"Unverified\".",
@@ -3022,5 +3022,1570 @@
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/824"
+  },
+  {
+    "id": "2026-12-24-review-all",
+    "date": "2026-12-24",
+    "trackers": [
+      "*"
+    ],
+    "sections": [
+      "political",
+      "timeline",
+      "map"
+    ],
+    "wrong": {
+      "en": "A review of the whole site found 3 things repeated in many topics.",
+      "es": "Una revisión de todo el sitio halló 3 cosas repetidas en muchos temas."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "More than 60 profiles showed past offices as current: Keir Starmer (until July 2026), Viktor Orbán (May 2026), Jerome Powell at the Federal Reserve (May 2026) or Benjamin Netanyahu (December 2026). They now carry their dates.",
+        "es": "Más de 60 fichas presentaban como vigentes cargos ya terminados: Keir Starmer (hasta julio de 2026), Viktor Orbán (mayo de 2026), Jerome Powell en la Reserva Federal (mayo de 2026) o Benjamin Netanyahu (diciembre de 2026). Ahora llevan sus fechas."
+      },
+      {
+        "en": "A Security Council debate on Gaza appeared eight times across four topics, with seven dates in April and May 2026; it is a single debate, from late January 2026.",
+        "es": "Un debate del Consejo de Seguridad sobre Gaza aparecía ocho veces en cuatro temas, con siete fechas de abril y mayo de 2026; es uno solo, de fines de enero de 2026."
+      },
+      {
+        "en": "On the maps of the Sahel, Myanmar and Somalia, dozens of towns were drawn in the wrong place, up to 414 km away; they are now where they belong.",
+        "es": "En los mapas del Sahel, Myanmar y Somalia, decenas de pueblos estaban dibujados fuera de su lugar, hasta a 414 km; ya están en su sitio."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-europe-climate-crisis-2026",
+    "date": "2026-12-24",
+    "trackers": [
+      "europe-climate-crisis-2026"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said El Granado (46 °C) and Mora (46.6 °C) set June records in 2026; those are from June 2025. In 2026, El Granado reached 45.7 °C on September 3 and Mora 40.3 °C on May 27.",
+        "es": "Decía que El Granado (46 °C) y Mora (46.6 °C) marcaron récords de junio en 2026; son de junio de 2025. En 2026, El Granado llegó a 45.7 °C el 3 de septiembre y Mora a 40.3 °C el 27 de mayo."
+      },
+      {
+        "en": "It said the five days in which 15,000 hectares burned in Portugal were in mid to late July; they were the first five days of July.",
+        "es": "Decía que los cinco días en que ardieron 15,000 hectáreas en Portugal fueron de mediados a fines de julio; fueron los primeros cinco días de julio."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-climate-solutions",
+    "date": "2026-12-24",
+    "trackers": [
+      "climate-solutions"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said India reached 50% non-fossil power capacity in May 2026; the government announced it on July 14, 2025.",
+      "es": "Decía que India llegó a 50 % de capacidad eléctrica no fósil en mayo de 2026; el gobierno lo anunció el 14 de julio de 2025."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-philippines-disasters-2026",
+    "date": "2026-12-24",
+    "trackers": [
+      "philippines-disasters-2026"
+    ],
+    "sections": [
+      "timeline",
+      "kpis"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 3 things to correct.",
+      "es": "Una revisión de este tema halló 3 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said aftershocks had passed 8,500 by mid-August; the source, dated June 21, counts 6,233 up to June 15.",
+        "es": "Decía que las réplicas pasaban de 8,500 a mediados de agosto; la fuente, del 21 de junio, cuenta 6,233 hasta el 15 de junio."
+      },
+      {
+        "en": "It said the alert for Kanlaon volcano was raised on December 23; it went to level 3 at 11 p.m. on December 22.",
+        "es": "Decía que la alerta del volcán Kanlaon subió el 23 de diciembre; subió a nivel 3 a las 11 p. m. del 22 de diciembre."
+      },
+      {
+        "en": "It credited the disaster council with 71 billion pesos in quake losses; those are two figures: 70 billion in marine damage, provisional, from the environment office, and 1.36 billion in infrastructure, from the council.",
+        "es": "Atribuía al consejo de desastres 71 mil millones de pesos en pérdidas por el sismo; son dos cifras: 70 mil millones de daño marino, provisional, de la oficina ambiental, y 1.36 mil millones de infraestructura, del consejo."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-us-measles-resurgence",
+    "date": "2026-12-24",
+    "trackers": [
+      "us-measles-resurgence"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said O'Neill called for splitting the vaccine days before his departure in February 2026; he did so on October 6, 2025, four months earlier.",
+      "es": "Decía que O'Neill llamó a dividir la vacuna días antes de su salida, en febrero de 2026; lo hizo el 6 de octubre de 2025, cuatro meses antes."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-cancer-breakthroughs",
+    "date": "2026-12-24",
+    "trackers": [
+      "cancer-breakthroughs"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said the ASCENT-04 trial was published in April 2026; it was published on January 21, 2026.",
+      "es": "Decía que el ensayo ASCENT-04 se publicó en abril de 2026; se publicó el 21 de enero de 2026."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-ethiopia-conflict",
+    "date": "2026-12-24",
+    "trackers": [
+      "ethiopia-conflict"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "Two events were dated 2026: the drone strikes in North Shewa and East Gojjam are from February 2025, and the interview in which Isaias Afwerki accuses Ethiopia of preparing for war is from July 2025.",
+      "es": "Dos hechos aparecían como de 2026: los ataques con dron de North Shewa y East Gojjam son de febrero de 2025, y la entrevista en que Isaias Afwerki acusa a Etiopía de preparar la guerra, de julio de 2025."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-nicaragua-ortega-crisis",
+    "date": "2026-12-24",
+    "trackers": [
+      "nicaragua-ortega-crisis"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said Murillo called dissident priests \"servants of Satan\" in 2026; it was in January 2024.",
+      "es": "Decía que Murillo llamó «servidores de Satanás» a los sacerdotes disidentes en 2026; fue en enero de 2024."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-moldova-transnistria",
+    "date": "2026-12-24",
+    "trackers": [
+      "moldova-transnistria"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said Krasnoselsky asked the OSCE to revive the 5+2 talks in 2026; it was in early 2025, during the Russian gas cutoff.",
+      "es": "Decía que Krasnoselsky pidió a la OSCE revivir las negociaciones 5+2 en 2026; fue a principios de 2025, durante el corte del gas ruso."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-hormuz-food-security-crisis",
+    "date": "2026-12-24",
+    "trackers": [
+      "hormuz-food-security-crisis"
+    ],
+    "sections": [
+      "timeline",
+      "economic"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said Egypt obtained $500 million from the World Bank over the Hormuz crisis; it was removed, because the source is from June 2022 and is about a different loan.",
+        "es": "Decía que Egipto obtuvo 500 millones de dólares del Banco Mundial por la crisis de Ormuz; se quitó, porque la fuente es de junio de 2022 y habla de otro préstamo."
+      },
+      {
+        "en": "It said Chicago wheat was at $716 a bushel; it is at $5.54.",
+        "es": "Decía que el trigo en Chicago estaba a 716 dólares por bushel; está a 5.54 dólares."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-trump-presidencies",
+    "date": "2026-12-24",
+    "trackers": [
+      "trump-presidencies"
+    ],
+    "sections": [
+      "timeline",
+      "political",
+      "kpis",
+      "economic"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 4 things to correct.",
+      "es": "Una revisión de este tema halló 4 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "The suspension of the visa lottery appeared four times, dated May and November 2026; it was announced on December 18, 2025.",
+        "es": "La suspensión de la lotería de visas aparecía cuatro veces, con fechas de mayo y noviembre de 2026; se anunció el 18 de diciembre de 2025."
+      },
+      {
+        "en": "It said Elon Musk led DOGE until May 30, 2026; he left it on May 30, 2025.",
+        "es": "Decía que Elon Musk estuvo al frente del DOGE hasta el 30 de mayo de 2026; lo dejó el 30 de mayo de 2025."
+      },
+      {
+        "en": "It said the average tariff on Chinese goods was 145%, and another topic said 30%; it is 36.5%.",
+        "es": "Decía que el arancel medio a los productos chinos era de 145 %, y otro tema, de 30 %; es de 36.5 %."
+      },
+      {
+        "en": "It said the Federal Reserve rate was 3.75–4.00% and inflation 3.4%; they are 4.00–4.25% and 3.7%.",
+        "es": "Decía que la tasa de la Reserva Federal era de 3.75 a 4.00 % y la inflación de 3.4 %; son de 4.00 a 4.25 % y 3.7 %."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-mexico",
+    "date": "2026-12-24",
+    "trackers": [
+      "mexico"
+    ],
+    "sections": [
+      "timeline",
+      "kpis",
+      "economic"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 5 things to correct.",
+      "es": "Una revisión de este tema halló 5 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said \"El Pato\" was arrested in Ciudad Juárez on April 4, 2026; it was on October 15, 2025.",
+        "es": "Decía que «El Pato» fue detenido en Ciudad Juárez el 4 de abril de 2026; fue el 15 de octubre de 2025."
+      },
+      {
+        "en": "It said Trump threatened Mexico with a 30% tariff on July 12, 2026; it was on July 12, 2025.",
+        "es": "Decía que Trump amenazó con un arancel de 30 % a México el 12 de julio de 2026; fue el 12 de julio de 2025."
+      },
+      {
+        "en": "It announced a USMCA round for September 28 and 29 as upcoming; it was postponed and had not been held as of December 9. The treaty was not extended and expires in 2036.",
+        "es": "Anunciaba como próxima una ronda del T-MEC para el 28 y 29 de septiembre; se aplazó y no se había celebrado al 9 de diciembre. El tratado no se prorrogó y vence en 2036."
+      },
+      {
+        "en": "It said violence costs the economy $245 billion a year; it is $220 billion.",
+        "es": "Decía que la violencia le cuesta a la economía 245,000 millones de dólares al año; son 220,000 millones."
+      },
+      {
+        "en": "It said GDP grew 2.1% in the quarter; it grew 0.9%.",
+        "es": "Decía que el PIB creció 2.1 % en el trimestre; creció 0.9 %."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-mx-political-history",
+    "date": "2026-12-24",
+    "trackers": [
+      "mx-political-history"
+    ],
+    "sections": [
+      "timeline",
+      "hero"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said Ovidio Guzmán was extradited on July 25, 2023; it was on September 15, 2023.",
+        "es": "Decía que Ovidio Guzmán fue extraditado el 25 de julio de 2023; fue el 15 de septiembre de 2023."
+      },
+      {
+        "en": "It said \"97 years of single-party rule\"; it is 71 years of PRI governments, from 1929 to 2000.",
+        "es": "Decía «97 años de gobierno de partido único»; son 71 años de gobiernos del PRI, de 1929 a 2000."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-mencho-cjng",
+    "date": "2026-12-24",
+    "trackers": [
+      "mencho-cjng"
+    ],
+    "sections": [
+      "timeline",
+      "claims",
+      "kpis"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 4 things to correct.",
+      "es": "Una revisión de este tema halló 4 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said El Mencho's death was confirmed on April 13, 2026; that was removed: he died on February 22, 2026, as the topic already said.",
+        "es": "Decía que la muerte de El Mencho se confirmó el 13 de abril de 2026; se quitó: murió el 22 de febrero de 2026, como ya contaba el tema."
+      },
+      {
+        "en": "It said El Mencho's death was disputed; it is confirmed: Mexico's federal prosecutors identified the body by DNA.",
+        "es": "Decía que la muerte de El Mencho estaba en disputa; está confirmada: la FGR identificó el cuerpo por ADN."
+      },
+      {
+        "en": "Whether Guadalajara would be safe during the World Cup was still shown as disputed; the tournament ended on July 19 and the Jalisco government reported no serious incidents.",
+        "es": "Seguía en disputa si Guadalajara estaría segura en el Mundial; el torneo terminó el 19 de julio y el gobierno de Jalisco reportó saldo blanco."
+      },
+      {
+        "en": "It said homicides in Mexico fell 30% in 2025; they fell 21.5%, with 23,612 victims in the year, not 23,374.",
+        "es": "Decía que los homicidios en México bajaron 30 % en 2025; bajaron 21.5 %, con 23,612 víctimas en el año, no 23,374."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-october-7-attack",
+    "date": "2026-12-24",
+    "trackers": [
+      "october-7-attack"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said South Africa sued Israel at the International Court of Justice on January 11, 2024; the case was filed on December 29, 2023, and January 11 was the hearings.",
+        "es": "Decía que Sudáfrica demandó a Israel ante la Corte Internacional de Justicia el 11 de enero de 2024; la demanda es del 29 de diciembre de 2023 y el 11 de enero fueron las audiencias."
+      },
+      {
+        "en": "It said commander Kamal Ayash died on March 24, and on April 1 in another topic; it was on March 14, 2026.",
+        "es": "Decía que el comandante Kamal Ayash murió el 24 de marzo, y en otro tema el 1 de abril; fue el 14 de marzo de 2026."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-united-states",
+    "date": "2026-12-24",
+    "trackers": [
+      "united-states"
+    ],
+    "sections": [
+      "timeline",
+      "political",
+      "kpis"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 3 things to correct.",
+      "es": "Una revisión de este tema halló 3 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said the Supreme Court struck down the emergency tariffs on April 22, 2026; the ruling is from February 20, and in April the refund portal opened.",
+        "es": "Decía que la Corte Suprema anuló los aranceles de emergencia el 22 de abril de 2026; el fallo es del 20 de febrero, y en abril se abrió el portal de devoluciones."
+      },
+      {
+        "en": "It said Mitch McConnell was a senator until 2025 and Nancy Pelosi was minority leader; both remain in Congress until January 2027, without leadership posts.",
+        "es": "Decía que Mitch McConnell fue senador hasta 2025 y que Nancy Pelosi era líder de la minoría; ambos siguen en el Congreso hasta enero de 2027, sin cargos de dirección."
+      },
+      {
+        "en": "It said the economy was growing at an annualized 1.5% and that DOGE claimed $160 billion in savings; it is 4.3% and $215 billion.",
+        "es": "Decía que la economía crecía 1.5 % anualizado y que DOGE declaraba 160,000 millones de dólares en ahorros; son 4.3 % y 215,000 millones."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-haiti-collapse",
+    "date": "2026-12-24",
+    "trackers": [
+      "haiti-collapse"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said the Supreme Court heard arguments on temporary protected status (TPS) for Haitians on April 27, 2026; it was on April 29.",
+      "es": "Decía que la Corte Suprema oyó los argumentos sobre la protección temporal (TPS) de los haitianos el 27 de abril de 2026; fue el 29 de abril."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-israel-palestine",
+    "date": "2026-12-24",
+    "trackers": [
+      "israel-palestine"
+    ],
+    "sections": [
+      "timeline",
+      "political",
+      "casualties",
+      "economic"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 5 things to correct.",
+      "es": "Una revisión de este tema halló 5 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said France banned Ben-Gvir from entering on May 26, 2026; it was on May 23.",
+        "es": "Decía que Francia prohibió la entrada a Ben-Gvir el 26 de mayo de 2026; fue el 23 de mayo."
+      },
+      {
+        "en": "The death of a teenager in the West Bank appeared in two entries, each with one side's account; it is the same young man, and a single entry now gives what each side says.",
+        "es": "La muerte de un adolescente en Cisjordania aparecía en dos notas, cada una con la versión de un lado; es el mismo joven, y una sola nota recoge lo que dice cada parte."
+      },
+      {
+        "en": "None of the first six people was Palestinian and both quotes were from Israeli ministers; Palestinians and Israelis now alternate, and there is a quote from President Abbas.",
+        "es": "Entre las seis primeras personas no había ningún palestino y las dos citas eran de ministros israelíes; ahora se alternan palestinos e israelíes, y hay una cita del presidente Abbas."
+      },
+      {
+        "en": "It said documented deaths in Gaza were more than 73,928; it is 74,947, the same across all topics.",
+        "es": "Decía que las muertes documentadas en Gaza eran más de 73,928; son 74,947, igual en todos los temas."
+      },
+      {
+        "en": "It said rebuilding Gaza would cost more than $80 billion; the estimate is $71.4 billion.",
+        "es": "Decía que reconstruir Gaza costaría más de 80,000 millones de dólares; la estimación es de 71,400 millones."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-world-cup-2026",
+    "date": "2026-12-24",
+    "trackers": [
+      "world-cup-2026"
+    ],
+    "sections": [
+      "timeline",
+      "political",
+      "kpis"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 4 things to correct.",
+      "es": "Una revisión de este tema halló 4 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said FIFA announced the final's halftime show on May 27; it was on May 14.",
+        "es": "Decía que la FIFA anunció el espectáculo de medio tiempo de la final el 27 de mayo; fue el 14 de mayo."
+      },
+      {
+        "en": "The story jumped from the draw to the final, without saying how Brazil or the three hosts did; it now includes the group stage and the full knockout rounds.",
+        "es": "La historia saltaba del sorteo a la final, sin decir cómo les fue a Brasil ni a los tres anfitriones; ahora incluye la fase de grupos y las eliminatorias completas."
+      },
+      {
+        "en": "The list was stuck mid-tournament, with Neymar doubtful for the opener and no Spanish player; it now reflects the final result: Spain, champions.",
+        "es": "La lista seguía a mitad del torneo, con Neymar en duda para el debut y ningún jugador de España; ahora refleja el resultado final: España, campeona."
+      },
+      {
+        "en": "Months after the final it still gave \"expected\" viewers and visitors; it now gives the result, attendance and audience.",
+        "es": "Meses después de la final seguía dando espectadores y visitantes «esperados»; ahora da el resultado, la asistencia y la audiencia."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-nato-airspace-incursions",
+    "date": "2026-12-24",
+    "trackers": [
+      "nato-airspace-incursions"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said the drone carrying explosives at Leipzig/Halle was found on August 11; it was found overnight on August 4–5.",
+      "es": "Decía que el dron con explosivos de Leipzig/Halle apareció el 11 de agosto; lo hallaron en la noche del 4 al 5 de agosto."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-bad-bunny",
+    "date": "2026-12-24",
+    "trackers": [
+      "bad-bunny"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said the NFL announced Bad Bunny for the Super Bowl LX halftime show on September 28, 2024; it was on September 28, 2025.",
+      "es": "Decía que la NFL anunció a Bad Bunny para el medio tiempo del Super Bowl LX el 28 de septiembre de 2024; fue el 28 de septiembre de 2025."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-bts",
+    "date": "2026-12-24",
+    "trackers": [
+      "bts"
+    ],
+    "sections": [
+      "other",
+      "timeline",
+      "hero",
+      "map"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 4 things to correct.",
+      "es": "Una revisión de este tema halló 4 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said BTS had two concerts in Jakarta (December 26 and 27) and one in Tokyo; there are three in Jakarta (26, 27 and 29) and seven in Tokyo. Melbourne, Sydney, Hong Kong and Bulacan were also missing.",
+        "es": "Decía que BTS daba dos conciertos en Yakarta (26 y 27 de diciembre) y uno en Tokio; son tres en Yakarta (26, 27 y 29) y siete en Tokio. Faltaban además Melbourne, Sídney, Hong Kong y Bulacán."
+      },
+      {
+        "en": "It said the song \"enters at No. 134\" when it had already reached No. 18; the news is that all 19 of its original songs have entered the chart.",
+        "es": "Decía que la canción «entra en el puesto 134» cuando ya había llegado al 18; lo nuevo es que sus 19 canciones originales han entrado a la lista."
+      },
+      {
+        "en": "It spoke of a record $586.3 million from a \"year-end tour\" that does not exist; it is Billboard's annual touring chart: 48 concerts, from October 1, 2025 to September 30, 2026.",
+        "es": "Hablaba de un récord de 586.3 millones de dólares en una «gira de fin de año» que no existe; es la lista anual de Billboard: 48 conciertos, del 1 de octubre de 2025 al 30 de septiembre de 2026."
+      },
+      {
+        "en": "The Singapore concerts were shown in Santiago, Chile; they are now in Singapore.",
+        "es": "Los conciertos de Singapur salían en Santiago de Chile; ya están en Singapur."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-ukraine-war",
+    "date": "2026-12-24",
+    "trackers": [
+      "ukraine-war"
+    ],
+    "sections": [
+      "other",
+      "hero",
+      "economic"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 3 things to correct.",
+      "es": "Una revisión de este tema halló 3 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "The three holiday pauses were shown one day too long, and the first as still to come when it had already begun; they are December 24–25, December 31–January 1 and January 6–7.",
+        "es": "Las tres pausas de las fiestas aparecían con un día de más, y la primera como algo por venir cuando ya había empezado; son del 24 al 25 de diciembre, del 31 de diciembre al 1 de enero y del 6 al 7 de enero."
+      },
+      {
+        "en": "The headline said 88 injured and the summary 71, from different days; there is now one figure, with its day.",
+        "es": "El titular decía 88 heridos y el resumen 71, de días distintos; ahora hay una sola cifra, con su día."
+      },
+      {
+        "en": "It said rebuilding Ukraine would cost $524 billion and that Russia's central bank rate was 15%; it is $588 billion and 14%.",
+        "es": "Decía que reconstruir Ucrania costaría 524,000 millones de dólares y que la tasa del banco central ruso era de 15 %; son 588,000 millones y 14 %."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-ice-history",
+    "date": "2026-12-24",
+    "trackers": [
+      "ice-history"
+    ],
+    "sections": [
+      "timeline",
+      "other",
+      "casualties"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 3 things to correct.",
+      "es": "Una revisión de este tema halló 3 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "Three entries told of Ricardo Rojas-Morales's death as if it were four deaths; there is now one, dated December 18, with the two people who died: Rojas-Morales and Rivera-Yanez.",
+        "es": "Tres notas contaban la muerte de Ricardo Rojas-Morales como si fueran cuatro muertes; queda una sola, del 18 de diciembre, con los dos fallecidos: Rojas-Morales y Rivera-Yanez."
+      },
+      {
+        "en": "It said 65,765 people were in detention on December 17; the figure is from July 11, the latest published, and December 17 was the day we checked it.",
+        "es": "Decía que había 65,765 detenidos el 17 de diciembre; la cifra es del 11 de julio, la última publicada, y el 17 de diciembre fue el día en que la revisamos."
+      },
+      {
+        "en": "It said more than 27 people had died in ICE custody in 2026; it is more than 31.",
+        "es": "Decía que en 2026 habían muerto más de 27 personas bajo custodia del ICE; son más de 31."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-north-korea",
+    "date": "2026-12-24",
+    "trackers": [
+      "north-korea"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said North Korea launched a missile on December 24; that launch is the one of December 16.",
+      "es": "Decía que Corea del Norte lanzó un misil el 24 de diciembre; ese lanzamiento es el del 16 de diciembre."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-sinaloa-fragmentation",
+    "date": "2026-12-24",
+    "trackers": [
+      "sinaloa-fragmentation"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said the 15 precursor warehouses were found on December 22, without saying where; the operation ended on December 21, in Culiacán and Cosalá.",
+      "es": "Decía que los 15 almacenes de precursores se hallaron el 22 de diciembre, sin decir dónde; el operativo terminó el 21 de diciembre, en Culiacán y Cosalá."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-sahel-insurgency",
+    "date": "2026-12-24",
+    "trackers": [
+      "sahel-insurgency"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said the killing of 30 civilians in Burkina Faso was on December 24; it happened on December 21, in Madéni.",
+      "es": "Decía que la matanza de 30 civiles en Burkina Faso fue el 24 de diciembre; ocurrió el 21 de diciembre, en Madéni."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-crispr-gene-therapy",
+    "date": "2026-12-24",
+    "trackers": [
+      "crispr-gene-therapy"
+    ],
+    "sections": [
+      "timeline",
+      "hero",
+      "kpis"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 3 things to correct.",
+      "es": "Una revisión de este tema halló 3 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said the first dose of a gene therapy for type 1 diabetes was given on December 21; it was on December 17, according to the company, Kriya Therapeutics.",
+        "es": "Decía que la primera dosis de una terapia génica para la diabetes tipo 1 fue el 21 de diciembre; fue el 17, según la empresa Kriya Therapeutics."
+      },
+      {
+        "en": "The headline spoke of \"strong results\" from Beam without saying for how many patients; there were 49, according to the company, and the trial has no comparison group.",
+        "es": "El titular hablaba de «resultados sólidos» de Beam sin decir de cuántos pacientes; son 49, según la empresa, y el ensayo no tiene grupo de comparación."
+      },
+      {
+        "en": "It said the global CRISPR therapy market was $3.2 billion in 2024; it was removed, because the figure also counted tools, diagnostics and agriculture.",
+        "es": "Decía que el mercado mundial de terapias CRISPR fue de 3,200 millones de dólares en 2024; se retiró, porque la cifra sumaba herramientas, diagnóstico y agricultura."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-pakistan",
+    "date": "2026-12-24",
+    "trackers": [
+      "pakistan"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It said \"at least 10 dead\" in the Qambar Khel attack; there are at least 27, according to the provincial government. Police blame the TTP, which denies it.",
+      "es": "Decía «al menos 10 muertos» en el atentado de Qambar Khel; son al menos 27, según el gobierno provincial. La policía culpa al TTP, que lo niega."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-vera-rubin-lsst",
+    "date": "2026-12-24",
+    "trackers": [
+      "vera-rubin-lsst"
+    ],
+    "sections": [
+      "claims"
+    ],
+    "wrong": {
+      "en": "It presented the idea that 3I/ATLAS is alien technology as a dispute; it is an unsupported position: it is a comet, and searches found no artificial signals.",
+      "es": "Presentaba como disputa que 3I/ATLAS fuera tecnología extraterrestre; es una postura sin respaldo: es un cometa y las búsquedas no hallaron señales artificiales."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-brazil",
+    "date": "2026-12-24",
+    "trackers": [
+      "brazil"
+    ],
+    "sections": [
+      "hero"
+    ],
+    "wrong": {
+      "en": "It opened with news that was 33 days old and did not say Lula won the October election; it now says he won the runoff.",
+      "es": "Abría con una noticia de hacía 33 días y no decía que Lula ganó la elección de octubre; ahora dice que ganó la segunda vuelta."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-usmca-trade-rupture",
+    "date": "2026-12-24",
+    "trackers": [
+      "usmca-trade-rupture"
+    ],
+    "sections": [
+      "hero",
+      "economic"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It did not say how the treaty review ended: it was not extended on July 1, it is reviewed every year and it expires in 2036.",
+        "es": "No decía en qué quedó la revisión del tratado: no se prorrogó el 1 de julio, se revisa cada año y vence en 2036."
+      },
+      {
+        "en": "It said the dollar was at 17.06 pesos; it is at 19.94.",
+        "es": "Decía que el dólar estaba en 17.06 pesos; está en 19.94."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-south-korea",
+    "date": "2026-12-24",
+    "trackers": [
+      "south-korea"
+    ],
+    "sections": [
+      "other"
+    ],
+    "wrong": {
+      "en": "The December 24 edition said the chief justice had been removed; the Assembly impeached him on December 10 and the Constitutional Court has yet to decide.",
+      "es": "La edición del 24 de diciembre decía que destituyeron al presidente de la Corte; la Asamblea lo sometió a juicio político el 10 de diciembre y falta que decida el Tribunal Constitucional."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-hungary-transition",
+    "date": "2026-12-24",
+    "trackers": [
+      "hungary-transition"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "It dated the report on rising food prices December 21; it is from December 10.",
+      "es": "Decía que la nota sobre el alza de los alimentos era del 21 de diciembre; es del 10 de diciembre."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-peru",
+    "date": "2026-12-24",
+    "trackers": [
+      "peru"
+    ],
+    "sections": [
+      "political"
+    ],
+    "wrong": {
+      "en": "It said Dina Boluarte was president until July 28, 2026; Congress removed her on October 10, 2025. José Jerí, José María Balcázar and Keiko Fujimori followed.",
+      "es": "Decía que Dina Boluarte fue presidenta hasta el 28 de julio de 2026; el Congreso la destituyó el 10 de octubre de 2025. La siguieron José Jerí, José María Balcázar y Keiko Fujimori."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-gaza-war",
+    "date": "2026-12-24",
+    "trackers": [
+      "gaza-war"
+    ],
+    "sections": [
+      "political",
+      "casualties"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said Mohammed Sinwar died on May 13, 2026; he died on May 13, 2025.",
+        "es": "Decía que Mohammed Sinwar murió el 13 de mayo de 2026; murió el 13 de mayo de 2025."
+      },
+      {
+        "en": "It said more than 400 Israeli soldiers had died since October 7, 2023; it is 973. Other topics said about 850.",
+        "es": "Decía que habían muerto más de 400 soldados israelíes desde el 7 de octubre de 2023; son 973. Otros temas decían unos 850."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-sheinbaum-presidency",
+    "date": "2026-12-24",
+    "trackers": [
+      "sheinbaum-presidency"
+    ],
+    "sections": [
+      "political",
+      "kpis"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 3 things to correct.",
+      "es": "Una revisión de este tema halló 3 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said El Mencho died of kidney disease; he died in a military operation on February 22, 2026.",
+        "es": "Decía que El Mencho murió por una enfermedad renal; murió en un operativo militar el 22 de febrero de 2026."
+      },
+      {
+        "en": "Three offices were wrong: Édgar Amador Zamora is finance secretary, not Rogelio Ramírez de la O; Jorge Romero chairs the PAN, not Marko Cortés; and Ricardo Monreal leads Morena in the Chamber of Deputies, not the Senate.",
+        "es": "Tres cargos estaban mal: Hacienda la ocupa Édgar Amador Zamora, no Rogelio Ramírez de la O; el PAN lo preside Jorge Romero, no Marko Cortés; y Ricardo Monreal lidera a Morena en la Cámara de Diputados, no el Senado."
+      },
+      {
+        "en": "It said annual inflation was 3.88%; it is 4.68%. It also gave three different figures for quarterly GDP growth: it is 0.9%.",
+        "es": "Decía que la inflación anual era de 3.88 %; es de 4.68 %. Y daba tres datos distintos del crecimiento trimestral del PIB: es de 0.9 %."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-south-africa",
+    "date": "2026-12-24",
+    "trackers": [
+      "south-africa"
+    ],
+    "sections": [
+      "political"
+    ],
+    "wrong": {
+      "en": "It said John Steenhuisen was leader of the Democratic Alliance and deputy president; he left the leadership in April 2026, was agriculture minister until June, and the leader is Geordin Hill-Lewis.",
+      "es": "Decía que John Steenhuisen era líder de la Alianza Democrática y vicepresidente; dejó el liderazgo en abril de 2026, fue ministro de Agricultura hasta junio y el líder es Geordin Hill-Lewis."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-syria",
+    "date": "2026-12-24",
+    "trackers": [
+      "syria"
+    ],
+    "sections": [
+      "political"
+    ],
+    "wrong": {
+      "en": "It said Mohammed al-Bashir was prime minister; the post was abolished in March 2025 and he is energy minister.",
+      "es": "Decía que Mohammed al-Bashir era primer ministro; el cargo se suprimió en marzo de 2025 y es ministro de Energía."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-lebanon",
+    "date": "2026-12-24",
+    "trackers": [
+      "lebanon"
+    ],
+    "sections": [
+      "political"
+    ],
+    "wrong": {
+      "en": "It said Ali Khamenei was Iran's supreme leader; he was from 1989 until his death in February 2026.",
+      "es": "Decía que Ali Khamenei era líder supremo de Irán; lo fue de 1989 a su muerte, en febrero de 2026."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-taiwan-conflict",
+    "date": "2026-12-24",
+    "trackers": [
+      "taiwan-conflict"
+    ],
+    "sections": [
+      "political"
+    ],
+    "wrong": {
+      "en": "It said Cheng Li-wun has chaired the Kuomintang since 2023; she has since November 1, 2025.",
+      "es": "Decía que Cheng Li-wun preside el Kuomintang desde 2023; lo preside desde el 1 de noviembre de 2025."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-european-union",
+    "date": "2026-12-24",
+    "trackers": [
+      "european-union"
+    ],
+    "sections": [
+      "political"
+    ],
+    "wrong": {
+      "en": "It said Donald Tusk was president of Poland; he is prime minister.",
+      "es": "Decía que Donald Tusk era presidente de Polonia; es primer ministro."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-fukushima-disaster",
+    "date": "2026-12-24",
+    "trackers": [
+      "fukushima-disaster"
+    ],
+    "sections": [
+      "political"
+    ],
+    "wrong": {
+      "en": "It said Sanae Takaichi has been prime minister since October 2024; she has since October 2025. Shigeru Ishiba governed before her.",
+      "es": "Decía que Sanae Takaichi es primera ministra desde octubre de 2024; lo es desde octubre de 2025. Antes gobernó Shigeru Ishiba."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-sudan-conflict",
+    "date": "2026-12-24",
+    "trackers": [
+      "sudan-conflict"
+    ],
+    "sections": [
+      "map",
+      "kpis"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 4 things to correct.",
+      "es": "Una revisión de este tema halló 4 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said Khartoum and its south were contested; the army has controlled them since May 20, 2025. It also showed Gezira as held by the RSF: the army had retaken it, except Giad, by February 8, 2025.",
+        "es": "Decía que Jartum y su sur estaban en disputa; los controla el ejército desde el 20 de mayo de 2025. Y daba Gezira a las RSF: el ejército la había recuperado, salvo Giad, al 8 de febrero de 2025."
+      },
+      {
+        "en": "It said Kulbus and Misteriha were contested; the RSF has held them since July and February 2026, respectively.",
+        "es": "Decía que Kulbus y Misteriha estaban en disputa; son de las RSF desde julio y febrero de 2026."
+      },
+      {
+        "en": "About 40 towns were drawn in the wrong place, up to 376 km away, and nine cities appeared two or three times; they are now in their place and shown once.",
+        "es": "Unos 40 pueblos estaban dibujados fuera de su lugar, hasta a 376 km, y nueve ciudades aparecían dos o tres veces; ya están en su sitio y una sola vez."
+      },
+      {
+        "en": "It said more than 14 million people were displaced within Sudan; it is 8.68 million.",
+        "es": "Decía que había más de 14 millones de desplazados dentro de Sudán; son 8.68 millones."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-yemen-conflict",
+    "date": "2026-12-24",
+    "trackers": [
+      "yemen-conflict"
+    ],
+    "sections": [
+      "map"
+    ],
+    "wrong": {
+      "en": "The attack on the palace in Aden was shown in Khartoum, Sudan; it was in Aden, Yemen.",
+      "es": "El ataque al palacio de Adén salía en Jartum, Sudán; fue en Adén, Yemen."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-colombia",
+    "date": "2026-12-24",
+    "trackers": [
+      "colombia"
+    ],
+    "sections": [
+      "map",
+      "casualties"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "Historical places were dated 2024 or 2026; they now carry their own dates.",
+        "es": "Lugares históricos aparecían con fecha de 2024 o 2026; ahora llevan la suya."
+      },
+      {
+        "en": "It said the Chocó earthquake killed 331 people; it is 335. The Shield of the Americas topic said more than 312.",
+        "es": "Decía que el terremoto del Chocó dejó 331 muertos; son 335. El tema Escudo de las Américas decía más de 312."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-india",
+    "date": "2026-12-24",
+    "trackers": [
+      "india"
+    ],
+    "sections": [
+      "map"
+    ],
+    "wrong": {
+      "en": "Historical places were dated 2024 or 2026; they now carry their own dates.",
+      "es": "Lugares históricos aparecían con fecha de 2024 o 2026; ahora llevan la suya."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-israel",
+    "date": "2026-12-24",
+    "trackers": [
+      "israel"
+    ],
+    "sections": [
+      "map"
+    ],
+    "wrong": {
+      "en": "It said the Battle of Hattin was in 1987; it was in 1187.",
+      "es": "Decía que la batalla de Hattin fue en 1987; fue en 1187."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-iran-conflict",
+    "date": "2026-12-24",
+    "trackers": [
+      "iran-conflict"
+    ],
+    "sections": [
+      "map",
+      "casualties"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "Bases in Jordan were drawn in Turkey; they are now in Jordan.",
+        "es": "Bases de Jordania estaban dibujadas en Turquía; ya están en Jordania."
+      },
+      {
+        "en": "It said 14 U.S. service members and more than 28 people in Israel had died; it is 23 and more than 21.",
+        "es": "Decía que habían muerto 14 militares de Estados Unidos y más de 28 personas en Israel; son 23 y más de 21."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-spacex-history",
+    "date": "2026-12-24",
+    "trackers": [
+      "spacex-history"
+    ],
+    "sections": [
+      "map"
+    ],
+    "wrong": {
+      "en": "Omelek Island was drawn on the other side of the Pacific; it is now in its place.",
+      "es": "La isla Omelek estaba dibujada al otro lado del Pacífico; ya está en su lugar."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-usa-latam-interventions",
+    "date": "2026-12-24",
+    "trackers": [
+      "usa-latam-interventions"
+    ],
+    "sections": [
+      "map",
+      "kpis"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "Cubana Flight 455 was shown near Curaçao; it went down off Barbados.",
+        "es": "El vuelo 455 de Cubana salía cerca de Curaçao; cayó frente a Barbados."
+      },
+      {
+        "en": "It said Cuba's power grid had fully collapsed 6 times in 2026; it is 8.",
+        "es": "Decía que la red eléctrica de Cuba había colapsado por completo 6 veces en 2026; son 8."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-world-war-1",
+    "date": "2026-12-24",
+    "trackers": [
+      "world-war-1"
+    ],
+    "sections": [
+      "map"
+    ],
+    "wrong": {
+      "en": "Spa was drawn in Germany; it is in Belgium.",
+      "es": "Spa estaba dibujada en Alemania; está en Bélgica."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-afghanistan-pakistan-war",
+    "date": "2026-12-24",
+    "trackers": [
+      "afghanistan-pakistan-war"
+    ],
+    "sections": [
+      "map"
+    ],
+    "wrong": {
+      "en": "Marjah was drawn 182 km from its location; it is now in its place.",
+      "es": "Marjah estaba dibujada a 182 km de su lugar; ya está en su sitio."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-drc-conflict",
+    "date": "2026-12-24",
+    "trackers": [
+      "drc-conflict"
+    ],
+    "sections": [
+      "casualties"
+    ],
+    "wrong": {
+      "en": "It put deaths in the 2026 Ebola outbreak in the DR Congo at 3,779 confirmed and, elsewhere, 6,710; it is 6,917. The Ebola topic had the same error.",
+      "es": "Decía que el brote de ébola de 2026 en la RD del Congo sumaba 3,779 muertes confirmadas y, en otra parte, 6,710; son 6,917. El tema del ébola tenía el mismo error."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-indonesia",
+    "date": "2026-12-24",
+    "trackers": [
+      "indonesia"
+    ],
+    "sections": [
+      "casualties"
+    ],
+    "wrong": {
+      "en": "It said the 2026 Flores earthquake killed more than 53 people; it is 142.",
+      "es": "Decía que el terremoto de Flores de 2026 dejó más de 53 muertos; son 142."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-culiacanazo",
+    "date": "2026-12-24",
+    "trackers": [
+      "culiacanazo"
+    ],
+    "sections": [
+      "casualties"
+    ],
+    "wrong": {
+      "en": "It said Sinaloa's internal war had killed about 3,724 people, and another topic said more than 3,892; it is 4,172.",
+      "es": "Decía que la guerra interna de Sinaloa había dejado unos 3,724 muertos, y otro tema, más de 3,892; son 4,172."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-myanmar-civil-war",
+    "date": "2026-12-24",
+    "trackers": [
+      "myanmar-civil-war"
+    ],
+    "sections": [
+      "casualties"
+    ],
+    "wrong": {
+      "en": "It said the junta had killed more than 8,335 people; it is more than 8,888, according to the AAPP.",
+      "es": "Decía que la junta había matado a más de 8,335 personas; son más de 8,888, según la AAPP."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-russia",
+    "date": "2026-12-24",
+    "trackers": [
+      "russia"
+    ],
+    "sections": [
+      "kpis",
+      "casualties"
+    ],
+    "wrong": {
+      "en": "A review of this topic found 2 things to correct.",
+      "es": "Una revisión de este tema halló 2 datos por corregir."
+    },
+    "fixed": {
+      "en": "Each one was corrected against its source.",
+      "es": "Cada uno se corrigió con su fuente."
+    },
+    "items": [
+      {
+        "en": "It said Russia had about 790,000 military casualties, killed and wounded; it is about 1,698,574, according to Ukraine's military.",
+        "es": "Decía que Rusia sumaba unas 790,000 bajas militares, entre muertos y heridos; son cerca de 1,698,574, según el ejército de Ucrania."
+      },
+      {
+        "en": "It said more than 12,000 Ukrainian civilians had been killed; it is more than 17,994. The Ukraine topic said 16,874.",
+        "es": "Decía que habían muerto más de 12,000 civiles ucranianos; son más de 17,994. El tema de Ucrania decía 16,874."
+      }
+    ],
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-ukraine",
+    "date": "2026-12-24",
+    "trackers": [
+      "ukraine"
+    ],
+    "sections": [
+      "kpis"
+    ],
+    "wrong": {
+      "en": "It said Russia occupies about 18% of Ukrainian territory, and another topic said about 20%; it is about 19.3%.",
+      "es": "Decía que Rusia ocupa cerca de 18 % del territorio ucraniano, y otro tema, cerca de 20 %; es cerca de 19.3 %."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-saudi-arabia",
+    "date": "2026-12-24",
+    "trackers": [
+      "saudi-arabia"
+    ],
+    "sections": [
+      "kpis"
+    ],
+    "wrong": {
+      "en": "It said the war in Yemen had killed more than 233,000 people; the estimate is more than 377,000.",
+      "es": "Decía que la guerra de Yemen había dejado más de 233,000 muertos; la estimación es de más de 377,000."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-shield-of-the-americas",
+    "date": "2026-12-24",
+    "trackers": [
+      "shield-of-the-americas"
+    ],
+    "sections": [
+      "kpis"
+    ],
+    "wrong": {
+      "en": "It said the boat strikes of Operation Southern Spear had killed more than 234 people; it is more than 262. Another topic said 221 and 227.",
+      "es": "Decía que los ataques a lanchas de la operación Southern Spear habían dejado más de 234 muertos; son más de 262. Otro tema decía 221 y 227."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-nato-us-tensions",
+    "date": "2026-12-24",
+    "trackers": [
+      "nato-us-tensions"
+    ],
+    "sections": [
+      "kpis"
+    ],
+    "wrong": {
+      "en": "It said Germany spends 2.0% of its GDP on defense, and another topic said 2.3%; it is 2.69%.",
+      "es": "Decía que Alemania gasta en defensa 2.0 % de su PIB, y otro tema, 2.3 %; es 2.69 %."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-species-recovery",
+    "date": "2026-12-24",
+    "trackers": [
+      "species-recovery"
+    ],
+    "sections": [
+      "kpis"
+    ],
+    "wrong": {
+      "en": "It said mountain gorillas are growing by about 3.7% a year; it is about 0.7% a year since the 2018 census.",
+      "es": "Decía que los gorilas de montaña crecen cerca de 3.7 % al año; es cerca de 0.7 % al año desde el censo de 2018."
+    },
+    "fixed": {
+      "en": "Corrected against the source.",
+      "es": "Se corrigió con su fuente."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
   }
 ]
