@@ -10,6 +10,7 @@ import type { HomeLead } from '../../lib/home-edition';
 import { homeDay } from '../../lib/home-edition';
 import { mapPath } from '../../lib/site-menu';
 import EditionPeople from './EditionPeople.astro';
+import EditionStale from './EditionStale.astro';
 import FollowedTopics from './FollowedTopics.astro';
 import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
 
@@ -29,6 +30,7 @@ const edition = data?.kind === 'edition';
     <h1>{t('cc.h1', locale).replace(/^Watchboard — /, '')}</h1>
     <p class="he-day" id="he-h">{edition ? <time datetime={data!.date}>{homeDay(data!.date!, locale)}</time> : t('homeEd.topics', locale)}</p>
     <p class="he-intro">{t('homeEd.intro', locale)}</p>
+    {edition && <EditionStale date={data!.date!} locale={locale} class="he-stale" />}
   </header>
 
   {data && (
@@ -87,6 +89,7 @@ const edition = data?.kind === 'edition';
     line-height: 1.05;
   }
   .he-intro { margin: 8px 0 0; font-size: 1.05rem; line-height: 1.5; color: var(--text-secondary); }
+  .he-head :global(.he-stale) { margin: 10px 0 0; line-height: 1.5; color: var(--accent-amber); }
   .he-lead { display: grid; gap: 18px 32px; margin: 24px 0 0; padding: 24px 0 26px; border-top: 1px solid var(--border); }
   .he-image { display: block; }
   .he-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--bg-card); }

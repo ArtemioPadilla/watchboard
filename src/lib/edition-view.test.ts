@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Edition } from './edition';
 import { archiveMonths, editionCardPath, editionHeading, editionMeta, editionPath, editionView, readingMinutes, shortDay, type EditionDeps } from './edition-view';
 import { editionFeedItem } from './edition-feed';
-import { isStale, publishTime } from './edition-client';
+import { daysLate, publishTime, staleNote } from './edition-stale';
 import { editionCardText } from './edition-card';
 
 const story = (n: number, over: Partial<Edition['stories'][number]> = {}): Edition['stories'][number] => ({
@@ -68,13 +68,13 @@ describe('editionView', () => {
     expect(editionView(edition(), 'en', deps()).stories[0].storyline).toBeUndefined();
   });
 
-  it('links the editions around it, and says "yesterday" only when it was', () => {
+  it('links the editions before and after it, and never calls one "yesterday\'s"', () => {
     const v = editionView(edition(), 'es', deps());
-    expect(v.previous).toMatchObject({ href: '/es/hoy/2026-12-21/', label: 'La edición de ayer, 21 de diciembre' });
+    expect(v.previous).toMatchObject({ href: '/es/hoy/2026-12-21/', label: 'La edición anterior, 21 de diciembre' });
     expect(v.newer).toBeUndefined();
     const old = editionView(edition('2026-12-21'), 'en', deps());
-    expect(old.previous?.label).toBe('The edition of December 18');
-    expect(old.newer?.date).toBe('2026-12-22');
+    expect(old.previous?.label).toBe('Previous edition, December 18');
+    expect(old.newer).toMatchObject({ href: '/today/2026-12-22/', label: 'Next edition, December 22' });
   });
 
   it('says how many stories, how long and out of how many', () => {
@@ -95,7 +95,9 @@ describe('dates, addresses and texts around it', () => {
     expect([editionPath('en', '/'), editionPath('es', '/', '2026-12-22'), editionCardPath('es', '/', '2026-12-22')]).toEqual(['/today/', '/es/hoy/2026-12-22/', '/og/hoy/2026-12-22.png']);
   });
   it('title and description name the day and the lead story', () => {
-    expect(editionMeta(edition(), 'es')).toEqual({ title: 'Hoy: Martes 22 de diciembre de 2026', description: 'Titular número 1, y dos historias más, con sus fuentes.' });
+    expect(editionMeta(edition(), 'es', true).title).toBe('Hoy: Martes 22 de diciembre de 2026');
+    expect(editionMeta(edition(), 'en').title).toBe('Edition of Tuesday, December 22, 2026');
+    expect(editionMeta(edition(), 'es')).toEqual({ title: 'Edición del martes 22 de diciembre de 2026', description: 'Titular número 1, y dos historias más, con sus fuentes.' });
   });
   it('the archive goes by month, newest first', () => {
     const m = archiveMonths([edition('2026-11-30'), edition('2026-12-22'), edition('2026-12-21')], 'en');
@@ -117,8 +119,17 @@ describe('dates, addresses and texts around it', () => {
 
 describe('the note that the edition is not of today', () => {
   it('goes by the reader\'s calendar', () => {
-    expect(isStale('2026-12-22', new Date(2026, 11, 22, 8))).toBe(false);
-    expect(isStale('2026-12-22', new Date(2026, 11, 23, 6))).toBe(true);
+    expect(daysLate('2026-12-22', new Date(2026, 11, 22, 8))).toBe(0);
+    expect(daysLate('2026-12-22', new Date(2026, 11, 21, 23))).toBe(0);
+    expect(daysLate('2026-12-22', new Date(2026, 11, 23, 0, 5))).toBe(1);
+  });
+  it('says how many days once it is more than one', () => {
+    const words = { soon: 'sale a las {time}', late: 'todavía no sale', since: 'desde el 22 de diciembre (hace {n} días)' };
+    const at = (now: Date) => staleNote('2026-12-22', '11:43', words, now, 'es');
+    expect(at(new Date(2026, 11, 22, 20))).toBeNull();
+    expect(at(new Date('2026-12-23T23:00:00Z'))).toBe('todavía no sale');
+    expect(at(new Date(2026, 11, 30, 8))).toBe('desde el 22 de diciembre (hace 8 días)');
+    expect(at(new Date(2027, 0, 21, 8))).toBe('desde el 22 de diciembre (hace 30 días)');
   });
   it('gives an hour only while it is ahead', () => {
     expect(publishTime('11:43', new Date('2026-12-23T08:00:00Z'))?.toISOString()).toBe('2026-12-23T12:10:00.000Z');
