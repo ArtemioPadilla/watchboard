@@ -63,10 +63,10 @@
     "label": "Polling Stations Closed on Election Day",
     "value": "143+",
     "color": "amber",
-    "source": "Election-day security incident reporting, Amhara/Oromia",
+    "source": "The Reporter Ethiopia / Dawan Africa, election board chair, Jun 2026",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-06-01T22:00:00Z"
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "prosperity-party-seats",
@@ -112,24 +112,34 @@
   {
     "id": "ethiopia-inflation-rate",
     "label": "Ethiopia Headline Inflation",
-    "value": "11.7%",
+    "value": "14.7%",
     "color": "amber",
-    "source": "IMF Country Report / Ethiopian statistics, April 2026",
+    "source": "Ethiopian Statistical Service, November 2026 (via Trading Economics)",
     "contested": false,
-    "delta": "+2.3pp",
-    "deltaNote": "Up from 9.4% in March 2026",
+    "delta": "+3.0pp",
+    "deltaNote": "Up from 11.7% in April 2026",
+    "deltaDetail": {
+      "value": 3.0,
+      "direction": "up",
+      "period": "since Apr 2026"
+    },
     "trend": "up",
-    "lastUpdated": "2026-04-30T09:00:00Z"
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "gdp-growth-forecast",
     "label": "IMF 2026 GDP Growth Forecast",
-    "value": "7.1%",
+    "value": "9.2%",
     "color": "green",
-    "source": "IMF Country Report No. 26/174",
+    "source": "IMF Ethiopia country page, Dec 24, 2026",
     "contested": false,
-    "trend": "stable",
-    "lastUpdated": "2026-05-15T09:00:00Z"
+    "deltaDetail": {
+      "value": 2.1,
+      "direction": "up",
+      "period": "since May 15, 2026"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "tia-council-suspension-duration",
@@ -146,9 +156,9 @@
     "label": "People Targeted by 2026 Sudan Regional Refugee Response Plan",
     "value": "5.9 million (7 countries incl. Ethiopia)",
     "color": "blue",
-    "source": "UNHCR 2026 Regional Refugee Response Plan",
+    "source": "UNHCR, As Sudan war approaches fourth year (Feb 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-02-01T09:00:00Z"
+    "lastUpdated": "2026-12-24"
   }
 ]

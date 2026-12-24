@@ -1,10 +1,29 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T08:36:25.584Z",
+  "updatedAt": "2026-12-24T08:37:23.548Z",
   "trackers": {
     "ethiopia-conflict": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
-      "notFound": []
+      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "notFound": [
+        "amhara-constituencies-cancelled",
+        "amhara-drone-strikes-march",
+        "amhara-woredas-fighting-election-week",
+        "election-voters-disenfranchised",
+        "fano-attack-rate-increase",
+        "tia-council-suspension-duration"
+      ],
+      "checked": 10,
+      "found": 4,
+      "searches": 5,
+      "fetches": 3,
+      "notFoundStreak": {
+        "amhara-constituencies-cancelled": 1,
+        "amhara-drone-strikes-march": 1,
+        "amhara-woredas-fighting-election-week": 1,
+        "election-voters-disenfranchised": 1,
+        "fano-attack-rate-increase": 1,
+        "tia-council-suspension-duration": 1
+      }
     },
     "afghanistan-pakistan-war": {
       "lastAttempt": "2026-12-16T08:36:51.633Z",
@@ -23,23 +42,67 @@
       "notFound": []
     },
     "bad-bunny": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
-      "notFound": []
+      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "notFound": [
+        "album-sales-total",
+        "grammy-wins",
+        "hot-latin-songs-entries",
+        "hot100-entries",
+        "latin-grammy-wins",
+        "songs-with-1b-streams",
+        "spotify-all-time-streams",
+        "spotify-monthly-listeners",
+        "uvst-streams"
+      ],
+      "checked": 10,
+      "found": 1,
+      "searches": 6,
+      "fetches": 3,
+      "notFoundStreak": {
+        "album-sales-total": 1,
+        "grammy-wins": 1,
+        "hot-latin-songs-entries": 1,
+        "hot100-entries": 1,
+        "latin-grammy-wins": 1,
+        "songs-with-1b-streams": 1,
+        "spotify-all-time-streams": 1,
+        "spotify-monthly-listeners": 1,
+        "uvst-streams": 1
+      }
     },
     "cuba-crises": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
+      "lastAttempt": "2026-12-24T08:37:23.548Z",
       "notFound": [
         "bay-of-pigs-prisoners",
         "cuban-doctors-abroad",
+        "cuban-emigration-total",
         "embargo-cost-to-cuba",
-        "gdp-decline-special-period",
+        "infant-mortality-rate-2026",
+        "international-hotel-chains-2026",
         "internet-penetration",
         "literacy-rate",
-        "mariel-boatlift-emigrants",
-        "missile-crisis-days",
-        "soviet-subsidies-annual",
-        "years-of-us-embargo"
-      ]
+        "nationwide-blackouts-2026"
+      ],
+      "checked": 10,
+      "found": 1,
+      "searches": 10,
+      "fetches": 2,
+      "notFoundStreak": {
+        "bay-of-pigs-prisoners": 2,
+        "cuban-doctors-abroad": 2,
+        "cuban-emigration-total": 1,
+        "embargo-cost-to-cuba": 2,
+        "gdp-decline-special-period": 1,
+        "infant-mortality-rate-2026": 1,
+        "international-hotel-chains-2026": 1,
+        "internet-penetration": 2,
+        "literacy-rate": 2,
+        "mariel-boatlift-emigrants": 1,
+        "missile-crisis-days": 1,
+        "nationwide-blackouts-2026": 1,
+        "soviet-subsidies-annual": 1,
+        "years-of-us-embargo": 1
+      }
     },
     "global-recession-risk": {
       "lastAttempt": "2026-12-16T08:36:51.633Z",
@@ -361,37 +424,37 @@
       ]
     },
     "ukraine-war": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-24T08:37:23.548Z",
       "notFound": [
         "displaced-persons",
         "frozen-russian-assets",
         "territory-occupied",
         "western-aid-total"
       ],
-      "checked": 6,
-      "found": 2,
-      "searches": 6,
-      "fetches": 7,
+      "checked": 4,
+      "found": 0,
+      "searches": 4,
+      "fetches": 5,
       "notFoundStreak": {
-        "displaced-persons": 1,
-        "frozen-russian-assets": 1,
-        "territory-occupied": 1,
-        "western-aid-total": 1
+        "displaced-persons": 2,
+        "frozen-russian-assets": 2,
+        "territory-occupied": 2,
+        "western-aid-total": 2
       }
     },
     "ukraine": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-24T08:37:23.548Z",
       "notFound": [
         "ukrainian-territory-occupied",
         "western-aid-total"
       ],
-      "checked": 4,
-      "found": 2,
-      "searches": 5,
-      "fetches": 6,
+      "checked": 2,
+      "found": 0,
+      "searches": 3,
+      "fetches": 3,
       "notFoundStreak": {
-        "ukrainian-territory-occupied": 1,
-        "western-aid-total": 1
+        "ukrainian-territory-occupied": 2,
+        "western-aid-total": 2
       }
     },
     "bts": {
@@ -414,11 +477,12 @@
       }
     },
     "china-tech-revolution": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-24T08:37:23.548Z",
       "notFound": [
+        "bytedance-doubao-automotive",
+        "china-ai-chip-domestic-share-2026",
         "china-ai-patents-share",
         "china-big-fund-total",
-        "china-daily-ai-token-consumption",
         "china-domestic-ai-accelerators-2026",
         "china-us-ai-arena-gap-2026",
         "huawei-ai-chip-revenue-2026",
@@ -426,24 +490,24 @@
         "us-chips-act-allocated"
       ],
       "checked": 10,
-      "found": 2,
-      "searches": 6,
-      "fetches": 1,
+      "found": 1,
+      "searches": 8,
+      "fetches": 3,
       "notFoundStreak": {
-        "china-ai-patents-share": 1,
-        "china-big-fund-total": 1,
-        "china-daily-ai-token-consumption": 1,
-        "china-domestic-ai-accelerators-2026": 1,
-        "china-us-ai-arena-gap-2026": 1,
-        "huawei-ai-chip-revenue-2026": 1,
-        "huawei-ascend-950pr-shipments": 1,
-        "us-chips-act-allocated": 1
+        "bytedance-doubao-automotive": 1,
+        "china-ai-chip-domestic-share-2026": 1,
+        "china-ai-patents-share": 2,
+        "china-big-fund-total": 2,
+        "china-domestic-ai-accelerators-2026": 2,
+        "china-us-ai-arena-gap-2026": 2,
+        "huawei-ai-chip-revenue-2026": 2,
+        "huawei-ascend-950pr-shipments": 2,
+        "us-chips-act-allocated": 2
       }
     },
     "israel-palestine": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-24T08:37:23.548Z",
       "notFound": [
-        "hostages-remaining",
         "icc-warrants-active",
         "idf-soldiers-killed-gaza",
         "israeli-oct7-killed",
@@ -453,24 +517,23 @@
         "west-bank-settlers",
         "years-of-conflict"
       ],
-      "checked": 10,
+      "checked": 9,
       "found": 1,
-      "searches": 4,
+      "searches": 8,
       "fetches": 2,
       "notFoundStreak": {
-        "hostages-remaining": 1,
-        "icc-warrants-active": 1,
-        "idf-soldiers-killed-gaza": 1,
-        "israeli-oct7-killed": 1,
-        "un-resolutions": 1,
-        "unrwa-refugees": 1,
-        "west-bank-palestinians-killed": 1,
-        "west-bank-settlers": 1,
-        "years-of-conflict": 1
+        "icc-warrants-active": 2,
+        "idf-soldiers-killed-gaza": 2,
+        "israeli-oct7-killed": 2,
+        "un-resolutions": 2,
+        "unrwa-refugees": 2,
+        "west-bank-palestinians-killed": 2,
+        "west-bank-settlers": 2,
+        "years-of-conflict": 2
       }
     },
     "north-korea": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-24T08:37:23.548Z",
       "notFound": [
         "dprk-troops-russia",
         "military-personnel",
@@ -481,19 +544,19 @@
         "weapons-tests-2026",
         "years-kim-dynasty"
       ],
-      "checked": 10,
-      "found": 2,
-      "searches": 8,
-      "fetches": 8,
+      "checked": 8,
+      "found": 0,
+      "searches": 6,
+      "fetches": 3,
       "notFoundStreak": {
-        "dprk-troops-russia": 1,
-        "military-personnel": 1,
-        "russia-artillery-shells-supplied": 1,
-        "russia-earnings-cumulative": 1,
-        "un-sc-resolutions": 1,
-        "uranium-enrichment-sites-disclosed": 1,
-        "weapons-tests-2026": 1,
-        "years-kim-dynasty": 1
+        "dprk-troops-russia": 2,
+        "military-personnel": 2,
+        "russia-artillery-shells-supplied": 2,
+        "russia-earnings-cumulative": 2,
+        "un-sc-resolutions": 2,
+        "uranium-enrichment-sites-disclosed": 2,
+        "weapons-tests-2026": 2,
+        "years-kim-dynasty": 2
       }
     },
     "iran-conflict": {
@@ -941,12 +1004,22 @@
       "notFound": 34,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-24T08:37:23.548Z",
+      "trackers": 8,
+      "checked": 63,
+      "changed": 3,
+      "verified": 5,
+      "notFound": 55,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "under 50 % in 7 days at 27 KPIs/day",
+    "reason": "under 50 % in 5 days at 29.1 KPIs/day",
     "ran": 8
   }
 }
