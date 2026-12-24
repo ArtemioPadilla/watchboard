@@ -1,6 +1,13 @@
 # Watchboard Launch Posts
 
-Ready-to-post content for each platform. Copy, paste, publish.
+> **Do not post these drafts** (24 Dec 2026). They date from March, count 48
+> trackers, and are what the two communities that matter most take down:
+>
+> - **Hacker News**: "Please don't put generated text in HN posts" ([guidelines](https://news.ycombinator.com/newsguidelines.html)). A Show HN is for something people can try without signing up, made by whoever posts it and stays to answer; no uppercase, exclamation points or gratuitous numbers in the title; nobody asked to upvote ([rules](https://news.ycombinator.com/showhn.html)).
+> - **r/OSINT**: a person writes the post, the code is public, the data sources and APIs are named, the post says how the tool differs from the existing ones, and marketing is removed (moderators' post of April 2025, quoted in `docs/reviews/2026-12/research_notes/`; read the sidebar before posting, it may have changed).
+>
+> Use them only as a list of what exists. The text has to be written by the
+> person who posts it (#477).
 
 ---
 

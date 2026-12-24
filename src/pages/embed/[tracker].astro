@@ -3,8 +3,9 @@
  * Embeddable tracker widget — compact card for iframes.
  *
  * URL: /embed/{slug}/
- * Query params: ?theme=light (dark by default), ?lang=en|es|fr|pt (widget
- * labels; default: the reader's browser language). Documented for
+ * Query params: ?theme=light (dark by default), ?lang=en|es|fr|pt (default:
+ * the reader's browser language; what the card says in each comes from
+ * src/lib/embed-card.ts). Documented for
  * journalists at /embeds/ and /es/embeds/ — change both when this changes.
  * Target viewport: EMBED_SIZE in src/lib/embed.ts (360x240)
  * Budget: ~5KB, no external JS. Two small inline scripts: theme (in <head>,
@@ -19,8 +20,11 @@
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { showsDayCount } from '../../lib/day-count';
 import { loadTrackerData } from '../../lib/data';
+import type { KpiItem } from '../../lib/schemas';
 import type { TrackerConfig } from '../../lib/tracker-config';
 import { EMBED_CSP, EMBED_FRESHNESS_LABELS, EMBED_FRESH_HOURS, EMBED_RECENT_HOURS, embedFreshness } from '../../lib/embed';
+import { embedCardTexts } from '../../lib/embed-card';
+import { topicOpen } from '../../lib/page-frame';
 import { methodologyPath, shortDisclosureLabel } from '../../lib/ai-disclosure';
 
 export function getStaticPaths() {
@@ -42,20 +46,17 @@ const { config } = Astro.props;
 // Load tracker data — graceful fallback if data is missing
 let dayCount = 0;
 let lastUpdated = config.startDate;
-let topKpis: Array<{ label: string; value: string; color: string }> = [];
+let kpis: KpiItem[] = [];
 
 try {
   const data = loadTrackerData(config.slug, config.eraLabel);
   dayCount = data.meta.dayCount;
   lastUpdated = data.meta.lastUpdated;
-  topKpis = data.kpis.slice(0, 3).map(k => ({
-    label: k.label,
-    value: k.value,
-    color: k.color,
-  }));
+  kpis = data.kpis;
 } catch {
   // Tracker may not have data yet — use config defaults
 }
+const card = embedCardTexts(config, kpis);
 
 // Build-time freshness: what a reader without JS sees. The end-of-body script
 // recomputes it against the reader's clock from data-updated.
@@ -126,14 +127,14 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
     /* ── Card ── */
     .embed-card {
       width: 100%;
-      max-width: min(350px, calc(100% - 32px));
+      max-width: 350px;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px;
+      padding: 13px 14px 11px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
       position: relative;
       overflow: hidden;
     }
@@ -198,22 +199,23 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       background: #2ecc71;
     }
 
-    /* ── KPI strip ── */
+    /* ── Figures ──
+       One per row: side by side, three columns of 80 px cut every label
+       ("Registered Mis…") and nobody could tell what was being counted. */
     .embed-kpis {
-      display: flex;
-      gap: 8px;
+      list-style: none;
     }
 
     .embed-kpi {
-      flex: 1;
-      min-width: 0;
-      background: var(--bg);
-      border-radius: 4px;
-      padding: 8px 6px;
-      text-align: center;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 21px;
     }
 
     .embed-kpi-value {
+      flex: 0 1 auto;
+      max-width: 60%;
       font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
@@ -222,12 +224,19 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
     }
 
     .embed-kpi-label {
+      flex: 1 1 0;
+      min-width: 0;
       font-size: 12px;
       color: var(--text-secondary);
-      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .embed-checked {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: -5px;
     }
 
     /* ── Footer link ── */
@@ -239,14 +248,13 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
 
     .embed-link {
       font-size: 12px;
-      color: var(--accent);
+      color: var(--text-primary);
       text-decoration: none;
       font-weight: 600;
-      transition: opacity 0.15s;
     }
 
     .embed-link:hover {
-      opacity: 0.8;
+      text-decoration: underline;
     }
 
     .embed-ai-label {
@@ -274,24 +282,24 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
     <div class="embed-header">
       {config.icon && <span class="embed-icon">{config.icon}</span>}
       <div class="embed-title-group">
-        <div class="embed-name">{config.shortName}</div>
+        <div class="embed-name" {...card.name.attrs}>{card.name.text}</div>
         {showsDayCount(dayCount) && <div class="embed-day-count"><span data-i18n data-es="Día" data-fr="Jour" data-pt="Dia">Day</span> {dayCount}</div>}
       </div>
-      <span class={`embed-badge badge-${freshness}`} data-updated={lastUpdated}>{L.en[freshness]}</span>
+      {/* A story that ended is not out of date: its figures carry the day they were checked. */}
+      {topicOpen(config, new Date().toISOString().slice(0, 10)) && <span class={`embed-badge badge-${freshness}`} data-updated={lastUpdated}>{L.en[freshness]}</span>}
     </div>
 
-    {topKpis.length > 0 && (
-      <div class="embed-kpis">
-        {topKpis.map(kpi => (
-          <div class="embed-kpi">
-            <div class="embed-kpi-value">
-              {kpi.value}
-            </div>
-            <div class="embed-kpi-label">{kpi.label}</div>
-          </div>
+    {card.figures.length > 0 && (
+      <ul class="embed-kpis">
+        {card.figures.map(({ value, label }) => (
+          <li class="embed-kpi">
+            <span class="embed-kpi-value" {...value.attrs}>{value.text}</span>
+            <span class="embed-kpi-label" {...label.attrs}>{label.text}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     )}
+    {card.checked && <div class="embed-checked" {...card.checked.attrs}>{card.checked.text}</div>}
 
     <div class="embed-footer">
       <a class="embed-link" href={dashboardUrl} target="_blank" rel="noopener" data-i18n
@@ -315,7 +323,7 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       if(l!=='en'){
         document.documentElement.lang=l;
         document.querySelectorAll('[data-i18n]').forEach(function(el){
-          var v=el.getAttribute('data-'+l);if(v)el.textContent=v;
+          var v=el.getAttribute('data-'+l);if(v)el.textContent=v;else el.setAttribute('lang','en');
           var h=el.getAttribute('data-href-'+l);if(h)el.setAttribute('href',h);
         });
       }

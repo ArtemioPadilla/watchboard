@@ -1,11 +1,13 @@
 # Estado de la revisión 2026-12 — implementación
 
-Actualizado el 2026-12-22, tras la autorreparación, tres rondas de auditoría y sus arreglos (§ "Rondas del 2026-12-17 al 2026-12-20"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
+Actualizado el 2026-12-24 (§ "Después de esta revisión"); antes, el 2026-12-22, tras la autorreparación, tres rondas de auditoría y sus arreglos (§ "Rondas del 2026-12-17 al 2026-12-20"). El backlog de [README.md](README.md) marca cada ítem hecho con ✅ y el PR que lo cerró. Los issues de GitHub (label `review-2026-12`) siguen el mismo estado.
 
 ## Después de esta revisión
 
 - **Globo y mapas (21 dic).** Auditoría y plan F0 a F6 en `main`; el último PR fue #759.
-- **Lector diario (desde el 21 dic).** La auditoría de todo el sitio llevó al plan de [docs/specs/2026-12-plan-lector-diario-y-seguimientos.md](../../specs/2026-12-plan-lector-diario-y-seguimientos.md): 32 entregas, con su estado en la tabla de ese documento. Lo que aquí queda abierto y no depende del dueño se sigue allá (T1 a T6).
+- **Lector diario (desde el 21 dic).** La auditoría de todo el sitio llevó al plan de [docs/specs/2026-12-plan-lector-diario-y-seguimientos.md](../../specs/2026-12-plan-lector-diario-y-seguimientos.md): 32 entregas, todas en `main` (22 dic), con su estado en la tabla de ese documento.
+- **Un solo estilo en mapas y páginas (23 y 24 dic).** Seis entregas ([docs/specs/2026-12-mapas-mismo-estilo.md](../../specs/2026-12-mapas-mismo-estilo.md)), #809 a #815, con las reglas en `DESIGN.md` y una prueba que impide salirse.
+- **Cierre (24 dic).** Cuatro entregas: la noche escribe sus métricas antes que cualquier revisión opcional, y un trabajo cortado por tiempo avisa (#816); Diego García en su sitio, titulares sin mayúsculas sostenidas y mapas que no esconden puntos tras la barra de tiempo (#818); el modelo en prueba que no arranca en procesadores que no lo sostienen; y la tarjeta para otros sitios en el idioma pedido y con la fecha de sus cifras.
 
 ## Resumen
 
@@ -32,8 +34,8 @@ El 15 de diciembre el dueño hizo casi todos los pasos de la [Guía de pasos man
 | Newsletter: Resend, dominio, `RESEND_API_KEY`, dirección postal, setup | ✅ `/newsletter/status` responde `configured: true`; segmentos y temas creados; SPF, DKIM y DMARC en el DNS |
 | Search Console y Bing | ✅ verificación de Google en el DNS |
 | `TRACKER_DRAFTS_PER_WEEK=5` | ✅ (los borradores aparecen cuando la lectura de cuota es válida, #618) |
-| Lanzamiento y embeds para medios (#477, #478) | Pendiente, después del primer resumen semanal (21 de diciembre) |
-| Credenciales de YouTube, Instagram y Facebook (#234) | Opcional, sin decidir |
+| Lanzamiento y embeds para medios (#477, #478) | Pendiente del dueño: el texto de lanzamiento lo escribe una persona (r/OSINT y Hacker News rechazan texto generado). La tarjeta ya sale en español |
+| Credenciales de YouTube, Instagram y Facebook (#234) | Cerrado por ahora (24 dic): el código queda listo y se enciende con las credenciales |
 
 Comandos y pasos detallados: [docs/runbooks/secrets-and-variables.md](../../runbooks/secrets-and-variables.md). Todas las decisiones pendientes (33, con contexto medido, opciones y recomendación) están en [decisiones.html](decisiones.html); el plan de ontología entre trackers y eventos, en [docs/specs/2026-12-ontologia-trackers-eventos.md](../../specs/2026-12-ontologia-trackers-eventos.md).
 
@@ -48,7 +50,7 @@ El dueño respondió la hoja [decisiones.html](decisiones.html). Resultado:
 | P1 papua-riots-2026 | Aprobar | Activo (#561), #545 cerrado |
 | D2 X | Apagar y seguir generando propuestas como historial | Código en #566; falta la variable |
 | C6 perfil de Bluesky | Lo edita el dueño en la app | Pendiente del dueño |
-| V1 video | Alternar brief y hook por semana ISO | #566 (`cut` en `daily-log.json`); herramientas en `docs/proposals/video-tools.md` |
+| V1 video | Alternar brief y hook por semana ISO | #566; apagado desde el 16 dic, al cubrirlo los formatos nuevos (`video-formats.yml`); se borra el 31 dic si no fallan |
 | V2 redes de video | Solo Telegram y Bluesky | Sin cambios |
 | D7 posicionamiento | Contexto verificable, metodología, multi-idioma | #567 |
 | L1 español y LatAm | Primero en el sitio | Run extra de español (#566) |

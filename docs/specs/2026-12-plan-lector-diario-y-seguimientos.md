@@ -239,16 +239,17 @@ Nada de esto detiene las fases 0 a 6.
 | Borrado automático de ramas y alertas de Dependabot | Activar ambos en los ajustes del repositorio |
 | Llaves gratuitas de ReliefWeb, ACLED, UCDP y EIA | ReliefWeb primero: sirve a víctimas y desastres |
 | Lanzamiento en comunidades (#477) y oferta a medios (#478) | Después de la fase 1, con algo diario que enseñar |
-| Credenciales de Instagram, TikTok y YouTube (#234) | Después; hoy no traen lectores al sitio |
+| Credenciales de Instagram, TikTok y YouTube (#234) | Cerrado por ahora; hoy no traen lectores al sitio |
 
 ## 7. Con fecha
 
-- **22 dic, 14:32 UTC:** vencen los datos de la noche del 21 (U2).
-- **23 dic:** repetir la medición de KPI prevista.
+- **23 dic, hecho:** medición de KPI: 527 de 763 cifras vivas (69 %) llevan más de 30 días sin revisarse; eran 78.2 %. #544 se cierra al bajar de 50 %.
+- **24 dic, 14:00 UTC:** primera noche tras el arreglo del corte (#816): tienen que quedar escritos métricas, monitores y cola social.
 - **28 dic, 02:00 UTC:** se renueva la cuota semanal; 0.4 empieza después.
 - **28 dic, 04:43 UTC:** corre sola la limpieza de ramas ya fusionadas.
 - **30 dic:** medir la meta de duplicados de ON-07.
 - **1 ene:** X vuelve a publicar.
+- **15 ene:** decidir sobre el modelo de decisión en prueba: si más del 5 % de lo que descartaría sigue siendo útil, se apaga (`docs/proposals/decision-models.md`).
 - **21 ene:** medir contra las metas de la sección 4 (portada, tema, evento y lectores que vuelven) y revisar juntos.
 
 ## 8. Cómo se trabaja

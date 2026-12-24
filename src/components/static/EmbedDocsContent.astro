@@ -91,11 +91,11 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
         <>
           <li>El nombre y el icono del tracker, y el número de día (días desde la fecha de inicio del tracker).</li>
           <li>
-            Una marca de frescura calculada en el navegador del lector: <strong>Al día</strong> si los datos se
+            En los temas que siguen abiertos, una marca de frescura calculada en el navegador del lector: <strong>Al día</strong> si los datos se
             actualizaron en las últimas {EMBED_FRESH_HOURS} horas, <strong>Reciente</strong> hasta {EMBED_RECENT_HOURS / 24} días y
             {' '}<strong>Desactualizado</strong> después.
           </li>
-          <li>Las tres primeras cifras clave (KPI) del tracker, las mismas que encabezan su panel.</li>
+          <li>Las tres primeras cifras clave (KPI) del tracker, las mismas que encabezan su panel, y los días en que se revisaron.</li>
           <li>Un enlace «Abrir en Watchboard» al panel completo, con fuentes, mapa y cronología.</li>
           <li>La etiqueta «{shortDisclosureLabel('ai', 'es')}», que enlaza a la metodología.</li>
         </>
@@ -103,10 +103,10 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
         <>
           <li>The tracker's name and icon, and its day count (days since the tracker's start date).</li>
           <li>
-            A freshness badge computed in the reader's browser: <strong>Up to date</strong> if the data was updated in the
+            On topics still followed, a freshness badge computed in the reader's browser: <strong>Up to date</strong> if the data was updated in the
             last {EMBED_FRESH_HOURS} hours, <strong>Recent</strong> up to {EMBED_RECENT_HOURS / 24} days, <strong>Out of date</strong> after that.
           </li>
-          <li>The tracker's first three key figures (KPIs), the same ones that head its dashboard.</li>
+          <li>The tracker's first three key figures (KPIs), the same ones that head its dashboard, and the days they were checked.</li>
           <li>An "Open on Watchboard" link to the full dashboard, with sources, map and timeline.</li>
           <li>The label "{shortDisclosureLabel('ai', 'en')}", linking to the methodology.</li>
         </>
@@ -214,8 +214,8 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
             <td><code>en</code>, <code>es</code>, <code>fr</code>, <code>pt</code></td>
             <td>
               {es
-                ? 'Idioma de los textos de la tarjeta (día, frescura, enlace, etiqueta de IA) y del panel al que enlaza. Sin el parámetro se usa el idioma del navegador del lector. El nombre del tracker y las etiquetas de los KPI siguen en inglés.'
-                : 'Language of the card\'s own text (day, freshness, link, AI label) and of the dashboard it links to. Without it, the reader\'s browser language is used. The tracker name and the KPI labels stay in English.'}
+                ? 'Idioma de la tarjeta y del panel al que enlaza. Sin el parámetro se usa el idioma del navegador del lector. Un nombre o una cifra que aún no está traducida aparece en inglés.'
+                : 'Language of the card and of the dashboard it links to. Without it, the reader\'s browser language is used. A name or a figure not translated yet stays in English.'}
             </td>
           </tr>
         </tbody>
