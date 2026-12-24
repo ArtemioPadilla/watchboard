@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-24T11:56:02Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "taiwan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8zdzF0OHdWTGd3Q1p4VDBhQ0pGcmZuUUl6Zk5uZjlGNEtyYjZYaDFNVkJGZ2VKb0cyU1JUOGlHYjRsZXo0MWNBU1B6cnRiRGl1cUFTeWhMRQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
