@@ -25,7 +25,8 @@ import type { KpiRecord, SourceRef } from './data.js';
 import type { BriefContext, DeepContext, StoryContext } from './context.js';
 import { MONTHS, dataDate, dataDay, shortDate } from './dates.js';
 import { saidTimes, spreadWords } from './timing.js';
-import { featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace, whereItHappened, worldName, type PlaceHit } from './places.js';
+import { countryAt, featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace, whereItHappened, worldName, type PlaceHit } from './places.js';
+import { strikeStated, type Side } from './strike.js';
 import {
   AI_LABEL,
   BriefScriptSchema,
@@ -190,14 +191,23 @@ export function checkBriefEntry(s: StoryContext, e: BriefEntry): string[] {
   return p;
 }
 
+const sideOf = (x: Place, world: FeatureCollection): Side => ({ name: x.name, country: worldName(x.name, world) ?? countryAt(x.lon, x.lat, world) });
+
+/** A story is drawn where it happened, so a strike lands there: from the other place, and only when the event says that is who struck. */
+function briefArcs(s: StoryContext, other: PlaceHit, kind: Arc['kind'], world: FeatureCollection): Arc[] {
+  const [here, there] = [toPlace(s.place), toPlace(other)];
+  if (kind !== 'strike') return [{ from: here, to: there, kind }];
+  return strikeStated([s.title, s.detail], sideOf(there, world), sideOf(here, world), true) ? [{ from: there, to: here, kind }] : [];
+}
+
 export function briefStory(s: StoryContext, e: BriefEntry | null, world: FeatureCollection): BriefStory {
   const fb = fallbackText(s);
   // A value too long for its line ("~18% (front largely frozen since…)") is left out rather than run off the frame.
   const kpi = e?.kpiId ? s.kpis.find((k) => k.id === e.kpiId && k.value.length <= BRIEF_LIMITS.kpiValue) : undefined;
   const link = e?.link ? s.places.find((x) => x.id === e.link!.placeId) : undefined;
   const place = toPlace(s.place);
-  const arcs: Arc[] = link ? [{ from: place, to: toPlace(link), kind: e!.link!.kind }] : [];
-  const pts: [number, number][] = [[place.lon, place.lat], ...arcs.map((a) => [a.to.lon, a.to.lat] as [number, number])];
+  const arcs = link ? briefArcs(s, link, e!.link!.kind, world) : [];
+  const pts: [number, number][] = arcs.length ? arcs.flatMap((a) => [a.from, a.to]).map((x) => [x.lon, x.lat]) : [[place.lon, place.lat]];
   const feature = s.focus ? featureByName(s.focus, world) : null;
   const cam = offsetCam(arcs.length ? fitCam(pts, 1.5) : storyCam(s.place, feature), 0, 70);
   // Whole titles only: a cut could drop who says so ("…, Houthis say") and leave a claim standing as fact.
@@ -421,7 +431,10 @@ export function buildDeepScene(ctx: DeepContext, s: DeepScriptScene, home: Cam, 
     }
     case 'where': {
       const places = s.placeIds.map((id) => toPlace(pl(id)));
-      const arcs: Arc[] = s.arcs.map((a) => ({ from: toPlace(pl(a.from)), to: toPlace(pl(a.to)), kind: a.kind }));
+      const texts = ctx.events.flatMap((e) => [e.title, e.detail]);
+      const arcs: Arc[] = s.arcs
+        .map((a) => ({ from: toPlace(pl(a.from)), to: toPlace(pl(a.to)), kind: a.kind }))
+        .filter((a) => a.kind !== 'strike' || strikeStated(texts, sideOf(a.from, world), sideOf(a.to, world)));
       const pts: [number, number][] = [...places, ...arcs.flatMap((a) => [a.from, a.to])].map((p) => [p.lon, p.lat]);
       const highlightPts = s.highlights.flatMap((h) => {
         const f = featureByName(h.country, world);

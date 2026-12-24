@@ -125,14 +125,14 @@ export const AiLabel: React.FC<{top: number; text?: string}> = ({top, text = 'AI
 );
 
 /** A labelled place pin, drawn in HTML on top of the map. */
-export const Pin: React.FC<{p: GeoProjection; lon: number; lat: number; label?: string; color?: string; t: number; t0: number; kind?: 'dot' | 'ring' | 'label'; sub?: string; align?: 'left' | 'right'; dy?: number}> = ({p, lon, lat, label, color = C.red, t, t0, kind = 'ring', sub, align = 'right', dy = 0}) => {
+export const Pin: React.FC<{p: GeoProjection; lon: number; lat: number; label?: string; color?: string; t: number; t0: number; kind?: 'dot' | 'ring' | 'label'; sub?: string; align?: 'left' | 'right'; dy?: number; fade?: number}> = ({p, lon, lat, label, color = C.red, t, t0, kind = 'ring', sub, align = 'right', dy = 0, fade = 1}) => {
   const xy = p([lon, lat]);
   if (!xy) return null;
   const a = reveal(t, t0, 0.35);
-  if (a <= 0) return null;
+  if (a * fade <= 0) return null;
   const pulse = ((t - t0) % 1.6) / 1.6;
   return (
-    <div data-layer="map" style={{position: 'absolute', left: xy[0], top: xy[1], opacity: a}}>
+    <div data-layer="map" style={{position: 'absolute', left: xy[0], top: xy[1], opacity: a * fade}}>
       {kind !== 'label' ? (
         <>
           <div style={{position: 'absolute', left: -12, top: -12, width: 24, height: 24, borderRadius: 12, background: color, border: '3px solid #fff', boxShadow: `0 0 18px ${color}`}} />

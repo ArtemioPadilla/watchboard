@@ -278,6 +278,17 @@ corrigió, con su regla (`audit.test.ts`):
 - **Punta de flecha** en los arcos de ataque, y un aviso (`reading-time`, no
   bloquea) cuando un texto dura menos de lo que toma leerlo.
 
+### Flechas de ataque (24 dic 2026)
+
+Los cuatro arcos de ataque que publicó el resumen salían al revés: la flecha
+partía siempre del lugar de la noticia, que es donde cae el golpe ("Pakistani
+airstrikes kill 12 in eastern Afghanistan" iba de Afganistán a Pakistán).
+Ahora `strike.ts` decide quién ataca por las palabras del evento ("Pakistani
+airstrikes", "blamed Saudi Arabia", "struck by Russian drones"): la flecha sale
+del atacante, llega a donde pasó, y sin esas palabras no se dibuja. Vale también
+para el "a fondo". Los puntos del mapa y sus nombres se apagan antes de tocar el
+titular, la línea de contexto, la tarjeta o los subtítulos (`pinFade`).
+
 ## Pendiente
 
 1. Retirar el job anterior de `daily-video.yml` (decisión del dueño).

@@ -15,7 +15,7 @@ import {AiLabel, Arc, Captions, Kicker, Pin, Progress, Sounds, SourceLine, LangC
 import {BRIEF_TIMING, briefTimeline, estimateSegment} from './timing';
 import type {BriefPlan, BriefStory, Earlier} from './types';
 import {shortDate} from './dates';
-import {BRIEF_CAPTION, CARD, SLOT_BOTTOM, cardHeight, cardTiming, kpiMeta, secondBeat} from './beats';
+import {BRIEF_CAPTION, CARD, CONTEXT, HEADLINE, SLOT_BOTTOM, cardHeight, cardTiming, contextBottom, headlineBottom, headlineSize, kpiMeta, pinFade, secondBeat} from './beats';
 
 /** The map's centre line; the top of the photo band, and how far above the band or the card the story's pin must stay. */
 const MAP_CY = H * 0.47;
@@ -63,6 +63,11 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
   const cy = MAP_CY - Math.min(320, Math.max(0, pinY - (slotTop - PIN_CLEAR))) * slotIn;
   const enter = i === 0 ? 1 : reveal(t, starts[i] + BRIEF_TIMING.hop * 0.55, 0.35);
   const durations = starts.slice(1).map((s, k) => s - starts[k]);
+  const arcAt = (k: number) => starts[i] + (i === 0 ? -0.5 : BRIEF_TIMING.hop) + k * 0.3;
+  // The map's clear band: under the headline (and its context line, once there), above the captions or what fills the slot.
+  const contextIn = !isOutro && st.context ? reveal(t, firstEnd - 0.2, 0.35) : 0;
+  const clearTop = headlineBottom(st.headline) + (st.context ? (contextBottom(st.headline, st.context) - headlineBottom(st.headline)) * contextIn : 0);
+  const clearBottom = BRIEF_CAPTION.top - (BRIEF_CAPTION.top - slotTop) * slotIn;
   const landed = i === 0 ? -1 : BRIEF_TIMING.hop * 0.8;
 
   return (
@@ -76,28 +81,31 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
         dim={isOutro ? 0.35 : 0}
         svg={(p) =>
           !isOutro
-            ? st.arcs.map((a, k) => (
-                <Arc key={k} p={p} from={[a.from.lon, a.from.lat]} to={[a.to.lon, a.to.lat]} t={t} t0={starts[i] + (i === 0 ? -0.5 : BRIEF_TIMING.hop) + k * 0.3} color={ARC[a.kind].color} lift={ARC[a.kind].lift} arrow={a.kind === 'strike'} cut={a.kind === 'cut' ? starts[i] + BRIEF_TIMING.hop + 1.4 + k * 0.25 : undefined} />
-              ))
+            ? <g opacity={pinFade(p([st.place.lon, st.place.lat])?.[1] ?? 0, clearTop, clearBottom)}>{st.arcs.map((a, k) => (
+                <Arc key={k} p={p} from={[a.from.lon, a.from.lat]} to={[a.to.lon, a.to.lat]} t={t} t0={arcAt(k)} color={ARC[a.kind].color} lift={ARC[a.kind].lift} arrow={a.kind === 'strike'} cut={a.kind === 'cut' ? starts[i] + BRIEF_TIMING.hop + 1.4 + k * 0.25 : undefined} />
+              ))}</g>
             : null
         }
         html={(p) => {
           if (isOutro) return null;
           // Pins of the "also this week" card, only where the map is still in the clear.
           const extra = also ? (st.elsewhere ?? []).slice(0, also.at.length).filter((x) => { const q = p([x.place.lon, x.place.lat]); return q && q[0] > 20 && q[0] < W - 20 && q[1] > 560 && q[1] < slotTop - 20; }) : [];
-          const all = [st.place, ...st.arcs.map((a) => a.to), ...extra.map((x) => x.place)].map((pl) => ({pl, xy: p([pl.lon, pl.lat])}));
+          // The other end of each arc: a strike comes from it, a link goes to it.
+          const ends = st.arcs.map((a) => (a.kind === 'strike' ? a.from : a.to));
+          const all = [st.place, ...ends, ...extra.map((x) => x.place)].map((pl) => ({pl, xy: p([pl.lon, pl.lat])}));
           const laid = layoutLabels(all.flatMap(({pl, xy}) => (xy ? [{x: xy[0], y: xy[1], label: pl.name.toUpperCase()}] : [])));
           let n = 0;
           const spots = all.map(({xy}) => (xy ? laid[n++] : {show: false, align: 'right' as const, dy: 0}));
+          const fades = all.map(({xy}) => (xy ? pinFade(xy[1], clearTop, clearBottom) : 0));
           return (
             <>
-              <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={spots[0].show ? st.place.name.toUpperCase() : undefined} t={t} t0={starts[i] + landed} color={C.red} align={spots[0].align} dy={spots[0].dy} />
+              <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={spots[0].show ? st.place.name.toUpperCase() : undefined} t={t} t0={starts[i] + landed} color={C.red} align={spots[0].align} dy={spots[0].dy} fade={fades[0]} />
               {st.arcs.map((a, k) => (
-                <Pin key={k} p={p} lon={a.to.lon} lat={a.to.lat} label={spots[k + 1].show ? a.to.name.toUpperCase() : undefined} t={t} t0={starts[i] + BRIEF_TIMING.hop + 0.6 + k * 0.3} kind="dot" color={C.ink} align={spots[k + 1].align} dy={spots[k + 1].dy} />
+                <Pin key={k} p={p} lon={ends[k].lon} lat={ends[k].lat} label={spots[k + 1].show ? ends[k].name.toUpperCase() : undefined} t={t} t0={a.kind === 'strike' ? arcAt(k) - 0.3 : starts[i] + BRIEF_TIMING.hop + 0.6 + k * 0.3} kind="dot" color={C.ink} align={spots[k + 1].align} dy={spots[k + 1].dy} fade={fades[k + 1]} />
               ))}
               {extra.map((x, k) => {
                 const spot = spots[1 + st.arcs.length + k];
-                return <Pin key={`x${k}`} p={p} lon={x.place.lon} lat={x.place.lat} label={spot.show ? x.place.name.toUpperCase() : undefined} t={t} t0={also!.at[(st.elsewhere ?? []).indexOf(x)]} kind="dot" color={C.amber} align={spot.align} dy={spot.dy} />;
+                return <Pin key={`x${k}`} p={p} lon={x.place.lon} lat={x.place.lat} label={spot.show ? x.place.name.toUpperCase() : undefined} t={t} t0={also!.at[(st.elsewhere ?? []).indexOf(x)]} kind="dot" color={C.amber} align={spot.align} dy={spot.dy} fade={fades[1 + st.arcs.length + k]} />;
               })}
             </>
           );
@@ -109,7 +117,7 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
           <div style={{opacity: enter}}>
             <Kicker left={st.tracker.toUpperCase()} right={`${i + 1}/${n} · ${shortDate(st.eventDate, plan.lang)}`} />
             <Headline text={st.headline} highlight={st.highlight} a={enter} />
-            {st.context ? <Context text={st.context} headline={st.headline} a={reveal(t, firstEnd - 0.2, 0.35)} /> : null}
+            {st.context ? <Context text={st.context} headline={st.headline} a={contextIn} /> : null}
           </div>
           {st.photo ? <Band src={st.photo.src} credit={st.photo.credit} a={photoIn} /> : null}
           {also ? <Card items={card} earlier={!st.elsewhere?.length} top={slotTop} a={alsoIn} t={t} at={also.at} /> : null}
@@ -134,13 +142,10 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
   );
 };
 
-/** Longer headlines get a smaller size so four lines still fit above the map. */
-export const headlineSize = (text: string) => (text.length <= 48 ? 84 : text.length <= 66 ? 74 : text.length <= 84 ? 64 : 56);
-
 const Headline: React.FC<{text: string; highlight?: string; a: number}> = ({text, highlight, a}) => {
   const parts = highlight && text.includes(highlight) ? text.split(highlight) : [text];
   return (
-    <div style={{position: 'absolute', top: 336, left: SAFE.left, width: SAFE.right - SAFE.left, fontFamily: FONT, fontWeight: 800, fontSize: headlineSize(text), lineHeight: 1.03, letterSpacing: -2, color: C.ink, transform: `translateY(${(1 - a) * 26}px)`}}>
+    <div style={{position: 'absolute', top: HEADLINE.top, left: SAFE.left, width: SAFE.right - SAFE.left, fontFamily: FONT, fontWeight: 800, fontSize: headlineSize(text), lineHeight: 1.03, letterSpacing: -2, color: C.ink, transform: `translateY(${(1 - a) * 26}px)`}}>
       {parts.length >= 2 ? (
         <>
           {parts[0]}
@@ -156,12 +161,8 @@ const Headline: React.FC<{text: string; highlight?: string; a: number}> = ({text
 
 /** Under the headline: placed by the headline's likely height (lines × size). */
 const Context: React.FC<{text: string; headline: string; a: number}> = ({text, headline, a}) => {
-  const size = headlineSize(headline);
-  const perLine = Math.floor((SAFE.right - SAFE.left) / (size * 0.52));
-  const lines = Math.min(5, Math.ceil(headline.length / perLine));
-  const top = 336 + lines * size * 1.03 + 36;
   return (
-    <div style={{position: 'absolute', top, left: SAFE.left, width: SAFE.right - SAFE.left - 40, fontFamily: FONT, fontWeight: 600, fontSize: 40, lineHeight: 1.2, color: '#C9CFDA', opacity: a, transform: `translateY(${(1 - a) * 16}px)`}}>{text}</div>
+    <div style={{position: 'absolute', top: headlineBottom(headline) + CONTEXT.gap, left: SAFE.left, width: SAFE.right - SAFE.left - 40, fontFamily: FONT, fontWeight: 600, fontSize: CONTEXT.size, lineHeight: `${CONTEXT.leading}px`, color: '#C9CFDA', opacity: a, transform: `translateY(${(1 - a) * 16}px)`}}>{text}</div>
   );
 };
 
