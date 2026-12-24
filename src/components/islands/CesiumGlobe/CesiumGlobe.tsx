@@ -41,7 +41,6 @@ import { useShips, getStoredAisKey, setStoredAisKey } from './useShips';
 import { useGpsJamming } from './useGpsJamming';
 import { useInternetBlackout } from './useInternetBlackout';
 import { useGroundTruth } from './useGroundTruth';
-import { useCinematicMode } from './useCinematicMode';
 import { useLunarMission } from './useLunarMission';
 import { useMissionVectors, DEFAULT_VECTOR_TOGGLES, type VectorToggles } from './useMissionVectors';
 import { useEngineExhaust } from './useEngineExhaust';
@@ -49,7 +48,8 @@ import SelectionCard, { type GenericSelection } from '../shared/SelectionCard';
 import ReplayBar from '../shared/ReplayBar';
 import { trackEvent } from '../../../lib/analytics';
 import { useStoryReplay } from '../shared/useStoryReplay';
-import { replaySteps, replayWindow, type ReplayStep } from '../../../lib/story-replay';
+import { presetCamera } from '../../../lib/preset-camera';
+import { MIN_TOUR_STEPS, replaySteps, replayWindow, type ReplayStep } from '../../../lib/story-replay';
 import { useSelectionHalo } from './useSelectionHalo';
 import {
   type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
@@ -246,9 +246,6 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const handleToggleVector = (key: keyof VectorToggles) => {
     setVectorToggles(prev => ({ ...prev, [key]: !prev[key] }));
   };
-
-  // ── Cinematic mode ──
-  const [cinematicMode, setCinematicMode] = useState(false);
 
   // ── Orbit mode ──
   const [orbitMode, setOrbitMode] = useState<OrbitMode>('off');
@@ -582,7 +579,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   // Initial camera position + store viewer in state for hooks
   const handleViewerReady = useCallback((viewer: CesiumViewer) => {
     const center = mapCenter || { lon: 0, lat: 0 };
-    const firstPreset = Object.values(cameraPresets)[0];
+    const opening = Object.values(cameraPresets)[0];
+    const firstPreset = opening && presetCamera(opening);
     const initLon = firstPreset?.lon ?? center.lon;
     const initLat = firstPreset?.lat ?? center.lat;
     const initAlt = firstPreset?.alt ?? 3_000_000;
@@ -800,8 +798,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     flyToPosition({ lon: pt.lon, lat: pt.lat, alt: 600_000, duration: 1.2 });
   }, [points, handleDateChange, flyToPosition]);
 
-  // "How it unfolded" (audit F6, story-replay.ts; the cinematic mode's
-  // flights, over the tracker's own items): the window's items, or a pile's,
+  // "How it unfolded" (audit F6, story-replay.ts): the window's items, or a pile's,
   // one at a time in the order they happened. Each step selects its item,
   // flies to it and ends the window on its day; the end puts back the
   // reader's window.
@@ -898,39 +895,19 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     return defs;
   }, [wantFrontline, frontline, gdacs, staticLayers, static0, static1, static2]);
 
-  // ── Cinematic mode ──
-  const {
-    activeEventId: cinematicEventId,
-    currentShot,
-    totalShots,
-    currentShotIndex: cinematicShotIndex,
-    shotLabel,
-  } = useCinematicMode(
-    cesiumViewer,
-    cinematicMode,
-    simTimeRef,
-    currentDate,
-    playbackSpeed,
-    lines,
-    points,
-    events,
-    cameraPresets,
-  );
-
   // ── Lunar mission trajectory ──
   const { telemetryRef, positionRef, trackSpacecraft } = useLunarMission(cesiumViewer, missionTrajectory ?? null, simTimeRef);
-  const { vectorsRef } = useMissionVectors(cesiumViewer, missionTrajectory ?? null, simTimeRef, positionRef, vectorToggles);
+  const { vectorsRef } = useMissionVectors(cesiumViewer, missionTrajectory ?? null, simTimeRef, vectorToggles);
   useEngineExhaust(cesiumViewer, positionRef, vectorsRef, simTimeRef);
 
-  const handleToggleCinematic = useCallback(() => {
-    setCinematicMode(prev => {
-      if (!prev) {
-        handleOrbitMode('off');
-        setEventsOpen(true);
-      }
-      return !prev;
-    });
-  }, [handleOrbitMode]);
+  // The toolbar's guided tour is the replay from its first item, with its
+  // Previous, Next and End. It used to pick its shot by the simulated hour,
+  // which on a live tracker is now: it opened on the last one and stayed.
+  const toggleTour = useCallback(() => {
+    if (replay.active) { replay.stop(); return; }
+    handleOrbitMode('off');
+    beginReplay(replayable);
+  }, [replay.active, replay.stop, handleOrbitMode, beginReplay, replayable]);
 
   // Drop the event from the URL only when the user closes the intel panel,
   // not on mount (the panel starts closed before the ?event= effect runs).
@@ -1111,14 +1088,6 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
         </div>
       )}
 
-      {/* Cinematic mode overlay */}
-      {cinematicMode && currentShot && (
-        <div className="cinematic-overlay wb-panel">
-          <div className="cinematic-shot-counter">{tf('globe.shotOf', locale, { n: cinematicShotIndex + 1, total: totalShots })}</div>
-          <div className="cinematic-shot-label">{shotLabel}</div>
-        </div>
-      )}
-
       {/* Right column — stacked panels */}
       <div className="globe-slot globe-slot--right">
         {dossier.target && (
@@ -1141,14 +1110,16 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             window={timeWindow}
             isOpen={eventsOpen}
             onToggle={() => setEventsOpen(prev => !prev)}
-            activeEventId={cinematicMode ? cinematicEventId : urlEventId ?? undefined}
+            activeEventId={urlEventId ?? undefined}
             locatableIds={locatableIds}
             onLocate={locateEvent}
           />
         )}
 
-        {/* Telemetry (mission preset only) */}
-        {hasPanelInSlot('right', 'telemetry') && missionTrajectory && (
+        {/* Telemetry (mission preset only). It steps aside for the events:
+            on a laptop both left the list 21 px, and the bar below keeps
+            the altitude and the speed. */}
+        {hasPanelInSlot('right', 'telemetry') && missionTrajectory && !eventsOpen && (
           <CollapsiblePanel id="telemetry" label={t('globe.telemetry', locale)} defaultExpanded={true}>
             <MissionTelemetry telemetryRef={telemetryRef} vectorsRef={vectorsRef} vectorToggles={vectorToggles} />
           </CollapsiblePanel>
@@ -1271,8 +1242,8 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             onOrbitMode={handleOrbitMode}
             cameraPresets={cameraPresets}
             categories={filterCats}
-            cinematicMode={cinematicMode}
-            onToggleCinematic={handleToggleCinematic}
+            tourActive={replay.active}
+            onToggleTour={replay.active || replayable.length >= MIN_TOUR_STEPS ? toggleTour : undefined}
             vectorToggles={missionTrajectory ? vectorToggles : undefined}
             onToggleVector={handleToggleVector}
           />
@@ -1292,7 +1263,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           onTrackSpacecraft={trackSpacecraft}
           eventsOpen={eventsOpen}
           onToggleEvents={() => setEventsOpen(prev => !prev)}
-          activeEventId={cinematicMode ? cinematicEventId : urlEventId ?? undefined}
+          activeEventId={urlEventId ?? undefined}
           activeFilters={activeFilters}
           onToggleFilter={toggleFilter}
           pointCounts={pointCounts}

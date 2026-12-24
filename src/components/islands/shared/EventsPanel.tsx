@@ -29,7 +29,7 @@ interface Props {
   isOpen: boolean;
   onToggle: () => void;
   variant: 'map' | 'globe';
-  /** The event the globe's cinematic mode or a `?event=` link is on: opened and scrolled to. */
+  /** The event a `?event=` link is on: opened and scrolled to. */
   activeEventId?: string | null;
   /** Events with a map point of the same id: opening one selects it (audit F1). */
   locatableIds?: ReadonlySet<string>;
@@ -65,7 +65,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
     wasOpen.current = isOpen;
   }, [isOpen]);
 
-  // The cinematic mode or a shared link highlights an event: open it.
+  // A shared link highlights an event: open it.
   useEffect(() => {
     if (activeEventId) setExpandedId(activeEventId);
   }, [activeEventId]);

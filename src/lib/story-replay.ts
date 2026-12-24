@@ -20,6 +20,8 @@ import type { TimeWindow } from './time-window';
 export const REPLAY_MAX_STEPS = 20;
 /** Event-linked items needed, and at least half of the steps there could be, before the replay keeps only those. */
 export const REPLAY_MIN_EVENTS = 3;
+/** The globe's guided tour is offered from this many steps. */
+export const MIN_TOUR_STEPS = 3;
 /** Time on each step while playing. */
 export const REPLAY_STEP_MS = 4500;
 
