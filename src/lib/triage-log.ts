@@ -53,7 +53,7 @@ export function readTriageLog(path: string): TriageLog {
  * there would grow a file the audit page downloads by ~400 bytes an entry.
  */
 function withoutFeedSummary(this: unknown, key: string, value: unknown): unknown {
-  if (key === 'summary' && this && typeof this === 'object' && 'feedOrigin' in this && 'url' in this) return undefined;
+  if ((key === 'summary' || key === 'articleTitle') && this && typeof this === 'object' && 'feedOrigin' in this && 'url' in this) return undefined;
   return value;
 }
 

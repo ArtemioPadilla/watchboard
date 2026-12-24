@@ -49,7 +49,7 @@ export function useAlerts(enabled = true, trackerSlug?: string | null) {
   const r = useLiveSource<AlertsFile>(spec, { enabled });
   const entries: AlertEntry[] = useMemo(() => {
     const all = r.data?.entries ?? [];
-    return trackerSlug ? all.filter(e => e.tracker === trackerSlug) : all;
+    return trackerSlug ? all.filter(e => e.tracker === trackerSlug || e.also?.includes(trackerSlug)) : all;
   }, [r.data, trackerSlug]);
-  return { entries, generated: r.data?.generated ?? null, status: r.status, updatedAt: r.updatedAt, error: r.error };
+  return { entries, hours: r.data?.coveredHours ?? r.data?.windowHours ?? 72, generated: r.data?.generated ?? null, status: r.status, updatedAt: r.updatedAt, error: r.error };
 }

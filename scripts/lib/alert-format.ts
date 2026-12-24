@@ -47,6 +47,7 @@ import {
   majorOutletForName,
   type Tier,
 } from '../../src/lib/source-tiers.js';
+import { guessLang } from '../../src/lib/coverage/text.js';
 import { esShortDate, spanishTrackerUrl } from './spanish-channels.js';
 
 export const SITE_URL = 'https://watchboard.dev';
@@ -203,7 +204,28 @@ export function countIndependentSources(sameStory: AlertSource[]): number {
 const ES_MARKERS = /\b(el|la|los|las|del|que|por|para|con|una|tras|según|sobre|ante|entre|sus|más|año|años|también)\b/gi;
 const EN_MARKERS = /\b(the|of|and|to|is|for|on|with|after|as|by|from|at|says|over|into|its|was|were|has|have)\b/gi;
 
-/** Language of a headline, for the label and Bluesky's `langs`. */
+/**
+ * The language of a headline, or null when it is neither English nor Spanish:
+ * no channel of ours speaks it, so it waits for the heavy scan. Le Monde's
+ * French went out as English twice and as Spanish once (22 and 23 Dec 2026),
+ * because only those two were told apart.
+ */
+export function headlineLang(c: { title: string; source?: string; language?: string }): AlertLang | null {
+  if (c.language === 'es' || c.source === 'google-news-mx') return 'es';
+  if (c.language === 'en') return 'en';
+  if (c.language) return null;
+  const lang = guessLang(c.title);
+  if (lang === 'fr' || lang === 'pt' || (splitOutletSuffix(c.title).headline.match(/[^\p{Script=Latin}\P{L}]/gu) ?? []).length > 10) return null;
+  if (lang === 'es' || guessAlertLang(c) === 'es') return 'es';
+  // Words Latin languages share ("en", "de", "la") and not one of English:
+  // which of them it is cannot be told, but it is not English.
+  if (lang === null && !EN_MARKERS_ANY.test(c.title) && (c.title.match(LATIN_MARKERS) ?? []).length >= 2) return null;
+  return 'en';
+}
+const EN_MARKERS_ANY = /\b(?:the|of|and|to|is|for|on|with|after|as|by|from|at|says|over|in|its|was|were|has|have|amid)\b/i;
+const LATIN_MARKERS = /\b(?:en|de|la|le|les|des|du|et|que|da|do|dos|em|di|della|il)\b/gi;
+
+/** English or Spanish, for the labels and Bluesky's `langs`. */
 export function guessAlertLang(c: { title: string; source?: string; language?: string }): AlertLang {
   if (c.language === 'es' || c.source === 'google-news-mx') return 'es';
   if (c.language === 'en') return 'en';
@@ -270,13 +292,25 @@ function cleanParagraph(p: string, publisher?: AlertPublisher): string {
   return s.replace(/\s*[:|\-–—]\s*$/, '').replace(/\s+/g, ' ').trim();
 }
 
+/** "CNN’s Gage Goulding reports.": who presents the video. */
+const BYLINE = /(?<=[.!?”"])\s+[A-Z][\p{L}’'.]*(?:\s[A-Z][\p{L}’'.]*){1,4} reports\.?\s*$/u;
+
+/**
+ * Where a post turns from the background to the news: "Thousands of North
+ * Korean troops have been sent to fight alongside Russia. Now, a monument in
+ * Russia is honoring those killed": the alert gave the first sentence alone,
+ * known for two years (24 Dec 2026).
+ */
+const NEWS_TURN = /^(?:But )?(?:Now|Ahora),?\s/;
+
 const SENTENCE_END = /[.!?…]["”’')\]]?$/;
 
 /**
  * The headline as a reader should see it: no outlet suffix, no short link,
  * no "JUST IN -" / "BREAKING:", no hashtag list, no "Follow @… for more",
  * no "READ: <link>", one line. A multi-paragraph post keeps its first
- * paragraph when that is a sentence of its own. A title the realtime poller
+ * paragraph when that is a sentence of its own, and the second with it when
+ * that is where the news comes (NEWS_TURN). A title the realtime poller
  * cut at RAW_TITLE_MAX loses its unfinished last sentence, or its unfinished
  * last word (marked "…"), so a word is never shown cut in half.
  * Falls back to the flattened raw title if cleaning would leave nothing.
@@ -285,7 +319,9 @@ export function cleanHeadline(title: string, publisher?: AlertPublisher): string
   const raw = title.replace(/\r/g, '');
   const paras = raw.split(/\n\s*\n/).map((p) => cleanParagraph(p, publisher)).filter(Boolean);
   if (paras.length === 0) return raw.replace(/\s+/g, ' ').trim();
-  let out = paras[0].split(' ').length >= 6 ? paras[0] : paras.join(' ');
+  const turn = paras.findIndex((p, i) => i > 0 && NEWS_TURN.test(p));
+  let out = paras[0].split(' ').length < 6 ? paras.join(' ') : paras.slice(0, turn + 1 || 1).join(' ');
+  if (turn > 0) out = out.replace(BYLINE, '');
 
   const rawTail = raw.trimEnd().split(/\s+/).pop() ?? '';
   const cutByPoller = raw.length >= RAW_TITLE_MAX && out === paras.join(' ') && out.endsWith(rawTail) && !SENTENCE_END.test(out);
@@ -308,7 +344,14 @@ export function splitSentences(s: string): string[] {
  */
 export function fitHeadline(headline: string, max: number, measure: (s: string) => number = graphemeLength): string {
   if (measure(headline) <= max) return headline;
-  const sentences = splitSentences(headline);
+  let sentences = splitSentences(headline);
+  const turn = sentences.findIndex((s, i) => i > 0 && NEWS_TURN.test(s));
+  if (turn > 0) {
+    // The background goes before the news does.
+    sentences = sentences.slice(turn);
+    headline = sentences.join(' ');
+    if (measure(headline) <= max) return headline;
+  }
   for (let n = sentences.length - 1; n >= 1; n--) {
     const s = sentences.slice(0, n).join(' ');
     if (measure(s) <= max) return s;
@@ -381,13 +424,14 @@ const isoDay = (s: string | undefined): string | null => (s && /^\d{4}-\d{2}-\d{
  * One line of context from the tracker's own data, or undefined. Never
  * invented: every word comes from kpis.json or an event partition.
  *
- *   1. A KPI whose label shares a meaningful word with the headline (the
- *      tracker's own name words do not count), re-verified within
+ *   1. A KPI whose label shares two meaningful words with the headline, or one
+ *      that is at least half of the label (the tracker's own name words do
+ *      not count), re-verified within
  *      CONTEXT_MAX_AGE_DAYS. Most shared words wins, then the newest, then
  *      file order. Calendar counters are skipped.
  *   2. Otherwise the newest event of the last CONTEXT_MAX_AGE_DAYS that is
- *      not marked unverified, is not this same story, and has a title short
- *      enough to quote whole.
+ *      not marked unverified, is not this same story, shares two meaningful
+ *      words with the headline, and has a title short enough to quote whole.
  */
 export function pickAlertContext(input: {
   headline: string;
@@ -412,8 +456,10 @@ export function pickAlertContext(input: {
     const value = kpi.value?.trim();
     if (!value || value.length > CONTEXT_KPI_VALUE_MAX || !kpi.label?.trim()) return;
     let overlap = 0;
-    for (const w of contentStems(kpi.label, identity)) if (headWords.has(w)) overlap++;
-    if (overlap === 0) return;
+    const label = contentStems(kpi.label, identity);
+    for (const w of label) if (headWords.has(w)) overlap++;
+    // One word of a long label is a coincidence, not the same matter.
+    if (overlap === 0 || (overlap === 1 && label.size > 2)) return;
     if (!best || overlap > best.overlap || (overlap === best.overlap && asOf > best.asOf)) best = { kpi, asOf, overlap, i };
   });
   if (best) {
@@ -430,6 +476,8 @@ export function pickAlertContext(input: {
     if (!title || title.length > CONTEXT_EVENT_TITLE_MAX) continue;
     if (e.status === 'unverified') continue;
     if (input.isSameStory?.(title)) continue;
+    // The newest event of the topic is not context by being the newest: it has to be about the same thing.
+    if ([...contentStems(title, identity)].filter((w) => headWords.has(w)).length < 2) continue;
     return { kind: 'event', date, title };
   }
   return undefined;

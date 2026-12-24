@@ -72,6 +72,7 @@ import {
 import { loadHealthFile, saveHealthFile } from './lib/source-health-node.js';
 import { appendTriageEntries, readTriageLog } from '../src/lib/triage-log.js';
 import { buildAlertsFile } from '../src/lib/alerts-file.js';
+import { eventPermalink } from '../src/lib/event-slug.js';
 import { parseGdacsRss, buildGdacsFile, gdacsToCandidates, GDACS_RSS_URL } from './lib/gdacs.js';
 import { loadAllTrackers } from './lib/load-trackers-node.js';
 import { refreshGazetteerFile } from './lib/gazetteer-node.js';
@@ -85,6 +86,7 @@ import {
   formatBlueskyAlert,
   publisherOf,
   guessAlertLang,
+  headlineLang,
   isPublicAlert,
   countIndependentSources,
   cleanHeadline,
@@ -98,14 +100,15 @@ import {
   type ContextEvent,
   type ContextKpi,
 } from './lib/alert-format.js';
-import { alertWorthiness } from './lib/alert-worthiness.js';
+import { alertWorthiness, refersBack } from './lib/alert-worthiness.js';
+import { buildToldIndex, loadFiledEvents, TOLD_DAYS, type ToldMatch } from './lib/told-stories.js';
 import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 import {
   missingSpanishWarning, servedSpanishFile, spanishBlueskyProblem, spanishChannels, spanishTelegramProblem,
   SPANISH_SECRETS,
 } from './lib/spanish-channels.js';
 
-import { topicKeyOf, sameTopic } from './lib/topic-key.js';
+import { topicKeyOf, sameTopic, sameTopicElsewhere } from './lib/topic-key.js';
 // Moved to scripts/lib/topic-key.ts so telegram-updates.ts can match an
 // update to its alert without importing this script; re-exported for callers.
 export { topicKeyOf, sameTopic };
@@ -684,7 +687,7 @@ export function alertLimits(
   const cooldownFrom = new Date(now.getTime() - TOPIC_COOLDOWN_HOURS * 3600_000).toISOString();
   const today = now.toISOString().slice(0, 10);
   return {
-    dupe: mine.some((a) => a.ts > cooldownFrom && a.tracker === tracker && sameTopic(a.topicKey, key)),
+    dupe: mine.some((a) => a.ts > cooldownFrom && (a.tracker === tracker ? sameTopic(a.topicKey, key) : sameTopicElsewhere(a.topicKey, key))),
     sentToday: mine.filter((a) => a.ts.slice(0, 10) === today).length,
   };
 }
@@ -747,7 +750,32 @@ export function loadAlertContext(
 /** Max age of a queued candidate that may still corroborate a new one. */
 const CORROBORATION_WINDOW_HOURS = 24;
 
-type StoryItem = { title: string; url: string; timestamp?: string; source?: string; sourceTier?: 1 | 2 | 3 };
+type StoryItem = { title: string; url: string; timestamp?: string; source?: string; sourceTier?: 1 | 2 | 3; articleTitle?: string };
+
+/**
+ * The words the alert is made of: the post's own, unless it points back at
+ * something it never names (refersBack), and then the headline of the
+ * article it links. Null when that one is no better: no alert.
+ */
+export function alertTitle(cand: Pick<StoryItem, 'title' | 'articleTitle'>): string | null {
+  if (!refersBack(cleanHeadline(cand.title))) return cand.title;
+  const own = cand.articleTitle;
+  return own && !refersBack(cleanHeadline(own)) ? own : null;
+}
+
+/**
+ * The topic that has the story, when it is not the one the keywords chose
+ * (told-stories.ts): the alert links it, and the heavy scan gets both.
+ */
+export function rehome(route: RouteResult, home: ToldMatch | null): RouteResult {
+  if (!home || !route.tracker || home.event.tracker === route.tracker) return route;
+  const tracker = home.event.tracker;
+  return {
+    ...route, tracker,
+    alsoTrackers: [route.tracker, ...route.alsoTrackers.filter((s) => s !== tracker)],
+    countryTrackers: route.countryTrackers.filter((s) => s !== tracker),
+  };
+}
 
 /**
  * Same-story items from this scan and the pending queue, for the
@@ -773,7 +801,9 @@ export function sameStoryPool(cand: StoryItem, pool: StoryItem[], now: Date = ne
  * The two content rules a high-scoring candidate must pass before it may be
  * posted, in order: C-05 (a tier 1–2 publisher, or a second independent
  * publisher on the story) and worthiness (a hard event, a figure or wide
- * coverage — scripts/lib/alert-worthiness.ts). `withheld` is the audit-log
+ * coverage — scripts/lib/alert-worthiness.ts). And none about a fact a topic
+ * already has from today or yesterday (`told`): "not yet verified" would come
+ * hours after the verified one. `withheld` is the audit-log
  * note when either fails; the candidate is queued for the heavy scan either
  * way. Cooldown, daily cap and channel routing come after this.
  */
@@ -782,12 +812,15 @@ export function publicAlertGate(
   tracker: { slug: string; name?: string; shortName?: string },
   pool: StoryItem[],
   now: Date = new Date(),
+  told: ToldMatch | null = null,
 ): { sources: number; publisher: ReturnType<typeof publisherOf>; withheld?: string } {
   const publisher = publisherOf(cand);
   const sources = countIndependentSources(sameStoryPool(cand, pool, now));
   if (!isPublicAlert(publisher, sources)) {
     return { sources, publisher, withheld: `alert withheld: ${publisher.name} is tier ${publisher.tier} with ${sources} independent source(s)` };
   }
+  if (told) return { sources, publisher, withheld: `alert withheld: already told (${told.event.tracker}/${told.event.id}, ${told.event.date})` };
+  if (!alertTitle(cand)) return { sources, publisher, withheld: 'alert withheld: the post does not name what it is about' };
   const worth = alertWorthiness({ title: cand.title, tracker, sources });
   if (!worth.worthy) return { sources, publisher, withheld: `alert withheld: ${worth.reason}` };
   return { sources, publisher };
@@ -1072,6 +1105,11 @@ async function main() {
   // Build a Set of URLs already in the queue to prevent duplicate entries.
   const pendingUrls = new Set(pending.entries.map((e) => e.candidate.url));
 
+  // What the topics already have, to link the right one and not to alert twice.
+  const filed = loadFiledEvents(PATHS.trackersDir, trackers.filter((t) => !t.frozen).map((t) => t.slug));
+  const told = buildToldIndex(filed, [...readTriageLog(PATHS.triageLog).entries.map((e) => e.candidate), ...fresh]);
+  console.log(`[light-scan] ${filed.length} filed events of the last days to compare with`);
+
   const logEntries: TriageLogEntry[] = expiredLogEntries(split.expired);
   let posted = 0, deferred = 0, discarded = 0, queued = 0, withheld = 0;
   // What may corroborate a story: every fresh headline of this scan plus the
@@ -1084,7 +1122,8 @@ async function main() {
     // headline names (ON-11): the same routeCandidate the labelled fixture
     // in tests/scan-scoring.test.ts measures.
     // (`routed`, not `route`: the alert branch below has its own channel `route`.)
-    const routed = routeCandidate(cand, indexMap, anchors.mentions(cand.title), countryTrackersIn(cand.title));
+    const byWords = routeCandidate(cand, indexMap, anchors.mentions(cand.title), countryTrackersIn(cand.title));
+    const routed = byWords.decision === 'discard' ? byWords : rehome(byWords, told.match(cand, { prefer: byWords.tracker }));
     const bestScore = routed.detail.score;
     const bestSlug = routed.tracker;
     // Geoparse once per candidate against the best tracker; GDACS georss
@@ -1128,15 +1167,17 @@ async function main() {
       // Spanish channels, an English one only to the English ones.
       state.alerted = state.alerted ?? [];
       const key = topicKeyOf(cand.title);
-      const lang = guessAlertLang(cand);
-      const route = alertRoute(lang, process.env);
+      const spoken = headlineLang(cand);
+      const lang: AlertLang = spoken ?? 'en';
+      const route = spoken ? alertRoute(lang, process.env) : { ok: false as const, reason: 'the headline is in neither English nor Spanish' };
       const { dupe, sentToday } = alertLimits(state.alerted, lang, bestSlug, key);
 
       // Public only from a tier 1–2 publisher, or with a second independent
       // publisher on the same story (C-05), and only when the headline
       // reports a hard event, carries a figure or the story is widely covered
       // (alert-worthiness). Anything else goes to the queue only.
-      const gate = publicAlertGate(cand, { slug: bestSlug, ...trackerInfo.get(bestSlug) }, corroborationPool);
+      const gate = publicAlertGate(cand, { slug: bestSlug, ...trackerInfo.get(bestSlug) }, corroborationPool,
+        new Date(), told.match(cand, { days: TOLD_DAYS, prefer: bestSlug }));
       const sources = gate.sources;
 
       let outcome: SendOutcome | null = null;
@@ -1149,7 +1190,7 @@ async function main() {
         console.log(`[light-scan] ${gate.withheld} — queued only: ${cand.title.slice(0, 70)}`);
       } else if (!route.ok) {
         note = `alert not posted: ${route.reason}`;
-        if (!warnedSpanish) {
+        if (spoken === 'es' && !warnedSpanish) {
           console.log(lang === 'es' && !spanishChannels(process.env).telegramChatId
             ? `[light-scan] ${missingSpanishWarning('telegram', 'Spanish-headline alerts')}`
             : `[light-scan] ::error::${route.reason}`);
@@ -1163,8 +1204,9 @@ async function main() {
         note = `alert skipped (daily cap ${ALERT_DAILY_CAP}${lang === 'es' ? ', Spanish channel' : ''})`;
         console.log(`[light-scan] daily alert cap reached (${ALERT_DAILY_CAP}, ${lang}) — queued only`);
       } else {
-        const alert = buildPublicAlert({ ...cand, language: lang }, {
-          score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, cand.title, lang),
+        const title = alertTitle(cand) ?? cand.title;
+        const alert = buildPublicAlert({ ...cand, title, language: lang }, {
+          score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, title, lang),
         });
         const result = await alertAndRecord(
           state,
@@ -1194,7 +1236,7 @@ async function main() {
         // An `unknown` outcome is never queued here: it may be public.
         state.telegramFailed = state.telegramFailed ?? [];
         state.telegramFailed.push({
-          url: cand.url, title: cand.title, tracker: bestSlug,
+          url: cand.url, title: alertTitle(cand) ?? cand.title, tracker: bestSlug,
           score: bestScore, ts: new Date().toISOString(),
           ...(lang === 'es' ? { lang: 'es' as const } : {}),
         });
@@ -1254,7 +1296,11 @@ async function main() {
   // Alerts whose URL a tracker event now cites are marked resolved so the
   // globe's dotted pin yields to the real event (plan E6.H2).
   const resolvedUrls = collectRecentEventUrls(PATHS.trackersDir, 7);
-  const alertsFile = buildAlertsFile(readTriageLog(PATHS.triageLog).entries, new Date(), resolvedUrls);
+  const eventPathOf = (e: TriageLogEntry): string | null => {
+    const hit = told.match(e.candidate, { now: new Date(e.timestamp), prefer: e.candidate.matchedTracker })?.event;
+    return hit ? eventPermalink(hit.tracker, hit.date, hit.id) : null;
+  };
+  const alertsFile = buildAlertsFile(readTriageLog(PATHS.triageLog).entries, new Date(), resolvedUrls, eventPathOf);
   writeFileSync(PATHS.alerts, JSON.stringify(alertsFile, null, 2), 'utf8');
   console.log(`[light-scan] alerts.json: ${alertsFile.entries.length} entries (${Buffer.byteLength(JSON.stringify(alertsFile))} bytes)`);
   state.lastScan = new Date().toISOString();

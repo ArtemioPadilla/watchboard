@@ -86,3 +86,14 @@ export function sameTopic(a: string, b: string): boolean {
   if (shared >= TOPIC_MIN_SHARED) return true;
   return shared / Math.min(A.size, B.size) >= TOPIC_MATCH_RATIO;
 }
+
+/**
+ * The same, between alerts of two different topics: three words in common are
+ * not enough there ("Israeli strike kills" says which war, not which strike).
+ */
+export function sameTopicElsewhere(a: string, b: string): boolean {
+  const A = a.split(' ').filter(Boolean);
+  const B = new Set(b.split(' ').filter(Boolean));
+  const shared = A.filter((w) => B.has(w)).length;
+  return shared >= TOPIC_MIN_SHARED && shared / Math.min(A.length, B.size) >= TOPIC_MATCH_RATIO;
+}

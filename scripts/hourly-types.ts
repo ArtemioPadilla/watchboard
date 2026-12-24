@@ -97,6 +97,8 @@ export interface Candidate {
    * ON-11, scripts/lib/entity-anchors.ts). Absent when there are none.
    */
   alsoTrackers?: string[];
+  /** The headline of the article a post links, from its card (Bluesky). */
+  articleTitle?: string;
   /**
    * The feed item's own description (RSS `description`, Atom `summary`),
    * tags stripped, at most FEED_SUMMARY_MAX characters. The act job hands it
@@ -584,7 +586,7 @@ export function normalizeCandidate(
   raw: { title: string; url: string; source: string; timestamp: string },
   matchedTracker: string | null,
   feedOrigin: Candidate['feedOrigin'],
-  extra: Pick<Candidate, 'sourceTier' | 'language' | 'summary'> = {},
+  extra: Pick<Candidate, 'sourceTier' | 'language' | 'summary' | 'articleTitle'> = {},
 ): Candidate {
   return {
     title: raw.title,

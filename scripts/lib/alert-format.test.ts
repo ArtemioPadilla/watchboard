@@ -206,6 +206,12 @@ describe('cleanHeadline: real triage-log titles', () => {
     for (const w of words) expect(title.split(/\s+/)).toContain(w);
   });
 
+  it('a post that turns from the background to the news keeps the news (CNN, 24 Dec 2026)', () => {
+    const cnn = 'Thousands of North Korean troops have been sent to fight alongside Russia in its war against Ukraine. \n\nNow, a monument in Russia is honoring those killed in fighting, a symbol of the growing military alliance between Moscow and Pyongyang. CNN’s Gage Goulding reports.';
+    expect(cleanHeadline(cnn)).toMatch(/^Thousands of North Korean troops .* Now, a monument in Russia .* Pyongyang\.$/);
+    expect(fitHeadline(cleanHeadline(cnn), 160)).toBe('Now, a monument in Russia is honoring those killed in fighting, a symbol of the growing military alliance between Moscow and Pyongyang.');
+  });
+
   it('never returns an empty headline', () => {
     expect(cleanHeadline('https://insiderpaper.com/x')).toBe('https://insiderpaper.com/x');
   });
@@ -245,18 +251,27 @@ describe('pickAlertContext: only the tracker\'s own data, never invented', () =>
 
   it('the tracker\'s own name words, calendar counters and stale KPIs do not match', () => {
     const c = pickAlertContext({ ...base, headline: 'Yemen conflict: hospital days of talks' });
-    expect(c?.kind).toBe('event');
+    expect(c).toBeUndefined();
   });
 
   it('otherwise the newest verified event of the window that is not this story', () => {
-    const c = pickAlertContext({ ...base, headline: 'Houthis claim attacks on Jeddah port', isSameStory: (t) => t.startsWith('UK-made') });
+    const c = pickAlertContext({ ...base, headline: 'Houthis say a second drone was lost near Riyadh', isSameStory: (t) => t.startsWith('UK-made') });
     expect(c).toEqual({ kind: 'event', date: '2026-12-13', title: 'Houthi drone downed near Riyadh' });
     expect(contextLine(c!, NOW)).toBe('Previously on the tracker (Dec 13): Houthi drone downed near Riyadh');
   });
 
   it('skips unverified events and picks the newest day', () => {
-    const c = pickAlertContext({ ...base, headline: 'Houthis claim attacks on Jeddah port' });
+    const c = pickAlertContext({ ...base, headline: 'Report on the British munition used against a wedding' });
     expect(c).toEqual({ kind: 'event', date: '2026-12-14', title: 'UK-made munition apparently used in deadly Saudi airstrike on Yemen, Guardian reports' });
+  });
+
+  it('the newest event is not context when it is about something else', () => {
+    expect(pickAlertContext({ ...base, headline: 'Oil prices climb in Aden' })).toBeUndefined();
+  });
+
+  it('one word of a long label is no reason to show a figure', () => {
+    const cost: ContextKpi[] = [{ label: 'Annual Cost of Violence to the Economy', value: '$220B', lastUpdated: '2026-12-14' }];
+    expect(pickAlertContext({ ...base, events: [], kpis: cost, headline: 'Violence flares after a football match' })).toBeUndefined();
   });
 
   it('nothing reliable → no context line', () => {

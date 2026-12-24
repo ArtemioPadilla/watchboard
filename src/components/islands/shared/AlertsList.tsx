@@ -25,6 +25,10 @@ interface Props {
   /** Hide the filter row (mobile tracker feed shows one tracker only). */
   compact?: boolean;
   now?: number;
+  /** Hours the list reaches back, for the line that says there are none. */
+  hours?: number;
+  /** The reader-facing name of a topic; without one the topic is not named. */
+  topicName?: (slug: string) => string | undefined;
 }
 
 export function timeAgo(iso: string | number, now: number, locale: string): string {
@@ -38,6 +42,13 @@ export function timeAgo(iso: string | number, now: number, locale: string): stri
   return `${Math.round(h / 24)} d`;
 }
 
+const basePath = `${(import.meta.env.BASE_URL ?? '/').replace(/\/$/, '')}/`;
+
+/** "detected 3 h ago": the age of our finding it, not of what happened. */
+function seenAgo(ago: string, locale: string): string {
+  return !ago || ago === t('source.justNow', locale as never) ? ago : t('alerts.seen', locale as never).replace('{ago}', ago);
+}
+
 function quakeSeverity(mag: number): AlertSeverity {
   if (mag >= 6) return 'critical';
   if (mag >= 5) return 'high';
@@ -49,7 +60,7 @@ function quakeSeverity(mag: number): AlertSeverity {
  * Severity-coloured list of light-scan alerts (and optionally M≥4.5
  * earthquakes). The label is the score and the tier; nothing is invented.
  */
-export default function AlertsList({ entries, quakes = [], filter, onFilter, onSelect, onLocate, compact = false, now = Date.now() }: Props) {
+export default function AlertsList({ entries, quakes = [], filter, onFilter, onSelect, onLocate, compact = false, now = Date.now(), hours = 72, topicName }: Props) {
   const locale = useLocale();
   const [expanded, setExpanded] = useState<string | null>(null);
   // Ids seen at mount; anything that arrives later (5-min poll) is "new" and
@@ -122,7 +133,7 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
           </ul>
         )
       ) : visible.length === 0 ? (
-        <div className="alerts-empty">{t('alerts.none', locale)}</div>
+        <div className="alerts-empty">{t('alerts.none', locale).replace('{h}', String(hours))}</div>
       ) : (
         <ul className="alerts-items">
           {visible.map(e => {
@@ -145,10 +156,18 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
                   </span>
                   <span className="alerts-title">{e.title}</span>
                   <span className="alerts-meta">
-                    {e.tracker ?? t('alerts.newTracker', locale)} · {e.source.replace(/^bsky:/, '@')}
-                    {e.sourceTier ? ` · T${e.sourceTier}` : ''} · {timeAgo(e.timestamp, now, locale)}
+                    {[
+                      e.tracker ? topicName?.(e.tracker) : t('alerts.newTracker', locale),
+                      e.source.replace(/^bsky:/, '@') + (e.sourceTier ? ` · T${e.sourceTier}` : ''),
+                      seenAgo(timeAgo(e.timestamp, now, locale), locale),
+                    ].filter(Boolean).join(' · ')}
                   </span>
                 </button>
+                {e.eventPath && (
+                  <a className="alerts-filed" href={`${basePath}${e.eventPath.replace(/^\//, '')}`} hrefLang={locale === 'en' ? undefined : 'en'}>
+                    {t('alerts.filed', locale)}
+                  </a>
+                )}
                 <div className="alerts-item-actions">
                   {e.geo && onLocate && (
                     <button type="button" className="alerts-action" title={t('alerts.locate', locale)} onClick={() => onLocate(e.geo!.lat, e.geo!.lon, e.geo!.place ?? e.title)}>

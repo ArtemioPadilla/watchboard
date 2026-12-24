@@ -8,7 +8,9 @@
  * five minutes. Pure function so the size and window rules are tested.
  */
 import type { TriageLogEntry } from '../../scripts/hourly-types';
-import { severityFromScore, type AlertSeverity } from './alert-severity';
+import { alertWorthiness } from '../../scripts/lib/alert-worthiness';
+import { cleanHeadline, tokens } from './coverage/text';
+import { severityFromScore, severityRank, type AlertSeverity } from './alert-severity';
 
 export interface AlertEntry {
   /** Stable id: sha-free, derived from timestamp + url so re-runs dedupe. */
@@ -26,14 +28,20 @@ export interface AlertEntry {
   scanType: TriageLogEntry['scanType'];
   /** Filled by E6 geoparsing when a place was resolved. */
   geo?: { lat: number; lon: number; place?: string };
-  /** True once a tracker event cites this URL: the pin yields to the event. */
+  /** True once a tracker event cites this URL or tells the same fact: the pin yields to the event. */
   resolved?: boolean;
+  /** That event's page, when it was found by what it says. */
+  eventPath?: string;
+  /** Other topics the same news was matched to by another item. */
+  also?: string[];
 }
 
 export interface AlertsFile {
   version: 1;
   generated: string;
   windowHours: number;
+  /** Hours the list really reaches back: less than the window once it is cut at ALERTS_MAX_ENTRIES. */
+  coveredHours?: number;
   entries: AlertEntry[];
 }
 
@@ -63,18 +71,37 @@ export function alertId(e: Pick<TriageLogEntry, 'timestamp'> & { candidate: { ur
   return `${t}-${u}`;
 }
 
+/**
+ * The label of an alert. "Critical" and "high" are for something that
+ * happened: the score alone gave them to parishioners at a cathedral and to
+ * a truce that began (24 Dec 2026). The rule is the one that decides what the
+ * public channels post, plus an event word in the headline.
+ */
+export function alertSeverity(title: string, tracker: string | null, score: number, tier: number | null): AlertSeverity {
+  const s = severityFromScore(score, tier);
+  if (severityRank(s) > severityRank('high')) return s;
+  const w = alertWorthiness({ title, tracker: { slug: tracker ?? '' }, sources: 1 });
+  return w.worthy && w.signals.eventWords.length > 0 ? s : 'elevated';
+}
+
+/** Whether two headlines are one news: six in ten of their words, at least four. */
+function sameNews(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
+  const shared = [...a].filter((w) => b.has(w)).length;
+  return shared >= 4 && shared / (a.size + b.size - shared) >= 0.6;
+}
+
 export function toAlertEntry(e: TriageLogEntry & { geo?: AlertEntry['geo'] }): AlertEntry {
   const c = e.candidate as TriageLogEntry['candidate'] & { geo?: AlertEntry['geo'] };
   return {
     id: alertId(e),
     timestamp: e.timestamp,
     tracker: c.matchedTracker,
-    title: c.title,
+    title: cleanHeadline(c.title),
     url: c.url,
     source: c.source,
     sourceTier: c.sourceTier ?? null,
     score: e.confidence,
-    severity: severityFromScore(e.confidence, c.sourceTier ?? null),
+    severity: alertSeverity(c.title, c.matchedTracker, e.confidence, c.sourceTier ?? null),
     decision: e.decision as AlertEntry['decision'],
     feedOrigin: c.feedOrigin,
     scanType: e.scanType,
@@ -83,13 +110,20 @@ export function toAlertEntry(e: TriageLogEntry & { geo?: AlertEntry['geo'] }): A
 }
 
 /**
- * Newest first, actionable decisions only, within the window, capped.
- * Duplicate URLs keep the newest occurrence.
+ * Newest first, actionable decisions only, within the window, capped. One row
+ * per news: another item telling it (the same URL, or the same words from
+ * another account or topic) joins the newest, which takes the worst severity
+ * of all of them. `eventOf` finds the event that already tells it.
  */
-export function buildAlertsFile(entries: TriageLogEntry[], now: Date = new Date(), resolvedUrls: ReadonlySet<string> = new Set()): AlertsFile {
+export function buildAlertsFile(
+  entries: TriageLogEntry[],
+  now: Date = new Date(),
+  resolvedUrls: ReadonlySet<string> = new Set(),
+  eventOf: (e: TriageLogEntry) => string | null = () => null,
+): AlertsFile {
   const cutoff = now.getTime() - ALERTS_WINDOW_HOURS * 3_600_000;
   const seen = new Set<string>();
-  const picked: AlertEntry[] = [];
+  const picked: { entry: AlertEntry; words: Set<string> }[] = [];
   const sorted = [...entries]
     .filter(e => ACTIONABLE.has(e.decision))
     .filter(e => {
@@ -97,13 +131,27 @@ export function buildAlertsFile(entries: TriageLogEntry[], now: Date = new Date(
       return Number.isFinite(t) && t >= cutoff && t <= now.getTime() + 60_000;
     })
     .sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+  let coveredHours = ALERTS_WINDOW_HOURS;
   for (const e of sorted) {
     if (seen.has(e.candidate.url)) continue;
     seen.add(e.candidate.url);
     const entry = toAlertEntry(e);
-    if (resolvedUrls.has(entry.url)) entry.resolved = true;
-    picked.push(entry);
-    if (picked.length >= ALERTS_MAX_ENTRIES) break;
+    const words = new Set(tokens(entry.title));
+    const twin = picked.find((p) => sameNews(p.words, words))?.entry;
+    if (twin) {
+      if (severityRank(entry.severity) < severityRank(twin.severity)) twin.severity = entry.severity;
+      if (resolvedUrls.has(entry.url)) twin.resolved = true;
+      if (entry.tracker && entry.tracker !== twin.tracker && !twin.also?.includes(entry.tracker)) (twin.also ??= []).push(entry.tracker);
+      continue;
+    }
+    if (picked.length >= ALERTS_MAX_ENTRIES) {
+      coveredHours = Math.max(1, Math.floor((now.getTime() - Date.parse(picked[picked.length - 1].entry.timestamp)) / 3_600_000));
+      break;
+    }
+    const eventPath = eventOf(e);
+    if (eventPath) entry.eventPath = eventPath;
+    if (eventPath || resolvedUrls.has(entry.url)) entry.resolved = true;
+    picked.push({ entry, words });
   }
-  return { version: 1, generated: now.toISOString(), windowHours: ALERTS_WINDOW_HOURS, entries: picked };
+  return { version: 1, generated: now.toISOString(), windowHours: ALERTS_WINDOW_HOURS, coveredHours, entries: picked.map((p) => p.entry) };
 }

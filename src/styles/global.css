@@ -1932,6 +1932,7 @@ body::before {
 .alerts-sev { font-size: var(--size-note); font-weight: 600; }
 .alerts-title { font-size: var(--size-control); line-height: 1.4; }
 .alerts-meta { font-size: var(--size-note); color: var(--text-secondary); }
+.alerts-filed { display: block; font-size: var(--size-note); color: var(--text-secondary); padding: 0 0 8px; text-decoration: underline; text-underline-offset: 3px; }
 .alerts-item-actions { position: absolute; top: 10px; right: 0; display: flex; gap: 4px; }
 /* 24 px minimum (WCAG 2.2 target-size): smaller passed axe only while the row's
    spacing happened to leave room, so the gate failed on some days' alerts. */
