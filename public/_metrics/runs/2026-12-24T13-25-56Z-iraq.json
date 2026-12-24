@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-24T13:25:56Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iraq"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOaDFvenlaaWRrNEpMRzlDVjFaMWRlc09oTzI0MWxJR0Y3ejNlVl90U2M4b0RqUF9aNXNqdFBURGtBckVjSmVFbGNTaWlmeTdtYzZfdk53MG1kbzlMVkJLZ1JaeHZVdzlibWFxcHNnYVdQY3ZBWnJQV0lsR3JGb20xTm5yRHZPRnQza08w0gGQAUFVX3lxTFBiZW1iS3UtbV9HaUNlUElMbktWQ3hZVjBBN2U0bkZ4YTFqd3h2aGlpZ2FhN3hPLTJfMFVxZTVrSUJTeWtSNE5YQUs1UWJZVnNMUlV3Zi1ZT0h4b2JxS0xDMXFnM1RQZG1LaVpuU0hMUlgzX01oSUV0d0VPX2RtaEtFSmtTaGFmYThBNGl3TnRvUw?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
