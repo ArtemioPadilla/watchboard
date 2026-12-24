@@ -215,7 +215,7 @@ export default function SidebarPanel(props: Props) {
           ref={searchRef}
           type="text"
           className="cc-search-input"
-          placeholder={t('cc.search', locale)}
+          placeholder={t('sidebar.searchTrackers', locale)}
           value={searchQuery}
           onFocus={askNames}
           onChange={(e) => setSearchQuery(e.target.value)}

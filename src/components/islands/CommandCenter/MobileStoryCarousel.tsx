@@ -57,10 +57,10 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
 
   const circlesRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const circle = circlesRef.current?.children[story.index] as HTMLElement | undefined;
+    const circle = circlesRef.current?.querySelector<HTMLElement>('[aria-current]');
     if (circle && enabled) scrollWithin(circle, { behavior: still ? 'auto' : 'smooth', centerX: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [story.index, enabled]);
+  }, [slug, enabled]);
 
   const openRef = useRef<HTMLAnchorElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);

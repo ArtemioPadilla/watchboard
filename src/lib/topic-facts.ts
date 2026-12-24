@@ -46,10 +46,13 @@ export function eventsPerWeek(days: readonly string[], now: number): number {
   return Math.round((days.filter((d) => d > since && d <= today).length / WEEKS) * 10) / 10;
 }
 
+/** Numbers as each page writes them: 1,234.5 in Mexican Spanish. */
+const NUMBERS: Record<Locale, string> = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' };
+
 /** The year a date of ours begins with: "0882-01-01" is 882 and "-2070-01-01" is 2070 BC. */
 export function yearOf(date: string, locale: Locale): string {
   const [, bce, year] = /^(-?)0*(\d+)-/.exec(date) ?? ['', '', date.slice(0, 4)];
-  return bce ? tf('time.bce', locale, { n: Number(year).toLocaleString(locale) }) : year;
+  return bce ? tf('time.bce', locale, { n: Number(year).toLocaleString(NUMBERS[locale]) }) : year;
 }
 
 /** "since 882", "since Mar 1, 2026", "1914–1918". */
@@ -73,7 +76,7 @@ export interface ComparedTopic { startDate: string; endDate?: string; facts: Top
 export function compareRows(topics: readonly ComparedTopic[], locale: Locale): { rows: CompareRow[]; shared: boolean } {
   const say = (b: Bilingual): { text: string; lang?: 'en' } =>
     locale === 'en' ? { text: b.text } : locale === 'es' && b.es ? { text: b.es } : { text: b.text, lang: 'en' };
-  const num = new Intl.NumberFormat(locale);
+  const num = new Intl.NumberFormat(NUMBERS[locale]);
   const figure = (f: TopicFigure | undefined): CompareCell | undefined => {
     if (!f) return undefined;
     const value = say(f.value);

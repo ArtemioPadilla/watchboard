@@ -56,7 +56,6 @@ const en = {
   'tour.interests.body': 'Choose a field or a region to follow its topics: they come first here, and what is new in them opens the home page. Optional; change it whenever you like from the list.',
 
   // Command Center
-  'cc.search': 'Search topics (press /)',
   'cc.searchNone': 'No topic has that name.',
   'cc.openDashboard': 'Open the topic',
   'cc.deselect': 'Close this topic',
@@ -524,7 +523,7 @@ const en = {
 
   // Compare panel
   'compare.comparing': 'Comparing',
-  'compare.trackers': 'Trackers',
+  'compare.trackers': 'topics',
   'compare.closePanel': 'Close comparison panel',
   'compare.close': 'Close',
   'time.bce': '{n} BC',
@@ -659,7 +658,7 @@ const en = {
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
   'cc.h1': 'Watchboard — Verifiable context after the alert',
-  'cc.trackersBadge': 'trackers',
+  'cc.trackersBadge': 'topics',
   'cc.updatedToday': 'updated today',
   'cc.breaking': 'Breaking',
   'map.zoomIn': 'Zoom in',
@@ -945,7 +944,6 @@ const es: TranslationKeys = {
   'tour.interests.title': '¿Qué sigues?',
   'tour.interests.body': 'Elige una materia o una región y sigues sus temas: aquí van primero y lo nuevo de ellos abre la portada. Es opcional; cámbialo cuando quieras desde la lista.',
 
-  'cc.search': 'Buscar temas (tecla /)',
   'cc.searchNone': 'Ningún tema tiene ese nombre.',
   'cc.openDashboard': 'Abrir el tema',
   'cc.deselect': 'Cerrar este tema',
@@ -1399,7 +1397,7 @@ const es: TranslationKeys = {
   'sidebar.searchTrackers': 'Buscar temas',
 
   'compare.comparing': 'Comparando',
-  'compare.trackers': 'Trackers',
+  'compare.trackers': 'temas',
   'compare.closePanel': 'Cerrar panel de comparación',
   'compare.close': 'Cerrar',
   'time.bce': '{n} a. C.',
@@ -1531,7 +1529,7 @@ const es: TranslationKeys = {
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
   'cc.h1': 'Watchboard — Contexto verificable después de la alerta',
-  'cc.trackersBadge': 'trackers',
+  'cc.trackersBadge': 'temas',
   'cc.updatedToday': 'actualizados hoy',
   'cc.breaking': 'Última hora',
   'map.zoomIn': 'Acercar',
@@ -1817,7 +1815,6 @@ const fr: TranslationKeys = {
   'tour.interests.title': 'Que suivez-vous ?',
   'tour.interests.body': 'Choisissez un thème ou une région pour suivre ses sujets : ils passent en premier ici et leurs nouveautés ouvrent la page d’accueil. Facultatif, modifiable à tout moment depuis la liste.',
 
-  'cc.search': 'Chercher un sujet (touche /)',
   'cc.searchNone': 'Aucun sujet ne porte ce nom.',
   'cc.openDashboard': 'Ouvrir le sujet',
   'cc.deselect': 'Fermer ce sujet',
@@ -2271,7 +2268,7 @@ const fr: TranslationKeys = {
   'sidebar.searchTrackers': 'Chercher un sujet',
 
   'compare.comparing': 'Comparaison de',
-  'compare.trackers': 'Dossiers',
+  'compare.trackers': 'sujets',
   'compare.closePanel': 'Fermer le panneau de comparaison',
   'compare.close': 'Fermer',
   'time.bce': '{n} av. J.-C.',
@@ -2403,7 +2400,7 @@ const fr: TranslationKeys = {
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
   'cc.h1': 'Watchboard — Le contexte vérifiable après l’alerte',
-  'cc.trackersBadge': 'trackers',
+  'cc.trackersBadge': 'sujets',
   'cc.updatedToday': 'mis à jour aujourd\'hui',
   'cc.breaking': 'Dernière minute',
   'map.zoomIn': 'Zoomer',
@@ -2689,7 +2686,6 @@ const pt: TranslationKeys = {
   'tour.interests.title': 'O que você acompanha?',
   'tour.interests.body': 'Escolha um assunto ou uma região para seguir seus temas: aqui eles vêm primeiro, e as novidades abrem a página inicial. Opcional; mude quando quiser na lista.',
 
-  'cc.search': 'Buscar temas (tecla /)',
   'cc.searchNone': 'Nenhum tema tem esse nome.',
   'cc.openDashboard': 'Abrir o tema',
   'cc.deselect': 'Fechar este tema',
@@ -3143,7 +3139,7 @@ const pt: TranslationKeys = {
   'sidebar.searchTrackers': 'Buscar temas',
 
   'compare.comparing': 'Comparando',
-  'compare.trackers': 'Rastreadores',
+  'compare.trackers': 'temas',
   'compare.closePanel': 'Fechar painel de comparação',
   'compare.close': 'Fechar',
   'time.bce': '{n} a.C.',
@@ -3275,7 +3271,7 @@ const pt: TranslationKeys = {
 
   // Locale plumbing and literals moved to t() (review 2026-12, T-05).
   'cc.h1': 'Watchboard — Contexto verificável depois do alerta',
-  'cc.trackersBadge': 'rastreadores',
+  'cc.trackersBadge': 'temas',
   'cc.updatedToday': 'atualizados hoje',
   'cc.breaking': 'Urgente',
   'map.zoomIn': 'Aproximar',

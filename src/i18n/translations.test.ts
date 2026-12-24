@@ -76,7 +76,6 @@ describe('t', () => {
     expect(t('domain.conflict', 'fr')).toBe('Conflit');
     expect(t('domain.security', 'fr')).toBe('Sécurité');
     expect(t('domain.governance', 'fr')).toBe('Gouvernance');
-    expect(t('cc.search', 'fr')).toBe('Chercher un sujet (touche /)');
   });
 
   it('returns Portuguese translation for locale "pt"', () => {
@@ -89,7 +88,6 @@ describe('t', () => {
     expect(t('domain.conflict', 'pt')).toBe('Conflito');
     expect(t('domain.security', 'pt')).toBe('Segurança');
     expect(t('domain.governance', 'pt')).toBe('Governança');
-    expect(t('cc.search', 'pt')).toBe('Buscar temas (tecla /)');
   });
 
   it('covers all domain keys in French', () => {
