@@ -32,8 +32,6 @@ export interface CountryFacts {
   name: string;
   capital: string | null;
   population: number | null;
-  headOfState: string | null;
-  headOfGovernment: string | null;
   flagUrl: string | null;
   wikipediaUrl: string | null;
 }
@@ -205,13 +203,16 @@ export async function reverseGeocode(lat: number, lon: number, deps: DossierDeps
   return place;
 }
 
+/**
+ * No heads of state or government: anyone can edit their label in Wikidata, and
+ * from 20 to 24 December 2026 the panel said that Iran's leader "is dead". Who
+ * holds an office comes from our own dated, sourced statements or is not shown.
+ */
 export function countryFactsQuery(code: string): string {
-  return `SELECT ?country ?countryLabel ?capitalLabel ?population ?headOfStateLabel ?headOfGovLabel ?flag ?article WHERE {
+  return `SELECT ?country ?countryLabel ?capitalLabel ?population ?flag ?article WHERE {
   ?country wdt:P297 "${code}" .
   OPTIONAL { ?country wdt:P36 ?capital . }
   OPTIONAL { ?country wdt:P1082 ?population . }
-  OPTIONAL { ?country wdt:P35 ?headOfState . }
-  OPTIONAL { ?country wdt:P6 ?headOfGov . }
   OPTIONAL { ?country wdt:P41 ?flag . }
   OPTIONAL { ?article schema:about ?country ; schema:isPartOf <https://en.wikipedia.org/> . }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en" . }
@@ -240,8 +241,6 @@ export function parseWikidataFacts(payload: unknown, code: string): CountryFacts
     name: v('countryLabel') ?? countryName(code),
     capital: v('capitalLabel'),
     population: pop !== null && Number.isFinite(Number(pop)) ? Math.round(Number(pop)) : null,
-    headOfState: v('headOfStateLabel'),
-    headOfGovernment: v('headOfGovLabel'),
     flagUrl: v('flag'),
     wikipediaUrl: v('article'),
   };
@@ -251,7 +250,7 @@ export async function countryFacts(code: string, deps: DossierDeps = {}): Promis
   if (!/^[A-Z]{2}$/.test(code)) return null;
   const now = deps.now ?? Date.now;
   const store = deps.factsCache === undefined ? safeStore('local') : deps.factsCache;
-  const key = `wb:facts:${code}`;
+  const key = `wb:facts2:${code}`; // 2: without heads of state (a copy lives 7 days)
   const cached = readCache<CountryFacts>(store, key, FACTS_TTL_MS, now());
   if (cached) return cached;
   const fetchImpl = deps.fetchImpl ?? globalThis.fetch;

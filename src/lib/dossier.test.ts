@@ -39,7 +39,7 @@ describe('parsers', () => {
     expect(parseNominatim(NOMINATIM_OK)).toEqual({ countryCode: 'IQ', country: 'Iraq', state: 'Baghdad Governorate', city: 'Baghdad', displayName: 'Baghdad, Baghdad Governorate, Iraq' });
     expect(parseNominatim({})).toBeNull();
     expect(parseNominatim({ address: { country_code: 'xyz' } })?.countryCode).toBeNull();
-    expect(parseWikidataFacts(WD_OK, 'IQ')).toMatchObject({ code: 'IQ', name: 'Iraq', capital: 'Baghdad', population: 43533592, headOfState: 'Abdul Latif Rashid' });
+    expect(parseWikidataFacts(WD_OK, 'IQ')).toMatchObject({ code: 'IQ', name: 'Iraq', capital: 'Baghdad', population: 43533592 });
     expect(parseWikidataFacts({ results: { bindings: [] } }, 'IQ')).toBeNull();
     expect(parseWikidataFacts(null, 'IQ')).toBeNull();
   });
@@ -82,6 +82,11 @@ describe('reverseGeocode', () => {
 });
 
 describe('countryFacts', () => {
+  it('never asks Wikidata who governs: anyone can edit that label', () => {
+    expect(countryFactsQuery('IR')).not.toMatch(/P35|P6 /);
+    expect(parseWikidataFacts({ results: { bindings: [{ countryLabel: { value: 'Iran' }, headOfStateLabel: { value: 'Somebody is dead' } }] } }, 'IR')).not.toHaveProperty('headOfState');
+  });
+
   it('queries Wikidata once per code and caches for 7 days', async () => {
     const store = _internal.memoryStore();
     const f = fetchFor({ [WIKIDATA_SPARQL_URL]: { status: 200, body: WD_OK } });
@@ -188,7 +193,7 @@ describe('E4 review fixes', () => {
       { countryLabel: { value: 'Iraq' }, capitalLabel: { value: 'Other Capital' }, population: { value: '43533592' } },
     ] } };
     const f = parseWikidataFacts(rows, 'IQ')!;
-    expect(f).toMatchObject({ capital: 'Baghdad', headOfState: 'Abdul Latif Rashid', population: 43533592, flagUrl: 'https://commons/flag-a.svg' });
+    expect(f).toMatchObject({ capital: 'Baghdad', population: 43533592, flagUrl: 'https://commons/flag-a.svg' });
     expect(countryFactsQuery('IQ')).toContain('LIMIT 20');
   });
 

@@ -110,15 +110,16 @@
     ],
     "sections": [
       "claims",
+      "kpis",
       "map"
     ],
     "wrong": {
-      "en": "The page said that Israel had fired Yoav Har-Even over the World Central Kitchen strike; that the International Court of Justice had issued the arrest warrants for Netanyahu and Gallant, for genocide; that a UN commission had concluded the Al-Ahli hospital explosion came from inside Gaza; and that the October 2025 ceasefire had formally ended. The map listed the attacks of October 7 and the rockets fired at Israel under \"Israeli Airstrikes\".",
-      "es": "La página decía que Israel había despedido a Yoav Har-Even por el ataque contra World Central Kitchen; que la Corte Internacional de Justicia había emitido las órdenes de arresto contra Netanyahu y Gallant, por genocidio; que una comisión de la ONU había concluido que la explosión del hospital Al-Ahli vino de dentro de Gaza; y que la tregua de octubre de 2025 había terminado formalmente. El mapa ponía los ataques del 7 de octubre y los cohetes contra Israel bajo «Ataques aéreos israelíes»."
+      "en": "The page said that Israel had fired Yoav Har-Even over the World Central Kitchen strike; that the International Court of Justice had issued the arrest warrants for Netanyahu and Gallant, for genocide; that a UN commission had concluded the Al-Ahli hospital explosion came from inside Gaza; and that the October 2025 ceasefire had formally ended. It gave about 60% of structures as destroyed or damaged, a figure from 2024. The map listed the attacks of October 7 and the rockets fired at Israel under \"Israeli Airstrikes\".",
+      "es": "La página decía que Israel había despedido a Yoav Har-Even por el ataque contra World Central Kitchen; que la Corte Internacional de Justicia había emitido las órdenes de arresto contra Netanyahu y Gallant, por genocidio; que una comisión de la ONU había concluido que la explosión del hospital Al-Ahli vino de dentro de Gaza; y que la tregua de octubre de 2025 había terminado formalmente. Daba alrededor de 60 % de estructuras destruidas o dañadas, una cifra de 2024. El mapa ponía los ataques del 7 de octubre y los cohetes contra Israel bajo «Ataques aéreos israelíes»."
     },
     "fixed": {
-      "en": "Har-Even headed the investigation; the officers dismissed were a colonel and a major. The warrants came from the International Criminal Court, for war crimes and crimes against humanity. A member of the UN commission said the cause of the explosion remains unclear. The ceasefire is described as stalled, with its latest figures. The map has a separate category, \"Attacks on Israel\". The five entries now link their sources.",
-      "es": "Har-Even encabezó la investigación; los destituidos fueron un coronel y un mayor. Las órdenes son de la Corte Penal Internacional, por crímenes de guerra y de lesa humanidad. Un integrante de la comisión de la ONU dijo que la causa de la explosión sigue sin estar clara. La tregua se describe como estancada, con sus cifras más recientes. El mapa tiene una categoría aparte, «Ataques contra Israel». Las cinco entradas enlazan ahora sus fuentes."
+      "en": "Har-Even headed the investigation; the officers dismissed were a colonel and a major. The warrants came from the International Criminal Court, for war crimes and crimes against humanity. A member of the UN commission said the cause of the explosion remains unclear. The ceasefire is described as stalled, with its latest figures. The damage figure is 82%, as of June 2026. The map has a separate category, \"Attacks on Israel\". The five entries now link their sources.",
+      "es": "Har-Even encabezó la investigación; los destituidos fueron un coronel y un mayor. Las órdenes son de la Corte Penal Internacional, por crímenes de guerra y de lesa humanidad. Un integrante de la comisión de la ONU dijo que la causa de la explosión sigue sin estar clara. La tregua se describe como estancada, con sus cifras más recientes. La cifra de daños es 82 %, a junio de 2026. El mapa tiene una categoría aparte, «Ataques contra Israel». Las cinco entradas enlazan ahora sus fuentes."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
   },
@@ -153,12 +154,12 @@
       "hero"
     ],
     "wrong": {
-      "en": "The page showed 400,000+ people facing starvation and two declared famine zones, citing a UN report of May 2026 that says something else. The summary gave 13 dead for the December 19 strike on Nyala.",
-      "es": "La página mostraba más de 400,000 personas ante la inanición y dos zonas en hambruna declarada, y citaba un informe de la ONU de mayo de 2026 que dice otra cosa. El resumen daba 13 muertos por el ataque del 19 de diciembre contra Nyala."
+      "en": "The page showed 400,000+ people facing starvation and two declared famine zones, citing a UN report of May 2026 that says something else. It also told the December 19 strike on Nyala as two attacks on two days, one of them with 13 dead.",
+      "es": "La página mostraba más de 400,000 personas ante la inanición y dos zonas en hambruna declarada, y citaba un informe de la ONU de mayo de 2026 que dice otra cosa. También contaba el ataque del 19 de diciembre contra Nyala como dos ataques en dos días, uno de ellos con 13 muertos."
     },
     "fixed": {
-      "en": "It shows nearly 135,000 people in the worst phase, as that report says, and the 13 areas at risk of famine through January 2027. The Nyala toll is at least 43, as counted by MSF.",
-      "es": "Muestra casi 135,000 personas en la peor fase, como dice ese informe, y las 13 zonas en riesgo de hambruna hasta enero de 2027. Los muertos de Nyala son al menos 43, según el conteo de MSF."
+      "en": "It shows nearly 135,000 people in the worst phase, as that report says, and the 13 areas at risk of famine through January 2027. The Nyala strike is one event, with at least 43 dead, as counted by MSF.",
+      "es": "Muestra casi 135,000 personas en la peor fase, como dice ese informe, y las 13 zonas en riesgo de hambruna hasta enero de 2027. El ataque a Nyala es un solo evento, con al menos 43 muertos según el conteo de MSF."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
   },
@@ -181,6 +182,44 @@
     "fixed": {
       "en": "It gives the official toll of December 24: 4,568 dead.",
       "es": "Da la cifra oficial del 24 de diciembre: 4,568 muertos."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
+  },
+  {
+    "id": "2026-12-24-mali-cluster-munitions",
+    "date": "2026-12-24",
+    "trackers": [
+      "sahel-insurgency"
+    ],
+    "sections": [
+      "kpis"
+    ],
+    "wrong": {
+      "en": "The page said that Mali had not joined the treaty banning cluster bombs, which would make their use legal for it, and that a specialist had confirmed that Russia's Africa Corps used them.",
+      "es": "La página decía que Malí no había firmado el tratado que prohíbe las bombas de racimo, por lo que usarlas sería legal para ese país, y que un especialista había confirmado que las usó el Africa Corps ruso."
+    },
+    "fixed": {
+      "en": "Mali has been a party to that treaty since 2010. The type of bomb was identified; which force dropped it was not confirmed.",
+      "es": "Malí es parte de ese tratado desde 2010. Se identificó el tipo de bomba; no se confirmó qué fuerza la lanzó."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
+  },
+  {
+    "id": "2026-12-24-country-panel-leaders",
+    "date": "2026-12-24",
+    "trackers": [
+      "*"
+    ],
+    "sections": [
+      "other"
+    ],
+    "wrong": {
+      "en": "The country panel of the maps took the names of heads of state and government from Wikidata as they were. After someone edited Wikidata on December 20, the panel said that Iran's supreme leader was dead.",
+      "es": "El panel de país de los mapas tomaba de Wikidata, tal cual, los nombres de jefes de Estado y de Gobierno. Después de que alguien editó Wikidata el 20 de diciembre, el panel decía que el líder supremo de Irán estaba muerto."
+    },
+    "fixed": {
+      "en": "The panel no longer shows those two lines.",
+      "es": "El panel ya no muestra esos dos renglones."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
   }
