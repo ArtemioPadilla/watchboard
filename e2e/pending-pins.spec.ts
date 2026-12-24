@@ -33,7 +33,7 @@ test.describe('Pending candidate pins on the globe', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
   test('only unresolved geolocated alerts become dotted unverified pins', async ({ page }) => {
     await page.route('**/_hourly/alerts.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) }));
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const pins = page.locator('.cc-pending-pin');
     await expect(pins).toHaveCount(1, { timeout: 60_000 });
@@ -48,7 +48,7 @@ test.describe('Pending candidate pins on the globe', () => {
 
   test('the alerts panel offers the pin fly-to for the same entry', async ({ page }) => {
     await page.route('**/_hourly/alerts.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) }));
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await page.getByTestId('alerts-toggle').click();
     const items = page.getByTestId('alerts-panel').locator('.alerts-item');

@@ -199,3 +199,35 @@ export function renderStaticMap(input: StaticMapInput, countries: CountryCollect
     '</svg>',
   ].join('');
 }
+
+export const WORLD_MAP = { width: 960, height: 400 } as const;
+
+/** The whole inhabited world, flat, with a dot per topic: the home page's picture of the map. */
+export function renderWorldMap(dots: ReadonlyArray<{ lat: number; lon: number; fresh?: boolean }>, countries: CountryCollection): string {
+  const { width: W, height: H } = WORLD_MAP;
+  const [top, bottom] = [74, -56];
+  const at = (lon: number, lat: number): [number, number] => [((lon + 180) / 360) * W, ((top - lat) / (top - bottom)) * H];
+  let land = '';
+  for (const f of countries.features) for (const ring of ringsOf(f)) {
+    let last: [number, number] | undefined;
+    let d = '';
+    for (const [lon, lat] of ring) {
+      const p = at(lon, Math.max(bottom - 4, Math.min(top + 4, lat)));
+      if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < MIN_STEP_PX) continue;
+      d += `${last ? 'L' : 'M'}${Math.round(p[0])} ${Math.round(p[1])}`;
+      last = p;
+    }
+    if (d.includes('L')) land += `${d}Z`;
+  }
+  const seen = new Set<string>();
+  const marks = [...dots].sort((a, b) => Number(a.fresh ?? false) - Number(b.fresh ?? false)).map((dot) => {
+    const [x, y] = at(dot.lon, dot.lat).map(Math.round);
+    const key = `${x} ${y} ${dot.fresh}`;
+    if (seen.has(key)) return '';
+    seen.add(key);
+    return dot.fresh
+      ? `<circle cx="${x}" cy="${y}" r="9" fill="${DEFAULT_MARKER}" opacity=".22"/><circle cx="${x}" cy="${y}" r="3.5" fill="${DEFAULT_MARKER}"/>`
+      : `<circle cx="${x}" cy="${y}" r="2.5" fill="${BORDER}"/>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${OCEAN}"/><path d="${land}" fill="${LAND}" stroke="${BORDER}" stroke-width=".6"/>${marks}</svg>`;
+}

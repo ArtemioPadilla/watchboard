@@ -13,7 +13,7 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     // which is what moves the LCP from ~5 s to first paint.
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
-    await page.goto('./#map', { waitUntil: 'domcontentloaded' });
+    await page.goto('./map/', { waitUntil: 'domcontentloaded' });
     const card = page.locator('.broadcast-lower-third.visible');
     await expect(card).toHaveCount(1);
     await expect(card.locator('.broadcast-lt-name')).not.toBeEmpty();
@@ -26,7 +26,7 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     // the guard every load showed "Resuming in 15s" over the globe controls
     // (since audit F1 a pause shows the "Resume tour" button instead).
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     // Hydration moves neither focus nor the Tab starting point: opened at
     // #map, the first Tab is the first control of the map's bar, not one the
@@ -42,7 +42,7 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
   });
 
   test('the ticker never reads "BREAKING BREAKING"', async ({ page }) => {
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     // The ticker is filled after hydration.
     await waitForCommandCenter(page);
     const label = page.locator('.broadcast-ticker-label');

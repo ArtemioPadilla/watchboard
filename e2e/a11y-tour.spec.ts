@@ -33,7 +33,7 @@ test.describe('Onboarding tour accessibility (desktop)', () => {
 
   /** Opens the tour from the help panel, as a reader would. */
   async function openTour(page: Page) {
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await page.getByTestId('help-toggle').click();
     await page.getByRole('button', { name: /tour/i }).click();
@@ -41,7 +41,7 @@ test.describe('Onboarding tour accessibility (desktop)', () => {
   }
 
   test('first visit: nothing opens by itself, and the first Tab is the skip link', async ({ page }) => {
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await expect(page.getByTestId('tour-invite')).toHaveCount(0);
     await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
@@ -100,7 +100,7 @@ test.describe('Onboarding tour accessibility (mobile)', () => {
 
   test('one bottom-sheet dialog, Tab stays in it, nothing floats over it', async ({ page }) => {
     await FEEDS(page);
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await expect(page.getByTestId('mobile-tab-live')).toBeVisible({ timeout: 90_000 });
     const dialog = page.getByTestId('tour-dialog');
     await expect(dialog).toHaveCount(0);

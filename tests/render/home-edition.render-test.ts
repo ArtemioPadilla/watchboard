@@ -28,7 +28,7 @@ describe('the top of the home page', () => {
     expect(out).toContain('Lo que cambia.');
     expect(out).toMatch(/nivel 2/);
     expect(out).toMatch(/href="\/es\/hoy\/"[^>]*>Leer la edición completa/);
-    expect(out).toMatch(/href="#map"[^>]*>Ir al mapa de 139 temas/);
+    expect(out).toMatch(/href="\/es\/mapa\/"[\s\S]*Ir al mapa de 139 temas/);
     expect(out.match(/<h1/g)).toHaveLength(1);
   });
 
@@ -47,7 +47,7 @@ describe('the top of the home page', () => {
 
   it('stands with nothing to show', async () => {
     const out = await html({ data: null, locale: 'en', topicCount: 1 });
-    expect(out).toContain('href="#map"');
+    expect(out).toContain('href="/map/"');
     expect(out).not.toContain('home-story');
   });
 

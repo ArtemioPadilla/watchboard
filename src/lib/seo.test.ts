@@ -76,7 +76,7 @@ describe('paths and locales', () => {
 describe('pages in English and Spanish', () => {
   it('every page with a Spanish file is declared, and every declared one has it', () => {
     const files = fs.readdirSync(path.resolve('src/pages/es'));
-    const own = new Set(['index', '[tracker]', 'entity']); // every locale, or their own rule
+    const own = new Set(['index', '[tracker]', 'entity', 'mapa']); // every locale, or their own rule
     const pages = files.map((f) => f.replace(/\.astro$/, '')).filter((f) => !own.has(f));
     expect(pages.map((f) => splitLocale(`/es/${f}/`).path.split('/')[1]).sort()).toEqual([...EN_ES_SEGMENTS].sort());
   });

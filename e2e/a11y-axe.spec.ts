@@ -50,9 +50,9 @@ async function firstEventPath(page: Page): Promise<string> {
 // The pages of the audit's table (§A.1). /metrics/ and the audit page read
 // committed JSON at runtime, so `ready` waits for it.
 const PAGES: PageSpec[] = [
-  { id: 'home', path: './#map', visit: ['#map'] },
-  { id: 'home-mobile', path: './#map', mobile: true, visit: ['#map'] },
-  { id: 'es-home', path: './es/#map', visit: ['#map'] },
+  { id: 'home', path: './map/', visit: ['#map'] },
+  { id: 'home-mobile', path: './map/', mobile: true, visit: ['#map'] },
+  { id: 'es-home', path: './es/mapa/', visit: ['#map'] },
   { id: 'tracker', path: './iran-conflict/#map', ready: '.topic-map .leaflet-interactive', visit: ['#sec-timeline', '#sec-map'] },
   { id: 'tracker-mobile', path: './iran-conflict/#map', mobile: true, ready: '.topic-map .leaflet-interactive', visit: ['#sec-timeline', '#sec-map'] },
   // A story that ended opens with its chapters (plan 2.4).

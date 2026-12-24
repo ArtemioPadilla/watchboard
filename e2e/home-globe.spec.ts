@@ -35,7 +35,7 @@ test.describe('Homepage globe markers', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
 
   test('a shared place is one marker whose list selects a tracker', async ({ page }) => {
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await disableBroadcast(page);
     await aim(page, 19.4, -99.1, 1.2);
@@ -72,7 +72,7 @@ test.describe('Homepage globe markers', () => {
     // yet, and with a still camera nothing placed them again.
     await page.setViewportSize({ width: 390, height: 664 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await aim(page, 31, 35, 1.95);
     await expect.poll(() => page.locator('.cc-cluster').count(), { timeout: 30_000 }).toBeGreaterThan(4);
     // Nothing else left to place them: the last regrouping of the page load is over.
@@ -100,7 +100,7 @@ test.describe('Homepage globe markers', () => {
     // second that camera is far away: 20 to 29 frames of every 110 were wrong.
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 390, height: 664 });
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await aim(page, 31, 35, 1.95);
     await expect.poll(() => page.locator('.cc-cluster').count(), { timeout: 30_000 }).toBeGreaterThan(4);
     await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -141,7 +141,7 @@ test.describe('Homepage globe markers', () => {
       entries: [entry('m1', 'high', 10), entry('m2', 'critical', 20)],
     };
     await page.route('**/_hourly/alerts.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await disableBroadcast(page);
     await aim(page, 49.99, 36.23, 1.6);

@@ -88,7 +88,7 @@ test.describe('Place dossier (E4)', () => {
     // they are emptied too; what remains (hubs, rings, arcs, pins) sits at
     // tracker locations, the nearest of them about 40 degrees away.
     await page.route('**/api/event-points.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const globe = page.getByTestId('globe-canvas-wrap').locator('canvas').first();
     await expect(globe).toBeVisible({ timeout: 120_000 });

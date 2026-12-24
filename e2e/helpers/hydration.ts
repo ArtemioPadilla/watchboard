@@ -1,8 +1,8 @@
 import { expect, type Page } from '@playwright/test';
 
 /**
- * The homepage CommandCenter is a `client:visible` island below the day's
- * edition (plan 1.5), so open `./#map` to have it: its HTML (including
+ * The homepage CommandCenter is the island of the map's page
+ * (`./map/`, `./es/mapa/`): its HTML (including
  * the alerts toggle) is server-rendered, so a click right after `load` can
  * land before React attaches any handler and silently do nothing. On a
  * loaded CI runner that race is lost every time. Astro removes the `ssr`

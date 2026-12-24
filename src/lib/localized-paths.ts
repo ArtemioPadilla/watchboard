@@ -9,14 +9,22 @@
  * `/es` prefix is the caller's business.
  */
 
-/** English path → its Spanish one. Longest first: the first prefix that matches wins. */
-const ES_PATHS: readonly (readonly [en: string, es: string])[] = [
+/** English path → the one of each language. Longest first: the first prefix that matches wins. */
+type Pairs = readonly (readonly [en: string, local: string])[];
+const ES_PATHS: Pairs = [
+  ['/map/', '/mapa/'],
   ['/today/archive/', '/hoy/archivo/'],
   ['/today/', '/hoy/'],
   ['/topics/', '/temas/'],
   ['/storylines/', '/hilos/'],
   ['/privacy/', '/privacidad/'],
 ];
+
+const PATHS: Record<string, Pairs> = {
+  es: ES_PATHS,
+  fr: [['/map/', '/carte/']],
+  pt: [['/map/', '/mapa/']],
+};
 
 function swap(path: string, pairs: readonly (readonly [string, string])[]): string {
   const p = path.startsWith('/') ? path : `/${path}`;
@@ -29,10 +37,10 @@ function swap(path: string, pairs: readonly (readonly [string, string])[]): stri
 
 /** `/today/2026-12-22/` → `/hoy/2026-12-22/`; a path with no translated address is returned as it is. */
 export function toLocalePath(path: string, locale: string): string {
-  return locale === 'es' ? swap(path, ES_PATHS) : path;
+  return PATHS[locale] ? swap(path, PATHS[locale]) : path;
 }
 
 /** `/hoy/2026-12-22/` (a path behind `/es`) → `/today/2026-12-22/`. */
 export function fromLocalePath(path: string, locale: string): string {
-  return locale === 'es' ? swap(path, ES_PATHS.map(([en, es]) => [es, en] as const)) : path;
+  return PATHS[locale] ? swap(path, PATHS[locale].map(([en, local]) => [local, en] as const)) : path;
 }

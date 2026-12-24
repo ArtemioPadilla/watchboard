@@ -6,14 +6,14 @@ import { TOUR_DONE, waitForCommandCenter } from './helpers/hydration';
 test.describe('Activity index in the sidebar', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
   test('by relevance, a row carries no number to explain', async ({ page }) => {
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     expect(await page.locator('.cc-sidebar .cc-feed-row').count()).toBeGreaterThan(5);
     await expect(page.getByTestId('feed-events')).toHaveCount(0);
   });
 
   test('switching to Activity orders rows by descending score and persists', async ({ page }) => {
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const toggle = page.getByTestId('sidebar-sort');
     await expect(toggle).toBeVisible();
