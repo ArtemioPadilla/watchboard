@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-24T16:41:05Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMDlWdjZLOFlVellWcHROTHVLbWNobUpLSzR6OWpuLUFvZUM1SXFSOWd0b05FLXFkZGRJdDFtaUdWNFdBOVh1aUE5Y21UNUlpcS1jdXl1Q3E5UVBLdFFYRzFhMmJic2l4ZjZIMnMzVlIweGFBblJldTJIMnNSd0ZSMzg5MEJJZDQyb0FiN3pCQmRJMlZiYjc3Nkg5aUhhSjJpMkZzV0NDWlFjemlOOTBxeHhoM1JDajg3VW5yc2dLZ1VWTE9BdVRFTzI5b1doZw?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
