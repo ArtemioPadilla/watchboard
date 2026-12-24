@@ -47,7 +47,7 @@ import { trackerDataUrl } from '../../lib/tracker-data-payload';
 import { FALLBACK_LANG, fallbackLang, NO_FALLBACK } from '../../lib/fallback-lang';
 import { FRAME_NAMES, FRAME_ORDER, pageFrame, topicOpen, topicTitle } from '../../lib/page-frame';
 import { topicStory } from '../../lib/topic-stories';
-import { chapters, MIN_CHAPTERS } from '../../lib/chapters';
+import { chapters } from '../../lib/chapters';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
@@ -64,7 +64,7 @@ import { storylineRow } from '../../lib/storylines';
 import VideoPlayer from './VideoPlayer.astro';
 import { videoOfTopic } from '../../lib/site-videos';
 import { loadSiteVideos } from '../../lib/site-videos-node';
-import { domainName, headlineEvent, latestRows, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
+import { domainName, headlineEvent, latestRows, openingBlock, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
   config: TrackerConfig;
@@ -138,8 +138,10 @@ const video = storyLocale && videoOfTopic(loadSiteVideos(), slug, storyLocale);
 
 const uses = (id: string) => (config.sections as string[]).includes(id);
 const parts = chapters(data.timeline, { today, locale, englishEras: fallback.eras });
-/** A story that ended opens with its chapters where the others say what changed; with none to list, it says that too. */
-const contents = frame === 'history' && uses('timeline') && parts.length >= MIN_CHAPTERS;
+/** Everything on record, with a day or without one. */
+const recorded = data.timeline.reduce((n, era) => n + era.events.length, 0);
+const opening = openingBlock({ frame, chapters: uses('timeline') ? parts.length : 0, dated: flatEvents.length, recorded });
+const contents = opening === 'contents';
 const order = contents ? FRAME_ORDER[frame] : ['latest' as const, ...FRAME_ORDER[frame].filter((x) => x !== 'latest')];
 const sections = topicSections({
   latest: flatEvents.length > 0,
@@ -148,7 +150,7 @@ const sections = topicSections({
   storylines: storylineRows.length > 0,
   map: uses('map'),
   figures: kpis.length > 0,
-  timeline: uses('timeline') && flatEvents.length > 0,
+  timeline: uses('timeline') && recorded > 0,
   casualties: uses('casualties') && data.casualties.length > 0,
   economic: uses('economic') && data.econ.length > 0,
   claims: uses('claims') && data.claims.length > 0,
@@ -168,7 +170,7 @@ const profile = resolveMapProfile(config);
 // English /geo/ pages) and the embed modal (English UI).
 const faq = dashboardFaqAnswers({
   name: config.name, description: topicStory(slug, 'en') ?? config.description, status: config.status, temporal: live ? 'live' : 'historical',
-  startDate: config.startDate, eventCount: flatEvents.length, pausedNote: paused,
+  startDate: config.startDate, eventCount: recorded, pausedNote: paused,
 });
 const faqSchema = isEnglish ? {
   "@context": "https://schema.org",
@@ -199,7 +201,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
       domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : config.status === 'archived' ? 'archived' : 'closed'}
       stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} englishMeta={fallback.meta}
     >
-      {contents ? <TopicContents chapters={parts} locale={locale} /> : <TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} />}
+      {contents ? <TopicContents chapters={parts} locale={locale} /> : opening && <TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} />}
     </TopicOpening>
 
     {sections.map(({ id, name: title }) => {

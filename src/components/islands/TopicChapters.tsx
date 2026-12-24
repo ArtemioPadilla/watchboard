@@ -17,7 +17,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LeafletMapInstance } from 'leaflet';
 import { trackEvent } from '../../lib/analytics';
-import { chapterFromHash, chapterHash, dateSpan, eventWhen, type Chapter } from '../../lib/chapters';
+import { chapterFromHash, chapterHash, eventWhen, type Chapter } from '../../lib/chapters';
 import { eventPermalink, spanishBase } from '../../lib/event-slug';
 import type { PageMark } from '../../lib/tracker-data-payload';
 import { withEventPlaces } from '../../lib/event-places-view';
@@ -93,7 +93,8 @@ export default function TopicChapters({ trackerSlug, basePath, chapters, dataUrl
   };
   const english = useMemo(() => englishLookup(data?.englishFallback, allEnglish), [data, allEnglish]);
   const events = data?.timeline[at]?.events;
-  const rows = useMemo(() => (events ? inReadingOrder(events, chapter.daily) : undefined), [events, chapter]);
+  // A story is told from its start (data.ts put it in order); the days still being filed, from today back.
+  const rows = useMemo(() => (events ? (chapter.daily ? [...events].reverse() : events) : undefined), [events, chapter]);
 
   // Every place of the topic, the events its map places by their headline too.
   const drawn = useMemo(() => (data ? { ...withEventPlaces(data.mapPoints, categories ?? [], data.eventPlaces, data.events, locale), lines: data.mapLines } : null), [data, categories, locale]);
@@ -210,15 +211,6 @@ export default function TopicChapters({ trackerSlug, basePath, chapters, dataUrl
 /** `status: "unverified"` (E4-09): a breaking or deadly event below the sourcing bar. */
 export function UnverifiedBadge({ locale }: { locale: Locale }) {
   return <span className="chap-ev-unsure" title={t('timeline.unverifiedHint', locale)} data-status="unverified">{t('timeline.unverified', locale)}</span>;
-}
-
-/** A story is told from its start; the days still being filed, from today back. */
-function inReadingOrder(events: readonly TimelineEvent[], daily?: boolean): readonly TimelineEvent[] {
-  if (daily) return [...events].reverse();
-  // Files keep the order events were filed in; where every one has a day, that is the order to read.
-  const today = new Date().toISOString().slice(0, 10);
-  const dated = events.map((ev) => ({ ev, at: dateSpan(ev.year, today)?.start }));
-  return dated.every((d) => d.at) ? dated.sort((a, b) => a.at!.localeCompare(b.at!)).map((d) => d.ev) : events;
 }
 
 function Events({ rows, shown, onMore, locale, pageOf, langOf }: {

@@ -10,6 +10,7 @@
  * Pure: no I/O. TrackerDashboard.astro and the Topic*.astro blocks draw it.
  */
 import type { KpiItem, Source } from './schemas';
+import { MIN_CHAPTERS } from './chapters';
 import type { NavSection } from './tracker-config';
 import type { FlatEvent } from './timeline-utils';
 import { formatDayMonth, navLabel, type Locale } from '../i18n/translations';
@@ -160,6 +161,17 @@ function publisherOf(sources: LatestRow['sources']): string | undefined {
   }
   const list = [...byOrigin.values()].sort((a, b) => a.tier - b.tier);
   return list.length ? `${list[0].name}${list.length > 1 ? ` +${list.length - 1}` : ''}` : undefined;
+}
+
+/**
+ * What a topic's page opens with under its summary: what changed, or the
+ * chapters of its story when it ended, or when none of what it has recorded
+ * carries a day. Two topics with 78 and 107 events said "Nothing recorded yet"
+ * because every one was dated "2026" (24 Dec 2026).
+ */
+export function openingBlock(o: { frame: string; chapters: number; dated: number; recorded: number }): 'contents' | 'latest' | undefined {
+  if (o.chapters >= MIN_CHAPTERS && (o.frame === 'history' || !o.dated)) return 'contents';
+  return o.dated || !o.recorded ? 'latest' : undefined;
 }
 
 /**

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { SUPPORTED_LOCALES as LOCALES } from '../i18n/translations';
 import type { KpiItem, Source } from './schemas';
 import type { FlatEvent } from './timeline-utils';
-import { domainName, figureViews, fold, headlineEvent, latestRows, plain, rowDay, SECTION_ANCHOR, sectionName, splitLead, TOPIC_SECTIONS, TOPIC_TEXT, topicSections } from './topic-view';
+import { domainName, figureViews, fold, headlineEvent, latestRows, openingBlock, plain, rowDay, SECTION_ANCHOR, sectionName, splitLead, TOPIC_SECTIONS, TOPIC_TEXT, topicSections } from './topic-view';
 
 const src = (name: string, url: string, tier: 1 | 2 | 3 | 4 = 2): Source => ({ name, url, tier, pole: 'western' }) as Source;
 const ev = (id: string, day: string, title = id, o: Partial<FlatEvent> = {}): FlatEvent => ({ id, year: day, title, type: 'military', detail: `About ${id}.`, sources: [src('Reuters', 'https://www.reuters.com/a')], resolvedDate: day, ...o }) as FlatEvent;
@@ -143,6 +143,16 @@ describe('figureViews', () => {
     expect(plain.change).toBe('+1,200 / 24 h');
     for (const k of ['labelLang', 'valueLang', 'changeLang']) expect(plain).not.toHaveProperty(k);
     expect(view({ value: 'Blockade reinstated' })).not.toHaveProperty('valueLang');
+  });
+});
+
+describe('openingBlock', () => {
+  it('never says nothing is recorded over events without a day', () => {
+    expect(openingBlock({ frame: 'conflict', chapters: 4, dated: 0, recorded: 78 })).toBe('contents');
+    expect(openingBlock({ frame: 'conflict', chapters: 2, dated: 0, recorded: 78 })).toBeUndefined();
+    expect(openingBlock({ frame: 'conflict', chapters: 4, dated: 9, recorded: 78 })).toBe('latest');
+    expect(openingBlock({ frame: 'history', chapters: 4, dated: 9, recorded: 78 })).toBe('contents');
+    expect(openingBlock({ frame: 'country', chapters: 0, dated: 0, recorded: 0 })).toBe('latest');
   });
 });
 

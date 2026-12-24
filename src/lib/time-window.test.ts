@@ -7,6 +7,15 @@ import {
 
 const TODAY = '2026-12-20';
 
+describe('a point older than the time bar', () => {
+  it('stays drawn and never starts the bar at "1 Jan 1"', () => {
+    const dates = ['0001-01-01', '0969-01-01', '2011-01-25'];
+    expect(timelineRange({ dates, today: TODAY, live: true }).min).toBe('2011-01-25');
+    expect(pointTimeFactor('0001-01-01', { start: '2011-01-25', end: TODAY })).toBe(1);
+    expect(latestBeforeWindow(dates.slice(0, 2), { start: '2026-12-01', end: TODAY })).toBeNull();
+  });
+});
+
 describe('timelineRange', () => {
   it('reaches today on a live tracker, whatever its newest item', () => {
     expect(timelineRange({ dates: ['2026-03-01', '2026-11-18'], today: TODAY, live: true })).toEqual({ min: '2026-03-01', max: TODAY });

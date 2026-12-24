@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { chapterFromHash, chapterHash, chapters, dateSpan, eventWhen, splitEra, windowWords } from './chapters';
+import { chapterFromHash, chapterHash, chapters, dateSpan, eraBounds, eventWhen, inOrder, splitEra, windowWords, yearLabel } from './chapters';
 import type { TimelineEra } from './schemas';
 
 const TODAY = '2026-12-22';
@@ -29,7 +29,14 @@ describe('dateSpan', () => {
     ['Oct 7, 2023 — 6:30–10:00 AM', '2023-10-07', '2023-10-07'],
     ['Apr 26, 1986 — Morning', '1986-04-26', '1986-04-26'],
     ['1990s', '1990-01-01', '1999-12-31'],
-    ['Mid-2025', '2025-01-01', '2025-12-31'],
+    ['Mid-2025', '2025-05-01', '2025-08-31'],
+    ['Late Feb 2026', '2026-02-21', '2026-02-28'],
+    ['Late Feb–Mar 2026', '2026-02-21', '2026-03-31'],
+    ['Winter 1998–99', '1998-12-01', '1999-02-28'],
+    ['27–28 Aug 2026', '2026-08-27', '2026-08-28'],
+    ['16 Mar–15 Apr 2026', '2026-03-16', '2026-04-15'],
+    ['Q1 2022', '2022-01-01', '2022-03-31'],
+    ['2025 (reported Mar 2026)', '2025-01-01', '2025-12-31'],
     ['1271 CE', '1271-01-01', '1271-12-31'],
     ['1537–1541 CE', '1537-01-01', '1541-12-31'],
     ['2026', '2026-01-01', TODAY],
@@ -39,6 +46,20 @@ describe('dateSpan', () => {
 
   it.each(['-800', '-2600', '551 BCE', 'c. 2070 BCE', '168–164 BCE', 'c. 400,000–200,000 BCE', '600', '9', '~300 CE', 'someday'])('%s has no window', (text) => {
     expect(dateSpan(text, TODAY)).toBeNull();
+  });
+});
+
+describe('inOrder', () => {
+  const order = (...years: string[]) => inOrder(years.map((y) => ev(y))).map((e) => e.year);
+  it('puts what has no day after what has one in that month, unless it was filed after it', () => {
+    expect(order('Late Feb 2026', 'Late Feb–Mar 2026', 'Feb 22, 2026', 'Mar 2026', 'Dec 2024')).toEqual(['Dec 2024', 'Feb 22, 2026', 'Late Feb 2026', 'Late Feb–Mar 2026', 'Mar 2026']);
+    expect(order('Sep 1973', 'Sep 11, 1973', 'Sep 24, 1973')).toEqual(['Sep 11, 1973', 'Sep 24, 1973', 'Sep 1973']);
+    expect(order('Sep 11, 1973', 'Sep 1973', 'Sep 24, 1973')).toEqual(['Sep 11, 1973', 'Sep 1973', 'Sep 24, 1973']);
+    expect(order('2013–2015', 'Mid 2016', 'Jan 25, 2016', 'Dec 8, 2016')).toEqual(['2013–2015', 'Jan 25, 2016', 'Mid 2016', 'Dec 8, 2016']);
+  });
+  it('reads the years before our era, and leaves what is no date where it was', () => {
+    expect(order('1271 CE', '551 BCE', '-2600', 'c. 8,500–6,000 BCE', '600')).toEqual(['c. 8,500–6,000 BCE', '-2600', '551 BCE', '600', '1271 CE']);
+    expect(order('2001', 'someday', '1999')).toEqual(['1999', '2001', 'someday']);
   });
 });
 
@@ -58,10 +79,26 @@ describe('chapters', () => {
   it.each([
     ['Nov 13, 2001', '13 nov 2001'], ['Oct 2001', 'oct 2001'], ['2004', '2004'], ['2026-04-28', '28 abr 2026'], ['Aug 15–31, 2021', '15–31 ago 2021'],
     ['Apr 28–May 6, 1986', '28 abr–6 may 1986'], ['Oct 2025–Mar 2026', 'oct 2025–mar 2026'], ['551 BCE', '551 a. C.'], ['1271 CE', '1271'], ['2022–Present', '2022–hoy'],
-    ['Oct 17, 2019 — 6:49 PM', '17 oct 2019 — 6:49 PM'],
+    ['Oct 17, 2019 — 6:49 PM', '17 oct 2019 — 6:49 PM'], ['Late Feb 2026', 'fines de feb 2026'], ['Mid 2016', 'mediados de 2016'], ['Mid-2025', 'mediados de 2025'],
+    ['Winter 1998–99', 'invierno de 1998–99'], ['1990s', 'años 1990'], ['Apr 26, 1986 — Morning', '26 abr 1986 — mañana'], ['~300 CE', 'c. 300'],
   ])('%s, in Spanish', (text, es) => {
     expect(eventWhen(text, 'es')).toBe(es);
     expect(eventWhen(text, 'en')).toBe(text === '2026-04-28' ? 'Apr 28, 2026' : text);
+  });
+
+  it('a year before our era says so', () => {
+    expect(eventWhen('-2600', 'en')).toBe('2600 BCE');
+    expect(yearLabel('-3100-01-01', 'es')).toBe('3100 a. C.');
+    expect(yearLabel('0862-01-01', 'es')).toBe('862');
+  });
+
+  it('a chapter\'s name gives its days', () => {
+    expect(eraBounds('Capetian Dynasty (987–1337)')).toMatchObject({ from: 9870101, to: 13371231 });
+    expect(eraBounds('Second Term (Apr 2025–)')).toMatchObject({ from: 20250401, to: 99991231 });
+    expect(eraBounds('Civilizations (before 1499)')?.from).toBe(-Infinity);
+    expect(eraBounds('First Response (27–28 Aug)')).toBeNull();
+    expect(eraBounds('Prehistoric (2.5M BCE – 1000 CE)')).toMatchObject({ from: -25000000000 + 101 });
+    expect(eraBounds('Cold War')).toBeNull();
   });
 
   it('an address names a chapter', () => {
