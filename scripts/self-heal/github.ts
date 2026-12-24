@@ -153,6 +153,68 @@ export async function fetchFailedJob(gh: Gh, runId: number): Promise<{ job?: Api
   }
 }
 
+// ── Jobs that ran out of time ────────────────────────────────────────────
+
+/** What GitHub writes on a job it cut at its `timeout-minutes`. */
+const TIME_LIMIT = /exceeded the maximum execution time(?: of (\w+))?/i;
+/** A run a newer one replaced ends in seconds; no job here has a limit under this. */
+const SHORTEST_TIMEOUT_MS = 2 * 60_000;
+
+/**
+ * GitHub gives a job that ran out of its `timeout-minutes` the same word as a
+ * run somebody cancelled or a newer one replaced: `cancelled`. The rules skip
+ * that word, so the nightly that lost its metrics and its social queue on
+ * 2026-12-23 was "no problem" for the watchdog. Only the job's annotation tells
+ * them apart: a run with such a job is judged as `timed_out` from here on
+ * (`runs` is changed in place) and its analysis is returned, never as a
+ * transient failure: what the job had already published would be done twice.
+ *
+ * Looks at the cancelled runs newer than the last success, at most `depth` of
+ * each workflow.
+ */
+export async function markTimeouts(gh: Gh, runs: Record<string, RunInfo[]>, cached: Record<string, FailureInfo>, depth = 3): Promise<Record<string, FailureInfo>> {
+  const out: Record<string, FailureInfo> = {};
+  for (const [file, list] of Object.entries(runs)) {
+    const green = list.findIndex((r) => r.conclusion === 'success');
+    const cut = list
+      .slice(0, green < 0 ? undefined : green)
+      .filter((r) => r.status === 'completed' && r.conclusion === 'cancelled' && Date.parse(r.updatedAt) - Date.parse(r.createdAt) >= SHORTEST_TIMEOUT_MS)
+      .slice(0, depth);
+    for (const run of cut) {
+      const known = cached[String(run.id)];
+      if (known && known.at === run.updatedAt) {
+        run.conclusion = 'timed_out';
+        continue;
+      }
+      try {
+        const { jobs } = await ghJson<{ jobs: ApiJob[] }>(gh, `/actions/runs/${run.id}/jobs?per_page=100&filter=latest`);
+        for (const job of jobs.filter((j) => j.conclusion === 'cancelled').slice(0, 5)) {
+          const notes = await ghJson<{ message?: string }[]>(gh, `/check-runs/${job.id}/annotations`);
+          const limit = notes.map((n) => TIME_LIMIT.exec(n.message ?? '')).find(Boolean);
+          if (!limit) continue;
+          run.conclusion = 'timed_out';
+          const error = `the job ran out of its time limit${limit[1] ? ` (${limit[1]})` : ''}`;
+          const step = job.steps?.find((x) => x.conclusion === 'cancelled' || (!x.conclusion && x.started_at))?.name ?? '(timed out)';
+          out[String(run.id)] = {
+            runId: run.id,
+            at: run.updatedAt,
+            job: jobKey(job.name),
+            step,
+            error,
+            signature: `${file}|${jobKey(job.name)}|${step}|${normaliseError(error)}`,
+            transient: false,
+            doNotRerun: true,
+          };
+          break;
+        }
+      } catch (err) {
+        gh.log(`::warning::self-heal: could not tell why ${file} run ${run.id} was cancelled: ${String(err)}`);
+      }
+    }
+  }
+  return out;
+}
+
 /**
  * Failure analyses the tick needs and the cache lacks: the newest run of each
  * workflow if it failed, and the newest consecutive failures up to `depth`.

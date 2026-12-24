@@ -56,7 +56,7 @@ describe('edition.yml', () => {
 
   it('messages only the private ops chat', () => {
     for (const s of steps.filter((x) => x.run?.includes('ops-alert.sh'))) expect(s.env?.TELEGRAM_ALERT_CHAT_ID).toBe('${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
-    expect(steps.some((s) => s.if === 'failure()' && s.run?.includes('ops-alert.sh'))).toBe(true);
+    expect(steps.some((s) => s.if === 'failure() || cancelled()' && s.run?.includes('ops-alert.sh'))).toBe(true);
   });
 
   it('is the only workflow that runs the edition script or stages public/_edition/', () => {

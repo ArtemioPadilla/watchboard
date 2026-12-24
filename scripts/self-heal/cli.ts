@@ -43,6 +43,7 @@ import {
 import {
   analyseFailure,
   analyseFailures,
+  markTimeouts,
   compactTriage,
   dispatchWorkflow,
   fetchFailedJob,
@@ -84,7 +85,8 @@ export async function gatherLive(gh: Gh, prev: SelfHealState, now: Date): Promis
       gh.log(`::warning::self-heal: runs of ${w.file} not readable: ${String(err)}`);
     }
   }
-  const failures = await analyseFailures(gh, runs, prev.failures);
+  const timeouts = await markTimeouts(gh, runs, prev.failures);
+  const failures = { ...timeouts, ...(await analyseFailures(gh, runs, { ...prev.failures, ...timeouts })) };
   let commits: CommitInfo[] | null = null;
   let lastData: string | null = null;
   try {

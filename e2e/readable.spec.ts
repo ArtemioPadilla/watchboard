@@ -97,15 +97,19 @@ async function wideOnPhones(page: Page): Promise<string[]> {
   return out;
 }
 
+// Four walks that need nothing from each other: side by side they take half,
+// and one that fails is tried again alone, not with the other 34 pages.
+test.describe.configure({ mode: 'parallel' });
+
 for (const [device, viewport] of Object.entries(VIEWPORTS)) {
   test.describe(device, () => {
     test.use({ viewport, isMobile: device === 'phone', hasTouch: device === 'phone' });
     test.beforeEach(async ({ page }) => { await page.addInitScript(TOUR_DONE); });
 
-    test('nothing under 12 px, text to read at 16, nothing moving for ever, nothing wider than the screen', async ({ page }) => {
+    for (const [what, paths] of Object.entries({ 'pages to read': READING, 'lists, maps and tools': TOOLS })) test(`${what}: nothing under 12 px, text to read at 16, nothing moving for ever, nothing wider than the screen`, async ({ page }) => {
       test.setTimeout(300_000);
       const found: Record<string, Partial<Measured>> = {};
-      for (const path of [...READING, ...TOOLS]) {
+      for (const path of paths) {
         await page.goto(`./${path}`, { waitUntil: 'load' });
         // What is loading may move: wait until it has finished.
         let m!: Measured;

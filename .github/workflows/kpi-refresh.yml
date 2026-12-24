@@ -517,7 +517,8 @@ jobs:
 
   notify-failure:
     needs: [data-feeds, resolve, refresh, finalize]
-    if: failure()
+    # A timed-out job reports as cancelled, not failed — see update-data.yml.
+    if: failure() || contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

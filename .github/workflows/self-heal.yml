@@ -66,6 +66,7 @@ jobs:
     permissions:
       contents: write   # the state file on main
       actions: write    # rerun-failed-jobs, workflow_dispatch
+      checks: read      # the annotation that tells a job out of time from a cancelled one
     outputs:
       repair: ${{ steps.watch.outputs.repair }}
       repair_workflow: ${{ steps.watch.outputs.repair_workflow }}

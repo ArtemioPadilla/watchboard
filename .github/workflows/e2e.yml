@@ -16,17 +16,43 @@ on:
     - cron: '41 4 * * *'
   workflow_dispatch:
 
+# The daily run has a group of its own: a merge to main at that minute used to
+# cancel it and send a false alarm (2026-12-20).
 concurrency:
-  group: e2e-${{ github.ref }}
+  group: e2e-${{ github.ref }}-${{ github.event_name == 'schedule' && 'daily' || 'change' }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  # Two halves of about the same length, side by side. In one job the suite took
+  # 12 to 20 minutes of its 25 depending on the runner, so one slow test that
+  # failed twice (2026-12-23) used up the rest and the job ended without saying
+  # which test it was. A new spec goes in either list
+  # (tests/e2e-workflow-coverage.test.ts).
   playwright:
+    name: playwright (${{ matrix.part }})
     runs-on: ubuntu-24.04  # ubuntu-latest moved to 26.04, which Playwright does not support yet
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: maps
+            specs: >-
+              e2e/globe-share.spec.ts e2e/map-share.spec.ts e2e/home-share.spec.ts e2e/alerts-panel.spec.ts
+              e2e/dossier.spec.ts e2e/geo-layers.spec.ts e2e/layer-panel.spec.ts e2e/provenance.spec.ts
+              e2e/pending-pins.spec.ts e2e/home-globe.spec.ts e2e/map-declutter.spec.ts e2e/globe-declutter.spec.ts
+              e2e/timeline-window.spec.ts e2e/story-tools.spec.ts e2e/activity-sort.spec.ts e2e/interests.spec.ts
+              e2e/radio-layer.spec.ts e2e/home-mobile.spec.ts e2e/roadmap.spec.ts e2e/command-center.spec.ts
+              e2e/topic-map.spec.ts e2e/graph-explorer.spec.ts e2e/home-edition.spec.ts
+          - part: pages
+            specs: >-
+              e2e/readable.spec.ts e2e/a11y-axe.spec.ts e2e/a11y-tour.spec.ts e2e/a11y-panels.spec.ts
+              e2e/a11y-keyboard.spec.ts e2e/reduced-motion.spec.ts e2e/search-fallback.spec.ts e2e/tracker-page.spec.ts
+              e2e/frontend-review.spec.ts e2e/metrics-history.spec.ts e2e/story-coverage.spec.ts e2e/edition.spec.ts
+              e2e/follow.spec.ts e2e/glossary.spec.ts e2e/storylines.spec.ts
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -51,13 +77,18 @@ jobs:
       - name: Generate the static API (public/api/v1, read by the activity spec)
         run: npm run generate-api
 
-      - name: Run shareable-view specs
+      - name: Run the specs of this half
         env:
           PUBLIC_ENABLE_DEEPSTATE: 'true'
-        run: npx playwright test e2e/globe-share.spec.ts e2e/map-share.spec.ts e2e/home-share.spec.ts e2e/alerts-panel.spec.ts e2e/dossier.spec.ts e2e/geo-layers.spec.ts e2e/layer-panel.spec.ts e2e/provenance.spec.ts e2e/pending-pins.spec.ts e2e/home-globe.spec.ts e2e/map-declutter.spec.ts e2e/globe-declutter.spec.ts e2e/timeline-window.spec.ts e2e/story-tools.spec.ts e2e/activity-sort.spec.ts e2e/interests.spec.ts e2e/radio-layer.spec.ts e2e/home-mobile.spec.ts e2e/roadmap.spec.ts e2e/search-fallback.spec.ts e2e/tracker-page.spec.ts e2e/command-center.spec.ts e2e/a11y-tour.spec.ts e2e/a11y-panels.spec.ts e2e/reduced-motion.spec.ts e2e/a11y-axe.spec.ts e2e/a11y-keyboard.spec.ts e2e/frontend-review.spec.ts e2e/metrics-history.spec.ts e2e/graph-explorer.spec.ts e2e/story-coverage.spec.ts e2e/edition.spec.ts e2e/home-edition.spec.ts e2e/topic-map.spec.ts e2e/follow.spec.ts e2e/glossary.spec.ts e2e/storylines.spec.ts e2e/readable.spec.ts --reporter=list
-      # No `if:`: runs only when the specs passed, and fails the job if they
-      # produced no screenshots (a mobile spec that silently skipped).
+          SPECS: ${{ matrix.specs }}
+        run: |
+          read -ra specs <<< "$SPECS"
+          npx playwright test "${specs[@]}" --reporter=list
+      # Runs only when the specs passed, and fails the job if the half that
+      # holds home-mobile.spec.ts produced no screenshots (a spec that silently
+      # skipped).
       - name: Upload mobile QA screenshots
+        if: matrix.part == 'maps'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mobile-qa-screenshots
@@ -65,10 +96,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload traces on failure
-        if: failure()
+        if: failure() || cancelled()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.part }}
           path: test-results/
           retention-days: 7
 
@@ -130,7 +161,7 @@ jobs:
         run: npx playwright test e2e/dist-csp.spec.ts e2e/tracker-page.spec.ts e2e/provenance.spec.ts e2e/search-facets.spec.ts --reporter=list
 
       - name: Upload traces on failure
-        if: failure()
+        if: failure() || cancelled()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-dist-report
@@ -143,7 +174,8 @@ jobs:
   # night is seen by whoever happens to open the Actions tab.
   notify-scheduled-failure:
     needs: [playwright, playwright-dist]
-    if: github.event_name == 'schedule' && (failure() || cancelled())
+    # A timed-out job reports as cancelled, not failed — see update-data.yml.
+    if: github.event_name == 'schedule' && (failure() || cancelled() || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

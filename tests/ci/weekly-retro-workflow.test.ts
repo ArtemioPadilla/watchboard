@@ -44,7 +44,7 @@ describe('weekly-retro.yml', () => {
       expect(s.env?.TELEGRAM_ALERT_CHAT_ID).toBe('${{ secrets.TELEGRAM_ALERT_CHAT_ID }}');
     }
     expect(text('weekly-retro.yml')).not.toMatch(/chat_id=\$\{?TELEGRAM_CHANNEL_ID/);
-    expect(steps.some((s) => s.if === 'failure()' && s.run?.includes('ops-alert.sh'))).toBe(true);
+    expect(steps.some((s) => s.if === 'failure() || cancelled()' && s.run?.includes('ops-alert.sh'))).toBe(true);
   });
 
   it('is the only workflow that writes the retro files or the postmortem stubs', () => {
