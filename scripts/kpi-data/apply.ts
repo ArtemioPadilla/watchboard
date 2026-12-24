@@ -2,9 +2,12 @@
  * From an observation to a KPI edit (scripts/kpi-data/). Pure.
  *
  * Only the fields a data feed can vouch for are touched: `value`, `source`,
- * `sourceUrl`, `lastUpdated` and, when the figure moved, `deltaDetail` and `trend`. The
- * free-text `delta` and `deltaNote` described the previous change, so they go
- * when the value changes (`deltaNote` is translatable: its removal sends the
+ * `sourceUrl`, `lastUpdated`, and `deltaDetail` and `trend` from what the same series said
+ * before. Until 2026-12-24 the change was the difference with the value the
+ * card happened to hold: Brazil's population "fell 3.6" when its source was
+ * replaced, and the Fed's rise was dated by the card's last check. Without an
+ * earlier reading there is no change to show. The free-text `delta` and
+ * `deltaNote` described the previous change, so they go when the value changes (`deltaNote` is translatable: its removal sends the
  * locale kpis.json through the next write-back, which covers it from the
  * translation memory). Label, colour, contested flag and every translatable
  * string are left alone: a feed never rewrites what the KPI is about.
@@ -85,23 +88,20 @@ export function applyObservation(kpi: KpiItem, obs: Observation, m: Mapping, tod
   if (value !== kpi.value) {
     outcome = 'changed';
     next.value = value;
-    const before = leadingNumber(kpi.value);
-    const after = leadingNumber(value);
-    if (before !== null && after !== null) {
-      const diff = Math.round((after - before) * 10_000) / 10_000;
-      const direction = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
-      const since = kpi.lastUpdated && /^\d{4}-\d{2}-\d{2}/.test(kpi.lastUpdated) ? kpi.lastUpdated.slice(0, 10) : null;
-      next.deltaDetail = { value: diff, direction, period: since ? `since ${since}` : 'since last update' };
-      next.trend = direction === 'flat' ? 'stable' : direction;
-    } else {
-      delete next.deltaDetail;
-    }
+    delete next.deltaDetail;
+    delete next.trend;
     for (const k of ['delta', 'deltaNote'] as const) {
       if (k in next) {
         delete next[k];
         removed.push(k);
       }
     }
+  }
+  if (obs.previous) {
+    const change = Number(((obs.value - obs.previous.value) / (m.format.scale ?? 1)).toFixed(Math.max(m.format.decimals ?? 0, 2)));
+    const direction = change > 0 ? 'up' : change < 0 ? 'down' : 'flat';
+    next.deltaDetail = { value: change, direction, period: obs.previous.period };
+    next.trend = direction === 'flat' ? 'stable' : direction;
   }
   const checked = KpiSchema.safeParse(next);
   if (!checked.success) throw new Error(`${m.tracker}/${m.kpi}: ${checked.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);

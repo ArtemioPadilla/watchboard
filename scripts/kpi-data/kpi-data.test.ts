@@ -15,7 +15,7 @@ const TODAY = '2026-12-20';
 
 describe('sources (fixtures recorded 2026-12-20)', () => {
   it('BIS: the policy rate and its date, through a CSV with quoted commas', () => {
-    expect(parseSource({ type: 'bis-policy-rate', area: 'JP' }, fx('bis-jp.csv'), TODAY)).toEqual({ value: 1.25, date: '2026-12-15', period: '2026-12-15' });
+    expect(parseSource({ type: 'bis-policy-rate', area: 'JP' }, fx('bis-jp.csv'), TODAY)).toEqual({ value: 1.25, date: '2026-12-15', period: 'Dec 15, 2026' });
   });
 
   it('ECB: never a change dated after today (2.75 % takes effect on 23 Dec)', () => {
@@ -24,12 +24,12 @@ describe('sources (fixtures recorded 2026-12-20)', () => {
   });
 
   it('Frankfurter, World Bank, IMF, Eurostat, UNHCR and USGS', () => {
-    expect(parseSource({ type: 'frankfurter', base: 'USD', quote: 'MXN' }, fx('frankfurter.json'), TODAY)).toEqual({ value: 19.9888, date: '2026-12-18', period: '2026-12-18' });
+    expect(parseSource({ type: 'frankfurter', base: 'USD', quote: 'MXN' }, fx('frankfurter.json'), TODAY)).toEqual({ value: 19.9888, date: '2026-12-18', period: 'Dec 18, 2026', previous: { value: 19.2684, period: 'vs Nov 20, 2026' } });
     expect(parseSource({ type: 'worldbank', country: 'BRA', indicator: 'SP.POP.TOTL' }, fx('worldbank-bra.json'), TODAY)).toEqual({ value: 212812405, date: '2025-12-31', period: '2025' });
     expect(parseSource({ type: 'imf', indicator: 'NGDPD', country: 'TUR', year: 2026 }, fx('imf-ngdpd.json'), TODAY)).toMatchObject({ value: 1817.987, period: '2026 projection' });
     expect(parseSource({ type: 'imf', indicator: 'NGDPD', country: 'SAU', year: 2025 }, fx('imf-ngdpd.json'), TODAY).period).toBe('2025');
     expect(parseSource({ type: 'eurostat', dataset: 'prc_hicp_manr', filters: {} }, fx('eurostat.json'), TODAY)).toEqual({ value: 2.1, date: '2026-11-28', period: '2026-11' });
-    expect(parseSource({ type: 'unhcr', coo: 'SYR', fields: ['refugees'] }, fx('unhcr-syr.json'), TODAY)).toEqual({ value: 5014619, date: '2026-06-30', period: 'mid-2026' });
+    expect(parseSource({ type: 'unhcr', coo: 'SYR', fields: ['refugees'] }, fx('unhcr-syr.json'), TODAY)).toEqual({ value: 5014619, date: '2026-06-30', period: 'mid-2026', previous: { value: 4865764, period: 'vs end-2025' } });
     expect(parseSource({ type: 'unhcr', coo: 'SYR', fields: ['refugees', 'asylum_seekers'] }, fx('unhcr-syr.json'), TODAY).value).toBe(5014619 + 142409);
     expect(parseSource({ type: 'usgs-count', days: 7, minMagnitude: 4.5 }, fx('usgs-count.txt'), TODAY)).toMatchObject({ value: 113 });
   });
@@ -49,7 +49,7 @@ describe('sources (fixtures recorded 2026-12-20)', () => {
       { type: 'usgs-count', days: 7, minMagnitude: 4.5 },
     ];
     expect(specs.map((s) => sourceUrl(s, TODAY))).toEqual([
-      'https://stats.bis.org/api/v1/data/WS_CBPOL/D.MX/all?lastNObservations=3&format=csv',
+      'https://stats.bis.org/api/v1/data/WS_CBPOL/D.MX/all?lastNObservations=400&format=csv',
       'https://api.unhcr.org/population/v1/population/?limit=20&yearFrom=2023&yearTo=2026&coo=SYR&cf_type=ISO',
       'https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=2026-12-13&endtime=2026-12-20&minmagnitude=4.5',
     ]);
@@ -79,9 +79,9 @@ describe('formatting and applying', () => {
   });
 
   it('a moved figure: new value, source and date, deltaDetail and trend; the old free-text delta goes', () => {
-    const u = applyObservation(kpi, { value: 4.125, date: '2026-12-15', period: '2026-12-15' }, mapping, TODAY);
+    const u = applyObservation(kpi, { value: 4.125, date: '2026-12-15', period: 'Dec 15, 2026', previous: { value: 3.875, period: 'since Dec 10, 2026' } }, mapping, TODAY);
     expect(u.outcome).toBe('changed');
-    expect(u.kpi).toMatchObject({ value: '4.00–4.25%', source: 'Federal Reserve (BIS), 2026-12-15', lastUpdated: TODAY, sourceUrl: 'https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.US', trend: 'up', deltaDetail: { value: 0.25, direction: 'up', period: 'since 2026-09-18' } });
+    expect(u.kpi).toMatchObject({ value: '4.00–4.25%', source: 'Federal Reserve (BIS), Dec 15, 2026', lastUpdated: TODAY, sourceUrl: 'https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.US', trend: 'up', deltaDetail: { value: 0.25, direction: 'up', period: 'since Dec 10, 2026' } });
     expect(u.kpi.delta).toBeUndefined();
     expect(u.kpi.deltaNote).toBeUndefined();
     expect(u.removed).toEqual(['delta', 'deltaNote']);
@@ -91,15 +91,37 @@ describe('formatting and applying', () => {
   });
 
   it('an unchanged figure is re-verified: only source and date move', () => {
-    const u = applyObservation({ ...kpi, value: '4.00–4.25%' }, { value: 4.125, date: '2026-12-15', period: '2026-12-15' }, mapping, TODAY);
+    const u = applyObservation({ ...kpi, value: '4.00–4.25%' }, { value: 4.125, date: '2026-12-15', period: 'Dec 15, 2026', previous: { value: 3.875, period: 'since Dec 10, 2026' } }, mapping, TODAY);
     expect(u.outcome).toBe('verified');
     expect(u.kpi.delta).toBe('+25 bps');
     expect(u.kpi.lastUpdated).toBe(TODAY);
   });
 
+  // brazil/population-2024, 24 Dec 2026: "212.8 million, -3.6 / since 2026-04-25" while the population grew.
+  it('the change is the series own, never the difference with what another source had written', () => {
+    const people: Mapping = { tracker: 'brazil', kpi: 'population', source: { type: 'worldbank', country: 'BRA', indicator: 'SP.POP.TOTL' }, format: { scale: 1e6, decimals: 1, suffix: ' million' }, publisher: 'World Bank' };
+    const card: KpiItem = { ...kpi, value: '216.4 million', deltaDetail: { value: -3.6, direction: 'down', period: 'since 2026-04-25' } };
+    const obs = { value: 212812405, date: '2025-12-31', period: '2025' };
+    expect(applyObservation(card, { ...obs, previous: { value: 211998573, period: 'vs 2024' } }, people, TODAY).kpi).toMatchObject({ value: '212.8 million', trend: 'up', deltaDetail: { value: 0.81, direction: 'up', period: 'vs 2024' } });
+    const alone = applyObservation(card, obs, people, TODAY).kpi;
+    expect(alone.deltaDetail).toBeUndefined();
+    expect(alone.trend).toBeUndefined();
+  });
+
+  it('a policy rate says since when; a price is set against four weeks before', () => {
+    const csv = 'TIME_PERIOD,OBS_VALUE\n2026-09-16,2.5\n2026-12-09,2.5\n2026-12-10,2.75\n2026-12-15,2.75\n';
+    expect(parseSource({ type: 'bis-policy-rate', area: 'US' }, csv, TODAY).previous).toEqual({ value: 2.5, period: 'since Dec 10, 2026' });
+    const oil = 'observation_date,DCOILBRENTEU\n2026-11-20,80\n2026-11-23,81\n2026-12-17,\n2026-12-18,90.39\n';
+    expect(parseSource({ type: 'fred', series: 'DCOILBRENTEU' }, oil, TODAY)).toEqual({ value: 90.39, date: '2026-12-18', period: 'Dec 18, 2026', previous: { value: 80, period: 'vs Nov 20, 2026' } });
+    const jobs = 'observation_date,UNRATE\n2026-10-01,4.1\n2026-11-01,4.0\n';
+    expect(parseSource({ type: 'fred', series: 'UNRATE', monthly: true }, jobs, TODAY)).toMatchObject({ value: 4, period: 'Nov 2026', previous: { value: 4.1, period: 'vs Oct 2026' } });
+    const debt = JSON.stringify({ data: [{ record_date: '2026-12-18', tot_pub_debt_out_amt: '40865066749677.99' }] });
+    expect(parseSource({ type: 'treasury-debt' }, debt, TODAY)).toMatchObject({ value: 40865066749677.99, period: 'Dec 18, 2026' });
+  });
+
   it('splices only the changed tokens into the file', () => {
     const text = JSON.stringify([kpi, { ...kpi, id: 'other' }], null, 2) + '\n';
-    const u = applyObservation(kpi, { value: 4.125, date: '2026-12-15', period: '2026-12-15' }, mapping, TODAY);
+    const u = applyObservation(kpi, { value: 4.125, date: '2026-12-15', period: 'Dec 15, 2026', previous: { value: 3.875, period: 'since Dec 10, 2026' } }, mapping, TODAY);
     const out = spliceKpi(text, 'rate', u.kpi as unknown as Record<string, unknown>);
     expect(JSON.parse(out)[0]).toEqual(u.kpi);
     expect(JSON.parse(out)[1]).toEqual({ ...kpi, id: 'other' });
@@ -144,7 +166,7 @@ describe('runUpdate', () => {
     const path = join(root, 'trackers/t/data/kpis.json');
     const before = readFileSync(path, 'utf8');
     const { rows, files } = await runUpdate({ root, mappings: [m('rate')], today: TODAY, fetcher: async () => csv });
-    expect(rows[0]).toMatchObject({ outcome: 'behind', period: '2026-12-15' });
+    expect(rows[0]).toMatchObject({ outcome: 'behind', period: 'Dec 15, 2026' });
     expect(files).toEqual([]);
     expect(readFileSync(path, 'utf8')).toBe(before);
     // Once the series reaches the decision it writes again.
