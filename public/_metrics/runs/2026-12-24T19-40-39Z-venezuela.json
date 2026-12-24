@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T19:40:39Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "venezuela"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elcomercio.pe/mundo/venezuela/venezuela-terremotos-de-junio-dejaron-34800-muertos-cinco-veces-mas-que-la-cifra-oficial-segun-estudio-la-guaira-noticia/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
