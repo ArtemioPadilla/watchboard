@@ -126,7 +126,9 @@ export async function runPrefilter(opts: PrefilterOptions): Promise<PrefilterRes
     };
   };
   if ((outcome && outcome !== 'success') || !url) {
-    return fallback(`the model server is not available (serve step: ${outcome || 'no URL'})`);
+    // Served nothing without failing: cpu-fit.sh stood down on a CPU without bf16.
+    const why = outcome === 'success' ? "this runner's CPU cannot serve it in time" : `serve step: ${outcome || 'no URL'}`;
+    return fallback(`the model server is not available (${why})`);
   }
 
   const trackers = (opts.trackers ?? loadAllTrackers()).filter((t) => t.status === 'active');
