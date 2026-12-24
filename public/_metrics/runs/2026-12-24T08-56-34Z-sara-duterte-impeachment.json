@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T08:56:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sara-duterte-impeachment"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.rappler.com/philippines/tito-sotto-oath-vice-president-seeks-unity-marcos-duterte/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
