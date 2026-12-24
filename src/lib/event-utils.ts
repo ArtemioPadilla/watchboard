@@ -1,5 +1,6 @@
 /** Shared helpers for event display across mobile components. */
 import { t, tf, type Locale } from '../i18n/translations';
+import { ago } from './ago';
 
 /** Map event type to its accent CSS variable. */
 export function eventTypeColor(type: string): string {
@@ -12,13 +13,10 @@ export function eventTypeColor(type: string): string {
 
 /**
  * Human-readable relative time from an ISO date string, in the page's
- * language ("4h ago", "hace 4 h", "il y a 4 h", "há 4 h").
+ * language ("4h ago", "hace 4 h", "ayer"); src/lib/ago.ts.
  */
 export function relativeTime(dateStr: string, locale: Locale = 'en', now: number = Date.now()): string {
-  const diff = now - new Date(dateStr).getTime();
-  const hours = Math.floor(diff / 3600_000);
-  if (hours < 1) return t('time.agoJustNow', locale);
-  if (hours < 24) return tf('time.agoHours', locale, { n: hours });
-  const days = Math.floor(hours / 24);
-  return tf('time.agoDays', locale, { n: days });
+  const a = ago(new Date(dateStr).getTime(), now);
+  if (a.unit === 'yesterday') return t('time.yesterday', locale);
+  return tf(a.unit === 'minutes' ? 'time.agoMinutes' : a.unit === 'hours' ? 'time.agoHours' : 'time.agoDays', locale, { n: a.n });
 }

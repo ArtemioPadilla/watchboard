@@ -203,7 +203,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
     <TopicOpening
       slug={slug} name={name} nameLang={nameLang} meta={meta} story={story} told={told} toldHref={told && (isEnglish || spanishPages?.has(told.id)) ? eventLink({ tracker: slug, id: told.id, day: told.resolvedDate }, locale, basePath).href : undefined} locale={locale} basePath={basePath}
       domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : config.status === 'archived' ? 'archived' : 'closed'}
-      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} englishMeta={fallback.meta}
+      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} englishMeta={fallback.meta} reviewDays={config.ai?.updateIntervalDays}
     >
       {contents ? <TopicContents chapters={parts} locale={locale} /> : opening && <TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} />}
     </TopicOpening>

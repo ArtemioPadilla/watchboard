@@ -15,6 +15,7 @@ import FollowButton from './FollowButton.astro';
 import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
 import { fallbackLang } from '../../lib/fallback-lang';
+import { overdueHours } from '../../lib/ago';
 import { glossarist } from '../../lib/glossary';
 import { STORY_PROVENANCE } from '../../lib/topic-stories';
 import { plain, splitLead, SUMMARY_LEAD, TOPIC_TEXT } from '../../lib/topic-view';
@@ -39,9 +40,11 @@ interface Props {
   /** That event's page, where it exists in the page's language. */
   toldHref?: string;
   englishMeta?: boolean;
+  /** How many days it usually takes to be reviewed; the badge warns only well past that. */
+  reviewDays?: number;
 }
 
-const { slug, name, nameLang, meta, story, told, toldHref, locale, basePath, domain, state, stateNote, englishMeta = false } = Astro.props;
+const { slug, name, nameLang, meta, story, told, toldHref, locale, basePath, domain, state, stateNote, englishMeta = false, reviewDays } = Astro.props;
 const w = TOPIC_TEXT[locale];
 const headline = plain(meta.heroHeadline);
 const { lead, rest } = splitLead(meta.heroSubtitle ?? '', SUMMARY_LEAD);
@@ -60,7 +63,7 @@ const said = {
     <p class="topic-state" data-state={state}>
       <span class="topic-domain">{domain}</span>
       <span class="topic-status" title={stateNote}>{w.state[state]}</span>
-      <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} closed={state === 'closed' || state === 'archived'} client:load />
+      <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} staleHours={overdueHours(reviewDays)} closed={state === 'closed' || state === 'archived'} client:load />
     </p>
     <h1 class="topic-name" lang={nameLang}>{name}</h1>
     {story ? <Fragment><p class="topic-story"><GlossedText parts={said.story} /></p><GlossNotes parts={said.story} /></Fragment> : (

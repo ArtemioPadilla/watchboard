@@ -5,6 +5,8 @@
 import { t, tf, type Locale } from '../i18n/translations';
 import { yearLabel } from './chapters';
 import { rank, score, type Doc } from './match';
+import { calendarDays } from './ago';
+import { relativeTime } from './event-utils';
 
 // ── Types ──
 
@@ -96,8 +98,8 @@ export interface TrackerCardDetail {
 export type TrackerCardData = TrackerCardShell & Partial<Omit<TrackerCardDetail, 'slug'>>;
 
 export interface Freshness {
-  label: string;
-  className: string;
+  /** Updated today, yesterday or before, by the reader's calendar. */
+  className: 'fresh' | 'recent' | 'stale';
   ageText: string;
 }
 
@@ -146,18 +148,12 @@ export function filterTrackers(
 // ── Freshness ──
 
 export function computeFreshness(lastUpdated: string, locale: Locale): Freshness {
-  const updated = new Date(lastUpdated);
-  const now = new Date();
-  const ageHrs = Math.floor((now.getTime() - updated.getTime()) / 3600000);
-
-  const ageText =
-    ageHrs < 1 ? t('time.agoJustNow', locale) :
-    ageHrs < 24 ? tf('time.agoHours', locale, { n: ageHrs }) :
-    tf('time.agoDays', locale, { n: Math.floor(ageHrs / 24) });
-
-  if (ageHrs < 24) return { label: t('cc.stateFresh', locale), className: 'fresh', ageText };
-  if (ageHrs < 48) return { label: t('cc.stateRecent', locale), className: 'recent', ageText };
-  return { label: t('cc.stateOld', locale), className: 'stale', ageText };
+  const now = Date.now();
+  const days = calendarDays(new Date(lastUpdated).getTime(), now);
+  return {
+    className: days <= 0 ? 'fresh' : days === 1 ? 'recent' : 'stale',
+    ageText: relativeTime(lastUpdated, locale, now),
+  };
 }
 
 // ── Dateline ──

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { classifyFreshness, closedText, formatAgo, freshnessText, staticUpdatedText } from './FreshnessBadge';
+import { overdueHours } from '../../lib/ago';
 
 const HOUR = 3_600_000;
 const MIN  = 60_000;
@@ -35,47 +36,27 @@ describe('classifyFreshness', () => {
   });
 });
 
-describe('formatAgo', () => {
-  it('returns "Updated X min ago" for under one hour, with floor of 1', () => {
-    expect(formatAgo(0)).toBe('Updated 1 min ago');           // less than a minute → 1
-    expect(formatAgo(30 * 1000)).toBe('Updated 1 min ago');   // 30s → 1 min
-    expect(formatAgo(5 * MIN)).toBe('Updated 5 min ago');
-    expect(formatAgo(59 * MIN)).toBe('Updated 59 min ago');
-  });
-
-  it('returns "Updated Xh ago" for 1 to 23 hours', () => {
-    expect(formatAgo(HOUR)).toBe('Updated 1h ago');
-    expect(formatAgo(5 * HOUR)).toBe('Updated 5h ago');
-    expect(formatAgo(23 * HOUR + 59 * MIN)).toBe('Updated 23h ago');
-  });
-
-  it('returns "Updated yesterday" for 24 to 47 hours', () => {
-    expect(formatAgo(24 * HOUR)).toBe('Updated yesterday');
-    expect(formatAgo(36 * HOUR)).toBe('Updated yesterday');
-    expect(formatAgo(47 * HOUR + 59 * MIN)).toBe('Updated yesterday');
-  });
-
-  it('returns "Updated X days ago" for 48+ hours', () => {
-    expect(formatAgo(48 * HOUR)).toBe('Updated 2 days ago');
-    expect(formatAgo(7 * DAY)).toBe('Updated 7 days ago');
-    expect(formatAgo(30 * DAY)).toBe('Updated 30 days ago');
-  });
-});
-
 // Review 2026-12, T-05/T8: /es/ showed "Updated 238 days ago — Data may be
 // outdated" in English, because the strings were hard-coded.
 describe('formatAgo / freshnessText / staticUpdatedText by locale', () => {
+  const now = new Date(2026, 11, 24, 18).getTime();
+
   it('speaks the page locale', () => {
-    expect(formatAgo(5 * MIN, 'es')).toBe('Actualizado hace 5 min');
-    expect(formatAgo(5 * HOUR, 'fr')).toBe('Mis à jour il y a 5 h');
-    expect(formatAgo(36 * HOUR, 'pt')).toBe('Atualizado ontem');
-    expect(formatAgo(238 * DAY, 'es')).toBe('Actualizado hace 238 días');
+    expect(formatAgo(now - 30_000, now)).toBe('Updated 1 min ago');
+    expect(formatAgo(now - 5 * MIN, now, 'es')).toBe('Actualizado hace 5 min');
+    expect(formatAgo(now - 5 * HOUR, now, 'fr')).toBe('Mis à jour il y a 5 h');
+    expect(formatAgo(now - 30 * HOUR, now, 'pt')).toBe('Atualizado ontem');
+    expect(formatAgo(now - 47 * HOUR, now, 'es')).toBe('Actualizado hace 2 días');
   });
 
   it('translates the outdated warning', () => {
-    expect(freshnessText(238 * DAY, 'stale', 'es')).toBe('Actualizado hace 238 días — Los datos pueden estar desactualizados');
-    expect(freshnessText(238 * DAY, 'stale')).toBe('Updated 238 days ago — Data may be outdated');
-    expect(freshnessText(HOUR, 'fresh', 'es')).toBe('Actualizado hace 1 h');
+    expect(freshnessText(now - 9 * DAY, now, 'stale', 'es')).toBe('Actualizado hace 9 días — Los datos pueden estar desactualizados');
+    expect(freshnessText(now - HOUR, now, 'fresh', 'es')).toBe('Actualizado hace 1 h');
+  });
+
+  // Plan 4.4: "Actualizado ayer — Los datos pueden estar desactualizados" on a topic reviewed every 7 days.
+  it('never warns of what was updated yesterday', () => {
+    expect(classifyFreshness(47 * HOUR, 12 * HOUR, overdueHours() * HOUR)).toBe('neutral');
   });
 
   it('renders the static SSR date in the locale', () => {
