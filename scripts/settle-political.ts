@@ -51,7 +51,7 @@ export function officeClaimOf(row: Row, entry: OfficeEntry): { office: string; f
   const s = row.roleSource;
   // Heads of state and government are the statements' to decide.
   if (!s?.url || entry.seat || !/^\d{4}-\d{2}-\d{2}$/.test(s.date ?? '') || s.date <= entry.checked) return null;
-  const c = classifySource({ name: s.name, url: s.url, tier: 1 });
+  const c = classifySource({ name: s.name, url: s.url });
   if (c.kind === 'aggregator' || c.bestTier > 2) return null;
   const claim = parseOfficeRole(row.role);
   if (!claim) return null;
