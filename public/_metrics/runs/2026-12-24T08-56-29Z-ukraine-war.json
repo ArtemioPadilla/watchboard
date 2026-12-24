@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-24T08:56:29Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n5fobitmv72q",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5fmy6m3xf2f",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/24/rusia-denuncia-un-ataque-ucraniano-contra-surena-region-de-rostov-justo-antes-de-la-tregua/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
