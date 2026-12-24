@@ -289,3 +289,13 @@ titular, la línea de contexto, la tarjeta o los subtítulos (`pinFade`).
 ## Pendiente
 
 1. Los secretos de Meta y de los canales en español (los crea el dueño).
+
+## En el sitio (24 dic 2026)
+
+Los videos se ven también en `/videos/` y `/es/videos/`, en la edición del
+mismo día y en la página de cada tema que cuentan. Después de publicar, el
+flujo hace una copia de 720p (unos 2 MB), su portada y un registro con las
+noticias y lo que dice la voz (`cli.ts site`), y los deja como artefactos que
+caducan solos: 7 días el resumen, 14 el análisis. El despliegue los recoge
+antes de construir el sitio. Así no crece el repositorio y el límite de 1 GB
+de Pages queda lejos (como mucho 150 MB de video).

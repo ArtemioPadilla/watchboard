@@ -67,6 +67,9 @@ video/output/*.delay-ms
 # nothing else under public/formats/ (rewritten by every run).
 video/output/formats/
 video/public/formats/
+# The site's copies: written by `cli.ts site`, brought by deploy.yml.
+video/output/site/
+public/_videos/
 
 # Per-mode breaking-data snapshots written by render.ts so the repost script
 # can read the right tracker set per mode without contention. Regenerable.

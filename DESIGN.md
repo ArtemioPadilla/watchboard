@@ -52,6 +52,9 @@ map 12, what is made to be read 16. Nothing is under 12.
 32 px tall (24 is the floor inside a dense list). What holds things is a panel
 with 8 px corners. Swatches and bars of a chart have 3 px.
 
+**Pressed** dims to 70 % while the finger is down (one rule in `global.css`), so a
+phone, which has no hover, answers too.
+
 **Colour is for data.** Categories, source tiers and map marks carry colour, in a
 dot or a mark, never as the fill of a box or the colour of a whole label. Outside
 the data only three colours mean something:

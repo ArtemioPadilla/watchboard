@@ -14,6 +14,9 @@ import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
 import NewsletterSignup from './NewsletterSignup.astro';
 import FollowedTopics from './FollowedTopics.astro';
+import VideoPlayer from './VideoPlayer.astro';
+import { VIDEO_TEXT, videosOfEdition } from '../../lib/site-videos';
+import { loadSiteVideos } from '../../lib/site-videos-node';
 
 interface Props {
   view: EditionView;
@@ -26,6 +29,8 @@ const { view: v, locale, latest = false } = Astro.props;
 const es = locale === 'es';
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
+/** The videos of the same day; none on a day whose video is no longer kept. */
+const videos = videosOfEdition(loadSiteVideos(), v.date, locale);
 const dates = editionDatesOf(v, locale, basePath, latest);
 // Each acronym once in the whole edition, read by the topic of its story.
 const explain = glossarist(locale);
@@ -100,6 +105,14 @@ const label = {
       </li>
     ))}
   </ol>
+
+  {videos.length > 0 && (
+    <section class="ed-video" aria-labelledby="ed-video-h" data-testid="edition-video">
+      <h2 id="ed-video-h">{VIDEO_TEXT[locale].edition}</h2>
+      {videos.map((x) => <VideoPlayer video={x} locale={locale} />)}
+      <p><a href={`${basePath}${es ? 'es/' : ''}videos/`}>{VIDEO_TEXT[locale].all}</a></p>
+    </section>
+  )}
 
   {latest && <FollowedTopics locale={locale} />}
 
@@ -215,8 +228,9 @@ const label = {
   .ed-outlets { flex-basis: 100%; }
   .ed-more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; font-size: 0.98rem; }
   .ed-more a { display: inline-flex; align-items: center; min-height: 30px; color: var(--accent-blue); text-underline-offset: 3px; }
-  .ed-next { padding: 30px 0 34px; border-top: 1px solid var(--border); }
-  .ed-next h2, .ed-end h2 { margin: 0; font-family: var(--font-title); font-size: 1.75rem; font-weight: 700; }
+  .ed-next, .ed-video { padding: 30px 0 34px; border-top: 1px solid var(--border); }
+  .ed-video { display: grid; gap: 28px; }
+  .ed-next h2, .ed-end h2, .ed-video h2 { margin: 0; font-family: var(--font-title); font-size: 1.75rem; font-weight: 700; }
   .ed-next h2 { margin-bottom: 14px; }
   .ed-end { padding: 40px 0 0; border-top: 1px solid var(--border); text-align: center; }
   .ed-end h2 { font-size: 2.1rem; }

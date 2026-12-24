@@ -55,11 +55,11 @@ export function topicOpen(c: FrameConfig, today: string): boolean {
  * that place and it goes last.
  */
 export const FRAME_ORDER: Record<PageFrame, readonly TopicSection[]> = {
-  conflict: ['latest', 'upcoming', 'storylines', 'map', 'figures', 'casualties', 'timeline', 'claims', 'political', 'economic', 'military'],
-  country: ['latest', 'upcoming', 'storylines', 'figures', 'political', 'economic', 'timeline', 'map', 'claims', 'casualties', 'military'],
+  conflict: ['latest', 'video', 'upcoming', 'storylines', 'map', 'figures', 'casualties', 'timeline', 'claims', 'political', 'economic', 'military'],
+  country: ['latest', 'video', 'upcoming', 'storylines', 'figures', 'political', 'economic', 'timeline', 'map', 'claims', 'casualties', 'military'],
   // The story first; what was filed since, an anniversary or a trial, at the end.
-  history: ['timeline', 'map', 'figures', 'casualties', 'political', 'claims', 'economic', 'military', 'storylines', 'upcoming', 'latest'],
-  culture: ['latest', 'upcoming', 'storylines', 'figures', 'timeline', 'political', 'map', 'economic', 'claims', 'casualties', 'military'],
+  history: ['timeline', 'map', 'figures', 'casualties', 'political', 'claims', 'economic', 'military', 'storylines', 'upcoming', 'latest', 'video'],
+  culture: ['latest', 'video', 'upcoming', 'storylines', 'figures', 'timeline', 'political', 'map', 'economic', 'claims', 'casualties', 'military'],
 };
 
 type Names = Partial<Record<TopicSection, string>>;

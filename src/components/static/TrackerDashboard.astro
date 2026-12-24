@@ -61,6 +61,9 @@ import DateList from './DateList.astro';
 import TopicStorylines from './TopicStorylines.astro';
 import { storylineDeps, storylinesOfTopic } from '../../lib/storylines-node';
 import { storylineRow } from '../../lib/storylines';
+import VideoPlayer from './VideoPlayer.astro';
+import { videoOfTopic } from '../../lib/site-videos';
+import { loadSiteVideos } from '../../lib/site-videos-node';
 import { domainName, headlineEvent, latestRows, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
@@ -130,6 +133,8 @@ const dates = datesAhead(loadUpcoming(slug), today).map((r) => {
 /** The stories this topic shares with others (plan 5.2), which exist in English and Spanish. */
 const storyLocale = locale === 'en' || locale === 'es' ? locale : undefined;
 const storylineRows = storyLocale ? storylinesOfTopic(slug).map((s) => storylineRow(s, storyLocale, storylineDeps(storyLocale, basePath), today)) : [];
+/** The recent video that tells something of this topic, in the languages we make them in. */
+const video = storyLocale && videoOfTopic(loadSiteVideos(), slug, storyLocale);
 
 const uses = (id: string) => (config.sections as string[]).includes(id);
 const parts = chapters(data.timeline, { today, locale, englishEras: fallback.eras });
@@ -138,6 +143,7 @@ const contents = frame === 'history' && uses('timeline') && parts.length >= MIN_
 const order = contents ? FRAME_ORDER[frame] : ['latest' as const, ...FRAME_ORDER[frame].filter((x) => x !== 'latest')];
 const sections = topicSections({
   latest: flatEvents.length > 0,
+  video: Boolean(video),
   upcoming: dates.length > 0,
   storylines: storylineRows.length > 0,
   map: uses('map'),
@@ -200,6 +206,12 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
       switch (id) {
         case 'latest': return contents && (
           <div class="topic-section"><TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} summary={story && meta.heroSubtitle} summaryLang={fallbackLang(locale, Boolean(fallback.meta))} /></div>
+        );
+        case 'video': return video && storyLocale && (
+          <section class="topic-section" id={SECTION_ANCHOR.video} data-testid="topic-video">
+            <h2>{title.label}</h2>
+            <VideoPlayer video={video} locale={storyLocale} on={slug} />
+          </section>
         );
         case 'upcoming': return (
           <section class="topic-section" id={SECTION_ANCHOR.upcoming} data-testid="topic-upcoming">

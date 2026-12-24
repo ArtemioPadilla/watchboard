@@ -383,24 +383,6 @@ export function firstThumbnail<T extends ThumbItem>(
   return sized === hit.thumbnail ? hit : { ...hit, thumbnail: sized };
 }
 
-/** The /videos/ archive row draws its thumbnail 96×64. */
-export const VIDEO_ARCHIVE_THUMB_WIDTH = 240;
-
-/**
- * A /videos/ archive thumbnail as the page may draw it, or undefined. The
- * daily log stores a bare URL, so it goes through the same usableMedia()
- * rule as event media (article pages, .ece, YouTube watch pages are not
- * pictures), `http:` is asked over https (the page's CSP allows https
- * images only; the browser would upgrade it anyway), and known CDNs are
- * asked for the row's size.
- */
-export function videoArchiveThumbnail(url: string | undefined | null): string | undefined {
-  if (!url) return undefined;
-  const https = url.trim().replace(/^http:\/\//i, 'https://');
-  const [usable] = usableMedia([{ thumbnail: https }]);
-  return usable?.thumbnail ? sizedThumbnail(usable.thumbnail, VIDEO_ARCHIVE_THUMB_WIDTH) : undefined;
-}
-
 /** The event page's media grid draws a picture up to ~300 CSS px wide (two columns of a 680 px article). */
 export const EVENT_PAGE_IMAGE_WIDTH = 640;
 
