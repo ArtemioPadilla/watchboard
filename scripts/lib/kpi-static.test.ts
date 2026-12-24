@@ -66,7 +66,7 @@ describe('classifyKpi', () => {
   });
 
   it('marks a KPI the rotation could not find twice in a row', () => {
-    expect(rule('Grammy Awards Won', '6', { ...live, notFoundStreak: 2 })).toBe('static:not-found');
+    expect(rule('Grammy Awards Won', '6', { ...live, notFoundStreak: 2 })).toBe('borderline:not-found');
     expect(rule('Grammy Awards Won', '6', { ...live, notFoundStreak: 1 })).toBe('live');
   });
 
