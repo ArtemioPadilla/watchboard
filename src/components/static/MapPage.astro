@@ -9,6 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CommandCenter from '../islands/CommandCenter/CommandCenter';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { homepagePayload } from '../../lib/homepage-trackers';
+import { siteMenu } from '../../lib/site-menu';
 import { t, tf, type Locale } from '../../i18n/translations';
 
 interface Props { locale: Locale }
@@ -17,22 +18,25 @@ const { locale } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 // Detail fields come later, from /api/cards/{slug}.json (useTrackerDetail).
+const topicsHref = siteMenu(locale, basePath).items.find((i) => i.id === 'topics')!.href;
 const payload = homepagePayload(loadAllTrackers(), locale);
 ---
-<BaseLayout title={t('map.pageTitle', locale)} description={tf('map.pageDescription', locale, { count: payload.trackerCount })} locale={locale}>
+<BaseLayout feedback={false} title={t('map.pageTitle', locale)} description={tf('map.pageDescription', locale, { count: payload.trackerCount })} locale={locale}>
   <main id="main-content">
     <h1 class="sr-only">{t('map.pageTitle', locale)}</h1>
+    {/* The way out for a keyboard: past the globe and its list, to the same topics as a plain page. */}
+    <a class="map-skip-link home-map-skip" href="#map-exit">{t('map.skip', locale)}</a>
     <section id="map" class="home-map" aria-label={t('homeEd.mapTitle', locale)}>
       <CommandCenter
         trackers={payload.trackers}
         basePath={basePath}
         trackerCount={payload.trackerCount}
         updatedTodayCount={payload.updatedTodayCount}
-        breakingTrackers={payload.breakingTrackers}
-        initialLocale={locale}
+        locale={locale}
         client:load
       />
     </section>
+    <a class="map-skip-link home-map-skip" id="map-exit" href={topicsHref}>{t('cc.exitMap', locale)}</a>
   </main>
 </BaseLayout>
 
@@ -51,6 +55,9 @@ const payload = homepagePayload(loadAllTrackers(), locale);
     contain: layout;
     overflow: hidden;
   }
+
+  /* Shown over the map, which leaves no room below or above it. */
+  .home-map-skip:focus { position: fixed; top: calc(var(--site-header-h) + 8px); left: 12px; z-index: 200; margin: 0; }
 
   @keyframes spin {
     to { transform: rotate(360deg); }
@@ -104,7 +111,7 @@ const payload = homepagePayload(loadAllTrackers(), locale);
       width: 100% !important;
       border-left: none !important;
       border-top: 1px solid var(--border) !important;
-      overflow-y: auto !important;
+      overflow: hidden !important;
       min-height: 0 !important;
     }
   }

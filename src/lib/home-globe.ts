@@ -128,8 +128,6 @@ export interface CounterCandidate {
   weight: number;
   /** Facing the camera, within COUNTER_LIMB_DEG of the view centre. */
   facing: boolean;
-  /** An open list always keeps its counter. */
-  open?: boolean;
 }
 
 /** The drawn square of a counter (.cc-cluster-count) and a pixel of rounding on each side. */
@@ -155,11 +153,11 @@ const apart = (a: CounterCandidate, b: CounterCandidate, minPx: number): boolean
  */
 export function placeCounters(cands: readonly CounterCandidate[], minPx: number = CLUSTER_MIN_PX): Set<string> {
   const order = cands
-    .filter(c => c.facing || c.open)
-    .sort((a, b) => Number(!!b.open) - Number(!!a.open) || b.weight - a.weight);
+    .filter(c => c.facing)
+    .sort((a, b) => b.weight - a.weight);
   const placed: CounterCandidate[] = [];
   for (const c of order) {
-    if (c.open || placed.every(p => apart(p, c, minPx))) placed.push(c);
+    if (placed.every(p => apart(p, c, minPx))) placed.push(c);
   }
   return new Set(placed.map(p => p.id));
 }

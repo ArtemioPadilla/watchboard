@@ -1,39 +1,7 @@
 /**
  * Onboarding state management via localStorage.
- * Tour state, and what the interests nudge has already been told.
+ * Whether the reader took the tour of the map.
  */
-
-const FEATURES_KEY = 'watchboard-features-discovered';
-
-export function getDiscoveredFeatures(): Set<string> {
-  try {
-    const raw = localStorage.getItem(FEATURES_KEY);
-    return raw ? new Set(JSON.parse(raw)) : new Set();
-  } catch {
-    return new Set();
-  }
-}
-
-export function markFeatureDiscovered(feature: string): void {
-  try {
-    const discovered = getDiscoveredFeatures();
-    discovered.add(feature);
-    localStorage.setItem(FEATURES_KEY, JSON.stringify([...discovered]));
-  } catch {}
-}
-
-// ─── Interests nudge (spec 2026-09-23 §2) ───
-
-export const INTERESTS_FEATURE_KEY = 'interests';
-
-export interface InterestsNudgeInput {
-  discovered: ReadonlySet<string>;
-  hasInterests: boolean;
-}
-
-export function shouldShowInterestsNudge(i: InterestsNudgeInput): boolean {
-  return !i.discovered.has(INTERESTS_FEATURE_KEY) && !i.hasInterests;
-}
 
 // ─── Tour persistence (added by onboarding redesign) ───
 

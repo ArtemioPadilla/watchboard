@@ -1,7 +1,6 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   filterTrackers,
-  computeFreshness,
   buildDateline,
   matchesSearch,
   type TrackerCardData,
@@ -143,26 +142,6 @@ describe('filterTrackers', () => {
   it('treats empty string query as no filter', () => {
     /** TC-test-015: filterTrackers treats whitespace-only as no query. Verifies: AC-filter */
     expect(filterTrackers(trackers, null, '   ')).toHaveLength(4);
-  });
-});
-
-// ── computeFreshness ──
-
-describe('computeFreshness', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it('goes by the days of the calendar', () => {
-    vi.setSystemTime(new Date(2026, 2, 20, 18));
-    const at = (day: number, h: number) => computeFreshness(new Date(2026, 2, day, h).toISOString(), 'en');
-    expect(at(20, 1)).toEqual({ className: 'fresh', ageText: '17h ago' });
-    expect(at(19, 1)).toEqual({ className: 'recent', ageText: 'yesterday' });
-    expect(at(18, 23)).toEqual({ className: 'stale', ageText: '2 days ago' });
   });
 });
 

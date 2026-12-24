@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, useMemo, forwardRef, useImperativeHandle, useId } from 'react';
+import { useEffect, useRef, useState, useMemo, forwardRef, useImperativeHandle } from 'react';
 import { useMotionPreference } from '../shared/useMotionPreference';
 import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
+import type { TopicGroup } from './GroupPanel';
 import type { AlertSeverity } from '../../../lib/alert-severity';
 import { scrollsItself } from '../../../lib/scroll-within';
 import {
@@ -59,10 +60,11 @@ interface Props {
   activeTracker: string | null;
   hoveredTracker: string | null;
   followedSlugs: string[];
-  broadcastMode?: boolean;
   featuredSlug?: string | null;
   cityLights?: boolean;
   onSelectTracker: (slug: string | null) => void;
+  /** The number of a marker that stands for several topics was pressed. */
+  onOpenGroup: (group: TopicGroup) => void;
   onHoverTracker: (slug: string | null) => void;
   // Geographic mode polygon layer
   viewMode?: 'operations' | 'geographic' | 'domain';
@@ -129,6 +131,7 @@ interface HubInput {
   lon: number;
   color: string;
   name: string;
+  country?: string;
   priority: number;
   breaking: boolean;
   lastUpdated: string;
@@ -144,6 +147,7 @@ function hubInputs(trackers: TrackerCardData[]): HubInput[] {
       lon: t.mapCenter.lon,
       color: t.color || TOPIC_FALLBACK_COLOR,
       name: t.shortName,
+      country: t.country,
       // A breaking tracker leads its marker, then the most active one.
       priority: (t.isBreaking ? 1000 : 0) + (t.activity?.score ?? 0),
       breaking: Boolean(t.isBreaking),
@@ -270,10 +274,10 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   activeTracker,
   hoveredTracker,
   followedSlugs,
-  broadcastMode = false,
   featuredSlug = null,
   cityLights: cityLightsProp = true,
   onSelectTracker,
+  onOpenGroup,
   onHoverTracker,
   viewMode,
   countriesGeoJSON,
@@ -295,7 +299,6 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   const locale = useLocale();
   const localeRef = useRef(locale);
   localeRef.current = locale;
-  const clusterIdBase = useId();
   // Reduced motion / pause button: no auto-rotation, no pulsing rings or
   // animated arcs, and every camera move is a jump instead of a fly-to.
   // Enforced here, at the one place that drives the camera, so callers
@@ -305,6 +308,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   const [cityLights, setCityLights] = useState(cityLightsProp);
   const containerRef = useRef<HTMLDivElement>(null);
   const globeRef = useRef<any>(null);
+  const startRef = useRef<{ lat: number; lng: number; altitude: number } | null>(null);
   const activeRef = useRef(activeTracker);
   const hoveredRef = useRef(hoveredTracker);
 
@@ -422,6 +426,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
 
   const onSelectRef = useRef(onSelectTracker);
   onSelectRef.current = onSelectTracker;
+  const onOpenGroupRef = useRef(onOpenGroup);
+  onOpenGroupRef.current = onOpenGroup;
   const onUserInteractRef = useRef(onUserInteract);
   onUserInteractRef.current = onUserInteract;
   const onHoverRef = useRef(onHoverTracker);
@@ -435,9 +441,9 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       if (controls) controls.autoRotate = !controls.autoRotate;
     },
     flyTo: (lat: number, lng: number, altitude: number, durationMs: number) => {
-      if (globeRef.current) {
-        globeRef.current.pointOfView({ lat, lng, altitude }, stillRef.current ? 0 : durationMs);
-      }
+      // Asked before the globe is there (the first story of a phone): it begins there.
+      if (globeRef.current) globeRef.current.pointOfView({ lat, lng, altitude }, stillRef.current ? 0 : durationMs);
+      else startRef.current = { lat, lng, altitude };
     },
     setAutoRotate: (enabled: boolean, speed = 0.3) => {
       if (globeRef.current) {
@@ -498,11 +504,18 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     return 0.012;
   }
 
-  // A marker that stands for several trackers carries a counter; the counter
-  // opens their list, and each entry selects its tracker (plan F3). Plain
-  // DOM, built once per marker, so it follows the globe like the other pins.
-  function buildClusterBadge(d: { id: string; lat: number; lon: number; members: { slug: string; name: string; color: string }[] }): HTMLElement {
+  /** "6 topics near Israel": by the country of the topic that leads the marker, or its name. */
+  function groupOf(slugs: string[]): TopicGroup {
     const loc = localeRef.current;
+    const lead = inputBySlugRef.current.get(slugs[0]);
+    const place = lead?.country && /^[A-Z]{2}$/.test(lead.country) ? new Intl.DisplayNames([loc], { type: 'region' }).of(lead.country) : lead?.name;
+    return { title: tf('globe.clusterCount', loc, { n: slugs.length, place: place ?? '' }), slugs };
+  }
+
+  // A marker that stands for several trackers carries a counter, which opens
+  // all of them as a list (GroupPanel). Plain DOM, built once per marker, so
+  // it follows the globe like the other pins.
+  function buildClusterBadge(d: { id: string; lat: number; lon: number; members: string[] }): HTMLElement {
     const wrap = document.createElement('div');
     // Hidden until placeCounters() has seen it.
     wrap.className = 'cc-cluster cc-cluster--crowded';
@@ -511,85 +524,25 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     wrap.dataset.lat = String(d.lat);
     wrap.dataset.lng = String(d.lon);
     wrap.dataset.weight = String(d.members.length);
-    const listId = `${clusterIdBase}-cluster-${d.id}`;
+    const group = groupOf(d.members);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cc-cluster-count';
     btn.dataset.testid = 'globe-cluster';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', listId);
-    btn.setAttribute('aria-label', tf('globe.clusterCount', loc, { n: d.members.length }));
-    btn.title = d.members.map(m => m.name).join(' · ');
+    btn.setAttribute('aria-label', group.title);
+    btn.title = group.title;
     const chip = document.createElement('span');
     chip.className = 'cc-cluster-chip';
     chip.setAttribute('aria-hidden', 'true');
     chip.textContent = String(d.members.length);
     btn.appendChild(chip);
-    const list = document.createElement('ul');
-    list.className = 'cc-cluster-list';
-    list.id = listId;
-    list.hidden = true;
-    list.setAttribute('aria-label', t('globe.clusterList', loc));
-    for (const m of d.members) {
-      const li = document.createElement('li');
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'cc-cluster-item';
-      item.dataset.slug = m.slug;
-      const dot = document.createElement('span');
-      dot.className = 'cc-cluster-dot';
-      dot.setAttribute('aria-hidden', 'true');
-      dot.style.background = m.color;
-      item.append(dot, document.createTextNode(m.name));
-      item.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        setClusterListOpen(wrap, false);
-        onSelectRef.current(m.slug);
-      });
-      li.appendChild(item);
-      list.appendChild(li);
-    }
     btn.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      setClusterListOpen(wrap, list.hidden);
+      onOpenGroupRef.current(group);
     });
-    wrap.addEventListener('keydown', (ev) => {
-      if (ev.key !== 'Escape' || list.hidden) return;
-      ev.stopPropagation();
-      setClusterListOpen(wrap, false);
-      btn.focus();
-    });
-    wrap.append(btn, list);
+    wrap.append(btn);
     shieldFromGlobe(btn);
-    shieldFromGlobe(list);
     return wrap;
-  }
-
-  function setClusterListOpen(wrap: HTMLElement, open: boolean) {
-    const list = wrap.querySelector<HTMLElement>('.cc-cluster-list');
-    const btn = wrap.querySelector<HTMLElement>('.cc-cluster-count');
-    if (!list || !btn) return;
-    if (open) closeClusterLists(wrap);
-    list.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
-    wrap.classList.toggle('cc-cluster--open', open);
-    countersDirtyRef.current = true;
-    if (!open) return;
-    for (const item of list.querySelectorAll<HTMLElement>('.cc-cluster-item')) {
-      if (item.dataset.slug === activeRef.current) item.setAttribute('aria-current', 'true');
-      else item.removeAttribute('aria-current');
-    }
-  }
-
-  function closeClusterLists(except?: HTMLElement) {
-    containerRef.current?.querySelectorAll<HTMLElement>('.cc-cluster--open').forEach(w => {
-      if (w !== except) setClusterListOpen(w, false);
-    });
-  }
-
-  function openClusterList(id: string) {
-    const wrap = containerRef.current?.querySelector<HTMLElement>(`.cc-cluster[data-cluster-id="${CSS.escape(id)}"]`);
-    if (wrap) setClusterListOpen(wrap, true);
   }
 
   // Counters that would touch one another are hidden, biggest group first
@@ -618,7 +571,6 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         x, y,
         weight: Number(el.dataset.weight) || 0,
         facing: centralAngleDeg(centre, { lat, lon }) < COUNTER_LIMB_DEG,
-        open: el.classList.contains('cc-cluster--open'),
       };
     });
     const shown = placeCounters(cands);
@@ -640,7 +592,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   useEffect(() => {
     if (!containerRef.current) return;
     let destroyed = false;
-    let seenObserver: IntersectionObserver | undefined;
+    let sizeObserver: ResizeObserver | undefined;
 
     // Defer globe init to avoid blocking main thread (TBT improvement)
     const initGlobe = () => import('globe.gl').then(({ default: Globe }) => {
@@ -695,8 +647,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           if (point.type === 'event') return;
           const members: string[] = point.members ?? [point.slug];
           if (members.length > 1) {
-            // Several trackers here: open the list on the marker's counter.
-            openClusterList(point.slug);
+            // Several trackers here: all of them, as a list.
+            onOpenGroupRef.current(groupOf(members));
             return;
           }
           onSelectRef.current(activeRef.current === point.slug ? null : point.slug);
@@ -717,10 +669,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           setAltBucket(altitudeBucket(pov.altitude));
           countersDirtyRef.current = true;
         })
-        .onGlobeClick(() => {
-          closeClusterLists();
-          onSelectRef.current(null);
-        })
+        .onGlobeClick(() => onSelectRef.current(null))
         .onGlobeRightClick(({ lat, lng }: { lat: number; lng: number }) => {
           onGlobeRightClickRef.current?.(lat, lng);
         })
@@ -756,12 +705,12 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         .arcStroke(0.3);
 
       // Initial camera position
-      globe.pointOfView({ lat: 20, lng: 30, altitude: INITIAL_ALTITUDE });
+      globe.pointOfView(startRef.current ?? { lat: 20, lng: 30, altitude: INITIAL_ALTITUDE });
 
       // Auto-rotate
       const controls = globe.controls();
       if (controls) {
-        controls.autoRotate = !stillRef.current;
+        controls.autoRotate = !stillRef.current && !startRef.current;
         controls.autoRotateSpeed = 0.3;
         // Paused, the globe stops at once: the damping would carry the last
         // turn on for dozens of frames, more than a minute on a slow machine.
@@ -779,20 +728,11 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         const region = (containerRef.current?.closest('[role="region"]') as HTMLElement | null) ?? containerRef.current;
         region?.addEventListener('wheel', (ev) => {
           const over = ev.target as Element;
-          if (!canvas || over === canvas || over.closest('.broadcast-ticker') || scrollsItself(over, region)) return;
+          if (!canvas || over === canvas || over.closest('.broadcast-ticker, .cc-group') || scrollsItself(over, region)) return;
           ev.preventDefault();
           canvas.dispatchEvent(new WheelEvent('wheel', ev));
         }, { capture: true, passive: false });
       }
-      // Drawing a globe nobody sees costs battery and makes the page above it stutter.
-      if (typeof IntersectionObserver !== 'undefined' && containerRef.current) {
-        seenObserver = new IntersectionObserver((entries) => {
-          if (entries[entries.length - 1].isIntersecting) globe.resumeAnimation?.();
-          else globe.pauseAnimation?.();
-        });
-        seenObserver.observe(containerRef.current);
-      }
-
       globeRef.current = globe;
       // After the scene and before the badges, which are drawn next from the same camera.
       globe.scene().onAfterRender = () => { if (countersDirtyRef.current) declutterCounters(); };
@@ -821,12 +761,10 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           if (!destroyed) setViewPx(viewHeightBucket(containerRef.current.clientHeight));
         }
       };
-      window.addEventListener('resize', handleResize);
-      handleResize();
-
-      return () => {
-        window.removeEventListener('resize', handleResize);
-      };
+      // Its own size, not the window's: opening the list narrows the globe, and
+      // the place chosen has to stay in the middle of what is left.
+      sizeObserver = new ResizeObserver(handleResize);
+      sizeObserver.observe(containerRef.current);
     });
 
     const idle = typeof requestIdleCallback === 'function'
@@ -835,7 +773,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
 
     return () => {
       destroyed = true;
-      seenObserver?.disconnect();
+      sizeObserver?.disconnect();
       if (globeRef.current) {
         globeRef.current._destructor();
         globeRef.current = null;
@@ -888,11 +826,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       id: h.slug,
       lat: h.lat,
       lon: h.lng,
-      members: h.members!.map(slug => {
-        const tr = inputBySlug.get(slug);
-        return { slug, name: tr?.name ?? slug, color: tr?.color ?? TOPIC_FALLBACK_COLOR };
-      }),
-    })), [hubPoints, inputBySlug]);
+      members: h.members!,
+    })), [hubPoints]);
   const pendingPins = useMemo(
     () => mergePendingPins(pendingCandidates).map(p => ({ kind: 'pending' as const, ...p })),
     [pendingCandidates],
@@ -1013,39 +948,22 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       });
   }, [activeTracker, hoveredTracker, followedSlugs, featuredSlug, hubOf]);
 
-  // Fly-to on selection — skipped in broadcast mode because the broadcast
-  // hook already flew the camera (with its own distance-aware altitude),
-  // and a second pointOfView() call here would re-trigger the fly animation
-  // after the first one lands, causing a visible double-spin.
-  // Depends on `trackers` so a tracker data refresh moves the camera if the
-  // user is still on that tracker, and not on the clusters, which change
-  // with the zoom. It flies to the tracker's own centre, where its places
-  // are, not to the marker of the group it may share.
+  // The chosen topic comes to the middle of the globe. Depends on `trackers`
+  // so a data refresh moves the camera if the reader is still on that topic,
+  // and not on the clusters, which change with the zoom. It flies to the
+  // topic's own centre, where its places are, not to the marker it may share.
   useEffect(() => {
     const globe = globeRef.current;
-    if (!globe || !activeTracker || broadcastMode) return;
-
-    const tracker = inputBySlug.get(activeTracker);
-    if (tracker) {
-      globe.pointOfView({ lat: tracker.lat, lng: tracker.lon, altitude: 1.8 }, stillRef.current ? 0 : 1000);
-      const controls = globe.controls();
-      if (controls) controls.autoRotate = false;
-    }
+    const tracker = activeTracker ? inputBySlug.get(activeTracker) : undefined;
+    if (!globe || loading || !tracker) return;
+    globe.pointOfView({ lat: tracker.lat, lng: tracker.lon, altitude: 1.8 }, stillRef.current ? 0 : 1000);
+    const controls = globe.controls();
+    if (controls) controls.autoRotate = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTracker, broadcastMode, trackers]);
-
-  // Resume auto-rotate on deselect (skip during broadcast — hook controls camera)
-  useEffect(() => {
-    if (!activeTracker && globeRef.current && !broadcastMode) {
-      const controls = globeRef.current.controls();
-      if (controls) controls.autoRotate = !stillRef.current;
-    }
-  }, [activeTracker, broadcastMode]);
+  }, [activeTracker, loading, trackers]);
 
   // Pause button / OS setting flipped after the globe exists. Pausing stops
-  // everything at once; playing restores rings and arcs, and the rotation
-  // only where the globe would rotate anyway (nothing selected, broadcast
-  // off — in broadcast the hook turns it back on at its next dwell).
+  // everything at once; playing restores the rings (the tour turns the globe).
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe) return;
@@ -1054,7 +972,6 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     if (!controls) return;
     controls.enableDamping = !still;
     if (still) controls.autoRotate = false;
-    else if (!activeRef.current && !broadcastMode) controls.autoRotate = true;
     // Only a change of `still` acts; the globe's own init reads stillRef.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [still]);
@@ -1118,11 +1035,6 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         </div>
       )}
       <div ref={containerRef} className="cc-globe-canvas" style={styles.globeWrap} data-testid="globe-canvas-wrap" />
-      {!broadcastMode && (
-        <div className="cc-globe-hint">
-          <span>{t('cc.globeHint', locale)}</span>
-        </div>
-      )}
       <button
         className="wb-pill wb-pill--icon wb-pill--over globe-lights-toggle"
         onClick={() => setCityLights(prev => !prev)}

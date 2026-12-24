@@ -61,10 +61,9 @@ describe('homepagePayload', () => {
     expect(bytes).toBeLessThan(450_000);
   });
 
-  it('counts and ticker come from non-draft trackers', () => {
+  it('counts come from non-draft trackers', () => {
     expect(en.trackerCount).toBe(trackers.filter((t) => t.status !== 'draft').length);
     expect(en.trackers.length).toBe(en.trackerCount);
-    expect(en.breakingTrackers.length).toBeLessThanOrEqual(12);
   });
 
   it('counts recent events from their `year` (the .astro copies read a missing `date` and counted none)', () => {

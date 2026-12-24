@@ -1,9 +1,8 @@
 /**
  * scroll-within.ts — bring a row into view inside its own list.
  *
- * `scrollIntoView` also scrolls the page. The map of the home page is below
- * the day's edition (plan 1.5) and moves its lists by itself, so it would
- * have dragged a reader away from what they were reading.
+ * `scrollIntoView` also scrolls the page and drags the reader away from what
+ * they were reading.
  */
 
 const scrolls = (style: string): boolean => style === 'auto' || style === 'scroll';
@@ -38,7 +37,9 @@ export function scrollWithin(el: HTMLElement, { behavior = 'smooth', centerX = f
   const box = scroller(el);
   if (!box) return;
   const [b, r] = [box.getBoundingClientRect(), el.getBoundingClientRect()];
-  const top = scrollDelta(r.top - b.top, r.bottom - b.top, box.clientHeight);
+  // What stays on top of the box (a search that is always in sight) covers that much of it.
+  const cover = parseFloat(getComputedStyle(box).scrollPaddingTop) || 0;
+  const top = scrollDelta(r.top - b.top - cover, r.bottom - b.top - cover, box.clientHeight - cover);
   const left = scrollDelta(r.left - b.left, r.right - b.left, box.clientWidth, centerX);
   if (top || left) box.scrollBy({ top, left, behavior });
 }

@@ -32,11 +32,13 @@ interface Props {
   menu?: boolean;
   /** The menu in each language, for the 404 page to show the one of the address (not-found.ts). */
   menuPerLocale?: boolean;
+  /** `false` leaves out the round button that reports a problem: on the map it covered the chosen topic's link. */
+  feedback?: boolean;
   /** og:type, "website" unless the page says otherwise (event pages: "article"). */
   ogType?: string;
 }
 
-const { title, description, trackerSlug, githubRepo, locale = 'en', noindex = false, canonical = true, ogImage, ogType = 'website', menu = true, menuPerLocale = false } = Astro.props;
+const { title, description, trackerSlug, githubRepo, locale = 'en', noindex = false, canonical = true, ogImage, ogType = 'website', menu = true, menuPerLocale = false, feedback = true } = Astro.props;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
@@ -295,7 +297,7 @@ const ogImageUrl = ogImage ?? (trackerSlug
 <body>
   <a class="skip-link" href="#main-content">{locale === 'es' ? 'Ir al contenido principal' : locale === 'fr' ? 'Aller au contenu principal' : locale === 'pt' ? 'Ir para o conteúdo principal' : 'Skip to main content'}</a>
   <div class="tooltip" id="tooltip"></div>
-  <a
+  {feedback && <a
     class="feedback-fab"
     href={`${githubUrl}/issues/new/choose`}
     target="_blank"
@@ -308,7 +310,7 @@ const ogImageUrl = ogImage ?? (trackerSlug
       <line x1="12" y1="8" x2="12" y2="12"/>
       <line x1="12" y1="16" x2="12.01" y2="16"/>
     </svg>
-  </a>
+  </a>}
   
   <!-- Push Notifications Bell -->
   <AlertsBell locale={locale as Locale} />

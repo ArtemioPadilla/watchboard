@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { safeHref, type AlertEntry } from '../../../lib/alerts-file';
+import { alertRows } from '../../../lib/alert-rows';
 import { SEVERITY_COLORS, SEVERITY_ORDER, type AlertSeverity } from '../../../lib/alert-severity';
-import { t } from '../../../i18n/translations';
+import { t, tf } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 
 export type AlertFilter = 'all' | 'critical' | 'new_tracker' | 'quakes';
@@ -20,7 +21,8 @@ interface Props {
   quakes?: QuakeAlert[];
   filter: AlertFilter;
   onFilter: (f: AlertFilter) => void;
-  onSelect?: (entry: AlertEntry) => void;
+  /** Opens the topic of an alert; false when it has none here, and the alert's details open instead. */
+  onSelect?: (entry: AlertEntry) => boolean;
   onLocate?: (lat: number, lon: number, label: string) => void;
   /** Hide the filter row (mobile tracker feed shows one tracker only). */
   compact?: boolean;
@@ -80,11 +82,11 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
 
   const visible = useMemo(() => {
     if (filter === 'quakes') return [];
-    return entries.filter(e => {
+    return alertRows(entries.filter(e => {
       if (filter === 'critical') return e.severity === 'critical';
       if (filter === 'new_tracker') return e.decision === 'new_tracker';
       return true;
-    });
+    }));
   }, [entries, filter]);
 
   const filters: { id: AlertFilter; label: string; count: number }[] = [
@@ -144,10 +146,7 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
                   type="button"
                   className="alerts-item-main"
                   onClick={() => {
-                    setExpanded(open ? null : e.id);
-                    onSelect?.(e);
-                    // An alert with coordinates flies to the point, not just the tracker centre.
-                    if (e.geo && onLocate) onLocate(e.geo.lat, e.geo.lon, e.geo.place ?? e.title);
+                    if (!onSelect?.(e)) setExpanded(open ? null : e.id);
                   }}
                   aria-expanded={open}
                 >
@@ -160,6 +159,7 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
                       e.tracker ? topicName?.(e.tracker) : t('alerts.newTracker', locale),
                       e.source.replace(/^bsky:/, '@') + (e.sourceTier ? ` · T${e.sourceTier}` : ''),
                       seenAgo(timeAgo(e.timestamp, now, locale), locale),
+                      e.repeats > 0 && tf('alerts.repeats', locale, { n: e.repeats }),
                     ].filter(Boolean).join(' · ')}
                   </span>
                 </button>

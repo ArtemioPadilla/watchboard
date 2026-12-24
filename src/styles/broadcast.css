@@ -14,17 +14,6 @@
   font: 400 var(--size-control)/1.2 var(--font-text);
 }
 
-.broadcast-ticker-label {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  height: 100%;
-  padding: 0 14px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  border-right: 1px solid var(--border);
-}
-
 .broadcast-ticker-track {
   flex: 1;
   overflow-x: auto;
@@ -60,259 +49,51 @@
   color: var(--text-primary);
 }
 
-.broadcast-ticker-separator {
-  color: var(--text-secondary);
-  margin-left: 14px;
-}
-
 /* Breaking ticker items */
-.broadcast-ticker-item.breaking {
-  color: var(--text-primary);
-}
-
 .broadcast-ticker-breaking-tag {
   font-weight: 600;
   color: var(--alert);
 }
 
-/* Lower-Third (CNN-style info card) */
+/* The tour's one button, under the map's bar. */
+.wb-pill.broadcast-toggle { position: absolute; top: calc(var(--cc-nav-h, 46px) + 10px); left: 12px; z-index: 20; gap: 8px; }
+
+/* The topic the tour is on. */
 .broadcast-lower-third {
   position: absolute;
-  bottom: 76px;
+  bottom: 52px;
   left: 16px;
-  max-width: 480px;
-  display: flex;
-  transform: translateX(-100%);
-  opacity: 0;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease-out;
   z-index: 20;
-  pointer-events: none;
-  border-radius: var(--radius-panel);
-  overflow: hidden;
-}
-
-.broadcast-lower-third.visible {
-  transform: translateX(0);
-  opacity: 1;
-}
-
-.broadcast-lt-accent {
-  width: 4px;
-  flex-shrink: 0;
-}
-
-/* Compact layout (unexpanded lower-third with inline thumbnail) */
-.broadcast-lt-compact {
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.broadcast-lt-compact-thumb {
-  width: 64px;
-  height: 64px;
-  border-radius: 6px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 1px solid var(--border);
-}
-
-.broadcast-lt-compact-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.broadcast-lt-body {
-  background: var(--panel-solid);
+  max-width: min(440px, calc(100% - 32px));
+  overflow: hidden;
   border: 1px solid var(--border-light);
-  border-left: none;
-  border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
-  padding: 12px 16px;
+  border-radius: var(--radius-panel);
+  background: var(--panel-solid);
   font-family: var(--font-text);
 }
+.broadcast-lt-accent { flex: none; width: 4px; }
+.broadcast-lt-body { display: flex; align-items: flex-start; gap: 12px; padding: 12px 8px 12px 14px; }
+.broadcast-lt-thumb { flex: none; width: 64px; height: 64px; border: 1px solid var(--border); border-radius: 6px; object-fit: cover; }
+.broadcast-lt-text { flex: 1; min-width: 0; }
+.broadcast-lt-category { margin-bottom: 2px; font-size: var(--size-note); color: var(--text-secondary); }
+.broadcast-lt-open { display: block; color: var(--text-primary); text-decoration: none; }
+.broadcast-lt-open:hover .broadcast-lt-headline { text-decoration: underline; text-underline-offset: 3px; }
+.broadcast-lt-name { display: block; margin-bottom: 2px; font-size: var(--size-body); font-weight: 600; }
+.broadcast-lt-headline { display: block; font-size: var(--size-control); line-height: 1.45; color: var(--text-secondary); }
+.broadcast-lt-kpi { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
+.broadcast-lt-kpi-value { font: 600 var(--size-title)/1.1 var(--font-title); font-variant-numeric: lining-nums; color: var(--text-primary); }
+.broadcast-lt-kpi-label { font-size: var(--size-note); color: var(--text-secondary); }
+.broadcast-lt-close { flex: none; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: var(--text-secondary); font-size: var(--size-title); line-height: 1; cursor: pointer; }
+.broadcast-lt-close:hover { color: var(--text-primary); }
+/* How long this topic stays (DWELL_MS). */
+.broadcast-lt-progress { height: 2px; margin-top: 8px; overflow: hidden; border-radius: 1px; background: var(--border); }
+.broadcast-lt-progress > div { height: 100%; background: var(--text-secondary); transform-origin: left; animation: time-passes 8s linear; }
+@keyframes time-passes { from { transform: scaleX(0); } }
 
-.broadcast-lt-category {
-  font-size: var(--size-note);
-  color: var(--text-secondary);
-  margin-bottom: 2px;
-}
-
-.broadcast-lt-name {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-  font-size: var(--size-body);
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-}
-
-.broadcast-lt-headline {
-  font-size: var(--size-control);
-  color: var(--text-secondary);
-  line-height: 1.45;
-  margin-bottom: 8px;
-  max-width: 420px;
-}
-
-.broadcast-lt-kpi {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.broadcast-lt-kpi-value {
-  font: 600 var(--size-title)/1.1 var(--font-title);
-  font-variant-numeric: lining-nums;
-  color: var(--text-primary);
-}
-
-.broadcast-lt-kpi-label {
-  font-size: var(--size-note);
-  color: var(--text-secondary);
-}
-
-.broadcast-lt-progress {
-  height: 2px;
-  background: var(--border);
-  border-radius: 1px;
-  overflow: hidden;
-}
-
-.broadcast-lt-progress-fill {
-  height: 100%;
-  background: var(--text-secondary);
-  transition: width 0.3s linear;
-}
-
-/* LIVE Indicator (top-left) */
-/* LIVE badge and the pause/play control share the top-left corner, below
-   the overlay nav (its height is published as --cc-nav-h); at top: 12px the
-   badge sat under the nav, invisible and unclickable. */
-.broadcast-status-row {
-  position: absolute;
-  top: calc(var(--cc-nav-h, 46px) + 10px);
-  left: 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  z-index: 20;
-}
-
-/* What the tour is doing, in words: it is no topic's state, so it has no colour. */
-.broadcast-live-badge {
-  padding: 0 6px;
-  font: 500 var(--size-control)/1.2 var(--font-text);
-  color: var(--text-secondary);
-}
-
-/* ── Dim Overlay (user-paused state) ── */
-.broadcast-dim-overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--scrim);
-  z-index: 15;
-  pointer-events: none;
-  animation: dimFadeIn 0.3s ease-out;
-}
-
-@keyframes dimFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* ── Countdown Badge (top-right) ── */
-/* The tour waits for the visitor after any interaction (audit F1): this is
-   the one way back, so it is a real, readable button, not a 7 px badge. */
-.broadcast-resume-btn {
-  position: absolute;
-  top: calc(var(--cc-nav-h, 46px) + 10px);
-  right: 52px;
-  z-index: 25;
-}
-
-/* ── Expanded card (paused state) ── */
-.broadcast-lower-third.visible {
-  pointer-events: auto;
-}
-
-.broadcast-lower-third.expanded {
-  max-width: 520px;
-  transition: max-width 0.3s ease-out, transform 0.4s ease-out, opacity 0.3s ease-out;
-}
-
-.broadcast-lower-third.expanded .broadcast-lt-body {
-  padding: 16px 20px;
-}
-
-.broadcast-lt-expanded {
-  display: flex;
-  gap: 16px;
-}
-
-.broadcast-lt-expanded-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.broadcast-lt-expanded-image {
-  flex-shrink: 0;
-}
-
-.broadcast-lt-digest {
-  font-size: var(--size-control);
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 12px;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Skeleton shown while /api/cards/{slug}.json is in flight — same height as
-   the rendered digest so the lower-third doesn't reflow. */
-.broadcast-lt-digest-skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--fill-soft) 0%,
-    var(--fill-hover) 50%,
-    var(--fill-soft) 100%
-  );
-  background-size: 200% 100%;
-  animation: broadcast-lt-skeleton-shimmer 1.4s ease-in-out infinite;
-  border-radius: 3px;
-  height: calc(0.65rem * 1.5 * 3);
-}
-
-@keyframes broadcast-lt-skeleton-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-.broadcast-lt-kpis-row { display: flex; gap: 18px; margin-bottom: 12px; align-items: baseline; }
-.broadcast-lt-kpi-item { display: flex; flex-direction: column; gap: 2px; }
-
-/* Mobile: hide broadcast overlay */
+/* A phone has the stories instead. */
 @media (max-width: 767px) {
   .broadcast-ticker,
   .broadcast-lower-third,
-  .broadcast-status-row,
-  .broadcast-dim-overlay,
-  .wb-pill.broadcast-resume-btn {
-    display: none;
-  }
-}
-
-/* Responsive expanded card on small screens */
-@media (max-width: 480px) {
-  .broadcast-lt-expanded {
-    flex-direction: column-reverse;
-  }
-  .broadcast-lower-third.expanded {
-    max-width: 100%;
-    right: 12px;
-  }
+  .wb-pill.broadcast-toggle { display: none; }
 }

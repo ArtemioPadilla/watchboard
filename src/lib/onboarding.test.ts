@@ -43,8 +43,6 @@ import {
   TOUR_KEY_DESKTOP,
   TOUR_KEY_MOBILE,
   __resetMigrationForTests,
-  shouldShowInterestsNudge,
-  INTERESTS_FEATURE_KEY,
 } from './onboarding';
 
 describe('onboarding tour persistence', () => {
@@ -108,17 +106,5 @@ describe('onboarding tour persistence', () => {
   it('uses the correct localStorage keys', () => {
     expect(TOUR_KEY_DESKTOP).toBe('watchboard-tour-desktop-v1');
     expect(TOUR_KEY_MOBILE).toBe('watchboard-tour-mobile-v1');
-  });
-});
-
-describe('shouldShowInterestsNudge', () => {
-  const base = { discovered: new Set<string>(), hasInterests: false };
-  it.each([
-    ['nothing declared', base, true],
-    ['already discovered', { ...base, discovered: new Set([INTERESTS_FEATURE_KEY]) }, false],
-    ['interests already declared', { ...base, hasInterests: true }, false],
-    ['other discovered features do not count', { ...base, discovered: new Set(['search', 'follow']) }, true],
-  ] as const)('%s', (_name, input, expected) => {
-    expect(shouldShowInterestsNudge(input)).toBe(expected);
   });
 });

@@ -1,15 +1,16 @@
 import { useState, useMemo, useCallback, useEffect, useRef, memo, createContext, useContext } from 'react';
 import type { CSSProperties } from 'react';
 import { buildGeoTree, type GeoNode } from '../../../lib/geo-utils';
-import { computeFreshness } from '../../../lib/tracker-directory-utils';
+import { relativeTime } from '../../../lib/event-utils';
+import { useLocale } from '../../../i18n/useLocale';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { t, trackerHref, type Locale, type TranslationKey } from '../../../i18n/translations';
 import { isNewTabClick } from '../../../lib/link-click';
 import { scrollWithin } from '../../../lib/scroll-within';
 import { TOPIC_FALLBACK_COLOR } from '../../../lib/home-globe-colors';
 
-/** The page locale, for the leaves' dashboard links (no prop drilling through the tree). */
-const LocaleContext = createContext<Locale>('en');
+/** Draws the chosen topic in place of its row, wherever in the tree it is. */
+const CardContext = createContext<((tracker: TrackerCardData) => React.ReactNode) | undefined>(undefined);
 
 /** A region or country in the page's language; a state keeps the name its data gives. */
 function placeName(node: GeoNode, locale: Locale): string {
@@ -42,8 +43,8 @@ interface Props {
   onClickGeoNode?: (nodeId: string, level: GeoNode['level']) => void;
   // Highlight path from globe click
   activeGeoPath?: string[] | null;
-  /** Page locale: tracker links keep its prefix (/es/x/). */
-  locale?: Locale;
+  /** The card of the chosen topic (TopicCard). */
+  renderCard?: (tracker: TrackerCardData) => React.ReactNode;
 }
 
 // ── TrackerLeaf ──
@@ -61,11 +62,10 @@ const TrackerLeaf = memo(function TrackerLeaf({
   onSelect: (slug: string | null) => void;
   onHover: (slug: string | null) => void;
 }) {
-  const locale = useContext(LocaleContext);
+  const locale = useLocale();
   const color = tracker.color || TOPIC_FALLBACK_COLOR;
-  const freshness = computeFreshness(tracker.lastUpdated, locale);
-
-  const freshnessColor = freshness.className === 'fresh' ? 'var(--live)' : 'var(--text-secondary)';
+  const renderCard = useContext(CardContext);
+  if (isActive && renderCard) return renderCard(tracker);
 
   // A real link to the dashboard (audit 2026-12-19): a plain click selects
   // the tracker on the globe, a new-tab click or a crawler follows the link.
@@ -96,8 +96,8 @@ const TrackerLeaf = memo(function TrackerLeaf({
           {tracker.shortName}
         </span>
       </div>
-      <span style={{ ...S.leafAge, color: freshnessColor }}>
-        {freshness.ageText}
+      <span style={S.leafAge}>
+        {relativeTime(tracker.lastUpdated, locale)}
       </span>
     </a>
   );
@@ -118,10 +118,12 @@ const SecondarySection = memo(function SecondarySection({
   onSelect: (slug: string | null) => void;
   onHover: (slug: string | null) => void;
 }) {
-  const locale = useContext(LocaleContext);
+  const locale = useLocale();
   if (trackers.length === 0) return null;
 
+  // The card opens once, where the topic belongs; here its row is only marked.
   return (
+    <CardContext.Provider value={undefined}>
     <div style={S.secondarySection}>
       <div style={S.secondaryLabel}>{t('geo.alsoCovers', locale)}</div>
       {trackers.map(tracker => (
@@ -135,6 +137,7 @@ const SecondarySection = memo(function SecondarySection({
         />
       ))}
     </div>
+    </CardContext.Provider>
   );
 });
 
@@ -169,7 +172,7 @@ const RegionNode = memo(function RegionNode({
   activeGeoPath?: string[] | null;
   scrollTargetKey?: string | null;
 }) {
-  const locale = useContext(LocaleContext);
+  const locale = useLocale();
   const nodeKey = `${depth}-${node.id}`;
   const isExpanded = expandedKeys.has(nodeKey);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -312,6 +315,7 @@ const GeoAccordion = memo(function GeoAccordion(props: Props) {
     activeGeoPath,
   } = props;
 
+  const locale = useLocale();
   const [internalExpandedKeys, setInternalExpandedKeys] = useState<Set<string>>(new Set());
 
   // Controlled vs uncontrolled expansion
@@ -353,14 +357,14 @@ const GeoAccordion = memo(function GeoAccordion(props: Props) {
   }, [activeGeoPath]);
 
   return (
-    <LocaleContext.Provider value={props.locale ?? 'en'}>
+    <CardContext.Provider value={props.renderCard}>
     <div style={S.container}>
       {/* Global trackers */}
       {tree.global.length > 0 && (
         <div style={S.globalSection}>
           <div style={S.globalHeader}>
             <span style={S.globalDot}>◎</span>
-            <span>{t('region.global', props.locale ?? 'en')}</span>
+            <span>{t('region.global', locale)}</span>
             <span style={S.nodeCount}>{tree.global.length}</span>
           </div>
           {tree.global.map(tracker => (
@@ -400,7 +404,7 @@ const GeoAccordion = memo(function GeoAccordion(props: Props) {
       {tree.ungrouped.length > 0 && (
         <div style={S.ungroupedSection}>
           <div style={{ ...S.globalHeader, color: 'var(--text-muted)' }}>
-            <span>{t('geo.other', props.locale ?? 'en')}</span>
+            <span>{t('geo.other', locale)}</span>
             <span style={S.nodeCount}>{tree.ungrouped.length}</span>
           </div>
           {tree.ungrouped.map(tracker => (
@@ -416,7 +420,7 @@ const GeoAccordion = memo(function GeoAccordion(props: Props) {
         </div>
       )}
     </div>
-    </LocaleContext.Provider>
+    </CardContext.Provider>
   );
 });
 
@@ -517,6 +521,7 @@ const S = {
   leafAge: {
     fontFamily: "var(--font-text)",
     fontSize: '0.75rem',
+    color: 'var(--text-secondary)',
     flexShrink: 0,
     marginLeft: 6,
   } as CSSProperties,

@@ -10,7 +10,7 @@
  * in /api/cards/{slug}.json.
  *
  * - `topKpis` carries `{ value, label }` only. Every consumer (sidebar chips,
- *   story strip, broadcast lower third, compare panel) reads those two
+ *   the tour's card, the phone's stories) reads those two
  *   fields; the full KPI objects (source, notes, deltas, timestamps) were
  *   345 KB of the 654 KB of props in December 2026.
  * - `sections` is left out: no CommandCenter surface reads it (27 KB).
@@ -187,17 +187,6 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
   };
 }
 
-export interface HomepageTickerItem {
-  slug: string;
-  shortName: string;
-  headline?: string;
-  /** /es/ only, when the Spanish meta is served (see headlineEs above). */
-  headlineEs?: string;
-  icon?: string;
-  color?: string;
-  isBreaking?: boolean;
-}
-
 const isoDay = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
 
 /** Everything a homepage passes to CommandCenter besides basePath/locale. */
@@ -211,23 +200,11 @@ export function homepagePayload(trackers: readonly TrackerConfig[], locale: Loca
   const oneDayMs = 24 * 3600_000;
   const updatedTodayCount = serializedTrackers.filter((t) => now - new Date(t.lastUpdated).getTime() < oneDayMs).length;
 
-  // Breaking/trending trackers for the bottom ticker
-  const breakingTrackers: HomepageTickerItem[] = [...serializedTrackers]
-    .filter((t) => t.status === 'active' && (t.isBreaking || (t.recentEventCount || 0) > 0))
-    .sort((a, b) => {
-      if (a.isBreaking && !b.isBreaking) return -1;
-      if (!a.isBreaking && b.isBreaking) return 1;
-      return (b.recentEventCount || 0) - (a.recentEventCount || 0);
-    })
-    .slice(0, 12)
-    .map((t) => ({ slug: t.slug, shortName: t.shortName, headline: t.headline, ...(t.headlineEs ? { headlineEs: t.headlineEs } : {}), icon: t.icon, color: t.color, isBreaking: t.isBreaking }));
-
   return {
     trackers: serializedTrackers,
     trackerCount: nonDraft.length,
     liveCount,
     historicalCount,
     updatedTodayCount,
-    breakingTrackers,
   };
 }
