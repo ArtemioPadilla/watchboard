@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { arrivalStep, freshWords, sectionInView, topicTarget } from './topic-client';
+import { arrivalStep, freshWords, leftBehind, sectionInView, topicTarget } from './topic-client';
 
 describe('topicTarget', () => {
   it('follows the section addresses of the old page', () => {
@@ -13,6 +13,20 @@ describe('topicTarget', () => {
     expect(topicTarget('#source-tiers')).toBe('source-tiers');
     expect(topicTarget('')).toBeNull();
     expect(topicTarget('#')).toBeNull();
+  });
+});
+
+describe('leftBehind', () => {
+  it('lets go of the address of the section the reader scrolled out of', () => {
+    expect(leftBehind('#sec-map', 'sec-map', 'sec-latest')).toBe(true);
+    expect(leftBehind('#map', 'sec-map', null)).toBe(true);
+    expect(leftBehind('#chapter-3', 'sec-timeline', 'sec-political')).toBe(true);
+  });
+  it('keeps it on the way there, and any other', () => {
+    expect(leftBehind('#sec-map', 'sec-latest', 'sec-figures')).toBe(false);
+    expect(leftBehind('#sec-map', null, 'sec-map')).toBe(false);
+    expect(leftBehind('#source-tiers', 'sec-map', 'sec-latest')).toBe(false);
+    expect(leftBehind('', 'sec-map', 'sec-latest')).toBe(false);
   });
 });
 
