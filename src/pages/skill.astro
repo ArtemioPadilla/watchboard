@@ -1,19 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { MCP_CLONE, MCP_TOOLS, SKILL_INSTALL } from '../lib/api-docs';
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 ---
 <BaseLayout
   title="AI Agent Skill — Watchboard"
-  description="Install the Watchboard skill for Claude and other AI agents. Query intelligence trackers, KPIs, casualty figures, and breaking news directly from your AI assistant.">
+  description="Install the Watchboard skill for Claude and other AI agents. Ask your AI assistant for the events, figures and sources of every topic.">
   <main id="main-content">
   <div class="skill-page">
 
     <article class="skill-content">
       <h1>Watchboard for AI Agents</h1>
       <p class="skill-lead">
-        Watchboard exposes its full intelligence database to AI agents through three integration paths: a Claude Skill, an MCP server, and a public JSON API. Query casualty figures, KPIs, breaking news, and daily digests — directly from your AI assistant.
+        An AI assistant can read Watchboard in three ways: a skill, an MCP server and a public JSON API. All three give the events, figures, sources and disputed questions that the site shows.
       </p>
 
       <section>
@@ -23,20 +24,11 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
         </p>
         <div class="install-block">
           <div class="install-option">
-            <div class="install-label">Claude Code</div>
-            <pre><code>/skill install watchboard</code></pre>
-          </div>
-          <div class="install-option">
-            <div class="install-label">Manual install — copy <code>SKILL.md</code> to your skills directory</div>
-            <pre><code>mkdir -p ~/.claude/skills/watchboard
-curl -sL https://watchboard.dev/skill/SKILL.md \
-  -o ~/.claude/skills/watchboard/SKILL.md</code></pre>
-          </div>
-          <div class="install-option">
-            <div class="install-label">Source</div>
-            <pre><code>github.com/anthropics/skills/tree/main/skills/watchboard</code></pre>
+            <div class="install-label">Save <code>SKILL.md</code> in your skills directory</div>
+            <pre><code>{SKILL_INSTALL}</code></pre>
           </div>
         </div>
+        <p><a href={`${basePath}skill/SKILL.md`}>Read SKILL.md</a>: it is a page of text that tells the assistant which files to read and how to date and attribute what it finds.</p>
 
         <h3>What you can ask</h3>
         <div class="example-grid">
@@ -52,13 +44,13 @@ curl -sL https://watchboard.dev/skill/SKILL.md \
       <section>
         <h2>MCP Server</h2>
         <p>
-          The Model Context Protocol server exposes Watchboard data as native tools in Claude Desktop, Cursor, and any MCP-compatible client. Includes <code>watchboard_get_tracker_claims</code> for contested claims — exclusive to MCP.
+          The Model Context Protocol server gives Claude Desktop, Cursor and any MCP client these tools. It answers from a clone of the repository: <code>git pull</code> brings the news.
         </p>
         <div class="install-block">
           <div class="install-option">
             <div class="install-label">Setup</div>
-            <pre><code>git clone https://github.com/ArtemioPadilla/watchboard.git
-cd watchboard/mcp && npm install</code></pre>
+            <pre><code>{`${MCP_CLONE}
+cd watchboard/mcp && npm ci`}</code></pre>
           </div>
           <div class="install-option">
             <div class="install-label">Claude Code</div>
@@ -78,34 +70,12 @@ cd watchboard/mcp && npm install</code></pre>
         </div>
 
         <div class="tools-grid">
-          <div class="tool-item">
-            <code>watchboard_list_trackers</code>
-            <span>List all active trackers</span>
-          </div>
-          <div class="tool-item">
-            <code>watchboard_get_tracker_summary</code>
-            <span>Headline + KPIs + digest</span>
-          </div>
-          <div class="tool-item">
-            <code>watchboard_get_tracker_events</code>
-            <span>Recent events with sources</span>
-          </div>
-          <div class="tool-item">
-            <code>watchboard_get_breaking_news</code>
-            <span>All current breaking items</span>
-          </div>
-          <div class="tool-item">
-            <code>watchboard_search_events</code>
-            <span>Keyword search across trackers</span>
-          </div>
-          <div class="tool-item">
-            <code>watchboard_get_tracker_kpis</code>
-            <span>Structured KPI data</span>
-          </div>
-          <div class="tool-item">
-            <code>watchboard_get_tracker_claims</code>
-            <span>Contested claims — sideA vs sideB</span>
-          </div>
+          {MCP_TOOLS.map(([name, what]) => (
+            <div class="tool-item">
+              <code>{name}</code>
+              <span>{what}</span>
+            </div>
+          ))}
         </div>
         <p><a href="https://github.com/ArtemioPadilla/watchboard/tree/main/mcp" target="_blank" rel="noopener noreferrer">Full MCP documentation &rarr;</a></p>
       </section>
@@ -126,6 +96,7 @@ cd watchboard/mcp && npm install</code></pre>
               <tr><td><code>/api/v1/breaking.json</code></td><td>Active breaking news</td></tr>
               <tr><td><code>/api/v1/kpis/{"{slug}"}.json</code></td><td>KPIs only (lightweight)</td></tr>
               <tr><td><code>/api/v1/events/{"{slug}"}.json</code></td><td>Last 30 events</td></tr>
+              <tr><td><code>/api/v1/events/{"{slug}"}/{"{n}"}.json</code></td><td>Every event, in pages</td></tr>
               <tr><td><code>/api/v1/search-index.json</code></td><td>All event titles for search</td></tr>
             </tbody>
           </table>
@@ -134,20 +105,8 @@ cd watchboard/mcp && npm install</code></pre>
       </section>
 
       <section>
-        <h2>Python CLI</h2>
-        <p>Zero-dependency script for querying Watchboard from any Python 3.8+ environment.</p>
-        <pre><code>python3 scripts/watchboard.py summary iran-conflict
-python3 scripts/watchboard.py breaking
-python3 scripts/watchboard.py kpis ukraine-war
-python3 scripts/watchboard.py events gaza-war --limit 10
-python3 scripts/watchboard.py search "ceasefire"
-python3 scripts/watchboard.py list --domain conflict</code></pre>
-        <p><a href="https://github.com/ArtemioPadilla/watchboard/blob/main/scripts/watchboard.py" target="_blank" rel="noopener noreferrer">View script on GitHub &rarr;</a></p>
-      </section>
-
-      <section>
         <h2>Data Quality</h2>
-        <p>Every data point carries a source tier classification. Events are marked confirmed only when backed by a Tier-1 source or two independent Tier-2 sources. KPIs include contested flags with opposing perspectives.</p>
+        <p>Every source has a tier. An event below the sourcing bar carries <code>status: "unverified"</code>, a figure its sources dispute carries <code>contested: true</code>, and each figure has the day it was last checked.</p>
         <div class="tier-grid">
           <div class="tier-item">
             <span class="tier-badge tier-1">Tier 1</span>

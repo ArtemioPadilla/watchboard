@@ -65,7 +65,7 @@ describe('upsertBreakingDigest', () => {
 
   it('keeps the events of the updates it replaces (Port Sudan, 24 Dec 2026)', () => {
     const one = { date: '2026-12-24', source: 'breaking', eventIds: ['a'] };
-    const two = upsertBreakingDigest([one], { date: '2026-12-24', source: 'breaking', eventIds: ['b'] });
+    const two: { date: string; source: string; eventIds?: string[]; dayEventIds?: string[] }[] = upsertBreakingDigest([one], { date: '2026-12-24', source: 'breaking', eventIds: ['b'] });
     expect(two).toEqual([{ date: '2026-12-24', source: 'breaking', eventIds: ['b'], dayEventIds: ['b', 'a'] }]);
     expect(upsertBreakingDigest(two, { date: '2026-12-24', source: 'breaking', eventIds: ['c'] })[0].dayEventIds).toEqual(['c', 'b', 'a']);
   });

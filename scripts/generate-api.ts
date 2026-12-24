@@ -9,6 +9,7 @@
  *   public/api/v1/breaking.json           — current breaking news items
  *   public/api/v1/kpis/{slug}.json        — KPIs for a tracker
  *   public/api/v1/events/{slug}.json      — last 30 events for a tracker (each with `type` and its vocabulary `typeId`, ON-01)
+ *   public/api/v1/events/{slug}/{n}.json  — every event, 500 a page (src/lib/public-api.ts)
  *   public/api/v1/search-index.json       — flattened event titles for search
  *   public/api/v1/graph/…                 — ontology graph (ON-08): index, per-tracker
  *                                           neighbours/topics/entities/happenings, per-entity
@@ -30,9 +31,9 @@ import {
 } from 'fs';
 import { computeActivity, countKpiDeltas, type ActivityIndex } from '../src/lib/activity-index.js';
 import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
-import type { KpiItem, Meta } from '../src/lib/schemas.js';
+import type { KpiItem, Meta, TimelineEvent } from '../src/lib/schemas.js';
 import { apiDisclaimer } from '../src/lib/ai-disclosure.js';
-import { resolveTypeId } from '../src/lib/ontology/event-types.js';
+import { apiEvents, breakingItem, eventPages, pausedOf, type BreakingItem } from '../src/lib/public-api.js';
 import { loadGraph } from '../src/lib/ontology/graph-node.js';
 import { graphApiFiles } from '../src/lib/ontology/graph-api.js';
 import { writeExplorerFiles } from '../src/lib/ontology/explorer-node.js';
@@ -50,11 +51,11 @@ function readJSON(path: string): any {
 const DISCLAIMER = apiDisclaimer();
 
 /** Writes one API file, with the AI disclaimer as its first key. */
-function writeOut(relPath: string, data: Record<string, unknown>): void {
+function writeOut(relPath: string, data: Record<string, unknown>, compact = false): void {
   const full = join(OUTPUT_DIR, relPath);
   const dir = dirname(full);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(full, JSON.stringify({ disclaimer: DISCLAIMER, ...data }, null, 2) + '\n');
+  writeFileSync(full, JSON.stringify({ disclaimer: DISCLAIMER, ...data }, null, compact ? undefined : 2) + '\n');
 }
 
 interface TrackerConfig {
@@ -77,6 +78,8 @@ interface TrackerConfig {
   endDate?: string;
   eraLabel?: string;
   sections: string[];
+  /** Written by Prune: the topic is paused (tracker-config.ts). */
+  frozen?: { since: string; reason?: string };
   series?: { id: string; name: string; order?: number; isHub?: boolean };
 }
 
@@ -97,18 +100,8 @@ interface DigestEntry {
   summary: string;
   sectionsUpdated: string[];
   source?: string;
-}
-
-interface TimelineEvent {
-  id: string;
-  year: string;
-  title: string;
-  type: string;
-  detail: string;
-  sources: Array<{ name: string; tier: number; url?: string; pole?: string }>;
-  media?: Array<{ type: string; url: string; caption?: string }>;
-  active?: boolean;
-  [key: string]: unknown;
+  eventIds?: string[];
+  provenance?: { generatedAt?: string };
 }
 
 interface TimelineEra {
@@ -122,25 +115,6 @@ const MONTH_MAP: Record<string, string> = {
   '05': 'May', '06': 'Jun', '07': 'Jul', '08': 'Aug',
   '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec',
 };
-
-const MONTH_NUM: Record<string, string> = {
-  jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
-  jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
-};
-
-function resolveEventDate(yearField: string): string | null {
-  // "Mon DD, YYYY" → YYYY-MM-DD; of days in a row ("Jun 11–24, 2026"), the first (src/lib/timeline-utils.ts)
-  const mdy = yearField.match(
-    /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})(?:\s*[–-]\s*(?:[A-Z][a-z]{2}\s+)?\d{1,2})?,?\s+(\d{4})/i,
-  );
-  if (mdy) {
-    const mm = MONTH_NUM[mdy[1].toLowerCase()];
-    return `${mdy[3]}-${mm}-${mdy[2].padStart(2, '0')}`;
-  }
-  // ISO date
-  if (/^\d{4}-\d{2}-\d{2}$/.test(yearField)) return yearField;
-  return null;
-}
 
 // ── Load tracker data from filesystem ──
 
@@ -199,48 +173,6 @@ function loadTimeline(slug: string, eraLabel?: string): TimelineEra[] {
   return eras;
 }
 
-function flattenEvents(timeline: TimelineEra[]): Array<{
-  id: string;
-  date: string;
-  title: string;
-  type: string;
-  typeId: string;
-  detail: string;
-  sources: TimelineEvent['sources'];
-}> {
-  const flat: Array<{
-    id: string;
-    date: string;
-    title: string;
-    type: string;
-    typeId: string;
-    detail: string;
-    sources: TimelineEvent['sources'];
-  }> = [];
-
-  for (const era of timeline) {
-    for (const ev of era.events) {
-      const date = resolveEventDate(ev.year);
-      if (date) {
-        flat.push({
-          id: ev.id,
-          date,
-          title: ev.title,
-          type: ev.type,
-          // ON-01: the vocabulary id next to the model's free text; `other` when unmapped.
-          typeId: resolveTypeId(ev.type),
-          detail: ev.detail,
-          sources: ev.sources,
-        });
-      }
-    }
-  }
-
-  // Sort newest first
-  flat.sort((a, b) => b.date.localeCompare(a.date));
-  return flat;
-}
-
 // ── Main generation ──
 
 async function generate(): Promise<void> {
@@ -264,6 +196,9 @@ async function generate(): Promise<void> {
     region?: string;
     country?: string;
     status: string;
+    paused: boolean;
+    pausedSince?: string;
+    pausedReason?: string;
     temporal?: string;
     tags?: string[];
     topics?: string[];
@@ -276,20 +211,15 @@ async function generate(): Promise<void> {
     activity?: ActivityIndex;
   }> = [];
 
-  const breakingItems: Array<{
-    slug: string;
-    name: string;
-    icon?: string;
-    headline: string;
-    subtitle?: string;
-    lastUpdated: string;
-  }> = [];
+  const breakingItems: BreakingItem[] = [];
 
   const searchIndex: Array<{
     slug: string;
     id: string;
     title: string;
-    date: string;
+    /** null before the year 1000. */
+    date: string | null;
+    when: string;
     type: string;
     typeId: string;
   }> = [];
@@ -313,7 +243,9 @@ async function generate(): Promise<void> {
       : storedKpis;
     const digests: DigestEntry[] = safeReadJSON(join(dataDir, 'digests.json'));
     const timeline = loadTimeline(slug, config.eraLabel);
-    const allEvents = flattenEvents(timeline);
+    const allEvents = apiEvents(timeline, buildNow.toISOString().slice(0, 10));
+    // The activity index counts days; an event known by its month has none.
+    const datedEvents = allEvents.filter((e): e is typeof e & { date: string } => !!e.date && !e.dateEnd);
 
     // ── trackers/{slug}.json — full tracker data
     writeOut(`trackers/${slug}.json`, {
@@ -328,6 +260,7 @@ async function generate(): Promise<void> {
         region: config.region,
         country: config.country,
         status: config.status,
+        ...pausedOf(config),
         temporal: config.temporal,
         tags: config.tags,
         topics: config.topics,
@@ -349,10 +282,13 @@ async function generate(): Promise<void> {
       kpis,
     });
 
-    // ── events/{slug}.json — last 30
+    // ── events/{slug}.json — last 30, and all of them by pages
+    const pages = eventPages(slug, allEvents);
+    for (const p of pages) writeOut(p.path, p.data, true);
     writeOut(`events/${slug}.json`, {
       slug,
       total: allEvents.length,
+      all: pages.map((p) => `/api/v1/${p.path}`),
       events: allEvents.slice(0, 30),
     });
 
@@ -368,6 +304,7 @@ async function generate(): Promise<void> {
       region: config.region,
       country: config.country,
       status: config.status,
+      ...pausedOf(config),
       temporal: config.temporal,
       tags: config.tags,
       topics: config.topics,
@@ -377,7 +314,7 @@ async function generate(): Promise<void> {
       dayCount: meta.dayCount ?? undefined,
       breaking: meta.breaking ?? undefined,
       activity: computeActivity({
-        events: allEvents,
+        events: datedEvents,
         breaking: meta.breaking,
         lastUpdated: meta.lastUpdated ?? null,
         sectionsUpdatedCount: digests[0]?.sectionsUpdated?.length ?? 0,
@@ -389,16 +326,8 @@ async function generate(): Promise<void> {
     });
 
     // ── Breaking
-    if (meta.breaking && meta.heroHeadline) {
-      breakingItems.push({
-        slug: config.slug,
-        name: config.name,
-        icon: config.icon,
-        headline: meta.heroHeadline,
-        subtitle: meta.heroSubtitle,
-        lastUpdated: meta.lastUpdated ?? new Date().toISOString(),
-      });
-    }
+    const urgent = breakingItem({ config, meta, digests, events: allEvents }, buildNow);
+    if (urgent) breakingItems.push(urgent);
 
     // ── Search index
     for (const ev of allEvents) {
@@ -407,6 +336,7 @@ async function generate(): Promise<void> {
         id: ev.id,
         title: ev.title,
         date: ev.date,
+        when: ev.when,
         type: ev.type,
         typeId: ev.typeId,
       });
@@ -429,6 +359,7 @@ async function generate(): Promise<void> {
   });
 
   // ── breaking.json
+  breakingItems.sort((a, b) => b.breakingSince.localeCompare(a.breakingSince));
   writeOut('breaking.json', {
     generated: new Date().toISOString(),
     count: breakingItems.length,
@@ -437,7 +368,7 @@ async function generate(): Promise<void> {
 
   // ── search-index.json
   // Sort newest first
-  searchIndex.sort((a, b) => b.date.localeCompare(a.date));
+  searchIndex.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
   writeOut('search-index.json', {
     generated: new Date().toISOString(),
     count: searchIndex.length,

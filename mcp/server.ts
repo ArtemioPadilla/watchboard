@@ -28,6 +28,7 @@ import {
   MAX_EVENT_LIMIT,
   boundedList,
   boundedObject,
+  pausedOf,
   createStore,
   entityAnswer,
   filterTrackers,
@@ -91,7 +92,8 @@ Args:
 
 Returns:
   { domain, status, topic, sort, total, returned, truncated, hint?,
-    trackers: [{ slug, name, shortName, domain, status, region, country, tags, topics, lastUpdated, activity }] }
+    trackers: [{ slug, name, shortName, domain, status, paused, pausedSince?, pausedReason?, region, country, tags, topics, lastUpdated, activity }] }
+  paused is true for an active topic that has had no news for weeks and is not being updated.
   topics are 2-6 ids from the topic vocabulary; tags are free text.
   activity is the 0-100 activity index from public/api/v1/trackers.json (null when the API has not been generated).
   If truncated is true the list was cut at ${CHARACTER_LIMIT} characters: narrow it with domain or status.
@@ -124,6 +126,7 @@ Examples:
         shortName: t.shortName,
         domain: t.domain,
         status: t.status,
+        ...pausedOf(t),
         region: t.region,
         country: t.country,
         tags: t.tags,
@@ -161,10 +164,10 @@ Args:
 
 Returns:
   {
-    slug, name, shortName, domain, status, dayCount, dateline,
+    slug, name, shortName, domain, status, paused, pausedSince?, pausedReason?, dayCount, dateline,
     headline, subtitle, lastUpdated, breaking,
     latestDigest: { date, title, summary },
-    kpiCount, claimCount, eventDaysAvailable
+    kpiCount, claimCount, eventCount, eventDaysAvailable
   }
 
 Examples:
@@ -189,6 +192,7 @@ Examples:
           shortName: config.shortName,
           domain: config.domain,
           status: config.status,
+          ...pausedOf(config),
           dayCount: meta?.dayCount,
           dateline: meta?.dateline,
           headline: meta?.heroHeadline,
@@ -198,6 +202,7 @@ Examples:
           latestDigest: digests.length > 0 ? digests[0] : null,
           kpiCount: store.loadTrackerKpis(slug).length,
           claimCount: store.loadTrackerClaims(slug).length,
+          eventCount: store.countEvents(slug),
           eventDaysAvailable: store.countEventDays(slug),
         }),
       );
@@ -213,10 +218,13 @@ Examples:
 Args:
   - slug (string): Tracker slug
   - limit (number, optional): Max events to return (1-${MAX_EVENT_LIMIT}, default ${DEFAULT_EVENT_LIMIT})
+  - offset (number, optional): Events to skip, to read the following ones (default 0)
 
 Returns:
-  { tracker, total, returned, truncated, hint?,
-    events: [{ id, date, year, title, type, typeId, detail, sources: [{ name, tier, pole }], media?: [...] }] }
+  { tracker, offset, total, returned, truncated, hint?,
+    events: [{ id, date?, year, title, type, typeId, detail, status?, sources: [{ name, tier, pole }], media?: [...] }] }
+  total counts every event of the topic. status "unverified" marks one below the sourcing bar: say so when you quote it.
+  Events known only by month or year have no date and come after the dated ones; year is their date as text.
 
 Examples:
   - "Latest 10 events from Gaza" → slug="gaza-war", limit=10
@@ -230,13 +238,14 @@ Examples:
           .max(MAX_EVENT_LIMIT)
           .default(DEFAULT_EVENT_LIMIT)
           .describe(`Maximum events to return (1-${MAX_EVENT_LIMIT}, default ${DEFAULT_EVENT_LIMIT})`),
+        offset: z.number().int().min(0).default(0).describe("Events to skip (default 0)"),
       },
       annotations: READ_ONLY,
     },
-    async ({ slug, limit }) => {
+    async ({ slug, limit, offset }) => {
       if (!store.loadTrackerConfig(slug)) return notFound(slug);
-      const events = store.loadTrackerEvents(slug, limit);
-      return text(boundedList("events", events, { tracker: slug }, { hint: "Lower the limit argument." }));
+      const events = store.loadTrackerEvents(slug, limit, offset);
+      return text(boundedList("events", events, { tracker: slug, offset }, { total: store.countEvents(slug), hint: "Ask for the following ones with offset, or lower limit." }));
     },
   );
 
@@ -283,7 +292,7 @@ Returns:
         breakingDigests: DigestEntry[];
       }> = [];
 
-      for (const cfg of store.loadAllTrackerConfigs().filter((t) => t.status === "active")) {
+      for (const cfg of store.loadAllTrackerConfigs().filter((t) => t.status === "active" && !t.frozen)) {
         const meta = store.loadTrackerMeta(cfg.slug);
         if (!meta?.breaking) continue;
         const breakingDigests = store

@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CODE_LICENSE_URL, DATA_LICENSE_URL } from '../lib/licence';
 import { reuseRequestIssueUrl } from '../lib/methodology';
+import { API_BASE as apiBase, CURL_EXAMPLES as curl, JS_EXAMPLE, MCP_CLONE, MCP_COMMANDS, PYTHON_EXAMPLE } from '../lib/api-docs';
+import { BREAKING_HOURS, EVENTS_PER_PAGE } from '../lib/public-api';
 
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
-const apiBase = 'https://watchboard.dev/api/v1';
 ---
 <BaseLayout
   title="Public API — Watchboard"
@@ -49,7 +50,7 @@ const apiBase = 'https://watchboard.dev/api/v1';
               <code>/trackers.json</code>
             </h3>
             <p>List all trackers with metadata, status, last updated time, and day count.</p>
-            <pre class="api-code"><code>curl -s {apiBase}/trackers.json | jq '.trackers[:2]'</code></pre>
+            <pre class="api-code"><code>{curl.trackers}</code></pre>
             <details>
               <summary>Response fields</summary>
               <ul>
@@ -59,7 +60,8 @@ const apiBase = 'https://watchboard.dev/api/v1';
                 <li><code>  .slug</code> — unique identifier (used in other endpoints)</li>
                 <li><code>  .name</code> — full display name</li>
                 <li><code>  .domain</code> — topic category (conflict, governance, science, etc.)</li>
-                <li><code>  .status</code> — active or archived</li>
+                <li><code>  .status</code> — <code>active</code>, or <code>archived</code>: kept as it was, no longer updated</li>
+                <li><code>  .paused</code> — true when an active topic has had no news for weeks and is not being updated; <code>.pausedSince</code> and <code>.pausedReason</code> say why</li>
                 <li><code>  .lastUpdated</code> — last data update timestamp</li>
                 <li><code>  .dayCount</code> — days since tracker start date</li>
                 <li><code>  .breaking</code> — true if tracker has breaking news</li>
@@ -73,16 +75,16 @@ const apiBase = 'https://watchboard.dev/api/v1';
               <code>/trackers/{'{slug}'}.json</code>
             </h3>
             <p>Full data for a single tracker: config, meta, KPIs, latest digest, and recent events.</p>
-            <pre class="api-code"><code>curl -s {apiBase}/trackers/gaza-war.json | jq '.meta.heroHeadline'</code></pre>
+            <pre class="api-code"><code>{curl.tracker}</code></pre>
             <details>
               <summary>Response fields</summary>
               <ul>
                 <li><code>config</code> — tracker configuration (name, domain, region, tags, etc.)</li>
                 <li><code>meta</code> — current headline, subtitle, day count, breaking status</li>
-                <li><code>kpis[]</code> — key performance indicators with values, colors, trends</li>
+                <li><code>kpis[]</code> — its figures (fields under <code>/kpis/</code>)</li>
                 <li><code>latestDigest</code> — most recent daily digest summary</li>
-                <li><code>recentEvents[]</code> — last 30 timeline events</li>
-                <li><code>eventCount</code> — total number of events in the tracker</li>
+                <li><code>recentEvents[]</code> — its last 30 events (fields under <code>/events/</code>)</li>
+                <li><code>eventCount</code> — every event of the topic, those known only by month, year or century included</li>
               </ul>
             </details>
           </div>
@@ -92,8 +94,16 @@ const apiBase = 'https://watchboard.dev/api/v1';
               <span class="api-method">GET</span>
               <code>/breaking.json</code>
             </h3>
-            <p>All trackers currently flagged as having breaking news.</p>
-            <pre class="api-code"><code>curl -s {apiBase}/breaking.json | jq '.items[].headline'</code></pre>
+            <p>Topics with an urgent event of the last {BREAKING_HOURS} hours, newest first. Archived and paused topics are never here.</p>
+            <pre class="api-code"><code>{curl.breaking}</code></pre>
+            <details>
+              <summary>Response fields</summary>
+              <ul>
+                <li><code>items[].headline</code>, <code>.subtitle</code> — the event, not the headline of the topic's page</li>
+                <li><code>  .breakingSince</code> — when the topic got it; <code>.eventDate</code> — the day it happened</li>
+                <li><code>  .eventUrl</code> — its page, with sources</li>
+              </ul>
+            </details>
           </div>
 
           <div class="api-endpoint">
@@ -101,8 +111,19 @@ const apiBase = 'https://watchboard.dev/api/v1';
               <span class="api-method">GET</span>
               <code>/kpis/{'{slug}'}.json</code>
             </h3>
-            <p>Just the KPIs for a specific tracker — lightweight endpoint for dashboards.</p>
-            <pre class="api-code"><code>curl -s {apiBase}/kpis/ukraine-war.json | jq '.kpis[] | .label + ": " + .value'</code></pre>
+            <p>Only the figures of a topic. Each one has its own date: the file's <code>lastUpdated</code> is the topic's, and a figure may be months older.</p>
+            <pre class="api-code"><code>{curl.kpis}</code></pre>
+            <details>
+              <summary>Response fields</summary>
+              <ul>
+                <li><code>kpis[].label</code>, <code>.value</code> — the figure, as text</li>
+                <li><code>  .lastUpdated</code> — the day this figure was last checked</li>
+                <li><code>  .source</code> — who gives it</li>
+                <li><code>  .contested</code> — true when sources disagree; <code>.contestNote</code> says how</li>
+                <li><code>  .delta</code>, <code>.deltaDetail</code>, <code>.trend</code> — how it changed, when known</li>
+                <li><code>  .static</code> — true for the figure of a closed period: it does not age</li>
+              </ul>
+            </details>
           </div>
 
           <div class="api-endpoint">
@@ -110,8 +131,29 @@ const apiBase = 'https://watchboard.dev/api/v1';
               <span class="api-method">GET</span>
               <code>/events/{'{slug}'}.json</code>
             </h3>
-            <p>Last 30 timeline events for a tracker, sorted newest first.</p>
-            <pre class="api-code"><code>curl -s {apiBase}/events/iran-conflict.json | jq '.events[:3]'</code></pre>
+            <p>The last 30 events of a topic, newest first. <code>total</code> counts them all, and <code>all</code> lists the files that have them.</p>
+            <pre class="api-code"><code>{curl.events}</code></pre>
+            <details>
+              <summary>Response fields</summary>
+              <ul>
+                <li><code>events[].date</code> — the first day the event's date can mean, YYYY-MM-DD; <code>null</code> before the year 1000</li>
+                <li><code>  .dateEnd</code> — the last day, only when it is known by a month, a year or a range</li>
+                <li><code>  .when</code> — the date as the topic writes it ("March 1916")</li>
+                <li><code>  .status</code> — <code>"unverified"</code> for an event below our <a href={`${basePath}methodology/`}>sourcing bar</a>, the same mark its page shows; absent otherwise</li>
+                <li><code>  .confidence</code>, <code>.confidenceReason</code> — how sure the update was and why, when recorded</li>
+                <li><code>  .sources[]</code> — name, url and tier</li>
+                <li><code>  .type</code>, <code>.typeId</code> — free text, and its id in our vocabulary</li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="api-endpoint">
+            <h3>
+              <span class="api-method">GET</span>
+              <code>/events/{'{slug}'}/{'{n}'}.json</code>
+            </h3>
+            <p>Every event of a topic, {EVENTS_PER_PAGE} a file, newest first, starting at 1. <code>next</code> is the path of the following file, or <code>null</code>.</p>
+            <pre class="api-code"><code>{curl.eventPage}</code></pre>
           </div>
 
           <div class="api-endpoint">
@@ -121,9 +163,9 @@ const apiBase = 'https://watchboard.dev/api/v1';
             </h3>
             <p>
               Flattened index of all event titles across all trackers — designed for client-side search.
-              Each entry includes <code>slug</code>, <code>id</code>, <code>title</code>, <code>date</code>, and <code>type</code>.
+              Each entry includes <code>slug</code>, <code>id</code>, <code>title</code>, <code>date</code>, <code>when</code> and <code>type</code>.
             </p>
-            <pre class="api-code"><code>curl -s {apiBase}/search-index.json | jq '.count'</code></pre>
+            <pre class="api-code"><code>{curl.search}</code></pre>
           </div>
         </section>
 
@@ -131,25 +173,13 @@ const apiBase = 'https://watchboard.dev/api/v1';
           <h2>Usage Examples</h2>
 
           <h3>JavaScript / Fetch</h3>
-          <pre class="api-code"><code>{`// Get all trackers with breaking news
-const res = await fetch('${apiBase}/breaking.json');
-const data = await res.json();
-data.items.forEach(item => {
-  console.log(\`🔴 \${item.name}: \${item.headline}\`);
-});`}</code></pre>
+          <pre class="api-code"><code>{JS_EXAMPLE}</code></pre>
 
           <h3>Python</h3>
-          <pre class="api-code"><code>{`import requests
-
-# Get KPIs for a specific tracker
-data = requests.get('${apiBase}/kpis/gaza-war.json').json()
-for kpi in data['kpis']:
-    print(f"{kpi['label']}: {kpi['value']} ({kpi['color']})")`}</code></pre>
+          <pre class="api-code"><code>{PYTHON_EXAMPLE}</code></pre>
 
           <h3>Shell / jq</h3>
-          <pre class="api-code"><code>{`# List all active conflict trackers
-curl -s ${apiBase}/trackers.json | \\
-  jq '[.trackers[] | select(.domain=="conflict")] | length'`}</code></pre>
+          <pre class="api-code"><code>{curl.count}</code></pre>
         </section>
 
         <section class="api-section">
@@ -157,11 +187,12 @@ curl -s ${apiBase}/trackers.json | \\
           <p>
             If you're building an AI integration, we also provide an
             <a href="https://github.com/ArtemioPadilla/watchboard/tree/main/mcp">MCP server</a>
-            that wraps this API for seamless access from Claude, ChatGPT, and other LLM agents.
+            that answers from a clone of the repository, for Claude, ChatGPT and other agents, and a
+            <a href={`${basePath}skill/`}>skill</a> that needs no clone.
           </p>
-          <pre class="api-code"><code>{`# Clone the repo and run the MCP server
-git clone https://github.com/ArtemioPadilla/watchboard.git
-cd watchboard/mcp && npm install && npm start`}</code></pre>
+          <pre class="api-code"><code>{`# Clone the repo (only its last version) and run the MCP server
+${MCP_CLONE}
+cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
         </section>
 
         <section class="api-section">
