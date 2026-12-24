@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-24T15:10:57Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ebola-outbreak"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/ebola-hard-to-contain-due-to-drc-fighting-says-africa-cdc?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOUxPajUtUV85VElqbGg3bGtvT1lGXzdrWVBwWnkzZDVlUmlaNzNWVDZuLV9TNmMwVHI0Q2h0aG9YUW5IU0hTZFg0LUdZZUdOSDhfZHFqWnFwazVpWWs2SllGWE8tZjdtMlNmQmxfQTF2aE5SRllnRVl5WHBGUGRxVTR0YVFES1JkZnZCc1BvOE9xSUd1WF94dmtPMnlLb1hSZWdWeDhfWlVUM3JNX2xaczA3Z2dwUEZp?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
