@@ -2,25 +2,60 @@
   {
     "id": "zelensky",
     "name": "Volodymyr Zelensky",
-    "role": "President of Ukraine (2019–present)",
+    "role": "President of Ukraine (since May 2019)",
     "avatar": "ua-gov",
     "initial": "Z",
     "quote": "At our last meeting, President Trump emphasised to me that yes, I have made a final decision. Ukraine will receive licences for the production of Patriot missiles.",
     "lastUpdated": "2026-09-25"
   },
   {
+    "id": "serhii-koretskyi",
+    "name": "Serhii Koretskyi",
+    "role": "Prime Minister of Ukraine (since Jul 2026)",
+    "avatar": "ua-gov",
+    "initial": "S",
+    "lastUpdated": "2026-12-24T00:00:00.000Z"
+  },
+  {
+    "id": "mykhailo-drapatyi",
+    "name": "Mykhailo Drapatyi",
+    "role": "Commander-in-Chief of Ukraine's armed forces (since Jul 2026)",
+    "avatar": "ua-gov",
+    "initial": "M",
+    "lastUpdated": "2026-12-24T00:00:00.000Z"
+  },
+  {
     "id": "sybiha",
     "name": "Andrii Sybiha",
-    "role": "Foreign Minister of Ukraine (2024–present)",
+    "role": "Foreign Minister of Ukraine (since Sep 2024)",
     "avatar": "ua-gov",
     "initial": "S",
     "quote": "This is Russian terror knocking directly at the doors of the EU and NATO. A Russian drone struck within two kilometers of the Polish border, hitting a passenger train bound for Warsaw. Without real negotiations, conditions will only get worse for Russia — there will be no safe places.",
     "lastUpdated": "2026-09-13"
   },
   {
+    "id": "putin",
+    "name": "Vladimir Putin",
+    "role": "President of Russia (2000–2008 and since May 2012)",
+    "avatar": "ru-gov",
+    "initial": "P",
+    "quote": "The war has entered a different paradigm. Ukraine's inhumane acts of terror against civilians forced our response. Russia remains open to peace negotiations — but the Kyiv regime must first acknowledge the realities on the ground and withdraw from Russian territory.",
+    "lastUpdated": "2026-06-02"
+  },
+  {
+    "id": "shmyhal",
+    "name": "Denys Shmyhal",
+    "role": "Energy Minister of Ukraine (since Jan 2026)",
+    "note": "Prime minister (2020–2025)",
+    "avatar": "ua-gov",
+    "initial": "S",
+    "quote": "Ukraine will rebuild. Every destroyed home, every broken road, every damaged hospital is on Russia's account. We will present that bill.",
+    "lastUpdated": "2026-04-25"
+  },
+  {
     "id": "syrskyi",
     "name": "Gen. Oleksandr Syrskyi",
-    "role": "Commander-in-Chief, Armed Forces of Ukraine (2024–present)",
+    "role": "Former Commander-in-Chief of Ukraine's armed forces (2024–Jul 2026)",
     "avatar": "ua-gov",
     "initial": "S",
     "quote": "Ukraine has seized the tactical initiative. Our offensive assault operations now outnumber Russian assaults — this is happening for the first time in the full-scale war. Russia has lost 141,500+ troops in 2026 alone; 83,000+ irreversible. They are looking for new soldiers and they cannot find enough. We will press this advantage.",
@@ -29,25 +64,17 @@
   {
     "id": "zaluzhnyi",
     "name": "Gen. Valerii Zaluzhnyi",
-    "role": "Cmdr-in-Chief, Armed Forces of Ukraine (2021–2024); Ambassador to UK",
+    "role": "Former Commander-in-Chief of Ukraine's armed forces (2021–Feb 2024)",
+    "note": "Ambassador to the United Kingdom (2024–Dec 2026)",
     "avatar": "ua-gov",
     "initial": "Z",
     "quote": "There will most likely be no deep and beautiful breakthrough. We have reached the level of technology that puts us into a stalemate.",
     "lastUpdated": "2026-04-25"
   },
   {
-    "id": "shmyhal",
-    "name": "Denys Shmyhal",
-    "role": "Prime Minister of Ukraine (2020–present)",
-    "avatar": "ua-gov",
-    "initial": "S",
-    "quote": "Ukraine will rebuild. Every destroyed home, every broken road, every damaged hospital is on Russia's account. We will present that bill.",
-    "lastUpdated": "2026-04-25"
-  },
-  {
     "id": "yermak",
     "name": "Andriy Yermak",
-    "role": "Head of the Office of the President of Ukraine",
+    "role": "Former Head of the Office of the President of Ukraine (2020–Nov 2025)",
     "avatar": "ua-gov",
     "initial": "Y",
     "quote": "Ukraine has the right to defend itself on the entire territory of the aggressor state. This is international law.",
@@ -65,25 +92,16 @@
   {
     "id": "maliar",
     "name": "Hanna Maliar",
-    "role": "Deputy Minister of Defence of Ukraine",
+    "role": "Former Deputy Minister of Defence of Ukraine (2021–2023)",
     "avatar": "ua-gov",
     "initial": "M",
     "quote": "The enemy is digging in deep. We are destroying their logistics, command structures, and the will to fight. The war is long but the outcome is not in doubt.",
     "lastUpdated": "2026-04-25"
   },
   {
-    "id": "putin",
-    "name": "Vladimir Putin",
-    "role": "President of Russia (2000–2008, 2012–present)",
-    "avatar": "ru-gov",
-    "initial": "P",
-    "quote": "The war has entered a different paradigm. Ukraine's inhumane acts of terror against civilians forced our response. Russia remains open to peace negotiations — but the Kyiv regime must first acknowledge the realities on the ground and withdraw from Russian territory.",
-    "lastUpdated": "2026-06-02"
-  },
-  {
     "id": "gerasimov",
     "name": "Gen. Valery Gerasimov",
-    "role": "Chief of General Staff, Russian Armed Forces",
+    "role": "Chief of the General Staff of Russia's armed forces (since Nov 2012)",
     "avatar": "ru-gov",
     "initial": "G",
     "quote": "The Russian Armed Forces are systematically destroying the military infrastructure of the Kyiv regime. Our goals will be achieved.",
@@ -92,7 +110,8 @@
   {
     "id": "medvedev",
     "name": "Dmitry Medvedev",
-    "role": "Deputy Chair, Russian Security Council; Former President",
+    "role": "Deputy Chairman of Russia's Security Council (since Jan 2020)",
+    "note": "President of Russia (2008–2012)",
     "avatar": "ru-gov",
     "initial": "M",
     "quote": "Zelensky's dream to join NATO means World War III. Russia will use any means to protect its security, including nuclear weapons.",
@@ -101,7 +120,7 @@
   {
     "id": "lavrov",
     "name": "Sergei Lavrov",
-    "role": "Foreign Minister of Russia",
+    "role": "Foreign Minister of Russia (since Mar 2004)",
     "avatar": "ru-gov",
     "initial": "L",
     "quote": "The special military operation is proceeding according to plan. The West's escalation through arms supplies prolongs the suffering. Russia remains open to honest dialogue.",
@@ -119,7 +138,7 @@
   {
     "id": "stoltenberg",
     "name": "Jens Stoltenberg",
-    "role": "NATO Secretary-General (2014–2024)",
+    "role": "Former NATO Secretary General (2014–Oct 2024)",
     "avatar": "eu-nato",
     "initial": "S",
     "quote": "Ukraine's right to self-defense is clear under international law. NATO will support Ukraine for as long as it takes. Helping Ukraine is an investment in our own security.",
@@ -128,7 +147,7 @@
   {
     "id": "macron",
     "name": "Emmanuel Macron",
-    "role": "President of France",
+    "role": "President of France (since May 2017)",
     "avatar": "eu-nato",
     "initial": "M",
     "quote": "We cannot allow Russia to win this war. Everything is on the table, including deploying Western troops if Russian lines break through. Europe must awaken to the threat.",
@@ -137,7 +156,7 @@
   {
     "id": "scholz",
     "name": "Olaf Scholz",
-    "role": "Chancellor of Germany (2021–2025)",
+    "role": "Former Chancellor of Germany (2021–May 2025)",
     "avatar": "eu-nato",
     "initial": "S",
     "quote": "Germany stands firmly with Ukraine. We have approved Leopard 2 tanks, Patriot systems, and artillery. But we must avoid escalation to direct NATO-Russia conflict.",
@@ -146,7 +165,8 @@
   {
     "id": "merz",
     "name": "Friedrich Merz",
-    "role": "Chancellor of Germany (2025–present); CDU party leader",
+    "role": "Chancellor of Germany (since May 2025)",
+    "note": "CDU party leader",
     "avatar": "eu-nato",
     "initial": "M",
     "quote": "We want Ukraine to be in the EU — but we must be realistic about the timeline and the institutional changes needed. An 'associate' membership tier would give Ukraine a voice in Europe without waiting years for full accession. Germany remains Ukraine's strongest European partner.",
@@ -155,7 +175,8 @@
   {
     "id": "kallas",
     "name": "Kaja Kallas",
-    "role": "EU High Representative for Foreign Affairs; Former Estonian PM",
+    "role": "EU High Representative for Foreign Affairs (since Dec 2024)",
+    "note": "Prime minister of Estonia until 2024",
     "avatar": "eu-nato",
     "initial": "K",
     "quote": "Those who border Russia know what Russia is. This is not just Ukraine's war — it is a war for the rules-based international order. Europe must spend more on defense now.",
@@ -164,7 +185,7 @@
   {
     "id": "sikorski",
     "name": "Radosław Sikorski",
-    "role": "Foreign Minister of Poland; MEP",
+    "role": "Foreign Minister of Poland (since Dec 2023)",
     "avatar": "eu-nato",
     "initial": "S",
     "quote": "Poland is on the front line of Europe's defense. We will not accept a Russian veto over Ukraine's choices. Poland is Europe's largest arms conduit to Ukraine.",
@@ -173,7 +194,7 @@
   {
     "id": "biden",
     "name": "Joe Biden",
-    "role": "US President (2021–2025)",
+    "role": "Former President of the United States (2021–Jan 2025)",
     "avatar": "us",
     "initial": "B",
     "quote": "America will stand with Ukraine as long as it takes. We will not abandon a democratic nation facing an autocrat's aggression. Putin will not prevail.",
@@ -182,7 +203,7 @@
   {
     "id": "trump",
     "name": "Donald Trump",
-    "role": "US President (2017–2021, 2025–present)",
+    "role": "President of the United States (2017–2021 and since Jan 2025)",
     "avatar": "us",
     "initial": "T",
     "quote": "Ukraine has agreed not to hit Russian Energy Targets. Russia has agreed to do, likewise! This war must end — and we are working on it every day.",
@@ -191,7 +212,7 @@
   {
     "id": "blinken",
     "name": "Antony Blinken",
-    "role": "US Secretary of State (2021–2025)",
+    "role": "Former US Secretary of State (2021–Jan 2025)",
     "avatar": "us",
     "initial": "B",
     "quote": "Russia committed the fundamental breach of the UN Charter — the violent seizure of another country's territory. That cannot stand, and we will not allow it.",
@@ -200,7 +221,7 @@
   {
     "id": "guterres",
     "name": "António Guterres",
-    "role": "UN Secretary-General",
+    "role": "UN Secretary-General (since Jan 2017)",
     "avatar": "un-intl",
     "initial": "G",
     "quote": "The war in Ukraine is an earthquake with global shockwaves — the food crisis, the energy crisis, rising costs everywhere. We need peace in Ukraine for the sake of the world.",
@@ -209,7 +230,7 @@
   {
     "id": "grossi",
     "name": "Rafael Grossi",
-    "role": "Director General, International Atomic Energy Agency",
+    "role": "IAEA Director General (since Dec 2019)",
     "avatar": "un-intl",
     "initial": "G",
     "quote": "The IAEA is deeply concerned about the drone strike on the Chornobyl spent nuclear fuel storage facility on June 7. We are immediately sending experts to assess the damage. The Zaporizhzhia nuclear plant and Chornobyl are under constant threat. Attacks on nuclear sites must stop — nuclear safety knows no compromise.",
@@ -218,7 +239,7 @@
   {
     "id": "rutte",
     "name": "Mark Rutte",
-    "role": "NATO Secretary-General (2024–present)",
+    "role": "NATO Secretary General (since Oct 2024)",
     "avatar": "eu-nato",
     "initial": "R",
     "quote": "Russian drone strikes close to NATO territory show Putin's desperation and also his desire to sow fear and terror. NATO will increase its support for Ukraine and strengthen our own defenses along the eastern border with Russia.",
@@ -227,7 +248,7 @@
   {
     "id": "lukashenko",
     "name": "Alexander Lukashenko",
-    "role": "President of Belarus (1994–present)",
+    "role": "President of Belarus (since Jul 1994)",
     "avatar": "other",
     "initial": "L",
     "quote": "Belarus is not at war with Ukraine, but we must stand with Russia as a union state. Belarus provided territory but not troops. We seek peace with our neighbor.",
@@ -236,7 +257,7 @@
   {
     "id": "orban",
     "name": "Viktor Orbán",
-    "role": "Former Prime Minister of Hungary (2010–2026); lost to Péter Magyar in April 2026",
+    "role": "Former Prime Minister of Hungary (2010–May 2026)",
     "avatar": "other",
     "initial": "O",
     "quote": "Hungary wants peace, not war. We will not allow our territory to be used for weapons transfers. A ceasefire now could save hundreds of thousands of lives.",
@@ -245,7 +266,7 @@
   {
     "id": "magyar",
     "name": "Péter Magyar",
-    "role": "Prime Minister of Hungary (2026–present); defeated Orbán in April 12 election",
+    "role": "Prime Minister of Hungary (since May 2026)",
     "avatar": "eu-nato",
     "initial": "M",
     "quote": "Hungary returns to the European mainstream. We stand with Ukraine and EU solidarity. The era of blocking European support for Ukraine is over.",
@@ -254,7 +275,7 @@
   {
     "id": "erdogan",
     "name": "Recep Tayyip Erdoğan",
-    "role": "President of Turkey",
+    "role": "President of Turkey (since Aug 2014)",
     "avatar": "other",
     "initial": "E",
     "quote": "Turkey can play a key mediating role. We have maintained dialogue with both sides throughout. The Grain Deal showed what's possible when goodwill exists.",

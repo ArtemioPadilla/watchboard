@@ -2,83 +2,22 @@
   {
     "id": "cdc-agency",
     "name": "CDC",
-    "role": "Centers for Disease Control and Prevention — national epidemiological lead",
+    "role": "US Centers for Disease Control and Prevention",
+    "note": "Led the national investigation",
     "avatar": "cdc",
     "initial": "CDC",
     "quote": "The true number of sick people in this multistate outbreak is likely higher than the number reported, and the outbreak may not be limited to the states with known illnesses.",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
-    "id": "cdc-han-advisory-team",
-    "name": "CDC Health Alert Network",
-    "role": "Issued the July 14 national clinician advisory on domestically acquired cyclosporiasis",
-    "avatar": "cdc",
-    "initial": "HAN",
-    "quote": "Clinicians should consider Cyclospora testing for patients with prolonged watery diarrhea and consult local health departments about ongoing multistate investigations.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
-  },
-  {
     "id": "fda-agency",
     "name": "FDA",
-    "role": "Food and Drug Administration — traceback investigation and recall coordination",
+    "role": "US Food and Drug Administration",
+    "note": "Traced the outbreak and coordinated the recall",
     "avatar": "fda",
     "initial": "FDA",
     "quote": "Epidemiologic and traceback data showed that iceberg lettuce from Taylor Farms de Mexico was contaminated with Cyclospora and made people sick.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
-  },
-  {
-    "id": "fda-core-network",
-    "name": "FDA CORE Network",
-    "role": "Coordinated Outbreak Response and Evaluation team leading the border-sample retraction and on-site Guanajuato inspection",
-    "avatar": "fda",
-    "initial": "CORE",
-    "quote": "The border sample result does not represent true amplification and has been withdrawn; our investigation into the source of contamination continues.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
-  },
-  {
-    "id": "fda-recall-classification",
-    "name": "FDA (Recall Classification)",
-    "role": "Formally classified the Taylor Farms lettuce recall as Class I on Aug 28, its most serious designation",
-    "avatar": "fda",
-    "initial": "FDA",
-    "quote": "We remain confident that all recalled iceberg lettuce related to this specific Cyclospora outbreak is off the market.",
-    "lastUpdated": "2026-08-29T18:33:30Z"
-  },
-  {
-    "id": "michigan-mdhhs",
-    "name": "Michigan Department of Health and Human Services",
-    "role": "State health department managing the largest single-state caseload in the outbreak",
-    "avatar": "state-health",
-    "initial": "MI",
-    "quote": "Both individuals who died had underlying health conditions. Michigan's cumulative case count is now 13,909, with 314 hospitalizations.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
-  },
-  {
-    "id": "nc-dhhs",
-    "name": "North Carolina Department of Health and Human Services",
-    "role": "State health department investigating a separate parsley/cilantro-linked cluster",
-    "avatar": "state-health",
-    "initial": "NC",
-    "quote": "North Carolina's cases do not appear to be associated with the outbreak in other states involving Taco Bell; parsley, cilantro, and lettuce remain under investigation. As of Aug 26, the cluster totals 940 cases and 32 hospitalizations.",
-    "lastUpdated": "2026-08-28T00:00:00Z"
-  },
-  {
-    "id": "washington-doh",
-    "name": "Washington State Department of Health",
-    "role": "State health department tracking mostly travel-linked cases with no in-state recalled product distribution",
-    "avatar": "state-health",
-    "initial": "WA",
-    "quote": "The recalled Taylor Farms de Mexico lettuce has no reported distribution to Washington state; most of our cases involve travel to endemic countries or outbreak states.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
-  },
-  {
-    "id": "ohio-dept-health",
-    "name": "Ohio Department of Health",
-    "role": "State health department coordinating with CDC on the multistate Taco Bell-linked cluster",
-    "avatar": "state-health",
-    "initial": "OH",
-    "quote": "We are working closely with CDC and FDA to identify all Ohio residents affected by the multistate outbreak and ensure recalled product is off shelves.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-09-11T00:00:00Z"
   },
   {
     "id": "taylor-farms-ceo",
@@ -90,9 +29,50 @@
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
+    "id": "michigan-mdhhs",
+    "name": "Michigan Department of Health and Human Services",
+    "role": "State health department",
+    "note": "The state with the most cases in the outbreak",
+    "avatar": "state-health",
+    "initial": "MI",
+    "quote": "Both individuals who died had underlying health conditions. Michigan's cumulative case count is now 13,909, with 314 hospitalizations.",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "nc-dhhs",
+    "name": "North Carolina Department of Health and Human Services",
+    "role": "State health department",
+    "note": "Investigates a separate cluster linked to parsley and cilantro",
+    "avatar": "state-health",
+    "initial": "NC",
+    "quote": "North Carolina's cases do not appear to be associated with the outbreak in other states involving Taco Bell; parsley, cilantro, and lettuce remain under investigation. As of Aug 26, the cluster totals 940 cases and 32 hospitalizations.",
+    "lastUpdated": "2026-08-28T00:00:00Z"
+  },
+  {
+    "id": "washington-doh",
+    "name": "Washington State Department of Health",
+    "role": "State health department",
+    "note": "Tracks cases linked mostly to travel",
+    "avatar": "state-health",
+    "initial": "WA",
+    "quote": "The recalled Taylor Farms de Mexico lettuce has no reported distribution to Washington state; most of our cases involve travel to endemic countries or outbreak states.",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "ohio-dept-health",
+    "name": "Ohio Department of Health",
+    "role": "State health department",
+    "note": "Worked with the CDC on the cluster linked to Taco Bell",
+    "avatar": "state-health",
+    "initial": "OH",
+    "quote": "We are working closely with CDC and FDA to identify all Ohio residents affected by the multistate outbreak and ensure recalled product is off shelves.",
+    "lastUpdated": "2026-08-20T00:00:00Z"
+  },
+  {
     "id": "taco-bell-corporate",
     "name": "Taco Bell Corp.",
-    "role": "Restaurant chain that removed produce from affected locations and faces litigation",
+    "role": "Restaurant chain",
+    "note": "Removed produce from affected locations and faces lawsuits",
     "avatar": "industry",
     "initial": "TB",
     "quote": "Out of an abundance of caution, we removed fresh produce items from restaurants in the affected states and are supporting the ongoing FDA and CDC investigation.",
@@ -101,7 +81,8 @@
   {
     "id": "walmart-spokesperson",
     "name": "Walmart Inc.",
-    "role": "Retailer whose Marketside private-label bagged lettuce was recalled",
+    "role": "Retailer",
+    "note": "Its Marketside bagged lettuce was recalled",
     "avatar": "industry",
     "initial": "WMT",
     "quote": "We immediately pulled the affected Marketside bagged lettuce from shelves upon notification and are working with our supplier and regulators on this recall.",
@@ -110,7 +91,7 @@
   {
     "id": "ifpa-industry-group",
     "name": "International Fresh Produce Association",
-    "role": "Produce industry trade association — published its final Cyclospora FAQ Sept 14 affirming the Taylor Farms epidemiology/traceback finding, then closed the page",
+    "role": "Trade association of the produce industry",
     "avatar": "industry",
     "initial": "IFPA",
     "quote": "A food was identified. The finding rested on epidemiologic evidence and traceback rather than a positive laboratory test, and there were no confirmed positive product results at any point in the investigation.",
@@ -119,7 +100,8 @@
   {
     "id": "rep-robert-garcia",
     "name": "Rep. Robert Garcia (D-CA)",
-    "role": "Ranking Member, House Oversight Committee — leading congressional inquiry into Taylor Farms",
+    "role": "Ranking Democrat, House Oversight Committee",
+    "note": "Leads the congressional inquiry into Taylor Farms",
     "avatar": "other",
     "initial": "RG",
     "quote": "We are concerned Taylor Farms may have attempted to influence FDA's outbreak investigation and misled consumers about the scope of the recall.",
@@ -128,7 +110,8 @@
   {
     "id": "cofepris-senasica",
     "name": "COFEPRIS / SENASICA",
-    "role": "Mexican federal health and agri-food safety regulators that inspected the Guanajuato facility",
+    "role": "Mexico's health and agri-food safety regulators",
+    "note": "Inspected the Guanajuato plant",
     "avatar": "other",
     "initial": "MX",
     "quote": "Laboratory analyses of lettuce and water samples from the Taylor Farms de México facility showed no presence of Cyclospora cayetanensis or fecal coliforms.",
@@ -137,7 +120,8 @@
   {
     "id": "sen-elizabeth-warren",
     "name": "Sen. Elizabeth Warren (D-MA)",
-    "role": "U.S. Senator pressing HHS Secretary RFK Jr. over the federal outbreak response",
+    "role": "US Senator (D-MA)",
+    "note": "Presses the health secretary over the federal response",
     "avatar": "other",
     "initial": "EW",
     "quote": "I write regarding the administration's calamitous response to the biggest outbreak of cyclosporiasis in U.S. history, and the extent to which the outbreak and botched response may be the result of incompetence and corruption.",
@@ -146,7 +130,8 @@
   {
     "id": "michigan-chief-medical-executive",
     "name": "Dr. Natasha Bagdasarian",
-    "role": "Michigan Chief Medical Executive — leading the state's outbreak response as case growth slows",
+    "role": "Michigan Chief Medical Executive",
+    "note": "Leading the state's outbreak response as case growth slows",
     "avatar": "state-health",
     "initial": "NB",
     "quote": "The worst is behind us, at least based on the data we have available to us today.",
@@ -155,25 +140,18 @@
   {
     "id": "bill-marler-attorney",
     "name": "Bill Marler",
-    "role": "Food-safety attorney and outbreak litigation watchdog (Marler Clark)",
+    "role": "Food-safety attorney (Marler Clark)",
+    "note": "Represents victims and follows the unanswered letters from Congress",
     "avatar": "other",
     "initial": "BM",
     "quote": "The calendar stopped. The parasite did not. Three states have already stopped publishing.",
-    "lastUpdated": "2026-09-04T00:00:00Z"
-  },
-  {
-    "id": "bill-marler-oversight-tally",
-    "name": "Bill Marler",
-    "role": "Food-safety attorney tallying unanswered congressional oversight letters on the outbreak",
-    "avatar": "other",
-    "initial": "BM",
-    "quote": "The season closed, nobody answered, and nobody called a hearing. Thirteen letters, eight deadlines, zero replies.",
-    "lastUpdated": "2026-09-06T17:55:41.000Z"
+    "lastUpdated": "2026-09-18T00:00:00Z"
   },
   {
     "id": "fda-former-inspector-rogers",
     "name": "Michael Rogers",
-    "role": "Former senior FDA food inspector (35 years), cited in AP's investigation of declining foreign inspections",
+    "role": "Former FDA food inspector (35 years)",
+    "note": "Cited by AP on the decline of foreign inspections",
     "avatar": "other",
     "initial": "MR",
     "quote": "When you look at the numbers of inspections balanced against the responsibility of the FDA, the agency just can't achieve what is required.",
@@ -182,61 +160,27 @@
   {
     "id": "taylor-farms-cyclospora-hub",
     "name": "Taylor Farms (Cyclospora Information Hub)",
-    "role": "Company statement page consolidating its outbreak response as the season closes",
+    "role": "Grower at the center of the investigation",
     "avatar": "industry",
     "initial": "TF",
     "quote": "We have taken roughly 2,000 samples in central Mexico since May with zero positives, and have suspended all iceberg sourcing from central Mexico for the season.",
     "lastUpdated": "2026-09-09T00:00:00Z"
   },
   {
-    "id": "cdc-fda-outbreak-closure",
-    "name": "CDC / FDA",
-    "role": "Joint declaration closing the multistate Taylor Farms outbreak investigation",
-    "avatar": "cdc",
-    "initial": "CDC",
-    "quote": "The recalled lettuce is no longer available in stores or restaurants. At this time, there is no risk of people getting sick with cyclosporiasis from this source.",
-    "lastUpdated": "2026-09-11T00:00:00Z"
-  },
-  {
-    "id": "fda-industry-letter",
-    "name": "FDA",
-    "role": "Letter to Industry Calling for Collaboration to Prevent Future Cyclospora Outbreaks",
-    "avatar": "fda",
-    "initial": "FDA",
-    "quote": "FDA looks forward to engaging with a coalition of industry stakeholders on an ongoing basis to address gaps in knowledge and shortfalls in current practices, with the shared goal of ensuring stronger and more consistent Cyclospora prevention across every link in the supply chain.",
-    "lastUpdated": "2026-09-11T00:00:00Z"
-  },
-  {
-    "id": "bill-marler-ten-things",
-    "name": "Bill Marler",
-    "role": "Food-safety attorney responding to FDA's post-closure letter to industry",
-    "avatar": "other",
-    "initial": "BM",
-    "quote": "The FDA marked the occasion with a letter reminding industry of rules already on the books. Every one of those is already the law. Here are ten things that would actually help.",
-    "lastUpdated": "2026-09-13T00:00:00Z"
-  },
-  {
     "id": "lgma-industry-group",
     "name": "Leafy Greens Marketing Agreement (LGMA)",
-    "role": "Industry food-safety program covering roughly 94% of U.S. leafy greens growers; has made no public outbreak statement since Aug 9",
+    "role": "Food-safety program of the leafy greens industry",
+    "note": "Covers about 94% of US leafy greens growers",
     "avatar": "industry",
     "initial": "LGMA",
     "quote": "California lettuce and leafy greens were in full production and not associated with the outbreak.",
     "lastUpdated": "2026-09-18T00:00:00Z"
   },
   {
-    "id": "bill-marler-lgma-critique",
-    "name": "Bill Marler",
-    "role": "Food-safety attorney marking LGMA's 20th anniversary during the outbreak's aftermath",
-    "avatar": "other",
-    "initial": "BM",
-    "quote": "The grower at the center of this outbreak helps govern the program.",
-    "lastUpdated": "2026-09-18T00:00:00Z"
-  },
-  {
     "id": "rep-dingell-cyclospora-research",
     "name": "Rep. Debbie Dingell (D-MI)",
-    "role": "Led the 14th congressional letter (with 9 House colleagues) asking USDA why Beltsville's Cyclospora research was shelved mid-outbreak",
+    "role": "US Representative (D-MI)",
+    "note": "Asked the USDA why its Cyclospora research was shelved during the outbreak",
     "avatar": "other",
     "initial": "DD",
     "quote": "Researchers can do little beyond preserving samples from past outbreaks, and they are turning away requests for help from other federal agencies investigating this one.",
@@ -245,7 +189,8 @@
   {
     "id": "rep-delauro-bicameral-letter",
     "name": "Rep. Rosa DeLauro (D-CT)",
-    "role": "Led the 15th congressional letter — the first signed by members of both the House and Senate, including Sen. Chuck Schumer — demanding USDA reopen Beltsville's Cyclospora program",
+    "role": "US Representative (D-CT)",
+    "note": "Led the first letter signed by both chambers to reopen the USDA research",
     "avatar": "other",
     "initial": "RD",
     "quote": "Stop closing the Beltsville Agricultural Research Center's Cyclospora program and put its research back to work.",
@@ -254,7 +199,8 @@
   {
     "id": "western-growers-de-ann-davis",
     "name": "De Ann Davis",
-    "role": "Senior Vice President of Science, Western Growers Association — pressing FDA for faster, more specific outbreak communication",
+    "role": "Senior Vice President of Science, Western Growers Association",
+    "note": "Pressing FDA for faster, more specific outbreak communication",
     "avatar": "industry",
     "initial": "DD",
     "quote": "FDA should say clearly, during an active investigation, what is confirmed, suspected, unknown, and what evidence would change its assessment.",

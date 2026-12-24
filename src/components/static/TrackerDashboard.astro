@@ -245,7 +245,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'casualties': return <CasualtyTable casualties={data.casualties} title={title} live={live} locale={locale} english={english.casualties} />;
         case 'economic': return <EconGrid econ={data.econ} title={title} live={live} locale={locale} english={english.econ} />;
         case 'claims': return <ClaimsMatrix claims={data.claims} title={title} locale={locale} english={english.claims} />;
-        case 'political': return <PoliticalGrid political={data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} />;
+        case 'political': return <PoliticalGrid political={data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} closed={!live} />;
         case 'military': return <MilitaryLists strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} title={title} locale={locale} english={{ strikes: english.strikeTargets, retaliation: english.retaliation, assets: english.assets }} />;
       }
     })}

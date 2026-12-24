@@ -85,7 +85,7 @@ export function buildStatementsPrompt(slug: string, root = process.cwd(), today 
   }
   if (contradicted.length) {
     lines.push(
-      'political.json entries these contradict — rewrite their role this run (the office as former, with its end date; keep the rest), unless a source newer than that date says otherwise, in which case report the office change as a statement:',
+      'political.json entries these contradict — a script ends their term from the statement, so do not reword the role, unless a source newer than that date says otherwise, in which case report the office change as a statement:',
       ...contradicted.slice(0, MAX_FACT_LINES),
     );
   }

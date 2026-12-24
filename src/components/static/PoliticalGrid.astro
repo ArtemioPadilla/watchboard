@@ -1,12 +1,13 @@
 ---
-/** Who is who: each person's part in the topic, with a dated note where the statements decide the office, and a quotation only with its source. */
+/** Who is who: each person's office and years, their part in the topic, a dated note where the statements decide the office, and a quotation only with its source. */
 import type { PolItem } from '../../lib/schemas';
 import type { Locale } from '../../i18n/translations';
 import { fallbackTextLang } from '../../lib/text-lang';
 import { localText } from '../../lib/local-text';
 import { seriesDateLabel } from '../../lib/evidence';
 import { politicalNotes } from '../../lib/ontology/statements-node';
-import { fold, ROLE_LEAD, SECTION_ANCHOR, sectionName, splitLead, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
+import { officeRoleEs } from '../../lib/ontology/offices-node';
+import { fold, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
 interface Props {
   political: PolItem[];
@@ -17,29 +18,36 @@ interface Props {
   english?: boolean;
   /** Tracker slug: offices the dated statements (ontology/statements) decide get a sourced note. */
   trackerSlug?: string;
+  /** The topic is closed: its people keep the office they had in it, and the section says so. */
+  closed?: boolean;
 }
 
-const { political, locale = 'en', title = sectionName('political', [], locale), english = false, trackerSlug } = Astro.props;
+const { political, locale = 'en', title = sectionName('political', [], locale), english = false, trackerSlug, closed = false } = Astro.props;
 const w = TOPIC_TEXT[locale];
 // Notes are in the page locale (statements-display.ts); the grid carries no lang of its own (text-lang.ts marks each English text).
 const notes = trackerSlug ? politicalNotes(trackerSlug, locale) : new Map();
+const roleOf = (p: PolItem) => {
+  const es = locale === 'es' ? officeRoleEs(p.name, p.role) : undefined;
+  return es ? { text: es } : localText(p.role, locale, english);
+};
 const { first, rest } = fold(political, VISIBLE_ROWS.political);
 ---
 <section class="topic-section" id={SECTION_ANCHOR.political}>
   <h2 lang={title.lang}>{title.label}</h2>
+  {closed && <p class="pol-closed">{w.officesThen}</p>}
   {/* lang per text (text-lang.ts): the English file quotes Spanish speakers in Spanish. */}
   {[first, rest].filter((g) => g.length > 0).map((group, i) => {
     const grid = (
       <div class="pol-grid">
         {group.map((p) => {
           const note = notes.get(p.id);
-          const { text, lang } = localText(p.role, locale, english);
-          const role = splitLead(text, ROLE_LEAD);
+          const role: { text: string; lang?: string } = roleOf(p);
+          const part = p.note ? localText(p.note, locale, english) : undefined;
           return (
             <div class="pol-card" data-office-status={note?.kind}>
               <h3 class="pol-name">{p.name}</h3>
-              <div class="pol-role" lang={lang}>{role.lead}</div>
-              {role.rest && <details class="pol-rest"><summary>{w.readMore}</summary><p lang={lang}>{role.rest}</p></details>}
+              <div class="pol-role" lang={role.lang}>{role.text}</div>
+              {part && <p class="pol-note" lang={part.lang}>{part.text}</p>}
               {note && (
                 <div class={`pol-office pol-office--${note.kind}`}>
                   {note.badge && <span class="pol-office-badge">{note.badge}</span>}
@@ -66,11 +74,9 @@ const { first, rest } = fold(political, VISIBLE_ROWS.political);
   .pol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 2rem; }
   .pol-card { padding: 1rem 0 1.15rem; border-top: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.5; }
   .pol-name { margin: 0 0 0.2rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
-  .pol-role { color: var(--text-secondary); }
-  .pol-rest { font-size: 0.9375rem; color: var(--text-secondary); }
-  .pol-rest summary { width: fit-content; min-height: 24px; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
-  .pol-rest summary::-webkit-details-marker { display: none; }
-  .pol-rest p { margin: 0.25rem 0 0; }
+  .pol-role { font-weight: 500; color: var(--text-primary); }
+  .pol-note { margin: 0.2rem 0 0; color: var(--text-secondary); }
+  .pol-closed { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--text-secondary); }
   .pol-quoted { margin: 0.75rem 0 0; }
   .pol-quote { margin: 0; padding-left: 0.75rem; border-left: 3px solid var(--border-light); font-family: var(--font-title); font-size: 1.15rem; font-style: italic; line-height: 1.4; color: var(--text-primary); }
   .pol-quote-source { margin-top: 0.35rem; padding-left: 0.9rem; font-size: 0.8125rem; color: var(--text-secondary); }

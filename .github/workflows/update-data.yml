@@ -498,7 +498,7 @@ jobs:
           behind this tracker's newest events. This run, rewrite BOTH together so they describe the
           current state from the newest events (the ones you add or the ones already filed), and set
           meta.json provenance as META below says. Also read data/political.json: when an event shows
-          that a person left an office or someone else took it, update that entry's role.
+          that a person left an office or someone else took it, update that entry as WHO IS WHO says.
           TXT
           else
             echo "HERO: in step with the newest events; follow META below." > /tmp/hero-line.txt
@@ -1208,6 +1208,17 @@ jobs:
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         continue-on-error: true
         run: npx tsx scripts/coverage/check-bullets.ts --changed --pipeline nightly
+
+      - name: Settle who is who
+        # One row per person, a role of at most 80 characters that is an office
+        # and not a news log, and the register's office for the people several
+        # topics share (scripts/settle-political.ts, no model). Before Zod.
+        # This run, after the dated statements, is also the register's only
+        # automatic writer (ontology/statements/offices.json).
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx tsx scripts/settle-political.ts --base HEAD
 
       - name: Check quotations, curves and claim sources against their page
         # The site shows a quotation or a curve only with a source, so a source

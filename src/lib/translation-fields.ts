@@ -62,6 +62,7 @@ export const TRANSLATABLE_FIELDS: Record<string, FieldSpec[]> = {
 
   'political.json': [
     { path: '[].role' },
+    { path: '[].note' },
     { path: '[].quote' },
   ],
 

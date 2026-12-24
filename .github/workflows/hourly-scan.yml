@@ -1162,6 +1162,14 @@ jobs:
         # failed run.
         run: npx tsx scripts/repair-tracker-data.ts "$TRACKER"
 
+      - name: Settle who is who
+        # One row per person, a role of at most 80 characters that is an office
+        # and not a news log, and the register's office for the people several
+        # topics share (scripts/settle-political.ts, no model). Before Zod.
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx tsx scripts/settle-political.ts --base HEAD --tracker "$TRACKER"
+
       - name: Check quotations, curves and claim sources against their page
         # The site shows a quotation or a curve only with a source, so a source
         # nobody opened would dress up an invented one. Each new one is kept

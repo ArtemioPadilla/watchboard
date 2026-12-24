@@ -407,7 +407,12 @@ export const ClaimSchema = z.object({
 export const PolItemSchema = z.object({
   id: z.string(),
   name: z.string(),
+  /** An office and its years, ≤ ROLE_MAX characters; never a news log (src/lib/ontology/offices.ts). */
   role: z.string(),
+  /** What matters of the person in this topic, ≤ NOTE_MAX characters. */
+  note: z.string().optional(),
+  /** Only on a changed role: the page that reports the change of office. The nightly checks it, updates the register and removes it. */
+  roleSource: z.object({ name: z.string(), url: z.string(), date: z.string() }).optional(),
   avatar: z.string(),
   initial: z.string(),
   /** Literal words, in the language of the page. Shown only with `quoteSource`. */

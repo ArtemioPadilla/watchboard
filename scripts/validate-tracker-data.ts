@@ -33,6 +33,11 @@
  * warning, a fact two topics tell with two dates (`scripts/lib/date-conflicts.ts`),
  * until someone reads the pair: fix the wrong date, or add the pair to
  * `scripts/lib/date-pairs-read.json`.
+ * "Who is who" (`whoIssues`): a role over 80 characters or a second row for
+ * the same person is an error; a person with one office here and another
+ * there, or one the register or the dated statements contradict, is a
+ * warning, because it lasts until the nightly settles every topic at once
+ * (scripts/settle-political.ts) and must not hold back a deploy.
  *
  * Duplicate event IDs: an event's page and OG image live at
  * /{tracker}/events/{date}-{kebab(id)}, so two events whose IDs kebab to the
@@ -62,12 +67,16 @@ import { erasOutOfOrder, strayEvents, type Era } from './lib/timeline-eras.js';
 import { partitionYear } from '../src/lib/timeline-utils.js';
 import datePairsRead from './lib/date-pairs-read.json';
 import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.js';
+import { disagreements, officeRegister, whoProblems, type OfficeRegister, type WhoRow } from '../src/lib/ontology/offices.js';
+import { readOffices } from '../src/lib/ontology/offices-node.js';
+import { politicalStatuses } from '../src/lib/ontology/statements-node.js';
+import { topicOpen } from '../src/lib/page-frame.js';
 import { undeclaredCategories, similarCategoryColors, MIN_CATEGORY_COLOR_DISTANCE, type MapCategoryDef } from '../src/lib/map-style.js';
 
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era';
+  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era' | 'who';
   line?: number;
   field?: string;
   message: string;
@@ -76,7 +85,7 @@ type Issue = {
 type Warning = {
   tracker: string;
   file: string;
-  kind: 'thumbnail' | 'day-counter' | 'category' | 'date';
+  kind: 'thumbnail' | 'day-counter' | 'category' | 'date' | 'who';
   count: number;
   message: string;
 };
@@ -328,6 +337,26 @@ export function eraIssues(slug: string, file: string, timeline: readonly Era[]):
   return { issues, warnings };
 }
 
+export interface WhoTopic { slug: string; open: boolean; rows: WhoRow[] }
+
+/** Problems of every topic's "Who is who", and people whose office differs from topic to topic. */
+export function whoIssues(topics: readonly WhoTopic[], register: OfficeRegister, contradicted: (slug: string) => string[] = () => []): { issues: Issue[]; warnings: Warning[] } {
+  const issues: Issue[] = [];
+  const warnings: Warning[] = [];
+  const file = (slug: string) => `trackers/${slug}/data/political.json`;
+  for (const t of topics) {
+    const found = whoProblems(t.rows, { open: t.open, register });
+    for (const p of found.filter((x) => x.level === 'error')) issues.push({ tracker: t.slug, file: file(t.slug), kind: 'who', field: p.id, message: `${p.message}. Fix: npx tsx scripts/settle-political.ts --tracker ${t.slug}` });
+    const warn = [...found.filter((x) => x.level === 'warning').map((x) => x.message), ...(t.open ? contradicted(t.slug) : [])];
+    if (warn.length) warnings.push({ tracker: t.slug, file: file(t.slug), kind: 'who', count: warn.length, message: `${warn.length} office(s) out of date: ${warn.slice(0, 3).join('; ')}` });
+  }
+  const spread = disagreements(topics.filter((t) => t.open).flatMap((t) => t.rows.map((r) => ({ topic: t.slug, name: r.name, role: r.role }))), register);
+  for (const d of spread) {
+    warnings.push({ tracker: d.roles[0].topic, file: file(d.roles[0].topic), kind: 'who', count: d.roles.length, message: `${d.name} has different offices: ${d.roles.map((r) => `${r.topic}: "${r.role}"`).join(' · ')}. Add the person to ontology/statements/offices.json` });
+  }
+  return { issues, warnings };
+}
+
 /** One warning per fact two topics tell with two dates and nobody has read (date-conflicts.ts). */
 export function dateWarnings(events: readonly (DatedEvent & { file: string })[], read: ReadonlySet<string> = new Set(datePairsRead.pairs)): Warning[] {
   const files = new Map(events.map((e) => [`${e.tracker}/${e.id}`, e.file]));
@@ -335,6 +364,19 @@ export function dateWarnings(events: readonly (DatedEvent & { file: string })[],
     tracker: a.tracker, file: files.get(`${a.tracker}/${a.id}`)!, kind: 'date' as const, count: 1,
     message: `The same fact with two dates, ${days} days apart? ${a.tracker} ${a.year} "${a.title}" and ${b.tracker} ${b.year} "${b.title}". Fix the wrong one, or add "${pairKey(a, b)}" to scripts/lib/date-pairs-read.json.`,
   }));
+}
+
+function readWhoTopics(trackersDir: string, slugs: readonly string[], today: string): WhoTopic[] {
+  return slugs.flatMap((slug) => {
+    try {
+      const rows = JSON.parse(fs.readFileSync(path.join(trackersDir, slug, 'data', 'political.json'), 'utf8'));
+      const cfg = JSON.parse(fs.readFileSync(path.join(trackersDir, slug, 'tracker.json'), 'utf8'));
+      if (!Array.isArray(rows)) return [];
+      return [{ slug, open: topicOpen(cfg, today), rows: rows.filter((r) => typeof r?.name === 'string' && typeof r?.role === 'string') }];
+    } catch {
+      return []; // unreadable files are reported by visit()
+    }
+  });
 }
 
 async function main() {
@@ -473,13 +515,21 @@ async function main() {
     issues.splice(0, issues.length, ...issues.filter((i) => i.kind === 'era'));
     warnings.splice(0, warnings.length, ...warnings.filter((w) => w.kind === 'date'));
   }
+  if (!syntaxOnly && !datesOnly) {
+    const today = new Date().toISOString().slice(0, 10);
+    const who = whoIssues(readWhoTopics(trackersDir, slugs, today), officeRegister(readOffices()), (slug) =>
+      [...politicalStatuses(slug, process.cwd(), today)].flatMap(([id, st]) =>
+        st.kind === 'former' && st.period.value.type === 'item' ? [`${id}: ${st.period.value.label} holds that office since ${st.period.validFrom}`] : []));
+    issues.push(...who.issues);
+    warnings.push(...who.warnings);
+  }
 
   if (jsonOutput) {
     console.log(JSON.stringify({ ok: issues.length === 0, filesChecked, issues, warnings }, null, 2));
   } else {
     // Warnings go to stdout and never change the exit code.
     for (const w of warnings) {
-      const label = w.kind === 'thumbnail' ? 'THUMBNAIL' : w.kind === 'category' ? 'MAP CATEGORY' : w.kind === 'date' ? 'DATE' : 'DAY COUNTER';
+      const label = { thumbnail: 'THUMBNAIL', category: 'MAP CATEGORY', date: 'DATE', who: 'WHO IS WHO', 'day-counter': 'DAY COUNTER' }[w.kind];
       console.log(`::warning file=${w.file}::${label}: ${w.message}`);
     }
     if (issues.length === 0) {
