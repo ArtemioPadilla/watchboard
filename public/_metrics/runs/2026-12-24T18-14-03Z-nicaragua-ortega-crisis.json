@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-24T18:14:03Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nicaragua-ortega-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/nicaragua/2026/12/24/el-gobierno-de-ortega-y-murillo-niega-el-ingreso-a-nicaragua-al-fraile-marvin-guillen-amaya/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
