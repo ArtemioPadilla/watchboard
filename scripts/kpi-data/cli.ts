@@ -4,6 +4,7 @@
  *
  *   npx tsx scripts/kpi-data/cli.ts update [--dry-run] [--only <tracker>/<kpi>] [--files-out f.txt]
  *   npx tsx scripts/kpi-data/cli.ts coverage          # mapped KPIs, and which are missing
+ *   npx tsx scripts/kpi-data/cli.ts restore           # undo an agent's edits to figures a feed keeps
  *
  * For each mapping in mappings.json: fetch the series (15 s timeout, one
  * retry), take the latest observation dated today or earlier, format it, and
@@ -28,8 +29,10 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
-import { KpiSchema, type KpiItem } from '../../src/lib/schemas';
+import { KpiSchema, type EconItem, type KpiItem } from '../../src/lib/schemas';
+import { readAtRef } from '../lib/new-events';
 import { applyObservation, formatValue, spliceKpi, type Mapping } from './apply';
+import { parseSeries, seriesCard, seriesUrls, withCard, type SeriesMapping } from './series';
 import { parseSource, sourceUrl, type Observation } from './sources';
 import { kpiAgrees } from '../../src/lib/ontology/statements';
 import { loadStatementIndex } from '../../src/lib/ontology/statements-node';
@@ -46,6 +49,10 @@ export function readMappings(path = join(ROOT, 'scripts/kpi-data/mappings.json')
     seen.add(key);
   }
   return list;
+}
+
+export function readSeriesMappings(path = join(ROOT, 'scripts/kpi-data/mappings.json')): SeriesMapping[] {
+  return (JSON.parse(readFileSync(path, 'utf8')) as { econ?: SeriesMapping[] }).econ ?? [];
 }
 
 export type Fetcher = (url: string) => Promise<string>;
@@ -142,6 +149,58 @@ export async function runUpdate(opts: {
   return { rows, files: [...files].sort() };
 }
 
+/** The economy cards a feed keeps, curve included. One that cannot be read keeps yesterday's. */
+export async function runSeries(opts: { root: string; mappings: SeriesMapping[]; today: string; fetcher?: Fetcher; dryRun?: boolean }): Promise<{ rows: ResultRow[]; files: string[] }> {
+  const fetcher = opts.fetcher ?? fetchText;
+  const rows: ResultRow[] = [];
+  const files = new Set<string>();
+  for (const m of opts.mappings) {
+    const key = `${m.tracker}/econ/${m.econ}`;
+    const rel = `trackers/${m.tracker}/data/econ.json`;
+    const path = join(opts.root, rel);
+    if (!existsSync(path)) { rows.push({ key, outcome: 'skipped', reason: 'no econ.json' }); continue; }
+    try {
+      const text = readFileSync(path, 'utf8');
+      const cards = JSON.parse(text) as EconItem[];
+      const card = seriesCard(m, parseSeries(m.source, await Promise.all(seriesUrls(m.source, opts.today).map((u) => fetcher(u))), opts.today), opts.today);
+      const before = cards.find((c) => c.id === m.econ)?.value;
+      const next = `${JSON.stringify(withCard(cards, card), null, 2)}\n`;
+      if (next !== text) {
+        if (!opts.dryRun) writeFileSync(path, next);
+        files.add(rel);
+      }
+      rows.push({ key, outcome: before === card.value ? 'verified' : 'changed', before, after: card.value, period: card.series!.at(-1)!.date });
+    } catch (err) {
+      rows.push({ key, outcome: 'failed', reason: err instanceof Error ? err.message : String(err) });
+    }
+  }
+  return { rows, files: [...files].sort() };
+}
+
+/**
+ * A topic whose figures all come from feeds (`markets`) keeps them: what an
+ * agent wrote over one goes back to what it was at `base`. In the other topics
+ * an agent may be ahead of a slow feed, and its figure stands.
+ */
+export function restoreFed(root: string, base: string, mappings = readMappings(), series = readSeriesMappings()): string[] {
+  const out: string[] = [];
+  for (const slug of new Set(series.map((m) => m.tracker))) {
+    for (const [file, ids] of [['kpis.json', mappings.filter((m) => m.tracker === slug).map((m) => m.kpi)], ['econ.json', series.filter((m) => m.tracker === slug).map((m) => m.econ)]] as const) {
+      const rel = `trackers/${slug}/data/${file}`;
+      const before = readAtRef(root, base, rel);
+      if (!before || !existsSync(join(root, rel)) || before === readFileSync(join(root, rel), 'utf8')) continue;
+      const was = (JSON.parse(before) as { id: string }[]).filter((r) => ids.includes(r.id));
+      let now: { id: string }[];
+      try { now = JSON.parse(readFileSync(join(root, rel), 'utf8')); } catch { now = []; }
+      const next = [...was, ...(Array.isArray(now) ? now : []).filter((r) => !ids.includes(r?.id))];
+      if (JSON.stringify(next) === JSON.stringify(now)) continue;
+      writeFileSync(join(root, rel), JSON.stringify(next) === JSON.stringify(JSON.parse(before)) ? before : `${JSON.stringify(next, null, 2)}\n`);
+      out.push(rel);
+    }
+  }
+  return out;
+}
+
 export function summaryMarkdown(rows: ResultRow[], dryRun: boolean): string[] {
   const count = (o: ResultRow['outcome']) => rows.filter((r) => r.outcome === o).length;
   const lines = [
@@ -166,19 +225,31 @@ async function main(argv: string[]): Promise<number> {
   };
   let mappings = readMappings();
   const only = flag('only');
-  if (only) mappings = mappings.filter((m) => `${m.tracker}/${m.kpi}` === only);
+  let series = readSeriesMappings();
+  if (only) {
+    mappings = mappings.filter((m) => `${m.tracker}/${m.kpi}` === only);
+    series = series.filter((m) => `${m.tracker}/${m.econ}` === only);
+  }
   if (cmd === 'coverage') {
     for (const m of mappings) console.log(`${m.tracker}/${m.kpi}\t${m.source.type}\t${m.publisher}`);
-    console.log(`${mappings.length} KPI(s) mapped`);
+    for (const m of series) console.log(`${m.tracker}/econ/${m.econ}\t${m.source.type}\t${m.publisher.name}`);
+    console.log(`${mappings.length} KPI(s) and ${series.length} curve(s) mapped`);
+    return 0;
+  }
+  if (cmd === 'restore') {
+    for (const f of restoreFed(ROOT, flag('base') ?? 'HEAD')) console.log(`[kpi-data] put back the figures of ${f}: a feed keeps them`);
     return 0;
   }
   if (cmd !== 'update') {
-    console.error('usage: cli.ts update [--dry-run] [--only tracker/kpi] [--files-out f] | coverage');
+    console.error('usage: cli.ts update [--dry-run] [--only tracker/kpi] [--files-out f] | coverage | restore [--base HEAD]');
     return 2;
   }
   const dryRun = args.includes('--dry-run');
   const today = new Date().toISOString().slice(0, 10);
-  const { rows, files } = await runUpdate({ root: ROOT, mappings, today, dryRun });
+  const kpis = await runUpdate({ root: ROOT, mappings, today, dryRun });
+  const cards = await runSeries({ root: ROOT, mappings: series, today, dryRun });
+  const rows = [...kpis.rows, ...cards.rows];
+  const files = [...kpis.files, ...cards.files];
   const lines = summaryMarkdown(rows, dryRun);
   console.log(lines.join('\n'));
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');

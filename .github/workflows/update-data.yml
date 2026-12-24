@@ -1206,6 +1206,13 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/ontology/ingest-accept.ts --pipeline nightly
 
+      - name: Keep the figures of the data feeds
+        # markets takes every figure from public data feeds (scripts/kpi-data);
+        # an agent's edit to one goes back. Before the dated statements, which
+        # may set a rate a feed has not published yet.
+        continue-on-error: true
+        run: npx tsx scripts/kpi-data/cli.ts restore --base HEAD
+
       - name: Record dated statements
         # Plan phase 6 (scripts/ontology/statements-write.ts, the only writer
         # of ontology/statements/): the matrix jobs' proposed statements are

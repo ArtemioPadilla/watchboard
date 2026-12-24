@@ -1041,6 +1041,12 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/ci/settle-new-events.ts --tracker "$TRACKER" --out /tmp/merged-events.json
 
+      - name: Keep the figures of the data feeds
+        # scripts/kpi-data/cli.ts restore: markets' figures are the feeds'.
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        run: npx tsx scripts/kpi-data/cli.ts restore --base HEAD
+
       - name: Record dated statements
         # Plan phase 6: the agent's `statements`, checked against its events
         # and appended to a new inbox file named after the run and tracker

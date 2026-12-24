@@ -47,7 +47,7 @@ const { first, rest } = fold(econ.map((e) => ({
                     <polyline points={svgPoints} />
                   </svg>
                   <figcaption>
-                    <span class="econ-curve-ends"><span>{e.series![0].value} · {seriesDateLabel(e.series![0].date, locale)}</span><span>{e.series!.at(-1)!.value} · {seriesDateLabel(e.series!.at(-1)!.date, locale)}</span></span>
+                    <span class="econ-curve-ends"><span>{e.series![0].value.toLocaleString(locale === 'es' ? 'es-MX' : locale, { maximumFractionDigits: 6 })} · {seriesDateLabel(e.series![0].date, locale)}</span><span>{e.series!.at(-1)!.value.toLocaleString(locale === 'es' ? 'es-MX' : locale, { maximumFractionDigits: 6 })} · {seriesDateLabel(e.series!.at(-1)!.date, locale)}</span></span>
                     <a href={e.seriesSource!.url} rel="noopener nofollow" target="_blank">{e.seriesSource!.name}</a>
                   </figcaption>
                 </figure>
