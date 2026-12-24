@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T08:56:28Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "brazil"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/24/detenidos-en-brasil-dos-sospechosos-de-planear-actos-extremistas-ante-la-inauguracion-del-mandato-de-lula/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
