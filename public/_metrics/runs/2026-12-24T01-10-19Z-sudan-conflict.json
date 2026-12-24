@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-24T01:10:19Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sudan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9nN3RFWGlnTWJBdHhnQWRUOERXRXBDdGRxT2kweFo1YTR4NklUTkV0Z2Q3ZnVncF9VeEFERTRPRUFPQkFFLVdDak83Um5PZ205?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
