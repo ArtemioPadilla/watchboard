@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-24T02:40:48Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "south-korea"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.koreatimes.co.kr/southkorea/law-crime/20261224/supreme-court-upholds-acquittal-of-ex-president-yoon-in-free-opinion-poll-case?utm_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.straitstimes.com/asia/data-breach-at-south-korean-power-corp-leads-to-leak-of-classified-military-documents",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
