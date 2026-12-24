@@ -19,11 +19,6 @@ export function formatDateRange(start: string, end: string, locale: string = 'en
   return range ? range.call(fmt, a, b) : `${fmt.format(a)} – ${fmt.format(b)}`;
 }
 
-export function formatTZ(ms: number, offsetHours: number): string {
-  const d = new Date(ms + offsetHours * 3600000);
-  return `${d.getUTCHours().toString().padStart(2, '0')}:${d.getUTCMinutes().toString().padStart(2, '0')}`;
-}
-
 export function formatHHMM(minutes: number): string {
   return `${Math.floor(minutes / 60).toString().padStart(2, '0')}:${(minutes % 60).toString().padStart(2, '0')}`;
 }

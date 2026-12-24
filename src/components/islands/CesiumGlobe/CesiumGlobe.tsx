@@ -110,7 +110,7 @@ export interface CesiumGlobeProps {
   radioCountryCodes?: string[];
   isHistorical?: boolean;
   endDate?: string;
-  clocks?: { label: string; offsetHours: number }[];
+  clocks?: { label: string; timeZone: string }[];
   missionTrajectory?: MissionTrajectory | null;
   globeLayout?: 'default' | 'mission' | 'disaster';
   layoutOverrides?: Record<string, string[]>;

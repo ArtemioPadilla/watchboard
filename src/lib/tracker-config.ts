@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { clockProblem } from './clock-zones';
 import { MapProfileSchema } from './map-profile';
 import { PAGE_FRAMES } from './page-frame';
 import { TrackerTopicsSchema } from './ontology/topics';
@@ -58,9 +59,14 @@ const MapConfigSchema = z.object({
 });
 
 // ── Clock definition ──
+// A place and its IANA zone, never a fixed difference with UTC: half of the
+// places change it twice a year (clock-zones.ts).
 const ClockSchema = z.object({
   label: z.string(),
-  offsetHours: z.number(),
+  timeZone: z.string(),
+}).superRefine((clock, ctx) => {
+  const problem = clockProblem(clock);
+  if (problem) ctx.addIssue({ code: 'custom', message: problem });
 });
 
 // ── Globe config ──

@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import type { FlatEvent } from '../../lib/timeline-utils';
-import { clockLabel } from '../../lib/clock-label';
+import { clockTime } from '../../lib/clock-zones';
 import type { MapLine, MissionTrajectory } from '../../lib/schemas';
 import { t, tf } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
@@ -9,7 +9,6 @@ import {
   type StatsData,
   formatDate,
   formatDateRange,
-  formatTZ,
   formatHHMM,
   prevEventDate,
   nextEventDate,
@@ -69,7 +68,7 @@ interface BaseProps {
   /** Followed day by day: LIVE button and wall clocks. */
   live: boolean;
   onGoLive: () => void;
-  clocks?: { label: string; offsetHours: number }[];
+  clocks?: { label: string; timeZone: string }[];
   stats?: StatsData;
   /** Playback speeds; the window's 1×/2×/4× when absent. */
   speeds?: readonly { label: string; value: number }[];
@@ -339,11 +338,14 @@ export default function UnifiedTimelineBar(props: Props) {
 
         {live && (
           <div className="utl-clocks">
-            {(clocks ?? [{ label: 'UTC', offsetHours: 0 }]).map(c => (
-              <span key={c.label} className="utl-clock">
-                <span className="utl-clock-label">{clockLabel(c.label)}</span> {formatTZ(simMs, c.offsetHours)}
-              </span>
-            ))}
+            {(clocks ?? [{ label: 'UTC', timeZone: 'UTC' }]).map(c => {
+              const time = clockTime(simMs, c.timeZone);
+              return time && (
+                <span key={c.label} className="utl-clock">
+                  <span className="utl-clock-label">{c.label}</span> {time}
+                </span>
+              );
+            })}
           </div>
         )}
       </div>

@@ -44,10 +44,10 @@
       "tyre": { "lon": 35.2, "lat": 33.27, "alt": 30000, "pitch": -90, "heading": 0, "label": "Tyre" }
     },
     "clocks": [
-      { "label": "BEIRUT", "offsetHours": 3 },
-      { "label": "TLV", "offsetHours": 3 },
-      { "label": "UTC", "offsetHours": 0 },
-      { "label": "EST", "offsetHours": -5 }
+      { "label": "Beirut", "timeZone": "Asia/Beirut" },
+      { "label": "Tel Aviv", "timeZone": "Asia/Jerusalem" },
+      { "label": "UTC", "timeZone": "UTC" },
+      { "label": "Washington", "timeZone": "America/New_York" }
     ]
   },
   "navSections": [
