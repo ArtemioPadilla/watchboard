@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T15:10:43Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "south-korea"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.nbcnews.com/world/south-korea/south-korean-students-march-parliament-democracy-judge-impeachment-rcna616275",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
