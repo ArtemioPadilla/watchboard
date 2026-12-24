@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-24T21:25:36Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "afghanistan-pakistan-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUHVpRFhSbUJkT0Z5ZmdkTHRGUVpEMGVOYm1jYy1fRHlEWWl1UXpqbWt2dXRuRGxxUkN3RVRFdlgxN3MtdGdETV9fV0Z0WGFTR0VmcHRIbFRBWGpQdWJiekp2bE5tdVEtbXB1QkZxeFd5ejctN0w4Q0VUUlZtMEN5OGllZjY5Qnd0VDJrek1LYkdGVE1QaHhyUm1STWZ4VzFUTTlqemo4Yloxd9IBsgFBVV95cUxOZTRyLWg4bE1XUUpxbEhfdzAwM0pwSGgyakZMVmVqTkRWaXltMFJyYm9BMDVRRmRkWk4zUjdpOFBQMjczTDJ0LV9KamQ3QlJuaUV0RmxkNVZPM2pYSHJWaHMxdWp5cmJkcDlsYTlxd21Tc0RVamRhNmpvWXQxTzFYMG5sa3o1S1FwMkVlQWQtWkJKNmRXaGRsdUVUYzNWQnREYnpiaVhlQThqVmlFMXZPb05n?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://www.pakistantoday.com.pk/2026/12/24/pakistan-rejects-indian-criticism-of-counterterrorism-strikes-in-afghanistan",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
