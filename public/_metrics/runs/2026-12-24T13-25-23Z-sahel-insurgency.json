@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-24T13:25:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sahel-insurgency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPai04RVdnLUNWRW9QZi1jT0E0OTE4LVRYVUl0M1RISWFYUkVObEJNRlhWUjYzMldZSXF3OTdiWW9jQ29RTkdCNnFlZExINmNpaE85THBhdmluaHYteGFTTFVKQjRmeWw0bUN4Ry1uN2M3Q2JwNThtb3ZJZ3lXTTMxb1pNdVdGQ295NGp0N29GZ2d0aVNvaklMX3A0bFdMaVRuRHhDUW5YV3JJZ3JfTkcxcHFkZkh5Si1rNGRIcHZKc3c?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/burkina-faso-mali-niger-warn-against-plots-to-destabilise-aes-alliance?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
