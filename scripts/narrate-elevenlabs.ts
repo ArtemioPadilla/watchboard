@@ -115,27 +115,8 @@ export const BEFORE_TAIL_PAUSE = 0.7;
  * 30 fps. That path only runs when a narration file exists at render time,
  * which in CI it never does (the render comes first), so the ffmpeg mix took
  * over and started the voice at frame 0. The two paths now agree.
- *
- * The hook cut opens on a headline after 60 frames instead (`HookVideo.tsx`).
  */
 export const DEFAULT_LEAD_IN = 3;
-
-/** `HOOK_FRAMES` in `video/src/HookVideo.tsx`: 60 frames at 30 fps. */
-export const HOOK_LEAD_IN = 2;
-
-/**
- * Which lead-in this run's picture has.
- *
- * Mirrors `selectCut()` in `video/src/select-cut.ts`, whose rule is
- * `mode !== 'positive' && asked === 'hook'`: the hook cut never applies to the
- * progress brief, which renders `Video.tsx` and keeps its 90-frame intro. Done
- * here rather than in the workflow because two `[ "$VIDEO_CUT" = hook ]` lines
- * in YAML is exactly how the progress job would quietly get the wrong one.
- */
-export function leadInForCut(mode: NarrationMode, videoCut?: string): number {
-  const asked = videoCut?.trim().toLowerCase();
-  return mode === 'breaking' && asked === 'hook' ? HOOK_LEAD_IN : DEFAULT_LEAD_IN;
-}
 
 /**
  * The headline to speak, in the language being spoken.
@@ -484,8 +465,8 @@ export function parseArgs(argv: string[]): Args {
   if (rawSeconds !== undefined && videoSeconds === undefined) {
     console.warn(`[narrate] ignoring --video-seconds ${rawSeconds}: not a positive number`);
   }
-  // Seconds of intro before the first slide — 2 for the hook cut, 3 for the
-  // daily brief. Same leniency: a bad value takes the default.
+  // Seconds of intro before the first slide. Same leniency: a bad value takes
+  // the default.
   const rawLead = get('--lead-in');
   // `Number('')` is 0, and a 0 lead-in is exactly the misalignment this flag
   // exists to remove — so an empty value is rejected, not read as zero.
@@ -508,8 +489,7 @@ async function main(): Promise<void> {
     );
     process.exit(NO_CONTENT_EXIT);
   }
-  // An explicit --lead-in wins; otherwise the cut decides.
-  const leadIn = args.leadIn ?? leadInForCut(args.mode, process.env.VIDEO_CUT);
+  const leadIn = args.leadIn ?? DEFAULT_LEAD_IN;
   const text = composeNarration({
     mode: args.mode,
     lang: args.lang,

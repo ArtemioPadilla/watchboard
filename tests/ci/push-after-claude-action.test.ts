@@ -140,12 +140,12 @@ describe('scanJobs (the rule itself)', () => {
   });
 });
 
-describe('daily-video.yml: the progress brief does not depend on the legacy brief running', () => {
-  it('video-progress runs when the video job was skipped', () => {
+describe('daily-video.yml: the progress brief is the only video it makes', () => {
+  it('depends on no other job and stands down only on a push', () => {
     const wf = parse(readFileSync(join(WF, 'daily-video.yml'), 'utf8')) as { jobs: Record<string, { needs?: string; if?: string }> };
+    expect(Object.keys(wf.jobs)).toEqual(['video-progress']);
     const job = wf.jobs['video-progress'];
-    expect(job.needs).toBe('video');
-    expect(job.if).toMatch(/!cancelled\(\)/);
-    expect(job.if).toMatch(/needs\.video\.result == 'skipped'/);
+    expect(job.needs).toBeUndefined();
+    expect(job.if).toBe("github.event_name != 'push'");
   });
 });

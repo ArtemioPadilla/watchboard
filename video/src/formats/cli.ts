@@ -534,8 +534,8 @@ async function cmdCheck(): Promise<number> {
 // ── publish-data / log ───────────────────────────────────────────────────────
 
 /**
- * What the post scripts read (scripts/post-video-social.ts, video-caption.ts,
- * daily-log.ts): the old breaking.json shape, one entry per story — for a deep
+ * What the post scripts read (scripts/post-video-social.ts, video-caption.ts):
+ * the breaking.json shape of the first daily video, one entry per story — for a deep
  * dive, the one tracker with the video's title as its headline.
  */
 export function publishData(plan: Plan, ctx: BriefContext | DeepContext) {

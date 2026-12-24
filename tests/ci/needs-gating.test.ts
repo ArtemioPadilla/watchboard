@@ -3,7 +3,7 @@
  * so when a job it `needs:` was skipped, it is skipped too: no error, no red
  * run, nothing published. That is how the daily progress brief went silent
  * on 2026-12-17 (#643): `video-progress` needed `video`, and since #628 the
- * `video` job is skipped unless VIDEO_FORMAT is legacy.
+ * `video` job (removed on 2026-12-24) was skipped every day.
  *
  * Rule: a job that publishes or commits and needs a job that can be skipped
  * (it has an `if:`, or needs one that can) says what it wants:

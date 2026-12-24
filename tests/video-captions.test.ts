@@ -11,89 +11,67 @@ import { join, resolve } from 'node:path';
  * maths itself is tested in video/src/captions.test.ts (video's own suite).
  */
 const wf = () => readFileSync('.github/workflows/daily-video.yml', 'utf8');
-const jobs = () => {
-  const src = wf();
-  const at = src.indexOf('\n  video-progress:\n');
-  expect(at).toBeGreaterThan(0);
-  return { video: src.slice(0, at), progress: src.slice(at) };
-};
-const steps = (job: string) => job.split(/\n\s+- (?=name: |uses: )/);
-const indexOfStep = (job: string, needle: string) => steps(job).findIndex((s) => s.includes(needle));
-const stepWith = (job: string, needle: string) => steps(job).find((s) => s.includes(needle))!;
+const steps = () => wf().split(/\n\s+- (?=name: |uses: )/);
+const indexOfStep = (needle: string) => steps().findIndex((s) => s.includes(needle));
+const stepWith = (needle: string) => steps().find((s) => s.includes(needle))!;
 
-const JOBS = [
-  { job: 'video' as const, id: 'captions', kind: '', narr: 'narration' },
-  { job: 'progress' as const, id: 'captions_progress', kind: '-progress', narr: 'narration-progress' },
-];
-
-describe('daily-video.yml burns captions after the mix, in both jobs', () => {
-  for (const { job, id, kind, narr } of JOBS) {
-    it(`${job}: render → narrate → mix → captions → host/post/Telegram`, () => {
-      const j = jobs()[job];
-      const render = indexOfStep(j, 'npx tsx render.ts');
-      const narrate = indexOfStep(j, 'narrate-elevenlabs.ts --mode');
-      const merge = indexOfStep(j, 'bash video/mix-narration.sh');
-      const captions = indexOfStep(j, 'bash video/burn-captions.sh');
-      const host = indexOfStep(j, 'npx tsx scripts/ci/host-release-asset.ts');
-      const post = indexOfStep(j, 'npx tsx scripts/post-video-social.ts');
-      const telegram = indexOfStep(j, 'npx tsx scripts/telegram-video-post.ts');
-      expect(render).toBeGreaterThan(0);
-      // The budget logic is unchanged: narration still runs after the render
-      // and still measures the rendered MP4.
-      expect(narrate).toBeGreaterThan(render);
-      expect(stepWith(j, 'narrate-elevenlabs.ts --mode')).toMatch(/ffprobe[\s\S]*--video-seconds/);
-      expect(merge).toBeGreaterThan(narrate);
-      expect(captions).toBe(merge + 1);
-      for (const later of [host, post, telegram]) expect(later).toBeGreaterThan(captions);
-    });
-
-    it(`${job}: captions only a narrated file, from its own alignment and lead-in`, () => {
-      const s = stepWith(jobs()[job], 'bash video/burn-captions.sh');
-      expect(s).toMatch(new RegExp(`\\n\\s+id: ${id}\\n`));
-      expect(s).toContain("if: steps.render.outputs.skip != 'true'");
-      expect(s).toContain('continue-on-error: true');
-      // en always; es only exists when a Spanish channel is configured.
-      expect(s).toContain('for lang in en es; do');
-      // No voice, no captions: the loop skips a language without a narrated file.
-      expect(s).toContain(`NARRATED="video/output/watchboard-\${DATE}${kind}-narrated-\${lang}.mp4"`);
-      expect(s).toMatch(/\[ -f "\$NARRATED" \] \|\| continue/);
-      // The alignment and the delay are the sidecars of the MP3 that was mixed.
-      expect(s).toContain(`NARR="video/output/${narr}-\${lang}.mp3"`);
-      expect(s).toContain('ALIGN="${NARR}.alignment.json"');
-      expect(s).toContain('DELAY=$(cat "${NARR}.delay-ms"');
-      expect(s).toMatch(/build-captions\.ts --alignment "\$ALIGN" --delay-ms "\$DELAY"/);
-      expect(s).toMatch(/--video-seconds "\$SECS"/);
-      // Burned in place, so every posting step picks the captioned file up
-      // under the name it already uses.
-      expect(s).toContain('bash video/burn-captions.sh "$NARRATED" "$ASS" "$NARRATED"');
-      // A voice without its alignment is a failure, not silently uncaptioned.
-      expect(s).toMatch(/if \[ ! -f "\$ALIGN" \]; then[\s\S]*?rc=1/);
-      expect(s).toContain('bash scripts/ci/ops-alert.sh');
-    });
-
-    it(`${job}: the merge step still writes the file the captions step reads`, () => {
-      const merge = stepWith(jobs()[job], 'bash video/mix-narration.sh');
-      expect(merge).toContain(`OUT="video/output/watchboard-\${DATE}${kind}-narrated-\${lang}.mp4"`);
-      expect(merge).toContain(`NARR="video/output/${narr}-\${lang}.mp3"`);
-    });
-
-    it(`${job}: a caption failure turns the final gate red`, () => {
-      const gate = stepWith(jobs()[job], 'if: always()');
-      expect(gate).toContain(`steps.${id}.outcome }}" = "failure"`);
-    });
-  }
-
-  it('installs the caption font with ffmpeg in both jobs', () => {
-    for (const { job } of JOBS) {
-      expect(stepWith(jobs()[job], 'name: Install ffmpeg')).toMatch(/apt-get install -y ffmpeg fonts-dejavu-core/);
-    }
-    expect(readFileSync('video/src/captions.ts', 'utf8')).toMatch(/fontName: 'DejaVu Sans'/);
+describe('daily-video.yml burns captions after the mix', () => {
+  it('render → narrate → mix → captions → host/post/Telegram', () => {
+    const render = indexOfStep('npx tsx render.ts');
+    const narrate = indexOfStep('narrate-elevenlabs.ts --mode');
+    const merge = indexOfStep('bash video/mix-narration.sh');
+    const captions = indexOfStep('bash video/burn-captions.sh');
+    const host = indexOfStep('npx tsx scripts/ci/host-release-asset.ts');
+    const post = indexOfStep('npx tsx scripts/post-video-social.ts');
+    const telegram = indexOfStep('npx tsx scripts/telegram-video-post.ts');
+    expect(render).toBeGreaterThan(0);
+    // The budget logic is unchanged: narration still runs after the render
+    // and still measures the rendered MP4.
+    expect(narrate).toBeGreaterThan(render);
+    expect(stepWith('narrate-elevenlabs.ts --mode')).toMatch(/ffprobe[\s\S]*--video-seconds/);
+    expect(merge).toBeGreaterThan(narrate);
+    expect(captions).toBe(merge + 1);
+    for (const later of [host, post, telegram]) expect(later).toBeGreaterThan(captions);
   });
 
-  it('the breaking job keeps the alternation and hands the same cut to narration', () => {
-    const j = jobs().video;
-    expect(stepWith(j, 'name: Choose the cut')).toContain('resolve-cut.ts');
-    expect(stepWith(j, 'narrate-elevenlabs.ts --mode')).toContain('VIDEO_CUT: ${{ steps.cut.outputs.cut }}');
+  it('captions only a narrated file, from its own alignment and lead-in', () => {
+    const s = stepWith('bash video/burn-captions.sh');
+    expect(s).toMatch(/\n\s+id: captions_progress\n/);
+    expect(s).toContain("if: steps.render.outputs.skip != 'true'");
+    expect(s).toContain('continue-on-error: true');
+    // en always; es only exists when a Spanish channel is configured.
+    expect(s).toContain('for lang in en es; do');
+    // No voice, no captions: the loop skips a language without a narrated file.
+    expect(s).toContain(`NARRATED="video/output/watchboard-\${DATE}-progress-narrated-\${lang}.mp4"`);
+    expect(s).toMatch(/\[ -f "\$NARRATED" \] \|\| continue/);
+    // The alignment and the delay are the sidecars of the MP3 that was mixed.
+    expect(s).toContain(`NARR="video/output/narration-progress-\${lang}.mp3"`);
+    expect(s).toContain('ALIGN="${NARR}.alignment.json"');
+    expect(s).toContain('DELAY=$(cat "${NARR}.delay-ms"');
+    expect(s).toMatch(/build-captions\.ts --alignment "\$ALIGN" --delay-ms "\$DELAY"/);
+    expect(s).toMatch(/--video-seconds "\$SECS"/);
+    // Burned in place, so every posting step picks the captioned file up
+    // under the name it already uses.
+    expect(s).toContain('bash video/burn-captions.sh "$NARRATED" "$ASS" "$NARRATED"');
+    // A voice without its alignment is a failure, not silently uncaptioned.
+    expect(s).toMatch(/if \[ ! -f "\$ALIGN" \]; then[\s\S]*?rc=1/);
+    expect(s).toContain('bash scripts/ci/ops-alert.sh');
+  });
+
+  it('the merge step still writes the file the captions step reads', () => {
+    const merge = stepWith('bash video/mix-narration.sh');
+    expect(merge).toContain(`OUT="video/output/watchboard-\${DATE}-progress-narrated-\${lang}.mp4"`);
+    expect(merge).toContain(`NARR="video/output/narration-progress-\${lang}.mp3"`);
+  });
+
+  it('a caption failure turns the final gate red', () => {
+    const gate = stepWith('if: always()');
+    expect(gate).toContain('steps.captions_progress.outcome }}" = "failure"');
+  });
+
+  it('installs the caption font with ffmpeg', () => {
+    expect(stepWith('name: Install ffmpeg')).toMatch(/apt-get install -y ffmpeg fonts-dejavu-core/);
+    expect(readFileSync('video/src/captions.ts', 'utf8')).toMatch(/fontName: 'DejaVu Sans'/);
   });
 });
 

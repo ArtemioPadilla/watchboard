@@ -167,6 +167,14 @@ Nunca detiene el heavy scan: si el modelo no arranca, si una llamada falla tras 
 
 Al 14 de diciembre la compuerta está cerrada solo por los días (4 de 7): B coincide 17.4 puntos más que las palabras clave y el heavy scan usó 3 de sus 67 descartes (4.5 %).
 
+Al 24 de diciembre van 13 días y 1,347 decisiones comparadas. B coincide 24.1 puntos más que las palabras clave, pero el heavy scan usó 26 de sus 385 descartes (6.8 %, límite 5 %), así que la compuerta sigue cerrada. **El 15 de enero se decide:** si ese porcentaje sigue por encima del 5 %, se apaga el modelo de prueba.
+
+### Procesadores sin bf16
+
+GitHub reparte varios procesadores bajo la misma etiqueta de runner. De 18 corridas en modo sombra del 21 al 24 de diciembre, las 12 que terminaron tenían `avx512_bf16`; las 6 que no (4 en rojo, 2 cortadas a los 45 minutos) no la tenían. El modelo corre en bf16, y sin esas instrucciones ninguna petición responde en sus 60 s. Desde el 24 de diciembre `decider-serve` mira `/proc/cpuinfo` antes de instalar o descargar nada (`cpu-fit.sh`):
+- el modo sombra se retira en verde y la siguiente corrida cubre la misma ventana;
+- el prefiltro del heavy scan pasa todo al triage, como siempre que el modelo no está.
+
 ## Cómo repetir la evaluación
 
 ```bash

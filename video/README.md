@@ -1,6 +1,9 @@
 # Watchboard Video Pipeline
 
-Remotion-based video generation for Watchboard daily breaking news shorts. Produces 15-25 second vertical videos (1080x1920, 9:16) for TikTok, Reels, and YouTube Shorts.
+Remotion-based vertical videos (1080x1920, 9:16) for Telegram and Bluesky:
+
+- **The daily brief and the deep dive** are `src/formats/` (`npx remotion studio src/formats/index.ts`, or `make video-formats` from the root), published by `video-formats.yml`. See `docs/proposals/video-formats.md`.
+- **The progress brief** ("good news") is everything else described below: `render.ts --mode positive`, published by `daily-video.yml`. Without the mode it renders the old breaking slides, a local preview nothing publishes.
 
 ## Quick start
 
@@ -14,8 +17,8 @@ npm run dev
 # Fetch breaking data from tracker files
 npm run fetch
 
-# Render to MP4
-npm run render
+# Render the progress brief to MP4
+npx tsx render.ts --mode positive
 ```
 
 ## Structure

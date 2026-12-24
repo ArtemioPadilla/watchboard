@@ -5,7 +5,7 @@
 #      waits on the model, so a slow first pass cannot abort it.
 #   2. ONE warm-up POST /v1/systemone with a long timeout. The first forward
 #      pass on a cold CPU takes 15-35 s (graph compilation, page-in of 9.6 GB
-#      of weights); everything after it takes ~2-4 s.
+#      of weights); a short one after it takes a second.
 #
 # The old readiness loop sent /v1/systemone with `curl -m 10` as its probe:
 # every probe was aborted before the first pass finished, the loop timed out,
@@ -17,12 +17,15 @@
 #      the run between them answered 129 requests in 4 minutes). A probe slower
 #      than DECIDER_SLOW_PROBE_S writes slow=true to $GITHUB_OUTPUT, so a caller
 #      can stand down instead of spending ten minutes on timeouts. The CPU
-#      model and its bf16 flags are printed to tell the runners apart.
+#      model and its bf16 flags are printed to tell the runners apart. The
+#      limit was 20 s until 2026-12-24 and let every slow runner through: they
+#      answered the probe in 5-16 s and then no real request; the others
+#      answer it in 0-1 s.
 #
 # Env: DECIDER_URL (required), DECIDER_PID (the server's pid: stop waiting if it
 # exits), DECIDER_LOG (printed on failure), DECIDER_READY_TIMEOUT_S (600),
 # DECIDER_PROBE_INTERVAL_S (5), DECIDER_WARMUP_TIMEOUT_S (300),
-# DECIDER_SLOW_PROBE_S (20).
+# DECIDER_SLOW_PROBE_S (3).
 set -uo pipefail
 
 url="${DECIDER_URL:?DECIDER_URL is required}"
@@ -62,14 +65,14 @@ if ! curl -sf -m "$warmup_timeout" -o /dev/null "$url/v1/systemone" \
 fi
 echo "decision model server: warm-up answered in $(( $(date +%s) - warm )) s"
 
-# The speed probe: an ordinary short request, which takes ~2-4 s once warm.
-slow_after="${DECIDER_SLOW_PROBE_S:-20}"
+# The speed probe: an ordinary short request, which takes a second once warm.
+slow_after="${DECIDER_SLOW_PROBE_S:-3}"
 cpu=$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2- | sed 's/^ *//')
 flags=$(grep -m1 '^flags' /proc/cpuinfo 2>/dev/null | tr ' ' '\n' | grep -E '^(avx512_bf16|amx_bf16|avx512f)$' | tr '\n' ' ')
 echo "decision model server: CPU ${cpu:-unknown}, $(nproc) cores, flags: ${flags:-none of avx512f/avx512_bf16/amx_bf16}"
 probe=$(date +%s)
 slow=false
-if ! curl -sf -m $(( slow_after + 10 )) -o /dev/null "$url/v1/systemone" \
+if ! curl -sf -m $(( slow_after + 27 )) -o /dev/null "$url/v1/systemone" \
      -H 'content-type: application/json' \
      -d '{"state":"speed probe","questions":{"q":{"type":"noul","instructions":"Is this a test?"}}}'; then
   slow=true

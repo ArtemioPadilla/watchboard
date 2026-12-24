@@ -1,13 +1,12 @@
 /**
- * Re-post today's daily video to Telegram with the same caption logic
- * the daily-video.yml workflow uses. Safe to run after `make video-render`
- * to fix a botched daily post — overwrites nothing, just sends a new message.
+ * Re-post today's progress brief to Telegram with the caption logic of
+ * daily-video.yml. By hand, after `make video-render-progress`, to fix a
+ * botched daily post — overwrites nothing, just sends a new message. The brief
+ * and the deep dive are published by video-formats.yml, not from here.
  *
  * Usage:
  *   TELEGRAM_BOT_TOKEN=xxx TELEGRAM_CHANNEL_ID=@watchboard_dev \
- *     npx tsx scripts/repost-daily-telegram.ts            # breaking
- *     npx tsx scripts/repost-daily-telegram.ts --progress # progress brief
- *     npx tsx scripts/repost-daily-telegram.ts --all      # both, sequentially
+ *     npx tsx scripts/repost-daily-telegram.ts [YYYY-MM-DD]
  *
  *   With --dry-run prints the caption and exits without sending.
  */
@@ -40,81 +39,46 @@ function loadDotenv(path: string): void {
 loadDotenv(resolve(ROOT_DIR, '.env'));
 const argv = process.argv.slice(2);
 const dryRun = argv.includes('--dry-run');
-const isProgress = argv.includes('--progress');
-const isAll = argv.includes('--all');
 const dateArg = argv.find(a => /^\d{4}-\d{2}-\d{2}$/.test(a));
 const date = dateArg ?? new Date().toISOString().slice(0, 10);
 
-const BREAKING_JSON = resolve(ROOT_DIR, 'video/src/data/breaking.json');
+// Written by `render.ts --mode positive`: the caption then matches that render.
+const SNAPSHOT = resolve(ROOT_DIR, 'video/src/data/breaking-data-progress.json');
 
-// Per-mode snapshots written by render.ts. We read the snapshot for the
-// mode being posted so the caption matches that specific render — even if
-// the OTHER mode's render overwrote breaking.json afterwards.
-const SNAPSHOT_BREAKING = resolve(ROOT_DIR, 'video/src/data/breaking-data-breaking.json');
-const SNAPSHOT_PROGRESS = resolve(ROOT_DIR, 'video/src/data/breaking-data-progress.json');
-
-function loadDataForMode(mode: 'breaking' | 'progress'): any | null {
-  const snap = mode === 'progress' ? SNAPSHOT_PROGRESS : SNAPSHOT_BREAKING;
-  if (existsSync(snap)) {
-    try { return JSON.parse(readFileSync(snap, 'utf8')); } catch {}
-  }
-  // Fallback — only safe when ONE mode was rendered (no overwrite risk).
-  if (existsSync(BREAKING_JSON)) {
-    try { return JSON.parse(readFileSync(BREAKING_JSON, 'utf8')); } catch {}
-  }
-  return null;
-}
-
-/** The same caption the workflow sends (scripts/lib/video-caption.ts), from this mode's snapshot. */
-function buildCaption(mode: 'breaking' | 'progress'): string | null {
-  const data = loadDataForMode(mode);
-  if (!data || !Array.isArray(data.trackers) || data.trackers.length === 0) {
-    return null;
-  }
-  return buildTelegramVideoCaption(
+/** The same caption the workflow sends (scripts/lib/video-caption.ts), with its AI label line (E6-01). */
+function buildCaption(): string | null {
+  if (!existsSync(SNAPSHOT)) return null;
+  const data = JSON.parse(readFileSync(SNAPSHOT, 'utf8'));
+  if (!Array.isArray(data?.trackers) || data.trackers.length === 0) return null;
+  return labelVideoCaption(buildTelegramVideoCaption(
     { date: typeof data.date === 'string' ? data.date : date, trackers: data.trackers },
-    mode,
+    'progress',
     loadCaseLexicon(resolve(ROOT_DIR, 'trackers')),
-  );
+  ));
 }
 
-function videoPathFor(mode: 'breaking' | 'progress'): string | null {
-  // Prefer narrated MP4 when present; fall back to base.
-  // render.ts emits '-progress' suffix for positive/progress mode so the two
-  // sequential renders don't clobber each other.
-  const candidates = mode === 'progress'
-    ? [
-        `watchboard-${date}-progress-narrated-en.mp4`,
-        `watchboard-${date}-progress.mp4`,
-      ]
-    : [
-        `watchboard-${date}-narrated-en.mp4`,
-        `watchboard-${date}.mp4`,
-      ];
-  for (const f of candidates) {
-    const p = resolve(ROOT_DIR, 'video/output', f);
-    if (existsSync(p)) return p;
-  }
-  return null;
+/** The narrated MP4 when there is one, else the silent render. */
+function videoPath(): string | null {
+  return [`watchboard-${date}-progress-narrated-en.mp4`, `watchboard-${date}-progress.mp4`]
+    .map((f) => resolve(ROOT_DIR, 'video/output', f))
+    .find((p) => existsSync(p)) ?? null;
 }
 
-async function postOne(mode: 'breaking' | 'progress'): Promise<boolean> {
-  const file = videoPathFor(mode);
+async function post(): Promise<boolean> {
+  const file = videoPath();
   if (!file) {
-    console.error(`[${mode}] Video not found in video/output/ for ${date}. Run 'make video-render${mode === 'progress' ? '-progress' : ''}' first.`);
+    console.error(`Video not found in video/output/ for ${date}. Run 'make video-render-progress' first.`);
     return false;
   }
-  const built = buildCaption(mode);
-  // Same AI label line as the daily post (E6-01).
-  const caption = built ? labelVideoCaption(built) : built;
+  const caption = buildCaption();
   if (!caption) {
-    console.error(`[${mode}] No data available — render a video first so the snapshot exists.`);
+    console.error('No data available — render the video first so its snapshot exists.');
     return false;
   }
 
-  console.log(`───────────── ${mode.toUpperCase()} caption ─────────────`);
+  console.log('───────────── caption ─────────────');
   console.log(caption.replace(/<[^>]+>/g, ''));
-  console.log('───────────────────────────────────────────');
+  console.log('───────────────────────────────────');
   console.log(`Video: ${file}`);
 
   if (dryRun) {
@@ -143,24 +107,11 @@ async function postOne(mode: 'breaking' | 'progress'): Promise<boolean> {
   });
   const body = await res.text();
   if (!res.ok) {
-    console.error(`[${mode}] Telegram API error: ${res.status}\n${body}`);
+    console.error(`Telegram API error: ${res.status}\n${body}`);
     return false;
   }
-  console.log(`✅ [${mode}] Posted to Telegram.\n`);
+  console.log('✅ Posted to Telegram.');
   return true;
 }
 
-(async () => {
-  const modes: Array<'breaking' | 'progress'> = isAll
-    ? ['breaking', 'progress']
-    : isProgress
-      ? ['progress']
-      : ['breaking'];
-
-  let allOk = true;
-  for (const m of modes) {
-    const ok = await postOne(m);
-    if (!ok) allOk = false;
-  }
-  process.exit(allOk ? 0 : 2);
-})();
+post().then((ok) => process.exit(ok ? 0 : 2));

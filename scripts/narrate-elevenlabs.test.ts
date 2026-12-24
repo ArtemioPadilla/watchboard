@@ -21,8 +21,6 @@ import {
   playSeconds,
   narrationDelaySeconds,
   DEFAULT_LEAD_IN,
-  HOOK_LEAD_IN,
-  leadInForCut,
   headlineFor,
   untranslatedCount,
   trackersToSpeak,
@@ -287,24 +285,12 @@ describe('fitting the script to the picture', () => {
     expect(narrationDelaySeconds(t, spokenSeconds(t))).toBe(0);
     // Never past the lead-in, however much room there is.
     expect(narrationDelaySeconds(t, 600)).toBe(DEFAULT_LEAD_IN);
-    // The hook cut opens sooner.
+    // A picture that opens sooner.
     expect(narrationDelaySeconds(t, 600, 2)).toBe(2);
     // No duration measured means no delay: the budget is then a guess, and a
     // delayed guess is what loses the closing line.
     expect(narrationDelaySeconds(t, undefined)).toBe(0);
     expect(narrationDelaySeconds(t, Number.NaN)).toBe(0);
-  });
-
-  it('gives the hook cut its shorter lead-in, and never gives it to the progress brief', () => {
-    // selectCut() is `mode !== 'positive' && asked === 'hook'`: the progress
-    // brief always renders Video.tsx and keeps its 90-frame intro. Two shell
-    // lines saying this in the workflow is how it would have gone wrong.
-    expect(leadInForCut('breaking', 'hook')).toBe(HOOK_LEAD_IN);
-    expect(leadInForCut('breaking', ' Hook ')).toBe(HOOK_LEAD_IN);
-    expect(leadInForCut('progress', 'hook')).toBe(DEFAULT_LEAD_IN);
-    expect(leadInForCut('breaking', undefined)).toBe(DEFAULT_LEAD_IN);
-    expect(leadInForCut('breaking', '')).toBe(DEFAULT_LEAD_IN);
-    expect(leadInForCut('breaking', 'daily')).toBe(DEFAULT_LEAD_IN);
   });
 
   it('playSeconds counts the words and the silence', () => {

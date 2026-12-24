@@ -36,15 +36,26 @@ outputs:
     description: The revision it serves
     value: ${{ inputs.revision }}
   slow:
-    description: "'true' when a short request after the warm-up took longer than 20 s (a runner that serves the model far slower than usual)"
-    value: ${{ steps.serve.outputs.slow }}
+    description: "'true' when this runner cannot serve the model in time: its CPU has no bf16 instructions (nothing was installed or downloaded), or a short request after the warm-up took longer than 3 s"
+    value: ${{ steps.cpu.outputs.fit != 'true' && 'true' || steps.serve.outputs.slow }}
 
 runs:
   using: composite
   steps:
+    # GitHub hands out several CPUs under one runner label, and the model runs
+    # in bf16. On the ones without bf16 instructions every request goes past
+    # its 60 s: of 18 shadow runs of 21-24 Dec 2026, the 12 that finished all
+    # had avx512_bf16 and the 6 that did not (4 red, 2 out of their 45 minutes)
+    # all lacked it. Known before installing anything or downloading 9.6 GB.
+    - name: Can this CPU serve the model?
+      id: cpu
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/cpu-fit.sh"
+
     # Pinned Python: ubuntu-latest moves to a new image (and Python) without
     # notice, and torch/strands-decider wheels lag new Python releases.
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      if: steps.cpu.outputs.fit == 'true'
       with:
         python-version: '3.12'
 
@@ -60,6 +71,7 @@ runs:
     # still answers. Versions only: hash-checking mode would need a hash for
     # every transitive dependency of strands-decider too.
     - name: Install strands-decider (CPU)
+      if: steps.cpu.outputs.fit == 'true'
       shell: bash
       env:
         STRANDS_DECIDER_VERSION: ${{ inputs.version }}
@@ -79,6 +91,7 @@ runs:
     # one warm-up request instead of in every readiness probe.
     - name: Start the model server and wait for it
       id: serve
+      if: steps.cpu.outputs.fit == 'true'
       shell: bash
       env:
         DECIDER_MODEL: ${{ inputs.model }}

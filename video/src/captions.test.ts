@@ -190,10 +190,10 @@ describe('pages', () => {
     }
   });
 
-  it('follows the hook cut lead-in too', () => {
-    const hook = buildCaptionPages({ alignment: align(SCRIPT), delayMs: 2000, videoSeconds: 18.05 });
-    expect(hook[0].startMs).toBe(2000);
-    expect(hook[hook.length - 1].endMs).toBeLessThanOrEqual(18050);
+  it('follows a shorter lead-in too', () => {
+    const short = buildCaptionPages({ alignment: align(SCRIPT), delayMs: 2000, videoSeconds: 18.05 });
+    expect(short[0].startMs).toBe(2000);
+    expect(short[short.length - 1].endMs).toBeLessThanOrEqual(18050);
   });
 
   it('starts a new page at a pause even mid-sentence', () => {

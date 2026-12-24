@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { parse } from 'yaml';
 
 const ROOT = join(__dirname, '..', '..');
@@ -55,6 +55,51 @@ describe('decider-serve action', () => {
     expect(sh).toMatch(/curl -sf -m "\$warmup_timeout"[^\n]*\/v1\/systemone/);
     expect(sh).toMatch(/DECIDER_WARMUP_TIMEOUT_S:-300/);
     expect(sh).toMatch(/DECIDER_READY_TIMEOUT_S:-600/);
+  });
+});
+
+// ── cpu-fit.sh: known before anything is installed ──────────────────────
+
+describe('a runner whose CPU cannot serve the model', () => {
+  const fit = (cpuinfo: string | null) => {
+    const dir = mkdtempSync(join(tmpdir(), 'decider-cpu-'));
+    const info = join(dir, 'cpuinfo');
+    const out = join(dir, 'output');
+    if (cpuinfo !== null) writeFileSync(info, cpuinfo);
+    writeFileSync(out, '');
+    const stdout = execFileSync('bash', [join(ACTION_DIR, 'cpu-fit.sh')], { env: { PATH: process.env.PATH ?? '', DECIDER_CPUINFO: info, GITHUB_OUTPUT: out }, encoding: 'utf8' });
+    return { stdout, out: readFileSync(out, 'utf8') };
+  };
+  // Shortened from the two kinds of runner GitHub hands out.
+  const cpu = (name: string, flags: string) => `processor\t: 0\nmodel name\t: ${name}\nflags\t\t: fpu sse4_2 avx2 ${flags}\n\nprocessor\t: 1\nmodel name\t: ${name}\nflags\t\t: fpu sse4_2 avx2 ${flags}\n`;
+
+  it('is told apart by its bf16 instructions', () => {
+    expect(fit(cpu('A newer CPU', 'avx512f avx512_bf16')).out).toBe('fit=true\n');
+    expect(fit(cpu('Another newer CPU', 'avx512f amx_bf16 amx_tile')).out).toBe('fit=true\n');
+    const old = fit(cpu('An older CPU', 'avx512f avx512_vnni'));
+    expect(old.out).toBe('fit=false\n');
+    expect(old.stdout).toContain('CPU An older CPU, bf16 instructions: false');
+  });
+
+  it('counts as unable when its CPU cannot be read, without failing the step', () => {
+    expect(fit(null).out).toBe('fit=false\n');
+  });
+
+  it('installs, downloads and serves nothing, and tells the caller slow=true', () => {
+    const [first, ...rest] = action.runs.steps;
+    expect(first).toMatchObject({ id: 'cpu', run: 'bash "$GITHUB_ACTION_PATH/cpu-fit.sh"' });
+    expect(first.if).toBeUndefined();
+    expect(rest.length).toBeGreaterThanOrEqual(3);
+    for (const s of rest) expect(s.if, s.name ?? s.uses).toBe("steps.cpu.outputs.fit == 'true'");
+    expect(action.outputs.slow.value).toBe("${{ steps.cpu.outputs.fit != 'true' && 'true' || steps.serve.outputs.slow }}");
+  });
+
+  it('makes the shadow run stand down and leaves the heavy scan its candidates', async () => {
+    const steps = shadow.jobs.shadow.steps;
+    expect(steps.find((s) => s.name === 'Stand down on a slow runner')!.if).toBe("format('{0}', steps.decider.outputs.slow) == 'true'");
+    expect(steps.find((s) => s.name === 'Shadow run')!.if).toBe("format('{0}', steps.decider.outputs.slow) != 'true'");
+    // The prefilter gets an empty URL from a successful step (scripts/decider/prefilter.test.ts).
+    expect(heavy.jobs.scan.steps.find((s) => s.name === 'Decision-model prefilter')!.env?.DECIDER_URL).toBe('${{ steps.decider.outputs.url }}');
   });
 });
 
