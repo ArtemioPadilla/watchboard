@@ -38,7 +38,7 @@ test.describe("A topic's page", () => {
     for (const block of ['.topic-headline', '.topic-summary > p', '#sec-latest h2']) await expect(page.locator(block)).toHaveText(/\S/);
     const rows = page.locator('#sec-latest [data-event-id]:visible');
     expect(await rows.count()).toBeGreaterThan(2);
-    await expect(rows.first().locator('time')).toHaveText(/\S/);
+    await expect(rows.first().locator('time:not([data-published])')).toHaveText(/\S/);
     await expect(rows.first().locator('a')).toHaveAttribute('href', /\/iran-conflict\/events\/\d{4}-\d{2}-\d{2}-/);
   });
 
