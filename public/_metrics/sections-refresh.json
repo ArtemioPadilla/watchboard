@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T04:42:04.857Z",
+  "updatedAt": "2026-12-24T04:42:27.370Z",
   "trackers": {
     "israel-palestine": {
       "lastAttempt": "2026-12-23T04:42:04.857Z",
@@ -42,11 +42,56 @@
         "curves/arcelormittal-kryvyi-rih-halt-sep26-2026": "2026-12-23",
         "curves/us-senate-100pct-tariff-sanctions-aug2026": "2026-12-23"
       }
+    },
+    "yemen-conflict": {
+      "lastAttempt": "2026-12-24T04:42:27.370Z",
+      "failed": {
+        "quotes/saudi-coalition-spokesperson": "2026-12-24",
+        "quotes/tareq-saleh": "2026-12-24",
+        "quotes/faisal-bin-farhan": "2026-12-24",
+        "quotes/hossein-mohebbi": "2026-12-24",
+        "quotes/volker-turk": "2026-12-24",
+        "claims/taiz-kalabah-clash-toll-aug26": "2026-12-24",
+        "claims/najran-drone-strike-aug20-confirmation": "2026-12-24",
+        "curves/brent-crude-price": "2026-12-24",
+        "curves/bab-al-mandeb-houthi-control": "2026-12-24"
+      }
+    },
+    "afghanistan-pakistan-war": {
+      "lastAttempt": "2026-12-24T04:42:27.370Z",
+      "failed": {
+        "quotes/attaullah-tarar": "2026-12-24",
+        "quotes/mohammad-yaqoob-mujahid": "2026-12-24",
+        "quotes/asim-munir": "2026-12-24",
+        "claims/ttp-sep12-14-attacks-claim": "2026-12-24",
+        "claims/jun28-29-strikes-civilians-or-militants": "2026-12-24",
+        "claims/urumqi-talks-genuine-progress": "2026-12-24",
+        "claims/afghan-elections-legitimate": "2026-12-24",
+        "curves/humanitarian-aid-afghanistan": "2026-12-24",
+        "curves/afpak-border-crossings-reopening-aug2026": "2026-12-24"
+      }
+    },
+    "battery-revolution": {
+      "lastAttempt": "2026-12-24T04:42:27.370Z",
+      "failed": {
+        "quotes/akio-toyoda-toyota": "2026-12-24",
+        "quotes/bill-gates-breakthrough-energy": "2026-12-24",
+        "quotes/elon-musk-tesla": "2026-12-24",
+        "quotes/jagdeep-singh-quantumscape": "2026-12-24",
+        "quotes/jeff-dahn-dalhousie": "2026-12-24",
+        "claims/lithium-supply-ev-transition": "2026-12-24",
+        "claims/battery-recycling-supply-loop": "2026-12-24",
+        "claims/china-battery-dominance-irreversible": "2026-12-24",
+        "curves/lithium-carbonate-price-trend": "2026-12-24",
+        "curves/global-grid-storage-deployment": "2026-12-24"
+      }
     }
   },
   "heroes": {
     "southeast-asia-escalation": "2026-12-23T04:42:04.857Z",
-    "mecca-defense-pact": "2026-12-23T04:42:04.857Z"
+    "mecca-defense-pact": "2026-12-23T04:42:04.857Z",
+    "chernobyl-disaster": "2026-12-24T04:42:27.370Z",
+    "covid-pandemic": "2026-12-24T04:42:27.370Z"
   },
   "series": [
     {
@@ -55,6 +100,15 @@
       "longSubtitles": 11,
       "quotes": 3,
       "claims": 4,
+      "curves": 0,
+      "claimsTotal": 2616
+    },
+    {
+      "date": "2026-12-24",
+      "staleHeroes": 20,
+      "longSubtitles": 6,
+      "quotes": 5,
+      "claims": 7,
       "curves": 0,
       "claimsTotal": 2616
     }
