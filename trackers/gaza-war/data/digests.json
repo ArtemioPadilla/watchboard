@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-12-24",
+    "title": "Gaza War Update — Dec 24, 2026",
+    "summary": "Hamas accused the Board of Peace of adopting Israel's position after the board said reconstruction and Israeli withdrawal depend on verified demilitarisation (Al Jazeera, Dec 23). Gaza's Health Ministry counts more than 1,800 Palestinians killed since the October 2025 ceasefire.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-24T14:13:31Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-24",
     "title": "Breaking: An Israeli strike killed a Palestinian man and his wife and injured their children in…",
     "summary": "An Israeli strike killed a Palestinian man and his wife and injured their children in Gaza, medical sources said, as the generator at a children's hospital failed, Al Jazeera reports.",
     "summaryEs": "Un ataque israelí mató a un palestino y a su esposa e hirió a sus hijos en Gaza, según fuentes médicas, mientras fallaba el generador de un hospital infantil, informa Al Jazeera.",
@@ -778,35 +792,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-11-06T20:50:53.737Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-11-04",
-    "title": "Gaza War Update — Nov 04, 2026",
-    "summary": "Israeli strikes killed at least four Palestinians on Nov 3, including a Hamas internal security member near Khan Younis and a teenage girl in Gaza City; the IDF said it killed four Hamas operatives in northern Gaza. Hamas urged the Board of Peace to press Israel to stop the attacks. Gaza officials count over 1,500 killed since the October 2025 truce. No incident for Oct 28-30 was confirmed by two independent sources.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-04T20:44:09.795Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-03",
-    "title": "Gaza War Tracker Update — Tue Nov 3, 2026",
-    "summary": "Israeli strikes kill at least four in Gaza, including a Hamas internal security member and a teenage girl.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-11-04T21:05:04.087Z",
       "pipeline": "ensure-digests"
     }
   }

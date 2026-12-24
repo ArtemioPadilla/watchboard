@@ -5,19 +5,24 @@
     "title": "High PCE inflation reinforces hawkish Fed stance, FT reports",
     "type": "market",
     "active": true,
-    "detail": "The Financial Times reported on Dec 23, 2026 that headline inflation for November was stronger than expected, reinforcing the Federal Reserve's hawkish stance.",
+    "detail": "The Financial Times reported on Dec 23, 2026 that headline inflation for November was stronger than expected, reinforcing the Federal Reserve's hawkish stance. CNBC reported that the Personal Consumption Expenditures (PCE) price index rose 3.8% year on year against 3.7% expected, with core at 3.4%, the highest since 2023, and that the Federal Open Market Committee (FOMC) sees at least two more hikes in 2027.",
     "sources": [
       {
         "name": "Financial Times",
         "tier": 2,
         "url": "https://www.ft.com/content/59e770d3-5796-426e-8d5a-384eb91b2446",
         "pole": "western"
+      },
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+        "pole": "western"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "The FT page could not be opened (HTTP 403); only its headline and a feed summary were available, so no figures are given.",
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "The FT page itself could not be opened; the figures come from the CNBC page.",
     "lastUpdated": "2026-12-23",
     "media": []
   },
