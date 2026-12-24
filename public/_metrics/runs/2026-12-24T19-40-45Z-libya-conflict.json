@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-24T19:40:45Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "libya-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQalVsdDJzQXdCeGVwQkMwZXBoM2cwaU5FTmRfUEV0UW9qWFhlNWExX2x1NDh2SW9NR2RPU1piUmh2bXc0ZHFYaWpEQmE4Yk9zTHNqa3p6LVBDeXBld2lleTVRNmhJbWp5TEF4MVNyZ3JMYUNobVNiZ3RnTVQ1cVYwMDZKOWd0VmE0UHNteTJYS3ptQ01JUy1YNnAyY9IBrgFBVV95cUxQMXBYSnRSajB0cHM1dm96NEJKX21yS25ERWI5TTZ1eGVadk1lM0lsbW9lelg5SlA4d3B2Z3p0dXRKY3AzUnVxWU0tQnJERWpweXYxRDd0aFkzNjBEY0hnTWJraURTZVB0QV9RTlpPWnljeDZZWmcxLXhqQlpXVnRfcGdpNVV0a1p0c3dsN3d0ZmQtTmZHSlpwcDZqbFNTc2VOcFRKMmQ0SEpqcEtiWUE?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
