@@ -81,5 +81,107 @@
       "es": "Muestra 1.50 %, desde 1.25 %, al 18 de diciembre. Una serie que termina antes de una decisión registrada ya no la sobrescribe."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/770"
+  },
+  {
+    "id": "2026-12-24-ayotzinapa-victims",
+    "date": "2026-12-24",
+    "trackers": [
+      "ayotzinapa"
+    ],
+    "sections": [
+      "casualties",
+      "timeline"
+    ],
+    "wrong": {
+      "en": "Aldo Gutiérrez Solano, a student wounded on the night of September 26, 2014, was listed among the dead, and another row said he had died in 2019. The attack on the Avispones bus was said to have killed three players and a coach's assistant.",
+      "es": "Aldo Gutiérrez Solano, estudiante herido la noche del 26 de septiembre de 2014, aparecía entre los muertos, y otra fila decía que había fallecido en 2019. Del ataque al autobús de los Avispones se decía que mató a tres jugadores y a un asistente del entrenador."
+    },
+    "fixed": {
+      "en": "He is shown as wounded, in a vegetative state since that night; a March 2026 report describes him as alive and in critical condition. The three people killed in the Avispones attack are named: a 15-year-old player, the driver and a taxi passenger.",
+      "es": "Aparece como herido, en estado vegetativo desde esa noche; un reportaje de marzo de 2026 lo describe vivo y en estado crítico. Se nombra a las tres personas que murieron en el ataque a los Avispones: un jugador de 15 años, el chofer y una pasajera de un taxi."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
+  },
+  {
+    "id": "2026-12-24-gaza-disputed-claims",
+    "date": "2026-12-24",
+    "trackers": [
+      "gaza-war"
+    ],
+    "sections": [
+      "claims",
+      "map"
+    ],
+    "wrong": {
+      "en": "The page said that Israel had fired Yoav Har-Even over the World Central Kitchen strike; that the International Court of Justice had issued the arrest warrants for Netanyahu and Gallant, for genocide; that a UN commission had concluded the Al-Ahli hospital explosion came from inside Gaza; and that the October 2025 ceasefire had formally ended. The map listed the attacks of October 7 and the rockets fired at Israel under \"Israeli Airstrikes\".",
+      "es": "La página decía que Israel había despedido a Yoav Har-Even por el ataque contra World Central Kitchen; que la Corte Internacional de Justicia había emitido las órdenes de arresto contra Netanyahu y Gallant, por genocidio; que una comisión de la ONU había concluido que la explosión del hospital Al-Ahli vino de dentro de Gaza; y que la tregua de octubre de 2025 había terminado formalmente. El mapa ponía los ataques del 7 de octubre y los cohetes contra Israel bajo «Ataques aéreos israelíes»."
+    },
+    "fixed": {
+      "en": "Har-Even headed the investigation; the officers dismissed were a colonel and a major. The warrants came from the International Criminal Court, for war crimes and crimes against humanity. A member of the UN commission said the cause of the explosion remains unclear. The ceasefire is described as stalled, with its latest figures. The map has a separate category, \"Attacks on Israel\". The five entries now link their sources.",
+      "es": "Har-Even encabezó la investigación; los destituidos fueron un coronel y un mayor. Las órdenes son de la Corte Penal Internacional, por crímenes de guerra y de lesa humanidad. Un integrante de la comisión de la ONU dijo que la causa de la explosión sigue sin estar clara. La tregua se describe como estancada, con sus cifras más recientes. El mapa tiene una categoría aparte, «Ataques contra Israel». Las cinco entradas enlazan ahora sus fuentes."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
+  },
+  {
+    "id": "2026-12-24-india-pakistan-f16-toll",
+    "date": "2026-12-24",
+    "trackers": [
+      "india-pakistan-conflict"
+    ],
+    "sections": [
+      "claims",
+      "casualties"
+    ],
+    "wrong": {
+      "en": "The page said that a US count had found one Pakistani F-16 missing after the February 2019 air battle, and gave 31 dead for Pakistan in May 2025 as a claim by India.",
+      "es": "La página decía que un conteo de Estados Unidos había encontrado que faltaba un F-16 paquistaní tras el combate aéreo de febrero de 2019, y daba 31 muertos de Pakistán en mayo de 2025 como dato de India."
+    },
+    "fixed": {
+      "en": "The count found none missing, as Foreign Policy reported. The May 2025 row gives what each government says of its own dead: 53 in Pakistan and at least 27 in India.",
+      "es": "El conteo no encontró que faltara ninguno, según Foreign Policy. La fila de mayo de 2025 da lo que cada gobierno dice de sus propios muertos: 53 en Pakistán y al menos 27 en India."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
+  },
+  {
+    "id": "2026-12-24-sudan-famine-figures",
+    "date": "2026-12-24",
+    "trackers": [
+      "sudan-conflict"
+    ],
+    "sections": [
+      "kpis",
+      "hero"
+    ],
+    "wrong": {
+      "en": "The page showed 400,000+ people facing starvation and two declared famine zones, citing a UN report of May 2026 that says something else. The summary gave 13 dead for the December 19 strike on Nyala.",
+      "es": "La página mostraba más de 400,000 personas ante la inanición y dos zonas en hambruna declarada, y citaba un informe de la ONU de mayo de 2026 que dice otra cosa. El resumen daba 13 muertos por el ataque del 19 de diciembre contra Nyala."
+    },
+    "fixed": {
+      "en": "It shows nearly 135,000 people in the worst phase, as that report says, and the 13 areas at risk of famine through January 2027. The Nyala toll is at least 43, as counted by MSF.",
+      "es": "Muestra casi 135,000 personas en la peor fase, como dice ese informe, y las 13 zonas en riesgo de hambruna hasta enero de 2027. Los muertos de Nyala son al menos 43, según el conteo de MSF."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
+  },
+  {
+    "id": "2026-12-24-nepal-flood-toll",
+    "date": "2026-12-24",
+    "trackers": [
+      "nepal-china-flash-floods"
+    ],
+    "sections": [
+      "hero",
+      "kpis",
+      "casualties",
+      "timeline"
+    ],
+    "wrong": {
+      "en": "The page still gave the count of mid-October: 1,456 dead and 5,132 missing in Nepal. The topic was archived, so nothing updated it when the government declared the missing dead in December.",
+      "es": "La página seguía con el conteo de mediados de octubre: 1,456 muertos y 5,132 desaparecidos en Nepal. El tema estaba archivado, así que nada lo actualizó cuando el gobierno declaró muertos a los desaparecidos en diciembre."
+    },
+    "fixed": {
+      "en": "It gives the official toll of December 24: 4,568 dead.",
+      "es": "Da la cifra oficial del 24 de diciembre: 4,568 muertos."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
   }
 ]
