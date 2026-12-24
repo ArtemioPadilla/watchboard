@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-24T08:56:21Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nato-airspace-incursions"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.ukrinform.net/rubric-polytics/4198470-sybiha-calls-for-increased-pressure-on-belarus-over-russian-missiles-flying-through-its-airspace.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
