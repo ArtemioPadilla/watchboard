@@ -1,10 +1,11 @@
 /**
- * RSS digest items (2026-12 audit, item 7): links that exist, the hour the
- * update was written, no empty "No new dated events…" items. Fixtures are the
- * real yemen-conflict digests of 2026-12-16/18.
+ * The items of the news feeds: one per event, with a guid that never moves
+ * (24 Dec 2026), and the digests that tell what no event does, without the
+ * empty "No new dated events…" ones. Fixtures are the real yemen-conflict
+ * digests of 2026-12-16/18.
  */
-import { describe, it, expect, vi } from 'vitest';
-import { digestEvent, digestFeedItems, digestPubDate, isHollowDigest, type KnownEvent } from '../src/lib/rss-digests';
+import { afterAll, beforeAll, describe, it, expect, vi } from 'vitest';
+import { breakingFeedItems, digestPubDate, eventPubDate, isHollowDigest, topicFeedItems } from '../src/lib/rss-digests';
 import type { TimelineEra } from '../src/lib/schemas';
 
 const SITE = new URL('https://watchboard.dev');
@@ -36,18 +37,53 @@ const TIMELINE = [{
 }] as unknown as TimelineEra[];
 
 describe('rss-digests', () => {
-  it('links the event the digest is about, not the first id it recorded', () => {
-    const [item] = digestFeedItems('yemen-conflict', [BEDOUIN], TIMELINE, '/', SITE);
-    expect(item.link).toBe('/yemen-conflict/events/2026-12-16-houthi-media-bedouin-tents-attack-13-killed-dec-16/');
-    expect(item.link).not.toContain('#digest-');
-    // The old item URL stays the guid, so readers do not show the item again.
-    expect(item.customData).toContain('<guid isPermaLink="false">https://watchboard.dev/yemen-conflict/#digest-2026-12-18</guid>');
+  const NOW = new Date('2026-12-18T12:00:00Z');
+  const feed = (digests: never[] | unknown[], timeline = TIMELINE) => topicFeedItems('yemen-conflict', digests as never, timeline, '/', SITE, { now: NOW });
+  const guid = (i: { customData: string }) => i.customData.match(/<guid isPermaLink="false">([^<]+)</)![1];
+
+  it('every event of the topic is an item, linked to its page, whatever the digests kept', () => {
+    const items = feed([BEDOUIN]);
+    expect(items.map((i) => i.link)).toEqual([
+      '/yemen-conflict/events/2026-12-16-saudi-intercepts-houthi-cruise-missile-riyadh-dec-16/',
+      '/yemen-conflict/events/2026-12-16-houthi-media-bedouin-tents-attack-13-killed-dec-16/',
+    ]);
   });
 
-  it('links the dashboard when the digest names no known event', () => {
-    const items = digestFeedItems('yemen-conflict', [{ ...BEDOUIN, eventIds: ['renamed-since'] }, NIGHTLY], TIMELINE, '/', SITE);
-    expect(items.map((i) => i.link)).toEqual(['/yemen-conflict/', '/yemen-conflict/']);
-    expect(items.map((i) => i.customData.match(/#digest-[\d-]+/)![0])).toEqual(['#digest-2026-12-18', '#digest-2026-12-15']);
+  it('the guid of a story does not move when another one arrives or its date is corrected', () => {
+    const before = feed([]).map(guid);
+    const more = structuredClone(TIMELINE);
+    more[0].events[0].year = 'Dec 17, 2026';
+    more[0].events.unshift({ ...more[0].events[0], id: 'new-one', title: 'New one', year: 'Dec 18, 2026' });
+    const after = feed([], more).map(guid);
+    expect(after).toHaveLength(3);
+    expect(after).toEqual(expect.arrayContaining(before));
+    expect(before[0]).toBe('https://watchboard.dev/yemen-conflict/#event-saudi-intercepts-houthi-cruise-missile-riyadh-dec-16');
+  });
+
+  it('a digest is an item only for what no event tells, and never says "Breaking:"', () => {
+    const items = feed([BEDOUIN, NIGHTLY, { ...NIGHTLY, date: '2026-12-26', title: 'Breaking: rial falls', provenance: { ...HOLLOW.provenance, generatedAt: '2026-12-26T14:18:26Z' } }]);
+    expect(items.filter((i) => i.link === '/yemen-conflict/').map((i) => [i.title, guid(i).split('#')[1]])).toEqual([
+      ['rial falls', 'digest-2026-12-26T14:18:26Z'],
+      ['Yemen Conflict Update — Dec 15, 2026', 'digest-2026-12-15'],
+    ]);
+  });
+
+  it('says so when an event is unverified', () => {
+    const t = structuredClone(TIMELINE);
+    Object.assign(t[0].events[1], { status: 'unverified', detail: 'Thirteen killed.' });
+    expect(feed([], t).map((i) => i.description.startsWith('Unverified:'))).toEqual([false, true]);
+  });
+
+  it('the urgent feed keeps the events of every update of the day, not the last one', () => {
+    const digest = { ...BEDOUIN, eventIds: ['houthi-media-bedouin-tents-attack-13-killed-dec-16'], dayEventIds: BEDOUIN.eventIds };
+    const items = breakingFeedItems('yemen-conflict', [digest], TIMELINE, '/', SITE);
+    expect(items).toHaveLength(2);
+    expect(items.every((i) => i.customData.endsWith('<category>breaking</category>'))).toBe(true);
+  });
+
+  it('an event is dated when it was filed, if that is known', () => {
+    expect(eventPubDate({ resolvedDate: '2026-12-16', lastUpdated: '2026-12-18T02:45:41Z' }).toISOString()).toBe('2026-12-18T02:45:41.000Z');
+    expect(eventPubDate({ resolvedDate: '1916-07-01', lastUpdated: '2026-12-18' }).toISOString()).toBe('1916-07-01T00:00:00.000Z');
   });
 
   it('dates an item by generatedAt, not midnight', () => {
@@ -57,43 +93,34 @@ describe('rss-digests', () => {
     expect(digestPubDate({ ...BEDOUIN, provenance: { ...BEDOUIN.provenance, generatedAt: '2026-12-20T09:00:00Z' } }).toISOString()).toBe('2026-12-18T00:00:00.000Z');
   });
 
-  it('leaves out "No new dated events…" digests, keeping the numbering of the old links', () => {
+  it('leaves out "No new dated events…" digests', () => {
     expect(isHollowDigest(HOLLOW)).toBe(true);
     expect(isHollowDigest(NIGHTLY)).toBe(false);
     expect(isHollowDigest(BEDOUIN)).toBe(false);
-    const twoOnADay = [{ ...HOLLOW, date: '2026-12-18' }, BEDOUIN];
-    const items = digestFeedItems('yemen-conflict', twoOnADay, TIMELINE, '/', SITE);
-    expect(items).toHaveLength(1);
-    expect(items[0].customData).toContain('#digest-2026-12-18-2<');
-  });
-
-  it('picks no event among several when the summary matches none clearly', () => {
-    const events = new Map<string, KnownEvent>([
-      ['a', { id: 'a', title: 'Strike on port', resolvedDate: '2026-12-16' }],
-      ['b', { id: 'b', title: 'Strike on depot', resolvedDate: '2026-12-16' }],
-    ]);
-    expect(digestEvent({ date: '2026-12-16', summary: 'Fighting continued.', eventIds: ['a', 'b'] }, events)).toBeNull();
-    expect(digestEvent({ date: '2026-12-16', summary: 'x', eventIds: ['b'] }, events)?.id).toBe('b');
+    expect(feed([HOLLOW], []).length).toBe(0);
   });
 });
 
-vi.mock('../src/lib/tracker-registry', () => ({ loadAllTrackers: () => [{ slug: 'yemen-conflict', name: 'Yemen Conflict Tracker', status: 'active' }] }));
+vi.mock('../src/lib/tracker-registry', () => ({ loadAllTrackers: () => [{ slug: 'yemen-conflict', name: 'Yemen Conflict Tracker', shortName: 'Yemen', status: 'active' }] }));
 vi.mock('../src/lib/data', () => ({ loadTrackerData: () => ({ digests: [BEDOUIN, HOLLOW, NIGHTLY], timeline: TIMELINE }) }));
 
 describe('the feeds use it', () => {
+  beforeAll(() => { vi.useFakeTimers({ now: new Date('2026-12-18T12:00:00Z') }); });
+  afterAll(() => { vi.useRealTimers(); });
+
   const xmlOf = async (mod: { GET: unknown }, props: unknown = {}) =>
     (await (await (mod.GET as (c: unknown) => Promise<Response>)({ site: SITE, props })).text());
 
   it.each([
     ['/rss.xml', () => import('../src/pages/rss.xml'), {}],
-    ['/[tracker]/rss.xml', () => import('../src/pages/[tracker]/rss.xml'), { config: { slug: 'yemen-conflict', name: 'Yemen Conflict Tracker' } }],
+    ['/[tracker]/rss.xml', () => import('../src/pages/[tracker]/rss.xml'), { config: { slug: 'yemen-conflict', name: 'Yemen Conflict Tracker', shortName: 'Yemen' } }],
     ['/rss/breaking.xml', () => import('../src/pages/rss/breaking.xml'), {}],
-  ])('%s: no #digest- link, no hollow item, real hour', async (_name, load, props) => {
+  ])('%s: no #digest- link, no hollow item, no jargon', async (_name, load, props) => {
     const xml = await xmlOf(await load(), props);
     expect(xml).not.toMatch(/<link>[^<]*#digest-/);
     expect(xml).not.toContain('No new dated events');
     expect(xml).toContain('<link>https://watchboard.dev/yemen-conflict/events/2026-12-16-houthi-media-bedouin-tents-attack-13-killed-dec-16/</link>');
-    expect(xml).toContain('<pubDate>Fri, 18 Dec 2026 02:46:09 GMT</pubDate>');
+    expect(xml).not.toMatch(/Breaking:|Intelligence Dashboard/i);
     expect([...xml.matchAll(/<guid[^>]*>/g)].every((m) => m[0] === '<guid isPermaLink="false">')).toBe(true);
   });
 });

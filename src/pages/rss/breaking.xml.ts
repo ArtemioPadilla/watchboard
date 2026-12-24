@@ -3,13 +3,13 @@ import type { APIContext } from 'astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import type { FeedMeta } from '../../lib/feed-registry';
-import { disclosureLine, withDisclosure } from '../../lib/ai-disclosure';
-import { digestFeedItems } from '../../lib/rss-digests';
+import { disclosureLine } from '../../lib/ai-disclosure';
+import { breakingFeedItems, type FeedItem } from '../../lib/rss-digests';
 
 export const feedMeta: FeedMeta = {
   title: 'Breaking news',
-  description: 'Only digest entries flagged as breaking by the heavy-scan AI triage pipeline.',
-  cadence: 'every 6h (heavy scan cron)',
+  description: 'The events that went into the topics as urgent news, minutes to hours after they were reported.',
+  cadence: 'several times a day',
   category: 'breaking',
   path: 'rss/breaking.xml',
 };
@@ -19,23 +19,11 @@ export async function GET(context: APIContext) {
   const base = import.meta.env.BASE_URL || '/';
   const basePath = base.endsWith('/') ? base : `${base}/`;
 
-  // Collect breaking digest entries from all trackers
-  const items: { title: string; pubDate: Date; description: string; link: string; customData: string }[] = [];
-
+  const items: FeedItem[] = [];
   for (const tracker of trackers) {
     try {
       const data = loadTrackerData(tracker.slug, tracker.eraLabel);
-      const breaking = digestFeedItems(tracker.slug, data.digests, data.timeline ?? [], basePath, context.site!, (d) => d.source === 'breaking');
-      for (const item of breaking) {
-        items.push({
-          title: item.title,
-          pubDate: item.pubDate,
-          // E6-01: every AI-written item carries the label line.
-          description: withDisclosure(item.digest.summary),
-          link: item.link,
-          customData: item.customData.replace(/<category>[^<]*<\/category>/, '<category>breaking</category>'),
-        });
-      }
+      items.push(...breakingFeedItems(tracker.slug, data.digests, data.timeline ?? [], basePath, context.site!));
     } catch {
       // Tracker may not have data or digests yet
     }
@@ -45,10 +33,10 @@ export async function GET(context: APIContext) {
   items.sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 
   return rss({
-    title: 'Watchboard — Breaking News',
-    description: `Breaking news updates across all Watchboard trackers. ${disclosureLine()}`,
+    title: 'Watchboard — urgent news',
+    description: `Urgent news in every topic. ${disclosureLine()}`,
     site: context.site!,
-    items: items.slice(0, 50),
+    items: items.slice(0, 100),
     customData: '<language>en-us</language>',
   });
 }

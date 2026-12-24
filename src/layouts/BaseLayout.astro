@@ -52,7 +52,9 @@ const documentTitle = brandTitle(title);
 const desc = description || 'Verifiable context after the alert: multi-topic trackers with AI-written summaries from cited sources and a reliability tier on every source.';
 const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://github.com/ArtemioPadilla/watchboard';
 const ogImageUrl = ogImage ?? (trackerSlug
-  ? `${siteUrl}${basePath}og/${trackerSlug}.png`
+  // The day in the address: Telegram and others keep the picture of an address
+  // for weeks ("DAY 164" under an alert of day 177, 24 Dec 2026).
+  ? `${siteUrl}${basePath}og/${trackerSlug}.png?v=${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`
   : `${siteUrl}${basePath}og-card.png`);
 
 ---

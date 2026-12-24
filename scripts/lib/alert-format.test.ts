@@ -290,7 +290,7 @@ describe('formatTelegramAlert: headline first, context, tracker, honesty line la
 
       <i>Automated alert, not yet verified · Reuters (tier 2) · <a href="https://bsky.app/profile/reuters.com/post/3abc">source</a></i>"
     `);
-    expect(m.previewUrl).toBe('https://watchboard.dev/iran-conflict/?utm_source=telegram&utm_medium=alert');
+    expect(m.previewUrl).toMatch(/^https:\/\/watchboard\.dev\/iran-conflict\/\?utm_source=telegram&utm_medium=alert&v=\d{8}$/);
   });
 
   it('aggregator, corroborated, Spanish headline: Spanish all round, the /es/ tracker page (Spanish channel only)', () => {
@@ -302,7 +302,7 @@ describe('formatTelegramAlert: headline first, context, tracker, honesty line la
 
       <i>Alerta automática, sin verificar · El Universal vía Google News (tier 2) · 2 fuentes · <a href="https://news.google.com/rss/articles/CBMiabc?oc=5">fuente</a></i>"
     `);
-    expect(m.previewUrl).toBe('https://watchboard.dev/es/sheinbaum-presidency/?utm_source=telegram_es&utm_medium=alert');
+    expect(m.previewUrl).toMatch(/^https:\/\/watchboard\.dev\/es\/sheinbaum-presidency\/\?utm_source=telegram_es&utm_medium=alert&v=\d{8}$/);
   });
 
   it('a Spanish context line is Spanish (KPI from a served Spanish translation)', () => {

@@ -1,0 +1,61 @@
+name: Delete own posts
+
+# Deletes posts of our own channels that were wrong, by URL (Bluesky, English
+# and Spanish accounts; Telegram, both channels). Only ours: the script checks
+# the account of each URL against the session or the chat before deleting
+# (scripts/lib/channel-upkeep.ts). A deletion cannot be undone, so it is a
+# dry run unless dry_run is unticked: read its table first.
+#
+# Manual dispatch only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Post URLs, apart by spaces (https://bsky.app/profile/…/post/… or https://t.me/<channel>/<id>)'
+        required: true
+        type: string
+      dry_run:
+        description: 'Dry run: say what would be deleted, delete nothing'
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: delete-posts
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Delete the posts
+        env:
+          POST_URLS: ${{ inputs.urls }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          # Read only to refuse it.
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+        run: |
+          if [ "$DRY_RUN" = "false" ]; then
+            npx tsx scripts/delete-own-posts.ts
+          else
+            npx tsx scripts/delete-own-posts.ts --dry-run
+          fi

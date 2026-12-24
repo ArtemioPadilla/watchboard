@@ -619,7 +619,11 @@ const escAttr = (s: string) => escHtml(s).replace(/"/g, '&quot;');
 export interface TelegramAlertMessage {
   /** HTML (parse_mode "HTML"): every piece of outside text is escaped. */
   html: string;
-  /** Link preview: the tracker page, so the preview shows its card. */
+  /**
+   * Link preview: the tracker page, so the preview shows its card, with the
+   * day in the address, because Telegram keeps the preview of an address: the
+   * alerts of 24 Dec 2026 showed cards weeks old.
+   */
   previewUrl: string;
 }
 
@@ -646,7 +650,7 @@ export function formatTelegramAlert(a: AlertInput): TelegramAlertMessage {
     const style = l[0]?.style;
     return style && l.every((s) => s.style === style) ? `<${style}>${inner}</${style}>` : inner;
   }).join('\n');
-  return { html, previewUrl: link };
+  return { html, previewUrl: `${link}&v=${(a.now ?? new Date()).toISOString().slice(0, 10).replace(/-/g, '')}` };
 }
 
 export interface BskyLinkFacet {

@@ -440,6 +440,8 @@ export const DigestEntrySchema = z.object({
   provenance: ProvenanceSchema.optional(),
   /** Events the update wrote (breaking digests since 2026-12); the Telegram post links the first one's page. */
   eventIds: z.array(z.string()).optional(),
+  /** Every event the breaking updates of the same day wrote: this digest replaced theirs (rss/breaking.xml). */
+  dayEventIds: z.array(z.string()).optional(),
   /** One-sentence Spanish summary of a breaking digest, for the Spanish Telegram channel (2026-12-15). */
   summaryEs: z.string().optional(),
 });
