@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareRows, deathsOf, displacedOf, eventsPerWeek, topicSpan, yearOf, type ComparedTopic, type TopicFacts } from './topic-facts';
+import { compareRows, deathsOf, displacedOf, eventsPerWeek, topicSpan, type ComparedTopic, type TopicFacts } from './topic-facts';
 
 const facts = (more: Partial<TopicFacts> = {}): TopicFacts => ({ perWeek: 3.5, events: 1200, newest: { title: { text: 'A strike', es: 'Un ataque' }, day: '2026-12-23' }, ...more });
 const deaths = { value: { text: '4,386' }, label: { text: 'Killed in Lebanon', es: 'Muertos en Líbano' }, day: '2026-10-15' };
@@ -28,9 +28,8 @@ describe('compareRows', () => {
 
 describe('the dates of a topic', () => {
   it('say the year as people do', () => {
-    expect(yearOf('0882-01-01', 'es')).toBe('882');
-    expect(yearOf('-2070-01-01', 'en')).toBe('2,070 BC');
     expect(topicSpan({ startDate: '0882-01-01' }, 'es')).toBe('desde 882');
+    expect(topicSpan({ startDate: '-2070-01-01' }, 'es')).toBe('desde 2070 a. C.');
     expect(topicSpan({ startDate: '2026-03-02' }, 'en')).toBe('since Mar 2, 2026');
     expect(topicSpan({ startDate: '1914-07-28', endDate: '1918-11-11' }, 'en')).toBe('1914–1918');
   });

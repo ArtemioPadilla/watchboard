@@ -21,7 +21,6 @@ import ComparePanel from './ComparePanel';
 import AlertsPanel from './AlertsPanel';
 import GroupPanel, { type TopicGroup } from './GroupPanel';
 import { useAlerts } from '../shared/useAlerts';
-import { alertRows } from '../../../lib/alert-rows';
 import DossierPanel from '../shared/DossierPanel';
 import { useDossier } from '../shared/useDossier';
 import AreaChips from '../shared/AreaChips';
@@ -204,7 +203,7 @@ function CommandCenterInner({
     setRadioLayerStatus('idle');
     setRadioRetry(n => n + 1);
   }, []);
-  const alertCount = useMemo(() => alertRows(alertsFeed.entries).length, [alertsFeed.entries]);
+  const alertCount = alertsFeed.entries.length;
   const criticalCount = alertsFeed.entries.filter(e => e.severity === 'critical').length;
   // Always false on the first render: the server has no viewport and renders
   // the desktop tree, so reading window.innerWidth here made the phone's first

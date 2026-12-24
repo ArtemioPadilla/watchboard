@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { safeHref, type AlertEntry } from '../../../lib/alerts-file';
-import { alertRows } from '../../../lib/alert-rows';
 import { SEVERITY_COLORS, SEVERITY_ORDER, type AlertSeverity } from '../../../lib/alert-severity';
-import { t, tf } from '../../../i18n/translations';
+import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 
 export type AlertFilter = 'all' | 'critical' | 'new_tracker' | 'quakes';
@@ -82,11 +81,11 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
 
   const visible = useMemo(() => {
     if (filter === 'quakes') return [];
-    return alertRows(entries.filter(e => {
+    return entries.filter(e => {
       if (filter === 'critical') return e.severity === 'critical';
       if (filter === 'new_tracker') return e.decision === 'new_tracker';
       return true;
-    }));
+    });
   }, [entries, filter]);
 
   const filters: { id: AlertFilter; label: string; count: number }[] = [
@@ -159,7 +158,6 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
                       e.tracker ? topicName?.(e.tracker) : t('alerts.newTracker', locale),
                       e.source.replace(/^bsky:/, '@') + (e.sourceTier ? ` · T${e.sourceTier}` : ''),
                       seenAgo(timeAgo(e.timestamp, now, locale), locale),
-                      e.repeats > 0 && tf('alerts.repeats', locale, { n: e.repeats }),
                     ].filter(Boolean).join(' · ')}
                   </span>
                 </button>

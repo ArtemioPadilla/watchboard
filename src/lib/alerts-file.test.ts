@@ -56,6 +56,18 @@ describe('buildAlertsFile', () => {
     expect(f.entries[0].decision).toBe('new_tracker');
   });
 
+  it('gives the headline of a post: no link, entities, opening emoji or the rest of its text', () => {
+    const title = (post: string): string => {
+      const e = entry({});
+      e.candidate.title = post;
+      return buildAlertsFile([e], NOW).entries[0].title;
+    };
+    expect(title('Israeli strike kills two in Gaza https://aje.news/nxnboj')).toBe('Israeli strike kills two in Gaza');
+    expect(title('⚡️Russian attacks kill 14 across Ukraine.\n\nThe casualties came amid a broad…')).toBe('Russian attacks kill 14 across Ukraine.');
+    expect(title('IDF chief &#x27;ashamed&#x27; of failure')).toBe("IDF chief 'ashamed' of failure");
+    expect(title('¿Qué pasó en Gaza?')).toBe('¿Qué pasó en Gaza?');
+  });
+
   it('caps at ALERTS_MAX_ENTRIES dropping the oldest and dedupes by url', () => {
     const many = Array.from({ length: ALERTS_MAX_ENTRIES + 15 }, (_, i) => entry({ hoursAgo: i * 0.5, url: `https://x/${i}` }));
     many.push(entry({ hoursAgo: 0.1, url: 'https://x/0' })); // duplicate of the newest url

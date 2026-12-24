@@ -90,13 +90,19 @@ function sameNews(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
   return shared >= 4 && shared / (a.size + b.size - shared) >= 0.6;
 }
 
+/** A post's own headline: its first paragraph, without the emoji it opens with. */
+function headlineOf(post: string): string {
+  const first = post.trim().split(/\n\s*\n/)[0];
+  return cleanHeadline(first).replace(/^[^\p{L}\p{N}"'“‘«¿¡(]+/u, '') || post.trim();
+}
+
 export function toAlertEntry(e: TriageLogEntry & { geo?: AlertEntry['geo'] }): AlertEntry {
   const c = e.candidate as TriageLogEntry['candidate'] & { geo?: AlertEntry['geo'] };
   return {
     id: alertId(e),
     timestamp: e.timestamp,
     tracker: c.matchedTracker,
-    title: cleanHeadline(c.title),
+    title: headlineOf(c.title),
     url: c.url,
     source: c.source,
     sourceTier: c.sourceTier ?? null,

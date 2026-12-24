@@ -5,6 +5,7 @@
  * topic's figures beside empty cells, because no two topics share a KPI.
  * Pure: topic-card-node.ts reads the files, ComparePanel.tsx draws the rows.
  */
+import { yearLabel } from './chapters';
 import { t, tf, formatShortDate, type Locale, type TranslationKey } from '../i18n/translations';
 
 /** A text of the English data, and in Spanish when there is a translation. */
@@ -49,17 +50,11 @@ export function eventsPerWeek(days: readonly string[], now: number): number {
 /** Numbers as each page writes them: 1,234.5 in Mexican Spanish. */
 const NUMBERS: Record<Locale, string> = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' };
 
-/** The year a date of ours begins with: "0882-01-01" is 882 and "-2070-01-01" is 2070 BC. */
-export function yearOf(date: string, locale: Locale): string {
-  const [, bce, year] = /^(-?)0*(\d+)-/.exec(date) ?? ['', '', date.slice(0, 4)];
-  return bce ? tf('time.bce', locale, { n: Number(year).toLocaleString(NUMBERS[locale]) }) : year;
-}
-
 /** "since 882", "since Mar 1, 2026", "1914–1918". */
 export function topicSpan(topic: { startDate: string; endDate?: string }, locale: Locale): string {
-  const from = yearOf(topic.startDate, locale);
+  const from = yearLabel(topic.startDate, locale);
   if (topic.endDate) {
-    const to = yearOf(topic.endDate, locale);
+    const to = yearLabel(topic.endDate, locale);
     return from === to ? from : `${from}–${to}`;
   }
   return tf('compare.since', locale, { date: /^20\d\d-/.test(topic.startDate) ? formatShortDate(topic.startDate.slice(0, 10), locale) : from });
