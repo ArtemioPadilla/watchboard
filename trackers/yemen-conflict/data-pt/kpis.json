@@ -8,7 +8,7 @@
     "contested": true,
     "contestNote": "Cerca de 60% atribuídas a causas indiretas (fome, doenças, falta de assistência médica); a coalizão liderada pela Arábia Saudita contesta a metodologia de causas indiretas. A contagem mais restrita de violência direta da ACLED registrou separadamente mais de 70.000 mortes diretas. O número é anterior à escalada de 2026.",
     "trend": "up",
-    "lastUpdated": "2026-08-14T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "marib-hadramout-troops-killed-aug6",
@@ -20,7 +20,7 @@
     "contestNote": "O governo confirmou 30 mortos e 50 feridos; uma fonte militar não identificada disse à AFP que o total pode chegar a 58; os houthis afirmam 45 mortos. O episódio isolado mais mortal do conflito em anos.",
     "delta": "+30",
     "trend": "up",
-    "lastUpdated": "2026-08-07T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "tihamah-shipping-deaths",
@@ -32,7 +32,7 @@
     "delta": "+6",
     "deltaNote": "4 tripulantes (3 paquistaneses, 1 indonésio) e 2 socorristas da guarda costeira iemenita mortos no cargueiro Tihamah. Primeiro ataque houthi fatal contra a navegação desde o início da guerra do Irã em 28 de fev.",
     "trend": "up",
-    "lastUpdated": "2026-08-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "najran-civilians-wounded",
@@ -43,7 +43,7 @@
     "contested": false,
     "deltaNote": "7 sauditas (incluindo uma criança de 4 anos com queimaduras de segundo grau), 1 iemenita, 2 egípcios, 1 paquistanês. O maior número de civis atingidos dentro da Arábia Saudita em mais de quatro anos.",
     "trend": "stable",
-    "lastUpdated": "2026-08-08T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "yemen-humanitarian-need",
@@ -54,23 +54,23 @@
     "contested": false,
     "deltaNote": "Inclui 5,2 milhões de deslocados internos, 329.000 migrantes e 63.000 refugiados/solicitantes de asilo. O apelo de 2026 está 23,5% financiado (US$ 508,1 milhões de US$ 2,16 bi em 6 de dez., segundo a OCHA via Al Jazeera).",
     "trend": "up",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "brent-crude-price",
     "label": "Preço do petróleo Brent",
-    "value": "$89.70/bbl",
+    "value": "$90.57/bbl",
     "color": "amber",
-    "source": "Nation Thailand (Brent settle), Dec 9, 2026",
+    "source": "Nation Thailand (Brent, early Asian trading), Dec 21, 2026",
     "contested": false,
-    "delta": "-1.05",
-    "deltaNote": "Fechou a US$ 89,70 em 9 de dez., a mínima de duas semanas, com a alta de 2,4 milhões de barris nos estoques de petróleo dos EUA e o fortalecimento do dólar; o Brent havia subido 1% para US$ 90,75 em 8 de dez. após um drone atingir uma instalação de gás em Khamis Mushait.",
-    "trend": "down",
-    "lastUpdated": "2026-12-12",
+    "delta": "+7.40",
+    "deltaNote": "Subiu 0,6% para US$ 90,57 em 21 de dez. no início da sessão asiática, após ganho de 6,2% na semana anterior; acima do fechamento de US$ 83,17 de 15 de dez. Não é preço de liquidação.",
+    "trend": "up",
+    "lastUpdated": "2026-12-23",
     "deltaDetail": {
-      "value": -1.05,
-      "direction": "down",
-      "period": "24h"
+      "value": 7.4,
+      "direction": "up",
+      "period": "since Dec 15"
     }
   },
   {
@@ -93,7 +93,8 @@
     "contested": true,
     "contestNote": "Primeiro reconhecimento público do governo Trump de danos significativos a civis causados por operações dos EUA. O Pentágono concluiu que 3 ataques de abril de 2025 'provavelmente' causaram danos a civis, mas negou pagamentos de condolências; outros 15 incidentes continuam sob investigação.",
     "trend": "stable",
-    "lastUpdated": "2026-08-11T00:00:00.000Z"
+    "lastUpdated": "2026-08-11T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "yemen-food-insecurity",
@@ -104,7 +105,7 @@
     "contested": false,
     "deltaNote": "Citado junto de um alerta de que o Iêmen corre o risco de voltar a um conflito em grande escala; distinto do número mais amplo, de mais de 22 milhões, para a necessidade humanitária total.",
     "trend": "up",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-20",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
@@ -126,19 +127,19 @@
   {
     "id": "jazan-refinery-strikes-count",
     "label": "Ataques houthis à refinaria de Jazan desde 27 de jul.",
-    "value": "3 confirmed",
+    "value": "4 confirmed",
     "color": "amber",
-    "source": "Al Jazeera / Bloomberg / NBC News",
+    "source": "Al Jazeera (Nov 26, 2026) / Bloomberg / NBC News",
     "contested": false,
     "delta": "+1",
     "deltaDetail": {
       "value": 1,
       "direction": "up",
-      "period": "since Aug 14"
+      "period": "since Sep 8"
     },
-    "deltaNote": "Os ataques de 27 de jul., 9 de ago. e 8 de set. de 2026 foram todos confirmados pelas autoridades sauditas; a refinaria foi desligada novamente após o ataque em massa de 8 de set.",
+    "deltaNote": "Ataques de 27 de jul., 9 de ago., 8 de set. e 26 de nov. de 2026 confirmados pelas autoridades sauditas; o projétil de 26 de nov. matou um trabalhador e interrompeu algumas operações.",
     "trend": "up",
-    "lastUpdated": "2026-09-08T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "yemen-flareup-casualties-who",
@@ -165,7 +166,7 @@
     },
     "deltaNote": "73 feridos no ataque em massa de 8 de set. contra Abha, Khamis Mushait, Jazan e Najran; mais 13 feridos nos ataques de 14-15 de set. contra Khamis Mushait, Abha e Taif.",
     "trend": "up",
-    "lastUpdated": "2026-09-15T00:00:00.000Z"
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "yemen-displaced-since-sep1",

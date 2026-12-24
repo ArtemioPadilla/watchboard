@@ -1,0 +1,104 @@
+[
+  {
+    "id": "gdp-total",
+    "label": "PIB (2º tri. de 2026: +4,3% a/a)",
+    "value": "$18.8T+",
+    "color": "blue",
+    "source": "National Bureau of Statistics China",
+    "contested": true,
+    "delta": "+4.3%",
+    "deltaNote": "O crescimento do 2º trimestre de 2026 desacelerou bruscamente de 5,0% no 1º para 4,3% — a leitura trimestral mais fraca desde o 4º trimestre de 2022 e abaixo da previsão de consenso de 4,5%. O crescimento do 1º semestre de 2026 está em 4,7%, ainda dentro da faixa-meta anual de 4,5-5% de Pequim. A fraqueza do setor imobiliário e o desabamento do investimento em ativos fixos pesaram na leitura, apesar de um salto de 17,6% nas exportações no 1º semestre.",
+    "trend": "down",
+    "lastUpdated": "2026-08-10"
+  },
+  {
+    "id": "military-budget",
+    "label": "Orçamento militar (2026)",
+    "value": "$281B",
+    "color": "red",
+    "source": "Chinese Government NPC / US DoD",
+    "contested": true,
+    "contestNote": "Oficial: ¥ 1,94 trilhão (orçamento do NPC de 2026, +7%); o DoD dos EUA estima o gasto real 32-63% maior (cerca de US$ 370-460 bi). 11º ano consecutivo de crescimento de um dígito.",
+    "delta": "+7.0%",
+    "trend": "up",
+    "lastUpdated": "2026-05-25"
+  },
+  {
+    "id": "trade-surplus",
+    "label": "Superávit comercial (2024)",
+    "value": "$992B",
+    "color": "green",
+    "source": "China General Administration of Customs",
+    "contested": false,
+    "delta": "+20.5%",
+    "deltaNote": "Recorde; alta ante US$ 823 bi em 2023",
+    "trend": "up",
+    "lastUpdated": "2026-04-25",
+    "static": true
+  },
+  {
+    "id": "bri-countries",
+    "label": "Parceiros da Nova Rota da Seda",
+    "value": "150+",
+    "color": "amber",
+    "source": "Green Finance & Development Center",
+    "contested": false,
+    "delta": "+5",
+    "deltaNote": "Países que assinaram acordos da BRI desde o lançamento, em 2013",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "nuclear-warheads",
+    "label": "Ogivas nucleares (est.)",
+    "value": "~500",
+    "color": "red",
+    "source": "SIPRI Yearbook 2024",
+    "contested": true,
+    "contestNote": "O Pentágono projeta que a China chegue a 1.500 ogivas até 2035; a expansão nuclear mais rápida do mundo",
+    "delta": "+100",
+    "deltaNote": "Taxa anual aproximada de acréscimo desde 2023",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "youth-unemployment",
+    "label": "Desemprego juvenil (16-24)",
+    "value": "17.6%",
+    "color": "amber",
+    "source": "National Bureau of Statistics China",
+    "contested": true,
+    "contestNote": "O NBS suspendeu a divulgação no pico de 21,3% (jul. de 2023); retomou com metodologia revisada em jan. de 2024",
+    "delta": "-3.7%",
+    "deltaNote": "Queda em relação ao pico de 21,3% em julho de 2023",
+    "trend": "down",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "forex-reserves",
+    "label": "Reservas cambiais",
+    "value": "$3.38T",
+    "color": "green",
+    "source": "SAFE via Xinhua, Dec 8, 2026",
+    "contested": false,
+    "deltaNote": "As maiores reservas cambiais do mundo",
+    "trend": "stable",
+    "lastUpdated": "2026-12-19",
+    "delta": "-0.62%",
+    "deltaDetail": {
+      "value": -21,
+      "direction": "down",
+      "period": "since Oct 2026 (USD B)"
+    }
+  },
+  {
+    "id": "years-of-civilization",
+    "label": "Anos de história registrada",
+    "value": "~4,000",
+    "color": "blue",
+    "source": "Archaeological consensus",
+    "contested": true,
+    "contestNote": "A Dinastia Xia (cerca de 2070 a.C.) é debatida; a Dinastia Shang (c. 1600 a.C.) é confirmada por ossos oraculares",
+    "lastUpdated": "2026-04-25"
+  }
+]

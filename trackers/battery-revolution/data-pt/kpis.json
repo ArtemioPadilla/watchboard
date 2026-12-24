@@ -9,19 +9,21 @@
     "delta": "+20% YoY",
     "deltaNote": "As instalações globais de baterias de EVs chegaram a 608,5 GWh no 1º sem. de 2026, alta de 20% a/a. A CATL liderou com 242,7 GWh (39,9% de participação), ampliando a liderança mesmo com os fabricantes chineses, como grupo, enfrentando concorrência não chinesa cada vez mais intensa — a participação global da CATL em ESS (armazenamento de rede) ficou em 27,1% no 1º sem. de 2026, quando os mercados de armazenamento fora da China superaram a China em volume instalado pela primeira vez.",
     "trend": "up",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "static": true
   },
   {
     "id": "battery-pack-price-2025",
     "label": "Preço médio do pacote de baterias",
-    "value": "$108/kWh",
-    "color": "green",
-    "source": "BloombergNEF Battery Price Survey 2025 (Dec 2025)",
+    "value": "$117/kWh",
+    "color": "amber",
+    "source": "BloombergNEF Battery Price Survey 2026 (via electrive, Dec 7, 2026)",
     "contested": false,
-    "delta": "-8% from $118/kWh (2024)",
-    "deltaNote": "Média global de fim de 2025 da BNEF para todos os tipos de pacote; pacotes específicos para BEV a ~US$ 99/kWh; pacotes de armazenamento de rede a partir de US$ 70/kWh. A alta dos preços de metais no 2º sem. de 2025 moderou a queda em relação a projeções anteriores.",
-    "trend": "down",
-    "lastUpdated": "2026-05-14"
+    "delta": "+5% real vs 2025",
+    "deltaDetail": { "value": 5, "direction": "up", "period": "since 2025" },
+    "deltaNote": "Pesquisa de 2026 da BNEF: o preço médio global ponderado por volume dos pacotes subiu 5% em termos reais, apenas a segunda alta anual desde 2010. Racks de armazenamento estacionário +23%, para US$ 89/kWh; pacotes para VE +2%, para US$ 104/kWh; pacotes LFP a US$ 88/kWh; China US$ 88, América do Norte US$ 145 (+16%), Europa US$ 130 (-4%). A BNEF espera queda em 2027.",
+    "trend": "up",
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "china-battery-market-share",
@@ -33,7 +35,8 @@
     "delta": "Broadly steady vs. 40.2% (Jan–May 2026)",
     "deltaNote": "A CATL deteve 39,9% do mercado global de baterias de EVs no 1º sem. de 2026, com 242,7 GWh instalados, de 608,5 GWh instalados no mundo (+20% a/a). A CATL informou separadamente ter despachado 125,0 GWh ao mercado de armazenamento de rede (ESS) no 1º sem. de 2026 (+81% a/a), elevando sua participação em ESS a 27,1%, enquanto os mercados de ESS fora da China superaram a China em volume instalado pela primeira vez.",
     "trend": "stable",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "static": true
   },
   {
     "id": "lithium-carbonate-price",

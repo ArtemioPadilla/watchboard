@@ -1,0 +1,175 @@
+[
+  {
+    "id": "confirmed-deaths",
+    "label": "Mortes confirmadas",
+    "value": "24",
+    "color": "red",
+    "source": "Government/Defensoría del Pueblo tallies (as of Jul 9, 2026)",
+    "contested": true,
+    "contestNote": "Fontes sindicais e independentes contestam quantas mortes são diretamente atribuíveis à escassez hospitalar causada pelo bloqueio (cerca de 14 do total) em comparação com outras causas.",
+    "trend": "stable",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "state-of-emergency-status",
+    "label": "Estado de emergência",
+    "value": "Decree 5707: 90-day extension approved by ALP, 100-58 (Sep 16-17)",
+    "color": "red",
+    "source": "Plurinational Legislative Assembly / Infobae, Sep 17, 2026",
+    "contested": true,
+    "contestNote": "COB e FENCOMIN rejeitam a prorrogação como juridicamente injustificada, já que não há bloqueios ativos, e cada uma anunciou assembleias nacionais (sem data) para planejar uma resposta; a CSUTCB, alinhada a Morales, declarou separadamente \"mobilização permanente\" antes de sua própria assembleia de 26 de set.; o governo cita o risco de nova mobilização em cerca de 20 pontos de conflito em 8 departamentos.",
+    "trend": "up",
+    "lastUpdated": "2026-09-18T18:00:00.000Z",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Sep 16"
+    },
+    "deltaNote": "A sessão da Assembleia Legislativa, convocada pelo vice-presidente Lara para as 16h de 16 de set., se estendeu além da 1h de 17 de set. antes de aprovar a prorrogação de 90 dias do Decreto 5707 por 100 a 58 (122 deputados e 36 senadores participando), 21 votos acima do limite exigido. O secretário-executivo da COB, Mario Argollo, e o presidente da FENCOMIN, Josué Caricari, rejeitaram a medida no mesmo dia e cada um anunciou uma assembleia nacional (ampliado nacional) sem fixar data; manifestantes se reuniram pacificamente na Casa Social del Maestro, perto da Plaza Murillo, durante a sessão, sem confrontos relatados. Separadamente, o Senado ativou em 18 de set. uma comissão especial de seis membros para investigar acusações de corrupção ligadas ao assessor presidencial Fernando Cerimedo, com mandato de três meses."
+  },
+  {
+    "id": "active-blockades",
+    "label": "Bloqueios ativos",
+    "value": "0 confirmed on the Red Vial Fundamental (through Sep 27)",
+    "color": "amber",
+    "source": "Visión 360 / Los Tiempos / Opinión, Sep 26-27, 2026",
+    "contested": false,
+    "trend": "up",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Sep 24"
+    },
+    "deltaNote": "Potosí e Sucre chegaram a acordos transitórios de aumento de tarifa (cerca de Bs. 3,50) que neutralizaram a ameaça de protesto, e a Federación Andina 1 de Mayo de La Paz (El Alto) e a federação de Cochabamba confirmaram em 25-27 de set. que operarão normalmente na segunda-feira, citando o novo programa de financiamento do governo, o Decreto 5726 PATRIA, de renovação de veículos/conversão a GNV (aprovado em 24 de set.). Mas Sucre, Potosí, Tarija, Oruro e Santa Cruz confirmaram em 27 de set. que seguirão com a paralisação de 24 horas a partir das 8h de 28 de set., algumas com bloqueios de estradas e marchas. Separadamente, após uma assembleia nacional em Lauca Ñ, Evo Morales deu ao governo até sábado, 3 de out., para revogar o Decreto 5716 (diesel) e o Decreto 5727 (liquidação de empresas públicas) — \"por las buenas o por las malas\" — ameaçando mobilizações departamentais a partir de 13 de out. se não for atendido; o ministro da Defesa, Justiniano, rejeitou o ultimato.",
+    "lastUpdated": "2026-09-27T18:16:51.000Z"
+  },
+  {
+    "id": "presidential-succession-dispute",
+    "label": "Disputa pela sucessão presidencial",
+    "value": "Senate president Diego Ávila holds interim authority (Sep 21 handoff)",
+    "color": "amber",
+    "source": "Visión 360 / Infobae, Sep 21-24, 2026",
+    "contested": true,
+    "contestNote": "Juristas e autoridades, incluindo o promotor Roger Mariaca, o presidente do Tribunal de Justiça de Santa Cruz, Aldo Quezada, e o governador de Santa Cruz, Juan Pablo Velasco, argumentam que o Artigo 169 da Constituição prevalece sobre o Decreto 5515 e reconhecem Diego Ávila como presidente em exercício legítimo; o governo insiste que o trabalho remoto de Paz a partir de Nova York (dois decretos assinados digitalmente, uma reunião de gabinete por videoconferência) significa que nenhuma transferência formal é necessária. O Tribunal Constitucional da Bolívia não tem quórum para decidir, deixando a disputa sem solução.",
+    "trend": "up",
+    "lastUpdated": "2026-09-25T18:27:13.000Z"
+  },
+  {
+    "id": "usd-exchange-rate",
+    "label": "Taxa de câmbio do dólar (flutuante)",
+    "value": "Bs. 12.05 / $1",
+    "color": "amber",
+    "source": "Central Bank of Bolivia (official TCO, Sep 27, 2026)",
+    "contested": false,
+    "trend": "down",
+    "deltaDetail": {
+      "value": -0.17,
+      "direction": "down",
+      "period": "since Sep 25"
+    },
+    "deltaNote": "Recuou para Bs. 12,05 em 27 de set., abaixo do pico de Bs. 12,26 de 24 de set. e dos Bs. 12,22 de 25 de set., o primeiro recuo de vários dias desde que a eliminação do subsídio ao diesel (Decreto 5716) começou a empurrar a taxa para cima em meados de setembro. A taxa paralela/P2P acompanhou de perto, em cerca de Bs. 12,00-12,04.",
+    "lastUpdated": "2026-09-27T18:16:51.000Z"
+  },
+  {
+    "id": "inflation-rate",
+    "label": "Inflação (a/a)",
+    "value": ">20% (IMF FY26 forecast)",
+    "color": "red",
+    "source": "IMF / Reuters reporting",
+    "contested": true,
+    "contestNote": "O FMI projeta inflação de 2026 perto de 20,7% no ano, mas o instituto de estatística da Bolívia (INE) informou uma leitura oficial anual de apenas 4,93% para julho de 2026 — o repasse da flutuação cambial de junho e dos cortes de subsídio a combustíveis de dezembro ainda não havia atingido plenamente os preços ao consumidor.",
+    "trend": "up",
+    "lastUpdated": "2026-08-21T14:47:26.000Z"
+  },
+  {
+    "id": "diesel-gracos-price",
+    "label": "Preço do diesel (subsídio totalmente eliminado)",
+    "value": "Bs. 17.95 / L for all consumers (+83%)",
+    "color": "amber",
+    "source": "Supreme Decree 5716, Sep 19-20, 2026 / YPFB",
+    "contested": true,
+    "trend": "up",
+    "deltaNote": "O Decreto 5716 substituiu o preço em dois níveis do Decreto 5676 (Bs. 9,80/L subsidiado, Bs. 18,00/L para grandes consumidores 'GRACOS') por um único preço de referência internacional de Bs. 17,95/L para todos os consumidores, em vigor em 20 de set. — um salto de cerca de 83% para transportadores, pequenas empresas e consumidores individuais antes subsidiados. Anunciado horas depois de o Congresso ratificar o acordo de financiamento de US$ 1,9 bi com o FMI; o governo o acompanhou de um bônus em dinheiro PEPE ampliado (cerca de 2,9 milhões de beneficiários, cerca de US$ 79 milhões) e de Bs. 800 milhões em crédito preferencial para transportadores e pequenos comerciantes. As decisões sobre o subsídio à gasolina foram adiadas.",
+    "lastUpdated": "2026-08-29T17:42:58.000Z",
+    "contestNote": "COB, a Confederación de Choferes, os cisterneros (operadores de caminhões-tanque) e os produtores de Yapacaní rejeitaram o decreto como um 'dieselazo' inacessível e passaram a se mobilizar; o governo o apresenta como uma condição inevitável do FMI para encerrar um custo de subsídio estimado em US$ 55 milhões/semana e conter o contrabando transfronteiriço.",
+    "deltaDetail": {
+      "value": 8.15,
+      "direction": "up",
+      "period": "since Sep 19"
+    }
+  },
+  {
+    "id": "imf-loan-package",
+    "label": "Linha de Crédito Ampliado do FMI",
+    "value": "$1.9B ratified by Congress, pending IMF Executive Board (exp. Oct 2)",
+    "color": "blue",
+    "source": "Plurinational Legislative Assembly (Law 723) / IMF, Sep 18-19, 2026",
+    "contested": false,
+    "lastUpdated": "2026-09-20T18:30:00.000Z",
+    "trend": "up",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Jul 29"
+    },
+    "deltaNote": "A Câmara dos Deputados aprovou a lei de financiamento da Linha de Crédito Ampliado de 36 meses em 18 de set., com apoio bem acima de dois terços; o Senado a sancionou por votação com procedimento dispensado (Lei 723) em 19 de set., concluindo a ratificação congressual do programa de DES 1,369 bilhão (cerca de US$ 1,9 bi) acordado inicialmente em nível técnico em 29 de jul. Termos: reembolso de até 10 anos por desembolso, carência de 4,5 anos e taxa de juros variável de 3,47% atrelada às taxas do DES. A aprovação final do Conselho Executivo do FMI é esperada por volta de 2 de out., com um primeiro desembolso de cerca de US$ 250 milhões previsto logo depois."
+  },
+  {
+    "id": "total-arrests",
+    "label": "Prisões (relacionadas à crise)",
+    "value": "583+",
+    "color": "amber",
+    "source": "Government figures, as of Jul 2, 2026",
+    "contested": true,
+    "contestNote": "Grupos alinhados ao MAS e sindicais caracterizam parte das prisões e o mandado contra Evo Morales como perseguição de motivação política.",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "cerimedo-case-detentions",
+    "label": "Detenções ligadas a Cerimedo",
+    "value": "4 held + 1 arrest ordered; Cerimedo faces 4 investigations + new Senate probe",
+    "color": "amber",
+    "source": "Attorney General Roger Mariaca / Senate of Bolivia, Sep 9-25, 2026",
+    "contested": false,
+    "trend": "up",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Sep 18"
+    },
+    "deltaNote": "Cerimedo estendeu seu depoimento no caso de enriquecimento ilícito/lavagem de dinheiro em Chonchocoro em 25 de set., respondendo a mais de 300 perguntas do promotor Miguel Cardozo ao longo de cerca de seis horas sobre o dinheiro encontrado em seus imóveis e sua relação com o presidente Paz. Negou ter recebido fundos estatais e chamou o caso de infundado; sua defesa disse que provará a origem legal do dinheiro, de empresas estrangeiras. O Senado ativou em 18 de set. uma comissão especial de seis membros e três partidos (Paola López e Marcelino Flores, do PDC; Leonardo Roca e José Sánchez, do Libre; Eliana Acosta e Marcelo Cardona, do Unidad), com mandato de três meses para investigar acusações de corrupção ligadas a Cerimedo, além de seus quatro processos criminais existentes (enriquecimento ilícito/lavagem de dinheiro, tentativa de feminicídio contra Nadia Beller, violência doméstica e a investigação de voos de narcotráfico em Beni). Cerimedo continua detido na instalação de segurança máxima de Chonchocoro.",
+    "lastUpdated": "2026-09-27T18:16:51.000Z"
+  },
+  {
+    "id": "gdp-impact",
+    "label": "Impacto acumulado no PIB",
+    "value": "5.5%",
+    "color": "red",
+    "source": "Government/institutional estimates, Jun 15, 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-08-20T12:00:00.000Z"
+  },
+  {
+    "id": "ypfb-intervention-status",
+    "label": "Intervenção estatal na YPFB",
+    "value": "180-day intervention (Decree 5697)",
+    "color": "blue",
+    "source": "Government of Bolivia, Supreme Decree 5697, Sep 2, 2026",
+    "contested": false,
+    "trend": "up",
+    "deltaNote": "O presidente Paz colocou a estatal de petróleo YPFB sob intervenção \"extraordinária, transparente e temporária\" por até 180 dias (prorrogável uma vez por 90), por meio de uma comissão dos ministérios da Economia, Produção/Meio Ambiente/Água, Hidrocarbonetos/Energia e Obras Públicas, para auditar a cadeia de importação/distribuição de combustíveis e rastrear redes de contrabando e desvio. O decreto não dissolve a YPFB nem altera seu status jurídico.",
+    "lastUpdated": "2026-09-02T17:53:02.000Z"
+  },
+  {
+    "id": "public-enterprises-review",
+    "label": "Empresas públicas em revisão de reorganização",
+    "value": "67 evaluated (Decree 5727); 20 critical, 15 in technical bankruptcy",
+    "color": "amber",
+    "source": "OFEP diagnostic / Supreme Decree 5727, Sep 24, 2026",
+    "contested": true,
+    "contestNote": "Evo Morales e líderes evistas exigem a revogação do Decreto 5727 junto com o decreto do diesel, chamando o marco de reorganização/liquidação de parte de um pacote \"neoliberal\"; o governo o apresenta como um processo técnico de saneamento fiscal, caso a caso, que não força fechamentos automáticos.",
+    "trend": "up",
+    "lastUpdated": "2026-09-27T18:16:51.000Z"
+  }
+]

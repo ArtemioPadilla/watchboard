@@ -29,13 +29,14 @@
     "label": "Meta anual de deportações do ICE (ano fiscal de 2026)",
     "value": "1 Million",
     "color": "amber",
-    "source": "ICE Congressional Budget Justification / Axios (Apr 15, 2026)",
+    "source": "Al Jazeera / DHS (Nov 13, 2026)",
     "contested": true,
-    "contestNote": "O total do ICE no ano fiscal de 2025 foi de 442.637 — a meta representa 2,3 vezes o ritmo atual; 70,8% dos detidos não têm condenação criminal",
-    "delta": "442,637 in FY2025",
-    "deltaNote": "Dados oficiais do ano fiscal de 2025 divulgados em 15 de abr. de 2026; meta de 500.000/ano de deportações de criminosos",
+    "contestNote": "O total do DHS no ano fiscal 2026, de 483.200, é cerca de metade da meta; analistas dizem que as contagens do DHS são ambíguas (remoções versus retornos e devoluções na fronteira)",
+    "delta": "483,200 in FY2026",
+    "deltaNote": "O DHS informou um recorde de 483.200 deportações no ano fiscal 2026 (recorde anterior: 442.640 no ano fiscal 2025); meta de 1 M de remoções e retornos definida nos documentos orçamentários do ICE de abril de 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-18T14:05:00Z"
+    "deltaDetail": { "value": 40560, "direction": "up", "period": "since FY2025" },
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "steel-tariff-rate",
@@ -54,11 +55,11 @@
     "label": "Tarifa farmacêutica (importações patenteadas)",
     "value": "Up to 100%",
     "color": "amber",
-    "source": "White House Executive Order (Apr 2, 2026)",
+    "source": "White House Fact Sheet (Apr 2, 2026)",
     "contested": true,
     "contestNote": "A indústria farmacêutica contesta o cronograma de implementação e o potencial de choques de preços",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "doge-claimed-savings",
@@ -117,7 +118,8 @@
     "delta": "Bullseye splashdown 5:07 p.m. PDT",
     "deltaNote": "Os quatro tripulantes estão bem — Wiseman, Glover, Koch e Hansen foram recuperados pelo USS John P. Murtha ao largo de San Diego; voo espacial tripulado mais distante, a 252.756 milhas",
     "trend": "up",
-    "lastUpdated": "2026-04-12T12:00:00Z"
+    "lastUpdated": "2026-04-12T12:00:00Z",
+    "static": true
   },
   {
     "id": "iran-ceasefire-us-diplomatic",
@@ -135,15 +137,15 @@
   {
     "id": "ice-budget-reconciliation",
     "label": "Reconciliação orçamentária do ICE/Patrulha de Fronteira",
-    "value": "$70B Approved (Senate)",
+    "value": "$70B Passed Congress (House 214–212)",
     "color": "red",
-    "source": "NPR / CNBC / Roll Call (Apr 23, 2026)",
+    "source": "OPB / NPR (Jun 9, 2026)",
     "contested": true,
     "contestNote": "O Senado aprovou a resolução de reconciliação orçamentária por 50 a 48 às 3h30 de 23 de abr., instruindo comitês a produzir US$ 70 bi em novo financiamento para ICE/Patrulha de Fronteira; precisa passar pela Câmara antes de os fundos serem alocados; contorna a obstrução democrata; Rand Paul foi o único republicano a votar a favor da resolução de poderes de guerra na mesma noite",
-    "delta": "Senate 50–48 at 3:30 a.m.",
-    "deltaNote": "Votação noturna do Senado em 23 de abr. aprovou a resolução de reconciliação do DHS; a Câmara ainda precisa aprová-la; US$ 70 bi financiariam a expansão do ICE rumo à meta de 1 milhão de deportações/ano",
+    "delta": "House 214–212 on Jun 9",
+    "deltaNote": "A Câmara aprovou o projeto de cerca de US$ 70 bi para ICE/Patrulha de Fronteira por 214 a 212 em 9 de jun. de 2026, depois do Senado; recursos disponíveis até o ano fiscal 2029. Sanção presidencial não confirmada nas fontes lidas",
     "trend": "up",
-    "lastUpdated": "2026-04-24T13:30:00Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "us-national-debt",
@@ -161,28 +163,26 @@
   {
     "id": "federal-funds-rate",
     "label": "Taxa de juros dos fundos federais (meta)",
-    "value": "3.75–4.00%",
+    "value": "4.00–4.25%",
     "color": "amber",
-    "source": "Federal Reserve FOMC (Sep 16, 2026)",
+    "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
-    "delta": "+25bps from 3.50–3.75%",
-    "deltaNote": "O FOMC votou por 12 a 0 para elevar os juros em um quarto de ponto — a primeira alta do Fed em mais de três anos — com o presidente Kevin Warsh citando uma inflação que está 'alta demais ... por tempo demais' em meio à escalada dos preços do petróleo; o gráfico de pontos mostrou 16 de 18 dirigentes esperando pelo menos mais uma alta, e quatro esperando duas",
     "trend": "up",
-    "deltaDetail": { "value": 0.25, "direction": "up", "period": "since Jun 17, 2026" },
-    "lastUpdated": "2026-09-16T18:00:00Z"
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"},
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "us-unemployment-rate",
-    "label": "Taxa de desemprego dos EUA (ago. de 2026)",
-    "value": "4.1%",
+    "label": "Taxa de desemprego dos EUA (nov. de 2026)",
+    "value": "4.0%",
     "color": "amber",
-    "source": "Bureau of Labor Statistics (Sep 4, 2026)",
+    "source": "Fox Business reporting BLS jobs report (Dec 4, 2026)",
     "contested": false,
-    "delta": "+162,000 payrolls in August",
-    "deltaNote": "Os empregos não agrícolas de agosto subiram 162.000, muito acima da previsão de consenso de 53.000 e o maior ganho mensal desde março; junho foi revisado para +31.000 e julho para +21.000 (antes informado como perda), somando 55.000 empregos; a taxa de participação na força de trabalho subiu levemente para 61,6%, ainda 0,5 p.p. abaixo de janeiro",
+    "delta": "-6,000 payrolls in November",
+    "deltaNote": "A folha de pagamento de novembro caiu 6.000, contra cerca de 90.000 esperados; setembro e outubro foram revisados para baixo em 78.000 no total; ganho médio por hora subiu 3% em relação ao ano anterior",
     "trend": "down",
-    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Jun 2026" },
-    "lastUpdated": "2026-09-04T14:00:00Z"
+    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Aug 2026" },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "us-gdp-growth-q4-2025",
@@ -238,13 +238,15 @@
   {
     "id": "drug-overdose-deaths-2023",
     "label": "Mortes por overdose de drogas (2023)",
-    "value": "107,500",
+    "value": "105,007",
     "color": "red",
-    "source": "CDC / NCHS Provisional Data (2024)",
+    "source": "CDC / NCHS Data Brief 522 (final 2023 data)",
     "contested": false,
-    "delta": "−3% from 2022 record 111,000",
+    "delta": "−2,934 from 2022 (107,941)",
     "deltaNote": "Primeira queda anual nas mortes por overdose de drogas desde 2018; o fentanil esteve envolvido em cerca de 75% das mortes; a DEA apreendeu em 2023 fentanil suficiente para matar todos os americanos (376 milhões de doses); a repressão da era Biden a precursores químicos da China mostrou resultados iniciais",
     "trend": "down",
-    "lastUpdated": "2026-04-26T20:00:00Z"
+    "deltaDetail": { "value": -2934, "direction": "down", "period": "since 2022" },
+    "lastUpdated": "2026-12-18",
+    "static": true
   }
 ]

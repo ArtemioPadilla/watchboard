@@ -1,0 +1,168 @@
+[
+  {
+    "id": "deaths-confirmed",
+    "label": "Mortes confirmadas",
+    "value": "142",
+    "color": "red",
+    "source": "BNPB",
+    "contested": true,
+    "contestNote": "O balanço ficou estável em 127 por quatro dias (3 a 6 set), subiu para 135 em 7 de setembro (48 diretas, 87 indiretas), chegou a 136 em 10 de setembro (48 diretas, 88 indiretas) e depois saltou para 142 em 15 de setembro (48 diretas, 94 indiretas) — um aumento de 6 pessoas nas mortes indiretas em cinco dias — segundo o chefe interino do Centro de Dados da BNPB, Berton SP Panjaitan. Em 17 de setembro, a BNPB e o Ministério da Saúde esclareceram que as 94 mortes indiretas envolveram sobretudo idosos evacuados que morreram nos abrigos por complicações de doenças crônicas preexistentes (AVC, diabetes), e não por trauma ou choque — a primeira explicação substantiva oferecida, embora ainda sem documentação publicada caso a caso. O número também continua sem conciliação com a contagem do próprio aplicativo Inatana da BPBD NTT, de 120 mortes na mesma data de 15 de setembro.",
+    "trend": "up",
+    "delta": "+6 since 10 Sep (136→142, 15 Sep)",
+    "lastUpdated": "2026-09-17T00:00:00Z",
+    "deltaDetail": {
+      "value": 6,
+      "direction": "up",
+      "period": "since 10 Sep"
+    }
+  },
+  {
+    "id": "injured-total",
+    "label": "Feridos",
+    "value": "1,776",
+    "color": "amber",
+    "source": "BNPB",
+    "contested": false,
+    "trend": "up",
+    "delta": "+14 since 10 Sep (1,762→1,776, 11 Sep)",
+    "lastUpdated": "2026-09-11T00:00:00Z",
+    "deltaDetail": {
+      "value": 14,
+      "direction": "up",
+      "period": "since 10 Sep"
+    }
+  },
+  {
+    "id": "displaced-total",
+    "label": "Deslocados / abrigados",
+    "value": "46,461",
+    "color": "blue",
+    "source": "BNPB",
+    "contested": true,
+    "contestNote": "O número da própria BNPB mudou duas vezes em 8 de setembro (o dado do portal da manhã, 72.864, foi revisado para baixo, para 70.382, à noite pelo chefe interino do Centro de Dados, Berton SP Panjaitan) e continuou caindo — 60.572 (10 set), 46.461 (15 set) — à medida que famílias de casas com danos leves ou moderados verificados voltaram para casa. Nenhum desses números foi formalmente conciliado com a contagem concorrente da BPBD NTT, de 96.385, de 5 de setembro.",
+    "trend": "down",
+    "delta": "-14,111 since 10 Sep (60,572→46,461, 15 Sep)",
+    "lastUpdated": "2026-09-15T00:00:00Z",
+    "deltaDetail": {
+      "value": -14111,
+      "direction": "down",
+      "period": "since 10 Sep"
+    }
+  },
+  {
+    "id": "homes-damaged",
+    "label": "Casas danificadas",
+    "value": "102,384",
+    "color": "red",
+    "source": "BNPB",
+    "contested": true,
+    "contestNote": "O Centro de Dados da BNPB estima em 102.384 o total de unidades habitacionais danificadas identificadas, sem mudança desde 7 de setembro. O avanço da verificação de campo nacional chegou a 70% em 10 de setembro, mas o ritmo varia muito entre os distritos: o especialista técnico da BNPB Jahidin Chilo disse que o distrito de Ende — onde o período de resposta de emergência terminou em 12 de setembro — verificou apenas 1.723 das 7.030 unidades da meta da primeira fase (24,51%) nos 10 dias anteriores, e classificou o ritmo do distrito como muito atrasado. Isso substitui a contagem provincial mais restrita da BPBD NTT, de 99.568 (4 set); a BNPB descreve os números como dinâmicos.",
+    "trend": "stable",
+    "delta": "Verification progress: 50.39%→70% (7→10 Sep); Ende lagging at 24.51% of its own target (12 Sep); total unchanged at 102,384",
+    "lastUpdated": "2026-09-12T00:00:00Z"
+  },
+  {
+    "id": "aftershocks-recorded",
+    "label": "Réplicas registradas",
+    "value": "18,295",
+    "color": "amber",
+    "source": "BMKG / BPBD NTT",
+    "contested": false,
+    "trend": "up",
+    "deltaNote": "Faixa de M0,9 a M6,2; a contagem acumulada chegou a 18.295 até 00:00 WIB de 26 de setembro (acima de 17.680 em 23 de setembro e 17.073 em 21 de setembro). O último evento notável, um abalo de M4,9 a 46 km ao norte de Ruteng, Manggarai, em 26 de setembro (02:39 WIB, 9 km de profundidade), parte da mesma sequência de tremores secundários, segundo o chefe da Estação de Geofísica de Kupang, Arief Tyastama; sem potencial de tsunami e sem danos informados. A BMKG continua a descrever a sequência como em declínio, com eventos de M5+ diminuindo desde meados de setembro, enquanto a atividade abaixo de M3 pode persistir por meses no nível de detecção dos instrumentos.",
+    "lastUpdated": "2026-09-26T02:39:00Z",
+    "deltaDetail": {
+      "value": 615,
+      "direction": "up",
+      "period": "since 23 Sep"
+    }
+  },
+  {
+    "id": "presidential-visit-status",
+    "label": "Situação da visita presidencial",
+    "value": "Completed 26 Aug",
+    "color": "green",
+    "source": "Sekretariat Presiden RI",
+    "contested": false,
+    "trend": "stable",
+    "deltaNote": "A visita, adiada duas vezes, enfim ocorreu no Dia 11 (26 ago); Prabowo distribuiu Rp 200 bilhões em ajuda num posto de comando no distrito de Nagekeo.",
+    "lastUpdated": "2026-08-28T15:10:00Z",
+    "static": true
+  },
+  {
+    "id": "personnel-deployed",
+    "label": "Pessoal mobilizado",
+    "value": "6,973+",
+    "color": "blue",
+    "source": "TNI / Polri / Volunteers",
+    "contested": false,
+    "trend": "up",
+    "delta": "5,832 TNI + 238 Polri + 903 volunteers as of 22-23 Aug (up from 3,500+ TNI/Polri on 17 Aug)",
+    "lastUpdated": "2026-08-23T15:16:00Z"
+  },
+  {
+    "id": "state-of-emergency",
+    "label": "Estado de emergência",
+    "value": "Recovery Phase (Province) — Manggarai Timur Extended 3rd Time to 26 Sep",
+    "color": "amber",
+    "source": "NTT Provincial Government / Basarnas / Manggarai Regency",
+    "contested": true,
+    "contestNote": "O estado de resposta de emergência de toda a província de NTT terminou no prazo, em 12 de setembro, com a Basarnas encerrando sua operação de busca e salvamento em Flores e os sete distritos entrando formalmente na fase de reabilitação e reconstrução (pemulihan). Mas o Bupati do distrito de Manggarai, Herybertus Geradus Laju Nabit, assinou o Decreto nº 342/2026 em 14 de setembro, estendendo o estado de emergência do próprio distrito por mais 14 dias, até 28 de setembro, citando tremores secundários contínuos e a construção incompleta de moradias temporárias — o segundo distrito (depois do atraso de verificação apontado em Ende) cujas condições divergiram do cronograma declarado pela província. O distrito de Manggarai Timur estendeu, em separado, pela terceira vez o próprio estado de emergência — o regente Agas Andreas assinou a prorrogação em 20 de setembro, cobrindo 20 a 26 de setembro — citando tremores secundários contínuos (incluindo um de M5,3 em 21 de setembro que derrubou uma unidade de huntara em construção) e o tratamento incompleto dos danos; os números da força-tarefa apontam 26.185 unidades com danos verificados no distrito (2.458 graves, 4.198 moderados, 7.769 leves).",
+    "trend": "stable",
+    "deltaNote": "Em Ende, o especialista técnico da BNPB Jahidin Chilo já havia apontado que a transição do distrito em 12 de setembro era prematura, pois a verificação dos danos às casas estava em apenas 24,51% da meta.",
+    "lastUpdated": "2026-09-23T18:46:42.000Z"
+  },
+  {
+    "id": "temporary-shelters-huntara",
+    "label": "Abrigos temporários (huntara) em construção",
+    "value": "2,418 (East Manggarai)",
+    "color": "blue",
+    "source": "BNPB / Manggarai Timur Regency",
+    "contested": false,
+    "trend": "up",
+    "deltaNote": "O programa foi ampliado de 2.029 para 2.418 unidades em 12 subdistritos até 23 de setembro (seis concluídas), com orçamento de até Rp 34 milhões por unidade (cerca de Rp 82,212 bilhões no total) e 3 a 4 meses para terminar, segundo o diretor regional II da BNPB, Riswandi. A construção começou em 17 de setembro em Kampung Bugis (Kota Ndora, Borong); a primeira unidade foi entregue no mesmo dia. Sete unidades concluídas em Desa Gurung Liwut foram entregues em 21 de setembro e resistiram sem danos ao tremor secundário de M5,3 daquele dia, segundo Berton SP Panjaitan, da BNPB — diferente de uma estrutura de aço ainda em construção que desabou no mesmo dia em Satar Kampas, atribuída pelas autoridades à obra incompleta, e não a materiais inadequados.",
+    "lastUpdated": "2026-09-23T18:46:42.000Z",
+    "deltaDetail": {
+      "value": 389,
+      "direction": "up",
+      "period": "since 17 Sep"
+    }
+  },
+  {
+    "id": "mainshock-magnitude",
+    "label": "Magnitude do tremor principal",
+    "value": "M7.7",
+    "color": "red",
+    "source": "USGS / BMKG",
+    "contested": true,
+    "contestNote": "O GFZ Potsdam mediu Mw 7,61 a 25 km de profundidade, contra M7,7 a 10 km da USGS/BMKG; o primeiro relatório da própria BMKG foi M7,0, antes de ser revisado para cima.",
+    "lastUpdated": "2026-08-20T04:15:00Z"
+  },
+  {
+    "id": "schools-damaged",
+    "label": "Escolas danificadas",
+    "value": "2,633",
+    "color": "amber",
+    "source": "BPBD NTT / Kemendikdasmen",
+    "contested": true,
+    "contestNote": "A contagem provincial da BPBD NTT subiu para 2.633 unidades educacionais danificadas em 4 de setembro (contra 2.310 em 2 de setembro), ainda acima da avaliação própria da Kemendikdasmen, de 1.918 unidades, de 31 de agosto (665 escolas com danos graves, cerca de 141.207 estudantes afetados, apenas 37 de volta às aulas presenciais e 295 em ensino a distância). Um detalhamento complementar da Kemendikdasmen apontou 6.927 salas de aula com danos graves, além de 418 laboratórios, 1.928 banheiros e 370 residências de professores danificados, e 48.164 membros de comunidades escolares deslocados; 785 escolas pediram unidades emergenciais de sala de aula (eram necessárias 2.908), apenas 89 tendas de emergência foram instaladas até 30 de agosto e 1.221 escolas seguiam sem aulas presenciais. As contagens da província e do ministério ainda não foram conciliadas.",
+    "trend": "up",
+    "lastUpdated": "2026-09-05T14:28:00Z"
+  },
+  {
+    "id": "aid-distributed-total",
+    "label": "Ajuda distribuída (acumulado)",
+    "value": "2,178 tons",
+    "color": "green",
+    "source": "BNPB",
+    "contested": false,
+    "trend": "up",
+    "deltaNote": "Acima de 2.165 toneladas (9 set); 1.379 toneladas por Labuan Bajo (Manggarai Ocidental) e 664 toneladas por Maumere (Sikka), com o restante por outros canais.",
+    "lastUpdated": "2026-09-10T19:13:00Z",
+    "deltaDetail": {
+      "value": 13,
+      "direction": "up",
+      "period": "24h"
+    }
+  }
+]

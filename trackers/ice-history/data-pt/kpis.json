@@ -36,13 +36,14 @@
   },
   {
     "id": "peak-annual-removals",
-    "label": "Pico anual de remoções (ano fiscal de 2013)",
+    "label": "Pico anual de remoções do DHS (ano fiscal 2013)",
     "value": "432,201",
     "color": "amber",
     "source": "DHS OHSS Yearbook Table 39",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "contestNote": "Abrange todo o Departamento de Segurança Interna, não apenas o ICE. O ICE informou 368.644 remoções no ano fiscal 2013; seu próprio recorde até então era de 409.849, no ano fiscal 2012."
   },
   {
     "id": "fy2025-deaths-custody",
@@ -180,13 +181,13 @@
   },
   {
     "id": "fy2021-removals",
-    "label": "Remoções no ano fiscal de 2021 (mínima de Biden)",
+    "label": "Remoções do DHS no ano fiscal 2021 (mínima de Biden)",
     "value": "89,191",
     "color": "green",
     "source": "DHS OHSS Yearbook Table 39",
     "contested": false,
     "delta": "-79%",
-    "deltaNote": "contra o pico de 432.201 do ano fiscal de 2013",
+    "deltaNote": "contra o pico de 432.201 do ano fiscal 2013 (todo o DHS, não apenas o ICE); o ICE informou 59.011 no ano fiscal 2021",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
     "static": true
@@ -198,7 +199,7 @@
     "color": "red",
     "source": "ICE.gov / Axios (Apr 15, 2026)",
     "contested": true,
-    "contestNote": "O ICE combina cerca de 330.000 remoções formais e cerca de 110.000 retornos voluntários — uma metodologia que infla comparações com governos anteriores. As remoções formais isoladas não superam o recorde de 432.201 do ano fiscal de 2013. O ICE definiu agora uma meta oficial de 1 milhão de remoções por ano. Total desde a posse (jan. de 2025 até cerca de 7 de maio de 2026): cerca de 570.000, segundo o czar da fronteira, Tom Homan (NPR, 7 de maio de 2026). Ritmo do ano fiscal de 2026: cerca de 1.286 remoções/dia em 4 de abril — anualizado, cerca de 470.000.",
+    "contestNote": "O ICE soma cerca de 330.000 remoções formais e cerca de 110.000 retornos voluntários — metodologia que infla as comparações com governos anteriores. As remoções formais, por si sós, não superam o recorde do ICE no ano fiscal 2012, de 409.849. O ICE agora estabeleceu uma meta oficial de 1 milhão de remoções por ano. Total desde a posse (jan. de 2025 até cerca de 7 de maio de 2026): cerca de 570.000, segundo o czar da fronteira Tom Homan (NPR, 7 de maio de 2026). Ritmo do ano fiscal 2026: cerca de 1.286 remoções por dia em 4 de abril — cerca de 470.000 anualizado.",
     "delta": "+171K",
     "deltaNote": "contra cerca de 271.000 no ano fiscal de 2024; total desde a posse: cerca de 570.000 (Homan, 7 de maio de 2026)",
     "trend": "up",

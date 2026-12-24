@@ -34,19 +34,19 @@
   {
     "id": "russian-military-casualties",
     "label": "Baixas militares russas estimadas (mortos + feridos)",
-    "value": "~1,686,822",
+    "value": "~1,698,574",
     "color": "amber",
-    "source": "Ukrainian General Staff via mod.gov.ua (as of Dec 14, 2026)",
+    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
     "contested": true,
     "contestNote": "O Ministério da Defesa russo não publica números; estimativas russas independentes sugerem 100.000–200.000 mortos; os números do Reino Unido/Ucrânia são maiores. Estado-Maior ucraniano: cerca de 1.686.822 em 14 de dez. de 2026 (+2.711 nessas 24 h). Zelensky (11 de ago.): a Rússia sofreu cerca de 225.500 perdas só em 2026 (131.000 mortos, 93.000 feridos) contra apenas cerca de 221.000 recrutados — as perdas agora superam o recrutamento, alimentando avaliações de uma próxima onda de mobilização. Kyiv Independent: julho de 2026 foi o mês de maiores perdas da Rússia no ano (mais de 42.000). Pesquisa independente da Mediazona/Meduza confirmou mais de 352.000 homens russos de 18 a 59 anos mortos por registros públicos — considerado uma subcontagem significativa. MIVD dos Países Baixos (abril de 2026): cerca de 1,2 milhão de perdas russas permanentes, mais de 500.000 mortos.",
-    "delta": "+2,711 in latest 24h (Dec 14, 2026)",
+    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
     "deltaDetail": {
-      "value": 2711,
+      "value": 1950,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "ukrainian-civilian-deaths",
@@ -68,13 +68,13 @@
   {
     "id": "ukrainians-displaced",
     "label": "Ucranianos deslocados pela guerra",
-    "value": "~10 million",
+    "value": "~9.4 million",
     "color": "amber",
-    "source": "UNHCR / IOM",
+    "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
     "contested": false,
-    "deltaNote": "Mais de 6 milhões como refugiados no exterior; mais de 4 milhões deslocados internos",
+    "deltaNote": "5,7 M no exterior (última estimativa); 3,7 M deslocados internos",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "western-aid-total",
@@ -103,13 +103,18 @@
   {
     "id": "reconstruction-cost",
     "label": "Custo estimado da reconstrução da Ucrânia",
-    "value": "$524B",
+    "value": "$588B",
     "color": "amber",
-    "source": "World Bank – Ukraine Rapid Damage Assessment 2024",
+    "source": "World Bank / UN / EU / Ukraine govt – RDNA5 (Feb 23, 2026; needs 2026–2035, as of Dec 31, 2025)",
     "contested": true,
     "contestNote": "As estimativas do governo ucraniano superam US$ 750 bi, incluindo custos futuros de segurança; crescem a cada ano de guerra",
-    "delta": "+$100B from 2023 estimate",
+    "delta": "+$64B from RDNA4",
+    "deltaDetail": {
+      "value": 64,
+      "direction": "up",
+      "period": "since RDNA4 (Feb 2025)"
+    },
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-21"
   }
 ]

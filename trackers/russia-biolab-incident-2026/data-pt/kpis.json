@@ -1,0 +1,29 @@
+[
+  {
+    "id": "contacts_monitored",
+    "label": "Contatos monitorados",
+    "value": "~200",
+    "color": "amber",
+    "source": "Rospotrebnadzor / WHO",
+    "contested": false,
+    "deltaNote": "Cerca de 60% teriam sido liberados até 8 de out."
+  },
+  {
+    "id": "confirmed_plague_cases",
+    "label": "Casos confirmados de peste",
+    "value": "0",
+    "color": "green",
+    "source": "WHO / Rospotrebnadzor",
+    "contested": true,
+    "contestNote": "Causa da morte não estabelecida; a Rússia não mencionou peste na declaração sobre os testes de contatos"
+  },
+  {
+    "id": "contact_positives",
+    "label": "Contatos com teste positivo",
+    "value": "4",
+    "color": "blue",
+    "source": "Rospotrebnadzor",
+    "contested": false,
+    "contestNote": "2 de Covid-19, 2 de rinovírus; nenhum outro patógeno"
+  }
+]

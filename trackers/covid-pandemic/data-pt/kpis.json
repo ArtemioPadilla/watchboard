@@ -1,0 +1,131 @@
+[
+  {
+    "id": "confirmed-deaths",
+    "label": "Mortes confirmadas por covid-19",
+    "value": "7.1 Million",
+    "color": "red",
+    "source": "WHO COVID-19 Dashboard",
+    "contested": true,
+    "contestNote": "Amplamente considerado uma grave subcontagem devido a testagem limitada e certificação de óbitos inconsistente no mundo",
+    "trend": "up",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "excess-mortality",
+    "label": "Mortes em excesso estimadas (2020–2021)",
+    "value": "14.9 Million",
+    "color": "red",
+    "source": "WHO Excess Mortality Report, May 2022",
+    "contested": true,
+    "contestNote": "A Lancet estimou 18,2 milhões; as estimativas do IHME chegam a 36 milhões até 2023",
+    "trend": "up",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "total-cases",
+    "label": "Casos confirmados no mundo",
+    "value": "755 Million",
+    "color": "amber",
+    "source": "WHO COVID-19 Dashboard (at PHEIC end, May 2023)",
+    "contested": true,
+    "contestNote": "A contagem real de infecções é estimada em 3 a 5 vezes maior devido a casos assintomáticos e testagem limitada",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "vaccines-administered",
+    "label": "Doses de vacina administradas no mundo",
+    "value": "13.5 Billion",
+    "color": "green",
+    "source": "Our World in Data / WHO",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "pheic-duration",
+    "label": "Duração da ESPII",
+    "value": "1,191 Days",
+    "color": "amber",
+    "source": "WHO (Jan 30, 2020 – May 5, 2023)",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "global-gdp-contraction",
+    "label": "Contração do PIB global (2020)",
+    "value": "−3.3%",
+    "color": "red",
+    "source": "IMF World Economic Outlook 2021",
+    "contested": false,
+    "delta": "Worst since the Great Depression",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "countries-affected",
+    "label": "Países/territórios afetados",
+    "value": "220+",
+    "color": "blue",
+    "source": "WHO Situation Reports",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "variants-of-concern",
+    "label": "Variantes de preocupação designadas pela OMS",
+    "value": "5",
+    "color": "amber",
+    "source": "WHO Variant Tracking System",
+    "contested": false,
+    "delta": "Alpha, Beta, Gamma, Delta, Omicron",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "days-genome-to-vaccine",
+    "label": "Dias: compartilhamento do genoma → primeira vacina com autorização de emergência",
+    "value": "335 Days",
+    "color": "green",
+    "source": "NIH / FDA (Jan 12 → Dec 11, 2020)",
+    "contested": false,
+    "delta": "Fastest vaccine development in history",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "us-covid-deaths",
+    "label": "Mortes por covid-19 nos EUA",
+    "value": "~1.1 Million",
+    "color": "red",
+    "source": "CDC / Johns Hopkins CSSE",
+    "contested": true,
+    "contestNote": "Modelos de mortalidade em excesso sugerem que o número real pode ser maior",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "extreme-poor-added",
+    "label": "Pessoas adicionais em extrema pobreza (2020)",
+    "value": "95 Million",
+    "color": "red",
+    "source": "IMF / World Bank estimates",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  },
+  {
+    "id": "job-losses-equivalent",
+    "label": "Perdas de empregos em tempo integral equivalentes (2020)",
+    "value": "255 Million",
+    "color": "red",
+    "source": "International Labour Organization (ILO), 2021",
+    "contested": false,
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
+  }
+]

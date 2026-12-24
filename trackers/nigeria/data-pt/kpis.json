@@ -9,7 +9,8 @@
     "delta": "+3.2%/yr",
     "deltaNote": "País mais populoso da África; 7º do mundo",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "kpi-gdp",
@@ -25,19 +26,19 @@
   },
   {
     "id": "kpi-inflation",
-    "label": "Taxa de inflação (set de 2026)",
-    "value": "14.63%",
+    "label": "Taxa de inflação (nov. de 2026)",
+    "value": "13.92%",
     "color": "amber",
-    "source": "NBS Nigeria",
+    "source": "NBS Nigeria via Arise News, Dec 15 2026",
     "contested": false,
-    "delta": "-0.76pp vs August (15.39%); -6.35pp vs Sep 2025 (20.98%)",
-    "deltaNote": "O NBS informou inflação geral de 14,63% em set de 2026; inflação de alimentos de 19,59% a/a (-1,55% m/m); núcleo de 12,95%",
+    "delta": "-0.14pp vs October (14.06%)",
+    "deltaNote": "O NBS informou que a inflação cheia de novembro de 2026 foi de 13,92%, abaixo dos 14,06% de outubro",
     "trend": "down",
-    "lastUpdated": "2026-10-15",
+    "lastUpdated": "2026-12-20",
     "deltaDetail": {
-      "value": -0.76,
+      "value": -0.14,
       "direction": "down",
-      "period": "since Aug 2026"
+      "period": "since Oct 2026"
     }
   },
   {
@@ -64,7 +65,8 @@
     "delta": "+4pp since 2019",
     "deltaNote": "Impacto da COVID-19 e da retirada de subsídios; ~87 milhões em extrema pobreza",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "kpi-conflict-fatalities",
@@ -77,7 +79,8 @@
     "delta": "-13% vs 2023 peak (12,200)",
     "deltaNote": "Violência combinada do ISWAP/JAS, banditismo, conflitos agricultores-pastores e separatistas; um confronto fulani-kamuku em 1º de julho em Tegina, estado do Níger, matou 48; o major-general reformado Rabe Batsari morreu em cativeiro de bandidos em 13 de junho; o ISWAP continuou ataques de sondagem em julho apesar dos ataques conjuntos sustentados de maio",
     "trend": "down",
-    "lastUpdated": "2026-07-11"
+    "lastUpdated": "2026-07-11",
+    "static": true
   },
   {
     "id": "kpi-nollywood",

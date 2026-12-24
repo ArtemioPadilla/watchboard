@@ -36,27 +36,28 @@
   {
     "id": "poverty-rate",
     "label": "Taxa de pobreza extrema",
-    "value": "~65%",
+    "value": "~32% of households",
     "color": "red",
-    "source": "ENCOVI / Universidad Católica Andrés Bello (2023)",
+    "source": "ENCOVI 2025 / UCAB via La Patilla (May 7, 2026)",
     "contested": true,
-    "contestNote": "O governo contesta os números; pesquisas independentes mostram consistentemente 50–80%",
+    "contestNote": "O governo contesta os números; o trabalho de campo da ENCOVI 2025 (mar.–jun. de 2025) é anterior à transição de 2026",
     "trend": "down",
-    "deltaNote": "Melhorou em relação a cerca de 80% (2021) graças à dolarização parcial",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "deltaNote": "Queda em relação aos 36,5% dos domicílios em 2024; 68% dos domicílios em pobreza monetária total",
+    "deltaDetail": { "value": -4.8, "direction": "down", "period": "vs 2024 (36.5%)" },
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "political-prisoners",
     "label": "Presos políticos",
-    "value": "344 (Foro Penal, Sep 14 2026)",
+    "value": "<100 (Foro Penal, Dec 16 2026)",
     "color": "amber",
-    "source": "Foro Penal / El Diario (September 2026)",
+    "source": "Foro Penal / El Diario (Dec 16, 2026)",
     "contested": true,
-    "contestNote": "O Foro Penal contou 344 presos políticos em 14 de setembro (330 homens, 14 mulheres; 200 civis, 144 militares; 153 condenados, 191 sem condenação; 32 estrangeiros) — abaixo de 391 no fim de agosto, com 7 solturas e 23 novos acrescentados à lista no período. Essa soltura elevou o total de solturas desde a detenção de Maduro em 3 de janeiro para cerca de 1.046+, segundo contagens do governo/oposição. O secretário de Estado dos EUA, Rubio, chamou as solturas de presos de 'um passo crucial' para a reconciliação; figuras da oposição continuam exigindo que todos os presos restantes sejam libertados 'sem exceção, sem demora'.",
+    "contestNote": "O diretor do Foro Penal, Alfredo Romero, disse que uma contagem preliminar mostra que restam pouco menos de 100 presos políticos, depois de a organização verificar 225 solturas desde o decreto de indulto de 14 de dez.; havia contado 319 em 8 de dez. O governo não publica uma lista oficial de beneficiários.",
     "trend": "down",
-    "delta": "−47 vs Aug 26 (391); 344 still detained per Foro Penal",
-    "deltaDetail": { "value": -47, "direction": "down", "period": "since Aug 26" },
-    "lastUpdated": "2026-09-18T00:00:00.000Z"
+    "delta": "−219 vs Dec 8 (319)",
+    "deltaDetail": { "value": -219, "direction": "down", "period": "since Dec 8" },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "gdp-decline",
@@ -66,7 +67,8 @@
     "source": "IMF / World Bank (2022)",
     "contested": false,
     "deltaNote": "Maior contração econômica em tempos de paz da história moderna; o 1º tri de 2026 mostra recuperação de cerca de 23% em termos anuais",
-    "lastUpdated": "2026-05-04T00:00:00Z"
+    "lastUpdated": "2026-05-04T00:00:00Z",
+    "static": true
   },
   {
     "id": "remittances",
@@ -83,13 +85,13 @@
   {
     "id": "minimum-wage",
     "label": "Salário mínimo mensal",
-    "value": "$5.50",
+    "value": "Bs 130 (~$0.14)",
     "color": "amber",
-    "source": "BCV / Datanálisis (2024)",
+    "source": "La Patilla (Dec 4, 2026)",
     "contested": false,
-    "deltaNote": "Salário nominal em bolívares; a maioria dos trabalhadores depende de remessas em dólares",
-    "trend": "up",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "deltaNote": "Salário legal inalterado desde março de 2022; salário nominal em bolívares, e a maioria dos trabalhadores depende de bônus em dólares e remessas",
+    "trend": "stable",
+    "lastUpdated": "2026-12-22"
   },
   {
     "id": "earthquake-death-toll",

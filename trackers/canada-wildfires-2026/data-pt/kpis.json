@@ -1,0 +1,203 @@
+[
+  {
+    "id": "hectares-burned-national",
+    "label": "Hectares queimados no país",
+    "value": "~4.48M ha",
+    "color": "red",
+    "source": "CIFFC, as of Sep 5",
+    "contested": true,
+    "contestNote": "O CIFFC e as agências provinciais atualizam as contagens de forma independente e frequente; os números podem atrasar, divergir ou ser revisados para baixo após novo mapeamento. Cerca de 1,6% acima da média de 10 anos (4,41 M ha), mas bem abaixo da média de 5 anos (mais de 7,1 M ha) e do ritmo de 2025 (7,7 M ha em meados de agosto).",
+    "delta": "~Flat vs Aug 31 estimate (4,492,283 ha) — apparent dip reflects remapping revisions, not fire reduction",
+    "trend": "stable",
+    "lastUpdated": "2026-09-11T00:00:00Z"
+  },
+  {
+    "id": "total-fires-national",
+    "label": "Total de incêndios florestais nesta temporada",
+    "value": "5,289",
+    "color": "amber",
+    "source": "CIFFC, as of Sep 5",
+    "contested": false,
+    "delta": "+41 vs Aug 31",
+    "deltaDetail": {
+      "value": 41,
+      "direction": "up",
+      "period": "since Aug 31"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-09-11T00:00:00Z"
+  },
+  {
+    "id": "active-fires-current",
+    "label": "Nível nacional de preparação",
+    "value": "Level 2 — no priority fires",
+    "color": "green",
+    "source": "CIFFC National Situation Report, Sep 16",
+    "contested": false,
+    "delta": "Down from Level 3 (531 active fires) on Sep 5 — the season's final weekly national situation report",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Sep 5"
+    },
+    "deltaNote": "O relatório do CIFFC de 16 de setembro constatou que o número de incêndios e a área queimada no país estavam próximos ou abaixo da média de 10 anos, com recursos das agências adequados para uma demanda de leve a moderada. É o último relatório semanal de 2026; um resumo completo da temporada sai mais tarde no outono e os relatórios semanais voltam na primavera de 2027.",
+    "trend": "down",
+    "lastUpdated": "2026-09-18T17:40:10Z"
+  },
+  {
+    "id": "total-evacuated",
+    "label": "Pessoas evacuadas (total da temporada)",
+    "value": "~23,000 total (~11,000 still under evacuation order as of Aug 18)",
+    "color": "amber",
+    "source": "Public Safety Canada — Aug 18 federal update; Indigenous Services Canada, as of Sep 14",
+    "contested": false,
+    "delta": "First Nations evacuees down to 178 individuals (17 communities impacted) as of Sep 14, from 4,294 across 25 communities on Aug 18",
+    "deltaDetail": {
+      "value": -4116,
+      "direction": "down",
+      "period": "since Aug 18"
+    },
+    "deltaNote": "8.600 indígenas afetados no país em 18 de ago; em 14 de set, apenas 17 comunidades das Primeiras Nações continuavam afetadas (16 na BC, 1 em SK, 1 em ON), com 5 sob evacuação ativa e 178 pessoas deslocadas",
+    "trend": "down",
+    "lastUpdated": "2026-09-14T00:00:00Z"
+  },
+  {
+    "id": "total-deaths",
+    "label": "Mortes confirmadas",
+    "value": "5",
+    "color": "red",
+    "source": "CBC News, CBS News, government statements",
+    "contested": false,
+    "deltaNote": "1 bombeiro (NS), 3 tripulantes/bombeiros (queda de avião nos NWT), 1 civil (BC)",
+    "lastUpdated": "2026-08-20T04:20:00Z"
+  },
+  {
+    "id": "largest-fire-thunder-bay-36",
+    "label": "Maior incêndio isolado (Thunder Bay 36)",
+    "value": "301,240 ha",
+    "color": "red",
+    "source": "Ontario Aviation, Forest Fire and Emergency Services, as of Sep 5",
+    "contested": false,
+    "delta": "Unchanged vs Sep 3 estimate — activity across the complex remains low as of Sep 5",
+    "deltaNote": "Ainda fora de controle; o maior incêndio florestal já registrado em Ontário. Parte do Complexo Rinker Lake, junto com o Dryden 34 (45.800 ha) e o Dryden 35 (30.158 ha) — o complexo combinado agora soma 377.240 ha; o NOTAM segue em vigor",
+    "trend": "stable",
+    "lastUpdated": "2026-09-06T16:54:33Z"
+  },
+  {
+    "id": "milwaukee-record-aqi",
+    "label": "Leitura recorde do AQI nos EUA (Milwaukee)",
+    "value": "644",
+    "color": "blue",
+    "source": "Wisconsin DNR / Medical Daily",
+    "contested": false,
+    "deltaNote": "Mais que o dobro do recorde histórico anterior de Milwaukee, de 300 (1987)",
+    "lastUpdated": "2026-08-20T04:20:00Z"
+  },
+  {
+    "id": "us-population-under-air-quality-alerts",
+    "label": "População dos EUA sob alertas de qualidade do ar (pico)",
+    "value": "120 million+",
+    "color": "blue",
+    "source": "US National Weather Service / EPA AirNow",
+    "contested": false,
+    "deltaNote": "Mais de 16 estados dos EUA sob alertas, de 14 a 20 de julho",
+    "lastUpdated": "2026-08-20T04:20:00Z"
+  },
+  {
+    "id": "bald-range-fire-size",
+    "label": "Tamanho do incêndio Bald Range (Summerland, BC)",
+    "value": "25,000+ ha",
+    "color": "amber",
+    "source": "BC Wildfire Service / CBC News, as of Sep 4",
+    "contested": false,
+    "delta": "Growth has stalled since Aug 28 estimate",
+    "deltaNote": "Classificado como 'sob controle' em 31 de ago — seu nível mais avançado desde o início, em 7 de ago; ordem de restrição da área revogada em 4 de set. O distrito regional aprovou auxílios de 5 anos para moradia em trailers e reduziu pela metade as taxas de licença de reconstrução de cerca de 150 estruturas destruídas.",
+    "trend": "stable",
+    "lastUpdated": "2026-09-06T16:54:33Z"
+  },
+  {
+    "id": "pear-lake-fire-size",
+    "label": "Tamanho do incêndio Pear Lake (Cariboo, BC)",
+    "value": "165,909 ha",
+    "color": "red",
+    "source": "BC Wildfire Service, as of Sep 23",
+    "contested": false,
+    "delta": "-223 ha vs Sep 3 estimate — minor remapping, not fire reduction; now classified 'under control'",
+    "deltaNote": "Agora classificado como 'sob controle' pelo BC Wildfire Service. Continua sendo o maior incêndio ativo da BC.",
+    "trend": "stable",
+    "lastUpdated": "2026-09-23T18:00:00Z",
+    "deltaDetail": {
+      "value": -223,
+      "direction": "down",
+      "period": "since Sep 3"
+    }
+  },
+  {
+    "id": "nwt-wildfire-total",
+    "label": "Total de incêndios florestais nos Territórios do Noroeste (temporada)",
+    "value": "1,694,210 ha across 289 fires",
+    "color": "green",
+    "source": "NWT Environment and Climate Change, as of Sep 25",
+    "contested": false,
+    "deltaNote": "Apenas 7 incêndios ainda ativos (5 fora de controle, 2 sob controle) e 282 agora declarados extintos, contra 79 ativos (71 fora de controle) em 21 de set, pois o clima de outono praticamente encerra a fase ativa da temporada nos NWT.",
+    "trend": "down",
+    "lastUpdated": "2026-09-25T17:30:00Z",
+    "delta": "+1,299 ha vs Sep 21 estimate (minor remapping); active fire count fell from 79 to 7",
+    "deltaDetail": {
+      "value": -72,
+      "direction": "down",
+      "period": "since Sep 21"
+    }
+  },
+  {
+    "id": "bc-active-fires-outofcontrol-share",
+    "label": "Incêndios ativos na BC / parcela fora de controle",
+    "value": "100 active / 2 out of control",
+    "color": "green",
+    "source": "BC Wildfire Service (via FireRisk.ai live feed), as of Sep 25",
+    "contested": false,
+    "deltaNote": "16 contidos, 82 sob controle. A temporada de incêndios da BC segue perdendo força; o incêndio de Mount Jack, perto de Sooke, agora é um de apenas dois ainda classificados como fora de controle em toda a província.",
+    "trend": "down",
+    "lastUpdated": "2026-09-25T17:30:00Z",
+    "delta": "Down from 105 active / 5 out of control on Sep 23",
+    "deltaDetail": {
+      "value": -5,
+      "direction": "down",
+      "period": "since Sep 23"
+    }
+  },
+  {
+    "id": "mount-jack-fire-size",
+    "label": "Tamanho do incêndio Mount Jack (Sooke, BC)",
+    "value": "337.23 ha — under control",
+    "color": "green",
+    "source": "BC Wildfire Service / Black Press Media, as of Sep 29",
+    "contested": false,
+    "delta": "Reclassified 'under control' Sep 29; remeasured 276.19 → 337.23 ha",
+    "deltaDetail": {
+      "value": 61.04,
+      "direction": "up",
+      "period": "since Sep 26"
+    },
+    "deltaNote": "O comportamento do fogo caiu para o nível 1, com brasas, após chuva; cerca de 60 pessoas designadas. O fechamento do Parque Regional Kapoor e da Galloping Goose Trail foi suspenso em 29 de set. De causa humana, descoberto em 20 de set; o maior incêndio da ilha de Vancouver nesta temporada.",
+    "trend": "stable",
+    "lastUpdated": "2026-09-27T00:00:00Z"
+  },
+  {
+    "id": "ainslie-creek-fire-size",
+    "label": "Tamanho do incêndio Ainslie Creek (Merritt/Fraser Canyon, BC)",
+    "value": "69,705 ha",
+    "color": "amber",
+    "source": "BC Wildfire Service (via FireRisk.ai live feed), as of Sep 25",
+    "contested": false,
+    "delta": "+1,983 ha vs Sep 3 estimate (67,722 ha) — still classified 'being held'",
+    "deltaDetail": {
+      "value": 1983,
+      "direction": "up",
+      "period": "since Sep 3"
+    },
+    "deltaNote": "Contido desde o fim de agosto; retirado da lista de 'incêndios de destaque' da BC em 3 de set. Nenhuma perda de estruturas informada.",
+    "trend": "stable",
+    "lastUpdated": "2026-09-25T17:30:00Z"
+  }
+]

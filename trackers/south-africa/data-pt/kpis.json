@@ -1,0 +1,98 @@
+[
+  {
+    "id": "unemployment-rate",
+    "label": "Taxa de desemprego",
+    "value": "33.7%",
+    "color": "red",
+    "source": "Statistics South Africa, QLFS Q3 2026 (10 Nov 2026)",
+    "contested": false,
+    "delta": "+0.1pp",
+    "deltaNote": "vs. 2º tri. de 2026 (33,6%)",
+    "trend": "up",
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 0.1,
+      "direction": "up",
+      "period": "since Q2 2026 (pp)"
+    }
+  },
+  {
+    "id": "gdp-usd",
+    "label": "PIB (nominal)",
+    "value": "$399 bn",
+    "color": "amber",
+    "source": "World Bank, 2023",
+    "contested": false,
+    "delta": "-3.1%",
+    "deltaNote": "vs. 2022 em dólares",
+    "trend": "down",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  },
+  {
+    "id": "gini-coefficient",
+    "label": "Coeficiente de Gini",
+    "value": "0.63",
+    "color": "red",
+    "source": "World Bank, 2022",
+    "contested": true,
+    "contestNote": "O maior do mundo; o Gini de consumo (cerca de 0,57) dá um número menor",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  },
+  {
+    "id": "years-democracy",
+    "label": "Anos de democracia",
+    "value": "32 years",
+    "color": "green",
+    "source": "Electoral Commission of South Africa",
+    "contested": false,
+    "deltaNote": "Primeiras eleições não raciais realizadas em 27 de abril de 1994",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  },
+  {
+    "id": "population",
+    "label": "População",
+    "value": "64.7 million",
+    "color": "blue",
+    "source": "World Bank (SP.POP.TOTL), 2025",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":3.2,"direction":"up","period":"since 2026-04-25"}
+  },
+  {
+    "id": "hiv-prevalence",
+    "label": "Prevalência de HIV (adultos)",
+    "value": "18.3%",
+    "color": "red",
+    "source": "UNAIDS, 2023",
+    "contested": false,
+    "deltaNote": "Maior carga de HIV do mundo; cerca de 7,8 milhões de pessoas vivendo com HIV",
+    "trend": "down",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  },
+  {
+    "id": "anc-parliament-seats",
+    "label": "Cadeiras do ANC no Parlamento",
+    "value": "159 / 400",
+    "color": "amber",
+    "source": "Electoral Commission of South Africa, May 2024",
+    "contested": false,
+    "delta": "-71 seats",
+    "deltaNote": "Primeira vez que o ANC cai abaixo de 50% desde 1994; 39,7% dos votos",
+    "trend": "down",
+    "lastUpdated": "2026-04-25T00:00:00Z"
+  },
+  {
+    "id": "load-shedding-hours",
+    "label": "Dias sem racionamento de energia (load-shedding)",
+    "value": "441 days",
+    "color": "green",
+    "source": "Eskom, as of 4 August 2026",
+    "contested": false,
+    "deltaNote": "Sequência sem racionamento desde 16 de maio de 2025; queda em relação a cerca de 6.900 horas acumuladas de apagões em 2023",
+    "trend": "up",
+    "lastUpdated": "2026-08-10T00:00:00Z"
+  }
+]

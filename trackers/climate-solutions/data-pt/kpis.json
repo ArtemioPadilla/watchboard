@@ -16,12 +16,12 @@
     "label": "Custo da energia solar em escala de usina (LCOE)",
     "value": "$0.044/kWh",
     "color": "green",
-    "source": "IRENA Renewable Power Costs 2023",
+    "source": "IRENA Renewable Power Generation Costs in 2025 (via PV Tech)",
     "contested": false,
     "delta": "−89%",
     "deltaNote": "Redução de custo desde 2010 (US$ 0,40/kWh)",
     "trend": "down",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "global-ev-share",
@@ -33,54 +33,59 @@
     "delta": "+5 pp",
     "deltaNote": "A AIE confirmou 20,2 milhões de EVs vendidos em 2025 — 1 em cada 4 carros novos no mundo. China: ~55% de participação de EVs; Europa: 28%; EUA: ~10%. A frota global de EVs agora desloca 1,2 Mb/d de petróleo. Previsão para 2026: 23 milhões de EVs (28% de participação).",
     "trend": "up",
-    "lastUpdated": "2026-05-21T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "clean-energy-investment",
     "label": "Investimento global em energia limpa",
     "value": "$2.3 trillion",
     "color": "green",
-    "source": "BloombergNEF Energy Transition Investment Trends 2026",
+    "source": "BloombergNEF Energy Transition Investment Trends 2026 (Jan 26, 2026)",
     "contested": false,
-    "delta": "+10% vs 2024",
-    "deltaNote": "Recorde de US$ 2,3 tri em 2025 — primeira vez acima de US$ 2,3 tri; mais de 2x os gastos com combustíveis fósseis",
+    "delta": "+8% vs 2024",
+    "deltaNote": "Recorde de US$ 2,3 tri em 2025; o investimento em oferta de energia limpa superou o investimento em oferta de combustíveis fósseis pelo segundo ano",
     "trend": "up",
-    "lastUpdated": "2026-04-29T14:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "netzero-commitments",
     "label": "Países com metas de emissões líquidas zero",
     "value": "140+",
     "color": "blue",
-    "source": "Energy & Climate Intelligence Unit (2024)",
+    "source": "Net Zero Tracker via Carbon Brief (May 2026): 140 of 198 countries",
     "contested": true,
     "contestNote": "Muitas metas carecem de planos de implementação ou legislação críveis",
     "trend": "up",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "india-nonfossil-power-share",
     "label": "Capacidade instalada de energia não fóssil da Índia",
-    "value": ">50%",
+    "value": ">54%",
     "color": "green",
-    "source": "Government of India PIB / MNRE (May 2026)",
+    "source": "MNRE via Mercom (Jul 31, 2026 data)",
     "contested": false,
     "delta": "5 years early",
-    "deltaNote": "Superou a meta de 50% da NDC em maio de 2026, cinco anos antes do compromisso de 2030 do Acordo de Paris. Mais de 254 GW de capacidade não fóssil; 55,3 GW adicionados no ano fiscal 2025-26 (recorde de adição em um único ano).",
+    "deltaNote": "Ultrapassou a meta de 50% da NDC em maio de 2026, cinco anos antes do compromisso de 2030 do Acordo de Paris. 300,5 GW de capacidade não fóssil em 31 de jul. de 2026, de cerca de 552 GW no total; 55,3 GW adicionados no ano fiscal 2025-26 (recorde de adição em um único ano).",
     "trend": "up",
-    "lastUpdated": "2026-05-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "co2-captured-ccs",
     "label": "CO₂ capturado por ano (CCS + DAC)",
-    "value": "~50 MtCO₂/yr",
+    "value": "68 Mtpa capacity",
     "color": "amber",
-    "source": "IEA CCS Report 2023 / Global CCS Institute",
+    "source": "Global CCS Institute, Global Status of CCS 2026 (data at Jul 31, 2026)",
     "contested": false,
-    "delta": "+15%",
-    "deltaNote": "Ainda <1% do necessário até 2050 em cenários de emissões líquidas zero",
+    "delta": "+6%",
+    "deltaDetail": {
+      "value": 4,
+      "direction": "up",
+      "period": "since GSR 2025 (64 Mtpa)"
+    },
+    "deltaNote": "Capacidade de captura em operação (113 projetos), não toneladas realmente capturadas. Ainda menos de 1% do necessário até 2050 em cenários de emissões líquidas zero",
     "trend": "up",
-    "lastUpdated": "2026-04-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "amazon-deforestation",
@@ -99,12 +104,13 @@
     "label": "Armazenamento global em baterias instalado (2025)",
     "value": "112 GW / 307 GWh",
     "color": "green",
-    "source": "BloombergNEF Energy Storage Market Outlook 1H 2026",
+    "source": "BloombergNEF Energy Storage Market Outlook 1H 2026 (via pv magazine, May 11, 2026)",
     "contested": false,
     "delta": "+48% vs 2024",
     "deltaNote": "O armazenamento de energia entrou na 'era dos 100 GW' em 2025. A razão solar-armazenamento caiu de 56:1 (2016) para 6:1 (2025). A BNEF projeta 158 GW / 459 GWh instalados em 2026 e 2,9 TW acumulados até 2036.",
     "trend": "up",
-    "lastUpdated": "2026-05-21T00:00:00.000Z"
+    "lastUpdated": "2026-12-18",
+    "static": true
   },
   {
     "id": "wind-capacity-added-2024",
@@ -116,7 +122,8 @@
     "delta": "+36% vs 2024",
     "deltaNote": "2025 superou com folga o recorde de 2024, de 117 GW; eólica + solar = 96,8% de todas as novas adições renováveis",
     "trend": "up",
-    "lastUpdated": "2026-04-20T12:30:00.000Z"
+    "lastUpdated": "2026-04-20T12:30:00.000Z",
+    "static": true
   },
   {
     "id": "renewables-share-global-electricity",
@@ -128,19 +135,25 @@
     "delta": "Overtook coal (33.0%)",
     "deltaNote": "Média do ano completo de 2025; superou o carvão globalmente pela primeira vez desde 1919. Marco de abril de 2026: só eólica+solar chegou a 22% da eletricidade global vs. 20% do gás — o primeiro mês em que eólica+solar combinadas superaram o gás no mundo (Ember, 22 de maio de 2026; 531 TWh vs. 477 TWh). Junho de 2026: só a solar tornou-se a maior fonte de energia da UE, com 25% de participação (52 TWh) — o primeiro mês em que uma única fonte não fóssil liderou a geração da UE (Ember, 14 de jul de 2026).",
     "trend": "up",
-    "lastUpdated": "2026-07-14T00:00:00.000Z"
+    "lastUpdated": "2026-07-14T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "global-monthly-ev-sales-record",
     "label": "Recorde mensal global de vendas de EVs",
-    "value": "2.0 million (June 2026)",
+    "value": "2.26 million (Nov 2026)",
     "color": "blue",
-    "source": "Rho Motion / Benchmark Mineral Intelligence (Jul 9, 2026)",
+    "source": "Benchmark Mineral Intelligence / Rho Motion (Dec 10, 2026)",
     "contested": false,
-    "delta": "+7% YoY",
-    "deltaNote": "Primeiro mês-calendário com mais de 2 milhões de EVs vendidos no mundo. 1º sem. de 2026 acumulado: 9,6 milhões, +27% no ano. A Europa estabeleceu recorde mensal histórico (+31% a/a); a América do Norte caiu no acumulado do ano depois que o crédito fiscal federal para EVs nos EUA expirou em set de 2025.",
+    "delta": "+11% YoY",
+    "deltaDetail": {
+      "value": 11,
+      "direction": "up",
+      "period": "since Nov 2025"
+    },
+    "deltaNote": "Maior mês de 2026 (set. 2,15 M, out. 2,09 M, jun. 2,0 M). Acumulado de 2026: 19,9 M, +5%. Europa +34% em base anual, para 550 mil; China -6%; América do Norte +22%.",
     "trend": "up",
-    "lastUpdated": "2026-07-09T00:00:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "germany-solar-capacity-128gwp",

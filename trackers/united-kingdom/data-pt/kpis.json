@@ -1,0 +1,105 @@
+[
+  {
+    "id": "days-since-founding",
+    "label": "Dias desde a fundação (927 d.C.)",
+    "value": "401,630",
+    "color": "blue",
+    "source": "UK Parliament / The National Archives",
+    "contested": false,
+    "deltaNote": "Da unificação da Inglaterra por Athelstan em 927 d.C. a 18 de agosto de 2026",
+    "trend": "up",
+    "lastUpdated": "2026-08-18",
+    "dayCounter": {
+      "from": "startDate",
+      "mode": "daysSince"
+    }
+  },
+  {
+    "id": "uk-population",
+    "label": "População do Reino Unido",
+    "value": "69.5 million",
+    "color": "blue",
+    "source": "World Bank (SP.POP.TOTL), 2025",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":1.9,"direction":"up","period":"since 2026-04-25"}
+  },
+  {
+    "id": "nhs-waiting-list",
+    "label": "Fila de espera do NHS England",
+    "value": "7.11 million",
+    "color": "amber",
+    "source": "NHS England, May 2026",
+    "contested": false,
+    "contestNote": "Meta de 18 semanas cumprida pela primeira vez desde 2020; maior redução mensal em 17 anos; 450 mil a menos esperando mais de 18 semanas em relação ao mês anterior",
+    "delta": "-510k",
+    "deltaNote": "Queda em relação ao pico de 7,62 milhões (junho de 2024); padrão constitucional de 18 semanas alcançado pela primeira vez desde a pandemia de covid-19",
+    "trend": "down",
+    "lastUpdated": "2026-05-19"
+  },
+  {
+    "id": "uk-inflation-cpi",
+    "label": "Inflação CPI do Reino Unido",
+    "value": "3.6%",
+    "color": "amber",
+    "source": "Office for National Statistics (ONS), November 2026",
+    "contested": false,
+    "delta": "-7.5pp",
+    "deltaNote": "Queda em relação ao pico de 11,1% (out. de 2022); inalterada em relação aos 3,6% de outubro de 2026, pois combustíveis mais baratos compensaram alimentos e roupas mais caros",
+    "deltaDetail": {
+      "value": 0.1,
+      "direction": "up",
+      "period": "1mo"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-19"
+  },
+  {
+    "id": "scotland-independence-polling",
+    "label": "Apoio à independência da Escócia (média das pesquisas)",
+    "value": "~48%",
+    "color": "amber",
+    "source": "What Scotland Thinks / YouGov / Savanta, 2025",
+    "contested": true,
+    "contestNote": "As pesquisas variam de 45–52% conforme a formulação da pergunta; segundo referendo bloqueado pelo governo do Reino Unido",
+    "trend": "stable",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "uk-gdp",
+    "label": "PIB do Reino Unido (nominal)",
+    "value": "$3.1 trillion",
+    "color": "green",
+    "source": "Office for National Statistics (ONS) / IMF, 2024",
+    "contested": false,
+    "delta": "+1.1%",
+    "deltaNote": "Crescimento do PIB do Reino Unido em 2024; recuperação da recessão técnica de 2023",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  },
+  {
+    "id": "uk-unemployment-rate",
+    "label": "Taxa de desemprego do Reino Unido",
+    "value": "4.9%",
+    "color": "amber",
+    "source": "Office for National Statistics (ONS), April 2026",
+    "contested": false,
+    "delta": "+1.4pp",
+    "deltaNote": "Alta em relação às mínimas históricas de 3,5% em 2022; desemprego juvenil em 15,8%; 721 mil vagas de emprego",
+    "trend": "up",
+    "lastUpdated": "2026-05-09"
+  },
+  {
+    "id": "national-debt-pct-gdp",
+    "label": "Dívida nacional (% do PIB)",
+    "value": "~100%",
+    "color": "red",
+    "source": "Office for National Statistics (ONS) / HM Treasury, 2025",
+    "contested": false,
+    "delta": "+60pp",
+    "deltaNote": "Dobrou em relação a cerca de 40% antes da crise financeira de 2008; a maior desde a década de 1960",
+    "trend": "up",
+    "lastUpdated": "2026-04-25"
+  }
+]

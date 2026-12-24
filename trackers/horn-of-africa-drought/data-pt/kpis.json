@@ -34,12 +34,17 @@
   },
   {
     "id": "somalia-displaced-2026",
-    "label": "Deslocados na Somália em 2026 (até abr)",
-    "value": "500K+",
+    "label": "Deslocados na Somália em 2026 (até ago.)",
+    "value": "700K+",
     "color": "amber",
-    "source": "NRC via Al Jazeera, 27 Apr 2026",
+    "source": "NRC press release, 27 Aug 2026 (500K+ by drought)",
     "contested": false,
-    "lastUpdated": "2026-10-15T12:00:00.000Z"
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {
+      "value": 200000,
+      "direction": "up",
+      "period": "since Apr 2026"
+    }
   },
   {
     "id": "somalia-plan-ask",
@@ -52,13 +57,18 @@
   },
   {
     "id": "somalia-plan-funded",
-    "label": "Plano da Somália financiado (mai de 2026)",
-    "value": "~15%",
+    "label": "Plano da Somália financiado (ago. de 2026)",
+    "value": "~30%",
     "color": "red",
-    "source": "OCHA via press, May 2026",
+    "source": "NRC press release, 27 Aug 2026",
     "contested": true,
-    "lastUpdated": "2026-10-15T12:00:00.000Z",
-    "contestNote": "10,9% (5 mar), 12,2% (6 abr), ~15% (mai)"
+    "lastUpdated": "2026-12-19",
+    "contestNote": "10,9% (5 mar.), 12,2% (6 abr.), cerca de 15% (mai.), cerca de 30% (ago.)",
+    "deltaDetail": {
+      "value": 15,
+      "direction": "up",
+      "period": "since May 2026 (pct points)"
+    }
   },
   {
     "id": "kenya-food-insecure",

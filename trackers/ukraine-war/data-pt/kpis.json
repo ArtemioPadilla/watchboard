@@ -2,44 +2,47 @@
   {
     "id": "russian-casualties",
     "label": "Baixas militares russas",
-    "value": "~1.692M",
+    "value": "~1.699M",
     "color": "red",
-    "source": "Ukrainian General Staff via mod.gov.ua (Dec 17, 2026)",
+    "source": "Ukrainian General Staff via La Tercera/Europa Press (Dec 21, 2026)",
     "contested": true,
-    "contestNote": "A Rússia nunca divulgou números oficiais de baixas. O Estado-Maior ucraniano informou cerca de 1.691.513 perdas totais de pessoal russo em 17 de dez. de 2026 (+1.766 no último relatório diário). O ISW observa que as baixas russas mensais ficaram acima de 40.000 todos os meses desde julho de 2026. Estimativas anteriores: Meduza/Mediazona, mais de 239.354 mortos confirmados por nome (2026); The Economist (maio de 2026), 1,1-1,5 milhão de mortos + feridos; MIVD dos Países Baixos (abr. de 2026), 1,2 milhão de perdas permanentes.",
-    "delta": "+1,766 (Dec 17 daily report)",
-    "deltaNote": "O total acumulado subiu de cerca de 1.525.570 (25 de set.) para cerca de 1.691.513 (17 de dez.), segundo o Estado-Maior.",
+    "contestNote": "A Rússia nunca divulgou números oficiais de baixas. O Estado-Maior ucraniano informou cerca de 1.698.574 baixas totais de pessoal russo até 21 de dez. de 2026 (+1.950 nas últimas 24 horas). O ISW observa que as baixas russas mensais superam 40.000 em todos os meses desde julho de 2026. Estimativas anteriores: Meduza/Mediazona, mais de 239.354 mortos confirmados por nome (2026); The Economist (maio de 2026), 1,1-1,5 M de mortos e feridos; MIVD da Holanda (abr. de 2026), 1,2 M de perdas permanentes.",
     "deltaDetail": {
-      "value": 1766,
+      "value": 1950,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "ukrainian-casualties",
     "label": "Baixas militares ucranianas",
-    "value": "~500–600K",
+    "value": "~525–625K",
     "color": "amber",
-    "source": "CSIS estimate (Jan 2026)",
+    "source": "CSIS estimate (Jul 1, 2026)",
     "contested": true,
     "contestNote": "Zelenskyy declarou 55.000 mortos (2026); o projeto UALosses documentou 86.142 por nome + mais de 89.000 desaparecidos. O CSIS estima de 100 mil a 140 mil mortos. Autoridades ocidentais (fev. de 2026): 250 mil a 300 mil no total de mortos + feridos.",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "civilian-casualties-un",
     "label": "Mortes de civis verificadas (ONU)",
-    "value": "15,172+",
+    "value": "17,994+",
     "color": "red",
-    "source": "UN OHCHR (through Jan 2026)",
+    "source": "UN HRMMU via Ukrainska Pravda (Nov 17, 2026; through Oct 2026)",
     "contested": true,
-    "contestNote": "A ONU enfatiza que os números reais são consideravelmente maiores devido à subnotificação. 2025 foi o ano mais mortal para civis desde 2022; alta de 31% em relação a 2024.",
-    "delta": "+2,514 in 2025",
+    "contestNote": "A ONU ressalta que os números reais são consideravelmente maiores por causa da subnotificação. 2025 foi o ano mais letal para civis desde 2022; alta de 31% sobre 2024. De jan. a out. de 2026: 2.957 mortos.",
+    "delta": "+2,822 since Jan 2026",
     "deltaNote": "Alta de 31% em relação a 2024",
+    "deltaDetail": {
+      "value": 2822,
+      "direction": "up",
+      "period": "since Jan 2026"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "territory-occupied",

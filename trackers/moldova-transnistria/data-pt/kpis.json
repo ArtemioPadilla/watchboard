@@ -24,7 +24,8 @@
       "direction": "up",
       "period": "since Sep 24"
     },
-    "lastUpdated": "2026-09-27T14:00:00.000Z"
+    "lastUpdated": "2026-09-27T14:00:00.000Z",
+    "static": true
   },
   {
     "id": "kpi-border-crossings-struck",
@@ -45,12 +46,17 @@
   {
     "id": "kpi-romania-drones-downed-2026",
     "label": "Drones abatidos sobre a Romênia (total de 2026)",
-    "value": "4",
+    "value": "6",
     "color": "amber",
-    "source": "Romanian Ministry of National Defence",
+    "source": "Romanian Ministry of National Defence via Agerpres (Oct 19, 2026); unchanged at Dec 2 per Liga",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 16"
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-ogrf-troop-strength",
@@ -66,35 +72,46 @@
   {
     "id": "kpi-cobasna-depot-tonnage",
     "label": "Estoque do depósito de munições de Cobasna",
-    "value": "~19,000-22,000 tonnes",
+    "value": "~14,000 tonnes (gross)",
     "color": "amber",
-    "source": "Balkan Insight / regional security analysts",
+    "source": "Moldpres citing AIM director Radu Cîșleanu / SIS-AIM report (Aug 21, 2026)",
     "contested": true,
-    "contestNote": "Sem inspeção independente recente; as estimativas variam conforme a fonte.",
+    "contestNote": "Sem inspeção independente recente; as estimativas variam entre as fontes. Números anteriores eram de cerca de 19.000 a 22.000 toneladas; SIS/AIM calculam a massa explosiva líquida em cerca de 2.800 toneladas.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaDetail": {
+      "value": -5000,
+      "direction": "down",
+      "period": "vs prior ~19,000 estimate"
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-eu-clusters-opened",
     "label": "Grupos de negociação de adesão à UE abertos",
-    "value": "2 of 6",
+    "value": "All clusters open",
     "color": "green",
-    "source": "Council of the European Union",
+    "source": "Euronews, Dec 18, 2026",
     "contested": false,
-    "trend": "stable",
-    "delta": "Sep 9: Hungary did not extend its Ukraine veto to Moldova's cluster 3, opening a possible procedural path to decouple the two tracks; no formal cluster-opening ceremony confirmed yet, and Ukraine's parallel cluster remains blocked",
-    "lastUpdated": "2026-09-10T00:00:00.000Z"
+    "trend": "up",
+    "delta": "Hungary lifted its veto; the last two clusters were marked open on Dec 18",
+    "deltaDetail": {
+      "value": 0,
+      "direction": "up",
+      "period": "since Sep 10"
+    },
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-pas-election-margin",
     "label": "Maioria parlamentar do PAS (eleição de set de 2025)",
     "value": "50.2% / 55 seats",
     "color": "green",
-    "source": "OSW Centre for Eastern Studies",
+    "source": "International IDEA Democracy Tracker (Sep 2025 result, confirmed Dec 2026)",
     "contested": true,
     "contestNote": "Resultado certificado pela CEC da Moldávia; o líder do Bloco Patriótico, Igor Dodon, contesta a legitimidade sem respaldo de observadores internacionais.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19",
+    "static": true
   },
   {
     "id": "kpi-electricity-cuciurgan-share",
@@ -117,7 +134,7 @@
     "contestNote": "A Moldávia autorizou apenas a seção da Embaixada da Rússia em Chisinau; a Rússia e as autoridades da Transnístria abriram 17 seções adicionais (15 endereços divulgados) em 8 cidades sem consentimento de Chisinau para a eleição da Duma de 18 a 20 de set.",
     "trend": "up",
     "delta": "Voting closed Sep 20 after more than 21,000 people voted by midday; Romania's Foreign Ministry formally condemned the vote on Sep 19 as a violation of Moldovan sovereignty, while Russian MFA spokeswoman Maria Zakharova told Chisinau to stop actions 'against democracy, international law and common sense'. Final official turnout not yet published.",
-    "lastUpdated": "2026-09-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-19"
   },
   {
     "id": "kpi-citizenship-applications-filed",

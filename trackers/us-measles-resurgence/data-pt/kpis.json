@@ -2,20 +2,20 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "Casos confirmados de sarampo em 2026 (EUA)",
-    "value": "6,943",
+    "value": "9,210",
     "color": "red",
-    "source": "CDC via Contagion Live, Dec 4, 2026 update (data through Dec 3)",
+    "source": "CDC measles data page, Dec 18, 2026 update (data through Dec 17)",
     "contested": true,
     "contestNote": "O CDC publica apenas casos confirmados em laboratório até um corte semanal; painéis estaduais e monitores independentes costumam apresentar números mais altos.",
-    "delta": "+904",
-    "deltaNote": "contra 6.039 na atualização anterior (intervalo de nove dias)",
+    "delta": "+2,267",
+    "deltaNote": "contra 6.943 na atualização de 4 de dez.",
     "deltaDetail": {
-      "value": 904,
+      "value": 2267,
       "direction": "up",
-      "period": "since Nov 24"
+      "period": "since Dec 4"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-06T23:00:00.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-2025-national-cases",
@@ -25,45 +25,46 @@
     "source": "CDC year-end 2025 measles data",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "lastUpdated": "2026-08-20T04:28:03Z",
+    "static": true
   },
   {
     "id": "kpi-states-affected",
     "label": "Jurisdições com casos em 2026",
     "value": "47",
     "color": "amber",
-    "source": "CDC measles case count dashboard, Nov 6, 2026 update",
+    "source": "CDC measles data page, Dec 18, 2026 update",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-11-07T18:36:52.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-outbreak-associated-share",
     "label": "Casos associados a surtos (2026)",
     "value": "96%",
     "color": "red",
-    "source": "CDC via Contagion Live, Nov 13, 2026 (5,216 of 5,412)",
+    "source": "CDC measles data page, Dec 18, 2026 (8,868 of 9,210)",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-11-21T20:30:56.000Z"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-deaths-total",
     "label": "Mortes confirmadas por sarampo",
-    "value": "CDC: 17 (now matches state counts)",
+    "value": "CDC: 22",
     "color": "red",
-    "source": "STAT News (AP), Dec 11, 2026: CDC adopts state-style death definition",
+    "source": "CDC measles data page, Dec 18, 2026 update; Reuters Dec 18",
     "contested": true,
-    "contestNote": "A Pensilvânia usa uma ampla classificação de 'associado ao sarampo' (teste positivo, independentemente da causa imediata). O legista do condado de Lancaster concluiu em 9 de set. que apenas 1 das 2 primeiras mortes na PA foi causada diretamente pelo sarampo. A contagem federal do CDC exclui os bebês da PA por orientação do secretário de Saúde, Kennedy.",
-    "delta": "+4 CDC",
-    "deltaNote": "O CDC subiu de 13 para 17 em 11 de dez. após adotar a definição do CSTE",
+    "contestNote": "A Pensilvânia usa uma classificação ampla de 'associada ao sarampo' (teste positivo, independentemente da causa imediata). O legista do condado de Lancaster concluiu em 9 de set. que apenas 1 das 2 primeiras mortes na Pensilvânia foi causada diretamente pelo sarampo. O CDC adotou uma definição de morte no estilo estadual em 11 de dez.",
+    "delta": "+5 CDC",
+    "deltaNote": "O CDC passou de 17 (11 de dez.) para 22 (18 de dez.)",
     "deltaDetail": {
-      "value": 4,
+      "value": 5,
       "direction": "up",
-      "period": "Dec 11 update"
+      "period": "7d"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-11"
+    "lastUpdated": "2026-12-20"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",

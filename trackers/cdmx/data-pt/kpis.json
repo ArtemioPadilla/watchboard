@@ -34,7 +34,7 @@
     "delta": "-57% daily homicides in June 2026 vs June 2018",
     "deltaNote": "Brugada (13 de jul de 2026): junho de 2026 — mês de abertura da Copa do Mundo — fechou com 1,8 homicídio doloso por dia, queda de 57% em relação a 4,2/dia em junho de 2018 e o menor número mensal em 15 anos. Homicídios dolosos caíram 31% desde o início de sua gestão; crimes de alto impacto no 1º sem. de 2026 caíram 64% vs. o 1º sem. de 2019 e 8% vs. o 1º sem. de 2025. A SSC (3 de ago de 2026) citou dados do INEGI mostrando redução de 16,4% a/a nos homicídios (817 em 2025 vs. 978 em 2024). O relatório de estratégia de julho de 2026 da SSC (apresentado em 10 de ago) citou 464 mandados de prisão por homicídio cumpridos de jan a jul de 2026, alta de 27,8% vs. o mesmo período de 2024 e 203% acima dos níveis de 2019, além de 217 mandados de prisão cumpridos no total em 2026 (de 373 desde 2024). Brugada anunciou em 9 de set de 2026 que agosto de 2026 foi o agosto com menos homicídios da CDMX em 29 anos, junto com o lançamento da estratégia de policiamento de proximidade 'Código 1' (2.044 patrulhas, 8.176 agentes em 1.022 cuadrantes) e a expansão da rede de câmeras para 120.000 unidades — mesmo com a disputa territorial entre Unión Tepito e Anti-Unión tendo matado pelo menos 11 pessoas desde o início de agosto de 2026, incluindo duas mulheres (Odette Rosas, 18, e Abigail Herrera, 19) baleadas ao deixar as celebrações da Independência em Tepito em 16 de set, depois de acusadas de 'trair' a facção Anti-Unión. A SSC deteve três supostos membros da Anti-Unión em 17 de set, apreendendo duas armas de fogo e cerca de 300 doses de entorpecentes. Brugada (8 de dez de 2026): novembro de 2026 teve média de 1,93 homicídio doloso por dia, o menor novembro em 14 anos.",
     "trend": "down",
-    "lastUpdated": "2026-12-11"
+    "lastUpdated": "2026-12-18"
   },
   {
     "id": "metro_daily_ridership",
@@ -61,19 +61,19 @@
   {
     "id": "cutzamala_reservoir_level",
     "label": "Nível do reservatório Cutzamala",
-    "value": "97.45%",
+    "value": "97.1%",
     "color": "green",
-    "source": "N+ / CONAGUA, Dec 1, 2026",
+    "source": "N+ / CONAGUA, corrected report Dec 11, 2026",
     "contested": false,
-    "contestNote": "Chegou a 97,45% (762,5 de 782,5 milhões de m³) em 1º de dez de 2026, ligeiramente abaixo dos 97,51% de 30 de nov. A estação chuvosa terminou com o sistema em seu melhor nível em 8 anos, ante a mínima de 28–30% de maio de 2024.",
-    "delta": "Best level in 8 years",
+    "contestNote": "A Conagua corrigiu um erro de digitação (Valle de Bravo aparecia com 61,14% em vez de 99,14%) que fez o sistema parecer cair cerca de 20 pontos; as três represas continham cerca de 759,8 milhões de m³ (mais de 97%), depois de 97,5% em 1º de dez.",
+    "delta": "Best level in 8 years (97.5% Dec 1)",
     "deltaNote": "O governo Brugada declarou que não se esperam faltas de água em 2026 com base nos níveis atuais de armazenamento",
     "trend": "up",
-    "lastUpdated": "2026-12-11",
+    "lastUpdated": "2026-12-18",
     "deltaDetail": {
-      "value": 20.5,
-      "direction": "up",
-      "period": "pts since May 2026"
+      "value": -0.35,
+      "direction": "down",
+      "period": "since Dec 1"
     }
   },
   {
@@ -86,7 +86,8 @@
     "delta": "+8.8% vs 2024",
     "deltaNote": "Inclui MXN 23 bi para a modernização do Metrô — maior investimento da história no Metrô",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-04-25T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "land_subsidence_rate",

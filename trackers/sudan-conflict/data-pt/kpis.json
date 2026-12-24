@@ -24,24 +24,23 @@
   {
     "id": "food-insecure",
     "label": "Em insegurança alimentar aguda",
-    "value": "19.5 million (28.9M peak projected)",
+    "value": "19.5 million",
     "color": "red",
-    "source": "WFP/FAO/UNICEF Joint Report May 2026",
+    "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
-    "contestNote": "19,5 milhões de sudaneses (2 em 5) enfrentam insegurança alimentar aguda (IPC 3+) em meados de maio de 2026, segundo relatório conjunto do PMA/FAO/UNICEF. Destes, 5 milhões estão em fome de emergência (IPC 4) e 135.000 em fome catastrófica (IPC 5). O IPC projeta um pico de 28,9 milhões na estação de escassez (junho–agosto de 2026). Fome confirmada em El Fasher e Kadugli; mais de 20 áreas adicionais em risco crítico de fome. O apelo da ONU está financiado em apenas cerca de 20%.",
+    "contestNote": "Quase 19,5 milhões de pessoas, duas em cada cinco, estão na Fase 3 do IPC ou acima: cerca de 14 milhões em Crise, mais de 5 milhões em Emergência e quase 135.000 em Catástrofe. Esta análise não encontrou nenhuma área em Fome (Famine) na ocasião e 14 em risco.",
     "trend": "up",
-    "lastUpdated": "2026-05-18T14:30:00.000Z"
+    "lastUpdated": "2026-12-24T16:20:00Z"
   },
   {
     "id": "famine-risk",
     "label": "Enfrentando inanição (IPC5)",
-    "value": "400,000+",
+    "value": "~135,000",
     "color": "red",
-    "source": "UN OCHA / IPC 2026",
+    "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
-    "contestNote": "Duas fomes formalmente declaradas: El-Fasher (Darfur do Norte) e Kadugli (Cordofão do Sul); mais de 20 áreas adicionais em risco crítico de fome",
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "Pessoas na Fase 5 do IPC (Catástrofe) na análise de maio de 2026, a mais recente publicada para o país inteiro.",
+    "lastUpdated": "2026-12-24T16:20:00Z"
   },
   {
     "id": "children-displaced",
@@ -147,14 +146,13 @@
   },
   {
     "id": "famine-zones-active",
-    "label": "Zonas de fome ativas na Fase 5 do IPC",
-    "value": "2 declared (El Fasher + Kadugli)",
+    "label": "Áreas em risco de fome",
+    "value": "13 areas, through January 2027",
     "color": "red",
-    "source": "WFP/FAO/UNICEF Joint Report May 2026",
+    "source": "FAO/WFP Hunger Hotspots, 27 Nov 2026",
     "contested": false,
-    "contestNote": "Fome na Fase 5 do IPC confirmada em El Fasher (Darfur do Norte — sob cerco/ocupação da RSF desde out. de 2025) e Kadugli (Cordofão do Sul — as SAF romperam pela 3ª vez o cerco da RSF-SPLM-N em 20 de maio; o primeiro comboio de suprimentos desde janeiro chegou no mesmo dia, derrubando os preços dos alimentos). Mais de 20 áreas adicionais em risco crítico de fome. 135.000 em inanição catastrófica da Fase 5 do IPC em todo o país.",
-    "trend": "up",
-    "lastUpdated": "2026-05-21T14:25:00.000Z"
+    "contestNote": "Em Darfur do Norte e Kordofan do Sul, no pior cenário que as agências consideram plausível. A análise de maio de 2026 não classificou nenhuma área em Fome (Famine). A fome havia sido confirmada em El Fasher e Kadugli na análise anterior, no fim de 2025. Em dois campos de deslocados em Darfur do Sul, a desnutrição aguda já está acima do limiar de fome.",
+    "lastUpdated": "2026-12-24T16:20:00Z"
   },
   {
     "id": "missing-persons",

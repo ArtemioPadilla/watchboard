@@ -34,20 +34,20 @@
   {
     "id": "gasoline-retail-price",
     "label": "Preço no varejo da AI-95",
-    "value": "77.86 RUB/L official; 200–350 RUB/L black market (Crimea)",
+    "value": "78.61 RUB/L official; 200–350 RUB/L black market (Crimea)",
     "color": "amber",
-    "source": "Rosstat via The Moscow Times, Dec 9 2026 (week of Dec 1-7) / Meduza, Aug 27 2026",
+    "source": "Rosstat via The Moscow Times, Dec 16 2026 (week of Dec 8-14) / Meduza, Aug 27 2026",
     "contested": true,
     "contestNote": "As médias nacionais oficiais da Rosstat permanecem bem abaixo dos preços de postos independentes e do mercado negro; a diferença é mais extrema na Crimeia ocupada, onde a AI-95 teve média de 155,96 RUB/L mesmo em postos que informam formalmente, com preços do mercado negro não oficiais relatados muito mais altos ainda.",
-    "delta": "+0.74 RUB/L",
+    "delta": "+0.75 RUB/L",
     "deltaDetail": {
-      "value": 0.74,
+      "value": 0.75,
       "direction": "up",
       "period": "7d"
     },
-    "deltaNote": "Monitoramento semanal da Rosstat: AI-95 a 77,86 RUB/L em 7 de dez. contra 77,12 em 30 de nov.; gasolina no varejo +1,0% na semana, +0,8% na semana anterior",
+    "deltaNote": "Monitoramento semanal do Rosstat: AI-95 a 78,61 RUB/L em 14 de dez., contra 77,86 em 7 de dez.; gasolina no varejo +1,0% na semana",
     "trend": "up",
-    "lastUpdated": "2026-12-14"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "crude-throughput",
@@ -62,9 +62,9 @@
       "direction": "down",
       "period": "since Oct 2026"
     },
-    "deltaNote": "Abaixo de cerca de 4,2 milhões de barris/dia em outubro; pelo menos 18 refinarias atacadas desde o fim de outubro; a Kpler espera uma recuperação parcial para 3,5-3,6 milhões em dezembro",
+    "deltaNote": "Abaixo de cerca de 4,2 M barris/dia em outubro; pelo menos 18 refinarias atacadas desde o fim de outubro; a Kpler espera recuperação parcial para 3,5-3,6 M em dezembro; a primeira quinzena de dezembro teve média de cerca de 3,3 M barris/dia (fontes da Reuters via OilPrice, 17 de dez.)",
     "trend": "down",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "states-of-emergency",
@@ -79,25 +79,35 @@
   {
     "id": "belarus-gasoline-imports",
     "label": "Importações de gasolina da Belarus",
-    "value": "~141,000 tonnes/month",
+    "value": "~144,000 tonnes/month (Nov 2026)",
     "color": "blue",
-    "source": "Meduza / Belarusian export data, Jun 2026",
+    "source": "The Moscow Times / Reuters calculations, Dec 4 2026",
     "contested": false,
-    "delta": "~20x YoY",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "delta": "-15% m/m",
+    "deltaDetail": {
+      "value": -15,
+      "direction": "down",
+      "period": "since Oct 2026"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "inflation-forecast-2026",
     "label": "Previsão de inflação para o fim de 2026",
-    "value": "6.2%",
+    "value": "7.1–7.6%",
     "color": "amber",
-    "source": "Analyst consensus / Bank of Russia commentary, Jul 2026",
+    "source": "Bank of Russia forecast, Oct 23 2026",
     "contested": false,
-    "delta": "+4.2pp",
-    "deltaNote": "A inflação mensal de junho atingiu 10,6% anualizada, acima de 2% em maio",
+    "delta": "+1.1–0.6pp",
+    "deltaDetail": {
+      "value": 0.6,
+      "direction": "up",
+      "period": "since Jul 2026 (6.0–7.0%)"
+    },
+    "deltaNote": "O Banco da Rússia elevou sua faixa para 2026 de 6,0–7,0% para 7,1–7,6%",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "petrol-station-availability",
@@ -143,14 +153,14 @@
   {
     "id": "gasoline-output-vs-demand",
     "label": "Produção de gasolina vs. demanda interna",
-    "value": "~70% (80,000 vs 115,000 t/day)",
+    "value": "~80% (2.5 vs 3.1 Mt, Nov 2026)",
     "color": "red",
-    "source": "Reuters, Aug 29 2026",
+    "source": "Reuters industry sources via Cyprus Mail, Dec 2 2026",
     "contested": false,
-    "delta": "-35,000 t/day gap",
-    "deltaNote": "Abaixo de cerca de 80% (média de 90.000 t/dia) no início de agosto, após novos ataques de drones às refinarias de Perm, Nizhny Novgorod e Yaroslavl; um novo ataque em 30 de ago. atingiu Kirishi (KINEF), a segunda maior refinaria da Rússia, justamente quando se preparava para retomar a produção após reparos anteriores",
+    "delta": "-24% m/m output",
+    "deltaNote": "Produção de gasolina em novembro de 2,5 Mt, contra 3,4 Mt em outubro; cerca de 20% abaixo da demanda interna de até 3,1 Mt",
     "trend": "down",
-    "lastUpdated": "2026-08-30T00:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "diesel-refineries-curtailed",

@@ -1,19 +1,19 @@
 [
   {
     "id": "us-gdp-q1-2026-advance",
-    "label": "PIB dos EUA no 3º tri de 2026 (estimativa preliminar)",
-    "value": "+3.4%",
+    "label": "PIB dos EUA no 3º tri. de 2026 (segunda estimativa)",
+    "value": "+4.3%",
     "color": "green",
-    "source": "BEA GDP Advance Estimate, Q3 2026 (released October 29, 2026)",
+    "source": "BEA GDP Second Estimate, Q3 2026 (released November 25, 2026)",
     "contested": false,
-    "delta": "+1.2pp vs Q2 (+2.2%)",
-    "deltaNote": "29 DE OUT.: PIB preliminar do 3º tri +3,4% anualizado contra cerca de 3,2% do consenso; o 2º tri agora aparece em +2,2%. Próxima revisão em 25 de nov. Anterior: segunda estimativa do 2º tri +1,5% (26 de ago.).",
+    "delta": "+0.9pp vs advance estimate (+3.4%)",
+    "deltaNote": "25 DE NOV.: a segunda estimativa do 3º trimestre foi revisada para cima, para +4,3% anualizado, de +3,4% na estimativa inicial, por causa de investimentos (software) e gastos com bens; 2º tri. +2,2%. A terceira estimativa, em 23 de dez., manteve o crescimento em +4,3% (CNBC).",
     "trend": "up",
-    "lastUpdated": "2026-10-29T12:30:00Z",
+    "lastUpdated": "2026-12-24",
     "deltaDetail": {
-      "value": 1.2,
+      "value": 0.9,
       "direction": "up",
-      "period": "since Q2 2026"
+      "period": "since advance estimate"
     }
   },
   {
@@ -55,15 +55,15 @@
   },
   {
     "id": "us-core-pce",
-    "label": "Inflação PCE dos EUA (agosto de 2026)",
-    "value": "3.1% Core / 3.6% Headline (Sept y/y)",
+    "label": "Inflação PCE dos EUA (novembro de 2026)",
+    "value": "3.4% Core / 3.8% Headline (Nov y/y)",
     "color": "amber",
-    "source": "BEA Personal Income and Outlays, September 2026 (Oct 29, 2026)",
+    "source": "CNBC, Dec 23 2026 (BEA November PCE; headline 3.7% expected)",
     "contested": false,
-    "delta": "Core -0.3pp vs July (3.3%); headline -0.3pp vs July (3.7%); both below consensus",
+    "delta": "Core +0.1pp vs October (3.3%); headline -0.1pp vs October (3.9%, revised)",
     "deltaNote": "AGO. DE 2026 (30 de set.): geral 3,4% a/a (+0,3% m/m), núcleo 3,0% a/a (+0,2% m/m), ambos abaixo do consenso de 3,7%/3,3%. As probabilidades de alta em outubro caíram para cerca de 35%. Anterior: geral de julho 3,7%, núcleo 3,3%. JULHO DE 2026 (divulgado em 26 de ago.): PCE geral de 3,7% a/a (+0,2% m/m), 0,1 p.p. acima do consenso da Dow Jones. PCE núcleo de 3,3% a/a (+0,2% m/m), em linha com o consenso e estável em relação aos 3,3% de junho (abaixo da máxima do ciclo de maio, 3,4%). Renda pessoal +0,4% m/m; gastos +0,2% m/m; taxa de poupança 3,0%. Warsh citou exatamente essas leituras de 3,7%/4,1% (12 meses/6 meses) em seu discurso de 28 de ago. em Jackson Hole como evidência de que 'as tendências subjacentes [não] melhoraram de forma significativa', observando que 54% da cesta de consumo ainda sobe mais rápido que 3% — uma justificativa central para a inclinação mais dura que levou as probabilidades de alta em setembro a 57%.",
     "trend": "down",
-    "lastUpdated": "2026-10-29T12:30:00Z",
+    "lastUpdated": "2026-12-24",
     "deltaDetail": {
       "value": 0.1,
       "direction": "up",
@@ -78,36 +78,36 @@
     "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-23",
     "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
   },
   {
     "id": "ecb-deposit-rate",
     "label": "Taxa da facilidade de depósito do BCE",
-    "value": "2.50%",
+    "value": "2.75%",
     "color": "blue",
-    "source": "ECB deposit facility rate (ECB Data Portal), 2026-09-16",
+    "source": "ECB deposit facility rate (ECB Data Portal), 2026-12-23",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-06-11"}
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"}
   },
   {
     "id": "us-10y-treasury-yield",
     "label": "Rendimento do Tesouro dos EUA de 10/30 anos",
-    "value": "10Y near 5% (Sept 18)",
+    "value": "5.01% (10Y, Dec 22)",
     "color": "red",
-    "source": "CNBC / Federal Reserve H.15 / FRED / Yahoo Finance / TheStreet; July 23 - September 18, 2026",
+    "source": "Korea Times, Dec 22 2026 (10Y 5.01% vs 4.98% Dec 19)",
     "contested": false,
-    "delta": "+~5bp Sept 18 (back toward 5%) after -~5bp Sept 17 (to ~4.94-4.96%, snapping an eight-session rising streak) \u2014 a round trip around the Sept 16 FOMC decision",
+    "delta": "+3bp vs Dec 19 close (4.98%)",
     "deltaDetail": {
-      "value": 0.05,
+      "value": 0.03,
       "direction": "up",
-      "period": "24h"
+      "period": "since Dec 19"
     },
     "deltaNote": "ARCO DE 4 A 10 DE SET.: o forte relatório de empregos de 4 de set. levou o Tesouro de 10 anos de volta a 4,79%, perto da máxima do ciclo de 2 de set., com as probabilidades de alta do CME subindo para cerca de 58%. Os rendimentos continuaram subindo na nova semana: uma quarta sessão seguida de queda das ações em 9 de set. veio junto com o Tesouro de 10 anos tocando seu maior nível desde 2023, mesmo depois de o secretário do Tesouro, Bessent, apresentar um plano de recompra de títulos de US$ 6 bi para apoiar a liquidez. O movimento culminou em 10 de set., quando o PPI de agosto mostrou a inflação no atacado acelerando para 5,4% a/a (energia +4,2%, diesel +24,1%) com o choque do petróleo do conflito no Golfo — no mesmo dia em que o Brent superou US$ 105-107/barril (máxima em cerca de 4 meses) e o diesel atingiu o recorde de US$ 5,94/galão —, levando o Tesouro de 10 anos a cerca de 4,97%, seu nível mais firme desde outubro de 2023. O CPI de 11 de set. (núcleo 0,3% m/m, quente) elevou as probabilidades de alta do Fed para cerca de 87%, embora os rendimentos tenham recuado modestamente com o recuo do petróleo e a alta das ações. O pico de 17 de ago. do título de 30 anos, de 5,31-5,32% (maior desde junho de 2007), continua sendo a máxima do ciclo para esse prazo. 14-16 DE SET.: as conversas adiadas de Salalah sobre Ormuz, na segunda-feira, levaram o Tesouro de 10 anos a cerca de 5,00% durante o dia (14 de set.); uma terceira sessão de queda das ações em 15 de set. tocou 5,02% durante o dia, superando o pico de 2023 e atingindo o maior nível desde julho de 2007, antes de a alta do FOMC de 16 de set. levar o Tesouro de 10 anos de volta para menos de 5%, a cerca de 4,95% no fechamento. 17-18 DE SET.: O Tesouro de 10 anos cedeu mais cerca de 5 pb, para cerca de 4,94-4,96%, em 17 de set., com o recuo do petróleo e a alta das ações, interrompendo uma sequência de oito sessões de alta — apenas para reverter em 18 de set., depois que a Guarda Revolucionária do Irã atingiu o petroleiro Trend, com bandeira do Togo, no Estreito de Ormuz e alertou que embarcações não autorizadas enfrentam 'destruição', levando o rendimento de volta para perto de 5%, com os operadores ampliando apostas em nova alta do Fed em outubro. As preocupações com a dívida nacional (perto de US$ 40 tri), a inflação persistente acima da meta e o conflito não resolvido entre EUA e Irã no Golfo continuam sendo o piso estrutural dos rendimentos de longo prazo.",
     "trend": "up",
-    "lastUpdated": "2026-09-18T13:00:00Z"
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "us-consumer-confidence",
@@ -191,12 +191,12 @@
   {
     "id": "boj-policy-rate",
     "label": "Taxa de política do BOJ",
-    "value": "1.25%",
+    "value": "1.50%",
     "color": "blue",
-    "source": "Bank of Japan policy rate (BIS policy-rate series), 2026-12-15",
+    "source": "Bank of Japan decision via Al Jazeera, 2026-12-18",
     "contested": false,
-    "trend": "down",
+    "trend": "up",
     "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":-0.25,"direction":"down","period":"since 2026-12-20"}
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"}
   }
 ]
