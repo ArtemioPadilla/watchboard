@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-24T16:41:07Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.ukrinform.net/rubric-ato/4198658-share-of-jetpowered-drones-in-russian-attacks-rises-to-twothirds-military-spox-says.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.infobae.com/america/mundo/2026/12/24/zelensky-denuncio-muertos-y-heridos-en-ucrania-tras-las-violaciones-a-la-tregua-navidena-por-parte-de-rusia/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/npr.org/post/3n5gdy6tbv72n",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
