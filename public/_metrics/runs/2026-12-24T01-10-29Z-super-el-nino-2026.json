@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-24T01:10:29Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "super-el-nino-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTV8zU3ZETU5rX3lDeWpJRjBQQlpNc3VvR08wa0d5UVFSRlM4YzJzQVZfYkNWQkdkeDhEX1dHOG9HdWk0QjZBRWFHejl6aWVielJVdXFJampzT2xGX3Y2amp5X0I2cTRhSmM4QmNXNnJOa0Z5ZGY1eUVneWNwQmJ5ZUY2Yw?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
