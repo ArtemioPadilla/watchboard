@@ -149,19 +149,19 @@
     "clocks": [
       {
         "label": "UTC",
-        "offsetHours": 0
+        "timeZone": "UTC"
       },
       {
-        "label": "NOAA/EST",
-        "offsetHours": -5
+        "label": "Washington",
+        "timeZone": "America/New_York"
       },
       {
-        "label": "SYDNEY",
-        "offsetHours": 11
+        "label": "Sydney",
+        "timeZone": "Australia/Sydney"
       },
       {
-        "label": "LIMA",
-        "offsetHours": -5
+        "label": "Lima",
+        "timeZone": "America/Lima"
       }
     ]
   },

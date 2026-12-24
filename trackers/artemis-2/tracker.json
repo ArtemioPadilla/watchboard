@@ -103,14 +103,6 @@
         "heading": 0,
         "label": "Johnson Space Center"
       },
-      "lunar_south_pole": {
-        "lon": 0,
-        "lat": -90,
-        "alt": 500000,
-        "pitch": -90,
-        "heading": 0,
-        "label": "Lunar South Pole"
-      },
       "boca_chica": {
         "lon": -97.16,
         "lat": 25.99,
@@ -120,10 +112,10 @@
         "label": "Starbase (SpaceX)"
       },
       "deep_space": {
-        "lon": 0,
-        "lat": 20,
+        "lon": -60,
+        "lat": 70,
         "alt": 800000000,
-        "pitch": -45,
+        "pitch": -90,
         "heading": 0,
         "label": "Deep Space (Full Trajectory)"
       },
@@ -131,31 +123,31 @@
         "lon": -40,
         "lat": 15,
         "alt": 300000000,
-        "pitch": -30,
-        "heading": 30,
+        "pitch": -90,
+        "heading": 0,
         "label": "Outbound Coast"
       },
       "splashdown": {
-        "lon": -165,
-        "lat": 15,
-        "alt": 200000,
-        "pitch": -60,
+        "lon": -122,
+        "lat": 31,
+        "alt": 2500000,
+        "pitch": -90,
         "heading": 0,
         "label": "Pacific Splashdown"
       }
     },
     "clocks": [
       {
-        "label": "EST/EDT",
-        "offsetHours": -5
+        "label": "Cape Canaveral",
+        "timeZone": "America/New_York"
       },
       {
-        "label": "CST/CDT",
-        "offsetHours": -6
+        "label": "Houston",
+        "timeZone": "America/Chicago"
       },
       {
         "label": "UTC",
-        "offsetHours": 0
+        "timeZone": "UTC"
       }
     ]
   },

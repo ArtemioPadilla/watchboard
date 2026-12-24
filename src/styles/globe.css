@@ -92,6 +92,8 @@ body:has(.globe-wrapper) {
 .hud-mgrs { font-weight: 600; color: var(--text-primary); }
 .hud-bottom-right { position: absolute; bottom: 240px; right: 16px; text-align: right; }
 .hud-scale-bar { position: absolute; bottom: 240px; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 2px; transform: translateX(-50%); }
+/* The mission bar has its phases on top of the time. */
+.globe-layout:has(.mission-bar) .hud-scale-bar { bottom: 304px; }
 .hud-scale-line { min-width: 30px; max-width: 200px; height: 6px; border: solid var(--text-secondary); border-width: 0 1px 1px; }
 
 /* ── A mission: its name and phase, and its figures ── */
@@ -110,11 +112,6 @@ body:has(.globe-wrapper) {
 .mission-bar-track { height: 3px; overflow: hidden; border-radius: 2px; background: var(--border); }
 /* Where the mission is now. */
 .mission-bar-track > div { width: 0; height: 100%; background: var(--here); }
-
-/* ── Tour of the shots ── */
-.cinematic-overlay { position: fixed; top: 60px; left: 50%; z-index: 20; max-width: 420px; padding: 6px 14px; text-align: center; pointer-events: none; transform: translateX(-50%); }
-.cinematic-shot-counter { font-size: var(--size-note); color: var(--text-secondary); }
-.cinematic-shot-label { font: 600 var(--size-title)/1.25 var(--font-title); }
 
 /* A panel that folds into a button (CollapsiblePanel.tsx). */
 .globe-fold { position: relative; }

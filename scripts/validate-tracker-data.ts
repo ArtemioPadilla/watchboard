@@ -22,6 +22,10 @@
  * freshness gate and `dayCounter` inheritance all match KPIs by ID, and
  * yemen-conflict carried the same "days since" KPI twice (39 and 75).
  *
+ * A map point (or the end of a line) away from the place its label names, or
+ * outside the country it names, is an error (scripts/lib/place-check.ts).
+ * `settle-map-points.ts` leaves out the ones a run adds.
+ *
  * Warnings (stdout, never change the exit code): media thumbnails that are not
  * images (`thumbnailProblem` in src/lib/media-utils.ts) — surfaces already drop
  * them, so they are reported once per tracker for whoever cleans the data —
@@ -61,11 +65,13 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
+import { trackerPlaceIssues } from './lib/place-check-node.js';
 import { strayDataFiles } from './lib/stray-data-files.js';
 import { dateConflicts, pairKey, type DatedEvent } from './lib/date-conflicts.js';
 import { erasOutOfOrder, strayEvents, type Era } from './lib/timeline-eras.js';
 import { partitionYear } from '../src/lib/timeline-utils.js';
 import datePairsRead from './lib/date-pairs-read.json';
+import { withCheckedDay } from '../src/lib/figure-date.js';
 import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.js';
 import { disagreements, officeRegister, whoProblems, type OfficeRegister, type WhoRow } from '../src/lib/ontology/offices.js';
 import { readOffices } from '../src/lib/ontology/offices-node.js';
@@ -76,7 +82,7 @@ import { undeclaredCategories, similarCategoryColors, MIN_CATEGORY_COLOR_DISTANC
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era' | 'who';
+  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era' | 'who' | 'place';
   line?: number;
   field?: string;
   message: string;
@@ -85,7 +91,7 @@ type Issue = {
 type Warning = {
   tracker: string;
   file: string;
-  kind: 'thumbnail' | 'day-counter' | 'category' | 'date' | 'who';
+  kind: 'thumbnail' | 'day-counter' | 'check-date' | 'category' | 'date' | 'who';
   count: number;
   message: string;
 };
@@ -220,6 +226,18 @@ export function frozenDayCountKpis(kpis: unknown): string[] {
   return kpis
     .filter((k) => k && typeof k === 'object' && typeof k.label === 'string' && /^\s*days?\s+since\b/i.test(k.label) && !k.dayCounter)
     .map((k) => String(k.id));
+}
+
+/**
+ * Figures checked before the day of the page they cite ("Rosstat, Sep 25
+ * 2026", checked on Sep 21). The site shows the later day; settle-evidence.ts
+ * keeps new ones from being written.
+ */
+export function checkedTooEarly(rows: unknown): string[] {
+  if (!Array.isArray(rows)) return [];
+  const known = rows.filter((r) => r && typeof r === 'object' && typeof r.source === 'string');
+  const today = new Date().toISOString().slice(0, 10);
+  return withCheckedDay(known, today).flatMap((r, i) => (r === known[i] ? [] : [String(r.id)]));
 }
 
 function thumbnailWarning(slug: string, hits: ThumbHit[]): Warning | undefined {
@@ -436,6 +454,12 @@ async function main() {
       if (!schema) return; // no schema = ignore (e.g. tracker.json lives elsewhere)
 
       const relFile = path.relative(process.cwd(), filePath);
+      if (['kpis.json', 'econ.json', 'casualties.json'].includes(base)) {
+        const early = checkedTooEarly(parsed.value);
+        if (early.length > 0) {
+          warnings.push({ tracker: slug, file: relFile, kind: 'check-date', count: early.length, message: `${early.length} figure(s) checked before the day of the page they cite (${early.join(', ')}): lastUpdated is wrong.` });
+        }
+      }
       if (base === 'kpis.json') {
         const frozen = frozenDayCountKpis(parsed.value);
         if (frozen.length) {
@@ -500,7 +524,12 @@ async function main() {
     }
 
     issues.push(...strayDataFileIssues(slug, path.dirname(dataDir)));
-    if (!syntaxOnly) issues.push(...duplicateIdIssues(slug, dataDir));
+    if (!syntaxOnly) {
+      issues.push(...duplicateIdIssues(slug, dataDir));
+      for (const i of trackerPlaceIssues(slug)) {
+        issues.push({ tracker: slug, file: path.join('trackers', slug, 'data', 'map-points.json'), kind: 'place', field: i.id, message: `${i.message}. Move it, or add what is right to src/data/reviewed-places.json.` });
+      }
+    }
     const thumbWarning = thumbnailWarning(slug, thumbHits);
     if (thumbWarning) warnings.push(thumbWarning);
     if (!syntaxOnly) {
@@ -529,7 +558,7 @@ async function main() {
   } else {
     // Warnings go to stdout and never change the exit code.
     for (const w of warnings) {
-      const label = { thumbnail: 'THUMBNAIL', category: 'MAP CATEGORY', date: 'DATE', who: 'WHO IS WHO', 'day-counter': 'DAY COUNTER' }[w.kind];
+      const label = { thumbnail: 'THUMBNAIL', category: 'MAP CATEGORY', date: 'DATE', who: 'WHO IS WHO', 'day-counter': 'DAY COUNTER', 'check-date': 'CHECK DATE' }[w.kind];
       console.log(`::warning file=${w.file}::${label}: ${w.message}`);
     }
     if (issues.length === 0) {

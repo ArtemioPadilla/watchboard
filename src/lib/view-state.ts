@@ -38,7 +38,7 @@ export const ViewStateSchema = z
     lat: z.number().min(-90).max(90),
     lon: z.number().min(-180).max(180),
     /** Cesium camera height in metres. */
-    alt: z.number().positive().max(100_000_000),
+    alt: z.number().positive().max(1_000_000_000), // Artemis' whole path is seen from 800,000 km
     /** Leaflet zoom level. */
     zoom: z.number().min(0).max(24),
     /** Degrees, normalised to [0, 360). */

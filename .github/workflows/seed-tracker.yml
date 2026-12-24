@@ -205,18 +205,20 @@ jobs:
             - initial: first letter of the person's name
 
             **kpis.json** (array of Kpi objects — see KpiSchema):
-            - Each KPI: { id, label, value, color (red/amber/blue/green), source, contested }
+            - Each KPI: { id, label, value, color (red/amber/blue/green), source, sourceUrl, contested }
+            - `sourceUrl` here and in casualties and econ: the page you opened that prints the figure (never a front
+              page), whose publisher `source` names. A script opens it; no such page: leave it out
             - Cover the most important quantitative metrics for the topic
             - Use up-to-date figures from reliable sources
 
             **casualties.json** (array of CasualtyRow objects — see CasualtyRowSchema):
             - Only populate if relevant to the tracker topic
-            - Each row: { id, category, killed, injured, source, tier, contested, note, lastUpdated }
+            - Each row: { id, category, killed, injured, source, sourceUrl?, tier, contested, note, lastUpdated }
             - `killed` is deaths only. "Casualties" in a source means killed AND injured: never copy that figure there
 
             **econ.json** (array of EconItem objects — see EconItemSchema):
             - Only populate if relevant to the tracker topic
-            - Each item: { id, label, value, change, direction, color, source, series?, seriesSource? }
+            - Each item: { id, label, value, change, direction, color, source, sourceUrl?, series?, seriesSource? }
             - `series` [{date, value}] (oldest first, ending in `value`) only from a page that prints the figures, with
               seriesSource { name, url, tier }; a script checks them. Never write sparkData
 
@@ -348,6 +350,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: npx tsx scripts/settle-political.ts --base HEAD --tracker "$TRACKER_SLUG"
+      - name: Check that map points stand where they say
+        # A new point or line away from the place its label names is left out,
+        # a changed one goes back (scripts/settle-map-points.ts, no model).
+        # Before Zod: validate-tracker-data fails the deploy on what slips by.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: npx tsx scripts/settle-map-points.ts --base HEAD --tracker "$TRACKER_SLUG"
 
       - name: Check quotations, curves and claim sources against their page
         # Kept only if the page each one links says it (scripts/settle-evidence.ts).

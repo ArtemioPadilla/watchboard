@@ -67,6 +67,12 @@ describe('/maps/[tracker].svg endpoint', () => {
     const first = paths[0];
     const res = await mod.GET({ props: first.props, params: first.params } as never);
     expect(res.headers.get('content-type')).toContain('image/svg+xml');
-    expect((await res.text()).startsWith('<svg')).toBe(true);
+    const marked = await res.text();
+    expect(marked.startsWith('<svg')).toBe(true);
+    // An event page draws its own mark: its map carries none, and is a path of its own.
+    const plain = paths.find((x) => x.params.tracker === `${first.params.tracker}-plain`)!;
+    const text = await (await mod.GET({ props: plain.props, params: plain.params } as never)).text();
+    expect(marked).toContain('<circle');
+    expect(text).not.toContain('<circle');
   });
 });

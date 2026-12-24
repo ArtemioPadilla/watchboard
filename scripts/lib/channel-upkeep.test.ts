@@ -33,6 +33,18 @@ describe('deleting our own posts', () => {
     expect(calls.at(-1)).toEqual(['deleteMessage', { chat_id: '-2', message_id: 85 }]);
   });
 
+  it('Telegram: a message too old to delete is edited to say it was withdrawn', async () => {
+    const calls: [string, { text?: string }][] = [];
+    const f = async (url: string, init: { body: string }) => {
+      const m = url.split('/').pop()!;
+      calls.push([m, JSON.parse(init.body)]);
+      return m === 'getChat' ? reply({ username: 'watchboard_es' }) : m === 'deleteMessage' ? reply(null, false, "Bad Request: message can't be deleted") : reply(true);
+    };
+    expect((await deleteTelegramPost(tg, { token: 't', chatIds: ['-2'], dryRun: false, fetchFn: f as never })).status).toBe('corrected');
+    expect(calls.at(-1)![0]).toBe('editMessageText');
+    expect(calls.at(-1)![1].text).toMatch(/^Retirada:.*\/es\/corrections\/$/);
+  });
+
   it('Bluesky: only the account of the session, and it looks again', async () => {
     let there = true;
     const client: DeleteClient = {

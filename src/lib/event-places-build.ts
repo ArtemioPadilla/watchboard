@@ -5,7 +5,8 @@
  * files, like the light scan's gazetteer (scripts/lib/gazetteer-node.ts).
  */
 import { buildGazetteer, type GazetteerEntry, type GazetteerTrackerInput } from './gazetteer';
-import { placeEvents, sharedPlaces, trackerGazetteer, type EventPlace } from './event-places';
+import { placeEvents, sharedPlaces, trackerGazetteer, type EventPlace, type PlaceWorld } from './event-places';
+import { withReviewed, type KnownPlaces, type KnownSpot } from './known-places';
 import { loadAllTrackers } from './tracker-registry';
 import { readRepoJson } from './static-page-data';
 import { flattenTimelineEvents } from './timeline-utils';
@@ -14,6 +15,16 @@ import type { TrackerData } from './data';
 import { topicOpen } from './page-frame';
 
 let shared: GazetteerEntry[] | null = null;
+let world: PlaceWorld | undefined;
+
+function worldForBuild(): PlaceWorld | undefined {
+  if (world) return world;
+  const known = readRepoJson<KnownPlaces>('src/data/known-places.json');
+  const reviewed = readRepoJson<{ places: Record<string, KnownSpot[]> }>('src/data/reviewed-places.json');
+  const countries = readRepoJson<PlaceWorld['countries']>('public/geo/countries-110m.json');
+  if (known && countries) world = { known: reviewed ? withReviewed(known, reviewed) : known, countries };
+  return world;
+}
 
 function sharedForBuild(): GazetteerEntry[] {
   if (shared) return shared;
@@ -41,6 +52,6 @@ export function eventPlacesFor(
   now: Date = new Date(),
 ): EventPlace[] {
   if (config.endDate || !topicOpen(config, now.toISOString().slice(0, 10))) return [];
-  const gazetteer = trackerGazetteer(config, data.mapPoints, sharedForBuild());
-  return placeEvents({ events: flattenTimelineEvents(data.timeline), points: data.mapPoints, lines: data.mapLines, gazetteer, now });
+  const gazetteer = trackerGazetteer(config, data.mapPoints, sharedForBuild(), worldForBuild());
+  return placeEvents({ events: flattenTimelineEvents(data.timeline), points: data.mapPoints, lines: data.mapLines, gazetteer, world: worldForBuild(), now });
 }

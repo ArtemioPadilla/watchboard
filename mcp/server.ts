@@ -222,9 +222,10 @@ Args:
 
 Returns:
   { tracker, offset, total, returned, truncated, hint?,
-    events: [{ id, date?, year, title, type, typeId, detail, status?, sources: [{ name, tier, pole }], media?: [...] }] }
+    events: [{ id, date?, year, title, type, typeId, detail, status?, sources: [{ name, tier, url?, pole }], media?: [...] }] }
   total counts every event of the topic. status "unverified" marks one below the sourcing bar: say so when you quote it.
   Events known only by month or year have no date and come after the dated ones; year is their date as text.
+  A source without \`url\` is a name nobody linked: say so when quoting it.
 
 Examples:
   - "Latest 10 events from Gaza" → slug="gaza-war", limit=10
@@ -380,7 +381,8 @@ Args:
 
 Returns:
   { tracker, total, returned, truncated,
-    kpis: [{ id, label, value, color, source, contested, contestNote?, delta?, trend?, lastUpdated? }] }
+    kpis: [{ id, label, value, color, source, sourceUrl?, contested, contestNote?, delta?, trend?, lastUpdated? }] }
+  A KPI without \`sourceUrl\` has no page linked to its source: say so when quoting it.
 
 Examples:
   - "Gaza casualty numbers" → slug="gaza-war"

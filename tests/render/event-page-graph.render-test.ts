@@ -305,7 +305,7 @@ describe('event page: the story around the event (plan 3.1)', () => {
     expect(block).toContain('#sec-map"');
     // With a picture, the mark is on it; a place off the picture keeps its link.
     if (block.includes('<img')) {
-      expect(block).toContain(`/maps/${placed.params.tracker}.svg`);
+      expect(block).toContain(`/maps/${placed.params.tracker}-plain.svg`);
       expect(block).toMatch(/class="place-dot" style="left:[\d.]+%;top:[\d.]+%"/);
     }
     expect(h).toContain(`${SITE}/${placed.params.tracker}/events/${placed.params.slug}/</p>`);

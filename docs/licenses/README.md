@@ -12,6 +12,7 @@ Registry: `src/lib/live-layers.ts` (feeds) and `src/lib/geo-layer-schema.ts`
 | GDACS alerts | CC BY 4.0 | attribution shown | `gdacs.md` |
 | Wikidata nuclear plants | CC0 1.0 | attribution shown | `wikidata.md` |
 | TeleGeography submarine cables | CC BY-NC-SA 3.0 | attribution shown; non-commercial use only | `telegeography.md` |
+| GeoNames place names (map checks, headline places) | CC BY 4.0 | attribution shown | `geonames.md` |
 | Nominatim / OpenStreetMap (dossier) | ODbL; Nominatim usage policy | 1 req/s, cached | `openstreetmap.md` |
 | OSM communication towers (Overpass) | ODbL 1.0 | attribution shown | `openstreetmap.md` |
 | radio-browser.info stations (`radio-stations` per-tracker + `radio-stations-global` homepage) | PDDL 1.0 (directory); streams are third-party | attribution shown; IP exposure disclosed to listener | `radio-browser.md` |

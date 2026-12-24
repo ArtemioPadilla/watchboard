@@ -9,6 +9,17 @@ export function formatDate(iso: string, locale: string = 'en'): string {
   return d.toLocaleDateString(DATE_LOCALES[locale] ?? 'en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+/**
+ * The date of a map item. A place filed under a year has January 1 of it
+ * ("1928-01-01"), and one from before our era 0001-01-01: the first shows the
+ * year alone, the second nothing (its text says when). The banana massacre of
+ * December 1928 read "Jan 1, 2026".
+ */
+export function formatPlaceDate(iso: string, locale: string = 'en'): string {
+  if (iso.startsWith('0001-')) return '';
+  return iso.endsWith('-01-01') ? String(Number(iso.slice(0, 4))) : formatDate(iso, locale);
+}
+
 /** "Dec 14 – 20, 2026": a window in one label (formatDate's style). */
 export function formatDateRange(start: string, end: string, locale: string = 'en'): string {
   if (start === end) return formatDate(end, locale);
@@ -17,11 +28,6 @@ export function formatDateRange(start: string, end: string, locale: string = 'en
   const b = new Date(end + 'T00:00:00Z');
   const range = (fmt as Intl.DateTimeFormat & { formatRange?: (x: Date, y: Date) => string }).formatRange;
   return range ? range.call(fmt, a, b) : `${fmt.format(a)} – ${fmt.format(b)}`;
-}
-
-export function formatTZ(ms: number, offsetHours: number): string {
-  const d = new Date(ms + offsetHours * 3600000);
-  return `${d.getUTCHours().toString().padStart(2, '0')}:${d.getUTCMinutes().toString().padStart(2, '0')}`;
 }
 
 export function formatHHMM(minutes: number): string {

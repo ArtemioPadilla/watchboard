@@ -1,7 +1,8 @@
 #!/usr/bin/env tsx
 /**
- * settle-evidence.ts — a quotation, a curve or a claim's source that a run
- * added or changed stays only if the page it links says so (plan 0.2).
+ * settle-evidence.ts — a quotation, a curve, a claim's source or the page of a
+ * figure that a run added or changed stays only if the page says so (plan 0.2,
+ * 2.3).
  *
  * The site shows a quotation only with `quoteSource` and a curve only with
  * `series` + `seriesSource` (src/lib/evidence.ts), so a source field that
@@ -12,6 +13,13 @@
  * base, or is left out of a new row; the rest of the row stays. A page that
  * cannot be read (403, timeout, script-rendered) proves nothing: same result.
  * Tiers come from the fixed table, never from the agent.
+ *
+ * A figure (kpis, econ, casualties) whose value or source changed needs its
+ * `sourceUrl` again: the one the run wrote, or the page of an event of the
+ * topic that tells the same number (scripts/lib/figure-link.ts); with neither
+ * it is left without a link and the site says so. Its `lastUpdated` cannot be
+ * older than what it now says: a text changed on the 23rd was not last checked
+ * on the 21st.
  *
  * Untouched rows are never read or rewritten.
  *
@@ -25,13 +33,18 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { EvidenceSourceSchema, QuoteSourceSchema, SeriesSchema } from '../src/lib/schemas';
 import { classifySource } from '../src/lib/source-tiers';
+import { resolveEventDate } from '../src/lib/timeline-utils';
 import { realDeps } from './ci/prefetch-sources';
+import { newestDay } from '../src/lib/figure-date';
+import { spliceKpi } from './kpi-data/apply';
 import { checkQuote, checkSeries, pageText, type Verdict } from './lib/evidence-check';
+import { checkFigurePage, FIGURE_FILES, figureRow, linkCandidates, usablePage, type Candidate, type CitingEvent, type FigureFile } from './lib/figure-link';
+import { loadTrackerCorpus } from './lib/new-events';
 
 type Row = Record<string, unknown> & { id?: unknown };
 export interface PageRead { status: number; text: string }
 export type Fetcher = (url: string) => Promise<PageRead>;
-export interface Outcome { tracker: string; rowId: string; kind: 'quote' | 'series' | 'claim-source'; url: string; kept: boolean; reason?: string }
+export interface Outcome { tracker: string; rowId: string; kind: 'quote' | 'series' | 'claim-source' | 'figure'; url: string; kept: boolean; reason?: string }
 
 const CONCURRENCY = 6;
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
@@ -39,7 +52,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 export const fetchPage: Fetcher = async (url) => {
   const r = await realDeps.fetchHtml(url);
-  return { status: r.status, text: r.html ? pageText(r.html) : '' };
+  return { status: r.status, text: r.html && !r.html.startsWith('%PDF') ? pageText(r.html) : '' };
 };
 
 /** The tier the table allows; an aggregator link names no publisher, so it is no evidence. */
@@ -124,7 +137,58 @@ export async function settleRow(kind: 'political' | 'econ' | 'claims', tracker: 
   return out;
 }
 
-const FILES = { political: 'political.json', econ: 'econ.json', claims: 'claims.json' } as const;
+/** What a figure says; the rest of the row (colour, label, notes) does not move its date or its page. */
+const FIGURE_TEXT = ['value', 'killed', 'injured', 'source', 'delta', 'change'] as const;
+/** Pages tried for a figure: the run's own, then the topic's events. */
+const PAGES_MAX = 3;
+
+/** The events of a topic a figure's page can be looked for in. */
+export function citingEvents(root: string, slug: string): CitingEvent[] {
+  return loadTrackerCorpus(root, slug).events.flatMap(({ event, partitionDate }) => {
+    const day = partitionDate ?? resolveEventDate(String(event.year ?? ''));
+    const sources = (Array.isArray(event.sources) ? event.sources : []) as CitingEvent['sources'];
+    return day && event.status !== 'unverified' && sources.some((s) => s?.url) ? [{ id: str(event.id), day, title: str(event.title), detail: str(event.detail), sources }] : [];
+  });
+}
+
+/** The first page that backs the figure, and why the first one does not. */
+export async function firstPage(file: FigureFile, row: Row, pages: readonly (string | Candidate)[], read: Fetcher): Promise<{ url?: string; reason?: string }> {
+  let reason: string | undefined;
+  for (const p of pages.slice(0, PAGES_MAX)) {
+    const from = typeof p === 'string' ? undefined : p;
+    const url = typeof p === 'string' ? p : p.url;
+    let v: Verdict;
+    try {
+      const usable = usablePage(url);
+      v = usable.ok ? checkFigurePage(figureRow(file, row), url, await read(url), from) : usable;
+    } catch (e) {
+      v = { ok: false, reason: `the page could not be read (${str((e as Error)?.message).slice(0, 80) || 'error'})` };
+    }
+    if (v.ok) return { url };
+    reason ??= v.reason;
+  }
+  return { reason };
+}
+
+export async function settleFigure(file: FigureFile, tracker: string, row: Row, base: Row | undefined, events: () => CitingEvent[], read: Fetcher, today: string): Promise<Outcome[]> {
+  if (row.dayCounter) return [];
+  const moved = !base || FIGURE_TEXT.some((k) => str(row[k]) !== str(base[k]));
+  if (moved && base && str(row.lastUpdated)) {
+    const checked = str(row.lastUpdated).slice(0, 10);
+    const named = [str(row.source), str(row.delta), str(row.change)].map((t) => newestDay(t, today, true) ?? '').sort().at(-1)!;
+    if (row.lastUpdated === base.lastUpdated || named > checked) row.lastUpdated = today;
+  }
+  if (!moved && same(row.sourceUrl, base?.sourceUrl)) return [];
+  const own = str(row.sourceUrl);
+  const { url, reason } = await firstPage(file, row, [...(own ? [own] : []), ...linkCandidates(figureRow(file, row), events())], read);
+  if (url) row.sourceUrl = url;
+  else if (!moved && base?.sourceUrl) row.sourceUrl = base.sourceUrl;
+  else delete row.sourceUrl;
+  if (!own && !url) return [];
+  return [{ tracker, rowId: str(row.id), kind: 'figure', url: url ?? own, kept: !!url, ...(url ? {} : { reason }) }];
+}
+
+const FILES = { political: 'political.json', econ: 'econ.json', claims: 'claims.json', kpis: 'kpis.json', casualties: 'casualties.json' } as const;
 
 function rowsOf(text: string): Row[] {
   try {
@@ -135,7 +199,19 @@ function rowsOf(text: string): Row[] {
   }
 }
 
-export async function settle(root: string, opts: { base: string; tracker?: string; dryRun?: boolean; read?: Fetcher; budgetMs?: number; clock?: () => number }): Promise<Outcome[]> {
+/** The file with its rows as they are now, in its own layout: only what changed is rewritten. */
+export function writeRows(text: string, rows: readonly Row[]): string {
+  const before = rowsOf(text);
+  if (same(before, rows)) return text;
+  const end = text.endsWith('\n') ? '\n' : '';
+  const plain = JSON.stringify(rows, null, 2) + end;
+  if (JSON.stringify(before, null, 2) + end === text) return plain;
+  let out = text;
+  for (const [i, r] of rows.entries()) if (!same(r, before[i])) out = spliceKpi(out, str(r.id), r);
+  return same(rowsOf(out), rows) ? out : plain;
+}
+
+export async function settle(root: string, opts: { base: string; tracker?: string; dryRun?: boolean; read?: Fetcher; budgetMs?: number; clock?: () => number; today?: string }): Promise<Outcome[]> {
   const clock = opts.clock ?? Date.now;
   const deadline = clock() + (opts.budgetMs ?? 180_000);
   const cache = new Map<string, Promise<PageRead>>();
@@ -145,8 +221,11 @@ export async function settle(root: string, opts: { base: string; tracker?: strin
     cache.set(url, hit);
     return hit;
   };
-  const work: Array<{ path: string; text: string; rows: Row[]; before: string; jobs: Array<() => Promise<Outcome[]>> }> = [];
+  const today = opts.today ?? new Date().toISOString().slice(0, 10);
+  const work: Array<{ path: string; text: string; rows: Row[]; jobs: Array<() => Promise<Outcome[]>> }> = [];
   for (const slug of opts.tracker ? [opts.tracker] : readdirSync(join(root, 'trackers')).sort()) {
+    let corpus: CitingEvent[] | undefined;
+    const events = () => (corpus ??= citingEvents(root, slug));
     for (const kind of Object.keys(FILES) as Array<keyof typeof FILES>) {
       const rel = `trackers/${slug}/data/${FILES[kind]}`;
       const path = join(root, rel);
@@ -159,7 +238,14 @@ export async function settle(root: string, opts: { base: string; tracker?: strin
       if (text === baseText) continue;
       const rows = rowsOf(text);
       const base = new Map(rowsOf(baseText).map((r) => [r.id, r]));
-      work.push({ path, text, rows, before: JSON.stringify(rows), jobs: rows.map((r) => () => settleRow(kind, slug, r, base.get(r.id), read)) });
+      const file = FIGURE_FILES.find((f) => f === FILES[kind]);
+      work.push({ path, text, rows, jobs: rows.map((r) => async () => {
+        const b = base.get(r.id);
+        return [
+          ...(kind === 'kpis' || kind === 'casualties' ? [] : await settleRow(kind, slug, r, b, read)),
+          ...(file ? await settleFigure(file, slug, r, b, events, read, today) : []),
+        ];
+      }) });
     }
   }
   const queue = work.flatMap((w) => w.jobs);
@@ -170,7 +256,8 @@ export async function settle(root: string, opts: { base: string; tracker?: strin
   }));
   if (!opts.dryRun) {
     for (const w of work) {
-      if (JSON.stringify(w.rows) !== w.before) writeFileSync(w.path, JSON.stringify(w.rows, null, 2) + (w.text.endsWith('\n') ? '\n' : ''));
+      const out = writeRows(w.text, w.rows);
+      if (out !== w.text) writeFileSync(w.path, out);
     }
   }
   return out.sort((a, b) => a.tracker.localeCompare(b.tracker) || a.rowId.localeCompare(b.rowId));
@@ -189,9 +276,9 @@ export async function main(argv: string[], root = process.cwd()): Promise<number
   const cell = (s: string) => s.replace(/[\r\n]+/g, ' ').replace(/::/g, ': :').replace(/\|/g, '\\|').slice(0, 200);
   for (const o of out) console.log(`[evidence] ${o.kept ? 'kept' : 'dropped'} ${o.kind} ${o.tracker}/${cell(o.rowId)}${o.reason ? `: ${cell(o.reason)}` : ''}`);
   const n = (k: Outcome['kind'], kept: boolean) => out.filter((o) => o.kind === k && o.kept === kept).length;
-  console.log(`[evidence] quotes ${n('quote', true)} kept, ${n('quote', false)} dropped · curves ${n('series', true)}/${n('series', false)} · claim sources ${n('claim-source', true)}/${n('claim-source', false)}`);
+  console.log(`[evidence] quotes ${n('quote', true)} kept, ${n('quote', false)} dropped · curves ${n('series', true)}/${n('series', false)} · claim sources ${n('claim-source', true)}/${n('claim-source', false)} · pages of figures ${n('figure', true)}/${n('figure', false)}`);
   if (process.env.GITHUB_STEP_SUMMARY && out.length) {
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Quotations, curves and claim sources checked against their page\n\n| tracker | row | what | result |\n|---|---|---|---|\n${out.map((o) => `| ${o.tracker} | ${cell(o.rowId)} | ${o.kind} | ${o.kept ? 'kept' : `dropped: ${cell(o.reason ?? '')}`} |`).join('\n')}\n\n`);
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Quotations, curves, claim sources and figures checked against their page\n\n| tracker | row | what | result |\n|---|---|---|---|\n${out.map((o) => `| ${o.tracker} | ${cell(o.rowId)} | ${o.kind} | ${o.kept ? 'kept' : `dropped: ${cell(o.reason ?? '')}`} |`).join('\n')}\n\n`);
   }
   return 0;
 }

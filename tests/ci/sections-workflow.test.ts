@@ -20,7 +20,7 @@ describe('sections-refresh.yml', () => {
 
   it('spends nothing without quota headroom', () => {
     expect(step('resolve', 'Quota headroom').run).toContain('headroom');
-    for (const job of ['heroes', 'sources', 'finalize']) expect(y.jobs[job].if, job).toContain("needs.resolve.outputs.proceed == 'true'");
+    for (const job of ['heroes', 'sources', 'history', 'finalize']) expect(y.jobs[job].if, job).toContain("needs.resolve.outputs.proceed == 'true'");
   });
 
   it('only the job that judges can push, and it judges before it commits', () => {
@@ -34,12 +34,13 @@ describe('sections-refresh.yml', () => {
 
   it('one half that fails does not cost the other its work', () => {
     expect(y.jobs.finalize.if).toContain('!cancelled()');
-    expect(y.jobs.finalize.if).toContain("(needs.heroes.result == 'success' || needs.sources.result != 'skipped')");
+    expect(y.jobs.finalize.if).toContain("(needs.heroes.result == 'success' || needs.sources.result != 'skipped' || needs.history.result != 'skipped')");
   });
 
   it('the session that writes has no web, the one that searches has no data file', () => {
     expect(String(step('heroes', 'Write the opening texts (Claude)').with?.claude_args)).not.toMatch(/Web/);
     expect(String(step('sources', 'Find the sources (Claude)').with?.claude_args)).not.toContain('trackers/');
+    expect(String(step('history', 'Find the pages (Claude)').with?.claude_args)).toContain('Edit(/.sections/history.json),WebSearch,WebFetch');
   });
 
   it('is the only workflow that runs the script', () => {

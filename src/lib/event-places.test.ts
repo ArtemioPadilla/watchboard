@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildGazetteer, normalizeName } from './gazetteer';
-import { isCountryName, placeEvents, placeInTitle, placeText, sharedPlaces, trackerGazetteer } from './event-places';
+import { withReviewed } from './known-places';
+import { isCountryName, isGenericName, placeEvents, placeInTitle, placeText, sharedPlaces, trackerGazetteer } from './event-places';
 import { withEventPlaces, EVENT_PLACE_CATEGORY } from './event-places-view';
 import type { FlatEvent } from './timeline-utils';
 
@@ -21,7 +22,6 @@ describe('placeInTitle', () => {
     expect(where('Car bomb in central Kyiv kills four')).toBe('Kyiv');
     expect(where('Russia strikes Kyiv days after the meeting')).toBe('Kyiv');
     expect(where('Bombardments of Zaporizhzhia wound at least nine people')).toBe('Zaporizhzhia');
-    expect(where('Kremlin claims attack on three ships in the Black Sea')).toBe('Black Sea');
   });
 
   it('never takes the speaker, a bare mention, a country or an adjective', () => {
@@ -45,6 +45,38 @@ describe('placeInTitle', () => {
     ]);
     expect(placeInTitle('Gunmen storm restaurant in Tres Ríos, Culiacán', gz)?.name).toBe('Tres Ríos, Culiacán');
     expect(placeInTitle('BTS close their run in La Plata', gz)?.name).toBe('La Plata');
+  });
+});
+
+describe('a namesake is not the place (step 3.2)', () => {
+  const read = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
+  const world = { known: withReviewed(read('src/data/known-places.json'), read('src/data/reviewed-places.json')), countries: read('public/geo/countries-110m.json') };
+  const shared = sharedPlaces(buildGazetteer([
+    { slug: 'chile', points: [{ label: 'National Stadium', lat: -33.46, lon: -70.61 }, { label: 'Valencia', lat: 10.16, lon: -68.0 }] },
+    { slug: 'sudan', points: [{ label: 'Presidential Palace', lat: 15.6, lon: 32.54 }, { label: 'Port Sudan', lat: 19.62, lon: 37.22 }] },
+    { slug: 'japan', points: [{ label: 'Tokyo', lat: 35.69, lon: 139.69 }] },
+  ]));
+  const at = (tracker: Parameters<typeof trackerGazetteer>[0], points: Parameters<typeof trackerGazetteer>[1], title: string) =>
+    placeInTitle(title, trackerGazetteer(tracker, points, shared, world), world)?.name ?? null;
+
+  it('does not draw a stadium or a palace of another city', () => {
+    expect(at({ slug: 'bts', country: 'KR' }, [], 'BTS open four-night Singapore run at the National Stadium')).toBeNull();
+    expect(at({ slug: 'yemen', country: 'YE' }, [{ label: 'Aden', lat: 12.79, lon: 45.02 }], 'Houthi Missiles Strike Presidential Palace in Aden, Killing Five')).toBe('Aden');
+    expect(at({ slug: 'yemen', country: 'YE' }, [{ label: 'Presidential Palace', lat: 15.35, lon: 44.2 }, { label: 'Aden', lat: 12.79, lon: 45.02 }], 'Strike on Presidential Palace in Aden')).toBe('Aden');
+  });
+
+  it('refuses a place outside the country the title names', () => {
+    expect(at({ slug: 'x' }, [], 'Fire near Port Sudan')).toBe('Port Sudan');
+    expect(at({ slug: 'x' }, [], 'Concert in Valencia')).toBeNull();
+    expect(at({ slug: 'x', country: 'VE' }, [], 'Concert in Valencia')).toBe('Valencia');
+    expect(at({ slug: 'x' }, [], 'Tournament in Singapore ends as fans march in Tokyo')).toBeNull();
+    expect(at({ slug: 'x' }, [], 'Meeting in Tokyo ends')).toBe('Tokyo');
+  });
+
+  it('never makes one spot of a whole sea', () => {
+    expect(at({ slug: 'yemen' }, [{ label: 'Red Sea', lat: 14.5, lon: 42.5 }], 'Houthis hit tanker off key Saudi oil terminal in Red Sea, TradeWinds News reports')).toBeNull();
+    expect(isGenericName('presidential palace')).toBe(true);
+    expect(isGenericName('port sudan')).toBe(false);
   });
 });
 

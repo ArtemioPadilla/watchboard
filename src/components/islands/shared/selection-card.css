@@ -127,6 +127,9 @@ html[data-motion='still'] .sel-card { animation: none; }
 }
 .sel-card-meta .source-chip { font-size: var(--size-note); }
 
+.sel-card-asof a { color: var(--text-primary); }
+.sel-card-asof { margin: 0 0 0.6rem; font-size: var(--size-note); color: var(--text-secondary); }
+
 .sel-card-facts {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -241,6 +244,8 @@ a.sel-card-also-title:focus-visible { text-decoration: underline; }
     max-height: 46%;
     border-radius: var(--radius-panel);
   }
+  /* A list shows its rows: at 46 % the third was cut and nothing said so. */
+  .sel-card--pile:not(.sel-card--sheet) { max-height: 64%; }
   .sel-card--2d { bottom: 8px; }
   .sel-card--3d { position: fixed; bottom: 8px; max-height: 46vh; }
   /* The phone map tab is short: keep the description to three lines and the

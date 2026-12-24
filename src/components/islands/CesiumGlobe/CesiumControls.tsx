@@ -58,8 +58,8 @@ interface Props {
   onOrbitMode?: (mode: OrbitMode) => void;
   cameraPresets?: Record<string, { lon: number; lat: number; alt: number; pitch: number; heading: number; label?: string }>;
   categories?: { id: string; label: string; color: string }[];
-  cinematicMode?: boolean;
-  onToggleCinematic?: () => void;
+  tourActive?: boolean;
+  onToggleTour?: () => void;
   vectorToggles?: VectorToggles;
   onToggleVector?: (key: keyof VectorToggles) => void;
 }
@@ -89,8 +89,8 @@ export default function CesiumControls({
   onOrbitMode,
   cameraPresets = {},
   categories = [],
-  cinematicMode,
-  onToggleCinematic,
+  tourActive,
+  onToggleTour,
   vectorToggles,
   onToggleVector,
   onShareView,
@@ -424,14 +424,14 @@ export default function CesiumControls({
         {onShareView && (
           <ShareViewButton buildUrl={onShareView} trigger={shareTrigger} compact className="globe-toolbar-icon wb-pill wb-pill--over wb-pill--icon" />
         )}
-        {onToggleCinematic && (
+        {onToggleTour && (
           <button
             type="button"
             className="globe-toolbar-icon wb-pill wb-pill--over wb-pill--icon"
-            onClick={onToggleCinematic}
-            title={cinematicMode ? t('globe.exitCinematic', locale) : t('globe.cinematicMode', locale)}
-            aria-label={t('globe.cinematicMode', locale)}
-            aria-pressed={!!cinematicMode}
+            onClick={onToggleTour}
+            title={tourActive ? t('globe.endTour', locale) : t('globe.tour', locale)}
+            aria-label={t('globe.tour', locale)}
+            aria-pressed={!!tourActive}
           >
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <rect x="1" y="3" width="14" height="10" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3"/>

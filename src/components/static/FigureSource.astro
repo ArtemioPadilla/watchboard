@@ -1,0 +1,17 @@
+---
+/** Where a figure comes from: a link to the page, or the name and that nobody recorded the page. */
+import { t, type Locale } from '../../i18n/translations';
+import { figureSource } from '../../lib/figure-source';
+
+interface Props { row: { source: string; sourceUrl?: string }; locale: Locale; /** The name alone: the column says "Source". */ bare?: boolean; /** Computed by the site, so there is no page to open. */ computed?: boolean }
+
+const { row, locale, bare = false, computed = false } = Astro.props;
+const s = figureSource(row);
+---
+{s && <Fragment>{!bare && `${t('casualties.source', locale)}: `}{s.url
+  ? <Fragment><a class="src-link" href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>{s.site && ` (${s.site})`}</Fragment>
+  : <Fragment>{s.name}{!computed && <span data-source-linked="false">{` · ${t('sources.noLink', locale)}`}</span>}</Fragment>}</Fragment>}
+
+<style>
+  .src-link { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--text-secondary); text-underline-offset: 3px; }
+</style>

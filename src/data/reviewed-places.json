@@ -1,0 +1,115 @@
+{
+  "_about": "Read by hand on 2026-12-24 (step 3.2). places: spots GeoNames lacks or has elsewhere, [country, lat, lon] as in known-places.json (a fourth number is the size of a city in hundred thousands; 999: what the name means anywhere). Checked against OpenStreetMap and Wikipedia. points: map points and lines the check would refuse and that are right.",
+  "places": {
+    "white house": [["US", 38.9, -77.04, 999]],
+    "rome": [["IT", 41.9, 12.5, 999]],
+    "zocalo": [["MX", 19.43, -99.13]],
+    "roche": [["US", 37.65, -122.38]],
+    "dos bocas": [["MX", 18.43, -93.19]],
+    "pilbara": [["AU", -21.1, 118.6]],
+    "villa fatima": [["BO", -16.49, -68.12]],
+    "tianjin port": [["CN", 38.98, 117.75]],
+    "marquetalia": [["CO", 3.03, -75.83]],
+    "ciudad perdida": [["CO", 11.04, -73.93]],
+    "matecana international airport": [["CO", 4.81, -75.74]],
+    "el tajito": [["MX", 24.83, -107.41]],
+    "portete": [["EC", -2.19, -79.92]],
+    "vilcabamba": [["PE", -12.9, -73.2]],
+    "palmares": [["BR", -9.17, -36.08]],
+    "camutla": [["MX", 17.98, -101.81]],
+    "lascaux": [["FR", 45.05, 1.17]],
+    "futaba town": [["JP", 37.45, 141.01]],
+    "kansas city international airport": [["US", 39.3, -94.71]],
+    "budgam": [["IN", 34.02, 74.72]],
+    "ashur": [["IQ", 35.46, 43.26]],
+    "ceyhan": [["TR", 36.88, 35.94]],
+    "khan al ahmar": [["PS", 31.81, 35.34]],
+    "ojocaliente": [["MX", 22.57, -102.25]],
+    "sutters fort": [["US", 38.57, -121.47]],
+    "priozerne": [["MD", 46.8, 29.93]],
+    "mongping township": [["MM", 21.35, 99.02]],
+    "maw taung": [["MM", 11.79, 99.65]],
+    "gyirong port": [["CN", 28.28, 85.38]],
+    "chagai": [["PK", 28.8, 64.95]],
+    "barmal": [["AF", 32.71, 69.28]],
+    "tessit": [["ML", 15.23, 0.29]],
+    "el adde": [["SO", 3.04, 41.87]],
+    "mubarak": [["SO", 1.92, 44.77]],
+    "ceel dheere": [["SO", 3.85, 47.18]],
+    "ncome": [["ZA", -28.11, 30.55]],
+    "ed dubeibat": [["SD", 12.51, 29.8]],
+    "tannenberg": [["PL", 53.48, 20.33]],
+    "hamel": [["FR", 49.9, 2.57]]
+  },
+  "points": {
+    "afghanistan-pakistan-war": {
+      "uruzgan-dutch": "the province, not the town",
+      "ziarat-harnai-surab-ibo-nine-killed-aug18-2026": "between Ziarat and Harnai, as its text says",
+      "kp-operations-21-khawarij-killed-sep6-2026": "marked in North Waziristan, the first of three places",
+      "kp-ibo-ten-militants-killed-sep15-17-2026": "marked in North Waziristan, the first of two places",
+      "balochistan-shaban-quetta-west-ibo-sep21-23-2026": "the Shaban area east of Quetta, not the village"
+    },
+    "brazil": { "pantanal-fires-2024": "the wetland, not the village" },
+    "colombia": {
+      "putumayo-coca-region": "the department",
+      "club-golfo-uraba": "the Gulf of Urabá",
+      "catatumbo-eln-massacre-2025": "the Colombian region, not the Venezuelan town"
+    },
+    "colombia-earthquake-2026": {
+      "aftershock-cluster-sanjuan-istmina-sep16": "epicentre by Istmina; Sipí is the second name",
+      "aftershock-istmina-sep19": "epicentre by Istmina; Sipí is the second name",
+      "aftershock-istmina-sep24": "epicentre by Istmina; Sipí is the second name"
+    },
+    "cuba-crises": { "sierra-maestra": "the range" },
+    "drc-conflict": { "mp-fizi-mulima-mukoko": "highlands of Fizi; the known Mulima is in Uvira" },
+    "europe-climate-crisis-2026": {
+      "gironde-saumos-fire": "the department",
+      "gironde-evacuation-zone": "the department"
+    },
+    "hormuz-food-security-crisis": { "qeshm-jask-explosions-nov-8": "marked at Qeshm, the first of two places" },
+    "hungary-transition": { "budapest-kuria-supreme-court": "the court in Budapest" },
+    "iran-conflict": {
+      "basra_tankers_mar13": "tankers at sea off Basra",
+      "iran_basra_tankers_mar13": "tankers at sea off Basra",
+      "hormuz-us-iran-clash-overnight-may7-8": "the strait, not the island town",
+      "tihamah-houthi-strike-bab-al-mandeb-aug11": "Tihamah is the ship",
+      "irgc-strikes-bahrain-kuwait-jordan-jul15": "drawn to Bahrain, the first of three countries"
+    },
+    "mencho-cjng": {
+      "michoacan-tierra-caliente": "the region",
+      "nayarit-highway15-cjng-roadblocks-apr28": "Highway 15 at Ahuacatlán and Ixtlán, in the state of Nayarit"
+    },
+    "mx-political-history": { "estado-de-mexico-toluca": "the state, marked at its capital" },
+    "myanmar-civil-war": {
+      "chaungkan-pale-sagaing-murders": "marked at Pale, the township's town",
+      "sittwe-ponnagyun-four-outposts-sep16": "the outpost on the Sittwe–Ponnagyun border",
+      "sac-drone-ledo-karen-monastery-may9": "Ledo Township of the KNU's Brigade 3, in Karen State",
+      "pdf-saing-pyin-depayin-police-capture-may20": "from Sagaing Region, not the city",
+      "pdf-monywa-nw-command-rocket-may23": "from Sagaing Region, not the city",
+      "sac-flotilla-escort-kyuntaw-aug23": "Kyuntaw in Shwegu Township"
+    },
+    "pena-nieto-presidency": { "san-juan-river-ayotzinapa": "the river at Cocula, Guerrero" },
+    "philippines-disasters-2026": { "sarangani-gma-kapuso-aid-sept21": "the province, not the island" },
+    "reforestation": { "appalachian-living-carbon-reforestation": "the region" },
+    "sahel-insurgency": {
+      "macina-ségou-mali": "the historical region",
+      "bagade-burkina": "the post its sources place in Soum/Loroum",
+      "goubre-idp-camp-bf-may22-2026": "the camp its sources place in Centre-Nord"
+    },
+    "somalia-conflict": {
+      "wadajir-africom-strike-apr21-2026": "placed by the distance to Kismayo that AFRICOM gave",
+      "araara-africom-strike-dec01-2026": "placed by the distance to Kismayo that AFRICOM gave"
+    },
+    "species-recovery": { "pantanal-jaguar-rewilding-brazil": "the wetland, not the village" },
+    "sudan-conflict": {
+      "qardud-abu-hamama-otoro-south-kordofan": "Otoro villages next to Kauda, as its text says",
+      "rsf-kordofan-corridor": "the region",
+      "rsf-drone-strike-ad-dabbah-march2026": "from the region"
+    },
+    "syria": { "conflict-quneitra-bariqa-incursion-aug27-2026": "Bariqa in Quneitra, by its lake" },
+    "taiwan-conflict": { "himars-taichung-westward-test-jun10-2026": "the mouth of the Dajia river" },
+    "trump-presidencies": { "houston-space-academy-eo-aug28": "Johnson Space Center" },
+    "ukraine-war": { "moscow-region-drone-strike-aug18-2026": "the region, not the city" },
+    "world-war-2": { "rangoon-road": "the road, not a town" }
+  }
+}

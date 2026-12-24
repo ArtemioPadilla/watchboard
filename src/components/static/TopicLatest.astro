@@ -6,7 +6,7 @@
  * its text and sources. In a story
  * that ended it goes last, under the summary of what was filed since.
  */
-import type { Locale } from '../../i18n/translations';
+import { t, type Locale } from '../../i18n/translations';
 import { tierClass } from '../../lib/tier-utils';
 import { fold, rowDay, SECTION_ANCHOR, TOPIC_TEXT, VISIBLE_ROWS, type LatestRow } from '../../lib/topic-view';
 
@@ -47,7 +47,7 @@ const groups = [first, rest].filter((g) => g.length > 0);
                 </summary>
                 <div class="tl-open">
                   <p lang={r.lang}>{r.detail}</p>
-                  <p class="tl-sources">{w.sources}: {r.sources.map((s, j) => <Fragment>{j > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}<span class={`tl-tier ${tierClass(s.tier)}`}> ({w.tier} {s.tier})</span></Fragment>)}</p>
+                  <p class="tl-sources">{w.sources}: {r.sources.map((s, j) => <Fragment>{j > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}<span class={`tl-tier ${tierClass(s.tier)}`}> ({w.tier} {s.tier}{!s.url && ` · ${t('sources.noLink', locale)}`})</span></Fragment>)}</p>
                 </div>
               </details>
             )}

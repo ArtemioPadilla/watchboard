@@ -44,9 +44,9 @@
       "kathmandu": { "lon": 85.32, "lat": 27.71, "alt": 70000, "pitch": -90, "heading": 0, "label": "Kathmandu" }
     },
     "clocks": [
-      { "label": "NPT", "offsetHours": 5.75 },
-      { "label": "CST", "offsetHours": 8 },
-      { "label": "UTC", "offsetHours": 0 }
+      { "label": "Kathmandu", "timeZone": "Asia/Kathmandu" },
+      { "label": "Beijing", "timeZone": "Asia/Shanghai" },
+      { "label": "UTC", "timeZone": "UTC" }
     ]
   },
   "navSections": [

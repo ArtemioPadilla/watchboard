@@ -117,4 +117,37 @@ describe('settle', () => {
     const out = await settle(r.root, { base: 'HEAD', read, budgetMs: -1, clock: () => now++ });
     expect(out).toMatchObject([{ kept: false }]);
   });
+
+  describe('figures', () => {
+    const kpi = { id: 'k', label: 'Schools rebuilt', value: '1.25', color: 'red', source: 'UN News (Nov 17, 2026)', sourceUrl: 'https://news.un.org/en/story/1', contested: false, lastUpdated: '2026-12-21' };
+    const opts = { base: 'HEAD', read, today: '2026-12-24' };
+
+    it('keep a page that prints them and lose one that does not, whoever wrote it', async () => {
+      const r = repo([kpi], 'kpis.json');
+      r.put([{ ...kpi, value: '1.50', lastUpdated: '2026-12-24' }]);
+      expect(await settle(r.root, opts)).toMatchObject([{ kind: 'figure', kept: true }]);
+      expect(r.get()[0].sourceUrl).toBe(kpi.sourceUrl);
+      // The old page under a new figure is a source for nothing.
+      r.put([{ ...kpi, value: '9.75', source: 'Another body', lastUpdated: '2026-12-24' }]);
+      expect(await settle(r.root, opts)).toMatchObject([{ kind: 'figure', kept: false }]);
+      expect(r.get()[0]).not.toHaveProperty('sourceUrl');
+    });
+
+    it('drop an address that is none before the schema sees it, and give back a good one', async () => {
+      const r = repo([kpi], 'kpis.json');
+      r.put([{ ...kpi, sourceUrl: 'see the report' }]);
+      await settle(r.root, opts);
+      expect(r.get()).toEqual([kpi]);
+    });
+
+    it('were checked the day their text changed', async () => {
+      const r = repo([kpi], 'kpis.json');
+      r.put([{ ...kpi, value: '1.50', delta: 'down 2% on Dec 23' }]);
+      await settle(r.root, opts);
+      expect(r.get()[0].lastUpdated).toBe('2026-12-24');
+      r.put([{ ...kpi, value: '1.50', delta: 'down 2% on Dec 23', lastUpdated: '2026-12-22' }]);
+      await settle(r.root, opts);
+      expect(r.get()[0].lastUpdated).toBe('2026-12-24');
+    });
+  });
 });

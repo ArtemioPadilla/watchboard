@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { clockProblem } from './clock-zones';
 import { MapProfileSchema } from './map-profile';
 import { PAGE_FRAMES } from './page-frame';
 import { TrackerTopicsSchema } from './ontology/topics';
@@ -45,8 +46,8 @@ const MapConfigSchema = z.object({
   categories: z.array(MapCategorySchema),
   /** Feed layers from src/lib/live-layers.ts offered on this tracker's map and globe (e.g. 'deepstate-frontline'). */
   liveLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
-  /** Static GeoJSON layers from public/geo/layers/{id}.geojson (e.g. 'submarine-cables'). */
-  staticLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
+  /** Static GeoJSON layers from public/geo/layers/{id}.geojson (e.g. 'submarine-cables'). The map and the globe draw three at most (fixed slots): a fourth would be left out without a word. */
+  staticLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).max(3).optional(),
   /** ISO 3166-1 alpha-2 codes queried against radio-browser.info when this tracker opts into the 'radio-stations' layer. */
   radioCountryCodes: z.array(z.string().regex(/^[A-Z]{2}$/)).optional(),
   /**
@@ -58,9 +59,14 @@ const MapConfigSchema = z.object({
 });
 
 // ── Clock definition ──
+// A place and its IANA zone, never a fixed difference with UTC: half of the
+// places change it twice a year (clock-zones.ts).
 const ClockSchema = z.object({
   label: z.string(),
-  offsetHours: z.number(),
+  timeZone: z.string(),
+}).superRefine((clock, ctx) => {
+  const problem = clockProblem(clock);
+  if (problem) ctx.addIssue({ code: 'custom', message: problem });
 });
 
 // ── Globe config ──

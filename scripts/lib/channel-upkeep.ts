@@ -39,7 +39,7 @@ export function parsePostList(input: string): { refs: PostRef[]; bad: string[] }
   return { refs, bad };
 }
 
-export interface PostResult { url: string; status: 'deleted' | 'would-delete' | 'already-gone' | 'refused' | 'failed'; detail: string }
+export interface PostResult { url: string; status: 'deleted' | 'corrected' | 'would-delete' | 'already-gone' | 'refused' | 'failed'; detail: string }
 
 type Fetch = typeof fetch;
 
@@ -52,6 +52,11 @@ export async function telegramCall(token: string, method: string, body: Record<s
   if (!res.ok || json?.ok !== true) throw new Error(`${method}: HTTP ${res.status}${json?.description ? ` ${json.description}` : ''}`);
   return json.result;
 }
+
+/** What a wrong message says when Telegram no longer lets it be deleted (after 48 hours). */
+export const withdrawnText = (account: string): string => account.endsWith('_es')
+  ? 'Retirada: esta alerta automática era un error (iba al tema equivocado). Qué corregimos: https://watchboard.dev/es/corrections/'
+  : 'Withdrawn: this automated alert was a mistake (wrong topic or language). What we corrected: https://watchboard.dev/corrections/';
 
 export async function deleteTelegramPost(
   ref: Extract<PostRef, { platform: 'telegram' }>,
@@ -66,7 +71,14 @@ export async function deleteTelegramPost(
     }
     if (!chatId) return out('refused', `@${ref.account} is none of our channels`);
     if (opts.dryRun) return out('would-delete', `message ${ref.messageId} of @${ref.account}`);
-    await telegramCall(opts.token, 'deleteMessage', { chat_id: chatId, message_id: ref.messageId }, opts.fetchFn);
+    const message = { chat_id: chatId, message_id: ref.messageId };
+    try {
+      await telegramCall(opts.token, 'deleteMessage', message, opts.fetchFn);
+    } catch (err) {
+      if (!/can't be deleted/i.test(String(err))) throw err;
+      await telegramCall(opts.token, 'editMessageText', { ...message, text: withdrawnText(ref.account), link_preview_options: { is_disabled: true } }, opts.fetchFn);
+      return out('corrected', `too old to delete: message ${ref.messageId} of @${ref.account} now says it was withdrawn`);
+    }
     return out('deleted', `message ${ref.messageId} of @${ref.account}`);
   } catch (err) {
     const msg = String(err instanceof Error ? err.message : err);

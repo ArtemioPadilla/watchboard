@@ -9,11 +9,8 @@ import {
   type Entity,
 } from 'cesium';
 import type { MissionTrajectory } from '../../../lib/schemas';
-import {
-  computeVectorSet,
-  interpolateVelocityAtOffset,
-  type VectorSet,
-} from './mission-vectors';
+import { computeVectorSet, type VectorSet } from './mission-vectors';
+import { earthRotationAngle, stateAt, toEarthFixed, type Vec3 } from '../../../lib/mission-frame';
 import { VECTOR_COLORS } from '../../../lib/layer-colors';
 // Arrow scaling uses camera distance directly (not spacecraft-scale)
 
@@ -52,11 +49,12 @@ const VECTOR_CONFIGS: VectorConfig[] = [
 
 const THRUST_DT = 30;
 
+const toMetres = (km: Vec3) => new Cartesian3(km.x * 1000, km.y * 1000, km.z * 1000);
+
 export function useMissionVectors(
   viewer: CesiumViewer | null,
   trajectory: MissionTrajectory | null,
   simTimeRef: MutableRefObject<number>,
-  positionRef: MutableRefObject<Cartesian3 | null>,
   toggles: VectorToggles,
 ) {
   const entitiesRef = useRef<Map<string, Entity>>(new Map());
@@ -75,30 +73,28 @@ export function useMissionVectors(
     const wps = trajectory.waypoints;
 
     // Use CesiumJS preRender event instead of RAF — fires exactly once per
-    // CesiumJS frame, synchronized with the render loop (no 1-frame lag)
+    // CesiumJS frame, synchronized with the render loop (no 1-frame lag).
+    // The forces are worked out in the trajectory's own inertial axes and
+    // then turned into the globe's; outside the data there are none.
     const onPreRender = () => {
       const simMs = simTimeRef.current;
       const wpMs = waypointMsRef.current;
-      const scPos = positionRef.current;
-
-      if (simMs && wpMs && scPos) {
-        for (let i = 0; i < wps.length - 1; i++) {
-          if (simMs >= wpMs[i] && simMs < wpMs[i + 1]) {
-            const frac = (simMs - wpMs[i]) / (wpMs[i + 1] - wpMs[i]);
-            const wp0 = wps[i], wp1 = wps[i + 1];
-            const vel = {
-              x: wp0.vx + frac * (wp1.vx - wp0.vx),
-              y: wp0.vy + frac * (wp1.vy - wp0.vy),
-              z: wp0.vz + frac * (wp1.vz - wp0.vz),
-            };
-            const currentJd = JulianDate.fromDate(new Date(simMs));
-            const prevVel = interpolateVelocityAtOffset(wps, currentJd, -THRUST_DT);
-            const nextVel = interpolateVelocityAtOffset(wps, currentJd, THRUST_DT);
-            vectorsRef.current = computeVectorSet(scPos, vel, prevVel, nextVel, THRUST_DT, currentJd);
-            break;
-          }
-        }
-      }
+      const now = wpMs && stateAt(wps, wpMs, simMs);
+      if (!wpMs || !now) { vectorsRef.current = null; return; }
+      const set = computeVectorSet(
+        toMetres(now.position), now.velocity,
+        stateAt(wps, wpMs, simMs - THRUST_DT * 1000)?.velocity ?? null,
+        stateAt(wps, wpMs, simMs + THRUST_DT * 1000)?.velocity ?? null,
+        THRUST_DT, JulianDate.fromDate(new Date(simMs)),
+      );
+      const angle = earthRotationAngle(simMs);
+      const turned = (v: Cartesian3) => { const f = toEarthFixed(v, angle); return new Cartesian3(f.x, f.y, f.z); };
+      vectorsRef.current = {
+        velocity: turned(set.velocity),
+        gravityEarth: turned(set.gravityEarth),
+        gravityMoon: turned(set.gravityMoon),
+        thrust: turned(set.thrust),
+      };
     };
     viewer.scene.preRender.addEventListener(onPreRender);
     return () => { viewer.scene.preRender.removeEventListener(onPreRender); };
@@ -125,20 +121,8 @@ export function useMissionVectors(
               // Compute position directly from waypoints at render time
               // (not from positionRef which may be 1 frame stale)
               const simMs = simTimeRef.current;
-              if (!simMs) return [Cartesian3.ZERO, Cartesian3.ZERO];
-              let scPos: Cartesian3 | null = null;
-              for (let i = 0; i < wps.length - 1; i++) {
-                if (simMs >= wpMs[i] && simMs < wpMs[i + 1]) {
-                  const frac = (simMs - wpMs[i]) / (wpMs[i + 1] - wpMs[i]);
-                  const wp0 = wps[i], wp1 = wps[i + 1];
-                  scPos = new Cartesian3(
-                    (wp0.x + frac * (wp1.x - wp0.x)) * 1000,
-                    (wp0.y + frac * (wp1.y - wp0.y)) * 1000,
-                    (wp0.z + frac * (wp1.z - wp0.z)) * 1000,
-                  );
-                  break;
-                }
-              }
+              const now = stateAt(wps, wpMs, simMs);
+              const scPos = now && toMetres(toEarthFixed(now.position, earthRotationAngle(simMs)));
               if (!scPos) return [Cartesian3.ZERO, Cartesian3.ZERO];
 
               const vec = vecs[config.key];

@@ -19,7 +19,16 @@
     }
   ],
   "launchTime": "2026-04-01T22:35:12Z",
-  "splashdownTime": "2026-04-11T00:17:00Z",
+  "splashdownTime": "2026-04-11T00:07:27Z",
+  "launchSite": {
+    "lat": 28.6272,
+    "lon": -80.6208
+  },
+  "landingSite": {
+    "lat": 32.3,
+    "lon": -117.8,
+    "sourceUrl": "https://en.wikipedia.org/wiki/Artemis_II"
+  },
   "phases": [
     {
       "id": "launch",
@@ -49,13 +58,13 @@
       "id": "return",
       "label": "Return Coast",
       "start": "2026-04-07T17:27:00Z",
-      "end": "2026-04-11T00:04:00Z"
+      "end": "2026-04-10T23:53:24Z"
     },
     {
       "id": "reentry",
       "label": "Reentry & Splashdown",
-      "start": "2026-04-11T00:04:00Z",
-      "end": "2026-04-11T00:17:00Z"
+      "start": "2026-04-10T23:53:24Z",
+      "end": "2026-04-11T00:07:27Z"
     }
   ],
   "coordinateFrame": "EME2000",

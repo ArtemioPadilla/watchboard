@@ -30,7 +30,7 @@ export interface ApiEvent {
   status?: string;
   confidence?: string;
   confidenceReason?: string;
-  sources: TimelineEvent['sources'];
+  sources: Array<TimelineEvent['sources'][number] & { linked: boolean }>;
 }
 
 type RawEvent = Pick<TimelineEvent, 'id' | 'year' | 'title' | 'type' | 'detail' | 'sources'> &
@@ -54,7 +54,8 @@ export function apiEvents(timeline: readonly { events: readonly RawEvent[] }[], 
         ...(ev.status ? { status: ev.status } : {}),
         ...(ev.confidence ? { confidence: ev.confidence } : {}),
         ...(ev.confidenceReason ? { confidenceReason: ev.confidenceReason } : {}),
-        sources: ev.sources,
+        // `linked: false`: a name with no page recorded.
+        sources: (ev.sources ?? []).map((s) => ({ ...s, linked: !!s.url })),
       });
     }
   }

@@ -86,6 +86,7 @@ const fmtTtl = (ms: number) => ms >= 3_600_000 ? `${Math.round(ms / 3_600_000)} 
       </div>
     ))}
 
+    <p class="sources-note">Map points are checked against place names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>
     <p class="sources-note">Attribution notices are shown on the layer toggles. License records live in <code>docs/licenses/</code>. Regenerate static layers with <code>npx tsx scripts/geo/refresh-layers.ts</code>.</p>
   </main>
 </BaseLayout>

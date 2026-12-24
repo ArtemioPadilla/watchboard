@@ -63,7 +63,7 @@ describe('where it happened', () => {
     // Kerch is south-east of Kyiv.
     expect(kerch.picture!.left).toBeGreaterThan(kyiv.picture!.left);
     expect(kerch.picture!.top).toBeGreaterThan(kyiv.picture!.top);
-    expect(kerch.picture!.src).toBe('/maps/ukraine-war.svg');
+    expect(kerch.picture!.src).toBe('/maps/ukraine-war-plain.svg');
     expect(kerch.href).toMatch(/^\/es\/ukraine-war\/\?.*#sec-map$/);
     expect(kerch.href).toContain('2026-12-20');
   });
@@ -84,5 +84,18 @@ describe('the citation', () => {
   });
   it('a topic lives under its locale', () => {
     expect([topicPath('sudan', 'en', '/'), topicPath('sudan', 'es', '/')]).toEqual(['/sudan/', '/es/sudan/']);
+  });
+});
+
+describe('sources without a page', () => {
+  const named = (name: string, tier: number) => ({ name, tier }) as never;
+  it('are said and never counted as publishers', () => {
+    const s = sourcing([named('SEDENA', 1), named('Reuters', 2), { name: 'Al Jazeera', tier: 2, url: 'https://www.aljazeera.com/a' }], 'es');
+    expect(s.kind).toBe('one');
+    expect(s.publishers.map((p) => p.name)).toEqual(['Al Jazeera']);
+    expect(s.sentence).toContain('También se nombran, sin enlace: SEDENA y Reuters.');
+    const none = sourcing([named('SEDENA', 1), named('Reuters', 2)], 'en');
+    expect(none.kind).toBe('unlinked');
+    expect(none.sentence).toBe('Recorded as the source: SEDENA and Reuters. No page is linked, so it cannot be checked from here.');
   });
 });

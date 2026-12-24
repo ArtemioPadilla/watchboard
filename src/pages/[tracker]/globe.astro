@@ -7,6 +7,7 @@ import { loadAllTrackers } from '../../lib/tracker-registry';
 import type { TrackerConfig } from '../../lib/tracker-config';
 import { resolveMapProfile } from '../../lib/map-profile';
 import { topicOpen } from '../../lib/page-frame';
+import { layersWithData } from '../../lib/static-layers-node';
 import '../../styles/globe.css';
 
 export function getStaticPaths() {
@@ -57,7 +58,7 @@ const missionUrl = data.missionTrajectory ? `${basePath}api/mission/${config.slu
       weatherPoints={config.globe?.weatherPoints}
       trackerSlug={config.slug}
       liveLayers={config.map?.liveLayers}
-      staticLayers={config.map?.staticLayers}
+      staticLayers={layersWithData(config.map?.staticLayers, config.map?.radioCountryCodes)}
       radioCountryCodes={config.map?.radioCountryCodes}
       mapProfile={resolveMapProfile(config)}
       isHistorical={!topicOpen(config, new Date().toISOString().slice(0, 10))}

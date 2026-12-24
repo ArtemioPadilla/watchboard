@@ -201,7 +201,7 @@ describe('the whole pass over a repository', () => {
     expect(get('trackers/sample/data/political.json')).toEqual([pol('p1')]);
     const state = readState(root);
     expect(state.trackers.sample.failed).toEqual({ 'quotes/p1': '2026-12-22' });
-    expect(state.series).toMatchObject([{ date: '2026-12-22', staleHeroes: 0, quotes: 0 }]);
+    expect(state.series).toMatchObject([{ date: '2026-12-22', staleHeroes: 0, quotes: 0, historyUnlinked: 0, historyTotal: 0 }]);
     // Nothing left to do tomorrow.
     expect(makePlan(root, [config], new Date('2026-12-23T04:40:00Z'))).toMatchObject({ heroes: [], sources: [] });
   });
