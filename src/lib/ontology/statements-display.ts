@@ -56,6 +56,11 @@ export function officeLine(held: { property: 'headOfState' | 'headOfGovernment';
   return `${LABELS[locale].office[held.property]}, ${held.country}, ${locale === 'es' ? 'desde el' : 'since'} ${date}`;
 }
 
+/** The same fact on the country's page, beside its holder's name: "Head of government" … "since Dec 10, 2026". */
+export function countryOffice(property: 'headOfState' | 'headOfGovernment', since: string, locale: 'en' | 'es'): { office: string; since: string } {
+  return { office: LABELS[locale].office[property], since: `${locale === 'es' ? 'desde el' : 'since'} ${formatDay(since, locale)}` };
+}
+
 export function politicalNote(status: RoleStatus, locale: string, countryLabel: (qid: string, locale: string) => string): PoliticalNote | null {
   if (status.kind !== 'current' && status.kind !== 'former') return null;
   const lang: Lang = (['en', 'es', 'fr', 'pt'] as const).includes(locale as Lang) ? (locale as Lang) : 'en';

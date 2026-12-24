@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { unidentifiedHolders } from '../scripts/ontology/discover-entities';
-import { currentRolesById, officesHeld } from '../src/lib/ontology/statements-node';
+import { officesHeld, officesOf } from '../src/lib/ontology/statements-node';
 
 const source = { url: 'https://example.org/a', name: 'Example', tier: 2, tracker: 'uk', eventId: 'e1' };
 const statement = (id: string, subject: string, property: string, value: object, validFrom: string) => ({ id, subject, property, value, validFrom, sources: [source], recordedAt: '2026-12-20T00:00:00Z', recordedBy: 'seed' });
@@ -43,7 +43,7 @@ describe('people an office names before the catalog holds them', () => {
     const after = root([{ id: 'Q2', en: 'Andy Burnham' }]);
     expect(officesHeld('Q2', '2026-12-01', 'en', after)).toHaveLength(1);
     expect(officesHeld('Q2', '2026-07-01', 'en', after)).toEqual([]);
-    expect([...currentRolesById(after, '2026-12-01').keys()].sort()).toEqual(['Q1', 'Q2']);
+    expect(officesOf('Q145', '2026-12-01', 'en', after).map((o) => o.holder.id)).toEqual(['Q2']);
   });
 
   it('are nobody when two people, or something that is not a person, carry the name', () => {

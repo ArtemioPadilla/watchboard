@@ -1,10 +1,10 @@
 ---
 /**
  * The graph explorer page, in English (/graph/) and Spanish (/es/graph/):
- * a server-rendered shell (heading, what the graph is made of, starting
- * points as plain links) around the GraphExplorer island, which fetches the
- * explorer files from /api/v1/graph/explorer/ one node at a time. No Cesium,
- * no map library: the page weight is React plus this island.
+ * the GraphExplorer island, whose first view (heading, search, starting
+ * points as plain links, what the graph is made of) is in the HTML and which
+ * fetches /api/v1/graph/explorer/ one node at a time. No Cesium, no map
+ * library: the page weight is React plus this island.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import GraphExplorer from './GraphExplorer.tsx';
@@ -16,42 +16,18 @@ interface Props { locale?: 'en' | 'es' }
 const { locale = 'en' } = Astro.props;
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
-const homePath = locale === 'es' ? `${basePath}es/` : basePath;
-const searchPath = locale === 'es' ? `${basePath}es/search/` : `${basePath}search/`;
 const entityIndexPath = entityPath(undefined, locale, basePath);
 const starters = getExplorerStarters();
 ---
 <BaseLayout title={xs('metaTitle', locale)} description={xs('metaDescription', locale)} locale={locale}>
   <main id="main-content" class="graph-page" data-pagefind-ignore>
-    <nav class="graph-crumbs" aria-label="Breadcrumb">
-      <a href={homePath}>Watchboard</a>
-      <span aria-hidden="true">›</span>
-      <span aria-current="page">{xs('title', locale)}</span>
-    </nav>
-    <header class="graph-head">
-      <h1>{xs('title', locale)}</h1>
-      <p class="graph-intro">{xs('intro', locale)}</p>
-      <p class="graph-method">{xs('method', locale)}</p>
-      <p class="graph-links">
-        <a href={entityIndexPath}>{xs('entityIndex', locale)}</a>
-        <span aria-hidden="true">·</span>
-        <a href={searchPath}>{locale === 'es' ? 'Buscar' : 'Search'}</a>
-      </p>
-    </header>
     <noscript><p class="graph-noscript">{xs('noScript', locale)} <a href={entityIndexPath}>{xs('entityIndex', locale)}</a></p></noscript>
     <GraphExplorer client:load locale={locale} basePath={basePath} starters={starters} entityIndexPath={entityIndexPath} />
   </main>
 </BaseLayout>
 
 <style>
-  .graph-page { max-width: 1240px; margin: 0 auto; padding: 20px 16px 64px; color: var(--text-primary); }
-  .graph-crumbs { padding-right: 52px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; color: var(--text-muted); }
-  .graph-crumbs a { color: var(--text-secondary); }
-  .graph-head { margin: 16px 0 20px; max-width: 860px; }
-  .graph-head h1 { margin: 0 0 8px; font-family: var(--font-title); font-size: clamp(1.8rem, 5vw, 2.4rem); }
-  .graph-intro { margin: 0 0 6px; color: var(--text-secondary); }
-  .graph-method { margin: 0 0 6px; font-size: 1rem; color: var(--text-muted); }
-  .graph-links { margin: 0; font-size: 0.85rem; display: flex; gap: 8px; }
-  .graph-links a, .graph-noscript a { color: var(--accent-blue); }
-  .graph-noscript { padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+  .graph-page { max-width: 1160px; margin: 0 auto; padding: 36px 20px 64px; color: var(--text-primary); }
+  .graph-noscript { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-panel); }
+  .graph-noscript a { color: var(--accent-blue); }
 </style>

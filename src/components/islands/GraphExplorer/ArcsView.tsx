@@ -5,8 +5,8 @@
  * each saying how it follows the step before it.
  */
 import { useMemo, useState } from 'react';
-import type { ExplorerArc, ExplorerNodeFile } from '../../../lib/ontology/explorer';
-import { arcLayout, arcsForNode, eventPagePath, labelIn, type ExplorerLocale } from '../../../lib/ontology/explorer-view';
+import type { ExplorerArc, ExplorerArcStep, ExplorerNodeFile } from '../../../lib/ontology/explorer';
+import { arcLayout, arcsForNode, eventText, labelIn, type ExplorerLocale } from '../../../lib/ontology/explorer-view';
 import { formatDay, xs, type ExplorerStringKey } from '../../../lib/ontology/explorer-i18n';
 
 interface Props {
@@ -16,7 +16,7 @@ interface Props {
   selected?: string;
   locale: ExplorerLocale;
   basePath: string;
-  trackerNames: Record<string, string>;
+  topicName: (slug: string) => string;
   onSelect: (arcId: string) => void;
   onRetry: () => void;
 }
@@ -31,32 +31,31 @@ const LINK_KEY: Record<string, ExplorerStringKey> = {
 };
 const PAGE = 12;
 
-export default function ArcsView({ arcs, failed, file, selected, locale, basePath, trackerNames, onSelect, onRetry }: Props) {
+export default function ArcsView({ arcs, failed, file, selected, locale, basePath, topicName: name, onSelect, onRetry }: Props) {
   const [shown, setShown] = useState(PAGE);
   const list = useMemo(() => (arcs ? arcsForNode(arcs, file?.arcs) : []), [arcs, file]);
   const arc = list.find((a) => a.id === selected) ?? list[0];
   const layout = useMemo(() => (arc ? arcLayout(arc, W, LANE, 32) : null), [arc]);
-  const en = locale === 'en' ? undefined : 'en';
-  const name = (slug: string) => trackerNames[slug] ?? file?.trackers[slug]?.n ?? slug;
+  const say = (s: ExplorerArcStep) => eventText(s, locale, basePath);
 
   if (!arcs) {
     return failed ? (
       <div className="gx-error" role="alert">
         <p>{xs('loadError', locale)}</p>
-        <button type="button" onClick={onRetry}>{xs('retry', locale)}</button>
+        <button type="button" className="wb-pill" onClick={onRetry}>{xs('retry', locale)}</button>
       </div>
     ) : (
-      <p className="gx-loading">{xs('loading', locale)}</p>
+      <p className="gx-note">{xs('loading', locale)}</p>
     );
   }
 
   return (
     <section className="gx-arcs" aria-labelledby="gx-arcs-heading" data-testid="graph-arcs">
-      <h3 id="gx-arcs-heading" className="gx-h3">
+      <h2 id="gx-arcs-heading" className="gx-h2">
         {file ? xs('arcsForNode', locale, { label: labelIn(file.node, locale) }) : xs('arcsAll', locale)}
-      </h3>
+      </h2>
       <p className="gx-note">{xs('arcsIntro', locale)}</p>
-      {!arc && <p className="gx-empty">{xs('arcsNone', locale)}</p>}
+      {!arc && <p className="gx-note">{xs('arcsNone', locale)}</p>}
       {arc && layout && (
         <div className="gx-arc" data-arc={arc.id}>
           <p className="gx-arc-summary">
@@ -67,6 +66,7 @@ export default function ArcsView({ arcs, failed, file, selected, locale, basePat
               to: formatDay(arc.end, locale),
             })}
           </p>
+          <div className="gx-arc-scroll" tabIndex={0} role="group" aria-label={xs('arcsForNode', locale, { label: arc.trackers.map(name).join(', ') })}>
           <svg className="gx-arc-canvas" viewBox={`0 0 ${W} ${layout.lanes.length * LANE + 24}`} aria-hidden="true" focusable="false">
             {layout.lanes.map((slug, i) => (
               <g key={slug}>
@@ -81,13 +81,14 @@ export default function ArcsView({ arcs, failed, file, selected, locale, basePat
             })}
             {layout.points.map((p) => (
               <circle key={p.i} cx={p.x} cy={p.y} r={6} className="gx-arc-dot">
-                <title>{arc.steps[p.i].ti}</title>
+                <title>{say(arc.steps[p.i]).title}</title>
               </circle>
             ))}
             {layout.ticks.map((t) => (
               <text key={t.label} x={t.x} y={layout.lanes.length * LANE + 18} textAnchor={t.anchor} className="gx-tick">{formatDay(t.label, locale)}</text>
             ))}
           </svg>
+          </div>
           <ol className="gx-arc-steps">
             {arc.steps.map((s) => {
               const prev = s.link ? arc.steps.find((x) => `${x.tr}/${x.e}` === s.link!.to) : undefined;
@@ -95,16 +96,16 @@ export default function ArcsView({ arcs, failed, file, selected, locale, basePat
                 <li key={`${s.tr}/${s.e}`} className="gx-arc-step">
                   <div className="gx-event-meta">
                     <time dateTime={s.d}>{formatDay(s.d, locale)}</time>
-                    <span className="gx-event-tracker">{name(s.tr)}</span>
+                    <span>{name(s.tr)}</span>
                   </div>
-                  {s.p ? (
-                    <a className="gx-event-title" href={eventPagePath(s.tr, s.p, basePath)} lang={en} hrefLang={en}>{s.ti}</a>
+                  {say(s).href ? (
+                    <a className="gx-event-title" href={say(s).href} lang={say(s).lang} hrefLang={say(s).hrefLang}>{say(s).title}</a>
                   ) : (
-                    <span className="gx-event-title" lang={en}>{s.ti}</span>
+                    <span className="gx-event-title" lang={say(s).lang}>{say(s).title}</span>
                   )}
                   {prev && s.link && (
                     <p className="gx-arc-link-text">
-                      {xs(LINK_KEY[s.link.kind] ?? 'arcLinkThread', locale)}: <span lang={en}>{prev.ti}</span> ({formatDay(prev.d, locale)})
+                      {xs(LINK_KEY[s.link.kind] ?? 'arcLinkThread', locale)}: <span lang={say(prev).lang}>{say(prev).title}</span> ({formatDay(prev.d, locale)})
                     </p>
                   )}
                 </li>
@@ -115,12 +116,12 @@ export default function ArcsView({ arcs, failed, file, selected, locale, basePat
       )}
       {list.length > 1 && (
         <div className="gx-arc-choices">
-          <h4 className="gx-h4">{xs('arcChoose', locale)}</h4>
+          <h3 className="gx-h3">{xs('arcChoose', locale)}</h3>
           <ul>
             {list.slice(0, shown).map((a) => (
               <li key={a.id}>
                 <button type="button" className="gx-arc-choice" aria-current={a.id === arc?.id ? 'true' : undefined} onClick={() => onSelect(a.id)}>
-                  <span lang={en}>{a.steps[a.steps.length - 1].ti}</span>
+                  <span lang={say(a.steps[a.steps.length - 1]).lang}>{say(a.steps[a.steps.length - 1]).title}</span>
                   <span className="gx-muted"> · {a.trackers.map(name).join(', ')} · {formatDay(a.end, locale)}</span>
                 </button>
               </li>

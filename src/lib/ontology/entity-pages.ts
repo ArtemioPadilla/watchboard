@@ -17,6 +17,9 @@ import { eventToSlug } from '../event-slug';
 import { latestDay } from '../seo';
 import type { Graph, GraphInput, Labels } from './graph';
 
+/** Days that count as "now" when a page names the topic its entity is most in. */
+export const MAIN_TOPIC_DAYS = 90;
+
 /** Facts listed on a page, newest first. The fact count says how many exist. */
 export const ENTITY_PAGE_MAX_ITEMS = 40;
 
@@ -60,11 +63,14 @@ export interface EntityPage {
   kind: string;
   labels: Labels;
   description?: string;
+  descriptionEs?: string;
   /** Events, all trackers, that name the entity. */
   events: number;
   /** Distinct facts (graph.ts): the guard counts these. */
   facts: number;
   trackers: Array<{ slug: string; name: string; events: number }>;
+  /** The topic that names it most these days, or ever when none does: its page says what is going on. */
+  mainTopic: string;
   /** The newest ENTITY_PAGE_MAX_ITEMS facts that have a dated event page. */
   items: EntityPageItem[];
   /** Newest date among `items`, never after the build day: the sitemap lastmod. */
@@ -94,12 +100,20 @@ export function buildEntityPages(input: GraphInput, graph: Graph, events: EventI
   // Events no happening groups, per entity, in one pass over the corpus. Only
   // trackers the graph shows (drafts are already out of graph.trackers).
   const ungrouped = new Map<string, string[]>();
+  const lately = new Map<string, Map<string, number>>();
+  const since = new Date(now.getTime() - MAIN_TOPIC_DAYS * 864e5).toISOString().slice(0, 10);
   for (const slug of [...graph.trackers.keys()].sort()) {
     for (const [eventId, ev] of Object.entries(input.eventEntities[slug] ?? {})) {
       const key = `${slug}/${eventId}`;
-      if (graph.happeningOfEvent.has(key)) continue;
+      const recent = (events.get(key)?.date ?? '') >= since;
+      const grouped = graph.happeningOfEvent.has(key);
       for (const id of new Set(ev.entities)) {
         if (!indexable.has(id)) continue;
+        if (recent) {
+          const by = lately.get(id) ?? new Map<string, number>();
+          lately.set(id, by.set(slug, (by.get(slug) ?? 0) + 1));
+        }
+        if (grouped) continue;
         let list = ungrouped.get(id);
         if (!list) ungrouped.set(id, (list = []));
         list.push(key);
@@ -136,14 +150,17 @@ export function buildEntityPages(input: GraphInput, graph: Graph, events: EventI
     }
     items.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
     const shown = items.slice(0, ENTITY_PAGE_MAX_ITEMS);
+    const [mainTopic] = [...(lately.get(e.id) ?? [])].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] ?? [e.trackers[0].slug];
     pages.set(e.id, {
       id: e.id,
       kind: e.kind,
       labels: e.labels,
       ...(e.description ? { description: e.description } : {}),
+      ...(e.descriptionEs ? { descriptionEs: e.descriptionEs } : {}),
       events: e.events,
       facts: e.facts,
       trackers: e.trackers,
+      mainTopic,
       items: shown,
       lastmod: latestDay(shown.map((i) => i.date), now),
     });
@@ -151,10 +168,13 @@ export function buildEntityPages(input: GraphInput, graph: Graph, events: EventI
   return pages;
 }
 
+/** A label as a name: Wikidata writes many in Spanish as common nouns ("cártel de Jalisco Nueva Generación"). */
+export const asName = (label: string): string => label.charAt(0).toUpperCase() + label.slice(1);
+
 /** The entity's name in `locale`, English when the catalog has none. */
 export function entityLabel(labels: Labels, locale: string): string {
   const l = labels[locale as keyof Labels];
-  return typeof l === 'string' && l.trim() ? l : labels.en;
+  return asName(typeof l === 'string' && l.trim() ? l : labels.en);
 }
 
 /** Wikidata items only: `x_…` entities (spec §6.2) have no Wikidata page. */

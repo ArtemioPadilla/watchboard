@@ -12,6 +12,8 @@ interface Props {
   locale: ExplorerLocale;
   nodes: SearchEntry[] | null;
   failed: boolean;
+  /** Opened by a button: the reader goes on typing. */
+  autoFocus?: boolean;
   /** Asks for the search entries; called on the first focus or keystroke. */
   onNeedIndex: () => void;
   onSelect: (node: NodeRef) => void;
@@ -24,7 +26,7 @@ export function kindLabel(k: 'e' | 't' | 'h', sub: string | undefined, locale: E
   return sub && ['kind_person', 'kind_organization', 'kind_armed_group', 'kind_state', 'kind_place'].includes(key) ? xs(key, locale) : xs('kindEntity', locale);
 }
 
-export default function SearchBox({ locale, nodes, failed, onNeedIndex, onSelect }: Props) {
+export default function SearchBox({ locale, nodes, failed, autoFocus, onNeedIndex, onSelect }: Props) {
   const id = useId();
   const listId = `${id}-list`;
   const [query, setQuery] = useState('');
@@ -78,6 +80,7 @@ export default function SearchBox({ locale, nodes, failed, onNeedIndex, onSelect
         aria-autocomplete="list"
         aria-activedescendant={expanded && hits[active] ? `${id}-opt-${active}` : undefined}
         autoComplete="off"
+        autoFocus={autoFocus}
         spellCheck={false}
         placeholder={xs('searchPlaceholder', locale)}
         value={query}
@@ -110,7 +113,7 @@ export default function SearchBox({ locale, nodes, failed, onNeedIndex, onSelect
               onMouseEnter={() => setActive(i)}
             >
               <span className="gx-search-name" lang={labelIsEnglish(h.entry, locale) ? 'en' : undefined}>{labelIn(h.entry, locale)}</span>
-              <span className="gx-search-kind">{kindLabel(h.entry.k, h.entry.s, locale)}</span>
+              <span className="gx-kind">{kindLabel(h.entry.k, h.entry.s, locale)}</span>
             </li>
           ))}
       </ul>

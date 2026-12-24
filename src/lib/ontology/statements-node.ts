@@ -28,7 +28,7 @@ import {
   type SubjectProperty,
 } from './statements';
 import { outletName } from '../outlet-name';
-import { officeLine, politicalNote, type PoliticalNote } from './statements-display';
+import { countryOffice, officeLine, politicalNote, type PoliticalNote } from './statements-display';
 import { countryResolver, roleStatus, type PoliticalEntryLike, type RoleStatus } from './statements-roles';
 
 export const STATEMENTS_DIR = 'ontology/statements';
@@ -203,6 +203,12 @@ function holderId(idx: StatementIndex, value: Period['value']): string | null {
   return value.id ?? idx.person(value.label)?.id ?? null;
 }
 
+/** The best source of a period, as a page cites it. */
+function citable(p: Period): { name: string; url: string } | undefined {
+  const [s] = p.sources.filter((x) => /^https?:/.test(x.url)).sort((a, b) => a.tier - b.tier);
+  return s && { name: outletName(s.name), url: s.url };
+}
+
 /** An office with its date and source, for a person named on a page. */
 export interface OfficeHeld {
   text: string;
@@ -220,45 +226,30 @@ export function officesHeld(personId: string, day: string, locale: 'en' | 'es' =
     if (sp.property !== 'headOfState' && sp.property !== 'headOfGovernment') continue;
     const p = currentPeriod(sp, day);
     if (!p || holderId(idx, p.value) !== personId) continue;
-    const source = [...p.sources].filter((s) => /^https?:/.test(s.url)).sort((a, b) => a.tier - b.tier)[0];
+    const source = citable(p);
     out.push({
       text: officeLine({ property: sp.property, country: idx.subjectLabel(sp.subject, locale), since: p.validFrom }, locale),
-      ...(source ? { source: { name: outletName(source.name), url: source.url } } : {}),
+      ...(source ? { source } : {}),
     });
   }
   return out;
 }
 
-/** English labels of the offices the explorer shows as "Current role". */
-const ROLE_LABELS: Partial<Record<StatementProperty, string>> = {
-  headOfState: 'Head of state',
-  headOfGovernment: 'Head of government',
-};
-
-/**
- * Offices each catalogued person holds on `asOf`, by Wikidata id: the
- * head-of-state and head-of-government statements whose period is in force
- * and whose value names the person by QID. For the graph explorer's
- * "Current role" (src/lib/ontology/explorer-node.ts); a person the
- * statements do not name has no entry.
- */
-export function currentRolesById(
-  root: string = process.cwd(),
-  asOf: string = new Date().toISOString().slice(0, 10),
-): Map<string, Array<{ role: string; of: string; since: string; sourceUrl?: string }>> {
-  const idx = loadStatementIndex(root);
-  const out = new Map<string, Array<{ role: string; of: string; since: string; sourceUrl?: string }>>();
-  for (const sp of idx.reduced.values()) {
-    const role = ROLE_LABELS[sp.property];
-    if (!role) continue;
-    const p = currentPeriod(sp, asOf);
-    const holder = p && holderId(idx, p.value);
-    if (!p || !holder) continue;
-    const list = out.get(holder) ?? [];
-    const url = p.sources.find((s) => typeof s.url === 'string' && s.url)?.url;
-    list.push({ role, of: idx.subjectLabel(sp.subject), since: p.validFrom, ...(url ? { sourceUrl: url } : {}) });
-    out.set(holder, list);
-  }
-  return out;
+/** Who heads a country, office by office, for its page. */
+export interface CountryOffice {
+  office: string;
+  holder: { name: string; id: string | null };
+  since: string;
+  source?: { name: string; url: string };
 }
 
+/** The heads of a country on `day`: the facts of `officesHeld`, read from the other end. */
+export function officesOf(stateId: string, day: string, locale: 'en' | 'es' = 'en', root: string = process.cwd()): CountryOffice[] {
+  const idx = loadStatementIndex(root);
+  return (['headOfState', 'headOfGovernment'] as const).flatMap((property) => {
+    const p = currentPeriod(idx.reduced.get(keyOf(stateId, property)), day);
+    if (!p || p.value.type !== 'item') return [];
+    const source = citable(p);
+    return [{ ...countryOffice(property, p.validFrom, locale), holder: { name: p.value.label, id: holderId(idx, p.value) }, ...(source ? { source } : {}) }];
+  });
+}

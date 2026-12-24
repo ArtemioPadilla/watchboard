@@ -15,6 +15,7 @@
  * members before anything here sees them.
  */
 import type { Graph, GraphEntityInput, GraphInput, Labels, SharedHappening, TrackerNeighbour } from './graph';
+import { asName } from './entity-pages';
 import { loadGraph } from './graph-node';
 
 export type PageLocale = 'en' | 'es' | 'fr' | 'pt';
@@ -67,7 +68,7 @@ export interface Actor {
 }
 
 export function entityLabel(labels: Labels, locale: PageLocale): string {
-  return labels[locale] || labels.en;
+  return asName(labels[locale] || labels.en);
 }
 
 /** A place's English name in the page locale when the catalog knows it ("Strait of Hormuz" → "Estrecho de Ormuz"), else as it is and marked. */
