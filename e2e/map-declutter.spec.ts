@@ -26,11 +26,12 @@ test.describe('2D map declutter', () => {
     const n = Math.max(...counts.map(Number));
     expect(n).toBeGreaterThan(1);
     const biggest = clusters.filter({ has: page.locator('.map-cluster', { hasText: new RegExp(`^${n}$`) }) }).first();
-    await expect(biggest).toHaveAttribute('aria-label', new RegExp(`^${n} places near `));
+    await expect(biggest).toHaveAttribute('aria-label', new RegExp(`^${n} items near `));
     await biggest.dispatchEvent('click');
 
     const list = page.locator('.sel-card-list:visible').first();
     await expect(list).toBeVisible();
+    // The number is of the dates chosen; what came before is a second list under it.
     await expect(list.locator('li')).toHaveCount(n);
   });
 
