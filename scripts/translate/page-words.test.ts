@@ -42,6 +42,14 @@ describe('pageWords', () => {
     expect(texts('yemen-conflict', 'fr')).toEqual({ [NAMES_FILE]: ['Yemen Conflict'] });
   });
 
+  it("with the names, the title of an active topic's newest event", () => {
+    put('zzyzx/data/events/2026-12-20.json', [{ title: 'The older one' }]);
+    put('zzyzx/data/events/2026-12-22.json', [{ title: 'Truce signed in Zzyzx' }, { title: 'Second of the day' }]);
+    expect(texts('zzyzx', 'es')[NAMES_FILE]).not.toContain('Truce signed in Zzyzx');
+    put('zzyzx/tracker.json', { slug: 'zzyzx', shortName: 'Zzyzx Shock', status: 'active' });
+    expect(texts('zzyzx', 'es')[NAMES_FILE]).toEqual(['Zzyzx Shock', 'Truce signed in Zzyzx']);
+  });
+
   it('nothing for a folder that is not a topic', () => expect(pageWords(dir, 'nobody', 'es')).toEqual([]));
 
   it('only what the memory lacks is sent, with where it comes from', () => {
