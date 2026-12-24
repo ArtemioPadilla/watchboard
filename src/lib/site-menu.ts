@@ -26,7 +26,7 @@ export function siteMenu(locale: Locale, basePath = '/'): { home: string; items:
       { id: 'today', label: t('menu.today', locale), href: at('/today/') },
       { id: 'topics', label: t('menu.topics', locale), href: at('/topics/') },
       { id: 'map', label: t('menu.map', locale), href: mapPath(locale, base) },
-      { id: 'search', label: t('menu.search', locale), href: at('/search/') },
+      { id: 'search', label: t('menu.search', locale), href: `${home}search/` },
     ],
   };
 }

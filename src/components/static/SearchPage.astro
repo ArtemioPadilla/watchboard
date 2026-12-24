@@ -1,438 +1,131 @@
 ---
 /**
- * The search page, in English (`/search/`) and Spanish (`/es/search/`).
- * Pagefind builds one index per `<html lang>` and its UI loads the index of
- * the page's language, so the Spanish page searches the Spanish dashboards
- * and entity pages with their localised filters (ON-12).
+ * The search, in the four languages (`/search/`, `/es/search/`…). Pagefind
+ * builds one index per `<html lang>` and loads the one of the page's language.
+ * What it leaves out is in `pagefind.yml`; how it is asked, in
+ * src/lib/search.ts; the page's script is src/lib/search-client.ts.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { loadAllTrackers } from '../../lib/tracker-registry';
-import { t } from '../../i18n/translations';
+import { t, type Locale } from '../../i18n/translations';
+import { ENTITY_KIND_ORDER, entityKindKey } from '../../lib/ontology/entity-pages';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
-import { topicName } from '../../lib/local-text';
+import { FACETS } from '../../lib/search';
+import { facetName } from '../../lib/search-facets';
 
-interface Props { locale?: 'en' | 'es' }
+interface Props { locale?: Locale }
 const { locale = 'en' } = Astro.props;
-const es = locale === 'es';
-
 const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
-const pagefindBase = `${basePath}pagefind/`;
-const entityIndexPath = es ? `${basePath}es/entity/` : `${basePath}entity/`;
-
-// Lightweight tracker list inlined at build time — powers the client-side
-// fallback filter when the Pagefind UI fails to load (e.g. index missing
-// in dev, script blocked, or load error).
-const fallbackTrackers = loadAllTrackers()
-  .filter(t => t.status !== 'draft')
-  .map(t => ({
-    name: es ? topicName(t.slug, t.shortName, 'es') : t.name,
-    slug: t.slug,
-    tags: [t.shortName, t.domain, t.region, ...(t.tags ?? [])].filter((x): x is string => !!x),
-  }));
+const entityIndexPath = `${basePath}${locale === 'es' ? 'es/' : ''}entity/`;
+/** What the script writes, in the page's language. */
+const say = {
+  one: t('search.one', locale), many: t('search.many', locale), none: t('search.none', locale), noneFilters: t('search.noneFilters', locale),
+  topic: t('search.topic', locale), edition: t('search.edition', locale), page: t('search.page', locale),
+  ...Object.fromEntries(ENTITY_KIND_ORDER.map((k) => [k, t(entityKindKey('entity.kind', k), locale)])),
+};
 ---
-<BaseLayout
-  title={es ? 'Buscar — Watchboard' : 'Search — Watchboard'}
-  description={es
-    ? 'Busca en los eventos, las líneas de tiempo y las páginas de entidad de todos los trackers de Watchboard, con filtros por tema, tipo de evento, actor, tracker y periodo.'
-    : 'Search the events, timelines and entity pages of every Watchboard tracker, with filters for topic, event type, actor, tracker and period.'}
-  locale={locale}
->
-  <main id="main-content" class="search-page" data-pagefind-ignore>
-    <header class="search-header">
-      <h1 class="search-title" data-i18n data-es="Buscar en todos los trackers" data-fr="Rechercher tous les trackers" data-pt="Pesquisar todos os rastreadores">{es ? 'Buscar en todos los trackers' : 'Search All Trackers'}</h1>
-      <p class="search-subtitle" data-i18n data-es="Búsqueda de texto completo en los trackers, sus datos y las páginas de entidad." data-fr="Recherche en texte intégral dans tous les événements, chronologies et données des trackers." data-pt="Pesquisa de texto completo em todos os eventos, cronologias e dados dos rastreadores.">{es ? 'Búsqueda de texto completo en los trackers, sus datos y las páginas de entidad.' : 'Full-text search across all tracker events, timelines, and data.'}</p>
-      <p class="search-subtitle search-filters-hint" data-i18n data-es="Filtra los resultados por tema, tipo de evento, actor clave, tracker o periodo." data-fr="Affinez les résultats par thème, type d’événement, acteur clé, tracker ou période." data-pt="Refine os resultados por tema, tipo de evento, ator-chave, tracker ou período.">{es ? 'Filtra los resultados por tema, tipo de evento, actor clave, tracker o periodo.' : 'Narrow the results by topic, event type, key actor, tracker or period.'}</p>
-      <p class="search-entities"><a href={entityIndexPath} data-search-link="entities">{t('entity.indexLink', locale)}</a> · <a href={explorerPagePath(locale, basePath)} data-search-link="graph">{exploreLinkLabel(locale)}</a></p>
-    </header>
-    <div id="search"></div>
-
-    <!-- Fallback when the Pagefind UI fails to load — simple tracker filter -->
-    <div id="search-fallback" hidden>
-      <p class="search-fallback-notice" data-i18n data-es="El índice de búsqueda se genera al desplegar el sitio y no está disponible ahora. Mientras tanto, filtra los trackers por nombre o etiqueta." data-fr="L'index de recherche est généré au déploiement et n'est pas disponible pour le moment. En attendant, filtrez les trackers par nom ou tag." data-pt="O índice de pesquisa é gerado no deploy e não está disponível agora. Enquanto isso, filtre os rastreadores por nome ou tag.">
-        Search index is built at deploy time and isn't available right now.
-        In the meantime, filter trackers by name or tag below.
-      </p>
-      <input id="search-fallback-input" class="search-fallback-input" type="search" placeholder={t('search.filterTopics', locale)} autocomplete="off" aria-label={t('search.filterTopics', locale)} />
-      <!-- The tracker list rides in an attribute, not in the inline script below.
-           Astro 5.18 has a known XSS in `define:vars` (incomplete `</script>`
-           sanitisation), and these strings are tracker names and tags written
-           by the init-tracker agent — the only data-derived values this site
-           puts into a script body. Attribute escaping is not script context, so
-           a `</script>` in a tracker name is inert text either way. -->
-      <ul id="search-fallback-list" class="search-fallback-list" data-trackers={JSON.stringify(fallbackTrackers)}></ul>
-    </div>
+<BaseLayout title={t('search.title', locale)} description={t('search.lede', locale)} locale={locale}>
+  <main id="main-content" class="sr" data-pagefind-ignore="all">
+    <h1>{t('search.title', locale)}</h1>
+    <p class="sr-lede">{t('search.lede', locale)}</p>
+    <form class="sr-form" role="search" data-search data-base={basePath} data-say={JSON.stringify(say)}>
+      <label for="sr-q">{t('search.label', locale)}</label>
+      <div class="sr-box">
+        <input id="sr-q" name="q" type="search" autocomplete="off" spellcheck="false" />
+        <button type="submit" class="wb-pill wb-pill--main">{t('search.go', locale)}</button>
+      </div>
+      <details class="sr-filters" data-search-filters hidden>
+        <summary class="wb-pill">{t('search.filters', locale)} <span class="wb-count" data-search-chosen></span></summary>
+        <div class="sr-selects">
+          {FACETS.map((k) => (
+            <label hidden>{facetName(k, locale)}
+              <select name={k} data-filter={facetName(k, locale)}><option value="">{t('search.any', locale)}</option></select>
+            </label>
+          ))}
+          <button type="button" class="wb-pill wb-pill--text" data-search-clear>{t('search.clear', locale)}</button>
+        </div>
+      </details>
+    </form>
+    <p class="sr-closed" data-search-closed hidden>{t('search.closed', locale)}</p>
+    <p class="sr-count" role="status" data-search-count></p>
+    <p class="sr-meant" data-search-meant hidden>{t('search.meant', locale)} <button type="button" class="wb-pill"></button>?</p>
+    <ol class="sr-hits" data-search-hits></ol>
+    <button type="button" class="wb-pill" data-search-more hidden>{t('search.more', locale)}</button>
+    <p class="sr-links">
+      {locale !== 'en' && <a href={`${basePath}search/`} hreflang="en" data-search-english>{t('search.inEnglish', locale)}</a>}
+      <a href={entityIndexPath} hreflang={locale === 'fr' || locale === 'pt' ? 'en' : undefined} data-search-link="entities">{t('entity.indexLink', locale)}</a>
+      <a href={explorerPagePath(locale, basePath)} data-search-link="graph">{exploreLinkLabel(locale)}</a>
+    </p>
   </main>
-
-  <script is:inline define:vars={{ pagefindBase }}>
-    var basePath = pagefindBase.replace('pagefind/', '');
-
-    // ── Fallback: simple client-side filter over tracker names/tags ──
-    function showFallback() {
-      var box = document.getElementById('search-fallback');
-      var input = document.getElementById('search-fallback-input');
-      var list = document.getElementById('search-fallback-list');
-      if (!box || !input || !list || !box.hidden) return; // missing nodes or already shown
-      box.hidden = false;
-      // No index, no filters: the hint about them would point at nothing.
-      var hint = document.querySelector('.search-filters-hint');
-      if (hint) hint.hidden = true;
-
-      // Read the list from the attribute (see the comment on the <ul>). A
-      // parse failure degrades to an empty filter rather than throwing and
-      // leaving the box visible with no input handler attached.
-      var fallbackTrackers = [];
-      try {
-        fallbackTrackers = JSON.parse(list.getAttribute('data-trackers') || '[]');
-      } catch (e) {
-        fallbackTrackers = [];
-      }
-      if (!Array.isArray(fallbackTrackers)) fallbackTrackers = [];
-
-      function render(query) {
-        var q = (query || '').trim().toLowerCase();
-        list.textContent = '';
-        fallbackTrackers
-          .filter(function(t) {
-            if (!q) return true;
-            if (t.name.toLowerCase().indexOf(q) !== -1) return true;
-            return t.tags.some(function(tag) { return tag.toLowerCase().indexOf(q) !== -1; });
-          })
-          .forEach(function(t) {
-            var li = document.createElement('li');
-            var a = document.createElement('a');
-            a.href = basePath + t.slug + '/';
-            a.textContent = t.name;
-            li.appendChild(a);
-            if (t.tags.length) {
-              var tags = document.createElement('span');
-              tags.className = 'search-fallback-tags';
-              tags.textContent = t.tags.slice(0, 4).join(' · ');
-              li.appendChild(tags);
-            }
-            list.appendChild(li);
-          });
-        if (!list.childElementCount) {
-          var empty = document.createElement('li');
-          empty.className = 'search-fallback-empty';
-          empty.textContent = 'No trackers match.';
-          list.appendChild(empty);
-        }
-      }
-
-      render('');
-      input.addEventListener('input', function() { render(input.value); });
-      input.focus();
-    }
-
-    // Load pagefind CSS
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = pagefindBase + 'pagefind-ui.css';
-    document.head.appendChild(link);
-
-    // Load pagefind JS and initialize
-    const script = document.createElement('script');
-    script.src = pagefindBase + 'pagefind-ui.js';
-    script.onerror = showFallback;
-    script.onload = function() {
-      var ui;
-      try {
-        ui = new PagefindUI({
-          element: '#search',
-          showSubResults: true,
-          showImages: false,
-          excerptLength: 30,
-          baseUrl: basePath,
-          // Filters come from src/components/static/SearchFacets.astro
-          // (ON-12). Once a query is typed, values with no result are
-          // hidden: 135 trackers at "(0)" would bury the ones that match.
-          showEmptyFilters: false,
-        });
-      } catch (e) {
-        showFallback();
-        return;
-      }
-      // If the UI script loaded but failed to mount anything, fall back too
-      if (!document.querySelector('#search .pagefind-ui')) showFallback();
-      // Auto-focus the search input for immediate typing
-      var input = document.querySelector('.pagefind-ui__search-input');
-      if (input) input.focus();
-      // ?q= runs the search: the SearchAction every page declares in its
-      // JSON-LD pointed here and left the field empty, and the query was lost
-      // on Back (audit round 3, SEO #9 / web #13). The URL keeps the query.
-      var q = new URLSearchParams(window.location.search).get('q');
-      if (q && ui && typeof ui.triggerSearch === 'function') ui.triggerSearch(q);
-      if (input) {
-        input.addEventListener('input', function() {
-          var url = new URL(window.location.href);
-          if (input.value) url.searchParams.set('q', input.value); else url.searchParams.delete('q');
-          history.replaceState(history.state, '', url.toString());
-        });
-      }
-      // Track search events (debounced, query length only — not the query text)
-      var searchTimeout;
-      if (input) {
-        input.addEventListener('input', function() {
-          clearTimeout(searchTimeout);
-          searchTimeout = setTimeout(function() {
-            if (input.value.length > 0) {
-              document.dispatchEvent(new CustomEvent('wb:search', { detail: input.value.length }));
-            }
-          }, 1000);
-        });
-      }
-    };
-    document.head.appendChild(script);
-  </script>
 </BaseLayout>
 
-<style is:global>
-  /* ── Pagefind dark theme overrides ── */
-  :root {
-    --pagefind-ui-scale: 0.9;
-    --pagefind-ui-primary: var(--accent-blue);
-    --pagefind-ui-text: var(--text-primary);
-    --pagefind-ui-background: var(--bg-secondary);
-    --pagefind-ui-border: var(--border);
-    --pagefind-ui-tag: var(--bg-card);
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: var(--radius-panel);
-    --pagefind-ui-font: var(--font-text);
-  }
+<script>
+  import { installSearch } from '../../lib/search-client';
+  installSearch(document, window);
+</script>
 
-  .search-page {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 40px 20px 80px;
-    min-height: 100vh;
-  }
-
-  .search-header {
-    margin-bottom: 32px;
-  }
-
-  .search-entities {
-    margin: 8px 0 0;
-    font-size: 0.9rem;
-  }
-
-  .search-entities a {
-    color: var(--accent-blue);
-  }
-
-  .search-title {
-    font-family: var(--font-title);
-    font-size: clamp(1.5rem, 5vw, 2rem);
-    font-weight: 700;
-    color: var(--text-primary);
-    margin: 0 0 8px;
-  }
-
-  @media (max-width: 480px) {
-    :root {
-      --pagefind-ui-scale: 1.1;
-    }
-    .search-page {
-      padding: 24px 16px 60px;
-    }
-  }
-
-  .search-subtitle {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    margin: 0;
-    font-family: var(--font-text);
-  }
-
-  /* ── Fallback filter (shown when Pagefind fails to load) ── */
-  .search-fallback-notice {
-    color: var(--text-secondary);
-    font-size: 0.88rem;
-    font-family: var(--font-text);
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+<style>
+  .sr { max-width: 760px; min-height: 80vh; margin: 0 auto; padding: 40px 20px 72px; font-family: var(--font-text); color: var(--text-primary); }
+  .sr h1 { margin: 0; font-family: var(--font-title); font-size: clamp(2.1rem, 7vw, 2.8rem); line-height: 1.05; }
+  .sr-lede { margin: 8px 0 0; font-size: 1rem; color: var(--text-secondary); }
+  .sr-form { margin: 20px 0 0; }
+  .sr-form label { color: var(--text-secondary); font-size: 0.95rem; }
+  .sr-box { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; }
+  .sr-box input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border-light);
     border-radius: var(--radius-panel);
-    padding: 10px 14px;
-    margin: 0 0 16px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 1.05rem;
   }
-
-  .search-fallback-input {
+  .sr-box input:focus-visible, .sr-selects select:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  .sr-box .wb-pill { min-height: 44px; }
+  .sr-filters { margin: 10px 0 0; }
+  .sr-filters summary { width: fit-content; list-style: none; }
+  .sr-filters summary::-webkit-details-marker { display: none; }
+  .sr-selects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-items: end; gap: 12px; margin: 12px 0 0; }
+  .sr-selects label { display: grid; gap: 4px; min-width: 0; }
+  .sr-selects label[hidden] { display: none; }
+  .sr-selects select {
     width: 100%;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--border-light);
     border-radius: var(--radius-panel);
+    background: var(--bg-card);
     color: var(--text-primary);
-    font-family: var(--font-text);
-    font-size: 0.95rem;
-    padding: 10px 14px;
+    font: inherit;
   }
-
-  /* A visible ring (A11Y-07): the 15% glow it had was not one. */
-  .search-fallback-input:focus {
-    border-color: var(--accent-blue);
-    outline: 2px solid var(--accent-blue);
-    outline-offset: 2px;
-  }
-
-  .search-fallback-list {
-    list-style: none;
-    margin: 16px 0 0;
-    padding: 0;
-  }
-
-  .search-fallback-list li {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    padding: 10px 0;
-    border-top: 1px solid var(--border);
-    font-family: var(--font-text);
-  }
-
-  .search-fallback-list a {
-    color: var(--accent-blue);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  .search-fallback-list a:hover {
-    text-decoration: underline;
-  }
-
-  .search-fallback-tags {
-    color: var(--text-muted);
-    font-size: 0.75rem;
+  .sr-selects .wb-pill { justify-self: start; }
+  .sr-count { min-height: 1.5em; margin: 16px 0 0; color: var(--text-secondary); }
+  .sr-closed { margin: 16px 0 0; color: var(--text-secondary); }
+  .sr-meant { margin: 8px 0 0; }
+  .sr-hits { margin: 8px 0 20px; padding: 0; list-style: none; }
+  .sr-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 28px 0 0; padding: 16px 0 0; border-top: 1px solid var(--border); font-size: 0.95rem; }
+  .sr-links a { color: var(--accent-blue); text-underline-offset: 3px; }
+  /* Rows written by the script. */
+  .sr-hits :global(li) { padding: 14px 0; border-top: 1px solid var(--border); }
+  .sr-hits :global(li:first-child) { border-top: 0; }
+  .sr-hits :global(small) { font-size: 0.875rem; color: var(--text-secondary); }
+  .sr-hits :global(h2) { margin: 2px 0 0; font-family: var(--font-text); font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+  .sr-hits :global(h2 a) { color: var(--text-primary); text-decoration-color: var(--border-light); text-underline-offset: 4px; }
+  .sr-hits :global(h2 a:hover) { text-decoration-color: currentColor; }
+  .sr-hits :global(li > p) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    margin: 4px 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
   }
-
-  .search-fallback-empty {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
-
-  /* ── Pagefind UI component refinements ── */
-  .pagefind-ui .pagefind-ui__search-input {
-    background: var(--bg-card) !important;
-    border-color: var(--border) !important;
-    color: var(--text-primary) !important;
-    font-family: var(--font-text);
-  }
-
-  .pagefind-ui .pagefind-ui__search-input::placeholder {
-    color: var(--text-muted) !important;
-  }
-
-  .pagefind-ui .pagefind-ui__search-input:focus {
-    border-color: var(--accent-blue) !important;
-    outline: 2px solid var(--accent-blue) !important;
-    outline-offset: 2px !important;
-  }
-
-  .pagefind-ui .pagefind-ui__search-clear {
-    color: var(--text-muted) !important;
-    background: transparent !important;
-  }
-
-  /* Pagefind hides "Clear" on an empty query with opacity: 0 only, so it
-     stayed in the Tab order: the first Tab landed on an invisible button
-     (A11Y-07). visibility also takes it out of the order. */
-  .pagefind-ui .pagefind-ui__search-clear.pagefind-ui__suppressed {
-    visibility: hidden !important;
-  }
-
-  .pagefind-ui .pagefind-ui__result-link {
-    color: var(--accent-blue) !important;
-    font-family: var(--font-text);
-  }
-
-  .pagefind-ui .pagefind-ui__result-link:hover {
-    text-decoration: underline;
-  }
-
-  .pagefind-ui .pagefind-ui__result-excerpt {
-    color: var(--text-secondary) !important;
-    font-family: var(--font-text);
-  }
-
-  .pagefind-ui .pagefind-ui__result-title {
-    font-weight: 600;
-  }
-
-  .pagefind-ui .pagefind-ui__result {
-    border-top-color: var(--border) !important;
-    padding: 16px 0 !important;
-  }
-
-  .pagefind-ui .pagefind-ui__message {
-    color: var(--text-secondary) !important;
-    font-family: var(--font-text);
-  }
-
-  .pagefind-ui .pagefind-ui__button {
-    background: var(--bg-card) !important;
-    border-color: var(--border) !important;
-    color: var(--text-primary) !important;
-    font-family: var(--font-text);
-  }
-
-  .pagefind-ui .pagefind-ui__button:hover {
-    border-color: var(--accent-blue) !important;
-  }
-
-  .pagefind-ui mark {
-    background-color: var(--accent-amber-dim) !important; color: var(--text-primary) !important;
-  }
-
-  .pagefind-ui .pagefind-ui__suppressed {
-    color: var(--text-muted) !important;
-  }
-
-  .pagefind-ui .pagefind-ui__filter-panel {
-    border-color: var(--border) !important;
-  }
-
-  .pagefind-ui .pagefind-ui__filter-name,
-  .pagefind-ui .pagefind-ui__filter-label {
-    color: var(--text-secondary) !important;
-  }
-
-  /* Search filters (ON-12): dark borders, a visible focus ring on the
-     group toggles and the checkboxes (Pagefind's own has none). */
-  .search-filters-hint {
-    margin-top: 6px;
-    font-size: 0.85rem;
-  }
-
-  .pagefind-ui .pagefind-ui__filter-block {
-    border-bottom-color: var(--border) !important;
-  }
-
-  .pagefind-ui .pagefind-ui__filter-name {
-    color: var(--text-primary) !important;
-    font-family: var(--font-text);
-  }
-
-  .pagefind-ui .pagefind-ui__filter-label {
-    font-family: var(--font-text);
-  }
-
-  .pagefind-ui .pagefind-ui__filter-name:focus-visible,
-  .pagefind-ui .pagefind-ui__filter-checkbox:focus-visible {
-    outline: 2px solid var(--accent-blue) !important;
-    outline-offset: 2px !important;
-  }
-
-  .pagefind-ui .pagefind-ui__filter-checkbox {
-    border-color: var(--text-muted) !important;
-    background-color: var(--bg-card) !important;
-  }
-
-  .pagefind-ui .pagefind-ui__filter-checkbox:checked {
-    background-color: var(--accent-blue) !important;
-    border-color: var(--accent-blue) !important;
-  }
+  .sr-hits :global(mark) { background: var(--accent-amber-dim); color: var(--text-primary); }
 </style>

@@ -1,0 +1,174 @@
+/**
+ * search-client.ts — the search page in the browser. First the topic or the
+ * person asked for by name, then the pages that say it; everything about how
+ * they are found is in topic-names.ts and search.ts.
+ */
+import type { Locale } from '../i18n/translations';
+import { fold, meant, queryWords, rank } from './match';
+import { excerptParts, FACETS, findPages, pageKind, readState, shownPage, stateUrl, type Chosen, type Hit, type SearchIndex } from './search';
+import { cards, loadTopicNames, topicHref, topicLabel, vocabulary, type Card, type EntityNames, type TopicNames } from './topic-names';
+
+const PAGE = 10;
+/** Between the last key and the search. */
+const WAIT_MS = 250;
+
+export async function installSearch(doc: Document, win: Window): Promise<void> {
+  const form = doc.querySelector<HTMLFormElement>('[data-search]');
+  if (!form) return;
+  const at = <E extends HTMLElement>(name: string): E => doc.querySelector<E>(`[data-search-${name}]`)!;
+  const [count, meantBox, list, more, filters, chosenCount] = ['count', 'meant', 'hits', 'more', 'filters', 'chosen'].map((n) => at(n));
+  const input = form.querySelector<HTMLInputElement>('input[name=q]')!;
+  const selects = [...form.querySelectorAll('select')];
+  const base = form.dataset.base ?? '/';
+  const say = JSON.parse(form.dataset.say ?? '{}') as Record<string, string>;
+  const locale = (doc.documentElement.lang || 'en') as Locale;
+  const english = doc.querySelector<HTMLAnchorElement>('[data-search-english]');
+
+  const names = Promise.all([
+    loadTopicNames(base),
+    fetch(`${base}api/entity-names.json`).then((r): Promise<EntityNames[]> => r.json()).catch((): EntityNames[] => []),
+  ]);
+  const index = (import(/* @vite-ignore */ `${base}pagefind/pagefind.js`) as Promise<SearchIndex & { options(o: object): Promise<void>; init(): Promise<void>; filters(): Promise<Record<string, Record<string, number>>> }>)
+    .then(async (pf) => { await pf.options({ baseUrl: base, excerptLength: 26 }); await pf.init(); return pf; })
+    .catch(() => null);
+
+  const day = (iso: string): string => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale === 'es' ? 'es-MX' : locale === 'pt' ? 'pt-BR' : locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+  const row = (kind: string, title: string, href: string, text: readonly { text: string; found?: true }[] = []): HTMLLIElement => {
+    const li = doc.createElement('li');
+    const small = doc.createElement('small');
+    small.textContent = kind;
+    const a = doc.createElement('a');
+    a.href = href;
+    a.textContent = title;
+    const h = doc.createElement('h2');
+    h.append(a);
+    li.append(small, h);
+    if (text.length) {
+      const p = doc.createElement('p');
+      p.append(...text.map((x) => {
+        if (!x.found) return x.text;
+        const m = doc.createElement('mark');
+        m.textContent = x.text;
+        return m;
+      }));
+      li.append(p);
+    }
+    return li;
+  };
+  const cardRow = (c: Card): HTMLLIElement => row(say[c.kind] ?? say.page, c.icon ? `${c.icon} ${c.name}` : c.name, c.href);
+  const topicCard = (t: TopicNames): Card => ({ kind: 'topic', id: t.slug, name: topicLabel(t, locale), href: topicHref(t.slug, locale, base), icon: t.icon });
+
+  const chosen = (): Chosen => Object.fromEntries(selects.filter((s) => s.value).map((s) => [s.name, s.value]));
+
+  /** The values a filter can take now; one that has none is not shown. */
+  const fill = (values: Record<string, string[]>) => {
+    for (const s of selects) {
+      const own = s.value;
+      const options = [...new Set([...(values[s.dataset.filter!] ?? []), ...(own ? [own] : [])])].sort((a, b) => a.localeCompare(b, locale, { numeric: true }));
+      if (s.name === 'period') options.reverse();
+      s.replaceChildren(s.options[0], ...options.map((v) => new Option(v, v, false, v === own)));
+      s.parentElement!.hidden = !options.length;
+    }
+    filters.hidden = selects.every((s) => s.parentElement!.hidden);
+    const n = Object.keys(chosen()).length;
+    chosenCount.textContent = n ? String(n) : '';
+    at('clear').hidden = !n;
+  };
+
+  let turn = 0;
+  const run = async (): Promise<void> => {
+    const mine = ++turn;
+    const state = { q: input.value, chosen: chosen() };
+    win.history.replaceState(win.history.state, '', stateUrl(state, win.location.pathname) + win.location.hash);
+    if (english) english.href = `${base}search/${state.q.trim() ? `?q=${encodeURIComponent(state.q)}` : ''}`;
+    const [[topics, entities], pages] = await Promise.all([names, index]);
+    if (mine !== turn) return;
+    const asked = queryWords(state.q).length > 0;
+    const filtered = Object.keys(state.chosen).length > 0;
+    const top = asked && !filtered ? cards(state.q, topics, entities, locale, base) : [];
+    let rows: Hit[] = [];
+    let total = top.length;
+    let better: string | undefined;
+
+    if (!pages) {
+      // No index (it is made when the site is built): the names still answer.
+      at('closed').hidden = false;
+      const rest = (asked ? rank(topics, state.q, (t) => t).map((x) => x.item) : topics).filter((t) => !top.some((c) => c.id === t.slug));
+      list.replaceChildren(...[...top, ...rest.map(topicCard)].map(cardRow));
+      total = list.childElementCount;
+    } else if (!asked && !filtered) {
+      list.replaceChildren();
+      const all = await pages.filters();
+      if (mine !== turn) return;
+      fill(Object.fromEntries(Object.entries(all).map(([k, v]) => [k, Object.keys(v)])));
+    } else {
+      // The one person or country named: its other spellings are searched too.
+      const named = top.find((c) => c.kind !== 'topic');
+      const spelt = named === top[0] ? entities.find((e) => e.id === named?.id)?.names.slice(0, 4) ?? [] : [];
+      const byName = Object.fromEntries(selects.filter((s) => s.value).map((s) => [s.dataset.filter!, s.value]));
+      const found = await findPages(pages, state.q, byName, spelt.filter((n) => fold(n) !== fold(state.q)));
+      if (mine !== turn) return;
+      rows = found.hits;
+      total = Math.max(total, rows.length);
+      if (found.unknown.length && !top.length) better = meant(state.q, found.unknown, [...vocabulary([...topics, ...entities]), ...found.near]);
+      list.replaceChildren(...top.map(cardRow));
+      fill(found.values);
+    }
+
+    count.textContent = !asked && !filtered ? ''
+      : total ? (total === 1 ? say.one : say.many).replace('{n}', total.toLocaleString(locale))
+        : filtered ? say.noneFilters : say.none.replace('{q}', state.q.trim());
+    meantBox.hidden = !better;
+    meantBox.querySelector('button')!.textContent = better ?? '';
+
+    const slugs = new Set(topics.map((t) => t.slug));
+    const shown = new Set(top.map((c) => c.href));
+    let next = 0;
+    const page = async (focus: boolean): Promise<void> => {
+      const data = await Promise.all(rows.slice(next, next + PAGE).map((h) => h.data()));
+      if (mine !== turn) return;
+      next += PAGE;
+      const fresh = data.filter((d) => !shown.has(d.url)).map((d) => {
+        const k = pageKind(d.url, base, slugs);
+        const p = shownPage(d, k);
+        const topic = topics.find((t) => t.slug === k.topic);
+        const label = k.kind === 'event' ? [topic && topicLabel(topic, locale), day(k.day!)].filter(Boolean).join(' · ')
+          : k.kind === 'edition' ? `${say.edition} · ${day(k.day!)}`
+            : k.kind === 'topic' ? say.topic
+              : k.kind === 'entity' ? say[entities.find((e) => d.url.includes(`/entity/${e.id}/`))?.kind ?? ''] ?? say.page
+                : topic ? topicLabel(topic, locale) : say.page;
+        return row(label, p.title, p.url, excerptParts(p.excerpt));
+      });
+      list.append(...fresh);
+      more.hidden = next >= rows.length;
+      if (focus) fresh[0]?.querySelector('a')?.focus();
+    };
+    more.onclick = () => void page(true);
+    more.hidden = true;
+    if (rows.length) await page(false);
+  };
+
+  let timer = 0;
+  const soon = () => { win.clearTimeout(timer); timer = win.setTimeout(() => void run(), WAIT_MS); };
+  input.addEventListener('input', () => {
+    soon();
+    // How long the query is, never what it says.
+    win.clearTimeout(told);
+    told = win.setTimeout(() => { if (input.value) doc.dispatchEvent(new CustomEvent('wb:search', { detail: input.value.length })); }, 1000);
+  });
+  let told = 0;
+  form.addEventListener('submit', (e) => { e.preventDefault(); win.clearTimeout(timer); void run(); });
+  for (const s of selects) s.addEventListener('change', () => void run());
+  at('clear').addEventListener('click', () => { for (const s of selects) s.value = ''; void run(); });
+  meantBox.querySelector('button')!.addEventListener('click', (e) => { input.value = (e.currentTarget as HTMLElement).textContent ?? ''; input.focus(); void run(); });
+
+  const start = readState(win.location.search);
+  input.value = start.q;
+  for (const s of selects) {
+    const v = start.chosen[s.name as (typeof FACETS)[number]];
+    if (v) s.append(new Option(v, v, true, true));
+  }
+  if (!start.q) input.focus();
+  await run();
+}
