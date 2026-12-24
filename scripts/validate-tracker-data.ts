@@ -22,6 +22,10 @@
  * freshness gate and `dayCounter` inheritance all match KPIs by ID, and
  * yemen-conflict carried the same "days since" KPI twice (39 and 75).
  *
+ * A map point (or the end of a line) away from the place its label names, or
+ * outside the country it names, is an error (scripts/lib/place-check.ts).
+ * `settle-map-points.ts` leaves out the ones a run adds.
+ *
  * Warnings (stdout, never change the exit code): media thumbnails that are not
  * images (`thumbnailProblem` in src/lib/media-utils.ts) — surfaces already drop
  * them, so they are reported once per tracker for whoever cleans the data —
@@ -61,6 +65,7 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
+import { trackerPlaceIssues } from './lib/place-check-node.js';
 import { strayDataFiles } from './lib/stray-data-files.js';
 import { dateConflicts, pairKey, type DatedEvent } from './lib/date-conflicts.js';
 import { erasOutOfOrder, strayEvents, type Era } from './lib/timeline-eras.js';
@@ -77,7 +82,7 @@ import { undeclaredCategories, similarCategoryColors, MIN_CATEGORY_COLOR_DISTANC
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era' | 'who';
+  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era' | 'who' | 'place';
   line?: number;
   field?: string;
   message: string;
@@ -519,7 +524,12 @@ async function main() {
     }
 
     issues.push(...strayDataFileIssues(slug, path.dirname(dataDir)));
-    if (!syntaxOnly) issues.push(...duplicateIdIssues(slug, dataDir));
+    if (!syntaxOnly) {
+      issues.push(...duplicateIdIssues(slug, dataDir));
+      for (const i of trackerPlaceIssues(slug)) {
+        issues.push({ tracker: slug, file: path.join('trackers', slug, 'data', 'map-points.json'), kind: 'place', field: i.id, message: `${i.message}. Move it, or add what is right to src/data/reviewed-places.json.` });
+      }
+    }
     const thumbWarning = thumbnailWarning(slug, thumbHits);
     if (thumbWarning) warnings.push(thumbWarning);
     if (!syntaxOnly) {

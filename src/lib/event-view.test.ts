@@ -63,7 +63,7 @@ describe('where it happened', () => {
     // Kerch is south-east of Kyiv.
     expect(kerch.picture!.left).toBeGreaterThan(kyiv.picture!.left);
     expect(kerch.picture!.top).toBeGreaterThan(kyiv.picture!.top);
-    expect(kerch.picture!.src).toBe('/maps/ukraine-war.svg');
+    expect(kerch.picture!.src).toBe('/maps/ukraine-war-plain.svg');
     expect(kerch.href).toMatch(/^\/es\/ukraine-war\/\?.*#sec-map$/);
     expect(kerch.href).toContain('2026-12-20');
   });

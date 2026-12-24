@@ -30,6 +30,8 @@ export interface StaticMapInput {
   country?: string;
   /** Marker colour (the tracker's `color`). */
   color?: string;
+  /** false: no mark at the centre, for a page that puts its own (an event's place). */
+  mark?: boolean;
 }
 
 type Ring = number[][];
@@ -193,9 +195,11 @@ export function renderStaticMap(input: StaticMapInput, countries: CountryCollect
     `<rect width="${S}" height="${S}" fill="${OCEAN}"/>`,
     land ? `<path d="${land}" fill="${LAND}" stroke="${BORDER}" stroke-width="1" stroke-linejoin="round"/>` : '',
     homeD ? `<path d="${homeD}" fill="${LAND_HIGHLIGHT}" stroke="${BORDER}" stroke-width="1.5" stroke-linejoin="round"/>` : '',
-    `<circle cx="${cx}" cy="${cy}" r="22" fill="${escapeAttr(color)}" fill-opacity="0.18"/>`,
-    `<circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="${escapeAttr(color)}" stroke-width="3"/>`,
-    `<circle cx="${cx}" cy="${cy}" r="5" fill="${escapeAttr(color)}"/>`,
+    ...(input.mark === false ? [] : [
+      `<circle cx="${cx}" cy="${cy}" r="22" fill="${escapeAttr(color)}" fill-opacity="0.18"/>`,
+      `<circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="${escapeAttr(color)}" stroke-width="3"/>`,
+      `<circle cx="${cx}" cy="${cy}" r="5" fill="${escapeAttr(color)}"/>`,
+    ]),
     '</svg>',
   ].join('');
 }

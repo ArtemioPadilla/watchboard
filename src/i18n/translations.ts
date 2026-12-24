@@ -601,6 +601,7 @@ const en = {
   'selection.confidence': 'Confidence',
   'selection.notes': 'Notes',
   'selection.announce': 'Selected: {name}',
+  'selection.asOf': 'Who holds it, as of {date}',
   'selection.layerItem': 'Layer item',
 
   // Globe orbit modes
@@ -1436,6 +1437,7 @@ const es: TranslationKeys = {
   'selection.confidence': 'Confianza',
   'selection.notes': 'Notas',
   'selection.announce': 'Seleccionado: {name}',
+  'selection.asOf': 'Quién lo controla, al {date}',
   'selection.layerItem': 'Elemento de capa',
 
   // Globe orbit modes
@@ -2271,6 +2273,7 @@ const fr: TranslationKeys = {
   'selection.confidence': 'Confiance',
   'selection.notes': 'Notes',
   'selection.announce': 'Sélectionné : {name}',
+  'selection.asOf': 'Qui le contrôle, au {date}',
   'selection.layerItem': 'Élément de couche',
 
   // Globe orbit modes
@@ -3106,6 +3109,7 @@ const pt: TranslationKeys = {
   'selection.confidence': 'Confiança',
   'selection.notes': 'Notas',
   'selection.announce': 'Selecionado: {name}',
+  'selection.asOf': 'Quem o controla, em {date}',
   'selection.layerItem': 'Item de camada',
 
   // Globe orbit modes

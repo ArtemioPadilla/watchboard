@@ -3,7 +3,9 @@
  * map centre, drawn at build time from the Natural Earth 1:110m countries in
  * public/geo/countries-110m.json (src/lib/tracker-static-map.ts). The cards
  * (src/lib/map-tile.ts) show it when a tracker has no usable event photo,
- * instead of an OpenStreetMap tile.
+ * instead of an OpenStreetMap tile. /maps/{slug}-plain.svg is the same map
+ * without the mark at its centre: an event page puts its own on it
+ * (placeView in src/lib/event-view.ts), and the reader saw two.
  */
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { readFileSync } from 'node:fs';
@@ -21,10 +23,10 @@ function loadCountries(): CountryCollection {
 export const getStaticPaths: GetStaticPaths = () =>
   loadAllTrackers()
     .filter((t) => t.status !== 'draft' && !!t.map?.center)
-    .map((t) => ({ params: { tracker: t.slug }, props: { config: t } }));
+    .flatMap((t) => [true, false].map((mark) => ({ params: { tracker: mark ? t.slug : `${t.slug}-plain` }, props: { config: t, mark } })));
 
 export const GET: APIRoute = ({ props }) => {
   const t = props.config as ReturnType<typeof loadAllTrackers>[number];
-  const svg = renderStaticMap({ center: t.map!.center, bounds: t.map!.bounds, country: t.country, color: t.color }, loadCountries());
+  const svg = renderStaticMap({ center: t.map!.center, bounds: t.map!.bounds, country: t.country, color: t.color, mark: props.mark as boolean }, loadCountries());
   return new Response(svg, { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' } });
 };

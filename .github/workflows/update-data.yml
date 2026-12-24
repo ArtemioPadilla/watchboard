@@ -1223,6 +1223,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: npx tsx scripts/settle-political.ts --base HEAD
+      - name: Check that map points stand where they say
+        # A new point or line away from the place its label names is left out,
+        # a changed one goes back (scripts/settle-map-points.ts, no model).
+        # Before Zod: validate-tracker-data fails the deploy on what slips by.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: npx tsx scripts/settle-map-points.ts --base HEAD
 
       - name: Check quotations, curves and claim sources against their page
         # The site shows a quotation or a curve only with a source, so a source

@@ -21,7 +21,7 @@ import { eventHrefFor, type MapSelection } from '../../../lib/map-selection';
 import { tierClass, tierLabelFull, weaponLabel, strikeStatusLabel } from '../map-helpers';
 import { t, tf } from '../../../i18n/translations';
 import { fallbackTextLang, nameLang } from '../../../lib/text-lang';
-import { formatDate } from '../../../lib/timeline-bar-utils';
+import { formatDate, formatPlaceDate } from '../../../lib/timeline-bar-utils';
 import { isAncient } from '../../../lib/time-window';
 import { useLocale } from '../../../i18n/useLocale';
 import { alsoInHref, alsoInTitle, alsoInTrackerName } from '../../../lib/also-in';
@@ -96,7 +96,7 @@ export default function SelectionCard({
   const langOf = (to: string | undefined) => (locale === 'en' || !to || to.startsWith(spanishBase(base)) ? undefined : 'en');
 
   return (
-    <aside className={`sel-card wb-panel sel-card--${variant}`} aria-label={t('selection.region', locale)}>
+    <aside className={`sel-card wb-panel sel-card--${variant}${pile.length ? ' sel-card--pile' : ''}`} aria-label={t('selection.region', locale)}>
       <div className="sel-card-sr" aria-live="polite">{announced ? tf('selection.announce', locale, { name: announced }) : ''}</div>
       <div className="sel-card-head">
         <span className="sel-card-cat">
@@ -116,9 +116,15 @@ export default function SelectionCard({
           {point.sub && <p className="sel-card-body" lang={prose(point.sub)}>{point.sub}</p>}
           <div className="sel-card-meta">
             <span className={`source-chip ${tierClass(point.tier)}`}>{tierLabelFull(point.tier, locale)}</span>
-            {date && <span>{formatDate(date, locale)}</span>}
+            {date && <span>{formatPlaceDate(date, locale)}</span>}
             <span>{formatLatLon(point.lat, point.lon)}</span>
           </div>
+          {point.asOf && (
+            <p className="sel-card-asof">
+              {tf('selection.asOf', locale, { date: formatDate(point.asOf.date, locale) })}{' · '}
+              <a href={point.asOf.url} target="_blank" rel="noopener noreferrer">{point.asOf.name}</a>
+            </p>
+          )}
         </>
       )}
 
@@ -126,7 +132,7 @@ export default function SelectionCard({
         <>
           <h3 className="sel-card-title" ref={titleRef} lang={name(line.label)}>{line.label}</h3>
           <dl className="sel-card-facts">
-            <dt>{t('map.time', locale)}</dt><dd>{formatDate(line.date, locale)}{line.time ? ` · ${line.time} UTC` : ''}</dd>
+            <dt>{t('map.time', locale)}</dt><dd>{formatPlaceDate(line.date, locale)}{line.time ? ` · ${line.time} UTC` : ''}</dd>
             {line.weaponType && <><dt>{t('selection.weapon', locale)}</dt><dd>{weaponLabel(line.weaponType, locale)}</dd></>}
             {line.platform && <><dt>{t('map.platform', locale)}</dt><dd lang={name(line.platform)}>{line.platform}</dd></>}
             {(line.launched != null || line.intercepted != null) && (
@@ -162,7 +168,7 @@ export default function SelectionCard({
                   <button type="button" onClick={() => onPick({ kind: 'point', id: p.id })}>
                     <span className="sel-card-dot" style={{ background: c.color }} aria-hidden="true" />
                     <span className="sel-card-list-label" lang={name(p.label)}>{p.label}</span>
-                    {!isAncient(p.date) && <span className="sel-card-list-date">{formatDate(p.date, locale)}</span>}
+                    {!isAncient(p.date) && <span className="sel-card-list-date">{formatPlaceDate(p.date, locale)}</span>}
                   </button>
                 </li>
               );

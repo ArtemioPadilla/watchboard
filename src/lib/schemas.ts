@@ -249,6 +249,8 @@ export const MapPointSchema = z.object({
   base: z.boolean().optional(),
   showLabel: z.boolean().optional(),
   zoneRadius: z.number().positive().optional(),
+  /** Who holds a place that changed hands (its category): since when it is known, and who says so. */
+  asOf: z.object({ date: DateFieldSchema, name: z.string(), url: HttpUrlSchema, tier: TierSchema }).optional(),
   lastUpdated: z.string().optional(),
 });
 

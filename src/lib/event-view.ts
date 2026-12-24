@@ -171,8 +171,8 @@ export interface PlaceView {
 const EDGE = 0.04;
 
 /**
- * The place as a mark over the tracker's own map picture (`/maps/{slug}.svg`,
- * already in the site), linked to the interactive map there. A worldwide
+ * The place as a mark over the tracker's own map picture (`/maps/{slug}-plain.svg`,
+ * the one without a mark of its own), linked to the interactive map there. A worldwide
  * topic's picture shows one region of its own: a place outside it keeps its
  * name and the link.
  */
@@ -191,7 +191,7 @@ export function placeView(place: Place | undefined, map: StaticMapInput | undefi
     label: place.label,
     ...(place.lang ? { lang: place.lang } : {}),
     href: `${topicPath(opts.slug, opts.locale, opts.basePath)}?${params.toString()}#sec-map`,
-    ...(inside ? { picture: { src: `${opts.basePath}maps/${opts.slug}.svg`, left: Math.round(left * 1000) / 10, top: Math.round(top * 1000) / 10 } } : {}),
+    ...(inside ? { picture: { src: `${opts.basePath}maps/${opts.slug}-plain.svg`, left: Math.round(left * 1000) / 10, top: Math.round(top * 1000) / 10 } } : {}),
   };
 }
 

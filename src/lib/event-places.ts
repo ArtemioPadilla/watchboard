@@ -22,6 +22,14 @@
  *  - the attribution is cut first ("…, Jerusalem Post reports").
  *  - a place used as an adjective is not where ("progress on Gaza peace
  *    plan", "UK role in Gaza genocide").
+ *  - a whole sea is not a place: "Red Sea" put a tanker hit off a Saudi
+ *    terminal on the Yemeni coast (`WATERS`; a strait is narrow enough);
+ *  - a name that many cities have says nothing by itself: another tracker's
+ *    "National Stadium" (Santiago) drew BTS in Singapore, and Khartoum's
+ *    "Presidential Palace" the one in Aden (`isGenericName`);
+ *  - a namesake is not the place: when the title says "in Singapore" the
+ *    place must be there, and another tracker's name that other towns share
+ *    counts only where this tracker's map is, or if it is by far the largest.
  * Places come from the tracker's own map (its map-point names, its city and
  * state at map.center) and from other trackers' map points whose name means
  * one place only (`sharedPlaces`); never a country centroid.
@@ -31,6 +39,10 @@
  */
 import { buildGazetteer, normalizeName, withoutPartyNames, MIN_NAME_LENGTH, GAZETTEER_STOPWORDS, COMMON_WORDS, type Gazetteer, type GazetteerEntry } from './gazetteer';
 import { COUNTRY_ALIASES, COUNTRY_NAMES } from './country-names';
+import { countriesAt } from './country-at';
+import { haversineKm } from './dossier';
+import { countryCode, placeKey, spotsOf, type KnownPlaces } from './known-places';
+import type { CountryCollection } from './tracker-static-map';
 import type { FlatEvent } from './timeline-utils';
 import type { EventPlaceRecord } from './event-places-view';
 
@@ -112,6 +124,56 @@ export const EXTRA_COUNTRY_NAMES = [
   'Scotland', 'Wales', 'Palestine', 'Singapore', 'Maldives', 'Mauritius', 'Seychelles', 'Malta', 'Bahrein',
 ];
 
+/** A body of water too wide for one mark. */
+const WATERS = /\b(?:sea|ocean|gulf|mar|oceano|golfo|mer|golfe|caribbean|caribe)\b/;
+/** What a building or a facility is called in every city that has one. */
+const GENERIC = new Set([
+  'the', 'of', 'and', 'de', 'del', 'la', 'el', 'national', 'nacional', 'presidential', 'presidencial', 'international', 'internacional',
+  'central', 'main', 'grand', 'old', 'new', 'north', 'south', 'east', 'west', 'northern', 'southern', 'eastern', 'western', 'military', 'naval', 'supreme', 'general', 'olympic',
+  'olimpico', 'stadium', 'estadio', 'arena', 'palace', 'palacio', 'airport', 'aeropuerto', 'airbase', 'base', 'port', 'puerto', 'square', 'plaza',
+  'bridge', 'puente', 'tower', 'theatre', 'theater', 'teatro', 'museum', 'museo', 'cathedral', 'catedral', 'mosque', 'church', 'market', 'mercado',
+  'bazaar', 'park', 'parque', 'prison', 'camp', 'refinery', 'terminal', 'dam', 'city', 'hall', 'green', 'zone', 'buildings', 'building', 'house',
+  'border', 'crossing', 'district', 'downtown', 'centre', 'center', 'cemetery', 'monument', 'gate', 'road', 'highway', 'line', 'capital',
+]);
+
+/** "National Stadium", "Presidential Palace", "Old City": nothing in the name says which. */
+export function isGenericName(normalized: string): boolean {
+  return normalized.split(/[ -]+/).every((w) => GENERIC.has(w));
+}
+
+/** What says which country a point is in and which other towns share a name. */
+export interface PlaceWorld { known: KnownPlaces; countries: CountryCollection }
+/** Farther than this, two spots of one name are two places. */
+const NAMESAKE_KM = 100;
+
+/** Whether the point is in the country, or next to its border or coast. */
+function isIn(world: PlaceWorld, code: string, name: string, at: { lat: number; lon: number }): boolean {
+  if (world.countries.features.some((f) => f.properties?.ISO_A2 === code)) return countriesAt(world.countries, at.lat, at.lon, 1).has(code);
+  // Too small for the world map (Singapore): its city says where it is.
+  const spots = spotsOf(world.known, name);
+  return !spots.length || spots.some((s) => haversineKm(at.lat, at.lon, s[1], s[2]) <= NAMESAKE_KM);
+}
+
+/** A map this narrow (degrees of longitude) is about one region. */
+const REGION_DEG = 40;
+/** The namesake everybody means has at least this many times the people of the next one. */
+const FAR_LARGER = 5;
+
+interface Home { country?: string; map?: { bounds?: { lonMin: number; lonMax: number; latMin: number; latMax: number } } }
+
+/** Another tracker's place: no other town has its name, or it is the one this tracker's map is about, or by far the largest. */
+function meansThisPlace(world: PlaceWorld, e: GazetteerEntry, home: Home): boolean {
+  const spots = spotsOf(world.known, e.normalized);
+  const isHere = (s: (typeof spots)[number]) => haversineKm(e.lat, e.lon, s[1], s[2]) <= NAMESAKE_KM;
+  if (spots.every(isHere) && !world.known.common.includes(placeKey(e.normalized))) return true;
+  const b = home.map?.bounds;
+  if (b && b.lonMax - b.lonMin <= REGION_DEG && e.lon >= b.lonMin && e.lon <= b.lonMax && e.lat >= b.latMin && e.lat <= b.latMax) return true;
+  if (home.country && countriesAt(world.countries, e.lat, e.lon).has(home.country)) return true;
+  if (!spots.length) return false;
+  const size = (list: typeof spots) => Math.max(0, ...list.map((s) => s[3] ?? 0));
+  return size(spots.filter(isHere)) >= FAR_LARGER * Math.max(0.2, size(spots.filter((s) => !isHere(s))));
+}
+
 let countryNames: Set<string> | null = null;
 export function isCountryName(normalized: string): boolean {
   if (!countryNames) {
@@ -133,7 +195,7 @@ export function isCountryName(normalized: string): boolean {
 export function sharedPlaces(gz: Gazetteer): GazetteerEntry[] {
   const byName = new Map<string, GazetteerEntry[]>();
   for (const e of gz.entries) {
-    if (e.kind === 'country' || isCountryName(e.normalized)) continue;
+    if (e.kind === 'country' || isCountryName(e.normalized) || isGenericName(e.normalized)) continue;
     const list = byName.get(e.normalized);
     if (list) list.push(e); else byName.set(e.normalized, [e]);
   }
@@ -152,14 +214,15 @@ export function sharedPlaces(gz: Gazetteer): GazetteerEntry[] {
  * and city/state at map.center, then `shared` places (other trackers').
  */
 export function trackerGazetteer(
-  tracker: { slug: string; city?: string; state?: string; map?: { center?: { lat: number; lon: number } } },
+  tracker: { slug: string; country?: string; city?: string; state?: string; map?: { center?: { lat: number; lon: number } } & Home['map'] },
   points: readonly { label: string; lat: number; lon: number }[],
   shared: readonly GazetteerEntry[] = [],
+  world?: PlaceWorld,
 ): Gazetteer {
   const gz = buildGazetteer([{ slug: tracker.slug, city: tracker.city, state: tracker.state, map: tracker.map, points: [...points] }]);
   const own = gz.entries.filter((e) => e.kind !== 'country' && e.trackers.includes(tracker.slug));
   const ownNames = new Set(own.map((e) => e.normalized));
-  return { ...gz, entries: [...own, ...shared.filter((e) => !ownNames.has(e.normalized))] };
+  return { ...gz, entries: [...own, ...shared.filter((e) => !ownNames.has(e.normalized) && (!world || meansThisPlace(world, e, tracker)))] };
 }
 
 interface Match { entry: GazetteerEntry; start: number; end: number }
@@ -195,12 +258,12 @@ export function placeText(title: string): string {
  * Longer names win over the shorter names inside them ("Tres Ríos, Culiacán"
  * over "Culiacán"); among accepted mentions a locative one wins.
  */
-export function placeInTitle(title: string, gz: Gazetteer): { entry: GazetteerEntry; name: string } | null {
+export function placeInTitle(title: string, gz: Gazetteer, world?: PlaceWorld): { entry: GazetteerEntry; name: string } | null {
   const hay = withoutPartyNames(normalizeName(placeText(title)));
   if (hay.length < MIN_NAME_LENGTH) return null;
   const matches: Match[] = [];
   for (const entry of gz.entries) {
-    if (isCountryName(entry.normalized)) continue;
+    if (isCountryName(entry.normalized) || WATERS.test(entry.normalized)) continue;
     for (const alias of new Set([entry.normalized, ...entry.aliases.map(normalizeName)])) {
       if (alias.length < MIN_NAME_LENGTH || GAZETTEER_STOPWORDS.has(alias) || COMMON_WORDS.has(alias) || isCountryName(alias)) continue;
       for (const m of wordMatches(hay, alias)) matches.push({ entry, ...m });
@@ -208,13 +271,16 @@ export function placeInTitle(title: string, gz: Gazetteer): { entry: GazetteerEn
   }
   // Drop a mention inside a longer one.
   const kept = matches.filter((m) => !matches.some((o) => o !== m && o.start <= m.start && o.end >= m.end && o.end - o.start > m.end - m.start));
+  const said = world ? countriesSaid(hay) : [];
   let best: { m: Match; score: number } | null = null;
   for (const m of kept) {
     const before = hay.slice(0, m.start).trim().split(' ').filter(Boolean);
     const after = hay.slice(m.end).trim().split(' ').filter(Boolean);
     if (after[0] && (SPEECH.has(after[0]) || ADJECTIVE_OF.has(after[0]))) continue;
     if (!saysWhere(before)) continue;
-    const score = (m.end - m.start) - m.start / 1000;
+    if (world && said.length && !said.some((c) => isIn(world, c.code, c.name, m.entry))) continue;
+    // "Presidential Palace in Aden": the city says which palace.
+    const score = (isGenericName(m.entry.normalized) ? 0 : 100) + (m.end - m.start) - m.start / 1000;
     if (!best || score > best.score) best = { m, score };
   }
   if (!best) return null;
@@ -222,6 +288,22 @@ export function placeInTitle(title: string, gz: Gazetteer): { entry: GazetteerEn
   const prev = hay.slice(0, best.m.start).trim().split(' ').pop() ?? '';
   const article = ARTICLES.has(prev) && !normalizeName(best.m.entry.name).startsWith(`${prev} `);
   return { entry: best.m.entry, name: article ? `${prev[0].toUpperCase()}${prev.slice(1)} ${best.m.entry.name}` : best.m.entry.name };
+}
+
+/** The countries the title sets the event in: "…at National Stadium in Singapore". */
+function countriesSaid(hay: string): { code: string; name: string }[] {
+  const words = hay.split(' ').filter(Boolean);
+  const out: { code: string; name: string }[] = [];
+  for (let i = 1; i < words.length; i++) {
+    if (words[i - 1] !== 'in' && words[i - 1] !== 'en') continue;
+    for (const n of [3, 2, 1]) {
+      const name = words.slice(i, i + n).join(' ').replace(/'s?$/, '');
+      const next = words[i + n];
+      const code = countryCode(name);
+      if (code && !(next && ADJECTIVE_OF.has(next))) { out.push({ code, name }); break; }
+    }
+  }
+  return out;
 }
 
 /** Whether the words before a place make it the place of the event. */
@@ -250,6 +332,7 @@ export function placeEvents(input: {
   points: readonly { id: string; lat: number; lon: number; date?: string }[];
   lines?: readonly { id: string }[];
   gazetteer: Gazetteer;
+  world?: PlaceWorld;
   now: Date;
   days?: number;
   max?: number;
@@ -273,7 +356,7 @@ export function placeEvents(input: {
     .sort((a, b) => b.resolvedDate.localeCompare(a.resolvedDate));
   for (const ev of recent) {
     if (out.length >= max) break;
-    const found = placeInTitle(ev.title, gazetteer);
+    const found = placeInTitle(ev.title, gazetteer, input.world);
     if (!found) continue;
     const { entry } = found;
     const sameDay = pointsByDay.get(ev.resolvedDate) ?? [];
