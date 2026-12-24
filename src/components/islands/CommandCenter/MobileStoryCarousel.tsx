@@ -66,8 +66,8 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
   const cardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (cardRef.current) cardRef.current.scrollTop = 0;
-    if (selected && takeOpenLinkFocus(selected.slug)) openRef.current?.focus({ preventScroll: true });
-  }, [selected]);
+    if (enabled && selected && takeOpenLinkFocus(selected.slug)) openRef.current?.focus({ preventScroll: true });
+  }, [enabled, selected]);
 
   const touch = useRef<{ x: number; y: number } | null>(null);
   const swipe = {

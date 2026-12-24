@@ -81,7 +81,8 @@ test.describe('on a computer', () => {
 });
 
 test('the page arrives in its language, before any script', async ({ request }) => {
-  const html = await (await request.get('./es/mapa/')).text();
+  // The dev server writes the stylesheets, comments included, into the page.
+  const html = (await (await request.get('./es/mapa/')).text()).replace(/<style[\s\S]*?<\/style>/g, '');
   for (const text of ['Share view', 'City lights', 'Radio stations', 'Pause motion', 'Initializing globe', 'Pause the tour']) expect(html, text).not.toContain(text);
 });
 

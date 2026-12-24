@@ -1382,29 +1382,25 @@ body::before {
   width: 100%;
   height: 100%;
 }
-/* Radio layer status line (GlobePanel), left of the toggle button: loading,
-   attribution once loaded, or the error with a retry. */
+/* What the radio layer says (loading, whose data it is, an error with a retry):
+   under its button, on its own ground. Across the globe nobody could read it. */
 .cc-radio-layer-status {
   position: absolute;
-  top: 44px;
-  right: 44px;
+  top: calc(var(--cc-nav-h, 46px) + 86px);
+  right: 10px;
   z-index: 15;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  max-width: calc(100% - 60px);
-  height: 28px;
-  padding: 0 8px;
-  background: var(--scrim);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-family: var(--font-text);
-  font-size: var(--size-note);
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  animation: fadeSlideIn 0.2s ease;
+  gap: 2px 6px;
+  max-width: min(260px, calc(100% - 20px));
+  min-height: 28px;
+  padding: 4px 10px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-panel);
+  font: 400 var(--size-note)/1.35 var(--font-text);
+  color: var(--text-primary);
 }
 .cc-radio-layer-error { color: var(--accent-red); border-color: var(--accent-red); }
 .cc-radio-layer-status button {
@@ -1415,9 +1411,6 @@ body::before {
   padding: 0;
   cursor: pointer;
   text-decoration: underline;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cc-radio-layer-status { animation: none; }
 }
 
 /* ─── The home map: its bar, its list and what stands over the globe ─── */
@@ -1516,17 +1509,6 @@ body::before {
 .cc-compare td span { display: block; }
 .cc-compare td small { display: block; font-size: var(--size-note); color: var(--text-secondary); }
 
-/* "Live" is a word with a dot, wherever the map says it (no box of its own). */
-.cc-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font: 500 var(--size-note)/1.2 var(--font-text);
-  color: var(--live);
-  white-space: nowrap;
-}
-.cc-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.cc-state { font: 400 var(--size-note)/1.2 var(--font-text); color: var(--text-secondary); white-space: nowrap; }
 /* ─── The topic picked in the list ─── */
 .cc-tracker-expanded {
   margin: 4px 8px;
@@ -2154,26 +2136,13 @@ body::before {
   .cc-sort-option, .area-chip { min-height: 32px; }
   .cc-radio-layer-status button { min-height: 32px; }
 }
-/* Phones: the two switches are 44 px and stand one under the other, below the
-   bar; the radio's status keeps clear of both. */
+/* Phones: the two switches are 44 px and stand one under the other, below the bar. */
 @media (max-width: 767px) {
   .cc-globe .globe-lights-toggle,
   .cc-globe .globe-radio-toggle { top: 48px; width: 44px; height: 44px; z-index: 60; }
   .cc-globe .globe-radio-toggle { top: 100px; }
-  /* May wrap to two lines: nowrap + overflow:hidden (global.css:3452-3454)
-     clipped the attribution and the pt/fr error + Retry at 280 px. */
-  .cc-globe .cc-radio-layer-status {
-    top: 106px;
-    right: 62px;
-    height: auto;
-    min-height: 32px;
-    max-width: calc(100% - 80px);
-    padding: 4px 8px;
-    line-height: 1.3;
-    white-space: normal;
-    flex-wrap: wrap;
-    z-index: 60;
-  }
+  /* At the foot of a globe this small, clear of what is on it. */
+  .cc-globe .cc-radio-layer-status { inset: auto 10px 8px auto; max-width: calc(100% - 20px); z-index: 60; }
 }
 .cc-feed-events { font-size: var(--size-note); color: var(--text-secondary); white-space: nowrap; }
 .source-summary-more { justify-content: flex-end !important; } .source-summary-more a { color: var(--accent-blue); text-decoration: none; font-size: var(--size-note); }
