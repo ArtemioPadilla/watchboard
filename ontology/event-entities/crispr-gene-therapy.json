@@ -15,8 +15,8 @@
     "beam-therapeutics-q1-2026-beam302-aatd-pivotal-risto-cel-bla": {"entities":["Q30"]},
     "beam-therapeutics-rbc-2026-risto-cel-bla-track": {"entities":["Q204711","Q30"]},
     "beam-therapeutics-sickle-cell-base-editing-2024": {"entities":[]},
-    "breakthrough-prize-2026-orkin-thein": {"entities":["Q204711"],"place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point"}},
-    "breakthrough-prize-2026-orkin-thein-sickle-cell-crispr": {"entities":["Q204711"],"place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point"}},
+    "breakthrough-prize-2026-orkin-thein": {"entities":["Q13371","Q204711"],"place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point"}},
+    "breakthrough-prize-2026-orkin-thein-sickle-cell-crispr": {"entities":["Q13371","Q204711"],"place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point"}},
     "caribou-biosciences-jefferies-june4-2026": {"entities":["Q204711"]},
     "caribou-biosciences-q2-2026-vispa-cel-cb011-aug13-2026": {"entities":[]},
     "cart-nanoparticle-corneal-endothelium-crispr-delivery-aug2026": {"entities":[],"place":{"name":"Stanford","lat":37.43,"lon":-122.17,"kind":"point"}},
@@ -36,7 +36,7 @@
     "crispr-therapeutics-q2-2026-casgevy-76m-2026": {"entities":[]},
     "crispr-therapeutics-q2-2026-casgevy-76m-aug4-2026": {"entities":["Q204711"]},
     "crispr-therapeutics-reports-ctx310-trial-results": {"entities":[]},
-    "crispr-xist-down-syndrome-silencing-pnas-2026": {"entities":["Q801","Q30"],"place":{"name":"Israel","lat":31,"lon":34.9,"kind":"country","id":"Q801"}},
+    "crispr-xist-down-syndrome-silencing-pnas-2026": {"entities":["Q801","Q13371","Q30"],"place":{"name":"Israel","lat":31,"lon":34.9,"kind":"country","id":"Q801"}},
     "ctx310-angptl3-phase1-nejm-2025": {"entities":[]},
     "ctx310-one-year-durability-nejm-2026": {"entities":["Q30"]},
     "david-liu-base-editing-2017": {"entities":[]},
@@ -71,8 +71,8 @@
     "he-jiankui-crispr-babies-2018": {"entities":["Q148","Q8646"],"place":{"name":"Hong Kong","lat":22.32,"lon":114.17,"kind":"point","id":"Q8646"}},
     "he-jiankui-sentenced-2019": {"entities":["Q148","Q15174"]},
     "hhs-arpa-h-surpass-program-ai-clinical-trials": {"entities":[]},
-    "huidagene-second-dmd-trial-death-disclosed-2026": {"entities":["Q148"],"agent":"Q148","place":{"name":"China","lat":35.9,"lon":104.2,"kind":"country"}},
-    "huidagene-second-dmd-trial-death-disclosed-aug5-2026": {"entities":["Q148"],"agent":"Q148","place":{"name":"Shanghai","lat":31.2304,"lon":121.4737,"kind":"point"}},
+    "huidagene-second-dmd-trial-death-disclosed-2026": {"entities":["Q148","Q8686"],"agent":"Q148","place":{"name":"China","lat":35.9,"lon":104.2,"kind":"country"}},
+    "huidagene-second-dmd-trial-death-disclosed-aug5-2026": {"entities":["Q148","Q8686"],"agent":"Q148","place":{"name":"Shanghai","lat":31.2304,"lon":121.4737,"kind":"point","id":"Q8686"}},
     "intellia-43-employee-inducement-grants-may1-2026": {"entities":["Q82059","Q204711","Q30"]},
     "intellia-attr-phase3-initiation-2024": {"entities":["Q204711"]},
     "intellia-haelo-phase3-lonvoz-hae-crispr-2026": {"entities":["Q30","Q204711"]},
@@ -111,6 +111,6 @@
     "victoria-gray-4years-crisis-free-2022": {"entities":["Q204711"],"place":{"name":"Victoria","lat":-33.5,"lon":-70.7167,"kind":"point"}},
     "victoria-gray-sickle-cell-treatment-2019": {"entities":["Q30","Q1494"],"place":{"name":"Victoria","lat":-33.5,"lon":-70.7167,"kind":"point"}},
     "who-expert-committee-hgge-2019": {"entities":["Q7817"],"agent":"Q7817"},
-    "zhang-church-human-cells-2013": {"entities":["Q49108"]}
+    "zhang-church-human-cells-2013": {"entities":["Q49108","Q13371"]}
   }
 }
