@@ -28,7 +28,7 @@ export const FIGURE_COLUMNS = ['figure', 'value', 'change', 'last_checked', 'sou
 export const EVENT_COLUMNS = ['date', 'title', 'detail', 'type', 'status', 'sources', 'source_urls', 'best_tier', 'id'] as const;
 
 export function figuresCsv(kpis: readonly KpiItem[]): string {
-  return toCsv([FIGURE_COLUMNS, ...kpis.map((k) => [k.label, k.value, k.delta ?? '', k.lastUpdated ?? '', k.source, k.contested ? 'yes' : 'no', k.contestNote ?? ''])]);
+  return toCsv([FIGURE_COLUMNS, ...kpis.map((k) => [k.label, k.value, k.delta ?? '', (k.lastUpdated ?? '').slice(0, 10), k.source, k.contested ? 'yes' : 'no', k.contestNote ?? ''])]);
 }
 
 type CsvEvent = Pick<FlatEvent, 'id' | 'year' | 'title' | 'detail' | 'type' | 'sources' | 'status'>;
