@@ -7,7 +7,7 @@ describe('outletName', () => {
     ['Al-Monitor', 'Al-Monitor'],
     ['Kyiv Independent (Bluesky)', 'Kyiv Independent'],
     ['Reuters (Bluesky post)', 'Reuters'],
-    ['Google News (relaying Times of India)', 'Google News'],
+    ['Google News (relaying Times of India)', 'Times of India'],
     ['BBC (liveblog)', 'BBC'],
     ['Infobae (EFE)', 'Infobae (EFE)'],
     ['Milenio — Marcha CNTE CdMx HOY 26 mayo: avenidas cerradas EN VIVO', 'Milenio'],

@@ -78,7 +78,8 @@ describe('a storyline', () => {
   it('gives each story a page in both languages', async () => {
     for (const load of [() => import('../../src/pages/storylines/[id].astro'), () => import('../../src/pages/es/hilos/[id].astro')]) {
       const { getStaticPaths } = (await load()) as unknown as { getStaticPaths: () => { params: { id: string } }[] };
-      expect(getStaticPaths().map((p) => p.params.id).sort()).toEqual(all.map((s) => s.id).sort());
+      // A story joined to another keeps its old address, which shows the joined one.
+      expect(getStaticPaths().map((p) => p.params.id).sort()).toEqual(all.flatMap((s) => [s.id, ...(s.aliases ?? [])]).sort());
     }
   });
 });
