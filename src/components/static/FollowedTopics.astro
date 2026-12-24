@@ -1,17 +1,42 @@
 ---
-/** The topics this reader follows and how many stories are new to them; hidden until there are some (plan 4.1). */
+/**
+ * The topics this reader follows, each with the newest thing it told and that
+ * day (plan 4.1). Hidden until there are some: who follows nothing sees the
+ * page as it is.
+ */
 import type { Locale } from '../../i18n/translations';
 import { FOLLOW_TEXT } from '../../lib/follow-text';
+import { MAX_FOLLOWED_ROWS } from '../../lib/followed-topics';
+import { siteMenu } from '../../lib/site-menu';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props {
+  locale: Locale;
+  /** Every one of them, not the first rows and a link to the rest: the page of topics. */
+  whole?: boolean;
+}
+const { locale, whole = false } = Astro.props;
 const w = FOLLOW_TEXT[locale];
 const base = import.meta.env.BASE_URL || '/';
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const topics = siteMenu(locale, basePath).items.find((i) => i.id === 'topics')!.href;
 ---
-<section class="followed" data-followed data-base={base.endsWith('/') ? base : `${base}/`} data-one={w.one} data-many={w.many} aria-labelledby="followed-h" data-testid="followed" hidden>
+<section class="followed" id="followed" data-followed data-base={basePath} data-max={whole ? undefined : MAX_FOLLOWED_ROWS} data-one={w.one} data-many={w.many} data-also={w.also} aria-labelledby="followed-h" data-testid="followed" hidden>
   <h2 id="followed-h">{w.list}</h2>
   <ul></ul>
+  {!whole && <a class="followed-all" href={`${topics}#followed`} data-followed-all data-text={w.all} hidden></a>}
 </section>
+{/* Its room before the first paint: what comes below does not move when the rows arrive. */}
+<script is:inline>
+  (function () {
+    try {
+      var box = document.querySelector('[data-followed]');
+      var n = JSON.parse(localStorage.getItem('watchboard-follows') || '[]').length;
+      if (!n) return;
+      box.hidden = false;
+      box.querySelector('ul').style.minHeight = Math.min(n, Number(box.dataset.max) || 12) * 4.6 + 'rem';
+    } catch (e) { /* no storage: nothing is followed */ }
+  })();
+</script>
 
 <script>
   import { installFollows } from '../../lib/follow-client';
@@ -19,15 +44,19 @@ const base = import.meta.env.BASE_URL || '/';
 </script>
 
 <style>
-  .followed { --followed-row: 3.6rem; margin: 0; padding: 1.4rem 0 0.4rem; border-top: 1px solid var(--border); }
+  .followed { margin: 24px 0 0; padding: 1.2rem 0 0.6rem; border-top: 1px solid var(--border); }
   .followed h2 { margin: 0 0 0.3rem; font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; }
   .followed ul { list-style: none; margin: 0; padding: 0; }
-  .followed :global(li) { display: flex; align-items: center; gap: 1rem; min-height: var(--followed-row); border-top: 1px solid var(--border); }
+  .followed :global(li) { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--border); }
   .followed :global(li:first-child) { border-top: 0; }
-  .followed :global(li a) { flex: 1; min-width: 0; color: var(--text-primary); text-decoration: none; }
-  .followed :global(li a:hover .followed-name) { text-decoration: underline; text-underline-offset: 3px; }
-  .followed :global(.followed-name) { display: block; font-size: 1rem; font-weight: 600; }
-  .followed :global(.followed-headline) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; color: var(--text-secondary); }
-  .followed :global(.followed-when) { flex: none; font-size: 0.875rem; color: var(--text-secondary); }
-  .followed :global(.followed-when.is-new) { font-weight: 600; color: var(--accent-amber); }
+  .followed :global(.followed-words) { flex: 1; min-width: 0; }
+  .followed :global(li a) { display: block; color: var(--text-primary); text-decoration: none; }
+  .followed :global(li a:hover .followed-headline), .followed :global(.followed-also:hover) { text-decoration: underline; text-underline-offset: 3px; }
+  .followed :global(.followed-name) { display: block; font-size: 0.9375rem; color: var(--text-secondary); }
+  .followed :global(.followed-headline) { display: block; margin-top: 1px; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+  .followed :global(li .followed-also) { margin-top: 0.3rem; font-size: 0.9375rem; line-height: 1.4; color: var(--text-secondary); }
+  .followed :global(.followed-when) { flex: none; display: grid; gap: 2px; justify-items: end; font-size: 0.875rem; color: var(--text-secondary); }
+  .followed :global(.is-new) { font-weight: 600; color: var(--accent-amber); }
+  .followed-all { display: inline-block; padding: 0.4rem 0; font-size: 0.9375rem; color: var(--text-primary); text-underline-offset: 3px; }
+  .followed-all[hidden] { display: none; }
 </style>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { areaFollowed, areasOf, interestTopics, toggleArea, type AreaTopic } from './areas';
+import { DomainSchema, RegionSchema } from './tracker-config';
+import { areaFollowed, areasOf, FIELDS, REGIONS, interestTopics, toggleArea, type AreaTopic } from './areas';
 
 const t = (slug: string, domain: string, region: string, open = true): AreaTopic => ({ slug, domain, region, open });
 const topics = [
@@ -10,6 +11,10 @@ const areas = areasOf(topics);
 const area = (value: string) => areas.find((a) => a.value === value)!;
 
 describe('areas', () => {
+  it('know every field and region of the schema', () => {
+    expect(FIELDS).toEqual(DomainSchema.options);
+    expect(REGIONS).toEqual(RegionSchema.options);
+  });
   it('are the ones with an open topic', () => {
     expect(area('conflict').slugs).toEqual(['gaza', 'yemen', 'ukraine']);
     expect(areas.map((a) => a.value)).not.toContain('space');

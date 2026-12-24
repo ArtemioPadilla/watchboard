@@ -12,6 +12,7 @@ export interface TopicRow {
   icon?: string;
   href: string;
   domain: string;
+  region?: string;
   /** What it says today, in the page's language when there is one. */
   headline?: { text: string; lang?: 'en' };
   /** ISO day of the last update. */

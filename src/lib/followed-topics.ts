@@ -1,6 +1,6 @@
 /**
  * followed-topics.ts — the list "What you follow" on the home page and in the
- * day's edition: which topics, in which order and how many stories are new to
+ * day's edition, and whole on /topics/: which topics, in which order and how many stories are new to
  * this reader. Pure; follow-client.ts draws it from /api/topics-now.json.
  */
 import type { SeenStore } from './last-visit';
@@ -11,18 +11,25 @@ export interface TopicNow {
   name: string;
   nameEs?: string;
   icon?: string;
+  /** Its field, its region and whether its story goes on: what following an area needs (areas.ts). */
+  domain?: string;
+  region?: string;
+  open?: true;
   /** What `day` is the day of: its newest event, or its opening text when it has none. */
   headline?: string;
   headlineEs?: string;
   /** YYYY-MM-DD of its newest event, or of its last update. */
   day: string;
+  /** A country's topic: the newest event another topic tells of that country. */
+  also?: { slug: string; name: string; nameEs?: string; headline: string; headlineEs?: string; day: string };
   /** Its newest events, the same ones its page lists first. */
   ids: string[];
 }
 
 /** Events of each topic in the file: enough to count, small enough for one request. */
 export const NOW_IDS = 8;
-export const MAX_FOLLOWED_ROWS = 12;
+/** Rows on the home page and in the edition; the page of topics has them all. */
+export const MAX_FOLLOWED_ROWS = 5;
 
 export interface FollowedRow {
   slug: string;
@@ -31,6 +38,8 @@ export interface FollowedRow {
   name: { text: string; lang?: 'en' };
   headline?: { text: string; lang?: 'en' };
   day: string;
+  /** What another topic tells of this country, when it is at least as new. */
+  also?: { href: string; name: { text: string; lang?: 'en' }; headline: { text: string; lang?: 'en' }; day: string };
   /** Stories the reader has not seen; absent when they never opened the topic. */
   fresh?: number;
   /** As many as the file carries: there may be more. */
@@ -41,6 +50,8 @@ export function followedRows(topics: readonly TopicNow[], follows: readonly stri
   const bySlug = new Map(topics.map((t) => [t.slug, t]));
   const english = o.locale === 'en' ? {} : { lang: 'en' as const };
   const text = (en: string | undefined, es: string | undefined) => (o.locale === 'es' && es ? { text: es } : en ? { text: en, ...english } : undefined);
+  const page = (slug: string) => `${o.basePath}${o.locale === 'en' ? '' : `${o.locale}/`}${slug}/`;
+  const newest = (r: FollowedRow) => r.also?.day ?? r.day;
   return follows.flatMap((slug): FollowedRow[] => {
     const t = bySlug.get(slug);
     if (!t) return [];
@@ -48,13 +59,14 @@ export function followedRows(topics: readonly TopicNow[], follows: readonly stri
     const fresh = known ? t.ids.filter((id) => !known.has(id)).length : undefined;
     return [{
       slug,
-      href: `${o.basePath}${o.locale === 'en' ? '' : `${o.locale}/`}${slug}/`,
+      href: page(slug),
       ...(t.icon ? { icon: t.icon } : {}),
       name: text(t.name, t.nameEs) ?? { text: slug },
       ...(t.headline ? { headline: text(t.headline, t.headlineEs) } : {}),
       day: t.day,
+      ...(t.also && t.also.day >= t.day ? { also: { href: page(t.also.slug), name: text(t.also.name, t.also.nameEs)!, headline: text(t.also.headline, t.also.headlineEs)!, day: t.also.day } } : {}),
       ...(fresh === undefined ? {} : { fresh }),
       more: fresh === t.ids.length && fresh >= NOW_IDS,
     }];
-  }).sort((a, b) => Math.sign(b.fresh ?? 0) - Math.sign(a.fresh ?? 0) || b.day.localeCompare(a.day)).slice(0, MAX_FOLLOWED_ROWS);
+  }).sort((a, b) => Math.sign(b.fresh ?? 0) - Math.sign(a.fresh ?? 0) || newest(b).localeCompare(newest(a)));
 }

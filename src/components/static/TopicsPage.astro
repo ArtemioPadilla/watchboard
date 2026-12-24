@@ -3,8 +3,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadTopicRows } from '../../lib/topics-node';
 import { topicGroups } from '../../lib/topics-page';
+import { areasOf } from '../../lib/areas';
+import AreaChips from '../islands/shared/AreaChips';
+import FollowedTopics from './FollowedTopics.astro';
 import { storylinePath } from '../../lib/storylines';
-import { domainName, formatShortDate } from '../../i18n/translations';
+import { domainName, formatShortDate, t } from '../../i18n/translations';
 
 interface Props { locale: 'en' | 'es' }
 const { locale } = Astro.props;
@@ -13,6 +16,7 @@ const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const rows = loadTopicRows(locale, basePath);
 const groups = topicGroups(rows, locale);
+const areas = areasOf(rows.map((r) => ({ slug: r.slug, domain: r.domain, region: r.region, open: r.state === 'live' || r.state === 'paused' })));
 const live = rows.filter((r) => r.state === 'live' || r.state === 'paused').length;
 const closed = rows.length - live;
 const groupName = (id: string): string =>
@@ -32,6 +36,11 @@ const groupName = (id: string): string =>
         : `${live} open stories and ${closed} that have ended. Each keeps its timeline, its figures and its sources.`}
       {' '}<a href={storylinePath(locale, base)}>{es ? 'Los hilos' : 'Storylines'}</a>{es ? ' cuentan en orden las que cruzan varios temas.' : ' tell in order the ones that cross several topics.'}
     </p>
+    <details class="tp-areas" data-testid="follow-areas">
+      <summary>{t('areas.button', locale)}</summary>
+      <AreaChips areas={areas} follows={[]} locale={locale} />
+    </details>
+    <FollowedTopics locale={locale} whole />
     <div class="tp-filter" data-topic-filter data-base={basePath} hidden>
       <label for="topic-q">{es ? 'Filtrar por nombre' : 'Filter by name'}</label>
       <input id="topic-q" type="search" autocomplete="off" placeholder={es ? 'México, Ucrania, clima…' : 'Mexico, Ukraine, climate…'} />
@@ -75,6 +84,9 @@ const groupName = (id: string): string =>
   .tp h1 { margin: 0; font-family: var(--font-title); font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1.05; }
   .tp-lede a { color: var(--accent-blue); text-underline-offset: 3px; }
   .tp-lede { margin: 12px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
+  .tp-areas { margin: 16px 0 0; }
+  .tp-areas summary { display: inline-block; min-height: 32px; padding: 4px 0; font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .tp-areas :global(.area-chips) { padding: 6px 0 0; }
   .tp-filter { margin: 24px 0 0; }
   .tp-filter label { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--text-secondary); }
   .tp-filter input {

@@ -75,6 +75,8 @@ const label = {
     {!latest && v.newer && <p class="ed-newer"><a href={v.latestHref}>{label.latest}</a></p>}
   </header>
 
+  {latest && <FollowedTopics locale={locale} />}
+
   <ol class="ed-stories">
     {v.stories.map((s, i) => (
       <li class:list={['ed-story', s.image && 'has-image']} data-testid="edition-story">
@@ -130,8 +132,6 @@ const label = {
     </section>
   )}
   <EditionPeople date={v.date} locale={locale} latest={latest} />
-
-  {latest && <FollowedTopics locale={locale} />}
 
   {dates.length > 0 && (
     <section class="ed-next" aria-labelledby="ed-next-h" data-testid="edition-next">

@@ -15,6 +15,7 @@ export function loadTopicRows(locale: 'en' | 'es', basePath: string, now = Date.
       ...(t.icon ? { icon: t.icon } : {}),
       href: `${basePath}${locale === 'es' ? 'es/' : ''}${t.slug}/`,
       domain: t.domain ?? 'tracker',
+      ...(t.region ? { region: t.region } : {}),
       ...(headline ? { headline } : {}),
       updated: (h.lastUpdated ?? t.startDate).slice(0, 10),
       state: topicState(t, today),

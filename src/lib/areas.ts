@@ -5,20 +5,23 @@
  * edition, the list of topics and the map all know. Pure, but for the choices
  * of before 2026-12-25, which had a key of their own.
  */
-import { DomainSchema, RegionSchema } from './tracker-config';
 import { followAll, loadFollows } from './follows';
+
+/** The order of the chips. Written here because the home page asks for this file and not for the schema's library; a test compares them. */
+export const FIELDS: readonly string[] = ['conflict', 'security', 'governance', 'disaster', 'human-rights', 'science', 'space', 'economy', 'culture', 'history'];
+export const REGIONS: readonly string[] = ['north-america', 'central-america', 'south-america', 'europe', 'central-europe', 'middle-east', 'africa', 'central-asia', 'south-asia', 'east-asia', 'southeast-asia', 'oceania', 'global'];
 
 export type AreaKind = 'domain' | 'region';
 export interface Area { kind: AreaKind; value: string; slugs: string[] }
 /** What an area needs to know of a topic. `open`: somebody still follows the story; a closed one brings no news. */
 export interface AreaTopic { slug: string; domain?: string; region?: string; open: boolean }
 
-/** Every area with an open topic, in the order of the schema. */
+/** Every area with an open topic, in the order of the lists above. */
 export function areasOf(topics: readonly AreaTopic[]): Area[] {
   const of = (kind: AreaKind, values: readonly string[]): Area[] => values
     .map((value) => ({ kind, value, slugs: topics.filter((t) => t.open && t[kind] === value).map((t) => t.slug) }))
     .filter((a) => a.slugs.length > 0);
-  return [...of('domain', DomainSchema.options), ...of('region', RegionSchema.options)];
+  return [...of('domain', FIELDS), ...of('region', REGIONS)];
 }
 
 /** An area is chosen while all its topics are followed. */
