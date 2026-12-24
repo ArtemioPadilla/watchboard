@@ -21,6 +21,7 @@ import Footer from './Footer.astro';
 import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
 import KeyActors from './KeyActors.astro';
+import PublishedAt from './PublishedAt.astro';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import SearchFacets from './SearchFacets.astro';
 import ShareButton from './ShareButton.astro';
@@ -34,6 +35,7 @@ import { eventPermalink } from '../../lib/event-slug';
 import { citation, claimKind, dateNote, EVENT_TEXT, longDay, otherOutlets, placeView, shortDay, sourceNote, sourceWord, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
 import { glossarist } from '../../lib/glossary';
 import { jsonLd } from '../../lib/json-ld';
+import { firstPublished } from '../../lib/published-at';
 import { eventPageMedia } from '../../lib/media-utils';
 import { eventOgImageUrl } from '../../lib/og-event-policy';
 import { entityPath, hasEntityPage } from '../../lib/ontology/entity-path';
@@ -244,6 +246,7 @@ const pageDescription = eventMetaDescription(event.detail);
 
           <div class="event-meta">
             <time datetime={event.resolvedDate} class="event-date">{longDay(event.resolvedDate, locale)}</time>
+            <PublishedAt at={firstPublished(event.sources, event.resolvedDate)} day={event.resolvedDate} locale={locale} />
             <span class="meta-separator" aria-hidden="true">|</span>
             <a class="event-tracker" href={dashboardUrl}>{topic}</a>
             <ShareButton url={pageUrl} title={event.title} locale={locale} />

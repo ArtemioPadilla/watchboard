@@ -1070,6 +1070,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
 
+      - name: When each source came out
+        # The feed item's or the page's own time, never the agent's
+        # (scripts/settle-published.ts); a new event without a day goes out
+        # when its own source names it. After the pull: the light scan's log
+        # holds the time of most feed items.
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: npx tsx scripts/settle-published.ts --base HEAD --tracker "$TRACKER" --candidates /tmp/hourly-candidates.json --budget-seconds 45
+
       - name: Lint new events
         # The checks Zod cannot make (AI-03 / AI-05, scripts/lint-new-events.ts):
         # a source above the fixed tier table, the article URL as thumbnail,

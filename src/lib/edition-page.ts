@@ -9,6 +9,7 @@ import { loadEditions } from './edition-node';
 import { editionView, type EditionLocale, type EditionView, type EventInfo, type TrackerInfo } from './edition-view';
 import { eventLink, hasSpanishPage } from './event-link';
 import { firstLargeThumbnail } from './media-utils';
+import { firstPublished } from './published-at';
 import { flattenTimelineEvents } from './timeline-utils';
 import { storylinePath } from './storylines';
 import { storylineOf } from './storylines-node';
@@ -31,7 +32,8 @@ export function editionEvent(tracker: string, id: string): EventInfo | null {
     if (config) {
       for (const ev of flattenTimelineEvents(loadTrackerData(tracker, config.eraLabel).timeline)) {
         const picture = firstLargeThumbnail(ev.media, { width: 960 });
-        own.set(ev.id, { day: ev.resolvedDate, ...(hasSpanishPage({ tracker, id: ev.id, day: ev.resolvedDate }) ? { es: true as const } : {}), ...(picture?.thumbnail ? { image: { src: picture.thumbnail, ...(picture.source ? { credit: picture.source } : {}) } } : {}) });
+        const published = firstPublished(ev.sources, ev.resolvedDate);
+        own.set(ev.id, { day: ev.resolvedDate, ...(published ? { published } : {}), ...(hasSpanishPage({ tracker, id: ev.id, day: ev.resolvedDate }) ? { es: true as const } : {}), ...(picture?.thumbnail ? { image: { src: picture.thumbnail, ...(picture.source ? { credit: picture.source } : {}) } } : {}) });
       }
     }
     events.set(tracker, own);
@@ -49,7 +51,7 @@ export function editionTracker(slug: string, locale: EditionLocale): TrackerInfo
  * of every topic in the two weeks ahead (plan 4.2). An older edition keeps its
  * own, as they were that day.
  */
-export function editionDatesOf(view: EditionView, locale: EditionLocale, basePath: string, latest: boolean): { rows: DateRow[]; shown: number } {
+export function editionDatesOf(view: EditionView, locale: EditionLocale, basePath: string, latest: boolean): DateRow[] {
   const today = latest ? new Date().toISOString().slice(0, 10) : view.date;
   const ahead = !latest ? [] : loadAllTrackers().filter((t) => t.status === 'active').flatMap((t) =>
     datesAhead(loadUpcoming(t.slug), today, EDITION_DATES_DAYS).map((r) => {

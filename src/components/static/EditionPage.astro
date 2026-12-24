@@ -7,6 +7,7 @@ import type { EditionView, EditionLocale } from '../../lib/edition-view';
 import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
 import { newsletterPath } from '../../lib/newsletter';
 import { editionDatesOf } from '../../lib/edition-page';
+import { EDITION_DATES_SHOWN } from '../../lib/upcoming';
 import { glossarist } from '../../lib/glossary';
 import DateList from './DateList.astro';
 import FollowButton from './FollowButton.astro';
@@ -14,6 +15,7 @@ import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
 import NewsletterSignup from './NewsletterSignup.astro';
 import FollowedTopics from './FollowedTopics.astro';
+import PublishedAt from './PublishedAt.astro';
 import VideoPlayer from './VideoPlayer.astro';
 import { VIDEO_TEXT, videosOfEdition } from '../../lib/site-videos';
 import { loadSiteVideos } from '../../lib/site-videos-node';
@@ -94,7 +96,7 @@ const label = {
           {s.sources.map((x) => (
             <span class="ed-source"><a href={x.url} rel="noopener noreferrer" target="_blank">{x.name}</a> <span class={`ed-tier t${x.tier}`}>{label.tier} {x.tier}</span></span>
           ))}
-          <span class="ed-outlets">{s.outlets}</span>
+          <span class="ed-outlets">{s.outlets}<PublishedAt at={s.published} day={s.day} locale={locale} before=" · " /></span>
         </p>
         <p class="ed-more">
           <a href={s.tracker.href}>{label.context}: {s.tracker.name}</a>
@@ -116,10 +118,10 @@ const label = {
 
   {latest && <FollowedTopics locale={locale} />}
 
-  {dates.rows.length > 0 && (
+  {dates.length > 0 && (
     <section class="ed-next" aria-labelledby="ed-next-h" data-testid="edition-next">
       <h2 id="ed-next-h">{label.next}</h2>
-      <DateList rows={dates.rows} shown={dates.shown} locale={locale} />
+      <DateList rows={dates} shown={EDITION_DATES_SHOWN} locale={locale} />
     </section>
   )}
 

@@ -37,6 +37,12 @@ export const SourceSchema = z.object({
   tier: TierSchema,
   url: HttpUrlSchema.optional(), // TODO: make required once existing data is backfilled
   pole: PoleSchema.optional(),
+  /**
+   * When the source itself was published, to the minute, from its feed or its
+   * page (scripts/settle-published.ts; never from a model). A value that is
+   * not a time is no value: it must not cost the event.
+   */
+  publishedAt: z.iso.datetime({ offset: true }).optional().catch(undefined),
 });
 
 // ── KPI items ──

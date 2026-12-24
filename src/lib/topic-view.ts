@@ -23,6 +23,7 @@ import { figureSource } from './figure-source';
 import { dataDate as dayLabel, isStaleKpi, type Temporal } from './kpi-freshness';
 import { selectLatestEvents } from './latest-events';
 import { outletName } from './outlet-name';
+import { firstPublished } from './published-at';
 
 /** The blocks of the page; page-frame.ts has the order each kind of topic shows them in. */
 export const TOPIC_SECTIONS = ['latest', 'video', 'upcoming', 'storylines', 'map', 'figures', 'timeline', 'casualties', 'economic', 'claims', 'political', 'military'] as const;
@@ -157,6 +158,8 @@ export interface LatestRow {
   publisher?: string;
   sources: Pick<Source, 'name' | 'url' | 'tier'>[];
   unverified: boolean;
+  /** When its first source came out (published-at.ts). */
+  published?: string;
 }
 
 function publisherOf(all: LatestRow['sources']): string | undefined {
@@ -204,6 +207,7 @@ export function latestRows(events: readonly FlatEvent[], o: { slug: string; loca
     publisher: publisherOf(e.sources),
     sources: e.sources,
     unverified: e.status === 'unverified',
+    ...(firstPublished(e.sources, e.resolvedDate) ? { published: firstPublished(e.sources, e.resolvedDate) } : {}),
   }));
 }
 

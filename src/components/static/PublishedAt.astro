@@ -1,0 +1,14 @@
+---
+/** "published 14:10 UTC", in the reader's own time once the page runs; nothing after 48 hours (published-at.ts). */
+import type { Locale } from '../../i18n/translations';
+import { isRecent, publishedLabel } from '../../lib/published-at';
+
+interface Props { at?: string; day: string; locale: Locale; /** Written before it, inside what is hidden with it. */ before?: string }
+const { at, day, locale, before = '' } = Astro.props;
+---
+{at && isRecent(at, new Date()) && <span lang={locale}>{before}<time datetime={at} data-published={day}>{publishedLabel(at, day, locale, 'UTC')}</time></span>}
+
+<script>
+  import { installPublished } from '../../lib/published-at';
+  installPublished(document);
+</script>

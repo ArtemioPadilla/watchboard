@@ -35,7 +35,7 @@ import TopicFigures from '../../src/components/static/TopicFigures.astro';
 vi.mock('../../src/lib/upcoming-node', () => {
   const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
   const sources = [{ name: 'Reuters', url: 'https://www.reuters.com/x', tier: 2 }];
-  return { loadUpcoming: () => [
+  return { loadUpcoming: (slug: string) => slug === 'egypt' ? [] : [
     { id: 'talks', date: day(4), title: 'Talks resume in Geneva', titleEs: 'Se reanudan las pláticas en Ginebra', tentative: true, sources },
     { id: 'gone', date: day(-1), title: 'A day that is over', sources },
   ] };
@@ -150,6 +150,13 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect(body.split(text(meta.heroHeadline).slice(0, 60)).length - 1).toBe(1);
     });
   }
+
+  it('an open topic without dates says it has none', async () => {
+    const page = async (slug: string) => clean(await container.renderToString(EsPage, { props: { config: loadTrackerConfig(slug) }, params: { tracker: slug }, request: new Request(`${SITE}/es/${slug}/`) }));
+    const egypt = await page('egypt');
+    expect(/id="sec-upcoming"[\s\S]*?<\/section>/.exec(egypt)![0]).toContain('No tenemos fechas confirmadas');
+    expect(egypt).toContain('href="#sec-upcoming"');
+  }, 60_000);
 
   it('lists the typed related trackers with their relation, in the page locale (ON-02)', () => {
     const heading = { en: 'Related topics', es: 'Temas relacionados', fr: 'Sujets liés', pt: 'Temas relacionados' };

@@ -181,8 +181,21 @@ export interface PageMeta {
   description?: string;
   image?: string;
   publishedAt?: string;
+  /** The same, only when the page gives an hour and a zone: a bare day read as midnight is not a time. */
+  publishedTime?: string;
   siteName?: string;
   canonical?: string;
+}
+
+/**
+ * A publication time as its publisher wrote it, in UTC: only with an hour and
+ * a zone, and not midnight sharp, which is how a page writes a day.
+ */
+export function exactTime(raw: string | undefined): string | undefined {
+  const v = (raw ?? '').trim();
+  const zoned = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i.test(v) || /^\w{3}, \d{1,2} \w{3} \d{4} \d{2}:\d{2}(?::\d{2})? (?:GMT|UTC|[+-]\d{4})$/i.test(v);
+  if (!zoned || /[T ]00:00(?::00(?:\.0+)?)?(?=Z|[+-]|\s)/i.test(v) || !Number.isFinite(Date.parse(v))) return undefined;
+  return new Date(Date.parse(v)).toISOString().replace(/\.\d{3}Z$/, 'Z');
 }
 
 /** og:/twitter:/article: meta tags, <title>, canonical link and JSON-LD datePublished. */
@@ -207,10 +220,14 @@ export function extractMeta(html: string, pageUrl: string): PageMeta {
       /* not a URL */
     }
   }
-  const published =
-    meta['article:published_time'] ?? meta['og:article:published_time'] ?? meta.datepublished ?? meta['date'] ?? meta['pubdate'] ??
-    html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1];
+  const stamps = [
+    meta['article:published_time'], meta['og:article:published_time'], meta.datepublished, meta['date'], meta['pubdate'],
+    html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1],
+  ].filter((v) => v !== undefined);
+  const [published] = stamps;
   if (published && Number.isFinite(Date.parse(published))) out.publishedAt = new Date(Date.parse(published)).toISOString();
+  const time = stamps.map(exactTime).find(Boolean);
+  if (time) out.publishedTime = time;
   if (meta['og:site_name']) out.siteName = cleanText(meta['og:site_name']);
   const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0];
   if (canonical) {

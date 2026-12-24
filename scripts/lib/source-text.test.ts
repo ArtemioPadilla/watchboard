@@ -93,6 +93,7 @@ describe('web pages', () => {
       description: 'Demonstrators clashed with police, injuring 29 officers.',
       image: 'https://www.scmp.com/img/protest.jpg?w=1200&h=630',
       publishedAt: '2026-12-19T22:07:00.000Z',
+      publishedTime: '2026-12-19T22:07:00Z',
       siteName: 'SCMP',
       canonical: 'https://www.scmp.com/news/article/3378731',
     });

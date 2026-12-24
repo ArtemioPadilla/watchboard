@@ -1490,6 +1490,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: npx tsx scripts/validate-tracker-data.ts --dates
+      - name: When each source came out
+        # `publishedAt` on the sources of the last days' events: from the feeds
+        # the light scan read (pulled above), else from the page or post, never
+        # from the agent (scripts/settle-published.ts, no model). A new event
+        # without a day goes out when its own source names it.
+        continue-on-error: true
+        timeout-minutes: 4
+        run: npx tsx scripts/settle-published.ts --base HEAD --budget-seconds 150
 
       - name: Lint new events
         id: lint_events
