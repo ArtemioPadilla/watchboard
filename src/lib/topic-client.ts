@@ -181,12 +181,16 @@ export function installTopicPage(doc: Document, win: Window): void {
   // The bar has them in the order of the page.
   const sections = [...links.keys()].map((id) => doc.getElementById(id)).filter((e): e is HTMLElement => !!e);
   let shown: string | null = null;
+  /** The address while in that section. */
+  let named = '';
   let queued = false;
   const mark = () => {
     queued = false;
     const id = sectionInView(sections.map((e) => ({ id: e.id, top: e.getBoundingClientRect().top })), bar.offsetHeight + win.innerHeight * 0.25);
-    if (id === shown) return;
-    if (leftBehind(win.location.hash, shown, id)) win.history.replaceState(win.history.state, '', win.location.pathname + win.location.search);
+    if (id === shown) { named = win.location.hash; return; }
+    // Not one just pressed: its own scroll has not begun.
+    if (win.location.hash === named && leftBehind(named, shown, id)) win.history.replaceState(win.history.state, '', win.location.pathname + win.location.search);
+    named = win.location.hash;
     if (shown) links.get(shown)?.removeAttribute('aria-current');
     shown = id;
     const link = id ? links.get(id) : undefined;

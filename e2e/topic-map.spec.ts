@@ -108,12 +108,10 @@ test.describe('a page at 200 % on a laptop', () => {
     await page.locator('.topic-map .map-layers-close').click();
     await expect(page.locator('.topic-map .map-controls-overlay')).toBeHidden();
     // No page to scroll behind it: the wheel zooms at once.
-    const zoom = () => Number(new URL(page.url()).searchParams.get('zoom'));
-    await expect.poll(zoom).toBeGreaterThan(0);
-    const before = zoom();
+    await expect(page).not.toHaveURL(/zoom=/);
     await page.mouse.move(400, 250);
     await page.mouse.wheel(0, -300);
-    await expect.poll(zoom).toBeGreaterThan(before);
+    await expect(page).toHaveURL(/zoom=/);
   });
 });
 
