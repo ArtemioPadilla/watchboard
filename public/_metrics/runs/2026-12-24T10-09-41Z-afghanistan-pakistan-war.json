@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T10:09:41Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "afghanistan-pakistan-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/24/los-talibanes-paquistanies-ttp-se-desvinculan-del-atentado-con-17-muertos-en-pakistan/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
