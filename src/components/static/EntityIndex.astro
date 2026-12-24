@@ -17,7 +17,6 @@ import {
 } from '../../lib/ontology/entity-pages';
 import { getEntityPages } from '../../lib/ontology/entity-pages-node';
 import { pageGraph } from '../../lib/ontology/page-graph';
-import { searchable } from '../../lib/topics-page';
 import { entityPath } from '../../lib/ontology/entity-path';
 
 interface Props {
@@ -48,7 +47,7 @@ const groups: Array<{ kind: string; pages: EntityPage[] }> = kinds.map((kind) =>
 const FIRST = 8;
 /** What the filter looks in: the name, in both languages, and its short other names (AMLO, OTAN). */
 const { catalog } = pageGraph();
-const names = (p: EntityPage): string => searchable([...new Set([entityLabel(p.labels, locale), p.labels.en, ...Object.values(catalog.get(p.id)?.aliases ?? {}).flat().filter((a) => a.length <= 24)])].join(' '));
+const names = (p: EntityPage): string => [...new Set([entityLabel(p.labels, locale), p.labels.en, ...Object.values(catalog.get(p.id)?.aliases ?? {}).flat().filter((a) => a.length <= 24)])].join(' ');
 const thresholds = { minFacts: ENTITY_PAGE_MIN_FACTS, minTrackers: ENTITY_PAGE_MIN_TRACKERS };
 ---
 <BaseLayout title={t('entity.indexTitle', loc)} description={tf('entity.indexDescription', loc, thresholds)} locale={locale}>

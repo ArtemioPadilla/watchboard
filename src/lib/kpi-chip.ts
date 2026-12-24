@@ -8,6 +8,9 @@
  * tooltip and its screen-reader text.
  */
 
+import type { Locale } from '../i18n/translations';
+import { dataDate } from './kpi-freshness';
+
 /** Longest figure a chip shows; the whole value is in the tooltip. */
 export const KPI_CHIP_VALUE_MAX = 14;
 
@@ -30,6 +33,16 @@ export function kpiChipValue(value: string, max = KPI_CHIP_VALUE_MAX): string {
   const space = cut.lastIndexOf(' ');
   v = space > max / 2 ? cut.slice(0, space) : cut;
   return `${v.replace(/[\s,;:-]+$/, '')}…`;
+}
+
+/** Days after which a chip shows its date beside the figure, not only in the tooltip: Bab el-Mandeb's 27 ships were of September. */
+export const KPI_CHIP_DATED_DAYS = 30;
+
+/** "Sep 24" beside a figure that may have moved since; undefined for a fresh one, a closed fact or a day count. */
+export function kpiChipDate(k: KpiChipInput & { static?: boolean; dayCounter?: unknown }, now: Date, locale: Locale): string | undefined {
+  const at = Date.parse(k.lastUpdated ?? '');
+  if (k.static || k.dayCounter || Number.isNaN(at) || (now.getTime() - at) / 86_400_000 <= KPI_CHIP_DATED_DAYS) return undefined;
+  return dataDate(k.lastUpdated, locale) ?? undefined;
 }
 
 /** The tooltip: label, the whole value, the change and the as-of date. */

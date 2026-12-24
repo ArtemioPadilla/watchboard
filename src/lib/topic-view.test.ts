@@ -120,7 +120,7 @@ describe('figureViews', () => {
     expect(view({ value: 'Ceasefire in force since 10 October, violated daily' }).size).toBe('s');
   });
   it('writes the change from its parts when nobody wrote it', () => {
-    expect(view({ deltaDetail: { value: 1200, direction: 'up', period: '24 h' } })).toMatchObject({ change: '+1,200 / 24 h' });
+    expect(view({ deltaDetail: { value: 1200, direction: 'up', period: '24 h' } })).toMatchObject({ change: '+1,200, 24 h' });
     expect(view({ deltaDetail: { value: 0, direction: 'flat', period: '24 h' } }).change).toBeUndefined();
     expect(view({ delta: '+3 today', deltaDetail: { value: 1, direction: 'up', period: 'x' } }).change).toBe('+3 today');
   });
@@ -140,7 +140,7 @@ describe('figureViews', () => {
     expect(es({ value: 'Blockade reinstated', delta: '-2% from the peak' })).toMatchObject({ label: 'Cerco', valueLang: 'en', changeLang: 'en' });
     expect(es({ label: 'Zzyzx', contested: true, contestNote: 'Both sides differ' })).toMatchObject({ labelLang: 'en', note: { text: 'Both sides differ', lang: 'en' } });
     const plain = es({ value: '1,299 ha', deltaDetail: { value: 1200, direction: 'up', period: '24 h' } });
-    expect(plain.change).toBe('+1,200 / 24 h');
+    expect(plain.change).toBe('+1,200, 24 h');
     for (const k of ['labelLang', 'valueLang', 'changeLang']) expect(plain).not.toHaveProperty(k);
     expect(view({ value: 'Blockade reinstated' })).not.toHaveProperty('valueLang');
   });

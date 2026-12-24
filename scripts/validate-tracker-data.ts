@@ -558,7 +558,6 @@ async function main() {
         st.kind === 'former' && st.period.value.type === 'item' ? [`${id}: ${st.period.value.label} holds that office since ${st.period.validFrom}`] : []));
     issues.push(...who.issues);
     warnings.push(...who.warnings);
-  if (!syntaxOnly && !datesOnly) {
     const found = figureIssues(corpus as Corpus, loadFigures(process.cwd()));
     const at = (ref: string) => { const [tracker, file, id] = ref.split('/'); return { tracker, file: `trackers/${tracker}/data/${file}.json`, id }; };
     for (const e of found.errors) { const { id, ...where } = at(e.ref); issues.push({ ...where, kind: 'figure', field: id, message: e.message }); }

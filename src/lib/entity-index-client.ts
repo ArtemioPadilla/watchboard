@@ -4,7 +4,7 @@
  * and folds the rest; a filter looks in both and opens what it finds. The list
  * is complete without it.
  */
-import { rowMatches } from './topics-page';
+import { score } from './match';
 
 export function installEntityFilter(doc: Document): void {
   const box = doc.querySelector<HTMLElement>('[data-entity-filter]');
@@ -22,7 +22,7 @@ export function installEntityFilter(doc: Document): void {
     for (const g of groups) {
       let here = 0;
       for (const li of g.querySelectorAll<HTMLElement>('[data-name]')) {
-        li.hidden = !!query && !rowMatches(li.dataset.name ?? '', query);
+        li.hidden = !!query && !score({ names: [li.dataset.name ?? ''] }, query);
         if (!li.hidden) here += 1;
       }
       const rest = g.querySelector('details');

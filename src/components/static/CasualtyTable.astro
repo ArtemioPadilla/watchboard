@@ -10,7 +10,8 @@ import { tierClass } from '../../lib/tier-utils';
 import { t, type Locale } from '../../i18n/translations';
 import { dataDate, isOldRow } from '../../lib/kpi-freshness';
 import { localText, localValue } from '../../lib/local-text';
-import { fold, NOTE_LEAD, SECTION_ANCHOR, sectionName, splitLead, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
+import { splitFigures, splitInjured } from '../../lib/figures';
+import { NOTE_LEAD, rowGroups, SECTION_ANCHOR, sectionName, splitLead, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
 interface Props {
   casualties: CasualtyRow[];
@@ -26,12 +27,22 @@ interface Props {
 const { casualties, locale = 'en', title = sectionName('casualties', [], locale), english = false, live = false } = Astro.props;
 const now = new Date();
 const w = TOPIC_TEXT[locale];
-const { first, rest } = fold(casualties.map((c) => ({
+/** A row that counts people driven out, arrested or missing has no dead to state: "0" would be a claim. */
+const NOT_A_TOLL = /\b(?:displac|refugee|evacuat|arrest|detain|deport|migra|identified)/i;
+const dead = (c: CasualtyRow) => (/^(?:0|n\/a|none)$/i.test(c.killed.trim()) && NOT_A_TOLL.test(c.category) ? '—' : c.killed);
+const said = (rows: CasualtyRow[]) => rows.map((c) => ({
   ...c,
-  who: localText(c.category, locale, english), dead: localValue(String(c.killed), locale), hurt: localValue(String(c.injured), locale),
+  hurtCell: splitInjured(c.injured),
+})).map((c) => ({
+  ...c,
+  who: localText(c.category, locale, english), dead: localValue(dead(c), locale), hurt: localValue(/^n\/a$/i.test(c.hurtCell.injured) ? '—' : c.hurtCell.injured, locale),
+  // What stood under "Injured" and is no injury (displaced, missing, cases) reads first in the note.
+  also: c.hurtCell.other ? localValue(c.hurtCell.other, locale) : undefined,
   // The first sentences of a note are cut after it is translated.
   about: c.note ? localText(c.note, locale, english) : undefined,
-})), VISIBLE_ROWS.casualties);
+}));
+const split = splitFigures(casualties, (c) => c.category, now, live);
+const groups = rowGroups({ current: said(split.current), earlier: said(split.earlier) }, VISIBLE_ROWS.casualties, w);
 const col = {
   category: t('casualties.category', locale), killed: t('casualties.killed', locale), injured: t('casualties.injured', locale),
   date: t('casualties.date', locale), source: t('casualties.source', locale),
@@ -42,7 +53,7 @@ const doubt = (c: string) => w.doubt[(c in w.doubt ? c : 'yes') as keyof typeof 
 ---
 <section class="topic-section" id={SECTION_ANCHOR.casualties}>
   <h2 lang={title.lang}>{title.label}</h2>
-  {[first, rest].filter((g) => g.length > 0).map((group, i) => {
+  {groups.map(({ rows, summary }) => {
     const table = (
       <table class="cas-table" role="table">
         <caption class="sr-only">{t('casualties.caption', locale)}</caption>
@@ -50,7 +61,7 @@ const doubt = (c: string) => w.doubt[(c in w.doubt ? c : 'yes') as keyof typeof 
           <tr role="row"><th role="columnheader" scope="col">{col.category}</th><th role="columnheader" scope="col">{col.killed}</th><th role="columnheader" scope="col">{col.injured}</th><th role="columnheader" scope="col">{col.date}</th><th role="columnheader" scope="col">{col.source}</th></tr>
         </thead>
         <tbody role="rowgroup">
-          {group.map((c) => (
+          {rows.map((c) => (
             <Fragment>
               <tr class="cas-row" role="row">
                 <th class="cas-category" role="rowheader" scope="row" lang={c.who.lang}>{c.who.text}</th>
@@ -60,13 +71,13 @@ const doubt = (c: string) => w.doubt[(c in w.doubt ? c : 'yes') as keyof typeof 
                 <td role="cell" class="cas-source"><FigureSource row={c} locale={locale} bare />{' '}<span class={`cas-tier ${tierClass(c.tier)}`}>({c.tier === 'all' ? t('tier.all', locale).toLocaleLowerCase(locale) : `${w.tier} ${c.tier}`})</span>{c.contested !== 'no' && <span class="cas-doubt"> · {doubt(c.contested)}</span>}</td>
               </tr>
               {/* The note has the full width: as a ninth of the row it was one word a line, 700 px tall. */}
-              {c.about && <tr class="cas-note" role="row"><td role="cell" colspan="5"><span lang={c.about.lang}>{note(c.about.text).lead}</span>{note(c.about.text).rest && <details class="topic-more"><summary>{w.readMore}</summary><span lang={c.about.lang}>{note(c.about.text).rest}</span></details>}</td></tr>}
+              {(c.about || c.also) && <tr class="cas-note" role="row"><td role="cell" colspan="5">{c.also && <strong lang={c.also.lang}>{c.also.text.charAt(0).toUpperCase() + c.also.text.slice(1)}{c.about && '. '}</strong>}{c.about && <span lang={c.about.lang}>{note(c.about.text).lead}</span>}{c.about && note(c.about.text).rest && <details class="topic-more"><summary>{w.readMore}</summary><span lang={c.about.lang}>{note(c.about.text).rest}</span></details>}</td></tr>}
             </Fragment>
           ))}
         </tbody>
       </table>
     );
-    return i === 0 ? table : <details class="topic-more"><summary>{w.more(group.length)}</summary>{table}</details>;
+    return summary ? <details class="topic-more"><summary>{summary}</summary>{table}</details> : table;
   })}
 </section>
 

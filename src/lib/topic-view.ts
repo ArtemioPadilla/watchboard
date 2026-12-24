@@ -9,6 +9,7 @@
  *
  * Pure: no I/O. TrackerDashboard.astro and the Topic*.astro blocks draw it.
  */
+import { changeText, type SplitFigures } from './figures';
 import type { KpiItem, Source } from './schemas';
 import { MIN_CHAPTERS } from './chapters';
 import type { NavSection } from './tracker-config';
@@ -45,25 +46,25 @@ const NAMES: Record<Locale, Record<TopicSection, string>> = {
 export const TOPIC_TEXT = {
   en: {
     officesThen: 'Each person with the office they held in this story.',
-    sections: 'Sections of this page', readMore: 'Read the rest', more: (n: number) => `Show ${n} more`, sources: 'Sources',
+    sections: 'Sections of this page', readMore: 'Read the rest', more: (n: number) => `Show ${n} more`, earlier: (n: number) => `Earlier figures (${n})`, sources: 'Sources',
     tier: 'tier', doubt: { yes: 'disputed', heavily: 'heavily disputed', partial: 'partly disputed', evolving: 'still changing' }, unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources', asOf: 'Checked', dataOf: 'Data', source: 'Source', disputed: 'Disputed figure', why: 'Notes', globe: 'Open in 3D', about: 'About this topic',
     fresh: { one: '{n} new to you', many: '{n} new to you', since: 'since {when}', mark: 'New' }, state: { open: 'Ongoing', paused: 'Paused', closed: 'Historical', archived: 'Archived' }, archivedNote: 'This topic is no longer updated.', latestNone: 'Nothing recorded yet.',
   },
   es: {
     officesThen: 'Cada persona, con el cargo que tenía en esta historia.',
-    sections: 'Secciones de esta página', readMore: 'Leer el resto', more: (n: number) => `Ver ${n} más`, sources: 'Fuentes',
+    sections: 'Secciones de esta página', readMore: 'Leer el resto', more: (n: number) => `Ver ${n} más`, earlier: (n: number) => `Cifras anteriores (${n})`, sources: 'Fuentes',
     tier: 'nivel', doubt: { yes: 'en disputa', heavily: 'muy disputada', partial: 'disputada en parte', evolving: 'aún cambia' }, unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes', asOf: 'Revisado', dataOf: 'Dato', source: 'Fuente', disputed: 'Cifra en disputa', why: 'Notas', globe: 'Abrir en 3D', about: 'Acerca de este tema',
     fresh: { one: '{n} nueva para ti', many: '{n} nuevas para ti', since: 'desde {when}', mark: 'Nueva' }, state: { open: 'En curso', paused: 'En pausa', closed: 'Histórico', archived: 'Archivado' }, archivedNote: 'Este tema ya no se actualiza.', latestNone: 'Todavía no hay nada registrado.',
   },
   fr: {
     officesThen: 'Chaque personne, avec la fonction qu’elle occupait dans cette histoire.',
-    sections: 'Sections de cette page', readMore: 'Lire la suite', more: (n: number) => `Afficher ${n} de plus`, sources: 'Sources',
+    sections: 'Sections de cette page', readMore: 'Lire la suite', more: (n: number) => `Afficher ${n} de plus`, earlier: (n: number) => `Chiffres antérieurs (${n})`, sources: 'Sources',
     tier: 'niveau', doubt: { yes: 'contesté', heavily: 'très contesté', partial: 'contesté en partie', evolving: 'évolue encore' }, unverified: 'Non vérifié', unverifiedTitle: 'Événement majeur sans source de niveau 1-2 ni deux sources indépendantes', asOf: 'Vérifié', dataOf: 'Donnée', source: 'Source', disputed: 'Chiffre contesté', why: 'Notes', globe: 'Ouvrir en 3D', about: 'À propos de ce sujet',
     fresh: { one: '{n} nouveauté pour vous', many: '{n} nouveautés pour vous', since: 'depuis {when}', mark: 'Nouveau' }, state: { open: 'En cours', paused: 'En pause', closed: 'Historique', archived: 'Archivé' }, archivedNote: 'Ce sujet n’est plus mis à jour.', latestNone: 'Rien d’enregistré pour l’instant.',
   },
   pt: {
     officesThen: 'Cada pessoa, com o cargo que tinha nesta história.',
-    sections: 'Seções desta página', readMore: 'Ler o resto', more: (n: number) => `Mostrar mais ${n}`, sources: 'Fontes',
+    sections: 'Seções desta página', readMore: 'Ler o resto', more: (n: number) => `Mostrar mais ${n}`, earlier: (n: number) => `Números anteriores (${n})`, sources: 'Fontes',
     tier: 'nível', doubt: { yes: 'contestado', heavily: 'muito contestado', partial: 'contestado em parte', evolving: 'ainda muda' }, unverified: 'Não verificado', unverifiedTitle: 'Evento de alto impacto sem uma fonte de nível 1-2 nem duas fontes independentes', asOf: 'Verificado', dataOf: 'Dado', source: 'Fonte', disputed: 'Número contestado', why: 'Notas', globe: 'Abrir em 3D', about: 'Sobre este tema',
     fresh: { one: '{n} nova para você', many: '{n} novas para você', since: 'desde {when}', mark: 'Nova' }, state: { open: 'Em curso', paused: 'Em pausa', closed: 'Histórico', archived: 'Arquivado' }, archivedNote: 'Este tema não é mais atualizado.', latestNone: 'Ainda não há nada registrado.',
   },
@@ -259,7 +260,7 @@ export function figureViews(kpis: readonly KpiItem[], o: { now: Date; temporal: 
     const d = k.deltaDetail;
     const period = d && d.value !== 0 ? say.value(d.period) : undefined;
     const full: Said = k.delta ? say.value(k.delta)
-      : period ? { ...period, text: `${d!.value > 0 && d!.direction !== 'down' ? '+' : ''}${d!.value.toLocaleString(o.locale === 'es' ? 'es-MX' : o.locale)} / ${period.text}` } : { text: '' };
+      : period ? { ...period, text: changeText({ value: k.value, deltaDetail: { ...d!, period: period.text } }, o.locale === 'es' ? 'es-MX' : o.locale) } : { text: '' };
     const { lead: change, rest: changeRest } = splitLead(full.text, CHANGE_LEAD);
     const changeLang = full.lang;
     const day = k.dayCounter ? null : dataDate(k.source, k.lastUpdated);
@@ -302,4 +303,12 @@ export const NOTE_LEAD = 220;
 /** The first rows, and the rest: never a "show 1 more". */
 export function fold<T>(rows: readonly T[], visible: number): { first: T[]; rest: T[] } {
   return rows.length <= visible + 1 ? { first: [...rows], rest: [] } : { first: rows.slice(0, visible), rest: rows.slice(visible) };
+}
+
+export interface RowGroup<T> { rows: T[]; /** The fold's button; the first rows have none. */ summary?: string }
+
+/** The current rows (first ones, then "Show N more") and, folded on their own, the ones nobody has checked in months (figures.ts). */
+export function rowGroups<T>({ current, earlier }: SplitFigures<T>, visible: number, w: { more: (n: number) => string; earlier: (n: number) => string }): RowGroup<T>[] {
+  const { first, rest } = fold(current, visible);
+  return [{ rows: first }, { rows: rest, summary: w.more(rest.length) }, { rows: earlier, summary: w.earlier(earlier.length) }].filter((g) => g.rows.length > 0);
 }

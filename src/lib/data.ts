@@ -10,6 +10,8 @@
  */
 import { readerDigests } from './digest-text';
 import { withCheckedDay } from './figure-date';
+import { kpisInOrder } from './figures';
+import { topicOpen } from './page-frame';
 import { publishedEcon, publishedPolitical } from './evidence';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -313,7 +315,8 @@ export function loadTrackerData(
     if (enKpis.success) storedKpis = inheritDayCounters(storedKpis, enKpis.data);
   }
   const today = buildNow.toISOString().slice(0, 10);
-  const kpis = withCheckedDay(ownConfig ? deriveKpis(storedKpis, ownConfig, buildNow) : storedKpis, today);
+  // The ones to show first in front: embeds, cards, the globe and the images take the first few.
+  const kpis = withCheckedDay(ownConfig ? kpisInOrder(deriveKpis(storedKpis, ownConfig, buildNow), buildNow, topicOpen(ownConfig, today)) : storedKpis, today);
   const { eras: timeline, englishEventIds, englishEras } = loadTimeline(slug, eraLabel, locale);
   const pointsServed = getServedTrackerData(slug, 'map-points.json', locale);
   const mapPoints = z.array(MapPointSchema).parse(pointsServed.data ?? []);
