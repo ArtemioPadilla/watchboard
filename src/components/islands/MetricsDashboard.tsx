@@ -10,6 +10,8 @@ import {
 } from './metrics/ObservabilityPanels';
 import type { LatencyFile } from '../../lib/latency';
 import { DeciderShadowPanel } from './metrics/DeciderShadowPanel';
+import { FigureSamplePanel } from './metrics/FigureSamplePanel';
+import { isFigureSample, type FigureSampleFile } from '../../lib/figure-sample';
 import { SocialEngagementPanel } from './metrics/SocialEngagementPanel';
 import { TrafficPanel, isTrafficFile } from './metrics/TrafficPanel';
 import { HistoryPanel } from './metrics/HistoryPanel';
@@ -1388,6 +1390,7 @@ function MetricsDashboardInner() {
   const [latency, setLatency] = useState<LatencyFile | null>(null);
   const [audience, setAudience] = useState<AudienceFileLite | null>(null);
   const [quota, setQuota] = useState<QuotaFileLite | null>(null);
+  const [figureSample, setFigureSample] = useState<FigureSampleFile | null>(null);
   const [deciderShadow, setDeciderShadow] = useState<ShadowFile | null>(null);
   const [engagement, setEngagement] = useState<SocialEngagementFile | null>(null);
   const [traffic, setTraffic] = useState<TrafficFile | null>(null);
@@ -1432,6 +1435,7 @@ function MetricsDashboardInner() {
     load<SocialEngagementFile>('social-engagement.json', (v): v is SocialEngagementFile =>
       isObj(v) && Array.isArray(v.rows) && Array.isArray(v.highlights) && isObj(v.followers) && isObj(v.sources) && isObj(v.coverageStart), setEngagement);
     // Website sessions by channel, entry page and depth (scripts/metrics/traffic.ts).
+    load<FigureSampleFile>('figure-sample.json', isFigureSample, setFigureSample);
     load<TrafficFile>('traffic.json', isTrafficFile, setTraffic);
     // Self-heal watchdog record (#651) and the data monitors (#661); each parser
     // returns null for anything that is not its file, and the panel says "no data yet".
@@ -1616,6 +1620,7 @@ function MetricsDashboardInner() {
       <KpiSummaryRow summary={summary} />
 
       {/* Self-heal watchdog and data monitors (#651, #661) */}
+      <FigureSamplePanel data={figureSample} />
       <SelfHealPanel data={selfHeal} hero={heroFreshness} kpi={kpiContradictions} />
 
       {/* Latency SLO per stage (O-01) and audience series (AUD-03) */}
