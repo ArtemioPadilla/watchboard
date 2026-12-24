@@ -99,7 +99,7 @@ describe('applyKpis', () => {
     expect(changes).toEqual([{ tracker: 'israel-watch', kpiId: 'banxico-rate', action: 'updated', before: '6.50%', after: '6.25%', asOf: '2026-11-05' }]);
     const text = readFileSync(join(r, 'trackers/israel-watch/data/kpis.json'), 'utf8');
     const k = JSON.parse(text)[0];
-    expect(k).toMatchObject({ value: '6.25%', source: 'Reuters, Nov 5, 2026', lastUpdated: '2026-11-05T00:00:00Z', trend: 'down', deltaDetail: { value: -0.25, direction: 'down', period: 'since Aug 6, 2026' } });
+    expect(k).toMatchObject({ value: '6.25%', source: 'Reuters, Nov 5, 2026', lastUpdated: '2026-11-05T00:00:00Z', trend: 'down', deltaDetail: { value: -0.25, direction: 'down', period: 'since Nov 5, 2026' } });
     expect(k.delta).toBe('−25 bp (Nov 5, 2026)');
     // The untouched KPI keeps its one-line layout; the file stays ASCII with \u escapes.
     expect(text).toContain('{"id": "other", "label": "Other"');

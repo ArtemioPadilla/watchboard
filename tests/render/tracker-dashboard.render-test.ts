@@ -22,7 +22,7 @@ import { neighbourEvidence, pageGraph, trackerActors, trackerSharedHappenings } 
 import { entityPath, hasEntityPage } from '../../src/lib/ontology/entity-path';
 import { eventLink, spanishPagesOf } from '../../src/lib/event-link';
 import { loadTrackerData } from '../../src/lib/data';
-import { topicName } from '../../src/lib/local-text';
+import { localText, topicName } from '../../src/lib/local-text';
 import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
 import { headlineEvent, latestRows, SECTION_ANCHOR, TOPIC_SECTIONS } from '../../src/lib/topic-view';
 import { FRAME_ORDER } from '../../src/lib/page-frame';
@@ -343,7 +343,9 @@ describe('English fallback text on localized pages carries lang="en"', () => {
       }
       const labels = [...clean(page).matchAll(/<span class="fig-label"( lang="en")?>/g)].map((m) => Boolean(m[1]));
       expect(labels.length).toBe(data.kpis.length);
-      expect(labels.every((l) => l === fb.kpis), locale).toBe(true);
+      // Label by label: one new KPI keeps its English name until it is translated, and the others keep theirs (local-text.ts).
+      const english = data.kpis.filter((k) => locale !== 'en' && localText(k.label, locale, fb.kpis).lang === 'en').length;
+      expect(labels.filter(Boolean).length, locale).toBe(english);
 
       const ids = new Set(fb.eventIds);
       const events = flattenTimelineEvents(data.timeline);
@@ -533,11 +535,36 @@ describe('sections of a file served in English: each text in the page language o
     const CasualtyTable = (await import('../../src/components/static/CasualtyTable.astro')).default;
     const open = clean(await container.renderToString(CasualtyTable, { props: { casualties: [old], locale: 'es', english: true, live: true } }));
     expect(open).toMatch(/<td role="cell" class="row-date old">4 mar 2026<\/td>/);
-    expect(open).toMatch(/<th role="columnheader" scope="col">Fecha<\/th>/);
+    expect(open).toMatch(/<th role="columnheader" scope="col">Revisado<\/th>/);
     expect(clean(await container.renderToString(CasualtyTable, { props: { casualties: [old] } }))).toMatch(/<td role="cell" class="row-date">Mar 4, 2026<\/td>/);
     const EconGrid = (await import('../../src/components/static/EconGrid.astro')).default;
     const econ = [{ id: 'oil', label: 'Brent', value: '$80', change: '+1', direction: 'up', color: 'red', source: 'EIA', lastUpdated: '2026-03-04' }];
     expect(clean(await container.renderToString(EconGrid, { props: { econ, locale: 'es', live: true } }))).toMatch(/<span class="row-date old">al 4 mar 2026<\/span>/);
+  });
+
+  it('on an open topic a figure nobody checked in 90 days is folded as an earlier one (plan 2.2)', async () => {
+    const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
+    const kpi = (id: string, value: string, o = {}) => ({ id, label: id, value, color: 'red', source: 'INEGI', contested: false, lastUpdated: day(1), ...o });
+    const kpis = [kpi('Approval', '40%', { lastUpdated: day(120) }), kpi('Treaty', '1994', { static: true, lastUpdated: day(400) }), kpi('Inflation', '4.68%', { source: 'Wikipedia' })];
+    const figures = async (temporal: string, locale = 'es') => clean(await container.renderToString(TopicFigures, { props: { kpis, title: { label: 'Cifras' }, locale, temporal } }));
+    const open = await figures('live');
+    const [shown, folded] = open.split('<summary>Cifras anteriores (1)</summary>');
+    expect(shown.indexOf('4.68%')).toBeGreaterThan(0);
+    expect(shown.indexOf('4.68%')).toBeLessThan(shown.indexOf('1994'));
+    expect(shown).not.toMatch(/40%/);
+    expect(folded).toMatch(/40%/);
+    expect(open).toMatch(/Wikipedia \(nivel 4\)/);
+    expect(await figures('historical')).not.toMatch(/Cifras anteriores/);
+    for (const [l, t] of [['en', 'Earlier figures'], ['fr', 'Chiffres antérieurs'], ['pt', 'Números anteriores']]) expect(await figures('live', l)).toContain(`${t} (1)`);
+  });
+
+  it('under "injured" stand only people hurt (plan 2.4)', async () => {
+    const row = { id: 'idps', category: 'Internally Displaced Persons', killed: '0', injured: 'N/A (12.1 million displaced)', source: 'IOM', tier: 1, contested: 'no', note: 'Since April 2023.', lastUpdated: new Date().toISOString() };
+    const CasualtyTable = (await import('../../src/components/static/CasualtyTable.astro')).default;
+    const page = clean(await container.renderToString(CasualtyTable, { props: { casualties: [row], live: true } }));
+    expect(page).toMatch(/Injured<\/span><span>—<\/span>/);
+    expect(page).toMatch(/Killed<\/span><span>—<\/span>/);
+    expect(page).toMatch(/<strong>12\.1 million displaced\. <\/strong><span>Since April 2023\./);
   });
 
   it('a closed topic is not called outdated (plan 0.3)', async () => {

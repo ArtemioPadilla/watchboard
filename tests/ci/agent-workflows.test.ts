@@ -176,7 +176,7 @@ describe('nightly update prompt (AI-02)', () => {
     expect(p).toMatch(/STEP 4 — KPIs/);
     expect(p).toMatch(/MANDATORY every run/);
     expect(p).toMatch(/kpisUnverified/);
-    expect(p).toMatch(/at most 80 characters/);
+    expect(p).toMatch(/at most 40 characters/);
   });
 
   it('never tells the model to use the article URL as thumbnail (N2, #417)', () => {

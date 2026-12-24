@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { loadTrackerData } from './data';
 import { loadAllTrackers } from './tracker-registry';
-import { computeDayCount, computeDaysSince } from './day-count';
+import { computeDayCount, computeDaysSince, computeYearsSince } from './day-count';
 import type { Locale } from '../i18n/translations';
 
 const LOCALES: (Locale | undefined)[] = [undefined, 'es', 'fr', 'pt'];
@@ -41,7 +41,9 @@ describe('loadTrackerData day counts (real data)', () => {
           if (!kpi.dayCounter) continue;
           checkedKpis++;
           const from = kpi.dayCounter.from === 'startDate' ? t.startDate : kpi.dayCounter.from;
-          const n = kpi.dayCounter.mode === 'daysSince'
+          const n = kpi.dayCounter.mode === 'yearsSince'
+            ? computeYearsSince(from, now)
+            : kpi.dayCounter.mode === 'daysSince'
             ? computeDaysSince(from, now)
             : computeDayCount(from, now, kpi.dayCounter.from === 'startDate' ? t.endDate : undefined);
           if (n !== null && kpi.value !== n.toLocaleString('en-US')) {

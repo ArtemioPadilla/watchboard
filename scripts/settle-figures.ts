@@ -30,7 +30,7 @@ import { pathToFileURL } from 'node:url';
 import { casualtyTier, figureProblem, sameMeasure, tidyFigure } from '../src/lib/figures';
 import type { CasualtyRow, EconItem, KpiItem } from '../src/lib/schemas';
 import { editRows, type Row } from './lib/rows-file';
-import { FIGURE_FILES, FiguresSchema, jumps, memberValue, newest, parseMember, withFigure, type FigureFile, type SharedFigure } from './lib/shared-figures';
+import { FiguresSchema, jumps, memberValue, newest, parseMember, withFigure, type FigureFile, type SharedFigure } from './lib/shared-figures';
 
 export interface Outcome { ref: string; what: 'restored' | 'left-out' | 'standing' | 'one-per-page' | 'shared'; detail: string }
 

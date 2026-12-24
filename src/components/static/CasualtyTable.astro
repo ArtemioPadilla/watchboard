@@ -67,7 +67,7 @@ const doubt = (c: string) => w.doubt[(c in w.doubt ? c : 'yes') as keyof typeof 
                 <th class="cas-category" role="rowheader" scope="row" lang={c.who.lang}>{c.who.text}</th>
                 <td role="cell" class="cas-num"><span class="cas-label" aria-hidden="true">{col.killed}</span><span lang={c.dead.lang}>{c.dead.text}</span></td>
                 <td role="cell" class="cas-num"><span class="cas-label" aria-hidden="true">{col.injured}</span><span lang={c.hurt.lang}>{c.hurt.text}</span></td>
-                <td role="cell" class:list={['row-date', { old: isOldRow(c.lastUpdated, now, live) }]}>{dataDate(c.lastUpdated, locale) ?? '—'}</td>
+                <td role="cell" class:list={['row-date', { old: isOldRow(c.lastUpdated, now, live && !c.static) }]}>{dataDate(c.lastUpdated, locale) ?? '—'}</td>
                 <td role="cell" class="cas-source"><FigureSource row={c} locale={locale} bare />{' '}<span class={`cas-tier ${tierClass(c.tier)}`}>({c.tier === 'all' ? t('tier.all', locale).toLocaleLowerCase(locale) : `${w.tier} ${c.tier}`})</span>{c.contested !== 'no' && <span class="cas-doubt"> · {doubt(c.contested)}</span>}</td>
               </tr>
               {/* The note has the full width: as a ninth of the row it was one word a line, 700 px tall. */}

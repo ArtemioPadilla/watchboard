@@ -81,6 +81,7 @@ describe('changeText', () => {
   it("has the value's own unit and no ISO date", () => {
     expect(changeText(kpi({ value: '4.00–4.25%', deltaDetail: { value: 0.25, direction: 'up', period: 'since 2026-12-10' } }))).toBe('+0.25 pp since Dec 10, 2026');
     expect(changeText(kpi({ value: '13,759', deltaDetail: { value: 367, direction: 'up', period: 'since Dec 17' } }))).toBe('+367 since Dec 17');
+    expect(changeText(kpi({ value: '19.94 MXN', deltaDetail: { value: 0.27, direction: 'up', period: 'frente a 26 nov 2026' } }), 'es-MX')).toBe('+0.27 frente a 26 nov 2026');
     expect(changeText(kpi({ deltaDetail: { value: 0, direction: 'flat', period: 'x' } }))).toBe('');
   });
 });

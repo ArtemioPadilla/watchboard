@@ -86,6 +86,8 @@ export const tidyValue = (value: string): string => value
  */
 export function tidyFigure<R extends FigureRow>(row: R): R {
   const next: R = { ...row, value: tidyValue(withReaderDates(row.value)), label: withReaderDates(row.label) };
+  // "0" under a figure that did not move says nothing.
+  if (next.delta && /^[+±]?0\s?%?$/.test(next.delta)) delete next.delta;
   if (next.delta) next.delta = withReaderDates(next.delta);
   if (next.change) next.change = withReaderDates(next.change);
   if (next.deltaDetail) {
@@ -171,7 +173,7 @@ export function changeText(kpi: Pick<KpiItem, 'value' | 'deltaDetail'>, numberLo
   const unit = /\(|%/.test(d.period) || Math.abs(d.value) > size ? '' : /\d\s?%/.test(kpi.value) ? ' pp' : scale.length === 1 ? scale : scale ? ` ${scale.toLowerCase()}` : '';
   const amount = `${d.value > 0 && d.direction !== 'down' ? '+' : ''}${d.value.toLocaleString(numberLocale)}${unit}`;
   const period = withReaderDates(d.period);
-  return `${amount}${/^(?:since|vs|from|on|in)\b/i.test(period) ? ' ' : ', '}${period}`;
+  return `${amount}${/^(?:since|vs|from|on|in|desde|frente|depuis|par|au|en|em)\b/i.test(period) ? ' ' : ', '}${period}`;
 }
 
 // ── Human toll ──

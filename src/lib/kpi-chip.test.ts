@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kpiChipDetail, kpiChipValue, KPI_CHIP_VALUE_MAX } from './kpi-chip';
+import { kpiChipDate, kpiChipDetail, kpiChipValue, KPI_CHIP_VALUE_MAX } from './kpi-chip';
 
 describe('kpiChipValue', () => {
   it('keeps the figure before a parenthesis or a dash', () => {
@@ -17,6 +17,14 @@ describe('kpiChipValue', () => {
   it('never returns an empty figure', () => {
     expect(kpiChipValue('(estimate)')).toBe('(estimate)');
   });
+});
+
+it('kpiChipDate says the day of a figure older than a month, never of a closed fact', () => {
+  const now = new Date('2026-12-24T12:00:00Z');
+  const k = { label: 'Bab el-Mandeb Daily Transits', value: '27/day', lastUpdated: '2026-09-24' };
+  expect(kpiChipDate(k, now, 'en')).toBe('Sep 24, 2026');
+  expect(kpiChipDate({ ...k, lastUpdated: '2026-12-20' }, now, 'en')).toBeUndefined();
+  expect(kpiChipDate({ ...k, static: true }, now, 'en')).toBeUndefined();
 });
 
 describe('kpiChipDetail', () => {

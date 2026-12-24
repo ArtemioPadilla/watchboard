@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   computeDayCount,
   computeDaysSince,
+  computeYearsSince,
   deriveDateline,
   deriveKpis,
   deriveMeta,
@@ -127,7 +128,19 @@ describe('deriveMeta', () => {
   });
 });
 
+it('computeYearsSince counts the anniversaries that have passed (India "78", Cuba\'s embargo "63+" in 2026-12)', () => {
+  expect(computeYearsSince('1947-08-15', NOW)).toBe(79);
+  expect(computeYearsSince('1900-12-14', NOW)).toBe(125);
+  expect(computeYearsSince('2027-01-01', NOW)).toBeNull();
+  expect(computeYearsSince('1959', NOW)).toBeNull();
+});
+
 describe('deriveKpis', () => {
+  it('computes the years of a yearsSince KPI', () => {
+    const kpi = { id: 'y', label: 'Years', value: '63+', color: 'red', source: 's', contested: false, dayCounter: { from: '1962-02-03', mode: 'yearsSince' } } as KpiItem;
+    expect(deriveKpis([kpi], { startDate: '1959-01-01' }, NOW)[0].value).toBe('64');
+  });
+
   const kpi = (over: Partial<KpiItem>): KpiItem => ({
     id: 'k', label: 'K', value: '1', color: 'red', source: 's', contested: false, ...over,
   });
