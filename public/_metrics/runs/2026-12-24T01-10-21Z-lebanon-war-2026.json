@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T01:10:21Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.theyeshivaworld.com/news/israel-news/2640780/beirut-crackdown-lebanons-prime-minister-orders-tougher-action-against-hezbollah-rioters.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
