@@ -16,10 +16,12 @@
  * days, nigeria and japan over 60, and nobody looked) — the newest event
  * (daily partitions up to today) against the hero's own dates — `meta.provenance.generatedAt`
  * (when the hero was written) and the latest date the subtitle mentions. A
- * tracker is stale when either is more than `--max-lag` days (7) behind the
+ * tracker is stale when either is more than `--max-lag` days (3) behind the
  * newest event, or when its headline states a count that one of its KPIs,
  * verified after the hero was written, contradicts
- * (check-kpi-contradictions.ts heroContradictions). A hero with no provenance and no dated subtitle is listed as
+ * (check-kpi-contradictions.ts heroContradictions), or when headline and
+ * subtitle give two counts of killed or injured (`ownContradiction`). What
+ * stays behind is rewritten the same night by scripts/settle-heroes.ts. A hero with no provenance and no dated subtitle is listed as
  * undated, not stale.
  *
  * Political: an entry whose role says the person holds an office now
@@ -37,7 +39,7 @@
  * `political_flags`; a step-summary table. Never fails: it is a monitor.
  *
  * Usage:
- *   npx tsx scripts/check-hero-freshness.ts [--now ISO] [--max-lag 7] [--political-days 30] [--out path] [--list file] [--print]
+ *   npx tsx scripts/check-hero-freshness.ts [--now ISO] [--max-lag 3] [--political-days 30] [--out path] [--list file] [--print]
  */
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -48,7 +50,8 @@ import { loadStatementIndex, politicalStatuses } from '../src/lib/ontology/state
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_PATH = 'public/_metrics/hero-freshness.json';
-export const MAX_LAG_DAYS = 7;
+/** A topic with news opens with news: 7 until 2026-12-24, when Brazil opened with a headline 33 days old under "updated 4 h ago". */
+export const MAX_LAG_DAYS = 3;
 export const POLITICAL_DAYS = 30;
 /** A historical tracker is checked while its newest event is younger than this. */
 export const RECENT_EVENT_DAYS = 365;
@@ -135,6 +138,39 @@ interface MetaLike {
   provenance?: { generatedAt?: unknown } | null;
 }
 
+const HARM: Record<string, RegExp> = {
+  killed: /\b(?:kill(?:s|ed|ing)?|dead|deaths?|died|die)\b/i,
+  injured: /\b(?:injur(?:e[sd]?|ing)|wound(?:s|ed|ing)?|hurt)\b/i,
+};
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const COUNT = `(\\d{1,3}(?:,\\d{3})+|\\d+|${WORDS.slice(1).join('|')})`;
+const FEW = '(?:\\s+(?:at|least|about|nearly|more|than|over|another|people|civilians|persons|others)){0,3}';
+
+/** "kill seven, injure at least 88" → { killed: [7], injured: [88] }. */
+export function harmCounts(text: string): Record<string, number[]> {
+  const out: Record<string, number[]> = {};
+  for (const [kind, verb] of Object.entries(HARM)) {
+    const v = verb.source.replace(/^\\b|\\b$/g, '');
+    for (const m of text.matchAll(new RegExp(`\\b${v}${FEW}\\s+${COUNT}\\b|\\b${COUNT}${FEW}\\s+(?:were\\s+)?${v}\\b`, 'gi'))) {
+      const raw = (m[1] ?? m[2]).toLowerCase();
+      const n = WORDS.includes(raw) ? WORDS.indexOf(raw) : Number(raw.replace(/,/g, ''));
+      (out[kind] ??= []).push(n);
+    }
+  }
+  for (const m of text.matchAll(/\b(?:death )?toll\b[^.;]{0,30}?\b(?:to|past|passes|reaches|of|at)\s+(?:at least\s+)?(\d[\d,]*)/gi)) (out.killed ??= []).push(Number(m[1].replace(/,/g, '')));
+  return out;
+}
+
+/** Headline and summary that count the same harm differently: 88 injured above, 71 below, neither with its day (audit h1b 19). */
+export function ownContradiction(headline: string, subtitle: string): string | null {
+  const a = harmCounts(headline);
+  const b = harmCounts(subtitle);
+  for (const kind of Object.keys(HARM)) {
+    if (a[kind]?.length && b[kind]?.length && !a[kind].some((n) => b[kind].includes(n))) return `the headline says ${a[kind].join(', ')} ${kind}; the summary says ${b[kind].join(', ')}`;
+  }
+  return null;
+}
+
 export function heroStatus(slug: string, meta: MetaLike, newestEvent: string | null, today: string, maxLag = MAX_LAG_DAYS): HeroStatus {
   const gen = typeof meta.provenance?.generatedAt === 'string' ? meta.provenance.generatedAt.slice(0, 10) : null;
   const subtitleDate = typeof meta.heroSubtitle === 'string' ? latestMentionedDate(meta.heroSubtitle, today) : null;
@@ -144,6 +180,8 @@ export function heroStatus(slug: string, meta: MetaLike, newestEvent: string | n
   const reasons: string[] = [];
   if (heroLagDays !== null && heroLagDays > maxLag) reasons.push(`hero written ${gen}, ${heroLagDays} days before the newest event (${newestEvent})`);
   if (subtitleLagDays !== null && subtitleLagDays > maxLag) reasons.push(`subtitle's latest date ${subtitleDate} is ${subtitleLagDays} days before the newest event (${newestEvent})`);
+  const own = ownContradiction(String(meta.heroHeadline ?? ''), String(meta.heroSubtitle ?? ''));
+  if (own && newestEvent && days(today, newestEvent) <= RECENT_EVENT_DAYS) reasons.push(own);
   return {
     slug,
     newestEvent,

@@ -138,9 +138,9 @@ export function heroContext(root: string, t: TrackerConfig, stale: boolean, now:
     closed: !!t.endDate && t.endDate < today,
     now: { headline: meta.heroHeadline ?? '', subtitle: meta.heroSubtitle ?? '' },
     events: newestEvents(root, t.slug),
-    figures: rows<{ label: string; value: string; lastUpdated?: string; static?: boolean }>(root, t.slug, 'kpis.json')
+    figures: rows<{ label: string; value: string; source?: string; lastUpdated?: string; static?: boolean }>(root, t.slug, 'kpis.json')
       .filter((k) => k.static || fresh(k.lastUpdated)).slice(0, FIGURES_OFFERED)
-      .map((k) => ({ label: k.label, value: k.value, asOf: (k.lastUpdated ?? '').slice(0, 10) })),
+      .map((k) => ({ label: k.label, value: k.value, source: k.source ?? '', checkedOn: (k.lastUpdated ?? '').slice(0, 10) })),
   };
 }
 
@@ -159,7 +159,7 @@ export function sourcesContext(root: string, t: TrackerConfig, plan: SourcePlan)
 }
 
 /** Change properties of the object a file holds, leaving every other byte as it was. */
-function editObject(text: string, changes: Record<string, unknown>): string {
+export function editObject(text: string, changes: Record<string, unknown>): string {
   const node = parseLocated(text);
   const expected = { ...(JSON.parse(text) as Record<string, unknown>), ...changes };
   const edits: TextEdit[] = [];

@@ -106,6 +106,8 @@ export interface Candidate {
    * pending queue and the candidates file, not in the triage log.
    */
   summary?: string;
+  /** The outlet's own site, as Google News gives it (`<source url>`): where its article is looked up (scripts/lib/find-original.ts). */
+  outletUrl?: string;
   /**
    * The heavy scan's relevance score for one of its own polled items: the
    * light scan's router (keyword-match.ts routeCandidate) run on the title.
@@ -116,6 +118,12 @@ export interface Candidate {
 
 /** Longest feed description kept on a candidate. */
 export const FEED_SUMMARY_MAX = 400;
+
+/** The site a feed item says it comes from (`<source url="https://…">`), as an https origin. */
+export function outletUrl(source: unknown): string | undefined {
+  const url = source && typeof source === 'object' ? (source as Record<string, unknown>)['@_url'] : undefined;
+  try { return typeof url === 'string' ? new URL(url).origin : undefined; } catch { return undefined; }
+}
 
 /** A feed item's description as plain text, or undefined. */
 export function feedSummary(raw: unknown, title?: string): string | undefined {

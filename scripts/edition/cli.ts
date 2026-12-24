@@ -69,7 +69,8 @@ interface StoryContext {
     about?: string;
     wholeEvent: string;
     whereThingsStand?: string;
-    figures: { label: string; value: string; asOf?: string }[];
+    /** `checkedOn`: when we looked. The day a figure is of is in its label or source. */
+    figures: { label: string; value: string; source?: string; checkedOn?: string }[];
     before: { day: string; title: string }[];
     alsoToldAs: string[];
   };
@@ -78,7 +79,7 @@ interface StoryContext {
 function contextOf(s: EditionStory, events: readonly EditionEvent[], names: ReadonlyMap<string, { name: string; description?: string }>): StoryContext {
   const dir = join(ROOT, 'trackers', s.tracker, 'data');
   const meta = readJson<{ heroHeadline?: string; heroSubtitle?: string }>(join(dir, 'meta.json'));
-  const kpis = readJson<{ label?: string; value?: unknown; lastUpdated?: string }[]>(join(dir, 'kpis.json')) ?? [];
+  const kpis = readJson<{ label?: string; value?: unknown; source?: string; lastUpdated?: string }[]>(join(dir, 'kpis.json')) ?? [];
   const own = events.find((e) => e.tracker === s.tracker && e.id === s.eventId);
   const t = names.get(s.tracker);
   return {
@@ -93,7 +94,7 @@ function contextOf(s: EditionStory, events: readonly EditionEvent[], names: Read
       wholeEvent: own?.detail ?? s.text.en,
       ...(meta?.heroHeadline ? { whereThingsStand: [meta.heroHeadline, meta.heroSubtitle].filter(Boolean).join(' ') } : {}),
       figures: kpis.filter((k) => k.label && k.value !== undefined).slice(0, 8)
-        .map((k) => ({ label: String(k.label), value: String(k.value), ...(k.lastUpdated ? { asOf: k.lastUpdated.slice(0, 10) } : {}) })),
+        .map((k) => ({ label: String(k.label), value: String(k.value), ...(k.source ? { source: k.source } : {}), ...(k.lastUpdated ? { checkedOn: k.lastUpdated.slice(0, 10) } : {}) })),
       before: events.filter((e) => e.tracker === s.tracker && e.id !== s.eventId && !e.unverified && e.day <= s.day)
         .sort((a, b) => b.day.localeCompare(a.day)).slice(0, 8).map((e) => ({ day: e.day, title: e.title })),
       alsoToldAs: (s.alsoIn ?? []).flatMap((a) => events.find((e) => e.tracker === a.tracker && e.id === a.eventId)?.title ?? []),

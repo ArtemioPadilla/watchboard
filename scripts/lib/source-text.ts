@@ -59,6 +59,8 @@ export interface SourceRead {
   body?: string;
   /** The article a Bluesky post links, or the page's canonical URL. */
   linkedUrl?: string;
+  /** `url` is an aggregator's link and this is the outlet's own page, found and read. */
+  original?: true;
   /** RSS item description kept by the light scan. */
   feedSummary?: string;
   /** A picture that passed the gate, else null. */
@@ -299,7 +301,8 @@ export function renderSourceRead(r: SourceRead, index: number): string {
   lines.push(`    published: ${dateLabel(r.publishedAt)}`);
   if (r.title) lines.push(`    title: ${clip(r.title, 300)}`);
   if (r.description) lines.push(`    description: ${clip(r.description, 600)}`);
-  if (r.linkedUrl && r.linkedUrl !== r.url) lines.push(`    links to: ${r.linkedUrl}`);
+  if (r.original) lines.push(`    ORIGINAL: ${r.linkedUrl} — the outlet's own page, read below. Cite this address, not the aggregator's.`);
+  else if (r.linkedUrl && r.linkedUrl !== r.url) lines.push(`    links to: ${r.linkedUrl}${r.kind === 'bluesky' ? ' (cite this article rather than the post when the facts come from it)' : ''}`);
   if (r.feedSummary) lines.push(`    feed summary: ${clip(r.feedSummary, 400)}`);
   if (r.body) lines.push(`    text: ${clip(r.body, BODY_MAX)}`);
   if (!r.title && !r.description && !r.body && !r.feedSummary) lines.push('    (no text available)');

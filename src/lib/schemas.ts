@@ -403,7 +403,7 @@ export const EconItemSchema = z.object({
  * Epistemic status of a contested claim. Missing = `contested` (legacy data
  * predates the field and every existing row is, by construction, a dispute).
  */
-export const ClaimStatusSchema = z.enum(['confirmed', 'contested', 'unverifiable', 'retracted']);
+export const ClaimStatusSchema = z.enum(['confirmed', 'contested', 'resolved', 'unsupported', 'unverifiable', 'retracted']);
 export const ClaimSchema = z.object({
   id: z.string(),
   question: z.string(),

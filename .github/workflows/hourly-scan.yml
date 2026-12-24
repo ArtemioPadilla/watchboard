@@ -1015,6 +1015,15 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/ontology/ingest-accept.ts --pipeline hourly-scan --tracker "$TRACKER"
 
+      # An event cites the outlet's page, not the Google News link or the
+      # Bluesky post where its headline was found (no model; needs the triage
+      # log's headlines, pulled by "Read the sources").
+      - name: Cite the original pages
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: npx tsx scripts/settle-original-links.ts --tracker "$TRACKER" --budget 150
+
       # Before the rules below, which read the tiers.
       - name: Settle source tiers
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'

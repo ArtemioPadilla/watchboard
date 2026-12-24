@@ -26,6 +26,7 @@ export interface PoolItem {
   sourceTier?: 1 | 2 | 3;
   timestamp?: string;
   summary?: string;
+  outletUrl?: string;
 }
 
 export interface Corroborator {

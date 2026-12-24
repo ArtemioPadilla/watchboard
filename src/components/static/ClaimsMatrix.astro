@@ -1,7 +1,7 @@
 ---
 /** What is disputed: the question, what each side says and who is cited for it. Each one opens on a press. */
 import type { Claim, ClaimStatus } from '../../lib/schemas';
-import { claimStatusMeta } from '../../lib/claim-status';
+import { claimStanding, claimStatusMeta, openFirst, sideName } from '../../lib/claim-status';
 import { t, type Locale } from '../../i18n/translations';
 import { localText } from '../../lib/local-text';
 import { claimHasSource } from '../../lib/evidence';
@@ -22,7 +22,7 @@ const { claims, locale = 'en', title = sectionName('claims', [], locale), englis
 const say = (text: string) => localText(text, locale, english);
 const w = TOPIC_TEXT[locale];
 const statusLabel = (status: ClaimStatus) => t(`claims.status.${status}`, locale);
-const { first, rest } = fold(claims, VISIBLE_ROWS.claims);
+const { first, rest } = fold(openFirst(claims), VISIBLE_ROWS.claims);
 ---
 <section class="topic-section" id={SECTION_ANCHOR.claims}>
   <h2 lang={title.lang}>{title.label}</h2>
@@ -32,7 +32,9 @@ const { first, rest } = fold(claims, VISIBLE_ROWS.claims);
         {group.map((c) => {
           const st = claimStatusMeta(c);
           const question = say(c.question);
-          const resolution = say(c.resolution);
+          const answer = say(c.resolution);
+          const standing = claimStanding(answer.text);
+          const asOf = c.lastUpdated && st.status === 'contested' ? new Date(c.lastUpdated).toLocaleDateString({ en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' }[locale], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : undefined;
           return (
             <details class="claim-card" data-claim-status={st.status}>
               <summary>
@@ -43,14 +45,14 @@ const { first, rest } = fold(claims, VISIBLE_ROWS.claims);
               </summary>
               <div class="claim-body">
                 <div class="claim-sides">
-                  {[{ side: c.sideA, tag: t('claims.sourceA', locale) }, { side: c.sideB, tag: t('claims.sourceB', locale) }].map(({ side, tag }) => ({ tag, label: say(side.label), text: say(side.text) })).map(({ tag, label, text }) => (
+                  {[{ side: c.sideA, tag: t('claims.sourceA', locale) }, { side: c.sideB, tag: t('claims.sourceB', locale) }].map(({ side, tag }) => ({ tag, label: say(sideName(side.label)), text: say(side.text) })).map(({ tag, label, text }) => (
                     <div>
                       <div class="claim-side-label">{tag}: <span lang={label.lang}>{label.text}</span></div>
                       <div class="claim-side-text" lang={text.lang}>{text.text}</div>
                     </div>
                   ))}
                 </div>
-                <div class="claim-resolution"><strong>{t('claims.resolution', locale)}:</strong> <span lang={resolution.lang}>{resolution.text}</span></div>
+                {standing && <div class="claim-resolution"><strong>{t('claims.resolution', locale)}{asOf && ` (${asOf})`}:</strong> <span lang={answer.lang}>{standing}</span></div>}
                 <div class="claim-sources" data-claim-sourced={claimHasSource(c) ? 'yes' : 'no'}>
                   {claimHasSource(c)
                     ? <Fragment>{t('claims.sources', locale)}: {c.sources!.map((s, j) => <Fragment>{j > 0 && ' · '}<a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a> ({`${w.tier} ${s.tier}`})</Fragment>)}</Fragment>

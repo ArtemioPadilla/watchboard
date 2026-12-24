@@ -15,7 +15,7 @@ import { isDatedCard } from './evidence.js';
 import type { HistoryFailed, HistoryProgress } from './history.js';
 
 /** Opening texts one session rewrites (it reads no web page). */
-export const HEROES_PER_RUN = 8;
+export const HEROES_PER_RUN = 16;
 /** Trackers a day whose rows get sources, one session each. */
 export const SOURCES_PER_RUN = 3;
 /** A subtitle longer than this is no summary; the page opens with it (plan 2.1). */
@@ -112,7 +112,7 @@ export function pickSources(
 
 export interface HeroNeed {
   slug: string;
-  /** check-hero-freshness.ts: more than a week behind its events, or contradicted by a figure. */
+  /** check-hero-freshness.ts: more than three days behind its events, or contradicted by a figure. */
   stale: boolean;
   lagDays: number;
   subtitleLength: number;

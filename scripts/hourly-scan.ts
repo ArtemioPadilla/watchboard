@@ -20,7 +20,7 @@ import {
   loadHeavyDecidedUrls,
   heavyDecisionsPath,
   normalizeCandidate,
-  feedSummary,
+  feedSummary, outletUrl,
   STRONG_PENDING_SCORE,
   STRONG_PENDING_ALERT_HOURS,
   PATHS,
@@ -127,6 +127,7 @@ interface RssItem {
   timestamp: string;
   /** The item's description (scripts/hourly-types.ts feedSummary). */
   summary?: string;
+  outletUrl?: string;
   /** The item's own publication date; null when absent or unparseable. */
   publishedAt?: string | null;
 }
@@ -269,7 +270,8 @@ export function parseRssFeed(xml: string): RssItem[] {
 
       if (title && url) {
         const summary = feedSummary(item.description, title);
-        items.push({ title, url, source, timestamp, publishedAt, ...(summary ? { summary } : {}) });
+        const outlet = outletUrl(item.source);
+        items.push({ title, url, source, timestamp, publishedAt, ...(summary ? { summary } : {}), ...(outlet ? { outletUrl: outlet } : {}) });
       }
     }
     return items;
@@ -602,7 +604,8 @@ async function fetchRssFeeds(
   // a HEAD with the same URL (plus &hl=), so the log said "100 of 100
   // resolved" while every candidate kept an aggregator link, and with the
   // per-tracker searches on `when:1d` it cost ~450 HEAD requests a run.
-  // Real resolution is an owner decision (undocumented batchexecute RPC).
+  // The outlet's own page is looked up in its sitemap, only for the items an
+  // event is written from (scripts/lib/find-original.ts).
   return results;
 }
 
@@ -783,7 +786,7 @@ export async function scan(
     const rssResults = await fetchRssFeeds(rssFeedList, windowStart, sources.rssTracker, onObservation);
     for (const { item, slug } of rssResults) {
       if (!item.title || !item.url) continue;
-      const c = normalizeCandidate(item, slug, 'rss', item.summary ? { summary: item.summary } : {});
+      const c = normalizeCandidate(item, slug, 'rss', { ...(item.summary ? { summary: item.summary } : {}), ...(item.outletUrl ? { outletUrl: item.outletUrl } : {}) });
       candidates.push(c);
     }
   }
@@ -795,7 +798,7 @@ export async function scan(
     for (const { item } of generalResults) {
       if (!item.title || !item.url) continue;
       const matched = matchTrackerByKeywords(item.title, trackerKeywordMap);
-      candidates.push(normalizeCandidate(item, matched, 'rss', item.summary ? { summary: item.summary } : {}));
+      candidates.push(normalizeCandidate(item, matched, 'rss', { ...(item.summary ? { summary: item.summary } : {}), ...(item.outletUrl ? { outletUrl: item.outletUrl } : {}) }));
     }
   }
 

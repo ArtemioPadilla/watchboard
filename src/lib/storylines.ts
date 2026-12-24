@@ -30,6 +30,8 @@ export interface StorylineEvent {
 
 export interface Storyline {
   id: string;
+  /** Earlier addresses that lead to it. */
+  aliases?: string[];
   title: { en: string; es: string };
   intro: { en: string; es: string };
   trackers: string[];

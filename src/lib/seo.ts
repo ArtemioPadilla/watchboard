@@ -436,6 +436,9 @@ export function isNoindexPath(pathname: string, basePath: string, index: SeoInde
   const { path } = splitLocale(pathname, basePath);
   const day = index.briefingEvents ? briefingDay(path) : null;
   if (day) return !briefingIndexable(day, index.briefingEvents?.get(day) ?? 0);
+  // The old address of a storyline that joined another shows that one (threads.ts `aliases`).
+  const [seg, id] = path.split('/').filter(Boolean);
+  if ((seg === 'storylines' || seg === 'hilos') && id && index.storylines) return !index.storylines.has(id);
   return !!trackerForPath(path, index)?.thin;
 }
 
