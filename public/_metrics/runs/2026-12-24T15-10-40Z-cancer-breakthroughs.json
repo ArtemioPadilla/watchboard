@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-24T15:10:40Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cancer-breakthroughs"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPR0EySzJYajZwcnhMZUs0OGdsT3QwWWdOUVpxaloxdWFsalFBbk14OXk2VTFIcWpUUm5hOU1sR2tRQ2tzWlAwLVZrYU1FbjRRemdLRGppMTA3VEVCZGxvYWNYSUV2YzFVZ1I4WEJoam92QVg1ZGJPbU5UUzBpRVFQcmlxdWVIRmdZ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
