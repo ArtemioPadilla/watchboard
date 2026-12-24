@@ -46,7 +46,8 @@ const MapConfigSchema = z.object({
   categories: z.array(MapCategorySchema),
   /** Feed layers from src/lib/live-layers.ts offered on this tracker's map and globe (e.g. 'deepstate-frontline'). */
   liveLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
-  /** Static GeoJSON layers from public/geo/layers/{id}.geojson (e.g. 'submarine-cables'). */
+  /** The map and the globe draw three at most (fixed slots): a fourth would be left out without a word. */
+  staticLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).max(3).optional(),
   staticLayers: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
   /** ISO 3166-1 alpha-2 codes queried against radio-browser.info when this tracker opts into the 'radio-stations' layer. */
   radioCountryCodes: z.array(z.string().regex(/^[A-Z]{2}$/)).optional(),

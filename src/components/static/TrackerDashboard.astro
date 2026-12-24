@@ -66,6 +66,7 @@ import { storylineRow } from '../../lib/storylines';
 import VideoPlayer from './VideoPlayer.astro';
 import { videoOfTopic } from '../../lib/site-videos';
 import { loadSiteVideos } from '../../lib/site-videos-node';
+import { layersWithData } from '../../lib/static-layers-node';
 import { domainName, headlineEvent, latestRows, openingBlock, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
@@ -231,7 +232,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
               {/* The 3D page only where the globe has places to show (globe-offer.ts). */}
               {globeOffered(config, data) && <a href={`${basePath}${slug}/globe/`} class="topic-globe-link">{w.globe}</a>}
             </div>
-            <TopicMap client:visible={{ rootMargin: '300px' }} trackerSlug={slug} dataUrl={dataUrl} locale={locale} categories={categories} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={config.map?.staticLayers} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={profile} isHistorical={!live} endDate={config.endDate} />
+            <TopicMap client:visible={{ rootMargin: '300px' }} trackerSlug={slug} dataUrl={dataUrl} locale={locale} categories={categories} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={layersWithData(config.map?.staticLayers, config.map?.radioCountryCodes)} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={profile} isHistorical={!live} endDate={config.endDate} />
             <DegradedSources client:idle trackerSlug={slug} />
           </section>
         );
