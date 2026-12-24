@@ -238,7 +238,7 @@ Nada de esto detiene las fases 0 a 6.
 | Fuentes detrás de enlaces de Google News (22 de 112 sin leer) | No abrirlos: buscar el mismo hecho en otro medio, como ya hace el escaneo |
 | Borrado automático de ramas y alertas de Dependabot | Activar ambos en los ajustes del repositorio |
 | Llaves gratuitas de ReliefWeb, ACLED, UCDP y EIA | ReliefWeb primero: sirve a víctimas y desastres |
-| Lanzamiento en comunidades (#477) y oferta a medios (#478) | Después de la fase 1, con algo diario que enseñar |
+| Lanzamiento en comunidades (#477) y oferta a medios (#478): pospuestos sin fecha por el dueño (2026-12-24) | Después de la fase 1, con algo diario que enseñar |
 | Credenciales de Instagram, TikTok y YouTube (#234) | Cerrado por ahora; hoy no traen lectores al sitio |
 
 ## 7. Con fecha
