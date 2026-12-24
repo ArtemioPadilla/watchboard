@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-24T19:40:45Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://meduza.io/en/news/2026/12/24/russia-struck-critical-infrastructure-in-ukraine-s-kramatorsk-on-first-day-of-christmas-truce-cutting-power-to-entire-city-local-leader-says",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.kyivpost.com/post/93860",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
