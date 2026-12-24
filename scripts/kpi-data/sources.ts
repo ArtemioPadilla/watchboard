@@ -154,6 +154,10 @@ export function publicUrl(s: SourceSpec, today: string): string {
       return `https://ec.europa.eu/eurostat/databrowser/view/${enc(s.dataset)}/default/table`;
     case 'unhcr':
       return 'https://www.unhcr.org/refugee-statistics/';
+    case 'nyfed-target':
+      return 'https://www.newyorkfed.org/markets/reference-rates/effr';
+    case 'boe-bank-rate':
+      return 'https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate';
     case 'frankfurter':
     case 'usgs-count':
       return sourceUrl(s, today);
