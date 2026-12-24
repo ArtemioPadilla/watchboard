@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T21:25:32Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.az/news/putin-claims-russian-troops-are-nearing-outskirts-of-zaporizhzhia",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
