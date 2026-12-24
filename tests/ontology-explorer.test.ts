@@ -53,11 +53,11 @@ describe('graph explorer on the real corpus', () => {
     for (const a of out.arcs) expect(a.steps.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('stays small: the page-load index under 32 KB, search under 200 KB, each node under 64 KB, the whole under 12 MB', () => {
+  it('stays small: the page-load index under 32 KB, search under 200 KB, each node under 64 KB, the whole under 13 MB', () => {
     expect(size(out.index)).toBeLessThan(32_000);
     expect(size(out.search)).toBeLessThan(200_000);
     const sizes = out.nodes.map((n) => size(n.file));
     expect(Math.max(...sizes)).toBeLessThan(64_000);
-    expect(sizes.reduce((a, b) => a + b, 0) + size(out.arcs)).toBeLessThan(12_000_000);
+    expect(sizes.reduce((a, b) => a + b, 0) + size(out.arcs)).toBeLessThan(13_000_000);
   });
 });

@@ -129,9 +129,9 @@ const MONTH_NUM: Record<string, string> = {
 };
 
 function resolveEventDate(yearField: string): string | null {
-  // "Mon DD, YYYY" → YYYY-MM-DD
+  // "Mon DD, YYYY" → YYYY-MM-DD; of days in a row ("Jun 11–24, 2026"), the first (src/lib/timeline-utils.ts)
   const mdy = yearField.match(
-    /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),?\s+(\d{4})/i,
+    /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})(?:\s*[–-]\s*(?:[A-Z][a-z]{2}\s+)?\d{1,2})?,?\s+(\d{4})/i,
   );
   if (mdy) {
     const mm = MONTH_NUM[mdy[1].toLowerCase()];

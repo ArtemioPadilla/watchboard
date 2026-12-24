@@ -43,6 +43,7 @@ import { pageGraph, trackerActors, trackerSharedHappenings } from '../../lib/ont
 import { pausedSince, pausedNote } from '../../lib/paused-tracker';
 import { globeOffered } from '../../lib/globe-offer';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
+import { withoutRepeats } from '../../lib/latest-events';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
 import { FALLBACK_LANG, fallbackLang, NO_FALLBACK } from '../../lib/fallback-lang';
 import { FRAME_NAMES, FRAME_ORDER, pageFrame, topicOpen, topicTitle } from '../../lib/page-frame';
@@ -161,7 +162,7 @@ const w = TOPIC_TEXT[locale];
 
 /** What a story that ended was; its newest rows then keep the event the headline tells. */
 const story = contents ? topicStory(slug, locale) : undefined;
-const told = story ? undefined : headlineEvent(plain(meta.heroHeadline), flatEvents);
+const told = story ? undefined : headlineEvent(plain(meta.heroHeadline), withoutRepeats(flatEvents));
 const latest = latestRows(flatEvents, { slug, locale, basePath, except: told?.id, english: englishEventIds, spanish: spanishPages });
 const latestTitle = sectionName('latest', [], locale, FRAME_NAMES[frame][locale]).label;
 const profile = resolveMapProfile(config);
