@@ -2,33 +2,29 @@
   {
     "id": "nepal-dead",
     "label": "Muertos (Nepal)",
-    "value": "1,456",
+    "value": "4,568",
     "color": "red",
-    "source": "Nepal Police via nepaldisasterupdatelive, 14 Oct",
+    "source": "NDRRMA via Reuters and Al Jazeera, 24 Dec",
     "contested": true,
-    "lastUpdated": "2026-10-16T17:57:37.000Z",
-    "contestNote": "El cuadro informativo da más de 1,497 en conjunto; el Gabinete del 7 de oct. enumeró 1,455.",
-    "delta": "+451 since 1 Sep (1,003)",
+    "lastUpdated": "2026-12-24T16:20:00Z",
+    "contestNote": "Incluye desaparecidos declarados muertos por ley: 3,915 a principios de diciembre y 541 más, 38 de ellos extranjeros, en los datos más recientes. Se quitaron los nombres repetidos.",
+    "delta": "+3,112 since 14 Oct (1,456)",
     "deltaDetail": {
-      "value": 2,
+      "value": 3112,
       "direction": "up",
-      "period": "since 7 Oct"
+      "period": "since 14 Oct"
     }
   },
   {
     "id": "nepal-missing",
-    "label": "Desaparecidos (Nepal)",
+    "label": "Desaparecidos (Nepal), mediados de octubre",
     "value": "5,132",
     "color": "amber",
     "source": "Nepal Police via nepaldisasterupdatelive, 14 Oct",
     "contested": true,
     "lastUpdated": "2026-10-16T17:57:37.000Z",
-    "contestNote": "El boletín policial del 30 de sept. dio 4,718; las tablas dan 6,145; ~1,000 nombres añadidos por contabilidad.",
-    "deltaDetail": {
-      "value": -153,
-      "direction": "down",
-      "period": "since 4 Oct"
-    }
+    "contestNote": "El último conteo antes de que el gobierno empezara a declarar muertos a los desaparecidos, en diciembre. No se encontró un conteo más reciente.",
+    "static": true
   },
   {
     "id": "nepal-injured",

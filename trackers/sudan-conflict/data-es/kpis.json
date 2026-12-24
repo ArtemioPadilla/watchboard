@@ -24,24 +24,23 @@
   {
     "id": "food-insecure",
     "label": "En inseguridad alimentaria aguda",
-    "value": "19.5 million (28.9M peak projected)",
+    "value": "19.5 million",
     "color": "red",
-    "source": "WFP/FAO/UNICEF Joint Report May 2026",
+    "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
-    "contestNote": "19.5 millones de sudaneses (2 de cada 5) enfrentan inseguridad alimentaria aguda (CIF 3+) a mediados de mayo de 2026, según un informe conjunto de PMA/FAO/UNICEF. De ellos, 5 millones están en hambre de emergencia (CIF 4) y 135,000 en hambruna catastrófica (CIF 5). La CIF proyecta un pico de 28.9 millones en la temporada de escasez (junio–agosto de 2026). Hambruna confirmada en El Fasher y Kadugli; más de 20 zonas adicionales en riesgo crítico de hambruna. El llamamiento de la ONU está financiado solo al ~20%.",
+    "contestNote": "Casi 19.5 millones de personas, dos de cada cinco, están en la Fase 3 de la CIF o peor: unos 14 millones en crisis, más de 5 millones en emergencia y casi 135,000 en catástrofe. Este análisis no encontró zonas en hambruna en ese momento y sí 14 en riesgo.",
     "trend": "up",
-    "lastUpdated": "2026-05-18T14:30:00.000Z"
+    "lastUpdated": "2026-12-24T16:20:00Z"
   },
   {
     "id": "famine-risk",
     "label": "Ante la inanición (CIF 5)",
-    "value": "400,000+",
+    "value": "~135,000",
     "color": "red",
-    "source": "UN OCHA / IPC 2026",
+    "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
-    "contestNote": "Dos hambrunas declaradas formalmente: El-Fasher (Darfur del Norte) y Kadugli (Kordofán del Sur); más de 20 zonas adicionales en riesgo crítico de hambruna",
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "Personas en la Fase 5 de la CIF (catástrofe) en el análisis de mayo de 2026, el último publicado para todo el país.",
+    "lastUpdated": "2026-12-24T16:20:00Z"
   },
   {
     "id": "children-displaced",
@@ -147,14 +146,13 @@
   },
   {
     "id": "famine-zones-active",
-    "label": "Zonas activas de hambruna en Fase 5 de la CIF",
-    "value": "2 declared (El Fasher + Kadugli)",
+    "label": "Zonas en riesgo de hambruna",
+    "value": "13 areas, through January 2027",
     "color": "red",
-    "source": "WFP/FAO/UNICEF Joint Report May 2026",
+    "source": "FAO/WFP Hunger Hotspots, 27 Nov 2026",
     "contested": false,
-    "contestNote": "Hambruna en Fase 5 de la CIF confirmada en El Fasher (Darfur del Norte — bajo asedio/ocupación de las RSF desde oct 2025) y Kadugli (Kordofán del Sur — las SAF rompieron por tercera vez el asedio de las RSF-SPLM-N el 20 de mayo; ese mismo día llegó el primer convoy de suministros desde enero, con lo que se desplomaron los precios de los alimentos). Más de 20 zonas adicionales en riesgo crítico de hambruna. 135,000 personas en inanición catastrófica de Fase 5 de la CIF en todo el país.",
-    "trend": "up",
-    "lastUpdated": "2026-05-21T14:25:00.000Z"
+    "contestNote": "En Darfur del Norte y Kordofán del Sur, en el peor caso que las agencias consideran posible. El análisis de mayo de 2026 no clasificó ninguna zona en hambruna. En el anterior, a fines de 2025, se había confirmado en El Fasher y Kadugli. En dos campamentos de desplazados de Darfur del Sur la desnutrición aguda ya supera el umbral de hambruna.",
+    "lastUpdated": "2026-12-24T16:20:00Z"
   },
   {
     "id": "missing-persons",
