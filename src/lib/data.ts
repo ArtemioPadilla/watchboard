@@ -188,6 +188,14 @@ export function servesLocaleData(slug: string, locale: Locale): boolean {
   const enPrefix = `../../trackers/${slug}/data/events/`;
   const memory = cachedMemory(locale);
   const inMemory = (events: EventText[]) => events.some((ev) => eventFromMemory(memory, ev) !== null);
+  // The map's places and the chapters' names are translated one by one from the memory (loadTrackerData, loadTimeline).
+  const read = <T>(file: string) => (unwrapModule(dataModules[`../../trackers/${slug}/data/${file}`]) ?? []) as T[];
+  const alone = [
+    loadAllTrackers().find((t) => t.slug === slug)?.eraLabel || 'Events',
+    ...read<{ era: string }>('timeline.json').map((e) => e.era),
+    ...read<{ label?: string; sub?: string }>('map-points.json').flatMap((p) => [p.label, p.sub]),
+  ];
+  if (alone.some((t) => t && lookup(memory, t))) return true;
   return Object.keys(eventModules).some(p =>
     p.startsWith(enPrefix) &&
     (servableLocaleFile(slug, locale, `events/${p.slice(enPrefix.length)}`, unwrapModule(eventModules[p])) !== undefined ||
