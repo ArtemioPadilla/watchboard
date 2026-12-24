@@ -6,7 +6,7 @@
 import type { EditionView, EditionLocale } from '../../lib/edition-view';
 import { disclosureLabel, methodologyPath } from '../../lib/ai-disclosure';
 import { newsletterPath } from '../../lib/newsletter';
-import { editionDatesOf } from '../../lib/edition-page';
+import { economyRows, editionDatesOf } from '../../lib/edition-page';
 import { EDITION_DATES_SHOWN } from '../../lib/upcoming';
 import { glossarist } from '../../lib/glossary';
 import DateList from './DateList.astro';
@@ -33,6 +33,7 @@ const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 /** The videos of the same day; none on a day whose video is no longer kept. */
 const videos = videosOfEdition(loadSiteVideos(), v.date, locale);
+const economy = latest ? economyRows(v, locale, basePath) : [];
 const dates = editionDatesOf(v, locale, basePath, latest);
 // Each acronym once in the whole edition, read by the topic of its story.
 const explain = glossarist(locale);
@@ -52,6 +53,8 @@ const label = {
   event: es ? 'El hecho, en inglés' : 'The event',
   also: es ? 'También en' : 'Also in',
   storyline: (n: number) => (es ? `La historia en ${n} pasos` : `The story in ${n} steps`),
+  economy: es ? 'También en economía' : 'Also in the economy',
+  economyAll: es ? 'Todos los temas de economía' : 'Every economy topic',
   next: es ? 'Qué viene' : 'What comes next',
   end: es ? 'Eso es todo por hoy.' : "That's all for today.",
   archive: es ? 'Todas las ediciones' : 'Every edition',
@@ -113,6 +116,18 @@ const label = {
       <h2 id="ed-video-h">{VIDEO_TEXT[locale].edition}</h2>
       {videos.map((x) => <VideoPlayer video={x} locale={locale} />)}
       <p><a href={`${basePath}${es ? 'es/' : ''}videos/`}>{VIDEO_TEXT[locale].all}</a></p>
+    </section>
+  )}
+
+  {economy.length > 0 && (
+    <section class="ed-economy" aria-labelledby="ed-economy-h" data-testid="edition-economy">
+      <h2 id="ed-economy-h">{label.economy}</h2>
+      <ul>
+        {economy.map((e) => (
+          <li><a href={e.href} hreflang={e.hreflang} lang={e.lang}>{e.title}</a> <span>{e.topic}<PublishedAt at={e.published} day={e.day} locale={locale} before=" · " /></span></li>
+        ))}
+      </ul>
+      <p><a href={`${basePath}${es ? 'es/temas' : 'topics'}/#g-economy`}>{label.economyAll}</a></p>
     </section>
   )}
 
@@ -230,10 +245,16 @@ const label = {
   .ed-outlets { flex-basis: 100%; }
   .ed-more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; font-size: 0.98rem; }
   .ed-more a { display: inline-flex; align-items: center; min-height: 30px; color: var(--accent-blue); text-underline-offset: 3px; }
-  .ed-next, .ed-video { padding: 30px 0 34px; border-top: 1px solid var(--border); }
+  .ed-next, .ed-video, .ed-economy { padding: 30px 0 34px; border-top: 1px solid var(--border); }
   .ed-video { display: grid; gap: 28px; }
-  .ed-next h2, .ed-end h2, .ed-video h2 { margin: 0; font-family: var(--font-title); font-size: 1.75rem; font-weight: 700; }
+  .ed-next h2, .ed-end h2, .ed-video h2, .ed-economy h2 { margin: 0; font-family: var(--font-title); font-size: 1.75rem; font-weight: 700; }
   .ed-next h2 { margin-bottom: 14px; }
+  .ed-economy ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .ed-economy li { padding: 9px 0; line-height: 1.45; }
+  .ed-economy li a { font-size: 1.0625rem; text-decoration-color: var(--border-light); text-underline-offset: 4px; }
+  .ed-economy li span { display: block; font-size: 0.875rem; color: var(--text-secondary); }
+  .ed-economy p { margin: 6px 0 0; }
+  .ed-economy p a { color: var(--accent-blue); text-underline-offset: 3px; }
   .ed-end { padding: 40px 0 0; border-top: 1px solid var(--border); text-align: center; }
   .ed-end h2 { font-size: 2.1rem; }
   .ed-end p { margin: 10px 0 0; line-height: 1.6; color: var(--text-secondary); }

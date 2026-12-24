@@ -1,3 +1,4 @@
+import { economyFacts, type EconomyFact } from './edition';
 import { describe, expect, it } from 'vitest';
 import {
   chooseStories, EDITION_MAX, EditionSchema, exclusion, groupEvents, isConflict, MAX_CONFLICT, nearness, offeredDates, storySources, storyText, storyTitle, toStory, upcomingDates,
@@ -180,4 +181,19 @@ describe('offeredDates', () => {
     expect(offeredDates(kept, named, '2026-12-22', 12).map((x) => [x.day, x.sentence])).toEqual([['2026-12-24', 'named'], ['2026-12-31', 'kept']]);
     expect(offeredDates(kept, named, '2026-12-22', 1).map((x) => x.sentence)).toEqual(['kept']);
   });
+});
+
+describe('also in the economy', () => {
+  const f = (id: string, over: Partial<EconomyFact> = {}): EconomyFact => ({ tracker: id, id, day: '2026-12-23', title: `${id} ${id}x ${id}y moved`, sources: [{ tier: 2 }], ...over });
+  const ids = (xs: EconomyFact[], told: { id: string; title: string }[] = []) => economyFacts(xs, told, '2026-12-24').map((e) => e.id);
+  it('the newest three: by day, then by when the source came out', () => {
+    expect(ids([f('brent', { day: '2026-12-22' }), f('pce', { published: '2026-12-23T16:25:00Z' }), f('basra', { published: '2026-12-23T20:56:00Z' }), f('yen')])).toEqual(['basra', 'pce', 'yen']);
+  });
+  it('nothing the stories told, nothing told twice, nothing old, unverified or without a tier 1-2 source', () => {
+    const truce = 'US and China extend trade truce six months';
+    expect(ids([f('truce', { title: truce }), f('again', { title: `${truce}, AP reports` })], [{ id: 'x', title: truce }])).toEqual([]);
+    expect(ids([f('one', { title: truce }), f('two', { title: `${truce}, AP reports` })])).toEqual(['one']);
+    expect(ids([f('old', { day: '2026-12-21' }), f('doubt', { unverified: true }), f('weak', { sources: [{ tier: 3 }] }), f('tomorrow', { day: '2026-12-25' })])).toEqual([]);
+  });
+  it('two of a topic at most', () => expect(ids(['fed', 'ecb', 'boj'].map((x) => f(x, { tracker: 'markets' })))).toHaveLength(2));
 });

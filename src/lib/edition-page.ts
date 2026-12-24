@@ -4,10 +4,10 @@
  * that writes the editions runs outside it.
  */
 import { loadTrackerData } from './data';
-import type { Edition } from './edition';
+import { economyFacts, type Edition } from './edition';
 import { loadEditions } from './edition-node';
 import { editionView, type EditionLocale, type EditionView, type EventInfo, type TrackerInfo } from './edition-view';
-import { eventLink, hasSpanishPage } from './event-link';
+import { eventLink, eventTitle, hasSpanishPage, type EventRow } from './event-link';
 import { firstLargeThumbnail } from './media-utils';
 import { firstPublished } from './published-at';
 import { flattenTimelineEvents } from './timeline-utils';
@@ -61,6 +61,19 @@ export function editionDatesOf(view: EditionView, locale: EditionLocale, basePat
       return { slug: t.slug, row: dateRow(t.slug, r, { locale, basePath, today, href: page, topic: { name: editionTracker(t.slug, locale)?.name ?? t.shortName, href: home } }) };
     }));
   return editionDates(view.next, ahead, { locale, today });
+}
+
+/** "Also in the economy", on the latest edition: facts of the last two days, in the page's language where they have one. */
+export function economyRows(view: EditionView, locale: EditionLocale, basePath: string): (EventRow & { topic: string; published?: string })[] {
+  const told = loadEditions().find((e) => e.date === view.date)?.stories.map((s) => ({ id: s.eventId, title: s.title.en })) ?? [];
+  const events = loadAllTrackers().filter((t) => t.status === 'active' && t.domain === 'economy').flatMap((t) =>
+    flattenTimelineEvents(loadTrackerData(t.slug, t.eraLabel).timeline).map((e) => ({
+      tracker: t.slug, id: e.id, day: e.resolvedDate, title: e.title, sources: e.sources, unverified: e.status === 'unverified', published: firstPublished(e.sources, e.resolvedDate),
+    })));
+  return economyFacts(events, told, new Date().toISOString().slice(0, 10)).map((e) => {
+    const { text, lang } = eventTitle(e.title, locale);
+    return { day: e.day, title: text, ...(lang ? { lang } : {}), ...eventLink(e, locale, basePath), topic: editionTracker(e.tracker, locale)?.name ?? e.tracker, ...(e.published ? { published: e.published } : {}) };
+  });
 }
 
 /** The storyline an event is a step of, as the edition links it. */

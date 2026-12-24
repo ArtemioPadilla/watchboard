@@ -273,6 +273,28 @@ export function storyText(detail: string): string {
 
 const SOCIAL_POST = /^https?:\/\/(?:www\.)?(?:bsky\.app|x\.com|twitter\.com|t\.me)\//;
 
+/** One line of "Also in the economy": the newest facts of that domain the five stories do not tell. */
+export interface EconomyFact { tracker: string; id: string; day: string; title: string; sources: readonly { tier: number }[]; unverified?: boolean; published?: string }
+export const ECONOMY_FACTS = 3;
+
+/**
+ * The edition closes at 11:43 UTC and is general news; what moved a market that
+ * day came later or lost its seat (plan 9.1). These are read when the page is
+ * built: the last two days, tier 1-2, each fact once, two per topic at most.
+ */
+export function economyFacts(events: readonly EconomyFact[], told: readonly { id: string; title: string }[], today: string): EconomyFact[] {
+  const from = new Date(Date.parse(today) - 2 * 86_400_000).toISOString().slice(0, 10);
+  const out: EconomyFact[] = [];
+  const when = (e: EconomyFact): string => `${e.day} ${e.published ?? ''}`;
+  for (const e of [...events].sort((a, b) => when(b).localeCompare(when(a)) || bestTier(a) - bestTier(b) || a.id.localeCompare(b.id))) {
+    if (out.length === ECONOMY_FACTS) break;
+    if (e.day < from || e.day > today || e.unverified || bestTier(e) > 2) continue;
+    if ([...told, ...out].some((t) => t.id === e.id || titleOverlap(t.title, e.title) >= SAME_TITLE)) continue;
+    if (out.filter((o) => o.tracker === e.tracker).length < 2) out.push(e);
+  }
+  return out;
+}
+
 /** At most three sources, one per outlet: best tier first, and an article before a post about it. */
 export function storySources(members: readonly EditionEvent[]): EditionStory['sources'] {
   const out: EditionStory['sources'] = [];
