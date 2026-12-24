@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T02:40:32Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cdmx"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elpais.com/mexico/2026-12-23/un-auto-con-pirotecnia-provoca-heridos-al-explotar-en-el-norte-de-ciudad-de-mexico.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
