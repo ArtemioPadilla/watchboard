@@ -185,7 +185,8 @@ jobs:
 
   notify-failure:
     needs: [fetch-stations, fetch-towers, commit]
-    if: ${{ failure() }}
+    # A timed-out job reports as cancelled, not failed — see update-data.yml.
+    if: failure() || contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

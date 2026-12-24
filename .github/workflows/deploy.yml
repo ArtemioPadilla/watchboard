@@ -248,7 +248,7 @@ jobs:
   notify-failure:
     needs: [build, deploy]
     # A timed-out job reports as cancelled, not failed — see update-data.yml.
-    if: failure() || cancelled()
+    if: failure() || cancelled() || contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -270,9 +270,13 @@ jobs:
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           SHA_SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
           FAILED=""
-          [ "$BUILD_RESULT" = "failure" ] && FAILED="$FAILED build"
-          [ "$DEPLOY_RESULT" = "failure" ] && FAILED="$FAILED deploy"
-          FAILED=$(echo "$FAILED" | xargs)
+          for job in "build:$BUILD_RESULT" "deploy:$DEPLOY_RESULT"; do
+            case "${job#*:}" in
+              failure) FAILED="$FAILED ${job%%:*}" ;;
+              cancelled) FAILED="$FAILED ${job%%:*} (cancelled or out of time)" ;;
+            esac
+          done
+          FAILED="${FAILED# }"
           [ -z "$FAILED" ] && FAILED="unknown"
           TEXT=$(printf '🚨 Pages Deploy FAILED\nJob(s): %s\nSHA: %s\n%s' "$FAILED" "$SHA_SHORT" "$RUN_URL")
           PAYLOAD=$(jq -n --arg c "$TELEGRAM_CHAT_ID" --arg t "$TEXT" \

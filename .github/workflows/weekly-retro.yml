@@ -178,7 +178,8 @@ jobs:
           bash scripts/ci/ops-alert.sh "$(cat "$MSG")"
 
       - name: Alert the ops chat if the retro failed
-        if: failure()
+        # cancelled(): what a job that runs out of time reports.
+        if: failure() || cancelled()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}

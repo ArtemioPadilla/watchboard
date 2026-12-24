@@ -82,7 +82,7 @@ describe('watch job', () => {
   });
 
   it('has only the permissions its remedies need', () => {
-    expect(sh.jobs.watch.permissions).toEqual({ contents: 'write', actions: 'write' });
+    expect(sh.jobs.watch.permissions).toEqual({ contents: 'write', actions: 'write', checks: 'read' });
   });
 
   it('commits only its own state file, with push-state.sh, and not on a dry run', () => {

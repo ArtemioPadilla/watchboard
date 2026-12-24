@@ -1786,179 +1786,6 @@ jobs:
           # and fails loudly (private alert only) on a path outside that policy.
           bash scripts/ci/push-state.sh nightly-data 5 --resolve --all-trackers
 
-      - name: Validate media URLs
-        id: media_check
-        if: steps.build_check.outputs.build_ok == 'true'
-        continue-on-error: true
-        run: |
-          node -e "
-          const fs = require('fs');
-          const path = require('path');
-          const https = require('https');
-          const http = require('http');
-
-          const IMAGE_EXTENSIONS = /\.(jpg|jpeg|png|webp|gif|svg|avif)(\?|$)/i;
-          const IMAGE_CDNS = [
-            'dims.apnews.com', 'd3i6fh83elv35t.cloudfront.net', 'ichef.bbci.co.uk',
-            'static01.nyt.com', 'cdn.cnn.com', 'img.reuters.com', 's.yimg.com',
-            'i.guim.co.uk', 'media.npr.org', 'image.cnbcfm.com',
-            'cloudfront-us-east-2.images.arcpublishing.com',
-          ];
-
-          function looksLikeImage(url) {
-            if (!url) return false;
-            if (IMAGE_EXTENSIONS.test(url)) return true;
-            try {
-              const host = new URL(url).hostname;
-              return IMAGE_CDNS.some(cdn => host.includes(cdn));
-            } catch { return false; }
-          }
-
-          async function headCheck(url, timeout = 5000) {
-            return new Promise((resolve) => {
-              const mod = url.startsWith('https') ? https : http;
-              const req = mod.request(url, { method: 'HEAD', timeout }, (res) => {
-                resolve({ url, status: res.statusCode, ok: res.statusCode < 400 });
-              });
-              req.on('error', () => resolve({ url, status: 0, ok: false }));
-              req.on('timeout', () => { req.destroy(); resolve({ url, status: 0, ok: false }); });
-              req.end();
-            });
-          }
-
-          async function main() {
-            let totalEvents = 0;
-            let eventsWithMedia = 0;
-            let eventsWithoutMedia = 0;
-            let mediaWithThumb = 0;
-            let mediaWithoutThumb = 0;
-            let thumbLooksImage = 0;
-            let thumbLooksArticle = 0;
-
-            const urlsToCheck = [];
-
-            for (const slug of fs.readdirSync('trackers')) {
-              const evDir = path.join('trackers', slug, 'data', 'events');
-              if (!fs.existsSync(evDir)) continue;
-              for (const f of fs.readdirSync(evDir).filter(f => f.endsWith('.json'))) {
-                let events;
-                try { events = JSON.parse(fs.readFileSync(path.join(evDir, f), 'utf8')); } catch { continue; }
-                if (!Array.isArray(events)) continue;
-                for (const ev of events) {
-                  totalEvents++;
-                  if (!ev.media || !Array.isArray(ev.media) || ev.media.length === 0) {
-                    eventsWithoutMedia++;
-                    continue;
-                  }
-                  eventsWithMedia++;
-                  for (const m of ev.media) {
-                    if (m.thumbnail) {
-                      mediaWithThumb++;
-                      if (looksLikeImage(m.thumbnail)) {
-                        thumbLooksImage++;
-                      } else {
-                        thumbLooksArticle++;
-                      }
-                      urlsToCheck.push({ slug, event: ev.id, url: m.thumbnail, field: 'thumbnail' });
-                    } else {
-                      mediaWithoutThumb++;
-                      if (m.url && m.type === 'image') {
-                        urlsToCheck.push({ slug, event: ev.id, url: m.url, field: 'url' });
-                      }
-                    }
-                  }
-                }
-              }
-            }
-
-            // Print audit summary
-            const pctMedia = totalEvents > 0 ? Math.round(eventsWithMedia / totalEvents * 100) : 0;
-            console.log('');
-            console.log('Media audit:');
-            console.log('  Total events scanned: ' + totalEvents);
-            console.log('  Events with media: ' + eventsWithMedia + ' (' + pctMedia + '%)');
-            console.log('  Events WITHOUT media: ' + eventsWithoutMedia + (eventsWithoutMedia > 0 ? ' ⚠️' : ''));
-            console.log('  Media items with thumbnail: ' + mediaWithThumb);
-            console.log('  Media items WITHOUT thumbnail: ' + mediaWithoutThumb + (mediaWithoutThumb > 0 ? ' ⚠️' : ''));
-            console.log('  Thumbnails that look like images: ' + thumbLooksImage + ' ✓');
-            console.log('  Thumbnails that look like articles: ' + thumbLooksArticle + (thumbLooksArticle > 0 ? ' ⚠️' : ''));
-
-            // HEAD-check URLs
-            if (urlsToCheck.length === 0) { console.log('  No media URLs to HEAD-check'); return; }
-            console.log('');
-            console.log('HEAD-checking ' + urlsToCheck.length + ' media URLs...');
-
-            // Bounded: a serial loop over every URL grew past the job timeout
-            // (5k+ URLs and climbing daily). Pool the requests and hard-stop on
-            // a wall-clock budget so this diagnostic can never starve the job.
-            const CONCURRENCY = 24;
-            const DEADLINE_MS = 5 * 60 * 1000;
-            const startedAt = Date.now();
-
-            let ok = 0, broken = 0, skipped = 0, cursor = 0;
-            const failures = [];
-
-            async function worker() {
-              while (true) {
-                const i = cursor++;
-                if (i >= urlsToCheck.length) return;
-                if (Date.now() - startedAt > DEADLINE_MS) { skipped++; continue; }
-                const entry = urlsToCheck[i];
-                const result = await headCheck(entry.url);
-                if (result.ok) { ok++; }
-                else { broken++; failures.push(entry.slug + '/' + entry.event + ': ' + entry.url + ' (' + result.status + ')'); }
-              }
-            }
-
-            await Promise.all(Array.from({ length: CONCURRENCY }, worker));
-
-            console.log('  Reachable: ' + ok + ' ✓');
-            console.log('  Broken URLs: ' + broken + (broken > 0 ? ' ⚠️' : ''));
-            if (skipped > 0) {
-              console.warn('  Skipped (5m time budget exhausted): ' + skipped + ' of ' + urlsToCheck.length + ' ⚠️');
-            }
-            if (failures.length > 0) {
-              console.warn('');
-              console.warn('Broken media URLs (non-blocking):');
-              failures.slice(0, 20).forEach(f => console.warn('  ' + f));
-              if (failures.length > 20) console.warn('  ... and ' + (failures.length - 20) + ' more');
-            }
-          }
-          main();
-          "
-
-      - name: Audit source URLs
-        if: steps.build_check.outputs.build_ok == 'true'
-        continue-on-error: true
-        run: |
-          node -e "
-          const fs = require('fs');
-          const path = require('path');
-          let totalSources = 0;
-          let sourcesWithUrl = 0;
-          for (const slug of fs.readdirSync('trackers')) {
-            const evDir = path.join('trackers', slug, 'data', 'events');
-            if (!fs.existsSync(evDir)) continue;
-            for (const f of fs.readdirSync(evDir).filter(f => f.endsWith('.json'))) {
-              let events;
-              try { events = JSON.parse(fs.readFileSync(path.join(evDir, f), 'utf8')); } catch { continue; }
-              if (!Array.isArray(events)) continue;
-              for (const ev of events) {
-                for (const s of ev.sources || []) {
-                  totalSources++;
-                  if (s.url) sourcesWithUrl++;
-                }
-              }
-            }
-          }
-          const pct = totalSources > 0 ? Math.round(sourcesWithUrl * 100 / totalSources) : 0;
-          console.log('');
-          console.log('Source URL audit:');
-          console.log('  Sources with URL: ' + sourcesWithUrl + '/' + totalSources + ' (' + pct + '%)');
-          if (pct < 50) console.warn('  ⚠️ Source URL coverage below 50% — consider backfilling');
-          else console.log('  ✓ Coverage acceptable');
-          "
-
       - name: Collect metrics
         id: metrics
         if: always()
@@ -2096,6 +1923,8 @@ jobs:
         # their data correctly. Drafting tweets is not worth a false alarm about
         # the data pipeline.
         continue-on-error: true
+        # About a minute on a normal night. The metrics are committed after it.
+        timeout-minutes: 10
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           github_token: ${{ github.token }}
@@ -2116,7 +1945,7 @@ jobs:
           # No claude step in this workflow uses --dangerously-skip-permissions
           # any more (the quota probe dropped it too: it calls no tool).
           # timeout_minutes is not a valid input for this action; the
-          # job-level timeout-minutes (above) bounds the run instead.
+          # step's own timeout-minutes (above) bounds it instead.
           claude_args: >-
             --allowedTools "Read,Edit(/public/_social/raw-queue.json)"
             --max-turns 15 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
@@ -2398,6 +2227,17 @@ jobs:
             echo "| $SLUG | $KPI | $TL | $MP | $ML | $CL | $PO | $CA |" >> $GITHUB_STEP_SUMMARY
           done
 
+      # A diagnostic that only prints: how many events carry media and which
+      # addresses no longer answer. After everything that is kept, with a limit
+      # of its own: on 2026-12-23 it stood before "Collect metrics", the job
+      # stopped answering in the middle of it, and the 45-minute limit took the
+      # metrics and the social queue with it (tests/ci/timeout-alerts.test.ts).
+      - name: Audit media and source URLs
+        if: ${{ !cancelled() && steps.build_check.outputs.build_ok == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 7
+        run: npx tsx scripts/ci/audit-media-urls.ts
+
       - name: Fail when the night's data was held back
         id: held_all
         # Invalid JSON, a Zod failure the fix agent could not repair, a
@@ -2430,11 +2270,12 @@ jobs:
   # ── Phase 4: Notify on failure ──
   notify-failure:
     needs: [resolve, update, finalize]
-    # `cancelled()` matters as much as `failure()`: a job that hits its
-    # timeout-minutes is reported as cancelled, not failed. That is exactly how
-    # this pipeline died silently for two weeks — finalize timed out every night
-    # and no alert ever fired.
-    if: failure() || cancelled()
+    # A job that hits its timeout-minutes is reported as `cancelled`, not
+    # failed, and that is exactly how this pipeline died silently for two weeks.
+    # `cancelled()` does not see it: it is true only when the whole RUN was
+    # cancelled, so on 2026-12-23 finalize timed out and this job was skipped.
+    # The needed jobs' results say it (tests/ci/timeout-alerts.test.ts).
+    if: failure() || cancelled() || contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -2460,10 +2301,13 @@ jobs:
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           SHA_SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
           FAILED=""
-          [ "$RESOLVE_RESULT" = "failure" ] && FAILED="$FAILED resolve"
-          [ "$UPDATE_RESULT" = "failure" ] && FAILED="$FAILED update"
-          [ "$FINALIZE_RESULT" = "failure" ] && FAILED="$FAILED finalize"
-          FAILED=$(echo "$FAILED" | xargs)
+          for job in "resolve:$RESOLVE_RESULT" "update:$UPDATE_RESULT" "finalize:$FINALIZE_RESULT"; do
+            case "${job#*:}" in
+              failure) FAILED="$FAILED ${job%%:*}" ;;
+              cancelled) FAILED="$FAILED ${job%%:*} (cancelled or out of time)" ;;
+            esac
+          done
+          FAILED="${FAILED# }"
           [ -z "$FAILED" ] && FAILED="unknown"
           TEXT=$(printf '🚨 Nightly Data Update FAILED\nJob(s): %s\nCause: %s\nSHA: %s\n%s' "$FAILED" "${CAUSE:-see the run}" "$SHA_SHORT" "$RUN_URL")
           PAYLOAD=$(jq -n --arg c "$TELEGRAM_CHAT_ID" --arg t "$TEXT" \

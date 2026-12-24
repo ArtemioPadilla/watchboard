@@ -298,7 +298,7 @@ jobs:
   notify-failure:
     needs: [scan]
     # A timed-out job reports as cancelled, not failed — see update-data.yml.
-    if: failure() || cancelled()
+    if: failure() || cancelled() || contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

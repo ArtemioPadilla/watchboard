@@ -105,7 +105,8 @@ jobs:
 
       # A scheduled run has no PR to turn red in front of anyone.
       - name: Alert the private ops chat on a failed scheduled run
-        if: failure() && github.event_name == 'schedule'
+        # cancelled(): what a job that runs out of time reports.
+        if: (failure() || cancelled()) && github.event_name == 'schedule'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
