@@ -28,11 +28,10 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     await page.addInitScript(TOUR_DONE);
     await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
-    // Hydration moves neither focus nor the Tab starting point: opened at
-    // #map, the first Tab is the first control of the map's bar, not one the
-    // ticker scrolled to (a11y-tour checks the skip link from the top).
+    // Hydration moves neither focus nor the Tab starting point: the first Tab
+    // is still the page's skip link, not something the ticker scrolled to.
     await page.keyboard.press('Tab');
-    expect(await page.evaluate(() => !!document.activeElement?.closest('[data-testid="map-bar"]'))).toBe(true);
+    await expect(page.locator('.skip-link')).toBeFocused();
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     for (let i = 0; i < 5; i++) {
       await expect(page.locator('.broadcast-resume-btn')).toHaveCount(0);

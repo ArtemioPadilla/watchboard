@@ -111,7 +111,7 @@ test.describe('homepage tracker links and layout (audit 2026-12-19)', () => {
     const slug = await row.getAttribute('data-tracker-slug');
     await row.locator('.cc-feed-open').click();
     await expect(page.locator(`.cc-sidebar .cc-tracker-expanded[data-tracker-slug="${slug}"]`)).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/es/');
+    expect(new URL(page.url()).pathname).toBe('/es/mapa/');
   });
 
   test('the globe keeps its width when the sidebar opens at hydration (CLS)', async ({ page }) => {
