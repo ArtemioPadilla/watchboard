@@ -7,7 +7,7 @@ Actualizado el 2026-12-24 (§ "Después de esta revisión"); antes, el 2026-12-2
 - **Globo y mapas (21 dic).** Auditoría y plan F0 a F6 en `main`; el último PR fue #759.
 - **Lector diario (desde el 21 dic).** La auditoría de todo el sitio llevó al plan de [docs/specs/2026-12-plan-lector-diario-y-seguimientos.md](../../specs/2026-12-plan-lector-diario-y-seguimientos.md): 32 entregas, todas en `main` (22 dic), con su estado en la tabla de ese documento.
 - **Un solo estilo en mapas y páginas (23 y 24 dic).** Seis entregas ([docs/specs/2026-12-mapas-mismo-estilo.md](../../specs/2026-12-mapas-mismo-estilo.md)), #809 a #815, con las reglas en `DESIGN.md` y una prueba que impide salirse.
-- **Cierre (24 dic).** Cuatro entregas: la noche escribe sus métricas antes que cualquier revisión opcional, y un trabajo cortado por tiempo avisa (#816); Diego García en su sitio, titulares sin mayúsculas sostenidas y mapas que no esconden puntos tras la barra de tiempo (#818); el video anterior retirado y el modelo en prueba que no arranca en procesadores que no lo sostienen; y la tarjeta para otros sitios en el idioma pedido y con la fecha de sus cifras.
+- **Cierre (24 dic).** Cuatro entregas: la noche escribe sus métricas antes que cualquier revisión opcional, y un trabajo cortado por tiempo avisa (#816); Diego García en su sitio, titulares sin mayúsculas sostenidas y mapas que no esconden puntos tras la barra de tiempo (#818); el modelo en prueba que no arranca en procesadores que no lo sostienen; y la tarjeta para otros sitios en el idioma pedido y con la fecha de sus cifras.
 
 ## Resumen
 
@@ -50,7 +50,7 @@ El dueño respondió la hoja [decisiones.html](decisiones.html). Resultado:
 | P1 papua-riots-2026 | Aprobar | Activo (#561), #545 cerrado |
 | D2 X | Apagar y seguir generando propuestas como historial | Código en #566; falta la variable |
 | C6 perfil de Bluesky | Lo edita el dueño en la app | Pendiente del dueño |
-| V1 video | Alternar brief y hook por semana ISO | #566; retirado el 24 dic, al cubrirlo los formatos nuevos (`video-formats.yml`) |
+| V1 video | Alternar brief y hook por semana ISO | #566; apagado desde el 16 dic, al cubrirlo los formatos nuevos (`video-formats.yml`); se borra el 31 dic si no fallan |
 | V2 redes de video | Solo Telegram y Bluesky | Sin cambios |
 | D7 posicionamiento | Contexto verificable, metodología, multi-idioma | #567 |
 | L1 español y LatAm | Primero en el sitio | Run extra de español (#566) |
