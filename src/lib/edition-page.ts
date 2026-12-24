@@ -9,6 +9,7 @@ import { loadEditions } from './edition-node';
 import { editionView, type EditionLocale, type EditionView, type EventInfo, type TrackerInfo } from './edition-view';
 import { eventLink, eventTitle, hasSpanishPage, type EventRow } from './event-link';
 import { firstLargeThumbnail } from './media-utils';
+import { eventTypeGroupId } from './ontology/event-types';
 import { firstPublished } from './published-at';
 import { flattenTimelineEvents } from './timeline-utils';
 import { storylinePath } from './storylines';
@@ -67,7 +68,8 @@ export function editionDatesOf(view: EditionView, locale: EditionLocale, basePat
 export function economyRows(view: EditionView, locale: EditionLocale, basePath: string): (EventRow & { topic: string; published?: string })[] {
   const told = loadEditions().find((e) => e.date === view.date)?.stories.map((s) => ({ id: s.eventId, title: s.title.en })) ?? [];
   const events = loadAllTrackers().filter((t) => t.status === 'active' && t.domain === 'economy').flatMap((t) =>
-    flattenTimelineEvents(loadTrackerData(t.slug, t.eraLabel).timeline).map((e) => ({
+    // Not every event of these topics is economic: Hormuz also has its attacks on tankers.
+    flattenTimelineEvents(loadTrackerData(t.slug, t.eraLabel).timeline).filter((e) => eventTypeGroupId(e.type) === 'economy').map((e) => ({
       tracker: t.slug, id: e.id, day: e.resolvedDate, title: e.title, sources: e.sources, unverified: e.status === 'unverified', published: firstPublished(e.sources, e.resolvedDate),
     })));
   return economyFacts(events, told, new Date().toISOString().slice(0, 10)).map((e) => {

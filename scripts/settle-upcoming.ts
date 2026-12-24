@@ -80,8 +80,9 @@ export async function judgeRow(raw: Raw, o: { today: string; read: Fetcher; ownE
   };
   // The topic's own events first; a page only when they do not say it all.
   let problem = missing();
+  const endUnsaid = (): boolean => !!row.until && !namesDate(grounds, row.until);
   for (const s of row.sources) {
-    if (!problem) break;
+    if (!problem && !endUnsaid()) break;
     try {
       const p = await o.read(s.url);
       if (p.status < 200 || p.status >= 300 || !p.text) continue;

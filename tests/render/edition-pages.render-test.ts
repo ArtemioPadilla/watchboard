@@ -24,7 +24,7 @@ vi.mock('../../src/lib/upcoming-node', () => {
 // One event that still exists, of the first story. The real loader reads every file of every tracker.
 vi.mock('../../src/lib/data', () => ({
   loadTrackerData: (slug: string) => ({
-    timeline: slug === 'markets' ? [{ era: 'E', events: [{ id: 'oil', title: 'Oil passes ninety dollars', year: days(-1), type: 'other', sources: [{ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/oil' }], detail: 'x' }] }] : slug === 'mexico' ? [{ era: 'E', events: [{ id: 'ev-1', title: 'x', year: 'Dec 21, 2026', type: 'other', sources: [], media: [{ type: 'image', url: 'https://img.example/a.jpg', thumbnail: 'https://img.example/a.jpg', width: 1200, height: 675, source: 'EFE' }] }] }] : [],
+    timeline: slug === 'markets' ? [{ era: 'E', events: [{ id: 'oil', title: 'Oil passes ninety dollars', year: days(-1), type: 'market', sources: [{ name: 'Reuters', tier: 2, url: 'https://www.reuters.com/oil' }], detail: 'x' }] }] : slug === 'mexico' ? [{ era: 'E', events: [{ id: 'ev-1', title: 'x', year: 'Dec 21, 2026', type: 'other', sources: [], media: [{ type: 'image', url: 'https://img.example/a.jpg', thumbnail: 'https://img.example/a.jpg', width: 1200, height: 675, source: 'EFE' }] }] }] : [],
   }),
 }));
 

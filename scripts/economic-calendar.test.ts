@@ -25,7 +25,7 @@ const PAGES: Record<string, [string, string[]]> = {
 
 it.each(CALENDARS.map((c) => [c.key, c] as const))('%s: reads its publisher’s own page, and only its days', (key, c) => {
   expect(c.days(PAGES[key][0])).toEqual(PAGES[key][1]);
-  expect(classifySource({ name: c.source.name, url: c.source.url, tier: 1 }).bestTier).toBe(1);
+  expect(classifySource({ name: c.source.name, url: c.source.url }).bestTier).toBe(1);
   expect(UpcomingSchema.safeParse({ id: `${key}-2027-01-01`, date: '2027-01-01', title: c.title, titleEs: c.titleEs, sources: [{ ...c.source, tier: 1 }] }).success).toBe(true);
 });
 
