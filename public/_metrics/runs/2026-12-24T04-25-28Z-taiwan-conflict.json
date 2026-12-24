@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T04:25:28Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "taiwan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/24/china-inicia-un-nuevo-operativo-de-control-maritimo-en-aguas-al-este-de-taiwan/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
