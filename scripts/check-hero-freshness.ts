@@ -17,7 +17,7 @@
  * (daily partitions up to today) against the hero's own dates — `meta.provenance.generatedAt`
  * (when the hero was written) and the latest date the subtitle mentions. A
  * tracker is stale when either is more than `--max-lag` days (3) behind the
- * newest event, or when its headline states a count that one of its KPIs,
+ * newest event, or neither is known and the newest event is of the last 30, or when its headline states a count that one of its KPIs,
  * verified after the hero was written, contradicts
  * (check-kpi-contradictions.ts heroContradictions), or when headline and
  * subtitle give two counts of killed or injured (`ownContradiction`). What
@@ -52,6 +52,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_PATH = 'public/_metrics/hero-freshness.json';
 /** A topic with news opens with news: 7 until 2026-12-24, when Brazil opened with a headline 33 days old under "updated 4 h ago". */
 export const MAX_LAG_DAYS = 3;
+/** An opening text without any date is behind while its topic has an event this recent. */
+export const UNDATED_NEWS_DAYS = 30;
 export const POLITICAL_DAYS = 30;
 /** A historical tracker is checked while its newest event is younger than this. */
 export const RECENT_EVENT_DAYS = 365;
@@ -151,7 +153,7 @@ export function harmCounts(text: string): Record<string, number[]> {
   const out: Record<string, number[]> = {};
   for (const [kind, verb] of Object.entries(HARM)) {
     const v = verb.source.replace(/^\\b|\\b$/g, '');
-    for (const m of text.matchAll(new RegExp(`\\b${v}${FEW}\\s+${COUNT}\\b|\\b${COUNT}${FEW}\\s+(?:were\\s+)?${v}\\b`, 'gi'))) {
+    for (const m of text.matchAll(new RegExp(`\\b${v}${FEW}\\s+${COUNT}\\b|(?<!\\b(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\\.? )\\b${COUNT}${FEW}\\s+(?:were\\s+)?${v}\\b`, 'gi'))) {
       const raw = (m[1] ?? m[2]).toLowerCase();
       const n = WORDS.includes(raw) ? WORDS.indexOf(raw) : Number(raw.replace(/,/g, ''));
       (out[kind] ??= []).push(n);
@@ -161,14 +163,20 @@ export function harmCounts(text: string): Record<string, number[]> {
   return out;
 }
 
-/** Headline and summary that count the same harm differently: 88 injured above, 71 below, neither with its day (audit h1b 19). */
+/**
+ * Headline and summary that count the same harm differently: seven killed in
+ * both, 88 injured above and 71 below (audit h1b 19). One count alone is the
+ * same fact only when the two are close ("passes 30", "33 by Dec 17"): a
+ * summary also tells other events, each with its own.
+ */
 export function ownContradiction(headline: string, subtitle: string): string | null {
   const a = harmCounts(headline);
   const b = harmCounts(subtitle);
-  for (const kind of Object.keys(HARM)) {
-    if (a[kind]?.length && b[kind]?.length && !a[kind].some((n) => b[kind].includes(n))) return `the headline says ${a[kind].join(', ')} ${kind}; the summary says ${b[kind].join(', ')}`;
-  }
-  return null;
+  const both = Object.keys(HARM).filter((k) => a[k]?.length && b[k]?.length);
+  const agrees = (k: string): boolean => a[k].some((n) => b[k].includes(n));
+  const close = (k: string): boolean => a[k].some((n) => b[k].some((m) => n > 5 && Math.max(n, m) <= 1.25 * Math.min(n, m)));
+  const kind = both.find((k) => !agrees(k) && (both.some(agrees) || close(k)));
+  return kind ? `the headline says ${a[kind].join(', ')} ${kind}; the summary says ${b[kind].join(', ')}` : null;
 }
 
 export function heroStatus(slug: string, meta: MetaLike, newestEvent: string | null, today: string, maxLag = MAX_LAG_DAYS): HeroStatus {
@@ -180,6 +188,9 @@ export function heroStatus(slug: string, meta: MetaLike, newestEvent: string | n
   const reasons: string[] = [];
   if (heroLagDays !== null && heroLagDays > maxLag) reasons.push(`hero written ${gen}, ${heroLagDays} days before the newest event (${newestEvent})`);
   if (subtitleLagDays !== null && subtitleLagDays > maxLag) reasons.push(`subtitle's latest date ${subtitleDate} is ${subtitleLagDays} days before the newest event (${newestEvent})`);
+  // Nothing says when it was written: with news this month, that is behind too (Pakistan opened with a bombing of May).
+  const undated = newestEvent !== null && gen === null && subtitleDate === null;
+  if (undated && days(today, newestEvent) <= UNDATED_NEWS_DAYS) reasons.push(`no date in the opening text; the newest event is of ${newestEvent}`);
   const own = ownContradiction(String(meta.heroHeadline ?? ''), String(meta.heroSubtitle ?? ''));
   if (own && newestEvent && days(today, newestEvent) <= RECENT_EVENT_DAYS) reasons.push(own);
   return {
@@ -191,7 +202,7 @@ export function heroStatus(slug: string, meta: MetaLike, newestEvent: string | n
     heroLagDays,
     subtitleLagDays,
     stale: reasons.length > 0,
-    undated: newestEvent !== null && gen === null && subtitleDate === null,
+    undated,
     reasons,
   };
 }

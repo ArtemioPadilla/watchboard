@@ -36,6 +36,7 @@ describe('the outlet page behind a Google News link (audit h5a 23)', () => {
     });
     expect(await findOriginal(HEADLINE, ['a.com'], get)).toBeNull();
     expect(await findOriginal(HEADLINE, ['refuses.com'], async () => ({ status: 403, text: 'Just a moment...' }))).toBeNull();
+    expect(await findOriginal(HEADLINE, ['excelsior.com.mx'], site({ 'https://www.excelsior.com.mx/robots.txt': 'Sitemap: https://www.excelsior.com.mx/n.xml', 'https://www.excelsior.com.mx/n.xml': news }).get, { around: '2026-12-10' })).toBeNull();
     expect(await findOriginal('Four dead', ['a.com'], get)).toBeNull();
   });
   it('knows an outlet by the name Google News gives', () => {

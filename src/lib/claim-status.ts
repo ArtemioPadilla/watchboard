@@ -60,6 +60,10 @@ const STILL_OPEN = /^\W*(?:unresolved|ongoing|contested|disputed|open|sin resolv
 /** "JUNE 5 UPDATE — MAY JOBS BLOWOUT:": the heading of an entry of a log. */
 const LOG_HEADING = /^(?=[^a-z]*[A-Z]{4,})[^a-z:]{10,}?(?:\([^)]*\)[^a-z:]*)?(?::|\.(?=\s+[A-Z][a-z]))\s*/;
 
+/** "June 7 status:", "AUG 10 update:": the day of a log entry. */
+const LOG_DAY = /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:[–-]\d{1,2})?(?:,\s*20\d{2})?\s*(?:\([^)]*\))?\s*(?:update|status)?\s*:\s*/i;
+/** A whole sentence that only says it is open: "Unresolved and escalating as of Sep 4, 2026." */
+const ONLY_OPEN = /^\W*(?:unresolved|sin resolver)\b[^.]{0,50}\.\s+(?=\S)/i;
 /** "UNCONFIRMED — the leak…": a word in capitals that is part of the answer. */
 const SHOUTED = /^[A-Z][A-Z' ]{6,}(?=\s+[—–-]|:)/;
 
@@ -71,7 +75,7 @@ const SHOUTED = /^[A-Z][A-Z' ]{6,}(?=\s+[—–-]|:)/;
  */
 export function claimStanding(resolution: string): string | undefined {
   let text = resolution.replace(/\s+/g, ' ').trim();
-  for (let i = 0; i < 3; i++) text = text.replace(STILL_OPEN, '').replace(LOG_HEADING, '').trim();
+  for (let i = 0; i < 3; i++) text = text.replace(ONLY_OPEN, '').replace(STILL_OPEN, '').replace(LOG_HEADING, '').replace(LOG_DAY, '').trim();
   text = text.replace(SHOUTED, (m) => m[0] + m.slice(1).toLowerCase());
   const out: string[] = [];
   for (const s of splitSentences(text)) {

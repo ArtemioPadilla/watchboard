@@ -1266,6 +1266,14 @@ jobs:
         timeout-minutes: 2
         run: npx tsx scripts/settle-why.ts --base HEAD
 
+      - name: Settle notes
+        # A note that announces a day two weeks gone loses that sentence, and
+        # the answer to a disputed question that became a log keeps the two a
+        # reader is shown (scripts/settle-notes.ts, no model). Before Zod.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-notes.ts
+
       - name: Open every topic with its newest facts
         # A topic whose opening text is more than three days behind its own
         # events, or counts one thing twice, takes it from those events: the

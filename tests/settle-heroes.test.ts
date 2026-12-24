@@ -14,6 +14,7 @@ describe('headline and summary count the same (audit h1b 19)', () => {
     const s = 'Russian attacks killed seven people and injured 71 in a day.';
     expect(ownContradiction('Russian attacks kill seven, injure at least 88 in a day', s)).toContain('88 injured');
     expect(ownContradiction('Russian attacks kill seven in a day', s)).toBeNull();
+    expect(ownContradiction('Bombing kills at least 27', 'On December 19 killed fighters were counted elsewhere; another strike killed 19.')).toBeNull();
     expect(heroStatus('ukraine-war', { heroHeadline: 'Attacks injure at least 88', heroSubtitle: `${s} Dec 23`, provenance: { generatedAt: '2026-12-23' } }, '2026-12-23', today).stale).toBe(true);
   });
   it('three days behind is the limit', () => {
@@ -31,7 +32,7 @@ describe('the opening text the events give', () => {
   it('never opens with what is unverified, unknown to its own text or contradicted by it', () => {
     expect(heroFromEvents([ev({ unverified: true })], today)).toBeNull();
     expect(heroFromEvents([ev({ detail: 'The outlet reports the raid took place in the country this week. Its location has not been verified.' })], today)).toBeNull();
-    expect(heroFromEvents([ev({ title: 'Mudslide death toll rises to 54 in the region of Puno', detail: 'A minister confirmed 23 deaths in the region of Puno on Tuesday after a mudslide buried vehicles.' })], today)).toBeNull();
+    expect(heroFromEvents([ev({ title: 'Attacks across the country kill seven and injure 88', detail: 'Attacks killed seven people and injured 71 across the country on Tuesday, the authorities said in a statement.' })], today)).toBeNull();
   });
   it('does not stop at an old event when newer ones exist but cannot open', () => {
     expect(heroFromEvents([ev({ day: '2026-12-18' }), ev({ id: 'n', day: '2026-12-23', unverified: true })], today)).toBeNull();

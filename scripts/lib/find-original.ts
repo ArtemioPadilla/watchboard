@@ -25,6 +25,8 @@ export type Getter = (url: string) => Promise<{ status: number; text: string }>;
 export interface Original { url: string; title?: string; publishedAt?: string }
 export interface SitemapEntry { url: string; title?: string; date?: string }
 
+/** Days between the page and the report beyond which they are not the same story. */
+export const SAME_STORY_DAYS = 4;
 /** Documents read per outlet and look-up: robots.txt, its news sitemaps, the newest children of an index, one search. */
 const MAX_SITEMAPS = 6;
 const OTHER_SITEMAP = /video|categor|tag|author|image|topic|weather|collection|about|podcast|page-?sitemap|athletic/i;
@@ -94,6 +96,8 @@ export async function findOriginal(headline: string, hosts: readonly string[], g
     try { const r = await get(url); return r.status > 0 && r.status < 400 ? r.text : ''; } catch { return ''; }
   };
   const onHost = (url: string): boolean => { const h = hostOf(url); return !!h && hosts.some((d) => hostMatches(h, d)); };
+  // The same words come back another week about another day.
+  const near = (date?: string): boolean => !opts.around || !date || !Number.isFinite(Date.parse(date)) || Math.abs(Date.parse(date) - Date.parse(opts.around)) <= SAME_STORY_DAYS * 86_400_000;
   for (const host of hosts.slice(0, 2)) {
     const robots = await read(`https://www.${host}/robots.txt`) || await read(`https://${host}/robots.txt`);
     const path = (u: string): string => { try { return new URL(u).pathname; } catch { return ''; } };
@@ -103,7 +107,7 @@ export async function findOriginal(headline: string, hosts: readonly string[], g
     for (let i = 0, done = 0; i < queue.length && done < MAX_SITEMAPS; i++, done++) {
       const { index, entries } = readSitemap(await read(queue[i]));
       if (!index) {
-        const hit = entries.find((e) => onHost(e.url) && sameHeadline(headline, e));
+        const hit = entries.find((e) => onHost(e.url) && near(e.date) && sameHeadline(headline, e));
         if (hit) return { url: hit.url, ...(hit.title ? { title: hit.title } : {}), ...(hit.date ? { publishedAt: hit.date } : {}) };
         continue;
       }
@@ -118,7 +122,7 @@ export async function findOriginal(headline: string, hosts: readonly string[], g
     try {
       for (const p of JSON.parse(found) as { link?: string; title?: { rendered?: string }; date_gmt?: string }[]) {
         const e = { url: p.link ?? '', title: decodeEntities(p.title?.rendered ?? '') };
-        if (e.url && e.title && onHost(e.url) && sameHeadline(headline, e)) return { ...e, ...(p.date_gmt ? { publishedAt: `${p.date_gmt}Z` } : {}) };
+        if (e.url && e.title && onHost(e.url) && near(p.date_gmt) && sameHeadline(headline, e)) return { ...e, ...(p.date_gmt ? { publishedAt: `${p.date_gmt}Z` } : {}) };
       }
     } catch { /* not a WordPress site */ }
   }

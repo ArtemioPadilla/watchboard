@@ -45,6 +45,8 @@ describe('where it stands', () => {
   });
   it('drops the headings of the run log and keeps two sentences', () => {
     expect(claimStanding('JUNE 5 UPDATE — MAY JOBS BLOWOUT: No official recession. Payrolls rose 172,000. More. And more.')).toBe('No official recession. Payrolls rose 172,000.');
+    expect(claimStanding('Unresolved and escalating as of Sep 4, 2026. A widening bloc of federations has withdrawn its support.')).toBe('A widening bloc of federations has withdrawn its support.');
+    expect(claimStanding('June 7 status: The talks go on.')).toBe('The talks go on.');
     expect(claimStanding('UNCONFIRMED — The leak sent markets rallying.')).toBe('Unconfirmed — The leak sent markets rallying.');
     expect(claimStanding(`${'A clause about the case, '.repeat(700)}end.`)!.length).toBeLessThanOrEqual(STANDING_MAX + 1);
   });

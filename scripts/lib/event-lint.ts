@@ -34,6 +34,11 @@
  *                      `happening` (ontology plan ON-07, §6.3 step 5: the
  *                      NPR 14-point proposal written five times)
  *
+ *   report-date        every source is an aggregator's link, so the only day on
+ *                      record is the report's, and the text does not say so
+ *                      (2026-12-24: four of six such events had happened
+ *                      before)
+ *
  *   internal-text      a pipeline note in the reader's text: "could not be
  *                      opened (HTTP 403)", "per a feed summary", "by this
  *                      job", "Watchboard" (2026-12-20 audit: 178 of 435
@@ -60,6 +65,7 @@ export type RuleId =
   | 'unmapped-type'
   | 'duplicate-happening'
   | 'internal-text'
+  | 'report-date'
   | 'duplicate-id'
   | 'invalid-file';
 
@@ -557,6 +563,15 @@ function ruleDuplicateHappening(ev: Record<string, unknown>, ctx: LintContext): 
 }
 
 /** Pipeline notes in `title`, `detail` or `summary` (scripts/lib/internal-text.ts). */
+const DATED_BY_REPORT = /\b(?:report(?:ed|s)?|published|said|wrote)\b[^.]*\b(?:on|dated)\s+(?:\w+day,?\s+)?(?:\d{1,2}\s+)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|\b(?:on|late on|early on)\s+(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/i;
+
+function ruleReportDate(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
+  const sources = sourcesOf(ev);
+  if (!ctx.partitioned || !sources.length || !sources.every((s) => isAggregatorHost(hostOf(s.url as string) ?? ''))) return [];
+  if (DATED_BY_REPORT.test(String(ev.detail ?? ''))) return [];
+  return [issue(ctx, 'report-date', 'warning', 'only an aggregator link is cited: say in `detail` the day of the report, or find the page and file the event under the day it happened')];
+}
+
 function ruleInternalText(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
   const hits = findInternalTextInEvent(ev);
   if (!hits.length) return [];
@@ -584,6 +599,7 @@ export function lintEvent(ev: Record<string, unknown>, ctx: LintContext): EventL
     ...ruleUnmappedType(ev, ctx),
     ...ruleDuplicateHappening(ev, ctx),
     ...ruleInternalText(ev, ctx),
+    ...ruleReportDate(ev, ctx),
     ...figures.issues,
   ];
   const dupId = prior.find((r) => r.id === ctx.self.id && r.file !== ctx.self.file);

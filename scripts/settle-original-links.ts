@@ -30,7 +30,7 @@ import { splitSentences } from '../src/lib/digest-text';
 import { blueskyDomainHandle, classifySource, hostMatches, hostOf, majorOutletForHost, outletBehindGoogleNews } from '../src/lib/source-tiers';
 import { splitOutletSuffix } from './lib/alert-format';
 import { daysBetween, normalizeUrl, textHasFigure, titleFigures, titleTokens } from './lib/event-lint';
-import { findOriginal, hostsOfOutlet, sitemapGetter, type Getter } from './lib/find-original';
+import { findOriginal, hostsOfOutlet, SAME_STORY_DAYS, sitemapGetter, type Getter } from './lib/find-original';
 import { blueskyThreadUrl, extractBodyText, extractMeta, parseBlueskyPostUrl, readBlueskyThread } from './lib/source-text';
 import { realDeps, type Deps } from './ci/prefetch-sources';
 
@@ -38,9 +38,6 @@ type Row = Record<string, unknown>;
 interface Src { name?: string; url?: string; tier?: number }
 export interface Swap { id: string; from: string; to: string; read: boolean; publishedAt?: string }
 export interface LinkDeps { get: Getter; page: Pick<Deps, 'fetchHtml' | 'fetchJson'>; headlines: ReadonlyMap<string, string>; hosts: (outlet: string) => readonly string[] }
-
-/** Days between the page and the event beyond which they are not the same story. */
-const SAME_STORY_DAYS = 4;
 
 const list = (v: unknown): Src[] => (Array.isArray(v) ? v.filter((s): s is Src => !!s && typeof s === 'object') : []);
 

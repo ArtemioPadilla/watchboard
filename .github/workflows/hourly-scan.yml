@@ -1219,6 +1219,13 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/settle-casualty-rows.ts --base HEAD --tracker "$TRACKER"
 
+      # Notes that announce a day long gone, answers that became a log
+      # (scripts/settle-notes.ts, no model). Before the validation.
+      - name: Settle notes
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        run: npx tsx scripts/settle-notes.ts --tracker "$TRACKER"
+
       - name: Validate modified JSON
         id: validate-json
         run: |
