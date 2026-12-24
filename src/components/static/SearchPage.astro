@@ -39,9 +39,10 @@ const say = {
         <summary class="wb-pill">{t('search.filters', locale)} <span class="wb-count" data-search-chosen></span></summary>
         <div class="sr-selects">
           {FACETS.map((k) => (
-            <label hidden>{facetName(k, locale)}
-              <select name={k} data-filter={facetName(k, locale)}><option value="">{t('search.any', locale)}</option></select>
-            </label>
+            <div hidden>
+              <label for={`sr-${k}`}>{facetName(k, locale)}</label>
+              <select id={`sr-${k}`} name={k} data-filter={facetName(k, locale)}><option value="">{t('search.any', locale)}</option></select>
+            </div>
           ))}
           <button type="button" class="wb-pill wb-pill--text" data-search-clear>{t('search.clear', locale)}</button>
         </div>
@@ -91,10 +92,10 @@ const say = {
   .sr-filters summary { width: fit-content; list-style: none; }
   .sr-filters summary::-webkit-details-marker { display: none; }
   .sr-selects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-items: end; gap: 12px; margin: 12px 0 0; }
-  .sr-selects label { display: grid; gap: 4px; min-width: 0; }
-  .sr-selects label[hidden] { display: none; }
+  .sr-selects > div { min-width: 0; }
   .sr-selects select {
     width: 100%;
+    margin-top: 4px;
     min-height: 40px;
     padding: 0 10px;
     border: 1px solid var(--border-light);

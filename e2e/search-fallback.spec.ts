@@ -7,11 +7,13 @@ import { test, expect } from '@playwright/test';
  * Also the 404 page, which leads to the search or past it.
  */
 test.describe('search page without an index', () => {
+  // The first ask for the names of the people reads the whole corpus on a dev server; the built site has the file.
+  test.setTimeout(120_000);
   test.skip(process.env.E2E_TARGET === 'dist', 'the built site has the index');
 
   test('lists the topics, finds them by any of their names and keeps the words in the address', async ({ page }) => {
     await page.goto('./es/search/');
-    await expect(page.locator('[data-search-closed]')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('[data-search-closed]')).toBeVisible({ timeout: 60_000 });
     const items = page.locator('.sr-hits h2 a');
     expect(await items.count()).toBeGreaterThan(20);
 
@@ -36,7 +38,7 @@ test.describe('search page without an index', () => {
     // Names are written by an agent from an operator-supplied topic: they must
     // never be script text, where `</script>` would end it.
     await page.goto('./search/');
-    await expect(page.locator('[data-search-closed]')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('[data-search-closed]')).toBeVisible({ timeout: 60_000 });
     const names = await page.locator('.sr-hits h2 a').allTextContents();
     expect(names.length).toBeGreaterThan(20);
     const inline = (await page.locator('script').evaluateAll((els) => els.map((el) => el.textContent ?? ''))).join('\n');
