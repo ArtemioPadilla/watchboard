@@ -36,6 +36,7 @@ export const UNKNOWN = 'unknown';
 
 const OWNERSHIP_LABEL: Record<Ownership, Record<Locale, string>> = {
   state: { en: 'State-owned or state-run', es: 'Estatal o controlado por el Estado' },
+  'state-funded': { en: 'Funded by a government', es: 'Financiado por un gobierno' },
   'public-broadcaster': { en: 'Public broadcaster', es: 'Medio público' },
   private: { en: 'Privately owned', es: 'Privado' },
   nonprofit: { en: 'Nonprofit', es: 'Sin fines de lucro' },
@@ -112,7 +113,7 @@ export function groupLabel(dim: Dimension, group: string, locale: Locale, storyC
 
 const ORDER: Record<Dimension, string[]> = {
   region: [...Object.keys(REGIONS), UNKNOWN],
-  ownership: ['state', 'public-broadcaster', 'private', 'nonprofit', 'unknown'],
+  ownership: ['state', 'state-funded', 'public-broadcaster', 'private', 'nonprofit', 'unknown'],
   locality: ['local', 'foreign', UNKNOWN],
   tier: ['tier-1', 'tier-2', 'tier-3', 'tier-4'],
   language: ['en', 'es', 'pt', 'fr'],
@@ -167,7 +168,7 @@ export function coverageGaps(items: EnrichedItem[], storyCountry: string | null)
     const distinct = new Set(groups);
     // Most outlets are privately owned, so "all private" says nothing; a story
     // carried only by state-run (or only public) outlets does.
-    if (dim === 'ownership' && !['state', 'public-broadcaster'].includes(groups[0])) continue;
+    if (dim === 'ownership' && !['state', 'state-funded', 'public-broadcaster'].includes(groups[0])) continue;
     if (distinct.size === 1) out.push({ dimension: dim, group: groups[0], known: groups.length, total: items.length });
   }
   return out;

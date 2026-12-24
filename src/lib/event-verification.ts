@@ -8,17 +8,18 @@
  * needs either one source of tier ≤ 2 or two independent sources; otherwise
  * it is published with `status: 'unverified'` and the UI says so.
  *
- * Tiers here are the table's, not the declared ones: a Google News link
- * labelled tier 2 counts as the tier 4 it is (`src/lib/source-tiers.ts`).
+ * Tiers here are the table's, not the declared ones (`src/lib/source-tiers.ts`).
  * Independent means different publishers (registrable domain, or the lead of
  * the source name when there is no URL), each of tier ≤ 3: two tier-4 posts
- * are still unverified, which is what tier 4 means.
+ * are still unverified, which is what tier 4 means. A state outlet telling
+ * what concerns its own government is that government speaking, whichever the
+ * country: it neither clears the bar alone nor counts as the second voice.
  *
  * Pure: no I/O. Consumers: `scripts/mark-unverified-events.ts` (corpus),
  * `scripts/lib/event-lint.ts` (new events), the timeline and event page
  * (render `status`).
  */
-import { blueskyDomainHandle, classifySource, hostOf } from './source-tiers';
+import { blueskyDomainHandle, classifySource, hostOf, majorOutletForHost, outletBehindGoogleNews, publisherHost, speaksForItself } from './source-tiers';
 
 export type EventStatus = 'unverified';
 
@@ -85,16 +86,18 @@ const WIRE_COPY = /\((?:via )?(ap|reuters|afp|efe)\)\s*$/i;
  * Who published this source: the agency whose story it prints ("Arab News
  * (AFP)"), its domain, else the lead of its name ("Reuters / AP" →
  * "reuters"). A Bluesky post by an outlet's own domain handle is that outlet:
- * two of them were counted as one publisher, bsky.app.
+ * two of them were counted as one publisher, bsky.app. So is a Google News
+ * link that names its outlet, and an outlet with two domains is one (ABC News
+ * was "another outlet" beside ABC News).
  */
 export function sourceOrigin(src: SourceInput): string | null {
   const wire = typeof src.name === 'string' ? WIRE_COPY.exec(src.name) : null;
   if (wire) return WIRE_DOMAIN[wire[1].toLowerCase()];
   const url = typeof src.url === 'string' ? src.url : null;
-  const host = blueskyDomainHandle(url) ?? hostOf(url);
-  if (host) return registrableDomain(host);
+  const host = blueskyDomainHandle(url) ?? (hostOf(url) === 'news.google.com' ? publisherHost(src) ?? null : hostOf(url));
+  if (host) return registrableDomain(majorOutletForHost(host)?.hosts[0] ?? host);
   if (typeof src.name !== 'string') return null;
-  const lead = src.name
+  const lead = (hostOf(url) === 'news.google.com' ? outletBehindGoogleNews(src.name) ?? 'google news' : src.name)
     .toLowerCase()
     .split(/\s*(?:[/;,|(]|\s[-–—]\s|\bvia\b)\s*/)[0]
     .trim();
@@ -114,11 +117,13 @@ export interface VerificationResult {
 
 export function assessEvent(ev: EventInput, opts: { breaking?: boolean } = {}): VerificationResult {
   const sources: SourceInput[] = Array.isArray(ev.sources) ? ev.sources.filter((s) => s && typeof s === 'object') : [];
-  const tiers = sources.map(effectiveTier);
+  const text = `${typeof ev.title === 'string' ? ev.title : ''} ${typeof ev.detail === 'string' ? ev.detail : ''}`;
+  const own = sources.map((s) => speaksForItself(s, text));
+  const tiers = sources.map((s, i) => (own[i] ? Math.max(3, effectiveTier(s)) : effectiveTier(s)));
   const bestTier = tiers.length ? Math.min(...tiers) : 5;
   const origins = new Set<string>();
   sources.forEach((s, i) => {
-    if (tiers[i] > 3) return;
+    if (tiers[i] > 3 || own[i]) return;
     const o = sourceOrigin(s);
     if (o) origins.add(o);
   });
@@ -271,7 +276,7 @@ export function renderVerificationRuleForPrompt(opts: { breaking?: boolean } = {
     opts.breaking
       ? '- Everything this job writes is breaking news, so every event is HIGH IMPACT.'
       : '- HIGH IMPACT = breaking, or a title that reports deaths.',
-    '- A high-impact event needs one source of tier 1-2, or two independent sources (different outlets on different domains) of tier 1-3, tiers from the table above.',
+    '- A high-impact event needs one source of tier 1-2, or two independent sources (different outlets on different domains) of tier 1-3, tiers from the table above. A state outlet on what concerns its own government counts for neither, whichever the country.',
     '- Set "status": "unverified" (and "eventConfidence": "unverified") when (a) a high-impact event is below that bar, (b) every source is tier 4, whatever the impact, or (c) a high-impact event rests on a source you could not read: say which in confidenceReason ("the Reuters page could not be opened"). A source you could not read does not count as read because its outlet is tier 2.',
     '- Below the bar, still write the event with the mark: the site labels it instead of presenting it as established. Never write the mark\'s reason into the title or detail.',
   ].join('\n');

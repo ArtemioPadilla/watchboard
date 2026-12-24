@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { citation, claimKind, placeView, sourceNote, sourcing, topicPath } from './event-view';
+import { citation, claimKind, dateNote, otherOutlets, placeView, sourceNote, sourceWord, sourcing, topicPath } from './event-view';
 
 const src = (name: string, url: string | undefined, tier: 1 | 2 | 3 | 4) => ({ name, url, tier });
 
@@ -7,8 +7,8 @@ describe('how well sourced an event is', () => {
   it('says when it rests on one source', () => {
     const s = sourcing([src('Reuters', 'https://www.reuters.com/world/a', 2)], 'en');
     expect(s.kind).toBe('one');
-    expect(s.sentence).toBe('This rests on a single source: Reuters (tier 2, major outlet). No second one is cited.');
-    expect(sourcing([src('Reuters', 'https://www.reuters.com/world/a', 2)], 'es').sentence).toBe('Esto descansa en una sola fuente: Reuters (nivel 2, medio principal). No se cita una segunda.');
+    expect(s.sentence).toBe('Only one source is cited: Reuters (tier 2, major outlet).');
+    expect(sourcing([src('Reuters', 'https://www.reuters.com/world/a', 2)], 'es').sentence).toBe('Solo se cita una fuente: Reuters (nivel 2, medio principal).');
   });
   it('counts publishers, not links: two pages of one outlet are one voice', () => {
     expect(sourcing([src('Reuters', 'https://www.reuters.com/a', 2), src('Reuters', 'https://www.reuters.com/b', 2)], 'en').kind).toBe('one');
@@ -32,9 +32,36 @@ describe('how well sourced an event is', () => {
     expect(sourcing([], 'es').sentence).toBe('Este evento no tiene ninguna fuente registrada.');
   });
   it('tells an official claim and a disputed one from a confirmed fact', () => {
-    expect(claimKind({ eventConfidence: 'official_claim' }, 'es')).toContain('autoridad');
+    // The mark is also set for one outlet's report: it names no authority.
+    expect(claimKind({ eventConfidence: 'official_claim' }, 'es')).toBe('Es lo que dice la fuente citada, no algo confirmado de forma independiente.');
     expect(claimKind({ eventConfidence: 'disputed' }, 'en')).toContain('different accounts');
     expect(claimKind({ eventConfidence: 'verified' }, 'en')).toBeUndefined();
+  });
+});
+
+describe('who a source is', () => {
+  const gn = 'https://news.google.com/rss/articles/CBMi1';
+  it('a newspaper is not an institution, and a state outlet says whose', () => {
+    expect(sourceWord(src('La Crónica de Hoy', 'https://www.cronica.com.mx/a', 3), 'es')).toBe('otro medio');
+    expect(sourceWord(src('ISW', 'https://understandingwar.org/a', 3), 'es')).toBe('centro de estudios u ONG');
+    expect(sourceWord(src('Ukrinform', 'https://www.ukrinform.net/a', 2), 'en')).toBe('state outlet (Ukraine)');
+    expect(sourceWord(src('Al Jazeera', 'https://www.aljazeera.com/a', 2), 'es')).toBe('medio financiado por el gobierno (Catar)');
+  });
+  it('does not call a government\'s agency independent of what that government says', () => {
+    const cited = [src('Ukrinform', 'https://www.ukrinform.net/a', 2), src('Kyiv Independent', 'https://kyivindependent.com/a', 2)];
+    const s = sourcing(cited, 'en', 'Zelensky says a missile hit its target');
+    expect(s.kind).toBe('one');
+    expect(s.sentence).toContain('One publisher stands behind this: Kyiv Independent (tier 2). Ukrinform belongs to or is paid by a government this is about');
+    expect(sourcing(cited, 'en', 'Flood in Peru').kind).toBe('several');
+  });
+  it('another outlet is another outlet: ABC News twice is none', () => {
+    const cited = [src('ABC News (via Google News)', gn, 2)];
+    expect(otherOutlets([{ name: 'ABC News', url: gn, via: 'Google News' }, { name: 'ABC News', url: 'https://abcnews.com/a' }], cited)).toBe(0);
+    expect(otherOutlets([{ name: 'ABC News', url: 'https://abcnews.go.com/a' }, { name: 'STAT', url: 'https://www.statnews.com/a' }], cited)).toBe(1);
+  });
+  it('says the date is the report\'s when only an aggregator is cited', () => {
+    expect(dateNote([src('UPI (via Google News)', gn, 2)], 'es')).toContain('día en que se publicó');
+    expect(dateNote([src('UPI (via Google News)', gn, 2), src('UPI', 'https://www.upi.com/a', 2)], 'es')).toBeUndefined();
   });
 });
 

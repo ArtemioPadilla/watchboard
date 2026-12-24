@@ -49,6 +49,17 @@ export function gapText(g: CoverageGap, locale: Locale): string {
     : `Coverage gap: all ${g.known} outlets with known ownership are ${label.toLowerCase()}${g.known < g.total ? ` (${g.total - g.known} not recorded)` : ''}.`;
 }
 
+/** One item per outlet, its own page before a link through an aggregator: stored stories can hold the same outlet under two ids. */
+function oneItemPerOutlet(items: StoryCoverage['items'], lookup: (i: StoryCoverage['items'][number]) => OutletRecord | null): StoryCoverage['items'] {
+  const byOutlet = new Map<string, StoryCoverage['items'][number]>();
+  for (const i of items) {
+    const key = lookup(i)?.id ?? i.outlet;
+    const had = byOutlet.get(key);
+    if (!had || (had.via && !i.via)) byOutlet.set(key, had ? { ...i, headline: i.headline ?? had.headline } : i);
+  }
+  return [...byOutlet.values()];
+}
+
 export function buildStoryView(
   story: StoryCoverage | null,
   bullets: Bullet[],
@@ -56,7 +67,7 @@ export function buildStoryView(
   storyCountry: string | null,
   locale: Locale = 'en',
 ): StoryView {
-  const items = enrich(story?.items ?? [], lookup).map((i) => ({
+  const items = enrich(oneItemPerOutlet(story?.items ?? [], lookup), lookup).map((i) => ({
     ...i,
     // Stories filed before cleanHeadline decoded them keep "Crimea&apos;s".
     headline: i.headline && decodeEntities(i.headline),

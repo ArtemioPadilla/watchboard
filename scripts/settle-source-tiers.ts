@@ -10,11 +10,15 @@
  *
  *   1. Aggregator URL that carries the outlet's own (`google.com/url?q=`,
  *      legacy Google News ids) → the outlet's URL, at the outlet's tier.
- *   2. Any other aggregator URL → tier 4: it is where a headline was found,
- *      not who reported it.
+ *   2. A Google News link that names its outlet → that outlet's tier; any
+ *      other aggregator URL → tier 4: it is where a headline was found, not
+ *      who reported it.
  *   3. A post by a listed outlet's own Bluesky account → the outlet's tier.
  *   4. Any other certain error (wiki, social, a news outlet at tier 1, an
  *      aggregator named without a URL) → the best tier the table allows.
+ *
+ * The rows of casualties.json have a source by name and one tier: the same
+ * table decides ("NDRRMA via Wikipedia" is a wiki's figure, tier 4).
  *
  * What the table only doubts (`warning`: an unlisted domain at tier 1, a think
  * tank at tier 2) is left alone, and nothing else is raised. Files are edited
@@ -181,6 +185,12 @@ export function fixSource(src: SourceLike): SourceFix | null {
         rule: `resolved ${host} → ${targetHost}; ${c.rule}`,
       };
     }
+    const named = classifySource(src);
+    if (named.kind !== 'aggregator') {
+      if (tier > named.bestTier && named.kind === 'major-outlet') return { action: 'raised', next: { tier: named.bestTier }, rule: named.rule };
+      if (tier === 4 && named.kind === 'unknown') return { action: 'raised', next: { tier: 3 }, rule: named.rule };
+      return tier < named.bestTier ? { action: 'downgraded', next: { tier: named.bestTier }, rule: named.rule } : null;
+    }
     if (tier === 4) return null;
     return { action: 'downgraded', next: { tier: 4 }, rule: `${host} is an aggregator and the link did not resolve to the outlet: tier 4` };
   }
@@ -263,6 +273,30 @@ export function planFile(
   return { text: out.text, changes, spliced: out.spliced };
 }
 
+/** Plan the edits for casualties.json: a figure taken from a wiki or an aggregator is tier 4, whoever they quote. */
+export function planCasualties(text: string, ctx: { tracker: string; file: string }): FilePlan | null {
+  const rows = JSON.parse(text) as unknown;
+  const root = parseLocated(text);
+  if (!Array.isArray(rows) || root.kind !== 'array') return null;
+  const edits: TextEdit[] = [];
+  const changes: FixChange[] = [];
+  rows.forEach((r: Record<string, unknown> | null, i) => {
+    if (!r || typeof r.source !== 'string' || typeof r.tier !== 'number' || r.tier === 4) return;
+    // "UN report; Wikipedia" also has the report: only a wiki that comes first, or that the figure came through, decides.
+    const taken = r.source.match(/\bvia\s+(.+)$/i)?.[1] ?? r.source;
+    const c = classifySource({ name: taken.split(/\s*[/;,]\s*/)[0] });
+    if (c.kind !== 'reference') return;
+    const e = replaceValue(root.items[i], 'tier', 4);
+    if (!e) return;
+    edits.push(e);
+    changes.push({ action: 'retiered', next: { tier: 4 }, rule: c.rule, ...ctx, eventId: String(r.id ?? '?'), before: { name: r.source, url: null, tier: r.tier } });
+    r.tier = 4;
+  });
+  if (!changes.length) return null;
+  const out = spliceOrStringify(text, edits, rows);
+  return { text: out.text, changes, spliced: out.spliced };
+}
+
 export interface RunResult {
   changes: FixChange[];
   files: number;
@@ -275,7 +309,8 @@ export function fixAll(opts: { trackersDir: string; tracker?: string; write: boo
     if (opts.tracker && slug !== opts.tracker) continue;
     const dataDir = join(opts.trackersDir, slug, 'data');
     if (!existsSync(dataDir)) continue;
-    const files: Array<{ path: string; rel: string; scope: 'events' | 'timeline' }> = [];
+    const files: Array<{ path: string; rel: string; scope: 'events' | 'timeline' | 'casualties' }> = [];
+    if (existsSync(join(dataDir, 'casualties.json'))) files.push({ path: join(dataDir, 'casualties.json'), rel: 'casualties.json', scope: 'casualties' });
     if (existsSync(join(dataDir, 'timeline.json'))) files.push({ path: join(dataDir, 'timeline.json'), rel: 'timeline.json', scope: 'timeline' });
     const evDir = join(dataDir, 'events');
     if (existsSync(evDir)) {
@@ -285,7 +320,7 @@ export function fixAll(opts: { trackersDir: string; tracker?: string; write: boo
       const text = readFileSync(f.path, 'utf8');
       let plan: FilePlan | null;
       try {
-        plan = planFile(text, f.scope, { tracker: slug, file: f.rel });
+        plan = f.scope === 'casualties' ? planCasualties(text, { tracker: slug, file: f.rel }) : planFile(text, f.scope, { tracker: slug, file: f.rel });
       } catch (e) {
         console.warn(`[source-tiers] skipping ${slug}/${f.rel}: ${(e as Error).message}`);
         continue;

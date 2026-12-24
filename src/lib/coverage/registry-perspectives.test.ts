@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { classifyOwnership, hostContradictsCountry, indexRegistry, isNewsItem, leanFromLabel, lookupOutlet, mergeRegistry, withPrevious, type OutletRecord } from './outlets';
+import { STATE_AGENCIES } from '../source-tiers';
+import { classifyOwnership, hostContradictsCountry, indexRegistry, isNewsItem, leanFromLabel, lookupOutlet, mergeRegistry, nameKey, onePerOutlet, OutletRegistrySchema, withPrevious, type OutletRecord } from './outlets';
 import { breakdown, coverageGaps, enrich, regionOf, type EnrichedItem } from './perspectives';
 import { distinctiveWords, mainLanguage } from './framing';
 import { buildStoryView } from './story-view';
@@ -133,5 +135,21 @@ describe('story view', () => {
   it('shows no breakdown, framing or gap under three outlets', () => {
     const v = buildStoryView({ ...story, items: story.items.slice(0, 2) }, [], () => null, null);
     expect([v.breakdowns.length, v.framing.length, v.gaps.length]).toEqual([0, 0, 0]);
+  });
+});
+
+describe('one test for state outlets, whichever the state (audit h4a 10, h4b 12)', () => {
+  const registry = OutletRegistrySchema.parse(JSON.parse(readFileSync('src/data/outlets.json', 'utf8'))).outlets;
+  it('the registry and the source table agree on who belongs to a government', () => {
+    const wrong = registry.filter((o) => {
+      const listed = STATE_AGENCIES.some((a) => a.hosts.some((h) => o.domains.includes(h)));
+      return listed && !['state', 'state-funded'].includes(o.ownership);
+    });
+    expect(wrong.map((o) => `${o.id}: ${o.ownership}`)).toEqual([]);
+  });
+  it('an outlet has one record', () => {
+    const names = registry.map((o) => nameKey(o.name));
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+    expect(onePerOutlet(registry)).toHaveLength(registry.length);
   });
 });

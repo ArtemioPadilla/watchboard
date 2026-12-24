@@ -9,6 +9,7 @@ import {
   majorOutletForName,
   MAJOR_OUTLETS,
   renderTierTableForPrompt,
+  speaksForItself,
 } from './source-tiers';
 
 /**
@@ -28,10 +29,21 @@ describe('hostOf', () => {
 });
 
 describe('classifySource — the URL decides', () => {
-  it('fixes every Google News link at tier 4, whatever its label says', () => {
-    const c = classifySource({ name: 'Reuters (via Google News)', url: 'https://news.google.com/rss/articles/CBMi123' });
-    expect(c.kind).toBe('aggregator');
-    expect(c.bestTier).toBe(4);
+  it('gives a Google News item the tier of the outlet it names, the same for every country', () => {
+    const gn = (name: string) => classifySource({ name, url: 'https://news.google.com/rss/articles/CBMi123' });
+    for (const n of ['The Jerusalem Post (via Google News)', 'Haaretz via Google News', 'UPI (via Google News)', 'Google News (Arab News listing)', 'Google News (relaying Politico)', 'Google News (Kyiv Independent report, original not resolved)']) expect(gn(n).bestTier, n).toBe(2);
+    expect(gn('Khao Sod English (via Google News)').bestTier).toBe(3);
+    // It names nobody, or hides that nobody opened the page.
+    for (const n of ['Google News (aggregated headline)', 'Google News', 'Google News (multiple outlets)', 'Reuters']) expect(gn(n).bestTier, n).toBe(4);
+  });
+
+  it('knows a state outlet on its own government, whichever the government', () => {
+    const says = (url: string, text: string) => speaksForItself({ name: 'x', url }, text);
+    expect(says('https://www.ukrinform.net/a', "Zelensky says the FP-7 hit its target")).toBe(true);
+    expect(says('https://tass.com/a', 'Bank of Russia holds its key rate')).toBe(true);
+    expect(says('https://www.aljazeera.com/a', 'Qatar says talks resume in Doha')).toBe(true);
+    expect(says('https://www.aljazeera.com/a', 'Israeli strike hits Khan Younis')).toBe(false);
+    expect(says('https://www.timesofisrael.com/a', 'IDF kills Hamas officer')).toBe(false);
   });
 
   it('treats Yahoo, MSN and AllAfrica as aggregators', () => {

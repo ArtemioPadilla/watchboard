@@ -31,7 +31,7 @@ import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracke
 import type { EventPageProps } from '../../lib/event-page-node';
 import { eventRow, stepRow } from '../../lib/event-link';
 import { eventPermalink } from '../../lib/event-slug';
-import { citation, claimKind, EVENT_TEXT, longDay, placeView, shortDay, sourceNote, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
+import { citation, claimKind, dateNote, EVENT_TEXT, longDay, otherOutlets, placeView, shortDay, sourceNote, sourceWord, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
 import { glossarist } from '../../lib/glossary';
 import { jsonLd } from '../../lib/json-ld';
 import { eventPageMedia } from '../../lib/media-utils';
@@ -72,13 +72,14 @@ const methodology = `${localeBase}methodology/`;
 const latestEvents = latestInTracker(allEvents, event.id).map((e) => eventRow(config.slug, e, locale, basePath));
 // W10: outlets that covered this story, its living summary and framing (src/lib/coverage/).
 const coverage = coverageViewFor(config.slug, event.id, config.country ?? null, locale);
-const sources = sourcing(event.sources, locale);
+const sources = sourcing(event.sources, locale, `${event.title} ${event.detail}`);
+const whenNote = dateNote(event.sources, locale);
 const claim = claimKind(event, locale);
 const note = sourceNote(event.confidenceReason, locale);
 // Each acronym is explained once, in the order the page is read.
 const explain = glossarist(locale, config.slug);
 const said = { title: explain(event.title), detail: explain(event.detail), why: explain(why ?? '') };
-const otherOutlets = coverage ? Math.max(0, coverage.outletCount - sources.publishers.length) : 0;
+const others = coverage ? otherOutlets(coverage.items, event.sources) : 0;
 const where = placeView(place, config.map ? { center: config.map.center, bounds: config.map.bounds, country: config.country } : undefined, { slug: config.slug, day: event.resolvedDate, locale, basePath });
 // Its own story when a link says so; else what is next to it by date, under
 // a heading that claims no more than that.
@@ -303,7 +304,8 @@ const pageDescription = eventMetaDescription(event.detail);
           <h2 class="block-heading" id="how-heading">{w.how}</h2>
           <p class="how-line">
             {sources.sentence}{claim && ` ${claim}`}
-            {otherOutlets > 0 && <Fragment>{` ${w.covered(otherOutlets)}: `}<a href="#coverage">{w.coveredLink}</a>.</Fragment>}
+            {whenNote && ` ${whenNote}`}
+            {others > 0 && <Fragment>{` ${w.covered(others)}: `}<a href="#coverage">{w.coveredLink}</a>.</Fragment>}
           </p>
           {(note.text || note.unread) && (
             <p class="how-note"><strong>{w.note}.</strong>{' '}{note.text && <span lang={english}>{note.text}</span>}{note.text && note.unread ? ' ' : ''}{note.unread}</p>
@@ -318,7 +320,7 @@ const pageDescription = eventMetaDescription(event.detail);
                 ) : (
                   <span class="source-name">{src.name}</span>
                 )}
-                <span class="tier-label">{w.tierName[src.tier]}{!src.url && ` · ${w.noLink}`}</span>
+                <span class="tier-label">{sourceWord(src, locale)}{!src.url && ` · ${w.noLink}`}</span>
               </li>
             ))}
           </ul>

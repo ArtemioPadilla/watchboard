@@ -57,6 +57,27 @@ describe('effectiveTier / sourceOrigin', () => {
   });
 });
 
+describe('one bar for the outlets of every country (audit h4a 6, h1b 32)', () => {
+  const gn = (name: string) => ({ name: `${name} (via Google News)`, tier: 2, url: 'https://news.google.com/rss/articles/CBMi9' });
+  it('an outlet named by Google News meets the bar its own link would meet', () => {
+    expect(statusFor(ev('Rocket kills 3 in the north', [gn('The Times of Israel')]))).toBeUndefined();
+    expect(statusFor(ev('Rocket kills 3 in the north', [{ name: 'Al Jazeera', tier: 2, url: 'https://www.aljazeera.com/a' }]))).toBeUndefined();
+    // and is unverified by the same rule when nobody could read the page.
+    expect(verificationStatus(ev('Rocket kills 3', [gn('The Times of Israel')], { confidenceReason: 'The page could not be opened.' })).rule).toBe('not-read');
+  });
+  it('a state agency on its own government is not a second voice, nor enough alone', () => {
+    const ukr = { name: 'Ukrinform', tier: 2, url: 'https://www.ukrinform.net/a' };
+    const local = { name: 'Local site', tier: 3, url: 'https://local.example/a' };
+    expect(assessEvent(ev('Zelensky says strike killed 20', [ukr, local])).independentSources).toBe(1);
+    expect(statusFor(ev('Zelensky says strike killed 20', [ukr]))).toBe('unverified');
+    expect(statusFor(ev('Flood kills 20 in Peru', [ukr]))).toBeUndefined();
+  });
+  it('one outlet under two domains, or through Google News, is one publisher', () => {
+    const abc = ['https://abcnews.go.com/a', 'https://abcnews.com/a'].map((url) => sourceOrigin({ name: 'ABC News', url }));
+    expect(new Set([...abc, sourceOrigin(gn('ABC News'))]).size).toBe(1);
+  });
+});
+
 describe('assessEvent / statusFor — E4-09 acceptance', () => {
   it('marks a deadly event with a single tier 4 source unverified', () => {
     const e = ev('Gunmen kill 20 in Plateau State', [{ name: 'Google News', tier: 4, url: 'https://news.google.com/rss/articles/X' }]);
