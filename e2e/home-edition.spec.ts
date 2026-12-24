@@ -12,7 +12,7 @@ test('the stories are in the HTML, and none of the data of the map', async ({ re
   expect(edition).toBeGreaterThan(0);
   expect(html.slice(edition).match(/data-testid="home-story"/g)?.length).toBeGreaterThanOrEqual(3);
   expect(html.match(/<h1/g)).toHaveLength(1);
-  expect(html).not.toContain('command-center-root');
+  expect(html).not.toMatch(/component-url="[^"]*CommandCenter/);
 });
 
 for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
