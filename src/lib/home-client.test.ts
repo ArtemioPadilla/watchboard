@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { isMapAddress, sameViewHref } from './home-client';
+import { isMapAddress, mapAddress, sameViewHref } from './home-client';
 import { scrollDelta } from './scroll-within';
 
 describe('the home page in the browser', () => {
-  it('opens on the map only for an address of the map', () => {
+  it('leaves for the map only with an address of the map', () => {
     expect(isMapAddress({ search: '?tracker=gaza-war', hash: '' })).toBe(true);
     expect(isMapAddress({ search: '?lat=10&lon=20', hash: '' })).toBe(true);
     expect(isMapAddress({ search: '', hash: '#geo' })).toBe(true);
     expect(isMapAddress({ search: '', hash: '' })).toBe(false);
     expect(isMapAddress({ search: '?utm_source=telegram', hash: '' })).toBe(false);
     expect(isMapAddress({ search: '?tracker=gaza-war', hash: '#main-content' })).toBe(false);
+  });
+
+  it('takes the old addresses to the page of the map, with their view', () => {
+    expect(isMapAddress({ search: '', hash: '#map' })).toBe(true);
+    expect(mapAddress('/es/mapa/', { search: '?tracker=gaza-war', hash: '#map' })).toBe('/es/mapa/?tracker=gaza-war');
+    expect(mapAddress('/map/', { search: '', hash: '#geo' })).toBe('/map/#geo');
   });
 
   it('the menu takes the view to the other language', () => {

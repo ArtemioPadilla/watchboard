@@ -36,7 +36,7 @@ async function routeRadio(page: Page, statuses: number[] = []) {
 }
 
 async function openHome(page: Page) {
-  await page.goto('./#map', { waitUntil: 'load' });
+  await page.goto('./map/', { waitUntil: 'load' });
   await waitForCommandCenter(page);
   // The globe island is deferred (defer-load.ts); the toggle only exists once it mounted.
   await expect(page.getByTestId('radio-layer-toggle')).toBeVisible({ timeout: 90_000 });

@@ -27,6 +27,8 @@
  *   npx tsx scripts/ci/prune-merged-branches.ts --apply     # delete the list
  *     [--keep a,b]          never delete these
  *     [--also-closed a,b]   closed-unmerged PR branches that were replaced
+ *     [--retired a@sha,b@sha]  branches a person read and gave up, each only
+ *                           while its head is still the commit they read
  * Env: GITHUB_REPOSITORY (default ArtemioPadilla/watchboard). Needs `gh`
  * authenticated with contents:write on the repo for --apply.
  *
@@ -84,7 +86,7 @@ export function classify(
 export function classifyByPr(
   branch: string,
   sha: string,
-  opts: { defaultBranch: string; prs: PrInfo[]; keep?: Set<string>; alsoClosed?: Set<string> },
+  opts: { defaultBranch: string; prs: PrInfo[]; keep?: Set<string>; alsoClosed?: Set<string>; retired?: Set<string> },
 ): Verdict | null {
   if (branch === opts.defaultBranch) return { branch, action: 'keep', reason: 'default branch' };
   if (PROTECTED_NAMES.has(branch) || PROTECTED_PREFIXES.some((p) => branch.startsWith(p))) {
@@ -92,6 +94,7 @@ export function classifyByPr(
   }
   if (opts.keep?.has(branch)) return { branch, action: 'keep', reason: 'kept by name' };
   if (opts.prs.some((p) => p.state === 'open')) return { branch, action: 'keep', reason: 'open PR' };
+  if (opts.retired?.has(`${branch}@${sha}`)) return { branch, action: 'delete', behind: 0, why: 'retired by name at this commit' };
   if (!opts.prs.length) return null;
   const merged = opts.prs.filter((p) => p.merged);
   if (merged.length) {
@@ -123,6 +126,7 @@ function main(): void {
   };
   const keepNames = list('--keep');
   const alsoClosed = list('--also-closed');
+  const retired = list('--retired');
   const repo = process.env.GITHUB_REPOSITORY || 'ArtemioPadilla/watchboard';
   const defaultBranch = gh(['api', `repos/${repo}`, '--jq', '.default_branch']).trim();
   const heads = new Map<string, string>();
@@ -147,7 +151,7 @@ function main(): void {
 
   const verdicts: Verdict[] = [];
   for (const branch of branches) {
-    const byPr = classifyByPr(branch, heads.get(branch)!, { defaultBranch, prs: prsByHead.get(branch) ?? [], keep: keepNames, alsoClosed });
+    const byPr = classifyByPr(branch, heads.get(branch)!, { defaultBranch, prs: prsByHead.get(branch) ?? [], keep: keepNames, alsoClosed, retired });
     if (byPr) {
       verdicts.push(byPr);
       continue;

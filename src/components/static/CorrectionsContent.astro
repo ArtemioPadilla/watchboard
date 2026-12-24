@@ -60,6 +60,12 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
             <dt>{es ? 'Qué cambió' : 'What changed'}</dt>
             <dd>{c.fixed[locale]}</dd>
           </dl>
+          {c.items && (
+            <details class="corr-items">
+              <summary>{es ? 'Ver cada corrección' : 'See each correction'} ({c.items.length})</summary>
+              <ul>{c.items.map((x) => <li>{x[locale]}</li>)}</ul>
+            </details>
+          )}
           <a class="corr-ref" href={c.reference}>{es ? 'Registro del arreglo' : 'Record of the fix'}: {c.reference.replace('https://github.com/', '')}</a>
         </li>
       ))}
@@ -79,5 +85,8 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
   .corr-entry dl { margin: 0.6rem 0; }
   .corr-entry dt { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; }
   .corr-entry dd { margin: 0.1rem 0 0; font-size: 1rem; color: var(--text-secondary); }
+  .corr-items summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent-blue); }
+  .corr-items ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+  .corr-items li { margin: 0.4rem 0; color: var(--text-secondary); }
   .corr-ref { font-size: 0.75rem; }
 </style>

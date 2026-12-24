@@ -50,15 +50,20 @@
       },
       {
         "id": "spacex-moves-hawthorne",
-        "year": "2003",
-        "title": "SpaceX Acquires Hawthorne Factory",
+        "year": "Oct 2007",
+        "title": "SpaceX Moves to Hawthorne Factory",
         "type": "milestone",
-        "detail": "SpaceX acquired a 550,000 sq ft manufacturing facility in Hawthorne, California — a former Boeing 747 fuselage factory. The building became SpaceX's primary headquarters and manufacturing campus, housing design, production, and mission control under one roof, enabling the vertical integration strategy central to cost reduction.",
+        "detail": "In October 2007, SpaceX moved from El Segundo to a 550,000 sq ft manufacturing facility in Hawthorne, California — a former Boeing 747 fuselage factory. The building became SpaceX's primary headquarters and manufacturing campus, housing design, production, and mission control under one roof, enabling the vertical integration strategy central to cost reduction.",
         "sources": [
           {
             "name": "SpaceX — Wikipedia",
             "tier": 4,
             "url": "https://en.wikipedia.org/wiki/SpaceX"
+          },
+          {
+            "name": "Los Angeles Business Journal — Fly, Try Again",
+            "tier": 2,
+            "url": "https://labusinessjournal.com/news/fly-try-again/"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
@@ -98,12 +103,17 @@
         "year": "2004",
         "title": "Merlin 1A Engine First Test Fire",
         "type": "milestone",
-        "detail": "SpaceX completed initial full-duration test fires of the Merlin 1A engine at McGregor. The regeneratively cooled engine used jet-A fuel with LOX and produced approximately 340 kN of thrust. The Merlin engine family would evolve through 1B, 1C, and 1D variants to become the backbone of Falcon 9.",
+        "detail": "SpaceX completed initial full-duration test fires of the Merlin 1A engine at McGregor. The ablatively cooled engine used RP-1 rocket-grade kerosene with LOX and produced approximately 340 kN of thrust. The Merlin engine family would evolve through 1B, 1C, and 1D variants to become the backbone of Falcon 9.",
         "sources": [
           {
             "name": "Merlin engine — Wikipedia",
             "tier": 4,
             "url": "https://en.wikipedia.org/wiki/Merlin_(rocket_engine_family)"
+          },
+          {
+            "name": "SpaceNews — SpaceX Completes Qualification Testing of Merlin Regeneratively Cooled Engine",
+            "tier": 2,
+            "url": "https://spacenews.com/spacex-completes-qualification-testing-of-merlin-regeneratively-cooled-engine/"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
@@ -165,14 +175,19 @@
       {
         "id": "falcon1-flight2-failure",
         "year": "Mar 21, 2007",
-        "title": "Falcon 1 Flight 2 — Stage Separation Collision",
+        "title": "Falcon 1 Flight 2 — Second Stage Loses Control",
         "type": "failure",
-        "detail": "Falcon 1's second launch failed due to an interstage collision at stage separation — the first stage's residual thrust caused re-contact with the departing second stage. The vehicle carried a DARPA test payload and FalconSAT-2 for the US Air Force Academy. The team identified the fix: wait 1.5 seconds between cutoff and separation.",
+        "detail": "Falcon 1's second launch failed to reach orbit because propellant sloshing in the second stage's liquid oxygen tank set off an oscillation that shut the engine down about 90 seconds early. The first stage had touched the second at separation, but that was not the main cause. The vehicle carried a DARPA test payload. The team identified the fix: adding baffles to the second stage's liquid oxygen tank and adjusting the control logic.",
         "sources": [
           {
             "name": "Falcon 1 — Wikipedia",
             "tier": 4,
             "url": "https://en.wikipedia.org/wiki/Falcon_1"
+          },
+          {
+            "name": "Space.com — SpaceX Declares Falcon 1 Rocket Operational Despite Less than Perfect Test",
+            "tier": 2,
+            "url": "https://www.space.com/3615-spacex-declares-falcon-1-rocket-operational-perfect-test.html"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
@@ -188,14 +203,24 @@
       {
         "id": "falcon1-flight3-failure",
         "year": "Aug 3, 2008",
-        "title": "Falcon 1 Flight 3 — Same Staging Failure with Celebrity Ashes",
+        "title": "Falcon 1 Flight 3 — New Staging Failure with Celebrity Ashes",
         "type": "failure",
-        "detail": "The third Falcon 1 launch carried three experimental satellites plus the cremated remains of Star Trek actor James Doohan and Mercury astronaut Gordon Cooper. The same separation issue recurred: residual first-stage thrust caused a collision. SpaceX was near bankruptcy with Musk dividing his last $75M between SpaceX and Tesla.",
+        "detail": "The third Falcon 1 launch carried three experimental satellites plus the cremated remains of Star Trek actor James Doohan and Mercury astronaut Gordon Cooper. It failed for a new reason: residual thrust from the new Merlin 1C engine after shutdown pushed the first stage into the second at separation. SpaceX was near bankruptcy with Musk dividing his last $75M between SpaceX and Tesla.",
         "sources": [
           {
             "name": "Falcon 1 — Wikipedia",
             "tier": 4,
             "url": "https://en.wikipedia.org/wiki/Falcon_1"
+          },
+          {
+            "name": "SatNews — SpaceX, Elon Musk On The Record: Timing Is Everything",
+            "tier": 3,
+            "url": "https://satnews.com/2008/08/08/spacex-elon-musk-on-the-record-timing-is-everything/"
+          },
+          {
+            "name": "Space.com — SpaceX Traces Third Rocket Failure to Timing Error",
+            "tier": 2,
+            "url": "https://www.space.com/5707-spacex-traces-rocket-failure-timing-error.html"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
@@ -259,12 +284,17 @@
         "year": "Jul 14, 2009",
         "title": "Falcon 1 Flight 5 — First Commercial Customer Launch",
         "type": "launch",
-        "detail": "Falcon 1's fifth and final launch successfully delivered Malaysia's RazakSAT Earth observation satellite to near-equatorial LEO. This was SpaceX's first commercial paying customer launch. Falcon 1 was subsequently retired in favor of the larger Falcon 9, with lessons from four failures and one success shaping the new vehicle's design.",
+        "detail": "Falcon 1's fifth and final launch successfully delivered Malaysia's RazakSAT Earth observation satellite to near-equatorial LEO. This was SpaceX's first commercial paying customer launch. Falcon 1 was subsequently retired in favor of the larger Falcon 9, with lessons from three failures and two successes shaping the new vehicle's design.",
         "sources": [
           {
             "name": "Falcon 1 — Wikipedia",
             "tier": 4,
             "url": "https://en.wikipedia.org/wiki/Falcon_1"
+          },
+          {
+            "name": "Space.com — SpaceX Successfully Launches Commercial Satellite to Orbit",
+            "tier": 2,
+            "url": "https://www.space.com/6970-spacex-successfully-launches-commercial-satellite-orbit.html"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
@@ -566,13 +596,23 @@
       {
         "id": "crs4-first-barge-attempt",
         "year": "Sep 2014",
-        "title": "CRS-4 — First Controlled Booster Ocean Soft-Landing",
+        "title": "CRS-4 — Another Controlled Booster Descent Test over the Ocean",
         "type": "milestone",
-        "detail": "During CRS-4, SpaceX attempted the first-ever controlled ocean soft landing of a Falcon 9 booster. The booster successfully performed reentry and landing burns, achieving a controlled soft splashdown in the Atlantic Ocean — the first time any orbital rocket had made a controlled descent and soft landing after payload delivery.",
+        "detail": "During CRS-4, SpaceX again tested the controlled descent of a Falcon 9 booster over the ocean. The booster performed reentry and landing burns toward a simulated landing on the Atlantic Ocean, but ran out of liquid oxygen; no recovery was attempted. The first controlled soft splashdown had come on CRS-3, on April 18, 2014.",
         "sources": [
           {
             "name": "SpaceX reusable launch system development — Wikipedia",
             "tier": 4
+          },
+          {
+            "name": "New Atlas — SpaceX confirms successful Falcon 9 soft landing on the Atlantic Ocean",
+            "tier": 3,
+            "url": "https://newatlas.com/falcon-9-landing/31797/"
+          },
+          {
+            "name": "Falcon 9 first-stage landing tests — Wikipedia",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Falcon_9_first-stage_landing_tests"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
@@ -659,11 +699,16 @@
         "year": "Apr 17, 2014",
         "title": "F9R Dev Program — Successor to Grasshopper at McGregor",
         "type": "milestone",
-        "detail": "The F9R Dev 1 vehicle (an upgraded single-engine testbed) and F9R Dev 2 at Vandenberg extended Grasshopper's work, testing landing legs, grid fin steering, and higher-altitude hops. F9R Dev 2 reached ~1,000 meters before an anomaly triggered automatic destruct. These tests directly informed Falcon 9's first stage landing algorithm.",
+        "detail": "The three-engine F9R Dev1 vehicle extended Grasshopper's work at McGregor, Texas, testing landing legs, grid fin steering, and higher-altitude hops. It reached ~1,000 meters in earlier flights and self-destructed on August 22, 2014, during a test flight, after an engine sensor anomaly. A second vehicle, F9R Dev2, was planned for high-altitude tests in New Mexico but never flew. These tests directly informed Falcon 9's first stage landing algorithm.",
         "sources": [
           {
             "name": "Falcon 9 prototypes — Wikipedia",
             "tier": 4
+          },
+          {
+            "name": "ElonX — Canceled SpaceX Projects: F9R-Dev2 and Spaceport America",
+            "tier": 3,
+            "url": "https://www.elonx.net/cancelled-spacex-projects-f9r-dev2-and-spaceport-america/"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",

@@ -46,6 +46,13 @@ describe('prune-merged-branches classifyByPr (squash merges)', () => {
     expect(classifyByPr('feat/rejected', 'aaa', { ...o, prs: [pr({ merged: false })] })).toMatchObject({ action: 'keep', reason: 'PR closed without merging' });
   });
 
+  it('deletes a branch retired by name only at the commit that was read, never one with an open PR', () => {
+    const retired = new Set(['old/idea@aaa']);
+    expect(classifyByPr('old/idea', 'aaa', { ...o, prs: [], retired })).toMatchObject({ action: 'delete' });
+    expect(classifyByPr('old/idea', 'bbb', { ...o, prs: [], retired })).toBeNull();
+    expect(classifyByPr('old/idea', 'aaa', { ...o, prs: [pr({ state: 'open', merged: false })], retired })).toMatchObject({ action: 'keep' });
+  });
+
   it('deletes a closed-unmerged branch only when named in --also-closed and unmoved', () => {
     const prs = [pr({ number: 7, merged: false })];
     expect(classifyByPr('fix/replaced', 'aaa', { ...o, prs, alsoClosed: new Set(['fix/replaced']) }))

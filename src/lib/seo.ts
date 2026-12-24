@@ -103,13 +103,13 @@ export function firstSegment(path: string): string | undefined {
 }
 
 /**
- * Routes that exist in every locale: the home page and the tracker dashboards
+ * Routes that exist in every locale: the home page, the map and the tracker dashboards
  * (`src/pages/{,es/,fr/,pt/}[tracker]/index.astro`). Tracker about, globe and
  * event pages, briefings and the rest are English-only.
  */
 export function isLocalizedRoute(path: string, localizedSlugs: ReadonlySet<string>): boolean {
   const p = normalizePagePath(path);
-  if (p === '/') return true;
+  if (p === '/' || p === '/map/') return true;
   const m = p.match(/^\/([^/]+)\/$/);
   return !!m && localizedSlugs.has(m[1]);
 }
@@ -146,7 +146,7 @@ export function editionDay(path: string): string | null {
 }
 
 /**
- * The locales a locale-less route exists in: all four for the home page and
+ * The locales a locale-less route exists in: all four for the home page, the map and
  * the tracker dashboards, English and Spanish for the entity pages, the
  * daily edition and the event pages with a current translation, none
  * (English only, no alternates) for everything else.

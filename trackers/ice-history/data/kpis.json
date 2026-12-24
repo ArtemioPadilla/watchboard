@@ -36,13 +36,14 @@
   },
   {
     "id": "peak-annual-removals",
-    "label": "Peak Annual Removals (FY2013)",
+    "label": "Peak Annual DHS Removals (FY2013)",
     "value": "432,201",
     "color": "amber",
     "source": "DHS OHSS Yearbook Table 39",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "contestNote": "Covers the whole Department of Homeland Security, not ICE alone. ICE reported 368,644 removals in FY2013; its own record until then was 409,849, in FY2012."
   },
   {
     "id": "fy2025-deaths-custody",
@@ -180,13 +181,13 @@
   },
   {
     "id": "fy2021-removals",
-    "label": "FY2021 Removals (Biden low)",
+    "label": "FY2021 DHS Removals (Biden low)",
     "value": "89,191",
     "color": "green",
     "source": "DHS OHSS Yearbook Table 39",
     "contested": false,
     "delta": "-79%",
-    "deltaNote": "vs. FY2013 peak of 432,201",
+    "deltaNote": "vs. FY2013 peak of 432,201 (whole DHS, not ICE alone); ICE reported 59,011 in FY2021",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
     "static": true
@@ -198,7 +199,7 @@
     "color": "red",
     "source": "ICE.gov / Axios (Apr 15, 2026)",
     "contested": true,
-    "contestNote": "ICE combines ~330,000 formal removals and ~110,000 voluntary returns — a methodology that inflates comparisons to prior administrations. Formal removals alone do not exceed FY2013 record of 432,201. ICE has now set an official target of 1 million removals per year. Total since inauguration (Jan 2025 through ~May 7, 2026): ~570,000, per Border Czar Tom Homan (NPR, May 7, 2026). FY2026 pace: ~1,286 removals/day as of April 4 — annualized ~470,000.",
+    "contestNote": "ICE combines ~330,000 formal removals and ~110,000 voluntary returns — a methodology that inflates comparisons to prior administrations. Formal removals alone do not exceed ICE's FY2012 record of 409,849. ICE has now set an official target of 1 million removals per year. Total since inauguration (Jan 2025 through ~May 7, 2026): ~570,000, per Border Czar Tom Homan (NPR, May 7, 2026). FY2026 pace: ~1,286 removals/day as of April 4 — annualized ~470,000.",
     "delta": "+171K",
     "deltaNote": "vs. ~271,000 in FY2024; total since inauguration: ~570,000 (Homan, May 7, 2026)",
     "trend": "up",

@@ -69,7 +69,7 @@ test.describe('sidebar feed (A11Y-04)', () => {
 
   test('rows hold sibling controls, none nested, and Enter on the open button selects', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const rows = page.locator('.cc-sidebar .cc-feed-row');
     await expect(rows.first()).toBeVisible();
@@ -100,7 +100,7 @@ test.describe('homepage tracker links and layout (audit 2026-12-19)', () => {
 
   test('every sidebar row is a link to its dashboard in the page locale; a plain click still selects', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./es/#map', { waitUntil: 'load' });
+    await page.goto('./es/mapa/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     const opens = page.locator('.cc-sidebar .cc-feed-row a.cc-feed-open');
     await expect(opens.first()).toBeVisible();
@@ -111,12 +111,12 @@ test.describe('homepage tracker links and layout (audit 2026-12-19)', () => {
     const slug = await row.getAttribute('data-tracker-slug');
     await row.locator('.cc-feed-open').click();
     await expect(page.locator(`.cc-sidebar .cc-tracker-expanded[data-tracker-slug="${slug}"]`)).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/es/');
+    expect(new URL(page.url()).pathname).toBe('/es/mapa/');
   });
 
   test('the globe keeps its width when the sidebar opens at hydration (CLS)', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./#map', { waitUntil: 'domcontentloaded' });
+    await page.goto('./map/', { waitUntil: 'domcontentloaded' });
     const globe = page.locator('.cc-globe').first();
     await expect(globe).toBeAttached();
     const before = await globe.evaluate((e) => e.getBoundingClientRect().width);
@@ -174,7 +174,7 @@ test.describe('touch targets on an iPhone 13 (A8)', () => {
 
   test('home header: every control at least 24×24', async ({ page }) => {
     await page.addInitScript(TOUR_DONE);
-    await page.goto('./#map', { waitUntil: 'load' });
+    await page.goto('./map/', { waitUntil: 'load' });
     // The mobile tab bar exists once the island hydrated and ran its viewport check.
     await expect(page.getByTestId('mobile-tab-live')).toBeVisible({ timeout: 90_000 });
     const nav = await page.evaluate(() => {

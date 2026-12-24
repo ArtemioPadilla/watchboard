@@ -1450,7 +1450,7 @@ body::before {
   font: 600 var(--size-headline)/1.1 var(--font-title);
   color: var(--text-primary);
 }
-.cc-nav-tools { display: flex; align-items: center; gap: 8px; padding-right: 40px; /* the site's bell stands there */ }
+.cc-nav-tools { display: flex; align-items: center; gap: 8px; }
 .cc-nav-fact { padding: 0 6px; font-size: var(--size-control); color: var(--text-secondary); white-space: nowrap; }
 .cc-nav-fact b { font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .cc-alerts-btn.has-critical:not([aria-pressed='true']) { border-color: var(--alert); color: var(--alert); }

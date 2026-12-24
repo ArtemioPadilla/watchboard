@@ -45,6 +45,8 @@ export const CorrectionSchema = z.object({
   wrong: Bilingual,
   /** What was changed. */
   fixed: Bilingual,
+  /** One line per fact, when a single review corrected many of a topic. */
+  items: z.array(Bilingual).min(1).optional(),
   /** Where the fix is recorded: a GitHub PR, issue or commit URL. */
   reference: z.string().url().regex(/^https:\/\/github\.com\//, 'reference must be a GitHub URL'),
 });

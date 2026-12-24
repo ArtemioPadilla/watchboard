@@ -8,6 +8,7 @@ import type { Locale } from '../../i18n/translations';
 import { t, tf } from '../../i18n/translations';
 import type { HomeLead } from '../../lib/home-edition';
 import { homeDay } from '../../lib/home-edition';
+import { mapPath } from '../../lib/site-menu';
 import FollowedTopics from './FollowedTopics.astro';
 import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
 
@@ -60,9 +61,13 @@ const edition = data?.kind === 'edition';
 
   <FollowedTopics locale={locale} />
 
+  <a class="he-map" href={mapPath(locale, basePath)} data-testid="home-to-map">
+    <img src={`${basePath}maps/world.svg`} alt="" width="960" height="400" loading="lazy" decoding="async" />
+    <span class="he-map-t"><strong>{t('homeEd.mapTitle', locale)}</strong><span>{tf('homeEd.map', locale, { count: topicCount })} <span aria-hidden="true">→</span></span></span>
+  </a>
+
   <p class="he-go">
     {data && <a class="he-button" href={data.allHref} data-testid="home-all">{t(edition ? 'homeEd.all' : 'homeEd.allTopics', locale)}</a>}
-    <a class="he-map" href="#map" data-testid="home-to-map">{tf('homeEd.map', locale, { count: topicCount })} <span aria-hidden="true">↓</span></a>
   </p>
   <p class="he-ai">{disclosureLabel('ai', locale)} · <a href={methodologyPath(locale, basePath)}>{methodologyLabel(locale)}</a></p>
 </section>
@@ -107,7 +112,11 @@ const edition = data?.kind === 'edition';
   .he-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--radius-pill); font-weight: 700; text-decoration: none; }
   .he .he-button { background: var(--accent-amber); color: var(--selected-text); }
   .he-button:hover { filter: brightness(1.08); }
-  .he-map { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: 4px; text-decoration-color: var(--text-muted); }
+  .he-map { position: relative; display: block; margin: 22px 0 26px; border: 1px solid var(--border); border-radius: var(--radius-panel); overflow: hidden; background: var(--bg-card); text-decoration: none; }
+  .he-map:hover { border-color: var(--border-light); }
+  .he-map img { display: block; width: 100%; height: auto; min-height: 170px; object-fit: cover; }
+  .he-map-t { position: absolute; left: 0; bottom: 0; display: grid; gap: 2px; padding: 14px 18px; background: linear-gradient(to right, var(--bg-primary), transparent); padding-right: 60px; }
+  .he-map-t strong { font-family: var(--font-title); font-size: 1.7rem; line-height: 1.1; }
   .he-ai { margin: 18px 0 0; font-size: 0.88rem; color: var(--text-muted); }
   .he-ai a { text-underline-offset: 3px; }
   @media (min-width: 768px) {
