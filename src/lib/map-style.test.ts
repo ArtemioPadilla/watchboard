@@ -52,11 +52,15 @@ describe('buildCategoryIndex', () => {
 });
 
 describe('filterCategories', () => {
+  it('offers no category that holds nothing', () => {
+    expect(filterCategories(CATS, ['airstrike'], 'Other').map(c => c.id)).toEqual(['airstrike']);
+    expect(filterCategories(CATS, [], 'Other')).toEqual([]);
+  });
+
   it('adds one Other chip only when the data uses an undeclared id', () => {
-    expect(filterCategories(CATS, ['airstrike'], 'Other')).toHaveLength(2);
     const withOther = filterCategories(CATS, ['airstrike', 'strike', 'clinical'], 'Otros');
-    expect(withOther).toHaveLength(3);
-    expect(withOther[2]).toEqual({ id: OTHER_CATEGORY_ID, label: 'Otros', color: OTHER_CATEGORY_COLOR });
+    expect(withOther).toHaveLength(2);
+    expect(withOther[1]).toEqual({ id: OTHER_CATEGORY_ID, label: 'Otros', color: OTHER_CATEGORY_COLOR });
   });
 });
 

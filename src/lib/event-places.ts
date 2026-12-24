@@ -34,8 +34,9 @@
  * state at map.center) and from other trackers' map points whose name means
  * one place only (`sharedPlaces`); never a country centroid.
  *
- * The marker is drawn in its own category, never in a tracker category the
- * event was not filed under, and its card says the place came from the title.
+ * The marker takes the topic's category that answers for the event
+ * (`categoryOfEvent`), else one of its own; it is drawn as approximate and its
+ * card says the place came from the title.
  */
 import { buildGazetteer, normalizeName, withoutPartyNames, MIN_NAME_LENGTH, GAZETTEER_STOPWORDS, COMMON_WORDS, type Gazetteer, type GazetteerEntry } from './gazetteer';
 import { COUNTRY_ALIASES, COUNTRY_NAMES } from './country-names';
@@ -45,6 +46,7 @@ import { countryCode, placeKey, spotsOf, type KnownPlaces } from './known-places
 import type { CountryCollection } from './tracker-static-map';
 import type { FlatEvent } from './timeline-utils';
 import type { EventPlaceRecord } from './event-places-view';
+import { categoryFamily, type CategoryFamily, type MapCategoryDef } from './map-style';
 
 /** How far back events are placed. */
 export const EVENT_PLACES_DAYS = 90;
@@ -318,6 +320,37 @@ function saysWhere(before: string[]): boolean {
   return false;
 }
 
+/**
+ * What a headline is about, in the order it is asked. `cat` is read in a
+ * category's id and English label, `says` in the event's title and type.
+ */
+const SUBJECTS: { cat: RegExp; says: RegExp }[] = [
+  { cat: /\b(shipping|ships?|maritime|naval|piracy|vessels?)\b/, says: /\b(shipping|ships?|tankers?|supertankers?|vessels?|carriers?|seafarers?|maritime|piracy|pirates?|sailors?)\b/ },
+  { cat: /\b(energy|oil|refiner(y|ies)|gas)\b/, says: /\b(oil|crude|brent|refiner(y|ies)|gas|lng|pipelines?|power (plant|station|grid|substation)s?|blackouts?)\b/ },
+  { cat: /\b(humanitarian|civilians?)\b/, says: /\b(humanitarian|civilians?|aid|famine|hospitals?|children|refugees?|displaced)\b/ },
+  { cat: /\b(diplomatic|diplomacy|political|politics|governance)\b/, says: /\b(diplomatic|diplomacy|political|politics|talks|summit|elections?|parliament|ministers?|treaty|mediators?)\b/ },
+];
+/** A category of attacks or armies has a side, whatever else its name says. */
+const SIDED: readonly CategoryFamily[] = ['kinetic', 'military', 'front'];
+const wordsOf = (...parts: string[]) => parts.join(' ').toLowerCase().replace(/[-_/]+/g, ' ');
+
+/**
+ * The topic's own category an event belongs to, or none. A tanker on a mine in
+ * Hormuz goes with shipping, where a reader who picks "Shipping" looks for it;
+ * all of them used to be "Placed by headline", which says how the point was
+ * made and not what happened. Only when one category answers: a strike in a
+ * topic with one category for each side needs to know whose it was.
+ */
+export function categoryOfEvent(event: { title: string; type?: string }, categories: readonly MapCategoryDef[]): string | undefined {
+  const text = wordsOf(event.title, event.type ?? '');
+  for (const { cat, says } of SUBJECTS) {
+    if (!says.test(text)) continue;
+    const own = categories.filter((c) => cat.test(wordsOf(c.id, c.label)) && !SIDED.includes(c.family ?? categoryFamily(c.id, c.label)));
+    if (own.length === 1) return own[0].id;
+  }
+  return undefined;
+}
+
 function eventTier(ev: FlatEvent): 1 | 2 | 3 | 4 {
   const tiers = (ev.sources ?? []).map((s) => s.tier).filter((t): t is 1 | 2 | 3 | 4 => t === 1 || t === 2 || t === 3 || t === 4);
   return tiers.length ? (Math.min(...tiers) as 1 | 2 | 3 | 4) : 4;
@@ -334,6 +367,8 @@ export function placeEvents(input: {
   gazetteer: Gazetteer;
   world?: PlaceWorld;
   now: Date;
+  /** The topic's map categories: a placed event joins the one it belongs to. */
+  categories?: readonly MapCategoryDef[];
   days?: number;
   max?: number;
 }): EventPlace[] {
@@ -361,7 +396,8 @@ export function placeEvents(input: {
     const { entry } = found;
     const sameDay = pointsByDay.get(ev.resolvedDate) ?? [];
     if (sameDay.some((p) => Math.abs(p.lat - entry.lat) < SAME_PLACE_DEG && Math.abs(p.lon - entry.lon) < SAME_PLACE_DEG)) continue;
-    out.push({ id: ev.id, lat: entry.lat, lon: entry.lon, place: found.name, date: ev.resolvedDate, tier: eventTier(ev) });
+    const cat = categoryOfEvent(ev, input.categories ?? []);
+    out.push({ id: ev.id, lat: entry.lat, lon: entry.lon, place: found.name, date: ev.resolvedDate, tier: eventTier(ev), ...(cat ? { cat } : {}) });
   }
   return out;
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addDays, binDaysFor, clampWindow, daysBetween, defaultWindow, eventHistogram, isLiveTracker,
   lineTimeFactor, matchPreset, pointTimeFactor, presetWindow, stepWindow, timeState, timelineRange, timeViewParams, windowEndingOn, windowFromParams,
-  BEFORE_WINDOW_LINE, BEFORE_WINDOW_POINT, AGED_LINE, AGED_POINT, ageFactor, newestInWindow, latestBeforeWindow, eventsInWindow,
+  BEFORE_WINDOW_LINE, BEFORE_WINDOW_POINT, AGED_LINE, AGED_POINT, ageFactor, newestInWindow, latestBeforeWindow, eventsInWindow, recordRange, shiftWindow,
 } from './time-window';
 
 const TODAY = '2026-12-20';
@@ -133,19 +133,15 @@ describe('eventHistogram', () => {
     expect(binDaysFor(51_000)).toBe(365);
   });
 
-  it('counts events per bin and group, newest bin ending on the last day', () => {
+  it('counts events per bin, newest bin ending on the last day', () => {
     const range = { min: '2026-12-01', max: '2026-12-10' };
     const bins = eventHistogram([
-      { date: '2026-12-10', group: 'conflict' },
-      { date: '2026-12-10', group: 'conflict' },
-      { date: '2026-12-09', group: 'diplomacy' },
-      { date: '2026-12-01', group: 'conflict' },
-      { date: '2026-11-30', group: 'conflict' },
+      '2026-12-10', '2026-12-10', '2026-12-09', '2026-12-01', '2026-11-30',
     ], range, 3);
     expect(bins.map(b => [b.start, b.end])).toEqual([
       ['2026-12-01', '2026-12-01'], ['2026-12-02', '2026-12-04'], ['2026-12-05', '2026-12-07'], ['2026-12-08', '2026-12-10'],
     ]);
-    expect(bins[3]).toMatchObject({ total: 3, counts: { conflict: 2, diplomacy: 1 } });
+    expect(bins[3]).toMatchObject({ total: 3 });
     expect(bins[0].total).toBe(1);
     expect(bins.reduce((s, b) => s + b.total, 0)).toBe(4);
   });
@@ -155,6 +151,36 @@ describe('eventHistogram', () => {
     expect(bins).toHaveLength(7);
     expect(daysBetween(bins[0].start, bins[6].end)).toBe(6);
     expect(addDays(bins[0].start, 1)).toBe(bins[1].start);
+  });
+});
+
+describe('recordRange', () => {
+  const range = { min: '2014-09-21', max: '2026-12-24' };
+  const daily = Array.from({ length: 160 }, (_, i) => addDays('2026-07-13', i));
+
+  it('starts where the items follow one another, not at a stray one from years before (yemen-conflict)', () => {
+    expect(recordRange(range, ['2014-09-21', '2018-06-13', ...daily])).toEqual({ min: '2026-07-13', max: '2026-12-24' });
+    // The stray one is a place on the map, not an event: the range starts there all the same.
+    expect(recordRange(range, daily).min).toBe('2026-07-13');
+  });
+  it('keeps the whole range when the record is most of it, or few of the items', () => {
+    expect(recordRange({ min: '2026-06-01', max: '2026-12-24' }, ['2026-06-01', ...daily.slice(60)])).toEqual({ min: '2026-06-01', max: '2026-12-24' });
+    const old = Array.from({ length: 40 }, (_, i) => `${1980 + i}-01-01`);
+    expect(recordRange({ min: '1980-01-01', max: '2026-12-24' }, [...old, ...daily.slice(0, 5)]).min).toBe('1980-01-01');
+    expect(recordRange(range, [])).toEqual(range);
+  });
+});
+
+describe('shiftWindow', () => {
+  const range = { min: '2026-08-13', max: '2026-12-24' };
+  const win = { start: '2026-10-07', end: '2026-11-27' };
+  it('moves by whole days, keeping its length', () => {
+    expect(shiftWindow(win, -10, range)).toEqual({ start: '2026-09-27', end: '2026-11-17' });
+    expect(shiftWindow(win, 0, range)).toBe(win);
+  });
+  it('stops at either end of the range', () => {
+    expect(shiftWindow(win, -500, range)).toEqual({ start: '2026-08-13', end: '2026-10-03' });
+    expect(shiftWindow(win, 500, range)).toEqual({ start: '2026-11-03', end: '2026-12-24' });
   });
 });
 

@@ -25,9 +25,10 @@ import {
   eventHistogram,
   matchPreset,
   presetWindow,
+  recordRange,
+  shiftWindow,
 } from '../../lib/time-window';
-import { buildCategoryIndex, eventGroupColor, type MapCategoryDef } from '../../lib/map-style';
-import { eventTypeGroupId, eventTypeLabel } from '../../lib/ontology/event-types';
+import { buildCategoryIndex, type MapCategoryDef } from '../../lib/map-style';
 
 // ── Re-exports for downstream consumers ──
 
@@ -38,9 +39,12 @@ export type { StatsData } from '../../lib/timeline-bar-utils';
  * [start, end] over the tracker's range, read the same way in both.
  *
  *  - The bars are the events per day (or week, month, year on a long range),
- *    stacked by group, in the timeline's colours.
- *  - Two handles choose the window; "7 days", "30 days" and "All" set it;
- *    a click on the bars moves it there, keeping its length.
+ *    in one colour: colours belong to the map's categories, and a second key
+ *    under the same map gave the same red two meanings.
+ *  - Two handles choose the window; "7 days", "30 days" and "All" set it; the
+ *    window drags by its middle, and a click outside it moves it there.
+ *  - It starts where the topic's continuous record does (recordRange); "All"
+ *    shows the whole range.
  *  - Play moves the window forward and loops (the parent's playback).
  *  - LIVE and the wall clocks are for trackers followed day by day only.
  */
@@ -153,41 +157,29 @@ export default function UnifiedTimelineBar(props: Props) {
   const speedOptions = speeds ?? WINDOW_SPEEDS;
   const currentSpeedLabel = speedOptions.find(s => s.value === playbackSpeed)?.label ?? speedOptions[0].label;
 
+  const days = useMemo(() => events.map(ev => ev.resolvedDate), [events]);
+
+  // The part of the range the bar draws. "All" (or a window from before the
+  // record) opens the whole, and it stays open until a preset closes it: the
+  // axis must not change under a handle being dragged.
+  const record = useMemo(() => recordRange(range, [...days, ...lines.map(l => l.date)]), [range.min, range.max, days, lines]);
+  const [whole, setWhole] = useState(false);
+  const beyond = win.start < record.min;
+  useEffect(() => { if (beyond) setWhole(true); }, [beyond]);
+  const axis = whole || beyond ? range : record;
+
   // ── Days as indices on the bar ──
-  const span = daysBetween(range.min, range.max) + 1;
+  const span = daysBetween(axis.min, axis.max) + 1;
   const lastIdx = Math.max(1, span - 1);
-  const idx = useCallback((day: string) => Math.max(0, Math.min(span - 1, daysBetween(range.min, day))), [range.min, span]);
+  const idx = useCallback((day: string) => Math.max(0, Math.min(span - 1, daysBetween(axis.min, day))), [axis.min, span]);
   const pct = (i: number) => (i / lastIdx) * 100;
   const startIdx = idx(win.start);
   const endIdx = idx(win.end);
 
   // ── Histogram ──
-  const groupedEvents = useMemo(
-    () => events.map(ev => ({ date: ev.resolvedDate, group: eventTypeGroupId(ev.type) })),
-    [events],
-  );
-  const bins = useMemo(() => eventHistogram(groupedEvents, range), [groupedEvents, range]);
-  // Stack order: the most frequent group at the bottom, the same in every bar.
-  const groupOrder = useMemo(() => {
-    const totals = new Map<string, number>();
-    for (const e of groupedEvents) totals.set(e.group, (totals.get(e.group) ?? 0) + 1);
-    return [...totals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([g]) => g);
-  }, [groupedEvents]);
+  const bins = useMemo(() => eventHistogram(days, axis), [days, axis]);
   const maxBin = useMemo(() => bins.reduce((m, b) => Math.max(m, b.total), 0), [bins]);
-
-  const inWindow = useMemo(
-    () => groupedEvents.filter(e => e.date >= win.start && e.date <= win.end),
-    [groupedEvents, win.start, win.end],
-  );
-
-  // Legend: the groups of the events in the window, most frequent first.
-  const legend = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const e of inWindow) counts.set(e.group, (counts.get(e.group) ?? 0) + 1);
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([group]) => ({ group, color: eventGroupColor(group), label: eventTypeLabel(group, locale) }));
-  }, [inWindow, locale]);
+  const inWindow = useMemo(() => days.filter(d => d >= win.start && d <= win.end).length, [days, win.start, win.end]);
 
   // Days with events or lines, for the step buttons.
   const eventDates = useMemo(() => {
@@ -233,23 +225,40 @@ export default function UnifiedTimelineBar(props: Props) {
     onTimeChange(dayStart + Number(e.target.value) * 60000);
   };
 
-  // ── A click on the bars moves the window there ──
+  // ── The window drags by its middle; a click outside it moves it there ──
   const histRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; win: TimeWindow; days: number } | null>(null);
+  const dayAt = (clientX: number) => {
+    const r = histRef.current!.getBoundingClientRect();
+    return ((clientX - r.left) / Math.max(1, r.width)) * lastIdx;
+  };
   const onBarsPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     // The handles take their own drags.
-    if ((e.target as HTMLElement).tagName === 'INPUT') return;
-    const el = histRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
-    onWindowChange(endOn(addDays(range.min, Math.round(frac * lastIdx))));
+    if (e.button !== 0 || (e.target as HTMLElement).tagName === 'INPUT' || !histRef.current) return;
+    const day = dayAt(e.clientX);
+    // A window over the whole range has nowhere to go: a press there sets its end, as outside.
+    if (win.start > range.min && day >= startIdx && day <= endIdx) {
+      drag.current = { x: day, win, days: 0 };
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      return;
+    }
+    onWindowChange(endOn(addDays(axis.min, Math.round(Math.max(0, Math.min(lastIdx, day))))));
   };
+  const onBarsPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const by = Math.round(dayAt(e.clientX) - d.x);
+    if (by === d.days) return;
+    d.days = by;
+    onWindowChange(shiftWindow(d.win, by, axis));
+  };
+  const endBarsDrag = () => { drag.current = null; };
 
   const histogramSummary = tf('timeline.histogram', locale, {
-    n: groupedEvents.filter(e => e.date >= range.min && e.date <= range.max).length,
-    from: formatDate(range.min, locale),
-    to: formatDate(range.max, locale),
-    inWindow: inWindow.length,
+    n: days.filter(d => d >= axis.min && d <= axis.max).length,
+    from: formatDate(axis.min, locale),
+    to: formatDate(axis.max, locale),
+    inWindow,
   });
 
   return (
@@ -270,7 +279,7 @@ export default function UnifiedTimelineBar(props: Props) {
           aria-label={t('timeline.prevEvent', locale)}
           title={t('timeline.prevEventDate', locale)}
         >
-          &#9664;
+          <span aria-hidden="true">&#8592;</span>
         </button>
         <button
           className="utl-btn utl-play wb-pill wb-pill--icon"
@@ -287,7 +296,7 @@ export default function UnifiedTimelineBar(props: Props) {
           aria-label={t('timeline.nextEvent', locale)}
           title={t('timeline.nextEventDate', locale)}
         >
-          &#9654;
+          <span aria-hidden="true">&#8594;</span>
         </button>
 
         <div className="utl-settings">
@@ -329,9 +338,9 @@ export default function UnifiedTimelineBar(props: Props) {
 
         <span className="utl-current-date" data-testid="timeline-window-label">
           {formatDateRange(win.start, win.end, locale)}
-          {inWindow.length > 0 && (
-            <span className="utl-event-badge" title={tf('timeline.eventsInWindow', locale, { n: inWindow.length })}>
-              {inWindow.length}
+          {inWindow > 0 && (
+            <span className="utl-event-badge" title={tf('timeline.eventsInWindow', locale, { n: inWindow })}>
+              {inWindow === 1 ? t('timeline.eventsOne', locale) : tf('timeline.eventsMany', locale, { n: inWindow })}
             </span>
           )}
         </span>
@@ -363,7 +372,7 @@ export default function UnifiedTimelineBar(props: Props) {
               // "All" alone says nothing out of context; the name keeps the visible word (WCAG 2.5.3).
               aria-label={`${t('timeline.windowGroup', locale)}: ${label}`}
               data-preset={p.id}
-              onClick={() => onWindowChange(presetWindow(p.id, range, win.end))}
+              onClick={() => { setWhole(p.id === 'all'); onWindowChange(presetWindow(p.id, range, win.end)); }}
             >
               {label}
             </button>
@@ -393,14 +402,22 @@ export default function UnifiedTimelineBar(props: Props) {
 
       {/* ── Row 3: the bars and the two handles ── */}
       <div className="utl-track-container">
-        <span className="utl-date-edge">{formatDate(range.min, locale)}</span>
+        <span className="utl-date-edge">{formatDate(axis.min, locale)}</span>
         <div
           className="utl-hist"
           ref={histRef}
           onPointerDown={onBarsPointerDown}
+          onPointerMove={onBarsPointerMove}
+          onPointerUp={endBarsDrag}
+          onPointerCancel={endBarsDrag}
           data-testid="timeline-histogram"
         >
           <span className="sr-only">{histogramSummary}</span>
+          <div
+            className={`utl-hist-window${win.start > range.min ? ' is-movable' : ''}`}
+            style={{ left: `${pct(startIdx)}%`, width: `${Math.max(0, pct(endIdx) - pct(startIdx))}%` }}
+            aria-hidden="true"
+          />
           <svg
             className="utl-hist-bars"
             viewBox={`0 0 ${span} ${HIST_H}`}
@@ -409,37 +426,23 @@ export default function UnifiedTimelineBar(props: Props) {
           >
             {bins.map(bin => {
               if (!bin.total) return null;
-              const x = daysBetween(range.min, bin.start);
+              const x = daysBetween(axis.min, bin.start);
               const w = daysBetween(bin.start, bin.end) + 1;
               const gap = w > 2 ? w * 0.15 : 0;
-              let y = HIST_H;
               // Square-root height: one war week of 300 events must not flatten
-              // every quiet week to nothing. The groups share the bar by count.
-              const barH = Math.sqrt(bin.total / Math.max(1, maxBin)) * (HIST_H - 2);
-              const h = (n: number) => (n / bin.total) * barH;
+              // every quiet week to nothing.
+              const h = Math.max(0.6, Math.sqrt(bin.total / Math.max(1, maxBin)) * (HIST_H - 2));
               return (
-                <g key={bin.start}>
+                <rect key={bin.start} x={x + gap / 2} y={HIST_H - h} width={w - gap} height={h}>
                   <title>{tf('timeline.barTitle', locale, { range: formatDateRange(bin.start, bin.end, locale), n: bin.total })}</title>
-                  {groupOrder.map(g => {
-                    const n = bin.counts[g];
-                    if (!n) return null;
-                    const hh = Math.max(0.6, h(n));
-                    y -= hh;
-                    return <rect key={g} x={x + gap / 2} y={y} width={w - gap} height={hh} fill={eventGroupColor(g)} />;
-                  })}
-                </g>
+                </rect>
               );
             })}
           </svg>
           {/* What is outside the window steps back, as on the map. */}
           <div className="utl-hist-out" style={{ left: 0, width: `${pct(startIdx)}%` }} aria-hidden="true" />
           <div className="utl-hist-out" style={{ left: `${pct(endIdx)}%`, right: 0 }} aria-hidden="true" />
-          <div
-            className="utl-hist-window"
-            style={{ left: `${pct(startIdx)}%`, width: `${Math.max(0, pct(endIdx) - pct(startIdx))}%` }}
-            aria-hidden="true"
-          />
-          {markDate && markDate >= range.min && markDate <= range.max && (
+          {markDate && markDate >= axis.min && markDate <= axis.max && (
             <div className="utl-hist-mark" style={{ left: `${pct(idx(markDate))}%` }} title={formatDate(markDate, locale)} aria-hidden="true" />
           )}
           <input
@@ -454,7 +457,7 @@ export default function UnifiedTimelineBar(props: Props) {
             aria-label={t('timeline.windowStart', locale)}
             aria-valuetext={formatDate(win.start, locale)}
             onChange={e => {
-              const d = addDays(range.min, Math.min(Number(e.target.value), endIdx));
+              const d = addDays(axis.min, Math.min(Number(e.target.value), endIdx));
               onWindowChange(clampWindow({ start: d, end: win.end }, range));
             }}
           />
@@ -467,12 +470,12 @@ export default function UnifiedTimelineBar(props: Props) {
             aria-label={t('timeline.windowEnd', locale)}
             aria-valuetext={formatDate(win.end, locale)}
             onChange={e => {
-              const d = addDays(range.min, Math.max(Number(e.target.value), startIdx));
+              const d = addDays(axis.min, Math.max(Number(e.target.value), startIdx));
               onWindowChange(clampWindow({ start: win.start, end: d }, range));
             }}
           />
         </div>
-        <span className="utl-date-edge">{formatDate(range.max, locale)}</span>
+        <span className="utl-date-edge">{formatDate(axis.max, locale)}</span>
       </div>
 
       {/* ── Row 4: hour of the day (globe) ── */}
@@ -527,9 +530,13 @@ export default function UnifiedTimelineBar(props: Props) {
       {/* ── Row 5: stats ── */}
       {stats && (
         <div className="utl-stats">
-          <span>{stats.locations} {t('timeline.locations', locale)}</span>
-          <span className="utl-stats-sep">&middot;</span>
-          <span>{stats.vectors} {t('timeline.vectors', locale)}</span>
+          {stats.onMap ? <OnMap {...stats.onMap} locale={locale} /> : (
+            <>
+              <span>{stats.locations} {t('timeline.locations', locale)}</span>
+              <span className="utl-stats-sep">&middot;</span>
+              <span>{stats.vectors} {t('timeline.vectors', locale)}</span>
+            </>
+          )}
           {stats.sats != null && (
             <>
               <span className="utl-stats-sep">&middot;</span>
@@ -613,17 +620,18 @@ export default function UnifiedTimelineBar(props: Props) {
           )}
         </div>
       )}
-
-      {/* ── Row 6: legend ── */}
-      <div className="utl-legend">
-        {legend.map(item => (
-          <span key={item.group} className="utl-legend-item" data-group={item.group}>
-            <span className="utl-legend-dot" style={{ background: item.color }} aria-hidden="true" />
-            {item.label}
-          </span>
-        ))}
-      </div>
     </div>
+  );
+}
+
+/** What the map draws for these dates, each number with its name. */
+function OnMap({ inWindow, bases, earlier, locale }: NonNullable<StatsData['onMap']> & { locale: ReturnType<typeof useLocale> }) {
+  return (
+    <>
+      <span>{tf('timeline.onMap', locale, { n: inWindow })}</span>
+      {bases > 0 && <><span className="utl-stats-sep">&middot;</span><span>{tf('timeline.bases', locale, { n: bases })}</span></>}
+      {earlier > 0 && <><span className="utl-stats-sep">&middot;</span><span>{tf('timeline.onMapEarlier', locale, { n: earlier })}</span></>}
+    </>
   );
 }
 

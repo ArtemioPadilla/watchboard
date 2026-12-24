@@ -118,6 +118,7 @@ function LoadedMap({ trackerSlug, dataUrl, locale = 'en', categories, ...map }: 
                 events={data.events}
                 categories={merged.categories}
                 pageScroll={!full}
+                onCloseLayers={layers ? () => setLayers(false) : undefined}
               />
             </Suspense>
           </AlsoInContext.Provider>

@@ -7,7 +7,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { MapCategory } from '../../lib/map-utils';
-import { catColor, lineColor, WEAPON_TYPE_WEIGHTS, weaponLabel, strikeStatusLabel, computeArcPositions } from './map-helpers';
+import { lineColor, WEAPON_TYPE_WEIGHTS, weaponLabel, strikeStatusLabel, computeArcPositions } from './map-helpers';
 import type { OverlayData } from './useMapOverlays';
 import type { FlightData } from './useMapFlights';
 
@@ -15,13 +15,15 @@ import type { FlightData } from './useMapFlights';
 export interface ViewBounds { latMin: number; latMax: number; lonMin: number; lonMax: number }
 import MapArcAnimator from './MapArcAnimator';
 import { buildCategoryIndex, lineDashFor, tierOutline, type CategoryFamily } from '../../lib/map-style';
+import { shapeMarkup } from '../../lib/map-shapes';
+import { isApprox } from '../../lib/event-places-view';
 import { profileFeatures, type ProfileFeatures } from '../../lib/map-profile';
 import MapFactCards from './MapFactCards';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import { t, tf } from '../../i18n/translations';
 import type { Locale } from '../../i18n/translations';
 import {
-  boundsOf, clipLabel, clusterByPixels, clusterMarkerSize, CLUSTER_RADIUS_PX, estimateLabelWidth, labelPriority, markerBox, placeLabels, SELECTED_LABEL_MAX_CHARS, shortLabel, worldPx,
+  boundsOf, clipLabel, clusterByPixels, clusterMarkerSize, CLUSTER_RADIUS_PX, countSpot, IN_WINDOW_PRIORITY, estimateLabelWidth, labelPriority, markerBox, placeLabels, SELECTED_LABEL_MAX_CHARS, shortLabel, worldPx,
   type LabelCandidate, type Obstacle, type PixelCluster,
 } from '../../lib/map-declutter';
 import { useLocale } from '../../i18n/useLocale';
@@ -72,7 +74,7 @@ interface Props {
   focus?: { lat: number; lon: number; key: number } | null;
   /** Map profile (map-profile.ts): arcs, dashes, pulses, base glyphs, projectiles. Neutral when absent. */
   features?: ProfileFeatures;
-  /** A click on a grouped marker (plan F3): its points, newest first. */
+  /** A click on a grouped marker (plan F3): its points, newest first; those of the window are the ones its number counts. */
   onSelectStack?: (ids: string[]) => void;
   /**
    * The earlier half of a date comparison (MapCompare.tsx): no controls and
@@ -213,16 +215,37 @@ function buildLineTooltip(line: MapLine, locale: Locale = 'en'): string {
   return parts.join(' | ');
 }
 
-/** Create a DivIcon for military bases */
-function baseIcon(): L.DivIcon {
-  return L.divIcon({
-    className: 'base-marker',
-    // The glyph is decoration: with it in the name, ten bases read as
-    // "⬟ ⬟ ⬟ …" to a screen reader (A11Y-06). The marker's `title` names it.
-    html: '<span class="base-marker-inner" aria-hidden="true">\u2B1F</span>',
-    iconSize: [24, 24],
-    iconAnchor: [12, 12],
-  });
+const shapeIcons = new Map<string, L.DivIcon>();
+/**
+ * A place's mark: the silhouette of its category's family (map-shapes.ts, the
+ * globe's own) in the category's colour, outlined by source tier; hollow when
+ * the place was read from a headline. A drawing, never part of the name
+ * (A11Y-06). One icon object per look, as with clusterIcon.
+ */
+function shapeIcon(family: CategoryFamily, color: string, tier: number, radius: number, approx: boolean, base: boolean): L.DivIcon {
+  const key = `${family}|${color}|${tier}|${radius}|${approx}|${base}`;
+  let icon = shapeIcons.get(key);
+  if (!icon) {
+    const size = Math.round(radius * 2.9);
+    const box = 32 / size;
+    const outline = tierOutline(tier);
+    const markup = shapeMarkup(family, {
+      fill: color,
+      fillOpacity: approx ? 0.15 : 0.9 * outline.fill,
+      stroke: approx ? color : outline.ring ?? color,
+      strokeWidth: (approx ? 2 : outline.weight) * box,
+      dashArray: outline.dashArray?.split(',').map(n => Number(n) * box).join(','),
+      dot: approx ? color : MARK_LIGHT,
+    });
+    icon = L.divIcon({
+      className: base ? 'map-mark base-marker' : 'map-mark',
+      html: `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true" data-shape="${family}"${approx ? ' data-approx' : ''}>${markup}</svg>`,
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2],
+    });
+    shapeIcons.set(key, icon);
+  }
+  return icon;
 }
 
 // ────────────────────────────────────────────
@@ -246,15 +269,18 @@ function quakeColor(depth: number): string {
 // ────────────────────────────────────────────
 
 /**
- * Disables Leaflet scroll-wheel zoom until the user clicks/focuses the map,
- * and re-disables it when the pointer/focus leaves. Restores normal page
- * scrolling over the (viewport-dominating) map; +/- zoom controls and
- * drag/pinch remain unaffected.
+ * While `on` (a page scrolls behind the map), the wheel zooms only once the
+ * reader has clicked or focused the map, until the pointer or focus leaves:
+ * the page scrolls past it. In full screen there is no page, so it zooms.
  */
-function ScrollZoomGuard() {
+function ScrollZoomGuard({ on }: { on: boolean }) {
   const map = useMap();
 
   useEffect(() => {
+    if (!on) {
+      map.scrollWheelZoom.enable();
+      return;
+    }
     const container = map.getContainer();
     const enable = () => map.scrollWheelZoom.enable();
     const disable = () => map.scrollWheelZoom.disable();
@@ -271,7 +297,7 @@ function ScrollZoomGuard() {
       container.removeEventListener('mouseleave', disable);
       container.removeEventListener('focusout', disable);
     };
-  }, [map]);
+  }, [map, on]);
 
   return null;
 }
@@ -451,6 +477,13 @@ function MarkerKeyboardNav() {
   return null;
 }
 
+/** The credit in words: Leaflet's own prefix brings a flag of Ukraine, which sat on the map of Gaza. */
+function PlainCredit() {
+  const map = useMap();
+  useEffect(() => { map.attributionControl?.setPrefix('<a href="https://leafletjs.com">Leaflet</a>'); }, [map]);
+  return null;
+}
+
 /** Hands the Leaflet map to the owner once (the compare view syncs two maps). */
 function MapReady({ onMap }: { onMap: (map: L.Map) => void }) {
   const map = useMap();
@@ -471,26 +504,42 @@ function coveredBelow(map: L.Map): number {
  * size and the time bar's height is known: `MapContainer` centres the bounds
  * in the whole container, and on a computer the bar hid the southern third of
  * them (47 of sudan-conflict's places, 2026-12-24).
+ *
+ * A new size (full screen and back) frames the places again while the reader
+ * has not moved the map, and keeps the centre once they have. Leaflet's own
+ * way kept the top left corner: Colombia ended up in it, with Cuba and Haiti
+ * in sight.
  */
 function SizeWatcher({ bounds, refit }: { bounds?: L.LatLngBounds; refit: boolean }) {
   const map = useMap();
   const fitted = useRef(false);
+  const moved = useRef(false);
   useEffect(() => {
     const container = map.getContainer();
-    const fitOnce = () => {
-      if (fitted.current || container.clientWidth === 0 || container.clientHeight === 0) return;
-      fitted.current = true;
-      if (refit && bounds) map.fitBounds(bounds, { paddingBottomRight: [0, coveredBelow(map)], animate: false });
-    };
-    fitOnce();
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(() => {
+    let ours = false;
+    let frame = 0;
+    const byUs = (act: () => void) => { ours = true; act(); ours = false; };
+    const onMove = () => { if (!ours) moved.current = true; };
+    const fit = () => {
       if (container.clientWidth === 0 || container.clientHeight === 0) return;
-      map.invalidateSize({ pan: false });
-      fitOnce();
+      fitted.current = true;
+      if (refit && bounds && !moved.current) byUs(() => map.fitBounds(bounds, { paddingBottomRight: [0, coveredBelow(map)], animate: false }));
+    };
+    if (!fitted.current) fit();
+    map.on('movestart zoomstart', onMove);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => {
+      if (container.clientWidth === 0 || container.clientHeight === 0) return;
+      byUs(() => map.invalidateSize({ pan: true, animate: false }));
+      // Once the time bar has its new height too.
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fit);
     });
-    observer.observe(container);
-    return () => observer.disconnect();
+    observer?.observe(container);
+    return () => {
+      cancelAnimationFrame(frame);
+      map.off('movestart zoomstart', onMove);
+      observer?.disconnect();
+    };
   }, [map, bounds, refit]);
   return null;
 }
@@ -607,14 +656,13 @@ export default function LeafletMap({
   const fade = (pt: MapPoint, selected: boolean) => (selected ? 1 : dim(false) * timeOf(pt));
   const inWindow = (pt: MapPoint) => !timeWindow || pointTimeFactor(pt.date, timeWindow, pt.base) === 1;
   // The newest of the window wears a ring while time moves (a live tracker or
-  // a replay; plan F4b), and stays out of groups. A finished story shown
+  // a replay; plan F4b), its group's when it has one. A finished story shown
   // whole has no "newest".
   const freshest = useMemo(
     () => (timeWindow && aging ? newestInWindow(points, timeWindow) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [points, timeWindow?.start, timeWindow?.end, aging],
   );
-  const freshIds = useMemo(() => new Set(freshest.map(p => p.id)), [freshest]);
   const ringPoint = selectedPointIds && selectedPointIds.size > 0 ? points.find(p => selectedPointIds.has(p.id)) : undefined;
   const selectedLine = selectedLineId ? lines.find(l => l.id === selectedLineId) : undefined;
   const selectedLineMid = useMemo(() => {
@@ -630,15 +678,17 @@ export default function LeafletMap({
   const [zoom, setZoom] = useState<number | null>(null);
   const onZoom = useCallback((z: number) => setZoom(z), []);
   const newest = useMemo(() => points.reduce((m, p) => (p.date > m ? p.date : m), ''), [points]);
-  // Points close together on screen are one marker with a count. Selected
-  // points stay out of it, so the ring sits on the point itself.
+  // Points close together on screen are one marker. What is inside the window
+  // leads it and is what its number counts; what came before is under it, in
+  // the list it opens. The one selected point stays out, so the ring sits on
+  // the point itself.
   const clusters = useMemo((): PixelCluster<MapPoint>[] => {
     const single = (p: MapPoint): PixelCluster<MapPoint> => ({ id: p.id, lat: p.lat, lon: p.lon, members: [p] });
     if (zoom === null) return regularPoints.map(single);
-    const isPinned = (p: MapPoint) => !!selectedPointIds?.has(p.id) || freshIds.has(p.id);
-    const free = regularPoints.filter(p => !isPinned(p));
-    const pinned = regularPoints.filter(isPinned);
-    const group = (pts: MapPoint[]) => clusterByPixels(pts, zoom, CLUSTER_RADIUS_PX, p => labelPriority(p, newest));
+    const alone = selectedPointIds?.size === 1 ? selectedPointIds : undefined;
+    const free = regularPoints.filter(p => !alone?.has(p.id));
+    const pinned = regularPoints.filter(p => alone?.has(p.id));
+    const group = (pts: MapPoint[]) => clusterByPixels(pts, zoom, CLUSTER_RADIUS_PX, p => labelPriority(p, newest) + (inWindow(p) ? IN_WINDOW_PRIORITY : 0));
     if (story) {
       const now = group(free.filter(inWindow));
       // A spot the chapter marks needs no second, faint mark of what was there before.
@@ -646,13 +696,12 @@ export default function LeafletMap({
       const clear = (c: PixelCluster<MapPoint>) => { const w = worldPx(c.lat, c.lon, zoom); return !at.some(n => Math.hypot(n.x - w.x, n.y - w.y) < 2 * CLUSTER_RADIUS_PX); };
       return [...group(free.filter(p => !inWindow(p))).filter(clear), ...now, ...pinned.map(single)];
     }
-    return [
-      ...group(free),
-      ...pinned.map(single),
-    ];
-    // inWindow reads timeWindow; only a story groups by it.
+    return [...group(free), ...pinned.map(single)];
+    // inWindow reads timeWindow.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [regularPoints, zoom, selectedPointIds, freshIds, newest, story, story && timeWindow?.start, story && timeWindow?.end]);
+  }, [regularPoints, zoom, selectedPointIds, newest, story, timeWindow?.start, timeWindow?.end]);
+  /** How many a marker's number counts. */
+  const countOf = (c: PixelCluster<MapPoint>) => countSpot(c.members, inWindow).counted.length;
   // Permanent labels never overlap: the highest priority is placed first and
   // one that would collide stays a hover tooltip. The selection's name is
   // placed first, whatever its rank.
@@ -673,7 +722,7 @@ export default function LeafletMap({
     for (const pt of frontPoints) if (showPermanentLabel(pt) && inWindow(pt) && !selectedPointIds?.has(pt.id)) add(pt, 10);
     for (const c of clusters) {
       const lead = c.members[0];
-      if (showPermanentLabel(lead) && inWindow(lead) && !selectedPointIds?.has(lead.id)) add(lead, c.members.length > 1 ? 13 : 8);
+      if (showPermanentLabel(lead) && inWindow(lead) && !selectedPointIds?.has(lead.id)) add(lead, countOf(c) > 1 ? 13 : 8);
     }
     // A name never covers another marker of the window (audit F5).
     const obstacles: Obstacle[] = [];
@@ -686,7 +735,7 @@ export default function LeafletMap({
     for (const c of clusters) {
       const lead = c.members[0];
       if (!c.members.some(inWindow)) continue;
-      block(lead, c.members.length > 1 ? clusterSize(c.members.length) / 2 : markerRadius(lead.cat, lead.tier));
+      block(lead, countOf(c) > 1 ? clusterSize(countOf(c)) / 2 : markerRadius(lead.cat, lead.tier));
     }
     return placeLabels(cands, { always, obstacles });
     // inWindow reads timeWindow.
@@ -696,6 +745,40 @@ export default function LeafletMap({
   const isLabelled = (id: string) => labelled.has(id) && !selectedPointIds?.has(id);
   // A permanent label names the place; hovering an unlabelled point shows it all.
   const tooltipText = (pt: MapPoint) => (isLabelled(pt.id) ? shortLabel(pt.label) : pt.label);
+
+  // One ring per spot: the newest three of a day are often in one group.
+  const freshSpots: { pt: MapPoint; spot: PixelCluster<MapPoint> }[] = [];
+  for (const pt of freshest) {
+    const spot = clusters.find(c => c.members.includes(pt)) ?? { id: pt.id, lat: pt.lat, lon: pt.lon, members: [pt] };
+    if (!freshSpots.some(f => f.spot === spot)) freshSpots.push({ pt, spot });
+  }
+
+  // What the window holds is drawn over what came before it, the best source on top.
+  const above = (pt: MapPoint) => (selectedPointIds?.has(pt.id) ? 40_000 : inWindow(pt) ? 20_000 : 0) + (4 - pt.tier) * 2_000;
+  /** A marker's name: always drawn when it fits, else on hover. */
+  const tag = (pt: MapPoint, gap: number) => (
+    <Tooltip key={isLabelled(pt.id) ? 'label' : 'hover'} permanent={isLabelled(pt.id)} direction="top" offset={[0, -gap]} className="dark-tooltip">
+      {tooltipText(pt)}
+    </Tooltip>
+  );
+  /** One place, in the shape and colour of its category. */
+  const mark = (pt: MapPoint, o: { radius?: number; base?: boolean; open?: () => void; name?: string; selected?: boolean } = {}) => {
+    const { family, color } = catIndex.resolve(pt.cat);
+    const radius = o.radius ?? markerRadius(pt.cat, pt.tier);
+    return (
+      <Marker
+        key={`${pt.id}-${o.name ?? ''}`}
+        position={[pt.lat, pt.lon]}
+        icon={shapeIcon(family, color, pt.tier, radius, isApprox(pt), !!o.base)}
+        opacity={fade(pt, o.selected ?? !!selectedPointIds?.has(pt.id))}
+        zIndexOffset={above(pt)}
+        keyboard={false}
+        eventHandlers={{ click: o.open ?? (() => onSelectPoint(pt)), add: nameMarker(o.name ?? pt.label, locale) }}
+      >
+        {tag(pt, radius + 4)}
+      </Marker>
+    );
+  };
 
   // Memoised: SizeWatcher's effect depends on it.
   const bounds = useMemo(() => (mapBounds
@@ -725,7 +808,8 @@ export default function LeafletMap({
       <ZoomTracker onZoom={onZoom} />
       {!passive && (
         <>
-          <ScrollZoomGuard />
+          <ScrollZoomGuard on={pageScroll} />
+          <PlainCredit />
           <TouchPanGuard on={pageScroll} />
           <MarkerKeyboardNav />
           <ViewReporter onViewChange={onViewChange} />
@@ -913,136 +997,45 @@ export default function LeafletMap({
         );
       })}
 
-      {/* Military bases -- pentagon icon, always visible; the name when it fits */}
-      {basePoints.map(pt => (
-        <Marker
-          key={pt.id}
-          position={[pt.lat, pt.lon]}
-          icon={baseIcon()}
-          title={pt.label}
-          opacity={fade(pt, !!selectedPointIds?.has(pt.id))}
-          keyboard={false}
-          eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label, locale) }}
-        >
-          <Tooltip
-            key={isLabelled(pt.id) ? 'label' : 'hover'}
-            permanent={isLabelled(pt.id)}
-            direction="top"
-            offset={[0, -14]}
-            className="dark-tooltip base-tooltip"
-          >
-            {tooltipText(pt)}
-          </Tooltip>
-        </Marker>
-      ))}
+      {/* Bases and front zones: always a mark of their own, never in a group. */}
+      {basePoints.map(pt => mark(pt, { radius: 8, base: true }))}
+      {frontPoints.map(pt => mark(pt))}
 
-      {/* Front zone markers */}
-      {frontPoints.map(pt => {
-        const color = catColor(pt.cat, categories);
+      {/* Everything else: one marker per screen spot (plan F3). */}
+      {clusters.map(c => {
+        const pt = c.members[0];
+        if (c.members.length === 1) return mark(pt);
+        const { counted, earlier } = countSpot(c.members, inWindow);
+        const ids = [...c.members].sort(byNewest).map(m => m.id);
+        const open = () => (onSelectStack ? onSelectStack(ids) : onSelectPoint(pt));
+        const before = earlier.length > 0 ? ` · ${tf('map.clusterEarlier', locale, { n: earlier.length })}` : '';
+        const selected = ids.some(id => selectedPointIds?.has(id));
+        // One of these dates over older ones: its own mark, and the list behind it.
+        if (counted.length === 1) return mark(pt, { open, name: pt.label + before, selected });
+        const name = tf('map.clusterLabel', locale, { n: counted.length, place: pt.label }) + before;
         return (
-          <CircleMarker
-            key={pt.id}
-            center={[pt.lat, pt.lon]}
-            radius={markerRadius(pt.cat, pt.tier)}
-            bubblingMouseEvents={false}
-            pathOptions={{
-              color,
-              fillColor: color,
-              fillOpacity: 0.7 * fade(pt, !!selectedPointIds?.has(pt.id)),
-              opacity: fade(pt, !!selectedPointIds?.has(pt.id)),
-              weight: 2,
-            }}
-            eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label, locale) }}
+          <Marker
+            key={`cl-${c.id}-${c.members.length}-${counted.length}`}
+            position={[c.lat, c.lon]}
+            icon={clusterIcon(counted.length, catIndex.resolve(pt.cat).color)}
+            title={name}
+            opacity={selected ? 1 : dim(false) * Math.max(...c.members.map(timeOf))}
+            zIndexOffset={above(pt)}
+            keyboard={false}
+            eventHandlers={{ click: open, add: nameMarker(name, locale) }}
           >
-            <Tooltip
-              key={isLabelled(pt.id) ? 'label' : 'hover'}
-              permanent={isLabelled(pt.id)}
-              direction="top"
-              offset={[0, -10]}
-              className="dark-tooltip"
-            >
-              {tooltipText(pt)}
-            </Tooltip>
-          </CircleMarker>
+            {tag(pt, 12)}
+          </Marker>
         );
       })}
 
-      {/* Regular map points -- one marker per screen spot (plan F3), the
-          lead's tier on top */}
-      {[...clusters]
-        .sort((a, b) => (story ? Number(a.members.some(inWindow)) - Number(b.members.some(inWindow)) : 0) || b.members[0].tier - a.members[0].tier)
-        .map(c => {
-          const pt = c.members[0];
-          const color = catColor(pt.cat, categories);
-          if (c.members.length > 1) {
-            const ids = [...c.members].sort(byNewest).map(m => m.id);
-            const name = tf('map.clusterLabel', locale, { n: c.members.length, place: pt.label });
-            return (
-              <Marker
-                key={`cl-${c.id}-${c.members.length}`}
-                position={[c.lat, c.lon]}
-                icon={clusterIcon(c.members.length, color)}
-                title={name}
-                opacity={dim(false) * Math.max(...c.members.map(timeOf))}
-                keyboard={false}
-                eventHandlers={{
-                  click: () => (onSelectStack ? onSelectStack(ids) : onSelectPoint(pt)),
-                  add: nameMarker(name, locale),
-                }}
-              >
-                <Tooltip
-                  key={isLabelled(pt.id) ? 'label' : 'hover'}
-                  permanent={isLabelled(pt.id)}
-                  direction="top"
-                  offset={[0, -12]}
-                  className="dark-tooltip"
-                >
-                  {tooltipText(pt)}
-                </Tooltip>
-              </Marker>
-            );
-          }
-          const radius = markerRadius(pt.cat, pt.tier);
-          // Tier is the outline (map-style.ts tierOutline), never a pulse.
-          const outline = tierOutline(pt.tier);
-          const selected = !!selectedPointIds?.has(pt.id);
-
-          return (
-            <CircleMarker
-              key={pt.id}
-              center={[pt.lat, pt.lon]}
-              radius={radius}
-              bubblingMouseEvents={false}
-              pathOptions={{
-                color: outline.ring ?? color,
-                fillColor: color,
-                fillOpacity: 0.8 * outline.fill * fade(pt, selected),
-                opacity: fade(pt, selected),
-                weight: outline.weight,
-                dashArray: outline.dashArray,
-              }}
-              eventHandlers={{ click: () => onSelectPoint(pt), add: nameMarker(pt.label, locale) }}
-            >
-              <Tooltip
-                key={isLabelled(pt.id) ? 'label' : 'hover'}
-                permanent={isLabelled(pt.id)}
-                direction="top"
-                offset={[0, -8]}
-                className="dark-tooltip"
-              >
-                {tooltipText(pt)}
-              </Tooltip>
-            </CircleMarker>
-          );
-        })}
-
       {/* ── The newest of the window: a thin static ring (plan F4b), none
           while something is selected. ── */}
-      {!hasSelection && freshest.map(pt => (
+      {!hasSelection && freshSpots.map(({ pt, spot }) => (
         <CircleMarker
           key={`fresh-${pt.id}`}
-          center={[pt.lat, pt.lon]}
-          radius={markerRadius(pt.cat, pt.tier) + 5}
+          center={[spot.lat, spot.lon]}
+          radius={(countOf(spot) > 1 ? clusterSize(countOf(spot)) / 2 : markerRadius(pt.cat, pt.tier) + 1) + 4}
           interactive={false}
           className="map-newest-ring"
           pathOptions={{ color: MARK_LIGHT, weight: 1.5, fill: false, opacity: 0.8 }}

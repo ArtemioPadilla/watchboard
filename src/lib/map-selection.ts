@@ -128,6 +128,25 @@ export function selectionAnchor(
   return p ? { lat: p.lat, lon: p.lon } : null;
 }
 
+/** Room kept between the selected place and the card, in px. */
+const CARD_GAP = 24;
+
+/**
+ * How far to move the view ([x, y] for Leaflet's panBy) so the selection's
+ * card does not cover its place, or null when it does not. Beside a narrow
+ * card there is room to its right; a card as wide as the map (a phone) leaves
+ * only what is above it.
+ */
+export function clearOfCard(
+  at: { x: number; y: number },
+  card: { left: number; right: number; top: number; bottom: number },
+  mapWidth: number,
+): [number, number] | null {
+  if (at.x < card.left - CARD_GAP || at.x > card.right + CARD_GAP || at.y < card.top - CARD_GAP || at.y > card.bottom + CARD_GAP) return null;
+  if (mapWidth - card.right > 3 * CARD_GAP) return [at.x - (card.right + mapWidth) / 2, 0];
+  return [0, at.y - card.top / 2];
+}
+
 /** The date "See on the timeline" moves to. */
 export function selectionDate(
   sel: MapSelection | null,

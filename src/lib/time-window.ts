@@ -163,6 +163,36 @@ export function inSpans(spans: TimelineSpans, day: string): boolean {
   return d >= spans.period.min && d <= (spans.after ?? spans.period).max;
 }
 
+/** Two dated items further apart than this break a story's continuous record. */
+export const RECORD_GAP_DAYS = 60;
+/** The bar starts at the continuous record only when it holds this share of the items… */
+export const RECORD_MIN_SHARE = 0.4;
+/** …and is at most this share of the whole range. */
+export const RECORD_MAX_SPAN = 0.5;
+
+/**
+ * Where the bar starts while the reader looks at recent days. A topic filed
+ * day by day since July with an item from 2015 drew eleven years of nothing
+ * and its last week in two pixels (yemen-conflict: 4,477 days, five a pixel).
+ * The bar then runs from where the items follow one another; the whole range
+ * is one press away, on "All".
+ */
+export function recordRange(range: DateRange, dates: Iterable<string | undefined>): DateRange {
+  const days = [...dates].filter((d): d is string => !!d && d >= range.min && d <= range.max).sort();
+  if (days.length === 0) return range;
+  let i = days.length - 1;
+  while (i > 0 && daysBetween(days[i - 1], days[i]) <= RECORD_GAP_DAYS) i--;
+  if ((days.length - i) / days.length < RECORD_MIN_SHARE) return range;
+  if (daysBetween(days[i], range.max) > daysBetween(range.min, range.max) * RECORD_MAX_SPAN) return range;
+  return { min: days[i], max: range.max };
+}
+
+/** The window moved by `days`, keeping its length inside the range. */
+export function shiftWindow(win: TimeWindow, days: number, range: DateRange): TimeWindow {
+  const by = Math.max(daysBetween(win.start, range.min), Math.min(daysBetween(win.end, range.max), days));
+  return by === 0 ? win : { start: addDays(win.start, by), end: addDays(win.end, by) };
+}
+
 /** Is the tracker followed day by day (LIVE button, wall clock)? */
 export function isLiveTracker(historical: boolean, endDate: string | undefined, today: string): boolean {
   return !historical && !(endDate && isIsoDay(endDate) && endDate < today);
@@ -384,19 +414,15 @@ export interface HistogramBin {
   start: string;
   /** Last day of the bin (inclusive, ≤ the range's last day). */
   end: string;
-  /** Events per group id. */
-  counts: Record<string, number>;
   total: number;
 }
 
 /**
- * Events per bin across the range, stacked by group (the ontology's event
- * groups, the same colours as the timeline). Bins are counted from the
- * range's last day backwards, so the newest bin is always whole-width and
- * ends today.
+ * Events per bin across the range. Bins are counted from the range's last
+ * day backwards, so the newest bin is always whole-width and ends today.
  */
 export function eventHistogram(
-  events: Iterable<{ date: string; group: string }>,
+  dates: Iterable<string>,
   range: DateRange,
   binDays = binDaysFor(daysBetween(range.min, range.max) + 1),
 ): HistogramBin[] {
@@ -406,16 +432,13 @@ export function eventHistogram(
   for (let i = n - 1; i >= 0; i--) {
     const end = addDays(range.max, -i * binDays);
     const start = maxDay(range.min, addDays(end, -(binDays - 1)));
-    bins.push({ start, end, counts: {}, total: 0 });
+    bins.push({ start, end, total: 0 });
   }
-  for (const ev of events) {
-    const d = ev.date.slice(0, 10);
+  for (const raw of dates) {
+    const d = raw.slice(0, 10);
     if (d < range.min || d > range.max) continue;
-    const idx = n - 1 - Math.floor(daysBetween(d, range.max) / binDays);
-    const bin = bins[idx];
-    if (!bin) continue;
-    bin.counts[ev.group] = (bin.counts[ev.group] ?? 0) + 1;
-    bin.total++;
+    const bin = bins[n - 1 - Math.floor(daysBetween(d, range.max) / binDays)];
+    if (bin) bin.total++;
   }
   return bins;
 }

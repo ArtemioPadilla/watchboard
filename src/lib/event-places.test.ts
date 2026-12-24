@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildGazetteer, normalizeName } from './gazetteer';
 import { withReviewed } from './known-places';
-import { isCountryName, isGenericName, placeEvents, placeInTitle, placeText, sharedPlaces, trackerGazetteer } from './event-places';
-import { withEventPlaces, EVENT_PLACE_CATEGORY } from './event-places-view';
+import { categoryOfEvent, isCountryName, isGenericName, placeEvents, placeInTitle, placeText, sharedPlaces, trackerGazetteer } from './event-places';
+import { withEventPlaces, isApprox, EVENT_PLACE_CATEGORY } from './event-places-view';
 import type { FlatEvent } from './timeline-utils';
 
 const ukraine = trackerGazetteer(
@@ -135,6 +135,21 @@ describe('placeEvents', () => {
   });
 });
 
+describe('categoryOfEvent', () => {
+  const hormuz = JSON.parse(readFileSync('trackers/hormuz-food-security-crisis/tracker.json', 'utf8')).map.categories;
+  const war = JSON.parse(readFileSync('trackers/ukraine-war/tracker.json', 'utf8')).map.categories;
+  it.each([
+    ['IRGC says three tankers exploded after hitting mines in the Strait of Hormuz', 'shipping', 'shipping-disruption'],
+    ['Iran\'s army announces explosions on two oil tankers in the Strait of Hormuz', 'military', 'shipping-disruption'],
+    ['Oil heads for roughly 20% November drop as Iran claims new mine strikes in Hormuz', 'economic', 'energy-flashpoint'],
+    ['UN reports \'clear progress\' in talks with Iran on a Strait of Hormuz mechanism', 'talks', 'policy-response'],
+    ['US F-16 pilot rescued after crash near Strait of Hormuz', 'military', undefined],
+  ])('%s → %s', (title, type, cat) => expect(categoryOfEvent({ title, type }, hormuz)).toBe(cat));
+  it('never says whose strike it was', () => {
+    expect(categoryOfEvent({ title: 'Drone attack on an oil refinery in Ryazan', type: 'strike' }, war)).toBeUndefined();
+  });
+});
+
 describe('withEventPlaces', () => {
   it('adds the places as points of one extra category, titled from the events', () => {
     const events = [{ id: 'a', title: 'Ataque en Kiev', resolvedDate: '2026-12-20' }] as FlatEvent[];
@@ -145,6 +160,15 @@ describe('withEventPlaces', () => {
     expect(out.points[0]).toMatchObject({ id: 'a', cat: EVENT_PLACE_CATEGORY, label: 'Ataque en Kiev', date: '2026-12-20' });
     expect(out.points[0].sub).toContain('Kyiv');
     expect(out.categories.map((c) => c.id)).toEqual(['strike', EVENT_PLACE_CATEGORY]);
+  });
+
+  it('files a place under the category it belongs to and marks it approximate, with no extra category', () => {
+    const events = [{ id: 'a', title: 'Dos petroleros arden en Ormuz', resolvedDate: '2026-12-23' }] as FlatEvent[];
+    const out = withEventPlaces([], [{ id: 'shipping-disruption', label: 'Barcos', color: '#f00' }],
+      [{ id: 'a', lat: 26.5, lon: 56.2, place: 'Strait of Hormuz', date: '2026-12-23', tier: 2, cat: 'shipping-disruption' }], events, 'es');
+    expect(out.points[0].cat).toBe('shipping-disruption');
+    expect(isApprox(out.points[0])).toBe(true);
+    expect(out.categories.map((c) => c.id)).toEqual(['shipping-disruption']);
   });
 
   it('changes nothing without places', () => {

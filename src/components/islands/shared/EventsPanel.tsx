@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { usableMedia, sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
-import { eventGroupColor, weaponColorHex } from '../../../lib/map-style';
-import { eventTypeBadge, eventTypeGroupId } from '../../../lib/ontology/event-types';
+import { weaponColorHex } from '../../../lib/map-style';
+import { eventTypeBadge } from '../../../lib/ontology/event-types';
 import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
 import { formatDate, formatDateRange } from '../../../lib/timeline-bar-utils';
 import { t, tf } from '../../../i18n/translations';
@@ -163,7 +163,6 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                     >
                       <span
                         className="map-event-type-badge"
-                        style={{ color: eventGroupColor(eventTypeGroupId(ev.type)) }}
                         title={badge.title}
                         data-type-id={badge.id}
                       >

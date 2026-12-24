@@ -538,10 +538,16 @@ body::before {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-width: calc(100% - 24px);
+  /* More categories than room: the column scrolls, it never runs over the time bar. */
+  overflow-y: auto;
+  scrollbar-width: thin;
   pointer-events: none;
 }
 
-.map-controls-overlay > * { pointer-events: auto; }
+.map-controls-overlay > * { pointer-events: auto; flex-shrink: 0; }
+/* The dossier takes this corner while it is open. */
+.map-container:has(.map-dossier) .map-controls-overlay { visibility: hidden; }
 
 /* One group per category family (map-style.ts groupByFamily): the gap
    between groups is the legend's grouping on the 2D map. */
@@ -576,12 +582,11 @@ body::before {
   color: var(--text-primary);
 }
 
-.map-filter .fdot {
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
+/* A category's mark: its family's shape in its colour (CategoryMark.tsx), as on the map. */
+.cat-mark { flex: none; width: 13px; height: 13px; }
+.cat-mark-dot { fill: var(--text-primary); }
+.map-mark svg { display: block; }
+.map-key-note { margin: 0; padding: 0.25rem 0.75rem; width: fit-content; color: var(--text-secondary); font-size: var(--size-note); }
 
 /* Overlay: info panel — right side */
 
@@ -650,21 +655,6 @@ body::before {
 
 /* Above the time bar, which used to cover the credit the tiles ask for. */
 .map-container .leaflet-bottom { bottom: var(--map-bar-h, 160px); }
-
-/* ── Military base markers ── */
-.base-marker {
-  background: none !important;
-  border: none !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.base-marker-inner {
-  font-size: 18px;
-  color: var(--accent-blue);
-  line-height: 1;
-}
 
 /* ── Radio layer markers (towers/stations, Leaflet L.divIcon) ── */
 .radio-map-icon {
@@ -1959,9 +1949,15 @@ body::before {
   z-index: 60;
 }
 .cc-dossier { position: absolute; top: 48px; left: 12px; }
-.map-dossier { position: absolute; top: 12px; left: 12px; z-index: 1000; }
+.map-dossier { position: absolute; top: 12px; left: 12px; }
+.map-dossier.dossier-panel { z-index: 1002; max-height: calc(100% - 24px - var(--map-bar-h, 160px)); }
 .globe-dossier { margin-bottom: 8px; }
+/* Its × stays in reach however long the place's facts are. */
 .dossier-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel-solid);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2032,6 +2028,7 @@ body::before {
 }
 @media (max-width: 767px) {
   .cc-dossier, .map-dossier { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-height: 60vh; border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
+  .map-dossier.dossier-panel { max-height: 70%; }
 }
 
 /* ── Radio station card (islands/shared/RadioStationCard.tsx) ── */

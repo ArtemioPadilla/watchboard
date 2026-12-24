@@ -61,6 +61,8 @@ export const ViewStateSchema = z
      * ("compiègne-armistice").
      */
     sel: z.string().regex(/^[pl]\.[\p{L}\p{N}_-]{1,200}$/u),
+    /** Map categories the reader turned off (2D map); absent, every one is on. */
+    hide: z.array(z.string().regex(/^[A-Za-z0-9_-]+$/)).max(40),
   })
   .partial();
 
@@ -99,6 +101,7 @@ export function encodeViewState(state: ViewState): URLSearchParams {
   if (state.date !== undefined) params.set('date', state.date);
   if (state.tracker !== undefined) params.set('tracker', state.tracker);
   if (state.sel !== undefined) params.set('sel', state.sel);
+  if (state.hide?.length) params.set('hide', state.hide.join(','));
   return params;
 }
 
@@ -141,6 +144,9 @@ export function decodeViewState(
     if (allowedLayers) ids = ids.filter((id) => allowedLayers.includes(id));
     candidate.layers = [...new Set(ids)];
   }
+
+  const hide = [...new Set((params.get('hide') ?? '').split(',').map((s) => s.trim()).filter(Boolean))];
+  if (hide.length) candidate.hide = hide;
 
   for (const key of ['event', 'from', 'date', 'tracker', 'sel'] as const) {
     const v = params.get(key);

@@ -5,12 +5,14 @@ import { trackEvent } from '../../lib/analytics';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import type { MapCategory } from '../../lib/map-utils';
-import { buildCategoryIndex, filterCategories, groupByFamily } from '../../lib/map-style';
+import { buildCategoryIndex, filterCategories, groupByFamily, OTHER_CATEGORY_ID } from '../../lib/map-style';
 import {
   type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
-  reconcileSelection, isolate, selectionAnchor, selectedPointIds, selectionDate,
+  reconcileSelection, isolate, selectionAnchor, selectedPointIds, selectionDate, clearOfCard,
 } from '../../lib/map-selection';
 import SelectionCard from './shared/SelectionCard';
+import CategoryMark from './shared/CategoryMark';
+import { isApprox } from '../../lib/event-places-view';
 import ReplayBar from './shared/ReplayBar';
 import { useStoryReplay } from './shared/useStoryReplay';
 import { useMotionPreference } from './shared/useMotionPreference';
@@ -18,7 +20,7 @@ import { replaySteps, replayWindow, type ReplayStep } from '../../lib/story-repl
 import { COMPARE_START_PCT, defaultCompareDays, earlierWindow, itemsInWindow, linesFor, pointsUpTo, type CompareOffset } from '../../lib/map-compare';
 import type { Map as LeafletMapInstance } from 'leaflet';
 import {
-  timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow, isAncient,
+  timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow, recordRange, timeState, isAncient,
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../lib/time-window';
 import { useWindowPlayback } from './shared/useWindowPlayback';
@@ -75,6 +77,8 @@ interface Props {
   endDate?: string;
   /** The map sits in a page that scrolls: on a touch screen one finger scrolls it and two move the map. */
   pageScroll?: boolean;
+  /** The filters were opened from the topic's own button: the layers show with them, and their × closes both. */
+  onCloseLayers?: () => void;
 }
 
 export default function IntelMap(props: Props) {
@@ -87,7 +91,7 @@ export default function IntelMap(props: Props) {
   );
 }
 
-function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, mapProfile, isHistorical = false, endDate, pageScroll = false }: Props) {
+function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds, weatherPoints, trackerSlug, liveLayers = [], staticLayers = [], radioCountryCodes, mapProfile, isHistorical = false, endDate, pageScroll = false, onCloseLayers }: Props) {
   // The tracker's own categories, passed down to LeafletMap so catColor()
   // resolves colours without a module singleton. An undeclared category is
   // grouped under one "Other" filter instead of vanishing (map-style.ts).
@@ -96,10 +100,6 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   const usedCatIds = useMemo(
     () => [...new Set([...points.map(p => p.cat), ...lines.map(l => l.cat)])],
     [points, lines],
-  );
-  // ── Filters ──
-  const [activeFilters, setActiveFilters] = useState<Set<string>>(
-    () => new Set(filterCategories(mapCategories, usedCatIds, '').map(c => c.id)),
   );
   const [selectedRadioFeature, setSelectedRadioFeature] = useState<any | null>(null);
 
@@ -119,6 +119,12 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
 
   // Shareable view state: client:only island, so reading window is safe.
   const urlView = useMemo(() => readViewState([...MAP_LAYER_KEYS, 'deepstate-frontline', 'gdacs-alerts', ...staticLayers]), [staticLayers]);
+  // ── Filters ── (a link carries the ones that are off, `hide`)
+  const catIds = useMemo(() => filterCategories(mapCategories, usedCatIds, '').map(c => c.id), [mapCategories, usedCatIds]);
+  const [activeFilters, setActiveFilters] = useState<Set<string>>(() => new Set(catIds.filter(id => !urlView.hide?.includes(id))));
+  const hidden = useMemo(() => catIds.filter(id => !activeFilters.has(id)), [catIds, activeFilters]);
+  const hiddenRef = useRef(hidden);
+  hiddenRef.current = hidden;
   const viewWriter = useMemo(() => createViewStateWriter(500), []);
   // One selection (audit F1): a point, a line or a pile of points on one
   // spot, drawn on the map and shown in SelectionCard. A shared link
@@ -200,6 +206,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     layers: [...MAP_LAYER_KEYS.filter(k => layersRef.current[k]), ...Object.keys(extraLayersRef.current).filter(id => extraLayersRef.current[id])],
     ...timeViewParams(windowRef.current.win, windowRef.current.touched, live, dateRange.max),
     sel: selectionToParam(selectionRef.current),
+    hide: hiddenRef.current,
   }), [live, dateRange.max]);
   const rootRef = useRef<HTMLDivElement>(null);
   // The address says where the map is once the reader has used it, or if it
@@ -214,7 +221,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     for (const k of kinds) el.addEventListener(k, mark, { capture: true, passive: true });
     return () => { for (const k of kinds) el.removeEventListener(k, mark, { capture: true }); };
   }, []);
-  useEffect(() => { if (used.current) viewWriter.write(buildViewState()); }, [layers, extraLayers, timeWindow, timeTouched, selection, buildViewState, viewWriter]);
+  useEffect(() => { if (used.current) viewWriter.write(buildViewState()); }, [layers, extraLayers, timeWindow, timeTouched, selection, hidden, buildViewState, viewWriter]);
   useEffect(() => () => viewWriter.cancel(), [viewWriter]);
   // Live viewport for the flights bbox (E2.H2: "bbox de map.getBounds()").
   // Kept in state, not a ref, because the bbox is a hook input.
@@ -284,7 +291,9 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   }), [counts, flightCount, terminatorPolygon]);
 
   // Playback: the window moves one bar of the histogram per tick and loops.
-  useWindowPlayback(isPlaying, playbackSpeed, dateRange, setTimeWindow);
+  // Over the part of the range the bar draws.
+  const record = useMemo(() => recordRange(dateRange, [...events.map(e => e.resolvedDate), ...lines.map(l => l.date)]), [dateRange, events, lines]);
+  useWindowPlayback(isPlaying, playbackSpeed, timeWindow.start < record.min ? dateRange : record, setTimeWindow);
 
   // A replay in progress (below) ends when the reader takes the time over,
   // leaving the window where the reader puts it.
@@ -529,7 +538,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     return () => window.removeEventListener('keydown', onKey);
   }, [selection]);
 
-  // Count points per category (for filter badges)
+  // What each category has on the map in these dates (bases always).
   const locale = useLocale();
   const filterCats = useMemo(
     () => filterCategories(mapCategories, usedCatIds, t('map.otherCategory', locale)),
@@ -537,13 +546,42 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   );
   const pointCounts = useMemo(() => {
     const cnts: Record<string, number> = {};
-    for (const c of filterCats) cnts[c.id] = 0;
-    for (const p of filteredPoints) {
-      const id = catIndex.resolve(p.cat).filterId;
-      cnts[id] = (cnts[id] || 0) + 1;
+    for (const it of [...filteredPoints, ...filteredLines]) {
+      if (!('base' in it && it.base) && timeState(it.date, timeWindow) !== 'in') continue;
+      const id = catIndex.resolve(it.cat).filterId;
+      cnts[id] = (cnts[id] ?? 0) + 1;
     }
     return cnts;
-  }, [filteredPoints, filterCats, catIndex]);
+  }, [filteredPoints, filteredLines, timeWindow, catIndex]);
+  const onMap = useMemo(() => {
+    const bases = filteredPoints.filter(p => p.base).length;
+    const inWindow = itemsInWindow(filteredPoints, filteredLines, timeWindow);
+    return { inWindow, bases, earlier: filteredPoints.length + filteredLines.length - bases - inWindow };
+  }, [filteredPoints, filteredLines, timeWindow]);
+  const anyApprox = useMemo(() => points.some(isApprox), [points]);
+
+  // The card must not cover the place it is about: on a phone it is as wide
+  // as the map. A flight (Centre, a replay) ends first.
+  const flownTo = useRef(focus?.key);
+  useEffect(() => {
+    const flying = focus?.key !== flownTo.current;
+    flownTo.current = focus?.key;
+    if (!selection || !baseMap) return;
+    const id = setTimeout(() => {
+      const at = selectionAnchor(selection, points, lines);
+      const card = rootRef.current?.querySelector('.sel-card')?.getBoundingClientRect();
+      if (!at || !card) return;
+      const map = baseMap.getContainer().getBoundingClientRect();
+      const by = clearOfCard(
+        baseMap.latLngToContainerPoint([at.lat, at.lon]),
+        { left: card.left - map.left, right: card.right - map.left, top: card.top - map.top, bottom: card.bottom - map.top },
+        map.width,
+      );
+      if (by) baseMap.panBy(by, { animate: !still });
+    }, flying ? 700 : 50);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selection, focus?.key, baseMap]);
   const skipTargetId = `map-end-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   return (
@@ -638,15 +676,16 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
                   onClick={() => toggleFilter(c.id)}
                   aria-pressed={activeFilters.has(c.id)}
                 >
-                  <span className="fdot" style={{ background: activeFilters.has(c.id) ? c.color : undefined, boxShadow: `inset 0 0 0 2px ${c.color}` }} />
+                  <CategoryMark family={c.id === OTHER_CATEGORY_ID ? 'place' : catIndex.resolve(c.id).family} color={c.color} on={activeFilters.has(c.id)} />
                   {c.label}
                   {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
-                    <span className="filter-count">{pointCounts[c.id]}</span>
+                    <span className="filter-count" title={tf('map.filterCount', locale, { name: c.label, n: pointCounts[c.id] })}>{pointCounts[c.id]}</span>
                   )}
                 </button>
               ))}
             </div>
           ))}
+          {anyApprox && <p className="map-key-note wb-panel">{t('map.approxKey', locale)}</p>}
           {/* Layer toggles, in the same column: always below the last filter, however many a tracker declares. */}
           <MapLayerToggles
             layers={layers}
@@ -658,6 +697,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
             hiddenLayers={hiddenLayers}
             extraLayers={extraLayerDefs}
             onToggleExtraLayer={toggleExtraLayer}
+            onClose={onCloseLayers}
           />
         </div>
 
@@ -680,6 +720,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
             lines={lines}
             categories={mapCategories}
             events={events}
+            window={timeWindow}
             trackerSlug={trackerSlug}
             isolated={isolated}
             onClose={dismissSelection}
@@ -753,7 +794,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           markDate={markDate}
           latestOnMap={latestOnMap}
           onShowLatest={showLatest}
-          stats={{ locations: filteredPoints.length, vectors: filteredLines.length }}
+          stats={{ locations: filteredPoints.length, vectors: filteredLines.length, onMap }}
         />
       </div>
       <span id={skipTargetId} tabIndex={-1} className="map-skip-target" />

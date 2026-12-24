@@ -27,6 +27,9 @@ import { useLocale } from '../../../i18n/useLocale';
 import { alsoInHref, alsoInTitle, alsoInTrackerName } from '../../../lib/also-in';
 import { spanishBase } from '../../../lib/event-slug';
 import { AlsoInContext } from './AlsoInContext';
+import CategoryMark from './CategoryMark';
+import { countSpot } from '../../../lib/map-declutter';
+import { timeState, type TimeWindow } from '../../../lib/time-window';
 import './selection-card.css';
 
 /** Something picked on the globe that is not tracker data (a quake, a satellite…). */
@@ -44,6 +47,8 @@ interface Props {
   lines: readonly MapLine[];
   categories?: readonly MapCategoryDef[];
   events?: readonly FlatEvent[];
+  /** The dates chosen: a pile lists what is inside them apart from what came before. */
+  window?: TimeWindow;
   trackerSlug?: string;
   isolated: boolean;
   onClose: () => void;
@@ -60,7 +65,7 @@ interface Props {
 }
 
 export default function SelectionCard({
-  selection, generic, points, lines, categories, events = [], trackerSlug, isolated,
+  selection, generic, points, lines, categories, events = [], window: win, trackerSlug, isolated,
   onClose, onCenter, onShowOnTimeline, onToggleIsolate, onPick, variant, replay, onReplayPile,
 }: Props) {
   const locale = useLocale();
@@ -73,6 +78,7 @@ export default function SelectionCard({
   const pile = selection?.kind === 'stack'
     ? selection.ids.map(id => points.find(p => p.id === id)).filter((p): p is MapPoint => !!p)
     : [];
+  const { counted, earlier } = countSpot(pile, p => !win || p.base === true || timeState(p.date, win) === 'in');
   const other = !selection && generic ? generic : null;
 
   // A new selection is announced to screen readers through the live region
@@ -100,7 +106,7 @@ export default function SelectionCard({
       <div className="sel-card-sr" aria-live="polite">{announced ? tf('selection.announce', locale, { name: announced }) : ''}</div>
       <div className="sel-card-head">
         <span className="sel-card-cat">
-          <span className="sel-card-dot" style={{ background: cat.color }} aria-hidden="true" />
+          {other ? <span className="sel-card-dot" style={{ background: cat.color }} aria-hidden="true" /> : !pile.length && <CategoryMark family={cat.family} color={cat.color} />}
           {pile.length ? tf('selection.stackCount', locale, { n: pile.length }) : other ? t('selection.layerItem', locale) : cat.label}
         </span>
         <button type="button" className="sel-card-close" onClick={onClose} aria-label={t('selection.clear', locale)} title={t('selection.clear', locale)}>
@@ -108,6 +114,7 @@ export default function SelectionCard({
         </button>
       </div>
 
+      <div className="sel-card-scroll">
       {replay}
 
       {point && (
@@ -160,20 +167,25 @@ export default function SelectionCard({
       {pile.length > 0 && (
         <>
           <p className="sel-card-hint" ref={titleRef}>{t('selection.stackHint', locale)}</p>
-          <ul className="sel-card-list">
-            {pile.map(p => {
-              const c = index.resolve(p.cat);
-              return (
-                <li key={p.id}>
-                  <button type="button" onClick={() => onPick({ kind: 'point', id: p.id })}>
-                    <span className="sel-card-dot" style={{ background: c.color }} aria-hidden="true" />
-                    <span className="sel-card-list-label" lang={name(p.label)}>{p.label}</span>
-                    {!isAncient(p.date) && <span className="sel-card-list-date">{formatPlaceDate(p.date, locale)}</span>}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          {[counted, earlier].map((items, i) => items.length > 0 && (
+            <div key={i} className="sel-card-part">
+              {earlier.length > 0 && <h4 className="sel-card-part-h">{tf(i === 0 ? 'selection.stackNow' : 'selection.stackEarlier', locale, { n: items.length })}</h4>}
+              <ul className="sel-card-list">
+                {items.map(p => {
+                  const c = index.resolve(p.cat);
+                  return (
+                    <li key={p.id}>
+                      <button type="button" onClick={() => onPick({ kind: 'point', id: p.id })}>
+                        <CategoryMark family={c.family} color={c.color} />
+                        <span className="sel-card-list-label" lang={name(p.label)}>{p.label}</span>
+                        {!isAncient(p.date) && <span className="sel-card-list-date">{formatPlaceDate(p.date, locale)}</span>}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </>
       )}
 
@@ -203,6 +215,9 @@ export default function SelectionCard({
         </section>
       )}
 
+      </div>
+
+      {/* Outside what scrolls: they were under the card's edge, with nothing to say so. */}
       <div className="sel-card-actions">
         {(!other || other.position) && <button type="button" className="wb-pill" onClick={onCenter}>{t('selection.center', locale)}</button>}
         {date && !other && <button type="button" className="wb-pill" onClick={() => onShowOnTimeline(date)}>{t('selection.showOnTimeline', locale)}</button>}
@@ -214,8 +229,8 @@ export default function SelectionCard({
             {isolated ? t('selection.showAll', locale) : t('selection.isolate', locale)}
           </button>
         )}
+        {href && <a className="sel-card-link" href={href}>{t('selection.openEvent', locale)} →</a>}
       </div>
-      {href && <a className="sel-card-link" href={href}>{t('selection.openEvent', locale)} →</a>}
     </aside>
   );
 }

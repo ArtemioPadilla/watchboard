@@ -53,5 +53,5 @@ export function eventPlacesFor(
 ): EventPlace[] {
   if (config.endDate || !topicOpen(config, now.toISOString().slice(0, 10))) return [];
   const gazetteer = trackerGazetteer(config, data.mapPoints, sharedForBuild(), worldForBuild());
-  return placeEvents({ events: flattenTimelineEvents(data.timeline), points: data.mapPoints, lines: data.mapLines, gazetteer, world: worldForBuild(), now });
+  return placeEvents({ events: flattenTimelineEvents(data.timeline), points: data.mapPoints, lines: data.mapLines, gazetteer, world: worldForBuild(), now, categories: config.map?.categories });
 }
