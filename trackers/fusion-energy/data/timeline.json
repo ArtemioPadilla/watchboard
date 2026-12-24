@@ -4,7 +4,7 @@
     "events": [
       {
         "id": "nif-ignition-dec-2022",
-        "year": "2022",
+        "year": "Dec 5, 2022",
         "title": "NIF Achieves Fusion Ignition for First Time",
         "type": "breakthrough",
         "active": true,
@@ -24,7 +24,7 @@
     "events": [
       {
         "id": "helion-microsoft-ppa-2023",
-        "year": "2023",
+        "year": "May 10, 2023",
         "title": "Helion Energy Signs First-Ever Fusion Power Purchase Agreement with Microsoft",
         "type": "milestone",
         "detail": "On May 10, 2023, Helion Energy announced a power purchase agreement (PPA) with Microsoft — the world's first commercial fusion energy contract. Helion committed to deliver at least 50 MW of electricity starting in 2028. The deal includes financial penalties if the deadline is missed. Helion's approach uses a field-reversed configuration (FRC) plasma that directly induces current in surrounding coils, bypassing traditional steam turbines.",
@@ -38,7 +38,7 @@
       },
       {
         "id": "jt60sa-first-plasma-2023",
-        "year": "2023",
+        "year": "Oct 23, 2023",
         "title": "JT-60SA Achieves First Plasma — World's Largest Operational Tokamak",
         "type": "milestone",
         "detail": "On December 1, 2023, the JT-60SA tokamak at the National Institutes for Quantum Science and Technology (QST) in Naka, Japan achieved first plasma, becoming the world's largest operational superconducting tokamak. A Japan-EU joint project under the Broader Approach agreement, JT-60SA has a plasma volume of 135 m³ and is designed to inform ITER and DEMO operations. First plasma was achieved on October 23, 2023 during commissioning and formally declared on December 1.",
@@ -52,7 +52,7 @@
       },
       {
         "id": "nif-second-ignition-2023",
-        "year": "2023",
+        "year": "Jul 30, 2023",
         "title": "NIF Achieves Second Ignition with 3.88 MJ Yield",
         "type": "breakthrough",
         "detail": "On July 30, 2023, NIF conducted its second confirmed ignition shot, achieving 3.88 MJ of fusion energy output — a 23% increase over the December 2022 record. This demonstrated reproducibility of the ignition result and confirmed the December 2022 milestone was not a one-off anomaly. Subsequent shots in October 2023 (4th ignition, 3.4 MJ) further validated the results.",
@@ -249,164 +249,6 @@
         "confidence": "medium",
         "eventConfidence": "official_claim",
         "lastUpdated": "2026-04-13"
-      }
-    ]
-  },
-  {
-    "era": "Net Energy Era (2025–2026)",
-    "events": [
-      {
-        "id": "east-1066s-world-record-2025",
-        "year": "2025",
-        "title": "China's EAST Achieves 1,066-Second Plasma — World Record",
-        "type": "breakthrough",
-        "detail": "On January 20, 2025, China's EAST (Experimental Advanced Superconducting Tokamak) tokamak at the Institute of Plasma Physics (ASIPP) in Hefei achieved a sustained plasma duration of 1,066 seconds (nearly 18 minutes) at over 100 million degrees Celsius — more than doubling its previous record of 403 seconds. The achievement used new plasma diagnostics and doubled heating system power. French tokamak WEST later set a competing record of 1,337 seconds (22+ minutes) in February 2025.",
-        "sources": [
-          { "name": "Chinese Academy of Sciences / ASIPP", "tier": 1, "url": "https://english.cas.cn/", "pole": "eastern" },
-          { "name": "CGTN", "tier": 2, "pole": "eastern" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "west-tokamak-1337s-2025",
-        "year": "2025",
-        "title": "French WEST Tokamak Breaks EAST Record with 1,337-Second Plasma",
-        "type": "breakthrough",
-        "detail": "France's WEST (Tungsten (W) Environment in Steady-state Tokamak) device at CEA's IRFM facility in Cadarache achieved a world record plasma duration of 1,337 seconds (~22 minutes) in February 2025, surpassing the 1,066-second record set by China's EAST just weeks earlier. WEST uses an all-tungsten first wall and is designed to test plasma-wall interactions for ITER. The record demonstrates Europe's continued competitive position in long-pulse plasma research.",
-        "sources": [
-          { "name": "CEA (Commissariat à l'énergie atomique) — official press release", "tier": 1, "pole": "western" },
-          { "name": "EUROfusion", "tier": 1, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "helion-series-f-2025",
-        "year": "2025",
-        "title": "Helion Raises $425M Series F with SoftBank; Valued at $5.4 Billion",
-        "type": "investment",
-        "detail": "In January 2025, Helion Energy announced a $425 million Series F funding round with SoftBank Vision Fund 2 as a lead investor. The round valued Helion at $5.4 billion, making it one of the most highly valued private fusion companies. The funding will support continued development of the Polaris prototype and progress toward the 2028 Microsoft power delivery target. Sam Altman, an early Helion backer, again participated.",
-        "sources": [
-          { "name": "Helion Energy press release", "tier": 1, "url": "https://www.helionenergy.com/articles/helion-announces-425m-series-f-investment-to-scale-commercialized-fusion-power/", "pole": "western" },
-          { "name": "Reuters", "tier": 2, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "uk-fusion-410m-2025",
-        "year": "2025",
-        "title": "UK Announces £410M in Record Fusion Funding for 2025–2026",
-        "type": "investment",
-        "detail": "On January 16, 2025, the UK government announced £410 million in fusion research funding — the highest annual allocation in UK fusion history. The funding covers STEP programme progression, the Fusion Futures skills pipeline, JET decommissioning research, and UKAEA operational support. A subsequent commitment of £2.5 billion over the following years was announced, cementing the UK's position as a major global fusion investor and supporting its ambition to become a world leader in commercial fusion energy.",
-        "sources": [
-          { "name": "UK Atomic Energy Authority (UKAEA)", "tier": 1, "url": "https://ukaea.maglr.com/newsletter-15th-edition-january-2025/", "pole": "western" },
-          { "name": "BBC News", "tier": 2, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "tae-150m-round-2025",
-        "year": "2025",
-        "title": "TAE Technologies Raises $150M; Total Funding Exceeds $1.3 Billion",
-        "type": "investment",
-        "detail": "In June 2025, TAE Technologies raised $150 million in a new funding round, with investors including Google, Chevron Technology Ventures, and NEA. TAE's total equity capital raised passed $1.3 billion, making it one of the best-funded alternative fusion approaches globally. TAE's Norman machine continues to advance toward conditions required for hydrogen-boron (p-B11) aneutronic fusion — a pathway that would produce no high-energy neutrons.",
-        "sources": [
-          { "name": "TAE Technologies press release", "tier": 1, "url": "https://tae.com/", "pole": "western" },
-          { "name": "Bloomberg", "tier": 2, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "helion-polaris-150m-dt-2026",
-        "year": "2026",
-        "title": "Helion Polaris Achieves 150 Million°C in Deuterium-Tritium Fusion",
-        "type": "breakthrough",
-        "detail": "On February 13, 2026, Helion Energy announced that its Polaris prototype had achieved a plasma temperature of 150 million degrees Celsius — significantly exceeding the 100 million degree threshold — using deuterium-tritium (D-T) fuel. This represents the highest temperature achieved by Helion to date and a critical step toward demonstrating net electricity production. Helion's FRC approach directly converts fusion energy to electricity via induced magnetic fields, eliminating the need for steam turbines.",
-        "sources": [
-          { "name": "Helion Energy press release", "tier": 1, "url": "https://www.helionenergy.com/", "pole": "western" },
-          { "name": "MIT Technology Review", "tier": 2, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "cfs-sparc-first-magnet-2026",
-        "year": "2026",
-        "title": "CFS Completes First SPARC Toroidal Field Magnet for Full Assembly",
-        "type": "milestone",
-        "detail": "In January 2026, Commonwealth Fusion Systems completed and tested the first production toroidal field magnet for SPARC assembly at its Devens, Massachusetts facility. The magnet — made from high-temperature superconducting REBCO tape — must achieve 12.2 Tesla in operation. CFS requires 18 such magnets for SPARC. The SPARC tokamak is designed to achieve fusion energy gain Q > 2, making it the first tokamak to demonstrate net fusion energy gain if successful.",
-        "sources": [
-          { "name": "Commonwealth Fusion Systems", "tier": 1, "url": "https://cfs.energy/", "pole": "western" },
-          { "name": "Ars Technica", "tier": 2, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "cfs-863m-series-b2-2025",
-        "year": "2025",
-        "title": "CFS Raises $863M Series B2 — Nvidia and Google Among Investors",
-        "type": "investment",
-        "detail": "In August 2025, Commonwealth Fusion Systems announced an $863 million Series B2 funding round, bringing total capital raised to nearly $3 billion. New investors included Nvidia, Google, Breakthrough Energy Ventures, Gates Frontier, Khosla Ventures, and Eni. CFS is now the world's best-funded private fusion company. The funds support construction of SPARC at Devens, MA and advance planning for the ARC commercial fusion power plant.",
-        "sources": [
-          { "name": "Commonwealth Fusion Systems press release", "tier": 1, "url": "https://cfs.energy/", "pole": "western" },
-          { "name": "TechCrunch", "tier": 2, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "doe-fy2025-fusion-budget",
-        "year": "2025",
-        "title": "US DOE FY2025 Fusion Budget Reaches $790M for Fusion Energy Sciences",
-        "type": "regulatory",
-        "detail": "The US Department of Energy's Office of Fusion Energy Sciences (FES) received $790 million in FY2025 appropriations, supporting fusion research across national labs, universities, and the US contribution to ITER (~$200M). Separately, DOE's Inertial Confinement Fusion program received ~$683M, the majority going to NIF at Lawrence Livermore. Total federal fusion investment in FY2025 exceeded $1.4 billion, the highest in US history.",
-        "sources": [
-          { "name": "US Department of Energy", "tier": 1, "url": "https://www.energy.gov/", "pole": "western" },
-          { "name": "Congressional Research Service", "tier": 3, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "iter-vacuum-vessel-westinghouse-2025",
-        "year": "2025",
-        "title": "Westinghouse Awarded €168M ITER Vacuum Vessel Assembly Contract",
-        "type": "regulatory",
-        "detail": "Westinghouse Electric Company was awarded a €168 million ($180M USD) contract for final assembly operations on ITER's vacuum vessel sectors. The contract covers machining and welding of the nine 400-tonne D-shaped steel sectors that form the toroidal vacuum vessel. Earlier quality inspections had found dimensional deviations and stress corrosion cracking in thermal shields, contributing to the schedule delay. ITER requires millimeter-precision positioning for the automated welding tools.",
-        "sources": [
-          { "name": "ITER Organization", "tier": 1, "url": "https://www.iter.org/", "pole": "international" },
-          { "name": "World Nuclear News", "tier": 2, "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
-      },
-      {
-        "id": "fia-9b-investment-2025",
-        "year": "2025",
-        "title": "Cumulative Private Fusion Investment Surpasses $9.8 Billion — FIA",
-        "type": "investment",
-        "detail": "The Fusion Industry Association's 2025 data showed cumulative private investment in fusion energy had exceeded $9.8 billion — representing a 5× increase since 2021. The rolling 12-month investment rate of $2.64 billion (to July 2025) was the highest annual rate since 2022, signaling renewed investor confidence. The number of private fusion companies tracked reached 43+ across 12 countries.",
-        "sources": [
-          { "name": "Fusion Industry Association — 2025 report", "tier": 3, "url": "https://www.fusionindustryassociation.org/", "pole": "western" }
-        ],
-        "confidence": "high",
-        "eventConfidence": "verified",
-        "lastUpdated": "2026-04-13"
       },
       {
         "id": "wendelstein-record-energy-2024",
@@ -415,8 +257,16 @@
         "type": "scientific",
         "detail": "Germany's Wendelstein 7-X (W7-X) stellarator at Max-Planck-Institut für Plasmaphysik in Greifswald set a new world record for energy content in a stellarator plasma in its 2023–2024 experimental campaign. W7-X's key advantage over tokamaks is its inherently steady-state design — no plasma current means no disruptive instabilities. The record validated that optimized stellarator geometry (computed via years of numerical optimization) can achieve confinement comparable to tokamaks, advancing the case for stellarators as a commercial fusion route.",
         "sources": [
-          { "name": "Max-Planck-Institut für Plasmaphysik — official report", "tier": 1, "pole": "western" },
-          { "name": "Nuclear Fusion journal (IOP Publishing)", "tier": 1, "pole": "western" }
+          {
+            "name": "Max-Planck-Institut für Plasmaphysik — official report",
+            "tier": 1,
+            "pole": "western"
+          },
+          {
+            "name": "Nuclear Fusion journal (IOP Publishing)",
+            "tier": 1,
+            "pole": "western"
+          }
         ],
         "confidence": "high",
         "eventConfidence": "verified",
@@ -429,8 +279,268 @@
         "type": "milestone",
         "detail": "Following its 48-second plasma record in early 2024, the Korea Institute of Fusion Energy (KFE) formally announced a 300-second sustained plasma target at 100 million degrees Celsius as its next major milestone, to be achieved by 2026. The upgraded tungsten divertor (replacing the previous carbon system) enables much longer plasma durations by better handling the heat exhaust. A 300-second record would represent a 6× improvement and bring KSTAR plasma parameters closer to the continuous operation needed for a power plant.",
         "sources": [
-          { "name": "Korea Institute of Fusion Energy (KFE) — official statement", "tier": 1, "pole": "eastern" },
-          { "name": "Space.com", "tier": 2, "pole": "western" }
+          {
+            "name": "Korea Institute of Fusion Energy (KFE) — official statement",
+            "tier": 1,
+            "pole": "eastern"
+          },
+          {
+            "name": "Space.com",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      }
+    ]
+  },
+  {
+    "era": "Net Energy Era (2025–2026)",
+    "events": [
+      {
+        "id": "east-1066s-world-record-2025",
+        "year": "Jan 20, 2025",
+        "title": "China's EAST Achieves 1,066-Second Plasma — World Record",
+        "type": "breakthrough",
+        "detail": "On January 20, 2025, China's EAST (Experimental Advanced Superconducting Tokamak) tokamak at the Institute of Plasma Physics (ASIPP) in Hefei achieved a sustained plasma duration of 1,066 seconds (nearly 18 minutes) at over 100 million degrees Celsius — more than doubling its previous record of 403 seconds. The achievement used new plasma diagnostics and doubled heating system power. French tokamak WEST later set a competing record of 1,337 seconds (22+ minutes) in February 2025.",
+        "sources": [
+          {
+            "name": "Chinese Academy of Sciences / ASIPP",
+            "tier": 1,
+            "url": "https://english.cas.cn/",
+            "pole": "eastern"
+          },
+          {
+            "name": "CGTN",
+            "tier": 2,
+            "pole": "eastern"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "west-tokamak-1337s-2025",
+        "year": "2025",
+        "title": "French WEST Tokamak Breaks EAST Record with 1,337-Second Plasma",
+        "type": "breakthrough",
+        "detail": "France's WEST (Tungsten (W) Environment in Steady-state Tokamak) device at CEA's IRFM facility in Cadarache achieved a world record plasma duration of 1,337 seconds (~22 minutes) in February 2025, surpassing the 1,066-second record set by China's EAST just weeks earlier. WEST uses an all-tungsten first wall and is designed to test plasma-wall interactions for ITER. The record demonstrates Europe's continued competitive position in long-pulse plasma research.",
+        "sources": [
+          {
+            "name": "CEA (Commissariat à l'énergie atomique) — official press release",
+            "tier": 1,
+            "pole": "western"
+          },
+          {
+            "name": "EUROfusion",
+            "tier": 1,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "helion-series-f-2025",
+        "year": "2025",
+        "title": "Helion Raises $425M Series F with SoftBank; Valued at $5.4 Billion",
+        "type": "investment",
+        "detail": "In January 2025, Helion Energy announced a $425 million Series F funding round with SoftBank Vision Fund 2 as a lead investor. The round valued Helion at $5.4 billion, making it one of the most highly valued private fusion companies. The funding will support continued development of the Polaris prototype and progress toward the 2028 Microsoft power delivery target. Sam Altman, an early Helion backer, again participated.",
+        "sources": [
+          {
+            "name": "Helion Energy press release",
+            "tier": 1,
+            "url": "https://www.helionenergy.com/articles/helion-announces-425m-series-f-investment-to-scale-commercialized-fusion-power/",
+            "pole": "western"
+          },
+          {
+            "name": "Reuters",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "uk-fusion-410m-2025",
+        "year": "Jan 16, 2025",
+        "title": "UK Announces £410M in Record Fusion Funding for 2025–2026",
+        "type": "investment",
+        "detail": "On January 16, 2025, the UK government announced £410 million in fusion research funding — the highest annual allocation in UK fusion history. The funding covers STEP programme progression, the Fusion Futures skills pipeline, JET decommissioning research, and UKAEA operational support. A subsequent commitment of £2.5 billion over the following years was announced, cementing the UK's position as a major global fusion investor and supporting its ambition to become a world leader in commercial fusion energy.",
+        "sources": [
+          {
+            "name": "UK Atomic Energy Authority (UKAEA)",
+            "tier": 1,
+            "url": "https://ukaea.maglr.com/newsletter-15th-edition-january-2025/",
+            "pole": "western"
+          },
+          {
+            "name": "BBC News",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "tae-150m-round-2025",
+        "year": "2025",
+        "title": "TAE Technologies Raises $150M; Total Funding Exceeds $1.3 Billion",
+        "type": "investment",
+        "detail": "In June 2025, TAE Technologies raised $150 million in a new funding round, with investors including Google, Chevron Technology Ventures, and NEA. TAE's total equity capital raised passed $1.3 billion, making it one of the best-funded alternative fusion approaches globally. TAE's Norman machine continues to advance toward conditions required for hydrogen-boron (p-B11) aneutronic fusion — a pathway that would produce no high-energy neutrons.",
+        "sources": [
+          {
+            "name": "TAE Technologies press release",
+            "tier": 1,
+            "url": "https://tae.com/",
+            "pole": "western"
+          },
+          {
+            "name": "Bloomberg",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "helion-polaris-150m-dt-2026",
+        "year": "Feb 13, 2026",
+        "title": "Helion Polaris Achieves 150 Million°C in Deuterium-Tritium Fusion",
+        "type": "breakthrough",
+        "detail": "On February 13, 2026, Helion Energy announced that its Polaris prototype had achieved a plasma temperature of 150 million degrees Celsius — significantly exceeding the 100 million degree threshold — using deuterium-tritium (D-T) fuel. This represents the highest temperature achieved by Helion to date and a critical step toward demonstrating net electricity production. Helion's FRC approach directly converts fusion energy to electricity via induced magnetic fields, eliminating the need for steam turbines.",
+        "sources": [
+          {
+            "name": "Helion Energy press release",
+            "tier": 1,
+            "url": "https://www.helionenergy.com/",
+            "pole": "western"
+          },
+          {
+            "name": "MIT Technology Review",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "cfs-sparc-first-magnet-2026",
+        "year": "Jan 2026",
+        "title": "CFS Completes First SPARC Toroidal Field Magnet for Full Assembly",
+        "type": "milestone",
+        "detail": "In January 2026, Commonwealth Fusion Systems completed and tested the first production toroidal field magnet for SPARC assembly at its Devens, Massachusetts facility. The magnet — made from high-temperature superconducting REBCO tape — must achieve 12.2 Tesla in operation. CFS requires 18 such magnets for SPARC. The SPARC tokamak is designed to achieve fusion energy gain Q > 2, making it the first tokamak to demonstrate net fusion energy gain if successful.",
+        "sources": [
+          {
+            "name": "Commonwealth Fusion Systems",
+            "tier": 1,
+            "url": "https://cfs.energy/",
+            "pole": "western"
+          },
+          {
+            "name": "Ars Technica",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "cfs-863m-series-b2-2025",
+        "year": "2025",
+        "title": "CFS Raises $863M Series B2 — Nvidia and Google Among Investors",
+        "type": "investment",
+        "detail": "In August 2025, Commonwealth Fusion Systems announced an $863 million Series B2 funding round, bringing total capital raised to nearly $3 billion. New investors included Nvidia, Google, Breakthrough Energy Ventures, Gates Frontier, Khosla Ventures, and Eni. CFS is now the world's best-funded private fusion company. The funds support construction of SPARC at Devens, MA and advance planning for the ARC commercial fusion power plant.",
+        "sources": [
+          {
+            "name": "Commonwealth Fusion Systems press release",
+            "tier": 1,
+            "url": "https://cfs.energy/",
+            "pole": "western"
+          },
+          {
+            "name": "TechCrunch",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "doe-fy2025-fusion-budget",
+        "year": "2025",
+        "title": "US DOE FY2025 Fusion Budget Reaches $790M for Fusion Energy Sciences",
+        "type": "regulatory",
+        "detail": "The US Department of Energy's Office of Fusion Energy Sciences (FES) received $790 million in FY2025 appropriations, supporting fusion research across national labs, universities, and the US contribution to ITER (~$200M). Separately, DOE's Inertial Confinement Fusion program received ~$683M, the majority going to NIF at Lawrence Livermore. Total federal fusion investment in FY2025 exceeded $1.4 billion, the highest in US history.",
+        "sources": [
+          {
+            "name": "US Department of Energy",
+            "tier": 1,
+            "url": "https://www.energy.gov/",
+            "pole": "western"
+          },
+          {
+            "name": "Congressional Research Service",
+            "tier": 3,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "iter-vacuum-vessel-westinghouse-2025",
+        "year": "2025",
+        "title": "Westinghouse Awarded €168M ITER Vacuum Vessel Assembly Contract",
+        "type": "regulatory",
+        "detail": "Westinghouse Electric Company was awarded a €168 million ($180M USD) contract for final assembly operations on ITER's vacuum vessel sectors. The contract covers machining and welding of the nine 400-tonne D-shaped steel sectors that form the toroidal vacuum vessel. Earlier quality inspections had found dimensional deviations and stress corrosion cracking in thermal shields, contributing to the schedule delay. ITER requires millimeter-precision positioning for the automated welding tools.",
+        "sources": [
+          {
+            "name": "ITER Organization",
+            "tier": 1,
+            "url": "https://www.iter.org/",
+            "pole": "international"
+          },
+          {
+            "name": "World Nuclear News",
+            "tier": 2,
+            "pole": "western"
+          }
+        ],
+        "confidence": "high",
+        "eventConfidence": "verified",
+        "lastUpdated": "2026-04-13"
+      },
+      {
+        "id": "fia-9b-investment-2025",
+        "year": "2025",
+        "title": "Cumulative Private Fusion Investment Surpasses $9.8 Billion — FIA",
+        "type": "investment",
+        "detail": "The Fusion Industry Association's 2025 data showed cumulative private investment in fusion energy had exceeded $9.8 billion — representing a 5× increase since 2021. The rolling 12-month investment rate of $2.64 billion (to July 2025) was the highest annual rate since 2022, signaling renewed investor confidence. The number of private fusion companies tracked reached 43+ across 12 countries.",
+        "sources": [
+          {
+            "name": "Fusion Industry Association — 2025 report",
+            "tier": 3,
+            "url": "https://www.fusionindustryassociation.org/",
+            "pole": "western"
+          }
         ],
         "confidence": "high",
         "eventConfidence": "verified",
@@ -443,7 +553,12 @@
         "type": "investment",
         "detail": "In December 2025, TAE Technologies entered a merger agreement with Trump Media & Technology Group (TMTG), receiving $200 million in initial funding with an additional $100 million contingent on SEC Form S-4 approval. The deal gives TAE access to capital market funding via TMTG's public market presence. TAE had raised nearly $2 billion over its 30-year history. The company continues to pursue hydrogen-boron (p-B11) aneutronic fusion on its Norman machine and is actively evaluating US sites (Alabama, Ohio, Texas) for its first commercial fusion power plant targeting approximately 50 MWe in the early 2030s. The unconventional financing structure reflects wider pressures in private fusion funding, with the rolling 12-month private investment rate softening from its $2.64 billion mid-2025 peak.",
         "sources": [
-          { "name": "TechCrunch", "tier": 2, "url": "https://techcrunch.com/2026/04/19/cracks-are-starting-to-form-on-fusion-energys-funding-boom/", "pole": "western" }
+          {
+            "name": "TechCrunch",
+            "tier": 2,
+            "url": "https://techcrunch.com/2026/04/19/cracks-are-starting-to-form-on-fusion-energys-funding-boom/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -460,14 +575,29 @@
       },
       {
         "id": "arpa-e-135m-fusion-apr-2026",
-        "year": "2026",
+        "year": "Apr 8, 2026",
         "title": "ARPA-E Commits $135M to Fusion — Agency's Largest Fusion Investment",
         "type": "investment",
         "detail": "On April 8, 2026, ARPA-E Director Conner Prochaska announced a $135 million commitment to fusion technology development at the ARPA-E Energy Innovation Summit in National Harbor, Maryland — the largest single fusion investment in the agency's 17-year history. The funding will be deployed over 18 months across multiple programs targeting key technical barriers to commercial fusion: plasma confinement, materials science, and tritium breeding. The announcement signals continued robust federal support for fusion, complementing DOE's Office of Fusion Energy Sciences FY2025 budget of $790 million. Total US federal fusion investment in FY2025 exceeded $1.4 billion — the highest in US history.",
         "sources": [
-          { "name": "ARPA-E official announcement", "tier": 1, "url": "https://arpa-e.energy.gov/news-and-events/news-and-insights/arpa-e-announces-135-million-commitment-fusion-technology-largest-fusion-investment-agencys-history", "pole": "western" },
-          { "name": "Axios", "tier": 2, "url": "https://www.axios.com/2026/04/08/fusion-power-energy-federal-support-increase", "pole": "western" },
-          { "name": "ANS Nuclear Newswire", "tier": 2, "url": "https://www.ans.org/news/article-7923/arpae-commits-135-million-for-fusion-commercialization/", "pole": "western" }
+          {
+            "name": "ARPA-E official announcement",
+            "tier": 1,
+            "url": "https://arpa-e.energy.gov/news-and-events/news-and-insights/arpa-e-announces-135-million-commitment-fusion-technology-largest-fusion-investment-agencys-history",
+            "pole": "western"
+          },
+          {
+            "name": "Axios",
+            "tier": 2,
+            "url": "https://www.axios.com/2026/04/08/fusion-power-energy-federal-support-increase",
+            "pole": "western"
+          },
+          {
+            "name": "ANS Nuclear Newswire",
+            "tier": 2,
+            "url": "https://www.ans.org/news/article-7923/arpae-commits-135-million-for-fusion-commercialization/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -484,13 +614,23 @@
       },
       {
         "id": "nif-eyc-cd1-apr-2026",
-        "year": "2026",
+        "year": "Apr 24, 2026",
         "title": "NIF Enhanced Fusion Yield Capability Laser Upgrade Clears Critical Decision-1",
         "type": "milestone",
         "detail": "On April 24, 2026, NNSA and Lawrence Livermore National Laboratory announced that the Enhanced Fusion Yield Capability (EYC) project cleared Critical Decision-1 (CD-1), authorizing engineering design and procurement. EYC will upgrade NIF's laser energy from 2.2 to 2.6 megajoules (an 18% increase), enabling fusion shots targeting significantly higher yields beyond the current 5.2 MJ record. The upgrade supports both national security stockpile stewardship and clean energy fusion research. The EYC project is expected to be operational in the late 2020s, continuing NIF's trajectory of improving fusion performance following the December 2022 ignition breakthrough.",
         "sources": [
-          { "name": "NNSA / US Department of Energy", "tier": 1, "url": "https://www.energy.gov/nnsa/articles/nnsa-and-lawrence-livermore-national-laboratory-advance-laser-upgrade-nuclear-0", "pole": "western" },
-          { "name": "Livermore Vine", "tier": 2, "url": "https://www.livermorevine.com/technology/2026/04/24/llnl-advances-on-laser-upgrade-project-intended-to-increase-fusion-yield/", "pole": "western" }
+          {
+            "name": "NNSA / US Department of Energy",
+            "tier": 1,
+            "url": "https://www.energy.gov/nnsa/articles/nnsa-and-lawrence-livermore-national-laboratory-advance-laser-upgrade-nuclear-0",
+            "pole": "western"
+          },
+          {
+            "name": "Livermore Vine",
+            "tier": 2,
+            "url": "https://www.livermorevine.com/technology/2026/04/24/llnl-advances-on-laser-upgrade-project-intended-to-increase-fusion-yield/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -507,14 +647,24 @@
       },
       {
         "id": "cfs-pjm-application-apr-2026",
-        "year": "2026",
+        "year": "Apr 28, 2026",
         "title": "CFS Becomes First Fusion Company to Apply to PJM Interconnection Grid",
         "type": "milestone",
         "active": true,
         "detail": "On April 28, 2026, Commonwealth Fusion Systems filed an interconnection application with PJM Interconnection — the largest US wholesale electricity market (182,000 MW, serving 65+ million customers) — for its planned ARC commercial fusion power plant. This is the first-ever fusion energy grid interconnection application in the US, marking a fundamental transition from fusion as a research endeavor to fusion as a regulated electricity business. SPARC is ~75% complete at CFS's Devens, MA campus with first plasma targeted for 2027; ARC targets commercial operation in the early 2030s. The application follows a wave of government fusion investment in April 2026: ARPA-E $135M commitment (April 8), UK £1.3B National Fusion Strategy (April 14), and NIF EYC laser upgrade CD-1 (April 24).",
         "sources": [
-          { "name": "Commonwealth Fusion Systems / PR Newswire", "tier": 1, "url": "https://www.prnewswire.com/news-releases/commonwealth-fusion-systems-becomes-first-fusion-company-to-apply-to-pjm-interconnection-the-largest-us-wholesale-electricity-market-302755102.html", "pole": "western" },
-          { "name": "Commonwealth Fusion Systems", "tier": 1, "url": "https://cfs.energy/", "pole": "western" }
+          {
+            "name": "Commonwealth Fusion Systems / PR Newswire",
+            "tier": 1,
+            "url": "https://www.prnewswire.com/news-releases/commonwealth-fusion-systems-becomes-first-fusion-company-to-apply-to-pjm-interconnection-the-largest-us-wholesale-electricity-market-302755102.html",
+            "pole": "western"
+          },
+          {
+            "name": "Commonwealth Fusion Systems",
+            "tier": 1,
+            "url": "https://cfs.energy/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -531,13 +681,23 @@
       },
       {
         "id": "zap-energy-fission-pivot-apr-2026",
-        "year": "2026",
+        "year": "Apr 29, 2026",
         "title": "Zap Energy Appoints New CEO, Pivots to Dual Fission-Fusion Strategy",
         "type": "milestone",
         "detail": "Seattle-based Zap Energy named Zabrina Johal as CEO and announced an integrated nuclear strategy adding 50 MW small modular reactors (SMRs) based on the 4S fission design to its fusion roadmap, targeting fission revenue within one year. The pivot mirrors moves by other fusion companies under funding pressure: the rolling 12-month private investment rate softened to ~$1.6B (April 2026) from a $2.64B mid-2025 peak. Zap's core Z-pinch fusion approach (sheared-flow-stabilized, no external magnets) continues as the long-term commercial target. The company has raised $160M+ since its University of Washington spinout.",
         "sources": [
-          { "name": "PR Newswire / Zap Energy", "tier": 1, "url": "https://www.prnewswire.com/news-releases/zap-energy-advances-integrated-nuclear-strategy-and-appoints-zabrina-johal-as-ceo-302757297.html", "pole": "western" },
-          { "name": "TechCrunch", "tier": 2, "url": "https://techcrunch.com/2026/04/29/fusion-power-startup-zap-energy-pulls-a-partial-pivot-adding-nuclear-fission-to-the-mix/", "pole": "western" }
+          {
+            "name": "PR Newswire / Zap Energy",
+            "tier": 1,
+            "url": "https://www.prnewswire.com/news-releases/zap-energy-advances-integrated-nuclear-strategy-and-appoints-zabrina-johal-as-ceo-302757297.html",
+            "pole": "western"
+          },
+          {
+            "name": "TechCrunch",
+            "tier": 2,
+            "url": "https://techcrunch.com/2026/04/29/fusion-power-startup-zap-energy-pulls-a-partial-pivot-adding-nuclear-fission-to-the-mix/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -554,12 +714,17 @@
       },
       {
         "id": "general-fusion-investor-roadshow-may-2026",
-        "year": "2026",
+        "year": "May 7, 2026",
         "title": "General Fusion Advances NASDAQ SPAC Merger with Investor Roadshow",
         "type": "investment",
         "detail": "On May 7, 2026, General Fusion announced investor presentations at major tech and finance events throughout May, advancing its NASDAQ listing via a SPAC merger with Spring Valley Acquisition Corp. III (SVAC) under proposed ticker 'GFUZ'. The roadshow follows a May 4 DOE-funded Savannah River National Laboratory study validating General Fusion's MTF liquid metal wall fuel cycle design. General Fusion, backed by Jeff Bezos and Temasek ($492M raised), undertook a ~25% staff reduction in 2025 and received a $22M bridge round before choosing the SPAC path to public capital markets.",
         "sources": [
-          { "name": "GlobeNewswire / General Fusion", "tier": 2, "url": "https://www.globenewswire.com/news-release/2026/05/07/3289928/0/en/General-Fusion-to-Present-at-Major-Tech-Industry-and-Key-Investor-Events-in-May.html", "pole": "western" }
+          {
+            "name": "GlobeNewswire / General Fusion",
+            "tier": 2,
+            "url": "https://www.globenewswire.com/news-release/2026/05/07/3289928/0/en/General-Fusion-to-Present-at-Major-Tech-Industry-and-Key-Investor-Events-in-May.html",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -576,14 +741,29 @@
       },
       {
         "id": "tae-ukaea-beam-jv-timeline-may-2026",
-        "year": "2026",
+        "year": "May 14, 2026",
         "title": "TAE Technologies and UKAEA Launch TAE Beam UK Joint Venture at Culham",
         "type": "milestone",
         "detail": "On May 14, 2026, TAE Technologies and the UK Atomic Energy Authority (UKAEA) formally established TAE Beam UK — a joint venture based at the Culham Campus in Oxfordshire. UKAEA invested £5.6 million. The JV commercializes neutral beam injection and particle accelerator technologies originally developed for fusion research, targeting non-fusion markets including food safety inspection, homeland security, and cancer therapy. The partnership provides a near-term revenue stream while TAE's core hydrogen-boron (p-B11) aneutronic fusion programme on its Norman machine matures.",
         "sources": [
-          { "name": "TAE Technologies / PR Newswire", "tier": 1, "url": "https://www.prnewswire.com/news-releases/tae-technologies-ukaea-advance-development-of-core-fusion-technology-302771798.html", "pole": "western" },
-          { "name": "UK Government (GOV.UK)", "tier": 1, "url": "https://www.gov.uk/government/news/tae-technologies-and-ukaea-partner-to-commercialise-fusion-tech", "pole": "western" },
-          { "name": "World Nuclear News", "tier": 2, "url": "https://www.world-nuclear-news.org/articles/tae-ukaea-create-joint-venture", "pole": "western" }
+          {
+            "name": "TAE Technologies / PR Newswire",
+            "tier": 1,
+            "url": "https://www.prnewswire.com/news-releases/tae-technologies-ukaea-advance-development-of-core-fusion-technology-302771798.html",
+            "pole": "western"
+          },
+          {
+            "name": "UK Government (GOV.UK)",
+            "tier": 1,
+            "url": "https://www.gov.uk/government/news/tae-technologies-and-ukaea-partner-to-commercialise-fusion-tech",
+            "pole": "western"
+          },
+          {
+            "name": "World Nuclear News",
+            "tier": 2,
+            "url": "https://www.world-nuclear-news.org/articles/tae-ukaea-create-joint-venture",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -600,13 +780,23 @@
       },
       {
         "id": "jt60sa-restart-commissioning-timeline-2026",
-        "year": "2026",
+        "year": "May 15, 2026",
         "title": "JT-60SA Completes Major Upgrades — Integrated Commissioning Begins for Restart",
         "type": "milestone",
         "detail": "On May 15, 2026, Fusion for Energy and ANS Nuclear Newswire reported that JT-60SA — the world's largest operational superconducting tokamak — has completed a comprehensive upgrade programme and begun integrated commissioning ahead of plasma restart. Located in Naka, Japan, the Japan-EU Broader Approach joint project installed a new first wall and divertor, 8-meter in-vessel coils for high-speed plasma position control, additional heating capacity, new European cryopumps, and advanced diagnostics. Jerónimo García became project leader on May 14, 2026. Full plasma heating experiments are planned for late 2026, with over 150 international scientific proposals under review. JT-60SA is designed to sustain high-performance plasmas for up to 100 seconds and inform ITER and future DEMO reactor operations.",
         "sources": [
-          { "name": "Fusion for Energy", "tier": 1, "url": "https://fusionforenergy.europa.eu/news/europe-and-japan-restart-jt-60sa/", "pole": "western" },
-          { "name": "ANS Nuclear Newswire", "tier": 2, "url": "https://www.ans.org/news/2026-05-15/article-8036/jt60sa-upgraded-and-ready-for-restart/", "pole": "western" }
+          {
+            "name": "Fusion for Energy",
+            "tier": 1,
+            "url": "https://fusionforenergy.europa.eu/news/europe-and-japan-restart-jt-60sa/",
+            "pole": "western"
+          },
+          {
+            "name": "ANS Nuclear Newswire",
+            "tier": 2,
+            "url": "https://www.ans.org/news/2026-05-15/article-8036/jt60sa-upgraded-and-ready-for-restart/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -623,13 +813,23 @@
       },
       {
         "id": "focused-energy-240m-series-a-2026",
-        "year": "2026",
+        "year": "May 27, 2026",
         "title": "Focused Energy Raises $240M Series A — Largest in Laser Fusion Startup History",
         "type": "investment",
         "detail": "On May 27, 2026, Germany-based Focused Energy announced a $240 million oversubscribed Series A led by German utility RWE alongside SPRIND (Federal Agency for Disruptive Innovation), the European Innovation Council Fund, and Prime Movers Lab — the largest Series A in laser fusion startup history. Total capital raised reaches $300 million; the company also holds $200 million in non-dilutive grants. Focused Energy builds on the NIF ignition platform and has selected the Biblis nuclear site near Frankfurt, Germany for its first commercial laser-fusion power plant. The raise positions Focused Energy as the leading European private ICF company and signals growing European industrial investment in fusion energy, complementing the UK's £2.5B national fusion strategy.",
         "sources": [
-          { "name": "BusinessWire / Focused Energy", "tier": 1, "url": "https://www.businesswire.com/news/home/20260527514871/en/Focused-Energy-Raises-%24240-Million-in-Series-A-Financing", "pole": "western" },
-          { "name": "TechCrunch", "tier": 2, "url": "https://techcrunch.com/2026/06/02/focused-energy-raises-whopping-240m-series-a-for-laser-powered-fusion-tech/", "pole": "western" }
+          {
+            "name": "BusinessWire / Focused Energy",
+            "tier": 1,
+            "url": "https://www.businesswire.com/news/home/20260527514871/en/Focused-Energy-Raises-%24240-Million-in-Series-A-Financing",
+            "pole": "western"
+          },
+          {
+            "name": "TechCrunch",
+            "tier": 2,
+            "url": "https://techcrunch.com/2026/06/02/focused-energy-raises-whopping-240m-series-a-for-laser-powered-fusion-tech/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -646,13 +846,23 @@
       },
       {
         "id": "thea-energy-100m-series-b-2026",
-        "year": "2026",
+        "year": "May 27, 2026",
         "title": "Thea Energy Raises $100M Series B — Princeton Stellarator Startup Advances Planar-Coil Fusion",
         "type": "investment",
         "detail": "On May 27, 2026, Thea Energy (Princeton, NJ) — a spinout from Princeton University's Program in Plasma Physics — closed a $100 million Series B round led by Thomas Tull's US Innovative Technology Fund, with Idemitsu Kosan (Japan) and a dozen other investors. Total capital raised reaches $130 million. Funds will expand magnet manufacturing (including a second New Jersey facility) and advance construction of 'Eos,' a large-scale integrated planar-coil stellarator. Thea's approach uses computationally optimized planar (flat) coils rather than the complex 3D coils of conventional stellarators, dramatically reducing manufacturing costs. DOE had previously selected Thea's Helios preconceptual design as the first awardee of a DOE preconceptual design certification — a significant federal validation.",
         "sources": [
-          { "name": "GlobeNewswire / Thea Energy", "tier": 2, "url": "https://www.globenewswire.com/news-release/2026/05/27/3302022/0/en/Thea-Energy-Raises-100-Million-Series-B-Funding-to-Build-Scalable-Fusion-Power-Plants.html", "pole": "western" },
-          { "name": "TechCrunch", "tier": 2, "url": "https://techcrunch.com/2026/05/27/with-a-new-100m-raise-princetons-thea-energy-is-now-a-top-funded-fusion-startup/", "pole": "western" }
+          {
+            "name": "GlobeNewswire / Thea Energy",
+            "tier": 2,
+            "url": "https://www.globenewswire.com/news-release/2026/05/27/3302022/0/en/Thea-Energy-Raises-100-Million-Series-B-Funding-to-Build-Scalable-Fusion-Power-Plants.html",
+            "pole": "western"
+          },
+          {
+            "name": "TechCrunch",
+            "tier": 2,
+            "url": "https://techcrunch.com/2026/05/27/with-a-new-100m-raise-princetons-thea-energy-is-now-a-top-funded-fusion-startup/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -669,15 +879,30 @@
       },
       {
         "id": "helion-465m-series-g-june-2026",
-        "year": "2026",
+        "year": "Jun 4, 2026",
         "title": "Helion Energy Raises $465M Series G at $15.5B Valuation — Triples from Jan 2025",
         "type": "investment",
         "active": true,
         "detail": "On June 4, 2026, Helion Energy closed a $465 million Series G round led by Thrive Capital (Josh Kushner), bringing its valuation to $15.5 billion — nearly 3× its January 2025 valuation of $5.43 billion and the largest VC round in the Pacific Northwest in 2026. New investors include Alta Park Capital, Anti Fund, BoxGroup, Lux Capital, Peak XV Partners, and Bill Ford (Ford Motor Company Executive Chairman). Returning investors include Capricorn Technology Impact Funds, Lightspeed Venture Partners, Mithril Capital, SoftBank Vision Fund 2, and Sam Altman. Helion's total capital reached $1.5 billion. Funds will accelerate construction of Orion — its first commercial fusion power plant in Malaga, Washington — and expand U.S. manufacturing capacity. Helion's Polaris prototype became the first privately-funded fusion device to operate with deuterium-tritium fuel, achieving plasma temperatures of 150 million°C in February 2026. CEO David Kirtley stated: 'Fusion is no longer a future idea, but a path to clean, reliable, affordable always-on electricity at scale.' Helion maintains its target to deliver 50 MW to Microsoft by 2028 under a binding power purchase agreement with financial penalties.",
         "sources": [
-          { "name": "Helion Energy", "tier": 1, "url": "https://www.helionenergy.com/newsroom/helion-raises-465-million-series-g-funding-round-to-meet-surging-global-demand-for-power", "pole": "western" },
-          { "name": "TechCrunch", "tier": 2, "url": "https://techcrunch.com/2026/06/04/helion-the-sam-altman-backed-fusion-startup-raises-465m-to-build-a-power-plant-for-microsoft/", "pole": "western" },
-          { "name": "GeekWire", "tier": 2, "url": "https://www.geekwire.com/2026/helion-hits-15-5b-valuation-with-465m-in-new-cash-to-commercialize-fusion-this-decade/", "pole": "western" }
+          {
+            "name": "Helion Energy",
+            "tier": 1,
+            "url": "https://www.helionenergy.com/newsroom/helion-raises-465-million-series-g-funding-round-to-meet-surging-global-demand-for-power",
+            "pole": "western"
+          },
+          {
+            "name": "TechCrunch",
+            "tier": 2,
+            "url": "https://techcrunch.com/2026/06/04/helion-the-sam-altman-backed-fusion-startup-raises-465m-to-build-a-power-plant-for-microsoft/",
+            "pole": "western"
+          },
+          {
+            "name": "GeekWire",
+            "tier": 2,
+            "url": "https://www.geekwire.com/2026/helion-hits-15-5b-valuation-with-465m-in-new-cash-to-commercialize-fusion-this-decade/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -694,15 +919,29 @@
       },
       {
         "id": "cfs-arc-physics-papers-june-2026",
-        "year": "2026",
+        "year": "Jun 4, 2026",
         "title": "CFS Publishes 5 Peer-Reviewed ARC Power Plant Physics Papers — 58 Scientists Validate 400 MW Net Electricity Design",
         "type": "scientific",
         "active": true,
         "detail": "On June 4, 2026, Commonwealth Fusion Systems published five peer-reviewed papers in a special issue of the Journal of Plasma Physics (Cambridge University Press) providing a comprehensive physics basis for the ARC commercial fusion power plant. Co-authored by 58 scientists from MIT, Columbia University, UC San Diego, KTH Royal Institute of Technology, Chalmers University of Technology, and the Max Planck Institute for Plasma Physics, the papers validate that ARC will produce approximately 1.1 gigawatts of fusion power and deliver 400 megawatts of continuous net electricity to the grid. The five papers cover: (1) ARC physics basis overview; (2) power and particle exhaust; (3) disruption physics and strategy; (4) performance and transport dynamics; (5) magnetohydrodynamics foundations. Chief Engineer Alex Creely stated: 'If we build the ARC tokamak and power plant as we intend, it'll work.' CEO Bob Mumgaard emphasized the papers 'validate and de-risk' CFS's approach to delivering 'electricity on the grid in the early 2030s.' This work follows seven SPARC-focused papers published in 2020 and builds on SPARC construction progress (now ~75% complete; first plasma targeted 2027).",
         "sources": [
-          { "name": "Commonwealth Fusion Systems", "tier": 1, "url": "https://cfs.energy/news-and-media/commonwealth-fusion-systems-builds-on-learnings-from-sparc-to-publish-five-peer-reviewed-papers-validating-the-physics-of-the-arc-fusion-power-plant/", "pole": "western" },
-          { "name": "Journal of Plasma Physics (Cambridge University Press)", "tier": 1, "pole": "western" },
-          { "name": "PR Newswire", "tier": 2, "url": "https://www.prnewswire.com/news-releases/commonwealth-fusion-systems-builds-on-learnings-from-sparc-to-publish-five-peer-reviewed-papers-validating-the-physics-of-the-arc-fusion-power-plant-302790590.html", "pole": "western" }
+          {
+            "name": "Commonwealth Fusion Systems",
+            "tier": 1,
+            "url": "https://cfs.energy/news-and-media/commonwealth-fusion-systems-builds-on-learnings-from-sparc-to-publish-five-peer-reviewed-papers-validating-the-physics-of-the-arc-fusion-power-plant/",
+            "pole": "western"
+          },
+          {
+            "name": "Journal of Plasma Physics (Cambridge University Press)",
+            "tier": 1,
+            "pole": "western"
+          },
+          {
+            "name": "PR Newswire",
+            "tier": 2,
+            "url": "https://www.prnewswire.com/news-releases/commonwealth-fusion-systems-builds-on-learnings-from-sparc-to-publish-five-peer-reviewed-papers-validating-the-physics-of-the-arc-fusion-power-plant-302790590.html",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -719,13 +958,23 @@
       },
       {
         "id": "china-15th-fyp-fusion-frontier-timeline-2026",
-        "year": "2026",
+        "year": "Mar 12, 2026",
         "title": "China's 15th Five-Year Plan Designates Fusion Among Eight National 'Frontier Technology' Priorities",
         "type": "regulatory",
         "detail": "China's 15th Five-Year Plan (2026–2030) formally designates fusion energy as one of eight national 'frontier technology' priorities, alongside artificial intelligence, quantum computing, and advanced materials — backed by over $6.5 billion in government fusion investment since 2023. New fusion facilities including the BEST tokamak are under construction. The designation extends China's demonstrated commitment to fusion leadership, building on EAST's world record of 1,066 seconds at 100 million°C (January 2025) and ongoing CFETR engineering development targeting a 2 GW test reactor by approximately 2035. The 15th FYP signals that China intends to maintain or increase fusion investment through 2030, intensifying the multipolar global race for commercial fusion power.",
         "sources": [
-          { "name": "The Fusion Report (Substack)", "tier": 4, "url": "https://thefusionreport.substack.com/p/this-weeks-fusion-news-may-15-2026", "pole": "international" },
-          { "name": "Chinese Academy of Sciences / ASIPP", "tier": 1, "url": "https://english.cas.cn/", "pole": "eastern" }
+          {
+            "name": "The Fusion Report (Substack)",
+            "tier": 4,
+            "url": "https://thefusionreport.substack.com/p/this-weeks-fusion-news-may-15-2026",
+            "pole": "international"
+          },
+          {
+            "name": "Chinese Academy of Sciences / ASIPP",
+            "tier": 1,
+            "url": "https://english.cas.cn/",
+            "pole": "eastern"
+          }
         ],
         "media": [
           {
@@ -742,13 +991,23 @@
       },
       {
         "id": "wendelstein-triple-product-record-may2026",
-        "year": "2026",
+        "year": "May 22, 2026",
         "title": "Wendelstein 7-X Sets World-Record Triple Product for a Stellarator",
         "type": "scientific",
         "detail": "On May 22, 2026, at the close of its latest experimental campaign, Germany's Wendelstein 7-X stellarator (Max-Planck-Institut für Plasmaphysik, Greifswald) achieved a new world-record fusion triple product (density × temperature × confinement time) of n·T·τ > 3×10²¹ m⁻³·keV·s, sustained for 43 seconds with plasma temperatures exceeding 20 million°C (peaking above 30 million°C). The result, achieved through a US-Europe research collaboration, surpasses previous tokamak benchmarks for sustained-duration triple product and strengthens the case that stellarators can reach power-plant-relevant plasma quality without the disruption risk of tokamaks. Wendelstein 7-X is now in a scheduled maintenance period (June 2025–August 2026) ahead of its next operational campaign (OP2.4).",
         "sources": [
-          { "name": "Max-Planck-Institut für Plasmaphysik", "tier": 1, "url": "https://www.ipp.mpg.de/5532945/w7x", "pole": "western" },
-          { "name": "World Nuclear News", "tier": 2, "url": "https://www.world-nuclear-news.org/articles/wendelstein-7-x-sets-new-fusion-performance-records", "pole": "western" }
+          {
+            "name": "Max-Planck-Institut für Plasmaphysik",
+            "tier": 1,
+            "url": "https://www.ipp.mpg.de/5532945/w7x",
+            "pole": "western"
+          },
+          {
+            "name": "World Nuclear News",
+            "tier": 2,
+            "url": "https://www.world-nuclear-news.org/articles/wendelstein-7-x-sets-new-fusion-performance-records",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -765,14 +1024,23 @@
       },
       {
         "id": "kstar-102s-tungsten-divertor-record-2026",
-        "year": "2026",
+        "year": "Jun 2, 2026",
         "title": "KSTAR Sustains 100-Million-Degree Plasma for 102 Seconds — Doubles 2024 Record",
         "type": "milestone",
         "active": true,
         "detail": "On June 2, 2026, South Korea's KSTAR tokamak (Korea Institute of Fusion Energy, Daejeon) sustained ion-temperature plasma above 100 million°C for 102 seconds — more than double its 2024 record of 48 seconds. The shot validates KSTAR's full tungsten divertor upgrade completed the prior year: it is the first tokamak to sustain that temperature in an all-tungsten-walled configuration, eliminating the carbon plasma-facing tiles used in earlier campaigns and reducing tritium-retention risk (tungsten divertors are also ITER's baseline choice). The upgraded divertor showed only a 25% surface-temperature increase versus the older carbon components under comparable heat loads. KSTAR's original 2026 target was 300 seconds; KFE has not revised that goal but frames the 102-second result as validation of the underlying engineering ahead of further campaigns.",
         "sources": [
-          { "name": "Korea Institute of Fusion Energy (KFE)", "tier": 1, "pole": "eastern" },
-          { "name": "Fusion Energy News", "tier": 2, "url": "https://www.fusionenergynews.com/story/kstar-sustains-100-million-degree-plasma-for-102-seconds-in-tungsten-divertor-ca", "pole": "western" }
+          {
+            "name": "Korea Institute of Fusion Energy (KFE)",
+            "tier": 1,
+            "pole": "eastern"
+          },
+          {
+            "name": "Fusion Energy News",
+            "tier": 2,
+            "url": "https://www.fusionenergynews.com/story/kstar-sustains-100-million-degree-plasma-for-102-seconds-in-tungsten-divertor-ca",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -789,12 +1057,17 @@
       },
       {
         "id": "nature-fusion-grid-skepticism-june2026",
-        "year": "2026",
+        "year": "Jun 8, 2026",
         "title": "Nature News: Fusion Firms Say Grid Power Is Coming — But Big Questions Remain",
         "type": "scientific",
         "detail": "On June 8, 2026, Nature News published an analysis examining commercial fusion companies' grid-power claims — including Commonwealth Fusion Systems' ARC physics papers and PJM interconnection filing — and concluded that no fusion device has yet produced continuous net electricity, run economically, or proven long-duration reliability at scale. The piece cites Fusion Industry Association survey data that 83% of fusion companies still name securing investment as a major challenge, and that the industry estimates it needs roughly $77 billion in additional capital to build the first wave of commercial plants. The article is among the most-cited independent checks on the wave of 2026 commercial fusion announcements.",
         "sources": [
-          { "name": "Nature (News)", "tier": 1, "url": "https://www.nature.com/articles/d41586-026-01795-z", "pole": "western" }
+          {
+            "name": "Nature (News)",
+            "tier": 1,
+            "url": "https://www.nature.com/articles/d41586-026-01795-z",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -811,13 +1084,22 @@
       },
       {
         "id": "tae-tmtg-merger-update-june2026",
-        "year": "2026",
+        "year": "Jun 10, 2026",
         "title": "TAE Technologies–Trump Media Merger: Truth Social Spinoff Dropped, Q4 2026 Close Targeted",
         "type": "investment",
         "detail": "On June 10, 2026, Trump Media & Technology Group (TMTG) and TAE Technologies provided a joint update on their previously announced ~$6 billion all-stock merger (first announced December 18, 2025). The companies confirmed they remain focused on closing the transaction in Q4 2026 'or sooner,' and disclosed that TMTG, TAE, and Texas Ventures III have abandoned a planned spinoff of TMTG's media assets, including Truth Social — post-merger leadership will instead evaluate strategic alternatives for those legacy businesses. The combined company plans to site and begin construction on a first utility-scale 50 MWe fusion power plant in 2026, with subsequent plants planned in the 350–500 MWe range. The merger would make TAE the second major private fusion company to reach public markets in 2026, after General Fusion.",
         "sources": [
-          { "name": "GlobeNewswire / TMTG-TAE joint release", "tier": 2, "url": "https://www.globenewswire.com/news-release/2026/06/10/3309700/0/en/trump-media-technology-group-and-tae-technologies-provide-update-on-merger.html", "pole": "western" },
-          { "name": "World Nuclear News", "tier": 2, "pole": "western" }
+          {
+            "name": "GlobeNewswire / TMTG-TAE joint release",
+            "tier": 2,
+            "url": "https://www.globenewswire.com/news-release/2026/06/10/3309700/0/en/trump-media-technology-group-and-tae-technologies-provide-update-on-merger.html",
+            "pole": "western"
+          },
+          {
+            "name": "World Nuclear News",
+            "tier": 2,
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -834,13 +1116,23 @@
       },
       {
         "id": "iter-council-38-baseline-reaffirmed-2026",
-        "year": "2026",
+        "year": "Jun 25–26, 2026",
         "title": "ITER's 38th Council Meeting Reaffirms Baseline 2024, France Grants Vacuum Vessel Regulatory Exemption",
         "type": "regulatory",
         "detail": "The ITER Council's 38th meeting (June 25–26, 2026, Saint-Paul-lez-Durance, chaired by Japan's Eisuke Tada) reviewed progress under Director-General Pietro Barabaschi and reaffirmed that construction remains on the Baseline 2024 schedule (first plasma 2033–2034, D-T burning plasma 2039). Members noted continued progress on central solenoid module assembly, vacuum vessel sector positioning, and confirmed the Magnet Cold Test Facility is now fully operational following its first 4-Kelvin cooldown in June. In a significant regulatory development, France's nuclear safety authority agreed to exclude the ITER vacuum vessel from the scope of the EU Pressure Equipment Directive as implemented in French law, removing a compliance risk to the schedule. On July 3, European Council President António Costa toured ITER's assembly hall with DG Barabaschi, underscoring continued EU political backing for the project.",
         "sources": [
-          { "name": "ITER Organization", "tier": 1, "url": "https://www.iter.org/node/20687/iter-council-notes-continued-progress-across-construction-commissioning-and-licensing", "pole": "international" },
-          { "name": "Nuclear Engineering International", "tier": 2, "url": "https://www.neimagazine.com/news/iter-reports-strong-project-progress/", "pole": "western" }
+          {
+            "name": "ITER Organization",
+            "tier": 1,
+            "url": "https://www.iter.org/node/20687/iter-council-notes-continued-progress-across-construction-commissioning-and-licensing",
+            "pole": "international"
+          },
+          {
+            "name": "Nuclear Engineering International",
+            "tier": 2,
+            "url": "https://www.neimagazine.com/news/iter-reports-strong-project-progress/",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -857,13 +1149,23 @@
       },
       {
         "id": "cfs-ukaea-librti-tritium-partnership-2026",
-        "year": "2026",
+        "year": "Jul 1, 2026",
         "title": "CFS Named First International Partner in UKAEA's £220M Tritium-Breeding LIBRTI Programme",
         "type": "milestone",
         "detail": "On July 1, 2026, the UK Atomic Energy Authority (UKAEA) named Commonwealth Fusion Systems as the first international partner in its Lithium Breeding Tritium Innovation (LIBRTI) programme — a £220 million UK government initiative to demonstrate net tritium production at a first-of-a-kind test facility at UKAEA's Culham Campus, built around a customized large-scale neutron source. CFS will design experimental setups, develop testing protocols, and build test articles to validate blanket technology for its ARC commercial power plant (under construction at the Fall Line Fusion Power Station, Chesterfield County, Virginia) in an environment representative of full-scale fusion conditions. Tritium breeding — converting lithium to tritium fuel via fusion neutrons — remains one of the most significant unsolved engineering problems for commercial D-T fusion.",
         "sources": [
-          { "name": "UK Government / GOV.UK", "tier": 1, "url": "https://www.gov.uk/government/news/cfs-named-first-international-partner-in-ukaeas-librti-programme", "pole": "western" },
-          { "name": "World Nuclear News", "tier": 2, "url": "https://www.world-nuclear-news.org/articles/cfs-joins-ukaeas-tritium-blanket-testing-programme", "pole": "western" }
+          {
+            "name": "UK Government / GOV.UK",
+            "tier": 1,
+            "url": "https://www.gov.uk/government/news/cfs-named-first-international-partner-in-ukaeas-librti-programme",
+            "pole": "western"
+          },
+          {
+            "name": "World Nuclear News",
+            "tier": 2,
+            "url": "https://www.world-nuclear-news.org/articles/cfs-joins-ukaeas-tritium-blanket-testing-programme",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -880,15 +1182,30 @@
       },
       {
         "id": "proxima-fusion-411m-raise-2026",
-        "year": "2026",
+        "year": "Jul 7, 2026",
         "title": "Proxima Fusion Raises €411M ($468M) — Becomes Europe's Best-Funded Fusion Company",
         "type": "investment",
         "active": true,
         "detail": "On July 7, 2026, Munich-based stellarator developer Proxima Fusion closed a €411 million ($468 million) financing round led by XTX Ventures and East X Ventures, with Google and German utility RWE joining as strategic investors alongside KfW Capital, SPRIND, and returning investors including Plural, Balderton, Cherry Ventures, and DST Global Partners. The round values Proxima at €2.4 billion, making it the best-funded fusion company in Europe — the largest European fusion financing on record. Proceeds fund completion of the Stellarator Model Coil, expansion of HTS cable and magnet production, and 'Alpha,' Proxima's planned net-energy stellarator demonstrator near Munich, built in partnership with the state of Bavaria, the Max Planck Institute for Plasma Physics, and RWE. CEO Francesco Sciortino said the raise 'demonstrates that Europe can not only invent breakthrough technologies, but also build globally competitive companies around them.' The Fusion Industry Association's 2026 annual report separately tallies Proxima's total capital raised at $518 million.",
         "sources": [
-          { "name": "Proxima Fusion", "tier": 1, "url": "https://www.proximafusion.com/press-news/proxima-fusion-raises-eu411-million-to-build-europes-commercial-fusion-champion", "pole": "western" },
-          { "name": "CNBC", "tier": 2, "url": "https://www.cnbc.com/2026/07/07/google-proxima-fusion-funding.html", "pole": "western" },
-          { "name": "Finsmes", "tier": 3, "url": "https://www.finsmes.com/2026/07/proxima-fusion-raises-e411m-at-e2-4-billion-valuation.html", "pole": "western" }
+          {
+            "name": "Proxima Fusion",
+            "tier": 1,
+            "url": "https://www.proximafusion.com/press-news/proxima-fusion-raises-eu411-million-to-build-europes-commercial-fusion-champion",
+            "pole": "western"
+          },
+          {
+            "name": "CNBC",
+            "tier": 2,
+            "url": "https://www.cnbc.com/2026/07/07/google-proxima-fusion-funding.html",
+            "pole": "western"
+          },
+          {
+            "name": "Finsmes",
+            "tier": 3,
+            "url": "https://www.finsmes.com/2026/07/proxima-fusion-raises-e411m-at-e2-4-billion-valuation.html",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -905,14 +1222,24 @@
       },
       {
         "id": "general-fusion-nasdaq-debut-2026",
-        "year": "2026",
+        "year": "Jul 13, 2026",
         "title": "General Fusion Becomes First Publicly Traded Pure-Play Fusion Company on Nasdaq",
         "type": "investment",
         "active": true,
         "detail": "On July 13, 2026, General Fusion (Richmond, BC) began trading on Nasdaq under ticker GFUZ after completing its business combination with Spring Valley Acquisition Corp. III — shareholders of both companies had approved the merger on July 6, and it formally closed July 10. Shares opened at $12.85 and rallied roughly 40% intraday, making General Fusion the first pure-play fusion power company on public markets, several months ahead of TAE Technologies' pending Trump Media merger. The company enters public markets with approximately $150 million in cash (from a private placement plus remaining SPAC trust proceeds after heavy redemptions), on top of over $600 million raised historically, backed by investors including Jeff Bezos and Temasek. CEO Greg Twinney called fusion a 'trillion dollar opportunity' and said the capital funds key milestones for General Fusion's magnetized target fusion (Lawson) program through 2028, with a first commercial power plant now targeted for approximately 2035 — later than the company's original 2026 breakeven goal.",
         "sources": [
-          { "name": "TechCrunch", "tier": 2, "url": "https://techcrunch.com/2026/07/13/investors-send-general-fusion-soaring-in-debut-as-first-publicly-traded-fusion-company/", "pole": "western" },
-          { "name": "GlobeNewswire / General Fusion", "tier": 1, "url": "https://www.globenewswire.com/news-release/2026/07/13/3326335/0/en/General-Fusion-Becomes-First-Publicly-Listed-Fusion-Company.html", "pole": "western" }
+          {
+            "name": "TechCrunch",
+            "tier": 2,
+            "url": "https://techcrunch.com/2026/07/13/investors-send-general-fusion-soaring-in-debut-as-first-publicly-traded-fusion-company/",
+            "pole": "western"
+          },
+          {
+            "name": "GlobeNewswire / General Fusion",
+            "tier": 1,
+            "url": "https://www.globenewswire.com/news-release/2026/07/13/3326335/0/en/General-Fusion-Becomes-First-Publicly-Listed-Fusion-Company.html",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -929,14 +1256,29 @@
       },
       {
         "id": "fia-2026-annual-report-4-5b-2026",
-        "year": "2026",
+        "year": "Jul 14, 2026",
         "title": "Fusion Industry Association 2026 Report: Global Investment Surges 69% to $4.48B, Cumulative Total Hits $14.24B",
         "type": "investment",
         "detail": "The Fusion Industry Association's 2026 Global Fusion Industry Report, published July 14, 2026, found that global private fusion investment surged 69% year-over-year to a record $4.48 billion over the past 12 months, pushing cumulative sector financing to $14.24 billion since the FIA began tracking data in 2021. Major contributing rounds: Commonwealth Fusion Systems ($863M, Aug 2025), Proxima Fusion ($518M, Jul 2026), Helion Energy ($465M, Jun 2026), and Inertia Enterprises ($450M, Feb 2026). Two companies — General Fusion and TAE Technologies — are going public via Nasdaq listings in 2026. Of 56 companies surveyed, 71% still expect fusion plants to deliver grid electricity by the 2030s, and five companies now hold power purchase agreements with major tech firms (Microsoft/Helion, Google/CFS). FIA CEO Andrew Holland said the report 'shows how far fusion has come — from being defined by national labs and government R&D programmes to being dominated by private fusion investment totalling over $4 billion in just one year.'",
         "sources": [
-          { "name": "Fusion Industry Association", "tier": 3, "url": "https://www.fusionindustryassociation.org/fusion-industry-attracts-record-annual-funding-of-4-48bn-raising-total-to-14-24bn/", "pole": "western" },
-          { "name": "Bloomberg", "tier": 2, "url": "https://www.bloomberg.com/news/articles/2026-07-13/global-investment-in-fusion-companies-surges-69-to-4-5-billion", "pole": "western" },
-          { "name": "World Nuclear News", "tier": 2, "url": "https://www.world-nuclear-news.org/articles/fusion-industry-raised-usd45-billion-over-past-year-report-says", "pole": "western" }
+          {
+            "name": "Fusion Industry Association",
+            "tier": 3,
+            "url": "https://www.fusionindustryassociation.org/fusion-industry-attracts-record-annual-funding-of-4-48bn-raising-total-to-14-24bn/",
+            "pole": "western"
+          },
+          {
+            "name": "Bloomberg",
+            "tier": 2,
+            "url": "https://www.bloomberg.com/news/articles/2026-07-13/global-investment-in-fusion-companies-surges-69-to-4-5-billion",
+            "pole": "western"
+          },
+          {
+            "name": "World Nuclear News",
+            "tier": 2,
+            "url": "https://www.world-nuclear-news.org/articles/fusion-industry-raised-usd45-billion-over-past-year-report-says",
+            "pole": "western"
+          }
         ],
         "media": [
           {

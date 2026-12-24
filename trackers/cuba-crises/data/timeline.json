@@ -139,9 +139,18 @@
         "type": "economic",
         "detail": "Cuba nationalized US-owned oil refineries (Texaco, Esso, Shell) after they refused to process Soviet crude oil. The Eisenhower administration responded by eliminating Cuba's sugar import quota. Cuba then nationalized major US-owned industries including banks, utilities, and sugar mills worth over $1 billion.",
         "sources": [
-          { "name": "State Department FRUS", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "Wilson Center Digital Archive", "tier": 3 }
+          {
+            "name": "State Department FRUS",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "Wilson Center Digital Archive",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -152,8 +161,14 @@
         "type": "economic",
         "detail": "The Eisenhower administration imposed a partial trade embargo on Cuba, banning exports of all goods except food and medicine. Cuba had already received its first Soviet arms shipment in July 1960. The embargo set the stage for the full trade rupture that would define US-Cuba relations for decades.",
         "sources": [
-          { "name": "US Federal Register", "tier": 1 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "US Federal Register",
+            "tier": 1
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -164,8 +179,14 @@
         "type": "diplomatic",
         "detail": "President Eisenhower severed diplomatic relations with Cuba after Castro demanded the US Embassy reduce its staff to 11 people. The break ended 60 years of formal diplomatic ties and left the Swiss Embassy representing US interests. Canada, Mexico, and most Latin American states maintained relations.",
         "sources": [
-          { "name": "State Department FRUS", "tier": 1 },
-          { "name": "New York Times", "tier": 2 }
+          {
+            "name": "State Department FRUS",
+            "tier": 1
+          },
+          {
+            "name": "New York Times",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -176,9 +197,18 @@
         "type": "revolution",
         "detail": "CIA-trained Cuban exiles (Brigade 2506) landed at Playa Girón and Playa Larga in the Bay of Pigs. President Kennedy cancelled planned US air support at the last moment. Without air cover, the 1,400-man brigade was overwhelmed by Cuban forces within 72 hours. About 1,200 were captured; 114 killed. The disaster was a massive embarrassment for the Kennedy administration.",
         "sources": [
-          { "name": "CIA Inspector General Report (declassified)", "tier": 1 },
-          { "name": "New York Times", "tier": 2 },
-          { "name": "Wilson Center Digital Archive", "tier": 3 }
+          {
+            "name": "CIA Inspector General Report (declassified)",
+            "tier": 1
+          },
+          {
+            "name": "New York Times",
+            "tier": 2
+          },
+          {
+            "name": "Wilson Center Digital Archive",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -189,20 +219,14 @@
         "type": "political",
         "detail": "On the eve of the Bay of Pigs invasion, Castro publicly declared the Cuban Revolution 'socialist' for the first time at a funeral for victims of CIA air strikes. The declaration was a direct challenge to the United States and formalized Cuba's alignment with the Soviet bloc.",
         "sources": [
-          { "name": "Granma Official", "tier": 1 },
-          { "name": "Reuters", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "prisoner-ransom-released",
-        "year": "Dec 1962",
-        "title": "Bay of Pigs Prisoners Released for $53M Ransom",
-        "type": "diplomatic",
-        "detail": "Cuba released the 1,113 Bay of Pigs prisoners in exchange for $53 million worth of food and medicine, negotiated by James Donovan and Robert Kennedy. The prisoners returned to the US on December 23, just in time for Christmas, and were received by President Kennedy at Miami's Orange Bowl.",
-        "sources": [
-          { "name": "State Department Records", "tier": 1 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "Granma Official",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -213,8 +237,14 @@
         "type": "political",
         "detail": "In a televised speech, Castro declared 'I am a Marxist-Leninist and will be one until the last day of my life.' The announcement formalized the ideological transformation of the Cuban revolution and cemented the Soviet-Cuban alliance. Cuba began integrating with the Soviet economic bloc (COMECON).",
         "sources": [
-          { "name": "Granma Official", "tier": 1 },
-          { "name": "BBC", "tier": 2 }
+          {
+            "name": "Granma Official",
+            "tier": 1
+          },
+          {
+            "name": "BBC",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       }
@@ -224,15 +254,42 @@
     "era": "Cuban Missile Crisis (1962)",
     "events": [
       {
+        "id": "full-us-embargo",
+        "year": "Feb 3, 1962",
+        "title": "Full US Trade Embargo Imposed",
+        "type": "economic",
+        "detail": "President Kennedy signed Proclamation 3447, imposing a comprehensive embargo on all trade with Cuba under the Foreign Assistance Act and Trading with the Enemy Act. The embargo prohibited virtually all US exports to Cuba and cut the island off from the US market, which had previously absorbed 67% of Cuban exports.",
+        "sources": [
+          {
+            "name": "US Federal Register",
+            "tier": 1
+          },
+          {
+            "name": "State Department",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
         "id": "u2-reconnaissance-photos",
         "year": "Oct 14, 1962",
         "title": "U-2 Photographs Reveal Soviet Missiles",
         "type": "diplomatic",
         "detail": "CIA U-2 reconnaissance aircraft photographed Soviet medium-range ballistic missile (MRBM) launch sites under construction in western Cuba. Analyst Dino Brugioni at the National Photographic Interpretation Center confirmed the sites on October 15. President Kennedy was briefed on October 16, beginning the 13-day crisis.",
         "sources": [
-          { "name": "CIA FOIA Release", "tier": 1 },
-          { "name": "National Security Archive", "tier": 3 },
-          { "name": "New York Times", "tier": 2 }
+          {
+            "name": "CIA FOIA Release",
+            "tier": 1
+          },
+          {
+            "name": "National Security Archive",
+            "tier": 3
+          },
+          {
+            "name": "New York Times",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -243,8 +300,14 @@
         "type": "political",
         "detail": "President Kennedy secretly convened the Executive Committee of the National Security Council (ExComm), a group of 14 advisors to manage the crisis. Over six days of secret deliberations, options ranged from air strikes to invasion to a naval blockade. Kennedy chose a naval quarantine as a middle option.",
         "sources": [
-          { "name": "Kennedy Library Records", "tier": 1 },
-          { "name": "National Security Archive", "tier": 3 }
+          {
+            "name": "Kennedy Library Records",
+            "tier": 1
+          },
+          {
+            "name": "National Security Archive",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -255,9 +318,18 @@
         "type": "diplomatic",
         "detail": "President Kennedy addressed the nation in a televised speech, revealing the Soviet missiles in Cuba and announcing a naval quarantine. Kennedy demanded the Soviets dismantle the missiles and warned that any nuclear attack from Cuba would be considered an attack by the USSR, requiring full US retaliation. The world held its breath.",
         "sources": [
-          { "name": "Kennedy Library", "tier": 1 },
-          { "name": "New York Times", "tier": 2 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "Kennedy Library",
+            "tier": 1
+          },
+          {
+            "name": "New York Times",
+            "tier": 2
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -268,9 +340,18 @@
         "type": "diplomatic",
         "detail": "Soviet ships carrying military cargo approached the US naval quarantine line around Cuba. Secretary of State Dean Rusk reportedly said 'We're eyeball to eyeball, and I think the other fellow just blinked.' Most Soviet ships turned back; one tanker passed through after being searched. The US military went to DEFCON 2 for the only time in history.",
         "sources": [
-          { "name": "State Department FRUS", "tier": 1 },
-          { "name": "National Security Archive", "tier": 3 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "State Department FRUS",
+            "tier": 1
+          },
+          {
+            "name": "National Security Archive",
+            "tier": 3
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -281,9 +362,18 @@
         "type": "diplomatic",
         "detail": "On the most dangerous day of the crisis, a U-2 was shot down over Cuba, killing Major Rudolf Anderson — the only combat death of the crisis. A Soviet submarine near Cuba nearly launched a nuclear torpedo after losing communications. That evening, Kennedy and Khrushchev privately agreed: Soviets would remove missiles, US would pledge not to invade Cuba and secretly remove Jupiter missiles from Turkey.",
         "sources": [
-          { "name": "Kennedy Library Declassified", "tier": 1 },
-          { "name": "National Security Archive", "tier": 3 },
-          { "name": "BBC", "tier": 2 }
+          {
+            "name": "Kennedy Library Declassified",
+            "tier": 1
+          },
+          {
+            "name": "National Security Archive",
+            "tier": 3
+          },
+          {
+            "name": "BBC",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -294,21 +384,36 @@
         "type": "diplomatic",
         "detail": "Soviet Premier Khrushchev announced over Radio Moscow that the USSR would dismantle and remove Soviet missiles from Cuba in exchange for Kennedy's non-invasion pledge. Cuba's Fidel Castro was furious not to have been consulted and reportedly smashed a mirror. The crisis formally ended; the blockade was lifted November 20.",
         "sources": [
-          { "name": "Soviet/Russian State Archives", "tier": 1 },
-          { "name": "AP", "tier": 2 },
-          { "name": "New York Times", "tier": 2 }
+          {
+            "name": "Soviet/Russian State Archives",
+            "tier": 1
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          },
+          {
+            "name": "New York Times",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "full-us-embargo",
-        "year": "Feb 3, 1962",
-        "title": "Full US Trade Embargo Imposed",
-        "type": "economic",
-        "detail": "President Kennedy signed Proclamation 3447, imposing a comprehensive embargo on all trade with Cuba under the Foreign Assistance Act and Trading with the Enemy Act. The embargo prohibited virtually all US exports to Cuba and cut the island off from the US market, which had previously absorbed 67% of Cuban exports.",
+        "id": "prisoner-ransom-released",
+        "year": "Dec 23, 1962",
+        "title": "Bay of Pigs Prisoners Released for $53M Ransom",
+        "type": "diplomatic",
+        "detail": "Cuba released the 1,113 Bay of Pigs prisoners in exchange for $53 million worth of food and medicine, negotiated by James Donovan and Robert Kennedy. The prisoners returned to the US on December 23, just in time for Christmas, and were received by President Kennedy at Miami's Orange Bowl.",
         "sources": [
-          { "name": "US Federal Register", "tier": 1 },
-          { "name": "State Department", "tier": 1 }
+          {
+            "name": "State Department Records",
+            "tier": 1
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       }
@@ -577,6 +682,29 @@
           { "name": "AP", "tier": 2 }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "venezuela-oil-deal",
+        "year": "2000",
+        "title": "Venezuela Oil Deal — New Socialist Ally",
+        "type": "economic",
+        "detail": "Cuba and Venezuela signed the Convenio Integral de Cooperación, providing Cuba with up to 53,000 barrels of oil per day at preferential prices in exchange for Cuban doctors, teachers, and security personnel. Shipments rose to about 90,000 barrels per day in 2005. By 2012 Venezuela was supplying 100,000+ barrels per day, effectively replacing Soviet subsidies. The deal became Cuba's economic lifeline.",
+        "sources": [
+          {
+            "name": "Cuban Foreign Ministry",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "Convenio Integral de Cooperación Cuba–Venezuela, October 30, 2000 (text)",
+            "tier": 4,
+            "url": "https://es.wikisource.org/wiki/Convenio_Integral_de_Cooperaci%C3%B3n"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
       }
     ]
   },
@@ -590,9 +718,18 @@
         "type": "political",
         "detail": "The Cuban government arrested 75 independent journalists, librarians, and human rights activists in a three-day sweep, sentencing them to up to 28 years in prison. The crackdown, timed while the world was focused on the Iraq invasion, drew fierce international condemnation. The EU suspended high-level contacts with Cuba; most prisoners were released by 2010.",
         "sources": [
-          { "name": "Cuban Commission for Human Rights and National Reconciliation", "tier": 3 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "BBC", "tier": 2 }
+          {
+            "name": "Cuban Commission for Human Rights and National Reconciliation",
+            "tier": 3
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "BBC",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -603,9 +740,18 @@
         "type": "political",
         "detail": "Following emergency intestinal surgery, Fidel Castro provisionally transferred presidential powers to his brother Raúl, ending 47 years of direct rule. Fidel never returned to power. On February 24, 2008, Raúl Castro was formally elected President of Cuba by the National Assembly, marking the first peaceful transfer of power in Cuba's post-revolution history.",
         "sources": [
-          { "name": "Granma Official", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "Granma Official",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -616,9 +762,18 @@
         "type": "political",
         "detail": "Orlando Zapata Tamayo, a political prisoner arrested in the Black Spring of 2003, died after an 83-day hunger strike demanding political prisoner status. His death provoked international outrage and EU calls for sanctions. The Castro government called him a common criminal. Spain's foreign minister condemned the death. More hunger strikes followed in Cuba's prisons.",
         "sources": [
-          { "name": "Cuban Commission for Human Rights", "tier": 3 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "El País", "tier": 2 }
+          {
+            "name": "Cuban Commission for Human Rights",
+            "tier": 3
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "El País",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -629,22 +784,18 @@
         "type": "economic",
         "detail": "The 6th Cuban Communist Party Congress adopted 313 'Guidelines' (Lineamientos) for economic reform. Reforms allowed expansion of the self-employed sector (cuentapropistas), legalized buying and selling of homes and cars, opened small private restaurants (paladares) and bed-and-breakfasts, and reduced state payrolls by 500,000 jobs. The reforms were incremental and limited.",
         "sources": [
-          { "name": "Granma Official", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "Brookings Institution", "tier": 3 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "venezuela-oil-deal",
-        "year": "2000",
-        "title": "Venezuela Oil Deal — New Socialist Ally",
-        "type": "economic",
-        "detail": "Cuba and Venezuela signed the Convenio Integral de Cooperación, providing Cuba with up to 53,000 barrels of oil per day at preferential prices in exchange for Cuban doctors, teachers, and security personnel. Shipments rose to about 90,000 barrels per day in 2005. By 2012 Venezuela was supplying 100,000+ barrels per day, effectively replacing Soviet subsidies. The deal became Cuba's economic lifeline.",
-        "sources": [
-          { "name": "Cuban Foreign Ministry", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          {"name": "Convenio Integral de Cooperación Cuba–Venezuela, October 30, 2000 (text)", "tier": 4, "url": "https://es.wikisource.org/wiki/Convenio_Integral_de_Cooperaci%C3%B3n"}
+          {
+            "name": "Granma Official",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "Brookings Institution",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       }
@@ -718,9 +869,18 @@
         "type": "diplomatic",
         "detail": "President Trump announced a new Cuba policy in Miami, curtailing people-to-people travel and banning US business dealings with companies controlled by Cuba's military (including most major hotels). Trump reinstated restrictions on individual tourism and tightened enforcement of the embargo, effectively reversing much of Obama's normalization.",
         "sources": [
-          { "name": "White House", "tier": 1 },
-          { "name": "State Department", "tier": 1 },
-          { "name": "Reuters", "tier": 2 }
+          {
+            "name": "White House",
+            "tier": 1
+          },
+          {
+            "name": "State Department",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -731,9 +891,18 @@
         "type": "diplomatic",
         "detail": "US Embassy personnel in Havana reported suffering hearing loss, headaches, balance problems, and cognitive impairment after hearing unusual sounds. The State Department evacuated most non-essential Embassy staff and expelled Cuban diplomats from Washington. The State Department later called it a 'health attack.' Subsequent investigations pointed to pulsed microwave energy as a possible cause.",
         "sources": [
-          { "name": "State Department", "tier": 1 },
-          { "name": "AP", "tier": 2 },
-          { "name": "National Academies of Sciences (2020 report)", "tier": 3 }
+          {
+            "name": "State Department",
+            "tier": 1
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          },
+          {
+            "name": "National Academies of Sciences (2020 report)",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -744,9 +913,18 @@
         "type": "political",
         "detail": "Miguel Díaz-Canel was elected President of Cuba's Council of State, replacing Raúl Castro and becoming the first person outside the Castro family to lead Cuba since 1959. Raúl retained his post as Communist Party First Secretary until 2021. Díaz-Canel, a party loyalist, was seen as a continuity figure rather than a reformer.",
         "sources": [
-          { "name": "Granma Official", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "Granma Official",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -757,21 +935,14 @@
         "type": "economic",
         "detail": "The Trump administration activated Title III of the Helms-Burton Act for the first time, allowing US nationals to sue foreign companies doing business with property confiscated by the Cuban government. Every US president since Clinton had waived this provision every six months. The activation triggered a wave of lawsuits and deterred European, Canadian, and Latin American investment in Cuba.",
         "sources": [
-          { "name": "State Department", "tier": 1 },
-          { "name": "Reuters", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "cuba-state-sponsor-terrorism",
-        "year": "Jan 11, 2021",
-        "title": "Cuba Redesignated State Sponsor of Terrorism",
-        "type": "diplomatic",
-        "detail": "In the final days of the Trump administration, Secretary of State Pompeo redesignated Cuba as a State Sponsor of Terrorism — a status Cuba had been removed from by Obama in 2015. The designation limits Cuba's ability to access international finance, discourages foreign investment, and complicates humanitarian aid. Critics called it a last-minute political move.",
-        "sources": [
-          { "name": "State Department", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "State Department",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       }
@@ -781,42 +952,24 @@
     "era": "2021 Protests & Ongoing Crisis (2021–Present)",
     "events": [
       {
-        "id": "july-11-protests",
-        "year": "Jul 11, 2021",
-        "title": "Historic Mass Protests Erupt Across Cuba",
-        "type": "protest",
-        "detail": "Thousands of Cubans took to the streets in simultaneous protests in Havana, Santiago, Matanzas, and over 50 other cities — the largest anti-government demonstrations since 1994. Protesters chanted 'Libertad' and 'Patria y Vida' (Homeland and Life). The protests were triggered by worsening food shortages, medicine scarcity, rolling blackouts, and the economic devastation of the COVID-19 pandemic.",
+        "id": "cuba-state-sponsor-terrorism",
+        "year": "Jan 11, 2021",
+        "title": "Cuba Redesignated State Sponsor of Terrorism",
+        "type": "diplomatic",
+        "detail": "In the final days of the Trump administration, Secretary of State Pompeo redesignated Cuba as a State Sponsor of Terrorism — a status Cuba had been removed from by Obama in 2015. The designation limits Cuba's ability to access international finance, discourages foreign investment, and complicates humanitarian aid. Critics called it a last-minute political move.",
         "sources": [
-          { "name": "Reuters", "tier": 2 },
-          { "name": "AP", "tier": 2 },
-          { "name": "14ymedio", "tier": 2 },
-          { "name": "BBC", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "diaz-canel-street-response",
-        "year": "Jul 11, 2021",
-        "title": "Díaz-Canel Calls for Regime Defenders to Take Streets",
-        "type": "political",
-        "detail": "President Díaz-Canel went on national television and called on 'all revolutionaries' and Communist Party members to go to the streets to confront protesters, saying 'the order to fight has been given.' Security forces, plainclothes agents (boinas negras), and civilian brigades were deployed. The internet was cut off across Cuba within hours of the protests beginning.",
-        "sources": [
-          { "name": "Granma Official", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "14ymedio", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "july-protest-crackdown",
-        "year": "Jul 12–Aug 2021",
-        "title": "Mass Arrests Follow Protests — 1,300+ Detained",
-        "type": "protest",
-        "detail": "Cuban security forces arrested an estimated 1,300+ protesters, activists, and journalists in the weeks following July 11. Protesters faced charges of sedition, public disorder, and contempt. In December 2021, a mass trial resulted in sentences of up to 30 years in prison for protesters. Amnesty International and Human Rights Watch declared those convicted prisoners of conscience.",
-        "sources": [
-          { "name": "Cuban Commission for Human Rights and National Reconciliation", "tier": 3 },
-          { "name": "Amnesty International", "tier": 3 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "State Department",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -827,9 +980,18 @@
         "type": "protest",
         "detail": "Cuban musicians released 'Patria y Vida' (Homeland and Life), a rap music video explicitly challenging the revolutionary slogan 'Patria o Muerte' (Homeland or Death). The song went viral internationally before the protests, becoming the anthem of the July 11 uprising. The Cuban government called its creators 'mercenaries.' It won the Grammy Award for Best Urban Fusion/Performance in 2022.",
         "sources": [
-          { "name": "Reuters", "tier": 2 },
-          { "name": "BBC", "tier": 2 },
-          { "name": "Miami Herald", "tier": 2 }
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "BBC",
+            "tier": 2
+          },
+          {
+            "name": "Miami Herald",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -840,8 +1002,84 @@
         "type": "political",
         "detail": "Raúl Castro stepped down as First Secretary of the Cuban Communist Party at the 8th Party Congress, handing leadership to Díaz-Canel. It was the first time since 1959 that neither Castro brother held the top party position. Raúl, 89, remained an influential figure and member of the party's Central Committee, ending the Castro era in formal leadership.",
         "sources": [
-          { "name": "Granma Official", "tier": 1 },
-          { "name": "Reuters", "tier": 2 }
+          {
+            "name": "Granma Official",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "july-11-protests",
+        "year": "Jul 11, 2021",
+        "title": "Historic Mass Protests Erupt Across Cuba",
+        "type": "protest",
+        "detail": "Thousands of Cubans took to the streets in simultaneous protests in Havana, Santiago, Matanzas, and over 50 other cities — the largest anti-government demonstrations since 1994. Protesters chanted 'Libertad' and 'Patria y Vida' (Homeland and Life). The protests were triggered by worsening food shortages, medicine scarcity, rolling blackouts, and the economic devastation of the COVID-19 pandemic.",
+        "sources": [
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          },
+          {
+            "name": "14ymedio",
+            "tier": 2
+          },
+          {
+            "name": "BBC",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "diaz-canel-street-response",
+        "year": "Jul 11, 2021",
+        "title": "Díaz-Canel Calls for Regime Defenders to Take Streets",
+        "type": "political",
+        "detail": "President Díaz-Canel went on national television and called on 'all revolutionaries' and Communist Party members to go to the streets to confront protesters, saying 'the order to fight has been given.' Security forces, plainclothes agents (boinas negras), and civilian brigades were deployed. The internet was cut off across Cuba within hours of the protests beginning.",
+        "sources": [
+          {
+            "name": "Granma Official",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "14ymedio",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "july-protest-crackdown",
+        "year": "Jul 12–Aug 2021",
+        "title": "Mass Arrests Follow Protests — 1,300+ Detained",
+        "type": "protest",
+        "detail": "Cuban security forces arrested an estimated 1,300+ protesters, activists, and journalists in the weeks following July 11. Protesters faced charges of sedition, public disorder, and contempt. In December 2021, a mass trial resulted in sentences of up to 30 years in prison for protesters. Amnesty International and Human Rights Watch declared those convicted prisoners of conscience.",
+        "sources": [
+          {
+            "name": "Cuban Commission for Human Rights and National Reconciliation",
+            "tier": 3
+          },
+          {
+            "name": "Amnesty International",
+            "tier": 3
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -852,9 +1090,18 @@
         "type": "economic",
         "detail": "Hurricane Ian caused a complete collapse of Cuba's national power grid in late September 2022, leaving all 11 million Cubans without power. Pre-existing fuel shortages prevented rapid restoration. In some areas blackouts lasted weeks. The crisis accelerated emigration; over 300,000 Cubans emigrated to the United States in fiscal year 2023, the highest single-year figure ever recorded.",
         "sources": [
-          { "name": "ONAMET (Cuban Meteorological Service)", "tier": 1 },
-          { "name": "AP", "tier": 2 },
-          { "name": "Reuters", "tier": 2 }
+          {
+            "name": "ONAMET (Cuban Meteorological Service)",
+            "tier": 1
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -865,9 +1112,18 @@
         "type": "political",
         "detail": "Cuba experienced its largest emigration wave since the Mariel Boatlift, with over 300,000 Cubans entering the US in FY2023 alone via the southern border and legal parole programs, on top of 224,000 in FY2022. Cuba's population fell below 11 million for the first time in decades. Brain drain left hospitals and schools critically understaffed.",
         "sources": [
-          { "name": "US Customs and Border Protection", "tier": 1 },
-          { "name": "Miami Herald", "tier": 2 },
-          { "name": "Reuters", "tier": 2 }
+          {
+            "name": "US Customs and Border Protection",
+            "tier": 1
+          },
+          {
+            "name": "Miami Herald",
+            "tier": 2
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -878,9 +1134,18 @@
         "type": "economic",
         "detail": "By 2024, Cuba faced its worst economic crisis since the Special Period of the 1990s. Venezuela's declining oil production reduced supplies; fuel rationing severely limited transportation and food distribution. The World Food Programme reported widespread food insecurity. Lineups for basic goods stretched hours. The informal dollar economy became the dominant mode of survival for most Cubans.",
         "sources": [
-          { "name": "World Food Programme", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "14ymedio", "tier": 2 }
+          {
+            "name": "World Food Programme",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "14ymedio",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -891,22 +1156,43 @@
         "type": "diplomatic",
         "detail": "President Biden removed Cuba from the US State Sponsors of Terrorism list on January 14, 2025, just days before leaving office, as part of a deal brokered by Pope Francis to secure Cuba's release of over 500 political prisoners. Cuba was to release prisoners in exchange for the delisting. President Trump subsequently reversed the decision and redesignated Cuba upon taking office.",
         "sources": [
-          { "name": "State Department", "tier": 1 },
-          { "name": "Vatican", "tier": 1 },
-          { "name": "Reuters", "tier": 2 },
-          { "name": "AP", "tier": 2 }
+          {
+            "name": "State Department",
+            "tier": 1
+          },
+          {
+            "name": "Vatican",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "AP",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
         "id": "trump-cuba-oil-blockade-2026",
-        "year": "2026",
+        "year": "Jan 2026",
         "title": "Trump Administration Effectively Blockades Cuba's Oil Supply",
         "type": "economic",
         "detail": "Following the US capture of former Venezuelan President Nicolás Maduro in January 2026, the Trump administration cut off Venezuelan crude shipments to Cuba — the island's main fuel lifeline — and later imposed tariffs on countries supplying Cuba with oil, including Mexico. Deprived of fuel for its aging, poorly maintained thermoelectric plants, Cuba's national grid entered a spiral of repeated total collapses through 2026, with officials and independent monitors describing the fuel cutoff as a de facto blockade.",
         "sources": [
-          { "name": "Al Jazeera", "tier": 2, "url": "https://www.aljazeera.com/news/2026/8/3/grid-failure-plunges-cuba-into-nationwide-blackout", "pole": "middle_eastern" },
-          { "name": "CNN", "tier": 2, "pole": "western" }
+          {
+            "name": "Al Jazeera",
+            "tier": 2,
+            "url": "https://www.aljazeera.com/news/2026/8/3/grid-failure-plunges-cuba-into-nationwide-blackout",
+            "pole": "middle_eastern"
+          },
+          {
+            "name": "CNN",
+            "tier": 2,
+            "pole": "western"
+          }
         ],
         "lastUpdated": "2026-08-03T00:00:00Z"
       },
@@ -917,20 +1203,40 @@
         "type": "economic",
         "detail": "The US Treasury designated Cuba's Ministry of Tourism (MINTUR) and nine other state entities as Specially Designated Nationals — the first time a full Cuban government ministry was blacklisted. Within two weeks, Spain's three largest hotel operators (Meliá, Iberostar, Barceló) all withdrew from the island, ending decades of foreign hotel management and deepening the collapse of Cuba's tourism sector, already down to 1.81 million visitors in 2025 — its lowest since 2002.",
         "sources": [
-          { "name": "Local10 / AP", "tier": 2, "url": "https://www.local10.com/news/world/2026/07/13/us-sanctions-cubas-ministry-of-tourism-or-mintur/", "pole": "western" },
-          { "name": "CiberCuba", "tier": 2, "url": "https://en.cibercuba.com/noticias/2026-07-21-u1-e129488-s27061-nid335751-iberostar-barcelo-siguen-melia-abandonan-cuba", "pole": "international" }
+          {
+            "name": "Local10 / AP",
+            "tier": 2,
+            "url": "https://www.local10.com/news/world/2026/07/13/us-sanctions-cubas-ministry-of-tourism-or-mintur/",
+            "pole": "western"
+          },
+          {
+            "name": "CiberCuba",
+            "tier": 2,
+            "url": "https://en.cibercuba.com/noticias/2026-07-21-u1-e129488-s27061-nid335751-iberostar-barcelo-siguen-melia-abandonan-cuba",
+            "pole": "international"
+          }
         ],
         "lastUpdated": "2026-07-21T00:00:00Z"
       },
       {
         "id": "cuba-blackout-crisis-un-silent-gaza-warning-2026",
-        "year": "Aug 2026",
+        "year": "Aug 2, 2026",
         "title": "Sixth Nationwide Blackout Prompts UN Warning of 'Silent Gaza'",
         "type": "diplomatic",
         "detail": "Cuba suffered its sixth total grid collapse of 2026 on August 2–3, prompting a US Embassy security alert over 20+ hour rolling blackouts and residents sleeping outdoors on Havana's Malecón to escape the heat. Days later, the US sanctioned Cuban military officials and firms over arms ties to China and Russia, prompting Human Rights Council-appointed independent UN experts to condemn the escalating sanctions regime and warn that Cuba risks becoming a 'silent Gaza' without urgent international intervention.",
         "sources": [
-          { "name": "PBS NewsHour", "tier": 2, "url": "https://www.pbs.org/newshour/world/cubans-seek-relief-from-crippling-blackouts-and-summer-heat", "pole": "western" },
-          { "name": "UN News (OHCHR)", "tier": 1, "url": "https://news.un.org/en/story/2026/08/1168094", "pole": "international" }
+          {
+            "name": "PBS NewsHour",
+            "tier": 2,
+            "url": "https://www.pbs.org/newshour/world/cubans-seek-relief-from-crippling-blackouts-and-summer-heat",
+            "pole": "western"
+          },
+          {
+            "name": "UN News (OHCHR)",
+            "tier": 1,
+            "url": "https://news.un.org/en/story/2026/08/1168094",
+            "pole": "international"
+          }
         ],
         "lastUpdated": "2026-08-06T00:00:00Z"
       }

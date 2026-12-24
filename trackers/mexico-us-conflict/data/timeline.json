@@ -3,6 +3,37 @@
     "era": "Texas Revolution — Prelude & Early Fighting (1835)",
     "events": [
       {
+        "id": "austin-arrest-imprisonment",
+        "year": "Jan 1834–Jul 1835",
+        "title": "Stephen F. Austin Arrested — 18-Month Imprisonment in Mexico City",
+        "type": "diplomatic",
+        "detail": "Traveling to Mexico City to present Texan petitions for separate statehood and constitutional reforms, Stephen F. Austin was arrested on orders of Vice President Valentín Gómez Farías in January 1834 on suspicion of sedition. Austin had written a letter urging Texans to form a state government without Mexico's approval if necessary. He was held in the Prison of the Inquisition for 18 months without trial before release on bond in July 1835. His imprisonment radicalized Austin — previously the most cautious voice for accommodation — toward support for independence. 'The fact is we must and ought to become part of the United States,' Austin wrote after his release. He returned to Texas in September 1835, weeks before the Battle of Gonzales, his transformation from empresario to revolutionary complete.",
+        "sources": [
+          {
+            "name": "Eugene C. Barker, The Life of Stephen F. Austin (University of Texas Press)",
+            "tier": 2,
+            "url": "https://utpress.utexas.edu/books/barkli",
+            "pole": "western"
+          },
+          {
+            "name": "Texas State Library and Archives Commission — Austin Papers",
+            "tier": 1,
+            "url": "https://www.tsl.texas.gov/arc/",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://commons.wikimedia.org/wiki/File:Stephen_Fuller_Austin_Posthumous_Portrait.jpg",
+            "caption": "Stephen F. Austin, portrait by William Howard (c. 1840). Austin's 18-month imprisonment in Mexico City transformed the 'Father of Texas' from a moderate negotiator into a proponent of independence.",
+            "source": "Wikimedia Commons / William Howard",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Stephen_Fuller_Austin_Posthumous_Portrait.jpg"
+          }
+        ],
+        "lastUpdated": "2026-05-19T00:00:00Z"
+      },
+      {
         "id": "battle-gonzales",
         "year": "Oct 2, 1835",
         "title": "Battle of Gonzales — 'Come and Take It'",
@@ -389,37 +420,6 @@
     "era": "Republic of Texas & Road to War (1836–1845)",
     "events": [
       {
-        "id": "austin-arrest-imprisonment",
-        "year": "Jan 1834–Jul 1835",
-        "title": "Stephen F. Austin Arrested — 18-Month Imprisonment in Mexico City",
-        "type": "diplomatic",
-        "detail": "Traveling to Mexico City to present Texan petitions for separate statehood and constitutional reforms, Stephen F. Austin was arrested on orders of Vice President Valentín Gómez Farías in January 1834 on suspicion of sedition. Austin had written a letter urging Texans to form a state government without Mexico's approval if necessary. He was held in the Prison of the Inquisition for 18 months without trial before release on bond in July 1835. His imprisonment radicalized Austin — previously the most cautious voice for accommodation — toward support for independence. 'The fact is we must and ought to become part of the United States,' Austin wrote after his release. He returned to Texas in September 1835, weeks before the Battle of Gonzales, his transformation from empresario to revolutionary complete.",
-        "sources": [
-          {
-            "name": "Eugene C. Barker, The Life of Stephen F. Austin (University of Texas Press)",
-            "tier": 2,
-            "url": "https://utpress.utexas.edu/books/barkli",
-            "pole": "western"
-          },
-          {
-            "name": "Texas State Library and Archives Commission — Austin Papers",
-            "tier": 1,
-            "url": "https://www.tsl.texas.gov/arc/",
-            "pole": "western"
-          }
-        ],
-        "media": [
-          {
-            "type": "image",
-            "url": "https://commons.wikimedia.org/wiki/File:Stephen_Fuller_Austin_Posthumous_Portrait.jpg",
-            "caption": "Stephen F. Austin, portrait by William Howard (c. 1840). Austin's 18-month imprisonment in Mexico City transformed the 'Father of Texas' from a moderate negotiator into a proponent of independence.",
-            "source": "Wikimedia Commons / William Howard",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Stephen_Fuller_Austin_Posthumous_Portrait.jpg"
-          }
-        ],
-        "lastUpdated": "2026-05-19T00:00:00Z"
-      },
-      {
         "id": "tejano-allies-revolution",
         "year": "1835–1836",
         "title": "Tejano Allies and Lorenzo de Zavala Join the Revolution",
@@ -638,26 +638,6 @@
           },
           {
             "name": "Joseph Milton Nance, Attack and Counterattack (University of Texas Press)",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "taylor-advances-rio-grande",
-        "year": "Mar 8, 1846",
-        "title": "General Taylor Advances Army to the Rio Grande",
-        "type": "occupation",
-        "detail": "On orders from President Polk, General Zachary Taylor marched his Army of Occupation from Corpus Christi south to the north bank of the Rio Grande, directly opposite the Mexican city of Matamoros. Taylor's men began construction of Fort Texas (later Fort Brown) in view of Mexican positions. Mexico viewed this advance into the disputed zone between the Nueces and Rio Grande as an act of invasion. War was now imminent.",
-        "sources": [
-          {
-            "name": "Zachary Taylor dispatch to Adjutant General, March 1846 — US National Archives",
-            "tier": 1,
-            "url": "https://catalog.archives.gov/",
-            "pole": "western"
-          },
-          {
-            "name": "K. Jack Bauer, Zachary Taylor: Soldier, Planter, Statesman (Louisiana State University Press)",
             "tier": 2
           }
         ],
@@ -891,6 +871,49 @@
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "era": "Decisive Battles — Taylor's Northern Campaign & California (1846–1847)",
+    "events": [
+      {
+        "id": "taylor-advances-rio-grande",
+        "year": "Mar 8, 1846",
+        "title": "General Taylor Advances Army to the Rio Grande",
+        "type": "occupation",
+        "detail": "On orders from President Polk, General Zachary Taylor marched his Army of Occupation from Corpus Christi south to the north bank of the Rio Grande, directly opposite the Mexican city of Matamoros. Taylor's men began construction of Fort Texas (later Fort Brown) in view of Mexican positions. Mexico viewed this advance into the disputed zone between the Nueces and Rio Grande as an act of invasion. War was now imminent.",
+        "sources": [
+          {
+            "name": "Zachary Taylor dispatch to Adjutant General, March 1846 — US National Archives",
+            "tier": 1,
+            "url": "https://catalog.archives.gov/",
+            "pole": "western"
+          },
+          {
+            "name": "K. Jack Bauer, Zachary Taylor: Soldier, Planter, Statesman (Louisiana State University Press)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "wilmot-proviso",
+        "year": "Aug 8, 1846",
+        "title": "Wilmot Proviso — Slavery Question Ignites Congress",
+        "type": "diplomatic",
+        "detail": "Pennsylvania Congressman David Wilmot attached an amendment to a war appropriations bill prohibiting slavery in any territory acquired from Mexico. The House passed it; the Senate blocked it. The proviso, though never enacted, set off a fierce national debate that prefigured the Civil War, dividing both parties along sectional lines. President Polk privately opposed the proviso as unnecessarily inflammatory but had no power to stop the debate it unleashed.",
+        "sources": [
+          {
+            "name": "US Congressional Record, 29th Congress, 1st Session",
+            "tier": 1
+          },
+          {
+            "name": "Eric Foner, Free Soil, Free Labor, Free Men (Oxford University Press)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
         "id": "battle-monterrey",
@@ -922,102 +945,6 @@
           }
         ],
         "lastUpdated": "2026-05-19T00:00:00Z"
-      }
-    ]
-  },
-  {
-    "era": "Decisive Battles — Taylor's Northern Campaign & California (1846–1847)",
-    "events": [
-      {
-        "id": "tampico-occupied",
-        "year": "Nov 14, 1846",
-        "title": "US Navy Occupies Tampico Without Resistance",
-        "type": "occupation",
-        "detail": "Commodore David Conner's Gulf Squadron occupied the strategically vital port of Tampico after Mexican forces withdrew without fighting. Tampico's harbor would serve as a key staging base for General Scott's Veracruz expedition. Its peaceful capture reflected the deteriorating state of Mexican coastal defenses in the Gulf.",
-        "sources": [
-          {
-            "name": "Commodore Conner dispatch — US National Archives",
-            "tier": 1,
-            "url": "https://catalog.archives.gov/",
-            "pole": "western"
-          },
-          {
-            "name": "K. Jack Bauer, Surfboats and Horse Marines: U.S. Naval Operations in the Mexican War (Naval Institute Press)",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "doniphan-brazito",
-        "year": "Dec 25, 1846",
-        "title": "Battle of Brazito — Doniphan's Christmas Victory",
-        "type": "battle",
-        "detail": "Colonel Alexander Doniphan's Missouri Volunteers, marching south from Santa Fe toward Chihuahua City, defeated a Mexican force at Brazito (near modern El Paso) on Christmas Day. Without artillery or defensive position, Doniphan's frontiersmen repelled a superior Mexican force in a sharp engagement. The victory opened the road to Chihuahua as part of the broadest geographic campaign in the war.",
-        "sources": [
-          {
-            "name": "Alexander Doniphan official report — US National Archives",
-            "tier": 1,
-            "url": "https://catalog.archives.gov/",
-            "pole": "western"
-          },
-          {
-            "name": "Roger D. Launius, Alexander William Doniphan (University of Nebraska Press)",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "battle-buena-vista",
-        "year": "Feb 22–23, 1847",
-        "title": "Battle of Buena Vista — Taylor's Last Stand",
-        "type": "battle",
-        "detail": "Santa Anna marched 20,000 men north from San Luis Potosí to destroy Taylor's 4,800-man army near the hacienda Buena Vista south of Saltillo. After two days of ferocious fighting in which US lines nearly broke, artillery under Captain Braxton Bragg and the Mississippi Rifles under Colonel Jefferson Davis held critical positions. Santa Anna withdrew after suffering ~2,100 casualties to Taylor's ~680. The battle made Taylor a national hero and launched his presidential campaign.",
-        "sources": [
-          {
-            "name": "Zachary Taylor official report — US National Archives",
-            "tier": 1,
-            "url": "https://catalog.archives.gov/",
-            "pole": "western"
-          },
-          {
-            "name": "John S. D. Eisenhower, So Far from God (Random House)",
-            "tier": 4,
-            "url": "https://archive.org/details/sofar00eise",
-            "pole": "western"
-          }
-        ],
-        "media": [
-          {
-            "type": "image",
-            "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Buena_Vista_Nebel.jpg",
-            "caption": "Battle of Buena Vista, lithograph by Carl Nebel (1851)",
-            "source": "Wikimedia Commons / Carl Nebel / Adolphe Jean-Baptiste Bayot",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Battle_of_Buena_Vista_Nebel.jpg"
-          }
-        ],
-        "lastUpdated": "2026-04-19T14:23:00Z"
-      },
-      {
-        "id": "battle-sacramento-chihuahua",
-        "year": "Feb 28, 1847",
-        "title": "Battle of Sacramento — Doniphan Takes Chihuahua",
-        "type": "battle",
-        "detail": "Doniphan's 900 Missouri Volunteers and a train of 300+ trade wagons defeated a 4,000-man Mexican force entrenched on the Sacramento River north of Chihuahua City. US horse artillery devastated the Mexican position and a cavalry charge completed the rout. Doniphan captured Chihuahua City the following day, having marched nearly 2,000 miles from Fort Leavenworth in one of the most remarkable campaigns in American military history.",
-        "sources": [
-          {
-            "name": "Alexander Doniphan official report — US National Archives",
-            "tier": 1,
-            "url": "https://catalog.archives.gov/",
-            "pole": "western"
-          },
-          {
-            "name": "Roger D. Launius, Alexander William Doniphan (University of Nebraska Press)",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
         "id": "siege-los-angeles-dominguez-rancho",
@@ -1042,6 +969,26 @@
         "lastUpdated": "2026-09-09T00:00:00Z"
       },
       {
+        "id": "tampico-occupied",
+        "year": "Nov 14, 1846",
+        "title": "US Navy Occupies Tampico Without Resistance",
+        "type": "occupation",
+        "detail": "Commodore David Conner's Gulf Squadron occupied the strategically vital port of Tampico after Mexican forces withdrew without fighting. Tampico's harbor would serve as a key staging base for General Scott's Veracruz expedition. Its peaceful capture reflected the deteriorating state of Mexican coastal defenses in the Gulf.",
+        "sources": [
+          {
+            "name": "Commodore Conner dispatch — US National Archives",
+            "tier": 1,
+            "url": "https://catalog.archives.gov/",
+            "pole": "western"
+          },
+          {
+            "name": "K. Jack Bauer, Surfboats and Horse Marines: U.S. Naval Operations in the Mexican War (Naval Institute Press)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
         "id": "battle-san-pasqual",
         "year": "Dec 6, 1846",
         "title": "Battle of San Pasqual — Kearny Ambushed in California",
@@ -1059,6 +1006,26 @@
             "tier": 4,
             "url": "https://archive.org/details/californiaconque0000harl",
             "pole": "western"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "doniphan-brazito",
+        "year": "Dec 25, 1846",
+        "title": "Battle of Brazito — Doniphan's Christmas Victory",
+        "type": "battle",
+        "detail": "Colonel Alexander Doniphan's Missouri Volunteers, marching south from Santa Fe toward Chihuahua City, defeated a Mexican force at Brazito (near modern El Paso) on Christmas Day. Without artillery or defensive position, Doniphan's frontiersmen repelled a superior Mexican force in a sharp engagement. The victory opened the road to Chihuahua as part of the broadest geographic campaign in the war.",
+        "sources": [
+          {
+            "name": "Alexander Doniphan official report — US National Archives",
+            "tier": 1,
+            "url": "https://catalog.archives.gov/",
+            "pole": "western"
+          },
+          {
+            "name": "Roger D. Launius, Alexander William Doniphan (University of Nebraska Press)",
+            "tier": 2
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
@@ -1119,18 +1086,51 @@
         "lastUpdated": "2026-05-21T15:58:37Z"
       },
       {
-        "id": "wilmot-proviso",
-        "year": "Aug 8, 1846",
-        "title": "Wilmot Proviso — Slavery Question Ignites Congress",
-        "type": "diplomatic",
-        "detail": "Pennsylvania Congressman David Wilmot attached an amendment to a war appropriations bill prohibiting slavery in any territory acquired from Mexico. The House passed it; the Senate blocked it. The proviso, though never enacted, set off a fierce national debate that prefigured the Civil War, dividing both parties along sectional lines. President Polk privately opposed the proviso as unnecessarily inflammatory but had no power to stop the debate it unleashed.",
+        "id": "battle-buena-vista",
+        "year": "Feb 22–23, 1847",
+        "title": "Battle of Buena Vista — Taylor's Last Stand",
+        "type": "battle",
+        "detail": "Santa Anna marched 20,000 men north from San Luis Potosí to destroy Taylor's 4,800-man army near the hacienda Buena Vista south of Saltillo. After two days of ferocious fighting in which US lines nearly broke, artillery under Captain Braxton Bragg and the Mississippi Rifles under Colonel Jefferson Davis held critical positions. Santa Anna withdrew after suffering ~2,100 casualties to Taylor's ~680. The battle made Taylor a national hero and launched his presidential campaign.",
         "sources": [
           {
-            "name": "US Congressional Record, 29th Congress, 1st Session",
-            "tier": 1
+            "name": "Zachary Taylor official report — US National Archives",
+            "tier": 1,
+            "url": "https://catalog.archives.gov/",
+            "pole": "western"
           },
           {
-            "name": "Eric Foner, Free Soil, Free Labor, Free Men (Oxford University Press)",
+            "name": "John S. D. Eisenhower, So Far from God (Random House)",
+            "tier": 4,
+            "url": "https://archive.org/details/sofar00eise",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "image",
+            "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Buena_Vista_Nebel.jpg",
+            "caption": "Battle of Buena Vista, lithograph by Carl Nebel (1851)",
+            "source": "Wikimedia Commons / Carl Nebel / Adolphe Jean-Baptiste Bayot",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Battle_of_Buena_Vista_Nebel.jpg"
+          }
+        ],
+        "lastUpdated": "2026-04-19T14:23:00Z"
+      },
+      {
+        "id": "battle-sacramento-chihuahua",
+        "year": "Feb 28, 1847",
+        "title": "Battle of Sacramento — Doniphan Takes Chihuahua",
+        "type": "battle",
+        "detail": "Doniphan's 900 Missouri Volunteers and a train of 300+ trade wagons defeated a 4,000-man Mexican force entrenched on the Sacramento River north of Chihuahua City. US horse artillery devastated the Mexican position and a cavalry charge completed the rout. Doniphan captured Chihuahua City the following day, having marched nearly 2,000 miles from Fort Leavenworth in one of the most remarkable campaigns in American military history.",
+        "sources": [
+          {
+            "name": "Alexander Doniphan official report — US National Archives",
+            "tier": 1,
+            "url": "https://catalog.archives.gov/",
+            "pole": "western"
+          },
+          {
+            "name": "Roger D. Launius, Alexander William Doniphan (University of Nebraska Press)",
             "tier": 2
           }
         ],
@@ -1455,7 +1455,7 @@
     ]
   },
   {
-    "era": "Treaty of Guadalupe Hidalgo & Aftermath (1847–1848)",
+    "era": "Treaty of Guadalupe Hidalgo & Aftermath (1847–1853)",
     "events": [
       {
         "id": "california-statehood-1850",

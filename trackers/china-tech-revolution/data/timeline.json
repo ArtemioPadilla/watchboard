@@ -322,6 +322,24 @@
     "era": "Decoupling Accelerates (2020–2021)",
     "events": [
       {
+        "id": "doj-huawei-racketeering",
+        "year": "Feb 13, 2020",
+        "title": "DoJ Charges Huawei with Racketeering and IP Theft",
+        "type": "regulatory",
+        "detail": "The US Department of Justice files a sweeping superseding indictment against Huawei, adding charges of racketeering conspiracy and conspiracy to steal trade secrets from six US companies including T-Mobile, alleging Huawei operated a decade-long global campaign to steal technology. The indictment names the Huawei corporate entity alongside two subsidiaries, expanding the legal pressure beyond the Meng Wanzhou extradition case.",
+        "sources": [
+          {
+            "name": "US Department of Justice",
+            "tier": 1
+          },
+          {
+            "name": "Wall Street Journal",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
         "id": "tsmc-huawei-cutoff",
         "year": "May 15, 2020",
         "title": "TSMC Cuts Off Huawei Chip Supply After US Rule Change",
@@ -394,18 +412,36 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "doj-huawei-racketeering",
-        "year": "Feb 13, 2020",
-        "title": "DoJ Charges Huawei with Racketeering and IP Theft",
+        "id": "alibaba-antitrust-fine",
+        "year": "Apr 10, 2021",
+        "title": "Alibaba Fined Record $2.75 Billion in Antitrust Case",
         "type": "regulatory",
-        "detail": "The US Department of Justice files a sweeping superseding indictment against Huawei, adding charges of racketeering conspiracy and conspiracy to steal trade secrets from six US companies including T-Mobile, alleging Huawei operated a decade-long global campaign to steal technology. The indictment names the Huawei corporate entity alongside two subsidiaries, expanding the legal pressure beyond the Meng Wanzhou extradition case.",
+        "detail": "China's State Administration for Market Regulation fines Alibaba a record 18.2 billion yuan ($2.75 billion) for antitrust violations, including forcing merchants to choose between Alibaba and rival platforms. The fine arrives amid Jack Ma's ongoing disappearance from public life following his October 2020 speech criticizing Chinese financial regulators. The episode signals Xi Jinping's determination to rein in the power of private technology companies.",
+        "sources": [
+          {
+            "name": "China State Administration for Market Regulation",
+            "tier": 1
+          },
+          {
+            "name": "Financial Times",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "meng-wanzhou-freed",
+        "year": "Sep 25, 2021",
+        "title": "Meng Wanzhou Released After Deferred Prosecution Agreement",
+        "type": "regulatory",
+        "detail": "Meng Wanzhou reaches a deferred prosecution agreement with the US Department of Justice admitting that Huawei misled banks about its Iran dealings, and is released from house arrest in Vancouver and returns to China. Canada simultaneously releases two Canadians — Michael Kovrig and Michael Spavor — who had been detained in apparent retaliation. The 'two Michaels' crisis underlines how Huawei's legal battles became entangled in a broader hostage-style diplomatic confrontation.",
         "sources": [
           {
             "name": "US Department of Justice",
             "tier": 1
           },
           {
-            "name": "Wall Street Journal",
+            "name": "Reuters",
             "tier": 2
           }
         ],
@@ -424,24 +460,6 @@
           },
           {
             "name": "Bloomberg",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "alibaba-antitrust-fine",
-        "year": "Apr 10, 2021",
-        "title": "Alibaba Fined Record $2.75 Billion in Antitrust Case",
-        "type": "regulatory",
-        "detail": "China's State Administration for Market Regulation fines Alibaba a record 18.2 billion yuan ($2.75 billion) for antitrust violations, including forcing merchants to choose between Alibaba and rival platforms. The fine arrives amid Jack Ma's ongoing disappearance from public life following his October 2020 speech criticizing Chinese financial regulators. The episode signals Xi Jinping's determination to rein in the power of private technology companies.",
-        "sources": [
-          {
-            "name": "China State Administration for Market Regulation",
-            "tier": 1
-          },
-          {
-            "name": "Financial Times",
             "tier": 2
           }
         ],
@@ -509,6 +527,24 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
+        "id": "ymtc-entity-list",
+        "year": "Dec 21, 2022",
+        "title": "YMTC and 35 More Chinese Firms Added to Entity List",
+        "type": "sanction",
+        "detail": "The US adds Yangtze Memory Technologies Corporation (YMTC), China's leading NAND flash memory producer, to the Entity List along with 35 other Chinese entities. YMTC had been Apple's planned supplier for iPhone NAND chips, but Apple drops the talks following US government pressure. The action cuts YMTC off from ASML, Applied Materials, and other equipment needed for next-generation 3D NAND production.",
+        "sources": [
+          {
+            "name": "US Commerce Department BIS",
+            "tier": 1
+          },
+          {
+            "name": "Nikkei Asia",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
         "id": "china-ai-regulation-2023",
         "year": "Jan 2023",
         "title": "China Issues First Generative AI Regulation Framework",
@@ -539,6 +575,24 @@
           },
           {
             "name": "Bloomberg",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "china-gallium-germanium-ban",
+        "year": "Jul 3, 2023",
+        "title": "China Restricts Gallium and Germanium Exports — Retaliation",
+        "type": "trade",
+        "detail": "China's Ministry of Commerce announces export restrictions on gallium and germanium compounds effective August 1, 2023, requiring export licenses for materials critical to semiconductor manufacturing, solar panels, and radar systems. China controls 80% of global gallium production and 60% of germanium. The restrictions are widely seen as retaliation for US chip export controls and a warning about Western supply chain vulnerabilities in critical minerals.",
+        "sources": [
+          {
+            "name": "China Ministry of Commerce",
+            "tier": 1
+          },
+          {
+            "name": "Financial Times",
             "tier": 2
           }
         ],
@@ -582,54 +636,36 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "ymtc-entity-list",
-        "year": "Dec 21, 2022",
-        "title": "YMTC and 35 More Chinese Firms Added to Entity List",
-        "type": "sanction",
-        "detail": "The US adds Yangtze Memory Technologies Corporation (YMTC), China's leading NAND flash memory producer, to the Entity List along with 35 other Chinese entities. YMTC had been Apple's planned supplier for iPhone NAND chips, but Apple drops the talks following US government pressure. The action cuts YMTC off from ASML, Applied Materials, and other equipment needed for next-generation 3D NAND production.",
-        "sources": [
-          {
-            "name": "US Commerce Department BIS",
-            "tier": 1
-          },
-          {
-            "name": "Nikkei Asia",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "china-gallium-germanium-ban",
-        "year": "Jul 3, 2023",
-        "title": "China Restricts Gallium and Germanium Exports — Retaliation",
+        "id": "china-graphite-export-controls",
+        "year": "Oct 20, 2023",
+        "title": "China Restricts Graphite Exports — Battery Supply Chain at Risk",
         "type": "trade",
-        "detail": "China's Ministry of Commerce announces export restrictions on gallium and germanium compounds effective August 1, 2023, requiring export licenses for materials critical to semiconductor manufacturing, solar panels, and radar systems. China controls 80% of global gallium production and 60% of germanium. The restrictions are widely seen as retaliation for US chip export controls and a warning about Western supply chain vulnerabilities in critical minerals.",
+        "detail": "China's Ministry of Commerce announces export controls on natural and synthetic graphite effective December 1, 2023, requiring export licenses for materials critical to EV battery anodes. China supplies 65% of natural graphite and 90%+ of battery-grade synthetic graphite globally. The restrictions are a direct counter to US EV battery supply chain diversification efforts and target a critical vulnerability in Western electric vehicle supply chains.",
         "sources": [
           {
             "name": "China Ministry of Commerce",
             "tier": 1
           },
           {
-            "name": "Financial Times",
+            "name": "Bloomberg",
             "tier": 2
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "big-fund-iii",
-        "year": "May 24, 2024",
-        "title": "China's Big Fund Phase III Raises $47.5 Billion",
-        "type": "policy",
-        "detail": "China establishes the third phase of the National Integrated Circuit Industry Investment Fund, raising 344 billion yuan ($47.5 billion) — the largest single tranche yet. Bringing the total government semiconductor investment across all phases to over $95 billion, Phase III focuses on equipment manufacturers, advanced packaging, and cutting-edge logic chips. The fund signals China's determination to achieve semiconductor self-sufficiency despite Western sanctions.",
+        "id": "smic-7nm-confirmation",
+        "year": "Nov 2023",
+        "title": "Multiple Labs Confirm SMIC Achieved 7nm Chips Without EUV",
+        "type": "breakthrough",
+        "detail": "Multiple independent semiconductor analysis firms including TechInsights, Chipworks, and SystemPlus Consulting confirm through teardowns that SMIC's Kirin 9000S uses a 7nm-equivalent FinFET process achieved through multi-patterning ArF immersion lithography without EUV machines. The finding suggests China's semiconductor progress under sanctions has exceeded US intelligence assessments. However, analysts note SMIC's yield rates are likely significantly lower than TSMC's, making mass production economically challenging.",
         "sources": [
           {
-            "name": "China State Council",
-            "tier": 1
+            "name": "TechInsights",
+            "tier": 3
           },
           {
-            "name": "SCMP",
+            "name": "Bloomberg",
             "tier": 2
           }
         ],
@@ -659,6 +695,42 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
+        "id": "huawei-pura70-domestic-chips",
+        "year": "Apr 2024",
+        "title": "Huawei Pura 70 Launches with Fully Domestically Manufactured Chips",
+        "type": "breakthrough",
+        "detail": "Huawei releases the Pura 70 series featuring the Kirin 9010 chip, manufactured by SMIC using a refined N+2 7nm process with non-EUV techniques. The successful launch demonstrates that SMIC's 7nm capability shown in the Mate 60 Pro was not a one-off but a reproducible process at volume. Analysts estimate Huawei has recovered to produce over 30 million smartphones annually — a dramatic comeback from its 2021 nadir when it fell to ninth place globally.",
+        "sources": [
+          {
+            "name": "Bloomberg",
+            "tier": 2
+          },
+          {
+            "name": "TechInsights",
+            "tier": 3
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "big-fund-iii",
+        "year": "May 24, 2024",
+        "title": "China's Big Fund Phase III Raises $47.5 Billion",
+        "type": "policy",
+        "detail": "China establishes the third phase of the National Integrated Circuit Industry Investment Fund, raising 344 billion yuan ($47.5 billion) — the largest single tranche yet. Bringing the total government semiconductor investment across all phases to over $95 billion, Phase III focuses on equipment manufacturers, advanced packaging, and cutting-edge logic chips. The fund signals China's determination to achieve semiconductor self-sufficiency despite Western sanctions.",
+        "sources": [
+          {
+            "name": "China State Council",
+            "tier": 1
+          },
+          {
+            "name": "SCMP",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
         "id": "asml-china-service-ban",
         "year": "Sep 2024",
         "title": "ASML Prohibited from Servicing Existing China EUV Machines",
@@ -677,18 +749,18 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "tiktok-ban-jan2025",
-        "year": "Jan 19, 2025",
-        "title": "TikTok Goes Dark in US, Then Resumes After Trump Reprieve",
-        "type": "regulatory",
-        "detail": "TikTok goes offline for US users at midnight on January 19, 2025, the day before the legal deadline, after the Supreme Court unanimously upholds the divest-or-ban law. The app goes dark for approximately 14 hours before President-elect Trump announces he will issue an executive order to pause enforcement after taking office on January 20. ByteDance and TikTok announce they are restoring service in the US, creating a 75-day de facto pause in the law.",
+        "id": "china-ev-eu-tariffs",
+        "year": "Oct 29, 2024",
+        "title": "EU Imposes 35% Tariffs on Chinese EVs After Investigation",
+        "type": "trade",
+        "detail": "The European Commission imposes additional tariffs of up to 35.3% on Chinese electric vehicles, on top of the existing 10% duty, following a year-long anti-subsidy investigation. BYD faces 17% additional tariff, Geely 19%, and SAIC 35.3%. China immediately challenges the tariffs at the WTO and threatens retaliatory measures on European luxury goods, cognac, and dairy products. Several EU member states including Germany vote against the tariffs, fearing Chinese retaliation.",
         "sources": [
           {
-            "name": "US Supreme Court",
+            "name": "European Commission",
             "tier": 1
           },
           {
-            "name": "Reuters",
+            "name": "Financial Times",
             "tier": 2
           }
         ],
@@ -708,6 +780,42 @@
           },
           {
             "name": "MIT Technology Review",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "china-graphene-chip-research",
+        "year": "2024",
+        "title": "China Leads Global Graphene Patent Applications for Next-Gen Chips",
+        "type": "breakthrough",
+        "detail": "Chinese universities and research institutions file the majority of global graphene-related semiconductor patents as China races to develop post-silicon chip technologies that would not be subject to Western export controls on traditional silicon-based equipment. Peking University and Chinese Academy of Sciences publish breakthrough research on carbon nanotube transistors and two-dimensional semiconductor materials. If successful, these could create an entirely new chipmaking paradigm where China's existing equipment can compete.",
+        "sources": [
+          {
+            "name": "WIPO",
+            "tier": 1
+          },
+          {
+            "name": "MIT Technology Review",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "tiktok-ban-jan2025",
+        "year": "Jan 19, 2025",
+        "title": "TikTok Goes Dark in US, Then Resumes After Trump Reprieve",
+        "type": "regulatory",
+        "detail": "TikTok goes offline for US users at midnight on January 19, 2025, the day before the legal deadline, after the Supreme Court unanimously upholds the divest-or-ban law. The app goes dark for approximately 14 hours before President-elect Trump announces he will issue an executive order to pause enforcement after taking office on January 20. ByteDance and TikTok announce they are restoring service in the US, creating a 75-day de facto pause in the law.",
+        "sources": [
+          {
+            "name": "US Supreme Court",
+            "tier": 1
+          },
+          {
+            "name": "Reuters",
             "tier": 2
           }
         ],
@@ -751,6 +859,24 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
+        "id": "china-rare-earth-export-ban-2025",
+        "year": "Feb 2025",
+        "title": "China Bans Export of Seven Rare Earth Elements",
+        "type": "trade",
+        "detail": "China's Ministry of Commerce announces export controls on seven critical rare earth elements including samarium, gadolinium, terbium, dysprosium, lutetium, scandium, and yttrium — materials essential for EV motors, military equipment, wind turbines, and semiconductor manufacturing. The restrictions escalate China's use of critical mineral dominance as leverage in the tech war, targeting supply chains for advanced weapons systems and clean energy technology.",
+        "sources": [
+          {
+            "name": "China Ministry of Commerce",
+            "tier": 1
+          },
+          {
+            "name": "Financial Times",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
         "id": "huawei-ascend-ai-scale",
         "year": "Mar 2025",
         "title": "Huawei Ascend 910C AI Chips Deployed at Mass Scale",
@@ -787,24 +913,6 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "huawei-pura70-domestic-chips",
-        "year": "Apr 2024",
-        "title": "Huawei Pura 70 Launches with Fully Domestically Manufactured Chips",
-        "type": "breakthrough",
-        "detail": "Huawei releases the Pura 70 series featuring the Kirin 9010 chip, manufactured by SMIC using a refined N+2 7nm process with non-EUV techniques. The successful launch demonstrates that SMIC's 7nm capability shown in the Mate 60 Pro was not a one-off but a reproducible process at volume. Analysts estimate Huawei has recovered to produce over 30 million smartphones annually — a dramatic comeback from its 2021 nadir when it fell to ninth place globally.",
-        "sources": [
-          {
-            "name": "Bloomberg",
-            "tier": 2
-          },
-          {
-            "name": "TechInsights",
-            "tier": 3
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
         "id": "nvidia-h20-restrictions",
         "year": "Apr 9, 2025",
         "title": "US Restricts Nvidia H20 Chips to China — Final Market Closure",
@@ -817,114 +925,6 @@
           },
           {
             "name": "Reuters",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "china-graphene-chip-research",
-        "year": "2024",
-        "title": "China Leads Global Graphene Patent Applications for Next-Gen Chips",
-        "type": "breakthrough",
-        "detail": "Chinese universities and research institutions file the majority of global graphene-related semiconductor patents as China races to develop post-silicon chip technologies that would not be subject to Western export controls on traditional silicon-based equipment. Peking University and Chinese Academy of Sciences publish breakthrough research on carbon nanotube transistors and two-dimensional semiconductor materials. If successful, these could create an entirely new chipmaking paradigm where China's existing equipment can compete.",
-        "sources": [
-          {
-            "name": "WIPO",
-            "tier": 1
-          },
-          {
-            "name": "MIT Technology Review",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "china-ev-eu-tariffs",
-        "year": "Oct 29, 2024",
-        "title": "EU Imposes 35% Tariffs on Chinese EVs After Investigation",
-        "type": "trade",
-        "detail": "The European Commission imposes additional tariffs of up to 35.3% on Chinese electric vehicles, on top of the existing 10% duty, following a year-long anti-subsidy investigation. BYD faces 17% additional tariff, Geely 19%, and SAIC 35.3%. China immediately challenges the tariffs at the WTO and threatens retaliatory measures on European luxury goods, cognac, and dairy products. Several EU member states including Germany vote against the tariffs, fearing Chinese retaliation.",
-        "sources": [
-          {
-            "name": "European Commission",
-            "tier": 1
-          },
-          {
-            "name": "Financial Times",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "china-graphite-export-controls",
-        "year": "Oct 20, 2023",
-        "title": "China Restricts Graphite Exports — Battery Supply Chain at Risk",
-        "type": "trade",
-        "detail": "China's Ministry of Commerce announces export controls on natural and synthetic graphite effective December 1, 2023, requiring export licenses for materials critical to EV battery anodes. China supplies 65% of natural graphite and 90%+ of battery-grade synthetic graphite globally. The restrictions are a direct counter to US EV battery supply chain diversification efforts and target a critical vulnerability in Western electric vehicle supply chains.",
-        "sources": [
-          {
-            "name": "China Ministry of Commerce",
-            "tier": 1
-          },
-          {
-            "name": "Bloomberg",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "meng-wanzhou-freed",
-        "year": "Sep 25, 2021",
-        "title": "Meng Wanzhou Released After Deferred Prosecution Agreement",
-        "type": "regulatory",
-        "detail": "Meng Wanzhou reaches a deferred prosecution agreement with the US Department of Justice admitting that Huawei misled banks about its Iran dealings, and is released from house arrest in Vancouver and returns to China. Canada simultaneously releases two Canadians — Michael Kovrig and Michael Spavor — who had been detained in apparent retaliation. The 'two Michaels' crisis underlines how Huawei's legal battles became entangled in a broader hostage-style diplomatic confrontation.",
-        "sources": [
-          {
-            "name": "US Department of Justice",
-            "tier": 1
-          },
-          {
-            "name": "Reuters",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "smic-7nm-confirmation",
-        "year": "Nov 2023",
-        "title": "Multiple Labs Confirm SMIC Achieved 7nm Chips Without EUV",
-        "type": "breakthrough",
-        "detail": "Multiple independent semiconductor analysis firms including TechInsights, Chipworks, and SystemPlus Consulting confirm through teardowns that SMIC's Kirin 9000S uses a 7nm-equivalent FinFET process achieved through multi-patterning ArF immersion lithography without EUV machines. The finding suggests China's semiconductor progress under sanctions has exceeded US intelligence assessments. However, analysts note SMIC's yield rates are likely significantly lower than TSMC's, making mass production economically challenging.",
-        "sources": [
-          {
-            "name": "TechInsights",
-            "tier": 3
-          },
-          {
-            "name": "Bloomberg",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "china-rare-earth-export-ban-2025",
-        "year": "Feb 2025",
-        "title": "China Bans Export of Seven Rare Earth Elements",
-        "type": "trade",
-        "detail": "China's Ministry of Commerce announces export controls on seven critical rare earth elements including samarium, gadolinium, terbium, dysprosium, lutetium, scandium, and yttrium — materials essential for EV motors, military equipment, wind turbines, and semiconductor manufacturing. The restrictions escalate China's use of critical mineral dominance as leverage in the tech war, targeting supply chains for advanced weapons systems and clean energy technology.",
-        "sources": [
-          {
-            "name": "China Ministry of Commerce",
-            "tier": 1
-          },
-          {
-            "name": "Financial Times",
             "tier": 2
           }
         ],
@@ -1011,6 +1011,24 @@
         "lastUpdated": "2026-03-29T00:00:00Z"
       },
       {
+        "id": "huawei-ascend-950pr-launch-2026",
+        "year": "Mar 27, 2026",
+        "title": "Huawei Launches Ascend 950PR — ByteDance and Alibaba Place First Orders",
+        "type": "breakthrough",
+        "detail": "Huawei unveiled the Ascend 950PR AI chip, its most advanced inference accelerator, with ByteDance and Alibaba immediately placing substantial orders following successful testing. The 950PR improves CUDA ecosystem compatibility — removing the primary adoption barrier that had limited Huawei chip uptake at Chinese hyperscalers with existing CUDA-based model pipelines. Huawei plans to ship approximately 750,000 units in 2026, with mass production from April and volume deliveries in H2 2026. Pricing starts at approximately 50,000 yuan ($6,900). The launch marks a critical milestone in China's domestic AI compute transition: Chinese hyperscalers that previously resisted migrating from Nvidia's CUDA ecosystem can now deploy Huawei chips without full software stack rewrites. Each 950PR delivers inference performance estimated at 70-80% of an Nvidia H100, up from ~60% for the Ascend 910C, narrowing the gap at a time when Nvidia access is fully restricted.",
+        "sources": [
+          {
+            "name": "Reuters",
+            "tier": 2
+          },
+          {
+            "name": "CNBC",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-04-01T14:03:42Z"
+      },
+      {
         "id": "deepseek-huawei-v4-memory-alliance-2026",
         "year": "Mar 28, 2026",
         "title": "DeepSeek Grants Huawei Exclusive Early Access to V4 — China's AI Stack Integrates",
@@ -1031,24 +1049,6 @@
           }
         ],
         "lastUpdated": "2026-03-29T00:00:00Z"
-      },
-      {
-        "id": "huawei-ascend-950pr-launch-2026",
-        "year": "Mar 27, 2026",
-        "title": "Huawei Launches Ascend 950PR — ByteDance and Alibaba Place First Orders",
-        "type": "breakthrough",
-        "detail": "Huawei unveiled the Ascend 950PR AI chip, its most advanced inference accelerator, with ByteDance and Alibaba immediately placing substantial orders following successful testing. The 950PR improves CUDA ecosystem compatibility — removing the primary adoption barrier that had limited Huawei chip uptake at Chinese hyperscalers with existing CUDA-based model pipelines. Huawei plans to ship approximately 750,000 units in 2026, with mass production from April and volume deliveries in H2 2026. Pricing starts at approximately 50,000 yuan ($6,900). The launch marks a critical milestone in China's domestic AI compute transition: Chinese hyperscalers that previously resisted migrating from Nvidia's CUDA ecosystem can now deploy Huawei chips without full software stack rewrites. Each 950PR delivers inference performance estimated at 70-80% of an Nvidia H100, up from ~60% for the Ascend 910C, narrowing the gap at a time when Nvidia access is fully restricted.",
-        "sources": [
-          {
-            "name": "Reuters",
-            "tier": 2
-          },
-          {
-            "name": "CNBC",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-04-01T14:03:42Z"
       },
       {
         "id": "smic-record-2025-revenue-results",

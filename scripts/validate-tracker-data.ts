@@ -6,6 +6,7 @@
  *   tsx scripts/validate-tracker-data.ts             # JSON syntax + Zod schemas
  *   tsx scripts/validate-tracker-data.ts --syntax    # JSON syntax only (fast)
  *   tsx scripts/validate-tracker-data.ts --json      # machine-readable output
+ *   tsx scripts/validate-tracker-data.ts --dates     # only the two checks of dates below
  *
  * Exit code:
  *   0 — all data files valid
@@ -25,6 +26,13 @@
  * images (`thumbnailProblem` in src/lib/media-utils.ts) — surfaces already drop
  * them, so they are reported once per tracker for whoever cleans the data —
  * and "Days since" KPIs without a `dayCounter` (`frozenDayCountKpis`).
+ *
+ * Dates (plan 1.5): an event filed under an era whose years are not its own is
+ * an error when another era has them (`fix-event-lint.ts` moves it, nightly
+ * and after each breaking update) and a warning when none has; so is, as a
+ * warning, a fact two topics tell with two dates (`scripts/lib/date-conflicts.ts`),
+ * until someone reads the pair: fix the wrong date, or add the pair to
+ * `scripts/lib/date-pairs-read.json`.
  *
  * Duplicate event IDs: an event's page and OG image live at
  * /{tracker}/events/{date}-{kebab(id)}, so two events whose IDs kebab to the
@@ -49,13 +57,17 @@ import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
 import { strayDataFiles } from './lib/stray-data-files.js';
+import { dateConflicts, pairKey, type DatedEvent } from './lib/date-conflicts.js';
+import { erasOutOfOrder, strayEvents, type Era } from './lib/timeline-eras.js';
+import { partitionYear } from '../src/lib/timeline-utils.js';
+import datePairsRead from './lib/date-pairs-read.json';
 import { thumbnailProblem, type ThumbnailProblem } from '../src/lib/media-utils.js';
 import { undeclaredCategories, similarCategoryColors, MIN_CATEGORY_COLOR_DISTANCE, type MapCategoryDef } from '../src/lib/map-style.js';
 
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color';
+  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era';
   line?: number;
   field?: string;
   message: string;
@@ -64,7 +76,7 @@ type Issue = {
 type Warning = {
   tracker: string;
   file: string;
-  kind: 'thumbnail' | 'day-counter' | 'category';
+  kind: 'thumbnail' | 'day-counter' | 'category' | 'date';
   count: number;
   message: string;
 };
@@ -298,10 +310,38 @@ function readSimilarColorIssues(slug: string, trackerDir: string): Issue[] {
   }
 }
 
+/** Events filed under an era of other years: an error when another era has theirs, else a warning. */
+export function eraIssues(slug: string, file: string, timeline: readonly Era[]): { issues: Issue[]; warnings: Warning[] } {
+  const strays = strayEvents(timeline);
+  const issues = strays.filter((s) => s.to !== undefined).map((s): Issue => ({
+    tracker: slug, file, kind: 'era', field: s.id,
+    message: `"${s.id}" (${s.year}) is under "${timeline[s.era].era}" and belongs in "${timeline[s.to!].era}". Fix: npx tsx scripts/fix-event-lint.ts --tracker ${slug}`,
+  }));
+  const lost = strays.filter((s) => s.to === undefined);
+  const warnings: Warning[] = lost.length ? [{
+    tracker: slug, file, kind: 'date', count: lost.length,
+    message: `${lost.length} event(s) outside the years of every era (first: "${lost[0].id}", ${lost[0].year}, under "${timeline[lost[0].era].era}"): widen the era's name or give them one.`,
+  }] : [];
+  for (const [i, j] of erasOutOfOrder(timeline)) {
+    warnings.push({ tracker: slug, file, kind: 'date', count: 1, message: `Era "${timeline[j].era}" comes after "${timeline[i].era}", which begins later.` });
+  }
+  return { issues, warnings };
+}
+
+/** One warning per fact two topics tell with two dates and nobody has read (date-conflicts.ts). */
+export function dateWarnings(events: readonly (DatedEvent & { file: string })[], read: ReadonlySet<string> = new Set(datePairsRead.pairs)): Warning[] {
+  const files = new Map(events.map((e) => [`${e.tracker}/${e.id}`, e.file]));
+  return dateConflicts(events, read).map(({ a, b, days }) => ({
+    tracker: a.tracker, file: files.get(`${a.tracker}/${a.id}`)!, kind: 'date' as const, count: 1,
+    message: `The same fact with two dates, ${days} days apart? ${a.tracker} ${a.year} "${a.title}" and ${b.tracker} ${b.year} "${b.title}". Fix the wrong one, or add "${pairKey(a, b)}" to scripts/lib/date-pairs-read.json.`,
+  }));
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   const syntaxOnly = args.has('--syntax') || args.has('--syntax-only');
   const jsonOutput = args.has('--json');
+  const datesOnly = args.has('--dates');
 
   const issues: Issue[] = [];
   const warnings: Warning[] = [];
@@ -318,6 +358,7 @@ async function main() {
     .sort();
 
   let filesChecked = 0;
+  const dated: (DatedEvent & { file: string })[] = [];
 
   for (const slug of slugs) {
     const dataDir = path.join(trackersDir, slug, 'data');
@@ -383,6 +424,15 @@ async function main() {
       }
 
       const result = schema.safeParse(parsed.value);
+      if (result.success && base === 'timeline.json') {
+        const eras = parsed.value as Era<DatedEvent>[];
+        const found = eraIssues(slug, relFile, eras);
+        issues.push(...found.issues);
+        warnings.push(...found.warnings);
+        for (const era of eras) for (const e of era.events) dated.push({ tracker: slug, id: e.id, year: e.year, title: e.title, file: relFile });
+      } else if (result.success && rel.startsWith('events' + path.sep)) {
+        for (const e of parsed.value as DatedEvent[]) dated.push({ tracker: slug, id: e.id, year: partitionYear(e.year, base.slice(0, 10)), title: e.title, file: relFile });
+      }
       if (!result.success) {
         for (const err of result.error.issues.slice(0, 5)) {
           issues.push({
@@ -418,12 +468,18 @@ async function main() {
     }
   }
 
+  if (!syntaxOnly) warnings.push(...dateWarnings(dated));
+  if (datesOnly) {
+    issues.splice(0, issues.length, ...issues.filter((i) => i.kind === 'era'));
+    warnings.splice(0, warnings.length, ...warnings.filter((w) => w.kind === 'date'));
+  }
+
   if (jsonOutput) {
     console.log(JSON.stringify({ ok: issues.length === 0, filesChecked, issues, warnings }, null, 2));
   } else {
     // Warnings go to stdout and never change the exit code.
     for (const w of warnings) {
-      const label = w.kind === 'thumbnail' ? 'THUMBNAIL' : w.kind === 'category' ? 'MAP CATEGORY' : 'DAY COUNTER';
+      const label = w.kind === 'thumbnail' ? 'THUMBNAIL' : w.kind === 'category' ? 'MAP CATEGORY' : w.kind === 'date' ? 'DATE' : 'DAY COUNTER';
       console.log(`::warning file=${w.file}::${label}: ${w.message}`);
     }
     if (issues.length === 0) {

@@ -99,7 +99,7 @@
     ]
   },
   {
-    "era": "Classical Empires: Maurya & Gupta (322 BCE–550 CE)",
+    "era": "Classical Empires: Maurya & Gupta (326 BCE–550 CE)",
     "events": [
       {
         "id": "alexander-invasion",
@@ -229,8 +229,14 @@
         "type": "military",
         "detail": "Zahiruddin Muhammad Babur, a Timurid prince from Fergana (Uzbekistan), defeats Ibrahim Lodi, Sultan of Delhi, at Panipat on April 21, 1526, using superior artillery tactics. This establishes the Mughal Empire, which at its peak under Aurangzeb controls 95% of the subcontinent and generates ~25% of global GDP. The Mughal synthesis of Persian, Turkish, and Indian cultures produces some of history's greatest architecture, art, and literature.",
         "sources": [
-          { "name": "Baburnama (Babur's memoirs, primary source)", "tier": 1 },
-          { "name": "John F. Richards, The Mughal Empire (Cambridge, 1993)", "tier": 3 }
+          {
+            "name": "Baburnama (Babur's memoirs, primary source)",
+            "tier": 1
+          },
+          {
+            "name": "John F. Richards, The Mughal Empire (Cambridge, 1993)",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-04-25"
       },
@@ -241,8 +247,32 @@
         "type": "political",
         "detail": "Akbar (r. 1556–1605) consolidates Mughal power after the Second Battle of Panipat and pursues a policy of religious syncretism. He abolishes the jizya tax on non-Muslims, marries Rajput princess Jodha Bai, and appoints Hindus to high office. He founds Din-i-Ilahi ('Religion of God'), a syncretic spiritual movement. His administrative genius — the mansabdari system, revenue reforms via minister Todar Mal — finances the empire's golden age.",
         "sources": [
-          { "name": "Abul Fazl, Ain-i-Akbari (16th-century administrative record)", "tier": 1 },
-          { "name": "The Hindu — Akbar's legacy", "tier": 2 }
+          {
+            "name": "Abul Fazl, Ain-i-Akbari (16th-century administrative record)",
+            "tier": 1
+          },
+          {
+            "name": "The Hindu — Akbar's legacy",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-04-25"
+      },
+      {
+        "id": "east-india-company-charter",
+        "year": "1600",
+        "title": "British East India Company Chartered",
+        "type": "economic",
+        "detail": "Queen Elizabeth I grants a Royal Charter to the East India Company on December 31, 1600, giving it a monopoly on trade east of the Cape of Good Hope. From a trading operation, the Company evolves into a governing and military power, eventually controlling half of world trade. It becomes, as historian Nick Robins calls it, 'the world's first multinational corporation and first instance of too-big-to-fail capitalism.'",
+        "sources": [
+          {
+            "name": "Nick Robins, The Corporation That Changed the World (Pluto, 2006)",
+            "tier": 3
+          },
+          {
+            "name": "BBC History — East India Company",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-04-25"
       },
@@ -253,8 +283,14 @@
         "type": "cultural",
         "detail": "Emperor Shah Jahan commissions the Taj Mahal in Agra as a mausoleum for his wife Mumtaz Mahal, who died in 1631 giving birth to their 14th child. Construction employs 20,000 workers over 22 years (completed 1653). The white marble structure inlaid with semi-precious stones is considered the pinnacle of Mughal architecture, blending Persian, Islamic, and Hindu elements. It is designated a UNESCO World Heritage Site in 1983.",
         "sources": [
-          { "name": "UNESCO World Heritage — Taj Mahal", "tier": 1 },
-          { "name": "Archaeological Survey of India", "tier": 1 }
+          {
+            "name": "UNESCO World Heritage — Taj Mahal",
+            "tier": 1
+          },
+          {
+            "name": "Archaeological Survey of India",
+            "tier": 1
+          }
         ],
         "lastUpdated": "2026-04-25"
       },
@@ -265,8 +301,14 @@
         "type": "political",
         "detail": "Aurangzeb (r. 1658–1707) deposes his father Shah Jahan and executes his brothers in a succession war. His 49-year reign — the longest Mughal rule — extends the empire to its geographic peak but is marked by religious conservatism: reimposition of the jizya tax, demolition of some Hindu temples, and suppression of Sikhism (execution of Guru Tegh Bahadur, 1675). His exhausting Deccan campaigns drain imperial finances and sow resistance from Marathas, Sikhs, and Rajputs — contributing to Mughal fragmentation after his death.",
         "sources": [
-          { "name": "Audrey Truschke, Aurangzeb: The Life and Legacy of India's Most Controversial King (Stanford, 2017)", "tier": 3 },
-          { "name": "Times of India — Mughal history", "tier": 2 }
+          {
+            "name": "Audrey Truschke, Aurangzeb: The Life and Legacy of India's Most Controversial King (Stanford, 2017)",
+            "tier": 3
+          },
+          {
+            "name": "Times of India — Mughal history",
+            "tier": 2
+          }
         ],
         "eventConfidence": "disputed",
         "confidenceReason": "Aurangzeb's legacy is intensely debated: Hindu nationalists and secular historians hold strongly opposing views",
@@ -274,13 +316,19 @@
       },
       {
         "id": "battle-of-plassey",
-        "year": "1757",
+        "year": "Jun 23, 1757",
         "title": "Battle of Plassey: British Establish Dominance in Bengal",
         "type": "military",
         "detail": "The British East India Company's Robert Clive defeats Nawab Siraj ud-Daulah at Plassey (Bengal) on June 23, 1757, aided by the treachery of Mir Jafar. The victory gives the Company control of Bengal — India's wealthiest province — enabling systematic extraction of revenue. Historian William Dalrymple estimates the Bengal surplus funded British industrialization. This is the defining turning point from Company trading post to colonial empire.",
         "sources": [
-          { "name": "William Dalrymple, The Anarchy (Bloomsbury, 2019)", "tier": 3 },
-          { "name": "BBC History — Battle of Plassey", "tier": 2 }
+          {
+            "name": "William Dalrymple, The Anarchy (Bloomsbury, 2019)",
+            "tier": 3
+          },
+          {
+            "name": "BBC History — Battle of Plassey",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-04-25"
       }
@@ -290,26 +338,20 @@
     "era": "British Colonial Era (1757–1947)",
     "events": [
       {
-        "id": "east-india-company-charter",
-        "year": "1600",
-        "title": "British East India Company Chartered",
-        "type": "economic",
-        "detail": "Queen Elizabeth I grants a Royal Charter to the East India Company on December 31, 1600, giving it a monopoly on trade east of the Cape of Good Hope. From a trading operation, the Company evolves into a governing and military power, eventually controlling half of world trade. It becomes, as historian Nick Robins calls it, 'the world's first multinational corporation and first instance of too-big-to-fail capitalism.'",
-        "sources": [
-          { "name": "Nick Robins, The Corporation That Changed the World (Pluto, 2006)", "tier": 3 },
-          { "name": "BBC History — East India Company", "tier": 2 }
-        ],
-        "lastUpdated": "2026-04-25"
-      },
-      {
         "id": "sepoy-mutiny-1857",
-        "year": "1857",
+        "year": "May 10, 1857",
         "title": "1857 Rebellion: Sepoy Mutiny / First War of Independence",
         "type": "military",
         "detail": "On May 10, 1857, Indian soldiers (sepoys) in Meerut mutiny against British officers, sparking a widespread uprising across northern and central India. Grievances include the greased cartridge controversy (cow/pig fat offensive to Hindus and Muslims), land annexation policies, and cultural insults. Delhi, Lucknow, Kanpur, and Jhansi become flashpoints. Rani Lakshmibai of Jhansi dies in battle. The rebellion is suppressed by 1858; the East India Company is dissolved and India comes under direct British Crown rule.",
         "sources": [
-          { "name": "Saul David, The Indian Mutiny 1857 (Viking, 2002)", "tier": 3 },
-          { "name": "Government of India — National Archives", "tier": 1 }
+          {
+            "name": "Saul David, The Indian Mutiny 1857 (Viking, 2002)",
+            "tier": 3
+          },
+          {
+            "name": "Government of India — National Archives",
+            "tier": 1
+          }
         ],
         "eventConfidence": "disputed",
         "confidenceReason": "Called 'Sepoy Mutiny' by British historians; 'First War of Indian Independence' by Indian nationalist tradition",
@@ -322,9 +364,19 @@
         "type": "political",
         "detail": "The Government of India Act 1858 dissolves the East India Company, transferring sovereignty to the British Crown. Queen Victoria is proclaimed Empress of India in 1876. The Raj introduces railways (67,000 km by 1947), telegraphs, universities, and codified law — but also imposes deindustrialization (textile collapse), engineered famines, and racial hierarchies. Economist Utsa Patnaik estimates Britain extracted nearly $45 trillion from India between 1765 and 1938, a figure whose method is disputed.",
         "sources": [
-          { "name": "Shashi Tharoor, Inglorious Empire (Scribe, 2017)", "tier": 3 },
-          { "name": "Parliament of India Records", "tier": 1 },
-          {"name": "Al Jazeera — How Britain stole $45 trillion from India", "tier": 2, "url": "https://aljazeera.com/opinions/2018/12/19/how-britain-stole-45-trillion-from-india"}
+          {
+            "name": "Shashi Tharoor, Inglorious Empire (Scribe, 2017)",
+            "tier": 3
+          },
+          {
+            "name": "Parliament of India Records",
+            "tier": 1
+          },
+          {
+            "name": "Al Jazeera — How Britain stole $45 trillion from India",
+            "tier": 2,
+            "url": "https://aljazeera.com/opinions/2018/12/19/how-britain-stole-45-trillion-from-india"
+          }
         ],
         "contested": true,
         "eventConfidence": "disputed",
@@ -333,37 +385,55 @@
       },
       {
         "id": "indian-national-congress-founded",
-        "year": "1885",
+        "year": "Dec 28, 1885",
         "title": "Indian National Congress Founded",
         "type": "political",
         "detail": "The Indian National Congress (INC) is founded in Bombay on December 28, 1885, by A.O. Hume (a retired British civil servant), Dadabhai Naoroji, and Dinshaw Wacha. Initially a moderate organization seeking greater Indian participation in governance, it evolves under Bal Gangadhar Tilak and later Gandhi into the vehicle for mass independence struggle. It wins independence in 1947 and dominates Indian politics for four decades.",
         "sources": [
-          { "name": "Indian National Congress official history", "tier": 1 },
-          { "name": "NDTV — Congress party history", "tier": 2 }
+          {
+            "name": "Indian National Congress official history",
+            "tier": 1
+          },
+          {
+            "name": "NDTV — Congress party history",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-04-25"
       },
       {
         "id": "gandhi-returns",
-        "year": "1915",
+        "year": "Jan 9, 1915",
         "title": "Gandhi Returns from South Africa",
         "type": "political",
         "detail": "Mohandas Karamchand Gandhi returns to India from South Africa on January 9, 1915, after 21 years developing satyagraha (truth-force/nonviolent resistance) in Natal and Transvaal. Gokhale urges him to tour India and observe before acting. Gandhi establishes Sabarmati Ashram in Ahmedabad (1917) as his base, adopts Indian dress, and begins organizing peasant and worker movements in Champaran and Kheda before leading the national struggle.",
         "sources": [
-          { "name": "Gandhi, An Autobiography: The Story of My Experiments with Truth", "tier": 1 },
-          { "name": "Ramachandra Guha, Gandhi Before India (Penguin, 2013)", "tier": 3 }
+          {
+            "name": "Gandhi, An Autobiography: The Story of My Experiments with Truth",
+            "tier": 1
+          },
+          {
+            "name": "Ramachandra Guha, Gandhi Before India (Penguin, 2013)",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-04-25"
       },
       {
         "id": "jallianwala-bagh-massacre",
-        "year": "1919",
+        "year": "Apr 13, 1919",
         "title": "Jallianwala Bagh Massacre",
         "type": "military",
         "detail": "On April 13, 1919 (Baisakhi festival), Brigadier-General Reginald Dyer orders troops to open fire without warning on a peaceful crowd of 10,000–20,000 gathered in Jallianwala Bagh, Amritsar. Official British figures: 379 dead, 1,200 wounded. Indian estimates: 1,000+ dead. The massacre ends General Dyer's career after the Hunter Commission inquiry but he is celebrated by some in Britain. It radicalizes Indian opinion, turning many moderates toward full independence.",
         "sources": [
-          { "name": "Hunter Commission Report, Government of India 1920", "tier": 1 },
-          { "name": "Nigel Collett, The Butcher of Amritsar (Hambledon, 2005)", "tier": 3 }
+          {
+            "name": "Hunter Commission Report, Government of India 1920",
+            "tier": 1
+          },
+          {
+            "name": "Nigel Collett, The Butcher of Amritsar (Hambledon, 2005)",
+            "tier": 3
+          }
         ],
         "contested": true,
         "eventConfidence": "disputed",
@@ -372,13 +442,19 @@
       },
       {
         "id": "salt-march",
-        "year": "1930",
+        "year": "Mar 12, 1930",
         "title": "Gandhi's Salt March (Dandi March)",
         "type": "social",
         "detail": "On March 12, 1930, Gandhi leads a 388-km march from Sabarmati Ashram to Dandi on the Gujarat coast, ending on April 6 with Gandhi picking up salt from the sea in defiance of British salt taxes. The Civil Disobedience Movement galvanizes India and draws international media attention (covered live by the BBC and American press). Over 60,000 Indians are arrested. The march demonstrates that mass nonviolent resistance can challenge imperial power.",
         "sources": [
-          { "name": "Gandhi, The Selected Works of Mahatma Gandhi (Navajivan Trust)", "tier": 1 },
-          { "name": "Dennis Dalton, Mahatma Gandhi: Nonviolent Power in Action (Columbia, 2012)", "tier": 3 }
+          {
+            "name": "Gandhi, The Selected Works of Mahatma Gandhi (Navajivan Trust)",
+            "tier": 1
+          },
+          {
+            "name": "Dennis Dalton, Mahatma Gandhi: Nonviolent Power in Action (Columbia, 2012)",
+            "tier": 3
+          }
         ],
         "lastUpdated": "2026-04-25"
       },
@@ -389,9 +465,18 @@
         "type": "social",
         "detail": "The Bengal Famine of 1943 kills an estimated 2–3 million people — primarily in Bengal and Orissa — amid World War II. While Japanese advance into Burma disrupts rice imports, British wartime policies are widely blamed: grain exports continued, denial and export restrictions prevented aid, and Churchill allegedly rebuffed requests for food shipments. Nobel laureate Amartya Sen's foundational study found the famine was man-made through policy failure, not crop shortage.",
         "sources": [
-          { "name": "Amartya Sen, Poverty and Famines (Oxford, 1981)", "tier": 3 },
-          { "name": "Madhusree Mukerjee, Churchill's Secret War (Basic Books, 2010)", "tier": 3 },
-          { "name": "BBC — Bengal Famine", "tier": 2 }
+          {
+            "name": "Amartya Sen, Poverty and Famines (Oxford, 1981)",
+            "tier": 3
+          },
+          {
+            "name": "Madhusree Mukerjee, Churchill's Secret War (Basic Books, 2010)",
+            "tier": 3
+          },
+          {
+            "name": "BBC — Bengal Famine",
+            "tier": 2
+          }
         ],
         "contested": true,
         "eventConfidence": "disputed",
@@ -400,13 +485,19 @@
       },
       {
         "id": "quit-india-movement",
-        "year": "1942",
+        "year": "Aug 8, 1942",
         "title": "Quit India Movement",
         "type": "political",
         "detail": "On August 8, 1942, Gandhi launches the Quit India Movement at the All India Congress Committee in Bombay, calling for immediate British withdrawal. His 'Do or Die' speech leads to mass arrests of Congress leadership within hours. The movement triggers the largest civil disobedience in Indian history — over 100,000 arrested. It fails as an immediate strategy but demonstrates that colonial rule requires ever-greater repression to sustain.",
         "sources": [
-          { "name": "AICC Resolution, August 8, 1942 (primary)", "tier": 1 },
-          { "name": "Government of India National Archives", "tier": 1 }
+          {
+            "name": "AICC Resolution, August 8, 1942 (primary)",
+            "tier": 1
+          },
+          {
+            "name": "Government of India National Archives",
+            "tier": 1
+          }
         ],
         "lastUpdated": "2026-04-25"
       }
@@ -417,7 +508,7 @@
     "events": [
       {
         "id": "independence-partition-1947",
-        "year": "1947",
+        "year": "Aug 14, 1947",
         "title": "Independence and Partition: August 14–15, 1947",
         "type": "political",
         "detail": "At midnight on August 14–15, 1947, India gains independence from Britain, simultaneously partitioned into India (Hindu majority) and Pakistan (Muslim majority) under the Mountbatten Plan. Jawaharlal Nehru delivers his 'Tryst with Destiny' speech. Partition triggers the largest forced human migration in history: 14–18 million displaced, and sectarian violence kills an estimated 200,000–2 million people in Punjab and Bengal. The trauma shapes India-Pakistan relations for generations.",
@@ -433,7 +524,7 @@
       },
       {
         "id": "gandhi-assassination",
-        "year": "1948",
+        "year": "Jan 30, 1948",
         "title": "Assassination of Mahatma Gandhi",
         "type": "political",
         "detail": "Mohandas Karamchand Gandhi is shot dead on January 30, 1948, at Birla House (New Delhi) by Nathuram Godse, a Hindu nationalist from the RSS-affiliated organization. Godse objects to Gandhi's perceived sympathy toward Pakistan and Muslims. Gandhi's last words are reportedly 'Hey Ram.' His assassination shocks the world; India is officially in mourning for 13 days. Godse is hanged in November 1949. The event leads Sardar Patel to briefly ban the RSS.",
@@ -445,7 +536,7 @@
       },
       {
         "id": "constitution-adopted",
-        "year": "1950",
+        "year": "Jan 26, 1950",
         "title": "Indian Constitution Adopted: World's Largest Democracy",
         "type": "political",
         "detail": "The Constitution of India comes into force on January 26, 1950 — Republic Day — drafted by a Constituent Assembly chaired by B.R. Ambedkar. The world's longest written constitution (444 articles, 12 schedules) declares India a sovereign democratic republic with universal suffrage, fundamental rights, and abolition of untouchability. Ambedkar famously warns: 'however good a constitution may be, it is sure to turn out bad' if those in power are not men of character and integrity.",
@@ -469,7 +560,7 @@
       },
       {
         "id": "sino-indian-war",
-        "year": "1962",
+        "year": "Oct 20, 1962",
         "title": "Sino-Indian War: India's Military Humiliation",
         "type": "military",
         "detail": "China launches a massive offensive across disputed Himalayan borders on October 20, 1962, in both the eastern (NEFA, now Arunachal Pradesh) and western (Aksai Chin) sectors. India's military is ill-prepared: Nehru's 'Forward Policy' of small posts in contested areas invites Chinese response. India suffers 1,383 killed, 1,047 wounded, 3,968 captured. China declares a unilateral ceasefire on November 21. The defeat shatters Nehru's 'Hindi-Chini bhai-bhai' (India-China brotherhood) narrative and begins India's military modernization.",
@@ -500,7 +591,7 @@
       },
       {
         "id": "pokhran-nuclear-test-1974",
-        "year": "1974",
+        "year": "May 18, 1974",
         "title": "Pokhran I: India's First Nuclear Test ('Smiling Buddha')",
         "type": "military",
         "detail": "India conducts its first nuclear weapons test — codenamed 'Smiling Buddha' — at Pokhran, Rajasthan, on May 18, 1974. PM Indira Gandhi approves the program; nuclear scientist Raja Ramanna oversees the detonation of a 12-kiloton plutonium device. India becomes the sixth nation to test a nuclear bomb (after the US, USSR, UK, France, China). India calls it a 'peaceful nuclear explosion' — a claim widely disbelieved. The test triggers US sanctions and stimulates Pakistani nuclear ambitions.",
@@ -512,7 +603,7 @@
       },
       {
         "id": "emergency-1975",
-        "year": "1975",
+        "year": "Jun 25, 1975",
         "title": "Indira Gandhi Declares the Emergency",
         "type": "political",
         "detail": "PM Indira Gandhi declares a state of emergency (June 25, 1975 – March 21, 1977) after the Allahabad High Court convicts her of electoral malpractice. Constitutional rights are suspended, the press is censored, political opponents (including Atal Bihari Vajpayee and Jayaprakash Narayan) are imprisoned without trial, and forced sterilization campaigns under son Sanjay Gandhi affect millions. The Emergency is the darkest period of post-independence Indian democracy.",
@@ -525,7 +616,7 @@
       },
       {
         "id": "operation-blue-star",
-        "year": "1984",
+        "year": "Jun 3, 1984",
         "title": "Operation Blue Star and Indira Gandhi's Assassination",
         "type": "military",
         "detail": "On June 3–6, 1984, the Indian Army storms the Golden Temple complex in Amritsar (Operation Blue Star) to remove armed Sikh separatists led by Jarnail Singh Bhindranwale. Death toll: 492 soldiers and civilians (official); Sikh groups claim 3,000+. On October 31, 1984, PM Indira Gandhi is assassinated by her two Sikh bodyguards. Anti-Sikh riots follow across India, killing 3,000–8,000 Sikhs in three days — widely blamed on Congress-aligned politicians.",
@@ -559,7 +650,7 @@
       },
       {
         "id": "babri-masjid-demolition",
-        "year": "1992",
+        "year": "Dec 6, 1992",
         "title": "Babri Masjid Demolition: Hindu-Muslim Flashpoint",
         "type": "social",
         "detail": "On December 6, 1992, a Hindu nationalist mob of 150,000 demolishes the 16th-century Babri Masjid mosque in Ayodhya (Uttar Pradesh), built on a site claimed by Hindus as the birthplace of Lord Ram. The demolition sparks nationwide riots killing 2,000–2,500 people. The Supreme Court of India in 2019 awards the disputed 2.77 acres to Hindus for a temple, ordering a separate plot for a mosque. A Ram Mandir temple is inaugurated by PM Modi in January 2024.",
@@ -575,7 +666,7 @@
       },
       {
         "id": "pokhran-ii-nuclear-tests",
-        "year": "1998",
+        "year": "May 11, 1998",
         "title": "Pokhran II: India Tests Nuclear Weapons ('Operation Shakti')",
         "type": "military",
         "detail": "India conducts five nuclear tests at Pokhran on May 11–13, 1998 (Operation Shakti), including a thermonuclear device, under PM Atal Bihari Vajpayee. India officially declares itself a nuclear weapons state with a no-first-use policy. Pakistan responds with its own tests (May 28–30, 1998), triggering US and international sanctions. The tests shift India's security calculus and lead eventually to the landmark 2005 US-India civilian nuclear deal.",
@@ -588,7 +679,7 @@
       },
       {
         "id": "gujarat-riots-2002",
-        "year": "2002",
+        "year": "Feb 27, 2002",
         "title": "Gujarat Riots: 1,000+ Killed in Communal Violence",
         "type": "social",
         "detail": "Following the Godhra train fire (February 27, 2002) in which 59 Hindu pilgrims are killed, Gujarat erupts in anti-Muslim pogroms. The official toll is 1,044 dead, 790 of them Muslims and 254 Hindus; NGOs estimate 2,000+. Over 150,000 displaced. Narendra Modi, then Chief Minister of Gujarat, is accused of allowing — or directing — police inaction. The Supreme Court's Special Investigation Team (2012) finds 'no prosecutable evidence' against Modi, though rights groups dispute this finding.",
@@ -605,7 +696,7 @@
       },
       {
         "id": "modi-first-term",
-        "year": "2014",
+        "year": "May 16, 2014",
         "title": "Narendra Modi Elected: BJP Wins Landslide Majority",
         "type": "political",
         "detail": "The Bharatiya Janata Party (BJP) under Narendra Modi wins 282 of 543 Lok Sabha seats on May 16, 2014 — the first outright majority for any party since 1984 — on a platform of development, anti-corruption, and Hindu nationalism. Modi, a tea-seller's son and RSS pracharak, is the first PM born after independence. His government pursues 'Make in India', digital infrastructure (UPI, Aadhaar), and assertive Hindu nationalist policies. BJP wins again with 303 seats in 2019.",
@@ -617,7 +708,7 @@
       },
       {
         "id": "article-370-revoked",
-        "year": "2019",
+        "year": "Aug 5, 2019",
         "title": "Article 370 Revoked: Jammu & Kashmir Loses Special Status",
         "type": "political",
         "detail": "On August 5, 2019, Home Minister Amit Shah presents a presidential order revoking Article 370 of the Indian Constitution, which had granted special autonomous status to Jammu & Kashmir since 1949. The state is bifurcated into two Union Territories (J&K and Ladakh). A communications blackout and deployment of 700,000 troops precede the move. Pakistan condemns it as illegal; the UN and rights groups raise human rights concerns. The Supreme Court upholds the revocation in December 2023.",
@@ -645,7 +736,7 @@
       },
       {
         "id": "g20-presidency-2023",
-        "year": "2023",
+        "year": "Sep 9, 2023",
         "title": "India Hosts G20 Presidency: New Delhi Declaration",
         "type": "political",
         "detail": "India assumes the G20 presidency (December 2022–November 2023) under the theme 'Vasudhaiva Kutumbakam' (One Earth, One Family, One Future). The New Delhi Summit (September 9–10, 2023) achieves the New Delhi Leaders' Declaration, including a landmark African Union membership in G20. India projects itself as a 'Vishwaguru' (world teacher) and voice of the Global South, pushing for debt restructuring reform and climate finance — though Ukraine language is heavily negotiated.",
@@ -657,7 +748,7 @@
       },
       {
         "id": "modi-third-term-2024",
-        "year": "2024",
+        "year": "Jun 9, 2024",
         "title": "Modi Wins Third Term in Coalition Government",
         "type": "political",
         "detail": "In the June 2024 general elections, BJP wins 240 seats — down from 303 in 2019 and short of a majority (272) for the first time under Modi. The opposition INDIA alliance wins more seats than expected, with Congress securing 99. Modi is sworn in for a third consecutive term on June 9, 2024, leading the NDA coalition. Political analysts note a shift toward coalition dependency limiting BJP's legislative freedom.",

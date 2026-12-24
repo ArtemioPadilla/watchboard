@@ -1426,6 +1426,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
 
+      # A fact two topics tell with two dates, and an event outside the years
+      # of every era of its topic (plan 1.5). Warnings: a person reads the pair.
+      - name: Check dates between topics
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx tsx scripts/validate-tracker-data.ts --dates
+
       - name: Lint new events
         id: lint_events
         # Zod checks shape; this checks the defects the 2026-12 fact-check

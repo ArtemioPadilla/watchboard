@@ -169,14 +169,18 @@
         ]
       },
       {
-        "id": "bohr-nobel-1922",
-        "year": "1922",
-        "title": "Bohr Awarded Nobel Prize in Physics",
-        "type": "award",
-        "detail": "Niels Bohr receives the Nobel Prize in Physics 'for his services in the investigation of the structure of atoms and of the radiation emanating from them.' His Nobel lecture further develops the correspondence principle, linking quantum and classical descriptions of atomic phenomena.",
+        "id": "geiger-marsden-gold-foil",
+        "year": "1909–1911",
+        "title": "Geiger-Marsden Experiment: Nucleus Revealed",
+        "type": "experiment",
+        "detail": "Hans Geiger and Ernest Marsden, under Rutherford's direction at the University of Manchester, bombard gold foil with alpha particles and observe that a small fraction scatter at large angles — some even bouncing backward. This unexpected result, described by Rutherford as 'quite the most incredible event that has ever happened to me in my life,' proves that the atom is mostly empty space with a tiny, dense, positively charged nucleus.",
         "sources": [
           {
-            "name": "NobelPrize.org — Physics 1922",
+            "name": "Geiger, H. & Marsden, E. (1909). Proceedings of the Royal Society A, 82, 495",
+            "tier": 1
+          },
+          {
+            "name": "Rutherford, E. (1911). Philosophical Magazine, 21, 669",
             "tier": 1
           }
         ],
@@ -184,12 +188,17 @@
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Aage_Bohr",
-            "source": "Wikipedia / Aage Bohr",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Aage_Bohr.jpg/330px-Aage_Bohr.jpg"
+            "url": "https://en.wikipedia.org/wiki/Atom",
+            "source": "Wikipedia / Atom",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Helium_atom_QM.svg/330px-Helium_atom_QM.svg.png"
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "era": "Old Quantum Theory (1913–1925)",
+    "events": [
       {
         "id": "franck-hertz-experiment",
         "year": "1914",
@@ -239,159 +248,6 @@
             "url": "https://en.wikipedia.org/wiki/Stimulated_emission",
             "source": "Wikipedia / Stimulated emission",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Lasers.JPG/330px-Lasers.JPG"
-          }
-        ]
-      },
-      {
-        "id": "compton-scattering",
-        "year": "1923",
-        "title": "Compton Scattering Confirms Photon Momentum",
-        "type": "experiment",
-        "detail": "Arthur Compton discovers that X-rays scattered off electrons shift in wavelength according to the angle of scattering, consistent with treating X-ray photons as particles with momentum p=h/λ. The Compton effect provides decisive experimental proof of Einstein's photon concept, overcoming skepticism about light quanta that had persisted since 1905.",
-        "sources": [
-          {
-            "name": "Compton, A.H. (1923). Physical Review, 21, 483",
-            "tier": 1
-          },
-          {
-            "name": "APS — Historical Milestones: Compton Effect",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Compton_scattering",
-            "source": "Wikipedia / Compton scattering",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Light-matter_interaction_-_schematic.svg/330px-Light-matter_interaction_-_schematic.svg.png"
-          }
-        ]
-      },
-      {
-        "id": "geiger-marsden-gold-foil",
-        "year": "1909–1911",
-        "title": "Geiger-Marsden Experiment: Nucleus Revealed",
-        "type": "experiment",
-        "detail": "Hans Geiger and Ernest Marsden, under Rutherford's direction at the University of Manchester, bombard gold foil with alpha particles and observe that a small fraction scatter at large angles — some even bouncing backward. This unexpected result, described by Rutherford as 'quite the most incredible event that has ever happened to me in my life,' proves that the atom is mostly empty space with a tiny, dense, positively charged nucleus.",
-        "sources": [
-          {
-            "name": "Geiger, H. & Marsden, E. (1909). Proceedings of the Royal Society A, 82, 495",
-            "tier": 1
-          },
-          {
-            "name": "Rutherford, E. (1911). Philosophical Magazine, 21, 669",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Atom",
-            "source": "Wikipedia / Atom",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Helium_atom_QM.svg/330px-Helium_atom_QM.svg.png"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "era": "Old Quantum Theory (1913–1925)",
-    "events": [
-      {
-        "id": "stern-gerlach-experiment",
-        "year": "1922",
-        "title": "Stern-Gerlach Experiment: Space Quantization",
-        "type": "experiment",
-        "detail": "Otto Stern and Walther Gerlach pass a beam of silver atoms through an inhomogeneous magnetic field in Frankfurt, observing that the beam splits into two discrete components. This demonstrates space quantization — the angular momentum of atoms takes only discrete values — and provides experimental evidence for electron spin, though spin was not yet theoretically understood at the time.",
-        "sources": [
-          {
-            "name": "Gerlach, W. & Stern, O. (1922). Zeitschrift für Physik, 9, 349",
-            "tier": 1
-          },
-          {
-            "name": "APS — Stern-Gerlach Experiment Historical Note",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Stern%E2%80%93Gerlach_experiment",
-            "source": "Wikipedia / Stern%E2%80%93Gerlach experiment",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Stern-Gerlach_experiment.svg/330px-Stern-Gerlach_experiment.svg.png"
-          }
-        ]
-      },
-      {
-        "id": "de-broglie-matter-waves",
-        "year": "1924",
-        "title": "De Broglie Proposes Matter Waves",
-        "type": "publication",
-        "detail": "Louis de Broglie submits his doctoral thesis at the University of Paris, proposing that all matter has an associated wavelength λ=h/p — a wave-particle duality symmetric with Einstein's photon concept. Initially met with skepticism, the hypothesis receives crucial support from Einstein and is experimentally confirmed by electron diffraction in 1927. De Broglie receives the Nobel Prize in 1929.",
-        "sources": [
-          {
-            "name": "de Broglie, L. (1925). Annales de Physique, 3, 22 (thesis submitted 1924)",
-            "tier": 1
-          },
-          {
-            "name": "Nobel Prize Archive — de Broglie 1929 Lecture",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "bose-einstein-statistics",
-        "year": "1924",
-        "title": "Bose-Einstein Statistics Developed",
-        "type": "publication",
-        "detail": "Satyendra Nath Bose derives Planck's radiation law using a new quantum statistical framework treating photons as indistinguishable particles, sending his paper directly to Einstein. Einstein extends Bose's statistics to matter (now called Bose-Einstein statistics) and predicts that bosons should condense into the ground state at very low temperatures — a phenomenon experimentally realized as Bose-Einstein condensate in 1995.",
-        "sources": [
-          {
-            "name": "Bose, S.N. (1924). Zeitschrift für Physik, 26, 178",
-            "tier": 1
-          },
-          {
-            "name": "Physical Review Letters — BEC Nobel Prize Review 1995",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Bose%E2%80%93Einstein_statistics",
-            "source": "Wikipedia / Bose%E2%80%93Einstein statistics",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Quantum_and_classical_statistics.png/330px-Quantum_and_classical_statistics.png"
-          }
-        ]
-      },
-      {
-        "id": "pauli-exclusion-principle",
-        "year": "1925",
-        "title": "Pauli Formulates the Exclusion Principle",
-        "type": "discovery",
-        "detail": "Wolfgang Pauli proposes that no two electrons in an atom can occupy the same quantum state simultaneously — the Pauli Exclusion Principle. Published in Zeitschrift für Physik, this principle explains the periodic table of elements, the stability of matter, and the structure of white dwarfs and neutron stars. Pauli receives the 1945 Nobel Prize for this discovery.",
-        "sources": [
-          {
-            "name": "Pauli, W. (1925). Zeitschrift für Physik, 31, 765",
-            "tier": 1
-          },
-          {
-            "name": "NobelPrize.org — Physics 1945",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Pauli_exclusion_principle",
-            "source": "Wikipedia / Pauli exclusion principle",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/4/43/Wolfgang_Pauli_young.jpg"
           }
         ]
       },
@@ -466,6 +322,124 @@
         ]
       },
       {
+        "id": "stern-gerlach-experiment",
+        "year": "1922",
+        "title": "Stern-Gerlach Experiment: Space Quantization",
+        "type": "experiment",
+        "detail": "Otto Stern and Walther Gerlach pass a beam of silver atoms through an inhomogeneous magnetic field in Frankfurt, observing that the beam splits into two discrete components. This demonstrates space quantization — the angular momentum of atoms takes only discrete values — and provides experimental evidence for electron spin, though spin was not yet theoretically understood at the time.",
+        "sources": [
+          {
+            "name": "Gerlach, W. & Stern, O. (1922). Zeitschrift für Physik, 9, 349",
+            "tier": 1
+          },
+          {
+            "name": "APS — Stern-Gerlach Experiment Historical Note",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Stern%E2%80%93Gerlach_experiment",
+            "source": "Wikipedia / Stern%E2%80%93Gerlach experiment",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Stern-Gerlach_experiment.svg/330px-Stern-Gerlach_experiment.svg.png"
+          }
+        ]
+      },
+      {
+        "id": "bohr-nobel-1922",
+        "year": "1922",
+        "title": "Bohr Awarded Nobel Prize in Physics",
+        "type": "award",
+        "detail": "Niels Bohr receives the Nobel Prize in Physics 'for his services in the investigation of the structure of atoms and of the radiation emanating from them.' His Nobel lecture further develops the correspondence principle, linking quantum and classical descriptions of atomic phenomena.",
+        "sources": [
+          {
+            "name": "NobelPrize.org — Physics 1922",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Aage_Bohr",
+            "source": "Wikipedia / Aage Bohr",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Aage_Bohr.jpg/330px-Aage_Bohr.jpg"
+          }
+        ]
+      },
+      {
+        "id": "compton-scattering",
+        "year": "1923",
+        "title": "Compton Scattering Confirms Photon Momentum",
+        "type": "experiment",
+        "detail": "Arthur Compton discovers that X-rays scattered off electrons shift in wavelength according to the angle of scattering, consistent with treating X-ray photons as particles with momentum p=h/λ. The Compton effect provides decisive experimental proof of Einstein's photon concept, overcoming skepticism about light quanta that had persisted since 1905.",
+        "sources": [
+          {
+            "name": "Compton, A.H. (1923). Physical Review, 21, 483",
+            "tier": 1
+          },
+          {
+            "name": "APS — Historical Milestones: Compton Effect",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Compton_scattering",
+            "source": "Wikipedia / Compton scattering",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Light-matter_interaction_-_schematic.svg/330px-Light-matter_interaction_-_schematic.svg.png"
+          }
+        ]
+      },
+      {
+        "id": "de-broglie-matter-waves",
+        "year": "1924",
+        "title": "De Broglie Proposes Matter Waves",
+        "type": "publication",
+        "detail": "Louis de Broglie submits his doctoral thesis at the University of Paris, proposing that all matter has an associated wavelength λ=h/p — a wave-particle duality symmetric with Einstein's photon concept. Initially met with skepticism, the hypothesis receives crucial support from Einstein and is experimentally confirmed by electron diffraction in 1927. De Broglie receives the Nobel Prize in 1929.",
+        "sources": [
+          {
+            "name": "de Broglie, L. (1925). Annales de Physique, 3, 22 (thesis submitted 1924)",
+            "tier": 1
+          },
+          {
+            "name": "Nobel Prize Archive — de Broglie 1929 Lecture",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "bose-einstein-statistics",
+        "year": "1924",
+        "title": "Bose-Einstein Statistics Developed",
+        "type": "publication",
+        "detail": "Satyendra Nath Bose derives Planck's radiation law using a new quantum statistical framework treating photons as indistinguishable particles, sending his paper directly to Einstein. Einstein extends Bose's statistics to matter (now called Bose-Einstein statistics) and predicts that bosons should condense into the ground state at very low temperatures — a phenomenon experimentally realized as Bose-Einstein condensate in 1995.",
+        "sources": [
+          {
+            "name": "Bose, S.N. (1924). Zeitschrift für Physik, 26, 178",
+            "tier": 1
+          },
+          {
+            "name": "Physical Review Letters — BEC Nobel Prize Review 1995",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Bose%E2%80%93Einstein_statistics",
+            "source": "Wikipedia / Bose%E2%80%93Einstein statistics",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Quantum_and_classical_statistics.png/330px-Quantum_and_classical_statistics.png"
+          }
+        ]
+      },
+      {
         "id": "bks-theory-refuted",
         "year": "1924–1925",
         "title": "Bohr-Kramers-Slater Theory Proposed and Refuted",
@@ -488,6 +462,32 @@
             "url": "https://en.wikipedia.org/wiki/Bohr%E2%80%93Einstein_debates",
             "source": "Wikipedia / Bohr%E2%80%93Einstein debates",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Niels_Bohr_Albert_Einstein4_by_Ehrenfest_cr.jpg/330px-Niels_Bohr_Albert_Einstein4_by_Ehrenfest_cr.jpg"
+          }
+        ]
+      },
+      {
+        "id": "pauli-exclusion-principle",
+        "year": "1925",
+        "title": "Pauli Formulates the Exclusion Principle",
+        "type": "discovery",
+        "detail": "Wolfgang Pauli proposes that no two electrons in an atom can occupy the same quantum state simultaneously — the Pauli Exclusion Principle. Published in Zeitschrift für Physik, this principle explains the periodic table of elements, the stability of matter, and the structure of white dwarfs and neutron stars. Pauli receives the 1945 Nobel Prize for this discovery.",
+        "sources": [
+          {
+            "name": "Pauli, W. (1925). Zeitschrift für Physik, 31, 765",
+            "tier": 1
+          },
+          {
+            "name": "NobelPrize.org — Physics 1945",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Pauli_exclusion_principle",
+            "source": "Wikipedia / Pauli exclusion principle",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/4/43/Wolfgang_Pauli_young.jpg"
           }
         ]
       }
@@ -1127,6 +1127,32 @@
         ]
       },
       {
+        "id": "bcs-superconductivity-theory",
+        "year": "1957",
+        "title": "BCS Theory Explains Superconductivity Quantum Mechanically",
+        "type": "publication",
+        "detail": "John Bardeen, Leon Cooper, and John Robert Schrieffer publish the BCS theory of superconductivity, explaining how electron pairs (Cooper pairs) form a macroscopic quantum ground state at low temperatures, producing zero electrical resistance. The BCS theory is one of the most successful applications of many-body quantum mechanics and directly underpins superconducting qubit technology used in today's quantum computers. Bardeen, Cooper, and Schrieffer share the 1972 Nobel Prize.",
+        "sources": [
+          {
+            "name": "Bardeen, J., Cooper, L.N. & Schrieffer, J.R. (1957). Physical Review, 108, 1175",
+            "tier": 1
+          },
+          {
+            "name": "NobelPrize.org — Physics 1972",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/BCS_theory",
+            "source": "Wikipedia / BCS theory",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Bardeen_plaque_uiuc.jpg/330px-Bardeen_plaque_uiuc.jpg"
+          }
+        ]
+      },
+      {
         "id": "first-laser",
         "year": "1960",
         "title": "Maiman Operates First Laser",
@@ -1153,18 +1179,18 @@
         ]
       },
       {
-        "id": "bcs-superconductivity-theory",
-        "year": "1957",
-        "title": "BCS Theory Explains Superconductivity Quantum Mechanically",
-        "type": "publication",
-        "detail": "John Bardeen, Leon Cooper, and John Robert Schrieffer publish the BCS theory of superconductivity, explaining how electron pairs (Cooper pairs) form a macroscopic quantum ground state at low temperatures, producing zero electrical resistance. The BCS theory is one of the most successful applications of many-body quantum mechanics and directly underpins superconducting qubit technology used in today's quantum computers. Bardeen, Cooper, and Schrieffer share the 1972 Nobel Prize.",
+        "id": "josephson-effect",
+        "year": "1962",
+        "title": "Josephson Predicts Superconducting Tunneling Effect",
+        "type": "discovery",
+        "detail": "Brian Josephson, a graduate student at Cambridge, predicts that Cooper pairs can tunnel through a thin insulating barrier between two superconductors, producing a DC current (DC Josephson effect) and AC oscillations (AC Josephson effect). Confirmed experimentally the same year, Josephson junctions become foundational in SQUIDs (ultrasensitive magnetometers), voltage standards, and superconducting qubits used in quantum computers.",
         "sources": [
           {
-            "name": "Bardeen, J., Cooper, L.N. & Schrieffer, J.R. (1957). Physical Review, 108, 1175",
+            "name": "Josephson, B.D. (1962). Physics Letters, 1, 251",
             "tier": 1
           },
           {
-            "name": "NobelPrize.org — Physics 1972",
+            "name": "NobelPrize.org — Physics 1973",
             "tier": 1
           }
         ],
@@ -1172,9 +1198,9 @@
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/BCS_theory",
-            "source": "Wikipedia / BCS theory",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Bardeen_plaque_uiuc.jpg/330px-Bardeen_plaque_uiuc.jpg"
+            "url": "https://en.wikipedia.org/wiki/Josephson_effect",
+            "source": "Wikipedia / Josephson effect",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/NISTvoltChip.jpg/330px-NISTvoltChip.jpg"
           }
         ]
       },
@@ -1322,32 +1348,6 @@
             "url": "https://en.wikipedia.org/wiki/Quark",
             "source": "Wikipedia / Quark",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Quark_structure_proton.svg/330px-Quark_structure_proton.svg.png"
-          }
-        ]
-      },
-      {
-        "id": "josephson-effect",
-        "year": "1962",
-        "title": "Josephson Predicts Superconducting Tunneling Effect",
-        "type": "discovery",
-        "detail": "Brian Josephson, a graduate student at Cambridge, predicts that Cooper pairs can tunnel through a thin insulating barrier between two superconductors, producing a DC current (DC Josephson effect) and AC oscillations (AC Josephson effect). Confirmed experimentally the same year, Josephson junctions become foundational in SQUIDs (ultrasensitive magnetometers), voltage standards, and superconducting qubits used in quantum computers.",
-        "sources": [
-          {
-            "name": "Josephson, B.D. (1962). Physics Letters, 1, 251",
-            "tier": 1
-          },
-          {
-            "name": "NobelPrize.org — Physics 1973",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Josephson_effect",
-            "source": "Wikipedia / Josephson effect",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/NISTvoltChip.jpg/330px-NISTvoltChip.jpg"
           }
         ]
       }
@@ -1622,20 +1622,6 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "aspect-clauser-zeilinger-nobel-2022",
-        "year": "Oct 4, 2022",
-        "title": "Nobel Prize for Bell Test Experiments",
-        "type": "award",
-        "detail": "Alain Aspect, John Clauser, and Anton Zeilinger share the 2022 Nobel Prize in Physics 'for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science.' The Nobel Committee recognizes that their work resolves the EPR paradox experimentally and has laid the foundation for quantum cryptography, quantum teleportation, and quantum computing.",
-        "sources": [
-          {
-            "name": "NobelPrize.org — Physics 2022 press release, Oct 4, 2022",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
         "id": "higgs-boson-discovery",
         "year": "Jul 4, 2012",
         "title": "Higgs Boson Discovered at CERN",
@@ -1725,6 +1711,20 @@
         "sources": [
           {
             "name": "NIST press release — Post-Quantum Cryptography Standards, July 5, 2022",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "aspect-clauser-zeilinger-nobel-2022",
+        "year": "Oct 4, 2022",
+        "title": "Nobel Prize for Bell Test Experiments",
+        "type": "award",
+        "detail": "Alain Aspect, John Clauser, and Anton Zeilinger share the 2022 Nobel Prize in Physics 'for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science.' The Nobel Committee recognizes that their work resolves the EPR paradox experimentally and has laid the foundation for quantum cryptography, quantum teleportation, and quantum computing.",
+        "sources": [
+          {
+            "name": "NobelPrize.org — Physics 2022 press release, Oct 4, 2022",
             "tier": 1
           }
         ],
@@ -1858,6 +1858,31 @@
         "lastUpdated": "2026-04-19T12:14:00Z"
       },
       {
+        "id": "google-quantum-echoes-algorithm-2025",
+        "year": "Oct 2025",
+        "title": "Google Quantum Echoes Algorithm: Verifiable 13,000× Speedup",
+        "type": "computing",
+        "detail": "Google's Quantum AI team publishes results from the Quantum Echoes algorithm running on the 105-qubit Willow chip, demonstrating a verified quantum speedup 13,000 times faster than classical supercomputers on an out-of-order time correlator (OTOC) benchmark. Unlike previous quantum supremacy claims based on random circuit sampling — which have no classical application — Quantum Echoes addresses a physically meaningful problem relevant to quantum chaos and many-body physics, representing the first verifiable quantum advantage on a scientifically relevant task.",
+        "sources": [
+          {
+            "name": "Google Quantum AI Blog — Quantum Echoes verifiable advantage, October 2025",
+            "tier": 2,
+            "url": "https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/",
+            "caption": "Google Quantum Echoes algorithm demonstrates 13,000x speedup over classical computers",
+            "source": "Google Quantum AI",
+            "thumbnail": "https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/"
+          }
+        ],
+        "lastUpdated": "2026-04-19T12:14:00Z"
+      },
+      {
         "id": "quantinuum-helios-commercial-launch-2025",
         "year": "Nov 5, 2025",
         "title": "Quantinuum Launches Helios: Most Accurate Quantum Computer",
@@ -1903,31 +1928,6 @@
             "caption": "IBM Nighthawk processor and quantum computing roadmap to advantage by 2026",
             "source": "IBM",
             "thumbnail": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance"
-          }
-        ],
-        "lastUpdated": "2026-04-19T12:14:00Z"
-      },
-      {
-        "id": "google-quantum-echoes-algorithm-2025",
-        "year": "Oct 2025",
-        "title": "Google Quantum Echoes Algorithm: Verifiable 13,000× Speedup",
-        "type": "computing",
-        "detail": "Google's Quantum AI team publishes results from the Quantum Echoes algorithm running on the 105-qubit Willow chip, demonstrating a verified quantum speedup 13,000 times faster than classical supercomputers on an out-of-order time correlator (OTOC) benchmark. Unlike previous quantum supremacy claims based on random circuit sampling — which have no classical application — Quantum Echoes addresses a physically meaningful problem relevant to quantum chaos and many-body physics, representing the first verifiable quantum advantage on a scientifically relevant task.",
-        "sources": [
-          {
-            "name": "Google Quantum AI Blog — Quantum Echoes verifiable advantage, October 2025",
-            "tier": 2,
-            "url": "https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/",
-            "pole": "western"
-          }
-        ],
-        "media": [
-          {
-            "type": "article",
-            "url": "https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/",
-            "caption": "Google Quantum Echoes algorithm demonstrates 13,000x speedup over classical computers",
-            "source": "Google Quantum AI",
-            "thumbnail": "https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/"
           }
         ],
         "lastUpdated": "2026-04-19T12:14:00Z"

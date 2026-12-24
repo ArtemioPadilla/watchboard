@@ -154,15 +154,20 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "treaty-tordesillas",
-        "year": "Jun 7, 1494",
-        "title": "Treaty of Tordesillas Divides the World",
+        "id": "columbus-letter-published",
+        "year": "Apr 1493",
+        "title": "Columbus's Letter Printed Across Europe",
         "type": "diplomatic",
-        "detail": "Spain and Portugal sign the Treaty of Tordesillas, moving the papal line of demarcation to 370 leagues west of the Cape Verde Islands. Land east of the line (including Africa and the eastern part of present-day Brazil) goes to Portugal; land west (most of the Americas) goes to Spain. The two crowns negotiate the treaty between themselves, without the pope; Julius II approves it in 1506. It excludes all other European powers, sowing seeds of future conflicts with France, England, and the Netherlands. The indigenous peoples of the Americas have no voice in the division.",
+        "detail": "Columbus's letter describing his discoveries is printed and distributed across Europe in multiple languages, becoming one of the first best-sellers of the printing age. The letter, addressed to the Catholic Monarchs' treasurer, describes the beauty of the islands, docility of the inhabitants, and the potential for gold and conversion. It goes through at least nine editions in 1493 alone, fundamentally changing European consciousness about the shape of the world.",
         "sources": [
-          { "name": "Treaty of Tordesillas (1494), Archivo General de Indias", "tier": 1 },
-          { "name": "Lyle N. McAlister, Spain and Portugal in the New World 1492–1700 (1984)", "tier": 2 },
-          {"name": "Encyclopedia.com, Treaty of Tordesillas", "tier": 3, "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/treaty-tordesillas"}
+          {
+            "name": "Columbus, Epistola de insulis nuper inventis (1493)",
+            "tier": 1
+          },
+          {
+            "name": "Anthony Grafton, New Worlds, Ancient Texts (1992)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -179,23 +184,6 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "columbus-letter-published",
-        "year": "Apr 1493",
-        "title": "Columbus's Letter Printed Across Europe",
-        "type": "diplomatic",
-        "detail": "Columbus's letter describing his discoveries is printed and distributed across Europe in multiple languages, becoming one of the first best-sellers of the printing age. The letter, addressed to the Catholic Monarchs' treasurer, describes the beauty of the islands, docility of the inhabitants, and the potential for gold and conversion. It goes through at least nine editions in 1493 alone, fundamentally changing European consciousness about the shape of the world.",
-        "sources": [
-          { "name": "Columbus, Epistola de insulis nuper inventis (1493)", "tier": 1 },
-          { "name": "Anthony Grafton, New Worlds, Ancient Texts (1992)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      }
-    ]
-  },
-  {
-    "era": "Early Caribbean Colonization (1494–1511)",
-    "events": [
-      {
         "id": "la-navidad-destroyed",
         "year": "Nov 1493",
         "title": "La Navidad Garrison Destroyed by Taíno",
@@ -206,6 +194,34 @@
           { "name": "Samuel Eliot Morison, Admiral of the Ocean Sea (1942)", "tier": 2 }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "era": "Early Caribbean Colonization (1494–1511)",
+    "events": [
+      {
+        "id": "treaty-tordesillas",
+        "year": "Jun 7, 1494",
+        "title": "Treaty of Tordesillas Divides the World",
+        "type": "diplomatic",
+        "detail": "Spain and Portugal sign the Treaty of Tordesillas, moving the papal line of demarcation to 370 leagues west of the Cape Verde Islands. Land east of the line (including Africa and the eastern part of present-day Brazil) goes to Portugal; land west (most of the Americas) goes to Spain. The two crowns negotiate the treaty between themselves, without the pope; Julius II approves it in 1506. It excludes all other European powers, sowing seeds of future conflicts with France, England, and the Netherlands. The indigenous peoples of the Americas have no voice in the division.",
+        "sources": [
+          {
+            "name": "Treaty of Tordesillas (1494), Archivo General de Indias",
+            "tier": 1
+          },
+          {
+            "name": "Lyle N. McAlister, Spain and Portugal in the New World 1492–1700 (1984)",
+            "tier": 2
+          },
+          {
+            "name": "Encyclopedia.com, Treaty of Tordesillas",
+            "tier": 3,
+            "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/treaty-tordesillas"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
         "id": "columbus-enslaves-tainos",
@@ -214,8 +230,14 @@
         "type": "colonization",
         "detail": "Columbus organizes a slave raid, seizing approximately 1,600 Taíno. He loads 500 onto ships for Spain; many die during the crossing. Queen Isabella is reportedly scandalized and orders their return, questioning the legality of enslaving Christian converts. Despite this, enslaving 'cannibals' was authorized, and de facto enslavement continued under the encomienda system. Columbus also imposes a gold tribute on every Taíno adult, enforced by cutting off hands of those who failed to deliver.",
         "sources": [
-          { "name": "Bartolomé de las Casas, Historia de las Indias (c.1530–61)", "tier": 1 },
-          { "name": "Kirkpatrick Sale, The Conquest of Paradise (1990)", "tier": 2 }
+          {
+            "name": "Bartolomé de las Casas, Historia de las Indias (c.1530–61)",
+            "tier": 1
+          },
+          {
+            "name": "Kirkpatrick Sale, The Conquest of Paradise (1990)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -226,9 +248,19 @@
         "type": "diplomatic",
         "detail": "Spanish royal investigator Francisco de Bobadilla arrives in Santo Domingo and arrests Columbus on charges of tyranny, mismanagement, and cruelty in governing the colony. Columbus and his brothers are sent back to Spain in chains. By Las Casas's account, Columbus refuses to have the chains taken off during the voyage and reaches Cádiz still wearing them in November 1500. The monarchs order his release, but he is stripped of his governorship. The Spanish crown appoints Nicolás de Ovando as the new governor of Hispaniola in 1502, signaling the shift from Columbus's personal enterprise to crown-controlled colonial administration.",
         "sources": [
-          { "name": "Archivo General de Indias, Columbus judicial documents (1500)", "tier": 1 },
-          { "name": "Consuelo Varela, La caída de Cristóbal Colón (2006)", "tier": 2 },
-          {"name": "Bartolomé de las Casas, Historia de las Indias, ch. 182 (Project Gutenberg)", "tier": 3, "url": "https://www.gutenberg.org/ebooks/50351"}
+          {
+            "name": "Archivo General de Indias, Columbus judicial documents (1500)",
+            "tier": 1
+          },
+          {
+            "name": "Consuelo Varela, La caída de Cristóbal Colón (2006)",
+            "tier": 2
+          },
+          {
+            "name": "Bartolomé de las Casas, Historia de las Indias, ch. 182 (Project Gutenberg)",
+            "tier": 3,
+            "url": "https://www.gutenberg.org/ebooks/50351"
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -239,8 +271,14 @@
         "type": "conquest",
         "detail": "Portuguese navigator Pedro Álvares Cabral, leading a fleet to India, makes landfall on the Brazilian coast (near present-day Porto Seguro, Bahia) and claims it for Portugal. Whether accidental or deliberate is debated by historians. The land falls within the Portuguese sphere established by the Treaty of Tordesillas. Cabral sends a dispatch ship back to Lisbon before continuing to India. Portugal initially shows little interest in Brazil beyond dyewood (pau-brasil) trade, but will establish permanent settlements by the 1530s.",
         "sources": [
-          { "name": "Pero Vaz de Caminha, Letter to King Manuel I (May 1, 1500)", "tier": 1 },
-          { "name": "Merrick Posnansky, Oxford History of Mexico (2000)", "tier": 2 }
+          {
+            "name": "Pero Vaz de Caminha, Letter to King Manuel I (May 1, 1500)",
+            "tier": 1
+          },
+          {
+            "name": "Merrick Posnansky, Oxford History of Mexico (2000)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -251,8 +289,14 @@
         "type": "conquest",
         "detail": "Governor Nicolás de Ovando invites the Taíno chieftess Anacaona and 80 subordinate caciques to a feast, then burns the building with them inside; Anacaona is publicly hanged. Ovando launches systematic military campaigns across Hispaniola, effectively destroying organized Taíno resistance. The population, already devastated by introduced diseases and overwork in gold mines and agricultural labor, collapses catastrophically. By 1514, a Spanish census counts only about 27,000 Taíno; by 1542, Las Casas reports them nearly extinct.",
         "sources": [
-          { "name": "Bartolomé de las Casas, A Short Account of the Destruction of the Indies (1542)", "tier": 1 },
-          { "name": "Frank Moya Pons, The Dominican Republic: A National History (1995)", "tier": 2 }
+          {
+            "name": "Bartolomé de las Casas, A Short Account of the Destruction of the Indies (1542)",
+            "tier": 1
+          },
+          {
+            "name": "Frank Moya Pons, The Dominican Republic: A National History (1995)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -263,49 +307,16 @@
         "type": "colonization",
         "detail": "Queen Isabella authorizes the encomienda system: Spanish settlers (encomenderos) are granted rights to indigenous labor in exchange for Christianizing and 'protecting' them. In practice, the system becomes an engine of brutal exploitation. Taíno people are worked to death in gold mines and agriculture. The encomienda will become the dominant institution of colonial labor exploitation and will spread across all Spanish American territories, inspiring sustained criticism from Las Casas and ultimately the New Laws of 1542.",
         "sources": [
-          { "name": "Royal Order, December 20, 1503 (Archivo General de Indias)", "tier": 1 },
-          { "name": "Silvio Zavala, La encomienda indiana (1935)", "tier": 2 }
+          {
+            "name": "Royal Order, December 20, 1503 (Archivo General de Indias)",
+            "tier": 1
+          },
+          {
+            "name": "Silvio Zavala, La encomienda indiana (1935)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "balboa-pacific-crossing",
-        "year": "Sep 25, 1513",
-        "title": "Balboa Becomes First European to See the Pacific Ocean",
-        "type": "conquest",
-        "detail": "Vasco Núñez de Balboa leads an expedition of 190 Spaniards and several hundred indigenous guides across the isthmus of Panama. On September 25, 1513, he climbs a peak and becomes the first European to see the Pacific from the Americas. He wades into the sea in full armor and claims the 'South Sea' and all its shores for Spain. The discovery opens the possibility of a Pacific route to Asia and makes Panama the strategic gateway for the conquest of South America.",
-        "sources": [
-          { "name": "Peter Martyr d'Anghiera, De Orbe Novo (1516)", "tier": 1 },
-          { "name": "Charles Mann, 1493: Uncovering the New World Columbus Created (2011)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "hatuey-execution",
-        "year": "Feb 1512",
-        "title": "Hatuey Burned at Stake in Cuba — First American Martyr of Resistance",
-        "type": "resistance",
-        "detail": "Taíno chief Hatuey, who had fled Hispaniola to warn Cuba's indigenous people about the Spanish, is captured after leading guerrilla resistance in eastern Cuba for months. He is burned at the stake by Governor Diego Velázquez. At the execution, a Franciscan friar offers him last rites and asks if he wishes to go to heaven. Hatuey asks whether Spaniards go to heaven too; told yes, he refuses baptism, saying he does not want to go where such cruel people are. His execution is witnessed and recorded by a young Bartolomé de las Casas, who is transformed by it.",
-        "sources": [
-          { "name": "Bartolomé de las Casas, Historia de las Indias (c.1530–61)", "tier": 1 },
-          { "name": "Matthew Restall, Seven Myths of the Spanish Conquest (2003)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "laws-of-burgos-1512",
-        "year": "1512",
-        "title": "Laws of Burgos — First Spanish Legislation on Indigenous Rights",
-        "type": "diplomatic",
-        "detail": "In 1511, Dominican friar Antonio de Montesinos delivered a thunderous sermon at Hispaniola denouncing the brutal treatment of Taíno people: 'Are these not men? Do they not have rational souls?' In response, King Ferdinand convened a council at Burgos that produced the Leyes de Burgos (December 27, 1512) — the first European legislation governing treatment of indigenous people in the Americas. The 35 ordinances required adequate food, housing, and religious instruction for encomienda workers; limited work hours; and prohibited beating pregnant women. Despite their stated aims, the laws proved largely unenforceable in practice — encomenderos continued to work indigenous people to death, and Hispaniola's Taíno population was already near extinction. However, the Laws of Burgos represent the first formal acknowledgment that indigenous people had legal rights requiring Spanish protection, and established a precedent that Las Casas and the reformers would build on for decades.",
-        "sources": [
-          { "name": "Leyes de Burgos, Royal Decree (December 27, 1512), Archivo General de Indias", "tier": 4, "url": "https://en.wikipedia.org/wiki/Laws_of_Burgos", "pole": "western" },
-          { "name": "Lewis Hanke, The Spanish Struggle for Justice in the Conquest of America (1949)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Lewis_Hanke", "pole": "western" }
-        ],
-        "media": [
-          { "type": "article", "url": "https://en.wikipedia.org/wiki/Laws_of_Burgos", "caption": "Laws of Burgos (1512) — first Spanish legislation governing indigenous rights in the Americas", "source": "Wikipedia" }
-        ],
-        "lastUpdated": "2026-04-19T12:00:00Z"
       }
     ]
   },
@@ -319,58 +330,32 @@
         "type": "conquest",
         "detail": "Juan Ponce de León, governor of Puerto Rico, leads an expedition that makes the first documented European landfall in what is now the continental United States, landing on the Florida coast near present-day St. Augustine. He names the land 'La Florida' (feast of flowers, for Easter Sunday). He explores both the Atlantic and Gulf coasts before returning to Puerto Rico. His second expedition in 1521 ends when Calusa warriors fatally wound him.",
         "sources": [
-          { "name": "Antonio de Herrera y Tordesillas, Historia general (1601)", "tier": 1 },
-          { "name": "John Worth, The Timucuan Chiefdoms of Spanish Florida (1998)", "tier": 2 }
+          {
+            "name": "Antonio de Herrera y Tordesillas, Historia general (1601)",
+            "tier": 1
+          },
+          {
+            "name": "John Worth, The Timucuan Chiefdoms of Spanish Florida (1998)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "cordoba-yucatan",
-        "year": "1517",
-        "title": "Hernández de Córdoba Discovers the Yucatán Peninsula",
+        "id": "balboa-pacific-crossing",
+        "year": "Sep 25, 1513",
+        "title": "Balboa Becomes First European to See the Pacific Ocean",
         "type": "conquest",
-        "detail": "Francisco Hernández de Córdoba leads the first Spanish expedition to the Yucatan Peninsula, encountering the sophisticated Maya cities of Campeche and Champotón. The Maya successfully resist — Córdoba is badly wounded and dies shortly after returning to Cuba. His reports of rich, densely populated cities spark further interest in the mainland. The expedition discovers the first evidence of advanced civilization in the Americas, fueling the ambitions that lead to Cortés's later conquest.",
+        "detail": "Vasco Núñez de Balboa leads an expedition of 190 Spaniards and several hundred indigenous guides across the isthmus of Panama. On September 25, 1513, he climbs a peak and becomes the first European to see the Pacific from the Americas. He wades into the sea in full armor and claims the 'South Sea' and all its shores for Spain. The discovery opens the possibility of a Pacific route to Asia and makes Panama the strategic gateway for the conquest of South America.",
         "sources": [
-          { "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)", "tier": 1 },
-          { "name": "Robert Carmack, The Legacy of Mesoamerica (2007)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "grijalva-yucatan",
-        "year": "1518",
-        "title": "Grijalva Explores Gulf of Mexico Coast",
-        "type": "conquest",
-        "detail": "Juan de Grijalva leads a follow-up expedition along the Yucatan and Gulf Coast of Mexico, trading for gold and hearing of the vast Aztec empire in the interior. He explores from the Yucatan north to the Pánuco River, establishing contact with Aztec tributary peoples, who send word of the strangers to Tenochtitlan. Grijalva returns to Cuba with significant gold but is criticized by Governor Velázquez for not establishing a settlement. His reports convince Velázquez to authorize a full conquest expedition.",
-        "sources": [
-          { "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)", "tier": 1 },
-          { "name": "Hugh Thomas, Conquest: Montezuma, Cortés and the Fall of Old Mexico (1993)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "smallpox-caribbean",
-        "year": "1518",
-        "title": "Smallpox Epidemic Reaches the Caribbean",
-        "type": "colonization",
-        "detail": "Smallpox arrives in Hispaniola in 1518–1519, killing perhaps one-third of the remaining indigenous population within months. This is the first recorded smallpox epidemic in the Americas. The disease will reach Mexico in 1520 with the Spanish expedition of Pánfilo de Narváez, months after Cortés first entered Tenochtitlan in November 1519, killing the emperor Cuitlahuac and up to half of Tenochtitlan's population. The role of epidemic disease in facilitating the conquest cannot be overstated.",
-        "sources": [
-          { "name": "Bartolomé de las Casas, Historia de las Indias (c.1530–61)", "tier": 1 },
-          { "name": "Alfred Crosby, The Columbian Exchange (1972)", "tier": 2 },
-          {"name": "Robert McCaa, University of Minnesota, Spanish and Nahuatl Views on Smallpox", "tier": 3, "url": "https://users.pop.umn.edu/~rmccaa/vircatas/vir6.htm"}
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "las-casas-conversion",
-        "year": "1514",
-        "title": "Las Casas Renounces His Encomienda",
-        "type": "diplomatic",
-        "detail": "Priest and encomendero Bartolomé de las Casas, while preparing a sermon for Pentecost, is struck by a passage in Ecclesiasticus that condemns those who make offerings from the fruits of others' misery. He frees his indigenous workers, denounces the encomienda before the congregation of Cuba, and dedicates himself to defending indigenous rights. He will become the most important critic of the conquest, eventually writing the Brevísima relación (1542) and arguing the case for indigenous humanity before the Spanish court.",
-        "sources": [
-          { "name": "Bartolomé de las Casas, Historia de las Indias (c.1530–61)", "tier": 1 },
-          { "name": "Lawrence Clayton, Bartolomé de las Casas: A Biography (2012)", "tier": 2 },
-          {"name": "Encyclopedia.com, Bartolomé de Las Casas", "tier": 3, "url": "https://www.encyclopedia.com/history/news-wires-white-papers-and-books/bartolome-de-las-casas"}
+          {
+            "name": "Peter Martyr d'Anghiera, De Orbe Novo (1516)",
+            "tier": 1
+          },
+          {
+            "name": "Charles Mann, 1493: Uncovering the New World Columbus Created (2011)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -381,13 +366,110 @@
         "type": "diplomatic",
         "detail": "In 1513, Spanish jurist Juan López de Palacios Rubios drafted the Requerimiento (Requirement) — a legal document that conquistadors were required to read aloud to indigenous peoples before launching any military attack. Written in Spanish (occasionally Latin), it demanded that indigenous peoples acknowledge the authority of the Catholic Church and Spanish Crown or face war, slavery, and death — with any violence declared their own fault for refusing. The document was routinely read to empty forests, sleeping populations, non-Spanish-speaking people, or after battles had already begun. Even contemporaries mocked it: Bartolomé de las Casas wrote he did not know 'whether to laugh or cry' upon first reading it, and Palacios Rubios reportedly laughed when told how it was actually used in practice. Despite its obvious absurdity, the Requerimiento remained in official use until 1542 and was employed at Cajamarca, Tenochtitlan, and throughout the Americas. It became a defining symbol of colonial legalism — the reduction of conquest to procedural formality.",
         "sources": [
-          { "name": "Juan López de Palacios Rubios, El Requerimiento (1513), Archivo General de Indias", "tier": 4, "url": "https://en.wikipedia.org/wiki/Requerimiento", "pole": "western" },
-          { "name": "Lewis Hanke, 'The Requerimiento and Its Interpreters,' Revista de Historia de América (1938)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Requerimiento", "pole": "western" }
+          {
+            "name": "Juan López de Palacios Rubios, El Requerimiento (1513), Archivo General de Indias",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Requerimiento",
+            "pole": "western"
+          },
+          {
+            "name": "Lewis Hanke, 'The Requerimiento and Its Interpreters,' Revista de Historia de América (1938)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Requerimiento",
+            "pole": "western"
+          }
         ],
         "media": [
-          { "type": "article", "url": "https://en.wikipedia.org/wiki/Requerimiento", "caption": "The Requerimiento (1513) — Spanish legal demand read before every conquest attack", "source": "Wikipedia" }
+          {
+            "type": "article",
+            "url": "https://en.wikipedia.org/wiki/Requerimiento",
+            "caption": "The Requerimiento (1513) — Spanish legal demand read before every conquest attack",
+            "source": "Wikipedia"
+          }
         ],
         "lastUpdated": "2026-04-19T12:00:00Z"
+      },
+      {
+        "id": "las-casas-conversion",
+        "year": "1514",
+        "title": "Las Casas Renounces His Encomienda",
+        "type": "diplomatic",
+        "detail": "Priest and encomendero Bartolomé de las Casas, while preparing a sermon for Pentecost, is struck by a passage in Ecclesiasticus that condemns those who make offerings from the fruits of others' misery. He frees his indigenous workers, denounces the encomienda before the congregation of Cuba, and dedicates himself to defending indigenous rights. He will become the most important critic of the conquest, eventually writing the Brevísima relación (1542) and arguing the case for indigenous humanity before the Spanish court.",
+        "sources": [
+          {
+            "name": "Bartolomé de las Casas, Historia de las Indias (c.1530–61)",
+            "tier": 1
+          },
+          {
+            "name": "Lawrence Clayton, Bartolomé de las Casas: A Biography (2012)",
+            "tier": 2
+          },
+          {
+            "name": "Encyclopedia.com, Bartolomé de Las Casas",
+            "tier": 3,
+            "url": "https://www.encyclopedia.com/history/news-wires-white-papers-and-books/bartolome-de-las-casas"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "cordoba-yucatan",
+        "year": "1517",
+        "title": "Hernández de Córdoba Discovers the Yucatán Peninsula",
+        "type": "conquest",
+        "detail": "Francisco Hernández de Córdoba leads the first Spanish expedition to the Yucatan Peninsula, encountering the sophisticated Maya cities of Campeche and Champotón. The Maya successfully resist — Córdoba is badly wounded and dies shortly after returning to Cuba. His reports of rich, densely populated cities spark further interest in the mainland. The expedition discovers the first evidence of advanced civilization in the Americas, fueling the ambitions that lead to Cortés's later conquest.",
+        "sources": [
+          {
+            "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)",
+            "tier": 1
+          },
+          {
+            "name": "Robert Carmack, The Legacy of Mesoamerica (2007)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "grijalva-yucatan",
+        "year": "1518",
+        "title": "Grijalva Explores Gulf of Mexico Coast",
+        "type": "conquest",
+        "detail": "Juan de Grijalva leads a follow-up expedition along the Yucatan and Gulf Coast of Mexico, trading for gold and hearing of the vast Aztec empire in the interior. He explores from the Yucatan north to the Pánuco River, establishing contact with Aztec tributary peoples, who send word of the strangers to Tenochtitlan. Grijalva returns to Cuba with significant gold but is criticized by Governor Velázquez for not establishing a settlement. His reports convince Velázquez to authorize a full conquest expedition.",
+        "sources": [
+          {
+            "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)",
+            "tier": 1
+          },
+          {
+            "name": "Hugh Thomas, Conquest: Montezuma, Cortés and the Fall of Old Mexico (1993)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "smallpox-caribbean",
+        "year": "1518",
+        "title": "Smallpox Epidemic Reaches the Caribbean",
+        "type": "colonization",
+        "detail": "Smallpox arrives in Hispaniola in 1518–1519, killing perhaps one-third of the remaining indigenous population within months. This is the first recorded smallpox epidemic in the Americas. The disease will reach Mexico in 1520 with the Spanish expedition of Pánfilo de Narváez, months after Cortés first entered Tenochtitlan in November 1519, killing the emperor Cuitlahuac and up to half of Tenochtitlan's population. The role of epidemic disease in facilitating the conquest cannot be overstated.",
+        "sources": [
+          {
+            "name": "Bartolomé de las Casas, Historia de las Indias (c.1530–61)",
+            "tier": 1
+          },
+          {
+            "name": "Alfred Crosby, The Columbian Exchange (1972)",
+            "tier": 2
+          },
+          {
+            "name": "Robert McCaa, University of Minnesota, Spanish and Nahuatl Views on Smallpox",
+            "tier": 3,
+            "url": "https://users.pop.umn.edu/~rmccaa/vircatas/vir6.htm"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
       }
     ]
   },
@@ -401,8 +483,14 @@
         "type": "conquest",
         "detail": "Hernán Cortés departs Cuba with 11 ships, approximately 530 soldiers, 16 horses, and 14 cannon despite Governor Diego Velázquez revoking his commission at the last moment. Cortés sails anyway, an act of insubordination that forces him to succeed or face execution. He stops at Cozumel, rescuing shipwrecked Spaniard Jerónimo de Aguilar, who speaks Maya and becomes a vital interpreter. At Tabasco he defeats the Maya in battle and receives 20 enslaved women, including Malintzin (La Malinche), who speaks both Nahuatl and Maya.",
         "sources": [
-          { "name": "Hernán Cortés, Second Letter to Emperor Charles V (October 1520)", "tier": 1 },
-          { "name": "Hugh Thomas, Conquest (1993)", "tier": 2 }
+          {
+            "name": "Hernán Cortés, Second Letter to Emperor Charles V (October 1520)",
+            "tier": 1
+          },
+          {
+            "name": "Hugh Thomas, Conquest (1993)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -413,8 +501,14 @@
         "type": "colonization",
         "detail": "Cortés establishes the settlement of Villa Rica de la Vera Cruz on the Gulf Coast and then maneuvers the colonists to elect him as their own captain-general, bypassing Velázquez and appealing directly to the Spanish crown. He sends a ship to Spain with treasure and his first letter justifying his actions. He also receives Aztec ambassadors bearing magnificent gifts from Moctezuma II — including a replica of the sun in gold and the moon in silver — who attempt to dissuade him from traveling inland.",
         "sources": [
-          { "name": "Hernán Cortés, First Letter to Emperor Charles V (1519)", "tier": 1 },
-          { "name": "Hugh Thomas, Conquest (1993)", "tier": 2 }
+          {
+            "name": "Hernán Cortés, First Letter to Emperor Charles V (1519)",
+            "tier": 1
+          },
+          {
+            "name": "Hugh Thomas, Conquest (1993)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -425,8 +519,14 @@
         "type": "conquest",
         "detail": "To prevent faint-hearted soldiers from sailing back to Cuba, Cortés orders most of his ships beached and stripped of equipment, effectively scuttled. This dramatic act commits the entire force to the march inland with no possibility of withdrawal. It becomes one of history's most famous acts of leadership through audacity. Cortés has approximately 500 men, 16 horses, and 14 cannon as he begins the march toward Tenochtitlan through unknown terrain.",
         "sources": [
-          { "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)", "tier": 1 },
-          { "name": "Matthew Restall, When Montezuma Met Cortés (2018)", "tier": 2 }
+          {
+            "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)",
+            "tier": 1
+          },
+          {
+            "name": "Matthew Restall, When Montezuma Met Cortés (2018)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -437,8 +537,14 @@
         "type": "diplomatic",
         "detail": "After initial battles against the Tlaxcalans, Cortés negotiates an alliance with the Tlaxcalan confederation — bitter enemies of the Aztec empire who resented years of tribute and sacrificial tribute demands. The Tlaxcalans provide tens of thousands of warriors who become the backbone of Cortés's military force. Without Tlaxcalan and other indigenous allies, the Spanish conquest would have been impossible. This alliance reflects the fragmented political landscape of Mesoamerica rather than simple military superiority.",
         "sources": [
-          { "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)", "tier": 1 },
-          { "name": "Ross Hassig, Mexico and the Spanish Conquest (1994)", "tier": 2 }
+          {
+            "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)",
+            "tier": 1
+          },
+          {
+            "name": "Ross Hassig, Mexico and the Spanish Conquest (1994)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -449,8 +555,14 @@
         "type": "battle",
         "detail": "Warned by Malintzin of a supposed Aztec plot to ambush the Spanish at Cholula (the second-largest city in Mexico and a major religious center), Cortés orders a pre-emptive massacre of the city's nobility and warriors gathered in the main plaza. Spanish and Tlaxcalan forces kill an estimated 3,000–6,000 unarmed Cholulans in hours. Whether the conspiracy was real or fabricated is debated by historians. The massacre terrorizes the Aztec empire and sends a message about Spanish ruthlessness.",
         "sources": [
-          { "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)", "tier": 1 },
-          { "name": "Camilla Townsend, Fifth Sun: A New History of the Aztecs (2019)", "tier": 2 }
+          {
+            "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)",
+            "tier": 1
+          },
+          {
+            "name": "Camilla Townsend, Fifth Sun: A New History of the Aztecs (2019)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -461,8 +573,14 @@
         "type": "diplomatic",
         "detail": "Cortés enters Tenochtitlan across the great causeway. Moctezuma II comes out to meet him in an elaborate procession, carried in a litter and covered with a canopy of feathers and gold. The city dazzles the Spaniards — Bernal Díaz writes it seemed like an enchantment. Within a week, Cortés has seized Moctezuma as a hostage, using the ruler to govern the empire from captivity — a bold gamble that temporarily paralyzes Aztec resistance. What Moctezuma thought and intended remains deeply contested by scholars.",
         "sources": [
-          { "name": "Hernán Cortés, Second Letter to Emperor Charles V (October 1520)", "tier": 1 },
-          { "name": "Matthew Restall, When Montezuma Met Cortés (2018)", "tier": 2 }
+          {
+            "name": "Hernán Cortés, Second Letter to Emperor Charles V (October 1520)",
+            "tier": 1
+          },
+          {
+            "name": "Matthew Restall, When Montezuma Met Cortés (2018)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -473,9 +591,19 @@
         "type": "battle",
         "detail": "While Cortés is away fighting Pánfilo de Narváez, Pedro de Alvarado panics at or deliberately attacks the Toxcatl festival, massacring hundreds of unarmed Aztec nobles, priests, and warriors gathered in the Templo Mayor precinct. The attack ignites a general uprising. Cortés rushes back, arriving on June 24, 1520, to find the Spanish trapped in their palace and the entire city in revolt. Moctezuma, still alive, is brought out to calm his people and dies a few days later, in late June; who killed him is still debated. The massacre is a critical turning point — after it, peaceful coexistence becomes impossible.",
         "sources": [
-          { "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)", "tier": 1 },
-          { "name": "Inga Clendinnen, Aztecs (1991)", "tier": 2 },
-          {"name": "EBSCO Research Starters, Montezuma II", "tier": 3, "url": "https://www.ebsco.com/research-starters/history/montezuma-ii"}
+          {
+            "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)",
+            "tier": 1
+          },
+          {
+            "name": "Inga Clendinnen, Aztecs (1991)",
+            "tier": 2
+          },
+          {
+            "name": "EBSCO Research Starters, Montezuma II",
+            "tier": 3,
+            "url": "https://www.ebsco.com/research-starters/history/montezuma-ii"
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -486,8 +614,14 @@
         "type": "battle",
         "detail": "Attempting to escape Tenochtitlan under cover of night, Cortés's force is discovered and attacked on the causeways across Lake Texcoco. In the running battle, the Spanish and their allies suffer catastrophic losses: over 450 Spanish soldiers and thousands of Tlaxcalan allies killed, most of the artillery and horses lost, and nearly all the seized Aztec treasure dropped in the lake as the soldiers tried to flee. Cortés is said to have wept under a tree at dawn — the famous 'sad night.' It is the worst Spanish defeat of the conquest.",
         "sources": [
-          { "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)", "tier": 1 },
-          { "name": "Hugh Thomas, Conquest (1993)", "tier": 2 }
+          {
+            "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)",
+            "tier": 1
+          },
+          {
+            "name": "Hugh Thomas, Conquest (1993)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -498,8 +632,14 @@
         "type": "battle",
         "detail": "Pursuing the battered Spanish force through the Valley of Mexico, a massive Aztec army intercepts Cortés at Otumba plain. Exhausted, wounded, and hugely outnumbered, the Spanish are on the verge of defeat when Cortés leads a cavalry charge directly at the Aztec commander and kills him, seizing the feathered royal standard. The Aztec army, following military custom, stops fighting when the commander falls. The Spanish escape to Tlaxcala, regroup, and begin planning the conquest of Tenochtitlan.",
         "sources": [
-          { "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)", "tier": 1 },
-          { "name": "Ross Hassig, Mexico and the Spanish Conquest (1994)", "tier": 2 }
+          {
+            "name": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España (c.1568)",
+            "tier": 1
+          },
+          {
+            "name": "Ross Hassig, Mexico and the Spanish Conquest (1994)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -510,10 +650,46 @@
         "type": "colonization",
         "detail": "Smallpox, introduced to New Spain by a member of Narváez's expedition, sweeps through Tenochtitlan during the Aztec resistance. Emperor Cuitlahuac, who had organized the expulsion of the Spanish, dies of smallpox after only 80 days in power. Estimates suggest 25–50% of the city's population died. The epidemic disrupts command structures, destroys the will to resist, and kills experienced warriors. The pandemic is the most important single factor enabling the final Spanish conquest.",
         "sources": [
-          { "name": "Florentine Codex (Sahagún, c.1577), Book 12", "tier": 1 },
-          { "name": "Alfred Crosby, The Columbian Exchange (1972)", "tier": 2 }
+          {
+            "name": "Florentine Codex (Sahagún, c.1577), Book 12",
+            "tier": 1
+          },
+          {
+            "name": "Alfred Crosby, The Columbian Exchange (1972)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "las-casas-cumana-colony",
+        "year": "1520",
+        "title": "Las Casas's Peaceful Colony at Cumaná — An Experiment That Failed",
+        "type": "colonization",
+        "detail": "Having been converted to a champion of indigenous rights after witnessing the destruction of Hispaniola, Bartolomé de las Casas persuaded the Spanish court to let him attempt a model colony on the Venezuelan coast at Cumaná in 1520, to be populated by peasant farmers rather than soldiers. The experiment was designed to prove that peaceful Christian settlement was possible without conquest violence. It failed catastrophically: slave raiders from Hispaniola attacked and enslaved local indigenous people; the infuriated indigenous population retaliated in 1521, burning the settlement and driving the colonists out. Las Casas, devastated by the failure, entered a Dominican friary in Hispaniola and spent several years in contemplation. The experience radicalized him further — he concluded that only complete prohibition of the encomienda system could save indigenous people. He emerged to write the Brevísima relación and debate at Valladolid. His failed colony became a cautionary tale about the impossibility of humane colonialism within an inherently exploitative system.",
+        "sources": [
+          {
+            "name": "Bartolomé de las Casas, Historia de las Indias, Book III (c.1530–61)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_de_las_Casas",
+            "pole": "western"
+          },
+          {
+            "name": "Lawrence Clayton, Bartolomé de las Casas: A Biography (2012)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_de_las_Casas",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_de_las_Casas",
+            "caption": "Las Casas's failed peaceful colony at Cumaná (1520–21) preceded his most influential advocacy work",
+            "source": "Wikipedia"
+          }
+        ],
+        "lastUpdated": "2026-05-19T14:35:00Z"
       },
       {
         "id": "siege-tenochtitlan",
@@ -522,8 +698,14 @@
         "type": "battle",
         "detail": "Cortés launches his reconquest with a fleet of 13 brigantines built in Tlaxcala, carried overland, and launched on Lake Texcoco. He is supported by 200,000+ indigenous allies, primarily Tlaxcalans. Cuauhtémoc, the new Aztec emperor, organizes a tenacious defense. The Spanish systematically demolish buildings and fill canals as they advance street by street. Starvation, disease, and water shortages ravage the defenders. The siege and urban warfare last 75 days, one of the bloodiest battles in pre-modern history.",
         "sources": [
-          { "name": "Hernán Cortés, Third Letter to Emperor Charles V (May 1522)", "tier": 1 },
-          { "name": "Hugh Thomas, Conquest (1993)", "tier": 2 }
+          {
+            "name": "Hernán Cortés, Third Letter to Emperor Charles V (May 1522)",
+            "tier": 1
+          },
+          {
+            "name": "Hugh Thomas, Conquest (1993)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -534,141 +716,14 @@
         "type": "conquest",
         "detail": "On August 13, 1521, Emperor Cuauhtémoc attempts to escape by boat and is captured. He surrenders formally, ending 75 days of siege and the Aztec empire. The city lies in ruins — Cortés writes that there is not a house standing. Bernal Díaz says the bodies were so many that soldiers had to walk over them. The population of Tenochtitlan, perhaps 300,000 before the siege, is reduced to a fraction. Mexico City is built on the ruins. The conquest of New Spain is complete.",
         "sources": [
-          { "name": "Hernán Cortés, Third Letter to Emperor Charles V (May 1522)", "tier": 1 },
-          { "name": "Florentine Codex (Sahagún, c.1577), Book 12", "tier": 1 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      }
-    ]
-  },
-  {
-    "era": "Conquest of the Inca Empire (1531–1572)",
-    "events": [
-      {
-        "id": "pizarro-departs-panama",
-        "year": "Dec 1530",
-        "title": "Pizarro Departs Panama to Conquer Peru",
-        "type": "conquest",
-        "detail": "Francisco Pizarro departs Panama in late December 1530 (some accounts say early January 1531) with only 180 men and 37 horses on his third and final expedition to Peru, after returning to Spain to obtain royal authorization (capitulación). He has intelligence that the Inca empire is in the midst of a devastating civil war between half-brothers Huascar and Atahualpa over succession after the death of Huayna Capac (who reportedly died of smallpox, c.1527). The timing is crucial — Pizarro will exploit Inca political fragmentation as Cortés exploited anti-Aztec resentment.",
-        "sources": [
-          { "name": "Pedro de Cieza de León, Chronicle of Peru (1553)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 },
-          {"name": "Catholic Encyclopedia, Francisco Pizarro", "tier": 3, "url": "https://www.newadvent.org/cathen/12140a.htm"}
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "inca-civil-war",
-        "year": "1529",
-        "title": "Inca Civil War Weakens the Empire",
-        "type": "conquest",
-        "detail": "Following the death of Sapa Inca Huayna Capac (c.1527–1528), possibly from smallpox, his empire is divided between his sons Huascar (ruling Cusco) and Atahualpa (controlling Quito and the northern armies). The ensuing civil war lasts approximately five years and kills hundreds of thousands. When Atahualpa finally defeats and captures Huascar in 1532, his armies are fresh from victory but the empire is politically fractured. Pizarro arrives in this aftermath — at the most vulnerable moment in Tawantinsuyu's history.",
-        "sources": [
-          { "name": "Felipe Guaman Poma de Ayala, Nueva corónica y buen gobierno (c.1615)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "cajamarca-ambush",
-        "year": "Nov 16, 1532",
-        "title": "Battle/Massacre of Cajamarca — Atahualpa Captured",
-        "type": "battle",
-        "detail": "Pizarro's 168 men ambush the entourage of Atahualpa at Cajamarca plaza. Friar Valverde presents the 'Requirement' (Requerimiento) — a legal document ordering the Inca to submit to Spain and Christianity — then throws it aside when Atahualpa drops it. The Spanish fire cannon and cavalry charge the unarmed procession of 5,000–8,000 court attendants. In less than two hours, thousands of Inca are killed, Atahualpa is captured, and not a single Spaniard dies. It is the pivotal moment of South American conquest.",
-        "sources": [
-          { "name": "Pedro Pizarro, Relation of the Discovery and Conquest of the Kingdoms of Peru (1571)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "atahualpa-ransom",
-        "year": "1532",
-        "title": "Atahualpa Offers Ransom of a Room Full of Gold",
-        "type": "diplomatic",
-        "detail": "Imprisoned Atahualpa offers to fill the large room of his captivity once with gold and twice with silver in exchange for his freedom — a ransom of perhaps 13,000 pounds of gold and 26,000 pounds of silver, the largest ransom in history. Inca subjects from across the empire bring the precious metals. Pizarro melts down priceless Inca artwork and artifacts to be smelted into gold bars, destroying irreplaceable objects of art and religion. Despite receiving the full ransom, Pizarro has Atahualpa tried and executed.",
-        "sources": [
-          { "name": "Francisco de Jerez, Verdadera relación de la conquista del Perú (1534)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "atahualpa-executed",
-        "year": "1533",
-        "title": "Execution of Atahualpa Despite Ransom Payment",
-        "type": "conquest",
-        "detail": "Pizarro has Atahualpa tried on charges of polygamy, idolatry, fratricide (for ordering Huascar killed), and plotting against the Spanish. Convicted and sentenced to death, he is garrotted rather than burned after agreeing to accept baptism at the last moment (burning was reserved for heretics; Christians could be strangled). Atahualpa had learned to play chess and to read from guards during captivity. The date is given in two ways: the Peruvian daily El Peruano and other accounts say July 26, 1533, while History.com and some older works say August 29. His execution was explicitly condemned by Emperor Charles V as illegal and unjust, but the deed was done.",
-        "sources": [
-          { "name": "Francisco de Xerez, True Account of the Conquest of New Spain (1534)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 },
-          {"name": "El Peruano, El juicio a Atahualpa", "tier": 3, "url": "https://elperuano.pe/noticia/85851-el-juicio-a-atahualpa"},
-          {"name": "History.com, Pizarro executes last Inca emperor", "tier": 3, "url": "https://www.history.com/this-day-in-history/pizarro-executes-last-inca-emperor"}
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "lima-founded",
-        "year": "Jan 18, 1535",
-        "title": "Pizarro Founds Lima as Capital of Peru",
-        "type": "colonization",
-        "detail": "Francisco Pizarro founds Ciudad de los Reyes (City of Kings) — later known as Lima — on the Peruvian coast near the Rimac River. He chooses the coast over the high-altitude Inca capital of Cusco for logistical access to Spain via sea. Lima becomes the administrative capital of the Viceroyalty of Peru and one of the most important cities in the Spanish colonial world. Cusco remains a center of Inca culture and periodic resistance.",
-        "sources": [
-          { "name": "Pedro de Cieza de León, Chronicle of Peru (1553)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "almagro-chile-expedition",
-        "year": "1535",
-        "title": "Almagro's Chile Expedition — Catastrophic Crossing of the Andes",
-        "type": "conquest",
-        "detail": "Frustrated that Francisco Pizarro kept the best lands and titles for himself and his brothers, Diego de Almagro led an expedition of approximately 570 Spaniards and 15,000 Peruvian indigenous allies south from Cusco in 1535 in search of a second Peru in Chile. The expedition crossed the Andes via the Atacama Desert in brutal winter conditions — soldiers froze to death, horses died by the hundreds, and an estimated 10,000 indigenous auxiliaries perished from exposure. The survivors reached central Chile but found no great civilization and no significant gold. The dispirited force returned to Cusco in 1536 having achieved nothing of commercial value and having inflicted catastrophic losses on the Andean peoples conscripted to carry supplies. The failure intensified the bitter rivalry between Almagro and Pizarro that led to the first civil war among Spanish colonists in the Americas. In 1538, Pizarro's brothers captured Almagro at the Battle of Las Salinas and had him strangled; in retaliation, the followers of Almagro's mestizo son, also named Diego, assassinated Pizarro in 1541.",
-        "sources": [
-          { "name": "Pedro de Cieza de León, Chronicle of Peru, Part II (1553)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Pedro_Cieza_de_Le%C3%B3n", "pole": "western" },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 4, "url": "https://en.wikipedia.org/wiki/John_Hemming_(historian)", "pole": "western" },
-          {"name": "Catholic Encyclopedia, Diego de Almagro", "tier": 3, "url": "https://www.newadvent.org/cathen/01326e.htm"}
-        ],
-        "media": [
-          { "type": "article", "url": "https://en.wikipedia.org/wiki/Diego_de_Almagro", "caption": "Diego de Almagro's failed Chile expedition (1535–36) — the first major Spanish failure in South America", "source": "Wikipedia" }
-        ],
-        "lastUpdated": "2026-04-19T12:00:00Z"
-      },
-      {
-        "id": "manco-inca-rebellion",
-        "year": "1536",
-        "title": "Manco Inca Leads Great Rebellion — Siege of Cusco",
-        "type": "resistance",
-        "detail": "Manco Inca, installed by the Spanish as a puppet emperor, escapes captivity and raises a vast army estimated at 100,000–200,000 warriors, laying siege to Cusco for 10 months. A separate Inca force attacks and nearly destroys Lima. The rebellion comes close to destroying the entire Spanish enterprise in South America. Manco's general Quizo Yupanki defeats several Spanish relief expeditions before being killed. Despite initial successes, the rebellion fails due to Spanish cavalry, native allies, and reinforcements from Panama.",
-        "sources": [
-          { "name": "Diego de Almagro / various Spanish accounts (1536)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "vilcabamba-state",
-        "year": "1537",
-        "title": "Vilcabamba — Last Independent Inca State Founded",
-        "type": "resistance",
-        "detail": "After the failure of the great siege, Manco Inca retreats to the remote jungle region of Vilcabamba in the Andes, establishing an independent Inca state that resists Spanish conquest for 35 years. Four successive Sapa Incas rule Vilcabamba: Manco Inca (until assassinated 1544), Sayri Tupac, Titu Cusi Yupanqui, who negotiates a partial peace and allows missionary entry, and Tupac Amaru, the last, who rules from 1571 until his capture in 1572. Vilcabamba becomes a symbol of indigenous resistance and sovereignty.",
-        "sources": [
-          { "name": "Titu Cusi Yupanqui, Account of the Conquest of Peru (1570)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 },
-          {"name": "Encyclopedia.com, Vilcabamba", "tier": 3, "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/vilcabamba"}
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "tupac-amaru-executed",
-        "year": "Sep 24, 1572",
-        "title": "Tupac Amaru I Executed — End of Inca Resistance",
-        "type": "conquest",
-        "detail": "Viceroy Francisco de Toledo invades Vilcabamba with a large force, capturing the last Sapa Inca, Tupac Amaru I. Despite pleas from church authorities and Lima's city council for mercy, Toledo orders Tupac Amaru publicly beheaded in Cusco's main plaza before a crowd of thousands of indigenous people. Many Inca nobles weep. His execution ends the independent Inca state but fails to end indigenous political consciousness — Tupac Amaru becomes a martyr, and his name is taken by the 18th-century rebel José Gabriel Condorcanqui.",
-        "sources": [
-          { "name": "Pedro Sarmiento de Gamboa, History of the Incas (1572)", "tier": 1 },
-          { "name": "John Hemming, The Conquest of the Incas (1970)", "tier": 2 }
+          {
+            "name": "Hernán Cortés, Third Letter to Emperor Charles V (May 1522)",
+            "tier": 1
+          },
+          {
+            "name": "Florentine Codex (Sahagún, c.1577), Book 12",
+            "tier": 1
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       }
@@ -684,8 +739,14 @@
         "type": "conquest",
         "detail": "Pedro de Alvarado invades Guatemala with approximately 400 Spanish soldiers and several thousand Nahua allies. Over three years he conquers the Kaqchikel, Quiché, and Tzutujil Maya through brutal campaigns. Alvarado's own letters describe massacres and burning of towns. He founds the city of Santiago de Guatemala (1524). The Kaqchikel initially ally with Alvarado but then rebel in 1524 when he demands tribute. His conquest of Central America extends Spanish control to the Pacific coast.",
         "sources": [
-          { "name": "Pedro de Alvarado, Cartas de relación (1524)", "tier": 1 },
-          { "name": "Robert Carmack, The Legacy of Mesoamerica (2007)", "tier": 2 }
+          {
+            "name": "Pedro de Alvarado, Cartas de relación (1524)",
+            "tier": 1
+          },
+          {
+            "name": "Robert Carmack, The Legacy of Mesoamerica (2007)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -696,8 +757,14 @@
         "type": "conquest",
         "detail": "The Yucatan peninsula is the most protracted Spanish conquest in Mesoamerica. Francisco de Montejo and his son fail in two expeditions before finally establishing control. The Maya, organized in multiple independent polities, resist ferociously for nearly two decades. The final battle at Mérida (1542) and pacification of the peninsula extend into the 1540s. The last independent Maya state — Tayasal (Petén Itza) — will not fall until 1697, making the Yucatan conquest the most extended military campaign of the era.",
         "sources": [
-          { "name": "Diego de Landa, Relación de las cosas de Yucatán (c.1566)", "tier": 1 },
-          { "name": "Grant Jones, The Conquest of the Last Maya Kingdom (1998)", "tier": 2 }
+          {
+            "name": "Diego de Landa, Relación de las cosas de Yucatán (c.1566)",
+            "tier": 1
+          },
+          {
+            "name": "Grant Jones, The Conquest of the Last Maya Kingdom (1998)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -708,8 +775,14 @@
         "type": "conquest",
         "detail": "Hernando de Soto leads 600 soldiers on a devastating four-year expedition through the American Southeast — from Florida through the Carolinas, Tennessee, Alabama, and Arkansas — becoming the first European to cross the Mississippi River (1541). His force plunders indigenous towns, enslaves thousands, and leaves disease that kills 75–90% of some Southeastern peoples. De Soto dies of fever on the Mississippi banks (1542) and is buried in the river to conceal his death from indigenous people who believed the Spanish immortal.",
         "sources": [
-          { "name": "Garcilaso de la Vega, La Florida (1605)", "tier": 1 },
-          { "name": "Charles Hudson, Knights of Spain, Warriors of the Sun (1997)", "tier": 2 }
+          {
+            "name": "Garcilaso de la Vega, La Florida (1605)",
+            "tier": 1
+          },
+          {
+            "name": "Charles Hudson, Knights of Spain, Warriors of the Sun (1997)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -720,20 +793,14 @@
         "type": "conquest",
         "detail": "Francisco Vásquez de Coronado leads 300 Spanish soldiers and 1,000 indigenous allies north from Mexico, reaching the Pueblo communities of New Mexico, the Grand Canyon, Kansas, and possibly Nebraska in search of the mythical Seven Cities of Gold (Cíbola). Finding only pueblos instead of gold, he returns to Mexico in 1542 having found nothing of commercial value. His expedition devastates Pueblo towns, but provides the first European descriptions of the Great Plains and Pueblo civilization.",
         "sources": [
-          { "name": "Pedro de Castañeda, Narrative of the Coronado Expedition (c.1565)", "tier": 1 },
-          { "name": "Richard Flint, Great Cruelties Have Been Reported (2002)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "potosi-silver-mines",
-        "year": "Apr 1545",
-        "title": "Silver Mines of Potosí Discovered",
-        "type": "colonization",
-        "detail": "An indigenous man named Diego Huallpa discovers the rich silver deposits of Cerro Rico ('Rich Mountain') at Potosí, in present-day Bolivia, at 4,100 meters altitude. The mines produce an estimated 45,000 tons of silver between 1545 and 1800 — financing the Spanish empire, fueling world trade, and destroying the lives of an estimated 8 million mita (forced labor) workers over three centuries. Potosí becomes the largest city in the Americas by 1650, with 160,000 inhabitants. The Spanish phrase 'vale un Potosí' (worth a Potosí) enters the language as a measure of immense wealth.",
-        "sources": [
-          { "name": "Archivo General de Indias, Potosí mine records (1545 onwards)", "tier": 1 },
-          { "name": "Kris Lane, Potosí: The Silver City That Changed the World (2019)", "tier": 2 }
+          {
+            "name": "Pedro de Castañeda, Narrative of the Coronado Expedition (c.1565)",
+            "tier": 1
+          },
+          {
+            "name": "Richard Flint, Great Cruelties Have Been Reported (2002)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -744,20 +811,14 @@
         "type": "colonization",
         "detail": "Pedro de Valdivia founds the city of Santiago del Nuevo Extremo (present-day Santiago) in the Mapocho Valley, beginning the Spanish conquest of Chile. He faces immediate resistance from the Mapuche (Araucanians) who attack and burn the city within months. Valdivia leads repeated campaigns south of the Biobío River, penetrating Mapuche territory. He is eventually captured by the Mapuche leader Lautaro during the Battle of Tucapel (December 25, 1553) and executed — according to tradition by having molten gold poured down his throat.",
         "sources": [
-          { "name": "Pedro de Valdivia, Cartas de Relación (1545–52)", "tier": 1 },
-          { "name": "Eugene Korth, Spanish Policy in Colonial Chile (1968)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "mapuche-battle-tucapel",
-        "year": "Dec 25, 1553",
-        "title": "Battle of Tucapel — Mapuche Kill Valdivia",
-        "type": "resistance",
-        "detail": "Mapuche forces under the military genius Lautaro, who had served Valdivia as a groom and learned Spanish tactics and cavalry weaknesses, ambush and destroy Valdivia's force at Fort Tucapel on Christmas Day. Valdivia is captured and executed. Lautaro launches a general Mapuche uprising that nearly expels the Spanish from Chile entirely. He is killed in 1557 but the Araucanian War becomes one of the longest and most costly armed conflicts of colonial America, continuing for over 200 years. The Mapuche remain undefeated until the 1880s.",
-        "sources": [
-          { "name": "Alonso de Ercilla, La Araucana (1569, 1578, 1589)", "tier": 1 },
-          { "name": "José Bengoa, Historia del Pueblo Mapuche (2000)", "tier": 2 }
+          {
+            "name": "Pedro de Valdivia, Cartas de Relación (1545–52)",
+            "tier": 1
+          },
+          {
+            "name": "Eugene Korth, Spanish Policy in Colonial Chile (1968)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -768,30 +829,274 @@
         "type": "conquest",
         "detail": "Francisco de Orellana, separated from Gonzalo Pizarro's expedition in search of El Dorado, becomes the first European to navigate the entire Amazon River from the Andes to the Atlantic Ocean (1541–42). He describes large, densely populated cities and rich agricultural systems along the Amazon — later dismissed by Europeans as fantasy, but recently confirmed by archaeologists as accurate. His encounter with female warriors gives the river its name. He dies attempting a second Amazon expedition in 1546.",
         "sources": [
-          { "name": "Gaspar de Carvajal, Account of the Recent Discovery of the Famous Grand River (1542)", "tier": 1 },
-          { "name": "John Hemming, The Search for El Dorado (1978)", "tier": 2 }
+          {
+            "name": "Gaspar de Carvajal, Account of the Recent Discovery of the Famous Grand River (1542)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Search for El Dorado (1978)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "las-casas-cumana-colony",
-        "year": "1520",
-        "title": "Las Casas's Peaceful Colony at Cumaná — An Experiment That Failed",
+        "id": "potosi-silver-mines",
+        "year": "Apr 1545",
+        "title": "Silver Mines of Potosí Discovered",
         "type": "colonization",
-        "detail": "Having been converted to a champion of indigenous rights after witnessing the destruction of Hispaniola, Bartolomé de las Casas persuaded the Spanish court to let him attempt a model colony on the Venezuelan coast at Cumaná in 1520, to be populated by peasant farmers rather than soldiers. The experiment was designed to prove that peaceful Christian settlement was possible without conquest violence. It failed catastrophically: slave raiders from Hispaniola attacked and enslaved local indigenous people; the infuriated indigenous population retaliated in 1521, burning the settlement and driving the colonists out. Las Casas, devastated by the failure, entered a Dominican friary in Hispaniola and spent several years in contemplation. The experience radicalized him further — he concluded that only complete prohibition of the encomienda system could save indigenous people. He emerged to write the Brevísima relación and debate at Valladolid. His failed colony became a cautionary tale about the impossibility of humane colonialism within an inherently exploitative system.",
+        "detail": "An indigenous man named Diego Huallpa discovers the rich silver deposits of Cerro Rico ('Rich Mountain') at Potosí, in present-day Bolivia, at 4,100 meters altitude. The mines produce an estimated 45,000 tons of silver between 1545 and 1800 — financing the Spanish empire, fueling world trade, and destroying the lives of an estimated 8 million mita (forced labor) workers over three centuries. Potosí becomes the largest city in the Americas by 1650, with 160,000 inhabitants. The Spanish phrase 'vale un Potosí' (worth a Potosí) enters the language as a measure of immense wealth.",
         "sources": [
-          { "name": "Bartolomé de las Casas, Historia de las Indias, Book III (c.1530–61)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_de_las_Casas", "pole": "western" },
-          { "name": "Lawrence Clayton, Bartolomé de las Casas: A Biography (2012)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_de_las_Casas", "pole": "western" }
+          {
+            "name": "Archivo General de Indias, Potosí mine records (1545 onwards)",
+            "tier": 1
+          },
+          {
+            "name": "Kris Lane, Potosí: The Silver City That Changed the World (2019)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "mapuche-battle-tucapel",
+        "year": "Dec 25, 1553",
+        "title": "Battle of Tucapel — Mapuche Kill Valdivia",
+        "type": "resistance",
+        "detail": "Mapuche forces under the military genius Lautaro, who had served Valdivia as a groom and learned Spanish tactics and cavalry weaknesses, ambush and destroy Valdivia's force at Fort Tucapel on Christmas Day. Valdivia is captured and executed. Lautaro launches a general Mapuche uprising that nearly expels the Spanish from Chile entirely. He is killed in 1557 but the Araucanian War becomes one of the longest and most costly armed conflicts of colonial America, continuing for over 200 years. The Mapuche remain undefeated until the 1880s.",
+        "sources": [
+          {
+            "name": "Alonso de Ercilla, La Araucana (1569, 1578, 1589)",
+            "tier": 1
+          },
+          {
+            "name": "José Bengoa, Historia del Pueblo Mapuche (2000)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "era": "Conquest of the Inca Empire (1529–1572)",
+    "events": [
+      {
+        "id": "cajamarca-ambush",
+        "year": "Nov 16, 1532",
+        "title": "Battle/Massacre of Cajamarca — Atahualpa Captured",
+        "type": "battle",
+        "detail": "Pizarro's 168 men ambush the entourage of Atahualpa at Cajamarca plaza. Friar Valverde presents the 'Requirement' (Requerimiento) — a legal document ordering the Inca to submit to Spain and Christianity — then throws it aside when Atahualpa drops it. The Spanish fire cannon and cavalry charge the unarmed procession of 5,000–8,000 court attendants. In less than two hours, thousands of Inca are killed, Atahualpa is captured, and not a single Spaniard dies. It is the pivotal moment of South American conquest.",
+        "sources": [
+          {
+            "name": "Pedro Pizarro, Relation of the Discovery and Conquest of the Kingdoms of Peru (1571)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "atahualpa-ransom",
+        "year": "1532",
+        "title": "Atahualpa Offers Ransom of a Room Full of Gold",
+        "type": "diplomatic",
+        "detail": "Imprisoned Atahualpa offers to fill the large room of his captivity once with gold and twice with silver in exchange for his freedom — a ransom of perhaps 13,000 pounds of gold and 26,000 pounds of silver, the largest ransom in history. Inca subjects from across the empire bring the precious metals. Pizarro melts down priceless Inca artwork and artifacts to be smelted into gold bars, destroying irreplaceable objects of art and religion. Despite receiving the full ransom, Pizarro has Atahualpa tried and executed.",
+        "sources": [
+          {
+            "name": "Francisco de Jerez, Verdadera relación de la conquista del Perú (1534)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "atahualpa-executed",
+        "year": "1533",
+        "title": "Execution of Atahualpa Despite Ransom Payment",
+        "type": "conquest",
+        "detail": "Pizarro has Atahualpa tried on charges of polygamy, idolatry, fratricide (for ordering Huascar killed), and plotting against the Spanish. Convicted and sentenced to death, he is garrotted rather than burned after agreeing to accept baptism at the last moment (burning was reserved for heretics; Christians could be strangled). Atahualpa had learned to play chess and to read from guards during captivity. The date is given in two ways: the Peruvian daily El Peruano and other accounts say July 26, 1533, while History.com and some older works say August 29. His execution was explicitly condemned by Emperor Charles V as illegal and unjust, but the deed was done.",
+        "sources": [
+          {
+            "name": "Francisco de Xerez, True Account of the Conquest of New Spain (1534)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          },
+          {
+            "name": "El Peruano, El juicio a Atahualpa",
+            "tier": 3,
+            "url": "https://elperuano.pe/noticia/85851-el-juicio-a-atahualpa"
+          },
+          {
+            "name": "History.com, Pizarro executes last Inca emperor",
+            "tier": 3,
+            "url": "https://www.history.com/this-day-in-history/pizarro-executes-last-inca-emperor"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "lima-founded",
+        "year": "Jan 18, 1535",
+        "title": "Pizarro Founds Lima as Capital of Peru",
+        "type": "colonization",
+        "detail": "Francisco Pizarro founds Ciudad de los Reyes (City of Kings) — later known as Lima — on the Peruvian coast near the Rimac River. He chooses the coast over the high-altitude Inca capital of Cusco for logistical access to Spain via sea. Lima becomes the administrative capital of the Viceroyalty of Peru and one of the most important cities in the Spanish colonial world. Cusco remains a center of Inca culture and periodic resistance.",
+        "sources": [
+          {
+            "name": "Pedro de Cieza de León, Chronicle of Peru (1553)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "almagro-chile-expedition",
+        "year": "1535",
+        "title": "Almagro's Chile Expedition — Catastrophic Crossing of the Andes",
+        "type": "conquest",
+        "detail": "Frustrated that Francisco Pizarro kept the best lands and titles for himself and his brothers, Diego de Almagro led an expedition of approximately 570 Spaniards and 15,000 Peruvian indigenous allies south from Cusco in 1535 in search of a second Peru in Chile. The expedition crossed the Andes via the Atacama Desert in brutal winter conditions — soldiers froze to death, horses died by the hundreds, and an estimated 10,000 indigenous auxiliaries perished from exposure. The survivors reached central Chile but found no great civilization and no significant gold. The dispirited force returned to Cusco in 1536 having achieved nothing of commercial value and having inflicted catastrophic losses on the Andean peoples conscripted to carry supplies. The failure intensified the bitter rivalry between Almagro and Pizarro that led to the first civil war among Spanish colonists in the Americas. In 1538, Pizarro's brothers captured Almagro at the Battle of Las Salinas and had him strangled; in retaliation, the followers of Almagro's mestizo son, also named Diego, assassinated Pizarro in 1541.",
+        "sources": [
+          {
+            "name": "Pedro de Cieza de León, Chronicle of Peru, Part II (1553)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Pedro_Cieza_de_Le%C3%B3n",
+            "pole": "western"
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/John_Hemming_(historian)",
+            "pole": "western"
+          },
+          {
+            "name": "Catholic Encyclopedia, Diego de Almagro",
+            "tier": 3,
+            "url": "https://www.newadvent.org/cathen/01326e.htm"
+          }
         ],
         "media": [
           {
             "type": "article",
-            "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_de_las_Casas",
-            "caption": "Las Casas's failed peaceful colony at Cumaná (1520–21) preceded his most influential advocacy work",
+            "url": "https://en.wikipedia.org/wiki/Diego_de_Almagro",
+            "caption": "Diego de Almagro's failed Chile expedition (1535–36) — the first major Spanish failure in South America",
             "source": "Wikipedia"
           }
         ],
-        "lastUpdated": "2026-05-19T14:35:00Z"
+        "lastUpdated": "2026-04-19T12:00:00Z"
+      },
+      {
+        "id": "manco-inca-rebellion",
+        "year": "1536",
+        "title": "Manco Inca Leads Great Rebellion — Siege of Cusco",
+        "type": "resistance",
+        "detail": "Manco Inca, installed by the Spanish as a puppet emperor, escapes captivity and raises a vast army estimated at 100,000–200,000 warriors, laying siege to Cusco for 10 months. A separate Inca force attacks and nearly destroys Lima. The rebellion comes close to destroying the entire Spanish enterprise in South America. Manco's general Quizo Yupanki defeats several Spanish relief expeditions before being killed. Despite initial successes, the rebellion fails due to Spanish cavalry, native allies, and reinforcements from Panama.",
+        "sources": [
+          {
+            "name": "Diego de Almagro / various Spanish accounts (1536)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "vilcabamba-state",
+        "year": "1537",
+        "title": "Vilcabamba — Last Independent Inca State Founded",
+        "type": "resistance",
+        "detail": "After the failure of the great siege, Manco Inca retreats to the remote jungle region of Vilcabamba in the Andes, establishing an independent Inca state that resists Spanish conquest for 35 years. Four successive Sapa Incas rule Vilcabamba: Manco Inca (until assassinated 1544), Sayri Tupac, Titu Cusi Yupanqui, who negotiates a partial peace and allows missionary entry, and Tupac Amaru, the last, who rules from 1571 until his capture in 1572. Vilcabamba becomes a symbol of indigenous resistance and sovereignty.",
+        "sources": [
+          {
+            "name": "Titu Cusi Yupanqui, Account of the Conquest of Peru (1570)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          },
+          {
+            "name": "Encyclopedia.com, Vilcabamba",
+            "tier": 3,
+            "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/vilcabamba"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "tupac-amaru-executed",
+        "year": "Sep 24, 1572",
+        "title": "Tupac Amaru I Executed — End of Inca Resistance",
+        "type": "conquest",
+        "detail": "Viceroy Francisco de Toledo invades Vilcabamba with a large force, capturing the last Sapa Inca, Tupac Amaru I. Despite pleas from church authorities and Lima's city council for mercy, Toledo orders Tupac Amaru publicly beheaded in Cusco's main plaza before a crowd of thousands of indigenous people. Many Inca nobles weep. His execution ends the independent Inca state but fails to end indigenous political consciousness — Tupac Amaru becomes a martyr, and his name is taken by the 18th-century rebel José Gabriel Condorcanqui.",
+        "sources": [
+          {
+            "name": "Pedro Sarmiento de Gamboa, History of the Incas (1572)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "inca-civil-war",
+        "year": "1529",
+        "title": "Inca Civil War Weakens the Empire",
+        "type": "conquest",
+        "detail": "Following the death of Sapa Inca Huayna Capac (c.1527–1528), possibly from smallpox, his empire is divided between his sons Huascar (ruling Cusco) and Atahualpa (controlling Quito and the northern armies). The ensuing civil war lasts approximately five years and kills hundreds of thousands. When Atahualpa finally defeats and captures Huascar in 1532, his armies are fresh from victory but the empire is politically fractured. Pizarro arrives in this aftermath — at the most vulnerable moment in Tawantinsuyu's history.",
+        "sources": [
+          {
+            "name": "Felipe Guaman Poma de Ayala, Nueva corónica y buen gobierno (c.1615)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "pizarro-departs-panama",
+        "year": "Dec 1530",
+        "title": "Pizarro Departs Panama to Conquer Peru",
+        "type": "conquest",
+        "detail": "Francisco Pizarro departs Panama in late December 1530 (some accounts say early January 1531) with only 180 men and 37 horses on his third and final expedition to Peru, after returning to Spain to obtain royal authorization (capitulación). He has intelligence that the Inca empire is in the midst of a devastating civil war between half-brothers Huascar and Atahualpa over succession after the death of Huayna Capac (who reportedly died of smallpox, c.1527). The timing is crucial — Pizarro will exploit Inca political fragmentation as Cortés exploited anti-Aztec resentment.",
+        "sources": [
+          {
+            "name": "Pedro de Cieza de León, Chronicle of Peru (1553)",
+            "tier": 1
+          },
+          {
+            "name": "John Hemming, The Conquest of the Incas (1970)",
+            "tier": 2
+          },
+          {
+            "name": "Catholic Encyclopedia, Francisco Pizarro",
+            "tier": 3,
+            "url": "https://www.newadvent.org/cathen/12140a.htm"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
       }
     ]
   },
@@ -981,26 +1286,68 @@
     "era": "Indigenous Resistance and Colonial Consolidation (1511–1700)",
     "events": [
       {
+        "id": "hatuey-execution",
+        "year": "Feb 1512",
+        "title": "Hatuey Burned at Stake in Cuba — First American Martyr of Resistance",
+        "type": "resistance",
+        "detail": "Taíno chief Hatuey, who had fled Hispaniola to warn Cuba's indigenous people about the Spanish, is captured after leading guerrilla resistance in eastern Cuba for months. He is burned at the stake by Governor Diego Velázquez. At the execution, a Franciscan friar offers him last rites and asks if he wishes to go to heaven. Hatuey asks whether Spaniards go to heaven too; told yes, he refuses baptism, saying he does not want to go where such cruel people are. His execution is witnessed and recorded by a young Bartolomé de las Casas, who is transformed by it.",
+        "sources": [
+          {
+            "name": "Bartolomé de las Casas, Historia de las Indias (c.1530–61)",
+            "tier": 1
+          },
+          {
+            "name": "Matthew Restall, Seven Myths of the Spanish Conquest (2003)",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "laws-of-burgos-1512",
+        "year": "1512",
+        "title": "Laws of Burgos — First Spanish Legislation on Indigenous Rights",
+        "type": "diplomatic",
+        "detail": "In 1511, Dominican friar Antonio de Montesinos delivered a thunderous sermon at Hispaniola denouncing the brutal treatment of Taíno people: 'Are these not men? Do they not have rational souls?' In response, King Ferdinand convened a council at Burgos that produced the Leyes de Burgos (December 27, 1512) — the first European legislation governing treatment of indigenous people in the Americas. The 35 ordinances required adequate food, housing, and religious instruction for encomienda workers; limited work hours; and prohibited beating pregnant women. Despite their stated aims, the laws proved largely unenforceable in practice — encomenderos continued to work indigenous people to death, and Hispaniola's Taíno population was already near extinction. However, the Laws of Burgos represent the first formal acknowledgment that indigenous people had legal rights requiring Spanish protection, and established a precedent that Las Casas and the reformers would build on for decades.",
+        "sources": [
+          {
+            "name": "Leyes de Burgos, Royal Decree (December 27, 1512), Archivo General de Indias",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Laws_of_Burgos",
+            "pole": "western"
+          },
+          {
+            "name": "Lewis Hanke, The Spanish Struggle for Justice in the Conquest of America (1949)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Lewis_Hanke",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://en.wikipedia.org/wiki/Laws_of_Burgos",
+            "caption": "Laws of Burgos (1512) — first Spanish legislation governing indigenous rights in the Americas",
+            "source": "Wikipedia"
+          }
+        ],
+        "lastUpdated": "2026-04-19T12:00:00Z"
+      },
+      {
         "id": "chichimec-war",
         "year": "1550",
         "title": "Chichimec War — 40 Years of Frontier Resistance",
         "type": "resistance",
         "detail": "The Chichimec War in northern Mexico (1550–1590) is one of the costliest and most prolonged colonial conflicts in American history. Semi-nomadic Chichimec peoples — Zacatec, Guachichil, Guamar, and Pame — resist Spanish invasion of their territory (spurred by silver mine expansion) for four decades. Their guerrilla tactics, including ambushing silver convoys on the Camino Real, prove highly effective. Spain ultimately resolves the conflict not through military victory but through peace, offering gifts, food, and land — a colonial policy of 'peace by purchase' (paz por compra).",
         "sources": [
-          { "name": "Philip Powell, Soldiers, Indians and Silver: The Northward Advance of New Spain (1952)", "tier": 2 },
-          { "name": "Charlotte Gleghorn, Rebellion and Resistance in Colonial Mexico (2003)", "tier": 2 }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "pueblo-revolt-1680",
-        "year": "Aug 10, 1680",
-        "title": "Pueblo Revolt Drives Spanish from New Mexico",
-        "type": "resistance",
-        "detail": "The Pueblo people of New Mexico, under the leadership of Popé of Ohkay Owingeh, launch a coordinated uprising on August 10, 1680, killing approximately 400 Spanish settlers and 21 missionaries and driving the remaining 2,000 Spanish south to El Paso del Norte. The revolt is the most successful indigenous uprising against Spanish colonial rule in North America. Pueblos destroy Spanish churches and ceremonial objects, declare their old ways restored, and maintain independence for 12 years. Spain reconquers New Mexico in 1692 under different, more conciliatory policies.",
-        "sources": [
-          { "name": "Archivo General de la Nación, Mexico, Inquisición, expedientes (1680–81)", "tier": 1 },
-          { "name": "Andrew Knaut, The Pueblo Revolt of 1680 (1995)", "tier": 2 }
+          {
+            "name": "Philip Powell, Soldiers, Indians and Silver: The Northward Advance of New Spain (1952)",
+            "tier": 2
+          },
+          {
+            "name": "Charlotte Gleghorn, Rebellion and Resistance in Colonial Mexico (2003)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -1011,8 +1358,14 @@
         "type": "resistance",
         "detail": "Enslaved Africans who escaped Portuguese plantation slavery in Brazil establish the Quilombo dos Palmares maroon state in the northeastern interior, which at its peak shelters 20,000–30,000 people and resists Portuguese military expeditions for nearly a century (c.1605–1694). Palmares is led by the legendary Ganga Zumba and later Zumbi dos Palmares. Similar maroon communities exist throughout the Caribbean and mainland Americas. These communities of escaped enslaved people represent a parallel tradition of resistance against colonial exploitation.",
         "sources": [
-          { "name": "Arquivo Histórico Ultramarino, Palmares documents", "tier": 1 },
-          { "name": "R.K. Kent, 'Palmares: An African State in Brazil,' Journal of African History (1965)", "tier": 2 }
+          {
+            "name": "Arquivo Histórico Ultramarino, Palmares documents",
+            "tier": 1
+          },
+          {
+            "name": "R.K. Kent, 'Palmares: An African State in Brazil,' Journal of African History (1965)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -1023,8 +1376,14 @@
         "type": "colonization",
         "detail": "Viceroy Francisco de Toledo formalizes the mita system at Potosí: 17 Andean provinces must supply a rotating draft of 1/7 of their adult male population to work in the silver mines for one year at fixed (below-market) wages. Each year approximately 13,500 workers labor in the mines alongside enslaved Africans and wage workers. The miners work in darkness, with primitive tools, breathing mercury and silver dust. Death rates are catastrophic — one 18th-century estimate suggests 8 million died over the mine's history. The mita devastates the Andean communities it draws on.",
         "sources": [
-          { "name": "Francisco de Toledo, Ordenanzas para las minas de Potosí (1573)", "tier": 1 },
-          { "name": "Kris Lane, Potosí: The Silver City That Changed the World (2019)", "tier": 2 }
+          {
+            "name": "Francisco de Toledo, Ordenanzas para las minas de Potosí (1573)",
+            "tier": 1
+          },
+          {
+            "name": "Kris Lane, Potosí: The Silver City That Changed the World (2019)",
+            "tier": 2
+          }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -1035,10 +1394,28 @@
         "type": "conquest",
         "detail": "English privateer Sir Francis Drake attacked and sacked Cartagena de Indias in February 1586 with 23 ships and 2,300 soldiers, occupying it for six weeks and extorting 107,000 ducats before withdrawing. Drake had already attacked Santo Domingo on Hispaniola (the oldest city in the Americas) that same expedition. The attacks demonstrated that Spain's colonial monopoly in the Americas was increasingly vulnerable to rival European powers. England, France, and the Netherlands refused to recognize the Treaty of Tordesillas and progressively challenged Spanish and Portuguese dominance of the Atlantic. Drake's raids prompted Spain to massively upgrade Cartagena's fortifications — the spectacular Castillo San Felipe de Barajas that visitors see today was built in response. Drake's April 1587 raid on the port of Cádiz, where he destroyed ships gathered there, delayed the Armada against England by about a year.",
         "sources": [
-          { "name": "Richard Hakluyt, Principal Navigations (1589)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Francis_Drake", "pole": "western" },
-          { "name": "John Sugden, Sir Francis Drake (1990)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Francis_Drake", "pole": "western" },
-          {"name": "EBSCO Research Starters, Francis Drake's Expedition to the West Indies", "tier": 3, "url": "https://www.ebsco.com/research-starters/history/francis-drakes-expedition-west-indies"},
-          {"name": "Historic UK, Drake and the Singeing of the King of Spain's Beard", "tier": 3, "url": "https://www.historic-uk.com/HistoryUK/HistoryofEngland/Drake-and-Singeing-Of-King-Of-Spains-Beard/"}
+          {
+            "name": "Richard Hakluyt, Principal Navigations (1589)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Francis_Drake",
+            "pole": "western"
+          },
+          {
+            "name": "John Sugden, Sir Francis Drake (1990)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Francis_Drake",
+            "pole": "western"
+          },
+          {
+            "name": "EBSCO Research Starters, Francis Drake's Expedition to the West Indies",
+            "tier": 3,
+            "url": "https://www.ebsco.com/research-starters/history/francis-drakes-expedition-west-indies"
+          },
+          {
+            "name": "Historic UK, Drake and the Singeing of the King of Spain's Beard",
+            "tier": 3,
+            "url": "https://www.historic-uk.com/HistoryUK/HistoryofEngland/Drake-and-Singeing-Of-King-Of-Spains-Beard/"
+          }
         ],
         "media": [
           {
@@ -1051,14 +1428,55 @@
         "lastUpdated": "2026-05-19T14:35:00Z"
       },
       {
+        "id": "acoma-massacre-1599",
+        "year": "Jan 22, 1599",
+        "title": "Acoma Massacre — Oñate Destroys Sky City Pueblo",
+        "type": "battle",
+        "detail": "After Acoma Pueblo warriors killed 11 Spanish soldiers (including a nephew of governor Juan de Oñate) in December 1598, Oñate dispatched 70 soldiers under Vicente de Zaldívar to punish the community. Over three days in January 1599, the Spanish attacked Acoma Pueblo — perched 367 feet above the surrounding New Mexico plain on a sandstone mesa — killing approximately 800 of the defenders and destroying most of the village. Survivors were sentenced in a formal 'trial': men over 25 had one foot amputated and were sentenced to 20 years of forced labor; women and children were distributed to the Franciscans as servants; two Hopi visitors had their right hands cut off as a warning to neighboring peoples. Oñate was later investigated by Spanish authorities, tried, and found guilty of cruelty — a rare case of colonial accountability — but the sentence was not fully enforced. The massacre established Spanish domination over the Pueblo peoples of the Southwest and set conditions for the devastating Pueblo Revolt of 1680, when the Pueblos drove the Spanish from New Mexico for 12 years.",
+        "sources": [
+          {
+            "name": "Joe Sando, Pueblo Nations: Eight Centuries of Pueblo Indian History (1992)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Battle_of_Acoma",
+            "pole": "western"
+          },
+          {
+            "name": "Andrew Knaut, The Pueblo Revolt of 1680 (1995)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Juan_de_O%C3%B1ate",
+            "pole": "western"
+          }
+        ],
+        "media": [
+          {
+            "type": "article",
+            "url": "https://en.wikipedia.org/wiki/Battle_of_Acoma",
+            "caption": "The Acoma Massacre (1599) — Oñate's punishment of Acoma Pueblo set up conditions for the 1680 Pueblo Revolt",
+            "source": "Wikipedia"
+          }
+        ],
+        "lastUpdated": "2026-04-19T12:00:00Z",
+        "status": "unverified"
+      },
+      {
         "id": "jesuit-guarani-reductions",
         "year": "1609",
         "title": "Jesuit Guaraní Reductions Founded — Model Colonial Community",
         "type": "colonization",
         "detail": "Jesuit missionaries founded the first of approximately 30 reducciones (reductions) among the Guaraní people of Paraguay and adjacent regions beginning in 1609, reaching their peak population of approximately 150,000 people by the early 18th century. The Jesuit Reductions were self-governing indigenous communities where Guaraní people lived under Jesuit religious guidance, maintained their own culture and language (Guaraní), produced goods, and — critically — were protected from Portuguese slave raiders (bandeirantes) from Brazil. The Reductions are among the most sustained experiments in indigenous-protected colonialism in the Americas. When King Charles III expelled all Jesuits from Spanish territories in 1767, the Reductions immediately collapsed; Portuguese slave raiders destroyed the defenseless communities within years. Approximately 150,000 Guaraní lost their shelter from enslavement. The ruins of the Reduction churches are now UNESCO World Heritage Sites in Argentina, Paraguay, and Brazil.",
         "sources": [
-          { "name": "Ruiz de Montoya, Conquista espiritual (1639)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Jesuit_reductions", "pole": "western" },
-          { "name": "Barbara Ganson, The Guaraní Under Spanish Rule in the Rio de la Plata (2003)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Jesuit_reductions", "pole": "western" }
+          {
+            "name": "Ruiz de Montoya, Conquista espiritual (1639)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Jesuit_reductions",
+            "pole": "western"
+          },
+          {
+            "name": "Barbara Ganson, The Guaraní Under Spanish Rule in the Rio de la Plata (2003)",
+            "tier": 4,
+            "url": "https://en.wikipedia.org/wiki/Jesuit_reductions",
+            "pole": "western"
+          }
         ],
         "media": [
           {
@@ -1071,20 +1489,22 @@
         "lastUpdated": "2026-05-19T14:35:00Z"
       },
       {
-        "id": "acoma-massacre-1599",
-        "year": "Jan 22, 1599",
-        "title": "Acoma Massacre — Oñate Destroys Sky City Pueblo",
-        "type": "battle",
-        "detail": "After Acoma Pueblo warriors killed 11 Spanish soldiers (including a nephew of governor Juan de Oñate) in December 1598, Oñate dispatched 70 soldiers under Vicente de Zaldívar to punish the community. Over three days in January 1599, the Spanish attacked Acoma Pueblo — perched 367 feet above the surrounding New Mexico plain on a sandstone mesa — killing approximately 800 of the defenders and destroying most of the village. Survivors were sentenced in a formal 'trial': men over 25 had one foot amputated and were sentenced to 20 years of forced labor; women and children were distributed to the Franciscans as servants; two Hopi visitors had their right hands cut off as a warning to neighboring peoples. Oñate was later investigated by Spanish authorities, tried, and found guilty of cruelty — a rare case of colonial accountability — but the sentence was not fully enforced. The massacre established Spanish domination over the Pueblo peoples of the Southwest and set conditions for the devastating Pueblo Revolt of 1680, when the Pueblos drove the Spanish from New Mexico for 12 years.",
+        "id": "pueblo-revolt-1680",
+        "year": "Aug 10, 1680",
+        "title": "Pueblo Revolt Drives Spanish from New Mexico",
+        "type": "resistance",
+        "detail": "The Pueblo people of New Mexico, under the leadership of Popé of Ohkay Owingeh, launch a coordinated uprising on August 10, 1680, killing approximately 400 Spanish settlers and 21 missionaries and driving the remaining 2,000 Spanish south to El Paso del Norte. The revolt is the most successful indigenous uprising against Spanish colonial rule in North America. Pueblos destroy Spanish churches and ceremonial objects, declare their old ways restored, and maintain independence for 12 years. Spain reconquers New Mexico in 1692 under different, more conciliatory policies.",
         "sources": [
-          { "name": "Joe Sando, Pueblo Nations: Eight Centuries of Pueblo Indian History (1992)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Battle_of_Acoma", "pole": "western" },
-          { "name": "Andrew Knaut, The Pueblo Revolt of 1680 (1995)", "tier": 4, "url": "https://en.wikipedia.org/wiki/Juan_de_O%C3%B1ate", "pole": "western" }
+          {
+            "name": "Archivo General de la Nación, Mexico, Inquisición, expedientes (1680–81)",
+            "tier": 1
+          },
+          {
+            "name": "Andrew Knaut, The Pueblo Revolt of 1680 (1995)",
+            "tier": 2
+          }
         ],
-        "media": [
-          { "type": "article", "url": "https://en.wikipedia.org/wiki/Battle_of_Acoma", "caption": "The Acoma Massacre (1599) — Oñate's punishment of Acoma Pueblo set up conditions for the 1680 Pueblo Revolt", "source": "Wikipedia" }
-        ],
-        "lastUpdated": "2026-04-19T12:00:00Z",
-        "status": "unverified"
+        "lastUpdated": "2026-03-20T00:00:00Z"
       }
     ]
   },
@@ -1118,7 +1538,7 @@
       },
       {
         "id": "haitian-revolution",
-        "year": "Aug 1791",
+        "year": "Aug 22, 1791",
         "title": "Haitian Revolution — First Successful Slave Revolution",
         "type": "resistance",
         "detail": "The enslaved population of Saint-Domingue (Haiti) launches a revolution on August 22, 1791, that within 13 years destroys French colonial rule, abolishes slavery, and establishes Haiti as the first Black republic and the first nation founded by formerly enslaved people. The revolution kills approximately 100,000–200,000 people and destroys the plantation economy. It terrifies plantation owners across the Americas and makes slaveholders in Cuba and Brazil resist independence movements they fear would end their own slave regimes. Haiti pays reparations to France until 1947.",

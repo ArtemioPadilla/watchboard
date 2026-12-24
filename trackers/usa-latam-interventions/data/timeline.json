@@ -4,7 +4,7 @@
     "events": [
       {
         "id": "spanish-american-war-cuba-1898",
-        "year": "Apr 1898",
+        "year": "Apr 25, 1898",
         "title": "Spanish-American War: US Occupies Cuba",
         "type": "invasion",
         "detail": "Following the sinking of the USS Maine in Havana harbor, the US declared war on Spain on April 25, 1898. US forces defeated Spanish troops within months, and the Treaty of Paris (December 1898) transferred Cuba, Puerto Rico, Guam, and the Philippines to US control. Cuba formally came under US military occupation until 1902, though US influence persisted through the Platt Amendment.",
@@ -30,7 +30,7 @@
       },
       {
         "id": "puerto-rico-annexation-1898",
-        "year": "Jul 1898",
+        "year": "Jul 25, 1898",
         "title": "Puerto Rico Annexed by United States",
         "type": "invasion",
         "detail": "US forces landed in Puerto Rico on July 25, 1898 during the Spanish-American War. The Treaty of Paris ceded Puerto Rico to the US as an unincorporated territory. Puerto Ricans were denied full US citizenship until 1917 and remain unable to vote in presidential elections to this day.",
@@ -76,7 +76,7 @@
       },
       {
         "id": "panama-canal-zone-1903",
-        "year": "Nov 1903",
+        "year": "Nov 3, 1903",
         "title": "Panama Canal Zone: Hay-Bunau-Varilla Treaty",
         "type": "diplomatic",
         "detail": "After Colombia refused to ratify a canal treaty, the US backed a Panamanian independence movement. On November 3, 1903, Panama declared independence; the US recognized Panama within three days and dispatched warships to prevent Colombian forces from suppressing the revolt. The Hay-Bunau-Varilla Treaty of November 18, 1903 granted the US a 10-mile-wide Canal Zone 'in perpetuity,' for which it paid $10 million.",
@@ -156,7 +156,7 @@
       },
       {
         "id": "veracruz-occupation-1914",
-        "year": "Apr 1914",
+        "year": "Apr 21, 1914",
         "title": "US Occupation of Veracruz, Mexico",
         "type": "invasion",
         "detail": "President Wilson ordered US forces to occupy the Mexican port of Veracruz on April 21, 1914, ostensibly after a minor diplomatic incident (the 'Tampico Affair'), but with the goal of preventing a German arms shipment to the Huerta regime and undermining the Mexican government. The occupation lasted seven months, killing 19 Americans and 126–172 Mexicans. It deepened anti-US sentiment throughout Latin America.",
@@ -182,7 +182,7 @@
       },
       {
         "id": "haiti-occupation-1915",
-        "year": "Jul 1915",
+        "year": "Jul 28, 1915",
         "title": "US Occupation of Haiti (1915–1934)",
         "type": "invasion",
         "detail": "Following the assassination of Haitian President Vilbrun Guillaume Sam, the US Marines landed in Haiti on July 28, 1915. The US forced Haiti to accept a treaty making it a protectorate, controlled its customs, finances, and military. The occupation lasted 19 years. Haitian resistance movements (Cacos) were suppressed with significant loss of life—estimates of Haitian dead range from 2,000 to 15,000.",
@@ -279,43 +279,38 @@
             "suspectReason": "generic"
           }
         ]
-      },
-      {
-        "id": "smedley-butler-confession-1935",
-        "year": "1935",
-        "title": "Gen. Smedley Butler: 'War Is a Racket'",
-        "type": "human-rights",
-        "detail": "Retired Marine Major General Smedley Butler published 'War Is a Racket' in 1935. In an article in the magazine Common Sense that November, he confessed he had served as a 'muscle man' for US corporations in Latin America. He wrote there: 'I helped make Haiti and Cuba a decent place for the National City Bank boys to collect revenues in...I helped purify Nicaragua for the international banking house of Brown Brothers.' His account remains a foundational critique of US interventionism.",
-        "sources": [
-          {
-            "name": "Smedley Butler: War is a Racket, Round Table Press 1935",
-            "tier": 2
-          },
-          {
-            "name": "Common Sense Magazine 1935",
-            "tier": 2
-          },
-          {
-            "name": "Smedley D. Butler, \"In Time of Peace\": The Army, Common Sense (November 1935), Montclair State University",
-            "tier": 3,
-            "url": "https://msuweb.montclair.edu/~furrg/butler1.html"
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/War_Is_a_Racket",
-            "source": "Wikipedia / War Is a Racket",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/en/5/5a/War_Is_a_Racket_%28cover%29.jpg"
-          }
-        ]
       }
     ]
   },
   {
     "era": "Good Neighbor Policy & Cold War Origins (1933–1953)",
     "events": [
+      {
+        "id": "trujillo-era-us-support-1930s",
+        "year": "1930s–1960",
+        "title": "US Supports Trujillo Dictatorship in Dominican Republic",
+        "type": "diplomatic",
+        "detail": "Rafael Trujillo, trained by US Marines during the 1916–1924 occupation, rose to power in 1930 and ruled with brutal repression until 1961. The US repeatedly backed his regime as a 'stable' anti-communist partner, overlooking the 1937 Parsley Massacre of 20,000 Haitian migrants and systematic torture of political prisoners. FDR allegedly said of Trujillo: 'He may be a son of a bitch, but he's our son of a bitch.'",
+        "sources": [
+          {
+            "name": "National Security Archive: Dominican Republic declassified files",
+            "tier": 1
+          },
+          {
+            "name": "New York Times Historical Archive",
+            "tier": 2
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/History_of_the_Dominican_Republic",
+            "source": "Wikipedia / History of the Dominican Republic",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Desangles_Colon_engrillado.jpg/330px-Desangles_Colon_engrillado.jpg"
+          }
+        ]
+      },
       {
         "id": "fdr-good-neighbor-policy-1933",
         "year": "Mar 1933",
@@ -361,28 +356,33 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
-        "id": "trujillo-era-us-support-1930s",
-        "year": "1930s–1960",
-        "title": "US Supports Trujillo Dictatorship in Dominican Republic",
-        "type": "diplomatic",
-        "detail": "Rafael Trujillo, trained by US Marines during the 1916–1924 occupation, rose to power in 1930 and ruled with brutal repression until 1961. The US repeatedly backed his regime as a 'stable' anti-communist partner, overlooking the 1937 Parsley Massacre of 20,000 Haitian migrants and systematic torture of political prisoners. FDR allegedly said of Trujillo: 'He may be a son of a bitch, but he's our son of a bitch.'",
+        "id": "smedley-butler-confession-1935",
+        "year": "1935",
+        "title": "Gen. Smedley Butler: 'War Is a Racket'",
+        "type": "human-rights",
+        "detail": "Retired Marine Major General Smedley Butler published 'War Is a Racket' in 1935. In an article in the magazine Common Sense that November, he confessed he had served as a 'muscle man' for US corporations in Latin America. He wrote there: 'I helped make Haiti and Cuba a decent place for the National City Bank boys to collect revenues in...I helped purify Nicaragua for the international banking house of Brown Brothers.' His account remains a foundational critique of US interventionism.",
         "sources": [
           {
-            "name": "National Security Archive: Dominican Republic declassified files",
-            "tier": 1
+            "name": "Smedley Butler: War is a Racket, Round Table Press 1935",
+            "tier": 2
           },
           {
-            "name": "New York Times Historical Archive",
+            "name": "Common Sense Magazine 1935",
             "tier": 2
+          },
+          {
+            "name": "Smedley D. Butler, \"In Time of Peace\": The Army, Common Sense (November 1935), Montclair State University",
+            "tier": 3,
+            "url": "https://msuweb.montclair.edu/~furrg/butler1.html"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/History_of_the_Dominican_Republic",
-            "source": "Wikipedia / History of the Dominican Republic",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Desangles_Colon_engrillado.jpg/330px-Desangles_Colon_engrillado.jpg"
+            "url": "https://en.wikipedia.org/wiki/War_Is_a_Racket",
+            "source": "Wikipedia / War Is a Racket",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/en/5/5a/War_Is_a_Racket_%28cover%29.jpg"
           }
         ]
       },
@@ -423,24 +423,6 @@
         ]
       },
       {
-        "id": "nsc-68-cold-war-doctrine-1950",
-        "year": "Apr 1950",
-        "title": "NSC-68: Cold War Doctrine Frames LatAm as Battleground",
-        "type": "diplomatic",
-        "detail": "NSC-68, the classified 1950 National Security Council report, framed the Cold War as an existential struggle requiring the US to contain Soviet influence globally. This doctrine shaped US policy in Latin America for decades, redefining social reform movements, labor unions, and nationalist governments as potential communist threats requiring US intervention—regardless of their actual ties to the Soviet Union.",
-        "sources": [
-          {
-            "name": "NSC-68, US National Security Council 1950 (declassified)",
-            "tier": 1
-          },
-          {
-            "name": "Foreign Affairs: Cold War and Latin America",
-            "tier": 2
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
         "id": "cia-established-1947",
         "year": "Sep 1947",
         "title": "CIA Established: Institutional Capacity for Covert Action",
@@ -470,7 +452,7 @@
       },
       {
         "id": "bogotazo-colombia-1948",
-        "year": "Apr 1948",
+        "year": "Apr 9, 1948",
         "title": "El Bogotazo: Liberal Leader Gaitán Assassinated; Colombia's Violencia Begins",
         "type": "human-rights",
         "detail": "The assassination of Colombian Liberal Party leader Jorge Eliécer Gaitán on April 9, 1948 triggered massive urban riots in Bogotá and ignited La Violencia—a decade-long civil conflict killing an estimated 200,000 Colombians. The Ninth International Conference of American States, which created the OAS on April 30, was meeting in Bogotá when riots broke out. Fidel Castro, then a young student activist, was in Bogotá at the time. US policy subsequently supported the Conservative government's counterinsurgency.",
@@ -492,6 +474,24 @@
             "name": "Charter of the OAS, Avalon Project, Yale Law School",
             "tier": 3,
             "url": "https://avalon.law.yale.edu/20th_century/decad062.asp"
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "nsc-68-cold-war-doctrine-1950",
+        "year": "Apr 1950",
+        "title": "NSC-68: Cold War Doctrine Frames LatAm as Battleground",
+        "type": "diplomatic",
+        "detail": "NSC-68, the classified 1950 National Security Council report, framed the Cold War as an existential struggle requiring the US to contain Soviet influence globally. This doctrine shaped US policy in Latin America for decades, redefining social reform movements, labor unions, and nationalist governments as potential communist threats requiring US intervention—regardless of their actual ties to the Soviet Union.",
+        "sources": [
+          {
+            "name": "NSC-68, US National Security Council 1950 (declassified)",
+            "tier": 1
+          },
+          {
+            "name": "Foreign Affairs: Cold War and Latin America",
+            "tier": 2
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
@@ -521,7 +521,7 @@
     "events": [
       {
         "id": "guatemala-coup-1954",
-        "year": "Jun 1954",
+        "year": "Jun 18, 1954",
         "title": "Operation PBSUCCESS: CIA Overthrows Árbenz in Guatemala",
         "type": "coup",
         "detail": "CIA Director Allen Dulles and Secretary of State John Foster Dulles (former United Fruit Company lawyer) orchestrated Operation PBSUCCESS to overthrow elected President Jacobo Árbenz. A CIA-trained mercenary army under Carlos Castillo Armas invaded on June 18, 1954. CIA radio broadcasts (La Voz de la Liberación, on the air from May 1, 1954) created false impressions of military advance. Árbenz resigned on June 27. The coup reversed Guatemala's land reform and ushered in four decades of military rule and genocide.",
@@ -578,7 +578,7 @@
       },
       {
         "id": "cuba-revolution-1959",
-        "year": "Jan 1959",
+        "year": "Jan 8, 1959",
         "title": "Cuban Revolution: Castro Takes Havana",
         "type": "cia-op",
         "detail": "Fidel Castro's 26th of July Movement defeated Batista's forces and entered Havana on January 8, 1959. The US initially maintained diplomatic relations but grew alarmed by Castro's nationalizations of US-owned properties and alignment with the Soviet Union. CIA planning to overthrow Castro began within months. The US severed diplomatic relations in January 1961.",
@@ -604,7 +604,7 @@
       },
       {
         "id": "cuba-trade-embargo-1960",
-        "year": "Oct 1960",
+        "year": "Oct 19, 1960",
         "title": "US Imposes Trade Embargo on Cuba",
         "type": "diplomatic",
         "detail": "President Eisenhower imposed a partial trade embargo on Cuba on October 19, 1960, after Cuba nationalized US-owned businesses without compensation. The embargo was expanded under Kennedy in 1962. Now in its seventh decade, the US embargo—which Cuba calls the 'blockade'—has been condemned by overwhelming majorities in UN General Assembly votes annually since 1992.",
@@ -760,6 +760,34 @@
     "era": "Johnson–Nixon Era: Coups & Counterrevolution (1964–1974)",
     "events": [
       {
+        "id": "school-of-americas-expanded",
+        "year": "1946–present",
+        "title": "School of the Americas: Training Ground for Repression",
+        "type": "cia-op",
+        "detail": "The US Army's School of the Americas (SOA), established in Panama in 1946 and moved to Fort Benning, Georgia in 1984, trained over 60,000 Latin American military and police officers. Graduates include Noriega (Panama), Ríos Montt (Guatemala), Videla (Argentina), Pinochet associates, and death squad leaders in El Salvador and Honduras. Declassified training manuals (1996) revealed instruction in torture, assassination, and blackmail.",
+        "sources": [
+          {
+            "name": "US Army SOA Training Manuals (declassified 1996)",
+            "tier": 1
+          },
+          {
+            "name": "School of Americas Watch reports",
+            "tier": 3
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Western_Hemisphere_Institute_for_Security_Cooperation",
+            "source": "Wikipedia / Western Hemisphere Institute for Security Cooperation",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/WHINSEC-Seal.png/330px-WHINSEC-Seal.png",
+            "suspect": true,
+            "suspectReason": "wikimedia-mismatch: article \"Western Hemisphere Institute for Security Cooperation\" shares too little with the event (0%)"
+          }
+        ]
+      },
+      {
         "id": "brazil-coup-1964",
         "year": "Apr 1, 1964",
         "title": "Brazil Coup: Operation Brother Sam",
@@ -874,6 +902,24 @@
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
       {
+        "id": "uruguay-military-coup-support-1973",
+        "year": "Jun 1973",
+        "title": "Uruguay: US Backs Military Coup Against Tupamaros",
+        "type": "coup",
+        "detail": "The US provided counterinsurgency training and support to Uruguayan security forces targeting the Tupamaro urban guerrilla movement. Dan Mitrione, a USAID Public Safety Program advisor (confirmed CIA contractor), taught torture techniques to Uruguayan police before being kidnapped and killed by Tupamaros in 1970. The military coup of June 1973 established a dictatorship that tortured thousands; Uruguay had the highest per-capita political prisoner rate in the world.",
+        "sources": [
+          {
+            "name": "US Senate Church Committee: Uruguay documents",
+            "tier": 1
+          },
+          {
+            "name": "Amnesty International: Uruguay Report 1976",
+            "tier": 3
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
         "id": "chile-coup-september-11-1973",
         "year": "Sep 11, 1973",
         "title": "Chile Coup: Pinochet Overthrows Allende; Allende Dies",
@@ -900,48 +946,28 @@
         ]
       },
       {
-        "id": "uruguay-military-coup-support-1973",
-        "year": "Jun 1973",
-        "title": "Uruguay: US Backs Military Coup Against Tupamaros",
-        "type": "coup",
-        "detail": "The US provided counterinsurgency training and support to Uruguayan security forces targeting the Tupamaro urban guerrilla movement. Dan Mitrione, a USAID Public Safety Program advisor (confirmed CIA contractor), taught torture techniques to Uruguayan police before being kidnapped and killed by Tupamaros in 1970. The military coup of June 1973 established a dictatorship that tortured thousands; Uruguay had the highest per-capita political prisoner rate in the world.",
+        "id": "dina-created-chile-1974",
+        "year": "Jun 1974",
+        "title": "DINA Established: Chile's Secret Terror Apparatus",
+        "type": "human-rights",
+        "detail": "Pinochet formally established the Dirección de Inteligencia Nacional (DINA) under Manuel Contreras in June 1974. DINA ran Villa Grimaldi and other torture centers, coordinated international assassinations (including Letelier in Washington DC in 1976), and was the primary institutional mechanism of Pinochet's terror. CIA maintained regular contact with DINA; CIA Inspector General later confirmed Contreras was a paid CIA asset.",
         "sources": [
           {
-            "name": "US Senate Church Committee: Uruguay documents",
+            "name": "Chilean Valech Commission Report 2004",
             "tier": 1
           },
           {
-            "name": "Amnesty International: Uruguay Report 1976",
-            "tier": 3
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "school-of-americas-expanded",
-        "year": "1946–present",
-        "title": "School of the Americas: Training Ground for Repression",
-        "type": "cia-op",
-        "detail": "The US Army's School of the Americas (SOA), established in Panama in 1946 and moved to Fort Benning, Georgia in 1984, trained over 60,000 Latin American military and police officers. Graduates include Noriega (Panama), Ríos Montt (Guatemala), Videla (Argentina), Pinochet associates, and death squad leaders in El Salvador and Honduras. Declassified training manuals (1996) revealed instruction in torture, assassination, and blackmail.",
-        "sources": [
-          {
-            "name": "US Army SOA Training Manuals (declassified 1996)",
+            "name": "CIA IG Report: Contreras relationship (declassified)",
             "tier": 1
-          },
-          {
-            "name": "School of Americas Watch reports",
-            "tier": 3
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Western_Hemisphere_Institute_for_Security_Cooperation",
-            "source": "Wikipedia / Western Hemisphere Institute for Security Cooperation",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/WHINSEC-Seal.png/330px-WHINSEC-Seal.png",
-            "suspect": true,
-            "suspectReason": "wikimedia-mismatch: article \"Western Hemisphere Institute for Security Cooperation\" shares too little with the event (0%)"
+            "url": "https://en.wikipedia.org/wiki/Secret_police",
+            "source": "Wikipedia / Secret police",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Putin-Stasi-Ausweis.png/330px-Putin-Stasi-Ausweis.png"
           }
         ]
       }
@@ -950,6 +976,32 @@
   {
     "era": "Operation Condor & State Terror (1975–1980)",
     "events": [
+      {
+        "id": "condor-phase-three-international-assassinations",
+        "year": "1974–1978",
+        "title": "Condor Phase Three: International Assassination Campaign",
+        "type": "human-rights",
+        "detail": "Operation Condor's Phase Three involved assassinations of exiled opposition leaders in Europe, the US, and elsewhere. Targets included Bernardo Leighton (shot in Rome, 1975), Juan José Torres (killed in Buenos Aires, 1976), and Letelier in Washington. The US provided communications infrastructure via the Panama Canal Zone's Condortel system, according to declassified cables.",
+        "sources": [
+          {
+            "name": "US State Department: Condor declassified cables (Martin Edwin Andersen)",
+            "tier": 1
+          },
+          {
+            "name": "Human Rights Watch: Operation Condor Report",
+            "tier": 3
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/Operation_Condor",
+            "source": "Wikipedia / Operation Condor",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Operation_Condor_participants_%28Including_Peripheral_Members%29.svg/330px-Operation_Condor_participants_%28Including_Peripheral_Members%29.svg.png"
+          }
+        ]
+      },
       {
         "id": "operation-condor-founded-1975",
         "year": "Nov 1975",
@@ -973,6 +1025,34 @@
             "url": "https://en.wikipedia.org/wiki/Operation_Condor",
             "source": "Wikipedia / Operation Condor",
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Operation_Condor_participants_%28Including_Peripheral_Members%29.svg/330px-Operation_Condor_participants_%28Including_Peripheral_Members%29.svg.png"
+          }
+        ]
+      },
+      {
+        "id": "church-committee-investigations-1975",
+        "year": "1975",
+        "title": "Church Committee: Senate Exposes CIA Assassination Plots",
+        "type": "human-rights",
+        "detail": "The Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (the Church Committee), chaired by Senator Frank Church, conducted landmark hearings in 1975 exposing CIA assassination plots against foreign leaders including Patrice Lumumba, Fidel Castro, and Rafael Trujillo. The committee also documented covert action against Allende's Chile, NSA mass surveillance, and FBI COINTELPRO. Its findings led to creation of permanent Congressional oversight of intelligence agencies.",
+        "sources": [
+          {
+            "name": "Church Committee Final Report: Alleged Assassination Plots Involving Foreign Leaders 1975",
+            "tier": 1
+          },
+          {
+            "name": "Church Committee: Covert Action in Chile 1963–1973",
+            "tier": 1
+          }
+        ],
+        "lastUpdated": "2026-03-20T00:00:00Z",
+        "media": [
+          {
+            "type": "image",
+            "url": "https://en.wikipedia.org/wiki/John_F._Kennedy_assassination_conspiracy_theories",
+            "source": "Wikipedia / John F. Kennedy assassination conspiracy theories",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/John_F._Kennedy_motorcade%2C_Dallas_crop.png/330px-John_F._Kennedy_motorcade%2C_Dallas_crop.png",
+            "suspect": true,
+            "suspectReason": "wikimedia-mismatch: article \"John F. Kennedy assassination conspiracy theories\" shares too little with the event (16%)"
           }
         ]
       },
@@ -1029,18 +1109,18 @@
         ]
       },
       {
-        "id": "condor-phase-three-international-assassinations",
-        "year": "1974–1978",
-        "title": "Condor Phase Three: International Assassination Campaign",
-        "type": "human-rights",
-        "detail": "Operation Condor's Phase Three involved assassinations of exiled opposition leaders in Europe, the US, and elsewhere. Targets included Bernardo Leighton (shot in Rome, 1975), Juan José Torres (killed in Buenos Aires, 1976), and Letelier in Washington. The US provided communications infrastructure via the Panama Canal Zone's Condortel system, according to declassified cables.",
+        "id": "cubana-flight-455-bombing-1976",
+        "year": "Oct 6, 1976",
+        "title": "Cubana Flight 455: CIA-Trained Exiles Bomb Cuban Airliner",
+        "type": "cia-op",
+        "detail": "CIA-trained Cuban exile Luis Posada Carriles orchestrated the bombing of Cubana de Aviación Flight 455 on October 6, 1976, killing all 73 people aboard—including Cuba's national fencing team. Posada escaped from Venezuelan prison in 1985 with alleged CIA help. Despite Venezuelan and Cuban extradition requests, Posada lived freely in Miami until his 2018 death—representing one of the starkest examples of selective US counterterrorism policy.",
         "sources": [
           {
-            "name": "US State Department: Condor declassified cables (Martin Edwin Andersen)",
+            "name": "FBI: Cubana Flight 455 investigation files (declassified)",
             "tier": 1
           },
           {
-            "name": "Human Rights Watch: Operation Condor Report",
+            "name": "National Security Archive: Posada Carriles documents",
             "tier": 3
           }
         ],
@@ -1048,9 +1128,9 @@
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Operation_Condor",
-            "source": "Wikipedia / Operation Condor",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Operation_Condor_participants_%28Including_Peripheral_Members%29.svg/330px-Operation_Condor_participants_%28Including_Peripheral_Members%29.svg.png"
+            "url": "https://en.wikipedia.org/wiki/Luis_Posada_Carriles",
+            "source": "Wikipedia / Luis Posada Carriles",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Luis_Posada_Carriles_-_1963.jpg"
           }
         ]
       },
@@ -1082,7 +1162,7 @@
       },
       {
         "id": "nicaragua-somoza-fall-1979",
-        "year": "Jul 1979",
+        "year": "Jul 17, 1979",
         "title": "Sandinista Revolution Overthrows Somoza",
         "type": "coup",
         "detail": "The Sandinista National Liberation Front (FSLN) overthrew Anastasio Somoza Debayle's dictatorship on July 17–19, 1979. The Carter administration had cut off aid to Somoza after 50 years of US support for the Somoza family dynasty. Somoza fled to Paraguay, where he was assassinated in September 1980. The Sandinista government would become the target of a massive CIA covert war under Reagan.",
@@ -1135,44 +1215,18 @@
         ]
       },
       {
-        "id": "dina-created-chile-1974",
-        "year": "Jun 1974",
-        "title": "DINA Established: Chile's Secret Terror Apparatus",
+        "id": "nicaragua-women-churchwomen-el-salvador-1980",
+        "year": "Dec 2, 1980",
+        "title": "Four US Churchwomen Murdered by Salvadoran Security Forces",
         "type": "human-rights",
-        "detail": "Pinochet formally established the Dirección de Inteligencia Nacional (DINA) under Manuel Contreras in June 1974. DINA ran Villa Grimaldi and other torture centers, coordinated international assassinations (including Letelier in Washington DC in 1976), and was the primary institutional mechanism of Pinochet's terror. CIA maintained regular contact with DINA; CIA Inspector General later confirmed Contreras was a paid CIA asset.",
+        "detail": "Maryknoll Sisters Ita Ford and Maura Clarke, Ursuline Sister Dorothy Kazel, and lay missionary Jean Donovan were raped and murdered by Salvadoran National Guard members on December 2, 1980. The Reagan transition team—and later Reagan officials—attempted to suggest the women were 'running guns' to guerrillas. The killers were eventually convicted in 1984; evidence linked the order to senior military figures never prosecuted.",
         "sources": [
           {
-            "name": "Chilean Valech Commission Report 2004",
+            "name": "UN El Salvador Truth Commission: Churchwomen case 1993",
             "tier": 1
           },
           {
-            "name": "CIA IG Report: Contreras relationship (declassified)",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Secret_police",
-            "source": "Wikipedia / Secret police",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Putin-Stasi-Ausweis.png/330px-Putin-Stasi-Ausweis.png"
-          }
-        ]
-      },
-      {
-        "id": "cubana-flight-455-bombing-1976",
-        "year": "Oct 6, 1976",
-        "title": "Cubana Flight 455: CIA-Trained Exiles Bomb Cuban Airliner",
-        "type": "cia-op",
-        "detail": "CIA-trained Cuban exile Luis Posada Carriles orchestrated the bombing of Cubana de Aviación Flight 455 on October 6, 1976, killing all 73 people aboard—including Cuba's national fencing team. Posada escaped from Venezuelan prison in 1985 with alleged CIA help. Despite Venezuelan and Cuban extradition requests, Posada lived freely in Miami until his 2018 death—representing one of the starkest examples of selective US counterterrorism policy.",
-        "sources": [
-          {
-            "name": "FBI: Cubana Flight 455 investigation files (declassified)",
-            "tier": 1
-          },
-          {
-            "name": "National Security Archive: Posada Carriles documents",
+            "name": "Americas Watch: El Salvador churchwomen investigation",
             "tier": 3
           }
         ],
@@ -1180,9 +1234,9 @@
         "media": [
           {
             "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Luis_Posada_Carriles",
-            "source": "Wikipedia / Luis Posada Carriles",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Luis_Posada_Carriles_-_1963.jpg"
+            "url": "https://en.wikipedia.org/wiki/Salvadoran_Civil_War",
+            "source": "Wikipedia / Salvadoran Civil War",
+            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Salvadoran_Civil_War_image_collage.jpg/330px-Salvadoran_Civil_War_image_collage.jpg"
           }
         ]
       }
@@ -1397,32 +1451,6 @@
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
-      },
-      {
-        "id": "nicaragua-women-churchwomen-el-salvador-1980",
-        "year": "Dec 2, 1980",
-        "title": "Four US Churchwomen Murdered by Salvadoran Security Forces",
-        "type": "human-rights",
-        "detail": "Maryknoll Sisters Ita Ford and Maura Clarke, Ursuline Sister Dorothy Kazel, and lay missionary Jean Donovan were raped and murdered by Salvadoran National Guard members on December 2, 1980. The Reagan transition team—and later Reagan officials—attempted to suggest the women were 'running guns' to guerrillas. The killers were eventually convicted in 1984; evidence linked the order to senior military figures never prosecuted.",
-        "sources": [
-          {
-            "name": "UN El Salvador Truth Commission: Churchwomen case 1993",
-            "tier": 1
-          },
-          {
-            "name": "Americas Watch: El Salvador churchwomen investigation",
-            "tier": 3
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/Salvadoran_Civil_War",
-            "source": "Wikipedia / Salvadoran Civil War",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Salvadoran_Civil_War_image_collage.jpg/330px-Salvadoran_Civil_War_image_collage.jpg"
-          }
-        ]
       },
       {
         "id": "boland-amendment-1984",
@@ -1664,34 +1692,6 @@
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Carlos_Salinas.jpg/330px-Carlos_Salinas.jpg",
             "suspect": true,
             "suspectReason": "wikimedia-mismatch: article \"Carlos Salinas de Gortari\" shares too little with the event (0%)"
-          }
-        ]
-      },
-      {
-        "id": "church-committee-investigations-1975",
-        "year": "1975",
-        "title": "Church Committee: Senate Exposes CIA Assassination Plots",
-        "type": "human-rights",
-        "detail": "The Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (the Church Committee), chaired by Senator Frank Church, conducted landmark hearings in 1975 exposing CIA assassination plots against foreign leaders including Patrice Lumumba, Fidel Castro, and Rafael Trujillo. The committee also documented covert action against Allende's Chile, NSA mass surveillance, and FBI COINTELPRO. Its findings led to creation of permanent Congressional oversight of intelligence agencies.",
-        "sources": [
-          {
-            "name": "Church Committee Final Report: Alleged Assassination Plots Involving Foreign Leaders 1975",
-            "tier": 1
-          },
-          {
-            "name": "Church Committee: Covert Action in Chile 1963–1973",
-            "tier": 1
-          }
-        ],
-        "lastUpdated": "2026-03-20T00:00:00Z",
-        "media": [
-          {
-            "type": "image",
-            "url": "https://en.wikipedia.org/wiki/John_F._Kennedy_assassination_conspiracy_theories",
-            "source": "Wikipedia / John F. Kennedy assassination conspiracy theories",
-            "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/John_F._Kennedy_motorcade%2C_Dallas_crop.png/330px-John_F._Kennedy_motorcade%2C_Dallas_crop.png",
-            "suspect": true,
-            "suspectReason": "wikimedia-mismatch: article \"John F. Kennedy assassination conspiracy theories\" shares too little with the event (16%)"
           }
         ]
       },
