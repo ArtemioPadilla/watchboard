@@ -50,7 +50,7 @@ export function computeGravity(
 /**
  * Compute all physics vectors for the spacecraft at the given time.
  *
- * @param scPos Spacecraft position in meters (J2000-as-ECEF frame)
+ * @param scPos Spacecraft position in meters (inertial axes)
  * @param velKmS Velocity components in km/s (J2000 frame)
  * @param prevVelKmS Velocity at t - dt (for thrust derivation)
  * @param nextVelKmS Velocity at t + dt (for thrust derivation)
@@ -96,46 +96,4 @@ export function computeVectorSet(
   }
 
   return { velocity, gravityEarth, gravityMoon, thrust };
-}
-
-/**
- * Interpolate velocity components from waypoint data at a given time.
- * Returns {x, y, z} in km/s, or null if outside range.
- */
-export function interpolateVelocity(
-  waypoints: { t: string; vx: number; vy: number; vz: number }[],
-  currentJd: JulianDate,
-): { x: number; y: number; z: number } | null {
-  for (let i = 0; i < waypoints.length - 1; i++) {
-    const t0 = JulianDate.fromIso8601(waypoints[i].t);
-    const t1 = JulianDate.fromIso8601(waypoints[i + 1].t);
-    if (
-      JulianDate.greaterThanOrEquals(currentJd, t0) &&
-      JulianDate.lessThan(currentJd, t1)
-    ) {
-      const dur = JulianDate.secondsDifference(t1, t0);
-      if (dur <= 0) return null;
-      const frac = JulianDate.secondsDifference(currentJd, t0) / dur;
-      const wp0 = waypoints[i];
-      const wp1 = waypoints[i + 1];
-      return {
-        x: wp0.vx + frac * (wp1.vx - wp0.vx),
-        y: wp0.vy + frac * (wp1.vy - wp0.vy),
-        z: wp0.vz + frac * (wp1.vz - wp0.vz),
-      };
-    }
-  }
-  return null;
-}
-
-/**
- * Get velocity at t ± offset seconds for thrust central difference.
- */
-export function interpolateVelocityAtOffset(
-  waypoints: { t: string; vx: number; vy: number; vz: number }[],
-  currentJd: JulianDate,
-  offsetSeconds: number,
-): { x: number; y: number; z: number } | null {
-  const offsetJd = JulianDate.addSeconds(currentJd, offsetSeconds, new JulianDate());
-  return interpolateVelocity(waypoints, offsetJd);
 }

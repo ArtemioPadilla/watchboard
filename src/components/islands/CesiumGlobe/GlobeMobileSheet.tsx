@@ -25,7 +25,7 @@ import type { FlatEvent } from '../../../lib/timeline-utils';
 import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
 import type { MissionTrajectory } from '../../../lib/schemas';
 import type { VisualMode } from './cesium-shaders';
-import type { TelemetryState } from './mission-helpers';
+import { formatDistance, formatVelocity, type TelemetryState } from './mission-helpers';
 import type { VectorToggles } from './useMissionVectors';
 import type { VectorSet } from './mission-vectors';
 import { firstThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
@@ -465,17 +465,18 @@ function MissionCompact({
   const rafRef = useRef<number>(0);
 
   useEffect(() => {
+    const noData = t('source.noData', locale);
     const tick = () => {
       const tel = telemetryRef.current;
       if (phaseRef.current) phaseRef.current.textContent = tel.currentPhase?.label ?? t('globe.preLaunch', locale);
-      if (altRef.current) altRef.current.textContent = formatDistanceCompact(tel.altitudeKm);
-      if (velRef.current) velRef.current.textContent = formatVelocityCompact(tel.velocityKmS);
-      if (moonDistRef.current) moonDistRef.current.textContent = formatDistanceCompact(tel.distToMoonKm);
+      if (altRef.current) altRef.current.textContent = formatDistance(tel.altitudeKm, noData);
+      if (velRef.current) velRef.current.textContent = formatVelocity(tel.velocityKmS, noData);
+      if (moonDistRef.current) moonDistRef.current.textContent = formatDistance(tel.distToMoonKm, noData);
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [telemetryRef]);
+  }, [telemetryRef, locale]);
 
   return (
     <>
@@ -487,9 +488,9 @@ function MissionCompact({
         )}
       </div>
       <dl className="mobile-mission-figures">
-        <div><dt>{t('globe.altitude', locale)}</dt><dd ref={altRef}>0 km</dd></div>
-        <div><dt>{t('globe.velocity', locale)}</dt><dd ref={velRef}>0 m/s</dd></div>
-        <div><dt>{t('globe.moonDistance', locale)}</dt><dd ref={moonDistRef}>0 km</dd></div>
+        <div><dt>{t('globe.altitude', locale)}</dt><dd ref={altRef}></dd></div>
+        <div><dt>{t('globe.velocity', locale)}</dt><dd ref={velRef}></dd></div>
+        <div><dt>{t('globe.moonDistance', locale)}</dt><dd ref={moonDistRef}></dd></div>
       </dl>
       {vectorToggles && onToggleVector && (
         <>
@@ -568,18 +569,4 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
       )}
     </div>
   );
-}
-
-/* ── Formatting helpers (compact for mobile) ─────── */
-
-function formatDistanceCompact(km: number): string {
-  if (km < 1) return `${(km * 1000).toFixed(0)} m`;
-  if (km < 1000) return `${km.toFixed(0)} km`;
-  return `${Math.round(km).toLocaleString('en-US')} km`;
-}
-
-function formatVelocityCompact(kmS: number): string {
-  if (kmS < 0.001) return `${(kmS * 1000000).toFixed(0)} mm/s`;
-  if (kmS < 1) return `${(kmS * 1000).toFixed(0)} m/s`;
-  return `${kmS.toFixed(2)} km/s`;
 }

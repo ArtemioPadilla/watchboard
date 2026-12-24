@@ -1,16 +1,13 @@
-import {
-  Cartesian3,
-  JulianDate,
-  Simon1994PlanetaryPositions,
-} from 'cesium';
+import { Cartesian3, Cartographic, JulianDate } from 'cesium';
 import type { MissionPhase } from '../../../lib/schemas';
 
 // ── Types ──
 
 export interface TelemetryState {
-  altitudeKm: number;
-  velocityKmS: number;
-  distToMoonKm: number;
+  /** null where the flight has no data (mission-frame.ts missionStage). */
+  altitudeKm: number | null;
+  velocityKmS: number | null;
+  distToMoonKm: number | null;
   metSeconds: number;
   currentPhase: MissionPhase | null;
   phaseProgress: number;
@@ -18,35 +15,29 @@ export interface TelemetryState {
 }
 
 export const EMPTY_TELEMETRY: TelemetryState = {
-  altitudeKm: 0,
-  velocityKmS: 0,
-  distToMoonKm: 0,
+  altitudeKm: null,
+  velocityKmS: null,
+  distToMoonKm: null,
   metSeconds: 0,
   currentPhase: null,
   phaseProgress: 0,
   overallProgress: 0,
 };
 
-const EARTH_RADIUS_KM = 6371;
-
 // ── Telemetry computation ──
 
+/** `position` and `moon` in the globe's axes, metres; null where nothing is known. */
 export function computeTelemetry(
-  positionEcef: Cartesian3,
-  velocityKmS: number,
+  position: Cartesian3 | null,
+  velocityKmS: number | null,
+  moon: Cartesian3,
   launchJd: JulianDate,
   currentJd: JulianDate,
   splashdownJd: JulianDate,
   phases: MissionPhase[],
 ): TelemetryState {
-  const distFromCenterM = Cartesian3.magnitude(positionEcef);
-  const altitudeKm = (distFromCenterM / 1000) - EARTH_RADIUS_KM;
-
-  // Use Moon's J2000 inertial position (same frame as spacecraft waypoints).
-  // getMoonPosition() converts to ECEF which doesn't match our J2000 positions.
-  const moonPosJ2000 = Simon1994PlanetaryPositions.computeMoonPositionInEarthInertialFrame(currentJd);
-  const distToMoonM = Cartesian3.distance(positionEcef, moonPosJ2000);
-  const distToMoonKm = distToMoonM / 1000;
+  const altitudeKm = position && Math.max(0, Cartographic.fromCartesian(position).height / 1000);
+  const distToMoonKm = position && Cartesian3.distance(position, moon) / 1000;
 
   const metSeconds = JulianDate.secondsDifference(currentJd, launchJd);
 
@@ -74,8 +65,8 @@ export function computeTelemetry(
   // "Pre-Launch, 0 m, 0 m/s" next to a "MISSION COMPLETE" KPI (audit F0).
   if (phases.length > 0 && JulianDate.greaterThanOrEquals(currentJd, splashdownJd)) {
     return {
-      altitudeKm: 0,
-      velocityKmS: 0,
+      altitudeKm,
+      velocityKmS,
       distToMoonKm,
       metSeconds: totalDuration,
       currentPhase: currentPhase ?? phases[phases.length - 1],
@@ -101,13 +92,15 @@ export function formatMET(totalSeconds: number): string {
   return neg ? `-${str}` : str;
 }
 
-export function formatDistance(km: number): string {
+export function formatDistance(km: number | null, noData: string): string {
+  if (km === null) return noData;
   if (km < 1) return `${Math.round(km * 1000)} m`;
   if (km < 100) return `${km.toFixed(1)} km`;
   return `${Math.round(km).toLocaleString('en-US')} km`;
 }
 
-export function formatVelocity(kmS: number): string {
+export function formatVelocity(kmS: number | null, noData: string): string {
+  if (kmS === null) return noData;
   if (kmS < 1) return `${Math.round(kmS * 1000)} m/s`;
   return `${kmS.toFixed(2)} km/s`;
 }

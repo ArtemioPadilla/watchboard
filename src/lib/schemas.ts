@@ -680,11 +680,20 @@ export const MissionWaypointSchema = z.object({
   vx: z.number(), vy: z.number(), vz: z.number(),
 });
 
+const MissionSiteSchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+  sourceUrl: z.string().optional(),
+});
+
 export const MissionTrajectorySchema = z.object({
   vehicle: z.string(),
   crew: z.array(MissionCrewSchema),
   launchTime: z.string(),
   splashdownTime: z.string(),
+  /** Where it took off and came down: the positions file covers neither. */
+  launchSite: MissionSiteSchema.optional(),
+  landingSite: MissionSiteSchema.optional(),
   phases: z.array(MissionPhaseSchema).min(1),
   waypoints: z.array(MissionWaypointSchema).min(2),
 });
