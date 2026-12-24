@@ -8,10 +8,12 @@ import {
   isQuietDigest,
   planDigests,
   planEventFile,
+  planHeadline,
   repeatedQuietDigests,
 } from '../scripts/fix-event-lint';
 import { strayDataFileIssues } from '../scripts/validate-tracker-data';
 import { strayDataFiles } from '../scripts/lib/stray-data-files';
+import { buildCaseLexicon } from '../scripts/lib/video-caption';
 
 const ctx = { tracker: 't', file: 'events/2026-12-06.json', partition: '2026-12-06' };
 
@@ -63,6 +65,28 @@ describe('planEventFile', () => {
 const quiet = (date: string, summary: string, sections: string[] = ['meta']) => ({ date, title: `Update — ${date}`, summary, sectionsUpdated: sections });
 const Q =
   'No new developments confirmed by two independent sources since the Nov. 27 Supreme Court ruling on Bill 21. Searches returned only earlier coverage of the PQ government\'s referendum stance.';
+
+describe('hero headlines in capitals', () => {
+  // The words the corpus writes in lowercase, and the names it does not.
+  const lexicon = () => buildCaseLexicon(['The members agreed to raise the defence spending, and a shutdown would move the troops out of the region for a record year. On Monday Rutte met Rubio in Washington.']);
+  const meta = (heroHeadline: string) => JSON.stringify({ operationName: 'X', heroHeadline, heroSubtitle: 'As it was.' }, null, 2);
+
+  it('writes them in sentence case and leaves the rest of the file byte by byte', () => {
+    const text = meta("NATO MEMBERS RAISE DEFENCE SPENDING FOR 12TH YEAR; RUTTE KEEPS 'EVERY TRUST' IN WASHINGTON");
+    const plan = planHeadline(text, 'nato-us-tensions', lexicon)!;
+    expect(JSON.parse(plan.text).heroHeadline).toMatch(/^NATO members raise defence spending for 12th year; Rutte /);
+    expect(plan.text.split('\n').filter((l, i) => l !== text.split('\n')[i])).toHaveLength(1);
+    expect(plan.fixes[0]).toMatchObject({ kind: 'headline', file: 'meta.json' });
+    expect(planHeadline(plan.text, 'nato-us-tensions', lexicon)).toBeNull();
+  });
+
+  it('leaves a normal headline alone, acronyms and all, without reading the corpus', () => {
+    const unread = () => { throw new Error('read the corpus for nothing'); };
+    for (const h of ['NATO, US and UK sign AUKUS deal', 'Trump threatens to move US troops out of Europe', 'IAEA: IRNA, IRGC deny', 'COP31']) {
+      expect(planHeadline(meta(h), 'x', unread), h).toBeNull();
+    }
+  });
+});
 
 describe('repeated quiet digests', () => {
   it('recognises a quiet digest only when no events were added', () => {

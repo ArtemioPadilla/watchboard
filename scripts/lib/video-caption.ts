@@ -190,6 +190,11 @@ function headlineStyle(words: string[]): HeadlineStyle {
   return 'sentence';
 }
 
+/** A headline typed in capitals, with whatever acronyms of its own: "NATO MEMBERS RAISE SPENDING", not "NATO, US and UK sign". */
+export function isAllCaps(headline: string): boolean {
+  return headlineStyle(cleanHeadline(headline).split(' ')) === 'caps' && !/\p{Ll}{4,}/u.test(headline);
+}
+
 /**
  * Inflected forms a corpus may lack even when it has the base word:
  * "Unveils" → unveil, "Fortifies" → fortify, "Imposed" → impose, "Defueling" → defuel.
