@@ -43,35 +43,21 @@
   },
   {
     "id": "southern-spear-toll",
-    "label": "Southern Spear Strikes / Killed",
-    "value": "72 strikes / 234+ killed (1-yr+ tally)",
+    "label": "Killed in Southern Spear Boat Strikes",
+    "value": "262+",
     "color": "red",
-    "source": "Fox News, Stars and Stripes, Military.com, Wikipedia, Associated Press, Al Jazeera, CBS News, Human Rights Watch, The Intercept, Seapower Magazine, UPI, World Politics Review",
+    "source": "CNN count (Dec 23, 2026)",
     "contested": true,
     "contestNote": "CNN reporting questions the campaign's effectiveness at reducing trafficking; rights groups dispute the legality of strikes without capture or trial. Sen. Tim Kaine says classified intel shows strikes have likely killed people uninvolved in trafficking, calling them 'murder victims'; Pentagon IG is reviewing targeting procedures. 2 Sep 2026 one-year-anniversary reports (HRW, The Intercept) find only 26 of 227 victims (11%) publicly named and none formally charged. House Armed Services ranking member Adam Smith (2 Sep 2026) calls the administration's transparency on the campaign the worst he's seen in 20+ years on the committee. Families of 28 Ecuadorian crew from three fishing boats sunk as alleged 'refueling stations' (28 Aug-3 Sep 2026) dispute the narco-trafficking characterization; no charges filed. A 21 Sep 2026 UN Special Rapporteur report (Ben Saul) found 'reasonable grounds' the campaign constitutes a crime against humanity, tallying 68 strikes/223+ dead through August; Rubio rejected the finding, saying every strike has a legal-officer review.",
-    "delta": "A 19-20 Sep 2026 Caribbean strike killed 4 more, following JTF-WHEM's 9 Sep strike (3 killed) that ended a two-week pause.",
+    "delta": "at least 87 vessels destroyed",
     "trend": "up",
-    "lastUpdated": "2026-09-25T19:19:15.000Z",
-    "deltaDetail": {
-      "value": 4,
-      "direction": "up",
-      "period": "since 11 Sep 2026"
-    }
-  },
-  {
-    "id": "un-crimes-against-humanity-finding",
-    "label": "UN Legal Assessment of Southern Spear Strikes",
-    "value": "Reasonable grounds of crimes against humanity",
-    "color": "red",
-    "source": "Al Jazeera, UPI, ABC News (Australia), World Politics Review",
-    "contested": true,
-    "contestNote": "UN Special Rapporteur on counter-terrorism and human rights Ben Saul released the finding 21-22 Sep 2026, examining 68 strikes/223+ deaths (Sep 2025-Aug 2026) and recommending US investigation, prosecution and reparations. Secretary of State Rubio rejected the finding, saying 'every strike has a legal officer on the deck that has to make a determination about whether the call is legal or not.' A rapporteur's finding is an authoritative expert opinion, not a binding judicial ruling.",
-    "lastUpdated": "2026-09-25T19:19:15.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.cnn.com/2025/11/02/politics/timeline-us-strikes-caribbean-pacific-vis"
   },
   {
     "id": "maritime-activity-reduction",
-    "label": "Claimed Illicit Maritime Activity Reduction (1-yr)",
-    "value": "65% W. Caribbean / 60% E. Caribbean / ~50% E. Pacific",
+    "label": "Claimed Drop in Drug Boats, Caribbean (1 Year)",
+    "value": "60–65%",
     "color": "blue",
     "source": "Seapower Magazine, MilitarySpot.com (Pentagon/SOUTHCOM briefing)",
     "contested": true,
@@ -101,12 +87,15 @@
   {
     "id": "colombia-earthquake-toll",
     "label": "Colombia Earthquake Deaths (10 Aug 2026)",
-    "value": "312+",
+    "value": "335",
     "color": "red",
-    "source": "CNN, TIME",
+    "source": "UNGRD",
     "contested": false,
-    "contestNote": "Death toll rose from initial reports; backdrop to the expanded US security package to Colombia.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "contestNote": "UNGRD's Sept 15 balance confirmed four more deaths, raising the toll to 335 — the first change since Aug 25, breaking a three-week plateau at 331.",
+    "lastUpdated": "2026-12-18",
+    "delta": "+4 since Aug 25",
+    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"},
+    "trend": "up"
   },
   {
     "id": "land-ops-partners",
@@ -119,26 +108,6 @@
     "delta": "+3 since Ecuador (Mar 2026)",
     "trend": "up",
     "lastUpdated": "2026-08-21T15:08:46Z"
-  },
-  {
-    "id": "jtf-whem-standup",
-    "label": "Permanent Counter-Cartel Task Force",
-    "value": "JTF-WHEM (est. 4 Aug 2026)",
-    "color": "blue",
-    "source": "SOUTHCOM, The Rio Times",
-    "contested": false,
-    "lastUpdated": "2026-08-21T15:08:46Z"
-  },
-  {
-    "id": "ecuador-basing-footprint",
-    "label": "Confirmed US Basing Assets — Ecuador",
-    "value": "7th SFG + 3 Black Hawks + 2 warships + USCG cutter + 5 boats (pledged)",
-    "color": "blue",
-    "source": "UPI, Diario Expreso",
-    "contested": false,
-    "contestNote": "Confirmed on the record by Ecuador's Esmeraldas governor and Defense Minister (21 Aug 2026); troop numbers and deployment duration undisclosed. The 9-10 Sep pledge is an announced commitment; delivery timeline and interceptor specifications are undisclosed. The same visit saw Rubio designate gang Los Tiguerones a terrorist organization and JTF-WHEM's sixth vessel sinking (Don Rufo, 8 Sep) leave 10 of 16 crew missing for two days before Ecuador's navy found them.",
-    "lastUpdated": "2026-09-13T18:11:11Z",
-    "delta": "Rubio pledged a US Coast Guard cutter and five interceptor boats to Ecuador during his 9-10 Sep Quito visit, alongside a $45M additional counter-narcotics funding request to Congress."
   },
   {
     "id": "ecuador-covert-boat-attacks",

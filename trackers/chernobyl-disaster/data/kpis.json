@@ -7,7 +7,8 @@
     "source": "Soviet official count (1986); IAEA/WHO confirmed",
     "contested": true,
     "contestNote": "Official Soviet figure covers only acute radiation syndrome deaths within weeks of accident. Independent estimates range from 4,000 to 985,000 long-term cancer deaths.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "liquidators-deployed",
@@ -18,7 +19,8 @@
     "contested": false,
     "delta": "1986–1990",
     "deltaNote": "Emergency workers deployed in cleanup, decontamination, and construction operations",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "people-evacuated",
@@ -29,7 +31,8 @@
     "contested": false,
     "delta": "116,000 in 1986; 220,000 additional by 1990",
     "deltaNote": "Including Pripyat and 30 km zone residents; later expanded resettlements from contaminated areas in Belarus, Ukraine, Russia",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "exclusion-zone-size",
@@ -63,7 +66,8 @@
     "contested": true,
     "contestNote": "Conservative UNSCEAR/WHO estimate for most highly exposed populations. Greenpeace (2006) estimates 985,000. TORCH Report estimates 30,000–60,000 worldwide.",
     "trend": "stable",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "nsc-cost",
@@ -74,7 +78,8 @@
     "contested": false,
     "delta": "45+ donor countries",
     "deltaNote": "The New Safe Confinement arch completed in 2016 is the largest movable structure ever built",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "years-since-disaster",
@@ -85,7 +90,8 @@
     "contested": false,
     "delta": "26 Apr 1986",
     "deltaNote": "40 years since the disaster. The New Safe Confinement requires approximately €500M in emergency repairs following a February 2025 Russian drone strike; full restoration targeted for 2030.",
-    "lastUpdated": "2026-05-16T14:23:47.391Z"
+    "lastUpdated": "2026-05-16T14:23:47.391Z",
+    "dayCounter": {"from":"1986-04-26","mode":"yearsSince"}
   },
   {
     "id": "war-incidents-chernobyl-2026",
@@ -110,29 +116,5 @@
     "deltaNote": "Bill submitted to the Verkhovna Rada Aug 9, 2026 extends the Chornobyl decommissioning and 'Shelter' transformation programme through 2036: UAH 45.6B from the domestic budget plus UAH 5.2B in international technical assistance, including new tasks to repair New Safe Confinement damage from the February 2025 drone strike.",
     "trend": "up",
     "lastUpdated": "2026-08-15T14:32:39.000Z"
-  },
-  {
-    "id": "exclusion-zone-defense-fortification",
-    "label": "Exclusion Zone Defense Fortification",
-    "value": "Active",
-    "color": "amber",
-    "source": "Der Spiegel (via Censor.NET, UNN), Aug 2026",
-    "contested": false,
-    "delta": "~15 km from Belarus border",
-    "deltaNote": "Ukrainian forces have dug trenches, built timbered defensive tunnels, and strung anti-drone nets across roads in the exclusion zone's northern reaches, guarding against a possible renewed Russian advance from Belarus.",
-    "trend": "up",
-    "lastUpdated": "2026-08-15T14:32:39.000Z"
-  },
-  {
-    "id": "nsc-solar-cooling-power",
-    "label": "Reactor 4 Cooling Power Source",
-    "value": "Solar (new, Sep 2026)",
-    "color": "blue",
-    "source": "UNDP; UN News, Sep 2026",
-    "contested": false,
-    "delta": "Opened Sep 9, 2026",
-    "deltaNote": "A new solar power plant, built with support from Lithuania and Japan and UNDP technical expertise, now supplies electricity to the New Safe Confinement's Reactor No. 4 cooling systems — a hedge against grid strikes elsewhere in Ukraine. UNDP Administrator Alexander De Croo opened the plant and inspected NSC drone-strike damage during the same visit.",
-    "trend": "up",
-    "lastUpdated": "2026-09-14T19:18:53.000Z"
   }
 ]

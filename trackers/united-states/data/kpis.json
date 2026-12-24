@@ -15,14 +15,14 @@
   {
     "id": "ice-detention-population",
     "label": "ICE Detention Population",
-    "value": "~68,000",
+    "value": "65,765",
     "color": "red",
-    "source": "NBC News Immigration Tracker (Apr 2026)",
+    "source": "Austin Kocher / Deportation Data Project (data as of Jul 11, 2026; released Jul 24)",
     "contested": false,
-    "delta": "+89%",
-    "deltaNote": "vs. ~37,000 at start of Trump second term; record high",
+    "delta": "First data release since April",
+    "deltaNote": "ICE went dark on its congressionally-mandated biweekly detention/deportation reports after its Apr 9, 2026 release (60,311 held); the Jul 24, 2026 release was the first new data in over 3 months, showing 65,765 held as of Jul 11 — up from 60,311 in April but below the Jan 24, 2026 record of 70,766. 70.6% (46,436 of 65,765) have no criminal conviction. GPS/ankle-monitor caseload continued climbing past 35,000. Republicans omitted the biweekly-reporting mandate from FY2026 appropriations language for the first time since 2018; ICE blamed the gap on government shutdowns.",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-17"
   },
   {
     "id": "ice-annual-deportation-target",
@@ -35,12 +35,16 @@
     "delta": "483,200 in FY2026",
     "deltaNote": "DHS reported a record 483,200 deportations in FY2026 (prior record 442,640 in FY2025); target of 1M removals and returns set in Apr 2026 ICE budget documents",
     "trend": "up",
-    "deltaDetail": { "value": 40560, "direction": "up", "period": "since FY2025" },
+    "deltaDetail": {
+      "value": 40560,
+      "direction": "up",
+      "period": "since FY2025"
+    },
     "lastUpdated": "2026-12-18"
   },
   {
     "id": "steel-tariff-rate",
-    "label": "Section 232 Steel Tariff (effective Apr 6)",
+    "label": "Section 232 Steel Tariff",
     "value": "50%",
     "color": "amber",
     "source": "White House Fact Sheet (Apr 2, 2026)",
@@ -66,38 +70,41 @@
   {
     "id": "doge-claimed-savings",
     "label": "DOGE Claimed Savings",
-    "value": "$160B",
+    "value": "$215B",
     "color": "blue",
-    "source": "DOGE / CBS News analysis (Apr 2026)",
+    "source": "DOGE 'Wall of Receipts' (ABC News)",
     "contested": true,
-    "contestNote": "Competing analysis estimates $135B in disruption costs; DOGE cuts hampered US Iran-war readiness per CNN (Apr 2026)",
-    "lastUpdated": "2026-04-07T12:37:00Z",
-    "sourceUrl": "https://www.cbsnews.com/news/doge-cuts-cost-135-billion-analysis-elon-musk-department-of-government-efficiency/"
+    "contestNote": "DOGE formally disbanded May 30, 2026 — Musk's SGE contract expired; functions absorbed by OPM. Cato: 'no noticeable effect on spending trajectory'; federal expenditures rose YoY per Treasury; firings/rehiring cost est. $135B; IRS projects $500B in lost tax revenue; GAO disputes figures. Trump said he's 'confident' DOGE will cull $1T over time.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://abc7.com/story/doges-claim-110b-savings-was-vastly-inflated-riddled-errors-gao/19641452",
+    "delta": "GAO: $110B of it wrong or without evidence"
   },
   {
     "id": "market-sp500-record",
     "label": "S&P 500 Index",
-    "value": "7,743.00",
+    "value": "7,349.16",
     "color": "green",
-    "source": "CNBC / Yahoo Finance (Sep 25, 2026)",
+    "source": "Reuters (Zawya, Dec 21, 2026 close)",
     "contested": false,
-    "delta": "+2.3% since Jul 15",
-    "deltaNote": "Closed at 7,743 on Sep 25, 2026, up 0.51% on the day and roughly 13% YTD; at least 27 record closes so far in 2026 as AI-linked tech names lead gains; oil prices eased on signs the US and Iran are moving closer to a deal to lift the Hormuz tanker blockade",
+    "delta": "+0.66% on Dec 21, fourth gain in a row",
     "trend": "up",
-    "deltaDetail": { "value": 170.6, "direction": "up", "period": "since Jul 15, 2026" },
-    "lastUpdated": "2026-09-25T14:00:00Z"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.zawya.com/en/capital-markets/wall-st-closes-higher-for-fourth-straight-day-as-alphabet-meta-climb-3086509"
   },
   {
     "id": "oil-price-wti",
     "label": "WTI Crude Oil Price",
-    "value": "~$95–97/bbl",
+    "value": "$86.64/bbl",
     "color": "red",
-    "source": "CNBC / Trading Economics / Al Jazeera (Apr 25, 2026)",
+    "source": "US EIA, WTI spot price at Cushing (FRED), Dec 22, 2026",
     "contested": false,
-    "delta": "Rebounded +$8 from ceasefire low",
-    "deltaNote": "WTI surged from $87–91 back to $95–97 on Apr 25 as Trump issued 'shoot and kill' order for Iranian mine-laying boats and Araghchi delivered war-end demands in Islamabad; up 17%+ for the week; Brent near $100; Hormuz blockade continues",
     "trend": "up",
-    "lastUpdated": "2026-04-25T14:03:27Z"
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {
+      "value": 4.4,
+      "direction": "up",
+      "period": "vs Nov 24, 2026"
+    }
   },
   {
     "id": "umich-consumer-sentiment",
@@ -110,19 +117,6 @@
     "deltaNote": "June final reading 49.5, up from April's low as gasoline prices moderated; still 13% below February 2026 (pre-Iran-conflict) and ~20% below a year earlier; year-ahead inflation expectations eased to 4.6% (from 4.8%); next release Jul 31, 2026",
     "trend": "up",
     "lastUpdated": "2026-06-26T13:30:00Z"
-  },
-  {
-    "id": "artemis-ii-mission-status",
-    "label": "Artemis II Mission Status",
-    "value": "Mission Complete",
-    "color": "green",
-    "source": "NASA / CBS News (Apr 10, 2026)",
-    "contested": false,
-    "delta": "Bullseye splashdown 5:07 p.m. PDT",
-    "deltaNote": "All four crew safe — Wiseman, Glover, Koch, Hansen recovered by USS John P. Murtha off San Diego; farthest crewed spaceflight at 252,756 mi",
-    "trend": "up",
-    "lastUpdated": "2026-04-12T12:00:00Z",
-    "static": true
   },
   {
     "id": "iran-ceasefire-us-diplomatic",
@@ -153,41 +147,49 @@
   {
     "id": "us-national-debt",
     "label": "US National Debt",
-    "value": "$40.07T",
+    "value": "$40.87T",
     "color": "red",
-    "source": "US Treasury Fiscal Data — Debt to the Penny (Sep 23, 2026)",
+    "source": "US Treasury, Debt to the Penny, Dec 22, 2026",
     "contested": false,
-    "delta": "+$660B since Jul 2026",
-    "deltaNote": "Crossed $40 trillion on Aug 18, 2026; $32.38T held by the public (80.7%), $7.72T intragovernmental (19.3%); nearing the $41.1T debt ceiling set by the 2025 reconciliation bill",
     "trend": "up",
-    "deltaDetail": { "value": 0.66, "direction": "up", "period": "since Jul 2026" },
-    "lastUpdated": "2026-09-23T14:00:00Z"
+    "deltaDetail": {
+      "value": 0.07,
+      "direction": "up",
+      "period": "vs Nov 24, 2026"
+    },
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "federal-funds-rate",
     "label": "Federal Funds Rate (Target)",
     "value": "4.00–4.25%",
     "color": "amber",
-    "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
+    "source": "Federal Reserve target range (BIS policy-rate series), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"},
-    "lastUpdated": "2026-12-23",
-    "sourceUrl": "https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.US"
+    "deltaDetail": {
+      "value": 0.25,
+      "direction": "up",
+      "period": "since Dec 10, 2026"
+    },
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "us-unemployment-rate",
-    "label": "US Unemployment Rate (Nov 2026)",
+    "label": "US Unemployment Rate",
     "value": "4.0%",
     "color": "amber",
-    "source": "Fox Business reporting BLS jobs report (Dec 4, 2026)",
+    "source": "US Bureau of Labor Statistics (FRED), Nov 2026",
     "contested": false,
     "delta": "-6,000 payrolls in November",
     "deltaNote": "November payrolls fell 6,000 against about 90,000 expected; September and October were revised down by a combined 78,000; average hourly earnings up 3% year over year",
     "trend": "down",
-    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Aug 2026" },
-    "lastUpdated": "2026-12-20",
-    "sourceUrl": "https://foxbusiness.com/economy/us-jobs-report-november-2026"
+    "deltaDetail": {
+      "value": -0.1,
+      "direction": "down",
+      "period": "vs Oct 2026"
+    },
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "us-gdp-growth-q4-2025",
@@ -199,21 +201,27 @@
     "delta": "Down from +2.1% in Q1 2026 (final)",
     "deltaNote": "Q2 2026 real GDP grew at a 1.5% annualized rate, unchanged from the advance estimate, driven by consumer spending, exports and investment, partly offset by a decline in government spending; the final Q2 estimate is due in late September",
     "trend": "down",
-    "deltaDetail": { "value": -0.6, "direction": "down", "period": "since Q1 2026 final" },
+    "deltaDetail": {
+      "value": -0.6,
+      "direction": "down",
+      "period": "since Q1 2026 final"
+    },
     "lastUpdated": "2026-08-26T14:00:00Z"
   },
   {
     "id": "cpi-inflation-june-2026",
-    "label": "CPI Inflation (Aug 2026, YoY)",
-    "value": "3.4%",
+    "label": "CPI Inflation (Year on Year)",
+    "value": "3.7%",
     "color": "amber",
-    "source": "Bureau of Labor Statistics (Sep 11, 2026)",
+    "source": "US Bureau of Labor Statistics, CPI on a year earlier (FRED), Nov 2026",
     "contested": false,
-    "delta": "−0.1pp from June's 3.5%",
-    "deltaNote": "CPI rose 0.4% in August, in line with estimates, putting the 12-month rate at 3.4%; core CPI accelerated 0.3% for the month (2.4% YoY); gasoline was up nearly 4% for the month and over 27% year-on-year, accounting for more than a third of the monthly increase, while diesel hit a record $6/gallon — the stronger core reading raised market odds of a September Fed hike to 89% ahead of the meeting",
-    "trend": "down",
-    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Jun 2026" },
-    "lastUpdated": "2026-09-11T14:00:00Z"
+    "trend": "up",
+    "deltaDetail": {
+      "value": 0.02,
+      "direction": "up",
+      "period": "vs Sep 2026"
+    },
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "trade-tariff-escalation-jul2026",
@@ -250,7 +258,11 @@
     "delta": "−2,934 from 2022 (107,941)",
     "deltaNote": "First annual decline in drug overdose deaths since 2018; fentanyl involved in ~75% of deaths; DEA seized enough fentanyl in 2023 to kill every American (376M doses); Biden-era crackdown on precursor chemicals from China showed initial results",
     "trend": "down",
-    "deltaDetail": { "value": -2934, "direction": "down", "period": "since 2022" },
+    "deltaDetail": {
+      "value": -2934,
+      "direction": "down",
+      "period": "since 2022"
+    },
     "lastUpdated": "2026-12-18",
     "static": true
   }

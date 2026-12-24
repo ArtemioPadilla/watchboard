@@ -8,7 +8,8 @@
     "tier": 1,
     "contested": "yes",
     "note": "Full military casualty breakdown was not officially released; records were sealed for five years. SSPC reported 8 total killed across all categories combined; military-specific count estimated from partial disclosures.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "oct2019-cartel-killed",
@@ -19,7 +20,8 @@
     "tier": 1,
     "contested": "yes",
     "note": "Government reported cartel casualties but withheld individual breakdowns. Local media accounts suggest higher cartel deaths; many bodies were reportedly removed by the cartel before official tallies.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "oct2019-civilians-killed",
@@ -30,7 +32,8 @@
     "tier": 2,
     "contested": "heavily",
     "note": "Government acknowledged only 1 civilian death; local officials cited at least 3 in the Tres Ríos neighborhood. Civilian bystanders were caught in crossfire and carjackings across the city. True civilian toll remains unknown.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "oct2019-total",
@@ -41,7 +44,8 @@
     "tier": "all",
     "contested": "heavily",
     "note": "Official government figure of 8 dead and 16 wounded. Local officials and witness accounts suggest 13–15+ dead. Sealed operational records prevent definitive accounting. 68 military vehicles were damaged.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "jan2023-military-killed",
@@ -52,7 +56,8 @@
     "tier": 1,
     "contested": "no",
     "note": "Includes Colonel Juan José Moreno Orzua and his four bodyguards (ambushed in Escuinapa) plus five additional soldiers killed in Culiacán firefights. This was the most severe military toll in any single cartel operation in years.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "jan2023-cartel-killed",
@@ -63,7 +68,8 @@
     "tier": 1,
     "contested": "partial",
     "note": "SEDENA reported 19 confirmed cartel gunmen killed. Independent monitors suggested the figure may be understated as the cartel customarily removes casualties from scenes before official accounting.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "jan2023-police-killed",
@@ -74,7 +80,8 @@
     "tier": 1,
     "contested": "no",
     "note": "One police officer killed during statewide cartel operations across Sinaloa in response to Ovidio's arrest. Reported separately from military casualties.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "jan2023-total",
@@ -85,18 +92,20 @@
     "tier": 1,
     "contested": "partial",
     "note": "Official SEDENA total: 10 soldiers + 19 cartel gunmen + 1 police = 30 dead. 35+ wounded; 21 arrested. Weapons seized included four .50 caliber Barrett rifles and six .50 caliber machine guns. Some independent counts cited 29.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "sinaloa-civil-war-2024-2025",
     "category": "Sinaloa Civil War (Sep 2024 – Sep 2026)",
-    "killed": "~3,724+",
+    "killed": "4,172",
     "injured": "~2,100+ (gunshot, including 36% rise in early 2026)",
-    "source": "Grupo Animal / Proceso / ACLED / Infobae",
-    "tier": 3,
+    "source": "Informe Ciudadano 2026 (UnoTV, Nov 28, 2026; count to Nov 7)",
+    "tier": 2,
     "contested": "yes",
-    "note": "Approximately 1,972 homicides in the first 12 months (Sep 2024–Aug 2025). Peak: 6.9 deaths/day in June 2025. Rate fell to ~2.5/day by March 2026 before resurging — June 2026 was the second-deadliest month of the year with 116 homicides. By the Sep 9, 2026 two-year anniversary of the war's outbreak, the cumulative toll reached roughly 3,724 homicides and nearly 4,000 disappearances, including 41 killed between Aug 31–Sep 5, 2026 alone (versus a lower federal count of 30 for the same period) — one of the deadliest weeks of the conflict. Over 94% of cases remain unresolved. Official Sinaloa state figures are lower.",
-    "lastUpdated": "2026-09-09T18:02:59.000Z"
+    "note": "Approximately 1,972 homicides in the first 12 months (Sep 2024–Aug 2025). Peak: 6.9 deaths/day in June 2025. Rate fell to ~2.5/day by March 2026 before resurging — June 2026 was the second-deadliest month of the year with 116 homicides. Over 94% of cases remain unresolved. Official Sinaloa state figures are lower.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.unotv.com/estados/sinaloa/mas-de-4-mil-homicidios-y-84-mil-personas-que-han-dejado-sinaloa-informe-ciudadano-exhibe-crisis-tras-dos-anos-de-violencia/"
   },
   {
     "id": "oct2019-prison-escape",
@@ -107,6 +116,7 @@
     "tier": 2,
     "contested": "no",
     "note": "51 inmates escaped from Aguaruto Federal Penitentiary during the October 2019 Culiacanazo; 2 were quickly recaptured, leaving 49 at large. Five guards had their weapons stripped during the coordinated prison riot.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   }
 ]

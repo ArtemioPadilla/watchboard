@@ -1,78 +1,5 @@
 [
   {
-    "id": "gdp-growth-rate",
-    "label": "GDP Growth (Q1 2026 / Q2 2026 / 2026 forecast)",
-    "value": "-0.8% QoQ / +1.4% QoQ / 0.8-1.6%",
-    "change": "Q1 2026: -0.8% QoQ, +0.2% annual (all sectors declined). Q2 2026 preliminary release (July 30): +2.1% YoY, +1.5% QoQ seasonally adjusted. Sheinbaum's Sept 1 Second Government Report cited a revised +1.9% YoY / +1.4% QoQ for the same quarter — still the strongest quarterly rebound since Q4 2020, boosted by World Cup-related spending. Full-year 2026 forecasts remain cautious: OECD 0.8% (most pessimistic), Citi 1.1%, IMF 1.6%, BBVA 1.8%, govt target 1.5%. PAN opposition noted Sheinbaum's term-average growth (0.8%) trails AMLO's (1.1%).",
-    "direction": "up",
-    "sparkData": [
-      4.6,
-      3.2,
-      2.4,
-      1.8,
-      0.9,
-      0.4,
-      0.2,
-      0.08,
-      1.9
-    ],
-    "color": "#27ae60",
-    "source": "INEGI preliminary Q2 2026, July 30, as revised in Sheinbaum's Second Government Report, Sept 1, 2026; OECD Economic Outlook June 3, 2026; Citi Encuesta de Expectativas May 21, 2026",
-    "lastUpdated": "2026-09-01T16:00:00Z"
-  },
-  {
-    "id": "annual-inflation",
-    "label": "Annual Inflation",
-    "value": "3.26%",
-    "change": "+0.14pp vs first half of July (3.12% full-month reading); first-half-August INPC rose 0.10% fortnightly (145.393 points) with the annualized rate ticking up to 3.26% from 3.14% in the second half of July — still below the 3.30% analysts had forecast. Core inflation ran 3.93% annualized; non-core 0.96%. Repunte driven by back-to-school education costs, egg/livestock prices, and government-authorized tariffs. Remains within Banxico's 3% ± 1pp target range.",
-    "direction": "up",
-    "sparkData": [
-      8.7,
-      7.1,
-      4.7,
-      4.2,
-      3.8,
-      3.7,
-      4.0,
-      4.63,
-      4.53,
-      4.45,
-      4.11,
-      3.66,
-      3.37,
-      3.12,
-      3.26
-    ],
-    "color": "#27ae60",
-    "source": "INEGI, first half of August 2026 — released August 24, 2026",
-    "lastUpdated": "2026-08-24T12:00:00Z"
-  },
-  {
-    "id": "banxico-policy-rate",
-    "label": "Banxico Policy Rate",
-    "value": "6.25%",
-    "change": "-25bp at the Nov 5, 2026 meeting (surprise cut, 3-2 vote; Heath and Borja dissented) after holds in June and August at 6.50%. Banxico called it a one-time adjustment and signalled a prolonged hold.",
-    "direction": "down",
-    "sparkData": [
-      11.0,
-      10.5,
-      10.0,
-      9.5,
-      9.0,
-      8.5,
-      8.0,
-      7.5,
-      7.0,
-      6.75,
-      6.5,
-      6.5,
-      6.5
-    ],
-    "color": "#3498db",
-    "source": "Banco de México press release, August 6, 2026; Bloomberg",
-    "lastUpdated": "2026-08-06T14:00:00Z"
-  },
-  {
     "id": "peso-usd-exchange",
     "label": "Peso / USD Rate (MXN)",
     "value": "~17.00",
@@ -133,8 +60,8 @@
   },
   {
     "id": "federal-deficit-pct-gdp",
-    "label": "Federal Budget Deficit (% of GDP)",
-    "value": "4.1% (2026) / 3.9% (2027, as submitted)",
+    "label": "Federal Budget Deficit Expected (2026)",
+    "value": "4.1% of GDP",
     "change": "Improved from record 5.7% in 2024 to 4.9% in 2025 (short of the original 3.9% target). SHCP's Pre-Criterios 2027, previewed at Sheinbaum's September 3, 2026 mañanera, had projected 3.5% for 2027; the full 2027 Economic Package Finance Secretary Édgar Amador delivered to the Chamber of Deputies on September 8 came in wider, at Public Sector Financial Requirements of 1.358 trillion pesos — 3.9% of GDP — against 10.636 trillion pesos in net spending and 9.157 trillion pesos in projected revenue. Public debt is projected to rise to 55.8% of GDP in 2027 from 54.9% in 2026. Sheinbaum, presenting the package September 9, again pledged \"gradual\" consolidation with no new taxes and no cuts to investment, health, education or welfare spending.",
     "direction": "up",
     "sparkData": [
@@ -150,26 +77,6 @@
     "color": "#e67e22",
     "source": "SHCP 2027 Economic Package, delivered to the Chamber of Deputies September 8, 2026",
     "lastUpdated": "2026-09-09T20:00:00Z"
-  },
-  {
-    "id": "unemployment-rate",
-    "label": "Unemployment Rate",
-    "value": "2.7%",
-    "change": "Cited at 2.7% in Sheinbaum's Sept 1 Second Government Report — second-lowest among OECD countries — alongside ~60 million people employed and 86,765 net new formal jobs (August vs. July). Up slightly from the 2.5% figure cited at the May 28 mañanera; independent analysts have previously disputed the government's \"historic minimum\" framing against INEGI's underlying series.",
-    "direction": "up",
-    "sparkData": [
-      3.5,
-      3.1,
-      2.9,
-      2.6,
-      2.4,
-      2.7,
-      2.5,
-      2.7
-    ],
-    "color": "#27ae60",
-    "source": "Sheinbaum Second Government Report, September 1, 2026; INEGI",
-    "lastUpdated": "2026-09-01T16:00:00Z"
   },
   {
     "id": "labor-poverty-rate",
@@ -206,25 +113,6 @@
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {
-    "id": "pemex-debt",
-    "label": "Pemex Total Debt (USD)",
-    "value": "~$75B",
-    "change": "~$23B reduction under outgoing director Rodríguez Padilla (Oct 2024–May 14, 2026). New director: Juan Carlos Carpio Fragoso (former CFO), confirmed May 15. First credit outlook upgrade in over a decade.",
-    "direction": "down",
-    "sparkData": [
-      98,
-      96,
-      94,
-      90,
-      87,
-      84.5,
-      75
-    ],
-    "color": "#e67e22",
-    "source": "Sheinbaum mañanera May 14, 2026; Bloomberg",
-    "lastUpdated": "2026-05-15T14:22:00Z"
-  },
-  {
     "id": "nearshoring-industrial-absorption",
     "label": "Nearshoring Industrial Space Absorbed",
     "value": "2.18M sq ft",
@@ -240,38 +128,5 @@
     "color": "#27ae60",
     "source": "Secretaría de Economía / CBRE, 2025",
     "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "homicide-rate-economic-impact",
-    "label": "Annual Homicide Count",
-    "value": "23,374",
-    "change": "-30.2% vs 2024; lowest since 2016",
-    "direction": "down",
-    "sparkData": [
-      33000,
-      36000,
-      35000,
-      33000,
-      31000,
-      27000,
-      23374
-    ],
-    "color": "#e74c3c",
-    "source": "SNSP, full-year 2025",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "international-tourism-h1-2026",
-    "label": "International Tourist Arrivals (H1 2026)",
-    "value": "51.1M",
-    "change": "Record for the Jan-Jun period, +7.7% YoY vs H1 2025. Includes 24.5M overnight tourists (+4.6%) and 6.6M cruise passengers (+15.2%, ~$575M cruise spending). Total tourism economic impact ~$18.78B.",
-    "direction": "up",
-    "sparkData": [
-      47.45,
-      51.1
-    ],
-    "color": "#27ae60",
-    "source": "Sectur, H1 2026 tourism balance (presented at Sheinbaum mañanera, Aug 20, 2026)",
-    "lastUpdated": "2026-08-20T15:30:00Z"
   }
 ]

@@ -1,25 +1,63 @@
 [
   {
-    "id": "days-to-kickoff",
-    "label": "Tournament Status",
-    "value": "Concluded",
+    "id": "teams-remaining",
+    "label": "Final (Spain Champion, Extra Time)",
+    "value": "Spain 1–0 Argentina",
     "color": "green",
-    "source": "FIFA.com — Final played Jul 19, 2026 at MetLife Stadium",
+    "source": "FIFA.com / ESPN",
     "contested": false,
-    "deltaNote": "Spain won the 2026 FIFA World Cup, beating Argentina 1-0 in extra time (Ferran Torres, 106') at MetLife Stadium, July 19 — Spain's second title, first since 2010. England beat France 6-4 in the third-place playoff (Jul 18, Hard Rock Stadium, Miami), England's best finish since 1966.",
+    "deltaNote": "Spain beat Argentina 1-0 in extra time (Ferran Torres, 106') to win its second World Cup. Rodri (Spain) won the Golden Ball; Kylian Mbappé (France) won the Golden Boot (10 goals) for a second straight World Cup; Unai Simón (Spain) won the Golden Glove; Pau Cubarsí (Spain) won Best Young Player.",
     "lastUpdated": "2026-08-10T00:00:00.000Z",
     "static": true
   },
   {
-    "id": "teams-competing",
-    "label": "Teams Competing",
-    "value": "48",
-    "color": "blue",
-    "source": "FIFA.com",
+    "id": "record-attendance",
+    "label": "Total Tournament Attendance",
+    "value": "6.81M",
+    "color": "green",
+    "source": "FIFA.com / Forbes",
     "contested": false,
-    "delta": "+16 from 2022",
+    "delta": "Nearly 2x the 1994 record",
+    "deltaNote": "A record 6,810,966 fans attended the 104 matches — nearly double the previous record set at the 1994 World Cup in the US — at 99.7% occupancy, averaging 65,351/match. The July 19 final sold out MetLife Stadium at 80,663.",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
+    "lastUpdated": "2026-08-10T00:00:00.000Z",
+    "static": true
+  },
+  {
+    "id": "final-tv-viewership",
+    "label": "World Cup Final US Viewership",
+    "value": "60M+",
+    "color": "green",
+    "source": "NBC New York / ESPN / Fox",
+    "contested": false,
+    "deltaNote": "The Spain-Argentina final drew 38.937M English-language viewers on Fox — a US record for a soccer broadcast — plus 22.6M on Telemundo, for 60M+ combined US viewers. FIFA projected the tournament's global broadcast audience at roughly 1.8 billion.",
+    "trend": "up",
+    "lastUpdated": "2026-08-10T00:00:00.000Z",
+    "static": true,
+    "sourceUrl": "https://www.nbcnewyork.com/world-cup/spain-argentina-ratings-tv-stream/6528785/"
+  },
+  {
+    "id": "projected-revenue",
+    "label": "FIFA Tournament Revenue",
+    "value": "$11B+",
+    "color": "green",
+    "source": "FIFA / NPR",
+    "contested": false,
+    "deltaNote": "FIFA confirmed tournament revenue exceeding $11B, pushing its full 2023–2026 commercial cycle past $15B — up from roughly $7.5B in the 2022 cycle. Days later, a separate FIFA plan to sell a 20% stake in a new commercial entity valued at $20B (targeting up to $4.2B, buyer led by Joshua Kushner's Thrive Eternal) was scrapped July 31 after UEFA and European federations threatened to boycott.",
+    "trend": "up",
+    "lastUpdated": "2026-08-10T00:00:00.000Z",
+    "static": true
+  },
+  {
+    "id": "record-us-tv-viewership",
+    "label": "Most-Watched Soccer Telecast in US History",
+    "value": "33.1M",
+    "color": "green",
+    "source": "Hollywood Reporter / NBCUniversal",
+    "contested": false,
+    "deltaNote": "USA's Round of 16 elimination to Belgium (Jul 6, Lumen Field, Seattle) drew 33.086M viewers on Fox — the most-watched soccer telecast in US history. Spain-France semifinal drew 11.462M on Fox, the most-watched men's World Cup semifinal in US English-language TV history. Mexico-England Round of 16 drew 23.2M Total Audience Delivery on Telemundo/Peacock — most-watched soccer match in US Spanish-language media history.",
+    "trend": "up",
+    "lastUpdated": "2026-07-16T18:24:40.000Z",
     "static": true
   },
   {
@@ -35,13 +73,14 @@
     "static": true
   },
   {
-    "id": "host-cities",
-    "label": "Host Cities",
-    "value": "16",
-    "color": "green",
+    "id": "teams-competing",
+    "label": "Teams Competing",
+    "value": "48",
+    "color": "blue",
     "source": "FIFA.com",
     "contested": false,
-    "deltaNote": "11 USA, 3 Mexico, 2 Canada",
+    "delta": "+16 from 2022",
+    "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
     "static": true
   },
@@ -59,35 +98,13 @@
     "static": true
   },
   {
-    "id": "projected-revenue",
-    "label": "FIFA Tournament Revenue",
-    "value": "$11B+",
+    "id": "host-cities",
+    "label": "Host Cities",
+    "value": "16",
     "color": "green",
-    "source": "FIFA / NPR",
+    "source": "FIFA.com",
     "contested": false,
-    "deltaNote": "FIFA confirmed tournament revenue exceeding $11B, pushing its full 2023–2026 commercial cycle past $15B — up from roughly $7.5B in the 2022 cycle. Days later, a separate FIFA plan to sell a 20% stake in a new commercial entity valued at $20B (targeting up to $4.2B, buyer led by Joshua Kushner's Thrive Eternal) was scrapped July 31 after UEFA and European federations threatened to boycott.",
-    "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00.000Z",
-    "static": true
-  },
-  {
-    "id": "global-viewers",
-    "label": "Expected Global Viewers",
-    "value": "~6 Billion",
-    "color": "blue",
-    "source": "FIFA / EMW Global",
-    "contested": false,
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
-  },
-  {
-    "id": "intl-visitors",
-    "label": "Expected International Visitors",
-    "value": "5 Million",
-    "color": "green",
-    "source": "FIFA Socioeconomic Impact Analysis",
-    "contested": true,
-    "contestNote": "Economists including Andrew Zimbalist warn US travel bans on 39 countries and aggressive immigration enforcement will suppress visitor numbers and economic returns below FIFA projections",
+    "deltaNote": "11 USA, 3 Mexico, 2 Canada",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
     "static": true
   },
@@ -180,17 +197,6 @@
     "static": true
   },
   {
-    "id": "intercontinental-playoffs",
-    "label": "Intercontinental Play-offs",
-    "value": "Complete",
-    "color": "green",
-    "source": "FIFA.com / ESPN",
-    "contested": false,
-    "deltaNote": "Iraq & DR Congo qualify — last 2 spots filled. Iraq beat Bolivia 2-1 → Group I (France, Senegal, Norway); DR Congo beat Jamaica 1-0 AET → Group K (Portugal, Colombia, Uzbekistan)",
-    "lastUpdated": "2026-04-02T00:00:00.000Z",
-    "static": true
-  },
-  {
     "id": "usmnt-last-result",
     "label": "USMNT Last Result",
     "value": "1-4 BEL (Eliminated, R16)",
@@ -200,67 +206,6 @@
     "deltaNote": "USA was eliminated in the Round of 16, losing 1-4 to Belgium at Lumen Field, Seattle (Jul 6). The match nonetheless drew a US-record 33.086M viewers on Fox, the most-watched soccer telecast in American television history. USA won Group D and beat Bosnia & Herzegovina 2-0 in the Round of 32 before the Belgium loss ended their run.",
     "trend": "down",
     "lastUpdated": "2026-07-16T18:24:40.000Z",
-    "static": true
-  },
-  {
-    "id": "teams-remaining",
-    "label": "Champion",
-    "value": "Spain",
-    "color": "green",
-    "source": "FIFA.com / ESPN",
-    "contested": false,
-    "deltaNote": "Spain beat Argentina 1-0 in extra time (Ferran Torres, 106') to win its second World Cup. Rodri (Spain) won the Golden Ball; Kylian Mbappé (France) won the Golden Boot (10 goals) for a second straight World Cup; Unai Simón (Spain) won the Golden Glove; Pau Cubarsí (Spain) won Best Young Player.",
-    "lastUpdated": "2026-08-10T00:00:00.000Z",
-    "static": true
-  },
-  {
-    "id": "record-us-tv-viewership",
-    "label": "Most-Watched Soccer Telecast in US History",
-    "value": "33.1M",
-    "color": "green",
-    "source": "Hollywood Reporter / NBCUniversal",
-    "contested": false,
-    "deltaNote": "USA's Round of 16 elimination to Belgium (Jul 6, Lumen Field, Seattle) drew 33.086M viewers on Fox — the most-watched soccer telecast in US history. Spain-France semifinal drew 11.462M on Fox, the most-watched men's World Cup semifinal in US English-language TV history. Mexico-England Round of 16 drew 23.2M Total Audience Delivery on Telemundo/Peacock — most-watched soccer match in US Spanish-language media history.",
-    "trend": "up",
-    "lastUpdated": "2026-07-16T18:24:40.000Z",
-    "static": true
-  },
-  {
-    "id": "record-attendance",
-    "label": "Total Tournament Attendance",
-    "value": "6.81M",
-    "color": "green",
-    "source": "FIFA.com / Forbes",
-    "contested": false,
-    "delta": "Nearly 2x the 1994 record",
-    "deltaNote": "A record 6,810,966 fans attended the 104 matches — nearly double the previous record set at the 1994 World Cup in the US — at 99.7% occupancy, averaging 65,351/match. The July 19 final sold out MetLife Stadium at 80,663.",
-    "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00.000Z",
-    "static": true
-  },
-  {
-    "id": "final-tv-viewership",
-    "label": "World Cup Final US Viewership",
-    "value": "60M+",
-    "color": "green",
-    "source": "NBC New York / ESPN / Fox",
-    "contested": false,
-    "deltaNote": "The Spain-Argentina final drew 38.937M English-language viewers on Fox — a US record for a soccer broadcast — plus 22.6M on Telemundo, for 60M+ combined US viewers. FIFA projected the tournament's global broadcast audience at roughly 1.8 billion.",
-    "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00.000Z",
-    "static": true,
-    "sourceUrl": "https://www.nbcnewyork.com/world-cup/spain-argentina-ratings-tv-stream/6528785/"
-  },
-  {
-    "id": "fifa-leadership-crisis",
-    "label": "FIFA Leadership Crisis",
-    "value": "Escalating",
-    "color": "red",
-    "source": "CNN / Al Jazeera / ESPN",
-    "contested": true,
-    "contestNote": "UEFA, CONCACAF, and the AFC accused Infantino of 'deception' and a 'fundamental breach of trust' (Aug 10 open letter) and demanded an independent review; Norway's FA president Lise Klaveness called for his resignation (Aug 7). FIFA's leadership publicly reaffirmed 'full support' for Infantino after an Aug 5 crisis meeting in Morocco, and President Trump defended him. The federation revolt widened through mid-August: Ireland (Aug 13), New Zealand — first Oceania break (Aug 14), Scotland (Aug 17), Israel (Aug 18), Montenegro/North Macedonia (Aug 20), and Italy's FIGC (Aug 26) all withdrew support; FIFA fired COO Kevin Lamour (Aug 17) after he publicly accused Infantino of misleading staff. Six Arab federations reaffirmed support (Aug 13) and Mexico remains CONCACAF's lone Infantino backer. Infantino defied a CONCACAF request and attended a Caribbean Football Union event (Aug 22); all six Nordic federations declared 'lost confidence' in him (Aug 23); UEFA's Čeferin ruled out a rival bid but said Infantino must quit or face a challenger, naming AFC's Sheikh Salman and CONCACAF's Montagliani as possibilities (Aug 24). The dispute escalated from political to legal on Aug 27, when court filings showed UEFA preparing a criminal complaint against Infantino in Switzerland for 'criminal mismanagement,' seeking FIFA documents from two Florida-based entities. The federation revolt widened further on Aug 30 when the Royal Dutch Football Association (KNVB) — one of FIFA's seven founding members — said it had lost confidence in Infantino and, unlike most federations, called for structural reform of the presidency itself (shifting power to the secretary-general), proposing an international FIFA reform summit in Amsterdam ahead of the March 18, 2027 Rabat election. FIFA counterattacked Sep 3, filing a motion in Colorado federal court accusing UEFA's discovery requests of being 'little more than press releases in further support of UEFA's smear campaign against FIFA and its leadership,' arguing UEFA lacks standing since no Swiss criminal case yet exists; FIFA repeated the 'smear campaign' framing again Sep 4. FIFA confirmed Sep 6 that Infantino will stand for a fourth term at the March 18, 2027 Rabat Congress, with no formal challenger yet declared ahead of the Nov 18, 2026 candidacy deadline. Belgium (Sep 7) and France (Sep 10) withdrew support over the plan and the Balogun red-card reversal. On Sep 10, UEFA urged the Manhattan federal court to reject a bid by FIFA's American subsidiaries (FIFA (Americas) Inc and FWC2026 US Inc) to intervene in UEFA's discovery fight, calling the subsidiaries improper 'stand-ins for FIFA and Infantino' with no direct legal interest in the case; the court has not yet ruled on either the discovery application or the intervention motion. FIFPRO Europe published a governance-reform report Sep 14; UEFA vice-president Laura McAllister said Sep 16 UEFA remains on track to find a credible challenger; English FA chair Debbie Hewitt demanded Infantino release the FFE and Balogun records Sep 17 ahead of the Oct 15 FIFA Council meeting; UEFA and CONCACAF jointly demanded a $2.1 billion reserve payout to member associations and DFB vice-president Hans-Joachim Watzke said Infantino 'must go, no ifs or buts' (both Sep 18); CAF invited its 54 member presidents, and Infantino, to an Oct 7-8 strategy conference in Cape Verde (Sep 19), underscoring Africa's bloc remains Infantino's strongest base. No resolution yet ahead of the March 18, 2027 FIFA presidential election in Rabat. Infantino wrote to member associations Sep 21 proposing a structured governance consultation and an independent external review ahead of the Oct 15 FIFA Council meeting, insisting FIFA's ‘democratic processes, independence and sporting authority were never for sale.’ Pressure widened beyond national federations on Sep 25 when England's Premier League, Spain's La Liga, Italy's Serie A and Germany's Bundesliga issued a joint statement calling the episode ‘one of the biggest abuses of power in FIFA's history’ and questioning the concentration of regulatory, commercial and political power in the presidency — though, like the leagues, they stopped short of demanding Infantino's resignation. Infantino called for a ‘culture of dialogue’ in response.",
-    "trend": "down",
-    "lastUpdated": "2026-12-20",
     "static": true
   }
 ]

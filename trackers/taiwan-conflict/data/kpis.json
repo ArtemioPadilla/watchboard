@@ -41,7 +41,7 @@
   {
     "id": "taiwan-defense-budget-2026",
     "label": "Taiwan Defense Budget 2026",
-    "value": "~$31B USD",
+    "value": "~$31B",
     "color": "amber",
     "source": "Taiwan MND / Lai Administration",
     "contested": false,
@@ -105,28 +105,9 @@
     "static": true
   },
   {
-    "id": "pla-resumption-jul2026",
-    "label": "PLA Activity (Sep 25, 2026) — Sorties Fall to 2 as Xi Departs Washington After 3-Day Visit",
-    "value": "2 sorties, 1 crossing, 6 PLAN + 5 official ships (Sep 25)",
-    "color": "red",
-    "source": "Taiwan MND / GlobalSecurity.org — September 25, 2026",
-    "contested": false,
-    "contestNote": "Sortie counts fluctuated between 1 and 29/day since Han Kuang 42 concluded Aug 14. Activity climbed for five straight days into the Jioupeng Base live-fire drill (Sep 16-18), then eased: Sep 19: 20 (13 crossing) -> Sep 20: 5 (5 crossing) -> Sep 21: 4 (3 crossing) -> Sep 22: 4 (4 crossing, all cross) -> Sep 23: 10 (9 crossing, highest since Sep 18) -> Sep 24: 10 (5 crossing) -> Sep 25: 2 (1 crossing) — sortie count dropped sharply as Xi Jinping concluded his three-day Washington state visit and departed. Taiwan MND figures unverified by PLA, which does not publish sortie data.",
-    "delta": "Sep 23: 10 (9 crossing, highest since Sep 18) → Sep 24: 10 (5 crossing) → Sep 25: 2 (1 crossing)",
-    "deltaNote": "Sortie count held at 10 for a second day on Sep 24 as Xi and Trump held formal talks, then fell sharply to 2 on Sep 25 as Xi departed Washington; full window sequence in map-lines.json.",
-    "trend": "down",
-    "lastUpdated": "2026-09-25T19:22:52.880Z",
-    "deltaDetail": {
-      "value": -8,
-      "direction": "down",
-      "period": "since Sep 23"
-    },
-    "static": true
-  },
-  {
     "id": "taiwan-defense-budget-2027",
-    "label": "Taiwan Defense Budget 2027 — Cabinet Approved Aug 20, 2026, First Time Above NT$1 Trillion",
-    "value": "NT$1.1225T (~$35B USD)",
+    "label": "Taiwan Defense Budget (2027, Proposed)",
+    "value": "NT$1.1225T (~$35B)",
     "color": "amber",
     "source": "Executive Yuan / Taipei Times / Aviation Week — August 20, 2026",
     "contested": false,
@@ -139,20 +120,9 @@
     "sourceUrl": "https://www.taipeitimes.com/News/front/archives/2026/08/20/2003862836"
   },
   {
-    "id": "us-intel-2027-invasion-assessment",
-    "label": "US Intel 2027 Invasion Assessment",
-    "value": "No imminent plan",
-    "color": "amber",
-    "source": "US Intelligence Community Annual Threat Report 2026 (Mar 18, 2026; confirmed by USNI News / Al Jazeera)",
-    "contested": true,
-    "contestNote": "Assesses China seeks control 'without force' in near term; does not assess zero risk. PLA capability milestone still expected 2027.",
-    "trend": "stable",
-    "lastUpdated": "2026-12-17"
-  },
-  {
     "id": "taiwan-drone-budget-legislative-outcome-aug2026",
-    "label": "Drone Procurement Budget — Cabinet Reportedly to Countersign Opposition's NT$240B Plan, Fund via Supplemental Budget (Aug 29, 2026)",
-    "value": "NT$240B / 6yr (NT$40B/yr)",
+    "label": "Drone Procurement Budget (6 Years)",
+    "value": "NT$240B",
     "color": "amber",
     "source": "Legislative Yuan / Taipei Times — August 27-29, 2026",
     "contested": true,

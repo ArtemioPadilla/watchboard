@@ -626,7 +626,9 @@ jobs:
               Use tracker's politicalAvatars. `quote` only with words you
               read on a page, copied exactly in the page's own language, with quoteSource { name, url, date "YYYY-MM-DD", tier };
               a script opens the page and drops a quote it does not print. No such page: leave both out.
-            - kpis.json: Most important quantitative metrics.
+            - kpis.json: Most important quantitative metrics. `value` is a number or a range and its unit, at most 40
+              characters; `label` what is measured, at most 60. A status is an event, not a KPI. Never cite a wiki.
+              econ.json follows the same rules and never repeats a KPI.
             - casualties.json, econ.json: Only if relevant to topic. `killed` is deaths only ("casualties" means killed and
               injured). econ `series` [{date, value}] only from a page that prints the figures, with seriesSource; never sparkData.
             - meta.json: Update dayCount, dateline, heroHeadline, lastUpdated.
@@ -739,6 +741,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: npx tsx scripts/settle-evidence.ts --base HEAD --tracker "$TRACKER_SLUG" --budget-seconds 240
+
+      - name: Keep figures that are figures, and one of each
+        # scripts/settle-figures.ts: a KPI that is a status or a sentence is left out.
+        if: steps.seed_changes.outputs.changed == 'true' && steps.seed_json.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-figures.ts --base HEAD --tracker "$TRACKER_SLUG"
 
       - name: Commit and push
         id: seed_push

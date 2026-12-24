@@ -84,7 +84,13 @@ jobs:
         continue-on-error: true
         run: |
           npx tsx scripts/kpi-refresh-static.ts --write >> "$GITHUB_STEP_SUMMARY"
-          git diff --name-only -- 'trackers/*/data/kpis.json' >> "$RUNNER_TEMP/kpi-feed-files.txt"
+          git diff --name-only -- 'trackers/*/data/kpis.json' 'trackers/*/data/casualties.json' >> "$RUNNER_TEMP/kpi-feed-files.txt"
+
+      # Brent comes from the feed to one card; the other topics that show it
+      # take it from there (ontology/figures.json).
+      - name: Give the same figure to every topic that shows it
+        continue-on-error: true
+        run: npx tsx scripts/settle-figures.ts --base HEAD --files-out "$RUNNER_TEMP/kpi-feed-files.txt"
 
       # A figure that only names its source gets the page of an event of its
       # topic that cites that source and tells the same number, once the page
@@ -388,9 +394,13 @@ jobs:
             - Not found, or only tier 4 sources: leave the KPI exactly as it is. Outcome
               "not_found". Never write a date on a figure you did not confirm today: a
               date is a claim that someone checked.
-            - `value` is a figure or a short status, at most 80 characters ("12,484",
-              "3.75–4.00%", "Signed Sep 21"). Context goes in `source`, `delta` or
-              `contestNote`. The schema rejects longer values.
+            - `value` is a number or a range and its unit, at most 40 characters ("12,484",
+              "3.75–4.00%", "$92.06/bbl"). A status ("Signed Sep 21") is an event, not a
+              figure. `label` says what is measured, at most 60 characters. Context goes in
+              `source`, `delta` or `contestNote`; `delta` has the value's unit and agrees with
+              `deltaDetail`. No reader text carries a YYYY-MM-DD date: write "Dec 10, 2026".
+              Never cite a wiki. A row that breaks this goes back to what it was
+              (scripts/settle-figures.ts).
             - Never invent a delta for a value that did not change.
             - `lastUpdated` is exactly "${{ steps.ctx.outputs.today }}" (a date, no time).
 
@@ -485,6 +495,10 @@ jobs:
             --plan "$RUNNER_TEMP/kpi-refresh/plan.json" --state public/_metrics/kpi-refresh.json \
             --files-out "$RUNNER_TEMP/kpi-files.txt"
 
+      - name: Give the same figure to every topic that shows it
+        continue-on-error: true
+        run: npx tsx scripts/settle-figures.ts --base HEAD --files-out "$RUNNER_TEMP/kpi-files.txt"
+
       - name: Commit and push
         id: push
         env:
@@ -497,8 +511,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          # Only the files the check wrote: kpis.json of trackers with an
-          # accepted KPI, and the state file.
+          # Only the files the check and the shared figures wrote, and the state file.
           while IFS= read -r f; do
             [ -n "$f" ] && git add -- "$f"
           done < "$RUNNER_TEMP/kpi-files.txt"

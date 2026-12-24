@@ -1,28 +1,8 @@
 [
   {
-    "id": "tsmc-global-foundry-share",
-    "label": "TSMC Global Foundry Share",
-    "value": "~72%",
-    "change": "+14.5% since 2021",
-    "direction": "up",
-    "sparkData": [
-      57,
-      60,
-      62,
-      65,
-      68,
-      70,
-      70.2,
-      72
-    ],
-    "color": "#2ecc71",
-    "source": "Focus Taiwan / TSMC Q2 2025",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
-  },
-  {
     "id": "taiwan-defense-budget-usd",
-    "label": "Taiwan Special Defense Procurement Budget — NT$8.81B PASSED May 29 (3rd Reading); HIMARS NT$800M Down Payment MET May 31 (Executive Yuan Emergency Reserve Backstop); NT$295B Special Package Active",
-    "value": "$9.3B (NT$295B special pkg)",
+    "label": "Special Defense Procurement Budget",
+    "value": "NT$295B ($9.3B)",
     "change": "NT$8.81B FY2026 annual tranche passed Legislative Yuan 3rd reading May 29 without opposition — clears HIMARS (82 launchers, NT$2.8B), M109A7 howitzers (NT$3.9B), anti-armor drones (NT$1.8B), Javelin + TOW 2B; NT$295B Cabinet-approved special package; NT$780B total LY authorization through 2033; HIMARS first payment (NT$800M) MET on May 31 deadline with Executive Yuan emergency reserve funds as backstop",
     "direction": "up",
     "sparkData": [
@@ -57,29 +37,9 @@
     "lastUpdated": "2026-03-21T06:00:00.000Z"
   },
   {
-    "id": "us-arms-sales-taiwan-cumulative",
-    "label": "US Arms Sales to Taiwan (2015–2025, Cumulative USD)",
-    "value": "$39B+",
-    "change": "+$11.2B Dec 2025; Iran war has not delayed shipments",
-    "direction": "up",
-    "sparkData": [
-      2.0,
-      4.5,
-      8.0,
-      12.0,
-      18.0,
-      22.0,
-      27.0,
-      39.0
-    ],
-    "color": "#3498db",
-    "source": "DSCA / US DoD Foreign Military Sales records; US Congressional testimony Mar 2026",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
-  },
-  {
     "id": "taiwan-gdp-growth",
-    "label": "Taiwan GDP Growth Rate (%) — Academia Sinica Raises 2026 Forecast to 10.16% (Jul 13, 2026), First Double-Digit Prediction",
-    "value": "10.16% (2026 forecast, Academia Sinica)",
+    "label": "Taiwan GDP Growth Forecast (2026, Academia Sinica)",
+    "value": "10.16%",
     "change": "Academia Sinica raised its 2026 forecast to 10.16% on Jul 13, 2026 — up sharply from 3.71% in Dec 2025 — the first Taiwanese think tank to predict double-digit growth; cites easing US tariff uncertainty and AI investment expansion; Q1 2026 grew 14.55% YoY; growth expected to moderate in H2 2026",
     "direction": "up",
     "sparkData": [
@@ -100,8 +60,8 @@
   },
   {
     "id": "tsmc-quarterly-revenue",
-    "label": "TSMC Revenue — Q2 2026 RECORD: NT$706.56B Net Income (+77.4% YoY, 5th Consecutive Record Quarter); $100B Additional Arizona Investment ($265B Total); FY2026 Outlook Raised to 40%+ Growth",
-    "value": "$40.2B Q2 2026 (NT$1,270.38B)",
+    "label": "TSMC Revenue (Q2 2026)",
+    "value": "$40.2B",
     "change": "Q2 2026: NT$1,270.38B revenue (+36.0% YoY, $40.20B USD +33.7% YoY); net income NT$706.56B (+77.4% YoY, EPS NT$27.25/$4.31 ADR) — record for 5th consecutive quarter, beating analyst estimates; CEO C.C. Wei announced additional $100B Arizona investment (total $265B committed); FY2026 revenue growth outlook raised from 30%+ to 40%+; FY2026 capex guidance lifted to $60-64B",
     "direction": "up",
     "sparkData": [
@@ -122,8 +82,8 @@
   },
   {
     "id": "tsmc-monthly-sales-aug2026",
-    "label": "TSMC Monthly Revenue — August 2026: Record NT$514.8B, +53.3% YoY on AI Chip Demand, First Month Above NT$500B",
-    "value": "NT$514.81B ($16.35B USD)",
+    "label": "TSMC Monthly Revenue (Aug 2026)",
+    "value": "NT$514.81B ($16.35B)",
     "change": "+53.3% YoY, +10.1% MoM (reported Sep 10, 2026)",
     "direction": "up",
     "sparkData": [
@@ -161,7 +121,7 @@
   },
   {
     "id": "global-conflict-cost-estimate",
-    "label": "Estimated Global Economic Cost of Taiwan Conflict (USD Trillions)",
+    "label": "Estimated Global Cost of a Taiwan War",
     "value": "$10T",
     "change": "One-time shock scenario",
     "direction": "down",
@@ -214,25 +174,6 @@
     "lastUpdated": "2026-03-21T06:00:00.000Z"
   },
   {
-    "id": "middle-east-conflict-energy-impact",
-    "label": "Iran Conflict Energy Cost Impact on PLA Operations",
-    "value": "Elevated",
-    "change": "Middle East fuel cost spike contributed to PLA Two-Sessions lull",
-    "direction": "up",
-    "sparkData": [
-      1,
-      1,
-      1,
-      1.2,
-      1.5,
-      1.8,
-      2.0
-    ],
-    "color": "#f39c12",
-    "source": "Focus Taiwan analysts / Taipei Times Mar 2026",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
-  },
-  {
     "id": "us-taiwan-trade-deal-jan2026",
     "label": "US-Taiwan Tariff Rate (Post-Jan 2026 Deal)",
     "value": "15%",
@@ -253,8 +194,8 @@
   {
     "id": "prc-defense-budget-2026",
     "label": "PRC Defense Budget 2026 (USD Billions)",
-    "value": "~$278B",
-    "change": "+7% vs 2025; 34th consecutive annual increase",
+    "value": "$281B",
+    "change": "+7.0%",
     "direction": "up",
     "sparkData": [
       178,
@@ -266,7 +207,7 @@
       278
     ],
     "color": "#e74c3c",
-    "source": "PRC State Council / National People's Congress, March 2026",
-    "lastUpdated": "2026-03-28T14:22:33.872Z"
+    "source": "Chinese Government NPC / US DoD",
+    "lastUpdated": "2026-05-25"
   }
 ]

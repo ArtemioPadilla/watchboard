@@ -22,7 +22,8 @@
     "delta": "vs. pembrolizumab alone; up from 44% at 18-month interim",
     "deltaNote": "5-year follow-up deepens the Phase 2b signal: HR 0.51 at 5 years vs. HR 0.56 at 18 months; first personalized mRNA cancer vaccine to sustain durable benefit at 5 years. Phase 3 INTerpath-001 confirmed the effect direction Aug 19, 2026 — first randomized Phase 3 trial ever to validate a personalized neoantigen cancer vaccine.",
     "trend": "up",
-    "lastUpdated": "2026-08-19"
+    "lastUpdated": "2026-08-19",
+    "static": true
   },
   {
     "id": "cancer-death-decline",
@@ -32,9 +33,13 @@
     "source": "American Cancer Society, Cancer Statistics 2026 (Jan 13, 2026)",
     "contested": false,
     "delta": "~4.8 million deaths averted",
-    "deltaDetail": { "value": 1, "direction": "up", "period": "since Cancer Facts & Figures 2024 (33%)" },
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Cancer Facts & Figures 2024 (33%)"
+    },
     "deltaNote": "Driven by screening, smoking cessation, and treatment advances including immunotherapy",
-    "trend": "down",
+    "trend": "up",
     "lastUpdated": "2026-12-18"
   },
   {
@@ -118,7 +123,8 @@
     "delta": "Veppanu (vepdegestrant) — ESR1-mutant HR+/HER2- breast cancer",
     "deltaNote": "World's first PROteolysis TArgeting Chimera (PROTAC) drug to receive regulatory approval for any disease; destroys the estrogen receptor protein entirely rather than blocking it, potentially overcoming endocrine resistance",
     "trend": "up",
-    "lastUpdated": "2026-05-07"
+    "lastUpdated": "2026-05-07",
+    "static": true
   },
   {
     "id": "fda-oncology-approvals-2026-ytd",
@@ -129,23 +135,13 @@
     "contested": false,
     "delta": "Sep additions: sevabertinib (Hyrnuo) expanded to first-line HER2-mutant NSCLC (Sep 9, 75% ORR), Pixclara (floretyrosine F 18) first-ever FET-PET glioma imaging agent (Sep 14)",
     "deltaNote": "ASCO 2026 (May 29–June 2) produced 5 Plenary Session results: daraxonrasib/RASolute 302 (pancreatic cancer, OS HR 0.40), adjuvant selpercatinib/LIBRETTO-432 (RET+ NSCLC, EFS HR 0.172), perioperative apalutamide/PROTEUS (high-risk prostate), abemaciclib/SARC041 (liposarcoma), plus intismeran autogene 5-year melanoma data (HR 0.51); pace continued through summer with approvals across kidney, prostate, sarcoma, transplant, breast, melanoma, myeloma, gastroesophageal, pancreatic, and blood cancer, plus a first-in-category diagnostic (Pixclara) in September",
-    "deltaDetail": { "value": 1, "direction": "up", "period": "since Sep 4" },
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Sep 4"
+    },
     "trend": "up",
     "lastUpdated": "2026-09-14"
-  },
-  {
-    "id": "galleri-mced-fda-review-status",
-    "label": "Galleri Multi-Cancer Early Detection Test — FDA Advisory Panel Review",
-    "value": "FDA approved Dec 15",
-    "color": "green",
-    "source": "STAT News / OncLive, Dec 15, 2026 (FDA premarket approval)",
-    "contested": true,
-    "contestNote": "NHS-Galleri missed its primary endpoint (stage III-IV incidence rate ratio 1.03); PATHFINDER 2 episode sensitivity was 35.0%. Approved for adults 50+ as a supplement to standard screening, conditional on a 35,000-patient post-approval study. The Sep 23 advisory panel voted 7-2 in favor.",
-    "delta": "First-ever FDA approval of a multi-cancer detection blood test",
-    "deltaDetail": { "value": 1, "direction": "up", "period": "since Sep 23 panel vote" },
-    "deltaNote": "Approval is a prerequisite for Medicare reimbursement of the $949 test, which was already sold as a lab-developed test.",
-    "trend": "up",
-    "lastUpdated": "2026-12-20"
   },
   {
     "id": "zenbexus-celmod-mrd-response",
@@ -159,23 +155,25 @@
     "deltaNote": "p<0.0001; 16-month median follow-up. High rates of neutropenia (90.2%) and infection (78.9%); REMS-restricted due to embryo-fetal toxicity risk.",
     "trend": "up",
     "lastUpdated": "2026-08-13",
-    "sourceUrl": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-iberdomide-daratumumab-and-hyaluronidase-fihj-and-dexamethasone"
+    "sourceUrl": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-iberdomide-daratumumab-and-hyaluronidase-fihj-and-dexamethasone",
+    "static": true
   },
   {
     "id": "daraxonrasib-pancreatic-os-hr",
-    "label": "Daraxonrasib OS Hazard Ratio vs. Chemo in 2L Pancreatic Cancer",
-    "value": "HR 0.40",
+    "label": "Daraxonrasib: Risk of Death vs. Chemo, Pancreatic Cancer",
+    "value": "0.40 (hazard ratio)",
     "color": "green",
     "source": "RASolute 302 Phase 3, NEJM / ASCO 2026 Plenary Session (June 1, 2026); FDA approval Aug 26, 2026",
     "contested": false,
     "delta": "13.2 months vs. 6.7 months median OS — first drug to nearly double survival in 2nd-line pancreatic cancer",
     "deltaNote": "Largest OS benefit ever demonstrated in a Phase 3 trial for pancreatic ductal adenocarcinoma. RAS mutations (primarily KRAS G12D, G12V) drive ~90% of PDAC; daraxonrasib is an oral pan-RAS(ON) inhibitor. UPDATE (Aug 26, 2026): FDA approved daraxonrasib as RASONQUE, the first RAS(ON)-targeted medicine to reach the US market for any cancer.",
     "trend": "up",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "static": true
   },
   {
     "id": "compass-ai-immunotherapy-accuracy-gain",
-    "label": "COMPASS AI Model Accuracy Gain vs. Prior Immunotherapy-Response Predictors",
+    "label": "COMPASS AI Accuracy Gain, Immunotherapy Response",
     "value": "+8.5%",
     "color": "blue",
     "source": "Harvard Medical School — Nature Medicine, July 3, 2026",
@@ -183,7 +181,8 @@
     "delta": "Also +15.7% AUPRC vs. 22 existing methods",
     "deltaNote": "Pan-cancer foundation model trained on 10,184 tumors across 33 cancer types, fine-tuned on 16 clinical cohorts (1,133 ICI-treated patients, 7 cancers, 6 checkpoint inhibitor regimens); generalizes to cancers/drugs not seen during fine-tuning",
     "trend": "up",
-    "lastUpdated": "2026-07-03"
+    "lastUpdated": "2026-07-03",
+    "static": true
   },
   {
     "id": "gedatolisib-first-pan-pi3k-mtor-approval",
@@ -195,19 +194,7 @@
     "delta": "VIKTORIA-1 triplet PFS 9.3 vs. 2.0 months (fulvestrant alone)",
     "deltaNote": "Only approved inhibitor of all class I PI3K isoforms (alpha, beta, delta, gamma) plus mTORC1 and mTORC2; approved with fulvestrant +/- palbociclib for PIK3CA-wild-type HR+/HER2- advanced breast cancer",
     "trend": "up",
-    "lastUpdated": "2026-07-14"
-  },
-  {
-    "id": "etcamah-ctdna-guided-approval",
-    "label": "Cancer Therapy Approved on ctDNA-Guided Early Treatment Switch (First Ever)",
-    "value": "1 (First Ever)",
-    "color": "green",
-    "source": "FDA — AstraZeneca Etcamah (camizestrant) accelerated approval, Sept 4, 2026",
-    "contested": true,
-    "contestNote": "FDA's Oncologic Drugs Advisory Committee voted 6-3 against approval, arguing SERENA-6 did not prove that switching therapy at ctDNA-detected molecular progression is superior to switching at radiologic progression. The FDA granted accelerated approval anyway, citing patient-reported quality-of-life benefits in the early-switch arm.",
-    "delta": "SERENA-6: 16.0 vs. 9.2 months median PFS (56% reduction in risk of progression or death)",
-    "deltaNote": "First FDA approval of any cancer therapy guided by blood-based circulating tumor DNA (ctDNA) detection of a resistance mutation before imaging shows progression; Guardant360 CDx approved as companion diagnostic. Could open a new liquid-biopsy-guided treatment paradigm across solid tumors if confirmatory data hold up.",
-    "trend": "up",
-    "lastUpdated": "2026-09-04"
+    "lastUpdated": "2026-07-14",
+    "static": true
   }
 ]

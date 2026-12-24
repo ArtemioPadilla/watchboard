@@ -19,7 +19,7 @@
   {
     "id": "iran_killed",
     "label": "Iran Killed",
-    "value": "~7,039+",
+    "value": "7,039+",
     "color": "red",
     "source": "Hengaw / HRANA / Iran Health Ministry / Iran International / Al Jazeera",
     "contested": true,
@@ -31,20 +31,21 @@
   },
   {
     "id": "us_killed",
-    "label": "US Killed",
-    "value": "23 (Pentagon tally, per Oct 30 reports)",
+    "label": "US Service Members Killed",
+    "value": "23",
     "color": "amber",
-    "source": "Pentagon / Washington Post / Time / NPR / AP",
+    "source": "Pentagon, Defense Casualty Analysis System (Stars and Stripes, Oct 29, 2026)",
     "contested": true,
     "contestNote": "Pentagon official figure via public Defense Casualty Analysis System: 18 KIA. Washington Post (Sept 18-19) reported at least 22 — a sixth official cited put it at 23 — per five to six US officials describing undisclosed deaths of personnel deployed to the theater during the conflict, not all of them combat-related; Pentagon has not confirmed the higher figure. This follows a similar, separate Intercept dispute (Apr 1-2) alleging ~750 total US killed/wounded against the Pentagon's tally — Pentagon denied; Congressional IG investigation requested. Known confirmed incidents: 6 Army Reserve (Kuwait, Feb 28); Sgt. Pennington (Mar 8); 6 KC-135 crew (Iraq crash, Mar 13); 2 aircrew shot down by Iranian fire (Apr 6, both recovered); 6 KC-135 crew killed in a second Iraq crash (Jul 8-9). Jul 13: Iran claimed (disputed/unverified) to have killed 3 additional US troops in Kuwait via drone/missile strike — conflicts with official US tally. Oct 10 (Day 225): Pentagon officially raised the death toll to 21.",
-    "delta": "+2 (Pentagon tally reportedly raised from 21 to 23)",
+    "delta": "includes noncombat deaths; 865 wounded",
     "deltaDetail": {
       "value": 2,
       "direction": "up",
       "period": "since Oct 10"
     },
     "trend": "up",
-    "lastUpdated": "2026-10-30T02:30:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.stripes.com/theaters/middle_east/2026-10-29/pentagon-iran-war-troops-deaths-23299434.html"
   },
   {
     "id": "israel_killed",
@@ -73,19 +74,19 @@
   {
     "id": "lebanon_killed",
     "label": "Lebanon Killed",
-    "value": "4,321+",
+    "value": "4,393",
     "color": "red",
-    "source": "Lebanese Ministry of Health / Al Jazeera / NPR / France 24 / UNICEF / Times of Israel / Washington Post",
-    "contested": false,
-    "delta": "+728",
-    "deltaNote": "4,321+ killed, 12,121+ wounded per Lebanese Ministry of Health as of late June/early July 2026 (up from 3,593+ on Jun 7). Jun 18 (Day 111): Israeli strikes on outskirts of Nabatieh, Sidon, and Tyre killed at least 47, injured 97 — one of the deadliest single days of the Lebanon front. Jun 8 (Day 101): Israeli strike on Tyre killed 8, wounded 32. UN News: ~12 children killed or maimed daily in Lebanon despite the nominal truce. Jun 26: Rubio announced a US-mediated Israel-Lebanon 'lasting peace' framework requiring Hezbollah disarmament; Hezbollah rejected it Jun 27. Netanyahu/Katz reaffirmed Israeli forces will remain in south Lebanon security zones indefinitely.",
+    "source": "Lebanese authorities (Anadolu, Dec 24, 2026)",
+    "contested": true,
     "trend": "up",
-    "lastUpdated": "2026-07-16T18:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://aa.com.tr/en/middle-east/israel-launches-airstrikes-shells-southern-lebanon-despite-withdrawal-deal/4169952",
+    "contestNote": "Ministry does not separate combatants from civilians; Israel says ~1,700–2,500 were Hezbollah fighters."
   },
   {
     "id": "brent_crude",
     "label": "Brent Crude",
-    "value": "~$92.06/bbl",
+    "value": "$92.06/bbl",
     "color": "red",
     "source": "Euronews (Dec 23, 2026); The National: Brent $93.63 on Dec 22 as tanker attacks spread to Basra",
     "contested": false,
@@ -102,8 +103,8 @@
   },
   {
     "id": "hormuz_corridor_status",
-    "label": "Hormuz Corridor Status",
-    "value": "Traffic ~80% below pre-war (UKMTO, Dec 11)",
+    "label": "Ship Traffic Through Hormuz vs. Prewar",
+    "value": "~80% lower",
     "color": "red",
     "source": "Anadolu Agency / UKMTO (Dec 11, 2026)",
     "contested": true,

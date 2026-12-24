@@ -25,7 +25,7 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.03,"direction":"up","period":"since 2026-05-08"},
+    "deltaDetail": {"value":0.07,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/NGDPD@WEO/SAU"
   },
   {
@@ -48,19 +48,20 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":1.8,"direction":"up","period":"since 2026-04-26"},
+    "deltaDetail": {"value":1.67,"direction":"up","period":"vs 2024"},
     "trend": "up",
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SA"
   },
   {
     "id": "yemen-war-deaths",
     "label": "Yemen War Total Deaths (est.)",
-    "value": "233,000+",
+    "value": "377,000+",
     "color": "red",
-    "source": "UN OHCHR, Dec 2020",
+    "source": "UN Development Programme / UN News, Dec 2021",
     "contested": true,
-    "contestNote": "Saudi-led coalition disputes indirect-cause methodology; HRW tallies 19,200+ direct coalition airstrike casualties. All parties bear responsibility.",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "contestNote": "~60% attributed to indirect causes (famine, disease, lack of healthcare); Saudi-led coalition disputes indirect-cause methodology. ACLED's narrower direct-violence tally separately recorded 70,000+ direct fatalities. Figure pre-dates the 2026 escalation.",
+    "lastUpdated": "2026-12-22",
+    "trend": "up"
   },
   {
     "id": "non-oil-gdp-share",

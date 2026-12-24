@@ -10,7 +10,8 @@
     "delta": "+400M in 2023",
     "deltaNote": "Demand declining sharply from 2022 peak as pandemic wanes",
     "trend": "down",
-    "lastUpdated": "2026-04-14T00:00:00.000Z"
+    "lastUpdated": "2026-04-14T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "countries-mrna-authorized",
@@ -38,7 +39,7 @@
   },
   {
     "id": "mrna-4157-phase2-efficacy",
-    "label": "V940/mRNA-4157 Melanoma Death Rate Reduction (5-Year Follow-Up)",
+    "label": "V940/mRNA-4157: Lower Risk of Recurrence or Death (5 Years)",
     "value": "49%",
     "color": "green",
     "source": "Moderna/Merck KEYNOTE-942 Phase 2 5-Year Follow-Up (Jan 2026)",
@@ -47,7 +48,8 @@
     "delta": "+5pp vs. 2-year readout",
     "deltaNote": "Durable benefit confirmed at 5 years; Phase 3 primary results expected 2026–2027",
     "trend": "up",
-    "lastUpdated": "2026-04-21T14:30:00.000Z"
+    "lastUpdated": "2026-04-21T14:30:00.000Z",
+    "static": true
   },
   {
     "id": "approved-non-covid-mrna",
@@ -71,7 +73,8 @@
     "contestNote": "SARS-CoV-2 genome published Jan 10, 2020; BNT162b2 EUA Dec 11, 2020",
     "delta": "Record: fastest vaccine in history",
     "trend": "stable",
-    "lastUpdated": "2026-04-14T00:00:00.000Z"
+    "lastUpdated": "2026-04-14T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mrna-pipeline-companies",
@@ -113,21 +116,8 @@
     "sourceUrl": "https://www.cnn.com/2026/04/20/health/cancer-research-mrna-vaccines"
   },
   {
-    "id": "mrna-flu-vaccine-pdufa-2026",
-    "label": "mRNA Flu Vaccine (mFLUSIVA/mRNA-1010) FDA Status",
-    "value": "Approved Aug 5, 2026",
-    "color": "green",
-    "source": "FDA approval Aug 5 2026; VRBPAC vote June 18 2026",
-    "contested": false,
-    "contestNote": "FDA granted traditional approval for ages 50–64 and accelerated approval for ages 65+ (pending a postmarketing confirmatory study), completing a regulatory turnaround from the February 2026 Refusal-to-File episode via a unanimous 9-0 VRBPAC vote on June 18, 2026. Phase 3 efficacy: 26.6% relative vaccine efficacy vs. standard-dose comparator (40,805 participants; 27.4% in adults 65+), rising to 47.9% against severe outcomes.",
-    "delta": "FDA-approved — first mRNA seasonal flu vaccine in the US",
-    "deltaNote": "Moderna's 5th globally approved product, 4th FDA approval; supply expected at retailers ahead of the 2026-27 flu season; mRNA-1010 also under review in the EU, Canada, and Australia",
-    "trend": "up",
-    "lastUpdated": "2026-08-05T00:00:00.000Z"
-  },
-  {
     "id": "biontech-pumitamig-nsclc-orr-2026",
-    "label": "Pumitamig + Chemo Objective Response Rate in 1L NSCLC (ROSETTA Lung-02, Phase 2)",
+    "label": "Pumitamig + Chemo Response Rate, Lung Cancer (Phase 2)",
     "value": "57–68%",
     "color": "green",
     "source": "BioNTech/BMS ASCO 2026 presentation (abstract #8513), May 30 2026; BioNTech Q2 2026 corporate update, Aug 4 2026",
@@ -136,11 +126,12 @@
     "delta": "PD-L1-negative subgroup data added (Q2 2026 update)",
     "deltaNote": "Pumitamig (BNT327) is a PD-L1×VEGF-A bispecific, not an mRNA vaccine per se, but a centerpiece of BioNTech's combined mRNA/immuno-oncology pipeline; now the subject of four registrational programs in lung cancer",
     "trend": "up",
-    "lastUpdated": "2026-08-04T00:00:00.000Z"
+    "lastUpdated": "2026-08-04T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "bnt116-nsclc-orr-2026",
-    "label": "BNT116 mRNA Lung Cancer Vaccine Objective Response Rate (Phase 1 + cemiplimab)",
+    "label": "BNT116 Lung Cancer Vaccine Response Rate (Phase 1)",
     "value": "45%",
     "color": "green",
     "source": "BioNTech Q1 2026 Corporate Update; LuCa-MERIT-1 trial",
@@ -149,6 +140,7 @@
     "delta": "First shared-antigen mRNA vaccine to show tumor shrinkage in lung cancer",
     "deltaNote": "BNT116 targets six tumor-associated antigens (CLDN6, KK-LC1, MAGE-A3, MAGE-A4, MAGE-C1, PRAME); active in NSCLC where standard-of-care checkpoint inhibitors alone achieve ~20-30% ORR",
     "trend": "up",
-    "lastUpdated": "2026-05-08T09:45:00.000Z"
+    "lastUpdated": "2026-05-08T09:45:00.000Z",
+    "static": true
   }
 ]

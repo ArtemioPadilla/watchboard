@@ -209,15 +209,19 @@ jobs:
             - `sourceUrl` here and in casualties and econ: the page you opened that prints the figure (never a front
               page), whose publisher `source` names. A script opens it; no such page: leave it out
             - Cover the most important quantitative metrics for the topic
-            - Use up-to-date figures from reliable sources
+            - Use up-to-date figures from reliable sources, never a wiki
+            - `value` is a number or a range and its unit, at most 40 characters; `label` what is measured, at most 60.
+              A status is an event, not a KPI. Dates a reader sees are written "Dec 10, 2026"
 
             **casualties.json** (array of CasualtyRow objects — see CasualtyRowSchema):
             - Only populate if relevant to the tracker topic
             - Each row: { id, category, killed, injured, source, sourceUrl?, tier, contested, note, lastUpdated }
-            - `killed` is deaths only. "Casualties" in a source means killed AND injured: never copy that figure there
+            - `killed` is deaths only. "Casualties" in a source means killed AND injured: never copy that figure there.
+              `injured` is people hurt: the displaced, the missing and case counts go in `note`
 
             **econ.json** (array of EconItem objects — see EconItemSchema):
             - Only populate if relevant to the tracker topic
+            - Same rules for `label` and `value` as a KPI, and never what a KPI already says
             - Each item: { id, label, value, change, direction, color, source, sourceUrl?, series?, seriesSource? }
             - `series` [{date, value}] (oldest first, ending in `value`) only from a page that prints the figures, with
               seriesSource { name, url, tier }; a script checks them. Never write sparkData
@@ -365,6 +369,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: npx tsx scripts/settle-evidence.ts --base HEAD --tracker "$TRACKER_SLUG" --budget-seconds 240
+
+      - name: Keep figures that are figures, and one of each
+        # scripts/settle-figures.ts: a KPI that is a status or a sentence is left out.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-figures.ts --base HEAD --tracker "$TRACKER_SLUG"
 
       - name: Validate Zod schemas
         id: validate_schemas

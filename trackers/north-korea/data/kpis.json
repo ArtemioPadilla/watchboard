@@ -58,17 +58,18 @@
   },
   {
     "id": "years-kim-dynasty",
-    "label": "Years of Continuous Kim Dynasty Rule",
+    "label": "Years of Kim Family Rule",
     "value": "78",
     "color": "blue",
     "source": "DPRK founding 1948 to present",
     "contested": false,
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "dayCounter": {"from":"1948-09-09","mode":"yearsSince"}
   },
   {
     "id": "dprk-troops-russia",
-    "label": "DPRK Troops Deployed to Russia (Cumulative Since Oct 2024)",
-    "value": "16,000+ deployed; up to 50,000 more planned",
+    "label": "DPRK Troops Sent to Russia (Since Oct 2024)",
+    "value": "16,000+",
     "color": "red",
     "source": "South Korean Defense Intelligence Agency, Aug 23, 2026; Zelensky statement Aug 8, 2026",
     "contested": true,
@@ -79,7 +80,7 @@
   },
   {
     "id": "russia-artillery-shells-supplied",
-    "label": "Artillery Shells Supplied to Russia (152mm-equivalent, Cumulative)",
+    "label": "Artillery Shells Supplied to Russia (Cumulative)",
     "value": "15M+ rounds",
     "color": "amber",
     "source": "South Korean Defense Intelligence Agency, Aug 23, 2026",

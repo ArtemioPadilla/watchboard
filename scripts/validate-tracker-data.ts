@@ -66,6 +66,10 @@ import { z } from 'zod';
 import * as S from '../src/lib/schemas.js';
 import { collectEvents, findDuplicateEventIds, lineOfEvent } from './lib/event-ids.js';
 import { trackerPlaceIssues } from './lib/place-check-node.js';
+import { figureIssues, type Corpus } from './lib/figure-check.js';
+import type { Row } from './lib/rows-file.js';
+import { FIGURE_FILES, type FigureFile } from './lib/shared-figures.js';
+import { loadFigures } from './settle-figures.js';
 import { strayDataFiles } from './lib/stray-data-files.js';
 import { dateConflicts, pairKey, type DatedEvent } from './lib/date-conflicts.js';
 import { erasOutOfOrder, strayEvents, type Era } from './lib/timeline-eras.js';
@@ -82,7 +86,7 @@ import { undeclaredCategories, similarCategoryColors, MIN_CATEGORY_COLOR_DISTANC
 type Issue = {
   tracker: string;
   file: string;
-  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era' | 'who' | 'place';
+  kind: 'json' | 'schema' | 'duplicate' | 'stray' | 'color' | 'era' | 'who' | 'place' | 'figure';
   line?: number;
   field?: string;
   message: string;
@@ -91,7 +95,7 @@ type Issue = {
 type Warning = {
   tracker: string;
   file: string;
-  kind: 'thumbnail' | 'day-counter' | 'check-date' | 'category' | 'date' | 'who';
+  kind: 'thumbnail' | 'day-counter' | 'check-date' | 'category' | 'date' | 'who' | 'figure';
   count: number;
   message: string;
 };
@@ -419,6 +423,7 @@ async function main() {
 
   let filesChecked = 0;
   const dated: (DatedEvent & { file: string })[] = [];
+  const corpus = new Map<string, Partial<Record<FigureFile, readonly Row[]>>>();
 
   for (const slug of slugs) {
     const dataDir = path.join(trackersDir, slug, 'data');
@@ -460,6 +465,8 @@ async function main() {
           warnings.push({ tracker: slug, file: relFile, kind: 'check-date', count: early.length, message: `${early.length} figure(s) checked before the day of the page they cite (${early.join(', ')}): lastUpdated is wrong.` });
         }
       }
+      const figureFile = FIGURE_FILES.find((f) => `${f}.json` === base);
+      if (figureFile && Array.isArray(parsed.value)) corpus.set(slug, { ...corpus.get(slug), [figureFile]: parsed.value as Row[] });
       if (base === 'kpis.json') {
         const frozen = frozenDayCountKpis(parsed.value);
         if (frozen.length) {
@@ -551,6 +558,11 @@ async function main() {
         st.kind === 'former' && st.period.value.type === 'item' ? [`${id}: ${st.period.value.label} holds that office since ${st.period.validFrom}`] : []));
     issues.push(...who.issues);
     warnings.push(...who.warnings);
+  if (!syntaxOnly && !datesOnly) {
+    const found = figureIssues(corpus as Corpus, loadFigures(process.cwd()));
+    const at = (ref: string) => { const [tracker, file, id] = ref.split('/'); return { tracker, file: `trackers/${tracker}/data/${file}.json`, id }; };
+    for (const e of found.errors) { const { id, ...where } = at(e.ref); issues.push({ ...where, kind: 'figure', field: id, message: e.message }); }
+    for (const w of found.warnings) { const { id, ...where } = at(w.ref); warnings.push({ ...where, kind: 'figure', count: 1, message: `${id}: ${w.message}` }); }
   }
 
   if (jsonOutput) {
@@ -558,7 +570,7 @@ async function main() {
   } else {
     // Warnings go to stdout and never change the exit code.
     for (const w of warnings) {
-      const label = { thumbnail: 'THUMBNAIL', category: 'MAP CATEGORY', date: 'DATE', who: 'WHO IS WHO', 'day-counter': 'DAY COUNTER', 'check-date': 'CHECK DATE' }[w.kind];
+      const label = { thumbnail: 'THUMBNAIL', category: 'MAP CATEGORY', date: 'DATE', who: 'WHO IS WHO', 'day-counter': 'DAY COUNTER', 'check-date': 'CHECK DATE', figure: 'FIGURE' }[w.kind];
       console.log(`::warning file=${w.file}::${label}: ${w.message}`);
     }
     if (issues.length === 0) {

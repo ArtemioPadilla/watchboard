@@ -8,7 +8,8 @@
     "contested": true,
     "contestNote": "Official figure of 30 is widely rejected. Estimates from journalists, survivors, and researchers range from 200 to 400 dead. The 1993 National Security Archive documents cite at least 200–300 killed.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "estimated-dead",
@@ -19,7 +20,8 @@
     "contested": true,
     "contestNote": "Journalist Elena Poniatowska's landmark 1971 book \"La Noche de Tlatelolco\" and declassified NSA cables from 1968 suggest death tolls far exceeding official figures. Some witnesses report bodies removed by army trucks overnight.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "detained",
@@ -30,7 +32,8 @@
     "contested": true,
     "contestNote": "Estimates of those detained range from 1,500 to 2,500. Many were held at Campo Militar No. 1 (Military Camp 1) without charge. Exact numbers remain unknown.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "days-since-massacre",
@@ -41,11 +44,7 @@
     "contested": false,
     "trend": "up",
     "delta": "+365/yr",
-    "deltaDetail": {
-      "value": 31,
-      "direction": "up",
-      "period": "since 2026-10-09"
-    },
+    "deltaDetail": {"value":31,"direction":"up","period":"since Oct 9, 2026"},
     "lastUpdated": "2026-11-09",
     "dayCounter": { "from": "startDate", "mode": "daysSince" }
   },
@@ -58,18 +57,20 @@
     "contested": false,
     "contestNote": "Despite the 2006 FEMOSPP report naming Díaz Ordaz, Echeverría, and senior military officers as responsible for genocide and crimes against humanity, all charges were ultimately dropped or dismissed. No perpetrator has served prison time.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "declassified-docs",
     "label": "Declassified US Documents",
-    "value": "~500+",
+    "value": "500+",
     "color": "blue",
     "source": "NSA / CIA / State Dept via National Security Archive",
     "contested": false,
     "contestNote": "Hundreds of US government documents released since 1997 through Freedom of Information Act requests by the National Security Archive reveal CIA and NSA surveillance of Mexican student movement and knowledge of the massacre.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "student-strike-duration",
@@ -92,6 +93,7 @@
     "contested": false,
     "contestNote": "The 1968 Mexico City Summer Olympics opened October 12, 1968 — just 10 days after the massacre. The government's desire to project stability before the world stage is considered a key factor in the decision to use lethal force.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   }
 ]
