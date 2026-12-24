@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-24T13:25:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "moldova-transnistria"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.pravda.com.ua/eng/news/2026/12/24/8069279/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

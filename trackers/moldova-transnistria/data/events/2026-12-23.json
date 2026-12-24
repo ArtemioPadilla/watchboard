@@ -2,10 +2,16 @@
   {
     "id": "suspected-drone-wreckage-moldova-ukraine-border-dec23",
     "year": "Dec 23, 2026",
-    "title": "Suspected drone wreckage found in Moldova near the Ukrainian border",
+    "title": "Drone that crashed in Moldova's Soroca district carried a 90 kg thermobaric warhead",
     "type": "conflict.mobilize",
-    "detail": "TVP World reported on December 23 that suspected drone wreckage was found in Moldova near the border with Ukraine.",
+    "detail": "A drone crashed in a ploughed field outside the village of Țepilova, Soroca district, on December 23. Moldovan police found parts of a wing, the central fuselage and the engine, and about 200 m away an explosive element of roughly 90 kg with a thermobaric effect. Police said experts were preparing the site for a controlled detonation. European Pravda reported the details on December 24, citing NewsMaker.",
     "sources": [
+      {
+        "name": "European Pravda",
+        "tier": 2,
+        "url": "https://www.pravda.com.ua/eng/news/2026/12/24/8069279/",
+        "pole": "western"
+      },
       {
         "name": "TVP World (via Google News)",
         "tier": 4,
@@ -16,10 +22,20 @@
     "weaponTypes": [
       "drone"
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single aggregator link (tier 4); the original TVP World article could not be resolved or read, so only the headline is supported. No official Moldovan confirmation seen.",
-    "status": "unverified",
-    "media": []
+    "confidence": "medium",
+    "eventConfidence": "verified",
+    "confidenceReason": "Tier 2 report (European Pravda) quoting Moldovan police via NewsMaker.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.pravda.com.ua/eng/news/2026/12/24/8069279/",
+        "thumbnail": "https://uimg.pravda.com.ua/buckets/upstatic/images/doc/1/6/983717/166fc41da4495405cdf692b0a2fec3fa.jpeg?w=1200&q=85&stamp=1798112280",
+        "caption": "Drone that crashed in Moldova had 90kg warhead",
+        "source": "European Pravda",
+        "width": 1200,
+        "height": 675,
+        "format": "webp"
+      }
+    ]
   }
 ]
