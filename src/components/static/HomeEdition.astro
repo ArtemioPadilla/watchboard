@@ -9,6 +9,7 @@ import { t, tf } from '../../i18n/translations';
 import type { HomeLead } from '../../lib/home-edition';
 import { homeDay } from '../../lib/home-edition';
 import { mapPath } from '../../lib/site-menu';
+import EditionPeople from './EditionPeople.astro';
 import FollowedTopics from './FollowedTopics.astro';
 import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
 
@@ -58,6 +59,8 @@ const edition = data?.kind === 'edition';
       </ol>
     </>
   )}
+
+  {edition && <EditionPeople date={data!.date!} locale={locale} latest compact />}
 
   <FollowedTopics locale={locale} />
 

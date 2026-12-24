@@ -1,0 +1,46 @@
+---
+/** Who is in an edition, as links to their profiles (plan 8.3); nothing when it names nobody with one. */
+import { t, type Locale } from '../../i18n/translations';
+import { loadEditions } from '../../lib/edition-node';
+import { editionPeople } from '../../lib/edition-people-node';
+import { entityPath } from '../../lib/ontology/entity-path';
+
+interface Props {
+  /** Day of the edition. */
+  date: string;
+  locale: Locale;
+  /** The latest one: "today". */
+  latest?: boolean;
+  /** Names alone, without who they are. */
+  compact?: boolean;
+}
+
+const { date, locale, latest = false, compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const people = editionPeople(loadEditions().find((e) => e.date === date), locale, base);
+---
+{people.length > 0 && (
+  <section class:list={['people', compact && 'is-compact']} aria-labelledby="people-h" data-testid="edition-people">
+    <h2 id="people-h">{t(latest ? 'people.today' : 'people.edition', locale)}</h2>
+    <ul>
+      {people.map((p) => (
+        <li><a href={p.href} class:list={[compact && 'wb-pill']}>{p.name}</a>{!compact && p.description && <span>{p.description}</span>}</li>
+      ))}
+    </ul>
+    <p><a href={entityPath(undefined, locale, base)}>{t('people.all', locale)}</a></p>
+  </section>
+)}
+
+<style>
+  .people { padding: 26px 0; border-top: 1px solid var(--border); }
+  .people h2 { margin: 0 0 8px; font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; }
+  .people ul { list-style: none; margin: 0; padding: 0; }
+  .people li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 7px 0; }
+  .people a { display: inline-flex; align-items: center; min-height: 28px; color: var(--text-primary); text-underline-offset: 3px; }
+  .people li a { font-size: 1.0625rem; font-weight: 600; }
+  .people span { font-size: 0.95rem; color: var(--text-secondary); }
+  .people p { margin: 8px 0 0; font-size: 0.95rem; }
+  .is-compact ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .is-compact li { padding: 0; }
+  .is-compact li a.wb-pill { min-height: 36px; font: 500 var(--size-control)/1.2 var(--font-text); }
+</style>

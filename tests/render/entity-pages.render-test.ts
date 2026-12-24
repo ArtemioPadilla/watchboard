@@ -96,7 +96,7 @@ describe('an entity page', () => {
     const html = await render('es');
     expect(html).toContain('<html lang="es"');
     expect(html).toContain(`>${page.labels.es ?? page.labels.en}</h1>`);
-    expect(html).toContain('Hechos más recientes');
+    expect(html).toContain('Lo más reciente');
     expect(html).toContain('Resumen generado con IA a partir de fuentes citadas');
     expect(html).toContain('href="/es/methodology/"');
     const links = hrefs(html);
@@ -131,6 +131,25 @@ describe('an entity page', () => {
     expect(entity!.url).toBe(`${SITE}/entity/${page.id}/`);
     const es = jsonLdBlocks(await render('es')).find((b) => b.sameAs);
     expect(es!.url).toBe(`${SITE}/es/entity/${page.id}/`);
+  });
+});
+
+describe('a profile answers who it is before anything else (plan 8.3)', () => {
+  const pages = getEntityPages();
+  const render = (id: string) => container.renderToString(EntityPageEs, { props: { page: pages.get(id)! }, params: { id }, request: new Request(`${SITE}/es/entity/${id}/`) });
+
+  it('the Jalisco cartel: plain Spanish, then what is happening in its topic, before the list of topics', async () => {
+    const html = await render('Q6126837');
+    const at = (x: string) => { const i = html.indexOf(x, html.indexOf('<main')); expect(i, x).toBeGreaterThan(0); return i; };
+    expect(html).not.toMatch(/narco-?terrorist/i);
+    expect(at('Organización criminal mexicana')).toBeLessThan(at('data-testid="entity-now"'));
+    expect(at('data-testid="entity-now"')).toBeLessThan(at('id="entity-trackers"'));
+    expect(html.slice(at('data-testid="entity-now"'), at('id="entity-trackers"'))).toContain(`href="/es/${pages.get('Q6126837')!.mainTopic}/"`);
+  });
+
+  it('a person says what they head and since when; a country, who heads it', async () => {
+    expect(await render('Q22686')).toMatch(/data-testid="entity-office"[^>]*>Jefatura de Estado, Estados Unidos, desde el \d+ \w+ \d{4}/);
+    expect((await render('Q801')).replace(/<[^>]+>/g, '')).toMatch(/Jefatura de gobierno: \S.{3,40}, desde el \d+ \w+ \d{4}/);
   });
 });
 

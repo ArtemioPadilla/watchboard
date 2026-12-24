@@ -14,6 +14,7 @@ import FollowButton from './FollowButton.astro';
 import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
 import NewsletterSignup from './NewsletterSignup.astro';
+import EditionPeople from './EditionPeople.astro';
 import FollowedTopics from './FollowedTopics.astro';
 import PublishedAt from './PublishedAt.astro';
 import VideoPlayer from './VideoPlayer.astro';
@@ -130,6 +131,7 @@ const label = {
       <p><a href={`${basePath}${es ? 'es/temas' : 'topics'}/#g-economy`}>{label.economyAll}</a></p>
     </section>
   )}
+  <EditionPeople date={v.date} locale={locale} latest={latest} />
 
   {latest && <FollowedTopics locale={locale} />}
 
