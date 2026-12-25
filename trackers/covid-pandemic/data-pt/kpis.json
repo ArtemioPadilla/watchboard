@@ -4,12 +4,13 @@
     "label": "Mortes confirmadas por covid-19",
     "value": "7.1 Million",
     "color": "red",
-    "source": "WHO COVID-19 Dashboard",
+    "source": "WHO via Our World in Data (7,119,369 as of Dec 6, 2026)",
     "contested": true,
     "contestNote": "Amplamente considerado uma grave subcontagem devido a testagem limitada e certificação de óbitos inconsistente no mundo",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://ourworldindata.org/grapher/cumulative-covid-deaths-region?tab=table"
   },
   {
     "id": "excess-mortality",
@@ -21,35 +22,38 @@
     "contestNote": "A Lancet estimou 18,2 milhões; as estimativas do IHME chegam a 36 milhões até 2023",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.who.int/news/item/05-05-2022-14.9-million-excess-deaths-were-associated-with-the-COVID-19-pandemic-in-2020-and-2021"
   },
   {
     "id": "total-cases",
     "label": "Casos confirmados no mundo",
-    "value": "755 Million",
+    "value": "765 Million",
     "color": "amber",
-    "source": "WHO COVID-19 Dashboard (at PHEIC end, May 2023)",
+    "source": "WHO EMRO, May 13, 2023 (PHEIC ended May 5)",
     "contested": true,
     "contestNote": "A contagem real de infecções é estimada em 3 a 5 vezes maior devido a casos assintomáticos e testagem limitada",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.emro.who.int/pandemic-epidemic-diseases/covid-19/covid-19-situation-updates-for-week-19-06-13-may-2023.html"
   },
   {
     "id": "vaccines-administered",
     "label": "Doses de vacina administradas no mundo",
-    "value": "13.5 Billion",
+    "value": "13.7 Billion",
     "color": "green",
-    "source": "Our World in Data / WHO",
+    "source": "WHO via Our World in Data, Aug 2024 (last update)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://ourworldindata.org/grapher/cumulative-covid-vaccinations?tab=table"
   },
   {
     "id": "pheic-duration",
     "label": "Duração da ESPII",
     "value": "1,191 Days",
     "color": "amber",
-    "source": "WHO (Jan 30, 2020 – May 5, 2023)",
+    "source": "Gavi, May 5, 2023 (days counted from the two dates)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
     "static": true
@@ -63,14 +67,15 @@
     "contested": false,
     "delta": "Worst since the Great Depression",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://imf.org/-/media/Files/Publications/WEO/2021/April/English/ExecSum.ashx"
   },
   {
     "id": "countries-affected",
     "label": "Países/territórios afetados",
     "value": "220+",
     "color": "blue",
-    "source": "WHO Situation Reports",
+    "source": "Worldometer (229 countries and territories)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
     "static": true
@@ -91,7 +96,7 @@
     "label": "Dias: compartilhamento do genoma → primeira vacina com autorização de emergência",
     "value": "335 Days",
     "color": "green",
-    "source": "NIH / FDA (Jan 12 → Dec 11, 2020)",
+    "source": "Yale Medicine (Jan 11 → Dec 11, 2020; days counted from the two dates)",
     "contested": false,
     "delta": "Fastest vaccine development in history",
     "lastUpdated": "2026-03-20T00:00:00Z",
@@ -100,23 +105,25 @@
   {
     "id": "us-covid-deaths",
     "label": "Mortes por covid-19 nos EUA",
-    "value": "~1.1 Million",
+    "value": "~1.24 Million",
     "color": "red",
-    "source": "CDC / Johns Hopkins CSSE",
+    "source": "WHO via Our World in Data, Dec 6, 2026",
     "contested": true,
     "contestNote": "Modelos de mortalidade em excesso sugerem que o número real pode ser maior",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://ourworldindata.org/grapher/cumulative-covid-deaths-region?tab=table"
   },
   {
     "id": "extreme-poor-added",
     "label": "Pessoas adicionais em extrema pobreza (2020)",
     "value": "95 Million",
     "color": "red",
-    "source": "IMF / World Bank estimates",
+    "source": "IMF via The Sun (Nigeria), Jun 24, 2021",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://thesun.ng/covid-19-pushed-over-95m-women-youth-into-extreme-poverty-says-imf/"
   },
   {
     "id": "job-losses-equivalent",
@@ -126,6 +133,7 @@
     "source": "International Labour Organization (ILO), 2021",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.ilo.org/resource/news/ilo-uncertain-and-uneven-recovery-expected-following-unprecedented-labour"
   }
 ]
