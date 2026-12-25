@@ -746,7 +746,7 @@ jobs:
 
       - name: Settle notes
         # A note over its limit keeps its opening (scripts/settle-notes.ts).
-        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        if: steps.seed_changes.outputs.changed == 'true' && steps.seed_json.outputs.valid == 'true'
         continue-on-error: true
         run: npx tsx scripts/settle-notes.ts --base HEAD --tracker "$TRACKER_SLUG"
 
