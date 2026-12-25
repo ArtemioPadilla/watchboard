@@ -58,7 +58,7 @@ const REPO = 'https://github.com/ArtemioPadilla/watchboard';
   <h2 id="storage">{es ? 'Almacenamiento en tu navegador' : 'Storage in your browser'}</h2>
   {es ? (
     <p>
-      El sitio guarda en tu navegador (localStorage y sessionStorage) tus preferencias: trackers que sigues, temas de
+      El sitio guarda en tu navegador (localStorage y sessionStorage) tus preferencias: temas que sigues, temas de
       interés, qué noticias de cada tema ya viste (para marcarte las nuevas), si ya viste el recorrido inicial, pausa de animaciones, orden de la barra lateral, cachés de datos
       públicos y, solo si tú las escribes, tus propias claves (la de AIS para barcos en el globo, un token de GitHub en
       /social/). Se quedan en tu dispositivo: no nos llegan. Bórralas desde la configuración de tu navegador.
@@ -76,7 +76,7 @@ const REPO = 'https://github.com/ArtemioPadilla/watchboard';
   {es ? (
     <p>
       Solo si las activas: guardamos la suscripción que crea tu navegador (una URL del servicio push de tu navegador y sus
-      claves), los trackers y categorías que elegiste y la fecha, en Cloudflare (push.watchboard.dev). No incluye tu nombre
+      claves), los temas y categorías que elegiste y la fecha, en Cloudflare (push.watchboard.dev). No incluye tu nombre
       ni tu correo. Se borra cuando las desactivas o cuando el servicio push nos dice que la suscripción ya no existe.
     </p>
   ) : (
@@ -128,7 +128,7 @@ const REPO = 'https://github.com/ArtemioPadilla/watchboard';
   {es ? (
     <p>
       Puedes pedir acceso, rectificación, cancelación u oposición (derechos ARCO; también los del RGPD) escribiendo a
-      <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. No pongas datos personales en un issue público de GitHub.
+      <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. No pongas datos personales en un aviso público de GitHub.
     </p>
   ) : (
     <p>

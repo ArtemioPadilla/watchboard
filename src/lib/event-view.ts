@@ -39,7 +39,7 @@ export const EVENT_TEXT = {
     covered: (n: number) => (n === 1 ? 'One other outlet reported the same story' : `${n} other outlets reported the same story`), coveredLink: 'see how each told it',
   },
   es: {
-    breadcrumb: 'Ruta de navegación', openTopic: (n: string) => `Abrir el tablero de ${n}`, viewTopic: (n: string) => `Ver el tablero completo de ${n}`,
+    breadcrumb: 'Ruta de navegación', openTopic: (n: string) => `Abrir el tema: ${n}`, viewTopic: (n: string) => `Ver el tema completo: ${n}`,
     why: 'Por qué importa', how: 'Cómo lo sabemos', sources: 'Fuentes', noLink: 'fuente sin enlace',
     tiers: 'Qué significan los niveles de fuente', note: 'Sobre estas fuentes', before: 'Qué vino antes', next: 'Qué pasó después',
     earlier: (n: string) => `Antes en ${n}`, later: (n: string) => `Después en ${n}`, now: 'Este evento',
@@ -155,11 +155,12 @@ function byPublisher(sources: readonly ViewSource[], locale: EventLocale, text: 
       ? `One publisher stands behind this: ${sound[0].name} (tier ${sound[0].tier}).${posts ? ' The rest are posts or aggregators (tier 4).' : ''}`
       : `Un solo medio respalda esto: ${sound[0].name} (nivel ${sound[0].tier}).${posts ? ' Lo demás son publicaciones o agregadores (nivel 4).' : ''}`) + state };
   }
-  const names = join(sound.slice(0, 4).map((p) => p.name), locale);
+  // One list with one "and": "AP, AFP, CNN, France 24 and 1 more".
   const rest = sound.length - 4;
+  const names = join([...sound.slice(0, 4).map((p) => p.name), ...(rest > 0 ? [en ? `${rest} more` : `${rest} más`] : [])], locale);
   return { publishers, kind: 'several', sentence: (en
-    ? `${sound.length} independent publishers are cited: ${names}${rest > 0 ? ` and ${rest} more` : ''}.`
-    : `Se citan ${sound.length} fuentes independientes: ${names}${rest > 0 ? ` y ${rest} más` : ''}.`) + state };
+    ? `${sound.length} independent publishers are cited: ${names}.`
+    : `Se citan ${sound.length} fuentes independientes: ${names}.`) + state };
 }
 
 /**

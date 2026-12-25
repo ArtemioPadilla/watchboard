@@ -36,7 +36,7 @@ export const UI = {
     earlier: 'ANTES EN ESTE TEMA',
     dated: (day: string, checked?: boolean) => `${checked ? 'verificado el' : /^\d/.test(day) ? 'al' : 'a'} ${day}`,
     everyStory: ['Cada noticia tiene', 'su cronología y sus fuentes.'],
-    live: (n: number) => `${n} trackers en vivo · datos diarios`,
+    live: (n: number) => `${n} temas en vivo · datos diarios`,
     explained: 'EXPLICADO',
     chapter: { hook: '', where: 'DÓNDE', timeline: 'CÓMO SE LLEGÓ AQUÍ', numbers: 'LAS CIFRAS', quote: 'EN SUS PALABRAS', list: 'QUÉ DICE', caveat: 'QUIÉN LO DICE', next: 'QUÉ SIGUE', outro: '' },
     know: 'LO QUE SABEMOS',

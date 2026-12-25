@@ -73,6 +73,10 @@ describe('glossarist', () => {
     expect(glossarist('fr', 'france')("L'OTAN et l'AIEA")).toEqual(["L'OTAN et l'AIEA"]);
     expect(glossarist('en')('')).toEqual([]);
   });
+  it('NPR is money in Nepal and a radio network elsewhere', () => {
+    expect(glossarist('es', 'nepal-china-flash-floods')('724 mil millones de NPR')[1]).toMatchObject({ name: 'Rupia nepalí' });
+    expect(glossarist('es', 'iran-conflict')('informó NPR')[1]).toMatchObject({ name: 'National Public Radio' });
+  });
   it('drops a name that only repeats the acronym', () => {
     expect(glossarist('en', 'russia')('per TASS')[1]).toEqual({ id: 'tass', text: 'TASS', note: "Russia's state news agency." });
   });

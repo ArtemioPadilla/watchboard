@@ -754,7 +754,7 @@ describe('Spanish channel: tracker updates', () => {
     const [u] = hourlyUpdatesFor(tracker('iran-conflict', [withEs('2026-12-08T17:56:39Z', 'Iran fires missiles at a US base in Qatar', ES)]), NOW);
     const html = formatUpdateMessageEs(u, t, { now: NOW });
     // The Spanish name, not the English short name (2026-12 audit: "Yemen Conflict" over Spanish text).
-    expect(html.split('\n')[0]).toBe('⚔️ <b>Conflicto con Irán</b> · actualización del tracker');
+    expect(html.split('\n')[0]).toBe('⚔️ <b>Conflicto con Irán</b> · novedad del tema');
     expect(html).toContain(ES);
     expect(html).toContain('href="https://watchboard.dev/es/iran-conflict/?utm_source=telegram_es&utm_medium=channel&utm_campaign=tracker_update"');
     expect(html).toContain(disclosureLine({ format: 'html', locale: 'es' }));

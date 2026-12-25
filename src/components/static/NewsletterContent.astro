@@ -25,7 +25,7 @@ const hours = PENDING_TTL_SECONDS / 3600;
   <h1>{es ? 'Boletín semanal de Watchboard' : 'Watchboard weekly newsletter'}</h1>
   {es ? (
     <p class="nl-lead">
-      Un correo breve cada domingo con los trackers que más se movieron en la semana, las cifras que cambiaron y las
+      Un correo breve cada domingo con los temas que más se movieron en la semana, las cifras que cambiaron y las
       correcciones que publicamos. Puedes elegir el resumen general, un área (conflictos, ciencia, desastres…)
       o solo los temas que sigues; cada uno que elijas es un correo aparte, y un tema sin noticias esa semana no te escribe.
     </p>
@@ -42,9 +42,9 @@ const hours = PENDING_TTL_SECONDS / 3600;
   <h2>{es ? 'Cómo se hace' : 'How it is made'}</h2>
   {es ? (
     <ul>
-      <li>Cada línea sale de los datos del sitio: los resúmenes diarios de cada tracker (sin los que dicen "no hubo novedades"), ordenados por el índice de actividad, y los KPI que cambiaron en los últimos 7 días. Ningún modelo de IA escribe el boletín.</li>
+      <li>Cada línea sale de los datos del sitio: los resúmenes diarios de cada tema (sin los que dicen "no hubo novedades"), ordenados por el índice de actividad, y los KPI que cambiaron en los últimos 7 días. Ningún modelo de IA escribe el boletín.</li>
       <li>Esos resúmenes sí los redacta un modelo de lenguaje a partir de fuentes citadas, así que cada correo lleva la etiqueta «{disclosureLabel('ai', 'es')}» y el enlace a la <a href={methodologyHref}>metodología</a>.</li>
-      <li>Si una traducción al español no está al día, el tracker sale en inglés con la marca «(en inglés)», igual que en el sitio.</li>
+      <li>Si una traducción al español no está al día, el tema sale en inglés con la marca «(en inglés)», igual que en el sitio.</li>
     </ul>
   ) : (
     <ul>
