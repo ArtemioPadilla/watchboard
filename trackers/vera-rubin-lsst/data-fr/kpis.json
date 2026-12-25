@@ -7,67 +7,74 @@
     "source": "Rubin Observatory / IAU Minor Planet Center",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-17",
+    "sourceUrl": "https://rubinobservatory.org/news/11000-new-asteroids"
   },
   {
     "id": "trans-neptunian-objects",
     "label": "Nouveaux objets transneptuniens découverts",
     "value": "~380",
     "color": "blue",
-    "source": "EarthSky / Rubin early optimization surveys",
+    "source": "University of Washington, Apr 2, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-17",
+    "sourceUrl": "https://www.washington.edu/news/2026/04/02/rubin-observatory-11000-new-asteroids/"
   },
   {
     "id": "nightly-alert-volume",
     "label": "Volume d'alertes nocturnes",
-    "value": "Up to 10 million alerts/night",
+    "value": "Up to 7 million",
     "color": "amber",
-    "source": "Rubin Observatory Alert Stream",
+    "source": "US National Science Foundation, Feb 25, 2026",
     "contested": false,
-    "lastUpdated": "2026-08-20",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.nsf.gov/news/nsf-doe-vera-c-rubin-observatory-launches-real-time"
   },
   {
     "id": "camera-resolution",
     "label": "Résolution de la caméra du LSST",
     "value": "3,200 megapixels",
     "color": "blue",
-    "source": "SLAC National Accelerator Laboratory",
+    "source": "Rubin Observatory / SLAC, 2024",
     "contested": false,
     "lastUpdated": "2026-08-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://rubinobservatory.org/news/rubins-lsst-camera-is-complete"
   },
   {
     "id": "survey-duration",
     "label": "Durée du relevé",
     "value": "10 years (began Jun 30, 2026)",
     "color": "green",
-    "source": "NSF–DOE Vera C. Rubin Observatory",
+    "source": "CNN, Jul 1, 2026",
     "contested": false,
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.cnn.com/2026/07/01/science/rubin-observatory-legacy-survey-space-and-time"
   },
   {
     "id": "total-construction-cost",
     "label": "Coût total de construction",
     "value": "~$810 million",
     "color": "amber",
-    "source": "NSF / DOE budget documents",
+    "source": "UC Santa Cruz, Jun 2025",
     "contested": true,
     "contestNote": "Le coût total autorisé du projet par la NSF a été révisé à la hausse de 473 M$ à 571 M$ en déc. 2021 ; le coût de la caméra du DOE a été fixé à 168 M$, plus ~39 M$ non fédéraux.",
     "lastUpdated": "2026-08-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://news.ucsc.edu/2025/06/rubin-observatory-contributions/"
   },
   {
     "id": "dp1-catalogued-objects",
     "label": "Objets catalogués dans la Data Preview 1",
     "value": "~2.3 million",
     "color": "blue",
-    "source": "Rubin Observatory DP1 Documentation",
+    "source": "Rubin Observatory DP1 dataset, via OSTI (US Department of Energy)",
     "contested": false,
     "lastUpdated": "2026-08-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.osti.gov/biblio/2570536"
   },
   {
     "id": "primary-mirror-diameter",
@@ -77,6 +84,7 @@
     "source": "NOIRLab",
     "contested": false,
     "lastUpdated": "2026-08-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://noirlab.edu/public/news/noirlab2425/"
   }
 ]

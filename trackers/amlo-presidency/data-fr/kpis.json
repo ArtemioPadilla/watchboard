@@ -2,64 +2,67 @@
   {
     "id": "total-homicides-sexenio",
     "label": "Total des homicides (mandat de six ans)",
-    "value": "~166,193",
+    "value": "196,216",
     "color": "red",
-    "source": "SESNSP / Secretaría de Seguridad",
+    "source": "SESNSP via SDP Noticias, Dec 2018 – Sep 2024",
     "contested": false,
-    "delta": "Most violent sexenio on record",
-    "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "delta": "Dec 2018 – Sep 2024; the most of any presidential term on record",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.sdpnoticias.com/mexico/asesinatos-en-el-gobierno-de-amlo-revelan-la-cifra-oficial-de-su-sexenio/"
   },
   {
     "id": "homicide-rate-2023",
     "label": "Homicides en 2023",
     "value": "30,523",
     "color": "red",
-    "source": "SESNSP 2023",
+    "source": "SESNSP via El Imparcial, Jan 2024 (29,675 homicides + 848 femicides)",
     "contested": false,
     "delta": "-6.7% from 2022",
     "deltaNote": "Troisième baisse annuelle consécutive depuis le pic de 2020 (35 545)",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elimparcial.com/mexico/2024/01/16/mexico-registra-mas-de-30-mil-homicidios-durante-todo-2023"
   },
   {
     "id": "poverty-rate-2024",
     "label": "Taux de pauvreté (2024)",
     "value": "29.6%",
     "color": "green",
-    "source": "INEGI / CONEVAL 2024",
+    "source": "INEGI via Expansión Política, Aug 2025",
     "contested": true,
     "contestNote": "73 % de la réduction est attribuable aux hausses du salaire minimum, et non aux programmes sociaux ; le déficit d'accès à la santé a doublé",
     "delta": "Down from 41.9% in 2018",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/mexico/2025/08/13/inegi-13-millones-mexicanos-salieron-pobreza-sexenio-de-amlo"
   },
   {
     "id": "remittances-2024",
     "label": "Envois de fonds (record 2024)",
     "value": "$64.7B",
     "color": "green",
-    "source": "Banco de México 2024",
+    "source": "Banco de México via La Crónica, Feb 4, 2025",
     "contested": false,
     "delta": "+80% from $36B (2019)",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cronica.com.mx/nacional/2025/02/04/remesas-a-mexico-alcanzan-record-de-64745-millones-en-2024"
   },
   {
     "id": "minimum-wage-increase",
     "label": "Hausse du salaire minimum (2018–2024)",
     "value": "+182%",
     "color": "green",
-    "source": "CONASAMI",
+    "source": "La Razón, Dec 10, 2026 (nominal: 88.36 to 248.93 pesos, 181.7%)",
     "contested": true,
     "contestNote": "Les organisations patronales évoquent des coûts de main-d'œuvre plus élevés ; l'OCDE y voit la plus forte hausse parmi ses pays membres entre 2020 et 2023",
     "delta": "88.36 pesos/day → 248.93 pesos/day",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
+    "lastUpdated": "2026-12-25",
     "static": true
   },
   {
@@ -67,25 +70,27 @@
     "label": "Croissance annuelle moyenne du PIB (sexenio)",
     "value": "+0.8%",
     "color": "amber",
-    "source": "INEGI / World Bank",
+    "source": "INEGI via El Financiero, Feb 2024 (first five years, 2019–2023)",
     "contested": false,
     "delta": "Lowest avg since de la Madrid (1982–88)",
     "deltaNote": "Le PIB par habitant reste inférieur de 1,5 % à son niveau de 2018 à la fin du mandat",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elfinanciero.com.mx/economia/2024/02/22/en-5-anos-economia-de-mexico-crecio-solo-08-con-amlo-pero-subio-19-con-pena-nieto/"
   },
   {
     "id": "journalists-killed",
     "label": "Journalistes tués (mandat de six ans)",
-    "value": "37–41",
+    "value": "37+",
     "color": "red",
-    "source": "RSF / CPJ 2024",
+    "source": "Reporters Without Borders, May 2024",
     "contested": false,
     "delta": "Mexico: deadliest non-conflict country for press worldwide",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://rsf.org/en/mexico-has-made-no-progress-protecting-journalists-during-amlo-s-six-years-president"
   },
   {
     "id": "tren-maya-final-cost",
@@ -105,48 +110,51 @@
     "label": "Personnes sorties de la pauvreté",
     "value": "13.4 million",
     "color": "green",
-    "source": "INEGI / CONEVAL 2024",
+    "source": "INEGI via Expansión Política, Aug 2025",
     "contested": true,
     "contestNote": "Le déficit de couverture santé a doublé ; les 10 % de revenus les plus faibles ont vu leurs transferts monétaires chuter de 42 % en termes réels entre 2018 et 2020",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/mexico/2025/08/13/inegi-13-millones-mexicanos-salieron-pobreza-sexenio-de-amlo"
   },
   {
     "id": "pemex-total-debt",
     "label": "Dette totale de Pemex",
-    "value": "~$101.5B",
+    "value": "$97.3B",
     "color": "red",
-    "source": "Pemex Financial Reports / Bloomberg 2024",
+    "source": "IMCO with Pemex results, Sep 30, 2024",
     "contested": false,
-    "delta": "Down from $132.3B at start; ~$60B in total government support injected",
-    "deltaNote": "Note B3 de Moody's (catégorie spéculative) ; 11 Md$ d'échéances rien que pour 2024",
+    "delta": "Down from $132.3B at the start of the term",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://imco.org.mx/wp-content/uploads/2024/10/REPORTE_PEMEX_3T2024_30Oct2024.pdf"
   },
   {
     "id": "inflation-peak",
     "label": "Pic d'inflation (août-sept. 2022)",
     "value": "8.7%",
     "color": "red",
-    "source": "INEGI / Banco de México",
+    "source": "INEGI via Bloomberg Línea, Oct 7, 2022",
     "contested": false,
     "delta": "20-year high; Banxico raised rate to 11.25%",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.bloomberglinea.com/2022/10/07/inflacion-en-mexico-frena-escalada-y-se-estaciona-en-87-anual-en-septiembre/"
   },
   {
     "id": "amlo-exit-approval",
     "label": "Cote d'approbation d'AMLO à son départ",
     "value": "68%",
     "color": "blue",
-    "source": "Consulta Mitofsky / Reforma poll, Sep 2024",
+    "source": "El Financiero poll, Sep 2024",
     "contested": false,
     "delta": "Highest final-month approval since Zedillo (2000)",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elfinanciero.com.mx/nacional/2024/09/30/termina-amlo-su-sexenio-con-68-de-aprobacion-encuesta-ef/"
   }
 ]

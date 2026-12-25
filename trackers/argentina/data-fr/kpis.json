@@ -4,11 +4,12 @@
     "label": "Disparus de la guerre sale",
     "value": "~30,000",
     "color": "red",
-    "source": "CONADEP (1984) / Madres de Plaza de Mayo",
+    "source": "Human rights groups' estimate, via Buenos Aires Herald (Conadep documented 8,961)",
     "contested": true,
     "contestNote": "La CONADEP a officiellement documenté 8 961 cas confirmés ; les organisations de défense des droits humains avancent un total d'environ 30 000",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://buenosairesherald.com/human-rights/50-anniversary-coup/five-numbers-that-show-how-the-dictatorship-affects-argentina-to-this-day"
   },
   {
     "id": "inflation-april-2026",
@@ -33,36 +34,39 @@
     "label": "Pic d'inflation annuelle (déc. 2023)",
     "value": "211.4%",
     "color": "red",
-    "source": "INDEC",
+    "source": "INDEC, via Buenos Aires Times, Jan 2024",
     "contested": false,
     "delta": "+116.6 pts vs 2022",
     "deltaNote": "Taux d'inflation le plus élevé depuis l'hyperinflation de 1990 ; Milei en a hérité à sa prise de fonctions le 10 décembre 2023",
     "trend": "up",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://batimes.com.ar/news/economy/inflation-in-argentina-surpassed-211-in-2023-reveals-indec.phtml"
   },
   {
     "id": "poverty-rate-2024",
     "label": "Taux de pauvreté (1er sem. 2024)",
     "value": "52.9%",
     "color": "red",
-    "source": "INDEC",
+    "source": "INDEC, via Buenos Aires Times, Sep 2024",
     "contested": false,
     "delta": "+11.2 pts vs H2 2023",
     "trend": "up",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://batimes.com.ar/news/argentina/poverty-climbs-to-529-in-argentina-affecting-almost-25-million-people.phtml"
   },
   {
     "id": "imf-debt-2018",
     "label": "Prêt du FMI (programme de 2018)",
-    "value": "$57B",
+    "value": "$56.3B",
     "color": "red",
-    "source": "IMF / Argentine Treasury",
+    "source": "IMF Executive Board, via MercoPress, Oct 26, 2018",
     "contested": false,
     "deltaNote": "Plus important prêt de l'histoire du FMI au moment de sa signature ; renégocié sous Fernández (2022) et Milei (2025)",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://en.mercopress.com/2018/10/27/imf-completes-review-of-argentina-s-stand-by-loan-lagarde-praises-performance"
   },
   {
     "id": "imf-program-2025",
@@ -81,11 +85,12 @@
     "label": "Morts argentins aux Malouines",
     "value": "649",
     "color": "amber",
-    "source": "Argentine Ministry of Defense",
+    "source": "National Museum of the Royal Navy (UK)",
     "contested": false,
     "deltaNote": "Dont 323 lors du naufrage de l'ARA General Belgrano ; le Royaume-Uni a perdu 255 hommes",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nmrn.org.uk/node/2710"
   },
   {
     "id": "years-democracy",
@@ -102,14 +107,15 @@
   {
     "id": "milei-primary-surplus",
     "label": "Excédent budgétaire primaire (2024)",
-    "value": "1.9% GDP",
+    "value": "1.8% GDP",
     "color": "green",
-    "source": "Argentine Ministry of Economy / INDEC",
+    "source": "Argentine Economy Ministry, via El Cronista, Jan 17, 2025",
     "contested": true,
     "contestNote": "Obtenu par de fortes coupes dans les dépenses publiques, notamment les services aux personnes handicapées, l'éducation et la santé ; le FMI prévoit un excédent de 1,4 % du PIB pour 2026",
     "trend": "up",
-    "lastUpdated": "2026-05-31",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.cronista.com/economia-politica/caputo-confirmo-el-superavit-fiscal-de-2024-a-pesar-del-deficit-de-diciembre"
   },
   {
     "id": "gdp-contraction-2002",
@@ -120,20 +126,22 @@
     "contested": false,
     "deltaNote": "La contraction cumulée 1999–2002 a été d'environ 28 % ; le chômage a culminé à 21,5 % en 2002",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=AR"
   },
   {
     "id": "femicides-since-niunamenos",
     "label": "Féminicides depuis #NiUnaMenos (2015–mai 2026)",
     "value": "3,073",
     "color": "red",
-    "source": "Observatorio de las Violencias de Género / MuMaLá",
+    "source": "La Casa del Encuentro via Buenos Aires Times (to May 27, 2026)",
     "contested": false,
     "delta": "1 woman killed every ~30 hrs",
     "deltaNote": "Total des décès liés aux violences de genre 2015–mai 2026 : 3 424 (dont 3 073 féminicides). Milei a supprimé le ministère des Femmes en 2024 ; l'INADI a été aboli. Ces chiffres ont ravivé l'attention publique lors de l'anniversaire de #NiUnaMenos, le 4 juin 2026.",
     "trend": "up",
     "lastUpdated": "2026-06-07",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.batimes.com.ar/news/argentina/more-than-3400-femicides-in-argentina-over-past-11-years.phtml"
   },
   {
     "id": "gdp-qoq-q2-2026",
@@ -158,7 +166,7 @@
     "label": "Taux de pauvreté (1er sem. 2026)",
     "value": "32.3%",
     "color": "red",
-    "source": "INDEC",
+    "source": "INDEC via Al Jazeera (H1 2026)",
     "contested": false,
     "delta": "+4.1 pts vs H2 2025",
     "deltaDetail": {
@@ -169,7 +177,8 @@
     "deltaNote": "Inverse le recul récent de l'ère Milei ; environ 9,7 M de personnes sous le seuil de pauvreté dans 31 agglomérations urbaines enquêtées, dont 2,25 M en extrême pauvreté. Le coût du panier de base a augmenté d'environ 20 % contre 11,5 % pour les revenus.",
     "trend": "up",
     "lastUpdated": "2026-09-24",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/9/25/argentinas-poverty-rises-to-32-percent-under-milei-with-more-pain-forecast"
   },
   {
     "id": "milei-approval-sep-2026-atlasintel",

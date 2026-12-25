@@ -13,14 +13,15 @@
   {
     "id": "eu-gdp-total",
     "label": "PIB de l'UE (2024)",
-    "value": "€17.1T",
+    "value": "€18.1T",
     "color": "green",
-    "source": "Eurostat",
+    "source": "Eurostat nama_10_gdp (2024; updated Dec 23, 2026)",
     "contested": false,
     "delta": "+2.1% real growth",
     "trend": "up",
-    "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?geo=EU27_2020&unit=CP_MEUR&na_item=B1GQ&sinceTimePeriod=2022"
   },
   {
     "id": "eurozone-members",
@@ -54,12 +55,13 @@
     "label": "Budget annuel de l'UE (2024)",
     "value": "€189.4B",
     "color": "amber",
-    "source": "European Commission",
+    "source": "European Parliament (2024 budget, commitments)",
     "contested": false,
     "delta": "+4.2% vs 2023",
     "trend": "up",
     "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.europarl.europa.eu/news/en/press-room/20231117IPR12220/meps-adopt-eu-budget-2024-focus-on-research-youth-and-external-challenges"
   },
   {
     "id": "eu-trade-share",
