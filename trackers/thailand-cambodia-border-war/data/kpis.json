@@ -2,13 +2,14 @@
   {
     "id": "kpi-total-killed",
     "label": "Estimated Total Killed",
-    "value": "140+",
+    "value": "149+",
     "color": "red",
-    "source": "Aggregated independent media/WHO estimates",
+    "source": "Reuters via Arab News, Feb 13, 2026",
     "contested": true,
-    "contestNote": "Thai and Cambodian government tallies differ; independent estimates combine the July (43+) and December (101+) phases.",
+    "contestNote": "At least 149 people killed in the border clashes, as Reuters counted them in February 2026. Thai and Cambodian government tallies differ, and Cambodia has not published its military deaths for December 2025.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.arabnews.com/node/2632900/world"
   },
   {
     "id": "kpi-peak-displaced",
@@ -27,18 +28,15 @@
   },
   {
     "id": "kpi-still-displaced",
-    "label": "Still Unable to Return (Jul 2026)",
-    "value": "20,923",
+    "label": "Still Unable to Return (Sep 2026)",
+    "value": "18,625",
     "color": "amber",
-    "source": "World Vision International Situation Report #25",
+    "source": "Cambodia's Interior Ministry via Cambodianess, Sep 22, 2026",
     "contested": false,
-    "deltaDetail": {
-      "value": -388077,
-      "direction": "down",
-      "period": "since Jan 1, 2026"
-    },
+    "contestNote": "Cambodians the Interior Ministry said on Sep 21, 2026 could not go home because of Thai forces, which Thailand disputes. World Vision had counted 20,923 in July, and CamboJA News put the number at about 20,000 on Dec 24, 2026.",
     "trend": "down",
-    "lastUpdated": "2026-09-19T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cambodianess.com/index.php/article/more-than-6000-children-displaced-despite-ceasefire"
   },
   {
     "id": "kpi-ceasefire-day-count",
@@ -59,11 +57,12 @@
     "label": "Displaced Cambodian Children Unable to Return",
     "value": "6,066",
     "color": "amber",
-    "source": "Cambodia Ministry of Information",
+    "source": "Cambodia's Interior Ministry via Cambodianess, Sep 22, 2026",
     "contested": false,
-    "contestNote": "Subset of the broader ~20,000 civilians Cambodia says remain barred from occupied villages; Thailand disputes the occupation characterization.",
+    "contestNote": "Part of the 18,625 people Cambodia said on Sep 21, 2026 could not go home. Thailand disputes that it occupies their villages.",
     "trend": "stable",
-    "lastUpdated": "2026-09-09T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cambodianess.com/index.php/article/more-than-6000-children-displaced-despite-ceasefire"
   },
   {
     "id": "kpi-fence-length-planned",
@@ -97,15 +96,16 @@
   },
   {
     "id": "kpi-us-tariff-rate",
-    "label": "US Tariff Rate",
-    "value": "19%",
-    "color": "green",
-    "source": "US Trade Representative",
+    "label": "US Tariff on Thai / Cambodian Goods",
+    "value": "12.5% / 10%",
+    "color": "amber",
+    "source": "The Nation (Thailand), Jul 24, 2026",
     "contested": false,
-    "delta": "Down from 36% threatened",
-    "deltaNote": "Reduced after the Jul 28, 2025 ceasefire held",
+    "delta": "Down from 19% for both countries in 2025",
+    "deltaNote": "The US Supreme Court struck down the earlier duties in February 2026, and these rates began on Jul 24, 2026. Washington has since proposed a ceiling of 18% for both countries, with a hearing on Jan 25, 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.nationthailand.com/business/40068980"
   },
   {
     "id": "kpi-conflict-day-count",

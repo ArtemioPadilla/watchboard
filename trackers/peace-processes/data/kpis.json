@@ -36,12 +36,13 @@
   },
   {
     "id": "accords-signed-since-1990",
-    "label": "Peace Accords Signed Since 1990",
-    "value": "310+",
+    "label": "Peace Agreements Signed, 1990–2025",
+    "value": "2,257",
     "color": "blue",
-    "source": "PA-X Peace Agreements Database, Univ. of Edinburgh",
+    "source": "PA-X Peace Agreements Database (PeaceRep), Apr 13, 2026",
+    "sourceUrl": "https://peacerep.org/2026/04/13/pa-x-now-updated/",
     "contested": false,
-    "lastUpdated": "2026-04-20"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "implementation-rate",
@@ -56,26 +57,38 @@
   {
     "id": "idp-count",
     "label": "Internally Displaced by Conflict",
-    "value": "68.3M",
+    "value": "69.4M",
     "color": "red",
-    "source": "UNHCR Global Trends Report 2025",
+    "source": "UNHCR Mid-Year Trends, Nov 17, 2026 (as of end of June 2026)",
+    "sourceUrl": "https://www.unhcr.org/europe/mid-year-trends",
     "contested": false,
-    "delta": "+4.1M",
-    "deltaNote": "year-on-year increase",
+    "delta": "+0.7M",
+    "deltaNote": "Increase since the end of 2025, as given by UNHCR. The data table on the same page puts the mid-2026 total at 67.9M.",
+    "deltaDetail": {
+      "value": 0.7,
+      "direction": "up",
+      "period": "since Dec 31, 2025"
+    },
     "trend": "up",
-    "lastUpdated": "2026-04-20"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "un-peace-operations",
-    "label": "UN Peace Operations Active",
-    "value": "12",
+    "label": "UN Peacekeeping Missions Active",
+    "value": "11",
     "color": "blue",
-    "source": "UN DPO Monthly Summary Apr 2026",
+    "source": "UN News, Aug 26, 2026",
+    "sourceUrl": "https://news.un.org/en/story/2026/08/1168210",
     "contested": false,
     "delta": "-1",
-    "deltaNote": "MINUSMA mandate ended 2023",
+    "deltaNote": "Against the previous count, from April 2026. The mandate of the UN force in Lebanon ends on Dec 31, 2026.",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Apr 20"
+    },
     "trend": "down",
-    "lastUpdated": "2026-04-20"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "collapsed-since-2020",
