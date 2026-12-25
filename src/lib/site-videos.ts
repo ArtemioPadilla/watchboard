@@ -10,9 +10,10 @@ import { z } from 'zod';
 
 export const SITE_VIDEO_DIR = 'public/_videos';
 /** Artifact names video-formats.yml uploads and deploy.yml asks for. */
-export const SITE_VIDEO_ARTIFACTS = ['site-video-brief', 'site-video-deepdive'] as const;
+export const SITE_VIDEO_ARTIFACTS = ['site-video-brief', 'site-video-progress', 'site-video-deepdive'] as const;
 
-export const VIDEO_FORMATS = ['brief', 'deepdive'] as const;
+/** `progress` is the brief's good-news edition. */
+export const VIDEO_FORMATS = ['brief', 'progress', 'deepdive'] as const;
 export type VideoFormat = (typeof VIDEO_FORMATS)[number];
 export type VideoLocale = 'en' | 'es';
 
@@ -37,9 +38,9 @@ export function videoStem(v: Pick<SiteVideo, 'format' | 'date' | 'lang'>): strin
   return `${v.format}-${v.date}.${v.lang}`;
 }
 
-export const VIDEO_FILE = /^(brief|deepdive)-\d{4}-\d{2}-\d{2}\.(en|es)\.(mp4|jpg|json)$/;
+export const VIDEO_FILE = /^(brief|progress|deepdive)-\d{4}-\d{2}-\d{2}\.(en|es)\.(mp4|jpg|json)$/;
 
-/** Newest day first; on one day the brief before the deep dive. */
+/** Newest day first; on one day the brief, the deep dive, then the good news. */
 export function sortVideos(videos: readonly SiteVideo[]): SiteVideo[] {
   return [...videos].sort((a, b) => b.date.localeCompare(a.date) || a.format.localeCompare(b.format));
 }
@@ -62,15 +63,15 @@ export function videoOfTopic(videos: readonly SiteVideo[], slug: string, locale:
 
 export const VIDEO_TEXT = {
   en: {
-    page: 'Videos', brief: 'The news in brief', explained: 'Explained',
-    lede: 'The news of the day in under a minute and, three times a week, one story explained. The voice is made by a computer.',
+    page: 'Videos', brief: 'The news in brief', progress: 'What went right', explained: 'Explained',
+    lede: 'The news of the day in under a minute, what went right when there is something new to tell and, three times a week, one story explained. The voice is made by a computer.',
     kept: 'Briefs stay here for a week and explainers for two.', none: 'There is no video to play right now. The next one is out overnight.',
     elsewhere: 'The latest ones can be watched on our channels:', and: 'and',
     script: 'Read what it says', all: 'All videos', edition: 'Watch it', earlier: 'Earlier videos', earlierNote: 'What each one told. They can no longer be played here.',
   },
   es: {
-    page: 'Videos', brief: 'Las noticias en breve', explained: 'A fondo',
-    lede: 'Las noticias del día en menos de un minuto y, tres veces por semana, una historia explicada. La voz está hecha por computadora.',
+    page: 'Videos', brief: 'Las noticias en breve', progress: 'Lo que salió bien', explained: 'A fondo',
+    lede: 'Las noticias del día en menos de un minuto, lo que salió bien cuando hay algo nuevo que contar y, tres veces por semana, una historia explicada. La voz está hecha por computadora.',
     kept: 'Los resúmenes se quedan aquí una semana y los análisis, dos.', none: 'Ahora no hay un video que reproducir. El próximo sale en la noche.',
     elsewhere: 'Los últimos se pueden ver en nuestros canales:', and: 'y',
     script: 'Leer lo que dice', all: 'Todos los videos', edition: 'Verlo en video', earlier: 'Videos anteriores', earlierNote: 'Lo que contó cada uno. Aquí ya no se pueden reproducir.',
@@ -85,5 +86,5 @@ export function duration(seconds: number): string {
 
 /** The name a player goes by. */
 export function videoTitle(v: SiteVideo, locale: VideoLocale): string {
-  return v.title ?? VIDEO_TEXT[locale].brief;
+  return v.title ?? VIDEO_TEXT[locale][v.format === 'progress' ? 'progress' : 'brief'];
 }

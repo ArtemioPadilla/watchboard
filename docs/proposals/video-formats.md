@@ -27,11 +27,36 @@ siguen sin `META_PAGE_ACCESS_TOKEN`).
 Variable de repositorio `VIDEO_FORMAT`:
 
 - sin definir (o cualquier valor que no sea `legacy`): publican los formatos
-  nuevos y el job `video` de `daily-video.yml` (el resumen anterior) no corre;
-- `legacy`: vuelve el resumen anterior, y `video-formats.yml` solo renderiza y
+  nuevos y `daily-video.yml` (los resúmenes anteriores) no corre;
+- `legacy`: vuelven los resúmenes anteriores, el diario y el de avances, y `video-formats.yml` solo renderiza y
   sube los videos como artefactos, sin publicar.
 
-El resumen de avances (`daily-video.yml`, job `video-progress`) no cambia.
+## La edición de buenas noticias (2026-12-25)
+
+El resumen de avances se quedó en el video anterior cuando el diario cambió de
+formato el 16 de diciembre, así que ninguna mejora posterior le llegó. Ahora es
+una **edición del mismo resumen** (`--format progress`, `edition: 'progress'`):
+comparte escenas, mapas, voz, corte en español, revisión y copia para el sitio,
+y lo que mejore en uno mejora en los dos. Lo propio:
+
+- **Selección** (`pickProgress`): temas con `tone: "progress"`, eventos de los
+  últimos 14 días, nivel ≤ 2, una noticia por tema (dos solo si no se llega al
+  mínimo), nada que otro video haya contado en 14 días ni el resumen de esa
+  misma noche.
+- **Qué es buena noticia** (`good-news.ts`): un tipo de evento que sea un logro
+  y ninguna palabra de mala noticia. El turno del guion puede además marcar una
+  noticia como `notGoodNews`; por eso recibe cuatro para tres lugares.
+- **Lugar** (`placeOfProgress`): casi todos sus temas son mundiales. Vale el
+  pueblo o territorio que nombra el texto, o el país del regulador que aprueba;
+  si no hay, el globo sin marcador.
+- **Tono**: verde en vez de rojo, un horizonte cálido, "Progress / Avances" y
+  el cierre "That's what went right".
+
+Con menos de dos buenas noticias nuevas no hay video. Repasando del 25 de
+noviembre al 25 de diciembre eso deja unos 10 días de 31: el video anterior
+salía casi diario porque repetía titulares de hace semanas y contaba malas
+noticias ("BioNTech mRNA Cancer Vaccine Fails Phase 3 Trial"). El aviso de días
+saltados espera diez, no tres.
 
 `workflow_dispatch` con `dry_run=true` (el valor por defecto) renderiza y sube
 los MP4 como artefactos sin publicar ni hacer commit; `format` elige uno y
@@ -175,7 +200,7 @@ también cuando el resumen sale con texto determinista.
 
 Todo gratis: Remotion (licencia gratuita para equipos de hasta 3 personas),
 d3-geo, Natural Earth (dominio público), Kokoro-82M (Apache-2.0), fuentes Inter
-Tight y JetBrains Mono (OFL). ElevenLabs sigue solo en el video anterior.
+Tight y JetBrains Mono (OFL). ElevenLabs queda solo en los videos anteriores.
 
 Fotos: las `og:image` de los artículos se muestran con crédito y no se
 versionan, igual que en el video anterior; no son nuestras para

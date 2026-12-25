@@ -33,6 +33,12 @@ export const C = {
   paperInk: '#14161A',
 };
 
+/** What marks the story of a brief: its country, its pin and the dot beside its topic. Red is for the day's news; the progress edition is not an alarm. */
+export const EDITION = {
+  daily: {accent: C.red, focus: C.focus, focusStroke: C.focusStroke},
+  progress: {accent: C.green, focus: '#1F4A40', focusStroke: C.green},
+} as const;
+
 export const TIER: Record<number, {color: string}> = {
   1: {color: '#3DD68C'},
   2: {color: '#4C8DFF'},

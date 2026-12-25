@@ -10,7 +10,9 @@ import { normalizeName, type Gazetteer } from '../../../src/lib/gazetteer.js';
 import type { GazetteerOf, KpiRecord, MapPointRecord, SourceRef, TrackerEvent, TrackerInfo } from './data.js';
 import { countryName } from '../../../src/lib/country-names.js';
 import { dataDate } from './dates.js';
-import { countriesIn, countryAt, countryLabel, featureByName, isWater, placesIn, whereItHappened, worldName, type PlaceHit } from './places.js';
+import { countriesIn, countryAt, countryLabel, featureByName, isWater, nameOf, placesIn, whereItHappened, worldName, type PlaceHit } from './places.js';
+import type { Edition } from './types.js';
+import { spotsOf, type KnownPlaces } from '../../../src/lib/known-places.js';
 import { SAME_STORY_OVERLAP, bestTier, dayDiff, publisherCount, titleOverlap, type BriefCandidate, type DeepCandidate } from './select.js';
 
 export interface StoryContext {
@@ -44,6 +46,8 @@ export interface StoryContext {
 
 export interface BriefContext {
   format: 'brief';
+  /** Absent: the daily brief. */
+  edition?: Edition;
   date: string;
   trackers: number;
   stories: StoryContext[];
@@ -132,6 +136,61 @@ export function homeOf(t: TrackerInfo, world: FeatureCollection): PlaceHit | nul
   return { ...centre, name, lon, lat };
 }
 
+/** Drug regulators that stand for one country: what they approve, they approve there. */
+const REGULATORS: [RegExp, string][] = [[/\bFDA\b/, 'United States of America'], [/\bMHRA\b/, 'United Kingdom'], [/\bHealth Canada\b/, 'Canada'], [/\bCOFEPRIS\b/, 'Mexico']];
+/** "from Cape Canaveral", "in Vlissingen, Netherlands": one to three capitalised words after a locative. */
+const NAMED_AFTER = /\b(?:in|at|from|near|off|outside)\s+((?:\p{Lu}[\p{L}'’-]+)(?:\s+\p{Lu}[\p{L}'’-]+){0,2})/gu;
+
+/**
+ * Where a story of the progress edition is drawn, when its own words say so.
+ * Its topics are worldwide and about things, not places, so the brief's rules,
+ * made for wars and elections, left 18 of 30 stories on a bare globe (Nov-Dec
+ * 2026) and put Puerto Rico's battery on the US Department of Energy, which
+ * lent the money. In order: a territory of the map the title names; a town the
+ * title names after "in" or "from" (GeoNames), in the topic's country or one
+ * the text names; the brief's own reading when the title has it; the country
+ * the title is about; a place of the topic's country the text gives after "in"
+ * or "at"; the country of the regulator that approved it. Null: nothing is said, and the globe has no pin.
+ */
+export function placeOfProgress(e: Pick<TrackerEvent, 'title' | 'detail'>, t: TrackerInfo, found: PlaceHit | undefined, named: PlaceHit[], known: KnownPlaces | undefined, world: FeatureCollection): PlaceHit | null {
+  const hit = (name: string, lon: number, lat: number, kind: PlaceHit['kind']): PlaceHit => ({ id: 'p0', name, lon, lat, kind, own: false });
+  const country = (name: string) => {
+    const f = featureByName(name, world);
+    if (!f) return null;
+    const [lon, lat] = geoCentroid(f);
+    return hit(name, lon, lat, 'country');
+  };
+  const title = ` ${normalizeName(e.title.replace(/['’]s\b/g, ''))} `;
+  // Names the site's country list lacks ("Puerto Rico"); the ones it has keep the rule that a country is a place only after a locative.
+  for (const f of world.features) {
+    const name = nameOf(f);
+    if (name.length >= 5 && !isCountryName(normalizeName(name)) && title.includes(` ${normalizeName(name)} `)) return country(name);
+  }
+  const home = t.country ?? null;
+  const text = `${e.title}. ${e.detail}`;
+  for (const [, name] of known ? e.title.matchAll(NAMED_AFTER) : []) {
+    const said = name.replace(/['’]s$/, '');
+    if (worldName(said, world) || isCountryName(normalizeName(said))) continue;
+    const spots = spotsOf(known!, said);
+    // A namesake is not the place: "Kennedy" is a district of Bogotá, and "at Kennedy" is in Florida.
+    const fits = spots.filter(([code]) => code === home || countriesNamed(text).has(code));
+    if (fits.length === 1) return hit(said, fits[0][2], fits[0][1], 'point');
+  }
+  const homeName = home ? worldName(countryLabel(home), world) : null;
+  const countries = new Set([homeName, ...[...countriesNamed(text)].map((c) => worldName(countryLabel(c), world))]);
+  const inTitle = [...(found ? [found] : []), ...named].find((p) => title.includes(` ${normalizeName(p.name)} `) && (p.kind === 'country' ? p === found : countries.has(countryAt(p.lon, p.lat, world))));
+  if (inTitle) return inTitle;
+  const subject = subjectCountry(e.title, t, world);
+  if (subject) return subject;
+  if (found && homeName) {
+    // Named only in the text: it must be said as a place ("at its site in Texas"), not as a company or a body with a dot on the map.
+    const located = new RegExp(` (?:in|at|from|near) (?:the )?${normalizeName(found.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} `).test(` ${normalizeName(e.detail)} `);
+    if (located && countryAt(found.lon, found.lat, world) === homeName) return found;
+  }
+  const by = REGULATORS.find(([re]) => re.test(e.title));
+  return by ? country(by[1]) : null;
+}
+
 export const ELSEWHERE = { days: 7, max: 2, minDeg: 0.3 };
 
 /**
@@ -190,6 +249,7 @@ export function storyContext(
   world: FeatureCollection,
   events: TrackerEvent[] = [],
   today: string = c.event.date,
+  progress?: { known?: KnownPlaces },
 ): StoryContext {
   const { event: e, tracker: t } = c;
   const gz = gzOf(t, `${e.title}. ${e.detail.slice(0, 300)}`);
@@ -198,7 +258,9 @@ export function storyContext(
   const text = `${e.title}\n${e.detail}`;
   const named = placesIn(text, t.slug, gz, 40);
   const found = whereItHappened(e.title, e.detail, [...named, ...countriesIn(text, world).filter((c) => !named.some((p) => p.name === c.name))], world);
-  const place = (found && believable(found, e, t, world) ? found : undefined) ?? subjectCountry(e.title, t, world) ?? homeOf(t, world) ?? { ...centrePlace(t, world), nowhere: true };
+  const place = progress
+    ? placeOfProgress(e, t, found, fromTitle, progress.known, world) ?? { ...centrePlace(t, world), nowhere: true }
+    : (found && believable(found, e, t, world) ? found : undefined) ?? subjectCountry(e.title, t, world) ?? homeOf(t, world) ?? { ...centrePlace(t, world), nowhere: true };
   const others = [...fromTitle, ...fromDetail].filter((p, i, all) => p.name !== place.name && all.findIndex((q) => q.name === p.name) === i);
   return {
     eventId: e.id,
@@ -232,12 +294,14 @@ export function briefContext(
   world: FeatureCollection,
   trackers: number,
   eventsBySlug: Map<string, TrackerEvent[]> = new Map(),
+  progress?: { known?: KnownPlaces },
 ): BriefContext {
   return {
     format: 'brief',
+    ...(progress ? { edition: 'progress' as const } : {}),
     date,
     trackers,
-    stories: picks.map((p) => storyContext(p, kpisBySlug.get(p.tracker.slug) ?? [], gzOf, world, eventsBySlug.get(p.tracker.slug) ?? [], date)),
+    stories: picks.map((p) => storyContext(p, kpisBySlug.get(p.tracker.slug) ?? [], gzOf, world, eventsBySlug.get(p.tracker.slug) ?? [], date, progress)),
   };
 }
 

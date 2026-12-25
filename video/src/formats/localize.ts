@@ -16,6 +16,7 @@ import type { BriefPlan, DeepPlan, Kpi, Place, Plan } from './types.js';
 
 export const AI_LABEL_ES = 'Resumen con IA de fuentes citadas · voz sintética';
 export const BRIEF_OUTRO_ES = 'Ese es el resumen. La cronología y las fuentes de cada noticia están en watchboard punto dev.';
+export const PROGRESS_OUTRO_ES = 'Eso es lo que salió bien. La cronología y las fuentes de cada noticia están en watchboard punto dev.';
 export const DEEP_OUTRO_ES = 'Sigue esta historia, con todas sus fuentes, en watchboard punto dev.';
 
 export interface Slot {
@@ -207,7 +208,7 @@ export function localizePlan(plan: Plan, raw: unknown): { plan: Plan | null; pro
       }];
     });
     if (stories.length < Math.min(2, rest.stories.length)) return { plan: null, problems };
-    return { plan: { ...rest, lang: 'es', stories, outro: { ...rest.outro, say: BRIEF_OUTRO_ES }, aiLabel: AI_LABEL_ES }, problems };
+    return { plan: { ...rest, lang: 'es', stories, outro: { ...rest.outro, say: rest.edition === 'progress' ? PROGRESS_OUTRO_ES : BRIEF_OUTRO_ES }, aiLabel: AI_LABEL_ES }, problems };
   }
 
   const scenes = rest.scenes.flatMap((s): DeepPlan['scenes'] => {

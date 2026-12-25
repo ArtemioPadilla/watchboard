@@ -175,13 +175,14 @@ describe('skip streak alert (private ops chat)', () => {
     expect(skipStreak(p, '2026-12-10')).toEqual({ days: 3, lastPublished: '2026-12-07' });
   });
 
-  it('alerts on the third skipped day, then weekly — not every day', () => {
+  it('alerts on the tenth skipped progress day, the third breaking one, then weekly — not every day', () => {
     const p = publishedDates(files, 'progress');
-    const alerts = ['08', '09', '10', '11', '16', '17', '24'].map((d) => [d, skipAlert('progress', p, `2026-12-${d}`)] as const);
-    expect(alerts.filter(([, a]) => a).map(([d]) => d)).toEqual(['10', '17', '24']);
-    expect(skipAlert('progress', p, '2026-12-10')).toBe(
-      '⚠️ The progress brief video has been skipped 3 days in a row (last published 2026-12-07): too few new items passed selection. See the [skip] line of the render step.',
+    const alerts = ['10', '16', '17', '18', '24', '31'].map((d) => [d, skipAlert('progress', p, `2026-12-${d}`)] as const);
+    expect(alerts.filter(([, a]) => a).map(([d]) => d)).toEqual(['17', '24', '31']);
+    expect(skipAlert('progress', p, '2026-12-17')).toBe(
+      '⚠️ The progress brief video has been skipped 10 days in a row (last published 2026-12-07): too few new items passed selection. See the [skip] line of the render step.',
     );
     expect(skipAlert('breaking', publishedDates(files, 'breaking'), '2026-12-15')).toBeNull();
+    expect(skipAlert('breaking', publishedDates(files, 'breaking'), '2026-12-17')).toMatch(/3 days in a row/);
   });
 });

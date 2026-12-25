@@ -27,6 +27,7 @@ import { MONTHS, dataDate, dataDay, shortDate } from './dates.js';
 import { saidTimes, spreadWords } from './timing.js';
 import { BRIEF_CAPTION, BRIEF_MAP_CY, headlineBottom } from './beats.js';
 import { countryAt, featureByName, fitCam, fitFeature, keepClear, offsetCam, POINT_CONTEXT_DEG, storyCam, toPlace, whereItHappened, worldName, type PlaceHit } from './places.js';
+import { BRIEF_MAX, BRIEF_MIN } from './select.js';
 import { strikeStated, type Side } from './strike.js';
 import {
   AI_LABEL,
@@ -242,6 +243,7 @@ export function briefStory(s: StoryContext, e: BriefEntry | null, world: Feature
 }
 
 export const BRIEF_OUTRO = "That's the brief. Every story's timeline and sources are on watchboard dot dev.";
+export const PROGRESS_OUTRO = "That's what went right. Every story's timeline and sources are on watchboard dot dev.";
 
 export function judgeBrief(ctx: BriefContext, raw: unknown, world: FeatureCollection): Verdict<BriefPlan> & { fallbacks: string[] } {
   const problems: string[] = [];
@@ -250,7 +252,14 @@ export function judgeBrief(ctx: BriefContext, raw: unknown, world: FeatureCollec
   if (parsed && !parsed.success) problems.push(`script does not match the schema: ${parsed.error.issues.slice(0, 3).map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
   if (raw === undefined) problems.push('no script: every story uses its deterministic text');
   const entries = parsed?.success ? parsed.data.stories : [];
-  const stories = ctx.stories.map((s) => {
+  // The spare stories of the progress edition stand in for the ones the session, having read them whole, says are not good news.
+  const progress = ctx.edition === 'progress';
+  const told = ctx.stories.filter((s) => {
+    const no = progress && entries.some((x) => x.eventId === s.eventId && x.notGoodNews);
+    if (no) problems.push(`${s.eventId}: left out, not good news once read whole`);
+    return !no;
+  }).slice(0, BRIEF_MAX);
+  const stories = told.map((s) => {
     const e = entries.find((x) => x.eventId === s.eventId) ?? null;
     const p = e ? checkBriefEntry(s, e) : ['no entry for this story'];
     if (p.length) {
@@ -260,8 +269,10 @@ export function judgeBrief(ctx: BriefContext, raw: unknown, world: FeatureCollec
     }
     return briefStory(s, e, world);
   });
+  // Bad news under "progress" is worse than no video.
+  if (progress && stories.length < BRIEF_MIN) return { plan: null, problems: [...problems, `${stories.length} good-news stor${stories.length === 1 ? 'y' : 'ies'} left (< ${BRIEF_MIN})`], fallbacks };
   return {
-    plan: { format: 'brief', date: ctx.date, stories, outro: { say: BRIEF_OUTRO, trackers: ctx.trackers }, geo: [], lang: 'en', aiLabel: AI_LABEL },
+    plan: { format: 'brief', edition: ctx.edition ?? 'daily', date: ctx.date, stories, outro: { say: progress ? PROGRESS_OUTRO : BRIEF_OUTRO, trackers: ctx.trackers }, geo: [], lang: 'en', aiLabel: AI_LABEL },
     problems,
     fallbacks,
   };
