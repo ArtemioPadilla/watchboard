@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-25T07:12:47Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUGVINWZhbGhkWFBESmtrREZwWWJxelQ2V25sLVJyMmJlQlM4b2RqXzlxb01lTHNKdENtbU45LXBoQ3lHNThWOFNWM2FLWW5CYmFOZ3hqb3JOeXdDZTRBNEhVV2NVaVVmaGFsOHpDdnNkUXJkaWRjc3NUQmVSYnBVQVN4MnM1aXdHRFhPZ28tbU9iQ1NrQjhNU3BBOVVseE5QQnZfXzJ5SmFhUDRmWjlPVmt5eUlDbXRTS25zV3N1TlrSAcYBQVVfeXFMT2lacE9BY29FUnFVRjNpaEstSG02cW9rT0Q0Vk1NT1pRYmRlM2ZGb0pIVUxwZW1YcDVabVhRTkNNMnpnaEY1c01CN1J1NnZPcU5VSVoxeWNQdWh1WGlkaWowM1pXSzJmMEFqdWpUTnhYa3RiNWRzWmNyMVZldDNEb2FKX2ZRRldVT2NjNEJ6Q1B3SEFqbnFxUENYZkNRVGZUUG1sZVpCaXpNUFJOaUlNOU9BTm1RTFFZS25RcXJFUEhQWmRmRFVR?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
