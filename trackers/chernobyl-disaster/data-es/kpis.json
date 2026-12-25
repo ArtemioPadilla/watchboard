@@ -4,82 +4,89 @@
     "label": "Muertes directas oficiales",
     "value": "31",
     "color": "red",
-    "source": "Soviet official count (1986); IAEA/WHO confirmed",
+    "source": "BBC Future, Jul 2019",
     "contested": true,
     "contestNote": "La cifra oficial soviética abarca solo las muertes por síndrome de radiación aguda en las semanas posteriores al accidente. Las estimaciones independientes van de 4,000 a 985,000 muertes por cáncer a largo plazo.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.bbc.com/future/article/20190725-will-we-ever-know-chernobyls-true-death-toll"
   },
   {
     "id": "liquidators-deployed",
     "label": "Liquidadores desplegados",
     "value": "600,000+",
     "color": "amber",
-    "source": "UNSCEAR 2008 Report; Soviet/Russian government records",
+    "source": "World Nuclear Association",
     "contested": false,
     "delta": "1986–1990",
     "deltaNote": "Trabajadores de emergencia desplegados en operaciones de limpieza, descontaminación y construcción",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident"
   },
   {
     "id": "people-evacuated",
     "label": "Personas evacuadas y reasentadas",
     "value": "350,000+",
     "color": "amber",
-    "source": "UNSCEAR 2008; UN Chernobyl Forum 2005",
+    "source": "WHO / Chernobyl Forum, Sep 2005",
     "contested": false,
     "delta": "116,000 in 1986; 220,000 additional by 1990",
     "deltaNote": "Incluye a residentes de Pripyat y de la zona de 30 km; después se ampliaron los reasentamientos desde áreas contaminadas de Bielorrusia, Ucrania y Rusia",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.who.int/news/item/05-09-2005-chernobyl-the-true-scale-of-the-accident"
   },
   {
     "id": "exclusion-zone-size",
     "label": "Superficie de la zona de exclusión",
     "value": "2,600 km²",
     "color": "blue",
-    "source": "Ukrainian government; State Agency of Ukraine on Exclusion Zone Management",
+    "source": "State Agency of Ukraine on Exclusion Zone Management, Apr 2021",
     "contested": false,
     "delta": "30 km radius",
     "deltaNote": "La zona de exclusión de Chornobyl sigue siendo la mayor zona de exclusión por radiación del mundo",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "sourceUrl": "https://nonproliferation.org/wp-content/uploads/2021/04/210430-35th-anniversary-chernobyl-kateryna.pdf"
   },
   {
     "id": "thyroid-cancer-children",
-    "label": "Casos de cáncer de tiroides infantil",
-    "value": "20,000+",
+    "label": "Cánceres de tiroides en quienes eran niños (1991–2015)",
+    "value": "19,233",
     "color": "red",
-    "source": "UNSCEAR 2018; WHO; Journal of Thyroid Research",
+    "source": "Our World in Data, citing UNSCEAR 2018",
     "contested": false,
     "delta": "~15 confirmed deaths",
-    "deltaNote": "Casos diagnosticados entre 1991 y 2015 en personas menores de 18 años al momento del accidente (Bielorrusia, Rusia, Ucrania); ~6,000 casos atribuidos a Chornobyl hasta 2005; el UNSCEAR de 2018 los revisó a más de 20,000 en todo el rango de edades; la mayoría son tratables con cirugía",
+    "deltaNote": "Casos en personas que tenían menos de 18 años cuando ocurrió el accidente, en Bielorrusia, Ucrania y las zonas más afectadas de Rusia. El comité científico de la ONU atribuye a la radiación cerca de una cuarta parte.",
     "trend": "stable",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://ourworldindata.org/what-was-the-death-toll-from-chernobyl-and-fukushima"
   },
   {
     "id": "cancer-deaths-estimate-unscear",
     "label": "Muertes estimadas por cáncer (UNSCEAR/OMS)",
     "value": "~4,000",
     "color": "red",
-    "source": "Chernobyl Forum 2005; UNSCEAR 2008",
+    "source": "WHO / Chernobyl Forum, Sep 2005",
     "contested": true,
     "contestNote": "Estimación conservadora del UNSCEAR y la OMS para las poblaciones más expuestas. Greenpeace (2006) calcula 985,000. El informe TORCH calcula entre 30,000 y 60,000 en todo el mundo.",
     "trend": "stable",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.who.int/news/item/05-09-2005-chernobyl-the-true-scale-of-the-accident"
   },
   {
     "id": "nsc-cost",
     "label": "Costo del Nuevo Confinamiento Seguro",
-    "value": "€2.1 billion",
+    "value": "€1.5 billion",
     "color": "amber",
-    "source": "EBRD — New Safe Confinement Project Final Cost",
+    "source": "EBRD, Jul 2019",
     "contested": false,
     "delta": "45+ donor countries",
-    "deltaNote": "El arco del Nuevo Confinamiento Seguro, terminado en 2016, es la mayor estructura móvil jamás construida",
-    "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "deltaNote": "El arco de acero terminado en 2016 es la mayor estructura móvil construida. El plan completo para asegurar el reactor costó €2,100 millones.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.ebrd.com/home/news-and-events/news/2019/keys-handed-over-for-chernobyl-new-safe-confinement.html"
   },
   {
     "id": "years-since-disaster",
@@ -94,27 +101,16 @@
     "dayCounter": {"from":"1986-04-26","mode":"yearsSince"}
   },
   {
-    "id": "war-incidents-chernobyl-2026",
-    "label": "Incidentes relacionados con la guerra en el sitio de Chornobyl (2026)",
-    "value": "3",
-    "color": "red",
-    "source": "IAEA; World Nuclear News; Ukrainian State Emergency Service",
-    "contested": false,
-    "delta": "May–Jul 2026",
-    "deltaNote": "Incluye el incendio forestal provocado por un dron el 7 de mayo (1,100 ha), el ataque con dron del 7 de junio contra la instalación de almacenamiento de combustible gastado ISF-2, y el incendio forestal y tornado de fuego del 25 de junio al 14 de julio, todos atribuidos a la invasión rusa de Ucrania en curso. La radiación se mantuvo dentro de los límites normales en todos los incidentes.",
-    "trend": "up",
-    "lastUpdated": "2026-07-16T14:00:00.000Z"
-  },
-  {
     "id": "decommissioning-program-budget-2036",
     "label": "Presupuesto del programa de desmantelamiento (2026–2036)",
     "value": "UAH 50.8B",
     "color": "amber",
-    "source": "Ukrainian Cabinet of Ministers; Interfax-Ukraine, Aug 2026",
+    "source": "World Nuclear News, Jul 2026",
     "contested": false,
     "delta": "~$1.1B",
-    "deltaNote": "El proyecto de ley presentado a la Rada Suprema el 9 de agosto de 2026 extiende hasta 2036 el programa de desmantelamiento de Chornobyl y de transformación del «Refugio»: 45.6 mil millones de UAH del presupuesto interno más 5.2 mil millones de UAH en asistencia técnica internacional, incluidas nuevas tareas para reparar los daños al Nuevo Confinamiento Seguro causados por el ataque con drones de febrero de 2025.",
+    "deltaNote": "El proyecto de ley presentado a la Rada Suprema el 9 de agosto de 2026 extiende hasta 2036 el programa de desmantelamiento de Chornobyl y de transformación del “Refugio”: 45.6 mil millones de UAH del presupuesto interno más 5.2 mil millones de UAH en asistencia técnica internacional, incluidas nuevas tareas para reparar los daños al Nuevo Confinamiento Seguro causados por el ataque con drones de febrero de 2025.",
     "trend": "up",
-    "lastUpdated": "2026-08-15T14:32:39.000Z"
+    "lastUpdated": "2026-08-15T14:32:39.000Z",
+    "sourceUrl": "https://world-nuclear-news.org/articles/ukraine-draft-law-extends-chernobyl-decommissioning"
   }
 ]

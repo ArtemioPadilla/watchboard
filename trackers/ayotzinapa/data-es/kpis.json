@@ -2,11 +2,13 @@
   {
     "id": "missing_students",
     "label": "Estudiantes aún desaparecidos",
-    "value": "43",
+    "value": "40",
     "color": "red",
-    "source": "GIEI / IACHR",
+    "source": "N+ (Sep 2026)",
     "contested": false,
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "contestNote": "De los 43 estudiantes desaparecidos, se han identificado los restos de tres.",
+    "sourceUrl": "https://www.nmas.com.mx/seguridad/desaparecidos/caso-ayotzinapa-12-anos-sin-conocer-el-paradero-de-los-43-normalistas/"
   },
   {
     "id": "years_elapsed",
@@ -16,66 +18,65 @@
     "source": "Timeline",
     "contested": false,
     "lastUpdated": "2026-10-16T17:56:21.000Z",
-    "dayCounter": {"from":"2014-09-26","mode":"yearsSince"}
+    "dayCounter": {
+      "from": "2014-09-26",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "remains_identified",
     "label": "Restos identificados mediante ADN",
     "value": "3",
     "color": "red",
-    "source": "University of Innsbruck / Argentine Forensic Anthropology Team (EAAF)",
+    "source": "N+ (Sep 2026)",
     "contested": true,
     "contestNote": "Identificación por ADN de la Universidad de Innsbruck, con el EAAF como perito independiente; el gobierno afirmó al principio que los 43 fueron incinerados en el basurero de Cocula, versión ya desmentida. En la primera identificación intervino un fragmento presuntamente sembrado por el investigador Tomás Zerón.",
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "lastUpdated": "2026-05-10T14:12:00.000Z",
+    "sourceUrl": "https://www.nmas.com.mx/seguridad/desaparecidos/caso-ayotzinapa-12-anos-sin-conocer-el-paradero-de-los-43-normalistas/"
   },
   {
     "id": "arrests_made",
-    "label": "Sospechosos detenidos (total)",
-    "value": "157+",
+    "label": "Personas procesadas (hasta septiembre de 2024)",
+    "value": "145",
     "color": "blue",
-    "source": "Mexican Attorney General (FGR) / La Jornada",
+    "source": "Grupo Animal (Sep 2026)",
     "contested": true,
-    "contestNote": "Incluye más de 10 detenciones en noviembre de 2025 a partir del análisis de registros telefónicos, 4 más en junio de 2026 vinculadas a la disputada línea de la cremación en la funeraria de Iguala, y la detención el 6 de agosto de 2026 del exgobernador de Guerrero Ángel Aguirre Rivero, el funcionario civil de mayor rango acusado en el caso hasta ahora. Muchas confesiones anteriores se obtuvieron bajo tortura; varios casos fueron desechados por los tribunales. Incluye policías locales, miembros del cártel, el alcalde Abarca, el exprocurador Murillo Karam y el general Rodríguez Pérez.",
-    "lastUpdated": "2026-08-16T14:33:04.000Z"
-  },
-  {
-    "id": "investigations",
-    "label": "Investigaciones principales",
-    "value": "4",
-    "color": "amber",
-    "source": "GIEI, PGR, FGR, Truth Commission",
-    "contested": false,
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "contestNote": "No se ha publicado un total más reciente. Entre las detenciones posteriores hay más de diez en noviembre de 2025, cuatro en junio de 2026 y la del exgobernador de Guerrero Ángel Aguirre Rivero el 6 de agosto de 2026, el funcionario civil de mayor rango acusado en el caso hasta ahora. Muchas confesiones anteriores se obtuvieron bajo tortura; varios casos fueron desechados por los tribunales.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://grupoanimal.mx/sociedad/ayotzinapa-fgr-segob-funerarias-telefonos-giei"
   },
   {
     "id": "giei_reports",
     "label": "Informes del GIEI publicados",
     "value": "6",
     "color": "green",
-    "source": "IACHR / GIEI",
+    "source": "GIEI via Telemundo / NBC News (Jul 2023)",
     "contested": false,
     "lastUpdated": "2026-05-10T14:12:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.telemundo.com/noticias/noticias-telemundo/internacional/el-ultimo-informe-independiente-sobre-ayotzinapa-acusa-a-las-autoridad-rcna96343"
   },
   {
     "id": "killed_night_of",
     "label": "Muertos la noche del ataque",
     "value": "6",
     "color": "red",
-    "source": "GIEI First Report / CNDH",
+    "source": "GIEI First Report, executive summary (Sep 2015)",
     "contested": false,
     "lastUpdated": "2026-05-10T14:12:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://nsarchive.gwu.edu/sites/default/files/documents/r95u3s-6c1oa/ResumenEjecutivo-GIEI_1.pdf"
   },
   {
     "id": "military_charged",
     "label": "Oficiales militares imputados",
-    "value": "20+",
+    "value": "20",
     "color": "amber",
-    "source": "FGR Mexico / GIEI / CNDH",
+    "source": "CNDH via Zeta Tijuana (Jul 2026)",
     "contested": true,
     "contestNote": "La recomendación de la CNDH del 9 de julio de 2026 (208VG/2026) confirmó que 20 soldados enfrentan proceso penal individual, pero concluyó que no hubo responsabilidad institucional ni de mando del Ejército, una conclusión que Encinas refutó días después con documentos de la SEDENA sobre un estudiante supuestamente infiltrado. Varios cargos fueron desestimados antes por tribunales federales.",
-    "lastUpdated": "2026-07-16T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://zetatijuana.com/2026/07/cndh-exonera-al-ejercito-en-caso-ayotzinapa-acusa-al-giei-de-narrativa-sensacionalista/"
   },
   {
     "id": "parents_deceased",
@@ -90,6 +91,7 @@
       "direction": "up",
       "period": "since Aug 2026"
     },
-    "lastUpdated": "2026-09-15T00:00:00.000Z"
+    "lastUpdated": "2026-09-15T00:00:00.000Z",
+    "sourceUrl": "https://www.infobae.com/mexico/2026/08/22/muere-francisco-rodriguez-morales-padre-de-uno-de-los-43-normalistas-desaparecidos-de-ayotzinapa/"
   }
 ]

@@ -2,20 +2,17 @@
   {
     "id": "civilian-deaths-aapp",
     "label": "Personas asesinadas por la junta (AAPP)",
-    "value": "8,888+",
+    "value": "8,919+",
     "color": "red",
-    "source": "AAPP (Dec 21, 2026)",
+    "source": "AAPP daily briefing (Dec 23, 2026)",
     "contested": true,
-    "contestNote": "La AAPP documenta muertes confirmadas; la cifra real es mucho mayor: ACLED confirmó que el total de muertes por el conflicto (todos los actores, todas las causas) superó las 100,000 en julio de 2026. El informe de la OACNUDH de la ONU del 26 de ago. de 2026 documentó por separado 8,075 muertes civiles confirmadas (hasta 15,731 estimadas) desde 2021 con su propia metodología.",
-    "delta": "+474 since Sep 21, 2026",
+    "contestNote": "La AAPP documenta muertes confirmadas; la cifra real es mucho mayor: ACLED confirmó que el total de muertes por el conflicto (todos los actores, todas las causas) superó las 100,000 en julio de 2026. El informe de la OACNUDH de la ONU del 26 de agosto de 2026 documentó por separado 8,075 muertes civiles confirmadas (hasta 15,731 estimadas) desde 2021 con su propia metodología.",
+    "delta": "+505 since Sep 21, 2026",
     "deltaNote": "El ritmo de muertes se acelera en 2025–2026 por el aumento de los ataques aéreos",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
-    "deltaDetail": {
-      "value": 474,
-      "direction": "up",
-      "period": "since Sep 21, 2026"
-    }
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":505,"direction":"up","period":"since Sep 21, 2026"},
+    "sourceUrl": "https://aappb.org/%e2%81%a8%e2%81%a8daily-briefing-in-relation-to-the-military-coup-6/"
   },
   {
     "id": "idps-total",
@@ -32,20 +29,17 @@
   {
     "id": "political-prisoners",
     "label": "Presos políticos",
-    "value": "22,997",
+    "value": "22,995",
     "color": "red",
-    "source": "AAPP (Dec 21, 2026)",
+    "source": "AAPP daily briefing (Dec 23, 2026)",
     "contested": false,
-    "contestNote": "32,512 detenidos en total desde el golpe (15,287 confirmados aún bajo custodia, 7,710 en espera de verificación); más de 2,000 murieron bajo custodia",
+    "contestNote": "32,512 detenidos en total desde el golpe (15,286 confirmados aún bajo custodia, 7,709 en espera de verificación); más de 2,000 murieron bajo custodia",
     "delta": "32,512 total arrested",
     "deltaNote": "Incluye muertes bajo custodia por tortura y negación de atención médica",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
-    "deltaDetail": {
-      "value": 288,
-      "direction": "up",
-      "period": "since Sep 21, 2026"
-    }
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":286,"direction":"up","period":"since Sep 21, 2026"},
+    "sourceUrl": "https://aappb.org/%e2%81%a8%e2%81%a8daily-briefing-in-relation-to-the-military-coup-6/"
   },
   {
     "id": "junta-territory",
@@ -54,7 +48,7 @@
     "color": "green",
     "source": "SAC-M / NUG Defense Ministry (2025)",
     "contested": true,
-    "contestNote": "El SAC afirma un control más amplio; el NUG estima que la junta controla menos de 100 de más de 350 municipios (townships) a ago. de 2024",
+    "contestNote": "El SAC afirma un control más amplio; el NUG estima que la junta controla menos de 100 de más de 350 municipios (townships) a agosto de 2024",
     "delta": "Down from ~70% in 2021",
     "trend": "down",
     "lastUpdated": "2026-03-20"
@@ -81,7 +75,7 @@
     "color": "red",
     "source": "ACLED (June 2026 cumulative)",
     "contested": true,
-    "contestNote": "Acumulado de ACLED desde feb. de 2021; más de 3,800 civiles muertos por ataques aéreos; más de 3,300 ataques solo en 2025–2026; la junta realiza hasta 50 ataques aéreos diarios solo en Bhamo",
+    "contestNote": "Acumulado de ACLED desde febrero de 2021; más de 3,800 civiles muertos por ataques aéreos; más de 3,300 ataques solo en 2025–2026",
     "delta": "+3,488 since Mar 2026 update",
     "trend": "up",
     "lastUpdated": "2026-06-02"
@@ -105,10 +99,11 @@
     "color": "amber",
     "source": "UN OCHA Myanmar Humanitarian Needs and Response Plan 2026",
     "contested": false,
-    "contestNote": "El llamamiento de 890 M de dólares de 2025 terminó con solo 26 % financiado; el plan de 2026 apunta a 4.9 M de más de 16 M necesitados con 521 M de dólares para el caso hiperpriorizado de 2.6 M: solo ~1.6 M atendidos a fines de marzo de 2026",
+    "contestNote": "El llamamiento de 890 M de dólares de 2025 terminó con solo 26% financiado; el plan de 2026 apunta a 4.9 M de más de 16 M necesitados con 521 M de dólares para el caso hiperpriorizado de 2.6 M: solo ~1.6 M atendidos a fines de marzo de 2026",
     "delta": "One of the world's worst-funded humanitarian crises",
     "trend": "down",
     "lastUpdated": "2026-07-13",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://myanmar.un.org/en/node/306830"
   }
 ]

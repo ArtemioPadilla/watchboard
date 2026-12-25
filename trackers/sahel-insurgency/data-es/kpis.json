@@ -1,17 +1,15 @@
 [
   {
     "id": "total-conflict-fatalities-2024",
-    "label": "Muertes en el Sahel (2024)",
-    "value": "12,000+",
+    "label": "Muertes por conflicto en el Sahel (2024)",
+    "value": "25,000+",
     "color": "red",
-    "source": "ACLED / IEP Global Terrorism Index 2025",
-    "contested": true,
-    "contestNote": "Las cifras varían según la fuente; la metodología de ACLED difiere de la del IEP",
+    "source": "IEP Global Terrorism Index 2025",
+    "contested": false,
     "trend": "up",
-    "delta": "+38%",
-    "deltaNote": "frente a 2023",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.visionofhumanity.org/wp-content/uploads/2025/03/Global-Terrorism-Index-2025.pdf"
   },
   {
     "id": "burkina-faso-idps",
@@ -23,7 +21,8 @@
     "trend": "up",
     "delta": "+4,200%",
     "deltaNote": "frente a 47,000 en 2018",
-    "lastUpdated": "2026-12-14"
+    "lastUpdated": "2026-12-14",
+    "sourceUrl": "https://www.unocha.org/publications/report/burkina-faso/burkina-faso-mali-and-western-niger-humanitarian-overview-2026-29-june-2026"
   },
   {
     "id": "jnim-attack-increase-2024",
@@ -36,7 +35,8 @@
     "delta": "+46%",
     "deltaNote": "frente a la cifra de 2023",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.visionofhumanity.org/wp-content/uploads/2025/03/Global-Terrorism-Index-2025.pdf"
   },
   {
     "id": "wagner-africa-corps-mali",
@@ -58,19 +58,20 @@
     "color": "red",
     "source": "ACLED / Crisis Group 2024",
     "contested": true,
-    "contestNote": "La junta de Traoré lo disputa; las estimaciones independientes van de 30 a 50 %",
+    "contestNote": "La junta de Traoré lo disputa; las estimaciones independientes van de 30 a 50%",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {
     "id": "minusma-total-deaths",
     "label": "Muertes totales de la MINUSMA (2013–2023)",
-    "value": "304",
+    "value": "311",
     "color": "amber",
-    "source": "UN Peacekeeping — official record",
+    "source": "UN Peacekeeping (Dec 31, 2023)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://peacekeeping.un.org/sites/default/files/stats_by_mission_appointment_type_3_94_december_2023.pdf"
   },
   {
     "id": "schools-closed-burkina",
@@ -115,7 +116,7 @@
   },
   {
     "id": "burkina-hrw-civilian-killings",
-    "label": "Asesinatos de civiles: Burkina Faso (ene. de 2023–ago. de 2025)",
+    "label": "Asesinatos de civiles: Burkina Faso (ene de 2023–ago de 2025)",
     "value": "1,837+ (verified)",
     "color": "red",
     "source": "HRW 'None Can Run Away' — April 2, 2026",
@@ -123,39 +124,40 @@
     "contestNote": "La junta de Traoré rechaza todos los hallazgos de HRW por considerarlos políticamente motivados. El acceso independiente a las zonas de conflicto está severamente restringido.",
     "trend": "up",
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/4/2/burkina-faso-military-allies-committing-horrific-civilian-abuses-hrw"
   },
   {
     "id": "fla-operations-march-2026",
-    "label": "Operaciones declaradas del FLA: mar.–abr. de 2026",
-    "value": "10+ (claimed)",
+    "label": "Ataques que el FLA se atribuye, marzo de 2026",
+    "value": "7 (claimed)",
     "color": "amber",
-    "source": "FLA statements / TRAC Terrorism / Pravda Mali — April 2026",
+    "source": "Africa Defense Forum (Apr 2026)",
     "contested": true,
     "contestNote": "Las afirmaciones del FLA son autorreportadas; las FAMa niegan o minimizan la mayoría de los incidentes. No es posible la verificación independiente desde el teatro de Kidal.",
     "trend": "up",
-    "delta": "Escalating",
-    "deltaNote": "Ataques con drones del FLA contra bases de las FAMa en Agelhok (8 de abr.), Tessalit (1 de abr.) y el centro de control de TB2 en Amachach a principios de abril de 2026",
-    "lastUpdated": "2026-04-09T14:55:00Z",
-    "static": true
+    "deltaNote": "Ataques con drones del FLA contra bases de las FAMa en Agelhok (8 de abril), Tessalit (1 de abril) y el centro de control de TB2 en Amachach a principios de abril de 2026",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://adf-magazine.com/2026/04/malian-insurgents-attack-with-drones/"
   },
   {
     "id": "wfp-aid-cuts-apr2026",
-    "label": "Ayuda alimentaria del PMA suspendida: Sahel (abr. de 2026)",
+    "label": "Ayuda alimentaria del PMA suspendida: Sahel (abril de 2026)",
     "value": "2M people",
     "color": "red",
     "source": "WFP Press Release — April 2026",
     "contested": false,
     "trend": "down",
     "delta": "$620M shortfall",
-    "deltaNote": "El PMA suspende en abril de 2026 la asistencia alimentaria a 2 M de personas en Burkina Faso, Malí, Níger, Nigeria y Chad por una brecha de financiamiento de 620 M de dólares. La FAO proyecta 52.8 M en riesgo de inseguridad alimentaria aguda en la temporada de escasez de jun.–ago. de 2026.",
+    "deltaNote": "El PMA suspende en abril de 2026 la asistencia alimentaria a 2 M de personas en Burkina Faso, Malí, Níger, Nigeria y Chad por una brecha de financiamiento de 620 M de dólares. La FAO proyecta 52.8 M en riesgo de inseguridad alimentaria aguda en la temporada de escasez de jun–ago de 2026.",
     "lastUpdated": "2026-04-19T12:00:00Z",
     "sourceUrl": "https://www.wfp.org/news/millions-central-sahel-and-nigeria-risk-food-cuts-world-food-programme-faces-severe-funding",
     "static": true
   },
   {
     "id": "aes-unified-force-strength-apr2026",
-    "label": "Fuerza Unificada de la AES: efectivos autorizados (abr. de 2026)",
+    "label": "Fuerza Unificada de la AES: efectivos autorizados (abril de 2026)",
     "value": "15,000",
     "color": "amber",
     "source": "WAVN / Africa Defense Forum / Pravda Burkina Faso — April 2026",
@@ -163,7 +165,7 @@
     "contestNote": "15,000 es la fuerza autorizada anunciada en la reunión del CCEMC del 16-17 de abril en Uagadugú. La fuerza realmente desplegable es considerablemente menor; el anuncio original de diciembre de 2025 citaba 5,000. No es posible verificar de forma independiente el despliegue en el terreno.",
     "trend": "up",
     "delta": "+200%",
-    "deltaNote": "De 5,000 en la inauguración de diciembre de 2025 a 15,000 autorizados en la reunión del CCEMC de abril de 2026. El CCEMC declaró la fuerza «lista para operaciones a gran escala». El consenso de los analistas advierte que el G5 Sahel también anunció cifras ambiciosas antes de colapsar.",
+    "deltaNote": "De 5,000 en la inauguración de diciembre de 2025 a 15,000 autorizados en la reunión del CCEMC de abril de 2026. El CCEMC declaró la fuerza “lista para operaciones a gran escala”. El consenso de los analistas advierte que el G5 Sahel también anunció cifras ambiciosas antes de colapsar.",
     "lastUpdated": "2026-04-21T14:12:00Z",
     "sourceUrl": "https://www.wavn.org/aes-chiefs-of-staff-meet-in-ouagadougou-to-strengthen-unified-military-force/",
     "static": true
@@ -178,49 +180,49 @@
     "contestNote": "Traoré prometió originalmente una transición democrática para 2024; se han concedido extensiones en repetidas ocasiones. Todos los partidos políticos fueron prohibidos en enero de 2026. La comunidad internacional rechaza la legitimidad del gobierno militar indefinido.",
     "trend": "down",
     "delta": "Indefinite",
-    "deltaNote": "De las elecciones prometidas para 2024 a la extensión hasta 2029: todos los partidos prohibidos; Traoré declara que la democracia «no es para nosotros»",
+    "deltaNote": "De las elecciones prometidas para 2024 a la extensión hasta 2029: todos los partidos prohibidos; Traoré declara que la democracia “no es para nosotros”",
     "lastUpdated": "2026-04-09T14:55:00Z"
   },
   {
     "id": "mali-apr25-offensive-scale",
-    "label": "Malí: crisis del 25 al 29 de abr.: ciudades perdidas y en curso",
-    "value": "5+ cities lost / besieged",
+    "label": "Malí: ciudades perdidas en la ofensiva de abril de 2026",
+    "value": "1 lost (Kidal), 2 contested",
     "color": "red",
-    "source": "Al Jazeera / Reuters / France 24 / VOA / LWJ — April 25–29, 2026",
+    "source": "Long War Journal, April 26, 2026",
     "contested": false,
     "trend": "up",
-    "delta": "State collapse across all northern Mali",
-    "deltaNote": "25 de abril: ofensiva JNIM-FLA; muere el ministro de Defensa Camara; cae Kidal. 27 de abril: cae Tessit (rendición negociada), el ISGS toma el fuerte fronterizo de Labbezanga, el Africa Corps se retira de toda la región de Kidal. 28 de abril: el ISGS toma la zona urbana de Ménaka; JNIM anuncia un «asedio total» de Bamako; Goïta rompe tres días de silencio y declara «situación bajo control». 29 de abril: Francia y el Reino Unido emiten avisos de evacuación; el FLA promete la captura total del norte de Malí. Un helicóptero Mi-35 del Africa Corps derribado en la región de Gao (tripulación muerta).",
-    "lastUpdated": "2026-04-29T00:00:00Z",
-    "static": true
+    "deltaNote": "JNIM y el FLA atacaron el 25 de abril y tomaron Kidal; el control de Mopti y Sévaré quedó repartido. El ministro de Defensa, Sadio Camara, murió ese mismo día.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.longwarjournal.org/archives/2026/04/jnim-and-allied-rebels-surge-across-mali-take-several-cities-pressure-capital.php"
   },
   {
     "id": "mali-crisis-refugees-displaced-apr30-2026",
-    "label": "Malienses desplazados: oct. de 2025 al 30 de abr. de 2026",
+    "label": "Malienses desplazados: octubre de 2025 al 30 de abril de 2026",
     "value": "13,000+",
     "color": "red",
-    "source": "UNHCR Sahel Crisis / France 24 / Bloomberg — April 30, 2026",
+    "source": "UNHCR, via Al Jazeera, April 29, 2026 (fled to Mauritania)",
     "contested": true,
     "contestNote": "ACNUR informó 13,000 desplazados desde octubre de 2025 antes de la ofensiva del 25 de abril; se espera que la cifra real posterior a la ofensiva sea considerablemente mayor. La junta disputa los reportes de desplazamiento.",
     "trend": "up",
     "delta": "Escalating",
     "deltaNote": "Más de 13,000 malienses huyeron a Mauritania, Guinea, Costa de Marfil y Níger entre octubre de 2025 y el 30 de abril de 2026, según ACNUR: una cifra que aumentará con fuerza tras la ofensiva nacional JNIM-FLA del 25 al 30 de abril, que causó el colapso de la autoridad estatal en todas las principales ciudades del norte de Malí.",
     "lastUpdated": "2026-04-30T14:30:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/features/2026/4/29/we-saw-terrible-things-mali-refugees-tell-of-atrocities-amid-attacks"
   },
   {
     "id": "mali-soldier-collusion-arrests-may2-2026",
-    "label": "Malí: arrestos por colusión interna (2 de mayo de 2026)",
-    "value": "5 soldiers arrested/investigated",
+    "label": "Malí: sospechosos de ayudar en los ataques del 25 de abril",
+    "value": "5 suspects",
     "color": "amber",
-    "source": "AP / US News / DNE Africa — May 2, 2026",
+    "source": "Al Jazeera, May 2, 2026",
     "contested": true,
     "contestNote": "El anuncio de la junta no es verificable; las cifras de arrestos militares de los Estados de la AES se autorreportan de forma rutinaria y no pueden confirmarse de forma independiente. La existencia de colusión interna es, sin embargo, analíticamente coherente con la capacidad demostrada de JNIM de planear asesinatos de precisión (Camara, guarnición de Kati).",
-    "trend": "down",
-    "delta": "Insider threat confirmed",
-    "deltaNote": "Malí arrestó a 5 soldados (3 en activo, 1 retirado, 1 dado de baja/muerto) por presunto apoyo logístico interno a JNIM/FLA, incluido el asesinato del ministro de Defensa Sadio Camara en su complejo de Kati el 25 de abril. Confirma que JNIM penetró la seguridad de las FAMa pese a la vigilancia del Africa Corps.",
-    "lastUpdated": "2026-05-04T14:32:18.000Z",
-    "static": true
+    "deltaNote": "La fiscalía de Malí señaló a cinco sospechosos de ayudar a JNIM y al FLA: tres soldados en activo, uno retirado y otro ya muerto.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/5/2/mali-probes-soldiers-suspected-of-involvement-in-military-base-attacks"
   },
   {
     "id": "niger-aes-operation-may6-2026",
@@ -232,38 +234,24 @@
     "contestNote": "Las cifras son autorreportadas por medios alineados con la AES; no es posible verificarlas de forma independiente. Los Estados de la AES afirman de manera constante cifras altas de neutralizados sin acceso externo para confirmarlas.",
     "trend": "up",
     "delta": "Major counter-operation in Tillabéri",
-    "deltaNote": "Las fuerzas de Níger/AES informaron haber eliminado a más de 150 militantes en la región de Tillabéri y haber liberado a soldados nigerinos capturados en una operación del 6 de mayo. Forma parte del mandato declarado de «operaciones a gran escala» de la fuerza unificada de la AES tras la crisis del 25 de abril. Tillabéri registró más de 1,200 muertes por conflicto solo en 2025, según ACLED.",
+    "deltaNote": "Las fuerzas de Níger/AES informaron haber eliminado a más de 150 militantes en la región de Tillabéri y haber liberado a soldados nigerinos capturados en una operación del 6 de mayo. Forma parte del mandato declarado de “operaciones a gran escala” de la fuerza unificada de la AES tras la crisis del 25 de abril. Tillabéri registró más de 1,200 muertes por conflicto solo en 2025, según ACLED.",
     "lastUpdated": "2026-05-07T15:45:22.000Z",
     "static": true,
     "sourceUrl": "https://burkina-faso.news-pravda.com/en/world/2026/05/06/6467.html"
   },
   {
     "id": "africa-corps-mi35-downed-apr28-2026",
-    "label": "Pérdida de un helicóptero del Africa Corps (28 de abril de 2026)",
-    "value": "1 Mi-35 downed",
+    "label": "Helicóptero de Africa Corps derribado (25 abr 2026)",
+    "value": "1 Mi-8",
     "color": "amber",
-    "source": "Wikipedia (2026 Mali attacks) / Conflict monitors — April 28, 2026",
+    "source": "United24 Media, May 30, 2026",
     "contested": true,
-    "contestNote": "Rusia y el Africa Corps no han reconocido oficialmente el derribo. Documentado por varios monitores del conflicto.",
     "trend": "down",
     "delta": "First confirmed Africa Corps airframe loss in Mali",
-    "deltaNote": "Un helicóptero de ataque Mi-35 del Africa Corps fue derribado en la región de Gao el 28 de abril de 2026; murieron la tripulación y un grupo de fuego móvil. Junto con la pérdida de Kidal, Tessit, Labbezanga y el área urbana de Ménaka, representa el mayor revés operativo del Africa Corps desde su despliegue en diciembre de 2021.",
-    "lastUpdated": "2026-04-29T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "jnim-djibo-assault-may11-2026",
-    "label": "Asalto a Djibo — Burkina Faso (11 de mayo de 2026)",
-    "value": "100–200+ killed; 9-hr occupation",
-    "color": "red",
-    "source": "NBC News / International Crisis Group / ICTJ — May 2026",
-    "contested": true,
-    "contestNote": "El JNIM afirmó haber matado a 200 soldados burkineses (anunciado el 15 de mayo); fuentes institucionales citan un mínimo confirmado de más de 100 (soldados, VDP, civiles). La RTB de la junta confirmó el ataque, pero no emitió cifras oficiales de bajas. El acceso independiente a Djibo sigue siendo imposible bajo el bloqueo actual.",
-    "trend": "up",
-    "delta": "Largest JNIM operation in BF history",
-    "deltaNote": "11 de mayo de 2026: el JNIM tomó la base militar, la gendarmería, la sede de la policía, el hospital y el mercado de Djibo en una ocupación de 9 horas. Un caza enviado desde Uagadugú dio la vuelta bajo fuego del JNIM; no se desplegaron drones; los refuerzos en helicóptero llegaron cuando el JNIM ya se había retirado. ICG: «Un gran ataque yihadista expone las fallas militares de Burkina Faso». Djibo está sitiada por el JNIM desde 2022; el 11 de mayo marca la primera ocupación sostenida de una capital provincial del Sahel.",
-    "lastUpdated": "2026-05-11T14:00:00.000Z",
-    "static": true
+    "deltaNote": "Un helicóptero de transporte Mi-8 del Africa Corps ruso fue derribado cerca de Gao el 25 de abril de 2026.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://united24media.com/war-in-ukraine/crew-of-downed-russian-mi-8-in-mali-identified-major-who-served-in-syria-among-dead-19331"
   },
   {
     "id": "jnim-benin-expansion-may7-2026",
@@ -281,60 +269,31 @@
     "sourceUrl": "https://burkina-faso.news-pravda.com/en/world/2026/05/11/6539.html"
   },
   {
-    "id": "diafarabe-fulani-massacre-may2026",
-    "label": "Masacre de Diafarabé — Malí (12–15 de mayo de 2026)",
-    "value": "22 Fulani men executed in mass graves",
-    "color": "red",
-    "source": "Amnesty International / FIDH / The Africa Report — May 15, 2026",
-    "contested": true,
-    "contestNote": "La junta maliense no ha emitido una declaración al 15 de mayo. Testigos, Amnistía Internacional y la FIDH documentan asesinatos de las FAMa y los Dozo compatibles con ejecuciones extrajudiciales. La junta históricamente niega o ignora los informes de atrocidades.",
-    "trend": "up",
-    "delta": "New extrajudicial killings pattern",
-    "deltaNote": "Al menos 30 hombres fulani fueron detenidos en el mercado de ganado de Diafarabé (12 de mayo); el 15 de mayo se hallaron 22 cuerpos en dos fosas comunes en la orilla sur del río Níger; las víctimas tenían entre 32 y 67 años y les habían cortado el cuello. Coincide con el patrón documentado de ataques colectivos contra los fulani por parte de las FAMa y la milicia Dozo (Moura 2022: más de 500 muertos; Ogossagou 2019: ~160 muertos). Amnistía Internacional y la FIDH pidieron una investigación urgente el 15 de mayo.",
-    "lastUpdated": "2026-05-15T14:35:22.000Z",
-    "static": true
-  },
-  {
     "id": "isgs-tillaberi-ambush-may14-2026",
-    "label": "Emboscada del EIGS en Tillabéri — Níger (~14 de mayo de 2026)",
-    "value": "~26–28 killed (disputed; single source)",
+    "label": "Emboscada en Tillabéri, Níger (feb 2026)",
+    "value": "25 killed",
     "color": "red",
-    "source": "Zagazola Makama — May 2026",
+    "source": "AFP via Arab News, February 27, 2026",
     "contested": true,
-    "contestNote": "Una sola fuente, un monitor regional de nivel 3; el gobierno de Níger no lo ha confirmado. La fecha exacta es incierta (~14 de mayo). La cifra de bajas (26–28) es el reporte inicial del monitor. El patrón es consistente con las operaciones documentadas del EIGS en Tillabéri.",
-    "trend": "up",
-    "delta": "Continuing Tillabéri collapse",
-    "deltaNote": "El EIGS emboscó a fuerzas de seguridad en la región de Tillabéri, cerca de la zona de Tongo Tongo (~14 de mayo de 2026), y según reportes mató a 26–28 en el incidente individual más mortífero de la zona en los últimos meses. Tillabéri registró más de 1,200 muertes por conflicto en 2025, según ACLED; el colapso de la seguridad se aceleró tras la retirada francesa y estadounidense y el golpe de julio de 2023. La operación de la AES de Níger del 6 de mayo, que afirmó más de 150 bajas del EIGS, no ha reducido el ritmo operativo del EIGS.",
-    "lastUpdated": "2026-05-15T14:35:22.000Z",
-    "static": true
+    "deltaNote": "Los muertos eran miembros de una milicia; el ataque fue a fines de febrero de 2026.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.arabnews.pk/world/locals-in-niger-say-terrorists-killed-25-near-mali-2634708"
   },
   {
     "id": "msf-mali-refugee-atrocities-may2026",
     "label": "Refugiados malienses en Mauritania (mayo de 2026)",
-    "value": "300,000+",
+    "value": "~300,000",
     "color": "red",
-    "source": "MSF / AFP / Africanews — May 19–21, 2026",
+    "source": "AFP via The Manila Times, May 19, 2026",
     "contested": true,
     "contestNote": "La junta maliense no ha respondido a las revelaciones de MSF. Rusia niega la participación del Africa Corps en atrocidades contra civiles. El acceso independiente a las zonas de conflicto del norte de Malí sigue siendo imposible bajo el embargo informativo de la junta.",
     "trend": "up",
     "delta": "Landmark African Court case",
-    "deltaNote": "El centro de salud de MSF en Doueinkara documenta torturas, violencia sexual, decapitaciones y personas quemadas vivas entre unos 300,000 refugiados malienses en Mauritania. La FIDH/TRIAL International/PALU presentaron un caso histórico ante la Corte Africana de Derechos Humanos y de los Pueblos el 20 de abril de 2026, el primero contra un Estado por contratar actores militares privados (PMSA). El caso busca rendición de cuentas por las atrocidades de las FAMa y el Africa Corps (antes Wagner).",
-    "lastUpdated": "2026-05-22T14:32:14.000Z",
-    "static": true
-  },
-  {
-    "id": "jnim-goubre-idp-massacre-may22-2026",
-    "label": "Masacre del campo de desplazados de Goubré del JNIM — Burkina Faso (22 de mayo de 2026)",
-    "value": "80 killed (72 civilians)",
-    "color": "red",
-    "source": "HRW / UN OCHA / JNIM claim — May 22–24, 2026",
-    "contested": true,
-    "contestNote": "El JNIM afirmó que el ataque iba dirigido a combatientes de los VDP; HRW documentó 72 muertes de civiles, entre ellas 23 mujeres y 4 niños. La junta burkinesa no emitió cifras oficiales de bajas. El Coordinador Humanitario de la ONU confirmó que un trabajador humanitario figuraba entre los muertos.",
-    "trend": "up",
-    "delta": "New camp massacre",
-    "deltaNote": "El JNIM atacó el campo de desplazados de Goubré (Centre-Nord, Burkina Faso) el 22 de mayo de 2026 y mató a 80 personas, entre ellas 72 civiles (45 hombres, 23 mujeres, 2 niñas, 2 niños). El campo albergaba a unos 3,500 desplazados que ya habían huido de violencia anterior del JNIM. El JNIM reivindicó la responsabilidad el 24 de mayo; la ONU condenó el ataque. El campo fue cerrado después y los 3,500 sobrevivientes volvieron a ser desplazados.",
-    "lastUpdated": "2026-05-24T00:00:00Z",
-    "static": true
+    "deltaNote": "MSF documenta entre ellos tortura, violencia sexual y asesinatos. Una demanda presentada en abril de 2026 ante la Corte Africana pide cuentas por abusos del ejército de Malí y de Africa Corps (antes Wagner).",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.manilatimes.net/2026/05/19/world/americas-emea/malians-tell-of-torture-and-killings-by-army-russian-fighters/2346804"
   },
   {
     "id": "jnim-mopti-twin-massacres-may8-2026",
@@ -356,38 +315,39 @@
     "label": "Malienses que necesitan ayuda humanitaria (junio de 2026)",
     "value": "5.1M",
     "color": "red",
-    "source": "IRC One-Month Assessment / WFP — June 1, 2026",
+    "source": "International Rescue Committee, June 2026",
     "contested": false,
     "trend": "up",
     "delta": "1.5M at crisis-level hunger; 1M+ children severely malnourished",
-    "deltaNote": "La evaluación del IRC a un mes (1 de junio de 2026) documenta 5.1 millones de malienses que necesitan asistencia humanitaria, con un aumento brusco desde la ofensiva del 25 de abril. 1.5 millones enfrentan hambre de crisis en fase 3+ del IPC. Más de 1 millón de niños sufren desnutrición aguda grave. El PMA necesita 453 millones de dólares para los próximos 6 meses para sostener las operaciones en el Sahel, además de la brecha existente de 620 millones que ya suspendió la ayuda a 2 millones de personas en abril. La FAO proyecta 52.8 millones en fase 3+ del IPC en todo el Sahel durante la temporada de escasez de junio a agosto de 2026.",
+    "deltaNote": "La evaluación del IRC a un mes (1 de junio de 2026) documenta 5.1 millones de malienses que necesitan asistencia humanitaria, con un aumento brusco desde la ofensiva del 25 de abril. 1.5 millones enfrentan hambre de crisis en fase 3+ del IPC. Más de 1 millón de niños sufren desnutrición aguda grave.",
     "lastUpdated": "2026-06-01T14:22:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.rescue.org/press-release/one-month-escalating-violence-mali-families-face-humanitarian-catastrophe"
   },
   {
     "id": "goita-theater-command-reshuffle-may30-2026",
     "label": "Reorganización de los mandos de teatro militares de Malí (30 de mayo de 2026)",
     "value": "3 new theater commanders appointed",
     "color": "amber",
-    "source": "Pravda Mali / Jeune Afrique — May 30, 2026",
+    "source": "KOACI, May 31, 2026",
     "contested": true,
     "contestNote": "Los nombramientos provienen de reportes de Pravda Mali, de línea pro-AES, y de Jeune Afrique; la junta de Malí no ha emitido un comunicado oficial en inglés. El análisis independiente señala que los nombramientos por lealtad personal podrían degradar aún más la capacidad de mando militar institucional.",
     "trend": "up",
     "delta": "Structural command overhaul",
-    "deltaNote": "Goïta nombró al coronel mayor Karim Traoré, al coronel mayor Didier Dembélé y al coronel Issa Bagayoko comandantes de teatro; el general Makan Alassane Diarra fue confirmado como jefe de la Fuerza Unificada de la AES. La reorganización responde a los fallos de mando del 25 de abril al 13 de mayo (pérdida de Kidal, muerte del ministro de Defensa, ocupación de Djibo), pero los analistas advierten que los nombramientos basados en la lealtad sustituyen la competencia institucional en un momento crítico.",
+    "deltaNote": "Goïta nombró a Karim Traoré, Didier Dembélé e Issa Bagayoko tras las derrotas de abril y mayo. Analistas advierten que pesó más la lealtad que la capacidad.",
     "lastUpdated": "2026-06-01T14:22:00.000Z",
     "static": true
   },
   {
     "id": "sahel-lean-season-food-insecurity-jun2026",
-    "label": "Inseguridad alimentaria de la temporada de escasez en el Sahel — jun.–ago. de 2026",
+    "label": "Inseguridad alimentaria de la temporada de escasez en el Sahel — jun–ago de 2026",
     "value": "15.4M at IPC Phase 3+",
     "color": "red",
     "source": "UN/OCHA — June 3, 2026",
     "contested": false,
     "trend": "up",
     "delta": "Record high",
-    "deltaNote": "El boletín de la ONU/OCHA del 3 de junio advierte que 15.4 millones de personas enfrentarán inseguridad alimentaria de nivel de crisis (fase 3+ del IPC) o peor en la temporada de escasez de junio a agosto de 2026, la peor proyección registrada. Más de 1.5 millones podrían llegar a inseguridad alimentaria de emergencia (fase 4 del IPC) en agosto. Solo se ha recibido el 19% de los 3,700 millones de dólares de financiamiento humanitario requeridos. La situación de Burkina Faso se considera la más aguda, con varias capitales provinciales sitiadas que dependen del abastecimiento aéreo.",
+    "deltaNote": "El boletín de la ONU/OCHA del 3 de junio advierte que 15.4 millones de personas enfrentarán inseguridad alimentaria de nivel de crisis (fase 3+ del IPC) o peor en la temporada de escasez de junio a agosto de 2026, la peor proyección registrada. Más de 1.5 millones podrían llegar a inseguridad alimentaria de emergencia (fase 4 del IPC) en agosto. Solo se ha recibido el 19% de los 3,700 millones de dólares de financiamiento humanitario requeridos.",
     "lastUpdated": "2026-06-05T00:00:00Z",
     "static": true,
     "sourceUrl": "https://www.unocha.org/publications/report/mali/24-million-people-sahel-urgently-need-aid-and-world-needs-do-more"
@@ -401,7 +361,7 @@
     "contested": false,
     "trend": "up",
     "delta": "Systemic economic warfare",
-    "deltaNote": "El análisis de ISS Africa del 4 de junio documenta que la «estrategia de asfixia» del JNIM contra el corredor comercial Dakar–Bamako cuesta al Puerto de Dakar, en Senegal, aproximadamente 15 mil millones de francos CFA (~26.5 millones de dólares) al mes en ingresos perdidos. Para febrero de 2026 había ~4,000 contenedores vacíos varados en Bamako. Los corredores Abiyán–Bamako y Lomé–Fada N'Gourma–Uagadugú también sufren una interdicción yihadista sostenida tras la ofensiva del JNIM de mayo de 2026.",
+    "deltaNote": "El análisis de ISS Africa del 4 de junio documenta que la “estrategia de asfixia” del JNIM contra el corredor comercial Dakar–Bamako cuesta al Puerto de Dakar, en Senegal, aproximadamente 15 mil millones de francos CFA (~26.5 millones de dólares) al mes en ingresos perdidos. Para febrero de 2026 había ~4,000 contenedores vacíos varados en Bamako. Los corredores Abiyán–Bamako y Lomé–Fada N'Gourma–Uagadugú también sufren una interdicción yihadista sostenida tras la ofensiva del JNIM de mayo de 2026.",
     "lastUpdated": "2026-06-05T00:00:00Z",
     "sourceUrl": "https://issafrica.org/iss-today/jnim-s-blockade-tactics-threaten-west-africa-s-trade-corridors"
   },
@@ -424,38 +384,41 @@
     "label": "Control del gobierno en Burkina Faso, según el propio gobierno (junio de 2026)",
     "value": "74.53%",
     "color": "amber",
-    "source": "Burkina Faso Ministry of Defense, via Africanews — Jul 25, 2026",
+    "source": "Burkina Faso government, via The Rio Times, September 2026",
     "contested": true,
-    "contestNote": "Cifra reportada por el gobierno, por encima de 73.56% (dic. de 2025). Contrasta fuertemente con las estimaciones de rastreadores independientes en otras partes de este tablero (~40%, Africa Center for Strategic Studies). El perfil de Traoré de Al Jazeera del 4 de agosto advierte expresamente que hay «verificación independiente limitada de las afirmaciones oficiales de seguridad» dado el acceso restringido de periodistas y organizaciones humanitarias.",
+    "contestNote": "Cifra reportada por el gobierno, por encima de 73.56% (diciembre de 2025). Contrasta fuertemente con las estimaciones de rastreadores independientes en otras partes de este tablero (~40%, Africa Center for Strategic Studies). El perfil de Traoré de Al Jazeera del 4 de agosto advierte expresamente que hay “verificación independiente limitada de las afirmaciones oficiales de seguridad” dado el acceso restringido de periodistas y organizaciones humanitarias.",
     "trend": "up",
     "lastUpdated": "2026-08-10T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.riotimesonline.com/burkina-faso-territory-control-claim-2026/"
   },
   {
     "id": "central-sahel-food-insecurity-q1-2026",
     "label": "Sahel central — asistencia alimentaria necesaria (1T de 2026)",
     "value": "11.4M people",
     "color": "red",
-    "source": "OCHA Q1 2026 data, via AU Peace & Security Council Sahel briefing — Aug 7, 2026",
+    "source": "OCHA, April 29, 2026",
     "contested": false,
     "trend": "up",
     "delta": "2.7M acutely food insecure; 401,000 children SAM",
-    "deltaNote": "También se registraron 2,640 muertes relacionadas con el conflicto y 1,179 incidentes de seguridad en el Sahel central en el 1T de 2026. Coherente con la línea base vigente de la FAO/OCHA para la temporada de escasez de 15.4 millones en fase 3+ del IPC en el Sahel en general (jun.–ago. de 2026).",
+    "deltaNote": "También se registraron 2,640 muertes relacionadas con el conflicto y 1,179 incidentes de seguridad en el Sahel central en el 1T de 2026. Coherente con la línea base vigente de la FAO/OCHA para la temporada de escasez de 15.4 millones en fase 3+ del IPC en el Sahel en general (jun–ago de 2026).",
     "lastUpdated": "2026-08-10T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://reliefweb.int/report/burkina-faso/burkina-faso-mali-and-western-niger-humanitarian-overview-29-april-2026"
   },
   {
     "id": "niger-acled-cumulative-toll-2026",
     "label": "Níger: muertos por grupos armados desde el golpe de 2023",
-    "value": "5,828",
+    "value": "5,836",
     "color": "red",
-    "source": "ACLED, via security-analyst reporting — Aug 2026",
+    "source": "ACLED expert comment, September 2026",
     "contested": false,
     "trend": "up",
     "delta": "2,000+ security force deaths",
     "deltaNote": "Incluye la emboscada de Tillabéri del 17 de julio de 2026 (16 muertos según cifras oficiales / 47 según no oficiales) y los ataques coordinados del EIGS del 31 de julio de 2026 contra las bases de Dankassari y N'Guigmi (~38 muertos).",
-    "lastUpdated": "2026-08-10T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://acleddata.com/expert-comment/nigers-capital-rocked-failed-mutiny-attempt-could-jihadist-groups-benefit"
   },
   {
     "id": "jnim-san-barracks-attack-aug2026",
@@ -467,7 +430,8 @@
     "contestNote": "Los militares de Malí afirman haber matado a unos 40 militantes en respuesta; sin verificar. San, en la región de Ségou, está bien al sur de la línea del frente norte histórica y más cerca de los accesos a Bamako.",
     "trend": "up",
     "lastUpdated": "2026-08-10T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://clubofmozambique.com/news/at-least-10-soldiers-killed-in-attack-on-base-in-central-mali/"
   },
   {
     "id": "sahel-militant-fatalities-annual-aug2026",
@@ -486,7 +450,7 @@
     "color": "amber",
     "source": "C4ADS analysis via Defense News (Aug 13, 2026)",
     "contested": true,
-    "contestNote": "Periodo de enero de 2025 a julio de 2026: 56 a Burkina Faso, 38 a Malí, 6 a Níger. C4ADS dice que los hallazgos son preliminares y «buscan identificar vías para nuevas indagaciones más que sacar conclusiones firmes».",
+    "contestNote": "Periodo de enero de 2025 a julio de 2026: 56 a Burkina Faso, 38 a Malí, 6 a Níger. C4ADS dice que los hallazgos son preliminares y “buscan identificar vías para nuevas indagaciones más que sacar conclusiones firmes”.",
     "lastUpdated": "2026-08-16T00:00:00.000Z",
     "sourceUrl": "https://www.defensenews.com/global/europe/2026/08/13/flight-tracking-data-shows-continued-russian-air-bridge-to-sub-saharan-africa/"
   },
@@ -508,20 +472,22 @@
     "source": "PBS NewsHour / Al Jazeera / NBC News",
     "contested": false,
     "lastUpdated": "2026-08-16T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/world/u-s-missionary-kidnapped-in-niger-is-released-after-9-months-in-captivity-his-organization-says"
   },
   {
     "id": "niger-mutiny-toll-revised-sep2026",
     "label": "Muertos en el motín de la Base 101 de Níger (agosto de 2026)",
     "value": "27",
     "color": "amber",
-    "source": "Critical Threats Project (AEI) — September 3, 2026",
+    "source": "Al Jazeera, September 14, 2026 (at least 27)",
     "contested": true,
-    "contestNote": "La cifra original de los medios estatales fue un número sin verificar de «decenas» de muertos o detenidos; el gobierno de Níger no ha emitido un balance oficial. La cifra de 27 muertos y 100 detenidos es una estimación institucional independiente, no confirmada oficialmente por Niamey.",
+    "contestNote": "La cifra original de los medios estatales fue un número sin verificar de “decenas” de muertos o detenidos; el gobierno de Níger no ha emitido un balance oficial. La cifra de 27 muertos y 100 detenidos es una estimación institucional independiente, no confirmada oficialmente por Niamey.",
     "trend": "up",
     "deltaNote": "Critical Threats también evaluó que el motín distrajo a las fuerzas gubernamentales de los frentes activos en Ouallam, Téra y Dosso, lo que permitió al JNIM afirmar que arrasó un retén cerca de Niamey, en Koubia, el 2 de septiembre.",
-    "lastUpdated": "2026-09-03T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/amp/news/2026/9/14/niger-mutiny-exposes-growing-reliance-on-russia"
   },
   {
     "id": "niger-nationality-stripped-cumulative-sep2026",
@@ -532,7 +498,7 @@
     "contested": false,
     "trend": "up",
     "delta": "+5",
-    "deltaNote": "5 críticos exiliados más (incluido el exprimer ministro Ouhoumoudou Mahamadou) despojados por decreto del 17 de sep. de 2026 bajo la orden de 2024 sobre la base de datos de terrorismo",
+    "deltaNote": "5 críticos exiliados más (incluido el exprimer ministro Ouhoumoudou Mahamadou) despojados por decreto del 17 de septiembre de 2026 bajo la orden de 2024 sobre la base de datos de terrorismo",
     "lastUpdated": "2026-09-22T00:00:00.000Z"
   }
 ]

@@ -1,16 +1,17 @@
 [
   {
     "id": "trump-dividend-proposal",
-    "label": "«Dividendo» propuesto por adulto (septiembre de 2026)",
+    "label": "“Dividendo” propuesto por adulto (septiembre de 2026)",
     "value": "$5,000",
     "color": "amber",
     "source": "PBS News / Tax Foundation / CNBC",
     "contested": true,
-    "contestNote": "Trump prometió el pago en su discurso de clausura de la convención de Dallas del 10 de sep, condicionado a que los republicanos conserven la Cámara y el Senado en noviembre. Erica York, de la Tax Foundation, dijo que consumiría casi una década de ingresos arancelarios proyectados; Kenneth Rogoff advirtió del impacto en el déficit. No se ha presentado legislación de financiamiento; dos promesas anteriores de dividendo de Trump en 2025 nunca se concretaron.",
+    "contestNote": "Trump prometió el pago en su discurso de clausura de la convención de Dallas del 10 de septiembre, condicionado a que los republicanos conserven la Cámara y el Senado en noviembre. Erica York, de la Tax Foundation, dijo que consumiría casi una década de ingresos arancelarios proyectados; Kenneth Rogoff advirtió del impacto en el déficit. No se ha presentado legislación de financiamiento; dos promesas anteriores de dividendo de Trump en 2025 nunca se concretaron.",
     "delta": "New pledge, unfunded",
     "trend": "up",
     "lastUpdated": "2026-09-10T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/politics/trump-promised-5000-checks-if-republicans-win-the-midterms-how-would-that-work"
   },
   {
     "id": "china-tariff-rate",
@@ -39,26 +40,28 @@
   {
     "id": "border-crossings-2025",
     "label": "Detenciones en la frontera suroeste (2025)",
-    "value": "~8,300/mo",
+    "value": "8,386 in September",
     "color": "green",
-    "source": "US Customs and Border Protection",
+    "source": "CBP via House Homeland Security Committee, Sep 2025",
     "contested": false,
-    "delta": "-95%",
-    "deltaNote": "Comparado con el pico de dic de 2023 de ~302,000/mes; más de 605,000 deportados y 1.9 M de autodeportados desde ene de 2025",
+    "delta": "-97%",
+    "deltaNote": "Comparado con el pico de diciembre de 2023 de ~302,000/mes; más de 605,000 deportados y unos 1.9 millones de salidas voluntarias (estimación) de ene a diciembre de 2025",
     "trend": "down",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://homeland.house.gov/wp-content/uploads/2025/11/Sep-25-Border-Brief.pdf"
   },
   {
     "id": "jan6-pardons",
     "label": "Indultos del 6 de enero concedidos",
     "value": "1,500+",
     "color": "red",
-    "source": "White House / DOJ",
+    "source": "NPR, Jan 20, 2025",
     "contested": true,
     "contestNote": "Los críticos dicen que los indultos generales incluyen a alborotadores violentos; los partidarios lo llaman corregir un exceso de la fiscalía",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.npr.org/2025/01/20/g-s1-36809/trump-pardons-january-6-riotsome"
   },
   {
     "id": "executive-orders-term2",
@@ -68,20 +71,21 @@
     "source": "Federal Register / Ballotpedia / White House",
     "contested": false,
     "delta": "256 EOs + 59 memoranda + 135 proclamations",
-    "deltaNote": "La OE 14415 (20 jul 2026) delega la autoridad de la Ley de Producción de Defensa sobre minerales críticos y cadenas de suministro de defensa; la OE 14416 (24 jul) vinculada a un hito del programa piloto de reactores nucleares del DOE; OE de la comisión para cónyuges de militares firmada el 3 ago 2026; dos nuevas OE sobre ciudadanía por nacimiento y \"turismo de parto\" firmadas el 6 ago 2026 tras anular la Corte Suprema la orden original de ene 2025. OE de ahorro para el retiro TrumpIRA.gov firmada el 1 may 2026.",
+    "deltaNote": "En agosto de 2026 Trump firmó dos órdenes sobre la ciudadanía por nacimiento y el “turismo de parto”, después de que la Suprema Corte anulara la original de enero de 2025.",
     "trend": "up",
     "lastUpdated": "2026-08-10T00:00:00.000Z"
   },
   {
     "id": "federal-employees-buyout",
     "label": "Reducción de la plantilla federal (2025)",
-    "value": "~278,000",
+    "value": "~238,000",
     "color": "amber",
-    "source": "Pew Research Center / OPM",
+    "source": "Pew Research Center (OPM data), Mar 13, 2026",
     "contested": true,
     "contestNote": "La plantilla federal cayó ~12% de sep 2024 a ene 2026 (de 2.31 M a 2.04 M); la OPM ya señala que hará falta recontratar a algunos; costo de ~135 mil millones de dólares según Partnership for Public Service",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.pewresearch.org/short-reads/2026/03/13/federal-workforce-shrank-10-in-trumps-first-year-back-in-office/"
   },
   {
     "id": "national-debt",
@@ -96,7 +100,8 @@
       "value": 0.07,
       "direction": "up",
       "period": "vs Nov 24, 2026"
-    }
+    },
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
   {
     "id": "doge-savings-claimed",
@@ -105,7 +110,7 @@
     "color": "blue",
     "source": "DOGE 'Wall of Receipts' (ABC News)",
     "contested": true,
-    "contestNote": "DOGE se disolvió formalmente el 30 de mayo de 2026 — venció el contrato de Musk como empleado especial del gobierno; sus funciones fueron absorbidas por la OPM. Cato: \"sin efecto apreciable en la trayectoria del gasto\"; el gasto federal subió interanual según el Tesoro; los despidos y recontrataciones costaron unos 135 mil millones de dólares; el IRS proyecta 500 mil millones de dólares en ingresos fiscales perdidos; la GAO cuestiona las cifras. Trump dijo estar \"seguro\" de que DOGE recortará 1 billón de dólares con el tiempo.",
+    "contestNote": "Musk dejó el DOGE a fines de mayo de 2025 y sus funciones pasaron a la OPM. Cato: “sin efecto notable en la trayectoria del gasto”; el gasto federal subió en el año, según el Tesoro; los despidos y recontrataciones costaron unos US$135,000 M; el IRS prevé perder US$500,000 M en impuestos; la GAO disputa las cifras. Trump dijo confiar en que el DOGE recorte US$1 billón con el tiempo.",
     "lastUpdated": "2026-12-24",
     "static": true,
     "sourceUrl": "https://abc7.com/story/doges-claim-110b-savings-was-vastly-inflated-riddled-errors-gao/19641452",
@@ -136,7 +141,7 @@
     "color": "red",
     "source": "Reuters/Ipsos via Korea Times, Dec 8 2026",
     "contested": true,
-    "contestNote": "Una encuesta de Reuters/Ipsos publicada el 21 de sep de 2026 situó la aprobación de Trump en un mínimo de su carrera de 32% por el peso del alto costo de vida entre los votantes. Una encuesta de Verasight publicada el 23 de sep por G. Elliott Morris encontró una aprobación de 33% (mínimo histórico en esa serie), con republicanos desencantados con la economía y demócratas con 10 puntos de ventaja en la boleta genérica de la Cámara entre votantes probables. El agregado Silver Bulletin de Nate Silver tenía una aprobación de 37.8% / desaprobación de 58.4% (neto -20.6) al 15 de sep; el agregado ponderado aparte de FiftyPlusOne situó la aprobación en 36.0% / desaprobación 60.4% al 14 de sep. Una encuesta de CBS News/YouGov (13 sep) situó la aprobación en 39%/61%; una encuesta de Focaldata/Financial Times halló un mínimo del segundo mandato de 32% durante el fin de semana del Día del Trabajo. Una encuesta de Fox News realizada del 11 al 14 de sep halló que 63% de los votantes — incluido un cuarto de los republicanos — dice que el gobierno ha empeorado la economía.",
+    "contestNote": "Serie de una sola encuestadora, en su mínimo desde septiembre. Otras dan más: en septiembre CBS News/YouGov tenía 39% y el promedio de Nate Silver 37.8%.",
     "delta": "Flat at 32% across five polls since late Oct",
     "deltaDetail": {
       "value": 0,
@@ -145,7 +150,7 @@
     },
     "trend": "down",
     "lastUpdated": "2026-12-23",
-    "deltaNote": "Dos encuestadoras distintas (Reuters/Ipsos el 21 de sep, Verasight el 23 de sep) situaron la aprobación en nuevos mínimos de su carrera o récord de 32-33% en la misma semana en que Trump habló ante la ONU y lanzó Trump TV en medio de la disputa por la prohibición a la prensa; los agregados aún no alcanzan del todo los mínimos de las encuestas individuales.",
+    "deltaNote": "Dos encuestadoras distintas (Reuters/Ipsos el 21 de septiembre, Verasight el 23 de septiembre) situaron la aprobación en nuevos mínimos de su carrera o récord de 32-33% en la misma semana en que Trump habló ante la ONU y lanzó Trump TV en medio de la disputa por la prohibición a la prensa; los agregados aún no alcanzan del todo los mínimos de las encuestas individuales.",
     "sourceUrl": "https://www.koreatimes.co.kr/world/20261208/trump-approval-holds-steady-rating-on-economy-edges-higher-reutersipsos-poll-finds"
   },
   {
@@ -155,11 +160,12 @@
     "color": "amber",
     "source": "White House Task Force to Eliminate Fraud / NPR / The Hill / ABC News",
     "contested": true,
-    "contestNote": "El vicepresidente Vance dijo que el grupo de trabajo canceló unas 315,000 inscripciones en el mercado de la ACA que abarcan a unas 760,000 personas que, según dice, eran fraudulentas, inelegibles o ficticias, además de un congelamiento de seis meses a nuevos corredores de inscripción, con un ahorro declarado de 2.2 mil millones de dólares. Legisladores demócratas y defensores de la salud cuestionan el planteamiento de fraude y advierten que inscritos elegibles perderán cobertura y las primas subirán; ~19.2 M de estadounidenses están inscritos en planes del mercado de la ACA a principios de 2026.",
+    "contestNote": "El vicepresidente Vance dijo que el grupo de trabajo canceló unas 315,000 inscripciones que cubrían a estas personas, a las que llama fraudulentas, sin derecho o ficticias. Legisladores demócratas y defensores de la salud lo rechazan y advierten que gente con derecho perderá su cobertura.",
     "delta": "New action, first reported Sep 23, 2026",
     "trend": "up",
     "lastUpdated": "2026-09-23T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.npr.org/2026/09/23/nx-s1-5978044/trump-administration-drops-760-000-americans-from-aca-coverage-citing-fraud"
   },
   {
     "id": "iran-war-casualties",
@@ -168,7 +174,7 @@
     "color": "red",
     "source": "Pentagon, Defense Casualty Analysis System (Stars and Stripes, Oct 29, 2026)",
     "contested": true,
-    "contestNote": "Cifra oficial del Pentágono según el Sistema público de Análisis de Bajas de Defensa: 18 muertos en acción. El Washington Post (18-19 sep) informó de al menos 22 — un sexto funcionario citado la elevó a 23 — según cinco o seis funcionarios estadounidenses que describen muertes no divulgadas de personal desplegado en el teatro durante el conflicto, no todas en combate; el Pentágono no ha confirmado la cifra mayor. Esto sigue a una disputa distinta y similar de The Intercept (1-2 abr) que alegaba unos 750 muertos/heridos estadounidenses en total frente al recuento del Pentágono — el Pentágono lo negó; se solicitó una investigación del inspector general del Congreso. Incidentes confirmados conocidos: 6 de la Reserva del Ejército (Kuwait, 28 feb); sargento Pennington (8 mar); 6 tripulantes de un KC-135 (accidente en Irak, 13 mar); 2 tripulantes derribados por fuego iraní (6 abr, ambos rescatados); 6 tripulantes de un KC-135 muertos en un segundo accidente en Irak (8-9 jul). 13 jul: Irán afirmó (sin verificar y disputado) haber matado a 3 soldados estadounidenses más en Kuwait con un ataque de drones o misiles — contradice el recuento oficial de EE. UU. 10 oct (día 225): el Pentágono elevó oficialmente el saldo de muertos a 21.",
+    "contestNote": "Incluye muertes fuera de combate. En septiembre el Washington Post reportó al menos 22 muertes, citando a funcionarios de EE. UU., contra 18 del Pentágono; este subió su cuenta a 21 el 10 de octubre.",
     "delta": "includes noncombat deaths; 865 wounded",
     "deltaDetail": {
       "value": 2,
@@ -186,16 +192,17 @@
     "color": "green",
     "source": "Center for Immigration Studies / Census Bureau Current Population Survey",
     "contested": true,
-    "contestNote": "El análisis del CIS de datos de la encuesta de hogares de la Oficina del Censo publicado el 3 de sep de 2026 halló que la población total nacida en el extranjero en EE. UU. cayó 2.9 millones (de 53.3 M a 50.5 M) de enero de 2025 a julio de 2026; la población de inmigrantes ilegales explica la mayor parte de la caída (est. 2.3 M, de 15.8 M a 13.5 M) y la de inmigrantes legales bajó unos 600,000. El CIS lo calificó como la primera disminución neta sostenida de la migración desde la década de 1930. La estimación se basa en la Encuesta de Población Actual de ~60,000 hogares (margen de error de ~±1 M) y no en un conteo oficial del gobierno de entradas y salidas; los críticos señalan que el CIS es un grupo de investigación restriccionista en materia de inmigración.",
+    "contestNote": "De enero de 2025 a julio de 2026, según el Center for Immigration Studies, un grupo que pide menos inmigración. Se basa en una encuesta de hogares con un margen de error de cerca de ±1 millón, no en un registro oficial de entradas y salidas.",
     "delta": "First sustained decline since the 1930s",
     "deltaNote": "Revierte un aumento de 8.3 M en la población nacida en el extranjero durante la oleada fronteriza posterior a la COVID bajo el gobierno de Biden.",
     "trend": "down",
     "lastUpdated": "2026-09-03T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://cis.org/Report/Census-Bureau-Survey-Shows-Total-ForeignBorn-Down-29-Million"
   },
   {
     "id": "obbba-deficit-impact",
-    "label": "Impacto en el déficit de la \"Gran y Hermosa Ley\"",
+    "label": "Impacto en el déficit de la “Gran y Hermosa Ley”",
     "value": "+$4.1T (10yr)",
     "color": "red",
     "source": "Congressional Budget Office",

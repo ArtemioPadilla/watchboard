@@ -1,19 +1,5 @@
 [
   {
-    "id": "korean-war-deaths",
-    "label": "Bajas totales de la guerra de Corea",
-    "value": "3.5M+",
-    "color": "red",
-    "source": "US Dept of Defense, ROK Defense Ministry",
-    "contested": true,
-    "contestNote": "Las cifras incluyen muertos militares y civiles de todos los bandos; las muertes de civiles norcoreanos y chinos son estimaciones muy disputadas",
-    "delta": "All sides",
-    "deltaNote": "KPA: ~215 mil militares; Corea del Sur: ~138 mil militares; EE. UU.: 36,574; China: 180-400 mil; civiles: más de 2 M",
-    "trend": "stable",
-    "lastUpdated": "2026-04-25",
-    "static": true
-  },
-  {
     "id": "peninsula-division-years",
     "label": "Años desde la división de Corea",
     "value": "81",
@@ -46,23 +32,23 @@
     "source": "CTBTO / International Monitoring System",
     "contested": false,
     "delta": "2006–2017",
-    "deltaNote": "Pruebas: oct. de 2006, may. de 2009, feb. de 2013, ene. de 2016, sep. de 2016 (2), sep. de 2017. La última prueba fue de un supuesto dispositivo termonuclear.",
+    "deltaNote": "Pruebas: octubre de 2006, mayo de 2009, febrero de 2013, enero de 2016, septiembre de 2016 (2), septiembre de 2017. La última prueba fue de un supuesto dispositivo termonuclear.",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.ctbto.org/our-work/dprk-nuclear-tests"
   },
   {
     "id": "kpop-global-revenue",
-    "label": "Ingresos globales del K-pop (2023)",
-    "value": "$12.3B",
+    "label": "Ventas del K-pop en el extranjero (2023)",
+    "value": "$893M",
     "color": "blue",
-    "source": "Korea Creative Content Agency (KOCCA) 2024",
+    "source": "KCTI, via The Korea Herald (2023 overseas sales)",
     "contested": false,
-    "delta": "+850% since 2010",
-    "deltaNote": "Incluye música, giras de conciertos, mercancía, licencias e industrias de contenido relacionadas",
-    "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "deltaNote": "Música, conciertos y artículos vendidos fuera del país: ₩1.24 billones.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.koreaherald.com/article/3439905"
   },
   {
     "id": "rok-active-military",
@@ -81,12 +67,13 @@
     "label": "Años de civilización coreana",
     "value": "4,359 years",
     "color": "blue",
-    "source": "Korean National Foundation Day tradition (2333 BCE founding of Gojoseon)",
+    "source": "Korea.net (Gojoseon, 2333 BCE)",
     "contested": true,
     "contestNote": "La fecha de fundación de 2333 a. C. es legendaria; la evidencia arqueológica respalda un protoestado desde el siglo IV a. C. aproximadamente",
     "delta": "Since 2333 BCE",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.korea.net/NewsFocus/Society/view?articleId=175850"
   },
   {
     "id": "un-security-council-dprk",
@@ -105,13 +92,14 @@
     "label": "Condenas penales de Yoon Suk Yeol",
     "value": "Life + 7 yrs",
     "color": "red",
-    "source": "Seoul Central District Court (Feb 2026); Seoul High Court (Apr 2026)",
+    "source": "NPR (Apr 29, 2026)",
     "contested": false,
-    "delta": "Supreme Court appeal pending",
+    "delta": "The 7 years are final since Jul 9, 2026",
     "deltaNote": "Cadena perpetua por insurrección (febrero de 2026) más 7 años adicionales por obstrucción a la justicia en apelación (29 de abril de 2026); primer presidente de Corea del Sur condenado penalmente",
     "trend": "stable",
     "lastUpdated": "2026-05-09",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.npr.org/2026/04/29/g-s1-119165/south-korean-court-sentences-ex-president-yoon"
   },
   {
     "id": "lee-jae-myung-approval",
@@ -121,7 +109,7 @@
     "source": "Gallup Korea (Korea Times, Dec 18, 2026)",
     "contested": false,
     "delta": "Lowest of the Gallup Korea series; disapproval at 61%",
-    "deltaNote": "Gallup Korea encuestó a votantes de todo el país del 15 al 17 de diciembre; el apoyo cayó 4 puntos en una semana. Otras encuestadoras lo han puesto por debajo del 30 %.",
+    "deltaNote": "Gallup Korea encuestó a votantes de todo el país del 15 al 17 de diciembre; el apoyo cayó 4 puntos en una semana. Otras encuestadoras lo han puesto por debajo del 30%.",
     "deltaDetail": {"value":-4,"direction":"down","period":"since Dec 11, 2026"},
     "trend": "down",
     "lastUpdated": "2026-12-24",

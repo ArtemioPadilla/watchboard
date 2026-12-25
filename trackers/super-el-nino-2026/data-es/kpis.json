@@ -2,19 +2,20 @@
   {
     "id": "nino34-anomaly",
     "label": "Anomalía de la TSM Niño 3.4",
-    "value": "+3.6°C (wk centered Dec 9)",
+    "value": "+3.6°C (week of Dec 16)",
     "color": "red",
-    "source": "The El Niño Briefing citing NOAA weekly Niño 3.4 (Dec 18, 2026)",
+    "source": "NOAA CPC weekly file (Dec 16, 2026)",
     "contested": false,
     "delta": "+0.3°C vs wk centered Oct 14",
-    "deltaNote": "Lectura más alta del archivo semanal de la NOAA, que comienza en 1981; la semana anterior marcó +3.5 °C. La elección del índice importa: las series de índice relativo (p. ej., CPC) marcan menos para la misma semana.",
+    "deltaNote": "Lectura más alta del archivo semanal de la NOAA, que comienza en 1981; la semana anterior marcó lo mismo. La elección del índice importa: las series de índice relativo (p. ej., CPC) marcan menos para la misma semana.",
     "trend": "up",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-24",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
       "period": "since Oct 14"
-    }
+    },
+    "sourceUrl": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
   },
   {
     "id": "very-strong-el-nino-probability",
@@ -24,7 +25,7 @@
     "source": "NOAA Climate Prediction Center (Sep 10, 2026)",
     "contested": false,
     "delta": "+3pts vs Aug 17 estimate",
-    "deltaNote": "La Discusión de Diagnóstico ENSO del CPC del 10 de sep elevó la probabilidad de un evento muy fuerte desde 95% después de que el evento acoplado océano-atmósfera se intensificara aún más en el Pacífico tropical.",
+    "deltaNote": "La Discusión de Diagnóstico ENSO del CPC del 10 de septiembre elevó la probabilidad de un evento muy fuerte desde 95% después de que el evento acoplado océano-atmósfera se intensificara aún más en el Pacífico tropical.",
     "deltaDetail": {
       "value": 3,
       "direction": "up",
@@ -41,34 +42,37 @@
     "source": "NOAA Climate Prediction Center (Dec 10, 2026)",
     "contested": false,
     "delta": "Down from prior month's estimate",
-    "deltaNote": "La discusión del CPC del 10 de dic sitúa la probabilidad de un evento histórico (RONI de nov-ene de +2.5 °C o más) en cerca de 1 de cada 4, una disminución frente al mes pasado; aún se espera que el evento muy fuerte alcance su pico este invierno. Estimación anterior: 83% el 8 de oct.",
+    "deltaNote": "La discusión del CPC del 10 de diciembre sitúa la probabilidad de un evento histórico (RONI de nov-ene de +2.5 °C o más) en cerca de 1 de cada 4, una disminución frente al mes pasado; aún se espera que el evento muy fuerte alcance su pico este invierno. Estimación anterior: 83% el 8 de octubre.",
     "deltaDetail": {
       "value": -58,
       "direction": "down",
       "period": "since Oct 8"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
   },
   {
     "id": "peru-anchovy-catch-decline",
     "label": "Caída de los desembarques de anchoveta de Perú (mayo 2026 interanual)",
     "value": "-97.6%",
     "color": "red",
-    "source": "Tridge Insights / Peru PRODUCE",
+    "source": "Andina (May 2026)",
     "contested": false,
     "lastUpdated": "2026-08-19T14:43:33.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://andina.pe/ingles/noticia-peru-domestic-cement-consumption-up-797-in-may-2026-fifth-straight-month-of-growth-1081822.aspx"
   },
   {
     "id": "india-monsoon-deficit",
     "label": "Déficit de lluvias del monzón en India (jun 2026)",
-    "value": "-40%",
+    "value": "-36.5%",
     "color": "amber",
-    "source": "Down To Earth / IMD",
+    "source": "IMD, via Business Standard (Sep 30, 2026)",
     "contested": false,
-    "lastUpdated": "2026-08-17T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.business-standard.com/india-news/india-monsoon-lowest-rainfall-one-decade-el-nino-impact-rains-126093000722_1.html"
   },
   {
     "id": "global-insured-cat-losses-h1",
@@ -83,7 +87,8 @@
       "period": "since earlier $46B estimate"
     },
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.munichre.com/en/company/media-relations/media-information-and-corporate-news/media-information/2026/natural-disaster-figures-first-half-2026.html"
   },
   {
     "id": "hottest-year-odds-2026",
@@ -117,22 +122,23 @@
     "source": "World Meteorological Organization (Dec 3, 2026)",
     "contested": false,
     "delta": "Most definitive ENSO certainty WMO has ever issued",
-    "deltaNote": "La secretaria general de la OMM, Celeste Saulo: el evento podría estar \"literalmente fuera de escala\" si continúa la trayectoria actual, superando todo lo visto desde que la OMM inició su monitoreo hace 50 años.",
+    "deltaNote": "La secretaria general de la OMM, Celeste Saulo: el evento podría estar “literalmente fuera de escala” si continúa la trayectoria actual, superando todo lo visto desde que la OMM inició su monitoreo hace 50 años.",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027"
   },
   {
     "id": "india-monsoon-seasonal-deficit",
-    "label": "Déficit de lluvias del monzón en India (acumulado jun-ago 2026)",
-    "value": "-13.8%",
+    "label": "Déficit de lluvias del monzón en India (jun–sep 2026)",
+    "value": "-12.6%",
     "color": "amber",
-    "source": "IMD, via Business Standard (Sep 1, 2026)",
+    "source": "IMD, via Business Standard (Sep 30, 2026)",
     "contested": false,
-    "delta": "47% of districts (~350) deficient or very deficient as of Aug 31",
-    "deltaNote": "Distinto del déficit específico de junio de -40% reportado antes; este es el déficit estacional acumulado de junio a agosto. India también registró su agosto más cálido desde 1901, y el IMD pronostica que las lluvias de septiembre se mantendrán por debajo de 91% del promedio de largo periodo.",
+    "deltaNote": "Cierre de la temporada; solo junio terminó en -36.5%. Fue el monzón más seco en más de una década.",
     "trend": "down",
-    "lastUpdated": "2026-09-04T18:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.business-standard.com/india-news/india-monsoon-lowest-rainfall-one-decade-el-nino-impact-rains-126093000722_1.html"
   },
   {
     "id": "peru-anchovy-job-losses",
@@ -142,7 +148,7 @@
     "source": "Peru National Fisheries Society (SNP), via France 24 (Sep 1, 2026)",
     "contested": false,
     "delta": "of ~250,000 jobs the sector normally creates",
-    "deltaNote": "La presidenta de la SNP, Jessica Luna: \"Es un golpe devastador para el sector\". La participación de la pesca en el PIB de Perú ha caído a un estimado de 1.1% en 2026 desde 2.1% en 2025.",
+    "deltaNote": "La presidenta de la SNP, Jessica Luna: “Es un golpe devastador para el sector”. La participación de la pesca en el PIB de Perú ha caído a un estimado de 1.1% en 2026 desde 2.1% en 2025.",
     "trend": "down",
     "lastUpdated": "2026-09-02T20:15:00.000Z"
   },
@@ -167,10 +173,11 @@
     "source": "Sarawak Tribune / Reuters (Sep 7, 2026)",
     "contested": false,
     "delta": "Down from 519-521 (hazardous) peak on Sep 4-5",
-    "deltaNote": "El rey de Malasia levantó el estado de emergencia de Serian el 7 de sep después de que las lecturas de la mañana del lunes bajaran a 222, por debajo del umbral peligroso de 300 — pero el API volvió a subir a 245 a las 2 p. m. y Serian/Samarahan siguieron en la banda de \"muy insalubre\". 647 escuelas de Sarawak permanecieron cerradas hasta el 11 de sep.",
+    "deltaNote": "El rey de Malasia levantó el estado de emergencia de Serian el 7 de septiembre después de que las lecturas de la mañana del lunes bajaran a 222, por debajo del umbral peligroso de 300 — pero el API volvió a subir a 245 a las 2 p. m. y Serian/Samarahan siguieron en la banda de “muy insalubre”. 647 escuelas de Sarawak permanecieron cerradas hasta el 11 de septiembre.",
     "trend": "down",
     "lastUpdated": "2026-09-07T15:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.sarawaktribune.com/serian-api-at-245-downward-trend-continues/"
   },
   {
     "id": "wmo-son2026-nino34-forecast",
@@ -180,7 +187,7 @@
     "source": "WMO Global Seasonal Climate Update, SON 2026 (issued Sep 3, 2026)",
     "contested": false,
     "delta": "Forecast well above the +2.0°C 'very strong' threshold",
-    "deltaNote": "Los Centros Mundiales de Producción de la OMM muestran una alta confianza en el pronóstico con una dispersión estrecha entre modelos para el promedio estacional SON 2026, en línea con la advertencia de la secretaria general Celeste Saulo de que el evento podría estar \"literalmente fuera de escala\".",
+    "deltaNote": "Los Centros Mundiales de Producción de la OMM muestran una alta confianza en el pronóstico con una dispersión estrecha entre modelos para el promedio estacional SON 2026, en línea con la advertencia de la secretaria general Celeste Saulo de que el evento podría estar “literalmente fuera de escala”",
     "trend": "up",
     "lastUpdated": "2026-09-03T00:00:00.000Z"
   },
@@ -192,7 +199,7 @@
     "source": "World Food Programme, via Tico Times (Sep 7, 2026)",
     "contested": false,
     "delta": "Guatemala alone: 3.2M in acute humanitarian crisis",
-    "deltaNote": "Casi 80% de Honduras está bajo alerta por sequía; Panamá y El Salvador declararon emergencias nacionales el 26 de ago, sumándose a Honduras. Una evaluación de campo de Oxfam/Acción contra el Hambre informada el 12 de sep halló que ~70,000 de 73,000 fincas encuestadas perdieron su cosecha de maíz del primer ciclo de 2026.",
+    "deltaNote": "Casi 80% de Honduras está bajo alerta por sequía; Panamá y El Salvador declararon emergencias nacionales el 26 de agosto, sumándose a Honduras. Una evaluación de campo de Oxfam/Acción contra el Hambre informada el 12 de septiembre halló que ~70,000 de 73,000 fincas encuestadas perdieron su cosecha de maíz del primer ciclo de 2026.",
     "deltaDetail": {
       "value": 16000000,
       "direction": "up",

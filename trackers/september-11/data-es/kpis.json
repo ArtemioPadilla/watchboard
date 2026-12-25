@@ -4,39 +4,42 @@
     "label": "Total de muertos",
     "value": "2,977",
     "color": "red",
-    "source": "9/11 Commission Report; NYC Medical Examiner",
+    "source": "National September 11 Memorial & Museum FAQ",
     "contested": false,
     "contestNote": "No incluye a los 19 secuestradores. El forense de Nueva York registra 2,753 en el WTC; el Departamento de Defensa registra 184 en el Pentágono; 40 en el vuelo 93.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.911memorial.org/911-faqs"
   },
   {
     "id": "first-responders-killed",
     "label": "Socorristas muertos",
     "value": "411",
     "color": "red",
-    "source": "FDNY; NYPD; Port Authority Police",
+    "source": "FireRescue1 (Sep 2026): 343 + 37 + 23 + 8",
     "contested": false,
     "contestNote": "Incluye 343 bomberos/paramédicos del FDNY, 37 policías de la Autoridad Portuaria, 23 del NYPD, 8 técnicos de emergencias médicas y otros: la mayor pérdida de socorristas en un solo incidente en la historia de EE. UU.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.firerescue1.com/9-11/9-11-25-years-later-5-lesser-known-legacies"
   },
   {
     "id": "nations-represented",
     "label": "Naciones cuyos ciudadanos murieron",
-    "value": "90+",
+    "value": "90",
     "color": "amber",
-    "source": "9/11 Memorial — Victims Database",
+    "source": "National September 11 Memorial & Museum FAQ",
     "contested": false,
-    "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.911memorial.org/911-faqs"
   },
   {
     "id": "vcf-paid",
     "label": "Total pagado por el Fondo de Compensación a Víctimas",
     "value": "$18.56B+",
     "color": "blue",
-    "source": "September 11th Victim Compensation Fund — August 2026 Monthly Statistics",
+    "source": "US Department of Justice (Aug 31, 2026)",
     "contested": false,
     "contestNote": "Más de 112,000 reclamaciones presentadas y más de 77,000 aprobadas para socorristas, sobrevivientes y familiares bajo la Ley Zadroga.",
     "trend": "up",
@@ -47,7 +50,8 @@
     },
     "deltaNote": "El fondo se reautorizó de forma permanente hasta 2092 en julio de 2019",
     "lastUpdated": "2026-09-09T18:56:42.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.justice.gov/opa/speech/september-11th-victim-compensation-fund-vcf-special-master-allison-turkel-delivers"
   },
   {
     "id": "war-on-terror-cost",
@@ -59,57 +63,61 @@
     "contestNote": "Las estimaciones del Instituto Watson incluyen el gasto militar directo, la atención a veteranos, la seguridad nacional y los intereses de la deuda de guerra. Las estimaciones del Departamento de Defensa son menores, pues se centran solo en las asignaciones militares directas.",
     "trend": "up",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://costsofwar.watson.brown.edu/sites/default/files/papers/Costs-of-War_US-Budgetary-Costs-of-Post-9-11-Wars.pdf"
   },
   {
     "id": "wtc-health-program-enrolled",
     "label": "Inscripción en el Programa de Salud del WTC",
     "value": "145,000+",
     "color": "amber",
-    "source": "NIOSH WTC Health Program; Northwell Health (Sept. 2026)",
+    "source": "FireRescue1 (Jul 2026)",
     "contested": false,
-    "contestNote": "Incluye socorristas, trabajadores de recuperación y residentes, trabajadores y estudiantes del Bajo Manhattan expuestos al polvo tóxico. Ya se han certificado más de 57,000 cánceres relacionados con el 11-S (frente a 53,000 en julio) y más de 9,000 muertes por enfermedades, que superan las 2,977 personas muertas el propio 11-S. Solo en Northwell, los diagnósticos de cáncer aumentaron 75% de 2023 a 2025 (de 177 a 235 casos), y el cáncer de pulmón se duplicó en cinco años. Un estudio de mortalidad de junio de 2026 sobre 28,430 socorristas encontró que los miembros del Programa tenían un riesgo de muerte por cualquier causa 13% menor que los no miembros.",
+    "contestNote": "Incluye socorristas, trabajadores de recuperación y residentes, trabajadores y estudiantes del Bajo Manhattan expuestos al polvo tóxico. Se han ligado al 11-S más de 57,000 cánceres y más de 9,000 muertes por enfermedad, más que los 2,977 muertos de ese día.",
     "trend": "up",
     "deltaDetail": {
       "value": 5000,
       "direction": "up",
       "period": "since Jul 2026"
     },
-    "lastUpdated": "2026-09-09T18:56:42.000Z",
+    "lastUpdated": "2026-12-25",
     "static": true
   },
   {
     "id": "never-forget-fund-raised",
-    "label": "Fondos recaudados por el «Never Forget Fund» del Memorial del 11-S",
+    "label": "Fondos recaudados por el “Never Forget Fund” del Memorial del 11-S",
     "value": "$25M of $75M",
     "color": "blue",
-    "source": "National September 11 Memorial & Museum (June 2026)",
+    "source": "AP via Fortune (Jun 3, 2026)",
     "contested": false,
     "contestNote": "Lanzado en junio de 2026 para educar a los ~100 millones de estadounidenses demasiado jóvenes para recordar el 11-S, de cara al 25.º aniversario. Michael Bloomberg se comprometió a igualar los próximos 25 millones de dólares que se recauden.",
     "trend": "up",
     "lastUpdated": "2026-07-16T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://fortune.com/2026/06/03/mike-bloomberg-matches-25-million-fundraising-911/"
   },
   {
     "id": "afghanistan-us-military-deaths",
     "label": "Militares de EE. UU. muertos en Afganistán",
     "value": "2,461",
     "color": "red",
-    "source": "Department of Defense Personnel and Readiness",
+    "source": "US Defense Secretary, via Defense Mirror (Aug 31, 2021)",
     "contested": false,
     "contestNote": "Total de muertes militares de EE. UU. en las misiones Operation Enduring Freedom y Resolute Support, 2001–2021.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://defensemirror.com/news/30330/America_Counts_2_461_Troops_Killed__Tens_of_Thousands_Wounded_in_20_Year_Afghan_War"
   },
   {
     "id": "insurance-claims-paid",
     "label": "Reclamaciones de seguros pagadas por el 11-S",
     "value": "$32.5B",
     "color": "blue",
-    "source": "Insurance Information Institute",
+    "source": "Insurance Information Institute via Claims Journal (Sep 2011)",
     "contested": false,
     "contestNote": "La mayor pérdida asegurada en la historia de EE. UU. en su momento. Incluye daños a la propiedad, compensación laboral, seguros de vida y responsabilidad de aviación.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.claimsjournal.com/news/national/2011/09/09/190969.htm"
   }
 ]

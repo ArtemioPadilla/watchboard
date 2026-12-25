@@ -17,7 +17,7 @@
     "color": "amber",
     "source": "EIA / Chevron / PDVSA (May 2026)",
     "contested": true,
-    "contestNote": "Chevron anunció el 2 de septiembre un nuevo acuerdo con Venezuela que cubre términos actualizados de la empresa conjunta más superficie adicional en la Faja del Orinoco; el plan compromete más de 7 mil millones de dólares de inversión en cinco años, con la meta de duplicar la producción de la empresa conjunta de Chevron a ~600 mil bpd manteniendo costos por debajo de 20 $/barril, sobre una producción que ya había subido 15 % en 2026; Eni también amplió sus proyectos petroleros en Venezuela esa misma semana; las negociaciones con ExxonMobil/ConocoPhillips y el acuerdo de gas costa afuera con BP (abril de 2026) continúan ampliando el acceso al sector tras Maduro",
+    "contestNote": "Chevron acordó con Venezuela el 2 de septiembre invertir más de 7,000 millones de dólares en cinco años y duplicar su producción conjunta a unos 600,000 barriles diarios. La producción del país ya había subido 15% en 2026.",
     "delta": "−67% vs 1998 peak (3.3M bpd); +29% vs 2020 low",
     "trend": "up",
     "lastUpdated": "2026-09-02T00:00:00.000Z"
@@ -27,49 +27,53 @@
     "label": "Pico de hiperinflación",
     "value": "1,698,488%",
     "color": "red",
-    "source": "IMF (2018)",
+    "source": "National Assembly of Venezuela via El Mostrador, Jan 2019",
     "contested": true,
     "contestNote": "El BCV retuvo datos durante años; economistas de la oposición estimaron cifras aún mayores",
     "deltaNote": "La peor inflación en la historia de Venezuela (2018)",
     "lastUpdated": "2026-04-24T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elmostrador.cl/mercados/2019/01/09/venezuela-cerro-2018-con-inflacion-de-casi-1-700-000"
   },
   {
     "id": "poverty-rate",
     "label": "Tasa de pobreza extrema",
-    "value": "~32% of households",
+    "value": "31.7% of households",
     "color": "red",
-    "source": "ENCOVI 2025 / UCAB via La Patilla (May 7, 2026)",
+    "source": "ENCOVI 2025 via El Diario, May 8, 2026",
     "contested": true,
     "contestNote": "El gobierno disputa las cifras; el trabajo de campo de ENCOVI 2025 (mar–jun de 2025) es anterior a la transición de 2026",
     "trend": "down",
     "deltaNote": "Baja desde 36.5% de los hogares en 2024; 68% de los hogares en pobreza monetaria total",
     "deltaDetail": { "value": -4.8, "direction": "down", "period": "vs 2024 (36.5%)" },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://eldiario.com/2026/05/08/pobreza-multidimensional-venezuela/"
   },
   {
     "id": "political-prisoners",
     "label": "Presos políticos",
-    "value": "<100 (Foro Penal, Dec 16 2026)",
+    "value": "94",
     "color": "amber",
-    "source": "Foro Penal / El Diario (Dec 16, 2026)",
+    "source": "Foro Penal via EFE/El Heraldo, Dec 21, 2026",
     "contested": true,
-    "contestNote": "El director de Foro Penal, Alfredo Romero, dijo que un conteo preliminar muestra que quedan poco menos de 100 presos políticos, después de que el grupo verificara 225 liberaciones desde el decreto de indulto del 14 de dic.; había contado 319 al 8 de dic. El gobierno no publica una lista oficial de beneficiarios.",
+    "contestNote": "Cuenta de Foro Penal al 20 de diciembre; podría ser mayor, porque aún revisa unos 200 casos. Había contado 319 el 8 de diciembre, antes del indulto del día 14. El gobierno no publica ninguna lista.",
     "trend": "down",
-    "delta": "−219 vs Dec 8 (319)",
-    "deltaDetail": { "value": -219, "direction": "down", "period": "since Dec 8" },
-    "lastUpdated": "2026-12-20"
+    "delta": "−225 vs Dec 8 (319)",
+    "deltaDetail": {"value":-225,"direction":"down","period":"since Dec 8"},
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.elheraldo.co/mundo/2026/12/21/foro-penal-contabiliza-en-venezuela-mas-de-1500-presos-politicos-liberados-en-2026/"
   },
   {
     "id": "gdp-decline",
     "label": "Caída del PIB (2013–2021)",
     "value": "−80%",
     "color": "red",
-    "source": "IMF / World Bank (2022)",
+    "source": "IMF estimates via Portafolio, 2021",
     "contested": false,
-    "deltaNote": "La mayor contracción económica en tiempos de paz de la historia moderna; el primer trimestre de 2026 muestra un repunte interanual de ~23 %",
+    "deltaNote": "La mayor contracción económica en tiempos de paz de la historia moderna; el primer trimestre de 2026 muestra un repunte interanual de ~23%",
     "lastUpdated": "2026-05-04T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.portafolio.co/internacional/venezuela-en-la-era-maduro-el-pib-ha-caido-mas-del-80-551296"
   },
   {
     "id": "remittances",
@@ -86,25 +90,27 @@
   {
     "id": "minimum-wage",
     "label": "Salario mínimo mensual",
-    "value": "Bs 130 (~$0.14)",
+    "value": "Bs 130",
     "color": "amber",
-    "source": "La Patilla (Dec 4, 2026)",
+    "source": "El Diario (Venezuela), Nov 6, 2026",
     "contested": false,
     "deltaNote": "Salario legal sin cambios desde marzo de 2022; salario nominal en bolívares, la mayoría de los trabajadores depende de bonos en dólares y remesas",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://eldiario.com/2026/11/06/delcy-rodriguez-aumento-salario/"
   },
   {
     "id": "earthquake-death-toll",
-    "label": "Cifra de muertos del terremoto (sismos del 24 de jun.)",
+    "label": "Cifra de muertos del terremoto (sismos del 24 de junio)",
     "value": "6,509",
     "color": "red",
-    "source": "Jorge Rodríguez / Government figures (Aug 25, 2026)",
+    "source": "Anadolu Agency via A News, Aug 25, 2026",
     "contested": true,
-    "contestNote": "El modelo PAGER del USGS proyectó inicialmente una cifra potencial superior a 10,000; una estimación de la ONU situó en ~50,000 las personas aún desaparecidas a fines de julio; solo 28.61 % de los escombros se había retirado al 25 de agosto, según Rodríguez; las cifras del gobierno son autorreportadas, sin verificación independiente. Solo 335 de las 4,000 viviendas de reposición prometidas se habían entregado a mediados de agosto, y una inundación repentina del 22 de agosto, sin relación con los sismos pero en la misma región en recuperación, mató a una persona más y dejó seis desaparecidos.",
+    "contestNote": "Cuenta del gobierno, sin verificación independiente. Una estimación de la ONU hablaba de unos 50,000 desaparecidos a fines de julio, y un primer modelo del USGS apuntaba a más de 10,000 muertes.",
     "delta": "+71 since Aug 17 (6,438)",
     "trend": "up",
     "lastUpdated": "2026-08-26T16:11:48.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.anews.com.tr/world/2026/08/25/venezuela-earthquake-death-toll-rises-to-6509-as-reconstruction-advances"
   }
 ]

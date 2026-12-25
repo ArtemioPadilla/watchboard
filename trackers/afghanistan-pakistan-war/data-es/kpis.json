@@ -9,55 +9,60 @@
     "deltaNote": "Tras la retirada, sin nuevas muertes en combate",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.voanews.com/south-central-asia/cost-americas-longest-war-thousands-lives-trillions-dollars"
   },
   {
     "id": "coalition-troops-killed",
     "label": "Soldados de la coalición muertos",
-    "value": "3,576",
+    "value": "3,608",
     "color": "red",
-    "source": "iCasualties.org / DoD",
+    "source": "iCasualties (all nationalities, 2001–2021)",
     "contested": false,
     "delta": "20+ years",
     "deltaNote": "Incluye a EE. UU., Reino Unido, Canadá y socios de la OTAN",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "http://icasualties.org/App/AfghanFatalities"
   },
   {
     "id": "afghan-civilian-casualties",
-    "label": "Civiles afganos muertos (2009–2024)",
-    "value": "~47,000",
+    "label": "Civiles afganos muertos (2009–2020)",
+    "value": "35,500+",
     "color": "red",
-    "source": "UNAMA",
+    "source": "UNAMA via VOA (2009–2020)",
     "contested": true,
     "contestNote": "Las cifras anteriores a 2009 no se registraron sistemáticamente; el total desde 2001 podría superar los 70,000",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.voanews.com/south-central-asia/afghan-civilian-casualties-soared-following-start-peace-talks-un-says"
   },
   {
     "id": "afghan-security-forces-killed",
     "label": "Miembros de las fuerzas de seguridad afganas muertos (2001–2021)",
-    "value": "~69,000",
+    "value": "66,000–69,000",
     "color": "red",
-    "source": "Brown Univ. Costs of War Project",
+    "source": "Costs of War Project via AP (Aug 2021)",
     "contested": true,
     "contestNote": "El gobierno afgano nunca publicó totales oficiales; la cifra incluye al ANDSF y a la policía",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.wjla.com/news/nation-world/counting-the-costs-of-americas-20-year-war-in-afghanistan"
   },
   {
     "id": "us-war-cost",
     "label": "Gasto total de EE. UU. en la guerra",
     "value": "$2.3 trillion",
     "color": "amber",
-    "source": "Brown University Costs of War Project (2001–2022 estimate, $2.313T)",
+    "source": "Fox Business, citing Brown University Costs of War (Sep 2021; $2.313T)",
     "contested": true,
     "contestNote": "Incluye costos directos de la guerra, reconstrucción y atención a veteranos a largo plazo; las estimaciones van de 1 billón a más de 2.3 billones de dólares",
     "trend": "up",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://foxbusiness.com/economy/war-in-afghanistan-cost"
   },
   {
     "id": "afghan-humanitarian-need",
@@ -69,7 +74,8 @@
     "delta": "~45% of population in 2026; OCHA's 2027 plan (Dec 14, 2026) projects 16.3M in need, 7.5M severely (+30%), on a narrower needs assessment",
     "deltaDetail": { "value": -1.8, "direction": "down", "period": "since 2024 (23.7M)" },
     "trend": "down",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://humanitarianaction.info/plan/1502/document/humanitarian-needs-and-response-plan-afghanistan-2026/article/glance-23"
   },
   {
     "id": "afghan-refugees-displaced",
@@ -83,40 +89,28 @@
     "lastUpdated": "2026-04-26T14:18:44.000Z"
   },
   {
-    "id": "isis-k-attacks",
-    "label": "Ataques de ISIS-K (2021–2024)",
-    "value": "1,800+",
-    "color": "red",
-    "source": "ACLED",
-    "contested": false,
-    "delta": "Post-Taliban-takeover period",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
-  },
-  {
     "id": "ttp-attacks-pakistan",
-    "label": "Ataques del TTP en Pakistán (2023)",
-    "value": "1,524",
+    "label": "Ataques de milicianos en Pakistán (2023)",
+    "value": "641",
     "color": "red",
-    "source": "Pakistan Institute for Conflict and Security Studies",
+    "source": "PICSS via Geo News, 2023",
     "contested": false,
-    "delta": "+65% from 2022",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.geo.tv/latest/525281-2023-concludes-with-69-surge-in-militant-attacks"
   },
   {
     "id": "us-reconstruction-spent",
     "label": "Ayuda de reconstrucción de EE. UU. gastada",
     "value": "$145 billion",
     "color": "amber",
-    "source": "SIGAR 2021",
+    "source": "SIGAR, Aug 2021",
     "contested": false,
     "delta": "2002–2021",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-S-PURL-gpo159506/pdf/GOVPUB-S-PURL-gpo159506.pdf"
   },
   {
     "id": "afghan-girls-out-of-school",
@@ -128,7 +122,8 @@
     "delta": "Since Mar 2022 secondary ban; UNICEF cites 2.6M+ (Aug 14, 2026)",
     "deltaDetail": { "value": 1.3, "direction": "up", "period": "since UNESCO 2024 (~1.1M)" },
     "trend": "up",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/11/unesco-says-2-4-million-afghan-girls-denied-access-to-further-education"
   },
   {
     "id": "war-duration",
@@ -137,7 +132,7 @@
     "color": "blue",
     "source": "Oct 7, 2001 baseline",
     "contested": false,
-    "delta": "America's longest war — Day 9,117 as of September 23, 2026; Op Ghazab Day 211. Sep 21: Pakistan resumes cross-border airstrikes on Nurgal (Kunar) and Barmal (Paktika), ending a ~3-month pause — Pakistan claims 28 killed, Afghan officials say 3 civilians killed in a Nurgal home. Sep 21-23: ISPR reports 19 militants killed in Balochistan IBOs across Shaban/Quetta West and Kech (Turbat); Subedar Muhammad Jamil killed in action. Sep 18-19: the Kohat Police Lines mosque bombing death toll rises to 31 (16 police, 7 civilians, 8 attackers) after a 22-hour clearance operation kills all 8 Ittihad-ul-Mujahideen Pakistan attackers. Sep 19-20: Taliban spokesman Zabihullah Mujahid warns Pakistan of a 'crushing response' to any strike on Afghan soil; Pakistan's Ministry of Information calls the remarks 'reprehensible' and demands verifiable action against terrorist sanctuaries.",
+    "delta": "America's longest war",
     "deltaDetail": { "value": 3, "direction": "up", "period": "3d" },
     "trend": "up",
     "lastUpdated": "2026-09-23T18:00:00.000Z",
@@ -169,15 +164,14 @@
   {
     "id": "omid-airstrike-killed",
     "label": "Muertos en el ataque aéreo al centro Omid (16 de marzo de 2026)",
-    "value": "411",
+    "value": "269+",
     "color": "red",
-    "source": "Afghan IEA / Al Jazeera",
+    "source": "UNAMA, May 2026 (Taliban say 400+)",
     "contested": true,
-    "contestNote": "Pakistán afirma que el sitio albergaba a militantes del TTP; la ONU confirmó más de 143 y el gobierno afgano revisó la cifra a 411",
-    "delta": "Mostly drug rehab patients",
-    "trend": "up",
-    "lastUpdated": "2026-03-29T00:00:00Z",
-    "static": true
+    "contestNote": "La ONU verificó al menos 269 muertes y dice que pueden ser más; el gobierno talibán habló de más de 400. Pakistán dice que atacó un sitio de militantes.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://unama.unmissions.org/sites/default/files/2026-05/English%20-%20UNAMA%20HRS%20paper%20on%20cross-border%20civilian%20casualties%20-%20Jan-Mar%202026_Updated_11.05.26.pdf"
   },
   {
     "id": "pak-op-ghazab-kills",
@@ -198,10 +192,11 @@
     "color": "red",
     "source": "UNAMA Quarterly Report, published May 12, 2026",
     "contested": false,
-    "delta": "Highest quarterly toll since 2011; 397 also injured. 64% from airstrikes, 34% from artillery. Single deadliest: Mar 16 Omid Center strike (269 killed). Systematic UN accountability for the conflict's civilian cost.",
+    "delta": "Highest quarterly toll since 2011; 397 also injured. 64% from airstrikes, 34% from artillery. Single deadliest: Mar 16 Omid Center strike (269 killed).",
     "trend": "up",
     "lastUpdated": "2026-05-13T15:14:18.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://unama.unmissions.org/sites/default/files/2026-05/English%20-%20UNAMA%20HRS%20paper%20on%20cross-border%20civilian%20casualties%20-%20Jan-Mar%202026_Updated_11.05.26.pdf"
   },
   {
     "id": "afghan-child-malnutrition-2026",
@@ -217,7 +212,7 @@
   },
   {
     "id": "af-returnees-2026-undp-unhcr",
-    "label": "Retornados afganos que presionan la economía (PNUD-ACNUR, jul de 2026)",
+    "label": "Retornados afganos que presionan la economía (PNUD-ACNUR, julio de 2026)",
     "value": "2.7 million",
     "color": "amber",
     "source": "UNDP-UNHCR joint statement, July 6, 2026",

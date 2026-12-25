@@ -7,8 +7,9 @@
     "direction": "up",
     "sparkData": [88.36, 102.68, 123.22, 141.70, 172.87, 207.44, 248.93],
     "color": "green",
-    "source": "CONASAMI 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "CONASAMI via Bloomberg Línea (2024 rate)",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/mexico/salario-minimo-en-mexico-aumenta-a-24893-pesos-diarios-para-2024/"
   },
   {
     "id": "homicide-rate-trend",
@@ -18,19 +19,21 @@
     "direction": "down",
     "sparkData": [29.6, 27.4, 27.8, 26.6, 25.0, 23.3],
     "color": "red",
-    "source": "SESNSP / INEGI 2023",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "Institute for Economics & Peace, Mexico Peace Index 2024 (2023 rate)",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.visionofhumanity.org/wp-content/uploads/2024/05/MPI-ENG-2024-web-130524.pdf"
   },
   {
     "id": "fdi-flows",
     "label": "Inversión extranjera directa",
-    "value": "$39B",
-    "change": "+33% from $29.3B in 2019",
+    "value": "$36.9B",
+    "change": "+26% from $29.3B in 2019",
     "direction": "up",
     "sparkData": [29.3, 31.5, 35.4, 35.3, 36.0, 39.0],
     "color": "blue",
-    "source": "Secretaría de Economía 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "Secretaría de Economía via Expansión, Feb 25, 2025",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://expansion.mx/economia/2025/02/25/inversion-extranjera-cerro-en-36-872-mdd-por-debajo-de-la-meta-del-gobierno"
   },
   {
     "id": "inflation-cpi",
@@ -40,7 +43,7 @@
     "direction": "down",
     "sparkData": [3.6, 3.4, 5.7, 7.9, 5.2, 4.7],
     "color": "amber",
-    "source": "INEGI / Banco de México 2024",
+    "source": "CEFP (Chamber of Deputies) with INEGI data, 2024 average (4.72%)",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {
@@ -51,19 +54,20 @@
     "direction": "down",
     "sparkData": [-2.7, -2.9, -3.2, -3.4, -3.3, -5.7],
     "color": "red",
-    "source": "SHCP / Banco de México 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "IMCO with SHCP data, 2024",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://imco.org.mx/hacienda-en-la-mira-al-cierre-de-2024"
   },
   {
     "id": "unemployment-rate",
-    "label": "Tasa de desempleo",
-    "value": "2.77%",
-    "change": "Historic low reached 2.48% Oct 2024",
+    "label": "Tasa de desempleo (promedio 2024)",
+    "value": "2.7%",
+    "change": "2024 average; 2.69% to two decimals",
     "direction": "down",
     "sparkData": [3.4, 3.5, 4.4, 4.0, 3.3, 2.8],
     "color": "green",
-    "source": "INEGI ENOE 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "CEFP (Chamber of Deputies) with INEGI data, 2024 average",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "social-program-spending",
@@ -73,7 +77,7 @@
     "direction": "up",
     "sparkData": [180, 220, 270, 350, 430, 544],
     "color": "blue",
-    "source": "SHCP Presupuesto de Egresos 2024",
+    "source": "IMCO, 2024 budget proposal (Ministry of Welfare), Sep 2023",
     "lastUpdated": "2026-03-20T00:00:00Z"
   }
 ]

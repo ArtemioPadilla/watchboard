@@ -2,128 +2,140 @@
   {
     "id": "total-deaths",
     "label": "Muertes totales (est.)",
-    "value": "~70–85 million",
+    "value": "60–80 million",
     "color": "red",
-    "source": "US Holocaust Memorial Museum; National WWII Museum",
+    "source": "History.com, May 2026",
     "contested": true,
-    "contestNote": "Las estimaciones van de 70 a 85 millones; las pérdidas soviéticas y chinas son las más difíciles de cuantificar",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "contestNote": "Las estimaciones varían; las pérdidas soviéticas y chinas son las más difíciles de contar.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.history.com/articles/world-war-ii-deadliest-war"
   },
   {
     "id": "military-deaths",
     "label": "Muertes militares (est.)",
-    "value": "~21–25 million",
+    "value": "~20 million",
     "color": "red",
-    "source": "Oxford Atlas of World War II; NARA",
+    "source": "SUNY World History (Lumen)",
     "contested": true,
     "contestNote": "Incluye muertes en combate, por enfermedad y de prisioneros de guerra; las cifras exactas de los Aliados y del Eje son objeto de disputa",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://courses.lumenlearning.com/suny-worldhistory/chapter/31-8-2-casualties-of-world-war-ii/"
   },
   {
     "id": "civilian-deaths",
     "label": "Muertes civiles (est.)",
-    "value": "~49–55 million",
+    "value": "~45 million",
     "color": "red",
-    "source": "USHMM; National WWII Museum; Overy, R., 'The Second World War'",
+    "source": "National WWII Museum",
     "contested": true,
     "contestNote": "Incluye el Holocausto, los bombardeos estratégicos, la hambruna y las enfermedades; las pérdidas civiles superan por mucho a las militares",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.nationalww2museum.org/students-teachers/student-resources/research-starters/research-starters-worldwide-deaths-world-war"
   },
   {
     "id": "holocaust-victims",
     "label": "Víctimas del Holocausto",
     "value": "~6 million Jews",
     "color": "red",
-    "source": "Yad Vashem; US Holocaust Memorial Museum",
+    "source": "US Holocaust Memorial Museum",
     "contested": false,
     "contestNote": "Bien documentado; además, entre 5 y 6 millones de víctimas no judías (romaníes, personas con discapacidad, prisioneros de guerra, etc.)",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution"
   },
   {
     "id": "duration-days",
     "label": "Duración (teatro europeo)",
-    "value": "2,194 days",
+    "value": "2,076 days",
     "color": "amber",
-    "source": "National WWII Museum; Imperial War Museum",
+    "source": "GenealogyBank, May 2017",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.genealogybank.com/blog/v-e-day-nazi-surrender-ends-european-wwii-nightmare.html"
   },
   {
     "id": "nations-involved",
     "label": "Naciones involucradas",
-    "value": "30+",
+    "value": "61",
     "color": "blue",
-    "source": "Oxford History of the Second World War",
+    "source": "Encyclopedia.com (Gale)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/world-war-ii-0"
   },
   {
     "id": "us-deaths",
     "label": "Muertes militares de EE. UU.",
-    "value": "~416,000",
+    "value": "416,800",
     "color": "amber",
-    "source": "US Department of Defense; NARA",
+    "source": "National WWII Museum",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.nationalww2museum.org/students-teachers/student-resources/research-starters/research-starters-worldwide-deaths-world-war"
   },
   {
     "id": "soviet-deaths",
     "label": "Muertes totales soviéticas (est.)",
     "value": "~27 million",
     "color": "red",
-    "source": "Russian Government estimates; Krivosheev, G.F., 'Soviet Casualties and Combat Losses'",
+    "source": "Meduza, May 2025",
     "contested": true,
     "contestNote": "Las cifras van de 20 a 30 millones; los archivos soviéticos siguen parcialmente restringidos",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://meduza.io/en/feature/2025/05/09/27-million-lives-lost"
   },
   {
     "id": "german-deaths",
     "label": "Muertes totales alemanas (est.)",
-    "value": "~6.9–8.8 million",
+    "value": "6.6–8.8 million",
     "color": "red",
-    "source": "German Federal Archives; Overmans, R., 'Deutsche militärische Verluste im Zweiten Weltkrieg'",
+    "source": "National WWII Museum",
     "contested": true,
     "contestNote": "El estudio de Rüdiger Overmans de 1999 revisó los muertos militares alemanes a 5.3 millones",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.nationalww2museum.org/students-teachers/student-resources/research-starters/research-starters-worldwide-deaths-world-war"
   },
   {
     "id": "aircraft-produced",
-    "label": "Aeronaves producidas (Aliados)",
-    "value": "~460,000",
+    "label": "Aviones de combate producidos (Aliados)",
+    "value": "~400,000",
     "color": "blue",
-    "source": "Murray, W. & Millett, A.R., 'A War To Be Won'",
+    "source": "Statista (Harrison data)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://statista.com/statistics/1336929/wwii-combat-aircraft-production-annual"
   },
   {
     "id": "uboats-sunk",
     "label": "Submarinos U-Boot hundidos",
-    "value": "785 of 1,162",
+    "value": "784 of 1,156",
     "color": "amber",
-    "source": "Wynn, K., 'U-boat Operations of the Second World War'; Dönitz memoirs",
+    "source": "Naval Historical Society of Australia",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://navyhistory.au/british-and-german-submarine-statistics-of-world-war-ii/"
   },
   {
     "id": "displaced-persons",
-    "label": "Desplazados (posguerra)",
-    "value": "~40–60 million",
+    "label": "Personas desplazadas en Europa",
+    "value": "~55 million",
     "color": "amber",
-    "source": "UNRRA records; Marrus, M., 'The Unwanted'",
+    "source": "National WWII Museum",
     "contested": true,
-    "contestNote": "Incluye refugiados, expulsados y prisioneros de guerra liberados y sobrevivientes de campos de concentración",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "contestNote": "Durante toda la guerra; al terminar quedaban unos 11 millones de desplazados.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.nationalww2museum.org/war/articles/last-million-eastern-european-displaced-persons-postwar-germany"
   }
 ]

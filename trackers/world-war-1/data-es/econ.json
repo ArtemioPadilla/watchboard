@@ -1,14 +1,15 @@
 [
   {
     "id": "uk-war-debt",
-    "label": "Aumento de la deuda británica (1913–1920)",
-    "value": "£8.7 billion",
-    "change": "+1,100% (from £645m to £7,828m)",
+    "label": "Aumento de la deuda pública británica (1914–1920)",
+    "value": "£7.2 billion",
+    "change": "From £650 million to £7.83 billion",
     "direction": "up",
     "sparkData": [645, 1100, 2100, 3500, 5200, 6800, 7828],
     "color": "red",
-    "source": "UK National Debt Office / Morgan & Morgan, The Costs of War (1993)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "UK Parliament, Hansard (Jun 18, 1925)",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://api.parliament.uk/historic-hansard/written-answers/1925/jun/18/national-debt"
   },
   {
     "id": "german-inflation",
@@ -18,19 +19,21 @@
     "direction": "up",
     "sparkData": [4, 8, 14, 48, 500, 10000, 1000000000000],
     "color": "red",
-    "source": "Bundesbank Historical Statistics / Niall Ferguson, Paper and Iron (1995)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "German Bundestag",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.bundestag.de/parlament/geschichte/100-jahre-weimar/hyperinflation-970722"
   },
   {
     "id": "shells-expended",
     "label": "Proyectiles de artillería disparados (todos los beligerantes)",
-    "value": "~1.5 billion",
+    "value": "~1.45 billion",
     "change": "Production rose from 2,000/month to 200,000/month in UK alone",
     "direction": "up",
     "sparkData": [2, 20, 80, 200, 400, 700, 1100, 1500],
     "color": "amber",
-    "source": "Hew Strachan, The First World War (2003) / Official Histories",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "Military History Matters",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.military-history.org/articles/behind-the-image-the-iron-harvest-on-the-western-front.htm"
   },
   {
     "id": "women-war-workforce",
@@ -40,8 +43,9 @@
     "direction": "up",
     "sparkData": [200, 400, 700, 1000, 1300, 1600],
     "color": "green",
-    "source": "UK Board of Trade, Labour Statistics / Susan Grayzel, Women's Identities at War (1999)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "University of Warwick (3.3 to 4.9 million)",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://warwick.ac.uk/fac/arts/history/students/modules/hi253/lectures/lecture18"
   },
   {
     "id": "german-reparations",
@@ -51,62 +55,56 @@
     "direction": "up",
     "sparkData": [0, 132],
     "color": "red",
-    "source": "Reparations Commission 1921 / Germany made final payment October 3, 2010",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "U.S. Office of the Historian",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://history.state.gov/milestones/1921-1936/dawes"
   },
   {
     "id": "allied-shipping-losses",
     "label": "Mercantes aliados hundidos por submarinos",
-    "value": "~11.9 million gross tons",
+    "value": "12+ million tons",
     "change": "Peak: 860,000 tons lost in April 1917 alone",
     "direction": "up",
     "sparkData": [200, 500, 1200, 2800, 5600, 8400, 10200, 11900],
     "color": "amber",
-    "source": "UK Admiralty Records / Robert Massie, Castles of Steel (2003)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "World History Encyclopedia",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.worldhistory.org/U-Boat/"
   },
   {
     "id": "uk-munitions-production",
     "label": "Trabajadores británicos de municiones (pico)",
-    "value": "~3.5 million",
+    "value": "~2 million",
     "change": "Lloyd George's Ministry of Munitions transformed industrial output",
     "direction": "up",
     "sparkData": [100, 300, 700, 1400, 2200, 3000, 3500],
     "color": "blue",
-    "source": "Ministry of Munitions, History of the Great War (1922)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "Historic England",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://historicengland.org.uk/whats-new/first-world-war-home-front/what-we-already-know/land/munitions-factories/"
   },
   {
     "id": "us-loans-allies",
-    "label": "Préstamos de EE. UU. a los aliados (1914–1917)",
-    "value": "$2.3 billion",
+    "label": "Préstamos de EE. UU. a los Aliados (hasta fines de 1916)",
+    "value": "$2 billion",
     "change": "US neutrality effectively underwritten Allied war finance",
     "direction": "up",
     "sparkData": [100, 300, 700, 1200, 1800, 2300],
     "color": "blue",
-    "source": "Federal Reserve Bank of New York / Kathleen Burk, Britain, America and the Sinews of War (1985)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "global-gdp-shift",
-    "label": "Parte de Europa en la producción industrial mundial",
-    "value": "Fell from 62% (1913) to 49% (1924)",
-    "change": "US rose from 32% to 42% of world industrial output",
-    "direction": "down",
-    "sparkData": [62, 61, 59, 55, 52, 50, 49],
-    "color": "amber",
-    "source": "Angus Maddison, The World Economy: Historical Statistics (2003)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "PBS American Experience (Adam Tooze)",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.pbs.org/wgbh/americanexperience/features/the-great-war-economic-superpower/"
   },
   {
     "id": "german-food-calories",
-    "label": "Calorías diarias de civiles alemanes (1916–1918)",
-    "value": "1,000 kcal/day (vs. 3,500 pre-war)",
-    "change": "-71% due to Allied naval blockade",
+    "label": "Calorías por civil alemán (invierno de 1916–17)",
+    "value": "Under 1,000 kcal/day",
+    "change": "During the Allied naval blockade",
     "direction": "down",
     "sparkData": [3500, 3200, 2600, 1800, 1300, 1000],
     "color": "red",
-    "source": "Belinda Davis, Home Fires Burning: Food, Politics and Everyday Life in WWI Berlin (2000)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "German National Library",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://erster-weltkrieg.dnb.de/WKI/Content/EN/Topics/Kriegsalltag/alltag-lebensmittelundrohstoffversorgung-en.html"
   }
 ]

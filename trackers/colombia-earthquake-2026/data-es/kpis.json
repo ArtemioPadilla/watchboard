@@ -4,9 +4,9 @@
     "label": "Muertes confirmadas",
     "value": "335",
     "color": "red",
-    "source": "UNGRD",
+    "source": "UNGRD via Vanguardia, Oct 10, 2026",
     "contested": false,
-    "contestNote": "El balance de la UNGRD del 15 de sep. confirmó cuatro muertes más y elevó la cifra a 335: el primer cambio desde el 25 de agosto, que rompe una meseta de tres semanas en 331.",
+    "contestNote": "El balance de la UNGRD del 15 de septiembre confirmó cuatro muertes más y elevó la cifra a 335: el primer cambio desde el 25 de agosto, que rompe una meseta de tres semanas en 331. Un diario regional dio 358 muertos y 98 desaparecidos el 10 de diciembre; no se halló un informe de la UNGRD con esas cifras.",
     "trend": "up",
     "delta": "+4 since Aug 25",
     "deltaDetail": {
@@ -14,7 +14,8 @@
       "direction": "up",
       "period": "since Aug 25"
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://www.vanguardia.com/colombia/2026/10/10/terremoto-en-colombia-estas-son-las-cifras-de-muertos-heridos-y-viviendas-afectadas-tras-dos-meses/"
   },
   {
     "id": "confirmed-injured",
@@ -23,7 +24,7 @@
     "color": "amber",
     "source": "UNGRD",
     "contested": false,
-    "contestNote": "El balance de la UNGRD del 15 de sep. revisó ligeramente al alza los heridos a 4,516, desde 4,505 en el balance del 7 de sep.",
+    "contestNote": "El balance de la UNGRD del 15 de septiembre revisó ligeramente al alza los heridos a 4,516, desde 4,505 en el balance del 7 de septiembre.",
     "trend": "up",
     "delta": "+11 since Sept 7",
     "deltaDetail": {
@@ -40,7 +41,7 @@
     "color": "amber",
     "source": "UNGRD",
     "contested": false,
-    "contestNote": "El balance de la UNGRD del 15 de sep. redujo aún más los desaparecidos a 105, desde 111 el 7 de sep., mientras continúa el trabajo de identificación.",
+    "contestNote": "El balance de la UNGRD del 15 de septiembre redujo aún más los desaparecidos a 105, desde 111 el 7 de septiembre, mientras continúa el trabajo de identificación.",
     "trend": "down",
     "delta": "-6 since Sept 7",
     "deltaDetail": {
@@ -57,7 +58,7 @@
     "color": "blue",
     "source": "UNGRD",
     "contested": true,
-    "contestNote": "El balance de la UNGRD del 15 de sep. registró 486,917 personas afectadas en 303,934 familias en 500 municipios y 16 departamentos, frente a 296,738 familias el 7 de sep.",
+    "contestNote": "El balance de la UNGRD del 15 de septiembre registró 486,917 personas afectadas en 303,934 familias en 500 municipios y 16 departamentos, frente a 296,738 familias el 7 de septiembre.",
     "delta": "+7,196 since Sept 7",
     "deltaDetail": {
       "value": 7196,
@@ -73,7 +74,7 @@
     "color": "red",
     "source": "UNGRD",
     "contested": true,
-    "contestNote": "El balance de la UNGRD del 15 de sep. citó 36,478 viviendas destruidas (frente a 36,326 el 7 de sep.) y 206,931 dañadas (frente a 202,002), en 500 municipios, con 758 edificios colapsados y 6,047 edificios más dañados, además de 397 centros de salud y 4,316 escuelas afectados.",
+    "contestNote": "El balance de la UNGRD del 15 de septiembre citó 36,478 viviendas destruidas (frente a 36,326 el 7 de septiembre) y 206,931 dañadas (frente a 202,002), en 500 municipios, con 758 edificios colapsados y 6,047 edificios más dañados, además de 397 centros de salud y 4,316 escuelas afectados.",
     "trend": "up",
     "deltaDetail": {
       "value": 152,
@@ -89,9 +90,10 @@
     "color": "blue",
     "source": "UNGRD",
     "contested": true,
-    "contestNote": "Se mantiene en 16 departamentos en el balance de la UNGRD del 15 de sep., pero el número de municipios se amplió a 500 (desde 498 el 7 de sep.); sigue sin aclararse qué departamento se sumó a los 15 originales del Decreto 1261.",
+    "contestNote": "Se mantiene en 16 departamentos en el balance de la UNGRD del 15 de septiembre, pero el número de municipios se amplió a 500 (desde 498 el 7 de septiembre); sigue sin aclararse qué departamento se sumó a los 15 originales del Decreto 1261.",
     "lastUpdated": "2026-09-15T16:04:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.infobae.com/america/agencias/2026/09/15/colombia-suma-cuatro-muertos-mas-por-el-terremoto-y-eleva-a-335-el-total-de-fallecidos/"
   },
   {
     "id": "reconstruction-cost",
@@ -100,7 +102,7 @@
     "color": "red",
     "source": "UNGRD recovery plan via Rio Times, Nov 11",
     "contested": true,
-    "contestNote": "El Plan de Acción Específico para la Recuperación de la UNGRD, informado el 11 de nov., sitúa el costo programado de reconstrucción en 58.29 billones de pesos colombianos (~18.0 mil millones de dólares): un valor de planeación, no un presupuesto, con 15.04 billones identificados y una brecha de 43.25 billones; la Defensoría contó solo 8.21 billones identificados. Antes: una evaluación conjunta de daños PNUD-UNGRD publicada el 30 de ago. situó el daño físico directo total en 42.1 billones de pesos (2.3 % del PIB), de los cuales 37.4 billones en vivienda y 4.8 billones en infraestructura de salud, educación y comunitaria, por encima de la estimación preliminar anterior del gobierno de 30 billones. El 17 de sep., la directora regional del PNUD para América Latina y el Caribe, Michelle Muschett, citó una cifra inicial distinta del PNUD de unos 14 mil millones de dólares, por encima de la estimación del propio gobierno de 9.5 mil millones para el esfuerzo de reconstrucción en tres fases del «Plan Milagro». Las estimaciones independientes siguen yendo desde los 1 a 2 mil millones de dólares de Oxford Economics hasta los ~40 mil millones del USGS (7 % del PIB).",
+    "contestNote": "Costo programado en el plan de recuperación de la UNGRD, publicado el 11 de noviembre: es un valor de planeación, no un presupuesto, con COP 15.04 billones ya identificados. La Defensoría contó solo COP 8.21 billones. Las estimaciones independientes van de 1,000–2,000 millones de dólares (Oxford Economics) a unos 40,000 millones (USGS).",
     "trend": "up",
     "delta": "+16.2T vs COP 42.1T (Aug 30)",
     "deltaDetail": {
@@ -108,31 +110,34 @@
       "direction": "up",
       "period": "since Aug 30"
     },
-    "lastUpdated": "2026-12-12"
+    "lastUpdated": "2026-12-12",
+    "sourceUrl": "https://www.riotimesonline.com/colombia-earthquake-reconstruction-cost-58-trillion-pesos-2026/"
   },
   {
     "id": "aftershocks-recorded",
     "label": "Réplicas registradas",
-    "value": "2,400+",
+    "value": "330",
     "color": "amber",
-    "source": "Servicio Geológico Colombiano",
+    "source": "Servicio Geológico Colombiano, Sep 25, 2026",
     "contested": false,
-    "contestNote": "El enjambre superficial original vinculado al Chocó cerca de Istmina/Medio San Juan/Sipí/Litoral del San Juan superó los 1,500 eventos al 25 de sep. (29 de ellos de M4.0 o más), con otra réplica de M4.0 cerca de Istmina el 26 de sep. Una segunda secuencia, no relacionada pero sin confirmar, comenzó el 20 de sep. cerca de Chaparral, Tolima —un sistema de fallas distinto que el SGC sigue investigando por un posible vínculo de transferencia de esfuerzos con la ruptura Mw7.4 del 10 de agosto— y había registrado 891 de 924 eventos regionales al 26 de sep., cerca de 1,000 en una sola semana, con un M4.5 el 26 de sep. y un M4.2 el 27 de sep. El SGC no ha publicado una cifra agregada combinada más reciente.",
+    "contestNote": "Réplicas contadas por el Servicio Geológico Colombiano al 25 de septiembre. Aparte van más de 1,500 sismos de un enjambre superficial cerca de Istmina, en el Chocó, y otra secuencia cerca de Chaparral, Tolima, que empezó el 20 de septiembre.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www2.sgc.gov.co/Noticias/Paginas/Boletin-de-actividad-sismica-destacada-del-25-de-septiembre-de-2026.aspx"
   },
   {
     "id": "marshall-plan-pledge",
-    "label": "Compromiso de reconstrucción «Plan Marshall» del Chocó",
+    "label": "Compromiso de reconstrucción “Plan Marshall” del Chocó",
     "value": "COP 3T (~$960M)",
     "color": "green",
     "source": "Finance Colombia / Pulzo",
     "contested": true,
-    "contestNote": "Compromiso del sector privado de 2 billones de pesos + paquete gubernamental de infraestructura de 1 billón, anunciado en la cumbre empresarial de Quibdó del 7 de sep. Varios medios en inglés exageraron al principio la parte del gobierno de 1 billón como «1,000 millones de dólares» (en realidad ~320 M): un error de traducción de «billón» corregido por Rio Times Online el 8 de sep.",
+    "contestNote": "Compromiso del sector privado de 2 billones de pesos + paquete gubernamental de infraestructura de 1 billón, anunciado en la cumbre empresarial de Quibdó del 7 de septiembre. Varios medios en inglés exageraron al principio la parte del gobierno de 1 billón como “1,000 millones de dólares” (en realidad ~320 M): un error de traducción de “billón” corregido por Rio Times Online el 8 de septiembre.",
     "trend": "up",
     "delta": "new, Sept 7",
     "lastUpdated": "2026-09-09T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.financecolombia.com/colombian-businesses-pledge-2-trillion-cop-marshall-plan-to-help-rebuild-earthquake-hit-choco/"
   },
   {
     "id": "reconstruction-decrees-signed",
@@ -141,9 +146,10 @@
     "color": "blue",
     "source": "Presidencia / Infobae",
     "contested": false,
-    "contestNote": "El presidente De la Espriella firmó 11 decretos el 9 de sep. para acelerar la reconstrucción, centrados en el Decreto 1379 que crea el fideicomiso Fondo Patria Milagro, además del uso único de la reserva pensional del Fonpet, reparaciones de infraestructura energética del Fondes, un mecanismo de «obras por impuestos», acceso excepcional a datos del DANE y flexibilidad para la continuidad escolar.",
+    "contestNote": "El presidente De la Espriella firmó 11 decretos el 9 de septiembre para acelerar la reconstrucción, centrados en el Decreto 1379 que crea el fideicomiso Fondo Patria Milagro, además del uso único de la reserva pensional del Fonpet, reparaciones de infraestructura energética del Fondes, un mecanismo de “obras por impuestos”, acceso excepcional a datos del DANE y flexibilidad para la continuidad escolar.",
     "trend": "up",
     "delta": "new, Sept 9",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/09/10/gobierno-firma-11-decretos-para-atender-emergencia-por-terremoto-en-16-departamentos/"
   }
 ]

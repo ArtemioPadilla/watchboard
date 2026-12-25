@@ -12,9 +12,10 @@
       "direction": "up",
       "period": "since Oct 23"
     },
-    "deltaNote": "Actualización del CDC del 11 de dic. (al 8 de dic.): 21,642 casos confirmados por laboratorio, frente a 20,996 el 23 de oct.",
+    "deltaNote": "Actualización del CDC del 11 de diciembre (al 8 de diciembre): 21,642 casos confirmados por laboratorio, frente a 20,996 el 23 de octubre",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-unattributed-cases",
@@ -40,9 +41,9 @@
     "color": "red",
     "source": "CDC",
     "contested": true,
-    "contestNote": "Combina las cifras nacionales del CDC del 8 de sep.: 19,595 confirmados por laboratorio, 9,355 casos adicionales confirmados por laboratorio aún en espera de clasificación nacional o internacional (en fuerte alza desde 3,491 el 1 de sep.) y 6,149 casos adicionales no confirmados por laboratorio o con entrevista pendiente; distinto del conteo más acotado del brote multiestatal de 11,458. El CDC reestructuró sus categorías de datos de casos entre las actualizaciones del 1 y el 8 de septiembre, por lo que este total no es directamente comparable con la cifra anterior de 31,950; buena parte del cambio aparente refleja casos que pasan entre las categorías «pendiente de clasificación» y «pendiente de entrevista», no un cambio real en el ritmo de crecimiento. El conteo independiente de los cincuenta estados del abogado de inocuidad alimentaria Bill Marler se situaba en unos 33,525 al 4 de septiembre, aun cuando el CDC dijo el 4 de septiembre que reducirá la frecuencia de actualización y solo 13 de los 41 estados que alguna vez publicaron datos de casos mantienen aún una página pública.",
+    "contestNote": "Suma 19,595 casos nacionales confirmados en laboratorio, 9,355 confirmados sin clasificar como nacionales o importados y 6,149 pendientes. Solo el brote en varios estados tiene 11,458. Los CDC cambiaron sus categorías el 8 de septiembre, así que los totales anteriores no son comparables.",
     "delta": "n/a",
-    "deltaNote": "El CDC cambió su desglose de categorías de casos entre el 1 y el 8 de sep.; no es una comparación equivalente con la cifra anterior de 31,950",
+    "deltaNote": "El CDC cambió su desglose de categorías de casos entre el 1 y el 8 de septiembre; no es una comparación equivalente con la cifra anterior de 31,950",
     "trend": "up",
     "lastUpdated": "2026-09-08T00:00:00Z"
   },
@@ -54,7 +55,7 @@
     "source": "Marler Blog",
     "contested": false,
     "delta": "down",
-    "deltaNote": "Solo 13 de los 41 estados que en algún momento de esta temporada publicaron un conteo de casos de Cyclospora mantienen aún un panel público activo, al 4 de sep.",
+    "deltaNote": "Solo 13 de los 41 estados que en algún momento de esta temporada publicaron un conteo de casos de Cyclospora mantienen aún un panel público activo, al 4 de septiembre",
     "trend": "down",
     "lastUpdated": "2026-09-04T00:00:00Z"
   },
@@ -63,25 +64,26 @@
     "label": "Casos del brote en varios estados (lechuga de Taylor Farms)",
     "value": "12,883",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": true,
-    "contestNote": "El propio panel estatal de Míchigan informó por separado 14,277 casos acumulados al 20 de agosto con una metodología de conteo más amplia. El CDC y la FDA declararon terminado este brote multiestatal específico el 11 de sep. de 2026, aunque el total de vigilancia de toda la temporada (otro KPI) continúa.",
+    "contestNote": "El propio panel estatal de Míchigan informó por separado 14,277 casos acumulados al 20 de agosto con una metodología de conteo más amplia. El CDC y la FDA declararon terminado este brote multiestatal específico el 11 de septiembre de 2026, aunque el total de vigilancia de toda la temporada (otro KPI) continúa.",
     "delta": "+1,425",
     "deltaDetail": {
       "value": 1425,
       "direction": "up",
       "period": "since Aug 27"
     },
-    "deltaNote": "desde el 27 de ago. (11,458); brote declarado terminado el 11 de sep. con 21 estados, conteo final de 12,883",
+    "deltaNote": "desde el 27 de agosto (11,458); brote declarado terminado el 11 de septiembre con 21 estados, conteo final de 12,883",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-hospitalizations",
     "label": "Hospitalizaciones (brote multiestatal): brote cerrado",
     "value": "570",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+75",
     "deltaDetail": {
@@ -89,9 +91,10 @@
       "direction": "up",
       "period": "since Aug 27"
     },
-    "deltaNote": "desde el 27 de ago. (495); cifra final al declararse terminado el brote el 11 de sep.",
+    "deltaNote": "desde el 27 de agosto (495); cifra final al declararse terminado el brote el 11 de septiembre",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-deaths",
@@ -100,16 +103,17 @@
     "color": "red",
     "source": "Michigan Department of Health and Human Services",
     "contested": false,
-    "deltaNote": "sin cambio desde que se informó por primera vez el 3 de ago.",
+    "deltaNote": "sin cambio desde que se informó por primera vez el 3 de agosto",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.michigan.gov/mdhhs/keep-mi-healthy/infectious-diseases/infectious-disease-outbreaks/"
   },
   {
     "id": "kpi-states-affected-outbreak",
     "label": "Estados en el brote multiestatal: final",
     "value": "21",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+1",
     "deltaDetail": {
@@ -117,10 +121,11 @@
       "direction": "up",
       "period": "since Aug 27"
     },
-    "deltaNote": "frente a 20 estados desde el 27 de ago.; conteo final al declararse terminado el brote el 11 de sep.",
+    "deltaNote": "frente a 20 estados desde el 27 de agosto; conteo final al declararse terminado el brote el 11 de septiembre",
     "trend": "stable",
     "lastUpdated": "2026-12-19",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-states-surveillance-wide",
@@ -130,9 +135,10 @@
     "source": "CDC case data page, Dec 11, 2026 (49 states + DC)",
     "contested": false,
     "delta": "+1",
-    "deltaNote": "frente a 48 estados al 25 de ago.; ahora 49 estados más DC",
+    "deltaNote": "frente a 48 estados al 25 de agosto; ahora 49 estados más DC",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-recall-distribution-states",
@@ -142,7 +148,7 @@
     "source": "FDA",
     "contested": false,
     "delta": "+9",
-    "deltaNote": "La FDA amplió discretamente su lista de distribución el 13 de ago. para agregar CA, DC, DE, ND, PR, RI, SD, VT y WA; señalado por organismos de vigilancia el 23 de ago.",
+    "deltaNote": "La FDA amplió discretamente su lista de distribución el 13 de agosto para agregar CA, DC, DE, ND, PR, RI, SD, VT y WA; señalado por organismos de vigilancia el 23 de agosto",
     "lastUpdated": "2026-08-23T00:00:00Z"
   },
   {
@@ -153,7 +159,7 @@
     "source": "FDA / Food Safety News",
     "contested": false,
     "delta": "+1",
-    "deltaNote": "frente a 6 investigaciones señaladas el 30 de jul.; el conteo combinado de casos de las siete llega a 11,739 al 3 de sep., de los cuales 11,458 corresponden al brote de lechuga de Taylor Farms",
+    "deltaNote": "frente a 6 investigaciones señaladas el 30 de julio; el conteo combinado de casos de las siete llega a 11,739 al 3 de septiembre, de los cuales 11,458 corresponden al brote de lechuga de Taylor Farms",
     "trend": "up",
     "lastUpdated": "2026-09-03T00:00:00Z"
   }

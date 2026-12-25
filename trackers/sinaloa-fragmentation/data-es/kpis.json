@@ -1,12 +1,12 @@
 [
   {
     "id": "total-homicides",
-    "label": "Homicidios desde el 9 de sep. de 2024",
+    "label": "Homicidios desde el 9 de septiembre de 2024",
     "value": "4,172",
     "color": "red",
     "source": "Informe Ciudadano 2026 (UnoTV, Nov 28, 2026; count to Nov 7)",
     "contested": true,
-    "contestNote": "El reporte diario de Noroeste (25 de sep. de 2026, con datos hasta el 23 de sep.) cita un balance acumulado de 3,892 muertes violentas, 4,424 secuestros y 12,570 robos de vehículos en Sinaloa desde el 9 de sep. de 2024 (promedio de 5.2 homicidios al día). Por separado, Infobae informa que Sinaloa ocupó el 4.º lugar nacional en homicidios dolosos de enero a agosto de 2026 (866 casos, 7.5% del total nacional), detrás de Guanajuato, Baja California y Chihuahua, aun cuando su promedio diario cayó 26.1% interanual (2025 frente a 2026), una discrepancia que los investigadores atribuyen al subregistro como homicidios de desapariciones vinculadas al conflicto. La ONG Sabuesos Unidas: ~5,800 desapariciones desde sep. de 2024. Los datos oficiales del SNSP siguen siendo más bajos que los conteos independientes.",
+    "contestNote": "Muertes violentas desde el 9 de septiembre de 2024, según el conteo diario del periódico Noroeste. Los datos oficiales del SNSP son más bajos que los conteos independientes. La ONG Sabuesos Unidas cuenta además unas 5,800 desapariciones.",
     "trend": "up",
     "delta": "4,640 people abducted in the same period",
     "lastUpdated": "2026-12-24",
@@ -47,16 +47,14 @@
   },
   {
     "id": "fentanyl-pills-seized-2025",
-    "label": "Pastillas de fentanilo aseguradas (acumulado de 2025)",
-    "value": "44M+",
+    "label": "Pastillas de fentanilo incautadas por la DEA (2025)",
+    "value": "47M",
     "color": "blue",
-    "source": "DEA / DOJ",
+    "source": "DEA, 2025 year-end total",
     "contested": false,
-    "trend": "up",
-    "delta": "+38%",
-    "deltaNote": "En comparación con el mismo periodo de 2024",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.dea.gov/sites/default/files/2026-02/2025%20EOY%20Graphic_4.pdf"
   },
   {
     "id": "fentanyl-price-culiacan",
@@ -78,10 +76,10 @@
     "color": "amber",
     "source": "Latin Times / InSight Crime",
     "contested": true,
-    "contestNote": "Los Chapitos disputan la cifra; la ciudad de Culiacán está en disputa. «Mayito Flaco» está posicionado para encabezar un Cártel de Sinaloa reconstituido.",
+    "contestNote": "Los Chapitos disputan la cifra; la ciudad de Culiacán está en disputa. “Mayito Flaco” está posicionado para encabezar un Cártel de Sinaloa reconstituido.",
     "trend": "up",
     "delta": "~90%",
-    "deltaNote": "Consolidado desde ~70% a mediados de 2025; «Mayito Flaco» (hijo de Ismael Zambada García) encabeza el cártel reconstituido. El cambio podría reducir la producción de fentanilo en favor de la cocaína y la heroína.",
+    "deltaNote": "Consolidado desde ~70% a mediados de 2025; “Mayito Flaco” (hijo de Ismael Zambada García) encabeza el cártel reconstituido. El cambio podría reducir la producción de fentanilo en favor de la cocaína y la heroína.",
     "lastUpdated": "2026-03-22T06:00:00.000Z"
   },
   {
@@ -101,16 +99,17 @@
   },
   {
     "id": "drugs-seized-20mo",
-    "label": "Drogas aseguradas (oct. de 2024–jun. de 2026)",
-    "value": "94.5t",
+    "label": "Drogas aseguradas (oct de 2024–jun de 2026)",
+    "value": "94.5 tonnes",
     "color": "blue",
-    "source": "SSPC / García Harfuch",
+    "source": "SSPC / García Harfuch, via Crónica, Jul 7, 2026",
     "contested": false,
     "trend": "up",
     "delta": "2,540 detained / 2,412 labs dismantled",
     "deltaNote": "Reportado el 7 de julio de 2026: 20 meses de operaciones federales (~16,440 elementos desplegados) produjeron 94.5 toneladas de drogas aseguradas (incluidos 2 millones de pastillas de fentanilo), 2,540 detenciones de alto impacto, 5,900 armas de fuego decomisadas y 2,412 laboratorios clandestinos desmantelados, junto con una supuesta reducción de 44% en el promedio diario de homicidios desde junio de 2025.",
     "lastUpdated": "2026-07-07T14:15:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cronica.com.mx/nacional/2026/07/07/plan-sinaloa-harfuch-reporta-reduccion-de-homicidios-tras-reforzar-estrategia-federal/"
   },
   {
     "id": "cartel-factions",
@@ -121,7 +120,7 @@
     "contested": false,
     "trend": "stable",
     "delta": "20+ subordinate cells",
-    "deltaNote": "Informe del Crisis Group del 7 de julio de 2026 «La guerra de los herederos en Sinaloa»: La Mayiza (Mayito Flaco, centro de Sinaloa/Culiacán), Los Chapitos (Iván Archivaldo + El Mochomito, sur de Sinaloa), la facción de El Chapo Isidro (norte de Sinaloa, enfocada en fentanilo), la facción de El Guano (Aureliano Guzmán Loera, sin territorio fijo), además de más de 20 células subordinadas identificadas (Los Ninis, Los Canobbio, la red Martínez Larios, Ranas/40/Amigos, y otras).",
+    "deltaNote": "Según Crisis Group (7 de julio de 2026): La Mayiza, en el centro de Sinaloa; Los Chapitos, en el sur; la facción de El Chapo Isidro, en el norte, y la de El Guano, sin territorio fijo.",
     "lastUpdated": "2026-07-07T14:15:00.000Z"
   },
   {
@@ -136,15 +135,16 @@
   {
     "id": "us-overdose-fentanyl-2024",
     "label": "Muertes por sobredosis de fentanilo en EE. UU. (2024)",
-    "value": "~48,422",
+    "value": "47,735",
     "color": "blue",
-    "source": "CDC / DEA NDTA 2025",
+    "source": "CDC/NCHS Data Brief 549, Jan 2026 (final data)",
     "contested": true,
     "contestNote": "Baja considerable desde 76,282 en 2023; se debaten múltiples factores causales",
     "trend": "down",
     "delta": "-37%",
     "deltaNote": "Descenso interanual significativo",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/nchs/products/databriefs/db549.htm"
   }
 ]

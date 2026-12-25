@@ -18,7 +18,7 @@
     "color": "red",
     "source": "ITU Global Connectivity Report 2025",
     "contested": true,
-    "contestNote": "La UIT estima 2.2 mil millones; las estimaciones van de 2.1 a 2.5 mil millones según las definiciones de «uso activo» frente a «acceso ocasional»; persisten las brechas rurales-urbanas y de ingresos",
+    "contestNote": "La UIT estima 2.2 mil millones; las estimaciones van de 2.1 a 2.5 mil millones según las definiciones de “uso activo” frente a “acceso ocasional”; persisten las brechas rurales-urbanas y de ingresos",
     "trend": "down",
     "lastUpdated": "2026-04-21T14:35:22Z"
   },
@@ -29,10 +29,11 @@
     "color": "blue",
     "source": "Broadband Breakfast (Oct 20, 2026), from SpaceX Q3 2026 earnings",
     "contested": false,
-    "delta": "13.6M consumer subscribers at end of Q3 2026 (Sep 30), up 1.6M in the quarter per SpaceX's Oct 20 earnings. Previously: 12M per Q2 2026 earnings (Aug 4); 10.3M in the May 20, 2026 S-1.",
+    "delta": "13.6M consumer subscribers at end of Q3 2026 (Sep 30), up 1.6M in the quarter per SpaceX's Oct 20 earnings. It was 12M on Aug 4 and 10.3M on May 20, 2026.",
     "trend": "up",
     "lastUpdated": "2026-12-17T00:00:00.000Z",
-    "deltaDetail": {"value":1.6,"direction":"up","period":"since Q2 2026 (Jun 30)"}
+    "deltaDetail": {"value":1.6,"direction":"up","period":"since Q2 2026 (Jun 30)"},
+    "sourceUrl": "https://broadbandbreakfast.com/starlink-reaches-13-6-million-subscribers-globally-as-spacex-revenue-jumps-161/"
   },
   {
     "id": "mobile-broadband-coverage",
@@ -95,7 +96,7 @@
     "source": "SpaceX Starlink milestone announcement / Space in Africa, August 2026",
     "contested": false,
     "delta": "+45 countries since early 2024",
-    "deltaNote": "Guinea Ecuatorial entró en servicio el 29 de agosto de 2026 como el 30.º mercado africano activo de Starlink, parte de un plan declarado para llegar a 16 mercados africanos más a finales de 2026; por separado, MTN Uganda se asoció con Starlink el 27 de agosto de 2026 para extender la conectividad satelital a clientes empresariales en zonas remotas. La entrada en Sudáfrica sigue estancada por las reglas de propiedad BEE, pese a la aclaración del marco de licencias de ICASA del 30 de junio",
+    "deltaNote": "Guinea Ecuatorial se sumó el 29 de agosto de 2026 como el mercado africano número 30, con otros 16 previstos para fines de 2026. Sudáfrica sigue detenida por las reglas de propiedad.",
     "trend": "up",
     "lastUpdated": "2026-09-02T00:00:00Z"
   },
@@ -107,7 +108,7 @@
     "source": "About Amazon — Project Kuiper Satellite & Rocket Launch Progress Updates (LA-08 mission, July 2, 2026)",
     "contested": false,
     "delta": "+21 since Jul 2",
-    "deltaNote": "El propio rastreador de misiones de Amazon enumera ahora 396 satélites en órbita tras el lanzamiento LA-08 en un Atlas V (2 de julio de 2026), la última misión Atlas V de la campaña; Amazon pasa al Vulcan Centaur de ULA para los siguientes lanzamientos, con la primera misión de Amazon Leo lanzada en un Vulcan (LV-01, 45 satélites) prevista para septiembre de 2026; la FCC eximió en junio de 2026 el plazo del 30 de julio de 2026 para completar la mitad de la constelación; beta empresarial activa con Verizon, AT&T, Vodafone y Vodacom",
+    "deltaNote": "Satélites en órbita tras el lanzamiento del 2 de julio de 2026, según la cuenta de Amazon. La FCC le perdonó el plazo de tener la mitad de la constelación el 30 de julio.",
     "deltaDetail": {
       "value": 21,
       "direction": "up",
@@ -124,7 +125,7 @@
     "source": "GSMA / Partnership for Digital Access in Africa (PDAA) — Advancing Digital Connectivity in Africa roadmap, September 21, 2026",
     "contested": false,
     "delta": "~60% of continent's population",
-    "deltaNote": "La hoja de ruta de la GSMA y la PDAA del 21 de septiembre de 2026 (presentada en la Asamblea General de la ONU) calcula en unos 906 millones los africanos dentro de la cobertura de banda ancha móvil que no usan internet móvil, además de 122 millones (8%) que aún carecen de cobertura; la hoja de ruta se propone conectar a mil millones de africanos para 2030 migrando más de 600 millones de conexiones 2G/3G heredadas a 4G/5G, facilitando la asequibilidad de los dispositivos y cerrando las brechas de energía y habilidades",
+    "deltaNote": "Africanos con cobertura de banda ancha móvil que no usan internet móvil, según un informe de la GSMA del 21 de septiembre de 2026. Otros 122 millones (8%) no tienen ninguna cobertura.",
     "trend": "stable",
     "lastUpdated": "2026-09-21T00:00:00Z",
     "sourceUrl": "https://www.gsma.com/newsroom/press-release/gsma-and-pdaa-unveil-roadmap-to-close-africas-mobile-internet-usage-gap-and-connect-one-billion-people-by-2030/"

@@ -4,13 +4,21 @@
     "year": "Dec 23, 2026",
     "title": "La policía realiza cateos en 15 objetivos por un presunto plan para atacar la investidura de Lula",
     "type": "conflict.coerce",
-    "detail": "La Policía Civil del Distrito Federal (PCDF), a través de su unidad contra el extremismo violento, cateó 15 objetivos en todo Brasil el miércoles 23 de diciembre de 2026 por una red sospechosa de planear actos violentos antes de la investidura del presidente Luiz Inácio Lula da Silva, informa el Rio Times. La policía dijo que los sospechosos discutieron objetivos en la capital. Dos personas fueron detenidas en flagrancia, entre ellas un hombre de 30 años detenido en su casa en Diadema, Gran São Paulo, mientras los agentes cumplían las órdenes. Nadie ha sido acusado y la policía no ha dicho quién está detrás de la red. Lula tomará posesión el martes 5 de enero de 2027 en Brasilia, y se invitó a jefes de Estado extranjeros.",
+    "detail": "La Policía Civil del Distrito Federal (PCDF), mediante su unidad contra el extremismo violento, registró 15 objetivos en todo Brasil el miércoles 23 de diciembre de 2026 por una red sospechosa de planear actos violentos antes de la investidura del presidente Luiz Inácio Lula da Silva, según el Rio Times. La policía dijo que los sospechosos hablaron de objetivos en la capital. Dos personas fueron detenidas en flagrancia, entre ellas un hombre de 30 años en su casa de Diadema, en el Gran São Paulo, mientras los agentes cumplían las órdenes. No hay nadie acusado y la policía no ha dicho quién está detrás de la red. Lula asumirá el martes 5 de enero de 2027 en Brasilia, con jefes de Estado extranjeros invitados. Infobae informa que la operación, llamada “Ante Impetum” y dirigida por la PCDF, tuvo 15 órdenes judiciales y detenciones en ocho estados y 14 municipios (Goiás, Río de Janeiro, Santa Catarina, Pernambuco, São Paulo, Minas Gerais, Paraná y Mato Grosso), según la gobernadora del Distrito Federal, Celina Leão. A la red, organizada en grupos de mensajería y redes sociales, se le investiga por asociación delictuosa, incitación pública al delito y apología del delito, y por posibles delitos con armas, municiones y artefactos explosivos o incendiarios.",
     "sources": [
       {
         "name": "Rio Times",
         "tier": 3,
         "url": "https://www.riotimesonline.com/brazil-police-raid-network-plot-lula-inauguration-attacks/",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-23T12:30:00Z"
+      },
+      {
+        "name": "Infobae",
+        "tier": 2,
+        "url": "https://www.infobae.com/america/agencias/2026/12/24/detenidos-en-brasil-dos-sospechosos-de-planear-actos-extremistas-ante-la-inauguracion-del-mandato-de-lula/",
+        "pole": "western",
+        "publishedAt": "2026-12-24T06:30:45Z"
       }
     ],
     "media": [
@@ -26,10 +34,42 @@
         "bytes": 37080
       }
     ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-24T08:55:34Z"
+  },
+  {
+    "id": "lula-announces-six-new-cabinet-ministers-fourth-term-2026-12-23",
+    "year": "Dec 23, 2026",
+    "title": "Lula anuncia seis nuevos ministros para su cuarto mandato",
+    "type": "politics.government",
+    "detail": "El presidente Luiz Inácio Lula da Silva anunció el miércoles 23 de diciembre de 2026 un nuevo grupo de seis ministros que se sumarán a su gobierno en enero, cuando comienza el cuarto mandato no consecutivo del líder de izquierda, según El Economista. Hay cambios en el Ministerio de Minas y Energía y en la jefatura de gabinete, y dos carteras nuevas.",
+    "sources": [
+      {
+        "name": "El Economista",
+        "tier": 3,
+        "url": "https://www.eleconomista.com.mx/internacionales/lula-da-silva-anuncia-seis-nuevos-integrantes-gabinete-cuarto-mandato-brasil-20261223-850488.html",
+        "pole": "western",
+        "publishedAt": "2026-12-23T21:15:16Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.eleconomista.com.mx/internacionales/lula-da-silva-anuncia-seis-nuevos-integrantes-gabinete-cuarto-mandato-brasil-20261223-850488.html",
+        "thumbnail": "https://imagenes.eleconomista.com.mx/files/image_1200_600/uploads/2026/10/09/6ac9a30258ae2.jpeg",
+        "caption": "Lula announces six new cabinet members",
+        "source": "El Economista",
+        "width": 1200,
+        "height": 600,
+        "format": "jpeg",
+        "bytes": 59009
+      }
+    ],
     "status": "unverified",
     "confidence": "medium",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only one source so far, the Rio Times (tier 3); no tier 1-2 outlet or second independent source yet.",
-    "lastUpdated": "2026-12-23T13:10:07Z"
+    "confidenceReason": "Only one source so far, El Economista (tier 3); the names of the ministers could not be read and no tier 1-2 outlet or second independent source has been added yet.",
+    "lastUpdated": "2026-12-23T22:40:54Z"
   }
 ]

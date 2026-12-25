@@ -8,9 +8,10 @@
     "contested": false,
     "delta": "+4pp vs. November 2026; highest of her term (28% disapprove)",
     "deltaDetail": {"value": 4, "direction": "up", "period": "30d"},
-    "deltaNote": "Alcanzó un pico de 85% en feb de 2025; cayó a 72% en mar de 2026; 54% en mar de 2026; 51% a fines de abril; bajó de 50% por primera vez a principios de julio en medio de preocupaciones por la inflación y el poder adquisitivo; rebotó a 57% el 6 de ago cuando la inflación general cayó a 3.12% (la más baja desde mayo de 2020) y Sheinbaum endureció sus críticas a ICE tras el asesinato de Lorenzo Salgado Araujo en Houston el 7 de julio. La divergencia entre encuestadoras se amplió más adelante en agosto: la medición de agosto de SRC la situó en 55.5% de aprobación / 44.5% de desaprobación — su nivel más bajo del año según la metodología de esa firma —, mientras que MetricsMx (26 ago) mostró 73.0% y la comparación internacional de CB GlobalData (ago) mostró 66.5%, la segunda más alta de América Latina.",
+    "deltaNote": "Tocó 85% en febrero de 2025 y bajó de 50% por primera vez a inicios de julio de 2026. Las encuestadoras difieren: en agosto tres de ellas iban de 55.5% a 73.0%.",
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/mexico/sheinbaum-alcanza-su-mayor-aprobacion-tras-alza-del-salario-minimo/"
   },
   {
     "id": "homicide-rate",
@@ -19,7 +20,7 @@
     "color": "amber",
     "source": "SNSP / INEGI; García Harfuch security balance, H1 2026 report; Sheinbaum Second Government Report, September 1, 2026",
     "contested": true,
-    "contestNote": "1S 2026 (ene–jun): 8,988 homicidios a nivel nacional, promedio diario de 49.7 — 30.1% menos que el mismo periodo de 2025. Solo junio promedió 45.4/día, el junio más bajo en 12 años y una caída de 48% desde sep de 2024. En su Segundo Informe de Gobierno del 1 de septiembre, Sheinbaum reiteró la caída de 51% en el promedio diario de homicidios desde el inicio de su mandato (también planteada como ~44 muertes menos por día), junto con una caída de 32% en delitos de alto impacto, 63,000 personas detenidas por delitos desde oct de 2024, 207 arrestos de objetivos prioritarios, 32,824 armas de fuego y 519 toneladas de droga aseguradas y 2,725 laboratorios clandestinos desmantelados. El 54% de los homicidios se concentra en 8 estados encabezados por Guanajuato, Baja California y Chihuahua; los homicidios bajaron en 29 de 32 estados (solo subieron en Oaxaca, Colima y Tlaxcala). El PAN y el PRI cuestionaron la narrativa general de seguridad en el informe del 1 de sep, citando las desapariciones continuas y el ataque con coche bomba del 30 de ago en Ojocaliente, Zacatecas (el 17.º ataque con artefactos explosivos contra fuerzas de seguridad en el estado en dos años). Los críticos señalan: las desapariciones siguen en aumento; el conflicto del cártel de Sinaloa continúa; analistas independientes advierten de posibles efectos de reclasificación.",
+    "contestNote": "Cifra oficial. Los críticos dicen que las desapariciones siguen en aumento y analistas independientes advierten que algunos homicidios pueden reclasificarse. El PAN y el PRI rechazan el balance de seguridad del gobierno.",
     "delta": "-51% in daily average homicides since Sept 2024 (~44 fewer deaths/day), per Sept 1 Second Government Report",
     "trend": "down",
     "lastUpdated": "2026-09-01T16:00:00Z"
@@ -73,7 +74,8 @@
     "delta": "+11% vs all-2024 ($36.87B)",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://expansion.mx/economia/2025/11/19/por-que-mexico-rompio-record-inversion-extranjera"
   },
   {
     "id": "banxico-rate",
@@ -101,7 +103,8 @@
       "value": 0.27,
       "direction": "up",
       "period": "vs Nov 26, 2026"
-    }
+    },
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=MXN"
   },
   {
     "id": "budget-deficit-2024",
@@ -110,7 +113,7 @@
     "color": "red",
     "source": "SHCP, 2024 fiscal year; 2027 Economic Package delivered to Congress, September 8, 2026",
     "contested": false,
-    "delta": "Record high; fell to 4.9% of GDP in 2025 (short of the original 3.9% target). The 2027 Economic Package Finance Secretary Édgar Amador delivered to the Chamber of Deputies on September 8 — presented by Sheinbaum at her September 9 mañanera along with a new Digital Economy Law to curb cash use — sets Public Sector Financial Requirements at 4.1% of GDP for 2026 and 3.9% for 2027 (1.358 trillion pesos, wider than the 3.5% previewed September 3), on 10.636 trillion pesos in net spending, 9.157 trillion pesos in revenue, and 1.5%–2.5% GDP growth forecast for 2027. Public debt is projected to reach 55.8% of GDP in 2027. Sheinbaum again pledged no new taxes and no cuts to investment, health, education or welfare spending.",
+    "delta": "Record high; fell to 4.9% of GDP in 2025 (short of the original 3.9% target). The 2027 Economic Package sets it at 4.1% of GDP for 2026 and 3.9% for 2027.",
     "deltaDetail": {
       "value": -0.2,
       "direction": "down",
@@ -118,7 +121,8 @@
     },
     "trend": "down",
     "lastUpdated": "2026-09-09T20:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://imco.org.mx/hacienda-en-la-mira-al-cierre-de-2024"
   },
   {
     "id": "unemployment-rate",
@@ -127,7 +131,7 @@
     "color": "green",
     "source": "Sheinbaum Second Government Report, September 1, 2026; INEGI",
     "contested": true,
-    "contestNote": "El informe de Sheinbaum del 1 de sep citó 2.7% de desempleo (el segundo más bajo entre los países de la OCDE) junto con ~60 millones de personas empleadas y 86,765 nuevos empleos formales netos (agosto frente a julio). Es ligeramente más que la cifra de 2.5% citada en la mañanera del 28 de mayo. Un informe de Infobae del 28 de abril señaló que analistas independientes han cuestionado antes el planteamiento de \"mínimo histórico\" del desempleo del gobierno frente a la propia serie subyacente del INEGI.",
+    "contestNote": "Cifra del informe de Sheinbaum del 1 de septiembre, algo más que el 2.5% de mayo. Analistas independientes han cuestionado el “mínimo histórico” del gobierno con la propia serie del INEGI.",
     "delta": "60M employed nationally per Sept 1 report; +86,765 formal jobs Aug vs. Jul 2026",
     "trend": "stable",
     "lastUpdated": "2026-09-01T16:00:00Z"
@@ -139,7 +143,7 @@
     "color": "amber",
     "source": "Pemex / Sheinbaum mañanera, May 14, 2026; Bloomberg",
     "contested": true,
-    "contestNote": "El gobierno gastó 137 mil millones de dólares en fondos públicos en Pemex desde 2019. El director saliente Rodríguez Padilla (oct 2024–may 2026) redujo la deuda financiera en ~23 mil millones a ~75 mil millones; la perspectiva crediticia mejoró por primera vez en una década. El nuevo director Carpio Fragoso (antes director de finanzas) fue confirmado el 15 de mayo. La AIE proyecta que México será importador neto de petróleo hacia 2030.",
+    "contestNote": "Deuda financiera, unos 23,000 millones de dólares menos bajo Víctor Rodríguez Padilla (octubre de 2024 a mayo de 2026). El gobierno ha gastado 137,000 millones de dólares públicos en Pemex desde 2019.",
     "delta": "~$23B reduction under Rodríguez Padilla's 1.5-year tenure",
     "trend": "down",
     "lastUpdated": "2026-05-15T14:22:00Z"
@@ -171,12 +175,13 @@
     "label": "Llegadas de turistas internacionales (1S 2026)",
     "value": "51.1M",
     "color": "green",
-    "source": "Sectur, H1 2026 tourism balance (presented at Sheinbaum mañanera, Aug 20, 2026)",
+    "source": "Excélsior, citing Sectur, Aug 2026",
     "contested": false,
     "delta": "+7.7% YoY vs H1 2025",
     "deltaNote": "Récord para el periodo ene-jun: 51.1 millones de visitantes internacionales (viajeros + turistas), incluidos 24.5 millones de turistas con pernocta (+4.6% interanual) y 6.6 millones de pasajeros de crucero (+15.2% interanual, ~575 M de dólares en gasto de cruceros). Impacto económico turístico total estimado en 18.78 mil millones de dólares en el periodo.",
     "trend": "up",
     "lastUpdated": "2026-08-20T15:30:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.excelsior.com.mx/nacional/mexico-consolida-turismo-mundial"
   }
 ]

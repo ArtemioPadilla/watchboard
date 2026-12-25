@@ -55,7 +55,7 @@
     "source": "Ministry of Defense Japan, FY2026 Budget",
     "contested": false,
     "delta": "~1.7% of GDP",
-    "deltaNote": "12.º máximo récord consecutivo; primer año que supera los 9 billones de yenes. El Ministerio solicitó otros 8.9 billones de yenes (~56 mil millones de dólares) para el año fiscal 2027, último del plan quinquenal de refuerzo de 43 billones de yenes; el 31 de agosto de 2026 detalló la solicitud centrada en una plataforma de mando con «orquestador de IA», misiles hipersónicos lanzados desde submarinos y drones de ataque de producción masiva, tras el libro blanco «Defense of Japan 2026» del 4 de agosto. Meta de 2.0% del PIB para el año fiscal 2027 según la Estrategia de Seguridad Nacional de 2022",
+    "deltaNote": "Duodécimo récord consecutivo y primer año por encima de ¥9 billones. El gobierno busca llegar a 2.0% del PIB en el ejercicio 2027, para el que el ministerio pidió otros ¥8.9 billones.",
     "trend": "up",
     "lastUpdated": "2026-08-31T00:00:00Z"
   },
@@ -88,13 +88,14 @@
     "label": "Balanza comercial (2024)",
     "value": "-¥5.5T",
     "color": "red",
-    "source": "Ministry of Finance Japan, 2024",
+    "source": "Nippon.com, Apr 2025",
     "contested": false,
     "delta": "Deficit",
     "deltaNote": "Cambio histórico respecto de su condición de país superavitario; las importaciones de energía y el yen débil son los factores clave",
     "trend": "down",
     "lastUpdated": "2026-04-26T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nippon.com/en/japan-data/h02370/"
   },
   {
     "id": "boj-policy-rate",
@@ -122,6 +123,7 @@
       "period": "vs Nov 26, 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=JPY"
   }
 ]

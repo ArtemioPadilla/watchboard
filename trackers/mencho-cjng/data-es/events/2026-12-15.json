@@ -2,10 +2,16 @@
   {
     "id": "la-rana-cjng-ringleader-trial-opened-jalisco-dec-2026",
     "year": "Dec 15, 2026",
-    "title": "Abren juicio contra 'La Rana', descrito como líder del CJNG en Jalisco",
-    "type": "political",
-    "detail": "La Jornada informó el 15 de diciembre de 2026 que se abrió un juicio contra 'La Rana', descrito como un cabecilla del CJNG en Jalisco.",
+    "title": "“La Rana”, presunto jefe de una célula del CJNG en Jalisco, es vinculado a proceso por delitos de armas",
+    "type": "legal.judicial",
+    "detail": "Un juez de control federal vinculó a proceso a Jonathan Alexis Ramírez García, alias “La Rana”, por delitos de la Ley Federal de Armas de Fuego y Explosivos, y le dictó prisión preventiva en el complejo penitenciario de Puente Grande. Había sido detenido en flagrancia durante cateos en casas de Ocotlán, Jalisco, donde las autoridades aseguraron armas, un dron, radios, una contadora de billetes y seis vehículos. El juez fijó tres meses para cerrar la investigación complementaria.",
     "sources": [
+      {
+        "name": "Tiempo.com.mx",
+        "tier": 3,
+        "url": "https://www.tiempo.com.mx/nacional/vincularon-a-proceso-a-la-rana-presunto-lider-de-celula-del-cjng/",
+        "pole": "western"
+      },
       {
         "name": "La Jornada",
         "tier": 2,
@@ -13,9 +19,9 @@
         "pole": "western"
       }
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only the outlet's feed summary was available; the article could not be read to confirm court, charges or date. The article itself could not be opened (HTTP 403), so the court, the charges, the person's full identity and the date of the hearing have not been checked beyond the outlet's feed summary.",
+    "confidenceReason": "The Tiempo.com.mx page was read (Dec 14 ruling); the La Jornada page could not be opened (HTTP 403), so it does not count as read.",
     "status": "unverified",
     "media": []
   }

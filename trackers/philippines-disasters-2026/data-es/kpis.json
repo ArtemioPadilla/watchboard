@@ -2,19 +2,12 @@
   {
     "id": "cascade-total-deaths",
     "label": "Muertes (sismo, tifón Bavi, tormentas de agosto)",
-    "value": "173+",
+    "value": "151+",
     "color": "red",
     "source": "PHIVOLCS / NDRRMC / OCD aggregate, Sept 10, 2026",
     "contested": true,
-    "contestNote": "Agrega tres balances distintos de NDRRMC/PHIVOLCS (106-107 por el terremoto, 23+ por Bavi, 44 por las tormentas de agosto-septiembre); la cifra de «5 desaparecidos» del balance nacional de la secuencia de tormentas (repartidos entre Quezon City, Manila, Batangas, Rizal y Pampanga) no incorpora de forma visible a las 2 personas aún desaparecidas del derrumbe del puente Agana del 29 de agosto en Tarlac, donde la Guardia Costera suspendió la búsqueda el 1 de septiembre por la fuerte corriente y la baja visibilidad; los conteos de los gobiernos locales en Sarangani y Lanao del Sur son en algunos casos más altos que los totales nacionales",
-    "delta": "+44 since Aug 9 storm tally began; toll rose from 43 to 44 between Sept 7 and Sept 10 as PAGASA said the habagat itself was beginning to weaken",
-    "deltaDetail": {
-      "value": 1,
-      "direction": "up",
-      "period": "since Sept 7"
-    },
-    "trend": "up",
-    "lastUpdated": "2026-09-10T06:00:00Z"
+    "contestNote": "Suma nuestra de tres cuentas oficiales: 81 muertos en el terremoto, 26 en el tifón Bavi y 44 en las tormentas de agosto y septiembre. Tras el terremoto seguían desaparecidas 31 personas.",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "eq-magnitude",
@@ -26,7 +19,8 @@
     "delta": "57km depth (USGS); 33km (PHIVOLCS)",
     "trend": "stable",
     "lastUpdated": "2026-08-20T12:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.phivolcs.dost.gov.ph/primer-on-the-08-june-2026-magnitude-mw-7-8-offshore-sarangani-earthquake/"
   },
   {
     "id": "aftershock-count",
@@ -42,45 +36,41 @@
   {
     "id": "homes-damaged-earthquake",
     "label": "Viviendas dañadas/destruidas (terremoto)",
-    "value": "138,563",
+    "value": "128,604",
     "color": "amber",
-    "source": "NDRRMC / OCHA, June-July 2026",
-    "contested": true,
-    "contestNote": "El balance regional de OCHA (121,307 a principios de julio) queda por debajo de la cifra acumulada de NDRRMC, que incluye daños confirmados después por las réplicas continuas (hasta más de 113,300 viviendas solo en Mindanao en agosto)",
-    "delta": "19,243 totally destroyed",
+    "source": "UNHCR Philippines, Sep 2026",
+    "contested": false,
+    "delta": "19,320 totally destroyed",
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.unhcr.org/ph/mindanao-earthquake"
   },
   {
     "id": "people-affected-aug-storms",
     "label": "Personas afectadas por la secuencia de tormentas/Habagat de agosto",
-    "value": "10.44 million+",
+    "value": "9.61 million",
     "color": "amber",
-    "source": "DSWD, Sept 13, 2026 (morning report)",
+    "source": "NDRRMC via Asian Disaster Reduction Center, Sep 17, 2026",
     "contested": false,
-    "delta": "10,442,307 people (2,981,477 families) across 6,923 barangays in 10 regions/CAR; evacuation-center population eased to 46,424 people (13,166 families) in 570 centers, down from 60,900/654 on Sept 10, as a further 76,540 displaced people stayed with relatives/friends; ₱2.54 billion in humanitarian assistance disbursed so far, ₱3.54 billion in relief resources still available",
-    "deltaDetail": {
-      "value": 42307,
-      "direction": "up",
-      "period": "since Sept 10"
-    },
-    "trend": "up",
-    "lastUpdated": "2026-09-13T18:05:12Z",
-    "static": true
+    "delta": "The welfare ministry (DSWD) gave 10.44 million on Sept 13",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.adrc.asia/view_disaster_en.php?Lang=en&Key=2853"
   },
   {
     "id": "eq-economic-loss",
-    "label": "Pérdida económica del terremoto",
-    "value": "₱71 billion",
+    "label": "Recursos marinos perdidos por el terremoto",
+    "value": "₱70 billion",
     "color": "red",
-    "source": "MindaNews, Jun 20, 2026 (marine damage, DENR); Daily Tribune, Jun 19, 2026 (infrastructure, NDRRMC)",
+    "source": "DENR via MindaNews, Jun 20, 2026",
     "contested": true,
-    "delta": "₱70B marine damage, provisional (environment office); ₱1.36B infrastructure (NDRRMC)",
+    "delta": "₱1.36B more in infrastructure (NDRRMC)",
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00Z",
+    "lastUpdated": "2026-12-24",
     "contestNote": "Las dos cifras tienen autores distintos. Los ₱70 mil millones en recursos marinos son una evaluación inicial en cinco barangayes costeros, dada por Cirilo Lagnason Jr., del departamento de medio ambiente (DENR); el consejo de desastres NDRRMC contó ₱1.36 mil millones, solo de infraestructura.",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://mindanews.com/top-stories/2026/06/coastal-uplift-in-sarangani-destroys-p70b-in-marine-resources/"
   },
   {
     "id": "gdp-growth-q2-2026",

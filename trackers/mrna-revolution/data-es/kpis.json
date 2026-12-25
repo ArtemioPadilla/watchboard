@@ -1,19 +1,5 @@
 [
   {
-    "id": "mrna-covid-doses-global",
-    "label": "Dosis de ARNm contra la COVID administradas",
-    "value": ">5 billion",
-    "color": "blue",
-    "source": "WHO/Our World in Data",
-    "contested": false,
-    "contestNote": "",
-    "delta": "+400M in 2023",
-    "deltaNote": "La demanda cae con fuerza desde el pico de 2022 a medida que la pandemia cede",
-    "trend": "down",
-    "lastUpdated": "2026-04-14T00:00:00.000Z",
-    "static": true
-  },
-  {
     "id": "countries-mrna-authorized",
     "label": "Países con autorización de vacunas de ARNm",
     "value": "140+",
@@ -42,14 +28,15 @@
     "label": "V940/ARNm-4157: menor riesgo de recaída o muerte (5 años)",
     "value": "49%",
     "color": "green",
-    "source": "Moderna/Merck KEYNOTE-942 Phase 2 5-Year Follow-Up (Jan 2026)",
+    "source": "Moderna/Merck KEYNOTE-942, via Targeted Oncology (Jan 20, 2026)",
     "contested": true,
-    "contestNote": "Datos de fase 2; la fase 3 INTerpath sigue reclutando. El resultado inicial de 2022 mostró una reducción de recurrencia de 44 %; el seguimiento a 5 años muestra una reducción de 49 % en la tasa de muerte frente a pembrolizumab solo",
+    "contestNote": "Datos de fase 2; la fase 3 INTerpath sigue reclutando. El resultado inicial de 2022 mostró una reducción de recurrencia de 44%; el seguimiento a 5 años muestra una reducción de 49% en la tasa de muerte frente a pembrolizumab solo",
     "delta": "+5pp vs. 2-year readout",
     "deltaNote": "Beneficio duradero confirmado a 5 años; resultados principales de la fase 3 esperados en 2026–2027",
     "trend": "up",
     "lastUpdated": "2026-04-21T14:30:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://targetedonc.com/view/rfs-benefit-sustained-at-5-years-for-intismeran-autogene-in-melanoma"
   },
   {
     "id": "approved-non-covid-mrna",
@@ -59,7 +46,7 @@
     "source": "FDA, MHLW Japan",
     "contested": false,
     "delta": "+1 on Aug 5, 2026",
-    "deltaNote": "Mresvia (VRS, EE. UU./UE), Kostaive (ARNsa contra COVID, Japón) y ahora mFLUSIVA (mRNA-1010, gripe estacional, EE. UU., 5 de ago. de 2026): la primera aprobación de una vacuna de ARNm contra la gripe",
+    "deltaNote": "Mresvia (VRS, EE. UU./UE), Kostaive (ARNsa contra COVID, Japón) y ahora mFLUSIVA (mRNA-1010, gripe estacional, EE. UU., 5 de agosto de 2026): la primera aprobación de una vacuna de ARNm contra la gripe",
     "trend": "up",
     "lastUpdated": "2026-08-05T00:00:00.000Z"
   },
@@ -70,7 +57,7 @@
     "color": "amber",
     "source": "FDA, NCBI GenBank submission records",
     "contested": false,
-    "contestNote": "Genoma del SARS-CoV-2 publicado el 10 de ene. de 2020; EUA de BNT162b2 el 11 de dic. de 2020",
+    "contestNote": "De la publicación del genoma del SARS-CoV-2 (11 de enero de 2020) a la autorización de emergencia de BNT162b2 (11 de diciembre de 2020).",
     "delta": "Record: fastest vaccine in history",
     "trend": "stable",
     "lastUpdated": "2026-04-14T00:00:00.000Z",
@@ -91,14 +78,14 @@
   {
     "id": "peak-mrna-market-2022",
     "label": "Ingresos anuales máximos de vacunas de ARNm (2022)",
-    "value": "$58B+",
+    "value": "$56.2B",
     "color": "amber",
     "source": "Moderna & BioNTech annual reports 2022",
     "contested": false,
-    "contestNote": "Incluye ingresos de Moderna (18.4 mil millones de dólares) + Comirnaty de BioNTech/Pfizer (37.8 mil millones); máximo total del mercado",
+    "contestNote": "Comirnaty de Pfizer ($37.8B) más la vacuna de Moderna ($18.4B), de los informes anuales de las empresas.",
     "delta": "−60% by 2024 as COVID demand normalizes",
     "trend": "down",
-    "lastUpdated": "2026-04-14T00:00:00.000Z",
+    "lastUpdated": "2026-12-24",
     "static": true
   },
   {
@@ -108,7 +95,7 @@
     "color": "green",
     "source": "NCI / CNN Health (AACR 2026, Apr 20)",
     "contested": false,
-    "contestNote": "Revierte en parte los recortes de 2025: recorte propuesto de 40 % al presupuesto del NCI, cancelación del contrato de BARDA de 590 millones de dólares para gripe pandémica, 22 contratos de ARNm terminados",
+    "contestNote": "Revierte en parte los recortes de 2025: recorte propuesto de 40% al presupuesto del NCI, cancelación del contrato de BARDA de 590 millones de dólares para gripe pandémica, 22 contratos de ARNm terminados",
     "delta": "Partial reversal of 2025 cuts",
     "deltaNote": "Abarca vacunas personalizadas de neoantígenos, enfoques de antígenos compartidos y estrategias de inmunoterapia combinada",
     "trend": "up",
@@ -120,27 +107,29 @@
     "label": "Tasa de respuesta de pumitamig con quimioterapia, cáncer de pulmón (fase 2)",
     "value": "57–68%",
     "color": "green",
-    "source": "BioNTech/BMS ASCO 2026 presentation (abstract #8513), May 30 2026; BioNTech Q2 2026 corporate update, Aug 4 2026",
+    "source": "OncLive, ROSETTA Lung-02 (Jun 2026)",
     "contested": true,
-    "contestNote": "Datos intermedios de 40 pacientes evaluables para respuesta (corte del 13 de abril de 2026); TRO de 57.1 % en CPNM no escamoso, 68.4 % en CPNM escamoso, tasa de control de la enfermedad de 100 %. Muestra intermedia pequeña; sigue en curso la comparación aleatorizada de fase 2/3. La actualización del 2T de BioNTech del 4 de ago. de 2026 reportó además una TRO confirmada de 47.6 % en pacientes de CPNM de 1L con PD-L1 negativo, lo que muestra actividad sólida en todos los niveles de expresión de PD-L1.",
+    "contestNote": "Datos intermedios de 40 pacientes evaluables para respuesta (corte del 13 de abril de 2026); TRO de 57.1% en CPNM no escamoso, 68.4% en CPNM escamoso, tasa de control de la enfermedad de 100%. Muestra intermedia pequeña; sigue en curso la comparación aleatorizada de fase 2/3. La actualización del 2T de BioNTech del 4 de agosto de 2026 reportó además una TRO confirmada de 47.6% en pacientes de CPNM de 1L con PD-L1 negativo, lo que muestra actividad sólida en todos los niveles de expresión de PD-L1.",
     "delta": "PD-L1-negative subgroup data added (Q2 2026 update)",
     "deltaNote": "Pumitamig (BNT327) es un biespecífico PD-L1×VEGF-A, no una vacuna de ARNm en sentido estricto, pero es una pieza central de la cartera combinada de ARNm/inmuno-oncología de BioNTech; ahora es objeto de cuatro programas de registro en cáncer de pulmón",
     "trend": "up",
     "lastUpdated": "2026-08-04T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.onclive.com/view/pumitamig-plus-chemo-demonstrates-encouraging-efficacy-in-frontline-nsclc"
   },
   {
     "id": "bnt116-nsclc-orr-2026",
     "label": "Tasa de respuesta de la vacuna BNT116 contra el cáncer de pulmón (fase 1)",
     "value": "45%",
     "color": "green",
-    "source": "BioNTech Q1 2026 Corporate Update; LuCa-MERIT-1 trial",
+    "source": "AACR 2025, abstract CT013 (9 of 20 patients)",
     "contested": true,
-    "contestNote": "Datos de fase 1 de 20 pacientes; muestra pequeña; se requiere fase 2/3 para confirmar. Tasa de control de la enfermedad: 80 %. La combinación con el anti-PD-1 cemiplimab dificulta atribuir el beneficio exclusivamente al componente de vacuna de ARNm.",
+    "contestNote": "Datos de fase 1 de 20 pacientes; muestra pequeña; se requiere fase 2/3 para confirmar. Tasa de control de la enfermedad: 80%. La combinación con el anti-PD-1 cemiplimab dificulta atribuir el beneficio exclusivamente al componente de vacuna de ARNm.",
     "delta": "First shared-antigen mRNA vaccine to show tumor shrinkage in lung cancer",
-    "deltaNote": "BNT116 se dirige a seis antígenos asociados a tumores (CLDN6, KK-LC1, MAGE-A3, MAGE-A4, MAGE-C1, PRAME); activa en CPNM, donde los inhibidores de puntos de control estándar solos logran una TRO de ~20-30 %",
+    "deltaNote": "BNT116 se dirige a seis antígenos asociados a tumores (CLDN6, KK-LC1, MAGE-A3, MAGE-A4, MAGE-C1, PRAME); activa en CPNM, donde los inhibidores de puntos de control estándar solos logran una TRO de ~20-30%",
     "trend": "up",
     "lastUpdated": "2026-05-08T09:45:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://aacrjournals.org/cancerres/article/85/8_Supplement_2/CT013/761601/Abstract-CT013-Phase-I-trial-evaluating-BNT116-a"
   }
 ]

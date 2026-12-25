@@ -4,22 +4,24 @@
     "label": "Años de gobierno del PRI concluidos",
     "value": "71 years",
     "color": "blue",
-    "source": "IFE Official Results, July 2, 2000",
+    "source": "AP via Deseret News, Jul 2000",
     "contested": false,
     "delta": "First democratic transition",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.deseret.com/2000/7/3/19516234/voters-end-71-years-of-pri-rule-in-mexico/"
   },
   {
     "id": "fox-election-margin",
     "label": "Margen de victoria de Fox (2000)",
-    "value": "42.52% vs 36.11%",
+    "value": "42.52% vs 36.10%",
     "color": "blue",
-    "source": "IFE (Instituto Federal Electoral), July 2000",
+    "source": "Georgetown PDBA, IFE results 2000",
     "contested": false,
-    "delta": "+6.41 pts over PRI",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "delta": "+6.42 pts over PRI",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://pdba.georgetown.edu/Elecdata/Mexico/fed2000.html"
   },
   {
     "id": "inflation-reduction",
@@ -32,7 +34,8 @@
     "trend": "down",
     "deltaNote": "Se llevó por debajo de 4% por primera vez en décadas",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=MX"
   },
   {
     "id": "gdp-growth-avg",
@@ -45,7 +48,8 @@
     "deltaNote": "Recesión de 2001–2002 causada por la desaceleración de EE. UU. y el 11-S",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=MX"
   },
   {
     "id": "remittances-2006",
@@ -58,7 +62,8 @@
     "trend": "up",
     "deltaNote": "Se triplicaron durante la presidencia de Fox; segunda mayor fuente de divisas",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT?locations=MX"
   },
   {
     "id": "poverty-reduction",
@@ -71,42 +76,45 @@
     "delta": "-9.2 pts",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/SI.POV.LMIC?locations=MX"
   },
   {
     "id": "oportunidades-families",
     "label": "Beneficiarios del programa Oportunidades",
     "value": "~5 million families",
     "color": "blue",
-    "source": "SEDESOL (Secretaría de Desarrollo Social)",
+    "source": "INSP evaluation, 2006",
     "contested": false,
     "delta": "Up from ~2.5m under Zedillo",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.insp.mx/images/stories/Produccion/pdf/EVEXIMPO/oport06-tI-salyeduc.pdf"
   },
   {
     "id": "election-2006-margin",
     "label": "Margen de la elección de 2006 (Calderón–AMLO)",
     "value": "0.58%",
     "color": "red",
-    "source": "IFE / TRIFE Official Results",
+    "source": "El Cotidiano (UAM), 2007",
     "contested": true,
     "contestNote": "AMLO se negó a aceptar el resultado; el TRIFE validó la elección, pero reconoció las declaraciones públicas irregulares de Fox y los anuncios de campaña ilegales de la comunidad empresarial",
     "delta": "~243,000 votes out of 41 million",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://biblat.unam.mx/hevila/ElCotidiano/2007/no145/1.pdf"
   },
   {
     "id": "seguro-popular-enrolled",
     "label": "Afiliados al Seguro Popular (2006)",
-    "value": "~5 million families",
+    "value": "4.6 million families",
     "color": "blue",
-    "source": "Secretaría de Salud / World Health Organization",
+    "source": "CEFP, Chamber of Deputies, 2007",
     "contested": false,
     "delta": "New program (launched 2003–2004)",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
+    "lastUpdated": "2026-12-25",
     "static": true
   },
   {
@@ -118,6 +126,7 @@
     "contested": false,
     "deltaNote": "Incluye la adquisición de Banamex por Citigroup por 12.5 mil millones de dólares",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=MX"
   }
 ]

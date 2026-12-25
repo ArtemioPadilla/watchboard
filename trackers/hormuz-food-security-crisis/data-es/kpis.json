@@ -7,7 +7,8 @@
     "source": "U.S. Energy Information Administration, 2026-12-22",
     "contested": false,
     "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
   },
   {
     "id": "saudi_crude_export_decline",
@@ -40,10 +41,11 @@
     "color": "red",
     "source": "US EIA weekly diesel price (FRED), Dec 21, 2026",
     "contested": false,
-    "delta": "Down 27.1 cents in a week, seventh straight weekly decline, lowest since the week of Jul 20; crossed $6 in September",
+    "delta": "Down 22.9 cents in a week, eighth straight weekly fall",
     "deltaDetail": {"value":-0.91,"direction":"down","period":"vs Nov 23, 2026"},
     "trend": "down",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.eia.gov/petroleum/gasdiesel/"
   },
   {
     "id": "us_gasoline_price",
@@ -54,7 +56,8 @@
     "contested": false,
     "lastUpdated": "2026-12-24",
     "deltaDetail": {"value":-0.32,"direction":"down","period":"vs Nov 23, 2026"},
-    "trend": "down"
+    "trend": "down",
+    "sourceUrl": "https://www.eia.gov/petroleum/gasdiesel/"
   },
   {
     "id": "fao_food_price_index",
@@ -70,14 +73,15 @@
       "period": "since Oct 2026"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-19",
+    "sourceUrl": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/"
   },
   {
     "id": "hormuz_daily_transits",
     "label": "Exportaciones de petróleo por Ormuz frente a antes de la guerra",
     "value": "~80%",
     "color": "amber",
-    "source": "Reuters (Sep 29, 2026)",
+    "source": "Kpler via Business Today (Oct 5, 2026)",
     "contested": true,
     "contestNote": "El CENTCOM informa de más de mil millones de barriles acumulados bajo protección de paso; el seguimiento independiente sitúa los tránsitos diarios en 10-17 buques grandes por día frente a la referencia previa a la guerra de ~125 por día, lo que implica que los volúmenes podrían reflejar cargamentos individuales más ligeros o mejor programación, y no una recuperación completa del conteo de tránsitos",
     "delta": "Exports recovered to ~80% of prewar levels by Sep 29, up from ~72% reported Sep 28; Iran's blockade capability assessed as weakening under sustained US Navy passage-protection operations",
@@ -88,7 +92,8 @@
     },
     "deltaNote": "La hoja de ruta de siete días de Irán condicionó cualquier reapertura a que EE. UU. levante su bloqueo naval; funcionarios estadounidenses describen a Irán como “exhausto” por la campaña de interdicción en curso",
     "trend": "up",
-    "lastUpdated": "2026-09-29T02:55:24Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.businesstoday.in/world/story/oil-exports-via-hormuz-rebound-to-80-of-pre-war-levels-but-iran-is-losing-its-lifeline-heres-how-559417-2026-10-05"
   },
   {
     "id": "war_risk_insurance",
@@ -117,7 +122,8 @@
     "contestNote": "El Banco Mundial advierte que el crecimiento podría caer a 1.3% en un escenario adverso de choque energético; la referencia del propio FMI es más optimista, 3.1%",
     "delta": "-0.1pt vs January",
     "trend": "down",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-19",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2026/06/11/global-economic-prospects-june-2026-press-release"
   },
   {
     "id": "acute_hunger_risk",

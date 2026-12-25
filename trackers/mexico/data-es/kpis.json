@@ -16,7 +16,7 @@
     "label": "Tasa de política de Banxico",
     "value": "6.25%",
     "color": "blue",
-    "source": "Banco de México target rate (BIS policy-rate series), 2026-12-15",
+    "source": "Banco de México via La Crónica, Dec 17, 2026",
     "contested": false,
     "delta": "−25 bp (Nov 5, 2026)",
     "trend": "down",
@@ -25,7 +25,8 @@
       "value": -0.25,
       "direction": "down",
       "period": "since Aug 6, 2026"
-    }
+    },
+    "sourceUrl": "https://www.cronica.com.mx/nacional/2026/12/17/banxico-mantiene-la-tasa-de-interes-en-625-en-su-ultima-decision-del-ano/"
   },
   {
     "id": "peso-usd-rate",
@@ -40,7 +41,8 @@
       "value": 0.27,
       "direction": "up",
       "period": "vs Nov 26, 2026"
-    }
+    },
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=MXN"
   },
   {
     "id": "mexico-homicide-decline",
@@ -63,7 +65,7 @@
     "color": "red",
     "source": "RNPDNO / OHCHR — April 2026",
     "contested": true,
-    "contestNote": "Cifra del registro gubernamental; el total real probablemente es mayor por subregistro y reclasificación. El Comité de la ONU encontró «indicios bien fundados» de crímenes de lesa humanidad. Una revisión gubernamental del registro de marzo de 2026 halló que 40,308 registros (31%) mostraban actividad en otras bases de datos del gobierno (declaraciones de impuestos, actas de nacimiento), lo que sugiere que esas personas podrían estar vivas y ser localizables, mientras que unos 46,000 registros (36%) carecen de la información básica de identificación necesaria para buscarlas, lo que subraya lo poco fiable que es la cifra bruta en cualquiera de los dos sentidos.",
+    "contestNote": "Registro del gobierno. El total real probablemente es mayor por los casos no denunciados, pero una revisión de marzo de 2026 halló que 31% de los registros tenía actividad en otras bases de datos, así que esas personas podrían estar vivas, y que a 36% le faltan los datos necesarios para buscarlas.",
     "delta": "+4,500 clandestine graves found",
     "deltaNote": "Más de 4,500 fosas clandestinas con más de 6,200 cuerpos y más de 4,600 conjuntos de restos descubiertos desde 2006.",
     "trend": "up",
@@ -76,7 +78,7 @@
     "color": "amber",
     "source": "SEDENA / InSight Crime — Feb 22, 2026",
     "contested": false,
-    "deltaNote": "La crisis de sucesión del CJNG sigue sin resolverse siete meses después. El gabinete federal de seguridad continúa reportando decomisos periódicos de armas, desmantelamientos de laboratorios y detenciones de prófugos vinculados con las secuelas en Jalisco, Michoacán, Colima, Nayarit y Sinaloa, donde Sheinbaum anunció el 20 de sep. que los secretarios del gabinete federal rotarán visitas semanales a Culiacán para atender las secuelas en seguridad, agricultura y turismo, y se comprometió a que el despliegue del Ejército, la Marina y la Guardia Nacional se mantenga el tiempo necesario. En su Segundo Informe de Gobierno del 1 de septiembre, Sheinbaum afirmó una baja de 51% en los homicidios dolosos a nivel nacional desde que asumió el cargo (oct. de 2024), aunque analistas independientes y la prensa local de estados de alto conflicto dudan de que las cifras oficiales capten por completo una violencia que ahora responde más a desapariciones y extorsión que a homicidios masivos.",
+    "deltaNote": "La crisis de sucesión del cártel sigue sin resolverse.",
     "trend": "up",
     "lastUpdated": "2026-09-22T00:00:00.000Z",
     "dayCounter": {
@@ -95,7 +97,8 @@
     "deltaNote": "20,000 militares + 55,000 policías + 2,500 vehículos + 24 aeronaves en Guadalajara, Ciudad de México y Monterrey para el Mundial coorganizado por México, que concluyó con la final del 19–20 de julio. La participación de México terminó en los octavos de final (5 de julio, derrota ante Inglaterra). Se mantuvieron detectores de metales en los principales sitios arqueológicos tras el ataque en Teotihuacan.",
     "trend": "stable",
     "lastUpdated": "2026-08-10T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/sports/2026/4/22/world-cup-host-mexico-pledges-security-at-tourist-sites-after-shooting"
   },
   {
     "id": "mexico-us-trade-surplus",
@@ -105,7 +108,7 @@
     "source": "US Bureau of Economic Analysis, annual 2025",
     "contested": false,
     "delta": "the highest on record",
-    "deltaNote": "El superávit récord de México con Estados Unidos en 2025 sigue alimentando la tensión por la renegociación del T-MEC. A agosto de 2026: arancel de 25% a los bienes y autos que no cumplen el T-MEC, 50% al acero, el aluminio y el cobre, y un nuevo arancel de 10% de la Sección 301 (desde el 24 de julio) a los bienes fuera del tratado, por fallas contra el trabajo forzado. Se calcula que entre 84 y 89% del comercio sigue entrando sin arancel. El T-MEC no se prorrogó en la revisión del 1 de julio de 2026, así que se revisa cada año y vence en 2036. México y Estados Unidos tuvieron tres rondas de conversaciones, la última en julio; la cuarta, prevista para septiembre, se aplazó y al 9 de diciembre no se había celebrado.",
+    "deltaNote": "Se calcula que 84–89% del comercio entra a EE. UU. sin arancel gracias al T-MEC. Los bienes fuera del tratado pagan 25%, y el acero, el aluminio y el cobre, 50%.",
     "trend": "up",
     "lastUpdated": "2026-12-24",
     "static": true,
@@ -126,15 +129,16 @@
   {
     "id": "mexico-population-2024",
     "label": "Población (2024)",
-    "value": "130.2 million",
+    "value": "130.9 million",
     "color": "blue",
-    "source": "INEGI / CONAPO — 2024 projections",
+    "source": "World Bank, 2024",
     "contested": false,
     "delta": "#10 in world by population",
     "deltaNote": "México pasó de 25 millones (1950) a 130 millones (2024): se quintuplicó en 74 años. Población urbana de 81%; edad mediana de 29 años. Diáspora mexicana en EE. UU.: 36 millones de mexicoamericanos, 11 millones de residentes en EE. UU. nacidos en México.",
     "trend": "up",
-    "lastUpdated": "2026-04-24T12:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=MX"
   },
   {
     "id": "mexico-impunity-rate",
@@ -143,7 +147,7 @@
     "color": "red",
     "source": "CIDAC / Impunity Studies Index — Mexico (2023)",
     "contested": true,
-    "contestNote": "El 97% de los delitos en México no termina en condena. Solo el 3% de los delitos lleva a alguna sentencia. México ocupa el lugar 60 de 69 países en el Índice Global de Impunidad. La impunidad es el factor estructural que habilita al crimen organizado.",
+    "contestNote": "El 97% de los delitos en México no termina en condena. México ocupa el lugar 60 de 69 países en el Índice Global de Impunidad.",
     "delta": "Only 1 in 33 crimes result in a conviction",
     "deltaNote": "El INEGI registró 29,488 homicidios en 2025 y la secretaría de seguridad 23,612; menos de 1,500 terminan en condena cada año.",
     "trend": "up",

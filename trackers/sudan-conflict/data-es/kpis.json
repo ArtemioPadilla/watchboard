@@ -6,7 +6,7 @@
     "color": "red",
     "source": "US Special Envoy / UN estimates",
     "contested": true,
-    "contestNote": "Las estimaciones van de 27,000 (conteo directo de la ONU) a 400,000 (estimación del enviado de EE. UU.); el 90% de las muertes en Jartum no se registra. Un informe de la Misión de Investigación del Consejo de Derechos Humanos de la ONU (3 sep 2026) documentó por separado al menos 59,000 muertes por el conflicto como estimación mínima corroborada, junto con pruebas de redes transnacionales que alimentan la guerra.",
+    "contestNote": "Las estimaciones van de más de 40,000 (ONU) a 400,000 (estimación del enviado de EE. UU.); el 90% de las muertes en Jartum no se registra. Un informe de la Misión de Investigación del Consejo de Derechos Humanos de la ONU (3 sep 2026) documentó por separado al menos 59,000 muertes por el conflicto como estimación mínima corroborada, junto con pruebas de redes transnacionales que alimentan la guerra.",
     "trend": "up",
     "lastUpdated": "2026-09-03T00:00:00.000Z"
   },
@@ -54,7 +54,8 @@
     "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
     "contestNote": "Personas en la Fase 5 de la CIF (catástrofe) en el análisis de mayo de 2026, el último publicado para todo el país.",
-    "lastUpdated": "2026-12-24T16:20:00Z"
+    "lastUpdated": "2026-12-24T16:20:00Z",
+    "sourceUrl": "https://www.wfp.org/news/joint-news-release-wfpfaounicef-risk-famine-persists-nearly-195-million-people-face-acute-food"
   },
   {
     "id": "children-displaced",
@@ -107,7 +108,7 @@
     "color": "blue",
     "source": "UNHCR Geneva briefing, Sept 25, 2026",
     "contested": false,
-    "contestNote": "Principalmente en Chad, Egipto, Sudán del Sur y Etiopía. ACNUR dijo el 25 de sep de 2026 que casi 1 millón de refugiados han cruzado solo a Chad desde abril de 2023, con más de 55,000 llegados en 2026 y cruces diarios en Adre/Tine de ~400 por día — unas 20 veces el ritmo de los meses anteriores. Solo ~18-20% del llamamiento regional de refugiados de 1.6 mil millones de dólares está financiado.",
+    "contestNote": "Principalmente en Chad, Egipto, Sudán del Sur y Etiopía. ACNUR dijo el 25 de septiembre de 2026 que casi 1 millón de refugiados han cruzado solo a Chad desde abril de 2023, con más de 55,000 llegados en 2026 y cruces diarios en Adre/Tine de ~400 por día — unas 20 veces el ritmo de los meses anteriores. Solo ~18-20% del llamamiento regional de refugiados de 1.6 mil millones de dólares está financiado.",
     "trend": "up",
     "deltaDetail": {
       "value": 1000000,
@@ -134,19 +135,19 @@
     "color": "red",
     "source": "MSF Darfur (Jan 2024–Nov 2025) / UN FFM 2024",
     "contested": true,
-    "contestNote": "MSF atendió a 3,396 sobrevivientes (97% mujeres y niñas) solo en Darfur de ene 2024 a nov 2025 — \"solo una fracción de la verdadera magnitud\". Combatientes de las RSF identificados de forma constante como perpetradores.",
+    "contestNote": "MSF atendió a 3,396 sobrevivientes (97% mujeres y niñas) solo en Darfur de ene 2024 a nov 2025 — “solo una fracción de la verdadera magnitud”. Combatientes de las RSF identificados de forma constante como perpetradores.",
     "trend": "up",
     "lastUpdated": "2026-03-31T12:00:00.000Z"
   },
   {
     "id": "aid-workers-killed",
     "label": "Trabajadores humanitarios muertos",
-    "value": "22+",
+    "value": "139",
     "color": "amber",
-    "source": "UN OCHA / Aid Worker Security Database",
+    "source": "Aid Worker Security Database via EUAA (Oct 2026)",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.euaa.europa.eu/coi/24-humanitarian-and-health-personnel/242-situation-aid-workers"
   },
   {
     "id": "civilian-drone-deaths-q1-2026",
@@ -155,7 +156,7 @@
     "color": "red",
     "source": "OHCHR / UN Human Rights Chief Türk, May 11, 2026",
     "contested": false,
-    "contestNote": "Al menos 880 civiles muertos y más de 770 heridos en ataques con drones de enero a abril de 2026, según la declaración de alerta máxima de la OHCHR del 11 de mayo. Los ataques con drones causaron más del 80% de todas las muertes civiles relacionadas con el conflicto. Mercados atacados más de 28 veces, instalaciones de salud más de 12 veces. Türk pidió a todas las partes y a los Estados que suministran drones detener las transferencias y los ataques. El Tratado de Yeda (20 de mayo) compromete a ambas partes a proteger a los civiles, pero ambos bandos siguen con operaciones de drones.",
+    "contestNote": "Cuenta de la oficina de derechos humanos de la ONU, publicada el 11 de mayo; hubo además más de 770 heridos. Los drones causaron más de 80% de las muertes de civiles por el conflicto.",
     "trend": "up",
     "lastUpdated": "2026-05-21T14:25:00.000Z",
     "static": true,
@@ -168,8 +169,9 @@
     "color": "red",
     "source": "FAO/WFP Hunger Hotspots, 27 Nov 2026",
     "contested": false,
-    "contestNote": "En Darfur del Norte y Kordofán del Sur, en el peor caso que las agencias consideran posible. El análisis de mayo de 2026 no clasificó ninguna zona en hambruna. En el anterior, a fines de 2025, se había confirmado en El Fasher y Kadugli. En dos campamentos de desplazados de Darfur del Sur la desnutrición aguda ya supera el umbral de hambruna.",
-    "lastUpdated": "2026-12-24T16:20:00Z"
+    "contestNote": "En Darfur del Norte y Kordofán del Sur, en el peor caso que las agencias consideran posible. El análisis de mayo de 2026 no clasificó ninguna zona en hambruna; el anterior, de fines de 2025, la había confirmado en El Fasher y Kadugli.",
+    "lastUpdated": "2026-12-24T16:20:00Z",
+    "sourceUrl": "https://aljazeera.com/news/2026/11/27/famine-expect-to-rise-due-to-global-conflict-el-nino-warns-un"
   },
   {
     "id": "missing-persons",
@@ -181,17 +183,5 @@
     "contestNote": "Más de 9,000 de los más de 11,000 casos activos de desaparecidos abiertos desde abril de 2023, un aumento de aproximadamente 40% en el último año. El CICR resolvió 613 casos en el 1S 2026 y ayudó a reunirse a más de 38,500 familias. Los reportes indican que más de 20,000 cuerpos fueron recuperados y enterrados en Jartum sin registros formales.",
     "trend": "up",
     "lastUpdated": "2026-09-07T15:00:00.000Z"
-  },
-  {
-    "id": "cholera-khartoum-may2026",
-    "label": "Casos de cólera (Jartum, mayo 2026)",
-    "value": "2,500+ (3 weeks)",
-    "color": "amber",
-    "source": "MSF / Khartoum Ministry of Health May 2026",
-    "contested": false,
-    "contestNote": "MSF reportó 2,500 casos de cólera en Jartum en tres semanas; el Ministerio de Salud de Jartum registró 633 casos y 24 muertes solo el 23 de mayo. Más de 1 millón de niños en riesgo. Causado por la destrucción casi total de la infraestructura de agua y saneamiento de Jartum (80% de las instalaciones dañadas), sistemas de alcantarillado colapsados y retornos masivos de desplazados. Refleja un colapso más amplio de la salud pública: 37% de los centros de salud de Sudán no funcionan.",
-    "trend": "up",
-    "lastUpdated": "2026-05-27T14:37:22.000Z",
-    "static": true
   }
 ]

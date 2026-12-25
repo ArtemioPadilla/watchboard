@@ -2,14 +2,15 @@
   {
     "id": "gang-territory-pct",
     "label": "Capital controlada por pandillas",
-    "value": "~75–90%",
+    "value": "~70%",
     "color": "red",
-    "source": "UN BINUH / OHCHR Mar 2026 (90%); PM Fils-Aimé May 1, 2026 (75%)",
+    "source": "AP estimate via Latin Times, Dec 2026",
     "contested": true,
-    "contestNote": "El primer ministro Fils-Aimé afirmó 75% el 1 de mayo de 2026 (CNN/Amanpour) — la primera afirmación del gobierno de un retroceso territorial desde 2021. La estimación independiente de la BINUH de la ONU sigue en ~90% a marzo de 2026. La discrepancia puede reflejar metodologías distintas o el encuadre político de los primeros avances de las operaciones conjuntas de la FSG.",
-    "trend": "up",
-    "deltaNote": "Sube desde ~60% en 2021; 26 pandillas activas en el área de la capital. El primer ministro afirma que las primeras operaciones conjuntas de la FSG han hecho retroceder a las pandillas a ~75% a mayo de 2026 — pendiente la verificación de la ONU.",
-    "lastUpdated": "2026-12-12"
+    "contestNote": "AP calculó cerca de 70% a principios de diciembre de 2026, tras el avance de las fuerzas de seguridad. La última estimación de la ONU, cerca de 90%, se publicó en marzo de 2026.",
+    "trend": "down",
+    "deltaNote": "Baja desde cerca de 90% según la ONU en marzo de 2026; en 2021 era cerca de 60%.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.latintimes.com/haiti-army-retakes-port-au-prince-prison-hospital-reopens-602312"
   },
   {
     "id": "idp-count",
@@ -20,19 +21,21 @@
     "contested": false,
     "trend": "up",
     "delta": "+40%+",
-    "deltaNote": "La OIM confirmó un récord de 1.5 millones de desplazados al 5–6 de junio de 2026 — más de la mitad mujeres y niñas (ONU Noticias / jefe de misión de la OIM Gregoire Goodstein). El área metropolitana de Puerto Príncipe superó por primera vez los 300,000 desplazados internos. Más de 18,000 nuevos desplazados en mayo solo por la violencia de pandillas en Cité Soleil; más de 5,000 desplazados en Sud-Est (antes un refugio), lo que muestra la expansión geográfica. Desde enero de 2026, más de 110,000 haitianos devueltos por la fuerza desde el extranjero. El inicio de la temporada de huracanes (junio de 2026) supone un riesgo catastrófico adicional para los refugios temporales. El ETT-95 de la OIM (29 may – 1 jun) confirmó más de 1,100 desplazados de Petite Rivière de Bayonnais (Artibonite). La fuerza de avanzada de la FSG (~800) no tiene cobertura fuera del centro de Puerto Príncipe, lo que significa que prácticamente todos los sitios de desplazados carecen de presencia de seguridad internacional.",
-    "lastUpdated": "2026-12-24"
+    "deltaNote": "Cifra de la OIM; más de la mitad son mujeres y niñas. Puerto Príncipe pasó por primera vez de 300,000 desplazados en junio de 2026.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
   },
   {
     "id": "food-insecurity",
     "label": "Necesitan asistencia humanitaria",
     "value": "6.4M",
     "color": "red",
-    "source": "WFP / OCHA, Apr 2026; IPC May 2026 projects 5.91M in IPC Phase 3+",
+    "source": "UN News, Sep 2026",
     "contested": false,
     "trend": "up",
     "deltaNote": "Más de la mitad de la población; ~2 M en Emergencia (Fase 4); 600 mil en Fase 5 de la CIF (catástrofe/hambruna). Se proyecta que la temporada de escasez de mayo–agosto sea la peor.",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
   },
   {
     "id": "killed-2025",
@@ -41,17 +44,18 @@
     "color": "red",
     "source": "UN Human Rights Office via Jamaica Gleaner, Nov 17, 2026 (Jan 1–Oct 31)",
     "contested": true,
-    "contestNote": "Los conteos difieren según la fecha de corte y el organismo (OHCHR 4,595 al 31 de oct; cifras trimestrales anteriores de la BINUH).",
+    "contestNote": "Los conteos difieren según la fecha de corte y el organismo (OHCHR 4,595 al 31 de octubre; cifras trimestrales anteriores de la BINUH).",
     "trend": "up",
     "delta": "+2,285 since Jun 4",
-    "deltaNote": "La OHCHR cuenta 4,595 muertos del 1 de ene al 31 de oct de 2026, frente a más de 2,310 al 4 de jun; la BINUH contó 1,167 muertos en el 3T (jul–sep).",
+    "deltaNote": "La OHCHR cuenta 4,595 muertos del 1 de enero al 31 de octubre de 2026, frente a más de 2,310 al 4 de junio; la BINUH contó 1,167 muertos en el 3T (jul–sep).",
     "lastUpdated": "2026-12-12",
     "deltaDetail": {
       "value": 2285,
       "direction": "up",
       "period": "since Jun 4"
     },
-    "static": true
+    "static": true,
+    "sourceUrl": "https://news.un.org/en/story/2026/11/1168823"
   },
   {
     "id": "gsf-personnel-deployed",
@@ -67,7 +71,7 @@
       "direction": "up",
       "period": "since Sep 1"
     },
-    "deltaNote": "El discurso del primer ministro Fils-Aimé del 24 de septiembre de 2026 ante una reunión especial de la ONU sobre la seguridad y las elecciones de Haití situó el componente militar de la FSG en 1,083 efectivos desplegados frente al tope autorizado de 5,500 — cerca de 20%, aún lejos de la fuerza necesaria para asegurar el país antes de las elecciones de diciembre. Sube desde ~800 el 1 de jun y ~1,000 el 1 de sep. Naciones contribuyentes: Mongolia (comandante de la fuerza, gen. Erdenebat Batsuuri), Chad, El Salvador, Guatemala, Jamaica (personal de cuartel general + entrenamiento de tropas chadianas). La sesión informativa sobre el nivel de amenaza de Ops Con del 14 de jul evaluó la fuerza como \"incipiente, escasa y superada por ahora\", sin esperarse plena capacidad operativa antes de octubre de 2026. La cobertura sigue concentrada en Puerto Príncipe y Gonaïves; Cité Soleil, Centre y Sud-Est siguen en gran parte sin cobertura. Según la evaluación conjunta PNH/AFH/FSG acordada tras Kenscoff, la FSG comenzó a relevar posiciones de la PNH en Kenscoff el 1 de sep de 2026 para liberar a la policía nacional y que refuerce la localidad. La autorización inicial de 12 meses de la fuerza (RCSNU 2793) vence el 30 de sep de 2026; se espera que el Consejo de Seguridad vote la renovación antes, y la FSG ha solicitado una prórroga hasta septiembre de 2028.",
+    "deltaNote": "Cerca de 20% de los 5,500 autorizados, desde unos 800 el 1 de junio. La fuerza sigue concentrada en Puerto Príncipe y Gonaïves.",
     "lastUpdated": "2026-09-24T00:00:00.000Z",
     "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
   },

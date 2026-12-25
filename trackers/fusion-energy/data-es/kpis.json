@@ -1,13 +1,13 @@
 [
   {
     "id": "helion-series-g-valuation",
-    "label": "Valuación de Helion Energy (Serie G, jun. de 2026)",
+    "label": "Valuación de Helion Energy (Serie G, junio de 2026)",
     "value": "$15.5B",
     "color": "green",
     "source": "Helion Energy / TechCrunch / GeekWire — June 4, 2026",
     "contested": false,
     "delta": "+$465M Series G (3× from Jan 2025)",
-    "deltaNote": "4 de junio de 2026: Serie G de 465 millones de dólares liderada por Thrive Capital (Josh Kushner) con Alta Park, Lux Capital, Peak XV, SoftBank y Sam Altman. Valuación: 15.5 mil millones de dólares (frente a 5.43 mil millones). Capital total: 1,500 millones. La planta comercial Orion está en construcción en Malaga, WA, para entrega a Microsoft en 2028.",
+    "deltaNote": "Ronda de 465 millones de dólares encabezada por Thrive Capital el 4 de junio de 2026; antes valía 5,430 millones. La empresa construye su planta Orion en Malaga, Washington, para abastecer a Microsoft en 2028.",
     "trend": "up",
     "lastUpdated": "2026-06-04",
     "sourceUrl": "https://www.helionenergy.com/newsroom/helion-raises-465-million-series-g-funding-round-to-meet-surging-global-demand-for-power"
@@ -20,10 +20,11 @@
     "source": "Lawrence Livermore National Laboratory",
     "contested": false,
     "delta": "+173% vs Dec 2022; gain 4.13x",
-    "deltaNote": "Corrección: el récord confirmado del NIF es un rendimiento de 8.6 MJ (ganancia de 4.13x) a partir de un disparo láser de 2.08 MJ el 7 de abril de 2025, la octava ignición de la instalación, según la página oficial de récords del LLNL, que sustituye la cifra de febrero de 2024 de 5.2 MJ (ganancia de 2.36x) que se seguía antes. La mejora del láser EYC (2.2→2.6 MJ) superó la Decisión Crítica 1 el 24 de abril de 2026; apunta a rendimientos significativamente mayores cuando entre en operación a finales de la década de 2020.",
+    "deltaNote": "De un disparo láser de 2.08 MJ el 7 de abril de 2025 (ganancia de 4.13 veces), la octava ignición de la instalación, según la página oficial de récords del LLNL.",
     "trend": "up",
     "lastUpdated": "2026-08-10",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://lasers.llnl.gov/science/pursuit-of-ignition"
   },
   {
     "id": "iter-assembly-progress",
@@ -32,7 +33,7 @@
     "color": "amber",
     "source": "ITER Organization",
     "contested": true,
-    "contestNote": "La Línea Base 2024 de ITER revisó el primer plasma a 2033; el ensamblaje se retrasó por defectos dimensionales de la cámara de vacío y grietas por corrosión bajo tensión del escudo térmico. El 5 de mayo de 2026, la directora general Barabaschi declaró que ITER está ahora dentro del presupuesto y del calendario, la primera declaración de ese tipo en la historia del proyecto. La 38.ª reunión del Consejo de ITER (25-26 de junio de 2026) reafirmó que la Línea Base 2024 se mantiene. El 28 de julio de 2026 ITER instaló el sexto de nueve módulos de sector del tokamak: dos tercios de la cámara de plasma ya están en su lugar, ~6 meses antes de lo previsto; el último módulo está previsto para mediados de 2027.",
+    "contestNote": "Seis de los nueve módulos estaban instalados el 28 de julio de 2026; el último se espera a mediados de 2027. El calendario de 2024 pasó el primer plasma a 2033 por defectos en la vasija de vacío y grietas en el blindaje térmico.",
     "trend": "up",
     "lastUpdated": "2026-08-10"
   },
@@ -44,22 +45,23 @@
     "source": "Fusion Industry Association 2026 Global Fusion Industry Report + CFS Jul 30, 2026 raise",
     "contested": false,
     "delta": "+69% YoY per FIA (Jul 14); +$1B CFS round since (Jul 30)",
-    "deltaNote": "El informe anual 2026 de la FIA (14 de julio de 2026) situó el financiamiento privado acumulado de fusión en 14,240 millones de dólares desde 2021, tras un récord de 4,480 millones recaudados en el último año, un aumento de 69% interanual. Commonwealth Fusion Systems recaudó después otros 1,000 millones el 30 de julio de 2026 (aún no reflejados en el conteo de la FIA), con lo que el total del sector asciende a unos 15,200 millones o más y su propio total acumulado a 4,000 millones, ~30% de toda la inversión privada en fusión del mundo y la primera ronda del sector respaldada por fondos de pensiones. Dos empresas (General Fusion, TAE Technologies) saldrán a bolsa en Nasdaq en 2026.",
+    "deltaNote": "El informe 2026 de la industria contó 14,240 millones de dólares desde 2021. Commonwealth Fusion Systems reunió después otros 1,000 millones el 30 de julio de 2026, con lo que suma 4,000 millones, cerca de 30% del sector.",
     "trend": "up",
     "lastUpdated": "2026-08-10"
   },
   {
     "id": "kstar-plasma-record",
     "label": "Récord de duración de plasma de KSTAR",
-    "value": "102 sec @ 100M°C",
+    "value": "48 s at 100 million °C",
     "color": "green",
-    "source": "Korea Institute of Fusion Energy",
+    "source": "Korea Institute of Fusion Energy via EurekAlert, Mar 28, 2024",
     "contested": false,
-    "delta": "+113% vs 48s (2024)",
-    "deltaNote": "2 de junio de 2026: KSTAR mantuvo plasma a 100 millones de °C durante 102 segundos, el primer tokamak en lograrlo con una configuración de paredes totalmente de tungsteno, lo que valida la mejora del divertor completada en 2025. Sigue por debajo de la meta de 300 segundos de 2026, que KFE no ha revisado.",
+    "delta": "+60% vs. 30 s (2021)",
+    "deltaNote": "Se logró en la campaña de diciembre de 2023 a febrero de 2024. En la misma campaña KSTAR mantuvo 102 segundos un plasma de alto confinamiento, a menor temperatura. La meta son 300 segundos a 100 millones de grados.",
     "trend": "up",
-    "lastUpdated": "2026-06-02",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.eurekalert.org/news-releases/1039244"
   },
   {
     "id": "east-plasma-record",
@@ -72,7 +74,8 @@
     "deltaNote": "20 de enero de 2025 a 100 millones de °C; el plasma en modo H sostenido más largo de la historia",
     "trend": "up",
     "lastUpdated": "2026-04-13",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://english.hf.cas.cn/nr/bth/202501/t20250121_899051.html"
   },
   {
     "id": "private-fusion-companies",
@@ -108,7 +111,8 @@
     "deltaNote": "Logrado el 5 de septiembre de 2021 con 267 km de cinta de YBCO; permite el diseño compacto del tokamak SPARC. SPARC está ~75% completo; primer plasma previsto para 2027.",
     "trend": "up",
     "lastUpdated": "2026-04-29",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://news.mit.edu/2021/MIT-CFS-major-advance-toward-fusion-energy-0908"
   },
   {
     "id": "proxima-fusion-411m-raise",
@@ -118,10 +122,11 @@
     "source": "Proxima Fusion / Google / RWE — July 7, 2026",
     "contested": false,
     "delta": "Valuation €2.4B — Europe's best-funded fusion company",
-    "deltaNote": "El desarrollador de estelaradores de Múnich Proxima Fusion recaudó 411 millones de euros, liderados por XTX Ventures y East X Ventures, con Google y RWE como inversionistas estratégicos. Financia «Alpha», un demostrador de estelarador de energía neta cerca de Múnich, construido con Baviera, el Max Planck IPP y RWE. El informe 2026 de la FIA contabiliza el total recaudado por Proxima en 518 millones de dólares.",
+    "deltaNote": "El desarrollador de estelaradores de Múnich Proxima Fusion recaudó 411 millones de euros, liderados por XTX Ventures y East X Ventures, con Google y RWE como inversionistas estratégicos. Financia “Alpha”, un demostrador de estelarador de energía neta cerca de Múnich, construido con Baviera, el Max Planck IPP y RWE. El informe 2026 de la FIA contabiliza el total recaudado por Proxima en 518 millones de dólares.",
     "trend": "up",
     "lastUpdated": "2026-07-07",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.proximafusion.com/press-news/proxima-fusion-raises-eu411-million-to-build-europes-commercial-fusion-champion"
   },
   {
     "id": "fuse-energy-faeton-x-neutron-yield",
@@ -148,19 +153,21 @@
     "deltaNote": "Demostrada al comprimir un plasma confinado por un revestimiento de litio como parte de la primera actualización empresarial de General Fusion como empresa pública. Las metas a largo plazo son 10 keV y el criterio de Lawson para energía de fusión neta. La empresa salió a los mercados públicos con ~150 millones de dólares en efectivo, que financian los hitos de LM26 hasta 2028.",
     "trend": "up",
     "lastUpdated": "2026-08-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://generalfusion.com/post/general-fusion-provides-first-public-company-business-update/"
   },
   {
     "id": "inertia-fuel-layer-manufacturing-time",
     "label": "Tiempo de formación de la capa de combustible de fusión de Inertia/LLNL",
     "value": "2-3 hours (from multiple days)",
     "color": "green",
-    "source": "Inertia Enterprises / Lawrence Livermore National Laboratory — August 25, 2026",
+    "source": "American Nuclear Society, Aug 25, 2026",
     "contested": false,
     "delta": "Path to under 1 hour",
-    "deltaNote": "Un avance de fabricación reduce el tiempo de formación de la capa de combustible de «hielo» criogénico de deuterio-tritio dentro de los blancos de confinamiento inercial, frente a los varios días que requiere el NIF. Las simulaciones muestran un costo despreciable en rendimiento de fusión, dado que el láser de 10 MJ previsto por Inertia es menos sensible a las imperfecciones de la capa que el sistema de 2 MJ del NIF.",
+    "deltaNote": "Un avance de fabricación reduce el tiempo de formación de la capa de combustible de “hielo” criogénico de deuterio-tritio dentro de los blancos de confinamiento inercial, frente a los varios días que requiere el NIF. Las simulaciones muestran un costo despreciable en rendimiento de fusión, dado que el láser de 10 MJ previsto por Inertia es menos sensible a las imperfecciones de la capa que el sistema de 2 MJ del NIF.",
     "trend": "up",
     "lastUpdated": "2026-08-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.ans.org/news/2026-08-25/article-8335/inertia-and-llnl-accelerate-fusion-fuel-manufacturing/"
   }
 ]

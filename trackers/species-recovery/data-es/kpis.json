@@ -4,13 +4,14 @@
     "label": "Parejas de águila calva en EE. UU. (censo de 2021)",
     "value": "71,467",
     "color": "green",
-    "source": "USFWS Bald Eagle Survey 2021",
+    "source": "USFWS (2018–2019 survey, published 2021)",
     "contested": false,
     "delta": "+17,038%",
     "deltaNote": "Desde 417 parejas en 1963, el mínimo de la especie",
     "trend": "up",
     "lastUpdated": "2026-04-13",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.fws.gov/species/bald-eagle-haliaeetus-leucocephalus"
   },
   {
     "id": "iberian-lynx-population",
@@ -31,26 +32,28 @@
     "label": "Población de cóndor de California (conteo de marzo de 2026)",
     "value": "607+",
     "color": "amber",
-    "source": "USFWS / Yurok Tribe Condor Restoration Program — updated count Mar 2026",
+    "source": "USFWS, count as of Dec 31, 2025",
     "contested": false,
     "delta": "+2,148%",
     "deltaNote": "Desde 27 aves en cautiverio en 1987; primer nido en tierras tribales yurok en más de 100 años, confirmado a principios de 2026",
     "trend": "up",
     "lastUpdated": "2026-04-02",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.fws.gov/sites/default/files/documents/2026-02/2025-california-condor-population-status_508-compliant.pdf"
   },
   {
     "id": "giant-panda-wild-population",
-    "label": "Pandas gigantes silvestres (conteo de 2025)",
+    "label": "Pandas gigantes silvestres (ene 2024)",
     "value": "~1,900",
     "color": "green",
-    "source": "China National Forestry and Grassland Administration — 2025 count",
+    "source": "China's National Forestry and Grassland Administration, Jan 25, 2024",
     "contested": false,
     "delta": "+19%",
-    "deltaNote": "Desde ~1,596 en el censo nacional de 2004; la UICN mejoró su estatus de «En peligro» a «Vulnerable» en sept. de 2025",
+    "deltaNote": "Desde ~1,596 en el censo nacional de 2004; la UICN mejoró su estatus de “En peligro” a “Vulnerable” en septiembre de 2025",
     "trend": "up",
     "lastUpdated": "2026-06-05",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://english.www.gov.cn/archive/statistics/202401/25/content_WS65b20287c6d0868f4e8e37be.html"
   },
   {
     "id": "numbat-population-australia",
@@ -60,7 +63,7 @@
     "source": "IUCN Red List 2026-1 update / Australian Wildlife Conservancy",
     "contested": false,
     "delta": "+567–900%",
-    "deltaNote": "Desde ~300 individuos a finales de la década de 1970; pasó de «En peligro» a «Casi amenazado» en jul. de 2026 tras 40 años de control de depredadores y cría en cautiverio",
+    "deltaNote": "Desde ~300 individuos a finales de la década de 1970; pasó de “En peligro” a “Casi amenazado” en julio de 2026 tras 40 años de control de depredadores y cría en cautiverio",
     "trend": "up",
     "lastUpdated": "2026-07-10",
     "sourceUrl": "https://iucn.org/press-release/202607/desert-frog-deep-sea-molluscs-remarkable-species-risk-iucn-red-list"
@@ -68,55 +71,59 @@
   {
     "id": "gray-wolf-lower-48",
     "label": "Lobos grises en los 48 estados contiguos de EE. UU. (2023)",
-    "value": "~7,000",
+    "value": "6,000+",
     "color": "amber",
-    "source": "USFWS / state agency estimates 2023",
+    "source": "US wildlife officials, via AP / PBS NewsHour, Feb 2024",
     "contested": true,
     "contestNote": "Los conteos estatales y federales divergen; algunos estados disputan los criterios federales de exclusión de la lista",
-    "delta": "+600%",
+    "delta": "+500%",
     "deltaNote": "Desde ~1,000 lobos a mediados de la década de 1990, antes de la reintroducción en Yellowstone",
     "trend": "up",
-    "lastUpdated": "2026-04-13",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/science/feds-wont-restore-protections-for-gray-wolves-propose-national-recovery-plan"
   },
   {
     "id": "mountain-gorilla-population",
-    "label": "Población de gorila de montaña (censo de 2026)",
+    "label": "Gorilas de montaña (recuentos de 2015–2018)",
     "value": "1,063+",
     "color": "green",
-    "source": "Uganda Wildlife Authority / IUCN — Bwindi + Virunga census May 2026",
+    "source": "Dian Fossey Gorilla Fund: Bwindi 2018 + Virunga 2015–16 censuses",
     "contested": false,
     "delta": "+71%",
-    "deltaNote": "Desde 620 ejemplares en 1989; 1,004 en el censo de 2018, cerca de 0.7 % al año desde entonces",
+    "deltaNote": "Eran 620 en 1989. En 2026 se hacía un nuevo recuento en el bosque de Bwindi.",
     "trend": "up",
     "lastUpdated": "2026-05-10",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://gorillafund.org/bwindi-census/"
   },
   {
     "id": "india-wild-tiger-count",
     "label": "Tigres silvestres en India (censo de 2022)",
-    "value": "3,167",
+    "value": "3,682",
     "color": "green",
-    "source": "National Tiger Conservation Authority, India — All India Tiger Estimation 2022",
+    "source": "All India Tiger Estimation 2022, via Press Information Bureau, Jul 2026",
     "contested": false,
-    "delta": "+126%",
-    "deltaNote": "Desde ~1,400 en 2006; ahora más de 75% de los tigres silvestres del mundo",
+    "delta": "+161%",
+    "deltaNote": "Eran 1,411 en 2006; India tiene más de 75% de los tigres silvestres del mundo.",
     "trend": "up",
-    "lastUpdated": "2026-04-13",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026728934401.pdf"
   },
   {
     "id": "species-recovered-esa-usa",
-    "label": "Especies de EE. UU. que salieron de la lista por recuperarse (hasta 2024)",
-    "value": "64",
+    "label": "Especies de EE. UU. fuera de la lista por recuperarse (a 2022)",
+    "value": "54",
     "color": "green",
-    "source": "USFWS ESA Species Report 2024",
+    "source": "PLOS One study (2022), via National Wildlife Federation, 2023",
     "contested": true,
     "contestNote": "Los críticos sostienen que algunas exclusiones se debieron a revisiones de datos o a presión política y no a una recuperación genuina",
-    "delta": "+64",
+    "delta": "+54",
     "deltaNote": "Desde que se promulgó la ESA el 28 de diciembre de 1973",
     "trend": "up",
-    "lastUpdated": "2026-04-13",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://nwf.org/Magazines/National-Wildlife/2023/Fall/Conservation/Endangered-Species-Act-50"
   }
 ]

@@ -2,90 +2,98 @@
   {
     "id": "us-war-expenditure",
     "label": "Gasto de guerra de EE. UU. (1941–1945)",
-    "value": "$304 billion",
+    "value": "$296 billion",
     "change": "+10,000% vs. 1940 defense budget",
     "direction": "up",
     "sparkData": [1, 4, 18, 55, 120, 200, 304],
     "color": "blue",
-    "source": "US Office of Management and Budget; Harrison, M., 'The Economics of World War II'",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "Congressional Research Service, 2010",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www2.law.umaryland.edu/marshall/crsreports/crsdocuments/RS22926_06292010.pdf"
   },
   {
     "id": "us-lend-lease-total",
     "label": "Ayuda de Préstamo y Arriendo de EE. UU. (total)",
-    "value": "$50.1 billion",
+    "value": "$50 billion",
     "change": "Equivalent to ~$650 billion today",
     "direction": "up",
     "sparkData": [0.1, 1, 4, 8, 13, 20, 50],
     "color": "green",
-    "source": "NARA – Lend-Lease records RG 169; Herring, G., 'Aid to Russia 1941–1946'",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "US Holocaust Memorial Museum",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://encyclopedia.ushmm.org/content/en/article/lend-lease"
   },
   {
     "id": "us-aircraft-production",
-    "label": "Producción de aviones de EE. UU. (1942–1945)",
-    "value": "300,317 aircraft",
+    "label": "Producción de aviones de EE. UU. (jul 1940–ago 1945)",
+    "value": "299,293 aircraft",
     "change": "+1,500% vs. pre-war capacity",
     "direction": "up",
     "sparkData": [12, 48, 86, 96, 74, 304],
     "color": "blue",
-    "source": "US War Production Board; Murray, W. & Millett, A., 'A War To Be Won'",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "US Army Air Forces official history",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-10.html"
   },
   {
     "id": "german-war-production-peak",
     "label": "Pico de la producción de armas alemana (1944)",
-    "value": "Speer Index: 322",
-    "change": "+3x over 1941 levels despite bombing",
+    "value": "~3× since early 1942",
+    "change": "Reached in 1944, despite the bombing",
     "direction": "up",
     "sparkData": [100, 130, 155, 200, 240, 322, 280, 180],
     "color": "red",
-    "source": "Speer, A., 'Inside the Third Reich'; Overy, R., 'The Air War 1939–1945'",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "US Strategic Bombing Survey, Sep 1945",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://collections.nlm.nih.gov/ocr/nlm:nlmuid-101634748-bk"
   },
   {
     "id": "soviet-war-production",
-    "label": "Producción soviética de tanques (1942–1945)",
-    "value": "~57,000 T-34 tanks",
-    "change": "+800% vs. 1941 output",
+    "label": "Tanques y cañones autopropulsados soviéticos (1941–1945)",
+    "value": "102,800",
+    "change": "More than Germany built in the whole war",
     "direction": "up",
     "sparkData": [4, 12, 24, 29, 35, 40, 57],
     "color": "green",
-    "source": "Harrison, M., 'The Soviet Economy and the War'; RGVA – production records",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "Mark Harrison, University of Warwick",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://warwick.ac.uk/markharrison/public/ww2overview1998.pdf"
   },
   {
     "id": "global-gdp-collapse",
-    "label": "Desplome del PIB europeo (1938–1945)",
-    "value": "-25% to -60% (occupied nations)",
-    "change": "France –50%, Poland –60%, Netherlands –40%",
+    "label": "Desplome del PIB de Francia (1938–1944)",
+    "value": "-50%",
+    "change": "Half of its output lost under occupation",
     "direction": "down",
     "sparkData": [100, 95, 82, 68, 55, 48, 44, 60],
     "color": "red",
-    "source": "Maddison Project Database; Harrison, M., 'The Economics of World War II'",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "Mark Harrison, University of Warwick",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://warwick.ac.uk/markharrison/public/ww2overview1998.pdf"
   },
   {
     "id": "us-gdp-growth",
     "label": "Crecimiento del PIB de EE. UU. durante la guerra",
-    "value": "+75% (1940–1945)",
+    "value": "+72% (1940–1945)",
     "change": "Unemployment from 14.6% to 1.2%",
     "direction": "up",
     "sparkData": [100, 120, 140, 160, 170, 175],
     "color": "green",
-    "source": "US Bureau of Economic Analysis; Gordon, R., 'The Rise and Fall of American Growth'",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "CEPR / VoxEU",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cepr.org/voxeu/columns/world-war-ii-america-spending-deficits-multipliers-and-sacrifice"
   },
   {
     "id": "uk-national-debt",
     "label": "Deuda nacional británica (1945)",
-    "value": "250% of GDP",
+    "value": "249% of GDP",
     "change": "+150% of GDP from 1939",
     "direction": "up",
     "sparkData": [100, 115, 135, 165, 200, 230, 250],
     "color": "amber",
-    "source": "UK National Archives – Treasury records; Broadberry, S. & Harrison, M., 'The Economics of World War I'",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "UK Office for Budget Responsibility",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://articles.obr.uk/300-years-of-uk-public-finance-data/"
   },
   {
     "id": "merchant-shipping-losses",
@@ -95,30 +103,32 @@
     "direction": "down",
     "sparkData": [100, 150, 300, 400, 380, 280, 120, 50],
     "color": "red",
-    "source": "Wynn, K., 'U-boat Operations of the Second World War'; Lloyd's Register of Shipping",
+    "source": "US Naval History and Heritage Command",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {
     "id": "manhattan-project-cost",
     "label": "Costo del Proyecto Manhattan",
-    "value": "$2 billion (1945)",
+    "value": "$2.2 billion (1945)",
     "change": "~$26 billion in 2024 dollars",
     "direction": "up",
     "sparkData": [1, 5, 15, 40, 80, 150, 200],
     "color": "amber",
-    "source": "US Department of Energy – Manhattan Project Historical Overview; NARA",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "US Department of Energy",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.energy.gov/lm/doe-history/manhattan-project-background-information-and-preservation-work"
   },
   {
     "id": "german-occupied-europe-looting",
-    "label": "Saqueo nazi de la Europa ocupada",
-    "value": "~$600 billion (2024 dollars)",
-    "change": "Includes art, gold, forced labor, industrial equipment",
+    "label": "Bienes judíos saqueados por los nazis",
+    "value": "$90–140 billion",
+    "change": "1998 dollars; estimate of the World Jewish Congress",
     "direction": "down",
     "sparkData": [0, 50, 150, 300, 450, 550, 600],
     "color": "red",
-    "source": "US State Department – Washington Conference on Holocaust-Era Assets 1998; European Jewish Congress",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "World Jewish Congress via JTA, 1998",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.jta.org/1998/06/29/archive/the-nazis-looted-up-to-14-billion-in"
   },
   {
     "id": "marshall-plan-post-war",
@@ -128,7 +138,8 @@
     "direction": "up",
     "sparkData": [0, 1, 3, 7, 10, 12, 13],
     "color": "green",
-    "source": "US Economic Cooperation Administration; NARA – Marshall Plan records",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "US National Archives",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.archives.gov/milestone-documents/marshall-plan"
   }
 ]

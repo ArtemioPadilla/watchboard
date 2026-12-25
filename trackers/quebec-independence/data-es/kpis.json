@@ -11,30 +11,35 @@
       "value": 1,
       "direction": "up",
       "period": "since Dec 11"
-    }
+    },
+    "contestNote": "Un tribunal dio la circunscripción de Vachon a los liberales y el PQ apeló; si el fallo se confirma, el PQ tendrá 59.",
+    "sourceUrl": "https://www.assnat.qc.ca/en/deputes/index.html"
   },
   {
     "id": "pq-vote-share",
     "label": "Voto popular del PQ",
     "value": "28.0%",
     "color": "amber",
-    "source": "Official results table, 2026 Quebec general election (Wikipedia)",
+    "source": "Noovo Info, 2026 Quebec general election results (28%)",
     "contested": false,
     "lastUpdated": "2026-12-19",
     "deltaDetail": {
       "value": 0,
       "direction": "flat",
       "period": "since Dec 11"
-    }
+    },
+    "sourceUrl": "https://www.noovo.info/nouvelles/politique/elections-quebec/article/le-pq-formera-un-gouvernement-minoritaire-5-points-a-retenir-des-elections/"
   },
   {
     "id": "sovereignty-support",
-    "label": "Apoyo a la soberanía (Léger, antes de la elección)",
-    "value": "31%",
+    "label": "Apoyo a la soberanía (Léger, 5 sep)",
+    "value": "27%",
     "color": "red",
-    "source": "Léger via Noovo",
+    "source": "Léger, Sep 5, 2026, via Noovo Info",
     "contested": false,
-    "lastUpdated": "2026-10-07T19:56:07.990Z"
+    "lastUpdated": "2026-12-24",
+    "deltaNote": "Último sondeo de Léger hallado antes de la elección del 5 de octubre; el de noviembre dio 26%.",
+    "sourceUrl": "https://www.noovo.info/nouvelles/politique/elections-quebec/article/la-caq-passe-devant-le-pq-dans-un-sondage-mainstreet-obtenu-par-noovo-info/"
   },
   {
     "id": "liberal-seats",
@@ -48,6 +53,8 @@
       "value": -1,
       "direction": "down",
       "period": "since Dec 11"
-    }
+    },
+    "contestNote": "Tendrían 40 si se confirma el fallo que les dio la circunscripción de Vachon.",
+    "sourceUrl": "https://www.assnat.qc.ca/en/deputes/index.html"
   }
 ]

@@ -8,7 +8,8 @@
     "sparkData": [4.11, 3.81, 4.02, 2.72, 2.82, 6.04, 4.90],
     "color": "amber",
     "source": "World Bank / Banxico (FP.CPI.TOTL.ZG)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=MX"
   },
   {
     "id": "peso-exchange-rate",
@@ -18,8 +19,9 @@
     "direction": "up",
     "sparkData": [13.17, 12.77, 13.29, 15.87, 18.66, 18.93, 19.24],
     "color": "red",
-    "source": "Banco de México (Banxico)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "World Bank (official rate, annual average)",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=MX"
   },
   {
     "id": "fdi-inflows",
@@ -30,7 +32,8 @@
     "sparkData": [18.2, 50.9, 28.4, 36.3, 38.9, 33.1, 37.9],
     "color": "green",
     "source": "World Bank (BX.KLT.DINV.CD.WD)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=MX"
   },
   {
     "id": "public-debt-gdp",
@@ -52,7 +55,8 @@
     "sparkData": [14.07, 12.81, 10.41, 5.89, 4.82, 5.51, 6.57],
     "color": "amber",
     "source": "World Bank (TX.VAL.FUEL.ZS.UN)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/TX.VAL.FUEL.ZS.UN?locations=MX"
   },
   {
     "id": "corruption-perceptions-index",
@@ -63,6 +67,7 @@
     "sparkData": [34, 34, 35, 31, 30, 29, 28],
     "color": "red",
     "source": "Transparency International CPI 2012–2018",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.elfinanciero.com.mx/nacional/mexico-ultimo-lugar-de-los-paises-de-la-ocde-en-el-indice-de-percepcion-de-corrupcion/"
   }
 ]

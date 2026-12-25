@@ -6,7 +6,7 @@
     "color": "red",
     "source": "SIPRI Yearbook 2026 (Jun 2026), via Korea Herald Jun 29, 2026",
     "contested": true,
-    "contestNote": "Las estimaciones van de 40 a 120; la RPDC no revela su inventario. Kim Jong-un inspeccionó personalmente el 3 de junio de 2026 una tercera fábrica de enriquecimiento de uranio y afirmó que la capacidad de producción de material nuclear se ha \"más que duplicado en comparación con hace cinco años\" — lo que sugiere una aceleración en la producción de material para ojivas. El presidente Trump citó el 19 de agosto de 2026 una cifra concreta por primera vez, al decir que la RPDC tiene \"57 armas nucleares muy poderosas\" — por encima de la estimación de ~50 del SIPRI y de origen incierto. El ministro de Defensa surcoreano, Ahn Gyu-back, estimó por separado entre 80 y 120 ojivas, un rango considerablemente mayor. Estimaciones anteriores de la DIA de EE. UU. iban de 20 a 60 ojivas.",
+    "contestNote": "Corea del Norte no publica su arsenal. Esta es la estimación del SIPRI; el ministro de Defensa surcoreano habló de 80–120 y el presidente Trump de 57 en agosto de 2026.",
     "delta": "SIPRI 2026 raises estimate from ~50 to ~60 assembled warheads, fissile material for at least 30 more; Trump cites '57' (Aug 19, 2026), ROK Defense Minister cites 80–120",
     "deltaDetail": {
       "value": 10,
@@ -14,7 +14,8 @@
       "period": "since SIPRI Yearbook 2025"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now"
   },
   {
     "id": "total-nuclear-tests",
@@ -23,19 +24,21 @@
     "color": "red",
     "source": "CTBTO / US National Intelligence",
     "contested": false,
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.ctbto.org/our-work/dprk-nuclear-tests"
   },
   {
     "id": "ballistic-missile-launches-2022",
     "label": "Lanzamientos de misiles balísticos en 2022 (récord)",
-    "value": "63",
+    "value": "65",
     "color": "amber",
-    "source": "South Korean Ministry of National Defense",
+    "source": "The Asia Business Daily (Dec 22, 2022)",
     "contested": false,
     "delta": "Record single-year total",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.asiae.co.kr/en/article/2022122207402493657"
   },
   {
     "id": "military-personnel",
@@ -73,7 +76,7 @@
     "color": "red",
     "source": "South Korean Defense Intelligence Agency, Aug 23, 2026; Zelensky statement Aug 8, 2026",
     "contested": true,
-    "contestNote": "La Agencia de Inteligencia de Defensa de Corea del Sur dijo el 23 de agosto de 2026 que la RPDC ha enviado a Rusia más de 16,000 soldados en total desde octubre de 2024, muchos de ellos muertos o heridos, y continúa los preparativos para un despliegue adicional, pero no detectó señales de que sea inminente. El presidente ucraniano Zelenski dijo el 8 de agosto de 2026 que nueva inteligencia indica que \"se ha tomado una decisión\" de desplegar de 30,000 a 50,000 soldados adicionales de la RPDC, algo que Kim Yo-jong descartó como \"fabricación\". Tropas de la RPDC desfilaron públicamente en el desfile del Día de la Victoria en Moscú el 9 de mayo de 2026 — el primero de la historia. Por separado, una unidad de misiles balísticos de la RPDC de unas 90 personas se ha desplegado en la región rusa de Vorónezh, con capacidad para hasta 120 misiles KN-23/24 y seis lanzadores.",
+    "contestNote": "La Agencia de Inteligencia de Defensa surcoreana dio este acumulado el 23 de agosto de 2026 y no vio señales de un nuevo envío inminente. Zelenski dijo el 8 de agosto que irían 30,000–50,000 más; Kim Yo-jong lo llamó “invención”.",
     "delta": "Seoul DIA (Aug 23, 2026): 16,000+ sent cumulatively, no signs of imminent new wave; Zelensky (Aug 8, 2026) claims 30,000–50,000 more 'decided'",
     "trend": "up",
     "lastUpdated": "2026-08-23"
@@ -104,25 +107,26 @@
   },
   {
     "id": "crypto-theft-estimated",
-    "label": "Criptomonedas robadas, estimado (2022–2024)",
+    "label": "Criptomonedas robadas, estimación (2017–2023)",
     "value": "$3B+",
     "color": "amber",
-    "source": "UN Panel of Experts 2024",
+    "source": "UN Panel of Experts, via The Record (2017–2023)",
     "contested": true,
-    "contestNote": "La RPDC niega todas las acusaciones; el panel de la ONU y agencias de EE. UU. estiman entre 3 y 4 mil millones de dólares robados mediante operaciones de hackeo del Grupo Lazarus. Por separado, la firma de análisis de blockchain Elliptic evaluó que un hackeo del 24 de septiembre de 2026 a la casa de cambio de criptomonedas Bitget — 387.5 millones de dólares drenados de carteras calientes, el mayor robo individual de criptomonedas de 2026 — llevó el botín acumulado de la RPDC en 2026 por encima de los mil millones de dólares; la directora ejecutiva de Bitget, Gracy Chen, citó direcciones IP y patrones en la cadena coherentes con hackers vinculados al Estado de la RPDC, aunque algunos analistas independientes cuestionaron un vínculo directo con el Grupo Lazarus.",
+    "contestNote": "Estimación de 3,000–4,000 millones de dólares de un panel de la ONU y agencias de EE. UU., que culpan al Grupo Lazarus; Corea del Norte lo niega. No incluye 2026, cuando Elliptic calcula más de 1,000 millones tras el robo a Bitget del 24 de septiembre.",
     "delta": "Bitget hack (Sept 24, 2026) pushes 2026 cumulative crypto haul past $1B per Elliptic",
     "trend": "up",
     "lastUpdated": "2026-09-24",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://therecord.media/north-korea-cryptocurrency-hacks-un-experts"
   },
   {
     "id": "weapons-tests-2026",
-    "label": "Pruebas de armas en 2026 (al 20 de sep)",
+    "label": "Pruebas de armas en 2026 (al 20 de septiembre)",
     "value": "14",
     "color": "red",
     "source": "South Korean Joint Chiefs of Staff, Sep 20, 2026",
     "contested": false,
-    "delta": "+1: Sept 20 double short-range ballistic missile launch from Wonsan, three hours apart (~450 km and 600+ km into the East Sea) — 14th test of 2026, coming eight days after the Sept 12 Wonsan launch and amid Kim Yo-jong's warnings over Pacific Vanguard 2026 and a Sept 16 DPRK Defense Ministry threat to invoke its nuclear force law. KCNA confirmed Sept 22 the launch tested an upgraded Hwasongpho-11Ma-1 hypersonic-glide warhead. Separately, North Korea test-fired an upgraded 240mm guided multiple rocket launcher (100–115 km range) on Sept 22, not counted in this missile-test tally.",
+    "delta": "+1: the Sept 20 launch of two short-range ballistic missiles from Wonsan. The test of a 240mm guided rocket launcher on Sept 22 is not counted in this tally.",
     "deltaDetail": {
       "value": 1,
       "direction": "up",
@@ -138,7 +142,7 @@
     "color": "red",
     "source": "KCNA (Jun 4, 2026) / IAEA Board of Governors (2022) / 38 North satellite analysis",
     "contested": true,
-    "contestNote": "Sitio 1: Yongbyon (revelado a Sig Hecker en 2010). Sitio 2: Kangson/Chollima (identificado por satélite en 2018; confirmado por el OIEA en marzo de 2026). Sitio 3: instalación sin nombre inspeccionada personalmente por Kim Jong-un el 3 de junio de 2026 — ubicación no revelada; el Estado Mayor Conjunto surcoreano evalúa que podría estar en Yongbyon o cerca. Kim afirmó que la capacidad se ha \"más que duplicado en cinco años\". La DIA de EE. UU. evaluó en abril de 2026 que la RPDC construye una probable instalación adicional en Yongbyon.",
+    "contestNote": "Yongbyon (mostrado en 2010), Kangson (identificado por satélite en 2018 y confirmado por el OIEA en marzo de 2026) y un tercero, sin nombre, que Kim Jong-un visitó el 3 de junio de 2026. El ejército surcoreano cree que el tercero puede estar en Yongbyon o cerca.",
     "delta": "+1 (third site disclosed June 3, 2026)",
     "trend": "up",
     "lastUpdated": "2026-06-05"

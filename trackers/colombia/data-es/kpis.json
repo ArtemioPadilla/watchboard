@@ -1,40 +1,43 @@
 [
   {
     "id": "acsn-paro-armado-2026",
-    "label": "Duración del paro armado de la ACSN en Santa Marta",
+    "label": "Duración del paro armado de las ACSN en Santa Marta",
     "value": "4 days (Sept 21–25)",
     "color": "amber",
-    "source": "El Espectador / Vanguardia / Infobae, Sept 2026",
+    "source": "Cambio Colombia, Sep 25, 2026",
     "contested": false,
     "delta": "Ended Sept 25 after ACSN Estado Mayor announcement",
-    "deltaNote": "Más de 90 % del comercio cerrado, transporte público y mercado público suspendidos y escuelas cerradas en Santa Marta, Magdalena y La Guajira antes de que se levantara el paro; David Luna estimó pérdidas de ~40 mil millones de dólares",
+    "deltaNote": "Más de 90% del comercio cerrado, transporte público y mercado público suspendidos y escuelas cerradas en Santa Marta, Magdalena y La Guajira antes de que se levantara el paro; David Luna estimó pérdidas de ~40 mil millones de dólares",
     "trend": "stable",
-    "lastUpdated": "2026-09-26"
+    "lastUpdated": "2026-09-26",
+    "sourceUrl": "https://cambiocolombia.com/pais/articulo/2026/9/termina-el-paro-armado-en-santa-marta-tras-cuatro-dias-de-tension-la-ciudad-hoy-esta-con-total-normalidad"
   },
   {
     "id": "armed-conflict-duration",
     "label": "Duración de la insurgencia de las FARC",
     "value": "52 years",
     "color": "red",
-    "source": "CERAC / JEP Colombia",
+    "source": "Al Jazeera, Sep 27, 2016",
     "contested": false,
     "delta": "1964–2016",
     "deltaNote": "Periodo oficial de la insurgencia armada de las FARC-EP hasta los Acuerdos de La Habana",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2016/9/27/colombia-and-farc-sign-historic-pact-ending-52-year-war"
   },
   {
     "id": "total-conflict-deaths",
-    "label": "Muertos en el conflicto (1958–2016)",
+    "label": "Muertes del conflicto (1958–2012)",
     "value": "~220,000",
     "color": "red",
-    "source": "Colombian Truth Commission (CEV), 2022",
+    "source": "National Center for Historical Memory report (2013), via Al Jazeera; covers 1958–2012, not the Truth Commission",
     "contested": true,
-    "contestNote": "El informe de la CEV sitúa el total en 450,000, incluidos todos los actores armados y la violencia; 220,000 es el subconjunto del conflicto FARC-Estado",
+    "contestNote": "Informe del Centro Nacional de Memoria Histórica (2013). La Comisión de la Verdad contó 450,664 homicidios entre 1985 y 2018.",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2013/7/25/report-says-220000-died-in-colombia-conflict"
   },
   {
     "id": "internally-displaced",
@@ -51,15 +54,16 @@
   {
     "id": "coca-cultivation",
     "label": "Área de cultivo de coca (2022)",
-    "value": "204,000 ha",
+    "value": "230,000 ha",
     "color": "amber",
-    "source": "UNODC Colombia Survey 2023",
+    "source": "UNODC Colombia monitoring report 2022",
     "contested": false,
     "delta": "+13% from 2021",
-    "deltaNote": "Máximo histórico pese a décadas de programas de erradicación",
+    "deltaNote": "Eran 204,000 hectáreas en 2021.",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.unodc.org/colombia/es/informe-de-monitoreo-de-territorios-con-presencia-de-cultivos-de-coca-2022.html"
   },
   {
     "id": "farc-dissidents",
@@ -99,55 +103,59 @@
   {
     "id": "colombia-gdp",
     "label": "PIB de Colombia (2023)",
-    "value": "$363 billion",
+    "value": "$367 billion",
     "color": "blue",
-    "source": "World Bank / DANE 2023",
+    "source": "World Bank (Dec 2026 revision), via Worldometer",
     "contested": false,
     "delta": "+0.6% growth in 2023",
     "deltaNote": "El crecimiento se desaceleró tras la recuperación posterior a la COVID; ocupa el 4.º lugar entre las mayores economías de América Latina",
     "trend": "stable",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://worldometers.info/gdp/colombia-gdp"
   },
   {
     "id": "electoral-violence-2026",
     "label": "Líderes políticos asesinados (campaña 2026)",
     "value": "61+",
     "color": "red",
-    "source": "MOE / INDEPAZ Electoral Observatory 2026",
+    "source": "Electoral Observation Mission (MOE), via AFP / Arab News, Feb 19, 2026",
     "contested": false,
     "delta": "139 municipalities at extreme risk",
-    "deltaNote": "La MOE clasificó 139 municipios en riesgo electoral extremo antes de la votación presidencial del 31 de mayo; la violencia electoral aumentó 18.9 % frente al ciclo de 2022",
+    "deltaNote": "La MOE clasificó 139 municipios en riesgo electoral extremo antes de la votación presidencial del 31 de mayo; la violencia electoral aumentó 18.9% frente al ciclo de 2022",
     "trend": "up",
     "lastUpdated": "2026-05-27",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.arabnews.pk/node/2633600/world"
   },
   {
     "id": "2026-runoff-margin",
     "label": "Margen de la segunda vuelta de 2026",
     "value": "0.96 pts (≈250,830 votes)",
     "color": "amber",
-    "source": "Registraduría Nacional / France 24, June 21 2026",
+    "source": "Registraduría preliminary count, via MercoPress, Jun 22, 2026",
     "contested": true,
     "contestNote": "Certificado como el margen presidencial más estrecho en la historia de Colombia; Petro alega fraude, pero las misiones de observación de la UE, la OEA y el Centro Carter no hallaron irregularidades",
     "delta": "Espriella 49.66% vs. Cepeda 48.70%",
     "deltaNote": "De la Espriella se convierte en el candidato presidencial más votado en la historia de Colombia, con 12.96 millones de votos; asumió el cargo el 7 de agosto de 2026",
     "trend": "stable",
     "lastUpdated": "2026-07-16",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://en.mercopress.com/2026/06/22/de-la-espriella-wins-colombia-s-presidency-in-the-preliminary-count-as-cepeda-awaits-the-tally"
   },
   {
     "id": "choco-earthquake-2026-toll",
     "label": "Cifra de muertos del terremoto del Chocó",
     "value": "335",
     "color": "red",
-    "source": "UNGRD",
+    "source": "UNGRD (cut-off Oct 9, 2026), via Vanguardia",
     "contested": false,
-    "contestNote": "El balance de la UNGRD del 15 de sep. confirmó cuatro muertes más y elevó la cifra a 335: el primer cambio desde el 25 de agosto, que rompe una meseta de tres semanas en 331.",
+    "contestNote": "El balance de la UNGRD del 15 de septiembre confirmó cuatro muertes más y elevó la cifra a 335: el primer cambio desde el 25 de agosto, que rompe una meseta de tres semanas en 331.",
     "delta": "+4 since Aug 25",
     "trend": "up",
     "lastUpdated": "2026-12-18",
-    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"}
+    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"},
+    "sourceUrl": "https://www.vanguardia.com/colombia/2026/10/10/terremoto-en-colombia-estas-son-las-cifras-de-muertos-heridos-y-viviendas-afectadas-tras-dos-meses/"
   },
   {
     "id": "earthquake-economic-loss-2026",
@@ -156,9 +164,9 @@
     "color": "red",
     "source": "Presidency of Colombia, August 18–19 2026",
     "contested": true,
-    "contestNote": "La cifra preliminar del gobierno (30 billones de pesos: 24.5 billones en edificios, 5.5 billones en infraestructura) es unas 5 veces la estimación inicial de Oxford Economics de 1 a 2 mil millones de dólares y es independiente de la estimación propia del alcalde de Cali, Eder, de 3.2 mil millones de dólares y 3 años para la reconstrucción de la ciudad; el presidente De la Espriella dice que la cifra nacional se «ajustará» conforme continúen las evaluaciones regionales",
+    "contestNote": "La cifra preliminar del gobierno (30 billones de pesos: 24.5 billones en edificios, 5.5 billones en infraestructura) es unas 5 veces la estimación inicial de Oxford Economics de 1 a 2 mil millones de dólares y es independiente de la estimación propia del alcalde de Cali, Eder, de 3.2 mil millones de dólares y 3 años para la reconstrucción de la ciudad; el presidente De la Espriella dice que la cifra nacional se “ajustará” conforme continúen las evaluaciones regionales",
     "delta": "Emergency decree (No. 1261) signed Aug 19",
-    "deltaNote": "El Decreto 1261 formaliza facultades fiscales y de gasto por 30 días en 15 departamentos, sujeto a revisión de la Corte Constitucional; Oxford Economics prevé revisar al alza su pronóstico de déficit de 7.1 % del PIB para 2026",
+    "deltaNote": "El Decreto 1261 formaliza facultades fiscales y de gasto por 30 días en 15 departamentos, sujeto a revisión de la Corte Constitucional; Oxford Economics prevé revisar al alza su pronóstico de déficit de 7.1% del PIB para 2026",
     "trend": "up",
     "lastUpdated": "2026-08-19"
   },
@@ -169,9 +177,9 @@
     "color": "red",
     "source": "Colombian Presidency / El Tiempo / Infobae, Aug–Sept 2026",
     "contested": true,
-    "contestNote": "El gobierno presenta el saldo (Operación AMÓN: 8 muertos el 27 de agosto; Operación Azarías: 20-23 muertos, 5-6 capturados, 2 menores rescatados del 31 de agosto al 2 de septiembre) como prueba de una campaña dura y creíble contra las disidencias del EMC de Iván Mordisco; los críticos, entre ellos el senador Iván Cepeda y la defensora Iris Marín, dicen que la exhibición pública por parte del presidente De la Espriella de 23 bolsas con cadáveres en un batallón de Guaviare constituyó un trato degradante a los muertos, prohibido por el DIH, y cuestionan si todos los muertos eran combatientes",
+    "contestNote": "Cuenta del gobierno en dos operaciones: AMÓN (8 muertos el 27 de agosto) y Azarías (20-23 muertos, del 31 de agosto al 2 de septiembre). Los críticos, entre ellos el senador Iván Cepeda y la defensora del Pueblo, Iris Marín, objetan que el presidente De la Espriella exhibiera 23 bolsas con cadáveres.",
     "delta": "2 major air-ground operations in first 25 days in office",
-    "deltaNote": "Alias «Tigre»/«Pintado», máximo comandante del Frente Carolina Ramírez, fue abatido e identificado mediante análisis de huellas dactilares en la Operación Azarías",
+    "deltaNote": "Alias “Tigre”/“Pintado”, máximo comandante del Frente Carolina Ramírez, fue abatido e identificado mediante análisis de huellas dactilares en la Operación Azarías",
     "trend": "up",
     "lastUpdated": "2026-09-02"
   }

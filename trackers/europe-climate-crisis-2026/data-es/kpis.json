@@ -1,20 +1,16 @@
 [
   {
     "id": "eu-hectares-burned",
-    "label": "Hectáreas quemadas en la UE (2026, al 23 de sep.)",
-    "value": "678,978 ha",
+    "label": "Hectáreas quemadas en la UE (2026, al 2 de diciembre)",
+    "value": "704,606 ha",
     "color": "red",
-    "source": "Joint Research Centre / EFFIS (European Forest Fire Information System)",
+    "source": "Joint Research Centre / EFFIS, Dec 2, 2026",
     "contested": false,
-    "delta": "vs. 1,026,104 ha same date 2025",
-    "deltaDetail": {
-      "value": 9860,
-      "direction": "up",
-      "period": "7d"
-    },
-    "deltaNote": "La página de situación actual del JRC muestra ahora 678,978 ha al 23 de septiembre, frente a 669,118 ha una semana antes; 2,101 incendios detectados en lo que va del año, justo por debajo de los 2,125 registrados a la misma fecha en 2025. Sigue muy por debajo del ritmo récord de 2025 en toda la UE, pero muy por encima del promedio de largo plazo de 2006-2025 de 355,397 ha para este punto de la temporada. El pronóstico del EFFIS del 24 al 30 de sep. señala anomalías de peligro de incendio muy extremo en el sur y centro de Francia y partes del norte de España y Portugal, con peligro de extremo a muy alto en gran parte de Iberia, Italia y los Balcanes. No se han confirmado nuevos brotes de incendios, víctimas mortales ni evacuaciones en España, Francia, Italia, Portugal, Grecia o Rumanía hasta el 27 de septiembre.",
+    "delta": "vs. 1,034,229 ha same date 2025",
+    "deltaNote": "Por debajo del récord de 2025, pero 81% por encima del promedio de 2006–2025 para la misma fecha.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T18:00:00Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en"
   },
   {
     "id": "spain-hectares-burned",
@@ -73,7 +69,7 @@
   },
   {
     "id": "danube-water-level",
-    "label": "Nivel del Danubio (estación clave, ago. de 2026)",
+    "label": "Nivel del Danubio (estación clave, agosto de 2026)",
     "value": "~10 cm",
     "color": "red",
     "source": "Romanian/Hungarian river authorities",
@@ -89,7 +85,7 @@
     "color": "amber",
     "source": "The Irish Times / Euronews, citing national health agencies (Robert Koch Institute, Santé publique France, Carlos III Health Institute, Italy Health Ministry, Sciensano, et al.)",
     "contested": true,
-    "contestNote": "Un conteo entre países que cubre apenas la mitad del continente y excluye la mayor parte de agosto (Alemania 14,000, Francia 7,300, España 4,947, Italia 5,000-8,000 est., Inglaterra 2,877, Bélgica 2,935, Polonia ~1,070, Países Bajos 900+, Suiza 220) suma más de 36,000; Sciensano, de Bélgica, revisó su propia cifra de 1,222 a 2,935 el 3 de septiembre, y el total general es provisional y seguirá subiendo cuando se contabilice por completo agosto, históricamente el mes de calor más mortífero de Europa.",
+    "contestNote": "Suma de cuentas nacionales que cubre apenas la mitad del continente y deja fuera casi todo agosto, así que es provisional y va a subir. Alemania aporta 14,000 y Francia 7,300.",
     "delta": "up from WHO's 1,300+ confirmed-attributed figure for the June heatwave alone",
     "trend": "up",
     "lastUpdated": "2026-09-07T18:54:59Z"
