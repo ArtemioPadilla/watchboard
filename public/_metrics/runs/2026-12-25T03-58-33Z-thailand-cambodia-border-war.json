@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-25T03:58:33Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "thailand-cambodia-border-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.bangkokpost.com/thailand/general/3378293/border-with-cambodia-to-stay-closed",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
