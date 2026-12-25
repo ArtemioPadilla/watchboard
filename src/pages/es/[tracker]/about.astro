@@ -1,0 +1,13 @@
+---
+/** /es/{topic}/about/ — what the topic's page is and is not. */
+import TopicAbout from '../../../components/static/TopicAbout.astro';
+import type { TrackerConfig } from '../../../lib/tracker-config';
+import { loadAllTrackers } from '../../../lib/tracker-registry';
+
+export function getStaticPaths() {
+  return loadAllTrackers().filter((t) => t.status !== 'draft').map((t) => ({ params: { tracker: t.slug }, props: { config: t } }));
+}
+
+const { config } = Astro.props as { config: TrackerConfig };
+---
+<TopicAbout config={config} locale="es" />

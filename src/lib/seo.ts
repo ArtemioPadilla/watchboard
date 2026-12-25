@@ -104,13 +104,19 @@ export function firstSegment(path: string): string | undefined {
 
 /**
  * Routes that exist in every locale: the home page, the map, the search and the tracker dashboards
- * (`src/pages/{,es/,fr/,pt/}[tracker]/index.astro`). Tracker about, globe and
+ * (`src/pages/{,es/,fr/,pt/}[tracker]/index.astro`). Globe and
  * event pages, briefings and the rest are English-only.
  */
 export function isLocalizedRoute(path: string, localizedSlugs: ReadonlySet<string>): boolean {
   const p = normalizePagePath(path);
   if (p === '/' || p === '/map/' || p === '/search/') return true;
   const m = p.match(/^\/([^/]+)\/$/);
+  return !!m && localizedSlugs.has(m[1]);
+}
+
+/** `/{topic}/about/`: in English and Spanish. */
+function isTopicAbout(path: string, localizedSlugs: ReadonlySet<string>): boolean {
+  const m = normalizePagePath(path).match(/^\/([^/]+)\/about\/$/);
   return !!m && localizedSlugs.has(m[1]);
 }
 
@@ -136,7 +142,7 @@ export function entityRoute(path: string): { id: string | undefined } | null {
 
 /** First segments of the other pages built in English and Spanish only (each has a file under `src/pages/es/`; a test checks both ways). */
 export const EN_ES_SEGMENTS: ReadonlySet<string> = new Set([
-  'today', 'topics', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'graph', 'videos', 'about', 'report',
+  'today', 'topics', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'graph', 'videos', 'about', 'report', 'feeds',
 ]);
 
 /** The day of a `/today/{day}/` path (the daily edition), or null for any other path. */
@@ -154,7 +160,7 @@ export function editionDay(path: string): string | null {
 export function routeLocales(path: string, localizedSlugs: ReadonlySet<string>, spanishEvents?: ReadonlySet<string>): readonly SeoLocale[] {
   if (isLocalizedRoute(path, localizedSlugs)) return SEO_LOCALES;
   if (spanishEvents?.has(normalizePagePath(path))) return ENTITY_LOCALES;
-  if (entityRoute(path)) return ENTITY_LOCALES;
+  if (entityRoute(path) || isTopicAbout(path, localizedSlugs)) return ENTITY_LOCALES;
   const seg = firstSegment(path);
   if (seg && EN_ES_SEGMENTS.has(seg) && !localizedSlugs.has(seg)) return ENTITY_LOCALES;
   return [];

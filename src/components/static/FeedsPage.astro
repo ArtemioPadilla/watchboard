@@ -1,0 +1,84 @@
+---
+/** /feeds/ and /es/feeds/ — every feed of the site, found by their `feedMeta`. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadAllTrackers } from '../../lib/tracker-registry';
+import { discoverStaticFeeds, type FeedMeta } from '../../lib/feed-registry';
+
+import { topicName } from '../../lib/local-text';
+
+interface Props { locale: 'en' | 'es' }
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL;
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const siteUrl = 'https://watchboard.dev';
+
+// Auto-discover every static .xml.ts endpoint that exports a feedMeta.
+// Add a new feed = create the endpoint with feedMeta; this list updates.
+const modules = import.meta.glob<{ feedMeta?: FeedMeta }>(
+  ['../../pages/rss.xml.ts', '../../pages/rss/*.xml.ts'],
+  { eager: true },
+);
+const globalFeeds = discoverStaticFeeds(modules, siteUrl, basePath);
+
+const trackers = loadAllTrackers()
+  .filter((t) => t.status === 'active')
+  .map((t) => ({ slug: t.slug, name: topicName(t.slug, t.shortName ?? t.name, locale) }))
+  .sort((a, b) => a.name.localeCompare(b.name, locale));
+
+/** What each feed holds, in Spanish; a new one says it in English, marked, until it is added here. */
+const ES: Record<string, { title: string; description: string; cadence: string }> = {
+  'rss.xml': { title: 'Todos los temas', description: 'Lo que cambió en cada tema en los últimos tres días, lo más nuevo primero. En inglés.', cadence: 'varias veces al día' },
+  'rss/breaking.xml': { title: 'Última hora', description: 'Los hechos que entraron a los temas como noticia urgente, de minutos a horas después de publicarse. En inglés.', cadence: 'varias veces al día' },
+  'rss/hoy.xml': { title: 'Hoy, en cinco historias', description: 'Una entrada al día: hasta cinco historias con sus fuentes, y las fechas que vienen. En español.', cadence: 'cada día, cerca de las 12:10 UTC' },
+  'rss/today.xml': { title: 'Today, in five stories', description: 'Lo mismo, en inglés: hasta cinco historias al día con sus fuentes.', cadence: 'cada día, cerca de las 12:10 UTC' },
+  'rss/light-scan.xml': { title: 'Titulares revisados', description: 'Cada titular que considera la revisión automática de cada 15 minutos, con su puntaje, la decisión y el tema al que va. Para programas, no para leer. En inglés.', cadence: 'cada 15 minutos' },
+};
+const feeds = globalFeeds.map((f) => ({ ...f, ...(es ? ES[f.path] : {}), lang: es && !ES[f.path] ? 'en' : undefined }));
+---
+
+<BaseLayout
+  title={es ? 'Canales RSS' : 'RSS feeds'}
+  description={es ? 'Los canales RSS de Watchboard: la edición del día, última hora, cada titular revisado y uno por tema.' : "Watchboard's RSS feeds: the day's edition, breaking news, every headline scanned, and one feed per topic."}
+  locale={locale}
+>
+  <main id="main-content">
+    <div class="reading-page feeds-page">
+      <h1>{es ? 'Canales RSS' : 'RSS feeds'}</h1>
+      <p class="reading-lead">{es ? 'Sigue Watchboard en cualquier lector de RSS: todo el sitio, o solo los temas que te importan.' : 'Follow Watchboard in any feed reader: the whole site, or only the topics you care about.'}</p>
+
+      <h2>{es ? 'Todo el sitio' : 'The whole site'}</h2>
+      <ul class="feeds-list">
+        {feeds.map((f) => (
+          <li lang={f.lang}>
+            <a class="en-mark" lang={f.lang} href={f.url.replace(siteUrl, '')}>{f.title}</a>
+            <p>{f.description}</p>
+            <small>{f.cadence} · <code>{f.url}</code></small>
+          </li>
+        ))}
+      </ul>
+
+      <h2>{es ? `Un tema (${trackers.length}), en inglés` : `One topic (${trackers.length})`}</h2>
+      <ul class="feeds-topics">
+        {trackers.map((t) => <li><a href={`${basePath}${t.slug}/rss.xml`}>{t.name}</a></li>)}
+      </ul>
+
+      <h2>{es ? 'Todos a la vez' : 'All at once'}</h2>
+      <p>
+        <a href={`${basePath}feeds.opml`}>feeds.opml</a> {es ? 'agrega todos los canales a tu lector de una vez;' : 'brings every feed into your reader in one go;'}
+        <a href={`${basePath}feeds.json`}>feeds.json</a> {es ? 'es la misma lista para programas. Las direcciones no cambian.' : 'is the same list for programs. The addresses do not change.'}
+      </p>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .feeds-page .feeds-list, .feeds-page .feeds-topics { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+  .feeds-list li { padding: 0.9rem 0; border-top: 1px solid var(--border); }
+  .feeds-list li > a { font-weight: 600; }
+  .feeds-list p { margin: 0.2rem 0; }
+  .feeds-list small { font-size: var(--size-control); color: var(--text-secondary); overflow-wrap: anywhere; }
+  .feeds-topics { columns: 15rem; column-gap: 2rem; }
+  .feeds-topics a { display: inline-block; min-height: 28px; line-height: 28px; }
+</style>

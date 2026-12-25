@@ -1,61 +1,13 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { loadAllTrackers } from '../../lib/tracker-registry';
-import { pageHref, REPO_URL } from '../../lib/site-menu';
-import { longDay } from '../../lib/event-view';
+/** /{topic}/about/ — what the topic's page is and is not. */
+import TopicAbout from '../../components/static/TopicAbout.astro';
 import type { TrackerConfig } from '../../lib/tracker-config';
+import { loadAllTrackers } from '../../lib/tracker-registry';
 
 export function getStaticPaths() {
-  const trackers = loadAllTrackers();
-  return trackers
-    .filter(t => t.status !== 'draft')
-    .map(t => ({
-      params: { tracker: t.slug },
-      props: { config: t },
-    }));
+  return loadAllTrackers().filter((t) => t.status !== 'draft').map((t) => ({ params: { tracker: t.slug }, props: { config: t } }));
 }
 
-interface Props {
-  config: TrackerConfig;
-}
-
-const { config } = Astro.props;
-const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const at = (path: string) => pageHref(path, 'en', basePath).href;
-const files = `${REPO_URL}/tree/main/trackers/${config.slug}/data`;
+const { config } = Astro.props as { config: TrackerConfig };
 ---
-<BaseLayout title={`About ${config.shortName}`} trackerSlug={config.slug} description={config.description}>
-  <main id="main-content">
-    <article class="reading-page">
-      <h1>About {config.name}</h1>
-      <p class="reading-lead">{config.description}</p>
-      <p><a href={`${basePath}${config.slug}/`}>See the topic</a></p>
-
-      <h2>What it covers</h2>
-      <p>From {longDay(config.startDate, 'en')}{config.endDate ? ` to ${longDay(config.endDate, 'en')}` : ' to today'}.</p>
-
-      <h2>How it is made</h2>
-      <p>An AI model writes the events, the figures and the summaries from the sources it cites. No person reads them before they are published. Each source carries a tier, from 1 (official) to 4 (unverified), and a serious event without a strong source is marked "Unverified". The rules are in <a href={at('/methodology/')}>Methodology</a>.</p>
-      <p>It can be wrong, late or incomplete. When the parties give different accounts, it gives both and endorses neither. Before you rely on a figure, open its source.</p>
-      <p>Something wrong? <a href={at('/report/')}>Tell us</a>: you need no account. Every change to this topic's data is <a href={files}>public on GitHub</a>.</p>
-
-      {config.slug === 'artemis-2' && (
-      <section>
-        <h2>3D model credits</h2>
-        <p>
-          The Orion spacecraft 3D model used on the globe is based on
-          <a href="https://sketchfab.com/3d-models/orion-spacecraft-fb89e865dcd446b89eaf78deaf213974" target="_blank" rel="noopener noreferrer">"Orion Spacecraft"</a> by
-          <a href="https://sketchfab.com/wisemanmods" target="_blank" rel="noopener noreferrer">WISEMANmods</a>,
-          licensed under <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC-BY-4.0</a>.
-        </p>
-        <p>
-          The Moon 3D model is based on
-          <a href="https://sketchfab.com/3d-models/moon-fc1e78cfc65549c6a49e88ba599b7901" target="_blank" rel="noopener noreferrer">"Moon"</a> by
-          <a href="https://sketchfab.com/JanesBt" target="_blank" rel="noopener noreferrer">JanesBT</a>,
-          licensed under <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC-BY-4.0</a>.
-        </p>
-      </section>
-      )}
-    </article>
-  </main>
-</BaseLayout>
+<TopicAbout config={config} locale="en" />
