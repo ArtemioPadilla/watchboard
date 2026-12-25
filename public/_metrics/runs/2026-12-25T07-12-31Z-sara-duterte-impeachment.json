@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-25T07:12:31Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sara-duterte-impeachment"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://newsinfo.inquirer.net/2363337/sara-duterte-again-thumbs-down-reconciliation-with-president-marcos",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
