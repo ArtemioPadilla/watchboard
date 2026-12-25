@@ -3,13 +3,14 @@
  * kept for the judge, which resolves every id the model returns against it
  * and checks every figure the model writes against its text.
  */
-import { geoDistance } from 'd3-geo';
+import { geoCentroid, geoDistance } from 'd3-geo';
 import type { FeatureCollection } from 'geojson';
-import type { Gazetteer } from '../../../src/lib/gazetteer.js';
-import type { KpiRecord, MapPointRecord, SourceRef, TrackerEvent, TrackerInfo } from './data.js';
+import { countriesNamed, isCountryName } from '../../../src/lib/event-places.js';
+import { normalizeName, type Gazetteer } from '../../../src/lib/gazetteer.js';
+import type { GazetteerOf, KpiRecord, MapPointRecord, SourceRef, TrackerEvent, TrackerInfo } from './data.js';
 import { countryName } from '../../../src/lib/country-names.js';
 import { dataDate } from './dates.js';
-import { countryAt, isWater, placesIn, whereItHappened, worldName, type PlaceHit } from './places.js';
+import { countriesIn, countryAt, countryLabel, featureByName, isWater, placesIn, whereItHappened, worldName, type PlaceHit } from './places.js';
 import { SAME_STORY_OVERLAP, bestTier, dayDiff, publisherCount, titleOverlap, type BriefCandidate, type DeepCandidate } from './select.js';
 
 export interface StoryContext {
@@ -26,6 +27,8 @@ export interface StoryContext {
   bestTier: number;
   /** Where the story is drawn: the place the text says it happened at (places.ts whereItHappened), else the tracker's centre. */
   place: PlaceHit;
+  /** With no place: half the width of the topic's own map, which is what is shown. */
+  regionDeg?: number;
   /** The country it is in, as the map names it (null at sea or off the map). */
   focus: string | null;
   /** Other places the event names: candidates for one link or strike arc. */
@@ -73,6 +76,60 @@ const cut = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n).repl
 function centrePlace(t: TrackerInfo, world: FeatureCollection): PlaceHit {
   const c = t.center ?? { lon: 0, lat: 20 };
   return { id: 'p0', name: countryAt(c.lon, c.lat, world) ?? t.shortName, lon: c.lon, lat: c.lat, kind: 'center', own: true };
+}
+
+/**
+ * A place no title names and this topic does not map is believed only when
+ * the text also names its country: "Lagos" in the detail of a Chilean story
+ * is a president, not Nigeria.
+ */
+function believable(p: PlaceHit, e: Pick<TrackerEvent, 'title' | 'detail'>, t: TrackerInfo, world: FeatureCollection): boolean {
+  if (p.kind === 'country' || isWater(p.name) || ` ${normalizeName(e.title)} `.includes(` ${normalizeName(p.name)} `)) return true;
+  const country = countryAt(p.lon, p.lat, world);
+  const named = (text: string) => [...countriesNamed(text)].some((c) => worldName(countryLabel(c), world) === country);
+  // A country's own topic: Seoul in the detail is where the report was written, not where Pyongyang's party met.
+  const home = t.country ? worldName(countryLabel(t.country), world) : null;
+  if (p.own) return !aboutOneCountry(t) || !home || !country || country === home || named(e.title);
+  return !country || named(`${e.title}. ${e.detail}`);
+}
+
+/** "north-korea", "china": the topic is the country itself, not a war or an outbreak in it. */
+const aboutOneCountry = (t: TrackerInfo) => !!t.country && normalizeName(countryLabel(t.country)) === t.slug.replace(/-/g, ' ');
+
+/** The country to tint: none for a sea, nor for a state too small for the map (Singapore is not Malaysia). */
+function focusOf(p: PlaceHit, world: FeatureCollection): string | null {
+  if (p.nowhere || isWater(p.name)) return null;
+  return worldName(p.name, world) ?? (isCountryName(normalizeName(p.name)) ? null : countryAt(p.lon, p.lat, world));
+}
+
+/** Topics whose map is the world but whose country is where they happen; a study, a tour or a price is told anywhere. */
+const PLACED_DOMAINS = new Set(['conflict', 'security', 'governance', 'disaster', 'human-rights']);
+const REGION_DEG = 40;
+
+/** "Nigeria declared Ebola-free": the one country a title names, where naming a country does not mean it struck another. */
+function subjectCountry(title: string, t: TrackerInfo, world: FeatureCollection): PlaceHit | null {
+  const regional = t.bounds ? t.bounds.lonMax - t.bounds.lonMin <= REGION_DEG : false;
+  if (regional || aboutOneCountry(t) || ['conflict', 'security', 'governance', 'human-rights'].includes(t.domain ?? '')) return null;
+  const all = countriesIn(title, world);
+  // Plain "Congo" in a topic about the DR Congo is that one.
+  return all.length === 1 && !(all[0].name === 'Congo' && t.country === 'CD') ? all[0] : null;
+}
+
+/**
+ * Where a story is drawn when its text names no place: its topic's country.
+ * A topic without one, or a worldwide one about something else, has no home
+ * (its map's centre put a battery factory in Libya, a COVID study in Chad and
+ * Romania's drones in Poland), so its story gets no pin.
+ */
+export function homeOf(t: TrackerInfo, world: FeatureCollection): PlaceHit | null {
+  const regional = t.bounds ? t.bounds.lonMax - t.bounds.lonMin <= REGION_DEG : false;
+  const name = t.country ? worldName(countryLabel(t.country), world) : null;
+  const f = name ? featureByName(name, world) : null;
+  if (!name || !f || (!regional && !aboutOneCountry(t) && !PLACED_DOMAINS.has(t.domain ?? ''))) return null;
+  const centre = centrePlace(t, world);
+  if (name === centre.name) return centre;
+  const [lon, lat] = geoCentroid(f);
+  return { ...centre, name, lon, lat };
 }
 
 export const ELSEWHERE = { days: 7, max: 2, minDeg: 0.3 };
@@ -129,15 +186,19 @@ export function earlierOf(c: BriefCandidate, events: TrackerEvent[], today: stri
 export function storyContext(
   c: BriefCandidate,
   kpis: KpiRecord[],
-  gz: Gazetteer,
+  gzOf: GazetteerOf,
   world: FeatureCollection,
   events: TrackerEvent[] = [],
   today: string = c.event.date,
 ): StoryContext {
   const { event: e, tracker: t } = c;
+  const gz = gzOf(t, `${e.title}. ${e.detail.slice(0, 300)}`);
   const fromTitle = placesIn(e.title, t.slug, gz);
   const fromDetail = placesIn(e.detail.slice(0, 600), t.slug, gz);
-  const place = whereItHappened(e.title, e.detail, placesIn(`${e.title}\n${e.detail}`, t.slug, gz, 40), world) ?? centrePlace(t, world);
+  const text = `${e.title}\n${e.detail}`;
+  const named = placesIn(text, t.slug, gz, 40);
+  const found = whereItHappened(e.title, e.detail, [...named, ...countriesIn(text, world).filter((c) => !named.some((p) => p.name === c.name))], world);
+  const place = (found && believable(found, e, t, world) ? found : undefined) ?? subjectCountry(e.title, t, world) ?? homeOf(t, world) ?? { ...centrePlace(t, world), nowhere: true };
   const others = [...fromTitle, ...fromDetail].filter((p, i, all) => p.name !== place.name && all.findIndex((q) => q.name === p.name) === i);
   return {
     eventId: e.id,
@@ -152,11 +213,12 @@ export function storyContext(
     publishers: publisherCount(e),
     bestTier: bestTier(e),
     place: { ...place, id: 'p0' },
-    focus: isWater(place.name) ? null : countryAt(place.lon, place.lat, world),
+    focus: focusOf(place, world),
     places: others.slice(0, 6).map((p, i) => ({ ...p, id: `p${i + 1}` })),
     kpis: kpis.slice(0, 8),
-    elsewhere: elsewhereOf(c, place, events, today, gz, world),
+    elsewhere: elsewhereOf(c, place, events, today, gzOf(t), world),
     earlier: earlierOf(c, events, today),
+    ...(place.nowhere && t.bounds ? { regionDeg: (t.bounds.lonMax - t.bounds.lonMin) / 2 } : {}),
     ...(e.thumbnail ? { thumbnail: e.thumbnail } : {}),
     ...(e.thumbnailSource ? { thumbnailSource: e.thumbnailSource } : {}),
   };
@@ -166,7 +228,7 @@ export function briefContext(
   date: string,
   picks: BriefCandidate[],
   kpisBySlug: Map<string, KpiRecord[]>,
-  gz: Gazetteer,
+  gzOf: GazetteerOf,
   world: FeatureCollection,
   trackers: number,
   eventsBySlug: Map<string, TrackerEvent[]> = new Map(),
@@ -175,7 +237,7 @@ export function briefContext(
     format: 'brief',
     date,
     trackers,
-    stories: picks.map((p) => storyContext(p, kpisBySlug.get(p.tracker.slug) ?? [], gz, world, eventsBySlug.get(p.tracker.slug) ?? [], date)),
+    stories: picks.map((p) => storyContext(p, kpisBySlug.get(p.tracker.slug) ?? [], gzOf, world, eventsBySlug.get(p.tracker.slug) ?? [], date)),
   };
 }
 
@@ -267,7 +329,7 @@ export function modelView(ctx: BriefContext | DeepContext): unknown {
         detail: s.detail,
         sources: s.sources.map((x) => `${x.name} (tier ${x.tier})`),
         independentPublishers: s.publishers,
-        drawnAt: s.place.name,
+        drawnAt: s.place.nowhere ? 'the whole globe, no pin' : s.place.name,
         places: s.places.map((p) => ({ id: p.id, name: p.name })),
         kpis: s.kpis.map((k) => ({ id: k.id, label: k.label, value: k.value, ...dated(k) })),
       })),

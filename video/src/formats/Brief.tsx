@@ -15,10 +15,9 @@ import {AiLabel, Arc, Captions, Kicker, Pin, Progress, Sounds, SourceLine, LangC
 import {BRIEF_TIMING, briefTimeline, estimateSegment} from './timing';
 import type {BriefPlan, BriefStory, Earlier} from './types';
 import {shortDate} from './dates';
-import {BRIEF_CAPTION, CARD, CONTEXT, HEADLINE, SLOT_BOTTOM, cardHeight, cardTiming, contextBottom, headlineBottom, headlineSize, kpiMeta, pinFade, secondBeat} from './beats';
+import {BRIEF_CAPTION, BRIEF_MAP_CY as MAP_CY, CARD, CONTEXT, HEADLINE, SLOT_BOTTOM, cardHeight, cardTiming, contextBottom, headlineBottom, headlineSize, kpiMeta, pinFade, secondBeat} from './beats';
 
 /** The map's centre line; the top of the photo band, and how far above the band or the card the story's pin must stay. */
-const MAP_CY = H * 0.47;
 const BAND_TOP = 830;
 const PIN_CLEAR = 60;
 
@@ -99,7 +98,7 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
           const fades = all.map(({xy}) => (xy ? pinFade(xy[1], clearTop, clearBottom) : 0));
           return (
             <>
-              <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={spots[0].show ? st.place.name.toUpperCase() : undefined} t={t} t0={starts[i] + landed} color={C.red} align={spots[0].align} dy={spots[0].dy} fade={fades[0]} />
+              {st.nowhere ? null : <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={spots[0].show ? st.place.name.toUpperCase() : undefined} t={t} t0={starts[i] + landed} color={C.red} align={spots[0].align} dy={spots[0].dy} fade={fades[0]} />}
               {st.arcs.map((a, k) => (
                 <Pin key={k} p={p} lon={ends[k].lon} lat={ends[k].lat} label={spots[k + 1].show ? ends[k].name.toUpperCase() : undefined} t={t} t0={a.kind === 'strike' ? arcAt(k) - 0.3 : starts[i] + BRIEF_TIMING.hop + 0.6 + k * 0.3} kind="dot" color={C.ink} align={spots[k + 1].align} dy={spots[k + 1].dy} fade={fades[k + 1]} />
               ))}

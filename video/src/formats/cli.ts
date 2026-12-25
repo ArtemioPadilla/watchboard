@@ -34,7 +34,7 @@ import type { FeatureCollection } from 'geojson';
 import { buildGazetteer } from '../../../src/lib/gazetteer.js';
 import { SiteVideoSchema, videoStem, type SiteVideo } from '../../../src/lib/site-videos.js';
 import { briefContext, deepContext, modelView, type BriefContext, type DeepContext } from './context.js';
-import { categoryColors, gazetteerInputs, loadEvents, loadKpis, loadMapPoints, loadShownVideos, loadTrackers, type TrackerEvent } from './data.js';
+import { categoryColors, gazetteerInputs, gazetteerReader, loadEvents, loadKpis, loadMapPoints, loadShownVideos, loadTrackers, placeWorld, type TrackerEvent } from './data.js';
 import { cropForCams, loadGeoSources } from './geo-crop.js';
 import { judgeBrief, judgeDeep } from './judge.js';
 import { fetchPhoto, photoGate } from './photos.js';
@@ -88,7 +88,7 @@ function cmdPlan(): number {
   const eventsBySlug = new Map<string, TrackerEvent[]>();
   for (const t of trackers) eventsBySlug.set(t.slug, loadEvents(t.slug, format === 'brief' ? 10 : 50));
   const videos = loadShownVideos();
-  const gz = buildGazetteer(gazetteerInputs());
+  const gzOf = gazetteerReader(buildGazetteer(gazetteerInputs()), placeWorld());
   const md: string[] = [];
   let ctx: BriefContext | DeepContext;
 
@@ -106,7 +106,7 @@ function cmdPlan(): number {
       return SKIP;
     }
     const kpis = new Map(picks.map((p) => [p.tracker.slug, loadKpis(p.tracker.slug)]));
-    ctx = briefContext(date, picks, kpis, gz, world, trackers.length, eventsBySlug);
+    ctx = briefContext(date, picks, kpis, gzOf, world, trackers.length, eventsBySlug);
   } else {
     const kpiCount = new Map(trackers.map((t) => [t.slug, loadKpis(t.slug).length]));
     const { pick, ranked, excluded } = pickDeepDive(trackers, eventsBySlug, kpiCount, videos, date, opt('slug') || undefined);
@@ -119,7 +119,7 @@ function cmdPlan(): number {
       return SKIP;
     }
     const slug = pick.tracker.slug;
-    ctx = deepContext(date, pick, eventsBySlug.get(slug) ?? [], loadKpis(slug), loadMapPoints(slug), categoryColors(slug), gz, world);
+    ctx = deepContext(date, pick, eventsBySlug.get(slug) ?? [], loadKpis(slug), loadMapPoints(slug), categoryColors(slug), gzOf(pick.tracker), world);
   }
   writeJson(file('context.json'), ctx);
   writeJson(file('model-context.json'), modelView(ctx));

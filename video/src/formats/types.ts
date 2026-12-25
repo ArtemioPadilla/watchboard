@@ -115,6 +115,8 @@ export const BriefStorySchema = z.object({
   /** What the voice says for this story. */
   say: z.string().min(8),
   place: PlaceSchema,
+  /** The story names no place: the globe without a pin. */
+  nowhere: z.boolean().optional(),
   /** Country names (as the world map names them) tinted as the story's focus. */
   focus: z.array(z.string()),
   cam: CamSchema,

@@ -12,6 +12,8 @@ export const secondBeat = (seg: { duration: number; words: Word[] }): number => 
 
 /** The captions' line in the brief, between the picture and the figure: what sits above ends at SLOT_BOTTOM. */
 export const BRIEF_CAPTION = { top: 1138, size: 54 };
+/** The height at which the brief's map puts the camera's centre. */
+export const BRIEF_MAP_CY = 1920 * 0.47;
 export const SLOT_BOTTOM = 1122;
 
 /** The card's type and spacing, in pixels; a line holds at least 42 characters. */
