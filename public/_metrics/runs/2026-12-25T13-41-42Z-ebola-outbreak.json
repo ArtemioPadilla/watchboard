@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-25T13:41:42Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ebola-outbreak"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9VdTcxME5rUXI0WVhkeWdUT1B0bm1xcVotN3FlQUdsazBzMUYyZTZHZ0tNeXVwOHZXNEdPNXJWZm9CTVJOS3JZUS1hRQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
