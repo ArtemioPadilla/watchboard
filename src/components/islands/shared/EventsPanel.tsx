@@ -1,7 +1,9 @@
+import TierPill from './TierPill';
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FlatEvent } from '../../../lib/timeline-utils';
-import { usableMedia, sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
+import { usableMedia, sizedThumbnail, photoCredit, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 import { weaponColorHex } from '../../../lib/map-style';
+import { paragraphs } from '../../../lib/paragraphs';
 import { eventTypeBadge } from '../../../lib/ontology/event-types';
 import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
 import { formatDate, formatDateRange } from '../../../lib/timeline-bar-utils';
@@ -204,17 +206,17 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
 
                     {isExpanded && (
                       <div id={detailId} className="map-event-detail">
-                        <p className="map-event-body">{ev.detail}</p>
+                        {paragraphs(ev.detail).map((p, i) => <p key={i} className="map-event-body">{p}</p>)}
 
                         <div className="map-event-sources">
                           {ev.sources.map((src, i) => (
-                            <span key={i} className={`source-chip t${src.tier}`}>
+                            <span key={i} className="map-event-source">
                               {src.url ? (
                                 <a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a>
                               ) : (
                                 src.name
                               )}
-                              <span className="map-event-tier">T{src.tier}</span>
+                              <TierPill tier={src.tier} locale={locale} />
                               {!src.url && <span className="map-event-pole">{t('sources.noLink', locale)}</span>}
                               {src.pole && (
                                 <span className="map-event-pole">{POLE_LABELS[src.pole] || src.pole}</span>
@@ -226,7 +228,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                         {media.length > 0 && (
                           <div className="map-event-media">
                             {media.map((m, i) => (
-                              <a key={i} href={m.url} target="_blank" rel="noopener noreferrer" className="map-event-media-link">
+                              <a key={i} href={m.url} target="_blank" rel="noopener noreferrer" className="map-event-media-link" title={photoCredit(m)}>
                                 {m.thumbnail ? (
                                   <span style={{ position: 'relative', display: 'inline-block', lineHeight: 0 }}>
                                     <img

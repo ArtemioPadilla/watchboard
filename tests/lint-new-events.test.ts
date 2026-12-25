@@ -220,6 +220,8 @@ describe('fetchSourceTexts', () => {
       const online = await lintRepo({ root: dir, now: NOW, triage: false, fetchImpl });
       expect(online.issues.map((i) => i.rule)).toEqual(['stale-source']);
       expect(online.fetch).toMatchObject({ fetched: 1 });
+      const lastYear = await lintRepo({ root: dir, now: NOW, triage: false, fetchImpl: async () => ({ ok: true, status: 200, headers: { get: () => 'text/html' }, text: async () => page('2025-10-17', 'x') }) });
+      expect(lastYear.issues.map((i) => [i.rule, i.severity])).toEqual([['old-source', 'error']]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

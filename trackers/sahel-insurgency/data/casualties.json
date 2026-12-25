@@ -1,39 +1,29 @@
 [
   {
-    "id": "total-conflict-deaths-2012-2024",
-    "category": "Total Conflict Deaths — Sahel (2012–2024)",
-    "killed": "100,000+",
-    "injured": "Unknown (undercounted)",
-    "source": "Africa Center for Strategic Studies / ACLED cumulative",
-    "tier": 3,
-    "contested": "heavily",
-    "note": "Includes militant Islamist group attacks, inter-communal violence, and security force operations. Africa Center reports 150,000+ deaths from militant groups across the continent; Sahel accounts for the majority.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
-  },
-  {
     "id": "minusma-peacekeepers",
     "category": "MINUSMA Peacekeepers (2013–2023)",
-    "killed": "304",
+    "killed": "311",
     "injured": "~500+",
-    "source": "UN Peacekeeping — official record",
+    "source": "UN Peacekeeping (Dec 31, 2023)",
     "tier": 1,
     "contested": "no",
-    "note": "175 deaths by 'malicious act' (hostile fire, IEDs, ambushes); 129 by accident, illness, or other. This makes MINUSMA the deadliest UN peacekeeping mission in history. Personnel from 56 contributing countries.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "More than half were killed by hostile acts (fire, IEDs, ambushes). This makes MINUSMA the deadliest UN peacekeeping mission in history. Personnel from 56 contributing countries.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://peacekeeping.un.org/sites/default/files/stats_by_mission_appointment_type_3_94_december_2023.pdf"
   },
   {
     "id": "operation-serval-militants",
-    "category": "Militants Killed — Operation Serval (2013)",
-    "killed": "~625",
+    "category": "Militants Killed — Mali Offensive (Jan–Mar 2013)",
+    "killed": "~600",
     "injured": "Unknown",
-    "source": "French Ministry of Defence estimates",
-    "tier": 2,
+    "source": "Malian army, via IOL (Mar 27, 2013)",
+    "tier": 3,
     "contested": "partial",
-    "note": "French military estimate for jihadist fighters killed during Operation Serval (January–July 2013). Includes airstrikes and ground combat. 7 French soldiers were killed in Serval.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "Estimate of the Malian army for the jihadist fighters killed since January 11, 2013, in the offensive that France joined with Operation Serval. Includes airstrikes and ground combat. 7 French soldiers were killed in Serval.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.iol.co.za/news/africa/hundreds-of-rebels-killed-in-mali-1492878"
   },
   {
     "id": "moura-massacre-2022",
@@ -43,45 +33,49 @@
     "source": "UN OHCHR Report — May 12, 2023",
     "tier": 1,
     "contested": "heavily",
-    "note": "UN OHCHR: at least 500 unlawfully executed (min. figure). ~20 women and 7 children killed. 58 women/girls raped. Initial HRW figure ~300. Malian government claims only 203 'terrorists.' The worst single atrocity of the Sahel conflict.",
+    "note": "The UN human rights office counts at least 500 people unlawfully executed, ~20 women and 7 children among them. The Malian government claims only 203 'terrorists.' It is the worst single atrocity of the Sahel conflict.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://news.un.org/en/story/2023/05/1136607"
   },
   {
     "id": "sahel-civilians-2023",
     "category": "Civilian Deaths — Sahel Region (2023)",
     "killed": "7,800+",
     "injured": "Unknown",
-    "source": "ACLED — January–August 2023",
-    "tier": 3,
+    "source": "ACLED via TimesLIVE (Jan–Jul 2023)",
+    "tier": 2,
     "contested": "partial",
     "note": "ACLED records 7,800+ civilian deaths in security incidents across the Sahel in the first 8 months of 2023 — a record high. Includes jihadist attacks, inter-communal violence, and security force operations.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.timeslive.co.za/news/africa/2023-08-08-sahel-deaths-are-surging-contradicting-juntas-security-claims/"
   },
   {
     "id": "burkina-faso-deaths-2023",
     "category": "Conflict Deaths — Burkina Faso (2023)",
-    "killed": "6,000+",
+    "killed": "8,000+",
     "injured": "Unknown",
-    "source": "ACLED (conservative estimate) 2023",
+    "source": "ACLED Conflict Watchlist 2024",
     "tier": 3,
     "contested": "evolving",
     "note": "Burkina Faso experienced record violence in 2023, with both jihadist attacks and security force reprisals against civilians. ACLED applies conservative methodology; actual toll likely higher given media restrictions.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://acleddata.com/conflict-watchlist-2024/sahel"
   },
   {
     "id": "ogossagou-massacre-2019",
     "category": "Ogossagou Massacre — Fulani Civilians (March 23, 2019)",
     "killed": "~160",
     "injured": "Unknown",
-    "source": "Human Rights Watch / MINUSMA",
+    "source": "FIDH, 2019",
     "tier": 3,
     "contested": "partial",
     "note": "Dogon hunters' militia (Dan Nan Ambassagou) attack on Fulani village of Ogossagou, Mopti Region. Worst inter-communal atrocity in Mali's modern history. A second attack on February 14, 2020 killed 35 more.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://fidh.org/en/region/Africa/mali/central-mali-perpetrators-of-ogassagou-massacre-should-be-arrested"
   },
   {
     "id": "nondin-soro-massacre-2024",
@@ -91,81 +85,75 @@
     "source": "Human Rights Watch / Amnesty International",
     "tier": 3,
     "contested": "heavily",
-    "note": "Burkina Faso military forces and VDP killed at least 223 civilians including 56 children. Junta denies. HRW and Amnesty call it a potential crime against humanity. No accountability proceedings.",
+    "note": "Burkina Faso military forces and VDP killed at least 223 civilians including 56 children. Junta denies. HRW and Amnesty call it a potential crime against humanity.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/news/2024/04/25/burkina-faso-army-massacres-223-villagers"
   },
   {
     "id": "jnim-attack-deaths-2024",
     "category": "JNIM Attack Deaths (2024)",
     "killed": "1,454",
     "injured": "Unknown",
-    "source": "Institute for Economics and Peace — GTI 2025",
+    "source": "Global Terrorism Index 2025",
     "tier": 3,
     "contested": "partial",
-    "note": "46% increase over 2023. Makes JNIM one of the four deadliest terrorist organizations globally. Average 10 deaths per attack. Operations across Mali, Burkina Faso, Niger, and expanding into coastal states.",
+    "note": "46% increase over 2023. Makes JNIM one of the four deadliest terrorist organizations globally. Average 10 deaths per attack.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.visionofhumanity.org/wp-content/uploads/2025/03/Global-Terrorism-Index-2025.pdf"
   },
   {
     "id": "inates-attack-2019",
     "category": "Inates Military Base Attack — Niger (December 10, 2019)",
     "killed": "71",
     "injured": "~Unknown",
-    "source": "AFP / Nigerien government",
+    "source": "Al Jazeera, December 11, 2019",
     "tier": 2,
     "contested": "no",
     "note": "Deadliest single attack in Nigerien military history. ISGS pre-dawn motorcycle assault on the Inates military camp, Tillabéri Region.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2019/12/11/scores-of-soldiers-killed-in-niger-base-attack"
   },
   {
     "id": "tongo-tongo-2017",
     "category": "Tongo Tongo Ambush — US/Nigerien Forces (October 4, 2017)",
     "killed": "8 (4 US, 4 Nigerien)",
     "injured": "2 US, 1 Nigerien",
-    "source": "US Pentagon / DoD investigation",
-    "tier": 1,
+    "source": "Military Times, June 6, 2019",
+    "tier": 3,
     "contested": "partial",
     "note": "Largest US combat loss in Africa since Somalia 1993. ISGS ambush of US Special Forces and Nigerien soldiers near Tongo Tongo village, Tillabéri Region. Prompted congressional investigation.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.militarytimes.com/news/your-military/2019/06/06/shanahan-closes-review-of-niger-ambush-that-killed-four-us-soldiers-seeks-no-further-punishments/"
   },
   {
     "id": "boulkessi-attack-june-2025",
     "category": "Boulkessi Base Attack — FAMa (June 1, 2025)",
     "killed": "60+",
     "injured": "~220 taken hostage",
-    "source": "AFP / JNIM media claims",
-    "tier": 2,
+    "source": "AP via CP24, June 3, 2025",
+    "tier": 3,
     "contested": "partial",
     "note": "JNIM assault on Boulkessi military base near Mali-Burkina Faso border. Among the heaviest single-day Malian military losses. Junta has not officially confirmed full casualty figures.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "timbuktu-attack-june-2025",
-    "category": "Timbuktu Coordinated Attacks — FAMa/Russia (June 2, 2025)",
-    "killed": "60+",
-    "injured": "Unknown",
-    "source": "AFP / Le Monde",
-    "tier": 2,
-    "contested": "partial",
-    "note": "JNIM simultaneous assault on Timbuktu military base, checkpoints, and Russian Africa Corps airbase. At least 60 FAMa confirmed killed. Russian casualties not disclosed.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cp24.com/news/world/2025/06/03/extremists-kill-dozens-of-soldiers-at-a-mali-military-base-sources-say"
   },
   {
     "id": "french-barkhane-deaths",
     "category": "French Military Deaths — Operations Serval and Barkhane (2013–2022)",
     "killed": "~57",
     "injured": "~150+",
-    "source": "French Ministry of Defence",
-    "tier": 1,
+    "source": "French National Assembly defence committee, April 14, 2021",
+    "tier": 3,
     "contested": "no",
     "note": "7 killed in Operation Serval (2013–2014), approximately 50 more in Barkhane (2014–2022). France considers these among the highest military casualties in post-WWII French operations.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cion_def/l15cion_def2021048_compte-rendu.pdf"
   },
   {
     "id": "bagade-attack-march-2026",
@@ -175,80 +163,60 @@
     "source": "AFP (via security officials) / NAMPA / TRT Afrika",
     "tier": 2,
     "contested": "evolving",
-    "note": "JNIM assault on Bagade military post in northern Burkina Faso killed at least 14 soldiers; some reports indicate up to 20 security force members including VDP killed. JNIM released video showing ~15 dead soldiers. Junta has not issued official casualty confirmation. Part of a sustained JNIM offensive campaign (30+ attacks, 120+ security forces killed) in Burkina Faso since February 2026.",
+    "note": "JNIM's assault killed at least 14 soldiers; some reports speak of up to 20, volunteers included. The junta has issued no official count.",
     "lastUpdated": "2026-03-29T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.trtafrika.com/english/article/8f5540cb7758"
   },
   {
     "id": "sanama-attack-march-2026",
-    "category": "Sanama Army Post Attack — Niger (March 25, 2026)",
-    "killed": "6",
+    "category": "Sanam Army Post Attack, Niger (March 24, 2026)",
+    "killed": "7",
     "injured": "Unknown",
-    "source": "Pravda Burkina Faso (citing IS-Sahel claim) / ACLED",
+    "source": "Zagazola Makama, via Metis, March 2026",
     "tier": 3,
     "contested": "evolving",
-    "note": "IS-Sahel claimed responsibility for the attack on Niger Army positions at Sanama, Tillabéri Region. 6 soldiers confirmed killed. Consistent with IS-Sahel's ongoing campaign against military positions in western Niger. Tillabéri has seen nearly 1,300 killed in preceding months per ACLED.",
-    "lastUpdated": "2026-03-29T16:18:42Z",
-    "static": true
+    "note": "Seven soldiers were killed near Sanam, in the Tillabéri region. Islamic State’s Sahel branch claimed the attack.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://metis.fenixinsight.com/event/596627"
   },
   {
     "id": "niger-post-coup-deaths",
-    "category": "Niger — Jihadist Fatalities Post-Coup (2023–2024)",
-    "killed": "1,655+",
+    "category": "Niger: Deaths Linked to Jihadists in the Year After the Coup (Jul 2023–Jul 2024)",
+    "killed": "1,599",
     "injured": "Unknown",
-    "source": "ACLED 2024",
+    "source": "ACLED, via Africa Defense Forum, September 2024",
     "tier": 3,
     "contested": "evolving",
-    "note": "Fatalities linked to Islamist militants in Niger quadrupled in the first year after the July 2023 coup, with a 61% increase in battle-related deaths. IS-Sahel and JNIM both escalated operations after US forces were expelled.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "niger-tillaberi-village-massacre-apr18-2026",
-    "category": "Niger — Tillabéri Village Massacre (April 18, 2026)",
-    "killed": "19+",
-    "injured": "2",
-    "source": "Africa Defense Forum / Niger government statement",
-    "tier": 3,
-    "contested": "evolving",
-    "note": "Armed militants killed at least 19 civilians and wounded 2 in a raid on a village in Niger's Tillabéri Region on April 18, 2026. The Niger government described the attackers as 'armed bandits'; the motorcycle-mounted raid pattern is consistent with IS-Sahel Province (ISSP) operations documented extensively across Tillabéri in 2025–2026. Tillabéri has seen over 1,200 conflict deaths in 2025 alone per ACLED. The attack came amid the April 2–17 ISGS-JNIM inter-jihadist clashes in the same region, further complicating the threat environment.",
-    "lastUpdated": "2026-04-19T12:00:00Z",
-    "static": true
+    "note": "Deaths linked to Islamist militants doubled in the first year after the July 2023 coup, from 770 to 1,599.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://adf-magazine.com/2024/09/nigeriens-struggle-after-year-of-military-rule/"
   },
   {
     "id": "isgs-jnim-niger-clashes-apr2026",
     "category": "ISGS vs. JNIM Inter-Jihadist Clashes — Niger Tillabéri (Apr 2–17, 2026)",
-    "killed": "50+ (both sides)",
+    "killed": "35 JNIM fighters (claimed by IS-Sahel)",
     "injured": "Unknown",
-    "source": "Thomson Reuters / Pravda Mali summary",
-    "tier": 2,
+    "source": "Reuters via WHBL, April 9, 2026",
+    "tier": 3,
     "contested": "evolving",
-    "note": "First documented direct armed combat between IS-Sahel Province (ISGS) and JNIM inside Niger. ISGS initially claimed killing 35 JNIM operatives on April 2; JNIM retaliated April 5. Combined casualties exceeded 50 fighters killed on both sides by April 17. The clashes represent an historic escalation of the inter-jihadist rivalry into Niger territory, where both groups now directly contest the Tillabéri corridor.",
-    "lastUpdated": "2026-04-19T12:00:00Z",
-    "static": true
+    "note": "First documented direct armed combat between IS-Sahel Province (ISGS) and JNIM inside Niger. ISGS initially claimed killing 35 JNIM operatives on April 2; JNIM retaliated April 5. The clashes represent an historic escalation of the inter-jihadist rivalry into Niger territory, where both groups now directly contest the Tillabéri corridor.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://whbl.com/2026/04/09/fighting-between-sahel-based-jihadist-rivals-spills-into-niger/"
   },
   {
     "id": "fab-torodo-nakamba-apr2026",
-    "category": "JNIM Emir Eliminated — Nakamba Sector, Burkina Faso (April 2026)",
-    "killed": "1 (Torodo/Abdul Bashir) + others",
+    "category": "JNIM Emir Killed in the Nakamba Sector, Burkina Faso (January 16, 2026)",
+    "killed": "57",
     "injured": "Unknown",
-    "source": "Pravda Burkina Faso / Pravda Mali — April 18, 2026",
+    "source": "Sidwaya, via allAfrica, April 6, 2026",
     "tier": 3,
     "contested": "evolving",
-    "note": "FAB eliminated JNIM field commander Karim Torodo (alias Abdul Bashir), age ~35, who commanded JNIM operations in Burkina Faso's Nakamba sector. Torodo had been wanted since June 2023 with a 175 million CFA franc reward. Operation was part of the FAB's April 2026 counterinsurgency campaign, which also killed approximately 100 militants near Arbinda on April 13–14. JNIM has not issued a martyrdom statement; additional combat casualty figures from the Nakamba operation are unconfirmed.",
-    "lastUpdated": "2026-04-20T13:45:22Z",
-    "static": true
-  },
-  {
-    "id": "ayorou-nga-attack-apr19-2026",
-    "category": "Ayorou NGA Camp Attack — Niger (April 19, 2026)",
-    "killed": "3",
-    "injured": "Unknown",
-    "source": "Pravda Niger — April 19, 2026",
-    "tier": 3,
-    "contested": "evolving",
-    "note": "Armed militants attacked a Niger National Guard (Garde Nationale du Niger) camp at Ayorou, Tillabéri Region on April 19, 2026. 3 soldiers confirmed killed. Attack pattern consistent with IS-Sahel Province (ISSP) operations documented in Tillabéri. Niger government did not formally attribute responsibility. Part of sustained ISSP pressure on border security posts along the Mali-Niger corridor following US military withdrawal from Air Base 201 (Agadez) in August 2024.",
-    "lastUpdated": "2026-04-22T14:32:00Z",
+    "note": "The army said the operation of January 16, announced in April, killed 57 fighters, among them the commander Karim Torodo, wanted since June 2023 with a reward of 175 million CFA francs.",
+    "lastUpdated": "2026-12-25",
     "static": true
   },
   {
@@ -256,12 +224,13 @@
     "category": "Burkina Faso Civilian Killings — All Parties (Jan 2023–Aug 2025)",
     "killed": "1,837+",
     "injured": "Unknown (mass displacement documented)",
-    "source": "HRW 'None Can Run Away' Report — April 2, 2026",
-    "tier": 3,
+    "source": "Human Rights Watch, via Al Jazeera, April 2, 2026",
+    "tier": 2,
     "contested": "heavily",
-    "note": "HRW verified 1,837 civilian killings across 57 incidents. Government forces (FAB + VDP militias) attributed with 1,200+ killings; JNIM/IS-Sahel with the remainder. Burkinabè junta denies findings as disinformation. Findings include deliberate JNIM killings of 100+ civilians in Sourou Province (Gonon, Lanfièra, Mara, Tiao villages) accused of VDP support. HRW concluded all parties committed war crimes. No accountability proceedings initiated.",
+    "note": "HRW verified 1,837 civilian killings across 57 incidents. Government forces (FAB + VDP militias) attributed with 1,200+ killings; JNIM/IS-Sahel with the remainder. Burkinabè junta denies findings as disinformation.",
     "lastUpdated": "2026-04-02T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/4/2/burkina-faso-military-allies-committing-horrific-civilian-abuses-hrw"
   },
   {
     "id": "fama-dioura-airstrike-apr23-2026",
@@ -271,22 +240,23 @@
     "source": "FAMa DIRPA General Staff Statement — April 23, 2026 / Gnawo / Pravda Mali",
     "tier": 3,
     "contested": "evolving",
-    "note": "FAMa's General Staff announced airstrikes northwest of Dioura, Mopti Region, neutralized 60+ jihadist fighters and destroyed a major terrorist base. Attribution to JNIM/Katiba Macina is consistent with the operational theater. Figures are self-reported by FAMa; independent verification is impossible due to restrictions on media access to conflict zones in Mopti Region. Dioura area has been a Katiba Macina operational zone since 2016.",
+    "note": "Figures are self-reported by FAMa; independent verification is impossible due to restrictions on media access to conflict zones in Mopti Region.",
     "lastUpdated": "2026-04-24T00:00:00Z",
     "sourceUrl": "https://mali.news-pravda.com/world/2026/04/23/14301.html",
     "static": true
   },
   {
     "id": "mali-offensive-cumulative-toll-apr30-2026",
-    "category": "Mali Crisis — Cumulative Confirmed Casualties (Apr 25–30, 2026)",
-    "killed": "4+ confirmed; 1,000+ claimed by FAMa/Russia (contested)",
-    "injured": "16+ (official government figure — likely understated)",
-    "source": "Reuters / Al Jazeera / Wikipedia (2026 Mali attacks) / Long War Journal — April 30, 2026",
-    "tier": 4,
+    "category": "Civilians Killed in Gao and Kidal, Mali (Apr 25, 2026)",
+    "killed": "13",
+    "injured": "Unknown",
+    "source": "Human Rights Watch, June 29, 2026",
+    "tier": 3,
     "contested": "heavily",
-    "note": "Confirmed deaths: Defence Minister Gen. Sadio Camara (47), his wife, two grandchildren (April 25–26, Kati); plus undisclosed FAMa losses. Goïta's government announced 16 wounded (officially). FAMa and Africa Corps cumulatively claimed 1,000+ insurgents killed and 100+ vehicles destroyed across the April 25–30 period — figures independent analysts describe as grossly inflated given the scale of territorial losses sustained. JNIM and FLA fighter casualties unverifiable. Africa Corps lost 1 Mi-35 helicopter (crew killed). At least 13,000 civilians displaced since October 2025; post-offensive displacement rising. No independent casualty verification possible due to media access restrictions in affected zones.",
-    "lastUpdated": "2026-04-30T14:30:00.000Z",
-    "static": true
+    "note": "Human Rights Watch documented 13 civilians killed. There is no full count of the offensive: the army and Russia’s Africa Corps claim more than 1,000 fighters killed, a figure nobody has verified. Defence Minister Sadio Camara was killed in Kati the same day.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/news/2026/06/29/mali-grave-abuses-amid-renewed-fighting"
   },
   {
     "id": "jnim-bagare-vdp-attack-may2-2026",
@@ -296,7 +266,7 @@
     "source": "The Defense Post / Pravda Burkina Faso — May 2, 2026",
     "tier": 3,
     "contested": "evolving",
-    "note": "JNIM motorcycle-mounted assault on VDP post at Bagare, Passor province, northern Burkina Faso. At least 11 VDP (Volunteers for the Defense of the Motherland) volunteers killed in an attack lasting over an hour. Shops, vehicles, and motorcycles burned. JNIM claimed seizure of a 'military post belonging to the Burkinabe militias.' Figures are from NGO/regional media sources; Burkinabè government has not issued an official casualty confirmation. Attack occurred amid simultaneous JNIM pressure on Mali (Bamako siege) demonstrating coordinated multi-country Sahel operations.",
+    "note": "Volunteers of the VDP militia, killed in an attack of over an hour that JNIM claimed. The figure comes from NGOs and regional media; the government has not confirmed it.",
     "lastUpdated": "2026-05-04T14:32:18.000Z",
     "sourceUrl": "https://thedefensepost.com/2026/05/02/civilians-killed-jihadists-burkina/",
     "static": true
@@ -309,21 +279,10 @@
     "source": "Al Jazeera / Reuters / France 24 / Africanews — April 25–26, 2026",
     "tier": 2,
     "contested": "evolving",
-    "note": "Defence Minister General Sadio Camara (age 47) was killed by a JNIM suicide car bomb at his Kati residence on April 25; confirmed April 26. His second wife and two grandchildren were also killed. Government spokesperson confirmed 16 wounded (civilians and military). FAMa claimed 'several hundred assailants neutralized' — not independently verified. No confirmed military death toll released. FLA seized Kidal; Africa Corps withdrew under FLA escort April 26. Kidal losses represent the single largest territorial setback for the Mali-Russia axis since their partnership began.",
+    "note": "Defence Minister Sadio Camara died in a JNIM car bombing at his home in Kati, with his second wife and two grandchildren. The army claims to have killed several hundred attackers, which nobody has verified, and has released no toll of its own.",
     "lastUpdated": "2026-04-26T15:45:00.000Z",
-    "static": true
-  },
-  {
-    "id": "jnim-djibo-assault-may11-2026",
-    "category": "JNIM Assault on Djibo — Burkina Faso (May 11, 2026)",
-    "killed": "100–200+",
-    "injured": "Unknown; women abducted",
-    "source": "NBC News / International Crisis Group / ICTJ — May 2026",
-    "tier": 2,
-    "contested": "evolving",
-    "note": "100+ confirmed floor per NBC News/ICTJ; ICG cites 'between 100 and 200 civilians and soldiers.' JNIM claimed 200 Burkinabe soldiers killed (unverified). At least 26 civilians summarily executed in neighborhoods. FAB fighter jet turned back; drones not deployed. Largest single JNIM operation in Burkina Faso. Djibo had been blockaded since 2022 with only air resupply; occupation demonstrated JNIM capacity to hold provincial capitals for operational periods.",
-    "lastUpdated": "2026-05-11T14:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/4/26/malis-defence-minister-sadio-camara-killed-amid-coordinated-attacks"
   },
   {
     "id": "jnim-porga-benin-attack-may7-2026",
@@ -333,70 +292,23 @@
     "source": "Pravda Burkina Faso — May 11, 2026",
     "tier": 3,
     "contested": "evolving",
-    "note": "JNIM attacked a Beninese military post at Porga, Atacora Department, northern Benin. 7 soldiers killed; weapons and motorcycles seized. Represents JNIM's southward expansion into Gulf of Guinea coastal states through the W-Arly-Pendjari park corridor. Confirmed by pro-junta/ACLED-aligned monitoring; Beninese government has not issued an official statement as of May 12, 2026.",
+    "note": "JNIM attacked a Beninese military post at Porga, Atacora Department, northern Benin. 7 soldiers killed; weapons and motorcycles seized.",
     "lastUpdated": "2026-05-12T15:00:00.000Z",
     "sourceUrl": "https://burkina-faso.news-pravda.com/en/world/2026/05/11/6539.html",
     "static": true
   },
   {
-    "id": "jnim-diapaga-assault-may13-2026",
-    "category": "JNIM Assault on Diapaga — Est Region, Burkina Faso (May 12–13, 2026)",
-    "killed": "50+",
-    "injured": "Unknown",
-    "source": "Zagazola Makama — May 13, 2026",
-    "tier": 3,
-    "contested": "evolving",
-    "note": "Zagazola Makama reported 50+ soldiers and VDP volunteers killed as JNIM overran the Diapaga army outpost in Burkina Faso's Est Region. JNIM combined the Djibo (May 11) and Diapaga (May 13) attacks in a 200+ total claim; Diapaga-specific figures cannot be independently disaggregated. FAB has not issued official figures. Diapaga was the last major FAB buffer before the Togolese border; its fall represents JNIM's southernmost confirmed provincial-outpost seizure in Burkina Faso's Est Region.",
-    "lastUpdated": "2026-05-13T15:15:00.000Z",
-    "static": true
-  },
-  {
-    "id": "diafarabe-fulani-executions-may2026",
-    "category": "Fulani Civilian Executions — Diafarabé, Mopti Region, Mali (May 12–15, 2026)",
-    "killed": "22 (confirmed in graves); 8 unaccounted",
-    "injured": "Unknown",
-    "source": "Amnesty International / FIDH / The Africa Report — May 15, 2026",
-    "tier": 2,
-    "contested": "evolving",
-    "note": "At least 30 Fulani men arrested May 12 at Diafarabé cattle market by Malian soldiers and Dozo militia; 22 bodies found May 15 in two mass graves on south bank of Niger River. Victims aged 32–67; bound, blindfolded, transported by canoe, throats slit. 8 arrested men unaccounted for. Malian junta has not issued a statement. Amnesty International called for 'urgent investigation.' Pattern consistent with Moura (2022, 500+ killed) and Ogossagou (2019, ~160 killed) — FAMa/auxiliary killings of Fulani men presumed to be JNIM sympathizers based on ethnicity. The Africa Report quoted survivor: 'They slit their throats one by one.'",
-    "lastUpdated": "2026-05-15T14:35:22.000Z",
-    "static": true
-  },
-  {
     "id": "jnim-mopti-twin-village-massacres-may8-2026",
     "category": "JNIM Twin Village Massacres — Korikori and Gomossogou, Mopti Region (May 8, 2026)",
-    "killed": "30–50+",
+    "killed": "35–50+",
     "injured": "Unknown",
-    "source": "Al Jazeera / AFP / Gulf News / WAMAPS — May 7–8, 2026",
+    "source": "AFP via Gulf News, May 8, 2026",
     "tier": 2,
     "contested": "evolving",
-    "note": "AFP initially reported 'at least 30 killed'; diplomatic sources told Reuters the toll reached at least 50; WAMAPS cited 'more than 50 villagers killed, several still missing.' JNIM simultaneously raided Korikori and Gomossogou in Mopti Region, central Mali, on the night of May 6–7. Victims included militiamen, teenagers, and children. JNIM cited the Dan Na Ambassagou (DNA) self-defense militia's cooperation with FAMa as justification. FAMa launched a subsequent 'targeted operation' neutralizing approximately a dozen JNIM fighters. No independent verification of exact toll possible under junta media restrictions in Mopti Region.",
-    "lastUpdated": "2026-05-09T16:10:00.000Z",
-    "static": true
-  },
-  {
-    "id": "msf-mali-refugee-atrocities-mauritania-may2026",
-    "category": "MSF-Documented Atrocities — Malian Refugees in Mauritania (May 2026)",
-    "killed": "Undetermined (mass atrocity testimonies; no systematic count)",
-    "injured": "Hundreds documented with physical/psychological trauma",
-    "source": "MSF / AFP / Africanews — May 19–21, 2026",
-    "tier": 2,
-    "contested": "evolving",
-    "note": "MSF coordinator Mayoury Savant confirmed staff at Doueinkara healthcare centre, Hodh Chargui region, Mauritania are documenting systematic torture, sexual violence against women and men, being burned alive and beheaded, massacres, looting, and destruction of livelihoods among ~300,000 Malian refugees. AFP: 'The survivors' accounts depict a level of horror rarely seen on such a scale in the region.' Alleged perpetrators: FAMa and Africa Corps (formerly Wagner). FIDH/TRIAL International/PALU filed a landmark case before the African Court on Human and Peoples' Rights on April 20, 2026 — the first against a state for contracting private military actors. Malian junta has not responded to the MSF disclosures; media embargo prevents independent access to northern Mali conflict zones.",
-    "lastUpdated": "2026-05-22T14:32:14.000Z",
-    "static": true
-  },
-  {
-    "id": "jnim-goubre-idp-massacre-may22-2026",
-    "category": "JNIM Goubré IDP Camp Massacre — Centre-Nord, Burkina Faso (May 22, 2026)",
-    "killed": "80 total (72 civilians: 45 men, 23 women, 2 girls, 2 boys + 8 VDP fighters)",
-    "injured": "~40",
-    "source": "HRW documentation / UN OCHA statement / JNIM claim — May 22–24, 2026",
-    "tier": 2,
-    "contested": "evolving",
-    "note": "JNIM attacked the Goubré internally displaced persons camp in Burkina Faso's Centre-Nord Region on May 22, 2026. HRW documented 80 killed including 72 civilians across demographic groups: 45 men, 23 women, 2 girls, and 2 boys. Approximately 40 injured. The camp housed ~3,500 displaced people who had already fled earlier JNIM violence. JNIM claimed on May 24 that the attack targeted VDP (Volunteers for the Defense of the Motherland) fighters who used the camp. UN Humanitarian Coordinator Alain Akpadji formally condemned the attack on May 24 and confirmed an aid worker was killed. The camp was shut down following the massacre, forcing 3,500 survivors to seek refuge again. Burkinabè junta has not issued an official casualty confirmation; access to Centre-Nord remains restricted. One of the most severe single JNIM atrocities against internally displaced civilians in the 14-year Sahel crisis.",
-    "lastUpdated": "2026-05-24T00:00:00Z",
-    "static": true
+    "note": "AFP reported at least 30 killed and diplomatic sources told Reuters at least 50, teenagers and children among them. No independent verification is possible under the junta's media restrictions.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://gulfnews.com/amp/story/world/africa/twin-al-qaeda-aligned-attacks-kill-more-than-30-in-mali-1.500532928"
   },
   {
     "id": "fama-drone-strike-tene-san-may18-2026",
@@ -406,58 +318,9 @@
     "source": "Al Jazeera / AFP — May 18, 2026",
     "tier": 2,
     "contested": "evolving",
-    "note": "FAMa armed drones struck a motorbike procession of villagers in Tene locality, San District, Ségou Region, central Mali on May 18, 2026. At least 10 civilians confirmed killed, including children. AFP wire: a local resident stated '10 of our children' were killed; a security source acknowledged drones targeted 'a procession of motorbikes following one another' that drew military attention. A survivor: 'What was supposed to be a moment of joy in the village turned into immense sorrow.' Malian junta has not issued a statement. The strike adds to an acute civilian harm convergence in May 2026: Diafarabé mass graves (22 Fulani men executed, May 12–15), JNIM's Korikori-Gomossogou massacres (May 8, 30–50+ killed), and OHCHR's 'gravely concerning' alert (May 5–6).",
+    "note": "Army drones hit a motorbike procession of villagers; children are among the dead. A security source told AFP that the line of motorbikes had drawn military attention. The junta has not issued a statement.",
     "lastUpdated": "2026-05-21T00:00:00.000Z",
     "sourceUrl": "https://www.aljazeera.com/news/2026/5/18/mali-drone-strikes-kill-at-least-10-civilians-at-wedding",
-    "static": true
-  },
-  {
-    "id": "titao-loroum-convoy-attack-may29-2026",
-    "category": "Civilians Killed — Titao-Sollé Convoy Attack, Loroum Province, Burkina Faso (May 29, 2026)",
-    "killed": "15+",
-    "injured": "Unknown",
-    "source": "Ghana Peace Journal Sahel Diaries / Wikipedia: Titao ambush — May 29, 2026",
-    "tier": 4,
-    "contested": "evolving",
-    "note": "JNIM militants on motorcycles attacked a trading convoy on the Titao-Sollé axis in Loroum Province, Nord Region, Burkina Faso, killing at least 15 civilians including women and children. Burkinabè junta did not issue official figures. Consistent with JNIM's sustained pressure on northern BF commercial supply routes. Part of the ongoing May 2026 multi-district JNIM campaign across Burkina Faso.",
-    "lastUpdated": "2026-05-31T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "barsalogho-icrc-convoy-may30-2026",
-    "category": "ICRC Aid Convoy Ambush — Barsalogho, Sanmatenga Province, Burkina Faso (May 29–30, 2026)",
-    "killed": "13+",
-    "injured": "40+",
-    "source": "Wikipedia: Barsalogho aid convoy attack / Ghana Peace Journal — May 2026",
-    "tier": 4,
-    "contested": "evolving",
-    "note": "JNIM ambushed an ICRC-affiliated aid convoy returning from Foube refugee camp near Barsalogho, escorted by gendarmes. Initial toll: 5 gendarmes + 5 civilians killed; final toll: 13 killed. 40 wounded; 6 gendarmes missing. Among the dead: an ICRC ambulance driver and nurse — persons protected under the Red Cross emblem under IHL. The first confirmed killing of ICRC-emblem personnel in the 2026 Burkina Faso conflict. Junta has not confirmed figures.",
-    "lastUpdated": "2026-05-31T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "burkina-faso-may2026-cumulative-atrocities",
-    "category": "Burkina Faso JNIM Atrocities — May 2026 (All Confirmed Incidents)",
-    "killed": "~300+ (five confirmed major incidents)",
-    "injured": "40+ (ICRC convoy alone)",
-    "source": "NBC News / HRW / TRT World / Ghana Peace Journal / Zagazola Makama / Wikipedia — May 2026",
-    "tier": 4,
-    "contested": "evolving",
-    "note": "Five confirmed JNIM-attributed major atrocities in Burkina Faso in May 2026: (1) Bagare VDP post, Passor Province (May 1–2, 11+ VDP killed); (2) Djibo military base/city occupation, Sahel Region (May 11, 100–200 killed — soldiers, VDP, civilians); (3) Diapaga army outpost, Est Region (May 12–13, 50+ killed); (4) Goubré IDP camp, Centre-Nord Region (May 22, 80 killed including 72 civilians — 45 men, 23 women, 4 children); (5) Kompienbiga livestock market, Est Region (May 31, ~30 killed). Plus JNIM's ICRC convoy ambush near Barsalogho (May 29–30, 13 killed including ICRC humanitarian workers; 40 wounded) and the Titao-Sollé trading convoy massacre (May 29, 15+ civilians killed). Cumulative floor estimate: approximately 300+ killed in verified JNIM operations in Burkina Faso during May 2026 alone — the deadliest single month in Burkina Faso's insurgency history. Traoré junta has not issued official aggregate figures. Independent access to conflict zones remains severely restricted.",
-    "lastUpdated": "2026-06-01T14:22:00.000Z",
-    "static": true
-  },
-  {
-    "id": "kompienbiga-market-massacre-may31-2026",
-    "category": "Civilian Massacre — Kompienbiga Livestock Market, Est Region, Burkina Faso (May 31, 2026)",
-    "killed": "~30",
-    "injured": "Unknown",
-    "source": "TRT World / Punch Newspapers — May 31, 2026",
-    "tier": 2,
-    "contested": "evolving",
-    "note": "Armed gunmen on motorcycles attacked the livestock market in Kompienbiga (Kompienga Province, Est Region) on May 31, 2026, killing approximately 30 civilians before fleeing. Security source attributed the attack to 'armed groups with links to al-Qaeda and Daesh.' Attack occurred during Eid al-Adha (Day 2), when livestock markets are the principal commercial gathering points. Kompienbiga is 60 km south of Diapaga — seized by JNIM on May 13, 2026. Traoré junta did not issue official figures. Brings the total confirmed JNIM-attributed major atrocity deaths in Burkina Faso in May 2026 to approximately 300+ across five distinct incidents.",
-    "lastUpdated": "2026-05-31T00:00:00Z",
-    "sourceUrl": "https://www.trtworld.com/africa/gunmen-kill-at-least-30-in-burkina-faso-attack-36812",
     "static": true
   },
   {
@@ -468,34 +331,23 @@
     "source": "Legit.ng / Sahara Reporters — June 2, 2026",
     "tier": 3,
     "contested": "evolving",
-    "note": "Passenger bus struck a landmine on the Bamako–Kayes highway on June 1, 2026, killing 8 civilians and injuring 42. The western supply corridor connecting Bamako to Senegal and Mauritania. Attack came during the post-Eid 'easing' window identified by The Africa Report — demonstrating JNIM's continued operational tempo on supply corridors even outside declared escalation periods. Consistent with JNIM's 'strategy of asphyxiation' targeting the Dakar–Bamako trade corridor documented by ISS Africa (June 4, 2026).",
+    "note": "A passenger bus hit a landmine on the road that links Bamako with Senegal and Mauritania, one of the supply routes JNIM is trying to cut off.",
     "lastUpdated": "2026-06-05T00:00:00Z",
     "sourceUrl": "https://saharareporters.com/2026/06/02/eight-killed-42-injured-passenger-bus-hits-land-mine-mali-amid-rising-jihadist-attacks",
     "static": true
   },
   {
-    "id": "koumbri-military-base-attack-jun1-2026",
-    "category": "FAB/VDP Killed — Koumbri Military Base, Yatenga Province, Burkina Faso (June 1, 2026)",
-    "killed": "45 soldiers + 10 VDP (contested)",
-    "injured": "Unknown",
-    "source": "Crisis Group CrisisWatch / Islamist insurgency in Burkina Faso — June 2026",
-    "tier": 3,
-    "contested": "heavily",
-    "note": "JNIM fighters overran the military base at Koumbri (Yatenga Province, Nord Region, Burkina Faso) on June 1, 2026, reportedly killing 45 Burkinabè soldiers and 10 VDP — one of the deadliest single-day FAB tolls of the conflict if confirmed. Source: Crisis Group CrisisWatch aggregate and Wikipedia insurgency timeline — no specific primary source article confirmed. Traoré junta imposes strict information blackout on all security incidents; independent verification is not possible. Figures should be treated as preliminary pending independent confirmation. The attack would represent the sixth major JNIM operation in Burkina Faso since May 1, building on the record May 2026 campaign (~300+ killed).",
-    "lastUpdated": "2026-06-05T00:00:00Z",
-    "static": true
-  },
-  {
     "id": "di-camp-dalan-tiere-attacks-jul4-2026",
     "category": "FAB/VDP Killed — Di Military Camp & Dalan/Tiéré, Sourou Province, Burkina Faso (Jul 4, 2026)",
-    "killed": "22–50+ (source-dependent)",
+    "killed": "22+",
     "injured": "Unknown",
-    "source": "AFP via The Defense Post / allAfrica — Jul 7–8, 2026",
-    "tier": 2,
+    "source": "AFP via The Defense Post, July 8, 2026",
+    "tier": 3,
     "contested": "heavily",
-    "note": "Coordinated JNIM assault on the Di military camp (Sourou Province) plus simultaneous strikes on Dalan and Tiéré localities and border positions at Gorgadji, Thiou, and Diin. AFP-sourced reporting cited ~14 soldiers plus 7 civilian VDP killed at Di alone; combined toll across the weekend's attacks ranged from 'at least 22 soldiers and militia' (The Defense Post) to 'at least fifty soldiers and VDP' (allAfrica/RFI relay). JNIM claimed responsibility; camps were reportedly looted of weapons.",
-    "lastUpdated": "2026-08-10T00:00:00Z",
-    "static": true
+    "note": "AFP reported ~14 soldiers and 7 volunteers killed at the Di camp alone. For the whole weekend the count runs from at least 22 (The Defense Post) to at least 50 (allAfrica, RFI). JNIM claimed the attacks.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://thedefensepost.com/2026/07/08/burkina-jihadists-kill-soldiers-militia/"
   },
   {
     "id": "kyrnia-africa-corps-strike-jun15-2026",
@@ -505,16 +357,17 @@
     "source": "Human Rights Watch — Jul 31, 2026",
     "tier": 3,
     "contested": "no",
-    "note": "HRW investigation (19 interviews, satellite imagery, video analysis) found an Africa Corps Su-24 dropped two munitions on Kyrnia village on a market day: first strike near the village chief's residence killed his wife and two children plus one more child; second strike ~20m away on a cattle market killed four men, including three merchants. ~100 JNIM fighters were present but concentrated ~150m from the impact sites, with no evidence of a military objective at the points actually struck. HRW called on Mali's junta to independently investigate, saying authorities 'cannot hide behind laws-of-war violations committed by their Russian allies.'",
+    "note": "HRW found that an Africa Corps Su-24 dropped two munitions on the village on a market day. About 100 JNIM fighters were present, some 150 m from where they fell.",
     "lastUpdated": "2026-08-10T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/news/2026/07/31/mali-russias-africa-corps-airstrikes-kill-civilians"
   },
   {
     "id": "niger-tillaberi-ambush-jul17-2026",
     "category": "FAN Killed — Bankilaré–Téra Ambush, Tillabéri Region, Niger (Jul 17, 2026)",
     "killed": "16 (official) / 47+ (unofficial, RFI)",
     "injured": "23 official (9 severe) / 50+ unofficial",
-    "source": "Niger Ministry of Defence / RFI (via Pravda Niger relay) — Jul 17–20, 2026",
+    "source": "RFI, via allAfrica, July 20, 2026",
     "tier": 3,
     "contested": "heavily",
     "note": "Niger Armed Forces liaison detachment ambushed near Doungouro village on contested ISSP/JNIM ground. Official government figure (16 killed) diverges nearly 3x from RFI's unofficial reporting (47+ killed including the unit commander) — a gap consistent with a pattern of official undercounting. African Union Commission condemned the attack Jul 18.",
@@ -524,14 +377,15 @@
   {
     "id": "niger-dankassari-nguigmi-attacks-jul31-2026",
     "category": "FAN/National Guard Killed — Dankassari & N'Guigmi Base Attacks, Niger (Jul 31, 2026)",
-    "killed": "~38 combined (21 Dankassari + 14–17 N'Guigmi, disputed)",
+    "killed": "38 (21 Dankassari, 17 N’Guigmi)",
     "injured": "Unknown",
-    "source": "Zagazola Makama / Arab News (AFP) / The Whistler — Aug 1, 2026",
+    "source": "Zagazola Makama, via Metis, August 1, 2026",
     "tier": 3,
     "contested": "heavily",
-    "note": "Suspected ISSP fighters overran a forward operating base at Dankassari (Dosso Region, 21 killed) and attacked a National Guard post at N'Guigmi (Diffa Region, 14–17 killed depending on source, with figures disputed across outlets citing the same underlying reporting chain). Group attribution is also disputed: Niger's state news agency attributed the attacks loosely to 'Boko Haram,' while security-analyst sourcing frames them under ISSP/Islamic State Sahel Province. No full official government confirmation of the combined total.",
-    "lastUpdated": "2026-08-10T00:00:00Z",
-    "static": true
+    "note": "Adds two attacks: a base at Dankassari (21 killed) and a National Guard post at N'Guigmi (14–17, depending on the source). The state news agency blames 'Boko Haram'; analysts, the Islamic State in the Sahel.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://metis.fenixinsight.com/event/668518"
   },
   {
     "id": "san-barracks-assault-aug9-2026",
@@ -555,7 +409,8 @@
     "tier": 3,
     "contested": "partial",
     "note": "42% of Africa's continental total (23,872) for the 12 months to mid-2026 — deadliest region on the continent for a fourth consecutive year. JNIM ~76% of regional deaths, ISGS/IS-Sahel ~19%. Africa Center cautions the true toll is likely undercounted given reporting restrictions imposed by the military juntas in Mali, Burkina Faso, and Niger.",
-    "lastUpdated": "2026-08-16T00:00:00.000Z"
+    "lastUpdated": "2026-08-16T00:00:00.000Z",
+    "sourceUrl": "https://africacenter.org/spotlight/en-2026b-mig-10yr/"
   },
   {
     "id": "bombori-africa-corps-massacre-jul10-2026",
@@ -565,21 +420,23 @@
     "source": "Human Rights Watch — August 20, 2026",
     "tier": 3,
     "contested": "evolving",
-    "note": "HRW documented (remote interviews Jul 19-30) that 100+ Russian Africa Corps fighters, accompanied by 4 Malian soldiers as interpreters, raided the Fulani neighborhood of Bombori on Jul 10 at ~5 a.m. Six civilians shot while fleeing; three more detained and executed (one beheaded). At least 80 men and boys rounded up and beaten. 8 homes and 5 granaries burned; only the Fulani neighborhood was targeted, not the neighboring Rimaibe area. JNIM has controlled Bombori since 2017 with a base ~1km away but had departed the night before. HRW letters to Russian and Malian defense ministries (Aug 4-5) went unanswered. HRW: the Malian junta appears to have given Africa Corps a green light to kill civilians.",
+    "note": "HRW documented that 100+ Russian fighters with 4 Malian soldiers raided the Fulani neighborhood. Six civilians were shot while fleeing and three were detained and executed. The Russian and Malian ministries did not answer HRW.",
     "lastUpdated": "2026-08-20T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/news/2026/08/20/mali-russias-africa-corps-massacres-villagers"
   },
   {
     "id": "niger-base101-mutiny-casualties-aug29-2026",
     "category": "Niger Base 101 Mutiny — Killed/Detained (Aug 29-30, 2026)",
-    "killed": "Unclear (state media: 'dozens' combined; Critical Threats/Al Jazeera: at least 27 killed)",
+    "killed": "27+",
     "injured": "Unclear — online footage showed wounded individuals",
-    "source": "Niger state television / Reuters / AP / Al Jazeera",
+    "source": "Al Jazeera, September 14, 2026",
     "tier": 2,
     "contested": "heavily",
-    "note": "Niger's Defence Ministry said loyalist forces, with Africa Corps ground and air support, 'neutralised' some mutineers and detained or forced the flight of others after an overnight uprising at Niamey's Base 101. No official breakdown of killed versus arrested was released; Reuters and AP said they could not independently verify state media's 'dozens' figure. An Al Jazeera analysis published September 14, citing the Critical Threats Project's earlier tally, put the toll at 'at least 27 people killed and about 100 mutineers arrested' — still unconfirmed independently and higher than the vague official figure. The junta has framed the episode as a contained internal disciplinary matter rather than an attempted coup.",
-    "lastUpdated": "2026-09-14T00:00:00.000Z",
-    "static": true
+    "note": "The Defence Ministry gave no breakdown of killed and arrested. Al Jazeera, citing the Critical Threats Project, put it at 27 or more killed and about 100 mutineers arrested; it is unconfirmed.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/amp/news/2026/9/14/niger-mutiny-exposes-growing-reliance-on-russia"
   },
   {
     "id": "jnim-kaka-mopti-ambush-sep8-2026",
@@ -593,5 +450,44 @@
     "lastUpdated": "2026-09-13T00:00:00.000Z",
     "sourceUrl": "https://militarnyi.com/en/news/jnim-terrorists-ambush-russian-africa-corps-convoy-in-mali/",
     "static": true
+  },
+  {
+    "id": "jnim-djibo-assault-may11-2025",
+    "category": "JNIM Assault on Djibo, Burkina Faso (May 11, 2025)",
+    "killed": "100+",
+    "injured": "Unknown",
+    "source": "AP via NBC News, May 12, 2025",
+    "tier": 2,
+    "contested": "evolving",
+    "note": "An aid worker and residents told AP that more than 100 people died in Djibo and other towns; the army gave no figure.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/world/africa/more-100-killed-jihadi-attack-northern-burkina-faso-rcna206402"
+  },
+  {
+    "id": "diafarabe-fulani-executions-may2025",
+    "category": "Fulani Men Executed in Diafarabé, Mali (May 12, 2025)",
+    "killed": "22+",
+    "injured": "Unknown",
+    "source": "Human Rights Watch, May 20, 2025",
+    "tier": 3,
+    "contested": "evolving",
+    "note": "Malian soldiers and allied Dozo militiamen arrested the men at the cattle market; at least 22 were found dead in mass graves.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/news/2025/05/20/mali-22-men-found-dead-after-arrest-soldiers"
+  },
+  {
+    "id": "jnim-goubre-idp-massacre-may22-2024",
+    "category": "JNIM Massacre at the Goubré Displaced Camp, Burkina Faso (May 22, 2024)",
+    "killed": "80 (72 civilians)",
+    "injured": "~40",
+    "source": "Human Rights Watch, September 18, 2024",
+    "tier": 3,
+    "contested": "evolving",
+    "note": "Human Rights Watch counted 80 dead, 72 of them civilians and 8 militiamen, and about 40 injured. The camp housed people who had already fled the war.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/news/2024/09/18/burkina-faso-islamist-armed-groups-terrorize-civilians"
   }
 ]

@@ -1,4 +1,4 @@
-/** date-named.ts — does a text name this day (or month)? For the dates ahead (scripts/settle-upcoming.ts). */
+/** date-named.ts — does a text name this day (or month)? For the dates ahead (scripts/settle-upcoming.ts) and for old pages (scripts/settle-published.ts). */
 const MONTHS: Record<number, string> = {
   1: 'jan(?:uary)?|enero|janvier|janeiro|gennaio|januar', 2: 'feb(?:ruary)?|febrero|février|fevereiro|febbraio|februar',
   3: 'mar(?:ch)?|marzo|mars|março|märz', 4: 'apr(?:il)?|abril|avril|aprile', 5: 'may|mayo|mai|maio|maggio',
@@ -24,4 +24,19 @@ export function namesDate(text: string, date: string): boolean {
     || has(`(?<!\\d)${y}-0?${m}-0?${d}(?!\\d)`)
     || has(`(?<!\\d)0?${d}[./]0?${m}[./]${y}(?!\\d)`)
     || has(`(?<!\\d)0?${m}/0?${d}/${y}(?!\\d)`);
+}
+
+/**
+ * Did a page that came out on `published` announce `date`? With the year in the
+ * same sentence, or without it when the next such day after the page is this one:
+ * "on May 11" in a page of May 12, 2025 is not May 11, 2026.
+ */
+export function announces(text: string, date: string, published: string): boolean {
+  const days = (Date.parse(date) - Date.parse(published)) / 86_400_000;
+  if (days <= 0) return false;
+  const year = date.slice(0, 4);
+  return text.split(/(?<=[.!?])\s+|\n/).some((s) => {
+    const years: string[] = s.match(/\b(?:19|20)\d{2}\b/g) ?? [];
+    return (years.includes(year) || (!years.length && days <= 300)) && namesDate(s, date);
+  });
 }

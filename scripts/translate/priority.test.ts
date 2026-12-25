@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { audienceGroup, audienceRank, behindBucket, priorityOf, readBehindDays, TIERS, FIGURES_FILE, NAMES_FILE } from './priority';
+import { audienceGroup, audienceRank, behindBucket, priorityOf, readBehindDays, TIERS, FIGURES_FILE, FIRST_FILE, NAMES_FILE } from './priority';
 
 const NOW = Date.parse('2026-12-19T12:00:00Z');
 
@@ -61,6 +61,8 @@ describe('priorityOf', () => {
     expect(p('kpis.json', { missing: true })).toMatchObject({ tier: TIERS.front, group: 2 });
     expect(p('kpis.json')).toMatchObject({ tier: TIERS.front, group: 3 });
     expect(p('events/2026-12-13.json').tier).toBe(TIERS.recentEvents);
+    // What the page shows first, after the figures of every topic and before any fact of the week.
+    expect(p(FIRST_FILE)).toMatchObject({ tier: TIERS.front, group: 4 });
     // A topic's names, then its events, then its written figures (page-words.ts).
     const second = [NAMES_FILE, 'events/2026-12-13.json', FIGURES_FILE].map((rel) => p(rel));
     expect(second.map((x) => x.tier)).toEqual([TIERS.recentEvents, TIERS.recentEvents, TIERS.recentEvents]);

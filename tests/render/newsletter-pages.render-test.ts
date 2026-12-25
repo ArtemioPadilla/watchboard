@@ -90,11 +90,10 @@ describe('/privacy/', () => {
 
 describe('footer', () => {
   it('links the privacy notice and the newsletter in the page language', async () => {
-    const meta = { lastUpdated: '2026-12-14', footerNote: '' };
-    const en = await render(Footer, '/methodology/', { meta });
+    const en = await render(Footer, '/methodology/', { locale: 'en' });
     expect(en).toContain('href="/privacy/"');
     expect(en).toContain('href="/newsletter/"');
-    const es = await render(Footer, '/es/methodology/', { meta });
+    const es = await render(Footer, '/es/methodology/', { locale: 'es' });
     expect(es).toContain('href="/es/privacidad/"');
     expect(es).toContain('href="/es/newsletter/"');
   });

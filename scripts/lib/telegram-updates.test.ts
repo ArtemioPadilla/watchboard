@@ -767,7 +767,7 @@ describe('Spanish channel: tracker updates', () => {
     const t = tracker('iran-conflict', [], { shortName: 'Iran', kpis: [], events: [ev] });
     const u: HourlyUpdate = { key: 'k', tracker: 'iran-conflict', generatedAt: '2026-12-08T17:56:39Z', date: '2026-12-08', summary: 'Iran fires missiles at a US base in Qatar', summaryEs: ES, eventIds: ['iran-strikes-qatar'] };
     const html = formatUpdateMessageEs(u, t, { now: NOW });
-    expect(html).toContain('Fuente: Reuters · tier 2, medio principal');
+    expect(html).toContain('Fuente: Reuters · tier 2, medio importante');
     expect(html).toMatch(/<a href="https:\/\/watchboard\.dev\/iran-conflict\/events\/[^"]+utm_source=telegram_es[^"]*">Página del evento en Watchboard \(en inglés\): fuentes, tiers y cronología<\/a>/);
   });
 

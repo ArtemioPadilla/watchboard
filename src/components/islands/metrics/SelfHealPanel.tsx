@@ -399,7 +399,7 @@ function MonitorsBody({ hero, kpi, now }: { hero: HeroFreshnessLite | null; kpi:
           <Tile
             label="KPIs contradicted by events"
             value={kpi.count}
-            sub={`of ${kpi.kpisChecked} KPIs in ${kpi.trackersChecked} trackers, ${kpi.windowDays} d window · ${utc(kpi.generatedAt)}${isStale(kpi.generatedAt, now, 48) ? ' — stale' : ''}`}
+            sub={`of ${kpi.kpisChecked} KPIs in ${kpi.trackersChecked} topics, ${kpi.windowDays} d window · ${utc(kpi.generatedAt)}${isStale(kpi.generatedAt, now, 48) ? ' — stale' : ''}`}
           />
         ) : (
           <Tile label="KPI contradictions" value="—" sub="no data yet (kpi-contradictions.json)" />

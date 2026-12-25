@@ -7,6 +7,7 @@
  * transformed. The UI shows the retrieval date next to the toggle; the
  * refresh script (scripts/geo/refresh-layers.ts) is the only writer.
  */
+import { OWN_LAYER_LICENSE } from './licence';
 import { z } from 'zod';
 
 /**
@@ -88,7 +89,7 @@ export interface StaticLayerMeta {
 export const STATIC_LAYERS: StaticLayerMeta[] = [
   { id: 'nuclear-plants', label: 'layers.nuclearPlants', color: '#ffcc00', kind: 'point', source: 'Wikidata', license: 'CC0 1.0', url: 'https://query.wikidata.org/' },
   { id: 'submarine-cables', label: 'layers.submarineCables', color: '#4fc3f7', kind: 'line', source: 'TeleGeography Submarine Cable Map', license: 'CC BY-NC-SA 3.0', url: 'https://www.submarinecablemap.com/' },
-  { id: 'maritime-chokepoints', label: 'layers.chokepoints', color: '#ff8a65', kind: 'point', source: 'Watchboard curated (EIA "World Oil Transit Chokepoints", CIA World Factbook)', license: 'MIT (Watchboard curated data)', url: 'https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints' },
+  { id: 'maritime-chokepoints', label: 'layers.chokepoints', color: '#ff8a65', kind: 'point', source: 'Watchboard curated (EIA "World Oil Transit Chokepoints", CIA World Factbook)', license: OWN_LAYER_LICENSE, url: 'https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints' },
   { id: 'radio-towers', label: 'layers.radioTowers', color: '#66ffcc', kind: 'point', filterByCountry: true, source: 'OpenStreetMap (Overpass API)', license: 'ODbL 1.0', url: 'https://www.openstreetmap.org/' },
   { id: 'radio-stations', label: 'layers.radioStations', color: '#ff66cc', kind: 'point', filterByCountry: true, source: 'radio-browser.info', license: 'PDDL 1.0 (directory); each stream is subject to its own broadcaster terms', url: 'https://www.radio-browser.info/' },
   { id: 'radio-stations-global', label: 'layers.radioStationsGlobal', color: '#ff66cc', kind: 'point', source: 'radio-browser.info', license: 'PDDL 1.0 (directory); each stream is subject to its own broadcaster terms', url: 'https://www.radio-browser.info/' },

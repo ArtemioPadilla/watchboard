@@ -18,13 +18,11 @@
  */
 
 /**
- * The model used when nothing says otherwise.
- *
- * Verified rather than assumed: the nightly run of 2026-10-14 resolved the
- * claude-code-action default to `claude-sonnet-5-5`, so scripts and workflows
- * now agree by default instead of by coincidence.
+ * The model used when nothing says otherwise. Every workflow carries the same
+ * default (a test holds them to it), so scripts and workflows agree.
+ * Moved from Sonnet 5.5 to 5.6 on 2026-12-25 (owner's decision).
  */
-export const DEFAULT_CLAUDE_MODEL = 'claude-sonnet-5-5';
+export const DEFAULT_CLAUDE_MODEL = 'claude-sonnet-5-6';
 
 /** Env keys consulted, in order of precedence. */
 export const MODEL_ENV_KEYS = ['CLAUDE_MODEL', 'ANTHROPIC_MODEL'] as const;

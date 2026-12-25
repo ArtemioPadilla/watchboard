@@ -1,0 +1,9 @@
+---
+/** A source's tier, drawn the same everywhere (`.tier-pill`, global.css). In an island: shared/TierPill.tsx. */
+import { tierClass, tierLabelFull, tierLevel } from '../../lib/tier-utils';
+import type { Locale } from '../../i18n/translations';
+
+interface Props { tier: number | string; locale: Locale }
+const { tier, locale } = Astro.props;
+---
+<span class={`tier-pill ${tierClass(tier)}`} title={tierLabelFull(tier, locale)}>{tierLevel(tier, locale)}</span>

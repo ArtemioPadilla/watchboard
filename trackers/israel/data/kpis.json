@@ -4,74 +4,67 @@
     "label": "Years of Documented Human Presence",
     "value": "~1.5 Million",
     "color": "blue",
-    "source": "Israel Antiquities Authority; Belmaker et al., Nature (Ubeidiya studies)",
+    "source": "Bar-Ilan University study, via ScienceDaily, Feb 2022",
     "contested": false,
     "delta": "One of the oldest known hominid sites outside Africa",
     "deltaNote": "Ubeidiya (Jordan Valley) yielded Homo erectus fossils and Acheulean tools dated ~1.5 Ma",
     "trend": "stable",
     "lastUpdated": "2026-04-25T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.sciencedaily.com/releases/2022/02/220202080314.htm"
   },
   {
     "id": "registered_archaeological_sites",
     "label": "Registered Archaeological Sites (IAA)",
     "value": "~35,000",
     "color": "amber",
-    "source": "Israel Antiquities Authority (2024 annual report); IAA National Archaeological Database (Sept 2025)",
+    "source": "Gideon Avni (Israel Antiquities Authority), via Biblical Archaeology Society",
     "contested": false,
     "delta": "+200–500 newly documented per year",
     "deltaNote": "IAA National Archaeological Database (launched Sept 9, 2025) contains 3.9 million records, ~1 million artifacts, 1.2 million+ images, and 15,000+ 3D models — the largest digitisation of Levantine archaeological heritage ever assembled",
     "trend": "up",
     "lastUpdated": "2026-05-25T14:30:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.biblicalarchaeology.org/daily/archaeology-today/salvage-excavation/"
   },
   {
     "id": "dead_sea_scrolls_manuscripts",
     "label": "Dead Sea Scrolls Manuscripts Identified",
-    "value": "~981",
+    "value": "900+",
     "color": "blue",
-    "source": "Leon Levy Dead Sea Scrolls Digital Library / IAA; University of Groningen AI dating study (PLOS One, 2025)",
+    "source": "Leon Levy Dead Sea Scrolls Digital Library, Israel Antiquities Authority",
     "contested": false,
     "delta": "Discovered in 11 Qumran caves, 1947–1956",
     "deltaNote": "2025 AI analysis ('Enoch' model) finds many scrolls up to 150 years older than previously dated — some key texts now estimated at ~2,300 years old (c. 300 BCE)",
     "trend": "stable",
-    "lastUpdated": "2026-05-25T14:30:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/discovery-and-publication"
   },
   {
     "id": "age_of_jericho",
     "label": "Age of Jericho (World's Oldest Inhabited City)",
-    "value": "~11,500 yrs",
+    "value": "10,000+ years",
     "color": "amber",
-    "source": "Kenyon excavations; British School of Archaeology in Jerusalem",
+    "source": "UNESCO, via Al Jazeera, Sep 2023",
     "contested": true,
     "contestNote": "Scholarly debate over definition of 'city'; some prefer 'proto-urban settlement' for pre-pottery Neolithic phases before ~7000 BCE",
     "trend": "stable",
-    "lastUpdated": "2026-04-25T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/gallery/2023/9/18/jerichos-tell-es-sultan-added-to-unesco-world-heritage-list"
   },
   {
     "id": "years_since_first_temple",
     "label": "Years Since First Temple Constructed (trad.)",
-    "value": "~2,985",
+    "value": "~2,980",
     "color": "red",
-    "source": "I Kings 6; Cambridge Ancient History Vol. IV",
+    "source": "Discover Magazine: traditional completion date 957 BCE",
     "contested": true,
-    "contestNote": "No confirmed direct archaeological remains of Solomon's Temple; biblical date ~960 BCE; Israeli excavations below Temple Mount prohibited by Waqf authority",
+    "contestNote": "No confirmed direct archaeological remains of Solomon's Temple; traditional completion date 957 BCE; Israeli excavations below Temple Mount prohibited by Waqf authority",
     "trend": "stable",
-    "lastUpdated": "2026-04-25T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "documented_historical_periods",
-    "label": "Major Documented Historical Periods",
-    "value": "22+",
-    "color": "green",
-    "source": "Compiled: IAA, UNESCO, Cambridge Ancient History, Oxford Biblical Studies",
-    "contested": false,
-    "delta": "Acheulean → Natufian → Bronze Age → Iron Age → Persian → Hellenistic → Roman → Byzantine → Islamic → Crusader → Mamluk → Ottoman → Modern",
-    "trend": "stable",
-    "lastUpdated": "2026-04-25T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.discovermagazine.com/was-king-solomons-temple-a-real-place-42066"
   }
 ]

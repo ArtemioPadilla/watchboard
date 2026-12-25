@@ -34,8 +34,8 @@ describe('the top of the home page', () => {
 
   it('marks what is in English on a page that is not', async () => {
     const out = await html({ data, locale: 'es', topicCount: 139 });
-    expect(out).toMatch(/<h2 lang="en"[^>]*><a[^>]*>English title/);
-    expect(out).not.toMatch(/<h2 lang="en"[^>]*><a[^>]*>Titular/);
+    expect(out).toMatch(/<h2 class="en-mark" lang="en"[^>]*><a[^>]*>English title/);
+    expect(out).not.toMatch(/<h2 class="en-mark" lang="en"[^>]*><a[^>]*>Titular/);
   });
 
   it('with no edition shows the busiest topics and never a date', async () => {
@@ -51,9 +51,9 @@ describe('the top of the home page', () => {
     expect(out).not.toContain('home-story');
   });
 
-  it('the footer of a page with no tracker leaves out the date and the note', async () => {
-    const out = await container.renderToString(Footer, { props: {}, request: new Request('https://watchboard.dev/es/') });
-    expect(out).not.toContain('footer-updated');
+  it('the footer leads to the Spanish pages', async () => {
+    const out = await container.renderToString(Footer, { props: { locale: 'es' }, request: new Request('https://watchboard.dev/es/') });
     expect(out).toContain('/es/methodology/');
+    expect(out).not.toContain('/social/');
   });
 });

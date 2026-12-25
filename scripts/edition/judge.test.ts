@@ -85,6 +85,39 @@ describe('judgeTexts', () => {
   });
 });
 
+describe('the title and the reason of the French and Portuguese home pages', () => {
+  const own = {
+    titleFr: 'Les inondations liées à El Niño font 25 morts et plus de 34 000 familles déplacées au Paraguay',
+    whyFr: 'Le Paraguay est le deuxième pays de la région à compter des dizaines de morts à cause de cet El Niño, après l’Équateur, où 75 personnes sont mortes depuis août.',
+    titlePt: 'Enchentes ligadas ao El Niño deixam 25 mortos e mais de 34.000 famílias deslocadas no Paraguai',
+    whyPt: 'O Paraguai é o segundo país da região com dezenas de mortos neste El Niño, depois do Equador, onde 75 pessoas morreram desde agosto.',
+  };
+  const story0 = (over = {}) => { const { edition, refused } = judgeTexts(draft, { stories: [{ ...good, ...own, ...over }] }, corpus, []); return { s: edition.stories[0], refused }; };
+
+  it('are kept when they say the same', () => {
+    const { s } = story0();
+    expect(s.title).toMatchObject({ fr: own.titleFr, pt: own.titlePt });
+    expect(s.why).toMatchObject({ en: good.whyEn, fr: own.whyFr, pt: own.whyPt });
+  });
+
+  it.each([
+    ['a figure of its own', { titleFr: own.titleFr.replace('25', '52') }, 'fr'],
+    ['a thousand that is another', { titlePt: own.titlePt.replace('34.000', '43.000') }, 'pt'],
+    ['Spanish where Portuguese was asked', { titlePt: good.titleEs }, 'pt'],
+    ['English', { titleFr: draft.stories[0].title.en }, 'fr'],
+  ] as const)('go without that language with %s, and the others stay', (_, over, locale) => {
+    const { s } = story0(over);
+    expect(s.title[locale]).toBeUndefined();
+    expect(s.why?.[locale]).toBeUndefined();
+    expect(s.title[locale === 'fr' ? 'pt' : 'fr']).toBeDefined();
+    expect(s.title.es).toBe(good.titleEs);
+  });
+
+  it('a reason in another language never stands without the English one', () => {
+    expect(story0({ whyEn: '' }).s.why).toBeUndefined();
+  });
+});
+
 describe('grounding', () => {
   it('a demonym is grounded by its country, and accents do not matter', () => {
     expect(unknownNames('The Ukrainian army and the Parana river', 'Ukraine and the Paraná')).toEqual([]);

@@ -1,20 +1,16 @@
 [
   {
     "id": "eu-hectares-burned",
-    "label": "EU Hectares Burned (2026, to 23 Sep)",
-    "value": "678,978 ha",
+    "label": "EU Hectares Burned (2026, to Dec 2)",
+    "value": "704,606 ha",
     "color": "red",
-    "source": "Joint Research Centre / EFFIS (European Forest Fire Information System)",
+    "source": "Joint Research Centre / EFFIS, Dec 2, 2026",
     "contested": false,
-    "delta": "vs. 1,026,104 ha same date 2025",
-    "deltaDetail": {
-      "value": 9860,
-      "direction": "up",
-      "period": "7d"
-    },
-    "deltaNote": "JRC's current-situation page now shows 678,978 ha as of 23 September, up from 669,118 ha a week earlier — 2,101 fires detected so far this year, just below the 2,125 recorded by the same date in 2025. Still well below 2025's record pace EU-wide but well above the 2006-2025 long-term average of 355,397 ha for this point in the season. EFFIS's 24-30 Sep forecast flags very extreme fire danger anomalies across southern/central France and parts of northern Spain and Portugal, with extreme-to-very-high danger across much of Iberia, Italy and the Balkans. No new wildfire outbreaks, fatalities or evacuations confirmed across Spain, France, Italy, Portugal, Greece or Romania through 27 September.",
+    "delta": "vs. 1,034,229 ha same date 2025",
+    "deltaNote": "Below the record of 2025, but 81% above the average of 2006–2025 for the same date.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T18:00:00Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en"
   },
   {
     "id": "spain-hectares-burned",
@@ -89,7 +85,7 @@
     "color": "amber",
     "source": "The Irish Times / Euronews, citing national health agencies (Robert Koch Institute, Santé publique France, Carlos III Health Institute, Italy Health Ministry, Sciensano, et al.)",
     "contested": true,
-    "contestNote": "A cross-country tally covering barely half the continent and excluding most of August (Germany 14,000, France 7,300, Spain 4,947, Italy 5,000-8,000 est., England 2,877, Belgium 2,935, Poland ~1,070, Netherlands 900+, Switzerland 220) totals 36,000+ — Belgium's Sciensano revised its own figure from 1,222 to 2,935 on 3 September, and the overall total is provisional and set to rise further once August, historically Europe's deadliest heat month, is fully counted.",
+    "contestNote": "A sum of national counts that covers barely half the continent and leaves out most of August, so it is provisional and set to rise. Germany accounts for 14,000 and France for 7,300.",
     "delta": "up from WHO's 1,300+ confirmed-attributed figure for the June heatwave alone",
     "trend": "up",
     "lastUpdated": "2026-09-07T18:54:59Z"

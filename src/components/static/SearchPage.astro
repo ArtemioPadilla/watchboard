@@ -67,9 +67,10 @@ const say = {
 </script>
 
 <style>
-  .sr { max-width: 760px; min-height: 80vh; margin: 0 auto; padding: 40px 20px 72px; font-family: var(--font-text); color: var(--text-primary); }
+  .sr { max-width: var(--page-width); min-height: 80vh; margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; font-family: var(--font-text); color: var(--text-primary); }
+  .sr > * { max-width: 760px; }
   .sr [hidden] { display: none; }
-  .sr h1 { margin: 0; font-family: var(--font-title); font-size: clamp(2.1rem, 7vw, 2.8rem); line-height: 1.05; }
+  .sr h1 { margin: 0; font: var(--font-page); }
   .sr-lede { margin: 8px 0 0; font-size: 1rem; color: var(--text-secondary); }
   .sr-form { margin: 20px 0 0; }
   .sr-form label { color: var(--text-secondary); font-size: 0.95rem; }

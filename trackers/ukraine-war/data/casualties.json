@@ -2,35 +2,38 @@
   {
     "id": "russian-military-killed",
     "category": "Russian Military — Killed",
-    "killed": "~352,000–500,000",
+    "killed": "490,000–720,000",
     "injured": "~860,000–1,070,000",
-    "source": "CSIS / BBC-Mediazona / Netherlands MIVD / Ukrainian MoD (Sep 23, 2026)",
-    "tier": 3,
+    "source": "Meduza / Mediazona (Nov 23, 2026; through Sep 2026)",
+    "tier": 2,
     "contested": "heavily",
-    "note": "Russia has never released official casualty figures. Ukrainian General Staff reported ~1,525,570 total personnel losses by September 25, 2026 (Day 1,675), including ~1,590 over the prior 24 hours. Meduza/Mediazona confirmed 239,354+ Russian soldiers killed by name as of August 2026. The Economist (May 17): 1.1–1.5M total KIA+WIA. Netherlands MIVD (April 2026): 1.2M permanent losses including 500,000+ dead. Sep 24: Russia struck Kyiv with ballistic missiles and drones (2 killed, 8 injured; maternity hospital and 1906 church damaged). Sep 25: Russia hit Kyiv again overnight with a mass drone barrage (7 killed incl. 2 children, 59 injured); Ukraine struck the Perm, Ulyanovsk and Voronezh regions of Russia; Russian drones hit a Zaporizhzhia medical center.",
-    "lastUpdated": "2026-09-25T19:20:00.000Z"
+    "note": "Russia has never published an official count. Meduza and Mediazona estimate 490,000 registered deaths through September 2026 and about 720,000 with the missing; they have identified more than 300,000 by name.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://meduza.io/en/feature/2026/11/23/more-than-700-000-russian-troops-died-in-the-war-in-ukraine-by-late-september-2026-meduza-and-mediazona-estimate"
   },
   {
     "id": "ukrainian-military-killed",
     "category": "Ukrainian Military — Killed",
-    "killed": "86,000–140,000",
+    "killed": "125,000–150,000",
     "injured": "350,000–460,000",
-    "source": "UALosses / CSIS / Zelenskyy statement (2026)",
-    "tier": 3,
+    "source": "CSIS estimate, Jul 1, 2026, via The Irish Times",
+    "tier": 2,
     "contested": "heavily",
-    "note": "Zelensky stated 55,000 soldiers killed in 2026. UALosses project documented 86,142 by name. CSIS estimates 100K–140K KIA. Western officials (Feb 2026): 250K–300K total KIA+WIA. Ukrainian government has strict OPSEC around casualty figures.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "note": "Estimate through June 2026. Zelenskyy has said 55,000 soldiers were killed; the UALosses project lists 86,142 by name. Ukraine does not publish its losses.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.irishtimes.com/world/europe/2026/07/01/troop-casualties-in-ukraine-war-top-2-million-study-finds/"
   },
   {
     "id": "ukrainian-military-overall",
-    "category": "Ukrainian Military — Total Casualties",
-    "killed": "est. ~110,000–140,000",
-    "injured": "est. ~390,000–460,000",
-    "source": "CSIS Jan 2026 / Western intelligence estimates (Feb 2026)",
-    "tier": 3,
+    "category": "Ukrainian Military — Killed, Wounded and Missing",
+    "killed": "125,000–150,000",
+    "injured": "525,000–625,000 with the dead and missing",
+    "source": "CSIS estimate, Jul 1, 2026, via The Irish Times",
+    "tier": 2,
     "contested": "partial",
     "note": "Ukrainian losses significantly lower than Russian but still catastrophic for a country of 30M. Manpower shortages led to mobilization law in 2024 lowering conscription age to 25. Acute manpower shortages ongoing as of early 2026.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.irishtimes.com/world/europe/2026/07/01/troop-casualties-in-ukraine-war-top-2-million-study-finds/"
   },
   {
     "id": "civilian-killed-un",
@@ -40,8 +43,9 @@
     "source": "UN Human Rights Monitoring Mission in Ukraine, since Feb 24, 2022 (UN News / Ukrainska Pravda, Nov 17, 2026)",
     "tier": 1,
     "contested": "partial",
-    "note": "Verified by the UN since February 24, 2022, through October 2026. The UN stresses the real figures are considerably higher, above all in occupied territory it cannot reach. At least 337 more civilians were killed and 1,372 injured in November 2026; January–November 2026 (3,305 killed, 18,654 injured) was 61% above the same months of 2025. Corrected Dec 22, 2026: this row had shown 58,930, the UN's count of killed and injured together through March 2026, as deaths.",
-    "lastUpdated": "2026-12-22T00:00:00Z"
+    "note": "Verified by the UN since February 24, 2022, through October 2026. The UN stresses the real figures are considerably higher, above all in occupied territory it cannot reach.",
+    "lastUpdated": "2026-12-22T00:00:00Z",
+    "sourceUrl": "https://www.pravda.com.ua/eng/news/2026/11/17/8063349/"
   },
   {
     "id": "civilian-killed-2022",
@@ -53,7 +57,8 @@
     "contested": "no",
     "note": "2022 was the deadliest year for civilians, particularly the opening months with siege warfare and mass atrocities in Bucha, Mariupol, and Kherson Oblast.",
     "lastUpdated": "2026-03-21T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ukraine.un.org/en/220165-turk-deplores-human-cost-russias-war-against-ukraine-verified-civilian-casualties-last-year"
   },
   {
     "id": "civilian-killed-2025",
@@ -65,84 +70,92 @@
     "contested": "no",
     "note": "2025 was the deadliest year for civilians since 2022, with a 31% rise over 2024. Russia's intensified aerial campaign against civilian infrastructure drove the increase.",
     "lastUpdated": "2026-03-21T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ukraine.un.org/en/308241-2025-deadliest-year-civilians-ukraine-2022-un-human-rights-monitors-find"
   },
   {
     "id": "mariupol-civilian-killed",
     "category": "Civilians — Mariupol Siege (Mar–May 2022)",
     "killed": "~22,000",
     "injured": "Unknown",
-    "source": "Mariupol City Council estimate / Kyiv Independent",
+    "source": "Mariupol mayor Vadym Boychenko, via The Jerusalem Post, Jun 2022",
     "tier": 2,
     "contested": "heavily",
     "note": "Mariupol Mayor Boychenko estimated 22,000 civilians killed during siege. Ukrainian and Western officials consider this credible; Russia disputed. The actual figure may be higher — body recovery ongoing.",
     "lastUpdated": "2026-03-21T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.jpost.com/international/article-708058"
   },
   {
     "id": "displaced-internal",
     "category": "Internally Displaced Persons (IDPs)",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "UNHCR (Dec 2025)",
-    "tier": 1,
+    "injured": "3.7 million displaced",
+    "source": "IOM Director General via Interfax-Ukraine, Dec 18, 2026",
+    "tier": 3,
     "contested": "no",
     "note": "3.7 million Ukrainians internally displaced. 73% have been displaced for 2+ years. 10.8 million in need of humanitarian assistance in 2026.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.interfax.com.ua/news/interview/1254913.html"
   },
   {
     "id": "refugees-abroad",
     "category": "Ukrainian Refugees Abroad",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "UNHCR (Dec 2025)",
-    "tier": 1,
+    "injured": "5.7 million abroad",
+    "source": "IOM Director General via Interfax-Ukraine, Dec 18, 2026",
+    "tier": 3,
     "contested": "no",
-    "note": "5.86 million Ukrainian refugees recorded abroad, predominantly in Europe (~5.3M). Largest European refugee crisis since WWII. Germany, Poland, and Czech Republic host most refugees.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "note": "5.7 million Ukrainian refugees recorded abroad, predominantly in Europe (~5.3M). Largest European refugee crisis since WWII. Germany, Poland, and Czech Republic host most refugees.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.interfax.com.ua/news/interview/1254913.html"
   },
   {
     "id": "pows-ukraine",
     "category": "POWs — Ukrainian fighters held by Russia",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "Ukrainian Commissioner for POWs / ICRC",
-    "tier": 2,
+    "injured": "Up to 7,000 held",
+    "source": "President Zelensky via RBC-Ukraine, Feb 14, 2026",
+    "tier": 3,
     "contested": "yes",
-    "note": "Over 3,000 Ukrainian military POWs confirmed via ICRC. Azovstal garrison (2,439) taken prisoner May 2022. Russia accused of mistreating POWs; Ukraine requested ICRC access; access denied in many cases.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "note": "President Zelensky put the number at up to 7,000 in February 2026. Azovstal garrison (2,439) taken prisoner May 2022. Russia accused of mistreating POWs; Ukraine requested ICRC access; access denied in many cases.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://newsukraine.rbc.ua/news/zelenskyy-discloses-how-many-ukrainian-prisoners-1771098938.html"
   },
   {
     "id": "pows-russia",
     "category": "POWs — Russian soldiers held by Ukraine",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "Ukrainian MoD / ICRC",
+    "injured": "4,000+ held",
+    "source": "President Zelensky via Ukrinform, Feb 14, 2026",
     "tier": 2,
     "contested": "partial",
-    "note": "Ukraine held over 5,000+ Russian POWs as of early 2025. Major prisoner exchange agreed at Istanbul talks (May 2025) — largest of the war, 1,000+ soldiers on each side. ICRC has access.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "note": "Ukraine held more than 4,000 Russian POWs in February 2026. Major prisoner exchange agreed at Istanbul talks (May 2025) — largest of the war, 1,000+ soldiers on each side. ICRC has access.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.ukrinform.net/rubric-ato/4091529-ukraine-holds-over-4000-russian-pows-zelensky.html"
   },
   {
     "id": "north-korean-troops-casualties",
-    "category": "North Korean Troops — Casualties in Russia",
-    "killed": "~4,000–6,000",
-    "injured": "~5,000–8,000",
-    "source": "South Korean NIS / Western intelligence (early 2025)",
+    "category": "North Korean Troops Killed Fighting for Russia",
+    "killed": "~2,000",
+    "injured": "Unknown",
+    "source": "South Korea's NIS via AFP / Kyiv Post, Sep 2, 2025",
     "tier": 2,
     "contested": "heavily",
     "note": "South Korean intelligence estimated North Korea suffered extremely high losses during Kursk fighting — reportedly from lack of familiarity with drone warfare. North Korea denied casualties. ~11,000 troops total deployed.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.kyivpost.com/amp/post/59307"
   },
   {
     "id": "children-killed",
     "category": "Children — Killed",
-    "killed": "699+",
+    "killed": "762",
     "injured": "1,387+",
-    "source": "Ukrainian Prosecutor General (Dec 2025)",
-    "tier": 1,
+    "source": "Ukrainian Prosecutor General via Interfax-Ukraine, Oct 23, 2026",
+    "tier": 3,
     "contested": "partial",
     "note": "Ukrainian authorities track child casualties specifically as evidence of war crimes. OHCHR confirms children among civilian casualties. 8 children were among 38 killed in Ternopil missile strike (Nov 2025).",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.interfax.com.ua/news/general/1225505.html"
   }
 ]

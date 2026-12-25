@@ -8,7 +8,8 @@
     "sparkData": [2.8, 2.9, 3.1, 2.8, 2.6, -0.5, -3.3],
     "color": "#e74c3c",
     "source": "IMF World Economic Outlook 2021",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://imf.org/-/media/Files/Publications/WEO/2021/April/English/ExecSum.ashx"
   },
   {
     "id": "cumulative-gdp-loss",
@@ -19,7 +20,8 @@
     "sparkData": [100, 98, 94, 89, 87, 90, 95, 99],
     "color": "#e74c3c",
     "source": "IMF (April 2020 World Economic Outlook)",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.imf.org/en/blogs/articles/2020/06/24/blog-weo-update-reopening-from-the-great-lockdown-uneven-and-uncertain-recovery"
   },
   {
     "id": "us-cares-act",
@@ -29,7 +31,7 @@
     "direction": "up",
     "sparkData": [0, 0, 2200, 900, 1200, 1900, 5300],
     "color": "#27ae60",
-    "source": "U.S. Congressional Budget Office / Peterson Foundation",
+    "source": "Peter G. Peterson Foundation, 2021 (six relief laws)",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {
@@ -41,18 +43,20 @@
     "sparkData": [0, 500, 2000, 7000, 12000, 16000, 16900],
     "color": "#27ae60",
     "source": "IMF Fiscal Monitor, October 2021",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://imf.org/-/media/Files/Publications/fiscal-monitor/2021/October/English/ch1.ashx"
   },
   {
     "id": "airline-industry-losses",
     "label": "Global Airline Revenue Loss (2020)",
-    "value": "−$372 Billion",
+    "value": "−$370 Billion",
     "change": "55% drop from 2019",
     "direction": "down",
     "sparkData": [838, 900, 810, 440, 350, 300, 466],
     "color": "#e74c3c",
-    "source": "IATA Annual Review 2021",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "ICAO via UN News, Jan 2021",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://news.un.org/en/story/2021/01/1082302"
   },
   {
     "id": "global-tourism-collapse",
@@ -62,8 +66,9 @@
     "direction": "down",
     "sparkData": [1461, 1400, 1300, 600, 400, 700, 900, 963],
     "color": "#e74c3c",
-    "source": "UN World Tourism Organization (UNWTO), 2021",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "UN Tourism, Jan 2021",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.untourism.int/news/2020-worst-year-in-tourism-history-with-1-billion-fewer-international-arrivals"
   },
   {
     "id": "latin-america-contraction",
@@ -74,50 +79,55 @@
     "sparkData": [1.3, 1.0, 0.5, -2, -5, -7, -7, -3],
     "color": "#e74c3c",
     "source": "IMF / World Bank Regional Economic Outlook",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.imf.org/en/blogs/articles/2021/04/15/blog-short-term-shot-and-long-term-healing-for-latin-america-and-the-caribbean"
   },
   {
     "id": "india-gdp-2020",
     "label": "India GDP (FY2020–21)",
-    "value": "−7.3%",
+    "value": "−5.8%",
     "change": "First contraction in 40 years",
     "direction": "down",
     "sparkData": [6.5, 7.0, 6.8, 4.0, -3, -7.3, 8.7, 7.2],
     "color": "#e74c3c",
-    "source": "Reserve Bank of India / National Statistical Office",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "India National Statistical Office, second revised estimates, Feb 28, 2023",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/feb/doc2023228164401.pdf"
   },
   {
     "id": "china-gdp-2020",
     "label": "China GDP Growth (2020)",
-    "value": "+2.3%",
+    "value": "+2.2%",
     "change": "Only major economy to grow in 2020",
     "direction": "up",
     "sparkData": [6.9, 6.6, 6.0, 2.3, 8.1, 5.5, 3.0],
     "color": "#27ae60",
-    "source": "National Bureau of Statistics of China",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "National Bureau of Statistics of China, final verification, Dec 2021",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.stats.gov.cn/english/PressRelease/202112/t20211220_1825480.html"
   },
   {
     "id": "vaccine-market-value",
     "label": "Global COVID Vaccine Revenue (2021)",
-    "value": "$37 Billion",
-    "change": "Pfizer alone: $21.9 billion",
+    "value": "$65.6 Billion",
+    "change": "Pfizer alone: about $37 billion; China not included",
     "direction": "up",
     "sparkData": [0, 0, 0, 0, 2, 15, 37, 42],
     "color": "#3498db",
-    "source": "Pfizer/Moderna Earnings Reports / Our World in Data",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "Airfinity estimate, Jan 21, 2022 (excludes China)",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.airfinity.com/articles/covid-19-vaccine-market-forecast-to-grow-29-to-usd84-9b-in-2022-according-to"
   },
   {
     "id": "global-supply-chain",
     "label": "Global Supply Chain Disruption Index (2021 Peak)",
-    "value": "4.4× pre-pandemic",
-    "change": "Semiconductor shortages, shipping delays, port congestion",
+    "value": "4.4 std. deviations",
+    "change": "Above its historical average, in December 2021",
     "direction": "down",
     "sparkData": [1.0, 1.1, 1.5, 2.5, 3.0, 4.4, 3.0, 1.5],
     "color": "#f39c12",
-    "source": "Federal Reserve Bank of New York / GSCPI",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "New York Fed, GSCPI, Dec 2021 (current vintage)",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.newyorkfed.org/medialibrary/research/interactives/data/gscpi/gscpi_interactive_data.csv"
   }
 ]

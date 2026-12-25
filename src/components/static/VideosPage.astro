@@ -1,6 +1,5 @@
 ---
 /** /videos/ and /es/videos/: the recent videos, playable, and what the earlier ones told. */
-import Footer from './Footer.astro';
 import VideoPlayer from './VideoPlayer.astro';
 import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
 import { channelsFor } from '../../lib/channels';
@@ -58,11 +57,10 @@ const earlier = loadVideoArchive()
     </details>
   )}
 </main>
-<Footer />
 
 <style>
-  .vids { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; font-family: var(--font-text); color: var(--text-primary); }
-  .vids h1 { margin: 0; font-family: var(--font-title); font-size: 2.6rem; line-height: 1.1; }
+  .vids { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; font-family: var(--font-text); color: var(--text-primary); }
+  .vids h1 { font: var(--font-page); margin: 0; }
   .vids a { color: inherit; }
   .vids-lede { margin: 10px 0 32px; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
   .vids-list { margin: 0; padding: 0; list-style: none; }

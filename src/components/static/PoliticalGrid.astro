@@ -1,5 +1,6 @@
 ---
 /** Who is who: each person's office and years, their part in the topic, a dated note where the statements decide the office, and a quotation only with its source. */
+import TierPill from './TierPill.astro';
 import type { PolItem } from '../../lib/schemas';
 import type { Locale } from '../../i18n/translations';
 import { fallbackTextLang } from '../../lib/text-lang';
@@ -46,8 +47,8 @@ const { first, rest } = fold(political, VISIBLE_ROWS.political);
           return (
             <div class="pol-card" data-office-status={note?.kind}>
               <h3 class="pol-name">{p.name}</h3>
-              <div class="pol-role" lang={role.lang}>{role.text}</div>
-              {part && <p class="pol-note" lang={part.lang}>{part.text}</p>}
+              <div class="pol-role en-mark" lang={role.lang}>{role.text}</div>
+              {part && <p class:list={['pol-note', { 'en-mark': !role.lang }]} lang={part.lang}>{part.text}</p>}
               {note && (
                 <div class={`pol-office pol-office--${note.kind}`}>
                   {note.badge && <span class="pol-office-badge">{note.badge}</span>}
@@ -58,7 +59,7 @@ const { first, rest } = fold(political, VISIBLE_ROWS.political);
               {p.quote && p.quoteSource && (
                 <figure class="pol-quoted">
                   <blockquote class="pol-quote" cite={p.quoteSource.url} lang={fallbackTextLang(p.quote, locale, english)}>{p.quote}</blockquote>
-                  <figcaption class="pol-quote-source"><a href={p.quoteSource.url} rel="noopener nofollow" target="_blank">{p.quoteSource.name}</a> · {seriesDateLabel(p.quoteSource.date, locale)} · {w.tier} {p.quoteSource.tier}</figcaption>
+                  <figcaption class="pol-quote-source"><a href={p.quoteSource.url} rel="noopener nofollow" target="_blank">{p.quoteSource.name}</a> · {seriesDateLabel(p.quoteSource.date, locale)} <TierPill tier={p.quoteSource.tier} locale={locale} /></figcaption>
                 </figure>
               )}
             </div>

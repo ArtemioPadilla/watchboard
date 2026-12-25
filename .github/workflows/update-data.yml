@@ -297,7 +297,7 @@ jobs:
           # plans can carry per-model weekly windows (seven_day_opus /
           # seven_day_sonnet), and a cheaper model's session would not report
           # the window the nightly spends.
-          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}"
           prompt: 'Reply with exactly: ok'
 
       - name: Quota guard
@@ -627,7 +627,7 @@ jobs:
           # this tracker's data/ only, the same slug the snapshot validated.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
           prompt: |
             You are the nightly data updater for the Watchboard platform.
@@ -699,9 +699,14 @@ jobs:
               the same the checks apply). Record a real event even with one source; do not
               drop it for lack of a second one.
             - `year` is ALWAYS "Mon D, YYYY" (e.g. "Dec 5, 2026"). Never a bare year.
+              Read the YEAR on the page: a search for "May 11" also finds last year's. A
+              program takes out an event whose pages are over 60 days older than it, and
+              a source whose address answers 404: cite only addresses you opened.
             - Before adding, read the files for date-2 … date+2 and skip the event if the
               same incident (same actors + place + action) is already there, even worded
               differently, or belongs to a sibling tracker listed above.
+            - `whyItMatters` on the events WHY IT MATTERS (above) names, and `detail` within
+              LENGTH: today's facts first, no log.
             - The same fact in ANOTHER tracker (ONTOLOGY CONTEXT above: neighbour events and
               recent happenings): do not write a second full account. Extend your own event,
               or write a short event with only what concerns this tracker and set
@@ -1281,10 +1286,11 @@ jobs:
       - name: Settle notes
         # A note that announces a day two weeks gone loses that sentence, and
         # the answer to a disputed question that became a log keeps the two a
-        # reader is shown (scripts/settle-notes.ts, no model). Before Zod.
+        # reader is shown. A note over its limit goes back to what it said, or
+        # keeps its opening (scripts/settle-notes.ts, no model). Before Zod.
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         continue-on-error: true
-        run: npx tsx scripts/settle-notes.ts
+        run: npx tsx scripts/settle-notes.ts --base HEAD
 
       - name: Open every topic with its newest facts
         # A topic whose opening text is more than three days behind its own
@@ -1526,7 +1532,9 @@ jobs:
         # `publishedAt` on the sources of the last days' events: from the feeds
         # the light scan read (pulled above), else from the page or post, never
         # from the agent (scripts/settle-published.ts, no model). A new event
-        # without a day goes out when its own source names it.
+        # without a day goes out when its own source names it; so does one
+        # whose pages are all over 60 days older than its date (another
+        # year's story), and a new source that answers 404 is taken off.
         continue-on-error: true
         timeout-minutes: 4
         run: npx tsx scripts/settle-published.ts --base HEAD --budget-seconds 150
@@ -1654,7 +1662,7 @@ jobs:
           # write JSON under trackers/ and nowhere else on the runner.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/**/*.json),Glob,Grep"
-            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the fix agent's writes
         if: ${{ !cancelled() && steps.fix_confine.outcome == 'success' }}
@@ -2055,7 +2063,7 @@ jobs:
           # step's own timeout-minutes (above) bounds it instead.
           claude_args: >-
             --allowedTools "Read,Edit(/public/_social/raw-queue.json)"
-            --max-turns 15 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 15 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Read the file public/_social/prompt-latest.txt — it contains a complete prompt for generating a social media queue.
 

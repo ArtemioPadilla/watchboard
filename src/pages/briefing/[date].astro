@@ -8,6 +8,7 @@
  * title and its first sentence: the rest is on the event's page. The day in
  * five stories is /today/ (EditionPage.astro).
  */
+import TierPill from '../../components/static/TierPill.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
@@ -261,9 +262,7 @@ const collectionSchema = {
                   >
                     <span class="event-title">{ev.title}</span>
                     {ev.sources.length > 0 && (
-                      <span class={`event-tier tier-${bestTier(ev)}`} title={`Best source: tier ${bestTier(ev)}`}>
-                        T{bestTier(ev)}
-                      </span>
+                      <TierPill tier={bestTier(ev)} locale="en" />
                     )}
                   </a>
                   {ev.detail && (
@@ -288,9 +287,9 @@ const collectionSchema = {
 
 <style>
   .briefing-page {
-    max-width: 800px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
+    padding: var(--page-top) var(--page-pad) 4rem;
   }
 
   /* ── Breadcrumb ── */
@@ -318,11 +317,8 @@ const collectionSchema = {
   }
   .briefing-label { margin-bottom: 0.4rem; font-size: var(--size-note); color: var(--text-secondary); }
   .briefing-date {
-    font-family: var(--font-title);
-    font-size: clamp(1.6rem, 5vw, 2.4rem);
-    font-weight: 700;
+    font: var(--font-page);
     color: var(--text-primary);
-    line-height: 1.1;
     margin-bottom: 0.5rem;
   }
   .briefing-stats {
@@ -483,19 +479,6 @@ const collectionSchema = {
     line-height: 1.5;
     flex: 1;
   }
-  .event-tier {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.15rem 0.4rem;
-    border-radius: var(--radius-mark);
-    flex-shrink: 0;
-    margin-top: 0.15rem;
-    border: 1px solid transparent;
-  }
-  .event-tier.tier-1 { color: var(--tier-1); border-color: var(--tier-1); }
-  .event-tier.tier-2 { color: var(--tier-2); border-color: var(--tier-2); }
-  .event-tier.tier-3 { color: var(--tier-3); border-color: var(--tier-3); }
-  .event-tier.tier-4 { color: var(--tier-4); border-color: var(--tier-4); }
   .event-detail {
     font-family: var(--font-text);
     font-size: 1rem;
@@ -535,7 +518,6 @@ const collectionSchema = {
 
   /* ── Responsive ── */
   @media (max-width: 640px) {
-    .briefing-page { padding: 1.25rem 1rem 3rem; }
     .briefing-date { font-size: 1.5rem; }
     .day-nav { flex-wrap: wrap; gap: 0.5rem; }
     .day-nav-btn { min-width: unset; }

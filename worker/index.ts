@@ -24,6 +24,10 @@
  *   POST /alerts                 → store a new alerts.json; requires
  *                                  `Authorization: Bearer <ALERTS_SECRET>`
  *                                  (sent by light-scan.yml, handlers/alerts.ts)
+ *   POST /report                 → a reader's problem report, from the site's
+ *                                  own pages only (handlers/report.ts)
+ *   GET  /reports, POST /reports/ack → collect and delete the reports that
+ *                                  wait; `Authorization: Bearer <ALERTS_SECRET>`
  *   GET  /newsletter/status      → { configured } — the site form shows
  *                                  "coming soon" until RESEND_API_KEY is set
  *   POST /newsletter/subscribe   → double opt-in: 202 + confirmation email;
@@ -80,6 +84,13 @@ export interface Env {
   RESEND_API_KEY?: string;
   /** Optional [vars] entry; default "Watchboard <newsletter@watchboard.dev>". */
   NEWSLETTER_FROM?: string;
+  /**
+   * Optional Worker secrets: with both, a reader's report (POST /report) goes
+   * straight to the private ops chat. Without them credential-canary.yml
+   * collects the reports every 3 hours.
+   */
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_ALERT_CHAT_ID?: string;
 }
 
 // Import handler modules
@@ -88,6 +99,7 @@ import { handleUnsubscribe } from './handlers/unsubscribe';
 import { handlePreferences } from './handlers/preferences';
 import { handleCron } from './handlers/cron';
 import { editionStatus, sendEdition } from './handlers/edition';
+import { handleReport, handleReports } from './handlers/report';
 import { handleNewsletter } from './handlers/newsletter';
 import { dispatchStatus, runScheduledDispatch } from './handlers/dispatch';
 import { handleAlerts, type AlertsCache } from './handlers/alerts';
@@ -180,11 +192,16 @@ export default {
             cache: edgeCache(),
             waitUntil: ctx ? (p) => ctx.waitUntil(p) : undefined,
           }));
+        case '/report':
+          return corsResponse(await handleReport(request, env, { limiter: rateLimitStore(env), now: Date.now, fetch: (...a) => fetch(...a), id: () => crypto.randomUUID() }));
+        case '/reports':
+        case '/reports/ack':
+          return corsResponse(await handleReports(request, env, path));
         case '/':
           return jsonResponse({
             service: 'Watchboard Push Notifications',
             endpoints: [
-              '/subscribe', '/unsubscribe', '/preferences', '/cron', '/health', '/alerts',
+              '/subscribe', '/unsubscribe', '/preferences', '/cron', '/health', '/alerts', '/report',
               '/newsletter/status', '/newsletter/subscribe', '/newsletter/confirm', '/newsletter/cancel',
               '/newsletter/unsubscribe',
             ],

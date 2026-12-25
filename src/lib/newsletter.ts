@@ -122,7 +122,7 @@ export const RESEND_COOLDOWN_SECONDS = 3600;
 export const DAILY_CONFIRMATION_CAP = 80;
 
 /** Version of the privacy notice a subscriber accepted (the /privacy/ page's date). */
-export const PRIVACY_NOTICE_VERSION = '2026-12-14';
+export const PRIVACY_NOTICE_VERSION = '2026-12-24';
 
 /** Default sender; the domain must be verified in Resend. */
 export const DEFAULT_NEWSLETTER_FROM = 'Watchboard <newsletter@watchboard.dev>';

@@ -3,18 +3,18 @@
 import { t, type Locale } from '../../i18n/translations';
 import { figureSource } from '../../lib/figure-source';
 import { weakSource } from '../../lib/figures';
-import { TOPIC_TEXT } from '../../lib/topic-view';
+import TierPill from './TierPill.astro';
 
 interface Props { row: { source: string; sourceUrl?: string }; locale: Locale; /** The name alone: the column says "Source". */ bare?: boolean; /** Computed by the site, so there is no page to open. */ computed?: boolean }
 
 const { row, locale, bare = false, computed = false } = Astro.props;
 const s = figureSource(row);
 // A wiki, a post or an aggregator says its tier, as a casualty row does.
-const weak = !bare && weakSource(row) ? ` (${TOPIC_TEXT[locale].tier} 4)` : '';
+const weak = !bare && weakSource(row);
 ---
 {s && <Fragment>{!bare && `${t('casualties.source', locale)}: `}{s.url
-  ? <Fragment><a class="src-link" href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>{s.site && ` (${s.site})`}{weak}</Fragment>
-  : <Fragment>{s.name}{weak}{!computed && <span data-source-linked="false">{` · ${t('sources.noLink', locale)}`}</span>}</Fragment>}</Fragment>}
+  ? <Fragment><a class="src-link" href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>{s.site && ` (${s.site})`}{weak && <Fragment> <TierPill tier={4} locale={locale} /></Fragment>}</Fragment>
+  : <Fragment>{s.name}{weak && <Fragment> <TierPill tier={4} locale={locale} /></Fragment>}{!computed && <span data-source-linked="false">{` · ${t('sources.noLink', locale)}`}</span>}</Fragment>}</Fragment>}
 
 <style>
   .src-link { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--text-secondary); text-underline-offset: 3px; }

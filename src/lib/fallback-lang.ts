@@ -38,7 +38,12 @@ export interface EnglishFallback {
    * Absent = none (and on English loads).
    */
   sections?: Partial<Record<FileSection, boolean>>;
+  /** Texts of an English meta.json that are in the page's language all the same: the translation memory holds them. */
+  ownText?: { headline?: boolean; summary?: boolean; note?: boolean };
 }
+
+/** Is this text of the opening still in English? */
+export const metaEnglish = (f: Pick<EnglishFallback, 'meta' | 'ownText'>, part: 'headline' | 'summary' | 'note'): boolean => f.meta && !f.ownText?.[part];
 
 /** Dashboard sections read from one data file each. */
 export type FileSection = 'casualties' | 'econ' | 'claims' | 'political' | 'strikeTargets' | 'retaliation' | 'assets';
@@ -57,7 +62,7 @@ export function fallbackLang(pageLocale: Locale | undefined, english: boolean | 
 }
 
 /** Union of several loads' fallbacks (aggregate trackers merge their children). */
-export function mergeFallbacks(parts: EnglishFallback[], pick: { meta: boolean; kpis: boolean }): EnglishFallback {
+export function mergeFallbacks(parts: EnglishFallback[], pick: Pick<EnglishFallback, 'meta' | 'kpis' | 'ownText'>): EnglishFallback {
   const merged: EnglishFallback = {
     meta: pick.meta,
     kpis: pick.kpis,
@@ -72,6 +77,7 @@ export function mergeFallbacks(parts: EnglishFallback[], pick: { meta: boolean; 
     }
   }
   if (Object.keys(sections).length > 0) merged.sections = sections;
+  if (pick.ownText) merged.ownText = pick.ownText;
   return merged;
 }
 
@@ -95,8 +101,8 @@ export function englishLookup(
 }
 
 /**
- * A homepage hero headline in the page locale: the Spanish one on /es/ when
- * the tracker has a served translation (`headlineEs`), else the English one,
+ * A homepage hero headline in the page locale: the page's own when the tracker
+ * has a translation (`ownHeadline`), else the English one,
  * marked `lang="en"` on a localized page (audit round 2, #3: the broadcast
  * lower-third, ticker, feed rows and hero card read English headlines with
  * the page's Spanish, French or Portuguese voice).
@@ -104,8 +110,8 @@ export function englishLookup(
 export function localizedHeadline(
   pageLocale: Locale | undefined,
   headline: string | undefined,
-  headlineEs: string | undefined,
+  ownHeadline: string | undefined,
 ): { text: string | undefined; lang: FallbackLang | undefined } {
-  if (pageLocale === 'es' && headlineEs) return { text: headlineEs, lang: undefined };
+  if (pageLocale && pageLocale !== 'en' && ownHeadline) return { text: ownHeadline, lang: undefined };
   return { text: headline, lang: fallbackLang(pageLocale, !!headline) };
 }

@@ -18,6 +18,8 @@ const ES_PATHS: Pairs = [
   ['/topics/', '/temas/'],
   ['/storylines/', '/hilos/'],
   ['/privacy/', '/privacidad/'],
+  ['/about/', '/acerca/'],
+  ['/report/', '/reportar/'],
 ];
 
 const PATHS: Record<string, Pairs> = {

@@ -18,12 +18,13 @@
     "color": "green",
     "source": "KEYNOTE-942 5-Year Follow-up, Journal of Clinical Oncology / ASCO 2026 (June 1, 2026)",
     "contested": true,
-    "contestNote": "Phase 2b result (n=157) in high-risk resected melanoma; 5-year RFS HR 0.51 (49% reduction), DMFS HR 0.411 (59% reduction), OS trend HR 0.471 (not statistically significant due to small events). UPDATE (Aug 19, 2026): the confirmatory Phase 3 INTerpath-001 trial (n=1,137) has now met its primary RFS and secondary DMFS endpoints vs. Keytruda alone, but Merck/Moderna have not yet disclosed the Phase 3 hazard ratios or percentage reductions — detailed data pending at an upcoming medical meeting.",
+    "contestNote": "Phase 2b result in 157 patients with high-risk resected melanoma. The confirmatory Phase 3 trial (1,137 patients) met its main endpoints, but Merck and Moderna have not yet disclosed its percentage reductions.",
     "delta": "vs. pembrolizumab alone; up from 44% at 18-month interim",
     "deltaNote": "5-year follow-up deepens the Phase 2b signal: HR 0.51 at 5 years vs. HR 0.56 at 18 months; first personalized mRNA cancer vaccine to sustain durable benefit at 5 years. Phase 3 INTerpath-001 confirmed the effect direction Aug 19, 2026 — first randomized Phase 3 trial ever to validate a personalized neoantigen cancer vaccine.",
     "trend": "up",
     "lastUpdated": "2026-08-19",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cancernetwork.com/view/mrna-vaccine-pembrolizumab-shows-sustained-5-year-rfs-in-high-risk-melanoma"
   },
   {
     "id": "cancer-death-decline",
@@ -40,7 +41,8 @@
     },
     "deltaNote": "Driven by screening, smoking cessation, and treatment advances including immunotherapy",
     "trend": "up",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://ascopost.com/issues/february-25-2026/acs-report-shows-5-year-survival-rate-for-all-cancers-combined-has-reached-70/"
   },
   {
     "id": "active-oncology-trials",
@@ -111,7 +113,8 @@
     "deltaNote": "Nine approvals in January–March 2026, reflecting continued rapid pace of oncology regulatory activity",
     "trend": "up",
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aacr.org/blog/2026/04/01/fda-approvals-in-oncology-january-march-2026/"
   },
   {
     "id": "protac-first-fda-approval",
@@ -124,7 +127,8 @@
     "deltaNote": "World's first PROteolysis TArgeting Chimera (PROTAC) drug to receive regulatory approval for any disease; destroys the estrogen receptor protein entirely rather than blocking it, potentially overcoming endocrine resistance",
     "trend": "up",
     "lastUpdated": "2026-05-07",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.biopharmadive.com/news/arvinas-pfizer-fda-approve-veppanu-vepdegestrant-breast-cancer/819108/"
   },
   {
     "id": "fda-oncology-approvals-2026-ytd",
@@ -134,7 +138,7 @@
     "source": "FDA CDER/CBER Drug Approval Databases — cumulative through September 14, 2026",
     "contested": false,
     "delta": "Sep additions: sevabertinib (Hyrnuo) expanded to first-line HER2-mutant NSCLC (Sep 9, 75% ORR), Pixclara (floretyrosine F 18) first-ever FET-PET glioma imaging agent (Sep 14)",
-    "deltaNote": "ASCO 2026 (May 29–June 2) produced 5 Plenary Session results: daraxonrasib/RASolute 302 (pancreatic cancer, OS HR 0.40), adjuvant selpercatinib/LIBRETTO-432 (RET+ NSCLC, EFS HR 0.172), perioperative apalutamide/PROTEUS (high-risk prostate), abemaciclib/SARC041 (liposarcoma), plus intismeran autogene 5-year melanoma data (HR 0.51); pace continued through summer with approvals across kidney, prostate, sarcoma, transplant, breast, melanoma, myeloma, gastroesophageal, pancreatic, and blood cancer, plus a first-in-category diagnostic (Pixclara) in September",
+    "deltaNote": "The year has seen approvals for kidney, prostate, sarcoma, breast, melanoma, myeloma, gastroesophageal, pancreatic and blood cancers.",
     "deltaDetail": {
       "value": 1,
       "direction": "up",
@@ -166,10 +170,11 @@
     "source": "RASolute 302 Phase 3, NEJM / ASCO 2026 Plenary Session (June 1, 2026); FDA approval Aug 26, 2026",
     "contested": false,
     "delta": "13.2 months vs. 6.7 months median OS — first drug to nearly double survival in 2nd-line pancreatic cancer",
-    "deltaNote": "Largest OS benefit ever demonstrated in a Phase 3 trial for pancreatic ductal adenocarcinoma. RAS mutations (primarily KRAS G12D, G12V) drive ~90% of PDAC; daraxonrasib is an oral pan-RAS(ON) inhibitor. UPDATE (Aug 26, 2026): FDA approved daraxonrasib as RASONQUE, the first RAS(ON)-targeted medicine to reach the US market for any cancer.",
+    "deltaNote": "Largest OS benefit ever demonstrated in a Phase 3 trial for pancreatic ductal adenocarcinoma. RAS mutations (primarily KRAS G12D, G12V) drive ~90% of PDAC; daraxonrasib is an oral pan-RAS(ON) inhibitor. The FDA approved it on Aug 26, 2026 as RASONQUE, the first RAS(ON)-targeted medicine to reach the US market for any cancer.",
     "trend": "up",
     "lastUpdated": "2026-08-26",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.ccjm.org/page/asco-2026/daraxonrasib-pancreatic"
   },
   {
     "id": "compass-ai-immunotherapy-accuracy-gain",
@@ -182,7 +187,8 @@
     "deltaNote": "Pan-cancer foundation model trained on 10,184 tumors across 33 cancer types, fine-tuned on 16 clinical cohorts (1,133 ICI-treated patients, 7 cancers, 6 checkpoint inhibitor regimens); generalizes to cancers/drugs not seen during fine-tuning",
     "trend": "up",
     "lastUpdated": "2026-07-03",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.eurekalert.org/news-releases/1134731"
   },
   {
     "id": "gedatolisib-first-pan-pi3k-mtor-approval",
@@ -195,6 +201,7 @@
     "deltaNote": "Only approved inhibitor of all class I PI3K isoforms (alpha, beta, delta, gamma) plus mTORC1 and mTORC2; approved with fulvestrant +/- palbociclib for PIK3CA-wild-type HR+/HER2- advanced breast cancer",
     "trend": "up",
     "lastUpdated": "2026-07-14",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.pharmexec.com/view/fda-approves-revtorpyk--advanced-hr-positive-her2-negative-breast-cancer"
   }
 ]

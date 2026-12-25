@@ -2,26 +2,28 @@
   {
     "id": "tigray-war-2020-2022-legacy-deaths",
     "category": "Tigray War (2020-2022) — Total Estimated Deaths (legacy, pre-2026)",
-    "killed": "162,000-600,000",
+    "killed": "385,000–600,000",
     "injured": "Unknown",
-    "source": "Ghent University researchers / various estimates",
+    "source": "Ghent University researchers (Oct 2022); up to 600,000 via Wilson Center",
     "tier": 3,
     "contested": "heavily",
-    "note": "Combined violence and famine/medical-access deaths from the original war; estimates range widely from 162,000-378,000 (Ghent University) to as high as 600,000 in some reporting. Provides essential context for the scale of the 2026 restart risk.",
-    "lastUpdated": "2026-08-01T12:00:00Z",
-    "static": true
+    "note": "Civilians dead from violence, hunger and lack of medical care, as estimated by researchers of Ghent University. No official count exists.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://wilsoncenter.org/blog-post/ukraine-understandably-focus-ethiopias-tigray-conflict-worlds-largest"
   },
   {
     "id": "shererina-clash-august1",
     "category": "Shererina Battle (Aug 1, 2026)",
     "killed": "Unconfirmed",
     "injured": "Unconfirmed",
-    "source": "Al Jazeera / Critical Threats Project",
-    "tier": 2,
+    "source": "Ethiopia Observer, Aug 2, 2026",
+    "tier": 3,
     "contested": "yes",
     "note": "No official casualty figures released by either ENDF or TPLF for the roughly 11-hour engagement; hundreds of civilians and wounded fighters fled toward Sudan in the aftermath, indicating a meaningful but unquantified toll.",
-    "lastUpdated": "2026-08-01T21:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.ethiopiaobserver.com/2026/08/02/fighting-ends-between-federal-forces-and-tplf-but-calm-remains-fragile/"
   },
   {
     "id": "hintalo-wajirat-drone-strike-sep8",
@@ -63,7 +65,7 @@
   },
   {
     "id": "east-gojjam-drone-strike-feb20",
-    "category": "East Gojjam Drone Strike (Feb 20, 2026)",
+    "category": "East Gojjam Drone Strike (Feb 20, 2025)",
     "killed": "16 (including children)",
     "injured": "10",
     "source": "Human Rights Watch / local monitoring",
@@ -71,11 +73,12 @@
     "contested": "partial",
     "note": "Government has not formally acknowledged the strike; figures come from rights-group and local monitoring aggregation.",
     "lastUpdated": "2026-02-20T14:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/world-report/2026/country-chapters/ethiopia"
   },
   {
     "id": "north-shewa-drone-strike-feb",
-    "category": "North Shewa Drone Strike (early Feb 2026)",
+    "category": "North Shewa Drone Strike (early Feb 2025)",
     "killed": "3 (pregnant woman, 6-year-old daughter, young man)",
     "injured": "0 reported",
     "source": "Human Rights Watch World Report 2026",
@@ -83,43 +86,47 @@
     "contested": "no",
     "note": "Documented via witness testimony; part of a wider pattern of strikes on Fano-linked areas of Amhara.",
     "lastUpdated": "2026-02-05T10:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/world-report/2026/country-chapters/ethiopia"
   },
   {
     "id": "amhara-march-2026-drone-strikes-aggregate",
     "category": "Amhara Region — Aggregate Drone/Air Strike Casualties (March 2026)",
     "killed": "27",
     "injured": "36",
-    "source": "Local monitoring aggregation cited by Human Rights Watch",
+    "source": "Amhara Association of America, March 2026 summary",
     "tier": 3,
     "contested": "partial",
     "note": "25 recorded drone/air strikes across 7 woredas in 6 zonal administrations in a single monthly reporting window, illustrating the scale of aerial operations in Amhara.",
     "lastUpdated": "2026-03-31T09:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.amharaamerica.org/post/summary-of-amhara-war-updates-for-march-2026"
   },
   {
     "id": "teleta-gebriel-attacks-may30-jun1",
     "category": "East Arsi Zone Attacks on Orthodox Christians (May 30-Jun 1, 2026)",
     "killed": "37+",
     "injured": "Unknown",
-    "source": "Mille Chronicle / Daily News Egypt",
-    "tier": 2,
+    "source": "European Centre for Law and Justice, Jun 16, 2026",
+    "tier": 3,
     "contested": "evolving",
     "note": "OLA denies deliberately targeting civilians; local and church-affiliated accounts describe selective targeting of Orthodox Christian community members.",
-    "lastUpdated": "2026-06-01T08:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://eclj.org/geopolitics/un/ethiopia-burials-on-election-day"
   },
   {
     "id": "ola-central-oromia-claim-mar25",
     "category": "OLA-Claimed Central Oromia Operation (Mar 25, 2026)",
     "killed": "256 ENDF (OLA claim, unverified)",
     "injured": "179 ENDF wounded, 122 captured (OLA claim)",
-    "source": "Oromo Liberation Army statement",
-    "tier": 4,
+    "source": "OLA statement via Borkena, Mar 25, 2026",
+    "tier": 3,
     "contested": "heavily",
     "note": "Figures are solely the OLA's own claims; government has not confirmed or specifically denied them, and no independent monitor has verified the operation.",
     "lastUpdated": "2026-03-25T13:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://borkena.com/2026/03/25/ethiopia-oromo-liberation-army-claims-significant-military-gain/"
   },
   {
     "id": "enticho-gendebta-strike-jan31",
@@ -131,30 +138,21 @@
     "contested": "yes",
     "note": "Tigrayan officials attributed the strike to ENDF forces; Addis Ababa has not confirmed responsibility.",
     "lastUpdated": "2026-01-31T15:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/1/31/drone-strikes-in-ethiopias-tigray-kill-one-amid-fears-of-renewed-conflict"
   },
   {
     "id": "election-day-oromia-attacks-jun1",
-    "category": "Election-Day Armed Attack, Rural Oromia (Jun 1, 2026)",
-    "killed": "Dozens",
-    "injured": "Unknown",
-    "source": "News reporting on election-day disruptions",
+    "category": "Attacks in East Arsi, Oromia (May 31 – Jun 3, 2026)",
+    "killed": "56",
+    "injured": "50",
+    "source": "AFP via Arab News, Jun 7, 2026 (medical worker's count)",
     "tier": 2,
     "contested": "evolving",
-    "note": "An armed attack in a farming community beginning over the preceding weekend continued into election day, contributing to voting suspensions across the affected constituencies.",
-    "lastUpdated": "2026-06-01T22:00:00Z",
-    "static": true
-  },
-  {
-    "id": "amhara-fano-endf-claimed-losses",
-    "category": "ENDF Losses Claimed by Fano Forces (2025-2026, cumulative reporting)",
-    "killed": "Hundreds (Fano claims, e.g. 355+ and 90+ in separate reported incidents)",
-    "injured": "Unknown",
-    "source": "Fano-aligned reporting (Daily News Egypt / Amhara War Updates)",
-    "tier": 4,
-    "contested": "heavily",
-    "note": "Cumulative Fano-claimed ENDF casualty figures across multiple reported offensives; not independently verified and likely to include overlapping or inflated counts.",
-    "lastUpdated": "2026-05-28T09:00:00Z"
+    "note": "Count by a medical worker who spoke to AFP. The attacks began before election day and voting was suspended in some constituencies.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.arabnews.com/node/2646217/world"
   },
   {
     "id": "north-wollo-counteroffensive-sep24",
@@ -174,22 +172,24 @@
     "category": "Alamata School Drone/Air Strikes (Sep 22, 2026)",
     "killed": "14",
     "injured": "22",
-    "source": "Alamata Mayor Mogos Shiferaw via BBC",
+    "source": "Alamata mayor via Al Jazeera, Sep 23, 2026",
     "tier": 2,
     "contested": "heavily",
     "note": "Toll comes solely from the Alamata mayor's account to the BBC; the federal government has not commented and the figures could not be independently verified.",
-    "lastUpdated": "2026-09-22T09:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/9/23/can-ethiopias-seven-group-rebel-alliance-challenge-abiy-ahmed"
   },
   {
     "id": "total-2026-displacement-tigray-border",
-    "category": "New Displacement Linked to 2026 Tigray Escalation",
+    "category": "Displaced by the Fighting That Began in September 2026",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "UNHCR / Al Jazeera",
+    "injured": "~150,000 displaced",
+    "source": "Afar Pastoralist Development Association via AP / Al Jazeera, Sep 29, 2026",
     "tier": 2,
     "contested": "no",
-    "note": "Hundreds of Tigrayans, including wounded fighters, crossed into Sudan via Hamdayet after the Aug 1-2 Shererina clashes; adds to Ethiopia's role hosting/producing displacement within the wider 2026 Sudan Regional Refugee Response Plan covering 5.9 million people across seven countries.",
-    "lastUpdated": "2026-08-03T15:00:00Z"
+    "note": "Count of a local aid group, reported by AP on September 29. Earlier, hundreds of Tigrayans had crossed into Sudan after the clashes of August 1 and 2.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/9/29/fighting-in-ethiopia-intensifies-whats-the-latest"
   }
 ]

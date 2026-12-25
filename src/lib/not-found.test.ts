@@ -30,7 +30,7 @@ describe('the 404 page', () => {
     ['/es/today/', '/es/hoy/'],
     ['/es/topics/', '/es/temas/'],
     ['/es/map/', '/es/mapa/'],
-    ['/es/about/', '/about/'],
+    ['/es/about/', '/es/acerca/'],
     ['/es/ukraine/about/', '/ukraine/about/'],
     ['/es/ukraine/globe/', '/ukraine/globe/'],
     ['/fr/today/', '/today/'],

@@ -1,5 +1,6 @@
 ---
 /** What is disputed: the question, what each side says and who is cited for it. Each one opens on a press. */
+import TierPill from './TierPill.astro';
 import type { Claim, ClaimStatus } from '../../lib/schemas';
 import { claimStanding, claimStatusMeta, openFirst, sideName } from '../../lib/claim-status';
 import { t, type Locale } from '../../i18n/translations';
@@ -20,7 +21,6 @@ const { claims, locale = 'en', title = sectionName('claims', [], locale), englis
 // Text by text, not the list: each is in the page's language or marked, and
 // the English file quotes Spanish speakers in Spanish (text-lang.ts).
 const say = (text: string) => localText(text, locale, english);
-const w = TOPIC_TEXT[locale];
 const statusLabel = (status: ClaimStatus) => t(`claims.status.${status}`, locale);
 const { first, rest } = fold(openFirst(claims), VISIBLE_ROWS.claims);
 ---
@@ -38,7 +38,7 @@ const { first, rest } = fold(openFirst(claims), VISIBLE_ROWS.claims);
           return (
             <details class="claim-card" data-claim-status={st.status}>
               <summary>
-                <span class="claim-question-text" lang={question.lang}>{question.text}</span>
+                <span class="claim-question-text en-mark" lang={question.lang}>{question.text}</span>
                 <span class={`claim-status claim-status-${st.tone}`} title={`${t('claims.status', locale)}: ${statusLabel(st.status)}${c.status ? '' : ` (${t('claims.inferred', locale)})`}`}>
                   <span aria-hidden="true">{st.icon}</span> {statusLabel(st.status)}
                 </span>
@@ -55,7 +55,7 @@ const { first, rest } = fold(openFirst(claims), VISIBLE_ROWS.claims);
                 </div>
                 <div class="claim-sources" data-claim-sourced={claimHasSource(c) ? 'yes' : 'no'}>
                   {claimHasSource(c)
-                    ? <Fragment>{t('claims.sources', locale)}: {c.sources!.map((s, j) => <Fragment>{j > 0 && ' · '}<a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a> ({`${w.tier} ${s.tier}`})</Fragment>)}</Fragment>
+                    ? <Fragment>{t('claims.sources', locale)}: {c.sources!.map((s, j) => <Fragment>{j > 0 && ' · '}<a href={s.url} rel="noopener nofollow" target="_blank">{s.name}</a> <TierPill tier={s.tier} locale={locale} /></Fragment>)}</Fragment>
                     : t('claims.noSource', locale)}
                 </div>
               </div>

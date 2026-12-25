@@ -208,7 +208,7 @@ jobs:
           github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}"
           prompt: 'Reply with exactly: ok'
 
       - name: Quota headroom
@@ -338,7 +338,7 @@ jobs:
           # file, the kpis.json of the slug the snapshot validated.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/kpis.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"kpis":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"outcome":{"type":"string","enum":["changed","verified","not_found"]},"sources":{"type":"array","items":{"type":"string"}},"note":{"type":"string"}},"required":["id","outcome","sources"]}},"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0}},"required":["kpis"]}'
           prompt: |
             You re-verify the KPI figures of one Watchboard tracker: ${{ matrix.slug }}.
@@ -401,6 +401,8 @@ jobs:
               `deltaDetail`. No reader text carries a YYYY-MM-DD date: write "Dec 10, 2026".
               Never cite a wiki. A row that breaks this goes back to what it was
               (scripts/settle-figures.ts).
+            - `contestNote` and `deltaNote`: at most 3 sentences and 60 words, what the figure
+              counts and who disputes it. Replace a note, never add to it.
             - Never invent a delta for a value that did not change.
             - `lastUpdated` is exactly "${{ steps.ctx.outputs.today }}" (a date, no time).
 
@@ -494,6 +496,11 @@ jobs:
           npx tsx scripts/kpi-refresh-check.ts apply --dir "$RUNNER_TEMP/kpi-results" \
             --plan "$RUNNER_TEMP/kpi-refresh/plan.json" --state public/_metrics/kpi-refresh.json \
             --files-out "$RUNNER_TEMP/kpi-files.txt"
+
+      - name: Settle notes
+        # A note over its limit goes back to what it said (scripts/settle-notes.ts).
+        continue-on-error: true
+        run: npx tsx scripts/settle-notes.ts --base HEAD --files-out "$RUNNER_TEMP/kpi-files.txt"
 
       - name: Give the same figure to every topic that shows it
         continue-on-error: true

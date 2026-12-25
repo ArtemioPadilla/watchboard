@@ -38,7 +38,7 @@ export default memo(function FeedRow({
   onToggleFollow,
   onToggleCompare,
 }: Props) {
-  const { text: headline, lang: headlineLang } = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
+  const { text: headline, lang: headlineLang } = localizedHeadline(locale, tracker.headline, tracker.ownHeadline);
 
   // The row is not itself a button: it holds the follow/compare buttons, and
   // a role="button" with buttons inside is a nested-interactive violation

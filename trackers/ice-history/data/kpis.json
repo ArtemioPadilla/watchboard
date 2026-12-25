@@ -7,7 +7,7 @@
     "source": "AP/PBS NewsHour (reported Aug 25, 2026)",
     "contested": false,
     "delta": "+15% vs. June",
-    "deltaNote": "Highest single-month arrest total of Trump's second term — up 15% from 43,021 in June and 70% from 29,241 in February. Texas and Florida, both heavy users of 287(g) partnerships, accounted for nearly 20,000 of the July arrests combined. Pre-inauguration monthly arrests were roughly 8,000. The spike follows congressional funding that let ICE hire 12,000 new deportation officers and investigative agents.",
+    "deltaNote": "Highest single-month arrest total of Trump's second term — up 15% from 43,021 in June and 70% from 29,241 in February. Texas and Florida, both heavy users of 287(g) partnerships, accounted for nearly 20,000 of the July arrests combined.",
     "trend": "up",
     "lastUpdated": "2026-08-25T00:00:00Z",
     "sourceUrl": "https://www.pbs.org/newshour/nation/ice-arrests-jump-to-nearly-50000-in-july-highest-monthly-total-of-trumps-crackdown"
@@ -17,12 +17,13 @@
     "label": "Current Detention Population",
     "value": "65,765",
     "color": "red",
-    "source": "Austin Kocher / Deportation Data Project (data as of Jul 11, 2026; released Jul 24)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
     "delta": "As of July 11, 2026: first figures released since April",
-    "deltaNote": "ICE went dark on its congressionally-mandated biweekly detention/deportation reports after its Apr 9, 2026 release (60,311 held); the Jul 24, 2026 release was the first new data in over 3 months, showing 65,765 held as of Jul 11 — up from 60,311 in April but below the Jan 24, 2026 record of 70,766. 70.6% (46,436 of 65,765) have no criminal conviction. GPS/ankle-monitor caseload continued climbing past 35,000. Republicans omitted the biweekly-reporting mandate from FY2026 appropriations language for the first time since 2018; ICE blamed the gap on government shutdowns.",
+    "deltaNote": "70.6% (46,436 of 65,765) have no criminal conviction.",
     "trend": "up",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-17",
+    "sourceUrl": "https://tracreports.org/immigration/quickfacts/detention.html"
   },
   {
     "id": "detainees-no-criminal-record",
@@ -44,32 +45,35 @@
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
     "static": true,
-    "contestNote": "Covers the whole Department of Homeland Security, not ICE alone. ICE reported 368,644 removals in FY2013; its own record until then was 409,849, in FY2012."
+    "contestNote": "Covers the whole Department of Homeland Security, not ICE alone. ICE reported 368,644 removals in FY2013; its own record until then was 409,849, in FY2012.",
+    "sourceUrl": "https://ohss.dhs.gov/topics/immigration/yearbook/2021/table39"
   },
   {
     "id": "fy2025-deaths-custody",
     "label": "Deaths in ICE Custody (FY2025)",
-    "value": "24",
+    "value": "23",
     "color": "red",
-    "source": "ICE.gov / Detention Watch Network",
+    "source": "American Immigration Council, from ICE reports (Oct 2025)",
     "contested": true,
-    "contestNote": "DWN counts 31 for calendar year 2025 — all-time high; ICE uses fiscal year; both are records",
+    "contestNote": "Fiscal year (October 2024 to September 2025). Detention Watch Network counts 31 for calendar year 2025. The record at that time was 2004, with 28 deaths.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.americanimmigrationcouncil.org/blog/trump-deadlier-for-ice-detainees-than-covid-19-pandemic/"
   },
   {
     "id": "ice-annual-budget",
     "label": "ICE FY2024 Budget",
-    "value": "$9.1 billion",
+    "value": "$9.6 billion",
     "color": "amber",
-    "source": "Ballotpedia / Congressional appropriations",
+    "source": "House Appropriations Committee (Democrats), FY2024 bill summary",
     "contested": false,
-    "delta": "+$1.3B",
+    "delta": "+$1.8B",
     "deltaNote": "vs. FY2021 baseline of $7.8B",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://democrats-appropriations.house.gov/sites/evo-subsites/democrats-appropriations.house.gov/files/Homeland%20Security_0.pdf"
   },
   {
     "id": "ice-total-personnel",
@@ -87,7 +91,7 @@
     "color": "amber",
     "source": "Latin Times, citing ICE.gov tally (as of Dec 1, 2026)",
     "contested": true,
-    "contestNote": "ACLU's 'Deputized for Disaster' analysis found 77.2M people (32% of the country) now live in a county with a 287(g) agreement, with DHS training 10,000+ officers under the model and expansion reaching university police, state fire marshals, and wildlife agencies in some states. Virginia's HB1441/SB783 (effective July 1, 2026) restricts state 287(g) participation, while local sheriffs continue independently. New Mexico, Maine, and Maryland enacted bans. As of Sep 26, 2026, ICE reports 2,589 total MOAs across 39 states and 2 territories — 184 JEM agreements (30 states + 1 territory), 564 WSO agreements (34 states), and 1,841 TFM agreements (33 states + 2 territories) — up from 2,510 on Sep 15 and 688 when Trump's second term began in January 2025. As of Dec 1, 2026: 2,836 MOAs in 38 states and 2 territories — 2,067 TFM, 581 WSO, 188 JEM.",
+    "contestNote": "Agreements in 38 states and 2 territories as of Dec 1, 2026: 2,067 task force, 581 warrant service and 188 jail agreements. ACLU counts 77.2M people living in a county with one. New Mexico, Maine and Maryland banned them.",
     "delta": "+247 since Sep 26",
     "deltaDetail": {
       "value": 247,
@@ -95,7 +99,8 @@
       "period": "since Sep 26"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://www.latintimes.com/ice-expands-local-enforcement-2836-agreements-38-states-texas-mandate-takes-effect-602009"
   },
   {
     "id": "border-zero-release-streak",
@@ -104,7 +109,7 @@
     "color": "blue",
     "source": "DHS / CBP (announced Sep 16, 2026)",
     "contested": true,
-    "contestNote": "DHS reports zero Border Patrol releases along the southwest border in August 2026, down from 10,186 in August 2024 under the Biden administration, with apprehensions 94% below the Biden-era monthly average. The 'zero releases' framing counts only Border Patrol parole releases and does not capture ICE interior detention or removal outcomes; advocates note the figure reflects historically low border crossings overall rather than a change in release policy alone.",
+    "contestNote": "Counts only parole releases by the Border Patrol, not what happens in ICE detention or removals. Advocates say the figure reflects historically low crossings rather than a change in release policy alone.",
     "delta": "+1 month vs. Aug (15 months)",
     "deltaDetail": {
       "value": 1,
@@ -131,7 +136,8 @@
       "direction": "up",
       "period": "since FY2025"
     },
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/11/13/us-reports-record-number-of-deportations-and-arrests-in-2026"
   },
   {
     "id": "private-prison-share",
@@ -174,7 +180,8 @@
     "source": "ICE.gov / Ballotpedia (FY2024)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ice.gov/doclib/eoy/iceAnnualReportFY2024.pdf"
   },
   {
     "id": "fy2021-removals",
@@ -187,7 +194,8 @@
     "deltaNote": "vs. FY2013 peak of 432,201 (whole DHS, not ICE alone); ICE reported 59,011 in FY2021",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ohss.dhs.gov/topics/immigration/yearbook/2021/table39"
   },
   {
     "id": "fy2025-total-removals",
@@ -196,7 +204,7 @@
     "color": "red",
     "source": "ICE.gov / Axios (Apr 15, 2026)",
     "contested": true,
-    "contestNote": "ICE combines ~330,000 formal removals and ~110,000 voluntary returns — a methodology that inflates comparisons to prior administrations. Formal removals alone do not exceed ICE's FY2012 record of 409,849. ICE has now set an official target of 1 million removals per year. Total since inauguration (Jan 2025 through ~May 7, 2026): ~570,000, per Border Czar Tom Homan (NPR, May 7, 2026). FY2026 pace: ~1,286 removals/day as of April 4 — annualized ~470,000.",
+    "contestNote": "ICE combines ~330,000 formal removals and ~110,000 voluntary returns — a methodology that inflates comparisons to prior administrations. Formal removals alone do not exceed ICE's FY2012 record of 409,849.",
     "delta": "+171K",
     "deltaNote": "vs. ~271,000 in FY2024; total since inauguration: ~570,000 (Homan, May 7, 2026)",
     "trend": "up",
@@ -212,7 +220,7 @@
     "source": "AP / UC Berkeley Deportation Data Project (Apr 25, 2026)",
     "contested": false,
     "delta": "-11.7%",
-    "deltaNote": "Down from 8,347/week (5-wk avg) before Feb 4, 2026 after Minneapolis agent pullback. Dec 2025 peak was ~40,000/month. Non-criminal share fell from 46% to 41%. Arrests surged in KY, IN, NC, and FL despite national decline.",
+    "deltaNote": "Down from 8,347 a week before Feb 4, 2026, after agents were pulled back from Minneapolis. The share without a criminal record fell from 46% to 41%.",
     "trend": "down",
     "lastUpdated": "2026-04-25T14:22:17Z"
   },
@@ -235,9 +243,9 @@
     "color": "red",
     "source": "White House / CBS News / CNBC / Al Jazeera (June 10, 2026)",
     "contested": true,
-    "contestNote": "Senate passed 52-47 on June 5; House passed 214-212 on a near-party-line vote June 9; Trump signed the 'Secure America Act' into law at an Oval Office ceremony June 10, 2026. Final breakdown: ~$38.5B ICE enforcement/detention (incl. $7B for HSI agents), $26B CBP, ~$5B DHS discretionary enforcement, $3.5B border technology. The $1.776B anti-weaponization settlement fund for Trump political allies survived all Democratic amendments. No independent oversight provisions, no minimum medical care standards, no use-of-force accountability despite record FY2026 custody deaths. Combined with $45B+ already in H.R. 1 (Big Beautiful Bill, signed July 4, 2025), total new immigration enforcement funding now exceeds $115B — the largest single immigration enforcement appropriation in U.S. history, locked in through the end of Trump's term. Rand Paul (R-KY) and Sen. Lisa Murkowski (R-AK) were the only Republican holdouts.",
+    "contestNote": "The law gives ICE ~$38.5B for enforcement and detention, CBP $26B, border technology $3.5B, and ~$5B at DHS's discretion. It carries no independent oversight or minimum standards of medical care.",
     "delta": "Signed into law June 10, 2026",
-    "deltaNote": "House passed 214-212 (June 9); Trump signed June 10. Total 2025-2026 immigration enforcement allocation now exceeds $115B — roughly 13× ICE's FY2024 base budget of $9.1B annually.",
+    "deltaNote": "House passed 214-212 (June 9); Trump signed June 10. Total 2025-2026 immigration enforcement allocation now exceeds $115B — roughly 12× ICE's FY2024 budget of $9.6B annually.",
     "trend": "up",
     "lastUpdated": "2026-06-10T00:00:00Z",
     "sourceUrl": "https://www.cbsnews.com/news/trump-immigration-funding-bill-ice/"
@@ -263,7 +271,7 @@
     "color": "amber",
     "source": "The Marshall Project / KJZZ / Austin Kocher (Jul 2026)",
     "contested": true,
-    "contestNote": "ICE went without publishing its biweekly detention/arrest/deportation data — mandated by appropriations law every year since 2018 — from its Apr 9, 2026 report until a partial release Jul 24, 2026. FY2026 appropriations language notably omitted the reporting mandate for the first time. ICE blamed government shutdowns; researchers and advocates (Center for Immigration Studies' Jessica Vaughan, American Immigration Council's Aaron Reichlin-Melnick, NILC's Heidi Altman) say the agency has ample funding ($240B+) and other agencies kept publishing on schedule. DHS separately claims 981,000 arrests and 948,000 deportations since Jan 2025, plus 3M+ total departures including 2.2M self-deportations — figures that cannot be independently verified absent the underlying data.",
+    "contestNote": "From Apr 9 to a partial release on Jul 24, 2026, ICE did not publish the biweekly data the law had required since 2018. ICE blamed government shutdowns; researchers say it has ample funding and other agencies kept publishing.",
     "trend": "up",
     "lastUpdated": "2026-08-09T00:00:00Z"
   },

@@ -18,10 +18,10 @@ describe('embedCardTexts', () => {
     expect(label).toEqual({ text: 'Zzz label nobody translated', attrs: { 'data-i18n': '' } });
   });
 
-  it('says a figure in Spanish by its rules, and leaves a bare number alone', () => {
+  it('says a figure in Spanish by its rules, and a bare number with the separators of each language', () => {
     const { figures } = embedCardTexts({ slug: 'x', shortName: 'X' }, [kpi({ value: 'Up to 13 killed' }), kpi({ value: '132,828' })]);
     expect(figures[0].value.attrs['data-es']).toBe('Hasta 13 muertos');
-    expect(figures[1].value).toEqual({ text: '132,828', attrs: {} });
+    expect(figures[1].value).toMatchObject({ text: '132,828', attrs: { 'data-es': '132,828', 'data-fr': '132\u202f828', 'data-pt': '132.828' } });
   });
 
   it('gives the days the figures shown were checked, not those of the ones left out', () => {

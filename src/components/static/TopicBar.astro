@@ -41,10 +41,10 @@ const w = TOPIC_TEXT[locale];
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    max-width: 1180px;
+    max-width: var(--page-width);
     height: 46px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 var(--page-pad);
   }
   .tb-name {
     flex: 0 1 auto;
@@ -67,6 +67,9 @@ const w = TOPIC_TEXT[locale];
     overflow-x: auto;
     list-style: none;
     scrollbar-width: none;
+    /* The last word in sight fades while there are more: nothing else said the row goes on. */
+    padding-right: 48px;
+    mask-image: linear-gradient(to right, var(--text-primary) calc(100% - 48px), transparent);
   }
   ul::-webkit-scrollbar { display: none; }
   li a {
@@ -81,8 +84,6 @@ const w = TOPIC_TEXT[locale];
   }
   li a:hover { color: var(--text-primary); }
   li a[aria-current] { color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--topic-accent, var(--accent-amber)); }
-  /* Stuck to the top it meets the notifications bell in the corner. */
-  @media (max-width: 1310px) { .tb-in { padding-right: 64px; } }
   @media (max-width: 860px) {
     .tb-in { gap: 0.5rem; padding-left: 0.5rem; }
     /* The name is the heading right below; the row is for the sections. */

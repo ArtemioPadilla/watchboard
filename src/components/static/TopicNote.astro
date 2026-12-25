@@ -1,0 +1,18 @@
+---
+/** When the topic was last updated and what its data rests on, in a line at the end of its page. */
+import type { Meta } from '../../lib/schemas';
+import { formatUtcDateTime, t, type Locale } from '../../i18n/translations';
+import { footerNoteText } from '../../lib/digest-text';
+import { fallbackLang } from '../../lib/fallback-lang';
+
+interface Props { meta: Meta; locale: Locale; /** meta.json was served in English on a translated page. */ english?: boolean }
+const { meta, locale, english = false } = Astro.props;
+---
+<p class="topic-section topic-note" data-testid="topic-note">
+  {t('site.updated', locale)} <time datetime={meta.lastUpdated}>{formatUtcDateTime(meta.lastUpdated, locale)}</time>.{' '}
+  <span lang={fallbackLang(locale, english)}>{footerNoteText(meta.footerNote)}</span>
+</p>
+
+<style>
+  .topic-note { font-size: var(--size-body); line-height: 1.5; color: var(--text-secondary); }
+</style>

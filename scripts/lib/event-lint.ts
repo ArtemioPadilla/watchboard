@@ -18,6 +18,11 @@
  *   possible-duplicate a near-identical title within ±14 days
  *   stale-source       every dated source predates the event's date by
  *                      2+ days: the date is the feed's, not the event's
+ *   old-source         the same, by more than OLD_SOURCE_DAYS: a page of May
+ *                      2025 filed as news of May 2026 (2026-12-25: a dozen
+ *                      massacres of the Sahel, five years apart). A page that
+ *                      announced the day is the exception; settle-published.ts
+ *                      opens it, and takes the event out when it does not
  *   figure-not-in-source a number in the title that no available source text
  *                      contains (only where a source text is available)
  *   unverified-high-impact an event the one "unverified" rule
@@ -64,6 +69,7 @@ export type RuleId =
   | 'url-already-cited'
   | 'possible-duplicate'
   | 'stale-source'
+  | 'old-source'
   | 'figure-not-in-source'
   | 'unverified-high-impact'
   | 'unmapped-type'
@@ -157,6 +163,9 @@ export interface HappeningMatch {
  * events on the next day), so 2 is the first gap it counted as a wrong date.
  */
 export const STALE_SOURCE_DAYS = 2;
+
+/** Past this gap it is no zone and no late report: another year's story under this year's date. */
+export const OLD_SOURCE_DAYS = 60;
 
 /** An earlier event citing the same URL this many days back is old news, not a same-day duplicate. */
 export const OLD_NEWS_DAYS = 3;
@@ -485,6 +494,9 @@ function ruleStaleSource(ev: Record<string, unknown>, ctx: LintContext): LintIss
   if (dated.some((d) => daysBetween(d.date, eventDate) < STALE_SOURCE_DAYS)) return [];
   const newest = dated.reduce((a, b) => (a.date > b.date ? a : b));
   const gap = daysBetween(newest.date, eventDate);
+  if (gap > OLD_SOURCE_DAYS) {
+    return [issue(ctx, 'old-source', 'error', `event dated ${eventDate} but its newest source is from ${newest.date} (${newest.how}, ${gap} days earlier): file it under the day it happened, unless the page announced this day — ${newest.url.slice(0, 120)}`)];
+  }
   return [
     issue(ctx, 'stale-source', 'error', `event dated ${eventDate} but its newest source is from ${newest.date} (${newest.how}, ${gap} days earlier): the date is probably the feed's, or this is old news — ${newest.url.slice(0, 120)}`),
   ];

@@ -61,7 +61,7 @@ const groupName = (id: string): string =>
           {g.rows.map((r) => (
             <li data-topic={r.slug}>
               <a href={r.href}>{r.icon && <span aria-hidden="true">{r.icon}</span>}{r.name}</a>
-              {r.headline && <p lang={r.headline.lang}>{r.headline.text}</p>}
+              {r.headline && <p class="en-mark" lang={r.headline.lang}>{r.headline.text}</p>}
               <small>
                 {r.state === 'live' ? (es ? 'Actualizado' : 'Updated') : r.state === 'paused' ? (es ? 'En pausa. Actualizado' : 'Paused. Updated') : (es ? 'Revisado' : 'Reviewed')}
                 {' '}<time datetime={r.updated}>{formatShortDate(r.updated, locale)}</time>
@@ -80,10 +80,10 @@ const groupName = (id: string): string =>
 </script>
 
 <style>
-  .tp { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; font-family: var(--font-text); color: var(--text-primary); }
-  .tp h1 { margin: 0; font-family: var(--font-title); font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1.05; }
+  .tp { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; font-family: var(--font-text); color: var(--text-primary); }
+  .tp h1 { font: var(--font-page); margin: 0; }
   .tp-lede a { color: var(--accent-blue); text-underline-offset: 3px; }
-  .tp-lede { margin: 12px 0 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
+  .tp-lede { margin: 12px 0 0; max-width: var(--measure); font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
   .tp-areas { margin: 16px 0 0; }
   .tp-areas summary { display: inline-block; min-height: 32px; padding: 4px 0; font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .tp-areas :global(.area-chips) { padding: 6px 0 0; }
@@ -93,7 +93,7 @@ const groupName = (id: string): string =>
     width: min(100%, 420px);
     min-height: 44px;
     padding: 0 14px;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--field-border);
     border-radius: 8px;
     background: var(--bg-card);
     color: var(--text-primary);
@@ -123,10 +123,12 @@ const groupName = (id: string): string =>
   .tp section { margin-top: 40px; }
   .tp h2 { margin: 0 0 4px; font-family: var(--font-title); font-size: 1.75rem; scroll-margin-top: 16px; }
   .tp ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 36px; margin: 0; padding: 0; list-style: none; }
-  .tp li { padding: 14px 0; border-top: 1px solid var(--border); }
+  .tp li { position: relative; padding: 14px 0; border-top: 1px solid var(--border); }
   .tp li[hidden], .tp section[hidden] { display: none; }
   .tp li a { display: inline-flex; align-items: center; gap: 8px; min-height: 26px; font-size: 1.08rem; font-weight: 600; color: var(--text-primary); text-decoration: none; }
-  .tp li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  /* The whole row opens the topic: its headline looked like a link and did nothing. */
+  .tp li a::after { content: ''; position: absolute; inset: 0; }
+  .tp li:hover a, .tp li:hover p { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border-light); }
   .tp li p {
     display: -webkit-box;
     -webkit-box-orient: vertical;

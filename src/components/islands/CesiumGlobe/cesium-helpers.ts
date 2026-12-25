@@ -365,4 +365,3 @@ export function weaponSvgHeadingOffset(weaponType?: string): number {
 }
 
 // Re-export tier helpers for backward compatibility — canonical source is tier-utils
-export { tierClass, tierLabelFull } from '../../../lib/tier-utils';

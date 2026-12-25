@@ -5,8 +5,8 @@ const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 ---
 <BaseLayout
-  title="Build Your Own Tracker — Watchboard"
-  description="Create a fully automated, AI-powered intelligence tracker in 25 minutes. Step-by-step guide to launching your own Watchboard topic dashboard."
+  title="Build Your Own Topic — Watchboard"
+  description="Create a fully automated, AI-powered intelligence topic in 25 minutes. Step-by-step guide to launching your own Watchboard topic dashboard."
 >
   <main id="main-content">
     <div class="guide-page">
@@ -14,10 +14,10 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
       <article class="guide-content">
         <div class="guide-header">
           <div class="guide-badge">25 minutes to set up</div>
-          <h1>Build Your Own Tracker</h1>
+          <h1>Build Your Own Topic</h1>
           <p class="guide-subtitle">
             Any ongoing topic — a conflict, a political crisis, an environmental event, a historical case —
-            can become a fully automated Watchboard tracker. The platform handles data updates, maps,
+            can become a fully automated Watchboard topic. The platform handles data updates, maps,
             3D globe, and RSS feeds. You provide the topic.
           </p>
         </div>
@@ -25,16 +25,16 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
         <section>
           <h2>How It Works</h2>
           <p>
-            Each tracker is a directory under <code>trackers/{'{slug}'}/</code> containing a
+            Each topic is a directory under <code>trackers/{'{slug}'}/</code> containing a
             <code>tracker.json</code> configuration file and a <code>data/</code> folder with JSON
-            data files. The site auto-discovers every tracker at build time — no routing code to
+            data files. The site auto-discovers every topic at build time — no routing code to
             write, no imports to add.
           </p>
           <p>
             The <code>tracker.json</code> defines everything: the topic title, geographic map region,
             dashboard sections, AI search prompts, 3D globe camera presets, and how frequently the
             nightly pipeline should run updates. Once the config exists and the initial seed data is
-            populated, the tracker publishes itself.
+            populated, the topic publishes itself.
           </p>
           <div class="info-box">
             <span class="info-label">Found automatically</span>
@@ -65,7 +65,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
               <div class="step-body">
                 <strong>topic</strong>
                 <p>
-                  A one-sentence description of what this tracker covers. Be specific —
+                  A one-sentence description of what this topic covers. Be specific —
                   the AI uses this to generate the initial config and seed search queries.
                 </p>
               </div>
@@ -75,7 +75,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
               <div class="step-body">
                 <strong>start_date</strong>
                 <p>
-                  The earliest date relevant to this tracker, in <code>YYYY-MM-DD</code> format.
+                  The earliest date relevant to this topic, in <code>YYYY-MM-DD</code> format.
                   The seed job will backfill events from this date forward.
                 </p>
               </div>
@@ -125,14 +125,14 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
           </div>
           <p>
             The deploy workflow triggers automatically on each commit. By the time the seed job
-            finishes, your tracker is already live on GitHub Pages.
+            finishes, your topic is already live on GitHub Pages.
           </p>
         </section>
 
         <section>
-          <h2>Step 3: Your Tracker Is Live</h2>
+          <h2>Step 3: Your topic is live</h2>
           <p>
-            After the seed commit, your tracker is accessible at
+            After the seed commit, your topic is accessible at
             <code>{'{basePath}'}{'{slug}'}/ </code> with the full dashboard: interactive map,
             3D globe, timeline, and all configured sections. The nightly AI pipeline will
             begin updating it on the configured interval — typically every 1 to 3 days,
@@ -184,7 +184,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
         </section>
 
         <section>
-          <h2>Tracker Ideas</h2>
+          <h2>Topic ideas</h2>
           <p>
             Watchboard works for any structured, ongoing topic with a geographic dimension.
             Some categories that fit well:
@@ -204,14 +204,14 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
         <section>
           <h2>Manual Setup (Advanced)</h2>
           <p>
-            If you prefer full control, you can create a tracker manually in five steps.
+            If you prefer full control, you can create a topic manually in five steps.
             This is the same process the init workflow automates.
           </p>
           <div class="steps-list">
             <div class="step-item">
               <span class="step-num">1</span>
               <div class="step-body">
-                <strong>Copy an existing tracker config</strong>
+                <strong>Copy an existing topic config</strong>
                 <p>
                   Use any <code>trackers/{'{slug}'}/tracker.json</code> as a template.
                   Update the slug, name, shortName, description, mapBounds, and sections array.
@@ -243,7 +243,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
               <div class="step-body">
                 <strong>Verify the build</strong>
                 <p>
-                  Run <code>npm run build</code>. The tracker auto-discovers and generates pages.
+                  Run <code>npm run build</code>. The topic auto-discovers and generates pages.
                   Fix any schema validation errors before committing.
                 </p>
               </div>
@@ -265,42 +265,27 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
       </article>
 
       <div class="guide-cta">
-        <p class="cta-text">Have a topic in mind? Open a tracker request on GitHub.</p>
+        <p class="cta-text">Have a topic in mind? Open a topic request on GitHub.</p>
         <a
           class="wb-pill wb-pill--main"
           href="https://github.com/ArtemioPadilla/watchboard/issues/new?template=tracker-request.yml"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Request a Tracker
+          Request a Topic
         </a>
         <a class="guide-back wb-pill" href={`${basePath}`}>&larr; Back to Watchboard</a>
       </div>
 
-      <footer class="platform-footer">
-        <a href={`${basePath}about/`}>About</a>
-        <span>&middot;</span>
-        <a href={`${basePath}metrics/`}>Status</a>
-        <span>&middot;</span>
-        <a href={`${basePath}social/`}>Social</a>
-        <span>&middot;</span>
-        <a href={`${basePath}guide/`}>Build a Tracker</a>
-        <span>&middot;</span>
-        <a href={`${basePath}rss.xml`}>RSS</a>
-        <span>&middot;</span>
-        <a href="https://bsky.app/profile/watchboard.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
-        <span>&middot;</span>
-        <a href="https://github.com/ArtemioPadilla/watchboard" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </footer>
     </div>
   </main>
 </BaseLayout>
 
 <style>
   .guide-page {
-    max-width: 800px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
+    padding: var(--page-top) var(--page-pad) 4rem;
   }
 
   /* ── Back link ── */
@@ -312,7 +297,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 
   .guide-badge { margin-bottom: 0.75rem; font-size: var(--size-note); color: var(--text-secondary); }
 
-  .guide-content h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); color: var(--text-primary); margin-bottom: 0.75rem; }
+  .guide-content h1 { font: var(--font-page); color: var(--text-primary); margin-bottom: 0.75rem; }
 
   .guide-subtitle {
     font-family: var(--font-text);
@@ -324,7 +309,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
   /* ── Section headings and body text ── */
-  .guide-content h2 { font: 600 var(--size-title)/1.2 var(--font-title); color: var(--text-primary); margin: 2rem 0 0.75rem; }
+  .guide-content h2 { font: var(--font-section); color: var(--text-primary); margin: 2rem 0 0.75rem; }
 
   .guide-content p {
     font-family: var(--font-text);
@@ -535,31 +520,9 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
   }
 
 
-  /* ── Platform footer ── */
-  .platform-footer {
-    margin-top: 3rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .platform-footer a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .platform-footer a:hover {
-    color: var(--accent-blue);
-  }
 
   /* ── Responsive ── */
   @media (max-width: 640px) {
-    .guide-page { padding: 1.5rem 1rem 3rem; }
     .feature-grid { grid-template-columns: 1fr 1fr; }
     .step-item { padding: 0.6rem 0.75rem; }
   }

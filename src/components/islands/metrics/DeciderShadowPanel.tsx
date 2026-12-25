@@ -213,7 +213,7 @@ export function DeciderShadowPanel({ data, now = new Date() }: { data: ShadowFil
     <Panel
       testId="decider-shadow-panel"
       title={`Decision model · shadow mode · ${t.days} day(s)`}
-      subtitle={`Policy B (model decides queue vs discard and the tracker; keyword alerts are never touched) re-routes light-scan candidates next to the keywords. Agreement is measured on the candidates the heavy scan has since triaged. Model ${data.model}${data.revision ? ` @ ${data.revision.slice(0, 7)}` : ''}. Window up to ${data.lastWindowEnd ? `${data.lastWindowEnd.slice(0, 16).replace('T', ' ')} UTC` : '—'}${stale ? ' — stale' : ''}.`}
+      subtitle={`Policy B (model decides queue vs discard and the topic; keyword alerts are never touched) re-routes light-scan candidates next to the keywords. Agreement is measured on the candidates the heavy scan has since triaged. Model ${data.model}${data.revision ? ` @ ${data.revision.slice(0, 7)}` : ''}. Window up to ${data.lastWindowEnd ? `${data.lastWindowEnd.slice(0, 16).replace('T', ' ')} UTC` : '—'}${stale ? ' — stale' : ''}.`}
     >
       <div data-testid="decider-gate" style={{ marginBottom: '1rem', padding: '0.6rem 0.9rem', border: '1px solid var(--border)', borderLeft: `3px solid ${gate.met ? 'var(--accent-green)' : 'var(--accent-amber)'}` }}>
         <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
@@ -301,7 +301,7 @@ export function DeciderShadowPanel({ data, now = new Date() }: { data: ShadowFil
               const href = safeHref(r.url);
               return (
                 <li key={`${r.day}|${r.url || r.title}`} style={{ marginBottom: '0.25rem' }}>
-                  <span style={{ color: 'var(--text-muted)' }}>{r.day} · {r.tracker || 'no tracker'}</span>{' — '}
+                  <span style={{ color: 'var(--text-muted)' }}>{r.day} · {r.tracker || 'no topic'}</span>{' — '}
                   {href ? <a href={href} target="_blank" rel="noopener noreferrer" style={link}>{r.title}</a> : r.title}
                 </li>
               );

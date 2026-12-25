@@ -28,7 +28,7 @@ const groups = rowGroups({ current: views(split.current), earlier: views(split.e
       <ul class="fig-grid">
         {rows.map((f) => (
           <li class="fig" data-kpi-id={f.id}>
-            <span class="fig-label" lang={f.labelLang}>{f.label}</span>
+            <span class="fig-label en-mark" lang={f.labelLang}>{f.label}</span>
             <span class={`fig-value fig-${f.size}`} lang={f.valueLang}>{f.value}{f.trend && <span class="fig-trend" aria-hidden="true">{f.trend === 'up' ? ' ▲' : ' ▼'}</span>}</span>
             {f.change && <span class="fig-change" lang={f.changeLang}>{f.change}</span>}
             {f.date && <span class:list={['fig-date', { old: f.old }]} data-kpi-as-of={f.date}>{f.dataDay && `${w.dataOf}: ${f.dataDay} · `}{w.asOf}: {f.date}</span>}
@@ -37,8 +37,8 @@ const groups = rowGroups({ current: views(split.current), earlier: views(split.e
               <details class="fig-more">
                 <summary>{f.note ? w.disputed : w.why}<span class="sr-only" lang={f.labelLang}> — {f.label}</span></summary>
                 {f.changeRest && <p lang={f.changeLang}>{f.changeRest}</p>}
-                {f.note && <p lang={f.note.lang}>{f.note.text}</p>}
-                {f.changeNote && <p lang={f.changeNote.lang}>{f.changeNote.text}</p>}
+                {f.note && <p class:list={{ 'en-mark': !f.labelLang }} lang={f.note.lang}>{f.note.text}</p>}
+                {f.changeNote && <p class:list={{ 'en-mark': !f.labelLang }} lang={f.changeNote.lang}>{f.changeNote.text}</p>}
                 {f.sourceFull && <p>{w.source}: {f.sourceFull}</p>}
               </details>
             )}

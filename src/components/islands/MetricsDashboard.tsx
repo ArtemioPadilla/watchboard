@@ -1,3 +1,4 @@
+import { peopleVisits, statusDays, statusSummary } from '../../lib/site-status';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { t, getPreferredLocale } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
@@ -70,12 +71,6 @@ interface MetricsRun {
   inventory: Record<string, InventoryRow>;
 }
 
-interface DayBucket {
-  date: string;
-  runs: number;
-  hasFailure: boolean;
-}
-
 /* ── Constants ── */
 
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
@@ -141,66 +136,30 @@ function formatTime(iso: string): string {
   return new Date(iso).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
-function dateKey(iso: string): string {
-  return iso.slice(0, 10);
-}
-
 /* ── Summary computation ── */
 
 interface SummaryStats {
   totalRuns: number;
   successCount: number;
-  successRate: number;
+  successRate: string;
   lastRunIso: string;
   lastRunRelative: string;
   totalSchemaErrors: number;
-  allPassing: boolean;
+  failing: boolean;
 }
 
-function computeSummary(entries: MetricsIndexEntry[]): SummaryStats {
-  const total = entries.length;
-  const successes = entries.filter(e => e.status === 'success').length;
-  const rate = total > 0 ? (successes / total) * 100 : 100;
-  const totalErrors = entries.reduce((sum, e) => sum + e.errorCount, 0);
-  const sorted = [...entries].sort((a, b) =>
-    new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
-  );
-  const latest = sorted[0];
+function computeSummary(entries: MetricsIndexEntry[], problems: number): SummaryStats {
+  const s = statusSummary(entries, new Date(), problems);
+  const latest = entries.filter((e) => e.status === 'success').sort((x, y) => y.timestamp.localeCompare(x.timestamp))[0];
   return {
-    totalRuns: total,
-    successCount: successes,
-    successRate: rate,
+    totalRuns: s.total,
+    successCount: s.ok,
+    successRate: s.rate,
+    failing: s.failing,
     lastRunIso: latest?.timestamp ?? '',
     lastRunRelative: latest ? relativeTime(latest.timestamp) : 'N/A',
-    totalSchemaErrors: totalErrors,
-    allPassing: latest?.status === 'success',
+    totalSchemaErrors: entries.reduce((sum, e) => sum + e.errorCount, 0),
   };
-}
-
-/* ── 30-day calendar computation ── */
-
-function build30DayCalendar(entries: MetricsIndexEntry[]): DayBucket[] {
-  const bucketMap = new Map<string, DayBucket>();
-  for (const e of entries) {
-    const dk = dateKey(e.timestamp);
-    const existing = bucketMap.get(dk);
-    if (existing) {
-      existing.runs++;
-      if (e.status === 'failure') existing.hasFailure = true;
-    } else {
-      bucketMap.set(dk, { date: dk, runs: 1, hasFailure: e.status === 'failure' });
-    }
-  }
-
-  const today = new Date();
-  const days: DayBucket[] = [];
-  for (let i = 29; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const dk = d.toISOString().slice(0, 10);
-    days.push(bucketMap.get(dk) ?? { date: dk, runs: 0, hasFailure: false });
-  }
-  return days;
 }
 
 /* ── Inventory helpers ── */
@@ -215,7 +174,7 @@ function inventoryTotal(inv: InventoryRow): number {
 
 function SystemStatusBanner({ summary }: { summary: SummaryStats }) {
   const locale = useLocale();
-  const isHealthy = summary.allPassing;
+  const isHealthy = !summary.failing;
   const borderColor = isHealthy ? 'var(--accent-green)' : 'var(--accent-red)';
   const dotColor = borderColor;
   const label = isHealthy ? t('metrics.allOperational', locale) : t('metrics.serviceDegraded', locale);
@@ -318,11 +277,7 @@ function KpiCard({ label, value, color, subtext }: {
 
 function KpiSummaryRow({ summary }: { summary: SummaryStats }) {
   const locale = useLocale();
-  const rateColor = summary.successRate >= 90
-    ? 'var(--accent-green)'
-    : summary.successRate >= 70
-      ? 'var(--accent-amber)'
-      : 'var(--accent-red)';
+  const rateColor = summary.failing ? 'var(--accent-red)' : 'var(--accent-green)';
 
   return (
     <div style={{
@@ -342,7 +297,7 @@ function KpiSummaryRow({ summary }: { summary: SummaryStats }) {
       />
       <KpiCard
         label={t('metrics.successRate', locale)}
-        value={`${summary.successRate.toFixed(0)}%`}
+        value={summary.successRate}
         color={rateColor}
         subtext={`${summary.totalRuns - summary.successCount} ${t('metrics.failures', locale)}`}
       />
@@ -369,7 +324,7 @@ function KpiSummaryRow({ summary }: { summary: SummaryStats }) {
 function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
   const locale = useLocale();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const days = useMemo(() => build30DayCalendar(entries), [entries]);
+  const days = useMemo(() => statusDays(entries, new Date()), [entries]);
 
   return (
     <div style={{
@@ -397,7 +352,7 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
         {days.map((day, i) => {
           const barColor = day.runs === 0
             ? 'var(--border-light)'
-            : day.hasFailure
+            : (day.state === 'failed' || day.state === 'missing')
               ? 'var(--accent-red)'
               : 'var(--accent-green)';
           const barHeight = day.runs === 0 ? '4px' : '100%';
@@ -458,14 +413,14 @@ function UptimeCalendar({ entries }: { entries: MetricsIndexEntry[] }) {
                     fontSize: '0.75rem',
                     color: day.runs === 0
                       ? 'var(--text-muted)'
-                      : day.hasFailure
+                      : (day.state === 'failed' || day.state === 'missing')
                         ? 'var(--accent-red)'
                         : 'var(--accent-green)',
                   }}>
                     {day.runs === 0
                       ? t('metrics.noRuns', locale)
-                      : day.hasFailure
-                        ? `${day.runs} run${day.runs > 1 ? 's' : ''} \u00b7 ${t('metrics.failure', locale)}`
+                      : (day.state === 'failed' || day.state === 'missing')
+                        ? `${day.runs} run${day.runs > 1 ? 's' : ''} \u00b7 ${t(day.state === 'missing' ? 'metrics.dailyMissing' : 'metrics.failure', locale)}`
                         : `${day.runs} run${day.runs > 1 ? 's' : ''} \u00b7 ${t('metrics.allPassed', locale)}`}
                   </div>
                 </div>
@@ -1495,7 +1450,9 @@ function MetricsDashboardInner() {
     [filteredEntries],
   );
 
-  const summary = useMemo(() => computeSummary(filteredEntries), [filteredEntries]);
+  const problems = Object.keys(selfHeal?.problems ?? {}).length;
+  const summary = useMemo(() => computeSummary(filteredEntries, problems), [filteredEntries, problems]);
+  const overall = useMemo(() => computeSummary(index, problems), [index, problems]);
 
   const handleToggle = useCallback(async (entry: MetricsIndexEntry) => {
     // Collapse if already expanded
@@ -1566,7 +1523,7 @@ function MetricsDashboardInner() {
   return (
     <div style={{ fontFamily: FONT_SANS }}>
       {/* Section 1: System Status Banner */}
-      <SystemStatusBanner summary={summary} />
+      <SystemStatusBanner summary={overall} />
 
       {/* Build health from _health/status.json (E2.H6): digest gaps + last build */}
       {health && <HealthStrip health={health} />}
@@ -1625,8 +1582,8 @@ function MetricsDashboardInner() {
 
       {/* Latency SLO per stage (O-01) and audience series (AUD-03) */}
       <LatencyPanel data={latency} />
-      <AudiencePanel data={audience} visits7d={traffic?.site?.['7d'].sessions ?? null} />
-      <TrafficPanel data={traffic} />
+      <AudiencePanel data={audience} visits7d={peopleVisits(trafficHistory, 7)} />
+      <TrafficPanel data={traffic} people={{ '7d': peopleVisits(trafficHistory, 7), '30d': peopleVisits(trafficHistory, 30) }} />
       <SocialEngagementPanel data={engagement} />
       <DeciderShadowPanel data={deciderShadow} />
 

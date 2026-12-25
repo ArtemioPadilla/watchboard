@@ -13,6 +13,7 @@
  * <img>, failed, and the card showed a broken frame or nothing. Pure and
  * dependency-free so the build, the islands and the scripts share one rule.
  */
+import { outletName } from './outlet-name';
 import type { MediaItem } from './schemas';
 
 export function isSuspectMedia(m: Pick<MediaItem, 'suspect'>): boolean {
@@ -485,4 +486,13 @@ export function firstLargeThumbnail<T extends ThumbItem & { width?: number }>(
   if (!hit?.thumbnail) return undefined;
   const sized = sizedThumbnail(hit.thumbnail, opts.width);
   return sized === hit.thumbnail ? hit : { ...hit, thumbnail: sized };
+}
+
+// ── Whose picture it is ──
+
+/** The outlet a picture belongs to: the one recorded, or the site of the story it comes from. Every picture shown says it. */
+export function photoCredit(m: { source?: string; url?: string } | undefined): string | undefined {
+  if (!m) return undefined;
+  if (m.source?.trim()) return outletName(m.source);
+  try { return new URL(m.url ?? '').hostname.replace(/^www\./, ''); } catch { return undefined; }
 }

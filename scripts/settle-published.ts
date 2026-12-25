@@ -14,6 +14,17 @@
  * source names the day it happened: the next run files it under it. (In a
  * daily partition the file is the day: fix-event-lint.ts.)
  *
+ * Nor does a new event whose dated pages all came out more than OLD_SOURCE_DAYS
+ * before its day, when none of them announced that day: it is another year's
+ * story ("Djibo, May 11, 2026" out of an article of May 12, 2025). Its map
+ * point goes with it. A page nobody could date saves nothing and condemns
+ * nothing: without a dated page the event stays. The day in an address counts
+ * only when the page answers: an agent can write "/2026/5/27/" itself.
+ *
+ * A source a run added whose page does not exist (404 or 410, asked twice) is
+ * no source: it is taken off, with an error in the log, and an event left with
+ * none goes out too. One a feed of ours carried is not asked.
+ *
  * No model. Nightly finalize and the heavy scan's act job.
  *
  * Usage: npx tsx scripts/settle-published.ts [--base HEAD] [--tracker <slug>]
@@ -21,17 +32,19 @@
  *   --since also fills the events already published since that day.
  * Exit 0 whatever it finds.
  */
-import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadPool, realDeps, type Deps } from './ci/prefetch-sources';
 import { pageText } from './lib/evidence-check';
-import { normalizeUrl, resolveEventDateStrict } from './lib/event-lint';
-import { namesDate } from './lib/date-named';
+import { daysBetween, isStandingPage, normalizeUrl, OLD_SOURCE_DAYS, resolveEventDateStrict, urlDate } from './lib/event-lint';
+import { announces, namesDate } from './lib/date-named';
 import { appendProp, parseLocated, prop, removeProp, replaceValue, spliceOrStringify } from './lib/json-splice';
+import { editRows } from './lib/rows-file';
 import { changedEventFiles, eventsOfFile, readAtRef } from './lib/new-events';
 import { blueskyThreadUrl, exactTime, extractMeta, parseBlueskyPostUrl, readBlueskyThread, sourceKindOf } from './lib/source-text';
 import { dayOf, eventNodes } from './settle-why';
+import { verificationStatus, type EventInput } from '../src/lib/event-verification';
 
 /** The site shows the time for 48 hours; a day more for the zones. */
 export const DAYS_BACK = 3;
@@ -40,7 +53,7 @@ const PARALLEL = 6;
 
 type Raw = Record<string, unknown>;
 type Reader = Pick<Deps, 'fetchHtml' | 'fetchJson'>;
-export interface PublishedOutcome { tracker: string; id: string; did: 'time' | 'no-time' | 'out'; url?: string; at?: string }
+export interface PublishedOutcome { tracker: string; id: string; did: 'time' | 'no-time' | 'out' | 'gone'; url?: string; at?: string; /** The day of the newest page of an event taken out for being older than its date. */ old?: string }
 
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const sourcesOf = (e: Raw | undefined): Raw[] => (Array.isArray(e?.sources) ? e.sources.filter((s): s is Raw => !!s && typeof s === 'object') : []);
@@ -71,6 +84,27 @@ async function pageTime(url: string, read: Reader): Promise<string | undefined> 
   return p.html ? extractMeta(p.html, p.finalUrl).publishedTime : undefined;
 }
 
+/**
+ * The day of an event's newest dated page when they are all much older than it
+ * and none announced it; null when the date stands. Standing pages (a home
+ * page, an official one, a live blog) carry a date that is not the story's.
+ */
+export async function oldSource(event: Raw, day: string, read: Reader): Promise<string | null> {
+  const urls = sourcesOf(event).map((s) => str(s.url)).filter((u) => /^https?:/.test(u) && !isStandingPage(normalizeUrl(u) ?? ''));
+  let newest: string | null = null;
+  for (const url of urls) {
+    const page = await read.fetchHtml(url).catch(() => null);
+    if (!page || page.status < 100 || page.status >= 500 || missing(page.status)) continue;
+    const out = urlDate(url) ?? (page?.html ? extractMeta(page.html, page.finalUrl).publishedAt?.slice(0, 10) : undefined);
+    if (!out) continue;
+    if (daysBetween(out, day) <= OLD_SOURCE_DAYS || (page?.html && announces(pageText(page.html), day, out))) return null;
+    // A dated address nobody could open may have announced the day.
+    if (!page?.html && daysBetween(out, day) <= 300) return null;
+    if (!newest || out > newest) newest = out;
+  }
+  return newest;
+}
+
 const words = (s: string): string[] => [...new Set(s.toLowerCase().match(/\p{L}{5,}/gu) ?? [])];
 /** Does a sentence of `text` about this event (two words of its title) name a day of `month` (YYYY-MM)? */
 export function saysTheDay(text: string, title: string, month: string): boolean {
@@ -88,10 +122,32 @@ function monthOnly(year: string): string | null {
   return m && !resolveEventDateStrict(year) ? `${m[2]}-${String('janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[1].toLowerCase()) / 3 + 1).padStart(2, '0')}` : null;
 }
 
-export async function settlePublished(root: string, o: { base: string; today: string; tracker?: string; since?: string; candidates?: string; dryRun?: boolean; read?: Reader; budgetMs?: number; clock?: () => number }): Promise<PublishedOutcome[]> {
+const missing = (status: number): boolean => status === 404 || status === 410;
+/** Is there no page at this address? Asked again after a while: a site can be wrong for a moment. */
+async function pageIsGone(url: string, first: Reader, again: Reader, pause: number): Promise<boolean> {
+  if (parseBlueskyPostUrl(url) || !missing(await first.fetchHtml(url).then((p) => p.status, () => 0))) return false;
+  await new Promise((r) => setTimeout(r, pause));
+  return missing(await again.fetchHtml(url).then((p) => p.status, () => 0));
+}
+
+/** The map points a run wrote for the events that went out (they carry the event's id). */
+function dropPoints(root: string, tracker: string, ids: ReadonlySet<string>): void {
+  const path = join(root, 'trackers', tracker, 'data', 'map-points.json');
+  if (!existsSync(path)) return;
+  try {
+    const text = readFileSync(path, 'utf8');
+    const next = editRows(text, new Map([...ids].map((id) => [id, null])));
+    if (next !== text) writeFileSync(path, next);
+  } catch { /* unreadable: hold-broken-trackers.ts answers for it */ }
+}
+
+export async function settlePublished(root: string, o: { base: string; today: string; tracker?: string; since?: string; candidates?: string; dryRun?: boolean; read?: Reader; budgetMs?: number; clock?: () => number; pauseMs?: number }): Promise<PublishedOutcome[]> {
   const clock = o.clock ?? Date.now;
   const deadline = clock() + (o.budgetMs ?? 90_000);
-  const read = o.read ?? realDeps;
+  const net = o.read ?? realDeps;
+  const pages = new Map<string, ReturnType<Reader['fetchHtml']>>();
+  // The time and the day come from the same page: one request.
+  const read: Reader = { fetchJson: (u) => net.fetchJson(u), fetchHtml: (u) => pages.get(u) ?? pages.set(u, net.fetchHtml(u)).get(u)! };
   const back = new Date(Date.parse(o.today) - DAYS_BACK * DAY).toISOString().slice(0, 10);
   const files = new Set(changedEventFiles(root, o.base));
   if (o.since) {
@@ -109,7 +165,9 @@ export async function settlePublished(root: string, o: { base: string; today: st
     return hit;
   };
   const out: PublishedOutcome[] = [];
-  const work: { file: string; text: string; doc: unknown; events: Raw[]; had: Raw[]; partition: boolean; drop: Set<Raw> }[] = [];
+  const work: { file: string; text: string; doc: unknown; events: Raw[]; had: Raw[]; partition: boolean; drop: Set<Raw>; gone: Set<Raw> }[] = [];
+  const gone = new Map<string, Promise<boolean>>();
+  const isGone = (url: string): Promise<boolean> => gone.get(url) ?? gone.set(url, clock() > deadline ? Promise.resolve(false) : pageIsGone(url, read, net, o.pauseMs ?? 5_000)).get(url)!;
   const jobs: (() => Promise<void>)[] = [];
 
   for (const file of [...files].sort()) {
@@ -121,11 +179,24 @@ export async function settlePublished(root: string, o: { base: string; today: st
     try { doc = JSON.parse(text); list = eventsOfFile(doc, file); } catch { continue; } // hold-broken-trackers.ts answers for it
     const was = new Map<string, Raw>();
     try { for (const e of eventsOfFile(JSON.parse(readAtRef(root, o.base, file) ?? '[]'), file)) was.set(str(e.event.id), e.event); } catch { /* unreadable at the base: all is new */ }
-    const w = { file, text, doc, events: list.map((e) => e.event), had: eventsOfFile(JSON.parse(text), file).map((e) => e.event), partition: !!list[0]?.partitionDate, drop: new Set<Raw>() };
+    const w = { file, text, doc, events: list.map((e) => e.event), had: eventsOfFile(JSON.parse(text), file).map((e) => e.event), partition: !!list[0]?.partitionDate, drop: new Set<Raw>(), gone: new Set<Raw>() };
     work.push(w);
     for (const e of list) {
       const id = str(e.event.id);
       const before = new Map(sourcesOf(was.get(id)).map((s) => [str(s.url), str(s.publishedAt)]));
+      const added = sourcesOf(e.event).filter((s) => /^https?:\/\//.test(str(s.url)) && !before.has(str(s.url)) && !known.has(normalizeUrl(str(s.url)) ?? ''));
+      if (added.length) jobs.push(async () => {
+        const dead: Raw[] = [];
+        for (const s of added) if (await isGone(str(s.url))) { dead.push(s); out.push({ tracker, id, did: 'gone', url: str(s.url) }); }
+        if (!dead.length) return;
+        for (const s of dead) w.gone.add(s);
+        if (sourcesOf(e.event).some((s) => !w.gone.has(s))) return;
+        // Published before with other sources: a person's to look at, not a run's to delete.
+        if (was.has(id)) { for (const s of dead) w.gone.delete(s); return; }
+        if (w.drop.has(e.event)) return;
+        w.drop.add(e.event);
+        out.push({ tracker, id, did: 'out' });
+      });
       const recent = dayOf(e) >= back && dayOf(e) <= o.today;
       for (const s of sourcesOf(e.event)) {
         const url = str(s.url);
@@ -139,6 +210,16 @@ export async function settlePublished(root: string, o: { base: string; today: st
           out.push({ tracker, id, url, did: s.publishedAt ? 'time' : 'no-time', ...(s.publishedAt ? { at } : {}) });
         });
       }
+      const day = was.has(id) ? '' : dayOf(e);
+      if (day) jobs.push(async () => {
+        if (clock() > deadline) return;
+        // A feed item of these days is no old page, whatever its address says.
+        if (sourcesOf(e.event).some((s) => daysBetween((known.get(normalizeUrl(str(s.url)) ?? '') ?? '1990-01-01').slice(0, 10), day) <= OLD_SOURCE_DAYS)) return;
+        const old = await oldSource(e.event, day, read);
+        if (!old || w.drop.has(e.event)) return;
+        w.drop.add(e.event);
+        out.push({ tracker, id, did: 'out', old });
+      });
       const month = !w.partition && !was.has(id) ? monthOnly(str(e.event.year)) : null;
       if (month) jobs.push(async () => {
         for (const s of sourcesOf(e.event)) {
@@ -156,8 +237,24 @@ export async function settlePublished(root: string, o: { base: string; today: st
 
   for (const w of work) {
     let text = w.text;
-    if (w.drop.size) {
-      for (const era of w.doc as { events?: Raw[] }[]) if (Array.isArray(era.events)) era.events = era.events.filter((e) => !w.drop.has(e));
+    if (w.drop.size || w.gone.size) {
+      if (w.gone.size) {
+        for (const e of w.events) {
+          if (!sourcesOf(e).some((s) => w.gone.has(s))) continue;
+          const lost = new Set(sourcesOf(e).filter((s) => w.gone.has(s)).map((s) => str(s.url)));
+          e.sources = sourcesOf(e).filter((s) => !w.gone.has(s));
+          if (Array.isArray(e.media)) e.media = (e.media as Raw[]).filter((m) => !lost.has(str(m?.url)));
+          // What is left may no longer hold it up (mark-unverified-events.ts ran before).
+          if (!e.status && verificationStatus(e as EventInput).status) e.status = 'unverified';
+        }
+      }
+      if (w.partition) w.doc = w.events.filter((e) => !w.drop.has(e));
+      else for (const era of w.doc as { events?: Raw[] }[]) if (Array.isArray(era.events)) era.events = era.events.filter((e) => !w.drop.has(e));
+      if (!o.dryRun) dropPoints(root, w.file.split('/')[1], new Set([...w.drop].map((e) => str(e.id))));
+      if (w.partition && !(w.doc as Raw[]).length) {
+        if (!o.dryRun) rmSync(join(root, w.file));
+        continue;
+      }
       text = `${JSON.stringify(w.doc, null, 2)}\n`;
     } else {
       const nodes = eventNodes(parseLocated(text), w.partition);
@@ -193,12 +290,14 @@ export async function main(argv: string[], root = process.cwd()): Promise<number
   });
   // One line, no control characters: ids and addresses carry an agent's text.
   const cell = (s = '') => s.replace(/[\r\n]+/g, ' ').replace(/::/g, ': :').replace(/\|/g, '\\|').slice(0, 200);
-  const gone = out.filter((o) => o.did === 'out').map((o) => `${o.tracker}/${cell(o.id)}: no day, and ${cell(o.url)} names it`);
+  const dead = out.filter((o) => o.did === 'gone').map((o) => `${o.tracker}/${cell(o.id)}: there is no page at ${cell(o.url)}`);
+  for (const line of dead) console.log(`::error title=Source does not exist::${line}`);
+  const gone = out.filter((o) => o.did === 'out').map((o) => `${o.tracker}/${cell(o.id)}: ${!o.old && !o.url ? 'none of its sources exists' : o.old ? `its newest source is of ${cell(o.old)}, and does not announce the day` : `no day, and ${cell(o.url)} names it`}`);
   for (const line of gone) console.log(`[published] taken out ${line}`);
   const timed = out.filter((o) => o.did === 'time').length;
-  const summary = `${timed} source(s) with their time, ${out.filter((o) => o.did === 'no-time').length} that give none, ${gone.length} event(s) without a day taken out`;
+  const summary = `${timed} source(s) with their time, ${out.filter((o) => o.did === 'no-time').length} that give none, ${gone.length} event(s) with no day, a false one or no source that exists taken out, ${dead.length} source(s) that do not exist taken off`;
   console.log(`[published] ${summary}`);
-  if (process.env.GITHUB_STEP_SUMMARY && out.length) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### When the sources came out: ${summary}\n\n${gone.map((l) => `- ${l}\n`).join('')}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY && out.length) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### When the sources came out: ${summary}\n\n${[...gone, ...dead].map((l) => `- ${l}\n`).join('')}\n`);
   return 0;
 }
 

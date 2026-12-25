@@ -2,45 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MetricsDashboard from '../components/islands/MetricsDashboard';
 
-const base = import.meta.env.BASE_URL;
-const basePath = base.endsWith('/') ? base : `${base}/`;
 ---
 
 <BaseLayout
-  title="Ingestion Metrics — Watchboard"
-  description="Nightly data update run history, validation status, and data inventory trends"
+  title="Site status"
+  description="Whether Watchboard's updates are running, what failed and when, how old its figures are, and who reads it."
 >
   <main id="main-content" class="metrics-page">
     <header class="metrics-header">
       <div class="metrics-title-row">
-        <h1 class="metrics-title">Ingestion Metrics</h1>
+        <h1 class="metrics-title">Site status</h1>
       </div>
-      <p class="metrics-subtitle">Nightly data update run history, validation status, and data inventory trends.</p>
+      <p class="metrics-subtitle">Whether the updates are running, what failed and when, how old the figures are, and who reads the site.</p>
     </header>
     <MetricsDashboard client:load />
-    <footer class="platform-footer">
-      <a href={`${basePath}about/`}>About</a>
-      <span>&middot;</span>
-      <a href={`${basePath}metrics/`}>Status</a>
-      <span>&middot;</span>
-      <a href={`${basePath}social/`}>Social</a>
-      <span>&middot;</span>
-      <a href={`${basePath}rss.xml`}>RSS</a>
-      <span>&middot;</span>
-      <a href="https://bsky.app/profile/watchboard.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
-      <span>&middot;</span>
-      <a href="https://github.com/ArtemioPadilla/watchboard" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <span>&middot;</span>
-      <a href="https://artemiop.com/">artemiop.com</a>
-    </footer>
   </main>
 </BaseLayout>
 
 <style>
   .metrics-page {
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 40px 20px 80px;
+    padding: var(--page-top) var(--page-pad) 4rem;
     min-height: 100vh;
   }
 
@@ -57,9 +40,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 
 
   .metrics-title {
-    font-family: var(--font-title);
-    font-size: clamp(1.5rem, 5vw, 2rem);
-    font-weight: 700;
+    font: var(--font-page);
     color: var(--text-primary);
     margin: 0;
   }
@@ -71,31 +52,8 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     font-family: var(--font-text);
   }
 
-  .platform-footer {
-    margin-top: 3rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .platform-footer a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .platform-footer a:hover {
-    color: var(--accent-blue);
-  }
 
   @media (max-width: 480px) {
-    .metrics-page {
-      padding: 24px 12px 60px;
-    }
     .metrics-title-row {
       flex-wrap: wrap;
     }

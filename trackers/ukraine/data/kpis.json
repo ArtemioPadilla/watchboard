@@ -30,19 +30,20 @@
   {
     "id": "russian-military-casualties",
     "label": "Estimated Russian Military Casualties (KIA+WIA)",
-    "value": "~1,698,574",
+    "value": "~1,703,459",
     "color": "amber",
-    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
+    "source": "Ukrainian General Staff via Kyiv Independent (Dec 24, 2026)",
     "contested": true,
-    "contestNote": "Russian MoD does not publish figures; independent Russian estimates suggest 100,000–200,000 KIA; UK/Ukraine figures are higher. Ukrainian General Staff: ~1,686,822 as of Dec 14, 2026 (+2,711 in that 24h). Zelensky (Aug 11): Russia sustained ~225,500 losses in 2026 alone (131,000 killed, 93,000 wounded) against only ~221,000 recruited — losses now outpacing recruitment, feeding assessments of a coming mobilization wave. Kyiv Independent: July 2026 was Russia's highest-loss month of the year (42,000+). Independent Mediazona/Meduza research confirmed 352,000+ Russian men ages 18-59 killed via public records — considered a significant undercount. Netherlands MIVD (April 2026): ~1.2 million permanent Russian losses, 500,000+ dead.",
-    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
+    "contestNote": "Russian MoD does not publish figures; Meduza and Mediazona estimate more than 490,000 dead. Ukrainian General Staff: ~1,686,822 as of Dec 14, 2026 (+2,711 in that 24h). Zelensky (Aug 11): Russia sustained ~225,500 losses in 2026 alone (131,000 killed, 93,000 wounded) against only ~221,000 recruited — losses now outpacing recruitment, feeding assessments of a coming mobilization wave.",
+    "delta": "+1,250 in the latest 24 hours",
     "deltaDetail": {
       "value": 1950,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-703-459-troops-in-ukraine-since-feb-24-2022/"
   },
   {
     "id": "ukrainian-civilian-deaths",
@@ -51,18 +52,20 @@
     "color": "red",
     "source": "UN Human Rights Monitoring Mission in Ukraine, since Feb 24, 2022 (UN News / Ukrainska Pravda, Nov 17, 2026)",
     "contested": true,
-    "lastUpdated": "2026-12-22T00:00:00Z"
+    "lastUpdated": "2026-12-22T00:00:00Z",
+    "sourceUrl": "https://ukraine.ohchr.org/en/In-Ukraine-Civilians-Die-at-Alarming-Rates-Amid-Intensifying-Attacks-UN-Human-Rights-Officials-Say"
   },
   {
     "id": "ukrainians-displaced",
     "label": "Ukrainians Displaced by War",
     "value": "~9.4 million",
     "color": "amber",
-    "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
+    "source": "IOM Director General Amy Pope via Interfax-Ukraine, Dec 18, 2026",
     "contested": false,
-    "deltaNote": "5.7M abroad (latest estimate); 3.7M internally displaced",
+    "deltaNote": "Our sum: 5.7 million abroad and 3.7 million inside the country",
     "trend": "down",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://en.interfax.com.ua/news/interview/1254913.html"
   },
   {
     "id": "western-aid-total",
@@ -79,14 +82,15 @@
   {
     "id": "ukraine-gdp-recovery",
     "label": "Ukrainian GDP Change 2023",
-    "value": "+4.8%",
+    "value": "+5.3%",
     "color": "green",
-    "source": "World Bank / IMF",
+    "source": "State Statistics Service of Ukraine via Ukrinform, Mar 28, 2024",
     "contested": false,
     "deltaNote": "Recovery from -29% collapse in 2022; ongoing war limits sustained growth",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.ukrinform.net/rubric-economy/3845876-ukraines-gdp-grows-by-53-in-2023-statistics-service.html"
   },
   {
     "id": "reconstruction-cost",
@@ -103,6 +107,7 @@
       "period": "since RDNA4 (Feb 2025)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2026/02/23/updated-ukraine-recovery-and-reconstruction-needs-assessment-released"
   }
 ]

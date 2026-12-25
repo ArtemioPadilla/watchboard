@@ -52,7 +52,11 @@ describe('englishFallback (real data)', () => {
             if (!same) translatedDiffering++;
           }
         }
-        if (fb.meta && JSON.stringify(loc.meta) !== JSON.stringify(en.meta)) problems.push(`${t.slug} ${locale}: meta listed English but differs`);
+        if (fb.meta && !fb.ownText && JSON.stringify(loc.meta) !== JSON.stringify(en.meta)) problems.push(`${t.slug} ${locale}: meta listed English but differs`);
+        // The opening's texts are translated one by one: each says so, and only when it is.
+        for (const [part, field] of [['headline', 'heroHeadline'], ['summary', 'heroSubtitle'], ['note', 'footerNote']] as const) {
+          if (fb.meta && !fb.ownText?.[part] && loc.meta[field] !== en.meta[field]) problems.push(`${t.slug} ${locale}: ${field} differs and is not said to`);
+        }
         if (!fb.meta && loc.meta.heroHeadline !== en.meta.heroHeadline) translatedMeta++;
         if (fb.kpis && JSON.stringify(loc.kpis) !== JSON.stringify(en.kpis)) problems.push(`${t.slug} ${locale}: kpis listed English but differ`);
         // Whole-file sections (audit round 2, #3): a section listed English is the English data.

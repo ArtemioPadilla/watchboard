@@ -107,7 +107,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
         <select aria-label={t('a11y.filterDecision')} value={decisionFilter} onChange={(e) => setDecisionFilter(e.target.value as Decision | 'all')} style={selectStyle}>
           <option value="all">All decisions</option>
           <option value="update">Update</option>
-          <option value="new_tracker">New tracker</option>
+          <option value="new_tracker">New topic</option>
           <option value="defer">Defer</option>
           <option value="discard">Discard</option>
         </select>

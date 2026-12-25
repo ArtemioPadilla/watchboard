@@ -8,19 +8,19 @@
     "contested": true,
     "contestNote": "~60% attributed to indirect causes (famine, disease, lack of healthcare); Saudi-led coalition disputes indirect-cause methodology. ACLED's narrower direct-violence tally separately recorded 70,000+ direct fatalities. Figure pre-dates the 2026 escalation.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now"
   },
   {
     "id": "marib-hadramout-troops-killed-aug6",
     "label": "Govt. Troops Killed, Marib/Hadramout (Aug 6)",
-    "value": "30–58",
+    "value": "38–58",
     "color": "red",
-    "source": "Yemeni government / AFP military source / Houthi claim",
+    "source": "AFP via Hürriyet Daily News, Aug 7, 2026",
     "contested": true,
-    "contestNote": "Government confirmed 30 killed, 50 wounded; unnamed military source told AFP toll may reach 58; Houthis claim 45 killed. Deadliest single episode of the conflict in years.",
-    "delta": "+30",
-    "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "contestNote": "Medical sources counted 38 dead and a military source told AFP at least 58; the government had first said 30. The Houthis claimed 45.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.hurriyetdailynews.com/houthi-attacks-kill-at-least-58-yemeni-government-troops-225327"
   },
   {
     "id": "tihamah-shipping-deaths",
@@ -32,7 +32,8 @@
     "delta": "+6",
     "deltaNote": "4 crew (3 Pakistani, 1 Indonesian) + 2 Yemeni coast guard rescuers killed on the cargo ship Tihamah. First fatal Houthi attack on shipping since the Iran war began Feb 28.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says"
   },
   {
     "id": "najran-civilians-wounded",
@@ -43,7 +44,8 @@
     "contested": false,
     "deltaNote": "7 Saudis (incl. a 4-year-old with 2nd-degree burns), 1 Yemeni, 2 Egyptians, 1 Pakistani. Highest civilian toll inside Saudi Arabia in over four years.",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://gulfnews.com/world/mena/houthi-attack-injures-11-civilians-in-saudi-riyadh-led-coalition-1.500633184"
   },
   {
     "id": "yemen-humanitarian-need",
@@ -54,7 +56,8 @@
     "contested": false,
     "deltaNote": "Includes 5.2M internally displaced persons, 329,000 migrants, and 63,000 refugees/asylum seekers. 2026 appeal is 23.5% funded ($508.1m of $2.16bn as of Dec 6, per OCHA via Al Jazeera).",
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://yemen.un.org/en/312711-ocha-yemen-yemen-humanitarian-needs-and-response-plan-2026-march-2026"
   },
   {
     "id": "brent-crude-price",
@@ -64,7 +67,8 @@
     "source": "U.S. Energy Information Administration, 2026-12-22",
     "contested": false,
     "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.eia.gov/todayInEnergy/prices.php"
   },
   {
     "id": "red-sea-coalition-members",
@@ -80,14 +84,15 @@
   {
     "id": "us-strikes-civilian-toll-2025",
     "label": "Civilians Killed/Wounded, US Strikes (2025 campaign)",
-    "value": "153 killed / ~250 wounded",
+    "value": "153 killed / 243 wounded",
     "color": "red",
-    "source": "Pentagon review via Washington Post, Aug 11, 2026",
+    "source": "Al Jazeera, citing the Pentagon review, Aug 12, 2026",
     "contested": true,
     "contestNote": "First Trump administration public acknowledgment of significant civilian harm from US operations. Pentagon found 3 April 2025 strikes 'more likely than not' caused civilian harm but denied condolence payments; 15 further incidents remain under investigation.",
     "trend": "stable",
-    "lastUpdated": "2026-08-11T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/12/us-strikes-in-yemen-killed-153-civilians-in-2025-says-pentagon-review"
   },
   {
     "id": "yemen-food-insecurity",
@@ -104,7 +109,8 @@
       "direction": "up",
       "period": "since Aug 17"
     },
-    "delta": "+0.3M"
+    "delta": "+0.3M",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/12/why-have-they-cut-aid-hungry-yemenis-struggle-to-feed-families-amid-war"
   },
   {
     "id": "yemeni-govt-operations-24h",
@@ -116,7 +122,8 @@
     "contestNote": "Government-reported operation and casualty ('neutralized' fighters/commanders) tally; not independently verified. Followed a claimed 181 operations on Aug 16.",
     "trend": "stable",
     "lastUpdated": "2026-08-20T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/20/houthis-and-government-trade-attacks-as-yemen-slides-back-to-full-scale-war"
   },
   {
     "id": "jazan-refinery-strikes-count",
@@ -131,7 +138,7 @@
       "direction": "up",
       "period": "since Sep 8"
     },
-    "deltaNote": "Jul 27, Aug 9, Sep 8 and Nov 26, 2026 strikes confirmed by Saudi authorities; the Nov 26 projectile killed one worker and halted some operations.",
+    "deltaNote": "Reported on Jul 27, Aug 9, Sep 8 and Nov 26, 2026; the last one killed a worker and halted some operations. The count is ours; Saudi Arabia did not confirm all of them.",
     "trend": "up",
     "lastUpdated": "2026-12-22"
   },
@@ -148,20 +155,14 @@
   },
   {
     "id": "saudi-civilians-wounded-sep-offensive",
-    "label": "Saudi Civilians Wounded (Sep 2026 Offensive)",
-    "value": "86",
+    "label": "Saudi Civilians Wounded in the September 8, 2026 Attacks",
+    "value": "73",
     "color": "red",
-    "source": "Saudi-led Coalition Joint Forces Command / Al Jazeera",
+    "source": "Al Jazeera, Sep 8, 2026",
     "contested": false,
-    "delta": "+86",
-    "deltaDetail": {
-      "value": 86,
-      "direction": "up",
-      "period": "Sep 8–15"
-    },
-    "deltaNote": "73 wounded in the Sep 8 broadside on Abha, Khamis Mushait, Jazan and Najran; 13 more wounded in the Sep 14-15 strikes on Khamis Mushait, Abha and Taif.",
-    "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "deltaNote": "Missiles and drones hit Abha, Khamis Mushait, Jazan and Najran. Later attacks that month wounded more people.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/9/8/houthi-attacks-on-saudi-arabia-have-wounded-73-civilians-official-says"
   },
   {
     "id": "yemen-displaced-since-sep1",
@@ -177,19 +178,21 @@
       "value": 38000,
       "direction": "up",
       "period": "since Nov 15"
-    }
+    },
+    "sourceUrl": "https://www.unicef.org/yemen/documents/unicef-yemen-humanitarian-situation-update-no-3-escalation-conflict-yemen"
   },
   {
     "id": "houthi-fighters-killed-marib-3days",
     "label": "Houthi Fighters Killed, Marib Front (Sep 19-21, 3 days)",
     "value": "50+",
     "color": "amber",
-    "source": "Yemeni military sources / AFP",
+    "source": "Keystone-SDA via Bluewin, Sep 21, 2026",
     "contested": true,
     "contestNote": "Government/allied-militia claim from the Al-Mashjah and Kahboub fronts; no independent or Houthi-side confirmation of the toll.",
     "trend": "up",
     "lastUpdated": "2026-09-21T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.bluewin.ch/en/news/fighting-in-yemen-s-oil-rich-marib-province-li.3607785"
   },
   {
     "id": "days-since-truce-broken",

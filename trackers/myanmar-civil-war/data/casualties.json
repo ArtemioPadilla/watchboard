@@ -2,115 +2,100 @@
   {
     "id": "civilians-aapp-confirmed",
     "category": "People Killed by Junta (AAPP)",
-    "killed": "8,888+",
+    "killed": "8,919+",
     "injured": "Unknown",
-    "source": "AAPP (Dec 21, 2026)",
+    "source": "AAPP daily briefing (Dec 23, 2026)",
     "tier": 3,
     "contested": "yes",
     "note": "AAPP documents individually verified deaths since the Feb 2021 coup. Actual toll significantly higher — excludes many undocumented deaths in remote areas, detention deaths, and indirect conflict casualties.",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://aappb.org/%e2%81%a8%e2%81%a8daily-briefing-in-relation-to-the-military-coup-6/"
   },
   {
     "id": "total-conflict-deaths-acled",
     "category": "Total Conflict Deaths (ACLED, all actors)",
     "killed": "100,000+",
     "injured": "Unknown",
-    "source": "ACLED (Jul 3, 2026 milestone)",
-    "tier": 3,
+    "source": "ACLED, via Arab News / AFP (Jul 1, 2026)",
+    "tier": 2,
     "contested": "yes",
     "note": "ACLED confirmed cumulative conflict deaths (all actors — SAC, PDF, EAOs — from weapons, fighting, torture and executions, excluding indirect deaths from displacement, illness or governance collapse) surpassed 100,000 in July 2026, up from 96,000+ in early 2026. Junta denies figures; likely an undercount given limited reporting from remote conflict zones.",
-    "lastUpdated": "2026-09-07"
+    "lastUpdated": "2026-09-07",
+    "sourceUrl": "https://www.arabnews.com/node/2649215/world"
   },
   {
     "id": "deaths-in-detention",
     "category": "Deaths in Detention / Torture",
-    "killed": "2,000+",
+    "killed": "2,200+",
     "injured": "Unknown",
-    "source": "AAPP (Dec 2025)",
+    "source": "Human Rights Watch (Jan 28, 2026)",
     "tier": 3,
     "contested": "yes",
     "note": "AAPP documents deaths in SAC detention from torture, medical neglect, and extrajudicial execution. Junta denies systematic mistreatment. Many families never notified.",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.hrw.org/news/2026/01/28/myanmar-junta-atrocities-surge-5-years-since-coup"
   },
   {
     "id": "children-killed",
     "category": "Children Killed",
-    "killed": "751+",
+    "killed": "1,083",
     "injured": "Unknown",
-    "source": "AAPP (Apr 2025)",
+    "source": "AAPP report (to end of Jun 2026)",
     "tier": 3,
     "contested": "yes",
-    "note": "AAPP documents 751 confirmed child deaths. UN Children's Fund (UNICEF) warns actual number is much higher given attacks on schools, villages, and IDP camps.",
-    "lastUpdated": "2026-03-20"
+    "note": "AAPP documents 1,083 children killed to the end of June 2026. UN Children's Fund (UNICEF) warns actual number is much higher given attacks on schools, villages, and IDP camps.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://aappb.org/wp-content/uploads/2026/07/The-Child-Rights-Crisis-in-Burma.pdf"
   },
   {
     "id": "women-killed",
     "category": "Women Killed",
-    "killed": "1,494+",
+    "killed": "1,986+",
     "injured": "Unknown",
-    "source": "AAPP (Apr 2025)",
-    "tier": 3,
+    "source": "AAPP, via DVB (Jan 2, 2026)",
+    "tier": 2,
     "contested": "yes",
-    "note": "AAPP documented 1,494 confirmed female deaths. Women Make Peace and other organizations document gender-based violence including rape as a weapon of war by SAC forces.",
-    "lastUpdated": "2026-03-20"
-  },
-  {
-    "id": "airstrike-casualties-2025",
-    "category": "Airstrike Civilian Deaths (2025)",
-    "killed": "1,971",
-    "injured": "Unknown",
-    "source": "ACLED (2025 annual data)",
-    "tier": 3,
-    "contested": "yes",
-    "note": "ACLED recorded 2,602 air attacks in 2025 — the highest annual total since the coup — killing 1,971 people. SAC denies targeting civilians.",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "note": "AAPP had documented 1,986 women and girls killed by January 2026. Women Make Peace and other organizations document gender-based violence including rape as a weapon of war by SAC forces.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://english.dvb.no/?p=113971"
   },
   {
     "id": "earthquake-deaths-march-2025",
     "category": "Earthquake Deaths (Mar 28, 2025)",
-    "killed": "3,500–5,352",
+    "killed": "3,773 (regime) – 4,477 (DVB)",
     "injured": "Thousands",
-    "source": "SAC Official (3,564–3,770) / Independent Media (DVB: 4,549 / Mizzima: 5,352+)",
+    "source": "DVB (2026)",
     "tier": "all",
     "contested": "heavily",
     "note": "Junta official figures significantly lower than independent media reports. True toll likely higher due to access restrictions in conflict-affected earthquake zones. 7.7-magnitude earthquake struck Mandalay-Sagaing region on March 28, 2025.",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://english.dvb.no/earthquake-survivors-in-myanmar-continue-to-struggle-nearly-one-year-later/"
   },
   {
     "id": "sac-soldiers-killed",
-    "category": "SAC Soldiers Killed (Resistance Claims)",
-    "killed": "50,000+",
-    "injured": "Unknown",
-    "source": "NUG Defense Ministry / EAO Claims",
-    "tier": 4,
+    "category": "Junta Soldiers Lost (resistance claim, Sep 2023)",
+    "killed": "Unknown",
+    "injured": "~30,000 (NUG claim)",
+    "source": "The Irrawaddy / NUG (Sep 2023)",
+    "tier": 2,
     "contested": "heavily",
-    "note": "NUG/PDF/EAO claims of SAC soldier deaths. Junta does not publish military casualty figures. Independent verification is impossible. Claims likely exaggerated for propaganda; actual SAC losses significant given territory losses.",
-    "lastUpdated": "2026-03-20"
+    "note": "The figure comes from the National Unity Government, and may include wounded and deserters. Junta does not publish military casualty figures. Independent verification is impossible.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.irrawaddy.com/news/war-against-the-junta/myanmar-junta-loses-half-of-its-combat-force-in-two-years-nug.html"
   },
   {
     "id": "protest-deaths-2021",
-    "category": "Killed in 2021 Protest Crackdowns",
-    "killed": "800+",
+    "category": "Killed in the 2021 Protest Crackdowns (to May 17)",
+    "killed": "802",
     "injured": "3,000+",
-    "source": "AAPP (2021)",
-    "tier": 3,
+    "source": "Anadolu Agency / AAPP (May 2021)",
+    "tier": 2,
     "contested": "yes",
-    "note": "Security forces fired on anti-coup protesters from February to April 2021. Deadliest single day: March 3 (38+ killed). Bago crackdown April 9 killed 80+. Junta characterizes all deaths as 'instigated' by armed groups.",
-    "lastUpdated": "2026-03-20",
-    "static": true
-  },
-  {
-    "id": "idp-related-deaths",
-    "category": "IDP/Displacement-Related Deaths",
-    "killed": "Unknown (thousands estimated)",
-    "injured": "Unknown",
-    "source": "UN OCHA / UNHCR (2025)",
-    "tier": 1,
-    "contested": "evolving",
-    "note": "3.6 million IDPs (Nov 2025) with only 15% in formal camps; majority in jungles/temporary shelters with minimal healthcare, food, or sanitation. Mortality rate in IDP camps not systematically tracked but known to be significant.",
-    "lastUpdated": "2026-03-20"
+    "note": "Security forces fired on anti-coup protesters from February to April 2021. Deadliest single day: March 3 (38+ killed). Bago crackdown April 9 killed 80+.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://aa.com.tr/en/asia-pacific/at-least-802-killed-by-myanmar-junta-since-coup-watchdog/2245918"
   },
   {
     "id": "airstrike-deaths-since-peace-offer-2026",
@@ -130,11 +115,12 @@
     "category": "UN OHCHR Documented Deaths (Jun 2025–May 2026 report)",
     "killed": "8,075 confirmed / up to 15,731 estimated (since 2021)",
     "injured": "Unknown",
-    "source": "UN OHCHR (Aug 26, 2026)",
-    "tier": 1,
+    "source": "Al Jazeera / OHCHR (Aug 2026)",
+    "tier": 2,
     "contested": "evolving",
     "note": "OHCHR's independent tally for its June 2025–May 2026 reporting year alone: 1,241 confirmed and up to 3,102 estimated deaths, including 1,074 children confirmed killed since the coup. Separately estimates 100,000+ deaths across all sides (combatants and civilians) since 2021 — broadly consistent with ACLED's total conflict-death estimate. Methodology and reporting window differ from AAPP's continuously-updated confirmed count.",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/26/rights-abuses-in-myanmar-plummets-to-new-low-un-says"
   },
   {
     "id": "rakhine-chin-airstrike-casualties-aug2026",
@@ -145,7 +131,8 @@
     "tier": 2,
     "contested": "no",
     "note": "BNI tally of civilians killed/wounded by junta airstrikes across Rakhine and Chin states between August 2-24, 2026 — including the Thandwe/Gwa and Paletwa strikes — up from 22 killed/66 wounded from similar strikes in July. Women and children made up the majority of casualties.",
-    "lastUpdated": "2026-08-26"
+    "lastUpdated": "2026-08-26",
+    "sourceUrl": "https://www.bnionline.net/en/news/myanmar-junta-airstrikes-push-august-civilian-casualties-past-100-rakhine-and-chin-states"
   },
   {
     "id": "killed-q3-2026-aapp",
@@ -157,7 +144,8 @@
     "contested": "yes",
     "note": "72 women and 120 men killed by the junta nationwide between July 1 and September 8, 2026, including 23 children under 18. Airstrikes were the leading cause of death, accounting for 126 of the 192 killed.",
     "lastUpdated": "2026-09-08",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://aappb.org/daily-8-9-2026/"
   },
   {
     "id": "elderly-killed-2026-aapp",
@@ -169,6 +157,7 @@
     "contested": "yes",
     "note": "50 women and 32 men aged 65 and above killed by the junta nationwide from January 1 to September 10, 2026, per AAPP's daily briefing series.",
     "lastUpdated": "2026-09-10",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://aappb.org/daily-10-9-2026/"
   }
 ]

@@ -81,6 +81,10 @@ describe('pages in English and Spanish', () => {
     expect(pages.map((f) => splitLocale(`/es/${f}/`).path.split('/')[1]).sort()).toEqual([...EN_ES_SEGMENTS].sort());
   });
 
+  it('what a topic is and is not exists in both', () => {
+    expect(pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/es/iran-conflict/about/', localizedSlugs: IDX.localizedSlugs }).alternates.map((a) => a.hreflang)).toEqual(['en', 'es', 'x-default']);
+  });
+
   it('each points at the other', () => {
     const { canonical, alternates } = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/es/temas/', localizedSlugs: IDX.localizedSlugs });
     expect(canonical).toBe('https://watchboard.dev/es/temas/');
@@ -124,7 +128,7 @@ describe('canonical and hreflang (F-03)', () => {
   it('English-only pages get a self canonical and no alternates', () => {
     const about = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/iran-conflict/about/', localizedSlugs: IDX.localizedSlugs });
     expect(about.canonical).toBe('https://watchboard.dev/iran-conflict/about/');
-    expect(about.alternates).toEqual([]);
+    expect(about.alternates.map((a) => a.hreflang)).toEqual(['en', 'es', 'x-default']);
     const event = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/iran-conflict/events/2026-03-01-x/', localizedSlugs: IDX.localizedSlugs });
     expect(event.canonical).toBe('https://watchboard.dev/iran-conflict/events/2026-03-01-x/');
     // A page built in English only
@@ -276,7 +280,7 @@ describe('sitemap (F-09)', () => {
       { lang: 'pt', url: 'https://watchboard.dev/pt/iran-conflict/' },
       { lang: 'x-default', url: 'https://watchboard.dev/iran-conflict/' },
     ]);
-    expect(sitemapLinks(`${SITE}/iran-conflict/about/`, SITE, '/', IDX)).toBeUndefined();
+    expect(sitemapLinks(`${SITE}/iran-conflict/globe/`, SITE, '/', IDX)).toBeUndefined();
   });
 
   it('serialize adds both and never throws', () => {

@@ -7,6 +7,7 @@
  */
 import type { Locale } from '../i18n/translations';
 import { editionHeading, type EditionView, type Piece, type StoryView } from './edition-view';
+import { ownNumbers } from './own-numbers';
 import type { TopicRow } from './topics-page';
 
 export interface HomeStory {
@@ -47,19 +48,25 @@ function dashboardIn(locale: Locale, basePath: string, slug: string): string {
 
 /**
  * The edition in short. It exists in English and Spanish; French and
- * Portuguese readers get the English text, marked as such, and the dashboards
- * in their own language.
+ * Portuguese readers get each title and why it matters in their language when
+ * the edition's session wrote them, else in English, marked as such, and the
+ * dashboards in their own language.
  */
-export function homeEdition(view: EditionView, locale: Locale, basePath: string): HomeLead {
+export function homeEdition(view: EditionView, locale: Locale, basePath: string, nameOf?: (slug: string) => string | undefined): HomeLead {
   const foreign = locale === 'fr' || locale === 'pt';
-  const mark = (p: Piece): Piece => (foreign ? { text: p.text, lang: 'en' } : p);
+  const mark = ({ local, ...p }: Piece): Piece => {
+    if (locale !== 'fr' && locale !== 'pt') return p;
+    const own = local?.[locale];
+    return own ? { text: ownNumbers(own, locale) } : { text: p.text, lang: 'en' };
+  };
   const story = (s: StoryView): HomeStory => {
-    const topic = foreign ? { ...s.tracker, href: `${basePath}${locale}/${s.tracker.href.slice(basePath.length)}` } : s.tracker;
+    const topic = foreign ? { ...s.tracker, name: nameOf?.(s.tracker.slug) ?? s.tracker.name, href: `${basePath}${locale}/${s.tracker.href.slice(basePath.length)}` } : s.tracker;
     const [source] = [...s.sources].sort((a, b) => a.tier - b.tier);
     return {
       href: foreign ? topic.href : s.href,
       title: mark(s.title),
-      text: mark(s.text),
+      // A paragraph in English between two lines in French helps nobody.
+      ...(foreign && s.why?.local?.[locale] ? {} : { text: mark(s.text) }),
       ...(s.why ? { why: mark(s.why) } : {}),
       topic,
       ...(s.image ? { image: s.image } : {}),

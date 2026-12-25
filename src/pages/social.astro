@@ -50,19 +50,6 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
       <p class="social-subtitle" data-i18n data-es="Cola de redes sociales redactada por IA, con verificación de cifras por reglas, presupuesto de X y aprobación por lotes." data-fr="File de publications rédigée par IA, avec vérification des chiffres par règles, budget X et approbation par lots." data-pt="Fila de posts redigida por IA, com verificação de números por regras, orçamento do X e aprovação em lote.">AI-drafted social media queue with a rules-based figure check, X budget tracking, and batch approval.</p>
     </header>
     <SocialCommandCenter client:load basePath={basePath} githubRepo="ArtemioPadilla/watchboard" />
-    <footer class="platform-footer">
-      <a href={basePath}>Watchboard</a>
-      <span>&middot;</span>
-      <a href={`${basePath}about/`} data-i18n data-es="Acerca de" data-fr="À propos" data-pt="Sobre">About</a>
-      <span>&middot;</span>
-      <a href={`${basePath}metrics/`} data-i18n data-es="Métricas" data-fr="Métriques" data-pt="Métricas">Metrics</a>
-      <span>&middot;</span>
-      <a href={`${basePath}rss.xml`}>RSS</a>
-      <span>&middot;</span>
-      <a href="https://bsky.app/profile/watchboard.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
-      <span>&middot;</span>
-      <a href="https://github.com/ArtemioPadilla/watchboard" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </footer>
   </main>
 </BaseLayout>
 
@@ -100,18 +87,5 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
     font-size: 0.95rem;
     margin: 0;
     font-family: var(--font-text);
-  }
-  .platform-footer {
-    text-align: center;
-    padding: 24px;
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .platform-footer a {
-    color: var(--text-muted);
-    text-decoration: none;
-  }
-  .platform-footer a:hover {
-    color: var(--accent-blue);
   }
 </style>

@@ -44,10 +44,10 @@ export interface FaqInput {
  */
 export function dashboardFaqAnswers(t: FaqInput): { whatIs: string; howOften: string; howMany: string } {
   let howOften: string;
-  if (t.status === 'archived') howOften = 'This tracker is archived: it is kept online as a record and no longer updated.';
+  if (t.status === 'archived') howOften = 'This topic is archived: it is kept online as a record and no longer updated.';
   else if (t.pausedNote) howOften = t.pausedNote;
-  else if (t.temporal === 'historical') howOften = 'This is a historical tracker about a closed period: it is revised from time to time, not updated daily.';
-  else howOften = 'Automated scans check news sources every 15 minutes, and an AI research run updates this tracker on a regular schedule from cited Tier 1-4 sources.';
+  else if (t.temporal === 'historical') howOften = 'This is a historical topic about a closed period: it is revised from time to time, not updated daily.';
+  else howOften = 'Automated scans check news sources every 15 minutes, and an AI research run updates this topic on a regular schedule from cited Tier 1-4 sources.';
   const ongoing = t.status !== 'archived' && !t.pausedNote && t.temporal !== 'historical';
   const howMany = `${t.eventCount} events have been tracked since ${t.startDate}${ongoing ? ', and new developments are added as they are reported.' : '.'}`;
   return { whatIs: t.description, howOften, howMany };

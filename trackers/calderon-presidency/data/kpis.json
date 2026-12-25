@@ -4,113 +4,123 @@
     "label": "Drug War Deaths (2006–2012)",
     "value": "60,000+",
     "color": "red",
-    "source": "INEGI / Mexican government official estimates",
+    "source": "Congressional Research Service (Apr 2013)",
     "contested": true,
     "contestNote": "Estimates range from 47,515 (govt, 2012) to 120,000+ (independent researchers by 2013)",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.everycrsreport.com/files/20130415_R41576_be73e5a20488558cab7aa6db09ae9a3c133425ba.html"
   },
   {
     "id": "troops-deployed",
     "label": "Military Troops Deployed",
     "value": "96,000",
     "color": "blue",
-    "source": "SEDENA — peak deployment figure by 2011",
+    "source": "Al Jazeera (Apr 2026)",
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/features/longform/2026/4/23/decapitating-cartels-mexico-leans-into-kingpin-strategy-but-at-a-cost"
   },
   {
     "id": "kingpins-captured-killed",
     "label": "Top Cartel Leaders Neutralized",
     "value": "25 of 37",
     "color": "amber",
-    "source": "Calderón administration / DEA joint assessment 2012",
+    "source": "InSight Crime (Oct 2012)",
     "contested": false,
     "delta": "Kingpin strategy",
     "deltaNote": "25 of the top 37 targeted kingpins captured or killed",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://insightcrime.org/news/analysis/mexico-takes-down-another-kingpin-but-violence-remains-high/"
   },
   {
     "id": "merida-initiative-funding",
     "label": "Mérida Initiative US Funding (FY2008–10)",
     "value": "$1.5B",
     "color": "blue",
-    "source": "U.S. Congress appropriations / State Department",
+    "source": "Congressional Research Service (Feb 2011)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.everycrsreport.com/files/20110216_R41349_ca72f3a2accf9bbb9da6adca58172c06a50b3da4.html"
   },
   {
     "id": "cartel-fragmentation",
-    "label": "Active Cartel Organizations",
-    "value": "6 → 16",
+    "label": "Dominant Cartels (2006 → 2012)",
+    "value": "4 → 7",
     "color": "red",
-    "source": "DEA / InSight Crime analysis 2012",
+    "source": "Congressional Research Service (Apr 2013)",
     "contested": false,
     "delta": "Kingpin strategy fragmented major DTOs into smaller, more violent groups",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.everycrsreport.com/files/20130415_R41576_be73e5a20488558cab7aa6db09ae9a3c133425ba.html"
   },
   {
     "id": "juarez-peak-homicides",
     "label": "Ciudad Juárez Homicides (2010 peak)",
     "value": "3,111",
     "color": "red",
-    "source": "Chihuahua State Investigative Agency / AP",
+    "source": "InSight Crime / AP (2011)",
     "contested": false,
     "delta": "Highest murder rate of any city in the world in 2010",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://insightcrime.org/news/analysis/ciudad-juarez-records-record-murders"
   },
   {
     "id": "extraditions-us",
     "label": "Extraditions to the United States",
-    "value": "476",
+    "value": "614",
     "color": "amber",
-    "source": "PGR — Calderón administration record",
+    "source": "Expansión (Mar 2017)",
     "contested": false,
     "delta": "Record number for any Mexican president",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://expansion.mx/nacional/2017/03/09/fox-calderon-pena-en-que-gobierno-se-han-llevado-a-cabo-mas-extradiciones"
   },
   {
     "id": "federal-police-created",
     "label": "Federal Police Force (founded 2009)",
-    "value": "35,000",
+    "value": "36,000",
     "color": "blue",
-    "source": "Secretaría de Seguridad Pública / García Luna",
+    "source": "Animal Político (Oct 2024)",
     "contested": true,
     "contestNote": "Federal Police later revealed to have deep Sinaloa Cartel infiltration under García Luna's leadership",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://grupoanimal.mx/politica/sentencia-genaro-garcia-luna-felipe-calderon"
   },
   {
     "id": "gdp-contraction-2009",
     "label": "GDP Contraction (2009 recession)",
-    "value": "−4.7%",
+    "value": "−6.3%",
     "color": "red",
-    "source": "INEGI / World Bank",
+    "source": "FRED, St. Louis Fed / OECD",
     "contested": false,
     "delta": "Worst GDP contraction since 1995",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://fred.stlouisfed.org/data/NAEXKP01MXA657S"
   },
   {
     "id": "poverty-rate",
-    "label": "Poverty Rate Change",
-    "value": "43% → 46%",
+    "label": "Poverty Rate (2008 → 2010)",
+    "value": "44.5% → 46.2%",
     "color": "amber",
-    "source": "CONEVAL — National Council for the Evaluation of Social Development Policy",
+    "source": "CONEVAL",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.coneval.org.mx/EvaluacionDS/MejorasUso/IPP/Documents/CPP2013.pdf"
   }
 ]

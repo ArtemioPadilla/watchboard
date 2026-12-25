@@ -17,7 +17,6 @@ import { channelsFor } from '../../lib/channels';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AlsoIn from './AlsoIn.astro';
 import FollowButton from './FollowButton.astro';
-import Footer from './Footer.astro';
 import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
 import KeyActors from './KeyActors.astro';
@@ -26,6 +25,7 @@ import ProvenanceBadge from './ProvenanceBadge.astro';
 import SearchFacets from './SearchFacets.astro';
 import ShareButton from './ShareButton.astro';
 import StoryCoverage from './StoryCoverage.astro';
+import TierPill from './TierPill.astro';
 import { t } from '../../i18n/translations';
 import { coverageViewFor } from '../../lib/coverage/coverage-node';
 import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracker } from '../../lib/event-page';
@@ -35,8 +35,9 @@ import { eventPermalink } from '../../lib/event-slug';
 import { citation, claimKind, dateNote, EVENT_TEXT, longDay, otherOutlets, placeView, shortDay, sourceNote, sourceWord, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
 import { glossarist } from '../../lib/glossary';
 import { jsonLd } from '../../lib/json-ld';
+import { paragraphs } from '../../lib/paragraphs';
 import { firstPublished } from '../../lib/published-at';
-import { eventPageMedia } from '../../lib/media-utils';
+import { eventPageMedia, photoCredit } from '../../lib/media-utils';
 import { eventOgImageUrl } from '../../lib/og-event-policy';
 import { entityPath, hasEntityPage } from '../../lib/ontology/entity-path';
 import { eventTypeBadge as typeBadge } from '../../lib/ontology/event-types';
@@ -45,13 +46,12 @@ import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { eventActors, eventEntitiesJsonLd, pageGraph } from '../../lib/ontology/page-graph';
 import { officesHeld } from '../../lib/ontology/statements-node';
-import { tierClass } from '../../lib/tier-utils';
 import { STORYLINE_TEXT } from '../../lib/storylines';
-import { topicName } from '../../lib/local-text';
+import { localText, topicName } from '../../lib/local-text';
 
 interface Props extends EventPageProps { locale?: EventLocale }
 
-const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], story = { before: [], after: [] }, storyline, place, why, meta, locale = 'en' } = Astro.props;
+const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], story = { before: [], after: [] }, storyline, place, why, locale = 'en' } = Astro.props;
 const w = EVENT_TEXT[locale];
 // What the files keep in English only: captions and the note on the sources.
 const english = locale === 'en' ? undefined : 'en';
@@ -78,9 +78,11 @@ const sources = sourcing(event.sources, locale, `${event.title} ${event.detail}`
 const whenNote = dateNote(event.sources, locale);
 const claim = claimKind(event, locale);
 const note = sourceNote(event.confidenceReason, locale);
+// Translated as the page says it: without the sentences about the run (page-words.ts asks for it that way).
+const noteSaid = note.text ? localText(note.text, locale) : undefined;
 // Each acronym is explained once, in the order the page is read.
 const explain = glossarist(locale, config.slug);
-const said = { title: explain(event.title), detail: explain(event.detail), why: explain(why ?? '') };
+const said = { title: explain(event.title), detail: paragraphs(event.detail).map((p) => explain(p)), why: explain(why ?? '') };
 const others = coverage ? otherOutlets(coverage.items, event.sources) : 0;
 const where = placeView(place, config.map ? { center: config.map.center, bounds: config.map.bounds, country: config.country } : undefined, { slug: config.slug, day: event.resolvedDate, locale, basePath });
 // Its own story when a link says so; else what is next to it by date, under
@@ -204,7 +206,7 @@ const pageTitle = eventPageTitle(event.title, topic);
 const pageDescription = eventMetaDescription(event.detail);
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} locale={locale} trackerSlug={config.slug} githubRepo={config.githubRepo} ogImage={ogImageUrl} ogType="article">
+<BaseLayout title={pageTitle} description={pageDescription} locale={locale} trackerSlug={config.slug} ogImage={ogImageUrl} ogType="article">
   <Fragment slot="head">
     {/* og:type, og:image, twitter:image and the canonical come from
         BaseLayout: a second one here came after it and crawlers took the
@@ -257,8 +259,8 @@ const pageDescription = eventMetaDescription(event.detail);
         </header>
 
         <section class="event-detail">
-          <p><GlossedText parts={said.detail} /></p>
-          <GlossNotes parts={said.detail} />
+          {said.detail.map((p) => <p><GlossedText parts={p} /></p>)}
+          <GlossNotes parts={said.detail.flat()} />
         </section>
 
         {media.length > 0 && (
@@ -286,8 +288,8 @@ const pageDescription = eventMetaDescription(event.detail);
                       <span class="article-icon" aria-hidden="true">&#128196;</span><span>{w.read}</span>
                     </a>
                   )}
-                  {item.caption && (
-                    <figcaption lang={english}>{item.caption}{item.source && <cite> — {item.source}</cite>}</figcaption>
+                  {(item.caption || (item.image && photoCredit(item))) && (
+                    <figcaption>{item.caption && <span lang={english}>{item.caption} </span>}{photoCredit(item) && <cite>{item.image ? `${t('site.photo', locale)}: ` : ''}{photoCredit(item)}</cite>}</figcaption>
                   )}
                 </figure>
               ))}
@@ -311,13 +313,13 @@ const pageDescription = eventMetaDescription(event.detail);
             {others > 0 && <Fragment>{` ${w.covered(others)}: `}<a href="#coverage">{w.coveredLink}</a>.</Fragment>}
           </p>
           {(note.text || note.unread) && (
-            <p class="how-note"><strong>{w.note}.</strong>{' '}{note.text && <span lang={english}>{note.text}</span>}{note.text && note.unread ? ' ' : ''}{note.unread}</p>
+            <p class="how-note"><strong>{w.note}.</strong>{' '}{noteSaid && <span class="en-mark" lang={noteSaid.lang}>{noteSaid.text}</span>}{note.text && note.unread ? ' ' : ''}{note.unread}</p>
           )}
           <h3 class="sr-only">{w.sources}</h3>
           <ul class="source-list">
             {event.sources.map((src) => (
               <li class={src.url ? 'source-item' : 'source-item source-item-plain'} data-source-linked={src.url ? 'true' : 'false'}>
-                <span class={`tier-badge ${tierClass(src.tier)}`}>T{src.tier}</span>
+                <TierPill tier={src.tier} locale={locale} />
                 {src.url ? (
                   <a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a>
                 ) : (
@@ -358,7 +360,6 @@ const pageDescription = eventMetaDescription(event.detail);
             </Fragment>}
           </section>
         )}
-        <a href={dashboardUrl} class="event-cta-inline" data-event-cta="inline">{w.openTopic(topic)} &rarr;</a>
       </div>
 
       <aside class="event-aside" aria-label={topic}>
@@ -429,7 +430,7 @@ const pageDescription = eventMetaDescription(event.detail);
           </section>
         )}
 
-        <p class="event-cta"><a href={dashboardUrl} class="cta-button">&larr; {w.viewTopic(topic)}</a></p>
+        <p class="event-cta"><a href={dashboardUrl} class="wb-pill wb-pill--main" data-event-cta="inline">{w.openTopic(topic)}</a></p>
       </div>
     </article>
     <SearchFacets kind="event" config={config} event={event} locale={locale} />
@@ -437,12 +438,10 @@ const pageDescription = eventMetaDescription(event.detail);
     {/* Phones: the dashboard link stays in reach. Fixed to the bottom; inside
         <main> so it is in a landmark. */}
     <a href={dashboardUrl} class="event-sticky-cta" data-event-cta="sticky">
-      <span class="event-sticky-name">{topic}</span>
-      <span class="event-sticky-go">{w.openTopic('').trim()} &rarr;</span>
+      <span class="event-sticky-go">{w.openTopic(topic)}</span><span aria-hidden="true">&rarr;</span>
     </a>
   </main>
 
-  {meta && <Footer meta={meta} trackerSlug={config.slug} githubRepo={config.githubRepo} />}
   <div hidden data-view="event_viewed" data-tracker-slug={config.slug}></div>
 </BaseLayout>
 
@@ -457,7 +456,7 @@ const pageDescription = eventMetaDescription(event.detail);
 </script>
 
 <style>
-  .event-page { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; font-family: var(--font-text); }
+  .event-page { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; font-family: var(--font-text); }
 
   .breadcrumbs ol {
     display: flex;
@@ -499,7 +498,7 @@ const pageDescription = eventMetaDescription(event.detail);
     display: inline-flex; align-items: center; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: var(--radius-mark);
     border: 1px solid var(--badge-color); color: var(--badge-color); background: color-mix(in srgb, var(--badge-color) 8%, transparent);
   }
-  .event-title { font-family: var(--font-title); font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 700; color: var(--text-primary); line-height: 1.2; margin: 0 0 0.75rem; text-wrap: balance; }
+  .event-title { font: var(--font-article); color: var(--text-primary); margin: 0 0 0.75rem; text-wrap: balance; }
   .event-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.875rem; color: var(--text-muted); }
   .event-date { color: var(--text-secondary); font-weight: 500; }
   .meta-separator { color: var(--text-secondary); }
@@ -508,6 +507,7 @@ const pageDescription = eventMetaDescription(event.detail);
 
   .event-detail { margin-bottom: 1.75rem; }
   .event-detail p { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--text-primary); }
+  .event-detail p + p { margin-top: 0.9rem; }
 
   .block-heading { font: 600 var(--size-title)/1.25 var(--font-title); color: var(--text-primary); margin: 0 0 0.6rem; }
 
@@ -553,33 +553,6 @@ const pageDescription = eventMetaDescription(event.detail);
   .source-item span {
     color: var(--text-secondary);
   }
-  .tier-badge {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.12rem 0.35rem;
-    border-radius: var(--radius-mark);
-    flex-shrink: 0;
-  }
-  .tier-badge.t1 {
-    background: color-mix(in srgb, var(--accent-red) 15%, transparent);
-    color: var(--accent-red);
-    border: 1px solid color-mix(in srgb, var(--accent-red) 30%, transparent);
-  }
-  .tier-badge.t2 {
-    background: color-mix(in srgb, var(--accent-blue) 15%, transparent);
-    color: var(--accent-blue);
-    border: 1px solid color-mix(in srgb, var(--accent-blue) 30%, transparent);
-  }
-  .tier-badge.t3 {
-    background: color-mix(in srgb, var(--accent-amber) 15%, transparent);
-    color: var(--accent-amber);
-    border: 1px solid color-mix(in srgb, var(--accent-amber) 30%, transparent);
-  }
-  .tier-badge.t4 {
-    background: color-mix(in srgb, var(--text-muted) 10%, transparent);
-    color: var(--text-muted);
-    border: 1px solid color-mix(in srgb, var(--text-muted) 20%, transparent);
-  }
   .tier-label {
     font-size: 0.8rem;
     color: var(--text-muted);
@@ -604,8 +577,6 @@ const pageDescription = eventMetaDescription(event.detail);
   .story-step:hover .story-title, .latest-link:hover .latest-title { color: var(--accent-blue); }
   .story-now { position: relative; margin: 0 0 1rem; padding: 0.4rem 0; font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
   .story-now::before { width: 10px; height: 10px; margin-left: 0; top: 0.8rem; background: var(--accent-amber); }
-  .event-cta-inline { display: inline-block; margin: 0 0 2rem; min-height: 24px; font-size: 0.9375rem; font-weight: 600; color: var(--accent-blue); text-decoration: none; }
-  .event-cta-inline:hover { text-decoration: underline; }
 
   .event-aside > * { margin-bottom: 2rem; }
   .place-map { position: relative; display: block; overflow: hidden; border-radius: 8px; line-height: 0; }
@@ -705,8 +676,6 @@ const pageDescription = eventMetaDescription(event.detail);
 
   #coverage { scroll-margin-top: 5rem; }
   .event-cta { margin: 1.5rem 0 0; }
-  .cta-button { display: inline-flex; align-items: center; padding: 0.6rem 1.1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-panel); color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
-  .cta-button:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
   /* Sticky dashboard bar (phones only) */
   .event-sticky-cta { display: none; }
@@ -716,14 +685,15 @@ const pageDescription = eventMetaDescription(event.detail);
     /* Room for the sticky bar so it never covers the last lines. */
     .event-page { padding: 1rem 1rem 4.5rem; }
     .event-layout { display: block; }
+    /* The bar below says the same. */
+    .event-cta { display: none; }
     .event-main, .event-more { max-width: none; }
     .media-grid { grid-template-columns: 1fr; }
     .event-sticky-cta {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
       min-height: 48px; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); background: var(--bg-secondary);
-      border-top: 1px solid var(--border); font-size: 0.875rem; text-decoration: none;
+      border-top: 1px solid var(--border); color: var(--text-primary); font-size: 0.875rem; text-decoration: none;
     }
-    .event-sticky-name { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .event-sticky-go { flex-shrink: 0; color: var(--accent-blue); font-weight: 600; }
+    .event-sticky-go { overflow: hidden; color: var(--text-primary); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
   }
 </style>

@@ -110,6 +110,8 @@ export const PUSH_WRITE_LIMIT: RateLimitRule = { scope: 'push-write', limit: 20,
 export const PUSH_KV_WRITES_PER_CLIENT: RateLimitRule = { scope: 'push-kv-writes', limit: 300, windowSeconds: 86_400 };
 /** POST /newsletter/subscribe. Each accepted one sends an email. */
 export const NEWSLETTER_IP_LIMIT: RateLimitRule = { scope: 'nl-subscribe', limit: 5, windowSeconds: 3600 };
+/** POST /report. */
+export const REPORT_IP_LIMIT: RateLimitRule = { scope: 'report', limit: 5, windowSeconds: 3600 };
 
 export interface RateLimitResult {
   ok: boolean;

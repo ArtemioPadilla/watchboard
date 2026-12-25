@@ -19,9 +19,9 @@ describe('homepagePayload', () => {
     for (const t of withKpis) for (const k of t.topKpis) expect(Object.keys(k).sort()).toEqual(['label', 'value']);
   });
 
-  it('sends headlineEs only to the Spanish homepage, and no sections', () => {
-    expect(en.trackers.every((t) => t.headlineEs === undefined)).toBe(true);
-    expect(es.trackers.some((t) => !!t.headlineEs)).toBe(true);
+  it('sends ownHeadline only to the Spanish homepage, and no sections', () => {
+    expect(en.trackers.every((t) => t.ownHeadline === undefined)).toBe(true);
+    expect(es.trackers.some((t) => !!t.ownHeadline)).toBe(true);
     expect(en.trackers.every((t) => !('sections' in t))).toBe(true);
   });
 

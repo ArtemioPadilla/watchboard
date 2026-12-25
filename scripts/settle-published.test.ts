@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { announces } from './lib/date-named';
 import { exactTime, extractMeta } from './lib/source-text';
 import { saysTheDay, settlePublished } from './settle-published';
 
@@ -26,14 +27,16 @@ const PAGES: Record<string, string> = {
   'https://a.com/other': '<p>The Basra terminal halted tanker loading this month. A summit opened on December 20, 2026.</p>',
 };
 const asked: string[] = [];
+const GONE = new Set<string>();
+const DOWN = new Set<string>();
 const read = {
-  fetchHtml: async (url: string) => { asked.push(url); return PAGES[url] ? { status: 200, html: PAGES[url], finalUrl: url } : { status: 403, html: '', finalUrl: url }; },
+  fetchHtml: async (url: string) => { asked.push(url); if (GONE.has(url)) return { status: 404, html: '', finalUrl: url }; if (DOWN.has(url)) throw new Error('timeout'); return PAGES[url] ? { status: 200, html: PAGES[url], finalUrl: url } : { status: 403, html: '', finalUrl: url }; },
   fetchJson: async () => ({ status: 200, json: { thread: { post: { record: { text: 'Oil', createdAt: '2026-12-23T11:05:09.120Z' }, author: { handle: 'reuters.com' } } } } }),
 };
-const run = (over: object = {}) => settlePublished(root, { base: 'HEAD', today: TODAY, read, clock: () => NOW, ...over });
+const run = (over: object = {}) => settlePublished(root, { base: 'HEAD', today: TODAY, read, clock: () => NOW, pauseMs: 0, ...over });
 
 beforeEach(() => {
-  asked.length = 0;
+  asked.length = 0; GONE.clear(); DOWN.clear();
   root = mkdtempSync(join(tmpdir(), 'published-'));
   put(DAY, [ev('old', [src('https://a.com/timed')])]);
   put(LINE, [{ era: 'All', events: [] }]);
@@ -86,6 +89,80 @@ describe('settle-published', () => {
     expect(get(LINE)[0].events.map((e: { id: string }) => e.id)).toEqual(['not-said', 'dated']);
     expect(out.filter((o) => o.did === 'out')).toEqual([{ tracker: 'oil', id: 'said', did: 'out', url: 'https://a.com/basra' }]);
   });
+
+  describe('another year’s story under this year’s date', () => {
+    const page = (day: string, body = 'Fighters overran the base on May 11 and held it for hours.') => `<meta property="article:published_time" content="${day}T10:00:00Z"><p>${body}</p>`;
+    const events = async (sources: object[], over: object = {}, pages: Record<string, string> = {}) => {
+      Object.assign(PAGES, pages);
+      put(DAY, [...get(DAY), ev('new', sources, over)]);
+      put('trackers/oil/data/map-points.json', [{ id: 'new', label: 'Basra' }, { id: 'port', label: 'Port' }]);
+      const out = await run();
+      return { ids: get(DAY).map((e: { id: string }) => e.id), points: get('trackers/oil/data/map-points.json').map((e: { id: string }) => e.id), old: out.find((x) => x.did === 'out')?.old };
+    };
+
+    it('goes out with its map point: the page is a year old and names no day of this one', async () => {
+      expect(await events([src('https://a.com/news/djibo-assault')], {}, { 'https://a.com/news/djibo-assault': page('2025-12-24', 'Fighters overran the base on December 23.') }))
+        .toEqual({ ids: ['old'], points: ['port'], old: '2025-12-24' });
+    });
+    it('goes out by the address alone when it is a year old, even if the page refuses robots', async () => {
+      expect((await events([src('https://a.com/2025/12/24/djibo-assault')])).ids).toEqual(['old']);
+    });
+    it('stays when one page is recent, when an old one announced the day, or when no page has a date', async () => {
+      const pages = { 'https://a.com/news/background': page('2024-01-10'), 'https://a.com/news/today': page('2026-12-24'), 'https://a.com/news/agenda': page('2026-07-01', 'The port reopens on December 23.'), 'https://a.com/news/undated': '<p>The base fell.</p>' };
+      expect((await events([src('https://a.com/news/background'), src('https://a.com/news/today')], {}, pages)).ids).toEqual(['old', 'new']);
+      put(DAY, [ev('old', [])]);
+      expect((await events([src('https://a.com/news/agenda')])).ids).toEqual(['old', 'new']);
+      put(DAY, [ev('old', [])]);
+      expect((await events([src('https://a.com/news/undated')])).ids).toEqual(['old', 'new']);
+    });
+    it('an invented address of this year saves nothing: a day in it counts only if the page answers', async () => {
+      const made = 'https://a.com/news/2026/12/23/djibo-assault';
+      GONE.add(made);
+      expect((await events([src(made), src('https://a.com/2025/12/24/djibo-assault')])).ids).toEqual(['old']);
+      put(DAY, [ev('old', [])]);
+      GONE.clear(); DOWN.add(made);
+      expect((await events([src(made), src('https://a.com/2025/12/24/djibo-assault')])).ids).toEqual(['old']);
+      put(DAY, [ev('old', [])]);
+      expect((await events([src(made)])).ids).toEqual(['old', 'new']);
+    });
+    it('an event that was already published is a person’s to correct', async () => {
+      put(DAY, [ev('old', [src('https://a.com/2025/12/24/djibo-assault')])]);
+      expect((await run()).filter((x) => x.did === 'out')).toEqual([]);
+    });
+  });
+});
+
+describe('a source that does not exist', () => {
+  it('is taken off a new event, with its picture; one left with none goes out', async () => {
+    GONE.add('https://a.com/404');
+    put(DAY, [...get(DAY), ev('new', [src('https://a.com/404'), src('https://a.com/timed')], { media: [{ type: 'article', url: 'https://a.com/404' }] }), ev('made-up', [src('https://a.com/404')])]);
+    const out = await run();
+    expect(get(DAY).map((e: { id: string; sources: { url: string }[] }) => [e.id, e.sources.map((s) => s.url)])).toEqual([['old', ['https://a.com/timed']], ['new', ['https://a.com/timed']]]);
+    expect(get(DAY)[1].media).toEqual([]);
+    expect(out.filter((x) => x.did === 'gone')).toHaveLength(2);
+    expect(asked.filter((u) => u === 'https://a.com/404')).toHaveLength(2);
+  });
+  it('a page that comes back, refuses robots or is down keeps its place, and so does a source already published', async () => {
+    let first = true;
+    const flaky = { ...read, fetchHtml: async (u: string) => (u === 'https://a.com/flaky' && first ? ((first = false), { status: 404, html: '', finalUrl: u }) : read.fetchHtml(u)) };
+    DOWN.add('https://a.com/down'); GONE.add('https://a.com/timed');
+    put(DAY, [ev('old', [src('https://a.com/timed'), src('https://a.com/flaky')]), ev('new', [src('https://a.com/refused'), src('https://a.com/down')])]);
+    expect((await run({ read: flaky })).filter((x) => x.did === 'gone' || x.did === 'out')).toEqual([]);
+    expect(get(DAY).map((e: { sources: object[] }) => e.sources.length)).toEqual([2, 2]);
+  });
+  it('an event whose support is gone is marked unverified', async () => {
+    GONE.add('https://www.reuters.com/x');
+    put(DAY, [...get(DAY), ev('new', [src('https://www.reuters.com/x'), src('https://t.me/x/1', { tier: 4 })])]);
+    await run();
+    expect(get(DAY)[1].status).toBe('unverified');
+  });
+});
+
+it('an old page announces a day with its year, or with none when the next one is that day', () => {
+  expect(announces('The show is on May 16, 2026.', '2026-05-16', '2025-01-13')).toBe(true);
+  expect(announces('They play on May 16.', '2026-05-16', '2026-01-13')).toBe(true);
+  expect(announces('The attack was on May 11.', '2026-05-11', '2025-05-12')).toBe(false);
+  expect(announces('The attack was on May 11, 2025.', '2026-05-11', '2025-05-12')).toBe(false);
 });
 
 it('a time has an hour and a zone', () => {

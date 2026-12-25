@@ -4,12 +4,13 @@
     "category": "Immediate Explosion Deaths",
     "killed": "2",
     "injured": "several",
-    "source": "IAEA INSAG-7; Soviet medical records",
-    "tier": 1,
+    "source": "World Nuclear Association",
+    "tier": 3,
     "contested": "no",
     "note": "Two workers killed by the explosion itself: Valery Khodemchuk (buried under rubble, body never recovered) and Vladimir Shashenok (died of injuries shortly after). These are uncontested.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident"
   },
   {
     "id": "ars-first-responder-deaths",
@@ -21,79 +22,86 @@
     "contested": "no",
     "note": "28 emergency workers (firefighters, plant workers) died of ARS within 3 months of the explosion. 134 persons received ARS-level doses; 106 survived. This forms the core of the Soviet 'official' death toll.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.unscear.org/unscear/en/areas-of-work/chernobyl.html"
   },
   {
     "id": "total-official-deaths",
     "category": "Total Official Deaths (Soviet/IAEA)",
     "killed": "31",
     "injured": "N/A",
-    "source": "Soviet official report; IAEA INSAG-1 (1986)",
-    "tier": 1,
+    "source": "BBC Future, Jul 2019",
+    "tier": 2,
     "contested": "heavily",
     "note": "The official Soviet count of 31 deaths (2 explosion + 28 ARS + 1 from cardiac arrest) was the figure repeated for decades. Independent researchers, TORCH, and Greenpeace strongly contest this as a severe underestimate of long-term cancer mortality.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.bbc.com/future/article/20190725-will-we-ever-know-chernobyls-true-death-toll"
   },
   {
     "id": "thyroid-cancer-deaths",
     "category": "Thyroid Cancer Deaths (Children)",
     "killed": "~15",
     "injured": "6,000+ cases",
-    "source": "UNSCEAR 2008; WHO Chernobyl Report",
-    "tier": 1,
+    "source": "World Nuclear Association, citing UNSCEAR",
+    "tier": 3,
     "contested": "no",
-    "note": "Over 6,000 cases of thyroid cancer in children and young adults who were under 18 in 1986. Approximately 15 have died. The link to iodine-131 exposure from Chernobyl is scientifically established. Most cases are treated successfully with surgery.",
+    "note": "Over 6,000 cases of thyroid cancer in children and young adults who were under 18 in 1986. Approximately 15 have died. The link to iodine-131 exposure from Chernobyl is scientifically established.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident"
   },
   {
     "id": "cancer-deaths-un-estimate",
     "category": "Estimated Long-Term Cancer Deaths (UN/WHO)",
     "killed": "~4,000",
     "injured": "N/A",
-    "source": "UN Chernobyl Forum Report (2005); UNSCEAR 2008",
+    "source": "WHO / Chernobyl Forum, Sep 2005",
     "tier": 1,
     "contested": "heavily",
     "note": "The Chernobyl Forum (IAEA, WHO, UNDP, and others) estimates up to 4,000 people among the most exposed populations will die of radiation-induced cancer. This is widely criticized by environmental groups and independent researchers as a significant undercount.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.who.int/news/item/05-09-2005-chernobyl-the-true-scale-of-the-accident"
   },
   {
     "id": "cancer-deaths-torch-estimate",
     "category": "Estimated Cancer Deaths — TORCH Report",
     "killed": "30,000–60,000",
     "injured": "N/A",
-    "source": "TORCH Report (Fairlie & Sumner, 2006) — commissioned by European Greens",
+    "source": "TORCH report, Apr 2006",
     "tier": 3,
     "contested": "yes",
     "note": "The TORCH Report applies a cancer risk factor to the estimated worldwide collective radiation dose to estimate 30,000–60,000 additional cancer deaths from Chernobyl radiation in total. It attributes about 53% of that dose to European countries other than Belarus, Ukraine and Russia. WHO and UNSCEAR dispute this methodology.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ch20.org/publications/torch.pdf"
   },
   {
     "id": "cancer-deaths-greenpeace-estimate",
     "category": "Estimated Deaths — Greenpeace Report",
-    "killed": "985,000",
+    "killed": "93,000",
     "injured": "N/A",
-    "source": "Greenpeace — The Chernobyl Catastrophe: Consequences on Human Health (2006)",
-    "tier": 3,
+    "source": "CBS News, Apr 2006",
+    "tier": 2,
     "contested": "yes",
-    "note": "Greenpeace's 2006 report, citing a compilation of Soviet/Eastern European studies, estimates nearly 1 million premature deaths from Chernobyl globally. The UN Chernobyl Forum and UNSCEAR strongly dispute this figure as lacking scientific rigor.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "note": "Greenpeace’s 2006 report estimated 93,000 cancer deaths caused by the accident worldwide. UN agencies put the toll in the thousands.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.cbsnews.com/news/report-chernobyl-toll-could-top-90k"
   },
   {
     "id": "liquidator-health-impacts",
     "category": "Liquidator Health Impacts",
     "killed": "contested",
     "injured": "600,000+ exposed",
-    "source": "UNSCEAR 2008; Russian liquidator registries",
-    "tier": 1,
+    "source": "World Nuclear Association",
+    "tier": 3,
     "contested": "heavily",
-    "note": "Approximately 240,000 liquidators received higher doses (mean ~100 mSv). UNSCEAR documents elevated leukemia and cataract rates among highly exposed workers. Long-term mortality studies are hampered by poor record-keeping. Russian and Ukrainian veterans' groups report significantly higher mortality than official estimates.",
+    "note": "Approximately 240,000 liquidators received higher doses (mean ~100 mSv). UNSCEAR documents elevated leukemia and cataract rates among highly exposed workers. Russian and Ukrainian veterans' groups report significantly higher mortality than official estimates.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident"
   },
   {
     "id": "evacuee-health-psychosocial",
@@ -105,18 +113,20 @@
     "contested": "no",
     "note": "The UN Chernobyl Forum identifies psychological trauma, stigma, and 'paralysis of self-reliance' as among the most serious long-term public health impacts of the disaster, affecting hundreds of thousands of evacuees and resettled persons.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.who.int/news/item/05-09-2005-chernobyl-the-true-scale-of-the-accident"
   },
   {
     "id": "affected-population-contaminated-areas",
     "category": "Population in Significantly Contaminated Areas",
     "killed": "N/A",
     "injured": "5,200,000+",
-    "source": "UNSCEAR 2008 — Areas with Cs-137 above 37 kBq/m²",
+    "source": "IAEA / Chernobyl Forum, 2006",
     "tier": 1,
     "contested": "evolving",
     "note": "Approximately 5.2 million people live in areas of Belarus, Russia, and Ukraine that received significant cesium-137 deposition (above 37 kBq/m²). This population's long-term health monitoring is the subject of ongoing research.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.iaea.org/sites/default/files/chernobyl.pdf"
   }
 ]

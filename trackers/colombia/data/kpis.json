@@ -4,37 +4,40 @@
     "label": "Santa Marta ACSN Armed Strike Duration",
     "value": "4 days (Sept 21–25)",
     "color": "amber",
-    "source": "El Espectador / Vanguardia / Infobae, Sept 2026",
+    "source": "Cambio Colombia, Sep 25, 2026",
     "contested": false,
     "delta": "Ended Sept 25 after ACSN Estado Mayor announcement",
     "deltaNote": "Over 90% of commerce closed, public transport and public market suspended, and schools shut across Santa Marta, Magdalena and La Guajira before the strike lifted; David Luna estimated ~$40 billion in losses",
     "trend": "stable",
-    "lastUpdated": "2026-09-26"
+    "lastUpdated": "2026-09-26",
+    "sourceUrl": "https://cambiocolombia.com/pais/articulo/2026/9/termina-el-paro-armado-en-santa-marta-tras-cuatro-dias-de-tension-la-ciudad-hoy-esta-con-total-normalidad"
   },
   {
     "id": "armed-conflict-duration",
     "label": "FARC Insurgency Duration",
     "value": "52 years",
     "color": "red",
-    "source": "CERAC / JEP Colombia",
+    "source": "Al Jazeera, Sep 27, 2016",
     "contested": false,
     "delta": "1964–2016",
     "deltaNote": "Official FARC-EP armed insurgency period until Havana Accords",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2016/9/27/colombia-and-farc-sign-historic-pact-ending-52-year-war"
   },
   {
     "id": "total-conflict-deaths",
-    "label": "Conflict Deaths (1958–2016)",
+    "label": "Conflict Deaths (1958–2012)",
     "value": "~220,000",
     "color": "red",
-    "source": "Colombian Truth Commission (CEV), 2022",
+    "source": "National Center for Historical Memory report (2013), via Al Jazeera; covers 1958–2012, not the Truth Commission",
     "contested": true,
-    "contestNote": "CEV report puts total at 450,000 including all armed actors and violence; 220,000 is FARC-state conflict subset",
+    "contestNote": "Report of the National Center for Historical Memory (2013). The Truth Commission counted 450,664 homicides between 1985 and 2018.",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2013/7/25/report-says-220000-died-in-colombia-conflict"
   },
   {
     "id": "internally-displaced",
@@ -51,15 +54,16 @@
   {
     "id": "coca-cultivation",
     "label": "Coca Cultivation Area (2022)",
-    "value": "204,000 ha",
+    "value": "230,000 ha",
     "color": "amber",
-    "source": "UNODC Colombia Survey 2023",
+    "source": "UNODC Colombia monitoring report 2022",
     "contested": false,
     "delta": "+13% from 2021",
-    "deltaNote": "Record high despite decades of eradication programs",
+    "deltaNote": "It was 204,000 hectares in 2021.",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.unodc.org/colombia/es/informe-de-monitoreo-de-territorios-con-presencia-de-cultivos-de-coca-2022.html"
   },
   {
     "id": "farc-dissidents",
@@ -99,55 +103,59 @@
   {
     "id": "colombia-gdp",
     "label": "Colombia GDP (2023)",
-    "value": "$363 billion",
+    "value": "$367 billion",
     "color": "blue",
-    "source": "World Bank / DANE 2023",
+    "source": "World Bank (Dec 2026 revision), via Worldometer",
     "contested": false,
     "delta": "+0.6% growth in 2023",
     "deltaNote": "Growth slowed from post-COVID recovery; ranked 4th largest economy in Latin America",
     "trend": "stable",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://worldometers.info/gdp/colombia-gdp"
   },
   {
     "id": "electoral-violence-2026",
     "label": "Political Leaders Killed (2026 Campaign)",
     "value": "61+",
     "color": "red",
-    "source": "MOE / INDEPAZ Electoral Observatory 2026",
+    "source": "Electoral Observation Mission (MOE), via AFP / Arab News, Feb 19, 2026",
     "contested": false,
     "delta": "139 municipalities at extreme risk",
     "deltaNote": "MOE classified 139 municipalities at extreme electoral risk ahead of the May 31 presidential vote; election violence up 18.9% vs. 2022 cycle",
     "trend": "up",
     "lastUpdated": "2026-05-27",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.arabnews.pk/node/2633600/world"
   },
   {
     "id": "2026-runoff-margin",
     "label": "2026 Runoff Margin",
     "value": "0.96 pts (≈250,830 votes)",
     "color": "amber",
-    "source": "Registraduría Nacional / France 24, June 21 2026",
+    "source": "Registraduría preliminary count, via MercoPress, Jun 22, 2026",
     "contested": true,
     "contestNote": "Certified as the narrowest presidential margin in Colombian history; Petro alleges fraud, but EU, OAS, and Carter Center observer missions found no irregularities",
     "delta": "Espriella 49.66% vs. Cepeda 48.70%",
     "deltaNote": "De la Espriella becomes the most-voted presidential candidate in Colombian history at 12.96 million votes; took office August 7, 2026",
     "trend": "stable",
     "lastUpdated": "2026-07-16",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://en.mercopress.com/2026/06/22/de-la-espriella-wins-colombia-s-presidency-in-the-preliminary-count-as-cepeda-awaits-the-tally"
   },
   {
     "id": "choco-earthquake-2026-toll",
     "label": "Chocó Earthquake Death Toll",
     "value": "335",
     "color": "red",
-    "source": "UNGRD",
+    "source": "UNGRD (cut-off Oct 9, 2026), via Vanguardia",
     "contested": false,
     "contestNote": "UNGRD's Sept 15 balance confirmed four more deaths, raising the toll to 335 — the first change since Aug 25, breaking a three-week plateau at 331.",
     "delta": "+4 since Aug 25",
     "trend": "up",
     "lastUpdated": "2026-12-18",
-    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"}
+    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"},
+    "sourceUrl": "https://www.vanguardia.com/colombia/2026/10/10/terremoto-en-colombia-estas-son-las-cifras-de-muertos-heridos-y-viviendas-afectadas-tras-dos-meses/"
   },
   {
     "id": "earthquake-economic-loss-2026",
@@ -169,7 +177,7 @@
     "color": "red",
     "source": "Colombian Presidency / El Tiempo / Infobae, Aug–Sept 2026",
     "contested": true,
-    "contestNote": "Government presents the toll (Operation AMÓN: 8 killed Aug 27; Operation Azarías: 20-23 killed, 5-6 captured, 2 minors rescued Aug 31–Sept 2) as proof of a credible hardline campaign against Iván Mordisco's EMC dissidents; critics — including Senator Iván Cepeda and Ombudsman Iris Marín — say President de la Espriella's public display of 23 body bags at a Guaviare battalion crossed into IHL-prohibited degrading treatment of the dead and question whether all killed were combatants",
+    "contestNote": "Government count of two operations: AMÓN (8 killed Aug 27) and Azarías (20-23 killed, Aug 31–Sept 2). Critics, among them Senator Iván Cepeda and Ombudsman Iris Marín, object to President de la Espriella's public display of 23 body bags.",
     "delta": "2 major air-ground operations in first 25 days in office",
     "deltaNote": "Alias 'Tigre'/'Pintado', top commander of the Carolina Ramírez Front, was killed and identified via fingerprint analysis in Operation Azarías",
     "trend": "up",

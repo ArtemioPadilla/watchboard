@@ -1,11 +1,17 @@
 ---
 /**
- * The site's menu, the same on every page: Today, Topics, Map, Search and the
- * page's other languages (plan 1.4). BaseLayout mounts it, so a new page has
- * it without asking; only the 3D globe opts out (its `menu` prop).
+ * The site's menu, the same on every page: Today, Topics, Map, Search, "More"
+ * with the rest, the page's other languages and the alerts bell. BaseLayout
+ * mounts it, so a new page has it without asking; only the 3D globe opts out
+ * (its `menu` prop).
+ *
+ * "More" is a popover: the browser opens and closes it, Esc and a press
+ * outside included, with no script.
  */
+import AlertsBell from './AlertsBell.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { menuItemOf, siteMenu } from '../../lib/site-menu';
+import { menuItemOf, moreMenu, siteMenu } from '../../lib/site-menu';
+import { getSeoIndex } from '../../lib/seo-index';
 import { t, type Locale } from '../../i18n/translations';
 
 interface Props {
@@ -17,6 +23,7 @@ interface Props {
 const { locale = 'en', fallbackPath } = Astro.props;
 const base = import.meta.env.BASE_URL || '/';
 const menu = siteMenu(locale, base);
+const more = moreMenu(locale, base, getSeoIndex().entityPages?.size ?? 0);
 const current = menuItemOf(Astro.url.pathname, base);
 ---
 <header class="sh">
@@ -34,21 +41,41 @@ const current = menuItemOf(Astro.url.pathname, base);
       ))}
     </nav>
     <LanguageSwitcher locale={locale} fallbackPath={fallbackPath} class="sh-lang" />
+    <AlertsBell locale={locale} />
+    <button type="button" class="sh-more" popovertarget="site-more" data-testid="menu-more">
+      <span>{t('site.more', locale)}</span>
+      <svg class="sh-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      <svg class="sh-lines" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <svg class="sh-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <nav id="site-more" popover class="sh-panel" aria-label={t('site.more', locale)} data-pagefind-ignore>
+      {more.map((g) => (
+        <div data-more-group={g.id}>
+          <h2>{g.label}</h2>
+          <ul>
+            {g.links.map((l) => l.href
+              ? <li><a href={l.href} hreflang={l.hreflang} data-more-link={l.id}>{l.label}{l.note && <small>{l.note}</small>}</a></li>
+              : <li data-needs-alerts hidden><button type="button" popovertarget="site-more" popovertargetaction="hide" data-open-alerts data-more-link={l.id}>{l.label}</button></li>)}
+          </ul>
+        </div>
+      ))}
+    </nav>
   </div>
 </header>
 
 <style>
   .sh {
+    position: relative;
     border-bottom: 1px solid var(--border);
     background: var(--bg-primary);
   }
   .sh-in {
     display: flex;
     align-items: center;
-    gap: 4px 20px;
-    max-width: 1080px;
+    gap: 4px 12px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 var(--page-pad);
     height: calc(var(--site-header-h) - 1px);
   }
   .sh-brand {
@@ -56,6 +83,7 @@ const current = menuItemOf(Astro.url.pathname, base);
     align-items: center;
     gap: 8px;
     min-height: 36px;
+    margin-right: 8px;
     font-family: var(--font-text);
     font-size: 1rem;
     font-weight: 700;
@@ -66,42 +94,107 @@ const current = menuItemOf(Astro.url.pathname, base);
     display: flex;
     gap: 2px;
     min-width: 0;
-    margin-right: auto;
   }
-  .sh :global(.sh-lang) { flex: none; }
-  .sh-nav a {
+  .sh :global(.sh-lang) { order: 2; flex: none; margin-left: auto; }
+  .sh :global(.push-bell-btn) { order: 3; }
+  .sh :global(.sh-nav ~ .push-bell-btn:nth-child(3)) { margin-left: auto; }
+  .sh-nav a, .sh-more {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     min-height: 36px;
     padding: 0 12px;
+    border: 0;
     border-radius: 6px;
-    font-family: var(--font-text);
-    font-size: 0.95rem;
+    background: none;
+    font: 400 0.95rem/1.2 var(--font-text);
     color: var(--text-secondary);
     text-decoration: none;
+    cursor: pointer;
   }
-  .sh-nav a:hover { color: var(--text-primary); background: var(--bg-card); }
+  .sh-more { flex: none; margin-left: -10px; }
+  .sh-nav a:hover, .sh-more:hover { color: var(--text-primary); background: var(--bg-card); }
+  .sh-in:has(.sh-panel:popover-open) .sh-more { color: var(--text-primary); background: var(--bg-card); }
   .sh-nav a[aria-current] { color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent-amber); border-radius: 0; }
-  .sh-nav svg { display: none; }
-  /* The notifications bell sits in the top right corner. */
-  @media (max-width: 1200px) { .sh-in { padding-right: 64px; } }
-  @media (max-width: 480px) {
-    .sh-in { padding: 6px 60px 6px 14px; gap: 4px 8px; }
+  .sh-nav svg, .sh-lines, .sh-x { display: none; }
+
+  /* In the top layer, `absolute` counts from the top of the page: it stays under the menu when the page has moved. */
+  .sh-panel {
+    position: absolute;
+    inset: calc(var(--site-header-h) - 1px) auto auto max(var(--page-pad), calc(50% - var(--page-width) / 2 + 120px));
+    width: max-content;
+    max-width: calc(100% - 2 * var(--page-pad));
+    margin: 0;
+    padding: 20px 24px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-panel);
+    background: var(--bg-secondary);
+    box-shadow: var(--shadow-panel);
+    font-family: var(--font-text);
+    color: var(--text-primary);
+  }
+  .sh-panel:popover-open { display: flex; flex-wrap: wrap; gap: 20px 72px; }
+  .sh-panel h2 { margin: 0 0 4px; font: 600 var(--size-control)/1.4 var(--font-text); color: var(--text-secondary); }
+  .sh-panel ul { margin: 0; padding: 0; list-style: none; }
+  .sh-panel a, .sh-panel li button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    font: 400 var(--size-body)/1.35 var(--font-text);
+    color: var(--text-primary);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .sh-panel a:hover, .sh-panel li button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .sh-panel small { font-size: var(--size-control); color: var(--text-secondary); }
+
+  @media (max-width: 768px) {
+    .sh-in { gap: 4px 8px; padding: 0 14px; }
+    .sh-brand { margin-right: 0; }
     .sh-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .sh-more { order: 4; justify-content: center; width: 44px; height: 44px; margin-left: 0; padding: 0; border-radius: var(--radius-pill); }
+    .sh-more span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sh-chevron { display: none; }
+    .sh-lines { display: block; }
+    .sh-in:has(.sh-panel:popover-open) .sh-lines { display: none; }
+    .sh-in:has(.sh-panel:popover-open) .sh-x { display: block; }
+    .sh-panel {
+      inset: var(--site-header-h) 0 auto 0;
+      width: 100%;
+      max-width: none;
+      min-height: calc(100dvh - var(--site-header-h));
+      padding: 20px 20px 48px;
+      border: 0;
+      border-radius: 0;
+      background: var(--bg-primary);
+      box-shadow: none;
+    }
+    .sh-panel:popover-open { flex-direction: column; flex-wrap: nowrap; gap: 24px; }
+    .sh-panel a, .sh-panel li button { min-height: 44px; }
+    .sh-panel li:has(small) { margin-bottom: 10px; }
+  }
+  @media (max-width: 480px) {
+    .sh-in { gap: 2px; padding: 0 8px 0 14px; }
     /* What gives way on a narrow screen, or with the text or the page zoomed,
-       is the menu, which scrolls in its own place. The language and the bell
-       stay where a thumb finds them, and the page never grows sideways. */
+       is the menu's words, which scroll in their own place. The search, the
+       language, the bell and "More" stay where a thumb finds them. */
     .sh-nav { gap: 0; overflow: auto hidden; scrollbar-width: none; }
     .sh-nav::-webkit-scrollbar { display: none; }
     .sh-nav a { flex: none; padding: 0 8px; }
     .sh-nav a:focus-visible { outline-offset: -2px; }
-    /* Five entries, two languages and the bell in 360 px: the search is its icon. */
     .sh-nav svg { display: block; }
+    .sh-nav [data-menu="search"] { position: sticky; right: 0; padding: 0 9px; background: var(--bg-primary); }
     .sh-nav [data-menu="search"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .sh :global(.lang-switch-item.current), .sh :global([hreflang="fr"]), .sh :global([hreflang="pt"]) { display: none; }
+    .sh :global(.lang-switch-item.current), .sh :global([hreflang="fr"].lang-switch-item), .sh :global([hreflang="pt"].lang-switch-item) { display: none; }
   }
-  @media (max-width: 345px) {
-    .sh-in { padding-left: 10px; gap: 4px; }
-    .sh-nav a { padding: 0 4px; font-size: 0.875rem; }
+  @media (max-width: 360px) {
+    .sh-in { padding-left: 10px; }
+    .sh-nav a { padding: 0 5px; font-size: 0.875rem; }
   }
 </style>

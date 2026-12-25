@@ -14,7 +14,8 @@
     },
     "deltaNote": "CDC's Dec 11 refresh (as of Dec 8): 21,642 lab-confirmed cases, up from 20,996 on Oct 23",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-unattributed-cases",
@@ -40,7 +41,7 @@
     "color": "red",
     "source": "CDC",
     "contested": true,
-    "contestNote": "Combines CDC's Sept 8 domestic figures: 19,595 lab-confirmed, 9,355 additional lab-confirmed cases still awaiting domestic-vs-international classification (up sharply from 3,491 on Sept 1), and 6,149 further non-lab-confirmed/pending-interview cases; distinct from the narrower multistate outbreak count of 11,458. CDC restructured its case-data categories between the Sept 1 and Sept 8 updates, so this total is not directly comparable to the prior 31,950 figure — much of the apparent shift reflects cases moving between the 'pending classification' and 'pending interview' buckets, not a real change in growth rate. Food-safety attorney Bill Marler's independent fifty-state tally stood at roughly 33,525 as of Sept 4, even as CDC said Sept 4 it is reducing update frequency and only 13 of the 41 states that ever published case data still maintain a public page.",
+    "contestNote": "Adds 19,595 lab-confirmed domestic cases, 9,355 confirmed but not yet classed as domestic or international, and 6,149 pending. The multistate outbreak alone has 11,458. The CDC changed its categories on Sept 8, so earlier totals do not compare.",
     "delta": "n/a",
     "deltaNote": "CDC changed its case-category breakdown between Sept 1 and Sept 8; not a like-for-like comparison to the prior 31,950 figure",
     "trend": "up",
@@ -63,7 +64,7 @@
     "label": "Multistate Outbreak Cases (Taylor Farms Lettuce)",
     "value": "12,883",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": true,
     "contestNote": "Michigan's own state dashboard separately reported 14,277 cumulative cases as of Aug 20 using a broader counting methodology. CDC and FDA declared this specific multistate outbreak over Sept 11, 2026, though the season-wide surveillance total (separate KPI) continues.",
     "delta": "+1,425",
@@ -74,14 +75,15 @@
     },
     "deltaNote": "since Aug 27 (11,458); outbreak declared over Sept 11 at 21 states, final count 12,883",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-hospitalizations",
     "label": "Hospitalizations (Multistate Outbreak) — Outbreak Closed",
     "value": "570",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+75",
     "deltaDetail": {
@@ -91,7 +93,8 @@
     },
     "deltaNote": "since Aug 27 (495); final figure as outbreak declared over Sept 11",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-deaths",
@@ -102,14 +105,15 @@
     "contested": false,
     "deltaNote": "unchanged since first reported Aug 3",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.michigan.gov/mdhhs/keep-mi-healthy/infectious-diseases/infectious-disease-outbreaks/"
   },
   {
     "id": "kpi-states-affected-outbreak",
     "label": "States in Multistate Outbreak — Final",
     "value": "21",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+1",
     "deltaDetail": {
@@ -120,7 +124,8 @@
     "deltaNote": "up from 20 states since Aug 27; final count as outbreak declared over Sept 11",
     "trend": "stable",
     "lastUpdated": "2026-12-19",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-states-surveillance-wide",
@@ -132,7 +137,8 @@
     "delta": "+1",
     "deltaNote": "from 48 states as of Aug 25; now 49 states plus DC",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-recall-distribution-states",

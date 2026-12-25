@@ -103,5 +103,5 @@ export function eventOgImageUrl(opts: {
   if (hasEventOgImage(opts.event.resolvedDate, opts.cutoff)) {
     return `${og}${opts.locale === 'es' ? 'es/' : ''}${opts.trackerSlug}/${eventToSlug(opts.event.resolvedDate, opts.event.id)}.png`;
   }
-  return `${og}${opts.trackerSlug}.png`;
+  return `${og}${opts.locale === 'es' ? 'es/' : ''}${opts.trackerSlug}.png`;
 }

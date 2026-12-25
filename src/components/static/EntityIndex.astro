@@ -103,12 +103,12 @@ const thresholds = { minFacts: ENTITY_PAGE_MIN_FACTS, minTrackers: ENTITY_PAGE_M
 </script>
 
 <style>
-  .entity-index { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; color: var(--text-primary); }
+  .entity-index { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; color: var(--text-primary); }
   .entity-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--size-control); color: var(--text-secondary); }
   .entity-crumbs a { color: var(--text-secondary); }
   .entity-other-locale { margin-left: auto; }
-  .entity-index h1 { margin: 16px 0 8px; font-family: var(--font-title); font-size: clamp(2.1rem, 7vw, 3rem); line-height: 1.06; }
-  .entity-index-intro, .entity-index-method { max-width: 60ch; margin: 0; font-size: 1rem; line-height: 1.55; color: var(--text-secondary); }
+  .entity-index h1 { margin: 16px 0 8px; font: var(--font-page); }
+  .entity-index-intro, .entity-index-method { max-width: var(--measure); margin: 0; font-size: 1rem; line-height: 1.55; color: var(--text-secondary); }
   .entity-index-method { margin-top: 32px; }
   .entity-filter { margin: 20px 0 0; }
   .entity-filter label { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--text-secondary); }

@@ -29,7 +29,8 @@ export function staleNote(edition: string, publish: string, words: StaleWords, n
   if (!days) return null;
   if (days > 1) return words.since.replace('{n}', String(days));
   const at = publishTime(publish, now);
-  return at ? words.soon.replace('{time}', at.toLocaleTimeString(lang === 'es' ? 'es-MX' : lang === 'pt' ? 'pt-BR' : lang === 'en' ? undefined : lang, { hour: 'numeric', minute: '2-digit' })) : words.late;
+  // "12:10 p.m." ends in its own full stop.
+  return at ? words.soon.replace('{time}', at.toLocaleTimeString(lang === 'es' ? 'es-MX' : lang === 'pt' ? 'pt-BR' : lang === 'en' ? undefined : lang, { hour: 'numeric', minute: '2-digit' })).replace(/\.\.$/, '.') : words.late;
 }
 
 export function installStaleNote(doc: Document, now: Date = new Date()): void {

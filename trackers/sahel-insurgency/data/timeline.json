@@ -247,7 +247,7 @@
         "year": "Jan 11, 2013",
         "title": "France Launches Operation Serval — Emergency Airstrikes Begin",
         "type": "military-op",
-        "detail": "President François Hollande authorizes Operation Serval within hours of Mali's request. French Mirage and Rafale jets begin immediate airstrikes across rebel-held territory from Gao to Léré, while ground troops are airlifted to Bamako. The operation ultimately deploys 4,500 troops, kills approximately 625 militants, and suffers only 7 French fatalities. It becomes France's most rapid decisive military action in Africa since independence.",
+        "detail": "President François Hollande authorizes Operation Serval within hours of Mali's request. French Mirage and Rafale jets begin immediate airstrikes across rebel-held territory from Gao to Léré, while ground troops are airlifted to Bamako. The operation ultimately deploys 4,500 troops and suffers only 7 French fatalities; by late March the Malian army puts the jihadists killed at about 600. It becomes France's most rapid decisive military action in Africa since independence.",
         "sources": [
           {
             "name": "Wikipedia — Operation Serval",
@@ -258,6 +258,11 @@
             "name": "French Ministry of Defence",
             "url": "https://www.defense.gouv.fr",
             "tier": 1
+          },
+          {
+            "name": "Malian army, via IOL (Mar 27, 2013)",
+            "tier": 3,
+            "url": "https://www.iol.co.za/news/africa/hundreds-of-rebels-killed-in-mali-1492878"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
@@ -886,6 +891,35 @@
         ]
       },
       {
+        "id": "burkina-three-attacks-may-2020",
+        "year": "May 29, 2020",
+        "title": "Three attacks in three days kill dozens of civilians in Burkina Faso",
+        "type": "terrorism",
+        "detail": "Gunmen attacked a convoy of traders in Loroum province on May 29, 2020 and killed at least 15 people. The next day others ambushed a humanitarian convoy near Barsalogho, and gunmen on motorcycles killed about 30 people at the livestock market of Kompienbiga, in the east.",
+        "sources": [
+          {
+            "name": "The New Humanitarian",
+            "tier": 3,
+            "url": "https://www.thenewhumanitarian.org/news/2020/06/01/Burkina-Faso-violence-jihadists",
+            "pole": "international"
+          },
+          {
+            "name": "TRT World",
+            "tier": 3,
+            "url": "https://www.trtworld.com/africa/gunmen-kill-at-least-30-in-burkina-faso-attack-36812",
+            "pole": "international"
+          },
+          {
+            "name": "The Tribune (India)",
+            "tier": 3,
+            "url": "https://www.tribuneindia.com/news/world/15-killed-as-extremists-attack-traders-in-burkina-faso-92402",
+            "pole": "international"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
+      },
+      {
         "id": "mali-coup-1-aug-2020",
         "year": "Aug 18, 2020",
         "title": "First Mali Coup — CNSP Ousts President IBK After Mass Protests",
@@ -912,6 +946,23 @@
             "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/2020_Malian_coup_d%27%C3%A9tat_-_Malian_Army_and_crowd_02.png/1280px-2020_Malian_coup_d%27%C3%A9tat_-_Malian_Army_and_crowd_02.png"
           }
         ]
+      },
+      {
+        "id": "niger-tillaberi-village-attack-apr-2021",
+        "year": "Apr 17, 2021",
+        "title": "Gunmen kill 19 civilians in a village in western Niger",
+        "type": "terrorism",
+        "detail": "Gunmen on motorcycles attacked a village in the Tillabéri region, near the border with Mali, and killed 19 civilians and wounded two.",
+        "sources": [
+          {
+            "name": "Al Jazeera",
+            "tier": 2,
+            "url": "https://www.aljazeera.com/news/2021/4/18/nineteen-civilians-killed-in-new-west-niger-attack",
+            "pole": "middle_eastern"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
       },
       {
         "id": "mali-coup-2-may-2021",
@@ -1349,7 +1400,7 @@
         "year": "Dec 31, 2023",
         "title": "MINUSMA Closes — Deadliest UN Peacekeeping Mission in History Ends",
         "type": "humanitarian",
-        "detail": "MINUSMA's final flag is lowered in Bamako on December 31, 2023, ending the UN mission 10.5 years after its founding. Total deaths: 304 (175 malicious act) — the deadliest UN mission ever. Annual cost: $1.2 billion — the most expensive. Its departure leaves a security vacuum that JNIM rapidly exploits to expand control across central and northern Mali.",
+        "detail": "MINUSMA's final flag is lowered in Bamako on December 31, 2023, ending the UN mission 10.5 years after its founding. Total deaths: 311, more than half of them in attacks — the deadliest UN mission ever. Annual cost: $1.2 billion — the most expensive. Its departure leaves a security vacuum that JNIM rapidly exploits to expand control across central and northern Mali.",
         "sources": [
           {
             "name": "UN Peacekeeping",
@@ -1360,6 +1411,11 @@
             "name": "Al Jazeera",
             "url": "https://www.aljazeera.com/news/2023/12/11/un-peacekeeping-mission-in-mali-officially-ends-after-10-years",
             "tier": 2
+          },
+          {
+            "name": "UN Peacekeeping (Dec 31, 2023)",
+            "tier": 1,
+            "url": "https://peacekeeping.un.org/sites/default/files/stats_by_mission_appointment_type_3_94_december_2023.pdf"
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z",
@@ -1454,6 +1510,23 @@
         ]
       },
       {
+        "id": "jnim-goubre-camp-massacre-may-2024",
+        "year": "May 22, 2024",
+        "title": "JNIM kills 80 at a camp for displaced people in Goubré, Burkina Faso",
+        "type": "terrorism",
+        "detail": "JNIM fighters attacked a camp for displaced people in Goubré and killed at least 80 people, 72 of them civilians, Human Rights Watch found. The camp housed people who had already fled the war.",
+        "sources": [
+          {
+            "name": "Human Rights Watch",
+            "tier": 3,
+            "url": "https://www.hrw.org/news/2024/09/18/burkina-faso-islamist-armed-groups-terrorize-civilians",
+            "pole": "international"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
+      },
+      {
         "id": "ces-confederation-july-2024",
         "year": "Jul 6, 2024",
         "title": "Confederation of Sahel States Formally Established",
@@ -1536,6 +1609,63 @@
             "thumbnail": "https://acleddata.com/sites/default/files/styles/og_image/public/csv_featured_images/Screenshot-2024-01-17-at-16.09.09.png?itok=MHg7N_s7"
           }
         ]
+      },
+      {
+        "id": "jnim-djibo-diapaga-may-2025",
+        "year": "May 11, 2025",
+        "title": "JNIM overruns Djibo and then Diapaga in Burkina Faso; more than 100 dead",
+        "type": "terrorism",
+        "detail": "JNIM fighters attacked the northern town of Djibo and several army positions on May 11, 2025; an aid worker and residents told AP that more than 100 people were killed, most of them soldiers. Two days later the group took the eastern town of Diapaga.",
+        "sources": [
+          {
+            "name": "AP via NBC News",
+            "tier": 2,
+            "url": "https://www.nbcnews.com/world/africa/more-100-killed-jihadi-attack-northern-burkina-faso-rcna206402",
+            "pole": "western"
+          },
+          {
+            "name": "Zagazola Makama",
+            "tier": 3,
+            "url": "https://zagazola.org/index.php/breaking-news/fall-of-diapaga-togo-faces-new-security-threat-as-jihadists-seize-strategic-town-in-burkina-faso",
+            "pole": "international"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
+      },
+      {
+        "id": "diafarabe-executions-may-2025",
+        "year": "May 12, 2025",
+        "title": "Malian soldiers accused of executing at least 22 Fulani men in Diafarabé",
+        "type": "human-rights",
+        "detail": "Soldiers and allied Dozo militiamen arrested the men at the cattle market of Diafarabé on May 12, 2025; at least 22 of them were later found dead. Human Rights Watch asked for an independent investigation.",
+        "sources": [
+          {
+            "name": "Human Rights Watch",
+            "tier": 3,
+            "url": "https://www.hrw.org/news/2025/05/20/mali-22-men-found-dead-after-arrest-soldiers",
+            "pole": "international"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
+      },
+      {
+        "id": "mali-parties-dissolved-may-2025",
+        "year": "May 13, 2025",
+        "title": "Mali’s junta dissolves all political parties",
+        "type": "political",
+        "detail": "The military government dissolved every political party and banned their activities, days after opposition figures were seized.",
+        "sources": [
+          {
+            "name": "Al Jazeera",
+            "tier": 2,
+            "url": "https://www.aljazeera.com/news/2025/5/13/mali-dissolves-all-political-parties-after-opposition-figures-arrested",
+            "pole": "middle_eastern"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
       },
       {
         "id": "boulkessi-attack-june-2025",
@@ -1632,6 +1762,23 @@
           }
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
+      },
+      {
+        "id": "niger-tillaberi-militia-ambush-feb-2026",
+        "year": "Feb 26, 2026",
+        "title": "Ambushes kill 25 members of a militia in western Niger",
+        "type": "terrorism",
+        "detail": "Jihadists attacked members of a self-defence militia in several villages near the border with Mali and killed 25 of them, local sources told AFP.",
+        "sources": [
+          {
+            "name": "AFP via Arab News",
+            "tier": 2,
+            "url": "https://www.arabnews.pk/world/locals-in-niger-say-terrorists-killed-25-near-mali-2634708",
+            "pole": "international"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
       },
       {
         "id": "niger-army-mutiny-base101-aug29-2026",

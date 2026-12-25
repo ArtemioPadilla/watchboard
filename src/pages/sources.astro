@@ -5,14 +5,23 @@
  * this page cannot drift from the code (plan E5.H4).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { LIVE_LAYERS } from '../lib/live-layers';
+import { PUBLIC_LIVE_LAYERS } from '../lib/live-layers';
 import { STATIC_LAYERS } from '../lib/geo-layer-schema';
+import { loadAllTrackers } from '../lib/tracker-registry';
+import { t, type TranslationKey } from '../i18n/translations';
 import { countryFreshnessRows } from '../lib/radio-freshness';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const now = new Date();
+const layerName = (label: string) => (label.startsWith('layers.') ? t(label as TranslationKey, 'en') : label);
+const names = new Map(loadAllTrackers().map((x) => [x.slug, x.shortName]));
+const BASE_MAPS = [
+  { name: 'The map of a topic', source: 'Esri, with OpenStreetMap data', url: 'https://www.esri.com/en-us/legal/copyright-trademarks', license: '© Esri; © OpenStreetMap contributors (ODbL)' },
+  { name: 'The small maps in cards and pages', source: 'Natural Earth', url: 'https://www.naturalearthdata.com/about/terms-of-use/', license: 'Public domain' },
+  { name: 'The globe at night', source: 'Solar System Scope', url: 'https://www.solarsystemscope.com/textures/', license: 'CC BY 4.0' },
+];
 const staticRows = STATIC_LAYERS.map((l) => {
   const p = resolve('public/geo/layers', `${l.id}.geojson`);
   let prov: any = null;
@@ -21,41 +30,51 @@ const staticRows = STATIC_LAYERS.map((l) => {
 });
 const fmtTtl = (ms: number) => ms >= 3_600_000 ? `${Math.round(ms / 3_600_000)} h` : `${Math.round(ms / 60_000)} min`;
 ---
-<BaseLayout title="Data sources — Watchboard" description="Every live feed and static layer Watchboard draws, with cadence, license and attribution.">
-  <main id="main-content" class="sources-page">
+<BaseLayout title="Data sources" description="The maps, live feeds and layers Watchboard draws: who provides each one, how fresh it is and under which licence.">
+  <main id="main-content" class="reading-page sources-page">
     <h1>Data sources</h1>
-    <p class="sources-intro">Every external layer the globe and the maps can draw. Feeds are fetched in the browser through a shared cache (stale data is kept and labelled when a source fails); snapshots and static layers ship with the site and show their capture date.</p>
+    <p class="reading-lead">Who provides the maps and the layers drawn over them, how fresh each one is and under which licence. The sources of each story are on its own page.</p>
+    <p>Your browser asks these services directly. When one stops answering, the map keeps what it last had and says so. What we made ourselves has the same terms as <a href={`${basePath}api/#terms`}>the rest of our data</a>, and the photos have <a href={`${basePath}methodology/#photos`}>theirs</a>.</p>
 
-    <h2>Live feeds and snapshots</h2>
+    <h2>Base maps</h2>
     <div class="sources-table-wrap">
       <table class="sources-table">
-        <thead><tr><th>Layer</th><th>Kind</th><th>Source</th><th>Cadence / date</th><th>License</th><th>Scope</th></tr></thead>
+        <thead><tr><th>Map</th><th>Source</th><th>License</th></tr></thead>
         <tbody>
-          {LIVE_LAYERS.map((l) => (
+          {BASE_MAPS.map((m) => <tr><td>{m.name}</td><td><a href={m.url} rel="noopener noreferrer" target="_blank">{m.source}</a></td><td>{m.license}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Live and dated layers</h2>
+    <div class="sources-table-wrap">
+      <table class="sources-table">
+        <thead><tr><th>Layer</th><th>Source</th><th>How fresh</th><th>License</th><th>Where</th></tr></thead>
+        <tbody>
+          {PUBLIC_LIVE_LAYERS.map((l) => (
             <tr>
-              <td><code>{l.id}</code></td>
-              <td>{l.kind === 'feed' ? (l.transport === 'websocket' ? 'feed (push)' : 'feed') : 'snapshot'}</td>
+              <td>{layerName(l.label)}</td>
               <td>{l.attribution.url ? <a href={l.attribution.url} rel="noopener noreferrer" target="_blank">{l.attribution.source}</a> : l.attribution.source}</td>
-              <td>{l.kind === 'feed' ? `TTL ${fmtTtl(l.ttlMs)}` : `captured ${l.snapshotDate}`}</td>
-              <td>{l.attribution.license}{l.requiresKey ? ' · user key' : ''}</td>
-              <td>{l.scope.length ? l.scope.join(', ') : 'all trackers'}</td>
+              <td>{l.kind === 'feed' ? (l.transport === 'websocket' ? 'live' : `asked again every ${fmtTtl(l.ttlMs)}`) : `as it was on ${l.snapshotDate}`}</td>
+              <td>{l.attribution.license}{l.requiresKey ? ' (with your own key)' : ''}</td>
+              <td>{l.scope.length ? l.scope.map((slug) => names.get(slug) ?? slug).join(', ') : 'every map that offers it'}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
 
-    <h2>Static GeoJSON layers</h2>
+    <h2>Fixed layers</h2>
     <div class="sources-table-wrap">
       <table class="sources-table">
-        <thead><tr><th>Layer</th><th>Source</th><th>Retrieved</th><th>Features</th><th>License</th></tr></thead>
+        <thead><tr><th>Layer</th><th>Source</th><th>Taken on</th><th>Items</th><th>License</th></tr></thead>
         <tbody>
           {staticRows.map((l) => (
             <tr>
-              <td><code>{l.id}</code> <a href={`${basePath}geo/layers/${l.id}.geojson`}>geojson</a></td>
+              <td>{layerName(l.label)} (<a href={`${basePath}geo/layers/${l.id}.geojson`}>file</a>)</td>
               <td>{l.prov ? <a href={l.prov.url} rel="noopener noreferrer" target="_blank">{l.prov.source}</a> : '—'}</td>
-              <td>{l.prov ? l.prov.retrievedAt.slice(0, 10) : 'not generated'}</td>
-              <td>{l.prov ? l.prov.featureCount : '—'}</td>
+              <td>{l.prov ? l.prov.retrievedAt.slice(0, 10) : '—'}</td>
+              <td>{l.prov ? l.prov.featureCount.toLocaleString('en-US') : '—'}</td>
               <td>{l.prov ? l.prov.license : '—'}</td>
             </tr>
           ))}
@@ -65,7 +84,7 @@ const fmtTtl = (ms: number) => ms >= 3_600_000 ? `${Math.round(ms / 3_600_000)} 
 
     {staticRows.filter((l) => l.countryRows.length > 0).map((l) => (
       <div class="sources-table-wrap">
-        <h3 class="sources-subhead"><code>{l.id}</code> — per-country freshness</h3>
+        <h3 class="sources-subhead">{layerName(l.label)}, country by country</h3>
         <table class="sources-table sources-country-table">
           <thead><tr><th>Country</th><th>Towers</th><th>Last fetched</th><th>Status</th></tr></thead>
           <tbody>
@@ -87,20 +106,14 @@ const fmtTtl = (ms: number) => ms >= 3_600_000 ? `${Math.round(ms / 3_600_000)} 
     ))}
 
     <p class="sources-note">Map points are checked against place names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>
-    <p class="sources-note">Attribution notices are shown on the layer toggles. License records live in <code>docs/licenses/</code>. Regenerate static layers with <code>npx tsx scripts/geo/refresh-layers.ts</code>.</p>
   </main>
 </BaseLayout>
 
 <style>
-  .sources-page h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.75rem; }
-  .sources-page h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2rem 0 0.5rem; }
-  .sources-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); }
-  .sources-intro, .sources-note { color: var(--text-muted); font-size: 1rem; }
   .sources-table-wrap { overflow-x: auto; margin: 0.5rem 0 2rem; }
-  .sources-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+  .sources-table { width: 100%; border-collapse: collapse; font-size: var(--size-control); }
   .sources-table th, .sources-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
   .sources-table th { color: var(--text-secondary); font-weight: 500; }
-  .sources-table a { color: var(--accent-blue); text-decoration: none; }
   .sources-subhead { font-size: 0.95rem; color: var(--text-secondary); margin: 0 0 0.5rem; }
   .sources-country-table .freshness-indicator { display: inline-block; padding: 0; border: 0; }
 </style>

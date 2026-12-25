@@ -1,4 +1,5 @@
 ---
+import TierPill from '../components/static/TierPill.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { MCP_CLONE, MCP_TOOLS, SKILL_INSTALL } from '../lib/api-docs';
 
@@ -6,21 +7,21 @@ const base = import.meta.env.BASE_URL;
 const basePath = base.endsWith('/') ? base : `${base}/`;
 ---
 <BaseLayout
-  title="AI Agent Skill — Watchboard"
-  description="Install the Watchboard skill for Claude and other AI agents. Ask your AI assistant for the events, figures and sources of every topic.">
+  title="Watchboard for AI agents"
+  description="Ask Watchboard's topics, events, figures and sources from Claude or any other AI agent: a skill, an MCP server and a JSON API.">
   <main id="main-content">
   <div class="skill-page">
 
     <article class="skill-content">
-      <h1>Watchboard for AI Agents</h1>
+      <h1>Watchboard for AI agents</h1>
       <p class="skill-lead">
-        An AI assistant can read Watchboard in three ways: a skill, an MCP server and a public JSON API. All three give the events, figures, sources and disputed questions that the site shows.
+        An assistant can read Watchboard's topics, events, figures and sources in three ways: a skill, an MCP server and a public JSON API. Keep the AI label when you repeat a text; <a href={`${basePath}api/#terms`}>republishing needs permission</a>.
       </p>
 
       <section>
-        <h2>Claude Skill</h2>
+        <h2>Claude skill</h2>
         <p>
-          The Watchboard skill teaches Claude how to query trackers, interpret KPIs, and surface contested claims. Install it once and Claude will automatically use it whenever you ask about topics covered by Watchboard.
+          The Watchboard skill teaches Claude which files hold each topic, how to date a figure and how to say what is disputed. Install it once and Claude will automatically use it when you ask about a topic we follow.
         </p>
         <div class="install-block">
           <div class="install-option">
@@ -35,14 +36,14 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
           <div class="example-item">"What's the latest on the Iran conflict?"</div>
           <div class="example-item">"Give me the casualty figures for Ukraine"</div>
           <div class="example-item">"What's breaking on Watchboard right now?"</div>
-          <div class="example-item">"Summarize the Gaza tracker"</div>
-          <div class="example-item">"Show me KPIs for the Sinaloa fragmentation tracker"</div>
-          <div class="example-item">"Search for ceasefire events across all trackers"</div>
+          <div class="example-item">"Summarize the war in Gaza"</div>
+          <div class="example-item">"What are the latest figures for Sinaloa?"</div>
+          <div class="example-item">"Search for ceasefires in every topic"</div>
         </div>
       </section>
 
       <section>
-        <h2>MCP Server</h2>
+        <h2>MCP server</h2>
         <p>
           The Model Context Protocol server gives Claude Desktop, Cursor and any MCP client these tools. It answers from a clone of the repository: <code>git pull</code> brings the news.
         </p>
@@ -83,7 +84,7 @@ cd watchboard/mcp && npm ci`}</code></pre>
       <section>
         <h2>JSON API</h2>
         <p>
-          Direct access with no authentication, no rate limits, and full CORS support. Static files served from CDN — safe to call from any environment.
+          Static files, with no key and CORS open to any site.
         </p>
         <div class="api-table-wrap">
           <table class="api-table">
@@ -91,7 +92,7 @@ cd watchboard/mcp && npm ci`}</code></pre>
               <tr><th>Endpoint</th><th>Returns</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>/api/v1/trackers.json</code></td><td>All trackers with metadata</td></tr>
+              <tr><td><code>/api/v1/trackers.json</code></td><td>All topics with metadata</td></tr>
               <tr><td><code>/api/v1/trackers/{"{slug}"}.json</code></td><td>Full tracker: KPIs, events, digest</td></tr>
               <tr><td><code>/api/v1/breaking.json</code></td><td>Active breaking news</td></tr>
               <tr><td><code>/api/v1/kpis/{"{slug}"}.json</code></td><td>KPIs only (lightweight)</td></tr>
@@ -105,59 +106,43 @@ cd watchboard/mcp && npm ci`}</code></pre>
       </section>
 
       <section>
-        <h2>Data Quality</h2>
-        <p>Every source has a tier. An event below the sourcing bar carries <code>status: "unverified"</code>, a figure its sources dispute carries <code>contested: true</code>, and each figure has the day it was last checked.</p>
+        <h2>What each source is worth</h2>
+        <p>Every source carries a tier from a fixed table. A serious event without a tier 1 or 2 source, or two independent ones of tier 3, is marked "Unverified". <a href={`${basePath}methodology/#tiers`}>The whole rule</a>.</p>
         <div class="tier-grid">
           <div class="tier-item">
-            <span class="tier-badge tier-1">Tier 1</span>
-            <span>Official — Pentagon, UN, IAEA, government statements</span>
+            <TierPill tier={1} locale="en" />
+            <span>Official: governments, courts, central banks and the UN speaking for themselves</span>
           </div>
           <div class="tier-item">
-            <span class="tier-badge tier-2">Tier 2</span>
-            <span>Major outlets — Reuters, AP, BBC, Al Jazeera, AFP</span>
+            <TierPill tier={2} locale="en" />
+            <span>Major outlets: Reuters, AP, BBC, Al Jazeera, AFP</span>
           </div>
           <div class="tier-item">
-            <span class="tier-badge tier-3">Tier 3</span>
-            <span>Institutional — think tanks, NGOs, academic sources</span>
+            <TierPill tier={3} locale="en" />
+            <span>Another outlet or institution: news sites the table does not list, think tanks, NGOs, universities</span>
           </div>
           <div class="tier-item">
-            <span class="tier-badge tier-4">Tier 4</span>
-            <span>Unverified — social media, anonymous, Telegram</span>
+            <TierPill tier={4} locale="en" />
+            <span>Unverified: social media, aggregators, anonymous posts</span>
           </div>
         </div>
       </section>
     </article>
 
-    <div class="skill-cta">
-      <a class="skill-back wb-pill" href={`${basePath}`}>&larr; Back to Watchboard</a>
-    </div>
 
-    <footer class="platform-footer">
-      <a href={`${basePath}api/`}>API</a>
-      <span>&middot;</span>
-      <a href={`${basePath}skill/`}>Skill</a>
-      <span>&middot;</span>
-      <a href={`${basePath}about/`}>About</a>
-      <span>&middot;</span>
-      <a href={`${basePath}metrics/`}>Status</a>
-      <span>&middot;</span>
-      <a href={`${basePath}rss.xml`}>RSS</a>
-      <span>&middot;</span>
-      <a href="https://github.com/ArtemioPadilla/watchboard" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </footer>
   </div>
   </main>
 </BaseLayout>
 
 <style>
   .skill-page {
-    max-width: 760px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
+    padding: var(--page-top) var(--page-pad) 4rem;
   }
 
 
-  .skill-content h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); color: var(--text-primary); margin: 0 0 1rem; }
+  .skill-content h1 { font: var(--font-page); color: var(--text-primary); margin: 0 0 1rem; }
 
   .skill-lead {
     font-family: var(--font-text);
@@ -174,7 +159,7 @@ cd watchboard/mcp && npm ci`}</code></pre>
   }
   section:last-of-type { border-bottom: none; }
 
-  h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 0 0 0.75rem; }
+  h2 { font: var(--font-section); margin: 0 0 0.75rem; }
 
   h3 {
     font-family: var(--font-text);
@@ -192,7 +177,7 @@ cd watchboard/mcp && npm ci`}</code></pre>
     margin: 0 0 1rem;
   }
 
-  a { color: var(--accent-blue); text-decoration: none; }
+  a { color: var(--accent-blue); text-underline-offset: 3px; }
   a:hover { text-decoration: underline; }
 
   pre {
@@ -200,7 +185,8 @@ cd watchboard/mcp && npm ci`}</code></pre>
     border: 1px solid var(--border);
     border-radius: var(--radius-panel);
     padding: 0.75rem 1rem;
-    overflow-x: auto;
+    white-space: pre-wrap;
+      overflow-wrap: anywhere;
     margin: 0.5rem 0;
   }
   pre code {
@@ -327,17 +313,6 @@ cd watchboard/mcp && npm ci`}</code></pre>
     font-size: 0.95rem;
     color: var(--text-muted);
   }
-  .tier-badge {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.2em 0.5em;
-    border-radius: var(--radius-panel);
-    white-space: nowrap;
-  }
-  .tier-1 { color: var(--tier-1); }
-  .tier-2 { color: var(--tier-2); }
-  .tier-3 { color: var(--tier-3); }
-  .tier-4 { color: var(--tier-4); }
 
   /* CTA / footer */
   .skill-cta {
@@ -346,27 +321,8 @@ cd watchboard/mcp && npm ci`}</code></pre>
     border-top: 1px solid var(--border);
   }
 
-  .platform-footer {
-    margin-top: 3rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .platform-footer a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .platform-footer a:hover { color: var(--accent-blue); }
 
   @media (max-width: 640px) {
-    .skill-page { padding: 1.5rem 1rem 3rem; }
     .example-grid { grid-template-columns: 1fr; }
     .tool-item { flex-direction: column; gap: 0.2rem; }
   }

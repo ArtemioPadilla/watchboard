@@ -13,16 +13,17 @@
   {
     "id": "kpi-peak-displaced",
     "label": "Peak Displacement (Dec 2025)",
-    "value": "644,589",
+    "value": "649,163",
     "color": "amber",
-    "source": "Cambodia National Committee for Disaster Management (NCDM)",
+    "source": "NCDM via UN Humanitarian Response Forum (Dec 27, 2025)",
     "contested": true,
-    "contestNote": "NCDM's official peak (Dec 25-27, 2025) is higher than earlier Reuters/AP aggregated estimates of 500,000+; roughly 85% of the peak total had returned home by the time of the July 2026 World Vision situation report.",
+    "contestNote": "Cambodia’s official count for Dec 27, 2025, as reported by the UN; two days earlier it was 644,589. About 85% had gone home by July 2026, according to World Vision.",
     "delta": "20,923 still unable to return as of Jul 8, 2026",
     "deltaNote": "Gradual decline since the Dec 27, 2025 ceasefire",
     "trend": "down",
-    "lastUpdated": "2026-09-19T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://cambodia.un.org/sites/default/files/2026-01/13th-HRF%20Situation%20Report%202%20Jan%202026%20Fianl_0.pdf"
   },
   {
     "id": "kpi-still-displaced",
@@ -77,20 +78,22 @@
       "value": 0,
       "direction": "flat",
       "period": "since Sep 2026"
-    }
+    },
+    "sourceUrl": "https://khaosodenglish.com/news/2026/12/02/thai-military-tests-automated-system-for-cambodia-border-fence"
   },
   {
     "id": "kpi-bilateral-trade",
     "label": "2024 Bilateral Trade Value",
-    "value": "366.7B baht (~$10B)",
+    "value": "367.2B baht (~$10B)",
     "color": "amber",
-    "source": "ITD Thailand",
+    "source": "The Nation (Thailand)",
     "contested": false,
     "delta": "Land trade down from $1.9B to $0.9B, Q2 to Q4 2025",
     "deltaNote": "Border closures during escalations",
     "trend": "down",
-    "lastUpdated": "2026-08-20T12:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.nationthailand.com/business/economy/40054070"
   },
   {
     "id": "kpi-us-tariff-rate",

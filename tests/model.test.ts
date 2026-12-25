@@ -13,8 +13,8 @@ describe('resolveClaudeModel', () => {
   it('defaults to the model the workflows resolve to', () => {
     // The point of this module: scripts and workflows agree by default
     // instead of by coincidence. Verified against the nightly run of
-    // 2026-10-14, which resolved the action default to claude-sonnet-5-5.
-    expect(DEFAULT_CLAUDE_MODEL).toBe('claude-sonnet-5-5');
+    // 2026-10-14, which resolved the action default to claude-sonnet-5-5; the owner moved it to 5.6 on 2026-12-25.
+    expect(DEFAULT_CLAUDE_MODEL).toBe('claude-sonnet-5-6');
   });
 
   it('honours CLAUDE_MODEL', () => {

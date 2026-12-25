@@ -4,7 +4,7 @@
     "label": "Daily Oil Production (actual)",
     "value": "9.30M bbl/day (Nov, told to OPEC)",
     "color": "amber",
-    "source": "BNN Bloomberg, Dec 14, 2026 (Saudi direct communication to OPEC)",
+    "source": "Saudi figure reported to OPEC, via Khaleej Times, Dec 2026",
     "contested": true,
     "contestNote": "OPEC's secondary sources put November output at 9.502M bbl/day; Bloomberg's survey estimated about 9.22M.",
     "delta": "Saudi Arabia told OPEC it pumped 9.30M bbl/day in November, down from 10.56M in October.",
@@ -14,7 +14,8 @@
       "value": -1260,
       "direction": "down",
       "period": "since Oct (thousand bbl/day)"
-    }
+    },
+    "sourceUrl": "https://www.khaleejtimes.com/business/saudi-arabia-cuts-oil-production-sharply-in-november-2"
   },
   {
     "id": "gdp-2025",
@@ -33,12 +34,13 @@
     "label": "Saudi Aramco Market Cap",
     "value": "$1.7 trillion",
     "color": "amber",
-    "source": "multiples.vc (Dec 23, 2026); Q1 net income $33.6B (+26% YoY)",
+    "source": "CompaniesMarketCap, Dec 2026 ($1.694 trillion)",
     "contested": false,
     "delta": "Q1 2026 profit +26% YoY to $33.6B as higher oil prices offset volume shortfall",
     "trend": "down",
     "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value": -0.06, "direction": "down", "period": "since Apr 2026 (trillion USD)"}
+    "deltaDetail": {"value": -0.06, "direction": "down", "period": "since Apr 2026 (trillion USD)"},
+    "sourceUrl": "https://companiesmarketcap.com/saudi-aramco/marketcap/"
   },
   {
     "id": "population-2026",
@@ -57,11 +59,12 @@
     "label": "Yemen War Total Deaths (est.)",
     "value": "377,000+",
     "color": "red",
-    "source": "UN Development Programme / UN News, Dec 2021",
+    "source": "UN Development Programme projection for end-2021, via Al Jazeera, Nov 23, 2021",
     "contested": true,
     "contestNote": "~60% attributed to indirect causes (famine, disease, lack of healthcare); Saudi-led coalition disputes indirect-cause methodology. ACLED's narrower direct-violence tally separately recorded 70,000+ direct fatalities. Figure pre-dates the 2026 escalation.",
     "lastUpdated": "2026-12-22",
-    "trend": "up"
+    "trend": "up",
+    "sourceUrl": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now"
   },
   {
     "id": "non-oil-gdp-share",
@@ -74,28 +77,31 @@
     "delta": "Record share; oil activity fell sharply in 2026",
     "trend": "up",
     "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value": 2.7, "direction": "up", "period": "since 55% (2024 report)"}
+    "deltaDetail": {"value": 2.7, "direction": "up", "period": "since 55% (2024 report)"},
+    "sourceUrl": "https://arabnews.com/business/saudi-arabias-non-oil-economy-accounts-for-record-58-of-gdp-3017246"
   },
   {
     "id": "proven-oil-reserves",
     "label": "Proven Oil Reserves",
     "value": "267 billion barrels",
     "color": "amber",
-    "source": "OPEC ASB 2026 (end-2025), reported by Zawya/OAPEC",
+    "source": "OPEC Annual Statistical Bulletin 2026, via Oil & Gas Journal (end-2025)",
     "contested": true,
     "contestNote": "Reserve figures have remained almost unchanged since 1990 despite decades of production; independent analysts question methodology of Saudi Aramco's reserve audits.",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://www.ogj.com/general-interest/economics-markets/article/55418481/ogj-survey-reveals-an-increase-in-global-oil-and-gas-reserves"
   },
   {
     "id": "military-budget",
-    "label": "Defense Expenditure (2024)",
-    "value": "$80.3 billion",
+    "label": "Defense Expenditure (2025)",
+    "value": "$83.2 billion",
     "color": "red",
-    "source": "SIPRI Yearbook 2025",
+    "source": "SIPRI (Apr 2026, 2025 data)",
     "contested": false,
-    "delta": "Largest in Middle East; 7th globally",
-    "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "delta": "Eighth largest in the world",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf"
   },
   {
     "id": "q1-2026-budget-deficit",
@@ -119,6 +125,7 @@
     "delta": "Contraction projected after 4.6% growth in 2025, due to Hormuz closure and the Middle East conflict",
     "trend": "down",
     "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value": -6.4, "direction": "down", "period": "since Apr 2026 WEO (3.1%)"}
+    "deltaDetail": {"value": -6.4, "direction": "down", "period": "since Apr 2026 WEO (3.1%)"},
+    "sourceUrl": "https://www.arabnews.pk/business/saudi-arabia-to-outpace-global-growth-with-79-expansion-in-2027-imf-3003994"
   }
 ]

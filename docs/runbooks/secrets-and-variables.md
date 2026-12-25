@@ -215,6 +215,17 @@ npx wrangler secret put CRON_SECRET
 curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://push.watchboard.dev/cron
 ```
 
+### Readers' reports (`/report/`, `/es/reportar/`)
+
+`POST push.watchboard.dev/report` keeps each report in KV for 30 days at most
+(`report:new:*`). The `delivery` job of `credential-canary.yml` collects them every 3 h
+with `ALERTS_SECRET` (`scripts/ci/forward-reports.ts`), sends each one to the private ops
+chat and deletes it. To get them at once, set two **Worker** secrets, optional:
+`npx wrangler secret put TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID`; then nothing is
+stored. With neither these nor `ALERTS_SECRET` the form says it cannot take the report.
+`/.well-known/security.txt` also names GitHub's private advisories, which have to be on:
+repository Settings, Security, "Private vulnerability reporting".
+
 ### `ALERTS_SECRET` — live alerts without a redeploy (P-08)
 
 The `alerts.json` the light scan writes every 15 min (to `state/light-scan`
@@ -353,7 +364,7 @@ one prints empty. Read that way — a snapshot of each run, not of today:
 | `NEWSLETTER_FROM`, `NEWSLETTER_SEND_MODE` | empty | newsletter 49479871576, 2026-12-15 |
 
 No log shows the other six. `CLAUDE_MODEL` is expanded inside `claude_args`,
-where `--model claude-sonnet-5-5` reads the same whether it is the default or
+where `--model claude-sonnet-5-6` reads the same whether it is the default or
 the variable; `DECIDER_PREFILTER` and `ENABLE_FRESHNESS_CHECK` are read only
 in `if:` expressions; `KPI_REFRESH_ADAPTIVE`, `NIGHTLY_MAX_TRACKERS` and
 `PULSE_MAX_PER_NIGHT` reached their workflows on 2026-12-19, after the runs
@@ -369,7 +380,7 @@ features look broken when they are simply switched off.
 | `X_AUTO_MODE` | **X posts only what a human approved in `/social/`** | `rules` once the preview reads well: X posts the rules judge's approvals itself — digest, data_viz, contested, cross_tracker, never breaking; English, text only, no repeats; ≤ 3 a day, 3 h apart; within budget. See "X" below | post-social-queue |
 | `X_ALLOW_AUTO_APPROVED` | — | **retired, delete it.** Ignored (with a warning) since `X_AUTO_MODE` replaced it | — |
 | `DECIDER_PREFILTER` | the heavy scan's decision-model prefilter runs whenever there are ≥ 3 candidates; its own gate (`src/lib/decider-gate.ts`) decides whether it may drop anything (closed = it only lists what it would drop) | `off` skips the prefilter steps entirely (kill switch; any other value = on). Read in `hourly-scan.yml` ("Count candidates for the decision model") | hourly-scan |
-| `CLAUDE_MODEL` | `claude-sonnet-5-5` (`DEFAULT_CLAUDE_MODEL` in `scripts/lib/model.ts`, which a test holds every workflow to) | nothing, normally. Set it to move every agent to another model without a commit: all 12 workflows with a `claude-code-action` step pass `--model ${{ vars.CLAUDE_MODEL \|\| '<default>' }}` (the nightly's "Generate social queue via Claude" step is the one that does not yet, `MODEL_PENDING` in `tests/ci/agent-workflows.test.ts`) | batch-init-trackers, credential-canary, hourly-scan, init-tracker, kpi-refresh, seed-tracker, self-heal, self-review, tracker-lifecycle, translate-data, update-data, video-formats |
+| `CLAUDE_MODEL` | `claude-sonnet-5-6` (`DEFAULT_CLAUDE_MODEL` in `scripts/lib/model.ts`, which a test holds every workflow to) | nothing, normally. Set it to move every agent to another model without a commit: all 12 workflows with a `claude-code-action` step pass `--model ${{ vars.CLAUDE_MODEL \|\| '<default>' }}` (the nightly's "Generate social queue via Claude" step is the one that does not yet, `MODEL_PENDING` in `tests/ci/agent-workflows.test.ts`) | batch-init-trackers, credential-canary, hourly-scan, init-tracker, kpi-refresh, seed-tracker, self-heal, self-review, tracker-lifecycle, translate-data, update-data, video-formats |
 | `PULSE_MAX_PER_NIGHT` | **8**: the activity pulse pulls at most 8 trackers a night forward of their cadence (`scripts/self-heal/pulse.ts`; the quota guard still applies to them) | an integer 0–50. `0` turns the pulls off (cadences still adapt and prompts still get the headlines); anything else that is not an integer falls back to 8 with a `::warning::` | update-data |
 | `NIGHTLY_MAX_TRACKERS` | **45**: the nightly takes at most 45 trackers by cadence (whole intervals overdue first, then the busiest in 7 days, then the longest since a nightly, `scripts/lib/nightly-order.ts`; the rest stay due for the next night). The pulse's pulls come on top | a positive integer; anything else falls back to 45 | update-data |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |

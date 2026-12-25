@@ -4,25 +4,27 @@
     "label": "Years of Recorded Civilization",
     "value": "~5,100",
     "color": "amber",
-    "source": "UNESCO / British Museum Egyptology",
+    "source": "Egyptian Ministry of Tourism and Antiquities (unification c. 3100 BC)",
     "contested": false,
     "delta": "Continuous since ~3100 BCE",
     "deltaNote": "From Narmer's unification to present day",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://egymonuments.gov.eg/en/historical-periods/early-dynastic-period"
   },
   {
     "id": "pharaonic-dynasties",
     "label": "Pharaonic Dynasties (Manetho count)",
     "value": "30",
     "color": "amber",
-    "source": "Manetho / Egyptology consensus (Shaw, 2000)",
+    "source": "Egyptian Ministry of Tourism and Antiquities",
     "contested": true,
     "contestNote": "Some scholars count 31 dynasties including Macedonian; others merge or split reigns differently",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://egymonuments.gov.eg/en/historical-periods/early-dynastic-period"
   },
   {
     "id": "population-2024",
@@ -42,14 +44,15 @@
     "color": "amber",
     "source": "Suez Canal Authority chairman Osama Rabie via Zawya, Dec 2026",
     "contested": false,
-    "delta": "November 2026 revenue rose 105% YoY from $380M, on 1,550 transits (+33.6%) and 94.4M net tons (+95%). Evergreen resumed transits Nov 8 and ONE on Nov 15. October revenue was $724M. Full-year FY2025/26 revenue was $4.67B (+23.3%).",
+    "delta": "November 2026 revenue rose 105% YoY from $380M, on 1,550 transits (+33.6%). October revenue was $724M.",
     "deltaDetail": {
       "value": 105,
       "direction": "up",
       "period": "Nov 2026 vs Nov 2025 (%)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-11"
+    "lastUpdated": "2026-12-11",
+    "sourceUrl": "https://www.zawya.com/en/business/transport-logistics/suez-canal-revenues-surge-105-yoy-in-november-2026-2750382"
   },
   {
     "id": "suez-canal-economic-zone",
@@ -81,19 +84,16 @@
   },
   {
     "id": "inflation-rate",
-    "label": "Annual Inflation Rate (October 2026)",
-    "value": "12.0%",
+    "label": "Annual Inflation Rate (November 2026)",
+    "value": "14.1%",
     "color": "amber",
-    "source": "CAPMAS via Rio Times, Nov 6 2026; Enterprise AM, Oct 30 2026",
+    "source": "CAPMAS via Arab Finance (Nov 2026)",
     "contested": false,
-    "delta": "Nationwide inflation eased to 12.0% in October from 12.8% in September (urban 12.7%, from 13.9%). CBE surprised markets on Oct 29 with a 100 bp hike to 20.00% deposit / 21.00% lending, its first hike since March 2024. Down from 40% peak (2023).",
-    "trend": "down",
-    "lastUpdated": "2026-12-11",
-    "deltaDetail": {
-      "value": -0.8,
-      "direction": "down",
-      "period": "since September 2026"
-    }
+    "delta": "Up from 12.0% in October",
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":2.1,"direction":"up","period":"since October 2026"},
+    "sourceUrl": "https://www.arabfinance.com/en/news/newdetails/egypt-annual-headline-inflation-in-november-2026-capmas"
   },
   {
     "id": "imf-loan-2024",
@@ -102,7 +102,7 @@
     "color": "amber",
     "source": "IMF Executive Board, 7th EFF Review / 2nd RSF Review, July 31 2026",
     "contested": false,
-    "delta": "7th review approved July 31, 2026 unlocked $1.8bn ($1.5bn EFF + $272m Resilience and Sustainability Facility), lifting cumulative disbursements from $5.8bn to $7.3bn under the original $8bn EFF (approved March 2024) plus RSF arrangement. IMF's Nigel Clarke said Egypt 'entered the period of the war in the Middle East from a solid macroeconomic position.' Sisi announced July 4, 2026 plan to shift to a homegrown economic programme once the EFF concludes in December 2026",
+    "delta": "7th review approved July 31, 2026 unlocked $1.8bn, lifting cumulative disbursements from $5.8bn to $7.3bn under the $8bn programme approved in March 2024.",
     "trend": "up",
     "lastUpdated": "2026-07-31"
   },
@@ -113,7 +113,7 @@
     "color": "blue",
     "source": "Egyptian Streets / Chinese customs data, September 2026",
     "contested": false,
-    "delta": "Up from $17.4B in 2024; China's trade surplus with Egypt reached ~$12B in the first 7 months of 2026. Existing Chinese investment in Egypt is estimated near $10B, with a further slate of AI, transport, and energy deals plus a TEDA Suez Zone third-phase expansion agreed during Xi Jinping's September 1–2, 2026 state visit to Cairo — his first in a decade",
+    "delta": "Up from $17.4B in 2024; China's trade surplus with Egypt reached ~$12B in the first 7 months of 2026.",
     "trend": "up",
     "lastUpdated": "2026-09-02T18:11:17Z",
     "static": true,
@@ -133,13 +133,14 @@
   {
     "id": "political-freedom-index",
     "label": "Freedom House Rating (2024)",
-    "value": "Not Free — 23/100",
+    "value": "18/100, not free",
     "color": "red",
-    "source": "Freedom House Freedom in the World 2024",
+    "source": "Freedom House, Freedom in the World 2024",
     "contested": true,
     "contestNote": "Egyptian government disputes characterization; cites security achievements and economic stabilization as national priorities",
     "trend": "stable",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://freedomhouse.org/country/egypt/freedom-world/2024"
   }
 ]

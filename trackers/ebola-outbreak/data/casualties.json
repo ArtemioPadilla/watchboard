@@ -8,19 +8,21 @@
     "tier": 1,
     "contested": "evolving",
     "note": "13,759 confirmed cases in DRC, with data to December 21: about half of the people with a confirmed infection have died. The outbreak was declared on May 15, 2026 and is the largest and deadliest the country has recorded. Uganda closed its part of the outbreak after two confirmed deaths.",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
   },
   {
     "id": "cas-west-africa-2014",
     "category": "West Africa Epidemic 2014–2016 (Guinea, Liberia, Sierra Leone)",
-    "killed": "11,310",
+    "killed": "11,325",
     "injured": "17,306 (survivors)",
-    "source": "WHO Final Situation Report, January 2016",
+    "source": "WHO figures as of Mar 31, 2016, via CDC MMWR",
     "tier": 1,
     "contested": "partial",
     "note": "Official confirmed + probable deaths. Excess mortality estimates 17,000–30,000 total. ~500 healthcare workers killed. Liberia: 4,809 dead; Sierra Leone: 3,956; Guinea: 2,545.",
-    "lastUpdated": "2026-05-22",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/mmwr/volumes/65/su/su6503a2.htm"
   },
   {
     "id": "cas-kivu-2018-2020",
@@ -30,9 +32,10 @@
     "source": "WHO / DRC MoH — End of Outbreak Declaration, 25 June 2020",
     "tier": 1,
     "contested": "partial",
-    "note": "2nd-largest Ebola outbreak in history. CFR 66%. 168 healthcare workers infected, 41 killed. Sustained over 25 months in active conflict zone.",
+    "note": "CFR 66%. 168 healthcare workers infected, 41 killed. Sustained over 25 months in active conflict zone.",
     "lastUpdated": "2026-05-22",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342595/table/t0025"
   },
   {
     "id": "cas-yambuku-1976",
@@ -44,7 +47,8 @@
     "contested": "no",
     "note": "CFR 88% — highest ever recorded for Ebola. Primary amplification through reused syringes at Yambuku Mission Hospital. Isolated community; full case capture likely.",
     "lastUpdated": "2026-05-22",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342595/table/t0025"
   },
   {
     "id": "cas-sudan-1976",
@@ -54,9 +58,10 @@
     "source": "WHO / CDC Historical Records; NEJM",
     "tier": 1,
     "contested": "no",
-    "note": "CFR 53%. Concurrent with Yambuku. Cotton factory and hospital workers primary cases. Led to identification of Sudan ebolavirus as distinct species.",
+    "note": "CFR 53%. Cotton factory and hospital workers primary cases. Led to identification of Sudan ebolavirus as distinct species.",
     "lastUpdated": "2026-05-22",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342595/table/t0025"
   },
   {
     "id": "cas-kikwit-1995",
@@ -66,7 +71,7 @@
     "source": "NEJM 1999; WHO Situation Report",
     "tier": 1,
     "contested": "no",
-    "note": "CFR 79%. 315 total cases. Amplified through Kikwit General Hospital. Index case was forestry worker. High HCW toll (nurse family clusters).",
+    "note": "CFR 79%. 315 total cases. Amplified through Kikwit General Hospital.",
     "lastUpdated": "2026-05-22",
     "static": true
   },
@@ -75,23 +80,13 @@
     "category": "Gulu Sudan Strain Outbreak, Uganda (2000–01)",
     "killed": "224",
     "injured": "201 (survivors)",
-    "source": "CDC MMWR 2000; WHO Situation Report",
+    "source": "Okware et al., Tropical Medicine & International Health, 2002",
     "tier": 1,
     "contested": "no",
-    "note": "CFR 53%. 425 total cases. Largest SUDV outbreak on record. Spread along trucking route Gulu-Masindi-Mbarara before containment.",
+    "note": "CFR 53%. 425 total cases. Spread along trucking route Gulu-Masindi-Mbarara before containment.",
     "lastUpdated": "2026-05-22",
-    "static": true
-  },
-  {
-    "id": "cas-hcw-all-outbreaks",
-    "category": "Healthcare Worker Deaths — All Outbreaks Combined (1976–2026)",
-    "killed": "600+",
-    "injured": "600+ (infected, survived)",
-    "source": "WHO Cumulative Health Worker Tracking; CDC",
-    "tier": 2,
-    "contested": "partial",
-    "note": "Largest single HCW toll: West Africa 2014 (~500 killed). Kivu 2018–2020: 41 killed. 2026 outbreak: 4 killed (as of May 2026). HCW deaths are central to response disruption and community trust breakdowns.",
-    "lastUpdated": "2026-05-22"
+    "static": true,
+    "sourceUrl": "https://nru.uncst.go.ug/server/api/core/bitstreams/78fc56b5-7e5f-4419-a772-bbf17e49dfc6/content"
   },
   {
     "id": "cas-bundibugyo-2007",
@@ -101,9 +96,10 @@
     "source": "PLOS Pathogens 2008; CDC",
     "tier": 1,
     "contested": "no",
-    "note": "CFR 25% — lowest of any Ebola strain. 149 total cases. Identified new strain BDBV. Index case linked to dead chimpanzee. CFR difference vs EBOV (~60–90%) thought related to different receptor binding.",
+    "note": "CFR 25% — lowest of any Ebola strain. 149 total cases. Identified new strain BDBV.",
     "lastUpdated": "2026-05-22",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1000212"
   },
   {
     "id": "cas-uganda-sudv-2022",
@@ -113,8 +109,9 @@
     "source": "WHO DON / Uganda MoH, January 2023",
     "tier": 1,
     "contested": "no",
-    "note": "164 total cases; CFR 34%. No licensed SUDV vaccine available. Mubende District epicenter. Contained without licensed vaccine — contact tracing and ETU care alone. Exposed critical vaccine portfolio gap.",
+    "note": "164 total cases; CFR 34%. Mubende District epicenter. Contained without licensed vaccine — contact tracing and ETU care alone.",
     "lastUpdated": "2026-05-22",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2023-DON433"
   }
 ]

@@ -10,7 +10,8 @@
     "delta": "New pledge, unfunded",
     "trend": "up",
     "lastUpdated": "2026-09-10T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/politics/trump-promised-5000-checks-if-republicans-win-the-midterms-how-would-that-work"
   },
   {
     "id": "china-tariff-rate",
@@ -38,27 +39,29 @@
   },
   {
     "id": "border-crossings-2025",
-    "label": "SW Border Encounters (2025)",
-    "value": "~8,300/mo",
+    "label": "SW Border Patrol Apprehensions (2025)",
+    "value": "8,386 in September",
     "color": "green",
-    "source": "US Customs and Border Protection",
+    "source": "CBP via House Homeland Security Committee, Sep 2025",
     "contested": false,
-    "delta": "-95%",
-    "deltaNote": "Compared to Dec 2023 peak of ~302,000/month; 605,000+ deported, 1.9M self-deported since Jan 2025",
+    "delta": "-97%",
+    "deltaNote": "Compared to Dec 2023 peak of ~302,000/month; 605,000+ deported and an estimated 1.9M self-deported from Jan to Dec 2025",
     "trend": "down",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://homeland.house.gov/wp-content/uploads/2025/11/Sep-25-Border-Brief.pdf"
   },
   {
     "id": "jan6-pardons",
     "label": "Jan. 6 Pardons Issued",
     "value": "1,500+",
     "color": "red",
-    "source": "White House / DOJ",
+    "source": "NPR, Jan 20, 2025",
     "contested": true,
     "contestNote": "Critics say blanket pardons include violent rioters; supporters call it correcting prosecutorial overreach",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.npr.org/2025/01/20/g-s1-36809/trump-pardons-january-6-riotsome"
   },
   {
     "id": "executive-orders-term2",
@@ -68,20 +71,21 @@
     "source": "Federal Register / Ballotpedia / White House",
     "contested": false,
     "delta": "256 EOs + 59 memoranda + 135 proclamations",
-    "deltaNote": "EO 14415 (Jul 20, 2026) delegates Defense Production Act authority over critical minerals/defense supply chains; EO 14416 (Jul 24) tied to DOE nuclear reactor pilot program milestone; military spouse commission EO signed Aug 3, 2026; two new birthright citizenship/'birth tourism' EOs signed Aug 6, 2026 after SCOTUS struck down the original Jan 2025 order. TrumpIRA.gov retirement savings EO signed May 1, 2026.",
+    "deltaNote": "In August 2026 Trump signed two orders on birthright citizenship and 'birth tourism', after the Supreme Court struck down the original one of January 2025.",
     "trend": "up",
     "lastUpdated": "2026-08-10T00:00:00.000Z"
   },
   {
     "id": "federal-employees-buyout",
     "label": "Federal Workforce Reduction (2025)",
-    "value": "~278,000",
+    "value": "~238,000",
     "color": "amber",
-    "source": "Pew Research Center / OPM",
+    "source": "Pew Research Center (OPM data), Mar 13, 2026",
     "contested": true,
     "contestNote": "Federal workforce fell ~12% from Sept 2024 to Jan 2026 (2.31M to 2.04M); OPM now signaling some rehiring needed; costs ~$135B per Partnership for Public Service",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.pewresearch.org/short-reads/2026/03/13/federal-workforce-shrank-10-in-trumps-first-year-back-in-office/"
   },
   {
     "id": "national-debt",
@@ -96,7 +100,8 @@
       "value": 0.07,
       "direction": "up",
       "period": "vs Nov 24, 2026"
-    }
+    },
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
   {
     "id": "doge-savings-claimed",
@@ -105,7 +110,7 @@
     "color": "blue",
     "source": "DOGE 'Wall of Receipts' (ABC News)",
     "contested": true,
-    "contestNote": "DOGE formally disbanded May 30, 2026 — Musk's SGE contract expired; functions absorbed by OPM. Cato: 'no noticeable effect on spending trajectory'; federal expenditures rose YoY per Treasury; firings/rehiring cost est. $135B; IRS projects $500B in lost tax revenue; GAO disputes figures. Trump said he's 'confident' DOGE will cull $1T over time.",
+    "contestNote": "Musk left DOGE at the end of May 2025, and its functions passed to OPM. Cato: 'no noticeable effect on spending trajectory'; federal expenditures rose YoY per Treasury; firings/rehiring cost est. $135B; IRS projects $500B in lost tax revenue; GAO disputes figures. Trump said he's 'confident' DOGE will cull $1T over time.",
     "lastUpdated": "2026-12-24",
     "static": true,
     "sourceUrl": "https://abc7.com/story/doges-claim-110b-savings-was-vastly-inflated-riddled-errors-gao/19641452",
@@ -136,7 +141,7 @@
     "color": "red",
     "source": "Reuters/Ipsos via Korea Times, Dec 8 2026",
     "contested": true,
-    "contestNote": "A Reuters/Ipsos poll published Sep 21, 2026 put Trump approval at a career-low 32% as high costs weigh on voters. A Verasight poll released Sep 23 by G. Elliott Morris found approval at 33% (record low in that series) with Republicans souring on the economy and Democrats leading the generic House ballot by 10 points among likely voters. Nate Silver's Silver Bulletin aggregate had approval at 37.8% / disapproval 58.4% (net -20.6) as of Sep 15; FiftyPlusOne's separate weighted aggregate put approval at 36.0% / disapproval 60.4% as of Sep 14. A CBS News/YouGov poll (Sep 13) put approval at 39%/61%; a Focaldata/Financial Times poll found a second-term-low 32% over Labor Day weekend. A Fox News poll fielded Sep 11-14 found 63% of voters — including a quarter of Republicans — say the administration has made the economy worse.",
+    "contestNote": "One pollster's series, at a career low since September. Others read higher: in September CBS News/YouGov had 39% and Nate Silver's average 37.8%.",
     "delta": "Flat at 32% across five polls since late Oct",
     "deltaDetail": {
       "value": 0,
@@ -155,11 +160,12 @@
     "color": "amber",
     "source": "White House Task Force to Eliminate Fraud / NPR / The Hill / ABC News",
     "contested": true,
-    "contestNote": "VP Vance said the task force cancelled roughly 315,000 ACA marketplace enrollments covering about 760,000 people it says were fraudulent, ineligible, or fictitious, plus a six-month freeze on new enrollment brokers, saving a claimed $2.2B. Democratic lawmakers and healthcare advocates dispute the fraud framing, warning eligible enrollees will lose coverage and premiums will rise; ~19.2M Americans are enrolled in ACA marketplace plans as of early 2026.",
+    "contestNote": "Vice President Vance said the task force cancelled roughly 315,000 enrollments covering these people, whom it calls fraudulent, ineligible or fictitious. Democratic lawmakers and healthcare advocates dispute that and warn that eligible people will lose coverage.",
     "delta": "New action, first reported Sep 23, 2026",
     "trend": "up",
     "lastUpdated": "2026-09-23T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.npr.org/2026/09/23/nx-s1-5978044/trump-administration-drops-760-000-americans-from-aca-coverage-citing-fraud"
   },
   {
     "id": "iran-war-casualties",
@@ -168,7 +174,7 @@
     "color": "red",
     "source": "Pentagon, Defense Casualty Analysis System (Stars and Stripes, Oct 29, 2026)",
     "contested": true,
-    "contestNote": "Pentagon official figure via public Defense Casualty Analysis System: 18 KIA. Washington Post (Sept 18-19) reported at least 22 — a sixth official cited put it at 23 — per five to six US officials describing undisclosed deaths of personnel deployed to the theater during the conflict, not all of them combat-related; Pentagon has not confirmed the higher figure. This follows a similar, separate Intercept dispute (Apr 1-2) alleging ~750 total US killed/wounded against the Pentagon's tally — Pentagon denied; Congressional IG investigation requested. Known confirmed incidents: 6 Army Reserve (Kuwait, Feb 28); Sgt. Pennington (Mar 8); 6 KC-135 crew (Iraq crash, Mar 13); 2 aircrew shot down by Iranian fire (Apr 6, both recovered); 6 KC-135 crew killed in a second Iraq crash (Jul 8-9). Jul 13: Iran claimed (disputed/unverified) to have killed 3 additional US troops in Kuwait via drone/missile strike — conflicts with official US tally. Oct 10 (Day 225): Pentagon officially raised the death toll to 21.",
+    "contestNote": "Includes deaths outside combat. In September the Washington Post reported at least 22 deaths, citing US officials, against the Pentagon's 18; the Pentagon raised its count to 21 on Oct 10.",
     "delta": "includes noncombat deaths; 865 wounded",
     "deltaDetail": {
       "value": 2,
@@ -186,12 +192,13 @@
     "color": "green",
     "source": "Center for Immigration Studies / Census Bureau Current Population Survey",
     "contested": true,
-    "contestNote": "CIS analysis of Census Bureau household survey data released Sep 3, 2026 found the total US foreign-born population fell 2.9 million (53.3M to 50.5M) from January 2025 to July 2026, with the illegal immigrant population accounting for most of the drop (est. 2.3M, from 15.8M to 13.5M) and the legal immigrant population down roughly 600,000. CIS called it the first sustained net migration decrease since the 1930s. The estimate relies on the ~60,000-household Current Population Survey (margin of error ~±1M) rather than an official government entry/exit count; critics note CIS is an immigration-restrictionist research group.",
+    "contestNote": "From January 2025 to July 2026, by the Center for Immigration Studies, a group that favors less immigration. It relies on a household survey with a margin of error of about ±1 million, not on an official count of entries and exits.",
     "delta": "First sustained decline since the 1930s",
     "deltaNote": "Reverses an 8.3M increase in the foreign-born population during the post-COVID border surge under the Biden administration.",
     "trend": "down",
     "lastUpdated": "2026-09-03T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://cis.org/Report/Census-Bureau-Survey-Shows-Total-ForeignBorn-Down-29-Million"
   },
   {
     "id": "obbba-deficit-impact",

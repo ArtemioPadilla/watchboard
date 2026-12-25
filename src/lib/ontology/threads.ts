@@ -353,9 +353,16 @@ export function threadSteps<T extends { date: string; title: string; happening?:
     const step = steps.find((s) => s.some((x) => alike(x, e)));
     if (step) step.push(e); else steps.push([e]);
   }
-  // Two steps that began the same day: the one that was over first.
-  return steps.sort((a, b) => a[0].date.localeCompare(b[0].date) || a.at(-1)!.date.localeCompare(b.at(-1)!.date));
+  // Two steps that began the same day: an answer to something comes after it,
+  // then the fact more topics tell, then the one that was over first. Events
+  // carry a day, not an hour: without this the topic's name decided, and the US
+  // congratulated a prime minister before the vote that made them one.
+  const answers = (s: T[]): number => Number(s.every((e) => ANSWER.test(e.title)));
+  return steps.sort((a, b) => a[0].date.localeCompare(b[0].date) || answers(a) - answers(b) || b.length - a.length || a.at(-1)!.date.localeCompare(b.at(-1)!.date));
 }
+
+/** A headline that answers something that already happened. */
+const ANSWER = /\b(?:congratulat\w*|welcomes?|condemns?|reacts?|responds?|hails?|praises?|criticis\w*|criticiz\w*|denounc\w*|in response to|after|following)\b/i;
 
 // ── The stories already known ──
 

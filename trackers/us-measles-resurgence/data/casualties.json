@@ -2,25 +2,26 @@
   {
     "id": "cas-total-deaths-national",
     "category": "Deaths, national total (2025-2026)",
-    "killed": "5 (state counts) / 4 (coroner-confirmed cause) / 3 (CDC's federal tally)",
+    "killed": "25",
     "injured": "n/a",
-    "source": "CDC / Texas DSHS / New Mexico DOH / Pennsylvania DOH / Lancaster County Coroner",
-    "tier": 1,
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
+    "tier": 3,
     "contested": "heavily",
-    "note": "2 unvaccinated children in Texas (Lubbock, ages 6 and 8) and 1 unvaccinated adult in Lea County, New Mexico in 2025; 2 unvaccinated Lancaster County, PA infants in Aug 2026. In Sept 2026, CDC removed both Pennsylvania deaths from its official federal tally at HHS Secretary Kennedy's request, even as Pennsylvania continues to count them. The Lancaster County coroner separately ruled on Sept 9, 2026 that measles caused one of the two PA deaths (Mary Stoltzfus) but not the other (Ivan Miller, ruled an unrelated ruptured spleen) — see cas-pennsylvania-deaths-2026.",
-    "lastUpdated": "2026-09-12T16:59:14Z"
+    "note": "CDC count: 3 deaths in 2025 (two children in Texas and an adult in New Mexico) and 22 in 2026. In September the CDC had taken two Pennsylvania deaths off its list at the health secretary’s request; in December it adopted a broader definition.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "cas-pennsylvania-deaths-2026",
-    "category": "Pennsylvania (Lancaster County), 2026 deaths",
-    "killed": "2",
-    "injured": "124 hospitalizations statewide, embedded in 676 statewide cases (295 in Lancaster County)",
-    "source": "Pennsylvania Dept. of Health / CDC / Lancaster County Coroner",
-    "tier": 2,
+    "category": "Pennsylvania, 2026 deaths",
+    "killed": "11",
+    "injured": "Unknown",
+    "source": "Pennsylvania Department of Health, Dec 16, 2026",
+    "tier": 1,
     "contested": "heavily",
-    "note": "Pennsylvania announced Aug 25, 2026 what it called the state's first measles deaths in 35 years — 2 unvaccinated Lancaster County infants, neither old enough to be vaccinated. On Sept 9, 2026 Lancaster County Coroner Dr. Stephen Diamantoni identified them and split his ruling: Mary Stoltzfus (died Aug 18 at 6 weeks, born with Amish lethal microcephaly) died of measles infection; Ivan Miller (died Aug 14) died of a ruptured spleen the autopsy pathologist said was unrelated to measles. Pennsylvania's health department says it will keep counting both as 'measles-associated' because both tested positive, regardless of the coroner's immediate-cause findings. CDC still excludes both from its federal tally after HHS Secretary Kennedy directed CDC Director Erica Schwartz to remove them in early Sept 2026, questioning on X whether they were 'altogether fabricated' — a move the American Public Health Association's former CEO Georges Benjamin called 'unheard of.'",
-    "lastUpdated": "2026-09-12T16:59:14Z",
-    "static": true
+    "note": "Count of the state health department, which includes everyone who died with a positive test. The first two, infants in Lancaster County, were announced on Aug 25; the county coroner ruled that measles caused one of those two deaths.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.pa.gov/agencies/health/newsroom/pa-department-of-health-confirms-two-additional-measles-associat"
   },
   {
     "id": "cas-texas-outbreak",
@@ -32,7 +33,8 @@
     "contested": "no",
     "note": "762 total confirmed cases from late January to the outbreak's closure in August 2025; both fatalities were unvaccinated school-age children.",
     "lastUpdated": "2026-08-20T04:28:03Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.dshs.texas.gov/news-alerts/texas-announces-end-west-texas-measles-outbreak"
   },
   {
     "id": "cas-new-mexico",
@@ -44,86 +46,94 @@
     "contested": "no",
     "note": "Unvaccinated adult death, genetically linked to the West Texas outbreak strain.",
     "lastUpdated": "2026-08-20T04:28:03Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cbsnews.com/news/measles-new-mexico-death-investigation"
   },
   {
     "id": "cas-utah-hospitalizations",
     "category": "Utah outbreak hospitalizations",
     "killed": "0",
     "injured": "49 of 602 cases (8%)",
-    "source": "NEJM Evidence, Measles Hospitalizations in Utah 2025-2026",
+    "source": "Public Health Alerts (CIDRAP / NEJM Evidence), Jul 2026",
     "tier": 3,
     "contested": "no",
     "note": "90% of hospitalized Utah patients (44 of 49) were unvaccinated. 55% had abnormal chest x-rays; 29% diagnosed with pneumonia; 12% with ear infection. Most common causes: dehydration and hypoxemia.",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "lastUpdated": "2026-08-20T04:28:03Z",
+    "sourceUrl": "https://www.cidrap.umn.edu/public-health-alerts/public-health-alerts-measles-hospitalizations-utah-2025-2026"
   },
   {
     "id": "cas-national-hospitalization-2025",
     "category": "National hospitalization rate, 2025",
-    "killed": "n/a",
-    "injured": "11% of confirmed cases",
-    "source": "CDC surveillance data",
-    "tier": 1,
+    "killed": "N/A",
+    "injured": "11% (243 people)",
+    "source": "Medical Daily / CDC (Jul 2026)",
+    "tier": 3,
     "contested": "no",
     "note": "Reported as the baseline hospitalization rate for full-year 2025, prior to the rate's decline in 2026.",
-    "lastUpdated": "2026-08-20T04:28:03Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.medicaldaily.com/measles-hospitalizations-fell-2026-35-year-high-case-counts-476750"
   },
   {
     "id": "cas-national-hospitalization-2026",
     "category": "National hospitalization rate, 2026",
-    "killed": "n/a",
-    "injured": "~264 of 3,294 cases (~8%)",
-    "source": "CDC surveillance data via CIDRAP, Sept 10, 2026",
-    "tier": 2,
+    "killed": "N/A",
+    "injured": "10% (930 people)",
+    "source": "ContagionLive / CDC (Dec 17, 2026)",
+    "tier": 3,
     "contested": "no",
-    "note": "Rate and absolute total both below 2025's pace (243 hospitalizations, 11%) despite record case counts; attributed partly to earlier clinical recognition and outpatient management.",
-    "lastUpdated": "2026-09-12T16:59:14Z"
+    "note": "Count to December 17, 2026. The rate is slightly below that of 2025, but many more people have fallen ill.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "cas-under5-hospitalization",
     "category": "Children age 5 and under, hospitalization rate",
-    "killed": "n/a",
-    "injured": "10% of under-5 cases",
-    "source": "CDC surveillance data",
-    "tier": 1,
+    "killed": "N/A",
+    "injured": "17% (296 of 1,701)",
+    "source": "ContagionLive / CDC (Dec 17, 2026)",
+    "tier": 3,
     "contested": "no",
-    "note": "Children 5 and under made up 19% of all 2026 cases and faced a notably higher hospitalization rate than the 7% national average.",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "note": "Young children are the group most often admitted to hospital; the rate for all ages is 10%.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "cas-vitamin-a-toxicity",
     "category": "Vitamin A toxicity cases (West Texas)",
     "killed": "0",
-    "injured": "fewer than 10 (documented)",
-    "source": "Covenant Children's Hospital via CNN / Texas Standard",
-    "tier": 2,
+    "injured": "Fewer than 10 cases",
+    "source": "Texas Standard (Mar 2025)",
+    "tier": 3,
     "contested": "evolving",
     "note": "Pediatric measles patients developed abnormal liver function after receiving off-label high-dose vitamin A, amid HHS-promoted vitamin A guidance; exact total undisclosed by the hospital.",
-    "lastUpdated": "2026-08-20T04:28:03Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.texasstandard.org/stories/west-texas-measles-outbreak-children-treated-vitamin-a-medical-disinformation/"
   },
   {
     "id": "cas-south-carolina-outbreak",
     "category": "South Carolina outbreak (Oct 2025-Apr 2026)",
     "killed": "0",
-    "injured": "unknown, embedded in ~1,000 total cases",
-    "source": "SC DHEC / CIDRAP",
+    "injured": "997 cases, 21+ hospitalized",
+    "source": "PBS NewsHour / AP (Apr 2026)",
     "tier": 2,
     "contested": "partial",
     "note": "No deaths reported; nearly 1,000 total cases, the vast majority in unvaccinated residents, before the state declared the outbreak over in April 2026.",
-    "lastUpdated": "2026-08-20T04:28:03Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/health/south-carolinas-measles-outbreak-is-over-after-sickening-nearly-1000-people"
   },
   {
     "id": "cas-vaccination-status-share",
-    "category": "Cases by vaccination status, all outbreaks",
-    "killed": "all",
-    "injured": "93% unvaccinated/unknown status",
-    "source": "CDC national surveillance data",
-    "tier": 1,
+    "category": "Share of 2026 cases in unvaccinated people or with unknown status",
+    "killed": "N/A",
+    "injured": "97%",
+    "source": "ContagionLive / CDC (Dec 17, 2026)",
+    "tier": 3,
     "contested": "no",
-    "note": "Consistent across 2025 and 2026: the overwhelming majority of both fatal and hospitalized cases occurred in unvaccinated individuals or those with unknown vaccination status.",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "note": "The overwhelming majority of both fatal and hospitalized cases occurred in unvaccinated individuals or those with unknown vaccination status.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   }
 ]

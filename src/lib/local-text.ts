@@ -17,9 +17,11 @@
  */
 import type { Locale } from '../i18n/translations';
 import { figureEs } from './figure-es';
+import { figureIn } from './figure-fr-pt';
 import { categoryFamily } from './map-style';
 import { fallbackTextLang } from './text-lang';
-import { trackerNameEs } from './tracker-names-es';
+import type { Translated } from './topic-facts';
+import { trackerNameEs, trackerNameFrPt } from './tracker-names-es';
 import { COUNTRY_NAMES } from './country-names';
 import { cachedMemory, isIdentityString, lookup } from './translation-memory';
 
@@ -37,13 +39,29 @@ export function localText(text: string, locale: Locale | undefined, english = tr
   return own === undefined ? asIs(text, locale) : { text: own };
 }
 
+/** A figure by the rules of its language: figure-es.ts, figure-fr-pt.ts. */
+export const figureOf = (text: string, locale: Locale): string | undefined => (locale === 'es' ? figureEs(text) : locale === 'en' ? text : figureIn(text, locale));
+
+/** The memory's, unless the rules know better: some French and Portuguese were kept with the English comma ("2,874 km²"). */
+function memoryFigure(text: string, locale: Locale): string | undefined {
+  const own = lookup(cachedMemory(locale), text);
+  return own !== undefined && locale !== 'es' && /\d,\d{3}(?!\d)/.test(own) ? undefined : own;
+}
+
 /** A figure, a change or a free-text date: always as the English file writes it, whatever the file it is in. */
 export function localValue(text: string, locale: Locale | undefined): Said {
-  if (!locale || locale === 'en' || !text || isIdentityString(text)) return { text };
-  const own = lookup(cachedMemory(locale), text) ?? (locale === 'es' ? figureEs(text) : undefined);
+  if (!locale || locale === 'en' || !text) return { text };
+  // "2,874" has no word to translate, and is still written another way.
+  if (isIdentityString(text)) return { text: locale === 'es' ? text : figureOf(text, locale) ?? text };
+  const own = memoryFigure(text, locale) ?? figureOf(text, locale);
   if (own !== undefined) return { text: own };
   // "+1,299 ha" says the same everywhere; "Blockade reinstated" does not.
   return /[a-z]{3,}/i.test(text) ? asIs(text, locale) : { text };
+}
+
+/** A text in every language it is translated to, for the files the four pages share. */
+export function inEveryLocale(text: string, say: (text: string, locale: Locale) => Said = localText): Translated {
+  return { text, ...Object.fromEntries((['es', 'fr', 'pt'] as const).flatMap((l) => { const s = say(text, l); return s.lang ? [] : [[l, s.text]]; })) };
 }
 
 /** "Brazil" → "Brasil", "Brésil": a country needs no translator. */
@@ -58,7 +76,8 @@ function countryIn(english: string, locale: Locale | undefined): string | undefi
  * read too; a topic newer than the table has its name in the memory.
  */
 export function topicName(slug: string, english: string, locale: Locale | undefined): string {
-  return (locale === 'es' ? trackerNameEs(slug) : null) ?? countryIn(english, locale) ?? localText(english, locale).text;
+  const table = locale === 'es' ? trackerNameEs(slug) : locale === 'fr' || locale === 'pt' ? trackerNameFrPt(slug, locale) : undefined;
+  return table ?? countryIn(english, locale) ?? localText(english, locale).text;
 }
 
 /** The map's categories with their names in the page's language, each still in the family its English name puts it in. */

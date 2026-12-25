@@ -9,9 +9,9 @@ const card = (over: Partial<EventCardProps> = {}) => eventCardText({ config, eve
 
 describe('eventCardText', () => {
   it('speaks the language of the page that names the card', () => {
-    expect(card()).toEqual({ topic: 'Iran Conflict', day: 'Dec 20, 2026', headline: 'Two ships hit', tiers: [{ tier: 2, name: 'major outlet' }, { tier: 4, name: 'unverified origin' }] });
+    expect(card()).toEqual({ topic: 'Iran Conflict', day: 'Dec 20, 2026', headline: 'Two ships hit', tiers: [{ tier: 2, name: 'major outlet' }, { tier: 4, name: 'unverified' }] });
     expect(card({ locale: 'es', event: { ...event, title: 'Dos barcos alcanzados' } })).toEqual({
-      topic: 'Conflicto con Irán', day: '20 dic 2026', headline: 'Dos barcos alcanzados', tiers: [{ tier: 2, name: 'medio principal' }, { tier: 4, name: 'origen sin verificar' }],
+      topic: 'Conflicto con Irán', day: '20 dic 2026', headline: 'Dos barcos alcanzados', tiers: [{ tier: 2, name: 'medio importante' }, { tier: 4, name: 'sin verificar' }],
     });
   });
   it('cuts a very long headline at a word', () => {

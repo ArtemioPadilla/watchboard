@@ -50,7 +50,7 @@ function RoadmapBoardInner() {
         <Stat label="In progress" value={c.inProgress} color={STATUS_META['in-progress'].color} />
         <Stat label="Planned"     value={c.planned}    color={STATUS_META.planned.color} />
         <Stat label="Ideas"       value={c.idea}       color={STATUS_META.idea.color} />
-        <Stat label="Total"       value={c.total}      color="var(--text-primary)" muted />
+        <Stat label="Total"       value={c.total}      color="var(--text-primary)" />
       </div>
 
       {/* View toggle + area filters */}
@@ -166,9 +166,9 @@ function RoadmapBoardInner() {
   );
 }
 
-function Stat({ label, value, color, muted }: { label: string; value: number; color: string; muted?: boolean }) {
+function Stat({ label, value, color }: { label: string; value: number; color: string }) {
   return (
-    <div className="rm-stat" style={muted ? { opacity: 0.7 } : undefined}>
+    <div className="rm-stat">
       <div className="rm-stat-value">{value}</div>
       <div className="rm-stat-label">{label}</div>
     </div>
@@ -203,7 +203,6 @@ function ItemCard({
         onClick={onToggle}
         aria-expanded={expanded}
         aria-controls={bodyId}
-        aria-label={`${expanded ? 'Collapse' : 'Expand'} ${item.title}`}
       >
         <div className="rm-card-head">
           <span className="rm-card-title">{item.title}</span>

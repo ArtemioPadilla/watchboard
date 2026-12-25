@@ -15,6 +15,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { reportsDeaths } from '../src/lib/event-verification';
 import { resolveEventDate } from '../src/lib/timeline-utils';
 import { englishProblem, WHY } from './edition/judge';
 import { parseLocated, removeProp, spliceOrStringify, type JsonNode, type TextEdit } from './lib/json-splice';
@@ -54,13 +55,15 @@ function readJson(path: string): unknown {
   }
 }
 
-/** What a tracker says around `day`, `self` aside: its name and subject, its KPIs, its events of the last weeks. */
+/** What a tracker says around `day`, `self` aside: its name and subject, its opening, its KPIs, its events of the last weeks. */
 export function contextAround(root: string, slug: string, events: readonly RawEvent[], day: string, self: string): string {
   const cfg = readJson(join(root, 'trackers', slug, 'tracker.json')) as { name?: string; description?: string } | null;
   const kpis = readJson(join(root, 'trackers', slug, 'data', 'kpis.json'));
+  const meta = readJson(join(root, 'trackers', slug, 'data', 'meta.json')) as { heroHeadline?: string; heroSubtitle?: string } | null;
   const from = new Date(Date.parse(day) - CONTEXT_DAYS * DAY).toISOString().slice(0, 10);
   return [
     `${str(cfg?.name)}. ${str(cfg?.description)}`,
+    `${str(meta?.heroHeadline)}. ${str(meta?.heroSubtitle)}`,
     ...(Array.isArray(kpis) ? kpis : []).map((k: { label?: string; value?: string; lastUpdated?: string }) => `${str(k?.label)}: ${str(k?.value)} (${str(k?.lastUpdated)})`),
     ...events.filter((e) => e.event.id !== self && dayOf(e) >= from && dayOf(e) <= day).map((e) => `${dayOf(e)} ${str(e.event.title)}. ${str(e.event.detail)}`),
   ].join('\n');
@@ -72,6 +75,18 @@ export function eventNodes(doc: JsonNode, partition: boolean): JsonNode[] {
   const objects = (n: JsonNode | undefined): JsonNode[] => (n?.kind === 'array' ? n.items.filter((i) => i.kind === 'object') : []);
   if (partition) return objects(doc);
   return doc.items.flatMap((era) => (era.kind === 'object' ? objects(era.props.find((p) => p.key === 'events')?.value) : []));
+}
+
+/** New events a reader needs it on (they report deaths) that came without the sentence: the measure of whether agents write it. */
+export function withoutWhy(root: string, base: string, tracker?: string): string[] {
+  return changedEventFiles(root, base).filter((f) => !tracker || f.split('/')[1] === tracker).flatMap((file) => {
+    const now = readJson(join(root, file));
+    let was: unknown;
+    try { was = JSON.parse(readAtRef(root, base, file) ?? '[]'); } catch { return []; }
+    if (!Array.isArray(now) || !Array.isArray(was)) return [];
+    const known = new Set(eventsOfFile(was, file).map((e) => str(e.event.id)));
+    return eventsOfFile(now, file).filter((e) => !known.has(str(e.event.id)) && !e.event.whyItMatters && reportsDeaths(str(e.event.title))).map((e) => `${file.split('/')[1]}/${str(e.event.id)}`);
+  });
 }
 
 export function settleWhy(root: string, opts: { base: string; tracker?: string; dryRun?: boolean }): WhyOutcome[] {
@@ -124,9 +139,10 @@ export function main(argv: string[], root = process.cwd()): number {
   const cell = (s: string) => s.replace(/[\r\n]+/g, ' ').replace(/::/g, ': :').replace(/\|/g, '\\|').slice(0, 200);
   for (const o of out) console.log(`[why] ${o.kept ? 'kept' : 'taken out'} ${o.tracker}/${cell(o.id)}${o.reason ? `: ${cell(o.reason)}` : ''}`);
   const kept = out.filter((o) => o.kept).length;
-  console.log(`[why] ${kept} kept, ${out.length - kept} taken out`);
-  if (process.env.GITHUB_STEP_SUMMARY && out.length) {
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### "Why it matters" of new events: ${kept} kept, ${out.length - kept} taken out\n\n${out.filter((o) => !o.kept).map((o) => `- ${o.tracker}/${cell(o.id)}: ${cell(o.reason ?? '')}\n`).join('')}\n`);
+  const missing = withoutWhy(root, arg('--base') ?? 'HEAD', tracker);
+  console.log(`[why] ${kept} kept, ${out.length - kept} taken out, ${missing.length} new event(s) that report deaths without one`);
+  if (process.env.GITHUB_STEP_SUMMARY && out.length + missing.length) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### "Why it matters" of new events: ${kept} kept, ${out.length - kept} taken out, ${missing.length} that report deaths without one\n\n${out.filter((o) => !o.kept).map((o) => `- ${o.tracker}/${cell(o.id)}: ${cell(o.reason ?? '')}\n`).join('')}\n`);
   }
   return 0;
 }

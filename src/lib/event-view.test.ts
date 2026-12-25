@@ -8,7 +8,7 @@ describe('how well sourced an event is', () => {
     const s = sourcing([src('Reuters', 'https://www.reuters.com/world/a', 2)], 'en');
     expect(s.kind).toBe('one');
     expect(s.sentence).toBe('Only one source is cited: Reuters (tier 2, major outlet).');
-    expect(sourcing([src('Reuters', 'https://www.reuters.com/world/a', 2)], 'es').sentence).toBe('Solo se cita una fuente: Reuters (nivel 2, medio principal).');
+    expect(sourcing([src('Reuters', 'https://www.reuters.com/world/a', 2)], 'es').sentence).toBe('Solo se cita una fuente: Reuters (nivel 2, medio importante).');
   });
   it('counts publishers, not links: two pages of one outlet are one voice', () => {
     expect(sourcing([src('Reuters', 'https://www.reuters.com/a', 2), src('Reuters', 'https://www.reuters.com/b', 2)], 'en').kind).toBe('one');

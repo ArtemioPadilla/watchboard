@@ -2,19 +2,12 @@
   {
     "id": "cascade-total-deaths",
     "label": "Deaths (Earthquake, Typhoon Bavi, August Storms)",
-    "value": "173+",
+    "value": "151+",
     "color": "red",
     "source": "PHIVOLCS / NDRRMC / OCD aggregate, Sept 10, 2026",
     "contested": true,
-    "contestNote": "Aggregates three distinct NDRRMC/PHIVOLCS tallies (106-107 earthquake, 23+ Bavi, 44 Aug-Sept storms); the national storm-sequence toll's '5 missing' figure (spread across Quezon City, Manila, Batangas, Rizal and Pampanga) has not visibly folded in the 2 people still missing from the Aug 29 Agana Bridge collapse in Tarlac, where PCG suspended the search Sept 1 over strong currents and low visibility; local government counts in Sarangani and Lanao del Sur run higher than national totals in places",
-    "delta": "+44 since Aug 9 storm tally began; toll rose from 43 to 44 between Sept 7 and Sept 10 as PAGASA said the habagat itself was beginning to weaken",
-    "deltaDetail": {
-      "value": 1,
-      "direction": "up",
-      "period": "since Sept 7"
-    },
-    "trend": "up",
-    "lastUpdated": "2026-09-10T06:00:00Z"
+    "contestNote": "Our sum of three official counts: 81 dead in the earthquake, 26 in Typhoon Bavi and 44 in the storms of August and September. 31 people were still missing after the earthquake.",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "eq-magnitude",
@@ -26,7 +19,8 @@
     "delta": "57km depth (USGS); 33km (PHIVOLCS)",
     "trend": "stable",
     "lastUpdated": "2026-08-20T12:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.phivolcs.dost.gov.ph/primer-on-the-08-june-2026-magnitude-mw-7-8-offshore-sarangani-earthquake/"
   },
   {
     "id": "aftershock-count",
@@ -42,45 +36,41 @@
   {
     "id": "homes-damaged-earthquake",
     "label": "Homes Damaged/Destroyed (Earthquake)",
-    "value": "138,563",
+    "value": "128,604",
     "color": "amber",
-    "source": "NDRRMC / OCHA, June-July 2026",
-    "contested": true,
-    "contestNote": "OCHA's regional tally (121,307 as of early July) trails the cumulative NDRRMC figure that includes later-confirmed damage from continued aftershocks (up to 113,300+ homes in Mindanao alone by August)",
-    "delta": "19,243 totally destroyed",
+    "source": "UNHCR Philippines, Sep 2026",
+    "contested": false,
+    "delta": "19,320 totally destroyed",
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.unhcr.org/ph/mindanao-earthquake"
   },
   {
     "id": "people-affected-aug-storms",
     "label": "People Affected by Aug Storm/Habagat Sequence",
-    "value": "10.44 million+",
+    "value": "9.61 million",
     "color": "amber",
-    "source": "DSWD, Sept 13, 2026 (morning report)",
+    "source": "NDRRMC via Asian Disaster Reduction Center, Sep 17, 2026",
     "contested": false,
-    "delta": "10,442,307 people (2,981,477 families) across 6,923 barangays in 10 regions/CAR; evacuation-center population eased to 46,424 people (13,166 families) in 570 centers, down from 60,900/654 on Sept 10, as a further 76,540 displaced people stayed with relatives/friends; ₱2.54 billion in humanitarian assistance disbursed so far, ₱3.54 billion in relief resources still available",
-    "deltaDetail": {
-      "value": 42307,
-      "direction": "up",
-      "period": "since Sept 10"
-    },
-    "trend": "up",
-    "lastUpdated": "2026-09-13T18:05:12Z",
-    "static": true
+    "delta": "The welfare ministry (DSWD) gave 10.44 million on Sept 13",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.adrc.asia/view_disaster_en.php?Lang=en&Key=2853"
   },
   {
     "id": "eq-economic-loss",
-    "label": "Earthquake Economic Loss",
-    "value": "₱71 billion",
+    "label": "Marine Resources Lost in the Earthquake",
+    "value": "₱70 billion",
     "color": "red",
-    "source": "MindaNews, Jun 20, 2026 (marine damage, DENR); Daily Tribune, Jun 19, 2026 (infrastructure, NDRRMC)",
+    "source": "DENR via MindaNews, Jun 20, 2026",
     "contested": true,
-    "delta": "₱70B marine damage, provisional (environment office); ₱1.36B infrastructure (NDRRMC)",
+    "delta": "₱1.36B more in infrastructure (NDRRMC)",
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00Z",
+    "lastUpdated": "2026-12-24",
     "contestNote": "The two figures have different authors. The ₱70 billion in marine resources is an initial assessment in five coastal villages, given by Cirilo Lagnason Jr. of the environment department (DENR); the disaster council NDRRMC counted ₱1.36 billion, infrastructure only.",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://mindanews.com/top-stories/2026/06/coastal-uplift-in-sarangani-destroys-p70b-in-marine-resources/"
   },
   {
     "id": "gdp-growth-q2-2026",

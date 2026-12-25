@@ -33,6 +33,7 @@ import { getTourState, resetTour } from '../../../lib/onboarding';
 import OnboardingTour, { TOUR_REPLAY_EVENT } from '../Onboarding/OnboardingTour';
 import { MOBILE_TOUR_REPLAY_EVENT } from '../Onboarding/MobileOnboarding';
 import IslandErrorBoundary from '../shared/IslandErrorBoundary';
+import { pageHref } from '../../../lib/site-menu';
 import ShareViewButton from '../shared/ShareViewButton';
 import { readViewState, createViewStateWriter } from '../../../lib/view-state';
 import { IslandErrorFallback } from '../shared/IslandErrorFallback';
@@ -359,6 +360,7 @@ function CommandCenterInner({
     if (!urlTrackerApplied.current) return;
     viewWriterRef.current.write(activeTracker ? { tracker: activeTracker } : {});
   }, [activeTracker]);
+  const report = pageHref('/report/', locale, basePath);
   const buildShareUrl = useCallback(
     () => viewWriterRef.current.flush(activeTracker ? { tracker: activeTracker } : {}),
     [activeTracker],
@@ -843,7 +845,7 @@ function CommandCenterInner({
             <div className="cc-help-areas">
               <AreaChips areas={areas} follows={followedSlugs} locale={locale} onToggle={handleToggleArea} />
             </div>
-            <p className="cc-help-row"><a href="https://github.com/ArtemioPadilla/watchboard/issues/new/choose" target="_blank" rel="noopener noreferrer">{t('footer.report', locale)}</a></p>
+            <p className="cc-help-row"><a href={report.href} hrefLang={report.hreflang}>{t('site.report', locale)}</a></p>
             <div className="cc-help-title">{t('shortcuts.title', locale)}</div>
             <div className="cc-help-keys">
               {SHORTCUTS.map(s => (

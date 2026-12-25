@@ -8,6 +8,7 @@
  * `loadTrackerData(slug, era, 'es').meta.heroHeadline`) goes through the same
  * path, so it is covered too.
  */
+import { ownNumbers } from './own-numbers';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -68,8 +69,8 @@ const FIELDS: Record<string, keyof TrackerData> = {
 const readJson = (p: string): unknown => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : undefined);
 
 /** The points of an English map: each label and note as it is in the file or as the memory says it, nothing else changed (plan 6.3). */
-function pointsFromMemory(en: TrackerData['mapPoints'], loc: TrackerData['mapPoints'], memory: Record<string, { t: string }>): boolean {
-  const said = (a: string | undefined, b: string | undefined) => a === b || (!!a && memory[sha256(a)]?.t === b);
+function pointsFromMemory(en: TrackerData['mapPoints'], loc: TrackerData['mapPoints'], memory: Record<string, { t: string }>, locale: string): boolean {
+  const said = (a: string | undefined, b: string | undefined) => a === b || (!!a && ownNumbers(memory[sha256(a)]?.t ?? '', locale) === b);
   return en.length === loc.length && en.every((p, i) =>
     said(p.label, loc[i].label) && said(p.sub, loc[i].sub) && JSON.stringify({ ...p, label: '', sub: '' }) === JSON.stringify({ ...loc[i], label: '', sub: '' }));
 }
@@ -122,7 +123,11 @@ describe('loadTrackerData per-file locale rule (real data)', () => {
             servedFiles++;
             const identical = JSON.stringify(servedFor(locale, rel)) === JSON.stringify(readJson(join(dir, 'data', rel)));
             if (same && !identical) problems.push(`${t.slug} ${locale} ${rel}: current translation not served`);
-          } else if (!same && !(rel === 'map-points.json' && pointsFromMemory(en.mapPoints, loc.mapPoints, memories[locale]))) {
+          } else if (rel === 'meta.json') {
+            // The opening's own texts come from the memory (data-english-fallback.test.ts); the rest is today's English.
+            const rest = ({ heroHeadline, heroSubtitle, footerNote, ...m }: typeof en.meta) => JSON.stringify(m);
+            if (rest(loc.meta) !== rest(en.meta)) problems.push(`${t.slug} ${locale} ${rel}: served without a matching hash`);
+          } else if (!same && !(rel === 'map-points.json' && pointsFromMemory(en.mapPoints, loc.mapPoints, memories[locale], locale))) {
             problems.push(`${t.slug} ${locale} ${rel}: served without a matching hash`);
           }
         }
@@ -147,7 +152,7 @@ describe('loadTrackerData per-file locale rule (real data)', () => {
         const timelineServed = expected(locale, 'timeline.json');
         const memory = memories[locale];
         const fromMemory = (en: { title: string; detail: string; whyItMatters?: string }, loc: typeof en) =>
-          ([[en.title, loc.title], [en.detail, loc.detail], [en.whyItMatters, loc.whyItMatters]] as const).every(([a, b]) => a === b || (a && memory[sha256(a)]?.t === b));
+          ([[en.title, loc.title], [en.detail, loc.detail], [en.whyItMatters, loc.whyItMatters]] as const).every(([a, b]) => a === b || (a && ownNumbers(memory[sha256(a)]?.t ?? '', locale) === b));
         enEvents.forEach((ev, i) => {
           if (JSON.stringify(ev) !== JSON.stringify(locEvents[i]) && !translatable.has(ev.id) && !timelineServed && !fromMemory(ev, locEvents[i])) {
             problems.push(`${t.slug} ${locale}: event ${ev.id} served translated without a matching hash`);

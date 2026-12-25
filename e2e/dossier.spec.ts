@@ -60,7 +60,7 @@ test.describe('Place dossier (E4)', () => {
     // The place is known before the list: no "none here" in the meantime.
     const panel = page.getByTestId('dossier-panel');
     await expect(page.getByTestId('dossier-title')).toContainText('Iraq', { timeout: 15_000 });
-    await expect(panel).not.toContainText(/No tracker covers|No curated events/);
+    await expect(panel).not.toContainText(/No topic covers|No curated events/);
     deliver();
     await expect(panel.locator('.dossier-list a.dossier-link').first()).toBeVisible({ timeout: 30_000 });
     await page.keyboard.press('Escape');

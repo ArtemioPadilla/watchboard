@@ -14,13 +14,15 @@ function page(supported = true) {
     setAttribute: (k: string, v: string) => void attrs.set(k, v),
     toggleAttribute: (k: string, on: boolean) => void (on ? attrs.set(k, '') : attrs.delete(k)),
   });
-  const doc = { documentElement: root, querySelector: () => bell } as unknown as Document;
+  const opener = new EventTarget();
+  const links = [{ hidden: true, querySelector: () => opener }];
+  const doc = { documentElement: root, querySelector: () => bell, querySelectorAll: () => links } as unknown as Document;
   vi.stubGlobal('window', Object.assign(win, supported ? { PushManager: class {}, Notification: { permission: 'default' } } : {}));
   vi.stubGlobal('document', doc);
   vi.stubGlobal('navigator', supported ? { serviceWorker: {} } : {});
   vi.stubGlobal('Notification', { permission: 'default' });
   vi.stubGlobal('localStorage', { getItem: () => null });
-  return { win, doc, bell, attrs };
+  return { win, doc, bell, attrs, links, opener };
 }
 
 describe('the bell of every page', () => {
@@ -32,6 +34,7 @@ describe('the bell of every page', () => {
     const p = page(false);
     installAlertsBell(p.doc, p.win, mount);
     expect(p.bell.hidden).toBe(true);
+    expect(p.links[0].hidden).toBe(true);
   });
 
   it('shows itself with its name and fetches nothing until somebody comes near', () => {
@@ -51,6 +54,15 @@ describe('the bell of every page', () => {
     expect(mount).toHaveBeenCalledTimes(1);
     expect(takePendingAlerts()).toBe('iran');
     expect(takePendingAlerts()).toBeUndefined();
+  });
+
+  it('"Alerts" in the menu and the footer opens the same panel', () => {
+    const p = page();
+    installAlertsBell(p.doc, p.win, mount);
+    expect(p.links[0].hidden).toBe(false);
+    p.opener.dispatchEvent(new Event('click'));
+    expect(mount).toHaveBeenCalledTimes(1);
+    expect(takePendingAlerts()).toBe('');
   });
 
   it('a panel that could not be fetched is asked for again by the next press', async () => {

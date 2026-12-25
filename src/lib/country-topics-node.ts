@@ -6,19 +6,19 @@ import { linkedTopics, newestAbout, sameCountry } from './country-topics';
 import { loadTrackerData } from './data';
 import { storyTitle } from './edition';
 import { selectLatestEvents } from './latest-events';
-import { localText } from './local-text';
+import { inEveryLocale } from './local-text';
 import { topicOpen } from './page-frame';
 import { flattenTimelineEvents } from './timeline-utils';
-import type { Bilingual } from './topic-facts';
+import type { Translated } from './topic-facts';
 import type { TrackerConfig } from './tracker-config';
 import { loadAllTrackers } from './tracker-registry';
 
 /** Enough to find the last thing a topic told of a country. */
 const EVENTS_KEPT = 60;
-export interface NewsItem { id: string; day: string; title: Bilingual }
+export interface NewsItem { id: string; day: string; title: Translated }
 
 const cache = new Map<string, NewsItem[]>();
-const both = (text: string): Bilingual => { const es = localText(text, 'es'); return { text: storyTitle(text), ...(es.lang ? {} : { es: es.text }) }; };
+const both = (text: string): Translated => ({ ...inEveryLocale(text), text: storyTitle(text) });
 
 /** A topic's events, newest first. */
 export function newestEvents(config: Pick<TrackerConfig, 'slug' | 'eraLabel'>): NewsItem[] {

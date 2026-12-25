@@ -5,10 +5,10 @@
  * src/lib/corrections.ts, newest first).
  */
 import { loadCorrections, SECTION_NAMES } from '../../lib/corrections';
-import { longDay } from '../../lib/event-view';
 import { topicName } from '../../lib/local-text';
+import { pageHref } from '../../lib/site-menu';
 import { loadAllTrackers } from '../../lib/tracker-registry';
-import { correctionIssueUrl } from '../../lib/methodology';
+import { longDay } from '../../lib/event-view';
 import { methodologyPath } from '../../lib/ai-disclosure';
 
 interface Props {
@@ -20,25 +20,25 @@ const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const entries = loadCorrections();
 const es = locale === 'es';
-const issueUrl = correctionIssueUrl();
+const reportHref = pageHref('/report/', locale, basePath).href;
 const methodologyHref = methodologyPath(locale, basePath);
 const shortNames = new Map(loadAllTrackers().map((t) => [t.slug, t.shortName]));
 const nameOf = (slug: string) => topicName(slug, shortNames.get(slug) ?? slug, locale);
 const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
 ---
-<article class="corr-page" lang={locale}>
+<article class="reading-page corr-page" lang={locale}>
   <h1>{es ? 'Correcciones' : 'Corrections'}</h1>
   {es ? (
     <p class="corr-lead">
-      Cada corrección a datos que ya estaban publicados: qué estaba mal, qué cambió y dónde quedó registrado el
-      arreglo. Para avisarnos de un error, <a href={issueUrl}>llena el formulario de corrección</a> (se abre en GitHub). Cómo
-      se producen los datos: <a href={methodologyHref}>metodología</a>.
+      Errores que ya estaban publicados y corregimos a mano, desde diciembre de 2026: qué estaba mal, qué cambió y dónde
+      quedó registrado el arreglo. No están aquí las cifras que cada actualización cambia porque el dato avanzó. Para
+      avisarnos de un error, <a href={reportHref}>escríbenos</a>, sin cuenta. Cómo se producen los datos: <a href={methodologyHref}>metodología</a>.
     </p>
   ) : (
     <p class="corr-lead">
-      Every correction to data that had already been published: what was wrong, what changed and where the fix is
-      recorded. To report an error, <a href={issueUrl}>fill in the correction form</a> (it opens on GitHub). How the data is
-      produced: <a href={methodologyHref}>methodology</a>.
+      Errors that were already published and that we corrected by hand, since December 2026: what was wrong, what changed
+      and where the fix is recorded. Figures that an update changes because the fact moved on are not here. To report an
+      error, <a href={reportHref}>write to us</a>, no account needed. How the data is produced: <a href={methodologyHref}>methodology</a>.
     </p>
   )}
 
@@ -79,9 +79,6 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
 </article>
 
 <style>
-  .corr-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
-  .corr-page h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.75rem; }
-  .corr-page a { color: var(--accent-blue); }
   .corr-lead, .corr-empty { color: var(--text-secondary); font-size: 1rem; }
   .corr-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
   .corr-entry { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: var(--radius-panel); padding: 0.9rem 1rem; }

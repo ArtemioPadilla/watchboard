@@ -36,8 +36,8 @@ const { trackerSlug, items, ownEvents, locale, basePath } = Astro.props;
           <li class="shared-item" data-happening={h.id}>
             <time datetime={date} class="shared-date">{formatShortDate(date, locale)}</time>
             {own
-              ? <a {...eventLink({ tracker: trackerSlug, id: h.event, day: own.date }, locale, basePath)} class="shared-title" lang={titleLang}>{title}</a>
-              : <span class="shared-title" lang={titleLang}>{title}</span>}
+              ? <a {...eventLink({ tracker: trackerSlug, id: h.event, day: own.date }, locale, basePath)} class="shared-title en-mark" lang={titleLang}>{title}</a>
+              : <span class="shared-title en-mark" lang={titleLang}>{title}</span>}
             {h.others.length > 0 && (
               <span class="shared-others">
                 {t('graph.alsoIn', locale)}:{' '}

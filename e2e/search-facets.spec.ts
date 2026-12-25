@@ -22,8 +22,8 @@ test.describe('search filters', () => {
     // The topic itself first, then the pages that say it.
     await expect(links.first()).toHaveAttribute('href', /\/(iran|iran-conflict)\//);
     await page.locator('[data-search-filters] summary').click();
-    for (const name of ['Topic', 'Event type', 'Key actor', 'Tracker', 'Period']) await expect(page.getByLabel(name, { exact: true })).toBeVisible();
-    await page.getByLabel('Tracker', { exact: true }).selectOption('Iran Conflict');
+    for (const name of ['Subject', 'Event type', 'Key actor', 'Topic', 'Period']) await expect(page.getByLabel(name, { exact: true })).toBeVisible();
+    await page.getByLabel('Topic', { exact: true }).selectOption('Iran Conflict');
 
     // The topic's own pages, and entity pages that list it among the
     // trackers naming them most (SearchFacets on EntityPage); nothing else.
@@ -34,7 +34,7 @@ test.describe('search filters', () => {
     await links.first().click();
     await page.waitForLoadState();
     await page.goBack();
-    await expect(page.getByLabel('Tracker', { exact: true })).toHaveValue('Iran Conflict');
+    await expect(page.getByLabel('Topic', { exact: true })).toHaveValue('Iran Conflict');
     await expect(links.first()).toBeVisible({ timeout: 30_000 });
   });
 

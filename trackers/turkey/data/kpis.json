@@ -32,47 +32,51 @@
     "label": "PKK Conflict Deaths (1984–2025)",
     "value": "40,000+",
     "color": "red",
-    "source": "Turkish Armed Forces / ICG estimates",
+    "source": "NBC News, May 2025",
     "contested": true,
-    "contestNote": "PKK and Kurdish sources claim higher civilian casualties; PKK declared ceasefire March 2025 and voted to dissolve May 2025; disarmament amnesty law passed Aug 2026; Turkey, Iraq and the KRG began finalizing handover points in Erbil in Sept 2026 for roughly 4,200 PKK members to disarm, though senior PKK figure Cemil Bayık warned Sept 4 the process could stall without clarity on Öcalan's status",
+    "contestNote": "PKK and Kurdish sources claim higher civilian casualties.",
     "trend": "up",
     "lastUpdated": "2026-09-10T14:30:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/world/syria/kurdish-pkk-disbands-ends-turkey-insurgency-pkk-linked-agency-says-rcna206199"
   },
   {
     "id": "inflation-peak-2022",
     "label": "Peak Annual Inflation (Oct 2022)",
     "value": "85.5%",
     "color": "red",
-    "source": "TurkStat official CPI data",
+    "source": "Central Bank of Türkiye, Nov 2022",
     "contested": true,
     "contestNote": "Independent ENAG group estimated inflation at 185% at peak; official annual rate eased to 31.51% by Aug 2026",
     "delta": "Reduced to 31.51% by Aug 2026",
     "trend": "down",
     "lastUpdated": "2026-09-10T14:30:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.tcmb.gov.tr/wps/wcm/connect/a8dfcbc8-ef67-427e-9487-894c8f98c57d/mpriceoctober22.pdf?MOD=AJPERES"
   },
   {
     "id": "coup-attempt-detained",
     "label": "Detained After 2016 Coup Attempt",
-    "value": "150,000+",
+    "value": "339,000+",
     "color": "amber",
-    "source": "Turkish Ministry of Interior / Reuters",
+    "source": "Daily Sabah, Nov 20, 2022",
     "contested": true,
-    "contestNote": "Government: security necessity against Gülenists; critics: disproportionate purge of secular military, judiciary, academia",
-    "lastUpdated": "2026-05-09T00:00:00.000Z",
-    "static": true
+    "contestNote": "Official count to November 2022. The government says it was needed against the Gülen movement; critics call it a purge of the army, the courts and the universities.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.dailysabah.com/turkey/investigations/turkiye-detained-more-than-339000-feto-suspects-since-2016-coup-bid"
   },
   {
     "id": "earthquake-2023-deaths",
     "label": "2023 Earthquake Deaths",
     "value": "53,537",
     "color": "red",
-    "source": "Turkish AFAD (Disaster and Emergency Management Authority)",
+    "source": "Anadolu Agency, Feb 2025",
     "contested": false,
     "delta": "Feb 6, 2023",
     "lastUpdated": "2026-05-09T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aa.com.tr/en/turkiye/turkish-officials-mark-2nd-anniversary-of-2023-earthquakes/3473771"
   },
   {
     "id": "gdp-nominal",
@@ -88,14 +92,16 @@
   },
   {
     "id": "press-freedom-rank",
-    "label": "Press Freedom Rank (RSF 2024)",
-    "value": "#158 of 180",
+    "label": "Press Freedom Rank (RSF 2026)",
+    "value": "163 of 180",
     "color": "red",
-    "source": "Reporters Without Borders 2024 Index",
+    "source": "Reporters Without Borders (RSF), 2026 index",
     "contested": true,
     "contestNote": "Turkish government disputes RSF methodology; claims free press exists within legal limits; police and gendarmerie reported reviewing 600,180 social media accounts in 2025 (up ~60% YoY) and opening proceedings against 210,234 users, per Sept 2026 annual reports",
     "trend": "down",
-    "lastUpdated": "2026-09-10T14:30:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "delta": "159 in 2025",
+    "sourceUrl": "https://rsf.org/en/country-turkiye"
   }
 ]

@@ -74,7 +74,7 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
   {/* Trackers grid */}
   {trackers.length > 0 && (
     <section class="geo-section">
-      <h2 class="geo-section-heading">Trackers</h2>
+      <h2 class="geo-section-heading">Topics</h2>
       <div class="geo-trackers-grid">
         {trackers.map((t) => (
           <a href={`${basePath}${t.slug}/`} class="geo-tracker-card" style={`border-left-color: ${t.color || 'var(--accent-blue)'};`}>
@@ -93,15 +93,15 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
 
   {/* Empty state */}
   {childNodes.length === 0 && trackers.length === 0 && (
-    <p class="geo-empty">No trackers found at this location.</p>
+    <p class="geo-empty">No topics found at this location.</p>
   )}
 </main>
 
 <style>
   .geo-index {
-    max-width: 960px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: var(--page-top) var(--page-pad) 4rem;
     font-family: var(--font-text);
   }
 
@@ -133,7 +133,7 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
     gap: 12px;
     margin-bottom: 2rem;
   }
-  .geo-title { font-family: var(--font-title); font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 600; color: var(--text-primary); margin: 0; }
+  .geo-title { font: var(--font-page); color: var(--text-primary); margin: 0; }
   .geo-count {
     font-size: 0.85rem;
     color: var(--text-muted);
@@ -236,7 +236,6 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
   .geo-tracker-updated {
     font-size: 0.75rem;
     color: var(--text-muted);
-    opacity: 0.7;
   }
 
   /* Empty state */
@@ -248,12 +247,6 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
   }
 
   @media (max-width: 600px) {
-    .geo-index {
-      padding: 1.5rem 1rem;
-    }
-    .geo-title {
-      font-size: 1.35rem;
-    }
     .geo-children-grid {
       grid-template-columns: 1fr;
     }

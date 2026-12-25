@@ -116,3 +116,11 @@ it('an address comes from the title', () => {
   expect(threadSlug("Hezbollah’s protests in Beirut")).toBe('hezbollahs-protests-in-beirut');
   expect(threadSlug('Arrest of Ángel Aguirre')).toBe('arrest-of-angel-aguirre');
 });
+
+it('two steps of one day: the answer comes after what it answers, whatever the topic is called', () => {
+  const steps = threadSteps([
+    { date: '2026-12-10', title: 'US congratulates new Israeli PM Eisenkot, urges progress on Gaza peace plan' },
+    { date: '2026-12-10', title: "Knesset approves Eisenkot's government 58-50, ending Netanyahu's tenure" },
+  ]);
+  expect(steps.map((s) => s[0].title.split(' ')[0])).toEqual(['Knesset', 'US']);
+});

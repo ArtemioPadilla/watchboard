@@ -38,9 +38,11 @@ test.describe('E5 geo layers on the 2D map', () => {
 
   test('the sources page lists every registered layer', async ({ page }) => {
     await page.goto('./sources/');
-    await expect(page.locator('.sources-table').first()).toBeVisible();
-    await expect(page.locator('.sources-table').first()).toContainText('gdacs-alerts');
-    await expect(page.locator('.sources-table').nth(1)).toContainText('nuclear-plants');
+    // Base maps first, then the live layers and the fixed ones, each by the name the map shows.
+    const tables = page.locator('.sources-table');
+    await expect(tables.first()).toBeVisible();
+    await expect(tables.nth(1)).toContainText(/GDACS/);
+    await expect(tables.nth(2)).toContainText(/nuclear/i);
   });
 
   test('the DeepState frontline renders as polygons on the Ukraine map and rides in the share URL', async ({ page }) => {

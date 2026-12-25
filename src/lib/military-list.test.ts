@@ -43,11 +43,11 @@ describe('militaryLists', () => {
     expect(assets.label.lang).toBeUndefined();
   });
 
-  it('a date in words is said in Spanish when the rules can, and marked English in a language they do not know', () => {
+  it('a date in words is said in Spanish and French when the rules can', () => {
     const rows = (locale: 'es' | 'fr') => militaryLists(data, undefined, locale)[0].rows;
     expect(rows('es')[0].when).toEqual({ text: '6 jun 2026' });
     expect(rows('es')[1].when).toEqual({ text: '28 feb, 08:10' });
-    expect(rows('fr')[1].when).toEqual({ text: 'Feb 28, 08:10', lang: 'en' });
+    expect(rows('fr')[1].when).toEqual({ text: '28 févr., 08:10' });
   });
 
   it('the text of a row says which language it is in', () => {

@@ -8,51 +8,56 @@
     "tier": 1,
     "contested": "evolving",
     "note": "CDC's case-data page, updated Dec 11, 2026 (data as of Dec 8), shows 21,642 U.S.-acquired lab-confirmed cases (symptom onset May 1–Aug 31), 1,204 hospitalizations, and 2 deaths, up from 20,996 cases and 1,161 hospitalizations on Oct 23 and 19,883 cases on Sept 15.",
-    "lastUpdated": "2026-12-12T00:00:00Z"
+    "lastUpdated": "2026-12-12T00:00:00Z",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "casualty-multistate-outbreak",
     "category": "Multistate Outbreak — Taylor Farms Lettuce (21 States, Outbreak Closed)",
     "killed": "2",
     "injured": "570",
-    "source": "CDC",
-    "tier": 1,
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
+    "tier": 3,
     "contested": "partial",
-    "note": "CDC and FDA declared this outbreak over on Sept 11, 2026 at a final count of 12,883 confirmed illnesses, at least 570 hospitalizations, and 2 deaths across 21 states — up from 11,458 illnesses/495 hospitalizations/20 states as of Aug 27. Tied specifically to Taylor Farms de México iceberg lettuce distributed via Taco Bell and retail. FDA's investigation into how the lettuce became contaminated remains open.",
-    "lastUpdated": "2026-09-11T00:00:00Z"
+    "note": "The CDC and FDA declared this outbreak over on Sept 11, 2026, with 12,883 confirmed illnesses in 21 states. It was tied to iceberg lettuce of Taylor Farms de México; how it became contaminated is still under investigation.",
+    "lastUpdated": "2026-09-11T00:00:00Z",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "casualty-michigan-state-total",
     "category": "Michigan (State Total)",
     "killed": "2",
-    "injured": "366",
+    "injured": "379",
     "source": "Michigan Department of Health and Human Services",
     "tier": 1,
     "contested": "partial",
-    "note": "14,718 cumulative cases as of Sept 3, 2026 — the largest single-state total, using a broader state-level counting methodology than CDC's national multistate figure. Weekly increase ticked back up to 208 cases (from 233 the prior week), interrupting the deceleration trend since Michigan's chief medical executive said 'the worst is behind us' on Aug 20.",
-    "lastUpdated": "2026-09-04T00:00:00Z"
+    "note": "15,472 cases and 379 people in hospital in the state’s final count, of Oct 19, 2026: the largest of any state, with a broader definition than the CDC’s.",
+    "lastUpdated": "2026-09-04T00:00:00Z",
+    "sourceUrl": "https://www.michigan.gov/mdhhs/keep-mi-healthy/infectious-diseases/infectious-disease-outbreaks/"
   },
   {
     "id": "casualty-north-carolina-cluster",
     "category": "North Carolina — Parsley/Cilantro Cluster",
     "killed": "0",
     "injured": "32",
-    "source": "NCDHHS",
-    "tier": 1,
+    "source": "NCDHHS via WLOS, Aug 26, 2026",
+    "tier": 3,
     "contested": "no",
     "note": "940 total cases and 32 hospitalizations since May 1, 2026 (as of Aug 26); NCDHHS says this cluster is separate from the Taco Bell/Taylor Farms multistate outbreak.",
-    "lastUpdated": "2026-08-28T00:00:00Z"
+    "lastUpdated": "2026-08-28T00:00:00Z",
+    "sourceUrl": "https://wlos.com/news/local/north-carolina-cyclosporiasis-cases-940-outbreak-cyclospora-henderson-county-ncdhhs"
   },
   {
     "id": "casualty-washington-state",
     "category": "Washington State",
     "killed": "0",
     "injured": "2",
-    "source": "Washington State Department of Health",
+    "source": "Washington State Department of Health, Aug 28, 2026",
     "tier": 1,
     "contested": "no",
-    "note": "67 total cases as of Aug 14, 2026; mostly travel-linked, with no recalled product distributed in-state.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "note": "76 cases as of Aug 28, 2026; most of them linked to travel, with no recalled product distributed in the state.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://doh.wa.gov/tr/node/55736"
   },
   {
     "id": "casualty-early-june-cluster",
@@ -64,7 +69,8 @@
     "contested": "no",
     "note": "145 domestically acquired cases and 20 hospitalizations identified in late June 2026, tracked separately from the main Taco Bell/Taylor Farms investigation.",
     "lastUpdated": "2026-08-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.infectioncontroltoday.com/view/cyclosporiasis-outbreak-2026-145-cases-17-states-cdc-alert-health-care-workers"
   },
   {
     "id": "casualty-outbreak-july24-snapshot",
@@ -80,17 +86,6 @@
     "static": true
   },
   {
-    "id": "casualty-probable-under-investigation",
-    "category": "National — Probable/Unconfirmed Cases Pending Review",
-    "killed": "0",
-    "injured": "unknown",
-    "source": "CDC",
-    "tier": 1,
-    "contested": "heavily",
-    "note": "At least 13,505 additional cyclosporiasis cases require further investigation and lab confirmation; a further 3,491 cases await classification of domestic vs. international acquisition. Final classification pending as of CDC's Sept 1, 2026 update.",
-    "lastUpdated": "2026-09-01T00:00:00Z"
-  },
-  {
     "id": "casualty-michigan-early-august",
     "category": "Michigan — Early August Snapshot (Aug 3-6)",
     "killed": "2",
@@ -100,7 +95,8 @@
     "contested": "no",
     "note": "First two U.S. deaths associated with the outbreak reported Aug 3, both among Michigan residents with underlying health conditions; state case total reached 12,485 by Aug 6.",
     "lastUpdated": "2026-08-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.fox2detroit.com/news/2-dead-from-cyclosporiasis-michigan-latest-cases-climb-over-11000"
   },
   {
     "id": "casualty-season-comparison-2025",
@@ -112,7 +108,8 @@
     "contested": "no",
     "note": "CDC received only 1,180 domestically acquired cyclosporiasis case reports in the same May 1-Aug 31 window in 2025, versus 18,445 lab-confirmed in 2026 — over a 15-fold increase.",
     "lastUpdated": "2026-09-01T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/php/surveillance/index.html"
   },
   {
     "id": "casualty-florida-state-total",
@@ -123,7 +120,8 @@
     "tier": 1,
     "contested": "no",
     "note": "512 confirmed and probable cyclosporiasis cases statewide since May 1, 2026, including 79 across eight southwest Florida counties, up from 500 as of Aug 29. Florida is not named in CDC's narrower 21-state Taylor Farms multistate outbreak materials, so this figure is tracked as part of the broader season-wide U.S. burden.",
-    "lastUpdated": "2026-09-11T00:00:00Z"
+    "lastUpdated": "2026-09-11T00:00:00Z",
+    "sourceUrl": "https://www.wgcu.org/health/2026-09-11/cdc-says-cyclospora-outbreak-has-ended-no-further-updates-will-be-made"
   },
   {
     "id": "casualty-indiana-closed",
@@ -135,6 +133,7 @@
     "contested": "no",
     "note": "Indiana published what it describes as its final cyclosporiasis update of the 2026 season on Sept 3, closing its cumulative count at 2,104 cases as public state dashboards wind down nationwide (only 13 of 41 states that ever published still maintain a page as of Sept 4).",
     "lastUpdated": "2026-09-04T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.marlerblog.com/case-news/weekend-wrap-up-the-state-matched-the-outbreak-strain-to-the-farms-barns-and-asked-for-an-egg-recall-that-has-not-come-a-second-sprouter-has-sixteen-sick-and-no-recall-either-and-cdc-is-sw/"
   }
 ]

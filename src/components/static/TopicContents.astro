@@ -17,7 +17,7 @@ const { chapters, locale } = Astro.props;
     {chapters.map((c, i) => (
       <li>
         <a href={chapterHash(i)}>
-          <span class="tc-name" lang={c.lang}>{c.name ?? t('chapters.daily', locale)}</span>
+          <span class="tc-name en-mark" lang={c.lang}>{c.name ?? t('chapters.daily', locale)}</span>
           {c.when && <span class="tc-when">{c.when}</span>}
         </a>
       </li>

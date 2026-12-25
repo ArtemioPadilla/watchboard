@@ -2,36 +2,39 @@
   {
     "id": "indigenous-population-precontact",
     "label": "Indigenous Population (Pre-Contact c.1491)",
-    "value": "~54–112 million",
+    "value": "~54 million",
     "color": "blue",
-    "source": "William Denevan (1992) / Koch et al., Quaternary Science Reviews (2019)",
+    "source": "Denevan, The Native Population of the Americas (Project MUSE)",
     "contested": true,
-    "contestNote": "Estimates range from 8 million (Kroeber, 1939) to 145 million (Dobyns, 1966); scholarly consensus converges around 54–65 million for the Americas.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "contestNote": "The geographer William Denevan’s estimate; others run from 8 to 112 million.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://muse.jhu.edu/book/8750"
   },
   {
     "id": "population-decline-century",
     "label": "Indigenous Population Loss (1492–1600)",
     "value": "~90%",
     "color": "red",
-    "source": "Koch et al., Quaternary Science Reviews 207 (2019)",
+    "source": "Koch et al., Quaternary Science Reviews, 2019",
     "contested": true,
     "contestNote": "Primary cause is debated: epidemic disease (Crosby), deliberate violence and overwork (Stannard), or a combination. Most scholars accept 80–95% decline in first century.",
     "delta": "~50–56 million deaths",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://eprints.whiterose.ac.uk/id/eprint/154711/"
   },
   {
     "id": "potosi-silver-total",
-    "label": "Silver Mined at Potosí (1545–1800)",
-    "value": "~45,000 tons",
+    "label": "Silver Mined at Potosí (1545–1825)",
+    "value": "25,000+ tons",
     "color": "amber",
-    "source": "Archivo General de Indias / Kris Lane, Potosí (2019)",
+    "source": "Smithsonian Magazine",
     "contested": false,
     "contestNote": "Represents approximately 60% of all silver produced in the world from 1500–1800, fundamentally reshaping global trade.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.smithsonianmag.com/travel/mountains-of-pain-69606989/"
   },
   {
     "id": "transatlantic-slave-trade",
@@ -42,82 +45,78 @@
     "contested": false,
     "contestNote": "Based on documented voyage records; approximately 1.8 million died during the Middle Passage crossing.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "duration-conquest-era",
-    "label": "Duration of Conquest Era",
-    "value": "406 years",
-    "color": "blue",
-    "source": "Historical record (1492–1898)",
-    "contested": false,
-    "contestNote": "From Columbus's first landing (October 12, 1492) to the Treaty of Paris ending Spanish empire (December 10, 1898).",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://legacy.slavevoyages.org/blog/methodology-trans-atlantic"
   },
   {
     "id": "spanish-empire-peak-territory",
-    "label": "Spanish Colonial Territory at Peak (c.1820)",
-    "value": "~20 million km²",
+    "label": "Spanish Empire at Its Largest (1810)",
+    "value": "~13.7 million km²",
     "color": "amber",
-    "source": "Cambridge History of Latin America (1984)",
+    "source": "History Collection",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://historycollection.com/spanish-empire-at-its-peak-facts/"
   },
   {
     "id": "indigenous-languages-contact",
     "label": "Estimated Indigenous Languages at Contact",
-    "value": "~1,500–2,000",
+    "value": "~1,200",
     "color": "blue",
-    "source": "SIL International / UNESCO (2019)",
+    "source": "ABC-CLIO, Jul 2021",
     "contested": false,
     "contestNote": "Hundreds of languages became extinct in the first two centuries of conquest; approximately 500–700 remain today in the Americas.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.abc-clio.com/free/language-preservation-and-renewal/"
   },
   {
     "id": "cortes-force-size",
     "label": "Cortés's Force at Tenochtitlan (with allies)",
     "value": "200,000+ warriors",
     "color": "amber",
-    "source": "Ross Hassig, Mexico and the Spanish Conquest (1994)",
+    "source": "History.com, citing Ross Hassig",
     "contested": true,
     "contestNote": "Only ~500 were Spanish; the vast majority were indigenous allies, particularly Tlaxcalans. The conquest was fundamentally an indigenous civil war enabled by Spanish technology and disease.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.history.com/news/hernan-cortes-conquered-aztec-empire"
   },
   {
     "id": "atahualpa-ransom",
     "label": "Atahualpa's Ransom (1532–33)",
-    "value": "~11 tons gold, 26 tons silver",
+    "value": "6+ tons of gold",
     "color": "amber",
-    "source": "Francisco de Jerez, Verdadera relación (1534) / John Hemming (1970)",
+    "source": "National Geographic History",
     "contested": false,
-    "contestNote": "The largest ransom in recorded history. Pizarro executed Atahualpa anyway, violating the agreement.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "contestNote": "Weight of the 22-karat gold once melted; a hoard of silver was handed over as well. Pizarro executed Atahualpa anyway, violating the agreement.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.nationalgeographic.com/history/history-magazine/article/inca-empire-gold-spain-pizarro-atahualpa-treasure"
   },
   {
     "id": "potosi-mita-deaths",
     "label": "Deaths in Potosí Mita Labor System (est.)",
-    "value": "~8 million",
+    "value": "Up to 8 million (disputed)",
     "color": "red",
-    "source": "Eduardo Galeano, Open Veins of Latin America / Bartolomé Arzáns de Orsúa (1736)",
+    "source": "Cultural Survival Quarterly",
     "contested": true,
-    "contestNote": "Total figure over 250+ years is disputed; conservative estimates range from 1–8 million deaths. Conditions are not disputed — only the cumulative death toll.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "contestNote": "The figure is often repeated, but historians dispute it; no reliable count exists.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.culturalsurvival.org/publications/cultural-survival-quarterly/man-eating-mines-potosi"
   },
   {
     "id": "maya-codices-surviving",
     "label": "Pre-Columbian Maya Codices Surviving (of thousands)",
     "value": "4",
     "color": "red",
-    "source": "FAMSI (Foundation for the Advancement of Mesoamerican Studies) / Dresden, Madrid, Paris, Grolier codices",
+    "source": "Brown University, Sep 2016",
     "contested": true,
     "contestNote": "Only 4 pre-Columbian Maya codices survive: the Dresden, Madrid, Paris, and Grolier (Sáenz) codices (the latter's authenticity was debated until 2016). Thousands were systematically burned by Spanish authorities, primarily by Bishop Diego de Landa at Maní (July 12, 1562). An incalculable volume of Mesoamerican astronomical, historical, and literary knowledge was permanently lost.",
     "lastUpdated": "2026-04-19T12:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.brown.edu/news/2016-09-07/mayacodex"
   }
 ]

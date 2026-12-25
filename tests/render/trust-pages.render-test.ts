@@ -38,7 +38,7 @@ describe('/methodology/', () => {
     const t = text(html);
     expect(canonicals(html)).toEqual([`${SITE}/methodology/`]);
     expect(t).toContain('Light scan — every 15 minutes, no AI');
-    expect(t).toContain('Heavy scan — every 6 hours, AI');
+    expect(t).toContain('Heavy scan — several times a day, AI');
     expect(t).toContain('structured run report');
     expect(t).toContain('Meetings, summits, cooperation frameworks, reactions without a figure');
     for (const rule of Object.values(TIER_SCALE)) expect(t).toContain(rule);
@@ -72,27 +72,22 @@ describe('/corrections/', () => {
         expect(text(html)).toContain(c.wrong[lang]);
         expect(html).toContain(`href="${c.reference}"`);
       }
-      expect(html).toContain('template=data-correction.yml');
+      expect(html).toContain(lang === 'es' ? 'href="/es/reportar/"' : 'href="/report/"');
     }
   });
 });
 
 describe('Footer', () => {
-  const meta = { lastUpdated: '2026-12-08T00:00:00Z', footerNote: 'Note' };
-
   it('links the methodology and the corrections log', async () => {
-    const html = await render(Footer, '/iran-conflict/', { meta, trackerSlug: 'iran-conflict' });
-    expect(html).toMatch(/<a href="\/methodology\/" data-footer-link="methodology">/);
-    expect(html).toMatch(/<a href="\/corrections\/" data-footer-link="corrections">/);
+    const html = await render(Footer, '/iran-conflict/', { locale: 'en' });
+    expect(html).toMatch(/<a href="\/methodology\/"[^>]*data-footer-link="methodology"/);
+    expect(html).toMatch(/<a href="\/corrections\/"[^>]*data-footer-link="corrections"/);
   });
 
   it('links the Spanish pages from Spanish URLs', async () => {
-    const html = await render(Footer, '/es/iran-conflict/', { meta, trackerSlug: 'iran-conflict' });
+    const html = await render(Footer, '/es/iran-conflict/', { locale: 'es' });
     expect(html).toContain('href="/es/methodology/"');
     expect(html).toContain('href="/es/corrections/"');
-    // The update time in the page's format, not the raw ISO string (round 2, #10).
-    expect(html).toContain('<time datetime="2026-12-08T00:00:00Z">8 dic 2026, 00:00 UTC</time>');
-    expect(await render(Footer, '/iran-conflict/', { meta, trackerSlug: 'iran-conflict' })).toContain('>Dec 8, 2026, 00:00 UTC</time>');
   });
 });
 

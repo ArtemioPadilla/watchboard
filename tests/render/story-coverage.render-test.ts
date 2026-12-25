@@ -50,7 +50,9 @@ describe('StoryCoverage', () => {
   it('lists every outlet with tier, region and ownership in text, filters hidden until the script runs', () => {
     expect(html.match(/<li class="sc-item"/g)).toHaveLength(4);
     expect(html).toMatch(/<form class="sc-filters" data-coverage-filters hidden/);
-    expect(html).toContain('>T3<');
+    expect(html).toContain('>tier 3<');
+    // The outlets first, the filters folded after them.
+    expect(html.indexOf('data-coverage-tools')).toBeGreaterThan(html.indexOf('data-coverage-list'));
     expect(html).toContain('Middle East &amp; North Africa');
     expect(html).toContain('State-owned or state-run');
     expect(html).toContain('“Saudi-led coalition strikes kill seven in Yemen capital”');

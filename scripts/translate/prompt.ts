@@ -69,7 +69,8 @@ const GLOSSARY: Array<[string, string, string, string]> = [
   ['impeachment / impeached (accused by parliament, not removed)', 'juicio político / sometido a juicio político (never "destituido")', 'procédure de destitution / mis en accusation (not "destitué")', 'processo de impeachment (not "destituído")'],
   ['year-end chart, year-end tour gross (Billboard)', 'lista anual, recaudación en la lista anual de giras (not "gira de fin de año")', 'classement annuel', 'lista anual'],
   ['curated', 'seleccionado (not "curado")', 'sélectionné', 'selecionado'],
-  ['tracker (the product)', 'tema', 'tracker', 'rastreador'],
+  ['tracker (the product)', 'tema', 'sujet', 'tema'],
+  ['Iran, Tehran, Moscow, Kenya, Romania, Poland, Vietnam, Yemen, Middle East, New Delhi', '', '', 'Irã, Teerã, Moscou, Quênia, Romênia, Polônia, Vietnã, Iêmen, Oriente Médio, Nova Délhi (never Irão, Moscovo, Quénia, Médio Oriente)'],
 ];
 
 const COLUMN: Record<RulesLocale, 1 | 2 | 3> = { es: 1, fr: 2, pt: 3 };
@@ -82,7 +83,7 @@ export function isRulesLocale(locale: string): locale is RulesLocale {
 export function translationRules(locale: string): string {
   const l = isRulesLocale(locale) ? locale : null;
   const glossary = l
-    ? ['| English | ' + l + ' |', '|---|---|', ...GLOSSARY.map((row) => `| ${row[0]} | ${row[COLUMN[l]]} |`)].join('\n')
+    ? ['| English | ' + l + ' |', '|---|---|', ...GLOSSARY.filter((row) => row[COLUMN[l]]).map((row) => `| ${row[0]} | ${row[COLUMN[l]]} |`)].join('\n')
     : '';
   return `TRANSLATION RULES (target locale: ${locale})
 

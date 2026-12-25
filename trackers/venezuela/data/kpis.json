@@ -17,7 +17,7 @@
     "color": "amber",
     "source": "EIA / Chevron / PDVSA (May 2026)",
     "contested": true,
-    "contestNote": "Chevron announced a new agreement with Venezuela on September 2 covering updated joint-venture terms plus additional Orinoco Belt acreage; the plan commits over $7B in investment over five years, targeting a doubling of Chevron JV output to ~600K bpd while keeping costs below $20/barrel, on top of production that had already risen 15% so far in 2026; Eni also expanded its Venezuelan oil projects the same week; ExxonMobil/ConocoPhillips negotiations and BP offshore gas deal (April 2026) continue expanding sector access post-Maduro",
+    "contestNote": "Chevron agreed with Venezuela on September 2 to invest over $7B in five years and double its joint output to ~600K bpd. The country's production had already risen 15% so far in 2026.",
     "delta": "−67% vs 1998 peak (3.3M bpd); +29% vs 2020 low",
     "trend": "up",
     "lastUpdated": "2026-09-02T00:00:00.000Z"
@@ -27,49 +27,53 @@
     "label": "Peak Hyperinflation",
     "value": "1,698,488%",
     "color": "red",
-    "source": "IMF (2018)",
+    "source": "National Assembly of Venezuela via El Mostrador, Jan 2019",
     "contested": true,
     "contestNote": "BCV withheld data for years; opposition economists estimated even higher figures",
     "deltaNote": "Worst inflation in Venezuela's history (2018)",
     "lastUpdated": "2026-04-24T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elmostrador.cl/mercados/2019/01/09/venezuela-cerro-2018-con-inflacion-de-casi-1-700-000"
   },
   {
     "id": "poverty-rate",
     "label": "Extreme Poverty Rate",
-    "value": "~32% of households",
+    "value": "31.7% of households",
     "color": "red",
-    "source": "ENCOVI 2025 / UCAB via La Patilla (May 7, 2026)",
+    "source": "ENCOVI 2025 via El Diario, May 8, 2026",
     "contested": true,
     "contestNote": "Government disputes figures; ENCOVI 2025 fieldwork (Mar–Jun 2025) predates the 2026 transition",
     "trend": "down",
     "deltaNote": "Down from 36.5% of households in 2024; 68% of households in total monetary poverty",
     "deltaDetail": { "value": -4.8, "direction": "down", "period": "vs 2024 (36.5%)" },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://eldiario.com/2026/05/08/pobreza-multidimensional-venezuela/"
   },
   {
     "id": "political-prisoners",
     "label": "Political Prisoners",
-    "value": "<100 (Foro Penal, Dec 16 2026)",
+    "value": "94",
     "color": "amber",
-    "source": "Foro Penal / El Diario (Dec 16, 2026)",
+    "source": "Foro Penal via EFE/El Heraldo, Dec 21, 2026",
     "contested": true,
-    "contestNote": "Foro Penal director Alfredo Romero said a preliminary count shows a little under 100 political prisoners remain, after the group verified 225 releases since the Dec 14 pardon decree; it had counted 319 as of Dec 8. The government publishes no official list of beneficiaries.",
+    "contestNote": "Count of Foro Penal as of Dec 20; it could be higher, because it is still checking about 200 cases. It had counted 319 on Dec 8, before the pardon of Dec 14. The government publishes no list.",
     "trend": "down",
-    "delta": "−219 vs Dec 8 (319)",
-    "deltaDetail": { "value": -219, "direction": "down", "period": "since Dec 8" },
-    "lastUpdated": "2026-12-20"
+    "delta": "−225 vs Dec 8 (319)",
+    "deltaDetail": {"value":-225,"direction":"down","period":"since Dec 8"},
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.elheraldo.co/mundo/2026/12/21/foro-penal-contabiliza-en-venezuela-mas-de-1500-presos-politicos-liberados-en-2026/"
   },
   {
     "id": "gdp-decline",
     "label": "GDP Decline (2013–2021)",
     "value": "−80%",
     "color": "red",
-    "source": "IMF / World Bank (2022)",
+    "source": "IMF estimates via Portafolio, 2021",
     "contested": false,
     "deltaNote": "Largest peacetime economic contraction in modern history; Q1 2026 shows ~23% year-on-year rebound",
     "lastUpdated": "2026-05-04T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.portafolio.co/internacional/venezuela-en-la-era-maduro-el-pib-ha-caido-mas-del-80-551296"
   },
   {
     "id": "remittances",
@@ -86,25 +90,27 @@
   {
     "id": "minimum-wage",
     "label": "Monthly Minimum Wage",
-    "value": "Bs 130 (~$0.14)",
+    "value": "Bs 130",
     "color": "amber",
-    "source": "La Patilla (Dec 4, 2026)",
+    "source": "El Diario (Venezuela), Nov 6, 2026",
     "contested": false,
     "deltaNote": "Legal wage unchanged since March 2022; nominal bolívar wage, most workers rely on dollar bonuses and remittances",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://eldiario.com/2026/11/06/delcy-rodriguez-aumento-salario/"
   },
   {
     "id": "earthquake-death-toll",
     "label": "Earthquake Death Toll (Jun 24 quakes)",
     "value": "6,509",
     "color": "red",
-    "source": "Jorge Rodríguez / Government figures (Aug 25, 2026)",
+    "source": "Anadolu Agency via A News, Aug 25, 2026",
     "contested": true,
-    "contestNote": "USGS PAGER modeling initially projected a potential toll above 10,000; a UN estimate put ~50,000 people still missing as of late July; only 28.61% of debris had been cleared as of Aug 25, according to Rodríguez; government figures are self-reported without independent verification. Only 335 of the 4,000 promised replacement homes had been delivered as of mid-August, and an August 22 flash flood — unrelated to the earthquakes but striking the same recovering region — killed one more person and left six missing.",
+    "contestNote": "Government count, without independent verification. A UN estimate put ~50,000 people still missing in late July, and a first USGS model pointed to more than 10,000 deaths.",
     "delta": "+71 since Aug 17 (6,438)",
     "trend": "up",
     "lastUpdated": "2026-08-26T16:11:48.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.anews.com.tr/world/2026/08/25/venezuela-earthquake-death-toll-rises-to-6509-as-reconstruction-advances"
   }
 ]

@@ -20,6 +20,7 @@
  *     the `accept_drop` workflow_dispatch input in refresh-radio-layers.yml.
  *     Logs a ::notice:: line per code used; see parseAcceptDropEnv.
  */
+import { OWN_LAYER_LICENSE } from '../../src/lib/licence.js';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -207,7 +208,7 @@ const chokepoints: Adapter = {
       _provenance: {
         id: 'maritime-chokepoints', source: 'Watchboard curated (EIA "World Oil Transit Chokepoints", CIA World Factbook)',
         url: 'https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints',
-        license: 'MIT (Watchboard curated data)', attribution: 'Chokepoints: Watchboard curated, after EIA/CIA reference works', retrievedAt: now,
+        license: OWN_LAYER_LICENSE, attribution: 'Chokepoints: Watchboard curated, after EIA/CIA reference works', retrievedAt: now,
         transform: 'Hand-curated centre points',
         featureCount: features.length,
       },

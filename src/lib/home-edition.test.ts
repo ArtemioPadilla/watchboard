@@ -29,6 +29,15 @@ describe('the top of the home page', () => {
     expect(h.more[0].topic.href).toBe('/fr/t2/');
   });
 
+  it('each title and its reason in their language when the edition has them, without the English paragraph between', () => {
+    const local = { ...view, stories: [story(1, { title: { text: 'Title 1', local: { fr: 'Titre : 13 000 morts' } }, why: { text: 'Because.', local: { fr: 'Parce que.' } } }), story(2)] } as unknown as EditionView;
+    const h = homeEdition(local, 'fr', '/', (slug) => `fr ${slug}`);
+    expect(h.lead).toMatchObject({ title: { text: 'Titre : 13\u202f000 morts' }, why: { text: 'Parce que.' } });
+    expect(h.lead.title.lang).toBeUndefined();
+    expect(h.lead.text).toBeUndefined();
+    expect(homeEdition(local, 'pt', '/').lead).toMatchObject({ title: { text: 'Title 1', lang: 'en' }, text: { lang: 'en' } });
+  });
+
   it('names the day in the language of the page', () => {
     expect(homeDay('2026-12-22', 'en')).toBe('Tuesday, December 22');
     expect(homeDay('2026-12-22', 'es')).toBe('Martes 22 de diciembre');

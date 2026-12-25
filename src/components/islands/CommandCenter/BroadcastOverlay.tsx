@@ -13,7 +13,7 @@ import { cardMapUrls, thumbReferrerPolicy } from '../../../lib/map-tile';
 import { isNewTabClick } from '../../../lib/link-click';
 import { scrollWithin } from '../../../lib/scroll-within';
 
-type TourTopic = Pick<TrackerCardData, 'slug' | 'shortName' | 'icon' | 'headline' | 'headlineEs' | 'domain' | 'color' | 'topKpis' | 'latestEventMedia' | 'mapCenter' | 'dayCount' | 'isBreaking'>;
+type TourTopic = Pick<TrackerCardData, 'slug' | 'shortName' | 'icon' | 'headline' | 'ownHeadline' | 'domain' | 'color' | 'topKpis' | 'latestEventMedia' | 'mapCenter' | 'dayCount' | 'isBreaking'>;
 
 interface Props {
   tour: Tour<TourTopic>;
@@ -53,7 +53,7 @@ function BroadcastOverlayInner({ tour, left, onLeave, onPause, onResume, onOpenT
 
   const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
   const picture = topic && [topic.latestEventMedia?.url, ...cardMapUrls(topic)].find((u) => u && !failed.has(u));
-  const headline = localizedHeadline(locale, topic?.headline, topic?.headlineEs);
+  const headline = localizedHeadline(locale, topic?.headline, topic?.ownHeadline);
   const kpi = topic?.topKpis[0];
 
   // The line follows the tour. Client only: 139 headlines more in the page's HTML say nothing the list does not.
@@ -126,7 +126,7 @@ function BroadcastOverlayInner({ tour, left, onLeave, onPause, onResume, onOpenT
         <div id="tour-ticker" className="broadcast-ticker" aria-hidden="true" {...hover}>
           <div className="broadcast-ticker-track" tabIndex={-1}>
             {queue.map((x, i) => {
-              const h = localizedHeadline(locale, x.headline, x.headlineEs);
+              const h = localizedHeadline(locale, x.headline, x.ownHeadline);
               return (
                 <span
                   key={x.slug}

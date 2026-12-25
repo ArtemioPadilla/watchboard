@@ -47,25 +47,25 @@ export const TOPIC_TEXT = {
   en: {
     officesThen: 'Each person with the office they held in this story.',
     sections: 'Sections of this page', readMore: 'Read the rest', more: (n: number) => `Show ${n} more`, earlier: (n: number) => `Earlier figures (${n})`, sources: 'Sources',
-    tier: 'tier', doubt: { yes: 'disputed', heavily: 'heavily disputed', partial: 'partly disputed', evolving: 'still changing' }, unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources', asOf: 'Checked', dataOf: 'Data', source: 'Source', disputed: 'Disputed figure', why: 'Notes', globe: 'Open in 3D', about: 'About this topic',
+    doubt: { yes: 'disputed', heavily: 'heavily disputed', partial: 'partly disputed', evolving: 'still changing' }, unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources', asOf: 'Checked', dataOf: 'Data', source: 'Source', disputed: 'Disputed figure', why: 'Notes', globe: 'Open in 3D', about: 'About this topic',
     fresh: { one: '{n} new to you', many: '{n} new to you', since: 'since {when}', mark: 'New' }, state: { open: 'Ongoing', paused: 'Paused', closed: 'Historical', archived: 'Archived' }, archivedNote: 'This topic is no longer updated.', latestNone: 'Nothing recorded yet.',
   },
   es: {
     officesThen: 'Cada persona, con el cargo que tenía en esta historia.',
     sections: 'Secciones de esta página', readMore: 'Leer el resto', more: (n: number) => `Ver ${n} más`, earlier: (n: number) => `Cifras anteriores (${n})`, sources: 'Fuentes',
-    tier: 'nivel', doubt: { yes: 'en disputa', heavily: 'muy disputada', partial: 'disputada en parte', evolving: 'aún cambia' }, unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes', asOf: 'Revisado', dataOf: 'Dato', source: 'Fuente', disputed: 'Cifra en disputa', why: 'Notas', globe: 'Abrir en 3D', about: 'Acerca de este tema',
+    doubt: { yes: 'en disputa', heavily: 'muy disputada', partial: 'disputada en parte', evolving: 'aún cambia' }, unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes', asOf: 'Revisado', dataOf: 'Dato', source: 'Fuente', disputed: 'Cifra en disputa', why: 'Notas', globe: 'Abrir en 3D', about: 'Acerca de este tema',
     fresh: { one: '{n} nueva para ti', many: '{n} nuevas para ti', since: 'desde {when}', mark: 'Nueva' }, state: { open: 'En curso', paused: 'En pausa', closed: 'Histórico', archived: 'Archivado' }, archivedNote: 'Este tema ya no se actualiza.', latestNone: 'Todavía no hay nada registrado.',
   },
   fr: {
     officesThen: 'Chaque personne, avec la fonction qu’elle occupait dans cette histoire.',
     sections: 'Sections de cette page', readMore: 'Lire la suite', more: (n: number) => `Afficher ${n} de plus`, earlier: (n: number) => `Chiffres antérieurs (${n})`, sources: 'Sources',
-    tier: 'niveau', doubt: { yes: 'contesté', heavily: 'très contesté', partial: 'contesté en partie', evolving: 'évolue encore' }, unverified: 'Non vérifié', unverifiedTitle: 'Événement majeur sans source de niveau 1-2 ni deux sources indépendantes', asOf: 'Vérifié', dataOf: 'Donnée', source: 'Source', disputed: 'Chiffre contesté', why: 'Notes', globe: 'Ouvrir en 3D', about: 'À propos de ce sujet',
+    doubt: { yes: 'contesté', heavily: 'très contesté', partial: 'contesté en partie', evolving: 'évolue encore' }, unverified: 'Non vérifié', unverifiedTitle: 'Événement majeur sans source de niveau 1-2 ni deux sources indépendantes', asOf: 'Vérifié', dataOf: 'Donnée', source: 'Source', disputed: 'Chiffre contesté', why: 'Notes', globe: 'Ouvrir en 3D', about: 'À propos de ce sujet',
     fresh: { one: '{n} nouveauté pour vous', many: '{n} nouveautés pour vous', since: 'depuis {when}', mark: 'Nouveau' }, state: { open: 'En cours', paused: 'En pause', closed: 'Historique', archived: 'Archivé' }, archivedNote: 'Ce sujet n’est plus mis à jour.', latestNone: 'Rien d’enregistré pour l’instant.',
   },
   pt: {
     officesThen: 'Cada pessoa, com o cargo que tinha nesta história.',
     sections: 'Seções desta página', readMore: 'Ler o resto', more: (n: number) => `Mostrar mais ${n}`, earlier: (n: number) => `Números anteriores (${n})`, sources: 'Fontes',
-    tier: 'nível', doubt: { yes: 'contestado', heavily: 'muito contestado', partial: 'contestado em parte', evolving: 'ainda muda' }, unverified: 'Não verificado', unverifiedTitle: 'Evento de alto impacto sem uma fonte de nível 1-2 nem duas fontes independentes', asOf: 'Verificado', dataOf: 'Dado', source: 'Fonte', disputed: 'Número contestado', why: 'Notas', globe: 'Abrir em 3D', about: 'Sobre este tema',
+    doubt: { yes: 'contestado', heavily: 'muito contestado', partial: 'contestado em parte', evolving: 'ainda muda' }, unverified: 'Não verificado', unverifiedTitle: 'Evento de alto impacto sem uma fonte de nível 1-2 nem duas fontes independentes', asOf: 'Verificado', dataOf: 'Dado', source: 'Fonte', disputed: 'Número contestado', why: 'Notas', globe: 'Abrir em 3D', about: 'Sobre este tema',
     fresh: { one: '{n} nova para você', many: '{n} novas para você', since: 'desde {when}', mark: 'Nova' }, state: { open: 'Em curso', paused: 'Em pausa', closed: 'Histórico', archived: 'Arquivado' }, archivedNote: 'Este tema não é mais atualizado.', latestNone: 'Ainda não há nada registrado.',
   },
 } as const satisfies Record<Locale, unknown>;
@@ -155,6 +155,8 @@ export interface LatestRow {
   /** The event's page. Absent where the page has no version in this language: the row opens in place. */
   href?: string;
   detail?: string;
+  /** The text can wait for its translation when the title has it. */
+  detailLang?: string;
   /** Who stands behind it, best tier first: "Reuters" or "Reuters +2". */
   publisher?: string;
   sources: Pick<Source, 'name' | 'url' | 'tier'>[];
@@ -192,24 +194,33 @@ export function openingBlock(o: { frame: string; chapters: number; dated: number
  * What changed: the newest events, without the one the headline above already
  * tells. Dates, not "3 hours ago": the page is built once and read for hours.
  */
-export function latestRows(events: readonly FlatEvent[], o: { slug: string; locale: Locale; basePath: string; except?: string; english?: ReadonlySet<string>; spanish?: ReadonlySet<string> }): LatestRow[] {
+export function latestRows(events: readonly FlatEvent[], o: { slug: string; locale: Locale; basePath: string; except?: string; english?: ReadonlySet<string>; spanish?: ReadonlySet<string>; say?: Say['text']; told?: ReadonlyMap<string, { title?: string; text?: string }> }): LatestRow[] {
+  // An event is served in the page's language only whole. In a row, its title reads by itself: the day's
+  // edition may have told it already, or the memory hold it while its text waits.
+  const said = (e: FlatEvent): Pick<LatestRow, 'title' | 'lang' | 'detail' | 'detailLang'> => {
+    if (o.locale === 'en' || !o.english?.has(e.id)) return { title: e.title, detail: e.detail };
+    const told = o.told?.get(e.id);
+    const own = (text: string, edition: string | undefined): Said => (edition ? { text: edition } : o.say?.(text) ?? { text, lang: 'en' });
+    const title = own(e.title, told?.title);
+    const detail = own(e.detail, told?.text);
+    return { title: title.text, ...(title.lang ? { lang: title.lang } : {}), detail: detail.text, ...(detail.lang ? { detailLang: detail.lang } : {}) };
+  };
   /** The event's page in the page's language, where there is one. */
   const page = (e: FlatEvent): string | undefined =>
     o.locale === 'en' ? eventPermalink(o.slug, e.resolvedDate, e.id, o.basePath)
       : o.locale === 'es' && o.spanish?.has(e.id) ? eventPermalink(o.slug, e.resolvedDate, e.id, spanishBase(o.basePath)) : undefined;
   const newest = selectLatestEvents([...events]);
   const list = newest.length > 3 ? newest.filter((e) => e.id !== o.except) : newest;
-  return list.map((e) => ({
+  return list.map((e) => { const { detail, detailLang, ...title } = said(e); return ({
     id: e.id,
     day: e.resolvedDate,
-    title: e.title,
-    ...(o.locale !== 'en' && o.english?.has(e.id) ? { lang: 'en' } : {}),
-    ...(page(e) ? { href: page(e) } : { detail: e.detail }),
+    ...title,
+    ...(page(e) ? { href: page(e) } : { detail, ...(detailLang ? { detailLang } : {}) }),
     publisher: publisherOf(e.sources),
     sources: e.sources,
     unverified: e.status === 'unverified',
     ...(firstPublished(e.sources, e.resolvedDate) ? { published: firstPublished(e.sources, e.resolvedDate) } : {}),
-  }));
+  }); });
 }
 
 /** "21 Dec", and the year once it is not this one. */

@@ -22,7 +22,7 @@ export const TEXT_ES_MAX = 620;
 export const WHY = { min: 40, max: 260 };
 export const NEXT_TEXT = { min: 15, max: 170 };
 
-export interface RawStory { tracker?: unknown; eventId?: unknown; titleEs?: unknown; textEs?: unknown; whyEn?: unknown; whyEs?: unknown }
+export interface RawStory { tracker?: unknown; eventId?: unknown; titleEs?: unknown; textEs?: unknown; whyEn?: unknown; whyEs?: unknown; titleFr?: unknown; whyFr?: unknown; titlePt?: unknown; whyPt?: unknown }
 export interface RawNext { tracker?: unknown; eventId?: unknown; day?: unknown; en?: unknown; es?: unknown }
 export interface RawTexts { stories?: RawStory[]; next?: RawNext[] }
 
@@ -133,6 +133,37 @@ export function spanishProblem(text: string, english: string, limits: { min: num
   return figures.length ? `figures the English does not have: ${figures.join(', ')}` : misleadingTerm(english, text);
 }
 
+/** Small words that give a language away, and the ones that say it is another. */
+const HOME_LOCALES = {
+  fr: {
+    name: 'French',
+    own: /(?<!\p{L})(?:le|la|les|des|du|de|et|en|une?|dans|pour|par|sur|avec|après|selon|plus|que|qui|aux?|est|sont|ont|son|sa|ses)(?!\p{L})|(?<!\p{L})[dlnsjq][’'](?=\p{L})/giu,
+    other: /(?<!\p{L})(?:the|of|and|to|is|for|with|by|from|el|los|del|y|con|una|tras|según|o|os|do|da|dos|em|um|uma|após|não)(?!\p{L})/giu,
+    small: { trois: 3, troisieme: 3, quatre: 4, quatrieme: 4, cinq: 5, cinquieme: 5, six: 6, sixieme: 6, sept: 7, septieme: 7, huit: 8, huitieme: 8, neuf: 9, neuvieme: 9, dix: 10, dixieme: 10, onze: 11, douze: 12 },
+  },
+  pt: {
+    name: 'Portuguese',
+    own: /(?<!\p{L})(?:o|a|os|as|do|da|dos|das|de|e|em|um|uma|no|na|nos|nas|para|por|com|após|segundo|mais|que|ao|à|às|é|são|foi|foram|não)(?!\p{L})/giu,
+    other: /(?<!\p{L})(?:the|of|and|to|is|for|with|by|from|el|los|las|del|y|con|una|tras|según|más|le|les|du|et|une|dans|avec|après)(?!\p{L})/giu,
+    small: { tres: 3, terceiro: 3, terceira: 3, quatro: 4, quarto: 4, quarta: 4, cinco: 5, quinto: 5, quinta: 5, seis: 6, sexto: 6, sexta: 6, sete: 7, setimo: 7, setima: 7, oito: 8, oitavo: 8, oitava: 8, nove: 9, nono: 9, nona: 9, dez: 10, decimo: 10, decima: 10, onze: 11, doze: 12 },
+  },
+} as const;
+
+/** The French or Portuguese of `english` (the home page's title and reason): reads as such, says no figure the English does not. */
+export function homeTextProblem(text: string, english: string, locale: 'fr' | 'pt', limits: { min: number; max: number }): string | null {
+  const p = lineProblem(text, limits);
+  if (p) return p;
+  const { name, own, other, small } = HOME_LOCALES[locale];
+  const mine = (text.match(own) ?? []).length;
+  if (mine < 2 || mine <= (text.match(other) ?? []).length) return `does not read as ${name}`;
+  // "13 392": the thousands of French, one figure and not two. "la quinta-feira" is a Thursday.
+  const joined = text.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',').replace(/(?:segunda|terça|quarta|quinta|sexta)-feira/gi, ' ');
+  const known = smallNumbers(english);
+  const counts = fold(joined).split(/[^a-z0-9]+/).map((w) => (small as Record<string, number>)[w] ?? (/^\d{1,2}$/.test(w) ? Number(w) : 0)).filter((n) => n >= 3 && n <= 12 && !known.has(n));
+  const figures = [...new Set([...newFigures(joined, english), ...counts])];
+  return figures.length ? `figures the English does not have: ${figures.join(', ')}` : null;
+}
+
 export function judgeTexts(
   draft: Edition,
   raw: unknown,
@@ -169,6 +200,12 @@ export function judgeTexts(
       const spanish = checkSpanishSummary(es, why);
       const problem = spanishProblem(es, why, { min: WHY.min, max: 300 }) ?? (spanish.ok ? null : spanish.reason);
       out.why = keep(`${key} · why in Spanish`, problem) ? { en: why, es } : { en: why };
+    }
+    for (const [locale, title, reason] of [['fr', clean(r.titleFr), clean(r.whyFr)], ['pt', clean(r.titlePt), clean(r.whyPt)]] as const) {
+      const { name } = HOME_LOCALES[locale];
+      if (!keep(`${key} · title in ${name}`, homeTextProblem(title, `${s.title.en} ${s.text.en}`, locale, TITLE_ES))) continue;
+      out.title[locale] = title;
+      if (out.why && keep(`${key} · why in ${name}`, homeTextProblem(reason, out.why.en, locale, { min: WHY.min, max: 320 }))) out.why[locale] = reason;
     }
     return out;
   });

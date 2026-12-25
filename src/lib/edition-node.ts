@@ -26,3 +26,10 @@ export function loadEditions(root = process.cwd(), { fresh = false }: { fresh?: 
   memo = { dir, editions };
   return editions;
 }
+
+/** What the editions said of a topic's events in a language, by event: a translation the topic's page can use before its own arrives. */
+export function editionTexts(tracker: string, locale: string, root = process.cwd()): Map<string, { title?: string; text?: string }> {
+  if (locale !== 'es' && locale !== 'fr' && locale !== 'pt') return new Map();
+  return new Map(loadEditions(root).flatMap((e) => e.stories).filter((s) => s.tracker === tracker && s.title[locale]).reverse()
+    .map((s) => [s.eventId, { title: s.title[locale], ...(locale === 'es' && s.text.es ? { text: s.text.es } : {}) }]));
+}

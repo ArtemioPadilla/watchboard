@@ -17,6 +17,7 @@
  * See docs/adr/0002-live-layer-registry.md for the rationale.
  */
 import { z } from 'zod';
+import { OWN_LAYER_LICENSE } from './licence';
 
 const AttributionSchema = z.object({
   /** Human-readable source name, e.g. "OpenSky Network". */
@@ -207,7 +208,7 @@ export const LIVE_LAYERS: LiveLayerSpec[] = [
     cors: true,
     attribution: {
       source: 'Watchboard light scan',
-      license: 'CC BY 4.0',
+      license: OWN_LAYER_LICENSE,
       url: 'https://watchboard.dev/breaking-news-audit/',
       notice: 'Geolocated light-scan candidates that have not passed triage yet. Unverified by definition.',
     },
@@ -242,7 +243,7 @@ export const LIVE_LAYERS: LiveLayerSpec[] = [
     dataPath: 'src/data/snapshots/nfz.json',
     attribution: {
       source: 'NOTAM summaries, hand-curated',
-      license: 'Watchboard curated data (MIT)',
+      license: OWN_LAYER_LICENSE,
     },
     scope: ['iran-conflict'],
     requiresKey: false,
@@ -256,7 +257,7 @@ export const LIVE_LAYERS: LiveLayerSpec[] = [
     dataPath: 'src/data/snapshots/gps-jamming.json',
     attribution: {
       source: 'ADS-B anomaly reports, hand-curated',
-      license: 'Watchboard curated data (MIT)',
+      license: OWN_LAYER_LICENSE,
     },
     scope: ['iran-conflict'],
     requiresKey: false,
@@ -270,7 +271,7 @@ export const LIVE_LAYERS: LiveLayerSpec[] = [
     dataPath: 'src/data/snapshots/blackouts.json',
     attribution: {
       source: 'NetBlocks / IODA reports, hand-curated',
-      license: 'Watchboard curated data (MIT)',
+      license: OWN_LAYER_LICENSE,
     },
     scope: ['iran-conflict'],
     requiresKey: false,
@@ -294,3 +295,6 @@ export function feedUrls(): { id: string; url: string }[] {
     l.kind === 'feed' && l.cors !== 'same-origin' ? [{ id: l.id, url: l.url }] : [],
   );
 }
+
+/** The layers a reader can turn on: one without its owner's permission is drawn nowhere and listed nowhere. */
+export const PUBLIC_LIVE_LAYERS = LIVE_LAYERS.filter((l) => l.attribution.license !== 'permission-pending');

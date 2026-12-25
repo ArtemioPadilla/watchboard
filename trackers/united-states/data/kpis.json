@@ -1,35 +1,37 @@
 [
   {
     "id": "us-deportations-total",
-    "label": "Total Departures Since Jan 2025",
+    "label": "Departures Claimed by DHS (Jan–Dec 2025)",
     "value": "2.5M+",
     "color": "red",
-    "source": "NBC News Immigration Tracker / White House (Apr 2026)",
+    "source": "Department of Homeland Security (December 2025)",
     "contested": true,
     "contestNote": "Includes 605K+ formal deportations and ~1.9M self-departures; critics dispute methodology",
     "delta": "+605K formal",
-    "deltaNote": "605,000+ formal deportations as of Apr 3, 2026",
+    "deltaNote": "605,000+ deportations as of December 11, 2025; the 1.9M self-departures are an estimate",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://komonews.com/news/nation-world/trumps-second-term-sees-25-million-illegal-aliens-leave-shattering-historic-records-dhs-tricia-mclaughlin"
   },
   {
     "id": "ice-detention-population",
     "label": "ICE Detention Population",
     "value": "65,765",
     "color": "red",
-    "source": "Austin Kocher / Deportation Data Project (data as of Jul 11, 2026; released Jul 24)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
     "delta": "First data release since April",
-    "deltaNote": "ICE went dark on its congressionally-mandated biweekly detention/deportation reports after its Apr 9, 2026 release (60,311 held); the Jul 24, 2026 release was the first new data in over 3 months, showing 65,765 held as of Jul 11 — up from 60,311 in April but below the Jan 24, 2026 record of 70,766. 70.6% (46,436 of 65,765) have no criminal conviction. GPS/ankle-monitor caseload continued climbing past 35,000. Republicans omitted the biweekly-reporting mandate from FY2026 appropriations language for the first time since 2018; ICE blamed the gap on government shutdowns.",
+    "deltaNote": "70.6% (46,436 of 65,765) have no criminal conviction.",
     "trend": "up",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-17",
+    "sourceUrl": "https://tracreports.org/immigration/quickfacts/detention.html"
   },
   {
     "id": "ice-annual-deportation-target",
     "label": "ICE Annual Deportation Target (FY2026)",
     "value": "1 Million",
     "color": "amber",
-    "source": "Al Jazeera / DHS (Nov 13, 2026)",
+    "source": "ICE budget documents via AP / WTOP, May 2026",
     "contested": true,
     "contestNote": "FY2026 DHS total of 483,200 is about half the target; analysts say DHS counts are ambiguous (removals vs. returns and turnbacks)",
     "delta": "483,200 in FY2026",
@@ -40,7 +42,8 @@
       "direction": "up",
       "period": "since FY2025"
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://wtop.com/government/2026/05/after-major-enforcement-operations-the-trump-administration-recalibrates-its-immigration-crackdown/"
   },
   {
     "id": "steel-tariff-rate",
@@ -99,7 +102,8 @@
     "source": "U.S. Energy Information Administration, 2026-12-22",
     "contested": false,
     "lastUpdated": "2026-12-24",
-    "delta": "+2.6% since Dec 21, -1.1% in 30 days, +1.7% in 90 days"
+    "delta": "+2.6% since Dec 21, -1.1% in 30 days, +1.7% in 90 days",
+    "sourceUrl": "https://www.eia.gov/todayInEnergy/prices.php"
   },
   {
     "id": "umich-consumer-sentiment",
@@ -126,7 +130,7 @@
     "contested": true,
     "contestNote": "Four Republicans (Paul, Collins, Murkowski, Tillis) broke with Trump to back the resolution; Democrat Fetterman voted against it. Trump told the UN Sep 22 he could 'annihilate' Iran but signaled a possible deal after the November midterms",
     "delta": "Resolution rejected 49–50",
-    "deltaNote": "The Senate's 14th War Powers vote since Israel and the US began bombing Iran on Feb 28, 2026 failed 49-50 on Sep 24 — a mostly symbolic measure with no legal force. The same week, oil prices eased on signs of progress toward lifting the Hormuz tanker blockade, even as Trump used his Sep 22 UN address to threaten to 'annihilate' Iran absent a post-midterm deal",
+    "deltaNote": "The 14th War Powers vote since the bombing of Iran began on Feb 28, 2026 failed on Sep 24. The measure is mostly symbolic, with no legal force.",
     "trend": "down",
     "lastUpdated": "2026-09-24T18:00:00Z"
   },
@@ -141,7 +145,8 @@
     "delta": "House 214–212 on Jun 9",
     "deltaNote": "House passed the ~$70B ICE/Border Patrol bill 214–212 on Jun 9, 2026, after the Senate; funding available through FY2029. Presidential signature not confirmed in sources read",
     "trend": "up",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://rollcall.com/2026/06/09/gop-immigration-funding-bill-clears-house-heads-to-trump/"
   },
   {
     "id": "us-national-debt",
@@ -205,7 +210,8 @@
       "direction": "up",
       "period": "since advance estimate"
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.bea.gov/data/gdp/gross-domestic-product"
   },
   {
     "id": "cpi-inflation-june-2026",
@@ -224,16 +230,15 @@
   },
   {
     "id": "trade-tariff-escalation-jul2026",
-    "label": "New Tariff Threats — Canada & Brazil",
-    "value": "35% / 25%",
+    "label": "Section 301 Tariff on Brazil",
+    "value": "25%",
     "color": "red",
-    "source": "White House / USTR (Jul 10 & Jul 15, 2026)",
+    "source": "USTR, Jul 15, 2026",
     "contested": true,
-    "contestNote": "Canada disputes the USMCA-compliance rationale; Brazil's Lula government calls its 25% Section 301 tariff 'illegal and arbitrarily imposed' and plans a WTO challenge",
-    "delta": "New actions",
-    "deltaNote": "Trump threatened Canada with a 35% tariff on non-USMCA-compliant goods effective Aug 1 (letter to PM Mark Carney, Jul 10); USTR announced a 25% Section 301 tariff on most Brazilian imports over digital-trade, ethanol-access, and deforestation disputes, effective Jul 22 (coffee, beef, avocados, and aircraft parts exempted)",
+    "contestNote": "Brazil’s government calls it illegal and plans a complaint at the World Trade Organization.",
+    "deltaNote": "On most Brazilian imports, in effect since July 22, 2026; coffee, beef, avocados and aircraft parts are exempt.",
     "trend": "up",
-    "lastUpdated": "2026-07-15T14:00:00Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "us-military-budget-fy2026",
@@ -263,6 +268,7 @@
       "period": "since 2022"
     },
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/nchs/products/databriefs/db522.htm"
   }
 ]

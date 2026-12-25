@@ -44,6 +44,8 @@ export const INTERNAL_PATTERNS: readonly InternalPattern[] = [
   { id: 'headline-only', re: /\bonly the (?:outlet's |report's |report )?(?:headline|title)\b[^.;]{0,40}\b(?:was|were|is) (?:available|recorded|known)\b|\b(?:rests|based) (?:only )?on the (?:outlet's )?headline\b|\bheadline only\b|\bonly the headline (?:claim|summary)\b/i },
   { id: 'this-run', re: /\b(?:by|for|in|during|from) this (?:job|run|update|pipeline|scan|entry|file)\b|\bby the pipeline\b|\bat write time\b|\bwhen this (?:entry |event |item )?was written\b|\bat the time this (?:entry|event) was written\b/i },
   { id: 'watchboard', re: /\bWatchboard\b/ },
+  // The tracker talking about itself (2026-12-24, h5a 15): 60 published texts said "already logged in this tracker" or "no map coordinates are plotted".
+  { id: 'this-tracker', re: /\bthis tracker\b|\bthe tracker(?:'s|’s| (?:cites|reflects|records|lists|has|had|already|previously))\b|\b(?:in|by|to|for) the tracker\b(?! \w+s\b)|\btracker entry\b|\bsibling tracker|\b(?:already|previously) (?:logged|tracked|filed)\b(?! \d)|\bno (?:map )?coordinates (?:are|were)\b|\bmap bounds\b/i },
   { id: 'pipeline-name', re: /\b(?:heavy|light)[- ]scan\b|\breview manifest\b|\bsibling brief\b|\bontology context\b|\baccording to an event logged\b|\bWeb(?:Fetch|Search)\b/i },
 ];
 

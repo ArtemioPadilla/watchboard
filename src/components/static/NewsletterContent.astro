@@ -21,7 +21,7 @@ const methodologyHref = methodologyPath(locale, basePath);
 const privacyHref = `${basePath}${privacyPath(locale).replace(/^\//, '')}`;
 const hours = PENDING_TTL_SECONDS / 3600;
 ---
-<article class="nl-page" lang={locale}>
+<article class="reading-page nl-page" lang={locale}>
   <h1>{es ? 'Boletín semanal de Watchboard' : 'Watchboard weekly newsletter'}</h1>
   {es ? (
     <p class="nl-lead">
@@ -31,7 +31,7 @@ const hours = PENDING_TTL_SECONDS / 3600;
     </p>
   ) : (
     <p class="nl-lead">
-      One short email every Sunday with the trackers that moved most during the week, the figures that changed and the
+      One short email every Sunday with the topics that moved most during the week, the figures that changed and the
       corrections we published. Choose the general overview, a field (conflict, science, disasters…) or just topics you follow;
       each one you pick is its own email, and a topic with no news that week sends none.
     </p>
@@ -48,7 +48,7 @@ const hours = PENDING_TTL_SECONDS / 3600;
     </ul>
   ) : (
     <ul>
-      <li>Every line comes from the site's own data: each tracker's daily digests (leaving out the ones that say "nothing new"), ranked by the activity index, and the KPIs that changed in the last 7 days. No AI model writes the newsletter.</li>
+      <li>Every line comes from the site's own data: each topic's daily digests (leaving out the ones that say "nothing new"), ranked by the activity index, and the KPIs that changed in the last 7 days. No AI model writes the newsletter.</li>
       <li>Those digests are drafted by a language model from cited sources, so every email carries the label "{disclosureLabel('ai', 'en')}" and a link to the <a href={methodologyHref}>methodology</a>.</li>
     </ul>
   )}
@@ -91,9 +91,5 @@ const hours = PENDING_TTL_SECONDS / 3600;
 </article>
 
 <style>
-  .nl-page { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
-  .nl-page h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.5rem; }
-  .nl-page h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2rem 0 0.5rem; }
   .nl-lead { color: var(--text-secondary); font-size: 1.05rem; }
-  .nl-page a { color: var(--accent-blue); }
 </style>

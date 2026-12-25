@@ -137,7 +137,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Glob,Grep"
             --max-turns ${{ steps.pick.outputs.max_turns }}
-            --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"title":{"type":"string"},"file":{"type":"string"},"line":{"type":"integer"},"detail":{"type":"string"}},"required":["title","file","detail"]}}},"required":["findings"]}'
           prompt: |
             You are reviewing the Watchboard repository along ONE dimension.

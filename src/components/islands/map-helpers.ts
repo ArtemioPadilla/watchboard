@@ -1,7 +1,6 @@
 import { buildCategoryIndex, type MapCategoryDef } from '../../lib/map-style';
 
 // Re-export tier helpers for backward compatibility — canonical source is tier-utils
-export { tierClass, tierLabelFull } from '../../lib/tier-utils';
 import { t, type Locale } from '../../i18n/translations';
 
 // Category colour from the tracker's own categories. Categories are threaded

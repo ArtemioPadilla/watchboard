@@ -2,14 +2,15 @@
   {
     "id": "gang-territory-pct",
     "label": "Gang-Controlled Capital",
-    "value": "~75–90%",
+    "value": "~70%",
     "color": "red",
-    "source": "UN BINUH / OHCHR Mar 2026 (90%); PM Fils-Aimé May 1, 2026 (75%)",
+    "source": "AP estimate via Latin Times, Dec 2026",
     "contested": true,
-    "contestNote": "PM Fils-Aimé claimed 75% on May 1, 2026 (CNN/Amanpour) — the first government claim of territorial rollback since 2021. UN BINUH independent estimate remains ~90% as of March 2026. Discrepancy may reflect different methodologies or political framing of early GSF joint-operation gains.",
-    "trend": "up",
-    "deltaNote": "Up from ~60% in 2021; 26 gangs active in capital area. PM claims early GSF joint operations have pushed gangs back to ~75% as of May 2026 — UN verification pending.",
-    "lastUpdated": "2026-12-12"
+    "contestNote": "AP put the share at about 70% in early December 2026, after the advance of the security forces. The UN’s last estimate, about 90%, was published in March 2026.",
+    "trend": "down",
+    "deltaNote": "Down from the UN’s estimate of about 90% in March 2026; it was about 60% in 2021.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.latintimes.com/haiti-army-retakes-port-au-prince-prison-hospital-reopens-602312"
   },
   {
     "id": "idp-count",
@@ -20,19 +21,21 @@
     "contested": false,
     "trend": "up",
     "delta": "+40%+",
-    "deltaNote": "IOM confirmed record 1.5 million displaced as of June 5–6, 2026 — over half women and girls (UN News / IOM Chief of Mission Gregoire Goodstein). Port-au-Prince metro area crossed 300,000 IDPs for first time. 18,000+ newly displaced in May from Cité Soleil gang violence alone; 5,000+ displaced in Sud-Est (previously a refuge), demonstrating geographic spread. Since Jan 2026, 110,000+ Haitians forcibly returned from abroad. Hurricane season onset (June 2026) poses additional catastrophic risk to temporary shelters. IOM ETT-95 (May 29 – Jun 1) confirmed 1,100+ displaced from Petite Rivière de Bayonnais (Artibonite). GSF advance force (~800) has zero coverage outside Port-au-Prince city center, meaning virtually all displacement sites have no international security presence.",
-    "lastUpdated": "2026-12-24"
+    "deltaNote": "IOM figure; over half are women and girls. Port-au-Prince passed 300,000 displaced people for the first time in June 2026.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
   },
   {
     "id": "food-insecurity",
     "label": "Need Humanitarian Assistance",
     "value": "6.4M",
     "color": "red",
-    "source": "WFP / OCHA, Apr 2026; IPC May 2026 projects 5.91M in IPC Phase 3+",
+    "source": "UN News, Sep 2026",
     "contested": false,
     "trend": "up",
     "deltaNote": "More than half the population; ~2M in Emergency (Phase 4); 600K in IPC Phase 5 (Catastrophe/famine). May–Aug lean season projected at worst levels.",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
   },
   {
     "id": "killed-2025",
@@ -51,7 +54,8 @@
       "direction": "up",
       "period": "since Jun 4"
     },
-    "static": true
+    "static": true,
+    "sourceUrl": "https://news.un.org/en/story/2026/11/1168823"
   },
   {
     "id": "gsf-personnel-deployed",
@@ -67,7 +71,7 @@
       "direction": "up",
       "period": "since Sep 1"
     },
-    "deltaNote": "PM Fils-Aimé's September 24, 2026 address to a special UN meeting on Haiti's security and elections cited the GSF's military component at 1,083 deployed personnel against the 5,500-person authorized ceiling — roughly 20%, still short of the force needed to secure the country ahead of December elections. Up from ~800 on Jun 1 and ~1,000 on Sep 1. Contributing nations: Mongolia (force commander Gen. Erdenebat Batsuuri), Chad, El Salvador, Guatemala, Jamaica (HQ staff + Chadian-troop training). The Ops Con's Jul 14 threat-level briefing assessed the force as 'early, thin and outmatched for now,' with full operational capacity not expected before October 2026. Coverage remains concentrated in Port-au-Prince and Gonaïves; Cité Soleil, Centre, and Sud-Est remain largely uncovered. Per the joint PNH/AFH/GSF assessment agreed after Kenscoff, the GSF began taking over PNH positions in Kenscoff on Sep 1, 2026 to free national police to reinforce the town. The force's initial 12-month authorization (UNSCR 2793) expires Sep 30, 2026; the Security Council is expected to vote on renewal before then, with the GSF having requested an extension through September 2028.",
+    "deltaNote": "Roughly 20% of the 5,500 authorized, up from ~800 on Jun 1. The force remains concentrated in Port-au-Prince and Gonaïves.",
     "lastUpdated": "2026-09-24T00:00:00.000Z",
     "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
   },

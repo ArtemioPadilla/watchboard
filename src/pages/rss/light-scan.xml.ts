@@ -7,9 +7,9 @@ import type { FeedMeta } from '../../lib/feed-registry';
 import { disclosureLine, withDisclosure } from '../../lib/ai-disclosure';
 
 export const feedMeta: FeedMeta = {
-  title: 'Light-scan triage firehose',
+  title: 'Every headline scanned',
   description:
-    'Every candidate the 15-minute keyword-only light scan considers, with score, decision (post/defer), and matched tracker. Discards omitted to keep the feed dense. Built for downstream LLM consumption.',
+    'Every candidate the 15-minute keyword-only light scan considers, with score, decision (post/defer), and matched topic. Discards omitted to keep the feed dense. Built for downstream LLM consumption.',
   cadence: 'every 15 min (light scan cron)',
   category: 'triage',
   path: 'rss/light-scan.xml',
@@ -79,7 +79,7 @@ export async function GET(context: APIContext) {
     title: 'Watchboard — Light Scan Triage',
     description:
       'Every candidate the 15-minute light scan considers, with score and decision (post/defer). ' +
-      'Discards omitted. LLM-friendly: each item links to the original article and tags the matched tracker. ' +
+      'Discards omitted. LLM-friendly: each item links to the original article and tags the matched topic. ' +
       disclosureLine({ kind: 'automated' }),
     site: context.site!,
     items,

@@ -1,0 +1,70 @@
+---
+/**
+ * Body of /report/ and /es/reportar/: tell us about an error with no account
+ * and no email. The form posts JSON to the Worker (worker/handlers/report.ts);
+ * the rules of a report are in src/lib/report.ts, shared by both.
+ */
+import { REPORT_CONTACT_MAX, REPORT_KINDS, REPORT_MESSAGE_MAX, REPORT_MESSAGE_MIN, REPORT_TTL_DAYS, type ReportKind } from '../../lib/report';
+import { REPO_URL, pageHref } from '../../lib/site-menu';
+
+interface Props { locale: 'en' | 'es' }
+const { locale } = Astro.props;
+const es = locale === 'es';
+const privacy = pageHref('/privacy/', locale, import.meta.env.BASE_URL || '/').href;
+const KIND: Record<ReportKind, string> = es
+  ? { data: 'Un dato o un texto equivocado', broken: 'Algo no funciona o no se ve bien', photo: 'Una foto que hay que quitar o acreditar', security: 'Un problema de seguridad', other: 'Otra cosa' }
+  : { data: 'A wrong fact or text', broken: 'Something does not work or looks wrong', photo: 'A photo to take down or credit', security: 'A security problem', other: 'Something else' };
+const advisories = `${REPO_URL}/security/advisories/new`;
+---
+<article class="reading-page">
+  <h1>{es ? 'Reportar un problema' : 'Report a problem'}</h1>
+  <p class="reading-lead">{es ? 'Cuéntanos qué está mal. No hace falta cuenta ni correo.' : 'Tell us what is wrong. You need no account and no email.'}</p>
+  <form class="rp-form" data-report-form data-locale={locale} hidden
+    data-sending={es ? 'Enviando…' : 'Sending…'}
+    data-sent={es ? 'Recibido. Gracias: lo leemos, y si era un error lo corregimos.' : 'Received. Thank you: we read it, and if it was an error we correct it.'}
+    data-short={es ? `Escribe al menos ${REPORT_MESSAGE_MIN} letras sobre lo que está mal.` : `Write at least ${REPORT_MESSAGE_MIN} letters on what is wrong.`}
+    data-limit={es ? 'Hoy ya recibimos muchos reportes. Inténtalo mañana o abre un issue en GitHub.' : 'We have already received many reports today. Try tomorrow or open a GitHub issue.'}
+    data-error={es ? 'No se pudo enviar. Lo que escribiste sigue aquí: inténtalo otra vez.' : 'It could not be sent. What you wrote is still here: try again.'}>
+    <label><span>{es ? 'Qué es' : 'What it is'}</span>
+      <select name="kind">{REPORT_KINDS.map((k) => <option value={k}>{KIND[k]}</option>)}</select>
+    </label>
+    <label><span>{es ? 'En qué página (opcional)' : 'On which page (optional)'}</span>
+      <input type="text" name="page" inputmode="url" autocomplete="off" maxlength="1000" />
+    </label>
+    <label><span>{es ? 'Qué está mal' : 'What is wrong'}</span>
+      <textarea name="message" rows="6" required minlength={REPORT_MESSAGE_MIN} maxlength={REPORT_MESSAGE_MAX} aria-describedby="rp-help"></textarea>
+      <small id="rp-help">{es ? 'Si tienes un enlace con el dato correcto, pégalo aquí.' : 'If you have a link with the correct information, paste it here.'}</small>
+    </label>
+    <label><span>{es ? 'Un correo o usuario, solo si quieres respuesta' : 'An email or a handle, only if you want an answer'}</span>
+      <input type="text" name="contact" autocomplete="off" maxlength={REPORT_CONTACT_MAX} />
+    </label>
+    <label class="rp-hp" aria-hidden="true"><span>Website</span><input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    <button type="submit" class="wb-pill wb-pill--main">{es ? 'Enviar' : 'Send'}</button>
+  </form>
+  <p class="rp-status" role="status" data-report-status></p>
+  <noscript><p>{es ? 'El formulario necesita JavaScript. Sin él, puedes ' : 'The form needs JavaScript. Without it, you can '}<a href={`${REPO_URL}/issues/new/choose`}>{es ? 'abrir un issue en GitHub' : 'open a GitHub issue'}</a>.</p></noscript>
+  <p class="rp-note">
+    {es ? `Guardamos lo que escribes, sin tu dirección IP, hasta que llega a nosotros, y ${REPORT_TTL_DAYS} días como máximo. ` : `We keep what you write, without your IP address, until it reaches us, and for ${REPORT_TTL_DAYS} days at most. `}
+    <a href={`${privacy}#reports`}>{es ? 'Aviso de privacidad' : 'Privacy notice'}</a>.
+    {es ? 'Los problemas de seguridad también se pueden contar ' : 'Security problems can also be told '}<a href={advisories}>{es ? 'en privado en GitHub' : 'privately on GitHub'}</a>.
+  </p>
+</article>
+
+<script>
+  import { installReportForm } from '../../lib/report-client';
+  installReportForm(document, window);
+</script>
+
+<style>
+  .rp-form { display: grid; gap: 1.1rem; max-width: 34rem; margin: 1.5rem 0 0; }
+  .rp-form[hidden] { display: none; }
+  .rp-form label { display: grid; gap: 0.35rem; color: var(--text-primary); }
+  .rp-form small { color: var(--text-secondary); font-size: var(--size-control); }
+  .rp-form input, .rp-form select, .rp-form textarea { width: 100%; min-height: 44px; padding: 0.6rem 0.75rem; border: 1px solid var(--field-border); border-radius: var(--radius-panel); background: var(--bg-card); color: var(--text-primary); font: 400 var(--size-body)/1.45 var(--font-text); }
+  .rp-form textarea { resize: vertical; }
+  .rp-form button { justify-self: start; min-height: 44px; padding: 0 1.5rem; }
+  .rp-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .rp-status:empty { display: none; }
+  .rp-status { margin: 1rem 0 0; font-weight: 600; }
+  .rp-note { margin-top: 1.5rem; font-size: var(--size-control); color: var(--text-secondary); }
+</style>

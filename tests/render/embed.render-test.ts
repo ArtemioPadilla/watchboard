@@ -237,13 +237,11 @@ describe('/embeds/ documentation', () => {
 });
 
 describe('links to the documentation', () => {
-  const meta = { lastUpdated: '2026-12-08T00:00:00Z', footerNote: 'Note' };
-
   it('the footer links /embeds/ next to methodology and corrections, in the page locale', async () => {
-    const en = await render(Footer, `/${SLUG}/`, { meta, trackerSlug: SLUG });
-    expect(en).toMatch(/data-footer-link="corrections">[\s\S]*?<a href="\/embeds\/" data-footer-link="embeds">/);
-    const es = await render(Footer, `/es/${SLUG}/`, { meta, trackerSlug: SLUG });
-    expect(es).toContain('<a href="/es/embeds/" data-footer-link="embeds">');
+    const en = await render(Footer, `/${SLUG}/`, { locale: 'en' });
+    expect(en).toMatch(/data-footer-link="corrections"[\s\S]*?<a href="\/embeds\/"[^>]*data-footer-link="embed"/);
+    const es = await render(Footer, `/es/${SLUG}/`, { locale: 'es' });
+    expect(es).toMatch(/<a href="\/es\/embeds\/"[^>]*data-footer-link="embed"/);
   });
 
   it('the Embed dialog links the docs, previews same-origin and uses the shared snippet', async () => {
@@ -260,7 +258,7 @@ describe('/api/ terms (decision LI)', () => {
   it('says embedding the unmodified card is free and links the reuse template for the rest', async () => {
     const html = await render(ApiPage, '/api/');
     const terms = text(html.slice(html.indexOf('data-api-terms'), html.indexOf('</section>', html.indexOf('data-api-terms'))));
-    expect(terms).toContain('Embedding a tracker card');
+    expect(terms).toContain('Embedding a topic card');
     expect(terms).toContain('unmodified');
     expect(terms).toContain('is free too');
     expect(terms).toContain('training an AI model');

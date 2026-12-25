@@ -11,19 +11,21 @@
     "delta": "+31% vs 2024",
     "deltaNote": "Highest homicide rate recorded since at least 2014, making Ecuador the most homicidal country in Latin America for a third consecutive year.",
     "lastUpdated": "2026-12-19",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://insightcrime.org/news/insight-crime-2025-homicide-round-up/"
   },
   {
     "id": "homicides-2024-rate",
-    "label": "2024 Homicide Rate",
-    "value": "39.3–46.5 per 100,000",
+    "label": "Homicides per 100,000 People (2024)",
+    "value": "38.8",
     "color": "amber",
-    "source": "World Bank / InSight Crime / Macrotrends",
+    "source": "InSight Crime, via Bloomberg Línea (2024)",
     "contested": true,
-    "contestNote": "Estimates vary by methodology: some sources report a 14% decline from 2023's 45.7/100k to ~39.3/100k in 2024, while others (Statista/Macrotrends) cite a rate as high as 46.5/100k — an eightfold increase from 5.8/100k in 2018.",
+    "contestNote": "Count of InSight Crime; the rate was 45.7 in 2023 and 5.8 in 2018. Others give higher figures for 2024.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/estos-son-los-paises-mas-violentos-de-latinoamerica-ecuador-atraviesa-su-peor-momento/"
   },
   {
     "id": "internally-displaced-total",
@@ -34,7 +36,8 @@
     "contested": false,
     "trend": "up",
     "deltaDetail": { "value": 184000, "direction": "up", "period": "since Aug 2026 figure of ~132,000" },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.primicias.ec/seguridad/record-violencia-crimina-ecuatorianos-desplazamiento-forzado-interno-124088/"
   },
   {
     "id": "cocaine-seized-posorja-2024",
@@ -45,19 +48,21 @@
     "contested": false,
     "delta": "~3x 2023 total",
     "lastUpdated": "2026-08-20T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.occrp.org/es/ficher/manchados-de-sangre-nuevo-puerto-lleva-a-carteles-de-la-droga-a-pueblo-pesquero-en-ecuador"
   },
   {
     "id": "tourism-decline-2024",
     "label": "International Tourist Arrivals (2024)",
-    "value": "1.26 million (-12.6%)",
+    "value": "1.26 million (-11.5%)",
     "color": "red",
-    "source": "Ecuador Ministry of Tourism / Focus on Travel News",
+    "source": "Ecuador Ministry of Tourism, via El Universo (2024)",
     "contested": false,
     "trend": "down",
     "deltaNote": "Down 43.4% from 2019's pre-pandemic peak of ~2.5 million visitors; Galápagos visits fell 26% in the same period.",
-    "lastUpdated": "2026-08-20T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.eluniverso.com/noticias/ecuador/quito-fondo-promocion-turistica-extranjeros-ecuador-nota/"
   },
   {
     "id": "litoral-penitentiary-overcrowding",
@@ -73,12 +78,13 @@
     "label": "Attacks on Journalists (2024)",
     "value": "131 incidents",
     "color": "red",
-    "source": "Reporters Without Borders / Fundamedios",
+    "source": "IACHR Special Rapporteur, via Expreso (2024)",
     "contested": false,
-    "deltaNote": "At least 15 journalists went into exile in the two years to 2025; 11 media workers have been killed since 2021.",
+    "deltaNote": "Count of the Inter-American Commission’s rapporteur; Fundamedios counted 194. At least 15 journalists went into exile in the two years to 2025, and 11 media workers have been killed since 2021.",
     "trend": "up",
     "lastUpdated": "2026-08-20T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.expreso.ec/actualidad/relatoria-cidh-15-periodistas-exiliados-violencia-ecuador-234043.html"
   },
   {
     "id": "extrajudicial-killing-complaints",
@@ -91,7 +97,8 @@
     "trend": "down",
     "delta": "-44 vs 2024",
     "lastUpdated": "2026-08-20T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/report/2026/07/21/a-dangerous-partnership/abuses-unanswered-questions-and-us-ecuador-security"
   },
   {
     "id": "emergency-calls-jul-aug-2026",
@@ -103,34 +110,33 @@
     "delta": "68.3% security-related",
     "deltaNote": "Cited by President Noboa's government as justification for extending the state of exception 30 more days via Decree 472, signed August 14, 2026.",
     "lastUpdated": "2026-08-21T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.primicias.ec/politica/presidente-daniel-noboa-renueva-estado-excepcion-provincias-cantones-ecuador-130323/"
   },
   {
     "id": "homicides-jan-jul-2026",
     "label": "Homicides, January–July 2026",
     "value": "4,882",
     "color": "red",
-    "source": "Ecuador Ministerio del Interior (via Prensa Latina)",
+    "source": "Primicias / Interior Ministry (Aug 2026)",
     "contested": false,
     "trend": "down",
     "delta": "-413 vs same period 2025",
     "deltaNote": "Second-most-violent January–July on record after 2025's 5,295; still averages 23 homicides/day. Guayas province leads with 2,028, followed by Manabí (705), El Oro (634), and Los Ríos (558).",
     "lastUpdated": "2026-08-24T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.primicias.ec/seguridad/homicidios-aumento-ecuador-julio2026-crisis-seguridad-130726/"
   },
   {
     "id": "homicides-jan-sep-2026",
-    "label": "Homicides, January–September 2026 (est.)",
-    "value": "~5,400",
+    "label": "Homicides, January–September 2026",
+    "value": "6,286",
     "color": "red",
-    "source": "La República (Ecuador) projection via Ministerio del Interior data",
+    "source": "Extra / Interior Ministry (Jan–Sep 2026)",
     "contested": true,
-    "contestNote": "Figure is a projection combining the confirmed 4,882 Jan-Jul cases with the ~23/day average through Sep 4, 2026; not yet an official cumulative count.",
-    "trend": "down",
-    "delta": "-7.8% vs same period 2025",
-    "deltaNote": "Second-most-violent January-September period on record after 2025, averaging one violent death every 63 minutes nationwide.",
-    "lastUpdated": "2026-09-08T17:57:38.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/homicidios-bajan-ecuador-violencia-ensana-provincias-oro-165762.html"
   },
   {
     "id": "gdo-membership-2026",

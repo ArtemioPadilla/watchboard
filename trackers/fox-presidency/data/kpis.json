@@ -4,22 +4,24 @@
     "label": "Years of PRI Rule Ended",
     "value": "71 years",
     "color": "blue",
-    "source": "IFE Official Results, July 2, 2000",
+    "source": "AP via Deseret News, Jul 2000",
     "contested": false,
     "delta": "First democratic transition",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.deseret.com/2000/7/3/19516234/voters-end-71-years-of-pri-rule-in-mexico/"
   },
   {
     "id": "fox-election-margin",
     "label": "Fox Victory Margin (2000)",
-    "value": "42.52% vs 36.11%",
+    "value": "42.52% vs 36.10%",
     "color": "blue",
-    "source": "IFE (Instituto Federal Electoral), July 2000",
+    "source": "Georgetown PDBA, IFE results 2000",
     "contested": false,
-    "delta": "+6.41 pts over PRI",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "delta": "+6.42 pts over PRI",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://pdba.georgetown.edu/Elecdata/Mexico/fed2000.html"
   },
   {
     "id": "inflation-reduction",
@@ -32,7 +34,8 @@
     "trend": "down",
     "deltaNote": "Brought below 4% for first time in decades",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=MX"
   },
   {
     "id": "gdp-growth-avg",
@@ -45,7 +48,8 @@
     "deltaNote": "2001–2002 recession caused by US downturn and 9/11",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=MX"
   },
   {
     "id": "remittances-2006",
@@ -58,7 +62,8 @@
     "trend": "up",
     "deltaNote": "Tripled during Fox presidency; 2nd-largest foreign exchange source",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT?locations=MX"
   },
   {
     "id": "poverty-reduction",
@@ -71,42 +76,45 @@
     "delta": "-9.2 pts",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/SI.POV.LMIC?locations=MX"
   },
   {
     "id": "oportunidades-families",
     "label": "Oportunidades Program Beneficiaries",
     "value": "~5 million families",
     "color": "blue",
-    "source": "SEDESOL (Secretaría de Desarrollo Social)",
+    "source": "INSP evaluation, 2006",
     "contested": false,
     "delta": "Up from ~2.5m under Zedillo",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.insp.mx/images/stories/Produccion/pdf/EVEXIMPO/oport06-tI-salyeduc.pdf"
   },
   {
     "id": "election-2006-margin",
     "label": "2006 Election Margin (Calderón–AMLO)",
     "value": "0.58%",
     "color": "red",
-    "source": "IFE / TRIFE Official Results",
+    "source": "El Cotidiano (UAM), 2007",
     "contested": true,
     "contestNote": "AMLO refused to accept result; TRIFE validated election but acknowledged Fox's irregular public statements and illegal business community campaign ads",
     "delta": "~243,000 votes out of 41 million",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://biblat.unam.mx/hevila/ElCotidiano/2007/no145/1.pdf"
   },
   {
     "id": "seguro-popular-enrolled",
     "label": "Seguro Popular Enrollees (2006)",
-    "value": "~5 million families",
+    "value": "4.6 million families",
     "color": "blue",
-    "source": "Secretaría de Salud / World Health Organization",
+    "source": "CEFP, Chamber of Deputies, 2007",
     "contested": false,
     "delta": "New program (launched 2003–2004)",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
+    "lastUpdated": "2026-12-25",
     "static": true
   },
   {
@@ -118,6 +126,7 @@
     "contested": false,
     "deltaNote": "Includes $12.5bn Citigroup-Banamex acquisition",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=MX"
   }
 ]

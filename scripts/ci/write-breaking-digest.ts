@@ -82,6 +82,11 @@ const claimed = Array.isArray(structured.eventIds)
   ? [...new Set(structured.eventIds.map((id) => (typeof id === 'string' && typeof merged[id] === 'string' ? (merged[id] as string) : id)))]
   : structured.eventIds;
 const eventIds = pickEventIds({ claimed, existing, added, sourceUrls });
+if (Array.isArray(claimed) && claimed.length && !eventIds.length) {
+  // Everything the agent wrote was taken out (settle-published.ts: another year's story): there is no news to tell.
+  console.log(`::notice::write-breaking-digest: none of the events reported for ${tracker} is in its files any more; no digest`);
+  process.exit(0);
+}
 let summaryEs: string | undefined;
 if (structured.summaryEs !== undefined) {
   const es = checkSpanishSummary(structured.summaryEs, first.summary || '');

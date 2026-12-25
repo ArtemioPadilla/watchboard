@@ -8,12 +8,15 @@
  * src/lib/source-tiers.ts); only the prose is written here. When the pipeline
  * changes, change this page in the same PR.
  */
+import { tierName } from '../../lib/tier-utils';
+import TierPill from './TierPill.astro';
 import { PIPELINE_NUMBERS, REPO_URL, correctionIssueUrl, tierRows } from '../../lib/methodology';
 import { coverageMethodNumbers } from '../../lib/coverage/coverage-node';
 import { MATCH_RULES } from '../../lib/coverage/cluster';
 import { MIN_OUTLETS, MIN_RATED_OUTLETS } from '../../lib/coverage/perspectives';
 import * as EDITION from '../../lib/edition';
 import * as THREADS from '../../lib/ontology/threads';
+import { pageHref } from '../../lib/site-menu';
 import { correctionsPath, disclosureLabel, methodologyLabel } from '../../lib/ai-disclosure';
 
 interface Props {
@@ -26,17 +29,13 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const n = PIPELINE_NUMBERS;
 const rows = tierRows();
 const issueUrl = correctionIssueUrl();
+const reportHref = pageHref('/report/', locale, basePath).href;
 const correctionsHref = correctionsPath(locale, basePath);
-
-const TIER_NAME = {
-  en: { 1: 'Official / primary', 2: 'Major outlet', 3: 'Other outlets and institutions', 4: 'Unverified' },
-  es: { 1: 'Oficial / primaria', 2: 'Medio importante', 3: 'Otros medios e instituciones', 4: 'No verificada' },
-} as const;
 
 const es = locale === 'es';
 const cov = coverageMethodNumbers();
 ---
-<article class="method-page" lang={locale}>
+<article class="reading-page method-page" lang={locale}>
   <p class="method-label" data-ai-label>{disclosureLabel('ai', locale)} · {methodologyLabel(locale)}</p>
   <h1>{es ? 'Metodología' : 'Methodology'}</h1>
   {es ? (
@@ -63,6 +62,7 @@ const cov = coverageMethodNumbers();
     <a href="#daily-edition">{es ? 'La edición del día' : 'The daily edition'}</a>
     <a href="#storylines">{es ? 'Los hilos' : 'Storylines'}</a>
     <a href="#limits">{es ? 'Límites conocidos' : 'Known limits'}</a>
+    <a href="#photos">{es ? 'Las fotos' : 'Photos'}</a>
     <a href="#report">{es ? 'Reportar un error' : 'Report an error'}</a>
   </nav>
 
@@ -94,41 +94,41 @@ const cov = coverageMethodNumbers();
     ) : (
       <p>
         A script reads RSS feeds, Bluesky and Telegram channels and scores each headline by matching its words against
-        each tracker's keywords, weighted by the source's tier. The names of the people, groups and places a tracker's
-        own events mention most also count, in four languages; when a headline names one that several trackers follow,
+        each topic's keywords, weighted by the source's tier. The names of the people, groups and places a topic's
+        own events mention most also count, in four languages; when a headline names one that several topics follow,
         it is queued for each of them, but the alert goes out once. No language model and no person is involved. At a
         score ≥ {n.lightScanHigh} (and a minimum of substance) the headline may go out as an
         <strong>unverified automated alert</strong> on Telegram and Bluesky, but only when a tier ≤ {n.publicAlertMaxTier}
         source published it or at least {n.corroborationMinSources} independent outlets of tier ≤ {n.corroborationMaxTier} did,
         and only when the headline reports something that happened: an event word (killed, struck, arrested,
-        resigned…) other than the tracker's own name, or a figure, or at least {n.alertMomentumMinSources} independent
+        resigned…) other than the topic's own name, or a figure, or at least {n.alertMomentumMinSources} independent
         outlets carry the story. Meetings, summits, cooperation frameworks, reactions without a figure and analysis or
         retrospective pieces do not go out as alerts; the rule was calibrated against which alerts later became
-        confirmed tracker events. Otherwise it is queued. The alert shows the headline as the outlet published it (without its byline, short
-        links or hashtags), one line of context taken only from the tracker's own data when there is any (a related
-        figure with its date, or the latest logged event), the tracker link and, last, "Automated alert, not yet
+        confirmed topic events. Otherwise it is queued. The alert shows the headline as the outlet published it (without its byline, short
+        links or hashtags), one line of context taken only from the topic's own data when there is any (a related
+        figure with its date, or the latest logged event), the topic link and, last, "Automated alert, not yet
         verified" with the publisher and its tier. At ≥ {n.lightScanModerate} it is queued for the heavy scan; below
         that it is discarded.
-        The light scan never writes tracker data. Every decision is logged in the
+        The light scan never writes topic data. Every decision is logged in the
         <a href={`${basePath}breaking-news-audit/`}>public audit</a> and the
         <a href={`${basePath}rss/light-scan.xml`}>light-scan RSS feed</a>.
       </p>
     )}
 
-    <h3>{es ? '2. Escaneo pesado — cada 6 horas, IA' : '2. Heavy scan — every 6 hours, AI'}</h3>
+    <h3>{es ? '2. Escaneo pesado — varias veces al día, IA' : '2. Heavy scan — several times a day, AI'}</h3>
     {es ? (
       <p>
         Un modelo de lenguaje lee los candidatos de la cola y de una nueva ronda de fuentes y decide para cada uno:
         actualizar un tema existente, proponer un tema nuevo, aplazar o descartar. Luego un agente de IA por
-        tema afectado escribe el evento, sus fuentes y, si corresponde, un resumen de última hora. Un tema nuevo
-        se crea como borrador invisible y avisa a una persona: no se publica hasta que una persona lo aprueba.
+        tema afectado escribe el evento, sus fuentes y, si corresponde, un resumen de última hora. Un tema nuevo entra en
+        una cola de propuestas: no se publica hasta que una persona lo aprueba.
       </p>
     ) : (
       <p>
         A language model reads the queued candidates plus a fresh poll of sources and decides, for each: update an
-        existing tracker, propose a new tracker, defer, or discard. An AI agent per affected tracker then writes the
-        event, its sources and, where warranted, a breaking digest. A new tracker is created as an invisible draft and
-        opens an issue: it is not published until a person approves it.
+        existing topic, propose a new topic, defer, or discard. An AI agent per affected topic then writes the
+        event, its sources and, where warranted, a breaking digest. A new topic goes to a queue of proposals: it is not
+        published until a person approves it.
       </p>
     )}
 
@@ -145,7 +145,7 @@ const cov = coverageMethodNumbers();
       </p>
     ) : (
       <p>
-        For each tracker that is due, an AI agent researches the web (it is asked for at least {n.nightlyMinSearches}
+        For each topic that is due, an AI agent researches the web (it is asked for at least {n.nightlyMinSearches}
         {' '}searches and {n.nightlyMinFetches} page reads) and updates events, KPIs and the day's digest. A
         <strong> structured run report</strong> records what the agent says it did, the tools it actually called and the
         files that changed. Before anything is published the output goes through schema validation (with a fix agent
@@ -159,21 +159,23 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         El video diario, sus subtítulos y su narración (voz sintética), los mensajes de Telegram con actualizaciones de
-        temas y las publicaciones en redes se generan con IA a partir de los mismos datos. En X solo se publica lo
-        que una persona aprobó. Los feeds RSS y la API JSON pública llevan la misma etiqueta de IA que esta página.
+        temas y las publicaciones en redes se generan con IA a partir de los mismos datos. En Bluesky y en X se publica
+        sin que una persona lo lea antes: reglas fijas comprueban cada texto contra los datos del tema (toda cifra tiene que
+        estar en ellos) y descartan lo que no pasa. En X, además, no salen avisos de última hora y hay un máximo de tres al día. Los feeds RSS y la API JSON pública llevan la misma etiqueta de IA que esta página.
       </p>
     ) : (
       <p>
-        The daily video, its captions and its narration (a synthetic voice), the Telegram tracker updates and the social
-        posts are generated with AI from the same data. On X, only posts a person approved are published. The RSS feeds
-        and the public JSON API carry the same AI label as this page.
+        The daily video, its captions and its narration (a synthetic voice), the Telegram topic updates and the social
+        posts are generated with AI from the same data. On Bluesky and X they are published without a person reading them
+        first: fixed rules check every text against the topic's data (each figure has to be in it) and drop what does not
+        pass. On X there are also no breaking-news posts, and three a day at most. The RSS feeds and the public JSON API carry the same AI label as this page.
       </p>
     )}
   </section>
 
   <section id="ai">
     <h2>{es ? 'Qué es IA y qué no' : 'What is AI and what is not'}</h2>
-    <div class="method-table-wrap">
+    <div class="method-table-wrap" tabindex="0">
       <table class="method-table">
         <thead>
           <tr><th>{es ? 'Parte' : 'Part'}</th><th>{es ? 'Quién lo hace' : 'Who does it'}</th></tr>
@@ -181,12 +183,12 @@ const cov = coverageMethodNumbers();
         <tbody>
           <tr><td>{es ? 'Títulos y detalle de eventos, resúmenes, titulares, KPI, afirmaciones enfrentadas' : 'Event titles and details, digests, headlines, KPIs, contested claims'}</td><td data-who="ai">{es ? 'IA (modelo de lenguaje), sin revisión humana previa' : 'AI (language model), not reviewed by a person first'}</td></tr>
           <tr><td>{es ? 'Traducciones al español, francés y portugués' : 'Spanish, French and Portuguese translations'}</td><td data-who="ai">{es ? 'IA' : 'AI'}</td></tr>
-          <tr><td>{es ? 'Video diario, narración, Telegram, redes sociales' : 'Daily video, narration, Telegram, social posts'}</td><td data-who="ai">{es ? 'IA; en X, aprobado por una persona' : 'AI; on X, approved by a person'}</td></tr>
+          <tr><td>{es ? 'Video diario, narración, Telegram, redes sociales' : 'Daily video, narration, Telegram, social posts'}</td><td data-who="ai">{es ? 'IA; en redes, revisado por reglas, no por una persona' : 'AI; social posts are checked by rules, not by a person'}</td></tr>
           <tr><td>{es ? 'Alertas del escaneo ligero' : 'Light-scan alerts'}</td><td data-who="automated">{es ? 'Automático por palabras clave, sin IA, sin verificar' : 'Automated keyword scoring, no AI, unverified'}</td></tr>
           <tr><td>{es ? 'Nivel de cada fuente' : 'Each source\'s tier'}</td><td data-who="rule">{es ? 'Tabla fija en el código (abajo)' : 'Fixed table in the code (below)'}</td></tr>
           <tr><td>{es ? 'Marca "sin verificar"' : '"Unverified" mark'}</td><td data-who="rule">{es ? 'Regla fija en el código (abajo)' : 'Fixed rule in the code (below)'}</td></tr>
           <tr><td>{es ? 'Contadores de días, índice de actividad, capas de mapa en vivo' : 'Day counters, activity index, live map layers'}</td><td data-who="rule">{es ? 'Cálculo determinista o datos de terceros' : 'Deterministic computation or third-party feeds'}</td></tr>
-          <tr><td>{es ? 'Código, configuración de temas, aprobación de temas nuevos, registro de correcciones' : 'Code, tracker configuration, approval of new trackers, corrections log'}</td><td data-who="human">{es ? 'Personas' : 'People'}</td></tr>
+          <tr><td>{es ? 'Código, configuración de temas, aprobación de temas nuevos, registro de correcciones' : 'Code, topic configuration, approval of new topics, corrections log'}</td><td data-who="human">{es ? 'Personas' : 'People'}</td></tr>
         </tbody>
       </table>
     </div>
@@ -211,7 +213,7 @@ const cov = coverageMethodNumbers();
         and a source can never claim a better tier than the table allows. Each rule below is quoted from the code.
       </p>
     )}
-    <div class="method-table-wrap">
+    <div class="method-table-wrap" tabindex="0">
       <table class="method-table method-tiers">
         <thead>
           <tr><th>{es ? 'Nivel' : 'Tier'}</th><th>{es ? 'Regla' : 'Rule'}</th><th>{es ? 'Ejemplos de la tabla' : 'Examples from the table'}</th></tr>
@@ -219,7 +221,7 @@ const cov = coverageMethodNumbers();
         <tbody>
           {rows.map((r) => (
             <tr data-tier={r.tier}>
-              <td><span class={`method-tier tier-${r.tier}`}>T{r.tier}</span> {TIER_NAME[locale][r.tier]}</td>
+              <td><TierPill tier={r.tier} locale={locale} /> {tierName(r.tier, locale)}</td>
               <td lang="en">{r.rule}</td>
               <td class="method-listed">
                 {r.listed.join(', ')}
@@ -415,15 +417,49 @@ const cov = coverageMethodNumbers();
         En una revisión manual de diciembre de 2026 sobre 100 eventos publicados entre octubre y diciembre no apareció
         ningún hecho inventado, pero 16 tenían un error de contenido: una fecha, una cifra, un marco exagerado, una
         atribución equivocada o un duplicado. Muchos más citaban una fuente con un nivel mejor del que merecía, que es lo
-        que la tabla fija corrige ahora. Lee los datos como un punto de partida y comprueba las fuentes citadas antes de
-        apoyarte en una cifra.
+        que la tabla fija corrige ahora. Los 16 se corrigieron el 24 de diciembre y están en el <a href={correctionsHref}>registro
+        de correcciones</a>; en lo que no se revisó quedan otros. Lee los datos como un punto de partida y comprueba las
+        fuentes citadas antes de apoyarte en una cifra.
       </p>
     ) : (
       <p>
         A manual review in December 2026 of 100 events published between October and December found no invented events,
         but 16 had a content error: a date, a figure, an overstated framing, a wrong attribution or a duplicate. Many more
-        cited a source at a better tier than it deserved, which the fixed table now corrects. Read the data as a starting
-        point and check the cited sources before relying on a figure.
+        cited a source at a better tier than it deserved, which the fixed table now corrects. The 16 were corrected on
+        December 24 and are in the <a href={correctionsHref}>corrections log</a>; others remain in what was not reviewed.
+        Read the data as a starting point and check the cited sources before relying on a figure.
+      </p>
+    )}
+    {es ? (
+      <p>
+        X suspendió nuestra cuenta en abril de 2026 por «comportamiento no auténtico». Al volver quitamos los chistes, las
+        opiniones, los distintos tonos y los demás idiomas: hoy es una sola voz, en inglés, con las reglas de arriba.
+      </p>
+    ) : (
+      <p>
+        X suspended our account in April 2026 for "inauthentic behavior". When it came back we removed the jokes, the
+        opinions, the different voices and the other languages: today it is one voice, in English, under the rules above.
+      </p>
+    )}
+  </section>
+
+  <section id="photos">
+    <h2>{es ? 'Las fotos' : 'Photos'}</h2>
+    {es ? (
+      <p>
+        Las fotos son de los medios que citamos, no nuestras. Mostramos la que cada medio elige para que su nota se vea al
+        compartirla, con su crédito y un enlace a la nota. No guardamos copias: tu navegador la pide al servidor del medio.
+        Las de hechos antiguos vienen de Wikimedia Commons. En el video del día sale recortada, con el crédito en pantalla.
+        Si una foto es tuya y quieres que la quitemos o que cambiemos el crédito, <a href={`${reportHref}?kind=photo`}>escríbenos</a>
+        con el enlace de la página: la quitamos sin pedir explicaciones.
+      </p>
+    ) : (
+      <p>
+        The photos belong to the outlets we cite, not to us. We show the one each outlet chooses for its story to be seen
+        with when it is shared, with its credit and a link to the story. We keep no copies: your browser asks the outlet's
+        server for it. Those of older events come from Wikimedia Commons. The daily video shows it cropped, with the credit on screen.
+        If a photo is yours and you want it removed or credited differently, <a href={`${reportHref}?kind=photo`}>write to us</a> with
+        the link of the page: we take it down, no questions asked.
       </p>
     )}
   </section>
@@ -432,14 +468,14 @@ const cov = coverageMethodNumbers();
     <h2>{es ? 'Cómo reportar un error' : 'How to report an error'}</h2>
     {es ? (
       <p>
-        Llena el formulario de corrección, que se abre en GitHub: <a href={issueUrl}>reportar un error</a>. Indica
-        el tema, la sección, qué está mal y un enlace a una fuente con el dato correcto. Las correcciones que afectan a
+        <a href={reportHref}>Escríbenos</a>, sin cuenta ni correo: qué está mal, en qué página y, si lo tienes, un enlace a
+        una fuente con el dato correcto. También puedes <a href={issueUrl}>abrir un issue en GitHub</a>. Las correcciones que afectan a
         lo publicado quedan en el <a href={correctionsHref}>registro de correcciones</a>.
       </p>
     ) : (
       <p>
-        Open a GitHub issue with the data-correction template: <a href={issueUrl}>report an error</a>. Give the tracker,
-        the section, what is wrong and a link to a source with the correct information. Corrections to published data are
+        <a href={reportHref}>Write to us</a>, with no account or email: what is wrong, on which page and, if you have it, a
+        link to a source with the correct information. You can also <a href={issueUrl}>open a GitHub issue</a>. Corrections to published data are
         listed in the <a href={correctionsHref}>corrections log</a>.
       </p>
     )}
@@ -447,12 +483,7 @@ const cov = coverageMethodNumbers();
 </article>
 
 <style>
-  .method-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
-  .method-page h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0.25rem 0 0.75rem; }
-  .method-page h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2.25rem 0 0.5rem; }
   .method-page h3 { font-size: 1.05rem; margin: 1.25rem 0 0.25rem; }
-  .method-page p { color: var(--text-secondary); font-size: 1rem; margin: 0.4rem 0; }
-  .method-page a { color: var(--accent-blue); }
   .method-label { font-size: 0.75rem !important; color: var(--accent-purple) !important; }
   .method-lead { font-size: 1rem !important; color: var(--text-primary) !important; }
   .method-toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.9rem; margin: 1rem 0; }
@@ -461,10 +492,5 @@ const cov = coverageMethodNumbers();
   .method-table th, .method-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
   .method-table th { color: var(--text-secondary); font-size: 0.75rem; }
   .method-listed { font-size: 0.8125rem; color: var(--text-muted); }
-  .method-tier { font-weight: 700; }
-  .method-tier.tier-1 { color: var(--tier-1); }
-  .method-tier.tier-2 { color: var(--tier-2); }
-  .method-tier.tier-3 { color: var(--tier-3); }
-  .method-tier.tier-4 { color: var(--tier-4); }
   .method-code-ref { font-family: var(--font-code); font-size: 0.75rem !important; }
 </style>

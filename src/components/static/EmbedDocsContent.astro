@@ -54,7 +54,7 @@ const snippet = iframeSnippet(slug, name, { lang: defaultLang }, site);
 const previewSrc = embedUrl(slug, { lang: defaultLang }, basePath);
 const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'responsive');
 ---
-<article class="embed-docs" lang={locale}>
+<article class="reading-page embed-docs" lang={locale}>
   <p class="embed-docs-label" data-ai-label>{disclosureLabel('ai', locale)} · <a href={methodologyHref}>{methodologyLabel(locale)}</a></p>
   <h1>{es ? 'Inserta Watchboard en tu sitio' : 'Embed Watchboard on your site'}</h1>
   {es ? (
@@ -66,7 +66,7 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
     </p>
   ) : (
     <p class="embed-docs-lead">
-      For journalists, bloggers and newsrooms: every Watchboard tracker has a small card that goes in an article with an
+      For journalists, bloggers and newsrooms: every Watchboard topic has a small card that goes in an article with an
       <code>&lt;iframe&gt;</code> and keeps itself current: the code you paste never changes, the card does.
       <strong>Embedding it is free: no need to ask</strong>, as long as the card stays unmodified, with its attribution,
       the link back and the AI label intact (<a href="#license">conditions</a>).
@@ -99,12 +99,12 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
         </>
       ) : (
         <>
-          <li>The tracker's name and icon, and its day count (days since the tracker's start date).</li>
+          <li>The topic's name and icon, and its day count (days since the topic's start date).</li>
           <li>
             On topics still followed, a freshness badge computed in the reader's browser: <strong>Up to date</strong> if every figure
             it shows was checked in the last {EMBED_FRESH_DAYS} days. If one is older there is no badge, and the days they were checked are in amber.
           </li>
-          <li>The tracker's first three key figures (KPIs), the same ones that head its dashboard, without their notes, "disputed" where sources disagree, and the days they were checked. Each links the page it comes from; an asterisk marks those that have none yet.</li>
+          <li>The topic's first three key figures (KPIs), the same ones that head its dashboard, without their notes, "disputed" where sources disagree, and the days they were checked. Each links the page it comes from; an asterisk marks those that have none yet.</li>
           <li>An "Open on Watchboard" link to the full dashboard, with sources, map and timeline.</li>
           <li>The label "{shortDisclosureLabel('ai', 'en')}", linking to the methodology.</li>
         </>
@@ -127,12 +127,12 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
 
   <section id="code">
     <h2>{es ? 'Código y vista previa' : 'Code and live preview'}</h2>
-    <p>{es ? 'Elige el tema y las opciones, copia el código y pégalo en el modo HTML de tu editor.' : 'Pick a tracker and the options, copy the code and paste it into your editor\'s HTML mode.'}</p>
+    <p>{es ? 'Elige el tema y las opciones, copia el código y pégalo en el modo HTML de tu editor.' : 'Pick a topic and the options, copy the code and paste it into your editor\'s HTML mode.'}</p>
 
     <div class="embed-gen" data-embed-generator data-site={site} data-base={basePath}>
       <div class="embed-gen-controls">
         <label>
-          <span>{es ? 'Tema' : 'Tracker'}</span>
+          <span>{es ? 'Tema' : 'Topic'}</span>
           <select data-embed-field="slug">
             {trackers.map((t) => <option value={t.slug} selected={t.slug === slug}>{t.name}</option>)}
           </select>
@@ -374,13 +374,8 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
 </script>
 
 <style>
-  .embed-docs { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
-  .embed-docs h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0.25rem 0 0.75rem; }
-  .embed-docs h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2.25rem 0 0.5rem; }
   .embed-docs p, .embed-docs li { color: var(--text-secondary); font-size: 1rem; }
-  .embed-docs p { margin: 0.4rem 0; }
   .embed-docs ul, .embed-docs ol { margin: 0.4rem 0 0.4rem 1.2rem; }
-  .embed-docs a { color: var(--accent-blue); }
   .embed-docs code { font-family: var(--font-code); font-size: 0.78rem; }
   .embed-docs pre { background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-panel); padding: 0.75rem 1rem; white-space: pre-wrap; word-break: break-all; margin: 0.5rem 0; }
   .embed-docs pre code { color: var(--accent-blue); }

@@ -84,6 +84,18 @@ describe('latestRows', () => {
     expect(es[1].lang).toBeUndefined();
   });
 
+  it('says a title in the page\'s language by itself: the memory has it, or the day\'s edition told it', () => {
+    const rows = latestRows(events, {
+      ...o, locale: 'es', english: new Set(['a', 'b', 'c']),
+      say: (text) => (text === 'b' ? { text: 'be' } : { text, lang: 'en' }), told: new Map([['a', { title: 'La a', text: 'Sobre la a.' }]]),
+    });
+    expect(rows[0]).toMatchObject({ title: 'La a', detail: 'Sobre la a.' });
+    expect([rows[0].lang, rows[0].detailLang]).toEqual([undefined, undefined]);
+    expect(rows[1]).toMatchObject({ title: 'be', detail: 'About b.', detailLang: 'en' });
+    expect(rows[1].lang).toBeUndefined();
+    expect(rows[2]).toMatchObject({ title: 'c', lang: 'en' });
+  });
+
   it('in Spanish opens the event whose page exists in Spanish', () => {
     const es = latestRows(events, { ...o, locale: 'es', basePath: '/wb/', spanish: new Set(['b']) });
     expect(es[1]).toMatchObject({ href: '/wb/es/x/events/2026-12-19-b/' });

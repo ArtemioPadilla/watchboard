@@ -115,7 +115,7 @@ jobs:
           show_full_output: false
           claude_args: >-
             --allowedTools "Read,Edit(/.edition/raw.json)"
-            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Write the texts of today's Watchboard edition. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.
 

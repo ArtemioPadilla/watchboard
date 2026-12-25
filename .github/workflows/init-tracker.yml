@@ -326,7 +326,7 @@ jobs:
           # already exist" and the snapshot checked.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the init agent's writes
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
@@ -629,6 +629,8 @@ jobs:
             - kpis.json: Most important quantitative metrics. `value` is a number or a range and its unit, at most 40
               characters; `label` what is measured, at most 60. A status is an event, not a KPI. Never cite a wiki.
               econ.json follows the same rules and never repeats a KPI.
+            - Notes (`contestNote`, `deltaNote`, a casualties `note`): at most 3 sentences and 60 words, what the
+              figure counts and who disputes it. `footerNote`: the main sources, at most 45 words.
             - casualties.json, econ.json: Only if relevant to topic. `killed` is deaths only ("casualties" means killed and
               injured). econ `series` [{date, value}] only from a page that prints the figures, with seriesSource; never sparkData.
             - meta.json: Update dayCount, dateline, heroHeadline, lastUpdated.
@@ -658,7 +660,7 @@ jobs:
           # init job): JSON files of this tracker and nowhere else on the runner.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the seed agent's writes
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
@@ -741,6 +743,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: npx tsx scripts/settle-evidence.ts --base HEAD --tracker "$TRACKER_SLUG" --budget-seconds 240
+
+      - name: Settle notes
+        # A note over its limit keeps its opening (scripts/settle-notes.ts).
+        if: steps.seed_changes.outputs.changed == 'true' && steps.seed_json.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-notes.ts --base HEAD --tracker "$TRACKER_SLUG"
 
       - name: Keep figures that are figures, and one of each
         # scripts/settle-figures.ts: a KPI that is a status or a sentence is left out.

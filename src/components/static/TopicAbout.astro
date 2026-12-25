@@ -1,0 +1,83 @@
+---
+/**
+ * What a topic's page is and what it is not, in English and Spanish. The one
+ * place that said "this is not legal advice" was in English, behind a link in
+ * Spanish that did not say so (hallazgo 6.5, 24 Dec 2026).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { TrackerConfig } from '../../lib/tracker-config';
+import { loadTrackerData } from '../../lib/data';
+import { localText, topicName } from '../../lib/local-text';
+import { metaEnglish, NO_FALLBACK } from '../../lib/fallback-lang';
+import { topicStory } from '../../lib/topic-stories';
+import { splitLead } from '../../lib/topic-view';
+import { longDay } from '../../lib/event-view';
+import { pageHref, REPO_URL } from '../../lib/site-menu';
+
+interface Props { config: TrackerConfig; locale: 'en' | 'es' }
+
+const { config, locale } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL;
+const basePath = base.endsWith('/') ? base : `${base}/`;
+const home = `${basePath}${es ? 'es/' : ''}`;
+const at = (path: string) => pageHref(path, locale, basePath).href;
+const files = `${REPO_URL}/tree/main/trackers/${config.slug}/data`;
+const name = es ? topicName(config.slug, config.shortName, locale) : config.name;
+const about = () => {
+  const story = topicStory(config.slug, locale);
+  if (story || !es) return { text: story ?? config.description };
+  const own = localText(config.description, locale);
+  if (!own.lang) return own;
+  // No description in Spanish: how things stand, if that is.
+  const data = loadTrackerData(config.slug, config.eraLabel, locale);
+  return metaEnglish(data.englishFallback ?? NO_FALLBACK, 'summary') ? own : { text: splitLead(data.meta.heroSubtitle ?? '', 420).lead, lang: undefined };
+};
+const what = about() as { text: string; lang?: string };
+---
+<BaseLayout title={es ? `Acerca de ${name}` : `About ${config.shortName}`} description={what.lang ? undefined : what.text} trackerSlug={config.slug} locale={locale}>
+  <main id="main-content">
+    <article class="reading-page">
+    <h1>{es ? 'Acerca de' : 'About'} {name}</h1>
+    <p class="reading-lead en-mark" lang={what.lang}>{what.text}</p>
+    <p><a href={`${home}${config.slug}/`}>{es ? 'Ver el tema' : 'See the topic'}</a></p>
+
+    <h2>{es ? 'Qué abarca' : 'What it covers'}</h2>
+    <p>{es ? 'Del' : 'From'} {longDay(config.startDate, locale)}{config.endDate ? ` ${es ? 'al' : 'to'} ${longDay(config.endDate, locale)}` : es ? ' a hoy' : ' to today'}.</p>
+
+    <h2>{es ? 'Cómo se hace' : 'How it is made'}</h2>
+    {es ? (
+      <p>Un modelo de IA escribe los hechos, las cifras y los resúmenes a partir de las fuentes que cita. Ninguna persona los lee antes de publicarse. Cada fuente lleva un nivel, del 1 (oficial) al 4 (sin verificar), y un hecho grave sin una fuente fuerte se marca como sin verificar. <a href={at('/methodology/')}>Los detalles</a>.</p>
+    ) : (
+      <p>An AI model writes the events, the figures and the summaries from the sources it cites. No person reads them before they are published. Each source carries a tier, from 1 (official) to 4 (unverified), and a serious event without a strong source is marked as unverified. <a href={at('/methodology/')}>The details</a>.</p>
+    )}
+    <p>{es ? '¿Algo está mal?' : 'Something wrong?'} <a href={at('/report/')}>{es ? 'Avísanos' : 'Tell us'}</a>{es ? ': no necesitas cuenta. Cada cambio a los datos de este tema es ' : ": you need no account. Every change to this topic's data is "}<a href={files}>{es ? 'público en GitHub' : 'public on GitHub'}</a>.</p>
+
+    <h2>{es ? 'Qué no es' : 'What it is not'}</h2>
+    {es ? (
+      <ul>
+        <li><strong>No somos el gobierno.</strong> Watchboard no representa a ninguna autoridad ni partido. Para un trámite o un dato oficial, ve a la página de la dependencia.</li>
+        <li><strong>No es asesoría legal.</strong> Si esto te afecta a ti o a tu familia, habla con un abogado o con una organización acreditada de ayuda legal.</li>
+        <li><strong>No es reportaje propio</strong> ni análisis profesional de inteligencia: es un resumen de fuentes que puedes abrir y comprobar.</li>
+        <li><strong>No está libre de errores.</strong> Puede haber datos incompletos, atrasados o equivocados. Los que corregimos están en <a href={at('/corrections/')}>Correcciones</a>.</li>
+        <li><strong>No toma partido.</strong> Cuando las partes dan versiones distintas, se muestran las dos.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>We are not the government.</strong> Watchboard does not represent any authority or party. For a procedure or an official figure, go to the agency's own page.</li>
+        <li><strong>Nothing here constitutes legal advice.</strong> If this affects you or your family, talk to a lawyer or to an accredited legal aid organisation.</li>
+        <li><strong>It is not journalistic reporting of our own</strong> or professional intelligence analysis: it is a summary of sources you can open and check.</li>
+        <li><strong>It is not free of errors.</strong> Information may be incomplete, delayed or wrong, and comes with no warranty. What we corrected is in the <a href={at('/corrections/')}>corrections log</a>.</li>
+        <li><strong>It does not take sides.</strong> Where the parties give different accounts, both are shown.</li>
+      </ul>
+    )}
+
+    {config.slug === 'artemis-2' && (
+      <Fragment>
+        <h2>{es ? 'Créditos de los modelos 3D' : '3D model credits'}</h2>
+        <p>{es ? 'La nave Orion del globo se basa en' : 'The Orion spacecraft on the globe is based on'} <a href="https://sketchfab.com/3d-models/orion-spacecraft-fb89e865dcd446b89eaf78deaf213974" target="_blank" rel="noopener noreferrer">“Orion Spacecraft”</a> {es ? 'de' : 'by'} <a href="https://sketchfab.com/wisemanmods" target="_blank" rel="noopener noreferrer">WISEMANmods</a>{es ? ', y la Luna, en' : ', and the Moon on'} <a href="https://sketchfab.com/3d-models/moon-fc1e78cfc65549c6a49e88ba599b7901" target="_blank" rel="noopener noreferrer">“Moon”</a> {es ? 'de' : 'by'} <a href="https://sketchfab.com/JanesBt" target="_blank" rel="noopener noreferrer">JanesBT</a>{es ? ', ambos con licencia' : ', both licensed under'} <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC-BY-4.0</a>.</p>
+      </Fragment>
+    )}
+    </article>
+  </main>
+</BaseLayout>

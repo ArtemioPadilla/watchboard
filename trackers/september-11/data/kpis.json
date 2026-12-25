@@ -4,39 +4,42 @@
     "label": "Total Killed",
     "value": "2,977",
     "color": "red",
-    "source": "9/11 Commission Report; NYC Medical Examiner",
+    "source": "National September 11 Memorial & Museum FAQ",
     "contested": false,
     "contestNote": "Does not include 19 hijackers. NYC ME records 2,753 at WTC; DoD records 184 at Pentagon; 40 on Flight 93.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.911memorial.org/911-faqs"
   },
   {
     "id": "first-responders-killed",
     "label": "First Responders Killed",
     "value": "411",
     "color": "red",
-    "source": "FDNY; NYPD; Port Authority Police",
+    "source": "FireRescue1 (Sep 2026): 343 + 37 + 23 + 8",
     "contested": false,
     "contestNote": "Includes 343 FDNY firefighters/paramedics, 37 Port Authority Police, 23 NYPD, 8 EMTs/others — largest single-incident loss of first responders in U.S. history.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.firerescue1.com/9-11/9-11-25-years-later-5-lesser-known-legacies"
   },
   {
     "id": "nations-represented",
     "label": "Nations Whose Citizens Were Killed",
-    "value": "90+",
+    "value": "90",
     "color": "amber",
-    "source": "9/11 Memorial — Victims Database",
+    "source": "National September 11 Memorial & Museum FAQ",
     "contested": false,
-    "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.911memorial.org/911-faqs"
   },
   {
     "id": "vcf-paid",
     "label": "Victim Compensation Fund Total Paid",
     "value": "$18.56B+",
     "color": "blue",
-    "source": "September 11th Victim Compensation Fund — August 2026 Monthly Statistics",
+    "source": "US Department of Justice (Aug 31, 2026)",
     "contested": false,
     "contestNote": "Over 112,000 claims filed and more than 77,000 approved for first responders, survivors, and family members under the Zadroga Act.",
     "trend": "up",
@@ -47,7 +50,8 @@
     },
     "deltaNote": "Fund reauthorized permanently through 2092 in July 2019",
     "lastUpdated": "2026-09-09T18:56:42.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.justice.gov/opa/speech/september-11th-victim-compensation-fund-vcf-special-master-allison-turkel-delivers"
   },
   {
     "id": "war-on-terror-cost",
@@ -59,23 +63,24 @@
     "contestNote": "Watson Institute estimates include direct military spending, care for veterans, homeland security, and interest on war debt. DOD estimates are lower, focusing only on direct military appropriations.",
     "trend": "up",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://costsofwar.watson.brown.edu/sites/default/files/papers/Costs-of-War_US-Budgetary-Costs-of-Post-9-11-Wars.pdf"
   },
   {
     "id": "wtc-health-program-enrolled",
     "label": "WTC Health Program Enrollment",
     "value": "145,000+",
     "color": "amber",
-    "source": "NIOSH WTC Health Program; Northwell Health (Sept. 2026)",
+    "source": "FireRescue1 (Jul 2026)",
     "contested": false,
-    "contestNote": "Includes first responders, recovery workers, and Lower Manhattan residents/workers/students exposed to toxic dust. Over 57,000 9/11-related cancers now certified — up from 53,000 in July — and over 9,000 illness deaths — surpassing the 2,977 killed on 9/11 itself. Cancer diagnoses at Northwell alone rose 75% from 2023 to 2025 (177 to 235 cases), with lung cancer doubling in five years. A June 2026 mortality study of 28,430 responders found Program members had a 13% lower all-cause death risk than non-members.",
+    "contestNote": "Includes first responders, recovery workers, and Lower Manhattan residents, workers and students exposed to toxic dust. More than 57,000 cancers and over 9,000 deaths from illness have been linked to 9/11, more than the 2,977 killed that day.",
     "trend": "up",
     "deltaDetail": {
       "value": 5000,
       "direction": "up",
       "period": "since Jul 2026"
     },
-    "lastUpdated": "2026-09-09T18:56:42.000Z",
+    "lastUpdated": "2026-12-25",
     "static": true
   },
   {
@@ -83,33 +88,36 @@
     "label": "9/11 Memorial 'Never Forget Fund' Raised",
     "value": "$25M of $75M",
     "color": "blue",
-    "source": "National September 11 Memorial & Museum (June 2026)",
+    "source": "AP via Fortune (Jun 3, 2026)",
     "contested": false,
     "contestNote": "Launched June 2026 to educate the ~100 million Americans too young to remember 9/11 ahead of the 25th anniversary. Michael Bloomberg pledged to match the next $25 million raised.",
     "trend": "up",
     "lastUpdated": "2026-07-16T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://fortune.com/2026/06/03/mike-bloomberg-matches-25-million-fundraising-911/"
   },
   {
     "id": "afghanistan-us-military-deaths",
     "label": "U.S. Service Members Killed in Afghanistan",
     "value": "2,461",
     "color": "red",
-    "source": "Department of Defense Personnel and Readiness",
+    "source": "US Defense Secretary, via Defense Mirror (Aug 31, 2021)",
     "contested": false,
     "contestNote": "Total U.S. military deaths in Operation Enduring Freedom and Resolute Support missions, 2001–2021.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://defensemirror.com/news/30330/America_Counts_2_461_Troops_Killed__Tens_of_Thousands_Wounded_in_20_Year_Afghan_War"
   },
   {
     "id": "insurance-claims-paid",
     "label": "9/11 Insurance Claims Paid",
     "value": "$32.5B",
     "color": "blue",
-    "source": "Insurance Information Institute",
+    "source": "Insurance Information Institute via Claims Journal (Sep 2011)",
     "contested": false,
     "contestNote": "Largest insured loss in U.S. history at the time. Includes property damage, workers' compensation, life insurance, and aviation liability.",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.claimsjournal.com/news/national/2011/09/09/190969.htm"
   }
 ]

@@ -586,10 +586,10 @@
       {
         "id": "zoobe-bombing",
         "year": "Oct 14, 2017",
-        "title": "Zoobe Junction Truck Bombing — Somalia's Deadliest Attack (587+ Killed)",
+        "title": "Zoobe Junction Truck Bombing — Somalia's Deadliest Attack (512 Killed)",
         "type": "military",
         "active": false,
-        "detail": "On October 14, 2017, a truck loaded with military-grade explosives detonated at the heavily trafficked Zoobe Junction in central Mogadishu, killing at least 587 people and wounding over 300 more—the deadliest single attack in Somalia's history. Al-Shabaab did not immediately claim responsibility, though the attack bore its hallmarks. The bombing destroyed multiple buildings and left a crater 10 meters deep. International condemnation was universal; Turkey flew in medical assistance.",
+        "detail": "On October 14, 2017, a truck loaded with military-grade explosives detonated at the heavily trafficked Zoobe Junction in central Mogadishu, killing 512 people by the count of the committee the government named and wounding over 300 more—the deadliest single attack in Somalia's history. Al-Shabaab did not immediately claim responsibility, though the attack bore its hallmarks. The bombing destroyed multiple buildings and left a crater 10 meters deep. International condemnation was universal; Turkey flew in medical assistance.",
         "sources": [
           {
             "name": "Somali Federal Government",
@@ -606,6 +606,11 @@
           {
             "name": "BBC News",
             "tier": 2
+          },
+          {
+            "name": "Zobe Rescue Committee via CBC, Dec 2017",
+            "tier": 2,
+            "url": "https://amp.cbc.ca/news/world/somalia-mogadishu-bombing-1.4430078"
           }
         ],
         "confidence": "high",
@@ -1082,6 +1087,63 @@
         ]
       },
       {
+        "id": "nur-farey-killed-apr-2025",
+        "year": "Apr 5, 2025",
+        "title": "Gunman in uniform kills a Somali army brigade commander near Afgooye",
+        "type": "terrorism",
+        "detail": "Col. Nur Farey was shot dead while he addressed his troops at a camp near Afgooye. Officials suspected an al-Shabaab infiltrator.",
+        "sources": [
+          {
+            "name": "Garowe Online",
+            "tier": 3,
+            "url": "https://garoweonline.com/en/news/somalia/senior-somali-commander-nur-farey-killed-by-uniformed-gunman-near-afgooye",
+            "pole": "international"
+          },
+          {
+            "name": "TRT Afrika",
+            "tier": 3,
+            "url": "https://www.trtafrika.com/english/article/04e575825845",
+            "pole": "international"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
+      },
+      {
+        "id": "hujale-killed-moqokori-may-2025",
+        "year": "May 17, 2025",
+        "title": "Soldier kills his own brigade commander in central Somalia",
+        "type": "military",
+        "detail": "Col. Abdirahman Hujale, commander of the 26th Brigade, was shot dead by one of his own soldiers near Moqokori, in the Hiiraan region.",
+        "sources": [
+          {
+            "name": "Somali Guardian",
+            "tier": 3,
+            "url": "https://somaliguardian.com/news/somalia-news/top-somali-army-commander-killed-leading-fight-against-militants/",
+            "pole": "international"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
+      },
+      {
+        "id": "shabaab-moqokori-jul-2025",
+        "year": "Jul 7, 2025",
+        "title": "Al-Shabaab briefly takes Moqokori in the Hiiraan region",
+        "type": "military",
+        "detail": "Al-Shabaab fighters launched a large assault on Moqokori, in central Somalia, and held the town for a short time.",
+        "sources": [
+          {
+            "name": "WardheerNews",
+            "tier": 3,
+            "url": "https://wardheernews.com/al-shabaab-briefly-captures-moqokori-in-hiran-as-political-fallout-deepens/",
+            "pole": "international"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25"
+      },
+      {
         "id": "israel-somaliland-recognition",
         "year": "Dec 26, 2025",
         "title": "Israel Formally Recognizes Somaliland — First UN-Member Recognition",
@@ -1220,6 +1282,45 @@
             "thumbnail": "https://uploads-garowe.s3.amazonaws.com/upload/images/Article/2026/1788483453/main/thumbnail.webp"
           }
         ]
+      },
+      {
+        "id": "shabaab-captures-adan-yabaal-apr-2025",
+        "year": "Apr 16, 2025",
+        "title": "Al-Shabaab captures Adan Yabaal, a key army hub in Middle Shabelle",
+        "type": "military",
+        "active": false,
+        "detail": "Al-Shabaab stormed Adan Yabaal, in Middle Shabelle, before dawn on April 16, 2025, forcing the army to retreat from a logistics hub about 220 km north of Mogadishu that it had recaptured in 2022. An army officer told Reuters that troops had pushed the group back, but the militants kept the town. US Africa Command answered with an airstrike there a day later.",
+        "sources": [
+          {
+            "name": "Al Jazeera",
+            "tier": 2,
+            "url": "https://www.aljazeera.com/news/2025/4/16/al-shabaab-attack-strategic-town-in-central-somalia"
+          },
+          {
+            "name": "Garowe Online",
+            "tier": 2,
+            "url": "https://www.garoweonline.com/en/news/somalia/after-al-shabaab-take-over-u-s-military-strikes-somalia-town"
+          }
+        ],
+        "confidence": "high",
+        "lastUpdated": "2026-12-25T00:00:00.000Z"
+      },
+      {
+        "id": "jubaland-declares-itself-government-dec-2025",
+        "year": "Dec 7, 2025",
+        "title": "Jubaland amends its constitution and leaves the federal system",
+        "type": "political",
+        "active": false,
+        "detail": "Jubaland's parliament speaker, Abdi Mohamed Abdirahman, announced on Sunday, December 7, 2025, in Kismayo that lawmakers had amended the region's constitution to define it as a 'government' and no longer as a federal member state, amid its dispute with President Hassan Sheikh Mohamud. Puntland had taken a similar step in 2024.",
+        "sources": [
+          {
+            "name": "Somali Guardian",
+            "tier": 3,
+            "url": "https://www.somaliguardian.com/news/somalia-news/somalias-jubaland-withdraws-from-federal-system-calls-itself-independent-government/"
+          }
+        ],
+        "confidence": "medium",
+        "lastUpdated": "2026-12-25T00:00:00.000Z"
       }
     ]
   }

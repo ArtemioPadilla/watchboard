@@ -236,7 +236,7 @@ jobs:
           github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}"
           prompt: 'Reply with exactly: ok'
 
       # Fails closed: ≥ 70% of the Max window, the warning band without a
@@ -339,7 +339,7 @@ jobs:
           # the replies are applied.
           claude_args: >-
             --allowedTools "Read,Edit(/.translate/out-*.json)"
-            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 
@@ -392,7 +392,7 @@ jobs:
           show_full_output: false
           claude_args: >-
             --allowedTools "Read,Edit(/.translate/out-*.json)"
-            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 
@@ -441,7 +441,7 @@ jobs:
           show_full_output: false
           claude_args: >-
             --allowedTools "Read,Edit(/.translate/out-*.json)"
-            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
 

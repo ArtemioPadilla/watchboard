@@ -59,8 +59,9 @@ const collectionPageSchema = { '@context': 'https://schema.org', '@type': 'Colle
 </BaseLayout>
 
 <style>
-  .briefing-index { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; font-family: var(--font-text); color: var(--text-primary); }
-  .briefing-index h1 { margin: 0; font-family: var(--font-title); font-size: clamp(2.1rem, 7vw, 2.8rem); line-height: 1.05; }
+  .briefing-index { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; font-family: var(--font-text); color: var(--text-primary); }
+  .briefing-index > * { max-width: 760px; }
+  .briefing-index h1 { margin: 0; font: var(--font-page); }
   .bi-lede { margin: 12px 0 24px; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
   .bi-lede a { color: var(--accent-blue); text-underline-offset: 3px; }
   details { border-top: 1px solid var(--border); }
@@ -74,7 +75,6 @@ const collectionPageSchema = { '@context': 'https://schema.org', '@type': 'Colle
   ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 8px; border-radius: var(--radius-pill); color: var(--text-primary); text-decoration: none; font-variant-numeric: tabular-nums; }
   ul a:hover { background: var(--fill-hover); text-decoration: underline; }
   @media (max-width: 480px) {
-    .briefing-index { padding: 26px 16px 60px; }
     section { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

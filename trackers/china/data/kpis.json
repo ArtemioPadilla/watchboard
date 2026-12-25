@@ -28,13 +28,14 @@
     "label": "Trade Surplus (2024)",
     "value": "$992B",
     "color": "green",
-    "source": "China General Administration of Customs",
+    "source": "China customs data via ING, Jan 2025",
     "contested": false,
     "delta": "+20.5%",
     "deltaNote": "Record high; up from $823B in 2023",
     "trend": "up",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://think.ing.com/snaps/chinas-trade-surplus-hit-a-record-high-in-2024"
   },
   {
     "id": "bri-countries",
@@ -89,17 +90,19 @@
       "value": -21,
       "direction": "down",
       "period": "since Oct 2026 (USD B)"
-    }
+    },
+    "sourceUrl": "https://en.people.cn/n3/2026/1208/c90000-20527057.html"
   },
   {
     "id": "years-of-civilization",
     "label": "Years of Recorded History",
     "value": "~4,000",
     "color": "blue",
-    "source": "Archaeological consensus",
+    "source": "Princeton University Art Museum",
     "contested": true,
     "contestNote": "Xia Dynasty (~2070 BCE) debated; Shang Dynasty (c. 1600 BCE) confirmed by oracle bones",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://static.artmuseum.princeton.edu/asian-art/china/history/"
   }
 ]

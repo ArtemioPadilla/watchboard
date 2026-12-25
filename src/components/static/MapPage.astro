@@ -21,7 +21,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const topicsHref = siteMenu(locale, basePath).items.find((i) => i.id === 'topics')!.href;
 const payload = homepagePayload(loadAllTrackers(), locale);
 ---
-<BaseLayout feedback={false} title={t('map.pageTitle', locale)} description={tf('map.pageDescription', locale, { count: payload.trackerCount })} locale={locale}>
+<BaseLayout title={t('map.pageTitle', locale)} description={tf('map.pageDescription', locale, { count: payload.trackerCount })} locale={locale} footer={false}>
   <main id="main-content">
     <h1 class="sr-only">{t('map.pageTitle', locale)}</h1>
     {/* The way out for a keyboard: past the globe and its list, to the same topics as a plain page. */}

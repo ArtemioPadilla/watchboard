@@ -4,9 +4,9 @@
     "label": "Confirmed Deaths",
     "value": "335",
     "color": "red",
-    "source": "UNGRD",
+    "source": "UNGRD via Vanguardia, Oct 10, 2026",
     "contested": false,
-    "contestNote": "UNGRD's Sept 15 balance confirmed four more deaths, raising the toll to 335 — the first change since Aug 25, breaking a three-week plateau at 331.",
+    "contestNote": "UNGRD's Sept 15 balance confirmed four more deaths, raising the toll to 335 — the first change since Aug 25, breaking a three-week plateau at 331. A regional newspaper gave 358 dead and 98 missing on Dec 10; no UNGRD report with those figures was found.",
     "trend": "up",
     "delta": "+4 since Aug 25",
     "deltaDetail": {
@@ -14,7 +14,8 @@
       "direction": "up",
       "period": "since Aug 25"
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://www.vanguardia.com/colombia/2026/10/10/terremoto-en-colombia-estas-son-las-cifras-de-muertos-heridos-y-viviendas-afectadas-tras-dos-meses/"
   },
   {
     "id": "confirmed-injured",
@@ -91,7 +92,8 @@
     "contested": true,
     "contestNote": "Holding at 16 departments in UNGRD's Sept 15 balance, but the municipio count widened to 500 (from 498 on Sept 7); which department was added beyond Decree 1261's original 15 remains unclarified.",
     "lastUpdated": "2026-09-15T16:04:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.infobae.com/america/agencias/2026/09/15/colombia-suma-cuatro-muertos-mas-por-el-terremoto-y-eleva-a-335-el-total-de-fallecidos/"
   },
   {
     "id": "reconstruction-cost",
@@ -100,7 +102,7 @@
     "color": "red",
     "source": "UNGRD recovery plan via Rio Times, Nov 11",
     "contested": true,
-    "contestNote": "UNGRD's Specific Action Plan for Recovery, reported Nov 11, puts programmed reconstruction cost at COP 58.29T (~US$18.0B) — a planning value, not a budget — with COP 15.04T identified and a COP 43.25T gap; the Ombudsman counted only COP 8.21T identified. Earlier: A joint UNDP-UNGRD damage assessment published Aug 30 put total direct physical damage at COP 42.1 trillion (2.3% of GDP) — COP 37.4T in housing and COP 4.8T in health, education and community infrastructure — up from the government's earlier COP 30T preliminary estimate. On Sept 17, PNUD's regional director for Latin America and the Caribbean, Michelle Muschett, cited a separate initial UNDP figure of roughly $14 billion — above the government's own $9.5B estimate for the three-phase 'Plan Milagro' reconstruction effort. Independent estimates still range from Oxford Economics' $1–2B to USGS's ~$40B (7% of GDP).",
+    "contestNote": "Cost programmed in UNGRD's recovery plan, reported Nov 11: a planning value, not a budget, with COP 15.04T identified. The Ombudsman counted only COP 8.21T identified. Independent estimates range from Oxford Economics' $1–2B to USGS's ~$40B.",
     "trend": "up",
     "delta": "+16.2T vs COP 42.1T (Aug 30)",
     "deltaDetail": {
@@ -108,18 +110,20 @@
       "direction": "up",
       "period": "since Aug 30"
     },
-    "lastUpdated": "2026-12-12"
+    "lastUpdated": "2026-12-12",
+    "sourceUrl": "https://www.riotimesonline.com/colombia-earthquake-reconstruction-cost-58-trillion-pesos-2026/"
   },
   {
     "id": "aftershocks-recorded",
     "label": "Aftershocks Recorded",
-    "value": "2,400+",
+    "value": "330",
     "color": "amber",
-    "source": "Servicio Geológico Colombiano",
+    "source": "Servicio Geológico Colombiano, Sep 25, 2026",
     "contested": false,
-    "contestNote": "The original Chocó-linked shallow swarm near Istmina/Medio San Juan/Sipí/Litoral del San Juan passed 1,500 events as of Sept 25 (29 of them M4.0+), with a further M4.0 aftershock near Istmina on Sept 26. A second, unrelated-but-unconfirmed sequence began Sept 20 near Chaparral, Tolima — a different fault system SGC is still investigating for any stress-transfer link to the Aug 10 Mw7.4 rupture — and had logged 891 of 924 regional events by Sept 26, nearing 1,000 in a single week, with a M4.5 on Sept 26 and a M4.2 on Sept 27. SGC has not published a newer combined aggregate figure.",
+    "contestNote": "Aftershocks counted by the Colombian Geological Service as of Sept 25. Apart from them, more than 1,500 quakes of a shallow swarm near Istmina, in Chocó, and a separate sequence near Chaparral, Tolima, that began on Sept 20.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www2.sgc.gov.co/Noticias/Paginas/Boletin-de-actividad-sismica-destacada-del-25-de-septiembre-de-2026.aspx"
   },
   {
     "id": "marshall-plan-pledge",
@@ -132,7 +136,8 @@
     "trend": "up",
     "delta": "new, Sept 7",
     "lastUpdated": "2026-09-09T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.financecolombia.com/colombian-businesses-pledge-2-trillion-cop-marshall-plan-to-help-rebuild-earthquake-hit-choco/"
   },
   {
     "id": "reconstruction-decrees-signed",
@@ -144,6 +149,7 @@
     "contestNote": "President de la Espriella signed 11 decrees on Sept 9 to accelerate reconstruction, centered on Decree 1379 creating the Fondo Patria Milagro trust fund, plus one-time Fonpet pension-reserve use, Fondes energy-infrastructure repairs, an 'obras por impuestos' tax-offset mechanism, exceptional DANE data access and school-continuity flexibility.",
     "trend": "up",
     "delta": "new, Sept 9",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/09/10/gobierno-firma-11-decretos-para-atender-emergencia-por-terremoto-en-16-departamentos/"
   }
 ]

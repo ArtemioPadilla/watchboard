@@ -6,7 +6,7 @@
     "color": "red",
     "source": "US Special Envoy / UN estimates",
     "contested": true,
-    "contestNote": "Estimates range from 27,000 (UN direct count) to 400,000 (US envoy estimate); 90% of Khartoum deaths go unrecorded A UN Human Rights Council Fact-Finding Mission report (Sept 3, 2026) separately documented at least 59,000 conflict deaths as a corroborated floor estimate, alongside evidence of transnational networks fueling the war.",
+    "contestNote": "Estimates range from more than 40,000 (UN) to 400,000 (US envoy estimate); 90% of Khartoum deaths go unrecorded. A UN Human Rights Council Fact-Finding Mission report (Sept 3, 2026) separately documented at least 59,000 conflict deaths as a corroborated floor estimate, alongside evidence of transnational networks fueling the war.",
     "trend": "up",
     "lastUpdated": "2026-09-03T00:00:00.000Z"
   },
@@ -54,7 +54,8 @@
     "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
     "contestNote": "People in IPC Phase 5 (Catastrophe) in the May 2026 analysis, the latest published for the whole country.",
-    "lastUpdated": "2026-12-24T16:20:00Z"
+    "lastUpdated": "2026-12-24T16:20:00Z",
+    "sourceUrl": "https://www.wfp.org/news/joint-news-release-wfpfaounicef-risk-famine-persists-nearly-195-million-people-face-acute-food"
   },
   {
     "id": "children-displaced",
@@ -141,12 +142,12 @@
   {
     "id": "aid-workers-killed",
     "label": "Aid Workers Killed",
-    "value": "22+",
+    "value": "139",
     "color": "amber",
-    "source": "UN OCHA / Aid Worker Security Database",
+    "source": "Aid Worker Security Database via EUAA (Oct 2026)",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.euaa.europa.eu/coi/24-humanitarian-and-health-personnel/242-situation-aid-workers"
   },
   {
     "id": "civilian-drone-deaths-q1-2026",
@@ -155,7 +156,7 @@
     "color": "red",
     "source": "OHCHR / UN Human Rights Chief Türk, May 11, 2026",
     "contested": false,
-    "contestNote": "At least 880 civilians killed and 770+ injured in drone strikes January–April 2026, per OHCHR high-alert statement issued May 11. Drone strikes accounted for over 80% of all conflict-related civilian deaths. Markets targeted 28+ times, health facilities 12+ times. Türk called on all parties and drone-supplying states to halt transfers and attacks. The Treaty of Jeddah (May 20) commits both parties to civilian protection but both sides continue drone operations.",
+    "contestNote": "Count by the UN human rights office, published May 11; another 770+ people were injured. Drones accounted for over 80% of all conflict-related civilian deaths.",
     "trend": "up",
     "lastUpdated": "2026-05-21T14:25:00.000Z",
     "static": true,
@@ -168,8 +169,9 @@
     "color": "red",
     "source": "FAO/WFP Hunger Hotspots, 27 Nov 2026",
     "contested": false,
-    "contestNote": "In North Darfur and South Kordofan, in the worst case the agencies consider plausible. The May 2026 analysis classified no area in Famine. Famine had been confirmed in El Fasher and Kadugli in the previous one, in late 2025. In two displacement camps in South Darfur acute malnutrition is already above the famine threshold.",
-    "lastUpdated": "2026-12-24T16:20:00Z"
+    "contestNote": "In North Darfur and South Kordofan, in the worst case the agencies consider plausible. The May 2026 analysis classified no area in Famine; the previous one, in late 2025, had confirmed it in El Fasher and Kadugli.",
+    "lastUpdated": "2026-12-24T16:20:00Z",
+    "sourceUrl": "https://aljazeera.com/news/2026/11/27/famine-expect-to-rise-due-to-global-conflict-el-nino-warns-un"
   },
   {
     "id": "missing-persons",
@@ -181,17 +183,5 @@
     "contestNote": "Over 9,000 of the 11,000+ active missing-person cases opened since April 2023, a roughly 40% increase over the past year. ICRC resolved 613 cases in H1 2026 and helped 38,500+ families reconnect. Reports indicate 20,000+ bodies recovered and buried in Khartoum without formal records.",
     "trend": "up",
     "lastUpdated": "2026-09-07T15:00:00.000Z"
-  },
-  {
-    "id": "cholera-khartoum-may2026",
-    "label": "Cholera Cases (Khartoum, May 2026)",
-    "value": "2,500+ (3 weeks)",
-    "color": "amber",
-    "source": "MSF / Khartoum Ministry of Health May 2026",
-    "contested": false,
-    "contestNote": "MSF reported 2,500 cholera cases in Khartoum in three weeks; Khartoum Ministry of Health recorded 633 cases and 24 deaths on May 23 alone. Over 1 million children at risk. Driven by near-total destruction of Khartoum water/sanitation infrastructure (80% of facilities damaged), collapsed sewage systems, and mass displacement returns. Reflects wider public health collapse: 37% of Sudan's health facilities non-functional.",
-    "trend": "up",
-    "lastUpdated": "2026-05-27T14:37:22.000Z",
-    "static": true
   }
 ]

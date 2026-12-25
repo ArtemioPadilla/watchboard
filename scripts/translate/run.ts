@@ -29,7 +29,7 @@ import {
   type TableItem,
 } from './string-table.js';
 import { namedThreads } from '../../src/lib/ontology/threads-node.js';
-import { pageWords } from './page-words.js';
+import { firstScreen, pageWords } from './page-words.js';
 import { audienceRank, readAudienceConfigs, readBehindDays } from './priority.js';
 import { topicReaders } from '../lib/topic-readers.js';
 import { readFrontFailures, recordFrontRun, writeFrontFailures, type FrontFailure } from './front-failures.js';
@@ -84,7 +84,7 @@ export function extractRun(opts: {
   maxTier?: number;
 }): { table: StringTable; rank: Map<string, number>; state: RunState } {
   const trackersDir = join(opts.root, 'trackers');
-  const files = [...loadPending(trackersDir, opts.slugs, opts.locale), ...opts.slugs.flatMap((s) => pageWords(trackersDir, s, opts.locale))];
+  const files = [...loadPending(trackersDir, opts.slugs, opts.locale), ...opts.slugs.flatMap((s) => [...pageWords(trackersDir, s, opts.locale), ...firstScreen(trackersDir, s)])];
   // Mexico, Latin America, the rest; by traffic, then activity (priority.ts).
   const rank = audienceRank(
     opts.slugs,

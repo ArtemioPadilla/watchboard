@@ -9,19 +9,21 @@
     "contested": "heavily",
     "note": "Estimates range widely. Modern scholarship suggests 200,000–2 million. 10–20 million people were displaced in the largest mass migration in history.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://theconversation.com/how-the-partition-of-india-happened-and-why-its-effects-are-still-felt-today-81766"
   },
   {
     "id": "first-kashmir-war-1947-49",
     "category": "First Kashmir War (1947–1949)",
-    "killed": "~6,000 (India + Pakistan combined)",
+    "killed": "2,000–7,500 (both sides)",
     "injured": "~10,000+",
-    "source": "Indian Army Historical Archives / Crisis Group",
+    "source": "PRIO Battle Deaths Dataset via Polynational War Memorial",
     "tier": 3,
     "contested": "partial",
     "note": "Includes Indian Army, Pakistani forces, and tribals. Precise figures disputed; civilian casualties also occurred but not systematically counted.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://war-memorial.net/First-Kashmir-War-3.94"
   },
   {
     "id": "second-india-pakistan-war-1965",
@@ -33,19 +35,21 @@
     "contested": "yes",
     "note": "Both sides dispute each other's figures. Pakistan claims lower Indian casualties; India claims higher Pakistani losses. ~800 tanks destroyed combined. Civilian casualties in border areas unaccounted.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://en.banglapedia.org/index.php/Indo-Pak_War_1965"
   },
   {
     "id": "third-india-pakistan-war-1971",
     "category": "1971 Indo-Pakistani War",
-    "killed": "India: 1,426 / Pakistan: ~9,000 (military + civilians in West front)",
-    "injured": "~4,000 India, higher Pakistan",
-    "source": "Indian MOD / Pakistani Hamoodur Rahman Commission",
-    "tier": 1,
+    "killed": "India: 3,843",
+    "injured": "9,851 Indian",
+    "source": "Official Indian figures via The Siasat Daily",
+    "tier": 3,
     "contested": "partial",
-    "note": "India suffered 1,426 killed and 4,004 wounded. 93,000 Pakistani soldiers became POWs. Separate from East Pakistan civilian deaths (300,000–3 million contested).",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "India’s official count is 3,843 killed and 9,851 wounded; no page with a count of Pakistani dead was found. 93,000 Pakistani soldiers became POWs. Separate from East Pakistan civilian deaths (300,000–3 million contested).",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://siasat.com/two-hyderabad-friends-went-to-war-in-1971-only-one-came-home-3599960"
   },
   {
     "id": "east-pakistan-1971-civilian",
@@ -55,115 +59,125 @@
     "source": "Bangladesh Government / Hamoodur Rahman Commission / Multiple scholars",
     "tier": 1,
     "contested": "heavily",
-    "note": "Bangladesh's official figure is 3 million. Pakistan's Hamoodur Rahman Commission cited 26,000. Independent scholarship suggests 300,000–500,000 as most credible estimate. UN has not ruled on the figures.",
+    "note": "Bangladesh's official figure is 3 million. Pakistan's Hamoodur Rahman Commission cited 26,000. Independent scholarship suggests 300,000–500,000 as most credible estimate.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.deccanherald.com/amp/story/opinion%2Fpolitics-bangladeshs-genocide-debate-2058373"
   },
   {
     "id": "siachen-conflict-1984-present",
     "category": "Siachen Glacier Conflict (1984–present)",
-    "killed": "India: 2,000+ / Pakistan: 1,400+ (est.)",
+    "killed": "2,000+ (both sides)",
     "injured": "Thousands from frostbite, altitude sickness",
-    "source": "Indian Army / Pakistani Army statements",
-    "tier": 1,
+    "source": "Al Jazeera, June 12, 2026",
+    "tier": 2,
     "contested": "partial",
     "note": "Most deaths (70%+) from extreme cold, avalanches, and altitude sickness rather than combat. Pakistan's 2012 Gayari avalanche killed 140 soldiers in a single event.",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/longform/2026/6/12/mountain-of-war-the-india-pakistan-conflicts-deadliest-battle-zone"
   },
   {
     "id": "kargil-war-1999",
     "category": "Kargil War (May–July 1999)",
-    "killed": "India: 527 / Pakistan: 350–1,000 (disputed)",
+    "killed": "India: 527 / Pakistan: 400–4,000 (est.)",
     "injured": "India: 1,363 / Pakistan: undisclosed",
-    "source": "Indian MOD / Kargil Review Committee",
-    "tier": 1,
+    "source": "EBSCO Research Starters",
+    "tier": 3,
     "contested": "yes",
-    "note": "India's figure of 527 killed is official. Pakistan never officially disclosed military losses; independent estimates range 350–1,000. Pakistan initially denied NLI involvement, complicating accounting.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "India's figure of 527 killed is official. Pakistan never officially disclosed military losses; estimates range from 400 to 4,000. Pakistan initially denied NLI involvement, complicating accounting.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.ebsco.com/research-starters/military-history-and-science/kargil-war"
   },
   {
     "id": "kashmir-insurgency-1989-present",
-    "category": "Kashmir Insurgency Conflict Deaths (1989–present)",
-    "killed": "~47,000 total (all sides)",
+    "category": "Kashmir Insurgency Conflict Deaths (1988–present)",
+    "killed": "~48,000 (all sides)",
     "injured": "Tens of thousands",
-    "source": "South Asia Terrorism Portal (SATP) / Indian MHA",
+    "source": "South Asia Terrorism Portal, via Outlook India",
     "tier": 2,
     "contested": "yes",
     "note": "Includes militants, Indian security forces, and civilians. Kashmiri groups allege higher civilian toll. Most deaths occurred 1989–2002; significant reduction after 2004 but continued incidents.",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.outlookindia.com/national/the-history-of-kashmir-conflict-news-189840"
   },
   {
     "id": "mumbai-26-11-attack-2008",
     "category": "Mumbai Attacks (26/11) — November 2008",
-    "killed": "166 (including 6 Americans, 1 Israeli)",
+    "killed": "166",
     "injured": "293+",
-    "source": "Indian NIA / Maharashtra Police",
-    "tier": 1,
+    "source": "Outlook India",
+    "tier": 2,
     "contested": "no",
     "note": "166 killed in the 60-hour attack across multiple sites. 9 of 10 attackers killed; Ajmal Kasab captured, tried, and executed November 2012.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.outlookindia.com/national/26-11-mumbai-terror-attack-2008-full-timeline-60-hour-siege-taj-hotel-oberoi-nariman-house-ajmal-kasab"
   },
   {
     "id": "pulwama-attack-2019",
     "category": "Pulwama CRPF Attack — February 2019",
     "killed": "40 CRPF personnel",
     "injured": "~40+",
-    "source": "Indian MOD / NIA",
-    "tier": 1,
+    "source": "Deccan Chronicle, February 2026",
+    "tier": 3,
     "contested": "no",
     "note": "Suicide bombing by JeM operative Adil Ahmad Dar killed 40 CRPF personnel in the Pulwama attack — the deadliest militant attack in Kashmir since the 1989 insurgency began.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://deccanchronicle.com/360-degree/seven-years-after-pulwama-nation-remembers-fallen-heroes-1937009"
   },
   {
     "id": "uri-attack-2016",
     "category": "Uri Army Base Attack — September 2016",
     "killed": "19 Indian soldiers",
     "injured": "~30",
-    "source": "Indian Army / MOD",
-    "tier": 1,
+    "source": "India TV, September 2025",
+    "tier": 3,
     "contested": "no",
     "note": "Four JeM militants killed 19 Indian Army personnel in predawn attack on Brigade HQ at Uri, Baramulla. Deadliest attack on Indian Army in 30 years. All attackers killed.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.indiatvnews.com/news/india/uri-attack-and-surgical-strikes-how-india-s-counter-terror-approach-witnessed-a-strategic-shift-against-pakistan-balakot-strike-operation-sindoor-2025-09-18-1008717"
   },
   {
     "id": "operation-parakram-2002",
     "category": "Operation Parakram — Mobilization Casualties (2002)",
     "killed": "~800 Indian soldiers (accidents/mines)",
     "injured": "Hundreds",
-    "source": "Indian MOD reports / Parliamentary Committee",
-    "tier": 1,
+    "source": "Indian defence minister, via Dawn, July 2003 (798)",
+    "tier": 2,
     "contested": "partial",
     "note": "Over 800 Indian soldiers died in accidents, landmine explosions, and disease during the 10-month military standoff — without a single combat engagement.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.dawn.com/news/133027/798-indian-troops-died-in-standoff-minister"
   },
   {
     "id": "indian-parliament-attack-2001",
     "category": "Indian Parliament Attack — December 2001",
-    "killed": "9 security personnel",
+    "killed": "9",
     "injured": "16",
-    "source": "Indian Home Ministry",
-    "tier": 1,
+    "source": "Outlook India, December 13, 2023",
+    "tier": 2,
     "contested": "no",
-    "note": "9 Indian security guards and personnel killed by 5 LeT/JeM gunmen; all attackers killed. Delhi Police identified Pakistani nationals; attack nearly triggered full-scale war.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "Nine people killed by 5 LeT/JeM gunmen: security agents, Parliament staff and a gardener; all attackers killed. Delhi Police identified Pakistani nationals; attack nearly triggered full-scale war.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.outlookindia.com/national/remembering-the-devastating-parliament-attack-what-happened-22-years-ago--news-336157"
   },
   {
     "id": "pahalgam-attack-casualties-2025",
     "category": "Pahalgam Tourist Attack — April 2025",
-    "killed": "26 (including tourists and local residents)",
+    "killed": "26",
     "injured": "17+",
-    "source": "Indian MOD / J&K Police",
-    "tier": 1,
+    "source": "Business Standard, April 22, 2026",
+    "tier": 2,
     "contested": "no",
-    "note": "Militants attacked tourists at Baisaran meadow, Pahalgam on April 22, 2025. The attack triggered India's suspension of the Indus Waters Treaty and Operation Sindoor.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "Militants attacked tourists at Baisaran meadow, Pahalgam on April 22, 2025, killing 25 tourists and a pony guide. The attack triggered India's suspension of the Indus Waters Treaty and Operation Sindoor.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.business-standard.com/india-news/pahalgam-terror-attack-anniversary-let-kashmir-2025-recap-126042200475_1.html"
   },
   {
     "id": "operation-sindoor-2025",
@@ -173,7 +187,7 @@
     "source": "ISPR via The Express Tribune; Indian army via BBC; The Wire",
     "tier": 2,
     "contested": "heavily",
-    "note": "Each government's count of its own dead. Pakistan's military gave 40 civilians on May 13 and 13 armed forces personnel on May 14, 2025. India's army counted at least 21 civilians, and its government later named six military personnel killed. Each side claims to have killed many more on the other: India says about 100 militants. The ceasefire began on May 10.",
+    "note": "Each government's count of its own dead: Pakistan's military gave 40 civilians and 13 armed forces personnel; India counted at least 21 civilians and six military personnel. Each side claims to have killed many more on the other: India says about 100 militants.",
     "lastUpdated": "2026-12-24T16:20:00Z",
     "static": true
   },
@@ -186,18 +200,20 @@
     "tier": 1,
     "contested": "no",
     "note": "Terrorists shot two migrant brick-kiln labourers from Chhattisgarh and Uttar Pradesh at Kilam village, Kulgam, on July 31, 2026 — the first attack on civilians in the Kashmir Valley since the April 2025 Pahalgam massacre.",
-    "lastUpdated": "2026-08-10T14:22:18.000Z"
+    "lastUpdated": "2026-08-10T14:22:18.000Z",
+    "sourceUrl": "https://newsonair.gov.in/two-labourers-killed-in-terrorist-attack-in-kulgam-jammu-and-kashmir/"
   },
   {
     "id": "ajk-jaac-election-protests-2026",
     "category": "AJK JAAC Election-Reform Protests (Jun–Aug 2026)",
     "killed": "89 (JKHRO verified) / 7 security personnel (AJK govt confirmed)",
     "injured": "Dozens (unofficial)",
-    "source": "Jammu Kashmir Human Rights Observatory (JKHRO) / Al Jazeera / Tribune India",
-    "tier": 2,
+    "source": "JKHRO, via Kashmir Times, August 2026",
+    "tier": 3,
     "contested": "heavily",
-    "note": "Clashes between Jammu Kashmir Joint Awami Action Committee (JAAC) protesters and Pakistani security forces over reserved-seat reforms in Azad Jammu & Kashmir have killed at least 89 people according to the Jammu Kashmir Human Rights Observatory's running verified tally (updated through early August 2026) since unrest began June 7, 2026; the AJK government has confirmed only 7 police/paramilitary deaths. JAAC was banned under the Anti-Terrorism Act on June 5, 2026; unrest forced postponement of voting in 7 of 11 Poonch-division constituencies in the Aug 10 third-phase AJK election. The drawn-out four-phase election process concluded Aug 24 with the new 53-member Legislative Assembly sworn in after a final reserved-seat polling round; PML-N (25 general seats) is set to form the next AJK government, a process PPP has accused of rigging and violence.",
+    "note": "Clashes over reserved seats since June 7, 2026. The Jammu Kashmir Human Rights Observatory has verified at least 89 deaths; the regional government confirms only 7, all of police and paramilitaries.",
     "lastUpdated": "2026-08-24T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://kashmirtimes.com/news/two-months-of-unrest-violence-crackdown-in-pajk-89-93-dead"
   }
 ]

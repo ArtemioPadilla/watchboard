@@ -4,13 +4,14 @@
     "label": "Bald Eagle Nesting Pairs, USA (2021 Survey)",
     "value": "71,467",
     "color": "green",
-    "source": "USFWS Bald Eagle Survey 2021",
+    "source": "USFWS (2018–2019 survey, published 2021)",
     "contested": false,
     "delta": "+17,038%",
     "deltaNote": "From 417 pairs in 1963 at species low",
     "trend": "up",
     "lastUpdated": "2026-04-13",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.fws.gov/species/bald-eagle-haliaeetus-leucocephalus"
   },
   {
     "id": "iberian-lynx-population",
@@ -31,26 +32,28 @@
     "label": "California Condor Population (Mar 2026 Count)",
     "value": "607+",
     "color": "amber",
-    "source": "USFWS / Yurok Tribe Condor Restoration Program — updated count Mar 2026",
+    "source": "USFWS, count as of Dec 31, 2025",
     "contested": false,
     "delta": "+2,148%",
     "deltaNote": "From 27 captive birds in 1987; first nest on Yurok tribal land in 100+ years confirmed early 2026",
     "trend": "up",
     "lastUpdated": "2026-04-02",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.fws.gov/sites/default/files/documents/2026-02/2025-california-condor-population-status_508-compliant.pdf"
   },
   {
     "id": "giant-panda-wild-population",
-    "label": "Wild Giant Pandas (2025 Count)",
+    "label": "Wild Giant Pandas (Jan 2024)",
     "value": "~1,900",
     "color": "green",
-    "source": "China National Forestry and Grassland Administration — 2025 count",
+    "source": "China's National Forestry and Grassland Administration, Jan 25, 2024",
     "contested": false,
     "delta": "+19%",
     "deltaNote": "From ~1,596 in 2004 national survey; IUCN upgraded status from 'Endangered' to 'Vulnerable' in Sep 2025",
     "trend": "up",
     "lastUpdated": "2026-06-05",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://english.www.gov.cn/archive/statistics/202401/25/content_WS65b20287c6d0868f4e8e37be.html"
   },
   {
     "id": "numbat-population-australia",
@@ -68,55 +71,59 @@
   {
     "id": "gray-wolf-lower-48",
     "label": "Gray Wolves in the Lower 48 States (2023)",
-    "value": "~7,000",
+    "value": "6,000+",
     "color": "amber",
-    "source": "USFWS / state agency estimates 2023",
+    "source": "US wildlife officials, via AP / PBS NewsHour, Feb 2024",
     "contested": true,
     "contestNote": "State vs federal counts diverge; some states dispute federal delisting criteria",
-    "delta": "+600%",
+    "delta": "+500%",
     "deltaNote": "From ~1,000 wolves in the mid-1990s before Yellowstone reintroduction",
     "trend": "up",
-    "lastUpdated": "2026-04-13",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/science/feds-wont-restore-protections-for-gray-wolves-propose-national-recovery-plan"
   },
   {
     "id": "mountain-gorilla-population",
-    "label": "Mountain Gorilla Population (2026 Census)",
+    "label": "Mountain Gorilla Population (Counts of 2015–2018)",
     "value": "1,063+",
     "color": "green",
-    "source": "Uganda Wildlife Authority / IUCN — Bwindi + Virunga census May 2026",
+    "source": "Dian Fossey Gorilla Fund: Bwindi 2018 + Virunga 2015–16 censuses",
     "contested": false,
     "delta": "+71%",
-    "deltaNote": "From 620 individuals in 1989; 1,004 in the 2018 census, about 0.7% a year since then",
+    "deltaNote": "From 620 in 1989. A new count of the Bwindi forest was under way in 2026.",
     "trend": "up",
     "lastUpdated": "2026-05-10",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://gorillafund.org/bwindi-census/"
   },
   {
     "id": "india-wild-tiger-count",
     "label": "Wild Tigers in India (2022 Census)",
-    "value": "3,167",
+    "value": "3,682",
     "color": "green",
-    "source": "National Tiger Conservation Authority, India — All India Tiger Estimation 2022",
+    "source": "All India Tiger Estimation 2022, via Press Information Bureau, Jul 2026",
     "contested": false,
-    "delta": "+126%",
-    "deltaNote": "From ~1,400 in 2006; now >75% of world's wild tigers",
+    "delta": "+161%",
+    "deltaNote": "From 1,411 in 2006; India has more than 75% of the world’s wild tigers.",
     "trend": "up",
-    "lastUpdated": "2026-04-13",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026728934401.pdf"
   },
   {
     "id": "species-recovered-esa-usa",
-    "label": "US Species Delisted After Recovering (to 2024)",
-    "value": "64",
+    "label": "US Species Delisted After Recovering (to 2022)",
+    "value": "54",
     "color": "green",
-    "source": "USFWS ESA Species Report 2024",
+    "source": "PLOS One study (2022), via National Wildlife Federation, 2023",
     "contested": true,
     "contestNote": "Critics argue some delistings were due to data revisions or political pressure rather than genuine recovery",
-    "delta": "+64",
+    "delta": "+54",
     "deltaNote": "Since ESA enacted December 28, 1973",
     "trend": "up",
-    "lastUpdated": "2026-04-13",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://nwf.org/Magazines/National-Wildlife/2023/Fall/Conservation/Endangered-Species-Act-50"
   }
 ]

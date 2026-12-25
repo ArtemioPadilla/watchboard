@@ -29,7 +29,7 @@ function esc(s: string): string {
 
 function cardHtml(card: FactCard, withThumb: boolean): string {
   const thumbHtml = withThumb && card.thumbnail
-    ? `<img class="fact-card-thumb" src="${esc(card.thumbnail)}" alt="" width="240" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+    ? `<img class="fact-card-thumb" src="${esc(card.thumbnail)}" alt="" width="240" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" />${card.credit ? `<div class="fact-card-credit">${esc(card.credit)}</div>` : ''}`
     : '';
 
   return `<div class="fact-card">
@@ -44,7 +44,7 @@ function cardHtml(card: FactCard, withThumb: boolean): string {
 }
 
 const CARD_H_NO_THUMB = 52;
-const CARD_H_THUMB = 138;
+const CARD_H_THUMB = 154;
 const CONNECTOR_H = 20;
 
 /** Anchored by its height, so a card that loses its picture is drawn again, not cut. */

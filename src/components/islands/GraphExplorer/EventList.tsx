@@ -3,6 +3,7 @@
  * the events themselves, or the rows of a node (`PagedEvents`), whose events
  * are fetched as the reader asks for more.
  */
+import TierPill from '../shared/TierPill';
 import { useEffect, useState } from 'react';
 import type { ExplorerEvent } from '../../../lib/ontology/explorer';
 import { eventText, trackerPagePath, type ExplorerLocale } from '../../../lib/ontology/explorer-view';
@@ -28,7 +29,7 @@ export default function EventList({ events, locale, basePath, asOf, topicName, o
             <p className="gx-event-meta">
               {e.d && <time dateTime={e.d}>{formatRowDay(e.d, locale, asOf)}</time>}
               <a href={trackerPagePath(e.tr, locale, basePath)}>{topicName(e.tr)}</a>
-              {e.tier && <span className={`gx-tier gx-tier-${e.tier}`}>{xs('tier', locale, { n: e.tier })}</span>}
+              {e.tier && <TierPill tier={e.tier} locale={locale} />}
               {e.u && <span className="gx-unverified">{xs('unverified', locale)}</span>}
             </p>
             {text.href ? <a className="gx-event-title" href={text.href} hrefLang={text.hrefLang} lang={text.lang}>{text.title}</a> : <span className="gx-event-title" lang={text.lang}>{text.title}</span>}
