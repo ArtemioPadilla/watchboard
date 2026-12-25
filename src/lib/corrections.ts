@@ -83,7 +83,8 @@ export function loadCorrections(): Correction[] {
   return parseCorrections(raw);
 }
 
-/** "All trackers" or the slugs, for display. */
-export function correctionScope(c: Correction, allLabel: string): string {
-  return c.trackers.includes('*') ? allLabel : c.trackers.join(', ');
-}
+/** What each part of a topic is called for a reader: the names its page uses. */
+export const SECTION_NAMES: Record<'en' | 'es', Record<(typeof CORRECTION_SECTIONS)[number], string>> = {
+  en: { hero: 'Opening summary', kpis: 'The figures', timeline: 'Events', map: 'Map', military: 'Military operations', casualties: 'Human toll', economic: 'Economic impact', claims: 'Disputed questions', political: 'Who is who', digests: 'Daily summaries', other: 'Other' },
+  es: { hero: 'Resumen inicial', kpis: 'Las cifras', timeline: 'Eventos', map: 'Mapa', military: 'Operaciones militares', casualties: 'Costo humano', economic: 'Impacto económico', claims: 'Preguntas en disputa', political: 'Quién es quién', digests: 'Resúmenes diarios', other: 'Otros' },
+};

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { CorrectionsFileSchema, loadCorrections, parseCorrections } from './corrections';
+import { CORRECTION_SECTIONS, CorrectionsFileSchema, loadCorrections, parseCorrections, SECTION_NAMES } from './corrections';
 
 const valid = {
   id: '2026-12-07-x',
@@ -41,5 +41,17 @@ describe('corrections log', () => {
 
   it('an empty log is valid (the page says so)', () => {
     expect(parseCorrections([])).toEqual([]);
+  });
+});
+
+describe('the page speaks to a reader', () => {
+  it('no file name, address or word of the workshop in its text', () => {
+    const JARGON = /\b[\w-]+\.(?:json|ts|yml|astro|mjs)\b|\btrackers?\b|\bKPIs?\b|\bslug\b|\bheroHeadline\b|(?:content|delta|footer)Note\b|\b(?:iran-conflict|ukraine-war|gaza-war)\b/;
+    const bad = loadCorrections().flatMap((c) => [c.wrong, c.fixed, ...(c.items ?? [])].flatMap((t) => [t.en, t.es]).filter((t) => JARGON.test(t)).map((t) => `${c.id}: ${t.slice(0, 120)}`));
+    expect(bad).toEqual([]);
+    expect(loadCorrections().flatMap((c) => [c.wrong, c.fixed, ...(c.items ?? [])].map((t) => t.es)).filter((t) => /\btier\b/i.test(t))).toEqual([]);
+  });
+  it('every section has a name in both languages', () => {
+    for (const l of ['en', 'es'] as const) expect(Object.keys(SECTION_NAMES[l]).sort()).toEqual([...CORRECTION_SECTIONS].sort());
   });
 });

@@ -4,7 +4,10 @@
  * corrections log, rendered from src/data/corrections.json (validated by
  * src/lib/corrections.ts, newest first).
  */
-import { loadCorrections, correctionScope } from '../../lib/corrections';
+import { loadCorrections, SECTION_NAMES } from '../../lib/corrections';
+import { longDay } from '../../lib/event-view';
+import { topicName } from '../../lib/local-text';
+import { loadAllTrackers } from '../../lib/tracker-registry';
 import { correctionIssueUrl } from '../../lib/methodology';
 import { methodologyPath } from '../../lib/ai-disclosure';
 
@@ -19,6 +22,8 @@ const entries = loadCorrections();
 const es = locale === 'es';
 const issueUrl = correctionIssueUrl();
 const methodologyHref = methodologyPath(locale, basePath);
+const shortNames = new Map(loadAllTrackers().map((t) => [t.slug, t.shortName]));
+const nameOf = (slug: string) => topicName(slug, shortNames.get(slug) ?? slug, locale);
 const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
 ---
 <article class="corr-page" lang={locale}>
@@ -26,13 +31,13 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
   {es ? (
     <p class="corr-lead">
       Cada corrección a datos que ya estaban publicados: qué estaba mal, qué cambió y dónde quedó registrado el
-      arreglo. Para avisarnos de un error, <a href={issueUrl}>abre un issue de corrección de datos</a> en GitHub. Cómo
+      arreglo. Para avisarnos de un error, <a href={issueUrl}>llena el formulario de corrección</a> (se abre en GitHub). Cómo
       se producen los datos: <a href={methodologyHref}>metodología</a>.
     </p>
   ) : (
     <p class="corr-lead">
       Every correction to data that had already been published: what was wrong, what changed and where the fix is
-      recorded. To report an error, <a href={issueUrl}>open a data-correction issue</a> on GitHub. How the data is
+      recorded. To report an error, <a href={issueUrl}>fill in the correction form</a> (it opens on GitHub). How the data is
       produced: <a href={methodologyHref}>methodology</a>.
     </p>
   )}
@@ -44,15 +49,15 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
       {entries.map((c) => (
         <li class="corr-entry" id={c.id} data-correction-id={c.id}>
           <header class="corr-head">
-            <time datetime={c.date}>{c.date}</time>
+            <time datetime={c.date}>{longDay(c.date, locale)}</time>
             <span class="corr-scope">
               {c.trackers.includes('*')
-                ? correctionScope(c, es ? 'Todos los trackers' : 'All trackers')
+                ? (es ? 'Todos los temas' : 'All topics')
                 : c.trackers.map((slug, i) => (
-                    <>{i > 0 && ', '}<a href={trackerHref(slug)}>{slug}</a></>
+                    <>{i > 0 && ', '}<a href={trackerHref(slug)}>{nameOf(slug)}</a></>
                   ))}
             </span>
-            <span class="corr-sections">{c.sections.join(' · ')}</span>
+            <span class="corr-sections">{c.sections.map((s) => SECTION_NAMES[locale][s]).join(' · ')}</span>
           </header>
           <dl>
             <dt>{es ? 'Qué estaba mal' : 'What was wrong'}</dt>
@@ -66,7 +71,7 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
               <ul>{c.items.map((x) => <li>{x[locale]}</li>)}</ul>
             </details>
           )}
-          <a class="corr-ref" href={c.reference}>{es ? 'Registro del arreglo' : 'Record of the fix'}: {c.reference.replace('https://github.com/', '')}</a>
+          <a class="corr-ref" href={c.reference}>{es ? 'Registro del cambio en GitHub' : 'Record of the change on GitHub'}</a>
         </li>
       ))}
     </ol>
