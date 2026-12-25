@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pageWords } from './page-words';
+import { firstScreen, pageWords } from './page-words';
 import { FIGURES_FILE, NAMES_FILE } from './priority';
 import { buildStringTable, emptyMemory, remember } from './string-table';
 
@@ -31,7 +31,7 @@ describe('pageWords', () => {
   it("a topic's own names, once each, and the figures written in words", () => {
     expect(texts('zzyzx', 'fr')).toEqual({
       [NAMES_FILE]: ['Zzyzx Shock', 'The siege', 'Venues Map', 'Airstrike'],
-      [FIGURES_FILE]: ['Blockade reinstated', '13 killed', 'since the truce', 'Unclear, morgues are full'],
+      [FIGURES_FILE]: ['Blockade reinstated', 'since the truce', 'Unclear, morgues are full'],
     });
   });
 
@@ -48,6 +48,22 @@ describe('pageWords', () => {
     expect(texts('zzyzx', 'es')[NAMES_FILE]).not.toContain('Truce signed in Zzyzx');
     put('zzyzx/tracker.json', { slug: 'zzyzx', shortName: 'Zzyzx Shock', status: 'active' });
     expect(texts('zzyzx', 'es')[NAMES_FILE]).toEqual(['Zzyzx Shock', 'Truce signed in Zzyzx']);
+  });
+
+  it('what the page shows first: the newest facts whole, the chapters, the people, the notes on the dead', () => {
+    const event = (n: number) => ({ id: `e${n}`, year: `Dec ${n}, 2026`, title: `${['ports', 'mines', 'roads', 'farms', 'banks', 'ships', 'rains', 'towns', 'trees'][n - 1]}`, detail: `Detail ${n}.`, sources: [], ...(n === 9 ? { whyItMatters: 'It changes the vote.', confidenceReason: 'Only one witness saw it. The page returned HTTP 403.' } : {}) });
+    for (let n = 1; n <= 9; n++) put(`zzyzx/data/events/2026-12-0${n}.json`, [event(n)]);
+    put('zzyzx/data/timeline.json', [{ era: 'The siege (2025)', events: [] }]);
+    put('zzyzx/data/political.json', Array.from({ length: 8 }, (_, i) => ({ id: `p${i}`, name: 'N', role: `Role ${i}` })));
+    put('zzyzx/data/casualties.json', [{ category: 'Civilians', note: 'As the council counts them.' }]);
+    const [file] = firstScreen(dir, 'zzyzx');
+    const data = file.data as { events: { title: string }[]; people: { role: string }[]; chapters: unknown };
+    expect(data.events.map((e) => e.title)).toEqual(['trees', 'towns', 'rains', 'ships', 'banks', 'farms']);
+    // The note as the page gives it: without what it says about the run.
+    expect(data.events[0]).toMatchObject({ whyItMatters: 'It changes the vote.', note: 'Only one witness saw it.' });
+    expect(data.people.map((x) => x.role)).toEqual(['Role 0', 'Role 1', 'Role 2', 'Role 3', 'Role 4', 'Role 5']);
+    expect(data.chapters).toEqual([{ era: 'The siege (2025)' }]);
+    expect(firstScreen(dir, 'nobody')).toEqual([]);
   });
 
   it('nothing for a folder that is not a topic', () => expect(pageWords(dir, 'nobody', 'es')).toEqual([]));

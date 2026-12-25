@@ -12,7 +12,10 @@
  *
  *   1. front   — `meta.json` (the hero) and `kpis.json` of every tracker whose
  *                locale file is missing or stale; a missing file before a
- *                stale one, all metas before any kpis
+ *                stale one, all metas before any kpis; then what a reader of the
+ *                topic's page sees without pressing anything: its first news
+ *                whole, its chapters' names, its people, the notes on its
+ *                deaths (page-words.ts, `firstScreen`)
  *   2. events  — event partitions of the last `RECENT_EVENT_DAYS` (7) days,
  *                then the events of the published storylines, whatever their
  *                age (`/es/hilos/` tells them all, plan 5.2); before them the
@@ -55,7 +58,7 @@ export const TIERS = {
 } as const;
 
 export const TIER_LABELS: Record<number, string> = {
-  [TIERS.front]: 'front (meta + kpis)',
+  [TIERS.front]: 'front (meta, kpis and first screen)',
   [TIERS.recentEvents]: `events, last ${RECENT_EVENT_DAYS} days, and storylines`,
   [TIERS.recentDigests]: `digests, last ${RECENT_DIGEST_DAYS} days`,
   [TIERS.backlog]: 'backlog',
@@ -74,6 +77,8 @@ export const BACKLOG_GROUPS = {
 /** The virtual files of page-words.ts: a topic's own names, and the figures it writes in words. */
 export const NAMES_FILE = 'tracker.json';
 export const FIGURES_FILE = 'figures';
+/** And what its page shows before anything is pressed. */
+export const FIRST_FILE = 'first-screen';
 
 const DAY_MS = 86_400_000;
 
@@ -123,6 +128,7 @@ export function priorityOf(file: PriorityFile, rootIndex: number, now: number): 
   const { rel } = file;
   if (rel === 'meta.json') return { tier: TIERS.front, group: file.missing ? 0 : 1, sub: 0 };
   if (rel === 'kpis.json') return { tier: TIERS.front, group: file.missing ? 2 : 3, sub: 0 };
+  if (rel === FIRST_FILE) return { tier: TIERS.front, group: 4, sub: 0 };
   // A few words that every page of the topic shows, so before its events.
   if (rel === NAMES_FILE) return { tier: TIERS.recentEvents, group: -1, sub: 0 };
   if (rel === FIGURES_FILE) return { tier: TIERS.recentEvents, group: 2, sub: 0 };
