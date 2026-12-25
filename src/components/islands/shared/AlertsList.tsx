@@ -1,3 +1,4 @@
+import { tierLevel } from '../../../lib/tier-utils';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { safeHref, type AlertEntry } from '../../../lib/alerts-file';
 import { SEVERITY_COLORS, SEVERITY_ORDER, type AlertSeverity } from '../../../lib/alert-severity';
@@ -156,7 +157,7 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
                   <span className="alerts-meta">
                     {[
                       e.tracker ? topicName?.(e.tracker) : t('alerts.newTracker', locale),
-                      e.source.replace(/^bsky:/, '@') + (e.sourceTier ? ` · T${e.sourceTier}` : ''),
+                      e.source.replace(/^bsky:/, '@') + (e.sourceTier ? ` · ${tierLevel(e.sourceTier, locale)}` : ''),
                       seenAgo(timeAgo(e.timestamp, now, locale), locale),
                     ].filter(Boolean).join(' · ')}
                   </span>

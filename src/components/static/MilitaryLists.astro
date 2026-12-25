@@ -1,5 +1,6 @@
 ---
 /** Military operations: each list newest first, each entry's text one press away. Three tabs of up to 78 open paragraphs before. */
+import TierPill from './TierPill.astro';
 import type { Asset, StrikeItem } from '../../lib/schemas';
 import type { Locale } from '../../i18n/translations';
 import { militaryLists } from '../../lib/military-list';
@@ -38,7 +39,7 @@ const w = TOPIC_TEXT[locale];
                         <span class="mil-name" lang={r.name.lang}>{r.name.text}</span>
                         <span class="mil-when" lang={(r.when ?? r.kind)?.lang}>{(r.when ?? r.kind)?.text}</span>
                       </summary>
-                      <p><span lang={r.detail.lang}>{r.detail.text}</span>{r.tier && <span class="mil-tier"> ({w.tier} {r.tier})</span>}</p>
+                      <p><span lang={r.detail.lang}>{r.detail.text}</span>{r.tier && <Fragment>{' '}<TierPill tier={r.tier} locale={locale} /></Fragment>}</p>
                     </details>
                   </li>
                 ))}

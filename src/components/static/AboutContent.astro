@@ -1,0 +1,83 @@
+---
+/**
+ * Body of /about/ and /es/acerca/: what Watchboard is, how it is made, who is
+ * behind it and how to write. How it works in detail is /methodology/, which
+ * reads its numbers from the code: this page repeats none of them.
+ */
+import { REPO_URL, pageHref } from '../../lib/site-menu';
+import { CODE_LICENSE_URL } from '../../lib/licence';
+import { methodologyPath } from '../../lib/ai-disclosure';
+import { loadAllTrackers } from '../../lib/tracker-registry';
+
+interface Props { locale: 'en' | 'es' }
+const { locale } = Astro.props;
+const es = locale === 'es';
+const base = import.meta.env.BASE_URL || '/';
+const at = (path: string) => pageHref(path, locale, base).href;
+const methodology = methodologyPath(locale, base.endsWith('/') ? base : `${base}/`);
+const topics = loadAllTrackers().filter((x) => x.status !== 'draft').length;
+---
+<article class="reading-page">
+  <h1>{es ? 'Qué es Watchboard y cómo funciona' : 'What Watchboard is and how it works'}</h1>
+  {es ? (
+    <Fragment>
+      <p class="reading-lead">Watchboard es un diario con mapa. Cuenta cada mañana unas pocas historias y sigue {topics} temas: guerras, países, elecciones, ciencia y cultura. De cada cosa dice qué pasó, qué vino antes, dónde fue y quién lo afirma.</p>
+      <p>Es gratis. No tiene cuentas ni anuncios.</p>
+
+      <h2 id="how">Cómo se hace</h2>
+      <ul>
+        <li><strong>Lo escribe un sistema automático.</strong> Un modelo de inteligencia artificial redacta los textos a partir de fuentes que cita. Ninguna persona los lee antes de que se publiquen.</li>
+        <li><strong>Cada fuente lleva su nivel,</strong> del 1 (oficial) al 4 (sin verificar). El nivel lo fija una tabla, no el modelo. Un hecho grave sin fuente sólida sale marcado «Sin verificar».</li>
+        <li><strong>Se equivoca.</strong> Los errores que encontramos quedan en <a href={at('/corrections/')}>Correcciones</a>. Antes de apoyarte en una cifra, abre la fuente.</li>
+        <li><strong>No respalda a ninguna de las partes.</strong> Cuando dan versiones distintas, pone las dos.</li>
+      </ul>
+      <p>Los pasos, las reglas y los números están en <a href={methodology}>Metodología</a>. Si las actualizaciones fallan, se ve en <a href={at('/metrics/')} hreflang="en">Estado del sitio</a>.</p>
+
+      <h2 id="who">Quién está detrás</h2>
+      <p>Lo hace <a href="https://github.com/ArtemioPadilla">ArtemioPadilla, en GitHub</a>.</p>
+
+      <h2 id="write">Cómo escribir</h2>
+      <ul>
+        <li>Un error, una foto que quieres que quitemos o cualquier otra cosa: <a href={at('/report/')}>el formulario</a>, sin cuenta ni correo.</li>
+        <li>Si usas GitHub: <a href={`${REPO_URL}/issues/new/choose`}>abre un issue</a>.</li>
+        <li>Un tema que falta: <a href={at('/vote/')} hreflang="en">vota</a>.</li>
+      </ul>
+
+      <h2 id="use">Usarlo en otra parte</h2>
+      <p>Puedes <a href={at('/embeds/')}>insertar una tarjeta</a> en tu sitio, <a href={at('/feeds/')} hreflang="en">seguirlo por RSS</a> o consultar los datos con la <a href={at('/api/')} hreflang="en">API</a> o desde <a href={at('/skill/')} hreflang="en">un agente de IA</a>. El <a href={REPO_URL}>código</a> es abierto (<a href={CODE_LICENSE_URL}>MIT</a>). Los textos y los datos no: consultarlos y citarlos es libre, republicarlos <a href={`${at('/api/')}#terms`} hreflang="en">pide permiso</a>.</p>
+
+      <h2 id="credits">Créditos</h2>
+      <p>Mapas de Esri, OpenStreetMap y Natural Earth. Textura nocturna de la Tierra de <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0). Fichas de personas y lugares con datos de Wikidata. Las fotos son de <a href={`${methodology}#photos`}>los medios que citamos</a>. Las demás capas y sus licencias, en <a href={at('/sources/')} hreflang="en">Fuentes de datos</a>.</p>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <p class="reading-lead">Watchboard is a daily paper with a map in it. Each morning it tells a few stories, and it follows {topics} topics: wars, countries, elections, science and culture. Of each thing it says what happened, what came before, where it was and who says so.</p>
+      <p>It is free. It has no accounts and no ads.</p>
+
+      <h2 id="how">How it is made</h2>
+      <ul>
+        <li><strong>An automated system writes it.</strong> An artificial intelligence model drafts the text from sources it cites. No person reads it before it is published.</li>
+        <li><strong>Every source has its tier,</strong> from 1 (official) to 4 (unverified). A table sets it, not the model. A serious event with no strong source is marked "Unverified".</li>
+        <li><strong>It gets things wrong.</strong> The errors we find are in <a href={at('/corrections/')}>Corrections</a>. Before you rely on a figure, open the source.</li>
+        <li><strong>It endorses no side.</strong> When they give different accounts, it gives both.</li>
+      </ul>
+      <p>The steps, the rules and the numbers are in <a href={methodology}>Methodology</a>. When updates fail, <a href={at('/metrics/')}>Site status</a> shows it.</p>
+
+      <h2 id="who">Who is behind it</h2>
+      <p><a href="https://github.com/ArtemioPadilla">ArtemioPadilla, on GitHub</a>, makes it.</p>
+
+      <h2 id="write">How to write</h2>
+      <ul>
+        <li>An error, a photo you want taken down or anything else: <a href={at('/report/')}>the form</a>, with no account or email.</li>
+        <li>If you use GitHub: <a href={`${REPO_URL}/issues/new/choose`}>open an issue</a>.</li>
+        <li>A topic that is missing: <a href={at('/vote/')}>vote for it</a>.</li>
+      </ul>
+
+      <h2 id="use">Using it elsewhere</h2>
+      <p>You can <a href={at('/embeds/')}>embed a card</a> on your site, <a href={at('/feeds/')}>follow it by RSS</a>, or query the data through the <a href={at('/api/')}>API</a> or from <a href={at('/skill/')}>an AI agent</a>. The <a href={REPO_URL}>code</a> is open (<a href={CODE_LICENSE_URL}>MIT</a>). The text and the data are not: querying and quoting them is free, republishing them <a href={`${at('/api/')}#terms`}>needs permission</a>.</p>
+
+      <h2 id="credits">Credits</h2>
+      <p>Maps by Esri, OpenStreetMap and Natural Earth. Night texture of the Earth by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0). Profiles of people and places use Wikidata. The photos belong to <a href={`${methodology}#photos`}>the outlets we cite</a>. The other layers and their licences are in <a href={at('/sources/')}>Data sources</a>.</p>
+    </Fragment>
+  )}
+</article>

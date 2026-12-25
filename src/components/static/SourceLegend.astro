@@ -12,7 +12,8 @@
  */
 import { tierRows } from '../../lib/methodology';
 import { methodologyPath } from '../../lib/ai-disclosure';
-import { TOPIC_TEXT } from '../../lib/topic-view';
+import TierPill from './TierPill.astro';
+import { tierName } from '../../lib/tier-utils';
 import { t, type Locale } from '../../i18n/translations';
 
 interface Props {
@@ -26,9 +27,7 @@ const rows = tierRows(6);
 // /methodology/ exists in English and Spanish.
 const methodologyHref = `${methodologyPath(locale === 'es' ? 'es' : 'en', basePath)}#tiers`;
 type Tier = 1 | 2 | 3 | 4;
-const tierName = (tier: Tier) => t(`legend.tier${tier}Name`, locale);
 const tierDesc = (tier: Tier) => t(`legend.tier${tier}Desc`, locale);
-const level = (n: number) => `${TOPIC_TEXT[locale].tier.replace(/^./, (c) => c.toUpperCase())} ${n}`;
 const POLES = [
   { key: 'legend.poleWestern', examples: 'Reuters, AP, BBC, CNN, The New York Times, Le Monde, El País' },
   { key: 'legend.poleMiddleEastern', examples: 'Al Jazeera, Al Arabiya, Anadolu, The Times of Israel, IRNA' },
@@ -41,7 +40,7 @@ const POLES = [
   <ol class="tiers">
     {rows.map((r) => (
       <li data-tier={r.tier}>
-        <strong>{level(r.tier)} · {tierName(r.tier)}</strong>
+        <strong><TierPill tier={r.tier} locale={locale} /> {tierName(r.tier, locale)}</strong>
         {tierDesc(r.tier)}
       </li>
     ))}
@@ -49,7 +48,7 @@ const POLES = [
   <details class="topic-more">
     <summary>{t('legend.examplesMore', locale)}</summary>
     <dl>
-      {rows.map((r) => <div><dt>{level(r.tier)}</dt><dd>{r.listed.join(', ')}{r.listedCount > r.listed.length ? '…' : ''}</dd></div>)}
+      {rows.map((r) => <div><dt><TierPill tier={r.tier} locale={locale} /></dt><dd>{r.listed.join(', ')}{r.listedCount > r.listed.length ? '…' : ''}</dd></div>)}
     </dl>
     <h3>{t('legend.poleTitle', locale)}</h3>
     <p>{t('legend.poleSubtitle', locale)}</p>

@@ -12,12 +12,13 @@ import { join } from 'node:path';
 import satori from 'satori';
 import { clipAtWord } from './event-page';
 import { eventToSlug } from './event-slug';
-import { EVENT_TEXT, shortDay, type EventLocale } from './event-view';
+import { shortDay, type EventLocale } from './event-view';
 import { fallbackOgPng } from './og-fallback-png';
 import { renderOgPng } from './og-render-pool';
 import { SATORI_LEGACY_DEFAULTS } from './satori-defaults';
 import type { FlatEvent } from './timeline-utils';
 import type { TrackerConfig } from './tracker-config';
+import { tierName } from './tier-utils';
 import { topicName } from './local-text';
 
 /** A type, not an interface: Astro wants the props of a path to be indexable. */
@@ -39,7 +40,7 @@ export function eventCardText({ config, event, locale }: EventCardProps): { topi
     topic: topicName(config.slug, config.shortName || config.name, locale),
     day: shortDay(event.resolvedDate, locale),
     headline: clipAtWord(event.title, HEADLINE_MAX),
-    tiers: tiers.map((tier) => ({ tier, name: EVENT_TEXT[locale].tierName[tier] ?? '' })),
+    tiers: tiers.map((tier) => ({ tier, name: tierName(tier, locale) })),
   };
 }
 

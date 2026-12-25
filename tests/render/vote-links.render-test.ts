@@ -27,15 +27,12 @@ beforeAll(async () => {
 
 afterEach(() => vi.restoreAllMocks());
 
-const meta = { lastUpdated: '2026-12-08T00:00:00Z', footerNote: 'Note' };
-
 describe('footer link to /vote/ (T-e)', () => {
-  for (const [p, label] of [['/iran-conflict/', 'Vote'], ['/es/iran-conflict/', 'Votar'], ['/fr/iran-conflict/', 'Voter'], ['/pt/iran-conflict/', 'Votar']] as const) {
-    it(`renders it in the page locale on ${p}`, async () => {
-      const html = await render(Footer, p, { meta, trackerSlug: 'iran-conflict' });
-      const m = html.match(/<a href="\/vote\/" data-footer-link="vote" title="([^"]+)">([^<]+)<\/a>/);
-      expect(m?.[2]).toBe(label);
-      expect(m?.[1]).toMatch(/temas|trackers/);
+  for (const [locale, label] of [['en', 'Vote on topics'], ['es', 'Votar temas'], ['fr', 'Voter pour des sujets'], ['pt', 'Votar em temas']] as const) {
+    it(`renders it in the page locale (${locale})`, async () => {
+      const html = await render(Footer, '/', { locale });
+      const m = html.match(/<a href="\/vote\/"[^>]*data-footer-link="vote"[^>]*>([^<]+)<\/a>/);
+      expect(m?.[1]).toBe(label);
     });
   }
 });

@@ -72,6 +72,20 @@ const PAGES: PageSpec[] = [
   { id: 'topics', path: './topics/' },
   // A story several topics share (plan 5.2).
   { id: 'storyline-mobile', path: './es/hilos/reko-diq-mine-attack/', mobile: true },
+  // One of each other kind of page: all at zero since 2026-12-24.
+  { id: 'home-page', path: './es/' },
+  { id: 'about', path: './es/acerca/' },
+  { id: 'report', path: './es/reportar/' },
+  { id: 'methodology', path: './methodology/' },
+  { id: 'corrections', path: './es/corrections/' },
+  { id: 'sources', path: './sources/' },
+  { id: 'feeds', path: './feeds/' },
+  { id: 'api-mobile', path: './api/', mobile: true },
+  { id: 'agents-mobile', path: './skill/', mobile: true },
+  { id: 'embeds', path: './es/embeds/' },
+  { id: 'region', path: './geo/middle-east/' },
+  { id: 'roadmap', path: './roadmap/' },
+  { id: 'entity', path: './es/entity/Q30/' },
 ];
 
 function readBaseline(): AxeBaseline {

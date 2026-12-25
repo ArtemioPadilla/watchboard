@@ -136,7 +136,7 @@ export function entityRoute(path: string): { id: string | undefined } | null {
 
 /** First segments of the other pages built in English and Spanish only (each has a file under `src/pages/es/`; a test checks both ways). */
 export const EN_ES_SEGMENTS: ReadonlySet<string> = new Set([
-  'today', 'topics', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'graph', 'videos',
+  'today', 'topics', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'graph', 'videos', 'about', 'report',
 ]);
 
 /** The day of a `/today/{day}/` path (the daily edition), or null for any other path. */
@@ -205,11 +205,17 @@ export function pageSeoLinks(opts: {
   return { canonical, locale, path, alternates: hreflangAlternates({ siteUrl, basePath, path, localizedSlugs, spanishEvents }) };
 }
 
-/** `<title>` with the brand: "Iran — Intel Dashboard | Watchboard". */
+/** What a search result shows of a title. */
+export const TITLE_MAX = 70;
+
+/** `<title>` with the brand while both fit in what a search result shows: "Iran: latest news | Watchboard". */
 export function brandTitle(title: string): string {
   const t = title.trim();
   if (!t) return BRAND;
-  return t.toLowerCase().includes(BRAND.toLowerCase()) ? t : `${t} | ${BRAND}`;
+  const branded = t.toLowerCase().includes(BRAND.toLowerCase()) ? t : `${t} | ${BRAND}`;
+  if (branded.length <= TITLE_MAX) return branded;
+  if (t.length <= TITLE_MAX) return t;
+  return `${t.slice(0, TITLE_MAX - 1).replace(/[\s,;:—–-]+\S*$/, '')}…`;
 }
 
 // ── Event dates ──────────────────────────────────────────────────────────────

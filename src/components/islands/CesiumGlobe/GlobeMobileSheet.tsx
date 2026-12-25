@@ -8,6 +8,7 @@
  * Tabs: Time | Mission | Events | Filters
  * Mission tab only appears when missionTrajectory is provided.
  */
+import TierPill from '../shared/TierPill';
 import ShareViewButton from '../shared/ShareViewButton';
 import SourceStatusSummary from '../shared/SourceStatusChip';
 import { useState, useRef, useCallback, useEffect, useMemo, useId, type MutableRefObject, type ReactNode } from 'react';
@@ -555,11 +556,11 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
           {event.sources && event.sources.length > 0 && (
             <div className="map-event-sources">
               {event.sources.map((src, i) => (
-                <span key={i} className={`source-chip t${src.tier}`}>
+                <span key={i} className="map-event-source">
                   {src.url ? (
                     <a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a>
                   ) : src.name}
-                  <span className="map-event-tier">T{src.tier}</span>
+                  <TierPill tier={src.tier} locale={locale} />
                   {!src.url && <span className="map-event-pole">{t('sources.noLink', locale)}</span>}
                 </span>
               ))}

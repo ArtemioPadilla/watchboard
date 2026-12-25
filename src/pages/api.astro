@@ -17,11 +17,10 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 
       <article class="api-content">
         <div class="api-header">
-          <div class="api-badge">Public API</div>
           <h1>Watchboard JSON API</h1>
           <p class="api-subtitle">
-            Static JSON API served from GitHub Pages, free to query. No API key required.
-            Data updates with every site build (typically within hours of new events).
+            Free to query, with no key. The code is open (MIT); the data and the text are not: republishing them, or building
+            something with them, <a href="#terms">needs permission</a>. Files are rebuilt with the site, a few times a day.
           </p>
         </div>
 
@@ -206,7 +205,7 @@ cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
         </section>
 
         <section class="api-section">
-          <h2>Terms</h2>
+          <h2 id="terms">Terms</h2>
           <p>
             Querying the API is free and needs no key, but the data is not openly licensed. The
             <a href={CODE_LICENSE_URL}>MIT licence</a> covers Watchboard's code only; the data and text
@@ -229,9 +228,9 @@ cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
 
   <style>
     .api-page {
-      max-width: 820px;
+      max-width: var(--page-width);
       margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
+      padding: var(--page-top) var(--page-pad) 4rem;
     }
 
     .api-header {
@@ -240,7 +239,7 @@ cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
 
     .api-badge { margin-bottom: 0.75rem; font-size: var(--size-note); color: var(--text-secondary); }
 
-    .api-header h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); color: var(--text-primary); margin: 0 0 0.75rem; }
+    .api-header h1 { font: var(--font-page); color: var(--text-primary); margin: 0 0 0.75rem; }
 
     .api-subtitle {
       color: var(--text-secondary);
@@ -253,7 +252,7 @@ cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
       margin-bottom: 2.5rem;
     }
 
-    .api-section h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .api-section h2 { font: var(--font-section); margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
 
     .api-section h3 {
       font-size: 1rem;
@@ -272,9 +271,9 @@ cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
       line-height: 1.8;
     }
 
-    .api-section a {
+    .api-section a, .api-subtitle a {
       color: var(--accent-blue);
-      text-decoration: none;
+      text-underline-offset: 3px;
     }
     .api-section a:hover {
       text-decoration: underline;
@@ -335,20 +334,18 @@ cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
       border: 1px solid var(--border);
       border-radius: var(--radius-panel);
       padding: 0.75rem 1rem;
-      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
       font-size: 0.85rem;
       line-height: 1.5;
     }
 
     .api-code code {
       color: var(--text-primary);
-      white-space: pre;
+      white-space: pre-wrap;
     }
 
     @media (max-width: 640px) {
-      .api-page {
-        padding: 1rem 1rem 3rem;
-      }
       .api-endpoint h3 {
         flex-direction: column;
         align-items: flex-start;

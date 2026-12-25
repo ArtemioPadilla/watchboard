@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { MapPoint, MapLine } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
-import { firstThumbnail } from '../../lib/media-utils';
+import { firstThumbnail, photoCredit } from '../../lib/media-utils';
 
 const FACT_CARD_THUMB_WIDTH = 480;
 
@@ -22,6 +22,8 @@ export interface FactCard {
   utcTime: string;
   title: string;
   thumbnail?: string;
+  /** Whose picture it is. */
+  credit?: string;
   tier: number;
   date: string;
 }
@@ -110,7 +112,7 @@ export function buildFactCards(
       : '';
 
     // The card draws the picture ~240 CSS px wide by 80 high.
-    const thumbnail = firstThumbnail(matchingEvent?.media, { width: FACT_CARD_THUMB_WIDTH })?.thumbnail;
+    const picture = firstThumbnail(matchingEvent?.media, { width: FACT_CARD_THUMB_WIDTH });
 
     const category = catToCategory(pt.cat);
 
@@ -122,7 +124,8 @@ export function buildFactCards(
       categoryColor: FACT_CARD_COLORS[category],
       utcTime,
       title: pt.label.toUpperCase(),
-      thumbnail,
+      thumbnail: picture?.thumbnail,
+      credit: photoCredit(picture),
       tier: pt.tier,
       date: pt.date,
     });

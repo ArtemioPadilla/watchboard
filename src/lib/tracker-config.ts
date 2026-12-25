@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { clockProblem } from './clock-zones';
+import { plainDescription } from './plain-description';
 import { MapProfileSchema } from './map-profile';
 import { PAGE_FRAMES } from './page-frame';
 import { TrackerTopicsSchema } from './ontology/topics';
@@ -191,7 +192,7 @@ export const TrackerConfigSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
   shortName: z.string(),
-  description: z.string(),
+  description: z.string().transform(plainDescription),
   icon: z.string().optional(),
   color: z.string().optional(),
   status: z.enum(['active', 'archived', 'draft']),

@@ -35,6 +35,11 @@ export function installAlertsBell(doc: Document, win: Window, mount: MountPanel)
   bell.addEventListener('pointerenter', load, { once: true });
   bell.addEventListener('focus', load, { once: true });
   bell.addEventListener('click', () => openAlerts());
+  // "Alerts" in the menu and the footer, shown only where the bell is.
+  for (const item of doc.querySelectorAll<HTMLElement>('[data-needs-alerts]')) {
+    item.hidden = false;
+    item.querySelector('[data-open-alerts]')?.addEventListener('click', () => openAlerts());
+  }
   win.addEventListener(OPEN_ALERTS_EVENT, load);
   if (doc.documentElement.dataset.openAlerts !== undefined) load();
 }

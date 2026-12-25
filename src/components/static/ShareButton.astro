@@ -1,64 +1,34 @@
 ---
 /**
- * Share/copy-link button — uses native share on mobile, clipboard on desktop.
- * Zero-dependency, inline script. No React island needed.
+ * Share this page: the phone's own menu, or the address copied where there is
+ * none. On topics, events, storylines, editions and profiles.
  */
-interface Props {
-  url: string;
-  title: string;
-  locale?: 'en' | 'es';
-}
-const { url, title, locale = 'en' } = Astro.props;
-const text = locale === 'es'
-  ? { label: 'Compartir este evento', share: 'Compartir', copied: 'Enlace copiado' }
-  : { label: 'Share this event', share: 'Share', copied: 'Link copied!' };
+import { t, type Locale } from '../../i18n/translations';
+
+interface Props { url: string; title: string; locale: Locale }
+const { url, title, locale } = Astro.props;
 ---
 
 <button
   class="share-btn wb-pill"
   data-share-url={url}
   data-share-title={title}
-  data-share-copied={text.copied}
-  aria-label={text.label}
+  data-share-copied={t('share.copied', locale)}
+  data-share-failed={t('share.copyFailed', locale)}
   type="button"
 >
-  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
     <polyline points="16 6 12 2 8 6"/>
     <line x1="12" y1="2" x2="12" y2="15"/>
   </svg>
-  <span class="share-label">{text.share}</span>
+  <span class="share-label">{t('share.page', locale)}</span>
   <span class="share-toast" aria-live="polite"></span>
 </button>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.share-btn').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.shareUrl!;
-      const title = btn.dataset.shareTitle!;
-      const toast = btn.querySelector('.share-toast')!;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title, url });
-          return;
-        } catch { /* user cancelled — fall through to clipboard */ }
-      }
-
-      try {
-        await navigator.clipboard.writeText(url);
-        toast.textContent = btn.dataset.shareCopied!;
-        btn.classList.add('copied');
-        setTimeout(() => {
-          toast.textContent = '';
-          btn.classList.remove('copied');
-        }, 2000);
-      } catch {
-        // Clipboard API failed — show URL in prompt as last resort
-        prompt('Copy this link:', url);
-      }
-    });
-  });
+  import { installShareButtons } from '../../lib/share-client';
+  installShareButtons(document);
 </script>
 
 <style>
@@ -71,4 +41,6 @@ const text = locale === 'es'
     color: var(--accent-green);
     margin-left: 0.3rem;
   }
+  /* Kept in the page for screen readers, with no room of its own. */
+  .share-toast:empty { margin: 0 0 0 -6px; }
 </style>

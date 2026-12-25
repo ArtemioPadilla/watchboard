@@ -115,8 +115,8 @@ export function esLongDate(date: string): string {
 /** The tier scale in Spanish (src/lib/source-tiers.ts TIER_SCALE). */
 export const TIER_WORD_ES: Readonly<Record<number, string>> = {
   1: 'oficial',
-  2: 'medio principal',
-  3: 'institucional',
+  2: 'medio importante',
+  3: 'otro medio o institución',
   4: 'sin verificar',
 };
 

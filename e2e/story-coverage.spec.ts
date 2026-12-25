@@ -21,6 +21,7 @@ test.describe('story coverage', () => {
     const items = section.locator('li.sc-item');
     const total = await items.count();
     expect(total).toBeGreaterThanOrEqual(3);
+    await section.locator('[data-coverage-tools] > summary').click();
     await expect(form).toBeVisible();
     const count = section.locator('[data-coverage-count]');
     await expect(count).toHaveText(new RegExp(`${total} of ${total}`));

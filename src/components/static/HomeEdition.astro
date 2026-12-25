@@ -4,6 +4,7 @@
  * map. It is plain HTML, so a reader has it before any script runs. Data:
  * src/lib/home-edition.ts.
  */
+import TierPill from './TierPill.astro';
 import type { Locale } from '../../i18n/translations';
 import { t, tf } from '../../i18n/translations';
 import type { HomeLead } from '../../lib/home-edition';
@@ -39,16 +40,17 @@ const edition = data?.kind === 'edition';
     <>
       <article class:list={['he-lead', data.lead.image && 'has-image']} data-testid="home-story">
         {data.lead.image && (
-          <a class="he-image" href={data.lead.href} tabindex="-1" aria-hidden="true">
-            <img src={data.lead.image.src} alt="" width="960" height="540" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />
-          </a>
+          <figure class="he-image">
+            <a href={data.lead.href} tabindex="-1" aria-hidden="true"><img src={data.lead.image.src} alt="" width="960" height="540" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" /></a>
+            {data.lead.image.credit && <figcaption>{t('site.photo', locale)}: {data.lead.image.credit}</figcaption>}
+          </figure>
         )}
         <div class="he-body">
           <a class="he-topic" href={data.lead.topic.href}>{data.lead.topic.icon && <span aria-hidden="true">{data.lead.topic.icon} </span>}{data.lead.topic.name}</a>
           <h2 lang={data.lead.title.lang}><a href={data.lead.href}>{data.lead.title.text}</a></h2>
           {data.lead.text && <p class="he-text" lang={data.lead.text.lang}>{data.lead.text.text}</p>}
           {data.lead.why && <p class="he-why" lang={data.lead.why.lang}><strong lang={locale}>{t('homeEd.why', locale)}.</strong> {data.lead.why.text}</p>}
-          {data.lead.source && <p class="he-source"><a href={data.lead.source.url} rel="noopener noreferrer" target="_blank">{data.lead.source.name}</a> <span class={`he-tier t${data.lead.source.tier}`}>{t('homeEd.tier', locale)} {data.lead.source.tier}</span></p>}
+          {data.lead.source && <p class="he-source"><a href={data.lead.source.url} rel="noopener noreferrer" target="_blank">{data.lead.source.name}</a> <TierPill tier={data.lead.source.tier} locale={locale} /></p>}
         </div>
       </article>
 
@@ -57,7 +59,7 @@ const edition = data?.kind === 'edition';
           <li data-testid="home-story">
             <a class="he-topic" href={s.topic.href}>{s.topic.icon && <span aria-hidden="true">{s.topic.icon} </span>}{s.topic.name}</a>
             <h2 lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
-            {s.source && <p class="he-source">{s.source.name} <span class={`he-tier t${s.source.tier}`}>{t('homeEd.tier', locale)} {s.source.tier}</span></p>}
+            {s.source && <p class="he-source">{s.source.name} <TierPill tier={s.source.tier} locale={locale} /></p>}
           </li>
         ))}
       </ol>
@@ -78,20 +80,18 @@ const edition = data?.kind === 'edition';
 </section>
 
 <style>
-  .he { max-width: 1080px; margin: 0 auto; padding: 30px 20px 40px; font-family: var(--font-text); color: var(--text-primary); }
+  .he { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; font-family: var(--font-text); color: var(--text-primary); }
   .he a { color: inherit; }
   .he-head h1 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--accent-amber); }
   .he-day {
     margin: 6px 0 0;
-    font-family: var(--font-title);
-    font-size: clamp(2.1rem, 6vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.05;
+    font: var(--font-page);
   }
   .he-intro { margin: 8px 0 0; font-size: 1.05rem; line-height: 1.5; color: var(--text-secondary); }
   .he-head :global(.he-stale) { margin: 10px 0 0; line-height: 1.5; color: var(--accent-amber); }
   .he-lead { display: grid; gap: 18px 32px; margin: 24px 0 0; padding: 24px 0 26px; border-top: 1px solid var(--border); }
-  .he-image { display: block; }
+  .he-image { margin: 0; }
+  .he-image figcaption { margin-top: 5px; font-size: var(--size-note); color: var(--text-secondary); }
   .he-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--bg-card); }
   .he-topic { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 0.95rem; text-decoration: none; }
   .he .he-topic { color: var(--text-secondary); }
@@ -105,11 +105,6 @@ const edition = data?.kind === 'edition';
   .he-why strong { color: var(--text-primary); }
   .he-source { margin: 10px 0 0; font-size: 0.92rem; color: var(--text-secondary); }
   .he-source a { display: inline-block; padding: 3px 0; text-underline-offset: 3px; text-decoration-color: var(--text-muted); }
-  .he-tier { padding: 1px 7px; border-radius: var(--radius-pill); border: 1px solid currentColor; font-size: 0.78rem; white-space: nowrap; }
-  .he-tier.t1 { color: var(--tier-1); }
-  .he-tier.t2 { color: var(--tier-2); }
-  .he-tier.t3 { color: var(--tier-3); }
-  .he-tier.t4 { color: var(--tier-4); }
   .he-more { list-style: none; display: grid; gap: 0 28px; margin: 0; padding: 0; border-top: 1px solid var(--border); }
   .he-more li { padding: 18px 0; }
   .he-more li + li { border-top: 1px solid var(--border); }
@@ -136,7 +131,6 @@ const edition = data?.kind === 'edition';
     .he-more[data-n="4"] li { border-top: 0; }
   }
   @media (max-width: 480px) {
-    .he { padding: 20px 16px 32px; }
     .he-lead { margin-top: 18px; padding: 0 0 20px; border-top: 0; }
   }
 </style>

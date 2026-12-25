@@ -9,7 +9,7 @@
  * heading list of a screen reader and without JavaScript.
  */
 import type { StoryView } from '../../lib/coverage/story-view';
-import { tierClass, tierLabelFull } from '../../lib/tier-utils';
+import TierPill from './TierPill.astro';
 import { DIMENSION_LABEL } from '../../lib/coverage/perspectives';
 import { coverageCopy } from '../../lib/coverage/copy';
 
@@ -94,7 +94,38 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
 
   <section id="coverage-outlets" class="sc-block" aria-labelledby="coverage-outlets-h">
     <h3 id="coverage-outlets-h" class="sc-h3">{c.coverage}</h3>
+    <ul class="sc-list" data-coverage-list>
+      {view.items.map((i, n) => (
+        <li
+          class="sc-item"
+          data-region={i.region ?? 'unknown'}
+          data-ownership={i.ownership}
+          data-lang={i.lang ?? 'unknown'}
+          data-tier={String(i.tier)}
+          data-lean={i.lean?.position ?? 'unrated'}
+          data-order={String(n)}
+        >
+          <div class="sc-item-head">
+            <TierPill tier={i.tier} locale={locale} />
+            {i.url ? <a class="sc-outlet" href={i.url} target="_blank" rel="noopener noreferrer">{i.name}</a> : <span class="sc-outlet">{i.name}</span>}
+            {i.match === 'cited' && <span class="sc-cited">{c.cited}</span>}
+          </div>
+          {i.headline && <p class="sc-headline" lang={bylineLang(i.lang)}>“{i.headline}”</p>}
+          <p class="sc-item-meta">
+            <span>{i.regionLabel}</span>
+            <span>{i.ownershipLabel}</span>
+            {i.lang && <span>{i.langLabel}</span>}
+            {i.lean && <span title={`${i.lean.label} — ${i.lean.source}`}>{c.leanRecorded(i.leanLabel)}</span>}
+            {(i.firstSeen ?? i.publishedAt) && <time datetime={(i.firstSeen ?? i.publishedAt)!}>{fmt(i.firstSeen ?? i.publishedAt)}</time>}
+            {i.via && <span>{c.via(i.via)}</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+    {/* After the outlets, and folded: the first of them started 540 px down, under four empty lists. */}
     {filterDims.length > 0 && (
+      <details class="sc-more" data-coverage-tools hidden>
+      <summary>{c.filtersLabel}</summary>
       <form class="sc-filters" data-coverage-filters hidden aria-label={c.filtersLabel}>
         {filterDims.map((d) => (
           <label>
@@ -114,35 +145,8 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
         </label>
         <output class="sc-count" aria-live="polite" data-coverage-count data-template={c.showingTemplate}></output>
       </form>
+      </details>
     )}
-    <ul class="sc-list" data-coverage-list>
-      {view.items.map((i, n) => (
-        <li
-          class="sc-item"
-          data-region={i.region ?? 'unknown'}
-          data-ownership={i.ownership}
-          data-lang={i.lang ?? 'unknown'}
-          data-tier={String(i.tier)}
-          data-lean={i.lean?.position ?? 'unrated'}
-          data-order={String(n)}
-        >
-          <div class="sc-item-head">
-            <span class={`tier-badge ${tierClass(i.tier)}`} title={tierLabelFull(i.tier, locale)}>T{i.tier}</span>
-            {i.url ? <a class="sc-outlet" href={i.url} target="_blank" rel="noopener noreferrer">{i.name}</a> : <span class="sc-outlet">{i.name}</span>}
-            {i.match === 'cited' && <span class="sc-cited">{c.cited}</span>}
-          </div>
-          {i.headline && <p class="sc-headline" lang={bylineLang(i.lang)}>“{i.headline}”</p>}
-          <p class="sc-item-meta">
-            <span>{i.regionLabel}</span>
-            <span>{i.ownershipLabel}</span>
-            {i.lang && <span>{i.langLabel}</span>}
-            {i.lean && <span title={`${i.lean.label} — ${i.lean.source}`}>{c.leanRecorded(i.leanLabel)}</span>}
-            {(i.firstSeen ?? i.publishedAt) && <time datetime={(i.firstSeen ?? i.publishedAt)!}>{fmt(i.firstSeen ?? i.publishedAt)}</time>}
-            {i.via && <span>{c.via(i.via)}</span>}
-          </p>
-        </li>
-      ))}
-    </ul>
     {view.syndicated.length > 0 && view.syndicated.map((names) => <p class="sc-note">{c.syndicated(names)}</p>)}
   </section>
 
@@ -240,6 +244,7 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
     const out = root.querySelector<HTMLOutputElement>('[data-coverage-count]');
     if (!form || !list) continue;
     form.hidden = false;
+    root.querySelector<HTMLElement>('[data-coverage-tools]')!.hidden = false;
     const items = [...list.querySelectorAll<HTMLLIElement>('li.sc-item')];
     const apply = () => {
       const data = new FormData(form);

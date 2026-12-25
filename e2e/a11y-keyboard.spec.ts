@@ -270,7 +270,7 @@ test.describe("a topic's page on a phone (audit round 3, SEO #2 / web #2)", () =
     await expect(page.locator('.skip-link')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('main-content');
-    await expect(page.locator('.sh [hreflang="en"]')).toHaveAttribute('href', '/gaza-war/');
+    await expect(page.locator('.sh .lang-switch [hreflang="en"]')).toHaveAttribute('href', '/gaza-war/');
   });
 
   test('draws the whole map, not one tile', async ({ page }) => {

@@ -1,10 +1,8 @@
 /* ─── Push Notification Manager ─── */
 
 .push-bell-btn {
-  position: fixed;
-  top: max(0px, calc((var(--site-header-h) - 1px - 36px) / 2)); /* centred in the site menu */
-  right: 12px;
-  z-index: 100;
+  position: relative;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,16 +15,10 @@
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
 }
+/* The 3D globe has no menu to hold it. */
+body > .push-bell-btn { position: fixed; top: 8px; right: 12px; z-index: 100; }
 @media (max-width: 767px) {
-  .push-bell-btn {
-    top: max(0px, calc((var(--site-header-h) - 1px - 44px) / 2));
-    right: 8px;
-    width: 44px;
-    height: 44px;
-    z-index: 100;
-    background: var(--bg-primary);
-    border-color: var(--border);
-  }
+  .push-bell-btn { width: 44px; height: 44px; background: var(--bg-primary); }
 }
 .push-bell-btn:hover {
   color: var(--text-primary);

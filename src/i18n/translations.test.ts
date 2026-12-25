@@ -23,7 +23,7 @@ describe('t', () => {
   it('returns English translation by default', () => {
     /** TC-i18n-001: t() defaults to English. Verifies: AC-t-default */
     expect(t('header.unclassified')).toBe('Unclassified');
-    expect(t('footer.about')).toBe('About & Credits');
+    expect(t('site.aboutLong')).toBe('About Watchboard');
   });
 
   it('returns English when explicitly passed "en"', () => {
@@ -34,7 +34,7 @@ describe('t', () => {
   it('returns Spanish translation for locale "es"', () => {
     /** TC-i18n-003: t() returns Spanish. Verifies: AC-t-es */
     expect(t('header.unclassified', 'es')).toBe('No clasificado');
-    expect(t('footer.about', 'es')).toBe('Acerca de y Créditos');
+    expect(t('site.aboutLong', 'es')).toBe('Sobre Watchboard');
     expect(t('status.active', 'es')).toBe('Activo');
   });
 
@@ -69,7 +69,7 @@ describe('t', () => {
   it('returns French translation for locale "fr"', () => {
     /** TC-i18n-017: t() returns French. Verifies: AC-t-fr */
     expect(t('header.unclassified', 'fr')).toBe('Non classifié');
-    expect(t('footer.about', 'fr')).toBe('À propos et Crédits');
+    expect(t('site.aboutLong', 'fr')).toBe('À propos de Watchboard');
     expect(t('status.active', 'fr')).toBe('Actif');
     expect(t('status.follow', 'fr')).toBe('Suivre');
     expect(t('status.following', 'fr')).toBe('Suivi');
@@ -81,7 +81,7 @@ describe('t', () => {
   it('returns Portuguese translation for locale "pt"', () => {
     /** TC-i18n-018: t() returns Portuguese. Verifies: AC-t-pt */
     expect(t('header.unclassified', 'pt')).toBe('Não classificado');
-    expect(t('footer.about', 'pt')).toBe('Sobre e Créditos');
+    expect(t('site.aboutLong', 'pt')).toBe('Sobre o Watchboard');
     expect(t('status.active', 'pt')).toBe('Ativo');
     expect(t('status.follow', 'pt')).toBe('Seguir');
     expect(t('status.following', 'pt')).toBe('Seguindo');

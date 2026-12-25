@@ -1,5 +1,6 @@
 ---
 /** Who is who: each person's office and years, their part in the topic, a dated note where the statements decide the office, and a quotation only with its source. */
+import TierPill from './TierPill.astro';
 import type { PolItem } from '../../lib/schemas';
 import type { Locale } from '../../i18n/translations';
 import { fallbackTextLang } from '../../lib/text-lang';
@@ -58,7 +59,7 @@ const { first, rest } = fold(political, VISIBLE_ROWS.political);
               {p.quote && p.quoteSource && (
                 <figure class="pol-quoted">
                   <blockquote class="pol-quote" cite={p.quoteSource.url} lang={fallbackTextLang(p.quote, locale, english)}>{p.quote}</blockquote>
-                  <figcaption class="pol-quote-source"><a href={p.quoteSource.url} rel="noopener nofollow" target="_blank">{p.quoteSource.name}</a> · {seriesDateLabel(p.quoteSource.date, locale)} · {w.tier} {p.quoteSource.tier}</figcaption>
+                  <figcaption class="pol-quote-source"><a href={p.quoteSource.url} rel="noopener nofollow" target="_blank">{p.quoteSource.name}</a> · {seriesDateLabel(p.quoteSource.date, locale)} <TierPill tier={p.quoteSource.tier} locale={locale} /></figcaption>
                 </figure>
               )}
             </div>

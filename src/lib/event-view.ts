@@ -11,6 +11,7 @@
  *
  * Pure: no I/O. EventPage.astro draws it; event-page-node.ts loads the data.
  */
+import { tierName } from './tier-utils';
 import { outletName } from './outlet-name';
 import type { Source, TimelineEvent } from './schemas';
 import { effectiveTier, READ_FAILURE, sourceOrigin } from './event-verification';
@@ -23,7 +24,7 @@ export type EventLocale = 'en' | 'es';
 
 export const EVENT_TEXT = {
   en: {
-    breadcrumb: 'Breadcrumb', openTopic: (n: string) => `Open the ${n} dashboard`, viewTopic: (n: string) => `View full ${n} dashboard`,
+    breadcrumb: 'Breadcrumb', openTopic: (n: string) => `Everything on ${n}`,
     why: 'Why it matters', how: 'How we know', sources: 'Sources', noLink: 'source not linked',
     tiers: 'What the source tiers mean', note: 'About these sources', before: 'What came before', next: 'What happened next',
     earlier: (n: string) => `Earlier in ${n}`, later: (n: string) => `Later in ${n}`, now: 'This event',
@@ -34,12 +35,12 @@ export const EVENT_TEXT = {
     cite: 'Cite this page', copy: 'Copy', copied: 'Copied', media: 'Pictures and links', watch: 'Watch video', read: 'Read article',
     unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources',
     confidence: { high: 'high confidence', medium: 'medium confidence', low: 'low confidence' } as Record<string, string>,
-    tierName: ['', 'official', 'major outlet', 'another outlet', 'unverified origin'], institution: 'research body or NGO',
+    outlet: 'another outlet', institution: 'research body or NGO',
     state: (c: string) => `state outlet (${c})`, stateFunded: (c: string) => `outlet funded by the government of ${c}`,
     covered: (n: number) => (n === 1 ? 'One other outlet reported the same story' : `${n} other outlets reported the same story`), coveredLink: 'see how each told it',
   },
   es: {
-    breadcrumb: 'Ruta de navegación', openTopic: (n: string) => `Abrir el tema: ${n}`, viewTopic: (n: string) => `Ver el tema completo: ${n}`,
+    breadcrumb: 'Ruta de navegación', openTopic: (n: string) => `Ver todo sobre ${n}`,
     why: 'Por qué importa', how: 'Cómo lo sabemos', sources: 'Fuentes', noLink: 'fuente sin enlace',
     tiers: 'Qué significan los niveles de fuente', note: 'Sobre estas fuentes', before: 'Qué vino antes', next: 'Qué pasó después',
     earlier: (n: string) => `Antes en ${n}`, later: (n: string) => `Después en ${n}`, now: 'Este evento',
@@ -50,7 +51,7 @@ export const EVENT_TEXT = {
     cite: 'Citar esta página', copy: 'Copiar', copied: 'Copiado', media: 'Imágenes y enlaces', watch: 'Ver el video', read: 'Leer el artículo',
     unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes',
     confidence: { high: 'confianza alta', medium: 'confianza media', low: 'confianza baja' } as Record<string, string>,
-    tierName: ['', 'oficial', 'medio principal', 'otro medio', 'origen sin verificar'], institution: 'centro de estudios u ONG',
+    outlet: 'otro medio', institution: 'centro de estudios u ONG',
     state: (c: string) => `medio del Estado (${c})`, stateFunded: (c: string) => `medio financiado por el gobierno (${c})`,
     covered: (n: number) => (n === 1 ? 'Otro medio contó la misma historia' : `Otros ${n} medios contaron la misma historia`), coveredLink: 'ver cómo la contó cada uno',
   },
@@ -104,7 +105,8 @@ export function sourceWord(source: ViewSource, locale: EventLocale): string {
     return state.funded ? t.stateFunded(country) : t.state(country);
   }
   const tier = effectiveTier(source);
-  return tier === 3 && classifySource(source).kind === 'institutional' ? t.institution : t.tierName[tier];
+  // Tier 3 is "another outlet or institution": the table knows which of the two.
+  return tier !== 3 ? tierName(tier, locale) : classifySource(source).kind === 'institutional' ? t.institution : t.outlet;
 }
 
 /** How many of the outlets that carried the story are not among the sources already cited. */

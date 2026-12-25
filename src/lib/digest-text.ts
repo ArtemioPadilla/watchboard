@@ -24,9 +24,23 @@ export { splitSentences };
 /** "Data updated 2026-08-31." in the languages a footer note is written in. Runs add one and never take the last away. */
 const DATE_STAMP = /(?:Data updated|Datos actualizados el|Données mises à jour le|Dados atualizados em)\s+[\d/-]{8,10}\.\s*/gi;
 
-/** A footer note without the dates of past runs: the line above it says when the topic was last updated. */
-export function footerNoteText(note: string): string {
-  return note.replace(DATE_STAMP, '').trim();
+/**
+ * A topic's note on its sources, for the foot of its page: whole sentences up
+ * to `max` characters, or the first one cut at a comma. Runs kept adding the
+ * day's news to it: one had reached 14,000 characters. Nor the dates of past
+ * runs: the line beside it says when the topic was last updated.
+ */
+export function footerNoteText(note: string, max = 240): string {
+  const clean = note.replace(DATE_STAMP, '').trim();
+  if (clean.length <= max) return clean;
+  const [first = '', ...rest] = splitSentences(clean);
+  if (first.length > max) return `${first.slice(0, max).replace(/[,;]?[^,;]*$/, '')}…`;
+  let out = first;
+  for (const s of rest) {
+    if (out.length + 1 + s.length > max) break;
+    out += ` ${s}`;
+  }
+  return out;
 }
 
 /** Numbers a process note may carry without stating a fact: HTTP codes, years, calendar days. */

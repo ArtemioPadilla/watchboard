@@ -14,6 +14,7 @@
  *   topic's own map, above, is the one to explore.
  * - `#chapter-3` opens the third. With motion off the map jumps.
  */
+import TierPill from './shared/TierPill';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LeafletMapInstance } from 'leaflet';
 import { trackEvent } from '../../lib/analytics';
@@ -25,7 +26,8 @@ import { englishLookup, fallbackLang } from '../../lib/fallback-lang';
 import { frameForPoints } from '../../lib/map-declutter';
 import { profileFeatures, type MapProfile } from '../../lib/map-profile';
 import type { MapCategory } from '../../lib/map-utils';
-import { sizedThumbnail, usableMedia } from '../../lib/media-utils';
+import { sizedThumbnail, photoCredit, usableMedia } from '../../lib/media-utils';
+import { scrollWithin } from '../../lib/scroll-within';
 import { outletName } from '../../lib/outlet-name';
 import { paragraphs } from '../../lib/paragraphs';
 import type { TimelineEvent } from '../../lib/schemas';
@@ -46,6 +48,8 @@ interface Props {
   trackerSlug: string;
   basePath: string;
   chapters: Chapter[];
+  /** The chapter that is open at first: the last one in a country still followed. */
+  openAt?: number;
   /** `/api/data/{slug}.json` or its localized sibling (trackerDataUrl()). */
   dataUrl: string;
   locale?: Locale;
@@ -56,9 +60,9 @@ interface Props {
   mapProfile?: MapProfile;
 }
 
-export default function TopicChapters({ trackerSlug, basePath, chapters, dataUrl, locale = 'en', allEnglish = false, categories, mapBounds, mapProfile = 'neutral' }: Props) {
+export default function TopicChapters({ trackerSlug, basePath, chapters, openAt = 0, dataUrl, locale = 'en', allEnglish = false, categories, mapBounds, mapProfile = 'neutral' }: Props) {
   const { data, error } = useTrackerData(dataUrl);
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(openAt);
   const [listOpen, setListOpen] = useState(false);
   const [shown, setShown] = useState(FIRST);
   const root = useRef<HTMLDivElement>(null);
@@ -74,6 +78,12 @@ export default function TopicChapters({ trackerSlug, basePath, chapters, dataUrl
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
   }, [total]);
+
+  // The list starts at the first chapter: bring the open one into sight.
+  useEffect(() => {
+    const current = openAt ? root.current?.querySelector<HTMLElement>('.chap-nav [aria-current]') : null;
+    if (current) scrollWithin(current, { behavior: 'instant' });
+  }, [openAt]);
 
   /** `follow`: the reader pressed "next" at the end of a chapter, so the next one starts at its top. */
   const open = useCallback((i: number, follow = false) => {
@@ -246,17 +256,20 @@ function Events({ rows, shown, onMore, locale, pageOf, langOf }: {
                 </summary>
                 <div className="chap-ev-body">
                   {image && (
-                    <img
-                      src={sizedThumbnail(image.thumbnail!, THUMB_WIDTH)} alt={image.caption ?? ''} width={240} height={135}
-                      loading="lazy" decoding="async" referrerPolicy="no-referrer"
-                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                    />
+                    <figure>
+                      <img
+                        src={sizedThumbnail(image.thumbnail!, THUMB_WIDTH)} alt={image.caption ?? ''} width={240} height={135}
+                        loading="lazy" decoding="async" referrerPolicy="no-referrer"
+                        onError={(e) => { e.currentTarget.closest('figure')!.style.display = 'none'; }}
+                      />
+                      <figcaption>{t('site.photo', locale)}: {photoCredit(image)}</figcaption>
+                    </figure>
                   )}
                   {paragraphs(ev.detail ?? '').map((p, i) => <p key={i} lang={lang}>{p}</p>)}
                   {(ev.sources ?? []).length > 0 && (
                     <p className="chap-ev-sources">
                       {t('chapters.sources', locale)}: {ev.sources.map((s, i) => (
-                        <span key={i}>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{outletName(s.name)}</a> : outletName(s.name)} ({t('chapters.tier', locale)} {s.tier}{!s.url && ` · ${t('sources.noLink', locale)}`})</span>
+                        <span key={i}>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{outletName(s.name)}</a> : outletName(s.name)} <TierPill tier={s.tier} locale={locale} />{!s.url && ` · ${t('sources.noLink', locale)}`}</span>
                       ))}
                     </p>
                   )}

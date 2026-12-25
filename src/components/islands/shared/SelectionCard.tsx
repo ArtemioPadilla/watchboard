@@ -13,12 +13,13 @@
  * with other trackers (AlsoInContext, from the dashboard payload), the card
  * lists their events with a link to each one's page.
  */
+import TierPill from './TierPill';
 import { useContext, useEffect, useId, useRef, type ReactNode } from 'react';
 import type { MapLine, MapPoint } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { buildCategoryIndex, formatLatLon, type MapCategoryDef } from '../../../lib/map-style';
 import { eventHrefFor, type MapSelection } from '../../../lib/map-selection';
-import { tierClass, tierLabelFull, weaponLabel, strikeStatusLabel } from '../map-helpers';
+import { weaponLabel, strikeStatusLabel } from '../map-helpers';
 import { t, tf } from '../../../i18n/translations';
 import { fallbackTextLang, nameLang } from '../../../lib/text-lang';
 import { formatDate, formatPlaceDate } from '../../../lib/timeline-bar-utils';
@@ -122,7 +123,7 @@ export default function SelectionCard({
           <h3 className="sel-card-title" ref={titleRef} lang={name(point.label)}>{point.label}</h3>
           {point.sub && <p className="sel-card-body" lang={prose(point.sub)}>{point.sub}</p>}
           <div className="sel-card-meta">
-            <span className={`source-chip ${tierClass(point.tier)}`}>{tierLabelFull(point.tier, locale)}</span>
+            <TierPill tier={point.tier} locale={locale} name />
             {date && <span>{formatPlaceDate(date, locale)}</span>}
             <span>{formatLatLon(point.lat, point.lon)}</span>
           </div>

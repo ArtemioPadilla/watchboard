@@ -8,7 +8,7 @@ import { economyFacts, type Edition } from './edition';
 import { loadEditions } from './edition-node';
 import { editionView, type EditionLocale, type EditionView, type EventInfo, type TrackerInfo } from './edition-view';
 import { eventLink, eventTitle, hasSpanishPage, type EventRow } from './event-link';
-import { firstLargeThumbnail } from './media-utils';
+import { photoCredit, firstLargeThumbnail } from './media-utils';
 import { eventTypeGroupId } from './ontology/event-types';
 import { firstPublished } from './published-at';
 import { flattenTimelineEvents } from './timeline-utils';
@@ -34,7 +34,7 @@ export function editionEvent(tracker: string, id: string): EventInfo | null {
       for (const ev of flattenTimelineEvents(loadTrackerData(tracker, config.eraLabel).timeline)) {
         const picture = firstLargeThumbnail(ev.media, { width: 960 });
         const published = firstPublished(ev.sources, ev.resolvedDate);
-        own.set(ev.id, { day: ev.resolvedDate, ...(published ? { published } : {}), ...(hasSpanishPage({ tracker, id: ev.id, day: ev.resolvedDate }) ? { es: true as const } : {}), ...(picture?.thumbnail ? { image: { src: picture.thumbnail, ...(picture.source ? { credit: picture.source } : {}) } } : {}) });
+        own.set(ev.id, { day: ev.resolvedDate, ...(published ? { published } : {}), ...(hasSpanishPage({ tracker, id: ev.id, day: ev.resolvedDate }) ? { es: true as const } : {}), ...(picture?.thumbnail ? { image: { src: picture.thumbnail, credit: photoCredit(picture) } } : {}) });
       }
     }
     events.set(tracker, own);

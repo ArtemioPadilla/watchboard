@@ -13,6 +13,7 @@
  */
 import type { Locale } from '../i18n/translations';
 import { countryName } from './country-names';
+import { TITLE_MAX } from './seo';
 import type { TopicSection } from './topic-view';
 
 export const PAGE_FRAMES = ['conflict', 'country', 'history', 'culture'] as const;
@@ -122,7 +123,11 @@ const TITLE: Record<PageFrame, Record<Locale, readonly (readonly [TopicSection, 
 /** "Sudan Conflict: latest news, map and timeline"; a topic no longer followed promises no news. */
 export function topicTitle(name: string, frame: PageFrame, open: boolean, sections: readonly TopicSection[], locale: Locale): string {
   const parts = TITLE[open ? frame : 'history'][locale].filter(([s]) => sections.includes(s)).map(([, text]) => text);
-  if (!parts.length) return name;
-  const list = new Intl.ListFormat(locale === 'en' ? 'en-GB' : locale, { type: 'conjunction' }).format(parts);
-  return `${name}${locale === 'fr' ? ' ' : ''}: ${list}`;
+  // A long name promises less, so that the title is not cut in the middle.
+  for (let n = parts.length; n > 0; n--) {
+    const list = new Intl.ListFormat(locale === 'en' ? 'en-GB' : locale, { type: 'conjunction' }).format(parts.slice(0, n));
+    const title = `${name}${locale === 'fr' ? ' ' : ''}: ${list}`;
+    if (title.length <= TITLE_MAX) return title;
+  }
+  return name;
 }

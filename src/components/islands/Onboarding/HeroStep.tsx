@@ -1,5 +1,7 @@
+import TierPill from '../shared/TierPill';
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useLocale } from '../../../i18n/useLocale';
 import { useFocusTrap } from './useFocusTrap';
 
 interface HeroStepProps {
@@ -43,6 +45,7 @@ export default function HeroStep({
   modal = true,
   focusOnMount = modal,
 }: HeroStepProps) {
+  const locale = useLocale();
   const primaryRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   // Unique per mount: two tours on one page used to share one id.
@@ -112,10 +115,7 @@ export default function HeroStep({
         {variant === 'intro' && <div style={styles.iconRow}>🌐 📺 🔍</div>}
         {variant === 'tiers' && (
           <div style={styles.tiersRow}>
-            <TierBadge color="var(--tier-1)" label="T1" />
-            <TierBadge color="var(--tier-2)" label="T2" />
-            <TierBadge color="var(--tier-3)" label="T3" />
-            <TierBadge color="var(--tier-4)" label="T4" />
+            {[1, 2, 3, 4].map((tier) => <TierPill key={tier} tier={tier} locale={locale} />)}
           </div>
         )}
         <h2 id={titleId} style={styles.title}>{title}</h2>
@@ -141,29 +141,6 @@ export default function HeroStep({
     document.body,
   );
 }
-
-function TierBadge({ color, label }: { color: string; label: string }) {
-  return (
-    <div style={{ ...tierBadgeStyles.cell, borderColor: color }}>
-      <div style={{ ...tierBadgeStyles.label, color }}>{label}</div>
-    </div>
-  );
-}
-
-const tierBadgeStyles: Record<string, React.CSSProperties> = {
-  cell: {
-    flex: 1,
-    border: '1px solid',
-    borderRadius: 'var(--radius-panel)',
-    padding: '10px 4px',
-    textAlign: 'center',
-  },
-  label: {
-    fontFamily: 'var(--font-text)',
-    fontSize: 'var(--size-body)',
-    fontWeight: 600,
-  },
-};
 
 const styles: Record<string, React.CSSProperties> = {
   backdrop: {

@@ -54,7 +54,7 @@ const snippet = iframeSnippet(slug, name, { lang: defaultLang }, site);
 const previewSrc = embedUrl(slug, { lang: defaultLang }, basePath);
 const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'responsive');
 ---
-<article class="embed-docs" lang={locale}>
+<article class="reading-page embed-docs" lang={locale}>
   <p class="embed-docs-label" data-ai-label>{disclosureLabel('ai', locale)} · <a href={methodologyHref}>{methodologyLabel(locale)}</a></p>
   <h1>{es ? 'Inserta Watchboard en tu sitio' : 'Embed Watchboard on your site'}</h1>
   {es ? (
@@ -374,13 +374,8 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
 </script>
 
 <style>
-  .embed-docs { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: var(--text-primary); line-height: 1.6; }
-  .embed-docs h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0.25rem 0 0.75rem; }
-  .embed-docs h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2.25rem 0 0.5rem; }
   .embed-docs p, .embed-docs li { color: var(--text-secondary); font-size: 1rem; }
-  .embed-docs p { margin: 0.4rem 0; }
   .embed-docs ul, .embed-docs ol { margin: 0.4rem 0 0.4rem 1.2rem; }
-  .embed-docs a { color: var(--accent-blue); }
   .embed-docs code { font-family: var(--font-code); font-size: 0.78rem; }
   .embed-docs pre { background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-panel); padding: 0.75rem 1rem; white-space: pre-wrap; word-break: break-all; margin: 0.5rem 0; }
   .embed-docs pre code { color: var(--accent-blue); }

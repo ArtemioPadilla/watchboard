@@ -5,6 +5,7 @@
  * chapters (the slot; plan 2.4). The summary (`heroSubtitle`) existed
  * in all 139 topics and no computer ever showed it.
  */
+import ShareButton from './ShareButton.astro';
 import type { Meta } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
 import type { Locale } from '../../i18n/translations';
@@ -79,7 +80,7 @@ const said = {
         {rest && <details class="topic-more"><summary lang={lang ? locale : undefined}>{w.readMore}</summary><p><GlossedText parts={said.rest} /></p><GlossNotes parts={said.rest} /></details>}
       </div>
     )}
-    <p class="topic-follow"><FollowButton slug={slug} name={name} nameLang={nameLang} locale={locale} from="topic" hint /></p>
+    <div class="topic-follow"><FollowButton slug={slug} name={name} nameLang={nameLang} locale={locale} from="topic" hint /> <ShareButton url={new URL(Astro.url.pathname, Astro.site ?? 'https://watchboard.dev').href} title={name} locale={locale} /></div>
     <p class="topic-provenance"><ProvenanceBadge provenance={story ? STORY_PROVENANCE : meta.provenance} locale={locale} /></p>
     <p class="topic-about"><a href={`${basePath}${slug}/about/`} hreflang={locale === 'en' ? undefined : 'en'}>{w.about}</a></p>
   </div>
@@ -119,10 +120,7 @@ const said = {
   .topic-status[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
   .topic-name {
     margin: 0 0 0.6rem;
-    font-family: var(--font-title);
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.05;
+    font: var(--font-page);
     color: var(--text-primary);
     text-wrap: balance;
   }
@@ -136,11 +134,11 @@ const said = {
   }
   .topic-headline a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-light); text-underline-offset: 4px; }
   .topic-headline a:hover { text-decoration-color: currentColor; }
-  .topic-story { max-width: 60ch; margin: 0; font-size: 1.1875rem; line-height: 1.6; color: var(--text-primary); text-wrap: pretty; }
-  .topic-summary { max-width: 65ch; font-size: 1.0625rem; line-height: 1.65; color: var(--text-secondary); }
+  .topic-story { max-width: var(--measure); margin: 0; font-size: 1.1875rem; line-height: 1.6; color: var(--text-primary); text-wrap: pretty; }
+  .topic-summary { max-width: var(--measure); font-size: 1.0625rem; line-height: 1.65; color: var(--text-secondary); }
   .topic-summary p { margin: 0; }
   .topic-summary details p { margin-top: 0.6rem; }
-  .topic-follow { margin: 1.1rem 0 0; }
+  .topic-follow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1.1rem 0 0; }
   .topic-provenance { margin: 1rem 0 0; font-size: 0.875rem; color: var(--text-secondary); }
   .topic-about { margin: 0.5rem 0 0; font-size: 0.9375rem; }
   .topic-about a { display: inline-block; min-height: 24px; color: var(--text-primary); text-underline-offset: 4px; }

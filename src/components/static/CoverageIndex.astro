@@ -69,9 +69,9 @@ const regions = (n: number) => (es ? `${n} ${n === 1 ? 'región' : 'regiones'}` 
 </div>
 
 <style>
-  .cov-page { max-width: 880px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; color: var(--text-primary); }
-  .cov-page h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.5rem; }
-  .cov-page h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2rem 0 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+  .cov-page { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; color: var(--text-primary); }
+  .cov-page h1 { font: var(--font-page); margin: 0 0 0.5rem; }
+  .cov-page h2 { font: var(--font-section); margin: 2rem 0 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
   .cov-lede { color: var(--text-secondary); line-height: 1.55; }
   .cov-lede a { color: var(--accent-blue); }
   .cov-n { color: var(--text-muted); font-weight: 400; }

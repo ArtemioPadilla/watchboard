@@ -6,16 +6,13 @@
 /* The site's body is one screen tall, and a sticky bar leaves with its parent. */
 body:has(> .topic-page) { height: auto; min-height: 100dvh; }
 .topic-page {
-  max-width: 1180px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 1.5rem 3rem;
+  padding: 0 var(--page-pad) 4rem;
 }
 .topic-page h2 {
+    font: var(--font-section);
   margin: 0 0 1rem;
-  font-family: var(--font-title);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.2;
   color: var(--text-primary);
 }
 .topic-section { padding: 2.25rem 0 0.5rem; }
@@ -115,10 +112,9 @@ html.topic-map-full { overflow: hidden; }
 }
 
 @media (max-width: 860px) {
-  .topic-page { padding: 0 1rem 2rem; }
   .topic-page h2 { font-size: 1.55rem; }
   .topic-section { padding-top: 1.75rem; }
-  .topic-map:not(.is-full) { height: min(76svh, 560px); margin: 0 -1rem; }
+  .topic-map:not(.is-full) { height: min(76svh, 560px); margin: 0 calc(-1 * var(--page-pad)); }
   .topic-map .map-container { border-inline: 0; border-radius: 0; }
   .topic-map-tools .topic-map-narrow { display: inline-flex; }
   /* In the corner: a low map has its subject in the middle. */

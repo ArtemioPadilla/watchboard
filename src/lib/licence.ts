@@ -19,6 +19,9 @@ export const LICENCE_REPO_URL = 'https://github.com/ArtemioPadilla/watchboard';
 export const DATA_LICENSE_URL = `${LICENCE_REPO_URL}/blob/main/LICENSE-DATA.md`;
 export const CODE_LICENSE_URL = `${LICENCE_REPO_URL}/blob/main/LICENSE`;
 
+/** What /sources/ says of the layers we made ourselves: the same as the API says of its data. */
+export const OWN_LAYER_LICENSE = '© Watchboard, all rights reserved';
+
 /** One line for machine-readable surfaces (the `license` field of the API disclaimer). */
 export const DATA_LICENSE_LINE =
   `Data and text © Watchboard, all rights reserved (code: MIT). Embedding the /embed/ cards unmodified, and short quotes, ` +

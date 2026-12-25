@@ -5,7 +5,6 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeEdition from './HomeEdition.astro';
-import Footer from './Footer.astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { jsonLd } from '../../lib/json-ld';
 import { homeMeta } from '../../lib/home-meta';
@@ -37,16 +36,15 @@ const lead = loadHomeLead(locale, basePath);
         "priceCurrency": "USD"
       },
       "author": {
-        "@type": "Person",
-        "name": "Artemio Padilla",
-        "url": "https://github.com/ArtemioPadilla"
+        "@type": "Organization",
+        "name": "Watchboard",
+        "url": "https://watchboard.dev/"
       }
     })} />
   </Fragment>
   <main id="main-content">
     <HomeEdition data={lead} locale={locale} topicCount={topicCount} />
   </main>
-  <Footer />
 </BaseLayout>
 
 <script>

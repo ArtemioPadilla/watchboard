@@ -17,7 +17,6 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
 >
   <main id="main-content">
     <div class="roadmap-page">
-      <a class="roadmap-back wb-pill" href={`${basePath}about/`}>&larr; About</a>
 
       <header class="roadmap-hero">
         <div class="roadmap-eyebrow">
@@ -106,16 +105,15 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
         </div>
       </section>
 
-      <a class="roadmap-back wb-pill" href={`${basePath}about/`}>&larr; Back to About</a>
     </div>
   </main>
 </BaseLayout>
 
 <style>
   .roadmap-page {
-    max-width: 1280px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
+    padding: var(--page-top) var(--page-pad) 4rem;
     color: var(--text-primary);
   }
 
@@ -124,7 +122,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
     margin: 2rem 0;
   }
   .roadmap-eyebrow { font-size: var(--size-note); color: var(--text-secondary); }
-  .roadmap-hero h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.5rem; }
+  .roadmap-hero h1 { font: var(--font-page); margin: 0 0 0.5rem; }
   .roadmap-lede {
     font-family: var(--font-text);
     font-size: 1rem;
@@ -155,7 +153,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
     margin: 0.75rem 0 0;
     font-size: 1rem;
     color: var(--text-muted);
-    max-width: 62ch;
+    max-width: var(--measure);
   }
   .roadmap-milestones-overview {
     margin-top: 3rem;

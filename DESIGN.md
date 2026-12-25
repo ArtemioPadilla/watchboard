@@ -48,6 +48,15 @@ in capitals.
 **Sizes.** Five: 12, 14, 16, 20 and 28 px. Controls are 14, notes and labels on the
 map 12, what is made to be read 16. Nothing is under 12.
 
+**Pages.** Menu, content and footer share one width (`--page-width`, 1080 px) and one
+margin (`--page-pad`), so they start on the same line. A page's title is `--font-page`,
+a headline that opens its own page `--font-article`, a section `--font-section`. A line
+to read is `--measure` wide: 80 letters at most. A page of text is `.reading-page`. What
+you write in has the `--field-border` outline.
+
+**Source tier.** One drawing, `TierPill` ("tier 2" in a pill of the tier's colour), and one
+name per tier (`src/lib/tier-utils.ts`). Never "T2".
+
 **Shapes.** What you press is a pill with a one-pixel outline and no fill, at least
 32 px tall (24 is the floor inside a dense list). What holds things is a panel
 with 8 px corners. Swatches and bars of a chart have 3 px.
@@ -83,6 +92,8 @@ may repeat for ever is listed in `tests/motion-inventory.test.ts`.
 | `--font-text`, `--font-title`, `--font-code` | the three families |
 | `--size-note` … `--size-headline` | the five sizes |
 | `--radius-mark`, `--radius-panel`, `--radius-pill` | the three corners |
+| `--font-page`, `--font-article`, `--font-section` | the title of a page, of an article, of a section |
+| `--page-width`, `--page-pad`, `--page-top`, `--measure` | where a page starts and how long its lines are |
 | `--panel-solid`, `--panel`, `--scrim` | a panel; a pill over a map; what dims the page |
 | `--fill-soft`, `--fill-hover` | a quiet block; the row under the pointer |
 | `--selected-bg`, `--selected-text` | what is selected |

@@ -174,7 +174,7 @@ describe('event page: next steps and canonical URLs (step 8a)', () => {
       expect(h).toContain('AI-generated summary from cited sources');
       expect(h).toContain('href="/methodology/"');
       expect(h).toMatch(/<header class="sh">[\s\S]*?href="\/"[\s\S]*?href="\/search\/"/);
-      expect(h).toContain('<footer class="site-footer">');
+      expect(h).toContain('<footer class="site-footer"');
     }
   });
 
@@ -268,7 +268,7 @@ describe('event page: the story around the event (plan 3.1)', () => {
   it('tells it in the order a reader asks', async () => {
     const h = await render(linked, { why: 'It is the only rail link left between the two shores.' });
     const at = (needle: string) => { const i = h.indexOf(needle); expect(i, needle).toBeGreaterThan(0); return i; };
-    const order = [at('class="event-title"'), at('class="event-detail"'), at('data-testid="event-why"'), at('data-sourcing="'), at('data-testid="event-story"'), at('data-event-cta="inline"'), at('data-testid="latest-in-tracker"')];
+    const order = [at('class="event-title"'), at('class="event-detail"'), at('data-testid="event-why"'), at('data-sourcing="'), at('data-testid="event-story"'), at('data-testid="latest-in-tracker"'), at('data-event-cta="inline"')];
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(h.match(/<h1[ >]/g)).toHaveLength(1);
   });

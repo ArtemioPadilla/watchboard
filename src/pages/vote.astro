@@ -99,20 +99,20 @@ const tierLabels: Record<number, string> = {
 
 <style is:global>
   .vote-page {
-    max-width: 1100px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
+    padding: var(--page-top) var(--page-pad) 4rem;
     color: var(--text-primary);
     background: var(--bg-primary);
     font-family: var(--font-text);
     min-height: 100vh;
   }
   body:has(.vote-page) { overflow: auto !important; height: auto !important; }
-  .vote-header h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 1.5rem 0 0.5rem; }
+  .vote-header h1 { font: var(--font-page); margin: 1.5rem 0 0.5rem; }
   .vote-subtitle { color: var(--text-secondary); max-width: 720px; line-height: 1.6; }
   .vote-meta { color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; }
   .vote-tier { margin-top: 2.5rem; }
-  .vote-tier h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+  .vote-tier h2 { font: var(--font-section); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
   .candidate-grid {
     list-style: none;
     padding: 0;

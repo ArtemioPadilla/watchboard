@@ -35,6 +35,7 @@ import {
 import { formatDay, strongestLine, xs, type ExplorerStringKey } from '../../../lib/ontology/explorer-i18n';
 import SearchBox, { kindLabel } from './SearchBox';
 import EgoNetwork from './EgoNetwork';
+import ShareViewButton from '../shared/ShareViewButton';
 import NeighbourList from './NeighbourList';
 import Connection from './Connection';
 import EventList, { LoadError, PagedEvents } from './EventList';
@@ -269,6 +270,7 @@ export default function GraphExplorer({ locale, basePath, starters, entityIndexP
               {file.facets.types.length > 0 && <button type="button" className="wb-pill" aria-expanded={panel === 'filters'} data-testid="graph-filter" onClick={() => setPanel(panel === 'filters' ? null : 'filters')}>{xs('filter', locale)}</button>}
               <button type="button" className="wb-pill" aria-expanded={panel === 'search'} data-testid="graph-search-toggle" onClick={() => setPanel(panel === 'search' ? null : 'search')}>{xs('searchAnother', locale)}</button>
               {state.view !== 'arcs' && file.arcs.length > 0 && <button type="button" className="wb-pill" data-view="arcs" onClick={() => update({ view: 'arcs' })}>{xs('viewArcs', locale)}</button>}
+              <ShareViewButton buildUrl={() => window.location.href} className="wb-pill" />
             </p>
 
             {panel === 'search' && searchBox}

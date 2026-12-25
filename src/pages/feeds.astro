@@ -17,147 +17,50 @@ const globalFeeds = discoverStaticFeeds(modules, siteUrl, basePath);
 
 const trackers = loadAllTrackers()
   .filter((t) => t.status === 'active')
-  .map((t) => ({ slug: t.slug, name: t.shortName ?? t.name, icon: t.icon ?? '' }))
+  .map((t) => ({ slug: t.slug, name: t.shortName ?? t.name }))
   .sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <BaseLayout
-  title="RSS Feeds"
-  description="All Watchboard RSS feeds — site-wide, breaking news, light-scan triage firehose, and per-tracker."
+  title="RSS feeds"
+  description="Watchboard's RSS feeds: the day's edition, breaking news, every headline scanned, and one feed per topic."
 >
   <main id="main-content">
-    <div class="feeds-page">
-      <h1>RSS Feeds</h1>
-      <p class="feeds-lede">
-        All Watchboard feeds. Subscribe in any RSS reader or wire into an LLM/agent pipeline.
-        URLs are stable — once published, they don't change.
-      </p>
+    <div class="reading-page feeds-page">
+      <h1>RSS feeds</h1>
+      <p class="reading-lead">Follow Watchboard in any feed reader: the whole site, or only the topics you care about.</p>
 
-      <div class="feeds-machine">
-        <span class="feeds-machine-label">Machine-readable index:</span>
-        <a href={`${basePath}feeds.json`}><code>feeds.json</code></a>
-        <span class="feed-sep">·</span>
-        <a href={`${basePath}feeds.opml`}><code>feeds.opml</code></a>
-        <span class="feeds-machine-hint">— OPML imports all feeds into your reader at once.</span>
-      </div>
-
-      <section class="feeds-section">
-        <h2>Global</h2>
-        <ul class="feeds-list">
-          {globalFeeds.map((f) => (
-            <li class="feed-card">
-              <div class="feed-head">
-                <a class="feed-title" href={f.url.replace(siteUrl, '')}>{f.title}</a>
-                <code class="feed-url">{f.url}</code>
-              </div>
-              <p class="feed-desc">{f.description}</p>
-              <div class="feed-meta">
-                <span class="feed-cadence">{f.cadence}</span>
-                <span class="feed-tag">{f.category}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="feeds-section">
-        <h2>Per-tracker</h2>
-        <p class="feeds-sub">
-          Pattern: <code>/&lt;tracker-slug&gt;/rss.xml</code>. One feed per active tracker
-          ({trackers.length} total).
-        </p>
-        <ul class="feeds-tracker-grid">
-          {trackers.map((t) => (
-            <li>
-              <a href={`${basePath}${t.slug}/rss.xml`}>
-                <span class="tracker-icon">{t.icon}</span>
-                <span class="tracker-name">{t.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="feeds-section">
-        <h2>URL convention</h2>
-        <ul class="feeds-rules">
-          <li>All feeds use the <code>.xml</code> suffix and serve <code>application/xml</code>.</li>
-          <li>Site-wide global feed lives at the root: <code>/rss.xml</code>.</li>
-          <li>Sub-feeds live under <code>/rss/&lt;name&gt;.xml</code>.</li>
-          <li>Per-tracker feeds live under <code>/&lt;tracker-slug&gt;/rss.xml</code>.</li>
-          <li>Discoverable via <code>&lt;link rel="alternate" type="application/rss+xml"&gt;</code> in every page's <code>&lt;head&gt;</code>.</li>
+      <h2>The whole site</h2>
+      <ul class="feeds-list">
+        {globalFeeds.map((f) => (
           <li>
-            Index endpoints: <code>/feeds/</code> (HTML), <code>/feeds.json</code> (machine-readable),
-            <code>/feeds.opml</code> (RSS-reader importable).
+            <a href={f.url.replace(siteUrl, '')}>{f.title}</a>
+            <p>{f.description}</p>
+            <small>{f.cadence} · <code>{f.url}</code></small>
           </li>
-        </ul>
-      </section>
+        ))}
+      </ul>
+
+      <h2>One topic ({trackers.length})</h2>
+      <ul class="feeds-topics">
+        {trackers.map((t) => <li><a href={`${basePath}${t.slug}/rss.xml`}>{t.name}</a></li>)}
+      </ul>
+
+      <h2>All at once</h2>
+      <p>
+        <a href={`${basePath}feeds.opml`}>feeds.opml</a> brings every feed into your reader in one go;
+        <a href={`${basePath}feeds.json`}>feeds.json</a> is the same list for programs. The addresses do not change.
+      </p>
     </div>
   </main>
 </BaseLayout>
 
 <style>
-  .feeds-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; color: var(--text-primary); }
-  h1 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-title); margin: 0 0 0.6rem; }
-  h2 { font: 600 var(--size-title)/1.2 var(--font-title); margin: 2.5rem 0 0.8rem; }
-  .feeds-lede { color: var(--text-secondary); font-size: 1rem; line-height: 1.6; max-width: 720px; }
-  .feeds-machine {
-    margin: 1.4rem 0 0;
-    padding: 0.7rem 1rem;
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
-    font-size: var(--size-control);
-    color: var(--text-secondary);
-    display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
-  }
-  .feeds-machine-label { color: var(--text-muted); margin-right: 0.3rem; }
-  .feeds-machine a { color: var(--accent-blue); text-decoration: none; }
-  .feeds-machine a:hover { text-decoration: underline; }
-  .feeds-machine-hint { margin-left: 0.4rem; font-size: 0.75rem; }
-  .feed-sep { color: var(--text-muted); opacity: 0.4; }
-  .feeds-section { margin-top: 2rem; }
-  .feeds-sub { color: var(--text-secondary); font-size: 1rem; margin: 0 0 1rem; }
-  .feeds-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
-  .feed-card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 8px; padding: 1rem 1.2rem;
-    transition: border-color 0.15s;
-  }
-  .feed-card:hover { border-color: var(--accent-blue); }
-  .feed-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .feed-title { font-family: var(--font-text); font-size: 1.05rem; font-weight: 600; color: var(--accent-blue); text-decoration: none; }
-  .feed-title:hover { text-decoration: underline; }
-  .feed-url {
-    font-family: var(--font-code); font-size: 0.75rem;
-    color: var(--text-muted); user-select: all; min-width: 0; overflow-wrap: anywhere;
-  }
-  .feed-desc { margin: 0.5rem 0 0.7rem; color: var(--text-secondary); font-size: 1rem; line-height: 1.5; }
-  .feed-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-  .feed-cadence { font-size: 0.75rem; color: var(--text-muted); }
-  .feed-tag { font-size: 0.75rem; padding: 2px 6px;
-    border: 1px solid var(--border); border-radius: var(--radius-mark);
-    color: var(--text-muted);
-  }
-  .feeds-tracker-grid {
-    list-style: none; padding: 0; margin: 0;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.4rem;
-  }
-  .feeds-tracker-grid a {
-    display: flex; align-items: center; gap: 6px;
-    padding: 0.4rem 0.6rem;
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: var(--radius-panel); text-decoration: none; color: var(--text-primary);
-    font-family: var(--font-text); font-size: 0.78rem;
-    transition: border-color 0.15s, background 0.15s;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .feeds-tracker-grid a:hover { border-color: var(--accent-blue); background: var(--bg-card-hover); }
-  .tracker-icon { flex-shrink: 0; }
-  .tracker-name { overflow: hidden; text-overflow: ellipsis; }
-  .feeds-rules { color: var(--text-secondary); font-size: 1rem; line-height: 1.7; }
-  .feeds-rules code {
-    font-family: var(--font-code); font-size: 0.85rem;
-    background: var(--bg-card); padding: 1px 5px; border-radius: var(--radius-mark);
-    color: var(--text-primary);
-  }
+  .feeds-page .feeds-list, .feeds-page .feeds-topics { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+  .feeds-list li { padding: 0.9rem 0; border-top: 1px solid var(--border); }
+  .feeds-list li > a { font-weight: 600; }
+  .feeds-list p { margin: 0.2rem 0; }
+  .feeds-list small { font-size: var(--size-control); color: var(--text-secondary); overflow-wrap: anywhere; }
+  .feeds-topics { columns: 15rem; column-gap: 2rem; }
+  .feeds-topics a { display: inline-block; min-height: 28px; line-height: 28px; }
 </style>

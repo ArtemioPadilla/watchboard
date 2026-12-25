@@ -25,7 +25,7 @@ import MilitaryLists from './MilitaryLists.astro';
 import SourceLegend from './SourceLegend.astro';
 import EmbedModal from './EmbedModal.astro';
 import TopicFiles from './TopicFiles.astro';
-import Footer from './Footer.astro';
+import TopicNote from './TopicNote.astro';
 import GeoBreadcrumb from './GeoBreadcrumb.astro';
 import RelatedTrackers from './RelatedTrackers.astro';
 import KeyActors from './KeyActors.astro';
@@ -48,6 +48,8 @@ import { withoutRepeats } from '../../lib/latest-events';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
 import { FALLBACK_LANG, fallbackLang, NO_FALLBACK } from '../../lib/fallback-lang';
 import { FRAME_NAMES, FRAME_ORDER, pageFrame, topicOpen, topicTitle } from '../../lib/page-frame';
+import { claimsNewestFirst, peopleNewestFirst, tollNewestFirst } from '../../lib/newest-first';
+import { eventPlacesFor } from '../../lib/event-places-build';
 import { topicStory } from '../../lib/topic-stories';
 import { chapters } from '../../lib/chapters';
 import { countryName } from '../../lib/country-names';
@@ -152,7 +154,8 @@ const sections = topicSections({
   // An open topic with none says so: silence read as if nothing were due.
   upcoming: dates.length > 0 || live,
   storylines: storylineRows.length > 0,
-  map: uses('map'),
+  // A map with nothing on it is an empty box of 500 px: three topics had one.
+  map: uses('map') && (data.mapPoints.length + data.mapLines.length > 0 || eventPlacesFor(config, isEnglish ? data : loadTrackerData(slug, config.eraLabel)).length > 0),
   figures: kpis.length > 0,
   timeline: uses('timeline') && recorded > 0,
   casualties: uses('casualties') && data.casualties.length > 0,
@@ -162,6 +165,8 @@ const sections = topicSections({
   military: uses('military') && data.strikeTargets.length + data.retaliationData.length + data.assetsData.length > 0,
 }, order).map((id) => ({ id, name: sectionName(id, config.navSections, locale, FRAME_NAMES[frame][locale], (text) => localText(text, locale)) }));
 const w = TOPIC_TEXT[locale];
+/** In a country still followed, today before its ancient history: people, questions, toll and the chapter that opens. */
+const todayFirst = frame === 'country' && live;
 
 /** What a story that ended was; its newest rows then keep the event the headline tells. */
 const story = contents ? topicStory(slug, locale) : undefined;
@@ -191,7 +196,6 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
   title={topicTitle(name, frame, live, sections.map((x) => x.id), locale)}
   description={pageDescription}
   trackerSlug={slug}
-  githubRepo={config.githubRepo}
   locale={locale}
 >
   <Fragment slot="head">
@@ -241,13 +245,13 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'timeline': return (
           <section class="topic-section" id={SECTION_ANCHOR.timeline}>
             <h2 lang={title.lang}>{title.label}</h2>
-            <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={parts} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={categories} mapBounds={config.map?.bounds} mapProfile={profile} />
+            <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={parts} openAt={todayFirst ? parts.length - 1 : 0} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={categories} mapBounds={config.map?.bounds} mapProfile={profile} />
           </section>
         );
-        case 'casualties': return <CasualtyTable casualties={data.casualties} title={title} live={live} locale={locale} english={english.casualties} />;
+        case 'casualties': return <CasualtyTable casualties={todayFirst ? tollNewestFirst(data.casualties) : data.casualties} title={title} live={live} locale={locale} english={english.casualties} />;
         case 'economic': return <EconGrid econ={data.econ} title={title} live={live} locale={locale} english={english.econ} />;
-        case 'claims': return <ClaimsMatrix claims={data.claims} title={title} locale={locale} english={english.claims} />;
-        case 'political': return <PoliticalGrid political={data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} closed={!live} />;
+        case 'claims': return <ClaimsMatrix claims={todayFirst ? claimsNewestFirst(data.claims) : data.claims} title={title} locale={locale} english={english.claims} />;
+        case 'political': return <PoliticalGrid political={todayFirst ? peopleNewestFirst(data.political) : data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} closed={!live} />;
         case 'military': return <MilitaryLists strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} title={title} locale={locale} english={{ strikes: english.strikeTargets, retaliation: english.retaliation, assets: english.assets }} />;
       }
     })}
@@ -275,9 +279,9 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
     <TopicFiles slug={slug} dataUrl={dataUrl} locale={locale} />
     {isEnglish && <EmbedModal trackerSlug={slug} trackerName={config.shortName} />}
     <SourceLegend locale={locale} />
+    <TopicNote meta={meta} locale={locale} english={fallback.meta} />
     <SearchFacets kind="tracker" config={config} locale={locale} />
   </main>
-  <Footer meta={meta} trackerSlug={slug} githubRepo={config.githubRepo} englishMeta={fallback.meta} />
 
   {/* Read by installPageAnalytics() (src/lib/analytics.ts). */}
   <div hidden data-view="tracker_viewed" data-tracker-slug={slug}></div>

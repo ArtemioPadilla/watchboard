@@ -9,7 +9,7 @@
 import { t, type Locale } from '../../i18n/translations';
 import PublishedAt from './PublishedAt.astro';
 import { paragraphs } from '../../lib/paragraphs';
-import { tierClass } from '../../lib/tier-utils';
+import TierPill from './TierPill.astro';
 import { fold, rowDay, SECTION_ANCHOR, TOPIC_TEXT, VISIBLE_ROWS, type LatestRow } from '../../lib/topic-view';
 
 interface Props { slug: string; rows: LatestRow[]; locale: Locale; title: string; summary?: string; summaryLang?: string }
@@ -49,7 +49,7 @@ const groups = [first, rest].filter((g) => g.length > 0);
                 </summary>
                 <div class="tl-open">
                   {paragraphs(r.detail ?? '').map((p) => <p lang={r.lang}>{p}</p>)}
-                  <p class="tl-sources">{w.sources}: {r.sources.map((s, j) => <Fragment>{j > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}<span class={`tl-tier ${tierClass(s.tier)}`}> ({w.tier} {s.tier}{!s.url && ` · ${t('sources.noLink', locale)}`})</span></Fragment>)}</p>
+                  <p class="tl-sources">{w.sources}: {r.sources.map((s, j) => <Fragment>{j > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name} <TierPill tier={s.tier} locale={locale} />{!s.url && ` · ${t('sources.noLink', locale)}`}</Fragment>)}</p>
                 </div>
               </details>
             )}
@@ -62,7 +62,7 @@ const groups = [first, rest].filter((g) => g.length > 0);
 </section>
 
 <style>
-  .tl-summary { max-width: 65ch; margin: 0 0 1rem; line-height: 1.6; color: var(--text-secondary); }
+  .tl-summary { max-width: var(--measure); margin: 0 0 1rem; line-height: 1.6; color: var(--text-secondary); }
   .topic-latest-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.35rem; }
   .topic-latest h2 { margin: 0; }
   .topic-fresh { margin: 0; font-size: 0.875rem; color: var(--text-primary); white-space: nowrap; overflow: hidden; }

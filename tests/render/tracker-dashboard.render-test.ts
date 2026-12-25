@@ -499,7 +499,7 @@ describe('sections of a file served in English: each text in the page language o
     for (const [locale, tier] of [['en', 'tier'], ['es', 'nivel'], ['fr', 'niveau'], ['pt', 'nível']]) {
       const page = clean(await container.renderToString(ClaimsMatrix, { props: { claims, locale } }));
       expect(page).toMatch(/data-claim-sourced="yes"/);
-      expect(page).toMatch(new RegExp(`<a href="https://www\\.reuters\\.com/x"[^>]*>Reuters</a> \\(${tier} 2\\)`));
+      expect(page).toMatch(new RegExp(`<a href="https://www\\.reuters\\.com/x"[^>]*>Reuters</a> <span class="tier-pill t2"[^>]*>${tier} 2</span>`));
     }
   });
 
@@ -553,7 +553,7 @@ describe('sections of a file served in English: each text in the page language o
     expect(shown.indexOf('4.68%')).toBeLessThan(shown.indexOf('1994'));
     expect(shown).not.toMatch(/40%/);
     expect(folded).toMatch(/40%/);
-    expect(open).toMatch(/Wikipedia \(nivel 4\)/);
+    expect(open).toMatch(/Wikipedia\s*<span class="tier-pill t4"[^>]*>nivel 4</);
     expect(await figures('historical')).not.toMatch(/Cifras anteriores/);
     for (const [l, t] of [['en', 'Earlier figures'], ['fr', 'Chiffres antérieurs'], ['pt', 'Números anteriores']]) expect(await figures('live', l)).toContain(`${t} (1)`);
   });
@@ -589,15 +589,16 @@ describe('sections of a file served in English: each text in the page language o
   // The footer note comes from meta.json. It went unmarked whenever the Spanish
   // meta was a run behind the English one, which this suite only saw on the
   // days the real data was in that state (2026-12-20: every PR's vitest red).
-  it('the footer note is marked when meta.json was served in English', async () => {
-    const Footer = (await import('../../src/components/static/Footer.astro')).default;
+  it('the note on the sources is marked when meta.json was served in English', async () => {
+    const TopicNote = (await import('../../src/components/static/TopicNote.astro')).default;
     const meta = { lastUpdated: '2026-12-20T03:00:00Z', footerNote: 'Sources include the United Nations and Reuters.' };
-    const render = (path: string, englishMeta: boolean) => container
-      .renderToString(Footer, { props: { meta, englishMeta }, request: new Request(`https://watchboard.dev${path}`) })
+    const render = (locale: string, english: boolean) => container
+      .renderToString(TopicNote, { props: { meta, locale, english } })
       .then(clean);
-    expect(await render('/es/iran-conflict/', true)).toMatch(/<span lang="en">Sources include the United Nations and Reuters\.<\/span>/);
-    expect(await render('/es/iran-conflict/', false)).not.toMatch(/lang="en"/);
-    expect(await render('/iran-conflict/', true)).not.toMatch(/lang="en"/);
+    expect(await render('es', true)).toMatch(/<span lang="en">Sources include the United Nations and Reuters\.<\/span>/);
+    expect(await render('es', false)).not.toMatch(/lang="en"/);
+    expect(await render('en', true)).not.toMatch(/lang="en"/);
+    expect(await render('es', false)).toContain('20 dic 2026, 03:00 UTC');
   });
 });
 
@@ -659,7 +660,7 @@ describe('round 3: language switcher, legend, localized description', () => {
     const legend = (p: string) => clean(/<section class="topic-section source-legend[\s\S]*?<\/section>/.exec(p)?.[0] ?? '');
     const en = legend(html.get('en')!);
     // IRNA and Xinhua are outlets: never in the tier 1 row.
-    const tier1 = /<dt>Tier 1<\/dt><dd>[\s\S]*?<\/dd>/.exec(en)?.[0] ?? '';
+    const tier1 = /<dt><span class="tier-pill t1"[^>]*>tier 1<\/span><\/dt><dd>[\s\S]*?<\/dd>/.exec(en)?.[0] ?? '';
     expect(tier1).toContain('*.gov');
     expect(tier1).not.toMatch(/IRNA|Xinhua/);
     expect(en).toContain('/methodology/#tiers');

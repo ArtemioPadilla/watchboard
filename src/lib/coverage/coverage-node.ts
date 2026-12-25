@@ -70,6 +70,10 @@ export function loadAllCoverage(root = process.cwd()): Map<string, StoryCoverage
   return map;
 }
 
+/** Where a headline was found, not who wrote it: Google News is no outlet. */
+const AGGREGATOR = /^(?:google news|yahoo(?: news)?|msn|news\.google\.com)$/i;
+const outletsOnly = (s: StoryCoverage): StoryCoverage => ({ ...s, items: s.items.filter((i) => !AGGREGATOR.test(i.name.trim())) });
+
 const summaryMemo = new Map<string, SummaryFile>();
 /** A tracker's living summaries. `fresh` skips the per-process memo (scripts that rewrite the file). */
 export function readSummary(slug: string, root = process.cwd(), { fresh = false }: { fresh?: boolean } = {}): SummaryFile {
@@ -86,7 +90,8 @@ export function readSummary(slug: string, root = process.cwd(), { fresh = false 
 
 /** The coverage section of one event page, or null when there is nothing to show. */
 export function coverageViewFor(slug: string, eventId: string, storyCountry: string | null, locale: 'en' | 'es' = 'en', root = process.cwd()): StoryView | null {
-  const story = loadAllCoverage(root).get(storyKey(slug, eventId)) ?? null;
+  const stored = loadAllCoverage(root).get(storyKey(slug, eventId));
+  const story = stored ? outletsOnly(stored) : null;
   const bullets = readSummary(slug, root).events[eventId]?.bullets ?? [];
   if (!story && !bullets.length) return null;
   const idx = loadOutletIndex(root);
@@ -131,7 +136,7 @@ export function coverageIndex(trackers: { slug: string; shortName?: string; name
   const idx = loadOutletIndex(root);
   const titles = new Map<string, string>();
   const rows: CoverageIndexRow[] = [];
-  for (const s of loadAllCoverage(root).values()) {
+  for (const s of [...loadAllCoverage(root).values()].map(outletsOnly)) {
     const t = bySlug.get(s.tracker);
     if (!t || s.date < since || s.items.length < MIN_OUTLETS) continue;
     const file = path.join(root, 'trackers', s.tracker, 'data/events', `${s.date}.json`);

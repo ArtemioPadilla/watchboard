@@ -4,17 +4,19 @@ import '../styles/print.css';
 import CriticalCSS from '../components/static/CriticalCSS.astro';
 import SiteHeader from '../components/static/SiteHeader.astro';
 import AlertsBell from '../components/static/AlertsBell.astro';
+import Footer from '../components/static/Footer.astro';
 import LocaleOffer from '../components/static/LocaleOffer.astro';
 import { jsonLd } from '../lib/json-ld';
 import { pageSeoLinks, brandTitle, isNoindexPath } from '../lib/seo';
 import { getSeoIndex } from '../lib/seo-index';
+import { pageHref } from '../lib/site-menu';
 import { SUPPORTED_LOCALES, type Locale } from '../i18n/locales';
+import { t } from '../i18n/translations';
 
 interface Props {
   title: string;
   description?: string;
   trackerSlug?: string;
-  githubRepo?: string;
   locale?: string;
   /** Force `noindex` (thin trackers get it automatically, see seo.ts). */
   noindex?: boolean;
@@ -32,13 +34,13 @@ interface Props {
   menu?: boolean;
   /** The menu in each language, for the 404 page to show the one of the address (not-found.ts). */
   menuPerLocale?: boolean;
-  /** `false` leaves out the round button that reports a problem: on the map it covered the chosen topic's link. */
-  feedback?: boolean;
+  /** `false` leaves out the footer: the map fills the screen. */
+  footer?: boolean;
   /** og:type, "website" unless the page says otherwise (event pages: "article"). */
   ogType?: string;
 }
 
-const { title, description, trackerSlug, githubRepo, locale = 'en', noindex = false, canonical = true, ogImage, ogType = 'website', menu = true, menuPerLocale = false, feedback = true } = Astro.props;
+const { title, description, trackerSlug, locale = 'en', noindex = false, canonical = true, ogImage, ogType = 'website', menu = true, menuPerLocale = false, footer = true } = Astro.props;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
@@ -55,7 +57,7 @@ const alternates = canonical ? seo.alternates : [];
 const robotsNoindex = noindex || isNoindexPath(Astro.url.pathname, basePath, seoIndex);
 const documentTitle = brandTitle(title);
 const desc = description || 'Verifiable context after the alert: multi-topic trackers with AI-written summaries from cited sources and a reliability tier on every source.';
-const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://github.com/ArtemioPadilla/watchboard';
+const report = pageHref('/report/', locale as Locale, basePath);
 const ogImageUrl = ogImage ?? (trackerSlug
   // The day in the address: Telegram and others keep the picture of an address
   // for weeks ("DAY 164" under an alert of day 177, 24 Dec 2026).
@@ -297,13 +299,11 @@ const ogImageUrl = ogImage ?? (trackerSlug
 <body>
   <a class="skip-link" href="#main-content">{locale === 'es' ? 'Ir al contenido principal' : locale === 'fr' ? 'Aller au contenu principal' : locale === 'pt' ? 'Ir para o conteúdo principal' : 'Skip to main content'}</a>
   <div class="tooltip" id="tooltip"></div>
-  {feedback && <a
+  {footer && <a
     class="feedback-fab"
-    href={`${githubUrl}/issues/new/choose`}
-    target="_blank"
-    rel="noopener noreferrer"
-    title={locale === 'es' ? 'Reportar problema o sugerir mejora' : locale === 'fr' ? 'Signaler un problème ou suggérer une amélioration' : locale === 'pt' ? 'Reportar problema ou sugerir melhoria' : 'Report issue or suggest a feature'}
-    aria-label={locale === 'es' ? 'Reportar problema o sugerir mejora' : locale === 'fr' ? 'Signaler un problème ou suggérer une amélioration' : locale === 'pt' ? 'Reportar problema ou sugerir melhoria' : 'Report issue or suggest a feature'}
+    {...report}
+    title={t('site.report', locale as Locale)}
+    aria-label={t('site.report', locale as Locale)}
   >
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -312,15 +312,16 @@ const ogImageUrl = ogImage ?? (trackerSlug
     </svg>
   </a>}
   
-  <!-- Push Notifications Bell -->
-  <AlertsBell locale={locale as Locale} />
-  
+  {/* The bell is in the menu; without one, in the corner. */}
+  {!menu && <AlertsBell locale={locale as Locale} />}
   {/* A page of a topic with no other language of its own offers the topic's. */}
   {menuPerLocale && SUPPORTED_LOCALES.map((l) => <div data-missing-lang={l} hidden={l !== 'en'}><SiteHeader locale={l} fallbackPath="/" /></div>)}
   {menu && !menuPerLocale && <SiteHeader locale={locale as Locale} fallbackPath={trackerSlug ? `/${trackerSlug}/` : undefined} />}
   {menu && !menuPerLocale && locale === 'en' && <LocaleOffer />}
   <slot />
   {canonical && <p class="print-only">{pageUrl}</p>}
+  {menuPerLocale && SUPPORTED_LOCALES.map((l) => <div data-missing-lang={l} hidden={l !== 'en'}><Footer locale={l} /></div>)}
+  {menu && !menuPerLocale && footer && <Footer locale={locale as Locale} />}
 
   <script>
     // ── i18n: swap content for locale-specific data attributes ──

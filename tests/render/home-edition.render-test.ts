@@ -51,9 +51,9 @@ describe('the top of the home page', () => {
     expect(out).not.toContain('home-story');
   });
 
-  it('the footer of a page with no tracker leaves out the date and the note', async () => {
-    const out = await container.renderToString(Footer, { props: {}, request: new Request('https://watchboard.dev/es/') });
-    expect(out).not.toContain('footer-updated');
+  it('the footer leads to the Spanish pages', async () => {
+    const out = await container.renderToString(Footer, { props: { locale: 'es' }, request: new Request('https://watchboard.dev/es/') });
     expect(out).toContain('/es/methodology/');
+    expect(out).not.toContain('/social/');
   });
 });

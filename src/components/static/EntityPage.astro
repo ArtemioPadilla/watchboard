@@ -10,6 +10,7 @@
  * that names it and the latest news. It used to open with an English line of
  * Wikidata and nine buttons.
  */
+import ShareButton from './ShareButton.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t, tf, trackerHref, type Locale } from '../../i18n/translations';
 import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
@@ -120,6 +121,7 @@ const breadcrumbLd = {
         </p>
       ))}
       <p class="entity-summary">{tf('entity.summary', loc, { events: fmtNum(page.events), trackers: fmtNum(page.trackers.length) })}</p>
+      <ShareButton url={pageUrl} title={label} locale={loc} />
     </header>
 
     {edition && (
@@ -202,14 +204,15 @@ const breadcrumbLd = {
 </BaseLayout>
 
 <style>
-  .entity-page { max-width: 760px; margin: 0 auto; padding: 30px 20px 64px; color: var(--text-primary); }
+  .entity-page { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; color: var(--text-primary); }
   .entity-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--size-control); color: var(--text-secondary); }
   .entity-page .entity-crumbs a { color: var(--text-secondary); }
+  .entity-page > * { max-width: 760px; }
   .entity-other-locale { margin-left: auto; }
   .entity-head { margin: 18px 0 0; }
   .entity-head p { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.5; }
   .entity-head .entity-kind { margin: 0; font-size: var(--size-control); color: var(--text-secondary); }
-  .entity-head h1 { margin: 2px 0 8px; font-family: var(--font-title); font-size: clamp(2.2rem, 8vw, 3.2rem); line-height: 1.06; overflow-wrap: anywhere; }
+  .entity-head h1 { margin: 2px 0 8px; font: var(--font-article); overflow-wrap: anywhere; }
   .entity-head .entity-summary { color: var(--text-secondary); }
   .entity-page h2 { margin: 0 0 8px; font-family: var(--font-title); font-size: 1.6rem; line-height: 1.2; font-variant-numeric: lining-nums; }
   .entity-section, .entity-now, .entity-today { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }

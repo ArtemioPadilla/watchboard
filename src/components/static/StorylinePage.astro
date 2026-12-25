@@ -4,6 +4,7 @@
  * in order. /storylines/{id}/ and /es/hilos/{id}/; data and wording from
  * src/lib/storylines.ts.
  */
+import ShareButton from './ShareButton.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
@@ -41,6 +42,7 @@ const last = v.stepList.length;
       <p class="sl-intro"><GlossedText parts={intro} /></p>
       <GlossNotes parts={intro} />
       <p class="sl-meta">{v.when}.{last > 5 && <Fragment>{' '}<a href={`#step-${last}`}>{w.toLast}</a></Fragment>}</p>
+      <p class="sl-share"><ShareButton url={new URL(Astro.url.pathname, Astro.site ?? 'https://watchboard.dev').href} title={v.title} locale={locale} /></p>
       <p class="sl-topics"><span>{w.topics}:</span> {v.topicLinks.map((t) => <a href={t.href}>{t.icon && <span aria-hidden="true">{t.icon}</span>}<span class="sl-name">{t.name}</span></a>)}</p>
     </header>
 
@@ -70,12 +72,12 @@ const last = v.stepList.length;
 </BaseLayout>
 
 <style>
-  .sl { max-width: 720px; margin: 0 auto; padding: 40px 20px 72px; }
+  .sl { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; }
   .sl a { color: inherit; }
   .sl-kicker { margin: 0 0 6px; font-weight: 700; color: var(--accent-amber); }
   .sl-kicker a { text-decoration: none; }
   .sl-kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .sl h1 { margin: 0; font-family: var(--font-title); font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
+  .sl h1 { font: var(--font-article); margin: 0; text-wrap: balance; }
   .sl-intro { margin: 14px 0 0; font-size: 1.15rem; line-height: 1.6; }
   .sl-meta { margin: 14px 0 0; line-height: 1.55; color: var(--text-secondary); }
   .sl-meta a, .sl-all a, .sl-ai a { color: var(--accent-blue); text-underline-offset: 3px; }
@@ -104,5 +106,4 @@ const last = v.stepList.length;
   .sl-more h2 { margin: 0 0 14px; font-family: var(--font-title); font-size: 1.75rem; }
   .sl-all { margin: 14px 0 0; }
   .sl-ai { margin: 30px 0 0; font-size: 0.875rem; color: var(--text-secondary); }
-  @media (max-width: 480px) { .sl { padding: 26px 16px 60px; } }
 </style>

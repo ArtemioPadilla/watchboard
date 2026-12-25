@@ -855,7 +855,7 @@ export function displayNameEs(t: Pick<TrackerLike, 'slug' | 'name' | 'shortName'
 }
 
 /** The tier scale in two words (src/lib/source-tiers.ts TIER_SCALE). */
-const TIER_WORD: Record<number, string> = { 1: 'official', 2: 'major outlet', 3: 'institutional', 4: 'unvetted' };
+const TIER_WORD: Record<number, string> = { 1: 'official', 2: 'major outlet', 3: 'another outlet or institution', 4: 'unvetted' };
 
 function sourceLine(e: EventLike, lang: ChannelLang = 'en'): string | null {
   const rows = (e.sources ?? []).filter((x) => x?.name?.trim())

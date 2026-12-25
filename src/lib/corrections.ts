@@ -1,8 +1,8 @@
 /**
  * corrections.ts — the public corrections log (review item E6-02).
  *
- * `src/data/corrections.json` lists every correction to published data that
- * a reader could have seen: what was wrong, what changed, and where the fix
+ * `src/data/corrections.json` lists the errors in published data that were
+ * corrected by hand: what was wrong, what changed, and where the fix
  * is recorded (a PR, an issue or a commit). `/corrections/` and
  * `/es/corrections/` render it newest first. A correction is added by hand in
  * the same PR that fixes the data, or by the maintainer when a reader's
