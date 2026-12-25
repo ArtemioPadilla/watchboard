@@ -1,16 +1,17 @@
 [
   {
     "id": "us-deportations-total",
-    "label": "Total Departures Since Jan 2025",
+    "label": "Departures Claimed by DHS (Jan–Dec 2025)",
     "value": "2.5M+",
     "color": "red",
-    "source": "NBC News Immigration Tracker / White House (Apr 2026)",
+    "source": "Department of Homeland Security (December 2025)",
     "contested": true,
     "contestNote": "Includes 605K+ formal deportations and ~1.9M self-departures; critics dispute methodology",
     "delta": "+605K formal",
-    "deltaNote": "605,000+ formal deportations as of Apr 3, 2026",
+    "deltaNote": "605,000+ deportations as of December 11, 2025; the 1.9M self-departures are an estimate",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://komonews.com/news/nation-world/trumps-second-term-sees-25-million-illegal-aliens-leave-shattering-historic-records-dhs-tricia-mclaughlin"
   },
   {
     "id": "ice-detention-population",
@@ -76,7 +77,7 @@
     "color": "blue",
     "source": "DOGE 'Wall of Receipts' (ABC News)",
     "contested": true,
-    "contestNote": "DOGE formally disbanded May 30, 2026 — Musk's SGE contract expired; functions absorbed by OPM. Cato: 'no noticeable effect on spending trajectory'; federal expenditures rose YoY per Treasury; firings/rehiring cost est. $135B; IRS projects $500B in lost tax revenue; GAO disputes figures. Trump said he's 'confident' DOGE will cull $1T over time.",
+    "contestNote": "Musk left DOGE on May 30, 2025; by November 2025 it no longer existed as a central office and OPM had absorbed many of its functions. Cato: 'no noticeable effect on spending trajectory'; federal expenditures rose YoY per Treasury; firings/rehiring cost est. $135B; IRS projects $500B in lost tax revenue; GAO disputes figures. Trump said he's 'confident' DOGE will cull $1T over time.",
     "lastUpdated": "2026-12-24",
     "sourceUrl": "https://abc7.com/story/doges-claim-110b-savings-was-vastly-inflated-riddled-errors-gao/19641452",
     "delta": "GAO: $110B of it wrong or without evidence"
@@ -228,14 +229,14 @@
   },
   {
     "id": "trade-tariff-escalation-jul2026",
-    "label": "New Tariff Threats — Canada & Brazil",
-    "value": "35% / 25%",
+    "label": "New Tariff on Brazil",
+    "value": "25%",
     "color": "red",
-    "source": "White House / USTR (Jul 10 & Jul 15, 2026)",
+    "source": "USTR (Jul 15, 2026)",
     "contested": true,
-    "contestNote": "Canada disputes the USMCA-compliance rationale; Brazil's Lula government calls its 25% Section 301 tariff 'illegal and arbitrarily imposed' and plans a WTO challenge",
-    "delta": "New actions",
-    "deltaNote": "Trump threatened Canada with a 35% tariff on non-USMCA-compliant goods effective Aug 1 (letter to PM Mark Carney, Jul 10); USTR announced a 25% Section 301 tariff on most Brazilian imports over digital-trade, ethanol-access, and deforestation disputes, effective Jul 22 (coffee, beef, avocados, and aircraft parts exempted)",
+    "contestNote": "Brazil's Lula government calls the 25% Section 301 tariff 'illegal and arbitrarily imposed' and plans a WTO challenge",
+    "delta": "New in July 2026",
+    "deltaNote": "USTR announced a 25% Section 301 tariff on most Brazilian imports over digital-trade, ethanol-access, and deforestation disputes, effective Jul 22 (coffee, beef, avocados, and aircraft parts exempted)",
     "trend": "up",
     "lastUpdated": "2026-07-15T14:00:00Z"
   },
