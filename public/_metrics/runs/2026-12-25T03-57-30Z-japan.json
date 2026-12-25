@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-25T03:57:30Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "japan"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://globalnation.inquirer.net/353762/japan-launches-program-requiring-sex-offense-check-on-school-employees",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5hecndls32o",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
