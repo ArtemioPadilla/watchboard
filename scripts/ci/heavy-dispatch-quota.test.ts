@@ -41,6 +41,20 @@ describe('quota reserve for the nightly', () => {
     // Without the reserve the high candidate goes after 60 min.
     expect(decideDispatch({ waiting: high, runs: [], now, lastHeavyScan: '2026-12-18T08:30:00Z' })).toMatchObject({ dispatch: true });
   });
+  it('with the API key, a cut-off plan still lets a high candidate through every 6 h', () => {
+    const now = at('2026-12-18T20:00:00Z');
+    const quota = q(null, '2026-12-21T02:00:00Z', '2026-12-18T19:00:00Z', 'rejected');
+    const high = [{ score: 0.9 }];
+    const base = { waiting: high, runs: [], now, quota, lastHeavyScan: '2026-12-18T13:30:00Z' };
+    expect(decideDispatch(base)).toMatchObject({ dispatch: false, reason: 'quota-reserve' });
+    expect(decideDispatch({ ...base, fallback: true })).toMatchObject({ dispatch: true, reason: 'high' });
+    expect(decideDispatch({ ...base, fallback: true, waiting: [{ score: 0.5 }] })).toMatchObject({ dispatch: false, reason: 'quota-reserve' });
+    expect(decideDispatch({ ...base, fallback: true, lastHeavyScan: '2026-12-18T14:30:00Z' })).toMatchObject({ dispatch: false, reason: 'min-interval' });
+    // A paid scan that failed counts; the schedule run, which never pays, does not.
+    const failed = (event: string) => [{ status: 'completed', conclusion: 'failure', event, created_at: '2026-12-18T18:23:00Z' }];
+    expect(decideDispatch({ ...base, fallback: true, runs: failed('workflow_dispatch') as never })).toMatchObject({ dispatch: false, reason: 'min-interval' });
+    expect(decideDispatch({ ...base, fallback: true, runs: failed('schedule') as never })).toMatchObject({ dispatch: true });
+  });
   it('takes the newest reading and records one into heavy-state.json', () => {
     expect(newestQuota([q(0.8, 'x', '2026-12-18T01:00:00Z'), undefined, q(0.9, 'y', '2026-12-18T05:00:00Z')])?.utilization).toBe(0.9);
     const dir = mkdtempSync(join(tmpdir(), 'hq-'));

@@ -32,7 +32,10 @@
  *          → prints the reading; GITHUB_OUTPUT: level, utilization, status; exit 1 when
  *            --fail-on-rejected and the session was cut off
  *   guard  --reading <reading.json> --slugs-json '<json>' [--manual]
- *          → GITHUB_OUTPUT: slugs_json, slugs, has_trackers, skipped; alerts ops at ≥ warn
+ *          → GITHUB_OUTPUT: slugs_json, slugs, has_trackers, skipped, fallback_json; alerts ops at ≥ warn
+ *            With HAS_FALLBACK_KEY=true and the plan cut off, the night runs only the
+ *            topics the API key covers (scripts/ci/claude-fallback.ts); fallback_json
+ *            names them on every night, for a window that runs out half-way
  *   alert  --reading <reading.json> [--context <text>]
  *          → alerts ops at ≥ warn, filters nothing (the daily credential canary)
  *   record --dir <dir with reading*.json> [--state public/_metrics/quota.json] [--baseline <reading.json>]
@@ -48,6 +51,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, append
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { FALLBACK_NIGHTLY_MAX, fallbackSlugs, limitFrom } from '../lib/claude-fallback-limits.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -298,16 +302,28 @@ function guardCmd(arg: (n: string) => string | undefined, flag: (n: string) => b
   );
   // A hand-picked list is a human decision; report, do not override it.
   const manual = flag('--manual');
-  const { keep, skipped } = manual ? { keep: slugs, skipped: [] as string[] } : applyGuard(slugs, reading.level, intervalOf);
+  const guarded = manual ? { keep: slugs, skipped: [] as string[] } : applyGuard(slugs, reading.level, intervalOf);
+  // The API key takes over only where the plan cut the session off, and only
+  // for these. Already cut off at the start: the rest would end in a second
+  // and turn the night red, which skips its deploy (2026-12-25), so they wait.
+  const fallback = process.env.HAS_FALLBACK_KEY === 'true'
+    ? fallbackSlugs(guarded.keep, limitFrom(process.env.CLAUDE_FALLBACK_NIGHTLY_MAX, FALLBACK_NIGHTLY_MAX), intervalOf)
+    : [];
+  const onKey = reading.level === 'rejected' && fallback.length > 0;
+  const keep = onKey ? guarded.keep.filter((s) => fallback.includes(s)) : guarded.keep;
+  const skipped = onKey ? slugs.filter((s) => !fallback.includes(s)) : guarded.skipped;
 
   const lines = ['## Quota guard', '', `- ${describe(reading)}`, `- Trackers: ${slugs.length} eligible, ${keep.length} kept, ${skipped.length} skipped`];
-  if (skipped.length) lines.push(`- Skipped (cadence ≥ ${SLOW_INTERVAL_DAYS} d): ${skipped.join(', ')}`);
+  if (onKey) lines.push(`- Running with the API key, billed per use: ${keep.join(', ')}`);
+  if (skipped.length) lines.push(`- Skipped (${onKey ? 'not covered by the API key' : `cadence ≥ ${SLOW_INTERVAL_DAYS} d`}): ${skipped.join(', ')}`);
   if (reading.level === 'unknown') lines.push('- No rate_limit_event was read: nothing skipped. See scripts/metrics/quota.ts for the gap.');
   summary(lines);
   console.log(lines.join('\n'));
 
   if (LEVEL_RANK[reading.level] >= LEVEL_RANK.warn) {
-    const action = skipped.length
+    const action = onKey
+      ? `The nightly runs ${keep.length} topic(s) with the API key, billed per use; ${skipped.length} wait for the plan.`
+      : skipped.length
       ? `Nightly skips ${skipped.length} slow tracker(s) (cadence ≥ ${SLOW_INTERVAL_DAYS} d): ${skipped.slice(0, 12).join(', ')}${skipped.length > 12 ? '…' : ''}`
       : manual && LEVEL_RANK[reading.level] >= LEVEL_RANK.critical
         ? 'Manual run: the requested trackers run anyway.'
@@ -319,6 +335,7 @@ function guardCmd(arg: (n: string) => string | undefined, flag: (n: string) => b
     slugs: keep.join(' '),
     has_trackers: keep.length > 0 ? 'true' : 'false',
     skipped: skipped.join(' '),
+    fallback_json: JSON.stringify(fallback),
   });
 }
 

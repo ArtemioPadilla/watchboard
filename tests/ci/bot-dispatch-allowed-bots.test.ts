@@ -11,6 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { expandAliases } from '../helpers/workflow-text';
 
 const WF = '.github/workflows';
 
@@ -61,7 +62,7 @@ describe('workflows dispatched by a bot allow the bot in claude-code-action', ()
 
   for (const wf of targets) {
     it(`${wf}: every claude-code-action step lists github-actions[bot] in allowed_bots`, () => {
-      const text = readFileSync(join(WF, wf), 'utf8');
+      const text = expandAliases(readFileSync(join(WF, wf), 'utf8'));
       for (const step of claudeSteps(text)) {
         expect(step, `${wf}:\n${step.slice(0, 200)}`).toMatch(/allowed_bots:\s*["']?[^\n]*github-actions\[bot\]/);
       }

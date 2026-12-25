@@ -173,6 +173,32 @@ describe('CLI', () => {
     expect(run(['guard', '--reading', reading, '--slugs-json', '["live","slow"]', '--trackers-dir', dir, '--manual']).outputs).toContain('slugs_json=["live","slow"]');
   }, 30_000);
 
+  it('guard keeps the night to the topics the API key covers once the plan is cut off', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quota-fallback-'));
+    for (const [slug, days] of [['slow', 30], ['daily', 1], ['third', 3], ['also-daily', 1]] as const) {
+      mkdirSync(join(dir, slug, 'data'), { recursive: true });
+      writeFileSync(join(dir, slug, 'tracker.json'), JSON.stringify({ ai: { updateIntervalDays: days } }));
+    }
+    const write = (name: string, info: Record<string, unknown>) => {
+      const p = join(dir, name);
+      writeFileSync(p, JSON.stringify(readingFromMessages([event(info)], 'probe', NOW)));
+      return p;
+    };
+    const cut = write('cut.json', { status: 'rejected', rateLimitType: 'seven_day' });
+    const fine = write('fine.json', { status: 'allowed' });
+    const guard = (reading: string, env: Record<string, string>) =>
+      run(['guard', '--reading', reading, '--slugs-json', '["slow","daily","third","also-daily"]', '--trackers-dir', dir], env).outputs;
+    const key = { HAS_FALLBACK_KEY: 'true', CLAUDE_FALLBACK_NIGHTLY_MAX: '2' };
+    expect(guard(cut, key)).toContain('slugs_json=["daily","also-daily"]');
+    expect(guard(cut, key)).toContain('fallback_json=["daily","also-daily"]');
+    // The plan still answers: everything runs, and the list is there for a limit reached half-way.
+    expect(guard(fine, key)).toContain('slugs_json=["slow","daily","third","also-daily"]');
+    expect(guard(fine, key)).toContain('fallback_json=["daily","also-daily"]');
+    // No key: as before.
+    expect(guard(cut, { HAS_FALLBACK_KEY: 'false' })).toContain('slugs_json=["daily","third","also-daily"]');
+    expect(guard(cut, { HAS_FALLBACK_KEY: 'false' })).toContain('fallback_json=[]');
+  }, 60_000);
+
   it('headroom writes proceed=false with a visible notice at ≥ 70%, and never fails the step', () => {
     const dir = mkdtempSync(join(tmpdir(), 'quota-headroom-'));
     const high = join(dir, 'high.json');
