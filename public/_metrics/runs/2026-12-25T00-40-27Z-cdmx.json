@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-25T00:40:27Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cdmx"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.eleconomista.com.mx/estados/cdmx-reporta-fallecido-explosion-vehiculo-pirotecnia-registrada-miercoles-20261224-850683.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
