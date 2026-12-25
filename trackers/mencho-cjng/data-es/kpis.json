@@ -23,7 +23,7 @@
     "delta": "Highest ever offered for a Mexican drug trafficker",
     "deltaNote": "Juan Carlos Valencia González, alias “El 03”, hijastro de El Mencho y sucesor del CJNG identificado por EE. UU., cumplió 42 años el 12 de septiembre de 2026 aún prófugo; la recompensa de 25 M de dólares, confirmada en la acción de la OFAC del 23 de julio, sigue siendo la mayor jamás puesta sobre un traficante mexicano.",
     "trend": "stable",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.state.gov/releases/office-of-the-spokesperson/2026/08/degrading-cjng-announcing-over-100-million-in-reward-offers-and-visa-restrictions"
   },
   {
@@ -53,14 +53,17 @@
   {
     "id": "colima-homicide-rate",
     "label": "Tasa de homicidios en Colima (por 100 mil)",
-    "value": "101",
+    "value": "74.1",
     "color": "red",
-    "source": "SESNSP / Mexico Peace Index — 2024",
-    "contested": false,
-    "delta": "↓ from 111 in 2023",
-    "deltaNote": "Sigue siendo la más alta de cualquier estado mexicano; 5 veces el promedio nacional. Se espera que la violencia por la sucesión posterior a Mencho eleve la tasa en 2026.",
-    "trend": "up",
-    "lastUpdated": "2026-03-18T06:00:00.000Z"
+    "source": "Mexico Peace Index 2026 (2025 data), via La Razón (May 23, 2026)",
+    "sourceUrl": "https://www.razon.com.mx/estados/2026/05/23/colima-encabeza-el-costo-humano-y-economico-de-violencia-en-el-pais/",
+    "contested": true,
+    "contestNote": "Es la tasa del Instituto para la Economía y la Paz para 2025. Otros conteos la ubican cerca de 89.",
+    "delta": "↓ from 101 in 2024",
+    "deltaNote": "Colima aún tuvo la tasa de homicidios más alta de todos los estados de México en 2025.",
+    "deltaDetail": { "value": -26.9, "direction": "down", "period": "since 2024" },
+    "trend": "down",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "el-menchito-forfeiture",
@@ -71,7 +74,7 @@
     "contested": true,
     "contestNote": "La orden apunta a Rubén Oseguera González; se espera que la recuperación real sea mucho menor",
     "trend": "stable",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.justice.gov/opa/pr/notorious-violent-mexican-cartel-leader-sentenced-life-plus-30-years-prison-international"
   },
   {
@@ -84,7 +87,7 @@
     "contestNote": "El INEGI cuenta actas de defunción: 29,488 en 2025, tras 33,550 en 2024. La cuenta de la Secretaría de Seguridad, con carpetas de investigación, fue de 23,374 y bajó cerca de 21%.",
     "delta": "29,488 victims in 2025",
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "static": true,
     "sourceUrl": "https://www.excelsior.com.mx/nacional/diferencia-cifras-homicidio-2025"
   },
@@ -97,7 +100,7 @@
     "contested": true,
     "delta": "4 trillion pesos, 11% of GDP; -11.4% in a year",
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.visionofhumanity.org/ahead-of-world-cup-mexico-posts-its-biggest-peace-gains-on-record/"
   }
 ]

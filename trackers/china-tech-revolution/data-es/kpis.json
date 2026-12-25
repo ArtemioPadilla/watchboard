@@ -187,14 +187,15 @@
   },
   {
     "id": "nvidia-h200-china-sales-status",
-    "label": "Chips H200 de Nvidia entregados a China (tras la cumbre, 15 de mayo)",
-    "value": "0 units delivered",
+    "label": "Ventas a China de Nvidia Hopper para centros de datos (T3 del año fiscal 2027)",
+    "value": "$2.4B",
     "color": "red",
-    "source": "CNBC / Taipei Times (May 15, 2026)",
+    "source": "TrendForce on Nvidia's 10-Q, Dec 10, 2026",
     "contested": false,
-    "delta": "Summit closed May 15 with no chip deal; Beijing told Chinese firms to pause Nvidia orders in favor of domestic Huawei Ascend.",
+    "contestNote": "Trimestre al 25 de octubre de 2026. Nvidia dijo en noviembre que había detenido los envíos del H200 a China y que no busca licencias para un chip sucesor.",
     "trend": "down",
-    "lastUpdated": "2026-06-08T15:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.trendforce.com/news/2026/12/10/news-nvidias-delayed-10-q-h200-china-shipments-halted-successor-licenses-not-being-pursued-key-takeaways/"
   },
   {
     "id": "cxmt-q1-2026-revenue-ipo",
@@ -258,15 +259,20 @@
   },
   {
     "id": "china-daily-ai-token-consumption",
-    "label": "Consumo diario de tokens de IA de China (marzo de 2026)",
-    "value": "140 trillion tokens/day",
+    "label": "Consumo diario de tokens de IA en China (sep 2026)",
+    "value": "970 trillion tokens/day",
     "color": "green",
-    "source": "Bloomberg / ByteDance Doubao data (Apr 20, 2026)",
+    "source": "CAICT estimate, Daily Independent, Dec 21, 2026",
     "contested": false,
-    "delta": "+1,400x vs. Jan 2024 (100B/day); ByteDance Doubao alone logs 120T tokens/day",
+    "delta": "+830 trillion tokens/day since March 2026 (140 trillion, National Data Administration figure)",
+    "deltaDetail": {
+      "value": 830,
+      "direction": "up",
+      "period": "since Mar 2026"
+    },
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-04-20/ai-s-token-economy-revolution-creates-new-china-tech-winners"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.dailyindependent.com.pk/2026/12/21/chinas-daily-ai-token-consumption-surpasses-970-trillion/"
   },
   {
     "id": "minimax-global-ai-rank",
@@ -307,15 +313,20 @@
   },
   {
     "id": "catl-china-market-share-apr2026",
-    "label": "Cuota de mercado de baterías de VE de CATL en China (abril de 2026)",
-    "value": "47.2% domestic China",
+    "label": "Cuota de CATL en el mercado chino de baterías para autos eléctricos (nov 2026)",
+    "value": "42.74%",
     "color": "green",
-    "source": "Car News China / CIBF 2026 (May 18, 2026)",
+    "source": "CnEVPost on industry data, Dec 15, 2026",
     "contested": false,
-    "delta": "CATL 47.2% of China EV battery installations (Apr 2026); BYD 17.1%. CIBF 2026 post-show: 3,000+ exhibitors, 350K+ visitors — supply chain at manufacturing-infrastructure maturity; Shenxing LFP 10–98% in 6.5 min in commercial delivery.",
+    "delta": "+2.74 points from 40.00% in October",
+    "deltaDetail": {
+      "value": 2.74,
+      "direction": "up",
+      "period": "since Oct 2026"
+    },
     "trend": "up",
-    "lastUpdated": "2026-05-18T14:22:18Z",
-    "sourceUrl": "https://carnewschina.com/2026/05/18/beyond-catl-and-byd-chinas-massive-battery-fair-reveals-shift-from-ev-hype-to-manufacturing-dominance/"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cnevpost.com/2026/12/15/top-ev-battery-makers-share-china-nov-2026/"
   },
   {
     "id": "deepseek-valuation-first-round-may2026",
@@ -350,13 +361,19 @@
   {
     "id": "moonshot-ai-valuation-may2026",
     "label": "Valoración de Moonshot AI (Kimi)",
-    "value": "$20B",
+    "value": "~$50B",
     "color": "green",
-    "source": "Bloomberg / Asanify (May 7–9, 2026); CNBC / TechCrunch (Jul 16–18, 2026)",
+    "source": "Bloomberg via Calcalist, Oct 6, 2026",
     "contested": false,
-    "delta": "Up 4.6x from $4.3B (late 2025); $2B round led by Meituan, Alibaba & Tencent participating; total 2026 fundraising ~$3.9B; China's fourth major AI unicorn after DeepSeek ($45B), MiniMax ($40B+), Zhipu AI ($14B).",
+    "delta": "+$30B since the $20B round of May 2026",
+    "deltaDetail": {
+      "value": 30,
+      "direction": "up",
+      "period": "since May 2026"
+    },
     "trend": "up",
-    "lastUpdated": "2026-07-18T15:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.calcalistech.com/ctechnews/article/r1me2gzsze"
   },
   {
     "id": "china-april-2026-trade-exports",
@@ -372,14 +389,20 @@
   },
   {
     "id": "china-genai-users-may2026",
-    "label": "Base de usuarios de IA generativa de China (mayo de 2026)",
-    "value": "600 million users",
+    "label": "Usuarios de IA generativa en China (CNNIC, 2026)",
+    "value": "711 million users",
     "color": "green",
-    "source": "Bloomberg / CGTN (May 12, 2026)",
+    "source": "Xinhua on CNNIC report, Dec 23, 2026",
     "contested": false,
-    "delta": "+142% YoY from 2025; ByteDance Doubao alone: 120 trillion tokens/day (100M+ DAU); China's AI adoption rate outpacing US consumer market",
+    "delta": "+109 million users since the end of 2025",
+    "deltaDetail": {
+      "value": 109,
+      "direction": "up",
+      "period": "since end of 2025"
+    },
     "trend": "up",
-    "lastUpdated": "2026-05-17T10:45:32Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://english.news.cn/20261223/b1d8bb0cda5c4e02a8a05c8e95d325ea/c.html"
   },
   {
     "id": "cambricon-q1-2026-record-profit",
@@ -482,7 +505,8 @@
     "contested": false,
     "delta": "China generates 2x US annual electricity; data center rack count +30%/yr 2016-2023; energy cost $0.03-0.06/kWh vs US $0.08-0.15/kWh — structural AI compute cost advantage. 15th FYP targets clean energy integration for AI data centers; multiple provinces offer preferential electricity pricing for AI companies",
     "trend": "up",
-    "lastUpdated": "2026-05-29T15:32:00Z"
+    "lastUpdated": "2026-05-29T15:32:00Z",
+    "sourceUrl": "https://www.aljazeera.com/economy/2026/5/28/chinas-secret-weapon-in-ai-race-with-us-lots-of-cheap-energy"
   },
   {
     "id": "smic-smnc-acquisition-6b-may23-2026",

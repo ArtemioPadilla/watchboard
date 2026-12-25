@@ -10,45 +10,48 @@
     "deltaNote": "Interanual desde 2021",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://chinapower.csis.org/analysis/2022-adiz-violations-china-dials-up-pressure-on-taiwan/"
   },
   {
     "id": "median-line-days-2024",
-    "label": "Días de cruce de la línea media (2024)",
+    "label": "Cruces de la línea media registrados (2024)",
     "value": "313",
     "color": "red",
     "source": "Global Taiwan Institute / Taiwan MND",
     "contested": false,
     "contestNote": "La RPC rechaza el concepto de línea media",
-    "delta": "+42 days",
-    "deltaNote": "frente a 271 días en 2023",
+    "delta": "+42",
+    "deltaNote": "frente a 271 en 2023",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://globaltaiwan.org/wp-content/uploads/2025/03/OR_CCP-Gray-Zone-Tactics-Against-TW.pdf"
   },
   {
     "id": "pla-sorties-2024",
-    "label": "Salidas de aeronaves del EPL (2024)",
+    "label": "Salidas del EPL que cruzaron la línea media (2024)",
     "value": "3,070",
     "color": "red",
-    "source": "Taiwan Ministry of National Defense",
+    "source": "Taiwan MND, via Jamestown Foundation (2024)",
     "contested": true,
-    "contestNote": "La RPC no publica datos de salidas; las cifras del Ministerio de Defensa de Taiwán no han sido verificadas por el EPL",
+    "contestNote": "Todas las salidas del EPL en torno a Taiwán ese año fueron 5,105. La RPC no publica datos de salidas; las cifras del Ministerio de Defensa de Taiwán no han sido verificadas por el EPL",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://jamestown.org/program/military-implications-of-pla-aircraft-incursions-in-taiwans-airspace-2024/"
   },
   {
     "id": "taiwan-defense-budget-2026",
     "label": "Presupuesto de defensa de Taiwán 2026",
     "value": "~$31B",
     "color": "amber",
-    "source": "Taiwan MND / Lai Administration",
+    "source": "Taipei Times (Aug 22, 2025)",
+    "sourceUrl": "https://www.taipeitimes.com/News/front/archives/2025/08/22/2003842464",
     "contested": false,
-    "delta": "+3.3% GDP",
-    "deltaNote": "Se debate un presupuesto suplementario especial de 1.25 billones de nuevos dólares taiwaneses; meta de 5% del PIB para 2030",
+    "deltaNote": "Cifra propuesta en agosto de 2025. Un presupuesto especial de armamento aparte, de 780 mil millones de dólares taiwaneses, se aprobó el 8 de mayo de 2026, por debajo de los 1.25 billones que buscaba el gobierno",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "tsmc-foundry-share",
@@ -61,48 +64,52 @@
     "delta": "+1.5 pts",
     "deltaNote": "frente a 72.5% en el 2T de 2026 (TrendForce)",
     "trend": "up",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 1.5,
       "direction": "up",
       "period": "since Q2 2026"
-    }
+    },
+    "sourceUrl": "https://www.trendforce.com/presscenter/news/20261210-13349.html"
   },
   {
     "id": "us-arms-sales-total",
     "label": "Ventas de armas de EE. UU. a Taiwán (acumuladas)",
     "value": "$39B+",
     "color": "blue",
-    "source": "US Congress / DSCA notifications",
+    "source": "Congressional Research Service (Jun 4, 2026)",
+    "sourceUrl": "https://www.congress.gov/crs_external_products/IF/PDF/IF12481/IF12481.22.pdf",
     "contested": false,
-    "delta": "+$11.2B",
-    "deltaNote": "Paquete de Trump de diciembre de 2025; funcionarios de EE. UU. confirman que el conflicto con Irán no ha retrasado los envíos",
+    "delta": "+$11.1B",
+    "deltaNote": "Ventas militares al extranjero notificadas desde 2015, incluidos 11.1 mil millones de dólares el 17 de diciembre de 2025; otro paquete de 14 mil millones no se ha notificado formalmente",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "pla-warships-joint-sword-2024a",
-    "label": "Buques de guerra del EPL desplegados (máximo — mayo de 2024)",
-    "value": "46",
+    "label": "Barcos del EPL en torno a Taiwán en un día (máx., mayo 2024)",
+    "value": "27",
     "color": "red",
-    "source": "Taiwan MND / Joint Sword-2024A",
+    "source": "Taiwan MND, via CSIS ChinaPower (May 24, 2024)",
     "contested": true,
     "contestNote": "Las cifras de la RPC difieren; el conteo del Ministerio de Defensa de Taiwán incluye a la guardia costera",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://chinapower.csis.org/china-respond-inauguration-taiwan-william-lai-joint-sword-2024a-military-exercise/"
   },
   {
     "id": "ballistic-missiles-aug2022",
     "label": "Misiles balísticos disparados (agosto de 2022)",
     "value": "11",
     "color": "red",
-    "source": "US DoD / Taiwan MND",
+    "source": "Taiwan MND, via Focus Taiwan (Aug 4, 2022)",
     "contested": false,
     "contestNote": "2 veces más que en la Tercera Crisis del Estrecho de Taiwán de 1995-96",
     "trend": "stable",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://focustaiwan.tw/politics/202208040016"
   },
   {
     "id": "taiwan-defense-budget-2027",

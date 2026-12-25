@@ -17,7 +17,7 @@
     "color": "red",
     "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
     "delta": "5.51 million more have gone back home",
     "deltaNote": "Contados entre el 28 de octubre y el 26 de noviembre de 2026. Los 14 millones que suelen citarse suman a refugiados y a personas que ya volvieron."
@@ -29,7 +29,7 @@
     "color": "blue",
     "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
     "delta": "+2% in a month",
     "trend": "up"
@@ -43,7 +43,7 @@
     "contested": false,
     "contestNote": "Casi 19.5 millones de personas, dos de cada cinco, están en la Fase 3 de la CIF o peor: unos 14 millones en crisis, más de 5 millones en emergencia y casi 135,000 en catástrofe. Este análisis no encontró zonas en hambruna en ese momento y sí 14 en riesgo.",
     "trend": "up",
-    "lastUpdated": "2026-12-24T16:20:00Z",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.wfp.org/news/joint-news-release-wfpfaounicef-risk-famine-persists-nearly-195-million-people-face-acute-food"
   },
   {
@@ -70,36 +70,47 @@
   {
     "id": "children-out-of-school",
     "label": "Niños sin escuela",
-    "value": "17 million",
+    "value": "8 million",
     "color": "amber",
-    "source": "UNICEF 2024",
+    "source": "UNICEF estimate, Al Jazeera, Oct 27, 2026",
     "contested": false,
+    "contestNote": "Cerca de la mitad de los 17 millones de niños en edad escolar del país, según la estimación de UNICEF.",
     "trend": "stable",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "humanitarian-needs",
     "label": "Necesitan ayuda",
-    "value": "34 million",
+    "value": "34.3 million",
     "color": "amber",
-    "source": "UN OCHA / Tom Fletcher Apr 22, 2026",
+    "source": "OCHA, Sudan 2027 response plan (Humanitarian Action)",
     "contested": false,
-    "contestNote": "65% de la población de Sudán necesita con urgencia apoyo humanitario al 22 de abril de 2026 (coordinador de Socorro de Emergencia de la ONU, Tom Fletcher). Llamamiento 2026: 3 mil millones de dólares solicitados, financiado solo ~16%. La mayor crisis humanitaria del mundo.",
+    "contestNote": "Personas necesitadas en el plan de respuesta de 2027, que busca atender a 23.3 millones y pide 3.3 mil millones de dólares. El plan de 2026 contaba 33.7 millones.",
     "trend": "up",
-    "lastUpdated": "2026-04-22T14:00:37.491Z",
-    "sourceUrl": "https://news.un.org/en/story/2026/04/1167301"
+    "deltaDetail": {
+      "value": 600000,
+      "direction": "up",
+      "period": "since the 2026 plan"
+    },
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://humanitarianaction.info/plan/1716"
   },
   {
     "id": "healthcare-facilities-hit",
     "label": "Muertos en ataques a la atención médica",
-    "value": "2,052+",
+    "value": "2,055",
     "color": "red",
-    "source": "WHO / OCHA / Al Jazeera April 2026",
+    "source": "WHO September report, Sudan Now, Oct 17, 2026",
     "contested": false,
-    "contestNote": "La OMS documentó 2,052 muertos en más de 217 ataques a la atención médica desde abril de 2023. Los ataques con drones de las RSF contra el Hospital Al-Jabalain (3 abr 2026) mataron a 10, incluidos 7 miembros del personal médico; los ataques continuos han llevado el total por encima de 2,052 al 20 de abril de 2026.",
+    "contestNote": "La OMS contó 228 ataques contra servicios de salud desde abril de 2023, con 2,055 personas muertas y 817 heridas.",
     "trend": "up",
-    "lastUpdated": "2026-04-20T14:00:00.000Z",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/4/20/inside-war-hit-sudans-only-functioning-hospital-curing-tropical-diseases"
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Apr 2026"
+    },
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.sudannow.net/who-2055-killed-in-attacks-on-health-care-in-sudan-since-war-began/"
   },
   {
     "id": "refugees-neighboring",

@@ -2,16 +2,16 @@
   {
     "id": "kpi-total-cases-2026",
     "label": "Casos confirmados en la RDC (brote de 2026)",
-    "value": "13,759",
+    "value": "13,828",
     "color": "red",
-    "source": "ECDC epidemic update, 22 December 2026 (data to 21 December)",
+    "source": "Africa CDC update via The Star (Kenya), 25 December 2026 (data to 22 December)",
     "contested": true,
     "contestNote": "Solo casos confirmados. Los CDC de África advirtieron el 22 de agosto que el total real puede ser de 2 a 3 veces mayor, porque se detecta entre 30 y 40% de los contagios, y no comparten que el alza tocara techo a mediados de agosto, como dijo el ministro de Salud.",
     "deltaNote": "Los casos confirmados pasaron de 400 el 5 de junio a 3,605 el 30 de julio, 6,186 el 31 de agosto y 8,665 el 7 de octubre. Es el segundo brote de ébola más grande registrado, detrás del de África Occidental en 2014-16 (28,616 casos).",
-    "deltaDetail": {"value":367,"direction":"up","period":"since Dec 17"},
+    "deltaDetail": {"value":69,"direction":"up","period":"since Dec 21"},
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.the-star.co.ke/news/2026-12-25-ebola-death-toll-reaches-6959-as-africa-cdc-calls-for-sustained-response"
   },
   {
     "id": "kpi-deaths-2026",
@@ -24,8 +24,8 @@
     "deltaNote": "Las muertes confirmadas pasaron de 64 el 5 de junio a 1,587 el 30 de julio, 3,007 el 31 de agosto y 3,799 el 23 de septiembre.",
     "deltaDetail": {"value":207,"direction":"up","period":"since Dec 17"},
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.ecdc.europa.eu/en/ebola-virus-disease-outbreak-democratic-republic-congo-and-uganda"
   },
   {
     "id": "kpi-cfr-2026",
@@ -36,22 +36,23 @@
     "contested": true,
     "contestNote": "Muertes confirmadas entre casos confirmados. Los CDC de África dicen que la tasa real podría ser bastante menor, porque las cuentas oficiales captan solo entre 30 y 40% de los contagios. En brotes anteriores de esta cepa fue de 25–47%.",
     "trend": "stable",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
   },
   {
     "id": "kpi-vaccine-coverage",
     "label": "Personas vacunadas por uso compasivo",
-    "value": "3,771+",
+    "value": "32,000+",
     "color": "amber",
-    "source": "Xinhua via The Star (DRC government, data to Sep 17, 2026)",
+    "source": "Gavi, 17 December 2026 (frontline workers, by early December)",
     "contested": true,
     "contestNote": "Dosis de Ervebo aplicadas por uso compasivo. La vacuna se creó contra otra especie, el ébola Zaire, y no se sabe cuánto protege contra la cepa Bundibugyo; un ensayo de fase 3 en Ituri lo está probando.",
-    "delta": "Moderna mRNA-1469 first participants dosed 7 Dec in Bunia; ChAdOx1 BDBV added early Dec; results expected early 2027",
+    "delta": "More than 28,000 above the 3,771 reported on Sep 17",
     "deltaNote": "En mayo un panel de la OMS vetó el uso de Ervebo fuera de la investigación; la campaña de uso compasivo empezó el 27 de agosto y llegó a Ituri, el epicentro, el 19 de septiembre.",
+    "deltaDetail": {"value":28229,"direction":"up","period":"since Sep 17"},
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "sourceUrl": "https://www.thestar.com.my/news/world/2026/09/20/dr-congo-expands-ebola-vaccination-to-ituri-over-3700-people-vaccinated"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.gavi.org/vaccineswork/health-workers-all-kinds-step-amid-bundibugyo-disease-outbreak-drc"
   },
   {
     "id": "kpi-health-zones-affected",
@@ -63,7 +64,7 @@
     "delta": "Health zones affected rose from 63 of 167 (Sept) to 69 of 178; Nord-Ubangi added as eighth province",
     "deltaNote": "Ituri sigue siendo el epicentro; Kivu del Norte tiene la letalidad más alta. Sud-Ubangi, en el oeste, tuvo su primer caso el 9 de septiembre. La OMS dice que la expansión aumenta el riesgo de contagio entre países.",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 6,
       "direction": "up",
@@ -87,7 +88,7 @@
       "period": "since 16 Dec"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
   },
   {
@@ -99,7 +100,7 @@
     "contested": false,
     "deltaNote": "El mayor brote de ébola de la historia. Casi todo ocurrió en Guinea, Liberia y Sierra Leona: 28,616 casos y 11,310 muertes.",
     "trend": "stable",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "static": true,
     "sourceUrl": "https://www.cdc.gov/mmwr/volumes/65/su/su6503a2.htm"
   }

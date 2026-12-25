@@ -34,22 +34,94 @@
   {
     "id": "tanker-with-indian-crew-attacked-off-oman-multiple-casualties-dec-24",
     "year": "Dec 24, 2026",
-    "title": "Atacan cerca de Shinas, Omán, un petrolero con 13 tripulantes indios; la UKMTO reporta varias víctimas en dos ataques",
+    "title": "Atacan frente a Omán un petrolero con 13 tripulantes indios; hay dos desaparecidos",
     "type": "shipping",
     "active": true,
-    "detail": "India dijo que un petrolero con 13 tripulantes indios fue atacado cerca de Shinas, Omán, con tres ciudadanos indios heridos y dos desaparecidos. La agencia británica de operaciones de comercio marítimo (UKMTO) reportó dos ataques contra petroleros o cerca de ellos frente a la costa de Omán, uno de ellos con “varias víctimas”. Aparte, la Guardia Revolucionaria iraní dijo que tres petroleros sufrieron explosiones e incendios tras chocar con minas navales cerca del estrecho de Ormuz; el Comando Central de EE. UU. no había respondido. Los ataques aumentan el riesgo para las tripulaciones de los barcos que llevan petróleo del Golfo y carga a países que dependen de importar alimentos.",
+    "detail": "El petrolero MT Al Tarf, con bandera de Nicaragua, fue alcanzado por un proyectil mientras estaba anclado frente a Shinas, Omán. El ministro de Navegación de India dijo que dos de sus tripulantes indios estaban desaparecidos y tres resultaron heridos. La agencia de Operaciones Comerciales Marítimas del Reino Unido (UKMTO) informó de dos ataques frente a Omán, uno con “múltiples víctimas”. Dijo que un ataque anterior alcanzó un remolcador unido a un petrolero. Los reportes no dijeron quién disparó.",
     "sources": [
       {
         "name": "Al Jazeera",
         "tier": 2,
         "url": "https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz",
         "pole": "middle_eastern"
+      },
+      {
+        "name": "Gulf News",
+        "tier": 2,
+        "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-23T02:45:20Z"
+      },
+      {
+        "name": "ABC News",
+        "tier": 2,
+        "url": "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063",
+        "pole": "western",
+        "publishedAt": "2026-12-24T19:37:21Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Casualty figures are India's; who fired on the tanker is not established.",
+    "whyItMatters": "Las tripulaciones también sufren ataques frente a Omán, fuera del angosto estrecho, en rutas que llevan petróleo del Golfo a los importadores.",
+    "lastUpdated": "2026-12-25",
+    "media": []
+  },
+  {
+    "id": "iraq-puts-tanker-attack-losses-above-700-million-dec-24",
+    "year": "Dec 24, 2026",
+    "title": "Irak dice que los ataques con drones contra petroleros le han costado más de 700 millones de dólares",
+    "type": "economy.trade",
+    "active": true,
+    "detail": "El portavoz del gobierno Haider al-Aboudi dijo el jueves a Dijlah TV que los ataques a petroleros frente a Basora habían costado más de 700 millones de dólares, sin explicar cómo lo calculó. Dijo que 13 drones habían sido lanzados desde fuera de Irak y que Bagdad enviaría una delegación a Irán. El Ministerio de Petróleo ha dicho que las exportaciones continúan. Energy Intelligence informó que las cargas en la terminal petrolera de Basora parecían haberse detenido, con más de 20 petroleros inactivos en las cercanías.",
+    "sources": [
+      {
+        "name": "Iran International",
+        "tier": 2,
+        "url": "https://www.iranintl.com/en/202612247695",
+        "pole": "international",
+        "publishedAt": "2026-12-24T19:46:53Z"
+      },
+      {
+        "name": "964media",
+        "tier": 3,
+        "url": "https://en.964media.com/57770/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T10:42:43Z"
+      },
+      {
+        "name": "Energy Intelligence",
+        "tier": 3,
+        "url": "https://www.energyintel.com/000001a2-a84a-dcf7-a1ff-a9dffa6d0000",
+        "pole": "western"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Casualty figures are from India's statement as relayed by Al Jazeera's live blog; the responsible party and the mine claims are not independently confirmed.",
-    "lastUpdated": "2026-12-24",
-    "media": []
+    "confidenceReason": "The loss figure is the Iraqi government's own and unexplained; accounts differ on whether southern exports have been disrupted.",
+    "whyItMatters": "Basora es el principal centro de exportación de petróleo de Irak, y se informó de más de 20 petroleros inactivos cerca de su terminal petrolera.",
+    "lastUpdated": "2026-12-25"
+  },
+  {
+    "id": "brent-ends-week-flat-90-80-iran-attacks-dec-24",
+    "year": "Dec 24, 2026",
+    "title": "El Brent termina la semana sin cambios en 90.80 dólares pese a los ataques de Irán contra buques",
+    "type": "economy.finance",
+    "active": true,
+    "detail": "El crudo Brent cerró el jueves en 90.80 dólares por barril y el West Texas Intermediate (WTI) en 80.93 dólares, con lo que el petróleo quedó sin cambios en la semana, informó The National. Datos de la firma de análisis Kpler muestran que el tránsito total por el estrecho de Ormuz promedió 11.9 millones de barriles diarios en los siete días hasta el 22 de diciembre. Eso es alrededor de 70% del nivel previo a la guerra, de 17.1 millones.",
+    "sources": [
+      {
+        "name": "The National",
+        "tier": 2,
+        "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T08:25:30Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Settlement prices and Kpler data as reported by one outlet.",
+    "whyItMatters": "El petróleo quedó sin cambios en la semana aunque siguieron los ataques a petroleros, y alrededor de 70% del volumen previo a la guerra sigue pasando por el estrecho.",
+    "lastUpdated": "2026-12-25"
   }
 ]

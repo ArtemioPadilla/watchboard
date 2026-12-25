@@ -10,7 +10,7 @@
     "deltaDetail": {"value": 4, "direction": "up", "period": "30d"},
     "deltaNote": "Tocó 85% en febrero de 2025 y bajó de 50% por primera vez a inicios de julio de 2026. Las encuestadoras difieren: en agosto tres de ellas iban de 55.5% a 73.0%.",
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/mexico/sheinbaum-alcanza-su-mayor-aprobacion-tras-alza-del-salario-minimo/"
   },
   {
@@ -48,7 +48,7 @@
     "contested": true,
     "delta": "Q3 2026; +3.3% on a year earlier, +1.4% in the second quarter",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://expansion.mx/economia/2026/11/23/pib-de-mexico-crece-0-9-tercer-trimestre-pierde-ritmo-inegi"
   },
   {
@@ -60,7 +60,7 @@
     "contested": false,
     "delta": "up from 3.72% a year earlier",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_1q2026_12.pdf"
   },
   {
@@ -86,7 +86,7 @@
     "contested": false,
     "delta": "−25 bp (Nov 5, 2026)",
     "trend": "down",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {"value":-0.25,"direction":"down","period":"since Aug 6, 2026"},
     "sourceUrl": "https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.MX"
   },
@@ -98,13 +98,13 @@
     "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.27,
       "direction": "up",
       "period": "vs Nov 26, 2026"
     },
-    "sourceUrl": "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=MXN"
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-15..2026-12-25?base=USD&symbols=MXN"
   },
   {
     "id": "budget-deficit-2024",
@@ -127,26 +127,26 @@
   {
     "id": "unemployment-rate",
     "label": "Tasa de desempleo",
-    "value": "2.7%",
+    "value": "2.8%",
     "color": "green",
-    "source": "Sheinbaum Second Government Report, September 1, 2026; INEGI",
-    "contested": true,
-    "contestNote": "Cifra del informe de Sheinbaum del 1 de septiembre, algo más que el 2.5% de mayo. Analistas independientes han cuestionado el “mínimo histórico” del gobierno con la propia serie del INEGI.",
-    "delta": "60M employed nationally per Sept 1 report; +86,765 formal jobs Aug vs. Jul 2026",
-    "trend": "stable",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "source": "INEGI, November 2026 (Infobae, Dec 24, 2026)",
+    "contested": false,
+    "delta": "+0.1 pp vs. November 2025",
+    "deltaDetail": {"value": 0.1, "direction": "up", "period": "since Nov 2025"},
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.infobae.com/mexico/2026/12/24/desempleo-en-mexico-aumenta-a-28-en-noviembre-personas-de-25-a-44-anos-concentran-la-mitad/"
   },
   {
     "id": "pemex-debt",
-    "label": "Deuda total de Pemex",
-    "value": "~$75B",
+    "label": "Deuda financiera de Pemex",
+    "value": "$77.6B",
     "color": "amber",
-    "source": "Pemex / Sheinbaum mañanera, May 14, 2026; Bloomberg",
+    "source": "Pemex, end of Q3 2026 (La Razón, Nov 2026)",
     "contested": true,
-    "contestNote": "Deuda financiera, unos 23,000 millones de dólares menos bajo Víctor Rodríguez Padilla (octubre de 2024 a mayo de 2026). El gobierno ha gastado 137,000 millones de dólares públicos en Pemex desde 2019.",
-    "delta": "~$23B reduction under Rodríguez Padilla's 1.5-year tenure",
+    "contestNote": "Baja de 8.9% respecto al cierre de 2025, según la empresa. El gobierno ha gastado 137 mil millones de dólares de fondos públicos en Pemex desde 2019.",
     "trend": "down",
-    "lastUpdated": "2026-05-15T14:22:00Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "fentanyl-seizure-decline",
@@ -168,7 +168,7 @@
     "delta": "12 consecutive months of increases above inflation; real purchasing power gain of +56.7% since 2021 (highest OECD rate in that period)",
     "deltaNote": "El salario mínimo se ha más que duplicado en términos reales desde 2018; la tasa de 2026 es de 9,582 pesos al mes (≈550 dólares a 17.33 MXN/USD). Citado por Sheinbaum en el Segundo Informe de Gobierno del 31 de mayo.",
     "trend": "up",
-    "lastUpdated": "2026-06-01T16:54:12Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "international-tourist-arrivals-h1-2026",

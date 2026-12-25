@@ -63,7 +63,7 @@
       "direction": "down",
       "period": "vs prior ~19,000 estimate"
     },
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://moldpres.md/eng/society/live-14-000-tons-of-ammunition-stored-at-cobasna-gross-quantity-any-potential-explosion-would-only-have-local-effects"
   },
   {
@@ -80,7 +80,7 @@
       "direction": "up",
       "period": "since Sep 10"
     },
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://logos-pres.md/en/news/all-six-clusters-have-been-opened-as-part-of-the-negotiations-on-moldovas-accession-to-the-eu/"
   },
   {
@@ -92,20 +92,25 @@
     "contested": true,
     "contestNote": "Resultado certificado por la CEC de Moldavia; el líder del Bloque Patriótico, Igor Dodon, disputa su legitimidad sin respaldo de observadores internacionales.",
     "trend": "stable",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-25",
     "static": true,
     "sourceUrl": "https://www.idea.int/democracytracker/report/republic-moldova/september-2025"
   },
   {
     "id": "kpi-electricity-cuciurgan-share",
     "label": "Electricidad de Moldavia proveniente de Cuciurgan (MGRES)",
-    "value": "~70%",
+    "value": "0%",
     "color": "amber",
-    "source": "Ministry of Energy of Moldova",
+    "source": "Energy Minister Dorin Junghietu via Moldova 1, Dec 22, 2025",
     "contested": false,
     "trend": "down",
-    "deltaNote": "En descenso a medida que entra en operación la nueva interconexión con Rumania",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "deltaNote": "La margen derecha del Dniéster no ha comprado electricidad de la planta desde enero de 2025.",
+    "deltaDetail": {
+      "value": -70,
+      "direction": "down",
+      "period": "since Jan 2025"
+    },
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "kpi-duma-polling-stations-disputed",
@@ -134,32 +139,36 @@
   },
   {
     "id": "kpi-drone-incursions-2026-official-tally",
-    "label": "Incursiones de drones rusos (2026, oficial)",
-    "value": "39",
+    "label": "Drones que violaron el espacio aéreo (2026, oficial)",
+    "value": "82",
     "color": "red",
-    "source": "President Maia Sandu via Euromaidan Press, Sep 22, 2026",
+    "source": "Prime Minister Vasile Tofan via Moldpres, Nov 18, 2026",
     "contested": false,
     "trend": "up",
-    "delta": "vs. 17 incursions in all of 2025 — more than double in under 9 months",
     "deltaDetail": {
-      "value": 22,
+      "value": 43,
       "direction": "up",
-      "period": "vs. full year 2025"
+      "period": "since Sep 22"
     },
-    "deltaNote": "Un conteo más acotado específico de drones (STRATCOM/Sandu); el conteo más amplio del Ministerio de Defensa del 24 de septiembre de todos los tipos de violación del espacio aéreo (véase kpi-defense-ministry-2026-airspace-tally) no es directamente comparable",
-    "lastUpdated": "2026-09-26T14:00:00.000Z",
-    "sourceUrl": "https://euromaidanpress.com/2026/09/22/moldova-counted-39-russian-drone-incursions-in-eight-months-against-17-in-all-of-2025/"
+    "deltaNote": "Conteo de drones del primer ministro. La cifra de 39 del 22 de septiembre abarcaba los drones rusos de los primeros ocho meses.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.moldpres.md/eng/politics/video-prime-minister-calls-for-acceleration-of-defense-industry-draft-law-after-seven-drones-flew-over-the-country-s-airspace-on-tuesday"
   },
   {
     "id": "kpi-defense-ministry-2026-airspace-tally",
     "label": "Violaciones del espacio aéreo, de todo tipo (2026)",
-    "value": "80+",
+    "value": "90",
     "color": "red",
-    "source": "Moldovan Ministry of Defence via Moldpres, about Dec 2, 2026",
+    "source": "Moldovan Defense Ministry (as of Dec 18) via Euromaidan Press, Dec 25, 2026",
     "contested": false,
     "trend": "up",
-    "delta": "118 since 2022",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.moldpres.md/eng/society/why-aren-t-drones-violating-moldova-s-airspace-shot-down-explanations-by-defence-ministry-s-representative"
+    "delta": "+1 since Dec 11",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Dec 11"
+    },
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://euromaidanpress.com/2026/12/25/a-drone-fell-in-a-moldovan-field-police-found-a-thermobaric-warhead-of-about-90-kg-nearby/"
   }
 ]

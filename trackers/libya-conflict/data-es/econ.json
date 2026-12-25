@@ -2,13 +2,14 @@
   {
     "id": "oil-revenue-monthly",
     "label": "Ingresos petroleros al mes",
-    "value": "$2.26B",
-    "change": "-30.7% (Jul vs Jun)",
-    "direction": "down",
+    "value": "$3.48B",
+    "change": "Over this sum reached the sovereign account in Nov 2026",
+    "direction": "up",
     "sparkData": [3.26, 2.26],
-    "color": "amber",
-    "source": "National Oil Corporation",
-    "lastUpdated": "2026-08-20T07:00:00Z"
+    "color": "green",
+    "source": "National Oil Corporation data via AFREEQUE",
+    "sourceUrl": "https://afreeque.com/en/news/libya-produces-41-33-million-barrels-of-oil-in-november",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "dinar-exchange-rate",
@@ -19,30 +20,32 @@
     "sparkData": [0.1348, 0.1150],
     "color": "red",
     "source": "Central Bank of Libya",
-    "lastUpdated": "2026-08-20T07:00:00Z"
+    "sourceUrl": "https://cbl.gov.ly/en/exchange-rate-policy/",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "dinar-parallel-market-rate",
     "label": "Dinar en el mercado paralelo",
-    "value": "LYD 9.65/USD",
-    "change": "vs LYD 8.71/USD Aug 5, 2026",
+    "value": "~LYD 12/USD",
+    "change": "vs LYD 9.65/USD Sep 20, 2026",
     "direction": "down",
     "sparkData": [8.71, 9.0, 9.5, 9.65],
     "color": "red",
-    "source": "Libya Herald, Sep 20 2026",
-    "lastUpdated": "2026-09-21T14:00:00Z",
-    "sourceUrl": "https://libyaherald.com/2026/09/cbl-source-to-libya-herald-central-bank-plans-to-inject-quantities-of-foreign-currency-into-market-over-coming-days"
+    "source": "Reuters via The New Arab, Dec 19, 2026",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.newarab.com/news/libya-faces-import-financing-squeeze-after-us-suspends-central-bank-transfers"
   },
   {
     "id": "crude-exports-monthly",
     "label": "Exportación de crudo al mes",
-    "value": "32.35M bbl",
-    "change": "+27.0% (Jul vs Jun)",
-    "direction": "up",
+    "value": "24.37M bbl",
+    "change": "-24.7% (Nov vs Jul)",
+    "direction": "down",
     "sparkData": [25.48, 32.35],
-    "color": "green",
-    "source": "National Oil Corporation",
-    "lastUpdated": "2026-08-20T07:00:00Z"
+    "color": "amber",
+    "source": "National Oil Corporation data via AFREEQUE",
+    "sourceUrl": "https://afreeque.com/en/news/libya-produces-41-33-million-barrels-of-oil-in-november",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "gdp-growth-2026",

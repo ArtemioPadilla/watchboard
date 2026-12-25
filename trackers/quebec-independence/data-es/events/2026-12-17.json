@@ -7,8 +7,14 @@
     "detail": "El PQ anunció la noche del 17 de diciembre que apela la sentencia del Tribunal de Quebec que dio Vachon a la liberal Affine Lwalalika por 10 votos. Argumenta que la Ley Electoral de Quebec no se aplicó correctamente porque se usaron criterios distintos para interpretar las papeletas en la misma circunscripción, y pide al Tribunal de Apelaciones restablecer el certificado del 21 de octubre que declaraba electo a Stephan Fogaing. El plazo para apelar era el 23 de diciembre.",
     "eventConfidence": "unverified",
     "confidence": "medium",
-    "confidenceReason": "Single tier 3 source (Presse Canadienne via Noovo); no second outlet read.",
+    "confidenceReason": "Two tier 3 sources (Presse Canadienne via Noovo, and Radio-Canada); no tier 1-2 source read.",
     "sources": [
+      {
+        "name": "Radio-Canada",
+        "tier": 3,
+        "url": "https://ici.radio-canada.ca/article/info/2308240/pq-appel-jugement-circonscription-vachon-plq",
+        "pole": "western"
+      },
       {
         "name": "Noovo Info (Presse Canadienne)",
         "tier": 3,

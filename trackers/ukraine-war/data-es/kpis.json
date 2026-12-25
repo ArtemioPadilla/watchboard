@@ -2,48 +2,50 @@
   {
     "id": "russian-casualties",
     "label": "Bajas militares rusas",
-    "value": "~1,698,574",
+    "value": "~1,704,626",
     "color": "red",
-    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
+    "source": "Ukrainian General Staff via Kyiv Independent (Dec 25, 2026)",
     "contested": true,
-    "contestNote": "El Ministerio de Defensa ruso no publica cifras; estimaciones rusas independientes sugieren entre 100,000 y 200,000 muertos; las cifras del Reino Unido y Ucrania son más altas. Estado Mayor ucraniano: ~1,686,822 al 14 de diciembre de 2026 (+2,711 en esas 24 h). Zelensky (11 de agosto): Rusia sufrió unas 225,500 bajas solo en 2026 (131,000 muertos, 93,000 heridos) frente a apenas unos 221,000 reclutados; las pérdidas ya superan al reclutamiento, lo que alimenta las evaluaciones de una próxima ola de movilización. Kyiv Independent: julio de 2026 fue el mes con más bajas rusas del año (más de 42,000). La investigación independiente de Mediazona/Meduza confirmó más de 352,000 hombres rusos de 18 a 59 años muertos según registros públicos, cifra que se considera un subregistro significativo. MIVD de los Países Bajos (abril de 2026): ~1.2 millones de pérdidas rusas permanentes, más de 500,000 muertos.",
+    "contestNote": "Rusia no publica cifras. Meduza y Mediazona estiman unas 490,000 muertes registradas hasta septiembre de 2026. El conteo de pérdidas de Ucrania incluye a los heridos y no está verificado de forma independiente.",
     "deltaDetail": {
-      "value": 1950,
+      "value": 1167,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "delta": "+1,950 in latest 24h (Dec 21, 2026)"
+    "lastUpdated": "2026-12-25",
+    "delta": "+1,167 in the latest 24 hours",
+    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-704-626-troops-in-ukraine-since-feb-24-2022/"
   },
   {
     "id": "ukrainian-casualties",
     "label": "Bajas militares ucranianas",
-    "value": "~525–625K",
+    "value": "525,000–625,000",
     "color": "amber",
-    "source": "CSIS estimate (Jul 1, 2026)",
+    "source": "CSIS estimate, Jul 1, 2026, via The Irish Times",
     "contested": true,
-    "contestNote": "Zelenski declaró 55,000 muertos (2026); el proyecto UALosses documentó 86,142 por nombre y más de 89,000 desaparecidos. El CSIS estima entre 100 mil y 140 mil muertos. Funcionarios occidentales (feb 2026): 250 mil–300 mil entre muertos y heridos.",
+    "contestNote": "Zelenski declaró 55,000 muertos (2026); el proyecto UALosses documentó 86,142 por nombre y más de 89,000 desaparecidos. El CSIS estima entre 125,000 y 150,000 muertos. Funcionarios occidentales (feb 2026): 250 mil–300 mil entre muertos y heridos.",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.irishtimes.com/world/europe/2026/07/01/troop-casualties-in-ukraine-war-top-2-million-study-finds/"
   },
   {
     "id": "civilian-casualties-un",
     "label": "Muertes civiles verificadas (ONU)",
-    "value": "17,994+",
+    "value": "18,342+",
     "color": "red",
-    "source": "UN HRMMU via Ukrainska Pravda (Nov 17, 2026; through Oct 2026)",
+    "source": "UN's DiCarlo to Security Council, via SANA (Dec 2026)",
     "contested": true,
-    "contestNote": "La ONU subraya que las cifras reales son considerablemente más altas por subregistro. 2025 fue el año más mortífero para los civiles desde 2022, con un aumento de 31% respecto a 2024. Enero–octubre de 2026: 2,957 muertos.",
-    "delta": "+2,822 since Jan 2026",
-    "deltaNote": "31% más que en 2024",
+    "contestNote": "La ONU dice que la cifra real es probablemente mucho mayor. Sus observadores contaron 3,305 civiles muertos de enero a noviembre de 2026.",
+    "delta": "+348 since the Nov 17 count",
     "deltaDetail": {
-      "value": 2822,
+      "value": 348,
       "direction": "up",
-      "period": "since Jan 2026"
+      "period": "since Nov 17, 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://sana.sy/en/international/2368557/"
   },
   {
     "id": "territory-occupied",
@@ -52,9 +54,9 @@
     "color": "red",
     "source": "DeepState (19.25% at the end of 2025); ISW counts about 113 sq km gained in 2026",
     "contested": true,
-    "contestNote": "Rusia anexó los óblasts de Donetsk, Lugansk, Zaporiyia y Jersón en sep de 2022, pero no controla por completo ninguno de los cuatro. Continúan los combates intensos en los sectores de Pokrovsk, Kostiantynivka y Lyman. Los avances rusos en el óblast de Zaporiyia están ya a unos 7 km de la capital provincial.",
+    "contestNote": "Rusia anexó los óblasts de Donetsk, Luhansk, Zaporiyia y Jersón en septiembre de 2022, pero no controla por completo ninguno de los cuatro. Continúan los combates intensos en los sectores de Pokrovsk, Kostiantynivka y Lyman. Los avances rusos en el óblast de Zaporiyia están ya a unos 7 km de la capital provincial.",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://euromaidanpress.com/2026/01/02/russia-seized-4336-km%C2%B2-of-ukraine-in-2025-nearly-double-2023-2024-combined-losses/"
   },
   {
@@ -64,19 +66,21 @@
     "color": "amber",
     "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
     "contested": false,
-    "deltaNote": "5.7 millones en el extranjero (última estimación); 3.7 millones de desplazados internos",
-    "lastUpdated": "2026-12-21",
-    "trend": "down"
+    "deltaNote": "Suma nuestra: 5.7 millones en el extranjero y 3.7 millones dentro del país",
+    "lastUpdated": "2026-12-25",
+    "trend": "down",
+    "sourceUrl": "https://en.interfax.com.ua/news/general/1254811.html"
   },
   {
     "id": "frozen-russian-assets",
     "label": "Activos estatales rusos congelados",
     "value": "~$300B",
     "color": "blue",
-    "source": "G7 / EU (2025)",
+    "source": "The Moscow Times (Sep 10, 2026)",
     "contested": false,
-    "contestNote": "Principalmente en Euroclear, Bélgica (~210 mil millones de euros). El G7 usa los intereses (~3 mil millones de dólares/año) para respaldar un préstamo de 50 mil millones de dólares a Ucrania. La UE mantiene el congelamiento; el Tesoro de EE. UU. emitió una exención petrolera de 30 días en mar de 2026.",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "Principalmente en Euroclear, Bélgica (~210 mil millones de euros). El G7 usa los intereses (~3 mil millones de dólares/año) para respaldar un préstamo de 50 mil millones de dólares a Ucrania. La UE mantiene el congelamiento; el Tesoro de EE. UU. emitió una exención petrolera de 30 días en marzo de 2026.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.themoscowtimes.com/2026/09/10/belgiums-golden-goose-is-keeping-billions-from-ukraine-a93661"
   },
   {
     "id": "war-day-count",
@@ -99,14 +103,13 @@
   {
     "id": "western-aid-total",
     "label": "Ayuda occidental total a Ucrania",
-    "value": "$250B+",
+    "value": "€400 billion",
     "color": "green",
-    "source": "Kiel Institute / US DoD (through early 2026)",
-    "contested": false,
-    "contestNote": "Incluye a EE. UU., la UE, Alemania, Reino Unido, Canadá y otros aliados. El acuerdo de minerales EE. UU.-Ucrania firmado en abr de 2025 cuenta la futura ayuda militar estadounidense como aportes al fondo. La OTAN apunta a 15 mil millones de dólares adicionales en 2026.",
-    "delta": "$61B US Apr 2024",
-    "deltaNote": "Mayor paquete individual de EE. UU.; acuerdo de minerales firmado el 30 de abr de 2025",
+    "source": "PiQ Markets, citing Kiel Ukraine Support Tracker Release 32 (aid allocated to Oct 31, 2026)",
+    "contested": true,
+    "contestNote": "Ayuda militar, financiera y humanitaria asignada, no prometida. Las mayores partes son las de EE. UU. (116 mil millones de euros) y las instituciones de la UE (110 mil millones de euros).",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://piqmarkets.com/infographics/governments-allocated-400-billion-of-aid-to-ukraine-from-2022-to-2026"
   }
 ]

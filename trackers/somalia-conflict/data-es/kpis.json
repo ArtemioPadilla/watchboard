@@ -27,15 +27,14 @@
   {
     "id": "idp-population",
     "label": "Desplazados internos",
-    "value": "~4 million",
+    "value": "3.35 million",
     "color": "amber",
-    "source": "UNHCR / OCHA Mar 2026",
+    "source": "UNHCR estimate as of Oct 31, 2026, via Human Rights Research Center (Dec 15, 2026)",
     "contested": false,
-    "contestNote": "Más de 50,000 nuevos desplazados por la toma de Baidoa por el SNA (finales de marzo de 2026); varias agencias de ayuda suspendieron operaciones en la región de Bay",
-    "delta": "+50,000 from Baidoa clashes",
-    "deltaNote": "La toma de la capital del Estado del Suroeste por el SNA agregó una nueva ola de desplazamiento a la crisis ya existente de sequía y conflicto",
-    "trend": "up",
-    "lastUpdated": "2026-04-01T00:00:00.000Z"
+    "contestNote": "Estimación de ACNUR de personas desplazadas dentro de Somalia. Es anterior a los combates en Baidoa que comenzaron el 6 de diciembre.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.humanrightsresearch.org/post/somalia-s-humanitarian-crisis-deepens-as-children-and-displaced-families-lose-access-to-essential-se"
   },
   {
     "id": "food-insecure",
@@ -48,7 +47,7 @@
     "delta": "Baidoa famine risk lifted Nov 25; 5.3M projected Crisis+ (from 5.4M)",
     "deltaNote": "La FSNAU revisó la proyección del 23 de septiembre: un poco menos de personas en Crisis o peor y se retiró la conclusión de riesgo de hambruna en Baidoa.",
     "trend": "down",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": -0.1,
       "direction": "down",
@@ -70,32 +69,38 @@
   {
     "id": "aussom-troops",
     "label": "Fuerza autorizada de AUSSOM",
-    "value": "~12,626",
+    "value": "11,826",
     "color": "red",
-    "source": "UNSC Resolution 2809 / AU / ChimpReports Jul 1, 2026 / Reuters Sep 18, 2026",
+    "source": "The Defense Post, Dec 24, 2026",
+    "sourceUrl": "https://thedefensepost.com/2026/12/24/un-extends-somalia-mission/",
     "contested": false,
-    "delta": "US grants UN 12-month drawdown window (from Jan 2027) instead of immediate Dec 31, 2026 cutoff",
-    "deltaNote": "EE. UU. dijo en julio de 2026 que dejará de apoyar a la UNSOS, la oficina de la ONU que abastece a la fuerza; en septiembre ofreció un retiro en 12 meses desde enero de 2027. El mandato de AUSSOM vence el 31 de diciembre de 2026.",
+    "delta": "-800 under the new resolution",
+    "deltaNote": "La resolución 2847, adoptada el 23 de diciembre de 2026, mantiene la misión hasta el 31 de diciembre de 2027 y pide entregar o cerrar 21 posiciones.",
+    "deltaDetail": {
+      "value": -800,
+      "direction": "down",
+      "period": "since Dec 2025"
+    },
     "trend": "down",
-    "lastUpdated": "2026-09-24T00:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "us-airstrikes-total",
     "label": "Ataques aéreos de AFRICOM en Somalia (2026 en lo que va del año)",
-    "value": "83+ (Sep 17, 2026)",
+    "value": "107 (through Dec 9)",
     "color": "blue",
-    "source": "AFRICOM PR #36956 / GlobalSecurity.org Sep 18, 2026",
+    "source": "AFRICOM count, via Antiwar.com, Dec 17, 2026",
+    "sourceUrl": "https://news.antiwar.com/2026/12/17/somalia-media-reports-us-special-operations-raid-in-northeastern-somalia/",
     "contested": true,
-    "contestNote": "Ataques confirmados hasta el 17 de septiembre de 2026; el récord de 2025 fue de unos 124-126. El AFRICOM ya no publica sus evaluaciones de daño a civiles.",
-    "delta": "+2 since Sep 11 (81→83+)",
-    "deltaNote": "Dos ataques revelados el 14 y el 18 de septiembre de 2026: el del 14 de septiembre cerca de Saacow, Juba Medio, y el del 17 de septiembre contra un almacén de armas de Al Shabaab en la región de Sanaag, el quinto ataque en Somalia que AFRICOM revela en unas tres semanas y el primero en el norte en este grupo. El ritmo sigue siendo el más alto registrado en Somalia.",
+    "contestNote": "Ataques que el AFRICOM ha reconocido. New America cuenta 113, incluidos los no reconocidos. El AFRICOM ya no divulga evaluaciones de daños a civiles.",
+    "delta": "+24 since Sep 17",
     "deltaDetail": {
-      "value": 2,
+      "value": 24,
       "direction": "up",
-      "period": "since Sep 11"
+      "period": "since Sep 17"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-17T00:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "sna-strength",
@@ -112,19 +117,19 @@
   {
     "id": "piracy-hostages-2026",
     "label": "Rehenes de la piratería (simultáneos, 2026)",
-    "value": "~49 hostages — 3 vessels held",
+    "value": "22 seafarers on 1 vessel",
     "color": "red",
-    "source": "Arab News / Dawan Africa / Marine Insight Sep 25-26, 2026 / IMO",
-    "contested": true,
-    "contestNote": "Suma nuestra de tres barcos: Honour 25 (17 tripulantes), MT Eureka (12) y MT Asana (unos 20). Ni la OMI ni EU NAVFOR han publicado un recuento completo.",
-    "delta": "Sibu 1 (20 crew) rescued by Puntland forces Sep 25; MT Asana (~20 crew) added to count as previously untracked",
-    "deltaNote": "La cifra principal de rehenes baja sobre todo porque se liberó a los 20 tripulantes del Sibu 1; el número de buques retenidos también baja de 4 a 3. La cuenta incluye el MT Asana, capturado en julio.",
+    "source": "IMO, Oct 2, 2026",
+    "sourceUrl": "https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-secretary-general-mourns-seafarers-killed-during-rescue-of-hijacked-ship-.aspx",
+    "contested": false,
+    "contestNote": "Tripulación del petrolero Asana, capturado en julio. Honour 25, Eureka y Seamull fueron liberados a fines de septiembre. Al 21 de diciembre se informaba que el Asana seguía retenido.",
+    "delta": "-27 since Sep 25",
     "deltaDetail": {
-      "value": -20,
+      "value": -27,
       "direction": "down",
-      "period": "since Sep 13"
+      "period": "since Sep 25"
     },
     "trend": "down",
-    "lastUpdated": "2026-09-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   }
 ]

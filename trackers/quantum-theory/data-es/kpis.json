@@ -30,7 +30,7 @@
     "source": "IBM — IBM Condor (2023); Google Willow 105q below-threshold error correction (2024)",
     "contested": false,
     "delta": "IBM Condor holds raw qubit record; Quantinuum Helios leads in gate fidelity (99.921%)",
-    "deltaNote": "IBM Nighthawk (120q) y Fujitsu/RIKEN (256q) se añadieron en 2025. IBM lanzó la disponibilidad general de Nighthawk r2 (120q, 25 veces más rendimiento de circuitos) el 3 de sept. de 2026, e IonQ presentó su plataforma de iones atrapados Superion 256, de 256 cúbits, el 8 de sept. de 2026; ninguna supera el número bruto de cúbits de Condor.",
+    "deltaNote": "IBM Nighthawk (120q) y Fujitsu/RIKEN (256q) se añadieron en 2025. IBM lanzó la disponibilidad general de Nighthawk r2 (120q, 25 veces más rendimiento de circuitos) el 3 de septiembre de 2026, e IonQ presentó su plataforma de iones atrapados Superion 256, de 256 cúbits, el 8 de septiembre de 2026; ninguna supera el número bruto de cúbits de Condor.",
     "trend": "up",
     "lastUpdated": "2026-09-09T00:00:00Z"
   },
@@ -42,7 +42,7 @@
     "source": "IonQ — Electronic Qubit Control (EQC), October 2025",
     "contested": false,
     "delta": "IonQ sets 'four nines' record (Oct 2025)",
-    "deltaNote": "Supera a Oxford Ionics con 99.97% (2024); Quantinuum Helios con 99.921% (nov. de 2025)",
+    "deltaNote": "Supera a Oxford Ionics con 99.97% (2024); Quantinuum Helios con 99.921% (noviembre de 2025)",
     "trend": "up",
     "lastUpdated": "2026-04-19T12:14:00Z",
     "sourceUrl": "https://www.ionq.com/news/ionq-achieves-landmark-result-setting-new-world-record-in-quantum-computing"
@@ -52,11 +52,12 @@
     "label": "Supremacía cuántica reivindicada",
     "value": "Oct 23, 2019",
     "color": "blue",
-    "source": "Google AI / Nature — Sycamore 53-qubit processor",
+    "source": "Nature News, via Scientific American, Oct 23, 2019",
     "contested": true,
     "contestNote": "IBM disputó la afirmación y argumentó que una simulación clásica era posible con suficiente espacio en disco",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.scientificamerican.com/article/google-publishes-landmark-quantum-supremacy-claim/"
   },
   {
     "id": "countries-quantum-programs",
@@ -70,16 +71,15 @@
   },
   {
     "id": "quantum-computing-market",
-    "label": "Mercado cuántico global (2025)",
-    "value": "~$1.8B",
+    "label": "Mercado mundial de cómputo cuántico (2025)",
+    "value": "$1.4B",
     "color": "green",
-    "source": "Network World — Top Quantum Breakthroughs 2025; CAGR ~32.7%, projected $5.3B by 2029",
+    "source": "QED-C State of the Global Quantum Industry 2026, via PostQuantum",
     "contested": false,
-    "trend": "up",
-    "delta": "+20% YoY (2024→2025)",
-    "deltaNote": "Se proyecta que llegue a 5,300 millones de dólares en 2029 con una TCAC de 32.7%. IonQ registró ingresos récord en el 2T de 2026 de 80.1 millones de dólares (+287% interanual) y cerró su adquisición de SkyWater por 1,800 millones (5 de ago. de 2026); Quantinuum, HRL/IBM y Northwestern lograron avances en tolerancia a fallos y redes en julio de 2026. El impulso comercial se aceleró aún más en ago.–sept. de 2026: Quantinuum se asoció con Oracle para llevar Helios a OCI (12 de ago.), Cornell facilitó la fabricación de cúbits superconductores (18 de ago.), IBM lanzó Nighthawk r2 (3 de sept.), y PsiQuantum (premio de 100 millones de la Ley CHIPS) e IonQ (lanzamiento de Superion 256) lograron hitos importantes el 8 de sept.",
-    "lastUpdated": "2026-09-09T00:00:00Z",
-    "static": true
+    "deltaNote": "Toda la tecnología cuántica en conjunto valía 1.9 mil millones de dólares en 2025, según el mismo informe. IonQ registró ingresos récord de 80.1 millones de dólares en el T2 de 2026 (+287% interanual) y cerró la compra de SkyWater por 1.8 mil millones de dólares (5 de agosto de 2026); Quantinuum, HRL/IBM y Northwestern lograron avances en tolerancia a fallos y redes en julio de 2026.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://postquantum.com/industry-news/qed-c-quantum-industry-2026-report/"
   },
   {
     "id": "quantum-interpretations",

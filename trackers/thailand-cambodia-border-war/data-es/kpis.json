@@ -2,13 +2,14 @@
   {
     "id": "kpi-total-killed",
     "label": "Total estimado de muertos",
-    "value": "140+",
+    "value": "149+",
     "color": "red",
-    "source": "Aggregated independent media/WHO estimates",
+    "source": "Reuters via Arab News, Feb 13, 2026",
     "contested": true,
-    "contestNote": "Los conteos de los gobiernos de Tailandia y Camboya difieren; las estimaciones independientes combinan las fases de julio (más de 43) y diciembre (más de 101).",
+    "contestNote": "Al menos 149 personas muertas en los enfrentamientos fronterizos, según el conteo de Reuters en febrero de 2026. Los recuentos de los gobiernos tailandés y camboyano difieren, y Camboya no ha publicado sus muertes militares de diciembre de 2025.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.arabnews.com/node/2632900/world"
   },
   {
     "id": "kpi-peak-displaced",
@@ -27,18 +28,15 @@
   },
   {
     "id": "kpi-still-displaced",
-    "label": "Aún sin poder regresar (julio de 2026)",
-    "value": "20,923",
+    "label": "Aún no pueden regresar (sep 2026)",
+    "value": "18,625",
     "color": "amber",
-    "source": "World Vision International Situation Report #25",
+    "source": "Cambodia's Interior Ministry via Cambodianess, Sep 22, 2026",
     "contested": false,
-    "deltaDetail": {
-      "value": -388077,
-      "direction": "down",
-      "period": "since Jan 1, 2026"
-    },
+    "contestNote": "Camboyanos que, según dijo el Ministerio del Interior el 21 de septiembre de 2026, no podían volver a casa por las fuerzas tailandesas, algo que Tailandia rebate. World Vision había contado 20,923 en julio, y CamboJA News situó la cifra en unos 20,000 el 24 de diciembre de 2026.",
     "trend": "down",
-    "lastUpdated": "2026-09-19T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cambodianess.com/index.php/article/more-than-6000-children-displaced-despite-ceasefire"
   },
   {
     "id": "kpi-ceasefire-day-count",
@@ -59,11 +57,12 @@
     "label": "Niños camboyanos desplazados que no pueden regresar",
     "value": "6,066",
     "color": "amber",
-    "source": "Cambodia Ministry of Information",
+    "source": "Cambodia's Interior Ministry via Cambodianess, Sep 22, 2026",
     "contested": false,
-    "contestNote": "Subconjunto de los ~20,000 civiles que Camboya dice que siguen sin poder entrar a aldeas ocupadas; Tailandia rechaza la caracterización de ocupación.",
+    "contestNote": "Parte de las 18,625 personas que, según dijo Camboya el 21 de septiembre de 2026, no podían volver a casa. Tailandia rebate que ocupe sus aldeas.",
     "trend": "stable",
-    "lastUpdated": "2026-09-09T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cambodianess.com/index.php/article/more-than-6000-children-displaced-despite-ceasefire"
   },
   {
     "id": "kpi-fence-length-planned",
@@ -97,15 +96,16 @@
   },
   {
     "id": "kpi-us-tariff-rate",
-    "label": "Arancel de EE. UU.",
-    "value": "19%",
-    "color": "green",
-    "source": "US Trade Representative",
+    "label": "Arancel de EE. UU. a bienes tailandeses / camboyanos",
+    "value": "12.5% / 10%",
+    "color": "amber",
+    "source": "The Nation (Thailand), Jul 24, 2026",
     "contested": false,
-    "delta": "Down from 36% threatened",
-    "deltaNote": "Reducido tras mantenerse el cese al fuego del 28 de julio de 2025",
+    "delta": "Down from 19% for both countries in 2025",
+    "deltaNote": "La Corte Suprema de EE. UU. anuló los aranceles anteriores en febrero de 2026, y estas tasas comenzaron el 24 de julio de 2026. Desde entonces, Washington ha propuesto un tope de 18% para ambos países, con una audiencia el 25 de enero de 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.nationthailand.com/business/40068980"
   },
   {
     "id": "kpi-conflict-day-count",

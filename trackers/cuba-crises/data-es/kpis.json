@@ -2,13 +2,17 @@
   {
     "id": "years-of-us-embargo",
     "label": "Años de embargo de EE. UU.",
-    "value": "63+",
+    "value": "64",
     "color": "red",
     "source": "US State Dept / Federal Register",
     "contested": false,
     "delta": "Since Feb 3, 1962",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "dayCounter": {
+      "from": "1962-02-03",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "embargo-cost-to-cuba",
@@ -34,26 +38,30 @@
   {
     "id": "political-prisoners-2021-protests",
     "label": "Presos políticos (posteriores a julio de 2021)",
-    "value": "1,339",
+    "value": "1,360",
     "color": "red",
-    "source": "Prisoners Defenders — Aug 31, 2026",
+    "source": "Prisoners Defenders via Voz — Nov 30, 2026 report (Dec 9, 2026)",
     "contested": true,
-    "contestNote": "Cuba niega la condición de presos políticos y los llama delincuentes. Nuevo total récord, con 155 mujeres (récord) y 38 menores (14 aún detenidos); la cifra proviene ahora de Prisoners Defenders y no de Cubalex.",
+    "contestNote": "Cuba niega que sean presos políticos y los llama delincuentes. Nuevo total récord, que incluye a 167 mujeres y 44 menores; la cifra proviene de Prisoners Defenders.",
     "trend": "up",
-    "delta": "Up from 1,306 in June 2026; 19 new cases added in August, 281 over the prior 12 months",
-    "deltaDetail": { "value": 33, "direction": "up", "period": "since Jun 30, 2026" },
-    "lastUpdated": "2026-09-10T00:00:00Z"
+    "delta": "Up from 1,339 at end of August 2026 (1,353 end of October); 30 new cases added in November",
+    "deltaDetail": { "value": 21, "direction": "up", "period": "since Aug 31, 2026" },
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://voz.us/en/world/261209/1001245/cuba-sets-a-new-record-of-1-360-political-prisoners-and-persecutes-those-who-distribute-fo.html"
   },
   {
     "id": "infant-mortality-rate-2026",
     "label": "Tasa de mortalidad infantil",
-    "value": "9.9 per 1,000 births",
+    "value": "9.9",
     "color": "red",
-    "source": "UN OHCHR / Associated Press — Jun 2026",
-    "contested": false,
+    "source": "OHCHR; UN High Commissioner for Human Rights Volker Türk (Jun 8, 2026)",
+    "contested": true,
     "trend": "up",
-    "delta": "Roughly doubled since the US oil blockade began in Jan 2026",
-    "lastUpdated": "2026-06-15T00:00:00Z"
+    "delta": "Nearly doubled since early 2026",
+    "lastUpdated": "2026-07-16T19:40:00Z",
+    "deltaNote": "La supervivencia al cáncer infantil también cayó de ~85% a ~65% porque los hospitales perdieron acceso a medicamentos y equipo importados, según la OACNUDH.",
+    "contestNote": "La ONU atribuye directamente a las restricciones de combustible y las sanciones extraterritoriales de EE. UU. la casi duplicación de la mortalidad infantil; el gobierno de EE. UU. rechaza el planteamiento causal de su política de sanciones.",
+    "sourceUrl": "https://news.un.org/en/story/2026/06/1167671"
   },
   {
     "id": "nationwide-blackouts-2026",
@@ -62,7 +70,7 @@
     "color": "red",
     "source": "Cuba Electric Union (UNE) / Associated Press / UPI",
     "contested": true,
-    "contestNote": "Los conteos de las agencias divergen — la mayoría de los reportes oficiales y en inglés sitúan el colapso del 18 de sep como el 8.º de 2026; algunos medios en español lo cuentan como el 7.º",
+    "contestNote": "Los conteos de las agencias divergen — la mayoría de los reportes oficiales y en inglés sitúan el colapso del 18 de septiembre como el 8.º de 2026; algunos medios en español lo cuentan como el 7.º",
     "trend": "up",
     "delta": "8th collapse hit Sep 18, 2026; transmission-line failure cut power to 9M+ people nationwide",
     "deltaDetail": { "value": 2, "direction": "up", "period": "since Aug 3, 2026" },
@@ -73,13 +81,14 @@
     "label": "Acciones represivas documentadas (1S 2026)",
     "value": "1,949",
     "color": "red",
-    "source": "Cuban Observatory of Human Rights (OCDH) — Jul 15, 2026",
+    "source": "OCDH, via Diario Las Américas (H1 2026)",
     "contested": true,
     "contestNote": "El gobierno cubano cuestiona la caracterización del OCDH; el OCDH tiene sede en Madrid y Cuba niega sus conclusiones",
     "trend": "up",
     "delta": "Includes 257 arbitrary detentions, 488 unlawful home confinements; 299 actions in June alone",
     "lastUpdated": "2026-07-15T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.diariolasamericas.com/america-latina/regimen-cuba-arremete-casi-2000-acciones-represivas-al-pueblo-el-primer-semestre-2026-n5398419"
   },
   {
     "id": "international-hotel-chains-2026",
@@ -94,52 +103,59 @@
   },
   {
     "id": "gdp-decline-special-period",
-    "label": "Caída del PIB — Período Especial (1990–93)",
+    "label": "Caída del PIB, Periodo Especial (1989–93)",
     "value": "-35%",
     "color": "red",
-    "source": "ECLAC / Cuban ONEI Statistics",
+    "source": "PBS NewsHour (1989–1993)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/politics/latin_america-july-dec01-life-in-cuba_07-02"
   },
   {
     "id": "soviet-subsidies-annual",
     "label": "Pico de subsidios soviéticos anuales",
     "value": "$5B/yr",
     "color": "amber",
-    "source": "Wilson Center / RAND estimates (1980s)",
+    "source": "DemocracyWeb, Cuba country study",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true,
+    "sourceUrl": "https://www.democracyweb.org/study-guide/economic-freedom/cuba"
   },
   {
     "id": "bay-of-pigs-prisoners",
     "label": "Prisioneros de Bahía de Cochinos rescatados mediante rescate",
     "value": "1,113",
     "color": "blue",
-    "source": "State Department Archives (1962)",
+    "source": "CIA, “The Negotiator” (1962)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true,
+    "sourceUrl": "https://www.cia.gov/stories/story/the-negotiator"
   },
   {
     "id": "missile-crisis-days",
     "label": "Duración de la Crisis de los Misiles de Cuba",
     "value": "13 days",
     "color": "red",
-    "source": "Kennedy Library / National Security Archive",
+    "source": "Miller Center, University of Virginia",
     "contested": false,
     "delta": "Oct 16–28, 1962",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://millercenter.org/the-presidency/educational-resources/jfk-and-cuban-missile-crisis"
   },
   {
     "id": "mariel-boatlift-emigrants",
     "label": "Emigrantes del éxodo del Mariel (1980)",
     "value": "125,000",
     "color": "amber",
-    "source": "INS / State Department Records",
+    "source": "U.S. National Archives (1980)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://text-message.blogs.archives.gov/2021/08/03/the-causes-and-effects-of-the-mariel-boatlift"
   },
   {
     "id": "cuban-doctors-abroad",

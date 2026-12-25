@@ -1,192 +1,198 @@
 [
   {
     "id": "us-gdp-q1-2026-advance",
-    "label": "PIB de EE. UU. T3 2026 (segunda estimación)",
+    "label": "Crecimiento del PIB de EE. UU. (último trimestre, anualizado)",
     "value": "+4.3%",
     "color": "green",
     "source": "BEA GDP Second Estimate, Q3 2026 (released November 25, 2026)",
     "contested": false,
     "delta": "+0.9pp vs advance estimate (+3.4%)",
-    "deltaNote": "25 NOV: la segunda estimación del T3 se revisó al alza a +4.3% anualizado desde +3.4% en el avance, por inversión (software) y gasto en bienes; T2 +2.2%. Tercera estimación prevista el 23 de dic.",
+    "deltaNote": "25 NOV: la segunda estimación del T3 se revisó al alza a +4.3% anualizado, desde +3.4% de la estimación inicial, por la inversión (software) y el gasto en bienes; T2 +2.2%. La tercera estimación, del 23 de diciembre, dejó el crecimiento en +4.3% (CNBC).",
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.9,
       "direction": "up",
       "period": "since advance estimate"
-    }
+    },
+    "sourceUrl": "https://www.bea.gov/data/gdp/gross-domestic-product"
   },
   {
     "id": "us-gdp-q4-2025",
     "label": "PIB de EE. UU. 4T 2025",
-    "value": "+0.7%",
+    "value": "+0.5%",
     "color": "amber",
-    "source": "BEA, Mar 13 2026",
+    "source": "BEA, Apr 30, 2026",
     "contested": false,
-    "delta": "-3.7pp",
+    "delta": "-3.9pp",
     "deltaNote": "frente al 3T 2025 (+4.4%); el adelanto del 1T 2026 muestra ahora un rebote a +2.0% (30 abr 2026)",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "deltaDetail": {
+      "value": -3.9,
+      "direction": "down",
+      "period": "vs Q3 2025"
+    },
+    "sourceUrl": "https://www.bea.gov/news/2026/gdp-advance-estimate-1st-quarter-2026"
   },
   {
     "id": "global-gdp-2026-forecast",
     "label": "Pronóstico del PIB mundial 2026",
     "value": "3.1%",
     "color": "red",
-    "source": "IMF WEO April 2026 (released Apr 14, 2026)",
+    "source": "IMF World Economic Outlook, October 2026",
     "contested": true,
-    "contestNote": "Escenario de referencia 3.1%; escenario adverso (continuación de la guerra) 2.5%; escenario severo 2.0%. Inflación general de 4.4% a nivel global. La región de Medio Oriente y Asia Central se recortó 2 pp a 1.9%.",
+    "contestNote": "El FMI proyecta un crecimiento de 3.4% en 2027 y una inflación general mundial de 4.7% en 2026.",
     "delta": "-0.2pp",
-    "deltaNote": "Desde la base de 3.3% de ene 2026; los escenarios adverso/severo, de -0.8 pp a -1.3 pp frente a la base",
+    "deltaNote": "Desde el pronóstico de 3.3% de enero de 2026",
     "trend": "down",
-    "lastUpdated": "2026-04-18T12:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026"
   },
   {
     "id": "us-unemployment",
     "label": "Tasa de desempleo de EE. UU.",
-    "value": "4.1% (October 2026)",
+    "value": "4.0%",
     "color": "amber",
-    "source": "BLS October 2026 Employment Situation (released Nov 6, 2026)",
+    "source": "BLS via Fox Business, Nov 2026",
     "contested": false,
-    "delta": "Payrolls +165K vs ~70K expected",
-    "deltaNote": "6 NOV: nóminas no agrícolas de octubre +165,000, muy por encima del consenso; septiembre revisado a +60,000; salarios +0.4% mensual. Refuerza las expectativas de un alza de la Fed en diciembre.",
-    "trend": "up",
-    "lastUpdated": "2026-11-06T13:30:00Z"
+    "delta": "-6,000 payrolls in November",
+    "deltaNote": "Las nóminas de noviembre cayeron 6,000 frente a unos 90,000 esperados; septiembre y octubre se revisaron a la baja en 78,000 combinados; el salario promedio por hora subió 3% interanual",
+    "trend": "down",
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {
+      "value": -0.1,
+      "direction": "down",
+      "period": "vs Oct 2026"
+    },
+    "sourceUrl": "https://foxbusiness.com/economy/us-jobs-report-november-2026"
   },
   {
     "id": "us-core-pce",
-    "label": "Inflación PCE de EE. UU. (agosto 2026)",
-    "value": "3.1% Core / 3.6% Headline (Sept y/y)",
+    "label": "Inflación PCE de EE. UU. (noviembre de 2026, anual)",
+    "value": "3.8% (core 3.4%)",
     "color": "amber",
-    "source": "BEA Personal Income and Outlays, September 2026 (Oct 29, 2026)",
+    "source": "CNBC, Dec 23 2026 (BEA November PCE; headline 3.7% expected)",
     "contested": false,
-    "delta": "Core -0.3pp vs July (3.3%); headline -0.3pp vs July (3.7%); both below consensus",
-    "deltaNote": "AGO 2026 (30 sep): general 3.4% interanual (+0.3% mensual), subyacente 3.0% interanual (+0.2% mensual), ambos por debajo del consenso de 3.7%/3.3%. Las probabilidades de alza en octubre bajaron a ~35%. Antes: julio general 3.7%, subyacente 3.3%. JULIO 2026 (publicado el 26 ago): PCE general 3.7% interanual (+0.2% mensual), 0.1 pp por encima del consenso de Dow Jones. PCE subyacente 3.3% interanual (+0.2% mensual), igual al consenso y sin cambios frente al 3.3% de junio (baja desde el máximo del ciclo de 3.4% de mayo). Ingreso personal +0.4% mensual; gasto +0.2% mensual; tasa de ahorro 3.0%. Warsh citó estas lecturas exactas de 3.7%/4.1% (12 meses/6 meses) en su discurso central de Jackson Hole del 28 de ago como prueba de que las \"tendencias subyacentes [no] han mejorado de forma significativa\", y señaló que 54% de la canasta de consumo sigue subiendo más de 3% — una justificación clave del giro restrictivo que elevó a 57% las probabilidades de alza en septiembre.",
-    "trend": "down",
-    "lastUpdated": "2026-10-29T12:30:00Z",
+    "delta": "Core +0.1pp vs October (3.3%); headline -0.1pp vs October (3.9%, revised)",
+    "deltaNote": "Lecturas anteriores: 3.7% en julio (subyacente 3.3%) y 3.4% en agosto (subyacente 3.0%).",
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.1,
       "direction": "up",
       "period": "since previous reading"
-    }
+    },
+    "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
   },
   {
     "id": "fed-funds-rate",
     "label": "Tasa de fondos federales",
     "value": "4.00–4.25%",
     "color": "blue",
-    "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
+    "source": "Federal Reserve target range (BIS policy-rate series), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"}
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {
+      "value": 0.25,
+      "direction": "up",
+      "period": "since Dec 10, 2026"
+    },
+    "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
   },
   {
     "id": "ecb-deposit-rate",
     "label": "Tasa de la facilidad de depósito del BCE",
     "value": "2.75%",
     "color": "blue",
-    "source": "ECB deposit facility rate (ECB Data Portal), 2026-12-23",
+    "source": "ECB deposit facility rate (ECB Data Portal), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"}
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {
+      "value": 0.25,
+      "direction": "up",
+      "period": "since Dec 23, 2026"
+    },
+    "sourceUrl": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV"
   },
   {
     "id": "us-10y-treasury-yield",
-    "label": "Rendimiento del Tesoro de EE. UU. a 10 / 30 años",
-    "value": "5.01% (10Y, Dec 22)",
+    "label": "Rendimiento del bono del Tesoro de EE. UU. a 10 años",
+    "value": "5.04%",
     "color": "red",
-    "source": "Korea Times, Dec 22 2026 (10Y 5.01% vs 4.98% Dec 19)",
+    "source": "U.S. Department of the Treasury, 2026-12-24",
     "contested": false,
-    "delta": "+3bp vs Dec 19 close (4.98%)",
-    "deltaDetail": {
-      "value": 0.03,
-      "direction": "up",
-      "period": "since Dec 19"
-    },
-    "deltaNote": "ARCO 4-10 SEP: el sólido informe de empleo del 4 de sep llevó el bono a 10 años de vuelta a 4.79%, cerca de su máximo del ciclo del 2 de sep, mientras las probabilidades de alza de CME subían a ~58%. Los rendimientos siguieron subiendo en la nueva semana: una cuarta sesión seguida a la baja para las bolsas el 9 de sep coincidió con el bono a 10 años tocando su nivel más alto desde 2023, incluso después de que el secretario del Tesoro, Bessent, presentara un plan de recompra de bonos de 6 mil millones de dólares para apoyar la liquidez. El movimiento culminó el 10 de sep, cuando el IPP de agosto mostró una inflación mayorista que se acelera a 5.4% interanual (energía +4.2%, diésel +24.1%) por el choque petrolero del conflicto del Golfo — el mismo día en que el Brent superó los 105-107 dólares/barril (el más alto en ~4 meses) y el diésel llegó a un récord de 5.94 dólares/galón —, lo que llevó el bono a 10 años a cerca de 4.97%, su nivel más firme desde octubre de 2023. El IPC del 11 de sep (subyacente 0.3% mensual, alto) elevó las probabilidades de alza de la Fed a ~87%, aunque los rendimientos se moderaron algo al retroceder el petróleo y subir las bolsas. El máximo del bono a 30 años del 17 de ago, de 5.31-5.32% (el más alto desde junio de 2007), sigue siendo el máximo del ciclo para ese plazo. 14-16 SEP: las conversaciones de Salalah sobre Ormuz, pospuestas el lunes, llevaron el bono a 10 años a ~5.00% intradía (14 sep); una tercera sesión a la baja de las bolsas el 15 de sep tocó 5.02% intradía, superando el pico de 2023 hasta el nivel más alto desde julio de 2007, antes de que el propio alza de la Fed del 16 de sep hiciera bajar el bono a 10 años de nuevo de 5%, a ~4.95% al cierre. 17-18 SEP: el bono a 10 años bajó otros ~5 pb a ~4.94-4.96% el 17 de sep al retroceder el petróleo y subir las bolsas, cortando una racha de ocho sesiones al alza — solo para revertir el 18 de sep después de que la Guardia Revolucionaria de Irán atacara el petrolero Trend, con bandera de Togo, en el estrecho de Ormuz y advirtiera que los buques no autorizados enfrentan \"destrucción\", lo que empujó el rendimiento de nuevo hacia 5% mientras los operadores subían sus apuestas por otra alza de la Fed en octubre. La preocupación por la deuda nacional (cerca de 40 billones), la inflación persistente por encima de la meta y el conflicto no resuelto entre EE. UU. e Irán en el Golfo siguen siendo el piso estructural de los rendimientos de largo plazo.",
-    "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "delta": "+0.01 pp since Dec 23, +0.13 pp in 30 days, -0.13 pp in 90 days",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
   },
   {
     "id": "us-consumer-confidence",
-    "label": "Confianza del consumidor de EE. UU. (índice CB)",
-    "value": "93.1 (May 2026)",
+    "label": "Confianza del consumidor en EE. UU. (Conference Board)",
+    "value": "92.2",
     "color": "red",
-    "source": "Conference Board, May 2026 (released May 26, 2026)",
+    "source": "Conference Board (Dec 22, 2026)",
     "contested": false,
-    "delta": "+0.3 from Apr 2026 revised (beat 91.9 forecast; first monthly decline vs revised level)",
-    "deltaNote": "Mayo 2026: CB 93.1 (superó el pronóstico de ~91.9; publicado el 26 de mayo) — Índice de Situación Actual 121.2 (baja 3.2 pts); Índice de Expectativas 74.4 (16.º mes consecutivo por debajo del umbral de advertencia de recesión de 80). Dos tercios de los consumidores recortan gastos por la inflación (la mayor proporción fuera de una recesión oficial). Michigan final de mayo 44.8 (mínimo histórico en más de 70 años de la encuesta).",
-    "trend": "up",
-    "lastUpdated": "2026-05-26T15:00:00Z"
+    "trend": "down",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://stockanalysis.com/news/conference-board-consumer-confidence-december-2026/",
+    "deltaDetail": {
+      "value": -10.2,
+      "direction": "down",
+      "period": "since Nov 2026"
+    }
   },
   {
     "id": "michigan-consumer-sentiment",
-    "label": "Sentimiento del consumidor de Michigan (final de agosto 2026)",
-    "value": "51.7",
+    "label": "Ánimo del consumidor en EE. UU. (Universidad de Míchigan)",
+    "value": "56.4",
     "color": "red",
-    "source": "University of Michigan, August 28 2026 (Final Release)",
+    "source": "University of Michigan, final December (Dec 18, 2026)",
     "contested": false,
-    "delta": "+0.7 vs preliminary (51.0); still -6.3% vs July final (55.2)",
-    "deltaNote": "FINAL DE AGO 2026 (publicado el 28 ago): 51.7, revisado al alza desde el 51.0 preliminar pero aún 6.3% por debajo del final de julio de 55.2 y cerca de 11% por debajo de hace un año. Condiciones Económicas Actuales cayeron 5.3% a 51.9; Expectativas del Consumidor cayeron 7.0% a 51.5. Las expectativas de inflación a un año bajaron a 4.0% (desde 4.2% preliminar); las de largo plazo se mantuvieron en 3.3% por tercer mes seguido. El sentimiento cayó en todos los grupos políticos, con mayor fuerza entre republicanos, consumidores mayores y hogares de ingresos bajos y medios. Aún muy por encima del mínimo histórico de 44.8 de mayo de 2026, pero la lectura — junto con la mayor caída de ventas minoristas de julio en más de un año — subraya la grieta en la narrativa del \"consumidor resiliente\" que el discurso restrictivo de Warsh en Jackson Hole ese mismo día no ayudó a aliviar.",
-    "trend": "down",
-    "lastUpdated": "2026-08-28T14:00:00Z"
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/",
+    "deltaDetail": {
+      "value": 4.9,
+      "direction": "up",
+      "period": "since Nov 2026"
+    }
   },
   {
     "id": "vix-fear-gauge",
-    "label": "S&P 500 / indicador de riesgo de mercado",
-    "value": "S&P 500 at 7,630.34 (Sept 14 close)",
+    "label": "Índice S&P 500",
+    "value": "7,430.93",
     "color": "amber",
-    "source": "AP / Yahoo Finance / CNBC / TheStreet / Federal Reserve; July 23 \u2013 September 14, 2026",
+    "source": "AP via The Korea Times (Dec 24, 2026 close)",
     "contested": false,
-    "delta": "-42.46 vs Sept 11 close (7,672.80 \u2192 7,630.34), -0.55%, as the Oman Hormuz talks collapsed and oil/yields resumed their climb into FOMC week",
-    "deltaDetail": {
-      "value": -42.46,
-      "direction": "down",
-      "period": "since Sept 11"
-    },
-    "deltaNote": "ARCO 4-11 SEP: el sólido informe de empleo del 4 de sep dejó al S&P 500 en 7,718.60, a ~1% de su máximo histórico. Desde allí, un alza sincronizada del petróleo (Brent hacia 105-107 el 10 de sep, el más alto en ~4 meses) y de los rendimientos del Tesoro (bono a 10 años a un nuevo máximo del ciclo de ~4.97%) provocó una caída de cuatro sesiones hasta el 10 de sep, cuando el S&P cerró en torno a 7,592 (Dow ~52,064, Nasdaq ~26,082), con bajas de cerca de 0.6% cada uno en el día. El IPP de agosto (10 sep, +5.4% interanual) agravó la presión. El 11 de sep revirtió con fuerza la caída: el IPC general de agosto (3.4% interanual, 0.4% mensual) coincidió con el consenso aunque el subyacente salió alto y, junto con el retroceso del petróleo desde su máximo del 10 de sep, las bolsas subieron con fuerza: Dow +1.03% a 52,602.74, S&P 500 +1.07% a 7,672.80, Nasdaq +1.23% a 26,403.77. El efecto neto: las probabilidades de alza de la Fed de CME para el 15-16 de sep se dispararon a ~87%, pero las bolsas leyeron la semana como una que resolvía la incertidumbre y no que la aumentaba, y cerraron prácticamente sin cambios en la semana pese a la volatilidad. 14 SEP (REAPERTURA DEL LUNES): las conversaciones de Salalah para establecer un corredor marítimo temporal por Ormuz fueron pospuestas a petición de Arabia Saudita tras un fin de semana de nuevos ataques hutíes contra territorio saudí y la toma del puerto yemení de Mokha, en el mar Rojo. El petróleo saltó más de 3% en la apertura y el rendimiento del bono del Tesoro a 10 años tocó un máximo intradía cercano a 5.00%, el más alto desde octubre de 2023. Las tecnológicas enfrentaron presión adicional después de que un ensayo de fin de semana del director ejecutivo de Anthropic, Dario Amodei, que insta a los laboratorios de IA a frenar el desarrollo de modelos, reavivara los nervios por la seguridad de la IA. Las bolsas cerraron solo moderadamente a la baja — Dow 52,467.90 (-0.20%), S&P 500 7,630.34 (-0.35%), Nasdaq 26,251.76 (-0.31%) — con probabilidades de alza de CME para la decisión del FOMC del miércoles cerca de 83-87%.",
-    "trend": "down",
-    "lastUpdated": "2026-09-14T19:15:00Z"
-  },
-  {
-    "id": "us-effective-tariff-rate",
-    "label": "Tasa arancelaria efectiva promedio de EE. UU.",
-    "value": "Canada's $27.6B retaliatory tariffs (15-50%) in effect since Sept 8",
-    "color": "red",
-    "source": "USTR / Canada Department of Finance / CNBC / Global Trade Alert; July 24 - September 8, 2026",
-    "contested": true,
-    "contestNote": "Los contraaranceles de Canadá sobre unos 27.6 mil millones de dólares de bienes de EE. UU. entraron en vigor a las 12:01 a. m. del 8 de sep, escalonados en 15%/25%/50% según el producto (acero, aluminio, muebles y ropa al 50%; lácteos, mariscos y electrodomésticos al 25%; otros bienes industriales al 15%), en gran medida iguales a la tasa correspondiente de la Sección 338 de EE. UU. Esto confirma que el anuncio del 25 de ago ya está vigente y no solo amenazado. Los aranceles de la Sección 338 en sí (50% sobre ~20 mil millones de dólares de automóviles, alcohol y lácteos canadienses) están en vigor desde el 22 de ago, tras colapsar las conversaciones comerciales EE. UU.-Canadá. La amenaza de Trump del 24 de ago de aranceles adicionales de 50% a automóviles, autopartes y acero canadienses desde el 1 de ene de 2027 sigue pendiente. Por separado, la transición de la Sección 122/Sección 301 (60 economías, 10-12.5%) resuelta el 24 de jul sigue vigente; los bienes que califican para el T-MEC siguen exentos de la Sección 301.",
-    "delta": "Announced tariffs (Aug 25) became operative Sept 8 \u2014 status moved from threat to enforced two-way trade barrier",
-    "deltaNote": "8 SEP: los aranceles de represalia de Canadá entraron en vigor tal como se anunciaron el 25 de ago, sin un acuerdo de último minuto. Los bienes ya en tránsito el 8 de sep están exentos.",
+    "delta": "+52.49 points on Dec 24",
     "trend": "up",
-    "lastUpdated": "2026-09-08T04:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {
+      "value": 52.49,
+      "direction": "up",
+      "period": "24h"
+    },
+    "sourceUrl": "https://www.koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week"
   },
   {
     "id": "china-gdp-2025",
-    "label": "PIB de China 2T 2026 (real); datos comerciales de agosto mixtos (8 sep)",
-    "value": "4.3% (Q2 2026)",
+    "label": "Crecimiento del PIB de China (3.er trimestre de 2026, anual)",
+    "value": "+4.5%",
     "color": "red",
-    "source": "China NBS (Jul 14 / Aug 17 / Sept 8, 2026) / IMF WEO Jul 2026 / Reuters / CNBC",
+    "source": "National Bureau of Statistics of China (Oct 21, 2026)",
     "contested": true,
-    "contestNote": "El 2T de 2026 quedó por debajo de lo previsto (4.3% frente a 4.5% esperado), desde 5.0% en el 1T — el ritmo más lento en unos 3.5 años. Los datos de actividad de julio (17 ago) extendieron la desaceleración: producción industrial +4.5% interanual (por debajo de lo previsto); ventas minoristas +0.6% (por debajo de lo previsto); inversión en activos fijos de ene-jul -6.7%. Los datos comerciales de agosto (8 sep) son una señal mixta para el debate sobre la recuperación: las exportaciones saltaron 25% interanual a 401.44 mil millones de dólares (automóviles +43%, semiconductores +129.8%) por la demanda global impulsada por la IA, lo que llevó el superávit comercial a un récord de 119.09 mil millones de dólares, pero las importaciones subieron solo 28.2% interanual frente a un pronóstico de ~30% — prueba de que la demanda interna sigue débil aun cuando las exportaciones cargan con el peso. La promesa del Politburó de Pekín de fines de julio de un \"estímulo focalizado\" aún no se ha traducido en nuevas medidas importantes.",
-    "delta": "-0.7pp vs Q1 2026 GDP; August trade surplus widened to a record $119.09B (from $112.5B in July) on export strength, but import growth missed forecast",
-    "deltaNote": "1T 2026: 5.0% (exportaciones adelantadas). 2T 2026: 4.3% — la destrucción de demanda por la guerra con Irán y el lastre del sector inmobiliario se materializan como se esperaba. El fallo generalizado de la actividad de julio (17 ago) reforzó el argumento de una desaceleración estructural. Los datos comerciales del 8 de sep muestran que las exportaciones siguen siendo el principal motor del crecimiento (redirigidas cada vez más al Sudeste Asiático, América Latina y África para compensar los aranceles de EE. UU.), mientras que el fallo en importaciones confirma que la demanda de los hogares no se ha recuperado, lo que mantiene la presión sobre Pekín para un mayor apoyo fiscal en el 2S.",
-    "trend": "down",
-    "lastUpdated": "2026-09-08T03:00:00Z"
-  },
-  {
-    "id": "global-policy-uncertainty",
-    "label": "Incertidumbre de políticas globales / riesgo de recesión",
-    "value": "Oman-hosted Hormuz talks collapsed (Sept 14); oil above $108",
-    "color": "red",
-    "source": "Federal Reserve / BLS / CME FedWatch / China NBS / Canada Dept. of Finance / UKMTO / Oman MOFA / Al Jazeera; July 17 \u2013 September 14, 2026",
-    "contested": false,
-    "delta": "SEPT 14 ARC: The Salalah meeting meant to set up a temporary Hormuz shipping corridor was postponed at Saudi Arabia's request after fresh Houthi attacks and the seizure of Yemen's Red Sea port of Mokha; oil jumped over 3% and the 10Y touched ~5.00% intraday, its highest since October 2023, two days before the Sept 15-16 FOMC, where hike odds remain ~83-87%.",
-    "deltaNote": "INSTANTÁNEA DEL RIESGO DE RECESIÓN, 13 SEP: los tres canales de riesgo de la semana (comercio, inflación/Fed, petróleo/rendimientos — véase la instantánea del 11 de sep) llegaron al fin de semana en gran medida sin resolver. DIPLOMACIA FRENTE A VIOLENCIA: la cumbre de los BRICS en Nueva Delhi produjo el contacto de más alto nivel entre EAU e Irán desde la suspensión comercial de Abu Dabi en agosto (12 sep), además de una declaración del bloque que pide proteger los flujos de energía por Ormuz, e Irán señaló que un acuerdo de ruta marítima compartida con Omán estaba cerca de firmarse — la señal de distensión más concreta en semanas. Eso quedó socavado en un día: un ataque no reivindicado mató a un tripulante de un buque cerca de la isla de Qeshm/Hengam (13 sep), con el tráfico por el estrecho ya cerca de 90% por debajo de su referencia previa al conflicto. PETRÓLEO: el WTI había retrocedido a 100.05 (-2.4%) y el Brent a ~104.60 el 11 de sep mientras el VIX se desplomaba 11.2% a 15.84, pero el ataque del 13 de sep reabre la posibilidad de un nuevo tramo al alza cuando reanuden los futuros el lunes, justo cuando la Fed entra en su tramo final cercano al periodo de silencio antes del 15-16 de sep. BALANCE: con las bolsas y los bonos del Tesoro cerrados el fin de semana, el canal dominante rumbo a la decisión del FOMC es ahora el propio Golfo y no los datos adicionales de EE. UU. — las estimaciones de riesgo de recesión siguen elevadas con la misma lógica de \"ni aterrizaje\" (señales de crecimiento superior a la tendencia más inflación por encima de la meta impulsada por el petróleo) señalada desde junio. 14 SEP (REAPERTURA DEL LUNES): los mercados de futuros confirmaron la inclinación del fin de semana hacia una nueva disrupción y no hacia la distensión. Fuerzas hutíes tomaron el puerto yemení de Mokha, en el mar Rojo, y atacaron de nuevo territorio saudí durante el fin de semana, lo que llevó a Arabia Saudita a pedir el aplazamiento de la reunión del lunes en Salalah (Irán, Irak, Estados del CCG menos Bahréin), destinada a establecer un corredor marítimo temporal por Ormuz — el canciller de Omán, Badr Albusaidi, planteó el aplazamiento como \"en interés del consenso\". El Brent subió a 108.23 (+3.46%) y el WTI a 103.20 (+3.15%) en la apertura; el rendimiento del bono del Tesoro a 10 años tocó un máximo intradía cercano a 5.00%, el más alto desde octubre de 2023, antes de moderarse. Las bolsas cerraron solo moderadamente a la baja (S&P 500 -0.35%), con las tecnológicas bajo presión adicional por un ensayo de fin de semana del director ejecutivo de Anthropic, Dario Amodei, que insta a los laboratorios de IA a frenar el desarrollo de modelos. Las probabilidades de alza de CME para el FOMC del 15-16 de sep se mantuvieron cerca de 83-87% — el canal del petróleo y la diplomacia y el de la decisión de tasas convergen ahora en la misma ventana de 48 horas.",
-    "trend": "down",
-    "lastUpdated": "2026-09-14T19:15:00Z"
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html",
+    "deltaDetail": {
+      "value": 0.2,
+      "direction": "up",
+      "period": "vs Q2 2026"
+    }
   },
   {
     "id": "boj-policy-rate",
@@ -196,7 +202,12 @@
     "source": "Bank of Japan decision via Al Jazeera, 2026-12-18",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"}
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {
+      "value": 0.25,
+      "direction": "up",
+      "period": "since Dec 21, 2026"
+    },
+    "sourceUrl": "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
   }
 ]

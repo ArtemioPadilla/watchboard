@@ -8,7 +8,7 @@
     "contested": true,
     "contestNote": "~60% atribuido a causas indirectas (hambruna, enfermedades, falta de atención médica); la coalición liderada por Arabia Saudita cuestiona la metodología de causas indirectas. El conteo más estricto de violencia directa de ACLED registró por separado más de 70,000 muertes directas. La cifra es anterior a la escalada de 2026.",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now"
   },
   {
@@ -19,7 +19,7 @@
     "source": "AFP via Hürriyet Daily News, Aug 7, 2026",
     "contested": true,
     "contestNote": "Fuentes médicas contaron 38 muertos y una fuente militar dijo a AFP que eran al menos 58; el gobierno había dicho primero 30. Los hutíes se atribuyeron 45.",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.hurriyetdailynews.com/houthi-attacks-kill-at-least-58-yemeni-government-troops-225327"
   },
   {
@@ -32,7 +32,7 @@
     "delta": "+6",
     "deltaNote": "4 tripulantes (3 pakistaníes, 1 indonesio) y 2 rescatistas yemeníes de la guardia costera murieron en el buque de carga Tihamah. Primer ataque hutí mortal contra la navegación desde que comenzó la guerra con Irán el 28 de febrero.",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says"
   },
   {
@@ -44,7 +44,7 @@
     "contested": false,
     "deltaNote": "7 saudíes (incluido un niño de 4 años con quemaduras de segundo grado), 1 yemení, 2 egipcios, 1 pakistaní. El mayor saldo civil dentro de Arabia Saudita en más de cuatro años.",
     "trend": "stable",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://gulfnews.com/world/mena/houthi-attack-injures-11-civilians-in-saudi-riyadh-led-coalition-1.500633184"
   },
   {
@@ -56,7 +56,7 @@
     "contested": false,
     "deltaNote": "Incluye 5.2 millones de desplazados internos, 329,000 migrantes y 63,000 refugiados/solicitantes de asilo. El llamamiento de 2026 está financiado en un 23.5% (508.1 millones de dólares de 2,160 millones al 6 de diciembre, según OCHA vía Al Jazeera).",
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://yemen.un.org/en/312711-ocha-yemen-yemen-humanitarian-needs-and-response-plan-2026-march-2026"
   },
   {
@@ -67,19 +67,26 @@
     "source": "U.S. Energy Information Administration, 2026-12-22",
     "contested": false,
     "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.eia.gov/todayInEnergy/prices.php"
   },
   {
     "id": "red-sea-coalition-members",
     "label": "Signatarios de la Coalición Marítima de Defensa del Mar Rojo",
-    "value": "14 nations",
+    "value": "15 nations",
     "color": "blue",
-    "source": "Al Jazeera / The Hill",
+    "source": "Saudi Defence Ministry via Al Jazeera, Aug 14, 2026",
     "contested": false,
-    "deltaNote": "43 de los 51 Estados invitados, más la UE, asistieron a la cumbre de Riad del 30 de julio; 14 firmaron la declaración fundacional, entre ellos Turquía, Egipto, Pakistán, Jordania y Bangladesh. EAU y Omán no se sumaron.",
-    "trend": "stable",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "delta": "+1 nation",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Jul 30"
+    },
+    "deltaNote": "15 países habían firmado la declaración conjunta y 13 se habían unido formalmente, dijo el Ministerio de Defensa saudita el 13 de agosto. Emiratos Árabes Unidos y Omán no se unieron en el lanzamiento.",
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/14/saudi-arabia-announces-start-of-red-sea-defence-alliance-will-it-work"
   },
   {
     "id": "us-strikes-civilian-toll-2025",
@@ -103,7 +110,7 @@
     "contested": false,
     "deltaNote": "Citada junto con una advertencia de que Yemen corre el riesgo de volver a un conflicto a gran escala; distinta de la cifra más amplia de más de 22 M para la necesidad humanitaria total.",
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
@@ -140,18 +147,25 @@
     },
     "deltaNote": "Se informó de ellos el 27 de julio, el 9 de agosto, el 8 de septiembre y el 26 de noviembre de 2026; el último mató a un trabajador y detuvo algunas operaciones. La cuenta es nuestra; Arabia Saudita no confirmó todos.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "yemen-flareup-casualties-who",
-    "label": "Muertos/heridos en Yemen desde el 23 de agosto (OMS)",
-    "value": "728",
+    "label": "Muertos o heridos en Yemen desde agosto (OMS)",
+    "value": "14,987",
     "color": "red",
-    "source": "World Health Organization, via Al Jazeera, Sep 8, 2026",
+    "source": "World Health Organization, via Anadolu Agency, Dec 10, 2026",
     "contested": false,
+    "delta": "+14,259",
+    "deltaDetail": {
+      "value": 14259,
+      "direction": "up",
+      "period": "since Sep 8"
+    },
+    "deltaNote": "Cuenta juntos a muertos y heridos hasta el 8 de diciembre, unos 1,063 más que el 1 de diciembre. La cifra anterior de 728 contaba desde el 23 de agosto.",
     "trend": "up",
-    "lastUpdated": "2026-09-08T00:00:00.000Z",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/9/8/saudi-houthi-fighting-in-yemen-escalates-what-happened-and-whats-next"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aa.com.tr/en/middle-east/6-houthi-drones-downed-in-yemen-as-fighting-toll-nears-15-000/4154673"
   },
   {
     "id": "saudi-civilians-wounded-sep-offensive",
@@ -162,24 +176,26 @@
     "contested": false,
     "deltaNote": "Misiles y drones alcanzaron Abha, Khamis Mushait, Jazán y Najrán. Otros ataques de ese mes dejaron más heridos.",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/9/8/houthi-attacks-on-saudi-arabia-have-wounded-73-civilians-official-says"
+    "sourceUrl": "https://www.aljazeera.com/news/2026/9/8/houthi-attacks-on-saudi-arabia-have-wounded-73-civilians-official-says",
+    "static": true
   },
   {
     "id": "yemen-displaced-since-sep1",
     "label": "Desplazados por la reanudación de los combates desde agosto",
-    "value": "378,000+",
+    "value": "400,000+",
     "color": "amber",
-    "source": "UNICEF Yemen flash update (Sep 3–Nov 29, 2026); The National, Nov 26, 2026",
+    "source": "The National, Dec 24, 2026",
     "contested": false,
-    "deltaNote": "UNICEF cuenta unas 378,000 personas (63,000 hogares) desplazadas del 3 de septiembre al 29 de noviembre, el 87% alojadas en Taiz, Lahj y Adén; la OIM había dado antes más de 340,000 desde agosto. Los periodos difieren, por lo que los totales no son estrictamente comparables.",
+    "delta": "+22,000",
+    "deltaNote": "La mayoría de los desplazados está en Taiz. UNICEF había contado unos 378,000 del 3 de septiembre al 29 de noviembre, un periodo distinto.",
     "trend": "up",
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
-      "value": 38000,
+      "value": 22000,
       "direction": "up",
-      "period": "since Nov 15"
+      "period": "since Nov 29"
     },
-    "sourceUrl": "https://www.unicef.org/yemen/documents/unicef-yemen-humanitarian-situation-update-no-3-escalation-conflict-yemen"
+    "sourceUrl": "https://thenationalnews.com/news/mena/2026/12/24/one-million-trapped-by-fighting-in-yemens-taiz-says-un-chief"
   },
   {
     "id": "houthi-fighters-killed-marib-3days",

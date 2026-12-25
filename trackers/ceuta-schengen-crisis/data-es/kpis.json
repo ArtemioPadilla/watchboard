@@ -16,12 +16,13 @@
     "label": "Muertes confirmadas",
     "value": "141",
     "color": "red",
-    "source": "PM Sánchez, Congress address (Sep 3) / House of Commons Library",
+    "source": "Spanish authorities' count, via EFE / Infobae (Dec 24)",
     "contested": true,
-    "contestNote": "El presidente Sánchez citó en el Congreso el 3 de septiembre un total de 141 sin explicar la cuenta; coincide con la del 5 de agosto de la ONG Caminando Fronteras (78 en aguas españolas, 63 en marroquíes). The Olive Press habló de más de 150 el 30 de agosto.",
+    "contestNote": "Sánchez citó 141 el 3 de septiembre sin explicar el conteo; coincide con un recuento del 5 de agosto de la ONG Caminando Fronteras. El consejo de derechos humanos de Marruecos, el CNDH, cuenta 11 muertes vinculadas directamente al cruce, y la asociación AMDH reporta 145.",
     "delta": "+30",
     "trend": "up",
-    "lastUpdated": "2026-09-06T16:59:50Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.infobae.com/america/agencias/2026/12/24/organismo-de-ddhh-marroqui-denuncia-mensajes-de-odio-contra-migrantes-tras-entrada-a-ceuta/"
   },
   {
     "id": "voluntary_returns",
@@ -43,7 +44,7 @@
     "contestNote": "Personas en los centros de acogida del Estado; quienes están en calles o playas no entran en esta cuenta. En septiembre las estimaciones de todas las que había en la ciudad iban de 9,000-10,000 (autoridades) a 13,000 (el presidente de Ceuta, Vivas) y 16,000 (fuentes de seguridad).",
     "delta": "down from 9,000-10,000 (Sep 18)",
     "trend": "down",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2026/211226-interes-seguridad-nacional-ceuta.aspx"
   },
   {
@@ -59,27 +60,29 @@
   },
   {
     "id": "unaccompanied_minors_identified",
-    "label": "Menores no acompañados identificados",
-    "value": "2,383",
+    "label": "Menores no acompañados a cargo de Ceuta",
+    "value": "3,985",
     "color": "amber",
-    "source": "Mundiario (Sep 24) / Minister Ángel Víctor Torres, post-Council of Ministers presser (Sep 22)",
-    "contested": true,
-    "contestNote": "Es la cuenta de menores filiados: subió a 2,383 el 24 de septiembre desde unos 1,478 el 1 de septiembre, frente a una capacidad ordinaria de acogida de solo 29 plazas.",
-    "delta": "+62 registered (since Sep 22)",
-    "deltaDetail": { "value": 62, "direction": "up", "period": "since Sep 22" },
+    "source": "La Moncloa, government final report (Dec 21)",
+    "contested": false,
+    "contestNote": "Menores en el sistema de protección de la ciudad. Otros 420 están en plazas estatales y aún deben ser trasladados a ese sistema.",
+    "delta": "+1,602",
+    "deltaDetail": { "value": 1602, "direction": "up", "period": "since Sep 24" },
     "trend": "up",
-    "lastUpdated": "2026-09-27T18:00:00Z",
-    "sourceUrl": "https://www.mundiario.com/articulo/politica/ceuta-afronta-problema-inesperado-que-hacer-menores-que-puedan-volver-marruecos/20260924193808443024.html"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2026/211226-interes-seguridad-nacional-ceuta.aspx"
   },
   {
     "id": "ceti_overcapacity",
     "label": "Ocupación del centro de acogida CETI",
-    "value": "700+ / 512 capacity",
+    "value": "1,105 / 512 places",
     "color": "red",
-    "source": "InfoMigrants",
+    "source": "State data as of Dec 7, via Infobae (Dec 25)",
     "contested": false,
-    "contestNote": "La instalación de menores no acompañados se reportó por separado en 2,400% de su capacidad ordinaria, según el alcalde Vivas.",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "contestNote": "Personas en el CETI el 7 de diciembre frente a sus plazas ordinarias. En agosto albergaba a más de 700.",
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.infobae.com/espana/2026/12/25/ceuta-afronta-una-navidad-marcada-por-la-entrada-masiva-del-30-de-julio-con-mas-de-9000-migrantes-en-los-centros-y-el-final-del-mando-unico-del-gobierno/"
   },
   {
     "id": "eu_states_border_controls",
@@ -94,13 +97,14 @@
   },
   {
     "id": "schengen_suspension_deadline",
-    "label": "La suspensión de Schengen Italia-España se extiende hasta",
-    "value": "Sep 30–Oct 8, 2026",
+    "label": "Vencen los controles fronterizos recíprocos entre Italia y España",
+    "value": "Oct 22–23, 2026",
     "color": "blue",
-    "source": "Moncloa.com / Infobae (Sep 15-16)",
+    "source": "European Commission register, via Spain in English (Oct 22)",
     "contested": false,
-    "contestNote": "Se prorrogó por cuarta vez: Italia llevó sus controles a los viajeros de España hasta cerca de fines de septiembre, por “altos riesgos de seguridad interna”; España respondió en horas con su propia prórroga de 15 días, del 22 de septiembre al 8 de octubre.",
-    "lastUpdated": "2026-09-16T20:00:00Z"
+    "contestNote": "Los controles de España duraron hasta el 22 de octubre y los de Italia hasta el 23 de octubre; ambos gobiernos acordaron no extenderlos.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.spainenglish.com/2026/10/22/spain-and-italy-agree-to-end-border-checks-after-months-of-tension-over-ceuta/"
   },
   {
     "id": "hate_speech_incidents",
@@ -138,7 +142,7 @@
     "delta": "+13,240",
     "deltaDetail": { "value": 13240, "direction": "up", "period": "since Sep 22" },
     "trend": "up",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.diarioestrategia.cl/texto-diario/mostrar/6141230/total-20031-migrantes-ceuta-retornado-sido-devueltos-marruecos"
   },
   {
@@ -162,7 +166,7 @@
     "contestNote": "Decreto-ley del 1 de septiembre: 118 M de euros para atención humanitaria/de menores, 90 M para seguridad, 80 M para apoyo a la actividad económica, 21 M para servicios esenciales, más 50 M en garantías de préstamos, para el resto de 2026. Sustituye la cifra de 165 M de euros anunciada el 30 de agosto (80 M de inyección a corto plazo a la economía de Ceuta + 70 M para 2027), que los funcionarios del gobierno describen como integrada en este paquete más amplio y no adicional a él.",
     "delta": "+144M",
     "trend": "up",
-    "lastUpdated": "2026-09-02T17:58:38Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "eu_emergency_migration_funds_requested",
