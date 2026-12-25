@@ -11,6 +11,8 @@
  * into view (`client:visible`: the maps) is not part of opening the page.
  *
  * The limits are the weights of 24 Dec 2026 with a margin of about a quarter.
+ * /topics/ went from 6 to 11 KB of scripts on 25 Dec: what you follow, areas
+ * and the search by every name of a topic.
  * Raising one is a decision: say in the pull request what the reader gets.
  */
 import { existsSync, readdirSync, readFileSync, statSync, appendFileSync } from 'node:fs';
@@ -29,7 +31,7 @@ export const PAGE_KINDS: readonly PageKind[] = [
   { kind: 'topic, closed', path: '/world-war-2/', htmlKb: 58, jsKb: 200 },
   { kind: 'event', path: '/ukraine-war/events/*/', htmlKb: 20, jsKb: 12 },
   { kind: 'edition', path: '/today/', htmlKb: 20, jsKb: 14 },
-  { kind: 'topics', path: '/topics/', htmlKb: 32, jsKb: 8 },
+  { kind: 'topics', path: '/topics/', htmlKb: 32, jsKb: 14 },
   { kind: 'globe', path: '/iran-conflict/globe/', htmlKb: 14, jsKb: 145 },
   { kind: 'embed', path: '/embed/iran-conflict/', htmlKb: 4, jsKb: 1 },
 ];
