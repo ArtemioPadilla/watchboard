@@ -6,18 +6,20 @@
     "color": "blue",
     "source": "Federal Reserve Bank of New York, FOMC target range, 2026-12-23",
     "contested": false,
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/effr"
   },
   {
     "id": "ecb-rate",
     "label": "ECB deposit rate",
     "value": "2.75%",
     "color": "blue",
-    "source": "ECB deposit facility rate (ECB Data Portal), 2026-12-23",
+    "source": "ECB deposit facility rate (ECB Data Portal), Dec 23, 2026",
     "contested": false,
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://aa.com.tr/en/economy/ecb-raises-interest-rates-by-25-basis-points-amid-persistent-energy-shock/4162829"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV",
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since Dec 23, 2026"},
+    "trend": "up"
   },
   {
     "id": "banxico-rate",
@@ -46,7 +48,7 @@
     "color": "blue",
     "source": "Bank of England database, Bank Rate, 2026-12-23",
     "contested": false,
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
   }
 ]

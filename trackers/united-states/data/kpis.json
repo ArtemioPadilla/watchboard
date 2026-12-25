@@ -11,7 +11,8 @@
     "deltaNote": "605,000+ deportations as of December 11, 2025; the 1.9M self-departures are an estimate",
     "trend": "up",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://komonews.com/news/nation-world/trumps-second-term-sees-25-million-illegal-aliens-leave-shattering-historic-records-dhs-tricia-mclaughlin"
+    "sourceUrl": "https://komonews.com/news/nation-world/trumps-second-term-sees-25-million-illegal-aliens-leave-shattering-historic-records-dhs-tricia-mclaughlin",
+    "static": true
   },
   {
     "id": "ice-detention-population",
@@ -151,17 +152,14 @@
   {
     "id": "us-national-debt",
     "label": "US National Debt",
-    "value": "$40.87T",
+    "value": "$40.83T",
     "color": "red",
-    "source": "US Treasury, Debt to the Penny, Dec 22, 2026",
+    "source": "US Treasury, Debt to the Penny, Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "deltaDetail": {
-      "value": 0.07,
-      "direction": "up",
-      "period": "vs Nov 24, 2026"
-    },
-    "lastUpdated": "2026-12-24"
+    "deltaDetail": {"value":0.06,"direction":"up","period":"vs Nov 25, 2026"},
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
   {
     "id": "federal-funds-rate",
@@ -193,7 +191,8 @@
       "direction": "down",
       "period": "vs Oct 2026"
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE"
   },
   {
     "id": "us-gdp-growth-q4-2025",
@@ -226,7 +225,8 @@
       "direction": "up",
       "period": "vs Sep 2026"
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL"
   },
   {
     "id": "trade-tariff-escalation-jul2026",
