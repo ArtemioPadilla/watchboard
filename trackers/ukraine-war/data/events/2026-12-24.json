@@ -165,10 +165,18 @@
   {
     "id": "zelensky-russia-violated-christmas-ceasefire-most-areas-calm-dec-24-2026",
     "year": "Dec 24, 2026",
-    "title": "Zelensky says Russia has violated the Christmas ceasefire but most of the front is calm",
+    "title": "Russia launched 101 attacks despite the Christmas ceasefire, Ukraine's General Staff says",
     "type": "ceasefire",
-    "detail": "Ukrainian President Volodymyr Zelensky said on Dec. 24 that most of the front line was calm, The Guardian reported. No Russian missile strikes, aerial bombs or massive drone attacks had been recorded that day, he said. Russian FPV drone strikes, artillery and small-arms fire had still killed and wounded people. Ukraine's General Staff recorded more than 100 violations, mostly in Donetsk, Infobae reported. The New Voice of Ukraine reported on Dec. 25 that Russian forces launched 99 frontline attacks and more than 2,500 drone strikes despite the truce. Russia and Ukraine accused each other of violations, NPR reported.",
+    "detail": "Ukraine's General Staff said on Dec. 25 that Russia had launched 101 attacks on Ukrainian forces and used 4,033 kamikaze drones over the past 24 hours despite the ceasefire, the Kyiv Independent reported. President Volodymyr Zelensky had said on Dec. 24 that most of the front was calm, with no Russian missile strikes, aerial bombs or massive drone attacks recorded that day. Russian FPV drones, artillery and small arms had still killed and wounded people. Russia's Defense Ministry says its troops observed the truce and only responded to Ukrainian attacks. It claims Ukraine violated the ceasefire 3,210 times on Dec. 24, which the Kyiv Independent could not verify.",
+    "whyItMatters": "The 48-hour pause is the first of three holiday truces, and each side accuses the other of breaking it.",
     "sources": [
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/russia-launches-101-attacks-on-ukrainian-forces-despite-christmas-ceasefire-general-staff-says/",
+        "pole": "western",
+        "publishedAt": "2026-12-25T09:10:58Z"
+      },
       {
         "name": "The Guardian",
         "tier": 2,
@@ -219,8 +227,8 @@
       }
     ],
     "eventConfidence": "official_claim",
-    "confidenceReason": "Two tier 2 outlets (The Guardian, BBC) relaying Zelensky and Ukrainian authorities; Russian violations are Ukraine's claim. The New Voice of Ukraine figures come from its headline only.",
-    "lastUpdated": "2026-12-25T07:11:05Z"
+    "confidenceReason": "Tier 2 outlets (Kyiv Independent, The Guardian, BBC) relaying Zelensky, the General Staff and Russia's Defense Ministry; violation claims by either side are not independently confirmed.",
+    "lastUpdated": "2026-12-25T10:25:43Z"
   },
   {
     "id": "russian-attacks-kill-14-injure-93-power-outages-christmas-eve-dec-24-2026",
@@ -373,5 +381,38 @@
     "confidenceReason": "Single tier 3 source (News.az); its page could not be opened (HTTP 403), so only the headline was available. No tier 1-2 source found.",
     "lastUpdated": "2026-12-24T21:24:35Z",
     "media": []
+  },
+  {
+    "id": "musk-says-ukraine-violated-starlink-terms-offensive-use-dec-24-2026",
+    "year": "Dec 24, 2026",
+    "title": "Musk says Ukraine deliberately violated Starlink's terms by using it for offensive operations",
+    "type": "statement",
+    "detail": "SpaceX founder Elon Musk claimed on Dec. 24 that Ukraine deliberately violated Starlink's terms of service by using the civilian network for offensive military operations, Kyiv Post reported. \"The terms were deliberately violated. I don't respect those who break their word,\" he wrote on X. He also called Democratic Representative Jimmy Panetta a \"traitor to the United States\" for urging an investigation. Ukrainian American groups and House Democrats are pressing Congress to investigate the restrictions and to halt SpaceX's proposed $8 billion spectrum acquisition.",
+    "sources": [
+      {
+        "name": "Kyiv Post",
+        "tier": 2,
+        "url": "https://www.kyivpost.com/post/93912",
+        "pole": "western",
+        "publishedAt": "2026-12-25T07:58:00Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.kyivpost.com/post/93912",
+        "thumbnail": "https://static.kyivpost.com/storage/2026/12/25/b676c43e9252a751ba1f2db31a33a0b0.jpg?w=1200&q=90&f=jpg",
+        "caption": "Musk on Ukraine's use of Starlink",
+        "source": "kyivpost.com",
+        "width": 1200,
+        "height": 800,
+        "format": "jpeg",
+        "bytes": 141410
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "One tier 2 source (Kyiv Post) relaying Musk's own posts on X.",
+    "whyItMatters": "The restrictions on Starlink have led to calls in the US Congress for an investigation into SpaceX.",
+    "lastUpdated": "2026-12-25T10:25:43Z"
   }
 ]
