@@ -2277,3 +2277,6 @@ html[lang='pt'] .sh-nav a:not([href^='/pt/'])::after {
 /* On the entry's own margin: the menu keeps its width. */
 .sh-nav a { position: relative; }
 html .sh-nav a[href]::after { position: absolute; top: 2px; right: -4px; margin: 0; }
+/* Beside the name, and over the line on what is there. */
+.sh .sh-panel a[hreflang='en'][href] { display: grid; grid-template-columns: max-content 1fr; justify-content: start; justify-items: start; }
+.sh-panel a[hreflang='en'] small { grid-area: 2 / 1 / auto / -1; }

@@ -52,7 +52,7 @@ const feeds = globalFeeds.map((f) => ({ ...f, ...(es ? ES[f.path] : {}), lang: e
       <ul class="feeds-list">
         {feeds.map((f) => (
           <li lang={f.lang}>
-            <a class="en-mark" lang={f.lang} href={f.url.replace(siteUrl, '')}>{f.title}</a>
+            <a class:list={{ 'en-mark': f.lang }} lang={f.lang} href={f.url.replace(siteUrl, '')}>{f.title}</a>
             <p>{f.description}</p>
             <small>{f.cadence} · <code>{f.url}</code></small>
           </li>
