@@ -6,14 +6,15 @@
  * on Venezuela, a vertical seam at x≈696, and the description cut mid-word.
  */
 import { showsDayCount } from './day-count';
+import { kpiAsOfLabel, type Temporal } from './kpi-freshness';
 import { clipAtWord } from './event-page';
 
 /** A value this long fits the 420 px KPI box at 40 px on one line. */
 export const OG_KPI_VALUE_MAX = 14;
 export const OG_DESCRIPTION_MAX = 70;
 
-export function ogDescription(description: string): string {
-  return clipAtWord(description, OG_DESCRIPTION_MAX);
+export function ogDescription(description: string, max = OG_DESCRIPTION_MAX): string {
+  return clipAtWord(description, max);
 }
 
 /** Up to `n` KPIs, in order, skipping any whose value would not fit its box. */
@@ -22,9 +23,19 @@ export function ogCardKpis<K extends { value: string }>(kpis: readonly K[], n = 
 }
 
 /** The "DAY N" badge: live trackers only, and only for a count that is a story's age. */
-export function ogDayBadge(temporal: string | undefined, dayCount: number | null | undefined): string | null {
+export function ogDayBadge(temporal: string | undefined, dayCount: number | null | undefined, locale: 'en' | 'es' = 'en'): string | null {
   if (temporal !== 'live' || !showsDayCount(dayCount)) return null;
-  return `DAY ${dayCount}`;
+  return `${locale === 'es' ? 'DÍA' : 'DAY'} ${dayCount}`;
+}
+
+/** "Current detention population", on a picture people keep and pass around, is a figure of July. */
+const CURRENT = /\s*\(?\b(?:current(?:ly)?|actual(?:es|mente)?)\b\)?\s*/i;
+
+/** What a figure is called on that picture: never "current", and with its day once it is a live one nobody checked in KPI_AS_OF_DAYS. */
+export function ogKpiLabel(label: string, kpi: Parameters<typeof kpiAsOfLabel>[0], now: Date, temporal: Temporal, locale: 'en' | 'es'): string {
+  const asOf = kpiAsOfLabel(kpi, now, temporal, locale);
+  const bare = label.replace(CURRENT, ' ').trim();
+  return `${bare.charAt(0).toUpperCase()}${bare.slice(1)}${asOf ? `, ${asOf}` : ''}`;
 }
 
 export interface Strip {
