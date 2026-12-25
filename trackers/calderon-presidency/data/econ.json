@@ -7,19 +7,21 @@
     "direction": "up",
     "sparkData": [3.1, 3.9, 4.1, 4.5, 4.8],
     "color": "#27ae60",
-    "source": "INEGI / World Bank",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "FRED, St. Louis Fed / OECD",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://fred.stlouisfed.org/data/NAEXKP01MXA657S"
   },
   {
     "id": "gdp-recovery-2010",
     "label": "GDP Recovery 2010",
-    "value": "+5.1%",
+    "value": "+5.0%",
     "change": "Bounce-back from 2009 recession",
     "direction": "up",
     "sparkData": [-4.7, 0.5, 2.9, 4.2, 5.1],
     "color": "#27ae60",
-    "source": "INEGI / World Bank",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "FRED, St. Louis Fed / OECD",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://fred.stlouisfed.org/data/NAEXKP01MXA657S"
   },
   {
     "id": "security-spending",
@@ -29,40 +31,44 @@
     "direction": "up",
     "sparkData": [3.2, 4.8, 6.1, 7.5, 8.9, 9.2, 8.8, 8.4, 7.1],
     "color": "#e74c3c",
-    "source": "CIDE / Mexican federal budget data",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "The Conversation (Dec 2016)",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://theconversation.com/a-decade-of-murder-and-grief-mexicos-drug-war-turns-ten-70036"
   },
   {
     "id": "fdi-total",
     "label": "Total Foreign Direct Investment",
-    "value": "$70.5B",
+    "value": "$130.0B",
     "change": "Over full 2006–2012 term",
     "direction": "up",
     "sparkData": [8.5, 10.1, 11.2, 9.4, 12.5, 11.8, 14.0],
     "color": "#3498db",
-    "source": "Secretaría de Economía / UNCTAD",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "El Financiero / Banco de México",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.elfinanciero.com.mx/economia/ied-tercera-fuente-de-divisas-del-pais/"
   },
   {
     "id": "formal-jobs-created",
     "label": "Formal Jobs Created (2006–2012)",
-    "value": "2.6M",
+    "value": "2.4M",
     "change": "Well below 6M needed for demographic demand",
     "direction": "up",
     "sparkData": [13.6, 14.0, 14.5, 13.9, 14.8, 15.5, 16.2],
     "color": "#f39c12",
-    "source": "IMSS / Secretaría del Trabajo",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "El Cotidiano, UAM (2013)",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://biblat.unam.mx/hevila/ElCotidiano/2013/no179/8.pdf"
   },
   {
     "id": "drug-trade-revenue",
-    "label": "Estimated Mexican Drug Trade Revenue (Annual)",
-    "value": "$25–50B",
+    "label": "Mexican Drug Sales in the US (annual estimate)",
+    "value": "$19–29B",
     "change": "Dominated by Sinaloa Cartel",
     "direction": "up",
     "sparkData": [20, 25, 28, 32, 38, 40, 45],
     "color": "#9b59b6",
-    "source": "UNODC / InSight Crime / US ONDCP estimates",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "EBSCO Research Starters",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://ebsco.com/research-starters/law/drug-cartel"
   }
 ]

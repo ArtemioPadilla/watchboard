@@ -65,73 +65,79 @@
   {
     "id": "fy2018-deaths",
     "category": "Deaths in ICE Custody (FY2018)",
-    "killed": "7",
+    "killed": "9",
     "injured": "N/A",
-    "source": "ICE.gov — Detainee Death Reporting FY2018",
-    "tier": 1,
+    "source": "AIMS Public Health, 2024 (ICE reports)",
+    "tier": 3,
     "contested": "no",
-    "note": "First year of mandatory death review reporting under Congressional requirement. Seven deaths documented; ICE published 90-day reviews as required. Includes Gourgen Mirimanian (Adelanto) and Huy Chi Tran.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "First year of mandatory death review reporting under Congressional requirement. Nine deaths documented; ICE published 90-day reviews as required. Includes Gourgen Mirimanian (Adelanto) and Huy Chi Tran.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://escholarship.org/content/qt2jc1s28m/qt2jc1s28m.pdf"
   },
   {
     "id": "fy2019-deaths",
     "category": "Deaths in ICE Custody (FY2019)",
     "killed": "8",
     "injured": "N/A",
-    "source": "ICE.gov — Detainee Death Reporting FY2019",
-    "tier": 1,
+    "source": "NBC News, 2024",
+    "tier": 2,
     "contested": "no",
     "note": "Eight deaths in FY2019. Includes Simratpal Singh (Sikh activist detained at Sacramento), whose case drew significant media attention. DHS OIG investigated multiple deaths for medical care deficiencies.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/politics/immigration/number-deaths-ice-custody-already-double-last-year-rcna154659"
   },
   {
     "id": "fy2021-deaths",
     "category": "Deaths in ICE Custody (FY2021)",
     "killed": "5",
     "injured": "N/A",
-    "source": "ICE.gov — Detainee Death Reporting FY2021",
-    "tier": 1,
+    "source": "NBC News, 2024",
+    "tier": 2,
     "contested": "no",
     "note": "Five deaths in Biden's first fiscal year — reduction from the COVID-era FY2020 high. Still includes preventable deaths from inadequate medical care. ACLU continued litigation over conditions at Adelanto and Stewart facilities.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/politics/immigration/number-deaths-ice-custody-already-double-last-year-rcna154659"
   },
   {
     "id": "fy2024-deaths",
     "category": "Deaths in ICE Custody (FY2024)",
     "killed": "12",
     "injured": "N/A",
-    "source": "ICE.gov — Detainee Death Reporting FY2024",
-    "tier": 1,
+    "source": "AILA list of ICE death notices, FY2024",
+    "tier": 3,
     "contested": "no",
     "note": "Spike to 12 deaths in FY2024 under Biden, ahead of detention population growth. Notable deaths include Ousmane Ba (Senegal) whose family alleged medical neglect at Otay Mesa detention center. Congressional investigation requested.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aila.org/infonet/deaths-at-adult-detention-centers"
   },
   {
     "id": "separated-children-2018",
-    "category": "Children Separated from Parents (2018 Family Separation Crisis)",
-    "killed": "0 (directly)",
-    "injured": "2,700+ (psychological trauma)",
-    "source": "DHS IG; Ms. L v. ICE Court Record; HHS",
-    "tier": 1,
+    "category": "Children Separated from Their Parents at the Border (2017–2021)",
+    "killed": "N/A",
+    "injured": "4,600+ separated",
+    "source": "Human Rights Watch, Dec 2024",
+    "tier": 3,
     "contested": "evolving",
-    "note": "Over 2,700 children separated from parents under zero tolerance policy (May–June 2018); some estimates reach 4,000+ when accounting for pre-zero-tolerance separations. Hundreds of families not reunified years later. Long-term psychological trauma documented by pediatric and mental health experts.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "Most were separated under the zero-tolerance policy of May and June 2018. Hundreds of families had not been reunited years later.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/news/2024/12/16/us-lasting-harm-family-separation-border"
   },
   {
     "id": "covid-detention-outbreak",
     "category": "COVID-19 Cases in ICE Detention (2020)",
-    "killed": "Multiple (COVID-linked deaths included in FY2020 count)",
-    "injured": "8,000+ (confirmed COVID cases in ICE detention)",
-    "source": "ICE.gov COVID data; ACLU Nationwide Survey 2020",
+    "killed": "8",
+    "injured": "8,622 cases",
+    "source": "GAO, calendar 2020",
     "tier": 1,
     "contested": "partial",
-    "note": "ACLU documented over 8,000 confirmed COVID-19 cases among ICE detainees by mid-2020. ICE refused to release medically vulnerable detainees despite emergency litigation. Exact COVID-attributed death count disputed.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "The Government Accountability Office counted 8,622 cases and 8 deaths among ICE detainees in 2020. ICE refused to release medically vulnerable detainees despite emergency litigation. Multiple outbreak facilities — Otay Mesa, Adelanto, Bluebonnet — documented as COVID hotspots.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.gao.gov/products/gao-21-414"
   }
 ]

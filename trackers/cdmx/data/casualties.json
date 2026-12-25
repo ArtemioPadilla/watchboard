@@ -74,42 +74,45 @@
     "contested": "partial",
     "note": "Deadliest Mexico City Metro accident in ~50 years. DNV attributed failure to construction defects from 2012 original build. 10 officials charged; as of 2025, no convictions.",
     "lastUpdated": "2026-04-25T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.infobae.com/mexico/2026/05/04/colapso-de-la-linea-12-del-metro-cdmx-cumple-cinco-anos-que-ha-pasado-con-la-investigacion/"
   },
   {
     "id": "covid19_cdmx_2020_2022",
-    "category": "COVID-19 Deaths — CDMX (2020–2022)",
-    "killed": "47,000+ (excess deaths est. 70,000+)",
+    "category": "Excess Deaths in the Pandemic, CDMX (2020 – Mar 2023)",
+    "killed": "75,973",
     "injured": "N/A",
-    "source": "Secretaría de Salud CDMX / INEGI excess mortality 2020–2022",
+    "source": "CDMX Health Ministry, Mar 2023",
     "tier": 1,
     "contested": "partial",
-    "note": "Official certified deaths ~47,000; INEGI excess mortality analysis suggests the true toll was significantly higher. Hospital networks (IMSS, ISSSTE, SEDESA) were overwhelmed during multiple waves.",
-    "lastUpdated": "2026-04-25T00:00:00.000Z",
+    "note": "CDMX was the national COVID-19 epicenter. The city’s health ministry counts 75,973 excess deaths of residents, above the deaths certified as COVID-19. Hospital networks (IMSS, ISSSTE, SEDESA) were overwhelmed during multiple waves.",
+    "lastUpdated": "2026-12-25",
     "static": true
   },
   {
     "id": "femicide_annual_2024",
     "category": "Femicide — CDMX (Annual, 2024)",
-    "killed": "~94",
+    "killed": "68",
     "injured": "N/A",
-    "source": "Secretariado Ejecutivo del SESNSP 2024",
-    "tier": 1,
+    "source": "SESNSP via Expansión, 2024",
+    "tier": 2,
     "contested": "yes",
     "note": "Mexico reported 797 femicides nationally in 2024. CDMX figures reflect official classifications only. Feminist organizations and the CNDH document systematic underclassification — many gender-motivated killings are recorded as 'homicide' or 'accident,' with true counts estimated 3–5x higher.",
-    "lastUpdated": "2026-04-25T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/cdmx/2025/03/07/fallas-en-la-atencion-a-muertes-violentas-de-mujeres-persisten-en-cdmx"
   },
   {
     "id": "homicides_annual_cdmx_2024",
-    "category": "Total Homicides — CDMX (2024 + 2026 Trend)",
-    "killed": "~1,170 (2024); 1.8/day in June 2026 (safest month in 15 years)",
+    "category": "Intentional Homicides, CDMX (2024)",
+    "killed": "918",
     "injured": "N/A",
-    "source": "Secretaría de Seguridad Ciudadana CDMX / SSC / FGJ-CDMX / SESNSP 2024–2026",
-    "tier": 1,
+    "source": "SESNSP via Expansión, 2024; CDMX government, Jun 2026",
+    "tier": 2,
     "contested": "partial",
-    "note": "2024 rate: ~7.8 per 100,000 — among Mexico's lowest for major cities and far below the national average of ~22/100k. Rate declined ~54% since 2018 peak.",
-    "lastUpdated": "2026-09-17T00:00:00.000Z"
+    "note": "Rate declined ~54% since 2018 peak. Brugada (Jul 13, 2026): June 2026 — the World Cup opening month — closed with 1.8 daily intentional homicides, down 57% from 4.2/day in June 2018 and the lowest monthly figure in 15 years; intentional homicides down 31% since the start of her administration; high-impact crime in H1 2026 down 64% vs. H1 2019.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://politica.expansion.mx/cdmx/2025/01/18/cdmx-victimas-homicidio-feminicidio-aumentaron-en-2024"
   },
   {
     "id": "world_cup_celebration_crowd_crush_2026",
@@ -121,18 +124,19 @@
     "contested": "no",
     "note": "Three people were asphyxiated in the crush and a man in his 20s died after a medical emergency. Roughly one million people had packed Paseo de la Reforma after Mexico's Round of 16 win over Ecuador.",
     "lastUpdated": "2026-07-01T12:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.informador.mx/mexico/mundial-2026-fiscalia-de-cdmx-investigara-la-muerte-de-4-aficionados-en-festejos-en-el-angel-de-la-independencia-20260701-0274.html"
   },
   {
     "id": "traffic_fatalities_cdmx_2023",
     "category": "Road Traffic Fatalities — CDMX (2023)",
-    "killed": "~1,850",
+    "killed": "472",
     "injured": "20,000+",
-    "source": "SEMOVI / SSC CDMX / INEGI 2023",
+    "source": "SEMOVI, 2023",
     "tier": 1,
     "contested": "no",
     "note": "Traffic accidents remain one of CDMX's leading causes of death. Pedestrian and cyclist fatalities have prompted Vision Zero-style policies. Electric buses, dedicated cycling infrastructure (Ciclovía), and speed cameras have been introduced under Sheinbaum and Brugada administrations.",
-    "lastUpdated": "2026-04-25T00:00:00.000Z",
+    "lastUpdated": "2026-12-25",
     "static": true
   }
 ]

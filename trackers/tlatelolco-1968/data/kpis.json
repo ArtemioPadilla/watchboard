@@ -2,38 +2,41 @@
   {
     "id": "confirmed-dead",
     "label": "Confirmed Dead (Official)",
-    "value": "30",
+    "value": "20–30",
     "color": "red",
-    "source": "DFS / Interior Ministry 1968",
+    "source": "La Crónica de Hoy (Oct 2026)",
     "contested": true,
-    "contestNote": "Official figure of 30 is widely rejected. Estimates from journalists, survivors, and researchers range from 200 to 400 dead. The 1993 National Security Archive documents cite at least 200–300 killed.",
+    "contestNote": "The authorities gave figures from 20 to 30 depending on the day. Researchers have identified 44 dead, and activists put the toll near 300.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.cronica.com.mx/nacional/2026/10/01/masacre-de-tlatelolco-cuantos-muertos-hubo-el-2-de-octubre-de-1968/"
   },
   {
     "id": "estimated-dead",
     "label": "Estimated Dead (Researchers)",
-    "value": "200–400",
+    "value": "44 identified; ~300 est.",
     "color": "red",
-    "source": "Elena Poniatowska / NSA Declassified Docs",
+    "source": "Al Jazeera (Oct 2018)",
     "contested": true,
-    "contestNote": "Journalist Elena Poniatowska's landmark 1971 book \"La Noche de Tlatelolco\" and declassified NSA cables from 1968 suggest death tolls far exceeding official figures. Some witnesses report bodies removed by army trucks overnight.",
+    "contestNote": "The National Security Archive documented 44 deaths; activists put the toll near 300.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2018/10/02/mexico-the-tlatelolco-massacre-50-years-on/"
   },
   {
     "id": "detained",
     "label": "Detained After Massacre",
-    "value": "~2,000",
+    "value": "1,996",
     "color": "amber",
-    "source": "CNDH / Amnesty International",
+    "source": "CNDH (2025)",
     "contested": true,
-    "contestNote": "Estimates of those detained range from 1,500 to 2,500. Many were held at Campo Militar No. 1 (Military Camp 1) without charge. Exact numbers remain unknown.",
+    "contestNote": "The official register, as cited by Mexico’s human rights commission.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.cndh.org.mx/sites/default/files/documentos/2025-10/FRN_OCT_2.pdf"
   },
   {
     "id": "days-since-massacre",
@@ -53,47 +56,38 @@
     "label": "Successful Prosecutions",
     "value": "0",
     "color": "red",
-    "source": "FEMOSPP / CNDH",
+    "source": "Al Jazeera (Oct 2018)",
     "contested": false,
     "contestNote": "Despite the 2006 FEMOSPP report naming Díaz Ordaz, Echeverría, and senior military officers as responsible for genocide and crimes against humanity, all charges were ultimately dropped or dismissed. No perpetrator has served prison time.",
     "trend": "stable",
     "lastUpdated": "2026-03-19",
-    "static": true
-  },
-  {
-    "id": "declassified-docs",
-    "label": "Declassified US Documents",
-    "value": "500+",
-    "color": "blue",
-    "source": "NSA / CIA / State Dept via National Security Archive",
-    "contested": false,
-    "contestNote": "Hundreds of US government documents released since 1997 through Freedom of Information Act requests by the National Security Archive reveal CIA and NSA surveillance of Mexican student movement and knowledge of the massacre.",
-    "trend": "stable",
-    "lastUpdated": "2026-03-19",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2018/10/02/mexico-the-tlatelolco-massacre-50-years-on/"
   },
   {
     "id": "student-strike-duration",
     "label": "Student Strike Duration (1968)",
-    "value": "79 days",
+    "value": "130 days",
     "color": "blue",
-    "source": "CNH historical record / UNAM Archives",
+    "source": "Gaceta UNAM",
     "contested": false,
-    "contestNote": "The CNH (Consejo Nacional de Huelga) strike ran from approximately July 22 to October 2, 1968 — ended by the massacre. It involved UNAM, IPN, and dozens of other Mexican institutions.",
+    "contestNote": "The strike went on after the massacre and was lifted on December 4, 1968.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.gaceta.unam.mx/el-movimiento-se-disuelve-perdura-en-la-memoria/"
   },
   {
     "id": "olympics-days-away",
     "label": "Days to Olympics at Time of Massacre",
     "value": "10",
     "color": "amber",
-    "source": "IOC / Historical record",
+    "source": "The Conversation (Oct 2018)",
     "contested": false,
     "contestNote": "The 1968 Mexico City Summer Olympics opened October 12, 1968 — just 10 days after the massacre. The government's desire to project stability before the world stage is considered a key factor in the decision to use lethal force.",
     "trend": "stable",
     "lastUpdated": "2026-03-19",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://theconversation.com/massacres-disappearances-and-1968mexicans-remember-the-victims-of-a-perfect-dictatorship-104196"
   }
 ]

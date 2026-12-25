@@ -70,84 +70,92 @@
     "contested": "no",
     "note": "2025 was the deadliest year for civilians since 2022, with a 31% rise over 2024. Russia's intensified aerial campaign against civilian infrastructure drove the increase.",
     "lastUpdated": "2026-03-21T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ukraine.un.org/en/308241-2025-deadliest-year-civilians-ukraine-2022-un-human-rights-monitors-find"
   },
   {
     "id": "mariupol-civilian-killed",
     "category": "Civilians — Mariupol Siege (Mar–May 2022)",
     "killed": "~22,000",
     "injured": "Unknown",
-    "source": "Mariupol City Council estimate / Kyiv Independent",
+    "source": "Mariupol mayor Vadym Boychenko, via The Jerusalem Post, Jun 2022",
     "tier": 2,
     "contested": "heavily",
     "note": "Mariupol Mayor Boychenko estimated 22,000 civilians killed during siege. Ukrainian and Western officials consider this credible; Russia disputed. The actual figure may be higher — body recovery ongoing.",
     "lastUpdated": "2026-03-21T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.jpost.com/international/article-708058"
   },
   {
     "id": "displaced-internal",
     "category": "Internally Displaced Persons (IDPs)",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "UNHCR (Dec 2025)",
-    "tier": 1,
+    "injured": "3.7 million displaced",
+    "source": "IOM Director General via Interfax-Ukraine, Dec 18, 2026",
+    "tier": 3,
     "contested": "no",
     "note": "3.7 million Ukrainians internally displaced. 73% have been displaced for 2+ years. 10.8 million in need of humanitarian assistance in 2026.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.interfax.com.ua/news/interview/1254913.html"
   },
   {
     "id": "refugees-abroad",
     "category": "Ukrainian Refugees Abroad",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "UNHCR (Dec 2025)",
-    "tier": 1,
+    "injured": "5.7 million abroad",
+    "source": "IOM Director General via Interfax-Ukraine, Dec 18, 2026",
+    "tier": 3,
     "contested": "no",
-    "note": "5.86 million Ukrainian refugees recorded abroad, predominantly in Europe (~5.3M). Largest European refugee crisis since WWII. Germany, Poland, and Czech Republic host most refugees.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "note": "5.7 million Ukrainian refugees recorded abroad, predominantly in Europe (~5.3M). Largest European refugee crisis since WWII. Germany, Poland, and Czech Republic host most refugees.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.interfax.com.ua/news/interview/1254913.html"
   },
   {
     "id": "pows-ukraine",
     "category": "POWs — Ukrainian fighters held by Russia",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "Ukrainian Commissioner for POWs / ICRC",
-    "tier": 2,
+    "injured": "Up to 7,000 held",
+    "source": "President Zelensky via RBC-Ukraine, Feb 14, 2026",
+    "tier": 3,
     "contested": "yes",
-    "note": "Over 3,000 Ukrainian military POWs confirmed via ICRC. Azovstal garrison (2,439) taken prisoner May 2022. Russia accused of mistreating POWs; Ukraine requested ICRC access; access denied in many cases.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "note": "President Zelensky put the number at up to 7,000 in February 2026. Azovstal garrison (2,439) taken prisoner May 2022. Russia accused of mistreating POWs; Ukraine requested ICRC access; access denied in many cases.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://newsukraine.rbc.ua/news/zelenskyy-discloses-how-many-ukrainian-prisoners-1771098938.html"
   },
   {
     "id": "pows-russia",
     "category": "POWs — Russian soldiers held by Ukraine",
     "killed": "N/A",
-    "injured": "N/A",
-    "source": "Ukrainian MoD / ICRC",
+    "injured": "4,000+ held",
+    "source": "President Zelensky via Ukrinform, Feb 14, 2026",
     "tier": 2,
     "contested": "partial",
-    "note": "Ukraine held over 5,000+ Russian POWs as of early 2025. Major prisoner exchange agreed at Istanbul talks (May 2025) — largest of the war, 1,000+ soldiers on each side. ICRC has access.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "note": "Ukraine held more than 4,000 Russian POWs in February 2026. Major prisoner exchange agreed at Istanbul talks (May 2025) — largest of the war, 1,000+ soldiers on each side. ICRC has access.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.ukrinform.net/rubric-ato/4091529-ukraine-holds-over-4000-russian-pows-zelensky.html"
   },
   {
     "id": "north-korean-troops-casualties",
-    "category": "North Korean Troops — Casualties in Russia",
-    "killed": "~4,000–6,000",
-    "injured": "~5,000–8,000",
-    "source": "South Korean NIS / Western intelligence (early 2025)",
+    "category": "North Korean Troops Killed Fighting for Russia",
+    "killed": "~2,000",
+    "injured": "Unknown",
+    "source": "South Korea's NIS via AFP / Kyiv Post, Sep 2, 2025",
     "tier": 2,
     "contested": "heavily",
     "note": "South Korean intelligence estimated North Korea suffered extremely high losses during Kursk fighting — reportedly from lack of familiarity with drone warfare. North Korea denied casualties. ~11,000 troops total deployed.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.kyivpost.com/amp/post/59307"
   },
   {
     "id": "children-killed",
     "category": "Children — Killed",
-    "killed": "699+",
+    "killed": "762",
     "injured": "1,387+",
-    "source": "Ukrainian Prosecutor General (Dec 2025)",
-    "tier": 1,
+    "source": "Ukrainian Prosecutor General via Interfax-Ukraine, Oct 23, 2026",
+    "tier": 3,
     "contested": "partial",
     "note": "Ukrainian authorities track child casualties specifically as evidence of war crimes. OHCHR confirms children among civilian casualties. 8 children were among 38 killed in Ternopil missile strike (Nov 2025).",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.interfax.com.ua/news/general/1225505.html"
   }
 ]

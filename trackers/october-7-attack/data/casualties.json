@@ -1,27 +1,29 @@
 [
   {
     "id": "israeli-civilians-killed-oct7",
-    "category": "Israeli Civilians Killed (Oct 7)",
-    "killed": "~859",
+    "category": "Civilians Killed in Israel (Oct 7)",
+    "killed": "778 (incl. 70 foreigners)",
     "injured": "~4,400",
-    "source": "Israel Police / Ministry of Health",
-    "tier": 1,
+    "source": "National Insurance Institute via Jewish Virtual Library",
+    "tier": 3,
     "contested": "partial",
-    "note": "~859 civilians killed; remaining ~336 of the total 1,195 were IDF/security personnel. Exact split contested as some off-duty soldiers were in civilian clothes.",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "note": "Count of Israel’s National Insurance Institute. Another 373 members of the security forces were killed that day.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.jewishvirtuallibrary.org/the-israel-hamas-war-operation-iron-sword-casualties"
   },
   {
     "id": "idf-security-personnel-killed-oct7",
     "category": "IDF & Security Personnel Killed (Oct 7)",
     "killed": "~373",
     "injured": "~1,800",
-    "source": "IDF / Israeli Police",
-    "tier": 1,
+    "source": "Israeli social security data via AFP, Dec 2023",
+    "tier": 2,
     "contested": "partial",
     "note": "Includes IDF soldiers at overrun bases, police officers, and Border Police. IDF officially named 373 soldiers killed Oct 7; some estimates reach higher.",
     "lastUpdated": "2026-03-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://al-monitor.com/originals/2023/12/israel-social-security-data-reveals-true-picture-oct-7-deaths"
   },
   {
     "id": "total-israelis-killed-oct7",
@@ -33,55 +35,60 @@
     "contested": "partial",
     "note": "Hamas disputes this figure as inflated by friendly fire.",
     "lastUpdated": "2026-03-27T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.jns.org/israel-news/idf-presents-internal-probes-of-oct-7-failures"
   },
   {
     "id": "foreign-nationals-killed-oct7",
     "category": "Foreign Nationals Killed (Oct 7)",
     "killed": "71+",
     "injured": "~120",
-    "source": "Israeli Foreign Ministry / Individual Governments",
-    "tier": 1,
+    "source": "Israeli social security data via AFP, Dec 2023",
+    "tier": 2,
     "contested": "no",
     "note": "Americans: 33; Thais: 39 (many agricultural workers in kibbutzim); Germans, French, British also killed. ~40 nationalities represented.",
     "lastUpdated": "2026-03-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://al-monitor.com/originals/2023/12/israel-social-security-data-reveals-true-picture-oct-7-deaths"
   },
   {
     "id": "nova-festival-killed",
     "category": "Nova Music Festival — Killed",
-    "killed": "364",
+    "killed": "378",
     "injured": "~1,200+",
-    "source": "Israel Police",
-    "tier": 1,
+    "source": "IDF probe via Jerusalem Post, Apr 2025",
+    "tier": 2,
     "contested": "no",
     "note": "Largest single-site massacre. ~40 additional victims taken hostage from the festival. Some victims died in vehicles fleeing on Route 232.",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://jpost.com/israel-news/defense-news/article-848756"
   },
   {
     "id": "hostages-taken-total",
     "category": "Hostages Taken to Gaza (Oct 7)",
-    "killed": "0 (taken alive)",
-    "injured": "N/A",
-    "source": "Israeli Government / Hostages Forum",
-    "tier": 1,
+    "killed": "N/A",
+    "injured": "251 taken",
+    "source": "AP via PBS, Oct 2025",
+    "tier": 2,
     "contested": "no",
-    "note": "251 hostages total: ~36 soldiers, ~215 civilians. Ages ranged from 9-month-old Kfir Bibas to 85-year-old Yocheved Lifshitz. As of Mar 2026, ~97 remain in Gaza (some deceased).",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "note": "Some were already dead when they were taken. The oldest and the youngest were 86 years and 9 months old. All were back, alive or dead, by January 26, 2026.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/amp/world/a-look-at-the-hostages-left-in-gaza-by-the-numbers"
   },
   {
     "id": "hostages-status-march-2026",
     "category": "Hostage Resolution (Jan 2026 — Final)",
-    "killed": "85 bodies repatriated (including last remains Jan 26, 2026)",
-    "injured": "N/A — all resolved",
-    "source": "Israeli Government / Hostages Forum",
-    "tier": 1,
+    "killed": "87",
+    "injured": "168 returned alive",
+    "source": "Hostages Forum via JNS, Jan 2026",
+    "tier": 3,
     "contested": "no",
-    "note": "ALL 251 hostages accounted for as of Jan 26, 2026. 168 returned alive: 8 IDF rescues, 5 outside ceasefires, 105 Nov 2023 truce, 30 Jan 2025 ceasefire, 20 final living hostages Oct 13, 2025. Last: Master Sgt. Ran Gvili's remains recovered from northern Gaza cemetery Jan 26, 2026.",
-    "lastUpdated": "2026-03-27",
-    "static": true
+    "note": "Of 255 captives, four of them held since before October 7, 2023, 168 came back alive and 87 were returned for burial. The last was Ran Gvili, on January 26, 2026.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.jns.org/israel-news/hostages-forum-closes-after-return-of-all-255-gaza-captives"
   },
   {
     "id": "hamas-fighters-killed-oct7",
@@ -93,7 +100,8 @@
     "contested": "yes",
     "note": "IDF estimate of ~1,500 Hamas/militant fighters killed Oct 7 within Israel. Hamas does not publish its own Oct 7 fighter casualty figures. Bodies of ~1,000 fighters reportedly recovered inside Israel.",
     "lastUpdated": "2026-03-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.jns.org/israel-news/idf-1500-hamas-terrorists-killed-inside-israel"
   },
   {
     "id": "idf-killed-subsequent-operations",
@@ -110,36 +118,39 @@
   {
     "id": "kibbutz-beeri-casualties",
     "category": "Kibbutz Be'eri Casualties (Oct 7)",
-    "killed": "~97",
+    "killed": "101",
     "injured": "~40+",
-    "source": "Israel Police / Be'eri Community",
-    "tier": 1,
+    "source": "IDF probe via Ynet, Jul 2024",
+    "tier": 2,
     "contested": "no",
-    "note": "~97 of ~1,000 residents killed (~10% of community). ~30 taken hostage. Worst per-capita loss of any urban community. Some deaths caused by IDF tank fire (under investigation).",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "note": "The army’s inquiry counts 101 civilians killed in a community of about 1,000. ~30 taken hostage. Worst per-capita loss of any urban community. Some deaths caused by IDF tank fire (under investigation).",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.ynetnews.com/article/ryxmef6pc"
   },
   {
     "id": "kibbutz-nir-oz-casualties",
     "category": "Kibbutz Nir Oz Casualties (Oct 7)",
-    "killed": "~40",
+    "killed": "47",
     "injured": "~30",
-    "source": "Israel Police / Nir Oz Community",
-    "tier": 1,
+    "source": "IDF probe via Jerusalem Post, Mar 2025",
+    "tier": 2,
     "contested": "no",
-    "note": "~79 taken hostage — highest per-capita hostage-taking of any community. ~40 killed. Of 400 residents, 25% killed or taken captive. Bibas family taken hostage: parents + 4-year-old Ariel + 9-month-old Kfir.",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "note": "76 taken hostage — highest per-capita hostage-taking of any community. 47 killed. Of 400 residents, 25% killed or taken captive.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.jpost.com/israel-news/article-846063"
   },
   {
     "id": "total-since-oct7-conflict",
-    "category": "Total Conflict Dead (Oct 7, 2023 – Jul 2026, All Sides)",
-    "killed": "73,110+",
+    "category": "Palestinians Killed in Gaza (since Oct 7, 2023)",
+    "killed": "74,956",
     "injured": "173,599+",
-    "source": "OCHA / Gaza Ministry of Health / WAFA / IDF",
+    "source": "Gaza Health Ministry via Anadolu, Dec 22, 2026",
     "tier": "all",
     "contested": "heavily",
-    "note": "Palestinian deaths counted by Gaza's Health Ministry and OCHA as of early July 2026, combatants and civilians together. On the Israeli side, 1,195 people were killed on Oct 7 and 850+ soldiers afterward, per the IDF.",
-    "lastUpdated": "2026-07-16"
+    "note": "Gaza’s health ministry does not separate fighters from civilians; the UN considers its count reliable. More than 1,000 of the deaths came after the truce of October 10, 2025.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.anews.com.tr/middle-east/2026/12/22/gaza-death-toll-from-israeli-war-nears-75000-as-9-more-palestinians-killed"
   }
 ]

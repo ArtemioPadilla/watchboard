@@ -210,7 +210,8 @@
       "direction": "up",
       "period": "since advance estimate"
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.bea.gov/data/gdp/gross-domestic-product"
   },
   {
     "id": "cpi-inflation-june-2026",
@@ -229,16 +230,15 @@
   },
   {
     "id": "trade-tariff-escalation-jul2026",
-    "label": "New Tariff on Brazil",
+    "label": "Section 301 Tariff on Brazil",
     "value": "25%",
     "color": "red",
-    "source": "USTR (Jul 15, 2026)",
+    "source": "USTR, Jul 15, 2026",
     "contested": true,
-    "contestNote": "Brazil's Lula government calls the 25% Section 301 tariff 'illegal and arbitrarily imposed' and plans a WTO challenge",
-    "delta": "New in July 2026",
-    "deltaNote": "USTR announced a 25% Section 301 tariff on most Brazilian imports over digital-trade, ethanol-access, and deforestation disputes, effective Jul 22 (coffee, beef, avocados, and aircraft parts exempted)",
+    "contestNote": "Brazil’s government calls it illegal and plans a complaint at the World Trade Organization.",
+    "deltaNote": "On most Brazilian imports, in effect since July 22, 2026; coffee, beef, avocados and aircraft parts are exempt.",
     "trend": "up",
-    "lastUpdated": "2026-07-15T14:00:00Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "us-military-budget-fy2026",
@@ -268,6 +268,7 @@
       "period": "since 2022"
     },
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/nchs/products/databriefs/db522.htm"
   }
 ]

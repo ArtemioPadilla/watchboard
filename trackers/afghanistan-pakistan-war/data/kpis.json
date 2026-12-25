@@ -90,27 +90,27 @@
   },
   {
     "id": "ttp-attacks-pakistan",
-    "label": "TTP Attacks in Pakistan (2023)",
-    "value": "1,524",
+    "label": "Militant Attacks in Pakistan (2023)",
+    "value": "641",
     "color": "red",
-    "source": "Pakistan Institute for Conflict and Security Studies",
+    "source": "PICSS via Geo News, 2023",
     "contested": false,
-    "delta": "+65% from 2022",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.geo.tv/latest/525281-2023-concludes-with-69-surge-in-militant-attacks"
   },
   {
     "id": "us-reconstruction-spent",
     "label": "US Reconstruction Aid Spent",
     "value": "$145 billion",
     "color": "amber",
-    "source": "SIGAR 2021",
+    "source": "SIGAR, Aug 2021",
     "contested": false,
     "delta": "2002–2021",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-S-PURL-gpo159506/pdf/GOVPUB-S-PURL-gpo159506.pdf"
   },
   {
     "id": "afghan-girls-out-of-school",
@@ -164,15 +164,14 @@
   {
     "id": "omid-airstrike-killed",
     "label": "Killed in Omid Center Airstrike (Mar 16, 2026)",
-    "value": "411",
+    "value": "269+",
     "color": "red",
-    "source": "Afghan IEA / Al Jazeera",
+    "source": "UNAMA, May 2026 (Taliban say 400+)",
     "contested": true,
-    "contestNote": "Pakistan claims site harbored TTP militants; UN confirmed 143+, Afghan govt revised to 411",
-    "delta": "Mostly drug rehab patients",
-    "trend": "up",
-    "lastUpdated": "2026-03-29T00:00:00Z",
-    "static": true
+    "contestNote": "The UN verified at least 269 deaths and says there may be more; the Taliban government put the toll above 400. Pakistan says it struck a militant site.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://unama.unmissions.org/sites/default/files/2026-05/English%20-%20UNAMA%20HRS%20paper%20on%20cross-border%20civilian%20casualties%20-%20Jan-Mar%202026_Updated_11.05.26.pdf"
   },
   {
     "id": "pak-op-ghazab-kills",
@@ -196,7 +195,8 @@
     "delta": "Highest quarterly toll since 2011; 397 also injured. 64% from airstrikes, 34% from artillery. Single deadliest: Mar 16 Omid Center strike (269 killed).",
     "trend": "up",
     "lastUpdated": "2026-05-13T15:14:18.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://unama.unmissions.org/sites/default/files/2026-05/English%20-%20UNAMA%20HRS%20paper%20on%20cross-border%20civilian%20casualties%20-%20Jan-Mar%202026_Updated_11.05.26.pdf"
   },
   {
     "id": "afghan-child-malnutrition-2026",

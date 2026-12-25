@@ -64,15 +64,16 @@
   },
   {
     "id": "false-positives-jep",
-    "category": "False Positives (Extrajudicial Killings, 2002–2010)",
-    "killed": "6,402 (JEP minimum) – ~10,000",
+    "category": "False Positives (Extrajudicial Killings by the Army)",
+    "killed": "7,961",
     "injured": "Unknown",
-    "source": "Jurisdicción Especial para la Paz (JEP) – Caso 03, 2021",
-    "tier": 1,
+    "source": "JEP via Cambio, Nov 2026",
+    "tier": 3,
     "contested": "evolving",
-    "note": "JEP has confirmed a minimum of 6,402 victims of extrajudicial killings by the Colombian Army, presented as combat kills. Some NGO estimates exceed 10,000. Majority of cases occurred 2002–2008 under Uribe Democratic Security policy.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "The peace court (JEP) has registered 7,961 victims killed by the army and presented as combat kills, up from the 6,402 of its 2021 count; the figure is provisional. Majority of cases occurred 2002–2008 under Uribe Democratic Security policy.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://cambiocolombia.com/poder/articulo/2026/11/la-jep-elevo-la-cifra-del-horror-registro-7961-casos-de-falsos-positivos"
   },
   {
     "id": "paramilitary-auc-victims",
@@ -84,89 +85,97 @@
     "contested": "partial",
     "note": "The Truth Commission (CEV) attributes 205,028 of 450,664 conflict homicides between 1985 and 2018 (45%) to paramilitary groups as a whole, not only the AUC. Massacres were the primary tactic. Paras also displaced hundreds of thousands from land seized for agrarian and criminal interests.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.swissinfo.ch/spa/las-cifras-que-deja-el-informe-de-la-comisi%c3%b3n-de-la-verdad-en-colombia/47711396"
   },
   {
     "id": "palace-of-justice-1985",
     "category": "Palace of Justice Siege (Nov 1985)",
-    "killed": "~100 (including 11 Supreme Court justices)",
+    "killed": "94, plus 11 disappeared",
     "injured": "Dozens",
-    "source": "Comisión de la Verdad sobre los hechos del Palacio de Justicia (2009)",
+    "source": "Supreme Court of Colombia",
     "tier": 1,
     "contested": "yes",
     "note": "Deaths include those killed in M-19 siege and army retaking. Additionally, approximately 11 individuals who survived the siege 'disappeared' — later evidence points to army extrajudicial executions post-rescue.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://cortesuprema.gov.co/holocausto-corte-suprema-de-justicia/"
   },
   {
     "id": "banana-massacre-1928",
     "category": "Banana Massacre (December 1928)",
     "killed": "47 (official) – 1,000+ (alternative)",
     "injured": "Unknown",
-    "source": "Archivo General de la Nación / Marcelo Bucheli (2005)",
+    "source": "El Heraldo (Cortés Vargas; US Embassy)",
     "tier": 3,
     "contested": "heavily",
     "note": "Colombian government initially reported 47 deaths at the United Fruit Company strike in Ciénaga. Congressman Jorge Eliécer Gaitán claimed up to 1,000 in 1929 congressional debate. García Márquez's fictional account cemented the higher figure in collective memory.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elheraldo.co/magdalena/colombia-recuerda-los-91-anos-de-la-masacre-de-las-bananeras-685750"
   },
   {
     "id": "farc-kidnapping-hostages",
     "category": "FARC Kidnapping Victims",
-    "killed": "~1,000 died in captivity",
-    "injured": "8,000+ held over conflict duration",
-    "source": "Fundación País Libre / JEP Caso 01",
+    "killed": "698 died; ~2,000 never returned",
+    "injured": "21,396 kidnapped",
+    "source": "JEP Case 01 via El Tiempo",
     "tier": 2,
     "contested": "partial",
-    "note": "FARC kidnapped an estimated 27,000 people over the conflict period. JEP Caso 01 focuses on the most serious cases. Hundreds died in captivity from illness, abuse, or escape attempts.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "The peace court (JEP) counts 21,396 people kidnapped by the FARC. JEP Caso 01 focuses on the most serious cases. Hundreds died in captivity from illness, abuse, or escape attempts.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.eltiempo.com/justicia/jep-colombia/desaparecidos-que-paso-con-los-secuestrados-asesinados-por-las-farc-733435"
   },
   {
     "id": "paro-nacional-2021",
     "category": "Paro Nacional Protest Deaths (2021)",
-    "killed": "46+ (INDEPAZ)",
+    "killed": "46",
     "injured": "~1,800 documented cases of violence",
-    "source": "INDEPAZ / UN Human Rights Colombia (2021)",
+    "source": "UN Human Rights Office, Dec 2021",
     "tier": 3,
     "contested": "yes",
-    "note": "INDEPAZ documented 46+ deaths during 2021 national strike protests, most attributed to ESMAD riot police and military. Government disputed higher figures. UN High Commissioner for Human Rights issued formal concern over disproportionate use of force.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "The UN verified 46 deaths in the protests; the Colombian group Indepaz counted 80. Government disputed higher figures. UN High Commissioner for Human Rights issued formal concern over disproportionate use of force.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.diariolibre.com/actualidad/internacional/onu-atribuye-a-policia-colombiana-28-muertes-de-46-constatadas-en-protestas-KB30464907"
   },
   {
     "id": "icrc-displacement-2025",
-    "category": "Conflict Displacement 2025 (ICRC Annual Report)",
-    "killed": "Ongoing — hundreds of conflict-related deaths",
-    "injured": "Displacement doubled year-on-year",
-    "source": "ICRC Colombia Annual Report, released May 2026",
+    "category": "Killed or Injured by Explosives (2025, Red Cross)",
+    "killed": "Unknown",
+    "injured": "965 killed or injured",
+    "source": "ICRC, May 2026 (2025 data)",
     "tier": 1,
     "contested": "no",
     "note": "The ICRC's report of May 2026 called 2025 the worst year in a decade for the conflict's humanitarian consequences. Displacement doubled; Catatumbo (~80,000 people in January 2025), Chocó, Cauca and Putumayo were the worst hit.",
-    "lastUpdated": "2026-05-19",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.icrc.org/en/news-release/icrc-report-failure-respect-rules-war-deepened-humanitarian-crisis-colombia-2025"
   },
   {
     "id": "choco-earthquake-2026",
     "category": "2026 Chocó Earthquake (Pacific Coast)",
     "killed": "335",
     "injured": "4,516",
-    "source": "UNGRD",
-    "tier": 2,
+    "source": "UNGRD via Vanguardia, Oct 9, 2026",
+    "tier": 3,
     "contested": "heavily",
     "note": "Magnitude 7.4, near San José del Palmar, Chocó, on Aug 10. By Sept 2 there were 293,743 affected families, 201,005 damaged homes and 36,336 destroyed.",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://www.vanguardia.com/colombia/2026/10/10/terremoto-en-colombia-estas-son-las-cifras-de-muertos-heridos-y-viviendas-afectadas-tras-dos-meses/"
   },
   {
     "id": "de-la-espriella-offensive-casualties-2026",
     "category": "FARC Dissident Casualties — De la Espriella Security Offensive (Aug–Sept 2026)",
-    "killed": "31+ (Operation AMÓN: 8, Aug 27; Operation Azarías: 20-23, Aug 31-Sept 2)",
+    "killed": "34",
     "injured": "Unknown; 5-6 captured, 2 minors rescued in Operation Azarías",
-    "source": "Colombian Presidency / El Tiempo / Infobae, Aug-Sept 2026",
-    "tier": 2,
+    "source": "Forensic institute via La Silla Vacía, Sep 2026",
+    "tier": 3,
     "contested": "heavily",
-    "note": "Government count of two operations: AMÓN (8 killed, Aug 27) and Azarías (up to 23, Aug 31-Sept 2). Critics, among them Senator Iván Cepeda and Ombudsman Iris Marín, condemned the president's photos among 23 body bags as degrading treatment of the dead.",
-    "lastUpdated": "2026-09-02",
-    "static": true
+    "note": "President de la Espriella's opening security offensive against Iván Mordisco's EMC/Carolina Ramírez Front dissidents produced two major air-ground operations in his first 25 days: Operation AMÓN (Aug 27, Guaviare, 10 bodies, three of them minors) and Operation Azarías (Aug 31-Sept 2, Miraflores/Guaviare, 24 bodies, two of them minors, including top Carolina Ramírez commander alias 'Tigre'/'Pintado', identified via fingerprinting).",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.lasillavacia.com/en-vivo/dos-menores-murieron-en-bombardeo-en-miraflores-confirmo-medicina-legal/"
   }
 ]

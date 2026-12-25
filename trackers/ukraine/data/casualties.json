@@ -62,49 +62,52 @@
   },
   {
     "id": "ukrainians-displaced-total",
-    "category": "Displaced Ukrainians (Total)",
-    "killed": "0",
-    "injured": "N/A",
-    "source": "UNHCR / IOM",
+    "category": "Displaced Ukrainians",
+    "killed": "N/A",
+    "injured": "5.9M abroad, 3.7M inside Ukraine",
+    "source": "UNHCR Global Report 2025",
     "tier": 1,
     "contested": "no",
-    "note": "Approximately 6 million Ukrainians are registered as refugees in Europe and other countries; 4 million are internally displaced persons (IDPs). Total displacement reached 14+ million at peak in spring 2022. Europe's largest refugee crisis since WWII.",
-    "lastUpdated": "2026-04-25"
+    "note": "Total displacement reached 14+ million at peak in spring 2022. Europe's largest refugee crisis since WWII.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.unhcr.org/sites/default/files/2026-06/global-report-2025-situation-overview-ukraine.pdf"
   },
   {
     "id": "ukrainian-pows",
-    "category": "Ukrainian POWs in Russian Custody",
-    "killed": "Unknown",
-    "injured": "Unknown",
-    "source": "Ukrainian Human Rights Ombudsman / ICRC",
+    "category": "Ukrainians in Russian Custody (soldiers and civilians)",
+    "killed": "N/A",
+    "injured": "~7,000 held",
+    "source": "Zelensky, Feb 2026, via Yahoo News",
     "tier": 2,
     "contested": "yes",
-    "note": "Ukraine estimates thousands of Ukrainian civilians and military personnel are held as POWs in Russia. ICRC access to POWs is severely restricted. Reports of torture, starvation, and executions in Russian detention.",
-    "lastUpdated": "2026-04-25"
+    "note": "President Zelensky put the number at about 7,000 in February 2026. ICRC access to POWs is severely restricted. Reports of torture, starvation, and executions in Russian detention.",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "holodomor-historical-deaths",
     "category": "Holodomor Victims (1932–33)",
-    "killed": "3,500,000–7,500,000",
+    "killed": "3.9 million",
     "injured": "N/A",
-    "source": "Harvard Ukrainian Research Institute / Ukrainian Institute of National Memory",
+    "source": "Harvard Ukrainian Research Institute",
     "tier": 3,
     "contested": "heavily",
-    "note": "Scholarly estimates of Holodomor deaths range from 3.5 million (minimum conservative) to 7.5 million. The Ukrainian Institute of National Memory uses 7-10 million. Soviet-era records were falsified; demographic reconstruction is the primary methodology.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "Harvard’s Ukrainian Research Institute estimates 3.9 million deaths; the Ukrainian Institute of National Memory uses higher figures. The famine was deliberately engineered; a UN-recognized genocide by 30+ countries. Soviet-era records were falsified; demographic reconstruction is the primary methodology.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://gis.huri.harvard.edu/population-losses"
   },
   {
     "id": "wwii-ukraine-total-deaths",
     "category": "Ukrainian Deaths in WWII (Total)",
-    "killed": "~8,000,000",
+    "killed": "8–10 million",
     "injured": "N/A",
-    "source": "Ukrainian Institute of National Memory / Encyclopedia Britannica",
-    "tier": 3,
+    "source": "Ukrinform, May 9, 2019",
+    "tier": 2,
     "contested": "evolving",
-    "note": "An estimated 8 million Ukrainians died during WWII from combat, Nazi occupation atrocities, Holocaust, and famine. This includes ~1.5 million Jews killed in Holocaust by Bullets. Ukraine lost the highest percentage of population of any major belligerent.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "Between 8 and 10 million Ukrainians, about 5 million of them civilians, died during WWII from combat, Nazi occupation atrocities, Holocaust, and famine. This includes ~1.5 million Jews killed in Holocaust by Bullets. Ukraine lost the highest percentage of population of any major belligerent.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://ukrinform.net/rubric-society/2696584-ukraine-marks-day-of-victory-over-nazism-in-world-war-ii.html"
   },
   {
     "id": "babi-yar-victims",
@@ -116,64 +119,70 @@
     "contested": "no",
     "note": "33,771 Jews were killed at Babi Yar on September 29-30, 1941 — one of the largest single massacres of the Holocaust. Over subsequent years of Nazi occupation, an estimated 100,000-150,000 additional victims were killed at the site, including Soviet POWs, Roma, Ukrainian nationalists, and psychiatric patients.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://encyclopedia.ushmm.org/content/en/article/kiev-and-babi-yar"
   },
   {
     "id": "azovstal-defenders-captured",
     "category": "Azovstal Defenders Taken POW",
-    "killed": "~200+",
-    "injured": "Unknown",
-    "source": "Ukrainian General Staff / Reuters",
-    "tier": 1,
+    "killed": "N/A",
+    "injured": "2,439 captured",
+    "source": "Russian Defence Ministry via Al Jazeera, May 21, 2022",
+    "tier": 2,
     "contested": "evolving",
     "note": "2,439 Ukrainian defenders surrendered at Azovstal (May 16-20, 2022). An unknown number were killed in the 82-day siege. Many exchanged in subsequent prisoner swaps through 2023-24.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2022/5/21/russia-azovstal-siege-over-full-control-ukraines-mariupol"
   },
   {
     "id": "russian-civilian-border-deaths",
-    "category": "Russian Civilian Deaths (Border Regions)",
-    "killed": "500+",
+    "category": "Russian Civilians Killed in the War (to May 2025)",
+    "killed": "621+",
     "injured": "2,000+",
-    "source": "Russian government claims / independent Russian media",
-    "tier": 3,
+    "source": "Russian investigators via The Moscow Times, Aug 11, 2025",
+    "tier": 2,
     "contested": "yes",
-    "note": "Russian border regions (Belgorod, Bryansk, Kursk) have experienced civilian casualties from Ukrainian cross-border operations and drone strikes. Russia claims high figures for propaganda purposes; independent documentation suggests several hundred killed. Russia evacuated 130,000 residents from Belgorod Oblast during 2024.",
-    "lastUpdated": "2026-04-25"
+    "note": "Russian border regions (Belgorod, Bryansk, Kursk) have experienced civilian casualties from Ukrainian cross-border operations and drone strikes. Russia claims high figures for propaganda purposes; Russian investigators counted at least 621 civilians killed by May 2025, and the number has grown since. Russia evacuated 130,000 residents from Belgorod Oblast during 2024.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.themoscowtimes.com/2025/08/11/belgorod-governor-says-over-24k-civilians-injured-in-ukrainian-strikes-since-invasion-a90164"
   },
   {
     "id": "mh17-passengers",
     "category": "MH17 Victims",
     "killed": "298",
     "injured": "0",
-    "source": "Dutch Safety Board / JIT",
-    "tier": 1,
+    "source": "District Court of The Hague, Nov 17, 2022",
+    "tier": 3,
     "contested": "no",
     "note": "Malaysia Airlines Flight MH17 was shot down on July 17, 2014 over eastern Ukraine, killing all 298 aboard: 196 Dutch, 43 Malaysian, 27 Australian, 12 Indonesian, 10 British, 4 German, 4 Belgian, 3 Philippine, and 1 Canadian citizen. Destroyed by Russian Buk missile per Dutch Safety Board and JIT.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.rechtspraak.nl/english/high-profile-cases/flight-mh17-trial/2022/summary-17-november-2022"
   },
   {
     "id": "ukrainian-children-deported",
     "category": "Ukrainian Children Forcibly Transferred to Russia",
-    "killed": "Unknown",
-    "injured": "N/A",
-    "source": "Ukrainian Human Rights Ombudsman / Yale HRL / US State Dept",
+    "killed": "N/A",
+    "injured": "20,500+ recorded; 2,129 returned",
+    "source": "European External Action Service, May 2026",
     "tier": 1,
     "contested": "yes",
-    "note": "Yale Human Rights Lab and Ukrainian authorities estimate 19,000+ children forcibly transferred to Russia for adoption and re-education. ICC issued arrest warrants for Putin and Maria Lvova-Belova specifically for this. The exact number cannot be verified due to Russian non-cooperation.",
-    "lastUpdated": "2026-04-25"
+    "note": "More than 20,500 children are recorded as possibly deported to Russia, and 2,129 have been returned. ICC issued arrest warrants for Putin and Maria Lvova-Belova specifically for this. Russia characterizes transfers as 'humanitarian.'",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Factsheet_Bringing_Ukrainian_children_back_home.pdf"
   },
   {
     "id": "donbas-conflict-2014-2022",
     "category": "Donbas War Deaths (2014–2022)",
     "killed": "~14,000",
     "injured": "~30,000",
-    "source": "UN Human Rights Monitoring Mission Ukraine",
-    "tier": 1,
+    "source": "International Crisis Group",
+    "tier": 3,
     "contested": "partial",
     "note": "The UN documented approximately 14,000 conflict-related deaths in Donbas from April 2014 to February 2022: approximately 3,370 Ukrainian forces, 5,650 DPR/LPR combatants, and 3,360 civilians. Approximately 7,000 remain of unresolved status. This period predates the full-scale invasion.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://crisisgroup.org/node/16974"
   }
 ]

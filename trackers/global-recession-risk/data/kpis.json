@@ -20,15 +20,21 @@
   {
     "id": "us-gdp-q4-2025",
     "label": "US GDP Q4 2025",
-    "value": "+0.7%",
+    "value": "+0.5%",
     "color": "amber",
-    "source": "BEA, Mar 13 2026",
+    "source": "BEA, Apr 30, 2026",
     "contested": false,
-    "delta": "-3.7pp",
+    "delta": "-3.9pp",
     "deltaNote": "vs Q3 2025 (+4.4%); Q1 2026 advance now shows rebound to +2.0% (Apr 30, 2026)",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "deltaDetail": {
+      "value": -3.9,
+      "direction": "down",
+      "period": "vs Q3 2025"
+    },
+    "sourceUrl": "https://www.bea.gov/news/2026/gdp-advance-estimate-1st-quarter-2026"
   },
   {
     "id": "global-gdp-2026-forecast",

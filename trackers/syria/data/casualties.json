@@ -39,59 +39,52 @@
   {
     "id": "chemical-weapons-victims",
     "category": "Chemical Weapons Attack Victims",
-    "killed": "1,500–2,000+",
+    "killed": "1,514",
     "injured": "5,000+",
-    "source": "OPCW / UN Commission of Inquiry",
-    "tier": 1,
+    "source": "Syrian Network for Human Rights (Nov 2024)",
+    "tier": 3,
     "contested": "yes",
     "note": "Ghouta, sarin, Aug 2013: ~281–1,429 killed. Khan Shaykhun, sarin, Apr 2017: 92; Douma, chlorine, Apr 2018: ~43. Russia and Assad blamed rebels for most attacks, which OPCW and UN findings reject.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://snhr.org/wp-content/uploads/2024/11/S241110E.pdf"
   },
   {
     "id": "detention-deaths",
-    "category": "Deaths in Regime Detention",
-    "killed": "14,000+",
+    "category": "Killed Under Torture by the Assad Government",
+    "killed": "15,051+",
     "injured": "N/A",
-    "source": "Amnesty International / SNHR / Caesar Files",
+    "source": "Syrian Network for Human Rights (Oct 2023)",
     "tier": 3,
     "contested": "yes",
-    "note": "The 'Caesar Files' — 55,000 photos of 11,000+ tortured detainees smuggled out by a defector — documented systematic death in detention. SNHR estimates 14,000+ detention deaths; Amnesty says Saydnaya Prison alone was an 'extermination camp.' True figure likely higher.",
-    "lastUpdated": "2026-04-25"
+    "note": "The 'Caesar Files' — 55,000 photos of 11,000+ tortured detainees smuggled out by a defector — documented systematic death in detention. The Syrian Network for Human Rights counts more than 15,051 deaths under torture; Amnesty says Saydnaya Prison alone was an 'extermination camp.' True figure likely higher.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://snhr.org/wp-content/uploads/2023/10/R231007E.pdf"
   },
   {
     "id": "russian-military-casualties",
     "category": "Russian Military Casualties in Syria",
-    "killed": "~115 (officially acknowledged)",
+    "killed": "116 official; 543+ (BBC)",
     "injured": "Unknown",
-    "source": "Russian MOD / Fontanka.ru investigation",
+    "source": "The Moscow Times / BBC Russian (Dec 2024)",
     "tier": 2,
     "contested": "heavily",
-    "note": "Russia officially acknowledged ~115 servicemen killed in Syria through 2023. Investigative journalists (Fontanka, Bellingcat) estimate hundreds more private military contractors (Wagner Group) killed — especially in the February 2018 US airstrike near Deir ez-Zor that killed ~200–300 Wagner fighters.",
-    "lastUpdated": "2026-04-25",
-    "static": true
-  },
-  {
-    "id": "refugee-deaths-route",
-    "category": "Refugee Deaths in Flight / Mediterranean",
-    "killed": "5,000+",
-    "injured": "Unknown",
-    "source": "IOM Missing Migrants Project",
-    "tier": 2,
-    "contested": "partial",
-    "note": "IOM tracked 5,000+ Syrian and mixed-nationality refugee deaths in Mediterranean crossings 2015–2024. The September 2015 death of Alan Kurdi (a 3-year-old Syrian boy) became a globally iconic image of the refugee crisis. Total deaths including overland routes higher.",
-    "lastUpdated": "2026-04-25"
+    "note": "Russia acknowledged 116 servicemen killed in Syria by 2019; the BBC’s Russian service identified at least 543 dead by 2024, Wagner fighters included. Investigative journalists (Fontanka, Bellingcat) estimate hundreds more private military contractors (Wagner Group) killed — especially in the February 2018 US airstrike near Deir ez-Zor that killed ~200–300 Wagner fighters.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.themoscowtimes.com/2024/12/10/russia-lost-550-soldiers-in-2015-2024-syria-intervention-bbc-a87281"
   },
   {
     "id": "hezbollah-iran-casualties",
-    "category": "Hezbollah & Iranian Forces Killed in Syria",
-    "killed": "~2,000 (Hezbollah) + ~800 (IRGC/Iranians)",
+    "category": "Hezbollah Fighters Killed in Syria",
+    "killed": "1,233+",
     "injured": "Unknown",
-    "source": "SOHR / various media compilations",
+    "source": "Arab Gulf States Institute, funeral count",
     "tier": 3,
     "contested": "yes",
-    "note": "SOHR estimates ~2,000+ Hezbollah fighters killed 2013–2024. Iran acknowledged IRGC 'advisors' killed; full figures withheld.",
-    "lastUpdated": "2026-04-25"
+    "note": "Hezbollah suffered its heaviest battlefield losses since 2006 Lebanon War fighting for Assad. A count of funerals gives at least 1,233 Hezbollah dead. Iran acknowledged IRGC 'advisors' killed; full figures withheld.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://agsi.org/analysis/the-heavy-price-of-lebanese-hezbollahs-military-engagement-in-syria/"
   },
   {
     "id": "damascus-cafe-bombing-jul2-2026",
@@ -103,19 +96,21 @@
     "contested": "partial",
     "note": "IED at the Al-Mushairiya Cafe near Damascus's Palace of Justice killed at least nine people — including six named lawyers — and wounded 22 on July 2, 2026. Initial wire reports ranged from 5 to 10 killed before the toll was confirmed. No group claimed responsibility.",
     "lastUpdated": "2026-07-16",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/7/2/whats-behind-the-deadly-bombing-of-a-crowded-damascus-cafe"
   },
   {
     "id": "kobani-prison-fire-sep12-2026",
     "category": "Kobani Prison Fire & Riot (Sep 12, 2026)",
-    "killed": "7-10",
+    "killed": "10",
     "injured": "Dozens (burns/smoke inhalation)",
-    "source": "SOHR / Al Jazeera / Times of Israel",
+    "source": "Rudaw (Sep 17, 2026)",
     "tier": 2,
     "contested": "evolving",
-    "note": "State media first reported 7 dead; SOHR counts 9-10, after two of the injured died. The fire broke out during a riot by inmates who feared a transfer to Aleppo; its cause is unconfirmed.",
-    "lastUpdated": "2026-09-17",
-    "static": true
+    "note": "State media initially reported 7 dead; SOHR counted 9, and the final count was 10 by Sep 17, as some of the injured died. Fire broke out during a riot at a Kurdish-administered prison in Kobani after inmates feared a transfer to Aleppo, amid unrest over the killing of former Kurdish fighter Sami Shekhmous Hiso.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://rudaw.net/english/categories/syria/1079333/rojava-prison-fire-death-toll-rises-to-10"
   },
   {
     "id": "suwayda-tal-al-hadid-clashes-jul2026",
@@ -127,6 +122,7 @@
     "contested": "evolving",
     "note": "Renewed clashes between the Druze-led National Guard and Syrian government forces in the Tal al-Hadid area west of Suwayda city, beginning late July 2 and continuing into July 3, 2026. Figures preliminary as reinforcement and sporadic fire continued in following days.",
     "lastUpdated": "2026-07-16",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.al-monitor.com/originals/2026/07/clashes-between-druze-fighters-syrian-forces-raise-fears-renewed-violence"
   }
 ]

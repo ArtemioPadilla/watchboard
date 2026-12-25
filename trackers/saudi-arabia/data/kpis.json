@@ -93,14 +93,15 @@
   },
   {
     "id": "military-budget",
-    "label": "Defense Expenditure (2024)",
-    "value": "$80.3 billion",
+    "label": "Defense Expenditure (2025)",
+    "value": "$83.2 billion",
     "color": "red",
-    "source": "SIPRI Yearbook 2025",
+    "source": "SIPRI (Apr 2026, 2025 data)",
     "contested": false,
-    "delta": "Largest in Middle East; 7th globally",
-    "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "delta": "Eighth largest in the world",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf"
   },
   {
     "id": "q1-2026-budget-deficit",
@@ -124,6 +125,7 @@
     "delta": "Contraction projected after 4.6% growth in 2025, due to Hormuz closure and the Middle East conflict",
     "trend": "down",
     "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value": -6.4, "direction": "down", "period": "since Apr 2026 WEO (3.1%)"}
+    "deltaDetail": {"value": -6.4, "direction": "down", "period": "since Apr 2026 WEO (3.1%)"},
+    "sourceUrl": "https://www.arabnews.pk/business/saudi-arabia-to-outpace-global-growth-with-79-expansion-in-2027-imf-3003994"
   }
 ]

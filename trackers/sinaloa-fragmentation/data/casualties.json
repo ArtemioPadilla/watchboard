@@ -61,38 +61,17 @@
     "sourceUrl": "https://www.luznoticias.mx/2025-10-08/sinaloa/enfrentamientos-en-la-sierra-de-badiraguato-dejan-450-desplazados-jose-paz-lopez-elenes/262394"
   },
   {
-    "id": "concordia-displacement",
-    "category": "Concordia Municipality — Highest Displaced Count",
-    "killed": "Unknown",
-    "injured": "0",
-    "source": "Sinaloa State Authorities",
-    "tier": 1,
-    "contested": "partial",
-    "note": "261 displaced families documented by mid-2025 — the highest single-municipality count in the conflict. Communities including El Palmito, El Espinal, and others effectively abandoned.",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "cosala-displacement",
-    "category": "Cosalá Municipality — Displaced Families",
-    "killed": "Unknown",
-    "injured": "0",
-    "source": "Sinaloa State Authorities",
-    "tier": 1,
-    "contested": "partial",
-    "note": "238 displaced families recorded by mid-2025. Multiple factions controlling territory simultaneously makes civilian life untenable in this central Sinaloa municipality.",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
     "id": "first-week-war-deaths",
-    "category": "First Week of Open War (Sep 9–17, 2024)",
-    "killed": "50+",
+    "category": "First 11 Days of Open War (Sep 9–20, 2024)",
+    "killed": "53",
     "injured": "Unknown",
-    "source": "Noroeste / Reuters",
+    "source": "Reuters via The Star, Sep 20, 2024",
     "tier": 2,
     "contested": "evolving",
-    "note": "More than 50 killed in the first seven days following La Mayiza's September 9 offensive. Bodies found with faction symbols (sombreros, pizza slices) as psychological warfare. Schools closed, Independence Day celebrations cancelled.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "Reuters counted 53 dead by September 20, 11 days after La Mayiza's September 9 offensive. Bodies found with faction symbols (sombreros, pizza slices) as psychological warfare. Schools closed, Independence Day celebrations cancelled.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.thestar.com.my/news/world/2024/09/21/more-than-100-killed-or-missing-as-sinaloa-cartel-war-rages-in-mexico"
   },
   {
     "id": "mazatlan-homicides-2025",
@@ -104,7 +83,8 @@
     "contested": "no",
     "note": "227% increase over same period in 2024. Tourist hub swept into conflict as factions contest Mazatlán's criminal plaza. Significant impact on hospitality sector occupancy.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.latintimes.com/turf-wars-between-los-chapitos-la-mayiza-spread-across-sinaloa-reaching-tourist-hub-mazatlan-590826"
   },
   {
     "id": "army-clash-october-2024",
@@ -116,7 +96,8 @@
     "contested": "no",
     "note": "Mexican Army kills 19 suspected cartel combatants in the bloodiest single military engagement with narco-traffickers in years. One local commander arrested. Occurred during peak violence period.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://aljazeera.com/news/2024/10/23/sinaloa-shootout-mexico-troops-kill-19-suspected-cartel-members"
   },
   {
     "id": "navy-raid-march-2026",
@@ -134,26 +115,28 @@
   {
     "id": "tierra-blanca-june-2025",
     "category": "Tierra Blanca Neighborhood Clashes (Jun 2025)",
-    "killed": "3+",
+    "killed": "3",
     "injured": "Unknown",
-    "source": "El Universal / Reforma",
-    "tier": 2,
+    "source": "Luz Noticias, Jun 15, 2025",
+    "tier": 3,
     "contested": "no",
-    "note": "At least 3 killed when La Mayiza destroyed a Chapitos armored truck with a .50-caliber rifle in Tierra Blanca, June 15–16, 2025. Occurred just two days after Security Secretary García Harfuch arrived with 1,400 Army troops.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "Three people were killed when La Mayiza destroyed a Chapitos armored truck with a .50-caliber rifle in Tierra Blanca, June 15–16, 2025. Occurred just two days after Security Secretary García Harfuch arrived with 1,400 Army troops.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.luznoticias.mx/2025-06-15/policiaca/un-antidron-cuernos-de-chivo-un-fusil-m4-granadas-y-lanzagranadas-lo-asegurado-en-tierra-blanca-culiacan/248581"
   },
   {
     "id": "civilians-sinaloa-2025",
-    "category": "Civilian Homicides Sinaloa (Jan–Aug 2025)",
+    "category": "Civilians Killed in Sinaloa (Jan 1 – Jul 25, 2025)",
     "killed": "571+",
     "injured": "Unknown",
-    "source": "InSight Crime / ACLED",
+    "source": "CNN analysis of ACLED data (via KRDO), Aug 18, 2025",
     "tier": 3,
     "contested": "evolving",
-    "note": "At least 571 civilians killed in Sinaloa in the first eight months of 2025 according to conflict tracking organizations. Includes non-combatants caught in crossfire, extortion victims, and witnesses.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "At least 571 civilians killed in Sinaloa between January 1 and July 25, 2025, by a CNN analysis of ACLED data. Includes non-combatants caught in crossfire, extortion victims, and witnesses.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://krdo.com/news/2025/08/18/a-cartel-war-bleeding-sinaloa-dry-homicides-rise-400-in-the-year-after-the-fall-of-el-mayo/"
   },
   {
     "id": "culiacan-rehab-center-massacre-apr2026",
@@ -183,15 +166,16 @@
   },
   {
     "id": "culiacan-good-friday-killings-apr4-2026",
-    "category": "Culiacán Good Friday Killings (Apr 4, 2026)",
+    "category": "Culiacán Good Friday Killings (Apr 3, 2026)",
     "killed": "8",
     "injured": "Unknown",
-    "source": "Proceso / El Diario del Noroeste",
-    "tier": 2,
+    "source": "Sinaloa State Attorney General's Office via Turquesa News, Apr 4, 2026",
+    "tier": 3,
     "contested": "no",
     "note": "Sinaloa led Mexico's homicides that day. One of the dead is a municipal officer shot on a motorcycle, the 34th Culiacán officer killed since September 2024. Local journalists tie the killings to the Chapitos–Mayitos dispute.",
     "lastUpdated": "2026-04-08T14:30:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://turquesanews.mx/mexico/viernes-santo-y-mortal-ocho-asesinatos-en-sinaloa/"
   },
   {
     "id": "escuinapa-5th-officer-killed-apr8-2026",
@@ -203,7 +187,8 @@
     "contested": "no",
     "note": "A fifth Escuinapa municipal police officer was intercepted and killed at his home on April 8, 2026 — nine days after the March 31 ambush killed 4. The residential killing triggered a mass resignation: 32 officers (~40% of the municipal force) submitted resignation papers. Governor Rocha Moya deployed 1,190 troops in response.",
     "lastUpdated": "2026-04-11T14:22:15.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elimparcial.com/mexico/2026/04/11/policias-renuncian-masivamente-en-escuinapa-sinaloa-tras-homicidio-de-5-elementos/"
   },
   {
     "id": "aguaruto-prison-riot-may31-2026",
@@ -215,7 +200,8 @@
     "contested": "no",
     "note": "The riot began at ~5:00 AM in Module 7 of the state's main prison, after inmates had been drinking, authorities say. The alert reached security forces 2.5 hours later.",
     "lastUpdated": "2026-06-02T14:50:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.infobae.com/mexico/2026/05/31/enfrentamiento-en-el-penal-de-aguaruto-deja-reos-heridos-y-fallecidos-en-culiacan-sinaloa/"
   },
   {
     "id": "culiacan-boulevard-madero-apr10-2026",
@@ -227,30 +213,20 @@
     "contested": "no",
     "note": "Two men killed in a drive-by shooting on Boulevard Francisco I. Madero at Venustiano Carranza Avenue in central Culiacán at 5:30 PM on April 10, 2026. Victims were in a white Mazda; one identified as Christian Manuel 'N' (30, nurse). A 62-year-old woman on a public transit bus was injured by shrapnel as collateral damage.",
     "lastUpdated": "2026-04-11T14:22:15.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.informador.mx/mexico/violencia-en-culiacan-ataque-armado-deja-dos-muertos-y-una-pasajera-de-autobus-herida-como-victima-colateral-20260410-0081.html"
   },
   {
     "id": "culiacan-influencer-killings-pattern",
-    "category": "Social Media Influencers Killed (Culiacán, Sep 2024–Present)",
-    "killed": "9-12",
+    "category": "Social Media Influencers Killed (Sinaloa, since Sep 2024)",
+    "killed": "8–12",
     "injured": "Unknown",
-    "source": "CNN / Sopitas / Infobae",
+    "source": "CNN, Aug 5, 2026 (citing local media)",
     "tier": 2,
     "contested": "evolving",
     "note": "Mexican media name at least nine; CNN put the total at 'at least 12' on Aug 8, 2026. Several had appeared on hit lists in cartel messages.",
-    "lastUpdated": "2026-08-09T15:45:00.000Z"
-  },
-  {
-    "id": "sinaloa-monthly-homicides-jun-jul-2026",
-    "category": "Sinaloa Statewide Intentional Homicides (Jun–Jul 2026)",
-    "killed": "254",
-    "injured": "Unknown",
-    "source": "Noroeste Ejecutómetro / Azteca Sinaloa",
-    "tier": 2,
-    "contested": "no",
-    "note": "June 2026 closed with 116 intentional homicides statewide — the second most violent month of 2026 after May's 124. July 2026 recorded 138 violent deaths (average 4.5/day) per Noroeste's Ejecutómetro tally, and closed as the most violent month of 2026 for women with 12 femicide investigations (38 femicides accumulated for the year as of July 31, most in Culiacán).",
-    "lastUpdated": "2026-08-09T15:45:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.cnn.com/2026/08/05/americas/mexican-influencer-cesar-gastelum-shot-scli-intl"
   },
   {
     "id": "mazatlan-violence-shift-aug2026",
@@ -262,75 +238,19 @@
     "contested": "no",
     "note": "Homicides and injuries in the first week of August; until June the city averaged five homicides a month. The Navy sent 1,700+ personnel on Aug 8.",
     "lastUpdated": "2026-08-18T14:06:30.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.infobae.com/mexico/2026/08/13/marina-despliega-casi-dos-mil-elementos-en-mazatlan-ante-incremento-de-violencia-por-guerra-de-los-chapitos-y-mayos/"
   },
   {
     "id": "sinaloa-femicides-2026-total",
-    "category": "Femicides (Sinaloa State, 2026 YTD)",
-    "killed": "71",
+    "category": "Femicides (Sinaloa, Jan–Sep 2026)",
+    "killed": "90",
     "injured": "N/A",
-    "source": "Fiscalía General del Estado de Sinaloa (State Attorney General Claudia Zulema Sánchez Kondo)",
+    "source": "State legislator Irma Moreno via Uno TV, Oct 20, 2026",
     "tier": 2,
     "contested": "evolving",
-    "note": "State prosecutors' count as of Aug 27, with a marked rise in August in Mazatlán and Escuinapa. The collective 'No se metan con nuestras hijas' had counted 47 by mid-July.",
-    "lastUpdated": "2026-08-29T18:21:09.000Z"
-  },
-  {
-    "id": "attacks-against-searchers-2026",
-    "category": "Attacks on Search-Collective (Buscadoras) Members (2026)",
-    "killed": "2",
-    "injured": "2",
-    "source": "Infobae / El Financiero / Sabuesos Guerreras",
-    "tier": 2,
-    "contested": "no",
-    "note": "Killed: Rubí Patricia Gómez-Tagle, in Mazatlán in February, and Rodrigo Ernesto, son of a searcher, in Culiacán in June. On August 29 the founder of 'Voces Unidas por la Vida', Alma Rosa Rojo Medina, and her daughter were shot.",
-    "lastUpdated": "2026-09-11T00:00:00.000Z"
-  },
-  {
-    "id": "culiacan-mazatlan-sep23-sep24-2026-incidents",
-    "category": "Culiacán & Mazatlán — Five Separate Incidents (Sep 23–24, 2026)",
-    "killed": "3",
-    "injured": "9",
-    "source": "Noroeste / Línea Directa / El Financiero / Infobae / Sinaloahoy",
-    "tier": 2,
-    "contested": "no",
-    "note": "Five incidents: one man was killed in Mazatlán's Flores Magón neighborhood, another near Culiacán's Civil Cemetery and a third in the Tai Pak restaurant, where 6 were wounded.",
-    "lastUpdated": "2026-09-25T18:30:00.000Z",
-    "static": true
-  },
-  {
-    "id": "culiacan-sep6-sep11-2026-incidents",
-    "category": "Culiacán — Six Separate Shooting Incidents (Sep 6–11, 2026)",
-    "killed": "1",
-    "injured": "7",
-    "source": "Línea Directa / Yucatán.com.mx / Los Noticieristas / Sinaloahoy / Noticiero Altavoz / Cafe Negro Portal / Extraoficial",
-    "tier": 2,
-    "contested": "no",
-    "note": "Juan Carlos 'N' was killed in Tierra Blanca on September 6. The other attacks, through September 11, left only wounded.",
-    "lastUpdated": "2026-09-11T00:00:00.000Z",
-    "static": true
-  },
-  {
-    "id": "culiacan-sep3-sep5-2026-incidents",
-    "category": "Culiacán — Five Separate Killings (Sep 3 & 5, 2026)",
-    "killed": "5",
-    "injured": "3",
-    "source": "Noroeste / Infobae / Ríodoce / Los Noticieristas / Quadratín",
-    "tier": 2,
-    "contested": "no",
-    "note": "Two men were killed at the 'El Rey' car wash and another on La Costerita on September 3; on September 5 an attack in Prados del Sur killed a one-year-old boy and an adult. An estimated 250 minors have been shot dead in Sinaloa since September 2024.",
-    "lastUpdated": "2026-09-07T18:30:00.000Z"
-  },
-  {
-    "id": "culiacan-mazatlan-sep25-sep27-2026-incidents",
-    "category": "Culiacán & Mazatlán — Multiple Incidents (Sep 25–27, 2026)",
-    "killed": "8",
-    "injured": "6",
-    "source": "Noroeste / Línea Directa / N+ / El Financiero / Infobae / Vanguardia / El Informador",
-    "tier": 2,
-    "contested": "no",
-    "note": "On September 25 three men were killed in a home in Culiacán and a motorcyclist in Mazatlán; on September 27 two men died in an attack on a gathering in Culiacán. The count also includes an armed suspect killed by the Navy near El Recodo and a man found shot dead in Villas del Humaya.",
-    "lastUpdated": "2026-09-27T18:30:00.000Z",
-    "static": true
+    "note": "A state legislator put the number at 90 from January to September. The attorney general, Claudia Zulema Sánchez Kondo, had counted 71 femicides in 2026 as of Aug 27, with a marked August increase concentrated in the southern municipalities of Mazatlán and Escuinapa (Culiacán still holds the highest cumulative case count).",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.unotv.com/estados/sinaloa/feminicidios-en-sinaloa-aumentan-131-suman-16-mujeres-asesinadas-en-octubre/"
   }
 ]

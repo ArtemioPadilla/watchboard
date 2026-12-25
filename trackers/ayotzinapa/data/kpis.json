@@ -2,11 +2,13 @@
   {
     "id": "missing_students",
     "label": "Students Still Missing",
-    "value": "43",
+    "value": "40",
     "color": "red",
-    "source": "GIEI / IACHR",
+    "source": "N+ (Sep 2026)",
     "contested": false,
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "contestNote": "Of the 43 students who disappeared, the remains of three have been identified.",
+    "sourceUrl": "https://www.nmas.com.mx/seguridad/desaparecidos/caso-ayotzinapa-12-anos-sin-conocer-el-paradero-de-los-43-normalistas/"
   },
   {
     "id": "years_elapsed",
@@ -16,66 +18,65 @@
     "source": "Timeline",
     "contested": false,
     "lastUpdated": "2026-10-16T17:56:21.000Z",
-    "dayCounter": {"from":"2014-09-26","mode":"yearsSince"}
+    "dayCounter": {
+      "from": "2014-09-26",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "remains_identified",
     "label": "Remains Identified via DNA",
     "value": "3",
     "color": "red",
-    "source": "University of Innsbruck / Argentine Forensic Anthropology Team (EAAF)",
+    "source": "N+ (Sep 2026)",
     "contested": true,
     "contestNote": "DNA identification by the University of Innsbruck, with the EAAF as independent experts; government initially claimed all 43 incinerated at Cocula dump — debunked. First identification involved fragment allegedly planted by investigator Tomás Zerón.",
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "lastUpdated": "2026-05-10T14:12:00.000Z",
+    "sourceUrl": "https://www.nmas.com.mx/seguridad/desaparecidos/caso-ayotzinapa-12-anos-sin-conocer-el-paradero-de-los-43-normalistas/"
   },
   {
     "id": "arrests_made",
-    "label": "Suspects Arrested (Total)",
-    "value": "157+",
+    "label": "Suspects Prosecuted (to September 2024)",
+    "value": "145",
     "color": "blue",
-    "source": "Mexican Attorney General (FGR) / La Jornada",
+    "source": "Grupo Animal (Sep 2026)",
     "contested": true,
-    "contestNote": "Includes local police, cartel members, Mayor Abarca, former AG Murillo Karam, General Rodríguez Pérez and former Guerrero Governor Ángel Aguirre Rivero. Many earlier confessions were obtained under torture, and courts dismissed multiple cases.",
-    "lastUpdated": "2026-08-16T14:33:04.000Z"
-  },
-  {
-    "id": "investigations",
-    "label": "Major Investigations",
-    "value": "4",
-    "color": "amber",
-    "source": "GIEI, PGR, FGR, Truth Commission",
-    "contested": false,
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "contestNote": "No newer total has been published. Later arrests include more than ten in Nov 2025, four in Jun 2026 and former Guerrero Governor Ángel Aguirre Rivero's Aug 6, 2026 arrest — the highest-ranking civilian official charged in the case to date. Many earlier confessions obtained under torture; multiple cases dismissed by courts.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://grupoanimal.mx/sociedad/ayotzinapa-fgr-segob-funerarias-telefonos-giei"
   },
   {
     "id": "giei_reports",
     "label": "GIEI Reports Published",
     "value": "6",
     "color": "green",
-    "source": "IACHR / GIEI",
+    "source": "GIEI via Telemundo / NBC News (Jul 2023)",
     "contested": false,
     "lastUpdated": "2026-05-10T14:12:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.telemundo.com/noticias/noticias-telemundo/internacional/el-ultimo-informe-independiente-sobre-ayotzinapa-acusa-a-las-autoridad-rcna96343"
   },
   {
     "id": "killed_night_of",
     "label": "Killed Night of Attack",
     "value": "6",
     "color": "red",
-    "source": "GIEI First Report / CNDH",
+    "source": "GIEI First Report, executive summary (Sep 2015)",
     "contested": false,
     "lastUpdated": "2026-05-10T14:12:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://nsarchive.gwu.edu/sites/default/files/documents/r95u3s-6c1oa/ResumenEjecutivo-GIEI_1.pdf"
   },
   {
     "id": "military_charged",
     "label": "Military Officers Charged",
-    "value": "20+",
+    "value": "20",
     "color": "amber",
-    "source": "FGR Mexico / GIEI / CNDH",
+    "source": "CNDH via Zeta Tijuana (Jul 2026)",
     "contested": true,
     "contestNote": "The CNDH's Jul 9, 2026 recommendation (208VG/2026) confirmed 20 soldiers face individual criminal process but concluded there was no institutional or command-level Army responsibility — a finding Encinas disputed days later with SEDENA documents on an allegedly infiltrated student. Several charges previously dismissed by federal courts.",
-    "lastUpdated": "2026-07-16T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://zetatijuana.com/2026/07/cndh-exonera-al-ejercito-en-caso-ayotzinapa-acusa-al-giei-de-narrativa-sensacionalista/"
   },
   {
     "id": "parents_deceased",
@@ -90,6 +91,7 @@
       "direction": "up",
       "period": "since Aug 2026"
     },
-    "lastUpdated": "2026-09-15T00:00:00.000Z"
+    "lastUpdated": "2026-09-15T00:00:00.000Z",
+    "sourceUrl": "https://www.infobae.com/mexico/2026/08/22/muere-francisco-rodriguez-morales-padre-de-uno-de-los-43-normalistas-desaparecidos-de-ayotzinapa/"
   }
 ]

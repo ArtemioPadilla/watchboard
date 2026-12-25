@@ -8,7 +8,8 @@
     "sparkData": [-0.45, -0.24, 1.19, 3.57, 2.11, 4.81],
     "color": "#27ae60",
     "source": "World Bank World Development Indicators",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=MX"
   },
   {
     "id": "foreign-direct-investment",
@@ -19,7 +20,8 @@
     "sparkData": [18.4, 30.1, 20.2, 18.2, 25.1, 25.2, 22.1],
     "color": "#3498db",
     "source": "World Bank World Development Indicators",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=MX"
   },
   {
     "id": "poverty-rate",
@@ -30,7 +32,8 @@
     "sparkData": [26.2, 23.3, 19.7, 19.9, 17.0],
     "color": "#27ae60",
     "source": "World Bank Poverty and Inequality Platform",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/SI.POV.LMIC?locations=MX"
   },
   {
     "id": "trade-gdp",
@@ -41,18 +44,20 @@
     "sparkData": [49.9, 44.7, 45.2, 48.7, 52.0, 52.6, 54.5],
     "color": "#f39c12",
     "source": "World Bank World Development Indicators",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS?locations=MX"
   },
   {
     "id": "health-spending",
     "label": "Public Health Spending (% of GDP)",
-    "value": "5.41% (2006)",
-    "change": "Up from 4.24% in 2000 — reflects Seguro Popular launch and expansion",
+    "value": "2.32% (2006)",
+    "change": "Total health spending, public and private, was 5.41%",
     "direction": "up",
     "sparkData": [4.24, 4.58, 4.83, 5.54, 5.68, 5.58, 5.41],
     "color": "#3498db",
-    "source": "World Bank World Development Indicators",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "source": "World Bank, 2006",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://data.worldbank.org/indicator/SH.XPD.GHED.GD.ZS?locations=MX"
   },
   {
     "id": "education-spending",
@@ -63,7 +68,8 @@
     "sparkData": [3.81, 4.03, 4.24, 4.83, 4.51, 4.63, 4.49],
     "color": "#9b59b6",
     "source": "World Bank World Development Indicators",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=MX"
   },
   {
     "id": "unemployment-rate",
@@ -74,7 +80,8 @@
     "sparkData": [2.65, 2.63, 3.00, 3.46, 3.94, 3.56, 3.57],
     "color": "#e74c3c",
     "source": "World Bank / ILO ILOSTAT",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=MX"
   },
   {
     "id": "military-spending",
@@ -85,6 +92,7 @@
     "sparkData": [0.41, 0.41, 0.39, 0.39, 0.35, 0.34, 0.30],
     "color": "#95a5a6",
     "source": "World Bank / SIPRI",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=MX"
   }
 ]

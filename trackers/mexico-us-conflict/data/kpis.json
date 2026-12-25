@@ -4,11 +4,12 @@
     "label": "US Troops Deployed",
     "value": "~79,000",
     "color": "blue",
-    "source": "US Adjutant General records / K. Jack Bauer, The Mexican War",
+    "source": "US Department of Veterans Affairs, America's Wars",
     "contested": false,
     "delta": "Peak strength 1847",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://department.va.gov/americas-wars/"
   },
   {
     "id": "us-battle-deaths",
@@ -19,18 +20,20 @@
     "contested": false,
     "delta": "Across Texas Revolution + Mexican-American War",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://department.va.gov/americas-wars/"
   },
   {
     "id": "us-disease-deaths",
     "label": "US Deaths from Disease",
-    "value": "~11,550",
+    "value": "11,550",
     "color": "red",
-    "source": "US Surgeon General records / K. Jack Bauer",
+    "source": "US Department of Veterans Affairs, America's Wars",
     "contested": true,
     "contestNote": "Estimates range from 10,000–13,000; dysentery and yellow fever were primary killers",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://department.va.gov/americas-wars/"
   },
   {
     "id": "territory-ceded",
@@ -42,50 +45,54 @@
     "contestNote": "Represents ~55% of Mexico's pre-war territory; some estimates range 491,000–529,000 sq mi",
     "delta": "Including California, Nevada, Utah, most of AZ, NM, CO",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
   },
   {
     "id": "us-indemnity-paid",
     "label": "US Indemnity to Mexico",
     "value": "$15 million",
     "color": "green",
-    "source": "Treaty of Guadalupe Hidalgo, Article XII",
+    "source": "US National Archives",
     "contested": false,
     "delta": "Plus $3.25M in assumed claims against Mexico",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
   },
   {
     "id": "mexican-military-dead",
-    "label": "Mexican Military Deaths",
-    "value": "~25,000",
+    "label": "Mexican Dead in the War",
+    "value": "Up to 25,000",
     "color": "red",
-    "source": "Archivo de la Secretaría de Defensa Nacional / Various historians",
+    "source": "History.com",
     "contested": true,
-    "contestNote": "Estimates range from 25,000–50,000; official records were poorly kept during the conflict",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "contestNote": "Soldiers and civilians together; Mexico kept poor records.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.history.com/articles/10-things-you-may-not-know-about-the-mexican-american-war"
   },
   {
     "id": "alamo-defenders",
     "label": "Alamo Defenders Killed",
-    "value": "~189",
+    "value": "189",
     "color": "red",
-    "source": "Texas State Library and Archives Commission",
+    "source": "US Census Bureau (Mar 2026)",
     "contested": true,
     "contestNote": "Counts range from 182–189; exact number debated by historians due to incomplete rosters",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.census.gov/about/history/stories/monthly/2026/march-2026.html"
   },
   {
     "id": "goliad-massacre-victims",
     "label": "Goliad Massacre Victims",
     "value": "342",
     "color": "red",
-    "source": "Texas State Library and Archives — Fannin's Command Records",
+    "source": "American Battlefield Trust",
     "contested": true,
     "contestNote": "Some sources cite 330–342; a small number escaped",
-    "lastUpdated": "2026-03-20T00:00:00Z",
+    "lastUpdated": "2026-12-25",
     "static": true
   },
   {
@@ -93,32 +100,23 @@
     "label": "War Duration (Mexican-American)",
     "value": "1 yr 9 mo",
     "color": "amber",
-    "source": "Declared May 13, 1846 — ratifications exchanged May 30, 1848",
+    "source": "US National Archives: war declared May 13, 1846; treaty signed February 2, 1848",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "major-battles-fought",
-    "label": "Major Engagements",
-    "value": "40+",
-    "color": "blue",
-    "source": "US Army Center of Military History",
-    "contested": false,
-    "delta": "Across Texas Revolution and Mexican-American War theaters",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
   },
   {
     "id": "mexican-territory-percent",
     "label": "Mexico's Territory Lost",
     "value": "55%",
     "color": "amber",
-    "source": "Treaty of Guadalupe Hidalgo / Griswold del Castillo",
+    "source": "US National Archives",
     "contested": true,
     "contestNote": "Including earlier Texas loss; some calculations cite 47% using different baseline figures",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
   },
   {
     "id": "san-jacinto-duration",
@@ -129,6 +127,7 @@
     "contested": false,
     "delta": "Decisive victory over 3× larger Mexican force",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.tsl.texas.gov/treasures/republic/san-jacinto/report-04.html"
   }
 ]
