@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T07:49:04.502Z",
+  "updatedAt": "2026-12-25T15:29:59.292Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -19,7 +19,12 @@
       "outcome": "ok"
     }
   ],
-  "problems": {},
+  "problems": {
+    "wf:update-data.yml": {
+      "since": "2026-12-25T15:29:59.292Z",
+      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Quota reading\": Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cu"
+    }
+  },
   "resolved": [
     {
       "key": "wf:telegram-notify.yml",
@@ -158,6 +163,16 @@
       "step": "Fail if a configured collector failed",
       "error": "Collector(s) failed: images — see their step logs",
       "signature": "metrics-daily.yml|collect|Fail if a configured collector failed|Collector(s) failed: images — see their step logs",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51797388894": {
+      "runId": 51797388894,
+      "at": "2026-12-25T15:29:35Z",
+      "job": "update",
+      "step": "Quota reading",
+      "error": "Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cut off by the plan limit",
+      "signature": "update-data.yml|update|Quota reading|Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets <time> UTC · overage rejected — this session was cut off by the plan limit",
       "transient": false,
       "doNotRerun": false
     }
