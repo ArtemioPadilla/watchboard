@@ -35,7 +35,7 @@ describe('footer link to /vote/ (T-e)', () => {
       const html = await render(Footer, p, { meta, trackerSlug: 'iran-conflict' });
       const m = html.match(/<a href="\/vote\/" data-footer-link="vote" title="([^"]+)">([^<]+)<\/a>/);
       expect(m?.[2]).toBe(label);
-      expect(m?.[1]).toMatch(/trackers/);
+      expect(m?.[1]).toMatch(/temas|trackers/);
     });
   }
 });

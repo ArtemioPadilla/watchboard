@@ -149,8 +149,8 @@
 .mobile-event-card.active { border-color: var(--border-light); background: var(--fill-hover); }
 .mobile-event-card-header { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; background: none; color: inherit; font: 500 var(--size-control)/1.35 var(--font-text); text-align: left; cursor: pointer; }
 .mobile-event-card-thumb { flex: none; width: 60px; height: 44px; border-radius: 4px; object-fit: cover; }
-.mobile-event-type-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
 .mobile-event-title { flex: 1; min-width: 0; }
+.mobile-event-title small { display: block; color: var(--text-secondary); font-size: var(--size-note); font-weight: 400; }
 .mobile-event-expand { flex: none; width: 20px; color: var(--text-secondary); text-align: center; }
 .mobile-event-detail { padding: 0 10px 10px; color: var(--text-secondary); font-size: var(--size-control); line-height: 1.55; }
 .mobile-event-detail p { margin: 0 0 8px; }
@@ -161,3 +161,6 @@
 .mobile-mission-figures { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-variant-numeric: tabular-nums; }
 .mobile-mission-figures dt { font-size: var(--size-note); color: var(--text-secondary); }
 .mobile-mission-figures dd { margin: 0; font-size: var(--size-body); }
+
+/* What a mark on the globe means, under the filters it belongs to. */
+.map-key-line { margin: 8px 0 0; color: var(--text-secondary); font-size: var(--size-note); }

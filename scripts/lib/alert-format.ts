@@ -494,7 +494,7 @@ export function shortDate(iso: string, now: Date): string {
 /** The context line's text, in the message's language. */
 export function contextLine(c: AlertContext, now: Date, lang: AlertLang = 'en'): string {
   if (lang === 'es') {
-    if (c.kind === 'event') return `Antes en el tracker (${esShortDate(c.date, now) ?? c.date}): ${c.title}`;
+    if (c.kind === 'event') return `Antes en este tema (${esShortDate(c.date, now) ?? c.date}): ${c.title}`;
     return `En el tracker: ${c.label}: ${c.value}, al ${esShortDate(c.asOf, now) ?? c.asOf}${c.contested ? ' (en disputa)' : ''}`;
   }
   if (c.kind === 'event') return `Previously on the tracker (${shortDate(c.date, now)}): ${c.title}`;
@@ -727,7 +727,7 @@ export function formatBlueskyAlert(a: AlertInput): BlueskyAlertRecord {
   const name = a.trackerName?.trim() || trackerLabel(a);
   // tracker.json descriptions are English: the Spanish card says what the page is.
   const description = a.lang === 'es'
-    ? 'Tracker en vivo con cronología, cifras y el nivel (tier) de cada fuente.'
+    ? 'Tema en vivo con cronología, cifras y el nivel de cada fuente.'
     : a.trackerDescription?.trim()
       ? fitHeadline(a.trackerDescription.replace(/\s+/g, ' ').trim(), BSKY_CARD_DESCRIPTION_MAX)
       : 'Live tracker with sourced timeline, figures and source tiers.';

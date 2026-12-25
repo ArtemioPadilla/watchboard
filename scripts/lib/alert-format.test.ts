@@ -365,7 +365,7 @@ describe('formatBlueskyAlert', () => {
     const r = formatBlueskyAlert(input(GN_ES, { tracker: 'sheinbaum-presidency', trackerName: 'Sheinbaum Presidency' }));
     expect(r.langs).toEqual(['es']);
     expect(r.card?.uri).toBe('https://watchboard.dev/es/sheinbaum-presidency/?utm_source=bluesky_es&utm_medium=alert');
-    expect(r.card?.description).toBe('Tracker en vivo con cronología, cifras y el nivel (tier) de cada fuente.');
+    expect(r.card?.description).toBe('Tema en vivo con cronología, cifras y el nivel de cada fuente.');
     expect(r.text).not.toMatch(/Automated|source$/);
   });
 

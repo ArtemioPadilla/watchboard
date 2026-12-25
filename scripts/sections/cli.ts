@@ -17,6 +17,7 @@
  * The sessions write proposals and never a data file. Only writer of
  * public/_metrics/sections-refresh.json.
  */
+import { houseSpanish } from '../lib/house-style.js';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -231,7 +232,7 @@ export async function apply(root: string, configs: readonly TrackerConfig[], pla
       if (hero.es) {
         // The headline is an event's title: if the memory already has its
         // Spanish, the page and the event keep saying it the same way.
-        for (const [en, es] of [[hero.headline, hero.es.headline], [hero.subtitle, hero.es.subtitle]]) memory.entries[sha256(en)] ??= { t: es, d: today };
+        for (const [en, es] of [[hero.headline, hero.es.headline], [hero.subtitle, hero.es.subtitle]]) memory.entries[sha256(en)] ??= { t: houseSpanish(es, en), d: today };
         remembered++;
       }
       report.heroes.push({ slug, written: true, spanish: !!hero.es, ...(spanish ? { spanishReason: spanish } : {}) });

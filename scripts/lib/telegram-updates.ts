@@ -998,7 +998,7 @@ export function formatUpdateMessageEs(
   const kpis = spanishKpis(relevantKpis(`${update.summary} ${event?.title ?? ''}`, tracker, now), tracker.kpisEs);
   for (const k of kpis) context.push(kpiLine(k, now, 'es'));
   const lines = [
-    `${emoji} <b>${escapeHtml(clipAtSpace(displayNameEs(tracker), 60))}</b> · actualización del tracker`,
+    `${emoji} <b>${escapeHtml(clipAtSpace(displayNameEs(tracker), 60))}</b> · novedad del tema`,
     '',
     escapeHtml(clipAtWord(update.summaryEs ?? '', SUMMARY_LIMIT)),
     '',
@@ -1076,7 +1076,7 @@ export interface RoundupItem { update: HourlyUpdate; tracker: Pick<TrackerLike, 
 export function formatRoundupMessage(items: RoundupItem[], lang: ChannelLang = 'en'): { text: string; shown: number } {
   const es = lang === 'es';
   const header = es
-    ? '🗞️ <b>Resumen de la tarde</b> · otras novedades de los trackers, de mayor a menor relevancia'
+    ? '🗞️ <b>Resumen de la tarde</b> · otras novedades de los temas, de mayor a menor relevancia'
     : '🗞️ <b>Evening roundup</b> · other tracker updates, most relevant first';
   const rule = es
     ? 'Lo de mayor alcance se publica por separado: varios medios, víctimas o un hecho consumado.'

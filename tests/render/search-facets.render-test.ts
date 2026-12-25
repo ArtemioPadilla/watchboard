@@ -133,7 +133,7 @@ describe('dashboard facets', () => {
 
   it('es: the filter names are Spanish too, so the es index never mixes languages', () => {
     const names = [...facetsOf(html.get('tracker-es')!).keys()];
-    expect(names).toEqual(expect.arrayContaining(['Tema', 'Actor clave', 'Tracker', 'Periodo']));
+    expect(names).toEqual(expect.arrayContaining(['Asunto', 'Actor clave', 'Tema', 'Periodo']));
     expect(names).not.toContain('Topic');
   });
 });
@@ -190,7 +190,7 @@ describe('what Pagefind indexes', () => {
     expect(ev.filters['Key actor']?.length).toBeGreaterThan(0);
     expect(ev.filters['Period']).toHaveLength(1);
     expect(frags.get('/tracker/')!.filters['Topic']).toContain('Armed conflict');
-    expect(frags.get('/es/tracker/')!.filters['Tema']).toContain('Conflicto armado');
+    expect(frags.get('/es/tracker/')!.filters['Asunto']).toContain('Conflicto armado');
     expect(frags.get('/es/entity/')!.filters['Actor clave']).toHaveLength(1);
     // The hidden spans are empty, so no facet value becomes searchable text
     // by itself (a topic label may still appear in the page's own prose).

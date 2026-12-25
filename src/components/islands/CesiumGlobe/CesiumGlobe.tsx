@@ -23,9 +23,11 @@ import { useConflictData, type GenericEntityInfo } from './useConflictData';
 import { useMissiles } from './useMissiles';
 import CesiumControls from './CesiumControls';
 import UnifiedTimelineBar from '../UnifiedTimelineBar';
+import { isApprox } from '../../../lib/event-places-view';
+import { itemsInWindow } from '../../../lib/map-compare';
 import { SPEEDS_3D } from '../../../lib/timeline-bar-utils';
 import {
-  timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow,
+  timelineSpans, rangeForDay, inSpans, isLiveTracker, defaultWindow, windowFromParams, windowEndingOn, timeViewParams, lineTimeFactor, latestBeforeWindow, recordRange, timeState,
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../../lib/time-window';
 import { useWindowPlayback } from '../shared/useWindowPlayback';
@@ -182,8 +184,12 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     [points, lines],
   );
   const [activeFilters, setActiveFilters] = useState<Set<string>>(
-    () => new Set(filterCategories(categories, usedCatIds, '').map(c => c.id)),
+    () => new Set(filterCategories(categories, usedCatIds, '').map(c => c.id).filter(id => !urlViewRef.current.hide?.includes(id))),
   );
+  // A link carries the ones that are off (`hide`).
+  const hidden = useMemo(() => filterCategories(categories, usedCatIds, '').map(c => c.id).filter(id => !activeFilters.has(id)), [categories, usedCatIds, activeFilters]);
+  const hiddenRef = useRef(hidden);
+  hiddenRef.current = hidden;
   // One selection (audit F1): tracker data (point, line or pile) or one
   // thing picked on a live layer — never both, never a carousel of five.
   const [selection, setSelection] = useState<MapSelection | null>(() => selectionFromParam(urlViewRef.current.sel, points, lines));
@@ -324,8 +330,10 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const liveNow = live && currentDate >= TODAY && (!isPlaying || (isMission && playbackSpeed <= 1));
   const mode: 'historical' | 'live' = liveNow ? 'live' : 'historical';
 
-  // Every tracker but a mission: the window moves one bar per tick and loops.
-  useWindowPlayback(isPlaying && !isMission, playbackSpeed, dateRange, setTimeWindow);
+  // Every tracker but a mission: the window moves one bar per tick and loops,
+  // over the part of the range the bar draws.
+  const record = useMemo(() => recordRange(dateRange, [...events.map(e => e.resolvedDate), ...lines.map(l => l.date)]), [dateRange, events, lines]);
+  useWindowPlayback(isPlaying && !isMission, playbackSpeed, timeWindow.start < record.min ? dateRange : record, setTimeWindow);
 
   // ── A mission: RAF-based continuous playback ──
   useEffect(() => {
@@ -545,15 +553,22 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   // The selection's day, marked on the timeline.
   const markDate = useMemo(() => selectionDate(selection, points, lines) ?? undefined, [selection, points, lines]);
 
+  // What each category has in these dates (bases always), as on the 2D map.
   const pointCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const c of filterCats) counts[c.id] = 0;
-    for (const p of filteredPoints) {
-      const id = catIndex.resolve(p.cat).filterId;
-      counts[id] = (counts[id] || 0) + 1;
+    for (const it of [...filteredPoints, ...visibleLines]) {
+      if (!('base' in it && it.base) && timeState(it.date, timeWindow) !== 'in') continue;
+      const id = catIndex.resolve(it.cat).filterId;
+      counts[id] = (counts[id] ?? 0) + 1;
     }
     return counts;
-  }, [filteredPoints, filterCats, catIndex]);
+  }, [filteredPoints, visibleLines, timeWindow, catIndex]);
+  const onMap = useMemo(() => {
+    const bases = filteredPoints.filter(p => p.base).length;
+    const inWindow = itemsInWindow(filteredPoints, visibleLines, timeWindow);
+    return { inWindow, bases, earlier: filteredPoints.length + visibleLines.length - bases - inWindow };
+  }, [filteredPoints, visibleLines, timeWindow]);
+  const anyApprox = useMemo(() => points.some(isApprox), [points]);
 
   // ── Post-processing shader management ──
   useEffect(() => {
@@ -662,6 +677,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     ...timeViewParams(windowRef.current.win, windowRef.current.touched, live, dateRange.max),
     ...(urlEventRef.current ? { event: urlEventRef.current } : {}),
     sel: selectionToParam(selectionRef.current),
+    hide: hiddenRef.current,
   }), [readCamera, live, dateRange.max]);
 
   // Write the URL after the camera settles.
@@ -681,7 +697,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   useEffect(() => {
     if (!cesiumViewer) return;
     viewWriterRef.current.write(buildViewState());
-  }, [cesiumViewer, layers, extraLayers, timeWindow, timeTouched, urlEventSlug, selection, buildViewState]);
+  }, [cesiumViewer, layers, extraLayers, timeWindow, timeTouched, urlEventSlug, selection, hidden, buildViewState]);
 
   // `?event=` opens that event: jump the scrubber to its date, open the
   // intel panel, and fly to its map point when one shares the event id.
@@ -721,7 +737,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     setSelection(ids.length === 1 ? { kind: 'point', id: ids[0] } : { kind: 'stack', ids });
   }, []);
   const clusterName = useCallback(
-    (lead: MapPoint, n: number) => tf('map.clusterLabel', locale, { n, place: lead.label }),
+    (lead: MapPoint, n: number, earlier: number) => tf('map.clusterLabel', locale, { n, place: lead.label }) + (earlier > 0 ? ` · ${tf('map.clusterEarlier', locale, { n: earlier })}` : ''),
     [locale],
   );
 
@@ -953,6 +969,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       lines={lines}
       categories={categories}
       events={events}
+      window={timeWindow}
       trackerSlug={trackerSlug}
       isolated={isolated}
       onClose={dismissSelection}
@@ -984,6 +1001,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   const stats = useMemo(() => ({
     locations: shownPoints.length,
     vectors: totalLines,
+    onMap,
     sats: layers.satellites && satCount > 0 ? satCount : undefined,
     fov: layers.satellites && showFov && satFovCount > 0 ? satFovCount : undefined,
     flights: mode === 'live' && layers.flights && flightCount > 0 ? flightCount : undefined,
@@ -997,7 +1015,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     internetBlackout: layers.internetBlackout && internetBlackoutCount > 0 ? internetBlackoutCount : undefined,
     groundTruth: layers.groundTruth && groundTruthCount > 0 ? groundTruthCount : undefined,
     historical: mode === 'historical',
-  }), [shownPoints.length, totalLines, layers, satCount, satFovCount, showFov, flightCount, flightStatus, quakeCount, weatherCount, nfzCount, shipCount, aisApiKey, gpsJamCount, internetBlackoutCount, groundTruthCount, mode]);
+  }), [shownPoints.length, totalLines, onMap, layers, satCount, satFovCount, showFov, flightCount, flightStatus, quakeCount, weatherCount, nfzCount, shipCount, aisApiKey, gpsJamCount, internetBlackoutCount, groundTruthCount, mode]);
 
   // Per-source status for the HUD chip and the degraded-sources list.
   const sourceItems = useMemo<SourceStatusItem[]>(() => {
@@ -1217,6 +1235,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
             activeFilters={activeFilters}
             onToggleFilter={toggleFilter}
             pointCounts={pointCounts}
+            anyApprox={anyApprox}
             onCameraPreset={flyTo}
             visualMode={visualMode}
             onVisualMode={setVisualMode}
@@ -1269,6 +1288,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           activeFilters={activeFilters}
           onToggleFilter={toggleFilter}
           pointCounts={pointCounts}
+          anyApprox={anyApprox}
           categories={filterCats}
           visualMode={visualMode}
           onVisualMode={setVisualMode}

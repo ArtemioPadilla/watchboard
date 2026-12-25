@@ -2,7 +2,7 @@
 /**
  * why-it-matters.ts — how an agent writes an event for somebody who has not
  * followed the subject, for the nightly and the heavy scan's act job: its
- * `whyItMatters` (plan 3.1) and its acronyms (plan 5.1).
+ * `whyItMatters` (plan 3.1), its acronyms (plan 5.1) and the house style (6.3).
  *
  *   npx tsx scripts/prompts/why-it-matters.ts > /tmp/why.txt
  *
@@ -11,6 +11,7 @@
  */
 import { pathToFileURL } from 'node:url';
 import { WHY } from '../edition/judge';
+import { ENGLISH_STYLE } from '../lib/house-style';
 
 export function renderWhyPrompt(): string {
   return [
@@ -35,4 +36,4 @@ export function renderAcronymPrompt(): string {
   ].join('\n');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) console.log(`${renderWhyPrompt()}\n\n${renderAcronymPrompt()}`);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) console.log([ENGLISH_STYLE, renderWhyPrompt(), renderAcronymPrompt()].join('\n\n'));

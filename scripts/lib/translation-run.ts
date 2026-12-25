@@ -391,7 +391,8 @@ export function compareToSource(source: unknown, translated: unknown, specPaths:
  */
 export function compareDigests(source: unknown, translated: unknown, specPaths: string[]): string[] {
   if (!Array.isArray(source) || !Array.isArray(translated)) return ['(root): expected an array'];
-  if (translated.length === 0) return ['(root): no entries'];
+  // A topic without digests (markets, fed by public data) has an empty log in every language.
+  if (translated.length === 0) return source.length === 0 ? [] : ['(root): no entries'];
   if (translated.length > source.length) return [`(root): ${translated.length} entries, English has ${source.length}`];
   return compareToSource(source.slice(0, translated.length), translated, specPaths);
 }

@@ -199,6 +199,12 @@ describe('stepWindow', () => {
     expect(stepWindow({ start: '2026-01-01', end: '2026-01-31' }, range, 7)).toEqual({ start: '2026-01-01', end: '2026-01-07' });
   });
 
+  it('goes on sliding a week that has looped to the first day', () => {
+    const looped = stepWindow({ start: '2026-01-25', end: '2026-01-31' }, range, 7, false);
+    expect(looped).toEqual({ start: '2026-01-01', end: '2026-01-07' });
+    expect(stepWindow(looped, range, 7, false)).toEqual({ start: '2026-01-08', end: '2026-01-14' });
+  });
+
   it('moves at least one day', () => {
     expect(stepWindow({ start: '2026-01-10', end: '2026-01-10' }, range, 0)).toEqual({ start: '2026-01-11', end: '2026-01-11' });
   });

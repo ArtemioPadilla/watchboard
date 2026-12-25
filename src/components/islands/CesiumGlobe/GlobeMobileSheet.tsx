@@ -13,10 +13,11 @@ import SourceStatusSummary from '../shared/SourceStatusChip';
 import { useState, useRef, useCallback, useEffect, useMemo, useId, type MutableRefObject, type ReactNode } from 'react';
 import { t, tf, type TranslationKey } from '../../../i18n/translations';
 import { groupLayers, layerOrigin, type LayerOrigin } from '../../../lib/layer-groups';
-import { eventGroupColor, groupByFamily } from '../../../lib/map-style';
-import { eventTypeGroupId } from '../../../lib/ontology/event-types';
+import { groupByFamily } from '../../../lib/map-style';
+import { eventTypeBadge } from '../../../lib/ontology/event-types';
 import { formatDate } from '../../../lib/timeline-bar-utils';
 import { LayerGroupHeading, useLayerInfo } from '../shared/LayerInfo';
+import CategoryMark from '../shared/CategoryMark';
 import LayerRow from '../shared/LayerRow';
 import { GLOBE_LAYER_COLORS, LAYER_COLORS, REFERENCE_LAYER_COLOR, VECTOR_COLORS } from '../../../lib/layer-colors';
 import { VECTORS, VISUAL_MODES, visualModeName } from './globe-choices';
@@ -58,6 +59,8 @@ interface Props {
   activeFilters: Set<string>;
   onToggleFilter: (cat: string) => void;
   pointCounts: Record<string, number>;
+  /** Some place was read from a headline: its hollow mark is explained. */
+  anyApprox?: boolean;
   categories: { id: string; label: string; color: string }[];
   visualMode: VisualMode;
   onVisualMode: (mode: VisualMode) => void;
@@ -104,7 +107,7 @@ function getSnapY(state: SheetState, vh: number): number {
 export default function GlobeMobileSheet(props: Props) {
   const {
     events, timeWindow, activeEventId,
-    activeFilters, onToggleFilter, pointCounts, categories,
+    activeFilters, onToggleFilter, pointCounts, anyApprox, categories,
     visualMode, onVisualMode,
     layers, onToggleLayer, onShareView, shareTrigger, sources, scopedLayerIds, offeredLayers, sensorLooks = true, extraLayers = [], onToggleExtraLayer,
     missionTrajectory, telemetryRef, vectorsRef, vectorToggles, onToggleVector, onTrackSpacecraft,
@@ -310,7 +313,7 @@ export default function GlobeMobileSheet(props: Props) {
     <>
       <h2 className="mobile-sheet-title">{t('globe.categoryFilters', locale)}</h2>
       {familyGroups.map(g => (
-        <div key={g.family} role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family}>
+        <div key={g.family} role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family === 'other' ? 'place' : g.family}>
           {familyGroups.length > 1 && (
             <div className="mobile-sheet-sub" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}`, locale)}</div>
           )}
@@ -323,7 +326,7 @@ export default function GlobeMobileSheet(props: Props) {
               aria-pressed={activeFilters.has(c.id)}
               data-cat={c.id}
             >
-              <span className="map-layer-dot" style={{ background: activeFilters.has(c.id) ? c.color : 'transparent', borderColor: c.color }} />
+              <CategoryMark family={g.family === 'other' ? 'place' : g.family} color={c.color} on={activeFilters.has(c.id)} />
               <span className="map-layer-text">{c.label}</span>
               {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
                 <span className="map-layer-count">{pointCounts[c.id]}</span>
@@ -332,6 +335,7 @@ export default function GlobeMobileSheet(props: Props) {
           ))}
         </div>
       ))}
+      {anyApprox && <p className="map-key-line">{t('map.approxKey', locale)}</p>}
 
       <h2 className="mobile-sheet-title">{t('globe.intelLayers', locale)}</h2>
       {sources && sources.length > 0 && (
@@ -515,8 +519,8 @@ function MissionCompact({
 
 /** Compact mobile event card */
 function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: boolean }) {
-  const locale = useLocale();
   const [expanded, setExpanded] = useState(false);
+  const locale = useLocale();
   const thumb = firstThumbnail(event.media, { width: SMALL_THUMB_WIDTH })?.thumbnail;
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -528,7 +532,7 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
         aria-expanded={expanded}
         onClick={() => setExpanded(prev => !prev)}
       >
-        {thumb && !imgFailed ? (
+        {thumb && !imgFailed && (
           <img
             className="mobile-event-card-thumb"
             src={thumb}
@@ -540,13 +544,8 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
           />
-        ) : (
-          <span
-            className="mobile-event-type-dot"
-            style={{ background: eventGroupColor(eventTypeGroupId(event.type)) }}
-          />
         )}
-        <span className="mobile-event-title">{event.title}</span>
+        <span className="mobile-event-title"><small>{eventTypeBadge(event.type, locale).text}</small>{event.title}</span>
         <span className="mobile-event-expand" aria-hidden="true">{expanded ? '\u2212' : '+'}</span>
       </button>
       {expanded && (

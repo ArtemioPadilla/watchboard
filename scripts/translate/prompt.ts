@@ -14,6 +14,8 @@
  * for every agent session of the run.
  */
 
+import { SPANISH_STYLE } from '../lib/house-style.js';
+
 export type RulesLocale = 'es' | 'fr' | 'pt';
 
 const VARIANT: Record<RulesLocale, string> = {
@@ -57,7 +59,7 @@ const GLOSSARY: Array<[string, string, string, string]> = [
     'disparition forcée / ont été victimes de disparition forcée',
     'desaparecimento forçado / foram vítimas de desaparecimento forçado',
   ],
-  ['ceasefire', 'cese al fuego (one form per text; not "alto al fuego" next to it)', 'cessez-le-feu', 'cessar-fogo'],
+  ['ceasefire', 'cese al fuego', 'cessez-le-feu', 'cessar-fogo'],
   ['police officers (killed, wounded)', 'policías, agentes', 'policiers', 'policiais, agentes (not "oficiais", a military rank)'],
   ['Breaking: (title prefix)', 'Última hora:', 'Dernière minute :', 'Urgente:'],
   ['Day 45 / DAY 45', 'Día 45 / DÍA 45', 'Jour 45 / JOUR 45', 'Dia 45 / DIA 45'],
@@ -67,7 +69,7 @@ const GLOSSARY: Array<[string, string, string, string]> = [
   ['impeachment / impeached (accused by parliament, not removed)', 'juicio político / sometido a juicio político (never "destituido")', 'procédure de destitution / mis en accusation (not "destitué")', 'processo de impeachment (not "destituído")'],
   ['year-end chart, year-end tour gross (Billboard)', 'lista anual, recaudación en la lista anual de giras (not "gira de fin de año")', 'classement annuel', 'lista anual'],
   ['curated', 'seleccionado (not "curado")', 'sélectionné', 'selecionado'],
-  ['tracker (the product)', 'tracker', 'tracker', 'rastreador'],
+  ['tracker (the product)', 'tema', 'tracker', 'rastreador'],
 ];
 
 const COLUMN: Record<RulesLocale, 1 | 2 | 3> = { es: 1, fr: 2, pt: 3 };
@@ -128,9 +130,10 @@ Change the format, never the figure: every number, date and percentage must
 say exactly what the English says.
 
 NAMES:
-- People, places, organisations, outlets and acronyms stay as written
+${l === 'es' ? `- One form per person, group, place and acronym: the table under HOUSE STYLE. The rest
+  as the Spanish-language press writes them; outlets stay as written (Reuters, Al Jazeera).` : `- People, places, organisations, outlets and acronyms stay as written
   (Reuters, AP, BBC, IAEA, UN, NATO, HRANA, IDF, IRGC, etc.). Do not translate
-  source names, organisation names or acronyms.
+  source names, organisation names or acronyms.`}
 - "meta.json operationName": copy it unchanged unless the operation or case has
   an established official name in the target language. Never half-translate
   one ("Opération Epic Fury / Lion rugissant" is wrong; "Operation Epic Fury"
@@ -138,7 +141,9 @@ NAMES:
   name: translate it.
 - A text that is only names or a code ("UNAMA, OCHA, WHO") stays as it is.
 
-GLOSSARY — use these renderings consistently:
+${l === 'es' ? `${SPANISH_STYLE}
+
+` : ''}GLOSSARY — use these renderings consistently:
 ${glossary}
 
 ACCURACY — translate, do not edit: no sentence left out, nothing added that the

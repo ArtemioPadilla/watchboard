@@ -255,6 +255,16 @@ export function clusterOnScreen<T>(items: readonly ScreenItem<T>[], radiusPx: nu
   return out;
 }
 
+/**
+ * The globe's spots: groups of two or more, led by what the window holds, and
+ * how many of it each number counts (countSpot). A spot that counts one keeps
+ * its leader's own mark.
+ */
+export function spotsOnScreen<T>(items: readonly ScreenItem<T>[], radiusPx: number, inWindow: (item: T) => boolean): (SpotCount<T> & { members: T[] })[] {
+  const ranked = items.map(it => (inWindow(it.item) ? { ...it, priority: it.priority + IN_WINDOW_PRIORITY } : it));
+  return clusterOnScreen(ranked, radiusPx).filter(g => g.length > 1).map(members => ({ members, ...countSpot(members, inWindow) }));
+}
+
 // ── First view ──────────────────────────────────────────────────────
 
 export interface Bounds {

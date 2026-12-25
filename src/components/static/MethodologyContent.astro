@@ -73,21 +73,21 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         Un script lee feeds RSS, Bluesky y canales de Telegram y puntúa cada titular comparando sus palabras con las
-        palabras clave de cada tracker, ponderadas por el nivel de la fuente. También cuentan, en cuatro idiomas, los nombres de
-        las personas, grupos y lugares que más aparecen en los eventos de cada tracker; si el titular nombra a uno que siguen
-        varios trackers, pasa a la cola de cada uno, pero la alerta sale una sola vez. No interviene ningún modelo de lenguaje
+        palabras clave de cada tema, ponderadas por el nivel de la fuente. También cuentan, en cuatro idiomas, los nombres de
+        las personas, grupos y lugares que más aparecen en los eventos de cada tema; si el titular nombra a uno que siguen
+        varios temas, pasa a la cola de cada uno, pero la alerta sale una sola vez. No interviene ningún modelo de lenguaje
         ni ninguna persona. Con puntuación ≥ {n.lightScanHigh} (y un mínimo de contenido) el titular puede salir como
         <strong>alerta automática sin verificar</strong> en Telegram y Bluesky, pero solo si lo publica una fuente de
         nivel ≤ {n.publicAlertMaxTier} o al menos {n.corroborationMinSources} medios independientes de nivel ≤ {n.corroborationMaxTier},
         y solo si el titular cuenta un hecho concreto: una palabra de suceso (muertos, heridos, detenidos,
-        renuncia…) que no sea el propio nombre del tracker, o una cifra, o la historia la publican al menos
+        renuncia…) que no sea el propio nombre del tema, o una cifra, o la historia la publican al menos
         {n.alertMomentumMinSources} medios independientes. Reuniones, cumbres, marcos de cooperación, reacciones sin cifra
         y piezas de análisis o retrospectiva no salen como alerta; esta regla se calibró con las alertas que terminaron
-        como eventos confirmados de un tracker. Si no la cumple, queda en cola. La alerta muestra el titular tal como lo publicó el medio (sin su firma, enlaces cortos ni
-        hashtags), una línea de contexto tomada solo de los datos del propio tracker cuando la hay (una cifra
-        relacionada con su fecha, o el último evento registrado), el enlace al tracker y, al final, «Automated alert,
+        como eventos confirmados de un tema. Si no la cumple, queda en cola. La alerta muestra el titular tal como lo publicó el medio (sin su firma, enlaces cortos ni
+        hashtags), una línea de contexto tomada solo de los datos del propio tema cuando la hay (una cifra
+        relacionada con su fecha, o el último evento registrado), el enlace al tema y, al final, «Automated alert,
         not yet verified» con el medio y su nivel; en redes se publica en inglés. Con puntuación ≥ {n.lightScanModerate}
-        pasa a la cola del escaneo pesado; por debajo se descarta. El escaneo ligero nunca escribe datos de un tracker. Cada decisión queda en la
+        pasa a la cola del escaneo pesado; por debajo se descarta. El escaneo ligero nunca escribe datos de un tema. Cada decisión queda en la
         <a href={`${basePath}breaking-news-audit/`}>auditoría pública</a> y en el
         <a href={`${basePath}rss/light-scan.xml`}>feed RSS del escaneo ligero</a>.
       </p>
@@ -119,9 +119,9 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         Un modelo de lenguaje lee los candidatos de la cola y de una nueva ronda de fuentes y decide para cada uno:
-        actualizar un tracker existente, proponer un tracker nuevo, aplazar o descartar. Luego un agente de IA por
-        tracker afectado escribe el evento, sus fuentes y, si corresponde, un resumen de última hora. Un tracker nuevo
-        se crea como borrador invisible y abre un issue: no se publica hasta que una persona lo aprueba.
+        actualizar un tema existente, proponer un tema nuevo, aplazar o descartar. Luego un agente de IA por
+        tema afectado escribe el evento, sus fuentes y, si corresponde, un resumen de última hora. Un tema nuevo
+        se crea como borrador invisible y avisa a una persona: no se publica hasta que una persona lo aprueba.
       </p>
     ) : (
       <p>
@@ -135,7 +135,7 @@ const cov = coverageMethodNumbers();
     <h3>{es ? '3. Actualización diaria — 14:00 UTC, IA' : '3. Daily update — 14:00 UTC, AI'}</h3>
     {es ? (
       <p>
-        Para cada tracker al que le toca actualizarse, un agente de IA investiga en la web (se le piden al menos
+        Para cada tema al que le toca actualizarse, un agente de IA investiga en la web (se le piden al menos
         {' '}{n.nightlyMinSearches} búsquedas y {n.nightlyMinFetches} lecturas de páginas) y actualiza eventos, KPI y el
         resumen del día. Un <strong>informe estructurado de cada ejecución</strong> registra lo que el agente dice que
         hizo, las herramientas que de verdad usó y los archivos que cambiaron. Antes de publicar, el resultado pasa por
@@ -159,7 +159,7 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         El video diario, sus subtítulos y su narración (voz sintética), los mensajes de Telegram con actualizaciones de
-        trackers y las publicaciones en redes se generan con IA a partir de los mismos datos. En X solo se publica lo
+        temas y las publicaciones en redes se generan con IA a partir de los mismos datos. En X solo se publica lo
         que una persona aprobó. Los feeds RSS y la API JSON pública llevan la misma etiqueta de IA que esta página.
       </p>
     ) : (
@@ -183,10 +183,10 @@ const cov = coverageMethodNumbers();
           <tr><td>{es ? 'Traducciones al español, francés y portugués' : 'Spanish, French and Portuguese translations'}</td><td data-who="ai">{es ? 'IA' : 'AI'}</td></tr>
           <tr><td>{es ? 'Video diario, narración, Telegram, redes sociales' : 'Daily video, narration, Telegram, social posts'}</td><td data-who="ai">{es ? 'IA; en X, aprobado por una persona' : 'AI; on X, approved by a person'}</td></tr>
           <tr><td>{es ? 'Alertas del escaneo ligero' : 'Light-scan alerts'}</td><td data-who="automated">{es ? 'Automático por palabras clave, sin IA, sin verificar' : 'Automated keyword scoring, no AI, unverified'}</td></tr>
-          <tr><td>{es ? 'Tier de cada fuente' : 'Each source\'s tier'}</td><td data-who="rule">{es ? 'Tabla fija en el código (abajo)' : 'Fixed table in the code (below)'}</td></tr>
+          <tr><td>{es ? 'Nivel de cada fuente' : 'Each source\'s tier'}</td><td data-who="rule">{es ? 'Tabla fija en el código (abajo)' : 'Fixed table in the code (below)'}</td></tr>
           <tr><td>{es ? 'Marca "sin verificar"' : '"Unverified" mark'}</td><td data-who="rule">{es ? 'Regla fija en el código (abajo)' : 'Fixed rule in the code (below)'}</td></tr>
           <tr><td>{es ? 'Contadores de días, índice de actividad, capas de mapa en vivo' : 'Day counters, activity index, live map layers'}</td><td data-who="rule">{es ? 'Cálculo determinista o datos de terceros' : 'Deterministic computation or third-party feeds'}</td></tr>
-          <tr><td>{es ? 'Código, configuración de trackers, aprobación de trackers nuevos, registro de correcciones' : 'Code, tracker configuration, approval of new trackers, corrections log'}</td><td data-who="human">{es ? 'Personas' : 'People'}</td></tr>
+          <tr><td>{es ? 'Código, configuración de temas, aprobación de temas nuevos, registro de correcciones' : 'Code, tracker configuration, approval of new trackers, corrections log'}</td><td data-who="human">{es ? 'Personas' : 'People'}</td></tr>
         </tbody>
       </table>
     </div>
@@ -214,7 +214,7 @@ const cov = coverageMethodNumbers();
     <div class="method-table-wrap">
       <table class="method-table method-tiers">
         <thead>
-          <tr><th>Tier</th><th>{es ? 'Regla' : 'Rule'}</th><th>{es ? 'Ejemplos de la tabla' : 'Examples from the table'}</th></tr>
+          <tr><th>{es ? 'Nivel' : 'Tier'}</th><th>{es ? 'Regla' : 'Rule'}</th><th>{es ? 'Ejemplos de la tabla' : 'Examples from the table'}</th></tr>
         </thead>
         <tbody>
           {rows.map((r) => (
@@ -285,7 +285,7 @@ const cov = coverageMethodNumbers();
           titulares que vieron nuestros escaneos de noticias entre un día antes y tres después: un titular se suma solo si
           comparte con el evento o con un titular citado al menos {MATCH_RULES.routed.common} palabras, {MATCH_RULES.routed.distinctive} de
           ellas poco comunes, con un peso de al menos {MATCH_RULES.routed.score} (o {MATCH_RULES.unrouted.score} si el escaneo no lo asignó a ese
-          tracker). Un medio cuenta una vez por historia; los blogs en vivo y los resúmenes solo cuentan si el evento los cita;
+          tema). Un medio cuenta una vez por historia; los blogs en vivo y los resúmenes solo cuentan si el evento los cita;
           varios medios con el mismo texto de agencia se agrupan. En una muestra revisada a mano de 50 vínculos, 47 eran la
           misma historia.
         </p>
@@ -432,8 +432,8 @@ const cov = coverageMethodNumbers();
     <h2>{es ? 'Cómo reportar un error' : 'How to report an error'}</h2>
     {es ? (
       <p>
-        Abre un issue en GitHub con la plantilla de corrección de datos: <a href={issueUrl}>reportar un error</a>. Indica
-        el tracker, la sección, qué está mal y un enlace a una fuente con el dato correcto. Las correcciones que afectan a
+        Llena el formulario de corrección, que se abre en GitHub: <a href={issueUrl}>reportar un error</a>. Indica
+        el tema, la sección, qué está mal y un enlace a una fuente con el dato correcto. Las correcciones que afectan a
         lo publicado quedan en el <a href={correctionsHref}>registro de correcciones</a>.
       </p>
     ) : (

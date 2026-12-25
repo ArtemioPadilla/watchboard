@@ -34,6 +34,13 @@ describe('getIconDataUri', () => {
     },
   );
 
+  it('draws an approximate place hollow, in its category\'s shape and colour', () => {
+    const svg = svgOf(getIconDataUri('family_kinetic', '#12ab34', 2, true));
+    expect(svg).toContain('fill-opacity="0.15"');
+    expect(svg).toContain('stroke="#12ab34"');
+    expect(svgOf(getIconDataUri('family_kinetic', '#12ab34', 2))).not.toContain('fill-opacity="0.15"');
+  });
+
   // Before: the globe asked for an icon named after the category id, got an
   // empty SVG for any id but four, and drew nothing — mRNA's 25 points, BTS,
   // Artemis… This walks every category of every tracker.

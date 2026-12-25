@@ -48,7 +48,9 @@ export default function DegradedSources(props: DegradedSourcesProps) {
 
 function DegradedSourcesInner({ trackerSlug, healthOverride }: DegradedSourcesProps) {
   const locale = useLocale();
-  const [tick, setTick] = useState(() => Date.now());
+  // Null until mounted: the list lives outside React, and on a phone a feed
+  // may already have failed when this hydrates, over HTML that says nothing.
+  const [tick, setTick] = useState<number | null>(null);
   const healthSpec = useMemo(() => ({
     key: 'health:status',
     url: `${basePath()}_health/status.json`,
@@ -62,17 +64,19 @@ function DegradedSourcesInner({ trackerSlug, healthOverride }: DegradedSourcesPr
   const health = useLiveSource<HealthStatus>(healthSpec, { enabled: healthOverride === undefined });
 
   useEffect(() => {
+    setTick(Date.now());
     const id = window.setInterval(() => setTick(Date.now()), POLL_MS);
     return () => window.clearInterval(id);
   }, []);
 
   const items: DegradedItem[] = useMemo(() => {
+    if (tick === null) return [];
     // Exclude our own health fetch from the layer list.
     const sources = listLiveSources(tick).filter((s) => s.key !== 'health:status');
     return collectDegraded(sources, healthOverride === undefined ? health.data : healthOverride, trackerSlug);
   }, [tick, health.data, healthOverride, trackerSlug]);
 
-  if (items.length === 0) return null;
+  if (tick === null || items.length === 0) return null;
 
   return (
     <details className="degraded-sources" data-testid="degraded-sources">

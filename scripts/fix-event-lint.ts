@@ -32,6 +32,9 @@
  *              (`sentenceCase`, with the corpus as evidence of which words
  *              are names). Two topics opened in capitals for days in December
  *              2026: a run copies the style of the headline it replaces.
+ *   style      a title that ends in ", Al Jazeera reports" with that outlet
+ *              under it, "Zelenskyy", "linked to trial" → the house's form
+ *              (scripts/lib/house-style.ts); the hero headline and summary too.
  *   era        an event of timeline.json filed under an era whose years are not
  *              its own → the era that has them (scripts/lib/timeline-eras.ts;
  *              validate-tracker-data fails on it).
@@ -59,7 +62,9 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizeUrl } from './lib/event-lint';
+import { majorOutletForName } from '../src/lib/source-tiers';
 import { readerDigestText } from '../src/lib/digest-text';
+import { houseEnglish, withoutOutletTail } from './lib/house-style';
 import { cleanEventText } from './lib/internal-text';
 import { strayDataFiles } from './lib/stray-data-files';
 import { moveStrays, type Era } from './lib/timeline-eras';
@@ -71,7 +76,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export type FixKind = 'year' | 'thumbnail' | 'digest' | 'stray' | 'internal-text' | 'headline' | 'era';
+export type FixKind = 'year' | 'thumbnail' | 'digest' | 'stray' | 'internal-text' | 'headline' | 'style' | 'era';
 
 export interface LintFix {
   kind: FixKind;
@@ -108,7 +113,7 @@ export function fixedYear(year: unknown, partition: string): string | null {
 /** Plan the year and thumbnail fixes of one `events/YYYY-MM-DD.json` file. */
 export function planEventFile(
   text: string,
-  ctx: { tracker: string; file: string; partition: string; fixYear?: boolean; fixThumbnails?: boolean; fixInternalText?: boolean },
+  ctx: { tracker: string; file: string; partition: string; fixYear?: boolean; fixThumbnails?: boolean; fixInternalText?: boolean; fixStyle?: boolean },
 ): { text: string; fixes: LintFix[]; spliced: boolean } | null {
   const data = JSON.parse(text) as unknown;
   const root = parseLocated(text);
@@ -128,12 +133,30 @@ export function planEventFile(
         e.year = next;
       }
     }
+    if (ctx.fixStyle !== false) {
+      for (const key of ['title', 'detail', 'summary', 'whyItMatters'] as const) {
+        if (typeof e[key] !== 'string') continue;
+        let next = houseEnglish(e[key]);
+        if (key === 'title') {
+          const names = (Array.isArray(e.sources) ? e.sources : []).map((s) => String((s as { name?: unknown })?.name ?? ''));
+          next = withoutOutletTail(next, names, e.status === 'unverified');
+        }
+        if (next === e[key]) continue;
+        // One edit per field: the internal-text rule below starts from this text.
+        edits.push(replaceValue(node, key, next)!);
+        fixes.push({ kind: 'style', tracker: ctx.tracker, file: ctx.file, id, detail: `${key}: ${next.slice(0, 160)}` });
+        e[key] = next;
+      }
+    }
     if (ctx.fixInternalText !== false) {
       const before = { detail: e.detail, summary: e.summary, confidenceReason: e.confidenceReason };
       const clean = cleanEventText(e);
       if (clean.changed) {
         for (const key of ['detail', 'summary'] as const) {
-          if (e[key] !== before[key]) edits.push(replaceValue(node, key, e[key])!);
+          if (e[key] === before[key]) continue;
+          const edit = replaceValue(node, key, e[key])!;
+          const at = edits.findIndex((x) => x.start === edit.start);
+          if (at >= 0) edits[at] = edit; else edits.push(edit);
         }
         edits.push(
           typeof before.confidenceReason === 'string' && prop(node, 'confidenceReason')
@@ -279,17 +302,32 @@ export function planDigests(text: string, ctx: { tracker: string; file: string; 
   return { text: out.text, fixes, spliced: out.spliced };
 }
 
-/** A hero headline in capitals, rewritten in sentence case; null when there is nothing to do. */
+/**
+ * The opening text in the house's form: a headline in capitals goes to
+ * sentence case and loses ", Reuters reports" (an event's title often becomes
+ * the headline), a summary ends with a full stop. Null when there is nothing to do.
+ */
 export function planHeadline(text: string, tracker: string, lexicon: () => CaseLexicon): { text: string; fixes: LintFix[]; spliced: boolean } | null {
-  const meta = JSON.parse(text) as { heroHeadline?: unknown };
+  const meta = JSON.parse(text) as { heroHeadline?: unknown; heroSubtitle?: unknown };
   const root = parseLocated(text);
-  if (root.kind !== 'object' || typeof meta?.heroHeadline !== 'string' || !isAllCaps(meta.heroHeadline)) return null;
-  const next = sentenceCase(meta.heroHeadline, lexicon());
-  if (next === meta.heroHeadline) return null;
-  const edit = replaceValue(root, 'heroHeadline', next)!;
-  meta.heroHeadline = next;
-  const out = spliceOrStringify(text, [edit], meta);
-  return { text: out.text, fixes: [{ kind: 'headline', tracker, file: 'meta.json', id: 'heroHeadline', detail: next }], spliced: out.spliced };
+  if (root.kind !== 'object' || typeof meta?.heroHeadline !== 'string') return null;
+  const edits: TextEdit[] = [];
+  const fixes: LintFix[] = [];
+  const set = (kind: FixKind, key: 'heroHeadline' | 'heroSubtitle', next: string): void => {
+    if (next === meta[key]) return;
+    edits.push(replaceValue(root, key, next)!);
+    fixes.push({ kind, tracker, file: 'meta.json', id: key, detail: next });
+    meta[key] = next;
+  };
+  const caps = isAllCaps(meta.heroHeadline);
+  // The outlet is printed under the event the headline comes from.
+  const headline = houseEnglish(caps ? sentenceCase(meta.heroHeadline, lexicon()) : meta.heroHeadline);
+  const outlet = /, (?:the )?([^,]+) reports?$/.exec(headline)?.[1];
+  set(caps ? 'headline' : 'style', 'heroHeadline', outlet && majorOutletForName(outlet) ? withoutOutletTail(headline, [outlet]) : headline);
+  if (typeof meta.heroSubtitle === 'string') set('style', 'heroSubtitle', houseEnglish(meta.heroSubtitle).replace(/(?<=[\p{L}\p{N}%)])$/u, '.'));
+  if (!edits.length) return null;
+  const out = spliceOrStringify(text, edits, meta);
+  return { text: out.text, fixes, spliced: out.spliced };
 }
 
 /** Events of `timeline.json` in the era of their years; null when all are. */
@@ -421,14 +459,14 @@ function main(argv: string[]): number {
   const write = !argv.includes('--dry-run');
   const res = fixAll({ trackersDir, trackers, since, thumbnailsSince, write });
   const count = (k: FixKind) => res.fixes.filter((f) => f.kind === k).length;
-  const summary = { year: count('year'), thumbnail: count('thumbnail'), internalText: count('internal-text'), headline: count('headline'), digest: count('digest'), era: count('era'), stray: count('stray'), reserialised: res.reserialised };
+  const summary = { year: count('year'), thumbnail: count('thumbnail'), internalText: count('internal-text'), headline: count('headline'), style: count('style'), digest: count('digest'), era: count('era'), stray: count('stray'), reserialised: res.reserialised };
   if (argv.includes('--json')) {
     console.log(JSON.stringify({ write, ...summary, fixes: res.fixes }, null, 2));
   } else {
     console.log(
       `[fix-event-lint] ${write ? 'fixed' : 'dry run:'} ${summary.year} imprecise years, ${summary.thumbnail} page-URL thumbnails, ` +
         `${summary.internalText} events with pipeline notes in their text, ` +
-        `${summary.headline} headlines in capitals, ${summary.digest} repeated quiet digests, ${summary.era} events in another era's years, ${summary.stray} stray files`,
+        `${summary.headline} headlines in capitals, ${summary.style} texts in the house's form, ${summary.digest} repeated quiet digests, ${summary.era} events in another era's years, ${summary.stray} stray files`,
     );
     if (argv.includes('--list')) for (const f of res.fixes) console.log(`  ${f.kind.padEnd(9)} ${f.tracker}/${f.file} ${f.id} — ${f.detail}`);
     if (res.reserialised.length) console.log(`[fix-event-lint] WARNING: ${res.reserialised.length} files re-serialised: ${res.reserialised.slice(0, 5).join(', ')}`);

@@ -66,6 +66,21 @@ const quiet = (date: string, summary: string, sections: string[] = ['meta']) => 
 const Q =
   'No new developments confirmed by two independent sources since the Nov. 27 Supreme Court ruling on Bill 21. Searches returned only earlier coverage of the PQ government\'s referendum stance.';
 
+describe("the house's form", () => {
+  it('takes the outlet off a title that has it underneath, and the calque out of the text, keeping the layout', () => {
+    const text = `[\n  { "id": "a", "year": "Dec 20, 2026", "title": "Strike kills three in Gaza City, Al Jazeera reports", "detail": "Zelenskyy said a judge had him formally linked to trial.", "sources": [{ "name": "Al Jazeera", "tier": 2, "url": "https://x.com/a" }] }\n]\n`;
+    const plan = planEventFile(text, { tracker: 't', file: 'events/2026-12-20.json', partition: '2026-12-20' })!;
+    expect(plan.spliced).toBe(true);
+    expect(plan.text).toContain('"title": "Strike kills three in Gaza City", "detail": "Zelensky said a judge had him ordered to stand trial."');
+    expect(planEventFile(plan.text, { tracker: 't', file: 'events/2026-12-20.json', partition: '2026-12-20' })).toBeNull();
+  });
+  it('the opening text too: no outlet at the end of the headline, a full stop at the end of the summary', () => {
+    const plan = planHeadline(JSON.stringify({ heroHeadline: 'High PCE inflation reinforces hawkish Fed stance, Reuters reports', heroSubtitle: 'Prices rose in November' }), 'markets', () => { throw new Error('read the corpus'); })!;
+    expect(JSON.parse(plan.text)).toEqual({ heroHeadline: 'High PCE inflation reinforces hawkish Fed stance', heroSubtitle: 'Prices rose in November.' });
+    expect(planHeadline(JSON.stringify({ heroHeadline: 'Second tanker hit in the gulf this week, UKMTO reports' }), 'x', () => { throw new Error('read the corpus'); })).toBeNull();
+  });
+});
+
 describe('hero headlines in capitals', () => {
   // The words the corpus writes in lowercase, and the names it does not.
   const lexicon = () => buildCaseLexicon(['The members agreed to raise the defence spending, and a shutdown would move the troops out of the region for a record year. On Monday Rutte met Rubio in Washington.']);

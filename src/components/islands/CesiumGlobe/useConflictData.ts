@@ -26,7 +26,8 @@ import {
   linePositions,
   lineWidthFor,
 } from './cesium-helpers';
-import { getIconDataUri, iconTypeForCategory } from './cesium-icons';
+import { familyIconType, getIconDataUri, iconTypeForCategory } from './cesium-icons';
+import { isApprox } from '../../../lib/event-places-view';
 import type { IconType } from './cesium-icons';
 import { buildCategoryIndex, type MapCategoryDef } from '../../../lib/map-style';
 import { profileFeatures, type ProfileFeatures } from '../../../lib/map-profile';
@@ -86,7 +87,7 @@ export interface ConflictSelectionOptions {
   /** A click on a numbered marker (useGlobeClusters): the ids it groups, newest first. */
   onStackSelect?: (ids: string[]) => void;
   /** Accessible name of a numbered marker. */
-  clusterName?: (lead: MapPoint, count: number) => string;
+  clusterName?: (lead: MapPoint, count: number, earlier: number) => string;
 }
 
 /**
@@ -186,6 +187,7 @@ export function useConflictData(
       const isShip = features.baseGlyph && isNavalVessel(pt);
       const isBase = features.baseGlyph && isAirBase(pt);
       const isAsset = pt.cat === 'asset';
+      const approx = isApprox(pt);
       const labelText = shortLabel(pt.label);
       const labelPx = isShip ? 13 : 11;
 
@@ -200,9 +202,10 @@ export function useConflictData(
       const iconType: IconType = isShip ? 'naval'
         : isBase ? 'airbase'
         : isFront ? 'front'
+        : approx ? familyIconType(resolved.family)
         : iconTypeForCategory(pt.cat, resolved.family);
       // Tier is drawn as the icon's outline (map-style.ts tierOutline).
-      const iconUri = getIconDataUri(iconType, isShip || isBase ? undefined : resolved.color, isShip || isBase ? undefined : pt.tier);
+      const iconUri = getIconDataUri(iconType, isShip || isBase ? undefined : resolved.color, isShip || isBase ? undefined : pt.tier, approx);
       const size = isShip ? { width: 28, height: 28 }
         : isBase ? { width: 22, height: 18 }
         : billboardSize(resolved.family);
@@ -495,35 +498,14 @@ export function useConflictData(
     viewer.scene.requestRender();
   }, [viewer, points, categories, selectedPointIds, active, winStart, winEnd, aging]);
 
-  // ── The newest of the window: a thin static ring while time moves (a live
-  // tracker or a replay; plan F4b), none while something is selected. Tagged
-  // `halo`, so a click passes through it. ──
-  useEffect(() => {
-    if (!viewer || viewer.isDestroyed() || active || !aging || !winStart || !winEnd) return;
-    const rings = newestInWindow(points, { start: winStart, end: winEnd }).map(pt => viewer.entities.add({
-      position: Cartesian3.fromDegrees(pt.lon, pt.lat, 0),
-      properties: { halo: true, newest: pt.id },
-      point: {
-        pixelSize: 26,
-        color: Color.TRANSPARENT,
-        outlineColor: Color.WHITE.withAlpha(0.8),
-        outlineWidth: 1.5,
-      },
-    }));
-    viewer.scene.requestRender();
-    return () => {
-      if (viewer.isDestroyed()) return;
-      for (const e of rings) viewer.entities.remove(e);
-      viewer.scene.requestRender();
-    };
-  }, [viewer, points, active, aging, winStart, winEnd]);
-
   // ── Points close together on screen: one numbered marker (audit F3, as on
-  // the 2D map). The selection and the newest of a live window stay out of
-  // groups, and so do fronts, bases and ships, which have shapes of their own. ──
+  // the 2D map). The selection stays out of groups, and so do fronts, bases
+  // and ships, which have shapes of their own. The newest of the window wears
+  // a thin ring while time moves (a live tracker or a replay; plan F4b), its
+  // group's when it has one; none while something is selected. ──
   const freshIds = useMemo(
-    () => new Set(aging && winStart && winEnd ? newestInWindow(points, { start: winStart, end: winEnd }).map(p => p.id) : []),
-    [points, aging, winStart, winEnd],
+    () => new Set(!active && aging && winStart && winEnd ? newestInWindow(points, { start: winStart, end: winEnd }).map(p => p.id) : []),
+    [points, active, aging, winStart, winEnd],
   );
   const clusterVersion = useMemo(
     () => ({}),
@@ -535,8 +517,9 @@ export function useConflictData(
   useGlobeClusters(viewer, pointMapRef, clusterVersion, {
     eligible: pt => pt.cat !== 'front'
       && !(features.baseGlyph && (pt.base || isNavalVessel(pt)))
-      && !selectedPointIds?.has(pt.id)
-      && !freshIds.has(pt.id),
+      && !selectedPointIds?.has(pt.id),
+    inWindow: pt => !winStart || !winEnd || pointTimeFactor(pt.date, { start: winStart, end: winEnd }, pt.base) === 1,
+    fresh: freshIds,
     priority: pt => priorityRef.current.get(pt.id) ?? 0,
     colorOf: pt => clusterCats.resolve(pt.cat).color,
     alphaOf: members => {
@@ -544,7 +527,7 @@ export function useConflictData(
       const win = winStart && winEnd ? { start: winStart, end: winEnd } : null;
       return win ? Math.max(...members.map(m => pointTimeFactor(m.date, win, m.base, aging))) : 1;
     },
-    nameOf: (lead, n) => clusterName?.(lead, n) ?? `${n} points: ${lead.label}`,
+    nameOf: (lead, n, earlier) => clusterName?.(lead, n, earlier) ?? `${n} points: ${lead.label}`,
   });
 
 }

@@ -102,7 +102,7 @@ describe('buildFacets', () => {
       ['period', 'Period', '2026'],
     ]);
     expect(pagefindFilterAttr(facets[0])).toBe('Topic[data-value]');
-    expect(buildFacets({ topic: ['Tema'] }, 'es')[0].name).toBe('Tema');
+    expect(buildFacets({ topic: ['Conflicto'] }, 'es')[0].name).toBe('Asunto');
   });
 
   it('has a filter name in every locale that Pagefind can parse as a key', () => {

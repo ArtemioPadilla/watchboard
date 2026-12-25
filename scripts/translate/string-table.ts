@@ -36,6 +36,7 @@
  *
  * Pure apart from the `*FromDisk` helpers at the bottom.
  */
+import { houseSpanish } from '../lib/house-style.js';
 import { misleadingTerm } from '../lib/spanish-terms.js';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -408,6 +409,8 @@ export function checkResponse(chunk: TableItem[], reply: unknown, locale: string
       }
       tr = r[item.id];
     }
+    // One way of writing it, whatever the session did (scripts/lib/house-style.ts).
+    if (locale === 'es' && typeof tr === 'string') tr = houseSpanish(tr, item.text);
     const reason = rejectReason(item.text, tr, locale, checkEnglish);
     if (reason) {
       out.rejected.push({ id: item.id, reason, text: item.text.slice(0, 80) });
@@ -558,7 +561,7 @@ export function harvestCurrent(trackersDir: string, slugs: string[], m: Memory):
         const key = sha256(p.en);
         if (m.entries[key]) continue;
         if (rejectReason(p.en, p.tr, m.locale, p.pattern !== 'operationName')) continue;
-        m.entries[key] = { t: p.tr, d: day };
+        m.entries[key] = { t: m.locale === 'es' ? houseSpanish(p.tr, p.en) : p.tr, d: day };
         added++;
       }
     }

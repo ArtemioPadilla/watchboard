@@ -17,6 +17,11 @@ describe('how well sourced an event is', () => {
     const two = sourcing([src('The Guardian', 'https://www.theguardian.com/a', 2), src('Reuters', 'https://www.reuters.com/b', 2)], 'en');
     expect(two.sentence).toBe('2 independent publishers are cited: The Guardian and Reuters.');
   });
+  it('says "and" once when more are left out', () => {
+    const five = ['AP|apnews.com', 'BBC|bbc.com', 'CNN|cnn.com', 'France 24|france24.com', 'Reuters|reuters.com'].map((x) => { const [n, h] = x.split('|'); return src(n, `https://www.${h}/a`, 2); });
+    expect(sourcing(five, 'es').sentence).toBe('Se citan 5 fuentes independientes: AP, BBC, CNN, France 24 y 1 más.');
+    expect(sourcing(five, 'en').sentence).toBe('5 independent publishers are cited: AP, BBC, CNN, France 24, and 1 more.');
+  });
   it('two outlets printing one agency story are that agency', () => {
     expect(sourcing([src('Arab News (AFP)', 'https://www.arabnews.com/a', 2), src('AFP (Bluesky)', 'https://bsky.app/profile/afp.com/post/1', 2)], 'en').kind).toBe('one');
   });

@@ -46,7 +46,7 @@ export const TOPIC_LABELS: Readonly<Record<NewsletterTopic, Readonly<Record<News
   overview: { en: 'Weekly overview', es: 'Resumen semanal' },
   conflict: { en: 'Conflict', es: 'Conflictos' },
   security: { en: 'Security', es: 'Seguridad' },
-  governance: { en: 'Governance', es: 'Gobernanza' },
+  governance: { en: 'Governance', es: 'Gobierno' },
   disaster: { en: 'Disasters', es: 'Desastres' },
   'human-rights': { en: 'Human rights', es: 'Derechos humanos' },
   science: { en: 'Science', es: 'Ciencia' },

@@ -24,6 +24,7 @@
  * events this run added against HEAD, those citing the triage item's URL
  * first. A git failure only costs the ids, never the digest.
  */
+import { houseSpanish } from '../lib/house-style.js';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildBreakingDigest, pickEventIds, upsertBreakingDigest } from '../lib/breaking-digest.js';
@@ -84,7 +85,7 @@ const eventIds = pickEventIds({ claimed, existing, added, sourceUrls });
 let summaryEs: string | undefined;
 if (structured.summaryEs !== undefined) {
   const es = checkSpanishSummary(structured.summaryEs, first.summary || '');
-  if (es.ok) summaryEs = es.text;
+  if (es.ok) summaryEs = houseSpanish(es.text, first.summary || '');
   else console.log(`::notice::write-breaking-digest: Spanish summary not kept (${es.reason}) — no Spanish channel post for this update`);
 }
 const entry = buildBreakingDigest({ summary: first.summary || '', pipeline: 'hourly-scan', now: new Date(), eventIds, summaryEs });

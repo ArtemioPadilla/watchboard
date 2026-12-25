@@ -5,12 +5,12 @@
     "trackers": ["*"],
     "sections": ["timeline"],
     "wrong": {
-      "en": "Source tiers were chosen by the AI model. 2,090 event sources overstated their tier: Google News and other aggregator links labelled tier 1-3, wikis and social posts above tier 4, news outlets labelled tier 1 (official).",
-      "es": "El tier de las fuentes lo elegía el modelo de IA. 2,090 fuentes de eventos declaraban un tier mejor del que les corresponde: enlaces de Google News y otros agregadores con tier 1-3, wikis y redes sociales por encima de tier 4 y medios de comunicación con tier 1 (oficial)."
+      "en": "The AI model chose how reliable each source was. 2,090 sources showed a better tier than they deserved: links from Google News and other sites that only collect other outlets' stories marked tier 1 to 3, wikis and social posts above tier 4, and news outlets marked tier 1 (official).",
+      "es": "El nivel de confianza de cada fuente lo elegía el modelo de IA. 2,090 fuentes mostraban un nivel mejor del que les corresponde: enlaces de Google News y de otros sitios que solo recopilan notas ajenas en los niveles 1 a 3, wikis y redes sociales por encima del nivel 4 y medios de comunicación en el nivel 1 (oficial)."
     },
     "fixed": {
-      "en": "Every source now carries the tier of the fixed outlet table: unresolved aggregator links are tier 4 and outlets are tier 2 at best. 207 breaking or deadly events below the sourcing bar are marked \"Unverified\".",
-      "es": "Cada fuente lleva ahora el tier de la tabla fija de medios: los enlaces de agregador sin resolver son tier 4 y un medio es tier 2 como mucho. 207 eventos de última hora o con muertos que no alcanzan el umbral de fuentes llevan la marca \"Sin verificar\"."
+      "en": "Every source now carries the tier a fixed table gives its outlet: a link that does not lead to the original story is tier 4, and a news outlet is tier 2 at best. 207 events of breaking news or with deaths that lack strong enough sources are marked \"Unverified\".",
+      "es": "Cada fuente lleva ahora el nivel que le da a su medio una tabla fija: un enlace que no lleva a la nota original es nivel 4, y un medio es nivel 2 como mucho. 207 eventos de última hora o con muertos que no tienen fuentes suficientes llevan la marca “Sin verificar”."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/532"
   },
@@ -20,12 +20,12 @@
     "trackers": ["iran-conflict", "ukraine-war"],
     "sections": ["hero", "kpis"],
     "wrong": {
-      "en": "Day counters and datelines were stored values the update wrote by hand and had drifted: iran-conflict read \"Day 255 — November 9\" and a \"Days of Conflict\" KPI of 210 on 8 December.",
-      "es": "Los contadores de días y los encabezados de fecha eran valores guardados que escribía la actualización y se habían desfasado: iran-conflict decía \"Day 255 — November 9\" y un KPI \"Days of Conflict\" de 210 el 8 de diciembre."
+      "en": "The day count at the top of some topics was written by hand at each update and had fallen behind. On 8 December the Iran war page said \"Day 255 — November 9\" at the top and 210 under \"Days of Conflict\".",
+      "es": "La cuenta de días que abre algunos temas se escribía a mano en cada actualización y se había atrasado. El 8 de diciembre, la página de la guerra con Irán decía “Day 255 — November 9” arriba y 210 en “Days of Conflict”."
     },
     "fixed": {
-      "en": "Day counts, datelines and day-counter KPIs are computed from each tracker's start date when the site is built (day 284 for iran-conflict on 8 December).",
-      "es": "Los contadores, los encabezados de fecha y los KPI de días se calculan a partir de la fecha de inicio del tracker al construir el sitio (día 284 para iran-conflict el 8 de diciembre)."
+      "en": "The days are now counted from the date each topic began (day 284 for the Iran war on 8 December).",
+      "es": "Los días se cuentan ahora desde la fecha en que empezó cada tema (día 284 para la guerra con Irán el 8 de diciembre)."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/405"
   },
@@ -35,12 +35,12 @@
     "trackers": ["*"],
     "sections": ["timeline"],
     "wrong": {
-      "en": "454 events in 58 trackers had been written twice (mostly once in the timeline and once in a daily file), so they showed up twice and 196 of them had no page of their own.",
-      "es": "454 eventos de 58 trackers estaban escritos dos veces (casi siempre una en la línea de tiempo y otra en un archivo diario): aparecían duplicados y 196 no tenían página propia."
+      "en": "454 events in 58 topics had been recorded twice, so they showed up twice and 196 of them had no page of their own.",
+      "es": "454 eventos de 58 temas se habían registrado dos veces: aparecían duplicados y 196 no tenían página propia."
     },
     "fixed": {
-      "en": "Each duplicate was merged into one event, keeping the richer text and the union of sources and media. Validation now fails on a repeated event ID.",
-      "es": "Cada duplicado se fusionó en un solo evento, con el texto más completo y la unión de fuentes y medios. La validación ahora falla ante un ID de evento repetido."
+      "en": "Each pair is now one event, with the fuller text and the sources and pictures of both. An event recorded twice is no longer published.",
+      "es": "Cada par es ahora un solo evento, con el texto más completo y las fuentes e imágenes de los dos. Ya no se publica un evento registrado dos veces."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/406"
   },
@@ -55,10 +55,10 @@
     ],
     "wrong": {
       "en": "The table row \"Civilians — Killed (UN verified)\" read 58,930+. That is the UN's count of civilians killed and injured together through March 2026, not of deaths.",
-      "es": "La fila \"Civilians — Killed (UN verified)\" de la tabla decía 58,930+. Es la cuenta de la ONU de civiles muertos y heridos juntos hasta marzo de 2026, no la de muertos."
+      "es": "La fila “Civilians — Killed (UN verified)” de la tabla decía 58,930+. Es la cuenta de la ONU de civiles muertos y heridos juntos hasta marzo de 2026, no la de muertos."
     },
     "fixed": {
-      "en": "The row now shows the UN's count of verified deaths, 17,994+ through October 2026, with almost 58,000 injured, its source and its date. New rows that state killed and injured as killed, or that disagree with the tracker's own figures, are no longer published.",
+      "en": "The row now shows the UN's count of verified deaths, 17,994+ through October 2026, with almost 58,000 injured, its source and its date. New rows that state killed and injured as killed, or that disagree with the topic's own figures, are no longer published.",
       "es": "La fila muestra ahora los muertos verificados por la ONU, 17,994+ hasta octubre de 2026, con casi 58,000 heridos, su fuente y su fecha. Ya no se publican filas nuevas que den por muertos a muertos y heridos juntos ni que contradigan las cifras del propio tema."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/770"
@@ -74,11 +74,11 @@
     ],
     "wrong": {
       "en": "On December 21 Japan's policy rate went back to 1.25% and showed as falling. The public data series it is read from ended on December 15, before the Bank of Japan's decision of December 18.",
-      "es": "El 21 de diciembre la tasa de política monetaria de Japón volvió a 1.25 % y aparecía a la baja. La serie pública de la que se lee terminaba el 15 de diciembre, antes de la decisión del Banco de Japón del día 18."
+      "es": "El 21 de diciembre la tasa de política monetaria de Japón volvió a 1.25% y aparecía a la baja. La serie pública de la que se lee terminaba el 15 de diciembre, antes de la decisión del Banco de Japón del día 18."
     },
     "fixed": {
       "en": "It shows 1.50%, up from 1.25%, as of December 18. A data series that ends before a recorded decision no longer overwrites it.",
-      "es": "Muestra 1.50 %, desde 1.25 %, al 18 de diciembre. Una serie que termina antes de una decisión registrada ya no la sobrescribe."
+      "es": "Muestra 1.50%, desde 1.25%, al 18 de diciembre. Una serie que termina antes de una decisión registrada ya no la sobrescribe."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/770"
   },
@@ -115,11 +115,11 @@
     ],
     "wrong": {
       "en": "The page said that Israel had fired Yoav Har-Even over the World Central Kitchen strike; that the International Court of Justice had issued the arrest warrants for Netanyahu and Gallant, for genocide; that a UN commission had concluded the Al-Ahli hospital explosion came from inside Gaza; and that the October 2025 ceasefire had formally ended. It gave about 60% of structures as destroyed or damaged, a figure from 2024. The map listed the attacks of October 7 and the rockets fired at Israel under \"Israeli Airstrikes\".",
-      "es": "La página decía que Israel había despedido a Yoav Har-Even por el ataque contra World Central Kitchen; que la Corte Internacional de Justicia había emitido las órdenes de arresto contra Netanyahu y Gallant, por genocidio; que una comisión de la ONU había concluido que la explosión del hospital Al-Ahli vino de dentro de Gaza; y que la tregua de octubre de 2025 había terminado formalmente. Daba alrededor de 60 % de estructuras destruidas o dañadas, una cifra de 2024. El mapa ponía los ataques del 7 de octubre y los cohetes contra Israel bajo «Ataques aéreos israelíes»."
+      "es": "La página decía que Israel había despedido a Yoav Har-Even por el ataque contra World Central Kitchen; que la Corte Internacional de Justicia había emitido las órdenes de arresto contra Netanyahu y Gallant, por genocidio; que una comisión de la ONU había concluido que la explosión del hospital Al-Ahli vino de dentro de Gaza; y que la tregua de octubre de 2025 había terminado formalmente. Daba alrededor de 60% de estructuras destruidas o dañadas, una cifra de 2024. El mapa ponía los ataques del 7 de octubre y los cohetes contra Israel bajo “Ataques aéreos israelíes”."
     },
     "fixed": {
       "en": "Har-Even headed the investigation; the officers dismissed were a colonel and a major. The warrants came from the International Criminal Court, for war crimes and crimes against humanity. A member of the UN commission said the cause of the explosion remains unclear. The ceasefire is described as stalled, with its latest figures. The damage figure is 82%, as of June 2026. The map has a separate category, \"Attacks on Israel\". The five entries now link their sources.",
-      "es": "Har-Even encabezó la investigación; los destituidos fueron un coronel y un mayor. Las órdenes son de la Corte Penal Internacional, por crímenes de guerra y de lesa humanidad. Un integrante de la comisión de la ONU dijo que la causa de la explosión sigue sin estar clara. La tregua se describe como estancada, con sus cifras más recientes. La cifra de daños es 82 %, a junio de 2026. El mapa tiene una categoría aparte, «Ataques contra Israel». Las cinco entradas enlazan ahora sus fuentes."
+      "es": "Har-Even encabezó la investigación; los destituidos fueron un coronel y un mayor. Las órdenes son de la Corte Penal Internacional, por crímenes de guerra y de lesa humanidad. Un integrante de la comisión de la ONU dijo que la causa de la explosión sigue sin estar clara. La tregua se describe como estancada, con sus cifras más recientes. La cifra de daños es 82%, a junio de 2026. El mapa tiene una categoría aparte, “Ataques contra Israel”. Las cinco entradas enlazan ahora sus fuentes."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/823"
   },
@@ -498,7 +498,7 @@
       },
       {
         "en": "It placed in 1973 a remark by Kissinger to Pinochet (\"We are sympathetic with what you are trying to do here\"); it was removed, because he said it in Santiago on June 8, 1976.",
-        "es": "Ponía en 1973 una frase de Kissinger a Pinochet («We are sympathetic with what you are trying to do here»); se quitó, porque se la dijo en Santiago el 8 de junio de 1976."
+        "es": "Ponía en 1973 una frase de Kissinger a Pinochet (“We are sympathetic with what you are trying to do here”); se quitó, porque se la dijo en Santiago el 8 de junio de 1976."
       },
       {
         "en": "It said the DINA was suspected and the case remained unsolved; in August 2023 the Supreme Court acquitted all the accused and ruled out homicide, which the family does not accept.",
@@ -534,7 +534,7 @@
       },
       {
         "en": "It gave only \"at least 75\" executed; counts range from at least 72 or 75 to 97, depending on what is included.",
-        "es": "Daba solo «al menos 75» ejecutados; los recuentos van de al menos 72 o 75 a 97, según lo que se incluya."
+        "es": "Daba solo “al menos 75” ejecutados; los recuentos van de al menos 72 o 75 a 97, según lo que se incluya."
       },
       {
         "en": "It said the regime revealed in 1979 where Allende was buried; no source for that was found, and it now tells of the burial in September 1973, in an unmarked grave and with his widow present.",
@@ -607,7 +607,7 @@
       },
       {
         "en": "It dated the \"historical truth\" and the \"Ya me cansé\" (\"I've had enough\") remark January 12, 2015 and credited the DNA to Argentine experts; the first is from January 27, the remark is from November 7, 2014, and the University of Innsbruck identified the DNA.",
-        "es": "Fechaba la «verdad histórica» y el «Ya me cansé» el 12 de enero de 2015 y atribuía el ADN a forenses argentinos; la primera es del 27 de enero, la frase es del 7 de noviembre de 2014 y el ADN lo identificó la Universidad de Innsbruck."
+        "es": "Fechaba la “verdad histórica” y el “Ya me cansé” el 12 de enero de 2015 y atribuía el ADN a forenses argentinos; la primera es del 27 de enero, la frase es del 7 de noviembre de 2014 y el ADN lo identificó la Universidad de Innsbruck."
       },
       {
         "en": "It said Argentine experts found the fragment here in December 2014 and that it was the only identification; it was reported found on October 29, the University of Innsbruck identified it, and it was the first of three.",
@@ -664,11 +664,11 @@
       },
       {
         "en": "It said historians call this process the \"Iranian Intermezzo\"; the sentence was removed, because that name belongs to another era: the Iranian dynasties that ruled between 821 and 1055.",
-        "es": "Decía que los historiadores llaman «Intermezzo iranio» a este proceso; se quitó la frase, porque ese nombre es de otra época: las dinastías iranias que gobernaron entre 821 y 1055."
+        "es": "Decía que los historiadores llaman “Intermezzo iranio” a este proceso; se quitó la frase, porque ese nombre es de otra época: las dinastías iranias que gobernaron entre 821 y 1055."
       },
       {
         "en": "It said the Samanids were the first independent Persian state after the Islamic conquest; they were \"one of the first\": sources disagree, because the Tahirids (821) and Saffarids (861) ruled earlier.",
-        "es": "Decía que los samánidas fueron el primer Estado persa independiente tras la conquista islámica; fueron «uno de los primeros»: las fuentes no coinciden, porque tahiríes (821) y safaríes (861) gobernaron antes."
+        "es": "Decía que los samánidas fueron el primer Estado persa independiente tras la conquista islámica; fueron “uno de los primeros”: las fuentes no coinciden, porque tahiríes (821) y safaríes (861) gobernaron antes."
       },
       {
         "en": "It said the United States and the United Kingdom received 40% of the oil consortium; it was 40% for British Petroleum and another 40% for the U.S. companies.",
@@ -705,7 +705,7 @@
       },
       {
         "en": "The Clarke quote included \"once unfair, I know\", words he did not say; what he said is \"once all the facts are out\".",
-        "es": "La cita de Clarke incluía «once unfair, I know», palabras que no dijo; lo que dijo es «once all the facts are out» («una vez que se conozcan todos los hechos»)."
+        "es": "La cita de Clarke incluía “once unfair, I know”, palabras que no dijo; lo que dijo es “once all the facts are out” (“una vez que se conozcan todos los hechos”)."
       },
       {
         "en": "It said Judge Daniels ruled in 2024; his decisions are from March 2018 and August 28, 2025.",
@@ -961,7 +961,7 @@
       },
       {
         "en": "It said Qasim pursued pan-Arabist policies; he followed an \"Iraq first\" line and did not join Nasser's republic.",
-        "es": "Decía que Qasim siguió políticas panarabistas; siguió la línea de «Irak primero» y no se unió a la república de Nasser."
+        "es": "Decía que Qasim siguió políticas panarabistas; siguió la línea de “Irak primero” y no se unió a la república de Nasser."
       },
       {
         "en": "It said Mosul was awarded to Iraq after major oil discoveries; the big discovery came later, in October 1927.",
@@ -1026,7 +1026,7 @@
       },
       {
         "en": "It spoke of a \"truce of Ancón\" with Bolivia; the truce pact with Bolivia was signed in Valparaíso on April 4, 1884, and the Treaty of Ancón was with Peru alone.",
-        "es": "Hablaba de una «tregua de Ancón» con Bolivia; el pacto de tregua con Bolivia se firmó en Valparaíso el 4 de abril de 1884, y el tratado de Ancón fue solo con Perú."
+        "es": "Hablaba de una “tregua de Ancón” con Bolivia; el pacto de tregua con Bolivia se firmó en Valparaíso el 4 de abril de 1884, y el tratado de Ancón fue solo con Perú."
       },
       {
         "en": "It said victims recognized by the Valech Commission reached 40,280; the two lists of prisoners and torture victims add up to 38,254, and the press totals of 40,018 or 40,280 in 2011 also include the dead and disappeared.",
@@ -1042,7 +1042,7 @@
       },
       {
         "en": "It dated the event to 1884 and called the agreement with Bolivia the \"truce of Ancón\"; it was in October 1883, and the truce with Bolivia was signed in Valparaíso in 1884.",
-        "es": "Fechaba el hecho en 1884 y llamaba «tregua de Ancón» al acuerdo con Bolivia; fue en octubre de 1883, y la tregua con Bolivia se firmó en Valparaíso en 1884."
+        "es": "Fechaba el hecho en 1884 y llamaba “tregua de Ancón” al acuerdo con Bolivia; fue en octubre de 1883, y la tregua con Bolivia se firmó en Valparaíso en 1884."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/824"
@@ -1189,11 +1189,11 @@
       },
       {
         "en": "It attributed the quote about Haiti, Cuba and Nicaragua to the book \"War Is a Racket\"; it appeared in Common Sense magazine in November 1935, and now carries the article's exact words.",
-        "es": "Atribuía la cita sobre Haití, Cuba y Nicaragua al libro «War Is a Racket»; salió en la revista Common Sense en noviembre de 1935, y ahora lleva las palabras exactas del artículo."
+        "es": "Atribuía la cita sobre Haití, Cuba y Nicaragua al libro “War Is a Racket”; salió en la revista Common Sense en noviembre de 1935, y ahora lleva las palabras exactas del artículo."
       },
       {
         "en": "It called the CIA's radio station \"Radio KCALL\"; it was La Voz de la Liberación (Voice of Liberation), on the air from May 1, 1954.",
-        "es": "Llamaba «Radio KCALL» a la radio de la CIA; fue La Voz de la Liberación, al aire desde el 1 de mayo de 1954."
+        "es": "Llamaba “Radio KCALL” a la radio de la CIA; fue La Voz de la Liberación, al aire desde el 1 de mayo de 1954."
       },
       {
         "en": "It said Árbenz was elected in 1951; he won in November 1950 and took office in March 1951.",
@@ -1356,7 +1356,7 @@
       },
       {
         "en": "It said Herzog was found dead a day after being summoned and that a federal judge ruled it homicide in 2012; he died on October 25, the day he reported, and a state judge ordered the certificate corrected: \"injuries and mistreatment\".",
-        "es": "Decía que Herzog apareció muerto un día después de ser citado y que un juez federal declaró homicidio en 2012; murió el mismo 25 de octubre en que se presentó, y un juez estatal ordenó corregir el acta: «lesiones y malos tratos»."
+        "es": "Decía que Herzog apareció muerto un día después de ser citado y que un juez federal declaró homicidio en 2012; murió el mismo 25 de octubre en que se presentó, y un juez estatal ordenó corregir el acta: “lesiones y malos tratos”."
       },
       {
         "en": "It said Cardoso launched the real as finance minister on July 1, 1994; the minister was Rubens Ricupero, and Cardoso, who prepared the plan, had left the post in late March.",
@@ -1434,7 +1434,7 @@
     "items": [
       {
         "en": "It said \"the 28 pages\" were FBI documents; they are part of the report of the 2002 congressional inquiry, released in July 2016.",
-        "es": "Decía que «las 28 páginas» eran documentos del FBI; son parte del informe de la investigación del Congreso de 2002, publicada en julio de 2016."
+        "es": "Decía que “las 28 páginas” eran documentos del FBI; son parte del informe de la investigación del Congreso de 2002, publicada en julio de 2016."
       },
       {
         "en": "It said Sultan Selim III sent troops under Ibrahim Pasha; the order came from Mahmud II, in 1811, and the first commander was Tusun Pasha.",
@@ -1450,7 +1450,7 @@
       },
       {
         "en": "It said nationalization was completed in 1988; the government held 100% in 1980, and the new company was created in 1988.",
-        "es": "Decía que la nacionalización se completó en 1988; el gobierno tuvo el 100 % en 1980, y en 1988 se creó la nueva empresa."
+        "es": "Decía que la nacionalización se completó en 1988; el gobierno tuvo el 100% en 1980, y en 1988 se creó la nueva empresa."
       },
       {
         "en": "It called him Turki ibn Saud, a cousin of the last emir; he is Turki ibn Abdullah, grandson of the founder of the first Saudi state.",
@@ -1577,7 +1577,7 @@
       },
       {
         "en": "It said Babi Yar was the largest massacre of the Holocaust; it was \"one of the largest\", because about 42,000 Jews were murdered in the \"Harvest Festival\" of November 1943.",
-        "es": "Decía que Babi Yar fue la mayor masacre del Holocausto; fue «una de las mayores», porque en la «Fiesta de la Cosecha» de noviembre de 1943 fueron asesinados unos 42,000 judíos."
+        "es": "Decía que Babi Yar fue la mayor masacre del Holocausto; fue “una de las mayores”, porque en la “Fiesta de la Cosecha” de noviembre de 1943 fueron asesinados unos 42,000 judíos."
       },
       {
         "en": "It said all of right-bank Ukraine, including Kyiv, passed to Russia in the Third Partition (1795); most of it passed in 1793, and the city of Kyiv had been Russian since 1667.",
@@ -1675,7 +1675,7 @@
       },
       {
         "en": "It said \"Emperor Genmei\"; it is Empress Genmei, because she was a woman.",
-        "es": "Decía «emperador Genmei»; es emperatriz Genmei, porque era mujer."
+        "es": "Decía “emperador Genmei”; es emperatriz Genmei, porque era mujer."
       },
       {
         "en": "It stated that Tōdai-ji's Great Hall is the largest wooden structure in the world; there are two versions: the temple says so, and others point out that there are larger modern wooden buildings.",
@@ -1712,7 +1712,7 @@
       },
       {
         "en": "It placed Bhutto's \"eat grass\" remark after the 1971 war and India's 1974 test; it is from 1965, and the program was decided in January 1972, before that test.",
-        "es": "Ponía la frase de Bhutto sobre «comer hierba» después de la guerra de 1971 y de la prueba india de 1974; es de 1965, y el programa se decidió en enero de 1972, antes de esa prueba."
+        "es": "Ponía la frase de Bhutto sobre “comer hierba” después de la guerra de 1971 y de la prueba india de 1974; es de 1965, y el programa se decidió en enero de 1972, antes de esa prueba."
       },
       {
         "en": "It said only that India intervened on December 3, 1971; that day Pakistan attacked Indian airfields first.",
@@ -1802,7 +1802,7 @@
       },
       {
         "en": "It attributed 38% of the conflict's deaths to the AUC; the Truth Commission attributes 45% of the killings (205,028 of 450,664) to all paramilitary groups, not only the AUC.",
-        "es": "Atribuía a las AUC el 38 % de las muertes del conflicto; la Comisión de la Verdad atribuye el 45 % de los homicidios (205,028 de 450,664) a todos los grupos paramilitares, no solo a las AUC."
+        "es": "Atribuía a las AUC el 38% de las muertes del conflicto; la Comisión de la Verdad atribuye el 45% de los homicidios (205,028 de 450,664) a todos los grupos paramilitares, no solo a las AUC."
       },
       {
         "en": "It said the ELN was still in peace talks with Petro's government; Petro suspended them in January 2025, and De la Espriella's government closed the talks on September 11, 2026.",
@@ -1929,7 +1929,7 @@
       },
       {
         "en": "It said the Constitution declares \"to govern is to populate\"; the phrase is Alberdi's, and what the Constitution mandates is encouraging European immigration (article 25).",
-        "es": "Decía que la Constitución declara «gobernar es poblar»; la frase es de Alberdi, y lo que manda la Constitución es fomentar la inmigración europea (artículo 25)."
+        "es": "Decía que la Constitución declara “gobernar es poblar”; la frase es de Alberdi, y lo que manda la Constitución es fomentar la inmigración europea (artículo 25)."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/824"
@@ -2003,7 +2003,7 @@
       },
       {
         "en": "It put \"unwarranted certainty\" in quotation marks as Chilcot's words; the exact words are \"with a certainty that was not justified\".",
-        "es": "Ponía entre comillas «unwarranted certainty» como palabras de Chilcot; las palabras exactas son «with a certainty that was not justified» («con una certeza que no estaba justificada»)."
+        "es": "Ponía entre comillas “unwarranted certainty” como palabras de Chilcot; las palabras exactas son “with a certainty that was not justified” (“con una certeza que no estaba justificada”)."
       },
       {
         "en": "It said Victoria's reign began with her coronation in 1838; it began on June 20, 1837, when William IV died.",
@@ -2011,7 +2011,7 @@
       },
       {
         "en": "It quoted \"unwarranted certainty\" as Chilcot's words and said he found the legal advice unsatisfactory; it now quotes his exact words. What was unsatisfactory were the circumstances in which it was decided that there was a legal basis.",
-        "es": "Citaba «unwarranted certainty» como palabras de Chilcot y decía que halló insatisfactorio el dictamen legal; ahora cita sus palabras exactas. Lo insatisfactorio fueron las circunstancias en que se decidió que había base legal."
+        "es": "Citaba “unwarranted certainty” como palabras de Chilcot y decía que halló insatisfactorio el dictamen legal; ahora cita sus palabras exactas. Lo insatisfactorio fueron las circunstancias en que se decidió que había base legal."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/824"
@@ -2126,11 +2126,11 @@
       },
       {
         "en": "It merged two laws into 2017; they are separate: the NGO transparency law of June 2017 and the \"Stop Soros\" laws, passed on June 20, 2018.",
-        "es": "Mezclaba dos leyes en 2017; son distintas: la de transparencia de las ONG, de junio de 2017, y las leyes «Stop Soros», aprobadas el 20 de junio de 2018."
+        "es": "Mezclaba dos leyes en 2017; son distintas: la de transparencia de las ONG, de junio de 2017, y las leyes “Stop Soros”, aprobadas el 20 de junio de 2018."
       },
       {
         "en": "It called the June 2017 law \"Stop Soros\" and credited it with a 25% surcharge on donations; it was the NGO transparency law, passed on June 13, 2017, and \"Stop Soros\" came in 2018.",
-        "es": "Llamaba «Stop Soros» a la ley de junio de 2017 y le atribuía un recargo de 25 % a las donaciones; fue la ley de transparencia de las ONG, aprobada el 13 de junio de 2017, y «Stop Soros» llegó en 2018."
+        "es": "Llamaba “Stop Soros” a la ley de junio de 2017 y le atribuía un recargo de 25% a las donaciones; fue la ley de transparencia de las ONG, aprobada el 13 de junio de 2017, y “Stop Soros” llegó en 2018."
       },
       {
         "en": "It said the media law of late 2010 created the NMHH authority; that authority had existed since the middle of that year.",
@@ -2167,7 +2167,7 @@
       },
       {
         "en": "It said German unemployment fell to 5% in 2008; it fell from 11.7% in 2005 to 7.8% in 2008.",
-        "es": "Decía que el desempleo alemán bajó a 5 % en 2008; bajó de 11.7 % en 2005 a 7.8 % en 2008."
+        "es": "Decía que el desempleo alemán bajó a 5% en 2008; bajó de 11.7% en 2005 a 7.8% en 2008."
       },
       {
         "en": "It said the big Bonn demonstration was in 1980; it was on October 10, 1981, with between 250,000 and 300,000 people.",
@@ -2196,7 +2196,7 @@
     "items": [
       {
         "en": "It said López Obrador won 25.9% in 2012; he won 31.6%, according to the official count.",
-        "es": "Decía que López Obrador obtuvo 25.9 % en 2012; obtuvo 31.6 %, según el cómputo oficial."
+        "es": "Decía que López Obrador obtuvo 25.9% en 2012; obtuvo 31.6%, según el cómputo oficial."
       },
       {
         "en": "It said the PRI got its name under Alemán; it was while Ávila Camacho was president, and Alemán was the candidate.",
@@ -2233,7 +2233,7 @@
     "items": [
       {
         "en": "It said the \"wet foot, dry foot\" policy ended in 1994; what ended was letting in Cubans rescued at sea. That policy began in 1995 and lasted until 2017.",
-        "es": "Decía que en 1994 terminó la política de «pies secos, pies mojados»; lo que terminó fue dejar entrar a los cubanos rescatados en el mar. Esa política nació en 1995 y duró hasta 2017."
+        "es": "Decía que en 1994 terminó la política de “pies secos, pies mojados”; lo que terminó fue dejar entrar a los cubanos rescatados en el mar. Esa política nació en 1995 y duró hasta 2017."
       },
       {
         "en": "It said more than 50,000 Cuban soldiers served in Angola; more than 300,000 did in total, and about 50,000 was the peak at any one time.",
@@ -2348,7 +2348,7 @@
       },
       {
         "en": "It placed De Gaulle's phrase about Britain's \"deep hostility\" in 1963; it was removed, because it is from his second veto, on November 27, 1967.",
-        "es": "Ponía en 1963 la frase de De Gaulle sobre la «hostilidad profunda» de Gran Bretaña; se quitó, porque es de su segundo veto, del 27 de noviembre de 1967."
+        "es": "Ponía en 1963 la frase de De Gaulle sobre la “hostilidad profunda” de Gran Bretaña; se quitó, porque es de su segundo veto, del 27 de noviembre de 1967."
       },
       {
         "en": "It said Sweden had an opt-out like Denmark and the United Kingdom; it has no formal one, and stayed out all the same.",
@@ -2422,7 +2422,7 @@
       },
       {
         "en": "It called Oyo's cavalry \"ilari\"; it was led by the eso, war chiefs. The ilari were messengers and officials of the king.",
-        "es": "Llamaba «ilari» a la caballería de Oyo; la encabezaban los eso, jefes de guerra. Los ilari eran mensajeros y funcionarios del rey."
+        "es": "Llamaba “ilari” a la caballería de Oyo; la encabezaban los eso, jefes de guerra. Los ilari eran mensajeros y funcionarios del rey."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/824"
@@ -2451,11 +2451,11 @@
       },
       {
         "en": "It said Resolution 39 was adopted on January 17, 1948 and called for a ceasefire; it is from January 20 and created the UN commission. The one of January 17 is Resolution 38, which called for restraint.",
-        "es": "Decía que la Resolución 39 se aprobó el 17 de enero de 1948 y pedía un alto el fuego; es del 20 de enero y creó la comisión de la ONU. La del 17 de enero es la 38, que pedía moderación."
+        "es": "Decía que la Resolución 39 se aprobó el 17 de enero de 1948 y pedía un cese al fuego; es del 20 de enero y creó la comisión de la ONU. La del 17 de enero es la 38, que pedía moderación."
       },
       {
         "en": "It presented Bhutto's \"eat grass\" remark as a response to India's 1974 test; it is from 1965, when he was foreign minister.",
-        "es": "Presentaba la frase de Bhutto sobre «comer hierba» como respuesta a la prueba india de 1974; es de 1965, cuando era ministro de Exteriores."
+        "es": "Presentaba la frase de Bhutto sobre “comer hierba” como respuesta a la prueba india de 1974; es de 1965, cuando era ministro de Exteriores."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/824"
@@ -2480,11 +2480,11 @@
     "items": [
       {
         "en": "It called Bohm's hidden-variable theory \"local\"; the word was removed because it misleads: with several entangled particles, the theory is nonlocal.",
-        "es": "Llamaba «local» a la teoría de variables ocultas de Bohm; se quitó la palabra porque confunde: con varias partículas entrelazadas, la teoría es no local."
+        "es": "Llamaba “local” a la teoría de variables ocultas de Bohm; se quitó la palabra porque confunde: con varias partículas entrelazadas, la teoría es no local."
       },
       {
         "en": "It said Dirac introduced bra-ket notation in his 1930 book; he introduced it in 1939, in the article \"A New Notation for Quantum Mechanics\".",
-        "es": "Decía que Dirac presentó la notación bra-ket en su libro de 1930; la presentó en 1939, en el artículo «A New Notation for Quantum Mechanics»."
+        "es": "Decía que Dirac presentó la notación bra-ket en su libro de 1930; la presentó en 1939, en el artículo “A New Notation for Quantum Mechanics”."
       },
       {
         "en": "It said the Manhattan Project was based at Los Alamos, under Oppenheimer; it was run by General Leslie Groves, and Oppenheimer was in charge of the Los Alamos laboratory.",
@@ -2546,7 +2546,7 @@
     "items": [
       {
         "en": "It said Mao declared \"The Chinese people have stood up\" at Tiananmen on October 1, 1949; the line is from his speech of September 21.",
-        "es": "Decía que Mao dijo «El pueblo chino se ha puesto de pie» en Tiananmen el 1 de octubre de 1949; la frase es de su discurso del 21 de septiembre."
+        "es": "Decía que Mao dijo “El pueblo chino se ha puesto de pie” en Tiananmen el 1 de octubre de 1949; la frase es de su discurso del 21 de septiembre."
       },
       {
         "en": "It said the Long March set out under Mao's command; Bo Gu, Otto Braun and Zhou Enlai were in charge at the start, and Mao regained influence at Zunyi, in January 1935.",
@@ -2678,7 +2678,7 @@
     "items": [
       {
         "en": "It attributed to Fox, before the election, the phrase \"haiga sido como haiga sido\" (\"however it may have been\"); it was removed, because it is Felipe Calderón's and came after the election.",
-        "es": "Atribuía a Fox, antes de la elección, la frase «haiga sido como haiga sido»; se quitó, porque es de Felipe Calderón y posterior a la elección."
+        "es": "Atribuía a Fox, antes de la elección, la frase “haiga sido como haiga sido”; se quitó, porque es de Felipe Calderón y posterior a la elección."
       },
       {
         "en": "It said the November 2006 warrant against Echeverría was over the Halconazo and that he stayed free throughout; it was over Tlatelolco, 1968, he was under house arrest, and a court cleared him in 2009.",
@@ -2777,7 +2777,7 @@
     "items": [
       {
         "en": "It said state forces committed 83% of the killings; the commission attributed 93% of the violations to them, and 83% is the share of victims who were Maya.",
-        "es": "Decía que las fuerzas del Estado cometieron el 83 % de las muertes; la comisión les atribuyó el 93 % de las violaciones, y el 83 % es la proporción de víctimas mayas."
+        "es": "Decía que las fuerzas del Estado cometieron el 83% de las muertes; la comisión les atribuyó el 93% de las violaciones, y el 83% es la proporción de víctimas mayas."
       },
       {
         "en": "It said Garang died months after becoming vice president; it was three weeks later, on July 30, 2005.",
@@ -2868,7 +2868,7 @@
       },
       {
         "en": "It said Barkhane was France's longest and costliest military operation since World War II; it was removed, because Épervier, in Chad, lasted more than 28 years, and we found no support for \"costliest\".",
-        "es": "Decía que Barkhane fue la operación militar francesa más larga y cara desde la Segunda Guerra Mundial; se quitó, porque Épervier, en Chad, duró más de 28 años, y no hallamos respaldo para «la más cara»."
+        "es": "Decía que Barkhane fue la operación militar francesa más larga y cara desde la Segunda Guerra Mundial; se quitó, porque Épervier, en Chad, duró más de 28 años, y no hallamos respaldo para “la más cara”."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/824"
@@ -3098,7 +3098,7 @@
     ],
     "wrong": {
       "en": "It said India reached 50% non-fossil power capacity in May 2026; the government announced it on July 14, 2025.",
-      "es": "Decía que India llegó a 50 % de capacidad eléctrica no fósil en mayo de 2026; el gobierno lo anunció el 14 de julio de 2025."
+      "es": "Decía que India llegó a 50% de capacidad eléctrica no fósil en mayo de 2026; el gobierno lo anunció el 14 de julio de 2025."
     },
     "fixed": {
       "en": "Corrected against the source.",
@@ -3208,7 +3208,7 @@
     ],
     "wrong": {
       "en": "It said Murillo called dissident priests \"servants of Satan\" in 2026; it was in January 2024.",
-      "es": "Decía que Murillo llamó «servidores de Satanás» a los sacerdotes disidentes en 2026; fue en enero de 2024."
+      "es": "Decía que Murillo llamó “servidores de Satanás” a los sacerdotes disidentes en 2026; fue en enero de 2024."
     },
     "fixed": {
       "en": "Corrected against the source.",
@@ -3296,11 +3296,11 @@
       },
       {
         "en": "It said the average tariff on Chinese goods was 145%, and another topic said 30%; it is 36.5%.",
-        "es": "Decía que el arancel medio a los productos chinos era de 145 %, y otro tema, de 30 %; es de 36.5 %."
+        "es": "Decía que el arancel medio a los productos chinos era de 145%, y otro tema, de 30%; es de 36.5%."
       },
       {
         "en": "It said the Federal Reserve rate was 3.75–4.00% and inflation 3.4%; they are 4.00–4.25% and 3.7%.",
-        "es": "Decía que la tasa de la Reserva Federal era de 3.75 a 4.00 % y la inflación de 3.4 %; son de 4.00 a 4.25 % y 3.7 %."
+        "es": "Decía que la tasa de la Reserva Federal era de 3.75 a 4.00% y la inflación de 3.4%; son de 4.00 a 4.25% y 3.7%."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
@@ -3327,11 +3327,11 @@
     "items": [
       {
         "en": "It said \"El Pato\" was arrested in Ciudad Juárez on April 4, 2026; it was on October 15, 2025.",
-        "es": "Decía que «El Pato» fue detenido en Ciudad Juárez el 4 de abril de 2026; fue el 15 de octubre de 2025."
+        "es": "Decía que “El Pato” fue detenido en Ciudad Juárez el 4 de abril de 2026; fue el 15 de octubre de 2025."
       },
       {
         "en": "It said Trump threatened Mexico with a 30% tariff on July 12, 2026; it was on July 12, 2025.",
-        "es": "Decía que Trump amenazó con un arancel de 30 % a México el 12 de julio de 2026; fue el 12 de julio de 2025."
+        "es": "Decía que Trump amenazó con un arancel de 30% a México el 12 de julio de 2026; fue el 12 de julio de 2025."
       },
       {
         "en": "It announced a USMCA round for September 28 and 29 as upcoming; it was postponed and had not been held as of December 9. The treaty was not extended and expires in 2036.",
@@ -3343,7 +3343,7 @@
       },
       {
         "en": "It said GDP grew 2.1% in the quarter; it grew 0.9%.",
-        "es": "Decía que el PIB creció 2.1 % en el trimestre; creció 0.9 %."
+        "es": "Decía que el PIB creció 2.1% en el trimestre; creció 0.9%."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
@@ -3373,7 +3373,7 @@
       },
       {
         "en": "It said \"97 years of single-party rule\"; it is 71 years of PRI governments, from 1929 to 2000.",
-        "es": "Decía «97 años de gobierno de partido único»; son 71 años de gobiernos del PRI, de 1929 a 2000."
+        "es": "Decía “97 años de gobierno de partido único”; son 71 años de gobiernos del PRI, de 1929 a 2000."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
@@ -3412,7 +3412,7 @@
       },
       {
         "en": "It said homicides in Mexico fell 30% in 2025; they fell 21.5%, with 23,612 victims in the year, not 23,374.",
-        "es": "Decía que los homicidios en México bajaron 30 % en 2025; bajaron 21.5 %, con 23,612 víctimas en el año, no 23,374."
+        "es": "Decía que los homicidios en México bajaron 30% en 2025; bajaron 21.5%, con 23,612 víctimas en el año, no 23,374."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
@@ -3476,7 +3476,7 @@
       },
       {
         "en": "It said the economy was growing at an annualized 1.5% and that DOGE claimed $160 billion in savings; it is 4.3% and $215 billion.",
-        "es": "Decía que la economía crecía 1.5 % anualizado y que DOGE declaraba 160,000 millones de dólares en ahorros; son 4.3 % y 215,000 millones."
+        "es": "Decía que la economía crecía 1.5% anualizado y que DOGE declaraba 160,000 millones de dólares en ahorros; son 4.3% y 215,000 millones."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
@@ -3578,7 +3578,7 @@
       },
       {
         "en": "Months after the final it still gave \"expected\" viewers and visitors; it now gives the result, attendance and audience.",
-        "es": "Meses después de la final seguía dando espectadores y visitantes «esperados»; ahora da el resultado, la asistencia y la audiencia."
+        "es": "Meses después de la final seguía dando espectadores y visitantes “esperados”; ahora da el resultado, la asistencia y la audiencia."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
@@ -3648,11 +3648,11 @@
       },
       {
         "en": "It said the song \"enters at No. 134\" when it had already reached No. 18; the news is that all 19 of its original songs have entered the chart.",
-        "es": "Decía que la canción «entra en el puesto 134» cuando ya había llegado al 18; lo nuevo es que sus 19 canciones originales han entrado a la lista."
+        "es": "Decía que la canción “entra en el puesto 134” cuando ya había llegado al 18; lo nuevo es que sus 19 canciones originales han entrado a la lista."
       },
       {
         "en": "It spoke of a record $586.3 million from a \"year-end tour\" that does not exist; it is Billboard's annual touring chart: 48 concerts, from October 1, 2025 to September 30, 2026.",
-        "es": "Hablaba de un récord de 586.3 millones de dólares en una «gira de fin de año» que no existe; es la lista anual de Billboard: 48 conciertos, del 1 de octubre de 2025 al 30 de septiembre de 2026."
+        "es": "Hablaba de un récord de 586.3 millones de dólares en una “gira de fin de año” que no existe; es la lista anual de Billboard: 48 conciertos, del 1 de octubre de 2025 al 30 de septiembre de 2026."
       },
       {
         "en": "The Singapore concerts were shown in Santiago, Chile; they are now in Singapore.",
@@ -3691,7 +3691,7 @@
       },
       {
         "en": "It said rebuilding Ukraine would cost $524 billion and that Russia's central bank rate was 15%; it is $588 billion and 14%.",
-        "es": "Decía que reconstruir Ucrania costaría 524,000 millones de dólares y que la tasa del banco central ruso era de 15 %; son 588,000 millones y 14 %."
+        "es": "Decía que reconstruir Ucrania costaría 524,000 millones de dólares y que la tasa del banco central ruso era de 15%; son 588,000 millones y 14%."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
@@ -3814,7 +3814,7 @@
       },
       {
         "en": "The headline spoke of \"strong results\" from Beam without saying for how many patients; there were 49, according to the company, and the trial has no comparison group.",
-        "es": "El titular hablaba de «resultados sólidos» de Beam sin decir de cuántos pacientes; son 49, según la empresa, y el ensayo no tiene grupo de comparación."
+        "es": "El titular hablaba de “resultados sólidos” de Beam sin decir de cuántos pacientes; son 49, según la empresa, y el ensayo no tiene grupo de comparación."
       },
       {
         "en": "It said the global CRISPR therapy market was $3.2 billion in 2024; it was removed, because the figure also counted tools, diagnostics and agriculture.",
@@ -3834,7 +3834,7 @@
     ],
     "wrong": {
       "en": "It said \"at least 10 dead\" in the Qambar Khel attack; there are at least 27, according to the provincial government. Police blame the TTP, which denies it.",
-      "es": "Decía «al menos 10 muertos» en el atentado de Qambar Khel; son al menos 27, según el gobierno provincial. La policía culpa al TTP, que lo niega."
+      "es": "Decía “al menos 10 muertos” en el atentado de Qambar Khel; son al menos 27, según el gobierno provincial. La policía culpa al TTP, que lo niega."
     },
     "fixed": {
       "en": "Corrected against the source.",
@@ -4026,7 +4026,7 @@
       },
       {
         "en": "It said annual inflation was 3.88%; it is 4.68%. It also gave three different figures for quarterly GDP growth: it is 0.9%.",
-        "es": "Decía que la inflación anual era de 3.88 %; es de 4.68 %. Y daba tres datos distintos del crecimiento trimestral del PIB: es de 0.9 %."
+        "es": "Decía que la inflación anual era de 3.88%; es de 4.68%. Y daba tres datos distintos del crecimiento trimestral del PIB: es de 0.9%."
       }
     ],
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
@@ -4080,7 +4080,7 @@
     ],
     "wrong": {
       "en": "It said Ali Khamenei was Iran's supreme leader; he was from 1989 until his death in February 2026.",
-      "es": "Decía que Ali Khamenei era líder supremo de Irán; lo fue de 1989 a su muerte, en febrero de 2026."
+      "es": "Decía que Ali Jamenei era líder supremo de Irán; lo fue de 1989 a su muerte, en febrero de 2026."
     },
     "fixed": {
       "en": "Corrected against the source.",
@@ -4504,7 +4504,7 @@
     ],
     "wrong": {
       "en": "It said Russia occupies about 18% of Ukrainian territory, and another topic said about 20%; it is about 19.3%.",
-      "es": "Decía que Rusia ocupa cerca de 18 % del territorio ucraniano, y otro tema, cerca de 20 %; es cerca de 19.3 %."
+      "es": "Decía que Rusia ocupa cerca de 18% del territorio ucraniano, y otro tema, cerca de 20%; es cerca de 19.3%."
     },
     "fixed": {
       "en": "Corrected against the source.",
@@ -4561,7 +4561,7 @@
     ],
     "wrong": {
       "en": "It said Germany spends 2.0% of its GDP on defense, and another topic said 2.3%; it is 2.69%.",
-      "es": "Decía que Alemania gasta en defensa 2.0 % de su PIB, y otro tema, 2.3 %; es 2.69 %."
+      "es": "Decía que Alemania gasta en defensa 2.0% de su PIB, y otro tema, 2.3%; es 2.69%."
     },
     "fixed": {
       "en": "Corrected against the source.",
@@ -4580,7 +4580,7 @@
     ],
     "wrong": {
       "en": "It said mountain gorillas are growing by about 3.7% a year; it is about 0.7% a year since the 2018 census.",
-      "es": "Decía que los gorilas de montaña crecen cerca de 3.7 % al año; es cerca de 0.7 % al año desde el censo de 2018."
+      "es": "Decía que los gorilas de montaña crecen cerca de 3.7% al año; es cerca de 0.7% al año desde el censo de 2018."
     },
     "fixed": {
       "en": "Corrected against the source.",

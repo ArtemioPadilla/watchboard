@@ -63,7 +63,7 @@ describe('t', () => {
   it('covers section keys in both languages', () => {
     /** TC-i18n-006: t() section translations. Verifies: AC-t-complete */
     expect(t('section.timeline', 'en')).toBe('Timeline');
-    expect(t('section.timeline', 'es')).toBe('Línea de Tiempo');
+    expect(t('section.timeline', 'es')).toBe('Línea de tiempo');
   });
 
   it('returns French translation for locale "fr"', () => {

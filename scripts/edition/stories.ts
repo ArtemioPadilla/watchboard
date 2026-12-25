@@ -8,6 +8,7 @@
  *
  * Pure: no I/O.
  */
+import { houseSpanish } from '../lib/house-style.js';
 import { storyText } from '../../src/lib/edition.js';
 import { isNamed, isOpen, MIN_STEPS, threadSlug, threadSteps, type ThreadEvent, type ThreadRecord } from '../../src/lib/ontology/threads.js';
 import { checkSpanishSummary } from '../lib/spanish-channels.js';
@@ -87,8 +88,8 @@ export function applyStories(
     if (!publishable(list)) return no('fewer than three steps, or one topic, without the events it takes out');
     const corpus = list.map((e) => `${spelled(e.date)}. ${e.title} ${e.detail ?? ''}`).join('\n');
     const en = clean(r.introEn);
-    const es = clean(r.introEs);
-    const title = isNamed(t) ? t.title : { en: clean(r.titleEn), es: clean(r.titleEs) };
+    const es = houseSpanish(clean(r.introEs), en);
+    const title = isNamed(t) ? t.title : { en: clean(r.titleEn), es: houseSpanish(clean(r.titleEs), clean(r.titleEn)) };
     const spanish = checkSpanishSummary(es, en);
     const problem = (isNamed(t) ? null : englishProblem(title.en, corpus, STORY_TITLE) ?? spanishProblem(title.es, `${title.en} ${en}`, STORY_TITLE_ES))
       ?? englishProblem(en, corpus, STORY_INTRO)

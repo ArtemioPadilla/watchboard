@@ -20,8 +20,8 @@
  *     English one, so a mis-set secret cannot cross languages);
  *   - infra alerts still go only to TELEGRAM_ALERT_CHAT_ID.
  *
- * Copy: Mexican/neutral Spanish, sentence case, "tracker" as the product term
- * (the site's translation glossary). Figures stay the tracker's own.
+ * Copy: Mexican/neutral Spanish, sentence case, "tema" for "tracker"
+ * (scripts/lib/house-style.ts). Figures stay the tracker's own.
  *
  * Setup: docs/runbooks/secrets-and-variables.md, "Canales en español".
  */

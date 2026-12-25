@@ -3,8 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   boundsOf, clusterByPixels, contains, countSpot, IN_WINDOW_PRIORITY, estimateLabelWidth, frameForPoints, FRAME_MAX_OUTSIDE,
-  labelBox, labelPriority, markerBox, placeLabels, worldPx, type LabelCandidate,
-} from './map-declutter';
+  labelBox, labelPriority, markerBox, placeLabels, worldPx, type LabelCandidate, spotsOnScreen } from './map-declutter';
 
 describe('what a marker counts', () => {
   const win = { start: '2026-12-18', end: '2026-12-24' };
@@ -214,5 +213,20 @@ describe('clusterOnScreen', () => {
   it('sizes a numbered marker by its count', async () => {
     const { clusterMarkerSize } = await import('./map-declutter');
     expect([clusterMarkerSize(2), clusterMarkerSize(10), clusterMarkerSize(174)]).toEqual([22, 26, 30]);
+  });
+});
+
+describe('spotsOnScreen (the globe)', () => {
+  const at = (id: string, x: number, priority: number, now: boolean) => ({ item: { id, now }, x, y: 0, priority });
+  it('is led by the window, counts it alone and leaves single points out', () => {
+    const spots = spotsOnScreen([
+      at('old-tier-1', 0, 3_000, false), at('new-a', 5, 1_000, true), at('new-b', 8, 2_000, true),
+      at('older', 100, 3_000, false), at('new-c', 104, 0, true),
+      at('alone', 300, 0, true),
+    ], 24, i => i.now);
+    expect(spots.map(s => ({ lead: s.members[0].id, n: s.counted.length, before: s.earlier.map(i => i.id) }))).toEqual([
+      { lead: 'new-b', n: 2, before: ['old-tier-1'] },
+      { lead: 'new-c', n: 1, before: ['older'] },
+    ]);
   });
 });

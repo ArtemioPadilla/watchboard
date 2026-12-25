@@ -27,6 +27,7 @@ import { classifySource, isAggregatorHost, hostOf } from '../src/lib/source-tier
 import { lastDay } from '../src/lib/upcoming';
 import { englishProblem, spanishProblem } from './edition/judge';
 import { namesDate } from './lib/date-named';
+import { houseSpanish } from './lib/house-style';
 import { loadTrackerCorpus, readAtRef } from './lib/new-events';
 import { fetchPage, type Fetcher } from './settle-evidence';
 import { contextAround } from './settle-why';
@@ -92,6 +93,8 @@ export async function judgeRow(raw: Raw, o: { today: string; read: Fetcher; ownE
   }
   if (problem) return { reason: problem };
   if (row.until && !namesDate(grounds, row.until)) delete row.until;
+  row.title = row.title.replace(/(?<=[\p{L}\p{N})%])\.$/u, '');
+  if (row.titleEs) row.titleEs = houseSpanish(row.titleEs, row.title);
   if (row.titleEs && spanishProblem(row.titleEs, `${row.title} ${row.date} ${row.until ?? ''}`, { min: 12, max: UPCOMING_TITLE_MAX + 30 })) delete row.titleEs;
   if (row.eventId && !o.ownEvents.some((e) => e.id === row.eventId)) delete row.eventId;
   return { row };

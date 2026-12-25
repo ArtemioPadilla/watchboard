@@ -233,9 +233,17 @@ describe('stale-source', () => {
   });
 });
 
+describe('title-style', () => {
+  it('warns about Title Case and about a title no opening text can take', () => {
+    expect(rules(lint(base({ title: 'Oil Tanker Traffic Through Hormuz Falls After Three Attacks' }), '2026-11-06'), 'warning')).toContain('title-style');
+    expect(rules(lint(base({ title: `Ships ${'avoid the strait '.repeat(9)}` }), '2026-11-06'), 'warning')).toContain('title-style');
+    expect(rules(lint(base({ title: 'Oil tanker traffic through Hormuz falls after three attacks' }), '2026-11-06'), 'warning')).not.toContain('title-style');
+  });
+});
+
 describe('figure-not-in-source', () => {
   const url = 'https://invezz.com/news/2026/11/06/oil-prices-today-brent-weekly-slump/';
-  const ev = base({ title: 'Brent Back Above $100 After 3 Tanker Incidents', sources: [{ name: 'Invezz', tier: 3, url }] });
+  const ev = base({ title: 'Brent back above $100 after 3 tanker incidents', sources: [{ name: 'Invezz', tier: 3, url }] });
   it('warns when a title figure is absent from the available source text', () => {
     const texts = new Map<string, SourceText>([[normalizeUrl(url)!, { title: 'Brent nears $99 as weekly slump deepens', origin: 'triage-log' }]]);
     expect(lint(ev, '2026-11-06', [], { texts }).map((i) => [i.rule, i.severity])).toEqual([['figure-not-in-source', 'warning']]);

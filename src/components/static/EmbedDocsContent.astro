@@ -59,7 +59,7 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
   <h1>{es ? 'Inserta Watchboard en tu sitio' : 'Embed Watchboard on your site'}</h1>
   {es ? (
     <p class="embed-docs-lead">
-      Para periodistas, blogs y medios: cada tracker de Watchboard tiene una tarjeta pequeña que se inserta en un
+      Para periodistas, blogs y medios: cada tema de Watchboard tiene una tarjeta pequeña que se inserta en un
       artículo con un <code>&lt;iframe&gt;</code> y se actualiza sola: el código que pegas no cambia, la tarjeta sí.
       <strong>Insertarla es libre: no hace falta pedir permiso</strong>, siempre que la tarjeta quede sin modificar,
       con su atribución, el enlace a Watchboard y la etiqueta de IA intactos (<a href="#license">condiciones</a>).
@@ -88,13 +88,13 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
     <ul>
       {es ? (
         <>
-          <li>El nombre y el icono del tracker, y el número de día (días desde la fecha de inicio del tracker).</li>
+          <li>El nombre y el icono del tema, y el número de día (días desde la fecha de inicio del tema).</li>
           <li>
             En los temas que siguen abiertos, una marca de frescura calculada en el navegador del lector: <strong>Al día</strong> si todas las
             cifras que muestra se revisaron en los últimos {EMBED_FRESH_DAYS} días. Si alguna es más vieja no hay marca, y los días en que se revisaron salen en ámbar.
           </li>
-          <li>Las tres primeras cifras clave (KPI) del tracker, las mismas que encabezan su panel, sin sus notas, «en disputa» si las fuentes no coinciden, y los días en que se revisaron. Cada una enlaza la página de donde salió; un asterisco marca las que aún no la tienen.</li>
-          <li>Un enlace «Abrir en Watchboard» al panel completo, con fuentes, mapa y cronología.</li>
+          <li>Las tres primeras cifras clave (KPI) del tema, las mismas que encabezan su página, sin sus notas, «en disputa» si las fuentes no coinciden, y los días en que se revisaron. Cada una enlaza la página de donde salió; un asterisco marca las que aún no la tienen.</li>
+          <li>Un enlace «Abrir en Watchboard» a la página completa del tema, con fuentes, mapa y cronología.</li>
           <li>La etiqueta «{shortDisclosureLabel('ai', 'es')}», que enlaza a la metodología.</li>
         </>
       ) : (
@@ -127,18 +127,18 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
 
   <section id="code">
     <h2>{es ? 'Código y vista previa' : 'Code and live preview'}</h2>
-    <p>{es ? 'Elige el tracker y las opciones, copia el código y pégalo en el modo HTML de tu editor.' : 'Pick a tracker and the options, copy the code and paste it into your editor\'s HTML mode.'}</p>
+    <p>{es ? 'Elige el tema y las opciones, copia el código y pégalo en el modo HTML de tu editor.' : 'Pick a tracker and the options, copy the code and paste it into your editor\'s HTML mode.'}</p>
 
     <div class="embed-gen" data-embed-generator data-site={site} data-base={basePath}>
       <div class="embed-gen-controls">
         <label>
-          <span>Tracker</span>
+          <span>{es ? 'Tema' : 'Tracker'}</span>
           <select data-embed-field="slug">
             {trackers.map((t) => <option value={t.slug} selected={t.slug === slug}>{t.name}</option>)}
           </select>
         </label>
         <label>
-          <span>{es ? 'Tema' : 'Theme'}</span>
+          <span>{es ? 'Colores' : 'Theme'}</span>
           <select data-embed-field="theme">
             <option value="dark" selected>{es ? 'Oscuro (predeterminado)' : 'Dark (default)'}</option>
             <option value="light">{es ? 'Claro' : 'Light'}</option>
@@ -212,7 +212,7 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
             <td><code>en</code>, <code>es</code>, <code>fr</code>, <code>pt</code></td>
             <td>
               {es
-                ? 'Idioma de la tarjeta y del panel al que enlaza. Sin el parámetro se usa el idioma del navegador del lector. Un nombre o una cifra que aún no está traducida aparece en inglés.'
+                ? 'Idioma de la tarjeta y de la página a la que enlaza. Sin el parámetro se usa el idioma del navegador del lector. Un nombre o una cifra que aún no está traducida aparece en inglés.'
                 : 'Language of the card and of the dashboard it links to. Without it, the reader\'s browser language is used. A name or a figure not translated yet stays in English.'}
             </td>
           </tr>
@@ -233,8 +233,8 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
         </p>
         <ul>
           <li>no recortes ni tapes el marco de forma que se oculten el enlace a Watchboard o la etiqueta de IA;</li>
-          <li>si citas una cifra en tu texto, la atribuyas a «Watchboard (watchboard.dev), resumen generado con IA» y compruebes antes la fuente que el panel cita para ella;</li>
-          <li>si ves un error, lo reportes con la <a href={issueUrl}>plantilla de corrección de datos</a>; las correcciones quedan en el <a href={correctionsHref}>registro de correcciones</a>.</li>
+          <li>si citas una cifra en tu texto, la atribuyas a «Watchboard (watchboard.dev), resumen generado con IA» y compruebes antes la fuente que la página cita para ella;</li>
+          <li>si ves un error, lo reportes con el <a href={issueUrl}>formulario de corrección</a>; las correcciones quedan en el <a href={correctionsHref}>registro de correcciones</a>.</li>
         </ul>
       </>
     ) : (
@@ -269,16 +269,16 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
         <p>
           Fuera de la tarjeta, los datos y textos de Watchboard (cifras, resúmenes, titulares) siguen siendo © Watchboard,
           todos los derechos reservados; la <a href={CODE_LICENSE_URL}>licencia MIT</a> cubre solo el código. Sin pedir
-          permiso puedes enlazar cualquier panel y citar una cifra o una frase con atribución y enlace («Watchboard
+          permiso puedes enlazar cualquier página y citar una cifra o una frase con atribución y enlace («Watchboard
           (watchboard.dev), resumen generado con IA» más la URL). Los detalles están en el
           <a href={DATA_LICENSE_URL}>aviso de licencia de datos y textos</a>.
         </p>
         <p>
           <strong>Sigue requiriendo permiso</strong> republicar o redistribuir los datos o textos, crear con ellos un
           conjunto de datos o un producto, entrenar un modelo de IA, cualquier uso comercial de los datos o textos, e
-          insertar una tarjeta modificada u otra página del sitio. Para eso, abre un issue con la
+          insertar una tarjeta modificada u otra página del sitio. Para eso, abre una solicitud con la
           <a href={reuseUrl} data-reuse-request-link>plantilla de solicitud de reutilización de datos y textos</a>
-          (etiqueta <code>embed-request</code>) y espera la respuesta en el mismo issue. El issue es público; no pongas
+          (etiqueta <code>embed-request</code>) y espera la respuesta ahí mismo. La solicitud es pública; no pongas
           datos que quieras mantener privados.
         </p>
       </>
