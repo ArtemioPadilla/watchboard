@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-25T00:40:12Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n5hdqid22a2t",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://timesofindia.indiatimes.com/world/middle-east/hormuz-tensions-escalate-as-three-vessels-hit-iran-claims-us-drones-downed/articleshow/137030016.cms",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://www.jpost.com/international/article-919334",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
