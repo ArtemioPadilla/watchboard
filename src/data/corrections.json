@@ -4587,5 +4587,35 @@
       "es": "Se corrigió con su fuente."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/828"
+  },
+  {
+    "id": "2026-12-24-review-of-100-events",
+    "date": "2026-12-24",
+    "trackers": [
+      "ukraine",
+      "ukraine-war",
+      "france",
+      "iran-conflict",
+      "global-recession-risk",
+      "artemis-2",
+      "russia",
+      "hormuz-food-security-crisis",
+      "pope-leo-health-crisis",
+      "ebola-outbreak",
+      "yemen-conflict",
+      "gaza-war"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "A review by hand of 100 events published between October and December 2026 found 16 with an error of content: the day the news was published given as the day it happened, a figure that said more than its source, a framing the source did not have, words attributed to the wrong person, or a fact told twice. They stayed as they were until December 24. Among them: \"149 drones hit Ukraine\", when 149 were shot down; Brent \"above $100\", when it had come close; and a video of April told as news of October.",
+      "es": "Una revisión a mano de 100 eventos publicados entre octubre y diciembre de 2026 encontró 16 con un error de contenido: el día en que se publicó la noticia dado como el día en que ocurrió, una cifra que decía más que su fuente, un tono que la fuente no tenía, palabras atribuidas a otra persona o un hecho contado dos veces. Siguieron así hasta el 24 de diciembre. Entre ellos: «149 drones impactan Ucrania», cuando 149 fueron derribados; el Brent «por encima de 100 dólares», cuando solo se acercó; y un video de abril contado como noticia de octubre."
+    },
+    "fixed": {
+      "en": "The 16 texts now say what the sources say, and most cite the source the review checked them against. The three that repeated a fact say which event they repeat. In a sample of 100, 16 errors mean that others remain in what was not reviewed.",
+      "es": "Los 16 textos dicen ahora lo que dicen las fuentes, y la mayoría cita la fuente con la que se comprobaron. Los tres que repetían un hecho dicen qué evento repiten. Si hubo 16 errores en una muestra de 100, quedan otros en lo que no se revisó."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/tree/main/docs/reviews/2026-12/audits"
   }
 ]
