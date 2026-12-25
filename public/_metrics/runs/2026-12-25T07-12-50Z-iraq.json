@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-25T07:12:50Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iraq"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/25/iraqs-prime-minister-says-army-to-be-deployed-across-country?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/25/live-iran-war-tanker-strikes-iraq-damage-shipping/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBKOWNKaVVERkNDeTBBMEFQZWF3THk3d2h2RTJnaTBaYUI5cHI4MU8welJUVURmUEJZWjRRUWFYQVYwYy0zTEM1MktDLWVXbUJxSHo1eVpkYnA4eFI2?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
