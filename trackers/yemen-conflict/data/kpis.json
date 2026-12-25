@@ -8,19 +8,19 @@
     "contested": true,
     "contestNote": "~60% attributed to indirect causes (famine, disease, lack of healthcare); Saudi-led coalition disputes indirect-cause methodology. ACLED's narrower direct-violence tally separately recorded 70,000+ direct fatalities. Figure pre-dates the 2026 escalation.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now"
   },
   {
     "id": "marib-hadramout-troops-killed-aug6",
     "label": "Govt. Troops Killed, Marib/Hadramout (Aug 6)",
-    "value": "30–58",
+    "value": "38–58",
     "color": "red",
-    "source": "Yemeni government / AFP military source / Houthi claim",
+    "source": "AFP via Hürriyet Daily News, Aug 7, 2026",
     "contested": true,
-    "contestNote": "Government confirmed 30 killed, 50 wounded; unnamed military source told AFP toll may reach 58; Houthis claim 45 killed. Deadliest single episode of the conflict in years.",
-    "delta": "+30",
-    "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "contestNote": "Medical sources counted 38 dead and a military source told AFP at least 58; the government had first said 30. The Houthis claimed 45.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.hurriyetdailynews.com/houthi-attacks-kill-at-least-58-yemeni-government-troops-225327"
   },
   {
     "id": "tihamah-shipping-deaths",
@@ -32,7 +32,8 @@
     "delta": "+6",
     "deltaNote": "4 crew (3 Pakistani, 1 Indonesian) + 2 Yemeni coast guard rescuers killed on the cargo ship Tihamah. First fatal Houthi attack on shipping since the Iran war began Feb 28.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says"
   },
   {
     "id": "najran-civilians-wounded",
@@ -43,7 +44,8 @@
     "contested": false,
     "deltaNote": "7 Saudis (incl. a 4-year-old with 2nd-degree burns), 1 Yemeni, 2 Egyptians, 1 Pakistani. Highest civilian toll inside Saudi Arabia in over four years.",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://gulfnews.com/world/mena/houthi-attack-injures-11-civilians-in-saudi-riyadh-led-coalition-1.500633184"
   },
   {
     "id": "yemen-humanitarian-need",
@@ -54,7 +56,8 @@
     "contested": false,
     "deltaNote": "Includes 5.2M internally displaced persons, 329,000 migrants, and 63,000 refugees/asylum seekers. 2026 appeal is 23.5% funded ($508.1m of $2.16bn as of Dec 6, per OCHA via Al Jazeera).",
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://yemen.un.org/en/312711-ocha-yemen-yemen-humanitarian-needs-and-response-plan-2026-march-2026"
   },
   {
     "id": "brent-crude-price",
@@ -64,7 +67,8 @@
     "source": "U.S. Energy Information Administration, 2026-12-22",
     "contested": false,
     "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.eia.gov/todayInEnergy/prices.php"
   },
   {
     "id": "red-sea-coalition-members",
@@ -104,7 +108,8 @@
       "direction": "up",
       "period": "since Aug 17"
     },
-    "delta": "+0.3M"
+    "delta": "+0.3M",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/12/why-have-they-cut-aid-hungry-yemenis-struggle-to-feed-families-amid-war"
   },
   {
     "id": "yemeni-govt-operations-24h",
@@ -131,7 +136,7 @@
       "direction": "up",
       "period": "since Sep 8"
     },
-    "deltaNote": "Jul 27, Aug 9, Sep 8 and Nov 26, 2026 strikes confirmed by Saudi authorities; the Nov 26 projectile killed one worker and halted some operations.",
+    "deltaNote": "Reported on Jul 27, Aug 9, Sep 8 and Nov 26, 2026; the last one killed a worker and halted some operations. The count is ours; Saudi Arabia did not confirm all of them.",
     "trend": "up",
     "lastUpdated": "2026-12-22"
   },

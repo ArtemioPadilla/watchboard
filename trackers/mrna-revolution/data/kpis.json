@@ -1,19 +1,5 @@
 [
   {
-    "id": "mrna-covid-doses-global",
-    "label": "COVID mRNA Doses Administered",
-    "value": ">5 billion",
-    "color": "blue",
-    "source": "WHO/Our World in Data",
-    "contested": false,
-    "contestNote": "",
-    "delta": "+400M in 2023",
-    "deltaNote": "Demand declining sharply from 2022 peak as pandemic wanes",
-    "trend": "down",
-    "lastUpdated": "2026-04-14T00:00:00.000Z",
-    "static": true
-  },
-  {
     "id": "countries-mrna-authorized",
     "label": "Countries with mRNA Vaccine Authorization",
     "value": "140+",
@@ -42,14 +28,15 @@
     "label": "V940/mRNA-4157: Lower Risk of Recurrence or Death (5 Years)",
     "value": "49%",
     "color": "green",
-    "source": "Moderna/Merck KEYNOTE-942 Phase 2 5-Year Follow-Up (Jan 2026)",
+    "source": "Moderna/Merck KEYNOTE-942, via Targeted Oncology (Jan 20, 2026)",
     "contested": true,
     "contestNote": "Phase 2 data; Phase 3 INTerpath still enrolling. Initial 2022 readout showed 44% recurrence reduction; 5-yr follow-up shows 49% death rate reduction vs. pembro alone",
     "delta": "+5pp vs. 2-year readout",
     "deltaNote": "Durable benefit confirmed at 5 years; Phase 3 primary results expected 2026–2027",
     "trend": "up",
     "lastUpdated": "2026-04-21T14:30:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://targetedonc.com/view/rfs-benefit-sustained-at-5-years-for-intismeran-autogene-in-melanoma"
   },
   {
     "id": "approved-non-covid-mrna",
@@ -70,7 +57,7 @@
     "color": "amber",
     "source": "FDA, NCBI GenBank submission records",
     "contested": false,
-    "contestNote": "SARS-CoV-2 genome published Jan 10, 2020; BNT162b2 EUA Dec 11, 2020",
+    "contestNote": "From the publication of the SARS-CoV-2 genome (Jan 11, 2020) to the emergency authorization of BNT162b2 (Dec 11, 2020).",
     "delta": "Record: fastest vaccine in history",
     "trend": "stable",
     "lastUpdated": "2026-04-14T00:00:00.000Z",
@@ -91,14 +78,14 @@
   {
     "id": "peak-mrna-market-2022",
     "label": "Peak Annual mRNA Vaccine Revenue (2022)",
-    "value": "$58B+",
+    "value": "$56.2B",
     "color": "amber",
     "source": "Moderna & BioNTech annual reports 2022",
     "contested": false,
-    "contestNote": "Includes Moderna ($18.4B) + BioNTech/Pfizer Comirnaty ($37.8B) revenues; total market peak",
+    "contestNote": "Pfizer’s Comirnaty ($37.8B) plus Moderna’s vaccine ($18.4B), from the companies’ annual reports.",
     "delta": "−60% by 2024 as COVID demand normalizes",
     "trend": "down",
-    "lastUpdated": "2026-04-14T00:00:00.000Z",
+    "lastUpdated": "2026-12-24",
     "static": true
   },
   {
@@ -120,27 +107,29 @@
     "label": "Pumitamig + Chemo Response Rate, Lung Cancer (Phase 2)",
     "value": "57–68%",
     "color": "green",
-    "source": "BioNTech/BMS ASCO 2026 presentation (abstract #8513), May 30 2026; BioNTech Q2 2026 corporate update, Aug 4 2026",
+    "source": "OncLive, ROSETTA Lung-02 (Jun 2026)",
     "contested": true,
     "contestNote": "Interim data from 40 response-evaluable patients (April 13, 2026 cutoff); 57.1% ORR in non-squamous NSCLC, 68.4% in squamous NSCLC, 100% disease control rate. Small interim sample; Phase 2/3 randomized comparison ongoing. BioNTech's Aug 4 2026 Q2 update additionally reported a 47.6% confirmed ORR in PD-L1-negative 1L NSCLC patients, showing robust activity across PD-L1 expression levels.",
     "delta": "PD-L1-negative subgroup data added (Q2 2026 update)",
     "deltaNote": "Pumitamig (BNT327) is a PD-L1×VEGF-A bispecific, not an mRNA vaccine per se, but a centerpiece of BioNTech's combined mRNA/immuno-oncology pipeline; now the subject of four registrational programs in lung cancer",
     "trend": "up",
     "lastUpdated": "2026-08-04T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.onclive.com/view/pumitamig-plus-chemo-demonstrates-encouraging-efficacy-in-frontline-nsclc"
   },
   {
     "id": "bnt116-nsclc-orr-2026",
     "label": "BNT116 Lung Cancer Vaccine Response Rate (Phase 1)",
     "value": "45%",
     "color": "green",
-    "source": "BioNTech Q1 2026 Corporate Update; LuCa-MERIT-1 trial",
+    "source": "AACR 2025, abstract CT013 (9 of 20 patients)",
     "contested": true,
     "contestNote": "Phase 1 data from 20 patients; small sample size; Phase 2/3 required to confirm. Disease control rate: 80%. Combination with anti-PD-1 cemiplimab makes it difficult to attribute benefit exclusively to the mRNA vaccine component.",
     "delta": "First shared-antigen mRNA vaccine to show tumor shrinkage in lung cancer",
     "deltaNote": "BNT116 targets six tumor-associated antigens (CLDN6, KK-LC1, MAGE-A3, MAGE-A4, MAGE-C1, PRAME); active in NSCLC where standard-of-care checkpoint inhibitors alone achieve ~20-30% ORR",
     "trend": "up",
     "lastUpdated": "2026-05-08T09:45:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://aacrjournals.org/cancerres/article/85/8_Supplement_2/CT013/761601/Abstract-CT013-Phase-I-trial-evaluating-BNT116-a"
   }
 ]

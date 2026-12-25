@@ -32,12 +32,13 @@
     "label": "U.S. Bounty on El Mencho",
     "value": "$15M",
     "color": "amber",
-    "source": "U.S. State Dept Narcotics Rewards Program — Dec 2024",
+    "source": "DEA / State Department (Dec 4, 2024)",
     "contested": false,
     "delta": "↑ from $10M in 2018",
     "deltaNote": "Largest bounty ever for a drug trafficker at time of increase; contributed to Feb 22 operation",
     "trend": "stable",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-19",
+    "sourceUrl": "https://dea.gov/stories/2024/2024-12/2024-12-04/statement-administrator-milgram-increased-reward-for-dea-priority"
   },
   {
     "id": "cjng-states-presence",
@@ -71,38 +72,22 @@
     "contested": true,
     "contestNote": "Order targets Rubén Oseguera González; actual recovery expected to be far lower",
     "trend": "stable",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-19",
+    "sourceUrl": "https://www.justice.gov/opa/pr/notorious-violent-mexican-cartel-leader-sentenced-life-plus-30-years-prison-international"
   },
   {
     "id": "mexico-national-homicide-rate",
     "label": "Homicides in Mexico, 2025 vs. 2024",
-    "value": "-21.5%",
+    "value": "-12.1%",
     "color": "green",
-    "source": "SESNSP (Excélsior, Nov 10, 2026)",
+    "source": "INEGI, via Excélsior (Nov 10, 2026)",
     "contested": true,
-    "contestNote": "23,374 total homicides in 2025 (17.5/100k — lowest since 2016). Analysts caution decline may reflect criminal consolidation, not genuine peace. Post-Mencho fragmentation expected to reverse gains.",
-    "delta": "23,612 victims in 2025",
-    "deltaNote": "Fourth consecutive year of decline nationally; analysts warn of reversal in 2026",
+    "contestNote": "INEGI counts death certificates: 29,488 in 2025, after 33,550 in 2024. The security ministry’s count, from police files, was 23,374 and fell by about 21%.",
+    "delta": "29,488 victims in 2025",
     "trend": "down",
-    "lastUpdated": "2026-03-18T06:00:00.000Z",
-    "static": true
-  },
-  {
-    "id": "cjng-high-value-extraditions",
-    "label": "CJNG HVTs Extradited/Captured",
-    "value": "50+",
-    "color": "green",
-    "source": "U.S. DOJ / FGR / SEDENA / SEMAR — Sep 2026",
-    "contested": false,
-    "delta": "+4 since Sep 21 (Ecatepec, Ecuador net, El Mansito, El Mexicano)",
-    "deltaNote": "ECUADOR-U.S. CJNG-LINKED NETWORK DISMANTLED (Sep 24): Ecuadorian police, U.S. Southern Command personnel and the DEA detained 30+ leaders and financiers of a CJNG-linked cocaine-trafficking cell across eight Ecuadorian cities; a Quito judge ordered preventive detention for 36 processed defendants Sep 25. 'EL MANSITO' KILLED (Sep 26): Michoacán state Guardia Civil killed alleged CJNG extortion-network leader Rafael 'N,' alias 'El Mansito,' in a Morelia confrontation. 'EL MEXICANO' CAPTURED IN COLOMBIA (Sep 26): Colombian authorities captured Freddy Chacón, an alleged CJNG-Mexican Mafia liaison sought by the DEA since 2015, in Medellín, pending possible U.S. extradition. ECATEPEC ARREST (Sep 21): Semar arrested alleged CJNG member Irving Hernández Nonato on a decapitation-linked homicide warrant in Ecatepec, State of Mexico. 'EL SEÑOR DE LA T' AND 18 NETWORK MEMBERS LINKED TO TRIAL (Sep 23): Following his Sep 17-announced arrest, a Michoacán judge formally linked Manuel Alejandro Rendón Aguilar and three co-defendants to trial, with 18 additional network detainees (including four municipal police officers) separately linked to trial on narcomenudeo charges — a procedural advance, not a new capture. 'EL SEÑOR DE LA T' ARRESTED (Sep 17): Manuel Alejandro Rendón Aguilar, alleged CJNG regional coordinator for Michoacán's Bajío region and close operational associate of 'Tío Lako,' arrested in a joint SSPC/SEDENA/SEMAR/FGR/Michoacán state operation on charges including homicide and forced disappearance. EL 03 EXTRADITION ORDER CONFIRMED (Sep 4): García Harfuch confirmed Juan Carlos Valencia González ('El 03') has a standing U.S. extradition order and dual nationality; he remains at large. EL R-2 CHARGED AS LOS RS SUCCESSOR (Aug 27): D.C. federal grand jury indicted El R-1 and brother Rafael Álvarez Ayala ('El R-2'), named by Mexican authorities as R-1's successor atop 'Los Rs'; R-2 remains at large, not yet captured. LOS MEZCALES SECOND-IN-COMMAND CAPTURED (Aug 21): C.M.M.M., alias 'El Abulón,' second-in-command of CJNG-linked armed wing 'Los Mezcales' in Colima, captured in Oaxaca by SEMAR/Oaxaca FGEO. 19 CJNG MEMBERS SENTENCED (Aug 10): Jalisco court handed down 16-18 year sentences over a 2022 Tizapán el Alto arms cache. DOJ CZECH CHARGES UNSEALED (Aug 11): 4 CJNG members (arrested in Czech Republic, June 2026) charged with narcoterrorism and arms trafficking; 2 extradited to Florida. EL R-1 ARRESTED (Jul 30): Ramón Ángel Álvarez Ayala, 'Los Rs' cell leader, captured in Atotonilco el Alto, Jalisco — linked to the Valeria Márquez femicide and the Carlos Manzo assassination; formally charged Aug 7 and held at Altiplano. OFAC LARGEST-EVER CJNG ACTION (Jul 23): 50+ individuals/entities sanctioned, confirming El 03 as leader and El Sapo as Puerto Vallarta plaza boss. DOJ/STATE $102M REWARD PACKAGE (Aug 5): 8 CJNG leaders targeted. Cumulative HVTs: 49+.",
-    "trend": "up",
-    "lastUpdated": "2026-09-27T00:00:00.000Z",
-    "deltaDetail": {
-      "value": 4,
-      "direction": "up",
-      "period": "since Sep 21"
-    }
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.excelsior.com.mx/nacional/diferencia-cifras-homicidio-2025"
   },
   {
     "id": "violence-cost-mexico",

@@ -2,61 +2,53 @@
   {
     "id": "eq-deaths-total",
     "category": "M7.8 Earthquake — Total Deaths (Philippines)",
-    "killed": "106",
-    "injured": "1,320+",
-    "source": "PHIVOLCS / NDRRMC",
-    "tier": 1,
+    "killed": "81",
+    "injured": "1,315",
+    "source": "NDRRMC via GMA News, Jun 26, 2026",
+    "tier": 2,
     "contested": "partial",
-    "note": "1 additional death recorded in Indonesia from regional tsunami effects; 7 remained missing. Regional breakdown: 47 in Sarangani, 24 in South Cotabato, 20 in Davao Occidental.",
-    "lastUpdated": "2026-08-20T12:00:00Z"
-  },
-  {
-    "id": "tsunami-deaths",
-    "category": "Tsunami (component of earthquake)",
-    "killed": "2",
-    "injured": "0",
-    "source": "PHIVOLCS",
-    "tier": 1,
-    "contested": "no",
-    "note": "2 drowned along the Sarangani/Sultan Kudarat coast; 1 additional person remained missing as of latest reporting.",
-    "lastUpdated": "2026-08-20T12:00:00Z",
-    "static": true
+    "note": "Last count found of the national disaster council, with 31 people missing.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.gmanetwork.com/news/topstories/regions/992769/ndrrmc-mindanao-earhquake-left-81-dead-31-missing/story/"
   },
   {
     "id": "bavi-deaths-total",
     "category": "Typhoon Bavi — Total Deaths (Philippines)",
-    "killed": "23+",
+    "killed": "26",
     "injured": "163+",
-    "source": "NDRRMC / Al Jazeera / WSWS",
-    "tier": 2,
+    "source": "Office of Civil Defense via Manila Bulletin, Jul 15, 2026",
+    "tier": 3,
     "contested": "evolving",
     "note": "14+ remained missing as landslide search operations continued into late July; figure combines Pandaw, Calanogas and Bukidnon incidents plus scattered flooding deaths.",
-    "lastUpdated": "2026-08-20T12:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://mb.com.ph/2026/07/15/death-toll-from-inday-habagat-rises-to-26-over-1-million-affected-ocd"
   },
   {
     "id": "pandaw-landslide-deaths",
     "category": "Pandaw, Malapatan Landslide (Bavi)",
     "killed": "10",
     "injured": "0",
-    "source": "NDRRMC / The Watchers",
+    "source": "Al Jazeera, Jul 10, 2026",
     "tier": 2,
     "contested": "no",
     "note": "Single deadliest landslide of the post-earthquake, Bavi-enhanced monsoon episode.",
     "lastUpdated": "2026-08-20T12:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/7/10/philippines-landslides-kill-15-as-typhoon-bavi-threatens-region"
   },
   {
     "id": "calanogas-landslide-deaths",
-    "category": "Calanogas, Lanao del Sur Landslide (Bavi)",
+    "category": "Lanao del Sur Landslides (Bavi)",
     "killed": "7",
     "injured": "2",
-    "source": "NDRRMC / VnExpress",
-    "tier": 2,
+    "source": "WSWS, Jul 15, 2026 (Lanao del Sur province)",
+    "tier": 3,
     "contested": "no",
-    "note": "4 additional people remained missing; municipality declared a state of calamity.",
+    "note": "Deaths in the province; six of them were counted in Calanogas on July 13, with four people missing.",
     "lastUpdated": "2026-08-20T12:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.wsws.org/en/articles/2026/07/16/eyne-j16.html"
   },
   {
     "id": "bukidnon-landslide-deaths",
@@ -164,13 +156,13 @@
   {
     "id": "cascade-total-deaths",
     "category": "Cumulative Cascade Total (Earthquake + Bavi + Aug Storms)",
-    "killed": "173+",
+    "killed": "151+",
     "injured": "1,500+",
     "source": "Watchboard aggregate of PHIVOLCS / NDRRMC / OCD figures",
     "tier": "all",
     "contested": "heavily",
-    "note": "Sums three separately-tallied NDRRMC/PHIVOLCS event tolls (earthquake, Bavi, Aug-Sept storm sequence, now 44); does not double-count but figures remain fluid as search-and-rescue and missing-person investigations continue in Lanao del Sur, Bukidnon and Tarlac City (Agana Bridge collapse, 2 of 4 recovered, search suspended Sept 1). Storm-sequence toll rose from 43 to 44 between the Sept 7 and Sept 10 reports; calamity count held at 188 localities as of Sept 10.",
-    "lastUpdated": "2026-09-11T18:00:00Z",
+    "note": "Our sum of three official counts: 81 dead in the earthquake, 26 in Typhoon Bavi and 44 in the storms of August and September. 31 people were still missing after the earthquake.",
+    "lastUpdated": "2026-12-24",
     "static": true
   }
 ]

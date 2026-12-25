@@ -14,7 +14,8 @@
       "period": "since SIPRI Yearbook 2025"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now"
   },
   {
     "id": "total-nuclear-tests",
@@ -23,19 +24,21 @@
     "color": "red",
     "source": "CTBTO / US National Intelligence",
     "contested": false,
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.ctbto.org/our-work/dprk-nuclear-tests"
   },
   {
     "id": "ballistic-missile-launches-2022",
     "label": "Ballistic Missile Launches in 2022 (Record)",
-    "value": "63",
+    "value": "65",
     "color": "amber",
-    "source": "South Korean Ministry of National Defense",
+    "source": "The Asia Business Daily (Dec 22, 2022)",
     "contested": false,
     "delta": "Record single-year total",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.asiae.co.kr/en/article/2022122207402493657"
   },
   {
     "id": "military-personnel",
@@ -104,16 +107,17 @@
   },
   {
     "id": "crypto-theft-estimated",
-    "label": "Estimated Cryptocurrency Stolen (2022–2024)",
+    "label": "Estimated Cryptocurrency Stolen (2017–2023)",
     "value": "$3B+",
     "color": "amber",
-    "source": "UN Panel of Experts 2024",
+    "source": "UN Panel of Experts, via The Record (2017–2023)",
     "contested": true,
     "contestNote": "DPRK denies all allegations; UN panel and US agencies estimate $3B–$4B stolen via Lazarus Group hacking operations. Separately, blockchain analytics firm Elliptic assessed that a September 24, 2026 hack of crypto exchange Bitget — $387.5M drained from hot wallets, the largest single crypto theft of 2026 — pushed DPRK's cumulative 2026 cryptocurrency haul past $1B; Bitget CEO Gracy Chen cited IP addresses and on-chain patterns consistent with DPRK state-linked hackers, though some independent analysts disputed a direct Lazarus Group link.",
     "delta": "Bitget hack (Sept 24, 2026) pushes 2026 cumulative crypto haul past $1B per Elliptic",
     "trend": "up",
     "lastUpdated": "2026-09-24",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://therecord.media/north-korea-cryptocurrency-hacks-un-experts"
   },
   {
     "id": "weapons-tests-2026",

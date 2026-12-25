@@ -16,7 +16,7 @@
     "label": "Banxico Policy Rate",
     "value": "6.25%",
     "color": "blue",
-    "source": "Banco de México target rate (BIS policy-rate series), 2026-12-15",
+    "source": "Banco de México via La Crónica, Dec 17, 2026",
     "contested": false,
     "delta": "−25 bp (Nov 5, 2026)",
     "trend": "down",
@@ -25,7 +25,8 @@
       "value": -0.25,
       "direction": "down",
       "period": "since Aug 6, 2026"
-    }
+    },
+    "sourceUrl": "https://www.cronica.com.mx/nacional/2026/12/17/banxico-mantiene-la-tasa-de-interes-en-625-en-su-ultima-decision-del-ano/"
   },
   {
     "id": "peso-usd-rate",
@@ -40,7 +41,8 @@
       "value": 0.27,
       "direction": "up",
       "period": "vs Nov 26, 2026"
-    }
+    },
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=MXN"
   },
   {
     "id": "mexico-homicide-decline",
@@ -95,7 +97,8 @@
     "deltaNote": "20,000 military + 55,000 police + 2,500 vehicles + 24 aircraft across Guadalajara, Mexico City, Monterrey for Mexico's co-hosted World Cup, which concluded with the final on July 19–20. Mexico's own run ended in the Round of 16 (July 5, loss to England). Metal detectors remained at major archaeological sites post-Teotihuacan attack.",
     "trend": "stable",
     "lastUpdated": "2026-08-10T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/sports/2026/4/22/world-cup-host-mexico-pledges-security-at-tourist-sites-after-shooting"
   },
   {
     "id": "mexico-us-trade-surplus",
@@ -126,15 +129,16 @@
   {
     "id": "mexico-population-2024",
     "label": "Population (2024)",
-    "value": "130.2 million",
+    "value": "130.9 million",
     "color": "blue",
-    "source": "INEGI / CONAPO — 2024 projections",
+    "source": "World Bank, 2024",
     "contested": false,
     "delta": "#10 in world by population",
     "deltaNote": "Mexico grew from 25M (1950) to 130M (2024) — quintupling in 74 years. Urban population 81%; median age 29. Mexican diaspora in US: 36 million Mexican-Americans, 11M Mexican-born US residents.",
     "trend": "up",
-    "lastUpdated": "2026-04-24T12:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=MX"
   },
   {
     "id": "mexico-impunity-rate",

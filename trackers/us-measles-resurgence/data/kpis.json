@@ -4,7 +4,7 @@
     "label": "2026 confirmed measles cases (US)",
     "value": "9,210",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 update (data through Dec 17)",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": true,
     "contestNote": "CDC publishes only lab-confirmed cases as of a weekly cutoff; state dashboards and independent trackers often run higher.",
     "delta": "+2,267",
@@ -15,7 +15,8 @@
       "period": "since Dec 4"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "kpi-2025-national-cases",
@@ -26,34 +27,37 @@
     "contested": false,
     "trend": "stable",
     "lastUpdated": "2026-08-20T04:28:03Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.healio.com/news/pediatrics/20260724/us-measles-cases-surpass-2025-total-reach-35year-high"
   },
   {
     "id": "kpi-states-affected",
     "label": "Jurisdictions with 2026 cases",
     "value": "47",
     "color": "amber",
-    "source": "CDC measles data page, Dec 18, 2026 update",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "kpi-outbreak-associated-share",
     "label": "Cases outbreak-associated (2026)",
     "value": "96%",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 (8,868 of 9,210)",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "kpi-deaths-total",
-    "label": "Confirmed measles deaths",
+    "label": "Measles deaths (2026)",
     "value": "22",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 update; Reuters Dec 18",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": true,
     "contestNote": "Pennsylvania uses a broad 'measles-associated' classification (positive test regardless of immediate cause). Lancaster County Coroner ruled Sept 9 only 1 of the first 2 PA deaths was directly caused by measles. CDC adopted a state-style death definition on Dec 11.",
     "delta": "+5 CDC",
@@ -64,7 +68,8 @@
       "period": "7d"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",
@@ -93,13 +98,14 @@
   {
     "id": "kpi-hospitalization-rate-2026",
     "label": "2026 hospitalization rate",
-    "value": "11%",
+    "value": "10%",
     "color": "blue",
-    "source": "CIDRAP, Nov 6, 2026 (CDC data)",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
-    "delta": "+2pp",
-    "deltaNote": "vs 8% in September; 37 more hospitalizations than the prior week",
-    "trend": "up",
-    "lastUpdated": "2026-11-07T18:36:52.000Z"
+    "delta": "-1pp",
+    "deltaNote": "930 people in hospital as of Dec 17; the rate was 11% in early November",
+    "trend": "down",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   }
 ]

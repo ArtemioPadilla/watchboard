@@ -4,24 +4,26 @@
     "category": "Deaths in ICE Custody (FY2020)",
     "killed": "21",
     "injured": "Unknown (COVID-19 infections)",
-    "source": "ICE.gov — Detainee Death Reporting FY2020",
-    "tier": 1,
+    "source": "NBC News, from ICE data",
+    "tier": 2,
     "contested": "partial",
     "note": "Highest single-year total at the time. COVID-19 outbreaks in detention facilities account for multiple deaths. ACLU documented ICE refusing to release medically vulnerable detainees despite risk.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/news/amp/rcna154659"
   },
   {
     "id": "fy2025-deaths-record",
     "category": "Deaths in ICE Custody (FY2025)",
-    "killed": "24",
+    "killed": "23",
     "injured": "Unknown (preventable medical incidents)",
-    "source": "ICE.gov / Detention Watch Network (FY2025)",
-    "tier": 1,
+    "source": "American Immigration Council, from ICE reports (Oct 2025)",
+    "tier": 3,
     "contested": "partial",
-    "note": "New all-time record for ICE deaths in a single fiscal year. Detention Watch Network counts 31 for calendar year 2025. Advocates attribute to overcrowding, inadequate medical staffing, and rapid detention expansion under Trump second term.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "The highest count since 2004, which had 28 deaths. Detention Watch Network counts 31 for calendar year 2025. Advocates attribute to overcrowding, inadequate medical staffing, and rapid detention expansion under Trump second term.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.americanimmigrationcouncil.org/blog/trump-deadlier-for-ice-detainees-than-covid-19-pandemic/"
   },
   {
     "id": "fy2026-partial-deaths",
@@ -50,14 +52,15 @@
   {
     "id": "total-deaths-2003-2017",
     "category": "Deaths in ICE Custody (FY2003–FY2017, cumulative)",
-    "killed": "~180",
+    "killed": "172",
     "injured": "N/A",
-    "source": "HRW — Deaths in ICE Custody Report (2018); ICE.gov historical data",
-    "tier": 2,
+    "source": "Peer-reviewed study (PMC8264644), from ICE data",
+    "tier": 1,
     "contested": "partial",
-    "note": "Human Rights Watch reported approximately 180 deaths in ICE custody between FY2003 and FY2017, averaging roughly 12 per year. Pre-2018 data is less systematic; mandatory 90-day death reviews not required until FY2018 appropriations.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "A peer-reviewed study of ICE’s own data counts 172 deaths between fiscal years 2003 and 2017, between 11 and 12 a year. Reviews within 90 days of a death became mandatory only in fiscal 2018.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8264644"
   },
   {
     "id": "fy2018-deaths",

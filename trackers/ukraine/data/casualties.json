@@ -2,24 +2,26 @@
   {
     "id": "ukrainian-military-kia",
     "category": "Ukrainian Military KIA",
-    "killed": "50,000–100,000",
-    "injured": "200,000–400,000",
-    "source": "Western intelligence estimates; Ukrainian Gov does not publish",
-    "tier": 3,
+    "killed": "125,000–150,000",
+    "injured": "525,000–625,000 with the dead and missing",
+    "source": "CSIS estimate, Jul 1, 2026 (via The Irish Times)",
+    "tier": 2,
     "contested": "heavily",
-    "note": "Ukraine classifies precise figures as state secret. US intelligence estimates ~70,000 KIA by end-2023; higher estimates from open-source analysis suggest 80,000–120,000 by 2025. Zelensky acknowledged 31,000 KIA in February 2024 — likely an undercount.",
-    "lastUpdated": "2026-04-25"
+    "note": "CSIS estimate to June 2026. Ukraine keeps its figures secret; Zelenskyy spoke of 31,000 dead in February 2024.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.irishtimes.com/world/europe/2026/07/01/troop-casualties-in-ukraine-war-top-2-million-study-finds/"
   },
   {
     "id": "russian-military-kia",
     "category": "Russian Military KIA",
-    "killed": "100,000–250,000",
-    "injured": "400,000–600,000",
-    "source": "UK MoD; CIA; ISW; Ukrainian General Staff; Netherlands MIVD",
+    "killed": "490,000+",
+    "injured": "Unknown",
+    "source": "Meduza / Mediazona estimate as of late Sep 2026",
     "tier": 2,
     "contested": "heavily",
-    "note": "Russia does not publish KIA figures. Ukrainian General Staff cumulative figure as of Sep 25, 2026: ~1,525,570 killed+wounded (~+1,590 in the latest 24h). Zelensky (Aug 11): Russia sustained ~225,500 losses in 2026 alone (131,000 killed, 93,000 wounded) against only ~221,000 recruited this year — losses now outpacing recruitment. Kyiv Independent: July 2026 was Russia's highest-loss month of 2026 (42,000+). Netherlands MIVD (April 2026): ~1.2 million permanent Russian losses, 500,000+ dead. Mediazona/Meduza: 352,000+ Russian men ages 18–59 verified killed via public records — considered a significant undercount.",
-    "lastUpdated": "2026-09-25"
+    "note": "Estimate of Meduza and Mediazona to September 2026; the missing are not counted. They have identified more than 300,000 by name. Russia publishes no figures.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://meduza.io/en/news/2026/12/18/journalists-identify-more-than-300-000-russian-soldiers-killed-in-the-war-in-ukraine"
   },
   {
     "id": "ukrainian-civilians-confirmed",
@@ -30,30 +32,33 @@
     "tier": 1,
     "contested": "partial",
     "note": "Deaths and injuries the UN has verified one by one; it says the real figures are considerably higher, above all in occupied territory it cannot reach. July 2026 was the deadliest month for Ukrainian civilians since the first weeks of the invasion: 437 killed and 2,610 wounded.",
-    "lastUpdated": "2026-12-22T00:00:00Z"
+    "lastUpdated": "2026-12-22T00:00:00Z",
+    "sourceUrl": "https://ukraine.ohchr.org/en/In-Ukraine-Civilians-Die-at-Alarming-Rates-Amid-Intensifying-Attacks-UN-Human-Rights-Officials-Say"
   },
   {
     "id": "children-killed",
     "category": "Ukrainian Children Killed",
-    "killed": "2,000+",
-    "injured": "4,000+",
-    "source": "UN Children's Fund (UNICEF) / Ukrainian Prosecutor General",
-    "tier": 1,
+    "killed": "835",
+    "injured": "3,247",
+    "source": "OHCHR via Ukrinform, data through Aug 2026",
+    "tier": 2,
     "contested": "evolving",
-    "note": "Ukrainian Prosecutor General's Office tracks verified child casualties. UNICEF confirms over 2,000 children confirmed killed since Feb 2022; figures update as new areas are documented. Excludes deaths in Russian-occupied territories.",
-    "lastUpdated": "2026-04-25"
+    "note": "Verified by the UN to August 2026; Ukraine’s prosecutors counted 762 dead in October. The real number is higher in areas under Russian occupation, where nobody can check.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.ukrinform.net/rubric-polytics/4167314-more-civilians-killed-or-injured-in-russian-strikes-in-eight-months-than-in-all-of-2025-un.html"
   },
   {
     "id": "mariupol-civilian-deaths",
     "category": "Mariupol Civilian Deaths",
     "killed": "25,000+",
     "injured": "Unknown",
-    "source": "Mariupol City Council / Ukrainian Government",
-    "tier": 1,
+    "source": "Adviser to the mayor of Mariupol via UNN",
+    "tier": 3,
     "contested": "yes",
-    "note": "The siege of Mariupol (Feb-May 2022) caused catastrophic civilian casualties. Mariupol's pre-war population of 450,000 was largely trapped. Mayor Boichenko estimated 25,000+ civilian deaths; other estimates range higher. Documentation is extremely difficult due to Russian occupation.",
+    "note": "The siege of Mariupol (Feb-May 2022) caused catastrophic civilian casualties. Mariupol's pre-war population of 450,000 was largely trapped. The city’s Ukrainian authorities estimate at least 25,000; Human Rights Watch documented 8,034 deaths above the normal level. Documentation is extremely difficult due to Russian occupation.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://unn.ua/en/news/andriushchenko-at-least-25-thousand-mariupol-residents-including-164-children-were-killed-during-russian-invasion"
   },
   {
     "id": "ukrainians-displaced-total",

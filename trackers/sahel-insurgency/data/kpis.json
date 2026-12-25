@@ -1,17 +1,15 @@
 [
   {
     "id": "total-conflict-fatalities-2024",
-    "label": "Sahel Fatalities (2024)",
-    "value": "12,000+",
+    "label": "Conflict Deaths in the Sahel (2024)",
+    "value": "25,000+",
     "color": "red",
-    "source": "ACLED / IEP Global Terrorism Index 2025",
-    "contested": true,
-    "contestNote": "Figures vary by source; ACLED's methodology differs from IEP",
+    "source": "IEP Global Terrorism Index 2025",
+    "contested": false,
     "trend": "up",
-    "delta": "+38%",
-    "deltaNote": "vs. 2023",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.visionofhumanity.org/wp-content/uploads/2025/03/Global-Terrorism-Index-2025.pdf"
   },
   {
     "id": "burkina-faso-idps",
@@ -23,7 +21,8 @@
     "trend": "up",
     "delta": "+4,200%",
     "deltaNote": "vs. 47,000 in 2018",
-    "lastUpdated": "2026-12-14"
+    "lastUpdated": "2026-12-14",
+    "sourceUrl": "https://www.unocha.org/publications/report/burkina-faso/burkina-faso-mali-and-western-niger-humanitarian-overview-2026-29-june-2026"
   },
   {
     "id": "jnim-attack-increase-2024",
@@ -36,7 +35,8 @@
     "delta": "+46%",
     "deltaNote": "vs. 2023 figure",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.visionofhumanity.org/wp-content/uploads/2025/03/Global-Terrorism-Index-2025.pdf"
   },
   {
     "id": "wagner-africa-corps-mali",
@@ -65,12 +65,13 @@
   {
     "id": "minusma-total-deaths",
     "label": "MINUSMA Total Deaths (2013–2023)",
-    "value": "304",
+    "value": "311",
     "color": "amber",
-    "source": "UN Peacekeeping — official record",
+    "source": "UN Peacekeeping (Dec 31, 2023)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://peacekeeping.un.org/sites/default/files/stats_by_mission_appointment_type_3_94_december_2023.pdf"
   },
   {
     "id": "schools-closed-burkina",
@@ -123,21 +124,22 @@
     "contestNote": "Traoré junta rejects all HRW findings as politically motivated. Independent access to conflict zones severely restricted.",
     "trend": "up",
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/4/2/burkina-faso-military-allies-committing-horrific-civilian-abuses-hrw"
   },
   {
     "id": "fla-operations-march-2026",
-    "label": "FLA Declared Operations — Mar–Apr 2026",
-    "value": "10+ (claimed)",
+    "label": "FLA Declared Attacks — March 2026",
+    "value": "7 (claimed)",
     "color": "amber",
-    "source": "FLA statements / TRAC Terrorism / Pravda Mali — April 2026",
+    "source": "Africa Defense Forum (Apr 2026)",
     "contested": true,
     "contestNote": "FLA claims are self-reported; FAMa denies or minimizes most incidents. Independent verification from the Kidal theater is not possible.",
     "trend": "up",
-    "delta": "Escalating",
     "deltaNote": "FLA drone strikes on FAMa bases at Agelhok (Apr 8), Tessalit (Apr 1), and TB2 control center at Amachach in early April 2026",
-    "lastUpdated": "2026-04-09T14:55:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://adf-magazine.com/2026/04/malian-insurgents-attack-with-drones/"
   },
   {
     "id": "wfp-aid-cuts-apr2026",

@@ -1,7 +1,7 @@
 [
   {
     "id": "oil-production-bpd",
-    "label": "Oil Production",
+    "label": "Oil Production (official figure)",
     "value": "~1.25M bpd",
     "change": "Chevron and PDVSA signed an updated joint-venture agreement Sept 2 covering additional Orinoco Belt acreage and $7B+ in investment over five years, targeting a doubling of Chevron JV output to ~600K bpd (costs held below $20/barrel); Eni separately expanded its Venezuelan oil projects the same week; Hydrocarbons Minister Paula Henao and PDVSA's Jovanny Martínez told a Houston investor showcase on Aug 19 that national output stands at ~1.25M bpd, with a long-term recovery target of 3M bpd, aided by the January regulatory reform expanding private participation across the value chain",
     "direction": "up",
@@ -21,14 +21,15 @@
       1250
     ],
     "color": "amber",
-    "source": "World Oil / Bloomberg / EIA / Chevron / PDVSA (Sep 2, 2026)",
-    "lastUpdated": "2026-09-26T00:00:00.000Z"
+    "source": "Official figure for November 2026 via Finanzas Digital",
+    "lastUpdated": "2026-09-26T00:00:00.000Z",
+    "sourceUrl": "https://finanzasdigital.com/los-datos-de-la-aie-contradicen-el-repunte-petrolero-que-anuncia-el-gobierno/"
   },
   {
     "id": "inflation-rate",
-    "label": "Monthly Inflation (Aug 2026)",
-    "value": "8.9%",
-    "change": "Monthly inflation slowed sharply to an 18-month low of 8.9% in August (from 19.9% in July), which the BCV attributed to lower currency-market pressure and a smaller move in the exchange rate; prices are still up 534.2% year-on-year and ~200% since January; the official bolívar rate broke past 800/USD for the first time in August (804.81 on Sep 3) and reached 857.01/USD by Sep 25 — roughly a fivefold depreciation over 12 months; IMF projects ~682% inflation for full-year 2026",
+    "label": "Monthly Inflation (Nov 2026)",
+    "value": "3.7%",
+    "change": "Lowest in 26 months; it was 8.9% in August and 19.9% in July",
     "direction": "up",
     "sparkData": [
       69,
@@ -48,8 +49,9 @@
       8.9
     ],
     "color": "red",
-    "source": "BCV / Trading Economics / IMF (Sep 2026)",
-    "lastUpdated": "2026-09-26T00:00:00.000Z"
+    "source": "Central Bank of Venezuela via Finanzas Digital, Dec 1, 2026",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://finanzasdigital.com/inflacion-venezuela-noviembre-2026/"
   },
   {
     "id": "gdp-usd",

@@ -31,21 +31,23 @@
     "label": "Indian Nuclear Warheads (est.)",
     "value": "~190",
     "color": "red",
-    "source": "SIPRI Yearbook 2026 via ThePrint (Jun 2026)",
+    "source": "SIPRI Yearbook 2026 via The Wire",
     "contested": true,
     "contestNote": "India maintains ambiguity about exact arsenal size",
     "deltaDetail": { "value": 18, "direction": "up", "period": "since SIPRI Yearbook 2024 (~172)" },
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://thewire.in/security/india-deploys-12-nuclear-warheads-mounted-on-missiles-during-peacetime-sipri"
   },
   {
     "id": "nuclear-warheads-pakistan",
     "label": "Pakistani Nuclear Warheads (est.)",
     "value": "~170",
     "color": "red",
-    "source": "SIPRI Yearbook 2026 via ThePrint (Jun 2026)",
+    "source": "SIPRI Yearbook 2026 via The Wire",
     "contested": true,
     "contestNote": "Pakistan does not officially disclose warhead count",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://thewire.in/security/india-deploys-12-nuclear-warheads-mounted-on-missiles-during-peacetime-sipri"
   },
   {
     "id": "kashmir-insurgency-deaths-since-1989",
@@ -60,12 +62,13 @@
   {
     "id": "loc-length-km",
     "label": "Line of Control Length",
-    "value": "776 km",
+    "value": "740 km",
     "color": "amber",
-    "source": "Indian Army / UN Military Observer Group",
+    "source": "Arab News, Feb 14, 2025",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.arabnews.pk/pakistan/azad-kashmir-says-54-ied-incidents-reported-since-2016-along-de-facto-border-with-india-2590196"
   },
   {
     "id": "kargil-soldiers-killed-india",
@@ -75,7 +78,8 @@
     "source": "Indian MOD Official Record",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.tribuneindia.com/news/archive/features/the-height-of-challenge-243607"
   },
   {
     "id": "pakistan-military-budget-2024",
@@ -88,7 +92,8 @@
     "delta": "+11% vs 2024; outpaced by India 7.7:1",
     "deltaNote": "Pakistan ranked 31st globally; new China jet/missile orders post-Sindoor drove increase. SIPRI: Pakistan's 2025 spending surge driven by procurement contracts nearing completion.",
     "lastUpdated": "2026-04-30T14:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
   },
   {
     "id": "india-defense-budget-2024",
@@ -101,30 +106,33 @@
     "delta": "+8.9% vs 2024; overtook UK for 5th place",
     "deltaNote": "India accounted for 3.2% of global military spending in 2025. Jump driven by Operation Sindoor procurement surge: drones, counter-drone systems, air defence, missiles. India's budget rose to 5th globally for first time.",
     "lastUpdated": "2026-04-30T14:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
   },
   {
     "id": "displaced-1947-partition",
     "label": "Displaced During 1947 Partition",
-    "value": "10–20 million",
+    "value": "14.5–18 million",
     "color": "amber",
-    "source": "UN Archives / Encyclopaedia Britannica",
+    "source": "Harvard Gazette, 2018",
     "contested": true,
     "contestNote": "Estimates vary; precise figure impossible to establish",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://news.harvard.edu/gazette/story/2018/04/harvard-scholars-take-fresh-look-at-the-partition-of-british-india-which-killed-millions"
   },
   {
     "id": "bilateral-trade-2023",
-    "label": "India-Pakistan Bilateral Trade (2023)",
+    "label": "India-Pakistan Bilateral Trade (2024)",
     "value": "~$1.2B",
     "color": "amber",
-    "source": "World Bank / India MEA",
+    "source": "Al Jazeera, May 1, 2025 (2024 figure)",
     "contested": true,
     "contestNote": "Trade continues via third countries (UAE, Singapore) despite official suspension",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/economy/2025/5/1/the-10bn-india-pakistan-trade-secret-hidden-by-official-data"
   },
   {
     "id": "loc-incidents-2020",

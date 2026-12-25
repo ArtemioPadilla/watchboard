@@ -2,30 +2,32 @@
   {
     "id": "russian-casualties",
     "label": "Russian Military Casualties",
-    "value": "~1,698,574",
+    "value": "~1,703,459",
     "color": "red",
-    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
+    "source": "Ukrainian General Staff via Kyiv Independent (Dec 24, 2026)",
     "contested": true,
-    "contestNote": "Russian MoD does not publish figures; independent Russian estimates suggest 100,000–200,000 KIA; UK/Ukraine figures are higher. Ukrainian General Staff: ~1,686,822 as of Dec 14, 2026 (+2,711 in that 24h). Zelensky (Aug 11): Russia sustained ~225,500 losses in 2026 alone (131,000 killed, 93,000 wounded) against only ~221,000 recruited — losses now outpacing recruitment, feeding assessments of a coming mobilization wave. Kyiv Independent: July 2026 was Russia's highest-loss month of the year (42,000+). Independent Mediazona/Meduza research confirmed 352,000+ Russian men ages 18-59 killed via public records — considered a significant undercount. Netherlands MIVD (April 2026): ~1.2 million permanent Russian losses, 500,000+ dead.",
+    "contestNote": "Russian MoD does not publish figures; Meduza and Mediazona estimate more than 490,000 dead. Ukrainian General Staff: ~1,686,822 as of Dec 14, 2026 (+2,711 in that 24h). Zelensky (Aug 11): Russia sustained ~225,500 losses in 2026 alone (131,000 killed, 93,000 wounded) against only ~221,000 recruited — losses now outpacing recruitment, feeding assessments of a coming mobilization wave. Kyiv Independent: July 2026 was Russia's highest-loss month of the year (42,000+). Netherlands MIVD (April 2026): ~1.2 million permanent Russian losses, 500,000+ dead.",
     "deltaDetail": {
       "value": 1950,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "delta": "+1,950 in latest 24h (Dec 21, 2026)"
+    "lastUpdated": "2026-12-24",
+    "delta": "+1,250 in the latest 24 hours",
+    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-703-459-troops-in-ukraine-since-feb-24-2022/"
   },
   {
     "id": "ukrainian-casualties",
     "label": "Ukrainian Military Casualties",
-    "value": "~525–625K",
+    "value": "525,000–625,000",
     "color": "amber",
-    "source": "CSIS estimate (Jul 1, 2026)",
+    "source": "CSIS estimate, Jul 1, 2026, via The Irish Times",
     "contested": true,
-    "contestNote": "Zelenskyy stated 55,000 killed (2026); UALosses project documented 86,142 by name + 89,000+ MIA. CSIS estimates 100K–140K killed. Western officials (Feb 2026): 250K–300K total KIA+WIA.",
+    "contestNote": "Zelenskyy stated 55,000 killed (2026); UALosses project documented 86,142 by name + 89,000+ MIA. CSIS estimates 125,000–150,000 killed. Western officials (Feb 2026): 250K–300K total KIA+WIA.",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.irishtimes.com/world/europe/2026/07/01/troop-casualties-in-ukraine-war-top-2-million-study-finds/"
   },
   {
     "id": "civilian-casualties-un",
@@ -43,7 +45,8 @@
       "period": "since Jan 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.pravda.com.ua/eng/news/2026/11/17/8063349/"
   },
   {
     "id": "territory-occupied",
@@ -64,9 +67,10 @@
     "color": "amber",
     "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
     "contested": false,
-    "deltaNote": "5.7M abroad (latest estimate); 3.7M internally displaced",
+    "deltaNote": "Our sum: 5.7 million abroad and 3.7 million inside the country",
     "lastUpdated": "2026-12-21",
-    "trend": "down"
+    "trend": "down",
+    "sourceUrl": "https://en.interfax.com.ua/news/general/1254811.html"
   },
   {
     "id": "frozen-russian-assets",

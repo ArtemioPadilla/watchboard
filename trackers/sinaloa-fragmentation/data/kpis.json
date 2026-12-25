@@ -47,16 +47,14 @@
   },
   {
     "id": "fentanyl-pills-seized-2025",
-    "label": "Fentanyl Pills Seized (2025 YTD)",
-    "value": "44M+",
+    "label": "Fentanyl Pills Seized by the DEA (2025)",
+    "value": "47M",
     "color": "blue",
-    "source": "DEA / DOJ",
+    "source": "DEA, 2025 year-end total",
     "contested": false,
-    "trend": "up",
-    "delta": "+38%",
-    "deltaNote": "Compared to same period 2024",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.dea.gov/sites/default/files/2026-02/2025%20EOY%20Graphic_4.pdf"
   },
   {
     "id": "fentanyl-price-culiacan",
@@ -102,15 +100,16 @@
   {
     "id": "drugs-seized-20mo",
     "label": "Drugs Seized (Oct 2024–Jun 2026)",
-    "value": "94.5t",
+    "value": "94.5 tonnes",
     "color": "blue",
-    "source": "SSPC / García Harfuch",
+    "source": "SSPC / García Harfuch, via Crónica, Jul 7, 2026",
     "contested": false,
     "trend": "up",
     "delta": "2,540 detained / 2,412 labs dismantled",
     "deltaNote": "Reported Jul 7, 2026: 20 months of federal operations (~16,440 personnel deployed) produced 94.5 tonnes of drugs seized (incl. 2M fentanyl pills), 2,540 high-impact detentions, 5,900 firearms confiscated, and 2,412 clandestine labs dismantled — alongside a claimed 44% reduction in average daily homicides since June 2025.",
     "lastUpdated": "2026-07-07T14:15:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cronica.com.mx/nacional/2026/07/07/plan-sinaloa-harfuch-reporta-reduccion-de-homicidios-tras-reforzar-estrategia-federal/"
   },
   {
     "id": "cartel-factions",
@@ -136,15 +135,16 @@
   {
     "id": "us-overdose-fentanyl-2024",
     "label": "US Fentanyl OD Deaths (2024)",
-    "value": "~48,422",
+    "value": "47,735",
     "color": "blue",
-    "source": "CDC / DEA NDTA 2025",
+    "source": "CDC/NCHS Data Brief 549, Jan 2026 (final data)",
     "contested": true,
     "contestNote": "Down sharply from 76,282 in 2023; multiple causal factors debated",
     "trend": "down",
     "delta": "-37%",
     "deltaNote": "Significant year-over-year decline",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/nchs/products/databriefs/db549.htm"
   }
 ]

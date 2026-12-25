@@ -9,7 +9,8 @@
     "contested": "no",
     "note": "Includes 2,459 in-theater deaths plus 2 who died from wounds later. Does not include ~1,000+ who died from suicides after returning home.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.voanews.com/south-central-asia/cost-americas-longest-war-thousands-lives-trillions-dollars"
   },
   {
     "id": "uk-military-killed",
@@ -21,43 +22,47 @@
     "contested": "no",
     "note": "Highest coalition death toll after the US. Majority killed in Helmand province during intense fighting 2006-2013.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://assets.publishing.service.gov.uk/media/624198fce90e075f13a3a5a8/UK_armed_forces_Operational_deaths_post_World_War_II.pdf"
   },
   {
     "id": "coalition-nato-killed",
     "category": "NATO & Coalition Troops \u2014 Total Killed",
-    "killed": "3,576",
+    "killed": "3,608",
     "injured": "~30,000",
-    "source": "iCasualties.org / NATO",
-    "tier": 1,
+    "source": "iCasualties (all nationalities, 2001–2021)",
+    "tier": 3,
     "contested": "no",
     "note": "Includes US, UK, Canada (158), France (90), Germany (57), Italy (53), and 45 other nations. Does not include local Afghan security force casualties.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "http://icasualties.org/App/AfghanFatalities"
   },
   {
     "id": "afghan-security-forces",
     "category": "Afghan National Security Forces \u2014 Killed (2001\u20132021)",
-    "killed": "~69,000",
+    "killed": "66,000–69,000",
     "injured": "~100,000+",
-    "source": "Brown Univ. Costs of War Project 2021",
+    "source": "Costs of War Project via AP (Aug 2021)",
     "tier": 3,
     "contested": "yes",
     "note": "Afghan government never released systematic casualty data. Includes ANDSF, Afghan National Police, and National Directorate of Security. Figure based on academic estimates from multiple sources.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.wjla.com/news/nation-world/counting-the-costs-of-americas-20-year-war-in-afghanistan"
   },
   {
     "id": "afghan-civilians-unama",
-    "category": "Afghan Civilians Killed (UNAMA, 2009\u20132024)",
-    "killed": "~47,000",
+    "category": "Afghan Civilians Killed (UNAMA, 2009–2020)",
+    "killed": "35,500+",
     "injured": "~77,000+",
-    "source": "UNAMA Annual Reports 2009\u20132024",
-    "tier": 1,
+    "source": "UNAMA via VOA (2009–2020)",
+    "tier": 3,
     "contested": "partial",
     "note": "UNAMA began systematic tracking in 2009. Pre-2009 civilian casualties are not systematically documented. Total since 2001 estimated at 70,000-100,000+ by Costs of War Project.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.voanews.com/south-central-asia/afghan-civilian-casualties-soared-following-start-peace-talks-un-says"
   },
   {
     "id": "pakistan-military-killed",

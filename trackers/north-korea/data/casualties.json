@@ -2,62 +2,67 @@
   {
     "id": "korean-war-rok-military",
     "category": "Korean War — ROK Military (1950–1953)",
-    "killed": "137,899",
+    "killed": "138,418",
     "injured": "450,742",
-    "source": "Republic of Korea Ministry of National Defense",
+    "source": "ROK defense ministry (2023), via National Archives of Korea",
     "tier": 1,
     "contested": "partial",
     "note": "South Korean government official figures; some historians estimate higher totals including those listed missing in action.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://theme.archives.go.kr/next/625/damageStatistic.do"
   },
   {
     "id": "korean-war-us-un-military",
-    "category": "Korean War — US / UN Military (1950–1953)",
+    "category": "Korean War — US Military (1950–1953)",
     "killed": "36,574",
     "injured": "103,284",
-    "source": "US Department of Defense / DoD Korean War statistics",
+    "source": "ROK Ministry of Patriots and Veterans Affairs",
     "tier": 1,
     "contested": "no",
-    "note": "US figures are well-documented. Other UN Command nations contributed ~17,000 additional dead. Total UN KIA approximately 54,000.",
+    "note": "The other countries of the UN Command lost 4,229 more, 40,803 in all.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.mpva.go.kr/english/contents.do?key=987"
   },
   {
     "id": "korean-war-kpa-military",
     "category": "Korean War — Korean People's Army / DPRK (1950–1953)",
     "killed": "~215,000",
     "injured": "~303,000",
-    "source": "US Department of Defense estimates; various academic studies",
+    "source": "U.S. Defense Dept. estimate, via Korean War Educator",
     "tier": 3,
     "contested": "heavily",
-    "note": "DPRK does not publish casualty figures. Estimates vary widely from 180,000 to 500,000 KPA dead. Includes those killed by UN air campaign.",
+    "note": "US estimate that the page itself calls very doubtful; South Korea’s ministry speaks of more than 500,000. North Korea publishes no figures.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://thekwe.org/topics/casualties/p_casualties_korean_chinese.htm"
   },
   {
     "id": "korean-war-chinese-military",
     "category": "Korean War — Chinese People's Volunteer Army (1950–1953)",
     "killed": "~197,000",
     "injured": "~383,000",
-    "source": "PRC official figures (2010 revised) / RAND Corporation",
-    "tier": 1,
+    "source": "Chinese official count (197,653), via China Daily",
+    "tier": 3,
     "contested": "heavily",
     "note": "PRC officially revised figures upward in 2010. Earlier official figure was 148,000. US estimates ranged 400,000–600,000 killed. Remains politically sensitive in China.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.chinadailyhk.com/article/190924"
   },
   {
     "id": "korean-war-south-civilian",
     "category": "Korean War — South Korean Civilian Casualties",
     "killed": "~373,000",
     "injured": "~229,625",
-    "source": "Republic of Korea Ministry of Health and Social Affairs (1952 survey)",
-    "tier": 2,
+    "source": "ROK Interior Ministry (1955), via National Archives of Korea",
+    "tier": 1,
     "contested": "heavily",
-    "note": "Includes deaths from bombardment, atrocities by both sides, and displacement. Some estimates reach 1–2 million. Figures from 1952 survey are considered underestimates.",
+    "note": "The 1955 survey counts 244,663 killed and 128,936 massacred. Some estimates reach 1–2 million.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://theme.archives.go.kr/next/625/damageStatistic.do"
   },
   {
     "id": "korean-war-north-civilian",

@@ -1,39 +1,29 @@
 [
   {
-    "id": "total-conflict-deaths-2012-2024",
-    "category": "Total Conflict Deaths — Sahel (2012–2024)",
-    "killed": "100,000+",
-    "injured": "Unknown (undercounted)",
-    "source": "Africa Center for Strategic Studies / ACLED cumulative",
-    "tier": 3,
-    "contested": "heavily",
-    "note": "Includes militant Islamist group attacks, inter-communal violence, and security force operations. Africa Center reports 150,000+ deaths from militant groups across the continent; Sahel accounts for the majority.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
-  },
-  {
     "id": "minusma-peacekeepers",
     "category": "MINUSMA Peacekeepers (2013–2023)",
-    "killed": "304",
+    "killed": "311",
     "injured": "~500+",
-    "source": "UN Peacekeeping — official record",
+    "source": "UN Peacekeeping (Dec 31, 2023)",
     "tier": 1,
     "contested": "no",
-    "note": "175 deaths by 'malicious act' (hostile fire, IEDs, ambushes); 129 by accident, illness, or other. This makes MINUSMA the deadliest UN peacekeeping mission in history. Personnel from 56 contributing countries.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "More than half were killed by hostile acts (fire, IEDs, ambushes). This makes MINUSMA the deadliest UN peacekeeping mission in history. Personnel from 56 contributing countries.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://peacekeeping.un.org/sites/default/files/stats_by_mission_appointment_type_3_94_december_2023.pdf"
   },
   {
     "id": "operation-serval-militants",
-    "category": "Militants Killed — Operation Serval (2013)",
-    "killed": "~625",
+    "category": "Militants Killed — Mali Offensive (Jan–Mar 2013)",
+    "killed": "~600",
     "injured": "Unknown",
-    "source": "French Ministry of Defence estimates",
-    "tier": 2,
+    "source": "Malian army, via IOL (Mar 27, 2013)",
+    "tier": 3,
     "contested": "partial",
-    "note": "French military estimate for jihadist fighters killed during Operation Serval (January–July 2013). Includes airstrikes and ground combat. 7 French soldiers were killed in Serval.",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "note": "Estimate of the Malian army for the jihadist fighters killed since January 11, 2013, in the offensive that France joined with Operation Serval. Includes airstrikes and ground combat. 7 French soldiers were killed in Serval.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.iol.co.za/news/africa/hundreds-of-rebels-killed-in-mali-1492878"
   },
   {
     "id": "moura-massacre-2022",
@@ -45,19 +35,21 @@
     "contested": "heavily",
     "note": "UN OHCHR: at least 500 unlawfully executed (min. figure). ~20 women and 7 children killed. 58 women/girls raped. Initial HRW figure ~300. Malian government claims only 203 'terrorists.' The worst single atrocity of the Sahel conflict.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://news.un.org/en/story/2023/05/1136607"
   },
   {
     "id": "sahel-civilians-2023",
     "category": "Civilian Deaths — Sahel Region (2023)",
     "killed": "7,800+",
     "injured": "Unknown",
-    "source": "ACLED — January–August 2023",
-    "tier": 3,
+    "source": "ACLED via TimesLIVE (Jan–Jul 2023)",
+    "tier": 2,
     "contested": "partial",
     "note": "ACLED records 7,800+ civilian deaths in security incidents across the Sahel in the first 8 months of 2023 — a record high. Includes jihadist attacks, inter-communal violence, and security force operations.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.timeslive.co.za/news/africa/2023-08-08-sahel-deaths-are-surging-contradicting-juntas-security-claims/"
   },
   {
     "id": "burkina-faso-deaths-2023",

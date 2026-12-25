@@ -4,63 +4,68 @@
     "label": "Global EV Battery Demand (H1 2026)",
     "value": "608.5 GWh",
     "color": "green",
-    "source": "SNE Research (via battery-tech.net), Aug 2026",
+    "source": "SNE Research, via CnEVPost, Aug 7, 2026",
     "contested": false,
     "delta": "+20% YoY",
     "deltaNote": "Global EV battery installations reached 608.5 GWh in H1 2026, up 20% YoY. CATL led with 242.7 GWh (39.9% share), extending its lead even as Chinese makers as a group face intensifying non-China competition — CATL's global ESS (grid storage) share held at 27.1% in H1 2026 as non-China storage markets overtook China in installed volume for the first time.",
     "trend": "up",
     "lastUpdated": "2026-08-26",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://cnevpost.com/2026/08/07/global-ev-battery-market-share-h1-2026/"
   },
   {
     "id": "battery-pack-price-2025",
     "label": "Avg. Battery Pack Price",
     "value": "$117/kWh",
     "color": "amber",
-    "source": "BloombergNEF Battery Price Survey 2026 (via electrive, Dec 7, 2026)",
+    "source": "BloombergNEF Battery Price Survey, Dec 2026",
     "contested": false,
     "delta": "+5% real vs 2025",
     "deltaDetail": { "value": 5, "direction": "up", "period": "since 2025" },
     "deltaNote": "BNEF's 2026 survey: global volume-weighted average pack price rose 5% in real terms, only the second annual rise since 2010. Stationary storage racks +23% to $89/kWh; EV packs +2% to $104/kWh; LFP packs $88/kWh; China $88, North America $145 (+16%), Europe $130 (-4%). BNEF expects a fall in 2027.",
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
   },
   {
     "id": "china-battery-market-share",
     "label": "CATL Global EV Battery Market Share (H1 2026)",
     "value": "39.9%",
     "color": "blue",
-    "source": "SNE Research (via battery-tech.net), Aug 2026",
+    "source": "SNE Research, via CnEVPost, Aug 7, 2026",
     "contested": false,
     "delta": "Broadly steady vs. 40.2% (Jan–May 2026)",
     "deltaNote": "CATL held 39.9% of the global EV battery market in H1 2026 with 242.7 GWh installed, out of 608.5 GWh installed globally (+20% YoY). CATL separately reported it shipped 125.0 GWh into the grid-storage (ESS) market in H1 2026 (+81% YoY), lifting its ESS share to 27.1% even as non-China ESS markets overtook China in installed volume for the first time.",
     "trend": "stable",
     "lastUpdated": "2026-08-26",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://cnevpost.com/2026/08/07/global-ev-battery-market-share-h1-2026/"
   },
   {
     "id": "lithium-carbonate-price",
     "label": "Lithium Carbonate (China spot, USD equiv.)",
-    "value": "~$19,830/tonne",
+    "value": "~$13,960/tonne",
     "color": "amber",
-    "source": "Benchmark Mineral Intelligence / Carbon Credits, Sep 24, 2026",
+    "source": "Trading Economics, Dec 24, 2026: CNY 93,250 a tonne, converted at ECB reference rates",
     "contested": false,
-    "delta": "Down ~18% from the ~$24,086/tonne Aug 24 spike",
-    "deltaDetail": { "value": -4256, "direction": "down", "period": "since Aug 24" },
-    "deltaNote": "After the Aug 24 single-session spike to ~$24,086/tonne (~¥160,500) on energy-storage demand, lithium carbonate gave back most of the gain, falling ~18% to ~$19,830/tonne by Sep 24, 2026. The retreat tracks fading supply-disruption premium from CATL's Jianxiawo mine (China's largest lithium deposit, idled since an early-August environmental-permit revocation) alongside cooling near-term EV demand growth.",
+    "delta": "Down ~30% since Sep 24",
+    "deltaDetail": {"value":-5870,"direction":"down","period":"since Sep 24"},
+    "deltaNote": "It peaked at about $24,086 a tonne on Aug 24, 2026, when CATL’s Jianxiawo mine lost its permit, and was about $19,830 on Sep 24.",
     "trend": "down",
-    "lastUpdated": "2026-09-26"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://tradingeconomics.com/commodity/lithium"
   },
   {
     "id": "solid-state-energy-density-lab",
     "label": "Best Solid-State Energy Density (production-stage)",
-    "value": "381–500 Wh/kg",
+    "value": "500 Wh/kg",
     "color": "blue",
-    "source": "Ganfeng Lithium small-batch production (May 2026); ProLogium Gen 3.5 mass production, TÜV-verified (Sep 2026)",
+    "source": "Ganfeng Lithium, via CnEVPost, May 21, 2026",
     "contested": true,
     "contestNote": "Ganfeng's 500 Wh/kg cell remains the highest at production stage but only at dozens–hundreds of cells/day. ProLogium began Giga-level mass production of its Gen 3.5 all-solid-state Lithium Ceramic Battery in Taiwan in September 2026 — a lower 381 Wh/kg (903 Wh/L) but the first all-solid-state cell independently verified (TÜV, UL) at true mass-manufacturing scale rather than pilot/small-batch volume. Li Auto separately said (Sep 22, 2026) it targets only small-batch solid-state vehicle integration by 2027–2028, with mature mass production not expected until 2032–2033 — underscoring that scale-up, not peak lab energy density, is now the binding constraint.",
     "trend": "up",
-    "lastUpdated": "2026-09-26"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://cnevpost.com/2026/05/21/ganfeng-starts-small-scale-production-500-wh-kg-solid-state-batteries/"
   },
   {
     "id": "world-largest-grid-battery",

@@ -2,20 +2,17 @@
   {
     "id": "civilian-deaths-aapp",
     "label": "People Killed by Junta (AAPP)",
-    "value": "8,888+",
+    "value": "8,919+",
     "color": "red",
-    "source": "AAPP (Dec 21, 2026)",
+    "source": "AAPP daily briefing (Dec 23, 2026)",
     "contested": true,
     "contestNote": "AAPP documents confirmed deaths; actual toll far higher — ACLED confirmed the total conflict death toll (all actors, all causes) surpassed 100,000 in July 2026. UN OHCHR's Aug 26, 2026 report separately documented 8,075 confirmed civilian deaths (up to 15,731 estimated) since 2021 using its own methodology.",
-    "delta": "+474 since Sep 21, 2026",
+    "delta": "+505 since Sep 21, 2026",
     "deltaNote": "Killing rate accelerating in 2025–2026 as air attacks surge",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
-    "deltaDetail": {
-      "value": 474,
-      "direction": "up",
-      "period": "since Sep 21, 2026"
-    }
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":505,"direction":"up","period":"since Sep 21, 2026"},
+    "sourceUrl": "https://aappb.org/%e2%81%a8%e2%81%a8daily-briefing-in-relation-to-the-military-coup-6/"
   },
   {
     "id": "idps-total",
@@ -32,20 +29,17 @@
   {
     "id": "political-prisoners",
     "label": "Political Prisoners",
-    "value": "22,997",
+    "value": "22,995",
     "color": "red",
-    "source": "AAPP (Dec 21, 2026)",
+    "source": "AAPP daily briefing (Dec 23, 2026)",
     "contested": false,
-    "contestNote": "32,512 total arrested since coup (15,287 confirmed still detained, 7,710 awaiting verification); 2,000+ died in detention",
+    "contestNote": "32,512 total arrested since coup (15,286 confirmed still detained, 7,709 awaiting verification); 2,000+ died in detention",
     "delta": "32,512 total arrested",
     "deltaNote": "Includes deaths in custody from torture and denied healthcare",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
-    "deltaDetail": {
-      "value": 288,
-      "direction": "up",
-      "period": "since Sep 21, 2026"
-    }
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":286,"direction":"up","period":"since Sep 21, 2026"},
+    "sourceUrl": "https://aappb.org/%e2%81%a8%e2%81%a8daily-briefing-in-relation-to-the-military-coup-6/"
   },
   {
     "id": "junta-territory",
@@ -109,6 +103,7 @@
     "delta": "One of the world's worst-funded humanitarian crises",
     "trend": "down",
     "lastUpdated": "2026-07-13",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://myanmar.un.org/en/node/306830"
   }
 ]

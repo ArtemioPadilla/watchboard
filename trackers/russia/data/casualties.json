@@ -1,25 +1,27 @@
 [
   {
     "id": "ukraine-war-russian-mil-casualties",
-    "category": "Russian Military — Ukraine War (Feb 2022–May 2026)",
-    "killed": "~220,000–270,000 KIA (estimated)",
-    "injured": "~600,000–750,000 WIA (estimated)",
-    "source": "US SACEUR Gen. Cavoli; CIA; Ukrainian MoD; Defense Express",
+    "category": "Russian Military — Ukraine War (Feb 2022–Sep 2026)",
+    "killed": "490,000+",
+    "injured": "Unknown",
+    "source": "Meduza / Mediazona estimate as of late Sep 2026",
     "tier": 2,
     "contested": "heavily",
-    "note": "Russia does not release official casualty figures. Western estimates based on satellite imagery, intercepted communications, and Russian obituaries. As of May 2026, Defense Express estimates total KIA+WIA at 850,000–870,000 (Day 1,525+). Ukrainian MoD claims higher figures. Rate of ~1,000 casualties per day continues into 2026. North Korean casualties in Kursk: ~6,000 KIA+WIA (NIS estimate).",
-    "lastUpdated": "2026-05-09T12:00:00.000Z"
+    "note": "Estimate of Meduza and Mediazona from leaked official statistics; the missing are not counted. They have identified more than 300,000 by name. Russia publishes no figures.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://meduza.io/en/news/2026/12/18/journalists-identify-more-than-300-000-russian-soldiers-killed-in-the-war-in-ukraine"
   },
   {
     "id": "ukraine-war-ukrainian-mil-casualties",
-    "category": "Ukrainian Military — Ukraine War (Feb 2022–Apr 2026)",
-    "killed": "~60,000–100,000 KIA (estimated)",
-    "injured": "~200,000–350,000 WIA (estimated)",
-    "source": "CSIS; US intelligence estimates; Ukrainian government partial disclosures",
+    "category": "Ukrainian Military — Ukraine War (Feb 2022–Jun 2026)",
+    "killed": "125,000–150,000",
+    "injured": "525,000–625,000 with the dead and missing",
+    "source": "CSIS estimate, Jul 1, 2026 (via The Irish Times)",
     "tier": 2,
     "contested": "heavily",
-    "note": "Ukraine classifies exact figures as secret. US estimates suggest roughly 2:1 Russian-to-Ukrainian casualty ratio. Ukrainian President Zelensky mentioned ~31,000 KIA in February 2024 as his figure. Figures are heavily contested and rapidly evolving.",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "note": "Ukraine keeps its figures secret. Zelenskyy spoke of 31,000 dead in February 2024.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.irishtimes.com/world/europe/2026/07/01/troop-casualties-in-ukraine-war-top-2-million-study-finds/"
   },
   {
     "id": "ukraine-war-civilian-deaths",
@@ -30,7 +32,8 @@
     "tier": 1,
     "contested": "partial",
     "note": "UN OHCHR figures are minimums based on verified cases; actual deaths believed much higher. Does not include deaths in Russian-occupied areas where access is blocked. As of March 2026, OHCHR had documented 12,643 civilian deaths and 26,849 injuries since Feb 24, 2022.",
-    "lastUpdated": "2026-12-22T00:00:00Z"
+    "lastUpdated": "2026-12-22T00:00:00Z",
+    "sourceUrl": "https://ukraine.ohchr.org/en/In-Ukraine-Civilians-Die-at-Alarming-Rates-Amid-Intensifying-Attacks-UN-Human-Rights-Officials-Say"
   },
   {
     "id": "wwii-soviet-total-losses",
@@ -42,7 +45,8 @@
     "contested": "partial",
     "note": "Includes approximately 11.9 million military deaths, 7.4 million civilians killed by Nazis, and 7 million from famine/disease behind the lines. The scale of Soviet losses — unmatched by any other country — underpins Russia's claim to victimhood and power in the post-WWII order.",
     "lastUpdated": "2026-04-25T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://meduza.io/en/feature/2025/05/09/27-million-lives-lost"
   },
   {
     "id": "afghan-war-soviet-losses",
@@ -54,7 +58,8 @@
     "contested": "evolving",
     "note": "Official Soviet/Russian figures. Some researchers estimate higher due to underreporting. The war is widely seen as contributing to Soviet collapse. ~1 million Afghan civilians and combatants died in the same period.",
     "lastUpdated": "2026-04-25T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://m.jpost.com/international/article-707510"
   },
   {
     "id": "chechen-wars-losses",

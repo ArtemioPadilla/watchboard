@@ -2,62 +2,67 @@
   {
     "id": "civil-war-total-dead",
     "category": "Lebanese Civil War (1975–1990) — Total Dead",
-    "killed": "~100,000–150,000",
+    "killed": "~150,000",
     "injured": "~300,000",
-    "source": "Hanf (1993); World Bank; Lebanese official estimates",
+    "source": "MERIP, Jan 1990",
     "tier": 3,
     "contested": "evolving",
     "note": "Estimates vary widely; includes all factions, civilians and combatants, Lebanese and Palestinians. Some sources cite up to 150,000. No authoritative official Lebanese count was ever completed.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.merip.org/1990/01/primer-lebanons-15-year-war-1975-1990/"
   },
   {
     "id": "civil-war-displaced",
     "category": "Lebanese Civil War — Internally Displaced",
     "killed": "0",
-    "injured": "0",
-    "source": "UNHCR; Traboulsi (2007)",
+    "injured": "~800,000 displaced",
+    "source": "Peace Accords Matrix, Univ. of Notre Dame",
     "tier": 3,
     "contested": "partial",
-    "note": "Approximately 1,000,000 Lebanese internally displaced during the civil war, with hundreds of thousands emigrating permanently. Communities ethnically cleansed from mixed areas. Diaspora estimates 8–15 million Lebanese worldwide.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "Approximately 800,000 Lebanese internally displaced during the civil war, with hundreds of thousands emigrating permanently. Communities ethnically cleansed from mixed areas. Diaspora estimates 8–15 million Lebanese worldwide.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://peaceaccords.nd.edu/implementation/refugees-1991-3"
   },
   {
     "id": "sabra-shatila-1982",
     "category": "Sabra and Shatila Massacre (Sep 16–18, 1982)",
     "killed": "800–3,500",
     "injured": "Hundreds",
-    "source": "Kahan Commission (Israel, 1983); Palestinian Red Crescent; Amnesty International",
-    "tier": 1,
+    "source": "Kahan Commission (Israel, 1983), 700–800; up to 3,500 via EBSCO Research Starters",
+    "tier": 3,
     "contested": "heavily",
     "note": "The Kahan Commission cited 700–800 killed; Palestinian Red Crescent estimated 3,000–3,500. The true total was never definitively established as bodies were buried in mass graves. Victims were Palestinian and Lebanese Shia civilians.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.ebsco.com/research-starters/history/palestinians-are-massacred-west-beirut"
   },
   {
     "id": "us-marine-barracks-1983",
     "category": "US Marine Barracks Bombing, Beirut (Oct 23, 1983)",
     "killed": "299",
     "injured": "128",
-    "source": "US Department of Defense; French Ministry of Defense",
-    "tier": 1,
+    "source": "PBS Frontline",
+    "tier": 2,
     "contested": "no",
     "note": "241 US Marines, sailors, and soldiers killed; 58 French paratroopers killed in simultaneous bombing. Deadliest single-day loss for US Marines since Iwo Jima (1945).",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/wgbh/pages/frontline/tehranbureau/2009/10/the-1983-beirut-bombing-attack.html"
   },
   {
     "id": "qana-massacre-1996",
     "category": "Qana UNIFIL Compound Shelling (Apr 18, 1996)",
     "killed": "106",
     "injured": "116",
-    "source": "UN Secretary-General Report S/1996/337 (1996)",
-    "tier": 1,
+    "source": "The Irish Times (UN report S/1996/337 says about 100)",
+    "tier": 2,
     "contested": "no",
     "note": "Israeli artillery struck UNIFIL compound at Qana during Operation Grapes of Wrath where ~800 civilians had taken refuge. UN investigation found it unlikely that technical or procedural errors were the cause, without ruling them out completely. International condemnation led to ceasefire.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.irishtimes.com/news/grapes-of-wrath-brought-a-bitter-vintage-to-the-children-of-qana-1.143945"
   },
   {
     "id": "second-lebanon-war-2006",
@@ -79,7 +84,7 @@
     "source": "Lebanese Red Cross; WHO; Ministry of Public Health",
     "tier": 1,
     "contested": "evolving",
-    "note": "217 confirmed killed; over 7,000 injured; 300,000 displaced from their homes; 77,000 buildings damaged or destroyed. Some sources cite 220+ as late-stage deaths included. The Lebanese lira collapse and COVID-19 worsened recovery. Investigation obstructed.",
+    "note": "218 confirmed killed; over 7,000 injured; 300,000 displaced from their homes; 77,000 buildings damaged or destroyed. Some sources cite 220+ as late-stage deaths included. The Lebanese lira collapse and COVID-19 worsened recovery. Investigation obstructed.",
     "lastUpdated": "2026-04-25",
     "static": true
   },

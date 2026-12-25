@@ -14,7 +14,8 @@
       "value": 0.9,
       "direction": "up",
       "period": "since advance estimate"
-    }
+    },
+    "sourceUrl": "https://www.bea.gov/data/gdp/gross-domestic-product"
   },
   {
     "id": "us-gdp-q4-2025",
@@ -48,7 +49,7 @@
     "label": "US Unemployment Rate",
     "value": "4.0%",
     "color": "amber",
-    "source": "US Bureau of Labor Statistics (FRED), Nov 2026",
+    "source": "BLS via Fox Business, Nov 2026",
     "contested": false,
     "delta": "-6,000 payrolls in November",
     "deltaNote": "November payrolls fell 6,000 against about 90,000 expected; September and October were revised down by a combined 78,000; average hourly earnings up 3% year over year",
@@ -58,7 +59,8 @@
       "value": -0.1,
       "direction": "down",
       "period": "vs Oct 2026"
-    }
+    },
+    "sourceUrl": "https://foxbusiness.com/economy/us-jobs-report-november-2026"
   },
   {
     "id": "us-core-pce",
@@ -75,7 +77,8 @@
       "value": 0.1,
       "direction": "up",
       "period": "since previous reading"
-    }
+    },
+    "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
   },
   {
     "id": "fed-funds-rate",
@@ -90,7 +93,8 @@
       "value": 0.25,
       "direction": "up",
       "period": "since Dec 10, 2026"
-    }
+    },
+    "sourceUrl": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
   },
   {
     "id": "ecb-deposit-rate",
@@ -105,7 +109,8 @@
       "value": 0.25,
       "direction": "up",
       "period": "since Dec 23, 2026"
-    }
+    },
+    "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
   },
   {
     "id": "us-10y-treasury-yield",
@@ -115,7 +120,8 @@
     "source": "U.S. Department of the Treasury, 2026-12-24",
     "contested": false,
     "delta": "+0.01 pp since Dec 23, +0.13 pp in 30 days, -0.13 pp in 90 days",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
   },
   {
     "id": "us-consumer-confidence",

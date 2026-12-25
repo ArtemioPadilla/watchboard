@@ -7,19 +7,21 @@
     "source": "US Special Envoy / ACLED Modeling / UN",
     "tier": 1,
     "contested": "heavily",
-    "note": "Estimates range from 27,000 (UN verified) to 400,000 (US envoy high estimate). ACLED satellite modeling for Khartoum alone: 61,000+ deaths Apr 2023–Jun 2024. 90% of deaths go unrecorded.",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "note": "Estimates range from more than 40,000 (UN) to 400,000 (US envoy high estimate). ACLED satellite modeling for Khartoum alone: 61,000+ deaths Apr 2023–Jun 2024. 90% of deaths go unrecorded.",
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.aljazeera.com/features/2026/5/8/what-would-prolonged-war-mean-for-sudan"
   },
   {
     "id": "un-documented-deaths",
-    "category": "UN-Documented Violent Deaths",
-    "killed": "27,000+",
+    "category": "Deaths According to the UN",
+    "killed": "40,000+",
     "injured": "33,000+",
-    "source": "UN OCHA / WHO Dec 2024",
-    "tier": 1,
+    "source": "UN figures via AP / NBC News (Dec 2025)",
+    "tier": 2,
     "contested": "yes",
-    "note": "UN direct count; widely acknowledged as severe undercount. Covers only verifiable deaths where data reached UN systems. Most deaths from Sudan's blackout zones never reach official records.",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "note": "Aid groups say it falls far short. Most deaths from Sudan's blackout zones never reach official records.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.nbcnews.com/world/africa/attacks-health-centers-sudan-who-rcna249752"
   },
   {
     "id": "khartoum-state-deaths",
@@ -30,7 +32,8 @@
     "tier": 3,
     "contested": "yes",
     "note": "Satellite imagery and mortality modeling estimated 26,000+ intentional-injury deaths and 61,000+ all-cause deaths in Khartoum, a 50% increase over prewar mortality rate.",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "sourceUrl": "https://www.aljazeera.com/features/2026/5/8/what-would-prolonged-war-mean-for-sudan"
   },
   {
     "id": "el-geneina-massalit-deaths",
@@ -42,7 +45,8 @@
     "contested": "yes",
     "note": "Deaths in El Geneina from April to November 2023. Sudanese Red Crescent counted 2,000 bodies before stopping. UN Security Council report estimated 10,000–15,000 total killed, predominantly Massalit civilians.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/report/2024/05/09/massalit-will-not-come-home/ethnic-cleansing-and-crimes-against-humanity-el"
   },
   {
     "id": "ardamata-massacre-deaths",
@@ -54,7 +58,8 @@
     "contested": "yes",
     "note": "RSF and Janjaweed massacred Massalit, Tama, and Erenga civilians in Ardamata neighborhood; ethnically targeted killings with mass sexual violence. One of the war's worst single-day atrocities.",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/news/2023/11/26/sudan-new-mass-ethnic-killings-pillage-darfur"
   },
   {
     "id": "el-fasher-massacre-oct2025",

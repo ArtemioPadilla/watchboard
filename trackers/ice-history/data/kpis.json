@@ -17,12 +17,13 @@
     "label": "Current Detention Population",
     "value": "65,765",
     "color": "red",
-    "source": "Austin Kocher / Deportation Data Project (data as of Jul 11, 2026; released Jul 24)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
     "delta": "As of July 11, 2026: first figures released since April",
     "deltaNote": "ICE went dark on its congressionally-mandated biweekly detention/deportation reports after its Apr 9, 2026 release (60,311 held); the Jul 24, 2026 release was the first new data in over 3 months, showing 65,765 held as of Jul 11 — up from 60,311 in April but below the Jan 24, 2026 record of 70,766. 70.6% (46,436 of 65,765) have no criminal conviction. GPS/ankle-monitor caseload continued climbing past 35,000. Republicans omitted the biweekly-reporting mandate from FY2026 appropriations language for the first time since 2018; ICE blamed the gap on government shutdowns.",
     "trend": "up",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-17",
+    "sourceUrl": "https://tracreports.org/immigration/quickfacts/detention.html"
   },
   {
     "id": "detainees-no-criminal-record",
@@ -44,32 +45,35 @@
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
     "static": true,
-    "contestNote": "Covers the whole Department of Homeland Security, not ICE alone. ICE reported 368,644 removals in FY2013; its own record until then was 409,849, in FY2012."
+    "contestNote": "Covers the whole Department of Homeland Security, not ICE alone. ICE reported 368,644 removals in FY2013; its own record until then was 409,849, in FY2012.",
+    "sourceUrl": "https://ohss.dhs.gov/topics/immigration/yearbook/2021/table39"
   },
   {
     "id": "fy2025-deaths-custody",
     "label": "Deaths in ICE Custody (FY2025)",
-    "value": "24",
+    "value": "23",
     "color": "red",
-    "source": "ICE.gov / Detention Watch Network",
+    "source": "American Immigration Council, from ICE reports (Oct 2025)",
     "contested": true,
-    "contestNote": "DWN counts 31 for calendar year 2025 — all-time high; ICE uses fiscal year; both are records",
+    "contestNote": "Fiscal year (October 2024 to September 2025). Detention Watch Network counts 31 for calendar year 2025. The record at that time was 2004, with 28 deaths.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.americanimmigrationcouncil.org/blog/trump-deadlier-for-ice-detainees-than-covid-19-pandemic/"
   },
   {
     "id": "ice-annual-budget",
     "label": "ICE FY2024 Budget",
-    "value": "$9.1 billion",
+    "value": "$9.6 billion",
     "color": "amber",
-    "source": "Ballotpedia / Congressional appropriations",
+    "source": "House Appropriations Committee (Democrats), FY2024 bill summary",
     "contested": false,
-    "delta": "+$1.3B",
+    "delta": "+$1.8B",
     "deltaNote": "vs. FY2021 baseline of $7.8B",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://democrats-appropriations.house.gov/sites/evo-subsites/democrats-appropriations.house.gov/files/Homeland%20Security_0.pdf"
   },
   {
     "id": "ice-total-personnel",
@@ -95,7 +99,8 @@
       "period": "since Sep 26"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://www.latintimes.com/ice-expands-local-enforcement-2836-agreements-38-states-texas-mandate-takes-effect-602009"
   },
   {
     "id": "border-zero-release-streak",
@@ -131,7 +136,8 @@
       "direction": "up",
       "period": "since FY2025"
     },
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/11/13/us-reports-record-number-of-deportations-and-arrests-in-2026"
   },
   {
     "id": "private-prison-share",
@@ -174,7 +180,8 @@
     "source": "ICE.gov / Ballotpedia (FY2024)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ice.gov/doclib/eoy/iceAnnualReportFY2024.pdf"
   },
   {
     "id": "fy2021-removals",
@@ -237,7 +244,7 @@
     "contested": true,
     "contestNote": "Senate passed 52-47 on June 5; House passed 214-212 on a near-party-line vote June 9; Trump signed the 'Secure America Act' into law at an Oval Office ceremony June 10, 2026. Final breakdown: ~$38.5B ICE enforcement/detention (incl. $7B for HSI agents), $26B CBP, ~$5B DHS discretionary enforcement, $3.5B border technology. The $1.776B anti-weaponization settlement fund for Trump political allies survived all Democratic amendments. No independent oversight provisions, no minimum medical care standards, no use-of-force accountability despite record FY2026 custody deaths. Combined with $45B+ already in H.R. 1 (Big Beautiful Bill, signed July 4, 2025), total new immigration enforcement funding now exceeds $115B — the largest single immigration enforcement appropriation in U.S. history, locked in through the end of Trump's term. Rand Paul (R-KY) and Sen. Lisa Murkowski (R-AK) were the only Republican holdouts.",
     "delta": "Signed into law June 10, 2026",
-    "deltaNote": "House passed 214-212 (June 9); Trump signed June 10. Total 2025-2026 immigration enforcement allocation now exceeds $115B — roughly 13× ICE's FY2024 base budget of $9.1B annually.",
+    "deltaNote": "House passed 214-212 (June 9); Trump signed June 10. Total 2025-2026 immigration enforcement allocation now exceeds $115B — roughly 12× ICE's FY2024 budget of $9.6B annually.",
     "trend": "up",
     "lastUpdated": "2026-06-10T00:00:00Z",
     "sourceUrl": "https://www.cbsnews.com/news/trump-immigration-funding-bill-ice/"

@@ -10,33 +10,36 @@
     "deltaNote": "Year-over-year from 2021",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://chinapower.csis.org/analysis/2022-adiz-violations-china-dials-up-pressure-on-taiwan/"
   },
   {
     "id": "median-line-days-2024",
-    "label": "Median Line Crossing Days (2024)",
+    "label": "Median Line Crossings Reported (2024)",
     "value": "313",
     "color": "red",
     "source": "Global Taiwan Institute / Taiwan MND",
     "contested": false,
     "contestNote": "PRC rejects concept of median line",
-    "delta": "+42 days",
-    "deltaNote": "vs. 271 days in 2023",
+    "delta": "+42",
+    "deltaNote": "vs. 271 in 2023",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://globaltaiwan.org/wp-content/uploads/2025/03/OR_CCP-Gray-Zone-Tactics-Against-TW.pdf"
   },
   {
     "id": "pla-sorties-2024",
-    "label": "PLA Aircraft Sorties (2024)",
+    "label": "PLA Sorties Across the Median Line (2024)",
     "value": "3,070",
     "color": "red",
-    "source": "Taiwan Ministry of National Defense",
+    "source": "Taiwan MND, via Jamestown Foundation (2024)",
     "contested": true,
-    "contestNote": "PRC does not publish sortie data; Taiwan MND figures unverified by PLA",
+    "contestNote": "All PLA sorties around Taiwan that year were 5,105. PRC does not publish sortie data; Taiwan MND figures unverified by PLA",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://jamestown.org/program/military-implications-of-pla-aircraft-incursions-in-taiwans-airspace-2024/"
   },
   {
     "id": "taiwan-defense-budget-2026",
@@ -66,7 +69,8 @@
       "value": 1.5,
       "direction": "up",
       "period": "since Q2 2026"
-    }
+    },
+    "sourceUrl": "https://www.trendforce.com/presscenter/news/20261210-13349.html"
   },
   {
     "id": "us-arms-sales-total",
@@ -82,27 +86,29 @@
   },
   {
     "id": "pla-warships-joint-sword-2024a",
-    "label": "PLA Warships Deployed (Peak — May 2024)",
-    "value": "46",
+    "label": "PLA Ships Around Taiwan in One Day (Peak, May 2024)",
+    "value": "27",
     "color": "red",
-    "source": "Taiwan MND / Joint Sword-2024A",
+    "source": "Taiwan MND, via CSIS ChinaPower (May 24, 2024)",
     "contested": true,
     "contestNote": "PRC figures differ; Taiwan MND count includes coast guard",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://chinapower.csis.org/china-respond-inauguration-taiwan-william-lai-joint-sword-2024a-military-exercise/"
   },
   {
     "id": "ballistic-missiles-aug2022",
     "label": "Ballistic Missiles Fired (Aug 2022)",
     "value": "11",
     "color": "red",
-    "source": "US DoD / Taiwan MND",
+    "source": "Taiwan MND, via Focus Taiwan (Aug 4, 2022)",
     "contested": false,
     "contestNote": "2× more than 1995-96 Third Taiwan Strait Crisis",
     "trend": "stable",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://focustaiwan.tw/politics/202208040016"
   },
   {
     "id": "taiwan-defense-budget-2027",

@@ -2,19 +2,20 @@
   {
     "id": "nino34-anomaly",
     "label": "Niño 3.4 SST Anomaly",
-    "value": "+3.6°C (wk centered Dec 9)",
+    "value": "+3.6°C (week of Dec 16)",
     "color": "red",
-    "source": "The El Niño Briefing citing NOAA weekly Niño 3.4 (Dec 18, 2026)",
+    "source": "NOAA CPC weekly file (Dec 16, 2026)",
     "contested": false,
     "delta": "+0.3°C vs wk centered Oct 14",
-    "deltaNote": "Highest reading in NOAA's weekly file, which starts in 1981; the previous week read +3.5°C. Index choice matters: relative-index series (e.g. CPC) read lower for the same week.",
+    "deltaNote": "Highest reading in NOAA's weekly file, which starts in 1981; the previous week read the same. Index choice matters: relative-index series (e.g. CPC) read lower for the same week.",
     "trend": "up",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-24",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
       "period": "since Oct 14"
-    }
+    },
+    "sourceUrl": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
   },
   {
     "id": "very-strong-el-nino-probability",
@@ -48,27 +49,30 @@
       "period": "since Oct 8"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
   },
   {
     "id": "peru-anchovy-catch-decline",
     "label": "Peru Anchovy Landings Decline (May 2026 YoY)",
     "value": "-97.6%",
     "color": "red",
-    "source": "Tridge Insights / Peru PRODUCE",
+    "source": "Andina (May 2026)",
     "contested": false,
     "lastUpdated": "2026-08-19T14:43:33.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://andina.pe/ingles/noticia-peru-domestic-cement-consumption-up-797-in-may-2026-fifth-straight-month-of-growth-1081822.aspx"
   },
   {
     "id": "india-monsoon-deficit",
     "label": "India Monsoon Rainfall Deficit (Jun 2026)",
-    "value": "-40%",
+    "value": "-36.5%",
     "color": "amber",
-    "source": "Down To Earth / IMD",
+    "source": "IMD, via Business Standard (Sep 30, 2026)",
     "contested": false,
-    "lastUpdated": "2026-08-17T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.business-standard.com/india-news/india-monsoon-lowest-rainfall-one-decade-el-nino-impact-rains-126093000722_1.html"
   },
   {
     "id": "global-insured-cat-losses-h1",
@@ -83,7 +87,8 @@
       "period": "since earlier $46B estimate"
     },
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.munichre.com/en/company/media-relations/media-information-and-corporate-news/media-information/2026/natural-disaster-figures-first-half-2026.html"
   },
   {
     "id": "hottest-year-odds-2026",
@@ -119,20 +124,21 @@
     "delta": "Most definitive ENSO certainty WMO has ever issued",
     "deltaNote": "WMO Secretary-General Celeste Saulo: event could be 'literally off the charts' if the current trajectory continues, exceeding anything since WMO monitoring began 50 years ago.",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027"
   },
   {
     "id": "india-monsoon-seasonal-deficit",
-    "label": "India Monsoon Rainfall Deficit (Jun-Aug 2026 cumulative)",
-    "value": "-13.8%",
+    "label": "India Monsoon Rainfall Deficit (Jun–Sep 2026)",
+    "value": "-12.6%",
     "color": "amber",
-    "source": "IMD, via Business Standard (Sep 1, 2026)",
+    "source": "IMD, via Business Standard (Sep 30, 2026)",
     "contested": false,
-    "delta": "47% of districts (~350) deficient or very deficient as of Aug 31",
-    "deltaNote": "Distinct from the earlier-reported -40% June-specific shortfall; this is the cumulative June-August seasonal deficit. India also recorded its warmest August since 1901, and IMD forecasts September rainfall will stay below 91% of the long-period average.",
+    "deltaNote": "Close of the season; June alone ended at -36.5%. It was the driest monsoon in more than a decade.",
     "trend": "down",
-    "lastUpdated": "2026-09-04T18:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.business-standard.com/india-news/india-monsoon-lowest-rainfall-one-decade-el-nino-impact-rains-126093000722_1.html"
   },
   {
     "id": "peru-anchovy-job-losses",

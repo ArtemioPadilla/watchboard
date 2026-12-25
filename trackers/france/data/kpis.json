@@ -7,31 +7,34 @@
     "source": "INSEE 2025",
     "contested": false,
     "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.insee.fr/fr/statistiques/8327319"
   },
   {
     "id": "france-gdp-nominal",
     "label": "GDP (Nominal, 2024)",
-    "value": "$3.13 trillion",
+    "value": "$3.18 trillion",
     "color": "green",
-    "source": "IMF World Economic Outlook 2024",
+    "source": "IMF World Economic Outlook",
     "contested": false,
     "delta": "+2.1%",
     "deltaNote": "nominal growth 2023–2024",
-    "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.imf.org/external/datamapper/NGDPD@WEO/FRA"
   },
   {
     "id": "france-public-debt",
     "label": "Public Debt (% GDP, 2024)",
-    "value": "110.6%",
+    "value": "113.2%",
     "color": "red",
-    "source": "Eurostat 2024",
+    "source": "Eurostat, Oct 21, 2025",
     "contested": false,
     "trend": "up",
-    "deltaNote": "2nd highest in EU (after Italy); Maastricht limit is 60%",
-    "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "deltaNote": "Third highest in the EU, after Greece and Italy; the Maastricht limit is 60%",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.ksh.hu/en/first-releases/krm/eurostat_press_release_2025_10_21.pdf"
   },
   {
     "id": "france-macron-approval",
@@ -90,6 +93,7 @@
     "trend": "up",
     "deltaNote": "Highest far-right vote share since WWII; double Macron's Renaissance party (14.6%)",
     "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://touteleurope.eu/vie-politique-des-etats-membres/elections-europeennes-2024-dissolution-de-l-assemblee-nationale-rn-en-tete-ce-qu-il-faut-retenir-des-resultats-en-france/"
   }
 ]

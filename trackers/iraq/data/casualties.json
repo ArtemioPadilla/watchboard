@@ -2,62 +2,67 @@
   {
     "id": "iran-iraq-war-total",
     "category": "Iran-Iraq War (1980–1988)",
-    "killed": "500,000–1,000,000",
+    "killed": "500,000–1,250,000",
     "injured": "1,000,000+",
-    "source": "SIPRI, Stockholm International Peace Research Institute",
+    "source": "Charles Kurzman, University of North Carolina",
     "tier": 3,
     "contested": "heavily",
-    "note": "Both governments suppressed casualty data. Iraqi official figures were ~100,000 killed; Iranian government figures exceeded 500,000. Independent estimates range 500K–1M total deaths on both sides. Approximately 2 million more were wounded or disabled.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "Both governments suppressed casualty data. Iraqi official figures were ~100,000 killed; Iranian government figures exceeded 500,000. Independent estimates range from half a million to 1.25 million deaths on both sides. Approximately 2 million more were wounded or disabled.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://kurzman.unc.edu/death-tolls-of-the-iran-iraq-war"
   },
   {
     "id": "halabja-anfal-1988",
     "category": "Halabja Chemical Attack & Anfal Campaign (1986–1989)",
-    "killed": "100,000–182,000",
+    "killed": "50,000–182,000",
     "injured": "7,000–10,000 at Halabja alone",
-    "source": "Human Rights Watch / Iraqi High Tribunal",
-    "tier": 3,
+    "source": "PBS Frontline/World",
+    "tier": 2,
     "contested": "partial",
-    "note": "Halabja: 3,200–5,000 killed by chemical weapons on March 16-17, 1988. Anfal campaign broader: HRW estimated 100,000 Kurdish civilians killed; some sources cite 182,000. The Iraqi High Tribunal accepted 50,000+ figure. Mass graves at 258+ sites across Kurdistan.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "Halabja: 3,200–5,000 killed by chemical weapons on March 16-17, 1988. Anfal campaign broader: HRW estimated 50,000 to 100,000 Kurdish civilians killed; Kurdish authorities say 182,000. The Iraqi High Tribunal accepted 50,000+ figure. Mass graves at 258+ sites across Kurdistan.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/frontlineworld/stories/iraq501/events_anfal.html"
   },
   {
     "id": "gulf-war-1991-iraqi",
     "category": "Gulf War 1991 — Iraqi Forces",
-    "killed": "20,000–35,000",
+    "killed": "20,000–26,000",
     "injured": "75,000+",
-    "source": "Pentagon After-Action Report / IISS",
-    "tier": 1,
+    "source": "Project on Defense Alternatives, 2003",
+    "tier": 3,
     "contested": "partial",
-    "note": "The US estimated 20,000–35,000 Iraqi military deaths during Desert Storm (Jan-Feb 1991). Iraqi government never released official figures. ~175,000 Iraqi soldiers were taken prisoner. Post-war Shia and Kurdish uprisings (March-April 1991), suppressed by Saddam, killed an estimated 60,000–100,000.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "A 2003 study put Iraqi military deaths during Desert Storm (Jan-Feb 1991) at 20,000 to 26,000. Iraqi government never released official figures. ~175,000 Iraqi soldiers were taken prisoner. Post-war Shia and Kurdish uprisings (March-April 1991), suppressed by Saddam, killed an estimated 60,000–100,000.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://comw.org/pda/0310rm8ap2.html"
   },
   {
     "id": "us-invasion-coalition-2003",
     "category": "US Invasion — Coalition Military (2003–2011)",
-    "killed": "4,747",
+    "killed": "4,803",
     "injured": "33,000+",
-    "source": "US Department of Defense / iCasualties.org",
-    "tier": 1,
+    "source": "Center for American Progress, Iraq War Ledger, 2013",
+    "tier": 3,
     "contested": "no",
-    "note": "US military: 4,431 killed, 31,994 wounded. UK: 179 killed. Other coalition: 137 killed. Total includes combat deaths and non-combat deaths (accidents, illness). Does not include Iraqi Security Forces or contractor deaths.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "US military: 4,484 killed; the rest, 319, were from the UK and other allies. Total includes combat deaths and non-combat deaths (accidents, illness). Does not include Iraqi Security Forces or contractor deaths.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.americanprogress.org/wp-content/uploads/sites/2/2013/03/IraqWarLedger-3.pdf"
   },
   {
     "id": "iraqi-civilian-2003-2011",
     "category": "Iraqi Civilians — US Occupation (2003–2011)",
     "killed": "151,000–600,000+",
     "injured": "Unknown",
-    "source": "Iraq Body Count / The Lancet / PLOS Medicine",
-    "tier": 3,
+    "source": "WHO and Lancet surveys (2003–2006) via NBC News",
+    "tier": 2,
     "contested": "heavily",
     "note": "Iraq Body Count (direct violence only): 103,000–113,000 documented civilian deaths 2003-2011. The Lancet surveys (Burnham et al. 2006): ~655,000 excess deaths attributable to the war. PLOS Medicine 2013: ~461,000 excess deaths. ORB International 2008 poll-based estimate: ~1.03 million. Methodological differences account for the wide range.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/id/wbna22578010"
   },
   {
     "id": "sectarian-civil-war-2006-2008",
@@ -115,7 +120,7 @@
     "source": "ACLED / UNAMI / Iraqi Security Forces",
     "tier": 2,
     "contested": "partial",
-    "note": "After territorial defeat (December 2017), ISIS continued as an insurgency with ~500 attacks/year in Iraq. Predominantly targeting Iraqi Security Forces and civilians in Anbar, Diyala, Salah al-Din, and Kirkuk provinces. UN reported 3,000+ killed 2018-2024 in ISIS insurgent attacks. Some attacks attributed to ISIS by Iraqi forces are contested.",
+    "note": "After territorial defeat (December 2017), ISIS continued as an insurgency. Predominantly targeting Iraqi Security Forces and civilians in Anbar, Diyala, Salah al-Din, and Kirkuk provinces. UN reported 3,000+ killed 2018-2024 in ISIS insurgent attacks. Some attacks attributed to ISIS by Iraqi forces are contested.",
     "lastUpdated": "2026-04-25",
     "static": true
   }

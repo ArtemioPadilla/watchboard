@@ -9,55 +9,60 @@
     "deltaNote": "Post-withdrawal, no new combat deaths",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.voanews.com/south-central-asia/cost-americas-longest-war-thousands-lives-trillions-dollars"
   },
   {
     "id": "coalition-troops-killed",
     "label": "Coalition Troops Killed",
-    "value": "3,576",
+    "value": "3,608",
     "color": "red",
-    "source": "iCasualties.org / DoD",
+    "source": "iCasualties (all nationalities, 2001–2021)",
     "contested": false,
     "delta": "20+ years",
     "deltaNote": "Includes US, UK, Canada, NATO partners",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "http://icasualties.org/App/AfghanFatalities"
   },
   {
     "id": "afghan-civilian-casualties",
-    "label": "Afghan Civilians Killed (2009–2024)",
-    "value": "~47,000",
+    "label": "Afghan Civilians Killed (2009–2020)",
+    "value": "35,500+",
     "color": "red",
-    "source": "UNAMA",
+    "source": "UNAMA via VOA (2009–2020)",
     "contested": true,
     "contestNote": "Pre-2009 figures not systematically tracked; total since 2001 may exceed 70,000",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.voanews.com/south-central-asia/afghan-civilian-casualties-soared-following-start-peace-talks-un-says"
   },
   {
     "id": "afghan-security-forces-killed",
     "label": "Afghan Security Forces Killed (2001–2021)",
-    "value": "~69,000",
+    "value": "66,000–69,000",
     "color": "red",
-    "source": "Brown Univ. Costs of War Project",
+    "source": "Costs of War Project via AP (Aug 2021)",
     "contested": true,
     "contestNote": "Afghan govt never released official totals; figure includes ANDSF, police",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.wjla.com/news/nation-world/counting-the-costs-of-americas-20-year-war-in-afghanistan"
   },
   {
     "id": "us-war-cost",
     "label": "Total US War Expenditure",
     "value": "$2.3 trillion",
     "color": "amber",
-    "source": "Brown University Costs of War Project (2001–2022 estimate, $2.313T)",
+    "source": "Fox Business, citing Brown University Costs of War (Sep 2021; $2.313T)",
     "contested": true,
     "contestNote": "Includes direct war costs, reconstruction, long-term veteran care; estimates vary from $1T to $2.3T+",
     "trend": "up",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://foxbusiness.com/economy/war-in-afghanistan-cost"
   },
   {
     "id": "afghan-humanitarian-need",
@@ -69,7 +74,8 @@
     "delta": "~45% of population in 2026; OCHA's 2027 plan (Dec 14, 2026) projects 16.3M in need, 7.5M severely (+30%), on a narrower needs assessment",
     "deltaDetail": { "value": -1.8, "direction": "down", "period": "since 2024 (23.7M)" },
     "trend": "down",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://humanitarianaction.info/plan/1502/document/humanitarian-needs-and-response-plan-afghanistan-2026/article/glance-23"
   },
   {
     "id": "afghan-refugees-displaced",
@@ -81,18 +87,6 @@
     "delta": "147,000+ forcibly deported from Pakistan in 2026; 280,000+ from Pakistan and Iran combined in April alone; 2,200+ deported in a single day Apr 26; world's largest displacement crisis",
     "trend": "down",
     "lastUpdated": "2026-04-26T14:18:44.000Z"
-  },
-  {
-    "id": "isis-k-attacks",
-    "label": "ISIS-K Attacks (2021–2024)",
-    "value": "1,800+",
-    "color": "red",
-    "source": "ACLED",
-    "contested": false,
-    "delta": "Post-Taliban-takeover period",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
   },
   {
     "id": "ttp-attacks-pakistan",
@@ -128,7 +122,8 @@
     "delta": "Since Mar 2022 secondary ban; UNICEF cites 2.6M+ (Aug 14, 2026)",
     "deltaDetail": { "value": 1.3, "direction": "up", "period": "since UNESCO 2024 (~1.1M)" },
     "trend": "up",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/11/unesco-says-2-4-million-afghan-girls-denied-access-to-further-education"
   },
   {
     "id": "war-duration",

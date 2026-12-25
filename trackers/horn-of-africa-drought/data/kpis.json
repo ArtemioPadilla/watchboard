@@ -2,12 +2,12 @@
   {
     "id": "regional-need",
     "label": "People needing food assistance (Somalia, Ethiopia, Kenya)",
-    "value": "20–25.9M",
+    "value": "20–25 million",
     "color": "red",
-    "source": "FEWS NET / Oxfam",
+    "source": "FEWS NET, Dec 2025",
     "contested": true,
-    "lastUpdated": "2026-10-15T12:00:00.000Z",
-    "contestNote": "Range differs by agency and definition"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://fews.net/east-africa/alert/december-2025-0"
   },
   {
     "id": "somalia-ipc3",
@@ -21,7 +21,8 @@
     "delta": "Baidoa famine risk lifted Nov 25; 5.3M projected Crisis+ (from 5.4M)",
     "deltaNote": "FSNAU revised the Sep 23 projection: slightly fewer people in Crisis+ and the Baidoa famine-risk finding withdrawn.",
     "trend": "down",
-    "contestNote": "UPDATED Nov 25, 2026 (FSNAU/IPC): 5.3 million people (27% of the analysed population) are projected in IPC Phase 3 or above for Oct-Dec 2026, down from 5.4M; about 1.5 million (7%) in Phase 4, none in Phase 5. Baidoa IDPs no longer face a risk of famine because the El Nino flooding worst case has not materialised, though they remain in Phase 4."
+    "contestNote": "UPDATED Nov 25, 2026 (FSNAU/IPC): 5.3 million people (27% of the analysed population) are projected in IPC Phase 3 or above for Oct-Dec 2026, down from 5.4M; about 1.5 million (7%) in Phase 4, none in Phase 5. Baidoa IDPs no longer face a risk of famine because the El Nino flooding worst case has not materialised, though they remain in Phase 4.",
+    "sourceUrl": "https://fsnau.org/in-focus/nearly-46-million-people-somalia-will-likely-experience-high-levels-acute-food-insecurity"
   },
   {
     "id": "somalia-ipc4",
@@ -30,21 +31,18 @@
     "color": "red",
     "source": "FSNAU / IPC update, 25 Nov 2026",
     "contested": false,
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://fsnau.org/in-focus/nearly-46-million-people-somalia-will-likely-experience-high-levels-acute-food-insecurity"
   },
   {
     "id": "somalia-displaced-2026",
-    "label": "Displaced in Somalia in 2026 (as of Aug)",
-    "value": "700K+",
+    "label": "Displaced in Somalia in 2026 (Jan–Sep)",
+    "value": "804,000",
     "color": "amber",
-    "source": "NRC press release, 27 Aug 2026 (500K+ by drought)",
+    "source": "UNHCR PSMN, Jan–Sep 2026",
     "contested": false,
-    "lastUpdated": "2026-12-19",
-    "deltaDetail": {
-      "value": 200000,
-      "direction": "up",
-      "period": "since Apr 2026"
-    }
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.ecoi.net/en/file/local/2146263/Somalia%20Population%20Movement%20Landscape.pdf"
   },
   {
     "id": "somalia-plan-ask",
@@ -53,22 +51,20 @@
     "color": "blue",
     "source": "OCHA",
     "contested": false,
-    "lastUpdated": "2026-10-15T12:00:00.000Z"
+    "lastUpdated": "2026-10-15T12:00:00.000Z",
+    "sourceUrl": "https://www.unocha.org/publications/report/somalia/somalia-2026-humanitarian-needs-and-response-planhnrp-glance"
   },
   {
     "id": "somalia-plan-funded",
-    "label": "Somalia plan funded (Aug 2026)",
-    "value": "~30%",
+    "label": "Somalia plan funded (Dec 2026)",
+    "value": "36%",
     "color": "red",
-    "source": "NRC press release, 27 Aug 2026",
+    "source": "OCHA briefing via fundsforNGOs, Dec 10, 2026",
     "contested": true,
-    "lastUpdated": "2026-12-19",
-    "contestNote": "10.9% (5 Mar), 12.2% (6 Apr), ~15% (May), ~30% (Aug)",
-    "deltaDetail": {
-      "value": 15,
-      "direction": "up",
-      "period": "since May 2026 (pct points)"
-    }
+    "lastUpdated": "2026-12-24",
+    "contestNote": "10.9% (5 Mar), 12.2% (6 Apr), ~15% (May), ~30% (Aug), 36% (Dec)",
+    "deltaDetail": {"value":6,"direction":"up","period":"since Aug 2026 (pct points)"},
+    "sourceUrl": "https://news.fundsforngos.org/2026/12/10/somalia-2027-humanitarian-appeal-1-point-4-billion-un-warns-funding-drop/"
   },
   {
     "id": "kenya-food-insecure",
@@ -77,15 +73,17 @@
     "color": "amber",
     "source": "Kenya NDMA",
     "contested": false,
-    "lastUpdated": "2026-10-15T12:00:00.000Z"
+    "lastUpdated": "2026-10-15T12:00:00.000Z",
+    "sourceUrl": "https://ndma.go.ke/drought-situation-update-2/"
   },
   {
     "id": "children-malnutrition",
     "label": "Somali Children Needing Malnutrition Treatment",
     "value": "1.92M",
     "color": "red",
-    "source": "FSNAU / IPC update, 25 Nov 2026",
+    "source": "UN News / IPC, Nov 2026",
     "contested": false,
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-16",
+    "sourceUrl": "https://news.un.org/en/story/2026/11/1168874"
   }
 ]

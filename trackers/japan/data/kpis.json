@@ -88,13 +88,14 @@
     "label": "Trade Balance (2024)",
     "value": "-¥5.5T",
     "color": "red",
-    "source": "Ministry of Finance Japan, 2024",
+    "source": "Nippon.com, Apr 2025",
     "contested": false,
     "delta": "Deficit",
     "deltaNote": "Historic shift from surplus nation; energy imports and weak yen key drivers",
     "trend": "down",
     "lastUpdated": "2026-04-26T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nippon.com/en/japan-data/h02370/"
   },
   {
     "id": "boj-policy-rate",
@@ -122,6 +123,7 @@
       "period": "vs Nov 26, 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=JPY"
   }
 ]

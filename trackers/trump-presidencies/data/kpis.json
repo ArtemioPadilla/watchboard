@@ -10,7 +10,8 @@
     "delta": "New pledge, unfunded",
     "trend": "up",
     "lastUpdated": "2026-09-10T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/politics/trump-promised-5000-checks-if-republicans-win-the-midterms-how-would-that-work"
   },
   {
     "id": "china-tariff-rate",
@@ -38,16 +39,17 @@
   },
   {
     "id": "border-crossings-2025",
-    "label": "SW Border Encounters (2025)",
-    "value": "~8,300/mo",
+    "label": "SW Border Patrol Apprehensions (2025)",
+    "value": "8,386 in September",
     "color": "green",
-    "source": "US Customs and Border Protection",
+    "source": "CBP via House Homeland Security Committee, Sep 2025",
     "contested": false,
-    "delta": "-95%",
+    "delta": "-97%",
     "deltaNote": "Compared to Dec 2023 peak of ~302,000/month; 605,000+ deported, 1.9M self-deported since Jan 2025",
     "trend": "down",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://homeland.house.gov/wp-content/uploads/2025/11/Sep-25-Border-Brief.pdf"
   },
   {
     "id": "jan6-pardons",
@@ -96,7 +98,8 @@
       "value": 0.07,
       "direction": "up",
       "period": "vs Nov 24, 2026"
-    }
+    },
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
   {
     "id": "doge-savings-claimed",

@@ -2,15 +2,15 @@
   {
     "id": "iraq-population",
     "label": "Population (2024)",
-    "value": "42.5 million",
+    "value": "46.1 million",
     "color": "blue",
-    "source": "World Bank / UN Population Division 2024",
+    "source": "Iraq 2024 census via NBC News, Feb 24, 2025",
     "contested": false,
-    "delta": "+600,000/yr",
-    "deltaNote": "Growth rate ~1.5% annually; one of the world's youngest populations with median age ~22",
+    "deltaNote": "Census of November 2024, the first complete one in almost 40 years.",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/news/world/46-million-people-counted-iraq-first-census-nearly-40-years-rcna193577"
   },
   {
     "id": "oil-production",
@@ -64,27 +64,15 @@
   {
     "id": "years-of-civilization",
     "label": "Years of Continuous Civilization",
-    "value": "~5,500 years",
+    "value": "~5,200 years",
     "color": "amber",
-    "source": "Archaeological consensus; Uruk period ~3500 BCE",
+    "source": "The Metropolitan Museum of Art (metmuseum.org), Uruk",
     "contested": false,
-    "delta": "Since ~3500 BCE",
+    "delta": "Since ~3200 BCE",
     "deltaNote": "The world's oldest continuous urban civilization; includes the invention of writing, the wheel, and the first empires and law codes",
-    "lastUpdated": "2026-04-25",
-    "static": true
-  },
-  {
-    "id": "isis-attacks-2024",
-    "label": "ISIS Attacks in Iraq (2024)",
-    "value": "~500 incidents",
-    "color": "red",
-    "source": "ACLED / UNAMI Threat Assessment 2024",
-    "contested": true,
-    "contestNote": "ISIS claimed responsibility for ~200 attacks; remainder attributed to ISIS by Iraqi security forces. ISIS defeated territorially (2017) but maintains active insurgency primarily in Anbar, Diyala, Kirkuk, and Salah al-Din provinces",
-    "delta": "-15% vs 2023",
-    "trend": "down",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.metmuseum.org/essays/uruk-the-first-city"
   },
   {
     "id": "oil-export-revenue",

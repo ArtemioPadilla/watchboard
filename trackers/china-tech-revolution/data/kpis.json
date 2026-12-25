@@ -16,34 +16,37 @@
     "label": "Huawei Revenue (2025)",
     "value": "$127.6B",
     "color": "amber",
-    "source": "Huawei 2025 Annual Report / CNBC",
+    "source": "IEEE ComSoc Technology Blog, citing Huawei 2025 annual report (CNY 880.9B)",
     "contested": false,
     "delta": "+2.2% YoY (sharp slowdown from +22.4% in 2024)",
     "trend": "up",
     "lastUpdated": "2026-04-06T14:15:22Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://techblog.comsoc.org/2026/04/01/huawei-fy2025-2-2-yoy-revenue-increase-strategic-pivot-to-ai-automotive/"
   },
   {
     "id": "china-chip-imports-2023",
     "label": "China Semiconductor Imports (2023)",
     "value": "$349.4B",
     "color": "amber",
-    "source": "China Customs / SCMP",
+    "source": "China Customs via TrendForce, Jan 2024",
     "contested": false,
     "delta": "-15.4% vs 2022",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.trendforce.com/news/2024/01/16/news-chinas-ics-imports-decrease-in-2023-chinese-manufacturers-focus-on-mature-processes/"
   },
   {
     "id": "deepseek-training-cost",
     "label": "DeepSeek V3 Training Cost",
     "value": "~$5.6M",
     "color": "green",
-    "source": "DeepSeek Technical Report; SCMP",
+    "source": "DeepSeek-V3 Technical Report, Dec 2024",
     "contested": true,
     "contestNote": "Total infra spend may exceed $500M; $5.6M covers only GPU compute for final training run",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://arxiv.org/pdf/2412.19437"
   },
   {
     "id": "china-ai-private-investment",
@@ -55,7 +58,8 @@
     "delta": "vs $109.1B US",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://hai.stanford.edu/ai-index/2025-ai-index-report"
   },
   {
     "id": "china-ai-patents-share",
@@ -81,19 +85,21 @@
       "period": "since 2024 (2.69%)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.stats.gov.cn/english/PressRelease/202610/t20261019_1965621.html"
   },
   {
     "id": "smic-revenue-2024",
-    "label": "SMIC Revenue (2025 / Q1 2026)",
-    "value": "$9.33B (2025); Q1 2026: $2.51B",
+    "label": "SMIC Revenue (2025)",
+    "value": "$9.33B",
     "color": "blue",
-    "source": "SMIC 2025 Annual Results / TrendForce (May 15, 2026)",
+    "source": "TrendForce, Feb 11, 2026 (full year 2025)",
     "contested": false,
-    "delta": "+20.9% YoY (2025); Q1 2026 net profit $197.4M (missed consensus $223.6M); Q2 guidance $2.86–2.91B (+14–16% QoQ) driven by AI orders; smartphone revenue share lowest since 2021; 7nm target 50K wafers/month by June 2026",
+    "delta": "+16.2% vs. 2024",
     "trend": "up",
-    "lastUpdated": "2026-05-16T14:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.trendforce.com/news/2026/02/11/news-smic-posts-record-9-3b-in-2025-sales-7nm-yields-reportedly-weigh-on-margins/"
   },
   {
     "id": "smic-q2-2026-revenue",

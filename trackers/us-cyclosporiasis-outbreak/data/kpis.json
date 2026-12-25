@@ -14,7 +14,8 @@
     },
     "deltaNote": "CDC's Dec 11 refresh (as of Dec 8): 21,642 lab-confirmed cases, up from 20,996 on Oct 23",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-unattributed-cases",
@@ -63,7 +64,7 @@
     "label": "Multistate Outbreak Cases (Taylor Farms Lettuce)",
     "value": "12,883",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": true,
     "contestNote": "Michigan's own state dashboard separately reported 14,277 cumulative cases as of Aug 20 using a broader counting methodology. CDC and FDA declared this specific multistate outbreak over Sept 11, 2026, though the season-wide surveillance total (separate KPI) continues.",
     "delta": "+1,425",
@@ -74,14 +75,15 @@
     },
     "deltaNote": "since Aug 27 (11,458); outbreak declared over Sept 11 at 21 states, final count 12,883",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-hospitalizations",
     "label": "Hospitalizations (Multistate Outbreak) — Outbreak Closed",
     "value": "570",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+75",
     "deltaDetail": {
@@ -91,7 +93,8 @@
     },
     "deltaNote": "since Aug 27 (495); final figure as outbreak declared over Sept 11",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-deaths",
@@ -102,14 +105,15 @@
     "contested": false,
     "deltaNote": "unchanged since first reported Aug 3",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.michigan.gov/mdhhs/keep-mi-healthy/infectious-diseases/infectious-disease-outbreaks/"
   },
   {
     "id": "kpi-states-affected-outbreak",
     "label": "States in Multistate Outbreak — Final",
     "value": "21",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+1",
     "deltaDetail": {
@@ -120,7 +124,8 @@
     "deltaNote": "up from 20 states since Aug 27; final count as outbreak declared over Sept 11",
     "trend": "stable",
     "lastUpdated": "2026-12-19",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-states-surveillance-wide",
@@ -132,7 +137,8 @@
     "delta": "+1",
     "deltaNote": "from 48 states as of Aug 25; now 49 states plus DC",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-recall-distribution-states",

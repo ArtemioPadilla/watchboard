@@ -2,62 +2,67 @@
   {
     "id": "korean-war-rok-military",
     "category": "ROK Armed Forces — Korean War (1950-1953)",
-    "killed": "~137,899",
+    "killed": "138,418",
     "injured": "~450,742",
-    "source": "ROK Ministry of National Defense / Korean War Encyclopedia",
+    "source": "ROK defense ministry (2023), via National Archives of Korea",
     "tier": 1,
     "contested": "no",
     "note": "Official South Korean military statistics. Figures include the full conflict period June 25, 1950 – July 27, 1953 armistice.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://theme.archives.go.kr/next/625/damageStatistic.do"
   },
   {
     "id": "korean-war-us-forces",
     "category": "US Forces — Korean War (1950-1953)",
     "killed": "36,574",
     "injured": "103,284",
-    "source": "US Department of Defense / Defense Manpower Data Center",
+    "source": "ROK Ministry of Patriots and Veterans Affairs",
     "tier": 1,
     "contested": "no",
     "note": "Official US government figures including 7,883 missing in action. US forces constituted the largest UN contributor.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.mpva.go.kr/english/contents.do?key=987"
   },
   {
     "id": "korean-war-un-forces",
     "category": "UN Forces (non-US) — Korean War",
-    "killed": "~3,730",
+    "killed": "4,229",
     "injured": "~11,797",
-    "source": "UN Command Military Armistice Commission records",
+    "source": "ROK Ministry of Patriots and Veterans Affairs",
     "tier": 1,
     "contested": "partial",
-    "note": "16 nations contributed combat forces. UK (1,078), Australia (340), Canada (516), Turkey (741) among largest contributors.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "Dead of the UN Command without the United States: 40,803 in all, 36,574 of them American. The UK lost 1,106 and Turkey 900.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.mpva.go.kr/english/contents.do?key=987"
   },
   {
     "id": "korean-war-kpa-military",
     "category": "North Korean People's Army (KPA) — Korean War",
     "killed": "~215,000",
     "injured": "~303,000",
-    "source": "Korean War Encyclopedia / US Army Center of Military History",
-    "tier": 2,
+    "source": "U.S. Defense Dept. estimate, via Korean War Educator",
+    "tier": 3,
     "contested": "evolving",
-    "note": "Estimates vary significantly. Some sources cite 215,000-400,000 killed. Exact figures unavailable as North Korea has not published records.",
+    "note": "US estimate that the page itself calls very doubtful; South Korea’s ministry speaks of more than 500,000.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://thekwe.org/topics/casualties/p_casualties_korean_chinese.htm"
   },
   {
     "id": "korean-war-chinese-forces",
     "category": "Chinese People's Volunteer Army (CPV) — Korean War",
-    "killed": "~180,000–400,000",
+    "killed": "197,653",
     "injured": "~250,000–500,000",
-    "source": "PLA Military History / Chinese Ministry of Civil Affairs",
-    "tier": 2,
+    "source": "Chinese official count, via China Daily (Sep 2020)",
+    "tier": 3,
     "contested": "heavily",
-    "note": "Chinese official figure: 183,108 killed. Other estimates range from 400,000 to 900,000 total casualties. China classified full records for decades.",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "note": "China’s official count is 197,653 killed; it used to be 183,108. Other estimates range from 400,000 to 900,000 total casualties. China classified full records for decades.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.chinadailyhk.com/article/190924"
   },
   {
     "id": "korean-war-south-civilian",

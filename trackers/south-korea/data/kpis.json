@@ -1,19 +1,5 @@
 [
   {
-    "id": "korean-war-deaths",
-    "label": "Korean War Total Casualties",
-    "value": "3.5M+",
-    "color": "red",
-    "source": "US Dept of Defense, ROK Defense Ministry",
-    "contested": true,
-    "contestNote": "Figures include military + civilian dead on all sides; North Korean/Chinese civilian deaths are heavily contested estimates",
-    "delta": "All sides",
-    "deltaNote": "KPA: ~215K military; ROK: ~138K military; US: 36,574; China: 180-400K; civilian: 2M+",
-    "trend": "stable",
-    "lastUpdated": "2026-04-25",
-    "static": true
-  },
-  {
     "id": "peninsula-division-years",
     "label": "Years Since Korea's Division",
     "value": "81",
@@ -49,20 +35,20 @@
     "deltaNote": "Tests: Oct 2006, May 2009, Feb 2013, Jan 2016, Sep 2016 (2), Sep 2017. Last test was a claimed thermonuclear device.",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.ctbto.org/our-work/dprk-nuclear-tests"
   },
   {
     "id": "kpop-global-revenue",
-    "label": "K-pop Global Revenue (2023)",
-    "value": "$12.3B",
+    "label": "K-pop Overseas Sales (2023)",
+    "value": "$893M",
     "color": "blue",
-    "source": "Korea Creative Content Agency (KOCCA) 2024",
+    "source": "KCTI, via The Korea Herald (2023 overseas sales)",
     "contested": false,
-    "delta": "+850% since 2010",
-    "deltaNote": "Includes music, concert tours, merchandise, licensing, and related content industries",
-    "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "deltaNote": "Music, concerts and merchandise sold abroad: ₩1.24 trillion.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.koreaherald.com/article/3439905"
   },
   {
     "id": "rok-active-military",
@@ -81,12 +67,13 @@
     "label": "Years of Korean Civilization",
     "value": "4,359 years",
     "color": "blue",
-    "source": "Korean National Foundation Day tradition (2333 BCE founding of Gojoseon)",
+    "source": "Korea.net (Gojoseon, 2333 BCE)",
     "contested": true,
     "contestNote": "2333 BCE founding date is legendary; archaeological evidence supports proto-state from ~4th century BCE",
     "delta": "Since 2333 BCE",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.korea.net/NewsFocus/Society/view?articleId=175850"
   },
   {
     "id": "un-security-council-dprk",
@@ -105,13 +92,14 @@
     "label": "Yoon Suk Yeol Criminal Sentences",
     "value": "Life + 7 yrs",
     "color": "red",
-    "source": "Seoul Central District Court (Feb 2026); Seoul High Court (Apr 2026)",
+    "source": "NPR (Apr 29, 2026)",
     "contested": false,
-    "delta": "Supreme Court appeal pending",
+    "delta": "The 7 years are final since Jul 9, 2026",
     "deltaNote": "Life sentence for insurrection (February 2026) plus 7 additional years for obstruction-of-justice on appeal (April 29, 2026); first ROK president to be criminally convicted",
     "trend": "stable",
     "lastUpdated": "2026-05-09",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.npr.org/2026/04/29/g-s1-119165/south-korean-court-sentences-ex-president-yoon"
   },
   {
     "id": "lee-jae-myung-approval",

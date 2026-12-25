@@ -25,16 +25,17 @@
   },
   {
     "id": "homicide_rate_2024",
-    "label": "Homicide Rate (per 100k, 2024–2026)",
-    "value": "7.8",
+    "label": "Homicide Rate (per 100k, 2025)",
+    "value": "8.7",
     "color": "amber",
-    "source": "Secretaría de Seguridad Ciudadana CDMX / SSC + FGJ-CDMX 2024–2026",
+    "source": "CDMX government via Publimetro, 2025 full year",
     "contested": true,
     "contestNote": "CDMX rate is among Mexico's lowest — well below national average of ~22/100k. Critics argue femicides are systematically undercounted as homicides. Extortion complaints, by contrast, rose 21% in Jan–May 2026 (727 cases vs. 599 in 2025), showing lethal and non-lethal crime trends diverging. An ongoing Unión Tepito vs. Anti-Unión turf war in the Centro Histórico has produced 24 deaths in 2026 as of mid-August, including a 17-year-old killed Aug 10 in the Morelos/Tepito neighborhood — despite SSC reporting 55 alleged members of both factions detained in July–early August, plus 8 more (6 identified as Unión Tepito) detained in two Cuauhtémoc raids on Aug 24. Critics argue official aggregate statistics understate this street-level, zone-specific violence even as INEGI/SSC reported city-wide homicides down 16.4% (817 in 2025 vs. 978 in 2024).",
     "delta": "-57% daily homicides in June 2026 vs June 2018",
     "deltaNote": "Brugada (Jul 13, 2026): June 2026 — the World Cup opening month — closed with 1.8 daily intentional homicides, down 57% from 4.2/day in June 2018 and the lowest monthly figure in 15 years. Intentional homicides down 31% since the start of her administration; high-impact crime in H1 2026 down 64% vs. H1 2019 and 8% vs. H1 2025. SSC (Aug 3, 2026) cited INEGI data showing a 16.4% year-over-year homicide reduction (817 in 2025 vs. 978 in 2024). SSC's July 2026 strategy report (presented Aug 10) cited 464 homicide arrest warrants executed Jan–Jul 2026, up 27.8% vs. the same period in 2024 and 203% above 2019 levels, plus 217 total arrest warrants executed in 2026 (of 373 since 2024). Brugada announced Sept 9, 2026 that August 2026 was CDMX's lowest-homicide August in 29 years, alongside the launch of the 'Código 1' proximity-policing strategy (2,044 patrols, 8,176 officers across 1,022 cuadrantes) and a camera network expansion to 120,000 units — even as the Unión Tepito vs. Anti-Unión turf war has now killed at least 11 people since early August 2026, including two women (Odette Rosas, 18, and Abigail Herrera, 19) shot dead leaving Independence Day celebrations in Tepito on Sept 16 after being accused of 'betraying' the Anti-Unión faction. SSC detained three alleged Anti-Unión members on Sept 17, seizing two firearms and roughly 300 doses of narcotics. Brugada (Dec 8, 2026): November 2026 averaged 1.93 intentional homicides per day, the lowest November in 14 years.",
     "trend": "down",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.publimetro.com.mx/noticias/2026/01/16/clara-brugada-presenta-informe-de-seguridad-2025-reporta-el-nivel-mas-bajo-de-delitos-desde-2012/"
   },
   {
     "id": "metro_daily_ridership",
@@ -61,20 +62,17 @@
   {
     "id": "cutzamala_reservoir_level",
     "label": "Cutzamala Reservoir Level",
-    "value": "97.1%",
+    "value": "96.8%",
     "color": "green",
-    "source": "N+ / CONAGUA, corrected report Dec 11, 2026",
+    "source": "N+ / Conagua, Dec 22, 2026",
     "contested": false,
-    "contestNote": "Conagua corrected a data-entry error (Valle de Bravo shown at 61.14% instead of 99.14%) that had made the system appear to fall ~20 points; the three dams held about 759.8 million m³ (>97%), after 97.5% on Dec 1.",
-    "delta": "Best level in 8 years (97.5% Dec 1)",
+    "contestNote": "Conagua corrected a data-entry error (Valle de Bravo shown at 61.14% instead of 99.14%) that had made the system appear to fall ~20 points; the three dams held about 97.1% on Dec 11, after 97.5% on Dec 1.",
+    "delta": "Best level in 8 years",
     "deltaNote": "Brugada administration declared no water shortages expected in 2026 based on current storage levels",
     "trend": "down",
-    "lastUpdated": "2026-12-18",
-    "deltaDetail": {
-      "value": -0.35,
-      "direction": "down",
-      "period": "since Dec 1"
-    }
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":-0.3,"direction":"down","period":"since Dec 11"},
+    "sourceUrl": "https://www.nmas.com.mx/medio-ambiente/como-cierra-nivel-sistema-cutzamala-2026-presas-tienen-mas-agua-que-ano-pasado/"
   },
   {
     "id": "budget_2025",
@@ -87,7 +85,8 @@
     "deltaNote": "Includes MXN 23B for Metro modernization — largest Metro investment in history",
     "trend": "up",
     "lastUpdated": "2026-04-25T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.razon.com.mx/ciudad/2024/12/24/congreso-avala-presupuesto-de-egresos-para-la-cdmx/"
   },
   {
     "id": "land_subsidence_rate",

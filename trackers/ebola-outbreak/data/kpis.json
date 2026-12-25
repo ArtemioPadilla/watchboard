@@ -36,20 +36,22 @@
     "contested": true,
     "contestNote": "Crude national CFR calculated from reported confirmed cases/deaths; DRC's overall CFR has climbed from roughly 20% in early June to a peak near 48.6% in late August and stood at roughly 48.2% as of 23 September (7,890 cases / 3,799 deaths) — essentially flat versus the 21 September report despite the continued rise in absolute numbers. Province-level variation remains stark: North Kivu case growth has surged 73% over the three weeks to 20 September even as Ituri fell 26% and Haut-Uélé fell 15%, which responders and outside experts attribute to weaker treatment access rather than a change in virus behavior; North Kivu's crude provincial CFR (~59.7%, 884/1,480) sits well above the national rate. A 23 September UN News report said one in three new cases nationally is still identified only after the patient has died outside a treatment center — a proxy for gaps in case detection and treatment access, echoing Africa CDC's 17 September finding that roughly 60% of reported deaths occur in communities rather than health facilities. Children under five face a markedly worse CFR, above 60%, versus roughly 40% among adults. Africa CDC warned 22 August that if the official case count captures only 30-40% of true infections, the true CFR could be substantially lower than the crude reported figure. BDBV historically 25–47% CFR; this outbreak's crude national CFR now sits at or above the top of the historical range.",
     "trend": "stable",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
   },
   {
     "id": "kpi-vaccine-coverage",
     "label": "Vaccinated Under Compassionate Use",
     "value": "3,771+",
     "color": "amber",
-    "source": "Contagion Live, 9 Dec 2026; Healio, 2 Dec 2026",
+    "source": "Xinhua via The Star (DRC government, data to Sep 17, 2026)",
     "contested": true,
     "contestNote": "20 August: WHO and Africa CDC announced the ICG approved immediate release of 70,000 Ervebo (rVSV-ZEBOV) doses to DRC — 20,000 for a Phase 3 clinical trial testing cross-protection against Bundibugyo virus, 50,000 for frontline and health workers. The compassionate-use campaign DRC launched 27 August reached Kisangani (Tshopo) and 14 health zones across three provinces in August before expanding to Bunia and Mongbwalu, Ituri — the outbreak epicenter — on 19 September; a Xinhua wire report the same weekend put the compassionate-use tally at 3,771 doses administered nationally, including 3,063 in Tshopo and 708 in Bas-Uélé. The same day, MSF and Epicentre launched BRAVO (Bundibugyo, Répondre Avec la Vaccination) with DRC's Ministry of Health, Africa CDC and INRB, an effectiveness study following up to 20,000 frontline workers for nine to 12 months. Congolese task force official Steve Ahuka cautioned 'we don't know to what degree it might be effective against the Bundibugyo strain,' since Ervebo was developed against Zaire ebolavirus. WHO announced 21 September that the separate Phase 3 randomized clinical trial — testing Ervebo's cross-protection against Bundibugyo virus, using 20,000 of the 70,000 allocated doses — is now underway in Ituri, stressing that community engagement remains key to controlling the outbreak. Two additional candidates (Oxford's ChAdOx1 BDBV in the UK and a Moderna mRNA candidate in Canada) remain in earlier-stage safety trials.",
     "delta": "Moderna mRNA-1469 first participants dosed 7 Dec in Bunia; ChAdOx1 BDBV added early Dec; results expected early 2027",
     "deltaNote": "The 28 May WHO expert panel ruling barred Ervebo use outside research settings; the 7 August TAG-CVP recommendation, 12 August trial talks, 20 August dose allocation, 27 August compassionate-use campaign launch, 19 September epicenter expansion/BRAVO launch, and 21 September Phase 3 trial start are successive steps toward a structured clinical trial pathway alongside expanding frontline-worker protection. Since the ICG mechanism's 2021 establishment, over 56,000 Ervebo doses have been allocated for DRC outbreaks combined, plus 167,000 doses in preventive campaigns across five countries.",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://www.thestar.com.my/news/world/2026/09/20/dr-congo-expands-ebola-vaccination-to-ituri-over-3700-people-vaccinated"
   },
   {
     "id": "kpi-health-zones-affected",
@@ -66,7 +68,8 @@
       "value": 6,
       "direction": "up",
       "period": "since 25 Sep"
-    }
+    },
+    "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
   },
   {
     "id": "kpi-contact-tracing",
@@ -84,30 +87,20 @@
       "period": "since 16 Dec"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
   },
   {
     "id": "kpi-west-africa-total",
     "label": "West Africa 2014–16 Epidemic Total",
-    "value": "28,616 cases / 11,310 deaths",
+    "value": "28,652 cases / 11,325 deaths",
     "color": "red",
-    "source": "WHO — Final West Africa Ebola Situation Report, January 2016",
+    "source": "WHO figures as of Mar 31, 2016, via CDC MMWR",
     "contested": false,
-    "deltaNote": "Largest Ebola outbreak in history; Guinea, Liberia, Sierra Leone combined",
+    "deltaNote": "Largest Ebola outbreak in history. Guinea, Liberia and Sierra Leone had almost all of it: 28,616 cases and 11,310 deaths.",
     "trend": "stable",
-    "lastUpdated": "2026-05-24",
-    "static": true
-  },
-  {
-    "id": "kpi-all-outbreaks-total",
-    "label": "Ebola Outbreaks From 1976 to 2025",
-    "value": "35+ outbreaks / ~37,000 cases",
-    "color": "blue",
-    "source": "CDC Ebola Chronology / WHO DON Archive",
-    "contested": false,
-    "deltaNote": "Includes all Ebola species: EBOV, SUDV, BDBV, TAFV, RESTV. The 2026 outbreak is not in this total.",
-    "trend": "stable",
-    "lastUpdated": "2026-05-24",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/mmwr/volumes/65/su/su6503a2.htm"
   }
 ]

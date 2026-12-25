@@ -4,45 +4,49 @@
     "category": "Total confirmed fatalities (crossing period)",
     "killed": "141",
     "injured": "unknown / uncounted",
-    "source": "PM Sánchez, Congress address (Sep 3) / House of Commons Library",
+    "source": "PM Sánchez, Congress transcript, La Moncloa (Sep 3, 2026)",
     "tier": 1,
     "contested": "heavily",
     "note": "Figure rose from 72 (Aug 2) to 86 (Sky News) to 111 by Aug 3-4, then to 141 as cited by PM Sánchez in his Sep 3 Congress address without a detailed methodology for the new count; not all later-recovered bodies definitively linked to the July crisis. The new official figure coincidentally matches the NGO (Caminando Fronteras) tally from Aug 5 (see below), though officials have not confirmed they share the same underlying data. A one-month retrospective (The Olive Press, Aug 30) had already cited 'more than 150' — the highest figure reported to date (see below).",
-    "lastUpdated": "2026-09-06T16:59:50Z"
+    "lastUpdated": "2026-09-06T16:59:50Z",
+    "sourceUrl": "https://www.lamoncloa.gob.es/presidente/intervenciones/Documents/2026/20260903-trancripcion-pg-congreso-ceuta.pdf"
   },
   {
     "id": "ngo_death_toll_141",
     "category": "NGO-tallied fatalities (Caminando Fronteras, Aug 5)",
     "killed": "141",
     "injured": "n/a",
-    "source": "Caminando Fronteras (via Cadena SER)",
-    "tier": 3,
+    "source": "Caminando Fronteras, via Middle East Eye (Aug 2026)",
+    "tier": 2,
     "contested": "heavily",
     "note": "78 bodies recovered in Spanish waters, 63 in Moroccan waters, per hospital/morgue monitoring across northern Morocco. Spanish officials confirmed the figures to Cadena SER without formally adopting them as the state count; deaths were classified under Spain's 'multiple victims' mass-casualty protocol, a first for this type of incident. Moroccan authorities have not officially confirmed the NGO tally, and the number of people still missing remains unknown.",
     "lastUpdated": "2026-08-21T14:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.middleeasteye.net/news/ceuta-migrant-disaster-death-toll-rises-morocco-deadliest-recent-history"
   },
   {
     "id": "deaths_ceuta_spain",
     "category": "Deaths recorded in Ceuta, Spain",
-    "killed": "100",
+    "killed": "82",
     "injured": "n/a",
-    "source": "House of Commons Library",
-    "tier": 1,
+    "source": "Ceuta forensic institute, via Vozpópuli (Aug 7, 2026)",
+    "tier": 3,
     "contested": "no",
-    "note": "Majority of confirmed fatalities occurred on the Spanish side, concentrated at the Tarajal and Benzú breakwaters.",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "note": "Count of Ceuta’s forensic institute as of Aug 7; the House of Commons Library had reported 100. The official total for both sides, 141, was given on Sep 3 without a breakdown.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.vozpopuli.com/espana/ultima-hora-de-la-crisis-migratoria-en-ceuta-en-directo-felipe-vi-el-reparto-de-menores-y-el-temor-a-una-nueva-entrada-el-15-de-agosto.html"
   },
   {
     "id": "deaths_fnideq_morocco",
     "category": "Deaths recorded in Fnideq, Morocco",
     "killed": "11",
     "injured": "n/a",
-    "source": "House of Commons Library",
-    "tier": 1,
+    "source": "Moroccan Interior Ministry, via AP (Aug 18, 2026)",
+    "tier": 3,
     "contested": "no",
-    "note": "Remaining confirmed fatalities occurred on the Moroccan side of the border during the same crossing period.",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "note": "Morocco’s official count. The NGO Caminando Fronteras counts 63 in Moroccan waters.",
+    "lastUpdated": "2026-08-20T12:00:00Z",
+    "sourceUrl": "https://www.news4jax.com/news/world/2026/08/18/a-physics-graduate-a-soccer-player-a-teen-who-couldnt-swim-they-died-in-the-ceuta-migrant-surge/"
   },
   {
     "id": "drowning_deaths_48hr",

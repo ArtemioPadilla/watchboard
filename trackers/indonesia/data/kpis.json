@@ -2,38 +2,40 @@
   {
     "id": "population",
     "label": "Population (2024)",
-    "value": "277.5M",
+    "value": "283.5M",
     "color": "blue",
-    "source": "BPS Statistics Indonesia 2024",
+    "source": "World Bank (2024)",
     "contested": false,
-    "delta": "+4.5M vs 2020",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/?locations=ID"
   },
   {
     "id": "gdp_nominal",
     "label": "GDP Nominal (2024)",
-    "value": "$1.47T",
+    "value": "$1.40T",
     "color": "green",
-    "source": "World Bank / IMF World Economic Outlook 2024",
+    "source": "World Bank (2024)",
     "contested": false,
     "delta": "2026 growth forecast: 4.7%",
     "deltaNote": "Down from 5.1% 2025 projection; US tariff headwinds and commodity volatility cited",
     "trend": "down",
-    "lastUpdated": "2026-05-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/?locations=ID"
   },
   {
     "id": "islands_count",
     "label": "Named Islands",
-    "value": "17,504",
+    "value": "17,380",
     "color": "blue",
-    "source": "Badan Informasi Geospasial (BIG) 2023",
+    "source": "Badan Informasi Geospasial (2024)",
     "contested": false,
-    "contestNote": "Indonesia has officially registered 17,504 named islands; earlier counts cited 17,000 or 13,000+ depending on methodology",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "contestNote": "Islands with a name and coordinates in the 2024 register of the Geospatial Information Agency; earlier lists had 17,504.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://sipulau.big.go.id/en"
   },
   {
     "id": "years_dutch_colonialism",
@@ -44,29 +46,32 @@
     "contested": true,
     "contestNote": "Some historians argue effective Dutch rule began later (1619 Batavia, 1830 Java) and that full territorial control was only achieved in the early 20th century",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://magazine.thediplomat.com/2023-07/reckoning-with-colonialism-and-independence-in-indonesia"
   },
   {
     "id": "killings_1965",
     "label": "Estimated 1965–66 Killings",
     "value": "500K–1M",
     "color": "red",
-    "source": "Komnas HAM 2012 Report; Cribb, R. (ed.) scholarly estimates",
+    "source": "TAPOL factsheet",
     "contested": true,
     "contestNote": "Government has never acknowledged the full scale; New Order official figure was ~78,000. Independent scholars estimate 500,000–1,000,000. Komnas HAM classified the killings as crimes against humanity in 2012.",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://tapol.org/sites/default/files/65%20Factsheet.pdf"
   },
   {
     "id": "ethnic_groups",
     "label": "Recognized Ethnic Groups",
     "value": "300+",
     "color": "blue",
-    "source": "BPS Statistics Indonesia, Population Census 2020",
+    "source": "German Federal Agency for Civic Education (bpb)",
     "contested": false,
     "deltaNote": "Largest: Javanese 40.2%, Sundanese 15.5%, Malay 3.7%, Batak 3.6%",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.bpb.de/shop/zeitschriften/apuz/75764/einheit-in-vielfalt-zum-verhaeltnis-ethnischer-und-nationaler-identitaet-in-indonesien/"
   },
   {
     "id": "democracy_index",
@@ -96,7 +101,8 @@
       "period": "since 10 Sep"
     },
     "trend": "up",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.thejakartapost.com/indonesia/2026/09/19/ntt-earthquake-death-figures-prompt-calls-for-investigation"
   },
   {
     "id": "independence_year",
@@ -107,6 +113,7 @@
     "contested": false,
     "deltaNote": "Dutch formally recognized sovereignty December 27, 1949",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.bbc.com/news/world-asia-pacific-15114517"
   }
 ]
