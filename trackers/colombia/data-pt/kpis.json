@@ -21,12 +21,13 @@
     "delta": "1964–2016",
     "deltaNote": "Período oficial da insurgência armada das FARC-EP até os Acordos de Havana",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "total-conflict-deaths",
     "label": "Mortes em conflito (1958–2016)",
-    "value": "≈ 220,000",
+    "value": "~220,000",
     "color": "red",
     "source": "Colombian Truth Commission (CEV), 2022",
     "contested": true,
@@ -38,7 +39,7 @@
   {
     "id": "internally-displaced",
     "label": "Deslocados internos",
-    "value": "≈ 8+ million",
+    "value": "8+ million",
     "color": "red",
     "source": "UNHCR / ICRC Colombia Report 2026",
     "contested": false,
@@ -86,7 +87,7 @@
   {
     "id": "farc-reintegration",
     "label": "Ex-FARC no programa de reintegração",
-    "value": "≈ 13,600",
+    "value": "~13,600",
     "color": "green",
     "source": "ARN (Agencia para la Reintegración) 2024",
     "contested": false,
@@ -98,7 +99,7 @@
   {
     "id": "colombia-gdp",
     "label": "PIB da Colômbia (2023)",
-    "value": "$363 billion USD",
+    "value": "$363 billion",
     "color": "blue",
     "source": "World Bank / DANE 2023",
     "contested": false,
@@ -118,7 +119,8 @@
     "delta": "139 municipalities at extreme risk",
     "deltaNote": "A MOE classificou 139 municípios como de risco eleitoral extremo antes da votação presidencial de 31 de maio; violência eleitoral 18,9% maior que no ciclo de 2022",
     "trend": "up",
-    "lastUpdated": "2026-05-27"
+    "lastUpdated": "2026-05-27",
+    "static": true
   },
   {
     "id": "2026-runoff-margin",
@@ -131,25 +133,26 @@
     "delta": "Espriella 49.66% vs. Cepeda 48.70%",
     "deltaNote": "De la Espriella torna-se o candidato presidencial mais votado da história colombiana, com 12,96 milhões de votos; tomou posse em 7 de agosto de 2026",
     "trend": "stable",
-    "lastUpdated": "2026-07-16"
+    "lastUpdated": "2026-07-16",
+    "static": true
   },
   {
     "id": "choco-earthquake-2026-toll",
     "label": "Mortos no terremoto do Chocó",
-    "value": "331",
+    "value": "335",
     "color": "red",
-    "source": "UNGRD, September 3 2026",
-    "contested": true,
-    "contestNote": "O número de mortos se manteve em 331 de 25 de ago até o corte da UNGRD de 3 de set, depois de subir de 20 iniciais (10 de ago); o número de desaparecidos caiu de 240 (24 de ago) para 136 (31 de ago–3 de set) com a continuidade da identificação forense, enquanto o número de afetados seguiu subindo — padrão que a UNGRD atribui a registros municipais tardios (p. ex., Pereira), e não a novas vítimas",
-    "delta": "4,519 injured; 136 missing; 466,606 people affected",
-    "deltaNote": "293.743 famílias afetadas até 2 de set (UNGRD) — alta de 81,8% nas vítimas registradas entre 18 e 31 de ago — com 201.005 casas danificadas e 36.336 destruídas; analistas observam que o estigma impede que alguns lares de classe média se registrem para receber ajuda",
+    "source": "UNGRD",
+    "contested": false,
+    "contestNote": "O balanço da UNGRD de 15 de set confirmou mais quatro mortes, elevando o total para 335 — a primeira mudança desde 25 de ago, rompendo um patamar de três semanas em 331.",
+    "delta": "+4 since Aug 25",
     "trend": "up",
-    "lastUpdated": "2026-09-03"
+    "lastUpdated": "2026-12-18",
+    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"}
   },
   {
     "id": "earthquake-economic-loss-2026",
     "label": "Estimativa de perda econômica do terremoto",
-    "value": "≈ $9.6 billion",
+    "value": "~$9.6 billion",
     "color": "red",
     "source": "Presidency of Colombia, August 18–19 2026",
     "contested": true,
@@ -171,18 +174,5 @@
     "deltaNote": "O alias 'Tigre'/'Pintado', principal comandante da Frente Carolina Ramírez, foi morto e identificado por análise de impressões digitais na Operação Azarías",
     "trend": "up",
     "lastUpdated": "2026-09-02"
-  },
-  {
-    "id": "tax-reform-filing-2026",
-    "label": "Reforma tributária de De la Espriella",
-    "value": "Filing pending (Sept 2026)",
-    "color": "amber",
-    "source": "Ministerio de Hacienda designado / El Espectador, July–Aug 2026",
-    "contested": true,
-    "contestNote": "O governo apresenta a reforma — cortes de impostos corporativos, eliminação do imposto sobre a riqueza e revogação do imposto 4x1000 sobre transações financeiras, compensados por uma base mais ampla — como favorável ao crescimento; críticos alertam que ela agravaria o déficit fiscal que a Oxford Economics já espera revisar para cima após o terremoto e transferiria o ônus para longe dos ricos",
-    "delta": "Follows a preceding fiscal-adjustment plan (administrative, no congressional vote needed)",
-    "deltaNote": "O ministro da Fazenda designado, Miguel Gómez Martínez, confirmou meta de apresentação em setembro; substitui o próprio projeto tributário do governo Petro (que busca COP 21,9 trilhões para 2027), apresentado logo antes da transição",
-    "trend": "stable",
-    "lastUpdated": "2026-08-28"
   }
 ]

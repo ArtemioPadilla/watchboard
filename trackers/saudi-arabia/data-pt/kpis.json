@@ -25,7 +25,7 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.03,"direction":"up","period":"since 2026-05-08"},
+    "deltaDetail": {"value":0.07,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/NGDPD@WEO/SAU"
   },
   {
@@ -48,19 +48,20 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":1.8,"direction":"up","period":"since 2026-04-26"},
+    "deltaDetail": {"value":1.67,"direction":"up","period":"vs 2024"},
     "trend": "up",
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SA"
   },
   {
     "id": "yemen-war-deaths",
     "label": "Total de mortes na guerra do Iêmen (est.)",
-    "value": "233,000+",
+    "value": "377,000+",
     "color": "red",
-    "source": "UN OHCHR, Dec 2020",
+    "source": "UN Development Programme / UN News, Dec 2021",
     "contested": true,
-    "contestNote": "A coalizão liderada pela Arábia Saudita contesta a metodologia de causas indiretas; a HRW contabiliza mais de 19.200 baixas diretas por ataques aéreos da coalizão. Todas as partes têm responsabilidade.",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "contestNote": "Cerca de 60% atribuídas a causas indiretas (fome, doenças, falta de assistência médica); a coalizão liderada pela Arábia Saudita contesta a metodologia de causas indiretas. A contagem mais restrita de violência direta da ACLED registrou separadamente mais de 70.000 mortes diretas. O número é anterior à escalada de 2026.",
+    "lastUpdated": "2026-12-22",
+    "trend": "up"
   },
   {
     "id": "non-oil-gdp-share",

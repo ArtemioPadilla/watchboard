@@ -42,7 +42,11 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":4,"direction":"up","period":"since 2026-04-26"},
+    "deltaDetail": {
+      "value": 0.97,
+      "direction": "up",
+      "period": "vs 2024"
+    },
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=EU"
   },
   {
@@ -89,17 +93,5 @@
     "delta": "Hungary lifts Ukraine accession veto June 3; Cluster 1 IGC June 15; GAC vote June 16; Montenegro accession treaty drafting underway",
     "trend": "up",
     "lastUpdated": "2026-06-07T14:30:00.000Z"
-  },
-  {
-    "id": "eu-us-trade-deal",
-    "label": "Situação do acordo comercial UE-EUA",
-    "value": "EP Approved June 16 — Awaiting Member-State Ratification",
-    "color": "amber",
-    "source": "European Parliament — Plenary vote, June 16, 2026",
-    "contested": true,
-    "contestNote": "O plenário do PE aprovou a legislação de implementação em 16 de junho em Estrasburgo, permitindo a aplicação provisória dos tetos tarifários; a ratificação plena do tratado ainda exige consentimento unânime dos 27 Estados-membros e não está concluída até o fim de agosto de 2026; eurodeputados franceses e Verdes se opuseram à cláusula de salvaguarda, que expira no fim de 2026",
-    "delta": "EP plenary approved implementing legislation June 16; full 27-member-state ratification still pending",
-    "trend": "up",
-    "lastUpdated": "2026-08-26T14:32:00.000Z"
   }
 ]

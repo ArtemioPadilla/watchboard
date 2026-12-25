@@ -2,18 +2,19 @@
   {
     "id": "years-of-quantum-theory",
     "label": "Anos de teoria quântica",
-    "value": "125 years",
+    "value": "126",
     "color": "blue",
     "source": "APS — Dec 14, 1900 (Planck's quantum hypothesis)",
     "contested": false,
     "delta": "Since Dec 14, 1900",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "dayCounter": {"from":"1900-12-14","mode":"yearsSince"}
   },
   {
     "id": "nobel-prizes-quantum",
     "label": "Prêmios Nobel por trabalhos quânticos",
-    "value": "~30+",
+    "value": "30+",
     "color": "green",
     "source": "Nobel Prize Archive, NobelPrize.org",
     "contested": false,
@@ -54,7 +55,8 @@
     "source": "Google AI / Nature — Sycamore 53-qubit processor",
     "contested": true,
     "contestNote": "A IBM contestou a alegação, argumentando que a simulação clássica era possível com espaço em disco suficiente",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "countries-quantum-programs",
@@ -87,17 +89,6 @@
     "source": "Stanford Encyclopedia of Philosophy — Quantum Mechanics entry",
     "contested": true,
     "contestNote": "O debate sobre qual interpretação, se alguma, é a correta continua sem solução",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "bell-inequality-violations",
-    "label": "Desigualdade de Bell: violada",
-    "value": "Confirmed",
-    "color": "red",
-    "source": "Hensen et al. Nature 2015; Aspect et al. 1982; Giustina et al. 2015",
-    "contested": false,
-    "delta": "Loophole-free since 2015",
-    "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {

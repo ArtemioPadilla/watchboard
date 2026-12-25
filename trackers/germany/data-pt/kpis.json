@@ -8,9 +8,14 @@
     "contested": false,
     "delta": "+200K",
     "deltaNote": "Crescimento líquido impulsionado pela imigração, compensando em parte a baixa taxa de natalidade (1,46 filho por mulher)",
-    "trend": "stable",
+    "trend": "up",
     "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=DE"
+    "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=DE",
+    "deltaDetail": {
+      "value": 0.01,
+      "direction": "up",
+      "period": "vs 2024"
+    }
   },
   {
     "id": "gdp-nominal",
@@ -46,7 +51,11 @@
     "contested": false,
     "deltaNote": "As lacunas econômicas e sociais Leste–Oeste persistem apesar de mais de €2 tri em transferências desde 1990",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "dayCounter": {
+      "from": "1990-10-03",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "afd-vote-share-2025",
@@ -90,14 +99,14 @@
   {
     "id": "defense-spending-gdp",
     "label": "Gastos com defesa (% do PIB)",
-    "value": "2.3%",
+    "value": "2.69%",
     "color": "green",
-    "source": "SIPRI Military Expenditure Report, 2026",
+    "source": "NATO estimate for 2026 (deutschland.de, Jul 9, 2026)",
     "contested": false,
-    "delta": "+0.73pp",
+    "delta": "up from 2.22% in 2025",
     "deltaNote": "A Alemanha é a maior gastadora militar da Europa em 2026, com US$ 114 bi (alta de 24% a/a); prometeu chegar a 3,5% do PIB até 2029",
     "trend": "up",
-    "lastUpdated": "2026-05-09",
-    "sourceUrl": "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.deutschland.de/en/videos/1247-billion-euros-germanys-defence-spending-at-a-record-high"
   }
 ]

@@ -22,7 +22,8 @@
     "delta": "+173% vs Dec 2022; gain 4.13x",
     "deltaNote": "Correção: o recorde confirmado da NIF é de 8,6 MJ de rendimento (ganho de 4,13x) a partir de um disparo de laser de 2,08 MJ em 7 de abril de 2025 — a 8ª ignição da instalação — segundo a página oficial de registros do LLNL, que substitui o valor anteriormente acompanhado de fevereiro de 2024, de 5,2 MJ (ganho de 2,36x). A atualização do laser EYC (2,2→2,6 MJ) passou pela Decisão Crítica 1 em 24 de abril de 2026; a meta é alcançar rendimentos bem maiores quando entrar em operação, no final da década de 2020.",
     "trend": "up",
-    "lastUpdated": "2026-08-10"
+    "lastUpdated": "2026-08-10",
+    "static": true
   },
   {
     "id": "iter-assembly-progress",
@@ -38,7 +39,7 @@
   {
     "id": "private-fusion-investment",
     "label": "Total de capital privado captado em fusão",
-    "value": "~$15.2B+",
+    "value": "$15.2B+",
     "color": "blue",
     "source": "Fusion Industry Association 2026 Global Fusion Industry Report + CFS Jul 30, 2026 raise",
     "contested": false,
@@ -57,7 +58,8 @@
     "delta": "+113% vs 48s (2024)",
     "deltaNote": "2 de junho de 2026: o KSTAR sustentou plasma a 100 milhões de °C por 102 segundos — o primeiro tokamak a fazê-lo em configuração totalmente com parede de tungstênio, validando a atualização do divertor concluída em 2025. Ainda abaixo da meta de 300 segundos para 2026, que a KFE não revisou.",
     "trend": "up",
-    "lastUpdated": "2026-06-02"
+    "lastUpdated": "2026-06-02",
+    "static": true
   },
   {
     "id": "east-plasma-record",
@@ -69,7 +71,8 @@
     "delta": "+164% vs 403s (2023)",
     "deltaNote": "20 de janeiro de 2025, a 100 milhões de °C; o plasma em modo H sustentado por mais tempo da história",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "private-fusion-companies",
@@ -104,31 +107,8 @@
     "delta": "World record for large-scale HTS magnet",
     "deltaNote": "Alcançado em 5 de setembro de 2021 com 267 km de fita de YBCO; viabiliza o projeto compacto do tokamak SPARC. SPARC cerca de 75% concluído; primeiro plasma previsto para 2027.",
     "trend": "up",
-    "lastUpdated": "2026-04-29"
-  },
-  {
-    "id": "cfs-pjm-grid-milestone",
-    "label": "Pedido de conexão à rede elétrica de fusão",
-    "value": "First Filed",
-    "color": "green",
-    "source": "Commonwealth Fusion Systems, April 28, 2026",
-    "contested": false,
-    "delta": "Industry first",
-    "deltaNote": "A CFS apresentou, em 28 de abril de 2026, o primeiro pedido de uma empresa de energia de fusão à PJM Interconnection (o maior mercado atacadista de eletricidade dos EUA, com mais de 65 milhões de clientes) — um marco comercial histórico.",
-    "trend": "up",
-    "lastUpdated": "2026-04-29"
-  },
-  {
-    "id": "general-fusion-nasdaq-debut",
-    "label": "Primeira empresa de fusão de capital aberto",
-    "value": "Nasdaq: GFUZ",
-    "color": "green",
-    "source": "General Fusion / Nasdaq — July 13, 2026",
-    "contested": false,
-    "delta": "Stock +40% intraday on debut",
-    "deltaNote": "A General Fusion concluiu sua fusão via SPAC com a Spring Valley Acquisition Corp. III e começou a ser negociada em 13 de julho de 2026 a US$ 12,85 por ação — a primeira empresa de fusão pura no mercado de capitais, à frente da fusão pendente da TAE Technologies com a Trump Media (com fechamento previsto para o 4º trimestre de 2026). Cerca de US$ 150 milhões em caixa financiam os marcos do programa Lawson até 2028; a usina comercial agora está prevista para cerca de 2035.",
-    "trend": "up",
-    "lastUpdated": "2026-07-13"
+    "lastUpdated": "2026-04-29",
+    "static": true
   },
   {
     "id": "proxima-fusion-411m-raise",
@@ -140,7 +120,8 @@
     "delta": "Valuation €2.4B — Europe's best-funded fusion company",
     "deltaNote": "A Proxima Fusion, desenvolvedora de stellarators de Munique, captou € 411 milhões em rodada liderada pela XTX Ventures e pela East X Ventures, com Google e RWE como investidores estratégicos. Financia o 'Alpha', um demonstrador de stellarator de energia líquida perto de Munique, construído com a Baviera, o Max Planck IPP e a RWE. O relatório de 2026 da FIA calcula o total captado pela Proxima em US$ 518 milhões.",
     "trend": "up",
-    "lastUpdated": "2026-07-07"
+    "lastUpdated": "2026-07-07",
+    "static": true
   },
   {
     "id": "fuse-energy-faeton-x-neutron-yield",
@@ -153,7 +134,8 @@
     "delta": "First shot to record in 9 months",
     "trend": "up",
     "lastUpdated": "2026-08-10",
-    "sourceUrl": "https://www.powermag.com/fuse-touts-highest-neutron-yield-by-any-fusion-company/"
+    "sourceUrl": "https://www.powermag.com/fuse-touts-highest-neutron-yield-by-any-fusion-company/",
+    "static": true
   },
   {
     "id": "general-fusion-lm26-plasma-heating",
@@ -165,7 +147,8 @@
     "delta": "Progress toward near-term 1 keV objective",
     "deltaNote": "Demonstrada ao comprimir um plasma confinado por um revestimento de lítio, como parte da primeira atualização de negócios da General Fusion como empresa de capital aberto. As metas de longo prazo são 10 keV e o critério de Lawson para energia de fusão líquida. A empresa chegou ao mercado de capitais com cerca de US$ 150 milhões em caixa, financiando os marcos do LM26 até 2028.",
     "trend": "up",
-    "lastUpdated": "2026-08-18"
+    "lastUpdated": "2026-08-18",
+    "static": true
   },
   {
     "id": "inertia-fuel-layer-manufacturing-time",
@@ -177,18 +160,7 @@
     "delta": "Path to under 1 hour",
     "deltaNote": "Avanço de fabricação reduz o tempo de formação da camada de combustível de 'gelo' criogênico de deutério-trítio dentro dos alvos de confinamento inercial, em comparação com os vários dias exigidos na NIF. As simulações mostram um custo desprezível no desempenho de fusão, já que o laser de 10 MJ planejado pela Inertia é menos sensível a imperfeições da camada do que o sistema de 2 MJ da NIF.",
     "trend": "up",
-    "lastUpdated": "2026-08-25"
-  },
-  {
-    "id": "tennessee-first-fusion-license",
-    "label": "Primeira licença comercial específica de fusão nos EUA",
-    "value": "Type One Energy — Bull Run, TN",
-    "color": "green",
-    "source": "Tennessee Dept. of Environment and Conservation — August 31, 2026",
-    "contested": false,
-    "delta": "Industry-first regulatory milestone",
-    "deltaNote": "O Tennessee emitiu a primeira licença de material subproduto específica para fusão do país em 31 de agosto de 2026, autorizando a Type One Energy a iniciar as obras do protótipo de stellarator Infinity One no Complexo de Energia Bull Run da TVA, antes de uma usina comercial Infinity Two de 400 MWe prevista para entrar em operação em 2034. O Tennessee é o primeiro estado americano com um marco regulatório criado especificamente para máquinas de fusão.",
-    "trend": "up",
-    "lastUpdated": "2026-08-31"
+    "lastUpdated": "2026-08-25",
+    "static": true
   }
 ]

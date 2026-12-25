@@ -2,13 +2,17 @@
   {
     "id": "years-of-us-embargo",
     "label": "Anos de embargo dos EUA",
-    "value": "63+",
+    "value": "64",
     "color": "red",
     "source": "US State Dept / Federal Register",
     "contested": false,
     "delta": "Since Feb 3, 1962",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "dayCounter": {
+      "from": "1962-02-03",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "embargo-cost-to-cuba",
@@ -47,14 +51,15 @@
   {
     "id": "infant-mortality-rate-2026",
     "label": "Taxa de mortalidade infantil",
-    "value": "9.9 per 1,000 births",
+    "value": "9.9",
     "color": "red",
-    "source": "UN OHCHR / Associated Press — Jun 2026",
-    "contested": false,
+    "source": "OHCHR; UN High Commissioner for Human Rights Volker Türk (Jun 8, 2026)",
+    "contested": true,
     "trend": "up",
-    "delta": "Roughly doubled since the US oil blockade began in Jan 2026",
-    "lastUpdated": "2026-06-15T00:00:00Z",
-    "sourceUrl": "https://news.un.org/en/story/2026/06/1167671"
+    "delta": "Nearly doubled since early 2026",
+    "lastUpdated": "2026-07-16T19:40:00Z",
+    "deltaNote": "A sobrevida do câncer infantil também caiu de ~85% para ~65% à medida que os hospitais perderam acesso a medicamentos e equipamentos importados, segundo o ACNUDH.",
+    "contestNote": "A ONU atribui o quase dobro da mortalidade infantil diretamente às restrições de combustível e às sanções extraterritoriais dos EUA; o governo dos EUA contesta o enquadramento causal de sua política de sanções."
   },
   {
     "id": "nationwide-blackouts-2026",
@@ -110,7 +115,8 @@
     "color": "amber",
     "source": "Wilson Center / RAND estimates (1980s)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "bay-of-pigs-prisoners",
@@ -119,7 +125,8 @@
     "color": "blue",
     "source": "State Department Archives (1962)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "missile-crisis-days",

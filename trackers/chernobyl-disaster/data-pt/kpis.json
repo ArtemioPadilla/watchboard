@@ -7,7 +7,8 @@
     "source": "Soviet official count (1986); IAEA/WHO confirmed",
     "contested": true,
     "contestNote": "O número oficial soviético cobre apenas mortes por síndrome aguda da radiação em semanas após o acidente. As estimativas independentes de mortes por câncer de longo prazo vão de 4.000 a 985.000.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "liquidators-deployed",
@@ -18,7 +19,8 @@
     "contested": false,
     "delta": "1986–1990",
     "deltaNote": "Trabalhadores de emergência mobilizados em operações de limpeza, descontaminação e construção",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "people-evacuated",
@@ -29,7 +31,8 @@
     "contested": false,
     "delta": "116,000 in 1986; 220,000 additional by 1990",
     "deltaNote": "Inclui moradores de Pripyat e da zona de 30 km; reassentamentos posteriores ampliados de áreas contaminadas em Belarus, Ucrânia e Rússia",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "exclusion-zone-size",
@@ -63,7 +66,8 @@
     "contested": true,
     "contestNote": "Estimativa conservadora do UNSCEAR/OMS para as populações mais expostas. O Greenpeace (2006) estima 985.000. O Relatório TORCH estima 30.000–60.000 no mundo.",
     "trend": "stable",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "nsc-cost",
@@ -74,7 +78,8 @@
     "contested": false,
     "delta": "45+ donor countries",
     "deltaNote": "O arco do Novo Confinamento Seguro, concluído em 2016, é a maior estrutura móvel já construída",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "years-since-disaster",
@@ -85,7 +90,8 @@
     "contested": false,
     "delta": "26 Apr 1986",
     "deltaNote": "40 anos desde o desastre. O Novo Confinamento Seguro exige cerca de € 500 milhões em reparos de emergência após um ataque de drone russo em fevereiro de 2025; restauração completa prevista para 2030.",
-    "lastUpdated": "2026-05-16T14:23:47.391Z"
+    "lastUpdated": "2026-05-16T14:23:47.391Z",
+    "dayCounter": {"from":"1986-04-26","mode":"yearsSince"}
   },
   {
     "id": "war-incidents-chernobyl-2026",
@@ -110,29 +116,5 @@
     "deltaNote": "O projeto de lei apresentado à Verkhovna Rada em 9 de ago. de 2026 estende o programa de descomissionamento de Chornobyl e de transformação do 'Abrigo' até 2036: UAH 45,6 bi do orçamento nacional mais UAH 5,2 bi em assistência técnica internacional, incluindo novas tarefas para reparar os danos ao Novo Confinamento Seguro causados pelo ataque de drone de fevereiro de 2025.",
     "trend": "up",
     "lastUpdated": "2026-08-15T14:32:39.000Z"
-  },
-  {
-    "id": "exclusion-zone-defense-fortification",
-    "label": "Fortificação defensiva da zona de exclusão",
-    "value": "Active",
-    "color": "amber",
-    "source": "Der Spiegel (via Censor.NET, UNN), Aug 2026",
-    "contested": false,
-    "delta": "~15 km from Belarus border",
-    "deltaNote": "Forças ucranianas cavaram trincheiras, construíram túneis defensivos escorados com madeira e esticaram redes antidrone nas estradas do norte da zona de exclusão, protegendo-se contra um possível novo avanço russo a partir de Belarus.",
-    "trend": "up",
-    "lastUpdated": "2026-08-15T14:32:39.000Z"
-  },
-  {
-    "id": "nsc-solar-cooling-power",
-    "label": "Fonte de energia do resfriamento do Reator 4",
-    "value": "Solar (new, Sep 2026)",
-    "color": "blue",
-    "source": "UNDP; UN News, Sep 2026",
-    "contested": false,
-    "delta": "Opened Sep 9, 2026",
-    "deltaNote": "Uma nova usina solar, construída com apoio da Lituânia e do Japão e conhecimento técnico do PNUD, agora fornece eletricidade aos sistemas de resfriamento do Reator nº 4 do Novo Confinamento Seguro — uma proteção contra ataques à rede em outras partes da Ucrânia. O administrador do PNUD, Alexander De Croo, inaugurou a usina e inspecionou os danos do ataque de drone ao NSC na mesma visita.",
-    "trend": "up",
-    "lastUpdated": "2026-09-14T19:18:53.000Z"
   }
 ]

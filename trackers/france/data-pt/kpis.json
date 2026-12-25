@@ -64,17 +64,21 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.1,"direction":"up","period":"since 2026-06-01"},
+    "deltaDetail": {"value":0.7,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/LUR@WEO/FRA"
   },
   {
     "id": "france-years-since-revolution",
     "label": "Anos desde a Revolução",
-    "value": "237 years",
+    "value": "237",
     "color": "blue",
     "source": "Historical record (July 14, 1789)",
     "contested": false,
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "lastUpdated": "2026-04-26T00:00:00.000Z",
+    "dayCounter": {
+      "from": "1789-07-14",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "france-rn-vote-share",

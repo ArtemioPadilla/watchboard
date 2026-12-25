@@ -8,25 +8,29 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.6,"direction":"up","period":"since 2026-05-09"},
+    "deltaDetail": {"value":0.36,"direction":"up","period":"vs 2024"},
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=TR"
   },
   {
     "id": "republic-age",
     "label": "Anos como República",
-    "value": "103 years",
+    "value": "103",
     "color": "green",
     "source": "Proclaimed October 29, 1923; 103rd anniversary marked Oct 29, 2026 (Hürriyet Daily News)",
     "contested": false,
     "delta": "104th year began October 29, 2026",
     "deltaDetail": {"value": 1, "direction": "up", "period": "since Oct 29, 2026"},
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "dayCounter": {
+      "from": "1923-10-29",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "pkk-conflict-deaths",
     "label": "Mortes no conflito do PKK (1984–2025)",
-    "value": "~40,000+",
+    "value": "40,000+",
     "color": "red",
     "source": "Turkish Armed Forces / ICG estimates",
     "contested": true,
@@ -79,7 +83,7 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.18,"direction":"up","period":"since 2026-05-09"},
+    "deltaDetail": {"value":0.22,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/NGDPD@WEO/TUR"
   },
   {
