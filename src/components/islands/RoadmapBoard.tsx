@@ -15,7 +15,7 @@ import { IslandErrorFallback } from './shared/IslandErrorFallback';
 
 type View = 'kanban' | 'timeline';
 
-const STATUS_ORDER: RoadmapStatus[] = ['shipped', 'in-progress', 'planned', 'idea'];
+const STATUS_ORDER: RoadmapStatus[] = ['shipped', 'in-progress', 'planned', 'idea', 'dropped'];
 // Order comes from the data file so the board and the generated markdown agree.
 
 export default function RoadmapBoard() {
@@ -50,6 +50,7 @@ function RoadmapBoardInner() {
         <Stat label="In progress" value={c.inProgress} color={STATUS_META['in-progress'].color} />
         <Stat label="Planned"     value={c.planned}    color={STATUS_META.planned.color} />
         <Stat label="Ideas"       value={c.idea}       color={STATUS_META.idea.color} />
+        <Stat label="Not doing"   value={c.dropped}    color={STATUS_META.dropped.color} />
         <Stat label="Total"       value={c.total}      color="var(--text-primary)" />
       </div>
 
@@ -107,7 +108,7 @@ function RoadmapBoardInner() {
       {/* Boards */}
       {view === 'kanban' ? (
         <div className="rm-kanban">
-          {STATUS_ORDER.map((status) => {
+          {STATUS_ORDER.filter((s) => ROADMAP_ITEMS.some((i) => i.status === s)).map((status) => {
             const items = filtered.filter((i) => i.status === status);
             const meta = STATUS_META[status];
             return (
@@ -135,7 +136,7 @@ function RoadmapBoardInner() {
         </div>
       ) : (
         <div className="rm-timeline">
-          {MILESTONE_ORDER.map((m) => {
+          {MILESTONE_ORDER.filter((m) => ROADMAP_ITEMS.some((i) => i.milestone === m)).map((m) => {
             const items = filtered.filter((i) => i.milestone === m);
             const meta = MILESTONES[m];
             return (
@@ -268,7 +269,7 @@ function RoadmapStyles() {
 
 /* Stats */
 .rm-stats {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
   margin-bottom: 24px; padding: 16px;
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-panel);
 }

@@ -35,7 +35,8 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
           <strong>{c.shipped}</strong> shipped ·
           <strong>{c.inProgress}</strong> in progress ·
           <strong>{c.planned}</strong> planned ·
-          <strong>{c.idea}</strong> ideas captured.
+          <strong>{c.idea}</strong> ideas captured ·
+          <strong>{c.dropped}</strong> decided against for now.
           Filter by area below or switch to the timeline view to see milestones.
         </p>
       </section>
@@ -64,7 +65,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
         <ul>
           <li>
             <strong>Status</strong> moves left → right: <em>idea → planned → in progress → shipped</em>.
-            Items don't expire; they get closed when delivered or explicitly retired.
+            Items don't expire; they get closed when delivered, or marked <em>not doing</em> with the reason.
           </li>
           <li>
             <strong>Priority</strong> P0 (must) → P3 (deferred). Set by impact ÷ effort, not by who asked first.
@@ -75,7 +76,7 @@ const lastShipped = shipped[shipped.length - 1] ?? new Date().toISOString().slic
           <li>
             <strong>Horizons</strong> are <em>now</em> (in flight, or waiting on one named decision or
             credential), <em>next</em> (committed, not started) and <em>later</em> (captured, no
-            commitment). They are not dates: the previous milestones were months, and months on a
+            commitment); <em>not doing</em> is what was decided against. They are not dates: the previous milestones were months, and months on a
             roadmap go stale whether or not the work does.
           </li>
           <li>

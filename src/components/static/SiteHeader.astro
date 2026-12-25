@@ -179,19 +179,28 @@ const current = menuItemOf(Astro.url.pathname, base);
     .sh-panel a, .sh-panel li button { min-height: 44px; }
     .sh-panel li:has(small) { margin-bottom: 10px; }
   }
-  @media (max-width: 480px) {
-    .sh-in { gap: 2px; padding: 0 8px 0 14px; }
+  @media (max-width: 768px) {
     /* What gives way on a narrow screen, or with the text or the page zoomed,
        is the menu's words, which scroll in their own place. The search, the
-       language, the bell and "More" stay where a thumb finds them. */
+       language, the bell and "More" stay where a thumb finds them. This holds
+       up to the same width as the phone header: between 481 and 540 px the
+       words used to be drawn under the languages. */
     .sh-nav { gap: 0; overflow: auto hidden; scrollbar-width: none; }
     .sh-nav::-webkit-scrollbar { display: none; }
     .sh-nav a { flex: none; padding: 0 8px; }
     .sh-nav a:focus-visible { outline-offset: -2px; }
+  }
+  @media (max-width: 600px) {
+    .sh-in { gap: 2px; padding: 0 8px 0 14px; }
     .sh-nav svg { display: block; }
     .sh-nav [data-menu="search"] { position: sticky; right: 0; padding: 0 9px; background: var(--bg-primary); }
     .sh-nav [data-menu="search"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .sh :global(.lang-switch-item.current), .sh :global([hreflang="fr"].lang-switch-item), .sh :global([hreflang="pt"].lang-switch-item) { display: none; }
+  }
+  /* The installed app's reload button (pwa-refresh.ts): on a narrow touch
+     screen pulling the page down does the same, and the menu needs the room. */
+  @media (max-width: 600px) and (pointer: coarse) {
+    .sh :global(.wb-refresh-btn) { display: none; }
   }
   @media (max-width: 360px) {
     .sh-in { padding-left: 10px; }

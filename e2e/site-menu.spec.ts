@@ -25,6 +25,27 @@ test('the search, the language, the bell and "More" can be pressed on a phone in
   }
 });
 
+test('the menu\'s words never go under the language, in the installed app, at the widths between phone and computer', async ({ page }) => {
+  // The installed app adds a reload button to the menu. Between 481 and 540 px the words were drawn under the languages (a reader's screenshot, 2026-12-25).
+  await page.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (q: string) => (q === '(display-mode: standalone)' ? ({ matches: true, addEventListener() {}, removeEventListener() {} } as unknown as MediaQueryList) : real(q));
+  });
+  for (const home of ['./topics/', './es/temas/']) {
+    for (const width of [412, 481, 525, 600, 700, 768, 800]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(home, { waitUntil: 'load' });
+      await expect(page.locator('.sh-nav .wb-refresh-btn')).toBeAttached();
+      const fits = await page.evaluate(() => {
+        const nav = document.querySelector<HTMLElement>('.sh-nav')!;
+        const spills = nav.scrollWidth > nav.clientWidth && getComputedStyle(nav).overflowX === 'visible';
+        return !spills && nav.getBoundingClientRect().right <= document.querySelector('.sh-lang')!.getBoundingClientRect().left;
+      });
+      expect(fits, `${home} ${width}px`).toBe(true);
+    }
+  }
+});
+
 test('"More" opens and closes with the keyboard and a press outside, and leads to the pages', async ({ page }) => {
   await page.goto('./es/hoy/', { waitUntil: 'load' });
   const more = page.getByTestId('menu-more');

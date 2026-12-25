@@ -4,7 +4,7 @@
  * update its status here — the Astro page reads this file at build time.
  */
 
-export type RoadmapStatus = 'shipped' | 'in-progress' | 'planned' | 'idea';
+export type RoadmapStatus = 'shipped' | 'in-progress' | 'planned' | 'idea' | 'dropped';
 export type RoadmapArea =
   | 'performance'
   | 'growth'
@@ -25,7 +25,7 @@ export type RoadmapEffort = 'XS' | 'S' | 'M' | 'L' | 'XL';
  * the public page was advertising a May milestone as upcoming. The honest
  * chronology lives on each item's own `date`.
  */
-export type RoadmapMilestone = 'done' | 'now' | 'next' | 'later';
+export type RoadmapMilestone = 'done' | 'now' | 'next' | 'later' | 'dropped';
 
 export interface RoadmapItem {
   id: string;
@@ -51,10 +51,11 @@ export const MILESTONES: Record<RoadmapMilestone, { label: string; window: strin
   now:   { label: 'Now',     window: 'in flight',             theme: 'Being built, or waiting on one named decision or credential' },
   next:  { label: 'Next',    window: 'committed, not started',theme: 'The queue' },
   later: { label: 'Later',   window: 'no commitment',         theme: 'Captured so it is not forgotten' },
+  dropped: { label: 'Not doing', window: 'decided',        theme: 'Left out for now, with the reason' },
 };
 
 /** Display order, shared by the /roadmap board and the generated markdown. */
-export const MILESTONE_ORDER: RoadmapMilestone[] = ['now', 'next', 'later', 'done'];
+export const MILESTONE_ORDER: RoadmapMilestone[] = ['now', 'next', 'later', 'done', 'dropped'];
 
 /**
  * When the roadmap was last reconciled against the repository.
@@ -65,7 +66,7 @@ export const MILESTONE_ORDER: RoadmapMilestone[] = ['now', 'next', 'later', 'don
  * files an issue. It is deliberately not a hard CI failure — blocking an
  * unrelated PR over a stale document is how checks get switched off.
  */
-export const ROADMAP_LAST_REVIEWED = '2026-10-19';
+export const ROADMAP_LAST_REVIEWED = '2026-12-25';
 
 export const AREA_META: Record<RoadmapArea, { label: string; color: string; emoji: string }> = {
   performance:    { label: 'Performance',    color: 'var(--accent-blue,   #58a6ff)', emoji: '⚡' },
@@ -83,6 +84,7 @@ export const STATUS_META: Record<RoadmapStatus, { label: string; color: string; 
   'in-progress': { label: 'In progress', color: 'var(--accent-amber, #f39c12)', description: 'Actively being built' },
   planned:       { label: 'Planned',     color: 'var(--accent-blue,  #58a6ff)', description: 'Committed, not started' },
   idea:          { label: 'Idea',        color: 'var(--text-muted,   #8b949e)', description: 'Captured, no commitment' },
+  dropped:       { label: 'Not doing',   color: 'var(--text-muted,   #8b949e)', description: 'Decided against, for now' },
 };
 
 export const ROADMAP_ITEMS: RoadmapItem[] = [
@@ -205,22 +207,23 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   // ─── M2 — May 2026: Real-user perf + growth ─────────────────────────
   {
     id: 'rm-cloudflare-pages',
-    title: 'Migrate from GitHub Pages to Cloudflare Pages',
+    title: 'Move from GitHub Pages to Cloudflare Pages',
     description:
-      'Filed on the premise that GitHub Pages TTFB is 1.8-2.5 s and that Cloudflare would bring Brotli. Re-measured on 2026-10-19 from ten countries with Globalping, and against a control inside the project: TTFB on GitHub Pages is 127 ms minimum, 189 ms median, 260 ms maximum — nowhere near 1.8-2.5 s — and gzip is already on. The control is push.watchboard.dev, which already runs on Cloudflare, so both platforms can be measured from the same probes at the same moment: median TTFB 75 ms against 177 ms, concentrated in Europe (DE 30 vs 143, ES 40 vs 265, FR 43 vs 124) and reversed in the US and South Africa. So there is about 100 ms of median TTFB to win, not the one to two seconds the item was filed on. What costs a second in Madrid (total 1,219 ms against 132 ms TTFB) and Mumbai (1,274 against 236) is transfer, not the host: the homepage HTML is 735,734 B raw and 90 per cent of it sits in two astro-island props attributes, the larger one 644,321 B. No CDN swap touches that. Keeping the option open has a running cost too: functions/api/push/ is a second implementation of the push API that nothing deploys and nothing compiles, since functions is in the exclude list of tsconfig.check.json. It has already drifted from worker/ by 329, 135, 87, 69 and 29 lines across the handlers, and the Uint8Array/BufferSource fix from #360 exists in only one of the two copies. Full measurement in docs/perf-where-the-time-goes.md. Brotli over gzip is worth perhaps another fifteen per cent of bytes, not seconds. Whatever produced 1.8-2.5 s is not what the site does now. One location and one moment, so it does not settle the question for a reader in Europe or on a cold edge, but it is enough that the P0 should be re-decided on a current measurement rather than executed on this one. The homepage HTML being 739 KB raw is the larger number in that table and belongs to a different item.',
-    status: 'planned', area: 'infrastructure', priority: 'P2', effort: 'S', milestone: 'later',
-    date: '2026-10-19', dependsOn: ['rm-web-vitals'],
+      'Measured on 2026-10-19: about 100 ms of median TTFB to win, mostly in Europe (docs/perf-where-the-time-goes.md).',
+    status: 'dropped', area: 'infrastructure', priority: 'P2', effort: 'S', milestone: 'dropped',
+    date: '2026-12-25',
     outcome:
-      'Not done, and not a performance P0: the measured prize is about 100 ms of median TTFB, Europe-weighted, against 1-2 s claimed. If it happens it should be for Workers, edge control or unifying the push API — with these numbers in view. The 735 KB homepage is the bigger lever and belongs to rm-cut-html-payload.',
+      'Not for now: the measured gain is too small for a move of host.',
   },
   {
     id: 'rm-cut-html-payload',
     title: 'Cut homepage HTML payload',
     description:
-      'The homepage serialises every tracker into the initial HTML. Part of this shipped with the activity index: the factor breakdown moved out to /api/cards/{slug}.json so the HTML stays slim. What is left is the rest of the per-tracker detail. The 157 KB figure has now been re-measured and it was 4.7x optimistic: the live homepage is 735,734 B raw, 168,003 B gzipped, and 90 per cent of it is two astro-island props attributes — the larger one alone 644,321 B. This is also what the multi-region measurement found costing real time: Madrid serves the first byte in 132 ms and finishes in 1,219 ms, Mumbai 236 and 1,274, while a 12 KB page from the same probes finishes in about 230 ms. The depends-on was backwards and is gone: cutting the payload needs no change of host, and it is the larger prize of the two. See docs/perf-where-the-time-goes.md.',
-    status: 'planned', area: 'performance', priority: 'P1', effort: 'M', milestone: 'next',
-    date: '2026-10-19',
-    outcome: 'Re-measured starting point: 735,734 B raw / 168,003 B gzipped, 90 per cent of it in two island props attributes.',
+      'The home page used to serialise every topic into its HTML. It now opens with the edition of the day as plain HTML, carries no React island, and the map has a page of its own.',
+    status: 'shipped', area: 'performance', priority: 'P1', effort: 'M', milestone: 'done',
+    prs: [778, 825], date: '2026-12-24',
+    outcome:
+      'scripts/ci/page-weight.ts holds the home page under 90 KB gzipped and 12 KB of scripts in build-check.yml (it was 168 KB gzipped on 2026-10-19)',
   },
   {
     id: 'rm-og-meta-tags',
@@ -235,11 +238,13 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'rm-globe-cta',
-    title: 'Globe discoverability CTA',
+    title: 'A way into the map and the 3D globe',
     description:
-      'A "View 3D Globe" prompt in the hero or header — the showpiece feature is invisible from the main entry. Trivial effort, high visibility.',
-    status: 'planned', area: 'ux', priority: 'P1', effort: 'XS', milestone: 'next',
-    date: '2026-04-26',
+      'The map was the lower half of the home page and the globe was hard to find from the main entry.',
+    status: 'shipped', area: 'ux', priority: 'P1', effort: 'XS', milestone: 'done',
+    prs: [824], date: '2026-12-24',
+    outcome:
+      'Map is in the site menu of every page, the home page has a picture of the map that leads to /map/, and a topic with places to show links its 3D globe under its map',
   },
   {
     id: 'rm-error-boundaries',
@@ -255,11 +260,13 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'rm-data-freshness',
-    title: 'Per-section "last updated" indicators',
+    title: 'Per-section dates',
     description:
-      'Visible per-section timestamps so readers can judge data recency at a glance. Spec exists from earlier and was never shipped.',
-    status: 'planned', area: 'ux', priority: 'P0', effort: 'S', milestone: 'next',
-    date: '2026-04-26',
+      'Readers can see how recent each block of a topic is.',
+    status: 'shipped', area: 'ux', priority: 'P0', effort: 'S', milestone: 'done',
+    date: '2026-12-22',
+    outcome:
+      'Figures, casualty rows and economy cards show their own date (amber when old), events and military entries are dated, and the top of the page says when the topic was last updated. The who-is-who list has no check date of its own',
   },
 
   // ─── M3 — June 2026: Search + retention ─────────────────────────────
@@ -296,14 +303,13 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'rm-tree-shake-cesium',
-    title: 'Tree-shake Cesium bundle',
+    title: 'Reduce the Cesium bundle',
     description:
-      'Cesium is 4.3 MB and is now deferred past the LCP window rather than reduced — deferImport yields the parse to requestIdleCallback, which moved the cost off the critical path without removing it. Tree-shaking the bundle is still the only thing that shrinks it.',
-    status: 'planned', area: 'performance', priority: 'P2', effort: 'L', milestone: 'later',
-    date: '2026-04-26', dependsOn: ['rm-cut-html-payload', 'rm-cloudflare-pages'],
+      'Cesium is loaded only by the 3D globe, after the page has painted.',
+    status: 'dropped', area: 'performance', priority: 'P2', effort: 'L', milestone: 'dropped',
+    date: '2026-12-25',
     outcome:
-      'Not to be confused with the deferral that shipped in April: that moved the cost, this removes it.',
-
+      'Not for now: it is already out of the way of opening a page.',
   },
   {
     id: 'rm-zod-ci-validation',
@@ -342,11 +348,13 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   // ─── M4 — Q3 2026: Accessibility + content depth ─────────────────────
   {
     id: 'rm-a11y-audit',
-    title: 'Accessibility audit (WCAG 2.1 AA)',
+    title: 'Accessibility audit (WCAG)',
     description:
-      'Keyboard navigation on maps, ARIA attributes, screen reader support across timelines, military tabs, and the globe. Spec must define which components get full a11y vs text alternatives (Cesium has limits).',
-    status: 'planned', area: 'accessibility', priority: 'P1', effort: 'L', milestone: 'next',
-    date: '2026-04-26',
+      'Keyboard paths on maps and panels, names and contrast, reduced motion, and a gate so what was fixed stays fixed.',
+    status: 'shipped', area: 'accessibility', priority: 'P1', effort: 'L', milestone: 'done',
+    prs: [536, 550], date: '2026-12-22',
+    outcome:
+      'e2e/a11y-axe.spec.ts (axe, WCAG 2.2 AA) fails on any new violation, e2e/a11y-keyboard.spec.ts checks what axe cannot; one known violation stays in the baseline (the scrolling ticker of the map)',
   },
   {
     id: 'rm-india-china-russia',
@@ -362,20 +370,21 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     id: 'rm-data-export',
     title: 'Data export (CSV / JSON)',
     description:
-      'Per-section CSV and JSON download buttons, sanitised against Excel formula injection. The machine-readable half already exists — public/api/v1/*.json, /api/cards/{slug}.json, the feeds and the MCP server — so what is missing is the in-page download affordance for a reader who wants one section as a spreadsheet.',
-    status: 'planned', area: 'growth', priority: 'P2', effort: 'S', milestone: 'later',
-    date: '2026-04-26',
+      'Take a topic away as a spreadsheet.',
+    status: 'shipped', area: 'growth', priority: 'P2', effort: 'S', milestone: 'done',
+    prs: [825], date: '2026-12-24',
     outcome:
-      'The API shipped; the buttons did not.',
-
+      'Every topic offers its figures and its events as CSV (src/lib/topic-files.ts) and links the JSON files and their terms at /api/',
   },
   {
     id: 'rm-bundle-analysis',
-    title: 'Bundle analysis + Lighthouse CI budget',
+    title: 'Page weight limit in CI',
     description:
-      'Add rollup-plugin-visualizer + a Lighthouse CI budget so future PRs that bloat the bundle are caught before merge.',
-    status: 'planned', area: 'infrastructure', priority: 'P2', effort: 'S', milestone: 'later',
-    date: '2026-04-26',
+      'A change that makes pages heavy is caught before it is merged.',
+    status: 'shipped', area: 'infrastructure', priority: 'P2', effort: 'S', milestone: 'done',
+    prs: [825], date: '2026-12-24',
+    outcome:
+      'build-check.yml runs scripts/ci/page-weight.ts: a ceiling on the compressed HTML and scripts of each kind of page. No bundle visualiser or Lighthouse budget was added',
   },
   {
     id: 'rm-rss-feed-improvement',
@@ -389,41 +398,45 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
       'Global, breaking, light-scan and per-tracker feeds, with an HTML index, a JSON list and an OPML bundle all discovered automatically from each endpoint\'s feedMeta export',
   },
 
-  // ─── Future: Ideas with no commitment ───────────────────────────────
   {
     id: 'rm-compare-page',
-    title: '/compare page — side-by-side trackers',
+    title: 'Compare topics side by side',
     description:
-      'Side-by-side 2–3 tracker view (e.g. AMLO vs Sheinbaum, AR vs CL economy) for analysts who want to contrast.',
-    status: 'idea', area: 'ux', priority: 'P3', effort: 'M', milestone: 'later',
-    date: '2026-04-26',
+      'Put two or more topics next to each other.',
+    status: 'shipped', area: 'ux', priority: 'P3', effort: 'M', milestone: 'done',
+    prs: [829], date: '2026-12-24',
+    outcome:
+      'On /map/, the compare panel (ComparePanel.tsx) sets topics side by side by what all of them have. It is a panel of the map, not a /compare address',
   },
   {
     id: 'rm-on-this-day',
-    title: '"On This Day" historical view',
+    title: '"On This Day" view',
     description:
-      'Daily chronological view across the 1300+ events embedded in tracker timelines.',
-    status: 'idea', area: 'content', priority: 'P3', effort: 'M', milestone: 'later',
-    date: '2026-04-26',
+      'A daily view across the events of every topic by their anniversary.',
+    status: 'dropped', area: 'content', priority: 'P3', effort: 'M', milestone: 'dropped',
+    date: '2026-12-25',
+    outcome:
+      'Not for now.',
   },
   {
     id: 'rm-migration-corridors',
     title: 'Migration corridors globe layer',
     description:
-      'Visual layer connecting linked trackers (VE → CO → PE → CL, NCA → MX → US). Dataviz for a story Watchboard is uniquely positioned to tell.',
-    status: 'idea', area: 'content', priority: 'P3', effort: 'M', milestone: 'later',
-    date: '2026-04-26',
+      'Lines on the globe between linked migration topics.',
+    status: 'dropped', area: 'content', priority: 'P3', effort: 'M', milestone: 'dropped',
+    date: '2026-12-25',
+    outcome:
+      'Not for now.',
   },
   {
     id: 'rm-tracker-subscriptions',
-    title: 'Per-tracker email / Telegram subscriptions',
+    title: 'Per-topic alerts',
     description:
-      'Subscribe to a specific tracker and hear about it when it moves. Checked on 2026-10-19 and the entry was describing work that had already happened: the web-push half is live. `PushSubscriptionManager` is mounted in BaseLayout, so it is on every page, and it groups the trackers by domain for picking; `worker/handlers/preferences.ts` stores the per-user routing; and the worker is not unwired from a schedule as this entry claimed — `wrangler.toml` carries `crons = ["*/15 * * * *"]` and `worker/index.ts` exports a `scheduled()` handler that calls `handleCron`. It answers at push.watchboard.dev today. ' +
-      'What is genuinely missing is the other two channels: there is no email at all since the newsletter was retired in December 2026 (it collected addresses it never wrote to), and Telegram is a single public channel with no per-user routing at all.',
-    status: 'planned', area: 'growth', priority: 'P3', effort: 'S', milestone: 'later',
-    date: '2026-10-19',
+      'Hear about one topic when it moves.',
+    status: 'shipped', area: 'growth', priority: 'P3', effort: 'S', milestone: 'done',
+    date: '2026-12-22',
     outcome:
-      'Web push per tracker: shipped, and had been for months with the roadmap still asking for it. Per-tracker email and Telegram: not started. Effort M to S, because the hard part — per-user preferences and a delivery schedule — already exists and only needs two more transports.',
+      'Web push per topic and a follow list are live; the newsletter is by domain. Per-topic email and Telegram were not built',
   },
   {
     id: 'rm-embed-widgets',
@@ -438,9 +451,12 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   {
     id: 'rm-print-view',
     title: 'Print-friendly view',
-    description: '@media print styles so analysts can produce briefing PDFs from any tracker.',
-    status: 'idea', area: 'ux', priority: 'P3', effort: 'S', milestone: 'later',
-    date: '2026-04-26',
+    description:
+      'Print any page, or save it as a PDF.',
+    status: 'shipped', area: 'ux', priority: 'P3', effort: 'S', milestone: 'done',
+    prs: [825], date: '2026-12-24',
+    outcome:
+      'src/styles/print.css on every page; a topic has a Print button and writes its chapters out on paper',
   },
   {
     id: 'rm-e2e-tests',
@@ -455,11 +471,13 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'rm-event-partition-scaling',
-    title: 'Event partition scaling',
+    title: 'Split the event files further',
     description:
-      'Daily event JSON files grow linearly; ~85+ trackers × daily files will eventually hit Astro\'s ergonomic limits. Plan migration to content collections with pagination before it bites.',
-    status: 'idea', area: 'infrastructure', priority: 'P3', effort: 'M', milestone: 'later',
-    date: '2026-04-26',
+      'Daily event files grow with time; the idea was to move to paginated content collections.',
+    status: 'dropped', area: 'infrastructure', priority: 'P3', effort: 'M', milestone: 'dropped',
+    date: '2026-12-25',
+    outcome:
+      'Not for now: the daily partitions still do the job.',
   },
 
   // ─── Shipped between the last roadmap sync (#135) and 2026-10-18 ─────
@@ -472,7 +490,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
       'A 30s vertical 1080×1920 brief rendered nightly with Remotion and posted to Telegram and Bluesky: breaking and progress cuts, a canvas globe, per-tracker slides, escalation-ranked selection, and a /videos archive page fed by video/state/daily-log.json. All typography and motion values live in slide-style.ts so Studio preview and production render identically.',
     status: 'shipped', area: 'growth', priority: 'P1', effort: 'XL', milestone: 'done',
     prs: [194, 227, 228, 229, 232, 301], date: '2026-10-18',
-    outcome: 'Publishes unattended every night; the archive at /videos/ records items, KPIs, source tiers and run id per day',
+    outcome: 'Publishes unattended every night to Telegram and Bluesky, in English and Spanish; /videos/ plays them on the site',
   },
   {
     id: 'rm-video-narration',
@@ -634,7 +652,7 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     status: 'shipped', area: 'infrastructure', priority: 'P1', effort: 'S', milestone: 'done',
     prs: [327, 369], date: '2026-10-19',
     outcome:
-      'It now also carries an Open decisions section: the four things waiting on the owner rather than on code — the Cloudflare call, the translation quota, the Android identifier, and the Meta and YouTube credentials — each with the measurement already taken, so the decision is the only work left. They had been scattered across PR bodies, roadmap entries and commit messages, which is the same as nowhere.',
+      'Every secret and variable the workflows read has a row with what breaks without it.',
   },
   {
     id: 'rm-model-single-source',
@@ -694,27 +712,27 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
       'Measured, not assumed, with the production filter over the real render. Overrun: a 29.6 s stand-in leaves its last 1.5 s at exactly the halved music floor (-34.1 dB against -28.2 dB of music alone) — none of the narration survives; the 20.7 s version sits 8 dB above it. Alignment: with the delay applied, the intro window stays at the music floor (-38 dB), the first slide carries the voice (-27.2 dB), the closing line lands inside the video (-26.4 dB) and the last second is clean (-43.5 dB). The cost is one headline at 23 s — three plus the call to action need about 20.5 s and the window after the intro is 20.06 s. The merge step now ffprobes its own output for an audio stream, because an amix that produced none still exits 0.',
   },
 
-  // ─── Now: in flight, or waiting on one decision or credential ────────
   {
     id: 'rm-x-restart',
-    title: 'Restart X posting behind human approval',
+    title: 'X posting',
     description:
-      'X_POSTING_ENABLED is now true and the poster runs, but it sends only entries a human approved in /social/ and X_ALLOW_AUTO_APPROVED stays unset deliberately — the account was suspended once for inauthentic behaviour. The loop is complete as of the approval alerts; what remains is a week of approving real entries and deciding whether the output reads well enough to widen the gate.',
-    status: 'in-progress', area: 'growth', priority: 'P1', effort: 'S', milestone: 'now',
-    prs: [226, 306, 338], date: '2026-10-18', dependsOn: ['rm-social-proposal-alerts'],
+      'Posting to X again after the April suspension, under stricter rules.',
+    status: 'shipped', area: 'growth', priority: 'P1', effort: 'S', milestone: 'done',
+    prs: [226, 306, 338], date: '2026-12-20', dependsOn: ['rm-social-proposal-alerts'],
+    outcome:
+      'Human approvals, and the judge approvals under scripts/lib/x-rules.ts, at most 3 a day. Paused until 2027-01-01 by the monthly spend cap of the X API',
   },
   {
     id: 'rm-video-publishing',
-    title: 'Automate the remaining video destinations',
+    title: 'Instagram, Facebook and YouTube video',
     description:
-      'Instagram Reels, the Facebook Page and YouTube Shorts are written, tested and dormant: each adapter no-ops until its credentials exist, and the public MP4 URL Meta needs is already produced as a rolling release asset. The remaining work is credential creation, which needs the owner accounts — so what could be automated has been: #350 verifies any configured destination read-only, and #356 mints the YouTube refresh token locally, which is the step people get wrong because Google returns an access token and no refresh token, silently, when the consent request omits prompt=consent.',
-    status: 'in-progress', area: 'growth', priority: 'P1', effort: 'M', milestone: 'now',
-    prs: [306, 325, 350, 356], date: '2026-10-18',
+      'Publishing the videos to these three as well. The videos already go to Telegram and Bluesky; the Instagram and Facebook adapters stay written and switched off, YouTube is a stub.',
+    status: 'dropped', area: 'growth', priority: 'P1', effort: 'M', milestone: 'dropped',
+    prs: [306, 325, 350, 356], date: '2026-12-25',
     outcome:
-      'No code remains. The runbook carries the console walkthrough for both, including the Test-users step that otherwise expires a YouTube token after seven days.',
+      'Not for now: it needs accounts and credentials the owner has chosen not to set up.',
   },
 
-  // ─── Next: committed, not started ───────────────────────────────────
   {
     id: 'rm-astro-7',
     title: 'Migrate astro 5 → 7',
@@ -749,41 +767,43 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'rm-hook-vs-brief',
-    title: 'Decide whether the hook-first cut replaces the daily brief',
+    title: 'Decide which cut the daily brief uses',
     description:
-      'Both cuts render from the same data and were measured side by side: 23.06s against 18.05s, with identical 15.0s of news in each — the daily spends 8.0s on a logo intro and an outro, the hook 3.0s on an on-screen CTA, and the hook has a real headline on screen at ~1s against ~4s. Part of the original argument was that opening on branding wastes the only moment that decides whether anyone watches, and the narration change already fixed that half in the audio. What is left is a judgement about audience, so the switch is now a repository variable: VIDEO_CUT=hook publishes the hook cut, unset keeps the daily brief. Flipping it is the whole adoption cost, and flipping it back is the whole reversal cost.',
-    status: 'planned', area: 'growth', priority: 'P2', effort: 'S', milestone: 'next',
-    prs: [228, 229, 353], date: '2026-10-18', dependsOn: ['rm-video-narration'],
+      'The logo-first brief against the hook-first cut.',
+    status: 'shipped', area: 'growth', priority: 'P2', effort: 'S', milestone: 'done',
+    prs: [228, 229, 353], date: '2026-12-09', dependsOn: ['rm-video-narration'],
     outcome:
-      'The decision is a variable now, not a code change. Both files are rendered in video/output/ for a look.',
-
+      'Decided: the two alternate by ISO week (#243, video/src/select-cut.ts). Since then the daily brief comes from the new video formats, and those two cuts run only with VIDEO_FORMAT=legacy',
   },
   {
     id: 'rm-spanish-narration',
-    title: 'Spanish narration reads English headlines',
+    title: 'Spanish narration reads Spanish',
     description:
-      'The Spanish track spoke the English headlines with a Spanish closing line. The source it needed turned out to exist — 57 trackers carry their own heroHeadline in data-es/meta.json, which the homepage has read since the /es/ cards landed and the video never did — so the video pipeline now carries headlineEs and the narration speaks it. What it cannot do is speak it today: measured 2026-10-19, not one of those 57 translations is current. Median 189 days behind the English meta, minimum 60, maximum 212; ukraine-war said "Colapsa el alto al fuego de Pascua" while the English headline was about US sanctions waivers. A brief that reads a six-month-old headline as today news is worse than one that reads today news in the wrong language, so the translation is gated on freshness (within a day of the English) and every line that falls back is named in the run log. Today that is every line. The root cause was not the video: translate-data.yml had its schedule commented out ("translations done locally via OpenClaw Bedrock") and its last three runs were 12-14 April 2026. It is scheduled again as of 19 Oct 2026 — weekly instead of daily, one locale per day (Sunday es, Tuesday fr, Thursday pt) at 22:00 UTC, which is eight hours after the nightly and inside the gap between the 18:00 and 00:00 hourly scans. One run costs the quota of a single locale rather than three, and a day that fails costs that locale a week rather than taking the other two with it. The last one failed with "Claude Code returned an error result: You have hit your limit · resets Apr 17, 2pm (UTC)" — the Max subscription quota the nightly data pipeline also draws on, which the YAML comment says in its own words ("Was consuming Claude Max rate limit"). So re-enabling the cron is not the fix by itself; the fix is a quota that fits, which is a weekly pass, or the top ten trackers rather than all 57, or a key that is not the one the nightly uses. The Spanish site has been frozen since, not just the narration — and not only the Spanish: `scripts/check-translation-freshness.ts`, which the nightly now runs non-blocking into its step summary, reports es, fr and pt each with all 57 trackers stale, median 189 days, worst 212. That report is the part that was missing in April: a locale that stops moving is invisible, because every page still renders. Still unsettled separately: nothing publishes the Spanish cut at all — the breaking job mixes narration-es.mp3 into a -narrated-es.mp4 no destination reads, and the progress job does not mix it.',
-    status: 'in-progress', area: 'growth', priority: 'P1', effort: 'S', milestone: 'now',
-    prs: [364, 367, 368, 370],
-    date: '2026-10-19', dependsOn: ['rm-video-narration'],
+      'The Spanish track used to read English headlines, and nothing published it.',
+    status: 'shipped', area: 'growth', priority: 'P1', effort: 'S', milestone: 'done',
+    prs: [364, 367, 368, 370], date: '2026-12-24',
     outcome:
-      'The plumbing is done and gated; what is left is not in the video at all. Give translate-data.yml a budget it can live inside and the Spanish brief starts speaking Spanish on its own, with no further change — the gate opens per tracker as each translation catches up.',
+      'The Spanish cut is a checked translation with its own voice, posted to the separate Spanish channels (public/_social/video-post-2026-12-24.json records bluesky-es)',
   },
   {
     id: 'rm-alerts-panel-flake',
-    title: 'Investigate the alerts-panel e2e flake',
+    title: 'The alerts-panel e2e flake',
     description:
-      'alerts-panel.spec.ts showed a failure in one run and passed on retry, and was never investigated. The dossier flake next to it turned out to be broadcast mode flying the camera mid-click, found only by running a control three times with and without the fix.',
-    status: 'planned', area: 'reliability', priority: 'P2', effort: 'S', milestone: 'next',
-    date: '2026-10-18',
+      'alerts-panel.spec.ts failed once and passed on retry. The spec was rewritten with the map and topic pages since.',
+    status: 'shipped', area: 'reliability', priority: 'P2', effort: 'S', milestone: 'done',
+    date: '2026-12-25',
+    outcome:
+      'No retried or failed test in the last six successful E2E runs on main as of 2026-12-25. The cause of the October failure was never identified',
   },
   {
     id: 'rm-cloudflare-token',
     title: 'Wire or revoke CLOUDFLARE_API_TOKEN',
     description:
-      'The secret has been set since April and is read by zero workflows; its only mention is a plan document, the worker-deploy workflow does not exist and the account id was never set. Either it belongs to the Pages migration or it should be revoked.',
-    status: 'planned', area: 'infrastructure', priority: 'P2', effort: 'XS', milestone: 'next',
-    date: '2026-10-18', dependsOn: ['rm-cloudflare-pages'],
+      'The secret was set and no workflow read it.',
+    status: 'shipped', area: 'infrastructure', priority: 'P2', effort: 'XS', milestone: 'done',
+    date: '2026-12-15',
+    outcome:
+      'deploy-worker.yml deploys the Worker with it (and CLOUDFLARE_ACCOUNT_ID); kv-newsletter-audit.yml reads it too',
   },
 
   {
@@ -822,24 +842,24 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
 
   {
     id: 'rm-tauri-android',
-    title: 'Android app: the plan is written, the decision is not',
+    title: 'Android app',
     description:
-      'docs/superpowers/plans/2026-08-19-tauri-android-play-store.md wraps the existing PWA in a Tauri v2 shell and ships a signed AAB to the Play internal track on every version tag, ported from a working pipeline in a sibling repo. It is unimplemented on purpose: its own Task 1 is a decision nobody else can take, because the Android identifier is permanent after the first Play Console upload and the content-delivery strategy depends on a number the plan could only estimate. That number is now measured — dist/ is 2.3 GB, and that is with per-event OG images capped at 25, so a full build is larger. The three non-default locale trees are 231 MB each, og/ 216 MB, pagefind 128 MB, briefing 114 MB, api 90 MB. Play caps a base module compressed download at 200 MB, so bundling dist/ is not a close call and not fixable by trimming: English-only without og/ and pagefind is still around a gigabyte. Task 1 therefore answers itself — the shell must remote-load watchboard.dev — and that is the shape Google removes as webview spam under its minimum-functionality policy. ADR-0003 replaces the Tauri route with a Trusted Web Activity built by Bubblewrap: Chrome renders it rather than a vendor WebView (which matters when the product is a Cesium globe), the host app cannot read the cookies or localStorage of the page it shows, Digital Asset Links binds app to domain, and the toolchain drops from Rust plus the Android NDK plus four cross-compile targets to a JDK and an npm CLI. The site needs no change at all: a TWA runs on the real origin, which is already in the push allowlist. Effort XL to M.',
-    status: 'planned', area: 'growth', priority: 'P3', effort: 'M', milestone: 'later',
-    prs: [363, 366], date: '2026-10-19',
+      'A Trusted Web Activity of the site, as proposed in ADR-0003.',
+    status: 'dropped', area: 'growth', priority: 'P3', effort: 'M', milestone: 'dropped',
+    prs: [363, 366], date: '2026-12-25',
     outcome:
-      'One of the two cross-origin bugs its adversarial review found was real today, not only under Tauri, and is fixed in #366: the service-worker guard compared against a hard-coded watchboard.dev, so every self-hosted instance and every localhost unregistered its own worker on each load. The other, the push API CORS allowlist, is deliberately left alone — widening a security control for a client that does not exist yet is not a fix.',
+      'Not for now: the site already installs from the browser.',
   },
 
-  // ─── Later: captured, no commitment ─────────────────────────────────
   {
     id: 'rm-triage-archive-may',
-    title: 'Publish the May triage archive, or leave it in git',
+    title: 'Publish the May triage archive',
     description:
-      'The audit page offers each weekly triage archive the light scan finds on disk, and the three May 2026 weeks exist only as local files: 9,426 entries, 4,525 unique, 7 MB. Committing them would add May 7-21 to the public audit page permanently; the same entries are already recoverable from the triage log as it stood in git. There is no history at all between 1 June and 16 August, because none was recorded.',
-    status: 'idea', area: 'growth', priority: 'P3', effort: 'XS', milestone: 'later',
-    date: '2026-10-18',
-    outcome: 'Recoverable with: git show f654050be:public/_hourly/triage-log.json',
+      'Three weeks of May 2026 triage entries that exist only outside the public audit page.',
+    status: 'dropped', area: 'growth', priority: 'P3', effort: 'XS', milestone: 'dropped',
+    date: '2026-12-25',
+    outcome:
+      'Not for now: they stay recoverable from git.',
   },
 ];
 
@@ -856,6 +876,7 @@ export function counts() {
     inProgress: ROADMAP_ITEMS.filter((i) => i.status === 'in-progress').length,
     planned: ROADMAP_ITEMS.filter((i) => i.status === 'planned').length,
     idea: ROADMAP_ITEMS.filter((i) => i.status === 'idea').length,
+    dropped: ROADMAP_ITEMS.filter((i) => i.status === 'dropped').length,
     total: ROADMAP_ITEMS.length,
   };
 }
