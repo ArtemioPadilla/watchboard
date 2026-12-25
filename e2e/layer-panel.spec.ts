@@ -52,7 +52,7 @@ test.describe('2D layer panel groups', () => {
     await expect(page.locator('.leaflet-container:visible').first()).toBeVisible({ timeout: 30_000 });
     await page.locator('.map-layers-toggle:visible').first().click();
     const panel = page.locator('.map-layers-panel:visible').first();
-    await expect(panel.locator('.map-layers-group[data-group="tracker"] .map-layers-group-title')).toHaveText(/Del tracker/i);
+    await expect(panel.locator('.map-layers-group[data-group="tracker"] .map-layers-group-title')).toHaveText(/De este tema/i);
     await expect(panel.locator('.map-layers-group[data-group="live"] .map-layers-group-title')).toHaveText(/En vivo/i);
     await expect(panel.locator('[data-layer="noFlyZones"]')).toContainText('Zonas de exclusión aérea');
   });
