@@ -42,7 +42,7 @@ const groups = rowGroups({ current: said(split.current), earlier: said(split.ear
           const own = !!svgPoints && e.source.startsWith(e.seriesSource!.name);
           return (
             <div class="econ-card">
-              <h3 class="econ-label" lang={e.name.lang}>{e.name.text}</h3>
+              <h3 class="econ-label en-mark" lang={e.name.lang}>{e.name.text}</h3>
               <div class="econ-value" lang={e.figure.lang}>{e.figure.text}</div>
               {e.moved.text && <div class="econ-change"><span aria-hidden="true">{e.direction === 'up' ? '▲' : '▼'}</span> <span lang={e.moved.lang}>{e.moved.text}</span></div>}
               {svgPoints && (

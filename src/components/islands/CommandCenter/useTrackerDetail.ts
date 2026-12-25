@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Locale } from '../../../i18n/translations';
-import { fallbackLang } from '../../../lib/fallback-lang';
-import type { Bilingual } from '../../../lib/topic-facts';
+import { sayIn as say, type Translated } from '../../../lib/topic-facts';
 import type { TrackerCardDetail } from '../../../lib/tracker-directory-utils';
 
 /**
@@ -49,9 +48,8 @@ export function prefetchTrackerDetail(slug: string): void {
 }
 
 /** A text of the detail in the page's language, or in English and marked so. */
-export function sayIn(locale: Locale, text: Bilingual | undefined): { text: string; lang?: 'en' } | undefined {
-  if (!text) return undefined;
-  return locale === 'es' && text.es ? { text: text.es } : { text: text.text, lang: fallbackLang(locale, true) };
+export function sayIn(locale: Locale, text: Translated | undefined): { text: string; lang?: 'en' } | undefined {
+  return text && say(locale, text);
 }
 
 /** The detail of several topics, as they arrive; `loading` until every one has answered. */

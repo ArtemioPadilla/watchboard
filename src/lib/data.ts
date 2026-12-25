@@ -43,6 +43,7 @@ import { deriveKpis, deriveMeta, inheritDayCounters } from './day-count';
 import { inOrder } from './chapters';
 import { partitionYear } from './timeline-utils';
 import { cachedMemory, eventFromMemory, lookup, type EventText } from './translation-memory';
+import { withOwnNumbers } from './own-numbers';
 
 // ── Eagerly load all tracker data at build time ──
 const dataModules = import.meta.glob<{ default: unknown }>(
@@ -129,7 +130,7 @@ function servableLocaleFile(slug: string, locale: Locale, rel: string, enData: u
     served = {
       data: recorded === null || enData === undefined || enData === null
         ? undefined
-        : servedLocaleData({ rel, recorded, englishBytesHash: () => englishSourceHash(slug, rel), enData, localeData: unwrapModule(localeMod) }),
+        : withOwnNumbers(servedLocaleData({ rel, recorded, englishBytesHash: () => englishSourceHash(slug, rel), enData, localeData: unwrapModule(localeMod) }), locale),
     };
     servedCache.set(cacheKey, served);
   }
@@ -376,6 +377,15 @@ export function loadTrackerData(
   const political = publishedPolitical(z.array(PolItemSchema).parse(servedSection('political', 'political.json') ?? []));
   const metaServed = getServedTrackerData(slug, 'meta.json', locale);
   const storedMeta = MetaSchema.parse(metaServed.data);
+  // One changed sentence turns the whole file back to English: the opening's own texts are looked up one by one.
+  const ownText: NonNullable<EnglishFallback['ownText']> = {};
+  if (metaServed.english && locale) {
+    const memory = cachedMemory(locale);
+    for (const [part, field] of [['headline', 'heroHeadline'], ['summary', 'heroSubtitle'], ['note', 'footerNote']] as const) {
+      const own = storedMeta[field] && lookup(memory, storedMeta[field]);
+      if (own) { storedMeta[field] = own; ownText[part] = true; }
+    }
+  }
   const meta = ownConfig ? deriveMeta(storedMeta, ownConfig, buildNow) : storedMeta;
 
   const digests = readerDigests(z.array(DigestEntrySchema).parse(getTrackerData(slug, 'digests.json', locale) ?? []));
@@ -397,6 +407,7 @@ export function loadTrackerData(
   if (locale && locale !== 'en') {
     baseData.englishFallback = { meta: metaServed.english, kpis: kpisServed.english, eventIds: englishEventIds, eras: englishEras };
     if (Object.keys(sectionFallback).length > 0) baseData.englishFallback.sections = sectionFallback;
+    if (Object.keys(ownText).length > 0) baseData.englishFallback.ownText = ownText;
   }
 
   // Check if this is an aggregate tracker — if so, merge child data
@@ -428,6 +439,7 @@ export function loadTrackerData(
           [...parts, { meta: false, kpis: false, eventIds: [], eras: ['Aggregated Events'] }],
           {
             meta: baseData.englishFallback.meta,
+            ownText: baseData.englishFallback.ownText,
             kpis: baseData.kpis.length > 0 ? baseData.englishFallback.kpis : childrenData.some((c) => c.englishFallback?.kpis),
           },
         );

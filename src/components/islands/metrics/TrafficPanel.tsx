@@ -152,7 +152,7 @@ function WindowView({ w, file, win, people }: { w: WindowStats; file: TrafficFil
       </details>
 
       <details style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-        <summary style={{ cursor: 'pointer', minHeight: '24px' }}>Entry pages, top trackers and pages, languages, devices and countries</summary>
+        <summary style={{ cursor: 'pointer', minHeight: '24px' }}>Entry pages, top topics and pages, languages, devices and countries</summary>
       <DepthTable
         label="Sessions by entry page type"
         captionText="The kind of page each session started on."
@@ -162,7 +162,7 @@ function WindowView({ w, file, win, people }: { w: WindowStats; file: TrafficFil
       <h3 style={subhead}>Top lists</h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem' }}>
         <ListTable label="Top entry pages" head={['Path', 'Sessions']} rows={w.topEntryPaths.map((p) => [p.path, p.sessions])} />
-        <ListTable label="Top trackers (sessions that opened any of its pages; entered there)" head={['Tracker', 'Sessions']} rows={w.topTrackers.map((x) => [x.slug, `${fmtNum(x.sessions)} (${fmtNum(x.entrySessions)})`])} />
+        <ListTable label="Top topics (sessions that opened any of its pages; entered there)" head={['Tracker', 'Sessions']} rows={w.topTrackers.map((x) => [x.slug, `${fmtNum(x.sessions)} (${fmtNum(x.entrySessions)})`])} />
         <ListTable label="Top pages by pageviews" head={['Path', 'Pageviews']} rows={w.topPages.map((p) => [p.path, p.pageviews])} />
       </div>
 

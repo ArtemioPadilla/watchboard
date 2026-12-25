@@ -5,7 +5,7 @@
 import { t, tf, type Locale } from '../i18n/translations';
 import { yearLabel } from './chapters';
 import { rank, score, type Doc } from './match';
-import type { Bilingual, TopicFacts } from './topic-facts';
+import type { Translated, TopicFacts } from './topic-facts';
 
 // ── Types ──
 
@@ -52,11 +52,11 @@ export interface TrackerCardShell {
   /** Single hero thumbnail for the compact row — full gallery lives in detail. */
   latestEventMedia?: { url: string; source: string; tier: number };
   /**
-   * Spanish translation of the hero headline. Kept in the shell (not the
-   * lazy-fetched detail) so collapsed cards on /es/ render correctly on
-   * first paint, before the detail arrives.
+   * The headline in the page's language, where its translation is served. Kept
+   * in the shell (not the lazy-fetched detail) so collapsed cards render
+   * correctly on first paint, before the detail arrives.
    */
-  headlineEs?: string;
+  ownHeadline?: string;
   isBreaking?: boolean;
   // Scalars used by the relevance sort that runs at first paint. Cheap (3
   // numbers per tracker) so they stay inline rather than blocking sort on a
@@ -72,9 +72,9 @@ export interface TrackerCardShell {
 export interface TrackerCardDetail {
   slug: string;
   /** Tells the same story as the headline: both open the topic's own page. */
-  summary?: Bilingual;
+  summary?: Translated;
   /** Its latest events with a picture, newest first. */
-  stories: { day: string; title: Bilingual; detail?: Bilingual; image: { url: string; source: string; tier: number } }[];
+  stories: { day: string; title: Translated; detail?: Translated; image: { url: string; source: string; tier: number } }[];
   facts: TopicFacts;
 }
 

@@ -2245,3 +2245,35 @@ body::before {
 @media (max-width: 767px) {
   .cc-group { inset: 0; width: auto; border: 0; border-radius: 0; }
 }
+
+/* ── What stays in English on a page in another language ──
+   `lang="en"` tells a screen reader and a translator; this tells the reader.
+   A text says so when it has `en-mark` and its translation is missing; a link
+   of the menu, the footer or with `en-mark`, when it leaves the page's language. */
+html[lang='es'] { --in-english: 'en inglés'; }
+html[lang='fr'] { --in-english: 'en anglais'; }
+html[lang='pt'] { --in-english: 'em inglês'; }
+html:is([lang='es'], [lang='fr'], [lang='pt']) .en-mark[lang='en']::after,
+html[lang='es'] a.en-mark[href^='/']:not([href^='/es/'])::after,
+html[lang='fr'] a.en-mark[href^='/']:not([href^='/fr/'])::after,
+html[lang='pt'] a.en-mark[href^='/']:not([href^='/pt/'])::after {
+  content: '(' var(--in-english) ')';
+  margin-left: 0.4em;
+  font: 400 0.75rem/1.4 var(--font-text);
+  color: var(--text-muted);
+}
+/* The menu and the footer have no room for the words in every entry. */
+html:is([lang='es'], [lang='fr'], [lang='pt']) :is(.site-footer, .sh-panel) a[hreflang='en']::after,
+html[lang='fr'] .sh-nav a:not([href^='/fr/'])::after,
+html[lang='pt'] .sh-nav a:not([href^='/pt/'])::after {
+  content: 'EN';
+  content: 'EN' / var(--in-english);
+  align-self: flex-start;
+  margin-left: 3px;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--text-muted);
+}
+/* On the entry's own margin: the menu keeps its width. */
+.sh-nav a { position: relative; }
+html .sh-nav a[href]::after { position: absolute; top: 2px; right: -4px; margin: 0; }

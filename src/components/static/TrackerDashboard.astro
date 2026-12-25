@@ -46,7 +46,7 @@ import { globeOffered } from '../../lib/globe-offer';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
 import { withoutRepeats } from '../../lib/latest-events';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
-import { FALLBACK_LANG, fallbackLang, NO_FALLBACK } from '../../lib/fallback-lang';
+import { FALLBACK_LANG, fallbackLang, metaEnglish, NO_FALLBACK } from '../../lib/fallback-lang';
 import { FRAME_NAMES, FRAME_ORDER, pageFrame, topicOpen, topicTitle } from '../../lib/page-frame';
 import { claimsNewestFirst, peopleNewestFirst, tollNewestFirst } from '../../lib/newest-first';
 import { eventPlacesFor } from '../../lib/event-places-build';
@@ -59,6 +59,7 @@ import { dashboardDescription, dashboardFaqAnswers } from '../../lib/dashboard-s
 import { resolveMapProfile } from '../../lib/map-profile';
 import { localCategories, localText, topicName } from '../../lib/local-text';
 import { dateRow, datesAhead, TOPIC_DATES_SHOWN, UPCOMING_TEXT } from '../../lib/upcoming';
+import { editionTexts } from '../../lib/edition-node';
 import { loadUpcoming } from '../../lib/upcoming-node';
 import { eventLink, spanishPagesOf } from '../../lib/event-link';
 import DateList from './DateList.astro';
@@ -116,7 +117,7 @@ const payloadAllEnglish = !isEnglish && !localizedPayload;
 const categories = localCategories(config.map?.categories ?? [], locale);
 const name = topicName(slug, config.shortName, locale);
 // A name that is the same in both ("Artemis II") reads right either way.
-const nameLang = locale === 'fr' || locale === 'pt' ? localText(config.shortName, locale).lang : undefined;
+const nameLang = (locale === 'fr' || locale === 'pt') && name === config.shortName ? localText(config.shortName, locale).lang : undefined;
 // A frozen tracker (scripts/lib/freezer.ts) is not updated automatically:
 // say paused, and why in the tooltip.
 const frozenSince = pausedSince(config);
@@ -171,7 +172,7 @@ const todayFirst = frame === 'country' && live;
 /** What a story that ended was; its newest rows then keep the event the headline tells. */
 const story = contents ? topicStory(slug, locale) : undefined;
 const told = story ? undefined : headlineEvent(plain(meta.heroHeadline), withoutRepeats(flatEvents));
-const latest = latestRows(flatEvents, { slug, locale, basePath, except: told?.id, english: englishEventIds, spanish: spanishPages });
+const latest = latestRows(flatEvents, { slug, locale, basePath, except: told?.id, english: englishEventIds, spanish: spanishPages, say: (text) => localText(text, locale), told: isEnglish ? undefined : editionTexts(slug, locale) });
 const latestTitle = sectionName('latest', [], locale, FRAME_NAMES[frame][locale]).label;
 const profile = resolveMapProfile(config);
 
@@ -186,11 +187,11 @@ const faqSchema = isEnglish ? {
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": `What is the ${config.name}?`, "acceptedAnswer": { "@type": "Answer", "text": faq.whatIs } },
-    { "@type": "Question", "name": "How often is this tracker updated?", "acceptedAnswer": { "@type": "Answer", "text": faq.howOften } },
+    { "@type": "Question", "name": "How often is this topic updated?", "acceptedAnswer": { "@type": "Answer", "text": faq.howOften } },
     { "@type": "Question", "name": "How many events are tracked?", "acceptedAnswer": { "@type": "Answer", "text": faq.howMany } },
   ],
 } : null;
-const pageDescription = dashboardDescription({ locale, story, configDescription: config.description, heroSubtitle: meta.heroSubtitle, metaIsEnglish: Boolean(fallback.meta) });
+const pageDescription = dashboardDescription({ locale, story, configDescription: config.description, heroSubtitle: meta.heroSubtitle, metaIsEnglish: metaEnglish(fallback, 'summary') });
 ---
 <BaseLayout
   title={topicTitle(name, frame, live, sections.map((x) => x.id), locale)}
@@ -207,7 +208,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
     <TopicOpening
       slug={slug} name={name} nameLang={nameLang} meta={meta} story={story} told={told} toldHref={told && (isEnglish || spanishPages?.has(told.id)) ? eventLink({ tracker: slug, id: told.id, day: told.resolvedDate }, locale, basePath).href : undefined} locale={locale} basePath={basePath}
       domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : config.status === 'archived' ? 'archived' : 'closed'}
-      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} englishMeta={fallback.meta} reviewDays={config.ai?.updateIntervalDays}
+      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} fallback={fallback} reviewDays={config.ai?.updateIntervalDays}
     >
       {contents ? <TopicContents chapters={parts} locale={locale} /> : opening && <TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} />}
     </TopicOpening>
@@ -215,7 +216,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
     {sections.map(({ id, name: title }) => {
       switch (id) {
         case 'latest': return contents && (
-          <div class="topic-section"><TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} summary={story && meta.heroSubtitle} summaryLang={fallbackLang(locale, Boolean(fallback.meta))} /></div>
+          <div class="topic-section"><TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} summary={story && meta.heroSubtitle} summaryLang={fallbackLang(locale, metaEnglish(fallback, 'summary'))} /></div>
         );
         case 'video': return video && storyLocale && (
           <section class="topic-section" id={SECTION_ANCHOR.video} data-testid="topic-video">
@@ -235,7 +236,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
             <div class="topic-map-head">
               <h2 lang={title.lang}>{title.label}</h2>
               {/* The 3D page only where the globe has places to show (globe-offer.ts). */}
-              {globeOffered(config, data) && <a href={`${basePath}${slug}/globe/`} class="topic-globe-link">{w.globe}</a>}
+              {globeOffered(config, data) && <a href={`${basePath}${slug}/globe/`} class="topic-globe-link en-mark">{w.globe}</a>}
             </div>
             <TopicMap client:visible={{ rootMargin: '300px' }} trackerSlug={slug} dataUrl={dataUrl} locale={locale} categories={categories} mapCenter={config.map?.center} mapBounds={config.map?.bounds} weatherPoints={config.globe?.weatherPoints} liveLayers={config.map?.liveLayers} staticLayers={layersWithData(config.map?.staticLayers, config.map?.radioCountryCodes)} radioCountryCodes={config.map?.radioCountryCodes} mapProfile={profile} isHistorical={!live} endDate={config.endDate} />
             <DegradedSources client:idle trackerSlug={slug} />
@@ -279,7 +280,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
     <TopicFiles slug={slug} dataUrl={dataUrl} locale={locale} />
     {isEnglish && <EmbedModal trackerSlug={slug} trackerName={config.shortName} />}
     <SourceLegend locale={locale} />
-    <TopicNote meta={meta} locale={locale} english={fallback.meta} />
+    <TopicNote meta={meta} locale={locale} english={metaEnglish(fallback, 'note')} />
     <SearchFacets kind="tracker" config={config} locale={locale} />
   </main>
 

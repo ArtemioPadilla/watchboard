@@ -66,7 +66,7 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
     </p>
   ) : (
     <p class="embed-docs-lead">
-      For journalists, bloggers and newsrooms: every Watchboard tracker has a small card that goes in an article with an
+      For journalists, bloggers and newsrooms: every Watchboard topic has a small card that goes in an article with an
       <code>&lt;iframe&gt;</code> and keeps itself current: the code you paste never changes, the card does.
       <strong>Embedding it is free: no need to ask</strong>, as long as the card stays unmodified, with its attribution,
       the link back and the AI label intact (<a href="#license">conditions</a>).
@@ -99,12 +99,12 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
         </>
       ) : (
         <>
-          <li>The tracker's name and icon, and its day count (days since the tracker's start date).</li>
+          <li>The topic's name and icon, and its day count (days since the topic's start date).</li>
           <li>
             On topics still followed, a freshness badge computed in the reader's browser: <strong>Up to date</strong> if every figure
             it shows was checked in the last {EMBED_FRESH_DAYS} days. If one is older there is no badge, and the days they were checked are in amber.
           </li>
-          <li>The tracker's first three key figures (KPIs), the same ones that head its dashboard, without their notes, "disputed" where sources disagree, and the days they were checked. Each links the page it comes from; an asterisk marks those that have none yet.</li>
+          <li>The topic's first three key figures (KPIs), the same ones that head its dashboard, without their notes, "disputed" where sources disagree, and the days they were checked. Each links the page it comes from; an asterisk marks those that have none yet.</li>
           <li>An "Open on Watchboard" link to the full dashboard, with sources, map and timeline.</li>
           <li>The label "{shortDisclosureLabel('ai', 'en')}", linking to the methodology.</li>
         </>
@@ -127,12 +127,12 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
 
   <section id="code">
     <h2>{es ? 'Código y vista previa' : 'Code and live preview'}</h2>
-    <p>{es ? 'Elige el tema y las opciones, copia el código y pégalo en el modo HTML de tu editor.' : 'Pick a tracker and the options, copy the code and paste it into your editor\'s HTML mode.'}</p>
+    <p>{es ? 'Elige el tema y las opciones, copia el código y pégalo en el modo HTML de tu editor.' : 'Pick a topic and the options, copy the code and paste it into your editor\'s HTML mode.'}</p>
 
     <div class="embed-gen" data-embed-generator data-site={site} data-base={basePath}>
       <div class="embed-gen-controls">
         <label>
-          <span>{es ? 'Tema' : 'Tracker'}</span>
+          <span>{es ? 'Tema' : 'Topic'}</span>
           <select data-embed-field="slug">
             {trackers.map((t) => <option value={t.slug} selected={t.slug === slug}>{t.name}</option>)}
           </select>

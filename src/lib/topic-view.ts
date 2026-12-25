@@ -155,6 +155,8 @@ export interface LatestRow {
   /** The event's page. Absent where the page has no version in this language: the row opens in place. */
   href?: string;
   detail?: string;
+  /** The text can wait for its translation when the title has it. */
+  detailLang?: string;
   /** Who stands behind it, best tier first: "Reuters" or "Reuters +2". */
   publisher?: string;
   sources: Pick<Source, 'name' | 'url' | 'tier'>[];
@@ -192,24 +194,33 @@ export function openingBlock(o: { frame: string; chapters: number; dated: number
  * What changed: the newest events, without the one the headline above already
  * tells. Dates, not "3 hours ago": the page is built once and read for hours.
  */
-export function latestRows(events: readonly FlatEvent[], o: { slug: string; locale: Locale; basePath: string; except?: string; english?: ReadonlySet<string>; spanish?: ReadonlySet<string> }): LatestRow[] {
+export function latestRows(events: readonly FlatEvent[], o: { slug: string; locale: Locale; basePath: string; except?: string; english?: ReadonlySet<string>; spanish?: ReadonlySet<string>; say?: Say['text']; told?: ReadonlyMap<string, { title?: string; text?: string }> }): LatestRow[] {
+  // An event is served in the page's language only whole. In a row, its title reads by itself: the day's
+  // edition may have told it already, or the memory hold it while its text waits.
+  const said = (e: FlatEvent): Pick<LatestRow, 'title' | 'lang' | 'detail' | 'detailLang'> => {
+    if (o.locale === 'en' || !o.english?.has(e.id)) return { title: e.title, detail: e.detail };
+    const told = o.told?.get(e.id);
+    const own = (text: string, edition: string | undefined): Said => (edition ? { text: edition } : o.say?.(text) ?? { text, lang: 'en' });
+    const title = own(e.title, told?.title);
+    const detail = own(e.detail, told?.text);
+    return { title: title.text, ...(title.lang ? { lang: title.lang } : {}), detail: detail.text, ...(detail.lang ? { detailLang: detail.lang } : {}) };
+  };
   /** The event's page in the page's language, where there is one. */
   const page = (e: FlatEvent): string | undefined =>
     o.locale === 'en' ? eventPermalink(o.slug, e.resolvedDate, e.id, o.basePath)
       : o.locale === 'es' && o.spanish?.has(e.id) ? eventPermalink(o.slug, e.resolvedDate, e.id, spanishBase(o.basePath)) : undefined;
   const newest = selectLatestEvents([...events]);
   const list = newest.length > 3 ? newest.filter((e) => e.id !== o.except) : newest;
-  return list.map((e) => ({
+  return list.map((e) => { const { detail, detailLang, ...title } = said(e); return ({
     id: e.id,
     day: e.resolvedDate,
-    title: e.title,
-    ...(o.locale !== 'en' && o.english?.has(e.id) ? { lang: 'en' } : {}),
-    ...(page(e) ? { href: page(e) } : { detail: e.detail }),
+    ...title,
+    ...(page(e) ? { href: page(e) } : { detail, ...(detailLang ? { detailLang } : {}) }),
     publisher: publisherOf(e.sources),
     sources: e.sources,
     unverified: e.status === 'unverified',
     ...(firstPublished(e.sources, e.resolvedDate) ? { published: firstPublished(e.sources, e.resolvedDate) } : {}),
-  }));
+  }); });
 }
 
 /** "21 Dec", and the year once it is not this one. */

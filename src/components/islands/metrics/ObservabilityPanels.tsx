@@ -271,7 +271,7 @@ const QUOTA_STYLE: Record<QuotaReadingLite['level'], { label: string; color: str
   unknown: { label: 'Unknown', color: 'var(--text-muted)', icon: '○' },
   ok: { label: 'OK', color: 'var(--accent-green)', icon: '●' },
   warn: { label: 'Warning, 85% or more', color: 'var(--accent-amber)', icon: '▲' },
-  critical: { label: 'Critical, 95% or more: slow trackers skipped', color: 'var(--accent-red)', icon: '■' },
+  critical: { label: 'Critical, 95% or more: slow topics skipped', color: 'var(--accent-red)', icon: '■' },
   rejected: { label: 'Cut off', color: 'var(--accent-red)', icon: '■' },
 };
 

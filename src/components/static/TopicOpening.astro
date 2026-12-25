@@ -8,14 +8,14 @@
 import ShareButton from './ShareButton.astro';
 import type { Meta } from '../../lib/schemas';
 import type { FlatEvent } from '../../lib/timeline-utils';
-import type { Locale } from '../../i18n/translations';
+import { t, type Locale } from '../../i18n/translations';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import FreshnessBadge from '../islands/FreshnessBadge.tsx';
 import TopicAlerts from '../islands/TopicAlerts';
 import FollowButton from './FollowButton.astro';
 import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
-import { fallbackLang } from '../../lib/fallback-lang';
+import { fallbackLang, metaEnglish, NO_FALLBACK, type EnglishFallback } from '../../lib/fallback-lang';
 import { overdueHours } from '../../lib/ago';
 import { glossarist } from '../../lib/glossary';
 import { STORY_PROVENANCE } from '../../lib/topic-stories';
@@ -40,23 +40,27 @@ interface Props {
   told?: FlatEvent;
   /** That event's page, where it exists in the page's language. */
   toldHref?: string;
-  englishMeta?: boolean;
+  /** What of the opening is still in English (fallback-lang.ts). */
+  fallback?: Pick<EnglishFallback, 'meta' | 'ownText'>;
   /** How many days it usually takes to be reviewed; the badge warns only well past that. */
   reviewDays?: number;
 }
 
-const { slug, name, nameLang, meta, story, told, toldHref, locale, basePath, domain, state, stateNote, englishMeta = false, reviewDays } = Astro.props;
+const { slug, name, nameLang, meta, story, told, toldHref, locale, basePath, domain, state, stateNote, fallback = NO_FALLBACK, reviewDays } = Astro.props;
+/** Topics people open looking for what to do about their own case. */
+const NOT_LEGAL_ADVICE = new Set(['ice-history']);
 const w = TOPIC_TEXT[locale];
 const headline = plain(meta.heroHeadline);
 const { lead, rest } = splitLead(meta.heroSubtitle ?? '', SUMMARY_LEAD);
-const lang = fallbackLang(locale, englishMeta);
+const lang = fallbackLang(locale, metaEnglish(fallback, 'headline'));
+const summaryLang = fallbackLang(locale, metaEnglish(fallback, 'summary'));
 // A headline that is a link cannot hold the buttons: its acronyms are explained in the summary.
 const explain = glossarist(locale, slug);
 const said = {
   story: explain(story ?? ''),
   headline: story || toldHref ? [headline] : explain(headline, { lang }),
-  lead: story ? [] : explain(lead, { lang }),
-  rest: story ? [] : explain(rest, { lang }),
+  lead: story ? [] : explain(lead, { lang: summaryLang }),
+  rest: story ? [] : explain(rest, { lang: summaryLang }),
 };
 ---
 <div class="topic-opening" id="top">
@@ -68,21 +72,21 @@ const said = {
     </p>
     <h1 class="topic-name" lang={nameLang}>{name}</h1>
     {story ? <Fragment><p class="topic-story"><GlossedText parts={said.story} /></p><GlossNotes parts={said.story} /></Fragment> : (
-      <p class="topic-headline" lang={lang} data-event-id={told?.id}>
+      <p class="topic-headline en-mark" lang={lang} data-event-id={told?.id}>
         {toldHref ? <a href={toldHref}>{headline}</a> : <GlossedText parts={said.headline} />}
       </p>
     )}
     <GlossNotes parts={said.headline} />
     {!story && lead && (
-      <div class="topic-summary" lang={lang}>
-        <p><GlossedText parts={said.lead} /></p>
+      <div class="topic-summary" lang={summaryLang}>
+        <p class="en-mark" lang={summaryLang}><GlossedText parts={said.lead} /></p>
         <GlossNotes parts={said.lead} />
-        {rest && <details class="topic-more"><summary lang={lang ? locale : undefined}>{w.readMore}</summary><p><GlossedText parts={said.rest} /></p><GlossNotes parts={said.rest} /></details>}
+        {rest && <details class="topic-more"><summary lang={summaryLang ? locale : undefined}>{w.readMore}</summary><p><GlossedText parts={said.rest} /></p><GlossNotes parts={said.rest} /></details>}
       </div>
     )}
     <div class="topic-follow"><FollowButton slug={slug} name={name} nameLang={nameLang} locale={locale} from="topic" hint /> <ShareButton url={new URL(Astro.url.pathname, Astro.site ?? 'https://watchboard.dev').href} title={name} locale={locale} /></div>
     <p class="topic-provenance"><ProvenanceBadge provenance={story ? STORY_PROVENANCE : meta.provenance} locale={locale} /></p>
-    <p class="topic-about"><a href={`${basePath}${slug}/about/`} hreflang={locale === 'en' ? undefined : 'en'}>{w.about}</a></p>
+    <p class="topic-about">{NOT_LEGAL_ADVICE.has(slug) && <Fragment>{t('topic.notLegal', locale)} </Fragment>}<a class="en-mark" href={`${basePath}${locale === 'es' ? 'es/' : ''}${slug}/about/`} hreflang={locale === 'fr' || locale === 'pt' ? 'en' : undefined}>{w.about}</a></p>
   </div>
   <div class="topic-changed">
     <slot />

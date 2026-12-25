@@ -96,12 +96,12 @@ describe('buildFacets', () => {
       'en',
     );
     expect(facets.map((f) => [f.key, f.name, f.value])).toEqual([
-      ['topic', 'Topic', 'Armed conflict'],
+      ['topic', 'Subject', 'Armed conflict'],
       ['type', 'Event type', 'Conflict'],
-      ['tracker', 'Tracker', 'Iran Conflict'],
+      ['tracker', 'Topic', 'Iran Conflict'],
       ['period', 'Period', '2026'],
     ]);
-    expect(pagefindFilterAttr(facets[0])).toBe('Topic[data-value]');
+    expect(pagefindFilterAttr(facets[0])).toBe('Subject[data-value]');
     expect(buildFacets({ topic: ['Conflicto'] }, 'es')[0].name).toBe('Asunto');
   });
 

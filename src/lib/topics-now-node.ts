@@ -4,20 +4,22 @@ import { NOW_IDS, type TopicNow } from './followed-topics';
 import { homepageTracker } from './homepage-trackers';
 import { topicName } from './local-text';
 import { topicOpen } from './page-frame';
+import type { Translated } from './topic-facts';
 import type { TrackerConfig } from './tracker-config';
 import { loadAllTrackers } from './tracker-registry';
 
-const named = (t: TrackerConfig): { name: string; nameEs?: string } => {
-  const es = topicName(t.slug, t.shortName, 'es');
-  return { name: t.shortName, ...(es !== t.shortName ? { nameEs: es } : {}) };
-};
+const LOCALES = [['es', 'Es'], ['fr', 'Fr'], ['pt', 'Pt']] as const;
+const named = (t: TrackerConfig): Pick<TopicNow, 'name'> => ({
+  name: t.shortName,
+  ...Object.fromEntries(LOCALES.map(([l, L]) => [`name${L}`, topicName(t.slug, t.shortName, l)]).filter(([, n]) => n !== t.shortName)),
+});
+const told = (title: Translated): Pick<TopicNow, 'headline'> => ({ headline: title.text, ...Object.fromEntries(LOCALES.flatMap(([l, L]) => (title[l] ? [[`headline${L}`, title[l]]] : []))) });
 
 export function loadTopicsNow(now = Date.now()): TopicNow[] {
   const today = new Date(now).toISOString().slice(0, 10);
   return loadAllTrackers().filter((t) => t.status !== 'draft').map((t): TopicNow => {
     const newest = newestOf(t);
     const also = countryNews(t);
-    const told = (title: { text: string; es?: string }) => ({ headline: title.text, ...(title.es ? { headlineEs: title.es } : {}) });
     // With no event yet, its opening text and the day that was written.
     const opening = newest ? undefined : homepageTracker(t, 'es', now);
     return {
@@ -27,9 +29,9 @@ export function loadTopicsNow(now = Date.now()): TopicNow[] {
       ...(t.domain ? { domain: t.domain } : {}),
       ...(t.region ? { region: t.region } : {}),
       ...(t.status === 'active' && topicOpen(t, today) ? { open: true as const } : {}),
-      ...(newest ? told(newest.title) : opening?.headline ? told({ text: opening.headline, es: opening.headlineEs }) : {}),
+      ...(newest ? told(newest.title) : opening?.headline ? told({ text: opening.headline, es: opening.ownHeadline }) : {}),
       day: newest?.day ?? (opening?.lastUpdated ?? t.startDate).slice(0, 10),
-      ...(also ? { also: { slug: also.topic.slug, ...named(also.topic), ...told(also.title), day: also.day } } : {}),
+      ...(also ? { also: { slug: also.topic.slug, ...named(also.topic), ...told(also.title) as { headline: string }, day: also.day } } : {}),
       ids: newestEvents(t).slice(0, NOW_IDS).map((e) => e.id),
     };
   });

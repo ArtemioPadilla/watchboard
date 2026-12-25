@@ -14,8 +14,8 @@
  *   fields; the full KPI objects (source, notes, deltas, timestamps) were
  *   345 KB of the 654 KB of props in December 2026.
  * - `sections` is left out: no CommandCenter surface reads it (27 KB).
- * - `headlineEs` rides only on /es/: the UI language is the URL's (#542), so
- *   no other homepage ever shows it.
+ * - `ownHeadline` is the headline in the language of the page (the UI language
+ *   is the URL's, #542), absent in English.
  * - `latestEventMedia.url` asks the image CDN for HOMEPAGE_IMAGE_WIDTH when
  *   it can (sizedThumbnail): the largest surface that draws it is the
  *   mobile story card. Only a picture known to be at least
@@ -28,6 +28,7 @@ import type { TrackerConfig } from './tracker-config';
 import type { Locale } from '../i18n/translations';
 import type { TrackerCardShell } from './tracker-directory-utils';
 import { loadTrackerData } from './data';
+import { metaEnglish, NO_FALLBACK } from './fallback-lang';
 import { computeActivity, countKpiDeltas } from './activity-index';
 import { resolveEventDate } from './timeline-utils';
 import { firstLargeThumbnail, LARGE_CARD_MIN_WIDTH } from './media-utils';
@@ -50,7 +51,7 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
   let dayCount = 0;
   let lastUpdated = t.startDate;
   let headline: string | undefined;
-  let headlineEs: string | undefined;
+  let ownHeadline: string | undefined;
   let latestEventMedia: { url: string; source: string; tier: number } | undefined;
   let isBreaking = false;
   let globeEnabled = false;
@@ -132,16 +133,16 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
     // Tracker may not have data yet — use config defaults
   }
 
-  // Spanish hero headline, /es/ only — kept in the shell so collapsed cards
-  // render the translated string on first paint.
-  if (locale === 'es') {
+  // The headline in the page's language, in the shell so collapsed cards
+  // render it on first paint. It was only looked up for /es/: /fr/ showed 0 of
+  // 139 in French while 97 were translated (24 Dec 2026).
+  if (locale !== 'en') {
     try {
-      // Only a served translation: a meta that fell back to English is not a
-      // Spanish headline, and marking it so would hide its lang="en".
-      const es = loadTrackerData(t.slug, t.eraLabel, 'es');
-      if (!es.englishFallback?.meta) headlineEs = plainHeadline(es.meta.heroHeadline);
+      // Only a translated one: marking an English headline as the page's would hide its lang="en".
+      const own = loadTrackerData(t.slug, t.eraLabel, locale);
+      if (!metaEnglish(own.englishFallback ?? NO_FALLBACK, 'headline')) ownHeadline = plainHeadline(own.meta.heroHeadline);
     } catch {
-      // No Spanish data — fall back to English headline.
+      // No data in this language: the English headline.
     }
   }
 
@@ -176,7 +177,7 @@ export function homepageTracker(t: TrackerConfig, locale: Locale, now = Date.now
     dayCount,
     lastUpdated,
     headline,
-    headlineEs,
+    ownHeadline,
     topKpis,
     latestEventMedia,
     isBreaking,

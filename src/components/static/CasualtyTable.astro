@@ -64,14 +64,14 @@ const doubt = (c: string) => w.doubt[(c in w.doubt ? c : 'yes') as keyof typeof 
           {rows.map((c) => (
             <Fragment>
               <tr class="cas-row" role="row">
-                <th class="cas-category" role="rowheader" scope="row" lang={c.who.lang}>{c.who.text}</th>
+                <th class="cas-category en-mark" role="rowheader" scope="row" lang={c.who.lang}>{c.who.text}</th>
                 <td role="cell" class="cas-num"><span class="cas-label" aria-hidden="true">{col.killed}</span><span lang={c.dead.lang}>{c.dead.text}</span></td>
                 <td role="cell" class="cas-num"><span class="cas-label" aria-hidden="true">{col.injured}</span><span lang={c.hurt.lang}>{c.hurt.text}</span></td>
                 <td role="cell" class:list={['row-date', { old: isOldRow(c.lastUpdated, now, live && !c.static) }]}>{dataDate(c.lastUpdated, locale) ?? '—'}</td>
                 <td role="cell" class="cas-source"><FigureSource row={c} locale={locale} bare />{' '}<TierPill tier={c.tier} locale={locale} />{c.contested !== 'no' && <span class="cas-doubt"> · {doubt(c.contested)}</span>}</td>
               </tr>
               {/* The note has the full width: as a ninth of the row it was one word a line, 700 px tall. */}
-              {(c.about || c.also) && <tr class="cas-note" role="row"><td role="cell" colspan="5">{c.also && <strong lang={c.also.lang}>{c.also.text.charAt(0).toUpperCase() + c.also.text.slice(1)}{c.about && '. '}</strong>}{c.about && <span lang={c.about.lang}>{note(c.about.text).lead}</span>}{c.about && note(c.about.text).rest && <details class="topic-more"><summary>{w.readMore}</summary><span lang={c.about.lang}>{note(c.about.text).rest}</span></details>}</td></tr>}
+              {(c.about || c.also) && <tr class="cas-note" role="row"><td role="cell" colspan="5">{c.also && <strong lang={c.also.lang}>{c.also.text.charAt(0).toUpperCase() + c.also.text.slice(1)}{c.about && '. '}</strong>}{c.about && <span class:list={{ 'en-mark': !c.who.lang }} lang={c.about.lang}>{note(c.about.text).lead}</span>}{c.about && note(c.about.text).rest && <details class="topic-more"><summary>{w.readMore}</summary><span lang={c.about.lang}>{note(c.about.text).rest}</span></details>}</td></tr>}
             </Fragment>
           ))}
         </tbody>

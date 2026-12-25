@@ -27,9 +27,9 @@ export async function GET(context: APIContext) {
   const trackerFeeds: FeedEntry[] = loadAllTrackers()
     .filter((t) => t.status === 'active')
     .map((t) => ({
-      title: `${t.shortName ?? t.name} — tracker feed`,
+      title: `${t.shortName ?? t.name} — topic feed`,
       description: `Per-tracker digest entries for ${t.name}.`,
-      cadence: 'on each tracker update',
+      cadence: 'on each topic update',
       category: 'tracker' as const,
       path: `${t.slug}/rss.xml`,
       url: `${siteUrl}${basePath}${t.slug}/rss.xml`,

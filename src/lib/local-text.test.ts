@@ -25,11 +25,15 @@ describe('localText', () => {
 describe('localValue', () => {
   it('by the rules when the memory has no figure, and left alone when it has no words', () => {
     expect(localValue('$145 billion', 'es')).toEqual({ text: 'US$145,000 M' });
-    expect(localValue('+1,299 ha', 'fr')).toEqual({ text: '+1,299 ha' });
+    expect(localValue('+1,299 ha', 'es')).toEqual({ text: '+1,299 ha' });
+    // The same figure is written another way: 1,299 is one comma three in French.
+    expect(localValue('+1,299 ha', 'fr')).toEqual({ text: '+1\u202f299 ha' });
+    expect(localValue('2,874', 'pt')).toEqual({ text: '2.874' });
   });
   it('marked where no rule applies', () => {
     expect(localValue('Zzyzx blockade reinstated', 'es')).toEqual({ text: 'Zzyzx blockade reinstated', lang: 'en' });
-    expect(localValue('13 killed', 'fr')).toEqual({ text: '13 killed', lang: 'en' });
+    expect(localValue('Zzyzx blockade reinstated', 'fr')).toEqual({ text: 'Zzyzx blockade reinstated', lang: 'en' });
+    expect(localValue('13 killed', 'fr')).toEqual({ text: '13 morts' });
   });
 });
 

@@ -74,7 +74,7 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
   {/* Trackers grid */}
   {trackers.length > 0 && (
     <section class="geo-section">
-      <h2 class="geo-section-heading">Trackers</h2>
+      <h2 class="geo-section-heading">Topics</h2>
       <div class="geo-trackers-grid">
         {trackers.map((t) => (
           <a href={`${basePath}${t.slug}/`} class="geo-tracker-card" style={`border-left-color: ${t.color || 'var(--accent-blue)'};`}>
@@ -93,7 +93,7 @@ const totalTrackers = trackers.length + childNodes.reduce((sum, c) => sum + c.tr
 
   {/* Empty state */}
   {childNodes.length === 0 && trackers.length === 0 && (
-    <p class="geo-empty">No trackers found at this location.</p>
+    <p class="geo-empty">No topics found at this location.</p>
   )}
 </main>
 

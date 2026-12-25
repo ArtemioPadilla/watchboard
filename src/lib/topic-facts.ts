@@ -8,9 +8,16 @@
 import { yearLabel } from './chapters';
 import { t, tf, formatShortDate, type Locale, type TranslationKey } from '../i18n/translations';
 
-/** A text of the English data, and in Spanish when there is a translation. */
-export interface Bilingual { text: string; es?: string }
-export interface TopicFigure { value: Bilingual; label: Bilingual; day?: string }
+/** A text of the English data, and in each language it is translated to. */
+export interface Translated { text: string; es?: string; fr?: string; pt?: string }
+
+export function sayIn(locale: Locale, t: Translated): { text: string; lang?: 'en' } {
+  if (locale === 'en') return { text: t.text };
+  const own = t[locale];
+  return own ? { text: own } : { text: t.text, lang: 'en' };
+}
+
+export interface TopicFigure { value: Translated; label: Translated; day?: string }
 
 export interface TopicFacts {
   deaths?: TopicFigure;
@@ -18,7 +25,7 @@ export interface TopicFacts {
   /** Events a week over the last four weeks. */
   perWeek: number;
   events: number;
-  newest?: { title: Bilingual; day: string };
+  newest?: { title: Translated; day: string };
 }
 
 interface KpiLike { label: string; value: string; lastUpdated?: string }
@@ -69,8 +76,7 @@ export interface ComparedTopic { startDate: string; endDate?: string; facts: Top
  * `shared` is false when none of the topics' own figures is among them.
  */
 export function compareRows(topics: readonly ComparedTopic[], locale: Locale): { rows: CompareRow[]; shared: boolean } {
-  const say = (b: Bilingual): { text: string; lang?: 'en' } =>
-    locale === 'en' ? { text: b.text } : locale === 'es' && b.es ? { text: b.es } : { text: b.text, lang: 'en' };
+  const say = (b: Translated) => sayIn(locale, b);
   const num = new Intl.NumberFormat(NUMBERS[locale]);
   const figure = (f: TopicFigure | undefined): CompareCell | undefined => {
     if (!f) return undefined;

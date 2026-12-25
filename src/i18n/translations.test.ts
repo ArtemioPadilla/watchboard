@@ -444,3 +444,9 @@ describe('formatDayMonth / formatUtcDateTime (audit round 2, #10)', () => {
     expect(formatUtcDateTime('garbage', 'es')).toBe('garbage');
   });
 });
+
+it('the mark on what stays in English says it in each language of the site', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  expect([...css.matchAll(/html\[lang='(\w+)'\] \{ --in-english: '([^']+)'/g)].map((m) => [m[1], m[2]])).toEqual([['es', 'en inglés'], ['fr', 'en anglais'], ['pt', 'em inglês']]);
+});

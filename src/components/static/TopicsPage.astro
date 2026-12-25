@@ -61,7 +61,7 @@ const groupName = (id: string): string =>
           {g.rows.map((r) => (
             <li data-topic={r.slug}>
               <a href={r.href}>{r.icon && <span aria-hidden="true">{r.icon}</span>}{r.name}</a>
-              {r.headline && <p lang={r.headline.lang}>{r.headline.text}</p>}
+              {r.headline && <p class="en-mark" lang={r.headline.lang}>{r.headline.text}</p>}
               <small>
                 {r.state === 'live' ? (es ? 'Actualizado' : 'Updated') : r.state === 'paused' ? (es ? 'En pausa. Actualizado' : 'Paused. Updated') : (es ? 'Revisado' : 'Reviewed')}
                 {' '}<time datetime={r.updated}>{formatShortDate(r.updated, locale)}</time>

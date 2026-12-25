@@ -56,13 +56,13 @@ const alternates = canonical ? seo.alternates : [];
 // from the sitemap from the same index (E6-03).
 const robotsNoindex = noindex || isNoindexPath(Astro.url.pathname, basePath, seoIndex);
 const documentTitle = brandTitle(title);
-const desc = description || 'Verifiable context after the alert: multi-topic trackers with AI-written summaries from cited sources and a reliability tier on every source.';
+const desc = description || 'Verifiable context after the alert: live topics with AI-written summaries from cited sources and a reliability tier on every source.';
 const report = pageHref('/report/', locale as Locale, basePath);
 const ogImageUrl = ogImage ?? (trackerSlug
   // The day in the address: Telegram and others keep the picture of an address
   // for weeks ("DAY 164" under an alert of day 177, 24 Dec 2026).
-  ? `${siteUrl}${basePath}og/${trackerSlug}.png?v=${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`
-  : `${siteUrl}${basePath}og-card.png`);
+  ? `${siteUrl}${basePath}og/${locale === 'es' ? 'es/' : ''}${trackerSlug}.png?v=${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`
+  : `${siteUrl}${basePath}og-card${locale === 'es' ? '-es' : ''}.png`);
 
 ---
 <!DOCTYPE html>
@@ -286,7 +286,9 @@ const ogImageUrl = ogImage ?? (trackerSlug
   {/* The page's own view and clicks on sources, kept until PostHog exists (src/lib/analytics.ts). */}
   <script>
     import { installPageAnalytics } from '../lib/analytics';
+    import { installLanguageMemory } from '../lib/language-memory';
     installPageAnalytics();
+    installLanguageMemory(document, window);
   </script>
   {/* Makes the skip link's target focusable (A11Y-07); src/lib/skip-link.ts.
       Module scripts run once the document is parsed, so <main> exists. */}

@@ -14,7 +14,7 @@ const { default: BroadcastOverlay } = await import('./BroadcastOverlay');
 const noop = () => {};
 const topic = {
   slug: 'gaza-war', shortName: 'GAZA', icon: '*', domain: 'conflict', color: '#f00',
-  headline: 'Ceasefire holds', headlineEs: 'Se mantiene el alto el fuego' as string | undefined, topKpis: [], dayCount: 5000,
+  headline: 'Ceasefire holds', ownHeadline: 'Se mantiene el alto el fuego' as string | undefined, topKpis: [], dayCount: 5000,
 };
 const card = (t: typeof topic) => renderToStaticMarkup(createElement(BroadcastOverlay, {
   tour: { topic: t, queue: [t], index: 0, phase: 'showing', paused: false, pause: noop, resume: noop, hold: noop },
@@ -27,6 +27,6 @@ describe('BroadcastOverlay on /es/ (audit round 2, #3)', () => {
     expect(card(topic)).not.toContain('Ceasefire holds');
   });
   it('marks an English headline', () => {
-    expect(card({ ...topic, headlineEs: undefined })).toContain('<span class="broadcast-lt-headline" lang="en">Ceasefire holds</span>');
+    expect(card({ ...topic, ownHeadline: undefined })).toContain('<span class="broadcast-lt-headline" lang="en">Ceasefire holds</span>');
   });
 });

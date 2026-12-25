@@ -15,6 +15,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ownNumbers } from './own-numbers';
 
 export interface MemoryEntry {
   /** The translation. */
@@ -64,11 +65,15 @@ export function readMemory(root: string, locale: string): Memory {
 
 const cache = new Map<string, Memory>();
 
-/** `readMemory`, read once per process: the build asks for every event of every page. */
+/** `readMemory` for the page, read once per process: the build asks for every event of every page. */
 export function cachedMemory(locale: string, root: string = process.cwd()): Memory {
   const key = `${root}|${locale}`;
   let m = cache.get(key);
-  if (!m) cache.set(key, m = readMemory(root, locale));
+  if (!m) {
+    m = readMemory(root, locale);
+    if (locale === 'fr') for (const e of Object.values(m.entries)) e.t = ownNumbers(e.t, locale);
+    cache.set(key, m);
+  }
   return m;
 }
 

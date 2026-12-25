@@ -48,7 +48,7 @@ export async function GET(context: APIContext) {
   const trackerOutlines = trackers
     .map((t) =>
       outline(
-        `${t.shortName ?? t.name} — tracker feed`,
+        `${t.shortName ?? t.name} — topic feed`,
         `Per-tracker digest entries for ${t.name}.`,
         `${siteUrl}${basePath}${t.slug}/rss.xml`,
         `${siteUrl}${basePath}${t.slug}/`,

@@ -39,7 +39,7 @@ export default function GroupPanel({ group, trackers, basePath, locale, onSelect
       </header>
       <ul>
         {topics.map((x) => {
-          const h = localizedHeadline(locale, x.headline, x.headlineEs);
+          const h = localizedHeadline(locale, x.headline, x.ownHeadline);
           return (
             <li key={x.slug}>
               <a

@@ -10,7 +10,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 ---
 <BaseLayout
   title="Public API — Watchboard"
-  description="Public JSON API for Watchboard trackers, events, KPIs and breaking news. No API key required. AI-written summaries from cited sources; data and text all rights reserved."
+  description="Public JSON API for Watchboard topics, events, KPIs and breaking news. No API key required. AI-written summaries from cited sources; data and text all rights reserved."
 >
   <main id="main-content" data-pagefind-ignore>
     <div class="api-page">
@@ -48,22 +48,22 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
               <span class="api-method">GET</span>
               <code>/trackers.json</code>
             </h3>
-            <p>List all trackers with metadata, status, last updated time, and day count.</p>
+            <p>List all topics with metadata, status, last updated time, and day count.</p>
             <pre class="api-code"><code>{curl.trackers}</code></pre>
             <details>
               <summary>Response fields</summary>
               <ul>
                 <li><code>generated</code> — ISO timestamp of when the API was built</li>
-                <li><code>count</code> — total number of trackers</li>
-                <li><code>trackers[]</code> — array of tracker summaries</li>
+                <li><code>count</code> — total number of topics</li>
+                <li><code>trackers[]</code> — array of topic summaries</li>
                 <li><code>  .slug</code> — unique identifier (used in other endpoints)</li>
                 <li><code>  .name</code> — full display name</li>
                 <li><code>  .domain</code> — topic category (conflict, governance, science, etc.)</li>
                 <li><code>  .status</code> — <code>active</code>, or <code>archived</code>: kept as it was, no longer updated</li>
                 <li><code>  .paused</code> — true when an active topic has had no news for weeks and is not being updated; <code>.pausedSince</code> and <code>.pausedReason</code> say why</li>
                 <li><code>  .lastUpdated</code> — last data update timestamp</li>
-                <li><code>  .dayCount</code> — days since tracker start date</li>
-                <li><code>  .breaking</code> — true if tracker has breaking news</li>
+                <li><code>  .dayCount</code> — days since topic start date</li>
+                <li><code>  .breaking</code> — true if topic has breaking news</li>
               </ul>
             </details>
           </div>
@@ -161,7 +161,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
               <code>/search-index.json</code>
             </h3>
             <p>
-              Flattened index of all event titles across all trackers — designed for client-side search.
+              Flattened index of all event titles across all topics — designed for client-side search.
               Each entry includes <code>slug</code>, <code>id</code>, <code>title</code>, <code>date</code>, <code>when</code> and <code>type</code>.
             </p>
             <pre class="api-code"><code>{curl.search}</code></pre>
@@ -214,7 +214,7 @@ cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
           </p>
           <p data-api-terms>
             You may read and query it for your own use and research, and quote short excerpts with attribution
-            ("Watchboard (watchboard.dev), AI-generated summary") and a link. Embedding a tracker card
+            ("Watchboard (watchboard.dev), AI-generated summary") and a link. Embedding a topic card
             (<a href={`${basePath}embeds/`}>/embeds/</a>) unmodified, with its attribution, link back and AI label intact,
             is free too. Republishing or redistributing the data, building a dataset, product or service from it,
             training an AI model on it or any commercial use of the data or text needs permission: ask with the

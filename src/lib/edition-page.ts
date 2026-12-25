@@ -3,6 +3,7 @@
  * time. Apart from edition-node.ts because data.ts needs Vite, and the script
  * that writes the editions runs outside it.
  */
+import type { Locale } from '../i18n/translations';
 import { loadTrackerData } from './data';
 import { economyFacts, type Edition } from './edition';
 import { loadEditions } from './edition-node';
@@ -42,7 +43,7 @@ export function editionEvent(tracker: string, id: string): EventInfo | null {
   return own.get(id) ?? null;
 }
 
-export function editionTracker(slug: string, locale: EditionLocale): TrackerInfo | null {
+export function editionTracker(slug: string, locale: Locale): TrackerInfo | null {
   const t = loadAllTrackers().find((x) => x.slug === slug);
   return t ? { name: topicName(slug, t.shortName, locale), ...(t.icon ? { icon: t.icon } : {}) } : null;
 }

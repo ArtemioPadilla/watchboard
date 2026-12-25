@@ -162,7 +162,7 @@ export default function TopicChapters({ trackerSlug, basePath, chapters, openAt 
               <li key={i}>
                 <button type="button" aria-current={i === at ? 'step' : undefined} onClick={() => open(i)}>
                   <span className="chap-n" aria-hidden="true">{i + 1}</span>
-                  <span className="chap-name" lang={c.lang}>{nameOf(c)}</span>
+                  <span className="chap-name en-mark" lang={c.lang}>{nameOf(c)}</span>
                   {c.when && <span className="chap-when">{c.when}</span>}
                 </button>
               </li>
@@ -251,7 +251,7 @@ function Events({ rows, shown, onMore, locale, pageOf, langOf }: {
               <details onToggle={(e) => { if (e.currentTarget.open) trackEvent('timeline_event_expanded', { event_title: ev.title, year: ev.year }); }}>
                 <summary>
                   <span className="chap-ev-when">{eventWhen(ev.year, locale)}</span>
-                  <span className="chap-ev-title" lang={lang}>{ev.title}</span>
+                  <span className="chap-ev-title en-mark" lang={lang}>{ev.title}</span>
                   {ev.status === 'unverified' && <UnverifiedBadge locale={locale} />}
                 </summary>
                 <div className="chap-ev-body">

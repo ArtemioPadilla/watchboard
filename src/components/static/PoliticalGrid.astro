@@ -47,8 +47,8 @@ const { first, rest } = fold(political, VISIBLE_ROWS.political);
           return (
             <div class="pol-card" data-office-status={note?.kind}>
               <h3 class="pol-name">{p.name}</h3>
-              <div class="pol-role" lang={role.lang}>{role.text}</div>
-              {part && <p class="pol-note" lang={part.lang}>{part.text}</p>}
+              <div class="pol-role en-mark" lang={role.lang}>{role.text}</div>
+              {part && <p class:list={['pol-note', { 'en-mark': !role.lang }]} lang={part.lang}>{part.text}</p>}
               {note && (
                 <div class={`pol-office pol-office--${note.kind}`}>
                   {note.badge && <span class="pol-office-badge">{note.badge}</span>}

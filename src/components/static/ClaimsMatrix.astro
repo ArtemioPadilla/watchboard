@@ -38,7 +38,7 @@ const { first, rest } = fold(openFirst(claims), VISIBLE_ROWS.claims);
           return (
             <details class="claim-card" data-claim-status={st.status}>
               <summary>
-                <span class="claim-question-text" lang={question.lang}>{question.text}</span>
+                <span class="claim-question-text en-mark" lang={question.lang}>{question.text}</span>
                 <span class={`claim-status claim-status-${st.tone}`} title={`${t('claims.status', locale)}: ${statusLabel(st.status)}${c.status ? '' : ` (${t('claims.inferred', locale)})`}`}>
                   <span aria-hidden="true">{st.icon}</span> {statusLabel(st.status)}
                 </span>

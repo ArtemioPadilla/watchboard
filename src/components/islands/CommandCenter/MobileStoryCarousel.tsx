@@ -85,7 +85,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
   const words = useMemo(() => {
     if (!current) return null;
     if (event) return { headline: sayIn(locale, event.title)!, text: sayIn(locale, event.detail) };
-    const h = localizedHeadline(locale, current.headline, current.headlineEs);
+    const h = localizedHeadline(locale, current.headline, current.ownHeadline);
     return { headline: { text: h.text ?? '', lang: h.lang }, text: sayIn(locale, detail?.summary) };
   }, [current, event, detail, locale]);
 

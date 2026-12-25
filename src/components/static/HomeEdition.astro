@@ -47,7 +47,7 @@ const edition = data?.kind === 'edition';
         )}
         <div class="he-body">
           <a class="he-topic" href={data.lead.topic.href}>{data.lead.topic.icon && <span aria-hidden="true">{data.lead.topic.icon} </span>}{data.lead.topic.name}</a>
-          <h2 lang={data.lead.title.lang}><a href={data.lead.href}>{data.lead.title.text}</a></h2>
+          <h2 class="en-mark" lang={data.lead.title.lang}><a href={data.lead.href}>{data.lead.title.text}</a></h2>
           {data.lead.text && <p class="he-text" lang={data.lead.text.lang}>{data.lead.text.text}</p>}
           {data.lead.why && <p class="he-why" lang={data.lead.why.lang}><strong lang={locale}>{t('homeEd.why', locale)}.</strong> {data.lead.why.text}</p>}
           {data.lead.source && <p class="he-source"><a href={data.lead.source.url} rel="noopener noreferrer" target="_blank">{data.lead.source.name}</a> <TierPill tier={data.lead.source.tier} locale={locale} /></p>}
@@ -58,7 +58,7 @@ const edition = data?.kind === 'edition';
         {data.more.map((s) => (
           <li data-testid="home-story">
             <a class="he-topic" href={s.topic.href}>{s.topic.icon && <span aria-hidden="true">{s.topic.icon} </span>}{s.topic.name}</a>
-            <h2 lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
+            <h2 class="en-mark" lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
             {s.source && <p class="he-source">{s.source.name} <TierPill tier={s.source.tier} locale={locale} /></p>}
           </li>
         ))}

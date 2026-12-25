@@ -45,6 +45,7 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
   parallel: 'related.parallel',
   context: 'related.context',
 };
+import { sayIn } from '../../lib/topic-facts';
 ---
 {links.length > 0 && (
   <section class="topic-section related-trackers" aria-labelledby="related-trackers-heading" data-related-count={links.length}>
@@ -54,7 +55,7 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
         <li>
           <a href={trackerHref(basePath, l.slug, locale)} class="related-link" data-relation={l.relation}>
             <span class="related-name">{l.name}</span>
-            {l.news && <span class="related-news"><span lang={locale === 'en' || (locale === 'es' && l.news.title.es) ? undefined : 'en'}>{(locale === 'es' && l.news.title.es) || l.news.title.text}</span> <time datetime={l.news.day}>{formatShortDate(l.news.day, locale)}</time></span>}
+            {l.news && <span class="related-news"><span class="en-mark" lang={sayIn(locale, l.news.title).lang}>{sayIn(locale, l.news.title).text}</span> <time datetime={l.news.day}>{formatShortDate(l.news.day, locale)}</time></span>}
             <span class="related-relation">{t(l.relation ? RELATION_KEY[l.relation] : 'related.country', locale)}</span>
             {evidenceText(l.slug) && <span class="related-evidence">{evidenceText(l.slug)}</span>}
           </a>

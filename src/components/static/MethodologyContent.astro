@@ -94,22 +94,22 @@ const cov = coverageMethodNumbers();
     ) : (
       <p>
         A script reads RSS feeds, Bluesky and Telegram channels and scores each headline by matching its words against
-        each tracker's keywords, weighted by the source's tier. The names of the people, groups and places a tracker's
-        own events mention most also count, in four languages; when a headline names one that several trackers follow,
+        each topic's keywords, weighted by the source's tier. The names of the people, groups and places a topic's
+        own events mention most also count, in four languages; when a headline names one that several topics follow,
         it is queued for each of them, but the alert goes out once. No language model and no person is involved. At a
         score ≥ {n.lightScanHigh} (and a minimum of substance) the headline may go out as an
         <strong>unverified automated alert</strong> on Telegram and Bluesky, but only when a tier ≤ {n.publicAlertMaxTier}
         source published it or at least {n.corroborationMinSources} independent outlets of tier ≤ {n.corroborationMaxTier} did,
         and only when the headline reports something that happened: an event word (killed, struck, arrested,
-        resigned…) other than the tracker's own name, or a figure, or at least {n.alertMomentumMinSources} independent
+        resigned…) other than the topic's own name, or a figure, or at least {n.alertMomentumMinSources} independent
         outlets carry the story. Meetings, summits, cooperation frameworks, reactions without a figure and analysis or
         retrospective pieces do not go out as alerts; the rule was calibrated against which alerts later became
-        confirmed tracker events. Otherwise it is queued. The alert shows the headline as the outlet published it (without its byline, short
-        links or hashtags), one line of context taken only from the tracker's own data when there is any (a related
-        figure with its date, or the latest logged event), the tracker link and, last, "Automated alert, not yet
+        confirmed topic events. Otherwise it is queued. The alert shows the headline as the outlet published it (without its byline, short
+        links or hashtags), one line of context taken only from the topic's own data when there is any (a related
+        figure with its date, or the latest logged event), the topic link and, last, "Automated alert, not yet
         verified" with the publisher and its tier. At ≥ {n.lightScanModerate} it is queued for the heavy scan; below
         that it is discarded.
-        The light scan never writes tracker data. Every decision is logged in the
+        The light scan never writes topic data. Every decision is logged in the
         <a href={`${basePath}breaking-news-audit/`}>public audit</a> and the
         <a href={`${basePath}rss/light-scan.xml`}>light-scan RSS feed</a>.
       </p>
@@ -126,7 +126,7 @@ const cov = coverageMethodNumbers();
     ) : (
       <p>
         A language model reads the queued candidates plus a fresh poll of sources and decides, for each: update an
-        existing tracker, propose a new tracker, defer, or discard. An AI agent per affected tracker then writes the
+        existing topic, propose a new topic, defer, or discard. An AI agent per affected topic then writes the
         event, its sources and, where warranted, a breaking digest. A new topic goes to a queue of proposals: it is not
         published until a person approves it.
       </p>
@@ -145,7 +145,7 @@ const cov = coverageMethodNumbers();
       </p>
     ) : (
       <p>
-        For each tracker that is due, an AI agent researches the web (it is asked for at least {n.nightlyMinSearches}
+        For each topic that is due, an AI agent researches the web (it is asked for at least {n.nightlyMinSearches}
         {' '}searches and {n.nightlyMinFetches} page reads) and updates events, KPIs and the day's digest. A
         <strong> structured run report</strong> records what the agent says it did, the tools it actually called and the
         files that changed. Before anything is published the output goes through schema validation (with a fix agent
@@ -165,7 +165,7 @@ const cov = coverageMethodNumbers();
       </p>
     ) : (
       <p>
-        The daily video, its captions and its narration (a synthetic voice), the Telegram tracker updates and the social
+        The daily video, its captions and its narration (a synthetic voice), the Telegram topic updates and the social
         posts are generated with AI from the same data. On Bluesky and X they are published without a person reading them
         first: fixed rules check every text against the topic's data (each figure has to be in it) and drop what does not
         pass. On X there are also no breaking-news posts, and three a day at most. The RSS feeds and the public JSON API carry the same AI label as this page.
@@ -188,7 +188,7 @@ const cov = coverageMethodNumbers();
           <tr><td>{es ? 'Nivel de cada fuente' : 'Each source\'s tier'}</td><td data-who="rule">{es ? 'Tabla fija en el código (abajo)' : 'Fixed table in the code (below)'}</td></tr>
           <tr><td>{es ? 'Marca "sin verificar"' : '"Unverified" mark'}</td><td data-who="rule">{es ? 'Regla fija en el código (abajo)' : 'Fixed rule in the code (below)'}</td></tr>
           <tr><td>{es ? 'Contadores de días, índice de actividad, capas de mapa en vivo' : 'Day counters, activity index, live map layers'}</td><td data-who="rule">{es ? 'Cálculo determinista o datos de terceros' : 'Deterministic computation or third-party feeds'}</td></tr>
-          <tr><td>{es ? 'Código, configuración de temas, aprobación de temas nuevos, registro de correcciones' : 'Code, tracker configuration, approval of new trackers, corrections log'}</td><td data-who="human">{es ? 'Personas' : 'People'}</td></tr>
+          <tr><td>{es ? 'Código, configuración de temas, aprobación de temas nuevos, registro de correcciones' : 'Code, topic configuration, approval of new topics, corrections log'}</td><td data-who="human">{es ? 'Personas' : 'People'}</td></tr>
         </tbody>
       </table>
     </div>

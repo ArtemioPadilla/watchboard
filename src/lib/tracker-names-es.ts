@@ -154,3 +154,16 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
 export function trackerNameEs(slug: string): string | null {
   return Object.prototype.hasOwnProperty.call(TRACKER_NAMES_ES, slug) ? TRACKER_NAMES_ES[slug] : null;
 }
+
+/** The few names the French and Portuguese translation memory lacks or says wrong. */
+const TRACKER_NAMES_FR_PT: Readonly<Record<string, { fr: string; pt: string }>> = {
+  'ai-for-good': { fr: 'L’IA pour le bien', pt: 'IA para o bem' },
+  'markets': { fr: 'Marchés', pt: 'Mercados' },
+  'myanmar-civil-war': { fr: 'Birmanie', pt: 'Mianmar' },
+  'sara-duterte-impeachment': { fr: 'Procédure contre Duterte', pt: 'Impeachment de Duterte' },
+  'september-11': { fr: '11 septembre 2001', pt: '11 de setembro' },
+  'south-korea': { fr: 'Corée du Sud', pt: 'Coreia do Sul' },
+  'uap-disclosure': { fr: 'Dossier OVNI', pt: 'Arquivos OVNI' },
+};
+
+export const trackerNameFrPt = (slug: string, locale: 'fr' | 'pt'): string | undefined => TRACKER_NAMES_FR_PT[slug]?.[locale];

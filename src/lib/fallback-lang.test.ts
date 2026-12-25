@@ -61,10 +61,11 @@ describe('mergeFallbacks sections', () => {
 });
 
 describe('localizedHeadline', () => {
-  it('serves the Spanish headline on /es/ unmarked, and marks the English one elsewhere', () => {
+  it('serves the headline of the page language unmarked, and marks the English one where there is none', () => {
     expect(localizedHeadline('es', 'Strikes resume', 'Se reanudan los ataques')).toEqual({ text: 'Se reanudan los ataques', lang: undefined });
     expect(localizedHeadline('es', 'Strikes resume', undefined)).toEqual({ text: 'Strikes resume', lang: 'en' });
-    expect(localizedHeadline('fr', 'Strikes resume', 'Se reanudan los ataques')).toEqual({ text: 'Strikes resume', lang: 'en' });
+    expect(localizedHeadline('fr', 'Strikes resume', 'Les frappes reprennent')).toEqual({ text: 'Les frappes reprennent', lang: undefined });
+    expect(localizedHeadline('fr', 'Strikes resume', undefined)).toEqual({ text: 'Strikes resume', lang: 'en' });
     expect(localizedHeadline('en', 'Strikes resume', 'x')).toEqual({ text: 'Strikes resume', lang: undefined });
     expect(localizedHeadline('es', undefined, undefined)).toEqual({ text: undefined, lang: undefined });
   });

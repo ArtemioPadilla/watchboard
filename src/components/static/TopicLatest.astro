@@ -27,7 +27,7 @@ const groups = [first, rest].filter((g) => g.length > 0);
     {/* Filled in the browser for a reader who has been here before (last-visit.ts). */}
     <p class="topic-fresh" data-topic-fresh={slug} data-one={w.fresh.one} data-many={w.fresh.many} data-since={w.fresh.since} data-mark={w.fresh.mark}></p>
   </div>
-  {summary && <p class="tl-summary" lang={summaryLang}>{summary}</p>}
+  {summary && <p class="tl-summary en-mark" lang={summaryLang}>{summary}</p>}
   {rows.length === 0 && <p>{w.latestNone}</p>}
   {groups.map((group, i) => {
     const list = (
@@ -44,11 +44,11 @@ const groups = [first, rest].filter((g) => g.length > 0);
               <details>
                 <summary class="tl-row">
                   <time datetime={r.day}>{day(r.day)}</time>
-                  <span class="tl-text"><span class="tl-row-title" lang={r.lang}>{r.title}</span>
+                  <span class="tl-text"><span class="tl-row-title en-mark" lang={r.lang}>{r.title}</span>
                     <span class="tl-by">{r.publisher}{r.unverified && <Fragment>{r.publisher && ' · '}<span class="tl-unsure" title={w.unverifiedTitle}>{w.unverified}</span></Fragment>}<PublishedAt at={r.published} day={r.day} locale={locale} before={r.publisher || r.unverified ? ' · ' : ''} /></span></span>
                 </summary>
                 <div class="tl-open">
-                  {paragraphs(r.detail ?? '').map((p) => <p lang={r.lang}>{p}</p>)}
+                  {paragraphs(r.detail ?? '').map((p, j) => <p class:list={{ 'en-mark': j === 0 && !r.lang }} lang={r.detailLang}>{p}</p>)}
                   <p class="tl-sources">{w.sources}: {r.sources.map((s, j) => <Fragment>{j > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name} <TierPill tier={s.tier} locale={locale} />{!s.url && ` · ${t('sources.noLink', locale)}`}</Fragment>)}</p>
                 </div>
               </details>

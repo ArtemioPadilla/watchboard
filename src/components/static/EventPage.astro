@@ -47,7 +47,7 @@ import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { eventActors, eventEntitiesJsonLd, pageGraph } from '../../lib/ontology/page-graph';
 import { officesHeld } from '../../lib/ontology/statements-node';
 import { STORYLINE_TEXT } from '../../lib/storylines';
-import { topicName } from '../../lib/local-text';
+import { localText, topicName } from '../../lib/local-text';
 
 interface Props extends EventPageProps { locale?: EventLocale }
 
@@ -78,6 +78,8 @@ const sources = sourcing(event.sources, locale, `${event.title} ${event.detail}`
 const whenNote = dateNote(event.sources, locale);
 const claim = claimKind(event, locale);
 const note = sourceNote(event.confidenceReason, locale);
+// Translated as the page says it: without the sentences about the run (page-words.ts asks for it that way).
+const noteSaid = note.text ? localText(note.text, locale) : undefined;
 // Each acronym is explained once, in the order the page is read.
 const explain = glossarist(locale, config.slug);
 const said = { title: explain(event.title), detail: paragraphs(event.detail).map((p) => explain(p)), why: explain(why ?? '') };
@@ -311,7 +313,7 @@ const pageDescription = eventMetaDescription(event.detail);
             {others > 0 && <Fragment>{` ${w.covered(others)}: `}<a href="#coverage">{w.coveredLink}</a>.</Fragment>}
           </p>
           {(note.text || note.unread) && (
-            <p class="how-note"><strong>{w.note}.</strong>{' '}{note.text && <span lang={english}>{note.text}</span>}{note.text && note.unread ? ' ' : ''}{note.unread}</p>
+            <p class="how-note"><strong>{w.note}.</strong>{' '}{noteSaid && <span class="en-mark" lang={noteSaid.lang}>{noteSaid.text}</span>}{note.text && note.unread ? ' ' : ''}{note.unread}</p>
           )}
           <h3 class="sr-only">{w.sources}</h3>
           <ul class="source-list">

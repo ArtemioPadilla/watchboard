@@ -37,19 +37,19 @@ const tierLabels: Record<number, string> = {
 ---
 
 <BaseLayout
-  title="Vote on the Next Watchboard Trackers"
+  title="Vote on the Next Watchboard Topics"
   description="Help shape the Watchboard backlog: vote via GitHub for the next country, city, and thematic trackers."
 >
   <main id="main-content" class="vote-page">
     <header class="vote-header">
-      <h1>Vote on the Next Trackers</h1>
+      <h1>Vote on the Next Topics</h1>
       <p class="vote-subtitle">
         Tier 1 (world-relevant country gaps) is decided by maintainers.
         Everything below is open to community vote.
         Each "Vote" button opens the candidate's GitHub issue (or creates it for the first vote):
         open it, react with 👍 or comment "+1". One GitHub account = one vote, no repo permissions needed.
         A candidate becomes eligible to ship once it crosses <strong>{VOTE_THRESHOLD} votes</strong>;
-        the maintainer dispatches the build and the tracker goes live.
+        the maintainer dispatches the build and the topic goes live.
       </p>
       <p class="vote-meta">
         {tally.totalVotes > 0
@@ -90,8 +90,8 @@ const tierLabels: Record<number, string> = {
 
     <footer class="vote-footer">
       <p>
-        See the full <a href={basePath + 'about/'}>backlog roadmap</a> and how trackers graduate from idea to shipped.
-        Already-shipped trackers are at the <a href={basePath}>home page</a>.
+        See the full <a href={basePath + 'about/'}>backlog roadmap</a> and how topics graduate from idea to shipped.
+        Already-shipped topics are at the <a href={basePath}>home page</a>.
       </p>
     </footer>
   </main>

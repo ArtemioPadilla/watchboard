@@ -88,7 +88,7 @@ const label = {
           <a href={s.tracker.href}>{s.tracker.icon && <span aria-hidden="true">{s.tracker.icon} </span>}{s.tracker.name}</a>
           <FollowButton slug={s.tracker.slug} name={s.tracker.name} locale={locale} from="edition" />
         </p>
-        <h2 id={`story-${s.n}`} lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
+        <h2 class="en-mark" id={`story-${s.n}`} lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
         {s.image && (
           <figure class="ed-image">
             <img src={s.image.src} alt="" width="960" height="540" loading={s.n === 1 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />

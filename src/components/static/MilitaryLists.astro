@@ -36,7 +36,7 @@ const w = TOPIC_TEXT[locale];
                   <li>
                     <details>
                       <summary>
-                        <span class="mil-name" lang={r.name.lang}>{r.name.text}</span>
+                        <span class="mil-name en-mark" lang={r.name.lang}>{r.name.text}</span>
                         <span class="mil-when" lang={(r.when ?? r.kind)?.lang}>{(r.when ?? r.kind)?.text}</span>
                       </summary>
                       <p><span lang={r.detail.lang}>{r.detail.text}</span>{r.tier && <Fragment>{' '}<TierPill tier={r.tier} locale={locale} /></Fragment>}</p>

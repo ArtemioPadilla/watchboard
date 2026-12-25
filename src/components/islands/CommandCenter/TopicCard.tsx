@@ -37,7 +37,7 @@ export default memo(function TopicCard({ tracker, basePath, isFollowed, isCompar
     if (takeOpenLinkFocus(tracker.slug)) openRef.current?.focus({ preventScroll: true });
   }, [tracker.slug]);
 
-  const { text: headline, lang } = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
+  const { text: headline, lang } = localizedHeadline(locale, tracker.headline, tracker.ownHeadline);
   const summary = sayIn(locale, detail?.summary);
   const media = tracker.latestEventMedia;
   // The event's picture, then the topic's own map.
@@ -61,7 +61,7 @@ export default memo(function TopicCard({ tracker, basePath, isFollowed, isCompar
         <button type="button" className="wb-pill wb-pill--icon cc-sel-close" onClick={() => onSelect(null)} aria-label={t('cc.deselect', locale)} title={t('cc.deselect', locale)}>×</button>
       </div>
 
-      {headline && <p className="cc-sel-headline" lang={lang}>{headline}</p>}
+      {headline && <p className="cc-sel-headline en-mark" lang={lang}>{headline}</p>}
       {summary && <p className="cc-sel-summary" lang={summary.lang}>{summary.text}</p>}
 
       {picture && (
