@@ -258,7 +258,7 @@ describe('/api/ terms (decision LI)', () => {
   it('says embedding the unmodified card is free and links the reuse template for the rest', async () => {
     const html = await render(ApiPage, '/api/');
     const terms = text(html.slice(html.indexOf('data-api-terms'), html.indexOf('</section>', html.indexOf('data-api-terms'))));
-    expect(terms).toContain('Embedding a tracker card');
+    expect(terms).toContain('Embedding a topic card');
     expect(terms).toContain('unmodified');
     expect(terms).toContain('is free too');
     expect(terms).toContain('training an AI model');

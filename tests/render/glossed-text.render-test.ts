@@ -57,7 +57,7 @@ describe("a topic's opening", () => {
   });
   const load = () => import('../../src/components/static/TopicOpening.astro');
   it('explains English text on a Spanish page in Spanish, and says so', async () => {
-    const html = await render(load, props({ englishMeta: true }));
+    const html = await render(load, props({ fallback: { meta: true } }));
     expect(buttons(html).map((b) => b[1])).toEqual(['RSF', 'OCHA']);
     expect(html).toMatch(/<div popover id="gloss-rsf-sudan"[^>]*lang="es"[^>]*>\s*<strong>Fuerzas de Apoyo Rápido<\/strong>/);
   });

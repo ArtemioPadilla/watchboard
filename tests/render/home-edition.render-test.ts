@@ -34,8 +34,8 @@ describe('the top of the home page', () => {
 
   it('marks what is in English on a page that is not', async () => {
     const out = await html({ data, locale: 'es', topicCount: 139 });
-    expect(out).toMatch(/<h2 lang="en"[^>]*><a[^>]*>English title/);
-    expect(out).not.toMatch(/<h2 lang="en"[^>]*><a[^>]*>Titular/);
+    expect(out).toMatch(/<h2 class="en-mark" lang="en"[^>]*><a[^>]*>English title/);
+    expect(out).not.toMatch(/<h2 class="en-mark" lang="en"[^>]*><a[^>]*>Titular/);
   });
 
   it('with no edition shows the busiest topics and never a date', async () => {

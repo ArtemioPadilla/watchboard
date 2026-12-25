@@ -69,7 +69,7 @@ const FIELDS: Record<string, keyof TrackerData> = {
 const readJson = (p: string): unknown => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : undefined);
 
 /** The points of an English map: each label and note as it is in the file or as the memory says it, nothing else changed (plan 6.3). */
-function pointsFromMemory(en: TrackerData['mapPoints'], loc: TrackerData['mapPoints'], memory: Record<string, { t: string }>): boolean {
+function pointsFromMemory(en: TrackerData['mapPoints'], loc: TrackerData['mapPoints'], memory: Record<string, { t: string }>, locale: string): boolean {
   const said = (a: string | undefined, b: string | undefined) => a === b || (!!a && ownNumbers(memory[sha256(a)]?.t ?? '', locale) === b);
   return en.length === loc.length && en.every((p, i) =>
     said(p.label, loc[i].label) && said(p.sub, loc[i].sub) && JSON.stringify({ ...p, label: '', sub: '' }) === JSON.stringify({ ...loc[i], label: '', sub: '' }));
@@ -127,7 +127,7 @@ describe('loadTrackerData per-file locale rule (real data)', () => {
             // The opening's own texts come from the memory (data-english-fallback.test.ts); the rest is today's English.
             const rest = ({ heroHeadline, heroSubtitle, footerNote, ...m }: typeof en.meta) => JSON.stringify(m);
             if (rest(loc.meta) !== rest(en.meta)) problems.push(`${t.slug} ${locale} ${rel}: served without a matching hash`);
-          } else if (!same && !(rel === 'map-points.json' && pointsFromMemory(en.mapPoints, loc.mapPoints, memories[locale]))) {
+          } else if (!same && !(rel === 'map-points.json' && pointsFromMemory(en.mapPoints, loc.mapPoints, memories[locale], locale))) {
             problems.push(`${t.slug} ${locale} ${rel}: served without a matching hash`);
           }
         }

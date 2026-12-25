@@ -52,7 +52,7 @@ jobs:
               e2e/readable.spec.ts e2e/a11y-axe.spec.ts e2e/a11y-tour.spec.ts e2e/a11y-panels.spec.ts
               e2e/a11y-keyboard.spec.ts e2e/reduced-motion.spec.ts e2e/search-fallback.spec.ts e2e/tracker-page.spec.ts
               e2e/frontend-review.spec.ts e2e/metrics-history.spec.ts e2e/story-coverage.spec.ts e2e/edition.spec.ts
-              e2e/follow.spec.ts e2e/glossary.spec.ts e2e/storylines.spec.ts e2e/topic-files.spec.ts e2e/site-menu.spec.ts
+              e2e/follow.spec.ts e2e/language-memory.spec.ts e2e/glossary.spec.ts e2e/storylines.spec.ts e2e/topic-files.spec.ts e2e/site-menu.spec.ts
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

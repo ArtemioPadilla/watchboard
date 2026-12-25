@@ -47,7 +47,7 @@ test.describe('search page without an index', () => {
 });
 
 test.describe('an address that has no page', () => {
-  for (const [from, to] of [['/hoy/', '/es/hoy/'], ['/temas/', '/es/temas/'], ['/mapa/', '/es/mapa/'], ['/es/today/', '/es/hoy/'], ['/es/topics/', '/es/temas/'], ['/es/about/', '/es/acerca/'], ['/es/ukraine/about/', '/ukraine/about/'], ['/es/ukraine/globe/', '/ukraine/globe/']]) {
+  for (const [from, to] of [['/hoy/', '/es/hoy/'], ['/temas/', '/es/temas/'], ['/mapa/', '/es/mapa/'], ['/es/today/', '/es/hoy/'], ['/es/topics/', '/es/temas/'], ['/es/about/', '/es/acerca/'], ['/fr/ukraine/about/', '/ukraine/about/'], ['/es/ukraine/globe/', '/ukraine/globe/']]) {
     test(`${from} leads to ${to}`, async ({ page }) => {
       await page.goto(`.${from}`);
       await page.waitForURL((u) => u.pathname === to);

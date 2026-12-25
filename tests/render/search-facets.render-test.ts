@@ -134,7 +134,7 @@ describe('dashboard facets', () => {
   it('es: the filter names are Spanish too, so the es index never mixes languages', () => {
     const names = [...facetsOf(html.get('tracker-es')!).keys()];
     expect(names).toEqual(expect.arrayContaining(['Asunto', 'Actor clave', 'Tema', 'Periodo']));
-    expect(names).not.toContain('Topic');
+    expect(names).not.toContain('Subject');
   });
 });
 
@@ -184,12 +184,12 @@ describe('what Pagefind indexes', () => {
       { url: '/es/entity/', html: html.get('entity-es')! },
     ]);
     const ev = frags.get('/event/')!;
-    expect(ev.filters['Topic']).toEqual(values(html.get('event')!, 'topic', 'en'));
+    expect(ev.filters['Subject']).toEqual(values(html.get('event')!, 'topic', 'en'));
     expect(ev.filters['Event type']).toEqual([eventTypeValue(event.type, 'en')]);
-    expect(ev.filters['Tracker']).toEqual([config.shortName]);
+    expect(ev.filters['Topic']).toEqual([config.shortName]);
     expect(ev.filters['Key actor']?.length).toBeGreaterThan(0);
     expect(ev.filters['Period']).toHaveLength(1);
-    expect(frags.get('/tracker/')!.filters['Topic']).toContain('Armed conflict');
+    expect(frags.get('/tracker/')!.filters['Subject']).toContain('Armed conflict');
     expect(frags.get('/es/tracker/')!.filters['Asunto']).toContain('Conflicto armado');
     expect(frags.get('/es/entity/')!.filters['Actor clave']).toHaveLength(1);
     // The hidden spans are empty, so no facet value becomes searchable text

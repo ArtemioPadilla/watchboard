@@ -32,7 +32,7 @@ function el(style: Record<string, unknown>, children: SatoriNode[] | SatoriNode 
 }
 
 const TEXT = {
-  en: { line: '● VERIFIABLE CONTEXT AFTER THE ALERT', tagline: 'AI-written summaries from cited sources, a tier on every source, a public methodology.', topics: 'TRACKERS', daily: 'updated daily', foot: '/feeds — RSS · /api — JSON · /metrics — status' },
+  en: { line: '● VERIFIABLE CONTEXT AFTER THE ALERT', tagline: 'AI-written summaries from cited sources, a tier on every source, a public methodology.', topics: 'TOPICS', daily: 'updated daily', foot: '/feeds — RSS · /api — JSON · /metrics — status' },
   es: { line: '● CONTEXTO VERIFICABLE DESPUÉS DE LA ALERTA', tagline: 'Resúmenes escritos con IA a partir de fuentes citadas, con el nivel de cada fuente y una metodología pública.', topics: 'TEMAS', daily: 'se actualiza cada día', foot: '/es/hoy — las historias del día · /es/mapa — el mapa' },
 } as const;
 
