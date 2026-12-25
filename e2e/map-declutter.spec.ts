@@ -72,7 +72,14 @@ test.describe('2D map declutter', () => {
     await expect(page.locator('a.topic-globe-link')).toHaveCount(0);
   });
 
+  // Its globe still draws the recent events placed from their titles (a concert
+  // in Singapore), and no topic with a globe is empty for long, so the test
+  // takes the places out of the answer itself.
   test('the globe of a tracker with nothing mapped says so too', async ({ page }) => {
+    await page.route('**/api/data/bts.json*', async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, json: { ...(await response.json()), mapPoints: [], mapLines: [], eventPlaces: [] } });
+    });
     await page.goto('./bts/globe/');
     await expect(page.locator('[data-testid="globe-empty"]')).toHaveText('No places are mapped for this topic yet.', { timeout: 60_000 });
   });
