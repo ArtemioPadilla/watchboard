@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-25T07:13:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "horn-of-africa-drought"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4wSm5aUHlCR0pTb3p0R3RnT2JKQlBIbWl2UjBTNUpUZGtrcTJqMDJRa2s4N0pyeDVQNW5sVHpRZFJpcTlNbThCVDdfemwtUHpCVUVRV3Z6X1VuWEVHYXdtUzFoQy10ZGxLMVg4c2ZqRQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
