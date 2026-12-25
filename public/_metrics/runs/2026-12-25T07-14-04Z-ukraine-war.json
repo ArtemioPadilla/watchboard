@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-25T07:14:04Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/bloomberg.com/post/3n5hr5vi3nm2l",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB1Q1BZVTF1LWhPMW5kWGxKMFdVU2dNYUh5aU81aW9YTFYzdi12Z3VmUVQ5S2JmRzBkTHhTNzlCRWtWN1M2a3I5eUhtUQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n5hw74vlbd23",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbFJybVVjOTZqZWhUd2hIOWNrc0pDbXZYVmZXVWlxSXRwdi02MUhXV3hMcVpxX1E1UzZ1ZXYxelFrR0tramc4bnVRdld5NEpyMUFQX0M0Zkdkb1JGYWtPSTQ1THJrRHZlSEUwU1VaWVptbTE5VzdJdmp0T0ZsTmxYT3NsTFo0TTFwT1J6ZFlfTHFyUkZqSVRGOTI4SS0wMWZVWkJiZGpmWUZxUdIBpgFBVV95cUxQMXlkZXh5andZV2haTGtZVWRZU0tLSFllNTZNeHQyYWY5T1Y2dXBfeG9kYkpsU0Jfdk9jenByQUw1SkIyV1ZORlVuN25TQ04yX3BFbjI5N3pxRG43cFIzTlJhZ0M0dGpyWXlGaFJGZHhLZ0xpa2QxV0h1UUEzdXNPQkhlQ2phT1FKNkFJQlZRYUdZaS03YXdlRURxNmtia0xJdmNxcmdn?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-trump-russia-ukraineceasefire?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
