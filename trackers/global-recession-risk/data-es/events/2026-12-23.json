@@ -5,20 +5,59 @@
     "title": "La alta inflación del PCE refuerza la postura restrictiva de la Fed, informa el FT",
     "type": "market",
     "active": true,
-    "detail": "The Financial Times informó el 23 de dic. de 2026 que la inflación general de noviembre fue más fuerte de lo esperado, lo que refuerza la postura restrictiva de la Reserva Federal.",
+    "detail": "El Financial Times informó el 23 de diciembre de 2026 que la inflación general de noviembre fue más alta de lo esperado, lo que refuerza la postura restrictiva de la Reserva Federal. CNBC informó que el índice de precios de gastos de consumo personal (PCE) subió 3.8 % anual, contra 3.7 % esperado, con el subyacente en 3.4 %, el más alto desde 2023, y que el Comité Federal de Mercado Abierto (FOMC) prevé al menos dos alzas más en 2027.",
     "sources": [
       {
         "name": "Financial Times",
         "tier": 2,
         "url": "https://www.ft.com/content/59e770d3-5796-426e-8d5a-384eb91b2446",
+        "pole": "western",
+        "publishedAt": "2026-12-23T15:53:20Z"
+      },
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+        "pole": "western",
+        "publishedAt": "2026-12-23T13:33:39Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "The FT page itself could not be opened; the figures come from the CNBC page.",
+    "lastUpdated": "2026-12-23",
+    "media": []
+  },
+  {
+    "id": "us-china-extend-trade-truce-to-july-2027-dec-23",
+    "year": "Dec 23, 2026",
+    "title": "EE. UU. y China extienden la tregua comercial seis meses, hasta el 10 de julio de 2027, informa AP",
+    "type": "trade",
+    "active": true,
+    "detail": "El gobierno de Trump anunció el miércoles 23 de diciembre de 2026 que EE. UU. y China extenderán su tregua comercial seis meses, hasta el 10 de julio de 2027. El anuncio llegó cerca de una semana después de que el presidente Donald Trump se reuniera con el líder chino Xi Jinping al margen de la cumbre del Grupo de los 20 (G20), informó AP.",
+    "sources": [
+      {
+        "name": "AP News",
+        "tier": 2,
+        "url": "https://apnews.com/article/china-us-trade-truce-trump-35c0c1d24eaae230333cc930de3d7061",
         "pole": "western"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "The FT page could not be opened (HTTP 403); only its headline and a feed summary were available, so no figures are given.",
+    "confidence": "high",
+    "eventConfidence": "verified",
     "lastUpdated": "2026-12-23",
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "https://apnews.com/article/china-us-trade-truce-trump-35c0c1d24eaae230333cc930de3d7061",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreiconmfxolcf4y7tmb75sgnvljczy6zvhsvcibom34j524cr32anpe",
+        "caption": "US-China trade truce extended",
+        "source": "AP News",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 36674
+      }
+    ]
   }
 ]
