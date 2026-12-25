@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-25T10:27:50Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMGRNS3N0Mk5OWl9Cb0djbzFJbmRLbDJvRlExZUVfWmtzM3hXbmdmeWdoOHhETUt3aEozN3JINDRJLU1GVFByTkwyeWhFeEhZZDNUV1ZFMXRhVktUaHVXODJkclpROUg3VXk3ZVY3RzJRRE5qZXhuSUlnQ3IwU1l6U1Q2Vm9KLW1EcTlnMUt4X1BSMzBXNWtka3YzQjJ0ZjFPdTJxUQ?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
