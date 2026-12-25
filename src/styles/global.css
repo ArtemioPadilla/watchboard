@@ -1747,6 +1747,8 @@ body::before {
   pointer-events: none;
 }
 .map-layers-share { margin-left: auto; margin-right: 8px; padding: 2px 6px; border-color: transparent; }
+.wb-pill.share-view-btn { min-height: 32px; padding: 0.2rem 0.85rem; font: 500 var(--size-control)/1.2 var(--font-text); }
+.wb-pill.share-view-btn[data-status='idle'] { color: var(--text-primary); }
 .globe-toolbar-icon.share-view-btn,
 .mobile-sheet-share.share-view-btn { padding: 0; color: var(--text-primary); }
 

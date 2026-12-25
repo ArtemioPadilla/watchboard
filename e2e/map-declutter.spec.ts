@@ -63,12 +63,11 @@ test.describe('2D map declutter', () => {
     expect(mark.y + mark.height).toBeLessThanOrEqual(bar.y);
   });
 
-  test('a tracker with nothing mapped says so and offers no 3D globe', async ({ page }) => {
+  test('a topic with nothing mapped has no empty map and offers no 3D globe', async ({ page }) => {
     await page.goto('./sara-duterte-impeachment/#map');
-    const map = page.locator('.leaflet-container:visible').first();
-    await expect(map).toBeVisible({ timeout: 30_000 });
-    await expect(page.locator('[data-testid="map-empty"]:visible').first()).toHaveText('No places are mapped for this tracker yet.');
-    await expect(page.locator('a.globe-nav-btn')).toHaveCount(0);
+    await expect(page.locator('#sec-latest')).toBeVisible();
+    await expect(page.locator('#sec-map')).toHaveCount(0);
+    await expect(page.locator('a.topic-globe-link')).toHaveCount(0);
   });
 
   test('the globe of a tracker with nothing mapped says so too', async ({ page }) => {
