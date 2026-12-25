@@ -8,6 +8,7 @@
  */
 import { t, type Locale } from '../../i18n/translations';
 import PublishedAt from './PublishedAt.astro';
+import { paragraphs } from '../../lib/paragraphs';
 import { tierClass } from '../../lib/tier-utils';
 import { fold, rowDay, SECTION_ANCHOR, TOPIC_TEXT, VISIBLE_ROWS, type LatestRow } from '../../lib/topic-view';
 
@@ -47,7 +48,7 @@ const groups = [first, rest].filter((g) => g.length > 0);
                     <span class="tl-by">{r.publisher}{r.unverified && <Fragment>{r.publisher && ' · '}<span class="tl-unsure" title={w.unverifiedTitle}>{w.unverified}</span></Fragment>}<PublishedAt at={r.published} day={r.day} locale={locale} before={r.publisher || r.unverified ? ' · ' : ''} /></span></span>
                 </summary>
                 <div class="tl-open">
-                  <p lang={r.lang}>{r.detail}</p>
+                  {paragraphs(r.detail ?? '').map((p) => <p lang={r.lang}>{p}</p>)}
                   <p class="tl-sources">{w.sources}: {r.sources.map((s, j) => <Fragment>{j > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}<span class={`tl-tier ${tierClass(s.tier)}`}> ({w.tier} {s.tier}{!s.url && ` · ${t('sources.noLink', locale)}`})</span></Fragment>)}</p>
                 </div>
               </details>

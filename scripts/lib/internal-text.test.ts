@@ -111,3 +111,13 @@ describe('appendToReason', () => {
     expect(appendToReason('Already. The page could not be read.', ['The page could not be read.'])).toBe('Already. The page could not be read.');
   });
 });
+
+describe('the tracker talking about itself (plan 6.4)', () => {
+  it('is found, and leaves when it states no figure', () => {
+    for (const t of ["No map coordinates are plotted for this event as the target lies far outside this tracker's bounds.", 'Earlier tracker entry misdated this Dec 6.', 'The attack was already logged in this tracker.']) expect(findInternalText(t), t).not.toHaveLength(0);
+    expect(stripInternalSentences('Drones hit Novy Urengoy. No map coordinates are plotted for this event.').text).toBe('Drones hit Novy Urengoy.');
+  });
+  it('leaves the news alone', () => {
+    for (const t of ['Kelowna has already logged 41 days above 30°C.', 'The tracker tags of the whales were lost.']) expect(findInternalText(t), t).toEqual([]);
+  });
+});

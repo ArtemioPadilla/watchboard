@@ -15,6 +15,7 @@ import { t, tf, type TranslationKey } from '../../../i18n/translations';
 import { groupLayers, layerOrigin, type LayerOrigin } from '../../../lib/layer-groups';
 import { groupByFamily } from '../../../lib/map-style';
 import { eventTypeBadge } from '../../../lib/ontology/event-types';
+import { paragraphs } from '../../../lib/paragraphs';
 import { formatDate } from '../../../lib/timeline-bar-utils';
 import { LayerGroupHeading, useLayerInfo } from '../shared/LayerInfo';
 import CategoryMark from '../shared/CategoryMark';
@@ -550,7 +551,7 @@ function MobileEventCard({ event, isActive }: { event: FlatEvent; isActive: bool
       </button>
       {expanded && (
         <div className="mobile-event-detail">
-          <p>{event.detail}</p>
+          {paragraphs(event.detail).map((p, i) => <p key={i}>{p}</p>)}
           {event.sources && event.sources.length > 0 && (
             <div className="map-event-sources">
               {event.sources.map((src, i) => (

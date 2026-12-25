@@ -401,6 +401,8 @@ jobs:
               `deltaDetail`. No reader text carries a YYYY-MM-DD date: write "Dec 10, 2026".
               Never cite a wiki. A row that breaks this goes back to what it was
               (scripts/settle-figures.ts).
+            - `contestNote` and `deltaNote`: at most 3 sentences and 60 words, what the figure
+              counts and who disputes it. Replace a note, never add to it.
             - Never invent a delta for a value that did not change.
             - `lastUpdated` is exactly "${{ steps.ctx.outputs.today }}" (a date, no time).
 
@@ -494,6 +496,11 @@ jobs:
           npx tsx scripts/kpi-refresh-check.ts apply --dir "$RUNNER_TEMP/kpi-results" \
             --plan "$RUNNER_TEMP/kpi-refresh/plan.json" --state public/_metrics/kpi-refresh.json \
             --files-out "$RUNNER_TEMP/kpi-files.txt"
+
+      - name: Settle notes
+        # A note over its limit goes back to what it said (scripts/settle-notes.ts).
+        continue-on-error: true
+        run: npx tsx scripts/settle-notes.ts --base HEAD --files-out "$RUNNER_TEMP/kpi-files.txt"
 
       - name: Give the same figure to every topic that shows it
         continue-on-error: true

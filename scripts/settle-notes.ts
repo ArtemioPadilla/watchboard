@@ -8,26 +8,49 @@
  *   - the answer to a disputed question longer than RESOLUTION_MAX is the
  *     run's log: it keeps the two sentences a reader is shown
  *     (claimStanding, src/lib/claim-status.ts). The longest had 17,090
- *     characters, and nobody could translate it.
+ *     characters, and nobody could translate it;
+ *   - a note longer than its limit (src/lib/note-text.ts) goes back to what it
+ *     said before the run, if its figure did not move; else it keeps the
+ *     sentences it opens with that fit, or leaves (plan 6.4). `**` and ` -- `
+ *     go from every note.
  *
- * Nightly finalize and hourly act job, before Zod.
+ * A note never holds a topic back: each case has an answer here. Nightly
+ * finalize, hourly act job, KPI refresh, seed and init, before Zod.
  *
- * Usage: npx tsx scripts/settle-notes.ts [--tracker <slug>] [--now ISO] [--dry-run]
+ * Usage: npx tsx scripts/settle-notes.ts [--base HEAD] [--tracker <slug>] [--now ISO] [--files-out <file>] [--dry-run]
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { claimStanding, resolveClaimStatus } from '../src/lib/claim-status';
+import { limitOf, NOTE_FIELDS, noteProblem, shortNote } from '../src/lib/note-text';
+import { plainMarks } from '../src/lib/paragraphs';
 import { pastPlans } from '../src/lib/past-plans';
+import { appendProp, parseLocated, removeProp, replaceValue, spliceOrStringify, type TextEdit } from './lib/json-splice';
+import { readAtRef } from './lib/new-events';
+import { stripInternalSentences } from './lib/internal-text';
 
 type Row = Record<string, unknown>;
 export const RESOLUTION_MAX = 600;
-const FIELDS: Record<string, readonly string[]> = {
-  'kpis.json': ['deltaNote', 'contestNote'], 'econ.json': ['note', 'contestNote'], 'casualties.json': ['note'], 'claims.json': ['resolution'],
-};
+const FIELDS: Record<string, readonly string[]> = { ...NOTE_FIELDS, 'claims.json': ['resolution'] };
+/** Zod wants these even when there is nothing to say. */
+const REQUIRED = new Set(['change', 'note', 'footerNote']);
+/** What a note is about: when one of these moved, the earlier note speaks of another figure. */
+const FIGURE = ['value', 'killed', 'injured'] as const;
 
-/** Settle one row in place; what changed, field by field. */
-export function settleNote(row: Row, file: string, today: string): { field: string; before: string; after: string }[] {
+/** A note over its limit, settled: the earlier one, the sentences that fit, or nothing. */
+function withinLimit(note: string, field: string, row: Row, earlier: Row | undefined): string {
+  const limit = limitOf(field);
+  // A note about the run itself has no reason field to go to: it leaves.
+  const text = field === 'footerNote' ? plainMarks(note) : stripInternalSentences(plainMarks(note)).text;
+  if (!noteProblem(text, limit)) return text;
+  const was = earlier?.[field];
+  if (typeof was === 'string' && !noteProblem(was, limit) && FIGURE.every((k) => earlier![k] === row[k])) return was;
+  return shortNote(text, limit);
+}
+
+/** Settle one row in place; what changed, field by field. `earlier` is the row before the run. */
+export function settleNote(row: Row, file: string, today: string, earlier?: Row): { field: string; before: string; after: string }[] {
   const out: { field: string; before: string; after: string }[] = [];
   for (const field of FIELDS[file] ?? []) {
     const before = row[field];
@@ -43,36 +66,59 @@ export function settleNote(row: Row, file: string, today: string): { field: stri
       }
     }
     const written = typeof row.lastUpdated === 'string' ? row.lastUpdated.slice(0, 10) : today;
-    for (const s of pastPlans(after, written, today)) {
+    for (const s of field === 'footerNote' ? [] : pastPlans(after, written, today)) {
       const left = after.replace(s, '').replace(/\s{2,}/g, ' ').trim();
       if (field === 'resolution' ? claimStanding(left) : /\p{L}{3}/u.test(left)) after = left;
     }
+    if (field !== 'resolution') after = withinLimit(after, field, row, earlier);
     if (after === before) continue;
-    row[field] = after;
+    if (after || REQUIRED.has(field)) row[field] = after;
+    else delete row[field];
     out.push({ field, before, after });
   }
   return out;
 }
 
+const parse = (text: string | null): unknown => { try { return JSON.parse(text ?? ''); } catch { return null; } };
+const rowsOf = (doc: unknown): Row[] => (Array.isArray(doc) ? doc : [doc]).filter((r): r is Row => !!r && typeof r === 'object');
+
 export function main(argv: string[], root = process.cwd()): { tracker: string; file: string; id: string; field: string; before: string; after: string }[] {
   const arg = (f: string): string | undefined => { const i = argv.indexOf(f); return i >= 0 ? argv[i + 1] : undefined; };
   const today = (arg('--now') ? new Date(arg('--now')!) : new Date()).toISOString().slice(0, 10);
+  const base = arg('--base');
   const all: ReturnType<typeof main> = [];
+  const files: string[] = [];
   for (const slug of readdirSync(join(root, 'trackers')).sort()) {
     if (arg('--tracker') && slug !== arg('--tracker')) continue;
     for (const file of Object.keys(FIELDS)) {
-      const path = join(root, 'trackers', slug, 'data', file);
-      if (!existsSync(path)) continue;
-      const text = readFileSync(path, 'utf8');
-      let rows: unknown;
-      try { rows = JSON.parse(text); } catch { continue; } // validation reports it
-      if (!Array.isArray(rows)) continue;
-      const changes = rows.flatMap((r) => (r && typeof r === 'object' ? settleNote(r as Row, file, today).map((c) => ({ tracker: slug, file, id: String((r as Row).id), ...c })) : []));
-      if (!changes.length) continue;
-      all.push(...changes);
-      if (!argv.includes('--dry-run')) writeFileSync(path, JSON.stringify(rows, null, 2) + (text.endsWith('\n') ? '\n' : ''));
+      const rel = `trackers/${slug}/data/${file}`;
+      if (!existsSync(join(root, rel))) continue;
+      const text = readFileSync(join(root, rel), 'utf8');
+      const doc = parse(text); // validation reports one that does not parse
+      if (!doc || typeof doc !== 'object') continue;
+      let earlier: Map<unknown, Row> | undefined;
+      const before = (r: Row) => (earlier ??= new Map(base ? rowsOf(parse(readAtRef(root, base, rel))).map((x) => [x.id, x]) : [])).get(r.id);
+      const tree = parseLocated(text);
+      const nodes = (tree.kind === 'array' ? tree.items : [tree]).filter((n) => n.kind === 'object');
+      const edits: TextEdit[] = [];
+      let settled = false;
+      rowsOf(doc).forEach((row, i) => {
+        const long = (FIELDS[file] ?? []).some((f) => typeof row[f] === 'string' && !!noteProblem(row[f] as string, limitOf(f)));
+        const hadStatus = 'status' in row;
+        for (const c of settleNote(row, file, today, long && file !== 'claims.json' ? before(row) : undefined)) {
+          settled = true;
+          all.push({ tracker: slug, file, id: String(row.id ?? ''), ...c });
+          const e = nodes[i] && (c.field in row ? replaceValue(nodes[i], c.field, row[c.field]) : removeProp(text, nodes[i], c.field));
+          if (e) edits.push(e);
+        }
+        if (nodes[i] && !hadStatus && 'status' in row) edits.push(appendProp(text, nodes[i], 'status', row.status));
+      });
+      if (!settled) continue;
+      files.push(rel);
+      if (!argv.includes('--dry-run')) writeFileSync(join(root, rel), spliceOrStringify(text, edits, doc).text);
     }
   }
+  if (arg('--files-out')) appendFileSync(arg('--files-out')!, files.map((f) => `${f}\n`).join(''));
   for (const c of all) console.log(`[settle-notes] ${c.tracker}/${c.file} ${c.id} ${c.field}: ${c.before.length} → ${c.after.length} characters`);
   console.log(`[settle-notes] ${argv.includes('--dry-run') ? 'dry run: ' : ''}${all.length} note(s) settled`);
   return all;

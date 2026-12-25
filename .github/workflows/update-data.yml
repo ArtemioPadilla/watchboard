@@ -702,6 +702,8 @@ jobs:
             - Before adding, read the files for date-2 … date+2 and skip the event if the
               same incident (same actors + place + action) is already there, even worded
               differently, or belongs to a sibling tracker listed above.
+            - `whyItMatters` on the events WHY IT MATTERS (above) names, and `detail` within
+              LENGTH: today's facts first, no log.
             - The same fact in ANOTHER tracker (ONTOLOGY CONTEXT above: neighbour events and
               recent happenings): do not write a second full account. Extend your own event,
               or write a short event with only what concerns this tracker and set
@@ -1281,10 +1283,11 @@ jobs:
       - name: Settle notes
         # A note that announces a day two weeks gone loses that sentence, and
         # the answer to a disputed question that became a log keeps the two a
-        # reader is shown (scripts/settle-notes.ts, no model). Before Zod.
+        # reader is shown. A note over its limit goes back to what it said, or
+        # keeps its opening (scripts/settle-notes.ts, no model). Before Zod.
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
         continue-on-error: true
-        run: npx tsx scripts/settle-notes.ts
+        run: npx tsx scripts/settle-notes.ts --base HEAD
 
       - name: Open every topic with its newest facts
         # A topic whose opening text is more than three days behind its own

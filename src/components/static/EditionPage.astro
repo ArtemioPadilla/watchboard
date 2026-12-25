@@ -9,6 +9,7 @@ import { newsletterPath } from '../../lib/newsletter';
 import { economyRows, editionDatesOf } from '../../lib/edition-page';
 import { EDITION_DATES_SHOWN } from '../../lib/upcoming';
 import { glossarist } from '../../lib/glossary';
+import { paragraphs } from '../../lib/paragraphs';
 import EditionStale from './EditionStale.astro';
 import DateList from './DateList.astro';
 import FollowButton from './FollowButton.astro';
@@ -40,7 +41,7 @@ const dates = editionDatesOf(v, locale, basePath, latest);
 // Each acronym once in the whole edition, read by the topic of its story.
 const explain = glossarist(locale);
 const said = v.stories.map((s) => ({
-  text: explain(s.text.text, { topic: s.tracker.slug, lang: s.text.lang }),
+  text: paragraphs(s.text.text).map((p) => explain(p, { topic: s.tracker.slug, lang: s.text.lang })),
   why: explain(s.why?.text ?? '', { topic: s.tracker.slug, lang: s.why?.lang }),
 }));
 const how = `${methodologyPath(locale, basePath)}#daily-edition`;
@@ -92,9 +93,9 @@ const label = {
             {s.image.credit && <figcaption>{es ? 'Foto' : 'Photo'}: {s.image.credit}</figcaption>}
           </figure>
         )}
-        <p class="ed-text" lang={s.text.lang}><GlossedText parts={said[i].text} /></p>
+        {said[i].text.map((p) => <p class="ed-text" lang={s.text.lang}><GlossedText parts={p} /></p>)}
         {s.why && <p class="ed-why" lang={s.why.lang}><strong lang={locale}>{label.why}.</strong> <GlossedText parts={said[i].why} /></p>}
-        <GlossNotes parts={[...said[i].text, ...said[i].why]} />
+        <GlossNotes parts={[...said[i].text.flat(), ...said[i].why]} />
         <p class="ed-sources">
           <span>{label.sources}:</span>
           {s.sources.map((x) => (

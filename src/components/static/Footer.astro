@@ -26,6 +26,7 @@ const rssHref = trackerSlug ? `${basePath}${trackerSlug}/rss.xml` : `${basePath}
 const pageLocale = getLocaleFromUrl(Astro.url);
 const methodologyHref = methodologyPath(pageLocale, basePath);
 const correctionsHref = correctionsPath(pageLocale, basePath);
+const sourcesNote = meta ? footerNoteText(meta.footerNote) : '';
 const channels = channelsFor(pageLocale);
 const embedDocsHref = embedDocsPath(pageLocale, basePath);
 // "Dec 15, 2026, 14:19 UTC" / "15 dic 2026, 14:19 UTC", not the raw ISO string.
@@ -83,6 +84,6 @@ const githubUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://git
       {meta && <><span class="footer-sep">&middot;</span>
       <span class="footer-updated"><span data-i18n data-es="Última actualización:" data-fr="Dernière mise à jour :" data-pt="Última atualização:">Last updated:</span> <time datetime={meta.lastUpdated}>{lastUpdatedText}</time></span></>}
     </div>
-    <div class="footer-note">{meta && <><span lang={fallbackLang(pageLocale, englishMeta)}>{footerNoteText(meta.footerNote)}</span> <span class="footer-sep">&middot;</span> </>}<span data-i18n data-es="No respalda ninguna narrativa en particular." data-fr="Ne soutient aucun récit en particulier." data-pt="Não endossa nenhuma narrativa em particular.">Does not endorse any particular narrative.</span></div>
+    <div class="footer-note">{sourcesNote && <><span lang={fallbackLang(pageLocale, englishMeta)}>{sourcesNote}</span> <span class="footer-sep">&middot;</span> </>}<span data-i18n data-es="No respalda ninguna narrativa en particular." data-fr="Ne soutient aucun récit en particulier." data-pt="Não endossa nenhuma narrativa em particular.">Does not endorse any particular narrative.</span></div>
   </div>
 </footer>

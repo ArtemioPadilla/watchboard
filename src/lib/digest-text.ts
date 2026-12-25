@@ -17,30 +17,9 @@
  */
 import type { DigestEntry } from './schemas';
 import { isHollowDigest } from './rss-digests';
+import { splitSentences } from './sentences';
 
-/** Abbreviations a sentence does not end at ("U.S. Army", "Gen. Smith", "Dec. 5", "Gustavo A. Madero"). */
-const ABBREV = /(?:\b[A-Z]\.){2,}$|\b\p{Lu}\p{Ll}+ \p{Lu}\.$|\b(?:Mr|Mrs|Ms|Dr|Gen|Lt|Col|Sgt|Capt|Gov|Sen|Rep|Rev|St|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|vs|approx|est|Inc|Ltd|Co|Jr|Sr|EE)\.$/u;
-
-/** Split prose into sentences, keeping each sentence's own text. */
-export function splitSentences(text: string): string[] {
-  const out: string[] = [];
-  const re = /[.!?](?=["'”’)]?\s+(?=["'“(]?[A-Z0-9]))/g;
-  let start = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    const end = m.index + 1;
-    const piece = text.slice(start, end);
-    if (ABBREV.test(piece)) continue;
-    // Closing quote or bracket belongs to the sentence.
-    let close = end;
-    while (close < text.length && /["'”’)]/.test(text[close])) close++;
-    out.push(text.slice(start, close).trim());
-    start = close;
-  }
-  const rest = text.slice(start).trim();
-  if (rest) out.push(rest);
-  return out.filter(Boolean);
-}
+export { splitSentences };
 
 /** "Data updated 2026-08-31." in the languages a footer note is written in. Runs add one and never take the last away. */
 const DATE_STAMP = /(?:Data updated|Datos actualizados el|Données mises à jour le|Dados atualizados em)\s+[\d/-]{8,10}\.\s*/gi;

@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { usableMedia, sizedThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
 import { weaponColorHex } from '../../../lib/map-style';
+import { paragraphs } from '../../../lib/paragraphs';
 import { eventTypeBadge } from '../../../lib/ontology/event-types';
 import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
 import { formatDate, formatDateRange } from '../../../lib/timeline-bar-utils';
@@ -204,7 +205,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
 
                     {isExpanded && (
                       <div id={detailId} className="map-event-detail">
-                        <p className="map-event-body">{ev.detail}</p>
+                        {paragraphs(ev.detail).map((p, i) => <p key={i} className="map-event-body">{p}</p>)}
 
                         <div className="map-event-sources">
                           {ev.sources.map((src, i) => (

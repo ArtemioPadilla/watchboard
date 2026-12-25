@@ -912,6 +912,7 @@ jobs:
             - `year` is ALWAYS "Mon D, YYYY" (e.g. "Dec 5, 2026"), never a bare year. Ids are unique kebab-case.
             - Every source object: {"name": "Reuters", "tier": 2, "url": "<the article URL>", "pole": "western"}. `url` is mandatory and is the article, not a homepage. `tier` follows the table below, never your own judgement of the outlet. `pole` is one of "western", "middle_eastern", "eastern", "international".
             - `media`: only when PRE-FETCHED MEDIA below has a non-null `thumbnail` for that URL: {"type": "image", "url": "<article URL>", "thumbnail": "<that image URL>", "caption": "<short>", "source": "<outlet>"}. Otherwise omit `media` entirely. Never put the article URL in `thumbnail` and never invent an image URL.
+            - `whyItMatters`: this item is breaking news, so write it on the event (WHY IT MATTERS below). `detail` within LENGTH below.
             - kpis.json: only if the item reports a new figure for an existing KPI. Update `value`, `source`, `sourceUrl` (the page that prints the figure; the same on any casualties or econ row you change) and `deltaDetail`, and set `lastUpdated` to "${{ steps.run.outputs.today }}". `value` is a number or a range and its unit, at most 40 characters ("12,484", "$92.06/bbl"), never a status or a sentence: context goes in `source` or `contestNote`. No reader text carries a YYYY-MM-DD date: write "Dec 10, 2026". Never cite a wiki. In casualties.json `injured` is people hurt: the displaced, the missing and case counts go in `note`.
             - map-points.json / map-lines.json: only for an event with a known location (a city, base, site or district, never a whole country), inside the tracker's coordValidation bounds. For each such new event, one map point with `id` equal to the event's id (the map links it to the event page), `date` the day it happened, `label` the place, `sub` one line on what happened, `tier` the event's best source tier. Lines with cat "strike" or "retaliation" need weaponType AND time ("HH:MM"). `cat` is always the id of one of map.categories in trackers/${{ matrix.entry.tracker }}/tracker.json; never invent one (an undeclared id is drawn grey under "Other").
             - meta.json: when you wrote or updated an event, set lastUpdated to "${{ steps.run.outputs.now }}". Rewrite heroHeadline (sentence case, never in capitals) and heroSubtitle (at most 420 characters and 3 sentences) only if this event is more significant than the current headline; when you do, set "provenance": {"method": "llm", "model": "claude", "generatedAt": "${{ steps.run.outputs.now }}", "pipeline": "hourly-scan"}. Never touch dayCount or dateline.
@@ -1235,12 +1236,12 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/settle-casualty-rows.ts --base HEAD --tracker "$TRACKER"
 
-      # Notes that announce a day long gone, answers that became a log
+      # Notes that announce a day long gone, answers and notes that became a log
       # (scripts/settle-notes.ts, no model). Before the validation.
       - name: Settle notes
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
         continue-on-error: true
-        run: npx tsx scripts/settle-notes.ts --tracker "$TRACKER"
+        run: npx tsx scripts/settle-notes.ts --base HEAD --tracker "$TRACKER"
       - name: Keep figures that are figures, and one of each
         # A status, a sentence or a unit gone wrong goes back to what it was,
         # and a figure other topics show too (ontology/figures.json) takes the

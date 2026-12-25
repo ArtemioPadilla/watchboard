@@ -27,6 +27,7 @@ import { profileFeatures, type MapProfile } from '../../lib/map-profile';
 import type { MapCategory } from '../../lib/map-utils';
 import { sizedThumbnail, usableMedia } from '../../lib/media-utils';
 import { outletName } from '../../lib/outlet-name';
+import { paragraphs } from '../../lib/paragraphs';
 import type { TimelineEvent } from '../../lib/schemas';
 import { resolveEventDate } from '../../lib/timeline-utils';
 import { t, tf, type Locale } from '../../i18n/translations';
@@ -251,7 +252,7 @@ function Events({ rows, shown, onMore, locale, pageOf, langOf }: {
                       onError={(e) => { e.currentTarget.style.display = 'none'; }}
                     />
                   )}
-                  {ev.detail && <p lang={lang}>{ev.detail}</p>}
+                  {paragraphs(ev.detail ?? '').map((p, i) => <p key={i} lang={lang}>{p}</p>)}
                   {(ev.sources ?? []).length > 0 && (
                     <p className="chap-ev-sources">
                       {t('chapters.sources', locale)}: {ev.sources.map((s, i) => (

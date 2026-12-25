@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { renderAcronymPrompt, renderWhyPrompt } from './prompts/why-it-matters';
-import { repeatsTitle, settleWhy } from './settle-why';
+import { repeatsTitle, settleWhy, withoutWhy } from './settle-why';
 
 let root: string;
 const put = (rel: string, v: unknown) => {
@@ -60,6 +60,13 @@ describe('settle-why', () => {
     expect(JSON.parse(text)[1]).toEqual(ev('bad'));
   });
 
+  it('counts the new events that report deaths and came without a sentence', () => {
+    const before = JSON.parse(readFileSync(join(root, DAY), 'utf8'));
+    put(DAY, [...before, ev('visit'), ev('deaths', { title: 'Shelling kills two peacekeepers' }), ev('told', { title: 'Shelling kills three peacekeepers', whyItMatters: 'x' })]);
+    expect(withoutWhy(root, 'HEAD')).toEqual(['unifil/deaths']);
+    expect(withoutWhy(root, 'HEAD', 'other')).toEqual([]);
+  });
+
   it('reads events of timeline eras too, and only the tracker asked for', () => {
     put('trackers/unifil/data/timeline.json', [{ era: '2026', events: [ev('era-bad', { whyItMatters: 'It cost 77,000 dollars a day to keep it there.' })] }]);
     expect(settleWhy(root, { base: 'HEAD', tracker: 'other' })).toEqual([]);
@@ -78,6 +85,8 @@ describe('settle-why', () => {
 describe('the field reaches both pipelines', () => {
   it('in the prompt and in the check, before Zod', () => {
     expect(renderWhyPrompt()).toContain('whyItMatters');
+    // Until 2026-12-24 it said "most events need none", and 2 of 447 new events in four days had one.
+    expect(renderWhyPrompt()).toMatch(/WRITE IT on every new event/);
     expect(renderAcronymPrompt()).toContain('the first time');
     for (const wf of ['update-data.yml', 'hourly-scan.yml']) {
       const src = readFileSync(`.github/workflows/${wf}`, 'utf8');
