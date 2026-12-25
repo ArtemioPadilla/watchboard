@@ -1,7 +1,7 @@
 [
   {
     "id": "canada-gdp-growth-2026",
-    "label": "Crecimiento del PIB de Canadá (previsión 2026)",
+    "label": "Pronóstico del PIB de Canadá (2026)",
     "value": "1.1%",
     "change": "-1.5pp vs pre-tariff baseline",
     "direction": "down",
@@ -40,31 +40,11 @@
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
-    "id": "us-tariff-revenue-net-2026",
-    "label": "Ingresos netos de EE. UU. por aranceles (año fiscal 26 a la fecha)",
-    "value": "$163B",
-    "change": "+$283.9B gross, -$81.3B refunds",
-    "direction": "up",
-    "sparkData": [
-      12,
-      28,
-      45,
-      63,
-      88,
-      112,
-      140,
-      163
-    ],
-    "color": "#3498db",
-    "source": "Penn Wharton Budget Model",
-    "lastUpdated": "2026-08-20T00:00:00Z"
-  },
-  {
     "id": "mexico-peso-usd",
     "label": "Peso mexicano (MXN/USD)",
-    "value": "17.06",
-    "change": "Weakened to 17.72 Sept 24 (-1.10%) after Banxico held its rate at 6.5% for a 4th straight meeting and said it would not mirror the Fed's Sept 16 hike to 3.75-4.00%; recovered to 17.06 by Sept 26",
-    "direction": "down",
+    "value": "19.94 MXN",
+    "change": "",
+    "direction": "up",
     "sparkData": [
       17.0,
       17.3,
@@ -77,28 +57,8 @@
       17.06
     ],
     "color": "#9b59b6",
-    "source": "Banco de Mexico (Banxico) FIX rate / Rio Times",
-    "lastUpdated": "2026-09-26T00:00:00Z"
-  },
-  {
-    "id": "canada-steel-exports",
-    "label": "Exportaciones de acero canadiense a EE. UU.",
-    "value": "Sharply reduced",
-    "change": "Market called 'essentially inaccessible' at 50% tariff",
-    "direction": "down",
-    "sparkData": [
-      100,
-      92,
-      78,
-      55,
-      40,
-      35,
-      32,
-      30
-    ],
-    "color": "#e74c3c",
-    "source": "Canadian Steel Producers Association",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "canada-vehicle-imports-mexico-vs-us",
@@ -118,26 +78,6 @@
     ],
     "color": "#2ecc71",
     "source": "Statistics Canada, Jun 2025",
-    "lastUpdated": "2026-08-20T00:00:00Z"
-  },
-  {
-    "id": "us-household-tariff-cost-2026",
-    "label": "Costo medio de los aranceles por hogar en EE. UU. (2026)",
-    "value": "$900",
-    "change": "vs $600 in 2025 estimates",
-    "direction": "up",
-    "sparkData": [
-      300,
-      450,
-      550,
-      650,
-      720,
-      800,
-      860,
-      900
-    ],
-    "color": "#e67e22",
-    "source": "Reason Foundation analysis",
     "lastUpdated": "2026-08-20T00:00:00Z"
   },
   {
@@ -259,26 +199,6 @@
     "color": "#e67e22",
     "source": "Statistics Canada, released Sep 14, 2026",
     "lastUpdated": "2026-09-21T16:00:00Z"
-  },
-  {
-    "id": "canada-trade-war-job-loss-projection",
-    "label": "Empleos que Canadá perdería por la guerra comercial (acumulado)",
-    "value": "up to 100,000",
-    "change": "Oxford Economics: -0.3pp GDP growth vs pre-tariff path",
-    "direction": "down",
-    "sparkData": [
-      10,
-      25,
-      40,
-      55,
-      68,
-      80,
-      92,
-      100
-    ],
-    "color": "#e74c3c",
-    "source": "Peacock Tariff Consulting / Oxford Economics via Al Jazeera",
-    "lastUpdated": "2026-09-02T19:18:33Z"
   },
   {
     "id": "canada-retail-sales-rebound",

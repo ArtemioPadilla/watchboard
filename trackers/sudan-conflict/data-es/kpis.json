@@ -12,15 +12,27 @@
   },
   {
     "id": "displaced-total",
-    "label": "Personas desplazadas",
-    "value": "14 million+",
+    "label": "Desplazados dentro de Sudán",
+    "value": "8.68 million",
     "color": "red",
-    "source": "UN News / UNHCR / OCHA Apr 2026",
+    "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "contestNote": "9 millones de desplazados internos en Sudán + 4.4 millones de refugiados en países vecinos (Chad, Egipto, Sudán del Sur, Etiopía); la mayor crisis de desplazamiento del mundo. Solo en el Nilo Azul: más de 73,000 desplazados hacia Ed Damazin desde el Eid; más de 4,000 huyeron a Etiopía en marzo por la ofensiva de las RSF y el SPLM-N en el Nilo Azul.",
-    "trend": "up",
-    "lastUpdated": "2026-04-12T14:25:47.312Z",
-    "sourceUrl": "https://news.un.org/en/story/2026/04/1167281"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
+    "delta": "5.51 million more have gone back home",
+    "deltaNote": "Contados entre el 28 de octubre y el 26 de noviembre de 2026. Los 14 millones que suelen citarse suman a refugiados y a personas que ya volvieron."
+  },
+  {
+    "id": "returnees-total",
+    "label": "Personas que volvieron a sus lugares de origen",
+    "value": "5.51 million",
+    "color": "blue",
+    "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
+    "contested": false,
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
+    "delta": "+2% in a month",
+    "trend": "up"
   },
   {
     "id": "food-insecure",
@@ -179,6 +191,7 @@
     "contested": false,
     "contestNote": "MSF reportó 2,500 casos de cólera en Jartum en tres semanas; el Ministerio de Salud de Jartum registró 633 casos y 24 muertes solo el 23 de mayo. Más de 1 millón de niños en riesgo. Causado por la destrucción casi total de la infraestructura de agua y saneamiento de Jartum (80% de las instalaciones dañadas), sistemas de alcantarillado colapsados y retornos masivos de desplazados. Refleja un colapso más amplio de la salud pública: 37% de los centros de salud de Sudán no funcionan.",
     "trend": "up",
-    "lastUpdated": "2026-05-27T14:37:22.000Z"
+    "lastUpdated": "2026-05-27T14:37:22.000Z",
+    "static": true
   }
 ]

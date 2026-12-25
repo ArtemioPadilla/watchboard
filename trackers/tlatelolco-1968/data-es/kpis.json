@@ -8,7 +8,8 @@
     "contested": true,
     "contestNote": "La cifra oficial de 30 es ampliamente rechazada. Las estimaciones de periodistas, sobrevivientes e investigadores van de 200 a 400 muertos. Los documentos del National Security Archive de 1993 citan al menos 200–300 muertos.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "estimated-dead",
@@ -19,7 +20,8 @@
     "contested": true,
     "contestNote": "El libro fundamental de la periodista Elena Poniatowska de 1971, «La noche de Tlatelolco», y los cables desclasificados de la NSA de 1968 sugieren cifras de muertos muy superiores a las oficiales. Algunos testigos reportan cuerpos retirados en camiones del ejército durante la noche.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "detained",
@@ -30,7 +32,8 @@
     "contested": true,
     "contestNote": "Las estimaciones de detenidos van de 1,500 a 2,500. Muchos fueron retenidos en el Campo Militar n.º 1 sin cargos. Las cifras exactas siguen siendo desconocidas.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "days-since-massacre",
@@ -41,11 +44,7 @@
     "contested": false,
     "trend": "up",
     "delta": "+365/yr",
-    "deltaDetail": {
-      "value": 31,
-      "direction": "up",
-      "period": "since 2026-10-09"
-    },
+    "deltaDetail": {"value":31,"direction":"up","period":"since Oct 9, 2026"},
     "lastUpdated": "2026-11-09",
     "dayCounter": { "from": "startDate", "mode": "daysSince" }
   },
@@ -58,18 +57,20 @@
     "contested": false,
     "contestNote": "Pese a que el informe de la FEMOSPP de 2006 señaló a Díaz Ordaz, Echeverría y altos mandos militares como responsables de genocidio y crímenes de lesa humanidad, todos los cargos fueron finalmente retirados o desestimados. Ningún perpetrador ha cumplido condena en prisión.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "declassified-docs",
     "label": "Documentos desclasificados de EE. UU.",
-    "value": "~500+",
+    "value": "500+",
     "color": "blue",
     "source": "NSA / CIA / State Dept via National Security Archive",
     "contested": false,
     "contestNote": "Cientos de documentos del gobierno de EE. UU. publicados desde 1997 mediante solicitudes de la Ley de Libertad de Información del National Security Archive revelan la vigilancia de la CIA y la NSA sobre el movimiento estudiantil mexicano y su conocimiento de la masacre.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "student-strike-duration",
@@ -92,6 +93,7 @@
     "contested": false,
     "contestNote": "Los Juegos Olímpicos de Verano de la Ciudad de México 1968 se inauguraron el 12 de octubre de 1968, apenas 10 días después de la masacre. Se considera que el deseo del gobierno de proyectar estabilidad ante el mundo fue un factor clave en la decisión de usar la fuerza letal.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   }
 ]

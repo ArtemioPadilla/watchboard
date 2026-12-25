@@ -57,7 +57,8 @@
     "contestNote": "Del 1 de noviembre de 2022 (terminó el mandato de Aoun) al 9 de enero de 2025 (fue elegido Joseph Aoun)",
     "delta": "Ended Jan 9, 2025",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "beirut-port-explosion-dead",
@@ -73,27 +74,24 @@
   {
     "id": "killed-2026-conflict",
     "label": "Muertos: guerra de 2026 en el Líbano (desde el 2 de marzo)",
-    "value": "4,375+",
+    "value": "4,393",
     "color": "red",
-    "source": "Lebanese Ministry of Public Health (Aug 16, 2026 baseline) + confirmed Sep 4–17 strikes",
+    "source": "Lebanese authorities (Anadolu, Dec 24, 2026)",
     "contested": true,
-    "contestNote": "Cifras oficiales del ministerio de salud libanés; las muertes de combatientes de Hezbolá no siempre se separan de los conteos de civiles",
-    "delta": "Israel demolished the Ali al-Taher tunnel network Sep 10 (~1,100 tons of explosives, 4.1-magnitude tremor); the Sep 4-onward escalation toll reached at least 29 killed; Netanyahu threatened 'heavier blows' Sep 15 if Hezbollah attacks again; strikes and detonations continued nightly through Sep 17 in al-Mansouri, Kfartebnit and other southern towns without further reported deaths",
-    "deltaDetail": { "value": 4, "direction": "up", "period": "since Sep 9" },
+    "contestNote": "El Ministerio no distingue entre combatientes y civiles; Israel dice que ~1,700–2,500 eran combatientes de Hezbolá.",
     "trend": "up",
-    "lastUpdated": "2026-09-17"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://aa.com.tr/en/middle-east/israel-launches-airstrikes-shells-southern-lebanon-despite-withdrawal-deal/4169952"
   },
   {
     "id": "displaced-2026-conflict",
     "label": "Desplazados: guerra de 2026 en el Líbano",
-    "value": "1.2 million+",
+    "value": "1.2M",
     "color": "amber",
-    "source": "UNHCR / IOM (May 2026)",
+    "source": "Lebanese government / OCHA",
     "contested": false,
-    "delta": "87% outside organized shelters; 596 collective sites, 128,200+ IDPs in shelters",
-    "trend": "up",
-    "lastUpdated": "2026-05-21",
-    "sourceUrl": "https://www.iom.int/news/emergency-relief-items-airlifted-lebanon-1-million-remain-displaced"
+    "lastUpdated": "2026-10-15T01:30:00Z",
+    "deltaNote": "Cerca de 500,000 seguían desplazados a principios de julio."
   },
   {
     "id": "unifil-troops",

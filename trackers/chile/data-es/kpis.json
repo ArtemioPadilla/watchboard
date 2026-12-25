@@ -7,7 +7,8 @@
     "source": "Biblioteca del Congreso Nacional de Chile",
     "contested": false,
     "delta": "1973–1990",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "disappeared-persons",
@@ -17,7 +18,8 @@
     "source": "Rettig Commission (1991)",
     "contested": true,
     "contestNote": "Las organizaciones de derechos humanos estiman más de 3,000 muertos o desaparecidos en total; el informe Rettig documentó 3,197 muertes y desapariciones combinadas",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "copper-share-exports",
@@ -60,7 +62,8 @@
     "source": "SERVEL (Servicio Electoral de Chile)",
     "contested": false,
     "delta": "2020 approval of process, 2022 draft rejection (62%), 2023 draft rejection (56%)",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "valech-torture-victims",
@@ -70,17 +73,19 @@
     "source": "Valech Commission I (2004) & II (2011)",
     "contested": true,
     "contestNote": "La comisión cerró a nuevos reclamos después de 2011; las organizaciones de derechos humanos lo consideran un mínimo. Más de un tercio de las mujeres detenidas reportó violencia sexual.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "years-democracy",
-    "label": "Años de gobierno democrático (después de 1990)",
+    "label": "Años de democracia desde 1990",
     "value": "36",
     "color": "green",
     "source": "Biblioteca del Congreso Nacional de Chile",
     "contested": false,
     "delta": "Approval kept sliding past the six-month mark: Criteria put Kast at 29%/59% disapproval on Sep 20 (from 30% on Sep 6), then Data Influye recorded a term-low 25%/62% disapproval on Sep 23. A Chilean tribunal sentenced 18 members of the radical Resistencia Mapuche Lafkenche to combined 1,000+ years over a 2022 mill arson in Contulmo (Sep 21). Kast made his UN General Assembly debut Sep 22 ('Chile está de vuelta'), meeting Canada's PM Carney on the sidelines, then met Venezuela's Delcy Rodríguez in New York Sep 24 over migration and consular ties. Chile's formal adhesion to the US-backed Escudo de las Américas security initiative (announced ~Sep 22–23) drew PS criticism and, on Sep 25, an unprecedented joint declaration from former presidents Bachelet and Boric asking Kast to reconsider — the first time since 1990 two ex-presidents have jointly challenged a sitting government's foreign policy; ruling-coalition party leaders rebuked the pair as 'unfortunate and petty' on Sep 26",
     "trend": "down",
-    "lastUpdated": "2026-09-26"
+    "lastUpdated": "2026-09-26",
+    "dayCounter": {"from":"1990-03-11","mode":"yearsSince"}
   }
 ]

@@ -10,7 +10,8 @@
     "delta": "+400M in 2023",
     "deltaNote": "La demanda cae con fuerza desde el pico de 2022 a medida que la pandemia cede",
     "trend": "down",
-    "lastUpdated": "2026-04-14T00:00:00.000Z"
+    "lastUpdated": "2026-04-14T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "countries-mrna-authorized",
@@ -38,7 +39,7 @@
   },
   {
     "id": "mrna-4157-phase2-efficacy",
-    "label": "Reducción de la tasa de muerte por melanoma con V940/mRNA-4157 (seguimiento a 5 años)",
+    "label": "V940/ARNm-4157: menor riesgo de recaída o muerte (5 años)",
     "value": "49%",
     "color": "green",
     "source": "Moderna/Merck KEYNOTE-942 Phase 2 5-Year Follow-Up (Jan 2026)",
@@ -47,7 +48,8 @@
     "delta": "+5pp vs. 2-year readout",
     "deltaNote": "Beneficio duradero confirmado a 5 años; resultados principales de la fase 3 esperados en 2026–2027",
     "trend": "up",
-    "lastUpdated": "2026-04-21T14:30:00.000Z"
+    "lastUpdated": "2026-04-21T14:30:00.000Z",
+    "static": true
   },
   {
     "id": "approved-non-covid-mrna",
@@ -71,7 +73,8 @@
     "contestNote": "Genoma del SARS-CoV-2 publicado el 10 de ene. de 2020; EUA de BNT162b2 el 11 de dic. de 2020",
     "delta": "Record: fastest vaccine in history",
     "trend": "stable",
-    "lastUpdated": "2026-04-14T00:00:00.000Z"
+    "lastUpdated": "2026-04-14T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mrna-pipeline-companies",
@@ -113,21 +116,8 @@
     "sourceUrl": "https://www.cnn.com/2026/04/20/health/cancer-research-mrna-vaccines"
   },
   {
-    "id": "mrna-flu-vaccine-pdufa-2026",
-    "label": "Estado ante la FDA de la vacuna de ARNm contra la gripe (mFLUSIVA/mRNA-1010)",
-    "value": "Approved Aug 5, 2026",
-    "color": "green",
-    "source": "FDA approval Aug 5 2026; VRBPAC vote June 18 2026",
-    "contested": false,
-    "contestNote": "La FDA otorgó aprobación tradicional para edades de 50 a 64 años y aprobación acelerada para 65 años en adelante (pendiente de un estudio confirmatorio posterior a la comercialización), con lo que completó un giro regulatorio respecto del episodio de rechazo de presentación de febrero de 2026 mediante un voto unánime de 9-0 del VRBPAC el 18 de junio de 2026. Eficacia de fase 3: 26.6 % de eficacia relativa de la vacuna frente al comparador de dosis estándar (40,805 participantes; 27.4 % en adultos de 65 años en adelante), y 47.9 % frente a desenlaces graves.",
-    "delta": "FDA-approved — first mRNA seasonal flu vaccine in the US",
-    "deltaNote": "5.º producto de Moderna aprobado en el mundo, 4.ª aprobación de la FDA; se espera suministro en comercios antes de la temporada de gripe 2026-27; mRNA-1010 también está en revisión en la UE, Canadá y Australia",
-    "trend": "up",
-    "lastUpdated": "2026-08-05T00:00:00.000Z"
-  },
-  {
     "id": "biontech-pumitamig-nsclc-orr-2026",
-    "label": "Tasa de respuesta objetiva de pumitamig + quimioterapia en CPNM de 1L (ROSETTA Lung-02, fase 2)",
+    "label": "Tasa de respuesta de pumitamig con quimioterapia, cáncer de pulmón (fase 2)",
     "value": "57–68%",
     "color": "green",
     "source": "BioNTech/BMS ASCO 2026 presentation (abstract #8513), May 30 2026; BioNTech Q2 2026 corporate update, Aug 4 2026",
@@ -136,11 +126,12 @@
     "delta": "PD-L1-negative subgroup data added (Q2 2026 update)",
     "deltaNote": "Pumitamig (BNT327) es un biespecífico PD-L1×VEGF-A, no una vacuna de ARNm en sentido estricto, pero es una pieza central de la cartera combinada de ARNm/inmuno-oncología de BioNTech; ahora es objeto de cuatro programas de registro en cáncer de pulmón",
     "trend": "up",
-    "lastUpdated": "2026-08-04T00:00:00.000Z"
+    "lastUpdated": "2026-08-04T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "bnt116-nsclc-orr-2026",
-    "label": "Tasa de respuesta objetiva de la vacuna de ARNm BNT116 contra el cáncer de pulmón (fase 1 + cemiplimab)",
+    "label": "Tasa de respuesta de la vacuna BNT116 contra el cáncer de pulmón (fase 1)",
     "value": "45%",
     "color": "green",
     "source": "BioNTech Q1 2026 Corporate Update; LuCa-MERIT-1 trial",
@@ -149,6 +140,7 @@
     "delta": "First shared-antigen mRNA vaccine to show tumor shrinkage in lung cancer",
     "deltaNote": "BNT116 se dirige a seis antígenos asociados a tumores (CLDN6, KK-LC1, MAGE-A3, MAGE-A4, MAGE-C1, PRAME); activa en CPNM, donde los inhibidores de puntos de control estándar solos logran una TRO de ~20-30 %",
     "trend": "up",
-    "lastUpdated": "2026-05-08T09:45:00.000Z"
+    "lastUpdated": "2026-05-08T09:45:00.000Z",
+    "static": true
   }
 ]

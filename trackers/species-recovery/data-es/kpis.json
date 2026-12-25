@@ -1,44 +1,47 @@
 [
   {
     "id": "bald-eagle-nesting-pairs",
-    "label": "Parejas anidantes de águila calva (EE. UU.)",
+    "label": "Parejas de águila calva en EE. UU. (censo de 2021)",
     "value": "71,467",
     "color": "green",
     "source": "USFWS Bald Eagle Survey 2021",
     "contested": false,
-    "delta": "+17,000%",
+    "delta": "+17,038%",
     "deltaNote": "Desde 417 parejas en 1963, el mínimo de la especie",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "iberian-lynx-population",
-    "label": "Población total del lince ibérico",
+    "label": "Población de lince ibérico (censo de 2025)",
     "value": "2,663",
     "color": "green",
     "source": "Spanish Ministry for Ecological Transition / Fundación Biodiversidad — 2025 census, Jun 2026",
     "contested": false,
-    "delta": "+2,633%",
+    "delta": "+2,733%",
     "deltaNote": "Desde 94 individuos en 2002 (el felino más amenazado del mundo); +10.9% interanual de 2024 a 2025, +95% en cuatro años",
     "trend": "up",
     "lastUpdated": "2026-06-05",
-    "sourceUrl": "https://fundacion-biodiversidad.es/en/notas_de_prensa_mite/the-iberian-lynx-population-reached-2663-specimens-in-2025/"
+    "sourceUrl": "https://fundacion-biodiversidad.es/en/notas_de_prensa_mite/the-iberian-lynx-population-reached-2663-specimens-in-2025/",
+    "static": true
   },
   {
     "id": "california-condor-total",
-    "label": "Población total del cóndor de California",
+    "label": "Población de cóndor de California (conteo de marzo de 2026)",
     "value": "607+",
     "color": "amber",
     "source": "USFWS / Yurok Tribe Condor Restoration Program — updated count Mar 2026",
     "contested": false,
-    "delta": "+2,152%",
+    "delta": "+2,148%",
     "deltaNote": "Desde 27 aves en cautiverio en 1987; primer nido en tierras tribales yurok en más de 100 años, confirmado a principios de 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-02"
+    "lastUpdated": "2026-04-02",
+    "static": true
   },
   {
     "id": "giant-panda-wild-population",
-    "label": "Población silvestre del panda gigante",
+    "label": "Pandas gigantes silvestres (conteo de 2025)",
     "value": "~1,900",
     "color": "green",
     "source": "China National Forestry and Grassland Administration — 2025 count",
@@ -46,7 +49,8 @@
     "delta": "+19%",
     "deltaNote": "Desde ~1,596 en el censo nacional de 2004; la UICN mejoró su estatus de «En peligro» a «Vulnerable» en sept. de 2025",
     "trend": "up",
-    "lastUpdated": "2026-06-05"
+    "lastUpdated": "2026-06-05",
+    "static": true
   },
   {
     "id": "numbat-population-australia",
@@ -63,7 +67,7 @@
   },
   {
     "id": "gray-wolf-lower-48",
-    "label": "Población de lobo gris (48 estados contiguos de EE. UU.)",
+    "label": "Lobos grises en los 48 estados contiguos de EE. UU. (2023)",
     "value": "~7,000",
     "color": "amber",
     "source": "USFWS / state agency estimates 2023",
@@ -72,23 +76,25 @@
     "delta": "+600%",
     "deltaNote": "Desde ~1,000 lobos a mediados de la década de 1990, antes de la reintroducción en Yellowstone",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "mountain-gorilla-population",
-    "label": "Población total del gorila de montaña",
+    "label": "Población de gorila de montaña (censo de 2026)",
     "value": "1,063+",
     "color": "green",
     "source": "Uganda Wildlife Authority / IUCN — Bwindi + Virunga census May 2026",
     "contested": false,
-    "delta": "+72%",
-    "deltaNote": "Desde 620 individuos en 1989; crece ~3.7% al año, frente a 1,004 en el censo de 2018",
+    "delta": "+71%",
+    "deltaNote": "Desde 620 ejemplares en 1989; 1,004 en el censo de 2018, cerca de 0.7 % al año desde entonces",
     "trend": "up",
-    "lastUpdated": "2026-05-10"
+    "lastUpdated": "2026-05-10",
+    "static": true
   },
   {
     "id": "india-wild-tiger-count",
-    "label": "Tigres silvestres en la India",
+    "label": "Tigres silvestres en India (censo de 2022)",
     "value": "3,167",
     "color": "green",
     "source": "National Tiger Conservation Authority, India — All India Tiger Estimation 2022",
@@ -96,11 +102,12 @@
     "delta": "+126%",
     "deltaNote": "Desde ~1,400 en 2006; ahora más de 75% de los tigres silvestres del mundo",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "species-recovered-esa-usa",
-    "label": "Especies retiradas de la lista por recuperación (ESA de EE. UU.)",
+    "label": "Especies de EE. UU. que salieron de la lista por recuperarse (hasta 2024)",
     "value": "64",
     "color": "green",
     "source": "USFWS ESA Species Report 2024",
@@ -109,6 +116,7 @@
     "delta": "+64",
     "deltaNote": "Desde que se promulgó la ESA el 28 de diciembre de 1973",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   }
 ]

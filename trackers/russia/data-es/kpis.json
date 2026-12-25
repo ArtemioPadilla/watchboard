@@ -2,28 +2,27 @@
   {
     "id": "ukraine-territory-held",
     "label": "Territorio ucraniano ocupado",
-    "value": "~20%",
+    "value": "~19.3%",
     "color": "red",
-    "source": "ISW / UN OCHA",
+    "source": "DeepState (19.25% at the end of 2025); ISW counts about 113 sq km gained in 2026",
     "contested": true,
-    "contestNote": "Rusia afirma haber anexado 4 óblasts que no controla por completo; Ucrania rechaza todas las reclamaciones territoriales rusas",
-    "delta": "~115,862 km²",
-    "deltaNote": "Área aproximada bajo ocupación rusa a principios de 2025",
+    "contestNote": "Rusia anexó los óblasts de Donetsk, Lugansk, Zaporiyia y Jersón en sep de 2022, pero no controla por completo ninguno de los cuatro. Continúan los combates intensos en los sectores de Pokrovsk, Kostiantynivka y Lyman. Los avances rusos en el óblast de Zaporiyia están ya a unos 7 km de la capital provincial.",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://euromaidanpress.com/2026/01/02/russia-seized-4336-km%C2%B2-of-ukraine-in-2025-nearly-double-2023-2024-combined-losses/"
   },
   {
     "id": "russian-military-casualties",
     "label": "Bajas militares rusas (muertos + heridos)",
-    "value": "~790,000+",
+    "value": "~1,698,574",
     "color": "red",
-    "source": "US SACEUR (Gen. Cavoli estimate, April 2025)",
+    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
     "contested": true,
-    "contestNote": "Rusia no publica cifras oficiales de bajas. El Ministerio de Defensa de Ucrania afirma cifras más altas; fuentes rusas independientes sugieren cifras menores.",
-    "delta": "+50,000 since Jan 2025",
-    "deltaNote": "Tasa aproximada de ~1,000 bajas por día (muertos + heridos) en 2025",
+    "contestNote": "El Ministerio de Defensa ruso no publica cifras; estimaciones rusas independientes sugieren entre 100,000 y 200,000 muertos; las cifras del Reino Unido y Ucrania son más altas. Estado Mayor ucraniano: ~1,686,822 al 14 de diciembre de 2026 (+2,711 en esas 24 h). Zelensky (11 de agosto): Rusia sufrió unas 225,500 bajas solo en 2026 (131,000 muertos, 93,000 heridos) frente a apenas unos 221,000 reclutados; las pérdidas ya superan al reclutamiento, lo que alimenta las evaluaciones de una próxima ola de movilización. Kyiv Independent: julio de 2026 fue el mes con más bajas rusas del año (más de 42,000). La investigación independiente de Mediazona/Meduza confirmó más de 352,000 hombres rusos de 18 a 59 años muertos según registros públicos, cifra que se considera un subregistro significativo. MIVD de los Países Bajos (abril de 2026): ~1.2 millones de pérdidas rusas permanentes, más de 500,000 muertos.",
+    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":1950,"direction":"up","period":"24h"}
   },
   {
     "id": "nuclear-warheads-total",

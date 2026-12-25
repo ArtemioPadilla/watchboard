@@ -2,20 +2,15 @@
   {
     "id": "total-homicides",
     "label": "Homicidios desde el 9 de sep. de 2024",
-    "value": "3,892+",
+    "value": "4,172",
     "color": "red",
-    "source": "Noroeste cumulative tally / Infobae / ACLED",
+    "source": "Informe Ciudadano 2026 (UnoTV, Nov 28, 2026; count to Nov 7)",
     "contested": true,
     "contestNote": "El reporte diario de Noroeste (25 de sep. de 2026, con datos hasta el 23 de sep.) cita un balance acumulado de 3,892 muertes violentas, 4,424 secuestros y 12,570 robos de vehículos en Sinaloa desde el 9 de sep. de 2024 (promedio de 5.2 homicidios al día). Por separado, Infobae informa que Sinaloa ocupó el 4.º lugar nacional en homicidios dolosos de enero a agosto de 2026 (866 casos, 7.5% del total nacional), detrás de Guanajuato, Baja California y Chihuahua, aun cuando su promedio diario cayó 26.1% interanual (2025 frente a 2026), una discrepancia que los investigadores atribuyen al subregistro como homicidios de desapariciones vinculadas al conflicto. La ONG Sabuesos Unidas: ~5,800 desapariciones desde sep. de 2024. Los datos oficiales del SNSP siguen siendo más bajos que los conteos independientes.",
     "trend": "up",
-    "delta": "+7",
-    "deltaNote": "El balance acumulado subió de 3,885 (Noroeste, hasta el 22 de sep.) a 3,892 (reporte diario de Noroeste, hasta el 23 de sep. de 2026). 23 de sep.: hombres armados balearon tres casas y tres vehículos en la colonia Josefa Ortiz de Domínguez de Culiacán, hiriendo a una mujer con esquirlas, y un hombre fue asesinado en la colonia Flores Magón de Mazatlán. 24 de sep.: mantas de «La Chapiza» acusaron a mandos militares y de la policía estatal de coludirse con La Mayiza en Mazatlán, Rosario y Concordia; un hombre fue asesinado a tiros cerca del Panteón Civil de Culiacán; hombres armados irrumpieron en el restaurante Tai Pak en Tres Ríos, matando a una persona e hiriendo a seis, entre ellas el cantante Víctor Valverde; y un hombre esposado fue hallado ejecutado cerca del relleno sanitario municipal.",
-    "deltaDetail": {
-      "value": 7,
-      "direction": "up",
-      "period": "since Sep 22"
-    },
-    "lastUpdated": "2026-09-25T18:30:00.000Z"
+    "delta": "4,640 people abducted in the same period",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.unotv.com/estados/sinaloa/mas-de-4-mil-homicidios-y-84-mil-personas-que-han-dejado-sinaloa-informe-ciudadano-exhibe-crisis-tras-dos-anos-de-violencia/"
   },
   {
     "id": "families-displaced",
@@ -101,7 +96,8 @@
       "direction": "up",
       "period": "since Sep 24"
     },
-    "lastUpdated": "2026-09-27T18:30:00.000Z"
+    "lastUpdated": "2026-09-27T18:30:00.000Z",
+    "dayCounter": {"from":"2024-09-09","mode":"dayOf"}
   },
   {
     "id": "drugs-seized-20mo",

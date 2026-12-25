@@ -1,48 +1,5 @@
 [
   {
-    "id": "brent-crude-price",
-    "label": "Petróleo Brent",
-    "value": "$104/bbl",
-    "change": "+10 since Sep 1, peaked near $108 mid-September on the Sep 8 broadside and Mocha/Mayyun seizures",
-    "direction": "up",
-    "sparkData": [
-      78,
-      80,
-      85,
-      100,
-      96,
-      91,
-      89,
-      93,
-      94,
-      108,
-      104
-    ],
-    "color": "#c0392b",
-    "source": "Trading Economics / Energy Connects — surged past $100 for the first time in nearly four months as the Houthis captured Mocha and Mayyun Island and struck Saudi Arabia",
-    "lastUpdated": "2026-09-25T00:00:00.000Z"
-  },
-  {
-    "id": "bab-al-mandeb-houthi-control",
-    "label": "Estrecho de Bab al-Mandeb: control territorial hutí",
-    "value": "Mocha + Mayyun/Hanish Islands",
-    "change": "New since Sep 10-11 captures",
-    "direction": "up",
-    "sparkData": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1
-    ],
-    "color": "#e74c3c",
-    "source": "Al Jazeera / NPR / The National",
-    "lastUpdated": "2026-09-12T00:00:00.000Z"
-  },
-  {
     "id": "jazan-refinery-capacity-offline",
     "label": "Capacidad interrumpida de la refinería de Jazán",
     "value": "400,000 bpd",
@@ -60,25 +17,6 @@
     "color": "#9b59b6",
     "source": "Al Jazeera / NBC News",
     "lastUpdated": "2026-08-14T00:00:00.000Z"
-  },
-  {
-    "id": "war-risk-insurance-premium",
-    "label": "Prima del seguro por riesgo de guerra en el mar Rojo",
-    "value": "Sharply elevated",
-    "change": "+ since Jul 20 blockade declaration",
-    "direction": "up",
-    "sparkData": [
-      0.15,
-      0.2,
-      0.35,
-      0.5,
-      0.6,
-      0.65,
-      0.7
-    ],
-    "color": "#f39c12",
-    "source": "Insurance Journal / Lloyd's List (via sibling tracker reporting)",
-    "lastUpdated": "2026-08-13T00:00:00.000Z"
   },
   {
     "id": "yemen-humanitarian-funding-gap",
@@ -119,25 +57,6 @@
     "lastUpdated": "2026-08-10T00:00:00.000Z"
   },
   {
-    "id": "red-sea-shipping-reroute",
-    "label": "Buques que se desvían por el cabo de Buena Esperanza",
-    "value": "Majority of Red Sea-bound traffic",
-    "change": "Rising since Jul 20 blockade + Aug 11 fatal strike",
-    "direction": "up",
-    "sparkData": [
-      20,
-      30,
-      45,
-      55,
-      65,
-      70,
-      72
-    ],
-    "color": "#2ecc71",
-    "source": "CFR Global Conflict Tracker / shipping industry reporting",
-    "lastUpdated": "2026-08-13T00:00:00.000Z"
-  },
-  {
     "id": "gulf-of-aden-piracy-incidents",
     "label": "Piratería y secuestros en el golfo de Adén (últimos 3 meses)",
     "value": "24 incidents",
@@ -174,24 +93,5 @@
     "color": "#e74c3c",
     "source": "Al Jazeera",
     "lastUpdated": "2026-08-21T00:00:00.000Z"
-  },
-  {
-    "id": "yemeni-rial-divergence",
-    "label": "Rial yemení (diferencia entre Adén y Saná)",
-    "value": "Widening gap",
-    "change": "Depreciation pressure amid renewed conflict",
-    "direction": "down",
-    "sparkData": [
-      100,
-      102,
-      105,
-      110,
-      115,
-      118,
-      120
-    ],
-    "color": "#e67e22",
-    "source": "Yemen Monitor / financial reporting",
-    "lastUpdated": "2026-08-12T00:00:00.000Z"
   }
 ]

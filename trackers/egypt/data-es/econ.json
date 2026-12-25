@@ -1,34 +1,20 @@
 [
   {
-    "id": "gdp-growth-rate",
-    "label": "Crecimiento real del PIB",
-    "value": "5.1% (FY2025–26 actual, full year)",
-    "change": "Full FY2025/26 growth confirmed at 5.1%, up from 4.4% in FY2024/25 and beating the IMF's 4.6% forecast; non-oil manufacturing (+9%) and Suez Canal activity (+23.3%) were the largest contributors, with manufacturing, trade, and telecoms together accounting for 48% of growth. Q4 alone grew 4.7%. FY2026–27 growth projected at 4.4%",
-    "direction": "up",
-    "sparkData": [5.6, 5.3, 3.3, 6.6, 3.3, 6.6, 3.5, 4.4, 5.1],
-    "color": "#2ecc71",
-    "source": "Egypt Planning Ministry (Ahmed Rostom) / Amwal Al Ghad / Enterprise AM, September 3 2026",
-    "lastUpdated": "2026-09-03T00:00:00Z",
-    "sourceUrl": "https://en.amwalalghad.com/urgent-egypts-economy-grows-5-1-in-fy2025-26-beating-forecasts-minister/"
-  },
-  {
-    "id": "inflation-cpi",
-    "label": "Inflación anual (IPC)",
-    "value": "14.9% (Jul 2026, urban headline)",
-    "change": "Up from 14.3% in June 2026; core inflation 14.7% (Jul); CBE held policy rate at 19.00% (lending 20.00%) for a fourth straight meeting on August 20, citing persistent inflation risk and the unresolved Iran war, projecting a gradual return toward single digits later in 2026",
-    "direction": "up",
-    "sparkData": [5.0, 8.0, 14.0, 23.0, 33.0, 40.0, 14.3, 14.9],
-    "color": "#e74c3c",
-    "source": "CAPMAS / Central Bank of Egypt, August 20 2026; Bloomberg",
-    "lastUpdated": "2026-08-20T00:00:00Z"
-  },
-  {
     "id": "suez-canal-revenue",
-    "label": "Ingresos anuales del canal de Suez",
-    "value": "$4.67B (FY2025/26, +23.3% YoY); $8.0B forecast FY2026/27",
+    "label": "Ingresos del canal de Suez, total del año fiscal (2025/26)",
+    "value": "$4.67B",
     "change": "Full FY2025/26 revenue rose 23.3% YoY, with Q4 alone up 33.8%, as Red Sea shipping traffic recovered. SCA Chairman Rabie forecasts ~$8B for FY2026/27. FM Abdelatty said Aug 25, 2026 that the Gaza war, Hormuz blockade, and Houthi Red Sea attacks together — a 'perfect storm' — have cost Egypt ~$11B in Canal revenue. August 2026 alone brought in $567.1M (+56.7% YoY) on 1,358 vessel transits (+27% YoY), though traffic still trails pre-2023 levels.",
     "direction": "up",
-    "sparkData": [5.6, 6.3, 7.0, 8.0, 9.4, 7.2, 4.0, 4.67],
+    "sparkData": [
+      5.6,
+      6.3,
+      7.0,
+      8.0,
+      9.4,
+      7.2,
+      4.0,
+      4.67
+    ],
     "color": "#3498db",
     "source": "Egypt Planning Ministry / Amwal Al Ghad / Enterprise AM, September 3 2026; Suez Canal Authority via Radio Dalsan/AGBI, September 22 2026",
     "lastUpdated": "2026-09-22T00:00:00Z"
@@ -39,7 +25,16 @@
     "value": "$5.1 billion (Q1 2026 alone)",
     "change": "+34% vs Q1 2025; 5.6M visitors (+43%)",
     "direction": "up",
-    "sparkData": [12.6, 11.9, 4.0, 9.8, 10.7, 13.6, 15.0, 5.1],
+    "sparkData": [
+      12.6,
+      11.9,
+      4.0,
+      9.8,
+      10.7,
+      13.6,
+      15.0,
+      5.1
+    ],
     "color": "#c9a84c",
     "source": "Middle East Observer / Egypt Tourism Authority, May 2026",
     "lastUpdated": "2026-05-09"
@@ -50,7 +45,16 @@
     "value": "$29.4B in 8 months FY 2025–26",
     "change": "+28% YoY; pace implies ~$44B full-year vs $22B in FY 2023–24",
     "direction": "up",
-    "sparkData": [26.8, 29.6, 26.8, 28.3, 22.0, 18.3, 20.5, 29.4],
+    "sparkData": [
+      26.8,
+      29.6,
+      26.8,
+      28.3,
+      22.0,
+      18.3,
+      20.5,
+      29.4
+    ],
     "color": "#9b59b6",
     "source": "Central Bank of Egypt / Xinhua, May 2026",
     "lastUpdated": "2026-05-16"
@@ -61,21 +65,19 @@
     "value": "$165 billion (2024)",
     "change": "+8% year-on-year",
     "direction": "up",
-    "sparkData": [80, 95, 112, 133, 145, 155, 153, 165],
+    "sparkData": [
+      80,
+      95,
+      112,
+      133,
+      145,
+      155,
+      153,
+      165
+    ],
     "color": "#e74c3c",
     "source": "Central Bank of Egypt / IMF 2024",
     "lastUpdated": "2026-04-25"
-  },
-  {
-    "id": "foreign-reserves",
-    "label": "Reservas internacionales netas",
-    "value": "$55.07 billion (June 2026, record high)",
-    "change": "+$2 bn in June alone (from $53.13 bn in May); first time above $55 bn",
-    "direction": "up",
-    "sparkData": [20.0, 35.0, 33.0, 34.5, 25.0, 36.0, 53.0, 55.07],
-    "color": "#2ecc71",
-    "source": "Central Bank of Egypt Monthly Release / PM Madbouly, July 16 2026",
-    "lastUpdated": "2026-07-16"
   },
   {
     "id": "youth-unemployment",
@@ -83,18 +85,36 @@
     "value": "19.8% (2024)",
     "change": "−1.2pp vs 21% in 2022",
     "direction": "down",
-    "sparkData": [26.0, 30.0, 27.6, 26.2, 23.6, 21.0, 20.5, 19.8],
+    "sparkData": [
+      26.0,
+      30.0,
+      27.6,
+      26.2,
+      23.6,
+      21.0,
+      20.5,
+      19.8
+    ],
     "color": "#e74c3c",
     "source": "CAPMAS Labor Force Survey 2024",
     "lastUpdated": "2026-04-25"
   },
   {
     "id": "egx30-stock-index",
-    "label": "Índice EGX30 (en lo que va de 2026)",
-    "value": "~52,658 pts — approx. +28% YTD (early June 2026)",
+    "label": "Índice bursátil EGX30",
+    "value": "~52,658",
     "change": "+62% year-over-year; hit 52-week high of 54,978 on May 11, 2026; USD-denominated return ~28% YTD; foreign funds ~15% of turnover",
     "direction": "up",
-    "sparkData": [2.0, 5.5, 9.0, 13.0, 16.5, 20.0, 26.4, 28.0],
+    "sparkData": [
+      2.0,
+      5.5,
+      9.0,
+      13.0,
+      16.5,
+      20.0,
+      26.4,
+      28.0
+    ],
     "color": "#2ecc71",
     "source": "Egyptian Exchange (EGX) / AGBI / Investing.com, June 2026",
     "lastUpdated": "2026-06-07T14:42:00Z"

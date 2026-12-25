@@ -7,7 +7,8 @@
     "source": "Soviet official count (1986); IAEA/WHO confirmed",
     "contested": true,
     "contestNote": "La cifra oficial soviética abarca solo las muertes por síndrome de radiación aguda en las semanas posteriores al accidente. Las estimaciones independientes van de 4,000 a 985,000 muertes por cáncer a largo plazo.",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "liquidators-deployed",
@@ -18,7 +19,8 @@
     "contested": false,
     "delta": "1986–1990",
     "deltaNote": "Trabajadores de emergencia desplegados en operaciones de limpieza, descontaminación y construcción",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "people-evacuated",
@@ -29,7 +31,8 @@
     "contested": false,
     "delta": "116,000 in 1986; 220,000 additional by 1990",
     "deltaNote": "Incluye a residentes de Pripyat y de la zona de 30 km; después se ampliaron los reasentamientos desde áreas contaminadas de Bielorrusia, Ucrania y Rusia",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "exclusion-zone-size",
@@ -63,7 +66,8 @@
     "contested": true,
     "contestNote": "Estimación conservadora del UNSCEAR y la OMS para las poblaciones más expuestas. Greenpeace (2006) calcula 985,000. El informe TORCH calcula entre 30,000 y 60,000 en todo el mundo.",
     "trend": "stable",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "nsc-cost",
@@ -74,7 +78,8 @@
     "contested": false,
     "delta": "45+ donor countries",
     "deltaNote": "El arco del Nuevo Confinamiento Seguro, terminado en 2016, es la mayor estructura móvil jamás construida",
-    "lastUpdated": "2026-03-17T00:00:00.000Z"
+    "lastUpdated": "2026-03-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "years-since-disaster",
@@ -85,7 +90,8 @@
     "contested": false,
     "delta": "26 Apr 1986",
     "deltaNote": "40 años desde el desastre. El Nuevo Confinamiento Seguro requiere aproximadamente 500 millones de euros en reparaciones de emergencia tras un ataque con drones rusos en febrero de 2025; la restauración total está prevista para 2030.",
-    "lastUpdated": "2026-05-16T14:23:47.391Z"
+    "lastUpdated": "2026-05-16T14:23:47.391Z",
+    "dayCounter": {"from":"1986-04-26","mode":"yearsSince"}
   },
   {
     "id": "war-incidents-chernobyl-2026",
@@ -110,29 +116,5 @@
     "deltaNote": "El proyecto de ley presentado a la Rada Suprema el 9 de agosto de 2026 extiende hasta 2036 el programa de desmantelamiento de Chornobyl y de transformación del «Refugio»: 45.6 mil millones de UAH del presupuesto interno más 5.2 mil millones de UAH en asistencia técnica internacional, incluidas nuevas tareas para reparar los daños al Nuevo Confinamiento Seguro causados por el ataque con drones de febrero de 2025.",
     "trend": "up",
     "lastUpdated": "2026-08-15T14:32:39.000Z"
-  },
-  {
-    "id": "exclusion-zone-defense-fortification",
-    "label": "Fortificación defensiva de la zona de exclusión",
-    "value": "Active",
-    "color": "amber",
-    "source": "Der Spiegel (via Censor.NET, UNN), Aug 2026",
-    "contested": false,
-    "delta": "~15 km from Belarus border",
-    "deltaNote": "Las fuerzas ucranianas han cavado trincheras, construido túneles defensivos de madera y tendido redes antidrones sobre los caminos en el extremo norte de la zona de exclusión, como protección ante un posible nuevo avance ruso desde Bielorrusia.",
-    "trend": "up",
-    "lastUpdated": "2026-08-15T14:32:39.000Z"
-  },
-  {
-    "id": "nsc-solar-cooling-power",
-    "label": "Fuente de energía para el enfriamiento del Reactor 4",
-    "value": "Solar (new, Sep 2026)",
-    "color": "blue",
-    "source": "UNDP; UN News, Sep 2026",
-    "contested": false,
-    "delta": "Opened Sep 9, 2026",
-    "deltaNote": "Una nueva planta de energía solar, construida con el apoyo de Lituania y Japón y la experiencia técnica del PNUD, suministra ahora electricidad a los sistemas de enfriamiento del Reactor n.º 4 del Nuevo Confinamiento Seguro, una protección frente a ataques a la red en otras zonas de Ucrania. El administrador del PNUD, Alexander De Croo, inauguró la planta e inspeccionó los daños del ataque con drones al NSC durante la misma visita.",
-    "trend": "up",
-    "lastUpdated": "2026-09-14T19:18:53.000Z"
   }
 ]

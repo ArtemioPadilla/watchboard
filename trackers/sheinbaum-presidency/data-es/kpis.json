@@ -26,40 +26,41 @@
   },
   {
     "id": "total-homicides-2025",
-    "label": "Homicidios totales (2025)",
-    "value": "23,374",
+    "label": "Víctimas de homicidio en 2025 (SESNSP)",
+    "value": "23,612",
     "color": "amber",
-    "source": "SNSP, full-year 2025",
+    "source": "SESNSP (Excélsior, Nov 10, 2026)",
     "contested": true,
     "contestNote": "El nivel más bajo desde 2016, pero las desapariciones suben 16% frente al último año de AMLO; seis estados registraron aumentos de homicidios",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.excelsior.com.mx/nacional/diferencia-cifras-homicidio-2025",
+    "deltaNote": "El INEGI, que cuenta actas de defunción, registró 29,488."
   },
   {
     "id": "gdp-growth-2025",
-    "label": "Crecimiento del PIB (1T 2026 / 2T 2026 / pronóstico de todo 2026)",
-    "value": "-0.8% QoQ / +1.4% QoQ / 0.8–1.6%",
+    "label": "Crecimiento trimestral del PIB",
+    "value": "+0.9%",
     "color": "amber",
-    "source": "INEGI Q2 2026 preliminary (July 30) and as revised in Sheinbaum's Second Government Report (Sept 1); OECD Economic Outlook June 3, 2026; Citi Encuesta de Expectativas May 21, 2026",
+    "source": "INEGI (Expansión, Nov 23, 2026)",
     "contested": true,
-    "contestNote": "1T 2026: -0.8% trimestral, +0.2% anual (todos los sectores cayeron). La publicación preliminar del 2T 2026 (30 de julio) mostró +2.1% anual / +1.5% trimestral; el Segundo Informe de Gobierno de Sheinbaum del 1 de septiembre citó un +1.9% anual / +1.4% trimestral revisado para el mismo trimestre — aún el mayor rebote trimestral desde el 4T de 2020, impulsado por el gasto de consumo y turismo relacionado con el Mundial. La oposición del PAN replicó en el informe del 1 de sep que la administración de Sheinbaum promedia un crecimiento de 0.8% frente a 1.1% de AMLO. Los pronósticos independientes de todo 2026 siguen siendo más cautelosos: OCDE 0.8% (el más pesimista), Citi 1.1%, FMI 1.6%, BBVA 1.8% — reflejo de la incertidumbre persistente por la revisión del T-MEC y los aranceles.",
-    "delta": "Q2 2026: +1.9% YoY / +1.4% QoQ (Second Government Report figure, revised from preliminary +2.1%/+1.5%)",
-    "deltaNote": "Rebote impulsado por el gasto del Mundial y un consumo interno resistente; la revisión del T-MEC no cumplió su plazo del 1 de julio, lo que mantiene cautelosos los pronósticos de todo el año.",
+    "delta": "Q3 2026; +3.3% on a year earlier, +1.4% in the second quarter",
     "trend": "up",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://expansion.mx/economia/2026/11/23/pib-de-mexico-crece-0-9-tercer-trimestre-pierde-ritmo-inegi"
   },
   {
     "id": "inflation-rate",
     "label": "Inflación anual",
-    "value": "3.88%",
+    "value": "4.68%",
     "color": "amber",
-    "source": "INEGI via Rio Times, November 2026 annual rate (released Dec 9, 2026)",
+    "source": "INEGI, first half of December 2026",
     "contested": false,
-    "delta": "Up from 3.26% in first half of August 2026",
-    "deltaDetail": {"value": 0.62, "direction": "up", "period": "since 2026-08-24"},
+    "delta": "up from 3.72% a year earlier",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_1q2026_12.pdf"
   },
   {
     "id": "fdi-2025",
@@ -90,14 +91,17 @@
   {
     "id": "peso-usd-rate",
     "label": "Tipo de cambio peso / dólar",
-    "value": "20.05 MXN",
+    "value": "19.94 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), 2026-12-23",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.02,"direction":"up","period":"since 2026-12-23"},
-    "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN"
+    "deltaDetail": {
+      "value": 0.27,
+      "direction": "up",
+      "period": "vs Nov 26, 2026"
+    }
   },
   {
     "id": "budget-deficit-2024",

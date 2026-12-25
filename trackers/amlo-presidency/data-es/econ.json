@@ -1,27 +1,5 @@
 [
   {
-    "id": "gdp-growth-sexenio",
-    "label": "Crecimiento promedio anual del PIB (sexenio)",
-    "value": "+0.8%",
-    "change": "Lowest since de la Madrid (1982–88)",
-    "direction": "down",
-    "sparkData": [-0.3, -8.6, 5.7, 3.9, 3.2, 1.5],
-    "color": "amber",
-    "source": "INEGI / World Bank 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "remittances-annual",
-    "label": "Remesas (récord de 2024)",
-    "value": "$64.7B USD",
-    "change": "+80% since 2019",
-    "direction": "up",
-    "sparkData": [36.0, 40.6, 51.6, 58.5, 63.3, 64.7],
-    "color": "green",
-    "source": "Banco de México 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
     "id": "minimum-wage-index",
     "label": "Salario mínimo (pesos al día)",
     "value": "248.93",
@@ -33,19 +11,8 @@
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {
-    "id": "poverty-rate-trend",
-    "label": "Pobreza multidimensional",
-    "value": "29.6%",
-    "change": "-12.3 pts from 41.9% in 2018",
-    "direction": "down",
-    "sparkData": [41.9, 43.9, 43.9, 36.3, 36.3, 29.6],
-    "color": "green",
-    "source": "INEGI / CONEVAL 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
     "id": "homicide-rate-trend",
-    "label": "Tasa de homicidios (por 100 mil)",
+    "label": "Homicidios por cada 100,000 habitantes",
     "value": "23.3",
     "change": "-21% from 2019 peak of 29.5",
     "direction": "down",
@@ -57,23 +24,12 @@
   {
     "id": "fdi-flows",
     "label": "Inversión extranjera directa",
-    "value": "$39B USD",
+    "value": "$39B",
     "change": "+33% from $29.3B in 2019",
     "direction": "up",
     "sparkData": [29.3, 31.5, 35.4, 35.3, 36.0, 39.0],
     "color": "blue",
     "source": "Secretaría de Economía 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "pemex-debt",
-    "label": "Deuda financiera total de Pemex",
-    "value": "$101.5B USD",
-    "change": "-$30.8B from $132.3B in 2018 peak",
-    "direction": "down",
-    "sparkData": [132.3, 136.6, 130.0, 120.0, 110.0, 101.5],
-    "color": "red",
-    "source": "Pemex Financial Reports / Bloomberg 2024",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {
@@ -96,17 +52,6 @@
     "sparkData": [-2.7, -2.9, -3.2, -3.4, -3.3, -5.7],
     "color": "red",
     "source": "SHCP / Banco de México 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "tren-maya-cost",
-    "label": "Costo total del Tren Maya",
-    "value": "~$27–30B USD",
-    "change": "+300% over original $7.4B estimate",
-    "direction": "up",
-    "sparkData": [7.4, 9.0, 12.0, 16.0, 22.0, 28.0],
-    "color": "amber",
-    "source": "Fortune / Mexico News Daily 2024",
     "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {

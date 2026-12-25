@@ -1,55 +1,28 @@
 [
   {
     "id": "kpi-total-cases-2026",
-    "label": "Casos confirmados (2026 RDC + Uganda + Francia)",
-    "value": "13,759 confirmed in DRC (ECDC, 22 Dec)",
+    "label": "Casos confirmados en la RDC (brote de 2026)",
+    "value": "13,759",
     "color": "red",
     "source": "ECDC epidemic update, 22 December 2026 (data to 21 December)",
     "contested": true,
     "contestNote": "El informe del ECDC del 25 de septiembre situó el saldo nacional en 7,890 casos confirmados y 3,799 muertes al 23 de septiembre — frente a 7,773 casos/3,759 muertes en el informe anterior (21 de septiembre). Entre el 31 de agosto y el 20 de septiembre, los casos cayeron 26% en Ituri (el epicentro) y 15% en Alto Uélé, pero se dispararon 73% en tres semanas en Kivu del Norte, donde la tasa de letalidad provincial bruta (~59.7%) sigue muy por encima de la nacional — la directora regional de emergencias de la OMS para África, Dra. Marie Roseline Belizaire, dijo el 23 de septiembre que \"aunque los casos y las muertes disminuyen en algunas provincias, siguen aumentando en otras\". El Grupo Consultivo de Emergencia del Africa CDC dijo el 17 de septiembre que los datos \"aún no confirman que el brote haya llegado a su pico\", contradiciendo directamente las declaraciones del 14-15 de septiembre del ministro de Salud de la RDC, Dr. Roger Samuel Kamba, de que el crecimiento ya había tocado techo a mediados de agosto. Por separado, el Africa CDC advirtió el 22 de agosto que el número real de casos podría ser 2-3 veces mayor (10,000-15,000), dado que la detección oficial capta un estimado de 30-40% de las infecciones.",
-    "delta": "+367 vs ECDC 17 Dec (13,392 → 13,759)",
     "deltaNote": "Casos confirmados en la RDC multiplicados por unos veinte desde principios de junio: 400 (5 de junio) → 2,011 (15 de julio) → 3,605 (30 de julio) → 4,053 (5 de agosto) → 4,665 (13 de agosto) → 4,945 (16 de agosto) → 5,021 (18 de agosto) → 5,290 (20 de agosto) → 5,584 (23 de agosto) → 5,713 (25 de agosto) → 5,794 (27 de agosto) → 6,041 (31 de agosto) → 6,186 (informe del 31 de agosto, publicado el 2 de septiembre) → 6,342 (informe del 2 de septiembre, publicado el 4 de septiembre) → 6,604 (informe del 5 de septiembre, publicado el 6 de septiembre) → 6,757 (informe del 7 de septiembre, publicado el 9 de septiembre) → 6,942 (informe del 9 de septiembre, publicado el 10 de septiembre; ECDC) → 7,022 (informe del 10 de septiembre, publicado el 12 de septiembre; Min. Salud RDC/AFP) → 7,200 (informe del 12 de septiembre, publicado el 13-14 de septiembre; RDC/ECDC) → 7,258 (informe del 13 de septiembre, publicado el 15 de septiembre; ECDC) → 7,475 (informe del 16 de septiembre, publicado el 18 de septiembre; ECDC) → 7,541 (informe del 17 de septiembre; Min. Salud/Min. de Comunicación RDC) → 7,672 (informe del 19 de septiembre, publicado el 21 de septiembre; ECDC) → 7,773 (informe del 21 de septiembre, publicado el 23 de septiembre; autoridades de salud de la RDC/AP) → 7,890 (informe del 23 de septiembre, publicado el 25 de septiembre; ECDC). Es ya el mayor brote de ébola en la historia de la RDC y el segundo mayor registrado en el mundo, solo detrás de la epidemia de África Occidental de 2014-16 (28,616 casos). Un solo centro de tratamiento de ébola requiere ahora unos 300 profesionales de la salud, según Catherine Smallwood, gerente de incidentes de ébola de la OMS, quien calificó la brecha de recursos humanos como \"una de las mayores brechas\" de la respuesta. Una reunión de cancilleres del G20+ convocada por EE. UU. en Nueva York el 23 de septiembre movilizó unos 2.9 mil millones de dólares en compromisos internacionales para la respuesta, incluidos 267 millones de dólares adicionales de EE. UU. → 8,665 (7 de octubre; INSP de la RDC vía Report.az, fuente única, 4,178 muertes, letalidad 48.2%, 890 en aislamiento, 2,259 recuperados)",
-    "deltaDetail": {
-      "value": 367,
-      "direction": "up",
-      "period": "since 17 Dec"
-    },
+    "deltaDetail": {"value":367,"direction":"up","period":"since Dec 17"},
     "trend": "up",
     "lastUpdated": "2026-12-24",
     "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026"
   },
   {
-    "id": "kpi-confirmed-cases-2026",
-    "label": "Casos confirmados por laboratorio (brote de 2026 — RDC + Uganda + Francia)",
-    "value": "8,088 total (8,067 DRC + 20 Uganda + 1 France)",
-    "color": "red",
-    "source": "DRC public health institute report of 28 September 2026 via Al Jazeera",
-    "contested": false,
-    "delta": "+177 since 25 September report (7,890 → 8,067)",
-    "deltaNote": "El anuncio de la OMS del 21 de septiembre confirmó que en Ituri ya está en marcha un ensayo clínico de Fase 3 de Ervebo que prueba la protección cruzada contra el virus Bundibugyo, con 20,000 de las 70,000 dosis asignadas; por separado, la campaña de uso compasivo ha administrado dosis de la vacuna en Ituri, Tshopo y Bajo Uélé. El coordinador de Socorro de Emergencia de la ONU, Tom Fletcher, advirtió el 1 de septiembre que \"el tiempo no está de nuestro lado\", con una brecha de financiamiento de 1.1 mil millones de dólares; el plan nacional de respuesta de 180 días y 1.3 mil millones de dólares de la RDC seguía financiado solo al 49% según la sesión informativa de la ONU en Ginebra del 15 de septiembre. Una reunión de cancilleres del G20+ convocada por EE. UU. en Nueva York el 23 de septiembre movilizó unos 2.9 mil millones de dólares en compromisos internacionales acumulados; el director general del Africa CDC, Jean Kaseya, advirtió que \"las promesas por sí solas no detendrán el ébola\" y pidió trazabilidad total de los fondos desembolsados. Por separado, la OIM hizo un llamamiento el 22 de septiembre por 110 millones de dólares para su propio plan de respuesta multipaís (detección, coordinación transfronteriza), del cual se ha recibido cerca del 27% (29.6 M).",
-    "deltaDetail": {
-      "value": 177,
-      "direction": "up",
-      "period": "since 23 Sep"
-    },
-    "trend": "up",
-    "lastUpdated": "2026-09-28"
-  },
-  {
     "id": "kpi-deaths-2026",
-    "label": "Muertes (brote de 2026)",
-    "value": "6,917 deaths in DRC (ECDC, 22 Dec)",
+    "label": "Muertes confirmadas en la RDC (brote de 2026)",
+    "value": "6,917",
     "color": "red",
     "source": "ECDC epidemic update, 22 December 2026 (data to 21 December)",
     "contested": true,
     "contestNote": "Muertes confirmadas: 3,799 en la RDC + 2 en Uganda = 3,801 en total al 23 de septiembre (ECDC, publicado el 25 de septiembre), una letalidad bruta de aproximadamente 48.2%. El saldo sigue subiendo: ya superó las 2,299 muertes del brote de Kivu de 2018-2020 en la RDC y se ha convertido en el brote de ébola más mortífero de la historia del país, y según AP va camino de superar las 11,310 muertes de la epidemia de África Occidental de 2014-16. El ministro de Salud de la RDC, Roger Samuel Kamba, sostiene que el brote alcanzó su pico a mediados de agosto, pero Marie Roseline Belizaire, de la OMS, dijo el 23 de septiembre que, aunque los casos y las muertes disminuyen en algunas provincias (Ituri -26%, Alto Uélé -15% en las tres semanas hasta el 20 de septiembre), siguen aumentando en otras (Kivu del Norte +73%). Un informe de ONU Noticias del 23 de septiembre dijo que uno de cada tres casos nuevos se identifica solo después de que el paciente ha muerto fuera de un centro de tratamiento. Los menores de cinco años siguen sufriendo un saldo desproporcionado, con una letalidad superior a 60% frente a cerca de 40% en adultos. Kenia confirmó su primera muerte por ébola el 6 de octubre de 2026 (caso importado de la RDC, cepa Bundibugyo), lo que se suma al saldo regional de muertes.",
-    "delta": "+207 vs ECDC 17 Dec (6,710 → 6,917)",
     "deltaNote": "Muertes confirmadas en la RDC: 64 (5 de junio) → 754 (15 de julio) → 1,587 (30 de julio) → 1,850 (5 de agosto) → 2,184 (13 de agosto) → 2,325 (16 de agosto) → 2,378 (18 de agosto) → 2,516 (20 de agosto) → 2,680 (23 de agosto) → 2,744 (25 de agosto) → 2,786 (27 de agosto) → 2,911 (31 de agosto) → 3,007 (informe del 31 de agosto, publicado el 2 de septiembre) → 3,072 (informe del 2 de septiembre, publicado el 4 de septiembre) → 3,175 (informe del 5 de septiembre, publicado el 6 de septiembre) → 3,267 (informe del 7 de septiembre, publicado el 9 de septiembre) → 3,349 (informe del 9 de septiembre, publicado el 10 de septiembre; ECDC) → 3,398 (informe del 10 de septiembre, publicado el 12 de septiembre; Min. Salud RDC/AFP) → 3,475 (informe del 12 de septiembre, publicado el 13-14 de septiembre; RDC/ECDC) → 3,510 (informe del 13 de septiembre, publicado el 15 de septiembre; ECDC) → 3,605 (informe del 16 de septiembre, publicado el 18 de septiembre; ECDC) → 3,639 (informe del 17 de septiembre; Min. Salud/Min. de Comunicación RDC) → 3,699 (informe del 19 de septiembre, publicado el 21 de septiembre; ECDC) → 3,759 (informe del 21 de septiembre, publicado el 23 de septiembre; autoridades de salud de la RDC/AP) → 3,799 (informe del 23 de septiembre, publicado el 25 de septiembre; ECDC). Más de 40 trabajadores de la salud muertos y centros de tratamiento y ambulancias atacados, según la sesión informativa del secretario general de la ONU, Guterres, ante el Consejo de Seguridad el 27 de agosto; una huelga de trabajadores de la salud por salarios impagos ha afectado a Ituri.",
-    "deltaDetail": {
-      "value": 207,
-      "direction": "up",
-      "period": "since 17 Dec"
-    },
+    "deltaDetail": {"value":207,"direction":"up","period":"since Dec 17"},
     "trend": "up",
     "lastUpdated": "2026-12-24",
     "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026"
@@ -57,7 +30,7 @@
   {
     "id": "kpi-cfr-2026",
     "label": "Tasa de letalidad (BDBV 2026)",
-    "value": "~50% (ECDC, 22 Dec)",
+    "value": "~50%",
     "color": "red",
     "source": "ECDC 22 Dec 2026 (6,917 deaths / 13,759 cases)",
     "contested": true,
@@ -67,8 +40,8 @@
   },
   {
     "id": "kpi-vaccine-coverage",
-    "label": "Estado de la vacuna contra el BDBV — ensayo de Fase 3 en marcha en Ituri; más de 3,771 vacunados por uso compasivo",
-    "value": "Tumaini trial: Ervebo, ChAdOx1 BDBV, Moderna mRNA-1469",
+    "label": "Personas vacunadas por uso compasivo",
+    "value": "3,771+",
     "color": "amber",
     "source": "Contagion Live, 9 Dec 2026; Healio, 2 Dec 2026",
     "contested": true,
@@ -76,17 +49,12 @@
     "delta": "Moderna mRNA-1469 first participants dosed 7 Dec in Bunia; ChAdOx1 BDBV added early Dec; results expected early 2027",
     "deltaNote": "El dictamen del panel de expertos de la OMS del 28 de mayo prohibió el uso de Ervebo fuera de entornos de investigación; la recomendación del TAG-CVP del 7 de agosto, las conversaciones sobre el ensayo del 12 de agosto, la asignación de dosis del 20 de agosto, el lanzamiento de la campaña de uso compasivo del 27 de agosto, la ampliación al epicentro y el lanzamiento de BRAVO del 19 de septiembre y el inicio del ensayo de Fase 3 del 21 de septiembre son pasos sucesivos hacia una vía de ensayo clínico estructurado junto con una protección ampliada del personal de primera línea. Desde la creación del mecanismo del ICG en 2021, se han asignado más de 56,000 dosis de Ervebo para brotes en la RDC en conjunto, además de 167,000 dosis en campañas preventivas en cinco países.",
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "deltaDetail": {
-      "value": 2,
-      "direction": "up",
-      "period": "since 21 Sep"
-    }
+    "lastUpdated": "2026-12-21"
   },
   {
     "id": "kpi-health-zones-affected",
-    "label": "Provincias de la RDC + países afectados",
-    "value": "69 of 178 health zones, 8 DRC provinces + Kenya, Nigeria (imported)",
+    "label": "Zonas de salud afectadas (RDC)",
+    "value": "69 of 178",
     "color": "red",
     "source": "ECDC epidemic update, 22 December 2026 (data to 21 December)",
     "contested": false,
@@ -103,7 +71,7 @@
   {
     "id": "kpi-contact-tracing",
     "label": "Cobertura del rastreo de contactos (RDC)",
-    "value": "~78.6% national (ECDC, 22 Dec), up from 74.4% (16 Dec)",
+    "value": "~78.6%",
     "color": "amber",
     "source": "ECDC epidemic update, 22 December 2026",
     "contested": true,
@@ -132,13 +100,14 @@
   },
   {
     "id": "kpi-all-outbreaks-total",
-    "label": "Todos los brotes de ébola desde 1976",
+    "label": "Brotes de ébola de 1976 a 2025",
     "value": "35+ outbreaks / ~37,000 cases",
     "color": "blue",
     "source": "CDC Ebola Chronology / WHO DON Archive",
     "contested": false,
-    "deltaNote": "Incluye todas las especies de ébola: EBOV, SUDV, BDBV, TAFV, RESTV. El brote de BDBV de 2026 en RDC-Uganda continúa.",
+    "deltaNote": "Incluye todas las especies del ébola: EBOV, SUDV, BDBV, TAFV y RESTV. El brote de 2026 no está en este total.",
     "trend": "stable",
-    "lastUpdated": "2026-05-24"
+    "lastUpdated": "2026-05-24",
+    "static": true
   }
 ]

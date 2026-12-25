@@ -1,12 +1,55 @@
 [
   {
+    "id": "inflation-rate",
+    "label": "Inflación anual",
+    "value": "4.68%",
+    "color": "amber",
+    "source": "INEGI, first half of December 2026",
+    "contested": false,
+    "delta": "up from 3.72% a year earlier",
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_1q2026_12.pdf"
+  },
+  {
+    "id": "banxico-rate",
+    "label": "Tasa de política de Banxico",
+    "value": "6.25%",
+    "color": "blue",
+    "source": "Banco de México target rate (BIS policy-rate series), 2026-12-15",
+    "contested": false,
+    "delta": "−25 bp (Nov 5, 2026)",
+    "trend": "down",
+    "lastUpdated": "2026-12-23",
+    "deltaDetail": {
+      "value": -0.25,
+      "direction": "down",
+      "period": "since Aug 6, 2026"
+    }
+  },
+  {
+    "id": "peso-usd-rate",
+    "label": "Tipo de cambio peso / dólar",
+    "value": "19.94 MXN",
+    "color": "amber",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {
+      "value": 0.27,
+      "direction": "up",
+      "period": "vs Nov 26, 2026"
+    }
+  },
+  {
     "id": "mexico-homicide-decline",
-    "label": "Descenso de la tasa de homicidios (ene.–may. de 2026 frente a 2025)",
-    "value": "−29.8%",
+    "label": "Homicidios, ene–may 2026 frente a 2025",
+    "value": "-29.8%",
     "color": "green",
     "source": "SESNSP — 2026",
     "contested": true,
-    "contestNote": "El SESNSP registró 7,617 víctimas de homicidio de enero a mayo de 2026, frente a 10,844 en el mismo periodo de 2025. El año completo de 2025 cerró con 23,609 homicidios dolosos (17.7 por cada 100 mil), una baja de 21.5% respecto de 2024. Los analistas advierten que las cifras oficiales podrían subregistrar asesinatos clasificados como accidentes o desapariciones. La fragmentación del CJNG tras la muerte de El Mencho es un riesgo a la baja para la continuidad de la tendencia.",
+    "contestNote": "El SESNSP registró 7,617 víctimas de homicidio en enero–mayo de 2026, frente a 10,844 en los mismos meses de 2025. En todo 2025 contó 23,612; el INEGI, que cuenta actas de defunción, registró 29,488.",
     "delta": "7,617 victims, Jan–May 2026",
     "deltaNote": "Baja desde 10,844 en enero–mayo de 2025. La violencia sigue concentrada en unos pocos estados en medio de las pugnas por la sucesión en el CJNG.",
     "trend": "down",
@@ -51,32 +94,34 @@
     "delta": "Plan Kukulkan — Jun 11–Jul 19, 2026 (concluded)",
     "deltaNote": "20,000 militares + 55,000 policías + 2,500 vehículos + 24 aeronaves en Guadalajara, Ciudad de México y Monterrey para el Mundial coorganizado por México, que concluyó con la final del 19–20 de julio. La participación de México terminó en los octavos de final (5 de julio, derrota ante Inglaterra). Se mantuvieron detectores de metales en los principales sitios arqueológicos tras el ataque en Teotihuacan.",
     "trend": "stable",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "lastUpdated": "2026-08-10T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-us-trade-surplus",
-    "label": "Superávit comercial de México con EE. UU. (2025)",
-    "value": "Record",
+    "label": "Superávit comercial de bienes con EE. UU. (2025)",
+    "value": "$196.9B",
     "color": "amber",
-    "source": "Brookings / Reuters / USTR — 2026",
+    "source": "US Bureau of Economic Analysis, annual 2025",
     "contested": false,
-    "delta": "+20% vs. 2024",
+    "delta": "the highest on record",
     "deltaNote": "El superávit récord de México con Estados Unidos en 2025 sigue alimentando la tensión por la renegociación del T-MEC. A agosto de 2026: arancel de 25% a los bienes y autos que no cumplen el T-MEC, 50% al acero, el aluminio y el cobre, y un nuevo arancel de 10% de la Sección 301 (desde el 24 de julio) a los bienes fuera del tratado, por fallas contra el trabajo forzado. Se calcula que entre 84 y 89% del comercio sigue entrando sin arancel. El T-MEC no se prorrogó en la revisión del 1 de julio de 2026, así que se revisa cada año y vence en 2036. México y Estados Unidos tuvieron tres rondas de conversaciones, la última en julio; la cuarta, prevista para septiembre, se aplazó y al 9 de diciembre no se había celebrado.",
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025"
   },
   {
     "id": "mexico-violence-cost",
     "label": "Costo anual de la violencia para la economía",
-    "value": "$245B USD",
+    "value": "$220B",
     "color": "red",
-    "source": "Vision of Humanity Mexico Peace Index — 2024",
+    "source": "Mexico Peace Index 2026 (Institute for Economics & Peace)",
     "contested": true,
-    "contestNote": "La estimación equivale a ~18% del PIB de México; subió por primera vez desde 2019 a pesar de la baja nacional de homicidios.",
-    "delta": "4.5 trillion pesos",
-    "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00.000Z"
+    "delta": "4 trillion pesos, 11% of GDP; -11.4% in a year",
+    "trend": "down",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.visionofhumanity.org/ahead-of-world-cup-mexico-posts-its-biggest-peace-gains-on-record/"
   },
   {
     "id": "mexico-population-2024",
@@ -100,7 +145,7 @@
     "contested": true,
     "contestNote": "El 97% de los delitos en México no termina en condena. Solo el 3% de los delitos lleva a alguna sentencia. México ocupa el lugar 60 de 69 países en el Índice Global de Impunidad. La impunidad es el factor estructural que habilita al crimen organizado.",
     "delta": "Only 1 in 33 crimes result in a conviction",
-    "deltaNote": "El SESNSP reporta ~30,000 homicidios al año; menos de 1,500 condenas anuales por homicidio: una impunidad de 95% para el delito más grave.",
+    "deltaNote": "El INEGI registró 29,488 homicidios en 2025 y la secretaría de seguridad 23,612; menos de 1,500 terminan en condena cada año.",
     "trend": "up",
     "lastUpdated": "2026-04-24T12:00:00.000Z"
   }

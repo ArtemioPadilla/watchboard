@@ -34,18 +34,14 @@
   {
     "id": "active-starlink-sats",
     "label": "Satélites Starlink en órbita",
-    "value": "~11,121",
+    "value": "~11,153",
     "color": "blue",
-    "source": "Starlink.com / KeepTrack / Spaceflight Now",
+    "source": "HighSpeedInternet.com (Dec 18, 2026)",
     "contested": false,
-    "delta": "~11,135 in orbit / ~11,121 operational as of Sept 24-25, 2026, per KeepTrack's X-Report (12,962 launched all-time, 19 additional decays bringing cumulative decays to 1,827) — no new Starlink launch since Sept 19's Starlink 15-27; the decline reflects ongoing satellite deorbits outpacing tracking updates. Previously: ~11,154 in orbit / ~11,139 operational as of Sept 21, 2026, per KeepTrack's X-Report (12,962 launched all-time) — no new launch since Sept 19's Starlink 15-27; the increase reflects deorbit/tracking updates catching up to that deployment. Previously: ~11,127 in orbit / ~11,112 operational as of Sept 20, 2026, per KeepTrack's tracking (12,935 launched all-time), reflecting the Sept 19 Starlink 15-27 deployment (27 satellites, Vandenberg) net of ongoing deorbits. Previously: ~11,093 in orbit / ~11,078 operational as of Sep 6, 2026, per Jonathan McDowell's tracking (12,881 launched all-time), reflecting the Sep 2 and Sep 6 Starlink deployments (27 satellites each, Vandenberg) net of ongoing deorbits of older units. Previously: ~11,093 in orbit / ~11,078 working as of Sep 3, 2026. Earlier: ~11,102 in orbit per McDowell as of Aug 27; ~11,050 as of Aug 26 following the Aug 25 Starlink 10-49 (29 sats) and Aug 26 Starlink 15-22 (27 sats) launches — the latter the first Starlink deployment since SpaceX ended Falcon 9 Starlink launches from Florida. SpaceX filed an FCC application July 6 for up to 100,000 Gen3 satellites across two new VLEO shells with W-/D-band frequencies, positioned as AI-data-center backhaul infrastructure in addition to consumer broadband. Aug 4 Q2 earnings: Starlink generated $4.3B of SpaceX's $7.81B quarterly revenue (55% of total).",
+    "delta": "13,122 launched so far",
     "trend": "down",
-    "deltaDetail": {
-      "value": -19,
-      "direction": "down",
-      "period": "since Sep 21"
-    },
-    "lastUpdated": "2026-09-25T12:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.highspeedinternet.com/resources/how-many-starlink-satellites-are-in-orbit-december-18-2026"
   },
   {
     "id": "starlink-subscribers",

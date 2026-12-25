@@ -7,11 +7,7 @@
     "source": "Feb 24, 2022 invasion date",
     "contested": false,
     "delta": "+376 since last year",
-    "deltaDetail": {
-      "value": 40,
-      "direction": "up",
-      "period": "since 2026-09-27"
-    },
+    "deltaDetail": {"value":40,"direction":"up","period":"since Sep 27, 2026"},
     "trend": "up",
     "lastUpdated": "2026-12-12",
     "dayCounter": {
@@ -22,14 +18,14 @@
   {
     "id": "ukrainian-territory-occupied",
     "label": "Territorio ucraniano bajo ocupación rusa",
-    "value": "~18%",
+    "value": "~19.3%",
     "color": "red",
-    "source": "Institute for the Study of War / Ukrainian General Staff",
+    "source": "DeepState (19.25% at the end of 2025); ISW counts about 113 sq km gained in 2026",
     "contested": true,
-    "contestNote": "Rusia reclama más de 20%, incluidos óblasts anexados que no controla por completo; Ucrania rechaza todas las anexiones por ilegales",
-    "delta": "-2% from peak occupation (March 2022)",
-    "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "contestNote": "Rusia anexó los óblasts de Donetsk, Lugansk, Zaporiyia y Jersón en sep de 2022, pero no controla por completo ninguno de los cuatro. Continúan los combates intensos en los sectores de Pokrovsk, Kostiantynivka y Lyman. Los avances rusos en el óblast de Zaporiyia están ya a unos 7 km de la capital provincial.",
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://euromaidanpress.com/2026/01/02/russia-seized-4336-km%C2%B2-of-ukraine-in-2025-nearly-double-2023-2024-combined-losses/"
   },
   {
     "id": "russian-military-casualties",
@@ -51,19 +47,11 @@
   {
     "id": "ukrainian-civilian-deaths",
     "label": "Muertes civiles ucranianas confirmadas (ONU)",
-    "value": "17,994",
+    "value": "17,994+",
     "color": "red",
-    "source": "UN Human Rights Monitoring Mission via Ukrainska Pravda, Nov 17, 2026 (as of Oct 31, 2026)",
+    "source": "UN Human Rights Monitoring Mission in Ukraine, since Feb 24, 2022 (UN News / Ukrainska Pravda, Nov 17, 2026)",
     "contested": true,
-    "contestNote": "La cifra de la ONU de 17,994 muertos y 57,854 heridos desde el 24 de febrero de 2022 representa bajas confirmadas y documentadas; se estima que el balance real es considerablemente mayor. Enero–octubre de 2026: 2,957 muertos, 17,218 heridos, 63% más que en el mismo periodo de 2025. Julio de 2026 fue el mes más letal (448 muertos, cifra revisada).",
-    "delta": "+1,120 since Aug 14, 2026 figure",
-    "trend": "up",
-    "lastUpdated": "2026-12-19",
-    "deltaDetail": {
-      "value": 1120,
-      "direction": "up",
-      "period": "since 2026-08-14"
-    }
+    "lastUpdated": "2026-12-22T00:00:00Z"
   },
   {
     "id": "ukrainians-displaced",
@@ -78,7 +66,7 @@
   },
   {
     "id": "western-aid-total",
-    "label": "Ayuda militar occidental total a Ucrania",
+    "label": "Ayuda occidental total a Ucrania",
     "value": "$250B+",
     "color": "blue",
     "source": "Kiel Institute for World Economy – Ukraine Support Tracker",

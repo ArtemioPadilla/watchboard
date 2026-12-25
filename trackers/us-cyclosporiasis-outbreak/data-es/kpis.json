@@ -1,17 +1,5 @@
 [
   {
-    "id": "kpi-outbreak-status",
-    "label": "Estado del brote multiestatal de Taylor Farms",
-    "value": "Declared Over",
-    "color": "green",
-    "source": "CDC / FDA",
-    "contested": false,
-    "delta": "changed",
-    "deltaNote": "El CDC y la FDA declararon el fin del brote el 11 de sep. de 2026 con 12,883 enfermos, 570 hospitalizaciones, 2 muertes y 21 estados; la FDA cerró su investigación el 2 de octubre sin establecer una causa raíz y se comprometió a diez acciones antes de la temporada de 2027",
-    "trend": "stable",
-    "lastUpdated": "2026-12-22"
-  },
-  {
     "id": "kpi-confirmed-cases-national",
     "label": "Casos confirmados por laboratorio (temporada, desde el 1 de mayo)",
     "value": "21,642",
@@ -72,7 +60,7 @@
   },
   {
     "id": "kpi-multistate-outbreak-cases",
-    "label": "Casos del brote multiestatal (lechuga de Taylor Farms): brote cerrado",
+    "label": "Casos del brote en varios estados (lechuga de Taylor Farms)",
     "value": "12,883",
     "color": "amber",
     "source": "CDC",
@@ -112,7 +100,6 @@
     "color": "red",
     "source": "Michigan Department of Health and Human Services",
     "contested": false,
-    "delta": "0",
     "deltaNote": "sin cambio desde que se informó por primera vez el 3 de ago.",
     "trend": "stable",
     "lastUpdated": "2026-12-22"

@@ -1,145 +1,5 @@
 [
   {
-    "id": "us-gdp-quarterly",
-    "label": "Crecimiento del PIB de EE. UU. (trimestral, anualizado)",
-    "value": "+1.5% (Q2 2026 second estimate, unrevised)",
-    "change": "AUG 26 second estimate: +1.5% annualized, unrevised from the advance estimate; consumer spending revised up, offset by an upward revision to imports. Real GDI +2.2% (vs +1.2% Q1); corporate profits +$400.9B (vs +$74.4B Q1). Prior: Jul 30 advance estimate +1.5%, below the 2.1% forecast, up from Q4 2025's final +0.5%.",
-    "direction": "up",
-    "sparkData": [
-      3.0,
-      3.1,
-      2.3,
-      -0.6,
-      3.8,
-      4.4,
-      0.7,
-      1.6,
-      1.5,
-      1.5
-    ],
-    "color": "amber",
-    "source": "BEA GDP Second Estimate, Q2 2026 (released August 26, 2026)",
-    "lastUpdated": "2026-08-26T12:30:00Z",
-    "sourceUrl": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-2nd-quarter-2026"
-  },
-  {
-    "id": "us-cpi-yoy",
-    "label": "IPC de EE. UU. (anual)",
-    "value": "3.4% (August 2026) — In Line With Consensus; Core Ran Hot at 0.3% MoM",
-    "change": "+0.4% MoM headline (3.4% YoY), matching the Dow Jones consensus; core CPI +0.3% MoM (0.1pp above the 0.2% forecast), core YoY 2.4% in line. Gasoline +3.9% MoM drove over a third of the headline gain; shelter +0.3%, communication +2.3%, airline fares +2.7% added to core. Medical care -0.2% and auto insurance -0.8% partially offset.",
-    "direction": "up",
-    "sparkData": [
-      9.1,
-      6.5,
-      4.0,
-      3.0,
-      2.5,
-      2.7,
-      2.6,
-      2.4,
-      3.3,
-      3.8,
-      4.2,
-      3.5,
-      3.4
-    ],
-    "color": "amber",
-    "source": "BLS CPI Release, August 2026 (released September 11, 2026)",
-    "lastUpdated": "2026-09-11T13:30:00Z"
-  },
-  {
-    "id": "us-core-pce",
-    "label": "Inflación PCE subyacente de EE. UU.",
-    "value": "3.3% Core / 3.7% Headline (July 2026)",
-    "change": "JULY PCE (released Aug 26): Headline 3.7% YoY (+0.2% MoM), 0.1pp above the Dow Jones consensus; Core 3.3% YoY (+0.2% MoM), matching consensus and holding flat vs June. Personal income +0.4% MoM ($115.1B); spending +0.2% MoM ($36.3B, services +$86.2B offset by goods -$49.9B); saving rate 3.0%. Warsh cited the 3.7%/4.1% (12mo/6mo) PCE readings directly in his Aug 28 Jackson Hole keynote as justification for a possible September hike, stressing 54% of the consumption basket is still rising faster than 3%.",
-    "direction": "up",
-    "sparkData": [
-      4.9,
-      4.0,
-      3.2,
-      2.9,
-      2.6,
-      2.7,
-      2.8,
-      3.06,
-      3.2,
-      3.3,
-      3.4,
-      3.3,
-      3.3
-    ],
-    "color": "red",
-    "source": "BEA Personal Income and Outlays, July 2026 (released August 26, 2026)",
-    "lastUpdated": "2026-08-26T12:30:00Z"
-  },
-  {
-    "id": "fed-funds-rate-history",
-    "label": "Tasa de fondos federales",
-    "value": "3.50-3.75% (held July 29); September Hike Odds ~87% After Hot August CPI/PPI",
-    "change": "SEPT 8-11 ARC: Canada's retaliatory tariffs took effect (Sept 8); the Aug PPI (Sept 10) accelerated to 5.4% YoY on an oil-driven energy spike, and the Aug CPI (Sept 11) ran hot on core (0.3% MoM) even as headline matched consensus — pushing CME FedWatch Sept 15-16 hike odds to ~87% from ~58% (Sept 4). Prior: Waller's Sept 3 dovish signal briefly cut odds to ~48-55%, reversed within a day by the Sept 4 jobs blowout (+162,000 vs ~53-56K expected).",
-    "direction": "up",
-    "sparkData": [
-      5.5,
-      5.5,
-      5.5,
-      4.75,
-      4.25,
-      3.75,
-      3.625,
-      3.625,
-      3.75
-    ],
-    "color": "blue",
-    "source": "Federal Reserve FOMC Statement, July 29, 2026; BLS PPI (Sept 10) and CPI (Sept 11) August releases; CME FedWatch, Sept 11 2026",
-    "lastUpdated": "2026-09-11T14:00:00Z"
-  },
-  {
-    "id": "ecb-deposit-rate",
-    "label": "Tasa de la facilidad de depósito del BCE",
-    "value": "2.25%",
-    "change": "Jun 11: ECB hiked 25bp to 2.25% — first hike since Jul 2023, reversing the final step of the prior easing cycle. New staff projections: HICP 3.0%/2.3%/2.0% (2026-28); growth cut to 0.8%/1.2%/1.5%.",
-    "direction": "up",
-    "sparkData": [
-      0.0,
-      -0.5,
-      0.0,
-      2.0,
-      4.0,
-      3.75,
-      3.0,
-      2.25,
-      2.0,
-      2.25
-    ],
-    "color": "blue",
-    "source": "ECB Governing Council (Jun 11 hike decision)",
-    "lastUpdated": "2026-06-11T13:00:00Z",
-    "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html"
-  },
-  {
-    "id": "china-gdp-growth",
-    "label": "Crecimiento del PIB de China (NBS)",
-    "value": "Q2 2026 GDP: 4.3% (Miss — Slowest in 3.5 Years); July Activity Data (Aug 17) Misses Across the Board",
-    "change": "AUG 17 UPDATE: July industrial output +4.5% YoY (missed 4.8% forecast; down from June's 5.3%); retail sales +0.6% (missed 1.5% forecast; auto sales -17%); Jan-Jul fixed-asset investment -6.7% (worse than -6.0% expected). Three July typhoons disrupted manufacturing hubs; fading subsidy support weighed on durable-goods spending. JULY 14: Q2 2026 GDP +4.3% YoY (missed 4.5% forecast; down from 5.0% Q1) — slowest pace in ~3.5 years.",
-    "direction": "down",
-    "sparkData": [
-      6.0,
-      2.3,
-      3.0,
-      5.2,
-      4.9,
-      4.0,
-      4.4,
-      4.5,
-      5.0,
-      4.3,
-      4.3
-    ],
-    "color": "red",
-    "source": "China NBS (July 14 / August 17, 2026); Reuters / CNBC",
-    "lastUpdated": "2026-08-17T09:00:00Z"
-  },
-  {
     "id": "global-trade-volume",
     "label": "Crecimiento del comercio mundial",
     "value": "~1.0–1.5% (2026 IMF WEO Apr est.)",
@@ -161,146 +21,9 @@
     "lastUpdated": "2026-08-07T03:00:00Z"
   },
   {
-    "id": "us-unemployment-rate",
-    "label": "Desempleo en EE. UU. / nóminas de agosto de 2026",
-    "value": "4.1% (August 2026, released Sept 4, unchanged)",
-    "change": "August NFP rose 162,000 (vs ~53-56K expected — a ~3x beat); June+July revised up a combined 55,000; unemployment held steady at 4.1%. CME hike odds jumped to ~58% on the print, reversing Waller's Sept 3 dovish signal within a day.",
-    "direction": "down",
-    "sparkData": [
-      3.4,
-      4.0,
-      4.1,
-      4.2,
-      4.3,
-      4.3,
-      4.3,
-      4.2,
-      4.1,
-      4.1
-    ],
-    "color": "amber",
-    "source": "BLS Employment Situation, August 2026 (released September 4, 2026)",
-    "lastUpdated": "2026-09-04T13:30:00Z"
-  },
-  {
-    "id": "us-10y-treasury-yield",
-    "label": "Rendimiento de los bonos de EE. UU. a 10, 30 y 2 años",
-    "value": "10Y Touched ~5.00% Intraday Sept 14 — Highest Since October 2023; 30Y 5.31-5.32% (Aug 17 Peak) — Highest Since 2007",
-    "change": "SEPT 8-11: A fourth-straight losing session for stocks (Sept 9) came alongside the 10Y touching its highest since 2023, even after Treasury Secretary Bessent's $6B bond buyback plan. The Sept 10 PPI (Aug data, +5.4% YoY) and a fresh oil surge (Brent >$105) pushed the 10Y to ~4.97%, its firmest level since October 2023, before easing modestly Sept 11 as the CPI read 'in line enough' and oil pulled back. SEPT 14: The 10Y extended that cycle high to an intraday ~5.00% — its firmest since October 2023 — after the Oman-hosted Hormuz talks were postponed and oil jumped over 3% at Monday's open; yields eased slightly into the close as stocks pared losses, two days ahead of the Sept 15-16 FOMC.",
-    "direction": "up",
-    "sparkData": [
-      2.8,
-      4.0,
-      4.7,
-      4.4,
-      4.3,
-      4.2,
-      4.0,
-      4.32,
-      4.59,
-      5.189,
-      5.086,
-      5.024,
-      4.47,
-      4.49,
-      4.54,
-      4.544,
-      4.25,
-      4.6,
-      4.65,
-      4.73,
-      4.625,
-      4.7,
-      4.792,
-      4.814,
-      4.79,
-      4.97,
-      5.00
-    ],
-    "color": "red",
-    "source": "CNBC / FRED / Yahoo Finance; July 23 - September 14, 2026",
-    "lastUpdated": "2026-09-14T19:15:00Z",
-    "delta": "SEPT 10-14: 10Y yield rose ~3bps further from 4.97% to an intraday ~5.00%, a fresh cycle high, as the Oman-hosted Hormuz talks collapsed and oil jumped over 3% at Monday's open.",
-    "deltaNote": "JULY 23-SEPT 14 ARC: The Red Sea/Hormuz oil shock (Brent >$100, July 23) pushed yields to a multi-month high as September Fed-hike odds jumped to ~82%. The Aug 7 jobs report and Aug 12-13 CPI/PPI prints both cooled, pulling the 10Y down to 4.65%. The Aug 14 Hormuz tanker attacks and Aug 17 MOU expiration pushed the 30-year to 5.31-5.32% (highest since June 2007). Warsh's Aug 28 hawkish Jackson Hole keynote and an Aug 31 Hormuz strike pushed yields higher again, and the rout went fully global Sept 2 (10Y 4.814%, highest since Nov 2023). The Sept 4 jobs blowout sent the 10Y back to 4.79% as hike odds jumped to ~58%. Yields then climbed through the Sept 8-10 window: Canada's retaliatory tariffs took effect Sept 8, stocks fell a fourth straight day Sept 9 despite a $6B Treasury bond buyback plan, and the Sept 10 PPI (wholesale inflation +5.4% YoY on a diesel-led energy spike) landed the same day Brent topped $105-107 — sending the 10Y to ~4.97%, the highest since October 2023. The Sept 11 CPI (core hot, headline in line) pushed Fed hike odds to ~87% but yields eased slightly as oil cooled and stocks rallied. SEPT 14 (MONDAY): The Salalah meeting meant to set up a temporary Hormuz shipping corridor was postponed at Saudi Arabia's request after Houthi forces seized Yemen's Mokha port and struck Saudi territory again over the weekend; oil jumped over 3% at the open (Brent $108.23, WTI $103.20) and the 10Y touched an intraday high near 5.00%, its firmest since October 2023, before easing modestly as stocks pared losses. A still-unresolved US-Iran Gulf conflict keeps an oil-driven inflation premium under the long end heading into the Sept 15-16 FOMC."
-  },
-  {
-    "id": "us-ppi-yoy-april-2026",
-    "label": "IPP de EE. UU. (anual)",
-    "value": "+6.0% (April 2026) — hottest since Dec 2022",
-    "change": "+1.4% MoM (vs +0.5% forecast — nearly 3x estimate); Core +1.0% MoM (vs +0.4% estimate); follows April CPI 3.8% released May 12 — two consecutive days of inflation shock",
-    "direction": "up",
-    "sparkData": [
-      11.7,
-      6.3,
-      3.0,
-      2.0,
-      2.2,
-      2.5,
-      3.0,
-      4.2,
-      6.0
-    ],
-    "color": "red",
-    "source": "BLS PPI Release, April 2026 (released May 13, 2026)",
-    "lastUpdated": "2026-05-13T14:35:22Z"
-  },
-  {
-    "id": "us-ppi-yoy-july-2026",
-    "label": "IPP de EE. UU. (anual), julio de 2026",
-    "value": "+4.7% YoY; Flat MoM — Below 0.2% Forecast",
-    "change": "Flat MoM (vs +0.2% forecast); core PPI +0.2% MoM (vs +0.3% forecast); annual headline 4.7%, core 4.2%. Goods -0.7% (energy -3.1%, gasoline -5.7%); services +0.2%; food -0.9%. Cooler wholesale-inflation print helped drive the S&P 500 to a fresh record above 7,800 and pulled September Fed hike odds under 35%.",
-    "direction": "down",
-    "sparkData": [
-      11.7,
-      6.3,
-      3.0,
-      2.0,
-      2.2,
-      2.5,
-      3.0,
-      4.2,
-      6.0,
-      4.7
-    ],
-    "color": "green",
-    "source": "BLS PPI Release, July 2026 (released August 13, 2026)",
-    "lastUpdated": "2026-08-13T14:00:00Z"
-  },
-  {
-    "id": "wti-crude-oil",
-    "label": "Petróleo WTI / Brent (US$ por barril)",
-    "value": "WTI ~$103.20 / Brent ~$108.23 (Sept 14 open) — Jumped Over 3% After the Oman-Hosted Hormuz Talks Were Postponed and Houthi Forces Seized Yemen's Mokha Port",
-    "change": "Oil jumped more than $3/bbl at Monday's open: Brent rose 3.46% to $108.23 and WTI rose 3.15% to $103.20, after Houthi forces seized Yemen's Red Sea port of Mokha and struck Saudi territory again over the weekend, prompting Saudi Arabia to request postponement of the Salalah meeting meant to set up a temporary Hormuz shipping corridor. The move extends the leg higher that began with the fatal, unclaimed strike on a vessel near Qeshm/Hengam Island on Sept 13 (one crew member killed), with shipping through the strait still running roughly 90% below its pre-conflict baseline heading into the Sept 15-16 FOMC.",
-    "direction": "up",
-    "sparkData": [
-      96.42,
-      93.38,
-      101.36,
-      97.95,
-      97.44,
-      93.71,
-      96,
-      73,
-      100.69,
-      87.55,
-      88.91,
-      88.52,
-      90.87,
-      90.22,
-      91.18,
-      97.36,
-      106,
-      100.05,
-      103.20
-    ],
-    "color": "red",
-    "source": "CNBC / Fortune / Al Jazeera / Vantage Markets / Euronews / AOL / Yahoo Finance / Marine Insight / UPI / Bloomberg / NPR; July 23 - September 14, 2026",
-    "lastUpdated": "2026-09-14T19:15:00Z"
-  },
-  {
     "id": "us-ppi-yoy-august-2026",
-    "label": "IPP de EE. UU. (anual), agosto de 2026",
-    "value": "+5.4% YoY; +0.4% MoM — Accelerating on an Oil-Driven Energy Spike",
+    "label": "Precios al productor en EE. UU. (agosto de 2026, anual)",
+    "value": "+5.4%",
     "change": "+0.4% MoM (seasonally adjusted); unadjusted 12-month rate 5.4%, up from July's 4.7%. Final-demand goods +1.1%, services +0.1%. Energy +4.2% MoM accounted for over three-quarters of the broad-based rise; diesel fuel alone surged 24.1%, over a third of the goods increase, as the unresolved US-Iran Gulf conflict kept a war-risk premium in crude and refined products.",
     "direction": "up",
     "sparkData": [
@@ -318,8 +41,7 @@
     ],
     "color": "red",
     "source": "BLS PPI Release, August 2026 (released September 10, 2026)",
-    "lastUpdated": "2026-09-10T12:30:00Z",
-    "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_09102026.htm"
+    "lastUpdated": "2026-09-10T12:30:00Z"
   },
   {
     "id": "eurozone-cpi",
@@ -341,28 +63,6 @@
     "color": "red",
     "source": "Eurostat Flash Estimate, July 2026 (released July 31, 2026)",
     "lastUpdated": "2026-07-31T10:00:00Z"
-  },
-  {
-    "id": "us-consumer-confidence",
-    "label": "Confianza del consumidor en EE. UU. (CB / Michigan)",
-    "value": "Michigan August Final: 51.7 (Revised Up From 51.0 Preliminary, Still -6.3% MoM); CB May: 93.1",
-    "change": "AUG 28 UPDATE: Michigan's final August reading was revised up to 51.7 from the 51.0 preliminary, but still down about 6.3% from July's 55.2 and roughly 11% below a year ago. Current Conditions fell 5.3% to 51.9; Expectations fell 7.0% to 51.5. One-year inflation expectations eased to 4.0% (from 4.2% prelim); long-run expectations held at 3.3% for a third straight month. Sentiment fell across all political groups, sharpest among Republicans, older, and lower/middle-income consumers. Prior: CB May 2026 93.1 (released May 26; beat ~91.9 forecast); Michigan May 2026 final 44.8 (all-time record low in 70+ year survey history).",
-    "direction": "down",
-    "sparkData": [
-      107,
-      104,
-      99,
-      105,
-      110,
-      112.8,
-      95,
-      91.8,
-      92.8,
-      93.1
-    ],
-    "color": "red",
-    "source": "University of Michigan August 2026 Final (released August 28, 2026); Conference Board May 2026 (released May 26, 2026)",
-    "lastUpdated": "2026-08-28T14:00:00Z"
   },
   {
     "id": "global-debt-to-gdp",
@@ -407,43 +107,9 @@
     "lastUpdated": "2026-05-01T14:25:18Z"
   },
   {
-    "id": "shiller-cape-ratio",
-    "label": "S&P 500 / razón CAPE",
-    "value": "S&P 500 at 7,672.80 (Sept 11) — +1.07% to End a Four-Session Losing Streak Driven by Oil and Treasury-Yield Surges",
-    "change": "SEPT 9-10: Stocks fell for a fourth (Sept 9, Dow -~300pts) and fifth (Sept 10, S&P -0.58% to ~7,592) straight session as the 10Y Treasury yield hit a fresh cycle high (~4.97%) and Brent oil topped $105-107, its highest in nearly four months. SEPT 11: The Aug CPI's in-line headline (core ran hot) and a pullback in oil drove a sharp rebound — Dow +1.03% to 52,602.74, S&P 500 +1.07% to 7,672.80, Nasdaq +1.23% to 26,403.77 — even as Fed hike odds for Sept 15-16 jumped to ~87%.",
-    "direction": "up",
-    "sparkData": [
-      27,
-      30,
-      28,
-      32,
-      36,
-      38,
-      37,
-      39.5,
-      38.5,
-      38.2,
-      38.5,
-      38.8,
-      39.0,
-      38.5,
-      37.8,
-      39.5,
-      40.2,
-      40.8,
-      41.2,
-      40.9,
-      41.1,
-      40.7
-    ],
-    "color": "amber",
-    "source": "AP / Yahoo Finance / CNBC / TheStreet; August 13 - September 11, 2026",
-    "lastUpdated": "2026-09-11T21:00:00Z"
-  },
-  {
     "id": "ism-services-pmi-april-2026",
-    "label": "PMI de servicios del ISM, julio de 2026 (publicado el 5 ago)",
-    "value": "54.1% — Below 54.5% Forecast; Employment Back in Contraction",
+    "label": "Índice ISM de servicios (julio de 2026)",
+    "value": "54.1",
     "change": "+0.1pp from June; Business Activity Index +3.7pp to 59.1%; New Orders +2.1pp to 57.2%; but the Employment Index fell back into contraction, an early labor-market crack ahead of the Aug 7 jobs miss.",
     "direction": "up",
     "sparkData": [
@@ -464,7 +130,7 @@
   {
     "id": "rba-cash-rate",
     "label": "Tasa del Banco de la Reserva de Australia",
-    "value": "4.35% (May 2026 — third consecutive 2026 hike)",
+    "value": "4.35%",
     "change": "+75 bps in 2026 (Feb/Mar/May hikes of +25 bps each) — reversing all 2025 cuts; Australia CPI 4.6% YoY (March 2026) driven by Iran war energy shock",
     "direction": "up",
     "sparkData": [
@@ -480,34 +146,12 @@
     ],
     "color": "red",
     "source": "Reserve Bank of Australia, May 2026 decision (released May 2026)",
-    "lastUpdated": "2026-05-06T21:00:00Z",
-    "sourceUrl": "https://www.rba.gov.au/media-releases/2026/mr-26-12.html"
-  },
-  {
-    "id": "us-retail-sales-april-2026",
-    "label": "Ventas minoristas en EE. UU. (abril de 2026)",
-    "value": "$757.1B — +0.5% MoM / +4.9% YoY (Consumer Holding Despite Record-Low Sentiment)",
-    "change": "+0.5% MoM from March; +4.9% YoY (above headline inflation — real consumer spending positive); Nonstore retailers +11.1% YoY; retail trade +5.2% YoY",
-    "direction": "up",
-    "sparkData": [
-      0.6,
-      0.3,
-      -0.3,
-      0.7,
-      0.5,
-      -0.2,
-      0.4,
-      0.4,
-      0.5
-    ],
-    "color": "green",
-    "source": "US Census Bureau Advance Monthly Retail Trade Survey, April 2026 (released May 15, 2026)",
-    "lastUpdated": "2026-05-15T14:00:00Z"
+    "lastUpdated": "2026-05-06T21:00:00Z"
   },
   {
     "id": "us-retail-sales-july-2026",
     "label": "Ventas minoristas en EE. UU. (julio de 2026)",
-    "value": "$763.6B — -0.6% MoM (Steepest Drop in Over a Year) / +5.0% YoY",
+    "value": "$763.6B",
     "change": "-0.6% MoM from June's revised $768.1B, missing the +0.1% forecast; +5.0% YoY. Motor vehicle & parts dealers -1.8%, nonstore/online -2.2%, gasoline stations -0.9%; clothing +1.9%, health/personal care +0.7%. Landed alongside a preliminary Michigan sentiment reading of 51.0, pulling stocks off Thursday's record close.",
     "direction": "down",
     "sparkData": [
@@ -530,7 +174,7 @@
   {
     "id": "us-housing-starts-april-2026",
     "label": "Inicios de construcción de vivienda en EE. UU. (abril de 2026)",
-    "value": "1.465M SAAR — Beat 1.410M Estimate; Single-Family -9% to 930K; Multi-Family +14.3%",
+    "value": "1.465M",
     "change": "-2.8% from March revised 1.507M; +4.6% YoY; single-family construction slumping under 7.6%+ mortgage rate pressure; Fannie/Freddie Aa1 downgrade (May 19) adds MBS spread pressure",
     "direction": "down",
     "sparkData": [
@@ -549,30 +193,9 @@
     "lastUpdated": "2026-05-21T14:45:22Z"
   },
   {
-    "id": "us-flash-pmi-may-2026",
-    "label": "PMI preliminar de EE. UU. (mayo de 2026), S&P Global",
-    "value": "Mfg 55.3 (4-Yr High) / Svc 50.9 / Composite 51.7; Input Costs Fastest Since Jun 2022; Q2 GDP ~1%",
-    "change": "Manufacturing PMI: 55.3 (beat 53.8 est; highest since May 2022, 48-month high); Services PMI: 50.9 (miss vs 51.1 est; 2-month low); Composite: 51.7. Input cost surge: manufacturing fastest since Jun 2022; services price increases fastest in a year. Q2 GDP trajectory ~1% annualized (vs Q1's +2.0%).",
-    "direction": "down",
-    "sparkData": [
-      52.1,
-      50.9,
-      52.7,
-      53.8,
-      52.5,
-      51.0,
-      53.0,
-      54.5,
-      51.7
-    ],
-    "color": "red",
-    "source": "S&P Global Flash US PMI, May 2026 (released May 22, 2026)",
-    "lastUpdated": "2026-05-22T14:30:00Z"
-  },
-  {
     "id": "ism-manufacturing-pmi-may2026",
-    "label": "PMI manufacturero del ISM de EE. UU. (julio de 2026, publicado el 3 ago)",
-    "value": "55.6% — 7th Consecutive Expansion Month; Highest Since May 2022",
+    "label": "Índice ISM manufacturero (julio de 2026)",
+    "value": "55.6",
     "change": "+2.3pp from June; New Orders 56.7% (7th straight expansion month); Employment Index 52.8% (best since Aug 2022); Production Index 58.5% (best since Nov 2021).",
     "direction": "up",
     "sparkData": [
@@ -589,27 +212,6 @@
     "color": "green",
     "source": "ISM Manufacturing PMI Report, July 2026 (released August 3, 2026)",
     "lastUpdated": "2026-08-03T14:00:00Z"
-  },
-  {
-    "id": "boj-policy-rate-history",
-    "label": "Tasa de política del BOJ",
-    "value": "1.00% (Jun 16 — Highest Since 1995)",
-    "change": "Jun 16: BOJ hiked 25bp to 1.00%, 7-1 vote (Asada dissenting), citing Iran-war energy pass-through. Landed same day as Warsh's first FOMC opened. Yen still fell to a fresh 40-year low (>162/USD) by Jun 30 despite the hike.",
-    "direction": "up",
-    "sparkData": [
-      -0.1,
-      0.0,
-      0.1,
-      0.25,
-      0.5,
-      0.5,
-      0.75,
-      0.75,
-      1.0
-    ],
-    "color": "blue",
-    "source": "Bank of Japan Monetary Policy Release, June 16 2026",
-    "lastUpdated": "2026-06-16T04:00:00Z"
   },
   {
     "id": "us-durable-goods-orders-july-2026",

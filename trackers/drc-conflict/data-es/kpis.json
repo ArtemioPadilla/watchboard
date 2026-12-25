@@ -45,30 +45,6 @@
     "lastUpdated": "2026-08-20T05:00:00Z"
   },
   {
-    "id": "kpi-icj-case-status",
-    "label": "Estado del caso RDC c. Ruanda en la CIJ",
-    "value": "Admissible \u2014 merits phase",
-    "color": "blue",
-    "source": "International Court of Justice",
-    "contested": false,
-    "delta": "Aug 6, 2026: DRC memorial due Oct 4, 2027; Rwanda counter-memorial due Dec 4, 2028",
-    "deltaNote": "La CIJ fijó el calendario de la fase de fondo el 6 de ago de 2026; las audiencias orales comenzarían a principios de 2029, con sentencia unos seis meses después si se cumple el calendario — un proceso de varios años pese al fallo de admisibilidad de junio.",
-    "trend": "stable",
-    "lastUpdated": "2026-12-19"
-  },
-  {
-    "id": "kpi-washington-accords-status",
-    "label": "Estado de los Acuerdos de Washington",
-    "value": "Signed Jun 27, 2025; ratified Dec 4, 2025",
-    "color": "blue",
-    "source": "US Department of State",
-    "contested": false,
-    "delta": "Seventh JSCM session opened Sept 16, 2026 in Geneva, running through Sept 17, ahead of an October trilateral planning conference",
-    "deltaNote": "La RDC y el M23 acordaron una hoja de ruta secuenciada tras las conversaciones de Ginebra del 17 al 21 de ago; la primera misión de verificación del EJVM+ se desplegó luego en Minembwe el 24 de ago, pero la RDC acusó al M23 de matar a más de 300 personas en junio-julio y el M23 acusó a fuerzas del gobierno de un ataque de artillería cerca de Minembwe, lo que indica que el mecanismo aún no ha reducido la desconfianza mutua. En una sesión del JSCM del 12-13 de ago, la RDC y Ruanda acordaron avanzar dos iniciativas para reforzar el monitoreo y la verificación sobre el terreno, y la RDC presentó su plan de DDR de las FDLR; la séptima reunión del JSCM se abrió el 16 de sep de 2026 en Ginebra (hasta el 17 de sep) con mediación de EE. UU., Qatar, Togo y la UA, y alimentará una conferencia trilateral de planificación en octubre. Ruanda ha rechazado el protocolo de desarme de la RDC del 28 de jul con una facción de las FDLR, insistiendo en la neutralización y no en un desarme negociado y condicionando su propio repliegue defensivo al desmantelamiento del grupo — las conversaciones se abrieron aun cuando continuaban los combates en Masisi, Walikale y Fizi.",
-    "trend": "stable",
-    "lastUpdated": "2026-12-19"
-  },
-  {
     "id": "kpi-doha-framework-target",
     "label": "Meta del acuerdo de paz integral de Doha",
     "value": "Summer 2026",
@@ -98,20 +74,15 @@
   },
   {
     "id": "kpi-ebola-outbreak-toll",
-    "label": "Muertes por el brote de ébola (virus Bundibugyo)",
-    "value": "6,710",
+    "label": "Muertes por ébola en la RDC (brote de 2026)",
+    "value": "6,917",
     "color": "red",
-    "source": "DRC INSP via ECDC (Dec 16, 2026; data to Dec 15)",
+    "source": "ECDC epidemic update, 22 December 2026 (data to 21 December)",
     "contested": true,
-    "contestNote": "Expertos de salud congoleños dicen que el saldo real puede ser varias veces mayor que las cifras confirmadas, ya que el brote — declarado el 15 de mayo de 2026 en Ituri — se propagó sin ser detectado durante semanas antes.",
-    "delta": "13,392 confirmed cases per INSP as of Dec 15; Africa CDC: 13,241 cases / 6,602 deaths across five countries as of Dec 12",
-    "deltaDetail": {
-      "value": 2692,
-      "direction": "up",
-      "period": "since Oct 3"
-    },
-    "deltaNote": "Las muertes superaron por primera vez las 3,000 el 2 de sep (3,007 muertes/6,186 casos); según datos del Africa CDC del 25 de sep, el saldo había subido a 3,779 muertes entre 7,820 casos confirmados (~48% de letalidad) en 63 zonas de salud de siete provincias. Las tendencias regionales han divergido bruscamente: en el último periodo de tres semanas, en Ituri (el epicentro) los casos cayeron 25% y las muertes 31%, mientras que en Kivu del Norte los casos subieron 56% y las muertes 19%, lo que da a Kivu del Norte la mayor razón de letalidad del país, ~60.5%. Cerca del 65% de los casos se identifica aún primero en las comunidades y no mediante la vigilancia. Un ensayo clínico de la vacuna Ervebo dirigido a 20,000 personas, que prueba la eficacia contra la cepa Bundibugyo, comenzó en Bunia el 19 de sep. Es ya el mayor y más mortífero brote de ébola registrado en la RDC, superando los 3,317 casos del brote de 2018-2020, y el segundo mayor a nivel mundial.",
+    "contestNote": "Muertes confirmadas: 3,799 en la RDC + 2 en Uganda = 3,801 en total al 23 de septiembre (ECDC, publicado el 25 de septiembre), una letalidad bruta de aproximadamente 48.2%. El saldo sigue subiendo: ya superó las 2,299 muertes del brote de Kivu de 2018-2020 en la RDC y se ha convertido en el brote de ébola más mortífero de la historia del país, y según AP va camino de superar las 11,310 muertes de la epidemia de África Occidental de 2014-16. El ministro de Salud de la RDC, Roger Samuel Kamba, sostiene que el brote alcanzó su pico a mediados de agosto, pero Marie Roseline Belizaire, de la OMS, dijo el 23 de septiembre que, aunque los casos y las muertes disminuyen en algunas provincias (Ituri -26%, Alto Uélé -15% en las tres semanas hasta el 20 de septiembre), siguen aumentando en otras (Kivu del Norte +73%). Un informe de ONU Noticias del 23 de septiembre dijo que uno de cada tres casos nuevos se identifica solo después de que el paciente ha muerto fuera de un centro de tratamiento. Los menores de cinco años siguen sufriendo un saldo desproporcionado, con una letalidad superior a 60% frente a cerca de 40% en adultos. Kenia confirmó su primera muerte por ébola el 6 de octubre de 2026 (caso importado de la RDC, cepa Bundibugyo), lo que se suma al saldo regional de muertes.",
+    "deltaDetail": {"value":207,"direction":"up","period":"since Dec 17"},
+    "deltaNote": "Muertes confirmadas en la RDC: 64 (5 de junio) → 754 (15 de julio) → 1,587 (30 de julio) → 1,850 (5 de agosto) → 2,184 (13 de agosto) → 2,325 (16 de agosto) → 2,378 (18 de agosto) → 2,516 (20 de agosto) → 2,680 (23 de agosto) → 2,744 (25 de agosto) → 2,786 (27 de agosto) → 2,911 (31 de agosto) → 3,007 (informe del 31 de agosto, publicado el 2 de septiembre) → 3,072 (informe del 2 de septiembre, publicado el 4 de septiembre) → 3,175 (informe del 5 de septiembre, publicado el 6 de septiembre) → 3,267 (informe del 7 de septiembre, publicado el 9 de septiembre) → 3,349 (informe del 9 de septiembre, publicado el 10 de septiembre; ECDC) → 3,398 (informe del 10 de septiembre, publicado el 12 de septiembre; Min. Salud RDC/AFP) → 3,475 (informe del 12 de septiembre, publicado el 13-14 de septiembre; RDC/ECDC) → 3,510 (informe del 13 de septiembre, publicado el 15 de septiembre; ECDC) → 3,605 (informe del 16 de septiembre, publicado el 18 de septiembre; ECDC) → 3,639 (informe del 17 de septiembre; Min. Salud/Min. de Comunicación RDC) → 3,699 (informe del 19 de septiembre, publicado el 21 de septiembre; ECDC) → 3,759 (informe del 21 de septiembre, publicado el 23 de septiembre; autoridades de salud de la RDC/AP) → 3,799 (informe del 23 de septiembre, publicado el 25 de septiembre; ECDC). Más de 40 trabajadores de la salud muertos y centros de tratamiento y ambulancias atacados, según la sesión informativa del secretario general de la ONU, Guterres, ante el Consejo de Seguridad el 27 de agosto; una huelga de trabajadores de la salud por salarios impagos ha afectado a Ituri.",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-24"
   }
 ]

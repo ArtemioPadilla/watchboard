@@ -190,8 +190,8 @@
   },
   {
     "id": "cxmt-q1-2026-revenue-ipo",
-    "label": "Debut de CXMT en la bolsa de Shanghái / capitalización (9 de ago. de 2026)",
-    "value": "+466% first-day surge; $8.6B raised; ~$488B market cap",
+    "label": "Salida a bolsa de CXMT en Shanghái: recaudado (27 jul 2026)",
+    "value": "$8.6B",
     "color": "green",
     "source": "CNBC / TechNode / Tom's Hardware / Bloomberg (Aug 9, 2026)",
     "contested": false,
@@ -226,15 +226,14 @@
   },
   {
     "id": "us-china-tariff-rate-apr2026",
-    "label": "Arancel de EE. UU. a importaciones chinas (tregua comercial del 12 de mayo de 2026)",
-    "value": "30% baseline / 20% electronics",
+    "label": "Arancel medio de EE. UU. a productos chinos",
+    "value": "36.5%",
     "color": "amber",
     "source": "US Trade Representative / May 12, 2026 US-China Trade Truce",
     "contested": false,
     "delta": "Down from 145% via May 12 trade truce: US applies 30% on most Chinese goods; electronics remain at 20% fentanyl tariff. China's tariff on US goods fell from 125% to 10%. Semiconductor sectoral tariffs still pending per Lutnick. China SAMR suspended antitrust probes against Nvidia, Qualcomm, Intel pending summit outcome.",
     "trend": "down",
-    "lastUpdated": "2026-05-14T15:04:31Z",
-    "static": true
+    "lastUpdated": "2026-05-14T15:04:31Z"
   },
   {
     "id": "china-us-ai-arena-gap-2026",
@@ -261,8 +260,8 @@
   },
   {
     "id": "minimax-global-ai-rank",
-    "label": "MiniMax de China: posición mundial en IA / solicitud de OPI en la bolsa continental (30 de mayo de 2026)",
-    "value": "#4 globally; $300M+ annualized revenue; mainland IPO filed",
+    "label": "Ingresos anualizados de MiniMax (mayo de 2026)",
+    "value": "$300M+",
     "color": "green",
     "source": "Bloomberg / OpenRouter data (Apr 20, 2026); Bloomberg (May 28–30, 2026)",
     "contested": false,
@@ -308,21 +307,9 @@
     "sourceUrl": "https://carnewschina.com/2026/05/18/beyond-catl-and-byd-chinas-massive-battery-fair-reveals-shift-from-ev-hype-to-manufacturing-dominance/"
   },
   {
-    "id": "china-tech-stocks-record-high",
-    "label": "Índice de referencia de acciones tecnológicas de China (6 de mayo de 2026)",
-    "value": "All-time record high",
-    "color": "green",
-    "source": "Bloomberg (May 6, 2026)",
-    "contested": false,
-    "delta": "Market pricing in domestic AI ecosystem dominance: Huawei 60% AI chip share, SMIC +20.9% revenue, DeepSeek V4 on Ascend, ByteDance $5.6B chip order. First record high since 2021 tech crackdown.",
-    "trend": "up",
-    "lastUpdated": "2026-05-06T14:38:22Z",
-    "static": true
-  },
-  {
     "id": "deepseek-valuation-first-round-may2026",
-    "label": "Valuación de DeepSeek: primera ronda de financiamiento externo (actualización del 3 de junio de 2026)",
-    "value": "~$90B (Oct round); ~$250B IPO target reported",
+    "label": "Valoración de DeepSeek (ronda de octubre de 2026)",
+    "value": "~$90B",
     "color": "green",
     "source": "Reuters via TechNode / StockAnalysis (Dec 10-11, 2026)",
     "contested": false,
@@ -334,8 +321,7 @@
       "direction": "up",
       "period": "since Jun 2026 round (US$ billions, approx.)"
     },
-    "static": true,
-    "sourceUrl": "https://technode.com/2026/12/11/deepseek-reportedly-targets-250-billion-valuation-in-ipo-planned-for-mid-2027/"
+    "static": true
   },
   {
     "id": "baidu-kunlunxin-ipo-valuation",
@@ -351,8 +337,8 @@
   },
   {
     "id": "moonshot-ai-valuation-may2026",
-    "label": "Valuación de Moonshot AI (Kimi) / lanzamiento de Kimi K3",
-    "value": "$20B valuation; Kimi K3 released Jul 16–27",
+    "label": "Valoración de Moonshot AI (Kimi)",
+    "value": "$20B",
     "color": "green",
     "source": "Bloomberg / Asanify (May 7–9, 2026); CNBC / TechCrunch (Jul 16–18, 2026)",
     "contested": false,
@@ -371,30 +357,6 @@
     "trend": "up",
     "lastUpdated": "2026-05-12T15:33:17Z",
     "sourceUrl": "https://www.caixinglobal.com/2026-05-11/china-trade-surges-past-forecasts-on-global-ai-boom-102442873.html"
-  },
-  {
-    "id": "alibaba-q1-2026-ai-operating-loss",
-    "label": "Resultado operativo de Alibaba del 1T de 2026",
-    "value": "First operating loss since 2021 crackdown",
-    "color": "amber",
-    "source": "Bloomberg / Alibaba Q1 2026 Earnings (May 13, 2026)",
-    "contested": false,
-    "delta": "Revenue missed consensus; CEO Eddie Wu pledges 'far, far' more AI spending; cloud/AI margins compressed by Huawei Cloud and ByteDance Volcano Engine competition; loss signals Chinese Big Tech prioritizing AI dominance over near-term profitability",
-    "trend": "down",
-    "lastUpdated": "2026-05-14T15:04:31Z",
-    "static": true
-  },
-  {
-    "id": "us-china-ai-safety-dialogue-may14",
-    "label": "Diálogo de seguridad de IA EE. UU.-China: cumbre del 14 de mayo de 2026",
-    "value": "Formal framework announced",
-    "color": "blue",
-    "source": "CNBC / Treasury Secretary Bessent (May 14, 2026)",
-    "contested": false,
-    "delta": "Bessent: 'We are in the lead in AI' — US-China will begin talks on AI guardrails, best practices, and governance. First institutionalized AI safety dialogue under Trump administration. Xi pledged China will 'open wider' to foreign tech business. China SAMR suspended antitrust probes against Nvidia, Qualcomm, Intel pending summit outcome.",
-    "trend": "up",
-    "lastUpdated": "2026-05-14T15:04:31Z",
-    "static": true
   },
   {
     "id": "china-genai-users-may2026",
@@ -421,21 +383,20 @@
   },
   {
     "id": "nvidia-q1-fy2027-revenue-china-concession",
-    "label": "Ingresos de Nvidia del 1T del AF2027 / situación del mercado chino (21 de mayo de 2026)",
-    "value": "$81.62B (+85% YoY); China: near-zero",
+    "label": "Ingresos de Nvidia (1.er trimestre fiscal de 2027)",
+    "value": "$81.62B",
     "color": "amber",
     "source": "Nvidia Q1 FY2027 Earnings / CNBC (May 21, 2026)",
     "contested": false,
     "delta": "CEO Jensen Huang: Nvidia 'largely conceded' China AI chip market to Huawei — 'Huawei is very, very strong.' China data center was 20%+ of total; now near-zero. Huang: export ban 'largely backfired' commercially. Huawei Ascend on track for ~$12B AI chip revenue 2026.",
     "trend": "up",
     "lastUpdated": "2026-05-21T14:42:17Z",
-    "static": true,
-    "sourceUrl": "https://www.cnbc.com/2026/05/21/nvidia-jensen-huang-china-ai-chip-market-huawei.html"
+    "static": true
   },
   {
     "id": "alibaba-zhenwu-m890-performance-claim",
-    "label": "Afirmación de desempeño del chip de IA Zhenwu M890 de Alibaba (20 de mayo de 2026)",
-    "value": "3x Nvidia H20 (claimed); 560K+ units shipped",
+    "label": "Chips de IA Zhenwu M890 de Alibaba entregados (mayo de 2026)",
+    "value": "560,000+",
     "color": "green",
     "source": "Alibaba Cloud Summit / Bloomberg / CNBC (May 20, 2026)",
     "contested": true,
@@ -443,13 +404,12 @@
     "delta": "Specs: 144GB HBM3, 800GB/s interchip bandwidth; purpose-built for agentic AI. 560K+ units shipped to 400+ customers across 20 industries. Also unveiled Qwen 3.7-Max (35-hour autonomous coding). First domestic chip to publicly claim performance above Nvidia H20 ceiling.",
     "trend": "up",
     "lastUpdated": "2026-05-21T14:42:17Z",
-    "static": true,
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-05-20/alibaba-unveils-new-ai-chip-for-training-and-inferencing"
+    "static": true
   },
   {
     "id": "china-humanoid-robot-production-share-2025",
     "label": "Cuota de China en la producción mundial de robots humanoides (2025)",
-    "value": "~90% of 13,000+ units",
+    "value": "90% of 13,000+ units",
     "color": "green",
     "source": "Bloomberg / HRTE 2026 (May 7–16, 2026)",
     "contested": false,
@@ -471,34 +431,9 @@
     "static": true
   },
   {
-    "id": "huawei-tau-scaling-law-1-4nm-target",
-    "label": "Ley de escalamiento Tau de Huawei: objetivo equivalente a 1.4 nm (2031)",
-    "value": "1.4nm-equiv. density by 2031; 381 chips mass-produced",
-    "color": "red",
-    "source": "NBC News / CNBC / CGTN (May 25, 2026 — IEEE ISCAS Shanghai)",
-    "contested": false,
-    "delta": "HiSilicon president He Tingbo announced Tau (τ) Scaling Law at IEEE ISCAS 2026 in Shanghai: LogicFolding architecture shortens signal-path wiring to reduce electron travel time rather than shrinking transistor geometry. Architectural bypass of ASML EUV chokepoint. Fall 2026 Kirin chips = first commercial LogicFolding products. 381 chips already mass-produced using Tau principles over 6 years. May 27 global analyst consensus: 'Another DeepSeek moment' — SCMP, Bloomberg, Tom's Hardware all assess it as a paradigm shift.",
-    "trend": "up",
-    "lastUpdated": "2026-05-27T15:20:10Z",
-    "sourceUrl": "https://www.nbcnews.com/world/asia/chinas-huawei-touts-chip-design-breakthrough-bid-defy-us-sanctions-rcna346783"
-  },
-  {
-    "id": "china-ai-talent-travel-restrictions-private-firms-may26-2026",
-    "label": "Restricciones de viaje a talento de IA de China: empresas privadas (26 de mayo de 2026)",
-    "value": "Required govt. approval; DeepSeek, Alibaba AI staff covered",
-    "color": "red",
-    "source": "Bloomberg / Japan Times (May 26–27, 2026)",
-    "contested": true,
-    "contestNote": "El gobierno chino no ha confirmado oficialmente el alcance; las empresas no han hecho comentarios públicos; no se han divulgado los umbrales específicos de antigüedad",
-    "delta": "China expanded overseas travel restrictions to cover senior AI researchers and engineers at private tech firms including DeepSeek and Alibaba (Bloomberg, May 26). Previously applied mainly to state employees, nuclear scientists, defense researchers. Reflects formal reclassification of commercial AI talent as a controlled national resource — occurring simultaneously with DeepSeek's $10B Big Fund-led funding round. Structural complement to financial retention: funding retains financially; travel restrictions prevent foreign recruitment.",
-    "trend": "up",
-    "lastUpdated": "2026-05-27T15:20:10Z",
-    "static": true
-  },
-  {
     "id": "deepseek-v4-pro-0813-price-increase-aug16-2026",
-    "label": "Precio de DeepSeek V4-Pro-0813: primer aumento desde la guerra de precios (vigente desde el 16 de agosto de 2026)",
-    "value": "$0.66/$1.98 per M tokens off-peak; $1.32/$3.96 peak",
+    "label": "Precio de DeepSeek V4-Pro por millón de tokens, entrada / salida (agosto de 2026)",
+    "value": "$0.66 / $1.98",
     "color": "amber",
     "source": "Reuters / The Decoder (Aug 13, 2026)",
     "contested": false,
@@ -521,94 +456,32 @@
     "sourceUrl": "https://www.scmp.com/tech/tech-trends/article/3363448/moore-threads-plans-hong-kong-listing-after-posting-147-jump-first-half-revenue"
   },
   {
-    "id": "deepseek-v4-pro-permanent-price-75pct-cut-may26-2026",
-    "label": "Precio de DeepSeek V4 Pro: recorte permanente de 75 % (26 de mayo de 2026)",
-    "value": "$0.003625/M input tokens; $0.87/M output tokens",
-    "color": "green",
-    "source": "Bloomberg / Semafor / Caixin Global (May 23–26, 2026)",
-    "contested": false,
-    "delta": "DeepSeek made permanent its 75% price cut on V4 Pro model (was a promotional discount expiring May 31). New pricing: $0.003625–$0.87/M tokens — less than 1/10th of OpenAI GPT-5.5, below Chinese rival Kimi. Semafor: V4 Pro now priced below Western AI companies' estimated compute cost for equivalent capability. Deepens global AI price war as DeepSeek finalizes ~$50B funding round. Alibaba Qwen and Baidu ERNIE APIs continue forced price matching.",
-    "trend": "down",
-    "lastUpdated": "2026-05-27T15:20:10Z",
-    "static": true,
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-05-23/deepseek-to-make-permanent-75-discount-on-flagship-ai-model"
-  },
-  {
-    "id": "qualcomm-bytedance-asic-chip-deal-may26-2026",
-    "label": "Acuerdo de suministro de chips ASIC Qualcomm-ByteDance (26 de mayo de 2026)",
-    "value": "Custom ASIC supply for AI data centers; QCOM +6.8% all-time high",
-    "color": "blue",
-    "source": "Bloomberg (May 26, 2026)",
-    "contested": false,
-    "delta": "Qualcomm agreed to manufacture ByteDance-designed custom ASICs for AI data center workloads — ByteDance's first major external chip supplier for AI infrastructure. Falls within export control thresholds. Qualcomm shares +6.8% to all-time high. Separate from ByteDance's $5.6B Huawei Ascend order for frontier AI training/inference — Qualcomm covers lower-power-per-token inference serving tier. First US company to secure a major AI chip contract with the world's highest-token-volume AI platform since H20 restrictions (April 2025).",
-    "trend": "up",
-    "lastUpdated": "2026-05-27T15:20:10Z",
-    "static": true
-  },
-  {
-    "id": "china-yuan-ai-export-sixth-quarterly-gain-may28-2026",
-    "label": "Yuan onshore de China: sexto trimestre consecutivo de alza (mayo de 2026)",
-    "value": "6th consecutive quarterly gain vs. USD",
-    "color": "green",
-    "source": "Bloomberg (May 28, 2026)",
-    "contested": false,
-    "delta": "AI export boom making Beijing 'less afraid of stronger yuan' (Bloomberg); streak last seen 2013; AI-linked exports ~50% of export growth acceleration (Goldman Sachs/Nomura); China earns $500M/hour from AI-supercharged exports. Structurally: stronger yuan reduces import cost for critical materials + AI revenue reduces rare-earth leverage risk",
-    "trend": "up",
-    "lastUpdated": "2026-05-29T15:32:00Z"
-  },
-  {
     "id": "china-ai-datacenter-capacity-2030",
     "label": "Capacidad de centros de datos de China: meta para 2030",
-    "value": "~60 GW by 2030 (32 GW installed + 28 GW new)",
+    "value": "~60 GW",
     "color": "red",
     "source": "Al Jazeera investigative analysis (May 28, 2026)",
     "contested": false,
     "delta": "China generates 2x US annual electricity; data center rack count +30%/yr 2016-2023; energy cost $0.03-0.06/kWh vs US $0.08-0.15/kWh — structural AI compute cost advantage. 15th FYP targets clean energy integration for AI data centers; multiple provinces offer preferential electricity pricing for AI companies",
     "trend": "up",
-    "lastUpdated": "2026-05-29T15:32:00Z",
-    "sourceUrl": "https://www.aljazeera.com/economy/2026/5/28/chinas-secret-weapon-in-ai-race-with-us-lots-of-cheap-energy"
+    "lastUpdated": "2026-05-29T15:32:00Z"
   },
   {
     "id": "smic-smnc-acquisition-6b-may23-2026",
-    "label": "SMIC adquiere SMNC: acuerdo de 6 mil millones de dólares que consolida la capacidad de fundición de China",
-    "value": "$5.97B (40.6B yuan); largest STAR Market tech deal",
+    "label": "Compra de SMNC por SMIC (mayo de 2026)",
+    "value": "$5.97B",
     "color": "blue",
     "source": "SCMP / China Money Network (May 22–23, 2026)",
     "contested": false,
     "delta": "CSRC granted final approval May 22–23 for SMIC to acquire remaining 49% stake in Semiconductor Manufacturing North China (SMNC) via 547.2M A-shares. Largest STAR Market technology deal to date. Consolidates ~900K wafers/month of mature-node capacity (28–40nm) under single state-aligned umbrella. SMNC Beijing fabs serve automotive, IoT, industrial chip segments. Q2 2026 guidance $2.86–2.91B (+14–16% QoQ) driven by AI orders. Directly supports MIIT 70% domestic wafer / 50% domestic equipment localization mandates.",
     "trend": "up",
     "lastUpdated": "2026-05-27T15:20:10Z",
-    "sourceUrl": "https://www.scmp.com/tech/article/3354471/chinas-smic-clears-final-hurdle-us6-billion-takeover-smnc"
-  },
-  {
-    "id": "china-outbound-investment-rules-jun01-2026",
-    "label": "Regulación china de inversión en el exterior (Consejo de Estado, 1 de julio de 2026)",
-    "value": "34-article framework; covers tech, data, personnel transfers",
-    "color": "red",
-    "source": "Bloomberg / SCMP / Nikkei Asia (June 1, 2026)",
-    "contested": false,
-    "delta": "Effective July 1, 2026. Requires approval for overseas technology, data, and personnel transfers under export controls. Extends to HK, Macau, Taiwan. Triggered by Meta/Manus AI veto (Apr 2026) and Nexperia dispute. Beijing gains retaliatory powers vs. foreign entities that discriminate against Chinese investors. Completes three-vector domestic containment: capital in (blocked), talent out (travel restrictions), technology out (outbound review).",
-    "trend": "up",
-    "lastUpdated": "2026-06-01T15:23:44Z",
-    "static": true,
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-06-01/china-tightens-outbound-investment-rules-with-eye-on-security"
-  },
-  {
-    "id": "china-trade-secret-ai-data-jun02-2026",
-    "label": "Ley china de secretos comerciales de IA/datos (2 de junio de 2026)",
-    "value": "Algorithms, datasets, models: legally protected trade secrets",
-    "color": "red",
-    "source": "Bloomberg (June 2, 2026)",
-    "contested": false,
-    "delta": "New 'Regulations on Trade Secret Protection' (effective June 2) are the first Chinese law to formally classify AI training data, model weights, and algorithms as protectable IP — providing civil and criminal enforcement tools against data exfiltration. Operationalizes the June 1 outbound investment regime and May 26 talent travel restrictions into a domestic IP enforcement layer. Covers DeepSeek model architectures, Huawei Ascend chip designs, SMIC process technology, and CATL battery IP.",
-    "trend": "up",
-    "lastUpdated": "2026-06-02T14:55:00Z",
     "static": true
   },
   {
     "id": "china-63-sector-counter-sanctions-framework",
-    "label": "Marco chino de contrasanciones en 63 sectores (2 de junio de 2026)",
-    "value": "63 tech sectors; rare earths, solar, batteries, drones, AI in scope",
+    "label": "Sectores en el marco de contrasanciones de China",
+    "value": "63",
     "color": "red",
     "source": "SCMP / Chinese Research Team (June 2, 2026)",
     "contested": true,
@@ -616,8 +489,7 @@
     "delta": "Published June 2 alongside China's AI/data trade secret regulations. Identifies sectors where China holds >50% global market share enabling effective export restrictions vs. US/allies. Key sectors: rare earth processing (~80%), solar panels (~90%), battery cells (~50%), drone components (~70%), and AI model architectures. Mirrors US Entity List architecture — creates deterrence leverage and a blueprint for escalation response. China has already enacted controls on gallium/germanium (2023) and rare earths (2025).",
     "trend": "up",
     "lastUpdated": "2026-06-02T14:55:00Z",
-    "static": true,
-    "sourceUrl": "https://www.scmp.com/news/china/science/article/3355495/china-team-drafts-comprehensive-sanctions-list-targeting-us-allies-63-tech-sectors"
+    "static": true
   },
   {
     "id": "tencent-wechat-ai-agent-market-cap-surge-jun04-2026",
@@ -634,52 +506,26 @@
   },
   {
     "id": "zhongji-innolight-csi300-weighting-jun05-2026",
-    "label": "Zhongji Innolight: mayor componente chino del CSI 300 (5 de junio de 2026)",
-    "value": "5.3% CSI 300 weighting (#1 in China)",
+    "label": "Peso de Zhongji Innolight en el CSI 300 (5 jun 2026)",
+    "value": "5.3%",
     "color": "green",
     "source": "SCMP / Bloomberg (June 4–5, 2026)",
     "contested": false,
     "delta": "Overtook CATL (4.1%) as largest CSI 300 constituent. Shares up 5x in 2025, 2x more in 2026. Q1 2026 net profit +262% YoY. AI data center optical transceiver supplier to Google (22%), Amazon (11%), Meta (6.4%), Huawei (5%), Alibaba (1.9%). Trans-Pacific neutral in US-China chip war — optical interconnects not subject to export controls. Index shift signals China equity markets repricing from EV era to AI infrastructure era benchmark stock.",
     "trend": "up",
     "lastUpdated": "2026-06-05T15:30:00Z",
-    "static": true,
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-06-04/ai-boom-propels-china-optical-maker-to-top-weighting-on-csi-300"
+    "static": true
   },
   {
     "id": "china-rare-earth-retaliation-jun22-2026",
-    "label": "Controles de exportación de China a empresas estadounidenses de tierras raras/defensa (22 de junio de 2026)",
-    "value": "10 US entities added, incl. MP Materials, USA Rare Earth",
+    "label": "Empresas de EE. UU. añadidas a los controles de exportación de China (22 jun 2026)",
+    "value": "10",
     "color": "amber",
     "source": "Al Jazeera / Washington Post (June 22, 2026)",
     "contested": false,
     "delta": "MOFCOM barred dual-use exports to MP Materials, USA Rare Earth, and 8 defense-linked firms in retaliation for the Pentagon's expanded ~80-firm 'Chinese military-industrial entity' list. Entity-specific, not a blanket rare-earth ban; China's broader Oct 2025 rare-earth control suspension (from the Xi-Trump summit) remains in effect until Nov 2026. China separately widened controls to 14 EU firms in July.",
     "trend": "up",
     "lastUpdated": "2026-06-22T15:00:00Z",
-    "static": true,
-    "sourceUrl": "https://www.aljazeera.com/news/2026/6/22/china-adds-10-us-firms-including-rare-earth-miner-to-export-control-list"
-  },
-  {
-    "id": "deepseek-v4-flash-official-jul31-2026",
-    "label": "Lanzamiento oficial de DeepSeek V4-Flash (31 de julio de 2026)",
-    "value": "Enhanced agent capabilities; lower API cost",
-    "color": "green",
-    "source": "Caixin Global / Axios (Jul 31–Aug 1, 2026)",
-    "contested": false,
-    "delta": "DeepSeek shipped the official V4-Flash model July 31 — improved autonomous agent capabilities and further API cost cuts via post-training refinement, without a companion V4-Pro release. Lands two weeks after Moonshot's Kimi K3, intensifying China's low-cost frontier-model race (Bloomberg: 'DeepSeek's new bargain model accelerates AI's race to zero').",
-    "trend": "up",
-    "lastUpdated": "2026-07-31T15:00:00Z",
-    "static": true
-  },
-  {
-    "id": "us-bis-chip-export-global-scope-jun01-2026",
-    "label": "Prohibición de exportación de chips de IA del BIS de EE. UU.: aclaración de alcance global (1 de junio de 2026)",
-    "value": "Applies to all Chinese-parented firms globally, not only mainland China",
-    "color": "amber",
-    "source": "Al Jazeera / US BIS (June 1, 2026)",
-    "contested": false,
-    "delta": "BIS clarified June 1 that chip export restrictions apply to all businesses with Chinese parent companies regardless of physical subsidiary location — closing loophole exploited after Trump reversed Biden AI Diffusion Framework. Blackwell GPUs remain fully banned. H200 allowance (Trump-Xi summit, May 2026) maintained for licensed entities only. Jurisdictional reach extended globally; mirrors China's same-day outbound investment regulation in creating synchronized bilateral tech flow tightening.",
-    "trend": "up",
-    "lastUpdated": "2026-06-01T15:23:44Z",
     "static": true
   },
   {
@@ -697,8 +543,8 @@
   },
   {
     "id": "alibaba-q1-fy2027-earnings-aug2026",
-    "label": "Resultados de Alibaba del 1T del AF2027 (20 de agosto de 2026)",
-    "value": "Revenue +9% YoY to $39.64B; net income -75% to $1.55B",
+    "label": "Ingresos de Alibaba (1.er trimestre fiscal de 2027)",
+    "value": "$39.64B",
     "color": "amber",
     "source": "Bloomberg / CNBC / Yahoo Finance (Aug 20, 2026)",
     "contested": false,
@@ -709,8 +555,8 @@
   },
   {
     "id": "huawei-h1-2026-results-aug31-2026",
-    "label": "Resultados de Huawei del 1S de 2026 (31 de agosto de 2026)",
-    "value": "$65.7B revenue (+9.6%); $3.54B profit (-36%)",
+    "label": "Ingresos de Huawei (1.er semestre de 2026)",
+    "value": "$65.7B",
     "color": "amber",
     "source": "Bloomberg",
     "contested": false,
@@ -763,8 +609,8 @@
   },
   {
     "id": "enflame-ipo-valuation-sep2-2026",
-    "label": "OPI de Enflame Technology (respaldada por Tencent) en el mercado STAR de Shanghái",
-    "value": "397 yuan/share close; ~$25.5B market cap (Sep 11 debut)",
+    "label": "Valor en bolsa de Enflame Technology (debut del 11 sep 2026)",
+    "value": "~$25.5B",
     "color": "green",
     "source": "Bloomberg / Business Insider (Sep 11, 2026)",
     "contested": false,
@@ -775,25 +621,13 @@
       "period": "since Sep 2, 2026 IPO pricing"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-11T18:00:00Z"
-  },
-  {
-    "id": "huawei-ascend-960-superpod-roadmap-sep17-2026",
-    "label": "Chip de IA Huawei Ascend 960: hoja de ruta acelerada (Huawei Connect, 17 de sep. de 2026)",
-    "value": "Ascend 960DT: Q1 2027 (3 quarters early)",
-    "color": "red",
-    "source": "TechCrunch / Huawei Connect 2026 keynote (Sep 17, 2026)",
-    "contested": false,
-    "delta": "Atlas 960 SuperPoD unveiled: 4,096 NPU cards, 8 EFLOPS FP8, 1PB HBM via Near-Packaged Optics (vs. 15,488-chip config previously floated); Ascend 960PR (inference) also pulled forward to Q3 2027; Ascend 970 (2028) and 980 (2029) previewed on one-generation-per-year cadence",
-    "trend": "up",
-    "lastUpdated": "2026-09-17T18:00:00Z",
-    "static": true,
-    "sourceUrl": "https://techcrunch.com/2026/09/17/huawei-plans-q1-2027-launch-of-new-ai-chip-as-it-takes-on-nvidia/"
+    "lastUpdated": "2026-09-11T18:00:00Z",
+    "static": true
   },
   {
     "id": "china-ai-chip-hbm-price-hike-sep10-2026",
-    "label": "Precios de aceleradores de IA chinos: alza por escasez de HBM",
-    "value": "Huawei Ascend 950DT >250,000 yuan (~$37,255)",
+    "label": "Precio del Huawei Ascend 950DT (septiembre de 2026)",
+    "value": ">250,000 yuan (~$37,255)",
     "color": "amber",
     "source": "Reuters (Sep 10, 2026)",
     "contested": false,

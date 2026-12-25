@@ -2,7 +2,7 @@
   {
     "id": "mexico-gdp",
     "label": "PIB (nominal, 2024)",
-    "value": "$1.85 trillion USD",
+    "value": "$1.85 trillion",
     "change": "+$0.4T vs 2022 (peso strength + nearshoring boom)",
     "direction": "up",
     "sparkData": [1.22, 1.27, 1.07, 1.27, 1.32, 1.43, 1.85],
@@ -13,7 +13,7 @@
   {
     "id": "mexico-remittances",
     "label": "Remesas desde EE. UU. (1.er semestre 2026)",
-    "value": "$30.76 billion USD",
+    "value": "$30.76 billion",
     "change": "+3.1% vs. 1H 2025 ($29.84B), rebounding from 2025's decline",
     "direction": "up",
     "sparkData": [36.6, 38.5, 40.6, 51.6, 58.5, 63.0, 64.7, 30.76],
@@ -24,7 +24,7 @@
   {
     "id": "mexico-us-trade",
     "label": "Comercio México-EE. UU. (2024)",
-    "value": "$839.9 billion USD",
+    "value": "$839.9 billion",
     "change": "+30% vs pre-USMCA (2020); Mexico is #1 US trading partner",
     "direction": "up",
     "sparkData": [611, 643, 524, 718, 779, 796, 840],
@@ -44,17 +44,6 @@
     "lastUpdated": "2026-04-24T12:00:00.000Z"
   },
   {
-    "id": "mexico-inflation",
-    "label": "Inflación (ago 2026)",
-    "value": "3.26%",
-    "change": "Up from 3.12% in Jul 2026, ending a four-month streak of declines; core inflation eased to 3.88%",
-    "direction": "up",
-    "sparkData": [4.9, 2.8, 3.1, 7.4, 8.7, 5.1, 3.69, 3.12, 3.26],
-    "color": "amber",
-    "source": "Banxico / INEGI — Aug 2026",
-    "lastUpdated": "2026-09-22T00:00:00.000Z"
-  },
-  {
     "id": "pemex-oil-production",
     "label": "Producción petrolera de Pemex (2024)",
     "value": "1.48 million b/d",
@@ -68,7 +57,7 @@
   {
     "id": "mexico-tourism",
     "label": "Ingresos por turismo internacional (2024)",
-    "value": "$33.0 billion USD",
+    "value": "$33.0 billion",
     "change": "+34% vs 2022; record recovery post-COVID; #8 globally by arrivals",
     "direction": "up",
     "sparkData": [22.5, 24.6, 8.7, 19.5, 24.3, 29.0, 33.0],
@@ -79,7 +68,7 @@
   {
     "id": "mexico-fdi",
     "label": "Inversión extranjera directa (2024)",
-    "value": "$36.9 billion USD",
+    "value": "$36.9 billion",
     "change": "Nearshoring boom: record manufacturing FDI from US+Asia amid China+1 trend",
     "direction": "up",
     "sparkData": [36.8, 32.9, 28.7, 31.6, 35.3, 36.2, 36.9],
@@ -99,28 +88,6 @@
     "lastUpdated": "2026-04-24T12:00:00.000Z"
   },
   {
-    "id": "peso-exchange-rate",
-    "label": "Tipo de cambio peso / USD (ago 2026)",
-    "value": "17.44 MXN/USD",
-    "change": "Steady since May; peso benefits from wide rate differential (Banxico 6.5% vs Fed 3.5–3.75%)",
-    "direction": "down",
-    "sparkData": [19.3, 21.5, 20.3, 19.4, 18.5, 17.8, 17.31, 17.44],
-    "color": "green",
-    "source": "Banxico / Bloomberg — Aug 2026",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
-  },
-  {
-    "id": "mexico-banxico-rate",
-    "label": "Tasa de referencia de Banxico (ago 2026)",
-    "value": "6.5%",
-    "change": "Held steady Aug 7 board vote; easing cycle paused despite inflation hitting a 6-year low",
-    "direction": "down",
-    "sparkData": [4.0, 6.5, 9.0, 11.0, 11.25, 9.0, 6.5, 6.5],
-    "color": "green",
-    "source": "Banxico — Aug 7, 2026",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
-  },
-  {
     "id": "mexico-external-debt",
     "label": "Deuda externa (% del PIB, 2024)",
     "value": "32.0% of GDP",
@@ -133,13 +100,14 @@
   },
   {
     "id": "mexico-gdp-growth",
-    "label": "Crecimiento del PIB (2T 2026)",
-    "value": "2.1%",
-    "change": "Strongest quarterly rebound since late 2020, boosted by World Cup-related spending, after Q1 2026's contraction",
+    "label": "Crecimiento trimestral del PIB",
+    "value": "+0.9%",
+    "change": "Q3 2026; +3.3% on a year earlier, +1.4% in the second quarter",
     "direction": "up",
     "sparkData": [4.8, 3.1, 1.7, 0.6, 0.4, -0.1, -0.5, 2.1],
     "color": "green",
-    "source": "INEGI — Jul 30, 2026",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "source": "INEGI (Expansión, Nov 23, 2026)",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://expansion.mx/economia/2026/11/23/pib-de-mexico-crece-0-9-tercer-trimestre-pierde-ritmo-inegi"
   }
 ]

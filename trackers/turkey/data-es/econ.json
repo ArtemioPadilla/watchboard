@@ -1,27 +1,5 @@
 [
   {
-    "id": "gdp-nominal-usd",
-    "label": "PIB (nominal, USD)",
-    "value": "$1.64 trillion (2026)",
-    "change": "+3.4% IMF real growth forecast 2026; 17th largest economy globally",
-    "direction": "up",
-    "sparkData": [
-      780,
-      850,
-      906,
-      1050,
-      959,
-      820,
-      780,
-      900,
-      1120,
-      1640
-    ],
-    "color": "#27ae60",
-    "source": "IMF World Economic Outlook 2026 / Worldometer",
-    "lastUpdated": "2026-05-09T00:00:00.000Z"
-  },
-  {
     "id": "inflation-cpi",
     "label": "Inflación anual (IPC)",
     "value": "31.51% (Aug 2026)",
@@ -72,11 +50,7 @@
     ],
     "color": "#e74c3c",
     "source": "Turkish Central Bank (TCMB) / Trading Economics Sep 17 2026",
-    "deltaDetail": {
-      "value": 0.19,
-      "direction": "down",
-      "period": "since Sep 9"
-    },
+    "deltaDetail": {"value":-0.19,"direction":"down","period":"since Sep 9"},
     "lastUpdated": "2026-09-17T18:19:00.000Z"
   },
   {
@@ -213,8 +187,8 @@
   },
   {
     "id": "current-account-deficit",
-    "label": "Cuenta corriente",
-    "value": "-$11.2 billion trade deficit (Mar 2026 monthly)",
+    "label": "Balanza comercial (marzo de 2026)",
+    "value": "-$11.2 billion",
     "change": "Exports -6.4%, imports +8.2% in March 2026; annual deficit widening",
     "direction": "down",
     "sparkData": [

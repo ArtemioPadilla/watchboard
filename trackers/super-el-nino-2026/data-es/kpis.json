@@ -18,7 +18,7 @@
   },
   {
     "id": "very-strong-el-nino-probability",
-    "label": "Probabilidad de un El Niño \"súper\" muy fuerte (pico oct–dic 2026)",
+    "label": "Probabilidad de un El Niño muy fuerte (oct–dic 2026)",
     "value": "98%",
     "color": "red",
     "source": "NOAA Climate Prediction Center (Sep 10, 2026)",
@@ -43,24 +43,12 @@
     "delta": "Down from prior month's estimate",
     "deltaNote": "La discusión del CPC del 10 de dic sitúa la probabilidad de un evento histórico (RONI de nov-ene de +2.5 °C o más) en cerca de 1 de cada 4, una disminución frente al mes pasado; aún se espera que el evento muy fuerte alcance su pico este invierno. Estimación anterior: 83% el 8 de oct.",
     "deltaDetail": {
-      "value": 58,
+      "value": -58,
       "direction": "down",
       "period": "since Oct 8"
     },
     "trend": "down",
     "lastUpdated": "2026-12-23"
-  },
-  {
-    "id": "uk-metoffice-el-nino-superlative",
-    "label": "Evaluación del Met Office del Reino Unido",
-    "value": "Strongest El Niño in 'Living Memory'",
-    "color": "red",
-    "source": "UK Met Office, via Al Jazeera (Aug 21, 2026)",
-    "contested": false,
-    "delta": "SST already >2°C above normal; forecast to exceed +3°C later in 2026",
-    "deltaNote": "Adam Scaife, del Met Office: \"Nunca he visto una señal de El Niño tan intensa en nuestros pronósticos\".",
-    "trend": "up",
-    "lastUpdated": "2026-08-23T14:00:00.000Z"
   },
   {
     "id": "peru-anchovy-catch-decline",
@@ -69,7 +57,8 @@
     "color": "red",
     "source": "Tridge Insights / Peru PRODUCE",
     "contested": false,
-    "lastUpdated": "2026-08-19T14:43:33.000Z"
+    "lastUpdated": "2026-08-19T14:43:33.000Z",
+    "static": true
   },
   {
     "id": "india-monsoon-deficit",
@@ -78,7 +67,8 @@
     "color": "amber",
     "source": "Down To Earth / IMD",
     "contested": false,
-    "lastUpdated": "2026-08-17T00:00:00.000Z"
+    "lastUpdated": "2026-08-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "global-insured-cat-losses-h1",
@@ -110,19 +100,14 @@
   {
     "id": "cocoa-price-kpi",
     "label": "Precio del cacao",
-    "value": "$6,290/tonne",
+    "value": "$5,697/tonne",
     "color": "red",
-    "source": "Investing.com / ICE Futures (Sep 11, 2026)",
+    "source": "Trading Economics (Dec 24, 2026)",
     "contested": false,
-    "delta": "+1.9% vs $6,175 on Sep 7",
-    "deltaNote": "Volvió a subir pese al aumento de las llegadas a puertos de Costa de Marfil (2.14 M de toneladas embarcadas hasta el 30 de ago, +19% interanual), mientras el mercado sigue sopesando los volúmenes récord de embarques frente al oscurecimiento del pronóstico de producción 2026/27 de Ghana.",
-    "deltaDetail": {
-      "value": 115,
-      "direction": "up",
-      "period": "since Sep 7"
-    },
+    "delta": "+4.9% in a month, -4.8% in a year",
     "trend": "up",
-    "lastUpdated": "2026-09-11T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://tradingeconomics.com/commodity/cocoa"
   },
   {
     "id": "wmo-el-nino-persistence-probability",
@@ -176,8 +161,8 @@
   },
   {
     "id": "serian-api-trend",
-    "label": "API de Serian, Sarawak (epicentro de la emergencia)",
-    "value": "245 (Very Unhealthy), 2pm Sep 7 — Emergency Lifted",
+    "label": "Índice de contaminación del aire en Serian, Sarawak (7 sep 2026)",
+    "value": "245",
     "color": "amber",
     "source": "Sarawak Tribune / Reuters (Sep 7, 2026)",
     "contested": false,
@@ -185,7 +170,7 @@
     "deltaNote": "El rey de Malasia levantó el estado de emergencia de Serian el 7 de sep después de que las lecturas de la mañana del lunes bajaran a 222, por debajo del umbral peligroso de 300 — pero el API volvió a subir a 245 a las 2 p. m. y Serian/Samarahan siguieron en la banda de \"muy insalubre\". 647 escuelas de Sarawak permanecieron cerradas hasta el 11 de sep.",
     "trend": "down",
     "lastUpdated": "2026-09-07T15:00:00.000Z",
-    "sourceUrl": "https://www.sarawaktribune.com/serian-api-at-245-downward-trend-continues/"
+    "static": true
   },
   {
     "id": "wmo-son2026-nino34-forecast",
@@ -201,7 +186,7 @@
   },
   {
     "id": "central-america-food-insecurity",
-    "label": "Población de América Latina con inseguridad alimentaria por El Niño",
+    "label": "Latinoamericanos con inseguridad alimentaria por El Niño",
     "value": "16 million",
     "color": "red",
     "source": "World Food Programme, via Tico Times (Sep 7, 2026)",

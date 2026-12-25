@@ -2,7 +2,7 @@
   {
     "id": "gaza-total-deaths",
     "label": "Muertos en Gaza desde el 7 de octubre",
-    "value": "74,947+ documented",
+    "value": "74,947",
     "color": "red",
     "source": "Gaza Ministry of Health via Al Jazeera, Dec 22, 2026 (figures as of Dec 21) / UN OCHA",
     "contested": true,
@@ -26,12 +26,13 @@
     "contestNote": "Cifra confirmada por el ejército israelí; Hamas no ha cuestionado la magnitud general de las bajas.",
     "delta": "Deadliest day for Jews since the Holocaust",
     "trend": "stable",
-    "lastUpdated": "2026-03-27T06:00:00.000Z"
+    "lastUpdated": "2026-03-27T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "hostages-remaining",
     "label": "Rehenes que siguen en Gaza",
-    "value": "0 alive (all accounted for)",
+    "value": "0",
     "color": "amber",
     "source": "Israeli PM Office / Hostages Families Forum / UN Security Council",
     "contested": false,
@@ -43,7 +44,7 @@
   {
     "id": "displaced-gazans",
     "label": "Desplazados en Gaza",
-    "value": "~1.4 million in tents/shelters (65%)",
+    "value": "1.6M",
     "color": "amber",
     "source": "UN OCHA humanitarian situation report, Dec 17, 2026 (Shelter Cluster data) / UNRWA",
     "contested": false,
@@ -67,30 +68,26 @@
   },
   {
     "id": "idf-soldiers-killed-gaza",
-    "label": "Soldados israelíes muertos (guerra de Gaza)",
-    "value": "~852",
+    "label": "Soldados israelíes muertos desde el 7 de octubre de 2023",
+    "value": "973",
     "color": "red",
-    "source": "IDF spokesperson",
+    "source": "IDF names listed by the Jewish Virtual Library (to Oct 27, 2026)",
     "contested": false,
-    "delta": "Sep 25, 2026: two reservists, Master Sgt. (res.) Nadav Kali and Master Sgt. (res.) Ofek Moalem, killed when a recovered FPV drone exploded at their post near Beit Hanoun",
-    "deltaDetail": {
-      "value": 2,
-      "direction": "up",
-      "period": "since Mar 2026"
-    },
     "trend": "up",
-    "lastUpdated": "2026-09-25T18:50:05.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://jewishvirtuallibrary.org/politics-wing/peace-process/conflict-and-violence-humanitarian-issues-and-casualties/idf-casualties-fighting-hamas-and-hezbollah-after-10-7-massacre"
   },
   {
     "id": "years-of-conflict",
-    "label": "Años de conflicto",
-    "value": "78 years",
+    "label": "Años desde la Nakba (1948)",
+    "value": "78",
     "color": "blue",
     "source": "Historical record (1948–2026)",
     "contested": false,
     "delta": "78th Nakba Day May 15, 2026 — UN observance; commemorating displacement of 700,000–750,000 Palestinians in 1948",
     "trend": "stable",
-    "lastUpdated": "2026-05-15T15:16:13.000Z"
+    "lastUpdated": "2026-05-15T15:16:13.000Z",
+    "dayCounter": {"from":"1948-05-15","mode":"yearsSince"}
   },
   {
     "id": "un-resolutions",
@@ -117,7 +114,7 @@
   {
     "id": "icc-warrants-active",
     "label": "Órdenes de arresto activas de la CPI",
-    "value": "2 confirmed + 5 new reported (incl. apartheid)",
+    "value": "2",
     "color": "amber",
     "source": "ICC Pre-Trial Chamber I (Nov 2024) / Times of Israel / Jerusalem Post / Al Jazeera / UN CEIRPP (May–Jun 2026)",
     "contested": true,
@@ -129,18 +126,10 @@
   {
     "id": "west-bank-palestinians-killed",
     "label": "Palestinos muertos en Cisjordania (desde el 7 de oct de 2023)",
-    "value": "1,156+ (95+ in 2026 alone)",
+    "value": "1,159+",
     "color": "red",
-    "source": "Palestinian Authority / UN OHCHR / B'Tselem / Save the Children / UNSCO",
+    "source": "Palestinian Authority / B'Tselem / UN OHCHR / WAFA / Save the Children / UNSCO",
     "contested": true,
-    "contestNote": "10 sep 2026: fuerzas israelíes detuvieron a más de 100 palestinos en Cisjordania en una semana -- entre ellos 15 en una redada de seis horas antes del amanecer en Burqa (noroeste de Nablus) y más de 20 en el campo de refugiados de Arroub --, con lo que el total de detenidos en Cisjordania desde octubre de 2023 supera los 25,000, según WAFA y la Sociedad de Presos Palestinos. 7 sep 2026: Omar al-Tubasi, de 20 años, murió baleado durante una incursión de colonos en la aldea de Hajja, en el norte de Cisjordania, después de que tropas israelíes atraparan a los residentes que se enfrentaban a ellos entre soldados y colonos que abrieron fuego (3 heridos más); por separado, cerca de Qusra, un palestino que apuñaló e hirió de gravedad a un colono israelí de 20 años fue abatido por un comandante militar. 4 sep 2026: la OHCHR publicó un informe sobre la Operación Muro de Hierro de Israel de enero–febrero de 2025 en los campos de refugiados de Jenin, Nur Shams y Tulkarem, que encontró 102 muertos (más de 21 niños) y más de 33,000 desplazados, con el 52%, 48% y 36% de las estructuras destruidas o dañadas, respectivamente; el Alto Comisionado de la ONU, Volker Türk, dijo que la conducción de la operación \"sugiere que su objetivo era expulsar a tantos palestinos como fuera posible\", y el informe señaló que la campaña \"parece constituir un castigo colectivo y suscita preocupación por limpieza étnica\". 2 sep: dos adolescentes (de 16 y 19 años) murieron baleados por fuerzas israelíes durante una incursión conjunta de colonos y ejército en al-Mughayyir, cerca de Ramala, tres días después de que en la misma aldea hubiera cuatro heridos en una incursión similar; por separado, fuerzas israelíes detuvieron a 12 palestinos en redadas nocturnas en el campo de refugiados de Balata, el casco antiguo de Nablus, al-Rashaydeh y Aqaba, mientras colonos quemaban dos vehículos en Beita; además, fuerzas israelíes lanzaron gas lacrimógeno contra fieles dentro de una mezquita en Madama y colonos intentaron incendiar una mezquita en Bazariya, parte de un patrón que, según el Ministerio palestino de Asuntos Religiosos, ha supuesto 13 mezquitas \"violadas\" solo en 2026. 31 ago: cerca de Ramala, soldados israelíes que custodiaban una operación de colonos dispararon e hirieron a cuatro palestinos, entre ellos dos menores; los colonos golpearon por separado a una mujer y a un niño en Burqa; la policía israelí solicitó órdenes de arresto contra colonos implicados en la toma de una casa en Qusra el 29 de ago. 30 ago: colonos atacaron al-Mughayyir y las tropas israelíes que los acompañaban dispararon munición real, hiriendo a cuatro jóvenes; colonos enmascarados atacaron a un equipo de NBC News y a la residente Aida Ahmed Abdullah en Jalud el 29 de ago, lo que llevó a Netanyahu a romper su silencio y condenar los \"actos criminales de violencia\" en Qusra y Jalud. 29 ago: decenas de colonos enmascarados sitiaron viviendas en Qusra, al sur de Nablus, atrapando a más de 4 residentes mientras prendían fuego a terrenos cercanos — la cuarta semana de un asedio iniciado el 9 de ago en la zona de Ras al-Ain de la aldea. 28 ago: un ataque israelí con dron mató a 3 en Jenin (el primer ataque israelí en Cisjordania desde febrero de 2025); el ministro de Defensa, Katz, declaró el campo de refugiados de Jenin, ya vacío, ocupado \"permanentemente\" por el ejército israelí. 27 ago: los sens. Van Hollen, Kaine y Sanders presentaron una resolución privilegiada bajo la Sección 502B que exige al Departamento de Estado un informe sobre 9 estadounidenses muertos en Cisjordania, aparte de la carta colectiva del 26 de ago; además, el gobierno israelí dijo al Tribunal Supremo que seguirá impidiendo el regreso de 33,000 palestinos desplazados a los campos de refugiados de Jenin, Tulkarem y Nur al-Shams, vaciados durante la Operación Muro de Hierro. 25 ago: colonos enmascarados rociaron con gas pimienta y golpearon a activistas de Rabinos por los Derechos Humanos de Israel y agredieron a un periodista de AFP cerca de la aldea de Jannatah, al sur de Belén, con soldados israelíes presentes que no hicieron arrestos; por separado, fuerzas israelíes allanaron y se apoderaron del centro de formación profesional de la UNRWA en Qalandiya, en Kafr Aqab, Jerusalén Este, expulsando al personal, y el diputado de extrema derecha Zvi Sukkot destrozó con un mazo un memorial palestino en la aldea de Madama durante un recorrido escoltado por el ejército, que según este abusó de él. 26 ago: 45 senadores demócratas de EE. UU. escribieron a Netanyahu exigiéndole frenar el \"aumento significativo\" de la violencia de colonos y los arrestos masivos, mientras Netanyahu prometía por separado seguir ampliando los asentamientos en Cisjordania. 23 ago: fuerzas israelíes mataron a tiros a Islam Ajjouri, de 14 años, durante una redada en el campo de refugiados de Askar, cerca de Nablus; por separado, un palestino de 16 años apuñaló e hirió a un soldado israelí cerca de al-Auja, en el valle del Jordán, lo que desató una cacería y su arresto. 21 ago: colonos mataron a tiros a Karim Shalaldeh, de 17 años, cerca de Sa'ir (Hebrón) tras un incidente de lanzamiento de piedras; por separado, el ejército israelí mató a Fathi Khazem, coronel retirado de la ANP de 58 años, durante una redada en su casa en Jenin, alegando un ataque con cuchillo. 20 ago: colonos volcaron un vehículo palestino cerca de al-Mughayyir e hirieron a 5-6 personas; HRW documentó 107 comunidades (~5,900 personas) desplazadas por ataques de colonos desde enero de 2023. 11 ago: el subcoordinador especial adjunto de la ONU, Ramiz Alakbarov, dijo al Consejo de Seguridad que Cisjordania está en un \"punto de quiebre\" en medio de una \"anexión de facto\" — más de 1,430 incidentes de violencia de colonos en 2026 que afectan a unas 260 comunidades, ~3,800 desplazados, 174 niños muertos verificados desde enero de 2024 y 6 mil millones de dólares en ingresos fiscales palestinos retenidos.",
-    "delta": "Sep 20: Israeli soldiers kill a Palestinian motorist near Ganim, Jenin, in a thwarted car-ramming attack, hours after a Palestinian gunman killed an Israeli settler at a spring near Neve Tzuf",
-    "trend": "up",
-    "lastUpdated": "2026-09-20T18:00:00.000Z",
-    "deltaDetail": {
-      "value": 1,
-      "direction": "up",
-      "period": "24h"
-    }
+    "lastUpdated": "2026-09-21T18:00:00.000Z"
   }
 ]
