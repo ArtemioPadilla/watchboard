@@ -143,6 +143,19 @@ test.describe("A topic's page", () => {
     }
   });
 
+  test('hydrates without a mismatch on a phone where a feed fails first', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', e => errors.push(e.message.slice(0, 300)));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route(/alerts\.json|push\.watchboard\.dev\/alerts/, r => r.abort());
+    // The list of failed sources arrives after they failed.
+    await page.route(/DegradedSources/, async r => { await new Promise(done => setTimeout(done, 5_000)); await r.continue(); });
+    await page.goto('./es/gaza-war/');
+    await page.locator('#sec-map, [data-testid="topic-map"]').first().scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('degraded-sources')).toBeAttached({ timeout: 45_000 });
+    expect(errors.filter(e => /#418|Hydration failed|didn't match/i.test(e))).toEqual([]);
+  });
+
   test('links its page about itself and the globe', async ({ page }) => {
     await page.goto('./iran-conflict/');
     await expect(page.locator('.topic-about a')).toHaveAttribute('href', /\/iran-conflict\/about\/$/);
