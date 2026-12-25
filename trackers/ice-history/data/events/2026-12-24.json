@@ -40,7 +40,7 @@
     "sources": [
       {
         "name": "PBS (via Google News)",
-        "tier": 4,
+        "tier": 2,
         "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObGczRVJ6dllRcXlvekJHbGJwNHZvUDFOSkIySDhLLVBoVHBpMjZjaWZRMll1YmpwS2xWT19nU2Jwam95NlFhMEJqQjJfZnhzZEJDRTY4OWRldWdldmgtRWNkYnU1bVhCalpEUjhRVDRzTkFVME80OTFHOG12SVpQQVRKeVpQZ2FWMVo3cS1hRzhyc1lhTl9DOEhZZk84S3Q3SW1FMllOZENIb1BGNGdDVlltX0Nvd1Y0LUlfaG5pbUota0gzcmMwN2dRNEstWGs?oc=5",
         "pole": "western",
         "publishedAt": "2026-12-24T21:14:30Z"
@@ -50,5 +50,37 @@
     "eventConfidence": "unverified",
     "confidenceReason": "Only an aggregator link (tier 4) was available and the original PBS/AP article could not be resolved; only the headline is supported.",
     "media": []
+  },
+  {
+    "id": "judge-orders-ice-reveal-locations-detainees-final-deportation-orders",
+    "year": "Dec 24, 2026",
+    "title": "Judge orders ICE to reveal where it holds detainees with final deportation orders",
+    "type": "legal",
+    "active": true,
+    "detail": "A federal judge ruled that U.S. Immigration and Customs Enforcement (ICE) must reveal where it is holding thousands of detainees with final deportation orders, CNN reported on Dec 24, 2026. The agency abruptly stopped reporting where those immigrants were being held in September. CNN said the judge ordered ICE to restore the locations after immigrants disappeared from an online tracker.",
+    "whyItMatters": "The ruling targets a change made in September that left the whereabouts of thousands of people under final deportation orders unreported.",
+    "sources": [
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://www.cnn.com/2026/12/24/us/ice-detainee-locator-ruling",
+        "pole": "western",
+        "publishedAt": "2026-12-25T01:58:23Z"
+      }
+    ],
+    "eventConfidence": "verified",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.cnn.com/2026/12/24/us/ice-detainee-locator-ruling",
+        "thumbnail": "https://media.cnn.com/api/v1/images/stellar/prod/ap26358789513393.jpg?c=16x9&q=w_800,c_fill",
+        "caption": "Judge orders ICE to reveal detainee locations",
+        "source": "CNN",
+        "width": 800,
+        "height": 450,
+        "format": "jpeg",
+        "bytes": 125755
+      }
+    ]
   }
 ]
