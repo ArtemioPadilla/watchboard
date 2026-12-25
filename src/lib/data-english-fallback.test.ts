@@ -14,7 +14,8 @@ const LOCALES: Locale[] = ['es', 'fr', 'pt'];
 describe('englishFallback (real data)', () => {
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2026-12-08T12:00:00Z'));
+    // The moment of the run: with a written day, topics updated later do not load and go unchecked.
+    vi.setSystemTime(new Date());
   });
   afterAll(() => vi.useRealTimers());
 

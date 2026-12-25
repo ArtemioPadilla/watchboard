@@ -16,10 +16,13 @@ const LOCALES: Locale[] = ['es', 'fr', 'pt'];
 
 describe('servesLocaleData (real data)', () => {
   // Day-counter KPIs are stamped with the build clock; freeze it so two
-  // loads of the same data compare equal.
+  // loads of the same data compare equal. Frozen at the moment of the run, not
+  // at a written day: a topic with a date after the clock does not load, so
+  // with a fixed 2026-12-08 this test checked fewer topics every day and fell
+  // under its own floor on 2026-12-25.
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2026-12-08T12:00:00Z'));
+    vi.setSystemTime(new Date());
   });
   afterAll(() => vi.useRealTimers());
 

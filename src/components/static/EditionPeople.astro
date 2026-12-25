@@ -41,6 +41,7 @@ const people = editionPeople(loadEditions().find((e) => e.date === date), locale
   .people span { font-size: 0.95rem; color: var(--text-secondary); }
   .people p { margin: 8px 0 0; font-size: 0.95rem; }
   .is-compact ul { display: flex; flex-wrap: wrap; gap: 8px; }
-  .is-compact li { padding: 0; }
-  .is-compact li a.wb-pill { min-height: 36px; font: 500 var(--size-control)/1.2 var(--font-text); }
+  /* A long name (an institution's) breaks in two lines, never past the phone's edge. */
+  .is-compact li { padding: 0; max-width: 100%; }
+  .is-compact li a.wb-pill { max-width: 100%; white-space: normal; min-height: 36px; font: 500 var(--size-control)/1.2 var(--font-text); }
 </style>

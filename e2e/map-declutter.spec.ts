@@ -63,15 +63,17 @@ test.describe('2D map declutter', () => {
     expect(mark.y + mark.height).toBeLessThanOrEqual(bar.y);
   });
 
+  // BTS keeps its map off, so a day's news does not put a place on it. The
+  // topic used here before got its first two places on 2026-12-25.
   test('a topic with nothing mapped has no empty map and offers no 3D globe', async ({ page }) => {
-    await page.goto('./sara-duterte-impeachment/#map');
+    await page.goto('./bts/#map');
     await expect(page.locator('#sec-latest')).toBeVisible();
     await expect(page.locator('#sec-map')).toHaveCount(0);
     await expect(page.locator('a.topic-globe-link')).toHaveCount(0);
   });
 
   test('the globe of a tracker with nothing mapped says so too', async ({ page }) => {
-    await page.goto('./sara-duterte-impeachment/globe/');
+    await page.goto('./bts/globe/');
     await expect(page.locator('[data-testid="globe-empty"]')).toHaveText('No places are mapped for this topic yet.', { timeout: 60_000 });
   });
 
