@@ -43,6 +43,7 @@ describe('Spanish: grammar, dates, figures and quotation marks', () => {
     ['del 18 de dic. (datos hasta el 17 de dic.)', 'del 18 de diciembre (datos hasta el 17 de diciembre)'],
     ['El 20 de dic. Israel atacó.', 'El 20 de diciembre Israel atacó.'],
     ['Lo dijo Reuters el 20 de dic. Israel no respondió.', 'Lo dijo Reuters el 20 de diciembre. Israel no respondió.'],
+    ['las elecciones de EE. UU. del 3 de nov. El TSX cerró al alza.', 'las elecciones de EE. UU. del 3 de noviembre. El TSX cerró al alza.'],
     ['Contraofensivas (sept.–nov. 2022)', 'Contraofensivas (sep–nov 2022)'],
     ['en el mar. Tres barcos', 'en el mar. Tres barcos'],
     ['desde 2026-04-26', 'desde el 26 de abril de 2026'],

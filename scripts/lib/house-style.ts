@@ -142,7 +142,7 @@ const M = '(ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)';
 /** A full stop after an abbreviated month ends the sentence only when a new one starts, or the text ends. */
 const endsSentence = (after: string): boolean => /^\.(?:\s+(?:["“«¿¡(]*\p{Lu})|\s*$)/u.test(after);
 /** "El 20 de dic. Israel atacó": the date opens the sentence, so the stop is only the abbreviation's. */
-const opensSentence = (before: string): boolean => /(?:^|[.;:!?]\s+)(?:[Ee]l|[Dd]el|[Dd]esde el|[Hh]asta el|[Aa] partir del|[Pp]ara el)?\s*\d{1,2}(?: ?(?:-|–|y|al) ?\d{1,2})? (?:de )?$/.test(before);
+const opensSentence = (before: string): boolean => /(?:^|[.;:!?]\s+)(?:El|Del|Desde el|Hasta el|A partir del|Para el) \d{1,2}(?: ?(?:-|–|y|al) ?\d{1,2})? (?:de )?$/.test(before);
 
 function dates(text: string): string {
   // Longer than a label: a sentence, where a date is written whole.
