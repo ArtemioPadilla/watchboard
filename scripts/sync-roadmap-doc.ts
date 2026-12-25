@@ -34,6 +34,7 @@ const STATUS_EMOJI: Record<RoadmapItem['status'], string> = {
   'in-progress': '🚧',
   planned: '📋',
   idea: '💡',
+  dropped: '✖️',
 };
 
 function prLinks(item: RoadmapItem): string {

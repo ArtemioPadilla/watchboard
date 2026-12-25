@@ -37,6 +37,10 @@ describe('roadmap items', () => {
     expect(unevidenced, 'shipped with neither prs nor outcome').toEqual([]);
   });
 
+  it('say why when they are dropped', () => {
+    expect(ROADMAP_ITEMS.filter((i) => i.status === 'dropped' && !i.outcome).map((i) => i.id)).toEqual([]);
+  });
+
   it('only depend on items that exist', () => {
     const ids = new Set(ROADMAP_ITEMS.map((i) => i.id));
     const dangling = ROADMAP_ITEMS.flatMap((i) =>
@@ -53,6 +57,7 @@ describe('roadmap items', () => {
       (i) =>
         (i.status === 'shipped' && i.milestone !== 'done') ||
         (i.status !== 'shipped' && i.milestone === 'done') ||
+        (i.status === 'dropped') !== (i.milestone === 'dropped') ||
         (i.status === 'in-progress' && i.milestone !== 'now'),
     ).map((i) => `${i.id} (${i.status} / ${i.milestone})`);
     expect(wrong).toEqual([]);
@@ -77,7 +82,7 @@ describe('roadmap items', () => {
   it('counts() agrees with the array', () => {
     const c = counts();
     expect(c.total).toBe(ROADMAP_ITEMS.length);
-    expect(c.shipped + c.inProgress + c.planned + c.idea).toBe(c.total);
+    expect(c.shipped + c.inProgress + c.planned + c.idea + c.dropped).toBe(c.total);
   });
 });
 
