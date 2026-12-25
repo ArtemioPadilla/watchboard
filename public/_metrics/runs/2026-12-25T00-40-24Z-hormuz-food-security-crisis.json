@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-25T00:40:24Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "hormuz-food-security-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n5hdqid22a2t",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
