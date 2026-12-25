@@ -14,16 +14,28 @@
  * Ranked by the tracker's activity index, the source, how recent and how
  * widely reported it is, minus a cooldown for trackers shown lately.
  *
+ * Progress — the brief's good-news edition: the same bar for sources and
+ * repeats over the topics with `tone: "progress"`, whose events must report
+ * something that went right (good-news.ts). Those topics move weekly, so the
+ * window is PROGRESS_WINDOW_DAYS, the newest first, and they share a domain
+ * and a region, so neither is capped.
+ *
  * Deep dive — one live tracker with a map, enough recent verified events and
  * KPIs to explain, not deep-dived in the last DEEP_COOLDOWN_DAYS days; the
  * anchor is its best event of the last DEEP_ANCHOR_DAYS days.
  */
 import type { ShownVideo, TrackerEvent, TrackerInfo } from './data.js';
+import { isStrongProgress, notProgress } from './good-news.js';
 
 export const BRIEF_WINDOW_DAYS = 2;
 export const SHOWN_WINDOW_DAYS = 14;
 export const BRIEF_MAX = 3;
 export const BRIEF_MIN = 2;
+export const PROGRESS_WINDOW_DAYS = 14;
+/** One more than is told: the script session may find that one of them is not good news (judge.ts). */
+export const PROGRESS_PICKS = BRIEF_MAX + 1;
+/** The old progress brief showed a topic's hero headline, a rewording of its event with no id: "SpaceX Recovers Entire Starship Rocket in First Double Catch" shares 5 of 9 words with the event's title. */
+export const PROGRESS_SHOWN_OVERLAP = 0.5;
 export const DEEP_COOLDOWN_DAYS = 21;
 export const DEEP_ANCHOR_DAYS = 4;
 export const DEEP_MIN_EVENTS = 6;
@@ -56,14 +68,17 @@ export function titleOverlap(a: string, b: string): number {
 
 export const SAME_STORY_OVERLAP = 0.6;
 
-/** What was shown in the window before `today` (today excluded, so a re-run picks the same). */
-export function shownSets(videos: ShownVideo[], today: string, windowDays = SHOWN_WINDOW_DAYS) {
+/**
+ * What was shown in the window before `today` (today excluded, so a re-run
+ * picks the same; `alsoToday` names the formats that ran earlier the same day).
+ */
+export function shownSets(videos: ShownVideo[], today: string, windowDays = SHOWN_WINDOW_DAYS, alsoToday: ShownVideo['format'][] = []) {
   const eventIds = new Set<string>();
   const titles: string[] = [];
   const lastShownBySlug = new Map<string, number>();
   for (const v of videos) {
     const ago = dayDiff(v.date, today);
-    if (ago < 1 || ago > windowDays) continue;
+    if (ago < (alsoToday.includes(v.format) ? 0 : 1) || ago > windowDays) continue;
     for (const id of v.eventIds) eventIds.add(id);
     titles.push(...v.headlines.filter(Boolean));
     if (v.format !== 'deepdive') {
@@ -122,16 +137,16 @@ export function scoreBriefEvent(event: TrackerEvent, tracker: TrackerInfo, today
 }
 
 /** Why an event cannot be a brief story, or null. */
-export function briefExclusion(e: TrackerEvent, today: string, shown: ReturnType<typeof shownSets>): string | null {
+export function briefExclusion(e: TrackerEvent, today: string, shown: ReturnType<typeof shownSets>, windowDays = BRIEF_WINDOW_DAYS, sameTitle = 0.8): string | null {
   const ago = dayDiff(e.date, today);
   if (ago < 0) return 'dated in the future';
-  if (ago > BRIEF_WINDOW_DAYS) return `older than ${BRIEF_WINDOW_DAYS} days`;
+  if (ago > windowDays) return `older than ${windowDays} days`;
   if (e.status === 'unverified') return 'marked unverified';
   if (bestTier(e) > 2) return 'no tier 1-2 source';
   if (e.title.length < 20) return 'title too short to stand alone';
   if (!e.pageDate) return 'no event page (date does not resolve)';
   if (shown.eventIds.has(e.id)) return `shown in the last ${SHOWN_WINDOW_DAYS} days`;
-  if (shown.titles.some((t) => titleOverlap(t, e.title) >= 0.8)) return `same title shown in the last ${SHOWN_WINDOW_DAYS} days`;
+  if (shown.titles.some((t) => titleOverlap(t, e.title) >= sameTitle)) return `same title shown in the last ${SHOWN_WINDOW_DAYS} days`;
   return null;
 }
 
@@ -172,6 +187,49 @@ export function pickBrief(
     bump(domain);
     if (region) bump(region);
   }
+  return { picks, ranked, excluded };
+}
+
+export function scoreProgressEvent(event: TrackerEvent, tracker: TrackerInfo, today: string, lastShownDaysAgo?: number): BriefCandidate {
+  const tier = bestTier(event);
+  const pubs = Math.min(3, publisherCount(event));
+  const ago = dayDiff(event.date, today);
+  const cd = cooldown(lastShownDaysAgo);
+  const strong = isStrongProgress(event);
+  // Freshness over a two-week window; a photo weighs more than in the daily brief, whose places speak for themselves.
+  const score = 2 * (PROGRESS_WINDOW_DAYS - ago) + (strong ? 10 : 0) + (tier === 1 ? 10 : 8) + pubs * 4 + (event.thumbnail ? 6 : 0) + tracker.activity * 0.1 - cd;
+  return { event, tracker, score: Math.round(score * 10) / 10, why: [`${ago} day(s) old`, `type ${event.type}`, `tier ${tier}, ${pubs} publisher(s)`, ...(cd ? [`cooldown -${cd}`] : [])] };
+}
+
+/** The events of the good-news topics that report something that went right; also what their "earlier on this topic" rows may show. */
+export const progressEvents = (events: TrackerEvent[]): TrackerEvent[] => events.filter((e) => !notProgress(e));
+
+export function pickProgress(
+  trackers: TrackerInfo[],
+  eventsBySlug: Map<string, TrackerEvent[]>,
+  videos: ShownVideo[],
+  today: string,
+): { picks: BriefCandidate[]; ranked: BriefCandidate[]; excluded: Exclusion[] } {
+  // The daily brief and the deep dive of the same night count: this edition runs after the brief.
+  const shown = shownSets(videos, today, SHOWN_WINDOW_DAYS, ['brief', 'deepdive']);
+  const excluded: Exclusion[] = [];
+  const all: BriefCandidate[] = [];
+  for (const t of trackers) {
+    if (t.tone !== 'progress') continue;
+    for (const e of eventsBySlug.get(t.slug) ?? []) {
+      if (dayDiff(e.date, today) > PROGRESS_WINDOW_DAYS) continue;
+      const reason = briefExclusion(e, today, shown, PROGRESS_WINDOW_DAYS, PROGRESS_SHOWN_OVERLAP) ?? notProgress(e);
+      if (reason) excluded.push({ slug: t.slug, eventId: e.id, reason });
+      else all.push(scoreProgressEvent(e, t, today, shown.lastShownBySlug.get(t.slug)));
+    }
+  }
+  all.sort((a, b) => b.score - a.score || a.event.id.localeCompare(b.event.id));
+  const ranked = all.filter((c, i) => all.findIndex((x) => x.tracker.slug === c.tracker.slug) === i);
+  const picks: BriefCandidate[] = [];
+  const other = (c: BriefCandidate) => picks.every((p) => p.event.id !== c.event.id && titleOverlap(p.event.title, c.event.title) < SAME_STORY_OVERLAP);
+  for (const c of ranked) if (picks.length < PROGRESS_PICKS && other(c)) picks.push(c);
+  // One story a topic, unless that leaves too few: thirteen topics rarely bring two on the same day.
+  for (const c of all) if (picks.length < BRIEF_MIN && other(c)) picks.push(c);
   return { picks, ranked, excluded };
 }
 

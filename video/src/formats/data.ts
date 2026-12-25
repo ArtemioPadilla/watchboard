@@ -59,6 +59,8 @@ export interface TrackerInfo {
   frozen: boolean;
   lastUpdated?: string;
   activity: number;
+  /** `progress` for the topics of the good-news edition. */
+  tone?: string;
 }
 
 export interface KpiRecord {
@@ -215,6 +217,7 @@ type RawConfig = {
   domain?: string;
   region?: string;
   country?: string;
+  tone?: string;
   frozen?: unknown;
   updateIntervalDays?: number;
   map?: { enabled?: boolean; center?: { lon?: number; lat?: number }; bounds?: { lonMin?: number; lonMax?: number; latMin?: number; latMax?: number } };
@@ -258,6 +261,7 @@ export function loadTrackers(now: Date, trackersDir = TRACKERS_DIR): TrackerInfo
       ...(cfg.region ? { region: cfg.region } : {}),
       ...(cfg.temporal ? { temporal: cfg.temporal } : {}),
       ...(cfg.country ? { country: cfg.country } : {}),
+      ...(cfg.tone ? { tone: cfg.tone } : {}),
       ...(c && Number.isFinite(c.lon) && Number.isFinite(c.lat) ? { center: { lon: c.lon!, lat: c.lat! } } : {}),
       ...(b && [b.lonMin, b.lonMax, b.latMin, b.latMax].every(Number.isFinite)
         ? { bounds: { lonMin: b.lonMin!, lonMax: b.lonMax!, latMin: b.latMin!, latMax: b.latMax! } }
@@ -276,7 +280,7 @@ export function loadTrackers(now: Date, trackersDir = TRACKERS_DIR): TrackerInfo
 
 export interface ShownVideo {
   date: string;
-  format: 'brief' | 'deepdive' | 'legacy';
+  format: 'brief' | 'deepdive' | 'progress' | 'legacy';
   slugs: string[];
   eventIds: string[];
   headlines: string[];
@@ -302,7 +306,7 @@ export function loadShownVideos(
       const headlines = rec.trackerHeadlines && typeof rec.trackerHeadlines === 'object' ? Object.values(rec.trackerHeadlines as Record<string, unknown>).filter((h): h is string => typeof h === 'string') : [];
       out.push({
         date: m[2],
-        format: m[1] === 'deepdive' ? 'deepdive' : rec.format === 'brief' ? 'brief' : 'legacy',
+        format: m[1] === 'deepdive' || m[1] === 'progress' ? m[1] : rec.format === 'brief' ? 'brief' : 'legacy',
         slugs: Array.isArray(rec.trackerSlugs) ? rec.trackerSlugs.filter((s): s is string => typeof s === 'string') : [],
         eventIds: Array.isArray(rec.eventIds) ? rec.eventIds.filter((s): s is string => typeof s === 'string') : [],
         headlines,
@@ -315,7 +319,7 @@ export function loadShownVideos(
       if (typeof e?.date !== 'string' || !Array.isArray(e.items)) continue;
       out.push({
         date: e.date,
-        format: e.format === 'deepdive' ? 'deepdive' : e.format === 'brief' ? 'brief' : 'legacy',
+        format: e.format === 'deepdive' || e.format === 'progress' ? e.format : e.format === 'brief' ? 'brief' : 'legacy',
         slugs: e.items.map((i) => i?.slug).filter((s): s is string => typeof s === 'string'),
         eventIds: e.items.map((i) => i?.eventId).filter((s): s is string => typeof s === 'string'),
         headlines: e.items.map((i) => i?.headline).filter((s): s is string => typeof s === 'string'),

@@ -21,8 +21,12 @@ import { fileURLToPath } from 'node:url';
 
 export type BriefKind = 'breaking' | 'progress';
 
-/** Alert on the third skipped day in a row, then once a week while it lasts. */
-export const ALERT_AFTER_DAYS = 3;
+/**
+ * Alert on this skipped day in a row, then once a week while it lasts. The
+ * progress brief tells only new, verified good news, and its thirteen topics
+ * brought two such stories on about one day in three (Nov-Dec 2026).
+ */
+export const ALERT_AFTER_DAYS: Record<BriefKind, number> = { breaking: 3, progress: 10 };
 export const REMIND_EVERY_DAYS = 7;
 /** How far back to look for the last published brief. */
 const LOOKBACK_DAYS = 60;
@@ -61,10 +65,10 @@ export function skipStreak(published: Set<string>, today: string): { days: numbe
   return { days: LOOKBACK_DAYS, lastPublished: null };
 }
 
-/** The alert line for today, or null: on day 3 of a streak, then every 7 days. */
+/** The alert line for today, or null: on day 3 (progress: 10) of a streak, then every 7 days. */
 export function skipAlert(kind: BriefKind, published: Set<string>, today: string): string | null {
   const { days, lastPublished } = skipStreak(published, today);
-  if (days < ALERT_AFTER_DAYS || (days - ALERT_AFTER_DAYS) % REMIND_EVERY_DAYS !== 0) return null;
+  if (days < ALERT_AFTER_DAYS[kind] || (days - ALERT_AFTER_DAYS[kind]) % REMIND_EVERY_DAYS !== 0) return null;
   const name = kind === 'progress' ? 'progress brief' : 'daily brief';
   const since = lastPublished ? `last published ${lastPublished}` : `nothing published in ${LOOKBACK_DAYS} days`;
   return `⚠️ The ${name} video has been skipped ${days} days in a row (${since}): too few new items passed selection. See the [skip] line of the render step.`;

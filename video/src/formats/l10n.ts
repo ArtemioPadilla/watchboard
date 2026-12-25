@@ -13,6 +13,9 @@ export const UI = {
     /** A figure's date: the data's own, or (`checked`) the day it was verified. */
     dated: (day: string, checked?: boolean) => `${checked ? 'checked' : 'as of'} ${day}`,
     everyStory: ['Every story has', 'a timeline and its sources.'],
+    /** The progress edition: beside the topic, and its closing card. */
+    progress: 'PROGRESS',
+    whatWentRight: ['What went right,', 'with its sources.'],
     live: (n: number) => `${n} live trackers · updated daily`,
     explained: 'EXPLAINED',
     chapter: { hook: '', where: 'WHERE', timeline: 'HOW WE GOT HERE', numbers: 'THE NUMBERS', quote: 'IN THEIR WORDS', list: 'WHAT IT SAYS', caveat: 'WHO SAYS SO', next: "WHAT'S NEXT", outro: '' },
@@ -36,6 +39,8 @@ export const UI = {
     earlier: 'ANTES EN ESTE TEMA',
     dated: (day: string, checked?: boolean) => `${checked ? 'verificado el' : /^\d/.test(day) ? 'al' : 'a'} ${day}`,
     everyStory: ['Cada noticia tiene', 'su cronología y sus fuentes.'],
+    progress: 'AVANCES',
+    whatWentRight: ['Lo que salió bien,', 'con sus fuentes.'],
     live: (n: number) => `${n} temas en vivo · datos diarios`,
     explained: 'EXPLICADO',
     chapter: { hook: '', where: 'DÓNDE', timeline: 'CÓMO SE LLEGÓ AQUÍ', numbers: 'LAS CIFRAS', quote: 'EN SUS PALABRAS', list: 'QUÉ DICE', caveat: 'QUIÉN LO DICE', next: 'QUÉ SIGUE', outro: '' },

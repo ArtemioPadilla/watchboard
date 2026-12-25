@@ -35,6 +35,15 @@ Format: the daily brief. The context lists the stories already chosen, in order.
 - caveat: optional, at most 30 characters, e.g. "Single source", "Based on state media", "Army's own figures".
 `.trim();
 
+/** What the good-news edition adds to the brief's rules. */
+const PROGRESS = `
+This is the progress edition: it tells what went right in science, health, energy, nature and space.
+- Say what was achieved and who gains from it, as plainly as the rest: a trial result is a result in a trial, not a cure; an approval is an approval. Keep every limit the event states (a small trial, one company's own figures, an early phase).
+- No cheering, no "hope", no "miracle", no "game-changer".
+- Read each event whole. When it is really a setback, a warning, a dispute, politics or company finance, still write its entry and add "notGoodNews": true to it: it is left out. Do not use it for good news that has limits.
+- The list may hold one story more than the video tells; write them all.
+`.trim();
+
 const DEEP = `
 Format: the deep dive — one story explained in about 70 seconds, for someone who has not followed it. The story is the event anchorEventId; the other events are its background. Write 6 to 8 scenes, in this order, each kind at most once:
 
@@ -54,6 +63,6 @@ Format: the deep dive — one story explained in about 70 seconds, for someone w
 - Each say is 1 to 3 sentences, at most 300 characters. All says together: 600 to 1,000 characters.
 `.trim();
 
-export function buildPrompt(format: 'brief' | 'deepdive'): string {
-  return `${COMMON}\n\n${format === 'brief' ? BRIEF : DEEP}\n`;
+export function buildPrompt(format: 'brief' | 'progress' | 'deepdive'): string {
+  return `${COMMON}\n\n${format === 'deepdive' ? DEEP : format === 'progress' ? `${BRIEF}\n\n${PROGRESS}` : BRIEF}\n`;
 }

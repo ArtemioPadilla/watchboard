@@ -26,7 +26,7 @@ jobs:
   # The legacy breaking brief. Since the video formats (video-formats.yml,
   # docs/proposals/video-formats.md) it runs only while the repo variable
   # VIDEO_FORMAT is `legacy` — the rollback switch; unset, the brief and deep
-  # dive formats publish instead. The progress job below is unchanged.
+  # dive formats publish instead. The progress job below follows it.
   video:
     runs-on: ubuntu-latest
     if: github.event_name != 'push' && vars.VIDEO_FORMAT == 'legacy'
@@ -631,7 +631,9 @@ jobs:
     # Since #628 the `video` job is skipped unless VIDEO_FORMAT is `legacy`,
     # and a plain `needs` skips its dependents too: the progress brief went
     # silent on 2026-12-17.
-    if: ${{ !cancelled() && github.event_name != 'push' && (needs.video.result == 'success' || needs.video.result == 'skipped' || needs.video.result == 'failure') }}
+    # Legacy too since the progress edition joined the brief's format
+    # (video-formats.yml, `progress`): it runs only as the rollback.
+    if: ${{ !cancelled() && github.event_name != 'push' && vars.VIDEO_FORMAT == 'legacy' && (needs.video.result == 'success' || needs.video.result == 'skipped' || needs.video.result == 'failure') }}
     timeout-minutes: 40
     steps:
       # `ref: main`, not the default github.sha: the "video" job above has

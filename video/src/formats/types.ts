@@ -132,8 +132,18 @@ export const BriefStorySchema = z.object({
 });
 export type BriefStory = z.infer<typeof BriefStorySchema>;
 
+/**
+ * Which brief it is. `daily` is the day's news; `progress` tells what went
+ * right (good-news.ts picks it) with the same scenes, map, voice and checks,
+ * its own colours, words and posts. One format, so an improvement to one
+ * reaches the other.
+ */
+export const EDITIONS = ['daily', 'progress'] as const;
+export type Edition = (typeof EDITIONS)[number];
+
 export const BriefPlanSchema = z.object({
   format: z.literal('brief'),
+  edition: z.enum(EDITIONS).default('daily'),
   date: z.string(),
   stories: z.array(BriefStorySchema).min(1).max(3),
   outro: z.object({ say: z.string(), trackers: z.number().int().nonnegative() }),
@@ -223,6 +233,9 @@ export type DeepPlan = z.infer<typeof DeepPlanSchema>;
 
 export type Plan = BriefPlan | DeepPlan;
 
+/** What a video is published, logged and named as. */
+export const publishedAs = (plan: Plan): 'brief' | 'progress' | 'deepdive' => (plan.format === 'brief' && plan.edition === 'progress' ? 'progress' : plan.format);
+
 // ── What the model writes ────────────────────────────────────────────────────
 
 export const BriefScriptSchema = z.object({
@@ -237,6 +250,8 @@ export const BriefScriptSchema = z.object({
       kpiId: z.string().optional(),
       link: z.object({ placeId: z.string(), kind: z.enum(['link', 'strike', 'cut']) }).optional(),
       caveat: z.string().optional(),
+      /** Progress edition: read whole, the event is not something that went right. */
+      notGoodNews: z.boolean().optional(),
     }),
   ),
 });

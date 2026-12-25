@@ -9,7 +9,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useVideoConfig} from 'remotion';
 import {MapView, type Region} from './MapView';
 import {camAt, keysThrough, makeProjection} from './camera';
-import {C, FONT, H, MONO, SAFE, W} from './theme';
+import {C, EDITION, FONT, H, MONO, SAFE, W} from './theme';
 import {layoutLabels} from './labels';
 import {AiLabel, Arc, Captions, Kicker, Pin, Progress, Sounds, SourceLine, LangContext, useLang, useUI, Wordmark, fitSize, kpiText, reveal, useT} from './ui';
 import {BRIEF_TIMING, briefTimeline, estimateSegment} from './timing';
@@ -31,7 +31,10 @@ export const Brief: React.FC<BriefPlan> = (plan) => (
 
 const BriefBody: React.FC<BriefPlan> = (plan) => {
   const t = useT();
+  const ui = useUI();
   const {fps} = useVideoConfig();
+  const tint = EDITION[plan.edition];
+  const progress = plan.edition === 'progress';
   const segs = plan.segments ?? [...plan.stories.map((s) => estimateSegment(s.say)), estimateSegment(plan.outro.say)];
   const tl = useMemo(() => briefTimeline(segs), [segs]);
   const {starts, voice} = tl;
@@ -76,6 +79,7 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
         cy={cy}
         regions={(plan.geo ?? []) as Region[]}
         focus={st.focus}
+        focusColors={tint}
         focusAmount={isOutro ? 1 - reveal(t, starts[i], 0.6) : 1}
         dim={isOutro ? 0.35 : 0}
         svg={(p) =>
@@ -98,7 +102,7 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
           const fades = all.map(({xy}) => (xy ? pinFade(xy[1], clearTop, clearBottom) : 0));
           return (
             <>
-              {st.nowhere ? null : <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={spots[0].show ? st.place.name.toUpperCase() : undefined} t={t} t0={starts[i] + landed} color={C.red} align={spots[0].align} dy={spots[0].dy} fade={fades[0]} />}
+              {st.nowhere ? null : <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={spots[0].show ? st.place.name.toUpperCase() : undefined} t={t} t0={starts[i] + landed} color={tint.accent} align={spots[0].align} dy={spots[0].dy} fade={fades[0]} />}
               {st.arcs.map((a, k) => (
                 <Pin key={k} p={p} lon={ends[k].lon} lat={ends[k].lat} label={spots[k + 1].show ? ends[k].name.toUpperCase() : undefined} t={t} t0={a.kind === 'strike' ? arcAt(k) - 0.3 : starts[i] + BRIEF_TIMING.hop + 0.6 + k * 0.3} kind="dot" color={C.ink} align={spots[k + 1].align} dy={spots[k + 1].dy} fade={fades[k + 1]} />
               ))}
@@ -113,8 +117,9 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
       {!isOutro ? (
         <>
           <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,8,12,.94) 0%, rgba(6,8,12,.75) 28%, rgba(6,8,12,0) 42%, rgba(6,8,12,0) 52%, rgba(6,8,12,.7) 61%, rgba(6,8,12,.88) 72%)'}} />
+          {progress ? <Dawn /> : null}
           <div style={{opacity: enter}}>
-            <Kicker left={st.tracker.toUpperCase()} right={`${i + 1}/${n} · ${shortDate(st.eventDate, plan.lang)}`} />
+            <Kicker color={tint.accent} left={`${progress ? `${ui.progress} · ` : ''}${st.tracker.toUpperCase()}`} right={`${i + 1}/${n} · ${shortDate(st.eventDate, plan.lang)}`} />
             <Headline text={st.headline} highlight={st.highlight} a={enter} />
             {st.context ? <Context text={st.context} headline={st.headline} a={contextIn} /> : null}
           </div>
@@ -125,7 +130,10 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
           <Captions words={segs[i].words} t={t - voice[i]} top={BRIEF_CAPTION.top} size={BRIEF_CAPTION.size} />
         </>
       ) : (
-        <OutroCard t={t} t0={starts[i]} trackers={plan.outro.trackers} label={plan.aiLabel} />
+        <>
+          {progress ? <Dawn /> : null}
+          <OutroCard t={t} t0={starts[i]} trackers={plan.outro.trackers} label={plan.aiLabel} lines={progress ? ui.whatWentRight : ui.everyStory} />
+        </>
       )}
       <Progress durations={durations} t={t} />
       {segs.map((sg, k) =>
@@ -140,6 +148,11 @@ const BriefBody: React.FC<BriefPlan> = (plan) => {
     </AbsoluteFill>
   );
 };
+
+/** The progress edition's morning light, as its videos have had since the start; below the text, where the daily brief is dark. */
+const Dawn: React.FC = () => (
+  <AbsoluteFill style={{background: 'radial-gradient(115% 27% at 50% 103%, rgba(255,205,130,.46) 0%, rgba(255,140,90,.24) 42%, rgba(120,60,90,.10) 72%, rgba(0,0,0,0) 100%)'}} />
+);
 
 const Headline: React.FC<{text: string; highlight?: string; a: number}> = ({text, highlight, a}) => {
   const parts = highlight && text.includes(highlight) ? text.split(highlight) : [text];
@@ -214,15 +227,15 @@ const Bottom: React.FC<{st: BriefStory; t: number; t0: number}> = ({st, t, t0}) 
   );
 };
 
-const OutroCard: React.FC<{t: number; t0: number; trackers: number; label: string}> = ({t, t0, trackers, label}) => {
+const OutroCard: React.FC<{t: number; t0: number; trackers: number; label: string; lines: readonly string[]}> = ({t, t0, trackers, label, lines}) => {
   const ui = useUI();
   const a = reveal(t, t0 + 0.2, 0.5);
   return (
     <div style={{opacity: a}}>
       <div style={{position: 'absolute', top: 400, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 64, color: C.ink, letterSpacing: -1.5, lineHeight: 1.1}}>
-        {ui.everyStory[0]}
+        {lines[0]}
         <br />
-        {ui.everyStory[1]}
+        {lines[1]}
       </div>
       <Wordmark top={1200} size={52} />
       <div style={{position: 'absolute', top: 1280, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontSize: 28, color: C.mute}}>{ui.live(trackers)}</div>

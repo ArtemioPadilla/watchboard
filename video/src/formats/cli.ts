@@ -3,11 +3,13 @@
  * the video/ directory; each step reads and writes files under --dir
  * (default output/formats), so the workflow can put the model between them.
  *
- *   plan     --format brief|deepdive [--date D] [--slug S]
+ *   plan     --format brief|progress|deepdive [--date D] [--slug S]
+ *            progress: the brief's good-news edition (types.ts EDITIONS)
  *            → context.json, model-context.json, prompt.txt, selection.md
  *              exit 78: nothing good enough to make today (a skipped day)
  *   judge    → plan.json, judge.md from context.json + script.json (if any)
  *              brief: a story whose text fails uses its deterministic version
+ *              progress: the same; exit 1 when fewer than two good-news stories are left
  *              deepdive: exit 1 when the script is rejected
  *   assets   [--geo-dir DIR] → detailed coastlines + article photos into the plan
  *   voice    [--silent] → Kokoro narration into public/formats/run/, word times into the plan
@@ -45,10 +47,10 @@ import { PACE, paceLines, paceReport, paceSamples } from './pace.js';
 import { coverProblems, layoutProblems, readingProblems, mediaProblems, qaLines, parseLoudness, sampleTimes, PROBE, type Problem, type TextBox } from './qa.js';
 import { SFX, passSamples, tickSamples, wav } from './sfx.js';
 import { ES_PROMPT, localizePlan, slotsOf } from './localize.js';
-import { pickBrief, pickDeepDive, BRIEF_MIN } from './select.js';
+import { pickBrief, pickDeepDive, pickProgress, progressEvents, BRIEF_MIN } from './select.js';
 import { cardTiming, secondBeat } from './beats.js';
 import { VOICE_SPEED, briefTimeline, deepTimeline, estimateSegment, milestoneTimes, saidTimes } from './timing.js';
-import { BriefPlanSchema, DeepPlanSchema, type Cam, type Plan, type Segment } from './types.js';
+import { BriefPlanSchema, DeepPlanSchema, publishedAs, type Cam, type Plan, type Segment } from './types.js';
 
 export const SKIP = 78;
 const VIDEO_DIR = resolve(import.meta.dirname ?? '.', '../..');
@@ -80,21 +82,26 @@ function loadPlan(): Plan {
 
 function cmdPlan(): number {
   const format = opt('format');
-  if (format !== 'brief' && format !== 'deepdive') throw new Error('--format brief|deepdive');
+  if (format !== 'brief' && format !== 'progress' && format !== 'deepdive') throw new Error('--format brief|progress|deepdive');
   const date = today();
   const now = new Date(`${date}T23:59:00Z`) < new Date() ? new Date(`${date}T23:59:00Z`) : new Date();
   mkdirSync(dir, { recursive: true });
   const trackers = loadTrackers(now);
   const eventsBySlug = new Map<string, TrackerEvent[]>();
-  for (const t of trackers) eventsBySlug.set(t.slug, loadEvents(t.slug, format === 'brief' ? 10 : 50));
+  for (const t of trackers) {
+    const events = loadEvents(t.slug, format === 'brief' ? 10 : 50);
+    eventsBySlug.set(t.slug, format === 'progress' && t.tone !== 'progress' ? [] : events);
+  }
   const videos = loadShownVideos();
-  const gzOf = gazetteerReader(buildGazetteer(gazetteerInputs()), placeWorld());
+  const places = placeWorld();
+  const gzOf = gazetteerReader(buildGazetteer(gazetteerInputs()), places);
   const md: string[] = [];
   let ctx: BriefContext | DeepContext;
 
-  if (format === 'brief') {
-    const { picks, ranked, excluded } = pickBrief(trackers, eventsBySlug, videos, date);
-    md.push(`### Brief ${date}`, '', `${trackers.length} active trackers · ${ranked.length} with a usable event · ${excluded.length} recent events excluded`, '');
+  if (format !== 'deepdive') {
+    const progress = format === 'progress';
+    const { picks, ranked, excluded } = (progress ? pickProgress : pickBrief)(trackers, eventsBySlug, videos, date);
+    md.push(`### ${progress ? 'Progress brief' : 'Brief'} ${date}`, '', `${progress ? trackers.filter((t) => t.tone === 'progress').length : trackers.length} active trackers · ${ranked.length} with a usable event · ${excluded.length} recent events excluded`, '');
     md.push('| | tracker | event | score | why |', '|---|---|---|---|---|');
     ranked.slice(0, 10).forEach((c) => md.push(`| ${picks.includes(c) ? '✅' : ''} | ${c.tracker.slug} | ${c.event.title.replace(/\|/g, '/')} | ${c.score} | ${c.why.join('; ')} |`));
     const reasons = new Map<string, number>();
@@ -102,11 +109,12 @@ function cmdPlan(): number {
     md.push('', 'Excluded: ' + ([...reasons].map(([r, n]) => `${r} (${n})`).join(', ') || 'none'));
     writeFileSync(file('selection.md'), md.join('\n') + '\n');
     if (picks.length < BRIEF_MIN) {
-      console.log(`[skip] ${picks.length} usable stor${picks.length === 1 ? 'y' : 'ies'} (< ${BRIEF_MIN}) — no brief today`);
+      console.log(`[skip] ${picks.length} usable stor${picks.length === 1 ? 'y' : 'ies'} (< ${BRIEF_MIN}) — no ${progress ? 'progress ' : ''}brief today`);
       return SKIP;
     }
     const kpis = new Map(picks.map((p) => [p.tracker.slug, loadKpis(p.tracker.slug)]));
-    ctx = briefContext(date, picks, kpis, gzOf, world, trackers.length, eventsBySlug);
+    const rows = progress ? new Map([...eventsBySlug].map(([slug, events]) => [slug, progressEvents(events)])) : eventsBySlug;
+    ctx = briefContext(date, picks, kpis, gzOf, world, trackers.length, rows, progress ? { known: places.known } : undefined);
   } else {
     const kpiCount = new Map(trackers.map((t) => [t.slug, loadKpis(t.slug).length]));
     const { pick, ranked, excluded } = pickDeepDive(trackers, eventsBySlug, kpiCount, videos, date, opt('slug') || undefined);
@@ -148,10 +156,13 @@ function cmdJudge(): number {
   if (ctx.format === 'brief') {
     const v = judgeBrief(ctx, raw, world);
     for (const p of v.problems) md.push(`- ${p}`);
-    md.push('', `${ctx.stories.length - v.fallbacks.length}/${ctx.stories.length} stories use the model's text; ${v.fallbacks.length} the deterministic version.`);
-    writeJson(file('plan.json'), v.plan, false);
+    const told = v.plan?.stories.length ?? 0;
+    md.push('', `${told - v.fallbacks.length}/${told} stories use the model's text; ${v.fallbacks.length} the deterministic version.`);
+    if (!v.plan) md.push('', 'Rejected: nothing is published.');
     writeFileSync(file('judge.md'), md.join('\n') + '\n');
     console.log(md.join('\n'));
+    if (!v.plan) return 1;
+    writeJson(file('plan.json'), v.plan, false);
     return 0;
   }
   if (readProblem) {
@@ -546,7 +557,7 @@ export function publishData(plan: Plan, ctx: BriefContext | DeepContext) {
   if (plan.format === 'brief') {
     return {
       date: plan.date,
-      format: 'brief',
+      format: publishedAs(plan),
       totalTrackers: plan.outro.trackers,
       trackers: plan.stories.map((s) => {
         const c = (ctx as BriefContext).stories.find((x) => x.eventId === s.eventId);
@@ -609,7 +620,7 @@ function cmdPublishData(): number {
 /** What the site says of the video beside its player. */
 export function siteRecord(plan: Plan, seconds: number): SiteVideo {
   return SiteVideoSchema.parse({
-    version: 1, format: plan.format, date: plan.date, lang: plan.lang === 'es' ? 'es' : 'en', seconds: Math.round(seconds * 10) / 10,
+    version: 1, format: publishedAs(plan), date: plan.date, lang: plan.lang === 'es' ? 'es' : 'en', seconds: Math.round(seconds * 10) / 10,
     ...(plan.format === 'deepdive' ? { title: plan.title } : {}),
     stories: plan.format === 'brief'
       ? plan.stories.map((s) => ({ slug: s.slug, name: s.tracker, headline: s.headline }))
@@ -657,9 +668,9 @@ function cmdLog(): number {
     date: plan.date,
     renderedAt: new Date().toISOString(),
     // What /videos shows beside the date.
-    mode: plan.format === 'deepdive' ? 'explainer' : 'brief',
-    format: plan.format,
-    cut: plan.format,
+    mode: plan.format === 'deepdive' ? 'explainer' : publishedAs(plan),
+    format: publishedAs(plan),
+    cut: publishedAs(plan),
     compositionId: plan.format === 'brief' ? 'Brief' : 'DeepDive',
     ...(plan.format === 'deepdive' ? { title: plan.title } : {}),
     items: data.trackers.map((t) => ({

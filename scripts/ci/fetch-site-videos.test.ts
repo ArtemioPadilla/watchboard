@@ -24,7 +24,7 @@ describe('pickArtifacts', () => {
   it('asks for the names the video workflow uploads', () => {
     const wf = parse(readFileSync('.github/workflows/video-formats.yml', 'utf8'));
     const upload = wf.jobs.video.steps.find((s: { name?: string }) => s.name === 'Hand them to the next deploy');
-    const names = ['brief', 'deepdive'].map((f) => upload.with.name.replace('${{ matrix.format }}', f));
+    const names = ['brief', 'progress', 'deepdive'].map((f) => upload.with.name.replace('${{ matrix.format }}', f));
     expect(names).toEqual([...SITE_VIDEO_ARTIFACTS]);
   });
 });

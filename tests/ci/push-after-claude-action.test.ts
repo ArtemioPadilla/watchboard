@@ -141,6 +141,7 @@ describe('scanJobs (the rule itself)', () => {
 });
 
 describe('daily-video.yml: the progress brief does not depend on the legacy brief running', () => {
+  // Both are the rollback now (VIDEO_FORMAT=legacy); the gate must still not be a plain `needs`.
   it('video-progress runs when the video job was skipped', () => {
     const wf = parse(readFileSync(join(WF, 'daily-video.yml'), 'utf8')) as { jobs: Record<string, { needs?: string; if?: string }> };
     const job = wf.jobs['video-progress'];

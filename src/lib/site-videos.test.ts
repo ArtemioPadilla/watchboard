@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { duration, SITE_VIDEO_DIR, videoOfTopic, videosIn, videosOfEdition, videoStem, videoTitle, type SiteVideo } from './site-videos';
+import { duration, SITE_VIDEO_DIR, VIDEO_FILE, videoOfTopic, videosIn, videosOfEdition, videoStem, videoTitle, type SiteVideo } from './site-videos';
 import { loadSiteVideos } from './site-videos-node';
 
 const video = (format: SiteVideo['format'], date: string, lang: SiteVideo['lang'], ...slugs: string[]): SiteVideo => ({
@@ -33,6 +33,8 @@ describe('which video goes where', () => {
     expect(duration(119.7)).toBe('2:00');
     expect(videoTitle(ALL[4], 'es')).toBe('Las noticias en breve');
     expect(videoTitle(ALL[1], 'en')).toBe('About gaza-war');
+    expect(videoTitle(video('progress', '2026-12-24', 'es', 'mexico'), 'es')).toBe('Lo que salió bien');
+    expect(VIDEO_FILE.test(`${videoStem(video('progress', '2026-12-24', 'es', 'mexico'))}.mp4`)).toBe(true);
   });
 });
 
