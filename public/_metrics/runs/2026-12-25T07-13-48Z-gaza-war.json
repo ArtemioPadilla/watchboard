@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-25T07:13:48Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "gaza-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.jpost.com/israel-news/defense-news/article-919347",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNLXAyckhRWVktbjZJTi11MUJzbXFwODZwODQzRjVHUnhLbG5ZakdwVTNQNGNsQXh4RXR1NU95Vm5vT29hc2E5RWFHSEN5RlQtU19XYm1OY2tLUXBwcU1kc3Bza3pBTFlTZnBTdTNLNXFsc0xJRk9SY0ZoRTF0Y0dwRGctVTR6X25XRnQ1aFFDLTVQRk8tUXNkTlA4ckpjLXZMTU1yYVBHUFZ0RHd1Wnh5anYtekxIdW5rVkw2aTlvYmJRRU45WE0wN1dMWXBEM2lRMXNEZXEyZ2ljamJLaGJWZ0VLUFJhaXBKYjVLd3lPWQ?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOF8wU3JBblZoXy12MjQ0RkwzUHo2SUJuQkREcTZLOGEzcHZWWERTejhDRml0T0ZOQ0VrSmVRU3NBWVFsUjhPSmxjV1dDU2JNbHhyMGVFdUFtbWM0NkdhMlk4RjFnS3QwVlZfTHppZ3hHNHhHYllENUFkVnFPSGpwcVZES2t4ZTg5aXVSSlNTdC1TVHB6V1pxOHNKbjRMRE51OXBN0gGoAUFVX3lxTE5aUC11Q1lrQmY3UmtDcDBmNVBnTmp4SEYybmRfRGRpZEhCMHFoeFRFU0FhSHN5cEs5SVktUjcwWUU1a1BiWXY5amZqeENGdEEyM1JCQVZaMVpFUHlfQWpqaVJNU25EZ0dEWXhJLVRTRGRFX3JBTmdqNUI3Uk9WQjd1dzc1MVVwRVZ2SE1HZ0VyaERxdjZGS1hURjlsTm80aVZBRmFWS0FMNw?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
