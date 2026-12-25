@@ -39,6 +39,9 @@
  *                      (2026-12-24: four of six such events had happened
  *                      before)
  *
+ *   title-style        a title in Title Case, or longer than an opening text
+ *                      can take: the style book asks for one fact
+ *
  *   internal-text      a pipeline note in the reader's text: "could not be
  *                      opened (HTTP 403)", "per a feed summary", "by this
  *                      job", "Watchboard" (2026-12-20 audit: 178 of 435
@@ -51,6 +54,7 @@
 import { checkSourceTier, hostMatches, hostOf, isAggregatorHost, isOfficialHost, REFERENCE_HOSTS } from '../../src/lib/source-tiers';
 import { verificationStatus } from '../../src/lib/event-verification';
 import { typeIdFor } from '../../src/lib/ontology/event-types';
+import { HEADLINE_AIM, isTitleCase } from './house-style';
 import { findInternalTextInEvent } from './internal-text';
 
 export type RuleId =
@@ -66,6 +70,7 @@ export type RuleId =
   | 'duplicate-happening'
   | 'internal-text'
   | 'report-date'
+  | 'title-style'
   | 'duplicate-id'
   | 'invalid-file';
 
@@ -585,6 +590,17 @@ export interface EventLintResult {
   figuresChecked: boolean;
 }
 
+/** The style book's title (scripts/lib/house-style.ts): sentence case, one fact, short. What has one answer, fix-event-lint.ts fixes. */
+function ruleTitleStyle(ev: Record<string, unknown>, ctx: LintContext): LintIssue[] {
+  const title = typeof ev.title === 'string' ? ev.title.trim() : '';
+  const out: LintIssue[] = [];
+  if (isTitleCase(title)) out.push(issue(ctx, 'title-style', 'warning', 'title in Title Case: write it in sentence case'));
+  if (title.length > TITLE_MAX) out.push(issue(ctx, 'title-style', 'warning', `title of ${title.length} characters: one fact, about ${HEADLINE_AIM}`));
+  return out;
+}
+/** Opening texts take an event's title only up to this length (scripts/sections/judge.ts HEADLINE). */
+const TITLE_MAX = 140;
+
 export function lintEvent(ev: Record<string, unknown>, ctx: LintContext): EventLintResult {
   const prior = priorEvents(ctx);
   const figures = ruleFigures(ev, ctx);
@@ -600,6 +616,7 @@ export function lintEvent(ev: Record<string, unknown>, ctx: LintContext): EventL
     ...ruleDuplicateHappening(ev, ctx),
     ...ruleInternalText(ev, ctx),
     ...ruleReportDate(ev, ctx),
+    ...ruleTitleStyle(ev, ctx),
     ...figures.issues,
   ];
   const dupId = prior.find((r) => r.id === ctx.self.id && r.file !== ctx.self.file);

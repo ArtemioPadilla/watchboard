@@ -783,7 +783,7 @@ jobs:
               story or the HERO line above says the hero is behind (live and historical
               trackers alike), and then set "provenance": { "method": "llm", "model": "claude",
               "generatedAt": "${{ steps.ctx.outputs.now }}", "pipeline": "update-data" } on meta.json.
-            - heroHeadline is written in sentence case ("NATO members raise defence spending"),
+            - heroHeadline is written in sentence case ("NATO members raise defense spending"), tells one story (HOUSE STYLE above),
               never in capitals, whatever the one it replaces looks like, and says who did
               what to whom ("Russian strikes kill seven", not "Strikes kill seven"). A count in
               it is the count in heroSubtitle, of the same day.

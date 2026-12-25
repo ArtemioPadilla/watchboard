@@ -19,6 +19,10 @@
  *     and lists of place or outlet names stay legitimately the same.
  * `operationName` is never checked: operation names stay as declared.
  *
+ * Spanish not in the house's form (scripts/lib/house-style.ts: two spellings of
+ * a name, « », "e hieren", "dic.") is counted too and never fails: it has one
+ * right answer, and scripts/translate/house-style.ts writes it.
+ *
  *   npx tsx scripts/check-translations.ts            report; exit 1 on any untranslated field
  *   npx tsx scripts/check-translations.ts --purge    delete every file with one
  *   npx tsx scripts/check-translations.ts --max-lag-days 14   also fail on lag
@@ -39,6 +43,7 @@ import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { TRANSLATABLE_FIELDS } from '../src/lib/translation-fields.js';
 import { collectLags } from './check-translation-freshness.js';
+import { applyHouseStyle } from './translate/house-style.js';
 
 const ROOT = resolve(import.meta.dirname ?? '.', '..');
 const TRACKERS = join(ROOT, 'trackers');
@@ -257,6 +262,13 @@ if (invokedDirectly) {
 
   for (const line of summarize(findings)) console.log(line);
   if (findings.length) failed = true;
+
+  const style = applyHouseStyle(ROOT, { write: false });
+  console.log('');
+  console.log(style.changes.length
+    ? `House style: ${style.changes.length} Spanish text(s) in ${style.files.length} file(s) are not in its form — npx tsx scripts/translate/house-style.ts --write`
+    : 'House style: every Spanish text is in its form.');
+  for (const c of style.changes.slice(0, 3)) console.log(`    ${c.where}: ${c.was.slice(0, 80)} → ${c.now.slice(0, 80)}`);
 
   const lags = collectLags();
   const threshold = maxLag ?? 14;

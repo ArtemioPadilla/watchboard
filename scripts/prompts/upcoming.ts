@@ -26,6 +26,8 @@ export function renderUpcomingPrompt(slug: string, rows: readonly UpcomingItem[]
     '    "title": "what is due, one line, without the date", "titleEs": "the same line in Latin American Spanish",',
     '    "tentative": true, "eventId": "the event of this topic that announced it",',
     '    "sources": [{ "name": "...", "url": "https://...", "tier": 2 }] }',
+    '"title" and "titleEs" carry no full stop. "titleEs" says it in the present or the future ("Los aranceles subirán a 50%"), never with',
+    '"debe" unless somebody is obliged.',
     '"date" may be "YYYY-MM" when only the month is known. "until" only for something that lasts several days; "tentative" only',
     'when the source itself says the date may move; "eventId" only when there is such an event.',
     'ADD a row when a source you read this run states a day ahead that a reader of this topic would want to know, at most',

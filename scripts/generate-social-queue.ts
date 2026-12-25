@@ -31,6 +31,7 @@ import {
   type QueueEntry, type SocialConfig, type TweetType, type BudgetData, type HistoryEntry } from './social-types.js';
 import { isHollowDigest, postprocessEntries, mergeQueue, capContestedPerDay, capLanguagePerDay, SPANISH_LANGUAGE, BREAKING_MAX_AGE_HOURS } from './lib/social-judge.js';
 import { toSpanishLink } from './lib/social-links.js';
+import { SPANISH_STYLE } from './lib/house-style.js';
 import { RUNBOOK } from './lib/spanish-channels.js';
 import { eventPermalink } from '../src/lib/event-slug.js';
 import { loadUnverifiedEventPaths } from './lib/unverified-events-node.js';
@@ -348,7 +349,9 @@ Also write Spanish versions ("lang": "es") of at most ${es.maxPerDay} of your en
 2. then the day's top story.
 Rules for each Spanish entry:
 - It is its own JSON object, same "type", "tracker", "link", "image" and "publishAt" as the English one; single posts only ("threadTweets": null; for a thread, summarise its first post).
-- Mexican/neutral Spanish, sentence case, plain and specific. "tracker" stays "tracker" (el tracker). No anglicisms where a common Spanish word exists.
+- Mexican/neutral Spanish, sentence case, plain and specific. "tracker" is "tema". No anglicisms where a common Spanish word exists.
+- A program checks the entry by the house style:
+${SPANISH_STYLE}
 - The same figures as the English entry and the data, written exactly as the data writes them (1,200 stays 1,200); no new figure, no rounding.
 - Dates in Spanish ("el 14 de diciembre", "hoy", "ayer").
 - Same limits and checks as the English posts (first sentence under 180 characters, about 190 in all); hashtags: 1 topic tag in Spanish + ${config.hashtags.brandTag}.

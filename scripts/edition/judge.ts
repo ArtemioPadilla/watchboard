@@ -13,6 +13,7 @@ import type { Edition, EditionNext, EditionStory, Upcoming } from '../../src/lib
 import { NEXT_MAX } from '../../src/lib/edition.js';
 import { splitSentences } from '../../src/lib/digest-text.js';
 import { extractFigures, figureSet, isGrounded, pipelineSpeak } from '../lib/social-judge.js';
+import { houseSpanish } from '../lib/house-style.js';
 import { misleadingTerm } from '../lib/spanish-terms.js';
 import { checkSpanishSummary } from '../lib/spanish-channels.js';
 
@@ -155,7 +156,7 @@ export function judgeTexts(
     const out: EditionStory = { ...s, title: { ...s.title }, text: { ...s.text } };
     // Title and text go together: half a story in Spanish is not a Spanish story.
     if (!s.title.es || !s.text.es) {
-      const [title, text] = [clean(r.titleEs), clean(r.textEs)];
+      const [title, text] = [houseSpanish(clean(r.titleEs), s.title.en), houseSpanish(clean(r.textEs), s.text.en)];
       const together = checkSpanishSummary(`${title}. ${text}`.slice(0, 318), `${s.title.en}. ${s.text.en}`);
       const problem = spanishProblem(title, `${s.title.en} ${s.text.en}`, TITLE_ES)
         ?? spanishProblem(text, `${s.title.en} ${s.text.en}`, { min: 40, max: TEXT_ES_MAX })
@@ -164,7 +165,7 @@ export function judgeTexts(
     }
     const why = clean(r.whyEn);
     if (keep(`${key} · why`, englishProblem(why, corpus.get(key) ?? `${s.title.en} ${s.text.en}`, WHY))) {
-      const es = clean(r.whyEs);
+      const es = houseSpanish(clean(r.whyEs), why);
       const spanish = checkSpanishSummary(es, why);
       const problem = spanishProblem(es, why, { min: WHY.min, max: 300 }) ?? (spanish.ok ? null : spanish.reason);
       out.why = keep(`${key} · why in Spanish`, problem) ? { en: why, es } : { en: why };
@@ -179,10 +180,11 @@ export function judgeTexts(
     const where = `next ${clean(r.day)} ${clean(r.tracker)}`;
     if (!u) { keep(where, 'not one of the dates offered'); continue; }
     if (next.some((n) => n.day === u.day && n.tracker === u.tracker)) { keep(where, 'twice'); continue; }
-    const en = clean(r.en);
+    // A line of a list of dates, like the topics' own: no full stop.
+    const en = clean(r.en).replace(/(?<=[\p{L}\p{N})%])\.$/u, '');
     const grounds = `${u.sentence} ${corpus.get(`next ${u.tracker}/${u.eventId}`) ?? ''}`;
     if (!keep(where, englishProblem(en, grounds, NEXT_TEXT))) continue;
-    const es = clean(r.es);
+    const es = houseSpanish(clean(r.es), en);
     const problem = spanishProblem(es, `${en} ${u.day}`, { min: NEXT_TEXT.min, max: 200 });
     next.push({ day: u.day, tracker: u.tracker, eventId: u.eventId, eventDay: u.eventDay, text: keep(`${where} · Spanish`, problem) ? { en, es } : { en } });
   }

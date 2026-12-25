@@ -72,7 +72,9 @@ describe('judgeTexts', () => {
   it('takes only the dates it offered, once each', () => {
     const n = { day: '2026-12-24', tracker: 'russia', eventId: 'r1', en: 'The first of three holiday pauses announced by Russia is due to begin.', es: 'Debe empezar la primera de las tres pausas navideñas que anunció Rusia.' };
     const { edition, refused } = judge({}, [n, n, { ...n, day: '2026-12-25' }, { ...n, tracker: 'ukraine' }]);
-    expect(edition.next).toEqual([{ day: '2026-12-24', tracker: 'russia', eventId: 'r1', eventDay: '2026-12-20', text: { en: n.en, es: n.es } }]);
+    expect(edition.next).toEqual([{ day: '2026-12-24', tracker: 'russia', eventId: 'r1', eventDay: '2026-12-20', text: {
+      en: 'The first of three holiday pauses announced by Russia is due to begin', es: 'Empezará la primera de las tres pausas navideñas que anunció Rusia',
+    } }]);
     expect(refused.filter((r) => r.where.startsWith('next')).map((r) => r.reason)).toEqual(['twice', 'not one of the dates offered', 'not one of the dates offered']);
   });
 
