@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T05:32:37.548Z",
+  "updatedAt": "2026-12-25T05:49:26.924Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -19,12 +19,7 @@
       "outcome": "ok"
     }
   ],
-  "problems": {
-    "wf:metrics-daily.yml": {
-      "since": "2026-12-25T05:32:37.548Z",
-      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
-    }
-  },
+  "problems": {},
   "resolved": [
     {
       "key": "wf:telegram-notify.yml",
@@ -37,6 +32,12 @@
       "since": "2026-12-24T03:49:15.085Z",
       "at": "2026-12-24T14:49:20.782Z",
       "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Validate media URLs\": the job ran out of its time limit (45m0s)"
+    },
+    {
+      "key": "wf:metrics-daily.yml",
+      "since": "2026-12-25T05:32:37.548Z",
+      "at": "2026-12-25T05:49:26.924Z",
+      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
     }
   ],
   "failures": {
