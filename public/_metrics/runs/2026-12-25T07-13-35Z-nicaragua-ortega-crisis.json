@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-25T07:13:35Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nicaragua-ortega-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQWV8yOFIyb2tsN25vRlRaMGgwNHFiOVhwbVNvR1U3WERCTS0tb0ZyeUlTOUFTYjd4Z3ZIb1BPTTJDTzBDS2JHTmV4N19oMVBKcTRtTzh0RXdIR0RERURKeUlXMmZMU1laRlc4VEtrWWRwVTg0NEVBbHBlWkVFMmFZRHcyeDAyMW9HZENJRTZGeFFYVjFPOWxLbG9QVnpKT2hTcjZaWWxxY0V5VGxNdVExcGRYaTBwZnpSTGRFU2FDd1lUSENSbmR0c21pcDdJZVNaaC1Rd0hUNGMyaXlVU0NEVUhzY2hMYjdVMU13?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
