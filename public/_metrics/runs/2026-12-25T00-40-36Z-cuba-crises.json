@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-25T00:40:36Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/24/diaz-canel-pide-concretar-concepto-de-hacer-de-cuba-un-verdadero-infierno-si-la-atacan/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
