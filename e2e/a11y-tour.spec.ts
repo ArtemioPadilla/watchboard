@@ -36,7 +36,7 @@ test.describe('Onboarding tour accessibility (desktop)', () => {
     await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
     await page.getByTestId('help-toggle').click();
-    await page.getByRole('button', { name: /tour/i }).click();
+    await page.getByRole('button', { name: /Guide to the map/ }).click();
     await expect(page.getByTestId('tour-invite')).toBeVisible();
   }
 
@@ -104,7 +104,8 @@ test.describe('Onboarding tour accessibility (mobile)', () => {
     await expect(page.getByTestId('mobile-tab-live')).toBeVisible({ timeout: 90_000 });
     const dialog = page.getByTestId('tour-dialog');
     await expect(dialog).toHaveCount(0);
-    await page.getByRole('button', { name: /tour/i }).click();
+    await page.getByTestId('help-toggle').click();
+    await page.getByRole('button', { name: /Guide to the map/ }).click();
     await expect(dialog).toBeVisible();
     await expect(page.locator('[aria-modal="true"]')).toHaveCount(1);
     await expect(page.getByTestId('tour-invite')).toHaveCount(0);

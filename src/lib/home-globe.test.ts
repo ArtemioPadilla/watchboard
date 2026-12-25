@@ -124,7 +124,7 @@ describe('mostRecentPoints', () => {
 });
 
 describe('placeCounters', () => {
-  const c = (id: string, x: number, y: number, weight: number, extra: Partial<{ facing: boolean; open: boolean }> = {}) =>
+  const c = (id: string, x: number, y: number, weight: number, extra: Partial<{ facing: boolean }> = {}) =>
     ({ id, x, y, weight, facing: true, ...extra });
 
   it('places the biggest group first and drops the counters that would touch it', () => {
@@ -132,9 +132,9 @@ describe('placeCounters', () => {
     expect([...shown].sort()).toEqual(['big', 'far']);
   });
 
-  it('keeps an open list and never shows a counter on the limb', () => {
-    const shown = placeCounters([c('big', 100, 100, 25), c('open', 104, 100, 2, { open: true }), c('limb', 300, 300, 9, { facing: false })]);
-    expect([...shown].sort()).toEqual(['open']);
+  it('never shows a counter on the limb', () => {
+    const shown = placeCounters([c('big', 100, 100, 25), c('limb', 300, 300, 9, { facing: false })]);
+    expect([...shown].sort()).toEqual(['big']);
   });
 
   it('keeps every shown counter CLUSTER_MIN_PX from the others', () => {

@@ -29,7 +29,9 @@ import {
   NEWSLETTER_TOPICS,
   TOPIC_LABELS,
   resendSegmentName,
+  resendSubjectName,
   resendTopicName,
+  storyOfResendName,
 } from '../../src/lib/newsletter.js';
 import { resendClient, resolveByName, type FetchLike, type NamedResource } from '../../worker/lib/resend.js';
 import { buildAllIssues, loadCorrectionsFile, loadIssueTrackers, parseNow, writeIssues } from './build.js';
@@ -105,6 +107,13 @@ async function setup(client: ReturnType<typeof resendClient>, log: (s: string) =
   return { status: 'ok', created, existing: [], problems: [] };
 }
 
+/** The single stories with a topic in the account: a reader confirmed each. None without the key. */
+export async function chosenStories(env: SendEnv, fetch?: FetchLike): Promise<string[]> {
+  const apiKey = env.RESEND_API_KEY?.trim();
+  if (!apiKey) return [];
+  return (await resendClient({ apiKey, fetch }).listTopics()).flatMap((r) => storyOfResendName(r.name) ?? []);
+}
+
 export async function runSend(mode: SendMode, issues: readonly Issue[], env: SendEnv, deps: SendDeps = {}): Promise<SendResult> {
   const log = deps.log ?? ((s) => console.log(s));
   const sleep = deps.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
@@ -144,8 +153,8 @@ export async function runSend(mode: SendMode, issues: readonly Issue[], env: Sen
   }
 
   const seg = resolveByName(await client.listSegments(), NEWSLETTER_LOCALES.map(resendSegmentName));
-  const top = resolveByName(await client.listTopics(), NEWSLETTER_TOPICS.map(resendTopicName));
-  const missing = [...seg.missing, ...top.missing.filter((n) => issues.some((i) => resendTopicName(i.topic) === n))];
+  const top = resolveByName(await client.listTopics(), [...new Set(issues.map((i) => resendSubjectName(i.topic)))]);
+  const missing = [...seg.missing, ...top.missing];
   if (missing.length) {
     const reason = `missing in Resend: ${missing.join(', ')} — run the workflow once with mode=setup`;
     log(`::error title=Newsletter setup incomplete::${reason}`);
@@ -164,7 +173,7 @@ export async function runSend(mode: SendMode, issues: readonly Issue[], env: Sen
     const created = await client.request<{ id: string }>('POST', '/broadcasts', {
       name: issue.name,
       segment_id: seg.ids.get(resendSegmentName(issue.locale)),
-      topic_id: top.ids.get(resendTopicName(issue.topic)),
+      topic_id: top.ids.get(resendSubjectName(issue.topic)),
       from: env.NEWSLETTER_FROM?.trim() || DEFAULT_NEWSLETTER_FROM,
       subject: issue.subject,
       html: issue.html,
@@ -221,6 +230,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         now,
         corrections: loadCorrectionsFile(root),
         postalAddress: process.env.NEWSLETTER_POSTAL_ADDRESS,
+        stories: mode === 'dry-run' ? [] : await chosenStories({ RESEND_API_KEY: process.env.RESEND_API_KEY }),
       });
   const out = arg('--out');
   if (out) writeIssues(issues, out);

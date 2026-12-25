@@ -14,17 +14,15 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto('./map/', { waitUntil: 'domcontentloaded' });
-    const card = page.locator('.broadcast-lower-third.visible');
+    const card = page.locator('.broadcast-lower-third');
     await expect(card).toHaveCount(1);
     await expect(card.locator('.broadcast-lt-name')).not.toBeEmpty();
     await ctx.close();
   });
 
   test('hydrating the server-rendered ticker does not pause the broadcast by itself', async ({ page }) => {
-    // The ticker centres its active item when it mounts. Its scroll handler
-    // treats a scroll as the visitor's and pauses + dims the page, so before
-    // the guard every load showed "Resuming in 15s" over the globe controls
-    // (since audit F1 a pause shows the "Resume tour" button instead).
+    // The ticker centres its active item when it mounts, which once read as
+    // the visitor's own scroll and paused the tour on every load.
     await page.addInitScript(TOUR_DONE);
     await page.goto('./map/', { waitUntil: 'load' });
     await waitForCommandCenter(page);
@@ -34,25 +32,20 @@ test.describe('home: server-rendered lower-third and ticker (F-07, F-10)', () =>
     await expect(page.locator('.skip-link')).toBeFocused();
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     for (let i = 0; i < 5; i++) {
-      await expect(page.locator('.broadcast-resume-btn')).toHaveCount(0);
-      await expect(page.locator('.broadcast-dim-overlay')).toHaveCount(0);
+      await expect(page.getByTestId('tour-toggle')).toHaveText(/Pause the tour/);
       await page.waitForTimeout(1_000);
     }
   });
 
-  test('the ticker never reads "BREAKING BREAKING"', async ({ page }) => {
+  test('the ticker says each topic once', async ({ page }) => {
     await page.goto('./map/', { waitUntil: 'load' });
     // The ticker is filled after hydration.
     await waitForCommandCenter(page);
-    const label = page.locator('.broadcast-ticker-label');
-    await expect(label).toHaveText('Watchboard');
-    // Each breaking item carries the tag once; trending items carry none.
-    const items = page.locator('.broadcast-ticker-item:has(.broadcast-ticker-breaking-tag)');
-    const n = await items.count();
-    for (let i = 0; i < n; i++) {
-      await expect(items.nth(i).locator('.broadcast-ticker-breaking-tag')).toHaveCount(1);
-      await expect(items.nth(i)).toHaveClass(/\bbreaking\b/);
-    }
+    await expect(page.locator('.broadcast-ticker-item').first()).toBeVisible();
+    // Breaking topics stood at its start and again in their place (Yemen, plan 3.7).
+    const texts = await page.locator('.broadcast-ticker-item').allTextContents();
+    expect(new Set(texts).size).toBe(texts.length);
+    for (const text of texts) expect(text.match(/Breaking/g)?.length ?? 0, text).toBeLessThanOrEqual(2);
   });
 });
 

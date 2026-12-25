@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
-import { computeRelevanceScore, sortByRelevance, sortByActivity, snapshotTime, ACTIVITY_WEIGHT, INTEREST_BONUS } from './relevance';
+import { computeRelevanceScore, sortByRelevance, sortByActivity, snapshotTime, ACTIVITY_WEIGHT } from './relevance';
 
 const NOW = new Date().toISOString();
 
@@ -43,33 +43,6 @@ describe('sorting', () => {
   });
 });
 
-describe('interests', () => {
-  const base = { lastUpdated: NOW, isFollowed: false, activityScore: 50 };
-  it('adds INTEREST_BONUS only on a match', () => {
-    expect(INTEREST_BONUS).toBe(10);
-    expect(computeRelevanceScore({ ...base, matchesInterest: true }) - computeRelevanceScore(base))
-      .toBeCloseTo(INTEREST_BONUS, 5);
-    expect(computeRelevanceScore({ ...base, matchesInterest: false })).toBeCloseTo(computeRelevanceScore(base), 5);
-  });
-  it('ranks a matching tracker above an otherwise equal one', () => {
-    const a = { slug: 'a', lastUpdated: NOW, activity: { score: 50 }, domain: 'conflict' };
-    const b = { slug: 'b', lastUpdated: NOW, activity: { score: 50 }, domain: 'science' };
-    expect(sortByRelevance([a, b], [], { domains: ['science'], regions: [] }).map(t => t.slug)).toEqual(['b', 'a']);
-  });
-  it('is identical to today without interests', () => {
-    const list = [
-      { slug: 'a', lastUpdated: NOW, activity: { score: 10 }, domain: 'science' },
-      { slug: 'b', lastUpdated: NOW, activity: { score: 90 }, domain: 'conflict' },
-    ];
-    expect(sortByRelevance(list, [], { domains: [], regions: [] })).toEqual(sortByRelevance(list, []));
-  });
-  it('keeps follow (+15) above interest (+10)', () => {
-    const followed = { slug: 'f', lastUpdated: NOW, activity: { score: 50 }, domain: 'conflict' };
-    const interesting = { slug: 'i', lastUpdated: NOW, activity: { score: 50 }, domain: 'science' };
-    expect(sortByRelevance([interesting, followed], ['f'], { domains: ['science'], regions: [] })[0].slug).toBe('f');
-  });
-});
-
 // F-02: the homepage stories are ranked on the server at build time and again
 // in the browser at hydration. Recency decays with the wall clock, so the same
 // pair can swap places between the two renders (React #418).
@@ -85,7 +58,7 @@ describe('reference time', () => {
   ];
   const orderAt = (wallClock: number, now?: number) => {
     vi.useFakeTimers({ now: wallClock });
-    return sortByRelevance(pair, [], undefined, now).map(t => t.slug);
+    return sortByRelevance(pair, [], now).map(t => t.slug);
   };
 
   it('the wall-clock order really does change with time (the hazard)', () => {

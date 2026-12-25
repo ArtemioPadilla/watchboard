@@ -3,7 +3,6 @@
 @import './command-center-mobile.css';
 @import './broadcast.css';
 @import './mobile-stories.css';
-@import './desktop-stories.css';
 @import './social-command-center.css';
 @import './push-notifications.css';
 
@@ -1383,29 +1382,25 @@ body::before {
   width: 100%;
   height: 100%;
 }
-/* Radio layer status line (GlobePanel), left of the toggle button: loading,
-   attribution once loaded, or the error with a retry. */
+/* What the radio layer says (loading, whose data it is, an error with a retry):
+   under its button, on its own ground. Across the globe nobody could read it. */
 .cc-radio-layer-status {
   position: absolute;
-  top: 44px;
-  right: 44px;
+  top: calc(var(--cc-nav-h, 46px) + 86px);
+  right: 10px;
   z-index: 15;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  max-width: calc(100% - 60px);
-  height: 28px;
-  padding: 0 8px;
-  background: var(--scrim);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-family: var(--font-text);
-  font-size: var(--size-note);
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  animation: fadeSlideIn 0.2s ease;
+  gap: 2px 6px;
+  max-width: min(260px, calc(100% - 20px));
+  min-height: 28px;
+  padding: 4px 10px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-panel);
+  font: 400 var(--size-note)/1.35 var(--font-text);
+  color: var(--text-primary);
 }
 .cc-radio-layer-error { color: var(--accent-red); border-color: var(--accent-red); }
 .cc-radio-layer-status button {
@@ -1416,9 +1411,6 @@ body::before {
   padding: 0;
   cursor: pointer;
   text-decoration: underline;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cc-radio-layer-status { animation: none; }
 }
 
 /* ─── The home map: its bar, its list and what stands over the globe ─── */
@@ -1446,7 +1438,8 @@ body::before {
 .cc-alerts-btn.has-critical:not([aria-pressed='true']) { border-color: var(--alert); color: var(--alert); }
 .cc-alerts-btn.has-critical span[aria-hidden] { animation: alerts-pulse 1.6s ease-in-out 3; }
 @keyframes alerts-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.cc-alerts-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cc-alerts-count b { font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .cc-alerts-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* The two switches over the globe. */
 .cc-globe .globe-lights-toggle,
@@ -1454,21 +1447,18 @@ body::before {
 .cc-globe .globe-radio-toggle { top: calc(var(--cc-nav-h, 46px) + 48px); }
 /* The marks set enormous z-indexes of their own: they stay under what stands over the globe. */
 .cc-globe-canvas { isolation: isolate; }
-.command-center-root:has(.cc-cluster--open) .broadcast-lower-third { opacity: 0; pointer-events: none; }
 .cc-globe-tip { padding: 6px 10px; font-size: var(--size-control); pointer-events: none; }
-.cc-globe-hint {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 5px 12px;
-  background: var(--panel);
-  border-top: 1px solid var(--border);
-  font: 400 var(--size-note)/1.3 var(--font-text);
-  color: var(--text-secondary);
-  pointer-events: none;
-}
-
 /* Search and how the list is ordered. */
-.cc-search { flex-shrink: 0; padding: 10px 12px 6px; }
+/* The list scrolls whole, with the search always in sight. */
+.cc-sidebar-inner { height: 100%; overflow-y: auto; scroll-padding-top: 56px; background: var(--bg-primary); scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.cc-sidebar-inner:focus { outline: none; }
+.cc-search { position: sticky; top: 0; z-index: 5; padding: 10px 12px 6px; background: var(--bg-primary); }
+.cc-feed { padding: 4px 0 24px; }
+/* The list closed: the first topics by their picture, as wide as they are. */
+.cc-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; padding: 10px 0; overflow-y: auto; scrollbar-width: none; }
+.cc-rail-topic { flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--bg-card); font-size: var(--size-title); line-height: 1; cursor: pointer; }
+.cc-rail-topic:hover { border-color: var(--text-secondary); }
+.cc-rail-topic:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
 .cc-list-close ~ .cc-sidebar-inner .cc-search { padding-right: 54px; }
 .cc-list-close { position: absolute; top: calc(var(--cc-nav-h, 46px) + 12px); right: 12px; z-index: 10; }
 .cc-search-input {
@@ -1485,34 +1475,15 @@ body::before {
 .cc-search-input::placeholder { color: var(--text-secondary); opacity: 1; }
 .cc-search-input:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
 
-/* What moves along the bottom when there is no tour. */
-.cc-ticker {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  height: 36px;
-  overflow: hidden;
-  background: var(--panel-solid);
-  border-top: 1px solid var(--border);
-  font: 400 var(--size-control)/1.2 var(--font-text);
-}
-.cc-ticker-label { flex-shrink: 0; padding: 0 12px; font-weight: 600; color: var(--text-secondary); }
-.cc-ticker-label.is-breaking { color: var(--alert); }
-.cc-ticker-track { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
-.cc-ticker-item { margin-right: 24px; color: var(--text-primary); text-decoration: none; }
-.cc-ticker-item b { font-weight: 600; }
-.cc-ticker-item:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.cc-ticker-headline { margin-left: 6px; color: var(--text-secondary); }
-
 /* Help and shortcuts. */
 .tour-skip { position: absolute; top: 6px; right: 6px; }
 .cc-help { position: absolute; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--scrim); }
 .cc-help-panel { width: min(420px, 92%); max-height: 90%; padding: 20px 24px; overflow-y: auto; box-shadow: var(--shadow-panel); font-size: var(--size-control); }
 .cc-help-tour { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 .cc-help-title { margin: 16px 0 8px; font: 600 var(--size-title)/1.2 var(--font-title); }
-.cc-help-interests { margin: 0 -12px; }
+.cc-help-areas { margin: 0 -12px; }
+.cc-help-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 0; }
+.cc-help-row a { color: var(--accent-blue); }
 .cc-help-keys { display: grid; gap: 8px; }
 .cc-help-keys > div { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); }
 .cc-help kbd { min-width: 34px; padding: 2px 8px; border: 1px solid var(--border-light); border-radius: 6px; font: 500 var(--size-note)/1.4 var(--font-text); color: var(--text-primary); text-align: center; }
@@ -1521,9 +1492,9 @@ body::before {
 
 /* Two or more topics side by side. */
 .cc-compare { position: absolute; inset: auto 0 0; z-index: 90; pointer-events: none; }
-.cc-compare-panel { display: flex; flex-direction: column; max-height: 300px; overflow: hidden; background: var(--panel-solid); border-top: 1px solid var(--border-light); box-shadow: var(--shadow-panel); font: 400 var(--size-control)/1.35 var(--font-text); color: var(--text-primary); pointer-events: auto; }
+.cc-compare-panel { display: flex; flex-direction: column; max-height: min(420px, 60vh); overflow: hidden; background: var(--panel-solid); border-top: 1px solid var(--border-light); box-shadow: var(--shadow-panel); font: 400 var(--size-control)/1.35 var(--font-text); color: var(--text-primary); pointer-events: auto; }
 .cc-compare-head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: 8px 16px; border-bottom: 1px solid var(--border); }
-.cc-compare-title { font: 600 var(--size-title)/1.2 var(--font-title); }
+.cc-compare-title { margin: 0; font: 600 var(--size-title)/1.2 var(--font-title); }
 .cc-compare-scroll { flex: 1; overflow: auto; padding: 0 16px 10px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .cc-compare table { width: 100%; border-collapse: collapse; }
 .cc-compare th, .cc-compare td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: baseline; font-weight: 400; }
@@ -1534,83 +1505,9 @@ body::before {
 .cc-compare-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cc-compare-remove { min-width: 24px; min-height: 24px; padding: 0; background: none; border: 0; color: var(--text-secondary); font: inherit; cursor: pointer; }
 .cc-compare-remove:hover { color: var(--text-primary); }
-.cc-compare-none { color: var(--text-muted); }
-
-/* ─── Sidebar Hero Card ─── */
-.cc-hero-card {
-  display: flex;
-  gap: 12px;
-  padding: 14px;
-  margin: 8px 10px 4px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  cursor: pointer;
-}
-.cc-hero-card:hover { border-color: var(--text-secondary); }
-.cc-hero-card:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
-.cc-hero-thumb {
-  width: 96px;
-  height: 96px;
-  border-radius: 6px;
-  flex-shrink: 0;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.cc-hero-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cc-hero-thumb-icon { font-size: 2.6rem; opacity: 0.7; }
-.cc-hero-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-family: var(--font-text);
-}
-.cc-hero-context { font-size: var(--size-note); color: var(--text-secondary); }
-.cc-hero-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.cc-hero-name { font-size: var(--size-control); font-weight: 600; color: var(--text-primary); }
-/* "Live" is a word with a dot, wherever the map says it (no box of its own). */
-.cc-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font: 500 var(--size-note)/1.2 var(--font-text);
-  color: var(--live);
-  white-space: nowrap;
-}
-.cc-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.cc-state { font: 400 var(--size-note)/1.2 var(--font-text); color: var(--text-secondary); white-space: nowrap; }
-.cc-hero-headline {
-  font-size: var(--size-body);
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--text-primary);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin-top: 2px;
-}
-.cc-hero-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 4px;
-  font-size: var(--size-note);
-  color: var(--text-secondary);
-}
-
-/* Mid-width (768-1279px): smaller thumb */
-@media (min-width: 768px) and (max-width: 1279px) {
-  .cc-hero-thumb { width: 64px; height: 64px; }
-  .cc-hero-thumb-icon { font-size: var(--size-headline); }
-  .cc-hero-headline { font-size: var(--size-control); -webkit-line-clamp: 2; }
-}
+.cc-compare-none { margin: 10px 0 4px; color: var(--text-secondary); }
+.cc-compare td span { display: block; }
+.cc-compare td small { display: block; font-size: var(--size-note); color: var(--text-secondary); }
 
 /* ─── The topic picked in the list ─── */
 .cc-tracker-expanded {
@@ -1623,12 +1520,16 @@ body::before {
 }
 .cc-sel-head { display: flex; align-items: flex-start; gap: 10px; }
 .cc-sel-head > div { flex: 1; min-width: 0; }
-.cc-sel-name { font-size: var(--size-body); font-weight: 600; line-height: 1.25; color: var(--text-primary); }
+.cc-sel-icon { font-size: var(--size-title); line-height: 1; }
+.cc-sel-name { margin: 0; font-size: var(--size-body); font-weight: 600; line-height: 1.25; color: var(--text-primary); }
 .cc-sel-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: 1px; }
-.cc-sel-when { margin-top: 2px; font-size: var(--size-note); color: var(--text-secondary); }
-.cc-sel-when > span { margin-left: 8px; }
+.cc-sel-when { margin: 2px 0 0; font-size: var(--size-note); color: var(--text-secondary); }
 .cc-sel-close { min-width: 28px; min-height: 28px; width: 28px; }
 .cc-sel-headline { margin: 8px 0 0; font-size: var(--size-control); line-height: 1.4; color: var(--text-primary); }
+.cc-sel-summary { margin: 6px 0 0; font-size: var(--size-control); line-height: 1.5; color: var(--text-secondary); }
+.cc-sel-picture { position: relative; height: 120px; margin-top: 10px; overflow: hidden; border-radius: var(--radius-panel); background: var(--bg-secondary); }
+.cc-sel-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cc-sel-picture span { position: absolute; right: 6px; bottom: 6px; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--panel); font-size: var(--size-note); color: var(--text-primary); }
 .cc-kpi-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
 .cc-kpi-row > div { min-width: 0; }
 .cc-kpi-value { display: block; font: 600 var(--size-title)/1.1 var(--font-title); font-variant-numeric: lining-nums; color: var(--text-primary); }
@@ -1784,6 +1685,12 @@ body::before {
   opacity: 1;
 }
 
+/* A finger cannot hover: there the star is always drawn, and as big as a finger. */
+@media (hover: none), (max-width: 767px) {
+  .cc-feed-actions { opacity: 1; margin-right: -8px; }
+  .cc-feed-action { min-width: 40px; min-height: 40px; font-size: var(--size-title); }
+}
+
 /* ─── Sidebar Inline Tabs ─── */
 .cc-feed-tabrow {
   display: flex;
@@ -1930,6 +1837,7 @@ body::before {
 .alerts-action:hover { color: var(--text-primary); border-color: var(--text-muted); }
 .alerts-item-detail { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 0 10px; font-size: var(--size-note); color: var(--text-secondary); }
 .alerts-empty { padding: 14px 10px; font-size: var(--size-note); color: var(--text-muted); text-align: center; }
+.alerts-footer p { margin: 0 0 6px; color: var(--text-secondary); }
 .alerts-footer { padding: 10px 12px; border-top: 1px solid var(--border); font-size: var(--size-note); }
 .alerts-footer a { color: var(--accent-blue); text-decoration: none; }
 @media (max-width: 767px) {
@@ -2214,50 +2122,27 @@ body::before {
 .cc-sort-label { margin-right: 2px; }
 .cc-sort-group { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 /* A radio and a disclosure, so the selected look is asked for by class. */
-.cc-sort-option, .interest-chip { min-height: 28px; padding: 0 0.75rem; }
-.cc-sort-option.active, .interest-chip.active { border-color: var(--selected-bg); background: var(--selected-bg); color: var(--selected-text); }
-/* Declared interest chips (sidebar block + ? overlay + tour) */
-.interest-chips { padding: 6px 12px; font-family: var(--font-text); }
-.interest-chips-group { margin-top: 6px; }
-.interest-chips-label { font-size: var(--size-note); color: var(--text-secondary); margin-bottom: 4px; }
-.interest-chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.interest-chip.active .wb-count { color: inherit; }
-.interest-chips-hint { font-size: var(--size-note); color: var(--text-secondary); margin: 0 0 4px; line-height: 1.4; }
-.interest-chips-clear { margin-top: 8px; }
-/* Interests nudge (spec 2026-09-23 §2): one line under the sort bar, shown once. */
-.cc-interests-nudge { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; font: 400 var(--size-note)/1.4 var(--font-text); color: var(--text-secondary); }
-.cc-interests-nudge-text { flex: 1 1 12rem; min-width: 0; }
-/* Tap targets (spec 2026-09-23 §3.1, WCAG 2.5.8): 24 px everywhere, 32 px on
-   phones. 32 not 44: up to 23 chips must leave the feed on the first 740 px
-   screen. Phones only (no `pointer: coarse` branch): wide touch devices keep
-   the 24 px base, so there is no second, untested desktop layout.
-   Covers the nudge buttons too (they are .cc-sort-option). */
+.cc-sort-option, .area-chip { min-height: 28px; padding: 0 0.75rem; }
+.cc-sort-option.active { border-color: var(--selected-bg); background: var(--selected-bg); color: var(--selected-text); }
+/* Follow a whole area: in the list, the help, the tour and /topics/. */
+.area-chips { padding: 6px 12px; font-family: var(--font-text); }
+.area-chips [role='group'] { margin-top: 8px; }
+.area-chips-label { margin-bottom: 4px; font-size: var(--size-note); color: var(--text-secondary); }
+.area-chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.area-chips-hint { margin: 0 0 4px; font-size: var(--size-control); line-height: 1.45; color: var(--text-secondary); }
 /* Radio pill Retry: was padding 0 at 0.56rem (~11 px tall). */
 .cc-radio-layer-status button { min-height: 24px; padding: 0 6px; display: inline-flex; align-items: center; }
 @media (max-width: 767px) {
-  .cc-sort-option, .interest-chip { min-height: 32px; }
+  .cc-sort-option, .area-chip { min-height: 32px; }
   .cc-radio-layer-status button { min-height: 32px; }
 }
-/* Phones: the two switches are 44 px and stand one under the other, below the
-   bar; the radio's status keeps clear of both. */
+/* Phones: the two switches are 44 px and stand one under the other, below the bar. */
 @media (max-width: 767px) {
   .cc-globe .globe-lights-toggle,
   .cc-globe .globe-radio-toggle { top: 48px; width: 44px; height: 44px; z-index: 60; }
   .cc-globe .globe-radio-toggle { top: 100px; }
-  /* May wrap to two lines: nowrap + overflow:hidden (global.css:3452-3454)
-     clipped the attribution and the pt/fr error + Retry at 280 px. */
-  .cc-globe .cc-radio-layer-status {
-    top: 106px;
-    right: 62px;
-    height: auto;
-    min-height: 32px;
-    max-width: calc(100% - 80px);
-    padding: 4px 8px;
-    line-height: 1.3;
-    white-space: normal;
-    flex-wrap: wrap;
-    z-index: 60;
-  }
+  /* At the foot of a globe this small, clear of what is on it. */
+  .cc-globe .cc-radio-layer-status { inset: auto 10px 8px auto; max-width: calc(100% - 20px); z-index: 60; }
 }
 .cc-feed-events { font-size: var(--size-note); color: var(--text-secondary); white-space: nowrap; }
 .source-summary-more { justify-content: flex-end !important; } .source-summary-more a { color: var(--accent-blue); text-decoration: none; font-size: var(--size-note); }
@@ -2327,7 +2212,6 @@ body::before {
   height: 0;
   pointer-events: none;
 }
-.cc-cluster--open { z-index: 2147483000 !important; }
 .cc-cluster-count {
   position: absolute;
   left: 16px;
@@ -2360,47 +2244,33 @@ body::before {
   line-height: 16px;
   text-align: center;
 }
-.cc-cluster-count:hover .cc-cluster-chip,
-.cc-cluster--open .cc-cluster-chip { border-color: var(--text-primary); background: var(--accent-blue); }
+.cc-cluster-count:hover .cc-cluster-chip { border-color: var(--text-primary); background: var(--accent-blue); }
 /* A counter that would touch a bigger group's is hidden (placeCounters in
    home-globe.ts); its marker stays on the globe and still opens the list. */
-.cc-cluster--crowded:not(.cc-cluster--open) > .cc-cluster-count { visibility: hidden; }
+.cc-cluster--crowded > .cc-cluster-count { visibility: hidden; }
 .cc-cluster-count:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px; border-radius: 12px; }
-.cc-cluster-list {
+/* What a number of the globe stands for: over the list on a computer, the whole map on a phone. */
+.cc-group {
   position: absolute;
-  left: 16px;
-  top: 14px;
-  margin: 0;
-  padding: 4px;
-  list-style: none;
-  min-width: 180px;
-  max-height: 260px;
+  inset: calc(var(--cc-nav-h, 46px) + 8px) 12px 12px auto;
+  z-index: 62;
+  width: min(416px, calc(100% - 24px));
   overflow-y: auto;
-  background: var(--panel);
+  background: var(--panel-solid);
   border: 1px solid var(--border-light);
-  border-radius: 6px;
+  border-radius: var(--radius-panel);
   box-shadow: var(--shadow-panel);
-  pointer-events: auto;
-}
-.cc-cluster-list[hidden] { display: none; }
-.cc-cluster-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 28px;
-  padding: 4px 8px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text-primary);
   font-family: var(--font-text);
-  font-size: var(--size-note);
-  text-align: left;
-  white-space: nowrap;
-  cursor: pointer;
 }
-.cc-cluster-item:hover,
-.cc-cluster-item:focus-visible { background: var(--accent-blue-dim); outline: none; }
-.cc-cluster-item[aria-current='true'] { font-weight: 600; box-shadow: inset 2px 0 0 var(--text-primary); }
-.cc-cluster-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.cc-group header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--panel-solid); border-bottom: 1px solid var(--border); }
+.cc-group h2 { margin: 0; font: 600 var(--size-title)/1.2 var(--font-title); }
+.cc-group h2:focus { outline: none; }
+.cc-group ul { margin: 0; padding: 0; list-style: none; }
+.cc-group li + li { border-top: 1px solid var(--border); }
+.cc-group li a { display: grid; gap: 2px; padding: 11px 14px; color: var(--text-primary); text-decoration: none; }
+.cc-group li a:hover, .cc-group li a:focus-visible { background: var(--fill-hover); }
+.cc-group li b { font-size: var(--size-body); font-weight: 600; }
+.cc-group li b ~ span { font-size: var(--size-control); line-height: 1.4; color: var(--text-secondary); }
+@media (max-width: 767px) {
+  .cc-group { inset: 0; width: auto; border: 0; border-radius: 0; }
+}

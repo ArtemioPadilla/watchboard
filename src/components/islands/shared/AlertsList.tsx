@@ -20,7 +20,8 @@ interface Props {
   quakes?: QuakeAlert[];
   filter: AlertFilter;
   onFilter: (f: AlertFilter) => void;
-  onSelect?: (entry: AlertEntry) => void;
+  /** Opens the topic of an alert; false when it has none here, and the alert's details open instead. */
+  onSelect?: (entry: AlertEntry) => boolean;
   onLocate?: (lat: number, lon: number, label: string) => void;
   /** Hide the filter row (mobile tracker feed shows one tracker only). */
   compact?: boolean;
@@ -144,10 +145,7 @@ export default function AlertsList({ entries, quakes = [], filter, onFilter, onS
                   type="button"
                   className="alerts-item-main"
                   onClick={() => {
-                    setExpanded(open ? null : e.id);
-                    onSelect?.(e);
-                    // An alert with coordinates flies to the point, not just the tracker centre.
-                    if (e.geo && onLocate) onLocate(e.geo.lat, e.geo.lon, e.geo.place ?? e.title);
+                    if (!onSelect?.(e)) setExpanded(open ? null : e.id);
                   }}
                   aria-expanded={open}
                 >

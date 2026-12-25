@@ -16,7 +16,7 @@
  *   2. events  — event partitions of the last `RECENT_EVENT_DAYS` (7) days,
  *                then the events of the published storylines, whatever their
  *                age (`/es/hilos/` tells them all, plan 5.2); before them the
- *                names of a topic, after them its written figures
+ *                names of a topic and its newest event's title, after them its written figures
  *                (page-words.ts)
  *   3. digests — digest entries dated in the last `RECENT_DIGEST_DAYS` (14)
  *   4. backlog — everything else: event partitions of the last

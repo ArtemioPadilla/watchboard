@@ -73,7 +73,7 @@ test.describe('Panel focus management', () => {
   });
 
   test('dossier from the keyboard on the homepage: Enter on a country in the GEO view', async ({ page }) => {
-    await page.goto('./#geo', { waitUntil: 'load' });
+    await page.goto('./map/#geo', { waitUntil: 'load' });
     await waitForCommandCenter(page);
 
     const region = page.locator('[role="button"][aria-expanded]').filter({ hasText: 'Middle East' }).first();

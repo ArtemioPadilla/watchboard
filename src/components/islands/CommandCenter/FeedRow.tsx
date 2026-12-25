@@ -1,17 +1,17 @@
-import { memo, useRef, useEffect } from 'react';
+import { memo } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
 import { relativeTime } from '../../../lib/event-utils';
-import { eventCount, t, trackerHref, type Locale } from '../../../i18n/translations';
+import { eventCount, t, tf, trackerHref, type Locale } from '../../../i18n/translations';
 import { isNewTabClick } from '../../../lib/link-click';
 import { localizedHeadline } from '../../../lib/fallback-lang';
+import { staticUpdatedText } from '../FreshnessBadge';
 import { isKeyboardClick, requestOpenLinkFocus } from './keyboard-open';
-import { scrollWithin } from '../../../lib/scroll-within';
 
 interface Props {
   tracker: TrackerCardData;
-  isHovered: boolean;
   isFollowed: boolean;
   isCompared: boolean;
+  /** Where the tour of the globe is. It marks the row; the list never moves to it. */
   isLive: boolean;
   isDimmed: boolean;
   /** The list is ordered by activity: say how many events put the topic there. */
@@ -26,7 +26,6 @@ interface Props {
 
 export default memo(function FeedRow({
   tracker,
-  isHovered,
   isFollowed,
   isCompared,
   isLive,
@@ -39,15 +38,6 @@ export default memo(function FeedRow({
   onToggleFollow,
   onToggleCompare,
 }: Props) {
-  const rowRef = useRef<HTMLDivElement>(null);
-
-  // Auto-scroll into view when hovered (mirrors old TrackerRow behavior)
-  useEffect(() => {
-    if (isHovered && rowRef.current) {
-      scrollWithin(rowRef.current);
-    }
-  }, [isHovered]);
-
   const { text: headline, lang: headlineLang } = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
 
   // The row is not itself a button: it holds the follow/compare buttons, and
@@ -67,7 +57,6 @@ export default memo(function FeedRow({
 
   return (
     <div
-      ref={rowRef}
       className={`cc-feed-row${isLive ? ' cc-tracker-live' : ''}${isDimmed ? ' cc-feed-row-dim' : ''}`}
       data-tracker-slug={tracker.slug}
       data-domain={tracker.domain ?? ''}
@@ -95,13 +84,13 @@ export default memo(function FeedRow({
         <span className="cc-feed-body">
           <span className="cc-feed-top">
             <span className="cc-feed-name">{tracker.shortName}</span>
-            {isLive && <span className="cc-feed-live-dot" role="img" aria-label={t('cc.live', locale)} />}
+            {isLive && <span className="cc-feed-live-dot" role="img" aria-label={t('cc.featuredByBroadcast', locale)} />}
           </span>
           {headline && <span className="cc-feed-headline" lang={headlineLang}>{headline}</span>}
         </span>
       </a>
       <div className="cc-feed-right">
-        <span className="cc-feed-time" suppressHydrationWarning>
+        <span className="cc-feed-time" title={staticUpdatedText(tracker.lastUpdated, locale)} suppressHydrationWarning>
           {relativeTime(tracker.lastUpdated, locale)}
         </span>
         {showEvents && (
@@ -109,22 +98,25 @@ export default memo(function FeedRow({
             {eventCount(tracker.recentEventCount ?? 0, locale)}
           </span>
         )}
+        {/* Not Tab stops, or the list has 400: the chosen topic's card has both, and F and C. */}
         <div className="cc-feed-actions">
           <button
             type="button"
+            tabIndex={-1}
             className={`cc-feed-action cc-feed-follow${isFollowed ? ' is-on' : ''}`}
             onClick={(e) => { e.stopPropagation(); onToggleFollow(tracker.slug); }}
-            title={isFollowed ? t('sidebar.unfollow', locale) : t('sidebar.follow', locale)}
-            aria-label={isFollowed ? t('sidebar.unfollow', locale) : t('sidebar.follow', locale)}
+            title={tf(isFollowed ? 'sidebar.unfollow' : 'sidebar.follow', locale, { name: tracker.shortName })}
+            aria-label={tf(isFollowed ? 'sidebar.unfollow' : 'sidebar.follow', locale, { name: tracker.shortName })}
           >
             {isFollowed ? '★' : '☆'}
           </button>
           <button
             type="button"
+            tabIndex={-1}
             className={`cc-feed-action cc-feed-compare${isCompared ? ' is-on' : ''}`}
             onClick={(e) => { e.stopPropagation(); onToggleCompare(tracker.slug); }}
-            title={isCompared ? t('sidebar.removeFromComparison', locale) : t('sidebar.addToComparison', locale)}
-            aria-label={isCompared ? t('sidebar.removeFromComparison', locale) : t('sidebar.addToComparison', locale)}
+            title={tf(isCompared ? 'sidebar.removeFromComparison' : 'sidebar.addToComparison', locale, { name: tracker.shortName })}
+            aria-label={tf(isCompared ? 'sidebar.removeFromComparison' : 'sidebar.addToComparison', locale, { name: tracker.shortName })}
           >
             {isCompared ? '◆' : '◇'}
           </button>

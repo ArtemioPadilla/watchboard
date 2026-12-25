@@ -28,12 +28,17 @@ export function loadFollows(): string[] {
   }
 }
 
-/** Follow or stop following. Returns the new list, which every mount also hears. */
-export function toggleFollow(slug: string): string[] {
-  const next = toggled(loadFollows(), slug);
+/** Replace the list. Returns it as kept; every mount also hears it. */
+export function followAll(slugs: readonly string[]): string[] {
+  const next = [...new Set(slugs)];
   try { localStorage.setItem(FOLLOWS_KEY, JSON.stringify(next)); } catch { /* full or closed: this page still hears it */ }
   window.dispatchEvent(new CustomEvent(FOLLOWS_CHANGED_EVENT, { detail: next }));
   return next;
+}
+
+/** Follow or stop following one. */
+export function toggleFollow(slug: string): string[] {
+  return followAll(toggled(loadFollows(), slug));
 }
 
 /** Hear changes made on this page and in the reader's other tabs. */

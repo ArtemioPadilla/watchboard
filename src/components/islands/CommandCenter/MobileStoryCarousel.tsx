@@ -1,304 +1,155 @@
-import { useRef, useCallback, useEffect, useMemo, useState } from 'react';
+import { useRef, useEffect, useMemo, useState } from 'react';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
-import { showsDayCount } from '../../../lib/day-count';
-import { haptic } from '../../../lib/haptic';
-import { relativeTime } from '../../../lib/event-utils';
-import { t, tf, trackerHref, type Locale } from '../../../i18n/translations';
-import { useLocale } from '../../../i18n/useLocale';
-import ImageCarousel from './ImageCarousel';
+import { formatShortDate, t, tf, trackerHref, type Locale } from '../../../i18n/translations';
 import { useStoryState } from './useStoryState';
-import { resetTour } from '../../../lib/onboarding';
-import MobileOnboarding, { MOBILE_TOUR_REPLAY_EVENT } from '../Onboarding/MobileOnboarding';
-import { useTrackerDetail, prefetchTrackerDetail, getCachedDetail } from './useTrackerDetail';
-import type { Interests } from '../../../lib/interests';
-import MotionToggle from '../shared/MotionToggle';
+import MobileOnboarding from '../Onboarding/MobileOnboarding';
+import { sayIn, useTrackerDetail, prefetchTrackerDetail } from './useTrackerDetail';
 import { useMotionPreference } from '../shared/useMotionPreference';
+import { formatAgo } from '../FreshnessBadge';
 import { isNewTabClick } from '../../../lib/link-click';
-import { fallbackLang, localizedHeadline } from '../../../lib/fallback-lang';
+import { localizedHeadline } from '../../../lib/fallback-lang';
 import { domainGradient } from '../../../lib/domain-gradients';
 import { cardMapUrls, isOsmTile, thumbReferrerPolicy } from '../../../lib/map-tile';
 import { scrollWithin } from '../../../lib/scroll-within';
-
-// ── Types ──
+import { takeOpenLinkFocus } from './keyboard-open';
 
 interface Props {
   trackers: TrackerCardData[];
   basePath: string;
   followedSlugs?: string[];
-  interests?: Interests;
+  onToggleFollow: (slug: string) => void;
+  /** The topic the reader chose: its card takes the place of the stories until it is closed. */
+  selected?: TrackerCardData;
+  onClose: () => void;
+  /** The topic on the card, for the globe to go to. */
   onTrackerChange?: (slug: string) => void;
-  /** When false, suppresses rAF auto-advance + localStorage writes. Used so
-   *  the SSR-rendered carousel doesn't waste CPU on desktop or hidden tabs. */
+  /** False on a computer and in the other tab: the card is in the page's HTML and does nothing. */
   enabled?: boolean;
-  /** False while the carousel is scrolled out of view: the story waits. */
-  onScreen?: boolean;
-  /** Page locale when the parent knows it at build time (CommandCenter's
-   *  initialLocale): the circles' links are in the server HTML, and the hook
-   *  alone renders English there, so /es/ linked to the English dashboards. */
-  locale?: Locale;
+  locale: Locale;
 }
-
-// ── Constants ──
 
 const SWIPE_THRESHOLD_PX = 50;
 
-const LIVE_THRESHOLD_MS = 6 * 3600_000;
-
-// ── Helpers ──
-
-function isLive(dateStr: string): boolean {
-  return Date.now() - new Date(dateStr).getTime() < LIVE_THRESHOLD_MS;
-}
-
-// ── Component ──
-
-export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], interests, onTrackerChange, enabled = true, onScreen = true, locale: localeProp }: Props) {
-  const hookLocale = useLocale();
-  const locale = localeProp ?? hookLocale;
-  // Reduced motion / pause button: stories wait for the reader. An infinite
-  // interval keeps the timer at 0 % without touching useStoryState; taps and
-  // swipes still move between stories. Out of view, they wait too.
+/**
+ * Under the globe on a phone: the topics as stories that pass by themselves,
+ * or the card of the one the reader chose (plan 3.4). Each slide tells one
+ * piece of news with its own day: first the topic's headline and the summary
+ * written with it, then its latest events with a picture.
+ */
+export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], onToggleFollow, selected, onClose, onTrackerChange, enabled = true, locale }: Props) {
   const { still } = useMotionPreference();
+  // The reader's own choice wins over their system's.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const playing = choice ?? !still;
+  const [slidesBySlug, setSlidesBySlug] = useState<Record<string, number>>({});
+  const story = useStoryState({ trackers, followedSlugs, selected, running: enabled && playing, slidesOf: (slug) => slidesBySlug[slug] ?? 1 });
+  const { current, slide } = story;
 
-  // Slide count source for the active story — useStoryState reads this in
-  // goNext/goPrev so multi-image stories cycle through all frames once
-  // /api/cards/{slug}.json resolves rather than auto-advancing after one tick.
-  const story = useStoryState({
-    trackers,
-    followedSlugs,
-    interests,
-    onTrackerChange,
-    enabled,
-    autoAdvanceMs: still || !onScreen ? Number.POSITIVE_INFINITY : undefined,
-    getSlideCount: (slug) => getCachedDetail(slug)?.eventImages?.length,
-  });
+  const { detail } = useTrackerDetail(enabled ? current?.slug : undefined);
+  useEffect(() => {
+    if (detail) setSlidesBySlug((all) => (all[detail.slug] ? all : { ...all, [detail.slug]: 1 + detail.stories.length }));
+  }, [detail]);
+  const next = story.eligible[(story.index + 1) % Math.max(1, story.eligible.length)]?.slug;
+  useEffect(() => { if (enabled && next) prefetchTrackerDetail(next); }, [enabled, next]);
 
-  const touchStartY = useRef<number | null>(null);
-  const touchStartX = useRef<number | null>(null);
+  const slug = current?.slug;
+  useEffect(() => { if (enabled && slug && !selected) onTrackerChange?.(slug); }, [enabled, slug, selected, onTrackerChange]);
+
   const circlesRef = useRef<HTMLDivElement>(null);
-  const lastTapTime = useRef<number>(0);
-
-  // Auto-scroll circle row to keep active circle visible
   useEffect(() => {
-    const container = circlesRef.current;
-    if (!container) return;
-    const activeCircle = container.children[story.currentIndex] as HTMLElement | undefined;
-    if (activeCircle) {
-      scrollWithin(activeCircle, { behavior: still ? 'auto' : 'smooth', centerX: true });
-    }
+    const circle = circlesRef.current?.querySelector<HTMLElement>('[aria-current]');
+    if (circle && enabled) scrollWithin(circle, { behavior: still ? 'auto' : 'smooth', centerX: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [story.currentIndex]);
+  }, [slug, enabled]);
 
-  const handleCardTap = useCallback(() => {
-    const now = Date.now();
-    const DOUBLE_TAP_MS = 300;
-
-    if (now - lastTapTime.current < DOUBLE_TAP_MS) {
-      // Double tap → open tracker
-      haptic();
-      const slug = story.eligible[story.currentIndex]?.slug;
-      if (slug) window.location.href = trackerHref(basePath, slug, locale);
-      return;
-    }
-    lastTapTime.current = now;
-
-    // Single tap → pause/resume
-    if (story.paused) {
-      story.handleResume();
-    } else {
-      story.handlePause();
-    }
-  }, [story.paused, story.handlePause, story.handleResume, basePath, story.eligible, story.currentIndex, locale]);
-
-  // Swipe detection: horizontal + vertical
-  const handleTouchStart = useCallback((e: React.TouchEvent) => {
-    touchStartY.current = e.touches[0].clientY;
-    touchStartX.current = e.touches[0].clientX;
-  }, []);
-
-  const handleTouchEnd = useCallback(
-    (e: React.TouchEvent) => {
-      if (touchStartY.current === null || touchStartX.current === null) return;
-      const deltaY = touchStartY.current - e.changedTouches[0].clientY;
-      const deltaX = touchStartX.current - e.changedTouches[0].clientX;
-      touchStartY.current = null;
-      touchStartX.current = null;
-
-      // Horizontal swipe skips entire tracker (not individual slides)
-      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > SWIPE_THRESHOLD_PX) {
-        if (deltaX > 0) { story.skipToNextTracker(); haptic(); } // swipe left = next tracker
-        else { story.skipToPrevTracker(); haptic(); }             // swipe right = prev tracker
-        return;
-      }
-    },
-    [story.skipToNextTracker, story.skipToPrevTracker],
-  );
-
-  // Hooks must run in stable order — fetch detail + prefetch BEFORE the
-  // empty-eligible early return below. baseTracker may be undefined when
-  // eligible is empty, in which case useTrackerDetail receives null and
-  // skips the fetch.
-  const baseTracker: TrackerCardData | undefined = story.eligible[story.currentIndex];
-
-  // Lazy-fetch detail (digestSummary, digestSectionsUpdated, full
-  // eventImages) for the visible story + 1 prefetch ahead so swipe-next is
-  // instant. Detail is merged onto the shell so downstream code can keep
-  // reading `tracker.eventImages` etc as before — when detail is still
-  // loading those fields stay undefined and the existing fallbacks kick in.
-  const { detail } = useTrackerDetail(baseTracker?.slug ?? null);
+  const openRef = useRef<HTMLAnchorElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (story.eligible.length === 0) return;
-    const next = story.eligible[(story.currentIndex + 1) % story.eligible.length];
-    if (next?.slug) prefetchTrackerDetail(next.slug);
-  }, [story.currentIndex, story.eligible]);
+    if (cardRef.current) cardRef.current.scrollTop = 0;
+    if (enabled && selected && takeOpenLinkFocus(selected.slug)) openRef.current?.focus({ preventScroll: true });
+  }, [enabled, selected]);
 
-  const tracker = useMemo<TrackerCardData | undefined>(() => {
-    if (!baseTracker) return undefined;
-    if (!detail) return baseTracker;
-    return {
-      ...baseTracker,
-      digestSummary: detail.digestSummary ?? baseTracker.digestSummary,
-      digestSectionsUpdated: detail.digestSectionsUpdated ?? baseTracker.digestSectionsUpdated,
-      eventImages: detail.eventImages ?? baseTracker.eventImages,
-    };
-  }, [baseTracker, detail]);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swipe = {
+    onTouchStart: (e: React.TouchEvent) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; },
+    onTouchEnd: (e: React.TouchEvent) => {
+      if (!touch.current || selected) return;
+      const dx = touch.current.x - e.changedTouches[0].clientX;
+      const dy = touch.current.y - e.changedTouches[0].clientY;
+      touch.current = null;
+      if (Math.abs(dx) > SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) story.skip(dx > 0 ? 1 : -1);
+    },
+  };
 
-  if (!tracker || story.eligible.length === 0) return null;
+  const event = slide > 0 ? detail?.stories[slide - 1] : undefined;
+  const words = useMemo(() => {
+    if (!current) return null;
+    if (event) return { headline: sayIn(locale, event.title)!, text: sayIn(locale, event.detail) };
+    const h = localizedHeadline(locale, current.headline, current.headlineEs);
+    return { headline: { text: h.text ?? '', lang: h.lang }, text: sayIn(locale, detail?.summary) };
+  }, [current, event, detail, locale]);
+
+  if (!current || !words) return null;
+  const href = trackerHref(basePath, current.slug, locale);
+  const followed = followedSlugs.includes(current.slug);
 
   return (
     <div className="story-carousel">
-      {/* Hidden on desktop (CSS), where `enabled` is false: mounting the
-          mobile tour there put a second aria-modal dialog behind the desktop
-          one and stole the first Tab (A11Y-01 / F-05). */}
+      {/* Not on a computer: a second dialog behind the desktop tour stole its first Tab (A11Y-01 / F-05). */}
       {enabled && <MobileOnboarding />}
-      {/* Circle row. Each circle is a real link to its dashboard (audit
-          2026-12-19: the homepage HTML linked to no tracker): a tap shows
-          the story, a new-tab click or a crawler follows the link. */}
-      <div className="story-row">
-        <div className="story-circles" ref={circlesRef}>
-          {story.eligible.map((t, i) => (
+      {/* Each circle is a real link to its topic: a tap shows the story, a new-tab click or a crawler follows the link. */}
+      <div className="story-circles" ref={circlesRef}>
+        {story.eligible.map((x, i) => {
+          const here = x.slug === current.slug;
+          return (
             <a
-              key={t.slug}
+              key={x.slug}
               className="story-circle"
-              href={trackerHref(basePath, t.slug, locale)}
-              aria-current={i === story.currentIndex ? 'true' : undefined}
+              href={trackerHref(basePath, x.slug, locale)}
+              aria-current={here ? 'true' : undefined}
               onClick={(e) => {
                 if (isNewTabClick(e)) return;
                 e.preventDefault();
+                if (selected) onClose();
                 story.goTo(i);
-                if (story.paused) story.handleResume();
               }}
             >
-              <span
-                className={`story-circle-ring${i === story.currentIndex ? ' active' : ''}${story.seenSlugs.has(t.slug) && i !== story.currentIndex ? ' seen' : ''}`}
-              >
-                <span className="story-circle-inner" aria-hidden="true">{t.icon ?? '?'}</span>
+              <span className={`story-circle-ring${here ? ' active' : story.seen.has(x.slug) ? ' seen' : ''}`}>
+                <span className="story-circle-inner" aria-hidden="true">{x.icon ?? '?'}</span>
               </span>
-              <span className="story-circle-label">{t.shortName}</span>
+              <span className="story-circle-label">{x.shortName}</span>
             </a>
-          ))}
-        </div>
-        <div className="story-controls">
-          <MotionToggle className="wb-pill wb-pill--icon" />
-          <button
-            type="button"
-            className="wb-pill wb-pill--icon"
-            aria-label={t('tour.replay', locale)}
-            title={t('tour.replay', locale)}
-            onClick={() => {
-              resetTour('mobile');
-              window.dispatchEvent(new CustomEvent(MOBILE_TOUR_REPLAY_EVENT));
-            }}
-          >↻</button>
-        </div>
+          );
+        })}
       </div>
 
-      {/* Story card */}
-      <div
-        key={tracker.slug}
-        className={`story-card story-card-enter ${story.paused ? 'story-card-paused' : ''}`}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        onClick={handleCardTap}
-      >
-        {/* Progress bars — one segment per slide in current tracker */}
-        <div className="story-progress">
-          {Array.from({ length: Math.max(1, tracker.eventImages?.length ?? 1) }, (_, i) => (
-            <div key={i} className="story-progress-segment">
-              <div
-                ref={i === story.slideIndex ? story.progressBarRef : undefined}
-                className={`story-progress-fill${i < story.slideIndex ? ' complete' : ''}${i > story.slideIndex ? ' upcoming' : ''}`}
-                style={i === story.slideIndex ? { width: '0%' } : undefined}
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Paused indicator */}
-        {story.paused && (
-          <div className="story-paused-badge">
-            {t('story.paused', locale)} · {t('story.resumingIn', locale)} {story.pauseCountdown}s
-          </div>
-        )}
-
-        {/* Header */}
+      <div key={current.slug} ref={cardRef} className="story-card story-card-enter" data-testid="story-card" data-selected={selected ? '' : undefined} {...swipe}>
         <div className="story-header">
-          <div className="story-avatar">{tracker.icon ?? '?'}</div>
+          <div className="story-avatar" aria-hidden="true">{current.icon ?? '?'}</div>
           <div className="story-meta">
-            <div className="story-name">{tracker.shortName}</div>
+            <h2 className="story-name">{current.shortName}</h2>
             <div className="story-date" suppressHydrationWarning>
-              {showsDayCount(tracker.dayCount) && `${t('story.day', locale)} ${tracker.dayCount} · `}{relativeTime(tracker.lastUpdated, locale)}
+              {event ? formatShortDate(event.day, locale) : formatAgo(Date.parse(current.lastUpdated), Date.now(), locale)}
+              {story.slides > 1 && ` · ${tf('story.of', locale, { n: slide + 1, total: story.slides })}`}
             </div>
           </div>
-          {isLive(tracker.lastUpdated) && <span className="cc-live" suppressHydrationWarning>{t('story.live', locale)}</span>}
+          {selected && <button type="button" className="wb-pill wb-pill--icon" onClick={onClose} aria-label={t('cc.deselect', locale)}>×</button>}
         </div>
 
-        {/* Image area — carousel when paused, slide-indexed image otherwise */}
         <div className="story-image">
-          {story.paused && tracker.eventImages && tracker.eventImages.length > 1 ? (
-            <div className="story-image-carousel-wrap">
-              <ImageCarousel
-                images={tracker.eventImages}
-                autoAdvance={true}
-                fallbackIcon={tracker.icon}
-                fallbackDomain={tracker.domain}
-              />
-            </div>
-          ) : (
-            <StoryImage tracker={tracker} slideIndex={story.slideIndex} locale={locale} />
-          )}
-          {(tracker.eventImages?.length ?? 0) > 1 && !story.paused && (
-            <div className="story-slide-counter">{story.slideIndex + 1}/{tracker.eventImages!.length}</div>
-          )}
+          <StoryImage key={`${current.slug}-${slide}`} tracker={current} media={event ? event.image : current.latestEventMedia} locale={locale} />
         </div>
 
-        {/* Content — expanded when paused; per-slide text for slides 1+ */}
-        {(() => {
-          const currentSlideImage = tracker.eventImages?.[story.slideIndex];
-          // Slides 1+ show an event's English title; slide 0 the hero headline,
-          // Spanish on /es/ when served. English is marked (fallback-lang.ts).
-          const eventSlide = story.slideIndex > 0 && !!currentSlideImage?.eventTitle;
-          const hero = localizedHeadline(locale, tracker.headline, tracker.headlineEs);
-          const displayHeadline = eventSlide ? currentSlideImage!.eventTitle : hero.text;
-          const headlineLang = eventSlide ? fallbackLang(locale, true) : hero.lang;
-          const displayBriefing = (story.slideIndex > 0 && currentSlideImage?.eventDetail) ? currentSlideImage.eventDetail : (tracker.digestSummary ?? tracker.description);
-          return (
-              <div className="story-content">
-                {displayHeadline && <p className={`story-headline ${story.paused ? 'story-headline-expanded' : ''}`} lang={headlineLang}>{displayHeadline}</p>}
-                {/* Digest summaries, event details and descriptions are English data. */}
-                {displayBriefing && <p className="story-briefing-text" lang={fallbackLang(locale, true)}>{displayBriefing}</p>}
-              </div>
-          );
-        })()}
+        <div className="story-content">
+          {words.headline.text && <a className="story-headline" lang={words.headline.lang} href={href}>{words.headline.text}</a>}
+          {words.text && <p className="story-briefing-text" lang={words.text.lang}>{words.text.text}</p>}
+        </div>
 
-        {/* KPI strip */}
-        {tracker.topKpis.length > 0 && (
+        {!event && current.topKpis.length > 0 && (
           <div className="story-kpis">
-            {tracker.topKpis.slice(0, 3).map((kpi, i) => (
-              <div key={i} className="story-kpi">
-                <div className="story-kpi-value">
-                  {kpi.value}
-                </div>
+            {current.topKpis.slice(0, 3).map((kpi) => (
+              <div key={kpi.label} className="story-kpi">
+                <div className="story-kpi-value">{kpi.value}</div>
                 <div className="story-kpi-label">{kpi.label}</div>
               </div>
             ))}
@@ -306,102 +157,48 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
         )}
 
         <div className="story-actions">
-          <a className="wb-pill story-open-link" href={trackerHref(basePath, tracker.slug, locale)} onClick={(e) => e.stopPropagation()}>
-            {t('story.readMore', locale)}
-          </a>
-          <span className="story-swipe-hint">{story.paused ? t('story.tapToResume', locale) : t('story.swipeHint', locale)}</span>
+          {!selected && playing && <div className="story-progress" key={`${current.slug}-${slide}`} />}
+          <button type="button" className="wb-pill wb-pill--icon" onClick={() => story.step(-1)} disabled={Boolean(selected) && slide === 0} aria-label={t('story.prev', locale)}>‹</button>
+          {!selected && (
+            <button type="button" className="wb-pill wb-pill--icon" onClick={() => setChoice(!playing)} aria-label={t(playing ? 'story.pause' : 'story.play', locale)} data-testid="story-toggle" data-paused={playing ? undefined : ''}>
+              <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
+            </button>
+          )}
+          <button type="button" className="wb-pill wb-pill--icon" onClick={() => story.step(1)} disabled={Boolean(selected) && slide === story.slides - 1} aria-label={t('story.next', locale)}>›</button>
+          <button
+            type="button"
+            className="wb-pill wb-pill--icon story-follow"
+            aria-pressed={followed}
+            onClick={() => onToggleFollow(current.slug)}
+            aria-label={tf(followed ? 'sidebar.unfollow' : 'sidebar.follow', locale, { name: current.shortName })}
+          >
+            {followed ? '★' : '☆'}
+          </button>
+          <a ref={openRef} className="wb-pill wb-pill--main story-open-link" href={href}>{t('story.readMore', locale)}</a>
         </div>
-
-        {/* Touch zones (hidden when paused to allow full card tap) */}
-        {!story.paused && (
-          <>
-            <div className="story-touch-left" onClick={(e) => { e.stopPropagation(); story.goPrev(); }} />
-            <div className="story-touch-right" onClick={(e) => { e.stopPropagation(); story.goNext(); }} />
-          </>
-        )}
       </div>
     </div>
   );
 }
 
-// ── Story Image Sub-component (3-tier fallback) ──
-
-function StoryImage({ tracker, slideIndex = 0, locale }: { tracker: TrackerCardData; slideIndex?: number; locale: Locale }) {
-  // URLs that failed to load — onError pushes the render down to the next
-  // tier (media → OSM tile → gradient) instead of leaving a black box.
-  const [failedUrls, setFailedUrls] = useState<Set<string>>(new Set());
-  const markFailed = (url: string) =>
-    setFailedUrls(prev => (prev.has(url) ? prev : new Set(prev).add(url)));
-
-  // Tier 0: Slide-indexed event image (multi-slide stories)
-  const slideImage = tracker.eventImages?.[slideIndex];
-  if (slideImage && !failedUrls.has(slideImage.url)) {
-    return (
-      <>
-        <img
-          src={slideImage.url}
-          alt={tracker.headline ?? tracker.shortName}
-          className="story-image-map"
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={() => markFailed(slideImage.url)}
-        />
-        <span className="story-image-attribution">
-          {slideImage.source} &middot; T{slideImage.tier}
-        </span>
-      </>
-    );
-  }
-
-  // Tier 1: Latest event media (single-image fallback)
-  if (tracker.latestEventMedia && !failedUrls.has(tracker.latestEventMedia.url)) {
-    const media = tracker.latestEventMedia;
-    return (
-      <>
-        <img
-          src={media.url}
-          alt={tracker.headline ?? tracker.shortName}
-          className="story-image-map"
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={() => markFailed(media.url)}
-        />
-        <span className="story-image-attribution">
-          {media.source} &middot; T{media.tier}
-        </span>
-      </>
-    );
-  }
-
-  // Tier 2: the tracker's static map (marker drawn in it), else the OSM tile
-  const tileUrl = cardMapUrls(tracker).find((u) => !failedUrls.has(u));
-  if (tileUrl) {
-    return (
-      <>
-        <img
-          src={tileUrl}
-          alt={tf('cc.mapNear', locale, { name: tracker.shortName })}
-          className="story-image-map"
-          loading="lazy"
-          referrerPolicy={thumbReferrerPolicy(tileUrl)}
-          onError={() => markFailed(tileUrl)}
-        />
-        {isOsmTile(tileUrl) && (
-          <div className="story-map-marker" />
-        )}
-      </>
-    );
-  }
-
-  // Tier 3: Domain gradient + emoji
+/** The slide's picture, else the topic's map, else its colours. */
+function StoryImage({ tracker, media, locale }: { tracker: TrackerCardData; media?: { url: string; source: string }; locale: Locale }) {
+  const [failed, setFailed] = useState(0);
+  const url = [...(media ? [media.url] : []), ...cardMapUrls(tracker)][failed];
+  if (!url) return <div className="story-image-map story-image-none" style={{ background: domainGradient(tracker.domain) }} aria-hidden="true">{tracker.icon ?? '?'}</div>;
+  const isPicture = url === media?.url;
   return (
     <>
-      <div
-        className="story-image-map story-image-none"
-        style={{ background: domainGradient(tracker.domain) }}
-      >
-        {tracker.icon ?? '?'}
-      </div>
+      <img
+        src={url}
+        alt={isPicture ? '' : tf('cc.mapNear', locale, { name: tracker.shortName })}
+        className="story-image-map"
+        loading="lazy"
+        referrerPolicy={thumbReferrerPolicy(url)}
+        onError={() => setFailed((n) => n + 1)}
+      />
+      {isPicture && <span className="story-image-attribution">{media!.source}</span>}
+      {isOsmTile(url) && <div className="story-map-marker" />}
     </>
   );
 }

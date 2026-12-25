@@ -13,7 +13,8 @@
  *     methodology and corrections links, why you get this, Resend's one-click
  *     unsubscribe placeholder and the postal address (CAN-SPAM)
  *
- * One issue per (locale, topic): `overview` covers every tracker, a domain
+ * One issue per (locale, topic): `overview` covers every tracker,
+ * `topic:<slug>` a single one, for who chose it alone (plan 4.3), a domain
  * topic only that domain's trackers (src/lib/newsletter.ts explains why one
  * email per topic). An issue with no tracker that recorded news is not built:
  * no email that week rather than an empty one.
@@ -33,7 +34,9 @@ import {
   TOPIC_LABELS,
   newsletterPath,
   privacyPath,
+  storySlug,
   type NewsletterLocale,
+  type NewsletterSubject,
   type NewsletterTopic,
 } from '../../src/lib/newsletter.js';
 import { isHollowDigest } from '../lib/social-judge.js';
@@ -75,7 +78,7 @@ export interface IssueTracker {
 export interface IssueOptions {
   now: Date;
   locale: NewsletterLocale;
-  topic: NewsletterTopic;
+  topic: NewsletterSubject;
   corrections?: readonly Correction[];
   /** Required by CAN-SPAM; send.ts refuses to send without it. */
   postalAddress?: string;
@@ -98,7 +101,7 @@ export interface Issue {
   /** Stable broadcast name: re-running the same week never creates a second one. */
   name: string;
   locale: NewsletterLocale;
-  topic: NewsletterTopic;
+  topic: NewsletterSubject;
   from: string;
   to: string;
   subject: string;
@@ -116,6 +119,7 @@ const T = {
   en: {
     weekly: 'Watchboard Weekly',
     lead: 'The trackers that moved most this week',
+    one: 'What happened this week',
     figures: 'Figures that changed',
     corrections: 'Corrections',
     english: '',
@@ -131,6 +135,7 @@ const T = {
   es: {
     weekly: 'Watchboard semanal',
     lead: 'Los trackers que más se movieron esta semana',
+    one: 'Qué pasó esta semana',
     figures: 'Cifras que cambiaron',
     corrections: 'Correcciones',
     english: ' (en inglés)',
@@ -192,11 +197,13 @@ export function buildIssue(trackers: readonly IssueTracker[], opts: IssueOptions
   const campaign = `weekly-${to}`;
   const maxTrackers = opts.maxTrackers ?? 5;
   const maxKpis = opts.maxKpis ?? 6;
-  const topicLabel = TOPIC_LABELS[topic][locale];
+  const story = storySlug(topic);
+  const covers = (tr: IssueTracker): boolean => (story !== undefined ? tr.slug === story : topic === 'overview' || tr.domain === topic);
+  const topicLabel = story === undefined ? TOPIC_LABELS[topic as NewsletterTopic][locale] : trackers.find(covers)?.name ?? story;
 
   const candidates = trackers
     .filter((tr) => tr.status !== 'draft')
-    .filter((tr) => topic === 'overview' || tr.domain === topic)
+    .filter(covers)
     .map((tr) => {
       const week = weekDigests(tr.digests, from, to);
       if (week.length === 0) return null;
@@ -264,13 +271,14 @@ export function buildIssue(trackers: readonly IssueTracker[], opts: IssueOptions
 
   const inTopic = new Set(chosen.map((c) => c.tracker.slug));
   const allInTopic = new Set(
-    trackers.filter((tr) => topic === 'overview' || tr.domain === topic).map((tr) => tr.slug),
+    trackers.filter(covers).map((tr) => tr.slug),
   );
   const correctionLines = (opts.corrections ?? [])
     .filter((c) => c.date >= from && c.date <= to)
     .filter((c) => topic === 'overview' || c.trackers.includes('*') || c.trackers.some((s) => allInTopic.has(s) || inTopic.has(s)))
     .map((c) => `${c.date}: ${c.fixed[locale]}`);
 
+  const lead = story === undefined ? t.lead : t.one;
   const header = topic === 'overview' ? t.weekly : `${t.weekly} · ${topicLabel}`;
   const subject = `${header} · ${t.range(from, to)}`;
   const previewText = t.preview(candidates.length);
@@ -282,7 +290,7 @@ export function buildIssue(trackers: readonly IssueTracker[], opts: IssueOptions
   const address = (opts.postalAddress ?? '').trim();
 
   // ── text ──
-  const textParts: string[] = [`${subject}`, previewText, '', `## ${t.lead}`];
+  const textParts: string[] = [`${subject}`, previewText, '', `## ${lead}`];
   for (const r of chosen.map((c) => c.row)) {
     textParts.push('', `${r.name} (${r.date})${r.translated ? '' : t.english}`, r.text, r.url);
   }
@@ -330,7 +338,7 @@ export function buildIssue(trackers: readonly IssueTracker[], opts: IssueOptions
 <p style="margin:0 0 4px;color:#555">${escapeHtml(t.range(from, to))} · ${escapeHtml(previewText)}</p>
 <p style="margin:0;font-size:12px;color:#777"><i>${escapeHtml(disclosureLine({ kind: 'ai', locale, format: 'text', site }))}</i></p>
 </td></tr>
-<tr><td style="padding:8px 24px 0"><h2 style="font-size:17px;margin:16px 0 0">${escapeHtml(t.lead)}</h2>
+<tr><td style="padding:8px 24px 0"><h2 style="font-size:17px;margin:16px 0 0">${escapeHtml(lead)}</h2>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rowsHtml}</table>
 ${kpiHtml}${corrHtml}
 <p style="margin:24px 0 0"><a href="${escapeHtml(briefingsUrl)}">${escapeHtml(t.briefings)}</a></p>
@@ -345,7 +353,7 @@ ${address ? `<p style="margin:0">${escapeHtml(address)}</p>` : ''}
 </body></html>`;
 
   return {
-    name: `watchboard-weekly-${to}-${locale}-${topic}`,
+    name: `watchboard-weekly-${to}-${locale}-${topic.replace(':', '-')}`,
     locale,
     topic,
     from,

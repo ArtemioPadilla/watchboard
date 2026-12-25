@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import FeedRow from './FeedRow';
 import GeoAccordion from './GeoAccordion';
 import MobileStoryCarousel from './MobileStoryCarousel';
+import { LocaleContext } from '../../../i18n/useLocale';
 import { isNewTabClick } from '../../../lib/link-click';
 
 const tracker = (slug: string, over: Record<string, unknown> = {}) => ({
@@ -36,7 +37,7 @@ describe('homepage tracker links', () => {
   it('a sidebar row opens through a link to the dashboard, locale prefix kept', () => {
     for (const [locale, href] of [['en', '/gaza-war/'], ['es', '/es/gaza-war/']] as const) {
       const html = renderToStaticMarkup(createElement(FeedRow, {
-        tracker: tracker('gaza-war'), isHovered: false, isFollowed: false, isCompared: false, isLive: false, isDimmed: false,
+        tracker: tracker('gaza-war'), isFollowed: false, isCompared: false, isLive: false, isDimmed: false,
         basePath: '/', locale, onSelect: noop, onHover: noop, onToggleFollow: noop, onToggleCompare: noop,
       }));
       const open = /<a href="([^"]+)" class="cc-feed-open"[^>]*>([\s\S]*?)<\/a>/.exec(html);
@@ -47,16 +48,16 @@ describe('homepage tracker links', () => {
   });
 
   it('a geo-view leaf is a link in the page locale', () => {
-    const html = renderToStaticMarkup(createElement(GeoAccordion, {
+    const html = renderToStaticMarkup(createElement(LocaleContext.Provider, { value: 'es' }, createElement(GeoAccordion, {
       trackers: [tracker('climate-crisis')], basePath: '/', activeTracker: null,
-      onSelectTracker: noop, onHoverTracker: noop, locale: 'es',
-    }));
+      onSelectTracker: noop, onHoverTracker: noop,
+    })));
     expect(html).toMatch(/<a href="\/es\/climate-crisis\/"[^>]*data-tracker-slug="climate-crisis"/);
   });
 
   it('every story circle is a link in the server HTML, in the locale the parent passes', () => {
     const trackers = [tracker('gaza-war'), tracker('iran-conflict'), tracker('sudan-war')];
-    const html = renderToStaticMarkup(createElement(MobileStoryCarousel, { trackers, basePath: '/', locale: 'pt', enabled: false }));
+    const html = renderToStaticMarkup(createElement(MobileStoryCarousel, { trackers, basePath: '/', locale: 'pt', enabled: false, onToggleFollow: noop, onClose: noop }));
     const circles = [...html.matchAll(/<a class="story-circle" href="([^"]+)"/g)].map((m) => m[1]);
     expect(circles.length).toBe(3);
     for (const href of circles) expect(href).toMatch(/^\/pt\/[a-z-]+\/$/);

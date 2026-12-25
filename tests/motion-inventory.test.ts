@@ -12,7 +12,6 @@ const MAY_REPEAT = new Map([
   ['src/components/islands/MetricsDashboard.tsx', 1], // the ring while the runs load
   ['src/components/islands/CommandCenter/CommandCenter.tsx', 1], // the globe while its code loads
   ['src/components/islands/CommandCenter/GlobePanel.tsx', 1], // the ring while its textures load
-  ['src/styles/broadcast.css', 1], // the grey line in place of a text on its way
   ['src/lib/pwa-refresh.ts', 2], // the icon and the bar while the page refreshes
 ]);
 

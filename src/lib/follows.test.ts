@@ -24,6 +24,14 @@ describe('followedRows', () => {
     expect(rows.map((r) => [r.slug, r.fresh])).toEqual([['a', 1], ['b', undefined], ['c', 0]]);
     expect(rows[0].href).toBe('/a/');
   });
+  // Plan 4.3: who follows India was not told of its conflict with Pakistan.
+  it('tells what another topic says of a country, when it is at least as new', () => {
+    const also = (day: string) => ({ slug: 'india-pakistan-conflict', name: 'India–Pakistan', nameEs: 'India-Pakistán', headline: 'Firing at the border', day });
+    const rows = followedRows([topic('india', '2026-12-14', ['i'], { also: also('2026-12-23') }), topic('a', '2026-12-20', ['a1'])], ['a', 'india'], {}, { locale: 'es', basePath: '/' });
+    expect(rows.map((r) => r.slug)).toEqual(['india', 'a']);
+    expect(rows[0]).toMatchObject({ day: '2026-12-14', also: { href: '/es/india-pakistan-conflict/', name: { text: 'India-Pakistán' }, headline: { text: 'Firing at the border', lang: 'en' }, day: '2026-12-23' } });
+    expect(followedRows([topic('india', '2026-12-24', ['i'], { also: also('2026-12-23') })], ['india'], {}, en)[0]).not.toHaveProperty('also');
+  });
   it('says how many only of a topic the reader has opened', () => {
     expect(followedRows(topics, ['b'], {}, en)[0]).not.toHaveProperty('fresh');
   });

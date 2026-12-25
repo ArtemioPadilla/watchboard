@@ -20,7 +20,7 @@ describe('map-tile', () => {
   // picture, which no onError catches. Every component that can put a tile in
   // an <img> must take its policy from thumbReferrerPolicy().
   it.each([
-    'src/components/islands/CommandCenter/SidebarPanel.tsx',
+    'src/components/islands/CommandCenter/TopicCard.tsx',
     'src/components/islands/CommandCenter/BroadcastOverlay.tsx',
     'src/components/islands/CommandCenter/MobileStoryCarousel.tsx',
   ])('%s draws tiles with the tile referrer policy', (file) => {
@@ -40,7 +40,7 @@ describe('map-tile', () => {
   });
 
   it.each([
-    'src/components/islands/CommandCenter/SidebarPanel.tsx',
+    'src/components/islands/CommandCenter/TopicCard.tsx',
     'src/components/islands/CommandCenter/BroadcastOverlay.tsx',
     'src/components/islands/CommandCenter/MobileStoryCarousel.tsx',
   ])('%s takes its map fallbacks from cardMapUrls()', (file) => {

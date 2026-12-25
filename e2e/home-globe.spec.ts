@@ -49,16 +49,15 @@ test.describe('Homepage globe markers', () => {
     const mexico = before.hubs.find(m => m.includes('sheinbaum-presidency'));
     expect(mexico?.length).toBeGreaterThan(1);
 
-    const cluster = page.locator('.cc-cluster').filter({ has: page.locator('[data-slug="sheinbaum-presidency"]') });
-    const counter = cluster.getByTestId('globe-cluster');
-    await expect(counter).toHaveAttribute('aria-expanded', 'false');
-    await expect(counter).toHaveAttribute('aria-label', new RegExp(`${mexico!.length} trackers`));
+    // The counter says how many and where, and opens every one of them.
+    const counter = page.locator(`.cc-cluster[data-cluster-id="${mexico![0]}"]`).getByTestId('globe-cluster');
+    await expect(counter).toHaveAttribute('aria-label', `${mexico!.length} topics near Mexico`);
     await counter.click();
-    await expect(counter).toHaveAttribute('aria-expanded', 'true');
-    const items = cluster.locator('.cc-cluster-item');
-    await expect(items).toHaveCount(mexico!.length);
+    const group = page.getByTestId('topic-group');
+    await expect(group.locator('li')).toHaveCount(mexico!.length);
 
-    await cluster.locator('.cc-cluster-item[data-slug="sheinbaum-presidency"]').click();
+    await group.locator('[data-slug="sheinbaum-presidency"]').click();
+    await expect(group).toHaveCount(0);
     await expect(page.getByTestId('globe-reticle-selected')).toContainText('Sheinbaum');
     await expect.poll(async () => (await globePoints(page)).events.length, { timeout: 15_000 }).toBeGreaterThan(0);
     const after = await globePoints(page);

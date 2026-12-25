@@ -35,7 +35,7 @@ const groups = rowGroups({ current: views(split.current), earlier: views(split.e
             <span class="fig-source"><FigureSource row={f.source} locale={locale} computed={f.computed} /></span>
             {(f.sourceFull || f.note || f.changeNote || f.changeRest) && (
               <details class="fig-more">
-                <summary>{f.note ? w.disputed : w.why}</summary>
+                <summary>{f.note ? w.disputed : w.why}<span class="sr-only" lang={f.labelLang}> — {f.label}</span></summary>
                 {f.changeRest && <p lang={f.changeLang}>{f.changeRest}</p>}
                 {f.note && <p lang={f.note.lang}>{f.note.text}</p>}
                 {f.changeNote && <p lang={f.changeNote.lang}>{f.changeNote.text}</p>}

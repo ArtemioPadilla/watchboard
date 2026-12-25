@@ -156,7 +156,8 @@ describe('string-table run, end to end', () => {
     // Version-3 hashes cover the text only: nothing to translate.
     expect(pendingFiles(join(root, 'trackers/war'), 'es')).toEqual([]);
     const ex = extractRun({ root, locale: 'es', slugs: ['war'], maxChars: 80, maxChunks: 50, now: NOW });
-    expect(ex.table.stats.pendingFiles).toBe(0);
+    // One left: the topic's newest title (page-words.ts), which the memory holds.
+    expect(ex.table.stats.pendingFiles).toBe(1);
     expect(ex.table.chunks).toEqual([]);
     const applied = applyRun({ root, state: ex.state, replies: [], now: NOW });
     expect(applied.written).toEqual(['trackers/war/data-es/kpis.json']);

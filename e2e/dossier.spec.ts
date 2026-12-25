@@ -26,7 +26,7 @@ test.describe('Place dossier (E4)', () => {
     await expect(page.getByTestId('dossier-title')).toContainText('Iraq', { timeout: 15_000 });
     await expect(panel).toContainText('Baghdad');
     await expect(page.getByTestId('dossier-extract')).toContainText('West Asia');
-    await expect(panel).toContainText(/Trackers|trackers/i);
+    await expect(panel).toContainText(/Trackers|trackers|topics/i);
     await expect(panel.locator('.dossier-list a.dossier-link').first()).toBeVisible();
     // Over the filters, above the time bar, with its × in reach.
     const [box, bar] = [(await panel.boundingBox())!, (await page.locator('.topic-map .utl-bar').boundingBox())!];

@@ -71,13 +71,11 @@ describe('t', () => {
     expect(t('header.unclassified', 'fr')).toBe('Non classifié');
     expect(t('footer.about', 'fr')).toBe('À propos et Crédits');
     expect(t('status.active', 'fr')).toBe('Actif');
-    expect(t('status.fresh', 'fr')).toBe('En direct');
     expect(t('status.follow', 'fr')).toBe('Suivre');
     expect(t('status.following', 'fr')).toBe('Suivi');
     expect(t('domain.conflict', 'fr')).toBe('Conflit');
     expect(t('domain.security', 'fr')).toBe('Sécurité');
     expect(t('domain.governance', 'fr')).toBe('Gouvernance');
-    expect(t('cc.search', 'fr')).toBe('Rechercher des trackers... (appuyez /)');
   });
 
   it('returns Portuguese translation for locale "pt"', () => {
@@ -85,13 +83,11 @@ describe('t', () => {
     expect(t('header.unclassified', 'pt')).toBe('Não classificado');
     expect(t('footer.about', 'pt')).toBe('Sobre e Créditos');
     expect(t('status.active', 'pt')).toBe('Ativo');
-    expect(t('status.fresh', 'pt')).toBe('Ao vivo');
     expect(t('status.follow', 'pt')).toBe('Seguir');
     expect(t('status.following', 'pt')).toBe('Seguindo');
     expect(t('domain.conflict', 'pt')).toBe('Conflito');
     expect(t('domain.security', 'pt')).toBe('Segurança');
     expect(t('domain.governance', 'pt')).toBe('Governança');
-    expect(t('cc.search', 'pt')).toBe('Buscar trackers... (pressione /)');
   });
 
   it('covers all domain keys in French', () => {

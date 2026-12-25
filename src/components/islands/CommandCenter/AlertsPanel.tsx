@@ -15,8 +15,8 @@ interface Props {
   onSelectTracker: (slug: string) => void;
   onLocate?: (lat: number, lon: number, label: string) => void;
   locale: Locale;
-  knownSlugs: Set<string>;
-  topicName?: (slug: string) => string | undefined;
+  /** A topic's name in the page's language; none for a topic that is not on the map. */
+  topicName: (slug: string) => string | undefined;
   auditHref: string;
 }
 
@@ -25,7 +25,7 @@ interface Props {
  * decisions from the last 72 h with severity, filters and click-to-fly.
  * Earthquakes tab reads today's USGS M≥4.5 feed through live-source.
  */
-export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, locale, knownSlugs, topicName, auditHref }: Props) {
+export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, locale, topicName, auditHref }: Props) {
   const [filter, setFilter] = useState<AlertFilter>('all');
   const { entries, hours, generated, status, error } = useAlerts(open);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -47,8 +47,10 @@ export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, 
 
   if (!open) return null;
 
-  const handleSelect = (e: AlertEntry) => {
-    if (e.tracker && knownSlugs.has(e.tracker)) onSelectTracker(e.tracker);
+  const handleSelect = (e: AlertEntry): boolean => {
+    if (!e.tracker || topicName(e.tracker) === undefined) return false;
+    onSelectTracker(e.tracker);
+    return true;
   };
 
   return (
@@ -78,6 +80,7 @@ export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, 
         onLocate={onLocate}
       />
       <footer className="alerts-footer">
+        {t('alerts.asWritten', locale) && <p>{t('alerts.asWritten', locale)}</p>}
         <a href={auditHref}>{t('alerts.audit', locale)} →</a>
       </footer>
     </aside>

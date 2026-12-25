@@ -12,7 +12,9 @@
  *
  *   GET  /newsletter/status       { configured, locales, topics } — the site
  *                                 form shows "coming soon" until configured
- *   POST /newsletter/subscribe    { email, locale, topics[], consent, website }
+ *   POST /newsletter/subscribe    { email, locale, topics[], stories[]?, consent, website }
+ *                                 stories: topics of the site by slug, checked
+ *                                 against its directory, at most MAX_NEWSLETTER_STORIES
  *                                 → 202 and a confirmation email. 503 while
  *                                 RESEND_API_KEY is unset (before reading the
  *                                 body: nothing is parsed, logged or stored)
@@ -32,7 +34,7 @@
  *   GET  /newsletter/unsubscribe  same, from an HMAC link (?token=…)
  *
  * KV (PUSH_SUBSCRIPTIONS), all with a TTL:
- *   nl-pending:<sha256(token)>         { email, locale, topics, … } ≤ 48 h
+ *   nl-pending:<sha256(token)>         { email, locale, topics, stories?, … } ≤ 48 h
  *   nl-cooldown:<sha256(email)>        "1", 1 h — one confirmation per hour
  *   nl-confirmations:<YYYY-MM-DD>      daily count, under Resend's 100/day
  *   nl-addr-day:<sha256(email)>:<day>  confirmations sent to one address
@@ -53,6 +55,7 @@
  */
 
 import type { Env } from '../index';
+import { SLUG_RE, knownTrackerSlugs } from '../lib/push-subs';
 import { resendClient, resolveByName, ResendError, type FetchLike } from '../lib/resend';
 import {
   NEWSLETTER_IP_LIMIT,
@@ -66,6 +69,7 @@ import {
 import {
   DAILY_CONFIRMATION_CAP,
   DEFAULT_NEWSLETTER_FROM,
+  MAX_NEWSLETTER_STORIES,
   NEWSLETTER_LOCALES,
   NEWSLETTER_TOPICS,
   PENDING_TTL_SECONDS,
@@ -76,7 +80,9 @@ import {
   newsletterPath,
   privacyPath,
   resendSegmentName,
+  resendStoryTopic,
   resendTopicName,
+  storyOfResendName,
   type NewsletterLocale,
   type NewsletterTopic,
 } from '../../src/lib/newsletter';
@@ -110,6 +116,8 @@ export interface PendingSubscription {
   email: string;
   locale: NewsletterLocale;
   topics: NewsletterTopic[];
+  /** Single stories by slug; absent in requests of before 2026-12-25. */
+  stories?: string[];
   privacyNotice: string;
   requestedAt: string;
   expiresAt: string;
@@ -208,14 +216,26 @@ async function subscribe(request: Request, env: Env, deps: NewsletterDeps): Prom
   const locale: NewsletterLocale = isNewsletterLocale(body.locale) ? body.locale : 'en';
   const requested: unknown[] = Array.isArray(body.topics) ? body.topics : [];
   const topics = NEWSLETTER_TOPICS.filter((t) => requested.includes(t));
-  if (topics.length === 0) {
+  const asked = Array.isArray(body.stories) ? [...new Set(body.stories.filter((s): s is string => typeof s === 'string' && SLUG_RE.test(s)))] : [];
+  if (topics.length === 0 && asked.length === 0) {
     return Response.json({ error: 'no_topics' }, { status: 400 });
+  }
+  if (asked.length > MAX_NEWSLETTER_STORIES) {
+    return Response.json({ error: 'too_many_topics', max: MAX_NEWSLETTER_STORIES }, { status: 400 });
   }
   if (body.consent !== true) {
     return Response.json({ error: 'consent_required' }, { status: 400 });
   }
 
   const kv = env.PUSH_SUBSCRIPTIONS;
+  // A story becomes a topic in Resend, so only ones the site has, and none while its directory cannot be read.
+  const known = asked.length ? await knownTrackerSlugs(kv, deps.fetch) : null;
+  const stories = asked.filter((s) => known?.has(s));
+  if (topics.length === 0 && stories.length === 0) {
+    return known
+      ? Response.json({ error: 'no_topics' }, { status: 400 })
+      : Response.json({ error: 'directory_unavailable' }, { status: 503, headers: { 'Retry-After': '600' } });
+  }
   const emailHash = await sha256(email);
   const cooldownKey = `${COOLDOWN_PREFIX}${emailHash}`;
   if (await kv.get(cooldownKey)) {
@@ -245,6 +265,7 @@ async function subscribe(request: Request, env: Env, deps: NewsletterDeps): Prom
     email,
     locale,
     topics,
+    ...(stories.length ? { stories } : {}),
     privacyNotice: PRIVACY_NOTICE_VERSION,
     requestedAt: new Date(nowMs).toISOString(),
     expiresAt: new Date(nowMs + PENDING_TTL_SECONDS * 1000).toISOString(),
@@ -345,6 +366,13 @@ export async function addConfirmedContact(
       id: top.ids.get(resendTopicName(t))!,
       subscription: record.topics.includes(t) ? 'opt_in' : 'opt_out',
     }));
+  // Single stories: the ones the account has, and the first reader's choice makes the topic.
+  const stories = new Map(topics.flatMap((r) => { const slug = storyOfResendName(r.name); return slug ? [[slug, r.id] as const] : []; }));
+  const chosen = record.stories ?? [];
+  for (const slug of chosen) {
+    if (!stories.has(slug)) stories.set(slug, (await client.request<{ id: string }>('POST', '/topics', resendStoryTopic(slug))).id);
+  }
+  for (const [slug, id] of stories) topicPrefs.push({ id, subscription: chosen.includes(slug) ? 'opt_in' : 'opt_out' });
 
   try {
     await client.request('POST', '/contacts', {
@@ -417,6 +445,7 @@ function status(env: Env): Response {
       configured: isNewsletterConfigured(env),
       locales: NEWSLETTER_LOCALES,
       topics: NEWSLETTER_TOPICS,
+      maxStories: MAX_NEWSLETTER_STORIES,
       privacyNotice: PRIVACY_NOTICE_VERSION,
     },
     { headers: { 'Cache-Control': 'public, max-age=300' } },
@@ -426,11 +455,11 @@ function status(env: Env): Response {
 // ── Confirmation email ──
 
 export function confirmationEmail(
-  record: Pick<PendingSubscription, 'locale' | 'topics'>,
+  record: Pick<PendingSubscription, 'locale' | 'topics' | 'stories'>,
   links: { confirmUrl: string; cancelUrl: string },
 ): { subject: string; html: string; text: string } {
   const es = record.locale === 'es';
-  const names = record.topics.map((t) => TOPIC_LABELS[t][record.locale]).join(', ');
+  const names = [...record.topics.map((t) => TOPIC_LABELS[t][record.locale]), ...(record.stories ?? [])].join(', ');
   const privacy = `${SITE}${privacyPath(record.locale)}`;
   const hours = PENDING_TTL_SECONDS / 3600;
   const subject = es ? 'Confirma tu suscripción a Watchboard' : 'Confirm your Watchboard subscription';

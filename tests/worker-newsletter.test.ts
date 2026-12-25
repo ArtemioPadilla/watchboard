@@ -18,12 +18,14 @@ import {
   type PendingSubscription,
 } from '../worker/handlers/newsletter';
 import worker, { type Env } from '../worker/index';
+import { TRACKER_DIRECTORY_URL } from '../worker/lib/push-subs';
 import { NEWSLETTER_IP_LIMIT, memoryCounterStore } from '../worker/lib/rate-limit';
 import {
   DAILY_CONFIRMATION_CAP,
   NEWSLETTER_TOPICS,
   PENDING_TTL_SECONDS,
   resendSegmentName,
+  resendStoryName,
   resendTopicName,
 } from '../src/lib/newsletter';
 
@@ -303,6 +305,40 @@ describe('double opt-in token lifecycle', () => {
     expect(c.segments).toEqual(['seg-es']);
     expect(c.topics['top-6']).toBe('opt_in'); // science
     expect(c.topics['top-0']).toBe('opt_out');
+  });
+});
+
+// Plan 4.3: a single story, not a whole field.
+describe('single stories', () => {
+  const setup = (known: string[] | null) => {
+    const resend = fakeResend();
+    const made: string[] = [];
+    const fetch = async (input: string, init?: RequestInit) => {
+      if (input === TRACKER_DIRECTORY_URL) return known ? new Response(JSON.stringify({ trackers: known.map((slug) => ({ slug })) })) : new Response('', { status: 500 });
+      if (init?.method === 'POST' && new URL(input).pathname === '/topics') { made.push(JSON.parse(String(init.body)).name); return new Response(JSON.stringify({ id: 'story-new' }), { status: 201 }); }
+      return resend.fetch(input, init);
+    };
+    const k = fakeKv();
+    const env = envWith(k.kv, { RESEND_API_KEY: 're_test' });
+    const deps = { fetch, now: () => T0, randomToken: () => 'tok-123' };
+    const ask = (body: object) => handleNewsletter(postJson('/newsletter/subscribe', { ...SIGNUP, ...body }), env, '/newsletter/subscribe', deps);
+    return { ...k, env, deps, resend, made, ask };
+  };
+
+  it('keeps the ones the site has, and confirming makes their topic and opts the reader in', async () => {
+    const x = setup(['colombia', 'climate-solutions']);
+    expect((await x.ask({ topics: [], stories: ['colombia', 'no-such-topic', '../x'] })).status).toBe(202);
+    const record = JSON.parse([...x.store].find(([key]) => key.startsWith(PENDING_PREFIX))![1]) as PendingSubscription;
+    expect(record).toMatchObject({ topics: [], stories: ['colombia'] });
+    expect((await handleNewsletter(postForm('/newsletter/confirm', 'tok-123'), x.env, '/newsletter/confirm', x.deps)).status).toBe(200);
+    expect(x.made).toEqual([resendStoryName('colombia')]);
+    expect(x.resend.contacts.get('reader@example.com')!.topics['story-new']).toBe('opt_in');
+  });
+
+  it('refuses too many, none the site has, and any while its directory cannot be read', async () => {
+    expect((await setup([]).ask({ stories: Array.from({ length: 11 }, (_, i) => `t-${i}`) })).status).toBe(400);
+    expect((await setup(['colombia']).ask({ topics: [], stories: ['other'] })).status).toBe(400);
+    expect((await setup(null).ask({ topics: [], stories: ['colombia'] })).status).toBe(503);
   });
 });
 

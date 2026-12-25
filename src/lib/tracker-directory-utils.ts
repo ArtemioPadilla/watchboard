@@ -5,14 +5,14 @@
 import { t, tf, type Locale } from '../i18n/translations';
 import { yearLabel } from './chapters';
 import { rank, score, type Doc } from './match';
+import type { Bilingual, TopicFacts } from './topic-facts';
 
 // ── Types ──
 
 /**
  * Shell payload — the minimum every tracker card needs in the initial HTML
- * so the collapsed sidebar row, hero card, broadcast lower-third (compact),
- * mobile carousel chrome (icon row + first slide chrome) and relevance
- * sorting all render correctly without a network round-trip.
+ * so the list's row, the tour's card, the phone's stories (icon row and first
+ * slide) and relevance sorting all render without a network round-trip.
  *
  * Anything that is text-heavy or only used in expanded/paused states is
  * promoted to TrackerCardDetail and lazy-fetched from
@@ -54,9 +54,7 @@ export interface TrackerCardShell {
   /**
    * Spanish translation of the hero headline. Kept in the shell (not the
    * lazy-fetched detail) so collapsed cards on /es/ render correctly on
-   * first paint without flashing the English string for ~50ms while the
-   * detail fetch resolves. Long-form fields (descriptionEs, topKpisEs) are
-   * still in detail since they only appear in expanded states.
+   * first paint, before the detail arrives.
    */
   headlineEs?: string;
   isBreaking?: boolean;
@@ -70,36 +68,17 @@ export interface TrackerCardShell {
   activity?: { score: number };
 }
 
-/**
- * Detail payload — text-heavy fields and translations served from
- * /api/cards/{slug}.json. Fetched on demand by:
- *   - SidebarPanel: when a row is first expanded
- *   - BroadcastOverlay: when the lower-third is paused/expanded
- *   - MobileStoryCarousel: when a story becomes active (incl. neighbor
- *     prefetch so swipe is instant)
- */
+/** /api/cards/{slug}.json (topic-card-node.ts): what a chosen topic adds to its shell. */
 export interface TrackerCardDetail {
   slug: string;
-  digestSummary?: string;
-  digestSectionsUpdated?: string[];
-  eventImages?: Array<{ url: string; source: string; tier: number; eventTitle?: string; eventDetail?: string }>;
-  descriptionEs?: string;
-  topKpisEs?: Array<{ value: string; label: string }>;
+  /** Tells the same story as the headline: both open the topic's own page. */
+  summary?: Bilingual;
+  /** Its latest events with a picture, newest first. */
+  stories: { day: string; title: Bilingual; detail?: Bilingual; image: { url: string; source: string; tier: number } }[];
+  facts: TopicFacts;
 }
 
-/**
- * Backwards-compat type used by all components touched in this perf split.
- * TrackerCardData = shell + (optional) detail fields. Components should treat
- * detail fields as possibly-undefined and gracefully degrade until the lazy
- * fetch resolves.
- */
-export type TrackerCardData = TrackerCardShell & Partial<Omit<TrackerCardDetail, 'slug'>>;
-
-export interface Freshness {
-  label: string;
-  className: string;
-  ageText: string;
-}
+export type TrackerCardData = TrackerCardShell;
 
 // ── Domain constants ──
 
@@ -141,23 +120,6 @@ export function filterTrackers(
 ): TrackerCardData[] {
   const result = domain ? trackers.filter(t => t.domain === domain) : trackers;
   return query.trim() ? rank(result, query, (t) => searchDoc(t, names)).map((x) => x.item) : result;
-}
-
-// ── Freshness ──
-
-export function computeFreshness(lastUpdated: string, locale: Locale): Freshness {
-  const updated = new Date(lastUpdated);
-  const now = new Date();
-  const ageHrs = Math.floor((now.getTime() - updated.getTime()) / 3600000);
-
-  const ageText =
-    ageHrs < 1 ? t('time.agoJustNow', locale) :
-    ageHrs < 24 ? tf('time.agoHours', locale, { n: ageHrs }) :
-    tf('time.agoDays', locale, { n: Math.floor(ageHrs / 24) });
-
-  if (ageHrs < 24) return { label: t('cc.stateFresh', locale), className: 'fresh', ageText };
-  if (ageHrs < 48) return { label: t('cc.stateRecent', locale), className: 'recent', ageText };
-  return { label: t('cc.stateOld', locale), className: 'stale', ageText };
 }
 
 // ── Dateline ──

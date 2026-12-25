@@ -1,31 +1,24 @@
-import { useEffect } from 'react';
 import { DESKTOP_STEPS } from '../../../lib/onboarding-steps';
-import { markFeatureDiscovered, INTERESTS_FEATURE_KEY } from '../../../lib/onboarding';
 import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import { useOnboardingController } from './useOnboardingController';
-import { useInterests } from '../shared/useInterests';
-import InterestChips from '../shared/InterestChips';
+import AreaChips from '../shared/AreaChips';
 import HeroStep from './HeroStep';
 import SpotlightStep from './SpotlightStep';
-import type { interestOptions } from '../../../lib/interests';
+import type { Area } from '../../../lib/areas';
 
 export const TOUR_REPLAY_EVENT = 'watchboard:start-tour';
 
 interface OnboardingTourProps {
-  interestOptions?: ReturnType<typeof interestOptions>;
+  areas: Area[];
+  follows: readonly string[];
+  onToggleArea: (area: Area) => void;
 }
 
-export default function OnboardingTour({ interestOptions: options }: OnboardingTourProps = {}) {
+export default function OnboardingTour({ areas, follows, onToggleArea }: OnboardingTourProps) {
   const locale = useLocale();
-  const { interests, toggle } = useInterests();
   const { active, stepIdx, showCompletionToast, finish, goNext, goBack } =
     useOnboardingController(DESKTOP_STEPS.length, 'desktop', TOUR_REPLAY_EVENT);
-
-  // Reaching the interests step is discovery: no sidebar nudge on the next visit.
-  useEffect(() => {
-    if (active && DESKTOP_STEPS[stepIdx]?.id === 'hero-interests') markFeatureDiscovered(INTERESTS_FEATURE_KEY);
-  }, [active, stepIdx]);
 
   if (!active && !showCompletionToast) return null;
 
@@ -79,13 +72,7 @@ export default function OnboardingTour({ interestOptions: options }: OnboardingT
         onBack={goBack}
         onSkip={finish}
       >
-        <InterestChips
-          compact
-          interests={interests}
-          options={options ?? { domains: [], regions: [] }}
-          locale={locale}
-          onToggle={toggle}
-        />
+        <AreaChips areas={areas} follows={follows} locale={locale} onToggle={onToggleArea} compact />
       </HeroStep>
     );
   }

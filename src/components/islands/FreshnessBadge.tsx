@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { type Locale, t, tf } from '../../i18n/translations';
 import { useLocale } from '../../i18n/useLocale';
+import { ago, overdueHours } from '../../lib/ago';
 import { dataDate } from '../../lib/kpi-freshness';
 
 /**
@@ -13,13 +14,9 @@ import { dataDate } from '../../lib/kpi-freshness';
  * `.stale` — styled in `src/styles/global.css`) so the existing CSS keeps
  * working without an island-specific stylesheet.
  *
- * Time buckets (per the 2026-03-04 data-freshness spec):
- *   < 1h:      "Updated X min ago"
- *   1–23h:     "Updated Xh ago"
- *   24–47h:    "Updated yesterday"
- *   48h+:      "Updated X days ago"
- *   ≥ stale:   above text + "— Data may be outdated" (amber)
- *   missing:   "Last update time unknown"
+ * "Updated 5 min / 3h ago", "yesterday" or "2 days ago" by the reader's
+ * calendar (src/lib/ago.ts); at `staleHours` and past it, also "— Data may be
+ * outdated" (amber); "Last update time unknown" without a date.
  */
 
 interface Props {
@@ -27,7 +24,7 @@ interface Props {
   lastUpdated?: string;
   /** Hours under which the badge renders fresh (green). Default 12. */
   freshHours?: number;
-  /** Hours at or above which the badge renders stale (amber + warning). Default 30. */
+  /** Hours at or above which the badge renders stale (amber + warning). Default: a topic reviewed daily. */
   staleHours?: number;
   /** Optional label override. Defaults to nothing — the component renders only "Updated …". */
   label?: string;
@@ -46,25 +43,21 @@ type Tier = 'fresh' | 'neutral' | 'stale' | 'unknown';
 
 export function classifyFreshness(diffMs: number, freshMs: number, staleMs: number): Tier {
   if (!Number.isFinite(diffMs) || diffMs < 0) return 'unknown';
-  // Boundary inclusivity per the spec: < 12h is fresh; ≥ 30h is stale; everything between is neutral.
+  // Boundary inclusivity per the spec: < 12h is fresh; the stale bound is inclusive; everything between is neutral.
   if (diffMs < freshMs) return 'fresh';
   if (diffMs >= staleMs) return 'stale';
   return 'neutral';
 }
 
-export function formatAgo(diffMs: number, locale: Locale = 'en'): string {
-  const min = Math.floor(diffMs / 60_000);
-  if (min < 60) return tf('freshness.minutes', locale, { n: Math.max(1, min) });
-  const hr = Math.floor(diffMs / 3_600_000);
-  if (hr < 24) return tf('freshness.hours', locale, { n: hr });
-  if (hr < 48) return t('freshness.yesterday', locale);
-  const days = Math.floor(diffMs / 86_400_000);
-  return tf('freshness.days', locale, { n: days });
+export function formatAgo(then: number, now: number, locale: Locale = 'en'): string {
+  const a = ago(then, now);
+  if (a.unit === 'yesterday') return t('freshness.yesterday', locale);
+  return tf(`freshness.${a.unit}`, locale, { n: a.n });
 }
 
 /** "Updated X ago", plus the outdated warning when the tier is stale. */
-export function freshnessText(diffMs: number, tier: Tier, locale: Locale = 'en'): string {
-  const base = formatAgo(diffMs, locale);
+export function freshnessText(then: number, now: number, tier: Tier, locale: Locale = 'en'): string {
+  const base = formatAgo(then, now, locale);
   return tier === 'stale' ? `${base} — ${t('freshness.outdated', locale)}` : base;
 }
 
@@ -86,7 +79,7 @@ export function closedText(lastUpdated: string, locale: Locale = 'en'): string {
 export default function FreshnessBadge({
   lastUpdated,
   freshHours = 12,
-  staleHours = 30,
+  staleHours = overdueHours(),
   label,
   locale,
   closed = false,
@@ -165,7 +158,7 @@ export default function FreshnessBadge({
   const freshMs = freshHours * 3_600_000;
   const staleMs = staleHours * 3_600_000;
   const tier = classifyFreshness(diffMs, freshMs, staleMs);
-  const text = freshnessText(diffMs, tier, effectiveLocale);
+  const text = freshnessText(ts, now, tier, effectiveLocale);
 
   const tierClass =
     tier === 'fresh' ? 'fresh' :

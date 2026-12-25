@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import type { ActivityEvent } from '../../src/lib/activity-index.js';
 import { parseCorrections, type Correction } from '../../src/lib/corrections.js';
 import { isLocaleFileUsable, isTranslationCurrent } from '../../src/lib/locale-data.js';
-import { NEWSLETTER_LOCALES, NEWSLETTER_TOPICS } from '../../src/lib/newsletter.js';
+import { NEWSLETTER_LOCALES, NEWSLETTER_TOPICS, storySubject } from '../../src/lib/newsletter.js';
 import { buildIssue, type Issue, type IssueDigest, type IssueKpi, type IssueTracker } from './issue.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -99,12 +99,14 @@ export function loadCorrectionsFile(root: string): Correction[] {
 
 export function buildAllIssues(
   trackers: readonly IssueTracker[],
-  opts: { now: Date; corrections: readonly Correction[]; postalAddress?: string },
+  opts: { now: Date; corrections: readonly Correction[]; postalAddress?: string; stories?: readonly string[] },
 ): Issue[] {
+  const { stories = [], ...rest } = opts;
   const issues: Issue[] = [];
   for (const locale of NEWSLETTER_LOCALES) {
-    for (const topic of NEWSLETTER_TOPICS) {
-      const issue = buildIssue(trackers, { ...opts, locale, topic });
+    // The single stories somebody chose (send.ts asks Resend which), after the overview and the fields.
+    for (const topic of [...NEWSLETTER_TOPICS, ...stories.map(storySubject)]) {
+      const issue = buildIssue(trackers, { ...rest, locale, topic });
       if (issue) issues.push(issue);
     }
   }

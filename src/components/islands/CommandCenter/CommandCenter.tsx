@@ -1,12 +1,10 @@
 import { useState, useCallback, useEffect, useRef, useMemo, lazy, Suspense } from 'react';
 import { trackEvent } from '../../../lib/analytics';
-import { loadFollows, onFollowsChange, toggleFollow } from '../../../lib/follows';
+import { followAll, loadFollows, onFollowsChange, toggleFollow } from '../../../lib/follows';
 import type { TrackerCardData } from '../../../lib/tracker-directory-utils';
-import { computeFreshness } from '../../../lib/tracker-directory-utils';
 import { computeCountryDensity } from '../../../lib/geo-utils';
-import { type Locale, getPreferredLocale, t, tf, trackerHref } from '../../../i18n/translations';
-import { localizedHeadline } from '../../../lib/fallback-lang';
-import { useOnScreen } from '../shared/useOnScreen';
+import { type Locale, t, tf, trackerHref } from '../../../i18n/translations';
+import { LocaleContext } from '../../../i18n/useLocale';
 import { deferImport } from '../../../lib/defer-load';
 // Defer Cesium parse+execute (~5s of CPU on mid-tier mobile) past LCP so the
 // rest of the homepage can paint and hydrate first. Suspense fallback covers
@@ -21,18 +19,19 @@ import type { ViewMode } from './ViewModeToggle';
 import MobileStoryCarousel from './MobileStoryCarousel';
 import ComparePanel from './ComparePanel';
 import AlertsPanel from './AlertsPanel';
+import GroupPanel, { type TopicGroup } from './GroupPanel';
 import { useAlerts } from '../shared/useAlerts';
 import DossierPanel from '../shared/DossierPanel';
 import { useDossier } from '../shared/useDossier';
-import { useInterests } from '../shared/useInterests';
-import InterestChips from '../shared/InterestChips';
-import { interestOptions, hasInterests, loadInterests } from '../../../lib/interests';
+import AreaChips from '../shared/AreaChips';
+import MotionToggle from '../shared/MotionToggle';
+import { adoptInterests, areasOf, toggleArea, type Area } from '../../../lib/areas';
+import { sortByRelevance, snapshotTime } from '../../../lib/relevance';
 import { useBroadcastMode } from './useBroadcastMode';
 import BroadcastOverlay from './BroadcastOverlay';
-import type { HomepageTickerItem } from '../../../lib/homepage-trackers';
-import DesktopStoryStrip from './DesktopStoryStrip';
-import { getDiscoveredFeatures, markFeatureDiscovered, getTourState, resetTour, shouldShowInterestsNudge, INTERESTS_FEATURE_KEY } from '../../../lib/onboarding';
+import { getTourState, resetTour } from '../../../lib/onboarding';
 import OnboardingTour, { TOUR_REPLAY_EVENT } from '../Onboarding/OnboardingTour';
+import { MOBILE_TOUR_REPLAY_EVENT } from '../Onboarding/MobileOnboarding';
 import IslandErrorBoundary from '../shared/IslandErrorBoundary';
 import ShareViewButton from '../shared/ShareViewButton';
 import { readViewState, createViewStateWriter } from '../../../lib/view-state';
@@ -42,6 +41,8 @@ import { IslandErrorFallback } from '../shared/IslandErrorFallback';
 // make GlobePanel rebuild every DOM pin on the globe each time.
 const NO_RADIO_STATIONS: GlobeRadioStation[] = [];
 const SIDEBAR_PREF_KEY = 'watchboard-sidebar-pref'; // 'expanded' | 'collapsed'
+/** Topics on the closed list's rail. */
+const RAIL_TOPICS = 14;
 
 const SHORTCUTS = [
   { key: '/', tKey: 'shortcuts.search' },
@@ -99,15 +100,10 @@ function computeFeatureCentroidAndAltitude(feature: any): {
 interface Props {
   trackers: TrackerCardData[];
   basePath: string;
-  /**
-   * Locale the page was served at. The island still lets the reader switch,
-   * but /es/, /fr/ and /pt/ must open in their own language rather than
-   * defaulting to English and making the visitor change it back.
-   */
-  initialLocale?: Locale;
+  /** The page's language: everything in the map is in it from the server's HTML on (LocaleContext). */
+  locale: Locale;
   trackerCount: number;
   updatedTodayCount: number;
-  breakingTrackers: HomepageTickerItem[];
 }
 
 export default function CommandCenter(props: Props) {
@@ -120,7 +116,9 @@ export default function CommandCenter(props: Props) {
         />
       }
     >
-      <CommandCenterInner {...props} />
+      <LocaleContext.Provider value={props.locale}>
+        <CommandCenterInner {...props} />
+      </LocaleContext.Provider>
     </IslandErrorBoundary>
   );
 }
@@ -130,17 +128,18 @@ function CommandCenterInner({
   basePath,
   trackerCount,
   updatedTodayCount,
-  breakingTrackers,
-  initialLocale,
+  locale,
 }: Props) {
   const [activeTracker, setActiveTracker] = useState<string | null>(null);
   const [hoveredTracker, setHoveredTracker] = useState<string | null>(null);
   const [followedSlugs, setFollowedSlugs] = useState<string[]>([]);
-  const { interests, toggle: toggleInterestChip, clear: clearInterests } = useInterests();
-  // Chip options (only domains/regions some tracker has, with counts); shared by sidebar, ? overlay and tour.
-  const options = useMemo(() => interestOptions(trackers), [trackers]);
+  // Choosing an area follows its topics: one list for the whole site (areas.ts).
+  const areas = useMemo(() => areasOf(trackers.map((x) => ({ slug: x.slug, domain: x.domain, region: x.region, open: x.status === 'active' && x.temporal === 'live' }))), [trackers]);
+  const handleToggleArea = useCallback((area: Area) => followAll(toggleArea(area, loadFollows(), areas)), [areas]);
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
-  const [broadcastOff, setBroadcastOff] = useState(false);
+  /** The reader went to a topic or a place of their own; the tour's card is gone until they resume it. */
+  const [leftTour, setLeftTour] = useState(false);
+  const [group, setGroup] = useState<TopicGroup | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   // False until the mount effect has applied the stored/viewport preference.
   // Until then the sidebar carries data-sidebar-default, and CriticalCSS
@@ -156,7 +155,6 @@ function CommandCenterInner({
     }
     return 'operations';
   });
-  const [locale, setLocale] = useState<Locale>(initialLocale ?? 'en');
   const [showHelp, setShowHelp] = useState(false);
   const [showAlerts, setShowAlerts] = useState(false);
   const dossierTrackers = useMemo(() => trackers.map(t => ({ slug: t.slug, name: t.name, country: t.country, geoPath: t.geoPath, region: t.region, lastUpdated: t.lastUpdated })), [trackers]);
@@ -169,7 +167,7 @@ function CommandCenterInner({
     .filter(e => e.geo && !e.resolved)
     .map(e => ({ id: e.id, lat: e.geo!.lat, lon: e.geo!.lon, title: e.title, source: e.source, tracker: e.tracker, url: e.url, place: e.geo!.place, severity: e.severity })),
   [alertsFeed.entries]);
-  const knownSlugs = useMemo(() => new Set(trackers.map(t => t.slug)), [trackers]);
+  const topicName = useCallback((slug: string) => trackers.find((x) => x.slug === slug)?.shortName, [trackers]);
   // Capped radio-station pins (Task 9): top 300 by votes, sourced from the
   // static GeoJSON layer. Off by default; the file is only fetched the first
   // time the viewer turns the layer on, then kept for later toggles. A failed
@@ -205,6 +203,7 @@ function CommandCenterInner({
     setRadioLayerStatus('idle');
     setRadioRetry(n => n + 1);
   }, []);
+  const alertCount = alertsFeed.entries.length;
   const criticalCount = alertsFeed.entries.filter(e => e.severity === 'critical').length;
   // Always false on the first render: the server has no viewport and renders
   // the desktop tree, so reading window.innerWidth here made the phone's first
@@ -213,17 +212,10 @@ function CommandCenterInner({
   // real value right after mount.
   const [isMobile, setIsMobile] = useState(false);
   const [mobileTab, setMobileTab] = useState<'live' | 'trackers'>('live');
-  // Interests nudge (spec 2026-09-23 §2): resolved after mount so SSR and the first render match.
-  const [interestsNudge, setInterestsNudge] = useState<'pending' | 'show' | 'hide'>('pending');
-  const dismissInterestsNudge = useCallback(() => {
-    markFeatureDiscovered(INTERESTS_FEATURE_KEY);
-    setInterestsNudge('hide');
-  }, []);
-  // Any chip toggle counts as discovery, so clearing interests later never brings the nudge back.
-  const handleToggleInterest = useCallback((kind: 'domains' | 'regions', value: string) => {
-    dismissInterestsNudge();
-    toggleInterestChip(kind, value);
-  }, [dismissInterestsNudge, toggleInterestChip]);
+  /** The story under the globe on a phone, marked on it. */
+  const [storySlug, setStorySlug] = useState<string | null>(null);
+  /** The phone's list was open when the topic was chosen: closing the card goes back to it. */
+  const backToList = useRef(false);
 
   // Globe <-> GeoAccordion bidirectional state (geographic mode only)
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
@@ -236,9 +228,6 @@ function CommandCenterInner({
 
   const searchRef = useRef<HTMLInputElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
-  // The map is below the day's edition: nothing plays while the reader is up there.
-  const onScreen = useOnScreen(rootRef);
   const globeRef = useRef<{
     toggleRotation?: () => void;
     flyTo?: (lat: number, lng: number, altitude: number, durationMs: number) => void;
@@ -246,29 +235,13 @@ function CommandCenterInner({
     toggleCityLights?: () => void;
   }>(null);
 
-  const broadcastEnabled = !broadcastOff;
-
-  const broadcast = useBroadcastMode(
-    trackers,
-    globeRef,
-    broadcastEnabled,
-    (slug) => setHoveredTracker(slug),
-    followedSlugs,
-    interests,
-    !onScreen,
-  );
-
-  // The broadcast starts with its first tracker featured so the lower-third
-  // is in the server HTML (F-07). Everything else (globe highlight, sidebar
-  // auto-scroll, story strip) keeps following the broadcast only once it has
-  // actually moved there, as before: a sidebar scrollIntoView at hydration
-  // is not something the page should do on its own.
-  // Off means off: with the broadcast disabled its phase is 'paused', not
-  // 'idle', and the last featured tracker kept its ring on the globe.
-  const featuredOnStage = !broadcastEnabled || broadcast.phase === 'idle' ? null : broadcast.featuredTracker;
-
-  const broadcastRef = useRef(broadcast);
-  broadcastRef.current = broadcast;
+  // A phone has the stories under the globe instead: two tours used to fly it at once.
+  const tour = useBroadcastMode(trackers, globeRef, !isMobile, followedSlugs);
+  const { pause: pauseTour, resume: resumeTourAt } = tour;
+  const leaveTour = useCallback(() => { pauseTour(); setLeftTour(true); }, [pauseTour]);
+  const resumeTour = useCallback(() => { setLeftTour(false); setActiveTracker(null); setGroup(null); resumeTourAt(); }, [resumeTourAt]);
+  // The server's first card is on no place of the globe yet: nothing is marked until the tour moves.
+  const featuredSlug = isMobile ? storySlug : leftTour || activeTracker || tour.phase === 'idle' ? null : tour.topic?.slug ?? null;
 
   useEffect(() => {
     // Keep the query string (?tracker=, utm_*) when switching the view hash.
@@ -299,19 +272,12 @@ function CommandCenterInner({
       setHoveredCountry(null);
       setActiveGeoPath(null);
       setGeoExpandedKeys(new Set());
-      if (!activeTracker) {
-        globeRef.current?.setAutoRotate?.(true, 0.3);
-      }
     }
   }, [viewMode]);
 
   useEffect(() => {
+    adoptInterests(areas);
     setFollowedSlugs(loadFollows());
-    setLocale(getPreferredLocale());
-    setInterestsNudge(shouldShowInterestsNudge({
-      discovered: getDiscoveredFeatures(),
-      hasInterests: hasInterests(loadInterests()),
-    }) ? 'show' : 'hide');
 
     // Sidebar default: expanded on wide desktops (≥ 1280px), collapsed on narrow
     // screens. User's explicit preference in localStorage overrides the default.
@@ -351,25 +317,29 @@ function CommandCenterInner({
     return () => ro.disconnect();
   }, [isMobile]);
 
-  // Dragging, rotating or zooming the globe is a first interaction too.
-  const handleGlobeInteract = useCallback(() => {
-    if (!broadcastOff && !broadcastRef.current.isUserPaused) broadcastRef.current.userPause();
-  }, [broadcastOff]);
+  // Dragging, rotating or zooming the globe is the reader's own way: the tour waits.
+  const handleGlobeInteract = pauseTour;
 
+  // One card for the chosen topic: in the list on a computer, under the globe
+  // on a phone. Nothing opens over the globe, and the tour stops.
   const handleSelect = useCallback((slug: string | null) => {
     setActiveTracker(slug);
-    if (slug) {
-      setActiveGeoPath(null);
-      // Jump broadcast to this tracker and user-pause, so every surface
-      // (lower-third, story strip, sidebar) stays in sync without tearing
-      // down the broadcast experience. Only the ▶ button resumes (audit F1):
-      // the tour no longer flies away from a selection 15 s later.
-      if (!broadcastOff) {
-        broadcastRef.current.jumpTo(slug);
-        broadcastRef.current.userPause();
-      }
+    if (!slug) {
+      if (backToList.current) { backToList.current = false; setMobileTab('trackers'); }
+      return;
     }
-  }, [broadcastOff]);
+    leaveTour();
+    setGroup(null);
+    setShowAlerts(false);
+    setActiveGeoPath(null);
+    setSidebarCollapsed(false);
+    const topic = trackers.find((x) => x.slug === slug);
+    // The list by place shows the card inside its country, which has to be open.
+    setGeoExpandedKeys((keys) => new Set([...keys, ...[topic?.region, ...(topic?.geoPath ?? [])].map((k, i) => `${i}-${k}`)]));
+    if (window.innerWidth < 768) {
+      setMobileTab((tab) => { if (tab === 'trackers') backToList.current = true; return 'live'; });
+    }
+  }, [trackers, leaveTour]);
 
   // ── Shareable selection: ?tracker=slug (ADR-0001). Applied after mount so
   // the hydrated first render matches the server HTML.
@@ -381,10 +351,7 @@ function CommandCenterInner({
     urlTrackerApplied.current = true;
     const { tracker } = readViewState();
     if (tracker && trackers.some(t => t.slug === tracker)) {
-      // Same path as a click: selects, and in broadcast mode jumps the
-      // globe to the tracker (the only fly-to path that is live by default).
       handleSelect(tracker);
-      setSidebarCollapsed(false);
     }
   }, [trackers, handleSelect]);
   useEffect(() => () => viewWriterRef.current.cancel(), []);
@@ -396,10 +363,6 @@ function CommandCenterInner({
     () => viewWriterRef.current.flush(activeTracker ? { tracker: activeTracker } : {}),
     [activeTracker],
   );
-
-  const handleHover = useCallback((slug: string | null) => {
-    setHoveredTracker(slug);
-  }, []);
 
   // Globe polygon click -> expand sidebar accordion + fly camera
   const handleGeoClick = useCallback((isoA2: string) => {
@@ -490,38 +453,14 @@ function CommandCenterInner({
     setCompareSlugs([]);
   }, []);
 
+  // The globe follows the phone's stories.
   const handleStoryTrackerChange = useCallback((slug: string) => {
-    const tracker = trackers.find(t => t.slug === slug);
-    if (tracker?.mapCenter) {
-      // Dynamic zoom based on tracker scope
-      const region = tracker.region;
-      const domain = tracker.domain;
-      let altitude = 2.0; // default
-      let duration = 1800; // ms
-
-      // Country-level trackers: zoom closer
-      if (tracker.country && !tracker.aggregate) {
-        altitude = 1.2;
-        duration = 2200;
-      }
-      // Regional conflicts: medium zoom
-      if (region === 'middle-east' || region === 'southeast-asia') {
-        altitude = 1.5;
-        duration = 2000;
-      }
-      // Global/multi-region trackers: wide view
-      if (domain === 'economy' || domain === 'science' || region === 'global' || tracker.aggregate) {
-        altitude = 3.0;
-        duration = 2500;
-      }
-      // Historical trackers: slower, more cinematic
-      if (tracker.temporal === 'historical') {
-        duration = 3000;
-      }
-
-      globeRef.current?.flyTo?.(tracker.mapCenter.lat, tracker.mapCenter.lon, altitude, duration);
-      globeRef.current?.setAutoRotate?.(false);
-    }
+    setStorySlug(slug);
+    const topic = trackers.find((x) => x.slug === slug);
+    if (!topic?.mapCenter) return;
+    const altitude = topic.aggregate || topic.region === 'global' ? 3 : topic.country ? 1.2 : 2;
+    globeRef.current?.flyTo?.(topic.mapCenter.lat, topic.mapCenter.lon, altitude, 2000);
+    globeRef.current?.setAutoRotate?.(false);
   }, [trackers]);
 
   // Global keyboard shortcuts
@@ -533,22 +472,17 @@ function CommandCenterInner({
       if (e.key === 'Escape') {
         if (showHelp) { setShowHelp(false); return; }
         if (showAlerts) { setShowAlerts(false); return; }
+        if (group) { setGroup(null); return; }
         if (dossier.target) { dossier.close(); return; }
         if (compareSlugs.length > 0) { setCompareSlugs([]); return; }
         if (isInput) { (target as HTMLInputElement).blur(); return; }
-        // Esc clears the selection; the tour stays paused until ▶ (audit F1).
-        setActiveTracker(null);
+        // Esc forgets the chosen topic, and the one under the mouse; the tour stays paused until ▶ (audit F1).
+        setHoveredTracker(null);
+        handleSelect(null);
         return;
       }
 
       if (isInput) return;
-
-      // Reading the edition, a letter pressed by chance must not move a map
-      // that is off screen; `/` and `?` ask for it, so they go to it.
-      if (!onScreen) {
-        if (e.key !== '/' && e.key !== '?') return;
-        rootRef.current?.scrollIntoView({ behavior: 'instant' });
-      }
 
       switch (e.key) {
         case '/':
@@ -560,19 +494,17 @@ function CommandCenterInner({
           setShowHelp(prev => !prev);
           break;
         case 'f':
-        case 'F': {
-          const targetSlug = activeTracker || hoveredTracker;
-          if (targetSlug) {
+        case 'F':
+          if (activeTracker) {
             e.preventDefault();
-            handleToggleFollow(targetSlug);
+            handleToggleFollow(activeTracker);
           }
           break;
-        }
         case 'b':
         case 'B':
           e.preventDefault();
-          trackEvent('broadcast_mode_toggled', { enabled: broadcastOff });
-          setBroadcastOff(prev => !prev);
+          trackEvent('broadcast_mode_toggled', { enabled: tour.paused });
+          if (tour.paused) resumeTour(); else pauseTour();
           break;
         case 'g':
         case 'G':
@@ -624,18 +556,22 @@ function CommandCenterInner({
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [onScreen, activeTracker, showHelp, showAlerts, dossier.target, dossier.close, compareSlugs.length, handleToggleFollow, handleToggleCompare, handleToggleRadioLayer, basePath, locale]);
+  }, [activeTracker, showHelp, showAlerts, group, tour.paused, pauseTour, resumeTour, handleSelect, dossier.target, dossier.close, compareSlugs.length, handleToggleFollow, handleToggleCompare, handleToggleRadioLayer, basePath, locale]);
 
   const sidebarStyle: React.CSSProperties = isMobile
     ? mobileTab === 'trackers' ? styles.sidebar : { ...styles.sidebar, display: 'none' }
-    : sidebarCollapsed
-      ? broadcastEnabled
-        ? { ...styles.sidebarCollapsed, flex: '0 0 220px', minWidth: 220, maxWidth: 220 }
-        : { ...styles.sidebarCollapsed }
-      : { ...styles.sidebar };
+    : sidebarCollapsed ? styles.sidebarCollapsed : styles.sidebar;
+  const rail = useMemo(
+    () => sortByRelevance(trackers.filter((x) => x.status === 'active'), followedSlugs, snapshotTime(trackers)).slice(0, RAIL_TOPICS),
+    [trackers, followedSlugs],
+  );
+  const openList = () => {
+    setSidebarCollapsed(false);
+    try { localStorage.setItem(SIDEBAR_PREF_KEY, 'expanded'); } catch { /* private mode */ }
+  };
 
   return (
-    <div className={`command-center-root cc-mobile-tab-${mobileTab}`} role="application" aria-label={t('cc.appLabel', locale)} style={styles.container} ref={rootRef}>
+    <div className={`command-center-root cc-mobile-tab-${mobileTab}`} style={styles.container}>
 
       {/* Overlay Nav */}
       <div ref={navRef} className="cc-nav" role="group" aria-label={t('cc.navLabel', locale)} data-testid="map-bar">
@@ -646,16 +582,14 @@ function CommandCenterInner({
             className={`wb-pill wb-pill--over cc-alerts-btn${criticalCount > 0 ? ' has-critical' : ''}`}
             onClick={() => { dossier.close(); setShowAlerts(prev => !prev); }}
             aria-pressed={showAlerts}
-            title={t('alerts.title', locale)}
             data-testid="alerts-toggle"
           >
             <span aria-hidden="true">⚠</span>
-            <span className="cc-alerts-count" data-testid="alerts-count">{alertsFeed.entries.length}</span>
+            {/* On a phone the word is for the ear and the number for the eye. */}
+            <span className="cc-alerts-count" data-testid="alerts-count">{tf('alerts.count', locale, { n: alertCount }).split(/(\d+)/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part && <span key={i} className="cc-alerts-word">{part}</span>))}</span>
           </button>
           <ShareViewButton buildUrl={buildShareUrl} trigger={shareTrigger} compact />
-          {!isMobile && (
-            <button type="button" className="wb-pill wb-pill--icon wb-pill--over cc-help-btn" onClick={() => setShowHelp(prev => !prev)} aria-pressed={showHelp} aria-label={t('cc.help', locale)} title={t('cc.help', locale)} data-testid="help-toggle">?</button>
-          )}
+          <button type="button" className="wb-pill wb-pill--icon wb-pill--over cc-help-btn" onClick={() => setShowHelp(prev => !prev)} aria-pressed={showHelp} aria-label={t('cc.help', locale)} title={t('cc.help', locale)} data-testid="help-toggle">?</button>
           {/* On a phone the counts would push the buttons off the bar. */}
           {!isMobile && (
             <>
@@ -694,10 +628,10 @@ function CommandCenterInner({
             activeTracker={activeTracker}
             hoveredTracker={hoveredTracker}
             followedSlugs={followedSlugs}
-            broadcastMode={broadcastEnabled}
-            featuredSlug={featuredOnStage?.slug || null}
+            featuredSlug={featuredSlug}
             onSelectTracker={handleSelect}
-            onHoverTracker={handleHover}
+            onHoverTracker={setHoveredTracker}
+            onOpenGroup={(next) => { setShowAlerts(false); dossier.close(); pauseTour(); setGroup(next); }}
             viewMode={viewMode}
             countriesGeoJSON={viewMode === 'geographic' ? countriesGeoJSON : null}
             countryDensity={countryDensity}
@@ -716,21 +650,15 @@ function CommandCenterInner({
             onUserInteract={handleGlobeInteract}
           />
         </Suspense>
-        {broadcastEnabled && (
+        {!isMobile && (
           <BroadcastOverlay
-            featuredTracker={broadcast.featuredTracker}
-            phase={broadcast.phase}
-            progress={broadcast.progress}
-            trackerQueue={broadcast.trackerQueue}
-            currentIndex={broadcast.currentIndex}
-            onJumpTo={broadcast.jumpTo}
-            isUserPaused={broadcast.isUserPaused}
-            onUserPause={broadcast.userPause}
-            onUserResume={broadcast.userResume}
-            onGoToNext={broadcast.goToNext}
-            onGoToPrev={broadcast.goToPrev}
+            tour={tour}
+            left={leftTour || activeTracker !== null}
+            onLeave={leaveTour}
+            onPause={pauseTour}
+            onResume={resumeTour}
+            onOpenTopic={handleSelect}
             basePath={basePath}
-            breakingTrackers={breakingTrackers}
           />
         )}
       </div>
@@ -757,7 +685,7 @@ function CommandCenterInner({
       {/* Mobile story carousel — rendered unconditionally so SSR HTML
           contains the LCP-critical text without waiting for JS to detect
           viewport. Hidden on desktop and on mobile when mobileTab !== 'live'
-          via the cc-mobile-live-slot CSS class (see index.astro).
+          via the cc-mobile-live-slot CSS class (see MapPage.astro).
           suppressHydrationWarning: useStoryState reads localStorage seenSlugs
           on the client which can reorder eligible stories vs the SSR pass.
           The structure is identical, only the rendered text may differ;
@@ -772,83 +700,25 @@ function CommandCenterInner({
           trackers={trackers}
           basePath={basePath}
           followedSlugs={followedSlugs}
-          interests={interests}
+          onToggleFollow={handleToggleFollow}
+          selected={activeTracker ? trackers.find((x) => x.slug === activeTracker) : undefined}
+          onClose={() => handleSelect(null)}
           onTrackerChange={handleStoryTrackerChange}
           enabled={isMobile && mobileTab === 'live'}
-          onScreen={onScreen}
           locale={locale}
         />
       </div>
       <nav id="tour-sidebar" className="cc-sidebar" style={sidebarStyle} aria-label={t('cc.directoryLabel', locale)} data-sidebar-default={sidebarPrefApplied ? undefined : ''}>
         {!isMobile && sidebarCollapsed ? (
-          <div style={styles.collapsedSidebarContent}>
-            <button
-              onClick={() => {
-                setSidebarCollapsed(false);
-                try { localStorage.setItem(SIDEBAR_PREF_KEY, 'expanded'); } catch {}
-              }}
-              className="wb-pill wb-pill--over wb-pill--icon"
-              style={{ position: 'relative' }}
-              aria-label={interestsNudge === 'show' ? `${t('cc.expandSidebar', locale)}. ${t('interests.nudge', locale)}` : t('cc.expandSidebar', locale)}
-              title={t('cc.expandSidebar', locale)}
-              data-interests-nudge={interestsNudge}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <div className="cc-rail">
+            <button type="button" onClick={openList} className="wb-pill wb-pill--icon" aria-label={t('cc.expandSidebar', locale)} title={t('cc.expandSidebar', locale)}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" />
               </svg>
-              {interestsNudge === 'show' && (
-                <span
-                  data-testid="sidebar-expand-nudge-dot"
-                  aria-hidden="true"
-                  style={{ position: 'absolute', top: 2, right: 2, width: 7, height: 7, borderRadius: '50%', background: 'var(--accent-blue)' }}
-                />
-              )}
             </button>
-            {broadcastEnabled ? (
-              <DesktopStoryStrip
-                trackerQueue={broadcast.trackerQueue}
-                featuredTracker={featuredOnStage ?? null}
-                currentIndex={broadcast.currentIndex}
-                onCircleClick={(slug) => {
-                  broadcastRef.current.jumpTo(slug);
-                  if (broadcastRef.current.isUserPaused) broadcastRef.current.userResume();
-                }}
-              />
-            ) : (
-              <div style={styles.collapsedTrackerIcons}>
-                {trackers.filter(t => t.status === 'active').slice(0, 12).map(tr => {
-                  const freshness = computeFreshness(tr.lastUpdated, locale);
-                  const isSelected = activeTracker === tr.slug;
-                  return (
-                    <button
-                      key={tr.slug}
-                      onClick={() => { handleSelect(tr.slug); setSidebarCollapsed(false); }}
-                      style={{
-                        ...styles.collapsedTrackerIcon,
-                        position: 'relative' as const,
-                        borderColor: isSelected ? 'var(--selected-bg)' : 'var(--border)',
-                        opacity: freshness.className === 'stale' ? 0.5 : 1,
-                      }}
-                      title={`${tr.shortName} — ${freshness.label}`}
-                      aria-label={tf('cc.selectTopic', locale, { name: tr.shortName, state: freshness.label })}
-                    >
-                      <span style={{ fontSize: 'var(--size-body)' }}>{tr.icon}</span>
-                      {freshness.className === 'fresh' && (
-                        <span style={{
-                          position: 'absolute',
-                          top: 1,
-                          right: 1,
-                          width: 6,
-                          height: 6,
-                          borderRadius: '50%',
-                          background: 'var(--live)',
-                        }} />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+            {rail.map((x) => (
+              <button key={x.slug} type="button" className="cc-rail-topic" onClick={() => handleSelect(x.slug)} title={x.shortName} aria-label={x.shortName}>{x.icon}</button>
+            ))}
           </div>
         ) : (
           <>
@@ -868,20 +738,14 @@ function CommandCenterInner({
               </button>
             )}
             <SidebarPanel
-              isMobile={isMobile}
               trackers={trackers}
               basePath={basePath}
-              activeTracker={activeTracker}
-              hoveredTracker={hoveredTracker}
+              activeTracker={isMobile ? null : activeTracker}
               followedSlugs={followedSlugs}
-              interests={interests}
-              interestOptions={options}
-              onToggleInterest={handleToggleInterest}
-              interestsNudge={interestsNudge === 'show' && hasInterests(interests) ? 'hide' : interestsNudge}
-              onDismissInterestsNudge={dismissInterestsNudge}
-              onClearInterests={clearInterests}
+              areas={areas}
+              onToggleArea={handleToggleArea}
               onSelectTracker={handleSelect}
-              onHoverTracker={handleHover}
+              onHoverTracker={setHoveredTracker}
               onToggleFollow={handleToggleFollow}
               compareSlugs={compareSlugs}
               onToggleCompare={handleToggleCompare}
@@ -889,41 +753,20 @@ function CommandCenterInner({
               searchRef={searchRef}
               viewMode={viewMode}
               onChangeViewMode={setViewMode}
-              geoExpandedKeys={viewMode === 'geographic' ? geoExpandedKeys : undefined}
-              onGeoExpandedKeysChange={viewMode === 'geographic' ? setGeoExpandedKeys : undefined}
+              geoExpandedKeys={geoExpandedKeys}
+              onGeoExpandedKeysChange={setGeoExpandedKeys}
               onHoverGeoNode={handleHoverGeoNode}
               onLeaveGeoNode={handleLeaveGeoNode}
               onClickGeoNode={handleClickGeoNode}
               activeGeoPath={activeGeoPath}
-              featuredSlug={broadcastEnabled ? (featuredOnStage?.slug ?? null) : null}
+              featuredSlug={isMobile ? null : featuredSlug}
             />
           </>
         )}
       </nav>
 
-      {/* Breaking News Ticker */}
-      {breakingTrackers.length > 0 && !broadcastEnabled && (
-        <div className="cc-ticker" role="group" aria-label={t('cc.tickerLabel', locale)}>
-          <div className={`cc-ticker-label${breakingTrackers.some(bt => bt.isBreaking) ? ' is-breaking' : ''}`}>
-            {breakingTrackers.some(bt => bt.isBreaking) ? t('cc.breaking', locale) : t('cc.latest', locale)}
-          </div>
-          <div className="cc-ticker-track">
-            {breakingTrackers.map((bt) => {
-              const h = localizedHeadline(locale, bt.headline, bt.headlineEs);
-              return (
-                <a
-                  key={bt.slug}
-                  href={trackerHref(basePath, bt.slug, locale)}
-                  className="cc-ticker-item"
-                  title={tf('cc.goTo', locale, { name: bt.shortName })}
-                >
-                  <span aria-hidden="true">{bt.icon}</span> <b>{bt.shortName}</b>
-                  {h.text && <span className="cc-ticker-headline" lang={h.lang}>{h.text}</span>}
-                </a>
-              );
-            })}
-          </div>
-        </div>
+      {group && (
+        <GroupPanel group={group} trackers={trackers} basePath={basePath} locale={locale} onSelect={handleSelect} onClose={() => setGroup(null)} />
       )}
 
       {/* Radio-station pin card (Task 9) */}
@@ -938,7 +781,7 @@ function CommandCenterInner({
           error={dossier.error}
           dossier={dossier.dossier}
           onClose={dossier.close}
-          onSelectTracker={(slug) => { handleSelect(slug); setSidebarCollapsed(false); }}
+          onSelectTracker={handleSelect}
           basePath={basePath}
           className="cc-dossier"
         />
@@ -948,11 +791,10 @@ function CommandCenterInner({
       <AlertsPanel
         open={showAlerts}
         onClose={() => setShowAlerts(false)}
-        onSelectTracker={(slug) => { handleSelect(slug); setSidebarCollapsed(false); }}
+        onSelectTracker={handleSelect}
         onLocate={(lat, lng) => globeRef.current?.flyTo?.(lat, lng, 1.2, 1200)}
         locale={locale}
-        knownSlugs={knownSlugs}
-        topicName={(slug) => trackers.find((x) => x.slug === slug)?.shortName}
+        topicName={topicName}
         auditHref={`${basePath}breaking-news-audit/`}
       />
 
@@ -964,6 +806,7 @@ function CommandCenterInner({
           onClose={handleClearCompare}
           onRemove={handleToggleCompare}
           basePath={basePath}
+          locale={locale}
         />
       )}
 
@@ -975,7 +818,7 @@ function CommandCenterInner({
               <div>
                 <div>{t('tour.newHere', locale)}</div>
                 {(() => {
-                  const ts = getTourState('desktop').completedAt;
+                  const ts = getTourState(isMobile ? 'mobile' : 'desktop').completedAt;
                   if (!ts) return null;
                   const date = new Date(ts).toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' });
                   return <div className="cc-help-note">{t('tour.lastCompleted', locale)} {date}</div>;
@@ -985,24 +828,22 @@ function CommandCenterInner({
                 type="button"
                 className="wb-pill"
                 onClick={() => {
-                  resetTour('desktop');
+                  resetTour(isMobile ? 'mobile' : 'desktop');
                   setShowHelp(false);
-                  window.dispatchEvent(new CustomEvent(TOUR_REPLAY_EVENT));
+                  if (isMobile) setMobileTab('live');
+                  // The phone's tour lives in the stories' tab: after it is there.
+                  setTimeout(() => window.dispatchEvent(new CustomEvent(isMobile ? MOBILE_TOUR_REPLAY_EVENT : TOUR_REPLAY_EVENT)), 0);
                 }}
               >
                 ▶ {t('tour.replay', locale)}
               </button>
             </div>
-            <div className="cc-help-title">{t('interests.title', locale)}</div>
-            <div className="cc-help-interests">
-              <InterestChips
-                interests={interests}
-                options={options}
-                locale={locale}
-                onToggle={handleToggleInterest}
-                onClear={clearInterests}
-              />
+            <div className="cc-help-row"><span>{t('cc.helpMotion', locale)}</span> <MotionToggle className="wb-pill wb-pill--icon" /></div>
+            <div className="cc-help-title">{t('areas.title', locale)}</div>
+            <div className="cc-help-areas">
+              <AreaChips areas={areas} follows={followedSlugs} locale={locale} onToggle={handleToggleArea} />
             </div>
+            <p className="cc-help-row"><a href="https://github.com/ArtemioPadilla/watchboard/issues/new/choose" target="_blank" rel="noopener noreferrer">{t('footer.report', locale)}</a></p>
             <div className="cc-help-title">{t('shortcuts.title', locale)}</div>
             <div className="cc-help-keys">
               {SHORTCUTS.map(s => (
@@ -1017,7 +858,7 @@ function CommandCenterInner({
         </div>
       )}
 
-      {!isMobile && <OnboardingTour interestOptions={options} />}
+      {!isMobile && <OnboardingTour areas={areas} follows={followedSlugs} onToggleArea={handleToggleArea} />}
     </div>
   );
 }
@@ -1089,45 +930,13 @@ const styles = {
   } as React.CSSProperties,
 
   sidebarCollapsed: {
-    flex: '0 0 52px',
-    minWidth: 52,
-    maxWidth: 52,
+    flex: '0 0 60px',
+    minWidth: 60,
+    maxWidth: 60,
     borderLeft: '1px solid var(--border)',
     overflow: 'hidden',
     transition: 'flex 0.35s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease',
   } as React.CSSProperties,
-
-  collapsedSidebarContent: {
-    display: 'flex',
-    flexDirection: 'column' as const,
-    alignItems: 'center',
-    paddingTop: '0.75rem',
-    gap: '0.4rem',
-    height: '100%',
-    overflowY: 'auto' as const,
-    scrollbarWidth: 'none' as const,
-  } as React.CSSProperties,
-
-  collapsedTrackerIcons: {
-    display: 'flex',
-    flexDirection: 'column' as const,
-    alignItems: 'center',
-    gap: '0.25rem',
-    paddingTop: '0.5rem',
-  } as React.CSSProperties,
-
-  collapsedTrackerIcon: {
-    background: 'none',
-    border: '2px solid transparent',
-    borderRadius: 'var(--radius-panel)',
-    cursor: 'pointer',
-    padding: '3px',
-    width: '36px',
-    height: '36px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as React.CSSProperties,
 };
 
-/* Note: mobile layout overrides are in index.astro <style is:global> block */
+/* Note: mobile layout overrides are in MapPage.astro's <style is:global> block */

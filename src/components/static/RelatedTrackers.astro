@@ -3,14 +3,16 @@
  * "Related topics" on a topic's page: the typed `related` links of the
  * tracker (ontology ON-02), each with what it is to this one and the evidence
  * from the graph (ON-08/ON-09): articles both trackers cite and events both
- * tell. Renders nothing when there are none. Server-rendered, no client JS.
+ * tell, and its latest news with its day. A country's page also lists the open
+ * topics of that country (country-topics.ts). Renders nothing when there are none. Server-rendered, no client JS.
  */
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { relatedLinks, type Relation } from '../../lib/related-links';
 import { topicName } from '../../lib/local-text';
+import { newestOf, topicsOfCountry } from '../../lib/country-topics-node';
 import type { TrackerConfig } from '../../lib/tracker-config';
 import { neighbourEvidence, pageGraph } from '../../lib/ontology/page-graph';
-import { t, tf, trackerHref, type Locale } from '../../i18n/translations';
+import { formatShortDate, t, tf, trackerHref, type Locale } from '../../i18n/translations';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { exploreLinkLabel } from '../../lib/ontology/explorer-i18n';
 
@@ -23,7 +25,8 @@ interface Props {
 }
 
 const { config, locale, basePath, explore = true } = Astro.props;
-const links = relatedLinks(config, loadAllTrackers(), (x) => topicName(x.slug, x.shortName || x.name, locale));
+const links = relatedLinks(config, loadAllTrackers(), (x) => topicName(x.slug, x.shortName || x.name, locale), topicsOfCountry(config).map((x) => x.slug))
+  .map((l) => ({ ...l, news: newestOf(loadAllTrackers().find((x) => x.slug === l.slug)!) }));
 const evidence = neighbourEvidence(pageGraph(), config.slug);
 /** "19 articles in common · 4 events in common"; a count nobody measured, or zero, is left out. */
 function evidenceText(slug: string): string {
@@ -51,7 +54,8 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
         <li>
           <a href={trackerHref(basePath, l.slug, locale)} class="related-link" data-relation={l.relation}>
             <span class="related-name">{l.name}</span>
-            <span class="related-relation">{t(RELATION_KEY[l.relation], locale)}</span>
+            {l.news && <span class="related-news"><span lang={locale === 'en' || (locale === 'es' && l.news.title.es) ? undefined : 'en'}>{(locale === 'es' && l.news.title.es) || l.news.title.text}</span> <time datetime={l.news.day}>{formatShortDate(l.news.day, locale)}</time></span>}
+            <span class="related-relation">{t(l.relation ? RELATION_KEY[l.relation] : 'related.country', locale)}</span>
             {evidenceText(l.slug) && <span class="related-evidence">{evidenceText(l.slug)}</span>}
           </a>
         </li>
@@ -74,6 +78,9 @@ const RELATION_KEY: Record<Relation, Parameters<typeof t>[0]> = {
     text-decoration: none;
   }
   .related-name { display: block; font-size: 1rem; color: var(--text-primary); }
+  .related-news { display: block; margin: 0.1rem 0 0.2rem; font-size: 0.9375rem; color: var(--text-primary); }
+  .related-news time { color: var(--text-secondary); white-space: nowrap; }
+  .related-news time::before { content: '· '; }
   .related-link:hover .related-name { text-decoration: underline; text-underline-offset: 3px; }
   .related-relation + .related-evidence::before { content: ' · '; }
   .related-explore { margin: 0.75rem 0 0; font-size: 0.9375rem; }

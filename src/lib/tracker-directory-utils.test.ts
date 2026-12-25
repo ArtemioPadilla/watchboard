@@ -1,7 +1,6 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   filterTrackers,
-  computeFreshness,
   buildDateline,
   matchesSearch,
   type TrackerCardData,
@@ -143,69 +142,6 @@ describe('filterTrackers', () => {
   it('treats empty string query as no filter', () => {
     /** TC-test-015: filterTrackers treats whitespace-only as no query. Verifies: AC-filter */
     expect(filterTrackers(trackers, null, '   ')).toHaveLength(4);
-  });
-});
-
-// ── computeFreshness ──
-
-describe('computeFreshness', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it('returns fresh when updated less than 24h ago', () => {
-    /** TC-test-023: computeFreshness <24h = LIVE. Verifies: AC-freshness */
-    vi.setSystemTime(new Date('2026-03-20T14:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
-    expect(result.label).toBe('updated today');
-    expect(result.className).toBe('fresh');
-    expect(result.ageText).toBe('2h ago');
-  });
-
-  it('returns "just now" for updates less than 1h ago', () => {
-    /** TC-test-024: computeFreshness <1h = Just now. Verifies: AC-freshness */
-    vi.setSystemTime(new Date('2026-03-20T12:30:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
-    expect(result.label).toBe('updated today');
-    expect(result.ageText).toBe('just now');
-  });
-
-  it('returns recent when updated 24-48h ago', () => {
-    /** TC-test-025: computeFreshness 24-48h = RECENT. Verifies: AC-freshness */
-    vi.setSystemTime(new Date('2026-03-21T18:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
-    expect(result.label).toBe('updated yesterday');
-    expect(result.className).toBe('recent');
-    expect(result.ageText).toBe('1d ago');
-  });
-
-  it('returns stale when updated more than 48h ago', () => {
-    /** TC-test-026: computeFreshness >48h = STALE. Verifies: AC-freshness */
-    vi.setSystemTime(new Date('2026-03-25T12:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
-    expect(result.label).toBe('not updated in two days');
-    expect(result.className).toBe('stale');
-    expect(result.ageText).toBe('5d ago');
-  });
-
-  it('handles boundary at exactly 24h', () => {
-    /** TC-test-027: computeFreshness exactly 24h = RECENT (not LIVE). Verifies: AC-freshness */
-    vi.setSystemTime(new Date('2026-03-21T12:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
-    expect(result.label).toBe('updated yesterday');
-    expect(result.className).toBe('recent');
-  });
-
-  it('handles boundary at exactly 48h', () => {
-    /** TC-test-028: computeFreshness exactly 48h = STALE. Verifies: AC-freshness */
-    vi.setSystemTime(new Date('2026-03-22T12:00:00Z'));
-    const result = computeFreshness('2026-03-20T12:00:00Z', 'en');
-    expect(result.label).toBe('not updated in two days');
-    expect(result.className).toBe('stale');
   });
 });
 
