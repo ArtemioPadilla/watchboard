@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T18:29:57.323Z",
+  "updatedAt": "2026-12-25T20:49:31.986Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -23,6 +23,10 @@
     "wf:update-data.yml": {
       "since": "2026-12-25T15:29:59.292Z",
       "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Quota reading\": Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cu"
+    },
+    "out:heavy-queue": {
+      "since": "2026-12-25T20:49:31.986Z",
+      "detail": "heavy-queue: 2 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 6.6 h ago)"
     }
   },
   "resolved": [
