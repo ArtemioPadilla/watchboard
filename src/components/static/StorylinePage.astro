@@ -46,6 +46,13 @@ const last = v.stepList.length;
       <p class="sl-topics"><span>{w.topics}:</span> {v.topicLinks.map((t) => <a href={t.href}>{t.icon && <span aria-hidden="true">{t.icon}</span>}<span class="sl-name">{t.name}</span></a>)}</p>
     </header>
 
+    {last > 1 && (
+      <div class="sl-order" role="group" aria-label={w.order} data-storyline-order hidden>
+        <button type="button" class="wb-pill" data-order="oldest" aria-pressed="true">{w.oldest}</button>
+        <button type="button" class="wb-pill" data-order="newest" aria-pressed="false">{w.newest}</button>
+      </div>
+    )}
+
     <ol class="sl-steps" data-testid="storyline-steps">
       {v.stepList.map((s, i) => (
         <li id={`step-${s.n}`} class={s.n === last ? 'sl-last' : undefined}>
@@ -71,6 +78,11 @@ const last = v.stepList.length;
   </main>
 </BaseLayout>
 
+<script>
+  import { installStorylineOrder } from '../../lib/storyline-order';
+  installStorylineOrder(document, window);
+</script>
+
 <style>
   .sl { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; }
   .sl a { color: inherit; }
@@ -85,6 +97,8 @@ const last = v.stepList.length;
   .sl-topics a { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; color: var(--text-primary); text-decoration: none; }
   .sl-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--text-muted); }
 
+  .sl-order { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; }
+  .sl-order + .sl-steps { margin-top: 20px; }
   .sl-steps { list-style: none; margin: 34px 0 0; padding: 0; }
   .sl-steps li { position: relative; padding: 0 0 30px 26px; scroll-margin-top: calc(var(--site-header-h, 0px) + 16px); }
   /* The thread: one line from the first step to the last. */

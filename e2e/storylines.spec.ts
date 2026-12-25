@@ -13,6 +13,15 @@ test.describe('storylines', () => {
     const days = await steps.locator('time').evaluateAll((l) => l.map((t) => t.getAttribute('datetime')!));
     expect(days).toEqual([...days].sort());
 
+    // Newest first turns the list around, and the choice is kept.
+    await page.getByRole('button', { name: 'Newest first' }).click();
+    expect(await steps.locator('time').first().getAttribute('datetime')).toBe(days.at(-1));
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Newest first' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(steps.first()).toHaveAttribute('id', `step-${days.length}`);
+    await page.getByRole('button', { name: 'Oldest first' }).click();
+    await expect(steps.first()).toHaveAttribute('id', 'step-1');
+
     await steps.nth(1).getByRole('heading').getByRole('link').click();
     await expect(page).toHaveURL(/\/events\//);
     const line = page.getByTestId('event-storyline');
