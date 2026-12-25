@@ -4,8 +4,6 @@ import path from 'node:path';
 import {
   buildCategoryIndex,
   categoryFamily,
-  eventGroupColor,
-  EVENT_GROUP_COLORS,
   filterCategories,
   formatLatLon,
   humanizeCategoryId,
@@ -22,7 +20,6 @@ import {
   groupByFamily,
   LEGEND_FAMILY_ORDER,
 } from './map-style';
-import { EVENT_TYPES } from './ontology/event-types';
 
 const CATS = [
   { id: 'airstrike', label: 'Israeli Airstrikes', color: '#e74c3c' },
@@ -93,23 +90,6 @@ describe('categoryFamily', () => {
 describe('humanizeCategoryId', () => {
   it('turns kebab ids into a sentence-case label', () => {
     expect(humanizeCategoryId('military-movement')).toBe('Military movement');
-  });
-});
-
-describe('event group colours', () => {
-  it('has a colour of its own for every group of the ontology', () => {
-    for (const g of EVENT_TYPES.groups) {
-      expect(EVENT_GROUP_COLORS[g.id], g.id).toMatch(/^#[0-9a-f]{6}$/i);
-    }
-  });
-
-  it('gives each group a different colour', () => {
-    const colours = Object.values(EVENT_GROUP_COLORS);
-    expect(new Set(colours).size).toBe(colours.length);
-  });
-
-  it('falls back to the other colour for an unknown group', () => {
-    expect(eventGroupColor('nonsense')).toBe(EVENT_GROUP_COLORS.other);
   });
 });
 

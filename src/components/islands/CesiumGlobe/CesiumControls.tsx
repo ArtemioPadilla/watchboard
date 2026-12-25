@@ -10,6 +10,7 @@ import SourceStatusSummary, { SourceStatusChip, type SourceStatusItem } from '..
 import { groupLayers, layerOrigin, type LayerOrigin } from '../../../lib/layer-groups';
 import { groupByFamily } from '../../../lib/map-style';
 import { LayerGroupHeading, useLayerInfo } from '../shared/LayerInfo';
+import CategoryMark from '../shared/CategoryMark';
 import LayerRow from '../shared/LayerRow';
 import { GLOBE_LAYER_COLORS, LAYER_COLORS, MARK_LIGHT, REFERENCE_LAYER_COLOR, SHIP_COLORS, VECTOR_COLORS } from '../../../lib/layer-colors';
 import { ORBIT_MODES, VECTORS, VISUAL_MODES, visualModeName } from './globe-choices';
@@ -20,6 +21,8 @@ interface Props {
   activeFilters: Set<string>;
   onToggleFilter: (cat: string) => void;
   pointCounts: Record<string, number>;
+  /** Some place was read from a headline: its hollow mark is explained. */
+  anyApprox?: boolean;
   onCameraPreset: (key: string) => void;
   visualMode: VisualMode;
   onVisualMode: (mode: VisualMode) => void;
@@ -70,6 +73,7 @@ export default function CesiumControls({
   activeFilters,
   onToggleFilter,
   pointCounts,
+  anyApprox,
   onCameraPreset,
   visualMode,
   onVisualMode,
@@ -135,7 +139,7 @@ export default function CesiumControls({
     <div className="globe-toolbar-flyout wb-panel">
       <h2 className="globe-panel-title">{t('globe.filters', locale)}</h2>
       {familyGroups.map(g => (
-        <div key={g.family} className="map-layers-group" role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family}>
+        <div key={g.family} className="map-layers-group" role="group" aria-labelledby={familyGroups.length > 1 ? `${uid}-family-${g.family}` : undefined} data-family={g.family === 'other' ? 'place' : g.family}>
           {familyGroups.length > 1 && (
             <div className="map-layers-group-title" id={`${uid}-family-${g.family}`}>{t(`family.${g.family}`, locale)}</div>
           )}
@@ -148,7 +152,7 @@ export default function CesiumControls({
               aria-pressed={activeFilters.has(c.id)}
               data-cat={c.id}
             >
-              <span className="map-layer-dot" style={{ background: activeFilters.has(c.id) ? c.color : 'transparent', borderColor: c.color }} />
+              <CategoryMark family={g.family === 'other' ? 'place' : g.family} color={c.color} on={activeFilters.has(c.id)} />
               <span className="map-layer-text">{c.label}</span>
               {activeFilters.has(c.id) && pointCounts[c.id] > 0 && (
                 <span className="map-layer-count">{pointCounts[c.id]}</span>
@@ -157,6 +161,7 @@ export default function CesiumControls({
           ))}
         </div>
       ))}
+      {anyApprox && <p className="map-key-line">{t('map.approxKey', locale)}</p>}
     </div>
   );
 

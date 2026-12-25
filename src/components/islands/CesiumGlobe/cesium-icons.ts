@@ -52,28 +52,38 @@ import type { CategoryFamily } from '../../../lib/map-style';
 import { tierOutline } from '../../../lib/map-style';
 import { shapeMarkup } from '../../../lib/map-shapes';
 
+/**
+ * Cesium names a billboard's texture by its image's `src`; a canvas has none,
+ * so each of 300 points loaded the same drawing again, and while time played
+ * the points were gone before their pictures arrived.
+ */
+function nameImage(canvas: HTMLCanvasElement, name: string): void {
+  (canvas as HTMLCanvasElement & { src?: string }).src = `watchboard:${name}`;
+}
+
 const iconCache = new Map<string, HTMLCanvasElement>();
 
-/** Get a cached Canvas element for the given icon type and color.
+/** Get a cached Canvas element for the given icon type and color; `hollow` for an approximate place.
  *  CesiumJS accepts Canvas elements directly as billboard images,
  *  bypassing the Image loading pipeline that causes per-frame errors with data URIs. */
-export function getIconDataUri(type: IconType, color?: string, tier?: number): HTMLCanvasElement | string {
-  const key = `${type}:${color || 'default'}:${tier ?? '-'}`;
+export function getIconDataUri(type: IconType, color?: string, tier?: number, hollow = false): HTMLCanvasElement | string {
+  const key = `${type}:${color || 'default'}:${tier ?? '-'}:${hollow}`;
   const cached = iconCache.get(key);
   if (cached) return cached;
 
   // Render SVG to Canvas synchronously via offscreen drawing
   if (typeof document !== 'undefined') {
-    const canvas = renderSvgToCanvas(generateSvg(type, color), 64);
+    const canvas = renderSvgToCanvas(generateSvg(type, color, hollow), 64);
     if (canvas) {
       if (tier !== undefined) drawTierOutline(canvas, tier);
+      nameImage(canvas, key);
       iconCache.set(key, canvas);
       return canvas;
     }
   }
 
   // SSR fallback — return data URI (won't be used by CesiumJS in practice)
-  const svg = generateSvg(type, color);
+  const svg = generateSvg(type, color, hollow);
   return 'data:image/svg+xml;base64,' + btoa(svg);
 }
 
@@ -112,6 +122,7 @@ export function clusterIcon(count: number, color: string): HTMLCanvasElement | n
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(String(count), r, r + 0.5 * k);
+  nameImage(canvas, `cluster:${key}`);
   clusterCache.set(key, canvas);
   return canvas;
 }
@@ -169,6 +180,7 @@ function renderSvgToCanvas(svgString: string, size: number): HTMLCanvasElement |
 
 function drawSvgElement(ctx: CanvasRenderingContext2D, el: SVGElement): void {
   const fill = el.getAttribute('fill') || 'none';
+  const fillOpacity = parseFloat(el.getAttribute('fill-opacity') || '1');
   const stroke = el.getAttribute('stroke') || 'none';
   const strokeWidth = parseFloat(el.getAttribute('stroke-width') || '1');
   const opacity = parseFloat(el.getAttribute('opacity') || '1');
@@ -183,7 +195,7 @@ function drawSvgElement(ctx: CanvasRenderingContext2D, el: SVGElement): void {
       const r = parseFloat(el.getAttribute('r') || '0');
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      if (fill !== 'none') { ctx.fillStyle = fill; ctx.fill(); }
+      if (fill !== 'none') { ctx.fillStyle = fill; ctx.globalAlpha = opacity * fillOpacity; ctx.fill(); ctx.globalAlpha = opacity; }
       if (stroke !== 'none') { ctx.strokeStyle = stroke; ctx.lineWidth = strokeWidth; ctx.stroke(); }
       break;
     }
@@ -210,7 +222,7 @@ function drawSvgElement(ctx: CanvasRenderingContext2D, el: SVGElement): void {
       ctx.moveTo(points[0][0], points[0][1]);
       for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
       ctx.closePath();
-      if (fill !== 'none') { ctx.fillStyle = fill; ctx.fill(); }
+      if (fill !== 'none') { ctx.fillStyle = fill; ctx.globalAlpha = opacity * fillOpacity; ctx.fill(); ctx.globalAlpha = opacity; }
       if (stroke !== 'none') {
         ctx.strokeStyle = stroke; ctx.lineWidth = strokeWidth;
         ctx.lineJoin = (el.getAttribute('stroke-linejoin') as CanvasLineJoin) || 'miter';
@@ -301,7 +313,7 @@ function svgWrap(inner: string, size = 32): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" shape-rendering="crispEdges">${inner}</svg>`;
 }
 
-function generateSvg(type: IconType, color?: string): string {
+function generateSvg(type: IconType, color?: string, hollow = false): string {
   switch (type) {
     case 'strike': return svgStrike(color || '#e74c3c');
     case 'retaliation': return svgRetaliation(color || '#f39c12');
@@ -322,7 +334,7 @@ function generateSvg(type: IconType, color?: string): string {
     case 'weapon_rocket': return svgWeaponRocket(color || '#ffaa22');
     case 'weapon_mixed': return svgWeaponMixed(color || '#cc66ff');
     case 'weapon_unknown': return svgWeaponUnknown(color || '#888888');
-    default: return svgFamily(type.startsWith('family_') ? (type.slice(7) as CategoryFamily) : 'place', color || '#9aa0ad');
+    default: return svgFamily(type.startsWith('family_') ? (type.slice(7) as CategoryFamily) : 'place', color || '#9aa0ad', hollow);
   }
 }
 
@@ -330,8 +342,11 @@ function generateSvg(type: IconType, color?: string): string {
 // category colour and outlined in white so they read on the dark globe. A
 // category without a drawing of its own used to get an empty canvas (no
 // default branch), so 94 % of points were invisible on the 3D globe. ──
-function svgFamily(family: CategoryFamily, c: string): string {
-  return svgWrap(shapeMarkup(family, { fill: c, stroke: 'white', strokeWidth: 2 }));
+// Hollow, as on the 2D map: the place was read from a headline.
+function svgFamily(family: CategoryFamily, c: string, hollow: boolean): string {
+  return svgWrap(shapeMarkup(family, hollow
+    ? { fill: c, fillOpacity: 0.15, stroke: c, strokeWidth: 3, dot: c }
+    : { fill: c, stroke: 'white', strokeWidth: 2 }));
 }
 
 // ── Strike: Diamond frame + crosshair reticle ──

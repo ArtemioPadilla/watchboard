@@ -43,6 +43,19 @@ test.describe('Globe shareable view state', () => {
     expect(params.get('date')).toBe('2026-03-10');
   });
 
+  test('a category turned off stays off in the link', async ({ page }) => {
+    await page.goto('./iran-conflict/globe/?hide=strike');
+    await page.getByRole('button', { name: 'Filters', exact: true }).click({ timeout: 45_000 });
+    const filters = page.locator('.globe-toolbar-flyout [data-cat]');
+    await expect(page.locator('.globe-toolbar-flyout [data-cat="strike"]')).toHaveAttribute('aria-pressed', 'false');
+    const other = filters.and(page.locator('[aria-pressed="true"]')).first();
+    const id = await other.getAttribute('data-cat');
+    await other.click();
+    await page.waitForFunction((c) => new URLSearchParams(location.search).get('hide')?.split(',').sort().join() === ['strike', c].sort().join(), id, { timeout: 20_000 });
+    // The hollow marks are explained where the shapes are.
+    await expect(page.locator('.globe-toolbar-flyout')).toContainText('Hollow mark: approximate place');
+  });
+
   test('a broken parameter does not break the page', async ({ page }) => {
     await page.goto('./iran-conflict/globe/?lat=abc&lon=999&layers=bogus');
     await expect(page.locator('.globe-toolbar')).toBeVisible({ timeout: 45_000 });

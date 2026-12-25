@@ -168,31 +168,6 @@ export function undeclaredCategories(
 // ── Event-type groups (the globe's phone list) ──
 
 /**
- * Colours of the event-type groups of ontology/event-types.json. The timeline
- * used four fixed types (military, diplomatic, humanitarian, economic), so
- * 55 % of 14,031 events were a grey tick; the ontology resolves 84.5 % of the
- * 247 raw types into one of these groups.
- */
-export const EVENT_GROUP_COLORS: Record<string, string> = {
-  conflict: '#e74c3c',
-  diplomacy: '#3498db',
-  politics: '#a569bd',
-  legal: '#48c9b0',
-  economy: '#2ecc71',
-  humanitarian: '#f39c12',
-  disaster: '#e67e22',
-  health: '#ff8fb1',
-  science: '#00bcd4',
-  culture: '#f7dc6f',
-  society: '#d5a6bd',
-  other: '#7f8c8d',
-};
-
-export function eventGroupColor(groupId: string): string {
-  return EVENT_GROUP_COLORS[groupId] ?? EVENT_GROUP_COLORS.other;
-}
-
-/**
  * "31.52°N, 34.45°E" — hemisphere letters, never a negative degree under a
  * fixed "°N"/"°E" (the 2D card printed Bogotá as "-74.07°E").
  */
