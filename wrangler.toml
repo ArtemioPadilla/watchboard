@@ -21,6 +21,11 @@
 #                          Unset = POST /newsletter/subscribe answers 503 and the
 #                          /newsletter/ form shows "coming soon". Same key as the
 #                          repo secret newsletter.yml reads.
+# Optional secrets: TELEGRAM_BOT_TOKEN and TELEGRAM_ALERT_CHAT_ID (the PRIVATE ops
+#                          chat, never the public channel). With both, a reader's
+#                          report (POST /report) arrives at once and nothing is
+#                          stored; without them credential-canary.yml collects the
+#                          reports every 3 h with ALERTS_SECRET.
 # Optional var: NEWSLETTER_FROM (default "Watchboard <newsletter@watchboard.dev>").
 
 name = "watchboard-push"

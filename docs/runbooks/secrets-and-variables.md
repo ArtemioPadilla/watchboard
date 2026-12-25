@@ -215,6 +215,17 @@ npx wrangler secret put CRON_SECRET
 curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://push.watchboard.dev/cron
 ```
 
+### Readers' reports (`/report/`, `/es/reportar/`)
+
+`POST push.watchboard.dev/report` keeps each report in KV for 30 days at most
+(`report:new:*`). The `delivery` job of `credential-canary.yml` collects them every 3 h
+with `ALERTS_SECRET` (`scripts/ci/forward-reports.ts`), sends each one to the private ops
+chat and deletes it. To get them at once, set two **Worker** secrets, optional:
+`npx wrangler secret put TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALERT_CHAT_ID`; then nothing is
+stored. With neither these nor `ALERTS_SECRET` the form says it cannot take the report.
+`/.well-known/security.txt` also names GitHub's private advisories, which have to be on:
+repository Settings, Security, "Private vulnerability reporting".
+
 ### `ALERTS_SECRET` — live alerts without a redeploy (P-08)
 
 The `alerts.json` the light scan writes every 15 min (to `state/light-scan`
