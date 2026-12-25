@@ -5,6 +5,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import type { JSX } from 'react';
 import { t } from '../../i18n/translations';
 import type { TranslationKey } from '../../i18n/translations';
+import { onX, readHistory } from '../../lib/social-history';
 import { useLocale } from '../../i18n/useLocale';
 import IslandErrorBoundary from './shared/IslandErrorBoundary';
 import { IslandErrorFallback } from './shared/IslandErrorFallback';
@@ -376,7 +377,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
 
         if (historyRes.status === 'fulfilled' && historyRes.value.ok) {
           const h = await historyRes.value.json();
-          setHistory(Array.isArray(h) ? h : []);
+          setHistory(readHistory<HistoryEntry>(h));
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : t('social.failedToLoad', locale));
@@ -467,7 +468,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
     const dayOfMonth = new Date().getDate();
     const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
     const daysLeft = daysInMonth - dayOfMonth;
-    const dailyAvg = dayOfMonth > 0 ? history.filter(e => e.date.startsWith(today.slice(0, 7))).length / dayOfMonth : 0;
+    const dailyAvg = dayOfMonth > 0 ? history.filter(e => onX(e) && e.date.startsWith(today.slice(0, 7))).length / dayOfMonth : 0;
     const projectedMonthly = Math.round(dailyAvg * daysInMonth);
     const projectedCost = projectedMonthly * 0.01;
 
@@ -765,7 +766,7 @@ function SocialCommandCenterInner({ basePath, githubRepo }: Props) {
           <div className="scc-stats-grid">
             <div className="scc-stat-card">
               <div className="scc-stat-label">{t('social.tweetsThisMonth', locale)}</div>
-              <div className="scc-stat-value">{budget?.tweetsPosted ?? history.filter(e => e.date.startsWith(todayStr().slice(0, 7))).length}</div>
+              <div className="scc-stat-value">{budget?.tweetsPosted ?? history.filter(e => onX(e) && e.date.startsWith(todayStr().slice(0, 7))).length}</div>
               <div className="scc-stat-sub">{stats.dailyAvg.toFixed(1)} {t('social.avgPerDay', locale)}</div>
             </div>
             <div className="scc-stat-card">

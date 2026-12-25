@@ -7,11 +7,11 @@
  * the trackers the run touched and fills in what is missing, so the badge in
  * the UI reflects reality rather than the model's memory.
  *
- * Rules (only when `provenance` is absent):
+ * Rules (only when `provenance` is absent, except the first of meta.json):
  *   - digests dated today, source daily|breaking|seed → llm / claude
  *   - digests with source `freshness` → heuristic (written by ensure-digests)
- *   - meta.json whose lastUpdated is today AND whose heroHeadline differs
- *     from HEAD → llm / claude (a lastUpdated-only touch keeps its provenance)
+ *   - meta.json whose heroHeadline or heroSubtitle differs from HEAD, with no
+ *     record or the one HEAD had → llm / claude, now
  *   - any other meta.json with a headline and no record → llm / claude without
  *     a date: the pipelines wrote it, nobody knows on which run (plan 0.3; 21
  *     trackers said "No provenance recorded" because their headline never changed)
@@ -41,15 +41,13 @@ if (!all && trackers.length === 0) {
   process.exit(0);
 }
 
-/** True when HEAD has no meta.json for this path or its heroHeadline differs. */
-function headlineChanged(metaPath: string, current: string): boolean {
+/** meta.json as it is in HEAD, or null for a new file (or no git). */
+function headMeta(metaPath: string): Meta | null {
   try {
     const rel = path.relative(process.cwd(), metaPath).split(path.sep).join('/');
-    const prev = execFileSync('git', ['show', `HEAD:${rel}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    const before = JSON.parse(prev) as Meta;
-    return before.heroHeadline !== current;
+    return JSON.parse(execFileSync('git', ['show', `HEAD:${rel}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })) as Meta;
   } catch {
-    return true; // new file or no git: nothing to compare against
+    return null;
   }
 }
 
@@ -58,7 +56,7 @@ function readJson<T>(p: string): T | null {
 }
 
 interface Digest { date: string; source?: string; provenance?: unknown; [k: string]: unknown }
-interface Meta { lastUpdated?: string; heroHeadline?: string; provenance?: unknown; [k: string]: unknown }
+interface Meta { heroHeadline?: string; heroSubtitle?: string; provenance?: unknown; [k: string]: unknown }
 
 let stampedDigests = 0, stampedMeta = 0;
 const slugs = all ? fs.readdirSync(TRACKERS_DIR) : trackers;
@@ -83,17 +81,19 @@ for (const slug of slugs) {
   }
   const metaPath = path.join(dataDir, 'meta.json');
   const meta = readJson<Meta>(metaPath);
-  // Only a headline that actually changed in this run is model-written now;
-  // a meta.json touched for lastUpdated alone keeps whatever provenance it had.
-  if (meta && !meta.provenance && meta.heroHeadline && typeof meta.lastUpdated === 'string' && meta.lastUpdated.slice(0, 10) === today && headlineChanged(metaPath, meta.heroHeadline)) {
+  if (!meta?.heroHeadline) continue;
+  const before = headMeta(metaPath);
+  // The label's date is the day the text was written: a run that rewrote it
+  // and left the old record gets a new one ("22 Dec" under "Dec 23: …").
+  const rewritten = before === null || before.heroHeadline !== meta.heroHeadline || before.heroSubtitle !== meta.heroSubtitle;
+  const sameRecord = JSON.stringify(before?.provenance) === JSON.stringify(meta.provenance);
+  if (rewritten && (!meta.provenance || (before !== null && sameRecord))) {
     meta.provenance = makeProvenance('llm', { pipeline });
-    stampedMeta++;
-    if (!dryRun) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
-  } else if (meta && !meta.provenance && meta.heroHeadline) {
+  } else if (!meta.provenance) {
     const { generatedAt: _unknown, ...undated } = makeProvenance('llm', { pipeline });
     meta.provenance = undated;
-    stampedMeta++;
-    if (!dryRun) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
-  }
+  } else continue;
+  stampedMeta++;
+  if (!dryRun) fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
 }
 console.log(`stamp-provenance${dryRun ? ' (dry run)' : ''}: ${stampedDigests} digest entries, ${stampedMeta} meta files stamped for ${today}`);

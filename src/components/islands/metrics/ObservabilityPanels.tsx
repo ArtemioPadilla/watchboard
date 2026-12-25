@@ -202,7 +202,7 @@ function MiniLine({ rows, k, label }: { rows: AudienceRowLite[]; k: SeriesKey; l
   );
 }
 
-export function AudiencePanel({ data, visits7d = null }: { data: AudienceFileLite | null; visits7d?: number | null }) {
+export function AudiencePanel({ data, visits7d = null }: { data: AudienceFileLite | null; visits7d?: { people: number; automated: number } | null }) {
   if (!data) {
     return (
       <Panel testId="audience-panel" title="Audience" subtitle="Not collected yet — public/_metrics/audience.json is written daily by the Daily Metrics workflow.">
@@ -213,7 +213,7 @@ export function AudiencePanel({ data, visits7d = null }: { data: AudienceFileLit
   const t = data.totals;
   const fmt = (v: number | null) => (v == null ? '—' : v.toLocaleString('en-US'));
   const tiles: [string, string, string?][] = [
-    ['Visits, last 7 d', fmt(visits7d), visits7d == null ? 'not measured' : 'the same count as the chart above'],
+    ['Visits by people, last 7 d', fmt(visits7d?.people ?? null), visits7d == null ? 'not measured' : `and ${fmt(visits7d.automated)} more that look automated`],
     ['Bluesky followers', fmt(t.blueskyFollowers)],
     ['Telegram members', fmt(t.telegramMembers), t.telegramMembers == null ? data.sources.telegram : undefined],
     ['GitHub stars', fmt(t.githubStars)],

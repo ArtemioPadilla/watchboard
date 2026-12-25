@@ -119,9 +119,10 @@ function ListTable({ label, head, rows }: { label: string; head: [string, string
 
 const counts = (list: NamedCount[] | null): [string, string][] => (list ?? []).map((c) => [c.name, `${fmtNum(c.sessions)} (${pct(c.share)})`]);
 
-function WindowView({ w, file, win }: { w: WindowStats; file: TrafficFile; win: WindowKey }) {
+function WindowView({ w, file, win, people }: { w: WindowStats; file: TrafficFile; win: WindowKey; people: People | null }) {
   const tiles: [string, string, string?][] = [
-    ['Sessions', fmtNum(w.sessions), `${fmtNum(w.pageviews)} pageviews`],
+    ...(people ? [['Visits by people', fmtNum(people.people), `without the ${fmtNum(people.automated)} that look automated`] as [string, string, string]] : []),
+    ['All sessions', fmtNum(w.sessions), people ? `${fmtNum(people.automated)} of them look automated` : `${fmtNum(w.pageviews)} pageviews`],
     ['Visitors', fmtNum(w.visitors), w.visitorsReturning == null ? 'new vs returning not measured' : `${fmtNum(w.visitorsNew)} new, ${fmtNum(w.visitorsReturning)} returning`],
     ['Pages / session', fmtPages(w.depth.meanPages), `median ${fmtPages(w.depth.medianPages)}`],
     ['Single-page sessions', pct(w.depth.singlePageShare)],
@@ -179,7 +180,9 @@ function WindowView({ w, file, win }: { w: WindowStats; file: TrafficFile; win: 
   );
 }
 
-export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | null; now?: Date }) {
+type People = { people: number; automated: number };
+
+export function TrafficPanel({ data, people, now = new Date() }: { data: TrafficFile | null; people?: Record<WindowKey, People | null>; now?: Date }) {
   const [win, setWin] = useState<WindowKey>('7d');
   if (!data) {
     return (
@@ -213,7 +216,7 @@ export function TrafficPanel({ data, now = new Date() }: { data: TrafficFile | n
             {btn('7d', 'Last 7 days')}
             {btn('30d', 'Last 30 days')}
           </div>
-          <WindowView w={w} file={data} win={win} />
+          <WindowView w={w} file={data} win={win} people={people?.[win] ?? null} />
         </>
       )}
 

@@ -1060,6 +1060,13 @@ jobs:
           EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
         run: npx tsx scripts/ontology/statements-write.ts ingest --pipeline hourly-scan --tracker "$TRACKER" --inbox "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$TRACKER" --apply-kpis
 
+      # A headline or summary rewritten without its record kept the label of
+      # the day before ("22 Dec" under "Dec 23: …").
+      - name: Date the AI label
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        run: npx tsx scripts/stamp-provenance.ts --trackers "$TRACKER" --pipeline hourly-scan
+
       - name: Check story summary bullets
         # W10, after the settle step (a merged event's id is gone): committed bullets restored, new ones checked and stamped (scripts/coverage/check-bullets.ts).
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
