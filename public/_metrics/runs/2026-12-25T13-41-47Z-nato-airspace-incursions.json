@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-25T13:41:47Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nato-airspace-incursions"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/apnews.com/post/3n5ihuy5db32t",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5ihixuaj72p",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/cnn.com/post/3n5inqmd3of2d",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQUpkM3dPdDktNTktSnBKX1Q2WW81ZEpBYUExeG50VG5QbG8wYkxMRDc0bE9UdjIxb01zcTJROC0yQzdRVHlCUUd6THhxWnFVa1JMTTdZQndXUUNac2I3b3l0Q2l5QVNQRTRTOERwcHJpSVlvTkJxTTJWZUwzenRjMEQxWklQRExmaHJnMjJNdl90SGlyNHNz?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
