@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL || '/';
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 const [edition] = loadEditions();
 const view = edition && buildEditionView(edition, 'en', base);
-const meta = edition ? editionMeta(edition, 'en') : { title: 'Today', description: 'The day in up to five stories, with their sources.' };
+const meta = edition ? editionMeta(edition, 'en', true) : { title: 'Today', description: 'The day in up to five stories, with their sources.' };
 ---
 <BaseLayout title={meta.title} description={meta.description} locale="en" ogImage={edition && `${siteUrl}${editionCardPath('en', base, edition.date)}`}>
   {view && <script slot="head" is:inline type="application/ld+json" set:html={jsonLd(editionJsonLd(view, 'en', siteUrl, base))} />}

@@ -1,5 +1,7 @@
 # Social Command Center Implementation Plan
 
+> **Status (2026-12-24):** done. `/social/`, the queue generator and the hourly poster are live. Task 5's stat card (`generate-stat-card.ts`) was built and later removed: X posts are text only and the link draws the card.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the current truncate-and-post social pipeline with an AI-curated, budget-aware, multi-type, multi-language tweet system with a review dashboard at `/social/`.
@@ -49,7 +51,7 @@
 **Files:**
 - Create: `social-config.json`
 
-- [ ] **Step 1: Create the config file**
+- [x] **Step 1: Create the config file**
 
 ```json
 {
@@ -83,7 +85,7 @@
 }
 ```
 
-- [ ] **Step 2: Create initial budget.json**
+- [x] **Step 2: Create initial budget.json**
 
 Write to `public/_social/budget.json`:
 
@@ -97,7 +99,7 @@ Write to `public/_social/budget.json`:
 }
 ```
 
-- [ ] **Step 3: Create initial history.json**
+- [x] **Step 3: Create initial history.json**
 
 Write to `public/_social/history.json`:
 
@@ -105,7 +107,7 @@ Write to `public/_social/history.json`:
 []
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add social-config.json public/_social/budget.json public/_social/history.json
@@ -121,7 +123,7 @@ git commit -m "feat(social): add social config, budget, and history seed files"
 
 This module defines all shared types and utility functions used by both the generator and poster scripts.
 
-- [ ] **Step 1: Create the types + utilities file**
+- [x] **Step 1: Create the types + utilities file**
 
 ```typescript
 /**
@@ -296,7 +298,7 @@ export function todayDateString(): string {
 }
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add scripts/social-types.ts
@@ -314,7 +316,7 @@ git commit -m "feat(social): add shared types and utilities for social pipeline"
 
 This is the core script. It reads all tracker data, budget, and history, then builds a prompt for the LLM. In the GitHub Actions context it will be called by `claude-code-action`, so the script's job is to **prepare the context and write the prompt + output schema** — the actual LLM call happens via the workflow. For local/legacy use, it can also call the Anthropic API directly.
 
-- [ ] **Step 1: Create the queue generator script**
+- [x] **Step 1: Create the queue generator script**
 
 ```typescript
 #!/usr/bin/env tsx
@@ -695,12 +697,12 @@ main().catch(err => {
 });
 ```
 
-- [ ] **Step 2: Test locally with --dry-run**
+- [x] **Step 2: Test locally with --dry-run**
 
 Run: `npx tsx scripts/generate-social-queue.ts --dry-run`
 Expected: prints tracker count, writes prompt to `public/_social/prompt-latest.txt`, exits without LLM call.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add scripts/generate-social-queue.ts
@@ -716,7 +718,7 @@ git commit -m "feat(social): add AI-curated queue generator with budget awarenes
 **Files:**
 - Create: `scripts/post-social-queue.ts`
 
-- [ ] **Step 1: Create the poster script**
+- [x] **Step 1: Create the poster script**
 
 ```typescript
 #!/usr/bin/env tsx
@@ -867,12 +869,12 @@ main().catch(err => {
 });
 ```
 
-- [ ] **Step 2: Test with --dry-run**
+- [x] **Step 2: Test with --dry-run**
 
 Run: `npx tsx scripts/post-social-queue.ts --dry-run`
 Expected: prints "No queue for YYYY-MM-DD" (since no queue exists yet).
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add scripts/post-social-queue.ts
@@ -888,7 +890,7 @@ git commit -m "feat(social): add queue poster with budget tracking and thread su
 **Files:**
 - Create: `scripts/generate-stat-card.ts`
 
-- [ ] **Step 1: Create the stat card generator**
+- [x] **Step 1: Create the stat card generator**
 
 Uses the same satori + resvg stack as `generate-social-preview.ts`.
 
@@ -984,12 +986,12 @@ async function main(): Promise<void> {
 main().catch(console.error);
 ```
 
-- [ ] **Step 2: Test the generator**
+- [x] **Step 2: Test the generator**
 
 Run: `npx tsx scripts/generate-stat-card.ts --tracker gaza-war --label "DEATH TOLL" --value "72,285" --delta "+5 today · Day 543" --out /tmp/test-stat-card.png`
 Expected: PNG file created at `/tmp/test-stat-card.png`.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add scripts/generate-stat-card.ts
@@ -1005,7 +1007,7 @@ git commit -m "feat(social): add branded stat card image generator (satori + res
 **Files:**
 - Create: `.github/workflows/post-social-queue.yml`
 
-- [ ] **Step 1: Create the workflow**
+- [x] **Step 1: Create the workflow**
 
 ```yaml
 name: Post Social Queue
@@ -1060,7 +1062,7 @@ jobs:
           done
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add .github/workflows/post-social-queue.yml
@@ -1074,7 +1076,7 @@ git commit -m "feat(social): add 4x/day cron workflow for queue posting"
 **Files:**
 - Modify: `.github/workflows/update-data.yml:665-684`
 
-- [ ] **Step 1: Replace the social drafts + posting steps**
+- [x] **Step 1: Replace the social drafts + posting steps**
 
 Replace the two steps ("Generate social drafts" and "Post to social media") with one step that generates the queue:
 
@@ -1092,13 +1094,13 @@ Find the block starting at line 665 (`- name: Generate social drafts`) through l
           fi
 ```
 
-- [ ] **Step 2: Update the commit step to only add _social queue files**
+- [x] **Step 2: Update the commit step to only add _social queue files**
 
 In the "Commit and push metrics" step (around line 694), ensure `public/_social/` is still in the git add:
 
 The existing `git add public/_metrics/ public/_social/` line already covers this — no change needed.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .github/workflows/update-data.yml
@@ -1114,7 +1116,7 @@ git commit -m "refactor(social): replace social drafts+post steps with queue gen
 **Files:**
 - Create: `src/pages/social.astro`
 
-- [ ] **Step 1: Create the page**
+- [x] **Step 1: Create the page**
 
 ```astro
 ---
@@ -1164,7 +1166,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 </style>
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/pages/social.astro
@@ -1181,7 +1183,7 @@ This is the largest task. It will be implemented as a single component file that
 - Create: `src/components/islands/SocialCommandCenter.tsx`
 - Create: `src/styles/social-command-center.css`
 
-- [ ] **Step 1: Create the CSS file**
+- [x] **Step 1: Create the CSS file**
 
 Create `src/styles/social-command-center.css` with all the styles from the brainstorming mockup (v7). This is a long file — extract from the mockup's `<style>` block, adapting class names to use `scc-` prefix to avoid conflicts. Key sections:
 
@@ -1244,7 +1246,7 @@ Create `src/styles/social-command-center.css` with all the styles from the brain
 .scc-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13,17,23,.97); backdrop-filter: blur(8px); border-top: 1px solid rgba(88,166,255,.15); padding: 10px 32px; display: flex; align-items: center; justify-content: space-between; z-index: 50; font-family: 'JetBrains Mono', monospace; }
 ```
 
-- [ ] **Step 2: Add CSS import to global.css**
+- [x] **Step 2: Add CSS import to global.css**
 
 Add at the top of `src/styles/global.css`:
 
@@ -1252,7 +1254,7 @@ Add at the top of `src/styles/global.css`:
 @import './social-command-center.css';
 ```
 
-- [ ] **Step 3: Create the SocialCommandCenter.tsx island**
+- [x] **Step 3: Create the SocialCommandCenter.tsx island**
 
 Create `src/components/islands/SocialCommandCenter.tsx`. This follows the same pattern as `MetricsDashboard.tsx` — a single large island that fetches data at runtime from static JSON files.
 
@@ -1597,12 +1599,12 @@ export default function SocialCommandCenter({ basePath }: Props) {
 }
 ```
 
-- [ ] **Step 4: Build to verify no type errors**
+- [x] **Step 4: Build to verify no type errors**
 
 Run: `npm run build`
 Expected: Build succeeds. The `/social/` page is generated.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/SocialCommandCenter.tsx src/styles/social-command-center.css src/pages/social.astro src/styles/global.css
@@ -1618,7 +1620,7 @@ git commit -m "feat(social): add Social Command Center dashboard page with X pre
 **Files:**
 - Modify: `.github/workflows/weekly-digest.yml`
 
-- [ ] **Step 1: Update weekly-digest.yml to write queue format**
+- [x] **Step 1: Update weekly-digest.yml to write queue format**
 
 Replace the inline Node.js digest generator to output a `thread` entry in the queue format instead of the old `weekly-*.json` format. The key change is the output structure — instead of `{ type: 'weekly', twitterThread: [...] }`, it writes a single `QueueEntry` with `type: 'thread'` and `threadTweets: [...]` into `queue-YYYY-MM-DD.json`.
 
@@ -1648,7 +1650,7 @@ const output = [{
 
 And change the "Post to social media" step to use `npx tsx scripts/post-social-queue.ts`.
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add .github/workflows/weekly-digest.yml
@@ -1663,7 +1665,7 @@ git commit -m "refactor(social): migrate weekly digest to queue format"
 - Modify: `scripts/generate-social-drafts.ts`
 - Modify: `scripts/post-social.ts`
 
-- [ ] **Step 1: Add deprecation notice to old scripts**
+- [x] **Step 1: Add deprecation notice to old scripts**
 
 Add to the top of each file, after the existing doc comment:
 
@@ -1671,7 +1673,7 @@ Add to the top of each file, after the existing doc comment:
 console.warn('[DEPRECATED] This script is replaced by generate-social-queue.ts / post-social-queue.ts. See docs/superpowers/specs/2026-04-01-social-command-center-design.md');
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add scripts/generate-social-drafts.ts scripts/post-social.ts
@@ -1684,12 +1686,12 @@ git commit -m "chore(social): mark old social scripts as deprecated"
 
 ### Task 12: End-to-end dry run
 
-- [ ] **Step 1: Generate a queue locally**
+- [x] **Step 1: Generate a queue locally**
 
 Run: `npx tsx scripts/generate-social-queue.ts --dry-run`
 Expected: Prompt file created at `public/_social/prompt-latest.txt` with all tracker context, budget info, and detailed instructions.
 
-- [ ] **Step 2: Verify the prompt quality**
+- [x] **Step 2: Verify the prompt quality**
 
 Read the prompt and verify:
 - All active trackers with today's digests are included
@@ -1698,17 +1700,17 @@ Read the prompt and verify:
 - Hashtag rules are correct (2 max, topic + #Watchboard)
 - Output format matches QueueEntry schema
 
-- [ ] **Step 3: Build the site**
+- [x] **Step 3: Build the site**
 
 Run: `npm run build`
 Expected: Build succeeds. `/social/` page is generated in `dist/`.
 
-- [ ] **Step 4: Preview and verify dashboard loads**
+- [x] **Step 4: Preview and verify dashboard loads**
 
 Run: `npm run preview`
 Navigate to `/social/`. Expected: page loads, shows "No tweets match" (empty queue), header/filters/bottom bar render correctly.
 
-- [ ] **Step 5: Commit any fixes**
+- [x] **Step 5: Commit any fixes**
 
 ```bash
 git add -A

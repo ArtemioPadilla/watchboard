@@ -1,5 +1,7 @@
 # User Analytics Implementation Plan
 
+> **Status (2026-12-24):** done. PostHog and Cloudflare Web Analytics run in `BaseLayout.astro`; events go through `src/lib/analytics.ts`. Session recording was turned off later (decision D8).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add Cloudflare Web Analytics + PostHog to Watchboard for page views, unique visitors, session recordings, heatmaps, and custom domain events.
@@ -15,7 +17,7 @@
 **Files:**
 - Create: `src/lib/analytics.ts`
 
-- [ ] **Step 1: Create `src/lib/analytics.ts`**
+- [x] **Step 1: Create `src/lib/analytics.ts`**
 
 ```typescript
 declare global {
@@ -33,12 +35,12 @@ export function trackEvent(name: string, props?: Record<string, unknown>): void 
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 Run: `npx tsc --noEmit src/lib/analytics.ts`
 Expected: No errors
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/lib/analytics.ts
@@ -52,7 +54,7 @@ git commit -m "feat(analytics): add PostHog trackEvent wrapper"
 **Files:**
 - Modify: `src/layouts/BaseLayout.astro:22-61` (inside `<head>`)
 
-- [ ] **Step 1: Add both script tags at the end of `<head>`**
+- [x] **Step 1: Add both script tags at the end of `<head>`**
 
 In `src/layouts/BaseLayout.astro`, insert the following immediately before the closing `</head>` tag (line 61):
 
@@ -77,13 +79,13 @@ In `src/layouts/BaseLayout.astro`, insert the following immediately before the c
   )}
 ```
 
-- [ ] **Step 2: Verify dev server starts without errors**
+- [x] **Step 2: Verify dev server starts without errors**
 
 Run: `npm run dev` and open the homepage in a browser. Check that:
 - No console errors from the Cloudflare script
 - PostHog script does NOT load (no `PUBLIC_POSTHOG_KEY` in local env)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/layouts/BaseLayout.astro
@@ -97,7 +99,7 @@ git commit -m "feat(analytics): add Cloudflare Web Analytics + PostHog scripts t
 **Files:**
 - Modify: `src/pages/[tracker]/index.astro` (add inline script at end of body)
 
-- [ ] **Step 1: Add `tracker_viewed` event**
+- [x] **Step 1: Add `tracker_viewed` event**
 
 In `src/pages/[tracker]/index.astro`, add this inline script block just before the closing of the page content (after all component renders, before closing tags):
 
@@ -109,7 +111,7 @@ In `src/pages/[tracker]/index.astro`, add this inline script block just before t
 </script>
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/pages/[tracker]/index.astro
@@ -123,7 +125,7 @@ git commit -m "feat(analytics): add tracker_viewed event on dashboard page"
 **Files:**
 - Modify: `src/pages/[tracker]/globe.astro` (add inline script)
 
-- [ ] **Step 1: Add `globe_opened` event**
+- [x] **Step 1: Add `globe_opened` event**
 
 In `src/pages/[tracker]/globe.astro`, add this script after the existing `<script>` block (after line 58):
 
@@ -135,7 +137,7 @@ In `src/pages/[tracker]/globe.astro`, add this script after the existing `<scrip
 </script>
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/pages/[tracker]/globe.astro
@@ -152,7 +154,7 @@ git commit -m "feat(analytics): add globe_opened event on globe page"
 - Modify: `src/components/islands/MilitaryTabs.tsx:101` (tab onClick)
 - Modify: `src/components/islands/CommandCenter/CommandCenter.tsx:159-163` (broadcast toggle)
 
-- [ ] **Step 1: Add `map_filter_toggled` to IntelMap**
+- [x] **Step 1: Add `map_filter_toggled` to IntelMap**
 
 In `src/components/islands/IntelMap.tsx`, add the import at the top of the file:
 
@@ -174,7 +176,7 @@ Then modify the `toggleFilter` function (line 127) to add tracking:
   };
 ```
 
-- [ ] **Step 2: Add `timeline_event_expanded` to TimelineSection**
+- [x] **Step 2: Add `timeline_event_expanded` to TimelineSection**
 
 In `src/components/islands/TimelineSection.tsx`, add the import at the top:
 
@@ -191,7 +193,7 @@ Then modify the `handleClick` function (line 23) to add tracking:
   };
 ```
 
-- [ ] **Step 3: Add `military_tab_switched` to MilitaryTabs**
+- [x] **Step 3: Add `military_tab_switched` to MilitaryTabs**
 
 In `src/components/islands/MilitaryTabs.tsx`, add the import at the top:
 
@@ -208,7 +210,7 @@ onClick={() => {
 }}
 ```
 
-- [ ] **Step 4: Add `broadcast_mode_toggled` to CommandCenter**
+- [x] **Step 4: Add `broadcast_mode_toggled` to CommandCenter**
 
 In `src/components/islands/CommandCenter/CommandCenter.tsx`, add the import at the top:
 
@@ -229,12 +231,12 @@ Then modify the broadcast toggle (line 162) to add tracking:
 
 Note: `broadcastOff` is the current state before toggling — `true` means broadcast is being turned ON (since `broadcastOff` is being flipped to `false`).
 
-- [ ] **Step 5: Verify build**
+- [x] **Step 5: Verify build**
 
 Run: `npm run build`
 Expected: Build succeeds with no TypeScript or runtime errors
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/components/islands/IntelMap.tsx src/components/islands/TimelineSection.tsx src/components/islands/MilitaryTabs.tsx src/components/islands/CommandCenter/CommandCenter.tsx
@@ -249,7 +251,7 @@ git commit -m "feat(analytics): add custom PostHog events to React islands"
 - Modify: `src/pages/search.astro:23-46` (pagefind script block)
 - Modify: `src/pages/index.astro` (homepage)
 
-- [ ] **Step 1: Add `search_performed` to search page**
+- [x] **Step 1: Add `search_performed` to search page**
 
 In `src/pages/search.astro`, modify the existing pagefind `script.onload` callback (line 33) to add a debounced search tracker after PagefindUI initialization:
 
@@ -281,7 +283,7 @@ In `src/pages/search.astro`, modify the existing pagefind `script.onload` callba
     };
 ```
 
-- [ ] **Step 2: Add `tracker_card_clicked` to homepage**
+- [x] **Step 2: Add `tracker_card_clicked` to homepage**
 
 In `src/pages/index.astro`, this is a React island (CommandCenter). The tracker card clicks are handled inside the CommandCenter component. Add tracking there.
 
@@ -293,12 +295,12 @@ trackEvent('tracker_card_clicked', { tracker_slug: tracker.slug });
 
 This goes wherever the user navigates from the homepage to a tracker (e.g., the link/button click handler for tracker cards). The exact location depends on how CommandCenter handles tracker navigation — look for `window.location` or `<a href>` patterns. If navigation is via `<a>` tags, PostHog autocapture will already catch these clicks, so this event can be skipped.
 
-- [ ] **Step 3: Verify build**
+- [x] **Step 3: Verify build**
 
 Run: `npm run build`
 Expected: Build succeeds
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/search.astro src/components/islands/CommandCenter/CommandCenter.tsx
@@ -312,7 +314,7 @@ git commit -m "feat(analytics): add search and homepage tracking events"
 **Files:**
 - Create: `.env.example` (if it doesn't exist, otherwise modify)
 
-- [ ] **Step 1: Add/update `.env.example`**
+- [x] **Step 1: Add/update `.env.example`**
 
 Add these lines to `.env.example` (create if it doesn't exist):
 
@@ -322,12 +324,12 @@ Add these lines to `.env.example` (create if it doesn't exist):
 # PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 ```
 
-- [ ] **Step 2: Verify full build passes**
+- [x] **Step 2: Verify full build passes**
 
 Run: `npm run build`
 Expected: Build succeeds. No analytics scripts in output HTML (since env vars are not set locally).
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .env.example
@@ -338,7 +340,7 @@ git commit -m "chore(analytics): add .env.example with PostHog config"
 
 ### Task 8: Final verification
 
-- [ ] **Step 1: Run dev server and inspect HTML**
+- [x] **Step 1: Run dev server and inspect HTML**
 
 Run: `npm run dev`
 
@@ -346,7 +348,7 @@ Open browser, view page source on the homepage. Verify:
 - Cloudflare beacon script IS present in `<head>`
 - PostHog script is NOT present (no env var set)
 
-- [ ] **Step 2: Test with PostHog key**
+- [x] **Step 2: Test with PostHog key**
 
 Create a temporary `.env` file:
 ```bash
@@ -357,7 +359,7 @@ Restart dev server. Verify PostHog snippet IS present in page source with the te
 
 Delete the `.env` file after testing.
 
-- [ ] **Step 3: Run full production build**
+- [x] **Step 3: Run full production build**
 
 Run: `npm run build`
 Expected: Build succeeds with no errors or warnings related to analytics.

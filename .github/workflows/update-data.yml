@@ -727,17 +727,22 @@ jobs:
               drops a link that does not show the figure. Same field on every casualties
               and econ row you change.
             - Not found: leave the KPI untouched and list its id in kpisUnverified.
-            - `value` is a figure or a short status, at most 80 characters ("12,484",
-              "3.75–4.00%", "Signed Sep 21"). Never a sentence or a list of dated
-              headlines: context goes in `source`, `delta` or `contestNote`. The schema
-              rejects longer values.
+            - `value` is a number or a range and its unit, at most 40 characters ("12,484",
+              "3.75–4.00%", "$92.06/bbl"). A status ("Signed Sep 21") is an event, not a
+              figure. `label` says what is measured, at most 60 characters. Context goes in
+              `source`, `delta` or `contestNote`; `delta` has the value's unit and agrees with
+              `deltaDetail`. No reader text carries a YYYY-MM-DD date: write "Dec 10, 2026".
+              Never cite a wiki. A row that breaks this goes back to what it was
+              (scripts/settle-figures.ts).
             - Never invent a delta for a value that did not change.
 
             STEP 5 — OTHER SECTIONS: update map-points, map-lines, casualties, econ,
             claims, political, strike-targets, retaliation, assets and timeline only with
             facts STEP 3-4 produced that belong there, and only files the tracker has.
             In a casualties row `killed` is deaths only: "casualties" in a source means
-            killed AND injured, so never copy that figure there. Update `lastUpdated`.
+            killed AND injured, so never copy that figure there. `injured` is people hurt:
+            the displaced, the missing and case counts go in `note`. An econ row follows the
+            KPI rules of STEP 4 and never repeats a KPI. Update `lastUpdated`.
             For each new event that happened at a known place (a city, base, site or
             district, never a whole country), inside ai.coordValidation: one map-points
             entry with `id` equal to the event's id (the map links it to the event page),
@@ -1311,6 +1316,26 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/settle-casualty-rows.ts --base HEAD
 
+      - name: Keep figures that are figures, and one of each
+        id: figures
+        # A KPI or economy row this run wrote that is a status, a sentence or a
+        # unit gone wrong goes back to what it was; a figure several topics show
+        # (ontology/figures.json: Brent, Gaza's dead, the Fed's rate) takes in
+        # all of them the newest value with its date and source. No model.
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/settle-figures.ts --base HEAD
+
+      - name: Alert about figures set aside
+        if: ${{ !cancelled() && steps.figures.outputs.set_aside != '' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SET_ASIDE: ${{ steps.figures.outputs.set_aside }}
+        run: |
+          bash scripts/ci/ops-alert.sh "⚠️ Nightly: these rows were no figures (or jumped fivefold) and were not published: ${SET_ASIDE}. The previous ones stay; details in the run log."
+
       - name: Alert about casualty rows set aside
         if: ${{ !cancelled() && steps.casualty_rows.outputs.set_aside != '' }}
         env:
@@ -1609,8 +1634,8 @@ jobs:
               weaponType→schema enum values ("airstrike"→"mixed"; "drone" is already valid, leave it)
             MISSING FIELDS: event missing year→derive from filename, missing id→generate from title,
               missing sources→[], source missing tier→4
-            KPI VALUE TOO LONG (max 80 characters): keep the figure or short status that is
-              already in the value ("12,484", "Signed Sep 21"); move the rest of the sentence
+            KPI VALUE TOO LONG (max 80 characters): keep the figure that is already in the
+              value and its unit ("12,484", "$92.06/bbl"), at most 40 characters; move the rest of the sentence
               into `delta` if that is empty, otherwise drop it. Never invent a new figure.
             URL NOT HTTP(S) ("must be an http(s) URL"): a source `url` or a media `thumbnail`
               that does not start with http:// or https:// → remove that field; a media item

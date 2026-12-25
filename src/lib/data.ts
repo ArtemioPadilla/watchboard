@@ -10,6 +10,8 @@
  */
 import { readerDigests } from './digest-text';
 import { withCheckedDay } from './figure-date';
+import { kpisInOrder } from './figures';
+import { topicOpen } from './page-frame';
 import { publishedEcon, publishedPolitical } from './evidence';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -186,6 +188,14 @@ export function servesLocaleData(slug: string, locale: Locale): boolean {
   const enPrefix = `../../trackers/${slug}/data/events/`;
   const memory = cachedMemory(locale);
   const inMemory = (events: EventText[]) => events.some((ev) => eventFromMemory(memory, ev) !== null);
+  // The map's places and the chapters' names are translated one by one from the memory (loadTrackerData, loadTimeline).
+  const read = <T>(file: string) => (unwrapModule(dataModules[`../../trackers/${slug}/data/${file}`]) ?? []) as T[];
+  const alone = [
+    loadAllTrackers().find((t) => t.slug === slug)?.eraLabel || 'Events',
+    ...read<{ era: string }>('timeline.json').map((e) => e.era),
+    ...read<{ label?: string; sub?: string }>('map-points.json').flatMap((p) => [p.label, p.sub]),
+  ];
+  if (alone.some((t) => t && lookup(memory, t))) return true;
   return Object.keys(eventModules).some(p =>
     p.startsWith(enPrefix) &&
     (servableLocaleFile(slug, locale, `events/${p.slice(enPrefix.length)}`, unwrapModule(eventModules[p])) !== undefined ||
@@ -313,7 +323,8 @@ export function loadTrackerData(
     if (enKpis.success) storedKpis = inheritDayCounters(storedKpis, enKpis.data);
   }
   const today = buildNow.toISOString().slice(0, 10);
-  const kpis = withCheckedDay(ownConfig ? deriveKpis(storedKpis, ownConfig, buildNow) : storedKpis, today);
+  // The ones to show first in front: embeds, cards, the globe and the images take the first few.
+  const kpis = withCheckedDay(ownConfig ? kpisInOrder(deriveKpis(storedKpis, ownConfig, buildNow), buildNow, topicOpen(ownConfig, today)) : storedKpis, today);
   const { eras: timeline, englishEventIds, englishEras } = loadTimeline(slug, eraLabel, locale);
   const pointsServed = getServedTrackerData(slug, 'map-points.json', locale);
   const mapPoints = z.array(MapPointSchema).parse(pointsServed.data ?? []);

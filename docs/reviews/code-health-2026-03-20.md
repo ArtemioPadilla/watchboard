@@ -137,12 +137,12 @@ The codebase is in substantially good shape. Most previously identified tech deb
 
 ## Quality Verification Checklist (DO-CONFIRM)
 
-- [ ] Tests exist and pass — FAIL (TD-014: no test framework)
-- [ ] AC traceability — N/A (no spec for this session's scope)
+- [x] Tests exist and pass — FAIL at the time (TD-014); resolved: vitest and Playwright run in CI (2026-12-24)
+- AC traceability — N/A (no spec for this session's scope)
 - [x] Clean Code: No egregious violations; long components are domain-justified
 - [x] Architecture: Dependencies point inward; layer separation maintained
 - [x] Acceptance criteria met — N/A
-- [ ] No dead code — PARTIAL (src/data/ duplicate open, TD-024)
+- [x] No dead code — PARTIAL at the time (TD-024); resolved: `src/data/` no longer holds a copy of the tracker data (2026-12-24)
 
 ---
 

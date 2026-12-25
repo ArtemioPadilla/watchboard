@@ -12,16 +12,16 @@
   {
     "id": "somalia-ipc3",
     "label": "Somalia IPC 3+ (Oct–Dec 2026 projection)",
-    "value": "5.3M",
+    "value": "5.3 million",
     "color": "red",
-    "source": "FSNAU / IPC update, 25 Nov 2026 (via FAO GIEWS, 9 Dec)",
+    "source": "FSNAU/IPC update Nov 25, 2026",
     "contested": false,
-    "lastUpdated": "2026-12-16",
-    "deltaDetail": {
-      "value": -0.1,
-      "direction": "down",
-      "period": "since Aug 2026 (millions)"
-    }
+    "lastUpdated": "2026-12-19",
+    "deltaDetail": {"value":-0.1,"direction":"down","period":"since Aug"},
+    "delta": "Baidoa famine risk lifted Nov 25; 5.3M projected Crisis+ (from 5.4M)",
+    "deltaNote": "FSNAU revised the Sep 23 projection: slightly fewer people in Crisis+ and the Baidoa famine-risk finding withdrawn.",
+    "trend": "down",
+    "contestNote": "UPDATED Nov 25, 2026 (FSNAU/IPC): 5.3 million people (27% of the analysed population) are projected in IPC Phase 3 or above for Oct-Dec 2026, down from 5.4M; about 1.5 million (7%) in Phase 4, none in Phase 5. Baidoa IDPs no longer face a risk of famine because the El Nino flooding worst case has not materialised, though they remain in Phase 4."
   },
   {
     "id": "somalia-ipc4",
@@ -81,7 +81,7 @@
   },
   {
     "id": "children-malnutrition",
-    "label": "Somali children needing malnutrition treatment (Jul 2026–Jun 2027)",
+    "label": "Somali Children Needing Malnutrition Treatment",
     "value": "1.92M",
     "color": "red",
     "source": "FSNAU / IPC update, 25 Nov 2026",

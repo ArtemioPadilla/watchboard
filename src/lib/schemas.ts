@@ -87,11 +87,12 @@ export const KpiSchema = z.object({
    * Pages compute the value at build time (`deriveKpis` in day-count.ts) and
    * the stored `value` is only a fallback. `from` is the tracker's
    * `startDate` or an ISO date; `mode` `dayOf` counts the start as day 1,
-   * `daysSince` counts elapsed days.
+   * `daysSince` counts elapsed days, `yearsSince` whole years (anniversaries
+   * passed): on 2026-12-24 India was 78 years independent since 1947.
    */
   dayCounter: z.object({
     from: z.union([z.literal('startDate'), z.string().regex(/^-?\d{4,7}-\d{2}-\d{2}$/)]),
-    mode: z.enum(['dayOf', 'daysSince']).optional(),
+    mode: z.enum(['dayOf', 'daysSince', 'yearsSince']).optional(),
   }).optional(),
   /**
    * A fixed figure of a closed period or a historical fact ("ADIZ Incursions
@@ -335,6 +336,8 @@ export const CasualtyRowSchema = z.object({
   contested: z.enum(['yes', 'no', 'evolving', 'heavily', 'partial']),
   note: z.string(),
   lastUpdated: z.string().optional(),
+  /** The toll of something that ended ("Bogotazo, April 1948"): it does not age (figures.ts). */
+  static: z.boolean().optional(),
 });
 
 // ── Evidence ──

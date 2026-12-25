@@ -1,5 +1,7 @@
 # Globe Layout System — Implementation Plan (Phase A)
 
+> **Status (2026-12-24):** done. `layout-presets.ts`, `MissionTimelineHeader.tsx` and the three-row grid are live.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Fix globe panel overlaps by refactoring to a 3-row grid, introducing layout presets (default/mission/disaster), and merging the mission phase bar into the timeline.
@@ -44,7 +46,7 @@
 **Files:**
 - Modify: `src/lib/tracker-config.ts:52-56`
 
-- [ ] **Step 1: Add layout and layoutOverrides to GlobeConfigSchema**
+- [x] **Step 1: Add layout and layoutOverrides to GlobeConfigSchema**
 
 In `src/lib/tracker-config.ts`, replace the GlobeConfigSchema (lines 52-56):
 
@@ -61,7 +63,7 @@ const GlobeConfigSchema = z.object({
 });
 ```
 
-- [ ] **Step 2: Export the layout type**
+- [x] **Step 2: Export the layout type**
 
 After the existing type exports at the bottom of the file, add:
 
@@ -69,12 +71,12 @@ After the existing type exports at the bottom of the file, add:
 export type GlobeLayout = z.infer<typeof GlobeLayoutSchema>;
 ```
 
-- [ ] **Step 3: Verify build passes**
+- [x] **Step 3: Verify build passes**
 
 Run: `npx vitest run 2>&1 | tail -5`
 Expected: All tests pass
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/lib/tracker-config.ts
@@ -88,7 +90,7 @@ git commit -m "feat(globe): add layout and layoutOverrides to GlobeConfigSchema"
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/layout-presets.ts`
 
-- [ ] **Step 1: Create the presets module**
+- [x] **Step 1: Create the presets module**
 
 ```typescript
 /**
@@ -180,7 +182,7 @@ export function resolveLayout(
 }
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/layout-presets.ts
@@ -194,7 +196,7 @@ git commit -m "feat(globe): add layout-presets module with default/mission/disas
 **Files:**
 - Modify: `src/styles/globe-layout.css`
 
-- [ ] **Step 1: Rewrite globe-layout.css**
+- [x] **Step 1: Rewrite globe-layout.css**
 
 Replace the entire desktop grid section (lines 7-23) and slot definitions (lines 33-41):
 
@@ -234,11 +236,11 @@ Replace all slot definitions with:
 
 Note: `.globe-slot--right` now has `display: flex; flex-direction: column; gap: 8px` to stack Intel + Telemetry vertically.
 
-- [ ] **Step 2: Remove the aux slot definitions**
+- [x] **Step 2: Remove the aux slot definitions**
 
 Delete the lines for `.globe-slot--left-aux`, `.globe-slot--right-aux`, `.globe-slot--bottom-aux`.
 
-- [ ] **Step 3: Update mobile media query**
+- [x] **Step 3: Update mobile media query**
 
 Replace the mobile grid (lines 65-94) with:
 
@@ -267,16 +269,16 @@ Replace the mobile grid (lines 65-94) with:
 }
 ```
 
-- [ ] **Step 4: Remove mission phase bar responsive rules**
+- [x] **Step 4: Remove mission phase bar responsive rules**
 
 Delete the `.mission-phase-bar--mobile` / `.mission-phase-bar--desktop` rules at the end of the file (lines 96-102). The phase bar will be inside the timeline now.
 
-- [ ] **Step 5: Verify dev server renders**
+- [x] **Step 5: Verify dev server renders**
 
 Run: `npm run dev -- --host` and check `/artemis-2/globe/` in browser.
 Expected: Globe renders (layout may be broken until Task 5 rewires CesiumGlobe).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/styles/globe-layout.css
@@ -290,7 +292,7 @@ git commit -m "refactor(globe): simplify to 3-row grid, remove aux slots"
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/MissionTimelineHeader.tsx`
 
-- [ ] **Step 1: Create the component**
+- [x] **Step 1: Create the component**
 
 This component renders the mission status + phase progress bar as a header row inside the timeline.
 
@@ -422,7 +424,7 @@ const S: Record<string, React.CSSProperties> = {
 };
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/MissionTimelineHeader.tsx
@@ -436,7 +438,7 @@ git commit -m "feat(globe): add MissionTimelineHeader component"
 **Files:**
 - Modify: `src/components/islands/CesiumGlobe/UnifiedTimelineBar.tsx`
 
-- [ ] **Step 1: Add mission props to the BaseProps interface**
+- [x] **Step 1: Add mission props to the BaseProps interface**
 
 In `UnifiedTimelineBar.tsx`, add to the `BaseProps` interface (after the `legendItems` prop):
 
@@ -446,7 +448,7 @@ In `UnifiedTimelineBar.tsx`, add to the `BaseProps` interface (after the `legend
   showMissionHeader?: boolean;
 ```
 
-- [ ] **Step 2: Import MissionTimelineHeader**
+- [x] **Step 2: Import MissionTimelineHeader**
 
 Add at the top of the file:
 
@@ -454,7 +456,7 @@ Add at the top of the file:
 import MissionTimelineHeader from './MissionTimelineHeader';
 ```
 
-- [ ] **Step 3: Render the mission header above the controls**
+- [x] **Step 3: Render the mission header above the controls**
 
 Find where the timeline bar's main container div starts rendering (the outermost return div). Add the mission header as the first child inside it:
 
@@ -470,12 +472,12 @@ Find where the timeline bar's main container div starts rendering (the outermost
 
 This goes BEFORE the existing controls row.
 
-- [ ] **Step 4: Verify dev server renders**
+- [x] **Step 4: Verify dev server renders**
 
 Check that the timeline still works on a non-mission tracker (e.g., `/iran-conflict/globe/`).
 Expected: No visual change — `showMissionHeader` is undefined so header doesn't render.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/UnifiedTimelineBar.tsx
@@ -492,7 +494,7 @@ git commit -m "feat(globe): UnifiedTimelineBar accepts optional mission header"
 
 This is the biggest task — restructuring how CesiumGlobe renders its slots.
 
-- [ ] **Step 1: Add layout props to CesiumGlobe**
+- [x] **Step 1: Add layout props to CesiumGlobe**
 
 In `CesiumGlobe.tsx`, add to the Props interface (after `missionTrajectory`):
 
@@ -501,7 +503,7 @@ In `CesiumGlobe.tsx`, add to the Props interface (after `missionTrajectory`):
   layoutOverrides?: Record<string, string[]>;
 ```
 
-- [ ] **Step 2: Import resolveLayout**
+- [x] **Step 2: Import resolveLayout**
 
 Add at top:
 
@@ -509,7 +511,7 @@ Add at top:
 import { resolveLayout, type ResolvedLayout, type PanelId } from './layout-presets';
 ```
 
-- [ ] **Step 3: Resolve layout at component top**
+- [x] **Step 3: Resolve layout at component top**
 
 Inside the component function, after props destructuring, add:
 
@@ -519,7 +521,7 @@ const hasPanelInSlot = (slot: string, panel: PanelId) =>
   (layout.slots[slot as keyof typeof layout.slots] ?? []).includes(panel);
 ```
 
-- [ ] **Step 4: Replace the hardcoded mission trajectory conditional block**
+- [x] **Step 4: Replace the hardcoded mission trajectory conditional block**
 
 Find the mission trajectory conditional (around lines 538-559). Replace the entire `{missionTrajectory && (...)}` block with layout-driven rendering:
 
@@ -538,7 +540,7 @@ Find the mission trajectory conditional (around lines 538-559). Replace the enti
 {/* Telemetry — rendered inside right slot (see below) */}
 ```
 
-- [ ] **Step 5: Restructure the right slot**
+- [x] **Step 5: Restructure the right slot**
 
 Find the Intel feed slot (around line 675). Replace the separate KPI/Intel/fact-card right-slot blocks with a single right slot that stacks panels:
 
@@ -596,11 +598,11 @@ Find the Intel feed slot (around line 675). Replace the separate KPI/Intel/fact-
 </div>
 ```
 
-- [ ] **Step 6: Remove the old separate Intel and fact card right-slot blocks**
+- [x] **Step 6: Remove the old separate Intel and fact card right-slot blocks**
 
 Delete the old standalone `globe-slot--right` (CesiumEventsPanel) and `globe-slot--right` (fact cards) blocks. They're now inside the single right column from Step 5. The old `globe-slot--top-right` (KPI strip) block is also replaced by the layout-driven version from Step 5.
 
-- [ ] **Step 7: Pass mission props to UnifiedTimelineBar**
+- [x] **Step 7: Pass mission props to UnifiedTimelineBar**
 
 Find the timeline slot (around line 596). Add the mission props:
 
@@ -617,7 +619,7 @@ Find the timeline slot (around line 596). Add the mission props:
 </div>
 ```
 
-- [ ] **Step 8: Pass HUD mode to CesiumHud**
+- [x] **Step 8: Pass HUD mode to CesiumHud**
 
 Find where `<CesiumHud` is rendered. Add the mode prop:
 
@@ -632,7 +634,7 @@ Find where `<CesiumHud` is rendered. Add the mode prop:
 />
 ```
 
-- [ ] **Step 9: Pass layout props from globe.astro**
+- [x] **Step 9: Pass layout props from globe.astro**
 
 In `src/pages/[tracker]/globe.astro`, update the CesiumGlobe component to pass layout:
 
@@ -656,12 +658,12 @@ In `src/pages/[tracker]/globe.astro`, update the CesiumGlobe component to pass l
 />
 ```
 
-- [ ] **Step 10: Verify on dev server**
+- [x] **Step 10: Verify on dev server**
 
 Test `/artemis-2/globe/` — should show mission identity in bottom-left, telemetry in right column below intel, phase bar merged into timeline.
 Test `/iran-conflict/globe/` — should look exactly like before (default preset).
 
-- [ ] **Step 11: Commit**
+- [x] **Step 11: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx "src/pages/[tracker]/globe.astro"
@@ -675,7 +677,7 @@ git commit -m "feat(globe): layout-driven rendering in CesiumGlobe"
 **Files:**
 - Modify: `src/components/islands/CesiumGlobe/CesiumHud.tsx`
 
-- [ ] **Step 1: Add hudMode prop**
+- [x] **Step 1: Add hudMode prop**
 
 In CesiumHud.tsx, add to the Props interface:
 
@@ -683,7 +685,7 @@ In CesiumHud.tsx, add to the Props interface:
   hudMode?: 'military' | 'civilian';
 ```
 
-- [ ] **Step 2: Conditionally hide military-only elements**
+- [x] **Step 2: Conditionally hide military-only elements**
 
 In the render output, wrap the military-specific elements with a conditional:
 
@@ -706,11 +708,11 @@ In the render output, wrap the military-specific elements with a conditional:
 
 The REC indicator (top-right), altitude/sun (bottom-right), and scale bar (center-bottom) stay visible for all modes.
 
-- [ ] **Step 3: Verify disaster trackers**
+- [x] **Step 3: Verify disaster trackers**
 
 Test `/chernobyl-disaster/globe/` (once tracker.json is updated in Task 8) — should show globe without mode label or MGRS.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumHud.tsx
@@ -726,7 +728,7 @@ git commit -m "feat(globe): CesiumHud respects hudMode (military/civilian)"
 - Modify: `trackers/chernobyl-disaster/tracker.json`
 - Modify: `trackers/fukushima-disaster/tracker.json`
 
-- [ ] **Step 1: Add layout to Artemis-2**
+- [x] **Step 1: Add layout to Artemis-2**
 
 In `trackers/artemis-2/tracker.json`, inside the `"globe"` object, add after `"enabled": true`:
 
@@ -734,7 +736,7 @@ In `trackers/artemis-2/tracker.json`, inside the `"globe"` object, add after `"e
 "layout": "mission",
 ```
 
-- [ ] **Step 2: Add layout to Chernobyl**
+- [x] **Step 2: Add layout to Chernobyl**
 
 In `trackers/chernobyl-disaster/tracker.json`, inside the `"globe"` object, add after `"enabled": true`:
 
@@ -742,7 +744,7 @@ In `trackers/chernobyl-disaster/tracker.json`, inside the `"globe"` object, add 
 "layout": "disaster",
 ```
 
-- [ ] **Step 3: Add layout to Fukushima**
+- [x] **Step 3: Add layout to Fukushima**
 
 In `trackers/fukushima-disaster/tracker.json`, inside the `"globe"` object, add after `"enabled": true`:
 
@@ -750,12 +752,12 @@ In `trackers/fukushima-disaster/tracker.json`, inside the `"globe"` object, add 
 "layout": "disaster",
 ```
 
-- [ ] **Step 4: Verify build**
+- [x] **Step 4: Verify build**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add trackers/artemis-2/tracker.json trackers/chernobyl-disaster/tracker.json trackers/fukushima-disaster/tracker.json
@@ -768,17 +770,17 @@ git commit -m "feat(globe): set layout presets on artemis-2, chernobyl, fukushim
 
 **Files:** None (testing only)
 
-- [ ] **Step 1: Run all tests**
+- [x] **Step 1: Run all tests**
 
 Run: `npx vitest run 2>&1 | tail -10`
 Expected: All tests pass
 
-- [ ] **Step 2: Full build**
+- [x] **Step 2: Full build**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds
 
-- [ ] **Step 3: Verify Artemis-2 globe (mission preset)**
+- [x] **Step 3: Verify Artemis-2 globe (mission preset)**
 
 Start dev server and check `/artemis-2/globe/`:
 - Mission Identity card in bottom-left
@@ -788,7 +790,7 @@ Start dev server and check `/artemis-2/globe/`:
 - Globe is interactive (drag/rotate)
 - HUD overlay visible (MGRS, altitude, etc.)
 
-- [ ] **Step 4: Verify Iran Conflict globe (default preset)**
+- [x] **Step 4: Verify Iran Conflict globe (default preset)**
 
 Check `/iran-conflict/globe/`:
 - Looks identical to before the refactor
@@ -796,7 +798,7 @@ Check `/iran-conflict/globe/`:
 - Full military HUD
 - All controls working
 
-- [ ] **Step 5: Verify Chernobyl globe (disaster preset)**
+- [x] **Step 5: Verify Chernobyl globe (disaster preset)**
 
 Check `/chernobyl-disaster/globe/`:
 - No MGRS coords, no "NORMAL" mode label
@@ -804,7 +806,7 @@ Check `/chernobyl-disaster/globe/`:
 - Scale bar still visible
 - Otherwise same as default
 
-- [ ] **Step 6: Final commit (if any fixes needed)**
+- [x] **Step 6: Final commit (if any fixes needed)**
 
 ```bash
 git add -A

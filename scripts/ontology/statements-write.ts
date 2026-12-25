@@ -484,7 +484,7 @@ export function applyKpis(root: string, opts: { tracker?: string; dryRun?: boole
           const bp = Math.round(diff * 100);
           const dir = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
           set('delta', `${bp > 0 ? '+' : bp < 0 ? '−' : '±'}${Math.abs(bp)} bp (${human(asOf)})`);
-          set('deltaDetail', { value: diff, direction: dir, period: kpiDate ? `since ${human(kpiDate)}` : 'since last value' });
+          set('deltaDetail', { value: diff, direction: dir, period: `since ${human(period.validFrom)}` });
           if (dir !== 'flat') set('trend', dir);
         }
       }

@@ -1,5 +1,7 @@
 # User Interests in Relevance Ranking — Implementation Plan
 
+> **Status (2026-12-24):** done in #294 (2026-09-23). `interests.ts` and `InterestChips.tsx` are live.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Let a visitor declare topic (domain) and region interests. Trackers that match get +10 in the relevance score, which already drives the homepage sidebar, the hero card, the mobile stories and broadcast mode.
@@ -71,7 +73,7 @@
   - relevance: `INTEREST_BONUS = 10`; `RelevanceInput.matchesInterest?: boolean`; `sortByRelevance<T>(trackers: T[], followedSlugs: string[], interests?: Interests): T[]`; `SortableTracker` gains `domain?: string; region?: string`
   - `selectHeroTracker(trackers, followedSlugs, interests?: Interests)`
 
-- [ ] **Step 1: Write failing tests** — `src/lib/interests.test.ts`:
+- [x] **Step 1: Write failing tests** — `src/lib/interests.test.ts`:
 
 ```ts
 import { describe, it, expect, vi, afterEach } from 'vitest';
@@ -198,9 +200,9 @@ describe('interests', () => {
 });
 ```
 
-- [ ] **Step 2: Run to confirm failure.** `npx vitest run src/lib/interests.test.ts src/lib/relevance.test.ts`. Expected: FAIL, cannot resolve `./interests` / `INTEREST_BONUS` undefined.
+- [x] **Step 2: Run to confirm failure.** `npx vitest run src/lib/interests.test.ts src/lib/relevance.test.ts`. Expected: FAIL, cannot resolve `./interests` / `INTEREST_BONUS` undefined.
 
-- [ ] **Step 3: Implement** `src/lib/interests.ts`:
+- [x] **Step 3: Implement** `src/lib/interests.ts`:
 
 ```ts
 /**
@@ -285,9 +287,9 @@ In `src/lib/relevance.ts`:
 
 In `src/lib/hero-selection.ts`: add a third parameter `interests?: Interests`, pass it to `sortByRelevance`, and update the doc comment ("Stable for a given (trackers, followedSlugs, interests)").
 
-- [ ] **Step 4: Run.** `npx vitest run src/lib/interests.test.ts src/lib/relevance.test.ts src/lib/hero-selection.test.ts`. All PASS (the hero test may not exist; skip it if absent). Then `npx tsc --noEmit -p .`. If the repo's type check is `astro check`, use `npx astro check` instead; `package.json` has the `build` script, so check what it runs.
+- [x] **Step 4: Run.** `npx vitest run src/lib/interests.test.ts src/lib/relevance.test.ts src/lib/hero-selection.test.ts`. All PASS (the hero test may not exist; skip it if absent). Then `npx tsc --noEmit -p .`. If the repo's type check is `astro check`, use `npx astro check` instead; `package.json` has the `build` script, so check what it runs.
 
-- [ ] **Step 5: Commit.** `git add src/lib/interests.ts src/lib/interests.test.ts src/lib/relevance.ts src/lib/relevance.test.ts src/lib/hero-selection.ts && git commit -m "feat(ranking): declared interests add +10 to relevance"`
+- [x] **Step 5: Commit.** `git add src/lib/interests.ts src/lib/interests.test.ts src/lib/relevance.ts src/lib/relevance.test.ts src/lib/hero-selection.ts && git commit -m "feat(ranking): declared interests add +10 to relevance"`
 
 ---
 
@@ -301,7 +303,7 @@ In `src/lib/hero-selection.ts`: add a third parameter `interests?: Interests`, p
 - Consumes (Task 1): `Interests`, `EMPTY_INTERESTS`, `loadInterests`, `saveInterests`, `toggleInterest`, `INTERESTS_CHANGED_EVENT`, `sortByRelevance(…, interests)`, `selectHeroTracker(…, interests)`.
 - Produces: `useInterests(): { interests: Interests; toggle: (kind: 'domains' | 'regions', value: string) => void; clear: () => void }`. It is used in Tasks 3 and 4.
 
-- [ ] **Step 1: Write the hook:**
+- [x] **Step 1: Write the hook:**
 
 ```ts
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -342,7 +344,7 @@ export function useInterests() {
 
 (Import `useRef` too.) The broadcast is the only path that updates state, so a toggle in the tour re-ranks the sidebar immediately, and a browser without storage still works for the session.
 
-- [ ] **Step 2: Thread it.**
+- [x] **Step 2: Thread it.**
   - `CommandCenter.tsx`: `const { interests, toggle: toggleInterestChip, clear: clearInterests } = useInterests();` next to `followedSlugs`. Pass `interests` to `useBroadcastMode(…)`, to `<SidebarPanel interests={interests} …>` and to `<MobileStoryCarousel interests={interests} …>`. `useBroadcastMode` currently takes `followedSlugs` positionally (check the signature at `useBroadcastMode.ts:67`); add `interests: Interests = EMPTY_INTERESTS` as the **last** positional parameter.
   - `useBroadcastMode.ts`: `sortByRelevance(eligible, followedSlugs, interests)` and add `interests` to that effect's deps.
   - `SidebarPanel.tsx`: new optional prop `interests?: Interests`, defaulted to `EMPTY_INTERESTS`. Use it in `sortByRelevance(filtered, followedSlugs, interests)` (line ~526) and `selectHeroTracker(trackers, followedSlugs, interests)` (line ~533). Add it to both memo dep arrays.
@@ -350,9 +352,9 @@ export function useInterests() {
   - `MobileStoryCarousel.tsx`: prop `interests?: Interests`, forwarded to `useStoryState`.
   - Grep to confirm there are no other callers: `grep -rn "sortByRelevance\|selectHeroTracker" src --include='*.ts' --include='*.tsx' | grep -v test`. Every hit must pass `interests`.
 
-- [ ] **Step 3: Verify.** `npx vitest run` (the whole suite, about 30 s) is green. The type check is clean.
+- [x] **Step 3: Verify.** `npx vitest run` (the whole suite, about 30 s) is green. The type check is clean.
 
-- [ ] **Step 4: Commit.** `feat(ranking): thread declared interests through sidebar, hero, stories, broadcast`
+- [x] **Step 4: Commit.** `feat(ranking): thread declared interests through sidebar, hero, stories, broadcast`
 
 ---
 
@@ -377,7 +379,7 @@ interface InterestChipsProps {
 }
 ```
 
-- [ ] **Step 1: i18n keys.** Add them to `en` first, then the same keys to `es`, `fr` and `pt` with real translations (no English copies). `tsc` enforces completeness. Region labels are title case, not the uppercase used by `domain.*`, because they read as place names.
+- [x] **Step 1: i18n keys.** Add them to `en` first, then the same keys to `es`, `fr` and `pt` with real translations (no English copies). `tsc` enforces completeness. Region labels are title case, not the uppercase used by `domain.*`, because they read as place names.
 
 ```
 'interests.title': 'Your interests'
@@ -406,9 +408,9 @@ interface InterestChipsProps {
 
   First check whether `t()` supports `{n}` interpolation (`grep -n "replace" src/i18n/translations.ts`). If it doesn't, do the replacement at the call site: `t('interests.active', locale).replace('{n}', String(n))`. Domain labels reuse the existing `domain.*` keys, including `domain.history`.
 
-- [ ] **Step 2: Component** `InterestChips.tsx`. Render two groups, "Topics" and "Regions". Each chip is a `<button type="button" aria-pressed={selected} className={'interest-chip' + (selected ? ' active' : '')}>`. The label is `t('domain.x')` or `t('region.x')`, followed by `<span className="interest-chip-count">{count}</span>`. Show the hint paragraph unless `compact`. Show a Clear button when `onClear` is given and `hasInterests(interests)`.
+- [x] **Step 2: Component** `InterestChips.tsx`. Render two groups, "Topics" and "Regions". Each chip is a `<button type="button" aria-pressed={selected} className={'interest-chip' + (selected ? ' active' : '')}>`. The label is `t('domain.x')` or `t('region.x')`, followed by `<span className="interest-chip-count">{count}</span>`. Show the hint paragraph unless `compact`. Show a Clear button when `onClear` is given and `hasInterests(interests)`.
 
-- [ ] **Step 3: CSS** in `global.css`, right after the `.cc-sort-*` rules (~line 4117). Reuse the same tokens:
+- [x] **Step 3: CSS** in `global.css`, right after the `.cc-sort-*` rules (~line 4117). Reuse the same tokens:
 
 ```css
 .interest-chips { padding: 6px 12px; font-family: 'JetBrains Mono', monospace; }
@@ -421,13 +423,13 @@ interface InterestChipsProps {
 .interest-chips-hint { font-size: 0.6rem; color: var(--text-muted); margin: 0 0 4px; line-height: 1.4; }
 ```
 
-- [ ] **Step 4: Sidebar mount.** In `SidebarPanel.tsx`, append a button to the `cc-sort-toggle` row (after the sort options): `className="cc-sort-option"`, `aria-expanded`, label `t('interests.button')` plus the active count when there is one. It toggles a local `showInterests` state. When open, render `<InterestChips compact …>` right below the row. SidebarPanel needs `onToggleInterest` and `onClearInterests` props, passed from CommandCenter (`toggleInterestChip`, `clearInterests`). Compute `options` with `useMemo(() => interestOptions(trackers), [trackers])` in CommandCenter and pass it down as `interestOptions`. The sidebar is also the mobile TRACKERS tab, so this covers mobile.
+- [x] **Step 4: Sidebar mount.** In `SidebarPanel.tsx`, append a button to the `cc-sort-toggle` row (after the sort options): `className="cc-sort-option"`, `aria-expanded`, label `t('interests.button')` plus the active count when there is one. It toggles a local `showInterests` state. When open, render `<InterestChips compact …>` right below the row. SidebarPanel needs `onToggleInterest` and `onClearInterests` props, passed from CommandCenter (`toggleInterestChip`, `clearInterests`). Compute `options` with `useMemo(() => interestOptions(trackers), [trackers])` in CommandCenter and pass it down as `interestOptions`. The sidebar is also the mobile TRACKERS tab, so this covers mobile.
 
-- [ ] **Step 5: `?` overlay mount.** In `CommandCenter.tsx`'s help overlay (~line 1036), between the replay block and the shortcuts title, add `<div style={styles.helpTitle}>{t('interests.title', locale)}</div>` and `<InterestChips …/>` (not compact).
+- [x] **Step 5: `?` overlay mount.** In `CommandCenter.tsx`'s help overlay (~line 1036), between the replay block and the shortcuts title, add `<div style={styles.helpTitle}>{t('interests.title', locale)}</div>` and `<InterestChips …/>` (not compact).
 
-- [ ] **Step 6: Verify.** Type check clean; `npx vitest run` green. Then check manually. Run `npm run dev`, open `/`, open the sidebar and click INTERESTS. Pick a domain that lives at the bottom of the list (a history tracker, say) and confirm it moves up. The `?` overlay must show the same selection. Reload and confirm it persisted. Clear it and confirm the order matches the original. Take a screenshot if the browser tools are available.
+- [x] **Step 6: Verify.** Type check clean; `npx vitest run` green. Then check manually. Run `npm run dev`, open `/`, open the sidebar and click INTERESTS. Pick a domain that lives at the bottom of the list (a history tracker, say) and confirm it moves up. The `?` overlay must show the same selection. Reload and confirm it persisted. Clear it and confirm the order matches the original. Take a screenshot if the browser tools are available.
 
-- [ ] **Step 7: Commit.** `feat(ranking): interest chips in sidebar and help overlay`
+- [x] **Step 7: Commit.** `feat(ranking): interest chips in sidebar and help overlay`
 
 ---
 
@@ -440,7 +442,7 @@ interface InterestChipsProps {
 - Consumes: `useInterests`, `InterestChips`, `interestOptions`.
 - Produces: `StepType = 'hero' | 'spotlight' | 'closing' | 'interests'`; `OnboardingTour` takes an optional `interestOptions` prop.
 
-- [ ] **Step 1: Failing test.** In `onboarding-steps.test.ts`, change the desktop test to 7 steps. The order is `hero-intro, spotlight-globe, spotlight-sidebar, hero-interests, spotlight-ticker, hero-tiers, hero-closing` (it follows the sidebar step, which is what it re-ranks). Add:
+- [x] **Step 1: Failing test.** In `onboarding-steps.test.ts`, change the desktop test to 7 steps. The order is `hero-intro, spotlight-globe, spotlight-sidebar, hero-interests, spotlight-ticker, hero-tiers, hero-closing` (it follows the sidebar step, which is what it re-ranks). Add:
 
 ```ts
 it('the interests step is a non-final, typed step', () => {
@@ -452,17 +454,17 @@ it('the interests step is a non-final, typed step', () => {
 
   Run `npx vitest run src/lib/onboarding-steps.test.ts`. Expected: FAIL.
 
-- [ ] **Step 2: Implement the step config.** Extend `StepType`, then insert `{ id: 'hero-interests', type: 'interests', titleKey: 'tour.interests.title', bodyKey: 'tour.interests.body' }` after `spotlight-sidebar`. Check `onboarding.ts` / `useOnboardingController.ts` for anything that hard-codes 6 steps or step indexes (`grep -n "6\|stepIdx" src/lib/onboarding.ts src/components/islands/Onboarding/*.ts*`) and fix what you find. Also check the Playwright e2e tests that walk the tour: `grep -rln "tour" tests e2e 2>/dev/null`. If one counts steps or asserts "1 / 6", update it to 7.
+- [x] **Step 2: Implement the step config.** Extend `StepType`, then insert `{ id: 'hero-interests', type: 'interests', titleKey: 'tour.interests.title', bodyKey: 'tour.interests.body' }` after `spotlight-sidebar`. Check `onboarding.ts` / `useOnboardingController.ts` for anything that hard-codes 6 steps or step indexes (`grep -n "6\|stepIdx" src/lib/onboarding.ts src/components/islands/Onboarding/*.ts*`) and fix what you find. Also check the Playwright e2e tests that walk the tour: `grep -rln "tour" tests e2e 2>/dev/null`. If one counts steps or asserts "1 / 6", update it to 7.
 
-- [ ] **Step 3: HeroStep.** Add `'interests'` to `variant` and an optional `children?: React.ReactNode` rendered between `<p style={styles.body}>` and the footer. The primary button still reads "Next" and is never disabled, which is what makes the step skippable. The Skip link already exists for non-last steps.
+- [x] **Step 3: HeroStep.** Add `'interests'` to `variant` and an optional `children?: React.ReactNode` rendered between `<p style={styles.body}>` and the footer. The primary button still reads "Next" and is never disabled, which is what makes the step skippable. The Skip link already exists for non-last steps.
 
-- [ ] **Step 4: OnboardingTour.** Accept `{ interestOptions?: ReturnType<typeof interestOptions> }`. Call `useInterests()`. For `step.type === 'interests'`, render `HeroStep` with `variant="interests"` and `<InterestChips compact interests={…} options={props.interestOptions ?? { domains: [], regions: [] }} locale={locale} onToggle={toggle} />` as children. Place this branch before the hero/closing mapping. If the options are empty, auto-advance is **not** needed: the step just shows the body text. In `CommandCenter.tsx`, pass `interestOptions={options}` to `<OnboardingTour>`.
+- [x] **Step 4: OnboardingTour.** Accept `{ interestOptions?: ReturnType<typeof interestOptions> }`. Call `useInterests()`. For `step.type === 'interests'`, render `HeroStep` with `variant="interests"` and `<InterestChips compact interests={…} options={props.interestOptions ?? { domains: [], regions: [] }} locale={locale} onToggle={toggle} />` as children. Place this branch before the hero/closing mapping. If the options are empty, auto-advance is **not** needed: the step just shows the body text. In `CommandCenter.tsx`, pass `interestOptions={options}` to `<OnboardingTour>`.
 
-- [ ] **Step 5: Docs.**
+- [x] **Step 5: Docs.**
   - `CLAUDE.md`, under "Activity index (E7)" consumers: add one bullet describing `src/lib/interests.ts`. Declared domain/region interests are stored in `localStorage` as `watchboard:interests-v1`, synced across mounts by `watchboard:interests-changed`, and add `INTEREST_BONUS` (+10) in `computeRelevanceScore`. Follow still ranks higher (+15). The UI is `InterestChips`, mounted in the sidebar sort row, the `?` overlay and the desktop tour step `hero-interests`.
   - Update the Onboarding island bullet: "6-step" becomes "7-step".
   - In the spec, set `**Estado:** Implementado` and add a note under §1: `TrackerDirectory.tsx` isn't mounted, and the sidebar already ranks, so §1 was dropped (see plan).
 
-- [ ] **Step 6: Verify.** `npx vitest run` green; type check clean. Manual check with `npm run dev`: in the console run `localStorage.removeItem('watchboard-tour-desktop-v1')` and reload. Step 4/7 must show the chips. Pick one, press Next, finish the tour, open the sidebar and confirm the pick shows there and ranking changed. Replay the tour and press Skip on step 4. It must close without errors.
+- [x] **Step 6: Verify.** `npx vitest run` green; type check clean. Manual check with `npm run dev`: in the console run `localStorage.removeItem('watchboard-tour-desktop-v1')` and reload. Step 4/7 must show the chips. Pick one, press Next, finish the tour, open the sidebar and confirm the pick shows there and ranking changed. Replay the tour and press Skip on step 4. It must close without errors.
 
-- [ ] **Step 7: Commit.** `feat(onboarding): optional interests step in the desktop tour`
+- [x] **Step 7: Commit.** `feat(onboarding): optional interests step in the desktop tour`

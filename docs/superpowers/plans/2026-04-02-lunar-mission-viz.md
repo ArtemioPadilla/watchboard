@@ -1,5 +1,7 @@
 # Artemis 2 Lunar Mission Visualization — Implementation Plan
 
+> **Status (2026-12-24):** done. `useLunarMission.ts`, `mission-helpers.ts` and artemis-2's `mission-trajectory.json` are live; `MissionHUD` was later split into `MissionIdentity` and `MissionTelemetry`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Visualize the Artemis 2 Earth-to-Moon trajectory on the existing CesiumGlobe with spacecraft tracking, telemetry HUD, and hybrid Moon LOD.
@@ -30,7 +32,7 @@
 **Files:**
 - Modify: `src/lib/schemas.ts`
 
-- [ ] **Step 1: Add mission trajectory schemas at the end of the file (before any final exports)**
+- [x] **Step 1: Add mission trajectory schemas at the end of the file (before any final exports)**
 
 Append to `src/lib/schemas.ts`:
 
@@ -70,12 +72,12 @@ export type MissionWaypoint = z.infer<typeof MissionWaypointSchema>;
 export type MissionTrajectory = z.infer<typeof MissionTrajectorySchema>;
 ```
 
-- [ ] **Step 2: Build to verify**
+- [x] **Step 2: Build to verify**
 
 Run: `npm run build`
 Expected: Build succeeds. No type errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/lib/schemas.ts
@@ -89,7 +91,7 @@ git commit -m "feat(schema): add MissionTrajectorySchema for lunar mission visua
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/mission-helpers.ts`
 
-- [ ] **Step 1: Create the helpers file**
+- [x] **Step 1: Create the helpers file**
 
 Create `src/components/islands/CesiumGlobe/mission-helpers.ts`:
 
@@ -268,12 +270,12 @@ export function formatVelocity(kmS: number): string {
 }
 ```
 
-- [ ] **Step 2: Build to verify types compile**
+- [x] **Step 2: Build to verify types compile**
 
 Run: `npm run build`
 Expected: Build succeeds.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/mission-helpers.ts
@@ -288,7 +290,7 @@ git commit -m "feat(globe): add mission-helpers for ECI/ECEF conversion and tele
 - Create: `scripts/generate-artemis-trajectory.ts`
 - Create: `trackers/artemis-2/data/mission-trajectory.json` (output)
 
-- [ ] **Step 1: Create the trajectory generator script**
+- [x] **Step 1: Create the trajectory generator script**
 
 Create `scripts/generate-artemis-trajectory.ts`. This generates an approximate free-return lunar trajectory using patched conic approximation:
 
@@ -575,22 +577,22 @@ fs.writeFileSync(outPath, JSON.stringify(trajectory, null, 2) + '\n');
 console.log(`Generated ${waypoints.length} waypoints → ${outPath}`);
 ```
 
-- [ ] **Step 2: Run the generator**
+- [x] **Step 2: Run the generator**
 
 Run: `npx tsx scripts/generate-artemis-trajectory.ts`
 Expected: Output like "Generated 650 waypoints → trackers/artemis-2/data/mission-trajectory.json"
 
-- [ ] **Step 3: Validate the output against schema**
+- [x] **Step 3: Validate the output against schema**
 
 Run: `node -e "const z=require('zod');const d=JSON.parse(require('fs').readFileSync('trackers/artemis-2/data/mission-trajectory.json','utf8'));console.log('waypoints:',d.waypoints.length,'phases:',d.phases.length,'crew:',d.crew.length)"`
 Expected: waypoints count > 400, phases: 7, crew: 4
 
-- [ ] **Step 4: Build to ensure JSON doesn't break anything**
+- [x] **Step 4: Build to ensure JSON doesn't break anything**
 
 Run: `npm run build`
 Expected: Build succeeds.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/generate-artemis-trajectory.ts trackers/artemis-2/data/mission-trajectory.json
@@ -604,7 +606,7 @@ git commit -m "feat(artemis): generate approximate lunar trajectory waypoints"
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/MissionHUD.tsx`
 
-- [ ] **Step 1: Create the HUD component**
+- [x] **Step 1: Create the HUD component**
 
 Create `src/components/islands/CesiumGlobe/MissionHUD.tsx`:
 
@@ -735,12 +737,12 @@ export default function MissionHUD({ telemetryRef, vehicle, phases }: Props) {
 }
 ```
 
-- [ ] **Step 2: Build to verify**
+- [x] **Step 2: Build to verify**
 
 Run: `npm run build`
 Expected: Build succeeds. Component isn't used yet but must compile.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/MissionHUD.tsx
@@ -756,7 +758,7 @@ git commit -m "feat(globe): add MissionHUD telemetry overlay component"
 
 This is the core hook. It must be implemented by an engineer who reads `useSatellites.ts` and `useMissiles.ts` as pattern references.
 
-- [ ] **Step 1: Create the hook**
+- [x] **Step 1: Create the hook**
 
 Create `src/components/islands/CesiumGlobe/useLunarMission.ts`:
 
@@ -951,7 +953,7 @@ export function useLunarMission(
 }
 ```
 
-- [ ] **Step 2: Add spacecraft icon to cesium-icons.ts**
+- [x] **Step 2: Add spacecraft icon to cesium-icons.ts**
 
 Read `src/components/islands/CesiumGlobe/cesium-icons.ts` and add a `createSpacecraftIcon` export. Append to the file:
 
@@ -967,12 +969,12 @@ export function createSpacecraftIcon(): string {
 }
 ```
 
-- [ ] **Step 3: Build to verify**
+- [x] **Step 3: Build to verify**
 
 Run: `npm run build`
 Expected: Build succeeds. Hook isn't wired yet but must compile.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/useLunarMission.ts src/components/islands/CesiumGlobe/cesium-icons.ts
@@ -989,7 +991,7 @@ git commit -m "feat(globe): add useLunarMission hook for trajectory visualizatio
 - Modify: `src/components/islands/CesiumGlobe/CesiumGlobe.tsx:~515-525` (JSX after CesiumHud)
 - Modify: `src/pages/[tracker]/globe.astro`
 
-- [ ] **Step 1: Add imports and prop to CesiumGlobe.tsx**
+- [x] **Step 1: Add imports and prop to CesiumGlobe.tsx**
 
 In `src/components/islands/CesiumGlobe/CesiumGlobe.tsx`, add these imports after the existing imports (around line 41):
 
@@ -1005,7 +1007,7 @@ Add `missionTrajectory` to the Props interface (around line 43-55). After `clock
   missionTrajectory?: MissionTrajectory | null;
 ```
 
-- [ ] **Step 2: Initialize the hook in the hooks section**
+- [x] **Step 2: Initialize the hook in the hooks section**
 
 In `CesiumGlobe.tsx`, after the `useCinematicMode` hook call (around line 435-445), add:
 
@@ -1014,7 +1016,7 @@ In `CesiumGlobe.tsx`, after the `useCinematicMode` hook call (around line 435-44
   const { telemetryRef } = useLunarMission(cesiumViewer, missionTrajectory ?? null, simTimeRef);
 ```
 
-- [ ] **Step 3: Render MissionHUD in the JSX**
+- [x] **Step 3: Render MissionHUD in the JSX**
 
 In `CesiumGlobe.tsx`, after the `CesiumHud` component (around line 522), add:
 
@@ -1029,7 +1031,7 @@ In `CesiumGlobe.tsx`, after the `CesiumHud` component (around line 522), add:
       )}
 ```
 
-- [ ] **Step 4: Update globe.astro to load trajectory data**
+- [x] **Step 4: Update globe.astro to load trajectory data**
 
 In `src/pages/[tracker]/globe.astro`, add after line 26 (`const events = ...`):
 
@@ -1049,12 +1051,12 @@ And add the prop to the `<CesiumGlobe>` component (after `clocks={...}`):
     missionTrajectory={missionTrajectory}
 ```
 
-- [ ] **Step 5: Build and verify**
+- [x] **Step 5: Build and verify**
 
 Run: `npm run build`
 Expected: Build succeeds. The Artemis 2 globe page (`/artemis-2/globe/`) now loads trajectory data and passes it to CesiumGlobe.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/CesiumGlobe.tsx src/pages/\\[tracker\\]/globe.astro
@@ -1065,12 +1067,12 @@ git commit -m "feat(globe): wire lunar mission hook and HUD into globe page"
 
 ### Task 7: Build validation and dev testing
 
-- [ ] **Step 1: Full production build**
+- [x] **Step 1: Full production build**
 
 Run: `npm run build`
 Expected: Build succeeds with all pages including `/artemis-2/globe/`.
 
-- [ ] **Step 2: Dev server smoke test**
+- [x] **Step 2: Dev server smoke test**
 
 Run: `npm run dev`
 Then manually navigate to `http://localhost:4321/artemis-2/globe/` and verify:
@@ -1080,14 +1082,14 @@ Then manually navigate to `http://localhost:4321/artemis-2/globe/` and verify:
 - Mission HUD panels appear (top-left: ARTEMIS II + phase, top-right: altitude/velocity/distance, bottom: phase timeline)
 - Telemetry values update as the simulation clock runs
 
-- [ ] **Step 3: Verify other globe pages unaffected**
+- [x] **Step 3: Verify other globe pages unaffected**
 
 Navigate to `http://localhost:4321/iran-conflict/globe/` and verify:
 - Globe loads normally with map points and missiles
 - No MissionHUD is shown (no trajectory data for this tracker)
 - No errors in console
 
-- [ ] **Step 4: Commit any fixes**
+- [x] **Step 4: Commit any fixes**
 
 If any fixes were needed during testing:
 ```bash

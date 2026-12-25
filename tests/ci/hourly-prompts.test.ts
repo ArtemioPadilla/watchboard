@@ -117,9 +117,9 @@ describe('hourly act prompt (AI-03)', () => {
     expect(actPrompt).toContain('"status": "unverified"');
   });
 
-  it('caps KPI values at 80 characters', () => {
-    expect(actPrompt).toMatch(/at most 80 characters/);
-    expect(step('Prepare schema and config context')).toMatch(/value: string, at most 80 characters/);
+  it('asks for KPI values that are figures, at most 40 characters', () => {
+    expect(actPrompt).toMatch(/at most 40 characters/);
+    expect(step('Prepare schema and config context')).toMatch(/value: string, a number or a range and its unit, at most 40 characters/);
   });
 
   it('allows only a real og:image as thumbnail, never the article URL', () => {

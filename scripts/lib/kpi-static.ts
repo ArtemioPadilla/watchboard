@@ -24,10 +24,6 @@
  *                     ("Q1 2026", "H1 2026", "Jan–Jun 2026")
  *   final             the label says "final" ("Final Gross", "Final Toll"),
  *                     or the value says the thing is complete
- *   not-found         the KPI rotation searched for it in 2+ attempts in a row
- *                     and found nothing newer (`notFoundStreak` in
- *                     public/_metrics/kpi-refresh.json)
- *
  *   dated-event       an exact date of this year at least DATED_EVENT_SETTLE_DAYS
  *                     old ("Killed in … (Mar 16, 2026)"): one event's toll, which
  *                     stops being revised once the event is a month behind
@@ -35,6 +31,12 @@
  *
  * Borderline labels are reported and never applied (a person decides):
  *
+ *   not-found         the KPI rotation searched for it in 2+ attempts in a row
+ *                     and found nothing newer (`notFoundStreak` in
+ *                     public/_metrics/kpi-refresh.json). Marked static until
+ *                     2026-12-24: that a figure of March has no successor does
+ *                     not make it true today, and the mark kept it among the
+ *                     topic's current ones (figures.ts folds it)
  *   dated-event       an exact date of this year less than
  *                     DATED_EVENT_SETTLE_DAYS old: one event's toll, still revisable
  *   dated-snapshot    a month of this year ("(UNDP-UNHCR, Jul 2026)"): the
@@ -59,8 +61,8 @@
 /** Days after which a KPI labelled with one event's exact date is a closed figure. */
 export const DATED_EVENT_SETTLE_DAYS = 30;
 
-export type StaticRule = 'closed-arc' | 'past-year' | 'closed-period' | 'final' | 'not-found' | 'dated-event';
-export type BorderlineRule = 'dated-event' | 'dated-snapshot' | 'record' | 'ended-status' | 'rolling-indicator';
+export type StaticRule = 'closed-arc' | 'past-year' | 'closed-period' | 'final' | 'dated-event';
+export type BorderlineRule = 'not-found' | 'dated-event' | 'dated-snapshot' | 'record' | 'ended-status' | 'rolling-indicator';
 
 export interface KpiLike {
   id?: unknown;
@@ -110,7 +112,7 @@ function yearsInLabel(label: string): Array<{ year: number; index: number; end: 
 
 /** A range "2019–2023" / "2019-23": the later year ends it. */
 function rangeEnd(label: string, afterIndex: number, startYear: number): number | null {
-  const m = /^\s*[-–—/]\s*((?:19|20)\d{2}|\d{2})(?!\d)/.exec(label.slice(afterIndex));
+  const m = new RegExp(`^\\s*(?:[-–—/]|to\\b)\\s*(?:(?:${MONTHS})\\.?\\s+)?((?:19|20)\\d{2}|\\d{2})(?!\\d)`, 'i').exec(label.slice(afterIndex));
   if (!m) return null;
   return m[1].length === 4 ? Number(m[1]) : Math.floor(startYear / 100) * 100 + Number(m[1]);
 }
@@ -126,9 +128,12 @@ function closedYear(label: string, y: { year: number; index: number; end: number
   return true;
 }
 
+/** "(1861–1865)", "(755–763 CE)", "(1274 BCE)", "1770 Great Bengal Famine": before the years YEAR reads. */
+const OLD_PERIOD = /\([^)]*\d\s*[-–]\s*(?:1[0-8]\d{2}|\d{3})\b[^)]*\)|\([^)]*\bB?CE\b[^)]*\)|\(1[0-8]\d{2}[^)\d]*\)|^1[0-8]\d{2}\s/;
+
 const QUARTER = /\b(Q[1-4]|H[12]|first half|second half|1H|2H)\s*(?:of\s+)?((?:19|20)\d{2})\b/gi;
 const MONTH_RANGE = new RegExp(`\\b(${MONTHS})\\.?\\s*[-–—]\\s*(${MONTHS})\\.?\\s+((?:19|20)\\d{2})\\b`, 'gi');
-const EXACT_DATE = new RegExp(`\\b(${MONTHS})\\.?\\s+\\d{1,2},?\\s+((?:19|20)\\d{2})\\b`, 'i');
+const EXACT_DATE = new RegExp(`\\b(${MONTHS})\\.?\\s+(?:\\d{1,2}\\s*[-–]\\s*)?\\d{1,2},?\\s+((?:19|20)\\d{2})\\b`, 'i');
 const MONTH_YEAR = new RegExp(`\\b(${MONTHS})\\.?\\s+((?:19|20)\\d{2})\\b`, 'i');
 
 /** Month index (0–11) after which the period ends. */
@@ -174,6 +179,8 @@ export function classifyKpi(kpi: KpiLike, ctx: StaticContext): StaticDecision {
   const rolling = (year: number, evidence: string): StaticDecision | null =>
     INDICATOR_LABEL.test(label) && year >= currentYear - 1 ? { kind: 'borderline', rule: 'rolling-indicator', evidence } : null;
   if (!forecast) {
+    const old = OLD_PERIOD.exec(label);
+    if (old && !/present|per\s/i.test(old[0])) return { kind: 'static', rule: 'past-year', evidence: old[0] };
     for (const y of yearsInLabel(label)) {
       if (closedYear(label, y, currentYear)) return rolling(y.year, y.text) ?? { kind: 'static', rule: 'past-year', evidence: y.text };
     }
@@ -193,12 +200,12 @@ export function classifyKpi(kpi: KpiLike, ctx: StaticContext): StaticDecision {
   }
   if (COMPLETE_VALUE.test(value)) return { kind: 'static', rule: 'final', evidence: value };
   if ((ctx.notFoundStreak ?? 0) >= NOT_FOUND_STATIC_STREAK) {
-    return { kind: 'static', rule: 'not-found', evidence: `not found in ${ctx.notFoundStreak} rotation attempts in a row` };
+    return { kind: 'borderline', rule: 'not-found', evidence: `not found in ${ctx.notFoundStreak} rotation attempts in a row` };
   }
 
   const exact = EXACT_DATE.exec(label);
-  if (exact && Number(exact[2]) === currentYear) {
-    const day = Date.parse(`${exact[0].replace(/[()]/g, '').trim()} UTC`);
+  if (exact && Number(exact[2]) === currentYear && !RUNNING_BEFORE.test(label.slice(0, exact.index))) {
+    const day = Date.parse(`${exact[0].replace(/[()]/g, '').replace(/\d{1,2}\s*[-–]\s*(?=\d)/, '').trim()} UTC`);
     const settled = Number.isFinite(day) && ctx.now.getTime() - day >= DATED_EVENT_SETTLE_DAYS * 86_400_000;
     return settled
       ? { kind: 'static', rule: 'dated-event', evidence: exact[0] }

@@ -31,9 +31,13 @@
     "color": "amber",
     "source": "UNHCR Refugee Data Finder (refugees under UNHCR mandate), mid-2026",
     "contested": false,
-    "trend": "down",
+    "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":-0.49,"direction":"down","period":"since 2026-04-25"},
+    "deltaDetail": {
+      "value": 0.15,
+      "direction": "up",
+      "period": "vs end-2025"
+    },
     "sourceUrl": "https://www.unhcr.org/refugee-statistics/"
   },
   {
@@ -44,9 +48,16 @@
     "source": "December 8, 2024 (regime collapse) to September 26, 2026",
     "contested": false,
     "delta": "+31 since Aug 26, 2026",
-    "deltaDetail": { "value": 31, "direction": "up", "period": "31d" },
+    "deltaDetail": {
+      "value": 31,
+      "direction": "up",
+      "period": "31d"
+    },
     "lastUpdated": "2026-09-26",
-    "dayCounter": { "from": "2024-12-08", "mode": "daysSince" }
+    "dayCounter": {
+      "from": "2024-12-08",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "hts-territory-control",
@@ -106,32 +117,9 @@
     "sourceUrl": "https://www.thenationalnews.com/news/mena/2026/06/26/isis-attacks-against-syrian-forces-rising-sharply-warns-conflict-monitor/"
   },
   {
-    "id": "us-terrorism-designation-status",
-    "label": "US State Sponsor of Terrorism Designation",
-    "value": "Rescinded (Aug 24, 2026)",
-    "color": "green",
-    "source": "US Dept. of State, Aug 24, 2026",
-    "contested": false,
-    "delta": "Formally rescinded after the 45-day congressional review concluded; HTS also delisted as a Specially Designated Global Terrorist the same day",
-    "deltaNote": "Designation was imposed on Syria in 1979 under Hafez al-Assad; only Cuba, Iran, and North Korea remain on the list. Removal is expected to ease reconstruction financing and banking access.",
-    "trend": "down",
-    "lastUpdated": "2026-08-26"
-  },
-  {
-    "id": "fuel-price-protest-scale",
-    "label": "Fuel Price Protests (Sep 2026)",
-    "value": "Widest unrest since Assad's fall",
-    "color": "amber",
-    "source": "Al Jazeera / Haaretz, Sep 14-18, 2026",
-    "contested": false,
-    "delta": "Diesel +40%, petrol +25-28% (Sep 13); government rolled back to subsidized tiers (Sep 18) after protests spread to Aleppo, Idlib, Hama, Daraa, Damascus, Deir ez-Zor and Hasakah",
-    "trend": "up",
-    "lastUpdated": "2026-09-18"
-  },
-  {
     "id": "israeli-strikes-incursions-since-assad-fall",
-    "label": "Israeli Strikes, Incursions & Detentions in Syria (Since Dec 2024)",
-    "value": "500 strikes / 1,200+ incursions / 300 detentions",
+    "label": "Israeli Strikes in Syria (Since Dec 2024)",
+    "value": "500",
     "color": "red",
     "source": "President Ahmad al-Sharaa, UN General Assembly address, Sep 23, 2026",
     "contested": true,
@@ -151,18 +139,5 @@
     "trend": "up",
     "lastUpdated": "2026-09-21",
     "sourceUrl": "https://www.aljazeera.com/news/2026/9/21/poor-storage-or-sabotage-series-of-explosions-in-syria-raises-fears"
-  },
-  {
-    "id": "sdf-integration-status",
-    "label": "SDF Integration Into Syrian State",
-    "value": "Complete — SDF dissolved (Aug 25, 2026)",
-    "color": "green",
-    "source": "SDF Commander Mazloum Abdi / Al Jazeera, Aug 25, 2026",
-    "contested": false,
-    "delta": "SDF announced its dissolution as an independent military force on Aug 25, 2026, four days after Kurdish civil/administrative institutions completed integration into state ministries (Aug 21)",
-    "deltaNote": "Completes the phased integration agreed between Damascus and the SDF in January 2026; deal includes recognition of Kurdish cultural, civil, and educational rights, though Kurdish rights are not yet reflected in the draft constitution",
-    "trend": "up",
-    "lastUpdated": "2026-08-26",
-    "static": true
   }
 ]

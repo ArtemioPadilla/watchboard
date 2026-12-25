@@ -1,0 +1,51 @@
+# What the search index leaves out (`npm run postbuild` reads this file): the
+# site's own words, which are on every page and are nobody's answer. Until
+# December 2026 the first fifteen results of a name were "How we know",
+# "Follow X" and "Latest in X". `tests/render/search-index.render-test.ts`
+# keeps each selector pointing at something a page still has.
+#
+# Never `data-pagefind-body` on one page: Pagefind would index only such pages.
+exclude_selectors:
+  # Around every page
+  - ".skip-link"
+  - ".sh"
+  - ".follow"
+  # An event: badges and buttons, labels of the blocks, lists of other events
+  - ".breadcrumbs"
+  - ".event-badges"
+  - ".event-meta"
+  - ".event-provenance"
+  - ".event-why > h2"
+  - ".event-how"
+  - ".event-story"
+  - ".event-cta-inline"
+  - ".event-aside"
+  - ".event-more"
+  - ".event-sticky-cta"
+  # A topic: its bar, what other topics tell, the legend, the embed dialog
+  - ".topic-state"
+  - ".topic-fresh"
+  - ".topic-provenance"
+  - ".topic-about"
+  - ".topic-more > summary"
+  - ".topic-section > h2"
+  - ".related-trackers"
+  - ".key-actors"
+  - ".shared-happenings"
+  - ".source-legend"
+  - ".embed-dialog"
+  # An entity: the path to it and its lists of topics and events, which have pages
+  - ".entity-crumbs"
+  - ".entity-explore"
+  - ".entity-section"
+  # An edition: its buttons and its end; the home page and the lists repeat other pages
+  - ".ed-sources"
+  - ".ed-more"
+  - ".ed-end"
+  - ".ed[data-latest]"
+  - ".he"
+  - ".ea"
+  - ".tp"
+  - ".briefing-page"
+  - ".briefing-index"
+  - ".not-found"

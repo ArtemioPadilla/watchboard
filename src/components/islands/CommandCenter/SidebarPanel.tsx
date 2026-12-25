@@ -9,6 +9,7 @@ import {
 import { domainLabel, t, tf, trackerHref, type Locale, type TranslationKey } from '../../../i18n/translations';
 import { localizedHeadline } from '../../../lib/fallback-lang';
 import { clipAtWord } from '../../../lib/event-page';
+import { loadTopicNames, type TopicNames } from '../../../lib/topic-names';
 import { takeOpenLinkFocus } from './keyboard-open';
 import ViewModeToggle from './ViewModeToggle';
 import type { ViewMode } from './ViewModeToggle';
@@ -336,7 +337,7 @@ const FeedList = memo(function FeedList({
         isFollowed={followed.has(tracker.slug)}
         isCompared={compared.has(tracker.slug)}
         isLive={featuredSlug === tracker.slug}
-        isDimmed={isDimmed && !isSearching}
+        isDimmed={isDimmed}
         showEvents={flat}
         basePath={basePath}
         locale={locale}
@@ -355,7 +356,7 @@ const FeedList = memo(function FeedList({
   }
 
   // DOMAIN view: group by tracker.domain, no dim-older split.
-  if (viewMode === 'domain') {
+  if (viewMode === 'domain' && !isSearching) {
     const byDomain = new Map<string, TrackerCardData[]>();
     for (const tr of trackers) {
       const key = tr.domain ?? 'other';
@@ -377,17 +378,14 @@ const FeedList = memo(function FeedList({
     );
   }
 
-  // Activity sort: the order *is* the information; no recency buckets.
-  if (flat) {
+  // Activity sort, or the best match first: the order *is* the information; no buckets.
+  if (flat || isSearching) {
     return <>{trackers.map(tr => renderOne(tr, false))}</>;
   }
 
   // OPS view: followed → interest band (≤ INTEREST_BAND_MAX) → recent → older
   // (dimmed). Same order flatSlugs walks (both come from feed-buckets.ts).
-  // No band while searching (like the hero card): bandMax 0 = legacy layout.
-  const segments = feedSegments(bucketFeed(trackers, {
-    followedSlugs, interests, now, ...(isSearching ? { bandMax: 0 } : {}),
-  }));
+  const segments = feedSegments(bucketFeed(trackers, { followedSlugs, interests, now }));
   const bandLabel = t('interests.title', locale);
   return (
     <>
@@ -442,6 +440,11 @@ export default function SidebarPanel({
   featuredSlug,
 }: Props) {
   const [searchQuery, setSearchQuery] = useState('');
+  // Every name the topics go by, asked for when the reader comes to the box.
+  const [names, setNames] = useState<ReadonlyMap<string, TopicNames>>();
+  const askNames = useCallback(() => {
+    void loadTopicNames(basePath).then((list) => setNames(new Map(list.map((n) => [n.slug, n]))));
+  }, [basePath]);
   // Sidebar order: relevance (breaking/followed/activity/recency) or the raw
   // activity index (plan E7.H2). Remembered per browser.
   const [sortMode, setSortMode] = useState<'relevance' | 'activity'>('relevance');
@@ -456,14 +459,9 @@ export default function SidebarPanel({
     try { localStorage.setItem('watchboard:sidebar-sort', m); } catch { /* private mode */ }
   }, []);
 
-  const filtered = useMemo(
-    () => filterTrackers(trackers, null, searchQuery),
-    [trackers, searchQuery],
-  );
-
   const sortedFiltered = useMemo(
-    () => sortMode === 'activity' ? sortByActivity(filtered) : sortByRelevance(filtered, followedSlugs, interests),
-    [filtered, followedSlugs, interests, sortMode],
+    () => filterTrackers(sortMode === 'activity' ? sortByActivity(trackers) : sortByRelevance(trackers, followedSlugs, interests), null, searchQuery, names),
+    [trackers, searchQuery, names, followedSlugs, interests, sortMode],
   );
 
   const heroTracker = useMemo(
@@ -481,8 +479,7 @@ export default function SidebarPanel({
       followedSlugs,
       interests,
       now: Date.now(),
-      layout: feedLayout(viewMode || 'operations', sortMode),
-      ...(searching ? { bandMax: 0 } : {}),
+      layout: searching ? 'flat' : feedLayout(viewMode || 'operations', sortMode),
     }).map(t => t.slug),
     [sortedFiltered, followedSlugs, interests, viewMode, sortMode, searching],
   );
@@ -541,6 +538,7 @@ export default function SidebarPanel({
           className="cc-search-input"
           placeholder={t('cc.search', locale)}
           value={searchQuery}
+          onFocus={askNames}
           onChange={e => setSearchQuery(e.target.value)}
           aria-label={t('sidebar.searchTrackers', locale)}
         />
@@ -652,7 +650,7 @@ export default function SidebarPanel({
       <div style={S.list} data-testid="sidebar-feed">
         {(viewMode || 'operations') === 'geographic' ? (
           <GeoAccordion
-            trackers={filtered}
+            trackers={sortedFiltered}
             basePath={basePath}
             activeTracker={activeTracker}
             onSelectTracker={onSelectTracker}

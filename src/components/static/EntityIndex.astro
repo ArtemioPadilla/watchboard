@@ -1,7 +1,8 @@
 ---
 /**
  * The entity index (ontology ON-10): /entity/ and /es/entity/. Every entity
- * that has a page, grouped by kind, most facts first. Static, no client JS.
+ * that has a page, grouped by kind, most facts first, with a filter by name and
+ * kind (entity-index-client.ts); the list is whole without it.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t, tf, type Locale } from '../../i18n/translations';
@@ -15,6 +16,7 @@ import {
   type EntityPageLocale,
 } from '../../lib/ontology/entity-pages';
 import { getEntityPages } from '../../lib/ontology/entity-pages-node';
+import { pageGraph } from '../../lib/ontology/page-graph';
 import { entityPath } from '../../lib/ontology/entity-path';
 
 interface Props {
@@ -41,6 +43,11 @@ const groups: Array<{ kind: string; pages: EntityPage[] }> = kinds.map((kind) =>
   kind,
   pages: pages.filter((p) => p.kind === kind),
 }));
+/** Names a group shows before "Show the other 108": 554 in a row were 40 screens of a phone. */
+const FIRST = 8;
+/** What the filter looks in: the name, in both languages, and its short other names (AMLO, OTAN). */
+const { catalog } = pageGraph();
+const names = (p: EntityPage): string => [...new Set([entityLabel(p.labels, locale), p.labels.en, ...Object.values(catalog.get(p.id)?.aliases ?? {}).flat().filter((a) => a.length <= 24)])].join(' ');
 const thresholds = { minFacts: ENTITY_PAGE_MIN_FACTS, minTrackers: ENTITY_PAGE_MIN_TRACKERS };
 ---
 <BaseLayout title={t('entity.indexTitle', loc)} description={tf('entity.indexDescription', loc, thresholds)} locale={locale}>
@@ -52,44 +59,71 @@ const thresholds = { minFacts: ENTITY_PAGE_MIN_FACTS, minTrackers: ENTITY_PAGE_M
       <a class="entity-other-locale" href={entityPath(undefined, locale === 'en' ? 'es' : 'en', basePath)} hreflang={locale === 'en' ? 'es' : 'en'} lang={locale === 'en' ? 'es' : 'en'}>{t('entity.otherLocale', loc)}</a>
     </nav>
     <h1>{t('entity.indexTitle', loc)}</h1>
-    <p class="entity-index-intro">{tf('entity.indexIntro', loc, { ...thresholds, count: fmtNum(pages.length) })}</p>
-    <nav class="entity-index-toc" aria-label={t('entity.breadcrumb', loc)}>
-      {groups.map((g) => (
-        <a href={`#kind-${g.kind}`}>{t(entityKindKey('entity.group', g.kind), loc)} ({fmtNum(g.pages.length)})</a>
-      ))}
-    </nav>
+    <p class="entity-index-intro">{tf('entity.indexIntro', loc, { count: fmtNum(pages.length) })}</p>
+    <div class="entity-filter" data-entity-filter hidden>
+      <label for="entity-q">{t('entity.filterLabel', loc)}</label>
+      <input id="entity-q" type="search" autocomplete="off" placeholder={t('entity.filterHint', loc)} />
+      <div class="entity-kinds" role="group" aria-label={t('entity.filterKinds', loc)}>
+        <button type="button" class="wb-pill" data-kind="" aria-pressed="true">{t('entity.filterAll', loc)}</button>
+        {groups.map((g) => (
+          <button type="button" class="wb-pill" data-kind={g.kind} aria-pressed="false">{t(entityKindKey('entity.group', g.kind), loc)} <span class="wb-count">{fmtNum(g.pages.length)}</span></button>
+        ))}
+      </div>
+      <p role="status" data-entity-count data-one={t('entity.filterOne', loc)} data-many={t('entity.filterMany', loc)}></p>
+    </div>
     {groups.map((g) => (
-      <section class="entity-index-group" aria-labelledby={`kind-${g.kind}`}>
+      <section class="entity-index-group" aria-labelledby={`kind-${g.kind}`} data-entity-group={g.kind}>
         <h2 id={`kind-${g.kind}`}>{t(entityKindKey('entity.group', g.kind), loc)}</h2>
-        <ul>
-          {g.pages.map((p) => (
-            <li>
-              <a href={entityPath(p.id, locale, basePath)}>{entityLabel(p.labels, locale)}</a>
-              <span class="entity-index-count">{tf('entity.factsCount', loc, { count: fmtNum(p.facts) })} · {fmtNum(p.trackers.length)} trackers</span>
-            </li>
-          ))}
-        </ul>
+        {[g.pages.slice(0, FIRST), g.pages.slice(FIRST)].map((part, folded) => {
+          const list = (
+            <ul>
+              {part.map((p) => (
+                <li data-name={names(p)}>
+                  <a href={entityPath(p.id, locale, basePath)}>{entityLabel(p.labels, locale)}</a>
+                  <span class="entity-index-count">{tf('entity.eventsCount', loc, { count: fmtNum(p.events) })} · {tf('entity.topicsCount', loc, { count: fmtNum(p.trackers.length) })}</span>
+                </li>
+              ))}
+            </ul>
+          );
+          if (!folded) return list;
+          return part.length > 0 && <details><summary>{tf('entity.showRest', loc, { count: fmtNum(part.length) })}</summary>{list}</details>;
+        })}
       </section>
     ))}
+    <p class="entity-index-method">{tf('entity.indexMethod', loc, thresholds)}</p>
     <p class="entity-ai">
       {disclosureLabel('ai', locale)} · <a href={methodologyPath(locale, basePath)}>{methodologyLabel(locale)}</a>
     </p>
   </main>
 </BaseLayout>
 
+<script>
+  import { installEntityFilter } from '../../lib/entity-index-client';
+  installEntityFilter(document);
+</script>
+
 <style>
-  .entity-index { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; color: var(--text-primary); }
-  .entity-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; color: var(--text-muted); }
+  .entity-index { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; color: var(--text-primary); }
+  .entity-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--size-control); color: var(--text-secondary); }
   .entity-crumbs a { color: var(--text-secondary); }
   .entity-other-locale { margin-left: auto; }
-  .entity-index h1 { font-family: var(--font-title); font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 20px 0 8px; }
-  .entity-index-intro { color: var(--text-secondary); max-width: 70ch; }
-  .entity-index-toc { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0 8px; font-size: 0.9rem; }
-  .entity-index-group { margin-top: 28px; }
-  .entity-index-group h2 { font-size: 1.1rem; margin: 0 0 10px; }
-  .entity-index-group ul { list-style: none; padding: 0; margin: 0; columns: 3 16em; column-gap: 24px; }
-  .entity-index-group li { break-inside: avoid; padding: 3px 0; }
-  .entity-index-count { display: block; font-size: 0.75rem; color: var(--text-muted); }
-  .entity-ai { margin-top: 28px; font-size: 0.75rem; font-style: italic; color: var(--text-muted); }
-  .entity-index a { color: var(--accent-blue); }
+  .entity-index h1 { margin: 16px 0 8px; font-family: var(--font-title); font-size: clamp(2.1rem, 7vw, 3rem); line-height: 1.06; }
+  .entity-index-intro, .entity-index-method { max-width: 60ch; margin: 0; font-size: 1rem; line-height: 1.55; color: var(--text-secondary); }
+  .entity-index-method { margin-top: 32px; }
+  .entity-filter { margin: 20px 0 0; }
+  .entity-filter label { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--text-secondary); }
+  .entity-filter input { width: min(100%, 420px); min-height: 44px; padding: 0 14px; border: 1px solid var(--border-light); border-radius: var(--radius-panel); background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 1rem; }
+  .entity-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+  .entity-filter p { min-height: 1.5em; margin: 8px 0 0; font-size: 0.95rem; color: var(--text-secondary); }
+  .entity-index-group { margin-top: 24px; }
+  .entity-index-group h2 { margin: 0 0 6px; font-family: var(--font-title); font-size: 1.6rem; }
+  .entity-index-group ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 28px; }
+  .entity-index-group li { padding: 8px 0; border-top: 1px solid var(--border); }
+  .entity-index-group :is(li, details)[hidden], .entity-index-group[hidden] { display: none; }
+  .entity-index-group li a { display: inline-block; min-height: 24px; font-size: 1.05rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .entity-index-group li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .entity-index-count { display: block; font-size: var(--size-control); color: var(--text-secondary); }
+  .entity-index summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
+  .entity-ai { margin-top: 20px; font-size: var(--size-control); color: var(--text-secondary); }
+  .entity-index a { color: var(--text-primary); }
 </style>

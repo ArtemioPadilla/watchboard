@@ -22,7 +22,8 @@
     "delta": "+173% vs Dec 2022; gain 4.13x",
     "deltaNote": "Correction: NIF's confirmed record is 8.6 MJ yield (gain 4.13x) from a 2.08 MJ laser shot on April 7, 2025 — the facility's 8th ignition — per LLNL's official records page, superseding the previously tracked Feb 2024 figure of 5.2 MJ (gain 2.36x). EYC laser upgrade (2.2→2.6 MJ) cleared Critical Decision-1 on April 24, 2026; targets significantly higher yields when operational in the late 2020s.",
     "trend": "up",
-    "lastUpdated": "2026-08-10"
+    "lastUpdated": "2026-08-10",
+    "static": true
   },
   {
     "id": "iter-assembly-progress",
@@ -38,7 +39,7 @@
   {
     "id": "private-fusion-investment",
     "label": "Total Private Fusion Capital Raised",
-    "value": "~$15.2B+",
+    "value": "$15.2B+",
     "color": "blue",
     "source": "Fusion Industry Association 2026 Global Fusion Industry Report + CFS Jul 30, 2026 raise",
     "contested": false,
@@ -57,7 +58,8 @@
     "delta": "+113% vs 48s (2024)",
     "deltaNote": "June 2, 2026: KSTAR sustained 100M°C plasma for 102 seconds — first tokamak to do so in a fully tungsten-walled configuration, validating the divertor upgrade completed in 2025. Still below the 300-second 2026 target, which KFE has not revised.",
     "trend": "up",
-    "lastUpdated": "2026-06-02"
+    "lastUpdated": "2026-06-02",
+    "static": true
   },
   {
     "id": "east-plasma-record",
@@ -69,7 +71,8 @@
     "delta": "+164% vs 403s (2023)",
     "deltaNote": "January 20, 2025 at 100M°C; longest sustained H-mode plasma in history",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "private-fusion-companies",
@@ -104,31 +107,8 @@
     "delta": "World record for large-scale HTS magnet",
     "deltaNote": "Achieved September 5, 2021 using 267 km of YBCO tape; enables compact SPARC tokamak design. SPARC ~75% complete; first plasma targeted 2027.",
     "trend": "up",
-    "lastUpdated": "2026-04-29"
-  },
-  {
-    "id": "cfs-pjm-grid-milestone",
-    "label": "Fusion Grid Application",
-    "value": "First Filed",
-    "color": "green",
-    "source": "Commonwealth Fusion Systems, April 28, 2026",
-    "contested": false,
-    "delta": "Industry first",
-    "deltaNote": "CFS filed the first-ever fusion energy company application to PJM Interconnection (the largest US wholesale electricity market, 65M+ customers) on April 28, 2026 — a landmark commercial milestone.",
-    "trend": "up",
-    "lastUpdated": "2026-04-29"
-  },
-  {
-    "id": "general-fusion-nasdaq-debut",
-    "label": "First Publicly Listed Fusion Company",
-    "value": "Nasdaq: GFUZ",
-    "color": "green",
-    "source": "General Fusion / Nasdaq — July 13, 2026",
-    "contested": false,
-    "delta": "Stock +40% intraday on debut",
-    "deltaNote": "General Fusion completed its SPAC merger with Spring Valley Acquisition Corp. III and began trading July 13, 2026 at $12.85/share — the first pure-play fusion company on public markets, ahead of TAE Technologies' pending Trump Media merger (targeting Q4 2026 close). ~$150M cash on hand funds Lawson program milestones through 2028; commercial plant now targeted for ~2035.",
-    "trend": "up",
-    "lastUpdated": "2026-07-13"
+    "lastUpdated": "2026-04-29",
+    "static": true
   },
   {
     "id": "proxima-fusion-411m-raise",
@@ -140,7 +120,8 @@
     "delta": "Valuation €2.4B — Europe's best-funded fusion company",
     "deltaNote": "Munich stellarator developer Proxima Fusion raised €411M led by XTX Ventures and East X Ventures, with Google and RWE as strategic investors. Funds 'Alpha,' a net-energy stellarator demonstrator near Munich, built with Bavaria, Max Planck IPP, and RWE. FIA's 2026 report tallies Proxima's total raise at $518M.",
     "trend": "up",
-    "lastUpdated": "2026-07-07"
+    "lastUpdated": "2026-07-07",
+    "static": true
   },
   {
     "id": "fuse-energy-faeton-x-neutron-yield",
@@ -153,7 +134,8 @@
     "delta": "First shot to record in 9 months",
     "trend": "up",
     "lastUpdated": "2026-08-10",
-    "sourceUrl": "https://www.powermag.com/fuse-touts-highest-neutron-yield-by-any-fusion-company/"
+    "sourceUrl": "https://www.powermag.com/fuse-touts-highest-neutron-yield-by-any-fusion-company/",
+    "static": true
   },
   {
     "id": "general-fusion-lm26-plasma-heating",
@@ -165,7 +147,8 @@
     "delta": "Progress toward near-term 1 keV objective",
     "deltaNote": "Demonstrated by compressing a lithium-liner-confined plasma as part of General Fusion's first public-company business update. Long-term targets are 10 keV and the Lawson criterion for net fusion energy. Company entered public markets with ~$150M cash, funding LM26 milestones through 2028.",
     "trend": "up",
-    "lastUpdated": "2026-08-18"
+    "lastUpdated": "2026-08-18",
+    "static": true
   },
   {
     "id": "inertia-fuel-layer-manufacturing-time",
@@ -177,18 +160,7 @@
     "delta": "Path to under 1 hour",
     "deltaNote": "Manufacturing breakthrough cuts formation time for the cryogenic deuterium-tritium 'ice' fuel layer inside inertial confinement targets, versus multiple days required at NIF. Simulations show negligible fusion-performance cost given Inertia's planned 10 MJ laser is less sensitive to layer imperfections than NIF's 2 MJ system.",
     "trend": "up",
-    "lastUpdated": "2026-08-25"
-  },
-  {
-    "id": "tennessee-first-fusion-license",
-    "label": "First US Fusion-Specific Commercial License",
-    "value": "Type One Energy — Bull Run, TN",
-    "color": "green",
-    "source": "Tennessee Dept. of Environment and Conservation — August 31, 2026",
-    "contested": false,
-    "delta": "Industry-first regulatory milestone",
-    "deltaNote": "Tennessee issued the nation's first fusion-specific byproduct material license on August 31, 2026, clearing Type One Energy to break ground on its Infinity One stellarator prototype at TVA's Bull Run Energy Complex, ahead of a planned 400 MWe Infinity Two commercial plant targeting 2034 startup. Tennessee is the first US state with a regulatory framework built specifically for fusion machines.",
-    "trend": "up",
-    "lastUpdated": "2026-08-31"
+    "lastUpdated": "2026-08-25",
+    "static": true
   }
 ]

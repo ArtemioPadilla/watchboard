@@ -103,13 +103,13 @@ export function firstSegment(path: string): string | undefined {
 }
 
 /**
- * Routes that exist in every locale: the home page, the map and the tracker dashboards
+ * Routes that exist in every locale: the home page, the map, the search and the tracker dashboards
  * (`src/pages/{,es/,fr/,pt/}[tracker]/index.astro`). Tracker about, globe and
  * event pages, briefings and the rest are English-only.
  */
 export function isLocalizedRoute(path: string, localizedSlugs: ReadonlySet<string>): boolean {
   const p = normalizePagePath(path);
-  if (p === '/' || p === '/map/') return true;
+  if (p === '/' || p === '/map/' || p === '/search/') return true;
   const m = p.match(/^\/([^/]+)\/$/);
   return !!m && localizedSlugs.has(m[1]);
 }
@@ -136,7 +136,7 @@ export function entityRoute(path: string): { id: string | undefined } | null {
 
 /** First segments of the other pages built in English and Spanish only (each has a file under `src/pages/es/`; a test checks both ways). */
 export const EN_ES_SEGMENTS: ReadonlySet<string> = new Set([
-  'today', 'topics', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'search', 'graph', 'videos',
+  'today', 'topics', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'graph', 'videos',
 ]);
 
 /** The day of a `/today/{day}/` path (the daily edition), or null for any other path. */

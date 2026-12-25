@@ -1,7 +1,7 @@
 [
   {
     "id": "us-gdp-q1-2026-advance",
-    "label": "US GDP Q3 2026 (Second Estimate)",
+    "label": "US GDP Growth (Latest Quarter, Annualized)",
     "value": "+4.3%",
     "color": "green",
     "source": "BEA GDP Second Estimate, Q3 2026 (released November 25, 2026)",
@@ -26,7 +26,8 @@
     "delta": "-3.7pp",
     "deltaNote": "vs Q3 2025 (+4.4%); Q1 2026 advance now shows rebound to +2.0% (Apr 30, 2026)",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "global-gdp-2026-forecast",
@@ -45,154 +46,136 @@
   {
     "id": "us-unemployment",
     "label": "US Unemployment Rate",
-    "value": "4.1% (October 2026)",
+    "value": "4.0%",
     "color": "amber",
-    "source": "BLS October 2026 Employment Situation (released Nov 6, 2026)",
+    "source": "US Bureau of Labor Statistics (FRED), Nov 2026",
     "contested": false,
-    "delta": "Payrolls +165K vs ~70K expected",
-    "deltaNote": "NOV 6: October NFP +165,000, well above consensus; September revised to +60,000; wages +0.4% m/m. Reinforces December Fed hike expectations.",
-    "trend": "up",
-    "lastUpdated": "2026-11-06T13:30:00Z"
+    "delta": "-6,000 payrolls in November",
+    "deltaNote": "November payrolls fell 6,000 against about 90,000 expected; September and October were revised down by a combined 78,000; average hourly earnings up 3% year over year",
+    "trend": "down",
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {
+      "value": -0.1,
+      "direction": "down",
+      "period": "vs Oct 2026"
+    }
   },
   {
     "id": "us-core-pce",
-    "label": "US PCE Inflation (November 2026)",
-    "value": "3.4% Core / 3.8% Headline (Nov y/y)",
+    "label": "US PCE Inflation (Nov 2026, Year on Year)",
+    "value": "3.8% (core 3.4%)",
     "color": "amber",
     "source": "CNBC, Dec 23 2026 (BEA November PCE; headline 3.7% expected)",
     "contested": false,
     "delta": "Core +0.1pp vs October (3.3%); headline -0.1pp vs October (3.9%, revised)",
-    "deltaNote": "AUG 2026 (Sept 30): Headline 3.4% y/y (+0.3% m/m), core 3.0% y/y (+0.2% m/m), both below consensus of 3.7%/3.3%. October hike odds fell to ~35%. Prior: July headline 3.7%, core 3.3%. JULY 2026 (released Aug 26): Headline PCE 3.7% YoY (+0.2% MoM), 0.1pp above the Dow Jones consensus. Core PCE 3.3% YoY (+0.2% MoM), matching consensus and flat vs June's 3.3% (down from May's cycle-high 3.4%). Personal income +0.4% MoM; spending +0.2% MoM; saving rate 3.0%. Warsh cited these exact 3.7%/4.1% (12mo/6mo) readings in his Aug 28 Jackson Hole keynote as evidence 'underlying trends have [not] meaningfully improved,' noting 54% of the consumption basket is still rising faster than 3% \u2014 a key justification for the hawkish tilt that pushed September hike odds to 57%.",
-    "trend": "down",
+    "deltaNote": "AUG 2026 (Sept 30): Headline 3.4% y/y (+0.3% m/m), core 3.0% y/y (+0.2% m/m), both below consensus of 3.7%/3.3%. October hike odds fell to ~35%. Prior: July headline 3.7%, core 3.3%. JULY 2026 (released Aug 26): Headline PCE 3.7% YoY (+0.2% MoM), 0.1pp above the Dow Jones consensus. Core PCE 3.3% YoY (+0.2% MoM), matching consensus and flat vs June's 3.3% (down from May's cycle-high 3.4%). Personal income +0.4% MoM; spending +0.2% MoM; saving rate 3.0%. Warsh cited these exact 3.7%/4.1% (12mo/6mo) readings in his Aug 28 Jackson Hole keynote as evidence 'underlying trends have [not] meaningfully improved,' noting 54% of the consumption basket is still rising faster than 3% — a key justification for the hawkish tilt that pushed September hike odds to 57%.",
+    "trend": "up",
     "lastUpdated": "2026-12-24",
     "deltaDetail": {
       "value": 0.1,
       "direction": "up",
       "period": "since previous reading"
-    },
-    "sourceUrl": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html"
+    }
   },
   {
     "id": "fed-funds-rate",
     "label": "Fed Funds Rate",
     "value": "4.00–4.25%",
     "color": "blue",
-    "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
+    "source": "Federal Reserve target range (BIS policy-rate series), Dec 23, 2026",
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-23",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"},
-    "sourceUrl": "https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.US"
+    "deltaDetail": {
+      "value": 0.25,
+      "direction": "up",
+      "period": "since Dec 10, 2026"
+    }
   },
   {
     "id": "ecb-deposit-rate",
     "label": "ECB Deposit Facility Rate",
     "value": "2.75%",
     "color": "blue",
-    "source": "ECB deposit facility rate (ECB Data Portal), 2026-12-23",
+    "source": "ECB deposit facility rate (ECB Data Portal), Dec 23, 2026",
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-22"},
-    "sourceUrl": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV"
+    "deltaDetail": {
+      "value": 0.25,
+      "direction": "up",
+      "period": "since Dec 23, 2026"
+    }
   },
   {
     "id": "us-10y-treasury-yield",
-    "label": "US 10Y / 30Y Treasury Yield",
-    "value": "5.01% (10Y, Dec 22)",
+    "label": "US 10-Year Treasury Yield",
+    "value": "5.04%",
     "color": "red",
-    "source": "Korea Times, Dec 22 2026 (10Y 5.01% vs 4.98% Dec 19)",
+    "source": "U.S. Department of the Treasury, 2026-12-24",
     "contested": false,
-    "delta": "+3bp vs Dec 19 close (4.98%)",
-    "deltaDetail": {
-      "value": 0.03,
-      "direction": "up",
-      "period": "since Dec 19"
-    },
-    "deltaNote": "SEPT 4-10 ARC: The Sept 4 jobs blowout sent the 10Y back to 4.79%, near its Sept 2 cycle high, as CME hike odds rose to ~58%. Yields kept climbing into the new week: a fourth straight losing session for stocks on Sept 9 came alongside the 10Y touching its highest level since 2023 even after Treasury Secretary Bessent unveiled a $6B bond buyback plan aimed at supporting liquidity. The move culminated Sept 10 when the Aug PPI showed wholesale inflation accelerating to 5.4% YoY (energy +4.2%, diesel +24.1%) on the Gulf conflict's oil shock \u2014 the same day Brent topped $105-107/bbl (highest in ~4 months) and diesel hit a record $5.94/gal \u2014 sending the 10Y to roughly 4.97%, its firmest level since October 2023. The Sept 11 CPI (core 0.3% MoM, hot) pushed Fed hike odds to ~87%, though yields eased modestly as oil pulled back and stocks rallied. The 30-year's Aug 17 peak of 5.31-5.32% (highest since June 2007) remains the cycle high for that tenor. SEPT 14-16: Monday's postponed Salalah Hormuz talks pushed the 10Y to an intraday ~5.00% (Sept 14); a third losing session for stocks Sept 15 touched an intraday 5.02%, surpassing the 2023 peak to the highest since July 2007, before the Sept 16 FOMC hike itself saw the 10Y ease back below 5% to ~4.95% at the close. SEPT 17-18: The 10Y eased a further ~5bp to ~4.94-4.96% on Sept 17 as oil retreated and stocks rallied, snapping an eight-session rising streak \u2014 only to reverse Sept 18 after Iran's Revolutionary Guard struck the Togo-flagged tanker Trend in the Strait of Hormuz and warned unauthorized vessels face 'destruction,' pushing the yield back toward 5% as traders raised bets on a further October Fed hike. National debt concerns (nearing $40T), stubborn above-target inflation, and the unresolved US-Iran Gulf conflict remain the structural floor under long-end yields.",
-    "trend": "up",
-    "lastUpdated": "2026-12-23",
-    "sourceUrl": "https://www.koreatimes.co.kr/world/20261222/us-stocks-tick-higher-as-wall-street-heads-for-4th-straight-gain"
+    "delta": "+0.01 pp since Dec 23, +0.13 pp in 30 days, -0.13 pp in 90 days",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "us-consumer-confidence",
-    "label": "US Consumer Confidence (CB Index)",
-    "value": "93.1 (May 2026)",
+    "label": "US Consumer Confidence (Conference Board)",
+    "value": "92.2",
     "color": "red",
-    "source": "Conference Board, May 2026 (released May 26, 2026)",
+    "source": "Conference Board (Dec 22, 2026)",
     "contested": false,
-    "delta": "+0.3 from Apr 2026 revised (beat 91.9 forecast; first monthly decline vs revised level)",
-    "deltaNote": "May 2026: CB 93.1 (beat ~91.9 forecast; released May 26) \u2014 Present Situation Index 121.2 (down 3.2 pts); Expectations Index 74.4 (16th consecutive month below 80 recession-warning threshold). Two-thirds of consumers cutting spending due to inflation (highest proportion outside official recession). Michigan Final May 44.8 (all-time record low in 70+ year survey history).",
-    "trend": "up",
-    "lastUpdated": "2026-05-26T15:00:00Z"
+    "trend": "down",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://stockanalysis.com/news/conference-board-consumer-confidence-december-2026/",
+    "deltaDetail": {
+      "value": -10.2,
+      "direction": "down",
+      "period": "since Nov 2026"
+    }
   },
   {
     "id": "michigan-consumer-sentiment",
-    "label": "Michigan Consumer Sentiment (August 2026 Final)",
-    "value": "51.7",
+    "label": "US Consumer Sentiment (University of Michigan)",
+    "value": "56.4",
     "color": "red",
-    "source": "University of Michigan, August 28 2026 (Final Release)",
+    "source": "University of Michigan, final December (Dec 18, 2026)",
     "contested": false,
-    "delta": "+0.7 vs preliminary (51.0); still -6.3% vs July final (55.2)",
-    "deltaNote": "AUG 2026 FINAL (released Aug 28): 51.7, revised up from the 51.0 preliminary but still down 6.3% from July's final 55.2 and roughly 11% below a year ago. Current Economic Conditions fell 5.3% to 51.9; Consumer Expectations fell 7.0% to 51.5. One-year inflation expectations eased to 4.0% (from 4.2% preliminary); long-run expectations held at 3.3% for a third straight month. Sentiment fell across all political groups, sharpest among Republicans, older consumers, and lower/middle-income households. Still well above May 2026's all-time record low of 44.8, but the reading \u2014 alongside July retail sales' steepest drop in over a year \u2014 underscores the crack in the 'resilient consumer' narrative that Warsh's same-day hawkish Jackson Hole keynote did nothing to ease.",
-    "trend": "down",
-    "lastUpdated": "2026-08-28T14:00:00Z"
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/",
+    "deltaDetail": {
+      "value": 4.9,
+      "direction": "up",
+      "period": "since Nov 2026"
+    }
   },
   {
     "id": "vix-fear-gauge",
-    "label": "S&P 500 / Market Risk Gauge",
-    "value": "S&P 500 at 7,630.34 (Sept 14 close)",
+    "label": "S&P 500 Index",
+    "value": "7,349.16",
     "color": "amber",
-    "source": "AP / Yahoo Finance / CNBC / TheStreet / Federal Reserve; July 23 \u2013 September 14, 2026",
+    "source": "Reuters (Zawya, Dec 21, 2026 close)",
     "contested": false,
-    "delta": "-42.46 vs Sept 11 close (7,672.80 \u2192 7,630.34), -0.55%, as the Oman Hormuz talks collapsed and oil/yields resumed their climb into FOMC week",
-    "deltaDetail": {
-      "value": -42.46,
-      "direction": "down",
-      "period": "since Sept 11"
-    },
-    "deltaNote": "SEPT 4-11 ARC: The Sept 4 jobs blowout left the S&P 500 at 7,718.60, within ~1% of its record high. From there, a synchronized rise in oil (Brent toward $105-107 by Sept 10, highest in ~4 months) and Treasury yields (10Y to a fresh ~4.97% cycle high) drove a four-session slide into Sept 10, when the S&P closed around 7,592 (Dow ~52,064, Nasdaq ~26,082), down roughly 0.6% each on the day. The Aug PPI (Sept 10, +5.4% YoY) compounded the pressure. Sept 11 reversed the slide sharply: the Aug CPI's headline (3.4% YoY, 0.4% MoM) matched consensus even though core ran hot, and \u2014 combined with oil pulling back from its Sept 10 high \u2014 stocks rallied hard: Dow +1.03% to 52,602.74, S&P 500 +1.07% to 7,672.80, Nasdaq +1.23% to 26,403.77. The net effect: CME Fed hike odds for Sept 15-16 surged to ~87%, yet equities read the week as resolving uncertainty rather than raising it, closing essentially flat for the week despite the intraweek volatility. SEPT 14 (MONDAY REOPEN): The Salalah talks meant to set up a temporary Hormuz shipping corridor were postponed at Saudi Arabia's request after a weekend of renewed Houthi attacks on Saudi territory and the seizure of Yemen's Red Sea port of Mokha. Oil jumped over 3% at the open and the 10-year Treasury yield touched an intraday high near 5.00%, its highest since October 2023. Tech shares faced additional pressure after Anthropic CEO Dario Amodei's weekend essay urging AI labs to slow model development reignited AI-safety jitters. Stocks closed only modestly lower \u2014 Dow 52,467.90 (-0.20%), S&P 500 7,630.34 (-0.35%), Nasdaq 26,251.76 (-0.31%) \u2014 with CME hike odds for Wednesday's FOMC decision holding near 83-87%.",
-    "trend": "down",
-    "lastUpdated": "2026-09-14T19:15:00Z"
-  },
-  {
-    "id": "us-effective-tariff-rate",
-    "label": "US Avg Effective Tariff Rate",
-    "value": "Canada's $27.6B retaliatory tariffs (15-50%) in effect since Sept 8",
-    "color": "red",
-    "source": "USTR / Canada Department of Finance / CNBC / Global Trade Alert; July 24 - September 8, 2026",
-    "contested": true,
-    "contestNote": "Canada's counter-tariffs on roughly $27.6B of US goods took effect at 12:01am Sept 8, tiered at 15%/25%/50% by product (steel, aluminum, furniture, clothing at 50%; dairy, seafood, appliances at 25%; other industrial goods at 15%), largely matching the corresponding US Section 338 rate. This confirms the Aug 25 announcement is now live, not just threatened. The Section 338 tariffs themselves (50% on ~$20B of Canadian autos, alcohol, and dairy) have been in force since Aug 22, after US-Canada trade talks collapsed. Trump's Aug 24 threat of additional 50% tariffs on Canadian autos, auto parts, and steel from Jan 1, 2027 remains outstanding. Separately, the Section 122/Section 301 transition (60 economies, 10-12.5%) that resolved July 24 remains in force; USMCA-qualifying goods stay exempt from Section 301.",
-    "delta": "Announced tariffs (Aug 25) became operative Sept 8 \u2014 status moved from threat to enforced two-way trade barrier",
-    "deltaNote": "SEPT 8: Canada's retaliatory tariffs took effect exactly as announced Aug 25, with no last-minute deal reached. Goods already in transit on Sept 8 are exempt.",
+    "delta": "+0.66% on Dec 21, fourth gain in a row",
     "trend": "up",
-    "lastUpdated": "2026-09-08T04:00:00Z",
-    "sourceUrl": "https://www.cnbc.com/2026/09/08/canada-retaliatory-tariffs.html"
+    "lastUpdated": "2026-12-22",
+    "sourceUrl": "https://www.zawya.com/en/capital-markets/wall-st-closes-higher-for-fourth-straight-day-as-alphabet-meta-climb-3086509"
   },
   {
     "id": "china-gdp-2025",
-    "label": "China GDP Q2 2026 (actual); August Trade Data Mixed (Sept 8)",
-    "value": "4.3% (Q2 2026)",
+    "label": "China GDP Growth (Q3 2026, Year on Year)",
+    "value": "+4.5%",
     "color": "red",
-    "source": "China NBS (Jul 14 / Aug 17 / Sept 8, 2026) / IMF WEO Jul 2026 / Reuters / CNBC",
+    "source": "National Bureau of Statistics of China (Oct 21, 2026)",
     "contested": true,
-    "contestNote": "Q2 2026 missed forecast (4.3% vs 4.5% expected), down from 5.0% in Q1 \u2014 slowest pace in roughly 3.5 years. July activity data (Aug 17) extended the slowdown: industrial output +4.5% YoY (missed forecast); retail sales +0.6% (missed forecast); Jan-Jul fixed-asset investment -6.7%. August trade data (Sept 8) is a mixed signal for the recovery debate: exports jumped 25% YoY to $401.44B (autos +43%, semiconductors +129.8%) on AI-driven global demand, pushing the trade surplus to a record $119.09B, but imports rose only 28.2% YoY versus a ~30% forecast \u2014 evidence domestic demand remains soft even as exports do the heavy lifting. Beijing's late-July Politburo pledge of 'targeted stimulus' has yet to translate into major new measures.",
-    "delta": "-0.7pp vs Q1 2026 GDP; August trade surplus widened to a record $119.09B (from $112.5B in July) on export strength, but import growth missed forecast",
-    "deltaNote": "Q1 2026: 5.0% (front-loaded exports). Q2 2026: 4.3% \u2014 Iran war demand destruction and property-sector drag materializing as expected. July's across-the-board activity miss (Aug 17) reinforced the structural-slowdown case. Sept 8 trade data shows exports remain the primary growth engine (redirected increasingly to Southeast Asia, Latin America, and Africa to offset US tariffs) while the import miss confirms household demand has not recovered, keeping pressure on Beijing for stronger H2 fiscal support.",
-    "trend": "down",
-    "lastUpdated": "2026-09-08T03:00:00Z"
-  },
-  {
-    "id": "global-policy-uncertainty",
-    "label": "Global Policy Uncertainty / Recession Risk",
-    "value": "Oman-hosted Hormuz talks collapsed (Sept 14); oil above $108",
-    "color": "red",
-    "source": "Federal Reserve / BLS / CME FedWatch / China NBS / Canada Dept. of Finance / UKMTO / Oman MOFA / Al Jazeera; July 17 \u2013 September 14, 2026",
-    "contested": false,
-    "delta": "SEPT 14 ARC: The Salalah meeting meant to set up a temporary Hormuz shipping corridor was postponed at Saudi Arabia's request after fresh Houthi attacks and the seizure of Yemen's Red Sea port of Mokha; oil jumped over 3% and the 10Y touched ~5.00% intraday, its highest since October 2023, two days before the Sept 15-16 FOMC, where hike odds remain ~83-87%.",
-    "deltaNote": "SEPT 13 RECESSION RISK SNAPSHOT: The week's three risk channels (trade, inflation/Fed, oil/yields \u2014 see Sept 11 snapshot) carried into the weekend largely unresolved. DIPLOMACY VS. VIOLENCE: The BRICS summit in New Delhi produced the highest-level UAE-Iran contact since Abu Dhabi's August trade suspension (Sept 12), plus a bloc-wide declaration calling for protected energy flows through Hormuz, and Iran signaled a shared shipping-route deal with Oman was near signing \u2014 the most concrete de-escalation signal in weeks. That was undercut within a day: an unclaimed strike killed one crew member on a vessel near Qeshm/Hengam Island (Sept 13), with strait shipping now running roughly 90% below its pre-conflict baseline. OIL: WTI had pulled back to $100.05 (-2.4%) and Brent to ~$104.60 on Sept 11 as the VIX plunged 11.2% to 15.84, but the Sept 13 attack reopens the case for a fresh leg higher when futures resume Monday, just as the Fed enters its blackout-adjacent final stretch before Sept 15-16. NET: with cash equities and Treasuries closed over the weekend, the dominant channel into the FOMC decision is now the Gulf itself rather than incremental US data \u2014 recession-risk estimates stay elevated on the same 'no landing' logic (above-trend growth signals plus above-target, oil-driven inflation) flagged since June. SEPT 14 (MONDAY REOPEN): Futures markets confirmed the weekend's tilt toward renewed disruption rather than de-escalation. Houthi forces seized Yemen's Red Sea port of Mokha and struck Saudi territory again over the weekend, prompting Saudi Arabia to request the postponement of Monday's Salalah meeting (Iran, Iraq, GCC states minus Bahrain) that was meant to establish a temporary Hormuz shipping corridor \u2014 Oman's foreign minister Badr Albusaidi framed the delay as being 'in the interests of consensus.' Brent rose to $108.23 (+3.46%) and WTI to $103.20 (+3.15%) at the open; the 10-year Treasury yield touched an intraday high near 5.00%, its highest since October 2023, before easing. Equities closed only modestly lower (S&P 500 -0.35%), with tech shares under additional pressure from a weekend essay by Anthropic CEO Dario Amodei urging AI labs to slow model development. CME hike odds for the Sept 15-16 FOMC held near 83-87% \u2014 the oil/diplomacy channel and the rate-decision channel are now converging on the same 48-hour window.",
-    "trend": "down",
-    "lastUpdated": "2026-09-14T19:15:00Z"
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html",
+    "deltaDetail": {
+      "value": 0.2,
+      "direction": "up",
+      "period": "vs Q2 2026"
+    }
   },
   {
     "id": "boj-policy-rate",
@@ -203,7 +186,11 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-12-18"},
+    "deltaDetail": {
+      "value": 0.25,
+      "direction": "up",
+      "period": "since Dec 21, 2026"
+    },
     "sourceUrl": "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
   }
 ]

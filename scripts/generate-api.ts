@@ -32,6 +32,8 @@ import {
 import { computeActivity, countKpiDeltas, type ActivityIndex } from '../src/lib/activity-index.js';
 import { withCheckedDay } from '../src/lib/figure-date.js';
 import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
+import { kpisInOrder } from '../src/lib/figures.js';
+import { topicOpen } from '../src/lib/page-frame.js';
 import type { KpiItem, Meta, TimelineEvent } from '../src/lib/schemas.js';
 import { apiDisclaimer } from '../src/lib/ai-disclosure.js';
 import { apiEvents, breakingItem, eventPages, pausedOf, type BreakingItem } from '../src/lib/public-api.js';
@@ -240,7 +242,7 @@ async function generate(): Promise<void> {
     );
     const storedKpis = safeReadJSON(join(dataDir, 'kpis.json'));
     const kpis = Array.isArray(storedKpis)
-      ? withCheckedDay(deriveKpis(storedKpis as KpiItem[], config, buildNow), buildNow.toISOString().slice(0, 10))
+      ? withCheckedDay(kpisInOrder(deriveKpis(storedKpis as KpiItem[], config, buildNow), buildNow, topicOpen(config, buildNow.toISOString().slice(0, 10))), buildNow.toISOString().slice(0, 10))
         // Said, not left out: a figure without a page is one nobody can check from here.
         .map((k) => ({ ...k, sourceUrl: k.sourceUrl ?? null }))
       : storedKpis;

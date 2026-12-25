@@ -1,7 +1,8 @@
 /**
- * /search/ and /es/search/ (ON-12 follow-up): Pagefind loads the index of
- * the page's `<html lang>`, so the Spanish page is what makes the Spanish
- * index and its localised filters reachable.
+ * The search in the four languages: Pagefind loads the index of the page's
+ * `<html lang>`, so the page in a language is what makes its index and its
+ * filters reachable. The French and Portuguese ones were built for months with
+ * no page that asked them.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
@@ -9,6 +10,8 @@ import { loadRenderers } from 'astro:container';
 import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import Search from '../../src/pages/search.astro';
 import SearchEs from '../../src/pages/es/search.astro';
+import SearchFr from '../../src/pages/fr/search.astro';
+import SearchPt from '../../src/pages/pt/search.astro';
 import { canonicals } from '../helpers/html-head';
 
 const SITE = 'https://watchboard.dev';
@@ -21,32 +24,30 @@ beforeAll(async () => {
 });
 
 describe('search pages', () => {
-  it('English: lang en, English index, entity index link', async () => {
-    const html = await render(Search, '/search/');
-    expect(html).toMatch(/<html[^>]*lang="en"/);
-    expect(canonicals(html)).toEqual([`${SITE}/search/`]);
-    expect(html).toContain('Search All Trackers');
-    expect(html).toContain('href="/entity/"');
-    expect(html).toContain('pagefind-ui.js');
-    // The SearchAction every page declares (/search/?q=) runs the query and
-    // the URL keeps it for Back (audit round 3, SEO #9).
-    expect(html).toContain("new URLSearchParams(window.location.search).get('q')");
-    expect(html).toContain('ui.triggerSearch(q)');
-    expect(html).toMatch(/url\.searchParams\.set\('q', input\.value\)/);
+  it.each([
+    ['en', Search, '/search/', 'Search', 'Event type', '/entity/'],
+    ['es', SearchEs, '/es/search/', 'Buscar', 'Tipo de evento', '/es/entity/'],
+    ['fr', SearchFr, '/fr/search/', 'Rechercher', 'Type d’événement', '/entity/'],
+    ['pt', SearchPt, '/pt/search/', 'Buscar', 'Tipo de evento', '/entity/'],
+  ])('%s: its language, its address, its words and its filters', async (lang, page, path, title, filter, entities) => {
+    const html = await render(page, path);
+    expect(html).toMatch(new RegExp(`<html[^>]*lang="${lang}"`));
+    expect(canonicals(html)).toEqual([`${SITE}${path}`]);
+    expect(html).toContain(`<title>${title} | Watchboard</title>`);
+    expect(html).toContain(`data-filter="${filter}"`);
+    expect(html).toContain(`href="${entities}"`);
+    // The menu's own Search is this page, in the reader's language.
+    expect(html).toMatch(new RegExp(`href="${path}"[^>]*aria-current="page"`));
+    expect(html.includes('data-search-english')).toBe(lang !== 'en');
   });
 
-  it('Spanish: lang es (Pagefind loads the Spanish index), Spanish text and links', async () => {
+  it('says how many it found where a screen reader hears it, and folds the filters away until there are some', async () => {
     const html = await render(SearchEs, '/es/search/');
-    expect(html).toMatch(/<html[^>]*lang="es"/);
-    expect(canonicals(html)).toEqual([`${SITE}/es/search/`]);
-    expect(html).toContain('Buscar en todos los trackers');
-    expect(html).toContain('<title>Buscar — Watchboard</title>');
-    expect(html).toContain('href="/es/entity/"');
-    expect(html).toMatch(/class="sh-brand" href="\/es\/"/);
-    expect(html).toContain('pagefind-ui.js');
-    // The meta description was the site's English default (audit 2026-12-19).
-    const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
-    expect(desc).toMatch(/^Busca en los eventos/);
-    expect(desc).not.toContain('Verifiable context');
+    expect(html).toMatch(/role="status"[^>]*data-search-count/);
+    expect(html).toMatch(/<details[^>]*data-search-filters[^>]*hidden/);
+  });
+
+  it('no name of a topic is written into the page: they come from /api/', async () => {
+    expect((await render(Search, '/search/')).length).toBeLessThan(60_000);
   });
 });

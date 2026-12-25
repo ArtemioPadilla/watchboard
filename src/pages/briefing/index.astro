@@ -1,12 +1,10 @@
 ---
-/**
- * Briefing calendar/index — lists all available daily briefings (last 90 days).
- * URL: /briefing/
- */
+/** /briefing/ — every day there is a page of, by year and month. */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
+import { briefingArchive } from '../../lib/briefing';
 import { jsonLd } from '../../lib/json-ld';
 
 const base = import.meta.env.BASE_URL;
@@ -14,318 +12,69 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 const pageUrl = `${siteUrl}${basePath}briefing/`;
 
-// Build per-date summary: event count + tracker count + date string
-interface BriefingEntry {
-  date: string;        // "YYYY-MM-DD"
-  eventCount: number;
-  trackerCount: number;
+// Read as [date].astro reads them: a day here is a day with a page.
+const days = new Map<string, number>();
+for (const config of loadAllTrackers().filter((t) => t.status !== 'draft')) {
+  let data;
+  try { data = loadTrackerData(config.slug, config.eraLabel); } catch { continue; }
+  for (const ev of flattenTimelineEvents(data.timeline)) days.set(ev.resolvedDate, (days.get(ev.resolvedDate) ?? 0) + 1);
 }
+const groups = briefingArchive(days);
+const total = days.size.toLocaleString('en-US');
+const description = `Every event Watchboard has on file, day by day: ${total} days, by year and month, each event with its sources.`;
 
-function buildBriefingIndex(): BriefingEntry[] {
-  const trackers = loadAllTrackers().filter(t => t.status !== 'draft');
-  const dayMap = new Map<string, { events: number; trackers: Set<string> }>();
-
-  for (const config of trackers) {
-    let data;
-    try {
-      data = loadTrackerData(config.slug, config.eraLabel);
-    } catch {
-      continue;
-    }
-    const flatEvents = flattenTimelineEvents(data.timeline);
-    for (const ev of flatEvents) {
-      const entry = dayMap.get(ev.resolvedDate) ?? { events: 0, trackers: new Set() };
-      entry.events += 1;
-      entry.trackers.add(config.slug);
-      dayMap.set(ev.resolvedDate, entry);
-    }
-  }
-
-  // Sort newest-first, cap at 90 entries
-  return Array.from(dayMap.entries())
-    .sort(([a], [b]) => b.localeCompare(a))
-    .slice(0, 90)
-    .map(([date, info]) => ({
-      date,
-      eventCount: info.events,
-      trackerCount: info.trackers.size,
-    }));
-}
-
-const briefings = buildBriefingIndex();
-const totalDates = briefings.length;
-
-function formatDateDisplay(dateStr: string): string {
-  const [year, month, day] = dateStr.split('-').map(Number);
-  const d = new Date(year, month - 1, day);
-  return d.toLocaleDateString('en-US', {
-    weekday: 'short',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-}
-
-// JSON-LD breadcrumb
 const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Watchboard", "item": `${siteUrl}${basePath}` },
-    { "@type": "ListItem", "position": 2, "name": "Briefings", "item": pageUrl },
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Watchboard', item: `${siteUrl}${basePath}` },
+    { '@type': 'ListItem', position: 2, name: 'Day by day', item: pageUrl },
   ],
 };
-
-const collectionPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Daily Briefings — Watchboard",
-  "description": `Cross-tracker daily intelligence summaries. ${totalDates} briefings available.`,
-  "url": pageUrl,
-};
+const collectionPageSchema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Day by day — Watchboard', description, url: pageUrl };
 ---
-<BaseLayout
-  title="Daily Briefings | Watchboard"
-  description={`Cross-tracker daily intelligence summaries from Watchboard. ${totalDates} briefings available — each date aggregates events across all active trackers.`}
->
+<BaseLayout title="Day by day" description={description}>
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
     <script is:inline type="application/ld+json" set:html={jsonLd(collectionPageSchema)} />
-    <link rel="canonical" href={pageUrl} />
   </Fragment>
 
-  <main id="main-content">
-    <div class="briefing-index">
-
-
-      <!-- Header -->
-      <header class="index-header">
-        <div class="index-label" data-i18n data-es="Archivo" data-fr="Archives" data-pt="Arquivo">Archive</div>
-        <h1 class="index-title" data-i18n data-es="Informes diarios" data-fr="Briefings quotidiens" data-pt="Briefings diários">Daily briefings</h1>
-        <p class="index-desc" data-i18n data-es="Resúmenes cruzados de trackers agregados cada día en todos los trackers activos de Watchboard. Cada informe enlaza a permalinks de eventos individuales con atribución completa de fuentes." data-fr="Résumés inter-trackers agrégés chaque jour sur tous les trackers actifs de Watchboard. Chaque briefing renvoie aux permaliens des événements individuels avec attribution complète des sources." data-pt="Resumos cruzados de rastreadores agregados diariamente em todos os rastreadores ativos do Watchboard. Cada briefing liga a permalinks de eventos individuais com atribuição completa de fontes.">
-          Cross-tracker summaries aggregated each day across all active Watchboard trackers.
-          Each briefing links to individual event permalinks with full source attribution.
-        </p>
-        <p class="index-count">
-          <span class="count-num">{totalDates}</span> <span data-i18n data-es="informes disponibles" data-fr="briefings disponibles" data-pt="briefings disponíveis">briefings available</span>
-        </p>
-      </header>
-
-      <!-- Briefing list -->
-      {briefings.length === 0 ? (
-        <div class="empty-state">
-          <p data-i18n data-es="Aún no hay informes disponibles. Los eventos aparecerán aquí una vez que los trackers tengan eventos con fecha a nivel de día." data-fr="Aucun briefing disponible pour le moment. Les événements apparaîtront ici une fois que les trackers auront des événements datés au jour." data-pt="Nenhum briefing disponível ainda. Os eventos aparecerão aqui assim que os rastreadores tiverem eventos datados por dia.">No briefings available yet. Events will appear here once trackers have day-level dated events.</p>
-        </div>
-      ) : (
-        <ol class="briefing-list" reversed>
-          {briefings.map((entry) => (
-            <li class="briefing-entry">
-              <a href={`${basePath}briefing/${entry.date}/`} class="entry-link">
-                <div class="entry-left">
-                  <span class="entry-date-iso">{entry.date}</span>
-                  <span class="entry-date-human">{formatDateDisplay(entry.date)}</span>
-                </div>
-                <div class="entry-right">
-                  <span class="entry-stat">
-                    <span class="stat-val">{entry.eventCount}</span>
-                    <span class="stat-lbl" data-i18n data-es={entry.eventCount !== 1 ? 'eventos' : 'evento'} data-fr={entry.eventCount !== 1 ? 'événements' : 'événement'} data-pt={entry.eventCount !== 1 ? 'eventos' : 'evento'}>event{entry.eventCount !== 1 ? 's' : ''}</span>
-                  </span>
-                  <span class="entry-sep">&middot;</span>
-                  <span class="entry-stat">
-                    <span class="stat-val">{entry.trackerCount}</span>
-                    <span class="stat-lbl" data-i18n data-es={entry.trackerCount !== 1 ? 'trackers' : 'tracker'} data-fr={entry.trackerCount !== 1 ? 'trackers' : 'tracker'} data-pt={entry.trackerCount !== 1 ? 'rastreadores' : 'rastreador'}>tracker{entry.trackerCount !== 1 ? 's' : ''}</span>
-                  </span>
-                  <span class="entry-arrow">&rarr;</span>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      <!-- Footer -->
-      <footer class="index-footer">
-        <a href={`${basePath}`} class="footer-link" data-i18n data-es="← Volver a Watchboard" data-fr="← Retour à Watchboard" data-pt="← Voltar ao Watchboard">&larr; Back to Watchboard</a>
-        <a href={`${basePath}rss.xml`} class="footer-link" data-i18n data-es="Fuente RSS" data-fr="Flux RSS" data-pt="Feed RSS">RSS Feed</a>
-      </footer>
-
-    </div>
+  <main id="main-content" class="briefing-index">
+    <h1>Day by day</h1>
+    <p class="bi-lede">
+      Every event on file, by the day it happened: {total} days. The day in five stories is <a href={`${basePath}today/`}>today's edition</a>, and its <a href={`${basePath}today/archive/`}>past editions</a>.
+    </p>
+    {groups.map((g, i) => (
+      <details open={i === 0}>
+        <summary><h2>{g.label}</h2> <span class="wb-count">{g.days} {g.days === 1 ? 'day' : 'days'}</span></summary>
+        {g.rows.map((r) => (
+          <section>
+            <h3>{r.label}</h3>
+            <ul>{r.days.map((d) => <li><a href={`${basePath}briefing/${d.date}/`} title={`${d.events} ${d.events === 1 ? 'event' : 'events'}`}>{d.text}</a></li>)}</ul>
+          </section>
+        ))}
+      </details>
+    ))}
   </main>
 </BaseLayout>
 
 <style>
-  .briefing-index {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
-  }
-
-  /* ── Header ── */
-  .index-header {
-    margin-bottom: 2rem;
-  }
-  .index-label { margin-bottom: 0.4rem; font-size: var(--size-note); color: var(--text-secondary); }
-  .index-title {
-    font-family: var(--font-title);
-    font-size: clamp(1.6rem, 5vw, 2.2rem);
-    font-weight: 700;
-    color: var(--text-primary);
-    line-height: 1.1;
-    margin-bottom: 0.75rem;
-  }
-  .index-desc {
-    font-family: var(--font-text);
-    font-size: 1rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-    max-width: 540px;
-    margin-bottom: 0.5rem;
-  }
-  .index-count {
-    font-family: var(--font-text);
-    font-size: 0.875rem;
-    color: var(--text-muted);
-  }
-  .count-num {
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  /* ── Briefing list ── */
-  .briefing-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .briefing-entry {
-    border-bottom: 1px solid var(--border);
-  }
-  .briefing-entry:last-child {
-    border-bottom: none;
-  }
-  .entry-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem 1.1rem;
-    text-decoration: none;
-    color: var(--text-secondary);
-    transition: background 0.12s, color 0.12s;
-  }
-  .entry-link:hover {
-    background: var(--bg-card-hover);
-    color: var(--text-primary);
-  }
-  .entry-left {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    flex: 1;
-    min-width: 0;
-  }
-  .entry-date-iso {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-  .entry-date-human {
-    font-family: var(--font-text);
-    font-size: 1rem;
-    color: var(--text-primary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .entry-link:hover .entry-date-human {
-    color: var(--text-primary);
-  }
-  .entry-right {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-  }
-  .entry-stat {
-    display: flex;
-    align-items: baseline;
-    gap: 0.25rem;
-  }
-  .stat-val {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-  .stat-lbl {
-    font-family: var(--font-text);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-  .entry-sep {
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-  }
-  .entry-arrow {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-left: 0.25rem;
-    transition: transform 0.12s;
-  }
-  .entry-link:hover .entry-arrow {
-    transform: translateX(3px);
-    color: var(--accent-blue);
-  }
-
-  /* ── Empty state ── */
-  .empty-state {
-    padding: 2rem;
-    text-align: center;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg-card);
-  }
-  .empty-state p {
-    font-family: var(--font-text);
-    font-size: 1rem;
-    color: var(--text-muted);
-  }
-
-  /* ── Footer ── */
-  .index-footer {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-  }
-  .footer-link {
-    font-family: var(--font-text);
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    border: 1px solid var(--border);
-    padding: 0.4rem 0.8rem;
-    border-radius: var(--radius-panel);
-    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
-  }
-  .footer-link:hover {
-    color: var(--text-primary);
-    border-color: var(--border-light);
-    background: var(--bg-card);
-  }
-
-  /* ── Responsive ── */
-  @media (max-width: 640px) {
-    .briefing-index { padding: 1.25rem 1rem 3rem; }
-    .index-title { font-size: 1.5rem; }
-    .entry-link { padding: 0.65rem 0.85rem; flex-wrap: wrap; gap: 0.4rem; }
-    .entry-right { flex-wrap: wrap; gap: 0.35rem; }
-    .entry-arrow { display: none; }
+  .briefing-index { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; font-family: var(--font-text); color: var(--text-primary); }
+  .briefing-index h1 { margin: 0; font-family: var(--font-title); font-size: clamp(2.1rem, 7vw, 2.8rem); line-height: 1.05; }
+  .bi-lede { margin: 12px 0 24px; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
+  .bi-lede a { color: var(--accent-blue); text-underline-offset: 3px; }
+  details { border-top: 1px solid var(--border); }
+  summary { display: flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 10px 0; cursor: pointer; }
+  summary::before { content: '▸'; width: 0.8em; color: var(--text-secondary); }
+  details[open] > summary::before { rotate: 90deg; }
+  summary h2 { margin: 0; font-family: var(--font-title); font-size: 1.4rem; line-height: 1.1; }
+  section { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 4px 12px; padding: 6px 0 12px; }
+  h3 { margin: 0; padding-top: 7px; font-size: 1rem; font-weight: 500; color: var(--text-secondary); }
+  ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  ul a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 8px; border-radius: var(--radius-pill); color: var(--text-primary); text-decoration: none; font-variant-numeric: tabular-nums; }
+  ul a:hover { background: var(--fill-hover); text-decoration: underline; }
+  @media (max-width: 480px) {
+    .briefing-index { padding: 26px 16px 60px; }
+    section { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

@@ -32,7 +32,8 @@
     "source": "Badan Informasi Geospasial (BIG) 2023",
     "contested": false,
     "contestNote": "Indonesia has officially registered 17,504 named islands; earlier counts cited 17,000 or 13,000+ depending on methodology",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "years_dutch_colonialism",
@@ -42,7 +43,8 @@
     "source": "VOC establishment 1602 to Indonesian sovereignty December 27, 1949",
     "contested": true,
     "contestNote": "Some historians argue effective Dutch rule began later (1619 Batavia, 1830 Java) and that full territorial control was only achieved in the early 20th century",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "killings_1965",
@@ -63,7 +65,8 @@
     "source": "BPS Statistics Indonesia, Population Census 2020",
     "contested": false,
     "deltaNote": "Largest: Javanese 40.2%, Sundanese 15.5%, Malay 3.7%, Batak 3.6%",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "democracy_index",
@@ -80,13 +83,20 @@
   {
     "id": "flores_quake_2026_deaths",
     "label": "2026 Flores Earthquake Deaths",
-    "value": "53+",
+    "value": "142",
     "color": "red",
-    "source": "BNPB (National Disaster Mitigation Agency); Al Jazeera, Aug 2026",
+    "source": "BNPB",
     "contested": true,
-    "contestNote": "Initial reports on August 15-16 cited 20-51 dead; the toll rose to 53+ as rescue teams reached landslide-blocked areas near the epicenter, with some later tallies citing higher figures.",
-    "lastUpdated": "2026-09-09",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/8/16/indonesias-magnitude-7-7-quake-kills-at-least-51-displaces-thousands"
+    "contestNote": "Toll held flat at 127 for four days (3-6 Sep), jumped to 135 on 7 September (48 direct, 87 indirect), rose to 136 on 10 September (48 direct, 88 indirect), then jumped again to 142 on 15 September (48 direct, 94 indirect) — a 6-person rise in the indirect count in five days — per acting BNPB Data Center head Berton SP Panjaitan. On 17 September BNPB and the Ministry of Health clarified that the 94 indirect deaths mostly involved elderly evacuees dying of pre-existing chronic-disease complications (stroke, diabetes) in shelters rather than trauma or shock — the first substantive explanation offered, though still without published case-by-case documentation. The figure also remains unreconciled with BPBD NTT's own Inatana app count of 120 deaths as of the same 15 September date.",
+    "lastUpdated": "2026-09-17T00:00:00Z",
+    "delta": "+6 since 10 Sep (136→142, 15 Sep)",
+    "deltaDetail": {
+      "value": 6,
+      "direction": "up",
+      "period": "since 10 Sep"
+    },
+    "trend": "up",
+    "static": true
   },
   {
     "id": "independence_year",
@@ -96,6 +106,7 @@
     "source": "Proklamasi Kemerdekaan, August 17, 1945",
     "contested": false,
     "deltaNote": "Dutch formally recognized sovereignty December 27, 1949",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   }
 ]

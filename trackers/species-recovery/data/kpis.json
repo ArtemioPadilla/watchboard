@@ -1,44 +1,47 @@
 [
   {
     "id": "bald-eagle-nesting-pairs",
-    "label": "Bald Eagle Nesting Pairs (USA)",
+    "label": "Bald Eagle Nesting Pairs, USA (2021 Survey)",
     "value": "71,467",
     "color": "green",
     "source": "USFWS Bald Eagle Survey 2021",
     "contested": false,
-    "delta": "+17,000%",
+    "delta": "+17,038%",
     "deltaNote": "From 417 pairs in 1963 at species low",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "iberian-lynx-population",
-    "label": "Iberian Lynx Total Population",
+    "label": "Iberian Lynx Population (2025 Census)",
     "value": "2,663",
     "color": "green",
     "source": "Spanish Ministry for Ecological Transition / Fundación Biodiversidad — 2025 census, Jun 2026",
     "contested": false,
-    "delta": "+2,633%",
+    "delta": "+2,733%",
     "deltaNote": "From 94 individuals in 2002 (world's most endangered cat); +10.9% year-over-year from 2024 to 2025, +95% over four years",
     "trend": "up",
     "lastUpdated": "2026-06-05",
-    "sourceUrl": "https://fundacion-biodiversidad.es/en/notas_de_prensa_mite/the-iberian-lynx-population-reached-2663-specimens-in-2025/"
+    "sourceUrl": "https://fundacion-biodiversidad.es/en/notas_de_prensa_mite/the-iberian-lynx-population-reached-2663-specimens-in-2025/",
+    "static": true
   },
   {
     "id": "california-condor-total",
-    "label": "California Condor Total Population",
+    "label": "California Condor Population (Mar 2026 Count)",
     "value": "607+",
     "color": "amber",
     "source": "USFWS / Yurok Tribe Condor Restoration Program — updated count Mar 2026",
     "contested": false,
-    "delta": "+2,152%",
+    "delta": "+2,148%",
     "deltaNote": "From 27 captive birds in 1987; first nest on Yurok tribal land in 100+ years confirmed early 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-02"
+    "lastUpdated": "2026-04-02",
+    "static": true
   },
   {
     "id": "giant-panda-wild-population",
-    "label": "Giant Panda Wild Population",
+    "label": "Wild Giant Pandas (2025 Count)",
     "value": "~1,900",
     "color": "green",
     "source": "China National Forestry and Grassland Administration — 2025 count",
@@ -46,7 +49,8 @@
     "delta": "+19%",
     "deltaNote": "From ~1,596 in 2004 national survey; IUCN upgraded status from 'Endangered' to 'Vulnerable' in Sep 2025",
     "trend": "up",
-    "lastUpdated": "2026-06-05"
+    "lastUpdated": "2026-06-05",
+    "static": true
   },
   {
     "id": "numbat-population-australia",
@@ -63,7 +67,7 @@
   },
   {
     "id": "gray-wolf-lower-48",
-    "label": "Gray Wolf Population (Lower 48 USA)",
+    "label": "Gray Wolves in the Lower 48 States (2023)",
     "value": "~7,000",
     "color": "amber",
     "source": "USFWS / state agency estimates 2023",
@@ -72,23 +76,25 @@
     "delta": "+600%",
     "deltaNote": "From ~1,000 wolves in the mid-1990s before Yellowstone reintroduction",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "mountain-gorilla-population",
-    "label": "Mountain Gorilla Total Population",
+    "label": "Mountain Gorilla Population (2026 Census)",
     "value": "1,063+",
     "color": "green",
     "source": "Uganda Wildlife Authority / IUCN — Bwindi + Virunga census May 2026",
     "contested": false,
-    "delta": "+72%",
-    "deltaNote": "From 620 individuals in 1989; growing at ~3.7% per year — up from 1,004 in 2018 census",
+    "delta": "+71%",
+    "deltaNote": "From 620 individuals in 1989; 1,004 in the 2018 census, about 0.7% a year since then",
     "trend": "up",
-    "lastUpdated": "2026-05-10"
+    "lastUpdated": "2026-05-10",
+    "static": true
   },
   {
     "id": "india-wild-tiger-count",
-    "label": "Wild Tigers in India",
+    "label": "Wild Tigers in India (2022 Census)",
     "value": "3,167",
     "color": "green",
     "source": "National Tiger Conservation Authority, India — All India Tiger Estimation 2022",
@@ -96,11 +102,12 @@
     "delta": "+126%",
     "deltaNote": "From ~1,400 in 2006; now >75% of world's wild tigers",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "species-recovered-esa-usa",
-    "label": "Species Delisted Due to Recovery (US ESA)",
+    "label": "US Species Delisted After Recovering (to 2024)",
     "value": "64",
     "color": "green",
     "source": "USFWS ESA Species Report 2024",
@@ -109,6 +116,7 @@
     "delta": "+64",
     "deltaNote": "Since ESA enacted December 28, 1973",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   }
 ]

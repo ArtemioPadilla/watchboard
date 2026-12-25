@@ -7,27 +7,30 @@
  * eras first, then the daily partitions, a year-less `year` completed from
  * the file name), so every event link points at a page the build creates.
  *
- * Current roles (dated statements, plan phase 6): the offices
- * statements-node.ts `currentRolesById` finds in force for a person (head of
- * state or government, with the statement's first source). An entity with
- * none, or any error reading the statements, shows nothing.
+ * Offices (dated statements, plan phase 6): the ones a person holds today,
+ * from statements-node.ts `officesHeld`, with their source. Titles and links
+ * are Spanish where the translation exists (event-link.ts, plan 8.4), as on
+ * the entity pages.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { resolveEventDate } from '../timeline-utils';
-import { currentRolesById } from './statements-node';
-import { TRACKER_NAMES_ES } from '../tracker-names-es';
+import { urlKey } from '../coverage/cluster';
+import { eventTitle, hasSpanishPage } from '../event-link';
+import { topicName } from '../local-text';
+import { officesHeld } from './statements-node';
 import type { ArcEvent } from './arcs';
 import { EVENT_TYPES, resolveTypeId } from './event-types';
 import {
   buildExplorer,
+  EVENTS_PER_FILE,
   explorerArcs,
   explorerStarters,
   type Starter,
   toExplorerArcs,
-  type CurrentRole,
   type ExplorerEventInput,
   type ExplorerOutput,
+  type OfficeLine,
 } from './explorer';
 import type { Graph, GraphInput } from './graph';
 import { getEntityPages, partitionYear } from './entity-pages-node';
@@ -54,7 +57,7 @@ type RawEvent = {
   type?: unknown;
   status?: unknown;
   happening?: unknown;
-  sources?: Array<{ tier?: unknown }>;
+  sources?: Array<{ tier?: unknown; url?: unknown }>;
 };
 
 function bestTier(sources: RawEvent['sources']): number | null {
@@ -65,6 +68,18 @@ function bestTier(sources: RawEvent['sources']): number | null {
   }
   return best;
 }
+
+/** The articles an event cites; a home page or a section front is not one. */
+function articles(sources: RawEvent['sources']): string[] {
+  const keys = (Array.isArray(sources) ? sources : []).map((s) => (typeof s?.url === 'string' ? urlKey(s.url) : null));
+  return [...new Set(keys.filter((k): k is string => !!k && k.length - k.indexOf('/') > 20 && k.includes('/')))];
+}
+
+/** A title in Spanish, when it is translated. */
+const inSpanish = (title: string): string | undefined => {
+  const t = eventTitle(title, 'es');
+  return t.lang ? undefined : t.text;
+};
 
 /**
  * One tracker's events, keyed by id; the first occurrence of an id wins.
@@ -80,11 +95,17 @@ export function readExplorerEvents(trackerDir: string, slug: string, membership:
     if (typeof ev?.id !== 'string' || out.has(ev.id)) return;
     const title = typeof ev.title === 'string' ? ev.title.trim() : '';
     if (!title) return;
+    const date = resolveEventDate(year);
+    const titleEs = inSpanish(title);
+    const urls = articles(ev.sources);
     out.set(ev.id, {
       tracker: slug,
       id: ev.id,
-      date: resolveEventDate(year),
+      date,
       title,
+      ...(titleEs ? { titleEs } : {}),
+      ...(date && hasSpanishPage({ tracker: slug, id: ev.id, day: date }) ? { esPage: true } : {}),
+      ...(urls.length ? { urls } : {}),
       tier: bestTier(ev.sources),
       typeId: resolveTypeId(ev.type),
       ...(ev.status === 'unverified' ? { unverified: true } : {}),
@@ -110,31 +131,12 @@ export function readExplorerEvents(trackerDir: string, slug: string, membership:
   return out;
 }
 
-/** The dated-statements provider (statements-node.ts); undefined when the statements cannot be read. Never throws. */
-export async function loadRolesProvider(root: string, asOf: string = new Date().toISOString().slice(0, 10)): Promise<((id: string) => CurrentRole[]) | undefined> {
-  try {
-    const byId = currentRolesById(root, asOf);
-    return (id) => sanitizeRoles(byId.get(id) ?? []);
-  } catch {
-    return undefined;
-  }
-}
-
-/** Only well-formed roles; anything else from the provider is dropped. */
-export function sanitizeRoles(raw: unknown): CurrentRole[] {
-  if (!Array.isArray(raw)) return [];
-  const out: CurrentRole[] = [];
-  for (const r of raw) {
-    if (!r || typeof r !== 'object' || typeof (r as CurrentRole).role !== 'string' || !(r as CurrentRole).role.trim()) continue;
-    const { role, of, since, sourceUrl } = r as CurrentRole;
-    out.push({
-      role: role.trim(),
-      ...(typeof of === 'string' && of.trim() ? { of: of.trim() } : {}),
-      ...(typeof since === 'string' && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(since) ? { since } : {}),
-      ...(typeof sourceUrl === 'string' && /^https:\/\//.test(sourceUrl) ? { sourceUrl } : {}),
-    });
-  }
-  return out.slice(0, 4);
+/** The offices a person holds on `asOf`, in both languages. */
+export function officeLines(root: string, asOf: string): (id: string) => OfficeLine[] {
+  return (id) => {
+    const es = officesHeld(id, asOf, 'es', root);
+    return officesHeld(id, asOf, 'en', root).map((o, i) => ({ en: o.text, es: es[i].text, ...(o.source ? { source: o.source } : {}) }));
+  };
 }
 
 /** Build the explorer from a repository root and a graph already loaded from it. */
@@ -151,9 +153,9 @@ export async function buildExplorerFromDisk(root: string, input: GraphInput, gra
     title: e.title,
     ...(e.happening ? { happening: e.happening } : {}),
   }));
-  const arcs = toExplorerArcs(explorerArcs(arcEvents, graph.relations, asOf), (t, id) => !!events.get(`${t}/${id}`)?.date);
+  const arcs = toExplorerArcs(explorerArcs(arcEvents, graph.relations, asOf), events);
   const entityPages = new Set(getEntityPages(root, now).keys());
-  const roles = await loadRolesProvider(root, asOf);
+  const namesEs = Object.fromEntries(input.trackers.map((t) => [t.slug, topicName(t.slug, t.shortName || t.name, 'es')]));
   return buildExplorer({
     input,
     graph,
@@ -161,8 +163,9 @@ export async function buildExplorerFromDisk(root: string, input: GraphInput, gra
     entityPages,
     arcs,
     typeGroups: EVENT_TYPES.groups.map((g) => ({ id: g.id, label: g.label })),
-    trackerNamesEs: TRACKER_NAMES_ES,
-    ...(roles ? { roles } : {}),
+    trackerNamesEs: namesEs,
+    offices: officeLines(root, asOf),
+    toSpanish: inSpanish,
     asOf,
   });
 }
@@ -196,6 +199,8 @@ export async function writeExplorerFiles(
   write('search.json', { ...output.search });
   write('arcs.json', { count: output.arcs.length, arcs: output.arcs });
   for (const n of output.nodes) write(`nodes/${n.kind}/${encodeURIComponent(n.id)}.json`, { ...n.file });
+  for (const r of output.rows) write(`rows/${r.kind}/${encodeURIComponent(r.id)}.json`, { ...r.file });
+  for (let i = 0; i * EVENTS_PER_FILE < output.events.length; i++) write(`events/${i}.json`, { events: output.events.slice(i * EVENTS_PER_FILE, (i + 1) * EVENTS_PER_FILE) });
   return { files, bytes, output };
 }
 
@@ -205,7 +210,10 @@ let startersMemo: Starter[] | undefined;
 export function getExplorerStarters(root: string = process.cwd()): Starter[] {
   if (!startersMemo) {
     const { input, graph } = loadGraph(root);
-    startersMemo = explorerStarters(graph, input, new Set(getEntityPages(root).keys()));
+    startersMemo = explorerStarters(graph, input, new Set(getEntityPages(root).keys())).map((s) => {
+      const es = s.k === 't' ? topicName(s.id, s.l, 'es') : s.l;
+      return es === s.l ? s : { ...s, L: { es } };
+    });
   }
   return startersMemo;
 }

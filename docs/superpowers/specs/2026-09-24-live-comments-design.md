@@ -1,6 +1,6 @@
 # Diseño: comentarios de la comunidad ("chat en la app")
 
-**Estado:** Propuesto — bloqueado por la decisión del dueño (ver "Preguntas abiertas", P1)
+**Estado (2026-12-24):** no se hace por ahora, decisión del dueño; no se construyó nada
 **Fecha:** 2026-09-24 (revisado tras revisión adversarial el mismo día; ver
 "Adversarial review log" al final)
 **Contexto:** petición original del dueño: "un chat en la app para que la

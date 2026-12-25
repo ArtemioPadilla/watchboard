@@ -8,13 +8,13 @@ import {
   explorerStarters,
   MAX_SEARCH_NAMES,
   monthCounts,
+  namesTopic,
   searchNames,
   toExplorerArcs,
-  topicsFromTrackers,
   type ExplorerEventInput,
 } from './explorer';
-import { evidenceText, exploreLinkLabel, formatDay, xs } from './explorer-i18n';
-import { sanitizeRoles } from './explorer-node';
+import { evidenceText, exploreLinkLabel, formatDay, formatRowDay, strongestLine, xs } from './explorer-i18n';
+import { countedNeighbours, matchingRows, rowsWith } from './explorer-view';
 
 const input: GraphInput = {
   trackers: [
@@ -29,7 +29,7 @@ const input: GraphInput = {
     { id: 'shipping', label: { en: 'Shipping', es: 'Transporte marítimo' } },
   ],
   entities: [
-    { id: 'Q794', kind: 'state', labels: { en: 'Iran', es: 'Irán', fr: 'Iran', pt: 'Irão' }, aliases: { en: ['Islamic Republic of Iran', 'IR'], es: ['República Islámica de Irán'] }, description: 'country in Western Asia' },
+    { id: 'Q794', kind: 'state', labels: { en: 'Iran', es: 'Irán', fr: 'Iran', pt: 'Irão' }, aliases: { en: ['Islamic Republic of Iran', 'IR'], es: ['República Islámica de Irán'] }, description: 'country in Western Asia', descriptionEs: 'país de Asia occidental' },
     { id: 'Q30', kind: 'state', labels: { en: 'United States', es: 'Estados Unidos' } },
     { id: 'Q5', kind: 'person', labels: { en: 'Ali Khamenei' } },
   ],
@@ -71,16 +71,17 @@ const ev = (tracker: string, id: string, date: string | null, extra: Partial<Exp
 const events = new Map<string, ExplorerEventInput>([
   ev('iran-conflict', 'a', '2026-11-01'),
   ev('iran-conflict', 'b', '2026-12-10', { happening: 'hp_1', tier: 1 }),
-  ev('iran-conflict', 'c', '2026-12-12', { unverified: true, typeId: 'diplomacy.statement' }),
+  ev('iran-conflict', 'c', '2026-12-12', { unverified: true, typeId: 'diplomacy.statement', titleEs: 'Irán advierte', esPage: true, urls: ['a.com/warning'] }),
   ev('iran-conflict', 'old', null),
   ev('hormuz-crisis', 'h1', '2026-12-10', { happening: 'hp_1' }),
+  ev('hormuz-crisis', 'h2', '2026-12-12', { urls: ['a.com/warning'] }),
   ev('yemen-conflict', 'y1', '2026-12-01'),
   ev('secret-draft', 'd1', '2026-12-01'),
 ]);
 
 const graph = buildGraph(input);
 const arcEvents = [...events.values()].map((e) => ({ tracker: e.tracker, id: e.id, date: e.date, title: e.title, ...(e.happening ? { happening: e.happening } : {}) }));
-const arcs = toExplorerArcs(explorerArcs(arcEvents, graph.relations, '2026-12-20'), (t, id) => !!events.get(`${t}/${id}`)?.date);
+const arcs = toExplorerArcs(explorerArcs(arcEvents, graph.relations, '2026-12-20'), events);
 
 const out = buildExplorer({
   input,
@@ -90,10 +91,14 @@ const out = buildExplorer({
   arcs,
   typeGroups: [{ id: 'conflict', label: { en: 'Conflict' } }],
   trackerNamesEs: { 'iran-conflict': 'Conflicto en Irán' },
-  roles: (id) => (id === 'Q5' ? [{ role: 'Supreme Leader of Iran', since: '1989-06-04' }] : []),
+  offices: (id) => (id === 'Q5' ? [{ en: 'Head of state, Iran, since Jun 4, 1989', es: 'Jefatura de Estado, Irán, desde el 4 jun 1989' }] : []),
+  toSpanish: (s) => (s === 'Tankers hit mines in Hormuz' ? 'Petroleros chocan con minas en Ormuz' : undefined),
   asOf: '2026-12-20',
 });
 const node = (k: string, id: string) => out.nodes.find((n) => n.kind === k && n.id === id)!.file;
+const rowsOf = (k: string, id: string) => out.rows.find((n) => n.kind === k && n.id === id)!.file;
+const topicsOf = (slug: string) => out.index.trackers[slug].topics;
+const idsOf = (rows: Array<[number, ...unknown[]]>) => rows.map(([n]) => out.events[n].id);
 
 describe('search index', () => {
   it('lists entities and trackers, never drafts, with every language’s names', () => {
@@ -123,13 +128,12 @@ describe('entity node', () => {
       ['Q30', 3],
       ['Q5', 1],
     ]);
-    expect(entities[0].last).toBe('2026-12-10');
     const trackers = iran.neighbours.filter((n) => n.k === 't');
-    expect(trackers.map((n) => [n.id, n.ev.events, n.last])).toEqual([
-      ['iran-conflict', 3, '2026-12-12'],
-      ['hormuz-crisis', 1, '2026-12-10'],
+    expect(trackers.map((n) => [n.id, n.ev.events])).toEqual([
+      ['iran-conflict', 3],
+      ['hormuz-crisis', 1],
     ]);
-    expect(iran.neighbours.filter((n) => n.k === 'h').map((n) => [n.id, n.ev.trackers])).toEqual([['hp_1', 2]]);
+    expect(iran.neighbours.filter((n) => n.k === 'h').map((n) => [n.id, n.L?.es, n.ev.trackers])).toEqual([['hp_1', 'Petroleros chocan con minas en Ormuz', 2]]);
   });
 
   it('drafts give it nothing', () => {
@@ -141,33 +145,76 @@ describe('entity node', () => {
     // Same day: by tracker, then id.
     expect(iran.events.map((e) => e.id)).toEqual(['c', 'h1', 'b', 'a']);
     const c = iran.events[0];
-    expect(c).toMatchObject({ tr: 'iran-conflict', d: '2026-12-12', tier: 2, ty: 'diplomacy.statement', u: 1, p: '2026-12-12-c' });
+    expect(c).toMatchObject({ tr: 'iran-conflict', d: '2026-12-12', tier: 2, ty: 'diplomacy.statement', u: 1, p: '2026-12-12-c', te: 'Irán advierte', es: 1 });
     expect(c.a).toBeDefined();
     expect(iran.arcs).toContain(c.a);
     expect(iran.months).toEqual({ '2026-11': 1, '2026-12': 3 });
   });
 
   it('carries its page, its topics and the trackers it mentions', () => {
-    expect(iran.node).toMatchObject({ k: 'e', page: true, desc: 'country in Western Asia', counts: { events: 4, trackers: 2 } });
-    // Weighted by the trackers' events, ties alphabetical.
-    expect(iran.node.topics).toEqual(['armed-conflict', 'nuclear', 'shipping']);
-    expect(iran.trackers['iran-conflict']).toEqual({ n: 'Iran Conflict', es: 'Conflicto en Irán', topics: ['nuclear', 'armed-conflict'] });
+    expect(iran.node).toMatchObject({ k: 'e', page: true, desc: { en: 'Country in Western Asia', es: 'País de Asia occidental' }, counts: { events: 4, trackers: 2 } });
+    expect(iran.facets).toEqual({ topics: ['armed-conflict', 'nuclear', 'shipping'], types: ['conflict', 'diplomacy'] });
+    expect(iran.trackers['iran-conflict']).toEqual({ n: 'Iran Conflict', es: 'Conflicto en Irán' });
     expect(node('e', 'Q30').node.page).toBe(false);
   });
 
-  it('current roles only from the provider', () => {
-    expect(node('e', 'Q5').node.roles).toEqual([{ role: 'Supreme Leader of Iran', since: '1989-06-04' }]);
-    expect(iran.node.roles).toBeUndefined();
+  it('offices only from the statements', () => {
+    expect(node('e', 'Q5').node.offices).toHaveLength(1);
+    expect(iran.node.offices).toBeUndefined();
+  });
+});
+
+describe('the events behind each connection (plan 8.2)', () => {
+  it('a row for every event of the node, not only the ones in its file', () => {
+    expect(idsOf(rowsOf('e', 'Q794').rows)).toEqual(['c', 'h1', 'b', 'a']);
+    expect(rowsOf('e', 'Q794').rows).toHaveLength(node('e', 'Q794').node.counts.events);
+  });
+
+  it('as many as the number the connection shows', () => {
+    for (const { kind, id, file } of out.nodes) {
+      if (kind !== 'e') continue;
+      const rows = rowsOf(kind, id);
+      for (const n of file.neighbours) if (n.ev.events) expect(rowsWith(rows, rows.rows, n), `${id} ${n.id}`).toHaveLength(n.ev.events);
+    }
+  });
+
+  it('two topics are tied by a fact both tell and by an article both cite', () => {
+    const rows = rowsOf('t', 'iran-conflict');
+    expect(idsOf(rowsWith(rows, rows.rows, { k: 't', id: 'hormuz-crisis' }))).toEqual(['c', 'b']);
+    expect(idsOf(rowsWith(rows, rows.rows, { k: 'e', id: 'Q5' }))).toEqual(['b']);
+  });
+
+  it('filters look at every event, and count the connections over what is left', () => {
+    const rows = rowsOf('e', 'Q794');
+    const diplomacy = matchingRows(rows, { type: 'diplomacy', period: 'all' }, topicsOf, '2026-12-20');
+    expect(idsOf(diplomacy)).toEqual(['c']);
+    expect(countedNeighbours(node('e', 'Q794').neighbours, rows, diplomacy).map((n) => [n.id, n.ev.events])).toEqual([['iran-conflict', 1]]);
+    expect(idsOf(matchingRows(rows, { topic: 'shipping', period: 'all' }, topicsOf, '2026-12-20'))).toEqual(['h1']);
+    expect(idsOf(matchingRows(rows, { period: '30d' }, topicsOf, '2026-12-20'))).toEqual(['c', 'h1', 'b']);
+    expect(matchingRows(rows, { type: 'legal', period: 'all' }, topicsOf, '2026-12-20')).toEqual([]);
+  });
+});
+
+describe('what a topic is named after is not one of its connections', () => {
+  const person = (en: string, aliases: string[] = []) => ({ kind: 'person', labels: { en }, aliases: { en: aliases } });
+  it('by its whole name, or a person by the surname or a one-word alias', () => {
+    expect(namesTopic(person('Bad Bunny'), { slug: 'bad-bunny', name: 'Bad Bunny' })).toBe(true);
+    expect(namesTopic(person('Donald Trump'), { slug: 'trump-presidencies', name: 'Trump 45 & 47' })).toBe(true);
+    expect(namesTopic(person('Andrés Manuel López Obrador', ['AMLO']), { slug: 'amlo-presidency', name: 'AMLO presidency' })).toBe(true);
+    expect(namesTopic({ kind: 'state', labels: { en: 'Mexico' } }, { slug: 'mexico', name: 'Mexico' })).toBe(true);
+  });
+  it('not somebody the topic only follows, nor a country in a longer name', () => {
+    expect(namesTopic(person('Benito Mussolini'), { slug: 'bad-bunny', name: 'Bad Bunny' })).toBe(false);
+    expect(namesTopic({ kind: 'state', labels: { en: 'Iran' } }, { slug: 'iran-conflict', name: 'Iran Conflict' })).toBe(false);
   });
 });
 
 describe('tracker and happening nodes', () => {
-  it('a tracker’s related trackers carry relation and evidence; topics ride in the file map', () => {
+  it('a tracker’s related trackers carry relation and evidence; topics ride in the index', () => {
     const t = node('t', 'iran-conflict');
     const hormuz = t.neighbours.find((n) => n.k === 't' && n.id === 'hormuz-crisis')!;
     expect(hormuz.ev).toEqual({ relation: 'context', sharedArticles: 7, sharedHappenings: 1 });
-    expect(hormuz.topics).toBeUndefined();
-    expect(t.trackers['hormuz-crisis'].topics).toEqual(['shipping']);
+    expect(out.index.trackers['hormuz-crisis'].topics).toEqual(['shipping']);
     expect(t.events.map((e) => e.id)).toEqual(['c', 'b', 'a', 'old']);
     expect(t.events[3].p).toBeUndefined();
   });
@@ -221,11 +268,6 @@ describe('helpers', () => {
     expect(monthCounts(['2026-12-01', null, '2026-12-03', '2025-01-01', 'Dec 2026'])).toEqual({ '2025-01': 1, '2026-12': 2 });
   });
 
-  it('topics follow the trackers’ weight', () => {
-    const topics = new Map([['a', ['x', 'y']], ['b', ['y']]]);
-    expect(topicsFromTrackers(new Map([['a', 1], ['b', 5]]), (s) => topics.get(s) ?? [])).toEqual(['y', 'x']);
-  });
-
   it('starters: entities with a page by kind quota, then connected trackers', () => {
     expect(explorerStarters(graph, input, new Set(['Q794', 'Q5'])).map((s) => `${s.k}:${s.id}`)).toEqual(['e:Q794', 'e:Q5', 't:iran-conflict', 't:hormuz-crisis', 't:yemen-conflict']);
   });
@@ -235,25 +277,24 @@ describe('helpers', () => {
     expect(eventExploreNode(graph, 'iran-conflict', 'a', ['Q794'])).toEqual({ k: 'e', id: 'Q794' });
     expect(eventExploreNode(graph, 'iran-conflict', 'a')).toEqual({ k: 't', id: 'iran-conflict' });
   });
-
-  it('roles from the provider are sanitised', () => {
-    expect(sanitizeRoles([{ role: ' President ', since: '2024-10', sourceUrl: 'javascript:alert(1)' }, { role: '' }, null, 'x'])).toEqual([{ role: 'President', since: '2024-10' }]);
-    expect(sanitizeRoles({ role: 'x' })).toEqual([]);
-  });
 });
 
 describe('strings', () => {
   it('evidence in words, per locale', () => {
-    expect(evidenceText({ k: 't', ev: { relation: 'context', sharedArticles: 7, sharedHappenings: 1 } }, 't', 'en')).toBe('context · 7 articles cited by both · 1 shared event');
-    expect(evidenceText({ k: 't', ev: { events: 3 } }, 'e', 'es')).toBe('3 eventos en este tracker');
-    expect(evidenceText({ k: 'e', ev: { events: 1 } }, 'e', 'en')).toBe('1 event in common');
-    expect(evidenceText({ k: 'h', ev: { trackers: 2, link: 'respondsTo' } }, 'h', 'en')).toBe('responds to · told by 2 trackers');
-    expect(evidenceText({ k: 'e', ev: {} }, 'h', 'en')).toBe('named in this event');
+    expect(evidenceText({ k: 't', ev: { relation: 'context', sharedArticles: 7, sharedHappenings: 1 } }, 't', 'en')).toBe('context · 7 articles cited by both · 1 shared fact');
+    expect(evidenceText({ k: 't', ev: { events: 3 } }, 'e', 'es')).toBe('3 noticias en este tema');
+    expect(evidenceText({ k: 'e', ev: { events: 1 } }, 'e', 'en')).toBe('1 news item in common');
+    expect(evidenceText({ k: 'h', ev: { trackers: 2, link: 'respondsTo' } }, 'h', 'en')).toBe('responds to · told by 2 topics');
+    expect(evidenceText({ k: 'e', ev: {} }, 'h', 'en')).toBe('named in this fact');
   });
 
   it('fr/pt fall back to English inside the explorer but not on the entry link', () => {
     expect(xs('title', 'fr')).toBe('Explore connections');
-    expect(xs('counts', 'es', { events: 3, trackers: 2, happenings: 1 })).toBe('3 eventos · 2 trackers · 1 hechos compartidos');
+    expect(xs('countsEntity', 'es', { events: 3, trackers: 2 })).toBe('3 noticias en 2 temas.');
+    expect(strongestLine(8, 'es')).toBe('Las ocho conexiones más fuertes:');
+    expect(strongestLine(1, 'en')).toBe('Its only connection:');
+    expect(formatRowDay('2026-12-23', 'es', '2026-12-24')).toBe('23 dic');
+    expect(formatRowDay('2025-12-23', 'en', '2026-12-24')).toBe('Dec 23, 2025');
     expect(exploreLinkLabel('pt')).toBe('Explorar conexões');
     expect(formatDay('2026-12-12', 'en')).toBe('Dec 12, 2026');
     expect(formatDay('1917', 'es')).toBe('1917');

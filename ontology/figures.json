@@ -1,0 +1,713 @@
+{
+  "$comment": "Figures that several topics (or two sections of one page) show: who has the newest gives it to the others (scripts/settle-figures.ts), and validate-tracker-data.ts fails when two differ. A member is tracker/kpis|econ|casualties/row-id, or …/injured for that cell. `labels` reports rows that sound like the figure and are not in the list. Add a member only when it measures exactly `what`.",
+  "figures": [
+    {
+      "id": "brent-crude",
+      "what": "Price of a barrel of Brent crude, US dollars",
+      "members": [
+        "hormuz-food-security-crisis/kpis/brent_crude",
+        "iran-conflict/kpis/brent_crude",
+        "yemen-conflict/kpis/brent-crude-price",
+        "trump-presidencies/econ/brent-crude-oil-price",
+        "ukraine-war/econ/russia-oil-price-brent",
+        "markets/econ/brent"
+      ],
+      "labels": "\\bbrent\\b",
+      "feed": "markets/econ/brent"
+    },
+    {
+      "id": "wti-crude",
+      "what": "Price of a barrel of WTI crude, US dollars",
+      "members": [
+        "united-states/kpis/oil-price-wti",
+        "iran-conflict/econ/wti_crude",
+        "markets/econ/wti"
+      ],
+      "labels": "\\bwti\\b",
+      "feed": "markets/econ/wti"
+    },
+    {
+      "id": "us-gasoline",
+      "what": "US average retail price of regular gasoline, dollars a gallon",
+      "members": [
+        "hormuz-food-security-crisis/kpis/us_gasoline_price",
+        "iran-conflict/econ/gas_price_us"
+      ],
+      "labels": "\\bus (?:national |average |avg\\.? )*gas(?:oline)?\\b"
+    },
+    {
+      "id": "fed-funds-rate",
+      "what": "Federal Reserve target range",
+      "members": [
+        "global-recession-risk/kpis/fed-funds-rate",
+        "united-states/kpis/federal-funds-rate",
+        "trump-presidencies/econ/federal-reserve-rate",
+        "markets/kpis/fed-rate"
+      ],
+      "labels": "\\bfed(?:eral)? funds\\b",
+      "feed": "markets/kpis/fed-rate"
+    },
+    {
+      "id": "ecb-deposit-rate",
+      "what": "ECB deposit facility rate",
+      "members": [
+        "global-recession-risk/kpis/ecb-deposit-rate",
+        "european-union/econ/ecb-interest-rate",
+        "markets/kpis/ecb-rate"
+      ],
+      "labels": "\\becb\\b.*\\brate\\b",
+      "feed": "markets/kpis/ecb-rate"
+    },
+    {
+      "id": "boj-policy-rate",
+      "what": "Bank of Japan policy rate",
+      "members": [
+        "japan/kpis/boj-policy-rate",
+        "global-recession-risk/kpis/boj-policy-rate",
+        "markets/kpis/boj-rate"
+      ],
+      "labels": "\\bboj\\b",
+      "feed": "markets/kpis/boj-rate"
+    },
+    {
+      "id": "banxico-rate",
+      "what": "Banco de México target rate",
+      "members": [
+        "sheinbaum-presidency/kpis/banxico-rate",
+        "mexico/kpis/banxico-rate",
+        "markets/kpis/banxico-rate"
+      ],
+      "labels": "\\bbanxico\\b",
+      "feed": "markets/kpis/banxico-rate"
+    },
+    {
+      "id": "usd-mxn",
+      "what": "Mexican pesos per US dollar",
+      "members": [
+        "sheinbaum-presidency/kpis/peso-usd-rate",
+        "mexico/kpis/peso-usd-rate",
+        "usmca-trade-rupture/econ/mexico-peso-usd",
+        "markets/econ/usd-mxn"
+      ],
+      "labels": "\\bmexican peso\\b|\\bpeso / usd exchange rate$",
+      "feed": "markets/econ/usd-mxn"
+    },
+    {
+      "id": "mexico-inflation",
+      "what": "Annual inflation in Mexico (INEGI)",
+      "members": [
+        "sheinbaum-presidency/kpis/inflation-rate",
+        "mexico/kpis/inflation-rate"
+      ]
+    },
+    {
+      "id": "mexico-gdp-quarter",
+      "what": "Quarterly GDP growth in Mexico (INEGI)",
+      "members": [
+        "sheinbaum-presidency/kpis/gdp-growth-2025",
+        "mexico/econ/mexico-gdp-growth"
+      ]
+    },
+    {
+      "id": "mexico-homicides-2025",
+      "what": "Intentional homicides in Mexico in 2025 (SESNSP)",
+      "members": [
+        "sheinbaum-presidency/kpis/total-homicides-2025",
+        "mencho-cjng/casualties/mexico-total-homicides-2025"
+      ]
+    },
+    {
+      "id": "mexico-violence-cost",
+      "what": "Yearly cost of violence to the Mexican economy (Mexico Peace Index)",
+      "members": [
+        "mencho-cjng/kpis/violence-cost-mexico",
+        "mexico/kpis/mexico-violence-cost"
+      ],
+      "labels": "\\bcost of violence\\b"
+    },
+    {
+      "id": "russia-key-rate",
+      "what": "Bank of Russia key rate",
+      "members": [
+        "russia/econ/russia-central-bank-rate",
+        "russian-fuel-crisis/econ/key-interest-rate",
+        "ukraine-war/econ/russia-interest-rate"
+      ],
+      "labels": "\\bbank of russia\\b|\\brussian central bank\\b"
+    },
+    {
+      "id": "us-unemployment",
+      "what": "US unemployment rate (BLS)",
+      "members": [
+        "united-states/kpis/us-unemployment-rate",
+        "trump-presidencies/kpis/unemployment-rate-2025",
+        "global-recession-risk/kpis/us-unemployment"
+      ],
+      "labels": "\\bus unemployment\\b"
+    },
+    {
+      "id": "us-cpi",
+      "what": "US CPI inflation, year on year (BLS)",
+      "members": [
+        "united-states/kpis/cpi-inflation-june-2026",
+        "trump-presidencies/econ/consumer-price-index-cpi"
+      ],
+      "labels": "\\bus cpi\\b"
+    },
+    {
+      "id": "us-10y-yield",
+      "what": "Yield of the 10-year US Treasury note",
+      "members": [
+        "global-recession-risk/kpis/us-10y-treasury-yield",
+        "trump-presidencies/econ/10yr-treasury-yield",
+        "markets/econ/us-10y"
+      ],
+      "labels": "\\b10[- ]?y(?:ea)?r?\\b.*\\btreasury\\b",
+      "feed": "markets/econ/us-10y"
+    },
+    {
+      "id": "us-national-debt",
+      "what": "US total public debt outstanding (Treasury)",
+      "members": [
+        "united-states/kpis/us-national-debt",
+        "trump-presidencies/kpis/national-debt"
+      ],
+      "labels": "\\bus national debt\\b"
+    },
+    {
+      "id": "sp500",
+      "what": "Close of the S&P 500 index",
+      "members": [
+        "united-states/kpis/market-sp500-record",
+        "global-recession-risk/kpis/vix-fear-gauge"
+      ],
+      "labels": "\\bs&p 500\\b"
+    },
+    {
+      "id": "doge-savings",
+      "what": "Savings DOGE claimed",
+      "members": [
+        "trump-presidencies/kpis/doge-savings-claimed",
+        "united-states/kpis/doge-claimed-savings"
+      ],
+      "labels": "\\bdoge\\b"
+    },
+    {
+      "id": "us-tariff-china",
+      "what": "US tariff rate on Chinese goods",
+      "members": [
+        "trump-presidencies/kpis/china-tariff-rate",
+        "china-tech-revolution/kpis/us-china-tariff-rate-apr2026"
+      ],
+      "labels": "\\btariff rate on chin"
+    },
+    {
+      "id": "us-steel-tariff",
+      "what": "US Section 232 tariff on steel",
+      "members": [
+        "usmca-trade-rupture/kpis/steel-aluminum-tariff-rate",
+        "united-states/kpis/steel-tariff-rate"
+      ],
+      "labels": "\\bsteel\\b.*\\btariff\\b"
+    },
+    {
+      "id": "ice-detention",
+      "what": "People held in ICE detention",
+      "members": [
+        "ice-history/kpis/current-detention-population",
+        "united-states/kpis/ice-detention-population"
+      ],
+      "labels": "\\bdetention population\\b"
+    },
+    {
+      "id": "ice-deaths-2026",
+      "what": "Deaths in ICE custody in calendar 2026",
+      "members": [
+        "ice-history/kpis/fy2026-partial-deaths",
+        "ice-history/casualties/fy2026-partial-deaths"
+      ]
+    },
+    {
+      "id": "china-defense-budget",
+      "what": "China's official defense budget for 2026, US dollars",
+      "members": [
+        "china/kpis/military-budget",
+        "taiwan-conflict/econ/prc-defense-budget-2026"
+      ]
+    },
+    {
+      "id": "germany-defense-gdp",
+      "what": "Germany's defense spending as a share of GDP",
+      "members": [
+        "germany/kpis/defense-spending-gdp",
+        "nato-us-tensions/kpis/germany-defense-spending"
+      ],
+      "labels": "\\bgermany defense spending \\(%"
+    },
+    {
+      "id": "india-warheads",
+      "what": "India's nuclear warheads (SIPRI)",
+      "members": [
+        "india/kpis/nuclear-warheads",
+        "india-pakistan-conflict/kpis/nuclear-warheads-india"
+      ]
+    },
+    {
+      "id": "pakistan-warheads",
+      "what": "Pakistan's nuclear warheads (SIPRI)",
+      "members": [
+        "india-pakistan-conflict/kpis/nuclear-warheads-pakistan",
+        "pakistan/kpis/nuclear-warheads"
+      ]
+    },
+    {
+      "id": "fao-food-index",
+      "what": "FAO Food Price Index",
+      "members": [
+        "hormuz-food-security-crisis/kpis/fao_food_price_index",
+        "super-el-nino-2026/econ/fao-food-price-index"
+      ],
+      "labels": "\\bfao food price index\\b"
+    },
+    {
+      "id": "gaza-killed",
+      "what": "Palestinians killed in Gaza since October 7, 2023 (Gaza Health Ministry)",
+      "members": [
+        "gaza-war/kpis/total-palestinians-killed",
+        "israel-palestine/kpis/gaza-total-deaths",
+        "gaza-war/casualties/gazans-total-killed",
+        "israel-palestine/casualties/gaza-total-oct7-war"
+      ]
+    },
+    {
+      "id": "gaza-wounded",
+      "what": "Palestinians wounded in Gaza since October 7, 2023 (Gaza Health Ministry)",
+      "members": [
+        "gaza-war/kpis/palestinians-wounded",
+        "gaza-war/casualties/gazans-total-killed/injured",
+        "israel-palestine/casualties/gaza-total-oct7-war/injured"
+      ]
+    },
+    {
+      "id": "gaza-displaced",
+      "what": "Displaced people in Gaza (OCHA)",
+      "members": [
+        "gaza-war/kpis/displaced-palestinians",
+        "israel-palestine/kpis/displaced-gazans"
+      ]
+    },
+    {
+      "id": "gaza-reconstruction",
+      "what": "Cost of rebuilding Gaza (UN, EU and World Bank assessment)",
+      "members": [
+        "gaza-war/kpis/reconstruction-cost-estimate",
+        "israel-palestine/econ/gaza-reconstruction-cost"
+      ],
+      "labels": "\\bgaza reconstruction\\b"
+    },
+    {
+      "id": "idf-killed-gaza-war",
+      "what": "Israeli soldiers killed since October 7, 2023",
+      "members": [
+        "israel-palestine/kpis/idf-soldiers-killed-gaza",
+        "gaza-war/kpis/idf-soldiers-killed",
+        "israel-palestine/casualties/idf-soldiers-killed-gaza-war",
+        "gaza-war/casualties/idf-soldiers-killed-war",
+        "october-7-attack/casualties/idf-killed-subsequent-operations"
+      ]
+    },
+    {
+      "id": "oct7-killed",
+      "what": "People killed in Israel in the October 7 attack",
+      "members": [
+        "october-7-attack/kpis/israelis-killed-oct7",
+        "israel-palestine/kpis/israeli-oct7-killed",
+        "gaza-war/kpis/israelis-killed-oct7",
+        "october-7-attack/casualties/total-israelis-killed-oct7",
+        "israel-palestine/casualties/israelis-oct7-attack"
+      ],
+      "labels": "^israelis killed"
+    },
+    {
+      "id": "hostages-taken",
+      "what": "Hostages taken on October 7",
+      "members": [
+        "october-7-attack/kpis/hostages-taken-oct7",
+        "gaza-war/kpis/hostages-taken"
+      ]
+    },
+    {
+      "id": "hostages-in-gaza",
+      "what": "Hostages still in Gaza",
+      "members": [
+        "israel-palestine/kpis/hostages-remaining",
+        "gaza-war/kpis/hostages-remaining"
+      ],
+      "labels": "\\bhostages remaining\\b"
+    },
+    {
+      "id": "west-bank-killed",
+      "what": "Palestinians killed in the West Bank since October 7, 2023",
+      "members": [
+        "israel-palestine/kpis/west-bank-palestinians-killed",
+        "israel-palestine/casualties/west-bank-palestinians-2023-2026",
+        "gaza-war/casualties/west-bank-palestinians-killed"
+      ],
+      "labels": "\\bwest bank palestinians killed\\b"
+    },
+    {
+      "id": "iran-war-iranians-killed",
+      "what": "Iranians killed in the 2026 war",
+      "members": [
+        "iran-conflict/kpis/iran_killed",
+        "iran-conflict/casualties/iran_strikes"
+      ]
+    },
+    {
+      "id": "iran-war-us-killed",
+      "what": "US service members killed in the 2026 Iran war (Pentagon)",
+      "members": [
+        "iran-conflict/kpis/us_killed",
+        "iran-conflict/casualties/us_service_members",
+        "trump-presidencies/kpis/iran-war-casualties"
+      ]
+    },
+    {
+      "id": "iran-war-israelis-killed",
+      "what": "People killed in Israel in the 2026 Iran war",
+      "members": [
+        "iran-conflict/kpis/israel_killed",
+        "iran-conflict/casualties/israel_retaliation"
+      ]
+    },
+    {
+      "id": "lebanon-2026-killed",
+      "what": "People killed in Lebanon since March 2, 2026 (Health Ministry)",
+      "members": [
+        "lebanon-war-2026/kpis/kpi-killed",
+        "lebanon-war-2026/casualties/c-lebanon",
+        "lebanon/kpis/killed-2026-conflict",
+        "lebanon/casualties/conflict-2026-lebanese-killed",
+        "iran-conflict/kpis/lebanon_killed",
+        "iran-conflict/casualties/lebanon"
+      ]
+    },
+    {
+      "id": "lebanon-2026-wounded",
+      "what": "People wounded in Lebanon since March 2, 2026 (Health Ministry)",
+      "members": [
+        "lebanon-war-2026/kpis/kpi-wounded",
+        "lebanon-war-2026/casualties/c-lebanon/injured",
+        "lebanon/casualties/conflict-2026-lebanese-killed/injured",
+        "iran-conflict/casualties/lebanon/injured"
+      ]
+    },
+    {
+      "id": "lebanon-2026-displaced",
+      "what": "People displaced in Lebanon at the peak of the 2026 war",
+      "members": [
+        "lebanon-war-2026/kpis/kpi-displaced-peak",
+        "lebanon/kpis/displaced-2026-conflict"
+      ]
+    },
+    {
+      "id": "idf-killed-lebanon-2026",
+      "what": "Israeli soldiers killed in the 2026 Lebanon war",
+      "members": [
+        "lebanon-war-2026/kpis/kpi-idf",
+        "lebanon-war-2026/casualties/c-idf"
+      ]
+    },
+    {
+      "id": "unifil-killed-2026",
+      "what": "UN peacekeepers killed in the 2026 Lebanon war",
+      "members": [
+        "lebanon-war-2026/kpis/kpi-unifil",
+        "lebanon-war-2026/casualties/c-unifil"
+      ]
+    },
+    {
+      "id": "russian-losses",
+      "what": "Russian military killed and wounded in Ukraine (Ukrainian General Staff)",
+      "members": [
+        "ukraine/kpis/russian-military-casualties",
+        "ukraine-war/kpis/russian-casualties",
+        "russia/kpis/russian-military-casualties"
+      ],
+      "labels": "\\brussian military casualties \\(kia"
+    },
+    {
+      "id": "ukraine-civilians-killed",
+      "what": "Ukrainian civilians killed, verified by the UN (OHCHR)",
+      "members": [
+        "ukraine-war/kpis/civilian-casualties-un",
+        "ukraine/kpis/ukrainian-civilian-deaths",
+        "ukraine-war/casualties/civilian-killed-un",
+        "ukraine/casualties/ukrainian-civilians-confirmed",
+        "russia/casualties/ukraine-war-civilian-deaths"
+      ]
+    },
+    {
+      "id": "ukraine-civilians-injured",
+      "what": "Ukrainian civilians injured, verified by the UN (OHCHR)",
+      "members": [
+        "ukraine-war/casualties/civilian-killed-un/injured",
+        "ukraine/casualties/ukrainian-civilians-confirmed/injured",
+        "russia/casualties/ukraine-war-civilian-deaths/injured"
+      ]
+    },
+    {
+      "id": "ukraine-occupied",
+      "what": "Share of Ukraine under Russian occupation",
+      "members": [
+        "ukraine-war/kpis/territory-occupied",
+        "ukraine/kpis/ukrainian-territory-occupied",
+        "russia/kpis/ukraine-territory-held"
+      ],
+      "labels": "\\bukrainian territory\\b"
+    },
+    {
+      "id": "ukraine-displaced",
+      "what": "Ukrainians displaced, inside and outside the country",
+      "members": [
+        "ukraine/kpis/ukrainians-displaced",
+        "ukraine-war/kpis/displaced-persons"
+      ]
+    },
+    {
+      "id": "ukraine-aid",
+      "what": "Western aid to Ukraine, all kinds",
+      "members": [
+        "ukraine/kpis/western-aid-total",
+        "ukraine-war/kpis/western-aid-total"
+      ],
+      "labels": "\\btotal western\\b.*\\bukraine\\b"
+    },
+    {
+      "id": "ukraine-reconstruction",
+      "what": "Cost of rebuilding Ukraine (RDNA)",
+      "members": [
+        "ukraine/kpis/reconstruction-cost",
+        "ukraine-war/econ/ukraine-reconstruction-cost"
+      ],
+      "labels": "\\bukraine reconstruction\\b"
+    },
+    {
+      "id": "ebola-2026-deaths",
+      "what": "Confirmed deaths of the 2026 Bundibugyo Ebola outbreak",
+      "members": [
+        "ebola-outbreak/kpis/kpi-deaths-2026",
+        "drc-conflict/kpis/kpi-ebola-outbreak-toll",
+        "ebola-outbreak/casualties/cas-2026-total",
+        "drc-conflict/casualties/cas-ebola-outbreak-ituri"
+      ]
+    },
+    {
+      "id": "flores-2026-deaths",
+      "what": "Deaths of the August 2026 Flores earthquake (BNPB)",
+      "members": [
+        "indonesia-flores-earthquake/kpis/deaths-confirmed",
+        "indonesia/kpis/flores_quake_2026_deaths",
+        "indonesia/casualties/flores_earthquake_2026"
+      ],
+      "labels": "\\bflores earthquake deaths\\b"
+    },
+    {
+      "id": "colombia-quake-deaths",
+      "what": "Deaths of the August 2026 Colombia earthquake (UNGRD)",
+      "members": [
+        "colombia-earthquake-2026/kpis/confirmed-deaths",
+        "colombia-earthquake-2026/casualties/national-total",
+        "colombia/kpis/choco-earthquake-2026-toll",
+        "colombia/casualties/choco-earthquake-2026",
+        "shield-of-the-americas/kpis/colombia-earthquake-toll"
+      ],
+      "labels": "\\bcolombia earthquake deaths\\b|\\bchocó earthquake death toll\\b"
+    },
+    {
+      "id": "colombia-quake-injured",
+      "what": "Injured in the August 2026 Colombia earthquake (UNGRD)",
+      "members": [
+        "colombia-earthquake-2026/kpis/confirmed-injured",
+        "colombia-earthquake-2026/casualties/national-total/injured",
+        "colombia/casualties/choco-earthquake-2026/injured"
+      ]
+    },
+    {
+      "id": "venezuela-quake-deaths",
+      "what": "Deaths of the June 2026 Venezuela earthquakes (government)",
+      "members": [
+        "venezuela-earthquake-2026/kpis/kpi-deaths",
+        "venezuela-earthquake-2026/casualties/total-deaths",
+        "venezuela/kpis/earthquake-death-toll",
+        "venezuela/casualties/earthquake-2026"
+      ]
+    },
+    {
+      "id": "cuba-grid-collapses-2026",
+      "what": "Nationwide power grid collapses in Cuba in 2026",
+      "members": [
+        "cuba-crises/kpis/nationwide-blackouts-2026",
+        "usa-latam-interventions/kpis/cuba-nationwide-blackouts-count-2026"
+      ],
+      "labels": "\\bgrid collapses\\b"
+    },
+    {
+      "id": "cuba-infant-mortality",
+      "what": "Infant deaths per 1,000 live births in Cuba, 2026",
+      "members": [
+        "cuba-crises/kpis/infant-mortality-rate-2026",
+        "usa-latam-interventions/kpis/cuba-infant-mortality-2026"
+      ],
+      "labels": "\\binfant mortality\\b"
+    },
+    {
+      "id": "nicaragua-us-visa-bans",
+      "what": "Nicaraguan officials and relatives barred from US visas",
+      "members": [
+        "nicaragua-ortega-crisis/kpis/kpi-us-sanctioned-officials",
+        "usa-latam-interventions/kpis/nicaragua-visa-restrictions-2026"
+      ]
+    },
+    {
+      "id": "southern-spear-killed",
+      "what": "People killed in Operation Southern Spear since September 2025",
+      "members": [
+        "shield-of-the-americas/kpis/southern-spear-toll",
+        "usa-latam-interventions/kpis/southern-spear-strike-toll-2026",
+        "usa-latam-interventions/casualties/operation-southern-spear-caribbean-2025-2026"
+      ],
+      "labels": "\\bsouthern spear\\b"
+    },
+    {
+      "id": "amazon-deforestation",
+      "what": "Deforestation in the Brazilian Amazon, August 2025 to July 2026 (INPE)",
+      "members": [
+        "brazil/kpis/amazon-deforestation-2024",
+        "climate-solutions/kpis/amazon-deforestation",
+        "reforestation/kpis/amazon-deforestation-brazil"
+      ],
+      "labels": "\\bamazon deforestation\\b"
+    },
+    {
+      "id": "yemen-war-deaths",
+      "what": "Deaths of the Yemen war since 2015, direct and indirect (UNDP)",
+      "members": [
+        "yemen-conflict/kpis/yemen-war-total-deaths",
+        "yemen-conflict/casualties/yemen-war-cumulative-total",
+        "saudi-arabia/kpis/yemen-war-deaths"
+      ],
+      "labels": "\\byemen war total deaths\\b"
+    },
+    {
+      "id": "starlink-subscribers",
+      "what": "Starlink subscribers",
+      "members": [
+        "spacex-history/kpis/starlink-subscribers",
+        "digital-inclusion/kpis/starlink-active-subscribers"
+      ],
+      "labels": "\\bstarlink (?:active )?subscribers\\b"
+    },
+    {
+      "id": "somalia-food-crisis",
+      "what": "People in food crisis in Somalia, October to December 2026 (IPC 3+)",
+      "members": [
+        "horn-of-africa-drought/kpis/somalia-ipc3",
+        "somalia-conflict/kpis/food-insecure"
+      ]
+    },
+    {
+      "id": "sinaloa-war-killed",
+      "what": "Homicides in Sinaloa since September 9, 2024",
+      "members": [
+        "sinaloa-fragmentation/kpis/total-homicides",
+        "sinaloa-fragmentation/casualties/total-homicides-sinaloa-war",
+        "culiacanazo/kpis/sinaloa-civil-war-killed",
+        "culiacanazo/casualties/sinaloa-civil-war-2024-2025"
+      ],
+      "labels": "\\bsinaloa civil war\\b"
+    },
+    {
+      "id": "iran-rial",
+      "what": "Rials per US dollar on the free market",
+      "members": [
+        "iran/kpis/rial-exchange-rate-2026",
+        "iran-conflict/econ/iranian_rial"
+      ],
+      "labels": "\\b(?:iranian )?rial\\b"
+    },
+    {
+      "id": "myanmar-killed",
+      "what": "People killed by the junta (AAPP)",
+      "members": [
+        "myanmar-civil-war/kpis/civilian-deaths-aapp",
+        "myanmar-civil-war/casualties/civilians-aapp-confirmed"
+      ]
+    },
+    {
+      "id": "drc-east-killed",
+      "what": "People killed in eastern DRC since January 2025",
+      "members": [
+        "drc-conflict/kpis/kpi-total-killed-since-2025",
+        "drc-conflict/casualties/cas-eastern-drc-since-jan2025"
+      ]
+    },
+    {
+      "id": "ceuta-deaths",
+      "what": "Deaths of the Ceuta crossing",
+      "members": [
+        "ceuta-schengen-crisis/kpis/confirmed_deaths",
+        "ceuta-schengen-crisis/casualties/total_confirmed_fatalities"
+      ]
+    },
+    {
+      "id": "nepal-floods-dead",
+      "what": "People killed by the 2026 floods in Nepal",
+      "members": [
+        "nepal-china-flash-floods/kpis/nepal-dead",
+        "nepal-china-flash-floods/casualties/cas-nepal-total"
+      ]
+    },
+    {
+      "id": "philippines-2026-deaths",
+      "what": "Deaths of the 2026 earthquake, typhoon Bavi and August storms in the Philippines",
+      "members": [
+        "philippines-disasters-2026/kpis/cascade-total-deaths",
+        "philippines-disasters-2026/casualties/cascade-total-deaths"
+      ]
+    },
+    {
+      "id": "sudan-healthcare-killed",
+      "what": "People killed in attacks on health care in Sudan (WHO)",
+      "members": [
+        "sudan-conflict/kpis/healthcare-facilities-hit",
+        "sudan-conflict/casualties/healthcare-workers"
+      ]
+    },
+    {
+      "id": "sudan-aid-workers-killed",
+      "what": "Aid workers killed in Sudan",
+      "members": [
+        "sudan-conflict/kpis/aid-workers-killed",
+        "sudan-conflict/casualties/aid-workers-killed"
+      ]
+    },
+    {
+      "id": "us-gdp-quarter",
+      "what": "US GDP growth in the latest quarter, annualized",
+      "members": [
+        "global-recession-risk/kpis/us-gdp-q1-2026-advance",
+        "united-states/kpis/us-gdp-growth-q4-2025"
+      ]
+    },
+    {
+      "id": "us-consumer-sentiment",
+      "what": "University of Michigan consumer sentiment index",
+      "members": [
+        "global-recession-risk/kpis/michigan-consumer-sentiment",
+        "united-states/kpis/umich-consumer-sentiment"
+      ],
+      "labels": "\\bmichigan\\b.*\\bsentiment\\b|\\bsentiment\\b.*\\bmichigan\\b"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Diseño: intereses v2 (visibles en el feed + redescubrimiento) y QA del homepage
 
-**Estado:** Propuesto
+**Estado (2026-12-24):** Implementado (#308)
 **Fecha:** 2026-09-23
 **Contexto:** sigue a #294 (intereses declarados: `src/lib/interests.ts`,
 `useInterests`, `InterestChips` en sidebar + panel `?` + paso de tour

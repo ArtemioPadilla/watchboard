@@ -76,6 +76,7 @@ body:has(.globe-wrapper) {
   cursor: help;
 }
 .globe-kpi-value { flex: none; font: 600 var(--size-title)/1.2 var(--font-title); font-variant-numeric: lining-nums; }
+.globe-kpi-date { flex: none; font-size: var(--size-note); color: var(--accent-amber); }
 .globe-kpi-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--size-note); color: var(--text-secondary); }
 
 /* ── Events: the 2D map's list (.map-event-*), in the globe's own place ── */

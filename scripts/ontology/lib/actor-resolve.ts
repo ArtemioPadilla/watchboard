@@ -71,6 +71,7 @@ export interface CachedItem {
   labels?: Partial<Record<'en' | 'es' | 'fr' | 'pt', string>>;
   aliases?: Partial<Record<'en' | 'es' | 'fr' | 'pt', string[]>>;
   description?: string;
+  descriptionEs?: string;
 }
 
 /**

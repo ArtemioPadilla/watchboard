@@ -28,6 +28,39 @@ test('the menu leads from a topic to every topic, and the list filters as you ty
   await expect(page.locator('[data-topic-count]')).toHaveText(/^\d+ temas?$/);
 });
 
+test('the filter of topics puts the best match right under the box and leaves no empty group', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./es/temas/');
+  const box = page.getByLabel('Filtrar por nombre');
+  const first = page.locator('[data-topic]:visible').first();
+  for (const [said, topic] of [['mexico', 'mexico'], ['México', 'mexico'], ['ICE', 'ice-history'], ['migra', 'ice-history'], ['fútbol', 'world-cup-2026'], ['revolución mexicana', 'mexico']]) {
+    await box.fill(said);
+    await expect(first, said).toHaveAttribute('data-topic', topic);
+    await expect(first.locator('a'), said).toBeInViewport();
+  }
+  await expect(page.locator('.tp-jump')).toBeHidden();
+  await box.fill('Ucrnaia');
+  await page.locator('[data-topic-meant]').click();
+  await expect(box).toHaveValue('Ucrania');
+  await expect(first).toHaveAttribute('data-topic', /^ukraine/);
+  // Cleared, every topic goes back to its group.
+  await box.fill('');
+  await expect(page.locator('.tp-jump')).toBeVisible();
+  expect(await page.locator('[data-topic-group] [data-topic]').count()).toBeGreaterThan(100);
+});
+
+test('an old edition leads to the ones before and after it, and a late one says since when', async ({ page }) => {
+  await page.goto('./es/hoy/2026-12-23/');
+  await expect(page).toHaveTitle(/^Edición del miércoles 23 de diciembre de 2026/);
+  await expect(page.locator('.ed-nav a[rel="prev"]')).toHaveText('La edición anterior, 22 de diciembre');
+  await expect(page.locator('.ed-nav a[rel="next"]')).toHaveAttribute('href', '/es/hoy/2026-12-24/');
+  await page.clock.setFixedTime(new Date('2028-01-01T15:00:00Z'));
+  for (const path of ['./es/hoy/', './es/']) {
+    await page.goto(path);
+    await expect(page.locator('[data-edition-stale]')).toHaveText(/^No ha salido una edición nueva desde el .* \(hace \d+ días\)\.$/);
+  }
+});
+
 test('the notifications panel asks for its topics when it opens, not before', async ({ page }) => {
   // Headless Chromium answers 'denied' whatever the context grants.
   await page.addInitScript(() => Object.defineProperty(Notification, 'permission', { get: () => 'default' }));

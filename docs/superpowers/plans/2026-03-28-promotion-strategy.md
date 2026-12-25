@@ -1,5 +1,7 @@
 # Watchboard Promotion Strategy — Implementation Plan
 
+> **Status (2026-12-24):** done. Sitemap, hreflang, README, issue templates, weekly digest and `/guide/` are live. Tasks 6 and 7 (social drafts) were replaced by the Social Command Center (`generate-social-queue.ts`) and their script was deleted in #553.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Implement all three layers of the promotion strategy: foundation polish (SEO, README, contributor experience), automated content engine (social draft generation, weekly digests), and platform amplification (guide page).
@@ -39,13 +41,13 @@
 - Modify: `astro.config.mjs`
 - Create: `public/robots.txt`
 
-- [ ] **Step 1: Install @astrojs/sitemap**
+- [x] **Step 1: Install @astrojs/sitemap**
 
 ```bash
 npm install @astrojs/sitemap
 ```
 
-- [ ] **Step 2: Add sitemap integration to astro.config.mjs**
+- [x] **Step 2: Add sitemap integration to astro.config.mjs**
 
 Replace the current `astro.config.mjs` content:
 
@@ -74,7 +76,7 @@ export default defineConfig({
 });
 ```
 
-- [ ] **Step 3: Create robots.txt**
+- [x] **Step 3: Create robots.txt**
 
 Create `public/robots.txt`:
 
@@ -85,7 +87,7 @@ Allow: /
 Sitemap: https://watchboard.dev/sitemap-index.xml
 ```
 
-- [ ] **Step 4: Verify build succeeds**
+- [x] **Step 4: Verify build succeeds**
 
 ```bash
 npm run build
@@ -93,7 +95,7 @@ npm run build
 
 Expected: Build succeeds, `dist/sitemap-index.xml` and `dist/sitemap-0.xml` are generated.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add package.json package-lock.json astro.config.mjs public/robots.txt
@@ -107,7 +109,7 @@ git commit -m "feat(seo): add sitemap generation and robots.txt"
 **Files:**
 - Modify: `src/layouts/BaseLayout.astro:44` (after canonical link)
 
-- [ ] **Step 1: Add hreflang alternate links to BaseLayout.astro**
+- [x] **Step 1: Add hreflang alternate links to BaseLayout.astro**
 
 After the existing `<link rel="canonical" ...>` line (line 44), add hreflang tags:
 
@@ -119,7 +121,7 @@ After the existing `<link rel="canonical" ...>` line (line 44), add hreflang tag
 <link rel="alternate" hreflang="x-default" href={pageUrl} />
 ```
 
-- [ ] **Step 2: Verify build succeeds**
+- [x] **Step 2: Verify build succeeds**
 
 ```bash
 npm run build
@@ -127,7 +129,7 @@ npm run build
 
 Expected: Build succeeds. Check any HTML file in `dist/` for hreflang tags.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/layouts/BaseLayout.astro
@@ -141,7 +143,7 @@ git commit -m "feat(seo): add hreflang alternate links for i18n"
 **Files:**
 - Modify: `README.md`
 
-- [ ] **Step 1: Replace README.md with enhanced version**
+- [x] **Step 1: Replace README.md with enhanced version**
 
 The enhanced README adds:
 - Shields.io badges (stars, last commit, license, tracker count, build status)
@@ -395,11 +397,11 @@ This platform aggregates publicly available information from multiple sources an
 MIT — use freely, attribute if you'd like.
 ```
 
-- [ ] **Step 2: Verify links are correct**
+- [x] **Step 2: Verify links are correct**
 
 Check that the base URL in the README links (`watchboard.dev/`) matches the live site. The old README used `artemiopadilla.github.io/watchboard/` — the new one uses the custom domain.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add README.md
@@ -413,7 +415,7 @@ git commit -m "docs: enhance README with badges, features section, and collapsib
 **Files:**
 - Create: `CONTRIBUTING.md`
 
-- [ ] **Step 1: Create CONTRIBUTING.md**
+- [x] **Step 1: Create CONTRIBUTING.md**
 
 ```markdown
 # Contributing to Watchboard
@@ -484,7 +486,7 @@ Each tracker has JSON data files validated by Zod schemas in `src/lib/schemas.ts
 Open a [Discussion](https://github.com/ArtemioPadilla/watchboard/discussions) or file an issue.
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add CONTRIBUTING.md
@@ -501,7 +503,7 @@ git commit -m "docs: add CONTRIBUTING.md with contributor guide"
 - Create: `.github/ISSUE_TEMPLATE/bug-report.yml`
 - Create: `.github/ISSUE_TEMPLATE/config.yml`
 
-- [ ] **Step 1: Create template chooser config**
+- [x] **Step 1: Create template chooser config**
 
 Create `.github/ISSUE_TEMPLATE/config.yml`:
 
@@ -513,7 +515,7 @@ contact_links:
     about: Ask questions or suggest ideas
 ```
 
-- [ ] **Step 2: Create tracker request template**
+- [x] **Step 2: Create tracker request template**
 
 Create `.github/ISSUE_TEMPLATE/tracker-request.yml`:
 
@@ -578,7 +580,7 @@ body:
       description: Any primary sources, news outlets, or references (optional)
 ```
 
-- [ ] **Step 3: Create data correction template**
+- [x] **Step 3: Create data correction template**
 
 Create `.github/ISSUE_TEMPLATE/data-correction.yml`:
 
@@ -628,7 +630,7 @@ body:
       required: true
 ```
 
-- [ ] **Step 4: Create bug report template**
+- [x] **Step 4: Create bug report template**
 
 Create `.github/ISSUE_TEMPLATE/bug-report.yml`:
 
@@ -670,7 +672,7 @@ body:
       description: How can we reproduce this?
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add .github/ISSUE_TEMPLATE/
@@ -686,7 +688,7 @@ git commit -m "feat: add GitHub issue templates for tracker requests, data corre
 
 This script reads the latest digest entries from all updated trackers and generates platform-specific social media post drafts.
 
-- [ ] **Step 1: Create the script**
+- [x] **Step 1: Create the script**
 
 Create `scripts/generate-social-drafts.ts`:
 
@@ -872,7 +874,7 @@ function main() {
 main();
 ```
 
-- [ ] **Step 2: Test locally**
+- [x] **Step 2: Test locally**
 
 ```bash
 npx tsx scripts/generate-social-drafts.ts
@@ -880,7 +882,7 @@ npx tsx scripts/generate-social-drafts.ts
 
 Expected: Either generates drafts (if any tracker was updated today) or prints "No trackers updated today". Should not error.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add scripts/generate-social-drafts.ts
@@ -894,7 +896,7 @@ git commit -m "feat: add social draft generation script for post-update social m
 **Files:**
 - Modify: `.github/workflows/update-data.yml:665` (after "Collect metrics" step, before "Commit and push metrics")
 
-- [ ] **Step 1: Add social draft generation step**
+- [x] **Step 1: Add social draft generation step**
 
 In `.github/workflows/update-data.yml`, add this step after the "Collect metrics" step (line 663) and before the "Commit and push metrics" step (line 665):
 
@@ -909,7 +911,7 @@ In `.github/workflows/update-data.yml`, add this step after the "Collect metrics
           fi
 ```
 
-- [ ] **Step 2: Update the "Commit and push metrics" step to also commit social drafts**
+- [x] **Step 2: Update the "Commit and push metrics" step to also commit social drafts**
 
 In the "Commit and push metrics" step, change the `git add` line to include social drafts:
 
@@ -934,7 +936,7 @@ With:
           if git diff --cached --quiet public/_metrics/ public/_social/; then
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .github/workflows/update-data.yml
@@ -948,7 +950,7 @@ git commit -m "feat(ci): integrate social draft generation into nightly pipeline
 **Files:**
 - Create: `.github/workflows/weekly-digest.yml`
 
-- [ ] **Step 1: Create the weekly digest workflow**
+- [x] **Step 1: Create the weekly digest workflow**
 
 Create `.github/workflows/weekly-digest.yml`:
 
@@ -1101,7 +1103,7 @@ jobs:
           done
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add .github/workflows/weekly-digest.yml
@@ -1115,7 +1117,7 @@ git commit -m "feat(ci): add weekly digest workflow for automated social content
 **Files:**
 - Create: `src/pages/guide.astro`
 
-- [ ] **Step 1: Create the guide page**
+- [x] **Step 1: Create the guide page**
 
 Create `src/pages/guide.astro`:
 
@@ -1354,7 +1356,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </style>
 ```
 
-- [ ] **Step 2: Verify build succeeds**
+- [x] **Step 2: Verify build succeeds**
 
 ```bash
 npm run build
@@ -1362,7 +1364,7 @@ npm run build
 
 Expected: Build succeeds. `dist/watchboard/guide/index.html` exists.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/pages/guide.astro
@@ -1373,7 +1375,7 @@ git commit -m "feat: add 'Build Your Own Tracker' guide page"
 
 ### Task 10: Final Verification
 
-- [ ] **Step 1: Full build check**
+- [x] **Step 1: Full build check**
 
 ```bash
 npm run build
@@ -1381,7 +1383,7 @@ npm run build
 
 Expected: Clean build with no errors. All new pages (guide, sitemap) present in `dist/`.
 
-- [ ] **Step 2: Verify sitemap output**
+- [x] **Step 2: Verify sitemap output**
 
 ```bash
 cat dist/sitemap-index.xml
@@ -1390,7 +1392,7 @@ cat dist/sitemap-0.xml | head -50
 
 Expected: Sitemap includes all tracker pages, guide page, home page.
 
-- [ ] **Step 3: Verify robots.txt**
+- [x] **Step 3: Verify robots.txt**
 
 ```bash
 cat dist/robots.txt
@@ -1398,7 +1400,7 @@ cat dist/robots.txt
 
 Expected: Contains `Sitemap: https://watchboard.dev/sitemap-index.xml`
 
-- [ ] **Step 4: Test social draft script**
+- [x] **Step 4: Test social draft script**
 
 ```bash
 npx tsx scripts/generate-social-drafts.ts
@@ -1406,7 +1408,7 @@ npx tsx scripts/generate-social-drafts.ts
 
 Expected: Runs without error (may produce 0 drafts if no trackers updated today).
 
-- [ ] **Step 5: Verify all files committed**
+- [x] **Step 5: Verify all files committed**
 
 ```bash
 git status

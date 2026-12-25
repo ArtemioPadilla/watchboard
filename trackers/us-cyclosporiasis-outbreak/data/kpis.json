@@ -1,17 +1,5 @@
 [
   {
-    "id": "kpi-outbreak-status",
-    "label": "Taylor Farms Multistate Outbreak Status",
-    "value": "Declared Over",
-    "color": "green",
-    "source": "CDC / FDA",
-    "contested": false,
-    "delta": "changed",
-    "deltaNote": "CDC and FDA declared the outbreak over Sept 11, 2026 at 12,883 illnesses, 570 hospitalizations, 2 deaths, 21 states; FDA closed its investigation Oct 2 without establishing a root cause and committed to ten actions before the 2027 season",
-    "trend": "stable",
-    "lastUpdated": "2026-12-22"
-  },
-  {
     "id": "kpi-confirmed-cases-national",
     "label": "Lab-Confirmed Cases (Season, Since May 1)",
     "value": "21,642",
@@ -72,7 +60,7 @@
   },
   {
     "id": "kpi-multistate-outbreak-cases",
-    "label": "Multistate Outbreak Cases (Taylor Farms Lettuce) — Outbreak Closed",
+    "label": "Multistate Outbreak Cases (Taylor Farms Lettuce)",
     "value": "12,883",
     "color": "amber",
     "source": "CDC",
@@ -112,7 +100,6 @@
     "color": "red",
     "source": "Michigan Department of Health and Human Services",
     "contested": false,
-    "delta": "0",
     "deltaNote": "unchanged since first reported Aug 3",
     "trend": "stable",
     "lastUpdated": "2026-12-22"

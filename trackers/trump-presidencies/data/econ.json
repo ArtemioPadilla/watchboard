@@ -1,48 +1,5 @@
 [
   {
-    "id": "china-tariff-rate-trend",
-    "label": "US Tariff Rate on Chinese Imports",
-    "value": "145%",
-    "change": "+120pp since Jan 2025; IEEPA tariffs struck by SCOTUS Feb 2026 but China rate maintained via Section 301",
-    "direction": "up",
-    "sparkData": [
-      7,
-      7,
-      25,
-      25,
-      25,
-      30,
-      35,
-      55,
-      145
-    ],
-    "color": "#c0392b",
-    "source": "Office of the US Trade Representative",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
-  },
-  {
-    "id": "avg-us-tariff-rate",
-    "label": "Average US Effective Tariff Rate (Sep 18, 2026 — Graham Act Adds 100% Tariff Authority on Russian-Oil Buyers)",
-    "value": "~10-12.5% baseline + sector tariffs (up to 100% authorized on Russia-oil buyers)",
-    "change": "Sep 18: Trump signed the Lindsey O. Graham Sanctioning Russia and Iran Act, authorizing tariffs up to 100% on countries — chiefly China and India — buying Russian oil/gas or evading sanctions; not yet exercised. Aug 21: US-Canada talks collapsed; 50% Section 338 tariffs on ~$20B of Canadian goods took effect. Aug 24: Trump vowed to raise Canada auto/parts/steel tariffs to 50% effective Jan 1, 2027. Aug 25: Canada retaliated with ~$19.94B (C$27.6B) in dollar-for-dollar counter-tariffs on ~700 US products, effective Sept 8, plus a C$7.5B support package. Jul 23: USTR finalized Section 301 forced-labor tariffs (10-12.5%) on 80+ partners incl. Mexico, India, UK, replacing expired 10% Section 122 tariff. China remains 145% via Section 301. Average household paying ~$1,500+/yr in added tariff costs per Moody's/PIIE.",
-    "direction": "up",
-    "sparkData": [
-      2.5,
-      3.0,
-      4.0,
-      6.0,
-      12.0,
-      27.0,
-      22.0,
-      10.0,
-      10.0,
-      11.5
-    ],
-    "color": "#e67e22",
-    "source": "USTR / CBP / Peterson Institute / CNBC / Tax Foundation",
-    "lastUpdated": "2026-09-18T00:00:00.000Z"
-  },
-  {
     "id": "us-gdp-growth",
     "label": "US GDP Growth Rate (Annual)",
     "value": "2.2% (2026 est.)",
@@ -62,50 +19,6 @@
     "color": "#e67e22",
     "source": "Goldman Sachs / Bureau of Economic Analysis",
     "lastUpdated": "2026-03-21T06:00:00.000Z"
-  },
-  {
-    "id": "us-unemployment-rate",
-    "label": "US Unemployment Rate (Aug 2026 — Payrolls Surge 162K, Triple Forecasts)",
-    "value": "4.1%",
-    "change": "Aug 2026 NFP (released Sep 4): payrolls jumped 162,000, nearly triple the ~56K consensus, vs. July's revised +21,000; unemployment held steady at 4.1%; June revised up to +31,000 and July up to +21,000 (combined +55,000 upward revision); bars/restaurants led gains, information-sector jobs fell",
-    "direction": "down",
-    "sparkData": [
-      4.8,
-      4.1,
-      3.5,
-      14.8,
-      5.4,
-      3.9,
-      3.6,
-      4.3,
-      4.1,
-      4.1
-    ],
-    "color": "#e67e22",
-    "source": "Bureau of Labor Statistics / CNBC",
-    "lastUpdated": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "id": "us-national-debt",
-    "label": "US National Debt (Surpassed $40T Aug 18-19, 2026)",
-    "value": "$40.05 Trillion",
-    "change": "+$19.4T since 2017; crossed $40T months ahead of forecasts, just 5 months after $39T in March 2026; debt-to-GDP near record 123%; OBBBA adds est. $4.1T more over 10 years",
-    "direction": "up",
-    "sparkData": [
-      20.0,
-      21.5,
-      22.7,
-      27.7,
-      29.6,
-      31.4,
-      33.2,
-      36.6,
-      40.05
-    ],
-    "color": "#c0392b",
-    "source": "US Treasury Department / CBS News / CBO",
-    "lastUpdated": "2026-08-19T00:00:00.000Z",
-    "sourceUrl": "https://www.cbsnews.com/news/national-debt-tops-40-trillion-doubles/"
   },
   {
     "id": "annual-federal-deficit",
@@ -130,9 +43,9 @@
   },
   {
     "id": "federal-reserve-rate",
-    "label": "Federal Funds Rate (Sep 16, 2026 — First Hike in Over 3 Years, Fed Raises to 3.75%–4.00%)",
-    "value": "3.75–4.00% (hiked)",
-    "change": "Sep 16, 2026: FOMC voted unanimously to raise the federal funds rate a quarter point to 3.75-4.00%, the first hike since July 2023 and a reversal from Warsh's prior holds. Officials cited persistently elevated inflation driven largely by fuel prices tied to the Iran war's effect on oil markets; updated projections point to one more hike before year-end with rates then holding through 2027. Jul 29, 2026: FOMC had voted 9-3 to hold at 3.5-3.75%, with all three dissenters favoring a hike. Kevin Warsh was sworn in as Fed Chair May 22, 2026.",
+    "label": "Federal Funds Rate",
+    "value": "4.00–4.25%",
+    "change": "",
     "direction": "up",
     "sparkData": [
       0.25,
@@ -147,16 +60,15 @@
       3.875
     ],
     "color": "#e67e22",
-    "source": "Federal Reserve / Al Jazeera / NPR / CNBC",
-    "lastUpdated": "2026-09-16T18:00:00.000Z",
-    "sourceUrl": "https://www.aljazeera.com/economy/2026/9/16/us-fed-raises-interest-rates-as-inflation-weighs-on-economy"
+    "source": "Federal Reserve target range (BIS policy-rate series), Dec 23, 2026",
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "brent-crude-oil-price",
-    "label": "Brent Crude Oil Price (Aug 27, 2026 — Trump 'Not in a Hurry' on Iran Talks; Oil ~$87/bbl)",
-    "value": "~$87/bbl",
-    "change": "Aug 27: Brent settled around $86.93-$87.65/bbl, down roughly 1% on the day but up nearly 6% over the trailing month as the Iran war nears its six-month mark. Trump told Al Jazeera he is 'not in a hurry' for Iran to return to negotiations and has 'no time schedule'; Press Secretary Leavitt confirmed no active talks are underway, with the administration leaning on Bessent's sanctions campaign instead of new strikes.",
-    "direction": "down",
+    "label": "Brent Crude",
+    "value": "$93.05",
+    "change": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
+    "direction": "up",
     "sparkData": [
       78,
       82,
@@ -170,37 +82,15 @@
       87
     ],
     "color": "#e67e22",
-    "source": "Trading Economics / Eastern Herald / Al Jazeera / Bloomberg / Reuters",
-    "lastUpdated": "2026-08-27T00:00:00.000Z"
-  },
-  {
-    "id": "dow-jones-index",
-    "label": "Dow Jones (Sep 22, 2026 — AI Rally Pushes Nasdaq to Record as Trump-Xi Summit, UN Diplomacy Loom)",
-    "value": "~51,864 (Sep 22, 2026)",
-    "change": "Sep 22: Dow slipped 185 pts (-0.36%) to 51,863.69 while the Nasdaq hit a fresh record (+0.45% to 27,244.28) on an AI-chip rally (Nvidia, Micron, SanDisk) and falling oil prices, even as Trump's escalatory UN speech on Iran pushed Treasury yields higher; S&P 500 closed roughly flat at 7,764.64. Markets were positioning for Xi Jinping's Sep 23-25 state visit, with analysts expecting incremental trade/AI progress rather than a breakthrough ahead of the November trade-truce deadline. Since the Apr 3-4 tariff-driven crash (Dow ~47,917 by Apr 10), the index has gained roughly 8% amid the AI-led rally.",
-    "direction": "up",
-    "sparkData": [
-      19800,
-      26500,
-      28600,
-      29500,
-      36000,
-      33000,
-      37700,
-      40900,
-      47917,
-      51864
-    ],
-    "color": "#e67e22",
-    "source": "CNBC / Bloomberg / Yahoo Finance / NYSE",
-    "lastUpdated": "2026-09-22T21:00:00.000Z"
+    "source": "U.S. Energy Information Administration, 2026-12-22",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "consumer-price-index-cpi",
-    "label": "CPI Inflation Rate — Aug 2026 (3.4% y/y, Cooling From April's Three-Year High)",
-    "value": "3.4% (Aug 2026)",
-    "change": "BLS released the August 2026 CPI report Sep 11, 2026: all-items CPI-U up 3.4% y/y (index 334.980), matching July, after peaking at 3.8% y/y in April during the Iran war oil shock; core CPI (ex food/energy) up 2.4% y/y; monthly CPI-U rose 0.4% seasonally adjusted in August after +0.1% in July; CPI-W up 3.5% y/y.",
-    "direction": "down",
+    "label": "CPI Inflation (Year on Year)",
+    "value": "3.7%",
+    "change": "",
+    "direction": "up",
     "sparkData": [
       2.1,
       1.9,
@@ -214,8 +104,8 @@
       3.4
     ],
     "color": "#e67e22",
-    "source": "Bureau of Labor Statistics",
-    "lastUpdated": "2026-09-11T08:30:00.000Z"
+    "source": "US Bureau of Labor Statistics, CPI on a year earlier (FRED), Nov 2026",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "us-trade-deficit",
@@ -323,27 +213,6 @@
     "lastUpdated": "2026-03-21T06:00:00.000Z"
   },
   {
-    "id": "doge-federal-spending-cuts",
-    "label": "DOGE Claimed Savings — DISBANDED May 30, 2026 (Musk SGE Contract Expired; Functions Absorbed by OPM)",
-    "value": "$215B+ (claimed; disputed)",
-    "change": "DISBANDED May 30: Musk's SGE contract expired; OPM absorbed functions. Cato: 'no noticeable effect on spending trajectory'; federal expenditures rose YoY; firings/rehiring cost est. $135B; IRS projects $500B in lost revenue. Trump confident DOGE will cull $1T over time.",
-    "direction": "down",
-    "sparkData": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      30,
-      80,
-      140,
-      215
-    ],
-    "color": "#e67e22",
-    "source": "DOGE (doge.gov) / Cato Institute / GAO / TIME / CBS News",
-    "lastUpdated": "2026-05-31T14:00:00.000Z"
-  },
-  {
     "id": "manufacturing-jobs",
     "label": "US Manufacturing Employment",
     "value": "12.8M jobs (2025)",
@@ -366,9 +235,9 @@
   },
   {
     "id": "10yr-treasury-yield",
-    "label": "10-Year Treasury Yield (Sep 23, 2026 — 5-Year Note Breaches 5% for First Time Since 2007, 10yr Holds ~5%)",
-    "value": "~5.0% (Sep 23, 2026)",
-    "change": "Sep 23, 2026: the 5-year Treasury yield jumped 20bps to 5.03%, breaching 5% for the first time since 2007 and topping its prior 2023 hiking-cycle peak of 4.99%, as strong economic data and inflation pressure from the Iran war fueled bets on further Fed hikes; the 10-year held near the 5% level reached earlier in the week. Trump's escalatory Sep 22 UN speech on Iran added to the move by dimming hopes of restored Middle East fuel exports. Rate-hike odds for the Fed's next meeting rose further after the Sep 16 quarter-point hike to 3.75-4.00%; markets now see minimal chance of any 2026 rate cut.",
+    "label": "US 10-Year Treasury Yield",
+    "value": "5.04%",
+    "change": "+0.01 pp since Dec 23, +0.13 pp in 30 days, -0.13 pp in 90 days",
     "direction": "up",
     "sparkData": [
       2.4,
@@ -383,7 +252,7 @@
       5.0
     ],
     "color": "#c0392b",
-    "source": "Bloomberg / Wolf Street / CNBC / Trading Economics",
-    "lastUpdated": "2026-09-23T00:00:00.000Z"
+    "source": "U.S. Department of the Treasury, 2026-12-24",
+    "lastUpdated": "2026-12-24"
   }
 ]

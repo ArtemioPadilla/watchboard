@@ -1,5 +1,7 @@
 # Pipeline Isolation (RSS + Metrics) — Implementation Plan
 
+> **Status (2026-12-24):** done. The `pipeline` field, `/rss/breaking.xml` and the per-pipeline view of `/metrics/` are live.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Tag digests and metrics by pipeline source so RSS feeds support category filtering, a new `/rss/breaking.xml` serves hourly-only items, and the metrics dashboard tracks pipeline health independently.
@@ -39,7 +41,7 @@
 **Files:**
 - Modify: `src/lib/schemas.ts:221-226,264-270`
 
-- [ ] **Step 1: Add source to DigestEntrySchema**
+- [x] **Step 1: Add source to DigestEntrySchema**
 
 In `src/lib/schemas.ts`, find the `DigestEntrySchema` (line 221). Replace it:
 
@@ -53,7 +55,7 @@ export const DigestEntrySchema = z.object({
 });
 ```
 
-- [ ] **Step 2: Add pipeline to MetricsIndexEntrySchema**
+- [x] **Step 2: Add pipeline to MetricsIndexEntrySchema**
 
 Find `MetricsIndexEntrySchema` (line 264). Replace it:
 
@@ -68,12 +70,12 @@ export const MetricsIndexEntrySchema = z.object({
 });
 ```
 
-- [ ] **Step 3: Run tests**
+- [x] **Step 3: Run tests**
 
 Run: `npx vitest run 2>&1 | tail -5`
 Expected: All tests pass (existing data files parse with defaults)
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/lib/schemas.ts
@@ -87,11 +89,11 @@ git commit -m "feat(pipeline): add source to DigestEntrySchema, pipeline to Metr
 **Files:**
 - Modify: `src/pages/rss.xml.ts`
 
-- [ ] **Step 1: Read the current file**
+- [x] **Step 1: Read the current file**
 
 Read `src/pages/rss.xml.ts` to understand its structure. It uses `@astrojs/rss` and maps digests to RSS items.
 
-- [ ] **Step 2: Add category and update GUID**
+- [x] **Step 2: Add category and update GUID**
 
 The `@astrojs/rss` library supports `customData` on each item for arbitrary XML. Update the items mapping to include a `<category>` element and a source-aware GUID.
 
@@ -111,12 +113,12 @@ The exact shape depends on how the current code structures items. Read the file 
 
 Also ensure the `d.source` field is available — it comes from `DigestEntrySchema` which now includes `source` with a default of `'daily'`.
 
-- [ ] **Step 3: Verify build**
+- [x] **Step 3: Verify build**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds. Check `dist/rss.xml` contains `<category>daily</category>` in items.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/rss.xml.ts
@@ -130,7 +132,7 @@ git commit -m "feat(rss): add <category> tags to global RSS feed"
 **Files:**
 - Modify: `src/pages/[tracker]/rss.xml.ts`
 
-- [ ] **Step 1: Add category to per-tracker feed**
+- [x] **Step 1: Add category to per-tracker feed**
 
 Same change as Task 2 but for the per-tracker feed. Read the file, find the items mapping, and add `customData` with the category:
 
@@ -138,12 +140,12 @@ Same change as Task 2 but for the per-tracker feed. Read the file, find the item
 customData: `<category>${digest.source || 'daily'}</category>`,
 ```
 
-- [ ] **Step 2: Verify build**
+- [x] **Step 2: Verify build**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add "src/pages/[tracker]/rss.xml.ts"
@@ -157,7 +159,7 @@ git commit -m "feat(rss): add <category> tags to per-tracker RSS feeds"
 **Files:**
 - Create: `src/pages/rss/breaking.xml.ts`
 
-- [ ] **Step 1: Create the breaking feed**
+- [x] **Step 1: Create the breaking feed**
 
 Create `src/pages/rss/breaking.xml.ts`. This is a filtered version of the global feed — only `source === 'breaking'` items:
 
@@ -217,16 +219,16 @@ export function GET(context: APIContext) {
 }
 ```
 
-- [ ] **Step 2: Create the rss directory**
+- [x] **Step 2: Create the rss directory**
 
 Ensure `src/pages/rss/` directory exists (it will be created automatically when the file is written).
 
-- [ ] **Step 3: Verify build**
+- [x] **Step 3: Verify build**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds. Check `dist/rss/breaking.xml` exists.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/rss/breaking.xml.ts
@@ -240,7 +242,7 @@ git commit -m "feat(rss): add /rss/breaking.xml endpoint for hourly breaking new
 **Files:**
 - Modify: `src/layouts/BaseLayout.astro:72`
 
-- [ ] **Step 1: Add the breaking feed link**
+- [x] **Step 1: Add the breaking feed link**
 
 Find line 72 where the RSS `<link rel="alternate">` is defined. Add a second link for the breaking feed AFTER the existing one:
 
@@ -248,12 +250,12 @@ Find line 72 where the RSS `<link rel="alternate">` is defined. Add a second lin
 <link rel="alternate" type="application/rss+xml" title="Watchboard Breaking News RSS" href={`${basePath}rss/breaking.xml`} />
 ```
 
-- [ ] **Step 2: Verify build**
+- [x] **Step 2: Verify build**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/layouts/BaseLayout.astro
@@ -267,7 +269,7 @@ git commit -m "feat(rss): add breaking news RSS discovery link to BaseLayout"
 **Files:**
 - Modify: `.github/workflows/hourly-scan.yml`
 
-- [ ] **Step 1: Update the hourly update prompt**
+- [x] **Step 1: Update the hourly update prompt**
 
 Find the "Update tracker data" step in `hourly-scan.yml` (around line 188). In the Claude Code prompt that instructs the AI to write tracker data, add instructions to write a digest entry.
 
@@ -289,7 +291,7 @@ If NO: prepend a new entry:
 Write the updated array back to digests.json.
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add .github/workflows/hourly-scan.yml
@@ -303,7 +305,7 @@ git commit -m "feat(hourly): add digest entry writing for RSS visibility"
 **Files:**
 - Modify: `.github/workflows/update-data.yml`
 
-- [ ] **Step 1: Add pipeline field to metrics**
+- [x] **Step 1: Add pipeline field to metrics**
 
 Find the "Collect metrics" step in `update-data.yml` (around line 742). Find where it constructs the index entry JSON (the object with `file`, `timestamp`, `status`, `trackerCount`, `errorCount`). Add `"pipeline": "nightly"` to the object:
 
@@ -318,7 +320,7 @@ Find the "Collect metrics" step in `update-data.yml` (around line 742). Find whe
 }
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add .github/workflows/update-data.yml
@@ -332,7 +334,7 @@ git commit -m "feat(metrics): tag nightly runs with pipeline field"
 **Files:**
 - Modify: `.github/workflows/hourly-scan.yml`
 
-- [ ] **Step 1: Add metrics step to hourly workflow**
+- [x] **Step 1: Add metrics step to hourly workflow**
 
 After the hourly scan's commit step, add a new step that writes metrics. This mirrors the nightly finalize's metrics collection but simpler:
 
@@ -380,7 +382,7 @@ Add a new step after the existing commit/push step:
 
 Note: The exact shell commands depend on what temp files the hourly workflow already writes. Read the workflow to find what intermediate files exist (like `/tmp/hourly-updated-slugs.txt`) and adapt accordingly.
 
-- [ ] **Step 2: Add metrics commit to hourly workflow**
+- [x] **Step 2: Add metrics commit to hourly workflow**
 
 Ensure the hourly workflow's final commit step includes metrics files:
 
@@ -388,7 +390,7 @@ Ensure the hourly workflow's final commit step includes metrics files:
 git add public/_metrics/ || true
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add .github/workflows/hourly-scan.yml
@@ -402,7 +404,7 @@ git commit -m "feat(metrics): add hourly pipeline metrics collection"
 **Files:**
 - Modify: `src/components/islands/MetricsDashboard.tsx`
 
-- [ ] **Step 1: Add pipeline to the index entry type**
+- [x] **Step 1: Add pipeline to the index entry type**
 
 Find the `MetricsIndexEntry` interface (around line 5). Add `pipeline`:
 
@@ -417,7 +419,7 @@ interface MetricsIndexEntry {
 }
 ```
 
-- [ ] **Step 2: Add pipeline filter state**
+- [x] **Step 2: Add pipeline filter state**
 
 Find where state is declared. Add:
 
@@ -425,7 +427,7 @@ Find where state is declared. Add:
 const [pipelineFilter, setPipelineFilter] = useState<'all' | 'nightly' | 'hourly'>('all');
 ```
 
-- [ ] **Step 3: Add filter logic**
+- [x] **Step 3: Add filter logic**
 
 Find where `entries` (the metrics index array) is used. Add a filtered version:
 
@@ -438,7 +440,7 @@ const filteredEntries = useMemo(() => {
 
 Use `filteredEntries` instead of `entries` for all downstream rendering (table, calendar, KPIs).
 
-- [ ] **Step 4: Add filter toggle UI**
+- [x] **Step 4: Add filter toggle UI**
 
 Find the header area of the dashboard. Add a pill toggle before the existing content:
 
@@ -467,7 +469,7 @@ Find the header area of the dashboard. Add a pill toggle before the existing con
 </div>
 ```
 
-- [ ] **Step 5: Add pipeline column to run log table**
+- [x] **Step 5: Add pipeline column to run log table**
 
 Find the table that lists individual runs. Add a "Pipeline" column header and cell:
 
@@ -488,12 +490,12 @@ Cell:
 </td>
 ```
 
-- [ ] **Step 6: Verify build**
+- [x] **Step 6: Verify build**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/components/islands/MetricsDashboard.tsx
@@ -506,17 +508,17 @@ git commit -m "feat(metrics): add pipeline filter toggle to MetricsDashboard"
 
 **Files:** None (verification only)
 
-- [ ] **Step 1: Run all tests**
+- [x] **Step 1: Run all tests**
 
 Run: `npx vitest run 2>&1 | tail -10`
 Expected: All tests pass
 
-- [ ] **Step 2: Full build**
+- [x] **Step 2: Full build**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds
 
-- [ ] **Step 3: Verify RSS outputs**
+- [x] **Step 3: Verify RSS outputs**
 
 ```bash
 # Global feed should exist
@@ -535,7 +537,7 @@ grep '<title>' dist/rss/breaking.xml | head -2
 grep '<category>' dist/iran-conflict/rss.xml | head -3
 ```
 
-- [ ] **Step 4: Verify metrics schema**
+- [x] **Step 4: Verify metrics schema**
 
 ```bash
 # Check current index still parses (backward compat)
@@ -547,7 +549,7 @@ node -e "
 "
 ```
 
-- [ ] **Step 5: Final commit**
+- [x] **Step 5: Final commit**
 
 ```bash
 git add -A

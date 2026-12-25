@@ -12,15 +12,27 @@
   },
   {
     "id": "displaced-total",
-    "label": "People Displaced",
-    "value": "14 million+",
+    "label": "Displaced Inside Sudan",
+    "value": "8.68 million",
     "color": "red",
-    "source": "UN News / UNHCR / OCHA Apr 2026",
+    "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "contestNote": "9 million IDPs within Sudan + 4.4 million refugees in neighboring countries (Chad, Egypt, S. Sudan, Ethiopia); world's largest displacement crisis. Blue Nile alone: 73,000+ displaced into Ed Damazin since Eid; 4,000+ fled to Ethiopia in March from Blue Nile RSF-SPLM-N offensive.",
-    "trend": "up",
-    "lastUpdated": "2026-04-12T14:25:47.312Z",
-    "sourceUrl": "https://news.un.org/en/story/2026/04/1167281"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
+    "delta": "5.51 million more have gone back home",
+    "deltaNote": "Counted between October 28 and November 26, 2026. The 14 million often quoted adds refugees and people who have since returned."
+  },
+  {
+    "id": "returnees-total",
+    "label": "Returned to Their Home Areas",
+    "value": "5.51 million",
+    "color": "blue",
+    "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
+    "contested": false,
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
+    "delta": "+2% in a month",
+    "trend": "up"
   },
   {
     "id": "food-insecure",
@@ -179,6 +191,7 @@
     "contested": false,
     "contestNote": "MSF reported 2,500 cholera cases in Khartoum in three weeks; Khartoum Ministry of Health recorded 633 cases and 24 deaths on May 23 alone. Over 1 million children at risk. Driven by near-total destruction of Khartoum water/sanitation infrastructure (80% of facilities damaged), collapsed sewage systems, and mass displacement returns. Reflects wider public health collapse: 37% of Sudan's health facilities non-functional.",
     "trend": "up",
-    "lastUpdated": "2026-05-27T14:37:22.000Z"
+    "lastUpdated": "2026-05-27T14:37:22.000Z",
+    "static": true
   }
 ]

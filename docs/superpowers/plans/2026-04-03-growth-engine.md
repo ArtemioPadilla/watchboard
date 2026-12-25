@@ -1,5 +1,7 @@
 # Growth Engine Implementation Plan
 
+> **Status (2026-12-24):** done, two tasks replaced. Event pages, per-event cards, news sitemap, FAQ schema, share, embed and briefings are live. Task 7 (homepage hero) was replaced by the day's edition on the home page; Task 13 (Buttondown form) by the newsletter on Resend (`/newsletter/`). Their steps are kept as a plain list.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Take Watchboard from 20 DAU to 1,000+ DAU via SEO content engine, improved first-visit experience, and viral sharing mechanics.
@@ -49,7 +51,7 @@
 - Create: `src/lib/event-slug.ts`
 - Create: `src/lib/event-slug.test.ts`
 
-- [ ] **Step 1: Write failing tests for slug generation**
+- [x] **Step 1: Write failing tests for slug generation**
 
 Create `src/lib/event-slug.test.ts`:
 
@@ -97,12 +99,12 @@ describe('eventPermalink', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `npx vitest run src/lib/event-slug.test.ts`
 Expected: FAIL — module `./event-slug` not found
 
-- [ ] **Step 3: Implement the slug utility**
+- [x] **Step 3: Implement the slug utility**
 
 Create `src/lib/event-slug.ts`:
 
@@ -136,12 +138,12 @@ export function eventPermalink(
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `npx vitest run src/lib/event-slug.test.ts`
 Expected: All 7 tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/event-slug.ts src/lib/event-slug.test.ts
@@ -156,7 +158,7 @@ git commit -m "feat(seo): add event slug generation utility"
 - Create: `src/pages/[tracker]/events/[...slug].astro`
 - Read: `src/lib/data.ts`, `src/lib/timeline-utils.ts`, `src/lib/event-slug.ts`
 
-- [ ] **Step 1: Create the event permalink page**
+- [x] **Step 1: Create the event permalink page**
 
 Create `src/pages/[tracker]/events/[...slug].astro`:
 
@@ -651,7 +653,7 @@ const breadcrumbSchema = {
 </style>
 ```
 
-- [ ] **Step 2: Update BaseLayout to accept head slot**
+- [x] **Step 2: Update BaseLayout to accept head slot**
 
 In `src/layouts/BaseLayout.astro`, the `<head>` tag needs a `<slot name="head" />` so that child pages can inject additional meta tags (OG image overrides, structured data, etc.).
 
@@ -661,7 +663,7 @@ Add this line inside `<head>`, just before the closing `</head>` tag (after the 
   <slot name="head" />
 ```
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds. New event pages appear in `dist/` under `{tracker}/events/` directories.
@@ -670,7 +672,7 @@ Verify a page exists:
 Run: `ls dist/iran-conflict/events/ | head -5`
 Expected: Several directories like `2026-03-31-idf-day32-170-targets/`
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/[tracker]/events/ src/layouts/BaseLayout.astro
@@ -685,7 +687,7 @@ git commit -m "feat(seo): add event permalink pages with NewsArticle schema"
 - Create: `src/pages/og/[tracker]/[eventSlug].png.ts`
 - Read: `src/pages/og/[tracker].png.ts` (existing pattern)
 
-- [ ] **Step 1: Create per-event OG image generator**
+- [x] **Step 1: Create per-event OG image generator**
 
 Create `src/pages/og/[tracker]/[eventSlug].png.ts`:
 
@@ -926,7 +928,7 @@ export const GET: APIRoute = async ({ props }) => {
 };
 ```
 
-- [ ] **Step 2: Build and verify**
+- [x] **Step 2: Build and verify**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds. OG images generated under `dist/og/{tracker}/` directories.
@@ -935,7 +937,7 @@ Verify:
 Run: `ls dist/og/iran-conflict/ | head -5`
 Expected: PNG files like `2026-03-31-idf-day32-170-targets.png`
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/pages/og/[tracker]/[eventSlug].png.ts
@@ -950,7 +952,7 @@ git commit -m "feat(seo): add per-event OG card images via satori"
 - Create: `src/pages/sitemap-news.xml.ts`
 - Modify: `public/robots.txt`
 
-- [ ] **Step 1: Create news sitemap endpoint**
+- [x] **Step 1: Create news sitemap endpoint**
 
 Create `src/pages/sitemap-news.xml.ts`:
 
@@ -1022,7 +1024,7 @@ function escapeXml(str: string): string {
 }
 ```
 
-- [ ] **Step 2: Update robots.txt**
+- [x] **Step 2: Update robots.txt**
 
 Add the news sitemap reference to `public/robots.txt` so it becomes:
 
@@ -1034,12 +1036,12 @@ Sitemap: https://watchboard.dev/sitemap-index.xml
 Sitemap: https://watchboard.dev/sitemap-news.xml
 ```
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 Run: `npm run build && cat dist/sitemap-news.xml | head -20`
 Expected: Valid XML with `<news:news>` entries for recent events.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/sitemap-news.xml.ts public/robots.txt
@@ -1053,7 +1055,7 @@ git commit -m "feat(seo): add Google News sitemap and update robots.txt"
 **Files:**
 - Modify: `src/pages/[tracker]/index.astro`
 
-- [ ] **Step 1: Add server-rendered latest events below HeroKpiCombo**
+- [x] **Step 1: Add server-rendered latest events below HeroKpiCombo**
 
 In `src/pages/[tracker]/index.astro`, add an import for `eventPermalink` in the frontmatter section (after the existing imports):
 
@@ -1081,7 +1083,7 @@ Then add this block between `<HeroKpiCombo>` and `<div class="theater-layout">` 
       </div>
 ```
 
-- [ ] **Step 2: Add the basePath variable computation**
+- [x] **Step 2: Add the basePath variable computation**
 
 In the frontmatter of `[tracker]/index.astro`, add (if not already present):
 
@@ -1090,7 +1092,7 @@ const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 ```
 
-- [ ] **Step 3: Add styles for the SEO event previews**
+- [x] **Step 3: Add styles for the SEO event previews**
 
 Add at the bottom of the existing `<style>` block in `[tracker]/index.astro`:
 
@@ -1143,7 +1145,7 @@ Add at the bottom of the existing `<style>` block in `[tracker]/index.astro`:
   }
 ```
 
-- [ ] **Step 4: Build and verify**
+- [x] **Step 4: Build and verify**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds.
@@ -1152,7 +1154,7 @@ Verify crawlable content:
 Run: `grep -c 'seo-event-link' dist/iran-conflict/index.html`
 Expected: 5 (one per previewed event)
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/pages/[tracker]/index.astro
@@ -1166,7 +1168,7 @@ git commit -m "feat(seo): add server-rendered event previews on tracker pages"
 **Files:**
 - Modify: `src/layouts/BaseLayout.astro`
 
-- [ ] **Step 1: Add WebSite SearchAction schema**
+- [x] **Step 1: Add WebSite SearchAction schema**
 
 In `src/layouts/BaseLayout.astro`, replace the existing JSON-LD script block (lines 51-57) with:
 
@@ -1194,12 +1196,12 @@ In `src/layouts/BaseLayout.astro`, replace the existing JSON-LD script block (li
   })} />
 ```
 
-- [ ] **Step 2: Build and verify**
+- [x] **Step 2: Build and verify**
 
 Run: `npm run build && grep -o 'SearchAction' dist/index.html | head -1`
 Expected: `SearchAction`
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/layouts/BaseLayout.astro
@@ -1214,7 +1216,7 @@ git commit -m "feat(seo): add WebSite SearchAction schema for Google sitelinks"
 - Create: `src/components/static/HeroSection.astro`
 - Modify: `src/pages/index.astro`
 
-- [ ] **Step 1: Create HeroSection component**
+- **Step 1: Create HeroSection component**
 
 Create `src/components/static/HeroSection.astro`:
 
@@ -1375,7 +1377,7 @@ const { trackerCount, updatedTodayCount, weeklyEventCount, breakingHeadline, bre
 </style>
 ```
 
-- [ ] **Step 2: Create TrustStrip component**
+- **Step 2: Create TrustStrip component**
 
 Create `src/components/static/TrustStrip.astro`:
 
@@ -1427,7 +1429,7 @@ const { trackerCount, totalEvents, githubUrl, basePath } = Astro.props;
 </style>
 ```
 
-- [ ] **Step 3: Create StartHereRow component**
+- **Step 3: Create StartHereRow component**
 
 Create `src/components/static/StartHereRow.astro`:
 
@@ -1568,7 +1570,7 @@ function relativeTime(dateStr: string): string {
 </style>
 ```
 
-- [ ] **Step 4: Integrate into index.astro**
+- **Step 4: Integrate into index.astro**
 
 In `src/pages/index.astro`, add imports at the top of the frontmatter:
 
@@ -1636,7 +1638,7 @@ Then in the HTML template, add these three components **before** the CommandCent
 
 Add a closing `</div>` after the CommandCenter island.
 
-- [ ] **Step 5: Build and verify**
+- **Step 5: Build and verify**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds.
@@ -1645,7 +1647,7 @@ Verify hero appears:
 Run: `grep 'hero-tagline' dist/index.html | head -1`
 Expected: Contains the tagline text.
 
-- [ ] **Step 6: Commit**
+- **Step 6: Commit**
 
 ```bash
 git add src/components/static/HeroSection.astro src/components/static/TrustStrip.astro src/components/static/StartHereRow.astro src/pages/index.astro
@@ -1659,7 +1661,7 @@ git commit -m "feat(ux): add homepage hero section, trust strip, and trending ro
 **Files:**
 - Modify: `src/components/islands/CommandCenter/CommandCenter.tsx`
 
-- [ ] **Step 1: Remove WelcomeOverlay and add toast**
+- [x] **Step 1: Remove WelcomeOverlay and add toast**
 
 In `src/components/islands/CommandCenter/CommandCenter.tsx`:
 
@@ -1710,12 +1712,12 @@ Add this JSX at the end of the component's return, before the closing fragment:
 )}
 ```
 
-- [ ] **Step 2: Build and verify**
+- [x] **Step 2: Build and verify**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds. No references to WelcomeOverlay in output.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/CommandCenter.tsx
@@ -1729,7 +1731,7 @@ git commit -m "feat(ux): replace WelcomeOverlay with non-blocking toast"
 **Files:**
 - Create: `src/components/static/ShareButton.astro`
 
-- [ ] **Step 1: Create the ShareButton component**
+- [x] **Step 1: Create the ShareButton component**
 
 Create `src/components/static/ShareButton.astro`:
 
@@ -1825,12 +1827,12 @@ const { url, title } = Astro.props;
 </style>
 ```
 
-- [ ] **Step 2: Build and verify**
+- [x] **Step 2: Build and verify**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds. ShareButton is already used by event permalink pages (Task 2).
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/static/ShareButton.astro
@@ -1845,7 +1847,7 @@ git commit -m "feat(viral): add ShareButton component with native share + clipbo
 - Create: `src/components/static/EmbedModal.astro`
 - Modify: `src/pages/[tracker]/index.astro`
 
-- [ ] **Step 1: Create EmbedModal component**
+- [x] **Step 1: Create EmbedModal component**
 
 Create `src/components/static/EmbedModal.astro`:
 
@@ -2038,7 +2040,7 @@ const snippet = `<iframe src="${embedUrl}" width="360" height="220" style="borde
 </style>
 ```
 
-- [ ] **Step 2: Add embed button to tracker dashboard**
+- [x] **Step 2: Add embed button to tracker dashboard**
 
 In `src/pages/[tracker]/index.astro`, add the import:
 
@@ -2052,7 +2054,7 @@ Add the `<EmbedModal>` component in the desktop layout, just before `<SourceLege
       <EmbedModal trackerSlug={config.slug} trackerName={config.shortName} />
 ```
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds.
@@ -2061,7 +2063,7 @@ Verify:
 Run: `grep 'embed-trigger' dist/iran-conflict/index.html | head -1`
 Expected: Contains the embed button HTML.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/static/EmbedModal.astro src/pages/[tracker]/index.astro
@@ -2076,7 +2078,7 @@ git commit -m "feat(viral): add embed discovery modal on tracker pages"
 - Create: `src/pages/briefing/[date].astro`
 - Create: `src/pages/briefing/index.astro`
 
-- [ ] **Step 1: Create daily briefing page**
+- [x] **Step 1: Create daily briefing page**
 
 Create `src/pages/briefing/[date].astro`:
 
@@ -2346,7 +2348,7 @@ const nextDate = new Date(dateObj.getTime() + 86400_000).toISOString().split('T'
 </style>
 ```
 
-- [ ] **Step 2: Create briefing index page**
+- [x] **Step 2: Create briefing index page**
 
 Create `src/pages/briefing/index.astro`:
 
@@ -2465,7 +2467,7 @@ const sortedDates = [...dateCountMap.entries()]
 </style>
 ```
 
-- [ ] **Step 3: Build and verify**
+- [x] **Step 3: Build and verify**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds. Briefing pages generated under `dist/briefing/`.
@@ -2474,7 +2476,7 @@ Verify:
 Run: `ls dist/briefing/ | head -10`
 Expected: Date directories and an `index.html`.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/briefing/
@@ -2488,7 +2490,7 @@ git commit -m "feat(seo): add daily briefing pages with cross-tracker summaries"
 **Files:**
 - Modify: `src/pages/[tracker]/index.astro`
 
-- [ ] **Step 1: Add FAQ schema and intro section**
+- [x] **Step 1: Add FAQ schema and intro section**
 
 In `src/pages/[tracker]/index.astro`, add this to the frontmatter after the `statusLabel` computation:
 
@@ -2572,7 +2574,7 @@ Add styles:
   }
 ```
 
-- [ ] **Step 2: Build and verify**
+- [x] **Step 2: Build and verify**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds.
@@ -2581,7 +2583,7 @@ Verify FAQ schema:
 Run: `grep -o 'FAQPage' dist/iran-conflict/index.html | head -1`
 Expected: `FAQPage`
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/pages/[tracker]/index.astro
@@ -2596,7 +2598,7 @@ git commit -m "feat(seo): add FAQ schema and intro section to tracker pages"
 - Modify: `src/components/static/HeroSection.astro`
 - Modify: `src/components/static/Footer.astro` (for tracker pages)
 
-- [ ] **Step 1: Add email signup to HeroSection**
+- **Step 1: Add email signup to HeroSection**
 
 In `src/components/static/HeroSection.astro`, add an email form below the CTAs inside `hero-content`:
 
@@ -2654,12 +2656,12 @@ Add styles:
 
 **Note:** Replace `watchboard` in the Buttondown URL with the actual Buttondown username once the account is created. This can be a placeholder initially.
 
-- [ ] **Step 2: Build and verify**
+- **Step 2: Build and verify**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds. Form appears in homepage HTML.
 
-- [ ] **Step 3: Commit**
+- **Step 3: Commit**
 
 ```bash
 git add src/components/static/HeroSection.astro
@@ -2672,17 +2674,17 @@ git commit -m "feat(viral): add email digest signup form to homepage hero"
 
 **Files:** None (verification only)
 
-- [ ] **Step 1: Full build**
+- [x] **Step 1: Full build**
 
 Run: `npm run build 2>&1 | tail -30`
 Expected: Build succeeds with no errors. All new pages generated.
 
-- [ ] **Step 2: Verify page counts**
+- [x] **Step 2: Verify page counts**
 
 Run: `find dist -name 'index.html' | wc -l`
 Expected: Significantly more pages than before (event permalinks + briefings added).
 
-- [ ] **Step 3: Spot-check key pages**
+- [x] **Step 3: Spot-check key pages**
 
 Run: `grep 'NewsArticle' dist/iran-conflict/events/*/index.html | head -3`
 Expected: NewsArticle schema present on event pages.
@@ -2696,7 +2698,7 @@ Expected: FAQ schema present on tracker pages.
 Run: `cat dist/sitemap-news.xml | head -10`
 Expected: Valid news sitemap XML.
 
-- [ ] **Step 4: Commit any remaining changes**
+- [x] **Step 4: Commit any remaining changes**
 
 ```bash
 git status

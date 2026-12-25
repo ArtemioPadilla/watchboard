@@ -1,8 +1,8 @@
 [
   {
     "id": "trump-dividend-proposal",
-    "label": "Trump 'Dividend' Proposal (Sep 10, 2026 — $5,000/Adult, Contingent on GOP Keeping Congress)",
-    "value": "$5,000/adult (proposed; ~$1.2T total)",
+    "label": "Proposed 'Dividend' per Adult (Sep 2026)",
+    "value": "$5,000",
     "color": "amber",
     "source": "PBS News / Tax Foundation / CNBC",
     "contested": true,
@@ -10,34 +10,31 @@
     "delta": "New pledge, unfunded",
     "trend": "up",
     "lastUpdated": "2026-09-10T00:00:00.000Z",
-    "static": true,
-    "sourceUrl": "https://www.pbs.org/newshour/politics/trump-promised-5000-checks-if-republicans-win-the-midterms-how-would-that-work"
+    "static": true
   },
   {
     "id": "china-tariff-rate",
-    "label": "Tariff Rate on China (2025–2026)",
-    "value": "145%",
+    "label": "Average US Tariff on Chinese Goods",
+    "value": "36.5%",
     "color": "red",
-    "source": "Office of the US Trade Representative",
+    "source": "Congressional Research Service (Aug 14, 2026; rate of July 2026)",
     "contested": false,
-    "delta": "+120pp",
-    "deltaNote": "From 25% baseline; SCOTUS struck down IEEPA tariffs Feb 2026; China rate remains via Section 301",
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "delta": "peaked at 164% in April 2025",
+    "trend": "down",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.everycrsreport.com/files/2026-08-14_IF12990_c2ab2608402fefbb8a984a9b12cbdbe7c6948dcc.html"
   },
   {
     "id": "avg-tariff-rate",
-    "label": "Average US Tariff Rate (Sep 18, 2026 — Graham Act Adds 100% Tariff Authority on Russian-Oil Buyers)",
-    "value": "~10-12.5% baseline + sector tariffs (up to 100% authorized on Russia-oil buyers)",
+    "label": "Average Effective US Tariff Rate",
+    "value": "6.9%",
     "color": "amber",
-    "source": "Peterson Institute for International Economics / USTR",
+    "source": "USAFacts, from US customs data (August 2026)",
     "contested": true,
-    "contestNote": "Sep 18: Trump signed the Lindsey O. Graham Sanctioning Russia and Iran Act, giving him standing authority to impose tariffs up to 100% on countries — chiefly China and India — that buy Russian crude oil or natural gas or help Russia evade sanctions; no country has yet been tariffed under it. Aug 21: US-Canada trade talks collapsed hours before a midnight deadline; the 50% Section 338 tariffs on ~$20B of Canadian dairy/alcohol/furniture/vehicles (paused Aug 19) took effect. Aug 24: Trump said Canada auto, parts, and steel tariffs would rise to 50% on Jan 1, 2027. Aug 25: Canada retaliated with C$27.6B (~$19.94B) in dollar-for-dollar counter-tariffs on ~700 US products (15/25/50% tiers on steel, aluminum, cheese, appliances, electronics), effective Sept 8, plus a C$7.5B business/worker support package. Jul 23: USTR finalized Section 301 forced-labor tariffs (10-12.5%) on 80+ trading partners; China rate remains 145% via Section 301. SCOTUS struck IEEPA tariffs Feb 2026; $166B in refunds processing.",
-    "delta": "+11pp vs pre-Trump baseline; new 100% authority unexercised",
-    "deltaNote": "US-Canada trade war escalated Aug 21-25: talks collapsed, 50% sectoral tariffs took effect, Trump threatened further 50% auto/steel duties for 2027, and Canada answered with ~$20B in dollar-for-dollar retaliation effective Sept 8. Sep 18 Graham Act adds a new, not-yet-used lever targeting Russian-oil buyers.",
+    "delta": "22.8% on goods from China",
     "trend": "up",
-    "lastUpdated": "2026-09-18T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://usafacts.org/answers/what-is-the-average-us-tariff-rate-overall/countries/china/"
   },
   {
     "id": "border-crossings-2025",
@@ -60,7 +57,8 @@
     "source": "White House / DOJ",
     "contested": true,
     "contestNote": "Critics say blanket pardons include violent rioters; supporters call it correcting prosecutorial overreach",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-03-22T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "executive-orders-term2",
@@ -87,31 +85,35 @@
   },
   {
     "id": "national-debt",
-    "label": "US National Debt (Surpassed $40T Aug 18-19, 2026 — Months Ahead of Forecasts)",
-    "value": "$40.05 T",
+    "label": "US National Debt",
+    "value": "$40.87T",
     "color": "red",
-    "source": "US Treasury Department / CBS News",
+    "source": "US Treasury, Debt to the Penny, Dec 22, 2026",
     "contested": false,
-    "delta": "+$19.4T since 2017",
-    "deltaNote": "Treasury's daily statement showed total public debt crossing $40.05T on Aug 18-19, 2026 — arriving months earlier than forecasters expected, driven partly by lost tariff revenue after SCOTUS struck down the IEEPA tariffs in Feb 2026. Debt has more than doubled since 2017 and reached the milestone just 5 months after crossing $39T in March 2026; debt-to-GDP near a record 123%. Bipartisan Policy Center estimates the $41.1T debt ceiling will be hit between late winter and mid-summer 2027.",
     "trend": "up",
-    "lastUpdated": "2026-08-19T00:00:00.000Z",
-    "sourceUrl": "https://www.cbsnews.com/news/national-debt-tops-40-trillion-doubles/"
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {
+      "value": 0.07,
+      "direction": "up",
+      "period": "vs Nov 24, 2026"
+    }
   },
   {
     "id": "doge-savings-claimed",
-    "label": "DOGE Claimed Savings (DISBANDED May 30, 2026)",
-    "value": "$215B+ (claimed)",
+    "label": "Savings DOGE Claimed",
+    "value": "$215B",
     "color": "blue",
-    "source": "DOGE (doge.gov) / White House / TIME / CBS News",
+    "source": "DOGE 'Wall of Receipts' (ABC News)",
     "contested": true,
     "contestNote": "DOGE formally disbanded May 30, 2026 — Musk's SGE contract expired; functions absorbed by OPM. Cato: 'no noticeable effect on spending trajectory'; federal expenditures rose YoY per Treasury; firings/rehiring cost est. $135B; IRS projects $500B in lost tax revenue; GAO disputes figures. Trump said he's 'confident' DOGE will cull $1T over time.",
-    "lastUpdated": "2026-05-31T14:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://abc7.com/story/doges-claim-110b-savings-was-vastly-inflated-riddled-errors-gao/19641452",
+    "delta": "GAO: $110B of it wrong or without evidence"
   },
   {
     "id": "unemployment-rate-2025",
-    "label": "US Unemployment Rate (Nov 2026 — Payrolls -6K)",
+    "label": "US Unemployment Rate",
     "value": "4.0%",
     "color": "amber",
     "source": "Bureau of Labor Statistics / Fox Business, Dec 4 2026",
@@ -129,8 +131,8 @@
   },
   {
     "id": "trump-approval-rating",
-    "label": "Trump Approval Rating (Dec 7, 2026 — Reuters/Ipsos 32%)",
-    "value": "32% approve (Reuters/Ipsos, Dec 7)",
+    "label": "Trump Approval Rating (Reuters/Ipsos)",
+    "value": "32%",
     "color": "red",
     "source": "Reuters/Ipsos via Korea Times, Dec 8 2026",
     "contested": true,
@@ -148,8 +150,8 @@
   },
   {
     "id": "aca-enrollee-removal",
-    "label": "ACA Enrollees Removed Over Fraud Claims (Sep 23, 2026 — Vance Task Force, $2.2B Claimed Savings)",
-    "value": "760,000 people (~315,000 enrollments) removed",
+    "label": "People Removed From ACA Plans (Sep 2026)",
+    "value": "760,000",
     "color": "amber",
     "source": "White House Task Force to Eliminate Fraud / NPR / The Hill / ABC News",
     "contested": true,
@@ -157,31 +159,30 @@
     "delta": "New action, first reported Sep 23, 2026",
     "trend": "up",
     "lastUpdated": "2026-09-23T00:00:00.000Z",
-    "static": true,
-    "sourceUrl": "https://thehill.com/policy/healthcare/6104381-vance-oz-aca-obamacare-crackdown/"
+    "static": true
   },
   {
     "id": "iran-war-casualties",
-    "label": "US Iran War Casualties (Sep 2026 — 19 KIA + 1 Contractor, 757+ Wounded)",
-    "value": "19 US KIA + 1 contractor / 757+ WIA",
+    "label": "US Service Members Killed in the Iran War",
+    "value": "23",
     "color": "red",
-    "source": "Pentagon (DCAS) / Wikipedia (DoD-sourced) / Washington Post / CNN / The Hill",
+    "source": "Pentagon, Defense Casualty Analysis System (Stars and Stripes, Oct 29, 2026)",
     "contested": true,
-    "contestNote": "Tallies compiled from Pentagon DCAS releases now put US military deaths at 19 (plus 1 contractor killed) and 757+ wounded (plus 5 contractors injured), up from the 18 KIA figure Trump publicly cited Sep 3 after correcting Commerce Secretary Lutnick's on-air claim that there had been no American deaths. Independent trackers cite higher unofficial wounded tallies; overall Iran-side and regional casualty figures from the war (which began Feb 28, 2026) are tracked in more detail on the Iran Conflict tracker.",
-    "delta": "+1 US KIA since Sep 3",
+    "contestNote": "Pentagon official figure via public Defense Casualty Analysis System: 18 KIA. Washington Post (Sept 18-19) reported at least 22 — a sixth official cited put it at 23 — per five to six US officials describing undisclosed deaths of personnel deployed to the theater during the conflict, not all of them combat-related; Pentagon has not confirmed the higher figure. This follows a similar, separate Intercept dispute (Apr 1-2) alleging ~750 total US killed/wounded against the Pentagon's tally — Pentagon denied; Congressional IG investigation requested. Known confirmed incidents: 6 Army Reserve (Kuwait, Feb 28); Sgt. Pennington (Mar 8); 6 KC-135 crew (Iraq crash, Mar 13); 2 aircrew shot down by Iranian fire (Apr 6, both recovered); 6 KC-135 crew killed in a second Iraq crash (Jul 8-9). Jul 13: Iran claimed (disputed/unverified) to have killed 3 additional US troops in Kuwait via drone/missile strike — conflicts with official US tally. Oct 10 (Day 225): Pentagon officially raised the death toll to 21.",
+    "delta": "includes noncombat deaths; 865 wounded",
     "deltaDetail": {
-      "value": 1,
+      "value": 2,
       "direction": "up",
-      "period": "since Sep 3"
+      "period": "since Oct 10"
     },
-    "deltaNote": "Confirmed US KIA count rose from 18 to 19 (plus 1 contractor) as the war continued past its six-month mark.",
     "trend": "up",
-    "lastUpdated": "2026-09-13T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.stripes.com/theaters/middle_east/2026-10-29/pentagon-iran-war-troops-deaths-23299434.html"
   },
   {
     "id": "foreign-born-population-decline",
-    "label": "Foreign-Born Population Decline (Sep 3, 2026 — CIS: First Sustained Drop Since the 1930s)",
-    "value": "-2.9M total / -2.3M illegal",
+    "label": "Fall in Foreign-Born Population (CIS, Sep 2026)",
+    "value": "-2.9M",
     "color": "green",
     "source": "Center for Immigration Studies / Census Bureau Current Population Survey",
     "contested": true,
@@ -190,38 +191,6 @@
     "deltaNote": "Reverses an 8.3M increase in the foreign-born population during the post-COVID border surge under the Biden administration.",
     "trend": "down",
     "lastUpdated": "2026-09-03T00:00:00.000Z",
-    "static": true,
-    "sourceUrl": "https://cis.org/Report/Census-Bureau-Survey-Shows-Total-ForeignBorn-Down-29-Million"
-  },
-  {
-    "id": "russia-ukraine-ceasefire-may9",
-    "label": "Russia-Ukraine War — Trump Signs Graham Sanctions Act Sept 18 as New Leverage, No Ceasefire Yet",
-    "value": "Talks Revived, No Ceasefire; New Sanctions Leverage Signed",
-    "color": "amber",
-    "source": "Washington Post / Al Jazeera / NBC News / NPR",
-    "contested": true,
-    "contestNote": "Sept 18, 2026: Trump signed the Lindsey O. Graham Sanctioning Russia and Iran Act, giving him authority to impose tariffs up to 100% on countries buying Russian oil or gas and further sanctioning Russian officials, banks, defense networks and the tanker 'shadow fleet' — a new pressure tool Zelenskyy welcomed, though no country has yet been tariffed under it. May 11, 2026: 72-hour US-brokered ceasefire expired with no extension; Russia claimed 16,071 violations by Ukraine, Ukraine documented a Kharkiv drone strike and Dnipropetrovsk deaths. Peace push then stalled for months as US attention shifted to the Iran war. Sept 5-6, 2026: US envoys Steve Witkoff and Jared Kushner met Putin in Moscow for 3+ hours (\"very frank and constructive,\" per a Kremlin aide) then traveled to Kyiv for what Witkoff called \"substantive\" talks with Zelenskyy, with both sides agreeing to hold off on capital-city aerial strikes over the visit weekend. No ceasefire or peace-plan details announced; Kushner floated returning to a trilateral format.",
-    "delta": "New sanctions/tariff leverage signed into law Sept 18, 2026",
-    "deltaNote": "The Graham Act formalizes economic leverage against Russia (and its oil buyers) into standing law, following the Witkoff/Kushner shuttle diplomacy; no ceasefire has resulted yet",
-    "trend": "stable",
-    "lastUpdated": "2026-09-18T00:00:00.000Z"
-  },
-  {
-    "id": "oil-price-iran-war",
-    "label": "Brent Crude / US Gas Price (Sep 25, 2026 — Oil Eases to ~$98/bbl After Spiking Past $103 on Hormuz Vessel Strike; Gas Hits Record $4.48/gal)",
-    "value": "~$98/bbl; $4.48/gal avg",
-    "color": "amber",
-    "source": "NBC News / CNBC / Yahoo Finance / AAA",
-    "contested": false,
-    "delta": "+$0.04/gal since Sep 17; Brent volatile between ~$98-114/bbl intraweek",
-    "deltaDetail": {
-      "value": 0.04,
-      "direction": "up",
-      "period": "since Sep 17"
-    },
-    "deltaNote": "Brent jumped 3.8% to $103.08/bbl on Sep 23 after a cargo vessel was struck by an unknown projectile in the Strait of Hormuz, with the 10-year Treasury yield hitting a 19-year high (~5.18%) the same week on fuel-driven inflation fears; oil eased back below $98/bbl by Sep 25 as US and Iranian negotiators explored a phased deal to reopen the Strait. AAA's national gas average hit $4.48/gal on Sep 24, 2026 — a record for this time of year — up from $4.44 on Sep 17.",
-    "trend": "up",
-    "lastUpdated": "2026-09-25T00:00:00.000Z",
     "static": true
   },
   {
@@ -233,18 +202,5 @@
     "contested": true,
     "contestNote": "CBO projects $4.1T added deficit over 10 years; White House claims growth offsets costs; signed into law July 4, 2025",
     "lastUpdated": "2026-03-22T06:00:00.000Z"
-  },
-  {
-    "id": "iran-ceasefire-status",
-    "label": "Iran Ceasefire Status (Sep 26, 2026 — Trump Rejects 7-Day Proposal, Eyes Resuming Strikes Post-Midterms)",
-    "value": "No ceasefire; Trump expects to resume bombing after Nov. midterms",
-    "color": "amber",
-    "source": "Wall Street Journal (via Bloomberg / Times of Israel)",
-    "contested": true,
-    "contestNote": "WSJ reported Sep 26, 2026 that Trump rejected Iran's seven-day ceasefire and Strait of Hormuz reopening proposal, telling aides he expects to resume bombing after the Nov. 3 midterms, though he is privately skeptical of Iran's terms and has left the door open to change his mind. Iran calls its offer 'concrete'; Sec. Rubio said the Sep 22 Witkoff-Kushner talks in Qatar were 'significant' but not a breakthrough.",
-    "delta": "New KPI, added Sep 26, 2026",
-    "trend": "stable",
-    "lastUpdated": "2026-09-26T00:00:00.000Z",
-    "static": true
   }
 ]

@@ -1,12 +1,55 @@
 [
   {
+    "id": "inflation-rate",
+    "label": "Annual Inflation",
+    "value": "4.68%",
+    "color": "amber",
+    "source": "INEGI, first half of December 2026",
+    "contested": false,
+    "delta": "up from 3.72% a year earlier",
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_1q2026_12.pdf"
+  },
+  {
+    "id": "banxico-rate",
+    "label": "Banxico Policy Rate",
+    "value": "6.25%",
+    "color": "blue",
+    "source": "Banco de México target rate (BIS policy-rate series), 2026-12-15",
+    "contested": false,
+    "delta": "−25 bp (Nov 5, 2026)",
+    "trend": "down",
+    "lastUpdated": "2026-12-23",
+    "deltaDetail": {
+      "value": -0.25,
+      "direction": "down",
+      "period": "since Aug 6, 2026"
+    }
+  },
+  {
+    "id": "peso-usd-rate",
+    "label": "Peso / USD Exchange Rate",
+    "value": "19.94 MXN",
+    "color": "amber",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
+    "contested": false,
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {
+      "value": 0.27,
+      "direction": "up",
+      "period": "vs Nov 26, 2026"
+    }
+  },
+  {
     "id": "mexico-homicide-decline",
-    "label": "Homicide Rate Decline (Jan–May 2026 vs. 2025)",
-    "value": "−29.8%",
+    "label": "Homicides, Jan–May 2026 vs. 2025",
+    "value": "-29.8%",
     "color": "green",
     "source": "SESNSP — 2026",
     "contested": true,
-    "contestNote": "SESNSP recorded 7,617 homicide victims Jan–May 2026 vs. 10,844 in the same 2025 period. Full-year 2025 closed at 23,609 intentional homicides (17.7/100k), a 21.5% drop from 2024. Analysts caution official counts may undercount killings classified as accidents or disappearances. Post-Mencho CJNG fragmentation is a downside risk to the trend continuing.",
+    "contestNote": "SESNSP recorded 7,617 homicide victims in January–May 2026, against 10,844 in the same months of 2025. It counted 23,612 in all of 2025; INEGI, which counts death certificates, registered 29,488.",
     "delta": "7,617 victims, Jan–May 2026",
     "deltaNote": "Down from 10,844 in Jan–May 2025. Violence remains concentrated in a handful of states amid CJNG succession fighting.",
     "trend": "down",
@@ -51,32 +94,34 @@
     "delta": "Plan Kukulkan — Jun 11–Jul 19, 2026 (concluded)",
     "deltaNote": "20,000 military + 55,000 police + 2,500 vehicles + 24 aircraft across Guadalajara, Mexico City, Monterrey for Mexico's co-hosted World Cup, which concluded with the final on July 19–20. Mexico's own run ended in the Round of 16 (July 5, loss to England). Metal detectors remained at major archaeological sites post-Teotihuacan attack.",
     "trend": "stable",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "lastUpdated": "2026-08-10T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "mexico-us-trade-surplus",
-    "label": "Mexico Trade Surplus with US (2025)",
-    "value": "Record",
+    "label": "Trade Surplus With the US in Goods (2025)",
+    "value": "$196.9B",
     "color": "amber",
-    "source": "Brookings / Reuters / USTR — 2026",
+    "source": "US Bureau of Economic Analysis, annual 2025",
     "contested": false,
-    "delta": "+20% vs. 2024",
+    "delta": "the highest on record",
     "deltaNote": "Record US-Mexico trade surplus in 2025 continues to fuel USMCA renegotiation friction. As of Aug 2026: 25% tariff on non-USMCA-qualifying goods and autos, 50% on steel/aluminum/copper, plus a new 10% Section 301 tariff (effective Jul 24) on non-USMCA goods over forced-labor enforcement gaps. An estimated 84–89% of Mexico-US trade still enters duty-free under USMCA preference. The USMCA was not extended at the July 1, 2026 review, so it is reviewed every year and expires in 2036. Mexico and the US held three rounds of talks, the last in July; the fourth, planned for September, was put off and had not taken place by December 9.",
     "trend": "up",
-    "lastUpdated": "2026-09-22T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025"
   },
   {
     "id": "mexico-violence-cost",
     "label": "Annual Cost of Violence to Economy",
-    "value": "$245B USD",
+    "value": "$220B",
     "color": "red",
-    "source": "Vision of Humanity Mexico Peace Index — 2024",
+    "source": "Mexico Peace Index 2026 (Institute for Economics & Peace)",
     "contested": true,
-    "contestNote": "Estimate equals ~18% of Mexican GDP; rose for first time since 2019 despite national homicide decline.",
-    "delta": "4.5 trillion pesos",
-    "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00.000Z"
+    "delta": "4 trillion pesos, 11% of GDP; -11.4% in a year",
+    "trend": "down",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.visionofhumanity.org/ahead-of-world-cup-mexico-posts-its-biggest-peace-gains-on-record/"
   },
   {
     "id": "mexico-population-2024",
@@ -100,7 +145,7 @@
     "contested": true,
     "contestNote": "97% of crimes in Mexico result in no conviction. Only 3% of crimes lead to any sentence. Mexico ranks 60th of 69 countries in the Global Impunity Index. Impunity is the structural enabler of organized crime.",
     "delta": "Only 1 in 33 crimes result in a conviction",
-    "deltaNote": "SESNSP reports ~30,000 homicides/year; fewer than 1,500 annual homicide convictions — a 95% impunity rate for the most serious crime.",
+    "deltaNote": "INEGI registered 29,488 homicides in 2025 and the security secretariat 23,612; fewer than 1,500 end in a conviction each year.",
     "trend": "up",
     "lastUpdated": "2026-04-24T12:00:00.000Z"
   }

@@ -1,7 +1,8 @@
 /**
  * ontology/explorer-view.ts — the graph explorer's client-side logic, pure:
- * search over the index, filters, the URL state, the ego-network layout, the
- * timeline strip, the story-arc lanes and the links a node leads to.
+ * search over the index, filters, the URL state, which connections are drawn
+ * and where, the timeline strip, the story-arc lanes and the links a node
+ * leads to.
  *
  * Imported by the island (src/components/islands/GraphExplorer/) and by
  * explorer.ts, so it imports nothing at runtime: the island must not pull the
@@ -9,15 +10,18 @@
  *
  * URL state (ADR-0001: one format, unknown or invalid values ignored, every
  * key written is read back — tested): `node=e:Q30` (e entity, t tracker, h
- * happening), `view=network|list|arcs`, `topic`, `type` (event-type group),
- * `period=30d|90d|1y`, `arc`. A change of node is a new history entry so Back
- * returns to the previous node; filters replace the current one.
+ * happening), `with=e:Q159` (the connection whose facts are open),
+ * `view=network|list|arcs` (`list`: every connection, under the drawing),
+ * `topic`, `type` (event-type group), `period=30d|90d|1y`, `arc`. A change of
+ * node or connection is a new history entry so Back returns to the previous
+ * one; filters replace the current one.
  */
 import type {
   ExplorerArc,
   ExplorerEvent,
   ExplorerNeighbour,
-  ExplorerNodeFile,
+  ExplorerRow,
+  ExplorerRowsFile,
   LocalLabels,
   NodeKind,
   SearchEntry,
@@ -111,6 +115,8 @@ export interface NodeRef {
 
 export interface ExplorerState {
   node?: NodeRef;
+  /** The connection whose facts are open. */
+  with?: NodeRef;
   view: ExplorerView;
   topic?: string;
   type?: string;
@@ -138,6 +144,8 @@ export function decodeExplorerState(search: string | URLSearchParams): ExplorerS
   const state: ExplorerState = { ...DEFAULT_STATE };
   const node = parseNodeRef(p.get('node'));
   if (node) state.node = node;
+  const other = parseNodeRef(p.get('with'));
+  if (node && other) state.with = other;
   const view = p.get('view');
   if (view && (VIEWS as readonly string[]).includes(view)) state.view = view as ExplorerView;
   const period = p.get('period');
@@ -155,6 +163,7 @@ export function decodeExplorerState(search: string | URLSearchParams): ExplorerS
 export function encodeExplorerState(state: ExplorerState): URLSearchParams {
   const p = new URLSearchParams();
   if (state.node) p.set('node', nodeRefString(state.node));
+  if (state.with) p.set('with', nodeRefString(state.with));
   if (state.view !== DEFAULT_STATE.view) p.set('view', state.view);
   if (state.topic) p.set('topic', state.topic);
   if (state.type) p.set('type', state.type);
@@ -166,7 +175,7 @@ export function encodeExplorerState(state: ExplorerState): URLSearchParams {
 /** `pathname?query#hash` for `state`, other query keys left as they were. */
 export function explorerUrl(state: ExplorerState, current: { pathname: string; search: string; hash?: string }): string {
   const p = new URLSearchParams(current.search);
-  for (const k of ['node', 'view', 'topic', 'type', 'period', 'arc']) p.delete(k);
+  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc']) p.delete(k);
   for (const [k, v] of encodeExplorerState(state)) p.set(k, v);
   // ':' needs no escaping in a query; `node=e:Q30` reads better than `e%3AQ30` in a shared link.
   const q = p.toString().replace(/%3A/gi, ':');
@@ -175,7 +184,7 @@ export function explorerUrl(state: ExplorerState, current: { pathname: string; s
 
 /** Whether going from `a` to `b` is a navigation (new history entry) rather than a filter change. */
 export function isNavigation(a: ExplorerState, b: ExplorerState): boolean {
-  const ref = (s: ExplorerState) => (s.node ? nodeRefString(s.node) : '');
+  const ref = (s: ExplorerState) => [s.node, s.with].map((n) => (n ? nodeRefString(n) : '')).join(' ');
   return ref(a) !== ref(b) || a.view !== b.view || (a.arc ?? '') !== (b.arc ?? '');
 }
 
@@ -196,123 +205,110 @@ export interface Filters {
   period: Period;
 }
 
-/** A neighbour's topics: its own, or for a tracker those of the file's tracker map. */
-export function neighbourTopics(n: ExplorerNeighbour, file: Pick<ExplorerNodeFile, 'trackers'>): string[] {
-  if (n.k === 't') return file.trackers[n.id]?.topics ?? [];
-  return n.topics ?? [];
-}
-
-export function filterNeighbours(file: ExplorerNodeFile, f: Filters, asOf: string): ExplorerNeighbour[] {
-  const start = periodStart(f.period, asOf);
-  return file.neighbours.filter((n) => {
-    if (f.topic && !neighbourTopics(n, file).includes(f.topic)) return false;
-    if (start && (!n.last || n.last < start)) return false;
-    return true;
-  });
-}
-
 /** The type group of a vocabulary type id (`conflict.assault` → `conflict`). */
 export const typeGroup = (typeId: string): string => typeId.split('.')[0];
 
-export function filterEvents(file: Pick<ExplorerNodeFile, 'events' | 'trackers'>, f: Filters, asOf: string): ExplorerEvent[] {
+/** A filter other than "everything". */
+export const isFiltered = (f: Filters): boolean => !!(f.topic || f.type || f.period !== 'all');
+
+/** The events of the node that pass the filters: all of them are looked at, not the ones on the screen. */
+export function matchingRows(file: ExplorerRowsFile, f: Filters, topicsOf: (slug: string) => readonly string[], asOf: string): ExplorerRow[] {
   const start = periodStart(f.period, asOf);
-  return file.events.filter((e) => {
-    if (f.type && typeGroup(e.ty) !== f.type) return false;
-    if (start && (!e.d || e.d < start)) return false;
-    if (f.topic && !(file.trackers[e.tr]?.topics ?? []).includes(f.topic)) return false;
-    return true;
+  const from = start === null ? null : Date.parse(`${start}T00:00:00Z`) / DAY_MS;
+  const type = f.type ? file.types.indexOf(f.type) : null;
+  const trackers = file.trackers.map((slug) => !f.topic || topicsOf(slug).includes(f.topic));
+  return file.rows.filter(([, day, tr, ty]) => trackers[tr] && (type === null || ty === type) && (from === null || (day !== null && day >= from)));
+}
+
+/** The connections those events hold, each counted over them alone. */
+export function countedNeighbours(neighbours: ExplorerNeighbour[], file: ExplorerRowsFile, rows: ExplorerRow[]): ExplorerNeighbour[] {
+  const count = new Map<string, number>();
+  for (const [, , , , w] of rows) for (const i of w) count.set(file.neighbours[i], (count.get(file.neighbours[i]) ?? 0) + 1);
+  return neighbours.flatMap((n) => {
+    const events = count.get(nodeRefString(n));
+    if (!events) return [];
+    return [{ ...n, w: events, ev: n.k === 'h' ? n.ev : { events } }];
   });
 }
 
-/** The topics and type groups the node's file actually has, so filters never offer an empty choice. */
-export function availableFilters(file: ExplorerNodeFile): { topics: string[]; types: string[] } {
-  const topics = new Set<string>();
-  for (const n of file.neighbours) for (const t of neighbourTopics(n, file)) topics.add(t);
-  for (const e of file.events) for (const t of file.trackers[e.tr]?.topics ?? []) topics.add(t);
-  const types = new Set(file.events.map((e) => typeGroup(e.ty)));
-  return { topics: [...topics].sort(), types: [...types].sort() };
+/** The events that tie the node to `other`. */
+export function rowsWith(file: ExplorerRowsFile, rows: ExplorerRow[], other: NodeRef): ExplorerRow[] {
+  const at = file.neighbours.indexOf(nodeRefString(other));
+  return at < 0 ? [] : rows.filter((r) => r[4].includes(at));
 }
 
-export const KIND_ORDER: NodeKind[] = ['t', 'e', 'h'];
+// ── Which connections, and in what order ──
 
-/** Neighbours grouped by kind (trackers, entities, happenings), each strongest first. */
-export function groupNeighbours(list: ExplorerNeighbour[]): Array<{ k: NodeKind; items: ExplorerNeighbour[] }> {
-  return KIND_ORDER.map((k) => ({
-    k,
-    items: list.filter((n) => n.k === k).sort((a, b) => b.w - a.w || a.id.localeCompare(b.id)),
-  })).filter((g) => g.items.length > 0);
+export const GROUPS = ['person', 'group', 't', 'place', 'h'] as const;
+export type NeighbourGroup = (typeof GROUPS)[number];
+
+export function groupOf(n: Pick<ExplorerNeighbour, 'k' | 's'>): NeighbourGroup {
+  if (n.k !== 'e') return n.k;
+  return n.s === 'person' ? 'person' : n.s === 'organization' || n.s === 'armed_group' ? 'group' : 'place';
 }
 
-// ── Ego-network layout ──
+const byWeight = (a: ExplorerNeighbour, b: ExplorerNeighbour): number => b.w - a.w || a.id.localeCompare(b.id);
 
-export interface LaidOutNode {
-  n: ExplorerNeighbour;
-  x: number;
-  y: number;
-  r: number;
-  /** Label anchor: which side of the node the label sits on. */
-  anchor: 'start' | 'end' | 'middle';
+/** Neighbours by group (people, groups, topics, places, shared facts), each strongest first. */
+export function groupNeighbours(list: ExplorerNeighbour[]): Array<{ group: NeighbourGroup; items: ExplorerNeighbour[] }> {
+  return GROUPS.map((group) => ({ group, items: list.filter((n) => groupOf(n) === group).sort(byWeight) })).filter((g) => g.items.length > 0);
 }
+
+/** Connections drawn; the rest are one press away. */
+export const DRAWN = 8;
+/** Named together fewer times than this is a coincidence: it never takes the place of a real link. */
+const REAL_LINK = 3;
 
 /**
- * The focused node in the centre and its neighbours around it: one sector
- * per kind (trackers, entities, happenings, sized by how many there are),
- * stronger evidence closer to the centre and drawn larger. Deterministic: the
- * same file always draws the same picture, and nothing animates.
+ * The connections the drawing shows, in two columns: topics on the left,
+ * names on the right. People go before groups and groups before places: ranked
+ * by count alone every network was the same handful of countries.
  */
-export function egoLayout(list: ExplorerNeighbour[], width: number, height: number): LaidOutNode[] {
-  const groups = groupNeighbours(list);
-  const total = groups.reduce((s, g) => s + g.items.length, 0);
-  if (total === 0) return [];
-  const cx = width / 2;
-  const cy = height / 2;
-  // An ellipse that leaves room for labels on the sides and above/below.
-  const rx = Math.max(width / 2 - 140, 80);
-  const ry = Math.max(height / 2 - 44, 60);
-  const step = (2 * Math.PI) / total;
-  const placed: Array<LaidOutNode & { box: [number, number, number, number] }> = [];
-  const overlaps = (b: [number, number, number, number]) =>
-    placed.some((p) => b[0] < p.box[2] && b[2] > p.box[0] && b[1] < p.box[3] && b[3] > p.box[1]);
-  let angle = -Math.PI / 2;
-  for (const g of groups) {
-    const maxW = Math.max(...g.items.map((n) => n.w), 1);
-    for (const [i, n] of g.items.entries()) {
-      const strength = Math.sqrt(Math.max(n.w, 0) / maxW);
-      const a = angle + step * (i + 0.5);
-      const cos = Math.cos(a);
-      const sin = Math.sin(a);
-      const r = Math.round((5 + strength * 9) * 10) / 10;
-      const anchor: LaidOutNode['anchor'] = Math.abs(cos) < 0.2 ? 'middle' : cos > 0 ? 'start' : 'end';
-      // Label box estimate (12 px text, ~6.5 px a character, at most LABEL_CHARS shown).
-      const textW = Math.min(n.l.length, LABEL_CHARS) * 6.5;
-      const boxAt = (x: number, y: number): [number, number, number, number] => {
-        const x0 = anchor === 'start' ? x - r : anchor === 'end' ? x - r - 4 - textW : x - textW / 2;
-        const x1 = anchor === 'start' ? x + r + 4 + textW : anchor === 'end' ? x + r : x + textW / 2;
-        return [x0, y - r - 14, x1, y + r + 14];
-      };
-      // Stronger evidence closer in; alternate two rings, then step outwards while the label would collide.
-      let k = 0.5 + (1 - strength) * 0.38 + (i % 2) * 0.12;
-      let x = cx + cos * rx * k;
-      let y = cy + sin * ry * k;
-      for (let tries = 0; tries < 4 && overlaps(boxAt(x, y)) && k < 1.1; tries++) {
-        k += 0.09;
-        x = cx + cos * rx * k;
-        y = cy + sin * ry * k;
-      }
-      // Keep the label itself on the canvas, not only the dot.
-      const left = anchor === 'end' ? r + 6 + textW : anchor === 'middle' ? textW / 2 + 2 : r + 2;
-      const right = anchor === 'start' ? width - r - 6 - textW : anchor === 'middle' ? width - textW / 2 - 2 : width - r - 2;
-      x = Math.min(Math.max(x, left), right);
-      y = Math.min(Math.max(y, r + 16), height - r - 16);
-      placed.push({ n, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, r, anchor, box: boxAt(x, y) });
-    }
-    angle += step * g.items.length;
-  }
-  return placed.map(({ box: _box, ...p }) => p);
+export function drawnNeighbours(list: ExplorerNeighbour[]): { left: ExplorerNeighbour[]; right: ExplorerNeighbour[] } {
+  const rank = (n: ExplorerNeighbour): number => GROUPS.indexOf(groupOf(n)) + (n.w < REAL_LINK ? GROUPS.length : 0);
+  const topics = list.filter((n) => n.k === 't').sort(byWeight);
+  const names = list.filter((n) => n.k === 'e').sort((a, b) => rank(a) - rank(b) || byWeight(a, b));
+  const half = DRAWN / 2;
+  const left = topics.slice(0, Math.max(half, DRAWN - names.length));
+  const right = names.slice(0, DRAWN - left.length);
+  // Even columns: with one topic, the last names cross to its side.
+  while (right.length > left.length + 1) left.push(right.pop()!);
+  while (left.length > right.length + 1) right.push(left.pop()!);
+  return { left, right };
 }
 
-/** Characters of a label drawn on the canvas before it is cut with "…". */
-export const LABEL_CHARS = 24;
+export interface DrawnNode { n: ExplorerNeighbour; side: 'left' | 'right'; row: number }
+
+/** Rows of the drawing, in rem: the node's own row stands between the upper and the lower ones, so no name meets its name. */
+export const ROW = 5;
+export const CENTRE_ROW = 5.5;
+/** From the edge of a row to the middle of its dot. */
+const DOT = 0.75;
+
+export interface NetworkLayout {
+  nodes: Array<DrawnNode & { upper: boolean; x: number; y: number }>;
+  upper: number;
+  lower: number;
+  height: number;
+  centre: { x: number; y: number };
+}
+
+/** Where each connection stands: `x` in % of the width, `y` in rem. Names sit on the side of their dot the lines do not come from. */
+export function networkLayout(list: ExplorerNeighbour[]): NetworkLayout {
+  const { left, right } = drawnNeighbours(list);
+  const rows = Math.max(left.length, right.length);
+  const upper = Math.ceil(rows / 2);
+  const lower = rows - upper;
+  const place = (items: ExplorerNeighbour[], side: 'left' | 'right') =>
+    items.map((n, row) => ({ n, side, row, upper: row < upper, x: side === 'left' ? 25 : 75, y: row < upper ? (row + 1) * ROW - DOT : row * ROW + CENTRE_ROW + DOT }));
+  return {
+    nodes: [...place(left, 'left'), ...place(right, 'right')],
+    upper,
+    lower,
+    height: rows * ROW + CENTRE_ROW,
+    centre: { x: 50, y: upper * ROW + 2 },
+  };
+}
 
 // ── Timeline strip ──
 
@@ -427,9 +423,15 @@ export function entityPagePath(id: string, locale: ExplorerLocale, base = '/'): 
   return `${withSlash(base)}${locale === 'es' ? 'es/' : ''}entity/${encodeURIComponent(id)}/`;
 }
 
-/** Event pages exist in English only. */
-export function eventPagePath(tracker: string, slug: string, base = '/'): string {
-  return `${withSlash(base)}${tracker}/events/${slug}/`;
+/** What a list says of an event: its title and page in Spanish where they exist (plan 8.4), else the English ones, marked. */
+export function eventText(e: Pick<ExplorerEvent, 'tr' | 'p' | 'ti' | 'te' | 'es'>, locale: ExplorerLocale, base = '/'): { title: string; lang?: 'en'; href?: string; hrefLang?: 'en' } {
+  const own = locale === 'es' ? e.te : undefined;
+  const page = locale === 'es' && e.es ? 'es/' : '';
+  return {
+    title: own ?? e.ti,
+    ...(locale === 'en' || own ? {} : { lang: 'en' as const }),
+    ...(e.p ? { href: `${withSlash(base)}${page}${e.tr}/events/${e.p}/`, ...(locale === 'en' || page ? {} : { hrefLang: 'en' as const }) } : {}),
+  };
 }
 
 /** The explorer page in `locale` (English and Spanish exist), focused on `node`. */
@@ -442,3 +444,7 @@ export function explorerPagePath(locale: ExplorerLocale, base = '/', node?: Node
 export function nodeDataPath(node: NodeRef, base = '/'): string {
   return `${withSlash(base)}api/v1/graph/explorer/nodes/${node.k}/${encodeURIComponent(node.id)}.json`;
 }
+
+/** The node's events as numbers, and the file that holds the event of a number. */
+export const rowsDataPath = (node: NodeRef, base = '/'): string => nodeDataPath(node, base).replace('/nodes/', '/rows/');
+export const eventsDataPath = (file: number, base = '/'): string => `${withSlash(base)}api/v1/graph/explorer/events/${file}.json`;

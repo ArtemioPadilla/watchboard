@@ -7,6 +7,8 @@
 
 ---
 
+> **Status (2026-12-24):** closed. What this check found open was resolved afterwards; the resolution stands next to each line.
+
 ## Criteria Summary
 
 | Criterion | Status | Actual | Threshold | Notes |
@@ -51,12 +53,12 @@ Zero tests anywhere in the codebase. The unified-timeline-bar refactor, mobile s
 5. Re-run python future-date scan to confirm zero Category A findings
 
 **For BLOCK-2** (structural risk, documented waiver acceptable):
-- Before release, perform manual smoke testing checklist:
-  - [ ] Unified timeline bar renders and plays on iran-conflict
-  - [ ] Mobile tabs switch correctly (MAP/FEED/DATA/INTEL)
-  - [ ] Cinematic globe mode activates and flies to event locations
-  - [ ] Build produces correct page count for all 48 trackers
-  - [ ] No console errors on tracker index page
+- Before release, perform manual smoke testing checklist (replaced by the Playwright suite in `e2e/`, which runs in `e2e.yml`; the four-tab phone app it names no longer exists):
+  - Unified timeline bar renders and plays on iran-conflict
+  - Mobile tabs switch correctly (MAP/FEED/DATA/INTEL)
+  - Cinematic globe mode activates and flies to event locations
+  - Build produces correct page count for all 48 trackers
+  - No console errors on tracker index page
 
 **For W-1, W-2, W-3** (should fix before next data update cycle):
 - Add `z.refine()` future-date guard to `DateFieldSchema`
@@ -103,11 +105,11 @@ The unified-timeline-bar refactor (branch goal) correctly extracts shared timeli
 
 ## Release Readiness Checklist (DO-CONFIRM)
 
-- [ ] All tests passing across full suite — FAIL (no tests exist)
+- [x] All tests passing across full suite — FAIL at the time (no tests existed); resolved with TD-014, `test.yml` runs them on every PR
 - [x] No critical dead code or dependency vulnerabilities (dev-only HIGH)
-- [ ] All CHANGES REQUIRED findings from past reviews resolved — FAIL (world-cup data contamination is new finding, unresolved)
+- [x] All CHANGES REQUIRED findings from past reviews resolved — FAIL at the time (world-cup data); resolved: the invented era is gone and `DateFieldSchema` rejects future dates
 - [x] CHANGELOG complete and accurate
-- [ ] No critical security findings — PARTIAL (no security findings, but data integrity issue counts as critical content risk)
+- [x] No critical security findings — PARTIAL at the time, resolved with the line above (no security findings, but data integrity issue counts as critical content risk)
 
 ---
 

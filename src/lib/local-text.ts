@@ -20,6 +20,7 @@ import { figureEs } from './figure-es';
 import { categoryFamily } from './map-style';
 import { fallbackTextLang } from './text-lang';
 import { trackerNameEs } from './tracker-names-es';
+import { COUNTRY_NAMES } from './country-names';
 import { cachedMemory, isIdentityString, lookup } from './translation-memory';
 
 export interface Said { text: string; lang?: string }
@@ -45,12 +46,19 @@ export function localValue(text: string, locale: Locale | undefined): Said {
   return /[a-z]{3,}/i.test(text) ? asIs(text, locale) : { text };
 }
 
+/** "Brazil" → "Brasil", "Brésil": a country needs no translator. */
+function countryIn(english: string, locale: Locale | undefined): string | undefined {
+  if (locale !== 'fr' && locale !== 'pt') return undefined;
+  const code = Object.keys(COUNTRY_NAMES).find((c) => COUNTRY_NAMES[c] === english);
+  return code && new Intl.DisplayNames([locale === 'pt' ? 'pt-BR' : locale], { type: 'region' }).of(code);
+}
+
 /**
  * A topic's short name. The table (tracker-names-es.ts) first, which posts
  * read too; a topic newer than the table has its name in the memory.
  */
 export function topicName(slug: string, english: string, locale: Locale | undefined): string {
-  return (locale === 'es' ? trackerNameEs(slug) : null) ?? localText(english, locale).text;
+  return (locale === 'es' ? trackerNameEs(slug) : null) ?? countryIn(english, locale) ?? localText(english, locale).text;
 }
 
 /** The map's categories with their names in the page's language, each still in the family its English name puts it in. */

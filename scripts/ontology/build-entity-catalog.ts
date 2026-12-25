@@ -212,6 +212,7 @@ export async function fetchItemLabels(qids: string[], cache: Cache): Promise<voi
     cache.items[q].labels = l?.labels ?? {};
     if (l && Object.keys(l.aliases).length) cache.items[q].aliases = l.aliases;
     if (l?.description) cache.items[q].description = l.description;
+    if (l?.descriptionEs) cache.items[q].descriptionEs = l.descriptionEs;
   }
 }
 
@@ -238,7 +239,7 @@ export function labelsOf(raw: Partial<Record<string, string>> | undefined, fallb
   return out as Entity['labels'];
 }
 
-export function buildStates(cache: Cache, labels: Map<string, { labels: Record<string, string>; aliases: Record<string, string[]>; description?: string }>): Entity[] {
+export function buildStates(cache: Cache, labels: Map<string, { labels: Record<string, string>; aliases: Record<string, string[]>; description?: string; descriptionEs?: string }>): Entity[] {
   const rows = cache.states?.rows ?? [];
   const wanted = new Set([...rows.filter((r) => r.sovereign).map((r) => r.iso2), ...Object.keys(COUNTRY_NAMES), ...EXTRA_STATE_CODES, ...Object.values(EXTRA_STATE_ITEMS)]);
   const best = new Map<string, (typeof rows)[number]>();
@@ -260,6 +261,7 @@ export function buildStates(cache: Cache, labels: Map<string, { labels: Record<s
         aliases: dedupeAliases(lab, l?.aliases),
         ...(dem && Object.keys(dem).length ? { demonyms: sortObj(dem) as Entity['demonyms'] } : {}),
         ...(l?.description ? { description: l.description } : {}),
+        ...(l?.descriptionEs ? { descriptionEs: l.descriptionEs } : {}),
         iso2: r.iso2,
         ...(r.coords ? { coords: r.coords } : {}),
         sitelinks: r.sitelinks,
@@ -320,6 +322,7 @@ export function buildActors(
         labels: lab,
         aliases: dedupeAliases(lab, item.aliases),
         ...(item.description ? { description: item.description } : {}),
+        ...(item.descriptionEs ? { descriptionEs: item.descriptionEs } : {}),
         ...(item.p31.length ? { instanceOf: item.p31 } : {}),
         ...(item.countries?.length ? { countries: item.countries } : {}),
         ...(item.coords && v.kind === 'place' ? { coords: item.coords } : {}),
@@ -425,7 +428,7 @@ async function main(): Promise<void> {
     });
   }
   if (!cache.stateDemonyms) await net('state demonyms', () => fetchDemonyms(stateQids, cache));
-  const stateLabels = new Map(stateQids.map((q) => [q, { labels: (cache.items[q]?.labels ?? {}) as Record<string, string>, aliases: (cache.items[q]?.aliases ?? {}) as Record<string, string[]>, description: cache.items[q]?.description }]));
+  const stateLabels = new Map(stateQids.map((q) => [q, { labels: (cache.items[q]?.labels ?? {}) as Record<string, string>, aliases: (cache.items[q]?.aliases ?? {}) as Record<string, string[]>, description: cache.items[q]?.description, descriptionEs: cache.items[q]?.descriptionEs }]));
   const states = buildStates(cache, stateLabels);
   const stateIds = new Set(states.map((s) => s.id));
 

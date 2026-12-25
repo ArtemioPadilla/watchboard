@@ -101,6 +101,6 @@ The old Google Sheet toolkit (bit.ly/bcattools) is deprecated. The new toolkit a
 - For awesome-* PRs: read their contributing guide, follow alphabetical sorting, keep description under 2 lines
 - For Astro showcase: include a screenshot if they have a field for it
 - Space submissions 2-3 days apart so you don't hit spam filters
-- [ ] awesome-selfhosted PR (blocked on first `v*` tag: the list requires a tagged release)
-- [ ] CasaOS app-store PR (`docker-compose.yml` carries the `x-casaos` block)
-- [ ] Umbrel app-store PR
+- (postponed with no date by the owner, 2026-12-24) awesome-selfhosted PR (blocked on first `v*` tag: the list requires a tagged release)
+- (postponed with no date by the owner, 2026-12-24) CasaOS app-store PR (`docker-compose.yml` carries the `x-casaos` block)
+- (postponed with no date by the owner, 2026-12-24) Umbrel app-store PR

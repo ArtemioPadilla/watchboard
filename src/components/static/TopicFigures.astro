@@ -9,21 +9,24 @@ import type { KpiItem } from '../../lib/schemas';
 import type { Locale } from '../../i18n/translations';
 import type { Temporal } from '../../lib/kpi-freshness';
 import { localText, localValue } from '../../lib/local-text';
-import { figureViews, fold, SECTION_ANCHOR, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
+import { splitFigures } from '../../lib/figures';
+import { figureViews, rowGroups, SECTION_ANCHOR, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
 interface Props { kpis: KpiItem[]; title: SectionName; locale: Locale; temporal: Temporal; english?: boolean; now?: Date }
 
 const { kpis, title, locale, temporal, english = false, now = new Date() } = Astro.props;
 const w = TOPIC_TEXT[locale];
 const say = { text: (text: string) => localText(text, locale, english), value: (text: string) => localValue(text, locale) };
-const { first, rest } = fold(figureViews(kpis, { now, temporal, locale, say }), VISIBLE_ROWS.figures);
+const split = splitFigures(kpis, (k) => k.label, now, temporal === 'live');
+const views = (rows: KpiItem[]) => figureViews(rows, { now, temporal, locale, say });
+const groups = rowGroups({ current: views(split.current), earlier: views(split.earlier) }, VISIBLE_ROWS.figures, w);
 ---
 <section class="topic-section topic-figures" id={SECTION_ANCHOR.figures}>
   <h2 lang={title.lang}>{title.label}</h2>
-  {[first, rest].filter((g) => g.length > 0).map((group, i) => {
+  {groups.map(({ rows, summary }) => {
     const grid = (
       <ul class="fig-grid">
-        {group.map((f) => (
+        {rows.map((f) => (
           <li class="fig" data-kpi-id={f.id}>
             <span class="fig-label" lang={f.labelLang}>{f.label}</span>
             <span class={`fig-value fig-${f.size}`} lang={f.valueLang}>{f.value}{f.trend && <span class="fig-trend" aria-hidden="true">{f.trend === 'up' ? ' ▲' : ' ▼'}</span>}</span>
@@ -43,7 +46,7 @@ const { first, rest } = fold(figureViews(kpis, { now, temporal, locale, say }), 
         ))}
       </ul>
     );
-    return i === 0 ? grid : <details class="topic-more"><summary>{w.more(group.length)}</summary>{grid}</details>;
+    return summary ? <details class="topic-more"><summary>{summary}</summary>{grid}</details> : grid;
   })}
 </section>
 

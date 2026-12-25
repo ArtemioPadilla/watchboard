@@ -59,10 +59,10 @@ export const qidOf = (uri: string): string => uri.replace(/^.*\/entity\//, '');
 /** Escape a string for a SPARQL literal. */
 export const lit = (s: string): string => JSON.stringify(s);
 
-export interface Labels { labels: Partial<Record<Lang, string>>; aliases: Partial<Record<Lang, string[]>>; description?: string }
+export interface Labels { labels: Partial<Record<Lang, string>>; aliases: Partial<Record<Lang, string[]>>; description?: string; descriptionEs?: string }
 
 /**
- * Labels and aliases in en/es/fr/pt plus the English description for a set
+ * Labels and aliases in en/es/fr/pt plus the English and Spanish descriptions for a set
  * of items, in batches. Returns QID → Labels.
  */
 export async function fetchLabels(qids: string[], batch = 80): Promise<Map<string, Labels>> {
@@ -91,8 +91,8 @@ export async function fetchLabels(qids: string[], batch = 80): Promise<Map<strin
       const lang = r.v['xml:lang'] as Lang;
       cur.aliases[lang] = [...new Set([...(cur.aliases[lang] ?? []), r.v.value])].sort();
     }
-    for (const r of await sparql(`SELECT ?item ?v WHERE { VALUES ?item { ${values} } ?item schema:description ?v . FILTER(LANG(?v) = "en") }`)) {
-      get(qidOf(r.item.value)).description = r.v.value;
+    for (const r of await sparql(`SELECT ?item ?v WHERE { VALUES ?item { ${values} } ?item schema:description ?v . FILTER(LANG(?v) IN ("en", "es")) }`)) {
+      get(qidOf(r.item.value))[r.v['xml:lang'] === 'es' ? 'descriptionEs' : 'description'] = r.v.value;
     }
   }
   for (const [q, label] of mulLabel) {

@@ -1,26 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import type { ExplorerArc, ExplorerNeighbour, ExplorerNodeFile, SearchEntry } from './explorer';
+import type { ExplorerArc, ExplorerNeighbour, SearchEntry } from './explorer';
 import {
   arcLayout,
   arcsForNode,
-  availableFilters,
   decodeExplorerState,
   DEFAULT_STATE,
-  egoLayout,
   encodeExplorerState,
   entityPagePath,
-  eventPagePath,
+  drawnNeighbours,
+  eventsDataPath,
+  eventText,
   explorerPagePath,
   explorerUrl,
-  filterEvents,
-  filterNeighbours,
   groupNeighbours,
   isNavigation,
   labelIn,
   labelIsEnglish,
+  networkLayout,
   nodeDataPath,
   parseNodeRef,
   periodStart,
+  rowsDataPath,
   searchKey,
   searchNodes,
   timelineBins,
@@ -75,7 +75,7 @@ describe('search', () => {
 
 describe('URL state (ADR-0001)', () => {
   it('every key written is read back', () => {
-    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11' };
+    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11' };
     expect(decodeExplorerState(encodeExplorerState(full))).toEqual(full);
     expect(decodeExplorerState(encodeExplorerState(DEFAULT_STATE))).toEqual(DEFAULT_STATE);
     expect(encodeExplorerState(DEFAULT_STATE).toString()).toBe('');
@@ -98,25 +98,13 @@ describe('URL state (ADR-0001)', () => {
     const a: ExplorerState = { ...DEFAULT_STATE, node: { k: 'e', id: 'Q30' } };
     expect(isNavigation(a, { ...a, node: { k: 'e', id: 'Q794' } })).toBe(true);
     expect(isNavigation(a, { ...a, view: 'list' })).toBe(true);
+    expect(isNavigation(a, { ...a, with: { k: 'e', id: 'Q794' } })).toBe(true);
     expect(isNavigation(a, { ...a, topic: 'nuclear' })).toBe(false);
     expect(isNavigation(a, { ...a, period: '1y' })).toBe(false);
   });
 });
 
-const nb = (k: 'e' | 't' | 'h', id: string, w: number, last?: string, topics?: string[]): ExplorerNeighbour => ({ k, id, l: id, w, ev: {}, ...(last ? { last } : {}), ...(topics ? { topics } : {}) });
-
-const file: ExplorerNodeFile = {
-  node: { k: 'e', id: 'Q794', l: 'Iran', topics: ['nuclear'], counts: { events: 3, trackers: 2, happenings: 1 }, page: true },
-  neighbours: [nb('t', 'iran-conflict', 10, '2026-12-15'), nb('t', 'iran-history', 3, '2024-01-01'), nb('e', 'Q30', 7, '2026-12-01', ['us-politics']), nb('h', 'hp_1', 2, '2026-11-01', ['nuclear'])],
-  events: [
-    { tr: 'iran-conflict', id: 'a', d: '2026-12-15', ti: 'A', tier: 2, ty: 'conflict.assault' },
-    { tr: 'iran-history', id: 'b', d: '2025-06-01', ti: 'B', tier: 1, ty: 'diplomacy.talks' },
-    { tr: 'iran-conflict', id: 'c', d: null, ti: 'C', tier: null, ty: 'other' },
-  ],
-  months: { '2025-06': 1, '2026-12': 1 },
-  trackers: { 'iran-conflict': { n: 'Iran Conflict', topics: ['nuclear', 'armed-conflict'] }, 'iran-history': { n: 'Iran History', topics: ['history'] } },
-  arcs: [],
-};
+const nb = (k: 'e' | 't' | 'h', id: string, w: number, s?: string): ExplorerNeighbour => ({ k, id, l: id, w, ev: {}, ...(s ? { s } : {}) });
 
 describe('filters', () => {
   it('period start counts back from the data date', () => {
@@ -124,59 +112,40 @@ describe('filters', () => {
     expect(periodStart('30d', '2026-12-20')).toBe('2026-11-20');
     expect(periodStart('1y', '2026-12-20')).toBe('2025-12-20');
   });
-
-  it('topic reads a tracker’s topics from the file map and an entity’s own', () => {
-    expect(filterNeighbours(file, { topic: 'nuclear', period: 'all' }, '2026-12-20').map((n) => n.id)).toEqual(['iran-conflict', 'hp_1']);
-    expect(filterNeighbours(file, { topic: 'us-politics', period: 'all' }, '2026-12-20').map((n) => n.id)).toEqual(['Q30']);
-  });
-
-  it('period hides neighbours and events with no evidence in it', () => {
-    expect(filterNeighbours(file, { period: '30d' }, '2026-12-20').map((n) => n.id)).toEqual(['iran-conflict', 'Q30']);
-    expect(filterEvents(file, { period: '30d' }, '2026-12-20').map((e) => e.id)).toEqual(['a']);
-    expect(filterEvents(file, { period: 'all' }, '2026-12-20')).toHaveLength(3);
-  });
-
-  it('type filters by group, topic by the event’s tracker', () => {
-    expect(filterEvents(file, { type: 'diplomacy', period: 'all' }, '2026-12-20').map((e) => e.id)).toEqual(['b']);
-    expect(filterEvents(file, { topic: 'armed-conflict', period: 'all' }, '2026-12-20').map((e) => e.id)).toEqual(['a', 'c']);
-  });
-
-  it('offers only the topics and types the file has', () => {
-    expect(availableFilters(file)).toEqual({ topics: ['armed-conflict', 'history', 'nuclear', 'us-politics'], types: ['conflict', 'diplomacy', 'other'] });
-  });
-
-  it('groups trackers, entities, happenings, strongest first', () => {
-    expect(groupNeighbours(file.neighbours).map((g) => [g.k, g.items.map((n) => n.id)])).toEqual([
-      ['t', ['iran-conflict', 'iran-history']],
-      ['e', ['Q30']],
-      ['h', ['hp_1']],
-    ]);
-  });
 });
 
-describe('ego layout', () => {
-  const list = Array.from({ length: 20 }, (_, i) => nb(i % 3 === 0 ? 't' : i % 3 === 1 ? 'e' : 'h', `n${i}`, 20 - i));
-  it('is deterministic and stays inside the canvas', () => {
-    const a = egoLayout(list, 720, 520);
-    expect(egoLayout(list, 720, 520)).toEqual(a);
-    expect(a).toHaveLength(20);
-    for (const p of a) {
-      expect(p.x).toBeGreaterThan(p.r);
-      expect(p.x).toBeLessThan(720 - p.r);
-      expect(p.y).toBeGreaterThan(p.r);
-      expect(p.y).toBeLessThan(520 - p.r);
-    }
+describe('which connections are drawn', () => {
+  const list = [
+    ...['t1', 't2', 't3', 't4', 't5'].map((id, i) => nb('t', id, 50 - i)),
+    nb('e', 'usa', 900, 'state'), nb('e', 'madrid', 300, 'place'), nb('e', 'fifa', 40, 'organization'),
+    nb('e', 'artist', 5, 'person'), nb('e', 'rival', 90, 'person'), nb('e', 'passer-by', 1, 'person'),
+    nb('h', 'hp', 2),
+  ];
+
+  it('eight, topics on one side; people before groups and groups before countries, but not for one mention', () => {
+    const { left, right } = drawnNeighbours(list);
+    expect(left.map((n) => n.id)).toEqual(['t1', 't2', 't3', 't4']);
+    expect(right.map((n) => n.id)).toEqual(['rival', 'artist', 'fifa', 'usa']);
   });
 
-  it('draws stronger evidence closer to the centre and larger', () => {
-    const two = egoLayout([nb('t', 'strong', 100), nb('t', 'weak', 1), nb('t', 'strong2', 100), nb('t', 'weak2', 1)], 720, 520);
-    const dist = (id: string) => {
-      const p = two.find((x) => x.n.id === id)!;
-      return Math.hypot((p.x - 360) / 220, (p.y - 260) / 216);
-    };
-    expect(dist('strong')).toBeLessThan(dist('weak'));
-    expect(two.find((x) => x.n.id === 'strong')!.r).toBeGreaterThan(two.find((x) => x.n.id === 'weak')!.r);
-    expect(egoLayout([], 720, 520)).toEqual([]);
+  it('fills both columns when a side is short', () => {
+    const { left, right } = drawnNeighbours([nb('t', 't1', 9), ...Array.from({ length: 9 }, (_, i) => nb('e', `p${i}`, 20 - i, 'person'))]);
+    expect([left.length, right.length]).toEqual([4, 4]);
+    expect(new Set([...left, ...right].map((n) => n.id)).size).toBe(8);
+    expect(drawnNeighbours([])).toEqual({ left: [], right: [] });
+    expect(drawnNeighbours([nb('t', 't1', 9)]).left).toHaveLength(1);
+  });
+
+  it('leaves the row of the node free, so no name meets its name', () => {
+    const net = networkLayout(list);
+    expect([net.upper, net.lower]).toEqual([2, 2]);
+    for (const p of net.nodes) expect(Math.abs(p.y - net.centre.y)).toBeGreaterThan(2);
+    expect(Math.max(...net.nodes.map((p) => p.y))).toBeLessThan(net.height);
+    expect(networkLayout([nb('t', 't1', 1)])).toMatchObject({ upper: 1, lower: 0 });
+  });
+
+  it('the whole list goes people, groups, topics, places, facts', () => {
+    expect(groupNeighbours(list).map((g) => [g.group, g.items[0].id])).toEqual([['person', 'rival'], ['group', 'fifa'], ['t', 't1'], ['place', 'usa'], ['h', 'hp']]);
   });
 });
 
@@ -249,9 +218,22 @@ describe('links', () => {
     expect(trackerPagePath('iran-conflict', 'fr', '/')).toBe('/fr/iran-conflict/');
     expect(entityPagePath('Q30', 'es')).toBe('/es/entity/Q30/');
     expect(entityPagePath('Q30', 'pt')).toBe('/entity/Q30/');
-    expect(eventPagePath('iran-conflict', '2026-12-15-a', '/base')).toBe('/base/iran-conflict/events/2026-12-15-a/');
     expect(explorerPagePath('es', '/', { k: 'e', id: 'Q30' })).toBe('/es/graph/?node=e:Q30');
     expect(explorerPagePath('fr', '/')).toBe('/graph/');
     expect(nodeDataPath({ k: 'h', id: 'hp_1' })).toBe('/api/v1/graph/explorer/nodes/h/hp_1.json');
+  });
+
+  it('an event in Spanish where it exists, in English and marked where it does not (plan 8.4)', () => {
+    const e = { tr: 'gaza-war', p: '2026-12-15-a', ti: 'Truce holds' };
+    expect(eventText({ ...e, te: 'La tregua se mantiene', es: 1 }, 'es')).toEqual({ title: 'La tregua se mantiene', href: '/es/gaza-war/events/2026-12-15-a/' });
+    expect(eventText({ ...e, te: 'La tregua se mantiene' }, 'es')).toEqual({ title: 'La tregua se mantiene', href: '/gaza-war/events/2026-12-15-a/', hrefLang: 'en' });
+    expect(eventText(e, 'es')).toEqual({ title: 'Truce holds', lang: 'en', href: '/gaza-war/events/2026-12-15-a/', hrefLang: 'en' });
+    expect(eventText({ ...e, te: 'La tregua se mantiene', es: 1 }, 'en', '/base')).toEqual({ title: 'Truce holds', href: '/base/gaza-war/events/2026-12-15-a/' });
+    expect(eventText({ tr: 'x', ti: 'No page' }, 'en')).toEqual({ title: 'No page' });
+  });
+
+  it('data files', () => {
+    expect(rowsDataPath({ k: 'e', id: 'Q30' })).toBe('/api/v1/graph/explorer/rows/e/Q30.json');
+    expect(eventsDataPath(3, '/base')).toBe('/base/api/v1/graph/explorer/events/3.json');
   });
 });

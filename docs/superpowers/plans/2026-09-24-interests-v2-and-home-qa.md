@@ -1,5 +1,7 @@
 # Interests v2 + homepage QA — Implementation Plan
 
+> **Status (2026-12-24):** done in #308 (2026-10-03). The bounded band, the one-time nudge and their e2e specs are live.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make declared interests visibly lift matching trackers across the OPS recency buckets (bounded band), let returning visitors discover interests through a one-time inline nudge, fix sub-24 px tap targets and the radio toggle/pill overlap on phones, and guard all of it (plus the radio toggle) with Playwright specs that a workflow actually runs.
@@ -67,7 +69,7 @@
 
 Today `e2e.yml:37` runs 9 of the 11 specs; `command-center.spec.ts` and `tracker-page.spec.ts` are the two not yet opted in (header comment `e2e.yml:3-5`).
 
-- [ ] **Step 1: Write the test**
+- [x] **Step 1: Write the test**
 
 ```ts
 // tests/e2e-workflow-coverage.test.ts
@@ -142,12 +144,12 @@ describe('e2e workflow coverage', () => {
 });
 ```
 
-- [ ] **Step 2: Run it — expect PASS against today's tree**
+- [x] **Step 2: Run it — expect PASS against today's tree**
 
 Run: `npx vitest run tests/e2e-workflow-coverage.test.ts`
 Expected: 5 passed.
 
-- [ ] **Step 3: Prove it can fail**
+- [x] **Step 3: Prove it can fail**
 
 ```bash
 printf "import { test } from '@playwright/test';\ntest('x', () => {});\n" > e2e/zz-coverage-probe.spec.ts
@@ -161,7 +163,7 @@ npx vitest run tests/e2e-workflow-coverage.test.ts   # Expected: PASS
 git status --short .github e2e                      # Expected: no output
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add tests/e2e-workflow-coverage.test.ts
@@ -197,7 +199,7 @@ git commit -m "test(e2e): fail when a Playwright spec is not run by e2e.yml"
 
 Divider rules reproduce `SidebarPanel.tsx:467-481` exactly when the band is empty: followed → divider if anything follows; recent rows; divider + older rows if older is non-empty. With a band: followed → divider → band (its own labelled header) → divider if recent is non-empty → recent → divider + older.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 // src/lib/feed-buckets.test.ts
@@ -331,12 +333,12 @@ describe('layout and order', () => {
 });
 ```
 
-- [ ] **Step 2: Run it — expect FAIL**
+- [x] **Step 2: Run it — expect FAIL**
 
 Run: `npx vitest run src/lib/feed-buckets.test.ts`
 Expected: FAIL, `Failed to resolve import "./feed-buckets"`.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```ts
 // src/lib/feed-buckets.ts
@@ -437,16 +439,16 @@ export function feedOrder<T extends BucketableTracker>(
 }
 ```
 
-- [ ] **Step 4: Run it — expect PASS**
+- [x] **Step 4: Run it — expect PASS**
 
 Run: `npx vitest run src/lib/feed-buckets.test.ts`
 Expected: all tests pass (constants 1, legacy equivalence 7, band 7, layout 3).
 
-- [ ] **Step 5: Prove the equivalence test bites**
+- [x] **Step 5: Prove the equivalence test bites**
 
 Temporarily change `>` to `>=` in `isOlder`, run the test, expect the `exact 48 h edge stays recent` case to FAIL, revert, re-run to PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/lib/feed-buckets.ts src/lib/feed-buckets.test.ts
@@ -471,7 +473,7 @@ git commit -m "feat(sidebar): pure feed-buckets module with bounded interest ban
   - Every chip carries `data-kind="domains"|"regions"` and `data-value="<value>"`.
   - `FeedListProps` gains `interests: Interests`.
 
-- [ ] **Step 1: Write the failing e2e**
+- [x] **Step 1: Write the failing e2e**
 
 ```ts
 // e2e/interests.spec.ts
@@ -590,12 +592,12 @@ test.describe('Declared interests in the sidebar feed', () => {
 });
 ```
 
-- [ ] **Step 2: Run it — expect FAIL**
+- [x] **Step 2: Run it — expect FAIL**
 
 Run: `npx playwright test e2e/interests.spec.ts --reporter=list`
 Expected: FAIL at `expect.poll(... readRows ...).toBeGreaterThan(20)` (received 0: `[data-testid="sidebar-feed"]` does not exist yet).
 
-- [ ] **Step 3: Row and chip data hooks**
+- [x] **Step 3: Row and chip data hooks**
 
 `FeedRow.tsx:49-51` — add two attributes next to `data-tracker-slug`:
 
@@ -614,7 +616,7 @@ Expected: FAIL at `expect.poll(... readRows ...).toBeGreaterThan(20)` (received 
                   data-value={value}
 ```
 
-- [ ] **Step 4: Wire `feed-buckets` into `SidebarPanel.tsx`**
+- [x] **Step 4: Wire `feed-buckets` into `SidebarPanel.tsx`**
 
 Imports (`:1`, `:17`):
 
@@ -684,24 +686,24 @@ Replace `flatSlugs` (`:550-570`, comment included) with:
 
 List container (`:750`): `<div style={S.list} data-testid="sidebar-feed">`. In `<FeedList …>` (`:766-782`) add `interests={interests}` after `followedSlugs={followedSlugs}`.
 
-- [ ] **Step 5: Type check touched files**
+- [x] **Step 5: Type check touched files**
 
 Run: `npx tsc --noEmit -p . 2>&1 | grep -E 'SidebarPanel|FeedRow|InterestChips|feed-buckets'`
 Expected: no output.
 
-- [ ] **Step 6: Run the e2e — expect PASS**
+- [x] **Step 6: Run the e2e — expect PASS**
 
 Run: `npx playwright test e2e/interests.spec.ts e2e/activity-sort.spec.ts --reporter=list`
 Expected: all pass (`activity-sort` guards that Relevance still renders `.cc-feed-divider` and Activity renders none).
 
-- [ ] **Step 7: Register the spec in CI**
+- [x] **Step 7: Register the spec in CI**
 
 In `.github/workflows/e2e.yml:37`, append ` e2e/interests.spec.ts` right after `e2e/activity-sort.spec.ts` on the `npx playwright test` line. Then:
 
 Run: `npx vitest run tests/e2e-workflow-coverage.test.ts`
 Expected: PASS (it FAILS if you skip this step — that is the point of Task 1).
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add e2e/interests.spec.ts .github/workflows/e2e.yml src/components/islands/CommandCenter/SidebarPanel.tsx \
@@ -741,7 +743,7 @@ git commit -m "feat(sidebar): declared interests form a bounded band above the r
 
 Marked discovered on: **Pick**, **×**, opening the INTERESTS toggle, toggling any chip in the sidebar or the `?` panel, and reaching the `hero-interests` tour step.
 
-- [ ] **Step 1: Write the failing unit test**
+- [x] **Step 1: Write the failing unit test**
 
 Add `shouldShowInterestsNudge, INTERESTS_FEATURE_KEY, getNextCoachHint,` to the import list at `onboarding.test.ts:38-46`, then append:
 
@@ -772,12 +774,12 @@ describe('shouldShowInterestsNudge', () => {
 });
 ```
 
-- [ ] **Step 2: Run it — expect FAIL**
+- [x] **Step 2: Run it — expect FAIL**
 
 Run: `npx vitest run src/lib/onboarding.test.ts`
 Expected: FAIL, `shouldShowInterestsNudge is not a function` (export missing).
 
-- [ ] **Step 3: Implement the pure function**
+- [x] **Step 3: Implement the pure function**
 
 Append to `src/lib/onboarding.ts` after `getNextCoachHint`:
 
@@ -801,12 +803,12 @@ export function shouldShowInterestsNudge(i: InterestsNudgeInput): boolean {
 }
 ```
 
-- [ ] **Step 4: Run it — expect PASS**
+- [x] **Step 4: Run it — expect PASS**
 
 Run: `npx vitest run src/lib/onboarding.test.ts`
 Expected: all pass (existing tour tests + 9 new).
 
-- [ ] **Step 5: Translations (3 keys × 4 locales)**
+- [x] **Step 5: Translations (3 keys × 4 locales)**
 
 After `'interests.active': 'active: {n}',` (`:46`):
 
@@ -843,7 +845,7 @@ After `'interests.active': 'ativos: {n}',` (`:2167`, pt):
 Run: `npx vitest run src/i18n/translations.test.ts && npx tsc --noEmit -p . 2>&1 | grep translations.ts`
 Expected: tests pass; no tsc output (a missing key in es/fr/pt is a `TranslationKeys` error).
 
-- [ ] **Step 6: Write the failing e2e (append to `e2e/interests.spec.ts`)**
+- [x] **Step 6: Write the failing e2e (append to `e2e/interests.spec.ts`)**
 
 Add `import { INTERESTS_KEY } from '../src/lib/interests';` to the imports, then append:
 
@@ -927,7 +929,7 @@ test.describe('Interests nudge with the sidebar collapsed (768-1279 px)', () => 
 Run: `npx playwright test e2e/interests.spec.ts --reporter=list`
 Expected: the 6 nudge tests FAIL (`data-interests-nudge` attribute missing, no `interests-nudge-pick`, no rail dot); the band test still passes.
 
-- [ ] **Step 7: Sidebar nudge row**
+- [x] **Step 7: Sidebar nudge row**
 
 `SidebarPanel.tsx` `Props` — after `onClearInterests?: () => void;` (`:42`):
 
@@ -987,7 +989,7 @@ Between the closing `</div>` of `.cc-sort-toggle` and the `{onToggleInterest && 
       )}
 ```
 
-- [ ] **Step 8: CommandCenter state and wiring**
+- [x] **Step 8: CommandCenter state and wiring**
 
 Imports: `:26` → `import { interestOptions, hasInterests, loadInterests } from '../../../lib/interests';`; `:32` → add `isTourCompleted, shouldShowInterestsNudge, INTERESTS_FEATURE_KEY` to the `../../../lib/onboarding` import.
 
@@ -1048,7 +1050,7 @@ Collapsed rail (`:884-897`, shown by default at 768-1279 px, where `SidebarPanel
 
 (Replace the existing `style={styles.sidebarToggleBtn}`, `aria-label="Expand sidebar"` lines; keep `title` and the svg.) `t` and `locale` are already in scope (`CommandCenter.tsx:6` imports `t`).
 
-- [ ] **Step 9: The tour step counts as discovery**
+- [x] **Step 9: The tour step counts as discovery**
 
 `OnboardingTour.tsx`: add `import { useEffect } from 'react';` and `import { markFeatureDiscovered, INTERESTS_FEATURE_KEY } from '../../../lib/onboarding';`. Right after the `useOnboardingController(...)` call (`:20-21`), before any early return:
 
@@ -1059,7 +1061,7 @@ Collapsed rail (`:884-897`, shown by default at 768-1279 px, where `SidebarPanel
   }, [active, stepIdx]);
 ```
 
-- [ ] **Step 10: Nudge row CSS**
+- [x] **Step 10: Nudge row CSS**
 
 Append to `src/styles/global.css` after `.interest-chips-clear { margin-top: 8px; }` (`:4167`):
 
@@ -1069,7 +1071,7 @@ Append to `src/styles/global.css` after `.interest-chips-clear { margin-top: 8px
 .cc-interests-nudge-text { flex: 1 1 12rem; min-width: 0; line-height: 1.4; }
 ```
 
-- [ ] **Step 11: Verify**
+- [x] **Step 11: Verify**
 
 ```bash
 npx tsc --noEmit -p . 2>&1 | grep -E 'SidebarPanel|CommandCenter|OnboardingTour|onboarding.ts'   # Expected: no output
@@ -1077,7 +1079,7 @@ npx vitest run src/lib/onboarding.test.ts src/lib/onboarding-steps.test.ts      
 npx playwright test e2e/interests.spec.ts --reporter=list                                      # Expected: 7 passed
 ```
 
-- [ ] **Step 12: Commit**
+- [x] **Step 12: Commit**
 
 ```bash
 git add src/lib/onboarding.ts src/lib/onboarding.test.ts src/i18n/translations.ts src/styles/global.css \
@@ -1098,7 +1100,7 @@ git commit -m "feat(interests): one-time sidebar nudge for visitors who finished
 
 This task adds a guard to shipped code, so "failing first" is proven by breaking the code on purpose (Step 3), not by a missing feature.
 
-- [ ] **Step 1: Write the spec**
+- [x] **Step 1: Write the spec**
 
 ```ts
 // e2e/radio-layer.spec.ts
@@ -1188,23 +1190,23 @@ test.describe('Homepage radio layer', () => {
 });
 ```
 
-- [ ] **Step 2: Run it — expect PASS**
+- [x] **Step 2: Run it — expect PASS**
 
 Run: `npx playwright test e2e/radio-layer.spec.ts --reporter=list`
 Expected: 2 passed.
 
-- [ ] **Step 3: Prove it can fail**
+- [x] **Step 3: Prove it can fail**
 
 In `CommandCenter.tsx:194` change `useState(false)` to `useState(true)`, re-run Step 2. Expected: the first test FAILS on `aria-pressed` `"false"` (or on `calls.n` `0`). Then in `CommandCenter.tsx:222` comment out `setRadioRetry(n => n + 1);`, restore `:194`, re-run. Expected: the second test FAILS — Retry sets status `idle` but nothing re-runs the fetch effect (`radioLayerStatus` is not one of its dependencies, `CommandCenter.tsx:209`), so the pill stays `cc-radio-layer-idle`, never `ready`, and `calls.n` stays 1. Revert both: `git diff --stat src/components/islands/CommandCenter/CommandCenter.tsx` must print nothing.
 
-- [ ] **Step 4: Register the spec and check coverage**
+- [x] **Step 4: Register the spec and check coverage**
 
 Append ` e2e/radio-layer.spec.ts` to the `npx playwright test` line in `.github/workflows/e2e.yml:37`.
 
 Run: `npx vitest run tests/e2e-workflow-coverage.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add e2e/radio-layer.spec.ts .github/workflows/e2e.yml
@@ -1226,7 +1228,7 @@ git commit -m "test(e2e): guard the homepage radio toggle (off by default, lazy 
 
 Prediction being tested (spec §3.2): on phones the radio toggle (inline `top:44`, 28×28, `z-index:15`, `GlobePanel.tsx:785-790` + `:885-899`) sits under the lights toggle (`top:48px`, 44×44, `z-index:60`), and the pill (`global.css:3437-3459`, `top:44px; right:44px`) overlaps the lights toggle. **If the radio test passes before the CSS in Step 5, stop: the reading was wrong. Inspect the `mobile-radio-*.png` screenshots and revise before touching CSS.**
 
-- [ ] **Step 1: Test hooks**
+- [x] **Step 1: Test hooks**
 
 `radio-global.ts:51`: rename `const PREF_KEY = …` to `export const RADIO_LAYER_PREF_KEY = 'watchboard:home-radio-layer';` and update its two uses (`:55`, `:59`).
 
@@ -1234,7 +1236,7 @@ Prediction being tested (spec §3.2): on phones the radio toggle (inline `top:44
 
 Run: `npx vitest run src/lib/radio-global.test.ts` — Expected: PASS.
 
-- [ ] **Step 2: Write the failing spec**
+- [x] **Step 2: Write the failing spec**
 
 ```ts
 // e2e/home-mobile.spec.ts
@@ -1398,12 +1400,12 @@ test.describe('home mobile /fr/ with an en-US browser (current behaviour)', () =
 });
 ```
 
-- [ ] **Step 3: Run it — expect FAIL**
+- [x] **Step 3: Run it — expect FAIL**
 
 Run: `npx playwright test e2e/home-mobile.spec.ts --reporter=list`
 Expected: 14 tests; 13 FAIL and 1 passes. TRACKERS tests fail on `smallTargets` with entries of `h` ≈ 18; LIVE tests fail on radio toggle width 28 (< 44) or `radio toggle is covered`; the 5 error-state tests fail on Retry height ≈ 11 (< 32) or `error pill text is clipped`. The one that passes is the pinned `/fr/` + en-US case (it documents today's behaviour and must pass before and after). Open `test-results/**/mobile-radio-360-en.png` and confirm the radio toggle is hidden under the lights toggle. If the LIVE tests pass here, stop (see the prediction note above).
 
-- [ ] **Step 4: Tap-target CSS**
+- [x] **Step 4: Tap-target CSS**
 
 Append to `src/styles/global.css` after the Task 4 `.cc-interests-nudge-text` rule:
 
@@ -1426,7 +1428,7 @@ Append to `src/styles/global.css` after the Task 4 `.cc-interests-nudge-text` ru
 Run: `npx playwright test e2e/home-mobile.spec.ts -g "TRACKERS" --reporter=list`
 Expected: 4 passed (LIVE and error-state tests still fail).
 
-- [ ] **Step 5: Radio toggle + pill CSS**
+- [x] **Step 5: Radio toggle + pill CSS**
 
 Append right after the Step 4 block:
 
@@ -1461,12 +1463,12 @@ Append right after the Step 4 block:
 Run: `npx playwright test e2e/home-mobile.spec.ts --reporter=list`
 Expected: 14 passed. Open the `mobile-radio-*.png`, `mobile-radio-error-*.png` and `mobile-chips-*.png` under `test-results/` and check by eye: fr/pt labels, no clipped chip or pill text, pill left of the toggles, Retry clearly tappable.
 
-- [ ] **Step 6: Desktop regression**
+- [x] **Step 6: Desktop regression**
 
 Run: `npx playwright test e2e/interests.spec.ts e2e/radio-layer.spec.ts e2e/activity-sort.spec.ts --reporter=list`
 Expected: all pass (desktop keeps the 28 px radio toggle; only the `min-height: 24px` rules for sort options, chips and the Retry button changed there).
 
-- [ ] **Step 7: CI wiring**
+- [x] **Step 7: CI wiring**
 
 In `.github/workflows/e2e.yml`, append ` e2e/home-mobile.spec.ts` to the `npx playwright test` line (`:37`), and insert this step between "Run shareable-view specs" and "Upload traces on failure":
 
@@ -1485,7 +1487,7 @@ In `.github/workflows/e2e.yml`, append ` e2e/home-mobile.spec.ts` to the `npx pl
 Run: `npx vitest run tests/e2e-workflow-coverage.test.ts`
 Expected: PASS.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add e2e/home-mobile.spec.ts src/lib/radio-global.ts src/styles/global.css .github/workflows/e2e.yml \
@@ -1498,7 +1500,7 @@ git commit -m "fix(home-mobile): 32 px tap targets, reachable radio toggle, pill
 **Files:**
 - Modify: `CLAUDE.md` (Utilities list, after the `live-layers.ts` bullet)
 
-- [ ] **Step 1: Document the module**
+- [x] **Step 1: Document the module**
 
 Add under `### Utilities (src/lib/)` in `CLAUDE.md`:
 
@@ -1506,12 +1508,12 @@ Add under `### Utilities (src/lib/)` in `CLAUDE.md`:
 - `feed-buckets.ts` — the sidebar feed order, shared by `FeedList` (what renders) and `flatSlugs` (what arrow keys walk). OPS + Relevance: followed → the first `INTEREST_BAND_MAX` (6) declared-interest matches *in relevance order* under a "Your interests" label → recent (≤ 48 h, `OLDER_THRESHOLD_MS`) → older (dimmed, also inside the band). Relevance is not freshness (activity and breaking outweigh recency), so a stale active match can hold a band slot while a fresh quiet match stays in `recent`; that is by design and pinned by a unit test. No interests, or a non-empty search, = the pre-v2 layout exactly (tested against a literal copy). Activity is flat, DOMAIN groups by domain; neither has a band. The one-time sidebar nudge for visitors who finished the desktop tour is `shouldShowInterestsNudge` in `onboarding.ts` (feature key `'interests'`, never a `COACH_HINTS` entry); with the sidebar collapsed it shows as a dot on the rail's expand button, and its Pick button switches to OPS + Relevance.
 ```
 
-- [ ] **Step 2: Full unit suite**
+- [x] **Step 2: Full unit suite**
 
 Run: `npm test`
 Expected: all pass, including `feed-buckets.test.ts`, `onboarding.test.ts`, `translations.test.ts`, `e2e-workflow-coverage.test.ts`.
 
-- [ ] **Step 3: Type check (touched files only)**
+- [x] **Step 3: Type check (touched files only)**
 
 ```bash
 npx tsc --noEmit -p . 2>&1 | grep -E 'feed-buckets|SidebarPanel|FeedRow|InterestChips|CommandCenter|OnboardingTour|onboarding\.ts|translations\.ts|radio-global|e2e/'
@@ -1527,12 +1529,12 @@ NODE_OPTIONS=--max-old-space-size=8192 npm run check
 
 Expected: exit 0. If it OOMs even at 8 GB, record that in the PR body ("`astro check` could not complete locally; tsc on touched files clean") — this is the spec deviation listed below, not a silent skip.
 
-- [ ] **Step 4: Build**
+- [x] **Step 4: Build**
 
 Run: `npm run build`
 Expected: exit 0. Do **not** grep `dist/index.html` for the sidebar list: the sidebar is collapsed on the server (`CommandCenter.tsx:166` `useState(true)`, `:884` renders the rail), so `SidebarPanel` and `data-testid="sidebar-feed"` are not in the SSR HTML (0 matches today for `cc-sidebar-inner`). The hydrated list is verified by the e2e specs in Step 5.
 
-- [ ] **Step 5: Full CI e2e line, locally**
+- [x] **Step 5: Full CI e2e line, locally**
 
 Run the exact command from `.github/workflows/e2e.yml:37` (after `npm run generate-api`, which `activity-sort.spec.ts` needs):
 
@@ -1544,7 +1546,7 @@ find test-results -name 'mobile-*.png' | wc -l   # Expected: 17 (4 per viewport�
 
 Expected: every spec passes; 17 screenshots exist. Time the whole command (`time …`) and put the wall-clock in the PR body next to the current E2E job time (~6-7 min, `timeout-minutes: 25` in `e2e.yml`). If it exceeds 15 min, stop and raise it with the owner before merging (the job also runs on every bot push to `main`).
 
-- [ ] **Step 6: Commit and open the PR**
+- [x] **Step 6: Commit and open the PR**
 
 ```bash
 git add CLAUDE.md
@@ -1555,7 +1557,7 @@ gh pr create --title "feat(interests): v2 band + nudge; homepage mobile QA and e
 
 PR body: summary of the four pieces (spec link), the three new Playwright specs and the coverage guard, and the open questions from the spec (band limit 6, `/fr/` hydrating to the browser locale — not fixed here, 24 px on desktop). End with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 
-- [ ] **Step 7: Merge gate (CLAUDE.md "Merging")**
+- [x] **Step 7: Merge gate (CLAUDE.md "Merging")**
 
 `main` has no required checks, so auto-merge fires instantly. Run `gh pr checks <n> --watch --fail-fast`, confirm the `mobile-qa-screenshots` artifact exists on the E2E run and contains 17 PNGs, confirm the owner answered open question 2 (`/fr/` locale) and 4 (band membership), then merge by hand.
 

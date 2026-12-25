@@ -5,7 +5,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { KPI_VALUE_MAX_LENGTH } from '../../src/lib/schemas';
+import { FIGURE_VALUE_MAX } from '../../src/lib/figures';
 
 const src = readFileSync('.github/workflows/kpi-refresh.yml', 'utf8');
 
@@ -104,7 +104,7 @@ describe('kpi-refresh.yml', () => {
     expect(p).toContain('${{ steps.ctx.outputs.tiers }}');
     expect(p).toMatch(/ONLY file you may change is trackers\/\$\{\{ matrix\.slug \}\}\/data\/kpis\.json/);
     expect(p).toMatch(/never its lastUpdated/);
-    expect(p).toContain(`at most ${KPI_VALUE_MAX_LENGTH} characters`);
+    expect(p).toContain(`at most ${FIGURE_VALUE_MAX} characters`);
     expect(p).toMatch(/Never write a date on a figure you did not confirm/);
     expect(p).toMatch(/UNTRUSTED CONTENT/);
     const ctx = step(job('refresh'), 'Build prompt context');
@@ -127,7 +127,7 @@ describe('kpi-refresh.yml', () => {
   it('finalize commits only the files the check wrote, pushes with push-state.sh, then deploys and gates', () => {
     const f = job('finalize');
     expect(f).toMatch(/if: \$\{\{ !cancelled\(\) && needs\.resolve\.result == 'success' && needs\.resolve\.outputs\.has_trackers == 'true' && needs\.refresh\.result != 'skipped' \}\}/);
-    expect(stepNames(f).slice(-4)).toEqual(['Check and apply', 'Commit and push', 'Trigger deploy', 'Gate']);
+    expect(stepNames(f).slice(-5)).toEqual(['Check and apply', 'Give the same figure to every topic that shows it', 'Commit and push', 'Trigger deploy', 'Gate']);
     const push = step(f, 'Commit and push');
     expect(push).toContain('done < "$RUNNER_TEMP/kpi-files.txt"');
     expect(push).not.toMatch(/git add (-A|\.|trackers)/);
@@ -142,7 +142,7 @@ describe('kpi-refresh.yml', () => {
   it('updates API-fed KPIs first, with no model, committing only the files the feed wrote or closed figures marked, and resolve still runs if it fails', () => {
     const d = job('data-feeds');
     expect(d).not.toMatch(/claude-code-action|anthropic/);
-    expect(stepNames(d)).toEqual(['Checkout', 'Setup Node', 'Install dependencies', 'Update KPIs from public data APIs', 'Read the economic calendars', 'Mark the figures of closed periods', 'Link the figures to the pages their topics cite', 'Commit and push', 'Trigger deploy']);
+    expect(stepNames(d)).toEqual(['Checkout', 'Setup Node', 'Install dependencies', 'Update KPIs from public data APIs', 'Read the economic calendars', 'Mark the figures of closed periods', 'Give the same figure to every topic that shows it', 'Link the figures to the pages their topics cite', 'Commit and push', 'Trigger deploy']);
     const push = step(d, 'Commit and push');
     expect(push).toContain('done < "$RUNNER_TEMP/kpi-feed-files.txt"');
     expect(push).not.toMatch(/git add (-A|\.|trackers)/);

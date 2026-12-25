@@ -2,35 +2,17 @@
   {
     "id": "brent_crude",
     "label": "Brent Crude",
-    "value": "$92.06/bbl (Dec 23)",
+    "value": "$93.05",
     "color": "amber",
-    "source": "Euronews (Dec 23, 2026)",
+    "source": "U.S. Energy Information Administration, 2026-12-22",
     "contested": false,
-    "delta": "Down 2% on Dec 23 after Trump said he had no intention of imminent military action against Iran; had risen more than 3% on Dec 22",
-    "trend": "down",
-    "lastUpdated": "2026-12-23",
-    "deltaDetail": {
-      "value": -2,
-      "direction": "down",
-      "period": "on Dec 23"
-    }
-  },
-  {
-    "id": "saudi_pipeline_status",
-    "label": "Saudi East-West Pipeline",
-    "value": "Restarted Sep 22 at a reduced rate",
-    "color": "amber",
-    "source": "The National / OilPrice.com / Bloomberg (Sep 22, 2026)",
-    "contested": true,
-    "contestNote": "US Energy Secretary Chris Wright had said the outage would be 'measured in days'; UK officials and some industry sources cited five-to-six-week repair estimates -- the Sep 22 restart, roughly 11-12 days after the Sep 10-11 shutdown, landed closer to Wright's framing, though a security source cautions full resumption could still take additional weeks",
-    "delta": "Restarted pumping Tuesday Sep 22 after seven supertankers (14M bbl combined) loaded via Hormuz over the preceding weekend as a stopgap; one cargo was scheduled to load at Yanbu for China as flows resumed",
-    "trend": "down",
-    "lastUpdated": "2026-09-22T18:00:00Z"
+    "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "saudi_crude_export_decline",
     "label": "Saudi Crude Loadings vs. Pre-Crisis",
-    "value": "-70% (2.1-2.3M bpd, down from 7.5M bpd Jan-Feb)",
+    "value": "-70%",
     "color": "red",
     "source": "Kpler (Sep 17, 2026)",
     "contested": false,
@@ -41,34 +23,38 @@
   {
     "id": "bab_el_mandeb_transits",
     "label": "Bab el-Mandeb Daily Transits",
-    "value": "12/day (down from 30)",
+    "value": "27/day",
     "color": "red",
-    "source": "The National / Euronews (Sep 10-11, 2026)",
+    "source": "Kpler via Reuters (MarineLink, Sep 24, 2026)",
     "contested": false,
-    "delta": "New second chokepoint risk: Houthi capture of Yemen's Mokha port and advance toward the strait cut Red Sea vessel crossings from 30 (Wed) to 12 (Thu), narrowing the Suez/Red Sea bypass route shippers have used to avoid the closed Strait of Hormuz",
-    "deltaDetail": {
-      "value": -18,
-      "direction": "down",
-      "period": "24h"
-    },
+    "delta": "10-day average of 26",
     "trend": "down",
-    "lastUpdated": "2026-09-11T18:02:37Z"
+    "lastUpdated": "2026-09-24",
+    "sourceUrl": "https://www.marinelink.com/news/hormuz-shipping-traffic-remains-below-543233",
+    "deltaNote": "Commodity vessels on Wednesday, September 23."
   },
   {
     "id": "us_diesel_price",
     "label": "US Diesel Price",
-    "value": "$5.02/gal (Dec 14)",
+    "value": "$4.79/gal",
     "color": "red",
-    "source": "EIA (Dec 14, 2026)",
+    "source": "US EIA weekly diesel price (FRED), Dec 21, 2026",
     "contested": false,
     "delta": "Down 27.1 cents in a week, seventh straight weekly decline, lowest since the week of Jul 20; crossed $6 in September",
-    "deltaDetail": {
-      "value": -0.271,
-      "direction": "down",
-      "period": "since Dec 7"
-    },
+    "deltaDetail": {"value":-0.91,"direction":"down","period":"vs Nov 23, 2026"},
     "trend": "down",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-24"
+  },
+  {
+    "id": "us_gasoline_price",
+    "label": "US Gasoline Price",
+    "value": "$3.32/gal",
+    "color": "amber",
+    "source": "US EIA weekly regular gasoline price (FRED), Dec 21, 2026",
+    "contested": false,
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":-0.32,"direction":"down","period":"vs Nov 23, 2026"},
+    "trend": "down"
   },
   {
     "id": "fao_food_price_index",
@@ -88,8 +74,8 @@
   },
   {
     "id": "hormuz_daily_transits",
-    "label": "Hormuz Oil Export Recovery",
-    "value": "~80% of prewar export volumes restored (Sep 29)",
+    "label": "Oil Exports Through Hormuz vs. Prewar",
+    "value": "~80%",
     "color": "amber",
     "source": "Reuters (Sep 29, 2026)",
     "contested": true,
@@ -107,7 +93,7 @@
   {
     "id": "war_risk_insurance",
     "label": "War-Risk Insurance (Hull Value)",
-    "value": "~7% (up from ~5%; at times 10%)",
+    "value": "~7%",
     "color": "amber",
     "source": "gCaptain / Bloomberg (Dec 18, 2026)",
     "contested": false,

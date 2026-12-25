@@ -7,7 +7,8 @@ import { tf, type Locale } from '../../i18n/translations';
 import { dataDate, isOldRow } from '../../lib/kpi-freshness';
 import { localText, localValue } from '../../lib/local-text';
 import { seriesDateLabel } from '../../lib/evidence';
-import { fold, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
+import { splitFigures } from '../../lib/figures';
+import { rowGroups, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
 interface Props {
   econ: EconItem[];
@@ -22,17 +23,19 @@ interface Props {
 
 const { econ, locale = 'en', title = sectionName('economic', [], locale), english = false, live = false } = Astro.props;
 const now = new Date();
-const { first, rest } = fold(econ.map((e) => ({
+const said = (rows: EconItem[]) => rows.map((e) => ({
   ...e,
   name: localText(e.label, locale, english), figure: localValue(e.value, locale), moved: localValue(e.change, locale),
-})), VISIBLE_ROWS.economic);
+}));
+const split = splitFigures(econ, (e) => e.label, now, live);
+const groups = rowGroups({ current: said(split.current), earlier: said(split.earlier) }, VISIBLE_ROWS.economic, TOPIC_TEXT[locale]);
 ---
 <section class="topic-section" id={SECTION_ANCHOR.economic}>
   <h2 lang={title.lang}>{title.label}</h2>
-  {[first, rest].filter((g) => g.length > 0).map((group, i) => {
+  {groups.map(({ rows, summary }) => {
     const grid = (
       <div class="econ-grid">
-        {group.map((e) => {
+        {rows.map((e) => {
           const svgPoints = e.series && e.seriesSource ? generateSparkline(e.series.map((p) => p.value), 200, 50) : null;
           const date = dataDate(e.lastUpdated, locale);
           // The curve already names and links who publishes the figure.
@@ -41,7 +44,7 @@ const { first, rest } = fold(econ.map((e) => ({
             <div class="econ-card">
               <h3 class="econ-label" lang={e.name.lang}>{e.name.text}</h3>
               <div class="econ-value" lang={e.figure.lang}>{e.figure.text}</div>
-              <div class="econ-change"><span aria-hidden="true">{e.direction === 'up' ? '▲' : '▼'}</span> <span lang={e.moved.lang}>{e.moved.text}</span></div>
+              {e.moved.text && <div class="econ-change"><span aria-hidden="true">{e.direction === 'up' ? '▲' : '▼'}</span> <span lang={e.moved.lang}>{e.moved.text}</span></div>}
               {svgPoints && (
                 <figure class="econ-curve">
                   <svg class="sparkline" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true">
@@ -60,7 +63,7 @@ const { first, rest } = fold(econ.map((e) => ({
         })}
       </div>
     );
-    return i === 0 ? grid : <details class="topic-more"><summary>{TOPIC_TEXT[locale].more(group.length)}</summary>{grid}</details>;
+    return summary ? <details class="topic-more"><summary>{summary}</summary>{grid}</details> : grid;
   })}
 </section>
 

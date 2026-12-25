@@ -1,6 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * kpi-refresh-static.ts — mark fixed-fact KPIs `static: true` by the rules in
+ * kpi-refresh-static.ts — mark fixed-fact KPIs and casualty
+ * rows `static: true` by the rules in
  * scripts/lib/kpi-static.ts. Dry run by default: prints what each rule would
  * mark, the borderline labels it leaves to a person, and the freshness share
  * before and after. `--write` splices `"static": true` into the English
@@ -26,6 +27,8 @@ const ROOT = resolve(import.meta.dirname ?? '.', '..');
 
 export interface Row {
   slug: string;
+  /** A casualty row carries the mark too: the toll of a massacre of 1948 does not age. */
+  file: 'kpis' | 'casualties';
   id: string;
   label: string;
   value: string;
@@ -50,6 +53,13 @@ function readStreaks(root: string): Record<string, Record<string, number>> {
   return out;
 }
 
+/** "Al-Makha Port (Aug 10 strike)" → "… (Aug 10, 2026 strike)": a row's own day is of the year it was filed. */
+export function withYear(category: string, lastUpdated: unknown): string {
+  const year = /^\d{4}/.exec(String(lastUpdated ?? ''))?.[0];
+  if (!year || /\b(?:19|20)\d{2}\b/.test(category)) return category;
+  return category.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (?:\d{1,2}\s?[-–]\s?)?(\d{1,2})\b/g, `$1 $2, ${year}`);
+}
+
 export function classifyCorpus(root: string, now: Date, only?: string): Row[] {
   const trackersDir = join(root, 'trackers');
   const streaks = readStreaks(root);
@@ -65,7 +75,15 @@ export function classifyCorpus(root: string, now: Date, only?: string): Row[] {
       if (!k || typeof k !== 'object' || typeof k.id !== 'string') continue;
       const decision = classifyKpi(k, { now, tracker: cfg, notFoundStreak: streaks[slug]?.[k.id] });
       if (decision.kind === 'live') continue;
-      rows.push({ slug, id: k.id, label: String(k.label ?? ''), value: String(k.value ?? ''), counted, decision });
+      rows.push({ slug, file: 'kpis', id: k.id, label: String(k.label ?? ''), value: String(k.value ?? ''), counted, decision });
+    }
+    // The page of a topic that ended folds nothing (figures.ts), so its rows need no mark.
+    const today = now.toISOString().slice(0, 10);
+    const tolls = cfg.endDate && cfg.endDate < today ? [] : readJson(join(trackersDir, slug, 'data', 'casualties.json'));
+    for (const c of (Array.isArray(tolls) ? tolls : []) as Array<Record<string, unknown>>) {
+      if (!c || typeof c.id !== 'string') continue;
+      const decision = classifyKpi({ label: withYear(String(c.category ?? ''), c.lastUpdated), value: c.killed, static: c.static }, { now, tracker: cfg });
+      if (decision.kind === 'static') rows.push({ slug, file: 'casualties', id: c.id, label: String(c.category ?? ''), value: String(c.killed ?? ''), counted: false, decision });
     }
   }
   return rows;
@@ -144,17 +162,17 @@ function main(argv: string[]): number {
 
   if (write) {
     const bySlug = new Map<string, Set<string>>();
-    for (const r of statics) bySlug.set(r.slug, (bySlug.get(r.slug) ?? new Set()).add(r.id));
+    for (const r of statics) bySlug.set(`${r.slug}/data/${r.file}.json`, (bySlug.get(`${r.slug}/data/${r.file}.json`) ?? new Set()).add(r.id));
     let files = 0;
-    for (const [slug, ids] of bySlug) {
-      const p = join(ROOT, 'trackers', slug, 'data', 'kpis.json');
+    for (const [path, ids] of bySlug) {
+      const p = join(ROOT, 'trackers', path);
       if (!existsSync(p)) continue;
       const next = markStatic(readFileSync(p, 'utf8'), ids);
       if (next === null) continue;
       writeFileSync(p, next);
       files++;
     }
-    console.log(`${statics.length} KPI(s) marked static in ${files} kpis.json file(s)`);
+    console.log(`${statics.length} row(s) marked static in ${files} file(s)`);
   }
   return 0;
 }

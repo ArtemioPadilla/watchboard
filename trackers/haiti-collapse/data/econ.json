@@ -1,16 +1,5 @@
 [
   {
-    "id": "gdp-growth-rate",
-    "label": "GDP Growth Rate (2025)",
-    "value": "-2.4%",
-    "change": "-0.4pp vs 2024",
-    "direction": "down",
-    "sparkData": [1.2, 0.5, -1.8, -3.3, -1.7, -2.0, -2.4],
-    "color": "red",
-    "source": "IMF DataMapper, 2025",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
     "id": "inflation-rate",
     "label": "Inflation Rate (CPI, Jul 2026)",
     "value": "17.5%",
@@ -20,17 +9,6 @@
     "color": "amber",
     "source": "Trading Economics / Banque de la République d'Haïti, Jul 2026",
     "lastUpdated": "2026-09-14T00:00:00.000Z"
-  },
-  {
-    "id": "remittances-pct-gdp",
-    "label": "Remittances (% of GDP, 2024)",
-    "value": "15%",
-    "change": "-4pp vs 2023",
-    "direction": "down",
-    "sparkData": [17.0, 18.0, 19.0, 21.0, 20.0, 19.0, 15.0],
-    "color": "amber",
-    "source": "World Bank, 2024",
-    "lastUpdated": "2026-03-20T00:00:00Z"
   },
   {
     "id": "remittances-total",
@@ -121,17 +99,6 @@
     "source": "Jamaica Observer / UN / OCHA, May 29, 2026",
     "lastUpdated": "2026-05-29T14:30:00.000Z",
     "sourceUrl": "https://www.jamaicaobserver.com/2026/05/29/un-says-million-people-displaced-haiti/"
-  },
-  {
-    "id": "imf-smp-program-compliance",
-    "label": "IMF Staff-Monitored Program Compliance",
-    "value": "All targets met",
-    "change": "3rd review concluded Apr 6, 2026",
-    "direction": "up",
-    "sparkData": [0, 0, 1, 1, 1, 1, 1],
-    "color": "green",
-    "source": "IMF, Apr 6, 2026",
-    "lastUpdated": "2026-04-09T00:00:00Z"
   },
   {
     "id": "fuel-price-gasoline-apr2026",

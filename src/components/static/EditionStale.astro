@@ -1,0 +1,14 @@
+---
+/** The note that the edition shown is not of today, and since when (src/lib/edition-stale.ts). */
+import { t, tf, type Locale } from '../../i18n/translations';
+
+interface Props { date: string; locale: Locale; class?: string }
+const { date, locale, class: className } = Astro.props;
+const day = new Date(`${date}T12:00:00Z`).toLocaleDateString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-MX' : locale === 'pt' ? 'pt-BR' : 'fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+<p class={className} hidden data-edition-stale={date} data-publish="11:43" data-soon={t('homeEd.soon', locale)} data-late={t('homeEd.late', locale)} data-since={tf('homeEd.since', locale, { date: day })}></p>
+
+<script>
+  import { installStaleNote } from '../../lib/edition-stale';
+  installStaleNote(document);
+</script>

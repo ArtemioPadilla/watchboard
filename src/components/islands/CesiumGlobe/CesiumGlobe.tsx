@@ -13,7 +13,7 @@ import {
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import type { CesiumComponentRef } from 'resium';
 import type { MapPoint, MapLine, KpiItem, Meta } from '../../../lib/schemas';
-import { kpiChipDetail, kpiChipValue } from '../../../lib/kpi-chip';
+import { kpiChipDate, kpiChipDetail, kpiChipValue } from '../../../lib/kpi-chip';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { buildCategoryIndex, filterCategories } from '../../../lib/map-style';
 import { createCRTStage, createNVGStage, createThermalStage, createBloomStage, createPanopticStage, type VisualMode } from './cesium-shaders';
@@ -1185,10 +1185,12 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
                 the change and the date are in the tooltip (kpi-chip.ts). */}
             {kpis.slice(0, showAllKpis ? kpis.length : 4).map(k => {
               const detail = kpiChipDetail(k);
+              const dated = kpiChipDate(k, new Date(), locale);
               return (
                 <div key={k.id} className="globe-kpi wb-panel" title={detail}>
                   <span className="globe-kpi-value" aria-hidden="true">{kpiChipValue(k.value)}</span>
                   <span className="globe-kpi-label" aria-hidden="true">{k.label}</span>
+                  {dated && <span className="globe-kpi-date" aria-hidden="true">{dated}</span>}
                   <span className="sr-only">{detail}</span>
                 </div>
               );

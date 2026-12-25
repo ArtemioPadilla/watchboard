@@ -59,19 +59,12 @@
   {
     "id": "brent-crude-price",
     "label": "Brent Crude Price",
-    "value": "$90.57/bbl",
+    "value": "$93.05",
     "color": "amber",
-    "source": "Nation Thailand (Brent, early Asian trading), Dec 21, 2026",
+    "source": "U.S. Energy Information Administration, 2026-12-22",
     "contested": false,
-    "delta": "+7.40",
-    "deltaNote": "Rose 0.6% to $90.57 on Dec 21 in early Asian trading, after a 6.2% gain the previous week; up from the $83.17 settle of Dec 15. Not a settlement price.",
-    "trend": "up",
-    "lastUpdated": "2026-12-23",
-    "deltaDetail": {
-      "value": 7.4,
-      "direction": "up",
-      "period": "since Dec 15"
-    }
+    "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "red-sea-coalition-members",
@@ -122,7 +115,8 @@
     "contested": true,
     "contestNote": "Government-reported operation and casualty ('neutralized' fighters/commanders) tally; not independently verified. Followed a claimed 181 operations on Aug 16.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-08-20T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "jazan-refinery-strikes-count",
@@ -154,7 +148,7 @@
   },
   {
     "id": "saudi-civilians-wounded-sep-offensive",
-    "label": "Saudi Civilians Wounded, Sep 2026 Offensive (Sep 8 + Sep 14-15)",
+    "label": "Saudi Civilians Wounded (Sep 2026 Offensive)",
     "value": "86",
     "color": "red",
     "source": "Saudi-led Coalition Joint Forces Command / Al Jazeera",
@@ -194,7 +188,8 @@
     "contested": true,
     "contestNote": "Government/allied-militia claim from the Al-Mashjah and Kahboub fronts; no independent or Houthi-side confirmation of the toll.",
     "trend": "up",
-    "lastUpdated": "2026-09-21T00:00:00.000Z"
+    "lastUpdated": "2026-09-21T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "days-since-truce-broken",

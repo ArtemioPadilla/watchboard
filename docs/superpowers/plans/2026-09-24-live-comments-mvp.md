@@ -1,5 +1,7 @@
 # Community comments (Bluesky reply threads) — MVP Implementation Plan
 
+> **Status (2026-12-24):** not doing. The owner decided against comments for now; nothing here was built. The steps are kept as a plain list.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Show readers, inside a tracker page, what people are saying on Bluesky about that tracker (one reply thread per tracker at the tracker's own cadence, opened by the existing bot account), in a collapsed "Community" panel that is visually, structurally and in ingestion separated from tiered data, with no new backend, no baked thread file, no cookies, no third-party script or iframe, and honest degradation.
@@ -124,7 +126,7 @@ Runs before the owner decides, so Q1 is answered with facts. Writes nothing to t
 
 **Files:** none. **Consumes:** network. **Produces:** five facts recorded in the task report (CORS on both endpoints, threadgate semantics, the 50-hide cap, anonymous `hiddenReplies`, anonymous labels).
 
-- [ ] **Step 1: CORS on the read endpoint.** A plan-writing probe on 2026-09-24 got `HTTP/2 200` and `access-control-allow-origin: *` from `getAuthorFeed`; `getPostThread` must be checked too.
+- **Step 1: CORS on the read endpoint.** A plan-writing probe on 2026-09-24 got `HTTP/2 200` and `access-control-allow-origin: *` from `getAuthorFeed`; `getPostThread` must be checked too.
 
 ```bash
 URI=$(curl -s 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=watchboard.bsky.social&limit=1' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).feed[0].post.uri))')
@@ -136,7 +138,7 @@ curl -s -D - -o /dev/null -H 'Origin: https://watchboard.dev' \
 
 Expected: `HTTP/2 200` and `access-control-allow-origin: *` (or `https://watchboard.dev`). Also repeat with `-H 'Origin: http://localhost:8080'` (the Docker image origin) — must also be allowed.
 
-- [ ] **Step 2: Threadgate shape.** Confirm the installed lexicon still says empty `allow` means "nobody" and undefined means "everyone":
+- **Step 2: Threadgate shape.** Confirm the installed lexicon still says empty `allow` means "nobody" and undefined means "everyone":
 
 ```bash
 sed -n 6,18p node_modules/@atproto/api/dist/client/types/app/bsky/feed/threadgate.d.ts
@@ -150,7 +152,7 @@ grep -n -A3 'hiddenReplies: {' node_modules/@atproto/api/dist/client/lexicons.js
 
 Expected: `maxLength: 50` (at `lexicons.js:7761` on 2026-09-24). This number goes into the ADR and the runbook (spec 7, escalation after ~40 hides).
 
-- [ ] **Step 3: Threadgate is visible to anonymous readers.** Hide one reply on a throwaway post from the bot account in the Bluesky app, then:
+- **Step 3: Threadgate is visible to anonymous readers.** Hide one reply on a throwaway post from the bot account in the Bluesky app, then:
 
 ```bash
 curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=<that post uri>&depth=1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const t=JSON.parse(s).thread;console.log(JSON.stringify(t.post.threadgate?.record?.hiddenReplies))})'
@@ -158,7 +160,7 @@ curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=<that 
 
 Expected: an array containing the hidden reply's URI. If it is missing, the site cannot honour the owner's hides: stop and raise **Q8**.
 
-- [ ] **Step 4: Labels reach anonymous readers.** The filters in Task 2 only work if an unauthenticated AppView response carries both post labels and account labels. Find one post with a moderation or self label and one account with an account-level label (e.g. the bot itself carries the self-label `bot`, visible on 2026-09-24), then:
+- **Step 4: Labels reach anonymous readers.** The filters in Task 2 only work if an unauthenticated AppView response carries both post labels and account labels. Find one post with a moderation or self label and one account with an account-level label (e.g. the bot itself carries the self-label `bot`, visible on 2026-09-24), then:
 
 ```bash
 curl -s 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=watchboard.bsky.social&limit=1' \
@@ -169,7 +171,7 @@ curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=<uri of a 
 
 Expected: `author.labels ["bot"]` and a non-empty `post.labels`. Empty arrays mean labels are stripped for anonymous readers: stop and raise **Q8**.
 
-- [ ] **Step 5: `getAuthorFeed` also serves CORS.** The panel reads it (registry `community-bluesky-roots`):
+- **Step 5: `getAuthorFeed` also serves CORS.** The panel reads it (registry `community-bluesky-roots`):
 
 ```bash
 curl -s -D - -o /dev/null -H 'Origin: http://localhost:8080' \
@@ -179,7 +181,7 @@ curl -s -D - -o /dev/null -H 'Origin: http://localhost:8080' \
 
 Expected: `HTTP/2 200` and `access-control-allow-origin: *`.
 
-- [ ] **Step 6: Decide.** All pass → report "pre-flight OK" to the owner with Q1 and the audience baseline of spec section 1 (7 followers, 97/100 posts without replies). Any fails → report which, and do not start Task 1 (spec 6/Paso 0).
+- **Step 6: Decide.** All pass → report "pre-flight OK" to the owner with Q1 and the audience baseline of spec section 1 (7 followers, 97/100 posts without replies). Any fails → report which, and do not start Task 1 (spec 6/Paso 0).
 
 ## Task 1 — ADR-0003 "Community comments carry no tier"
 
@@ -188,7 +190,7 @@ Expected: `HTTP/2 200` and `access-control-allow-origin: *`.
 **Files:** Create `docs/adr/0003-community-comments-carry-no-tier.md`.
 **Consumes:** Task 0 results; the owner's answers to Q1-Q7, Q10. **Produces:** an accepted ADR every later task cites.
 
-- [ ] **Step 1: Write the ADR** from the template `docs/adr/0000-template.md` (Spanish, as ADR-0001/0002):
+- **Step 1: Write the ADR** from the template `docs/adr/0000-template.md` (Spanish, as ADR-0001/0002):
 
 ```markdown
 # ADR-0003: Los comentarios de la comunidad no tienen tier
@@ -260,9 +262,9 @@ navegador desde `https://public.api.bsky.app`, en un panel propio.
 - ADR-0002 (registro de capas)
 ```
 
-- [ ] **Step 2: Fill every `<…>`** with the owner's answer. `grep -nE '<(fecha|pegar|Q[0-9]+)' docs/adr/0003-community-comments-carry-no-tier.md` must print nothing; if an answer is missing, stop.
+- **Step 2: Fill every `<…>`** with the owner's answer. `grep -nE '<(fecha|pegar|Q[0-9]+)' docs/adr/0003-community-comments-carry-no-tier.md` must print nothing; if an answer is missing, stop.
 
-- [ ] **Step 3: Commit.**
+- **Step 3: Commit.**
 
 ```bash
 git checkout -b feat/community-comments
@@ -293,7 +295,7 @@ export function postUrl(handleOrDid: string, atUri: string): string;
 export function parseThread(json: unknown, opts?: { blockedDids?: ReadonlySet<string>; max?: number }): ParsedThread;
 ```
 
-- [ ] **Step 1: Write the fixture** `src/lib/community/fixtures/thread.json` (invented accounts on `.test` handles, no real users):
+- **Step 1: Write the fixture** `src/lib/community/fixtures/thread.json` (invented accounts on `.test` handles, no real users):
 
 ```json
 {
@@ -325,7 +327,7 @@ export function parseThread(json: unknown, opts?: { blockedDids?: ReadonlySet<st
 }
 ```
 
-- [ ] **Step 2: Write the failing test** `src/lib/community/parse-thread.test.ts`:
+- **Step 2: Write the failing test** `src/lib/community/parse-thread.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -406,7 +408,7 @@ describe('parseThread', () => {
 });
 ```
 
-- [ ] **Step 3: Run it, expect failure** (modules missing):
+- **Step 3: Run it, expect failure** (modules missing):
 
 ```bash
 npx vitest run src/lib/community/parse-thread.test.ts
@@ -414,7 +416,7 @@ npx vitest run src/lib/community/parse-thread.test.ts
 
 Expected: `Failed to resolve import "./parse-thread"`.
 
-- [ ] **Step 4: Implement** `src/lib/community/types.ts`:
+- **Step 4: Implement** `src/lib/community/types.ts`:
 
 ```ts
 /**
@@ -533,9 +535,9 @@ export function parseThread(
 }
 ```
 
-- [ ] **Step 5: Run, expect pass.** `npx vitest run src/lib/community/parse-thread.test.ts` → 10 passed. (`tsconfig.json:6` already sets `"resolveJsonModule": true`.)
+- **Step 5: Run, expect pass.** `npx vitest run src/lib/community/parse-thread.test.ts` → 10 passed. (`tsconfig.json:6` already sets `"resolveJsonModule": true`.)
 
-- [ ] **Step 6: Commit.**
+- **Step 6: Commit.**
 
 ```bash
 git add src/lib/community/
@@ -564,7 +566,7 @@ export function communityEnvFlag(): string | undefined;                // pages 
 
 This file lives outside `src/lib/community/` on purpose: it holds only root-post pointers and eligibility, so `scripts/community-threads.ts` imports the **same** predicate and marker as the page (review finding: script and page disagreed on archived trackers). It replaces the first draft's `threads.json` (Deviation 4).
 
-- [ ] **Step 1: Fixture** `src/lib/community/fixtures/author-feed.json` (shape of `getAuthorFeed`; invented URIs):
+- **Step 1: Fixture** `src/lib/community/fixtures/author-feed.json` (shape of `getAuthorFeed`; invented URIs):
 
 ```json
 {
@@ -586,7 +588,7 @@ This file lives outside `src/lib/community/` on purpose: it holds only root-post
 }
 ```
 
-- [ ] **Step 2: Failing test** `src/lib/community-shared.test.ts`:
+- **Step 2: Failing test** `src/lib/community-shared.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -654,9 +656,9 @@ describe('communityEnabledFor (one predicate for page and bot)', () => {
 });
 ```
 
-- [ ] **Step 3: Run, expect failure.** `npx vitest run src/lib/community-shared.test.ts` → cannot resolve `./community-shared`.
+- **Step 3: Run, expect failure.** `npx vitest run src/lib/community-shared.test.ts` → cannot resolve `./community-shared`.
 
-- [ ] **Step 4: Implement** `src/lib/community-shared.ts`:
+- **Step 4: Implement** `src/lib/community-shared.ts`:
 
 ```ts
 /**
@@ -725,9 +727,9 @@ export function communityEnvFlag(): string | undefined {
 }
 ```
 
-- [ ] **Step 5: Run, expect pass.** `npx vitest run src/lib/community-shared.test.ts` → 10 passed. `npx tsc --noEmit -p . 2>&1 | grep community-shared; echo "tsc lines above (must be none)"`.
+- **Step 5: Run, expect pass.** `npx vitest run src/lib/community-shared.test.ts` → 10 passed. `npx tsc --noEmit -p . 2>&1 | grep community-shared; echo "tsc lines above (must be none)"`.
 
-- [ ] **Step 6: Commit.**
+- **Step 6: Commit.**
 
 ```bash
 git add src/lib/community-shared.ts src/lib/community-shared.test.ts src/lib/community/fixtures/author-feed.json
@@ -745,7 +747,7 @@ The spec's answer to the 09-21 objection is only as good as this test: it turns 
 **Files:** Create `src/lib/community/separation.test.ts`.
 **Consumes:** `CommunityComment`, `parseThread` (Task 2). **Produces:** a self-contained test file, no exports.
 
-- [ ] **Step 1: Write the test.** It guards against future regressions, so it passes on clean code; Step 2 proves it fails on a deliberate violation.
+- **Step 1: Write the test.** It guards against future regressions, so it passes on clean code; Step 2 proves it fails on a deliberate violation.
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -831,11 +833,11 @@ describe('community comments stay out of the data model (ADR-0003)', () => {
 });
 ```
 
-- [ ] **Step 2: Prove the test bites.** Temporarily add `import { parseThread } from '../src/lib/community/parse-thread';` as the first line of `scripts/check-source-tiers.ts`, run `npx vitest run src/lib/community/separation.test.ts`, expect a failure listing `scripts/check-source-tiers.ts`. Revert with `git checkout -- scripts/check-source-tiers.ts`. Then temporarily add `tier?: number;` to `CommunityComment`, run `npx tsc --noEmit -p . 2>&1 | grep separation.test`, expect a `Type 'true' is not assignable to type 'false'` line. Revert.
+- **Step 2: Prove the test bites.** Temporarily add `import { parseThread } from '../src/lib/community/parse-thread';` as the first line of `scripts/check-source-tiers.ts`, run `npx vitest run src/lib/community/separation.test.ts`, expect a failure listing `scripts/check-source-tiers.ts`. Revert with `git checkout -- scripts/check-source-tiers.ts`. Then temporarily add `tier?: number;` to `CommunityComment`, run `npx tsc --noEmit -p . 2>&1 | grep separation.test`, expect a `Type 'true' is not assignable to type 'false'` line. Revert.
 
-- [ ] **Step 3: Run clean, expect pass.** `npx vitest run src/lib/community/` → all pass. The palette check on `src/styles/community.css` is added in Task 11, when the file exists.
+- **Step 3: Run clean, expect pass.** `npx vitest run src/lib/community/` → all pass. The palette check on `src/styles/community.css` is added in Task 11, when the file exists.
 
-- [ ] **Step 4: Commit.**
+- **Step 4: Commit.**
 
 ```bash
 git add src/lib/community/separation.test.ts
@@ -853,7 +855,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 
 Why each piece: the CSP test (`src/lib/live-layers.test.ts:77-93`) only checks hosts that are in `LIVE_LAYERS` via `feedUrls()` (`src/lib/live-layers.ts:280-284`); the `push.watchboard.dev` gap in the spec (section 1) is what happens to a `fetch` outside the registry. `layersForTracker()` is read by the map (`src/components/islands/IntelMap.tsx:194`) and globe (`src/components/islands/CesiumGlobe/CesiumGlobe.tsx:749`); a comments feed must never be offered there.
 
-- [ ] **Step 1: Failing tests.** Append to `src/lib/live-layers.test.ts` inside `describe('LIVE_LAYERS registry', …)`:
+- **Step 1: Failing tests.** Append to `src/lib/live-layers.test.ts` inside `describe('LIVE_LAYERS registry', …)`:
 
 ```ts
   it('registers the two community feeds as panel-only sources, never map layers', () => {
@@ -890,7 +892,7 @@ Append to `src/lib/degraded-sources.test.ts` inside `describe('collectDegraded',
   });
 ```
 
-- [ ] **Step 2: Run, expect failure.**
+- **Step 2: Run, expect failure.**
 
 ```bash
 npx vitest run src/lib/live-layers.test.ts src/lib/degraded-sources.test.ts
@@ -898,7 +900,7 @@ npx vitest run src/lib/live-layers.test.ts src/lib/degraded-sources.test.ts
 
 Expected: `registers the community feed…` fails (`expected undefined to be 'feed'`) and `never lists community…` fails (`['community', 'flights']`).
 
-- [ ] **Step 3: Implement the registry change.** In `src/lib/live-layers.ts:35`:
+- **Step 3: Implement the registry change.** In `src/lib/live-layers.ts:35`:
 
 ```ts
   /** `panel`: read by a page panel (community comments), never offered as a map/globe layer. */
@@ -955,7 +957,7 @@ export function layersForTracker(slug: string): LiveLayerSpec[] {
 }
 ```
 
-- [ ] **Step 4: Implement the degraded-sources skip.** In `src/lib/degraded-sources.ts`, above `collectDegraded`:
+- **Step 4: Implement the degraded-sources skip.** In `src/lib/degraded-sources.ts`, above `collectDegraded`:
 
 ```ts
 /** Community comments report their own status inside their panel (ADR-0003); never mix them with data sources. */
@@ -968,7 +970,7 @@ and as the first line inside the loop at `:74`:
     if (key.startsWith(COMMUNITY_KEY_PREFIX)) continue;
 ```
 
-- [ ] **Step 5: Run the registry tests, expect the CSP test to fail now.**
+- **Step 5: Run the registry tests, expect the CSP test to fail now.**
 
 ```bash
 npx vitest run src/lib/live-layers.test.ts src/lib/degraded-sources.test.ts
@@ -976,7 +978,7 @@ npx vitest run src/lib/live-layers.test.ts src/lib/degraded-sources.test.ts
 
 Expected: the two new tests pass; `src/layouts/BaseLayout.astro allows every registered feed` and `public/_headers allows every registered feed` fail with `community-bluesky (https://public.api.bsky.app/…) is not in connect-src`. This is the test biting, as intended.
 
-- [ ] **Step 6: Add the host to both CSPs.** In `src/layouts/BaseLayout.astro:97` and `public/_headers:16`, in `connect-src`, insert ` https://public.api.bsky.app` right after `https://query.wikidata.org`:
+- **Step 6: Add the host to both CSPs.** In `src/layouts/BaseLayout.astro:97` and `public/_headers:16`, in `connect-src`, insert ` https://public.api.bsky.app` right after `https://query.wikidata.org`:
 
 ```bash
 sed -i.bak 's#https://query.wikidata.org https://api.memegen.link#https://query.wikidata.org https://public.api.bsky.app https://api.memegen.link#' src/layouts/BaseLayout.astro public/_headers
@@ -986,7 +988,7 @@ grep -c 'https://public.api.bsky.app' src/layouts/BaseLayout.astro public/_heade
 
 Expected: `src/layouts/BaseLayout.astro:1` and `public/_headers:1`. A `0` means the anchor text moved; edit by hand, do not continue.
 
-- [ ] **Step 7: Keep comments out of the "Data sources" table (Q11).** Without this, `src/pages/sources.astro:34-43` lists both entries under "Data sources" with scope "all trackers" (`scope: []`). In the frontmatter of `src/pages/sources.astro`, after the `LIVE_LAYERS` import, add:
+- **Step 7: Keep comments out of the "Data sources" table (Q11).** Without this, `src/pages/sources.astro:34-43` lists both entries under "Data sources" with scope "all trackers" (`scope: []`). In the frontmatter of `src/pages/sources.astro`, after the `LIVE_LAYERS` import, add:
 
 ```ts
 const DATA_LAYERS = LIVE_LAYERS.filter((l) => l.renderer !== 'panel');
@@ -1016,7 +1018,7 @@ Add to `src/lib/community/separation.test.ts` inside the `describe`:
   });
 ```
 
-- [ ] **Step 8: Run, expect pass; then the whole suite.**
+- **Step 8: Run, expect pass; then the whole suite.**
 
 ```bash
 npx vitest run src/lib/live-layers.test.ts src/lib/degraded-sources.test.ts src/lib/snapshots.test.ts src/lib/community/separation.test.ts
@@ -1026,7 +1028,7 @@ npx tsc --noEmit -p . 2>&1 | grep -E 'live-layers|degraded-sources|sources.astro
 
 Expected: all pass; `npm test` summary has `0 failed`.
 
-- [ ] **Step 9: Commit.**
+- **Step 9: Commit.**
 
 ```bash
 git add src/lib/live-layers.ts src/lib/live-layers.test.ts src/lib/degraded-sources.ts src/lib/degraded-sources.test.ts src/lib/community/separation.test.ts src/pages/sources.astro src/layouts/BaseLayout.astro public/_headers
@@ -1051,7 +1053,7 @@ plus the repo variable `PUBLIC_COMMUNITY_ENABLED` reaching the production build,
 
 Why: in the first draft the switch existed only in code. `deploy.yml:107-120` passes only `PUBLIC_POSTHOG_*` to the build, and the `Dockerfile` declares no `ARG`, so "turn it off" meant a PR plus a deploy. After this task the runbook is `gh variable set PUBLIC_COMMUNITY_ENABLED --body false && gh workflow run deploy.yml` (minutes). The per-tracker switch (`community.enabled: false`) still needs `gh workflow run deploy.yml` after merge, because `trackers/**` is in `paths-ignore` (`deploy.yml:19-26`); Task 16 writes that into the ADR runbook.
 
-- [ ] **Step 1: Failing test** `src/lib/community/kill-switch.test.ts`:
+- **Step 1: Failing test** `src/lib/community/kill-switch.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1096,9 +1098,9 @@ describe('kill switch wiring (spec 7)', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect failure.** `npx vitest run src/lib/community/kill-switch.test.ts` → the config tests fail (`community` stripped as unknown → `undefined` vs `{ enabled: false }`), and both wiring tests fail.
+- **Step 2: Run, expect failure.** `npx vitest run src/lib/community/kill-switch.test.ts` → the config tests fail (`community` stripped as unknown → `undefined` vs `{ enabled: false }`), and both wiring tests fail.
 
-- [ ] **Step 3: Config field.** In `src/lib/tracker-config.ts`, after `githubRepo: z.string().optional(),` (`:200`):
+- **Step 3: Config field.** In `src/lib/tracker-config.ts`, after `githubRepo: z.string().optional(),` (`:200`):
 
 ```ts
 
@@ -1106,7 +1108,7 @@ describe('kill switch wiring (spec 7)', () => {
   community: z.object({ enabled: z.boolean().default(false) }).strict().optional(),
 ```
 
-- [ ] **Step 4: Wire the variable into `deploy.yml`.** In the "Build Astro site" step's `env:` (after `PUBLIC_POSTHOG_HOST: https://us.i.posthog.com`, `:119`):
+- **Step 4: Wire the variable into `deploy.yml`.** In the "Build Astro site" step's `env:` (after `PUBLIC_POSTHOG_HOST: https://us.i.posthog.com`, `:119`):
 
 ```yaml
           # Community comments kill switch (ADR-0003). Unset = tracker.json decides;
@@ -1115,7 +1117,7 @@ describe('kill switch wiring (spec 7)', () => {
           PUBLIC_COMMUNITY_ENABLED: ${{ vars.PUBLIC_COMMUNITY_ENABLED }}
 ```
 
-- [ ] **Step 5: Docker default.** In `Dockerfile`, right after `COPY . .` (`:26`) and before `RUN npm run build`:
+- **Step 5: Docker default.** In `Dockerfile`, right after `COPY . .` (`:26`) and before `RUN npm run build`:
 
 ```dockerfile
 # Community comments (ADR-0003) are off in self-hosted images by default: the
@@ -1127,7 +1129,7 @@ ENV PUBLIC_COMMUNITY_ENABLED=$PUBLIC_COMMUNITY_ENABLED
 
 and append to `docs/self-hosting.md` (after its env-var table section) one paragraph: "Community comments: off by default in the image (`--build-arg PUBLIC_COMMUNITY_ENABLED=true` to enable). The blocklist in `src/data/community/blocklist.json` is baked at build time; rebuild to pick up the maintainer's blocks."
 
-- [ ] **Step 6: Run, expect pass; confirm no tracker broke; regenerate the env table.**
+- **Step 6: Run, expect pass; confirm no tracker broke; regenerate the env table.**
 
 ```bash
 npx vitest run src/lib/community/kill-switch.test.ts src/lib/community-shared.test.ts
@@ -1141,7 +1143,7 @@ npx tsc --noEmit -p . 2>&1 | grep -E 'community|tracker-config' ; echo "tsc line
 
 Expected: 5 + 10 passed; the `parsed N` count equals the `wc -l` count (the loader at `scripts/lib/load-trackers-node.ts:31-33` logs and skips invalid configs, so the count comparison is the real check); `check exit=0`; the table row for `PUBLIC_COMMUNITY_ENABLED` lists `src/lib/community-shared.ts`; no tsc lines.
 
-- [ ] **Step 7: Commit.**
+- **Step 7: Commit.**
 
 ```bash
 git add src/lib/tracker-config.ts src/lib/community/kill-switch.test.ts .github/workflows/deploy.yml Dockerfile docs/self-hosting.md
@@ -1157,7 +1159,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 **Files:** Create `scripts/lib/bluesky-client.ts`, `scripts/lib/bluesky-client.test.ts`. Modify `scripts/bluesky-post.ts` (remove `:45-58`, add import).
 **Consumes:** env `BLUESKY_HANDLE`, `BLUESKY_PASSWORD`. **Produces:** `export async function getBlueskyAgent(creds?: { handle?: string; password?: string }): Promise<BskyAgent | null>` — same body as `scripts/bluesky-post.ts:47-58`, credentials injectable for the test. The default parameter reads **literal** `process.env.BLUESKY_HANDLE` / `process.env.BLUESKY_PASSWORD`: `scripts/list-env-vars.ts:23` only matches `process.env.X`, and `docs/self-hosting.md:79-80` lists both variables with `scripts/bluesky-post.ts`; an `env.X` read would change that file list and turn `test.yml:35-36` red. `bluesky-post.ts` keeps its "skip when missing" behaviour; the new script (Task 8) treats `null` as a failure.
 
-- [ ] **Step 1: Failing test** `scripts/lib/bluesky-client.test.ts` (no network: the missing-credential path returns before `login`):
+- **Step 1: Failing test** `scripts/lib/bluesky-client.test.ts` (no network: the missing-credential path returns before `login`):
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1178,9 +1180,9 @@ describe('getBlueskyAgent', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect failure.** `npx vitest run scripts/lib/bluesky-client.test.ts` → cannot resolve `./bluesky-client`.
+- **Step 2: Run, expect failure.** `npx vitest run scripts/lib/bluesky-client.test.ts` → cannot resolve `./bluesky-client`.
 
-- [ ] **Step 3: Implement** `scripts/lib/bluesky-client.ts`:
+- **Step 3: Implement** `scripts/lib/bluesky-client.ts`:
 
 ```ts
 /** Bluesky login shared by scripts/bluesky-post.ts and scripts/community-threads.ts. */
@@ -1207,7 +1209,7 @@ In `scripts/bluesky-post.ts`, delete the `// ── Bluesky client ──` block
 import { getBlueskyAgent } from './lib/bluesky-client.js';
 ```
 
-- [ ] **Step 4: Verify the refactor is behaviour-neutral.**
+- **Step 4: Verify the refactor is behaviour-neutral.**
 
 ```bash
 npx vitest run scripts/lib/bluesky-client.test.ts
@@ -1222,7 +1224,7 @@ grep -n 'BLUESKY_HANDLE' docs/self-hosting.md
 
 Expected: 2 passed, `0`, `2`, `exit=0` (the module loads and the new import resolves; `--dry-run` returns before login at `scripts/bluesky-post.ts:432-447`, so it never posts), no tsc lines, `check exit=0`, and the `BLUESKY_HANDLE` row now lists `scripts/lib/bluesky-client.ts` (and still `scripts/post-video-social.ts`).
 
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
 
 ```bash
 git add scripts/lib/bluesky-client.ts scripts/lib/bluesky-client.test.ts scripts/bluesky-post.ts docs/self-hosting.md
@@ -1263,7 +1265,7 @@ export async function runCommunityThreads(o: {
 
 Idempotency and verification both read Bluesky, not a repo file: a tracker is **due** when `findRoot()` finds no root, or the newest one is at least `cadenceDays × 24 h − 2 h` old (the slack absorbs cron jitter). After posting, the script re-reads the **public** `getAuthorFeed` until `findRoot()` returns the new URI (the panel's own lookup), and fails the slug if it never does. A re-run after a partial failure therefore posts only what is still missing. Threadgate semantics come from the installed lexicon (`node_modules/@atproto/api/dist/client/types/app/bsky/feed/threadgate.d.ts:11`): `allow` undefined = anyone may reply, `allow: []` = nobody. So `everyone` writes **no** threadgate; `followers` writes `allow: [followerRule]`; only `closed` writes `allow: []`.
 
-- [ ] **Step 1: Failing test** `scripts/community-threads.test.ts`:
+- **Step 1: Failing test** `scripts/community-threads.test.ts`:
 
 ```ts
 import { describe, it, expect, vi } from 'vitest';
@@ -1377,8 +1379,8 @@ describe('runCommunityThreads', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect failure.** `npx vitest run scripts/community-threads.test.ts` → cannot resolve `./community-threads`.
-- [ ] **Step 3: Implement** `scripts/community-threads.ts`:
+- **Step 2: Run, expect failure.** `npx vitest run scripts/community-threads.test.ts` → cannot resolve `./community-threads`.
+- **Step 3: Implement** `scripts/community-threads.ts`:
 
 ```ts
 #!/usr/bin/env tsx
@@ -1555,7 +1557,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 }
 ```
 
-- [ ] **Step 4: Run, expect pass**, then re-run the separation guard (the script is in `scripts/` and must not import `lib/community/`), refresh the env table, and exercise the no-op and refusal paths:
+- **Step 4: Run, expect pass**, then re-run the separation guard (the script is in `scripts/` and must not import `lib/community/`), refresh the env table, and exercise the no-op and refusal paths:
 
 ```bash
 npx vitest run scripts/community-threads.test.ts src/lib/community/separation.test.ts
@@ -1570,7 +1572,7 @@ git status --short
 
 Expected: 12 + all separation tests pass; no tsc lines; `check exit=0` and the table gains `COMMUNITY_REPLY_POLICY`, `COMMUNITY_ROOT_LANG`, and `scripts/community-threads.ts` on `PUBLIC_COMMUNITY_ENABLED`; first run prints `0 eligible tracker(s): (none)` and `exit=0`; second prints `COMMUNITY_REPLY_POLICY is not set` and `exit=1`; third prints `force is for Playwright only` and `exit=1`; `git status --short` shows only the files of this task and `docs/self-hosting.md` (the script wrote nothing).
 
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
 
 ```bash
 git add scripts/community-threads.ts scripts/community-threads.test.ts docs/self-hosting.md
@@ -1587,7 +1589,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 **Consumes:** `scripts/community-threads.ts` (Task 8); repo secrets `BLUESKY_HANDLE`/`BLUESKY_PASSWORD` (already used by `.github/workflows/post-social-queue.yml:35-38` and checked by `.github/workflows/credential-canary.yml:58-68`); repo **variables** `COMMUNITY_REPLY_POLICY` (Q4), `COMMUNITY_ROOT_LANG` (Q10) and `PUBLIC_COMMUNITY_ENABLED` (kill switch, Task 6); secrets `TELEGRAM_BOT_TOKEN` / `TELEGRAM_ALERT_CHAT_ID` for the failure alert. If Q3 picks a separate account, replace both Bluesky secret names with `COMMUNITY_BLUESKY_HANDLE`/`COMMUNITY_BLUESKY_PASSWORD`, change `COMMUNITY_ACTOR` (Task 3), and add a matching step to the canary in the same PR.
 **Produces:** a manual-dispatch workflow that runs the script and **commits nothing**. No push means no `GITHUB_TOKEN` push that `deploy.yml` never sees (`deploy.yml:32-37`), no `main-commits` queue (where a newer pending run cancels an older one, grey instead of red), and no half-committed state to double-post from. A failed or cancelled run alerts the private ops chat, never `TELEGRAM_CHANNEL_ID` (CLAUDE.md, credential canary).
 
-- [ ] **Step 1: Failing test** `src/lib/community/workflow.test.ts`:
+- **Step 1: Failing test** `src/lib/community/workflow.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1625,9 +1627,9 @@ describe('community-threads.yml', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect failure.** `npx vitest run src/lib/community/workflow.test.ts` → `ENOENT … community-threads.yml`.
+- **Step 2: Run, expect failure.** `npx vitest run src/lib/community/workflow.test.ts` → `ENOENT … community-threads.yml`.
 
-- [ ] **Step 3: Create** `.github/workflows/community-threads.yml`:
+- **Step 3: Create** `.github/workflows/community-threads.yml`:
 
 ```yaml
 name: Community threads
@@ -1693,9 +1695,9 @@ jobs:
             -H 'Content-Type: application/json' -d "$PAYLOAD" > /dev/null
 ```
 
-- [ ] **Step 4: Run, expect pass.** `npx vitest run src/lib/community/workflow.test.ts` → 4 passed.
+- **Step 4: Run, expect pass.** `npx vitest run src/lib/community/workflow.test.ts` → 4 passed.
 
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
 
 ```bash
 git add .github/workflows/community-threads.yml src/lib/community/workflow.test.ts
@@ -1713,7 +1715,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 
 Changes from the first draft, each from the review: no "today/yesterday" (UTC vs the reader's day) → `community.thread`; no "Report on Bluesky" control that only opened the post → one honest `community.openOnBluesky`; status as text (`community.statusUpdated`, `community.statusStale`) instead of `SourceStatusChip`; the Q6 contact inside `community.contract`.
 
-- [ ] **Step 1: Failing test** `src/lib/community/i18n.test.ts` (vitest does not type-check, so the test asserts presence and translation at runtime):
+- **Step 1: Failing test** `src/lib/community/i18n.test.ts` (vitest does not type-check, so the test asserts presence and translation at runtime):
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1760,9 +1762,9 @@ describe('community strings', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect failure.** `npx vitest run src/lib/community/i18n.test.ts` → `community.title: expected 'community.title' not to be 'community.title'`.
+- **Step 2: Run, expect failure.** `npx vitest run src/lib/community/i18n.test.ts` → `community.title: expected 'community.title' not to be 'community.title'`.
 
-- [ ] **Step 3: Add the keys.** Append each block at the end of its locale object (before its closing `};`):
+- **Step 3: Add the keys.** Append each block at the end of its locale object (before its closing `};`):
 
 ```ts
   // en — Community comments (ADR-0003)
@@ -1852,7 +1854,7 @@ describe('community strings', () => {
   'layers.communityBlueskyRoots': 'Localizador do fio da comunidade (Bluesky)',
 ```
 
-- [ ] **Step 4: Replace the placeholder, run, expect pass; type-check the key sets.**
+- **Step 4: Replace the placeholder, run, expect pass; type-check the key sets.**
 
 ```bash
 grep -c OWNER_CONTACT src/i18n/translations.ts            # expect 0 after replacing with the Q6 address
@@ -1862,7 +1864,7 @@ npx tsc --noEmit -p . 2>&1 | grep 'translations.ts'; echo "tsc lines above (must
 
 Expected: `0`; all pass (5 in `i18n.test.ts`); no tsc lines (a missing key in `es`/`fr`/`pt` would show `Property 'community.…' is missing`).
 
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
 
 ```bash
 git add src/i18n/translations.ts src/lib/community/i18n.test.ts
@@ -1903,7 +1905,7 @@ export default function CommunityPanel(props: { trackerSlug: string; updateInter
 
 An empty thread is `kind: 'thread'` with `comments: []` (the panel then shows `community.empty`); `error` is only reached when there is **no** data to show; with old data plus a failed refresh the view is `thread` with `stale: true`. That is the spec's "never show 0 comments as if it were true" rule, as code.
 
-- [ ] **Step 1: Failing test** `src/lib/community/view.test.ts`:
+- **Step 1: Failing test** `src/lib/community/view.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -1976,9 +1978,9 @@ describe('formatCommentTime', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect failure.** `npx vitest run src/lib/community/view.test.ts` → cannot resolve `./view`.
+- **Step 2: Run, expect failure.** `npx vitest run src/lib/community/view.test.ts` → cannot resolve `./view`.
 
-- [ ] **Step 3: Implement** `src/lib/community/view.ts`:
+- **Step 3: Implement** `src/lib/community/view.ts`:
 
 ```ts
 import type { LiveStatus } from '../live-source';
@@ -2056,15 +2058,15 @@ export function formatCommentTime(iso: string, now: Date, locale: string): strin
 }
 ```
 
-- [ ] **Step 4: Run, expect pass.** `npx vitest run src/lib/community/view.test.ts` → 10 passed.
+- **Step 4: Run, expect pass.** `npx vitest run src/lib/community/view.test.ts` → 10 passed.
 
-- [ ] **Step 5: Blocklist seed** `src/data/community/blocklist.json` (owner-maintained by PR; DIDs only, never text, never a reason — spec 7):
+- **Step 5: Blocklist seed** `src/data/community/blocklist.json` (owner-maintained by PR; DIDs only, never text, never a reason — spec 7):
 
 ```json
 { "dids": [] }
 ```
 
-- [ ] **Step 6: The island** `src/components/islands/community/CommunityPanel.tsx`. No `dangerouslySetInnerHTML`, no storage, no analytics, no `SourceStatusChip`; both fetches are disabled (`useLiveSource` `enabled: false` → status `disabled`, no network, `src/lib/use-live-source.ts:6`) until the reader opens the panel.
+- **Step 6: The island** `src/components/islands/community/CommunityPanel.tsx`. No `dangerouslySetInnerHTML`, no storage, no analytics, no `SourceStatusChip`; both fetches are disabled (`useLiveSource` `enabled: false` → status `disabled`, no network, `src/lib/use-live-source.ts:6`) until the reader opens the panel.
 
 ```tsx
 /**
@@ -2189,7 +2191,7 @@ export default function CommunityPanel({ trackerSlug, updateIntervalDays, locale
 
 "Open on Bluesky to reply or report" is what the link does: there is no public deep link to Bluesky's report dialog, so the first draft's separate "Report on Bluesky" link (same `href`, English-only tooltip) promised more than it did. Watchboard-side removal requests go to the Q6 address inside `community.contract`, in every locale.
 
-- [ ] **Step 7: Failing palette guard.** Append to `src/lib/community/separation.test.ts` inside the `describe`:
+- **Step 7: Failing palette guard.** Append to `src/lib/community/separation.test.ts` inside the `describe`:
 
 ```ts
   it('the panel frame never borrows the tier palette, trust colours or the data font (spec 3.1)', () => {
@@ -2203,7 +2205,7 @@ export default function CommunityPanel({ trackerSlug, updateIntervalDays, locale
 
 Run `npx vitest run src/lib/community/separation.test.ts` → fails with `ENOENT … src/styles/community.css`.
 
-- [ ] **Step 8: Styles** `src/styles/community.css` (neutral tokens from `src/styles/global.css:44-50`, body font `DM Sans` as at `global.css:81`):
+- **Step 8: Styles** `src/styles/community.css` (neutral tokens from `src/styles/global.css:44-50`, body font `DM Sans` as at `global.css:81`):
 
 ```css
 /* Community comments (ADR-0003): a frame that cannot be mistaken for tiered data. */
@@ -2240,7 +2242,7 @@ Run `npx vitest run src/lib/community/separation.test.ts` → fails with `ENOENT
 .community-actions a, .community-contract a { color: var(--text-secondary); }
 ```
 
-- [ ] **Step 9: Run everything touched, expect pass; type-check.**
+- **Step 9: Run everything touched, expect pass; type-check.**
 
 ```bash
 npx vitest run src/lib/community/ src/lib/community-shared.test.ts
@@ -2249,7 +2251,7 @@ npx tsc --noEmit -p . 2>&1 | grep -E 'community' ; echo "tsc lines above (must b
 
 Expected: all community tests pass; no tsc lines. The separation test's "no community file touches storage" and "never borrows the source-tier chip" cases now also scan `CommunityPanel.tsx`.
 
-- [ ] **Step 10: Commit.**
+- **Step 10: Commit.**
 
 ```bash
 git add src/lib/community/view.ts src/lib/community/view.test.ts src/lib/community/separation.test.ts \
@@ -2268,7 +2270,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 
 Placement follows spec rule 3.1: outside `.theater-layout` (so never between timeline, KPIs, map or military tabs), and far from `DegradedSources` (`:111`).
 
-- [ ] **Step 1: Failing test** `src/lib/community/mount.test.ts`:
+- **Step 1: Failing test** `src/lib/community/mount.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -2300,9 +2302,9 @@ describe('CommunityPanel mount', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect failure.** `npx vitest run src/lib/community/mount.test.ts` → 4 failed (`mounted: expected -1 to be greater than -1`).
+- **Step 2: Run, expect failure.** `npx vitest run src/lib/community/mount.test.ts` → 4 failed (`mounted: expected -1 to be greater than -1`).
 
-- [ ] **Step 3: Edit the English page.** In `src/pages/[tracker]/index.astro`, add to the imports (after `:19`):
+- **Step 3: Edit the English page.** In `src/pages/[tracker]/index.astro`, add to the imports (after `:19`):
 
 ```astro
 import CommunityPanel from '../../components/islands/community/CommunityPanel';
@@ -2318,7 +2320,7 @@ and replace `      <SourceLegend />` (`:148`) with:
       )}
 ```
 
-- [ ] **Step 4: Edit the three locale pages.** In each of `src/pages/{es,fr,pt}/[tracker]/index.astro`, add after the `SourceLegend` import (`:9`):
+- **Step 4: Edit the three locale pages.** In each of `src/pages/{es,fr,pt}/[tracker]/index.astro`, add after the `SourceLegend` import (`:9`):
 
 ```astro
 import CommunityPanel from '../../../components/islands/community/CommunityPanel';
@@ -2336,7 +2338,7 @@ and replace `      <SourceLegend />` (`:85`) with (locale literal per file: `es`
 
 Quote the bracketed paths in every shell command (`"src/pages/[tracker]/index.astro"`); unquoted, zsh globs them and git pathspecs silently match nothing (memory: git pathspec bracket trap).
 
-- [ ] **Step 5: Run, expect pass; check nothing renders when disabled.**
+- **Step 5: Run, expect pass; check nothing renders when disabled.**
 
 ```bash
 npx vitest run src/lib/community/mount.test.ts
@@ -2345,7 +2347,7 @@ npx tsc --noEmit -p . 2>&1 | grep -E 'community|\[tracker\]' ; echo "tsc lines a
 
 Expected: 4 passed; no tsc lines. With no tracker enabled and the flag unset, the built HTML contains no panel; this is asserted against a real build in Task 17 Step 1 (`grep -c data-testid=\"community-panel\"` → `0`), because a full `npm run build` is too slow to repeat per task.
 
-- [ ] **Step 6: Commit.**
+- **Step 6: Commit.**
 
 ```bash
 git add -- "src/pages/[tracker]/index.astro" "src/pages/es/[tracker]/index.astro" "src/pages/fr/[tracker]/index.astro" "src/pages/pt/[tracker]/index.astro" src/lib/community/mount.test.ts
@@ -2365,7 +2367,7 @@ git show --stat HEAD | grep -c 'index.astro'   # expect 4
 
 The section is placed right after the tier explanation on purpose: it is the public contract that answers the 09-21 objection ("messages would be unverified Tier 4") with "comments have no tier at all".
 
-- [ ] **Step 1: Failing test** `src/lib/community/about.test.ts`:
+- **Step 1: Failing test** `src/lib/community/about.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -2407,9 +2409,9 @@ describe('blocklist.json', () => {
 });
 ```
 
-- [ ] **Step 2: Run, expect failure.** `npx vitest run src/lib/community/about.test.ts` → `exists…` fails (`-1`).
+- **Step 2: Run, expect failure.** `npx vitest run src/lib/community/about.test.ts` → `exists…` fails (`-1`).
 
-- [ ] **Step 3: Add the section** to `src/pages/about.astro`, immediately after the `</section>` that closes "Data Quality & Source Tiers" (the one before `:111`). Replace `OWNER_CONTACT` with the Q6 address before saving:
+- **Step 3: Add the section** to `src/pages/about.astro`, immediately after the `</section>` that closes "Data Quality & Source Tiers" (the one before `:111`). Replace `OWNER_CONTACT` with the Q6 address before saving:
 
 ```astro
       <section id="community-comments">
@@ -2428,11 +2430,11 @@ describe('blocklist.json', () => {
 
 Verify the correction-form link target exists before committing: `ls .github/ISSUE_TEMPLATE/data-correction.yml` must print the path (spec 3.3 cites it); and `grep -n OWNER_CONTACT src/pages/about.astro` must print nothing.
 
-- [ ] **Step 4: Run, expect pass.** `npx vitest run src/lib/community/about.test.ts` → 4 passed.
+- **Step 4: Run, expect pass.** `npx vitest run src/lib/community/about.test.ts` → 4 passed.
 
 Runbook note for the owner (goes into the ADR in Task 16, not into the repo history of any block): when blocking, the commit message is `chore(community): update blocklist` with no reason and no handle; the reason goes into the private log chosen in Q6.
 
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
 
 ```bash
 git add src/pages/about.astro src/lib/community/about.test.ts
@@ -2450,7 +2452,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 
 Mocks follow `e2e/dossier.spec.ts:10-12` (`page.route`). The CSP check is real: in `npm run dev` the policy comes from the `<meta>` tag at `src/layouts/BaseLayout.astro:97`, and a request blocked by CSP never reaches `page.route`, so a missing `connect-src` host shows up as a console violation and an error state. Two review fixes shape this spec: it is **ESM** (`package.json:3`), so it reads the fixture with `new URL(…, import.meta.url)` as `e2e/geo-layers.spec.ts:9` does (`__dirname` would crash at import); and the island bundles the real, empty blocklist, so the blocked reply `r6` **is** shown here (4 comments). The blocklist filter is covered by the unit test, which injects `blockedDids`.
 
-- [ ] **Step 1: Turn the panel on for the e2e server only.** `playwright.config.ts:35`:
+- **Step 1: Turn the panel on for the e2e server only.** `playwright.config.ts:35`:
 
 ```ts
     env: { PUBLIC_ENABLE_DEEPSTATE: 'true', PUBLIC_COMMUNITY_ENABLED: 'force' },
@@ -2458,7 +2460,7 @@ Mocks follow `e2e/dossier.spec.ts:10-12` (`page.route`). The CSP check is real: 
 
 and in `.github/workflows/e2e.yml`, step "Run shareable-view specs", add `PUBLIC_COMMUNITY_ENABLED: 'force'` under `env:` and append ` e2e/community-panel.spec.ts` to the `npx playwright test …` list before `--reporter=list`. (The Task 6 test allows `force` only in `e2e.yml`.)
 
-- [ ] **Step 2: Write the spec** `e2e/community-panel.spec.ts`:
+- **Step 2: Write the spec** `e2e/community-panel.spec.ts`:
 
 ```ts
 import { test, expect, type Page } from '@playwright/test';
@@ -2569,7 +2571,7 @@ test.describe('Community panel (ADR-0003)', () => {
 });
 ```
 
-- [ ] **Step 3: Run it against a fresh dev server**, expect pass. Stop any running `npm run dev` first: `reuseExistingServer: true` (`playwright.config.ts:37`) would reuse a server started without the flag, and every test would fail on a missing panel.
+- **Step 3: Run it against a fresh dev server**, expect pass. Stop any running `npm run dev` first: `reuseExistingServer: true` (`playwright.config.ts:37`) would reuse a server started without the flag, and every test would fail on a missing panel.
 
 ```bash
 npx playwright install chromium
@@ -2578,9 +2580,9 @@ npx playwright test e2e/community-panel.spec.ts --reporter=list
 
 Expected: `6 passed`. If only the CSP assertion fails, Task 5 Step 6 did not land in `BaseLayout.astro`. If the file fails at import with `__dirname is not defined`, the fixture read was changed back to CommonJS style.
 
-- [ ] **Step 4: Prove the CSP assertion bites.** Temporarily remove ` https://public.api.bsky.app` from `src/layouts/BaseLayout.astro:97`, restart the dev server, re-run the second test (`-g "opened"`): it must fail (no comments rendered, a CSP console message captured). Restore with `git checkout -- src/layouts/BaseLayout.astro`.
+- **Step 4: Prove the CSP assertion bites.** Temporarily remove ` https://public.api.bsky.app` from `src/layouts/BaseLayout.astro:97`, restart the dev server, re-run the second test (`-g "opened"`): it must fail (no comments rendered, a CSP console message captured). Restore with `git checkout -- src/layouts/BaseLayout.astro`.
 
-- [ ] **Step 5: Commit.**
+- **Step 5: Commit.**
 
 ```bash
 git add e2e/community-panel.spec.ts playwright.config.ts .github/workflows/e2e.yml
@@ -2596,7 +2598,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 **Files:** Create `tests/live/community-bluesky.live.test.ts`.
 **Consumes:** `liveDescribe`, `liveIt`, `LIVE_TEST_TIMEOUT_MS` (`tests/helpers/live.ts:17-23`); `parseThread` (Task 2); `getLiveLayer` (Task 5). **Produces:** an opt-in (`npm run test:live`) check that the real AppView still serves anonymous, CORS-enabled threads in the shape the parser expects. Skipped in `npm test`.
 
-- [ ] **Step 1: Write the test.**
+- **Step 1: Write the test.**
 
 ```ts
 import { expect } from 'vitest';
@@ -2635,14 +2637,14 @@ liveDescribe('Bluesky AppView (community-bluesky*)', () => {
 });
 ```
 
-- [ ] **Step 2: Run both ways.**
+- **Step 2: Run both ways.**
 
 ```bash
 npx vitest run tests/live/community-bluesky.live.test.ts          # expect: 2 skipped
 npm run test:live -- tests/live/community-bluesky.live.test.ts    # expect: 2 passed
 ```
 
-- [ ] **Step 3: Commit.**
+- **Step 3: Commit.**
 
 ```bash
 git add tests/live/community-bluesky.live.test.ts
@@ -2658,7 +2660,7 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 **Files:** Modify `trackers/{pilot slugs}/tracker.json` (from Q5), `.github/workflows/community-threads.yml`, `src/lib/community/workflow.test.ts`, `docs/adr/0003-community-comments-carry-no-tier.md`. Create `scripts/community-metrics.ts`, `scripts/community-metrics.test.ts`.
 **Consumes:** Q5 slugs; Q7 threshold; repo variables `COMMUNITY_REPLY_POLICY` (Q4) and `COMMUNITY_ROOT_LANG` (Q10) set by the owner in GitHub → Settings → Variables; `findRoot`, `rootMarker`, `COMMUNITY_ACTOR` (Task 3); `parseThread` (Task 2). **Produces:** threads at each pilot tracker's cadence, a runbook in the ADR, and a read-only metric that counts **visible** replies per thread (what the panel shows), read once at the end so no thread is counted at the 0 it had when posted.
 
-- [ ] **Step 1: Confirm the owner set the variables** (the script refuses to run otherwise):
+- **Step 1: Confirm the owner set the variables** (the script refuses to run otherwise):
 
 ```bash
 gh variable list | grep -E 'COMMUNITY_REPLY_POLICY|COMMUNITY_ROOT_LANG|PUBLIC_COMMUNITY_ENABLED'
@@ -2666,7 +2668,7 @@ gh variable list | grep -E 'COMMUNITY_REPLY_POLICY|COMMUNITY_ROOT_LANG|PUBLIC_CO
 
 Expected: `COMMUNITY_REPLY_POLICY` and `COMMUNITY_ROOT_LANG` with the owner's values; `PUBLIC_COMMUNITY_ENABLED` absent or not `false`. Missing → stop, ask the owner.
 
-- [ ] **Step 2: Enable the pilot trackers.** For each Q5 slug, add at the top level of its `tracker.json`:
+- **Step 2: Enable the pilot trackers.** For each Q5 slug, add at the top level of its `tracker.json`:
 
 ```json
   "community": { "enabled": true }
@@ -2681,7 +2683,7 @@ npx tsx -e "import('./scripts/lib/load-trackers-node.ts').then(async m => { cons
 
 Expected: exactly the Q5 slugs, each with its cadence (a missing one means its config failed Zod, or it is not `active`).
 
-- [ ] **Step 3: Ship, deploy explicitly, first run by hand.** After merging Tasks 1-15 and this step's `tracker.json` changes (PR, checks green: `gh pr checks <n> --watch --fail-fast`, as CLAUDE.md "Merging" requires), dispatch the deploy yourself: `trackers/**` is in `paths-ignore` (`deploy.yml:19-26`), so the merge alone does not publish the `community.enabled` change.
+- **Step 3: Ship, deploy explicitly, first run by hand.** After merging Tasks 1-15 and this step's `tracker.json` changes (PR, checks green: `gh pr checks <n> --watch --fail-fast`, as CLAUDE.md "Merging" requires), dispatch the deploy yourself: `trackers/**` is in `paths-ignore` (`deploy.yml:19-26`), so the merge alone does not publish the `community.enabled` change.
 
 ```bash
 gh workflow run deploy.yml --ref main
@@ -2693,7 +2695,7 @@ sleep 5; gh run watch "$(gh run list --workflow community-threads.yml --limit 1 
 
 Expected: both runs green; the deployed pages contain the panel; the threads run summary lists every pilot slug as `posted at://…`. Then verify where the reader looks, not in the run log: open each pilot tracker on watchboard.dev, open the panel, and confirm it shows `Thread · <today>` and the empty-state invitation; open each root on bsky.app and confirm the reply policy Q4 chose.
 
-- [ ] **Step 4: Turn on the schedule.** In `.github/workflows/community-threads.yml`, replace the `on:` block and its comment with (the script decides per tracker whether its cadence is due, so one daily trigger serves daily and weekly trackers):
+- **Step 4: Turn on the schedule.** In `.github/workflows/community-threads.yml`, replace the `on:` block and its comment with (the script decides per tracker whether its cadence is due, so one daily trigger serves daily and weekly trackers):
 
 ```yaml
 # Pilot approved by the owner (Q5) on <date of the owner's answer>; review 60 days after <date Q12 placement shipped> (Q7).
@@ -2715,7 +2717,7 @@ and change the first test in `src/lib/community/workflow.test.ts` to:
 
 Run `npx vitest run src/lib/community/workflow.test.ts` → 4 passed.
 
-- [ ] **Step 5: Record the pilot and the runbook in the ADR.** Append to `docs/adr/0003-community-comments-carry-no-tier.md`:
+- **Step 5: Record the pilot and the runbook in the ADR.** Append to `docs/adr/0003-community-comments-carry-no-tier.md`:
 
 ```markdown
 ## Piloto
@@ -2743,7 +2745,7 @@ Run `npx vitest run src/lib/community/workflow.test.ts` → 4 passed.
 
 `grep -nE '<(Q[0-9]+|fecha|n)>|<Q5 slugs' docs/adr/0003-community-comments-carry-no-tier.md` must print nothing.
 
-- [ ] **Step 6: Commit** (on a branch, via PR, merged only after checks pass).
+- **Step 6: Commit** (on a branch, via PR, merged only after checks pass).
 
 ```bash
 git add trackers/*/tracker.json .github/workflows/community-threads.yml src/lib/community/workflow.test.ts docs/adr/0003-community-comments-carry-no-tier.md
@@ -2752,7 +2754,7 @@ git commit -m "feat(community): pilot trackers, daily trigger with per-tracker c
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
 ```
 
-- [ ] **Step 7: The day-60 metric, test first.** The first draft read `replyCount` from `threads.json` in git history: the day-D commit recorded ≈0 right after posting, `sort -u -k1,2` could keep that 0, and `replyCount` counted hidden, blocklisted and nested replies. This version reads each thread once, at review time, and counts what the panel shows. Failing test `scripts/community-metrics.test.ts`:
+- **Step 7: The day-60 metric, test first.** The first draft read `replyCount` from `threads.json` in git history: the day-D commit recorded ≈0 right after posting, `sort -u -k1,2` could keep that 0, and `replyCount` counted hidden, blocklisted and nested replies. This version reads each thread once, at review time, and counts what the panel shows. Failing test `scripts/community-metrics.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest';
@@ -2851,7 +2853,7 @@ Report the per-slug table to the owner next to the Q7 threshold, the baseline (7
 
 **Files:** none changed. **Consumes:** everything above. **Produces:** a checklist the owner signs off in the PR description.
 
-- [ ] **Step 1: Static build, panel off by default, kill switch works.**
+- **Step 1: Static build, panel off by default, kill switch works.**
 
 ```bash
 npm run build 2>&1 | tail -3
@@ -2861,9 +2863,9 @@ ls dist/_community 2>/dev/null | wc -l                                      # ex
 PUBLIC_COMMUNITY_ENABLED=false npm run build > /dev/null 2>&1; grep -lr 'data-testid="community-panel"' dist | wc -l   # expect 0 even for pilot trackers
 ```
 
-- [ ] **Step 2: Preview in two locales.** `npm run build && npm run preview`, open a pilot tracker at `/{slug}/` and `/es/{slug}/`, open the panel, and confirm in DevTools: no CSP violation in the console; the only third-party requests are `public.api.bsky.app` `getAuthorFeed` and `getPostThread` (Network tab); no cookie or storage entry was created by the panel (Application tab, before vs after opening); the status line and comments render in the body font (Computed → font-family has no "Mono"); the `/es/` contract shows the Q6 address.
+- **Step 2: Preview in two locales.** `npm run build && npm run preview`, open a pilot tracker at `/{slug}/` and `/es/{slug}/`, open the panel, and confirm in DevTools: no CSP violation in the console; the only third-party requests are `public.api.bsky.app` `getAuthorFeed` and `getPostThread` (Network tab); no cookie or storage entry was created by the panel (Application tab, before vs after opening); the status line and comments render in the body font (Computed → font-family has no "Mono"); the `/es/` contract shows the Q6 address.
 
-- [ ] **Step 3: Docker image, both ways.** The image turns `public/_headers` into nginx headers at build time (`scripts/headers-to-nginx.ts`):
+- **Step 3: Docker image, both ways.** The image turns `public/_headers` into nginx headers at build time (`scripts/headers-to-nginx.ts`):
 
 ```bash
 docker build -t watchboard:community-default .
@@ -2880,9 +2882,9 @@ docker stop wb-community
 
 Expected: `0`, the smoke test passes, the host is printed, `1`. Then open `http://localhost:8080/{slug}/` on the enabled image and open the panel: the current thread loads (Task 0 Step 5 confirmed `http://localhost:8080` is an allowed origin), with no dependency on the image's build date.
 
-- [ ] **Step 4: Owner moderation path works end-to-end.** From the Bluesky app, hide one test reply on a pilot thread; within 60 s the open panel drops it. Delete a throwaway root post made for the test; within 5 min the panel stops showing it. Add a test account's DID to `src/data/community/blocklist.json` on a branch, run `npx vitest run src/lib/community/about.test.ts`, preview: that account's replies are gone. Revert the branch. Flip `gh variable set PUBLIC_COMMUNITY_ENABLED --body false && gh workflow run deploy.yml` on a quiet day and time how long until the panel is gone from watchboard.dev; record the minutes in the ADR runbook; set it back.
+- **Step 4: Owner moderation path works end-to-end.** From the Bluesky app, hide one test reply on a pilot thread; within 60 s the open panel drops it. Delete a throwaway root post made for the test; within 5 min the panel stops showing it. Add a test account's DID to `src/data/community/blocklist.json` on a branch, run `npx vitest run src/lib/community/about.test.ts`, preview: that account's replies are gone. Revert the branch. Flip `gh variable set PUBLIC_COMMUNITY_ENABLED --body false && gh workflow run deploy.yml` on a quiet day and time how long until the panel is gone from watchboard.dev; record the minutes in the ADR runbook; set it back.
 
-- [ ] **Step 5: The spec's subjective check, made explicit.** Screenshot the pilot tracker with the panel open next to the timeline and give it to the owner with one question: "Could a reader mistake a comment for a Watchboard data point?" A "yes" blocks the pilot until the frame is changed.
+- **Step 5: The spec's subjective check, made explicit.** Screenshot the pilot tracker with the panel open next to the timeline and give it to the owner with one question: "Could a reader mistake a comment for a Watchboard data point?" A "yes" blocks the pilot until the frame is changed.
 
 ## Open questions for the owner
 

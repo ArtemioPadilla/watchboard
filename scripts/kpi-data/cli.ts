@@ -130,6 +130,11 @@ export async function runUpdate(opts: {
       rows.push({ key, outcome: 'behind', before: kpi.value, period: obs.period, reason: `the series ends before the decision of ${decision.confirmedAt}` });
       continue;
     }
+    // A daily price series ends a day or two ago: a figure checked after that, by anyone else, is newer.
+    if (m.source.type === 'fred' && !m.source.monthly && (kpi.lastUpdated ?? '').slice(0, 10) > obs.date && !kpi.source.startsWith(m.publisher)) {
+      rows.push({ key, outcome: 'behind', before: kpi.value, period: obs.period, reason: `checked on ${kpi.lastUpdated!.slice(0, 10)}, the series ends before` });
+      continue;
+    }
     let update;
     try {
       update = applyObservation(kpi, obs, m, opts.today);

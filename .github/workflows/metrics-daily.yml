@@ -270,6 +270,15 @@ jobs:
         timeout-minutes: 6
         run: npx tsx scripts/metrics/images.ts
 
+      # Thirty figures a week, drawn by a hash and opened at the page they cite
+      # (scripts/metrics/figure-sample.ts, no model). The first run of the week
+      # draws; the others find the week done and write nothing.
+      - name: Weekly draw of figures against their source
+        id: figures
+        continue-on-error: true
+        timeout-minutes: 5
+        run: npx tsx scripts/metrics/figure-sample.ts
+
       - name: Commit metrics
         id: commit
         if: always()
@@ -285,7 +294,7 @@ jobs:
           # One path at a time: a single missing pathspec makes `git add a b c`
           # stage nothing at all (silent-failure-patterns.md), and
           # github-traffic.json does not exist until TRAFFIC_TOKEN does.
-          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_metrics/traffic.json public/_metrics/traffic-history.json public/_metrics/images.json public/_social/history.json; do
+          for f in public/_metrics/latency.json public/_metrics/audience.json public/_metrics/github-traffic.json public/_metrics/social-engagement.json public/_metrics/traffic.json public/_metrics/traffic-history.json public/_metrics/images.json public/_metrics/figure-sample.json public/_social/history.json; do
             [ -f "$f" ] && git add -- "$f"
           done
           # Verify the artefact, not the exit code: say what is actually staged.
@@ -343,7 +352,7 @@ jobs:
         if: always()
         run: |
           failed=""
-          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "webtraffic:${{ steps.webtraffic.outcome }}" "history:${{ steps.history.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "images:${{ steps.images.outcome }}" "summary:${{ steps.summary.outcome }}"; do
+          for s in "traffic:${{ steps.traffic.outcome }}" "audience:${{ steps.audience.outcome }}" "utm:${{ steps.utm.outcome }}" "webtraffic:${{ steps.webtraffic.outcome }}" "history:${{ steps.history.outcome }}" "engagement:${{ steps.engagement.outcome }}" "latency:${{ steps.latency.outcome }}" "images:${{ steps.images.outcome }}" "figures:${{ steps.figures.outcome }}" "summary:${{ steps.summary.outcome }}"; do
             [ "${s#*:}" = "failure" ] && failed="$failed ${s%%:*}"
           done
           if [ -n "$failed" ]; then

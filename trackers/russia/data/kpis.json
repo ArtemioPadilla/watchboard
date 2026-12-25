@@ -2,28 +2,27 @@
   {
     "id": "ukraine-territory-held",
     "label": "Ukrainian Territory Occupied",
-    "value": "~20%",
+    "value": "~19.3%",
     "color": "red",
-    "source": "ISW / UN OCHA",
+    "source": "DeepState (19.25% at the end of 2025); ISW counts about 113 sq km gained in 2026",
     "contested": true,
-    "contestNote": "Russia claims annexation of 4 oblasts it does not fully control; Ukraine disputes all Russian territorial claims",
-    "delta": "~115,862 km²",
-    "deltaNote": "Approximate area under Russian occupation as of early 2025",
+    "contestNote": "Russia annexed Donetsk, Luhansk, Zaporizhzhia, and Kherson oblasts in Sep 2022, but doesn't fully control all four. Heavy fighting ongoing in Pokrovsk, Kostiantynivka, Lyman sectors. Russian advances in Zaporizhzhia oblast now ~7 km from provincial capital.",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://euromaidanpress.com/2026/01/02/russia-seized-4336-km%C2%B2-of-ukraine-in-2025-nearly-double-2023-2024-combined-losses/"
   },
   {
     "id": "russian-military-casualties",
     "label": "Russian Military Casualties (KIA + WIA)",
-    "value": "~790,000+",
+    "value": "~1,698,574",
     "color": "red",
-    "source": "US SACEUR (Gen. Cavoli estimate, April 2025)",
+    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
     "contested": true,
-    "contestNote": "Russia does not release official casualty figures. Ukrainian MoD claims higher numbers; independent Russian sources suggest lower.",
-    "delta": "+50,000 since Jan 2025",
-    "deltaNote": "Approximate rate of ~1,000 casualties per day (KIA + WIA) as of 2025",
+    "contestNote": "Russian MoD does not publish figures; independent Russian estimates suggest 100,000–200,000 KIA; UK/Ukraine figures are higher. Ukrainian General Staff: ~1,686,822 as of Dec 14, 2026 (+2,711 in that 24h). Zelensky (Aug 11): Russia sustained ~225,500 losses in 2026 alone (131,000 killed, 93,000 wounded) against only ~221,000 recruited — losses now outpacing recruitment, feeding assessments of a coming mobilization wave. Kyiv Independent: July 2026 was Russia's highest-loss month of the year (42,000+). Independent Mediazona/Meduza research confirmed 352,000+ Russian men ages 18-59 killed via public records — considered a significant undercount. Netherlands MIVD (April 2026): ~1.2 million permanent Russian losses, 500,000+ dead.",
+    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":1950,"direction":"up","period":"24h"}
   },
   {
     "id": "nuclear-warheads-total",

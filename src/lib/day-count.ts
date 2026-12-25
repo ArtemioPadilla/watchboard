@@ -75,6 +75,15 @@ export function computeDaysSince(from: string, now: Date): number | null {
   return n >= 0 ? n : null;
 }
 
+/** Whole years since `from`: the anniversaries that have passed. `null` if unparseable or future. */
+export function computeYearsSince(from: string, now: Date): number | null {
+  const m = /^(-?\d{1,7})-(\d{2})-(\d{2})$/.exec(from.trim());
+  if (!m) return null;
+  const before = now.getUTCMonth() + 1 < Number(m[2]) || (now.getUTCMonth() + 1 === Number(m[2]) && now.getUTCDate() < Number(m[3]));
+  const n = now.getUTCFullYear() - Number(m[1]) - (before ? 1 : 0);
+  return n >= 0 ? n : null;
+}
+
 /** "December 8, 2026" (UTC). */
 export function formatLongDate(date: Date): string {
   return `${MONTHS_LONG[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
@@ -182,7 +191,9 @@ export function deriveKpis(kpis: KpiItem[], config: PeriodConfig, now: Date): Kp
     if (!counter) return kpi;
     const fromStart = counter.from === 'startDate';
     const from = fromStart ? config.startDate : counter.from;
-    const n = counter.mode === 'daysSince'
+    const n = counter.mode === 'yearsSince'
+      ? computeYearsSince(from, now)
+      : counter.mode === 'daysSince'
       ? computeDaysSince(from, now)
       : computeDayCount(from, now, fromStart ? config.endDate : undefined);
     if (n === null) return kpi;

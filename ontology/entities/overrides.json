@@ -164,6 +164,62 @@
     {
       "term": "Navy",
       "reason": "generic; resolves to the US Naval Academy"
+    },
+    {
+      "term": "Marcos",
+      "reason": "a surname (Ferdinand Marcos Jr.) and Subcomandante Marcos; resolves to a Philippine municipality"
+    },
+    {
+      "term": "Anata",
+      "reason": "a Palestinian town; resolves to a Swedish metal band"
+    },
+    {
+      "term": "Al Shamal",
+      "reason": "an LNG tanker; resolves to a municipality of Qatar"
+    },
+    {
+      "term": "House of Representatives",
+      "reason": "ambiguous: every country has one; resolves to Japan's"
+    },
+    {
+      "term": "Big Bend",
+      "reason": "the Texas region; resolves to a California hamlet"
+    },
+    {
+      "term": "Court of Cassation",
+      "reason": "ambiguous across countries; resolves to France's"
+    },
+    {
+      "term": "FISA",
+      "reason": "the US surveillance law; resolves to World Rowing"
+    },
+    {
+      "term": "San Vicente",
+      "reason": "Manabí, Ecuador; resolves to a Philippine municipality"
+    },
+    {
+      "term": "Murillo",
+      "reason": "a surname (Rosario Murillo, Murillo Karam); resolves to a Texas hamlet"
+    },
+    {
+      "term": "Claude",
+      "reason": "the AI model; resolves to a city in Texas"
+    },
+    {
+      "term": "Frente",
+      "reason": "ambiguous: Frente Amplio, Frente Popular; resolves to a guerrilla"
+    },
+    {
+      "term": "Government of National Unity",
+      "reason": "ambiguous: South Africa's, Libya's; resolves to a Hungarian one"
+    },
+    {
+      "term": "Workers' Party",
+      "reason": "ambiguous: North Korea's and Brazil's"
+    },
+    {
+      "term": "Crimean Bridge",
+      "reason": "the Kerch bridge; resolves to a bridge in Moscow"
     }
   ],
   "pin": [
@@ -318,6 +374,16 @@
       "id": "Q296741",
       "surface": "Peña",
       "reason": "Paraguay's President Santiago Peña; Peña Nieto keeps 'Peña Nieto' (ON-11)"
+    },
+    {
+      "id": "Q17427",
+      "surface": "CPC",
+      "reason": "in the corpus the Caspian Pipeline Consortium and the Climate Prediction Center"
+    },
+    {
+      "id": "Q185088",
+      "surface": "People's Party",
+      "reason": "also the European People's Party; Spain's keeps 'Partido Popular' and 'PP'"
     }
   ],
   "contextRejects": [
@@ -339,6 +405,14 @@
         "CL"
       ],
       "reason": "in a Chilean tracker 'Partido Republicano'/'Republicans' is Kast's Republican Party of Chile, not the US party"
+    },
+    {
+      "id": "Q29552",
+      "countries": [
+        "KR",
+        "JP"
+      ],
+      "reason": "in a South Korean or Japanese tracker the Democratic Party is that country's"
     }
   ]
 }

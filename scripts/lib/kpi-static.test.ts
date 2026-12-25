@@ -10,6 +10,10 @@ const rule = (label: string, value = '1', ctx: StaticContext = live) => {
 
 describe('classifyKpi', () => {
   it('marks a figure of a past year', () => {
+    for (const old of ['War of the Pacific (1879–1884)', 'An Lushan Rebellion (755–763 CE)', 'Battle of Kadesh (1274 BCE)', '1770 Great Bengal Famine']) expect(rule(old), old).toBe('static:past-year');
+    expect(rule('Haiti Gang Clashes (May 9–14, 2026)')).toBe('static:dated-event');
+    expect(rule('Ebola Outbreak, since May 15, 2026')).toBe('live');
+    expect(rule('Flu Vaccine (mRNA-1010) Doses')).toBe('live');
     expect(rule('ADIZ Incursions (2022)')).toBe('static:past-year');
     expect(rule('Sahel Fatalities (2024)')).toBe('static:past-year');
     expect(rule('FY2024 Administrative Arrests')).toBe('static:past-year');
@@ -66,7 +70,7 @@ describe('classifyKpi', () => {
   });
 
   it('marks a KPI the rotation could not find twice in a row', () => {
-    expect(rule('Grammy Awards Won', '6', { ...live, notFoundStreak: 2 })).toBe('static:not-found');
+    expect(rule('Grammy Awards Won', '6', { ...live, notFoundStreak: 2 })).toBe('borderline:not-found');
     expect(rule('Grammy Awards Won', '6', { ...live, notFoundStreak: 1 })).toBe('live');
   });
 

@@ -214,12 +214,12 @@ Fix: Throttle `setCurrentDate` to fire at most once per second of real time, reg
 
 ## Quality Verification (DO-CONFIRM)
 
-- [ ] Tests: Zero tests exist (existing debt TD-014). Five bugs were fixed with no regression coverage.
-- [ ] AC traceability: 4 of 5 bugs are demonstrably fixed in code. Bug 3 (RAF speed model) is fixed but has a re-render storm at max speed (W-7).
+- [x] Tests (resolved with TD-014; the globe has unit tests and e2e specs since). At the time: zero tests existed. Five bugs were fixed with no regression coverage.
+- [x] AC traceability (closed 2026-12-24: the playback loop this describes was replaced by `useWindowPlayback.ts`). At the time: 4 of 5 bugs are demonstrably fixed in code. Bug 3 (RAF speed model) is fixed but has a re-render storm at max speed (W-7).
 - [x] Clean Code: Minor violations noted (S-1, magic number, function length).
 - [x] Architecture: Clean. No layer violations.
 - [x] Spec compliance: All 5 stated bugs addressed in implementation.
-- [ ] Dead code: `activeCount` return value is dead (never consumed by caller).
+- [x] Dead code: `activeCount` was never consumed by its caller; removed since.
 
 ---
 

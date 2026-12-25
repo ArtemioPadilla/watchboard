@@ -1,6 +1,6 @@
 # Mobile Story Carousel Implementation Plan
 
-**Status: COMPLETED** (2026-03-29)
+> **Status (2026-12-24):** done (2026-03-29). `MobileStoryCarousel.tsx` is live on the map page.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -17,19 +17,19 @@
 **Files:**
 - Modify: `src/lib/tracker-directory-utils.ts`
 
-- [ ] **Step 1: Add latestEventMedia field to TrackerCardData**
+- [x] **Step 1: Add latestEventMedia field to TrackerCardData**
 
 ```typescript
 // In the TrackerCardData interface, add after digestSectionsUpdated:
 latestEventMedia?: { url: string; source: string; tier: number };
 ```
 
-- [ ] **Step 2: Verify build**
+- [x] **Step 2: Verify build**
 
 Run: `npm run build 2>&1 | tail -3`
 Expected: Build succeeds (new field is optional, no consumers yet)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/lib/tracker-directory-utils.ts
@@ -43,11 +43,11 @@ git commit -m "feat(data): add latestEventMedia to TrackerCardData"
 **Files:**
 - Modify: `src/pages/index.astro`
 
-- [ ] **Step 1: Read current serialization logic**
+- [x] **Step 1: Read current serialization logic**
 
 Read `src/pages/index.astro` to find the `serializedTrackers` map block where `TrackerCardData` objects are built.
 
-- [ ] **Step 2: Add media extraction from latest event file**
+- [x] **Step 2: Add media extraction from latest event file**
 
 Inside the tracker serialization loop (after the `digestSummary` population), add:
 
@@ -81,12 +81,12 @@ try {
 
 Add `latestEventMedia` to the returned TrackerCardData object.
 
-- [ ] **Step 3: Verify build**
+- [x] **Step 3: Verify build**
 
 Run: `npm run build 2>&1 | tail -3`
 Expected: Build succeeds
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/pages/index.astro
@@ -101,7 +101,7 @@ git commit -m "feat(data): populate latestEventMedia from event files at build t
 - Create: `src/styles/mobile-stories.css`
 - Modify: `src/styles/global.css` (add import)
 
-- [ ] **Step 1: Write the CSS file**
+- [x] **Step 1: Write the CSS file**
 
 Create `src/styles/mobile-stories.css` with all story carousel styles. Key classes:
 
@@ -424,19 +424,19 @@ Create `src/styles/mobile-stories.css` with all story carousel styles. Key class
 }
 ```
 
-- [ ] **Step 2: Import in global.css**
+- [x] **Step 2: Import in global.css**
 
 Add to `src/styles/global.css` after the broadcast import:
 ```css
 @import './mobile-stories.css';
 ```
 
-- [ ] **Step 3: Verify build**
+- [x] **Step 3: Verify build**
 
 Run: `npm run build 2>&1 | tail -3`
 Expected: Build succeeds
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/styles/mobile-stories.css src/styles/global.css
@@ -450,7 +450,7 @@ git commit -m "feat(mobile): add story carousel CSS with circle row, card, and K
 **Files:**
 - Create: `src/components/islands/CommandCenter/MobileStoryCarousel.tsx`
 
-- [ ] **Step 1: Write the component**
+- [x] **Step 1: Write the component**
 
 Create `src/components/islands/CommandCenter/MobileStoryCarousel.tsx`. This is the core component — circle row + story card with auto-advance, tap navigation, swipe-up, and 3-tier image fallback.
 
@@ -492,12 +492,12 @@ KPI color cycling:
 const KPI_COLORS = ['var(--accent-red)', 'var(--accent-amber)', 'var(--accent-blue)'];
 ```
 
-- [ ] **Step 2: Verify build**
+- [x] **Step 2: Verify build**
 
 Run: `npm run build 2>&1 | tail -3`
 Expected: Build succeeds (component created but not yet rendered)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/MobileStoryCarousel.tsx
@@ -511,11 +511,11 @@ git commit -m "feat(mobile): create MobileStoryCarousel with auto-advance and 3-
 **Files:**
 - Modify: `src/components/islands/CommandCenter/CommandCenter.tsx`
 
-- [ ] **Step 1: Read CommandCenter.tsx**
+- [x] **Step 1: Read CommandCenter.tsx**
 
 Read the full file to find the mobile layout area and understand where to conditionally render the carousel.
 
-- [ ] **Step 2: Add mobile detection and carousel rendering**
+- [x] **Step 2: Add mobile detection and carousel rendering**
 
 Add to CommandCenter.tsx:
 
@@ -544,23 +544,23 @@ useEffect(() => {
 
 The globe will still render on mobile (it's CSS-hidden via `command-center-mobile.css`), but the story carousel overlays/replaces it visually.
 
-- [ ] **Step 3: Verify build**
+- [x] **Step 3: Verify build**
 
 Run: `npm run build 2>&1 | tail -3`
 Expected: Build succeeds
 
-- [ ] **Step 4: Test on mobile viewport**
+- [x] **Step 4: Test on mobile viewport**
 
 Run: `npm run dev`
 Open browser at localhost:4321, set viewport to 375px width.
 Expected: Circle row + story card visible, auto-advancing every 10s.
 
-- [ ] **Step 5: Verify desktop unaffected**
+- [x] **Step 5: Verify desktop unaffected**
 
 Set viewport to 1200px width.
 Expected: No carousel visible, globe + sidebar as before.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/CommandCenter.tsx
@@ -571,22 +571,22 @@ git commit -m "feat(mobile): integrate story carousel into homepage mobile view"
 
 ### Task 6: Final verification and push
 
-- [ ] **Step 1: Full build check**
+- [x] **Step 1: Full build check**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds with all pages
 
-- [ ] **Step 2: Run tests**
+- [x] **Step 2: Run tests**
 
 Run: `npm run test`
 Expected: All tests pass
 
-- [ ] **Step 3: Push**
+- [x] **Step 3: Push**
 
 ```bash
 git push origin main
 ```
 
-- [ ] **Step 4: Verify deploy**
+- [x] **Step 4: Verify deploy**
 
 Check GitHub Actions for deploy workflow success.

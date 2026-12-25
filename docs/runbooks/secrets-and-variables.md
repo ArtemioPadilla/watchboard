@@ -68,8 +68,8 @@ switch or an id, never for a token.
 | `TRAFFIC_TOKEN` | **set** (verified 2026-12-19: `public/_metrics/github-traffic.json` updated 2026-12-19T05:45Z with daily views from 2026-11-30, which only `/traffic` returns) | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
 | `POSTHOG_PERSONAL_API_KEY` | **set** (verified 2026-12-19: `public/_metrics/audience.json` has `visitors` 71, 88 and 11 for 17–19 Dec, read from PostHog's query API) | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
 | `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` | **MISSING** | YouTube Shorts stays disabled; the adapter logs why and the video posts normally everywhere else | daily-video (after #325) |
-| `TELEGRAM_CHANNEL_ID_ES` | **MISSING** until the owner creates the channel (see "Canales en español") | nothing in Spanish goes to Telegram: tracker updates, Spanish-headline light-scan alerts and the Spanish video cut stay off with a `::warning::`. Spanish-headline alerts are then not posted anywhere (they never go to the English channel) | telegram-notify, light-scan, daily-video, video-formats, hourly-scan (asks the act agent for the Spanish sentence only when set), credential-canary |
-| `BLUESKY_HANDLE_ES` / `BLUESKY_PASSWORD_ES` | **MISSING** until the owner creates the account | no Spanish Bluesky posts: the nightly drafts no Spanish queue entries, the Spanish poster step warns and touches nothing, Spanish alerts and the Spanish video skip Bluesky | update-data (only as a yes/no), post-social-queue, light-scan, daily-video, credential-canary |
+| `TELEGRAM_CHANNEL_ID_ES` | **set** (verified 2026-12-24: `telegram-sent-es.json` on `state/telegram` records a send at 21:39 UTC that day) | without it, nothing in Spanish goes to Telegram: tracker updates, Spanish-headline light-scan alerts and the Spanish video cut stay off with a `::warning::`. Spanish-headline alerts are then not posted anywhere (they never go to the English channel) | telegram-notify, light-scan, daily-video, video-formats, hourly-scan (asks the act agent for the Spanish sentence only when set), credential-canary |
+| `BLUESKY_HANDLE_ES` / `BLUESKY_PASSWORD_ES` | **set** (verified 2026-12-24: `public/_social/history.json` has a `bluesky_es` post at 22:00 UTC that day) | without them, no Spanish Bluesky posts: the nightly drafts no Spanish queue entries, the Spanish poster step warns and touches nothing, Spanish alerts and the Spanish video skip Bluesky | update-data (only as a yes/no), post-social-queue, light-scan, daily-video, credential-canary |
 
 ### Cloudflare — the Worker deploy (no longer dormant)
 
@@ -587,90 +587,19 @@ announced; approving one only moves it ahead in X's order.
 
 ---
 
-## Open decisions
+## Decisions that were waiting here (closed 2026-12-24)
 
-Four things are waiting, and none of them is a missing credential — they are
-calls only the owner can make. Each is written here with what is already
-measured, so the decision is the only work left.
-
-### 1. The Cloudflare Pages migration: probably drop it
-
-Filed as a P0 on "GH Pages TTFB is 1.8-2.5s" and "automatic Brotli". Measured
-on 19 Oct 2026 from a Mexico City POP (`cache-cyw`):
-
-| page | TTFB | bytes | x-cache |
-|---|---|---|---|
-| `/` | 0.030s | 168,003 | HIT |
-| `/bolivia-crisis/` | 0.033s | 12,415 | HIT |
-| `/metrics/` | 0.030s | 12,806 | HIT |
-
-A cold MISS is served in 95-120 ms (Fastly `x-timer` VE), and GitHub Pages
-already gzips — 739 KB of homepage HTML goes out as 168 KB. Brotli over gzip is
-worth perhaps another fifteen per cent of bytes, not seconds.
-
-One location, one moment, warm edge. **Decide:** re-measure from Europe and a
-cold POP if the doubt matters, or close the item. (`CLOUDFLARE_API_TOKEN` is no
-longer a reason to decide: the Worker deploy uses it now.) The roadmap entry (`rm-cloudflare-pages`) carries the
-same numbers.
-
-### 2. The translation quota: three locales have been frozen since 14 April
-
-`es`, `fr` and `pt` each have all 57 translated trackers stale — median 189
-days behind the English, worst 212. `scripts/check-translation-freshness.ts`
-prints this, and the nightly now runs it into its step summary.
-
-The cause is not a bug. `translate-data.yml` has its schedule commented out and
-its last run died with `Claude Code returned an error result: You've hit your
-limit · resets Apr 17` — the Claude Max quota the nightly data pipeline also
-draws on. It now alerts the private ops chat when it fails, so the next one is
-heard.
-
-**Decide** where the quota comes from. Re-enabling the daily cron as it was
-will hit the same wall:
-
-- weekly instead of daily (`cron: '0 22 * * 0'`), or
-- `tracker_slug` runs over the ten trackers that matter rather than `all`, or
-- an `ANTHROPIC_API_KEY` that is not the nightly's subscription.
-
-The daily video's Spanish track speaks English today **by design** — it uses a
-tracker's Spanish headline only while that translation is current, so it never
-reads six-month-old news as today's. Each tracker starts speaking Spanish on
-its own as its translation catches up. No code change is needed for that.
-
-### 3. The Android app: one permanent identifier, one delivery strategy
-
-`docs/superpowers/plans/2026-08-19-tauri-android-play-store.md` is written,
-reviewed and unimplemented on purpose. Its Task 1 blocks every other task, and
-it is two decisions:
-
-- **The app identifier** (`dev.watchboard.app` proposed). It is baked into
-  `tauri.conf.json` and the Play Store `packageName` and **cannot change after
-  the first Play Console upload** without creating a new listing.
-- **How the app gets the site.** This one is now answered by measurement:
-  `dist/` is 2.3 GB — and that is with per-event OG images capped at 25, so a
-  full build is larger. The three non-default locale trees are 231 MB each,
-  `og/` 216 MB, `pagefind/` 128 MB. Play caps a base module's compressed
-  download at 200 MB. Bundling is not a close call and not reachable by
-  trimming: English-only without `og/` and `pagefind` is still around a
-  gigabyte. **The shell has to remote-load watchboard.dev.**
-
-Everything after Task 1 also needs a Play Console account, a signing keystore
-and a Google Play service-account JSON — none of which exist yet, and all of
-which are the owner's to create.
-
-One finding from the plan's review was already real and is fixed: the
-service-worker guard compared against a hard-coded `watchboard.dev`, so every
-self-hosted instance and every `localhost` unregistered its own worker on each
-load. The other, widening the push API's CORS allowlist to a Tauri origin, is
-deliberately left until a Tauri client exists.
-
-### 4. Meta and YouTube credentials
-
-Items 2 and 3 above, under "What to configure, in priority order". Both need
-accounts only the owner has. Everything scriptable is already scripted:
-`scripts/youtube-oauth.ts` mints the refresh token locally, and
-`video-destinations-check.yml` verifies any configured destination read-only,
-publishing nothing.
+- **Cloudflare Pages:** not doing. Measured on 19 Oct 2026 from Mexico City,
+  GitHub Pages answers in 30 ms warm and 95-120 ms cold, and already gzips
+  (739 KB of homepage go out as 168 KB). `CLOUDFLARE_API_TOKEN` stays: the
+  Worker deploy uses it.
+- **Translation quota:** solved. `translate-data.yml` runs on a schedule again,
+  one language a day behind a quota probe, from a translation memory.
+- **Android app:** not doing for now; ADR-0003 is withdrawn, so no Play Console
+  account, signing key or app identifier is needed.
+- **Instagram, Facebook and YouTube:** not for now. The code stays and turns on
+  by itself with the credentials above; `video-destinations-check.yml` verifies
+  them read-only, publishing nothing.
 
 ---
 
@@ -679,9 +608,9 @@ publishing nothing.
 Decisión del dueño (2026-12-15): canales en español **aparte** de los
 ingleses. Telegram @watchboard_dev y Bluesky @watchboard.bsky.social siguen
 solo en inglés (decisión del 2026-12-14: su audiencia llegó por el inglés);
-el español va a un canal de Telegram y una cuenta de Bluesky nuevos. Todo el
-código ya está en `main` y no hace nada (solo un `::warning::`) hasta que
-existan estos tres secretos:
+el español va a un canal de Telegram y una cuenta de Bluesky propios. **Los tres
+secretos existen y los dos canales publican** (comprobado el 2026-12-24); sin
+ellos, el código no hace nada (solo un `::warning::`):
 
 | secreto | qué es |
 | --- | --- |
@@ -689,7 +618,7 @@ existan estos tres secretos:
 | `BLUESKY_HANDLE_ES` | handle de la cuenta de Bluesky en español (p. ej. `watchboard-es.bsky.social`) |
 | `BLUESKY_PASSWORD_ES` | una **app password** de esa cuenta, nunca la contraseña de la cuenta |
 
-Qué publica cada canal en cuanto existe (lógica en
+Qué publica cada canal (lógica en
 `scripts/lib/spanish-channels.ts`):
 
 - **Actualizaciones de trackers** (Telegram ES, `telegram-notify.yml`): el
@@ -698,8 +627,9 @@ Qué publica cada canal en cuanto existe (lógica en
   `TELEGRAM_CHANNEL_ID_ES`). Se descarta si no se lee como español o trae una
   cifra que el resumen en inglés no tiene. Mismo formato que el canal inglés,
   etiquetas en español, KPI solo de una traducción servida, enlace a la página
-  del evento (marcada "en inglés") o a `/es/<tracker>/`. Mismos topes: 3 por
-  corrida, 10 por día. Registro propio: `public/_hourly/telegram-sent-es.json`.
+  del evento (marcada "en inglés") o a `/es/<tracker>/`. Mismas reglas: 3
+  por corrida y la misma nota mínima de relevancia. Registro propio:
+  `telegram-sent-es.json` (rama `state/telegram`).
 - **Alertas del light scan** (Telegram ES y Bluesky ES): solo las de titular
   en español ("Alerta automática, sin verificar · medio (tier N) · fuente").
   Tope de 6 por día y enfriamiento de 12 h contados por canal de idioma. Sin
@@ -713,7 +643,7 @@ Qué publica cada canal en cuanto existe (lógica en
   narrado en español (ElevenLabs `--lang es`) solo se produce si hay un canal
   en español, y solo con trackers que tengan titular en español vigente.
 
-### Configurarlo, paso a paso
+### Configurarlo, paso a paso (ya hecho; para repetirlo o cambiar de cuenta)
 
 1. **Canal de Telegram.** En Telegram: *Nuevo canal* → nombre (p. ej.
    "Watchboard en español") → público, con usuario (p. ej.

@@ -63,6 +63,7 @@ export interface GraphEntityInput {
   labels: Labels;
   aliases?: Partial<Record<'en' | 'es' | 'fr' | 'pt', string[]>>;
   description?: string;
+  descriptionEs?: string;
 }
 
 export interface GraphHappeningInput {
@@ -159,6 +160,7 @@ export interface EntityGraph {
   kind: string;
   labels: Labels;
   description?: string;
+  descriptionEs?: string;
   /** Events (all trackers) that name the entity. */
   events: number;
   /** Distinct facts: happenings plus events no happening groups (see entityPageIndexable). */
@@ -365,6 +367,7 @@ export function buildGraph(input: GraphInput): Graph {
       kind: e.kind,
       labels: e.labels,
       ...(e.description ? { description: e.description } : {}),
+      ...(e.descriptionEs ? { descriptionEs: e.descriptionEs } : {}),
       events: entityEvents.get(id)!,
       facts,
       trackers: [...byTracker.entries()]

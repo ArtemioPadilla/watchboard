@@ -1,5 +1,7 @@
 # Tauri Android / Play Store Pipeline Implementation Plan
 
+> **Status (2026-12-24):** not doing. The owner decided there will be no Android app for now; the alternative route, [ADR-0003](../../adr/0003-android-por-twa-no-por-tauri.md), is withdrawn too. Nothing here was built; the steps are kept as a plain list.
+
 > **REEMPLAZADO por [ADR-0003](../../adr/0003-android-por-twa-no-por-tauri.md)
 > (19 oct 2026).** No implementar tal cual. Su Task 1 preguntaba cómo recibe la
 > app el contenido del sitio; la medición respondió —`dist/` son 2,3 GB contra
@@ -65,11 +67,11 @@ Two decisions here are irreversible or expensive to reverse once other tasks bui
 **Interfaces:**
 - Produces: the confirmed `identifier` value (already assumed to be `dev.watchboard.app` unless changed here) and the chosen `frontendDist` strategy — every later task's `tauri.conf.json`, CI workflow, and runbook content depends on this choice.
 
-- [ ] **Step 1: Confirm the app identifier**
+- **Step 1: Confirm the app identifier**
 
 `dev.watchboard.app` cannot change after the first Play Console upload without creating an entirely new app listing (losing all reviews/installs/history). Get explicit user sign-off on this exact string before Task 3 writes it into `tauri.conf.json`.
 
-- [ ] **Step 2: Choose the Android content-delivery strategy**
+- **Step 2: Choose the Android content-delivery strategy**
 
 `dist/` today is 1.8 GB (`du -sh dist` after a `npm run build`) — `og/` OG-card renders alone are 454 MB, the three non-default locale trees (`es/`, `fr/`, `pt/`) are 486 MB combined, the pagefind search index is 92 MB, the generated `api/` directory is 65 MB, and per-tracker directories range up to 49 MB each (`iran-conflict`) across 115 trackers. Google Play's AAB base-module compressed-download cap is 200 MB. Bundling `dist/` verbatim as Tauri's `frontendDist` is not shippable. Pick one:
 
@@ -94,7 +96,7 @@ Two decisions here are irreversible or expensive to reverse once other tasks bui
 - Consumes: the Tauri WebView's runtime origin (`https://tauri.localhost` on Android per Tauri's own docs).
 - Produces: a service worker that survives across app launches and a Web Push CORS allowlist that accepts requests from the Tauri origin — consumed by Task 8's smoke test.
 
-- [ ] **Step 1: Fix the service-worker self-unregister guard**
+- **Step 1: Fix the service-worker self-unregister guard**
 
 Current code (`src/layouts/BaseLayout.astro:232-238`):
 
@@ -126,7 +128,7 @@ Replace the string-literal check with a check against the page's own runtime ori
       });
 ```
 
-- [ ] **Step 2: Add the Tauri origin to the push-notification CORS allowlist**
+- **Step 2: Add the Tauri origin to the push-notification CORS allowlist**
 
 Current code (`functions/api/push/_shared.ts:30-35`):
 
@@ -154,12 +156,12 @@ const ALLOWED_ORIGINS = [
 
 Note: confirm the exact origin string Tauri v2 actually uses for Android at Task 8's smoke-test time (check `read_network_requests`/browser devtools remote-debugging the WebView, or Tauri's own docs) — some Tauri versions use `https://tauri.localhost`, others a custom scheme. Adjust this list to match what's observed, don't assume the value above is exact.
 
-- [ ] **Step 3: Verify locally**
+- **Step 3: Verify locally**
 
 Run: `npm run build` (Watchboard's existing build must still succeed with these two small edits — no schema/type changes involved).
 Expected: build completes with no new TypeScript or Astro errors.
 
-- [ ] **Step 4: Commit**
+- **Step 4: Commit**
 
 ```bash
 git add src/layouts/BaseLayout.astro functions/api/push/_shared.ts
@@ -187,13 +189,13 @@ git commit -m "fix: origin-agnostic SW guard + Tauri WebView CORS allowlist"
 - Produces: `src-tauri/tauri.conf.json` with `identifier: "dev.watchboard.app"` and `frontendDist` set per Task 1's decision — every later task (CI workflow, runbook) references this identifier verbatim.
 - Produces: npm scripts `tauri`, `tauri:dev`, `tauri:android:init`, `tauri:android:dev`, `tauri:android:build` on `package.json`.
 
-- [ ] **Step 1: Install the Tauri CLI**
+- **Step 1: Install the Tauri CLI**
 
 ```bash
 npm install --save-dev @tauri-apps/cli@^2
 ```
 
-- [ ] **Step 2: Create `src-tauri/Cargo.toml`**
+- **Step 2: Create `src-tauri/Cargo.toml`**
 
 ```toml
 [package]
@@ -225,7 +227,7 @@ custom-protocol = ["tauri/custom-protocol"]
 
 `tauri-plugin-opener` is added here (not in the original draft) to open outbound source-citation links in the system browser instead of inside the app's single WebView — see Step 4's `on_navigation` handler. This gap was found by comparing against a sibling Tauri design doc (`Disk-Use-Analyzer/docs/superpowers/specs/2026-08-19-app-bandeja-tauri-design.md`) during a second review pass — none of the original 5 adversarial reviewers checked in-app navigation behavior, only the Play Store/CI surface.
 
-- [ ] **Step 3: Create `src-tauri/build.rs`**
+- **Step 3: Create `src-tauri/build.rs`**
 
 ```rust
 fn main() {
@@ -233,7 +235,7 @@ fn main() {
 }
 ```
 
-- [ ] **Step 4: Create `src-tauri/src/lib.rs`**
+- **Step 4: Create `src-tauri/src/lib.rs`**
 
 Watchboard's dashboards are full of outbound Tier 1-4 source citations (Reuters, AP, BBC, HRW, etc. — see `SourceLegend` in `src/components/static/`). Without intercepting navigation, tapping any of those links would hijack the app's single WebView into the external site with no back/forward chrome, stranding the user. Block cross-origin navigation and hand it to the OS browser instead:
 
@@ -275,7 +277,7 @@ pub fn run() {
 }
 ```
 
-- [ ] **Step 5: Create `src-tauri/src/main.rs`**
+- **Step 5: Create `src-tauri/src/main.rs`**
 
 ```rust
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -285,7 +287,7 @@ fn main() {
 }
 ```
 
-- [ ] **Step 6: Create `src-tauri/capabilities/default.json`**
+- **Step 6: Create `src-tauri/capabilities/default.json`**
 
 ```json
 {
@@ -302,7 +304,7 @@ fn main() {
 
 `opener:default` is required for the `tauri-plugin-opener` call in `src/lib.rs` (Step 4) that hands outbound source-citation links to the system browser — without this permission the plugin call is silently denied by Tauri's default-deny model.
 
-- [ ] **Step 7: Create `src-tauri/icons/README.md`**
+- **Step 7: Create `src-tauri/icons/README.md`**
 
 ```markdown
 # Tauri icons
@@ -329,7 +331,7 @@ them. See Task 4 of `docs/superpowers/plans/2026-08-19-tauri-android-play-store.
 for the one-time icon generation step.
 ```
 
-- [ ] **Step 8: Create `src-tauri/tauri.conf.json`**
+- **Step 8: Create `src-tauri/tauri.conf.json`**
 
 Use whichever `build` block matches Task 1's decision. **If Task 1 chose Option A (remote-load):**
 
@@ -421,7 +423,7 @@ Note the removed `"targets": ["aab", "apk"]` key present in the original draft o
 
 `security.csp: null` is kept as-is (matches rastrum, and is valid schema), but note this disables more than page CSP — it also turns off Tauri's own IPC-channel hardening. This is an accepted trade-off for a v1 thin wrapper with no native plugins beyond `core:default`; revisit if native plugins are added later.
 
-- [ ] **Step 9: Add npm scripts to `package.json`**
+- **Step 9: Add npm scripts to `package.json`**
 
 In the `"scripts"` block, add:
 
@@ -433,7 +435,7 @@ In the `"scripts"` block, add:
     "tauri:android:build": "tauri android build --aab",
 ```
 
-- [ ] **Step 10: Add Tauri + secrets ignores to `.gitignore`**
+- **Step 10: Add Tauri + secrets ignores to `.gitignore`**
 
 Append:
 
@@ -455,14 +457,14 @@ src-tauri/icons/*.ico
 *-service-account*.json
 ```
 
-- [ ] **Step 11: Verify the scaffold actually parses under the real Tauri CLI**
+- **Step 11: Verify the scaffold actually parses under the real Tauri CLI**
 
 A plain `JSON.parse` check (as the original draft used) only validates JSON syntax, not Tauri's config schema — it would have passed even with the invalid `bundle.targets` key from Step 8's original draft. Run the actual CLI instead:
 
 Run: `npx tauri icon ./public/icons/icon-512.png && npx tauri --version`
 Expected: icon generation completes without a config-parsing error, and `tauri-cli 2.x.x` is printed. A schema error here (e.g. "unknown variant" on an invalid field) surfaces immediately instead of only failing later inside CI.
 
-- [ ] **Step 12: Commit**
+- **Step 12: Commit**
 
 ```bash
 git add src-tauri/ package.json package-lock.json .gitignore
@@ -480,20 +482,20 @@ git commit -m "feat: scaffold Tauri v2 Android shell"
 - Consumes: `public/icons/icon-512.png` (already exists at 512×512, produced by the existing PWA icon pipeline).
 - Produces: `src-tauri/icons/32x32.png`, `128x128.png`, `128x128@2x.png`, `icon.icns`, `icon.ico` — referenced by `tauri.conf.json -> bundle.icon` (Task 3, Step 8). Consumed only by local `tauri android dev`/`tauri android init` runs — Task 5's CI workflow independently regenerates icons from the same source PNG on every run and does **not** depend on this task's output existing or being committed (it isn't committed either way).
 
-- [ ] **Step 1: Run the Tauri icon generator**
+- **Step 1: Run the Tauri icon generator**
 
 ```bash
 npx tauri icon ./public/icons/icon-512.png
 ```
 
-- [ ] **Step 2: Verify output**
+- **Step 2: Verify output**
 
 Run: `ls src-tauri/icons/`
 Expected: `32x32.png 128x128.png 128x128@2x.png icon.icns icon.ico README.md` (plus a few other auto-generated sizes — fine, `tauri.conf.json` only references the five it needs).
 
 Note: 512×512 is on the low end for a source icon (Tauri recommends 1024×1024+ to avoid upscaling artifacts in the largest generated sizes). Flag this as a follow-up to regenerate from a higher-res source once/if the brand mark gets a dedicated asset — not a blocker for the internal testing track.
 
-- [ ] **Step 3: Do not commit the generated binaries**
+- **Step 3: Do not commit the generated binaries**
 
 Run: `git status --short src-tauri/icons/`
 Expected: nothing staged (covered by the `.gitignore` entries from Task 3, Step 10) — only `README.md` should ever be tracked in that directory.
@@ -509,7 +511,7 @@ Expected: nothing staged (covered by the `.gitignore` entries from Task 3, Step 
 - Consumes: `src-tauri/tauri.conf.json` identifier `dev.watchboard.app` (Task 3); if Task 1 chose Option B/C, the repo's existing `npm run build` script.
 - Produces: on success, an AAB signed and uploaded to Play Console's `internal` track, plus a `watchboard-android-aab` CI artifact (14-day retention) — Task 8 depends on this workflow existing and the secrets from Task 7 being set.
 
-- [ ] **Step 1: Create the workflow file**
+- **Step 1: Create the workflow file**
 
 ```yaml
 name: Build Tauri Android AAB
@@ -738,12 +740,12 @@ jobs:
           retention-days: 14
 ```
 
-- [ ] **Step 2: Lint the workflow YAML**
+- **Step 2: Lint the workflow YAML**
 
 Run: `npx --yes yaml-lint .github/workflows/tauri-android.yml 2>/dev/null || python3 -c "import yaml,sys; yaml.safe_load(open('.github/workflows/tauri-android.yml'))"`
 Expected: no error output. This only checks YAML syntax, not GitHub Actions schema or Tauri config validity — those are exercised for real in Task 8.
 
-- [ ] **Step 3: Commit**
+- **Step 3: Commit**
 
 ```bash
 git add .github/workflows/tauri-android.yml
@@ -761,7 +763,7 @@ git commit -m "ci: add Tauri Android build/sign/upload workflow"
 - Consumes: identifier `dev.watchboard.app`, secret names from Task 5, Task 1's delivery-strategy decision.
 - Produces: the exact commands Task 7 (human, one-time setup) and Task 8 (first CI run) follow — keep this file and Task 5's workflow in sync if either changes.
 
-- [ ] **Step 1: Create `docs/runbooks/tauri-android.md`**
+- **Step 1: Create `docs/runbooks/tauri-android.md`**
 
 ```markdown
 # Tauri Android wrapper
@@ -1037,7 +1039,7 @@ always uploads to **internal** regardless of the input.
   isn't the "default" Tauri path if debugging signing issues.
 ```
 
-- [ ] **Step 2: Commit**
+- **Step 2: Commit**
 
 ```bash
 git add docs/runbooks/tauri-android.md
@@ -1052,15 +1054,15 @@ These steps create secrets and external accounts — an agent should not run `ke
 
 **Files:** none (external state: GitHub repo secrets, Play Console, 1Password/equivalent).
 
-- [ ] **Step 1: Generate and store the signing keystore**
+- **Step 1: Generate and store the signing keystore**
 
 Follow "Signing keystore" in the runbook — generate `release.jks` **outside the repo working tree** (e.g. `~/secrets/watchboard/`), save it to a password manager, and set the four `WATCHBOARD_ANDROID_KEYSTORE_*` GitHub secrets.
 
-- [ ] **Step 2: Create the Play Console app listing + service account**
+- **Step 2: Create the Play Console app listing + service account**
 
 Create the app listing in Play Console with `packageName: dev.watchboard.app`. Before or during this step, complete whatever "App content" declarations (privacy policy URL at minimum) the Play Console UI actually requires before it allows creating a release — the runbook flags this as unverified-until-you-hit-it, not "definitely not required." Follow "Play Store service account" in the runbook, set `WATCHBOARD_PLAY_SERVICE_ACCOUNT_JSON`.
 
-- [ ] **Step 3: Verify all five secrets are set**
+- **Step 3: Verify all five secrets are set**
 
 Run: `gh secret list --repo ArtemioPadilla/watchboard | grep WATCHBOARD`
 Expected: five lines — `WATCHBOARD_ANDROID_KEYSTORE_BASE64`, `WATCHBOARD_ANDROID_KEY_ALIAS`, `WATCHBOARD_ANDROID_KEY_PASSWORD`, `WATCHBOARD_ANDROID_KEYSTORE_PASSWORD`, `WATCHBOARD_PLAY_SERVICE_ACCOUNT_JSON`.
@@ -1074,24 +1076,24 @@ Expected: five lines — `WATCHBOARD_ANDROID_KEYSTORE_BASE64`, `WATCHBOARD_ANDRO
 **Interfaces:**
 - Consumes: workflow from Task 5, secrets from Task 7.
 
-- [ ] **Step 1: Trigger a manual dispatch run**
+- **Step 1: Trigger a manual dispatch run**
 
 ```bash
 gh workflow run tauri-android.yml --ref main
 gh run watch
 ```
 
-- [ ] **Step 2: Verify success, including the new targetSdk/versionCode checks**
+- **Step 2: Verify success, including the new targetSdk/versionCode checks**
 
 Expected: workflow completes green; the "Patch targetSdkVersion" step's `grep -n "targetSdk"` output shows the value you expect; the "Upload to Play Store internal track" step reports success (not a duplicate-`versionCode` or target-API rejection — read the actual error if it fails here, don't just retry); a `watchboard-android-aab` artifact is attached to the run.
 
 If this is a re-run against a `version` that was already uploaded once, bump `version` in `tauri.conf.json` first — a duplicate `versionCode` upload is expected to fail per the runbook's "Cutting a release" section.
 
-- [ ] **Step 3: Confirm the build appears in Play Console**
+- **Step 3: Confirm the build appears in Play Console**
 
 Play Console → Testing → Internal testing → confirm the new release is listed with the version from `src-tauri/tauri.conf.json`.
 
-- [ ] **Step 4: Install and smoke-test on a real Android device**
+- **Step 4: Install and smoke-test on a real Android device**
 
 Add the tester's Google account to the internal testing list, install via the internal-testing opt-in link, and manually verify:
 - App launches, homepage loads, at least one tracker page renders (map + timeline).
@@ -1104,7 +1106,7 @@ Add the tester's Google account to the internal testing list, install via the in
 - **Android back button/gesture** navigates the app's own history (or exits cleanly from the root page) rather than immediately killing the app or behaving inconsistently. Tauri does not guarantee SPA-aware back-button handling out of the box on Android — if it exits the app unexpectedly from a deep tracker page, file a follow-up rather than shipping past internal testing with it broken.
 - **App icon under Android's "Themed icons" launcher setting** (Settings → Wallpaper & style → Themed icons, on Pixel-style launchers, Android 13+) — toggle it on and confirm the icon still reads correctly monochrome-tinted, analogous to verifying a macOS menu-bar template icon in light/dark mode.
 
-- [ ] **Step 5: Record the outcome**
+- **Step 5: Record the outcome**
 
 If the smoke test passes, tag a real release per "Cutting a release" in the runbook. If Cesium/globe performance is unacceptable on the test device, or the SW/push checks fail, open a follow-up task to investigate before promoting beyond internal testing — do not block the internal-track ship on the globe-performance question specifically, but do treat a failing SW/push check as a real regression to fix first, since it silently defeats an existing product feature.
 

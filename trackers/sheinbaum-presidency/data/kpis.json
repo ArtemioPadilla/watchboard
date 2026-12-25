@@ -26,40 +26,41 @@
   },
   {
     "id": "total-homicides-2025",
-    "label": "Total Homicides (2025)",
-    "value": "23,374",
+    "label": "Homicide Victims in 2025 (SESNSP)",
+    "value": "23,612",
     "color": "amber",
-    "source": "SNSP, full-year 2025",
+    "source": "SESNSP (Excélsior, Nov 10, 2026)",
     "contested": true,
     "contestNote": "Lowest since 2016 but disappearances up 16% vs AMLO final year; six states saw homicide increases",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.excelsior.com.mx/nacional/diferencia-cifras-homicidio-2025",
+    "deltaNote": "INEGI, which counts death certificates, registered 29,488."
   },
   {
     "id": "gdp-growth-2025",
-    "label": "GDP Growth (Q1 2026 / Q2 2026 / 2026 full-year forecast)",
-    "value": "-0.8% QoQ / +1.4% QoQ / 0.8–1.6%",
+    "label": "Quarterly GDP Growth",
+    "value": "+0.9%",
     "color": "amber",
-    "source": "INEGI Q2 2026 preliminary (July 30) and as revised in Sheinbaum's Second Government Report (Sept 1); OECD Economic Outlook June 3, 2026; Citi Encuesta de Expectativas May 21, 2026",
+    "source": "INEGI (Expansión, Nov 23, 2026)",
     "contested": true,
-    "contestNote": "Q1 2026: -0.8% QoQ, +0.2% annual (all sectors declined). Q2 2026 preliminary release (July 30) showed +2.1% YoY / +1.5% QoQ; Sheinbaum's September 1 Second Government Report cited a revised +1.9% YoY / +1.4% QoQ for the same quarter — still the strongest quarterly rebound since Q4 2020, boosted by World Cup-related consumer/tourism spending. PAN opposition countered at the Sept 1 report that Sheinbaum's administration is averaging 0.8% growth vs. AMLO's 1.1%. Independent full-year 2026 forecasts remain more cautious: OECD 0.8% (most pessimistic), Citi 1.1%, IMF 1.6%, BBVA 1.8% — reflecting continued USMCA-review and tariff uncertainty.",
-    "delta": "Q2 2026: +1.9% YoY / +1.4% QoQ (Second Government Report figure, revised from preliminary +2.1%/+1.5%)",
-    "deltaNote": "Rebound driven by World Cup spending and resilient domestic consumption; USMCA review missed its July 1 deadline, keeping full-year forecasts cautious.",
+    "delta": "Q3 2026; +3.3% on a year earlier, +1.4% in the second quarter",
     "trend": "up",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://expansion.mx/economia/2026/11/23/pib-de-mexico-crece-0-9-tercer-trimestre-pierde-ritmo-inegi"
   },
   {
     "id": "inflation-rate",
     "label": "Annual Inflation",
-    "value": "3.88%",
+    "value": "4.68%",
     "color": "amber",
-    "source": "INEGI via Rio Times, November 2026 annual rate (released Dec 9, 2026)",
+    "source": "INEGI, first half of December 2026",
     "contested": false,
-    "delta": "Up from 3.26% in first half of August 2026",
-    "deltaDetail": {"value": 0.62, "direction": "up", "period": "since 2026-08-24"},
+    "delta": "up from 3.72% a year earlier",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_1q2026_12.pdf"
   },
   {
     "id": "fdi-2025",
@@ -90,14 +91,17 @@
   {
     "id": "peso-usd-rate",
     "label": "Peso / USD Exchange Rate",
-    "value": "20.05 MXN",
+    "value": "19.94 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), 2026-12-23",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.02,"direction":"up","period":"since 2026-12-23"},
-    "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN"
+    "deltaDetail": {
+      "value": 0.27,
+      "direction": "up",
+      "period": "vs Nov 26, 2026"
+    }
   },
   {
     "id": "budget-deficit-2024",

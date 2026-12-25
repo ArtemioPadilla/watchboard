@@ -64,6 +64,8 @@ export const EntitySchema = z
     /** Demonyms / adjectives (P1549 for states): "Iranian", "iraní"… */
     demonyms: AliasesSchema.optional(),
     description: z.string().optional(),
+    /** Wikidata's own Spanish description, when it has one. */
+    descriptionEs: z.string().optional(),
     /** ISO 3166-1 alpha-2, states only. */
     iso2: z.string().regex(/^[A-Z]{2}$/).optional(),
     /** Wikidata P31 (instance of) values used to classify the entity. */

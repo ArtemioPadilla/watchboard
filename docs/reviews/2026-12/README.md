@@ -392,11 +392,11 @@ Prioridades: **P0** = sin esto el producto no cumple su promesa; **P1** = confia
 Basado en el [informe externo](reports/Watchboard%20crecimiento%20y%20competencia.md). Primero hay que arreglar P, B y C: no tiene sentido traer gente a un producto cuyas alertas llegan 4 h tarde y cuyos KPIs llevan 3 meses viejos.
 
 - [x] **D-01** ✅ #567 — Posicionamiento — Depende de **D7**: "el contexto verificable después de la alerta". Reescribir el hero, la meta description y el README. No competir con Liveuamap o DeepState en velocidad.
-- [ ] **D-02** Apostar por el español y LatAm: trackers de México (seguridad, Sheinbaum, cárteles) y LatAm al día, en español real. Canales de la región: **WhatsApp Channels, YouTube Shorts y TikTok** (Telegram, Bluesky y X apenas pesan ahí). Los posts de video ya se generan; falta publicarlos en esos canales (los adaptadores de Meta e Instagram ya existen como stub).
+- [x] **D-02** ✅ (parte en español: canales aparte de Telegram y Bluesky #614, asiento para México y Latinoamérica en la edición diaria, traducciones con la región primero; los canales nuevos, WhatsApp, YouTube y TikTok, no por ahora, decisión del dueño, 2026-12-24) — Apostar por el español y LatAm: trackers de México (seguridad, Sheinbaum, cárteles) y LatAm al día, en español real. Canales de la región: **WhatsApp Channels, YouTube Shorts y TikTok** (Telegram, Bluesky y X apenas pesan ahí). Los posts de video ya se generan; falta publicarlos en esos canales (los adaptadores de Meta e Instagram ya existen como stub).
 - [x] **D-03** ✅ #568 — Preparar el "momento shock": tener plantillas listas para abrir un tracker en menos de 6 h cuando estalle algo grande, porque así despegaron Flightradar24, Liveuamap, OWID y World Monitor. Requiere E7-04 y P-05.
-- [ ] **D-04** Lanzamiento en comunidades con texto **escrito a mano**: r/OSINT exige código público y prohíbe textos de IA y marketing, y los borradores de `docs/launch-posts.md` (emoji, "AI-powered") son justo lo que esas reglas eliminan. Show HN con una demo concreta (por ejemplo, la página de latencia de O-01) y no un listado de features.
-- [ ] **D-05** (licencia: todos los derechos reservados y embeds con permiso, #567; falta ofrecerlos a medios) Embeds para periodistas y bloggers (ya existe `embed/[tracker]`): documentarlos y ofrecerlos a medios en español.
-- [ ] **D-06** Search Console: verificar indexación, enviar los sitemaps y revisar la cobertura de `/es/` después de F-03.
+- **D-04** (pospuesto sin fecha por el dueño, 2026-12-24) Lanzamiento en comunidades con texto **escrito a mano**: r/OSINT exige código público y prohíbe textos de IA y marketing, y los borradores de `docs/launch-posts.md` (emoji, "AI-powered") son justo lo que esas reglas eliminan. Show HN con una demo concreta (por ejemplo, la página de latencia de O-01) y no un listado de features.
+- **D-05** (pospuesto sin fecha por el dueño, 2026-12-24) (licencia: todos los derechos reservados y embeds con permiso, #567; falta ofrecerlos a medios) Embeds para periodistas y bloggers (ya existe `embed/[tracker]`): documentarlos y ofrecerlos a medios en español.
+- **D-06** (cerrado 2026-12-24: opcional y en la cuenta del dueño; el dominio ya está verificado en el DNS) Search Console: verificar indexación, enviar los sitemaps y revisar la cobertura de `/es/` después de F-03.
 
 ### Épica H — Higiene (P3)
 
@@ -517,8 +517,8 @@ Vienen de las auditorías de la 2ª ronda. Cada item remite a la tabla de su aud
 
 #### Épica AUD — Medición de audiencia · fuente: [audits/audiencia.md](audits/audiencia.md)
 
-- [ ] **AUD-01** Revisar PostHog y Cloudflare Web Analytics: visitantes únicos semanales sin bots, referrers del 19–26 de noviembre y retención a 7 y 30 días — **humano, XS**
-- [ ] **AUD-02** Dar de alta Search Console y Bing Webmaster y enviar los sitemaps (fusiona D-06) — **humano, XS**
+- [x] **AUD-01** ✅ (2026-12-24: `traffic-history.json` tiene las visitas por día y canal desde abril y el bloque `readers` cuántos vuelven a 7 y 30 días; se ve en `/metrics/`) — Revisar PostHog y Cloudflare Web Analytics: visitantes únicos semanales sin bots, referrers del 19–26 de noviembre y retención a 7 y 30 días — **humano, XS**
+- **AUD-02** (cerrado 2026-12-24 con D-06) Dar de alta Search Console y Bing Webmaster y enviar los sitemaps (fusiona D-06) — **humano, XS**
 - [x] **AUD-03** ✅ #534 (PR-36) — Guardar a diario el tráfico de GitHub (se pierde a los 14 días) y publicar `audience.json` con totales (fusiona O-02); llenar `utmClicks` o eliminarlo — **S**
 
 ---

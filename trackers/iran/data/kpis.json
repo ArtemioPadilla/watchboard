@@ -26,41 +26,20 @@
   {
     "id": "years-islamic-republic",
     "label": "Years of Islamic Republic",
-    "value": "47 years",
+    "value": "47",
     "color": "blue",
     "source": "Islamic Republic declared 1 April 1979",
     "contested": false,
-    "lastUpdated": "2026-05-09"
-  },
-  {
-    "id": "peace-negotiations-status",
-    "label": "US-Iran Peace Negotiations",
-    "value": "No deal — Iran offers 7-day Hormuz reopening plan",
-    "color": "red",
-    "source": "Al Jazeera / NPR / CBS News (Sep 23-25, 2026)",
-    "contested": true,
-    "contestNote": "The 60-day ceasefire fell apart July 8 after Iran struck commercial vessels in the Strait of Hormuz without US-framework clearance; Trump declared the deal 'over' at the NATO summit in Ankara. Iran instead reached a near-final bilateral arrangement with Oman for jointly managing Hormuz shipping traffic that bars US and Israeli vessels. On Aug 24 the US launched 'Operation Economic Outcast,' a 60+ target sanctions campaign, rather than resuming negotiations.",
-    "delta": "At the UN, Trump said Sep 22 he was weighing whether to 'annihilate' Iran; Pezeshkian responded Sep 23 that Iran would 'never bow.' Araghchi met US envoys Witkoff and Kushner in Qatar-mediated talks and on Sep 25 proposed a 7-day plan to reopen Hormuz in exchange for a regional truce, $12B+ in unfrozen assets and an end to the naval blockade. Rubio said it was not a breakthrough. The US Senate separately rejected 49-50 a resolution to curb Trump's war powers over Iran on Sep 24.",
-    "deltaNote": "Iranian officials say sanctions relief is 'desperately needed' as the blockade pushes the economy toward collapse, but Tehran maintains maximalist preconditions before engaging Washington directly. Trump has said no deal is likely before the November midterm elections.",
-    "trend": "down",
-    "lastUpdated": "2026-09-25"
-  },
-  {
-    "id": "supreme-leader-health-status",
-    "label": "Supreme Leader Public Status",
-    "value": "Unconfirmed — no in-person appearance since March",
-    "color": "amber",
-    "source": "Anadolu Agency / The Week / Iran International / Al Jazeera / CBS News (Aug 8-30, 2026)",
-    "contested": true,
-    "contestNote": "Mojtaba Khamenei has made no confirmed public appearance since being named Supreme Leader in March 2026, following the Feb 28 strike that killed his father and reportedly injured him. Israeli media reported him in 'extremely critical condition' in early August; Iran's Mehr News released an undated 12-second video days later showing him with advisers, which resolved little given the lack of date/location markers. President Pezeshkian has said communication with him is 'very difficult.' Trump has claimed he is '90 percent gone.' On Aug 30, a written message attributed to Khamenei — marking six months since the war began — called on Muslim states to 'identify your real enemy'; it was text only, not video or audio.",
-    "delta": "Aug 30 written message is the most recent proof-of-activity, but still no confirmed in-person appearance or verified voice/video recording since taking office",
-    "trend": "stable",
-    "lastUpdated": "2026-08-30"
+    "lastUpdated": "2026-05-09",
+    "dayCounter": {
+      "from": "1979-04-01",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "inflation-rate",
-    "label": "Annual Inflation Rate",
-    "value": "91% (point-to-point, Nov 2026); food 114%",
+    "label": "Annual Inflation (Nov 2026)",
+    "value": "91%",
     "color": "red",
     "source": "Statistical Centre of Iran via Euronews (Dec 14, 2026)",
     "contested": true,
@@ -84,7 +63,7 @@
     "contested": false,
     "delta": "Crossed 3 million per USD in late Nov, from ~2.6 million a week earlier and ~2.335 million on Sep 26",
     "deltaDetail": {
-      "value": 665000,
+      "value": -665000,
       "direction": "down",
       "period": "since Sep 26"
     },
@@ -111,7 +90,11 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":4.5,"direction":"up","period":"since 2026-05-09"},
+    "deltaDetail": {
+      "value": 0.85,
+      "direction": "up",
+      "period": "vs 2024"
+    },
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IR"
   },
   {
@@ -136,8 +119,8 @@
   },
   {
     "id": "executions-2025-2026",
-    "label": "Executions in 2025 / 2026 YTD",
-    "value": "2,159 (2025) / 549+ in 2026 through Sep 10 / 78 documented Aug 23-Sep 22",
+    "label": "Executions in 2026 (to Sep 10)",
+    "value": "549+",
     "color": "red",
     "source": "Iran Human Rights (Oslo) / Human Rights Watch / NCRI (Sep 25, 2026)",
     "contested": false,

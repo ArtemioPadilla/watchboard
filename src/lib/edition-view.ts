@@ -61,7 +61,6 @@ export interface EditionView {
   latestHref: string;
 }
 
-const DAY_MS = 86_400_000;
 const WORDS_PER_MINUTE = 220;
 const COUNT = { en: ['zero', 'one', 'two', 'three', 'four', 'five'], es: ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco'] } as const;
 const word = (n: number, locale: EditionLocale): string => COUNT[locale][n] ?? String(n);
@@ -162,10 +161,14 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
 
   const dates = deps.editions.map((x) => x.date);
   const at = dates.indexOf(e.date);
-  const link = (date: string | undefined): EditionView['previous'] =>
-    date ? { date, label: labelOf(date, e.date, locale), href: editionPath(locale, base, date) } : undefined;
-  const previous = link(at >= 0 ? dates[at + 1] : dates.find((d) => d < e.date));
-  const newer = link(at > 0 ? dates[at - 1] : undefined);
+  const link = (date: string | undefined, before: boolean): EditionView['previous'] => {
+    if (!date) return undefined;
+    // Never "yesterday's": the page is read days later, and yesterday is another day.
+    const which = es ? (before ? 'La edición anterior' : 'La edición siguiente') : before ? 'Previous edition' : 'Next edition';
+    return { date, label: `${which}, ${parts(date, locale, { day: 'numeric', month: 'long' })}`, href: editionPath(locale, base, date) };
+  };
+  const previous = link(at >= 0 ? dates[at + 1] : dates.find((d) => d < e.date), true);
+  const newer = link(at > 0 ? dates[at - 1] : undefined, false);
 
   return {
     date: e.date,
@@ -181,21 +184,13 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
   };
 }
 
-/** "Yesterday's edition" only when it is the day before this one. */
-function labelOf(date: string, of: string, locale: EditionLocale): string {
-  const gap = Math.round((Date.parse(of) - Date.parse(date)) / DAY_MS);
-  const day = parts(date, locale, { day: 'numeric', month: 'long' });
-  if (locale === 'es') return gap === 1 ? `La edición de ayer, ${day}` : `La edición del ${day}`;
-  return gap === 1 ? `Yesterday's edition, ${day}` : `The edition of ${day}`;
-}
-
 /** The page as a list of its stories. No NewsArticle: the reporting is of the outlets it cites. */
 export function editionJsonLd(v: EditionView, locale: EditionLocale, siteUrl: string, basePath: string): Record<string, unknown> {
   const site = siteUrl.replace(/\/+$/, '');
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `${locale === 'es' ? 'Hoy' : 'Today'}: ${v.heading}`,
+    name: editionTitle(v.date, locale),
     url: `${site}${editionPath(locale, basePath, v.date)}`,
     inLanguage: locale,
     datePublished: v.date,
@@ -219,12 +214,18 @@ export function archiveMonths(editions: readonly Edition[], locale: EditionLocal
   return [...out.values()];
 }
 
-/** Title and description of the page, for search and for a shared link. */
-export function editionMeta(e: Edition, locale: EditionLocale): { title: string; description: string } {
+/** "Edición del martes 22 de diciembre de 2026": what an edition is called wherever it is not today's. */
+export function editionTitle(day: string, locale: EditionLocale): string {
+  const heading = editionHeading(day, locale);
+  return locale === 'es' ? `Edición del ${heading.charAt(0).toLowerCase()}${heading.slice(1)} de ${day.slice(0, 4)}` : `Edition of ${heading}, ${day.slice(0, 4)}`;
+}
+
+/** Title and description of the page, for search and for a shared link. `latest`: /today/, which is always the last one. */
+export function editionMeta(e: Edition, locale: EditionLocale, latest = false): { title: string; description: string } {
   const lead = e.stories.map((s) => piece(s.title, locale).text);
   const heading = editionHeading(e.date, locale);
   const [first] = splitSentences(lead[0]);
   return locale === 'es'
-    ? { title: `Hoy: ${heading} de ${e.date.slice(0, 4)}`, description: `${first.replace(/\.$/, '')}, y ${COUNT.es[lead.length - 1]} historias más, con sus fuentes.` }
-    : { title: `Today: ${heading}, ${e.date.slice(0, 4)}`, description: `${first.replace(/\.$/, '')}, and ${COUNT.en[lead.length - 1]} more stories, with their sources.` };
+    ? { title: latest ? `Hoy: ${heading} de ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, y ${COUNT.es[lead.length - 1]} historias más, con sus fuentes.` }
+    : { title: latest ? `Today: ${heading}, ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, and ${COUNT.en[lead.length - 1]} more stories, with their sources.` };
 }

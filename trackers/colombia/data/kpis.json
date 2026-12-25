@@ -21,12 +21,13 @@
     "delta": "1964–2016",
     "deltaNote": "Official FARC-EP armed insurgency period until Havana Accords",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "total-conflict-deaths",
     "label": "Conflict Deaths (1958–2016)",
-    "value": "≈ 220,000",
+    "value": "~220,000",
     "color": "red",
     "source": "Colombian Truth Commission (CEV), 2022",
     "contested": true,
@@ -38,7 +39,7 @@
   {
     "id": "internally-displaced",
     "label": "Internally Displaced Persons",
-    "value": "≈ 8+ million",
+    "value": "8+ million",
     "color": "red",
     "source": "UNHCR / ICRC Colombia Report 2026",
     "contested": false,
@@ -86,7 +87,7 @@
   {
     "id": "farc-reintegration",
     "label": "Ex-FARC in Reintegration Program",
-    "value": "≈ 13,600",
+    "value": "~13,600",
     "color": "green",
     "source": "ARN (Agencia para la Reintegración) 2024",
     "contested": false,
@@ -98,7 +99,7 @@
   {
     "id": "colombia-gdp",
     "label": "Colombia GDP (2023)",
-    "value": "$363 billion USD",
+    "value": "$363 billion",
     "color": "blue",
     "source": "World Bank / DANE 2023",
     "contested": false,
@@ -118,7 +119,8 @@
     "delta": "139 municipalities at extreme risk",
     "deltaNote": "MOE classified 139 municipalities at extreme electoral risk ahead of the May 31 presidential vote; election violence up 18.9% vs. 2022 cycle",
     "trend": "up",
-    "lastUpdated": "2026-05-27"
+    "lastUpdated": "2026-05-27",
+    "static": true
   },
   {
     "id": "2026-runoff-margin",
@@ -131,25 +133,26 @@
     "delta": "Espriella 49.66% vs. Cepeda 48.70%",
     "deltaNote": "De la Espriella becomes the most-voted presidential candidate in Colombian history at 12.96 million votes; took office August 7, 2026",
     "trend": "stable",
-    "lastUpdated": "2026-07-16"
+    "lastUpdated": "2026-07-16",
+    "static": true
   },
   {
     "id": "choco-earthquake-2026-toll",
     "label": "Chocó Earthquake Death Toll",
-    "value": "331",
+    "value": "335",
     "color": "red",
-    "source": "UNGRD, September 3 2026",
-    "contested": true,
-    "contestNote": "Death toll held steady at 331 from Aug 25 through the Sept 3 UNGRD cutoff after climbing from an initial 20 (Aug 10); missing count fell from 240 (Aug 24) to 136 (Aug 31–Sept 3) as forensic identification continued, while the affected-persons count kept climbing — a pattern UNGRD attributes to late municipal reporting (e.g. Pereira) rather than new casualties",
-    "delta": "4,519 injured; 136 missing; 466,606 people affected",
-    "deltaNote": "293,743 families affected as of Sept 2 (UNGRD) — an 81.8% rise in registered victims between Aug 18–31 — with 201,005 homes damaged and 36,336 destroyed; analysts note stigma is keeping some middle-class households from registering for aid",
+    "source": "UNGRD",
+    "contested": false,
+    "contestNote": "UNGRD's Sept 15 balance confirmed four more deaths, raising the toll to 335 — the first change since Aug 25, breaking a three-week plateau at 331.",
+    "delta": "+4 since Aug 25",
     "trend": "up",
-    "lastUpdated": "2026-09-03"
+    "lastUpdated": "2026-12-18",
+    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"}
   },
   {
     "id": "earthquake-economic-loss-2026",
     "label": "Earthquake Economic Loss Estimate",
-    "value": "≈ $9.6 billion",
+    "value": "~$9.6 billion",
     "color": "red",
     "source": "Presidency of Colombia, August 18–19 2026",
     "contested": true,
@@ -171,18 +174,5 @@
     "deltaNote": "Alias 'Tigre'/'Pintado', top commander of the Carolina Ramírez Front, was killed and identified via fingerprint analysis in Operation Azarías",
     "trend": "up",
     "lastUpdated": "2026-09-02"
-  },
-  {
-    "id": "tax-reform-filing-2026",
-    "label": "De la Espriella Tax Reform",
-    "value": "Filing pending (Sept 2026)",
-    "color": "amber",
-    "source": "Ministerio de Hacienda designado / El Espectador, July–Aug 2026",
-    "contested": true,
-    "contestNote": "Government frames the reform — corporate tax cuts, elimination of the wealth tax, and repeal of the 4x1000 financial transactions tax offset by a broader base — as pro-growth; critics warn it would worsen the fiscal deficit Oxford Economics already expects to revise upward post-earthquake and shift the burden away from the wealthy",
-    "delta": "Follows a preceding fiscal-adjustment plan (administrative, no congressional vote needed)",
-    "deltaNote": "Designated Finance Minister Miguel Gómez Martínez confirmed a September filing target; supersedes the Petro government's own tax bill (seeking COP 21.9 trillion for 2027) filed just before the transition",
-    "trend": "stable",
-    "lastUpdated": "2026-08-28"
   }
 ]

@@ -1,8 +1,8 @@
 [
   {
     "id": "eu-gdp-growth",
-    "label": "EU Real GDP Growth",
-    "value": "+0.4% q/q Q2 2026 (Eurostat); Q1 revised to flat 0.0%",
+    "label": "EU GDP Growth (Q2 2026, Quarter on Quarter)",
+    "value": "+0.4%",
     "change": "Eurozone Q2 2026 GDP grew +0.4% q/q — ahead of the +0.2% consensus — rebounding from a flat Q1 (revised up from the earlier -0.2% contraction estimate); annual growth reached +1.0% (euro area) / +1.2% (EU); Germany, France and Italy each posted +0.2% q/q, Spain +0.7%, Ireland led at +3.9%",
     "direction": "up",
     "sparkData": [2.3, 5.9, 3.5, 0.5, -0.4, 0.9, 1.0, 0.0, 0.4],
@@ -24,14 +24,27 @@
   {
     "id": "ecb-interest-rate",
     "label": "ECB Deposit Facility Rate",
-    "value": "2.50% (raised Sep 10, effective Sep 16)",
-    "change": "Governing Council raised all three key rates +25bp on September 10 (deposit facility to 2.50%, main refinancing to 2.65%, marginal lending to 2.90%, effective September 16) — the second hike of 2026 after June's increase and July's pause — citing Middle East conflict-driven energy inflation; new staff projections see headline HICP averaging 3.0% in 2026, 2.5% in 2027, 2.1% in 2028",
+    "value": "2.75%",
+    "change": "",
     "direction": "up",
-    "sparkData": [0.0, 0.0, 0.0, 0.5, 2.0, 3.5, 4.0, 3.25, 2.5, 2.0, 2.25, 2.25, 2.50],
+    "sparkData": [
+      0.0,
+      0.0,
+      0.0,
+      0.5,
+      2.0,
+      3.5,
+      4.0,
+      3.25,
+      2.5,
+      2.0,
+      2.25,
+      2.25,
+      2.5
+    ],
     "color": "amber",
-    "source": "ECB — Monetary policy decisions, 10 September 2026",
-    "lastUpdated": "2026-09-10T17:46:26.000Z",
-    "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html"
+    "source": "ECB deposit facility rate (ECB Data Portal), Dec 23, 2026",
+    "lastUpdated": "2026-12-24"
   },
   {
     "id": "eu-unemployment",
@@ -58,7 +71,7 @@
   {
     "id": "nextgenerationeu-disbursed",
     "label": "NextGenerationEU Disbursed",
-    "value": "€269B disbursed of €723B committed (2021–2026)",
+    "value": "€269B of €723B",
     "change": "+€70B vs 2023",
     "direction": "up",
     "sparkData": [0, 18, 60, 145, 200, 269],
@@ -79,8 +92,8 @@
   },
   {
     "id": "eu-renewable-energy-share",
-    "label": "EU Renewable Energy Share",
-    "value": "44.7% of electricity generation (2024 est.)",
+    "label": "EU Renewable Share of Electricity (2024 est.)",
+    "value": "44.7%",
     "change": "+5pp vs 2022",
     "direction": "up",
     "sparkData": [35, 37, 39, 41, 44.7],

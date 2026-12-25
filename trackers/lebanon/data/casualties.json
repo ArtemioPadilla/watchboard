@@ -8,7 +8,8 @@
     "tier": 3,
     "contested": "evolving",
     "note": "Estimates vary widely; includes all factions, civilians and combatants, Lebanese and Palestinians. Some sources cite up to 150,000. No authoritative official Lebanese count was ever completed.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "civil-war-displaced",
@@ -19,7 +20,8 @@
     "tier": 3,
     "contested": "partial",
     "note": "Approximately 1,000,000 Lebanese internally displaced during the civil war, with hundreds of thousands emigrating permanently. Communities ethnically cleansed from mixed areas. Diaspora estimates 8–15 million Lebanese worldwide.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "sabra-shatila-1982",
@@ -30,7 +32,8 @@
     "tier": 1,
     "contested": "heavily",
     "note": "The Kahan Commission cited 700–800 killed; Palestinian Red Crescent estimated 3,000–3,500. The true total was never definitively established as bodies were buried in mass graves. Victims were Palestinian and Lebanese Shia civilians.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "us-marine-barracks-1983",
@@ -41,7 +44,8 @@
     "tier": 1,
     "contested": "no",
     "note": "241 US Marines, sailors, and soldiers killed; 58 French paratroopers killed in simultaneous bombing. Deadliest single-day loss for US Marines since Iwo Jima (1945).",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "qana-massacre-1996",
@@ -52,7 +56,8 @@
     "tier": 1,
     "contested": "no",
     "note": "Israeli artillery struck UNIFIL compound at Qana during Operation Grapes of Wrath where ~800 civilians had taken refuge. UN investigation found it unlikely that technical or procedural errors were the cause, without ruling them out completely. International condemnation led to ceasefire.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "second-lebanon-war-2006",
@@ -63,7 +68,8 @@
     "tier": 1,
     "contested": "partial",
     "note": "Lebanese government figures: 1,191 killed (approximately one-third combatants, two-thirds civilian); 4,409 injured. 159 Israelis killed (mostly soldiers). One million Lebanese displaced. Qana second massacre: 28 killed in air strike July 30, 2006.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "beirut-port-explosion-2020",
@@ -74,7 +80,8 @@
     "tier": 1,
     "contested": "evolving",
     "note": "217 confirmed killed; over 7,000 injured; 300,000 displaced from their homes; 77,000 buildings damaged or destroyed. Some sources cite 220+ as late-stage deaths included. The Lebanese lira collapse and COVID-19 worsened recovery. Investigation obstructed.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "beirut-port-explosion-displaced",
@@ -85,7 +92,8 @@
     "tier": 1,
     "contested": "no",
     "note": "300,000 people left homeless; damage to homes, businesses, hospitals within 10-km radius. Blast equivalent to 1.1 kilotons of TNT. Capital city's commercial and cultural centre devastated.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "pager-walkie-talkie-attacks-2024",
@@ -96,7 +104,8 @@
     "tier": 2,
     "contested": "partial",
     "note": "At least 39 killed; over 3,000 wounded including fighters, family members, and bystanders. Many blinded or lost hands. Iran's ambassador to Lebanon also injured. Hezbollah's internal communications infrastructure destroyed.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "conflict-2024-lebanese-killed",
@@ -107,7 +116,8 @@
     "tier": 1,
     "contested": "partial",
     "note": "Lebanese Ministry of Public Health figures through ceasefire. Hezbollah does not publish fighter casualties separately; many counted in official civilian figures. One million Lebanese displaced at peak (Oct 2024). Israel reported 44 soldiers killed.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "conflict-2024-displaced",
@@ -118,7 +128,8 @@
     "tier": 1,
     "contested": "no",
     "note": "Approximately 1.2 million Lebanese internally displaced at peak (October 2024); majority in South Lebanon, Bekaa Valley, and southern Beirut suburbs. Most returned after Nov 27 ceasefire but faced destroyed homes and contaminated water.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "palestinian-refugees-current",
@@ -129,7 +140,8 @@
     "tier": 1,
     "contested": "partial",
     "note": "202,000 registered Palestinian refugees in Lebanon (UNRWA 2023); actual population estimated higher at ~400,000–500,000 including unregistered. 12 refugee camps in Lebanon. Refugees barred from 36 professions; no right to own property. Worst poverty rates among all Palestinian refugee populations globally.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "syrian-refugees-impact",
@@ -140,18 +152,20 @@
     "tier": 1,
     "contested": "partial",
     "note": "Approximately 1.5 million Syrian refugees — the highest per-capita refugee burden in the world at ~25% of Lebanon's population. Significant numbers returning to Syria following Assad's fall (Dec 2024). Strain on public services, schools, water, health estimated at $7.5B by World Bank.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "conflict-2026-lebanese-killed",
     "category": "2026 Lebanon-Israel War (Mar 2 – present)",
-    "killed": "4,371+",
-    "injured": "~12,301+",
-    "source": "Lebanese Ministry of Public Health (Aug 16, 2026 cumulative) + confirmed strikes Sep 4–9, 2026",
-    "tier": 1,
+    "killed": "4,393",
+    "injured": "12,441",
+    "source": "Lebanese authorities (Anadolu, Dec 24, 2026)",
+    "tier": 2,
     "contested": "partial",
     "note": "Lebanese Health Ministry cumulative toll of 4,346 (Aug 16, 2026) plus at least 29 additional confirmed dead from the Sep 4–17 escalation around Nabatieh: 3 killed Sep 4 (Kfar Reman), 5 killed Sep 5 (Ali al-Taher ridge widened strikes), 4 killed Sep 6 (Arab Salim/Nabatieh al-Fawqa dawn strikes), 12 killed Sep 7 (Kfar Reman residential building + Nabatieh drone strike on a medic), 1 killed Sep 9 (Zebdine-Harouf road). The 3-day Sep 5–7 span alone killed 27 and wounded 69 in the Nabatieh region per Lebanese and UN reporting. Israel demolished the Ali al-Taher tunnel network Sep 10; nightly strikes, detonations and house demolitions continued in al-Mansouri, Kfartebnit and other southern towns through Sep 17 without further reported deaths. Over 1.2 million displaced (20%+ of population). World Bank estimates $14B in total war damage.",
-    "lastUpdated": "2026-09-17"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://aa.com.tr/en/middle-east/israel-launches-airstrikes-shells-southern-lebanon-despite-withdrawal-deal/4169952"
   },
   {
     "id": "operation-litani-1978",
@@ -162,7 +176,8 @@
     "tier": 2,
     "contested": "partial",
     "note": "IDF first invasion killed an estimated 1,100–2,000 Lebanese and Palestinian civilians and fighters; 250,000 displaced from South Lebanon. UNIFIL established but unable to prevent South Lebanon Army control of buffer zone.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "ww1-famine-lebanon",
@@ -173,6 +188,7 @@
     "tier": 3,
     "contested": "partial",
     "note": "Ottoman and Allied blockades combined with locust plague killed approximately one-third of Mount Lebanon's population (est. 200,000 dead). The famine remains Lebanon's greatest demographic catastrophe and fuelled post-war nationalism and desire for French protection.",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   }
 ]

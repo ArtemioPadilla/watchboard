@@ -9,11 +9,13 @@ import { newsletterPath } from '../../lib/newsletter';
 import { economyRows, editionDatesOf } from '../../lib/edition-page';
 import { EDITION_DATES_SHOWN } from '../../lib/upcoming';
 import { glossarist } from '../../lib/glossary';
+import EditionStale from './EditionStale.astro';
 import DateList from './DateList.astro';
 import FollowButton from './FollowButton.astro';
 import GlossedText from './GlossedText.astro';
 import GlossNotes from './GlossNotes.astro';
 import NewsletterSignup from './NewsletterSignup.astro';
+import EditionPeople from './EditionPeople.astro';
 import FollowedTopics from './FollowedTopics.astro';
 import PublishedAt from './PublishedAt.astro';
 import VideoPlayer from './VideoPlayer.astro';
@@ -61,30 +63,27 @@ const label = {
   latest: es ? 'Ir a la edición más reciente' : 'Go to the latest edition',
 };
 ---
-<main id="main-content" class="ed">
+<main id="main-content" class="ed" data-latest={latest ? '' : undefined}>
   <div hidden data-view="edition_opened" data-edition-date={v.date}></div>
   <header class="ed-head">
     <p class="ed-kicker">{latest ? label.today : label.edition}</p>
     <h1>{v.heading}{!latest && <span class="ed-year"> {es ? 'de ' : ''}{v.year}</span>}</h1>
     <p class="ed-lede">{v.lede} <a href={how}>{label.how}</a></p>
     {latest && (
-      <p class="ed-stale" hidden data-edition-stale={v.date} data-publish="11:43">
-        {es ? <>Esta es la edición más reciente. La de hoy sale alrededor de las <time data-edition-time>6:10 a. m. en Ciudad de México</time>.</>
-          : <>This is the latest edition. Today's is out around <time data-edition-time>12:10 UTC</time>.</>}
-      </p>
+      <EditionStale date={v.date} locale={locale} class="ed-stale" />
     )}
     {!latest && v.newer && <p class="ed-newer"><a href={v.latestHref}>{label.latest}</a></p>}
   </header>
 
   <ol class="ed-stories">
     {v.stories.map((s, i) => (
-      <li class:list={['ed-story', s.image && 'has-image']} id={`story-${s.n}`} data-testid="edition-story">
+      <li class:list={['ed-story', s.image && 'has-image']} data-testid="edition-story">
         <p class="ed-topic">
           <span class="ed-n" aria-hidden="true">{s.n}</span>
           <a href={s.tracker.href}>{s.tracker.icon && <span aria-hidden="true">{s.tracker.icon} </span>}{s.tracker.name}</a>
           <FollowButton slug={s.tracker.slug} name={s.tracker.name} locale={locale} from="edition" />
         </p>
-        <h2 lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
+        <h2 id={`story-${s.n}`} lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
         {s.image && (
           <figure class="ed-image">
             <img src={s.image.src} alt="" width="960" height="540" loading={s.n === 1 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />
@@ -130,6 +129,7 @@ const label = {
       <p><a href={`${basePath}${es ? 'es/temas' : 'topics'}/#g-economy`}>{label.economyAll}</a></p>
     </section>
   )}
+  <EditionPeople date={v.date} locale={locale} latest={latest} />
 
   {latest && <FollowedTopics locale={locale} />}
 
@@ -153,6 +153,7 @@ const label = {
     </p>
     <nav class="ed-nav" aria-label={es ? 'Otras ediciones' : 'Other editions'}>
       {v.previous && <a href={v.previous.href} rel="prev">{v.previous.label}</a>}
+      {v.newer && <a href={v.newer.href} rel="next">{v.newer.label}</a>}
       <a href={v.archiveHref}>{label.archive}</a>
     </nav>
     {latest && <NewsletterSignup locale={locale} compact />}
@@ -186,7 +187,7 @@ const label = {
   .ed-lede { margin: 14px 0 0; font-size: 1.05rem; line-height: 1.55; color: var(--text-secondary); }
   .ed-lede a { white-space: nowrap; }
   .ed-lede a, .ed-newer a, .ed-end p a { color: var(--accent-blue); text-underline-offset: 3px; }
-  .ed-stale {
+  .ed-head :global(.ed-stale) {
     margin: 18px 0 0;
     padding: 10px 14px;
     border: 1px solid var(--border-light, var(--border));

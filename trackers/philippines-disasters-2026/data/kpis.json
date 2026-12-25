@@ -1,7 +1,7 @@
 [
   {
     "id": "cascade-total-deaths",
-    "label": "Cumulative Deaths Across Cascade (Earthquake + Bavi + Aug Storms)",
+    "label": "Deaths (Earthquake, Typhoon Bavi, August Storms)",
     "value": "173+",
     "color": "red",
     "source": "PHIVOLCS / NDRRMC / OCD aggregate, Sept 10, 2026",
@@ -25,7 +25,8 @@
     "contested": false,
     "delta": "57km depth (USGS); 33km (PHIVOLCS)",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "lastUpdated": "2026-08-20T12:00:00Z",
+    "static": true
   },
   {
     "id": "aftershock-count",
@@ -48,7 +49,8 @@
     "contestNote": "OCHA's regional tally (121,307 as of early July) trails the cumulative NDRRMC figure that includes later-confirmed damage from continued aftershocks (up to 113,300+ homes in Mindanao alone by August)",
     "delta": "19,243 totally destroyed",
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "lastUpdated": "2026-08-20T12:00:00Z",
+    "static": true
   },
   {
     "id": "people-affected-aug-storms",
@@ -64,7 +66,8 @@
       "period": "since Sept 10"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-13T18:05:12Z"
+    "lastUpdated": "2026-09-13T18:05:12Z",
+    "static": true
   },
   {
     "id": "eq-economic-loss",
@@ -76,7 +79,8 @@
     "delta": "₱70B marine damage, provisional (environment office); ₱1.36B infrastructure (NDRRMC)",
     "trend": "up",
     "lastUpdated": "2026-08-20T12:00:00Z",
-    "contestNote": "The two figures have different authors. The ₱70 billion in marine resources is an initial assessment in five coastal villages, given by Cirilo Lagnason Jr. of the environment department (DENR); the disaster council NDRRMC counted ₱1.36 billion, infrastructure only."
+    "contestNote": "The two figures have different authors. The ₱70 billion in marine resources is an initial assessment in five coastal villages, given by Cirilo Lagnason Jr. of the environment department (DENR); the disaster council NDRRMC counted ₱1.36 billion, infrastructure only.",
+    "static": true
   },
   {
     "id": "gdp-growth-q2-2026",
@@ -91,20 +95,9 @@
       "direction": "up",
       "period": "since preliminary Aug 7 estimate"
     },
-    "trend": "down",
+    "trend": "up",
     "lastUpdated": "2026-12-23",
     "sourceUrl": "https://www.gmanetwork.com/news/money/economy/1008794/ph-economic-growth-slows-to-2-1-in-q3-2026/story/"
-  },
-  {
-    "id": "energy-emergency-status",
-    "label": "National Energy Emergency Status",
-    "value": "Active — EO 110",
-    "color": "amber",
-    "source": "Office of the President, Executive Order 110",
-    "contested": false,
-    "delta": "In effect since March 24, 2026. Instead of a spot-market suspension, ERC ordered (Sept 10) a regional WESM price cap — computed separately per region rather than system-wide — cutting simulated August spot prices 54% in Visayas (₱18.59→₱8.47/kWh) and 56% in Mindanao (₱19.56→₱8.69/kWh); IEMOP is recalculating August bills, due to utilities by Sept 20, and PEMC opened a 60-day probe into generator bidding behavior. The Visayas grid slipped back to yellow alert (4-8pm) Sept 21 and was hit with a further 1-hour red alert (5-6pm) on Sept 22 after the 56.6MW Palinpinon-2 geothermal plant tripped, on top of continued Therma Visayas Unit 1, PEDC Unit 3 and Kepco SPC Unit 2 outages (2,487MW available vs 2,550MW peak demand). The Mindanao grid, by contrast, returned to normal operating status Sept 23 as GNPower Kauswagan and Therma South units resynchronized (2,984MW available vs 2,656MW peak demand). Fuel prices rose a third time this month effective Sept 22 (diesel +₱8.82/L, gasoline +₱4.88/L, kerosene +₱6.47/L; national average ~₱102.78/L diesel, ~₱90.35/L gasoline as of Sept 23), driven by drone-attack damage to Saudi Arabia's East-West Pipeline and the wider Middle East conflict; 3-week cumulative increase now ₱18.31/L diesel, ₱15.25/L gasoline. Separately, a tropical depression (~1,810km east of SE Luzon) is forecast to enter PAR Sept 24 as tropical storm 'Queenie', the 17th cyclone of 2026, threatening to further enhance the habagat over disaster-hit areas.",
-    "trend": "down",
-    "lastUpdated": "2026-09-23T19:02:20Z"
   },
   {
     "id": "gdp-growth-q3-2026",

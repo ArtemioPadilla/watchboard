@@ -1,5 +1,7 @@
 # 3D Orion Spacecraft Model — Implementation Plan
 
+> **Status (2026-12-24):** done, except Task 5 (solar arrays that follow the Sun). Not doing Task 5: the model has no named panel nodes to turn. Its steps are kept as a plain list.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the 2D SVG billboard Orion spacecraft on the Artemis globe with a 3D glTF model that aligns to the trajectory vector, adjusts attitude per mission phase, and scales adaptively with camera distance.
@@ -31,17 +33,17 @@
 
 This task must be done manually — it requires downloading from Sketchfab and running CLI tools.
 
-- [ ] **Step 1: Download the model from Sketchfab**
+- [x] **Step 1: Download the model from Sketchfab**
 
 Go to https://sketchfab.com/3d-models/orion-spacecraft-d3cfbb9bdf674a6e95288898345541e7 and download the glTF format. Extract the archive — you'll get a `.gltf` file plus texture images and a `.bin` buffer.
 
-- [ ] **Step 2: Install gltf-transform CLI**
+- [x] **Step 2: Install gltf-transform CLI**
 
 ```bash
 npm install -g @gltf-transform/cli
 ```
 
-- [ ] **Step 3: Optimize and convert to .glb**
+- [x] **Step 3: Optimize and convert to .glb**
 
 ```bash
 mkdir -p public/models
@@ -52,7 +54,7 @@ gltf-transform optimize scene.gltf public/models/orion-spacecraft.glb \
 
 This merges all files into a single `.glb`, applies Draco mesh compression, and caps textures at 1024px. Target: <3 MB.
 
-- [ ] **Step 4: Inspect the model node hierarchy**
+- [x] **Step 4: Inspect the model node hierarchy**
 
 ```bash
 gltf-transform inspect public/models/orion-spacecraft.glb
@@ -60,7 +62,7 @@ gltf-transform inspect public/models/orion-spacecraft.glb
 
 Look at the output for separate nodes named like `solar_panel`, `panel_left`, `panel_right`, or similar. Note whether solar arrays are separate from the main body mesh. Record this finding — it determines whether Task 5 (stretch goal) is feasible.
 
-- [ ] **Step 5: Verify the file is served correctly**
+- [x] **Step 5: Verify the file is served correctly**
 
 ```bash
 npm run dev
@@ -69,7 +71,7 @@ npm run dev
 # Expected: 200, model/gltf-binary (or application/octet-stream)
 ```
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add public/models/orion-spacecraft.glb
@@ -83,7 +85,7 @@ git commit -m "feat(artemis): add optimized Orion 3D model (.glb)"
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/spacecraft-orientation.ts`
 
-- [ ] **Step 1: Create the orientation module**
+- [x] **Step 1: Create the orientation module**
 
 Create `src/components/islands/CesiumGlobe/spacecraft-orientation.ts`:
 
@@ -213,7 +215,7 @@ function findCurrentPhase(currentJd: JulianDate, phases: MissionPhase[]): Missio
 }
 ```
 
-- [ ] **Step 2: Verify the module compiles**
+- [x] **Step 2: Verify the module compiles**
 
 ```bash
 npx tsc --noEmit src/components/islands/CesiumGlobe/spacecraft-orientation.ts
@@ -221,7 +223,7 @@ npx tsc --noEmit src/components/islands/CesiumGlobe/spacecraft-orientation.ts
 
 Expected: no errors. If CesiumJS types complain about `Matrix3.setColumn` signature, check the exact API — Cesium 1.139 uses `Matrix3.setColumn(matrix, index, cartesian, result)`.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/spacecraft-orientation.ts
@@ -235,7 +237,7 @@ git commit -m "feat(artemis): add spacecraft orientation module (velocity + phas
 **Files:**
 - Create: `src/components/islands/CesiumGlobe/spacecraft-scale.ts`
 
-- [ ] **Step 1: Create the scale module**
+- [x] **Step 1: Create the scale module**
 
 Create `src/components/islands/CesiumGlobe/spacecraft-scale.ts`:
 
@@ -302,7 +304,7 @@ export function computeAdaptiveScale(
 }
 ```
 
-- [ ] **Step 2: Verify the module compiles**
+- [x] **Step 2: Verify the module compiles**
 
 ```bash
 npx tsc --noEmit src/components/islands/CesiumGlobe/spacecraft-scale.ts
@@ -310,7 +312,7 @@ npx tsc --noEmit src/components/islands/CesiumGlobe/spacecraft-scale.ts
 
 Expected: no errors.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/spacecraft-scale.ts
@@ -326,7 +328,7 @@ git commit -m "feat(artemis): add distance-adaptive scale module for 3D spacecra
 
 This is the core integration task. We replace the `billboard` entity with a `model` entity, wiring in orientation and scale from the new modules.
 
-- [ ] **Step 1: Update imports in useLunarMission.ts**
+- [x] **Step 1: Update imports in useLunarMission.ts**
 
 In `src/components/islands/CesiumGlobe/useLunarMission.ts`, replace the import block (lines 1–20):
 
@@ -357,7 +359,7 @@ import { computeSpacecraftOrientation } from './spacecraft-orientation';
 import { computeAdaptiveScale, MIN_PIXEL_SIZE } from './spacecraft-scale';
 ```
 
-- [ ] **Step 2: Replace the spacecraft entity creation**
+- [x] **Step 2: Replace the spacecraft entity creation**
 
 In the same file, replace the spacecraft entity block (lines 92–124, the `// Spacecraft entity` section) with:
 
@@ -450,7 +452,7 @@ In the same file, replace the spacecraft entity block (lines 92–124, the `// S
       spacecraftEntityRef.current = spacecraftEntity;
 ```
 
-- [ ] **Step 3: Verify the full project compiles**
+- [x] **Step 3: Verify the full project compiles**
 
 ```bash
 npm run build
@@ -458,7 +460,7 @@ npm run build
 
 Expected: clean build with no TypeScript errors. The `createSpacecraftIcon` import is retained for the fallback path.
 
-- [ ] **Step 4: Manual smoke test**
+- [x] **Step 4: Manual smoke test**
 
 ```bash
 npm run dev
@@ -471,7 +473,7 @@ Open the Artemis-2 globe at `http://localhost:4321/artemis-2/globe/`. Verify:
 4. The "ORION" label still appears above the model
 5. The trajectory polyline is still visible
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/useLunarMission.ts
@@ -496,7 +498,7 @@ git commit -m "feat(artemis): replace 2D billboard with 3D Orion model on globe"
 
 **Gate:** Only feasible if the glTF model has clearly named, separate solar panel nodes.
 
-- [ ] **Step 1: Add Sun position helper to mission-helpers.ts**
+- **Step 1: Add Sun position helper to mission-helpers.ts**
 
 Add this function after the existing `getMoonPosition()` in `src/components/islands/CesiumGlobe/mission-helpers.ts`:
 
@@ -517,7 +519,7 @@ export function getSunPosition(julianDate: JulianDate): Cartesian3 {
 }
 ```
 
-- [ ] **Step 2: Add node transformation for solar panels in useLunarMission.ts**
+- **Step 2: Add node transformation for solar panels in useLunarMission.ts**
 
 After the spacecraft entity is created (inside the `try` block), add:
 
@@ -566,7 +568,7 @@ Inside the existing `tick()` function in `useLunarMission.ts`, after `telemetryR
           }
 ```
 
-- [ ] **Step 3: Import getSunPosition**
+- **Step 3: Import getSunPosition**
 
 Add to the imports in `useLunarMission.ts`:
 
@@ -579,7 +581,7 @@ import {
 } from './mission-helpers';
 ```
 
-- [ ] **Step 4: Test and tune**
+- **Step 4: Test and tune**
 
 ```bash
 npm run dev
@@ -589,7 +591,7 @@ Open the Artemis-2 globe. Advance sim time and observe whether the solar panels 
 
 If the model doesn't have separate panel nodes, the `nodeTransformations` property will be empty and this code is a no-op. Remove the dead code and skip the rest of this task.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/components/islands/CesiumGlobe/mission-helpers.ts src/components/islands/CesiumGlobe/useLunarMission.ts
@@ -604,7 +606,7 @@ git commit -m "feat(artemis): add solar array sun-tracking for Orion model"
 - Modify: `src/components/islands/CesiumGlobe/spacecraft-orientation.ts` (tune if needed)
 - Modify: `src/components/islands/CesiumGlobe/spacecraft-scale.ts` (tune breakpoints)
 
-- [ ] **Step 1: Tune model forward axis**
+- [x] **Step 1: Tune model forward axis**
 
 CesiumJS glTF models default to +X forward. If the downloaded Sketchfab model faces a different axis (common: +Z or -Y forward), add a static rotation offset in `spacecraft-orientation.ts`:
 
@@ -619,7 +621,7 @@ return corrected;
 
 The exact correction depends on the model's native forward axis. Test by observing the spacecraft on a known straight segment of the trajectory (outbound coast). The nose should point toward the Moon. Adjust the correction angle until it looks right.
 
-- [ ] **Step 2: Tune scale breakpoints**
+- [x] **Step 2: Tune scale breakpoints**
 
 Open the globe and test at different zoom levels:
 1. Full Earth-Moon trajectory view — model should be prominent but not huge
@@ -628,7 +630,7 @@ Open the globe and test at different zoom levels:
 
 Adjust the values in `SCALE_BREAKPOINTS` in `spacecraft-scale.ts` until the scaling feels natural. The log interpolation should make transitions smooth.
 
-- [ ] **Step 3: Verify no regressions on other trackers**
+- [x] **Step 3: Verify no regressions on other trackers**
 
 ```bash
 npm run build
@@ -636,7 +638,7 @@ npm run build
 
 The model changes are isolated to `useLunarMission.ts` which only runs when `missionTrajectory` is provided (Artemis tracker only). Other tracker globes should be unaffected. Verify the build succeeds cleanly.
 
-- [ ] **Step 4: Final commit**
+- [x] **Step 4: Final commit**
 
 ```bash
 git add -A src/components/islands/CesiumGlobe/

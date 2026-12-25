@@ -2,7 +2,7 @@
   {
     "id": "total-conflict-fatalities-2024",
     "label": "Sahel Fatalities (2024)",
-    "value": "~12,000+",
+    "value": "12,000+",
     "color": "red",
     "source": "ACLED / IEP Global Terrorism Index 2025",
     "contested": true,
@@ -150,7 +150,8 @@
     "delta": "$620M shortfall",
     "deltaNote": "WFP suspending food assistance to 2M people in Burkina Faso, Mali, Niger, Nigeria, and Chad in April 2026 due to a $620M funding gap. FAO projects 52.8M at acute food insecurity risk in the Jun–Aug 2026 lean season.",
     "lastUpdated": "2026-04-19T12:00:00Z",
-    "sourceUrl": "https://www.wfp.org/news/millions-central-sahel-and-nigeria-risk-food-cuts-world-food-programme-faces-severe-funding"
+    "sourceUrl": "https://www.wfp.org/news/millions-central-sahel-and-nigeria-risk-food-cuts-world-food-programme-faces-severe-funding",
+    "static": true
   },
   {
     "id": "aes-unified-force-strength-apr2026",
@@ -164,12 +165,13 @@
     "delta": "+200%",
     "deltaNote": "From 5,000 at December 2025 inauguration to 15,000 authorized in April 2026 CCEMC meeting. CCEMC declared force 'ready for large-scale operations.' Analyst consensus cautions that G5 Sahel similarly announced ambitious numbers before collapsing.",
     "lastUpdated": "2026-04-21T14:12:00Z",
-    "sourceUrl": "https://www.wavn.org/aes-chiefs-of-staff-meet-in-ouagadougou-to-strengthen-unified-military-force/"
+    "sourceUrl": "https://www.wavn.org/aes-chiefs-of-staff-meet-in-ouagadougou-to-strengthen-unified-military-force/",
+    "static": true
   },
   {
     "id": "traore-rule-extension-2029",
     "label": "Burkina Faso — Junta Rule Extended To",
-    "value": "2029 (declared)",
+    "value": "2029",
     "color": "amber",
     "source": "Democracy Now! / The World PRX — April 5–6, 2026",
     "contested": true,
@@ -189,19 +191,6 @@
     "trend": "up",
     "delta": "State collapse across all northern Mali",
     "deltaNote": "April 25: JNIM-FLA offensive; Defence Minister Camara killed; Kidal falls. April 27: Tessit falls (negotiated surrender), Labbezanga border fort seized by ISGS, Africa Corps withdraws from all Kidal Region. April 28: ISGS seizes urban Ménaka; JNIM announces 'total siege' of Bamako; Goïta breaks 3-day silence, declares 'situation under control.' April 29: France and UK issue evacuation advisories; FLA vows full capture of northern Mali. Mi-35 Africa Corps helicopter shot down in Gao Region (crew killed).",
-    "lastUpdated": "2026-04-29T00:00:00Z"
-  },
-  {
-    "id": "jnim-bamako-siege-apr28-2026",
-    "label": "JNIM Bamako Siege Declared (Apr 28, 2026)",
-    "value": "Total siege announced",
-    "color": "red",
-    "source": "Al Jazeera / Sahel LiveUAMap — April 28, 2026",
-    "contested": true,
-    "contestNote": "JNIM's 'total siege' declaration reflects intent rather than confirmed physical encirclement; Bamako's airport and southern road access still partially open as of April 29.",
-    "trend": "up",
-    "delta": "Escalation from fuel blockade to full siege",
-    "deltaNote": "JNIM spokesman Abu Hudheifah al-Bambari declared a 'total siege' of Bamako on April 28, warning civilians not to stand between militants and the army. Comes atop the March 2026 partial fuel corridor deal (already strained) and the April 25 offensive that killed the Defence Minister. France and UK evacuating nationals as of April 29.",
     "lastUpdated": "2026-04-29T00:00:00Z",
     "static": true
   },
@@ -220,20 +209,6 @@
     "static": true
   },
   {
-    "id": "bamako-blockade-broken-may2-2026",
-    "label": "Bamako Blockade — Status (May 7, 2026)",
-    "value": "Reinstated — prison attack + convoy arson",
-    "color": "red",
-    "source": "Al Jazeera / DNE Africa / Africanews — May 2–7, 2026",
-    "contested": true,
-    "contestNote": "JNIM reinstated supply interdiction tactics on May 6–7: burned food supply trucks heading to Bamako and set up checkpoints around the city, partially reversing the May 2 convoy breakthrough. Prison assault on Kenieroba simultaneously threatens government hold on high-value detainees.",
-    "trend": "down",
-    "delta": "Blockade reinstated",
-    "deltaNote": "After the May 2 convoy of 800+ fuel trucks broke the JNIM siege, JNIM launched a new phase: attacking the Kenieroba prison 60km SW of Bamako (May 6–7), burning food convoys, and establishing new checkpoints. Analysts had warned that JNIM's structural road-junction control was not dismantled by the May 2 convoy. The May 6–7 actions confirm JNIM can reinstate supply pressure at will.",
-    "lastUpdated": "2026-05-07T15:45:22.000Z",
-    "static": true
-  },
-  {
     "id": "mali-soldier-collusion-arrests-may2-2026",
     "label": "Mali — Insider Collusion Arrests (May 2, 2026)",
     "value": "5 soldiers arrested/investigated",
@@ -246,59 +221,6 @@
     "deltaNote": "Mali arrested 5 soldiers (3 active, 1 retired, 1 dismissed/killed) for alleged insider logistics support to JNIM/FLA, including for the assassination of Defence Minister Sadio Camara at his Kati compound on April 25. Confirms JNIM penetrated FAMa's security despite Africa Corps surveillance.",
     "lastUpdated": "2026-05-04T14:32:18.000Z",
     "static": true
-  },
-  {
-    "id": "jnim-coalition-manifesto-may1-2026",
-    "label": "JNIM Coalition Manifesto — Apr 30, 2026",
-    "value": "First broad political manifesto issued",
-    "color": "red",
-    "source": "WION News / JNIM Media — April 30–May 1, 2026",
-    "contested": true,
-    "contestNote": "JNIM frames the manifesto as a call for democratic transition; Western analysts and governments characterize it as information warfare designed to drive FAMa defections and legitimize an al-Qaeda affiliate as a political actor. JNIM simultaneously maintains a 'total siege' of Bamako, targeting civilians.",
-    "trend": "up",
-    "delta": "Unprecedented escalation in messaging",
-    "deltaNote": "First time JNIM issued a broad political manifesto addressing all segments of Malian society — military, political parties, religious leaders, traditional authorities. Represents a shift from purely religious/jihadist framing to a national liberation narrative targeting FAMa troop morale following the demonstrably low fighting will at Kidal, Tessit, and Labbezanga.",
-    "lastUpdated": "2026-05-01T14:28:31.000Z",
-    "static": true
-  },
-  {
-    "id": "goita-defence-minister-may4-2026",
-    "label": "Mali — Goïta Assumes Defence Portfolio (May 4, 2026)",
-    "value": "President + Defence Minister (dual role)",
-    "color": "amber",
-    "source": "Al Jazeera — May 4–5, 2026",
-    "contested": false,
-    "delta": "Power consolidation",
-    "deltaNote": "First time a Malian junta leader has held both Presidential and Defence Minister roles simultaneously. Follows assassination of Defence Minister Sadio Camara (April 25). Mirrors governance fragility patterns in West African military states under sustained security pressure.",
-    "lastUpdated": "2026-05-06T14:15:33.421Z",
-    "static": true
-  },
-  {
-    "id": "un-ohchr-alert-mali-may2026",
-    "label": "UN OHCHR Alert — Mali Post-Offensive (May 5–6, 2026)",
-    "value": "'Gravely Concerning' (Level 2 of 3)",
-    "color": "red",
-    "source": "OHCHR Press Briefing / UN News — May 5, 2026",
-    "contested": true,
-    "contestNote": "Malian junta categorically rejects all OHCHR findings as disinformation. Independent verification impossible due to junta media embargo on post-offensive zones.",
-    "trend": "up",
-    "delta": "Escalating",
-    "deltaNote": "'Gravely concerning' is OHCHR's second-highest alert level before a formal Commission of Inquiry referral — the same language used before the Moura investigation that documented 500+ extrajudicial executions (March 2022). OHCHR called for immediate independent access to northern and central Mali.",
-    "lastUpdated": "2026-05-06T14:15:33.421Z"
-  },
-  {
-    "id": "jnim-kenieroba-prison-assault-may7-2026",
-    "label": "Kenieroba Prison Attack (May 6–7, 2026)",
-    "value": "Assault on 'Africa's Alcatraz' — 72+ high-value detainees at risk",
-    "color": "red",
-    "source": "Al Jazeera — May 6, 2026",
-    "contested": true,
-    "contestNote": "FAMa reports repelling the assault; junta maintains information embargo on post-offensive zones. No independent verification of casualties or prison breach possible.",
-    "trend": "up",
-    "delta": "New front opened SW of Bamako",
-    "deltaNote": "JNIM stormed the Kenieroba Central Prison 60km SW of Bamako on May 6–7, simultaneously burning food supply convoys and reinstating siege checkpoints. Prison holds 2,500 inmates including 72+ high-value JNIM detainees. Attack represents strategic JNIM attempt to free experienced fighters arrested after the April 25 offensive.",
-    "lastUpdated": "2026-05-07T15:45:22.000Z",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/5/6/al-qaeda-linked-fighters-storm-mali-prison-block-food-supplies-to-bamako"
   },
   {
     "id": "niger-aes-operation-may6-2026",
@@ -359,61 +281,6 @@
     "sourceUrl": "https://burkina-faso.news-pravda.com/en/world/2026/05/11/6539.html"
   },
   {
-    "id": "menaka-standoff-may12-2026",
-    "label": "Ménaka Standoff — Day 14 (May 12, 2026)",
-    "value": "ISSP holds urban core; FAMa besieged at former UN base",
-    "color": "red",
-    "source": "Conflict monitors / Pravda Mali / LiveUAMap — May 12, 2026",
-    "contested": true,
-    "contestNote": "FAMa/Africa Corps initially claimed 'restoration of control' after April 28 seizure; independent monitors document continued ISSP presence on Ménaka's southern approaches and ongoing mortar fire on the former MINUSMA base. FAMa airstrikes (May 12) suggest government forces cannot relieve the base by land.",
-    "trend": "down",
-    "delta": "14-day urban standoff",
-    "deltaNote": "Ménaka city has been effectively split since April 28: ISSP holds the urban center and administration building; FAMa/Africa Corps hold the fortified former UN peacekeeping base. FAMa airstrikes on May 12 targeted ISSP motorcycle columns in the region. This is ISSP's longest-sustained urban holding operation in the theater.",
-    "lastUpdated": "2026-05-12T15:00:00.000Z",
-    "static": true
-  },
-  {
-    "id": "mali-diversifying-military-partners-may12-2026",
-    "label": "Mali Military Pivot — Turkey/China/Iran Drone Systems",
-    "value": "In progress (multiple confirmed procurements)",
-    "color": "amber",
-    "source": "The Soufan Center IntelBrief — May 12, 2026",
-    "contested": true,
-    "contestNote": "Soufan Center assessment based on observed procurement signals and diplomatic contacts. Specific systems/quantities are not officially confirmed by Mali or the suppliers.",
-    "trend": "up",
-    "delta": "Post-Africa Corps failure pivot",
-    "deltaNote": "Following the catastrophic Africa Corps failures of April 25–30 (Kidal lost, Mi-35 downed, Defence Minister killed), Mali is diversifying military partnerships toward Turkey (Bayraktar TB2/Akıncı), China (surveillance/communications), and Iran (Shahed-type drones). The pivot does not imply Russia is being replaced — Africa Corps remains — but signals that even the junta acknowledges Russian military support alone is insufficient to address JNIM's scale of operations.",
-    "lastUpdated": "2026-05-12T15:00:00.000Z"
-  },
-  {
-    "id": "jnim-diapaga-assault-may13-2026",
-    "label": "JNIM Captures Diapaga — Est Region, Burkina Faso (May 13, 2026)",
-    "value": "50+ killed; Togo border exposed",
-    "color": "red",
-    "source": "Zagazola Makama / ACLED — May 13, 2026",
-    "contested": true,
-    "contestNote": "50+ is JNIM's reported floor for Diapaga alone; JNIM combined the Djibo (May 11) and Diapaga attacks in a single 200+ claim which cannot be independently disaggregated. FAB has not issued official casualty figures. Independent access to the Est Region is restricted under current insecurity conditions.",
-    "trend": "up",
-    "delta": "New front at Togo border",
-    "deltaNote": "Diapaga was the last major FAB buffer outpost between Burkina Faso's interior and the Togolese border, ~25 km away. Its fall threatens the Lomé–Fada N'Gourma–Ouagadougou commercial corridor and places Togolese border towns (Tambi, Mango, Dapaong) at direct risk. JNIM released prison inmates, potentially freeing previously captured fighters. Coming 48 hours after Djibo (May 11), this demonstrates JNIM's capacity for simultaneous multi-provincial strikes separated by 500+ km.",
-    "lastUpdated": "2026-05-13T15:15:00.000Z",
-    "static": true
-  },
-  {
-    "id": "jnim-manantali-grid-attack-may12-2026",
-    "label": "Bamako Power Grid — JNIM Manantali Sabotage (May 12, 2026)",
-    "value": "Transmission line attacked; hospital/water risk",
-    "color": "red",
-    "source": "Pravda Mali — May 12, 2026",
-    "contested": true,
-    "contestNote": "Attack reported by pro-AES regional media; Mali junta has not issued a formal statement on the extent of grid damage. Scale of transmission line sabotage and restoration timeline unconfirmed.",
-    "trend": "down",
-    "delta": "Infrastructure siege escalation",
-    "deltaNote": "JNIM sabotage of the Manantali hydroelectric transmission line escalates the Bamako siege from supply/road interdiction to direct critical infrastructure attack — threatening hospitals, water treatment, banking, and telecom. Pattern: prison assault (May 6–7) + convoy arson + power grid sabotage (May 12) = systematic degradation of the capital's essential services capacity.",
-    "lastUpdated": "2026-05-13T15:15:00.000Z",
-    "static": true
-  },
-  {
     "id": "diafarabe-fulani-massacre-may2026",
     "label": "Diafarabé Massacre — Mali (May 12–15, 2026)",
     "value": "22 Fulani men executed in mass graves",
@@ -424,7 +291,8 @@
     "trend": "up",
     "delta": "New extrajudicial killings pattern",
     "deltaNote": "At least 30 Fulani men arrested at Diafarabé cattle market (May 12); 22 bodies found May 15 in two mass graves on south bank of Niger River; victims aged 32–67, throats slit. Matches documented pattern of Fulani collective targeting by FAMa and Dozo militia (Moura 2022: 500+ killed; Ogossagou 2019: ~160 killed). Amnesty International and FIDH called for urgent investigation May 15.",
-    "lastUpdated": "2026-05-15T14:35:22.000Z"
+    "lastUpdated": "2026-05-15T14:35:22.000Z",
+    "static": true
   },
   {
     "id": "isgs-tillaberi-ambush-may14-2026",
@@ -441,50 +309,9 @@
     "static": true
   },
   {
-    "id": "bamako-blockade-may15-2026",
-    "label": "Bamako Blockade — Status (May 19 / Day 21)",
-    "value": "Contested: '3 of 6 roads cut' (Amnesty) vs. 'virtual siege closed' (pro-govt)",
-    "color": "red",
-    "source": "Amnesty International (May 15) / IRC (May 17–18) / Pravda UK 'Virtual Siege' (May 18) / WFP",
-    "contested": true,
-    "contestNote": "Competing narratives on Day 21: Amnesty (May 15) confirmed 3 of 6 corridors disrupted with doubled food prices; IRC activated emergency response May 17–18. Pro-government Pravda UK (May 18) published 'The Virtual Siege of Bamako,' arguing blockade is 'officially closed' and commercial flows never fully stopped. JNIM's siege is structural (supply-chain disruption) rather than a complete physical encirclement, enabling both narratives simultaneously.",
-    "trend": "down",
-    "delta": "Siege holds — Day 21 (contested framing)",
-    "deltaNote": "21 days after JNIM's April 28 'total siege' declaration: Amnesty (May 15) documents 3 of 6 corridors disrupted, rice +43%, bread +55–65%; IRC emergency response activated May 17–18; WFP field operations suspended; Manantali grid degraded. Pravda UK (May 18) counter-narrative claims siege is 'virtually closed.' No new major JNIM escalation May 17–19, suggesting consolidation after Djibo (May 11) and Diapaga (May 13) before next major strike. AES joint air campaigns ongoing; EU pledged €151.28M Sahel aid; FAO projects 52.8M at acute food insecurity risk June–August.",
-    "lastUpdated": "2026-05-19T14:10:05.000Z"
-  },
-  {
-    "id": "goita-power-consolidation-military-risk-may19-2026",
-    "label": "Mali Governance Risk — Goïta Power Consolidation (May 2026)",
-    "value": "Analysed as 'dangerous' by The Conversation (May 19)",
-    "color": "amber",
-    "source": "The Conversation / allAfrica — May 19, 2026",
-    "contested": true,
-    "contestNote": "Malian junta frames governance centralization as a necessary security response to the JNIM crisis. Independent analysts (The Conversation, Africa Center) argue it is degrading institutional military capacity at the worst possible moment. The junta's track record of silencing critics prevents domestic counterpoints.",
-    "trend": "down",
-    "delta": "Unprecedented concentration of power",
-    "deltaNote": "May 19 analysis: Goïta simultaneously holds President + Defence Minister + sole political authority (all parties dissolved) + commander-in-chief roles — unprecedented in Mali's post-independence history. Analysts warn personal loyalty substitutes for professional military command culture precisely when counter-insurgency demands institutional military effectiveness. Published day the siege enters Day 21 with JNIM having demonstrated simultaneous multi-country strike capacity.",
-    "lastUpdated": "2026-05-19T14:10:05.000Z"
-  },
-  {
-    "id": "fama-drone-civilian-casualties-may18-2026",
-    "label": "FAMa Drone Strike — Civilian Casualties at Wedding (May 18, 2026)",
-    "value": "10+ civilians killed",
-    "color": "red",
-    "source": "Al Jazeera / AFP — May 18, 2026",
-    "contested": true,
-    "contestNote": "Malian junta has not issued a public statement as of May 19. Facts confirmed by Al Jazeera and AFP wire from multiple local sources; security source told AFP the drone targeted a motorcycle procession that drew military attention. The junta's past pattern is denial or silence on civilian harm incidents.",
-    "trend": "up",
-    "delta": "New civilian harm pattern",
-    "deltaNote": "FAMa drones struck a motorbike procession of villagers gathering for a traditional collective wedding ceremony in Tene locality, San District, Ségou Region on May 18. At least 10 civilians killed including children. The strike follows the Diafarabé mass graves (22 Fulani men, May 12–15) and JNIM's Korikori-Gomossogou massacres (May 8, 30–50+ civilians) as part of an acute civilian harm convergence in central Mali during the 2026 crisis.",
-    "lastUpdated": "2026-05-21T00:00:00.000Z",
-    "static": true,
-    "sourceUrl": "https://www.aljazeera.com/news/2026/5/18/mali-drone-strikes-kill-at-least-10-civilians-at-wedding"
-  },
-  {
     "id": "msf-mali-refugee-atrocities-may2026",
-    "label": "MSF: Mali Refugee Atrocities — Mauritania (May 2026)",
-    "value": "300,000+ Malian refugees; mass atrocities documented",
+    "label": "Malian Refugees in Mauritania (May 2026)",
+    "value": "300,000+",
     "color": "red",
     "source": "MSF / AFP / Africanews — May 19–21, 2026",
     "contested": true,
@@ -492,33 +319,8 @@
     "trend": "up",
     "delta": "Landmark African Court case",
     "deltaNote": "MSF Doueinkara healthcare centre documenting torture, sexual violence, beheadings, and being burned alive among ~300,000 Malian refugees in Mauritania. FIDH/TRIAL International/PALU filed a landmark case before the African Court on Human and Peoples' Rights on April 20, 2026 — the first against a state for contracting private military actors (PMSAs). Case seeks accountability for FAMa and Africa Corps (formerly Wagner) atrocities.",
-    "lastUpdated": "2026-05-22T14:32:14.000Z"
-  },
-  {
-    "id": "bamako-siege-day23-may21-2026",
-    "label": "Bamako Siege — Status (May 22 / Day 24)",
-    "value": "Active — Kidal aerial campaign ongoing; Day 24 of blockade",
-    "color": "red",
-    "source": "Foreign Policy (May 20) / Amnesty International (May 15) / IRC / Pravda Mali (May 21)",
-    "contested": true,
-    "contestNote": "JNIM's siege is structural (supply-chain disruption + road interdiction) rather than a complete physical encirclement. Pro-government narrative (Pravda UK, May 18) argues blockade is 'virtually closed.' Amnesty International and IRC document acute ongoing humanitarian impact (3 of 6 roads cut; food prices +43–65%; power grid degraded).",
-    "trend": "down",
-    "delta": "Day 24 — aerial campaign + MSF atrocity documentation",
-    "deltaNote": "Day 24 (May 22): FAMa/AES aerial campaign on FLA/JNIM-held Kidal continues with Su-type fighters and armed drones per Pravda Mali (May 21); more than 10 airstrikes in recent days. Bamako blockade holds: 3 of 6 corridors disrupted per Amnesty (May 15); IRC emergency response active; WFP suspended; FAO projects 52.8M food insecure June–August. MSF (May 19–21) documents mass atrocities among 300,000+ Malian refugees in Mauritania, adding IHL/legal pressure alongside the FIDH African Court case.",
-    "lastUpdated": "2026-05-22T14:32:14.000Z"
-  },
-  {
-    "id": "goita-5yr-presidential-term-may2026",
-    "label": "Mali — Goïta Presidential Term Granted (May 2026)",
-    "value": "5 years (non-elected); all parties dissolved",
-    "color": "amber",
-    "source": "Al Jazeera / PBS NewsHour / Africa Center — May 2026",
-    "contested": true,
-    "contestNote": "Granted by a government-organized Assises Nationales (National Dialogue) — not a democratic election. Western governments and UN rights bodies rejected the process's legitimacy. Goïta and the junta characterize it as a legitimate expression of Malian sovereignty.",
-    "trend": "down",
-    "delta": "Permanent authoritarian consolidation",
-    "deltaNote": "Mali's national dialogue granted Goïta a non-elected 5-year presidential term in May 2026, simultaneously dissolving all political parties by decree — following the January 2026 ban on party activities. Opposition figures Mountaga Tall (abducted May 3), El Bachir Thiam, and Abba Alhassane were forcibly disappeared in the weeks around the conference. Mali has transitioned from transitional military government to permanent authoritarian state with no electoral accountability mechanism.",
-    "lastUpdated": "2026-05-17T14:05:33.000Z"
+    "lastUpdated": "2026-05-22T14:32:14.000Z",
+    "static": true
   },
   {
     "id": "jnim-goubre-idp-massacre-may22-2026",
@@ -533,31 +335,6 @@
     "deltaNote": "JNIM attacked the Goubré IDP camp (Centre-Nord, Burkina Faso) on May 22, 2026, killing 80 people including 72 civilians (45 men, 23 women, 2 girls, 2 boys). The camp housed ~3,500 displaced persons who had already fled earlier JNIM violence. JNIM claimed responsibility on May 24; UN condemned the attack. Camp subsequently closed, displacing 3,500 survivors again.",
     "lastUpdated": "2026-05-24T00:00:00Z",
     "static": true
-  },
-  {
-    "id": "africa-corps-cluster-bomb-kidal-may2026",
-    "label": "Cluster Bombs Used, Kidal Region (May 2026)",
-    "value": "Munition identified; who dropped it is not confirmed",
-    "color": "red",
-    "source": "Bellingcat, May 26, 2026; UN Treaty Collection",
-    "contested": true,
-    "contestNote": "Bellingcat identified Russian-made ShOAB-0.5 submunitions, carried by the RBK-500 bomb, at Tadjmart, where Mali's armed forces had announced strikes on May 17. It could not confirm which force dropped them. Mali has been a party to the Convention on Cluster Munitions, which bans their use, since 2010; Russia is not a party.",
-    "delta": "New IHL dimension to aerial campaign",
-    "deltaNote": "On May 16-17, 2026, cluster bombs fell on the hamlet of Tadjmart, near Aguelhoc (Kidal Region), and killed a child and injured three women. A second strike was reported near Oubder (Timbuktu Region).",
-    "lastUpdated": "2026-12-24T16:20:00Z"
-  },
-  {
-    "id": "bamako-siege-day27-may25-2026",
-    "label": "Bamako Siege — Status (Jun 2 / Day 35)",
-    "value": "Easing — 3 of 6 corridors disrupted (Day 35)",
-    "color": "red",
-    "source": "The Africa Report / Amnesty International / IRC / WFP / Pravda Mali — June 2, 2026",
-    "contested": true,
-    "contestNote": "JNIM's siege is structural road interdiction rather than complete encirclement. 3 of 6 supply roads cut (Amnesty, May 15). March 2026 fuel-corridor truce formally expired; JNIM retains full capacity to reinstate total blockade with no truce obligation. The Africa Report (June 2) notes siege 'easing' with partial supply resumption in post-Eid window; fear lingers.",
-    "trend": "down",
-    "delta": "Day 35 — post-Eid 'easing'; FAMa claims Labbezanga recapture (single source, unverified)",
-    "deltaNote": "Day 35 (June 2): The Africa Report notes siege 'easing' with supply flows partially resuming in post-Eid window (May 28–June 5). US Embassy alert expired May 31 without renewal. FAMa/Africa Corps claim Labbezanga border fort recapture and 60+ militants killed (Pravda Mali June 1 — single Russian-aligned source, unconfirmed by Tier 1-2). WFP still suspended ($620M gap, 2M affected). IRC: 5.1M Malians need aid. FAO projects 52.8M at IPC Phase 3+ June–August. No ceasefire negotiations confirmed.",
-    "lastUpdated": "2026-06-02T14:23:17.000Z"
   },
   {
     "id": "jnim-mopti-twin-massacres-may8-2026",
@@ -575,36 +352,8 @@
     "sourceUrl": "https://gulfnews.com/amp/story/world/africa/twin-al-qaeda-aligned-attacks-kill-more-than-30-in-mali-1.500532928"
   },
   {
-    "id": "barsalogho-icrc-convoy-attack-may30-2026",
-    "label": "Barsalogho ICRC Convoy Attack — Burkina Faso (May 29–30, 2026)",
-    "value": "13 killed (incl. ICRC nurse, driver); 40 wounded",
-    "color": "red",
-    "source": "Wikipedia: Barsalogho aid convoy attack / Ghana Peace Journal Sahel Diaries — May 2026",
-    "contested": true,
-    "contestNote": "Initial toll was 10 killed; figures rose to 13 killed with 40 wounded and 6 gendarmes missing. Burkinabè junta has not issued official figures. ICRC has not formally confirmed its personnel's deaths pending investigation.",
-    "trend": "up",
-    "delta": "New IHL breach",
-    "deltaNote": "JNIM ambushed an ICRC-affiliated aid convoy returning from Foube refugee camp near Barsalogho, Sanmatenga Province. Among the dead: an ICRC ambulance driver and nurse — personnel protected under the Red Cross emblem. First confirmed ICRC-emblem IHL incident of the 2026 Burkina Faso conflict. Signals JNIM's escalation to targeting international humanitarian operations.",
-    "lastUpdated": "2026-05-31T00:00:00Z"
-  },
-  {
-    "id": "kompienbiga-market-massacre-may31-2026",
-    "label": "Kompienbiga Eid Market Massacre — Burkina Faso (May 31, 2026)",
-    "value": "~30 killed at livestock market",
-    "color": "red",
-    "source": "TRT World / Punch Newspapers — May 31, 2026",
-    "contested": true,
-    "contestNote": "~30 is the floor figure from TRT World and Punch Newspapers; security source attributed attack to 'armed groups with links to al-Qaeda and Daesh.' Traoré junta has not issued official figures. No formal claim of responsibility issued as of May 31.",
-    "trend": "up",
-    "delta": "May 2026 BF massacre count: 5",
-    "deltaNote": "Kompienbiga (~30 killed, May 31) is the fifth major JNIM atrocity in Burkina Faso in May 2026: Bagare VDP post (11, May 1–2), Djibo occupation (100–200, May 11), Diapaga seizure (50+, May 13), Goubré IDP camp (80, May 22), Kompienbiga market (~30, May 31). Kompienga Province is 60 km south of Diapaga — seized by JNIM on May 13. The attack during Eid al-Adha's second day, targeting a livestock market (the seasonal commercial center for the feast), carries deliberate symbolic and economic weight.",
-    "lastUpdated": "2026-05-31T00:00:00Z",
-    "static": true,
-    "sourceUrl": "https://www.trtworld.com/africa/gunmen-kill-at-least-30-in-burkina-faso-attack-36812"
-  },
-  {
     "id": "irc-mali-one-month-5m-aid-jun1-2026",
-    "label": "Malians Needing Humanitarian Aid — IRC One-Month Assessment (Jun 1, 2026)",
+    "label": "Malians Needing Humanitarian Aid (Jun 2026)",
     "value": "5.1M",
     "color": "red",
     "source": "IRC One-Month Assessment / WFP — June 1, 2026",
@@ -628,35 +377,6 @@
     "deltaNote": "Goïta appointed Col.-Maj. Karim Traoré, Col.-Maj. Didier Dembélé, and Col. Issa Bagayoko as theater commanders; Gen. Makan Alassane Diarra confirmed as AES Unified Force head. The reshuffle addresses command failures from April 25–May 13 (Kidal lost, Defence Minister killed, Djibo occupied) but analysts warn loyalty-based appointments substitute for institutional competence at a critical juncture.",
     "lastUpdated": "2026-06-01T14:22:00.000Z",
     "static": true
-  },
-  {
-    "id": "bf-junta-mosque-closure-kindo-may29-2026",
-    "label": "Burkina Faso — Grand Mosque Closure After Imam Kindo Arrest (May 29, 2026)",
-    "value": "1 mosque closed; ~100 protesters detained",
-    "color": "amber",
-    "source": "Africanews / WADR — May 29, 2026",
-    "contested": true,
-    "contestNote": "Traoré junta has not issued a public statement on charges against Imam Kindo. Government frames all security measures as legitimate counter-terrorism and national security actions.",
-    "trend": "down",
-    "delta": "New governance risk",
-    "deltaNote": "Arrest of respected Islamic scholar Imam Mohamed Kindo (May 26) for criticizing a proposed law on religious freedoms, followed by the junta shutting Ouagadougou's Grand Mosque and detaining ~100 protesters on May 29 — during Eid al-Adha. Kindo's whereabouts remain officially undisclosed as of June 5; mosque remains closed; no charges filed. JNIM's recruitment thrives on Muslim communities' sense of marginalization by secular governance.",
-    "lastUpdated": "2026-06-05T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "mali-motorcycle-ban-jun3-2026",
-    "label": "Mali — Nationwide Motorcycle Ban (June 3, 2026)",
-    "value": "125cc+ motorcycles banned outside urban areas",
-    "color": "amber",
-    "source": "Africanews / Washington Post — June 4, 2026",
-    "contested": true,
-    "contestNote": "Malian junta issued the decree June 3; its enforceability across Mali's vast rural territory — much of which is outside government control — is questioned by analysts. The ban also affects civilian livelihoods (farmers, traders, healthcare workers) in areas with no alternate transport.",
-    "trend": "up",
-    "delta": "New counter-logistics measure",
-    "deltaNote": "Mali's junta banned motorcycles with 125cc+ engines from circulating outside major urban centers nationwide on June 3, 2026 — targeting JNIM's primary maneuver platform. JNIM uses motorcycle-borne columns for ambushes, checkpoints, IED placement, and border crossings. Also suspended motorcycle import and distribution. Exemptions: Bamako, regional capitals, and specified urban locales. Major precedent in Sahel counter-insurgency policy, but enforcement is a critical unknown.",
-    "lastUpdated": "2026-06-05T00:00:00Z",
-    "static": true,
-    "sourceUrl": "https://www.africanews.com/2026/06/04/mali-restricts-125cc-motorcycles-amid-jihadist-insurgency/"
   },
   {
     "id": "sahel-lean-season-food-insecurity-jun2026",
@@ -700,33 +420,8 @@
     "sourceUrl": "https://www.ujasusi.com/p/iyad-ag-ghali-jnim-mali-bounty-2026"
   },
   {
-    "id": "africa-corps-lancet-drone-deployment-jun2026",
-    "label": "Africa Corps New Weapons — Lancet Drones, Mali (Jun 2026)",
-    "value": "First Lancet confirmed strike (Jun 2)",
-    "color": "amber",
-    "source": "The Intel Drop / Military Africa — June 2026",
-    "contested": true,
-    "contestNote": "First Lancet video released by pro-Russia sources June 2; independent Tier 1-2 confirmation pending. Insurgents simultaneously conducting drone strikes in Gao/Ménaka/Ansongo corridor per Military Africa analysis, suggesting contested airspace rather than one-sided technological superiority.",
-    "trend": "up",
-    "delta": "FPV kamikaze drones also deployed",
-    "deltaNote": "Africa Corps deployed Lancet loitering munitions (first confirmed strike June 2, Nazarak, Tombouctou Region) and FPV kamikaze drones in Mali. However, JNIM and IS-Sahel insurgents are simultaneously conducting their own drone attacks on Africa Corps/FAMa positions in the Gao-Ménaka-Ansongo corridor — the sky is contested on both sides.",
-    "lastUpdated": "2026-06-07T00:00:00Z"
-  },
-  {
-    "id": "bamako-siege-day104-aug2026",
-    "label": "Bamako Siege — Status (Aug 10 / Day 104)",
-    "value": "Tightening, not thawing",
-    "color": "red",
-    "source": "The Ops Con Intelligence / Africa Defense Forum — Jul 19, 2026",
-    "contested": false,
-    "trend": "up",
-    "delta": "300+ tankers destroyed since inception; 1,000+ escorted convoys since Oct 2025",
-    "deltaNote": "Assessed Jul 19, 2026 as 'a slow tightening, not a thaw' over the prior ten months — the blockade functions as an economic/fuel siege via convoy interdiction rather than close urban combat. JNIM extended its reach further south during this window with the Aug 9 San barracks assault in Ségou Region, on the approach corridor toward Bamako.",
-    "lastUpdated": "2026-08-10T00:00:00Z"
-  },
-  {
     "id": "burkina-faso-govt-territory-control-jul2026",
-    "label": "Burkina Faso Govt Territory Control — Official Claim (Jun 30, 2026)",
+    "label": "Burkina Faso Government Control, Official Claim (Jun 2026)",
     "value": "74.53%",
     "color": "amber",
     "source": "Burkina Faso Ministry of Defense, via Africanews — Jul 25, 2026",
@@ -751,7 +446,7 @@
   },
   {
     "id": "niger-acled-cumulative-toll-2026",
-    "label": "Niger — Cumulative Terrorism-Related Deaths Since Jul 2023 Coup",
+    "label": "Niger: Killed by Armed Groups Since the 2023 Coup",
     "value": "5,828",
     "color": "red",
     "source": "ACLED, via security-analyst reporting — Aug 2026",
@@ -759,7 +454,8 @@
     "trend": "up",
     "delta": "2,000+ security force deaths",
     "deltaNote": "Includes the Jul 17, 2026 Tillabéri ambush (16 official/47 unofficial killed) and the Jul 31, 2026 coordinated ISSP attacks on Dankassari and N'Guigmi bases (~38 killed).",
-    "lastUpdated": "2026-08-10T00:00:00Z"
+    "lastUpdated": "2026-08-10T00:00:00Z",
+    "static": true
   },
   {
     "id": "jnim-san-barracks-attack-aug2026",
@@ -774,41 +470,6 @@
     "static": true
   },
   {
-    "id": "bf-junta-power-struggle-jul2026",
-    "label": "Burkina Faso — Junta Power Struggle (Since Late May 2026)",
-    "value": "#2 and #3 officials absent from public view",
-    "color": "amber",
-    "source": "Africanews / Vanguard Nigeria / Al Jazeera — Jul 22, 2026",
-    "contested": true,
-    "contestNote": "Intelligence chief Oumarou Yabré and spokesman Farouk Azaria Sorgho have not been seen publicly since late May 2026; security sources allege associates were arrested/abducted. Traoré publicly warned rivals Jul 16: 'There can't be two captains on one ship.' Corroborated by only 2-3 outlets; no Reuters/AFP/BBC confirmation found as of Aug 10.",
-    "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00Z",
-    "sourceUrl": "https://www.africanews.com/2026/07/22/burkina-fasos-military-leader-warns-challengers-amid-rumours-of-a-power-struggle/"
-  },
-  {
-    "id": "aes-unified-force-legal-framework-jul2026",
-    "label": "AES Unified Force — Legal Framework Completed (Jul 13, 2026)",
-    "value": "Status-of-Forces agreement approved",
-    "color": "blue",
-    "source": "Burkina Faso Ministry of War, via African Initiative / Pravda Niger — Jul 13, 2026",
-    "contested": true,
-    "contestNote": "Sourced only to Russian-state-linked outlets; no independent Tier 1-2 corroboration. Completes the Unified Force's legal scaffolding roughly one month after Russian FM Lavrov's Jul 9 Niamey ministerial pledging continued Africa Corps support — but JNIM/ISSP violence intensified sharply across all three AES states within the same window.",
-    "trend": "stable",
-    "lastUpdated": "2026-08-10T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "mali-shahed136-drone-deployment-jul2026",
-    "label": "Africa Corps New Weapons — Shahed-136-Type Drones, Mali (Jul 2026)",
-    "value": "First confirmed strikes: Jul 12 (Inafarak), Jul 17 (Talahandak)",
-    "color": "amber",
-    "source": "Rio Times Online — Jul 29, 2026",
-    "contested": true,
-    "contestNote": "Single-source (Rio Times); no independent Tier 1-2 confirmation. Marks a further battlefield technology transfer from the Russia-Ukraine war into the Sahel, following the June 2 Lancet debut.",
-    "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00Z"
-  },
-  {
     "id": "sahel-militant-fatalities-annual-aug2026",
     "label": "Sahel Militant Islamist Violence Deaths (12mo to mid-2026)",
     "value": "9,928",
@@ -820,7 +481,7 @@
   },
   {
     "id": "russia-africa-corps-flights-jan25-jul26",
-    "label": "Russian Military/Military-Linked Flights to Sahel Africa Corps Bases",
+    "label": "Russian Military Flights to Sahel Bases (Jan 2025–Jul 2026)",
     "value": "75",
     "color": "amber",
     "source": "C4ADS analysis via Defense News (Aug 13, 2026)",
@@ -841,109 +502,26 @@
   },
   {
     "id": "kevin-rideout-release-aug14-2026",
-    "label": "US Missionary Released After Niger Kidnapping",
-    "value": "Released Aug 14, 2026 (9 months captive)",
+    "label": "Captivity of the US Missionary Freed in Niger",
+    "value": "9 months",
     "color": "green",
     "source": "PBS NewsHour / Al Jazeera / NBC News",
     "contested": false,
-    "lastUpdated": "2026-08-16T00:00:00.000Z"
-  },
-  {
-    "id": "hrw-bombori-africa-corps-massacre-aug2026",
-    "label": "Africa Corps Civilian Massacre — Bombori, Mali (Jul 10, 2026)",
-    "value": "9 killed (incl. 4 children)",
-    "color": "red",
-    "source": "Human Rights Watch — August 20, 2026",
-    "contested": true,
-    "contestNote": "HRW documentation via remote interviews (Jul 19-30); Russian and Malian defense ministries did not respond to HRW inquiries sent Aug 4-5, 2026.",
-    "trend": "up",
-    "deltaNote": "Second HRW-documented Africa Corps civilian-harm incident disclosed in six weeks, after the Jun 15 Kyrnia airstrike (8 killed, reported Jul 31). HRW: junta appears to have given Africa Corps a green light to kill civilians.",
-    "lastUpdated": "2026-08-20T00:00:00.000Z",
+    "lastUpdated": "2026-08-16T00:00:00.000Z",
     "static": true
   },
   {
-    "id": "niger-base101-mutiny-aug29-2026",
-    "label": "Niger — First Internal Army Mutiny Since 2023 Coup",
-    "value": "Contained (Aug 29-30)",
-    "color": "red",
-    "source": "Al Jazeera / France 24 / Bloomberg / TASS via Al Jazeera — Aug 29-31, 2026",
-    "contested": true,
-    "contestNote": "Niger's government calls it a 'contained internal disciplinary incident'; BBC and France 24 describe it as an attempted coup. State media's casualty/arrest figures ('dozens') are unverified by Reuters/AP.",
-    "trend": "up",
-    "delta": "Africa Corps combat role confirmed",
-    "deltaNote": "Soldiers at Niamey's Base 101 mutinied overnight Aug 28-29, opening fire on the airport, presidential palace, and state broadcaster HQ before being put down within ~24 hours. Russia's ambassador confirmed Aug 30 that 200-300 Africa Corps personnel at the base gave direct ground and air support to Gen. Tchiani's loyalist forces — the first known case of Russian troops in Niger fighting to suppress an internal military challenge. Algeria also sent air support.",
-    "lastUpdated": "2026-08-31T00:00:00.000Z"
-  },
-  {
     "id": "niger-mutiny-toll-revised-sep2026",
-    "label": "Niger Base 101 Mutiny — Revised Toll",
-    "value": "27 dead, 100 arrested (institutional estimate)",
+    "label": "Killed in the Niger Base 101 Mutiny (Aug 2026)",
+    "value": "27",
     "color": "amber",
     "source": "Critical Threats Project (AEI) — September 3, 2026",
     "contested": true,
     "contestNote": "State media's original figure was an unverified 'dozens' killed-or-arrested; Niger's government has not issued an official toll. The 27 dead/100 arrested figure is an independent institutional estimate, not officially confirmed by Niamey.",
     "trend": "up",
     "deltaNote": "Critical Threats also assessed the mutiny distracted government forces from active fronts in Ouallam, Téra, and Dosso, allowing JNIM to claim overrunning a Niamey-area checkpoint at Koubia on September 2.",
-    "lastUpdated": "2026-09-03T00:00:00.000Z"
-  },
-  {
-    "id": "niger-france-coup-accusation-sep2026",
-    "label": "Niger–France Relations — Coup Accusation",
-    "value": "Accusation + denial (Sep 5)",
-    "color": "red",
-    "source": "Al Jazeera — September 5-6, 2026",
-    "contested": true,
-    "contestNote": "Niger's junta accuses France of orchestrating the Aug 29 mutiny — alongside Chad, Benin, and Côte d'Ivoire — and threatens international legal action; France's foreign minister called the claim 'pure fantasy.' Neither side has produced public evidence.",
-    "trend": "down",
-    "deltaNote": "Adds to the rupture in Niamey-Paris relations since the 2023 coup: ~1,500 French troops and the ambassador already expelled, RFI/France 24 broadcasts suspended.",
-    "lastUpdated": "2026-09-05T00:00:00.000Z"
-  },
-  {
-    "id": "niger-journalist-disappearance-aug2026",
-    "label": "Niger — Journalist Forcibly Disappeared (Aug 31)",
-    "value": "Moussa Kaka, missing since Aug 31",
-    "color": "red",
-    "source": "Human Rights Watch — September 3, 2026",
-    "contested": false,
-    "trend": "up",
-    "deltaNote": "Radio Télévision Saraounia director and former RFI correspondent went missing amid a wave of arrests following the Base 101 mutiny; HRW and RSF have called for an investigation.",
-    "lastUpdated": "2026-09-03T00:00:00.000Z"
-  },
-  {
-    "id": "niger-nigeria-coup-accusation-denial-sep2026",
-    "label": "Niger–Nigeria Relations — Coup-Backing Denial",
-    "value": "Denied (Sep 3-4)",
-    "color": "amber",
-    "source": "Premium Times / Nairametrics — September 4, 2026",
-    "contested": true,
-    "contestNote": "Nigeria's foreign ministry rejected online claims that Abuja/ECOWAS backed the Aug 29 Base 101 mutiny, calling them 'false and mischievous'; no public evidence has substantiated the claims.",
-    "trend": "down",
-    "deltaNote": "Second foreign-backing accusation tied to the mutiny within a week, after Niger separately accused France, Chad, Benin, and Côte d'Ivoire — underscoring the regional trust deficit between AES juntas and neighbors.",
-    "lastUpdated": "2026-09-07T00:00:00.000Z"
-  },
-  {
-    "id": "niger-military-reshuffle-sep11-2026",
-    "label": "Niger Armed Forces — Command Reshuffle",
-    "value": "Chief of staff Barmou replaced by Kiaou (Sep 11)",
-    "color": "amber",
-    "source": "AP / Al Jazeera — September 12-13, 2026",
-    "contested": false,
-    "trend": "up",
-    "deltaNote": "Most senior personnel change in Niger's armed forces since the August 29 Base 101 mutiny; no official reason given for Barmou's removal, a member of the ruling CNSP since the 2023 coup.",
-    "lastUpdated": "2026-09-14T00:00:00.000Z"
-  },
-  {
-    "id": "jnim-dioura-toll-claim-revised-sep20-2026",
-    "label": "Dioura Attack Toll — JNIM Claim (Sep 20)",
-    "value": "150 killed, 93 captured (JNIM claim, unverified)",
-    "color": "red",
-    "source": "AP — September 19-20, 2026",
-    "contested": true,
-    "contestNote": "JNIM's own propaganda claim via video release; AP could not independently verify, and Mali's army spokesperson declined to comment. Revises upward from the 100+ soldiers killed figure reported earlier in September.",
-    "trend": "up",
-    "delta": "+50 (vs. earlier 100+ figure)",
-    "deltaNote": "First claimed breakdown: 2 colonels, 1 captain, 93 captured",
-    "lastUpdated": "2026-09-20T00:00:00.000Z"
+    "lastUpdated": "2026-09-03T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "niger-nationality-stripped-cumulative-sep2026",

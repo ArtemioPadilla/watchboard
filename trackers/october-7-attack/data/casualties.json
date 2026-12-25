@@ -8,7 +8,8 @@
     "tier": 1,
     "contested": "partial",
     "note": "~859 civilians killed; remaining ~336 of the total 1,195 were IDF/security personnel. Exact split contested as some off-duty soldiers were in civilian clothes.",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "idf-security-personnel-killed-oct7",
@@ -19,18 +20,20 @@
     "tier": 1,
     "contested": "partial",
     "note": "Includes IDF soldiers at overrun bases, police officers, and Border Police. IDF officially named 373 soldiers killed Oct 7; some estimates reach higher.",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "total-israelis-killed-oct7",
     "category": "Total Israelis Killed (Oct 7 — All Categories)",
-    "killed": "1,195",
+    "killed": "~1,200",
     "injured": "~5,400",
-    "source": "Israel Police / Israeli Government (revised figure)",
+    "source": "IDF / Israeli National Security Council",
     "tier": 1,
     "contested": "partial",
-    "note": "Initial Israeli government figure was ~1,400; revised down to ~1,195 in late 2023 after removing duplicate foreign national entries. Hamas disputes this figure as inflated by friendly fire.",
-    "lastUpdated": "2026-03-20"
+    "note": "Hamas disputes this figure as inflated by friendly fire.",
+    "lastUpdated": "2026-03-27T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "foreign-nationals-killed-oct7",
@@ -41,7 +44,8 @@
     "tier": 1,
     "contested": "no",
     "note": "Americans: 33; Thais: 39 (many agricultural workers in kibbutzim); Germans, French, British also killed. ~40 nationalities represented.",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "nova-festival-killed",
@@ -52,7 +56,8 @@
     "tier": 1,
     "contested": "no",
     "note": "Largest single-site massacre. ~40 additional victims taken hostage from the festival. Some victims died in vehicles fleeing on Route 232.",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "hostages-taken-total",
@@ -63,7 +68,8 @@
     "tier": 1,
     "contested": "no",
     "note": "251 hostages total: ~36 soldiers, ~215 civilians. Ages ranged from 9-month-old Kfir Bibas to 85-year-old Yocheved Lifshitz. As of Mar 2026, ~97 remain in Gaza (some deceased).",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "hostages-status-march-2026",
@@ -74,7 +80,8 @@
     "tier": 1,
     "contested": "no",
     "note": "ALL 251 hostages accounted for as of Jan 26, 2026. 168 returned alive: 8 IDF rescues, 5 outside ceasefires, 105 Nov 2023 truce, 30 Jan 2025 ceasefire, 20 final living hostages Oct 13, 2025. 85 bodies repatriated. Last: Master Sgt. Ran Gvili's remains recovered from northern Gaza cemetery Jan 26, 2026.",
-    "lastUpdated": "2026-03-27"
+    "lastUpdated": "2026-03-27",
+    "static": true
   },
   {
     "id": "hamas-fighters-killed-oct7",
@@ -85,18 +92,20 @@
     "tier": 1,
     "contested": "yes",
     "note": "IDF estimate of ~1,500 Hamas/militant fighters killed Oct 7 within Israel. Hamas does not publish its own Oct 7 fighter casualty figures. Bodies of ~1,000 fighters reportedly recovered inside Israel.",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "idf-killed-subsequent-operations",
-    "category": "IDF Soldiers Killed — Operation Swords of Iron (Oct 2023 – Mar 2026)",
-    "killed": "850+",
+    "category": "Israeli Soldiers Killed Since October 7, 2023",
+    "killed": "973",
     "injured": "~5,000+",
-    "source": "IDF / Israeli Ministry of Defense",
+    "source": "IDF names listed by the Jewish Virtual Library (to Oct 27, 2026)",
     "tier": 1,
     "contested": "no",
     "note": "IDF publishes names of all fallen soldiers. ~450 killed in Gaza ground operations (Oct 2023–Mar 2024); additional losses through 2025-26 operations. Includes friendly fire incidents.",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://jewishvirtuallibrary.org/politics-wing/peace-process/conflict-and-violence-humanitarian-issues-and-casualties/idf-casualties-fighting-hamas-and-hezbollah-after-10-7-massacre"
   },
   {
     "id": "kibbutz-beeri-casualties",
@@ -107,7 +116,8 @@
     "tier": 1,
     "contested": "no",
     "note": "~97 of ~1,000 residents killed (~10% of community). ~30 taken hostage. Worst per-capita loss of any urban community. Some deaths caused by IDF tank fire (under investigation).",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "kibbutz-nir-oz-casualties",
@@ -118,7 +128,8 @@
     "tier": 1,
     "contested": "no",
     "note": "~79 taken hostage — highest per-capita hostage-taking of any community. ~40 killed. Of 400 residents, 25% killed or taken captive. Bibas family taken hostage: parents + 4-year-old Ariel + 9-month-old Kfir.",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "total-since-oct7-conflict",

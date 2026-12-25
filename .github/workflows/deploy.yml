@@ -98,6 +98,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: One figure for every topic that shows it
+        # Two scans that landed at once can leave Brent with two values on
+        # main, and a bad card must not stop the site: put right for this
+        # build only (scripts/settle-figures.ts), before validating.
+        run: npx tsx scripts/settle-figures.ts --build
+
       - name: Validate tracker data (fail fast on bad JSON/schema)
         # Runs in ~1s. Surfaces invalid tracker data with a precise file:line
         # annotation in the Actions UI instead of waiting ~2 min for `astro build`

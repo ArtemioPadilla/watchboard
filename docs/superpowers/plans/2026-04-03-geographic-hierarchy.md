@@ -1,5 +1,7 @@
 # Geographic Hierarchy & Drill-Down Navigation — Implementation Plan
 
+> **Status (2026-12-24):** done in #26 (2026-04-04). `geo-utils.ts`, `GeoAccordion.tsx` and `/geo/` are live; its one-off migration script is no longer in the repository.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add geographic drill-down (continent → country → state → city → neighborhood) so users can browse trackers by location at any scale.
@@ -54,7 +56,7 @@
 **Files:**
 - Modify: `src/lib/tracker-config.ts:127-163`
 
-- [ ] **Step 1: Add new fields to TrackerConfigSchema**
+- [x] **Step 1: Add new fields to TrackerConfigSchema**
 
 In `src/lib/tracker-config.ts`, add fields inside the `TrackerConfigSchema` z.object, after `country` (line 143):
 
@@ -70,7 +72,7 @@ In `src/lib/tracker-config.ts`, add fields inside the `TrackerConfigSchema` z.ob
   visibility: z.enum(['public', 'unlisted']).optional().default('public'),
 ```
 
-- [ ] **Step 2: Add superRefine validation for geoPath consistency**
+- [x] **Step 2: Add superRefine validation for geoPath consistency**
 
 After the closing `})` of TrackerConfigSchema (line 163), chain a `.superRefine()`:
 
@@ -88,12 +90,12 @@ export const TrackerConfigSchema = z.object({
 });
 ```
 
-- [ ] **Step 3: Verify build passes**
+- [x] **Step 3: Verify build passes**
 
 Run: `npx astro check 2>&1 | head -20`
 Expected: No new type errors
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/lib/tracker-config.ts
@@ -107,7 +109,7 @@ git commit -m "feat(geo): add geographic hierarchy fields to TrackerConfigSchema
 **Files:**
 - Modify: all `trackers/*/tracker.json` files
 
-- [ ] **Step 1: Write a migration script**
+- [x] **Step 1: Write a migration script**
 
 Create `scripts/migrate-geo-path.ts`:
 
@@ -156,12 +158,12 @@ for (const slug of fs.readdirSync(trackersDir)) {
 }
 ```
 
-- [ ] **Step 2: Run migration**
+- [x] **Step 2: Run migration**
 
 Run: `npx tsx scripts/migrate-geo-path.ts`
 Expected: Output listing each tracker with its assigned geoPath
 
-- [ ] **Step 3: Spot-check a few tracker configs**
+- [x] **Step 3: Spot-check a few tracker configs**
 
 Run: `cat trackers/culiacanazo/tracker.json | head -15`
 Expected: Should show `"geoPath": ["MX", "Sinaloa", "Culiacán"]`, `"state": "Sinaloa"`, `"city": "Culiacán"`
@@ -169,12 +171,12 @@ Expected: Should show `"geoPath": ["MX", "Sinaloa", "Culiacán"]`, `"state": "Si
 Run: `cat trackers/iran-conflict/tracker.json | head -15`
 Expected: Should show `"geoPath": ["IR"]`, no state/city
 
-- [ ] **Step 4: Verify build passes**
+- [x] **Step 4: Verify build passes**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add trackers/*/tracker.json scripts/migrate-geo-path.ts
@@ -189,7 +191,7 @@ git commit -m "feat(geo): add geoPath to all tracker configs"
 - Create: `src/lib/geo-utils.ts`
 - Create: `src/lib/geo-utils.test.ts`
 
-- [ ] **Step 1: Write failing tests for buildGeoTree**
+- [x] **Step 1: Write failing tests for buildGeoTree**
 
 Create `src/lib/geo-utils.test.ts`:
 
@@ -302,12 +304,12 @@ describe('resolveGeoNode', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to confirm they fail**
+- [x] **Step 2: Run tests to confirm they fail**
 
 Run: `npx vitest run src/lib/geo-utils.test.ts 2>&1 | tail -10`
 Expected: FAIL — module `./geo-utils` not found
 
-- [ ] **Step 3: Implement geo-utils.ts**
+- [x] **Step 3: Implement geo-utils.ts**
 
 Create `src/lib/geo-utils.ts`:
 
@@ -506,12 +508,12 @@ export function resolveGeoNode(tree: GeoTree, path: string[]): GeoNode | undefin
 }
 ```
 
-- [ ] **Step 4: Run tests to confirm they pass**
+- [x] **Step 4: Run tests to confirm they pass**
 
 Run: `npx vitest run src/lib/geo-utils.test.ts 2>&1`
 Expected: All tests PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/geo-utils.ts src/lib/geo-utils.test.ts
@@ -526,7 +528,7 @@ git commit -m "feat(geo): add geo-utils with buildGeoTree, findChildren, resolve
 - Modify: `src/lib/tracker-directory-utils.ts:8-45,83-93`
 - Modify: `src/pages/index.astro:101-139`
 
-- [ ] **Step 1: Add geo fields to TrackerCardData interface**
+- [x] **Step 1: Add geo fields to TrackerCardData interface**
 
 In `src/lib/tracker-directory-utils.ts`, add after `country` (line 19):
 
@@ -539,7 +541,7 @@ In `src/lib/tracker-directory-utils.ts`, add after `country` (line 19):
   aggregate?: boolean;
 ```
 
-- [ ] **Step 2: Add state/city/geoPath to matchesSearch**
+- [x] **Step 2: Add state/city/geoPath to matchesSearch**
 
 In `src/lib/tracker-directory-utils.ts`, update `matchesSearch()` (line 83-93). Add these conditions to the return:
 
@@ -550,7 +552,7 @@ In `src/lib/tracker-directory-utils.ts`, update `matchesSearch()` (line 83-93). 
     (tracker.geoPath?.some(seg => seg.toLowerCase().includes(q)) ?? false)
 ```
 
-- [ ] **Step 3: Add geo fields to serializedTrackers in index.astro**
+- [x] **Step 3: Add geo fields to serializedTrackers in index.astro**
 
 In `src/pages/index.astro`, add to the return object (around line 115, after `country`):
 
@@ -563,7 +565,7 @@ In `src/pages/index.astro`, add to the return object (around line 115, after `co
     aggregate: t.aggregate,
 ```
 
-- [ ] **Step 4: Update existing tests**
+- [x] **Step 4: Update existing tests**
 
 In `src/lib/tracker-directory-utils.test.ts`, update `makeTracker` helper to include optional geo fields that can be overridden:
 
@@ -578,17 +580,17 @@ Add a test for searching by state:
   });
 ```
 
-- [ ] **Step 5: Run tests**
+- [x] **Step 5: Run tests**
 
 Run: `npx vitest run src/lib/tracker-directory-utils.test.ts 2>&1`
 Expected: All tests PASS
 
-- [ ] **Step 6: Verify build**
+- [x] **Step 6: Verify build**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/lib/tracker-directory-utils.ts src/lib/tracker-directory-utils.test.ts src/pages/index.astro
@@ -602,7 +604,7 @@ git commit -m "feat(geo): add geographic fields to TrackerCardData and search"
 **Files:**
 - Create: `src/components/islands/CommandCenter/ViewModeToggle.tsx`
 
-- [ ] **Step 1: Create the ViewModeToggle component**
+- [x] **Step 1: Create the ViewModeToggle component**
 
 ```tsx
 import { memo } from 'react';
@@ -680,7 +682,7 @@ const S = {
 };
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/ViewModeToggle.tsx
@@ -694,7 +696,7 @@ git commit -m "feat(geo): add ViewModeToggle component"
 **Files:**
 - Create: `src/components/islands/CommandCenter/GeoAccordion.tsx`
 
-- [ ] **Step 1: Create the GeoAccordion component**
+- [x] **Step 1: Create the GeoAccordion component**
 
 ```tsx
 import { useState, useMemo, useCallback, memo } from 'react';
@@ -1026,7 +1028,7 @@ const S = {
 };
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/GeoAccordion.tsx
@@ -1041,7 +1043,7 @@ git commit -m "feat(geo): add GeoAccordion component for geographic drill-down"
 - Modify: `src/components/islands/CommandCenter/CommandCenter.tsx:43-48,56-60`
 - Modify: `src/components/islands/CommandCenter/SidebarPanel.tsx:15-31,508-660`
 
-- [ ] **Step 1: Add viewMode state to CommandCenter**
+- [x] **Step 1: Add viewMode state to CommandCenter**
 
 In `CommandCenter.tsx`, add import at top:
 
@@ -1075,7 +1077,7 @@ Add a `useEffect` to sync hash:
   }, [viewMode]);
 ```
 
-- [ ] **Step 2: Pass viewMode to SidebarPanel**
+- [x] **Step 2: Pass viewMode to SidebarPanel**
 
 In `CommandCenter.tsx`, find where `<SidebarPanel` is rendered (around line 296). Add props:
 
@@ -1084,7 +1086,7 @@ In `CommandCenter.tsx`, find where `<SidebarPanel` is rendered (around line 296)
   onChangeViewMode={setViewMode}
 ```
 
-- [ ] **Step 3: Update SidebarPanel Props interface**
+- [x] **Step 3: Update SidebarPanel Props interface**
 
 In `SidebarPanel.tsx`, add to Props interface (line 15-31):
 
@@ -1093,7 +1095,7 @@ In `SidebarPanel.tsx`, add to Props interface (line 15-31):
   onChangeViewMode?: (mode: import('./ViewModeToggle').ViewMode) => void;
 ```
 
-- [ ] **Step 4: Replace domain tabs with ViewModeToggle + conditional content**
+- [x] **Step 4: Replace domain tabs with ViewModeToggle + conditional content**
 
 In `SidebarPanel.tsx`, add imports at top:
 
@@ -1186,12 +1188,12 @@ Replace the domain tabs section (lines ~638-658) and tracker list section (lines
       </div>
 ```
 
-- [ ] **Step 5: Verify dev server works**
+- [x] **Step 5: Verify dev server works**
 
 Run: `npm run dev -- --host 2>&1 | head -5`
 Open browser, check: Operations mode shows today's layout, Geographic mode shows accordion, Domain mode shows domain tabs.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/components/islands/CommandCenter/CommandCenter.tsx src/components/islands/CommandCenter/SidebarPanel.tsx
@@ -1206,7 +1208,7 @@ git commit -m "feat(geo): wire view mode toggle into Command Center sidebar"
 - Create: `src/components/static/GeoBreadcrumb.astro`
 - Modify: `src/pages/[tracker]/index.astro:52-62`
 
-- [ ] **Step 1: Create GeoBreadcrumb.astro**
+- [x] **Step 1: Create GeoBreadcrumb.astro**
 
 ```astro
 ---
@@ -1274,7 +1276,7 @@ for (let i = 0; i < geoPath.length; i++) {
 </style>
 ```
 
-- [ ] **Step 2: Add breadcrumb to tracker dashboard hero**
+- [x] **Step 2: Add breadcrumb to tracker dashboard hero**
 
 In `src/pages/[tracker]/index.astro`, add import at top (after other static imports):
 
@@ -1295,12 +1297,12 @@ Add the breadcrumb just before `<HeroKpiCombo>` (around line 62):
       <HeroKpiCombo meta={data.meta} kpis={data.kpis} />
 ```
 
-- [ ] **Step 3: Verify build**
+- [x] **Step 3: Verify build**
 
 Run: `npm run build 2>&1 | tail -5`
 Expected: Build succeeds
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/static/GeoBreadcrumb.astro src/pages/[tracker]/index.astro
@@ -1316,7 +1318,7 @@ git commit -m "feat(geo): add GeoBreadcrumb to tracker dashboards"
 - Create: `src/pages/geo/[...path].astro`
 - Create: `src/components/static/GeoIndex.astro`
 
-- [ ] **Step 1: Create GeoIndex.astro — lightweight index template**
+- [x] **Step 1: Create GeoIndex.astro — lightweight index template**
 
 ```astro
 ---
@@ -1506,7 +1508,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 </style>
 ```
 
-- [ ] **Step 2: Create /geo/index.astro — world overview**
+- [x] **Step 2: Create /geo/index.astro — world overview**
 
 ```astro
 ---
@@ -1563,7 +1565,7 @@ const childNodes = [...regionMap.entries()]
 </BaseLayout>
 ```
 
-- [ ] **Step 3: Create /geo/[...path].astro — catch-all geographic route**
+- [x] **Step 3: Create /geo/[...path].astro — catch-all geographic route**
 
 ```astro
 ---
@@ -1698,17 +1700,17 @@ const serializedTrackers = directTrackers.map(t => ({
 </BaseLayout>
 ```
 
-- [ ] **Step 4: Verify build**
+- [x] **Step 4: Verify build**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds, new pages generated at `/geo/`, `/geo/north-america/`, `/geo/north-america/MX/`, etc.
 
-- [ ] **Step 5: Verify routes manually**
+- [x] **Step 5: Verify routes manually**
 
 Run: `ls dist/watchboard/geo/ 2>/dev/null || echo 'not found'`
 Expected: Directory exists with `index.html` and subdirectories
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/pages/geo/ src/components/static/GeoIndex.astro
@@ -1725,7 +1727,7 @@ git commit -m "feat(geo): add /geo/ routes with geographic index pages"
 - Create: `trackers/united-states/tracker.json`
 - Create: `trackers/united-states/data/meta.json`
 
-- [ ] **Step 1: Create Mexico aggregate tracker**
+- [x] **Step 1: Create Mexico aggregate tracker**
 
 Create `trackers/mexico/tracker.json`:
 
@@ -1771,7 +1773,7 @@ Create `trackers/mexico/data/meta.json`:
 }
 ```
 
-- [ ] **Step 2: Create United States aggregate tracker**
+- [x] **Step 2: Create United States aggregate tracker**
 
 Create `trackers/united-states/tracker.json`:
 
@@ -1817,12 +1819,12 @@ Create `trackers/united-states/data/meta.json`:
 }
 ```
 
-- [ ] **Step 3: Verify build**
+- [x] **Step 3: Verify build**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds, new pages generated at `/mexico/` and `/united-states/`
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add trackers/mexico/ trackers/united-states/
@@ -1836,7 +1838,7 @@ git commit -m "feat(geo): add Mexico and United States aggregate tracker hubs"
 **Files:**
 - Modify: `src/lib/data.ts:156-209`
 
-- [ ] **Step 1: Write failing test for aggregate data loading**
+- [x] **Step 1: Write failing test for aggregate data loading**
 
 Create `src/lib/aggregate-data.test.ts`:
 
@@ -1911,12 +1913,12 @@ describe('aggregateTrackerData', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to confirm it fails**
+- [x] **Step 2: Run test to confirm it fails**
 
 Run: `npx vitest run src/lib/aggregate-data.test.ts 2>&1 | tail -5`
 Expected: FAIL — `aggregateTrackerData` not found
 
-- [ ] **Step 3: Implement aggregateTrackerData in geo-utils.ts**
+- [x] **Step 3: Implement aggregateTrackerData in geo-utils.ts**
 
 Add to `src/lib/geo-utils.ts`:
 
@@ -1994,12 +1996,12 @@ export function aggregateTrackerData(
 }
 ```
 
-- [ ] **Step 4: Run test to confirm pass**
+- [x] **Step 4: Run test to confirm pass**
 
 Run: `npx vitest run src/lib/aggregate-data.test.ts 2>&1`
 Expected: All tests PASS
 
-- [ ] **Step 5: Wire aggregation into loadTrackerData**
+- [x] **Step 5: Wire aggregation into loadTrackerData**
 
 In `src/lib/data.ts`, add import at top:
 
@@ -2035,12 +2037,12 @@ At the end of `loadTrackerData()`, before the final `return` (line 208), add:
   }
 ```
 
-- [ ] **Step 6: Verify build**
+- [x] **Step 6: Verify build**
 
 Run: `npm run build 2>&1 | tail -10`
 Expected: Build succeeds. Mexico and US hub pages now show aggregated data from children.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/lib/geo-utils.ts src/lib/aggregate-data.test.ts src/lib/data.ts
@@ -2054,31 +2056,31 @@ git commit -m "feat(geo): add build-time data aggregation for aggregate trackers
 **Files:**
 - All modified files
 
-- [ ] **Step 1: Run all tests**
+- [x] **Step 1: Run all tests**
 
 Run: `npx vitest run 2>&1`
 Expected: All tests pass
 
-- [ ] **Step 2: Full build**
+- [x] **Step 2: Full build**
 
 Run: `npm run build 2>&1 | tail -20`
 Expected: Build succeeds with no errors
 
-- [ ] **Step 3: Verify geographic pages exist**
+- [x] **Step 3: Verify geographic pages exist**
 
 Run: `find dist/watchboard/geo -name 'index.html' | head -15`
 Expected: Multiple index.html files at various geographic levels
 
-- [ ] **Step 4: Verify aggregate tracker pages**
+- [x] **Step 4: Verify aggregate tracker pages**
 
 Run: `ls dist/watchboard/mexico/index.html dist/watchboard/united-states/index.html`
 Expected: Both files exist
 
-- [ ] **Step 5: Remove migration script**
+- [x] **Step 5: Remove migration script**
 
 Run: `rm scripts/migrate-geo-path.ts`
 
-- [ ] **Step 6: Final commit**
+- [x] **Step 6: Final commit**
 
 ```bash
 git add -A

@@ -18,7 +18,7 @@
   },
   {
     "id": "very-strong-el-nino-probability",
-    "label": "Probability of Very Strong 'Super' El Niño (Oct–Dec 2026 peak)",
+    "label": "Probability of a Very Strong El Niño (Oct–Dec 2026)",
     "value": "98%",
     "color": "red",
     "source": "NOAA Climate Prediction Center (Sep 10, 2026)",
@@ -43,24 +43,12 @@
     "delta": "Down from prior month's estimate",
     "deltaNote": "CPC's Dec 10 discussion puts the chance of a historic event (Nov-Jan RONI of +2.5°C or higher) at about 1 in 4, a decrease from last month; the very strong event is still expected to peak this winter. Earlier estimate: 83% on Oct 8.",
     "deltaDetail": {
-      "value": 58,
+      "value": -58,
       "direction": "down",
       "period": "since Oct 8"
     },
     "trend": "down",
     "lastUpdated": "2026-12-23"
-  },
-  {
-    "id": "uk-metoffice-el-nino-superlative",
-    "label": "UK Met Office Assessment",
-    "value": "Strongest El Niño in 'Living Memory'",
-    "color": "red",
-    "source": "UK Met Office, via Al Jazeera (Aug 21, 2026)",
-    "contested": false,
-    "delta": "SST already >2°C above normal; forecast to exceed +3°C later in 2026",
-    "deltaNote": "Met Office's Adam Scaife: 'I have never seen an El Niño signal this intense in our forecasts.'",
-    "trend": "up",
-    "lastUpdated": "2026-08-23T14:00:00.000Z"
   },
   {
     "id": "peru-anchovy-catch-decline",
@@ -69,7 +57,8 @@
     "color": "red",
     "source": "Tridge Insights / Peru PRODUCE",
     "contested": false,
-    "lastUpdated": "2026-08-19T14:43:33.000Z"
+    "lastUpdated": "2026-08-19T14:43:33.000Z",
+    "static": true
   },
   {
     "id": "india-monsoon-deficit",
@@ -78,7 +67,8 @@
     "color": "amber",
     "source": "Down To Earth / IMD",
     "contested": false,
-    "lastUpdated": "2026-08-17T00:00:00.000Z"
+    "lastUpdated": "2026-08-17T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "global-insured-cat-losses-h1",
@@ -110,19 +100,14 @@
   {
     "id": "cocoa-price-kpi",
     "label": "Cocoa Price",
-    "value": "$6,290/tonne",
+    "value": "$5,697/tonne",
     "color": "red",
-    "source": "Investing.com / ICE Futures (Sep 11, 2026)",
+    "source": "Trading Economics (Dec 24, 2026)",
     "contested": false,
-    "delta": "+1.9% vs $6,175 on Sep 7",
-    "deltaNote": "Ticked back up despite rising Ivory Coast port arrivals (2.14M tonnes shipped through Aug 30, +19% YoY), as the market continues to weigh record shipment volumes against Ghana's darkening 2026/27 output forecast.",
-    "deltaDetail": {
-      "value": 115,
-      "direction": "up",
-      "period": "since Sep 7"
-    },
+    "delta": "+4.9% in a month, -4.8% in a year",
     "trend": "up",
-    "lastUpdated": "2026-09-11T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://tradingeconomics.com/commodity/cocoa"
   },
   {
     "id": "wmo-el-nino-persistence-probability",
@@ -176,8 +161,8 @@
   },
   {
     "id": "serian-api-trend",
-    "label": "Serian, Sarawak API (Emergency Epicenter)",
-    "value": "245 (Very Unhealthy), 2pm Sep 7 — Emergency Lifted",
+    "label": "Air Pollution Index in Serian, Sarawak (Sep 7, 2026)",
+    "value": "245",
     "color": "amber",
     "source": "Sarawak Tribune / Reuters (Sep 7, 2026)",
     "contested": false,
@@ -185,7 +170,7 @@
     "deltaNote": "Malaysia's King lifted Serian's state of emergency on Sep 7 after Monday-morning readings fell to 222, below the hazardous 300 threshold — but the API climbed back to 245 by 2pm and Serian/Samarahan remained in the 'very unhealthy' band. 647 Sarawak schools stayed closed through Sep 11.",
     "trend": "down",
     "lastUpdated": "2026-09-07T15:00:00.000Z",
-    "sourceUrl": "https://www.sarawaktribune.com/serian-api-at-245-downward-trend-continues/"
+    "static": true
   },
   {
     "id": "wmo-son2026-nino34-forecast",
@@ -201,7 +186,7 @@
   },
   {
     "id": "central-america-food-insecurity",
-    "label": "Latin America Population Facing El Niño-Driven Food Insecurity",
+    "label": "Latin Americans Facing El Niño Food Insecurity",
     "value": "16 million",
     "color": "red",
     "source": "World Food Programme, via Tico Times (Sep 7, 2026)",
