@@ -145,6 +145,8 @@ describe('compareDigests', () => {
   it('rejects a skipped or reordered entry, an empty log and a longer one', () => {
     expect(compareDigests(EN, [{ ...EN[1], title: 'B es' }], spec).join(' ')).toContain('[0].date');
     expect(compareDigests(EN, [], spec)).toEqual(['(root): no entries']);
+    // Nothing to translate is not a bad translation: it held back the Spanish of all of markets.
+    expect(compareDigests([], [], spec)).toEqual([]);
     expect(compareDigests(EN, [...EN, EN[0]], spec)[0]).toContain('3 entries');
   });
 });
