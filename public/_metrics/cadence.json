@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T14:30:18.768Z",
+  "updatedAt": "2026-12-25T15:12:02.053Z",
   "trackers": {
     "afghanistan-pakistan-war": {
       "step": 0,
@@ -211,12 +211,12 @@
       "reason": "initial (from update-log consecutiveQuietRuns)"
     },
     "drc-conflict": {
-      "step": 1,
+      "step": 0,
       "intervalDays": 1,
       "floorDays": 1,
       "ceilingDays": 90,
-      "since": "2026-12-24T14:30:18.768Z",
-      "reason": "quiet visit"
+      "since": "2026-12-25T15:12:02.053Z",
+      "reason": "visit found news"
     },
     "ebola-outbreak": {
       "step": 0,
@@ -483,12 +483,12 @@
       "reason": "visit found news"
     },
     "mrna-revolution": {
-      "step": 2,
-      "intervalDays": 30,
+      "step": 1,
+      "intervalDays": 14,
       "floorDays": 7,
       "ceilingDays": 90,
-      "since": "2026-12-24T14:30:18.768Z",
-      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own; 2 light-scan candidate(s)"
+      "since": "2026-12-25T15:12:02.053Z",
+      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own; 1 light-scan candidate(s)"
     },
     "mx-political-history": {
       "step": 0,
@@ -499,12 +499,12 @@
       "reason": "initial (from update-log consecutiveQuietRuns)"
     },
     "myanmar-civil-war": {
-      "step": 1,
+      "step": 0,
       "intervalDays": 1,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-24T14:30:18.768Z",
-      "reason": "busy world (activity pulse) — 3 breaking update(s) of its own; 5 light-scan candidate(s) — last run 1.0 d ago (cooldown 7 d)"
+      "since": "2026-12-25T15:12:02.053Z",
+      "reason": "visit found news"
     },
     "nato-airspace-incursions": {
       "step": 0,
@@ -547,12 +547,12 @@
       "reason": "initial (from update-log consecutiveQuietRuns)"
     },
     "october-7-attack": {
-      "step": 3,
-      "intervalDays": 7,
+      "step": 2,
+      "intervalDays": 3,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-22T14:34:43.132Z",
-      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own; 1 light-scan candidate(s); 6 breaking update(s) of related trackers — over the nightly cap (8)"
+      "since": "2026-12-25T15:12:02.053Z",
+      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own; 6 breaking update(s) of related trackers"
     },
     "pakistan": {
       "step": 0,
@@ -571,12 +571,12 @@
       "reason": "busy world (activity pulse) — 6 light-scan candidate(s)"
     },
     "peace-processes": {
-      "step": 0,
-      "intervalDays": 1,
+      "step": 1,
+      "intervalDays": 3,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-24T14:30:18.768Z",
-      "reason": "pulse visit found news"
+      "since": "2026-12-25T15:12:02.053Z",
+      "reason": "pulse visit was quiet (escalation restarted from its first step)"
     },
     "pena-nieto-presidency": {
       "step": 2,
@@ -627,12 +627,12 @@
       "reason": "initial (from update-log consecutiveQuietRuns)"
     },
     "russian-fuel-crisis": {
-      "step": 2,
+      "step": 1,
       "intervalDays": 1,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-24T14:30:18.768Z",
-      "reason": "quiet visit"
+      "since": "2026-12-25T15:12:02.053Z",
+      "reason": "busy world (activity pulse) — 3 light-scan candidate(s); 6 breaking update(s) of related trackers"
     },
     "sahel-insurgency": {
       "step": 0,
@@ -924,6 +924,60 @@
     }
   },
   "changes": [
+    {
+      "at": "2026-12-25T15:12:02.053Z",
+      "slug": "drc-conflict",
+      "fromDays": 1,
+      "toDays": 1,
+      "fromStep": 1,
+      "toStep": 0,
+      "reason": "visit found news"
+    },
+    {
+      "at": "2026-12-25T15:12:02.053Z",
+      "slug": "mrna-revolution",
+      "fromDays": 30,
+      "toDays": 14,
+      "fromStep": 2,
+      "toStep": 1,
+      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own; 1 light-scan candidate(s)"
+    },
+    {
+      "at": "2026-12-25T15:12:02.053Z",
+      "slug": "myanmar-civil-war",
+      "fromDays": 1,
+      "toDays": 1,
+      "fromStep": 1,
+      "toStep": 0,
+      "reason": "visit found news"
+    },
+    {
+      "at": "2026-12-25T15:12:02.053Z",
+      "slug": "october-7-attack",
+      "fromDays": 7,
+      "toDays": 3,
+      "fromStep": 3,
+      "toStep": 2,
+      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own; 6 breaking update(s) of related trackers"
+    },
+    {
+      "at": "2026-12-25T15:12:02.053Z",
+      "slug": "peace-processes",
+      "fromDays": 1,
+      "toDays": 3,
+      "fromStep": 0,
+      "toStep": 1,
+      "reason": "pulse visit was quiet (escalation restarted from its first step)"
+    },
+    {
+      "at": "2026-12-25T15:12:02.053Z",
+      "slug": "russian-fuel-crisis",
+      "fromDays": 1,
+      "toDays": 1,
+      "fromStep": 2,
+      "toStep": 1,
+      "reason": "busy world (activity pulse) — 3 light-scan candidate(s); 6 breaking update(s) of related trackers"
+    },
     {
       "at": "2026-12-24T14:30:18.768Z",
       "slug": "colombia-earthquake-2026",
