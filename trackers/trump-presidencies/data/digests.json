@@ -1,5 +1,37 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Trump Presidencies Tracker Update — Dec 25, 2026",
+    "summary": "President Trump said on Dec 24 that he would decide within weeks whether to take military action against Cuba, and ordered a study of white-collar jobs moved overseas. On Dec 23 the US and China extended their trade truce to July 10, 2027, a judge paused the plan to deport Somali refugees until Jan. 8, and Trump ordered states to repay food stamp benefits issued in error. The Pentagon's count of service members killed in the Iran war stands at 25 (Military.com, Dec 24).",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "meta",
+      "upcoming"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:37:42Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Trump Presidencies Tracker Update — Thu Dec 24, 2026",
+    "summary": "President Donald Trump told NBC News on Christmas Eve that his administration would figure out over the next couple of weeks whether military action against Cuba is warranted. President Donald Trump signed a memorandum on December 24 on the offshoring of white-collar jobs. The US military agreed this week to provide planes to move immigrants in the country illegally, according to a memo obtained by AP and reported on December 24.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.574Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-23",
     "title": "Breaking: President Trump signed the first five-year farm bill since 2018, a package of nearly…",
     "summary": "President Trump signed the first five-year farm bill since 2018, a package of nearly $1.4 trillion, Reuters reported on Dec 23.",
@@ -763,36 +795,6 @@
       "method": "heuristic",
       "generatedAt": "2026-11-06T20:50:53.846Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-11-04",
-    "title": "Trump Presidencies Tracker Update — Wed Nov 4, 2026",
-    "summary": "Democrats projected to win House and Senate in midterms, handing Trump a major loss.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-11-06T20:50:53.846Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-11-02",
-    "title": "Breaking: Tesla and Samsung oppose fresh US tariffs on Vietnam as Trump's November 29 dead",
-    "summary": "Tesla and Samsung oppose fresh US tariffs on Vietnam as Trump's November 29 deadline nears",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-02T03:30:19.802Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

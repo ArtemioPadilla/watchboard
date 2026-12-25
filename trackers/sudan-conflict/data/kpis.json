@@ -17,7 +17,7 @@
     "color": "red",
     "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
     "delta": "5.51 million more have gone back home",
     "deltaNote": "Counted between October 28 and November 26, 2026. The 14 million often quoted adds refugees and people who have since returned."
@@ -29,7 +29,7 @@
     "color": "blue",
     "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
     "delta": "+2% in a month",
     "trend": "up"
@@ -43,7 +43,7 @@
     "contested": false,
     "contestNote": "Nearly 19.5 million people, two in five, are in IPC Phase 3 or above: about 14 million in Crisis, more than 5 million in Emergency and nearly 135,000 in Catastrophe. This analysis found no area in Famine at the time and 14 at risk of it.",
     "trend": "up",
-    "lastUpdated": "2026-12-24T16:20:00Z",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.wfp.org/news/joint-news-release-wfpfaounicef-risk-famine-persists-nearly-195-million-people-face-acute-food"
   },
   {
@@ -70,36 +70,47 @@
   {
     "id": "children-out-of-school",
     "label": "Children Out of School",
-    "value": "17 million",
+    "value": "8 million",
     "color": "amber",
-    "source": "UNICEF 2024",
+    "source": "UNICEF estimate, Al Jazeera, Oct 27, 2026",
     "contested": false,
+    "contestNote": "About half of the country's 17 million school-age children, by UNICEF's estimate.",
     "trend": "stable",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "humanitarian-needs",
     "label": "In Need of Aid",
-    "value": "34 million",
+    "value": "34.3 million",
     "color": "amber",
-    "source": "UN OCHA / Tom Fletcher Apr 22, 2026",
+    "source": "OCHA, Sudan 2027 response plan (Humanitarian Action)",
     "contested": false,
-    "contestNote": "65% of Sudan's population in urgent need of humanitarian support as of April 22, 2026 (UN Emergency Relief Coordinator Tom Fletcher). 2026 appeal: $3B requested, only ~16% funded. World's largest humanitarian crisis.",
+    "contestNote": "People in need in the 2027 response plan, which targets 23.3 million and asks for $3.3 billion. The 2026 plan counted 33.7 million.",
     "trend": "up",
-    "lastUpdated": "2026-04-22T14:00:37.491Z",
-    "sourceUrl": "https://news.un.org/en/story/2026/04/1167301"
+    "deltaDetail": {
+      "value": 600000,
+      "direction": "up",
+      "period": "since the 2026 plan"
+    },
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://humanitarianaction.info/plan/1716"
   },
   {
     "id": "healthcare-facilities-hit",
     "label": "Killed in Healthcare Attacks",
-    "value": "2,052+",
+    "value": "2,055",
     "color": "red",
-    "source": "WHO / OCHA / Al Jazeera April 2026",
+    "source": "WHO September report, Sudan Now, Oct 17, 2026",
     "contested": false,
-    "contestNote": "WHO documented 2,052 killed in 217+ healthcare attacks since April 2023. RSF drone strikes on Al-Jabalain Hospital (Apr 3, 2026) killed 10 including 7 medical staff; ongoing attacks have pushed the total above 2,052 as of April 20, 2026.",
+    "contestNote": "WHO counted 228 attacks on health care from April 2023, with 2,055 people killed and 817 injured.",
     "trend": "up",
-    "lastUpdated": "2026-04-20T14:00:00.000Z",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/4/20/inside-war-hit-sudans-only-functioning-hospital-curing-tropical-diseases"
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Apr 2026"
+    },
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.sudannow.net/who-2055-killed-in-attacks-on-health-care-in-sudan-since-war-began/"
   },
   {
     "id": "refugees-neighboring",

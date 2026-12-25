@@ -4,7 +4,7 @@
     "year": "Dec 21, 2026",
     "title": "Rwanda-backed rebels renew push towards Uvira, reportedly taking Sange, Reuters reports",
     "type": "military",
-    "detail": "Reuters reported on Dec 21 that the Front for the Refoundation of the Nation (FRN), the coalition led by former President Joseph Kabila that includes M23, renewed its southward push towards Uvira, the Burundi-border seat of the Kinshasa-appointed South Kivu administration. Sources told Reuters the FRN took Sange, a key Congolese army position less than 30 km from Uvira, on Dec 20. South Kivu provincial spokesperson Didier Kabi Bashizi said Sange remained under army and Wazalendo control; residents gave conflicting accounts, and an unnamed military official said the army had retreated to Runingo, about 26 km north of Uvira. About three weeks earlier the FRN had captured several towns on the main road to Uvira. Residents described tanks shelling the last army position in central Sange. The offensive drew condemnation from the International Contact Group for the Great Lakes Region, which includes the United States, France and Belgium. The Associated Press and Anadolu carried the same account: Sange's local administration head, Marcellin Matabishi, said government troops withdrew after about six hours of fighting, while provincial spokesperson Didier Kabi called the capture claim disinformation. It was unclear whether fighting continued on Dec 22.",
+    "detail": "The Front for the Refoundation of the Nation (FRN), the coalition led by former President Joseph Kabila that includes M23, is pushing south toward Uvira, Reuters reported on Dec 21. Sources said it took Sange, a key army position less than 30 km from Uvira, on Dec 20. The South Kivu government denied it, and the army said on Dec 22 that nobody controlled the town. Doctors Without Borders said on Dec 23 that the FRN held it. The International Contact Group for the Great Lakes Region had already told the rebels to halt.",
     "sources": [
       {
         "name": "ThePrint (Reuters dispatch)",
@@ -23,11 +23,68 @@
         "tier": 3,
         "url": "https://www.wdbo.com/news/world/rebels-seize-town/TZI7R3YIKM2O5LEHWZZSUHACUM/",
         "pole": "western"
+      },
+      {
+        "name": "Doctors Without Borders (MSF)",
+        "tier": 3,
+        "url": "https://prezly.msf.org.uk/drc-violence-in-south-kivu-forces-patients-and-healthcare-workers-to-flee-and-jeopardises-access-to-care-for-thousands",
+        "pole": "international"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Rebel-side and local sources say Sange fell, while provincial authorities and the army deny it; control on the ground is not independently confirmed.",
     "media": []
+  },
+  {
+    "id": "drc-army-says-3000-rwandan-troops-joined-offensive-dec-21",
+    "year": "Dec 21, 2026",
+    "title": "DR Congo army says over 3,000 Rwandan troops joined the Kivu offensive",
+    "type": "statement",
+    "detail": "Army spokesman Major General Sylvain Ekenge told reporters in Kinshasa on Dec 21 that more than 3,000 Rwandan soldiers, with special forces and foreign fighters, are attacking on several fronts in North and South Kivu. He said they entered through Bugarama with drones, tanks and armored vehicles. He also blamed a drone strike that killed five members of one family in Sange on Rwandan forces. These claims have not been independently verified. Rwanda has consistently denied backing the Front for the Refoundation of the Nation (FRN) rebels.",
+    "sources": [
+      {
+        "name": "Africanews",
+        "tier": 2,
+        "url": "https://www.africanews.com/2026/12/22/kinshasa-accuses-rwanda-of-using-mercenaries-as-rebels-approach-key-city/",
+        "pole": "international"
+      },
+      {
+        "name": "AFREEQUE",
+        "tier": 3,
+        "url": "https://afreeque.com/en/news/congolese-army-reports-rwandan-offensive-on-several-fronts-in-kivu",
+        "pole": "international"
+      },
+      {
+        "name": "Daily News Egypt",
+        "tier": 2,
+        "url": "https://africa.dailynewsegypt.com/dr-congo-sange-civilians-rwanda/",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidence": "medium",
+    "whyItMatters": "Kinshasa is describing the push on Uvira as a Rwandan military operation, the charge at the center of its dispute with Kigali."
+  },
+  {
+    "id": "kinshasa-cannot-oppose-truce-wants-rwanda-commitment-dec-21",
+    "year": "Dec 21, 2026",
+    "title": "Kinshasa says it cannot oppose a truce but wants Rwanda to commit",
+    "type": "statement",
+    "detail": "Government spokesman Patrick Muyaya said on Dec 21 that Kinshasa cannot oppose a humanitarian truce, but that Rwanda, which it says backs the rebels, must commit to it too. On Dec 18 the US had asked the government at the UN to accept a renewable one-month pause without conditions, and asked Rwanda to sign on within the Doha process. Kigali says it is not a party to the crisis.",
+    "sources": [
+      {
+        "name": "Actualite.cd",
+        "tier": 2,
+        "url": "https://actualite.cd/2026/12/22/treve-humanitaire-nous-ne-pouvons-pas-nous-opposer-une-telle-idee-repete-kinshasa-mais",
+        "pole": "international"
+      },
+      {
+        "name": "Actualite.cd",
+        "tier": 2,
+        "url": "https://actualite.cd/2026/12/21/rdc-washington-appelle-kinshasa-accepter-sans-condition-une-treve-humanitaire-dun-mois",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidence": "high",
+    "whyItMatters": "No start date has been agreed for the one-month pause meant to let aid reach civilians in eastern Congo."
   }
 ]

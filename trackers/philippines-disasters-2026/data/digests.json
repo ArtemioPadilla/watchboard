@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "PH Disasters 2026 Update — Dec 25, 2026",
+    "summary": "Families around Kanlaon volcano on Negros have been leaving their homes since December 23, with the alert at Level 3; La Carlota City had 724 people in evacuation centers on December 24. President Marcos suspended excise taxes on LPG and kerosene, and pump prices fell for a second week on December 22.",
+    "sectionsUpdated": [
+      "events",
+      "map-points",
+      "meta",
+      "kpis",
+      "upcoming",
+      "coverage"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:11:21Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-23",
     "title": "Breaking: Kanlaon volcano's alert level was raised to Level 3 as an earthquake swarm prompted…",
     "summary": "Kanlaon volcano's alert level was raised to Level 3 as an earthquake swarm prompted evacuations, Volcano Discovery reported on 2026-12-23.",
@@ -17,6 +36,20 @@
       "model": "claude",
       "generatedAt": "2026-12-23T13:11:06.832Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Philippines Cascading Disasters 2026 Tracker Update — Tue Dec 22, 2026",
+    "summary": "The Philippine volcanology institute (PHIVOLCS) raised the alert at Kanlaon volcano from Level 2 to Level 3 at 11 p.m. Oil firms cut prices at 6 a.m.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.544Z",
+      "pipeline": "ensure-digests"
     }
   },
   {

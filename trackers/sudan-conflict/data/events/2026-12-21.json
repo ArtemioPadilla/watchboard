@@ -40,11 +40,15 @@
         "tier": 3,
         "url": "https://reliefweb.int/report/sudan/who-scales-emergency-health-response-violence-drives-mass-displacement-sudans-blue-nile-state",
         "pole": "international"
+      },
+      {
+        "name": "UN News",
+        "tier": 1,
+        "url": "https://news.un.org/en/story/2026/12/1169061",
+        "pole": "international"
       }
     ],
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only source is a WHO press release hosted on ReliefWeb (tier 3 domain); the WHO's own page was not cited, so no tier 1-2 source or second independent source.",
+    "eventConfidence": "verified",
     "media": [
       {
         "type": "image",
@@ -81,6 +85,104 @@
     "eventConfidence": "official_claim",
     "confidence": "medium",
     "confidenceReason": "Tolls differ between agencies (Reuters 30+, AFP 43); the company statement that all trapped miners were rescued sits uneasily with the death toll.",
+    "media": []
+  },
+  {
+    "id": "army-chief-of-staff-vows-crush-rsf-ethiopia-tensions-dec-22",
+    "year": "Dec 21, 2026",
+    "title": "Sudan's army chief of staff vows to retake Darfur and crush the RSF",
+    "type": "diplomacy.statement",
+    "detail": "Lieutenant General Yasser al-Atta, the army's chief of staff, told troops in Ed Damazin on Monday, Dec 21, 2026, that operations to retake Darfur from the Rapid Support Forces (RSF) were imminent. He named El Fasher, El Geneina and Zalingei among the targets, Asharq Al-Awsat reported. His visit came as the RSF released videos claiming its forces were approaching the city.",
+    "sources": [
+      {
+        "name": "Asharq Al-Awsat",
+        "tier": 2,
+        "url": "https://english.aawsat.com/arab-world/5355885-sudanese-army-vows-retake-darfur-tensions-chad-escalate",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "The Rio Times",
+        "tier": 3,
+        "url": "https://www.riotimesonline.com/sudan-army-chief-atta-damazin-vows-crush-rsf/",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://english.aawsat.com/arab-world/5355885-sudanese-army-vows-retake-darfur-tensions-chad-escalate",
+        "thumbnail": "https://static.srpcdigital.com/styles/1037xauto/public/2026-12/1922027_0.jpeg.webp?VersionId=PpI_tJcpBF0gvKnVEg13H2MJm4NmLHSO",
+        "caption": "Sudan's army vows to retake Darfur",
+        "source": "Asharq Al-Awsat",
+        "width": 1500,
+        "height": 799,
+        "format": "webp",
+        "bytes": 160590
+      }
+    ]
+  },
+  {
+    "id": "un-security-council-warned-sudan-war-regionalization-dec-21",
+    "year": "Dec 21, 2026",
+    "title": "UN officials warn the Security Council that Sudan's war risks spreading across the region",
+    "type": "diplomacy.statement",
+    "detail": "UN officials told the Security Council on Monday, Dec 21, 2026, that fighting in Blue Nile state and a military build-up on the Ethiopian border raise the risk of a wider conflict. Over 19 million people are estimated to be severely food insecure. UN Assistant Secretary-General Martin Kimani said drones caused over 1,630 of the more than 2,230 civilian deaths recorded from January to October.",
+    "sources": [
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/weapons-keep-flowing-into-sudan-as-hunger-stalks-millions-un-security-council-warned-3017318",
+        "pole": "middle_eastern"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "whyItMatters": "Drones have become the main killer of civilians in this war, and the UN now fears it could draw in neighboring states.",
+    "media": []
+  },
+  {
+    "id": "chad-warns-sudan-self-defense-security-council-dec-21",
+    "year": "Dec 21, 2026",
+    "title": "Chad tells the Security Council it reserves the right to self-defense against Sudan",
+    "type": "diplomacy.statement",
+    "detail": "Chad's envoy told the UN Security Council on Dec 21, 2026, that his country reserves the right to self-defense and demanded that Sudan drop its accusations of support for the Rapid Support Forces (RSF). Sudan's ambassador accused Chad of helping the RSF recruit fighters and move weapons and fuel, and called the warning a \"declaration of war.\" Chad denied the accusations and said it is neutral.",
+    "sources": [
+      {
+        "name": "Asharq Al-Awsat",
+        "tier": 2,
+        "url": "https://english.aawsat.com/arab-world/5355885-sudanese-army-vows-retake-darfur-tensions-chad-escalate",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Afreeque",
+        "tier": 3,
+        "url": "https://afreeque.com/en/news/chad-invokes-right-to-self-defence-against-sudan-at-un",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "whyItMatters": "Sudan is now in open dispute with two neighbors, Chad and Ethiopia, over support for the RSF.",
+    "media": []
+  },
+  {
+    "id": "zalingei-drone-strike-three-killed-dec-21",
+    "year": "Dec 21, 2026",
+    "title": "Drone strike in Zalingei kills three, local media report",
+    "type": "conflict.assault",
+    "detail": "A drone strike in Zalingei, the capital of Central Darfur, killed three people on Monday evening, Dec 21, 2026, according to the Sudanese outlet Darfur24, which also reported 15 injured. Radio Dabanga also counted three dead but dated the attack to Tuesday. The army had not publicly responded.",
+    "sources": [
+      {
+        "name": "The Rio Times",
+        "tier": 3,
+        "url": "https://www.riotimesonline.com/darfur-drone-strikes-sisban-zalingei-mustariha/",
+        "pole": "western"
+      }
+    ],
+    "weaponTypes": ["drone"],
+    "eventConfidence": "unverified",
+    "status": "unverified",
+    "confidenceReason": "Read only in a Rio Times summary of Darfur24 and Radio Dabanga; the original reports could not be opened.",
+    "whyItMatters": "It is part of a run of drone strikes across Darfur in the days after the Nyala market attack.",
     "media": []
   }
 ]

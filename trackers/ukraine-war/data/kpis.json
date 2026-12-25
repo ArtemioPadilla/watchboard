@@ -2,20 +2,20 @@
   {
     "id": "russian-casualties",
     "label": "Russian Military Casualties",
-    "value": "~1,703,459",
+    "value": "~1,704,626",
     "color": "red",
-    "source": "Ukrainian General Staff via Kyiv Independent (Dec 24, 2026)",
+    "source": "Ukrainian General Staff via Kyiv Independent (Dec 25, 2026)",
     "contested": true,
-    "contestNote": "Russian MoD does not publish figures; Meduza and Mediazona estimate more than 490,000 dead. Ukrainian General Staff: ~1,686,822 as of Dec 14, 2026 (+2,711 in that 24h). Zelensky (Aug 11): Russia sustained ~225,500 losses in 2026 alone (131,000 killed, 93,000 wounded) against only ~221,000 recruited — losses now outpacing recruitment, feeding assessments of a coming mobilization wave.",
+    "contestNote": "Russia does not publish figures. Meduza and Mediazona estimate about 490,000 registered deaths through September 2026. Ukraine's count of losses includes the wounded and is not independently verified.",
     "deltaDetail": {
-      "value": 1950,
+      "value": 1167,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "delta": "+1,250 in the latest 24 hours",
-    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-703-459-troops-in-ukraine-since-feb-24-2022/"
+    "lastUpdated": "2026-12-25",
+    "delta": "+1,167 in the latest 24 hours",
+    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-704-626-troops-in-ukraine-since-feb-24-2022/"
   },
   {
     "id": "ukrainian-casualties",
@@ -26,27 +26,26 @@
     "contested": true,
     "contestNote": "Zelenskyy stated 55,000 killed (2026); UALosses project documented 86,142 by name + 89,000+ MIA. CSIS estimates 125,000–150,000 killed. Western officials (Feb 2026): 250K–300K total KIA+WIA.",
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.irishtimes.com/world/europe/2026/07/01/troop-casualties-in-ukraine-war-top-2-million-study-finds/"
   },
   {
     "id": "civilian-casualties-un",
     "label": "Verified Civilian Deaths (UN)",
-    "value": "17,994+",
+    "value": "18,342+",
     "color": "red",
-    "source": "UN HRMMU via Ukrainska Pravda (Nov 17, 2026; through Oct 2026)",
+    "source": "UN's DiCarlo to Security Council, via SANA (Dec 2026)",
     "contested": true,
-    "contestNote": "UN emphasizes real figures are considerably higher due to underreporting. 2025 was deadliest year for civilians since 2022; 31% rise over 2024. Jan–Oct 2026: 2,957 killed.",
-    "delta": "+2,822 since Jan 2026",
-    "deltaNote": "31% rise over 2024",
+    "contestNote": "The UN says the real figure is likely considerably higher. Its monitors counted 3,305 civilians killed from January to November 2026.",
+    "delta": "+348 since the Nov 17 count",
     "deltaDetail": {
-      "value": 2822,
+      "value": 348,
       "direction": "up",
-      "period": "since Jan 2026"
+      "period": "since Nov 17, 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "sourceUrl": "https://www.pravda.com.ua/eng/news/2026/11/17/8063349/"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://sana.sy/en/international/2368557/"
   },
   {
     "id": "territory-occupied",
@@ -57,7 +56,7 @@
     "contested": true,
     "contestNote": "Russia annexed Donetsk, Luhansk, Zaporizhzhia, and Kherson oblasts in Sep 2022, but doesn't fully control all four. Heavy fighting ongoing in Pokrovsk, Kostiantynivka, Lyman sectors. Russian advances in Zaporizhzhia oblast now ~7 km from provincial capital.",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://euromaidanpress.com/2026/01/02/russia-seized-4336-km%C2%B2-of-ukraine-in-2025-nearly-double-2023-2024-combined-losses/"
   },
   {
@@ -68,7 +67,7 @@
     "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
     "contested": false,
     "deltaNote": "Our sum: 5.7 million abroad and 3.7 million inside the country",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-25",
     "trend": "down",
     "sourceUrl": "https://en.interfax.com.ua/news/general/1254811.html"
   },
@@ -77,10 +76,11 @@
     "label": "Frozen Russian State Assets",
     "value": "~$300B",
     "color": "blue",
-    "source": "G7 / EU (2025)",
+    "source": "The Moscow Times (Sep 10, 2026)",
     "contested": false,
     "contestNote": "Primarily held in Euroclear, Belgium (~€210B). G7 using interest (~$3B/year) to back $50B Ukraine loan. EU maintains freeze; US Treasury issued 30-day oil waiver in Mar 2026.",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.themoscowtimes.com/2026/09/10/belgiums-golden-goose-is-keeping-billions-from-ukraine-a93661"
   },
   {
     "id": "war-day-count",
@@ -103,14 +103,13 @@
   {
     "id": "western-aid-total",
     "label": "Total Western Aid to Ukraine",
-    "value": "$250B+",
+    "value": "€400 billion",
     "color": "green",
-    "source": "Kiel Institute / US DoD (through early 2026)",
-    "contested": false,
-    "contestNote": "Includes US, EU, Germany, UK, Canada and other allies. US-Ukraine minerals deal signed Apr 2025 counts future US military aid as fund contributions. NATO targeting additional $15B in 2026.",
-    "delta": "$61B US Apr 2024",
-    "deltaNote": "Largest single US package; minerals deal signed Apr 30, 2025",
+    "source": "PiQ Markets, citing Kiel Ukraine Support Tracker Release 32 (aid allocated to Oct 31, 2026)",
+    "contested": true,
+    "contestNote": "Military, financial and humanitarian aid allocated, not pledged. The largest shares are the US (€116 billion) and EU institutions (€110 billion).",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://piqmarkets.com/infographics/governments-allocated-400-billion-of-aid-to-ukraine-from-2022-to-2026"
   }
 ]

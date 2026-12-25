@@ -48,5 +48,41 @@
       }
     ],
     "eventConfidence": "verified"
+  },
+  {
+    "id": "meta-pqc-migration-end-2027-whatsapp",
+    "year": "Dec 21, 2026",
+    "title": "Meta aims to finish post-quantum upgrades by end of 2027 and starts WhatsApp rollout",
+    "type": "computing",
+    "detail": "Meta said it is speeding up its move to post-quantum cryptography and plans to complete its planned mitigations by the end of 2027, starting with critical systems. It has begun adding hybrid protection, which layers new algorithms on existing ones, to WhatsApp's end-to-end encryption, first in one-to-one messages on mobile and web. More surfaces are to follow in the first half of 2027. Meta cited AI labs' progress on the computing cost of breaking standard algorithms, while saying this does not mean encryption can be broken now.",
+    "whyItMatters": "Microsoft also targets the end of 2027, and WhatsApp's change starts putting the new protection into private messages between users.",
+    "sources": [
+      {
+        "name": "Engineering at Meta",
+        "tier": 4,
+        "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+        "pole": "western"
+      },
+      {
+        "name": "Ynetnews",
+        "tier": 2,
+        "url": "https://www.ynetnews.com/tech-and-digital/article/rkjblc511xx",
+        "pole": "middle_eastern"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.ynetnews.com/tech-and-digital/article/rkjblc511xx",
+        "thumbnail": "https://ynet-pic1.yit.co.il/cdn-cgi/image/format=auto/picserver6/crop_images/2026/12/24/ByU0vI9Z7g/ByU0vI9Z7g_0_0_2500_1406_0_x-large.jpg",
+        "caption": "WhatsApp post-quantum encryption",
+        "source": "Ynetnews",
+        "width": 1024,
+        "height": 576,
+        "format": "webp",
+        "bytes": 14380
+      }
+    ],
+    "eventConfidence": "official_claim"
   }
 ]

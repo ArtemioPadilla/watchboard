@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-25",
+    "title": "Super El Niño 2026 Update — Dec 25, 2026",
+    "summary": "The Paraguay River passed its 1983 flood record at Asunción and at Clorinda in Argentina on December 24. The December 21 landslide in southern Peru has killed at least 64 people, and in Bolivia 26 miners were rescued from a flooded mine where one died. In southern Mozambique, drought has put about 19,000 people in one district at risk of extreme hunger.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "casualties",
+      "upcoming",
+      "meta",
+      "coverage"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:29:44Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-25",
     "title": "Breaking: The Paraguay River at Asunción rose to 9.01 metres, a record level dating from 1983…",
     "summary": "The Paraguay River at Asunción rose to 9.01 metres, a record level dating from 1983, amid El Niño, El Nuevo Diario reported on December 25.",
     "summaryEs": "El río Paraguay subió en Asunción a 9,01 metros, igualando la marca récord de 1983, en medio de El Niño, según El Nuevo Diario.",
@@ -218,6 +238,20 @@
       "model": "claude",
       "generatedAt": "2026-12-18T21:47:38.601Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Super El Niño 2026 Tracker Update — Wed Dec 16, 2026",
+    "summary": "A landslide struck the Ascensión district of Huancavelica on the night of December 16, after days of heavy rain and hail broke a water channel.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.567Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -749,50 +783,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-28T21:00:41.547Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-22",
-    "title": "Breaking: Weather Channel forecasters warn of a historic super El Niño pattern expected to",
-    "summary": "Weather Channel forecasters warn of a historic super El Niño pattern expected to dominate fall and winter conditions across the US and broader Northern Hemisphere.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-22T20:45:21.815Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "Super El Niño 2026 Tracker Update — Fri Sep 18, 2026",
-    "summary": "Cocoa futures fell to roughly $5,330-5,386/tonne on Sept.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.884Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "title": "Super El Niño 2026 Tracker Update — Thu Sep 17, 2026",
-    "summary": "A TIME feature published Sept.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.884Z",
       "pipeline": "ensure-digests"
     }
   }

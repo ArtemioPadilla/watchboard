@@ -35,7 +35,7 @@
     "year": "Dec 22, 2026",
     "title": "Israeli drone strike on a car kills three in central Gaza City",
     "type": "military",
-    "detail": "At least three people were killed in a drone-launched missile strike on a car on Al Jalaa Street in central Gaza City on Tuesday, Dec 22, Gaza's civil defence told Al Jazeera. A spokesperson said fire crews were working to put out the resulting fire and expected \"a large number\" of burn victims. Al Jazeera said Israeli attacks had killed five people across the Gaza Strip and injured 13 since dawn, despite the ongoing ceasefire. Hospital sources said a woman killed by Israeli gunfire in Jabalia was among the victims, and an earlier drone strike on an apartment west of Gaza City killed one Palestinian. In a later Al Jazeera update on Dec 22, Israeli fire and air strikes had killed five Palestinians, including two women, and wounded 18 others, as Israel's new defence minister vowed to prevent Hamas from rebuilding its military capabilities.",
+    "detail": "A drone-launched missile hit a car on Al Jalaa Street in central Gaza City on Tuesday, Dec 22, killing at least three people, Gaza's civil defense told Al Jazeera. Ynetnews reported that Israeli security officials said a strike on a Gaza City municipal vehicle targeted a Hamas naval commander. Across Gaza, Israeli fire and airstrikes killed five Palestinians, including two women, and wounded 18 that day, Al Jazeera reported. Hospital sources said one woman was killed by Israeli gunfire in Jabalia.",
     "sources": [
       {
         "name": "Al Jazeera",
@@ -49,6 +49,13 @@
         "tier": 2,
         "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza",
         "pole": "middle_eastern"
+      },
+      {
+        "name": "Ynetnews",
+        "tier": 2,
+        "url": "https://www.ynetnews.com/article/rj0wh11uzxl",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-22T14:56:24Z"
       }
     ],
     "media": [
@@ -70,21 +77,26 @@
   {
     "id": "liberman-visits-gaza-orders-idf-prepare-hamas-disarmament-failure-dec-22",
     "year": "Dec 22, 2026",
-    "title": "Liberman visits Gaza and orders IDF to prepare for possible failure of Hamas disarmament efforts, Ynetnews reports",
+    "title": "Liberman visits Gaza and orders the army to prepare in case Hamas disarmament fails",
     "type": "mobilize",
-    "detail": "Liberman visited Gaza and ordered the Israel Defense Forces to prepare for a possible failure of efforts to disarm Hamas, Ynetnews reported on Dec 22, 2026.",
+    "detail": "Defense Minister Avigdor Liberman visited Gaza on Tuesday, Dec 22, with Chief of Staff Eyal Zamir and Southern Command chief Yaniv Asor. He told them to prepare for the possibility that efforts to disarm Hamas fail. His office said Israel will keep its commitments to the Board of Peace and President Donald Trump's 20-point plan. \"We will not allow Hamas to rebuild its military capabilities and once again pose a threat to the State of Israel,\" he said. It was his first visit to Gaza since returning to office.",
     "sources": [
       {
-        "name": "Ynetnews (via Google News)",
+        "name": "Ynetnews",
         "tier": 2,
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Ua1RXbUUwYWRtYk5fRW9ZV0J3MTJUT3BocC0teEhDSkZzQXNkTVRBWkV6N0c0Vmp5V1hoaWx1NXpJVUtoa3lVcGdyNHpBU3plMUpFTHZMQQ?oc=5",
+        "url": "https://www.ynetnews.com/article/rj0wh11uzxl",
         "pole": "middle_eastern",
         "publishedAt": "2026-12-22T14:56:24Z"
+      },
+      {
+        "name": "The Times of Israel",
+        "tier": 2,
+        "url": "https://www.timesofisrael.com/liveblog_entry/liberman-tours-gaza-vows-hamas-will-not-be-allowed-to-pose-a-threat-to-israel",
+        "pole": "middle_eastern"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only the Google News aggregator link, with the Ynetnews headline, was available; the original Ynetnews article could not be resolved or read.",
+    "eventConfidence": "verified",
+    "whyItMatters": "He has given the Board of Peace three months to disarm Hamas, after which he says Israel will act using all means at its disposal.",
     "media": []
   },
   {
@@ -104,6 +116,78 @@
     ],
     "eventConfidence": "verified",
     "confidenceReason": "Infobae (tier 2) carries the EFE report of Trump's remarks to reporters.",
+    "media": []
+  },
+  {
+    "id": "idf-kills-hamas-naval-officer-soldiers-abduction-dec-24",
+    "year": "Dec 22, 2026",
+    "title": "IDF says it killed Hamas naval officer who helped abduct three soldiers on October 7",
+    "type": "military",
+    "detail": "An Israeli airstrike in Gaza City on Tuesday, Dec 22, killed Momen Abu Mahdi, a company commander in Hamas's naval force, the Israel Defense Forces (IDF) said on Thursday. The IDF says he took part in the Oct 7, 2023 abduction of Sgt. Ron Sherman, Cpl. Nik Beizer and Staff Sgt. Tamir Nimrodi from a base near the Erez crossing. All three were taken alive and later killed by Israeli strikes, according to the army's own investigations. The IDF also said he had recently been advancing attacks and working to rebuild Hamas's capabilities.",
+    "sources": [
+      {
+        "name": "The Jerusalem Post",
+        "tier": 2,
+        "url": "https://www.jpost.com/israel-news/defense-news/article-919207",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T09:15:00Z"
+      },
+      {
+        "name": "The Times of Israel",
+        "tier": 2,
+        "url": "https://www.timesofisrael.com/liveblog_entry/idf-says-it-killed-hamas-commander-who-helped-abduct-troops-from-base-on-october-7/",
+        "pole": "middle_eastern"
+      }
+    ],
+    "status": "unverified",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The Jerusalem Post and The Times of Israel both report the military's announcement.",
+    "whyItMatters": "The three soldiers he is accused of abducting were all later killed by Israeli strikes, according to the army's own investigations.",
+    "media": []
+  },
+  {
+    "id": "idf-kills-islamic-jihad-naval-commander-gaza-city-dec-23",
+    "year": "Dec 22, 2026",
+    "title": "IDF says it killed Islamic Jihad naval commander Ayed Abed in Gaza City",
+    "type": "military",
+    "detail": "An Israeli airstrike in Gaza City on Tuesday, Dec 22, killed Ayed Abed, head of Palestinian Islamic Jihad's naval force, the Israel Defense Forces (IDF) and the Shin Bet security agency said on Wednesday. They said he was also deputy commander of the group's Gaza City sector and finance chief for northern Gaza, and had recently helped plan attacks on Israeli troops and civilians. The IDF said it used precision munitions and aerial surveillance to limit civilian harm.",
+    "sources": [
+      {
+        "name": "Ynetnews",
+        "tier": 2,
+        "url": "https://www.ynetnews.com/article/byloblybqe",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-23T14:30:01Z"
+      },
+      {
+        "name": "The Times of Israel",
+        "tier": 2,
+        "url": "https://www.timesofisrael.com/five-said-killed-in-strikes-across-gaza-on-wednesday/",
+        "pole": "middle_eastern"
+      }
+    ],
+    "status": "unverified",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Ynetnews and The Times of Israel both report the military's announcement.",
+    "whyItMatters": "The army says he was working to restore militant capabilities in Gaza in violation of the ceasefire.",
+    "media": []
+  },
+  {
+    "id": "un-seeks-4-billion-gaza-2027-appeal-dec-22",
+    "year": "Dec 22, 2026",
+    "title": "UN and partners seek $4 billion for Gaza in their 2027 aid appeal",
+    "type": "humanitarian",
+    "detail": "The UN and humanitarian partners asked on Dec 22 for $4.6 billion to help 3 million Palestinians in 2027, with $4 billion of it for Gaza's 2.1 million residents. They said funding fell to just over a third of requirements in 2026. Gains remain fragile, and most civilians remain displaced and unprotected from daily strikes, they said.",
+    "sources": [
+      {
+        "name": "UN OCHA oPt",
+        "tier": 1,
+        "url": "https://www.ochaopt.org/content/un-and-humanitarian-partners-appeal-us46-billion-assist-3-million-people-across-occupied-palestinian-territory",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "verified",
+    "whyItMatters": "This year's appeal got just over a third of what it asked for, while most civilians in Gaza are still displaced.",
     "media": []
   }
 ]

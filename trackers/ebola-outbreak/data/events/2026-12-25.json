@@ -2,22 +2,26 @@
   {
     "id": "drc-ebola-death-toll-nears-7000-dec-25",
     "year": "Dec 25, 2026",
-    "title": "Ebola death toll in DR Congo nears 7,000, health institute says",
+    "title": "Africa CDC puts Congo's confirmed Ebola death toll at 6,955",
     "type": "health.outbreak",
-    "detail": "NAMPA reported the figure on Dec 25, 2026, attributing it to a health institute in the Democratic Republic of the Congo (DRC).",
+    "detail": "The Africa Centres for Disease Control and Prevention (Africa CDC) counted 13,828 confirmed cases, 6,955 deaths and 3,908 recoveries in the Democratic Republic of the Congo (DRC), with data to Dec. 22. Across five countries the totals were 13,859 cases and 6,959 deaths, a fatality rate of 50.2%. The DRC is the only country listed with active transmission.",
+    "whyItMatters": "About half of the people with a confirmed infection have died, and Congo is the only country where Africa CDC still lists active transmission.",
     "sources": [
       {
-        "name": "NAMPA (via Google News)",
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://www.aa.com.tr/fr/sante/ebola-le-bilan-s-alourdit-%C3%A0-6-959-morts-dans-cinq-pays/4171076",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "The Star (Kenya)",
         "tier": 3,
-        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9VdTcxME5rUXI0WVhkeWdUT1B0bm1xcVotN3FlQUdsazBzMUYyZTZHZ0tNeXVwOHZXNEdPNXJWZm9CTVJOS3JZUS1hRQ?oc=5",
-        "pole": "international",
-        "publishedAt": "2026-12-25T11:33:12Z"
+        "url": "https://www.the-star.co.ke/news/2026-12-25-ebola-death-toll-reaches-6959-as-africa-cdc-calls-for-sustained-response",
+        "pole": "international"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidence": "medium",
-    "confidenceReason": "Only the headline was available through Google News; the NAMPA article could not be opened and no second source carried it. The headline gives no exact count and no reference date, so the event is filed under the day of the report.",
+    "eventConfidence": "official_claim",
+    "confidence": "high",
     "media": []
   }
 ]

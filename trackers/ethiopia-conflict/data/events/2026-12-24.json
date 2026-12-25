@@ -28,7 +28,7 @@
     "year": "Dec 24, 2026",
     "title": "Ethiopia reaffirms neutrality in Sudan war, says RSF told not to attack from Ethiopian soil",
     "type": "diplomacy.statement",
-    "detail": "Ethiopia's government said on Thursday it remains neutral in Sudan's civil war and has told Rapid Support Forces (RSF) elements along the Ethiopia-Sudan border to stay away from Ethiopian borders, and that no attacks on Sudan will be launched from Ethiopian territory. The statement, posted by Prime Minister Abiy Ahmed on X, followed accusations from Khartoum. Addis Ababa renewed an offer to host dialogue between the parties to the Sudanese conflict, which Khartoum has already rejected.",
+    "detail": "Ethiopia said on Thursday it remains neutral in Sudan's civil war and has told Rapid Support Forces (RSF) elements along the border to stay away, with no attacks on Sudan to be launched from its territory. The statement, posted by Prime Minister Abiy Ahmed on X, followed accusations from Khartoum. He stopped short of confirming that RSF fighters are stationed inside Ethiopia, Middle East Eye reported. Abiy renewed an offer to host talks, which Khartoum has already rejected. He also discussed regional developments by phone with Saudi Crown Prince Mohammed bin Salman.",
     "sources": [
       {
         "name": "Infobae (EFE)",
@@ -36,10 +36,74 @@
         "url": "https://www.infobae.com/america/agencias/2026/12/24/etiopia-dice-que-no-se-lanzaran-ataques-de-paramilitares-sudaneses-desde-territorio-etiope/",
         "pole": "western",
         "publishedAt": "2026-12-24T17:18:06Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://aljazeera.com/news/2026/12/24/ethiopias-abiy-warns-sudans-paramilitary-rsf-to-stay-away-from-border",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T18:01:52Z"
+      },
+      {
+        "name": "Middle East Eye",
+        "tier": 2,
+        "url": "https://www.middleeasteye.net/news/ethiopia-acknowledges-rsf-presence-sudan-border-warns-attacks-soil",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T13:26:45Z"
       }
     ],
     "confidence": "high",
     "eventConfidence": "official_claim",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.middleeasteye.net/news/ethiopia-acknowledges-rsf-presence-sudan-border-warns-attacks-soil",
+        "thumbnail": "https://www.middleeasteye.net/sites/default/files/styles/crop_16_9/public/images-story/ethiopia-abiy-moscow-september-2025-evgenia-novozhenina-afp.jpg.jpg?itok=uJ2icA1u",
+        "caption": "Prime Minister Abiy Ahmed, file photo of Sep 2025",
+        "source": "Middle East Eye",
+        "width": 1024,
+        "height": 576,
+        "format": "jpeg",
+        "bytes": 60869
+      }
+    ]
+  },
+  {
+    "id": "sudan-says-ethiopia-drones-hit-gedaref-villages-dec-24",
+    "year": "Dec 24, 2026",
+    "title": "Sudan says drones from Ethiopia hit villages in Gedaref and reserves the right to respond",
+    "type": "diplomacy.statement",
+    "detail": "Sudan's army said on Thursday that drones launched from Ethiopia had struck border areas in Gedaref state, and reserved the right to respond. Sudan's foreign ministry said drones hit the villages of Basinda and Taya, near Doka, this week. The army said two drones crossed from Ethiopia on December 22 and 23, hitting sites that included civilian areas. Getachew Reda, an adviser to Ethiopia's prime minister, accused Sudan's army of repeatedly attacking Ethiopia.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://aljazeera.com/news/2026/12/24/ethiopias-abiy-warns-sudans-paramilitary-rsf-to-stay-away-from-border",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T18:01:52Z"
+      },
+      {
+        "name": "Middle East Eye",
+        "tier": 2,
+        "url": "https://www.middleeasteye.net/news/ethiopia-acknowledges-rsf-presence-sudan-border-warns-attacks-soil",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T13:26:45Z"
+      },
+      {
+        "name": "Arab News (AFP)",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia-3017734",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T07:34:30Z"
+      }
+    ],
+    "weaponTypes": [
+      "drone"
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The launches from Ethiopia are Sudan's claim; Ethiopia denies attacking and no independent confirmation was seen.",
+    "whyItMatters": "The warning came a day before Sudan's army reported RSF fighters attacking its positions from across the same border.",
     "media": []
   }
 ]

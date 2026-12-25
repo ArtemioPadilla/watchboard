@@ -2,9 +2,9 @@
   {
     "id": "north-darfur-drone-strike-commercial-vehicles-16-killed-dec-23",
     "year": "Dec 23, 2026",
-    "title": "Drone strike on commercial vehicles kills 16 in North Darfur, RSF-aligned ministry says, Sudan Tribune reports",
+    "title": "Drone strike on commercial vehicles in North Darfur kills 16, RSF-aligned ministry says",
     "type": "conflict.assault",
-    "detail": "A drone strike on commercial vehicles in North Darfur killed 16 people, according to a ministry aligned with the Rapid Support Forces (RSF), Sudan Tribune reported on December 23, 2026.",
+    "detail": "A drone struck two commercial vehicles in the Um Kadada area of North Darfur on Wednesday, Dec 23, 2026. The health ministry of the administration aligned with the Rapid Support Forces (RSF) said 16 civilians were killed and more than 10 wounded, and blamed the army. A medical source told AFP that 12 were killed and 23 wounded. The army had not commented.",
     "sources": [
       {
         "name": "Sudan Tribune (via Google News)",
@@ -12,11 +12,64 @@
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9nN3RFWGlnTWJBdHhnQWRUOERXRXBDdGRxT2kweFo1YTR4NklUTkV0Z2Q3ZnVncF9VeEFERTRPRUFPQkFFLVdDak83Um5PZ205?oc=5",
         "pole": "international",
         "publishedAt": "2026-12-23T22:39:37Z"
+      },
+      {
+        "name": "The Sudan Times",
+        "tier": 3,
+        "url": "https://thesudantimes.com/sudan/saf-drone-strike-um-kaddada-north-darfur/",
+        "pole": "international",
+        "publishedAt": "2026-12-23T23:08:18Z"
+      },
+      {
+        "name": "Arab News (AFP)",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/drone-attack-kills-12-in-sudans-darfur-medical-source-3017659",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T13:49:31Z"
       }
     ],
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) was available and the original Sudan Tribune article could not be opened; only the headline supports the event. The toll comes from an RSF-aligned ministry.",
+    "weaponTypes": ["drone"],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Tolls differ between the RSF-aligned ministry and a medical source, and who fired the drone is not independently confirmed.",
     "media": []
+  },
+  {
+    "id": "umm-kadada-drone-attack-12-killed-north-darfur-dec-24",
+    "year": "Dec 23, 2026",
+    "title": "Drone attack on paramilitary-held Umm Kadada in North Darfur kills 12 and wounds 23, medical source tells AFP",
+    "type": "conflict.assault",
+    "detail": "Twelve people were killed and 23 wounded in a drone attack on the Al-Naeem area of Umm Kadada, a North Darfur town held by the paramilitary Rapid Support Forces (RSF), a medical source told AFP. AFP dated the attack to Thursday, Dec 24, but the RSF-aligned administration's toll of 16 dead had already been reported on Wednesday, Dec 23. The army had not commented.",
+    "sources": [
+      {
+        "name": "Arab News (AFP)",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/drone-attack-kills-12-in-sudans-darfur-medical-source-3017659",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T13:49:31Z"
+      },
+      {
+        "name": "The Sudan Times",
+        "tier": 3,
+        "url": "https://thesudantimes.com/sudan/saf-drone-strike-um-kaddada-north-darfur/",
+        "pole": "international",
+        "publishedAt": "2026-12-23T23:08:18Z"
+      }
+    ],
+    "weaponTypes": ["drone"],
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Toll comes from a single unnamed medical source quoted by AFP. AFP's day for the attack conflicts with reports published on Dec 23.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.arabnews.com/middle-east/drone-attack-kills-12-in-sudans-darfur-medical-source-3017659",
+        "thumbnail": "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1798120252213-f884897c6e7bef24.webp",
+        "caption": "Drone attack kills 12 in Sudan's Darfur: medical source",
+        "source": "Arab News",
+        "width": 1600,
+        "height": 1067,
+        "format": "webp",
+        "bytes": 707506
+      }
+    ]
   }
 ]

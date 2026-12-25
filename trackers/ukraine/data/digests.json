@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-12-25",
+    "title": "Ukraine Update — Dec 25, 2026",
+    "summary": "The Christmas truce largely held into its second day, though Russia and Ukraine accused each other of violations and the Kremlin said it had no concrete proposal to extend it. SpaceX acknowledged slowing Starlink in Ukraine over drone use, which Kyiv disputes. Parliament dismissed central bank governor Andriy Pyshnyi, and Trump said Patriot missiles would reach Ukraine through NATO allies.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "claims",
+      "political",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:24:10Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-25",
     "title": "Breaking: Russian attacks killed two people and injured 10 across Ukraine despite the Christmas…",
     "summary": "Russian attacks killed two people and injured 10 across Ukraine despite the Christmas ceasefire, including a strike on a Kherson apartment building on Christmas Eve, reported on 25 December 2026.",
     "summaryEs": "Ataques rusos mataron a dos personas e hirieron a 10 en Ucrania pese a la tregua de Navidad, incluido un ataque contra un edificio de departamentos en Jersón en Nochebuena.",
@@ -759,35 +778,6 @@
       "method": "heuristic",
       "generatedAt": "2026-11-08T19:05:56.359Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-11-03",
-    "title": "Ukraine History Tracker Update — Tue Nov 3, 2026",
-    "summary": "Overnight Nov 2-3 Russia struck energy facilities in Odesa, Cherkasy, Zhytomyr, Vinnytsia, Kharkiv, Dnipro, Chernivtsi, Chernihiv and Rivne oblasts.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-11-06T20:50:53.851Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-11-02",
-    "title": "Ukraine Update — Nov 2, 2026",
-    "summary": "A Russian overnight missile and drone attack on Oct 29-30 targeted Kyiv, Poltava and Dnipropetrovsk regions; Ukraine's Air Force reports 99 targets downed or jammed, and one person was killed in Kyiv's Dniprovskyi district. The Oleshky local ceasefire reportedly held through its first days. Technical-level talks in Abu Dhabi are still unscheduled per AP; a Kyiv Post Nov 6-10 window was not independently confirmed. No other verified events were found for Oct 31-Nov 2.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-02T22:49:16.130Z",
-      "pipeline": "update-data"
     }
   }
 ]

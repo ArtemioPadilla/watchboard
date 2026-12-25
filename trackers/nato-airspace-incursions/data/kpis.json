@@ -2,38 +2,39 @@
   {
     "id": "kpi-total-incursions",
     "label": "Confirmed Incursion Incidents",
-    "value": "34+",
+    "value": "43+",
     "color": "amber",
-    "source": "Aggregated NATO member-state defence ministry reports, Mar 23 – Sep 18, 2026",
+    "source": "Romanian Defense Ministry figures for 2026 alone, as of Dec 19 (YAC News)",
+    "sourceUrl": "https://www.yacnews.com/romania-drone-incursions-nato-black-sea-seventh-shootdown/",
     "contested": true,
-    "contestNote": "Governments count differently: Romania's defence ministry lists 27 drone incursions in 2026, its foreign ministry 44 since the start of the war. Poland's intercepts of Russian Il-20 flights are left out, since officials confirmed no violation.",
+    "contestNote": "Romania's 43 airspace violations in 2026 are a floor: other members' incidents come on top, and governments count differently. Poland's intercepts of Russian Il-20 flights are left out, since officials confirmed no violation.",
     "trend": "up",
-    "delta": "+2 since Sep 12",
-    "deltaDetail": { "value": 2, "direction": "up", "period": "since Sep 12" },
-    "deltaNote": "Romania's own incursion dashboard rose from 25 to 27 confirmed 2026 incursions per Sep 17 AP reporting",
-    "lastUpdated": "2026-09-18T19:20:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "kpi-nato-shootdowns",
     "label": "Drones Downed by NATO Forces",
-    "value": "8",
+    "value": "11+",
     "color": "red",
-    "source": "Estonia (May 19), Latvia (Jun 8, Aug 14), Romania (Jul 26, Aug 11 x2, Aug 16, Aug 20)",
+    "source": "Romania 7 (Defense Ministry figures, Dec 19), Latvia 2, Estonia 1, Lithuania 1",
     "contested": false,
-    "delta": "+1 since Aug 16",
-    "deltaNote": "Neptun Deep gas project drone destroyed by Romanian F-16 cannon fire (Aug 20) — first gun kill of the wave",
+    "delta": "+3 since Aug 20",
+    "deltaDetail": { "value": 3, "direction": "up", "period": "since Aug 20" },
+    "deltaNote": "Counts drones only; the missile Finland shot down on Dec 23 is not included.",
     "trend": "up",
-    "lastUpdated": "2026-08-23T14:56:25.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "kpi-member-states-affected",
     "label": "NATO Members With Confirmed Incursions",
-    "value": "6",
+    "value": "8",
     "color": "amber",
-    "source": "Poland, Romania, Latvia, Lithuania, Estonia, Germany (Finland non-NATO-incursion also affected)",
+    "source": "Poland, Romania, Latvia, Lithuania, Estonia, Germany, Finland and Bulgaria",
     "contested": false,
-    "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "trend": "up",
+    "delta": "+2 since Aug 20",
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since Aug 20" },
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "kpi-days-since-first-incursion",
@@ -56,7 +57,7 @@
     "source": "Latvian PM Evika Siliņa resigned May 15, 2026 after coalition collapse over drone response",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.abc.net.au/news/2026-05-15/latvian-pm-resigns-over-ukrainian-drones/106681974"
   },
   {

@@ -27,15 +27,14 @@
   {
     "id": "idp-population",
     "label": "Internally Displaced Persons",
-    "value": "~4 million",
+    "value": "3.35 million",
     "color": "amber",
-    "source": "UNHCR / OCHA Mar 2026",
+    "source": "UNHCR estimate as of Oct 31, 2026, via Human Rights Research Center (Dec 15, 2026)",
     "contested": false,
-    "contestNote": "50,000+ newly displaced by SNA seizure of Baidoa (late March 2026); multiple aid agencies suspended operations in Bay Region",
-    "delta": "+50,000 from Baidoa clashes",
-    "deltaNote": "SNA seizure of Southwest State capital added new displacement wave atop existing drought/conflict crisis",
-    "trend": "up",
-    "lastUpdated": "2026-04-01T00:00:00.000Z"
+    "contestNote": "UNHCR estimate of people displaced inside Somalia. It predates the fighting in Baidoa that began on Dec 6.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.humanrightsresearch.org/post/somalia-s-humanitarian-crisis-deepens-as-children-and-displaced-families-lose-access-to-essential-se"
   },
   {
     "id": "food-insecure",
@@ -48,7 +47,7 @@
     "delta": "Baidoa famine risk lifted Nov 25; 5.3M projected Crisis+ (from 5.4M)",
     "deltaNote": "FSNAU revised the Sep 23 projection: slightly fewer people in Crisis+ and the Baidoa famine-risk finding withdrawn.",
     "trend": "down",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": -0.1,
       "direction": "down",
@@ -70,32 +69,38 @@
   {
     "id": "aussom-troops",
     "label": "AUSSOM Authorized Strength",
-    "value": "~12,626",
+    "value": "11,826",
     "color": "red",
-    "source": "UNSC Resolution 2809 / AU / ChimpReports Jul 1, 2026 / Reuters Sep 18, 2026",
+    "source": "The Defense Post, Dec 24, 2026",
+    "sourceUrl": "https://thedefensepost.com/2026/12/24/un-extends-somalia-mission/",
     "contested": false,
-    "delta": "US grants UN 12-month drawdown window (from Jan 2027) instead of immediate Dec 31, 2026 cutoff",
-    "deltaNote": "The US said in July 2026 it will stop supporting UNSOS, the UN office that supplies the force; in September it offered a 12-month drawdown from January 2027. AUSSOM's mandate expires on Dec 31, 2026.",
+    "delta": "-800 under the new resolution",
+    "deltaNote": "Resolution 2847, adopted on Dec 23, 2026, keeps the mission through Dec 31, 2027 and calls for 21 positions to be handed over or closed.",
+    "deltaDetail": {
+      "value": -800,
+      "direction": "down",
+      "period": "since Dec 2025"
+    },
     "trend": "down",
-    "lastUpdated": "2026-09-24T00:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "us-airstrikes-total",
     "label": "AFRICOM Airstrikes in Somalia (2026 YTD)",
-    "value": "83+ (Sep 17, 2026)",
+    "value": "107 (through Dec 9)",
     "color": "blue",
-    "source": "AFRICOM PR #36956 / GlobalSecurity.org Sep 18, 2026",
+    "source": "AFRICOM count, via Antiwar.com, Dec 17, 2026",
+    "sourceUrl": "https://news.antiwar.com/2026/12/17/somalia-media-reports-us-special-operations-raid-in-northeastern-somalia/",
     "contested": true,
-    "contestNote": "Strikes confirmed by September 17, 2026; 2025's record was roughly 124-126. AFRICOM no longer discloses assessments of civilian harm.",
-    "delta": "+2 since Sep 11 (81→83+)",
-    "deltaNote": "Two strikes disclosed Sep 14 and Sep 18, 2026: Sep 14 near Saacow, Middle Juba, and Sep 17 on an Al-Shabaab weapons warehouse in the Sanaag region — AFRICOM's fifth disclosed Somalia strike in roughly three weeks, and its first in the north in this cluster. Pace remains the highest on record for Somalia.",
+    "contestNote": "Strikes AFRICOM has acknowledged. New America counts 113, including unacknowledged ones. AFRICOM no longer discloses assessments of civilian harm.",
+    "delta": "+24 since Sep 17",
     "deltaDetail": {
-      "value": 2,
+      "value": 24,
       "direction": "up",
-      "period": "since Sep 11"
+      "period": "since Sep 17"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-17T00:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "sna-strength",
@@ -112,19 +117,19 @@
   {
     "id": "piracy-hostages-2026",
     "label": "Piracy Hostages (Simultaneous, 2026)",
-    "value": "~49 hostages — 3 vessels held",
+    "value": "22 seafarers on 1 vessel",
     "color": "red",
-    "source": "Arab News / Dawan Africa / Marine Insight Sep 25-26, 2026 / IMO",
-    "contested": true,
-    "contestNote": "Our sum of three ships: Honour 25 (17 crew), MT Eureka (12) and MT Asana (~20). No full count by the IMO or EU NAVFOR has been published.",
-    "delta": "Sibu 1 (20 crew) rescued by Puntland forces Sep 25; MT Asana (~20 crew) added to count as previously untracked",
-    "deltaNote": "The headline hostage count moves down primarily because Sibu 1's 20 crew were freed; the vessel count also drops from 4 to 3 currently held. The count includes MT Asana, seized in July.",
+    "source": "IMO, Oct 2, 2026",
+    "sourceUrl": "https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-secretary-general-mourns-seafarers-killed-during-rescue-of-hijacked-ship-.aspx",
+    "contested": false,
+    "contestNote": "Crew of the tanker Asana, seized in July. Honour 25, Eureka and Seamull were freed in late September. Asana was still reported held on Dec 21.",
+    "delta": "-27 since Sep 25",
     "deltaDetail": {
-      "value": -20,
+      "value": -27,
       "direction": "down",
-      "period": "since Sep 13"
+      "period": "since Sep 25"
     },
     "trend": "down",
-    "lastUpdated": "2026-09-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   }
 ]

@@ -9,7 +9,7 @@
     "delta": "+0.9pp vs advance estimate (+3.4%)",
     "deltaNote": "NOV 25: Q3 second estimate revised up to +4.3% annualized from +3.4% advance, on investment (software) and goods spending; Q2 +2.2%. Third estimate on Dec 23 left growth at +4.3% (CNBC).",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.9,
       "direction": "up",
@@ -41,14 +41,14 @@
     "label": "Global GDP Forecast 2026",
     "value": "3.1%",
     "color": "red",
-    "source": "IMF WEO April 2026 (released Apr 14, 2026)",
+    "source": "IMF World Economic Outlook, October 2026",
     "contested": true,
-    "contestNote": "Reference scenario 3.1%; adverse scenario (war continuation) 2.5%; severe scenario 2.0%. Headline inflation 4.4% globally. Mid-East & Central Asia region cut 2pp to 1.9%.",
+    "contestNote": "The IMF projects 3.4% growth in 2027 and global headline inflation of 4.7% in 2026.",
     "delta": "-0.2pp",
-    "deltaNote": "From Jan 2026 baseline 3.3%; adverse/severe scenarios -0.8pp to -1.3pp from baseline",
+    "deltaNote": "From the January 2026 forecast of 3.3%",
     "trend": "down",
-    "lastUpdated": "2026-04-18T12:00:00Z",
-    "sourceUrl": "https://www.imf.org/en/publications/weo/issues/2026/04/14/world-economic-outlook-april-2026"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026"
   },
   {
     "id": "us-unemployment",
@@ -60,7 +60,7 @@
     "delta": "-6,000 payrolls in November",
     "deltaNote": "November payrolls fell 6,000 against about 90,000 expected; September and October were revised down by a combined 78,000; average hourly earnings up 3% year over year",
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": -0.1,
       "direction": "down",
@@ -78,7 +78,7 @@
     "delta": "Core +0.1pp vs October (3.3%); headline -0.1pp vs October (3.9%, revised)",
     "deltaNote": "Earlier readings: 3.7% in July (core 3.3%) and 3.4% in August (core 3.0%).",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.1,
       "direction": "up",
@@ -94,7 +94,7 @@
     "source": "Federal Reserve target range (BIS policy-rate series), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.25,
       "direction": "up",
@@ -126,7 +126,7 @@
     "source": "U.S. Department of the Treasury, 2026-12-24",
     "contested": false,
     "delta": "+0.01 pp since Dec 23, +0.13 pp in 30 days, -0.13 pp in 90 days",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
   },
   {
@@ -137,7 +137,7 @@
     "source": "Conference Board (Dec 22, 2026)",
     "contested": false,
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://stockanalysis.com/news/conference-board-consumer-confidence-december-2026/",
     "deltaDetail": {
       "value": -10.2,
@@ -153,7 +153,7 @@
     "source": "University of Michigan, final December (Dec 18, 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/",
     "deltaDetail": {
       "value": 4.9,
@@ -164,14 +164,19 @@
   {
     "id": "vix-fear-gauge",
     "label": "S&P 500 Index",
-    "value": "7,349.16",
+    "value": "7,430.93",
     "color": "amber",
-    "source": "Reuters (Zawya, Dec 21, 2026 close)",
+    "source": "AP via The Korea Times (Dec 24, 2026 close)",
     "contested": false,
-    "delta": "+0.66% on Dec 21, fourth gain in a row",
+    "delta": "+52.49 points on Dec 24",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
-    "sourceUrl": "https://www.zawya.com/en/capital-markets/wall-st-closes-higher-for-fourth-straight-day-as-alphabet-meta-climb-3086509"
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {
+      "value": 52.49,
+      "direction": "up",
+      "period": "24h"
+    },
+    "sourceUrl": "https://www.koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week"
   },
   {
     "id": "china-gdp-2025",
@@ -181,7 +186,7 @@
     "source": "National Bureau of Statistics of China (Oct 21, 2026)",
     "contested": true,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html",
     "deltaDetail": {
       "value": 0.2,
@@ -197,7 +202,7 @@
     "source": "Bank of Japan decision via Al Jazeera, 2026-12-18",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.25,
       "direction": "up",

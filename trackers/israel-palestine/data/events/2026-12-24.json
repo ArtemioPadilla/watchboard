@@ -1,38 +1,5 @@
 [
   {
-    "id": "netanyahu-supporters-arrested-beersheba-riots-dec-24",
-    "year": "Dec 24, 2026",
-    "title": "14 Netanyahu supporters arrested during riots in southern Israel, Anadolu reports",
-    "type": "politics.protest",
-    "detail": "Anadolu Agency reported on 24 December 2026 that 14 supporters of Benjamin Netanyahu were arrested during riots in southern Israel. According to the report, right-wing protesters chased a bus driven by an Arab driver and chanted racist slogans in Beersheba.",
-    "sources": [
-      {
-        "name": "Anadolu Agency",
-        "tier": 2,
-        "url": "https://aa.com.tr/en/middle-east/14-netanyahu-supporters-arrested-during-riots-in-southern-israel/4169291",
-        "pole": "middle_eastern",
-        "publishedAt": "2026-12-24T06:15:00Z"
-      }
-    ],
-    "eventConfidence": "unverified",
-    "confidenceReason": "Single tier 2 source; only the headline and description were available, so the exact date and circumstances of the riots are not given.",
-    "lastUpdated": "2026-12-24",
-    "media": [
-      {
-        "type": "image",
-        "url": "https://aa.com.tr/en/middle-east/14-netanyahu-supporters-arrested-during-riots-in-southern-israel/4169291",
-        "thumbnail": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/24/thumbs_b_c_bd06ec79f6b4d0088c390a22df9ad1a1.jpg",
-        "caption": "14 Netanyahu supporters arrested during riots in southern Israel",
-        "source": "Anadolu Agency",
-        "width": 864,
-        "height": 486,
-        "format": "jpeg",
-        "bytes": 91231
-      }
-    ],
-    "status": "unverified"
-  },
-  {
     "id": "khan-younis-strike-kills-couple-rantisi-generator-fails-dec-24",
     "year": "Dec 24, 2026",
     "title": "Israeli strike kills two in Khan Younis as a second generator fails at Gaza's al-Rantisi children's hospital",
@@ -55,9 +22,10 @@
   {
     "id": "idf-west-bank-chief-ashamed-settler-attacks-dec-24",
     "year": "Dec 24, 2026",
-    "title": "IDF West Bank chief says he is ashamed of failure to curb settler attacks, Haaretz reports",
+    "title": "Israeli army's West Bank commander says he is ashamed of failure to stop settler violence",
     "type": "diplomacy.statement",
-    "detail": "Haaretz reported on 24 December 2026 that the Israel Defense Forces' (IDF) West Bank chief said he is ashamed of the failure to curb settler attacks on Palestinians. The senior officer warned that enforcement could trigger months of severe violence against Israeli forces. The report notes a recent settler raid on a village near Nablus that left five Palestinians, including an 11-year-old boy, wounded.",
+    "detail": "Brig. Gen. Kobi Heller, who commands the army's West Bank division, told the High Court on Dec 24 that \"we are all failing\" against nationalist crime and that he was ashamed of it. The hearing concerned the Tubasi family, forced from its home in Jalud, near Nablus, in July. Haaretz reported that Heller warned a crackdown could bring months of serious clashes with settlers. Later that day settlers vandalized a family's home in Jalud and set a fire near it; no suspects were caught, The Times of Israel reported.",
+    "whyItMatters": "The officer in charge of the army's West Bank division told Israel's High Court that the military is not managing to stop settler violence.",
     "sources": [
       {
         "name": "Haaretz",
@@ -65,12 +33,22 @@
         "url": "https://www.haaretz.com/west-bank/2026-12-24/ty-article/.premium/idf-west-bank-chief-ashamed-of-failure-to-curb-settler-attacks-on-palestinians/000001a2-a773-da91-afeb-efff32090000",
         "pole": "western",
         "publishedAt": "2026-12-24T10:43:50Z"
+      },
+      {
+        "name": "The Times of Israel",
+        "tier": 2,
+        "url": "https://www.timesofisrael.com/idf-west-bank-commander-says-hes-ashamed-over-failure-to-stop-settler-violence",
+        "pole": "western"
+      },
+      {
+        "name": "The Times of Israel",
+        "tier": 2,
+        "url": "https://www.timesofisrael.com/settlers-set-fire-near-palestinian-home-as-idf-admits-failure-to-protect-its-residents/",
+        "pole": "western"
       }
     ],
-    "eventConfidence": "unverified",
-    "confidenceReason": "The Haaretz page could not be opened; only its headline and feed description were available.",
-    "lastUpdated": "2026-12-24",
-    "status": "unverified",
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-25",
     "media": []
   },
   {
@@ -78,16 +56,22 @@
     "year": "Dec 24, 2026",
     "title": "Israeli military says another 120 people detained in West Bank campaign against Hamas and Islamic Jihad",
     "type": "conflict.coerce",
-    "detail": "The Times of Israel reported on 24 December 2026 that the Israeli military said another 120 people were detained in its campaign against Hamas and Islamic Jihad in the West Bank.",
+    "detail": "The Israeli military and the Shin Bet security service said on Dec 24 that more than 120 Hamas and Palestinian Islamic Jihad suspects had been arrested in the West Bank in the past week. About 370 have been detained since the campaign began some two weeks earlier, The Times of Israel reported.",
     "sources": [
       {
         "name": "The Times of Israel",
         "tier": 2,
         "url": "https://www.timesofisrael.com/liveblog_entry/military-says-another-120-detained-in-campaign-against-hamas-islamic-jihad-in-west-bank/",
         "pole": "western"
+      },
+      {
+        "name": "The Times of Israel",
+        "tier": 2,
+        "url": "https://www.timesofisrael.com/settlers-set-fire-near-palestinian-home-as-idf-admits-failure-to-protect-its-residents/",
+        "pole": "western"
       }
     ],
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "media": []
   },
   {
@@ -117,6 +101,51 @@
         "height": 1080,
         "format": "webp",
         "bytes": 58610
+      }
+    ]
+  },
+  {
+    "id": "bethlehem-christmas-eve-checkpoints-economic-crisis-dec-24",
+    "year": "Dec 24, 2026",
+    "title": "Thousands gather in Bethlehem for Christmas Eve despite checkpoints and economic crisis",
+    "type": "society.social",
+    "detail": "Palestinian scout bands marched into Manger Square on Dec 24, and about 600 police and security personnel were deployed. The Associated Press reported thousands in the square. Al Jazeera said Israeli checkpoints and an economic crisis kept many away. Hotel guests fell from 221,000 in the first half of 2023 to about 12,000 in the same period of 2026, according to the municipality.",
+    "sources": [
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/live-news/20261224-bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround",
+        "pole": "western",
+        "publishedAt": "2026-12-24T11:11:41Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/24/hundreds-of-palestinians-gather-in-bethlehem-for-christmas-eve-celebrations",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T13:35:54Z"
+      },
+      {
+        "name": "PBS NewsHour (Associated Press)",
+        "tier": 2,
+        "url": "https://www.pbs.org/newshour/world/thousands-gather-for-christmas-in-bethlehem",
+        "pole": "western",
+        "publishedAt": "2026-12-24T17:14:05Z"
+      }
+    ],
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-25",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.france24.com/en/live-news/20261224-bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround",
+        "thumbnail": "https://s.france24.com/media/display/cb4cfc90-ff8a-11f1-a1df-216aed18483f/w:1024/p:16x9/b6741c6f771ae06cf1a44a484a1e9faae6af4c62.jpg",
+        "caption": "Christmas preparations in Bethlehem",
+        "source": "France 24",
+        "width": 1024,
+        "height": 576,
+        "format": "jpeg",
+        "bytes": 118902
       }
     ]
   }

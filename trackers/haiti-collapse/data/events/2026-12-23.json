@@ -1,24 +1,5 @@
 [
   {
-    "id": "haiti-new-arrest-moise-assassination-case-dec-23",
-    "year": "Dec 23, 2026",
-    "title": "Haiti makes new arrest in Jovenel Moïse assassination case, UPI reports",
-    "type": "legal.judicial",
-    "detail": "Haiti has made a new arrest in the case over the assassination of President Jovenel Moïse, according to a UPI report published on Dec 23. Further details of the arrest were not available.",
-    "sources": [
-      {
-        "name": "UPI (via Google News)",
-        "tier": 2,
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcWdMWjA4cUVYSGt4aEJGYnFGSVptTmE3bmhfWGgwVnBxREFlOGl2LWlVUHVPMVJNX1hoZ1MwamJSMUV2Q2I4dWwwbEZ2UWpCbThvUnQ5cEFKSHNKcmMxMWVkU0RmWjNmQ05DbThSbi1LbF95b1VLWi1NeFVfeXZFN2phelRhY3dRckdtbk15Z0pQLU9mMVBRX1cxMXhvRnV5bHhHMzF4MnN2d1dQSkdmVlhR0gG3AUFVX3lxTFAzYkx6NGxtZFhuSTBPSXVMV3ZyTVhEcnZuekN4QXVYYWxwajRvLWNrMy1QQjRpb2QtOEZ0SWM3Mjg0akJYb3NRQ2wxcE5oLTN6NE9mVWZ6X0pTME03UXZTMk5HYTFkd2lsNm95Y3Zud2pnN0JzSnFyWjN0bktlSFFkNXNGWTB0LXN3czVFdGVqMTRCM2ROYnJUbWMwMHpZNU82S2pCczJ2ZHUzQ2R2czJDekFEY1F5VQ?oc=5",
-        "pole": "western",
-        "publishedAt": "2026-12-23T19:54:13Z"
-      }
-    ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only the headline of an aggregator link was available; the original UPI article could not be opened, so the identity of the person arrested and the circumstances are not known."
-  },
-  {
     "id": "ocha-launches-60-million-carrefour-emergency-plan-dec-23",
     "year": "Dec 23, 2026",
     "title": "UN and partners launch $60.1 million emergency plan for Carrefour as 39,000 flee gang violence",
@@ -31,6 +12,72 @@
         "url": "https://news.un.org/feed/view/en/story/2026/12/1169066",
         "pole": "international",
         "publishedAt": "2026-12-23T12:00:00Z"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidence": "high"
+  },
+  {
+    "id": "police-salvadoran-offensive-village-de-dieu-martissant-dec-23",
+    "year": "Dec 23, 2026",
+    "title": "Haitian police and Salvadoran troops attack the Village-de-Dieu gang in Martissant",
+    "type": "conflict.assault",
+    "detail": "The Haitian National Police (PNH), a government task force and Salvadoran troops began a new offensive early Wednesday against the Village-de-Dieu gang in Martissant, in Port-au-Prince. Police said they deployed 16 armored vehicles, drones and tactical equipment, and aim to make the year-end holidays safer. No casualties, arrests or seizures had been reported.",
+    "whyItMatters": "Martissant lies on National Road No. 2, which links the capital to Haiti's south.",
+    "sources": [
+      {
+        "name": "Le Nouvelliste",
+        "tier": 3,
+        "url": "https://lenouvelliste.com/article/275217/martissant-nouvelle-offensive-des-forces-de-lordre-dans-le-fief-du-gang-de-village-de-dieu",
+        "pole": "western",
+        "publishedAt": "2026-12-23T21:33:21Z"
+      },
+      {
+        "name": "Haiti Press Network",
+        "tier": 3,
+        "url": "https://www.hpninfo.com/post/port-au-prince-la-pnh-et-la-task-force-lancent-une-offensive-contre-les-gangs-%C3%A0-martissant-et-%C3%A0-vi",
+        "pole": "western",
+        "publishedAt": "2026-12-23T16:21:56Z"
+      },
+      {
+        "name": "Rio Times",
+        "tier": 3,
+        "url": "https://riotimesonline.com/haiti-martissant-offensive-village-de-dieu-gang",
+        "pole": "western",
+        "publishedAt": "2026-12-24T11:19:36Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://lenouvelliste.com/article/275217/martissant-nouvelle-offensive-des-forces-de-lordre-dans-le-fief-du-gang-de-village-de-dieu",
+        "thumbnail": "https://media.lenouvelliste.com/articles/2026-12-23/8e305ac0-c23a-4d9f-8c86-459727a8be31.jpg",
+        "caption": "Aerial view of Martissant",
+        "source": "Le Nouvelliste",
+        "width": 252,
+        "height": 160,
+        "format": "jpeg",
+        "bytes": 14276
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidenceReason": "Police announcement as reported by local outlets; no independent account of the results.",
+    "confidence": "medium"
+  },
+  {
+    "id": "el-salvador-replaces-293-soldiers-haiti-dec-23",
+    "year": "Dec 23, 2026",
+    "title": "El Salvador replaces 293 soldiers who asked to leave its Haiti mission",
+    "type": "conflict.mobilize",
+    "detail": "President Nayib Bukele announced on Wednesday that 293 Salvadoran soldiers who had spent two months in Haiti asked to return and were replaced by 293 volunteers, chosen from more than 5,000 applicants. In all, 389 soldiers have gone home since the deployment began and about 2,000 remain. Three Salvadoran soldiers died in Carrefour on Dec 15, bringing the mission's dead to six.",
+    "whyItMatters": "The swap follows the Dec 15 deaths of three Salvadoran soldiers and leaves about 2,000 of the country's troops in Haiti.",
+    "sources": [
+      {
+        "name": "Infobae",
+        "tier": 2,
+        "url": "https://www.infobae.com/el-salvador/2026/12/24/el-gobierno-de-el-salvador-releva-a-293-soldados-desplegados-en-haiti-tras-dos-meses-de-mision/",
+        "pole": "western",
+        "publishedAt": "2026-12-24T15:56:00Z"
       }
     ],
     "eventConfidence": "official_claim",

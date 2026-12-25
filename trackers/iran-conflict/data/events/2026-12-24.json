@@ -41,10 +41,24 @@
   {
     "id": "tanker-attacked-off-shinas-oman-three-indian-crew-injured-two-missing-2026-12-24",
     "year": "Dec 24, 2026",
-    "title": "Oil tanker attacked near Shinas, Oman: three Indian crew injured and two missing",
+    "title": "Projectile hits tanker off Shinas, Oman: two Indian sailors missing and three injured",
     "type": "conflict.assault",
-    "detail": "India said an oil tanker with 13 Indian crew was attacked near Shinas, on Oman's coast, on 24 December 2026; three Indian nationals were injured and two were missing, according to Al Jazeera's live blog. The UK Maritime Trade Operations agency (UKMTO) reported two attacks on or near tankers off Oman's coast, one causing 'multiple casualties'. The attacker was not named in the report.",
+    "detail": "A projectile hit the Nicaragua-flagged oil tanker MT Al Tarf at anchor off Shinas, Oman, on December 24, India's shipping minister Sarbananda Sonowal said. Two of its 13 Indian seafarers are missing and three were being treated in hospital; eight Indians and a Bangladeshi were brought ashore. The Omani Coast Guard is searching. The UK Maritime Trade Operations agency (UKMTO) later said a tug attached to the tanker had been hit, not the tanker, a gap not publicly clarified. No attacker was named.",
     "sources": [
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/2-indian-sailors-missing-after-tanker-struck-off-oman-minister-3017709",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T21:10:52Z"
+      },
+      {
+        "name": "Gulf News",
+        "tier": 2,
+        "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T14:15:00Z"
+      },
       {
         "name": "Al Jazeera",
         "tier": 2,
@@ -52,9 +66,10 @@
         "pole": "middle_eastern"
       }
     ],
-    "confidence": "medium",
-    "eventConfidence": "official_claim",
-    "confidenceReason": "One tier 2 live-blog entry relaying Indian government and UKMTO statements; no attacker identified and no second outlet read.",
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Indian minister's account carried by two outlets; which vessel was struck, tanker or tug, is not settled, and no attacker is identified.",
+    "whyItMatters": "AFP's review of incident reports shows attacks on ships averaging about one a day since October.",
     "media": []
   },
   {
@@ -117,6 +132,46 @@
         "height": 720,
         "format": "webp",
         "bytes": 224454
+      }
+    ]
+  },
+  {
+    "id": "macron-urges-pezeshkian-halt-hostile-actions-against-france-2026-12-24",
+    "year": "Dec 24, 2026",
+    "title": "Macron tells Iran's president to stop 'hostile actions' against France",
+    "type": "diplomacy.talks",
+    "detail": "French President Emmanuel Macron called Iranian President Masoud Pezeshkian and condemned Iran's \"hostile actions against France\". France accuses the Revolutionary Guard of October cyberattacks that disrupted refrigeration in hundreds of supermarkets; Pezeshkian rejected the allegations as baseless. Macron also called for full freedom of navigation in the Strait of Hormuz and the resumption of UN nuclear inspections. Pezeshkian cited a \"profound sense of distrust\" about talks with the US.",
+    "sources": [
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/france/20261224-macron-condemns-tehran-hostile-actions-against-france-call-iranian-president-pezeshkian",
+        "pole": "western",
+        "publishedAt": "2026-12-24T15:18:33Z"
+      },
+      {
+        "name": "Iran International",
+        "tier": 2,
+        "url": "https://www.iranintl.com/en/202612246023",
+        "pole": "western",
+        "publishedAt": "2026-12-24T13:42:16Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "The call and both sides' positions reported by two tier 2 outlets.",
+    "whyItMatters": "The call follows France's accusation that Iran's Guard sabotaged supermarket refrigeration, over which the EU also sanctioned an Iranian cyber unit.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.france24.com/en/france/20261224-macron-condemns-tehran-hostile-actions-against-france-call-iranian-president-pezeshkian",
+        "thumbnail": "https://s.france24.com/media/display/84ec4b96-ffaa-11f1-8a98-b345180e84f4/w:1024/p:16x9/AFP-20261222-E38Y9T4-v3-HighRes-LebanonFranceConflictDiplomacy.jpg",
+        "caption": "French President Emmanuel Macron",
+        "source": "France 24",
+        "width": 1024,
+        "height": 576,
+        "format": "jpeg",
+        "bytes": 33826
       }
     ]
   },

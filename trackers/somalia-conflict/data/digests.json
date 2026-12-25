@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-25",
+    "title": "Somalia Insurgency Update — Dec 25, 2026",
+    "summary": "The UN Security Council kept the African Union force in Somalia through 2027 with up to 11,826 personnel. Gunfire broke out near Mogadishu's airport on Dec 24 over a demolition, and supporters of Abdiaziz Laftagareen rallied in Baidoa for its presidential palace. A US judge temporarily blocked a plan to deport about 4,400 Somali refugees.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "meta",
+      "upcoming",
+      "political",
+      "coverage"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:46:08Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-25",
     "title": "Breaking: Two women were killed in an airstrike near El-Wak in Somalia's Gedo region, Garowe…",
     "summary": "Two women were killed in an airstrike near El-Wak in Somalia's Gedo region, Garowe Online reported on 25 December 2026.",
     "summaryEs": "Dos mujeres murieron en un ataque aéreo cerca de El-Wak, en la región somalí de Gedo, informó Garowe Online el 25 de diciembre de 2026.",
@@ -42,21 +62,35 @@
   {
     "date": "2026-12-23",
     "title": "Breaking: Thirteen people died in a helicopter crash in Somalia, the defence ministry said…",
-    "summary": "Thirteen people died in a helicopter crash in Somalia, the defence ministry said, Hiiraan Online reported on Dec 23.",
-    "summaryEs": "Trece personas murieron en un accidente de helicóptero en Somalia, según informó el Ministerio de Defensa, de acuerdo con Hiiraan Online el 23 de diciembre.",
+    "summary": "Thirteen people died when a Somali military helicopter crashed east of Baidoa on Dec 11, according to the defence ministry.",
+    "summaryEs": "Trece personas murieron al estrellarse un helicóptero militar somalí al este de Baidoa el 11 de diciembre, según el Ministerio de Defensa.",
     "sectionsUpdated": [
       "events",
       "meta"
     ],
     "source": "breaking",
     "eventIds": [
-      "somalia-helicopter-crash-thirteen-dead-dec-23"
+      "somalia-helicopter-crash-13-dead-dec-11"
     ],
     "provenance": {
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-12-23T22:41:41.151Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Somalia Conflict Tracker Update — Tue Dec 22, 2026",
+    "summary": "US tells Somali refugees without green cards to leave by Feb. 15 or face deportation.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.558Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -121,6 +155,20 @@
       "model": "claude",
       "generatedAt": "2026-12-19T14:14:23Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Somalia Conflict Tracker Update — Wed Dec 16, 2026",
+    "summary": "A military operation lasting more than four hours targeted senior Islamic State leaders in the Cal Miskaad mountains of Puntland's Bari region, Garowe Online reports, citing regional security sources.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.558Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -698,138 +746,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-13T18:47:55.428Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-12",
-    "title": "Somalia Conflict Tracker Update — Sat Sep 12, 2026",
-    "summary": "Federal Officials Condemn Turkish Flag Burnings, Reaffirm Ankara Ties.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-13T18:47:55.428Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-11",
-    "title": "Somalia Conflict Tracker Update — Fri Sep 11, 2026",
-    "summary": "Parliament Speaker Abdulkadir Mohamed Nur Jama called the wave of Turkish flag burnings a 'foreign agenda' on September 10, urging Somalis not to let internal disputes damage ties with Ankara after the disputed Doolow drone strike. AFRICOM disclosed a third Al-Shabaab strike within a week near Quumbi, Jubbaland (September 8, revealed September 11), pushing the confirmed 2026 Somalia airstrike total past 81. Federal troop reinforcements ordered to Baidoa on September 9 had not yet begun retake operations.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "mapLines",
-      "mapPoints",
-      "assets",
-      "political",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-11T18:33:47.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-10",
-    "title": "Somalia Conflict Tracker Update — Thu Sep 10, 2026",
-    "summary": "Parliament Speaker Calls Turkish Flag Burnings a 'Foreign Agenda,' Urges Somalis Not to Let Political Disputes Damage Türkiye Ties.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-11T19:06:35.595Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-09",
-    "title": "Somalia Conflict Tracker Update — Wed Sep 9, 2026",
-    "summary": "Federal Government Orders Fresh Troops to Baidoa to Push Back Laftagareen Forces. Kenya Hosts Regional Workshop in Mombasa to Finalize Combined Anti-Piracy Task Force Framework.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-09T19:38:09.679Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-08",
-    "title": "Somalia Conflict Tracker Update — Tue Sep 8, 2026",
-    "summary": "AFRICOM Discloses Pair of Al-Shabaab Strikes, Pushing 2026 Total Past 80.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.997Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-07",
-    "title": "Somalia Conflict Tracker Update — Mon Sep 7, 2026",
-    "summary": "Danab Commandos Launch Planned Sweep on Al-Shabaab Movements in Lower Shabelle's Madax-Maroodi Area. Karachi Police Briefly Detain Family Members Protesting 140-Day Captivity of Pakistani Sailors Held by Somali Pirates. Egyptian FM Warns Against 'Unilateral Measures' Threatening Somali Sovereignty, Presses for Egyptian Sailors' Release. Somali Journalist Bashir Mohamed Abdullahi Dies From Gunshot Wounds Sustained Covering Baidoa Clashes. Bodies of Somali Al-Shabaab Fighters Found Among Houthi Casualties on Yemen's West Coast.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.996Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-06",
-    "title": "Somalia Conflict Tracker Update — Sun Sep 6, 2026",
-    "summary": "Somalia's Foreign Ministry Condemns Piracy Resurgence, Vows to Raise Crisis at UN Security Council. Thousands Protest Turkey Across Jubaland Over Doolow Strike, Burn Flags in Kismayo and Afmadow.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.996Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-05",
-    "title": "Somalia Conflict Tracker Update — Sat Sep 5, 2026",
-    "summary": "Anger over the September 3-4 Doolow drone strike on Gen. AFRICOM Strikes Al-Shabaab 46 Miles Northwest of Kismayo.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.996Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-04",
-    "title": "Somalia Conflict Tracker Update — Fri Sep 4, 2026",
-    "summary": "Two missiles struck the Doolow, Gedo region compound of Gen. US Africa Command conducted an airstrike targeting Al-Shabaab approximately 108 miles (175 km) west of Mogadishu on September 4, 2026, in coordination with the Federal Government of Somalia.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.996Z",
       "pipeline": "ensure-digests"
     }
   }

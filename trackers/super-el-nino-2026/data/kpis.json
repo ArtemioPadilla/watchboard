@@ -9,7 +9,7 @@
     "delta": "+0.3°C vs wk centered Oct 14",
     "deltaNote": "Highest reading in NOAA's weekly file, which starts in 1981; the previous week read the same. Index choice matters: relative-index series (e.g. CPC) read lower for the same week.",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
@@ -19,20 +19,13 @@
   },
   {
     "id": "very-strong-el-nino-probability",
-    "label": "Probability of a Very Strong El Niño (Oct–Dec 2026)",
-    "value": "98%",
+    "label": "Chance of a Very Strong El Niño (Nov 2026–Jan 2027)",
+    "value": "96%",
     "color": "red",
-    "source": "NOAA Climate Prediction Center (Sep 10, 2026)",
+    "source": "NOAA Climate Prediction Center strength table (Dec 2026)",
     "contested": false,
-    "delta": "+3pts vs Aug 17 estimate",
-    "deltaNote": "CPC's Sept 10 ENSO Diagnostic Discussion raised the very-strong-event probability from 95% after the coupled ocean-atmosphere event strengthened further across the tropical Pacific.",
-    "deltaDetail": {
-      "value": 3,
-      "direction": "up",
-      "period": "since Aug 17"
-    },
-    "trend": "up",
-    "lastUpdated": "2026-09-10T00:00:00.000Z"
+    "deltaNote": "Chance that the relative Niño 3.4 index for the season is +2.0°C or higher.",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "historic-event-probability",
@@ -49,7 +42,7 @@
       "period": "since Oct 8"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
   },
   {
@@ -93,30 +86,40 @@
   {
     "id": "hottest-year-odds-2026",
     "label": "Odds 2026 Becomes Hottest Year on Record",
-    "value": "69%",
+    "value": "97%",
     "color": "red",
-    "source": "Berkeley Earth (Aug 14, 2026)",
+    "source": "Berkeley Earth October update (Nov 19, 2026)",
     "contested": true,
     "contestNote": "Carbon Brief and the WMO argue 2027 is more likely to set the record due to lagged El Niño warming effects on global mean temperature.",
-    "delta": "+57pts vs July",
+    "delta": "+28pts vs August estimate",
+    "deltaDetail": {
+      "value": 28,
+      "direction": "up",
+      "period": "since Aug 14"
+    },
     "trend": "up",
-    "lastUpdated": "2026-08-19T14:43:33.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://berkeleyearth.org/october-2026-temperature-update/"
   },
   {
     "id": "cocoa-price-kpi",
     "label": "Cocoa Price",
-    "value": "$5,697/tonne",
+    "value": "$5,700/tonne",
     "color": "red",
-    "source": "Trading Economics (Dec 24, 2026)",
+    "source": "Trading Economics (Dec 25, 2026)",
     "contested": false,
-    "delta": "+4.9% in a month, -4.8% in a year",
+    "delta": "+5.1% in a month, -4.2% in a year",
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Dec 24"
+    },
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://tradingeconomics.com/commodity/cocoa"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "wmo-el-nino-persistence-probability",
-    "label": "WMO Probability El Niño Persists Through Feb 2027",
+    "label": "WMO Probability El Niño Persists Through Mar 2027",
     "value": "~100%",
     "color": "red",
     "source": "World Meteorological Organization (Dec 3, 2026)",
@@ -124,7 +127,7 @@
     "delta": "Most definitive ENSO certainty WMO has ever issued",
     "deltaNote": "WMO Secretary-General Celeste Saulo: event could be 'literally off the charts' if the current trajectory continues, exceeding anything since WMO monitoring began 50 years ago.",
     "trend": "up",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027"
   },
   {
@@ -189,7 +192,7 @@
     "delta": "Forecast well above the +2.0°C 'very strong' threshold",
     "deltaNote": "WMO's Global Producing Centres show high forecast confidence with narrow spread among models for the SON 2026 seasonal average, consistent with Secretary-General Celeste Saulo's warning the event could be 'literally off the charts.'",
     "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00.000Z",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://wmo.int/resources/publication-series/global-seasonal-climate-updates/gscu-son2026"
   },
   {
@@ -197,7 +200,7 @@
     "label": "Latin Americans Facing El Niño Food Insecurity",
     "value": "16 million",
     "color": "red",
-    "source": "World Food Programme, via Tico Times (Sep 7, 2026)",
+    "source": "World Food Programme (Aug 5, 2026)",
     "contested": false,
     "delta": "Guatemala alone: 3.2M in acute humanitarian crisis",
     "deltaNote": "Nearly 80% of Honduras is under a drought alert; Panama and El Salvador declared national emergencies on Aug 26, joining Honduras. An Oxfam/Action Against Hunger field assessment reported Sep 12 found ~70,000 of 73,000 surveyed farms lost their first-cycle 2026 maize harvest.",
@@ -207,6 +210,7 @@
       "period": "since Aug 2026 emergency declarations"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-12T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.wfp.org/news/world-food-programme-ramps-preparedness-and-response-plans-el-nino-threatens-push-tens"
   }
 ]

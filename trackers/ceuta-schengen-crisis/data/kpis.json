@@ -16,12 +16,13 @@
     "label": "Confirmed Deaths",
     "value": "141",
     "color": "red",
-    "source": "PM Sánchez, Congress address (Sep 3) / House of Commons Library",
+    "source": "Spanish authorities' count, via EFE / Infobae (Dec 24)",
     "contested": true,
-    "contestNote": "PM Sánchez cited a cumulative toll of 141 in Congress on Sep 3 without explaining the count; it matches the Aug 5 tally of the NGO Caminando Fronteras (78 in Spanish waters, 63 in Moroccan waters). The Olive Press cited more than 150 on Aug 30.",
+    "contestNote": "Sánchez cited 141 on Sep 3 without explaining the count; it matches an Aug 5 tally by the NGO Caminando Fronteras. Morocco's rights council CNDH counts 11 deaths directly linked to the crossing, and the AMDH association reports 145.",
     "delta": "+30",
     "trend": "up",
-    "lastUpdated": "2026-09-06T16:59:50Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.infobae.com/america/agencias/2026/12/24/organismo-de-ddhh-marroqui-denuncia-mensajes-de-odio-contra-migrantes-tras-entrada-a-ceuta/"
   },
   {
     "id": "voluntary_returns",
@@ -43,7 +44,7 @@
     "contestNote": "People in the state's reception centres; those on streets or beaches are not in this count. In September estimates of everyone in the city ran from 9,000-10,000 (officials) to 13,000 (Ceuta president Vivas) and 16,000 (security-force sources).",
     "delta": "down from 9,000-10,000 (Sep 18)",
     "trend": "down",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2026/211226-interes-seguridad-nacional-ceuta.aspx"
   },
   {
@@ -59,27 +60,29 @@
   },
   {
     "id": "unaccompanied_minors_identified",
-    "label": "Unaccompanied Minors Identified",
-    "value": "2,383",
+    "label": "Unaccompanied Minors in Ceuta's Care",
+    "value": "3,985",
     "color": "amber",
-    "source": "Mundiario (Sep 24) / Minister Ángel Víctor Torres, post-Council of Ministers presser (Sep 22)",
-    "contested": true,
-    "contestNote": "Registered ('filiados') count: it rose to 2,383 by Sep 24 from ~1,478 on Sept 1, against an ordinary shelter capacity of just 29 places.",
-    "delta": "+62 registered (since Sep 22)",
-    "deltaDetail": { "value": 62, "direction": "up", "period": "since Sep 22" },
+    "source": "La Moncloa, government final report (Dec 21)",
+    "contested": false,
+    "contestNote": "Minors in the city's protection system. A further 420 are in state places and are still to be transferred to that system.",
+    "delta": "+1,602",
+    "deltaDetail": { "value": 1602, "direction": "up", "period": "since Sep 24" },
     "trend": "up",
-    "lastUpdated": "2026-09-27T18:00:00Z",
-    "sourceUrl": "https://www.mundiario.com/articulo/politica/ceuta-afronta-problema-inesperado-que-hacer-menores-que-puedan-volver-marruecos/20260924193808443024.html"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2026/211226-interes-seguridad-nacional-ceuta.aspx"
   },
   {
     "id": "ceti_overcapacity",
     "label": "CETI Reception Centre Occupancy",
-    "value": "700+ / 512 capacity",
+    "value": "1,105 / 512 places",
     "color": "red",
-    "source": "InfoMigrants",
+    "source": "State data as of Dec 7, via Infobae (Dec 25)",
     "contested": false,
-    "contestNote": "Unaccompanied-minors facility separately reported at 2,400% of ordinary capacity per Mayor Vivas.",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "contestNote": "People in the CETI on Dec 7 against its ordinary places. It held more than 700 in August.",
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.infobae.com/espana/2026/12/25/ceuta-afronta-una-navidad-marcada-por-la-entrada-masiva-del-30-de-julio-con-mas-de-9000-migrantes-en-los-centros-y-el-final-del-mando-unico-del-gobierno/"
   },
   {
     "id": "eu_states_border_controls",
@@ -94,13 +97,14 @@
   },
   {
     "id": "schengen_suspension_deadline",
-    "label": "Italy-Spain Schengen Suspension Runs Until",
-    "value": "Sep 30–Oct 8, 2026",
+    "label": "Italy-Spain Reciprocal Border Checks Expired",
+    "value": "Oct 22–23, 2026",
     "color": "blue",
-    "source": "Moncloa.com / Infobae (Sep 15-16)",
+    "source": "European Commission register, via Spain in English (Oct 22)",
     "contested": false,
-    "contestNote": "Extended a fourth time: Italy moved its checks on Spanish arrivals to roughly the end of September, citing 'high internal security risks'; Spain replied within hours with a 15-day extension of its own, from Sep 22 to Oct 8.",
-    "lastUpdated": "2026-09-16T20:00:00Z"
+    "contestNote": "Spain's checks ran until Oct 22 and Italy's until Oct 23; both governments agreed not to extend them.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.spainenglish.com/2026/10/22/spain-and-italy-agree-to-end-border-checks-after-months-of-tension-over-ceuta/"
   },
   {
     "id": "hate_speech_incidents",
@@ -138,7 +142,7 @@
     "delta": "+13,240",
     "deltaDetail": { "value": 13240, "direction": "up", "period": "since Sep 22" },
     "trend": "up",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.diarioestrategia.cl/texto-diario/mostrar/6141230/total-20031-migrantes-ceuta-retornado-sido-devueltos-marruecos"
   },
   {
@@ -162,7 +166,7 @@
     "contestNote": "Sept 1 decree-law: €118M humanitarian/minors' care, €90M security, €80M economic activity support, €21M essential services, plus €50M in loan guarantees, for the remainder of 2026. Supersedes the €165M figure announced Aug 30 (€80M near-term Ceuta economy injection + €70M for 2027), which government officials describe as folded into this broader package rather than additive to it.",
     "delta": "+144M",
     "trend": "up",
-    "lastUpdated": "2026-09-02T17:58:38Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "eu_emergency_migration_funds_requested",

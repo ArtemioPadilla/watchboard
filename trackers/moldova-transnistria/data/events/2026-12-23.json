@@ -4,7 +4,7 @@
     "year": "Dec 23, 2026",
     "title": "Drone that crashed in Moldova's Soroca district carried a 90 kg thermobaric warhead",
     "type": "conflict.mobilize",
-    "detail": "A drone crashed in a ploughed field outside the village of Țepilova, Soroca district, on December 23. Moldovan police found parts of a wing, the central fuselage and the engine, and about 200 m away an explosive element of roughly 90 kg with a thermobaric effect. Police said experts were preparing the site for a controlled detonation. European Pravda reported the details on December 24, citing NewsMaker.",
+    "detail": "A drone crashed in a field between the villages of Vanțina and Țepilova, Soroca district, on December 23. Police found parts of a wing, the fuselage and the engine, and about 200 m away a warhead of roughly 90 kg with a thermobaric charge. Police explosives specialists and soldiers destroyed it in a controlled blast on December 24. Police have not named the drone's type or who launched it.",
     "sources": [
       {
         "name": "European Pravda",
@@ -19,6 +19,20 @@
         "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMDJwOUNQdENTaDVEZE9pVE1GMksxaGlDeENmcGhBTnJrQ1RIWVY2Z09paG15aE02dm9oUFBQMTZhcXRwQnU1ZVAxNU4zZmxYZ19tYWsyN0ZDVjhBbGk1RnViWjMxT2ZIYVhteURMWXlFSU9DT05aS0lFNERpV2EwbXZYTld6TmVxYzd4SUhwOGY3dw?oc=5",
         "pole": "western",
         "publishedAt": "2026-12-23T21:17:00Z"
+      },
+      {
+        "name": "Moldova Live",
+        "tier": 3,
+        "url": "https://moldovalive.md/drone-found-in-soroca-district-safely-destroyed-in-controlled-detonation/",
+        "pole": "international",
+        "publishedAt": "2026-12-24T12:35:04Z"
+      },
+      {
+        "name": "Euromaidan Press",
+        "tier": 3,
+        "url": "https://euromaidanpress.com/2026/12/25/a-drone-fell-in-a-moldovan-field-police-found-a-thermobaric-warhead-of-about-90-kg-nearby/",
+        "pole": "western",
+        "publishedAt": "2026-12-25T13:06:10Z"
       }
     ],
     "weaponTypes": [
@@ -27,6 +41,7 @@
     "confidence": "medium",
     "eventConfidence": "verified",
     "confidenceReason": "Tier 2 report (European Pravda) quoting Moldovan police via NewsMaker.",
+    "whyItMatters": "It came down after Moldova's Defense Ministry had already counted 90 airspace violations in 2026, as of December 18.",
     "media": [
       {
         "type": "image",
@@ -39,5 +54,34 @@
         "format": "webp"
       }
     ]
+  },
+  {
+    "id": "moldova-energy-alert-extended-dec23",
+    "date": "2026-12-23",
+    "year": "Dec 23, 2026",
+    "title": "Moldova extends its energy state of alert by 30 days from December 25",
+    "type": "politics.policy",
+    "detail": "The government approved a further 30-day state of alert in the energy sector on December 23. It cited imports that cover about 75% of electricity consumption, limited import capacity on the Romanian border, low diesel stocks and settlement problems in the power market. Unmet demand on the right bank of the Dniester reached 20.1% on December 16 and was covered by cross-border flows.",
+    "sources": [
+      {
+        "name": "Veridica",
+        "tier": 3,
+        "url": "https://www.veridica.md/stiri/starea-de-alerta-in-sectorul-energetic-prelungita-cu-inca-30-de-zile",
+        "pole": "international",
+        "publishedAt": "2026-12-23T15:29:53Z"
+      },
+      {
+        "name": "Moldova Live",
+        "tier": 3,
+        "url": "https://moldovalive.md/moldova-to-extend-nationwide-energy-alert-for-another-30-days-starting-december-25/",
+        "pole": "international",
+        "publishedAt": "2026-12-21T11:07:58Z"
+      }
+    ],
+    "media": [],
+    "confidence": "high",
+    "eventConfidence": "unverified",
+    "confidenceReason": "two tier-3 reports; no tier 1-2 source was read",
+    "whyItMatters": "Moldova imports about 75% of its electricity, and officials warn that January cold could sharply raise demand."
   }
 ]

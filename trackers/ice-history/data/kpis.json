@@ -9,7 +9,7 @@
     "delta": "+15% vs. June",
     "deltaNote": "Highest single-month arrest total of Trump's second term — up 15% from 43,021 in June and 70% from 29,241 in February. Texas and Florida, both heavy users of 287(g) partnerships, accounted for nearly 20,000 of the July arrests combined.",
     "trend": "up",
-    "lastUpdated": "2026-08-25T00:00:00Z",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.pbs.org/newshour/nation/ice-arrests-jump-to-nearly-50000-in-july-highest-monthly-total-of-trumps-crackdown"
   },
   {
@@ -22,19 +22,24 @@
     "delta": "As of July 11, 2026: first figures released since April",
     "deltaNote": "70.6% (46,436 of 65,765) have no criminal conviction.",
     "trend": "up",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://tracreports.org/immigration/quickfacts/detention.html"
   },
   {
     "id": "detainees-no-criminal-record",
     "label": "Detainees w/ No Criminal Conviction",
-    "value": "70.8%",
+    "value": "70.6%",
     "color": "red",
-    "source": "TRAC Reports (Apr 4, 2026)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": true,
-    "contestNote": "ICE counts misdemeanors and traffic violations as 'criminal'; advocates dispute the framing. 42,722 of 60,311 detainees have no conviction.",
+    "contestNote": "ICE counts misdemeanors and traffic violations as 'criminal'; advocates dispute the framing. 46,436 of 65,765 detainees have no conviction.",
+    "deltaDetail": {
+      "value": -0.2,
+      "direction": "down",
+      "period": "since Apr 4"
+    },
     "trend": "down",
-    "lastUpdated": "2026-04-11T12:14:30Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "peak-annual-removals",
@@ -77,48 +82,48 @@
   },
   {
     "id": "ice-total-personnel",
-    "label": "ICE Total Personnel",
-    "value": "20,000+",
+    "label": "ICE Officers and Agents",
+    "value": "22,000",
     "color": "blue",
-    "source": "ICE.gov (2024)",
+    "source": "DHS (Jan 3, 2026)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.dhs.gov/news/2026/01/03/ice-announces-historic-120-manpower-increase-thanks-recruitment-campaign-brought"
   },
   {
     "id": "total-287g-agreements",
     "label": "287(g) MOAs Active",
-    "value": "2,836",
+    "value": "2,883",
     "color": "amber",
-    "source": "Latin Times, citing ICE.gov tally (as of Dec 1, 2026)",
+    "source": "ICE.gov tally (as of Dec 25, 2026)",
     "contested": true,
-    "contestNote": "Agreements in 38 states and 2 territories as of Dec 1, 2026: 2,067 task force, 581 warrant service and 188 jail agreements. ACLU counts 77.2M people living in a county with one. New Mexico, Maine and Maryland banned them.",
-    "delta": "+247 since Sep 26",
+    "contestNote": "Agreements in 38 states and 2 territories: 2,116 task force, 582 warrant service and 185 jail agreements. An agency can sign more than one. New Mexico, Maine and Maryland banned them.",
+    "delta": "+47 since Dec 1",
     "deltaDetail": {
-      "value": 247,
+      "value": 47,
       "direction": "up",
-      "period": "since Sep 26"
+      "period": "since Dec 1"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-16",
-    "sourceUrl": "https://www.latintimes.com/ice-expands-local-enforcement-2836-agreements-38-states-texas-mandate-takes-effect-602009"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "border-zero-release-streak",
     "label": "Consecutive Months of Zero Border Releases",
-    "value": "16",
+    "value": "19",
     "color": "blue",
-    "source": "DHS / CBP (announced Sep 16, 2026)",
+    "source": "DHS / CBP (announced Dec 14, 2026)",
     "contested": true,
     "contestNote": "Counts only parole releases by the Border Patrol, not what happens in ICE detention or removals. Advocates say the figure reflects historically low crossings rather than a change in release policy alone.",
-    "delta": "+1 month vs. Aug (15 months)",
+    "delta": "+3 months since Sep 16",
     "deltaDetail": {
-      "value": 1,
+      "value": 3,
       "direction": "up",
-      "period": "1mo"
+      "period": "since Sep 16"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-16T00:00:00.000Z",
-    "sourceUrl": "https://www.dhs.gov/news/2026/09/16/trump-administration-delivers-16-straight-months-zero-releases-border"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.dhs.gov/news/2026/12/14/trump-administration-delivers-19-straight-months-zero-releases-border"
   },
   {
     "id": "fy2026-removals-partial",
@@ -151,13 +156,12 @@
   {
     "id": "alternatives-to-detention",
     "label": "Alternatives to Detention (ATD)",
-    "value": "35,000+",
+    "value": "183,181",
     "color": "blue",
-    "source": "Austin Kocher / Deportation Data Project (data as of Jul 11, 2026)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
-    "lastUpdated": "2026-08-09T00:00:00Z",
-    "deltaNote": "GPS ankle-monitor/ATD caseload continued climbing as of the Jul 24, 2026 data release (first since April), up from 179,991 total ATD enrollment reported in Feb 2026 filings; the 35,000+ figure reflects the actively-monitored GPS cohort specifically.",
-    "trend": "up"
+    "lastUpdated": "2026-12-25",
+    "deltaNote": "Families and individuals monitored by all Alternatives to Detention programs, not only those on GPS ankle monitors."
   },
   {
     "id": "fy2026-partial-deaths",
@@ -167,9 +171,9 @@
     "source": "Scripps News (Dec 22, 2026)",
     "contested": true,
     "delta": "calendar year, people in custody",
-    "deltaNote": "The National Immigration Project counts 32 to December 1 because it adds people who died soon after being released.",
+    "deltaNote": "The National Immigration Project counts at least 34 to Dec 21 because it includes deaths within 30 days of release.",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.scrippsnews.com/politics/immigration/2-immigrants-die-in-ice-custody-on-same-day-bringing-yearly-toll-to-at-least-31"
   },
   {
@@ -247,7 +251,7 @@
     "delta": "Signed into law June 10, 2026",
     "deltaNote": "House passed 214-212 (June 9); Trump signed June 10. Total 2025-2026 immigration enforcement allocation now exceeds $115B — roughly 12× ICE's FY2024 budget of $9.6B annually.",
     "trend": "up",
-    "lastUpdated": "2026-06-10T00:00:00Z",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.cbsnews.com/news/trump-immigration-funding-bill-ice/"
   },
   {
@@ -305,7 +309,7 @@
     "delta": "Third consecutive monthly arrest record",
     "deltaNote": "Up from a revised 50,208 in July per DHS; more than 300,000 arrests logged in 2026 to date. Secretary Markwayne Mullin: 'For the third straight month, ICE set a new record for the highest number of illegal aliens arrested in a single month, nearly 51,000.'",
     "trend": "up",
-    "lastUpdated": "2026-09-02T00:00:00Z",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.dhs.gov/news/2026/09/02/ices-august-arrests-break-record-number-illegal-aliens-arrested"
   }
 ]

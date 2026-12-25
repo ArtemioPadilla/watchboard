@@ -23,5 +23,29 @@
     "eventConfidence": "verified",
     "lastUpdated": "2026-12-16",
     "media": []
+  },
+  {
+    "id": "chrome-p256-ca-distrust-2027",
+    "year": "Dec 3, 2026",
+    "title": "Chrome to stop trusting P-256 certificate authority keys from March 15, 2027",
+    "type": "computing",
+    "detail": "Google's Chrome said it intends to stop trusting certificate authority (CA) keys that use the P-256 elliptic curve for signatures. From March 15, 2027, sites whose certificate chain includes such a key will get a full-page warning. A site's own P-256 key is not blocked for now. Microsoft announced the same date for Edge a day later, and Mozilla said it is studying interim steps without setting a date.",
+    "whyItMatters": "Website operators whose certificates chain to a P-256 authority key have until March 15, 2027 to change them.",
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "tier": 3,
+        "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+        "pole": "western"
+      },
+      {
+        "name": "Keyfactor",
+        "tier": 3,
+        "url": "https://www.keyfactor.com/blog/what-happened-to-p-256-and-other-small-curves/",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidenceReason": "Two independent tier 3 pages; Google's own post was not read."
   }
 ]

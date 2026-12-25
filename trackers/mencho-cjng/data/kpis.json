@@ -23,7 +23,7 @@
     "delta": "Highest ever offered for a Mexican drug trafficker",
     "deltaNote": "Juan Carlos Valencia González, alias 'El 03,' El Mencho's stepson and U.S.-identified CJNG successor, turned 42 on Sep 12, 2026 while still at large; the $25M reward, confirmed in the Jul 23 OFAC action, remains the largest bounty ever placed on a Mexican trafficker.",
     "trend": "stable",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.state.gov/releases/office-of-the-spokesperson/2026/08/degrading-cjng-announcing-over-100-million-in-reward-offers-and-visa-restrictions"
   },
   {
@@ -53,14 +53,17 @@
   {
     "id": "colima-homicide-rate",
     "label": "Colima Homicide Rate (per 100k)",
-    "value": "101",
+    "value": "74.1",
     "color": "red",
-    "source": "SESNSP / Mexico Peace Index — 2024",
-    "contested": false,
-    "delta": "↓ from 111 in 2023",
-    "deltaNote": "Still highest of any Mexican state; 5× national average. Post-Mencho succession violence expected to push rate higher in 2026.",
-    "trend": "up",
-    "lastUpdated": "2026-03-18T06:00:00.000Z"
+    "source": "Mexico Peace Index 2026 (2025 data), via La Razón (May 23, 2026)",
+    "sourceUrl": "https://www.razon.com.mx/estados/2026/05/23/colima-encabeza-el-costo-humano-y-economico-de-violencia-en-el-pais/",
+    "contested": true,
+    "contestNote": "This is the Institute for Economics and Peace's rate for 2025. Other counts put it near 89.",
+    "delta": "↓ from 101 in 2024",
+    "deltaNote": "Colima still had the highest homicide rate of any Mexican state in 2025.",
+    "deltaDetail": { "value": -26.9, "direction": "down", "period": "since 2024" },
+    "trend": "down",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "el-menchito-forfeiture",
@@ -71,7 +74,7 @@
     "contested": true,
     "contestNote": "Order targets Rubén Oseguera González; actual recovery expected to be far lower",
     "trend": "stable",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.justice.gov/opa/pr/notorious-violent-mexican-cartel-leader-sentenced-life-plus-30-years-prison-international"
   },
   {
@@ -84,7 +87,7 @@
     "contestNote": "INEGI counts death certificates: 29,488 in 2025, after 33,550 in 2024. The security ministry’s count, from police files, was 23,374 and fell by about 21%.",
     "delta": "29,488 victims in 2025",
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "static": true,
     "sourceUrl": "https://www.excelsior.com.mx/nacional/diferencia-cifras-homicidio-2025"
   },
@@ -97,7 +100,7 @@
     "contested": true,
     "delta": "4 trillion pesos, 11% of GDP; -11.4% in a year",
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.visionofhumanity.org/ahead-of-world-cup-mexico-posts-its-biggest-peace-gains-on-record/"
   }
 ]

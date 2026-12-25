@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Ecuador Narco-Security Emergency Tracker Update — Dec 25, 2026",
+    "summary": "Police freed the second of two siblings kidnapped in Portoviejo, and 14 people were arrested over the $1 million ransom demand. Homicides fell 11% in January–November to 7,548, according to Interior Ministry data. El Niño rains had killed 88 people nationwide by December 22.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "meta",
+      "upcoming"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:58:15Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-23",
     "title": "Ecuador Narco-Security Emergency Tracker Update — Dec 23, 2026",
     "summary": "Ecuador's police and armed forces, backed by US Homeland Security, intercepted a fishing boat off Galápagos on Dec 19 carrying about 2.35 tonnes of suspected cocaine and detained 13 people. Investigators say the boat and seven launches left Manabí on Dec 16 for North America.",
@@ -92,6 +110,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-22T14:40:45.331Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Ecuador Narco-Security Emergency Tracker Update — Fri Dec 18, 2026",
+    "summary": "A landslide in San Vicente, Manabí, on Dec 18 killed 20 people, EFE reports; the toll stood at 19 on Dec 20, with one missing.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.479Z",
       "pipeline": "ensure-digests"
     }
   },

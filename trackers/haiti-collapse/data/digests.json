@@ -1,10 +1,38 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Haiti Crisis Update — Dec 25, 2026",
+    "summary": "More than 300 Bangladeshi soldiers and police joined the anti-gang force on Dec 21, taking it above 2,200 members. On Dec 23 police and Salvadoran troops opened an offensive in Martissant, and El Salvador said it was replacing 293 soldiers who asked to leave. Police also arrested a lawyer in the Jovenel Moïse assassination inquiry.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "casualties",
+      "econ",
+      "claims",
+      "upcoming",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T15:00:51Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-24",
     "title": "Haiti Crisis Update — Dec 24, 2026",
     "summary": "UN humanitarian partners launched a $60.1 million emergency plan for Carrefour on Dec 23: about 184,000 people are affected and more than 39,000 have fled since late November. Hospitals and dozens of schools have closed.",
-    "sectionsUpdated": ["events"],
-    "provenance": {"method": "llm", "model": "claude", "generatedAt": "2026-12-24T14:24:25Z", "pipeline": "update-data"}
+    "sectionsUpdated": [
+      "events"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-24T14:24:25Z",
+      "pipeline": "update-data"
+    }
   },
   {
     "date": "2026-12-23",
@@ -39,6 +67,20 @@
       "model": "claude",
       "generatedAt": "2026-12-23T14:21:51Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Haiti Collapse Tracker Update — Tue Dec 22, 2026",
+    "summary": "Judicial police officers arrested lawyer Palvin Phizéma in Pétion-Ville on Tuesday under a warrant from investigating judge Jean Denis Cyprien, who questioned him hours later.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.499Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -700,93 +742,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-18T19:03:56.839Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "title": "Haiti Collapse Tracker Update — Thu Sep 17, 2026",
-    "summary": "Haitian National Police Launch Multi-Day Operation in Kenscoff, Mayor Cites 'Advances'.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-20T18:36:57.901Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-15",
-    "title": "Haiti Collapse Tracker Update — Tue Sep 15, 2026",
-    "summary": "Haitian TPS Holders in the US Describe Fear and Disruption as Status Termination Takes Hold.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-16T19:31:51.381Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-09",
-    "title": "Haiti Collapse Tracker Update — Wed Sep 9, 2026",
-    "summary": "Fewer Than 600,000 Haitians Registered to Vote Nearly Two Months Into Registration Drive.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-14T20:33:45.340Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-07",
-    "title": "Haiti Collapse Tracker Update — Mon Sep 7, 2026",
-    "summary": "Added a new event covering a September 7 Washington Post feature and corroborating ACLED analysis on how Artibonite self-defense brigades — organized armed militias like the Coalition des Révolutionnaires pour Sauver l'Artibonite — have evolved from community protectors into groups implicated in mass killings and civilian abuse, complicating the Gang Suppression Force's push to consolidate a legitimate, accountable security response. Added a corresponding timeline entry and a new contested claim on whether these brigades protect or endanger the communities they operate in. No new dated incidents were confirmed for September 5-6; kpis, casualties, econ, mapPoints unchanged as no material new figures were found beyond what's already recorded.",
-    "sectionsUpdated": [
-      "events",
-      "timeline",
-      "claims",
-      "meta"
-    ]
-  },
-  {
-    "date": "2026-09-06",
-    "title": "Haiti Collapse Tracker Update — Sun Sep 6, 2026",
-    "summary": "Backfilled a missed August 30 funeral where hundreds of mourners laid to rest the first four of the 47 Kenscoff massacre victims, including a mother, father and son. Added a new timeline era covering the Gang Suppression Force's expansion from Kenscoff to downtown Port-au-Prince patrols (Sep 1-3) and Haiti's September 4 formal appeal to the UN Security Council to renew the GSF's mandate before its September 30 expiration. Added Foreign Minister Raina Forbin to the political figures list and a new contested claim tracking whether the Security Council will renew the mandate. No new dated incidents were confirmed for September 5-6; downgraded breaking status as the acute massacre phase gives way to a diplomatic/force-posture phase.",
-    "sectionsUpdated": [
-      "events",
-      "timeline",
-      "political",
-      "claims",
-      "meta"
-    ]
-  },
-  {
-    "date": "2026-09-04",
-    "title": "Haiti Collapse Tracker Update — Fri Sep 4, 2026",
-    "summary": "Haitian Government Formally Calls on UN Security Council to Renew Gang Suppression Force Mandate.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-03",
-    "title": "Haiti Collapse Tracker Update — Thu Sep 3, 2026",
-    "summary": "Gang Suppression Force Launches New Operational Phase in Downtown Port-au-Prince.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.917Z",
       "pipeline": "ensure-digests"
     }
   }

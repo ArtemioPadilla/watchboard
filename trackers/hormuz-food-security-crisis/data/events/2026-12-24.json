@@ -34,22 +34,94 @@
   {
     "id": "tanker-with-indian-crew-attacked-off-oman-multiple-casualties-dec-24",
     "year": "Dec 24, 2026",
-    "title": "Oil tanker with 13 Indian crew attacked near Shinas, Oman; UKMTO reports multiple casualties in two attacks off Oman",
+    "title": "Tanker with 13 Indian crew attacked off Oman, leaving two missing",
     "type": "shipping",
     "active": true,
-    "detail": "India said an oil tanker carrying 13 Indian crew was attacked near Shinas, Oman, leaving three Indian nationals injured and two missing. The UK Maritime Trade Operations agency (UKMTO) reported two attacks on or near tankers off Oman's coast, one causing \"multiple casualties\". Separately, the Islamic Revolutionary Guard Corps (IRGC) said three oil tankers suffered explosions and fires after hitting naval mines near the Strait of Hormuz; US Central Command had not responded to the IRGC's claims. The attacks widen the risk to crews on vessels carrying Gulf crude and cargo bound for import-dependent food buyers.",
+    "detail": "The Nicaragua-flagged tanker MT Al Tarf was hit by a projectile while anchored off Shinas, Oman. India's shipping minister said two of its Indian crew were missing and three were injured. The UK Maritime Trade Operations agency (UKMTO) reported two attacks off Oman, one with \"multiple casualties\". It said an earlier strike hit a tug attached to a tanker. The reports did not say who fired.",
     "sources": [
       {
         "name": "Al Jazeera",
         "tier": 2,
         "url": "https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz",
         "pole": "middle_eastern"
+      },
+      {
+        "name": "Gulf News",
+        "tier": 2,
+        "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-23T02:45:20Z"
+      },
+      {
+        "name": "ABC News",
+        "tier": 2,
+        "url": "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063",
+        "pole": "western",
+        "publishedAt": "2026-12-24T19:37:21Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Casualty figures are India's; who fired on the tanker is not established.",
+    "whyItMatters": "Crews are being hit off Oman too, outside the narrow strait, on routes that carry Gulf oil to importers.",
+    "lastUpdated": "2026-12-25",
+    "media": []
+  },
+  {
+    "id": "iraq-puts-tanker-attack-losses-above-700-million-dec-24",
+    "year": "Dec 24, 2026",
+    "title": "Iraq says drone attacks on oil tankers have cost it more than $700 million",
+    "type": "economy.trade",
+    "active": true,
+    "detail": "Government spokesperson Haider al-Aboudi told Dijlah TV on Thursday that the tanker attacks off Basra had cost more than $700 million, without saying how he calculated it. He said 13 drones had been launched from outside Iraq and that Baghdad would send a delegation to Iran. The Oil Ministry has said exports are continuing. Energy Intelligence reported that loadings at the Basrah Oil Terminal appeared to have stalled, with more than 20 tankers idling nearby.",
+    "sources": [
+      {
+        "name": "Iran International",
+        "tier": 2,
+        "url": "https://www.iranintl.com/en/202612247695",
+        "pole": "international",
+        "publishedAt": "2026-12-24T19:46:53Z"
+      },
+      {
+        "name": "964media",
+        "tier": 3,
+        "url": "https://en.964media.com/57770/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T10:42:43Z"
+      },
+      {
+        "name": "Energy Intelligence",
+        "tier": 3,
+        "url": "https://www.energyintel.com/000001a2-a84a-dcf7-a1ff-a9dffa6d0000",
+        "pole": "western"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Casualty figures are from India's statement as relayed by Al Jazeera's live blog; the responsible party and the mine claims are not independently confirmed.",
-    "lastUpdated": "2026-12-24",
-    "media": []
+    "confidenceReason": "The loss figure is the Iraqi government's own and unexplained; accounts differ on whether southern exports have been disrupted.",
+    "whyItMatters": "Basra is Iraq's main oil export hub, and more than 20 tankers were reported idle near its oil terminal.",
+    "lastUpdated": "2026-12-25"
+  },
+  {
+    "id": "brent-ends-week-flat-90-80-iran-attacks-dec-24",
+    "year": "Dec 24, 2026",
+    "title": "Brent ends the week flat at $90.80 despite Iran's attacks on ships",
+    "type": "economy.finance",
+    "active": true,
+    "detail": "Brent crude settled at $90.80 a barrel on Thursday and West Texas Intermediate (WTI) at $80.93, leaving oil flat for the week, The National reported. Data from the analytics firm Kpler show that total clearance through the Strait of Hormuz averaged 11.9 million barrels a day in the seven days to December 22. That is about 70% of the prewar level of 17.1 million.",
+    "sources": [
+      {
+        "name": "The National",
+        "tier": 2,
+        "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T08:25:30Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Settlement prices and Kpler data as reported by one outlet.",
+    "whyItMatters": "Oil was flat on the week although tanker attacks went on, with about 70% of prewar volume still clearing the strait.",
+    "lastUpdated": "2026-12-25"
   }
 ]

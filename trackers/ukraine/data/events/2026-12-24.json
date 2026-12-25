@@ -4,7 +4,7 @@
     "year": "Dec 24, 2026",
     "title": "Christmas ceasefire takes effect, but Ukraine and Russia accuse each other of violations",
     "type": "ceasefire",
-    "detail": "The first of three holiday ceasefires agreed by Kyiv and Moscow took effect at 00:01 Moscow time on Dec 24 and runs to 00:01 on Dec 26; the others cover Dec 31 to Jan 2 and Jan 6 to Jan 8. President Volodymyr Zelensky said that most of the front line was calm but that Russia had violated the truce with FPV (first-person-view) drone strikes, artillery shelling, drone-dropped munitions and small-arms fire, mostly in frontline communities, with people killed and wounded. He said there had been no Russian missile strikes, guided aerial bombs or mass drone attacks that day. Russia's Defense Ministry claimed Ukrainian forces committed 346 violations. Zelensky said the US had set up a communication channel to monitor compliance and that Ukraine would pass it every recorded violation; Kremlin spokesperson Dmitry Peskov said Moscow knew nothing about the system. Zelensky proposed a two-week truce running from Christmas to Orthodox Christmas, and leaders of the UK, France, Germany, Italy, Poland and EU institutions urged a longer ceasefire; the Kremlin said its basic position is that only the three agreed ceasefires exist.",
+    "detail": "The first of three holiday ceasefires agreed by Kyiv and Moscow took effect on the night of Dec 23 to 24, with others set for New Year and Orthodox Christmas. President Volodymyr Zelensky said most of the front was calm but Russia had violated the truce with FPV (first-person-view) drones, artillery and small-arms fire, with people killed and wounded. Russia's Defense Ministry claimed 346 Ukrainian violations. Vladimir Putin called the breaches minor and said extending the truces was not part of his agreements with Donald Trump. Zelensky wants the pause kept until Orthodox Christmas, and European leaders urged a longer ceasefire. Zelensky said the US set up a monitoring channel; the Kremlin said it knew nothing about it.",
     "sources": [
       {
         "name": "SBS (Korea)",
@@ -19,10 +19,24 @@
         "url": "https://en.lb.ua/news/2026/12/24/56016_zelensky_missile_strikes_mass.html",
         "pole": "western",
         "publishedAt": "2026-12-24T12:24:00Z"
+      },
+      {
+        "name": "The Korea Times",
+        "tier": 2,
+        "url": "https://www.koreatimes.co.kr/world/20261225/zelenskyy-backs-extending-ceasefire-as-both-sides-report-breaches",
+        "pole": "eastern",
+        "publishedAt": "2026-12-25T08:35:02Z"
+      },
+      {
+        "name": "RFE/RL",
+        "tier": 2,
+        "url": "https://www.rferl.org/a/ukraine-russia--putin-zelenskyy-ceasefire-christmas-kyiv/33927380.html",
+        "pole": "western"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
+    "whyItMatters": "It is the first of three holiday truces; Zelensky wants the pause kept until Orthodox Christmas, but Putin says no extension was part of the deal.",
     "media": []
   },
   {
@@ -96,5 +110,50 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "Kyiv Independent and The Guardian (both tier 2) citing Ukrainian officials; they differ on the number of wounded (10 and 8).",
     "whyItMatters": "The attacks came during the first of three US-brokered holiday ceasefires, which was due to run until late on Christmas Day."
+  },
+  {
+    "id": "trump-says-ukraine-will-get-patriot-missiles-via-nato-dec-25-2026",
+    "year": "Dec 24, 2026",
+    "title": "Trump says Ukraine will get new US Patriot missiles through NATO allies",
+    "type": "statement",
+    "detail": "US President Donald Trump said at Mar-a-Lago on Dec 24 that the US would help Ukraine get more Patriot missiles through European NATO allies, with NATO paying. He said Kyiv needs the air defense interceptors \"desperately\" but gave no number or delivery date. President Volodymyr Zelensky had said on Dec 22, after a phone call with Trump, that interceptors were expected to arrive soon.",
+    "sources": [
+      {
+        "name": "Bloomberg",
+        "tier": 2,
+        "url": "https://www.bloomberg.com/news/articles/2026-12-25/trump-says-ukraine-will-get-us-air-defense-interceptors-soon",
+        "pole": "western"
+      },
+      {
+        "name": "Kyiv Post",
+        "tier": 2,
+        "url": "https://www.kyivpost.com/post/93904",
+        "pole": "western",
+        "publishedAt": "2026-12-25T06:37:00Z"
+      },
+      {
+        "name": "NBC News",
+        "tier": 2,
+        "url": "https://www.nbcnews.com/world/ukraine/ukraine-russia-christmas-truce-holds-no-sign-extension-rcna616385",
+        "pole": "western",
+        "publishedAt": "2026-12-25T11:20:31Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-25/trump-says-ukraine-will-get-us-air-defense-interceptors-soon",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:uewxgchsjy4kmtu7dcxa77us/bafkreigdnmclngorkesmcyepzcurxs5irbxy34pleszz3mrijmn7cuvkye",
+        "caption": "Trump says Ukraine will get Patriot missiles",
+        "source": "Bloomberg",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 104940
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "whyItMatters": "Zelensky said on Dec 22 that Ukraine faces delays in US deliveries of Patriot and NASAMS interceptors as Russia steps up winter attacks on its energy grid."
   }
 ]

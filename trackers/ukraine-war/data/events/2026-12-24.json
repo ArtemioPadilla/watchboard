@@ -366,7 +366,7 @@
     "year": "Dec 24, 2026",
     "title": "Putin claims Russian troops are nearing the outskirts of Zaporizhzhia",
     "type": "diplomatic",
-    "detail": "Russian President Vladimir Putin claimed on Dec. 24 that Russian troops are nearing the outskirts of Zaporizhzhia, News.az reported. The claim has not been independently confirmed.",
+    "detail": "Russian President Vladimir Putin claimed in an interview with state broadcaster VGTRK that Russia's Dnipro group of forces was gradually reaching the outskirts of the city of Zaporizhzhia, Yeni Safak reported. The claim has not been independently confirmed.",
     "sources": [
       {
         "name": "News.az",
@@ -374,12 +374,19 @@
         "url": "https://news.az/news/putin-claims-russian-troops-are-nearing-outskirts-of-zaporizhzhia",
         "pole": "international",
         "publishedAt": "2026-12-24T20:45:00Z"
+      },
+      {
+        "name": "Yeni Safak",
+        "tier": 3,
+        "url": "https://en.yenisafak.com/world/putin-says-christmas-ceasefire-with-ukraine-generally-observed-3727157",
+        "pole": "international",
+        "publishedAt": "2026-12-25T07:56:11Z"
       }
     ],
     "status": "unverified",
     "eventConfidence": "unverified",
-    "confidenceReason": "Single tier 3 source (News.az); its page could not be opened (HTTP 403), so only the headline was available. No tier 1-2 source found.",
-    "lastUpdated": "2026-12-24T21:24:35Z",
+    "confidenceReason": "Tier 3 outlets relaying Putin's own claim about the front; no independent confirmation of the advance.",
+    "lastUpdated": "2026-12-25T14:15:57Z",
     "media": []
   },
   {
@@ -471,5 +478,255 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "Tier 2 outlets (Kyiv Independent, The Guardian, The Hindu, Al Jazeera) relaying Ukrainian police and local officials. The Guardian's earlier count was eight wounded; the Kyiv Independent gives 10 injured apart from the Kherson building strike.",
     "lastUpdated": "2026-12-25T13:40:10Z"
+  },
+  {
+    "id": "trump-says-ukraine-patriot-missiles-via-nato-allies-dec-25-2026",
+    "year": "Dec 24, 2026",
+    "title": "Trump says Ukraine will get a new shipment of Patriot missiles through NATO allies",
+    "type": "statement",
+    "detail": "US President Donald Trump told reporters at Mar-a-Lago on Dec. 24 that the US would help get Ukraine some Patriot missiles, saying Kyiv needs them \"desperately,\" Kyiv Post reported. He said the interceptors would go to NATO, which pays for them. He did not say how many would be provided.",
+    "sources": [
+      {
+        "name": "Bloomberg",
+        "tier": 2,
+        "url": "https://www.bloomberg.com/news/articles/2026-12-25/trump-says-ukraine-will-get-us-air-defense-interceptors-soon",
+        "pole": "western"
+      },
+      {
+        "name": "Kyiv Post",
+        "tier": 2,
+        "url": "https://www.kyivpost.com/post/93904",
+        "pole": "western",
+        "publishedAt": "2026-12-25T06:37:00Z"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/trump-says-ukraine-desperately-needs-patriot-missiles-bloomberg-reports-gives-no-details-on-delivery/",
+        "pole": "western",
+        "publishedAt": "2026-12-25T12:52:25Z"
+      },
+      {
+        "name": "LB.ua",
+        "tier": 3,
+        "url": "https://en.lb.ua/news/2026/12/25/56092_trump_pledges_sell_patriot.html",
+        "pole": "western",
+        "publishedAt": "2026-12-25T06:04:00Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-25/trump-says-ukraine-will-get-us-air-defense-interceptors-soon",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:uewxgchsjy4kmtu7dcxa77us/bafkreigdnmclngorkesmcyepzcurxs5irbxy34pleszz3mrijmn7cuvkye",
+        "caption": "Trump on Patriot missiles for Ukraine",
+        "source": "bloomberg.com",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 104940
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "whyItMatters": "Zelensky had raised air defense with Trump on Dec. 22, amid delays in US interceptor deliveries.",
+    "lastUpdated": "2026-12-25T14:15:57Z"
+  },
+  {
+    "id": "putin-no-ceasefire-longer-than-three-holiday-truces-dec-25-2026",
+    "year": "Dec 24, 2026",
+    "title": "Putin says Russia has had no request to extend the holiday truces",
+    "type": "statement",
+    "detail": "Russian President Vladimir Putin said the Christmas truce was generally being observed and that any minor violations did not amount to much, Meduza reported on Dec. 24. He said Russia had received no request to merge or extend the three truces agreed for Christmas, New Year and Orthodox Christmas. Le Monde reported that he does not envisage a longer ceasefire.",
+    "sources": [
+      {
+        "name": "Le Monde",
+        "tier": 2,
+        "url": "https://www.lemonde.fr/international/live/2026/12/25/en-direct-guerre-en-ukraine-vladimir-poutine-n-envisage-pas-un-cessez-le-feu-plus-long-que-les-trois-treves-negociees-pour-noel-et-le-nouvel-an_6823647_3210.html",
+        "pole": "western"
+      },
+      {
+        "name": "Meduza",
+        "tier": 2,
+        "url": "https://meduza.io/en/news/2026/12/24/putin-says-christmas-ceasefire-with-ukraine-is-generally-holding-and-denies-receiving-proposal-to-combine-three-short-holiday-truces-into-one",
+        "pole": "international",
+        "publishedAt": "2026-12-24T18:55:01Z"
+      },
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/europe/20261224-live-ukrainian-drone-strikes-kill-two-people-in-russia-overnight-say-governors",
+        "pole": "western",
+        "publishedAt": "2026-12-24T06:56:59Z"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "whyItMatters": "Zelensky and European leaders had called on Dec. 24 for the holiday ceasefire to be extended.",
+    "lastUpdated": "2026-12-25T14:15:57Z",
+    "media": []
+  },
+  {
+    "id": "putin-questions-zelensky-authority-sign-peace-deal-referendum-dec-24-2026",
+    "year": "Dec 24, 2026",
+    "title": "Putin questions Zelensky's authority to sign a peace deal and insists on a referendum",
+    "type": "statement",
+    "detail": "In an interview with state broadcaster VGTRK, Russian President Vladimir Putin argued that Ukraine's constitution does not allow presidential powers to be extended under martial law, Yeni Safak reported. He said a referendum on territory would need the Constitutional Court, Interfax-Ukraine reported. He also restated claims to all of the Donetsk, Luhansk, Zaporizhzhia and Kherson regions, including land Russia does not hold.",
+    "whyItMatters": "Putin's terms include territory Russia does not hold, and he questions who in Ukraine could sign a deal.",
+    "sources": [
+      {
+        "name": "Interfax-Ukraine",
+        "tier": 3,
+        "url": "https://en.interfax.com.ua/news/general/1257768.html",
+        "pole": "western",
+        "publishedAt": "2026-12-24T19:24:47Z"
+      },
+      {
+        "name": "Il Sole 24 Ore",
+        "tier": 3,
+        "url": "https://en.ilsole24ore.com/art/ukraine-war-latest-news-trump-calls-for-a-ceasefire-to-take-effect-both-sides-must-comply-AJY6p9vC",
+        "pole": "western",
+        "publishedAt": "2026-12-24T06:23:00Z"
+      },
+      {
+        "name": "Yeni Safak",
+        "tier": 3,
+        "url": "https://en.yenisafak.com/world/putin-says-christmas-ceasefire-with-ukraine-generally-observed-3727157",
+        "pole": "international",
+        "publishedAt": "2026-12-25T07:56:11Z"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidenceReason": "Three tier 3 outlets relaying Putin's interview; no tier 1-2 report of these passages was read.",
+    "lastUpdated": "2026-12-25T14:15:57Z",
+    "media": []
+  },
+  {
+    "id": "spacex-says-it-slowed-starlink-ukraine-unauthorized-drone-use-dec-24-2026",
+    "year": "Dec 24, 2026",
+    "title": "SpaceX says it slowed Starlink in Ukraine over unauthorized drone use",
+    "type": "statement",
+    "detail": "SpaceX acknowledged for the first time that it imposed speed limits on Ukraine's Starlink service in October, saying Kyiv lacked permission to use the network for drone warfare, Al Jazeera reported on Dec. 24. The company later lifted the limit in Ukrainian-controlled territory but kept it in Russian-held areas. Ukraine rejected the explanation and said it was not told of any misuse before the restrictions.",
+    "whyItMatters": "The company says the limit still applies in Russian-controlled parts of Ukraine.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/24/spacex-says-it-slowed-starlink-in-ukraine-over-unauthorized-drone-use",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-24T02:10:17Z"
+      },
+      {
+        "name": "RTE",
+        "tier": 2,
+        "url": "https://www.rte.ie/news/2026/1224/1603979-spacex-starlink-ukraine/",
+        "pole": "western",
+        "publishedAt": "2026-12-24T06:50:29Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2026/12/24/spacex-says-it-slowed-starlink-in-ukraine-over-unauthorized-drone-use",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2c5cd91dc03-1798069465.jpg",
+        "caption": "SpaceX",
+        "source": "aljazeera.com",
+        "width": 5408,
+        "height": 3605,
+        "format": "webp",
+        "bytes": 646026
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "lastUpdated": "2026-12-25T14:15:57Z"
+  },
+  {
+    "id": "ukraine-receives-251-bodies-from-russia-dec-24-2026",
+    "year": "Dec 24, 2026",
+    "title": "Ukraine receives 251 bodies that Russia says are Ukrainian soldiers",
+    "type": "humanitarian",
+    "detail": "Ukraine received 251 bodies that Russia says belong to Ukrainian service members, Ukrainian authorities said on Dec. 24. Investigators and forensic experts will work to identify them. Russian journalist Alexander Kots said Russia received the bodies of 22 soldiers in return, The Moscow Times reported.",
+    "whyItMatters": "The transfer took place during the Christmas truce, the first of three holiday pauses.",
+    "sources": [
+      {
+        "name": "The Moscow Times",
+        "tier": 2,
+        "url": "https://www.themoscowtimes.com/2026/12/24/russia-returns-bodies-of-251-to-ukraine-in-exchange-deal-a812611",
+        "pole": "western",
+        "publishedAt": "2026-12-24T14:26:48Z"
+      },
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/world/ukraine-receives-251-bodies-in-swap-with-russia-3017672",
+        "pole": "international",
+        "publishedAt": "2026-12-24T15:12:43Z"
+      },
+      {
+        "name": "Ukrainska Pravda",
+        "tier": 2,
+        "url": "https://www.pravda.com.ua/eng/news/2026/12/24/8069270/",
+        "pole": "western",
+        "publishedAt": "2026-12-24T11:06:00Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.themoscowtimes.com/2026/12/24/russia-returns-bodies-of-251-to-ukraine-in-exchange-deal-a812611",
+        "thumbnail": "https://static.themoscowtimes.com/image/article_640/aa/image-d08320a9.jpg",
+        "caption": "Repatriation of war dead",
+        "source": "themoscowtimes.com",
+        "width": 640,
+        "height": 360,
+        "format": "jpeg",
+        "bytes": 32405
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "lastUpdated": "2026-12-25T14:15:57Z"
+  },
+  {
+    "id": "belgium-transfers-ownership-10-f16s-ukraine-dec-24-2026",
+    "year": "Dec 24, 2026",
+    "title": "Belgium transfers ownership of 10 F-16 fighter jets to Ukraine",
+    "type": "alliance",
+    "detail": "Belgian Defense Minister Theo Francken signed over 10 F-16s to Ukraine on Dec. 24, in the presence of Ukraine's ambassador and defense attache, Belga News Agency reported. Six jets are airworthy and four will be dismantled for parts. A 2024 security agreement had initially covered 30 aircraft.",
+    "whyItMatters": "The four jets to be dismantled are meant to supply parts for Ukraine's other F-16s.",
+    "sources": [
+      {
+        "name": "Belga News Agency",
+        "tier": 3,
+        "url": "https://www.belganewsagency.eu/newsrooms/70/press-releases/40074/belgium-officially-transfers-ownership-of-ten-f-16s-to-ukraine/",
+        "pole": "western"
+      },
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/europe/20261224-live-ukrainian-drone-strikes-kill-two-people-in-russia-overnight-say-governors",
+        "pole": "western",
+        "publishedAt": "2026-12-24T06:56:59Z"
+      },
+      {
+        "name": "Ukrinform",
+        "tier": 2,
+        "url": "https://www.ukrinform.net/rubric-defense/4198617-belgian-defense-minister-signs-documents-to-transfer-ten-f16-fighter-jets-to-ukraine.html",
+        "pole": "western",
+        "publishedAt": "2026-12-24T14:18:00Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.ukrinform.net/rubric-defense/4198617-belgian-defense-minister-signs-documents-to-transfer-ten-f16-fighter-jets-to-ukraine.html",
+        "thumbnail": "https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1798118278-727.jpg",
+        "caption": "Belgian F-16 transfer",
+        "source": "ukrinform.net",
+        "width": 630,
+        "height": 360,
+        "format": "jpeg",
+        "bytes": 68789
+      }
+    ],
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-25T14:15:57Z"
   }
 ]

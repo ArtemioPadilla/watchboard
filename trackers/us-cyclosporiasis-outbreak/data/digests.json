@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "US Cyclosporiasis Outbreak Tracker Update — Dec 25, 2026",
+    "summary": "CDC's Dec 11 update ties 175 cases in four states to parsley from one supplier, a second multistate outbreak alongside the Taylor Farms lettuce one. Three Democratic senators asked the HHS inspector general on Nov 16 to investigate the federal response. FDA's table of active outbreak investigations lists none for Cyclospora.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "casualties",
+      "claims",
+      "political",
+      "upcoming"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:11:19Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-17",
     "title": "US Cyclosporiasis Outbreak Update — Dec 17, 2026",
     "summary": "Food Safety Magazine (Dec 14), citing Washington Post-obtained COFEPRIS records, reports Mexican inspectors found five major sanitation noncompliances at the Taylor Farms de Mexico plant on July 18; Taylor Farms says all were corrected. CDC's season count remains 21,642 lab-confirmed cases (Dec 11 page, data as of Dec 8). No new FDA actions since Oct 2.",
@@ -28,6 +47,20 @@
       "model": "claude",
       "generatedAt": "2026-12-12T14:16:27Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "title": "US Cyclosporiasis Outbreak Tracker Update — Fri Dec 11, 2026",
+    "summary": "The Centers for Disease Control and Prevention (CDC) reports 175 people infected in Illinois, New York, North Carolina and Texas, who fell ill from June 15 to July 27, 2026.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.583Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -60,6 +93,20 @@
       "model": "claude",
       "generatedAt": "2026-12-06T12:00:00.000Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-11-16",
+    "title": "US Cyclosporiasis Outbreak Tracker Update — Mon Nov 16, 2026",
+    "summary": "Three Democratic senators ask HHS watchdog to investigate Cyclospora response.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.583Z",
+      "pipeline": "ensure-digests"
     }
   },
   {

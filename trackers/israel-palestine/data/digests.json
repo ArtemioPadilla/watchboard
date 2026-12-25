@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-12-25",
+    "title": "Israel-Palestine Conflict Update — Dec 25, 2026",
+    "summary": "The UN has counted more than 2,650 settler attacks in the West Bank this year, a record, and the army's West Bank commander told the High Court he was ashamed of the failure to stop them. Israeli airstrikes hit three sites in Gaza on Dec 25 with no casualties reported. Thousands gathered in Bethlehem on Christmas Eve despite checkpoints and economic hardship.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "casualties",
+      "econ",
+      "map-points",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:16:14Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-25",
     "title": "Breaking: Israel is to review plans for more than 1,000 settlement units in the occupied West…",
     "summary": "Israel is to review plans for more than 1,000 settlement units in the occupied West Bank, Anadolu reported on 25 December 2026.",
     "summaryEs": "Israel revisará planes para más de 1,000 viviendas en asentamientos en la Cisjordania ocupada, informó Anadolu el 25 de diciembre de 2026.",
@@ -789,38 +808,6 @@
       "method": "heuristic",
       "generatedAt": "2026-11-09T23:53:09.598Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-11-07",
-    "title": "Breaking: Israel's president picks Gadi Eisenkot over Netanyahu to form the next governmen",
-    "summary": "Israel's president picks Gadi Eisenkot over Netanyahu to form the next government",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-07T21:16:33.285Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-06",
-    "title": "Breaking: Haaretz sources: West Bank IDF chief knew of settler entry into Jericho but did ",
-    "summary": "Haaretz sources: West Bank IDF chief knew of settler entry into Jericho but did not tell officers",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-06T22:34:15.856Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

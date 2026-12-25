@@ -1,48 +1,53 @@
 [
   {
     "id": "total-orbital-launches",
-    "label": "2026 Orbital Launches",
-    "value": "131",
+    "label": "2026 Falcon 9 Launches",
+    "value": "132",
     "color": "blue",
-    "source": "Space.com / Spaceflight Now (Dec 17, 2026)",
+    "source": "Space.com (Dec 19, 2026)",
     "contested": false,
-    "delta": "131st Falcon 9 mission of 2026: the classified USSF-491 launch from Vandenberg on Dec 17 (count per Space.com; tallies vary by source and Falcon Heavy flights are counted separately). For comparison: 138 missions in 2024, 167 in 2025.",
-    "trend": "up",
-    "deltaDetail": {
-      "value": 22,
-      "direction": "up",
-      "period": "since Sep 20"
-    },
-    "lastUpdated": "2026-12-20",
-    "sourceUrl": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission"
-  },
-  {
-    "id": "booster-landings",
-    "label": "Total Booster Recoveries (All-Time)",
-    "value": "663",
-    "color": "green",
-    "source": "Spaceflight Now / Space.com",
-    "contested": false,
-    "delta": "663rd: droneship touchdown after Starlink 15-27 from Vandenberg on Sept 20; some trackers count 662. Falcon-family boosters only: Starship boosters are not counted here.",
+    "delta": "132nd Falcon 9 flight of 2026: the Amazon Leo launch from Cape Canaveral on Dec 19. Tallies vary by source, and Starship and Falcon Heavy flights are not included. The single-year Falcon 9 record is 165, set in 2025.",
     "trend": "up",
     "deltaDetail": {
       "value": 1,
       "direction": "up",
-      "period": "since Sep 13"
+      "period": "since Dec 17"
     },
-    "lastUpdated": "2026-09-20T01:47:00.000Z"
+    "lastUpdated": "2026-12-25"
+  },
+  {
+    "id": "booster-landings",
+    "label": "Total Booster Recoveries (All-Time)",
+    "value": "690",
+    "color": "green",
+    "source": "Spaceflight Now (Dec 19, 2026)",
+    "contested": false,
+    "delta": "690th: B1080's drone ship landing after the Amazon Leo launch on Dec 19. Falcon-family boosters only: Starship boosters are not counted here.",
+    "trend": "up",
+    "deltaDetail": {
+      "value": 27,
+      "direction": "up",
+      "period": "since Sep 20"
+    },
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://spaceflightnow.com/2026/12/18/live-coverage-spacex-to-launch-amazon-leo-satellites-from-florida/"
   },
   {
     "id": "active-starlink-sats",
     "label": "Starlink Satellites in Orbit",
-    "value": "~11,153",
+    "value": "~11,164",
     "color": "blue",
-    "source": "HighSpeedInternet.com (Dec 18, 2026)",
+    "source": "KeepTrack (Dec 25, 2026)",
     "contested": false,
-    "delta": "13,122 launched so far",
-    "trend": "down",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.highspeedinternet.com/resources/how-many-starlink-satellites-are-in-orbit-december-18-2026"
+    "delta": "11,145 working; 13,146 launched since May 2019",
+    "deltaDetail": {
+      "value": 11,
+      "direction": "up",
+      "period": "since Dec 18"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://keeptrack.space/starlink-satellite-count"
   },
   {
     "id": "starlink-subscribers",
@@ -58,7 +63,7 @@
       "period": "since Q2 2026 (Jun 30)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-17T00:00:00.000Z",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://broadbandbreakfast.com/starlink-reaches-13-6-million-subscribers-globally-as-spacex-revenue-jumps-161/"
   },
   {
@@ -70,7 +75,8 @@
     "contested": false,
     "delta": "B1067 set a new record with its 37th flight on the Starlink 10-49 mission (Aug 25, 2026, SLC-40 Cape Canaveral) — also SpaceX's last planned Falcon 9 Starlink launch from Florida. The record before was the 36th flight, on Starlink 10-42 (July 9, 2026), the first orbital booster in history to reach 36 flights.",
     "trend": "up",
-    "lastUpdated": "2026-08-26T15:25:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.bgr.com/2273946/spacex-falcon-9-rocket-booster-reuse-37th-time/"
   },
   {
     "id": "astronauts-launched",
@@ -104,21 +110,21 @@
       "period": "since Nov 13"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/22/spacex-catches-starship-booster-part-one-of-double-catch"
   },
   {
     "id": "company-valuation",
     "label": "SPCX (Nasdaq) — Post-IPO Trading",
-    "value": "$154.91 per share",
+    "value": "$155.15 per share",
     "color": "amber",
-    "source": "HeyGoTrade (Dec 24, 2026), SPCX close Dec 23",
+    "source": "StockAnalysis (SPCX close, Dec 24, 2026)",
     "contested": true,
-    "contestNote": "Close of Dec 17, 2026. The shares were sold at $135 on June 11, in the largest IPO in history, and peaked at $225.64 on June 16. Musk holds ~79-85% of the votes.",
-    "deltaDetail": {"value":2.5,"direction":"up","period":"since Dec 17"},
+    "contestNote": "The shares were sold at $135 on June 11, in the largest IPO in history, and peaked at $225.64 on June 16. Musk holds ~79-85% of the votes.",
+    "deltaDetail": {"value":0.24,"direction":"up","period":"since Dec 23"},
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.heygotrade.com/en/news/spacex-spcx-stock-news-december-24-2026/"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://stockanalysis.com/stocks/spcx/"
   },
   {
     "id": "launch-cost-per-kg",

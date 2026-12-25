@@ -22,7 +22,7 @@
     "contested": false,
     "delta": "peaked at 164% in April 2025",
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.everycrsreport.com/files/2026-08-14_IF12990_c2ab2608402fefbb8a984a9b12cbdbe7c6948dcc.html"
   },
   {
@@ -34,7 +34,7 @@
     "contested": true,
     "delta": "22.8% on goods from China",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://usafacts.org/answers/what-is-the-average-us-tariff-rate-overall/countries/china/"
   },
   {
@@ -66,14 +66,16 @@
   {
     "id": "executive-orders-term2",
     "label": "Executive Orders (2nd Term)",
-    "value": "260+",
+    "value": "299",
     "color": "amber",
-    "source": "Federal Register / Ballotpedia / White House",
+    "source": "Federal Register, orders signed through Dec 11, 2026",
     "contested": false,
-    "delta": "256 EOs + 59 memoranda + 135 proclamations",
+    "delta": "+6 since Oct 31",
+    "deltaDetail": {"value":6,"direction":"up","period":"since Oct 31, 2026"},
     "deltaNote": "In August 2026 Trump signed two orders on birthright citizenship and 'birth tourism', after the Supreme Court struck down the original one of January 2025.",
     "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpresidential_document_type%5D=executive_order&conditions%5Bpresident%5D=donald-trump&conditions%5Bsigning_date%5D%5Bgte%5D=2025-01-20&per_page=3&order=newest&fields%5B%5D=executive_order_number&fields%5B%5D=signing_date&fields%5B%5D=title"
   },
   {
     "id": "federal-employees-buyout",
@@ -122,7 +124,7 @@
     "delta": "-6,000 jobs in Nov 2026",
     "deltaNote": "November payrolls fell 6,000 vs ~90K expected; rate fell to 4.0% from 4.1% as participation slipped to 61.8%. Sept/Oct revised down 78,000 combined.",
     "trend": "down",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": -0.1,
       "direction": "down",
@@ -145,7 +147,7 @@
       "period": "since late Oct"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "deltaNote": "Two separate pollsters (Reuters/Ipsos Sep 21, Verasight Sep 23) put approval at new career/record lows of 32-33% in the same week Trump addressed the UN and launched Trump TV amid the press-ban fight; aggregates have not yet fully caught up to the individual-poll lows.",
     "sourceUrl": "https://www.koreatimes.co.kr/world/20261208/trump-approval-holds-steady-rating-on-economy-edges-higher-reutersipsos-poll-finds"
   },
@@ -166,20 +168,20 @@
   {
     "id": "iran-war-casualties",
     "label": "US Service Members Killed in the Iran War",
-    "value": "23",
+    "value": "25",
     "color": "red",
-    "source": "Pentagon, Defense Casualty Analysis System (Stars and Stripes, Oct 29, 2026)",
+    "source": "Pentagon, Defense Casualty Analysis System (Military.com, Dec 24, 2026)",
     "contested": true,
     "contestNote": "Includes deaths outside combat. In September the Washington Post reported at least 22 deaths, citing US officials, against the Pentagon's 18; the Pentagon raised its count to 21 on Oct 10.",
-    "delta": "includes noncombat deaths; 865 wounded",
+    "delta": "includes noncombat deaths; 888 wounded",
     "deltaDetail": {
       "value": 2,
       "direction": "up",
-      "period": "since Oct 10"
+      "period": "since Oct 29"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.stripes.com/theaters/middle_east/2026-10-29/pentagon-iran-war-troops-deaths-23299434.html"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://military.com/navy-orders-commands-to-detail-every-iran-war-injury-in-records-that-could-back-future-va-claims"
   },
   {
     "id": "foreign-born-population-decline",
@@ -201,9 +203,10 @@
     "label": "\"Big Beautiful Bill\" Deficit Impact",
     "value": "+$4.1T (10yr)",
     "color": "red",
-    "source": "Congressional Budget Office",
+    "source": "Committee for a Responsible Federal Budget, on CBO's final score",
     "contested": true,
-    "contestNote": "CBO projects $4.1T added deficit over 10 years; White House claims growth offsets costs; signed into law July 4, 2025",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "CBO's final score adds $3.4T to primary deficits through 2034; the Committee for a Responsible Federal Budget puts it at $4.1T with interest. The White House says growth offsets the cost.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.crfb.org/press-releases/final-obbba-score-confirms-long-road-fiscal-recovery"
   }
 ]

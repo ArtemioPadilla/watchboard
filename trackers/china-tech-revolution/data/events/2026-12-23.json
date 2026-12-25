@@ -63,10 +63,22 @@
   {
     "id": "china-heps-beijing-passes-final-acceptance-opens-to-global-researchers",
     "year": "Dec 23, 2026",
-    "title": "China's High Energy Photon Source in Beijing passes final national acceptance and opens to global researchers",
+    "title": "China's High Energy Photon Source passes national acceptance and opens to global users",
     "type": "science.technology",
-    "detail": "China has officially launched its High Energy Photon Source (HEPS), a \"super X-ray machine\" in Beijing's Huairou district that can generate beams of light a trillion times brighter than the sun, the South China Morning Post reported on 24 December 2026. The facility passed its final national acceptance review on Wednesday after a year-long pilot in which thousands of researchers worldwide gathered experimental data, and it is now open to researchers globally.",
+    "detail": "China's High Energy Photon Source in Beijing's Huairou district passed final national acceptance on 23 December 2026 and began full operation. Its X-rays are about one trillion times brighter than sunlight. The Chinese Academy of Sciences says it is Asia's first fourth-generation photon source. More than 3,500 researchers from 225 institutions have used it, including during pilot operations that began in December 2025.",
     "sources": [
+      {
+        "name": "Chinese Academy of Sciences (EurekAlert)",
+        "tier": 3,
+        "url": "https://www.eurekalert.org/news-releases/1156973",
+        "pole": "eastern"
+      },
+      {
+        "name": "People's Daily Online",
+        "tier": 3,
+        "url": "http://en.people.cn/n3/2026/1223/c90000-20532348.html",
+        "pole": "eastern"
+      },
       {
         "name": "South China Morning Post",
         "tier": 2,
@@ -75,9 +87,69 @@
         "publishedAt": "2026-12-24T04:00:09Z"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "The SCMP page could not be opened (HTTP 403); only its headline and feed summary were available, and no second source was found.",
+    "eventConfidence": "official_claim",
     "media": []
+  },
+  {
+    "id": "us-china-extend-trade-truce-to-july-2027-without-chip-controls",
+    "year": "Dec 23, 2026",
+    "title": "US and China extend trade truce to July 10, 2027, leaving chip export controls outside it",
+    "type": "diplomacy.agreement",
+    "detail": "The US and China agreed to extend their trade truce by six months, to July 10, 2027; it had been due to expire on January 10. The pact caps tariffs and keeps Chinese critical minerals flowing to the US. It does not cover export controls, and a senior US official said the chip bill played no role. China's Commerce Ministry confirmed the extension.",
+    "whyItMatters": "The truce keeps Chinese critical minerals flowing to the US, but the fight over chip export controls sits outside it.",
+    "sources": [
+      {
+        "name": "Taipei Times (Reuters)",
+        "tier": 2,
+        "url": "https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061",
+        "pole": "eastern"
+      },
+      {
+        "name": "The Korea Times (Reuters)",
+        "tier": 2,
+        "url": "https://www.koreatimes.co.kr/world/20261225/trump-to-sign-bill-restricting-chinas-access-to-ai-chips-beijing-threatens-retaliation",
+        "pole": "eastern",
+        "publishedAt": "2026-12-24T23:31:03Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061",
+        "thumbnail": "https://img.taipeitimes.com/images/2026/12/25/P01-261225-330.jpg",
+        "caption": "US and Chinese flags on a circuit board",
+        "source": "Taipei Times",
+        "width": 866,
+        "height": 577,
+        "format": "jpeg",
+        "bytes": 92290
+      }
+    ],
+    "eventConfidence": "verified"
+  },
+  {
+    "id": "cnnic-china-generative-ai-users-711-million",
+    "year": "Dec 23, 2026",
+    "title": "China's generative AI users reach 711 million, internet agency reports",
+    "type": "science.research",
+    "detail": "China had about 711 million generative AI users, up 18.1% from the end of 2025, according to a report by the China Internet Network Information Center released on 23 December 2026. The country had about 1.134 billion internet users as of September 2026, an internet penetration rate of 80.7%.",
+    "whyItMatters": "The count puts generative AI users at 18.1% more than at the end of 2025, a measure of how fast Chinese AI products are spreading.",
+    "sources": [
+      {
+        "name": "Xinhua",
+        "tier": 3,
+        "url": "https://english.news.cn/20261223/b1d8bb0cda5c4e02a8a05c8e95d325ea/c.html",
+        "pole": "eastern"
+      },
+      {
+        "name": "IBTimes Mexico",
+        "tier": 3,
+        "url": "https://mx.ibtimes.com/china-generative-ai-users-711-million-8725",
+        "pole": "western",
+        "publishedAt": "2026-12-24T04:03:51Z"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidenceReason": "A state agency's survey figure reported by Xinhua and one unlisted outlet; no independent measurement."
   }
 ]

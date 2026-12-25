@@ -144,7 +144,7 @@
     "year": "Dec 23, 2026",
     "title": "Kremlin says Russia will stick to the holiday ceasefire if Kyiv does too",
     "type": "diplomatic",
-    "detail": "The Kremlin said on Dec. 23 that Russia will observe the holiday ceasefire if Kyiv does too, The Detroit News reported.",
+    "detail": "Kremlin spokesman Dmitry Peskov said on Dec. 23 that the truce, due to start at 2101 GMT, had a chance of succeeding if Kyiv observed it as Moscow would, Anadolu Agency reported. He warned that Russia would answer any Ukrainian violation \"on a large scale and in an instant.\"",
     "sources": [
       {
         "name": "The Detroit News (via Google News)",
@@ -152,12 +152,16 @@
         "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQb2hlZEFWcmpxTUgtVmxVTEoxaFU1ZDEtaGU1YjBaRDYzbml1RFBJVnpmMXFQSzlwUHp4OUxpR2VSR2dHSXprY1ZGNjZQMnlJUnBHOGlnWjJBNC1TQlRDNnlaczNucnIxbF94SlEzaHpzWTNoRFNIWjEzcTJGdXBROU9pUEhfbVlzNTEzZF96OFBMaERycDVkWXZFdnFKNlNOclVaVFE3VV9ZNkVRMUdGeFAySWFnRF81bmtoOFVOZXBmd3E5TEpvUWNia3JUYmc?oc=5",
         "pole": "western",
         "publishedAt": "2026-12-23T15:02:00Z"
+      },
+      {
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://aa.com.tr/en/politics/kremlin-vows-immediate-response-to-christmas-ceasefire-violations-in-ukraine/4168691",
+        "pole": "middle_eastern"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) carrying the headline was available; the original article could not be opened.",
-    "lastUpdated": "2026-12-23T16:24:53Z",
+    "eventConfidence": "official_claim",
+    "lastUpdated": "2026-12-25T14:15:57Z",
     "media": []
   },
   {
@@ -224,7 +228,7 @@
     "year": "Dec 23, 2026",
     "title": "Ottawa summons Russian envoy after Canadian diplomatic building struck in Kyiv",
     "type": "diplomatic",
-    "detail": "Canada summoned Russia's envoy after a Canadian diplomatic building was struck in Kyiv, according to a Telegram post on Dec. 23.",
+    "detail": "Canada summoned Russia's ambassador after a drone strike damaged a Kyiv building housing Canadian diplomatic staff, Foreign Minister Anita Anand said on Dec. 23. All Canadian personnel were safe, and there was no indication the building was deliberately targeted, Euronews reported.",
     "sources": [
       {
         "name": "Insider Paper (Telegram)",
@@ -232,12 +236,24 @@
         "url": "https://t.me/insiderpaper/46674",
         "pole": "western",
         "publishedAt": "2026-12-23T17:16:43Z"
+      },
+      {
+        "name": "Euronews",
+        "tier": 2,
+        "url": "https://euronews.com/2026/12/23/canada-summons-russian-ambassador-after-kyiv-strike-damages-diplomatic-building",
+        "pole": "western",
+        "publishedAt": "2026-12-23T19:15:12Z"
+      },
+      {
+        "name": "Arab News (AFP)",
+        "tier": 2,
+        "url": "https://www.arabnews.com/world/ottawa-summons-russia-envoy-after-canada-diplomatic-building-hit-in-kyiv-3017566",
+        "pole": "international",
+        "publishedAt": "2026-12-23T17:57:33Z"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only a Telegram post (tier 4) carrying the headline; no tier 1-2 source found.",
-    "lastUpdated": "2026-12-23T17:54:51Z",
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-25T14:15:57Z",
     "media": []
   },
   {
@@ -391,12 +407,19 @@
         "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5QUGNMV3d0RnEwY0FsbzFEdUtNOXhYaHlERE9uX3Y3UmQ0NHA0NERVSDdaSFhuaTlvdWsweEpqZ3llS1ZjbWVFcGFTQlZtR19YNGlhNW9DVkluS0VPSUJTY0QxT1dweVVkNFVpRXlxVnBjYXZCcnFnNXQySTQ?oc=5",
         "pole": "eastern",
         "publishedAt": "2026-12-23T21:51:20Z"
+      },
+      {
+        "name": "TASS",
+        "tier": 2,
+        "url": "https://tass.com/politics/2240311",
+        "pole": "eastern",
+        "publishedAt": "2026-12-23T21:10:00Z"
       }
     ],
     "status": "unverified",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) carrying the headline; the original Xinhua page could not be opened.",
-    "lastUpdated": "2026-12-23T22:40:58Z",
+    "confidenceReason": "Only Russian state media (Xinhua headline, TASS) relaying Russia's Defense Ministry; no independent report of the order was read.",
+    "lastUpdated": "2026-12-25T14:15:57Z",
     "media": []
   },
   {
@@ -430,7 +453,8 @@
         "name": "The Hindu",
         "tier": 2,
         "url": "https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece",
-        "pole": "international"
+        "pole": "international",
+        "publishedAt": "2026-12-24T01:38:02Z"
       },
       {
         "name": "Al Jazeera",

@@ -2,16 +2,16 @@
   {
     "id": "gaza-total-deaths",
     "label": "Gaza Deaths Since Oct 7",
-    "value": "74,956",
+    "value": "74,968",
     "color": "red",
-    "source": "Gaza Health Ministry, via Anadolu / A News, Dec 22, 2026",
+    "source": "Gaza Health Ministry, via Common Dreams, Dec 24, 2026",
     "contested": true,
     "contestNote": "The Gaza Health Ministry's cumulative count since Oct 7, 2023; it includes bodies recovered after the October 2025 ceasefire. With indirect deaths, the true toll may exceed 90,000–100,000.",
-    "delta": "+9 in 24 hours, as of Dec 22",
-    "deltaDetail": {"value":63,"direction":"up","period":"since Dec 13"},
+    "delta": "+12 since Dec 22",
+    "deltaDetail": {"value":12,"direction":"up","period":"since Dec 22"},
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.anews.com.tr/middle-east/2026/12/22/gaza-death-toll-from-israeli-war-nears-75000-as-9-more-palestinians-killed"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.commondreams.org/news/eisenkot-gaza"
   },
   {
     "id": "israeli-oct7-killed",
@@ -32,26 +32,26 @@
     "label": "Hostages Remaining in Gaza",
     "value": "0",
     "color": "amber",
-    "source": "NPR, Jan 26, 2026",
+    "source": "Times of Israel, Jan 26, 2026",
     "contested": false,
     "contestNote": "The body of Ran Gvili, the last Israeli hostage, was returned to Israel in early 2026, prompting the UN Security Council to convene. All 251 taken Oct 7 are now dead, released, or accounted for.",
     "delta": "Down from 251 taken Oct 7; last remains returned early 2026",
     "trend": "down",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.npr.org/2026/01/26/g-s1-107340/israel-gaza-hostage-remains-hamas"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.timesofisrael.com/all-of-them-home-now-body-of-last-hostage-ran-gvili-found-in-gaza-returned-to-israel/"
   },
   {
     "id": "displaced-gazans",
     "label": "Displaced People in Gaza",
     "value": "1.6M",
     "color": "amber",
-    "source": "UN OCHA humanitarian situation report, Dec 17, 2026 (Shelter Cluster data) / UNRWA",
+    "source": "UN OCHA humanitarian situation report, Dec 10, 2026 (people in displacement sites, October)",
     "contested": false,
     "contestNote": "~90% of Gaza's population displaced at peak. Oct 2025 ceasefire has allowed some internal movement but reconstruction is years away; displacement remains critical.",
     "delta": "Most displaced since 1948; 81% of all structures damaged",
     "trend": "down",
     "deltaDetail": { "value": -0.5, "direction": "down", "period": "since Mar 2026 (million, different measure)" },
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.ochaopt.org/content/humanitarian-situation-report-10-december-2026"
   },
   {
@@ -59,12 +59,13 @@
     "label": "Israeli Settlers in West Bank",
     "value": "~700,000",
     "color": "amber",
-    "source": "B'Tselem / UN OHCHR / Peace Now",
+    "source": "Arab News, Oct 2026",
     "contested": true,
     "contestNote": "The figure includes East Jerusalem. A UN OHCHR report of March 2026 documented approval of 36,973 housing units there and ~27,200 in the rest of the West Bank in 12 months.",
     "delta": "Sep 8: UK, France, Canada sanction settlement goods; Israel closes UK consulate in response",
     "trend": "up",
-    "lastUpdated": "2026-09-09T14:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.arabnews.pk/middle-east/israels-expanding-settlement-enterprise-in-the-west-bank-3005346"
   },
   {
     "id": "idf-soldiers-killed-gaza",
@@ -74,7 +75,7 @@
     "source": "IDF names listed by the Jewish Virtual Library (to Oct 27, 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://jewishvirtuallibrary.org/politics-wing/peace-process/conflict-and-violence-humanitarian-issues-and-casualties/idf-casualties-fighting-hamas-and-hezbollah-after-10-7-massacre"
   },
   {
@@ -126,11 +127,13 @@
   {
     "id": "west-bank-palestinians-killed",
     "label": "West Bank Palestinians Killed (Since Oct 7 2023)",
-    "value": "1,169+",
+    "value": "1,220+",
     "color": "red",
-    "source": "Palestinian figures via Anadolu, Jun 2026",
+    "source": "Palestinian figures as of late November, via Anadolu, Dec 23, 2026",
     "contested": true,
+    "deltaDetail": {"value":51,"direction":"up","period":"since Jun 2026"},
+    "trend": "up",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.aa.com.tr/en/europe/more-palestinians-killed-in-west-bank-since-2023-than-in-previous-17-years-oxfam-says/3964876"
+    "sourceUrl": "https://www.aa.com.tr/en/world/un-reports-record-high-israeli-occupier-attacks-in-west-bank-in-2026/4169028"
   }
 ]

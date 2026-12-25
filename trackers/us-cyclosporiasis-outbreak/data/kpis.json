@@ -14,25 +14,27 @@
     },
     "deltaNote": "CDC's Dec 11 refresh (as of Dec 8): 21,642 lab-confirmed cases, up from 20,996 on Oct 23",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-unattributed-cases",
     "label": "Confirmed Cases With No Identified Source (Season-Wide)",
-    "value": "7,000",
+    "value": "8,584",
     "color": "amber",
-    "source": "CDC / Marler Blog",
-    "contested": false,
-    "delta": "-1,137",
+    "source": "Food Safety News column by Bill Marler, Dec 19, 2026",
+    "contested": true,
+    "contestNote": "This is food-safety attorney Bill Marler's figure, not one CDC publishes. It matches the season total less the lettuce and parsley outbreaks.",
+    "delta": "+1,584",
     "deltaDetail": {
-      "value": -1137,
-      "direction": "down",
-      "period": "7d"
+      "value": 1584,
+      "direction": "up",
+      "period": "since Sep 15"
     },
-    "deltaNote": "down from 8,137 the prior week as 1,137 cases were reclassified through completed patient interviews; only 312 have an open FDA investigative file",
-    "trend": "down",
-    "lastUpdated": "2026-09-15T00:00:00Z"
+    "deltaNote": "up from 7,000 in mid-September, when the season total was lower",
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.foodsafetynews.com/2026/12/publishers-platform-the-2026-food-safety-naughty-and-nice-list-santa-checks-it-twice-and-publishes-the-names-fda-take-notes/"
   },
   {
     "id": "kpi-total-reported-combined",
@@ -75,7 +77,7 @@
     },
     "deltaNote": "since Aug 27 (11,458); outbreak declared over Sept 11 at 21 states, final count 12,883",
     "trend": "stable",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
@@ -93,7 +95,7 @@
     },
     "deltaNote": "since Aug 27 (495); final figure as outbreak declared over Sept 11",
     "trend": "stable",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
@@ -105,7 +107,7 @@
     "contested": false,
     "deltaNote": "unchanged since first reported Aug 3",
     "trend": "stable",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.michigan.gov/mdhhs/keep-mi-healthy/infectious-diseases/infectious-disease-outbreaks/"
   },
   {
@@ -123,7 +125,7 @@
     },
     "deltaNote": "up from 20 states since Aug 27; final count as outbreak declared over Sept 11",
     "trend": "stable",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-25",
     "static": true,
     "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
@@ -137,30 +139,42 @@
     "delta": "+1",
     "deltaNote": "from 48 states as of Aug 25; now 49 states plus DC",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-recall-distribution-states",
-    "label": "States Receiving Recalled Lettuce",
-    "value": "40",
+    "label": "States and Territories That May Have Got Recalled Lettuce",
+    "value": "39",
     "color": "blue",
-    "source": "FDA",
+    "source": "FDA outbreak page, current as of Oct 2, 2026",
     "contested": false,
-    "delta": "+9",
-    "deltaNote": "FDA quietly expanded its distribution list on Aug 13 to add CA, DC, DE, ND, PR, RI, SD, VT, and WA; flagged by watchdogs Aug 23",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "delta": "-1",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Aug 23"
+    },
+    "deltaNote": "31 states with confirmed distribution, plus DC, Puerto Rico and six more states it may have reached",
+    "trend": "stable",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "kpi-fda-active-investigations",
     "label": "Active FDA Cyclospora Investigations (Outbreak Table)",
-    "value": "7",
+    "value": "0",
     "color": "amber",
-    "source": "FDA / Food Safety News",
+    "source": "FDA outbreak investigations table, read Dec 25, 2026",
     "contested": false,
-    "delta": "+1",
-    "deltaNote": "up from 6 investigations noted Jul 30; combined case count across all seven reaches 11,739 as of Sept 3, of which 11,458 are the Taylor Farms lettuce outbreak",
-    "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00Z"
+    "delta": "-7",
+    "deltaDetail": {
+      "value": -7,
+      "direction": "down",
+      "period": "since Sep 3"
+    },
+    "deltaNote": "the table's Cyclospora entries are now all listed as closed",
+    "trend": "down",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.fda.gov/food/outbreaks-foodborne-illness/investigations-foodborne-illness-outbreaks"
   }
 ]

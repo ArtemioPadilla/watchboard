@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-25",
+    "title": "SpaceX History Update — Dec 25, 2026",
+    "summary": "Musk says Ukraine deliberately violated Starlink's terms, and Democrats plan to investigate SpaceX once they control Congress in January. Earlier, SpaceX put its first Florida Super Heavy booster on the pad at Kennedy on Dec 17 and launched 24 Amazon Leo satellites on Dec 19. The New York Times reports SpaceX is on track to buy about $250 billion of Nvidia chips in 2027, which neither company has confirmed.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "claims",
+      "political",
+      "meta",
+      "upcoming"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:47:42Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-25",
     "title": "Breaking: Elon Musk accused Ukraine of deliberately violating Starlink's terms and called a US…",
     "summary": "Elon Musk accused Ukraine of deliberately violating Starlink's terms and called a US lawmaker a traitor, Kyiv Post reported on 25 December.",
     "summaryEs": "Elon Musk acusó a Ucrania de violar deliberadamente los términos de Starlink y llamó traidor a un legislador estadounidense, informó Kyiv Post el 25 de diciembre.",
@@ -193,6 +213,20 @@
       "model": "claude",
       "generatedAt": "2026-12-20T14:29:37Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "title": "SpaceX History Tracker Update — Sat Dec 19, 2026",
+    "summary": "A Falcon 9 lifted off from Space Launch Complex 40 at 6:18 a.m.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-25T15:23:55.563Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -722,48 +756,6 @@
       "model": "claude",
       "generatedAt": "2026-09-27T11:09:38.553Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-09-26",
-    "title": "SpaceX History Tracker Update — Sat Sep 26, 2026",
-    "summary": "Falcon 9 lifted off at 14:00 UTC from SLC-4E carrying classified Space Force satellites based on Starshield, thought to be the third such deployment flight.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-10-01T19:48:55.752Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-25",
-    "title": "SpaceX History Tracker Update — Fri Sep 25, 2026",
-    "summary": "SpaceX Rolls Crew-13 Dragon 'Grace' to Pad 40 Ahead of Oct 1 ISS Launch.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-25T20:13:31.521Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-24",
-    "title": "SpaceX History Tracker Update — Thu Sep 24, 2026",
-    "summary": "Starship Flight 14 Clears Wet Dress Rehearsal. Google Confirms Project Suncatcher AI Satellite Will Fly on SpaceX Transporter-18.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-25T20:13:31.521Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

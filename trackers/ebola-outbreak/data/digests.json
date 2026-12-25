@@ -1,6 +1,28 @@
 [
   {
     "date": "2026-12-25",
+    "title": "Ebola Outbreak Tracker Update — Dec 25, 2026",
+    "summary": "Africa CDC counted 13,828 confirmed Ebola cases and 6,955 deaths in Congo as of Dec 22. More than 32,000 frontline workers had been vaccinated by early December, according to Gavi. Uganda has canceled two large prayer gatherings in Kagadi District over the risk of the virus crossing the border.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "casualties",
+      "econ",
+      "claims",
+      "political",
+      "map-points",
+      "upcoming",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:30:44Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-25",
     "title": "Breaking: The Ebola death toll in the Democratic Republic of the Congo is nearing 7,000 according…",
     "summary": "The Ebola death toll in the Democratic Republic of the Congo is nearing 7,000 according to the health institute, NAMPA reported on 25 December 2026.",
     "summaryEs": "La cifra de muertes por ébola en la República Democrática del Congo se acerca a 7,000, según el instituto de salud, informó NAMPA el 25 de diciembre de 2026.",
@@ -766,52 +788,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-11-01T18:49:37.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-31",
-    "title": "Breaking: Ebola outbreak tops 10,000 cases as CDC cites spread to Kenya and Nigeria",
-    "summary": "Ebola outbreak tops 10,000 cases as CDC cites spread to Kenya and Nigeria",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-31T16:33:46.691Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-30",
-    "title": "Breaking: Ebola outbreak triggers further travel restrictions across Africa and worldwide",
-    "summary": "Ebola outbreak triggers further travel restrictions across Africa and worldwide",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-30T11:54:58.551Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-29",
-    "title": "Ebola Outbreak Tracker Update — Oct 29, 2026",
-    "summary": "Nightly review found no newly verifiable developments beyond the 27 October report that the Congo outbreak has passed 10,000 cases. Latest corroborated figures remain WHO 9,066 confirmed cases and 4,381 deaths (11 October). No event files were added for gap days (23, 28, 29 October) because two independent sources could not be found.",
-    "sectionsUpdated": [
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-29T19:30:59.959Z",
       "pipeline": "update-data"
     }
   }

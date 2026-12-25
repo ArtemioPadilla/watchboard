@@ -4,9 +4,9 @@
     "label": "PQ Seats (of 127)",
     "value": "60",
     "color": "blue",
-    "source": "National Assembly of Quebec seat standings (since Oct 5, 2026); Wikipedia results table",
+    "source": "National Assembly of Quebec, members by party",
     "contested": false,
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 1,
       "direction": "up",
@@ -22,7 +22,7 @@
     "color": "amber",
     "source": "Noovo Info, 2026 Quebec general election results (28%)",
     "contested": false,
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0,
       "direction": "flat",
@@ -32,23 +32,27 @@
   },
   {
     "id": "sovereignty-support",
-    "label": "Support for Sovereignty (Léger, Sep 5)",
-    "value": "27%",
+    "label": "Support for Sovereignty (Léger, Nov 2026)",
+    "value": "26%",
     "color": "red",
-    "source": "Léger, Sep 5, 2026, via Noovo Info",
+    "source": "Cult MTL, Nov 17, 2026, reporting a Léger study",
     "contested": false,
-    "lastUpdated": "2026-12-24",
-    "deltaNote": "Last Léger poll found from before the election of Oct 5; the one of November gave 26%.",
-    "sourceUrl": "https://www.noovo.info/nouvelles/politique/elections-quebec/article/la-caq-passe-devant-le-pq-dans-un-sondage-mainstreet-obtenu-par-noovo-info/"
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Sep 5"
+    },
+    "sourceUrl": "https://cultmtl.com/2026/11/support-for-quebec-sovereignty-independence/"
   },
   {
     "id": "liberal-seats",
     "label": "Liberal Seats (Official Opposition)",
     "value": "39",
     "color": "blue",
-    "source": "National Assembly of Quebec seat standings (Oct 2026)",
+    "source": "National Assembly of Quebec, members by party",
     "contested": false,
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": -1,
       "direction": "down",

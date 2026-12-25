@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-25",
+    "title": "Yemen Conflict Tracker Update — Dec 25, 2026",
+    "summary": "The Houthis seized Mount al-Arous, the highest peak overlooking besieged Taiz, and government forces later said they had retaken positions there. The UN secretary-general said one million people in the city are effectively trapped. An air attack hit a vessel at Ras Isa port, where Houthi television reported two dead, and the Saudi-led coalition said it downed a drone headed for the Riyadh region.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "map-lines",
+      "casualties",
+      "claims",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-25T14:20:54Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-25",
     "title": "Breaking: A vessel was struck at Yemen's Ras Isa port, military sources told Reuters, reported on…",
     "summary": "A vessel was struck at Yemen's Ras Isa port, military sources told Reuters, reported on 25 December 2026.",
     "summaryEs": "Un barco fue atacado en el puerto yemení de Ras Isa, dijeron fuentes militares a Reuters, según se informó el 25 de diciembre de 2026.",
@@ -803,38 +823,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-11-16T14:21:30.798Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-15",
-    "title": "Breaking: Saudi-backed forces retreat in Yemen, leaving a key strait under Houthi control",
-    "summary": "Saudi-backed forces retreat in Yemen, leaving a key strait under Houthi control",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-15T22:19:15.874Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-13",
-    "title": "Breaking: Yemen's Houthis say they fired missiles at Saudi forces in Jazan, hours after a ",
-    "summary": "Yemen's Houthis say they fired missiles at Saudi forces in Jazan, hours after a Saudi all-clear",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-13T23:03:29.845Z",
       "pipeline": "hourly-scan"
     }
   }

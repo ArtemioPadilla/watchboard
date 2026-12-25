@@ -5,6 +5,7 @@
     "title": "Kanlaon volcano alert raised to Level 3 after an earthquake swarm",
     "type": "disaster.hazard",
     "detail": "The Philippine volcanology institute (PHIVOLCS) raised the alert at Kanlaon volcano from Level 2 to Level 3 at 11 p.m. on December 22, after a swarm of earthquakes of magnitude 2.5 to 4.3 that began at 9:24 p.m. It recommended evacuating everyone within six kilometers of the summit crater.",
+    "whyItMatters": "Level 3 puts the villages within six kilometers of the summit crater under an evacuation recommendation because an eruption could follow.",
     "sources": [
       {
         "name": "Daily Tribune",
@@ -12,10 +13,50 @@
         "url": "https://tribune.net.ph/2026/12/22/kanlaon-volcano-raised-to-alert-level-3-evacuation-urged-within-6km-zone",
         "pole": "eastern",
         "publishedAt": "2026-12-22T19:18:11Z"
+      },
+      {
+        "name": "Inquirer",
+        "tier": 2,
+        "url": "https://newsinfo.inquirer.net/2362115/phivolcs-raises-kanlaon-volcano-alert-level-as-quake-swarm-recorded",
+        "pole": "international"
+      },
+      {
+        "name": "Inquirer",
+        "tier": 2,
+        "url": "https://newsinfo.inquirer.net/2362608/in-negros-evacuation-starts-around-kanlaon",
+        "pole": "international"
+      },
+      {
+        "name": "GMA News",
+        "tier": 2,
+        "url": "https://www.gmanetwork.com/news/topstories/regions/1013685/phivolcs-218-volcanic-earthquakes-logged-in-kanlaon/story/",
+        "pole": "international",
+        "publishedAt": "2026-12-25T04:13:42Z"
       }
     ],
-    "eventConfidence": "official_claim",
+    "eventConfidence": "verified",
     "media": [],
-    "lastUpdated": "2026-12-24T21:30:00Z"
+    "lastUpdated": "2026-12-25T14:11:21Z"
+  },
+  {
+    "id": "pump-price-rollback-dec-22",
+    "year": "Dec 22, 2026",
+    "title": "Pump prices fall for a second week, with diesel down at least ₱3.25 a liter",
+    "type": "energy-crisis",
+    "detail": "Oil firms cut prices at 6 a.m. on December 22: diesel by at least ₱3.25 a liter, kerosene by ₱2.70 and gasoline by ₱0.40, the minimums set by the Department of Energy (DOE). Some companies cut diesel by ₱3.30. As of December 15, net increases for the year still stood at ₱49.83 a liter for diesel and ₱50.85 for gasoline, GMA News reports.",
+    "whyItMatters": "The cut eases fuel costs before Christmas, though diesel and gasoline still carry large net increases for the year.",
+    "sources": [
+      {
+        "name": "GMA News",
+        "tier": 2,
+        "url": "https://www.gmanetwork.com/news/money/economy/1013327/pump-prices-down-for-2nd-straight-week-on-tuesday-dec-22-2026/story/",
+        "pole": "international",
+        "publishedAt": "2026-12-21T13:26:02Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "One tier-2 report (GMA News) of the company announcements and the DOE minimums.",
+    "media": []
   }
 ]

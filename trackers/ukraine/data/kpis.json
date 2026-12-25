@@ -30,30 +30,34 @@
   {
     "id": "russian-military-casualties",
     "label": "Estimated Russian Military Casualties (KIA+WIA)",
-    "value": "~1,703,459",
+    "value": "~1,704,626",
     "color": "amber",
-    "source": "Ukrainian General Staff via Kyiv Independent (Dec 24, 2026)",
+    "source": "Ukrainian General Staff via Ukrainska Pravda (Dec 25, 2026)",
     "contested": true,
-    "contestNote": "Russian MoD does not publish figures; Meduza and Mediazona estimate more than 490,000 dead. Ukrainian General Staff: ~1,686,822 as of Dec 14, 2026 (+2,711 in that 24h). Zelensky (Aug 11): Russia sustained ~225,500 losses in 2026 alone (131,000 killed, 93,000 wounded) against only ~221,000 recruited — losses now outpacing recruitment, feeding assessments of a coming mobilization wave.",
-    "delta": "+1,250 in the latest 24 hours",
+    "contestNote": "Ukraine's General Staff count of Russian killed and wounded. Russia publishes no figures; Meduza and Mediazona estimate at least 490,000 Russian dead.",
+    "delta": "+1,167 in the latest 24 hours",
     "deltaDetail": {
-      "value": 1950,
+      "value": 1167,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-703-459-troops-in-ukraine-since-feb-24-2022/"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.pravda.com.ua/eng/news/2026/12/25/8069370/"
   },
   {
     "id": "ukrainian-civilian-deaths",
     "label": "Confirmed Ukrainian Civilian Deaths (UN)",
-    "value": "17,994+",
+    "value": "18,342+",
     "color": "red",
-    "source": "UN Human Rights Monitoring Mission in Ukraine, since Feb 24, 2022 (UN News / Ukrainska Pravda, Nov 17, 2026)",
+    "source": "UN's DiCarlo to Security Council, via SANA (Dec 2026)",
     "contested": true,
-    "lastUpdated": "2026-12-22T00:00:00Z",
-    "sourceUrl": "https://ukraine.ohchr.org/en/In-Ukraine-Civilians-Die-at-Alarming-Rates-Amid-Intensifying-Attacks-UN-Human-Rights-Officials-Say"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://sana.sy/en/international/2368557/",
+    "delta": "+348 since the Nov 17 count",
+    "deltaDetail": {"value":348,"direction":"up","period":"since Nov 17, 2026"},
+    "trend": "up",
+    "contestNote": "The UN says the real figure is likely considerably higher. Its monitors counted 3,305 civilians killed from January to November 2026."
   },
   {
     "id": "ukrainians-displaced",
@@ -64,20 +68,20 @@
     "contested": false,
     "deltaNote": "Our sum: 5.7 million abroad and 3.7 million inside the country",
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://en.interfax.com.ua/news/interview/1254913.html"
   },
   {
     "id": "western-aid-total",
     "label": "Total Western Aid to Ukraine",
-    "value": "$250B+",
+    "value": "€400 billion",
     "color": "blue",
-    "source": "Kiel Institute for World Economy – Ukraine Support Tracker",
+    "source": "PiQ Markets, citing Kiel Ukraine Support Tracker Release 32 (aid allocated to Oct 31, 2026)",
     "contested": true,
-    "contestNote": "Includes military, financial, and humanitarian aid; US contribution ~$110B (2022-2025); EU combined ~$100B+",
-    "delta": "+$50B since 2024",
+    "contestNote": "Military, financial and humanitarian aid allocated, not pledged. The largest shares are the US (€116 billion) and EU institutions (€110 billion).",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://piqmarkets.com/infographics/governments-allocated-400-billion-of-aid-to-ukraine-from-2022-to-2026"
   },
   {
     "id": "ukraine-gdp-recovery",
@@ -107,7 +111,7 @@
       "period": "since RDNA4 (Feb 2025)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.worldbank.org/en/news/press-release/2026/02/23/updated-ukraine-recovery-and-reconstruction-needs-assessment-released"
   }
 ]
