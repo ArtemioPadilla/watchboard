@@ -699,6 +699,9 @@ jobs:
               the same the checks apply). Record a real event even with one source; do not
               drop it for lack of a second one.
             - `year` is ALWAYS "Mon D, YYYY" (e.g. "Dec 5, 2026"). Never a bare year.
+              Read the YEAR on the page: a search for "May 11" also finds last year's. A
+              program takes out an event whose pages are over 60 days older than it, and
+              a source whose address answers 404: cite only addresses you opened.
             - Before adding, read the files for date-2 … date+2 and skip the event if the
               same incident (same actors + place + action) is already there, even worded
               differently, or belongs to a sibling tracker listed above.
@@ -1529,7 +1532,9 @@ jobs:
         # `publishedAt` on the sources of the last days' events: from the feeds
         # the light scan read (pulled above), else from the page or post, never
         # from the agent (scripts/settle-published.ts, no model). A new event
-        # without a day goes out when its own source names it.
+        # without a day goes out when its own source names it; so does one
+        # whose pages are all over 60 days older than its date (another
+        # year's story), and a new source that answers 404 is taken off.
         continue-on-error: true
         timeout-minutes: 4
         run: npx tsx scripts/settle-published.ts --base HEAD --budget-seconds 150

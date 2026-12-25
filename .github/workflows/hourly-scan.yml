@@ -1087,7 +1087,8 @@ jobs:
       - name: When each source came out
         # The feed item's or the page's own time, never the agent's
         # (scripts/settle-published.ts); a new event without a day goes out
-        # when its own source names it. After the pull: the light scan's log
+        # when its own source names it, or when its pages are over 60 days
+        # older than its date; a source that answers 404 is taken off. After the pull: the light scan's log
         # holds the time of most feed items.
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
         continue-on-error: true
