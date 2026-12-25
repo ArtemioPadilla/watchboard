@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T18:03:56.605Z",
+  "updatedAt": "2026-12-25T18:03:59.039Z",
   "threshold": 0.5,
   "points": [
     {
@@ -161,28 +161,38 @@
       "share": 0.6789,
       "reVerified7d": 214,
       "source": "check"
+    },
+    {
+      "date": "2026-12-25",
+      "at": "2026-12-25T18:03:59.039Z",
+      "live": 633,
+      "stale": 256,
+      "undated": 0,
+      "share": 0.4044,
+      "reVerified7d": 339,
+      "source": "check"
     }
   ],
   "trend": {
-    "date": "2026-12-24",
-    "live": 763,
-    "stale": 518,
-    "share": 0.6789,
+    "date": "2026-12-25",
+    "live": 633,
+    "stale": 256,
+    "share": 0.4044,
     "threshold": 0.5,
-    "belowThreshold": false,
-    "change3d": -0.0721,
-    "change7d": -0.2064,
-    "slopePerDay": -0.0267,
-    "reVerifiedPerDay": 30.6,
-    "rotationPerDay": 16.1,
-    "projectedDays": 5,
-    "projectedDate": "2026-12-29",
+    "belowThreshold": true,
+    "change3d": -0.3151,
+    "change7d": -0.4555,
+    "slopePerDay": null,
+    "reVerifiedPerDay": 48.4,
+    "rotationPerDay": 12.7,
+    "projectedDays": 0,
+    "projectedDate": "2026-12-25",
     "share30": 0,
-    "neededPerDay": 7.1
+    "neededPerDay": 0.1
   },
   "alarm": {
-    "state": "healing",
+    "state": "ok",
     "lastAlertDate": null,
-    "recoveredAt": null
+    "recoveredAt": "2026-12-25T18:03:59.039Z"
   }
 }
