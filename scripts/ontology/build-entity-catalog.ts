@@ -30,6 +30,7 @@ import { loadCorpus, gitRefFromArgv } from './lib/corpus';
 import { countTerms, namesIn, type TermCount } from './lib/actor-candidates';
 import { CLASS_ROOTS, MAX_CLASS_DEPTH, MIN_SITELINKS, type ClassDepths, kindOf, resolveTerm, type CachedItem, type ResolveChecks, type Resolution } from './lib/actor-resolve';
 import type { CorpusEvent } from './lib/corpus';
+import { brazilian } from '../../src/lib/pt-br';
 import { LANGS, SPARQL_ENDPOINT, fetchLabels, lit, qidOf, sparql } from './lib/wikidata';
 
 const ROOT = process.cwd();
@@ -235,7 +236,7 @@ export function dedupeAliases(labels: Partial<Record<string, string>>, aliases: 
 
 export function labelsOf(raw: Partial<Record<string, string>> | undefined, fallback: string): Entity['labels'] {
   const out: Record<string, string> = { en: raw?.en ?? raw?.es ?? raw?.fr ?? raw?.pt ?? fallback };
-  for (const l of ['es', 'fr', 'pt'] as const) if (raw?.[l]) out[l] = raw[l]!;
+  for (const l of ['es', 'fr', 'pt'] as const) if (raw?.[l]) out[l] = l === 'pt' ? brazilian(raw[l]!) : raw[l]!;
   return out as Entity['labels'];
 }
 
