@@ -316,8 +316,8 @@ jobs:
           github_token: ${{ github.token }}
           # The subscription, and the API key only in the second session that
           # "Triage with the API key?" allowed (scripts/ci/claude-fallback.ts).
-          claude_code_oauth_token: ${{ steps.triage_fallback.outputs.fallback != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          anthropic_api_key: ${{ steps.triage_fallback.outputs.fallback == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
+          claude_code_oauth_token: ${{ env.CLAUDE_ON_API_KEY != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          anthropic_api_key: ${{ env.CLAUDE_ON_API_KEY == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
           # The light scan dispatches this workflow with GITHUB_TOKEN (#547),
           # so the actor is github-actions[bot]; without this the action
           # refuses to start ("Workflow initiated by non-human actor") and
@@ -341,7 +341,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(//tmp/hourly-action-plan.json)" --add-dir /tmp
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
-            ${{ steps.triage_fallback.outputs.fallback == 'true' && '--max-budget-usd 4' || '' }}
+            ${{ env.CLAUDE_ON_API_KEY == 'true' && '--max-budget-usd 4' || '' }}
           show_full_output: false
           prompt: |
             You are the news triage agent for Watchboard. Read four files, then write ONE output file. Do all four reads in your first turn, in parallel, then write the output.
@@ -878,8 +878,8 @@ jobs:
           allowed_bots: "github-actions[bot]"
           # The subscription, and the API key only in the second session that
           # "Run again with the API key?" allowed (scripts/ci/claude-fallback.ts).
-          claude_code_oauth_token: ${{ steps.fallback.outputs.fallback != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          anthropic_api_key: ${{ steps.fallback.outputs.fallback == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
+          claude_code_oauth_token: ${{ env.CLAUDE_ON_API_KEY != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          anthropic_api_key: ${{ env.CLAUDE_ON_API_KEY == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
           # --json-schema returns the touched sections and new event ids as a
           # validated payload on `outputs.structured_output`. They used to be
           # written to /tmp text files that nothing read, so update-log.json was
@@ -902,7 +902,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json),Glob,Grep,WebFetch"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
-            ${{ steps.fallback.outputs.fallback == 'true' && '--max-budget-usd 2' || '' }}
+            ${{ env.CLAUDE_ON_API_KEY == 'true' && '--max-budget-usd 2' || '' }}
             --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["eventIds","sections"]}'
           prompt: |
             You are updating the Watchboard tracker "${{ matrix.entry.tracker }}" from one breaking-news item.

@@ -35,10 +35,14 @@ describe('claude-fallback', () => {
     const out = join(dir, 'out');
     writeFileSync(file, JSON.stringify(messages));
     writeFileSync(out, '');
+    writeFileSync(`${out}-env`, '');
     execFileSync('npx', ['tsx', 'scripts/ci/claude-fallback.ts', 'decide', '--execution', file, ...extra], {
-      env: { ...process.env, HAS_FALLBACK_KEY: hasKey, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: '' },
+      env: { ...process.env, HAS_FALLBACK_KEY: hasKey, GITHUB_OUTPUT: out, GITHUB_ENV: `${out}-env`, GITHUB_STEP_SUMMARY: '' },
     });
-    return readFileSync(out, 'utf8');
+    const outputs = readFileSync(out, 'utf8');
+    // The credential switch follows the decision, and is written only on a yes.
+    expect(readFileSync(`${out}-env`, 'utf8')).toBe(outputs.includes('fallback=true') ? 'CLAUDE_ON_API_KEY=true\n' : '');
+    return outputs;
   };
   const rejected = [{ type: 'rate_limit_event', rate_limit_info: { status: 'rejected', rateLimitType: 'seven_day', resetsAt: 1798423200 } }];
 

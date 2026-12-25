@@ -47,10 +47,10 @@ describe('the API key that covers for a spent plan', () => {
       expect(second.s.if).toContain(`steps.${p.decide}.outputs.fallback == 'true'`);
       expect(second.s.with).toEqual(first.s.with);
       const w = second.s.with!;
-      // Exactly one credential per session: the decision is empty in the first.
-      expect(w.claude_code_oauth_token).toBe(`\${{ steps.${p.decide}.outputs.fallback != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}`);
-      expect(w.anthropic_api_key).toBe(`\${{ steps.${p.decide}.outputs.fallback == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}`);
-      expect(w.claude_args).toMatch(new RegExp(`\\$\\{\\{ steps\\.${p.decide}\\.outputs\\.fallback == 'true' && '--max-budget-usd \\d+' \\|\\| '' \\}\\}`));
+      // Exactly one credential per session; only the decision step sets the variable.
+      expect(w.claude_code_oauth_token).toBe("${{ env.CLAUDE_ON_API_KEY != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}");
+      expect(w.anthropic_api_key).toBe("${{ env.CLAUDE_ON_API_KEY == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}");
+      expect(w.claude_args).toMatch(/\$\{\{ env\.CLAUDE_ON_API_KEY == 'true' && '--max-budget-usd \d+' \|\| '' \}\}/);
     });
   }
 

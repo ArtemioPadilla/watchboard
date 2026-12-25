@@ -26,7 +26,9 @@
  *
  *   npx tsx scripts/ci/claude-fallback.ts decide --execution <file> [--index <n>] [--max <n>] [--allowed true|false] [--what <text>]
  *     Env: HAS_FALLBACK_KEY=true when the secret is set.
- *     Writes `rejected`, `fallback` and `detail` to GITHUB_OUTPUT. Exit 0 always.
+ *     Writes `rejected`, `fallback` and `detail` to GITHUB_OUTPUT, and on a yes
+ *     CLAUDE_ON_API_KEY=true to GITHUB_ENV: the two sessions share one `with:`
+ *     block, which cannot name this step because it runs after the first one.
  */
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -75,6 +77,7 @@ function main(): void {
   const what = arg('--what') ?? 'session';
   console.log(`${fallback ? '::notice::' : ''}[claude-fallback] ${what}: ${detail}`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `rejected=${rejected}\nfallback=${fallback}\ndetail=${detail}\n`);
+  if (fallback && process.env.GITHUB_ENV) appendFileSync(process.env.GITHUB_ENV, 'CLAUDE_ON_API_KEY=true\n');
   if (fallback && process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- ${what}: ${detail}\n`);
 }
 

@@ -609,8 +609,8 @@ jobs:
           allowed_bots: "github-actions[bot]"
           # The subscription, and the API key only in the second session that
           # "Run again with the API key?" allowed (scripts/ci/claude-fallback.ts).
-          claude_code_oauth_token: ${{ steps.fallback.outputs.fallback != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          anthropic_api_key: ${{ steps.fallback.outputs.fallback == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
+          claude_code_oauth_token: ${{ env.CLAUDE_ON_API_KEY != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          anthropic_api_key: ${{ env.CLAUDE_ON_API_KEY == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
           show_full_output: false
           # Model: the repo variable CLAUDE_MODEL, same default as every other
           # agent step (AI-09). 40 turns, up from 30: the research minimum and
@@ -636,7 +636,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
-            ${{ steps.fallback.outputs.fallback == 'true' && '--max-budget-usd 5' || '' }}
+            ${{ env.CLAUDE_ON_API_KEY == 'true' && '--max-budget-usd 5' || '' }}
             --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
           prompt: |
             You are the nightly data updater for the Watchboard platform.
