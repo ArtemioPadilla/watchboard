@@ -240,7 +240,8 @@ const label = {
   .ed-why strong { color: var(--text-primary); }
   .ed-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 16px 0 0; font-size: 0.92rem; color: var(--text-secondary); }
   .ed-sources a { color: var(--text-primary); text-underline-offset: 3px; text-decoration-color: var(--text-muted); padding: 4px 0; }
-  .ed-source { white-space: nowrap; }
+  /* A long source name breaks, with large text on a small phone too; its tier does not. */
+  .ed-source { max-width: 100%; overflow-wrap: anywhere; }
   .ed-outlets { flex-basis: 100%; }
   .ed-more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; font-size: 0.98rem; }
   .ed-more a { display: inline-flex; align-items: center; min-height: 30px; color: var(--accent-blue); text-underline-offset: 3px; }
