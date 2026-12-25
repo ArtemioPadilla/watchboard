@@ -708,6 +708,15 @@
         "united-states/kpis/umich-consumer-sentiment"
       ],
       "labels": "\\bmichigan\\b.*\\bsentiment\\b|\\bsentiment\\b.*\\bmichigan\\b"
+    },
+    {
+      "id": "russian-soldiers-killed",
+      "what": "Russian soldiers killed in the war in Ukraine, independent count",
+      "members": [
+        "ukraine-war/casualties/russian-military-killed",
+        "ukraine/casualties/russian-military-kia",
+        "russia/casualties/ukraine-war-russian-mil-casualties"
+      ]
     }
   ]
 }
