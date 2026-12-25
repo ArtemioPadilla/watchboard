@@ -2050,11 +2050,13 @@ body::before {
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--accent-amber);
 }
-.degraded-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+.degraded-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
 .degraded-item {
-  display: grid;
-  grid-template-columns: minmax(8rem, 1fr) auto auto;
-  gap: 0.75rem;
+  /* Wraps instead of a fixed grid: with large text on a narrow phone the three columns ran off the screen. */
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+  min-width: 0;
   align-items: baseline;
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--border);
@@ -2068,7 +2070,8 @@ body::before {
 .degraded-item.degraded-rate-limited .degraded-status,
 .degraded-item.degraded-gap .degraded-status { color: var(--accent-amber); }
 .degraded-item .degraded-last { color: var(--text-muted); }
-.degraded-item .degraded-detail { grid-column: 1 / -1; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.degraded-item .degraded-label { flex: 1 1 8rem; }
+.degraded-item .degraded-detail { flex: 1 0 100%; min-width: 0; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ─── CLAIM STATUS (E9.H4) ─── */
 .claim-status {
