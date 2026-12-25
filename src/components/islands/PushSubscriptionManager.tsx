@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
   isPushSupported,
+  needsHomeScreen,
   subscribeToPush,
   unsubscribeFromPush,
   updatePreferences,
@@ -27,7 +28,7 @@ interface TrackerInfo {
 }
 
 type ListState = 'idle' | 'loading' | 'ready' | 'failed';
-type SubscriptionState = 'loading' | 'unsupported' | 'denied' | 'unsubscribed' | 'subscribed';
+type SubscriptionState = 'loading' | 'unsupported' | 'install' | 'denied' | 'unsubscribed' | 'subscribed';
 
 /**
  * The panel the bell opens (static/AlertsBell.astro). It draws nothing until
@@ -72,7 +73,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   // Check current subscription status on mount
   useEffect(() => {
     if (!isPushSupported()) {
-      setState('unsupported');
+      setState(needsHomeScreen() ? 'install' : 'unsupported');
       return;
     }
 
@@ -123,7 +124,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
       // Who follows topics most likely wants alerts of those; nothing is sent until they press the button.
       else setSelectedTrackers((prev) => (prev.size ? prev : new Set(loadFollows())));
     }
-    if (state !== 'denied' && (list === 'idle' || list === 'failed')) void loadList();
+    if (state !== 'denied' && !needsHomeScreen() && (list === 'idle' || list === 'failed')) void loadList();
   }, [state, list, loadList, locale]);
 
   // The topic it was opened for, in sight among a hundred others.
@@ -235,7 +236,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   if (!isOpen) return null;
   return createPortal(
     <Panel title={w.title} close={w.close} onClose={() => setIsOpen(false)}>
-      {state === 'denied' ? <p className="push-denied-msg">{w.blocked}</p> : (
+      {state === 'denied' || state === 'install' ? <p className="push-denied-msg">{state === 'install' ? w.install : w.blocked}</p> : (
         <>
           <button type="button" aria-pressed={edition} className={`push-edition ${edition ? 'active' : ''}`} onClick={toggleEdition}>
             <span className="push-edition-mark" aria-hidden="true">{edition ? '✓' : ''}</span>

@@ -6,7 +6,7 @@
  * directory; bodies are capped; one client gets a bounded number of writes
  * an hour; and deleting a subscription removes its `tracker-subs:` entries.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../worker/web-push', () => ({
   sendPushNotification: vi.fn(async () => ({ success: true, gone: false })),
@@ -16,7 +16,7 @@ import { sendPushNotification } from '../worker/web-push';
 import { handleSubscribe } from '../worker/handlers/subscribe';
 import { handlePreferences } from '../worker/handlers/preferences';
 import { handleUnsubscribe } from '../worker/handlers/unsubscribe';
-import { handleCron } from '../worker/handlers/cron';
+import { handleCron, NOTICES_URL, type CronDeps } from '../worker/handlers/cron';
 import type { PushDeps } from '../worker/handlers/push-deps';
 import {
   KNOWN_SLUGS_KEY,
@@ -238,16 +238,13 @@ describe('PUT /preferences and POST /unsubscribe', () => {
 });
 
 describe('cron fan-out', () => {
-  const rss = `<rss><channel><item><title>Israel update</title><link>https://watchboard.dev/israel/</link><guid>g-1</guid><description>d</description><category>breaking</category></item></channel></rss>`;
-
-  beforeEach(() => {
-    vi.stubGlobal('fetch', vi.fn(async (input: string) => {
-      if (String(input).endsWith('/rss.xml')) return new Response(rss);
-      return new Response('{}', { status: 404 });
-    }));
-    vi.mocked(sendPushNotification).mockReset();
-  });
-  afterEach(() => vi.unstubAllGlobals());
+  const at = new Date(T0 - 3_600_000).toISOString();
+  const notices = { version: 1, notices: [{ id: 'hourly::israel::1', at, trackers: ['israel'], guids: [], title: 'Israel update', body: 'd', url: 'https://watchboard.dev/israel/' }] };
+  const deps: CronDeps = {
+    now: () => T0,
+    fetch: async (url) => (url === NOTICES_URL ? Response.json(notices) : new Response('<rss><channel></channel></rss>')),
+  };
+  beforeEach(() => { vi.mocked(sendPushNotification).mockReset(); });
 
   function seeded(subs: Record<string, { endpoint: string; trackers: string[] }>) {
     const seed: Record<string, unknown> = {};
@@ -267,7 +264,7 @@ describe('cron fan-out', () => {
       'sub:evil': { endpoint: 'https://internal.example/hook', trackers: ['israel', 'gaza-war'] },
     });
     s.store.set('tracker-subs:israel', JSON.stringify(['sub:good', 'sub:evil', 'sub:dangling']));
-    await handleCron(s.env);
+    await handleCron(s.env, deps);
     const called = vi.mocked(sendPushNotification).mock.calls.map((c) => (c[0] as { endpoint: string }).endpoint);
     expect(called).toEqual([FCM]);
     expect(s.store.has('sub:evil')).toBe(false);
@@ -278,7 +275,7 @@ describe('cron fan-out', () => {
   it('a subscription the push service reports gone leaves no index entry behind', async () => {
     vi.mocked(sendPushNotification).mockResolvedValue({ success: false, gone: true } as never);
     const s = seeded({ 'sub:gone': { endpoint: FCM, trackers: ['israel', 'gaza-war'] } });
-    const res = await handleCron(s.env);
+    const res = await handleCron(s.env, deps);
     expect(((await res.json()) as { cleaned: number }).cleaned).toBe(1);
     expect([...s.store.keys()].filter((key) => key.startsWith('sub:') || key.startsWith('tracker-subs:'))).toEqual([]);
   });

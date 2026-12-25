@@ -35,7 +35,9 @@ export async function sendPushNotification(
   subscription: PushSubscription,
   payload: string,
   vapid: VapidConfig,
-  ttl = 86400
+  ttl = 86400,
+  /** 'high' wakes a sleeping Android phone; 'normal' waits until it wakes by itself (RFC 8030, section 5.3). */
+  urgency: 'normal' | 'high' = 'normal',
 ): Promise<{ success: boolean; status: number; gone: boolean }> {
   const url = new URL(subscription.endpoint);
   const audience = `${url.protocol}//${url.host}`;
@@ -57,7 +59,7 @@ export async function sendPushNotification(
       'Content-Encoding': 'aes128gcm',
       'Content-Type': 'application/octet-stream',
       'TTL': String(ttl),
-      'Urgency': 'normal',
+      'Urgency': urgency,
     },
     body: encrypted,
   });

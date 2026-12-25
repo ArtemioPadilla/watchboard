@@ -16,7 +16,12 @@ export interface PushPrefs {
   endpoint: string;
   trackers: string[];
   categories: string[];
+  /** Last time the subscription was known to be registered (ms). */
+  checkedAt?: number;
 }
+
+/** How often a visit registers the subscription again. */
+export const PUSH_CHECK_DAYS = 7;
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
@@ -32,6 +37,17 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
 /** Check if push notifications are supported in this browser */
 export function isPushSupported(): boolean {
   return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+}
+
+/**
+ * An iPhone or iPad where the site can have alerts only from the Home Screen:
+ * Safari there has no Push API in a tab (WebKit, iOS 16.4). Until 25 Dec 2026
+ * the bell just did not show, and nobody with an iPhone could know why.
+ */
+export function needsHomeScreen(nav: Pick<Navigator, 'userAgent' | 'maxTouchPoints'> & { standalone?: boolean } = navigator): boolean {
+  if (isPushSupported() || nav.standalone) return false;
+  // An iPad says it is a Mac; a Mac has no touch screen.
+  return /iPhone|iPad|iPod/.test(nav.userAgent) || (/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1);
 }
 
 /** Get the VAPID public key from the server */
@@ -53,14 +69,15 @@ export async function subscribeToPush(
   trackers: string[],
   categories: string[] = ['breaking', 'daily']
 ): Promise<PushSubscription> {
-  const vapidPublicKey = await getVapidPublicKey();
-  const reg = await navigator.serviceWorker.ready;
-
-  // Request notification permission if needed
+  // First of all, while the reader's press still counts: Safari and Firefox
+  // ask only in answer to it, and waiting for the network could outlast it.
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') {
     throw new Error('Notification permission denied');
   }
+
+  const vapidPublicKey = await getVapidPublicKey();
+  const reg = await navigator.serviceWorker.ready;
 
   // Subscribe with the push manager
   const subscription = await reg.pushManager.subscribe({
@@ -86,12 +103,44 @@ export async function subscribeToPush(
   }
 
   // Save prefs locally for offline viewing
-  const prefs: PushPrefs = { endpoint: subscription.endpoint, trackers, categories };
+  const prefs: PushPrefs = { endpoint: subscription.endpoint, trackers, categories, checkedAt: Date.now() };
   localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify(prefs));
   trackEvent('push_subscribed', { trackers: trackers.length, edition: editionCategoriesOf(categories).length > 0 });
   changed();
 
   return subscription;
+}
+
+/**
+ * A browser may drop or change a subscription by itself, and the Worker forgets
+ * one its push service calls gone. The bell went on saying "Your alerts" and
+ * none came. So a visit with alerts on checks: with no subscription, or with
+ * another address, or once a week, it registers what the reader had chosen.
+ * Permission is already given, so nothing is asked. Returns what it did.
+ */
+export async function keepSubscription(now = Date.now()): Promise<'off' | 'fine' | 'renewed' | 'failed'> {
+  const prefs = getLocalPrefs();
+  if (!prefs || !isPushSupported() || Notification.permission !== 'granted') return 'off';
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    const due = now - (prefs.checkedAt ?? 0) > PUSH_CHECK_DAYS * 86_400_000;
+    if (sub && sub.endpoint === prefs.endpoint && !due) return 'fine';
+    sub ??= await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(await getVapidPublicKey()) as BufferSource,
+    });
+    const res = await fetch(`${API_BASE}/subscribe`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub.toJSON(), trackers: prefs.trackers, categories: prefs.categories }),
+    });
+    if (!res.ok) return 'failed';
+    localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify({ ...prefs, endpoint: sub.endpoint, checkedAt: now }));
+    return 'renewed';
+  } catch {
+    return 'failed';
+  }
 }
 
 /** Unsubscribe from all push notifications */

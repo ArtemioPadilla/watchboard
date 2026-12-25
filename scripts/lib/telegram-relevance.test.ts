@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { independentOutlets, relevanceOf, RELEVANCE_MIN, reportedDeaths, withoutAttribution } from './telegram-relevance';
+import { independentOutlets, MASS_DEATHS, relevanceOf, RELEVANCE_MIN, reportedDeaths, tellsAnotherTime, withoutAttribution } from './telegram-relevance';
 
 const t = (slug: string) => ({ slug });
 const score = (slug: string, title: string, outlets = 1, more: { unverified?: boolean; recentPosts?: number } = {}) =>
@@ -43,11 +43,11 @@ describe('relevanceOf: what gets its own post', () => {
   it.each([
     ['lebanon-war-2026', 'One killed, three wounded in gunfire after Hezbollah rally in Beirut, security officials tell Reuters', 5],
     ['super-el-nino-2026', 'El Niño floods in Ecuador kill 85, with nearly 20,000 affected in Manta', 1],
-    ['sudan-conflict', 'At least 24 civilians killed in Al Nohud, West Kordofan, in attacks attributed to the RSF, Infobae reports', 1],
+    ['sudan-conflict', 'At least 24 civilians killed in Al Nohud, West Kordofan, in attacks attributed to the RSF, Infobae reports', 2],
     ['yemen-conflict', 'Strike on Ahfad Bilal camp near Sanaa kills at least 17; Houthis blame Saudi aircraft', 2],
-    ['iraq', "Two oil tankers struck by drone at Iraq's Basra ports, Reuters reports", 2],
-    ['spacex-history', "SpaceX catches the Starship upper stage with the tower's arms, completing the first double catch", 5],
-    ['china-tech-revolution', 'US House passes Export Controls Modernization Act 331-0 to keep advanced AI chips from China', 4],
+    ['iraq', "Two oil tankers struck by drone at Iraq's Basra ports, Reuters reports", 3],
+    ['spacex-history', "SpaceX catches the Starship upper stage with the tower's arms, completing the first double catch", 6],
+    ['china-tech-revolution', 'US House passes Export Controls Modernization Act 331-0 to keep advanced AI chips from China', 6],
     ['lebanon', 'Beirut port blast judge issues arrest warrants for ex-army chief Kahwaji and ex-intelligence chief', 4],
   ])('posts %s: %s', (slug, title, outlets) => expect(score(slug, title, outlets)).toBeGreaterThanOrEqual(RELEVANCE_MIN));
 
@@ -60,12 +60,16 @@ describe('relevanceOf: what gets its own post', () => {
     ['mecca-defense-pact', 'Türkiye and Saudi Arabia seek closer defense ties through joint production, Anadolu reports', 1],
     ['hormuz-food-security', "Brent tops $93 as tanker attacks spread to Iraq's Basra, The National reports", 1],
     ['ukraine-war', 'Russian attacks kill six, injure 26 across Ukraine over past day; 126 drones launched overnight', 1],
+    // Over the bar of 40 in force from 22 to 25 December, under this one.
+    ['sudan-conflict', 'At least 24 civilians killed in Al Nohud, West Kordofan, in attacks attributed to the RSF, Infobae reports', 1],
+    ['iraq', "Two oil tankers struck by drone at Iraq's Basra ports, Reuters reports", 2],
+    ['china-tech-revolution', 'US House passes Export Controls Modernization Act 331-0 to keep advanced AI chips from China', 4],
   ])('leaves for the roundup %s: %s', (slug, title, outlets) => expect(score(slug, title, outlets)).toBeLessThan(RELEVANCE_MIN));
 
   it('a story under the bar crosses it when other outlets pick it up', () => {
     const title = "Lula names diplomat Audo Faleiro as Brazil's next foreign minister";
-    expect(score('brazil', title, 2)).toBeLessThan(RELEVANCE_MIN);
-    expect(score('brazil', title, 5)).toBeGreaterThanOrEqual(RELEVANCE_MIN);
+    expect(score('brazil', title, 5)).toBeLessThan(RELEVANCE_MIN);
+    expect(score('brazil', title, 9)).toBeGreaterThanOrEqual(RELEVANCE_MIN);
   });
 
   it("the deaths a speech mentions are not the news", () => {
@@ -76,8 +80,46 @@ describe('relevanceOf: what gets its own post', () => {
   it('an unverified mark and repeats of the same tracker lower it; the log says why', () => {
     const title = 'Strike kills at least 30 in Hodeidah';
     expect(score('yemen-conflict', title, 1, { unverified: true })).toBeLessThan(score('yemen-conflict', title));
-    expect(score('yemen-conflict', title, 1, { recentPosts: 1 })).toBe(score('yemen-conflict', title) - 8);
-    expect(score('yemen-conflict', title, 1, { recentPosts: 9 })).toBe(score('yemen-conflict', title) - 16);
+    expect(score('yemen-conflict', title, 1, { recentPosts: 1 })).toBe(score('yemen-conflict', title) - 4);
+    expect(score('yemen-conflict', title, 1, { recentPosts: 9 })).toBe(score('yemen-conflict', title) - 8);
     expect(relevanceOf({ title, tracker: t('yemen-conflict'), outlets: 3 }).why).toBe('3 outlets +29, 30 dead +42');
   });
+
+  it('mass deaths go out on the first outlet; one short of them, unverified or long ago does not', () => {
+    const killed = (n: number) => `Gold mine collapse in South Kivu kills ${n}`;
+    expect(score('sahel-insurgency', killed(MASS_DEATHS))).toBeGreaterThanOrEqual(RELEVANCE_MIN);
+    expect(score('sahel-insurgency', killed(MASS_DEATHS - 1))).toBeLessThan(RELEVANCE_MIN);
+    expect(score('sahel-insurgency', killed(MASS_DEATHS), 1, { unverified: true })).toBeLessThan(RELEVANCE_MIN);
+    expect(score('sahel-insurgency', 'Mine collapse in South Kivu killed 60 in 2019, inquiry finds')).toBeLessThan(RELEVANCE_MIN);
+  });
+
+  it('a running toll or a study of months of deaths is a figure, not deaths today', () => {
+    expect(score('drc-ebola', 'Ebola toll in DR Congo reaches 1,200 deaths since May')).toBeLessThan(RELEVANCE_MIN);
+    expect(score('quakes', 'Study estimates June quakes killed 4,100 people')).toBeLessThan(RELEVANCE_MIN);
+    expect(score('quakes', 'Earthquake in Turkey kills 1,400')).toBeGreaterThanOrEqual(RELEVANCE_MIN);
+  });
+
+  it.each([
+    ['philippines', 'ICC convicts former President Rodrigo Duterte of crimes against humanity', 4],
+    ['ukraine-war', 'Ukraine strikes Kerch rail bridge', 4],
+    ['afghanistan', 'Pakistan carried out airstrikes in Paktika province', 4],
+    ['peru', 'Peru swears in new president after Congress vote', 4],
+  ])('counts as something done %s: %s', (slug, title, outlets) => expect(score(slug, title, outlets)).toBeGreaterThanOrEqual(RELEVANCE_MIN));
+
+  it('somebody saying something, with nothing done, needs more outlets than an event', () => {
+    expect(score('spacex-history', 'Musk says Starship could reach Mars next year', 6)).toBeLessThan(RELEVANCE_MIN);
+  });
+});
+
+describe('tellsAnotherTime', () => {
+  const dec = new Date('2026-12-25T00:00:00Z');
+  it.each([
+    ['Israeli hostage killed in October 2023 identified', dec, true],
+    ['SpaceX slowed Starlink in October, report says', dec, true],
+    ['Vote held in 2019 annulled', dec, true],
+    ['Fighting resumed in November after the truce', dec, false],
+    ['Election to be held in December', dec, false],
+    ['Turnout in December breaks record', new Date('2027-01-03T00:00:00Z'), false],
+    ['Quake hits in 2026', dec, false],
+  ])('%s', (title, now, past) => expect(tellsAnotherTime(title, now)).toBe(past));
 });

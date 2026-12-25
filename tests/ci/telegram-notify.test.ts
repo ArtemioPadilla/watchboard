@@ -129,8 +129,8 @@ describe('telegram-notify.yml replies to alerts and edits in the event link', ()
     const script = readFileSync('scripts/telegram-channel.ts', 'utf8');
     expect(script).toContain("join(ROOT, 'public', '_hourly', 'state.json')");
     expect(script).toMatch(/loadAlerts/);
-    // Only the sent logs are written.
-    for (const m of script.matchAll(/writeFileSync\(([^,]+),/g)) expect(m[1]).toMatch(/SENT_LOGS/);
+    // Only the sent logs, and what the browser alerts read, are written.
+    for (const m of script.matchAll(/writeFileSync\(([^,]+),/g)) expect(m[1]).toMatch(/SENT_LOGS|^PUSH_NOTICES$/);
     expect(wf()).not.toMatch(/git add[^\n]*state\.json/);
   });
 });

@@ -101,6 +101,7 @@ import {
   type ContextKpi,
 } from './lib/alert-format.js';
 import { alertWorthiness, refersBack } from './lib/alert-worthiness.js';
+import { RELEVANCE_MIN, relevanceOf } from './lib/telegram-relevance.js';
 import { buildToldIndex, loadFiledEvents, TOLD_DAYS, type ToldMatch } from './lib/told-stories.js';
 import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 import {
@@ -238,6 +239,24 @@ function dedup(cands: Candidate[], seenUrls: Set<string>): Candidate[] {
  *    (owner question 7 default). */
 export type SendOutcome = 'sent' | 'rejected' | 'unknown';
 
+/** Written in the triage log when an alert went to Bluesky and not to Telegram; the metrics read it. */
+export const HELD_FROM_TELEGRAM = 'held from Telegram';
+
+/**
+ * Whether an alert, already fit to be public, is big enough for a phone to
+ * ring: the bar of the Telegram updates (telegram-relevance.ts), on the
+ * outlets the scan has seen. Below it the story is not lost: the heavy scan
+ * files it with its sources, and its update has a message when it reaches the
+ * bar. Replayed on the 99 alerts of 7-25 December 2026, most came hours after
+ * the channel had the story, or were a statement.
+ */
+export function telegramAlertHold(
+  title: string, tracker: { slug: string; name?: string; shortName?: string }, sources: number, now: Date = new Date(),
+): string | null {
+  const r = relevanceOf({ title: cleanHeadline(title), tracker, outlets: sources, now });
+  return r.score >= RELEVANCE_MIN ? null : `${HELD_FROM_TELEGRAM} (relevance ${r.score} of ${RELEVANCE_MIN}: ${r.why})`;
+}
+
 const NEVER_REACHED = new Set(['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED']);
 const TELEGRAM_TIMEOUT_MS = 15_000;
 
@@ -265,11 +284,15 @@ export interface PublicAlert {
   bluesky: BlueskyAlertRecord;
   /** The message's language: 'es' goes only to the Spanish channels. */
   lang: AlertLang;
+  /** Why Telegram does not get it (telegramAlertHold); Bluesky still does. */
+  holdTelegram?: string | null;
 }
 
 export interface AlertResult {
   /** The Telegram outcome; it alone decides whether the alert is recorded. */
   outcome: SendOutcome;
+  /** Nothing went to Telegram, on purpose: nothing to retry. */
+  held?: boolean;
   /** When the alert was recorded as sent (outcome `sent` or `unknown`). */
   alertedAt?: string;
   bluesky?: BlueskyResult;
@@ -302,7 +325,8 @@ export async function alertAndRecord(
     now?: () => Date;
   },
 ): Promise<AlertResult> {
-  const sent = await deps.post(alert.telegramText, alert);
+  if (alert.holdTelegram && !deps.postBluesky) return { outcome: 'rejected', held: true };
+  const sent = alert.holdTelegram ? 'sent' : await deps.post(alert.telegramText, alert);
   const outcome = typeof sent === 'string' ? sent : sent.outcome;
   const messageId = typeof sent === 'string' ? undefined : sent.messageId;
   if (outcome === 'rejected') return { outcome };
@@ -315,6 +339,7 @@ export async function alertAndRecord(
     ...(alert.lang === 'es' ? { lang: 'es' as const } : {}),
     ...(alert.url ? { url: alert.url } : {}),
     ...(outcome === 'sent' && typeof messageId === 'number' ? { telegramMessageId: messageId } : {}),
+    ...(alert.holdTelegram ? { telegram: 'held' as const } : {}),
   });
   deps.save(state);
   if (outcome === 'unknown') await deps.onUncertain?.(alert);
@@ -327,7 +352,7 @@ export async function alertAndRecord(
     }
     if (bluesky.outcome === 'failed') await deps.onBlueskyFailed?.(alert, bluesky.error ?? 'unknown error');
   }
-  return { outcome, alertedAt, ...(bluesky ? { bluesky } : {}) };
+  return { outcome, alertedAt, ...(alert.holdTelegram ? { held: true } : {}), ...(bluesky ? { bluesky } : {}) };
 }
 
 /** A Telegram send with the message id Telegram returned (`sent` only). */
@@ -1209,9 +1234,10 @@ async function main() {
         const alert = buildPublicAlert({ ...cand, title, language: lang }, {
           score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, title, lang),
         });
+        const hold = telegramAlertHold(title, { slug: bestSlug, ...trackerInfo.get(bestSlug) }, sources);
         const result = await alertAndRecord(
           state,
-          alert,
+          { ...alert, holdTelegram: hold },
           {
             post: postAlert,
             // state.seen already holds this scan's earlier candidates; write
@@ -1223,9 +1249,12 @@ async function main() {
             onBlueskyFailed: notifyBlueskyFailed,
           },
         );
-        outcome = result.outcome;
+        // Held with no Bluesky either: nothing was sent and nothing is to be retried.
+        outcome = result.held && !result.alertedAt ? null : result.outcome;
         alertedAt = result.alertedAt;
-        note = outcome === 'sent' ? 'posted directly'
+        if (hold) console.log(`[light-scan] ${hold}: ${title.slice(0, 70)}`);
+        note = hold ? `alert ${hold}`
+          : outcome === 'sent' ? 'posted directly'
           : outcome === 'unknown' ? 'alert outcome unknown (recorded, not retried)'
           : 'Telegram rejected the alert (retry queued)';
         if (result.bluesky) note += `; bluesky ${result.bluesky.outcome}`;

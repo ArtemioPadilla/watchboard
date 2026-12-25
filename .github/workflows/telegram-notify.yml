@@ -21,6 +21,11 @@ name: Telegram Channel Notifications
 # deployed yet went out at once with the tracker link; the run after "Build
 # and Deploy to GitHub Pages" edits that message to the event page
 # (scripts/lib/telegram-updates.ts, `linkEdit`). Editing never posts again.
+#
+# One message per story (2026-12-25, scripts/lib/telegram-stories.ts): later
+# news is edited into it. The run also writes push-notices.json, the new
+# messages of the English channel, which the Worker's cron turns into the
+# browser alerts of "Urgent news".
 on:
   # zizmor: dangerous-triggers reviewed (S-03): the upstreams, "Hourly Breaking News Scan" (schedule, workflow_dispatch) and "Build and Deploy to GitHub Pages" (push to main, schedule, workflow_dispatch, workflow_run of the nightly), never run on fork pull requests in this repo, so the triggering run is not attacker-controlled.
   workflow_run:  # zizmor: ignore[dangerous-triggers]

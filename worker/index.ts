@@ -40,7 +40,8 @@
  *   See handlers/newsletter.ts.
  *
  * Scheduled (cron trigger, see wrangler.toml):
- *   - RSS poll → web push (handlers/cron.ts)
+ *   - browser alerts of the topics: urgent news from push-notices.json, every
+ *     update from the site's feed (handlers/cron.ts)
  *   - workflow_dispatch of the hard-coded workflow allowlist
  *     (handlers/dispatch.ts). No HTTP route can trigger a dispatch.
  *
@@ -97,7 +98,7 @@ export interface Env {
 import { handleSubscribe } from './handlers/subscribe';
 import { handleUnsubscribe } from './handlers/unsubscribe';
 import { handlePreferences } from './handlers/preferences';
-import { handleCron } from './handlers/cron';
+import { handleCron, topicsStatus } from './handlers/cron';
 import { editionStatus, sendEdition } from './handlers/edition';
 import { handleReport, handleReports } from './handlers/report';
 import { handleNewsletter } from './handlers/newsletter';
@@ -185,7 +186,7 @@ export default {
             return jsonResponse({ error: 'Method not allowed' }, 405);
           }
           // Read-only: reports the scheduler, never triggers it.
-          return jsonResponse({ ok: true, dispatch: await dispatchStatus(env), edition: await editionStatus(env) });
+          return jsonResponse({ ok: true, dispatch: await dispatchStatus(env), edition: await editionStatus(env), topics: await topicsStatus(env) });
         case '/alerts':
           return corsResponse(await handleAlerts(request, env, {
             now: Date.now,

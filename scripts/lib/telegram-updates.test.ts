@@ -633,7 +633,7 @@ describe('runChannelUpdates', () => {
       events: [{ id: `${slug}-ev`, year: 'Dec 8, 2026', partitionDate: '2026-12-08', title, sources: [{ name: slug, tier, url }] }],
     });
     const trackers = [
-      mk('yemen-conflict', '2026-12-08T17:10:00Z', 'Strike on a camp near Sanaa kills at least 30', 'https://apnews.com/y', 2),
+      mk('yemen-conflict', '2026-12-08T17:10:00Z', 'Strike on a camp near Sanaa kills at least 60', 'https://apnews.com/y', 2),
       mk('spain', '2026-12-08T17:20:00Z', 'Vox confirms it will vote to make Feijoo prime minister', 'https://www.reuters.com/s', 2),
       mk('brazil', '2026-12-08T17:25:00Z', 'Lula names diplomat Audo Faleiro as foreign minister', 'https://www.reuters.com/b', 2),
       mk('germany', '2026-12-08T17:30:00Z', 'Germany arrests two men over planned arson attack', 'https://www.dw.com/g', 2),
@@ -643,10 +643,10 @@ describe('runChannelUpdates', () => {
     const h = harness(trackers, [ok(70), ok(71), ok(72)], busy, { relevanceMin: undefined, countOutlets: () => outlets });
     expect(await h.run()).toBe(0);
     expect(h.f.calls).toHaveLength(1);
-    expect(String(h.f.calls[0].body.caption)).toContain('kills at least 30');
+    expect(String(h.f.calls[0].body.caption)).toContain('kills at least 60');
     expect(h.lines.some((l) => /waiting \(under the bar.*: spain .*relevance 0/.test(l))).toBe(true);
-    // Five outlets now carry the nomination: it gets its own post.
-    outlets.set('brazil/brazil-ev', 5);
+    // Nine outlets now carry the nomination: it gets its own post.
+    outlets.set('brazil/brazil-ev', 9);
     expect(await h.run()).toBe(0);
     expect(h.f.calls).toHaveLength(2);
     expect(String(h.f.calls[1].body.caption)).toContain('Lula names');
@@ -654,6 +654,9 @@ describe('runChannelUpdates', () => {
     expect(await h.run()).toBe(0);
     expect(h.f.calls.map((c) => c.method)).toEqual(['sendPhoto', 'sendPhoto', 'sendMessage']);
     const roundup = String(h.f.calls[2].body.text);
+    // Without a sound: nothing in it was urgent.
+    expect(h.f.calls[2].body.disable_notification).toBe(true);
+    expect(h.f.calls[0].body.disable_notification).toBeUndefined();
     expect(roundup.indexOf('Germany arrests')).toBeGreaterThan(0);
     expect(roundup.indexOf('Vox confirms')).toBeGreaterThan(roundup.indexOf('Germany arrests'));
     expect(h.log.entries.slice(60).map((e) => [e.key.split('::')[1], e.status])).toEqual([
@@ -665,7 +668,7 @@ describe('runChannelUpdates', () => {
   });
 
   it('a failure to count outlets warns and falls back to the cited sources', async () => {
-    const h = harness([tracker('a', [breaking('2026-12-08T17:00:00Z', 'Strike kills 40 people in the town')])], [ok(1)], { entries: [] },
+    const h = harness([tracker('a', [breaking('2026-12-08T17:00:00Z', 'Strike kills 60 people in the town')])], [ok(1)], { entries: [] },
       { relevanceMin: undefined, countOutlets: () => { throw new Error('no log'); } });
     expect(await h.run()).toBe(0);
     expect(h.f.calls).toHaveLength(1);
@@ -678,7 +681,7 @@ describe('runChannelUpdates', () => {
     });
     const first = harness([mk('https://www.france24.com/en/middle-east/20261206-macron-arrives-in-lebanon')], [ok(1)]);
     await first.run();
-    const old = { entries: [{ ...first.log.entries[0], key: 'hourly::lebanon::2026-12-06T17:00:00Z', sentAt: '2026-12-06T17:05:00Z' }] };
+    const old = { entries: [{ ...first.log.entries[0], key: 'hourly::lebanon::2026-12-06T17:00:00Z', sentAt: '2026-12-06T17:05:00Z', post: { ...first.log.entries[0].post!, touchedAt: '2026-12-06T17:05:00Z' } }] };
     const again = harness([mk('https://www.france24.com/en/middle-east/20261206-macron-arrives-in-lebanon')], [ok(2)], old);
     await again.run();
     expect(again.f.calls).toHaveLength(0);
@@ -936,15 +939,15 @@ describe('alertForUpdate: which alert an update confirms', () => {
   });
 });
 
-describe('runChannelUpdates: replies to the alert of the same story', () => {
+describe('runChannelUpdates: the alert of the same story becomes the update', () => {
   const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_CHANNEL_ID: '-100public', TELEGRAM_ALERT_CHAT_ID: '-100ops' };
   const url = 'https://apnews.com/article/depot-strike-1';
   const tr = tracker('a', [{ ...breaking('2026-12-08T18:00:00Z', 'Strike on depot'), eventIds: ['a-depot'] }], {
     events: [{ id: 'a-depot', year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: 'Strike on depot', sources: [{ name: 'AP', tier: 2, url }] }],
   });
-  const go = (alerts: AlertLike[] | (() => AlertLike[]), lang: 'en' | 'es' = 'en') => {
+  const go = (alerts: AlertLike[] | (() => AlertLike[]), lang: 'en' | 'es' = 'en', replies = [ok(40)] as Parameters<typeof fakeFetch>[0]) => {
     let log: SentLog = { entries: [] };
-    const f = fakeFetch([ok(40)]);
+    const f = fakeFetch(replies);
     const p = runChannelUpdates({
       env: { ...env, TELEGRAM_CHANNEL_ID_ES: '-100publico' }, lang, loadTrackers: () => [tr], loadSentLog: () => log, saveSentLog: (l) => { log = l; },
       alert: () => {}, fetchFn: f.fetchFn, now: () => NOW, log: () => {}, sleep: async () => {}, isLive: async () => true, relevanceMin: 0,
@@ -953,10 +956,21 @@ describe('runChannelUpdates: replies to the alert of the same story', () => {
     return { p, f, get log() { return log; } };
   };
 
-  it('sends the update as a reply to the alert and records it', async () => {
-    const h = go([{ tracker: 'a', topicKey: 'depot strike', ts: '2026-12-08T16:00:00Z', url, telegramMessageId: 33 }]);
+  const alerted = { tracker: 'a', topicKey: 'depot strike', ts: '2026-12-08T16:00:00Z', url, telegramMessageId: 33 };
+  it('writes the confirmed update into the alert: one message, nobody alerted twice', async () => {
+    const h = go([alerted]);
     expect(await h.p).toBe(0);
-    expect(h.f.calls[0].body.reply_parameters).toEqual({ message_id: 33, allow_sending_without_reply: true });
+    expect(h.f.calls).toHaveLength(1);
+    expect(h.f.calls[0]).toMatchObject({ method: 'editMessageText', body: { message_id: 33 } });
+    expect(String(h.f.calls[0].body.text)).toContain('Strike on depot');
+    expect(h.log.entries).toEqual([expect.objectContaining({ status: 'merged', telegramMessageId: 33, reason: 'alert confirmed', post: expect.objectContaining({ viaPhoto: false }) })]);
+  });
+
+  it('when Telegram refuses the edit, the update is sent as a reply to the alert', async () => {
+    const h = go([alerted], 'en', [{ status: 400, body: { ok: false, description: 'Bad Request: message to edit not found' } }, ok(40)]);
+    expect(await h.p).toBe(0);
+    expect(h.f.calls.map((c) => c.method)).toEqual(['editMessageText', 'sendPhoto']);
+    expect(h.f.calls[1].body.reply_parameters).toEqual({ message_id: 33, allow_sending_without_reply: true });
     expect(h.log.entries[0]).toMatchObject({ status: 'sent', replyTo: 33 });
   });
 

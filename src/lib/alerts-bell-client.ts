@@ -6,17 +6,20 @@
  * never open: on a phone it took its turn before the picture of the day. Now
  * the first press asks for it (or the pointer that comes near).
  */
-import { getLocalPrefs, isPushSupported, PUSH_CHANGED_EVENT } from './push-client';
+import { getLocalPrefs, isPushSupported, keepSubscription, needsHomeScreen, PUSH_CHANGED_EVENT } from './push-client';
 import { OPEN_ALERTS_EVENT, openAlerts } from './open-alerts';
 
 export type MountPanel = () => Promise<unknown>;
 
 export function installAlertsBell(doc: Document, win: Window, mount: MountPanel): void {
   const bell = doc.querySelector<HTMLButtonElement>('button[data-alerts-bell]');
-  if (!bell || !isPushSupported()) return;
+  if (!bell) return;
+  const supported = isPushSupported();
+  // On an iPhone's Safari the panel explains the Home Screen step.
+  if (!supported && !needsHomeScreen()) return;
 
   const draw = () => {
-    const on = Notification.permission === 'granted' && getLocalPrefs() !== null;
+    const on = supported && Notification.permission === 'granted' && getLocalPrefs() !== null;
     const label = (on ? bell.dataset.on : bell.dataset.off) ?? '';
     bell.title = label;
     bell.setAttribute('aria-label', label);
@@ -25,6 +28,7 @@ export function installAlertsBell(doc: Document, win: Window, mount: MountPanel)
   draw();
   bell.hidden = false;
   win.addEventListener(PUSH_CHANGED_EVENT, draw);
+  void keepSubscription();
 
   // Once it is in the page the panel listens by itself; one that could not be
   // fetched is asked for again by the next press.

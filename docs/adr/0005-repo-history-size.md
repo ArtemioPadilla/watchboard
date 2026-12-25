@@ -64,7 +64,7 @@ Lo que **no** se puede perder:
    |---|---|---|
    | `state/light-scan` | `light-scan.yml` | `state.json`, `pending-candidates.json`, `triage-log.json`, `triage-log-YYYY-Www.json`, `alerts.json`, `gdacs.json`, `freezer-log.json`, `source-health.json` |
    | `state/hourly-scan` | `hourly-scan.yml` | `heavy-state.json`, `heavy-triage.json`, `heavy-source-health.json` |
-   | `state/telegram` | `telegram-notify.yml` | `telegram-sent.json`, `telegram-sent-es.json` |
+   | `state/telegram` | `telegram-notify.yml` | `telegram-sent.json`, `telegram-sent-es.json`, `push-notices.json` (desde el 2026-12-25, lo lee el Worker) |
 
    (`freezer-log.json` y `telegram-sent-es.json` se añadieron el 2026-12-15:
    llegaron a `main` con #613 y #614 después de aceptar este ADR.

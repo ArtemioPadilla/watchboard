@@ -48,9 +48,14 @@
  * "(en inglés)". Own sent log and the same bar. The English channel never
  * gets Spanish, and the Spanish one never gets English.
  *
+ * One message per story (2026-12-25, telegram-stories.ts): what a story brings
+ * after its message is written into that message, which alerts nobody; a new
+ * one, answering the first, goes out only when the story turned.
+ *
  * Alert and confirmation together (2026-12-15): when the light scan alerted
  * the same story in the same channel within ALERT_REPLY_WINDOW_HOURS, the
- * update is sent as a reply to that alert (alertForUpdate: the alerted URL
+ * update is written into that alert, or sent as a reply to it when Telegram
+ * refuses the edit (alertForUpdate: the alerted URL
  * among the event's sources, else a strict topic match; no match rather than
  * a wrong one). The alert ids are READ from public/_hourly/state.json, whose
  * only writer is the light scan.
@@ -75,6 +80,10 @@ import {
 } from './spanish-channels.js';
 import { topicKeyOf } from './topic-key.js';
 import { normalizeUrl, isStandingPage } from './event-lint.js';
+import { buildPool, type Pool } from '../../src/lib/coverage/cluster.js';
+import {
+  composeStory, isOpen, newsIsSummary, storyKinds, storyOf, storyStep, withUpdate, UPDATE_LINE_LIMIT, type OpenStory, type StoryFacts, type StoryPost,
+} from './telegram-stories.js';
 import { trackerNameEs } from '../../src/lib/tracker-names-es.js';
 
 export const BASE_URL = 'https://watchboard.dev';
@@ -82,6 +91,8 @@ export const BASE_URL = 'https://watchboard.dev';
 export const HOURLY_PIPELINES = ['hourly-scan', 'local-hourly'] as const;
 /** An update older than this gets no post of its own; the evening roundup may still list it. */
 export const UPDATE_WINDOW_HOURS = 12;
+/** Messages one run may edit; the rest wait for the next one. */
+export const MAX_EDITS_PER_RUN = 15;
 /** One hourly scan can update six trackers; three posts per run, the rest go out in the next one. */
 export const MAX_PER_RUN = 3;
 /**
@@ -187,9 +198,11 @@ export interface SentEntry {
    * its window). roundup: posted as an item of the evening roundup message
    * (`telegramMessageId` is that message). duplicate: the same story as an
    * update posted this run or within DUPLICATE_WINDOW_HOURS (often from a
-   * sibling tracker) — never posted.
+   * sibling tracker) — never posted. merged: written into the message of a
+   * story already in the channel (`telegramMessageId` is that message), which
+   * alerts nobody.
    */
-  status: 'sent' | 'unknown' | 'rejected' | 'capped' | 'duplicate' | 'roundup';
+  status: 'sent' | 'unknown' | 'rejected' | 'capped' | 'duplicate' | 'roundup' | 'merged';
   telegramMessageId?: number | null;
   sentAt: string;
   reason?: string;
@@ -203,6 +216,10 @@ export interface SentEntry {
   linkEditSkipped?: string;
   /** What the post was about, to recognise the same story later (see storyPrint). */
   story?: StoryPrint;
+  /** On the entry whose message tells a story: its parts, so a later run can write news into it (telegram-stories.ts). */
+  post?: StoryPost;
+  /** Last time news was written into the message. */
+  editedAt?: string;
 }
 
 export interface SentLog { entries: SentEntry[] }
@@ -213,6 +230,8 @@ export interface LinkEdit {
   eventUrl: string;
   /** The whole message as it should read then (same formatter, eventLive). */
   text: string;
+  /** Its last part alone, for a message that has news written into it meanwhile. */
+  foot?: string;
   /** Sent as a photo caption (editMessageCaption) or as text (editMessageText). */
   viaPhoto: boolean;
   /** Give up after this time (ISO): the tracker link then stays. */
@@ -269,7 +288,7 @@ export function tidySummary(raw: string): string {
  * them: until 2026-12-20 it was, and 36 updates of 19 Dec were never posted
  * even after the next day's cap reset (round-3 social audit #3).
  */
-export const FINAL_STATUSES: ReadonlySet<SentEntry['status']> = new Set(['sent', 'unknown', 'rejected', 'duplicate', 'roundup']);
+export const FINAL_STATUSES: ReadonlySet<SentEntry['status']> = new Set(['sent', 'unknown', 'rejected', 'duplicate', 'roundup', 'merged']);
 
 /** Keys the sent log has settled (see FINAL_STATUSES). */
 export function settledKeys(log: SentLog): Set<string> {
@@ -313,6 +332,8 @@ export function planRun(input: {
   perRun?: number;
   /** Key of the newer update that made this one out of date, if any (supersededToll). */
   supersededBy?: (u: HourlyUpdate) => string | null;
+  /** Whether it tells the story of one this run already takes: it then waits, and the next run writes it into that message. */
+  joins?: (u: HourlyUpdate, taken: readonly HourlyUpdate[]) => boolean;
 }): RunPlan {
   const { ranked, prints, now, isRelevant, perRun = MAX_PER_RUN } = input;
   const ownPost = (u: HourlyUpdate) => isRelevant(u) && ageHours(u, now) <= UPDATE_WINDOW_HOURS;
@@ -332,7 +353,7 @@ export function planRun(input: {
       duplicates.push({ update: u, of: newer });
       continue;
     }
-    if (ownPost(u) && toSend.length < perRun) {
+    if (ownPost(u) && toSend.length < perRun && !input.joins?.(u, toSend)) {
       toSend.push(u);
       if (print) kept.push({ key: u.key, story: print });
     } else {
@@ -939,11 +960,15 @@ export function spanishKpis(english: KpiLike[], served: KpiLike[] | null | undef
  * `eventLive: false` (the event page is not deployed yet) links the tracker
  * instead of the event page.
  */
-export function formatUpdateMessage(
-  update: HourlyUpdate,
-  tracker: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'domain' | 'kpis' | 'events'>,
-  opts: { now?: Date; eventLive?: boolean } = {},
-): string {
+export function formatUpdateMessage(update: HourlyUpdate, tracker: MessageTracker, opts: { now?: Date; eventLive?: boolean } = {}): string {
+  return composeStory({ ...updateParts(update, tracker, opts), updates: [] }, 'en');
+}
+
+type MessageTracker = Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'domain' | 'kpis' | 'kpisEs' | 'events'>;
+/** A message in the parts telegram-stories.ts keeps: head and foot are HTML, text is plain. */
+export type MessageParts = Pick<StoryPost, 'head' | 'text' | 'foot'>;
+
+export function updateParts(update: HourlyUpdate, tracker: MessageTracker, opts: { now?: Date; eventLive?: boolean } = {}): MessageParts {
   const now = opts.now ?? new Date(update.generatedAt);
   const found = eventForUpdate(update, tracker);
   const event = found?.event ?? null;
@@ -957,21 +982,20 @@ export function formatUpdateMessage(
   const text = updateText(update.summary, event, about);
   const kpis = relevantKpis(`${about ? update.summary : ''} ${event?.title ?? ''}`, tracker, now);
   for (const k of kpis) context.push(kpiLine(k, now));
-  const lines = [
-    `${emoji} <b>${escapeHtml(clipAtWord(displayName(tracker), 60))}</b> · tracker update`,
-    '',
-    escapeHtml(clipAtWord(text, SUMMARY_LIMIT)),
-    '',
-    ...(context.length ? [...context.map(escapeHtml), ''] : []),
-    // URLs as before (raw "&" between UTM parameters, which Telegram accepts):
-    // slugs and event slugs are [a-z0-9-] only, nothing else needs escaping.
-    evUrl
-      ? `<a href="${evUrl}">Event page on Watchboard: sources, tiers and timeline</a>`
-      : `<a href="${trackerUrl(tracker.slug)}">Timeline, sources and context on Watchboard</a>`,
-    // E6-01: the one AI label line, linking to the methodology page.
-    disclosureLine({ format: 'html' }),
-  ];
-  return lines.join('\n');
+  return {
+    head: `${emoji} <b>${escapeHtml(clipAtWord(displayName(tracker), 60))}</b> · tracker update`,
+    text: clipAtWord(text, SUMMARY_LIMIT),
+    foot: [
+      ...(context.length ? [...context.map(escapeHtml), ''] : []),
+      // URLs as before (raw "&" between UTM parameters, which Telegram accepts):
+      // slugs and event slugs are [a-z0-9-] only, nothing else needs escaping.
+      evUrl
+        ? `<a href="${evUrl}">Event page on Watchboard: sources, tiers and timeline</a>`
+        : `<a href="${trackerUrl(tracker.slug)}">Timeline, sources and context on Watchboard</a>`,
+      // E6-01: the one AI label line, linking to the methodology page.
+      disclosureLine({ format: 'html' }),
+    ].join('\n'),
+  };
 }
 
 /**
@@ -981,11 +1005,11 @@ export function formatUpdateMessage(
  * The event page exists only in English, so its link says so; without one the
  * link is the tracker's /es/ page.
  */
-export function formatUpdateMessageEs(
-  update: HourlyUpdate,
-  tracker: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'domain' | 'kpis' | 'kpisEs' | 'events'>,
-  opts: { now?: Date; eventLive?: boolean } = {},
-): string {
+export function formatUpdateMessageEs(update: HourlyUpdate, tracker: MessageTracker, opts: { now?: Date; eventLive?: boolean } = {}): string {
+  return composeStory({ ...updatePartsEs(update, tracker, opts), updates: [] }, 'es');
+}
+
+export function updatePartsEs(update: HourlyUpdate, tracker: MessageTracker, opts: { now?: Date; eventLive?: boolean } = {}): MessageParts {
   const now = opts.now ?? new Date(update.generatedAt);
   const found = eventForUpdate(update, tracker);
   const event = found?.event ?? null;
@@ -997,18 +1021,29 @@ export function formatUpdateMessageEs(
   if (event?.status === 'unverified') context.push('Marcado sin verificar: por ahora no alcanza el estándar de fuentes de Watchboard.');
   const kpis = spanishKpis(relevantKpis(`${update.summary} ${event?.title ?? ''}`, tracker, now), tracker.kpisEs);
   for (const k of kpis) context.push(kpiLine(k, now, 'es'));
-  const lines = [
-    `${emoji} <b>${escapeHtml(clipAtSpace(displayNameEs(tracker), 60))}</b> · novedad del tema`,
-    '',
-    escapeHtml(clipAtWord(update.summaryEs ?? '', SUMMARY_LIMIT)),
-    '',
-    ...(context.length ? [...context.map(escapeHtml), ''] : []),
-    evUrl
-      ? `<a href="${evUrl}">Página del evento en Watchboard (en inglés): fuentes, tiers y cronología</a>`
-      : `<a href="${spanishTrackerUrl(tracker.slug, UTM_ES)}">Cronología, fuentes y contexto en Watchboard</a>`,
-    disclosureLine({ format: 'html', locale: 'es' }),
-  ];
-  return lines.join('\n');
+  return {
+    head: `${emoji} <b>${escapeHtml(clipAtSpace(displayNameEs(tracker), 60))}</b> · novedad del tema`,
+    text: clipAtWord(update.summaryEs ?? '', SUMMARY_LIMIT),
+    foot: [
+      ...(context.length ? [...context.map(escapeHtml), ''] : []),
+      evUrl
+        ? `<a href="${evUrl}">Página del evento en Watchboard (en inglés): fuentes, tiers y cronología</a>`
+        : `<a href="${spanishTrackerUrl(tracker.slug, UTM_ES)}">Cronología, fuentes y contexto en Watchboard</a>`,
+      disclosureLine({ format: 'html', locale: 'es' }),
+    ].join('\n'),
+  };
+}
+
+/** "…, Infobae reported on 23 December", "…, informó Infobae el 23 de diciembre": the line already says who and when. */
+const REPORTED_BY = /,\s+(?:(?:according to|citing|per)\s+[^,;]{2,60}|[^,;]{2,60}?\s(?:reported|reports|said|says)(?:\s+on\s+[^,;]{3,30})?|(?:informó|reportó|según)\s+[^,;]{2,70})\.?\s*$/u;
+
+/** One line of news for a message already in the channel: what is new and who says so. */
+export function updateLine(u: HourlyUpdate, event: EventLike | null, lang: ChannelLang, useSummary = false): string {
+  const told = lang === 'es' ? u.summaryEs ?? '' : (!useSummary && event?.title) || u.summary;
+  const text = clipAtWord(told.replace(REPORTED_BY, ''), UPDATE_LINE_LIMIT - 24).replace(/[.\s]+$/, '');
+  const best = (event?.sources ?? []).filter((x) => x?.name?.trim())
+    .map((x) => ({ name: x.name!.trim(), tier: sourceTier(x) ?? 5 })).sort((a, b) => a.tier - b.tier)[0];
+  return best && best.name.length <= 22 ? `${text} (${best.name})` : text;
 }
 
 // ── The same story twice ───────────────────────────────────────────────────
@@ -1119,10 +1154,12 @@ export async function pageIsLive(url: string, fetchFn: typeof fetch = fetch): Pr
  */
 export async function sendUpdate(opts: {
   token: string; chatId: string; text: string; photoUrl?: string; fetchFn?: typeof fetch;
-  /** Send as a reply to this message (the light-scan alert of the same story). */
+  /** Send as a reply to this message (the alert or the first message of the same story). */
   replyTo?: number;
+  /** Delivered without a sound (the evening roundup). */
+  silent?: boolean;
 }): Promise<TelegramOutcome & { viaPhoto?: boolean }> {
-  const { token, chatId, text, photoUrl, fetchFn = fetch, replyTo } = opts;
+  const { token, chatId, text, photoUrl, fetchFn = fetch, replyTo, silent } = opts;
   // allow_sending_without_reply: a deleted alert must not cost the update.
   const reply = typeof replyTo === 'number' ? { reply_parameters: { message_id: replyTo, allow_sending_without_reply: true } } : {};
   const call = async (method: string, body: Record<string, unknown>): Promise<TelegramOutcome> => {
@@ -1130,7 +1167,7 @@ export async function sendUpdate(opts: {
       const res = await fetchFn(`https://api.telegram.org/bot${token}/${method}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, parse_mode: 'HTML', ...reply, ...body }),
+        body: JSON.stringify({ chat_id: chatId, parse_mode: 'HTML', ...(silent ? { disable_notification: true } : {}), ...reply, ...body }),
         signal: AbortSignal.timeout(30_000),
       });
       return classifyTelegramResponse(res.status, await res.json().catch(() => null));
@@ -1171,11 +1208,27 @@ export async function editUpdate(opts: {
     const description = typeof body?.description === 'string' ? body.description : '';
     if (res.ok && body?.ok === true) return { status: 'edited' };
     if (res.status === 400 && /message is not modified/i.test(description)) return { status: 'edited' };
-    if (res.status >= 400 && res.status < 500) return { status: 'rejected', httpStatus: res.status, description };
+    // 429 is "later", not "never": an edit can be tried again without posting anything twice.
+    if (res.status >= 400 && res.status < 500 && res.status !== 429) return { status: 'rejected', httpStatus: res.status, description };
     return { status: 'unknown', reason: `HTTP ${res.status}` };
   } catch (err) {
     return { status: 'unknown', reason: String(err) };
   }
+}
+
+const linkEditOf = (url: string, live: MessageParts, viaPhoto: boolean, sentAt: string, lang: ChannelLang): LinkEdit => ({
+  eventUrl: url,
+  text: composeStory({ ...live, updates: [] }, lang),
+  foot: live.foot,
+  viaPhoto,
+  until: new Date(Date.parse(sentAt) + LINK_EDIT_WINDOW_MINUTES * 60_000).toISOString(),
+});
+
+/** How rare each word is among the recent event titles the loader read: what two headlines of one story share. */
+export function storyPool(trackers: readonly Pick<TrackerLike, 'slug' | 'events'>[]): Pool {
+  return buildPool(trackers.flatMap((t) => (t.events ?? []).filter((e) => e.title).map((e, i) => ({
+    title: e.title!, url: `https://watchboard.dev/${t.slug}/${e.id ?? i}`, seenAt: e.partitionDate, trackers: [t.slug],
+  }))));
 }
 
 export function pruneSentLog(log: SentLog, now: Date): SentLog {
@@ -1277,8 +1330,11 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
       continue;
     }
     if (!(await isLive(pending.eventUrl))) continue;
-    const edit = await editUpdate({ token, chatId, messageId: e.telegramMessageId, text: pending.text, viaPhoto: pending.viaPhoto, fetchFn });
+    const edit = await editUpdate({ token, chatId, messageId: e.telegramMessageId,
+      // News may have been written into it since: only the link changes.
+      text: e.post && pending.foot ? composeStory({ ...e.post, foot: pending.foot }, lang) : pending.text, viaPhoto: pending.viaPhoto, fetchFn });
     if (edit.status === 'edited') {
+      if (e.post && pending.foot) e.post = { ...e.post, foot: pending.foot, url: pending.eventUrl.split('?')[0] };
       delete e.linkEdit;
       e.linkEditedAt = now().toISOString();
       save();
@@ -1343,6 +1399,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
       outlets: Math.max(cited, event ? outlets.get(`${u.tracker}/${event.id}`) ?? 0 : 0),
       unverified: event?.status === 'unverified',
       recentPosts: postsOf(u.tracker),
+      now: started,
     })];
   }));
   const bar = deps.relevanceMin ?? RELEVANCE_MIN;
@@ -1357,13 +1414,6 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     return { title: (t && eventForUpdate(u, t)?.event?.title) || u.summary, at: u.generatedAt };
   };
   const supersededBy = (u: HourlyUpdate) => updates.find((n) => n.tracker === u.tracker && n.key !== u.key && supersededToll(titleOf(u), titleOf(n)))?.key ?? null;
-  const plan = planRun({ ranked, prints, posted, supersededBy, now: started, isRelevant: (u) => scoreOf(u) >= bar, roundupDue: roundupDue(sentLog, started) });
-  const { toSend, duplicates } = plan;
-  const alreadySent = updates.length - ranked.length;
-  log(`${tag} ${updates.length} hourly update(s)${lang === 'es' ? ' with a Spanish summary' : ''} in the last ${ROUNDUP_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
-    `${alreadySent} already handled, ${duplicates.length} duplicate(s), ${toSend.length} to post, ${plan.waiting.length} waiting` +
-    `${plan.roundup.length ? ` (${plan.roundup.length} into tonight's roundup)` : ''}`);
-
   const record = (entry: SentEntry) => {
     sentLog = { entries: [...sentLog.entries, entry] };
     save();
@@ -1375,6 +1425,120 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
   } catch (err) {
     log(`::warning::${tag} could not read the light scan's alerts (${String(err)}) — updates are posted without replying to them`);
   }
+
+  // One message per story (telegram-stories.ts): what belongs to a story the
+  // channel already has is written into its message, oldest first, whatever
+  // its relevance — an edit alerts nobody. Only a turn asks for a new message.
+  const parts = lang === 'es' ? updatePartsEs : updateParts;
+  const pool = storyPool(trackers);
+  const factsOf = (u: HourlyUpdate): StoryFacts => {
+    const event = found.get(u.key);
+    return { tracker: u.tracker, ...(event?.id ? { eventId: event.id } : {}), title: event?.title || u.summary, summary: u.summary, urls: prints.get(u.key)?.urls ?? [] };
+  };
+  const openPost = (u: HourlyUpdate, m: MessageParts, viaPhoto: boolean, at: string, url = trackerUrl(u.tracker)): StoryPost => {
+    const f = factsOf(u);
+    return {
+      tracker: u.tracker, eventIds: f.eventId ? [f.eventId] : [], titles: [f.title], said: [u.summary.slice(0, 300)],
+      deaths: Math.max(reportedDeaths(f.title), reportedDeaths(u.summary)), kinds: storyKinds(f.title), ...m, viaPhoto, url: url.split('?')[0], updates: [], touchedAt: at,
+    };
+  };
+  const openStories = (): OpenStory[] => sentLog.entries
+    .filter((e): e is SentEntry & { post: StoryPost; telegramMessageId: number } => !!e.post && typeof e.telegramMessageId === 'number')
+    .map((e) => ({ key: e.key, messageId: e.telegramMessageId, sentAt: e.sentAt, urls: e.story?.urls ?? [], post: e.post }))
+    .filter((s) => isOpen(s, started));
+  /** Edits one message; false when Telegram will never take it. */
+  const write = async (messageId: number, text: string, viaPhoto: boolean, what: string): Promise<EditOutcome['status']> => {
+    await sleep(1500);
+    const edit = await editUpdate({ token, chatId, messageId, text, viaPhoto, fetchFn });
+    if (edit.status === 'rejected') log(`::warning::${tag} Telegram refused to edit message ${messageId} for ${what} (HTTP ${edit.httpStatus} ${edit.description})`);
+    if (edit.status === 'unknown') log(`::warning::${tag} edit of message ${messageId} for ${what} has an unknown outcome (${edit.reason}) — tried again next run`);
+    return edit.status;
+  };
+  /** Settled by the story pass, or left for the next run: not for the plan below. */
+  const handled = new Set<string>();
+  const answers = new Map<string, { messageId: number; why: string }>();
+  let edits = 0;
+  for (const u of [...fresh].sort((a, b) => a.generatedAt.localeCompare(b.generatedAt))) {
+    if (edits >= MAX_EDITS_PER_RUN) break;
+    const tracker = bySlug.get(u.tracker);
+    if (!tracker) continue;
+    const f = factsOf(u);
+    const match = storyOf(f, openStories(), pool);
+    if (match) {
+      const { story } = match;
+      const next = storyStep(f, match, scoreOf(u), bar);
+      const older = u.generatedAt <= (story.key.split('::')[2] ?? '');
+      if (next.step === 'message') {
+        answers.set(u.key, { messageId: story.messageId, why: next.why });
+        continue;
+      }
+      if (next.step === 'repeat' || older) {
+        handled.add(u.key);
+        record({ key: u.key, status: 'duplicate', sentAt: now().toISOString(), reason: `same story as ${story.key}`, story: prints.get(u.key) });
+        log(`${tag} nothing new for the story of ${story.key} (${match.how}), not posted: ${u.tracker} (${u.generatedAt})`);
+        continue;
+      }
+      const at = now().toISOString();
+      const post = withUpdate(story.post, f, { at, text: updateLine(u, found.get(u.key) ?? null, lang, newsIsSummary(f, story.post)) });
+      const status = await write(story.messageId, composeStory(post, lang), post.viaPhoto, u.key);
+      const owner = sentLog.entries.find((e) => e.key === story.key && e.post)!;
+      if (status === 'edited') {
+        edits++;
+        handled.add(u.key);
+        owner.post = post;
+        owner.editedAt = at;
+        owner.story = { urls: [...new Set([...story.urls, ...f.urls])].slice(-30), words: owner.story?.words ?? [] };
+        record({ key: u.key, status: 'merged', telegramMessageId: story.messageId, sentAt: at, story: prints.get(u.key), reason: match.how });
+        log(`${tag} ✎ ${u.tracker} written into message ${story.messageId} (${match.how}), nobody alerted`);
+      } else if (status === 'unknown') {
+        handled.add(u.key); // an edit is idempotent: the next run writes it again
+      } else {
+        // The message is gone or closed: the update is judged like any other.
+        owner.post = { ...story.post, closed: 'edit refused' };
+        save();
+      }
+      continue;
+    }
+    // The alert of the same story: its text becomes the confirmed update.
+    const alerted = alertForUpdate(u, tracker, alerts, lang, started);
+    if (!alerted || sentLog.entries.some((e) => e.telegramMessageId === alerted.messageId)) continue;
+    const event = found.get(u.key) ?? null;
+    const evUrl = event ? eventUrl(tracker.slug, event, lang) : null;
+    const eventLive = evUrl ? await isLive(evUrl) : false;
+    const at = now().toISOString();
+    const post = openPost(u, parts(u, tracker, { now: started, eventLive }), false, at, eventLive ? evUrl! : undefined);
+    const status = await write(alerted.messageId, composeStory(post, lang), false, u.key);
+    if (status === 'edited') {
+      edits++;
+      handled.add(u.key);
+      const live = evUrl && !eventLive ? parts(u, tracker, { now: started, eventLive: true }) : null;
+      record({
+        key: u.key, status: 'merged', telegramMessageId: alerted.messageId, sentAt: at, story: prints.get(u.key), reason: 'alert confirmed', post,
+        ...(live ? { linkEdit: linkEditOf(evUrl!, live, false, at, lang) } : {}),
+      });
+      log(`${tag} ✎ ${u.tracker} confirms alert ${alerted.messageId} (${alerted.how}): written into it, nobody alerted`);
+    } else if (status === 'unknown') {
+      handled.add(u.key);
+    }
+  }
+
+  /** Two updates of one new story in the same run: the second waits, and the next run writes it into the first's message. */
+  const joins = (u: HourlyUpdate, taken: readonly HourlyUpdate[]) => taken.length > 0 && !!storyOf(factsOf(u), taken.map((t) => ({
+    key: t.key, messageId: 0, sentAt: started.toISOString(), urls: prints.get(t.key)?.urls ?? [],
+    post: openPost(t, { head: '', text: '', foot: '' }, false, started.toISOString()),
+  })), pool);
+  const plan = planRun({
+    // A turn repeats words and articles of the message it answers: that is why it is one.
+    ranked: ranked.filter((u) => !handled.has(u.key)),
+    prints: new Map([...prints].filter(([k]) => !answers.has(k))),
+    posted, supersededBy, joins, now: started, isRelevant: (u) => scoreOf(u) >= bar, roundupDue: roundupDue(sentLog, started),
+  });
+  const { toSend, duplicates } = plan;
+  const alreadySent = updates.length - ranked.length;
+  if (handled.size) log(`${tag} ${edits} written into messages already in the channel, ${handled.size - edits} with nothing new or waiting for their edit`);
+  log(`${tag} ${updates.length} hourly update(s)${lang === 'es' ? ' with a Spanish summary' : ''} in the last ${ROUNDUP_WINDOW_HOURS} h across ${trackers.length} trackers: ` +
+    `${alreadySent} already handled, ${duplicates.length} duplicate(s), ${toSend.length} to post, ${plan.waiting.length} waiting` +
+    `${plan.roundup.length ? ` (${plan.roundup.length} into tonight's roundup)` : ''}`);
 
   for (const d of duplicates) {
     record({ key: d.update.key, status: 'duplicate', sentAt: now().toISOString(), reason: `same story as ${d.of}`, story: prints.get(d.update.key) });
@@ -1398,28 +1562,26 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     const evUrl = found ? eventUrl(tracker.slug, found.event, lang) : null;
     const eventLive = evUrl ? await isLive(evUrl) : false;
     if (evUrl && !eventLive) log(`${tag} event page not deployed yet for ${u.tracker} (${found!.event.id}) — linking the tracker`);
-    const format = lang === 'es' ? formatUpdateMessageEs : formatUpdateMessage;
-    const text = format(u, tracker, { now: started, eventLive });
-    const reply = alertForUpdate(u, tracker, alerts, lang, started);
+    const message = parts(u, tracker, { now: started, eventLive });
+    const text = composeStory({ ...message, updates: [] }, lang);
+    const turn = answers.get(u.key);
+    const reply = turn ? { messageId: turn.messageId, how: turn.why } : alertForUpdate(u, tracker, alerts, lang, started);
     const outcome = await sendUpdate({ token, chatId, text, photoUrl: trackerImageUrl(u.tracker, started), fetchFn, ...(reply ? { replyTo: reply.messageId } : {}) });
     const sentAt = now().toISOString();
     if (outcome.status === 'sent') {
       // Linked the tracker because the event page was not deployed yet: keep
       // what the message should say once it is, for a later run to edit in.
-      const linkEdit: LinkEdit | null = evUrl && !eventLive ? {
-        eventUrl: evUrl,
-        text: format(u, tracker, { now: started, eventLive: true }),
-        viaPhoto: !!outcome.viaPhoto,
-        until: new Date(Date.parse(sentAt) + LINK_EDIT_WINDOW_MINUTES * 60_000).toISOString(),
-      } : null;
+      const linkEdit = evUrl && !eventLive
+        ? linkEditOf(evUrl, parts(u, tracker, { now: started, eventLive: true }), !!outcome.viaPhoto, sentAt, lang) : null;
       record({
         key: u.key, status: 'sent', telegramMessageId: outcome.messageId, sentAt, story: prints.get(u.key),
+        post: openPost(u, message, !!outcome.viaPhoto, sentAt, eventLive ? evUrl! : undefined),
         ...(reply ? { replyTo: reply.messageId } : {}),
         ...(linkEdit ? { linkEdit } : {}),
       });
       log(`${tag} ✓ ${u.tracker} posted (message ${outcome.messageId}${outcome.viaPhoto ? ', with card' : ', text only'}` +
         `${eventLive ? `, event ${found!.how}` : linkEdit ? ', tracker link until the event page is live' : ', tracker link'}` +
-        `${reply ? `, reply to alert ${reply.messageId} by ${reply.how}` : ''}, relevance ${scoreOf(u)}: ${relevance.get(u.key)?.why})`);
+        `${reply ? `, reply to ${turn ? 'message' : 'alert'} ${reply.messageId} by ${reply.how}` : ''}, relevance ${scoreOf(u)}: ${relevance.get(u.key)?.why})`);
     } else if (outcome.status === 'unknown') {
       failures++;
       record({ key: u.key, status: 'unknown', telegramMessageId: null, sentAt, reason: outcome.reason, story: prints.get(u.key) });
@@ -1447,7 +1609,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
       items.push({ update: u, tracker, link });
     }
     const { text, shown } = formatRoundupMessage(items, lang);
-    const outcome = await sendUpdate({ token, chatId, text, fetchFn });
+    const outcome = await sendUpdate({ token, chatId, text, fetchFn, silent: true });
     const sentAt = now().toISOString();
     const key = roundupKey(started.toISOString().slice(0, 10));
     if (outcome.status === 'rejected') {

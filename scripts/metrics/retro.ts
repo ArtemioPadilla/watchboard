@@ -301,7 +301,7 @@ function dedupe<T>(xs: T[], key: (x: T) => string): T[] {
   return [...m.values()];
 }
 
-const HELD = /alert (withheld|skipped|not posted)/;
+const HELD = /alert (withheld|skipped|not posted|held)/;
 const HEAVY_UPDATE = /^heavy triage: update for ([a-z0-9-]+)/;
 
 export function alertNumbers(triage: TriageItem[], w: Week): WeekNumbers['alerts'] {
