@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-25T10:26:53Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "pakistan"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.dawn.com/news/2053707/khyber-suicide-attack-police-say-12-suspects-arrested-case-registered-with-ctd",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
