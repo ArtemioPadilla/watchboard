@@ -22,7 +22,8 @@
     "delta": "+173% vs Dec 2022; gain 4.13x",
     "deltaNote": "Correction : le record confirmé du NIF est un rendement de 8,6 MJ (gain de 4,13x) obtenu avec un tir laser de 2,08 MJ le 7 avril 2025 — la 8e ignition de l'installation — selon la page officielle des records du LLNL, qui remplace le chiffre de février 2024 suivi jusque-là, soit 5,2 MJ (gain de 2,36x). La mise à niveau laser EYC (2,2→2,6 MJ) a franchi la Critical Decision-1 le 24 avril 2026 ; elle vise des rendements nettement supérieurs une fois opérationnelle à la fin des années 2020.",
     "trend": "up",
-    "lastUpdated": "2026-08-10"
+    "lastUpdated": "2026-08-10",
+    "static": true
   },
   {
     "id": "iter-assembly-progress",
@@ -38,7 +39,7 @@
   {
     "id": "private-fusion-investment",
     "label": "Total des capitaux privés levés pour la fusion",
-    "value": "~$15.2B+",
+    "value": "$15.2B+",
     "color": "blue",
     "source": "Fusion Industry Association 2026 Global Fusion Industry Report + CFS Jul 30, 2026 raise",
     "contested": false,
@@ -57,7 +58,8 @@
     "delta": "+113% vs 48s (2024)",
     "deltaNote": "2 juin 2026 : KSTAR a maintenu un plasma à 100 M°C pendant 102 secondes — premier tokamak à y parvenir avec une paroi entièrement en tungstène, validant la mise à niveau du divertor achevée en 2025. Toujours en deçà de l'objectif de 300 secondes fixé pour 2026, que le KFE n'a pas révisé.",
     "trend": "up",
-    "lastUpdated": "2026-06-02"
+    "lastUpdated": "2026-06-02",
+    "static": true
   },
   {
     "id": "east-plasma-record",
@@ -69,7 +71,8 @@
     "delta": "+164% vs 403s (2023)",
     "deltaNote": "20 janvier 2025 à 100 M°C ; plus long plasma en mode H soutenu de l'histoire",
     "trend": "up",
-    "lastUpdated": "2026-04-13"
+    "lastUpdated": "2026-04-13",
+    "static": true
   },
   {
     "id": "private-fusion-companies",
@@ -104,31 +107,8 @@
     "delta": "World record for large-scale HTS magnet",
     "deltaNote": "Atteint le 5 septembre 2021 avec 267 km de ruban YBCO ; permet la conception compacte du tokamak SPARC. SPARC achevé à environ 75 % ; premier plasma visé en 2027.",
     "trend": "up",
-    "lastUpdated": "2026-04-29"
-  },
-  {
-    "id": "cfs-pjm-grid-milestone",
-    "label": "Application de la fusion au réseau électrique",
-    "value": "First Filed",
-    "color": "green",
-    "source": "Commonwealth Fusion Systems, April 28, 2026",
-    "contested": false,
-    "delta": "Industry first",
-    "deltaNote": "CFS a déposé le 28 avril 2026 la toute première demande d'une entreprise de fusion auprès de PJM Interconnection (le plus grand marché de gros d'électricité des États-Unis, plus de 65 M de clients) — une étape commerciale historique.",
-    "trend": "up",
-    "lastUpdated": "2026-04-29"
-  },
-  {
-    "id": "general-fusion-nasdaq-debut",
-    "label": "Première entreprise de fusion cotée en bourse",
-    "value": "Nasdaq: GFUZ",
-    "color": "green",
-    "source": "General Fusion / Nasdaq — July 13, 2026",
-    "contested": false,
-    "delta": "Stock +40% intraday on debut",
-    "deltaNote": "General Fusion a finalisé sa fusion SPAC avec Spring Valley Acquisition Corp. III et a commencé à être cotée le 13 juillet 2026 à 12,85 $/action — première entreprise de fusion pure player cotée en Bourse, devant la fusion en cours de TAE Technologies avec Trump Media (clôture visée au T4 2026). Environ 150 M$ de trésorerie financent les jalons du programme Lawson jusqu'en 2028 ; la centrale commerciale est désormais visée pour ~2035.",
-    "trend": "up",
-    "lastUpdated": "2026-07-13"
+    "lastUpdated": "2026-04-29",
+    "static": true
   },
   {
     "id": "proxima-fusion-411m-raise",
@@ -140,7 +120,8 @@
     "delta": "Valuation €2.4B — Europe's best-funded fusion company",
     "deltaNote": "Le développeur munichois de stellarators Proxima Fusion a levé 411 M€ sous la direction de XTX Ventures et d'East X Ventures, avec Google et RWE comme investisseurs stratégiques. Les fonds financent « Alpha », un démonstrateur de stellarator à gain net d'énergie près de Munich, construit avec la Bavière, l'IPP Max Planck et RWE. Le rapport 2026 de la FIA chiffre le total levé par Proxima à 518 M$.",
     "trend": "up",
-    "lastUpdated": "2026-07-07"
+    "lastUpdated": "2026-07-07",
+    "static": true
   },
   {
     "id": "fuse-energy-faeton-x-neutron-yield",
@@ -153,7 +134,8 @@
     "delta": "First shot to record in 9 months",
     "trend": "up",
     "lastUpdated": "2026-08-10",
-    "sourceUrl": "https://www.powermag.com/fuse-touts-highest-neutron-yield-by-any-fusion-company/"
+    "sourceUrl": "https://www.powermag.com/fuse-touts-highest-neutron-yield-by-any-fusion-company/",
+    "static": true
   },
   {
     "id": "general-fusion-lm26-plasma-heating",
@@ -165,7 +147,8 @@
     "delta": "Progress toward near-term 1 keV objective",
     "deltaNote": "Démontré en comprimant un plasma confiné par une gaine de lithium, dans le cadre de la première mise à jour commerciale de General Fusion en tant que société cotée. Les objectifs à long terme sont 10 keV et le critère de Lawson pour une énergie de fusion nette. L'entreprise est entrée en bourse avec environ 150 M$ de trésorerie, finançant les jalons de LM26 jusqu'en 2028.",
     "trend": "up",
-    "lastUpdated": "2026-08-18"
+    "lastUpdated": "2026-08-18",
+    "static": true
   },
   {
     "id": "inertia-fuel-layer-manufacturing-time",
@@ -177,18 +160,7 @@
     "delta": "Path to under 1 hour",
     "deltaNote": "Une percée en fabrication réduit le temps de formation de la couche de combustible de « glace » cryogénique de deutérium-tritium à l'intérieur des cibles de confinement inertiel, par rapport aux plusieurs jours nécessaires au NIF. Les simulations montrent un coût négligeable sur les performances de fusion, le laser de 10 MJ prévu par Inertia étant moins sensible aux imperfections de la couche que le système de 2 MJ du NIF.",
     "trend": "up",
-    "lastUpdated": "2026-08-25"
-  },
-  {
-    "id": "tennessee-first-fusion-license",
-    "label": "Première licence commerciale américaine spécifique à la fusion",
-    "value": "Type One Energy — Bull Run, TN",
-    "color": "green",
-    "source": "Tennessee Dept. of Environment and Conservation — August 31, 2026",
-    "contested": false,
-    "delta": "Industry-first regulatory milestone",
-    "deltaNote": "Le Tennessee a délivré le 31 août 2026 la première licence de matières radioactives de fusion du pays, autorisant Type One Energy à lancer la construction de son prototype de stellarator Infinity One au complexe énergétique Bull Run de la TVA, avant une centrale commerciale Infinity Two de 400 MWe prévue pour un démarrage en 2034. Le Tennessee est le premier État américain doté d'un cadre réglementaire conçu spécifiquement pour les machines de fusion.",
-    "trend": "up",
-    "lastUpdated": "2026-08-31"
+    "lastUpdated": "2026-08-25",
+    "static": true
   }
 ]

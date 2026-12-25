@@ -2,14 +2,15 @@
   {
     "id": "israelis-killed-oct7",
     "label": "Israéliens tués (7 oct.)",
-    "value": "1,195",
+    "value": "~1,200",
     "color": "red",
-    "source": "Israel Police / IDF (Oct 2023)",
-    "contested": true,
-    "contestNote": "Les premiers rapports faisaient état d'environ 1 400 ; révisé à environ 1 195 après suppression des doublons dans le décompte des ressortissants étrangers",
+    "source": "IDF / Israeli National Security Council",
+    "contested": false,
+    "contestNote": "Chiffre confirmé par Tsahal ; le Hamas n'a pas contesté l'ampleur globale des pertes.",
     "delta": "Deadliest day for Jews since the Holocaust",
     "trend": "stable",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-27T06:00:00.000Z",
+    "static": true
   },
   {
     "id": "hostages-taken-oct7",
@@ -21,7 +22,8 @@
     "delta": "ALL accounted for as of Jan 2026",
     "deltaNote": "168 rendus vivants ; 85 corps rapatriés. Dernières dépouilles récupérées le 26 janv. 2026 — plus aucun otage à Gaza",
     "trend": "down",
-    "lastUpdated": "2026-03-27"
+    "lastUpdated": "2026-03-27",
+    "static": true
   },
   {
     "id": "rockets-fired-oct7",
@@ -33,7 +35,8 @@
     "delta": "+3,000 in first 20 minutes",
     "deltaNote": "Plus importante salve unique de l'histoire d'Israël ; a submergé le Dôme de fer dans le sud",
     "trend": "stable",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "hamas-fighters-infiltrated",
@@ -44,7 +47,8 @@
     "contested": true,
     "contestNote": "Les estimations vont de 2 500 à 3 500 ; le chiffre de l'IDF est le plus largement cité",
     "trend": "stable",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "communities-attacked",
@@ -56,7 +60,8 @@
     "delta": "22+ kibbutzim, towns, moshavim, military bases",
     "deltaNote": "Communautés de l'enveloppe de Gaza (Otef Aza) situées à moins de 7 km de la frontière avec Gaza",
     "trend": "stable",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "idf-soldiers-killed-oct7",
@@ -68,7 +73,8 @@
     "delta": "Included in total civilian+military figure of 1,195",
     "deltaNote": "Soldats tués dans des bases submergées, à des postes de contrôle et lors de contre-attaques tout au long du 7 oct.",
     "trend": "stable",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "fence-breach-points",
@@ -80,7 +86,8 @@
     "delta": "~29 separate breach sites",
     "deltaNote": "Bulldozers, explosifs et parapentes utilisés ; clôture franchie simultanément sur un tronçon de 65 km",
     "trend": "stable",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   },
   {
     "id": "foreign-nationals-killed",
@@ -92,6 +99,7 @@
     "delta": "From ~40+ countries",
     "deltaNote": "Plus lourde perte de vies américaines en une seule journée depuis le 11 septembre (33 Américains) ; également des ressortissants thaïlandais, allemands, français et britanniques",
     "trend": "stable",
-    "lastUpdated": "2026-03-20"
+    "lastUpdated": "2026-03-20",
+    "static": true
   }
 ]

@@ -2,18 +2,19 @@
   {
     "id": "russian-casualties",
     "label": "Pertes militaires russes",
-    "value": "~1.699M",
+    "value": "~1,698,574",
     "color": "red",
-    "source": "Ukrainian General Staff via La Tercera/Europa Press (Dec 21, 2026)",
+    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
     "contested": true,
-    "contestNote": "La Russie n'a jamais publié de chiffres officiels de pertes. L'état-major ukrainien a fait état d'environ 1 698 574 pertes totales de personnel russe au 21 déc. 2026 (+1 950 au cours des dernières 24 heures). L'ISW note que les pertes russes mensuelles dépassent 40 000 chaque mois depuis juillet 2026. Estimations antérieures : Meduza/Mediazona 239 354+ tués confirmés nommément (2026) ; The Economist (mai 2026) 1,1–1,5 M de tués et blessés ; MIVD néerlandais (avr. 2026) 1,2 M de pertes définitives.",
+    "contestNote": "Le ministère russe de la Défense ne publie pas de chiffres ; des estimations russes indépendantes suggèrent 100 000–200 000 tués ; les chiffres britanniques/ukrainiens sont plus élevés. État-major ukrainien : environ 1 686 822 au 14 déc. 2026 (+2 711 sur ces 24 h). Zelensky (11 août) : la Russie a subi environ 225 500 pertes rien qu'en 2026 (131 000 tués, 93 000 blessés) contre seulement environ 221 000 recrutés — les pertes dépassent désormais les recrutements, alimentant les évaluations d'une prochaine vague de mobilisation. Kyiv Independent : juillet 2026 a été le mois le plus coûteux de l'année pour la Russie (plus de 42 000). Les recherches indépendantes de Mediazona/Meduza ont confirmé plus de 352 000 hommes russes âgés de 18 à 59 ans tués d'après des registres publics — considéré comme un net sous-comptage. MIVD néerlandais (avril 2026) : environ 1,2 million de pertes russes définitives, dont plus de 500 000 morts.",
     "deltaDetail": {
       "value": 1950,
       "direction": "up",
       "period": "24h"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "delta": "+1,950 in latest 24h (Dec 21, 2026)"
   },
   {
     "id": "ukrainian-casualties",
@@ -47,26 +48,25 @@
   {
     "id": "territory-occupied",
     "label": "Territoire ukrainien sous contrôle russe",
-    "value": "19.26% (116,250 km²)",
+    "value": "~19.3%",
     "color": "red",
-    "source": "ISW / Ukrainian MoD (Mar 2026)",
+    "source": "DeepState (19.25% at the end of 2025); ISW counts about 113 sq km gained in 2026",
     "contested": true,
     "contestNote": "La Russie a annexé les oblasts de Donetsk, Louhansk, Zaporijjia et Kherson en sept. 2022, mais ne les contrôle pas entièrement tous les quatre. De violents combats se poursuivent dans les secteurs de Pokrovsk, Kostiantynivka et Lyman. Les avancées russes dans l'oblast de Zaporijjia se trouvent désormais à environ 7 km du chef-lieu de la région.",
-    "delta": "~79 sq mi gained recently",
-    "deltaNote": "Plus lent que la moyenne de 2025 de 171 miles carrés/mois ; la pression de l'offensive de printemps s'intensifie",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://euromaidanpress.com/2026/01/02/russia-seized-4336-km%C2%B2-of-ukraine-in-2025-nearly-double-2023-2024-combined-losses/"
   },
   {
     "id": "displaced-persons",
     "label": "Ukrainiens déplacés",
-    "value": "9.5M+",
+    "value": "~9.4 million",
     "color": "amber",
-    "source": "UNHCR (Dec 2025)",
+    "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
     "contested": false,
-    "delta": "5.86M abroad",
-    "deltaNote": "Plus 3,7 millions de déplacés internes ; 10,8 millions de personnes ayant besoin d'une aide humanitaire en 2026",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "deltaNote": "5,7 M à l'étranger (dernière estimation) ; 3,7 M de déplacés internes",
+    "lastUpdated": "2026-12-21",
+    "trend": "down"
   },
   {
     "id": "frozen-russian-assets",

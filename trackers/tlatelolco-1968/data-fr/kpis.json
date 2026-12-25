@@ -8,7 +8,8 @@
     "contested": true,
     "contestNote": "Le chiffre officiel de 30 morts est largement rejeté. Les estimations de journalistes, de survivants et de chercheurs vont de 200 à 400 morts. Les documents de 1993 de la National Security Archive font état d'au moins 200 à 300 morts.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "estimated-dead",
@@ -19,7 +20,8 @@
     "contested": true,
     "contestNote": "Le livre fondateur de la journaliste Elena Poniatowska, « La Noche de Tlatelolco » (1971), et des câbles déclassifiés de la NSA datant de 1968 laissent penser que le bilan est bien supérieur aux chiffres officiels. Certains témoins affirment que des corps ont été emportés dans des camions de l'armée pendant la nuit.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "detained",
@@ -30,7 +32,8 @@
     "contested": true,
     "contestNote": "Les estimations du nombre de détenus vont de 1 500 à 2 500. Beaucoup ont été détenus sans inculpation au Campo Militar No. 1 (Camp militaire 1). Les chiffres exacts restent inconnus.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "days-since-massacre",
@@ -41,11 +44,7 @@
     "contested": false,
     "trend": "up",
     "delta": "+365/yr",
-    "deltaDetail": {
-      "value": 31,
-      "direction": "up",
-      "period": "since 2026-10-09"
-    },
+    "deltaDetail": {"value":31,"direction":"up","period":"since Oct 9, 2026"},
     "lastUpdated": "2026-11-09",
     "dayCounter": { "from": "startDate", "mode": "daysSince" }
   },
@@ -58,18 +57,20 @@
     "contested": false,
     "contestNote": "Malgré le rapport de 2006 de la FEMOSPP, qui désignait Díaz Ordaz, Echeverría et de hauts responsables militaires comme responsables de génocide et de crimes contre l'humanité, toutes les poursuites ont finalement été abandonnées ou rejetées. Aucun auteur n'a purgé de peine de prison.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "declassified-docs",
     "label": "Documents américains déclassifiés",
-    "value": "~500+",
+    "value": "500+",
     "color": "blue",
     "source": "NSA / CIA / State Dept via National Security Archive",
     "contested": false,
     "contestNote": "Des centaines de documents du gouvernement américain publiés depuis 1997 à la suite de demandes fondées sur le Freedom of Information Act déposées par la National Security Archive révèlent la surveillance du mouvement étudiant mexicain par la CIA et la NSA, ainsi que leur connaissance du massacre.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   },
   {
     "id": "student-strike-duration",
@@ -92,6 +93,7 @@
     "contested": false,
     "contestNote": "Les Jeux olympiques d'été de 1968 à Mexico se sont ouverts le 12 octobre 1968 — à peine 10 jours après le massacre. La volonté du gouvernement de projeter une image de stabilité devant le monde est considérée comme un facteur clé de la décision de recourir à la force létale.",
     "trend": "stable",
-    "lastUpdated": "2026-03-19"
+    "lastUpdated": "2026-03-19",
+    "static": true
   }
 ]

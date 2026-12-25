@@ -42,13 +42,17 @@
   {
     "id": "years-democracy",
     "label": "Années de démocratie",
-    "value": "32 years",
+    "value": "32",
     "color": "green",
     "source": "Electoral Commission of South Africa",
     "contested": false,
     "deltaNote": "Premières élections non raciales tenues le 27 avril 1994",
     "trend": "stable",
-    "lastUpdated": "2026-04-25T00:00:00Z"
+    "lastUpdated": "2026-04-25T00:00:00Z",
+    "dayCounter": {
+      "from": "1994-04-27",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "population",
@@ -59,7 +63,7 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":3.2,"direction":"up","period":"since 2026-04-25"},
+    "deltaDetail": {"value":0.74,"direction":"up","period":"vs 2024"},
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZA"
   },
   {
@@ -83,7 +87,8 @@
     "delta": "-71 seats",
     "deltaNote": "Première fois que l'ANC passe sous les 50 % depuis 1994 ; 39,7 % des voix",
     "trend": "down",
-    "lastUpdated": "2026-04-25T00:00:00Z"
+    "lastUpdated": "2026-04-25T00:00:00Z",
+    "static": true
   },
   {
     "id": "load-shedding-hours",

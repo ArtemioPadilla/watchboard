@@ -7,7 +7,8 @@
     "source": "CONADEP (1984) / Madres de Plaza de Mayo",
     "contested": true,
     "contestNote": "La CONADEP a officiellement documenté 8 961 cas confirmés ; les organisations de défense des droits humains avancent un total d'environ 30 000",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "inflation-april-2026",
@@ -83,18 +84,20 @@
     "source": "Argentine Ministry of Defense",
     "contested": false,
     "deltaNote": "Dont 323 lors du naufrage de l'ARA General Belgrano ; le Royaume-Uni a perdu 255 hommes",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "years-democracy",
-    "label": "Années consécutives de démocratie",
-    "value": "42+",
+    "label": "Années de démocratie",
+    "value": "43",
     "color": "green",
     "source": "Calculated from Dec 10, 1983",
     "contested": false,
     "deltaNote": "Plus longue période démocratique ininterrompue de l'histoire argentine",
     "trend": "up",
-    "lastUpdated": "2026-05-31"
+    "lastUpdated": "2026-05-31",
+    "dayCounter": {"from":"1983-12-10","mode":"yearsSince"}
   },
   {
     "id": "milei-primary-surplus",

@@ -8,7 +8,7 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.02,"direction":"up","period":"since 2026-04-25"},
+    "deltaDetail": {"value":0.01,"direction":"up","period":"vs 2024"},
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN"
   },
   {
@@ -53,17 +53,22 @@
     "source": "Archaeological Survey of India; UNESCO",
     "contested": true,
     "contestNote": "La datation de la civilisation de la vallée de l'Indus varie ; certains chercheurs la font remonter à 3300 av. J.-C. ou plus tôt",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true
   },
   {
     "id": "years-independence",
     "label": "Années depuis l'indépendance",
-    "value": "78 Years",
+    "value": "79",
     "color": "green",
     "source": "Government of India; August 15, 1947",
     "contested": false,
     "delta": "Republic since Jan 26, 1950",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "dayCounter": {
+      "from": "1947-08-15",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "nuclear-warheads",

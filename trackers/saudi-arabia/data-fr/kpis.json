@@ -25,7 +25,7 @@
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.03,"direction":"up","period":"since 2026-05-08"},
+    "deltaDetail": {"value":0.07,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/NGDPD@WEO/SAU"
   },
   {
@@ -48,19 +48,20 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":1.8,"direction":"up","period":"since 2026-04-26"},
+    "deltaDetail": {"value":1.67,"direction":"up","period":"vs 2024"},
     "trend": "up",
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SA"
   },
   {
     "id": "yemen-war-deaths",
     "label": "Nombre total de morts de la guerre au Yémen (est.)",
-    "value": "233,000+",
+    "value": "377,000+",
     "color": "red",
-    "source": "UN OHCHR, Dec 2020",
+    "source": "UN Development Programme / UN News, Dec 2021",
     "contested": true,
-    "contestNote": "La coalition dirigée par l'Arabie saoudite conteste la méthodologie des causes indirectes ; HRW recense plus de 19 200 victimes directes des frappes aériennes de la coalition. Toutes les parties portent une responsabilité.",
-    "lastUpdated": "2026-04-26T00:00:00.000Z"
+    "contestNote": "Environ 60 % attribués à des causes indirectes (famine, maladie, manque de soins) ; la coalition dirigée par l'Arabie saoudite conteste la méthodologie des causes indirectes. Le décompte plus restreint d'ACLED, limité à la violence directe, a recensé séparément plus de 70 000 morts directes. Chiffre antérieur à l'escalade de 2026.",
+    "lastUpdated": "2026-12-22",
+    "trend": "up"
   },
   {
     "id": "non-oil-gdp-share",

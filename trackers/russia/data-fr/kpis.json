@@ -2,28 +2,27 @@
   {
     "id": "ukraine-territory-held",
     "label": "Territoire ukrainien occupé",
-    "value": "~20%",
+    "value": "~19.3%",
     "color": "red",
-    "source": "ISW / UN OCHA",
+    "source": "DeepState (19.25% at the end of 2025); ISW counts about 113 sq km gained in 2026",
     "contested": true,
-    "contestNote": "La Russie revendique l'annexion de 4 oblasts qu'elle ne contrôle pas entièrement ; l'Ukraine conteste l'ensemble des revendications territoriales russes",
-    "delta": "~115,862 km²",
-    "deltaNote": "Superficie approximative sous occupation russe début 2025",
+    "contestNote": "La Russie a annexé les oblasts de Donetsk, Louhansk, Zaporijjia et Kherson en sept. 2022, mais ne les contrôle pas entièrement tous les quatre. De violents combats se poursuivent dans les secteurs de Pokrovsk, Kostiantynivka et Lyman. Les avancées russes dans l'oblast de Zaporijjia se trouvent désormais à environ 7 km du chef-lieu de la région.",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://euromaidanpress.com/2026/01/02/russia-seized-4336-km%C2%B2-of-ukraine-in-2025-nearly-double-2023-2024-combined-losses/"
   },
   {
     "id": "russian-military-casualties",
     "label": "Pertes militaires russes (tués + blessés)",
-    "value": "~790,000+",
+    "value": "~1,698,574",
     "color": "red",
-    "source": "US SACEUR (Gen. Cavoli estimate, April 2025)",
+    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
     "contested": true,
-    "contestNote": "La Russie ne publie pas de chiffres officiels de pertes. Le ministère ukrainien de la Défense avance des chiffres plus élevés ; des sources russes indépendantes suggèrent des chiffres plus bas.",
-    "delta": "+50,000 since Jan 2025",
-    "deltaNote": "Rythme approximatif d'environ 1 000 pertes par jour (tués + blessés) en 2025",
+    "contestNote": "Le ministère russe de la Défense ne publie pas de chiffres ; des estimations russes indépendantes suggèrent 100 000–200 000 tués ; les chiffres britanniques/ukrainiens sont plus élevés. État-major ukrainien : environ 1 686 822 au 14 déc. 2026 (+2 711 sur ces 24 h). Zelensky (11 août) : la Russie a subi environ 225 500 pertes rien qu'en 2026 (131 000 tués, 93 000 blessés) contre seulement environ 221 000 recrutés — les pertes dépassent désormais les recrutements, alimentant les évaluations d'une prochaine vague de mobilisation. Kyiv Independent : juillet 2026 a été le mois le plus coûteux de l'année pour la Russie (plus de 42 000). Les recherches indépendantes de Mediazona/Meduza ont confirmé plus de 352 000 hommes russes âgés de 18 à 59 ans tués d'après des registres publics — considéré comme un net sous-comptage. MIVD néerlandais (avril 2026) : environ 1,2 million de pertes russes définitives, dont plus de 500 000 morts.",
+    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-21",
+    "deltaDetail": {"value":1950,"direction":"up","period":"24h"}
   },
   {
     "id": "nuclear-warheads-total",

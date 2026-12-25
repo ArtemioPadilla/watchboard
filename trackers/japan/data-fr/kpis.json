@@ -6,9 +6,9 @@
     "color": "red",
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
-    "trend": "up",
+    "trend": "down",
     "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.8,"direction":"up","period":"since 2026-04-26"},
+    "deltaDetail": {"value":-0.61,"direction":"down","period":"vs 2024"},
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP"
   },
   {
@@ -112,13 +112,16 @@
   {
     "id": "yen-exchange-rate",
     "label": "Yen / dollar US",
-    "value": "¥161.8",
+    "value": "¥162.0",
     "color": "amber",
-    "source": "ECB reference rate USD/JPY (Frankfurter), 2026-12-23",
+    "source": "ECB reference rate USD/JPY (Frankfurter), Dec 24, 2026",
     "contested": false,
-    "deltaDetail": {"value":0.1,"direction":"up","period":"since 2026-12-23"},
+    "deltaDetail": {
+      "value": 2.69,
+      "direction": "up",
+      "period": "vs Nov 26, 2026"
+    },
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY"
+    "lastUpdated": "2026-12-24"
   }
 ]

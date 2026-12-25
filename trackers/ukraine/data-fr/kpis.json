@@ -7,11 +7,7 @@
     "source": "Feb 24, 2022 invasion date",
     "contested": false,
     "delta": "+376 since last year",
-    "deltaDetail": {
-      "value": 40,
-      "direction": "up",
-      "period": "since 2026-09-27"
-    },
+    "deltaDetail": {"value":40,"direction":"up","period":"since Sep 27, 2026"},
     "trend": "up",
     "lastUpdated": "2026-12-12",
     "dayCounter": {
@@ -22,14 +18,14 @@
   {
     "id": "ukrainian-territory-occupied",
     "label": "Territoire ukrainien sous occupation russe",
-    "value": "~18%",
+    "value": "~19.3%",
     "color": "red",
-    "source": "Institute for the Study of War / Ukrainian General Staff",
+    "source": "DeepState (19.25% at the end of 2025); ISW counts about 113 sq km gained in 2026",
     "contested": true,
-    "contestNote": "La Russie revendique plus de 20 %, y compris des oblasts annexés qu'elle ne contrôle pas entièrement ; l'Ukraine conteste toutes les annexions comme illégales",
-    "delta": "-2% from peak occupation (March 2022)",
-    "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "contestNote": "La Russie a annexé les oblasts de Donetsk, Louhansk, Zaporijjia et Kherson en sept. 2022, mais ne les contrôle pas entièrement tous les quatre. De violents combats se poursuivent dans les secteurs de Pokrovsk, Kostiantynivka et Lyman. Les avancées russes dans l'oblast de Zaporijjia se trouvent désormais à environ 7 km du chef-lieu de la région.",
+    "trend": "up",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://euromaidanpress.com/2026/01/02/russia-seized-4336-km%C2%B2-of-ukraine-in-2025-nearly-double-2023-2024-combined-losses/"
   },
   {
     "id": "russian-military-casualties",
@@ -51,19 +47,11 @@
   {
     "id": "ukrainian-civilian-deaths",
     "label": "Civils ukrainiens tués confirmés (ONU)",
-    "value": "17,994",
+    "value": "17,994+",
     "color": "red",
-    "source": "UN Human Rights Monitoring Mission via Ukrainska Pravda, Nov 17, 2026 (as of Oct 31, 2026)",
+    "source": "UN Human Rights Monitoring Mission in Ukraine, since Feb 24, 2022 (UN News / Ukrainska Pravda, Nov 17, 2026)",
     "contested": true,
-    "contestNote": "Le chiffre de l'ONU de 17 994 tués et 57 854 blessés depuis le 24 févr. 2022 correspond aux victimes confirmées et documentées ; le bilan réel est estimé nettement plus élevé. Janv.–oct. 2026 : 2 957 tués, 17 218 blessés, soit 63 % de plus que la même période de 2025. Juillet 2026 a été le mois le plus meurtrier (448 tués, chiffre révisé).",
-    "delta": "+1,120 since Aug 14, 2026 figure",
-    "trend": "up",
-    "lastUpdated": "2026-12-19",
-    "deltaDetail": {
-      "value": 1120,
-      "direction": "up",
-      "period": "since 2026-08-14"
-    }
+    "lastUpdated": "2026-12-22T00:00:00Z"
   },
   {
     "id": "ukrainians-displaced",
@@ -78,7 +66,7 @@
   },
   {
     "id": "western-aid-total",
-    "label": "Aide militaire occidentale totale à l'Ukraine",
+    "label": "Aide occidentale totale à l'Ukraine",
     "value": "$250B+",
     "color": "blue",
     "source": "Kiel Institute for World Economy – Ukraine Support Tracker",
