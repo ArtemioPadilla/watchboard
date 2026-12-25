@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-25T13:41:50Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBwam1MSzlJYTliQ3RlamdjaUZURU1ZOEJCZjJvX2pEbWJrX3RnemJZU0RjSDRlSlAwZ0xQTGtia3k4NW9KcHc3b2U0UklPY2g2ZlZNR1VXTkhuQjJJeDhhd0RkQ3BfYUVsbVJoYXdB?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
