@@ -22,6 +22,13 @@ const lead = loadHomeLead(locale, basePath);
 ---
 <BaseLayout title={home.title} description={home.description} locale={locale}>
   <Fragment slot="head">
+    {/* Before anything is drawn. Only the language a reader pressed (language-memory.ts); "EN" in the menu undoes it. */}
+    {locale === 'en' && <script is:inline data-chosen-language define:vars={{ home: basePath }}>
+      try {
+        const chosen = localStorage.getItem('watchboard-locale');
+        if (chosen === 'es' || chosen === 'fr' || chosen === 'pt') location.replace(home + chosen + '/' + location.search + location.hash);
+      } catch (e) { /* no storage: the English page */ }
+    </script>}
     <script is:inline type="application/ld+json" set:html={jsonLd({
       "@context": "https://schema.org",
       "@type": "WebApplication",
