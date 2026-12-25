@@ -53,6 +53,8 @@ export interface AlertedEntry {
   /** 'es': sent to the Spanish channels. Cap and cooldown count per language
    *  channel; an entry without it is the English channel's. */
   lang?: 'es';
+  /** 'held': it went to Bluesky only, below the Telegram bar (telegramAlertHold). */
+  telegram?: 'held';
   /** The alerted article's URL. telegram-notify.yml matches a tracker update
    *  to its alert by this URL among the event's sources (read-only: the light
    *  scan stays the only writer of state.json). */

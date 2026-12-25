@@ -202,11 +202,13 @@ self.addEventListener('notificationclick', event => {
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(windowClients => {
-      // Focus an existing tab if one is open on the site
+      // Focus an existing tab if one is open on the site. One this worker does
+      // not control refuses to navigate: the story then opens in a new tab.
       for (const client of windowClients) {
-        if (client.url.includes(self.location.origin) && 'focus' in client) {
-          client.navigate(targetUrl);
-          return client.focus();
+        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+          return client.navigate(targetUrl)
+            .then((c) => (c || client).focus())
+            .catch(() => clients.openWindow(targetUrl));
         }
       }
       // Otherwise open a new tab

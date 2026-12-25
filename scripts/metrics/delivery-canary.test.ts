@@ -29,8 +29,9 @@ describe('evaluateDelivery', () => {
     expect(evaluateDelivery({ ...healthy, lightScanAt: ago(45) }, NOW, strict)[0].status).toBe('fail');
   });
 
-  it('telegram: nothing in 24 h fails', () => {
-    expect(status({ ...healthy, telegramAt: ago(25 * 60) }).telegram).toBe('fail');
+  it('telegram: nothing in 26 h fails; a day with only the evening roundup does not', () => {
+    expect(status({ ...healthy, telegramAt: ago(25 * 60) }).telegram).toBe('ok');
+    expect(status({ ...healthy, telegramAt: ago(27 * 60) }).telegram).toBe('fail');
   });
 
   it('deploy: a data commit older than the grace with no deploy after it fails', () => {

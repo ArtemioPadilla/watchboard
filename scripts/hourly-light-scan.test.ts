@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  alertAndRecord, postTelegram, postTelegramDetailed, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
+  alertAndRecord, telegramAlertHold, postTelegram, postTelegramDetailed, sendOpsAlert, makeBlueskyPoster, buildPublicAlert, sameStoryPool,
   loadAlertContext, fetchCardThumb, BSKY_BLOB_MAX_BYTES, alertRoute, alertLimits, queueRouted, alsoQueuedNote,
   expiredLogEntries,
 } from './hourly-light-scan';
@@ -86,6 +86,36 @@ describe('alertAndRecord keeps what the confirmation needs to answer the alert',
     const fetchImpl = vi.fn(async () => json(200, { ok: true, result: { message_id: 99 } }));
     expect(await postTelegramDetailed('x', { env, fetchImpl: fetchImpl as never })).toEqual({ outcome: 'sent', messageId: 99 });
     expect(await postTelegram('x', { env, fetchImpl: fetchImpl as never })).toBe('sent');
+  });
+});
+
+// 25 Dec 2026: the Telegram bar of the tracker updates also decides which alerts a phone gets.
+describe('alerts below the Telegram bar', () => {
+  const now = () => new Date('2026-12-25T10:00:00Z');
+  it('go to Bluesky only, and are recorded so that nothing is sent twice', async () => {
+    const state = empty() as { alerted: unknown[] };
+    const post = vi.fn();
+    const postBluesky = vi.fn(async () => ({ outcome: 'posted' }));
+    const out = await alertAndRecord(state as never, { ...cand, holdTelegram: 'held from Telegram' } as never, { post, postBluesky: postBluesky as never, save: () => {}, now });
+    expect(post).not.toHaveBeenCalled();
+    expect(postBluesky).toHaveBeenCalledTimes(1);
+    expect(out).toMatchObject({ outcome: 'sent', held: true });
+    expect(state.alerted).toEqual([expect.objectContaining({ tracker: 'gaza-war', telegram: 'held' })]);
+    expect(state.alerted[0]).not.toHaveProperty('telegramMessageId');
+  });
+  it('with no Bluesky configured nothing goes out and nothing is recorded or retried', async () => {
+    const state = empty() as { alerted: unknown[] };
+    const save = vi.fn();
+    const out = await alertAndRecord(state as never, { ...cand, holdTelegram: 'held from Telegram' } as never, { post: vi.fn(), save, now });
+    expect(out).toEqual({ outcome: 'rejected', held: true });
+    expect(save).not.toHaveBeenCalled();
+    expect(state.alerted).toEqual([]);
+  });
+  it('telegramAlertHold: what is big goes at once, the rest says why it waits', () => {
+    const t = { slug: 'drc-conflict' };
+    expect(telegramAlertHold('Mine collapse in eastern Congo kills 115', t, 1, now())).toBeNull();
+    expect(telegramAlertHold('Explosion kills 14 at market in Goma', t, 3, now())).toBeNull();
+    expect(telegramAlertHold('Trump names new communications director', { slug: 'us-politics' }, 1, now())).toMatch(/^held from Telegram \(relevance \d+ of 55/);
   });
 });
 

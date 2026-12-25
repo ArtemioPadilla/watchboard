@@ -110,7 +110,8 @@ export const STATE_BRANCHES = {
     branch: 'state/telegram',
     workflow: 'telegram-notify.yml',
     // English channel and, since #614, the separate Spanish channel.
-    patterns: [/^telegram-sent\.json$/, /^telegram-sent-es\.json$/],
+    // push-notices.json: the messages of the English one, for the Worker's browser alerts.
+    patterns: [/^telegram-sent\.json$/, /^telegram-sent-es\.json$/, /^push-notices\.json$/],
     marker: 'telegram-sent.json',
   },
 } as const satisfies Record<string, StateBranch>;

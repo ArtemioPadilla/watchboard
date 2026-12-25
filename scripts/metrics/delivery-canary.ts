@@ -15,7 +15,7 @@
  *               page every few hours about a known platform limit. 60 until
  *               the Worker scheduler of #416 dispatches the scan; then set the
  *               repo variable LIGHT_SCAN_MAX_AGE_MIN=30.
- *   telegram    last public Telegram send < 24 h — newest of the light scan's
+ *   telegram    last public Telegram send < 26 h — newest of the light scan's
  *               state.json `alerted`, telegram-sent.json (`sent`), and the
  *               daily video's video-post-*.json `posted.telegram`.
  *   deploy      the last successful Pages deploy started after the last commit
@@ -90,7 +90,8 @@ export interface Thresholds {
 
 export const DEFAULT_THRESHOLDS: Thresholds = {
   lightScanMaxAgeMin: 60,
-  telegramMaxAgeH: 24,
+  // The evening roundup is the one message of a quiet day, and its run starts anywhere from 20:00 to 21:00 UTC.
+  telegramMaxAgeH: 26,
   deployGraceMin: 180,
   artifactMaxBytes: 1_000_000_000,
   artifactWarnBytes: 850_000_000,
@@ -204,12 +205,12 @@ const latest = (values: (string | null | undefined)[]): string | null =>
 /** Newest public Telegram send across the three writers. */
 export function lastTelegramSend(root: string): string | null {
   const hourly = join(root, 'public', '_hourly');
-  const state = readJson<{ alerted?: { ts?: string }[] }>(join(hourly, 'state.json'), {});
+  const state = readJson<{ alerted?: { ts?: string; telegram?: string }[] }>(join(hourly, 'state.json'), {});
   const sent = readJson<{ entries?: { sentAt?: string; status?: string }[] }>(join(hourly, 'telegram-sent.json'), {});
   const social = join(root, 'public', '_social');
   const videoFiles = existsSync(social) ? readdirSync(social).filter((f) => /^video-post-.*\.json$/.test(f)).sort().slice(-6) : [];
   return latest([
-    ...(state.alerted ?? []).map((a) => a.ts),
+    ...(state.alerted ?? []).filter((a) => a.telegram !== 'held').map((a) => a.ts),
     // Legacy entries have no status and were all sent.
     ...(sent.entries ?? []).filter((e) => !e.status || e.status === 'sent').map((e) => e.sentAt),
     ...videoFiles.map((f) => readJson<{ posted?: { telegram?: { postedAt?: string } } }>(join(social, f), {}).posted?.telegram?.postedAt),

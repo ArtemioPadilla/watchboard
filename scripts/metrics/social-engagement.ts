@@ -597,11 +597,11 @@ export function alertSentAt(e: { scanType?: string; decision?: string; reason?: 
   return /^light-scan posted directly/.test(e.reason ?? '') && e.timestamp ? e.timestamp : null;
 }
 
-export function loadAlertRecords(weeks: readonly string[], hourlyDir = HOURLY_DIR): { url: string; alertedAt: string }[] {
+export function loadAlertRecords(weeks: readonly string[], hourlyDir = HOURLY_DIR): { url: string; alertedAt: string; telegram: boolean }[] {
   const main = join(hourlyDir, 'triage-log.json');
   const logs = [readTriageLog(main), ...weeks.map((w) => readTriageLog(weeklyLogPath(main, w)))];
   const seen = new Set<string>();
-  const out: { url: string; alertedAt: string }[] = [];
+  const out: { url: string; alertedAt: string; telegram: boolean }[] = [];
   for (const log of logs) {
     for (const e of log.entries) {
       const at = alertSentAt(e);
@@ -609,7 +609,7 @@ export function loadAlertRecords(weeks: readonly string[], hourlyDir = HOURLY_DI
       const k = `${e.candidate.url}|${at}`;
       if (seen.has(k)) continue;
       seen.add(k);
-      out.push({ url: e.candidate.url, alertedAt: at });
+      out.push({ url: e.candidate.url, alertedAt: at, telegram: !/held from Telegram/.test(e.reason ?? '') });
     }
   }
   return out;
@@ -731,7 +731,7 @@ export async function collect(opts: { fetchFeed?: typeof fetchAuthorFeed; outPat
   sources.telegramMembers = telegramMembersSource(telegramMembers, audience?.sources?.telegram);
   const updates = loadTelegramUpdates();
   const telegramEvents: TelegramEvent[] = [
-    ...alerts.map((a) => ({ kind: 'alert', at: a.alertedAt })),
+    ...alerts.filter((a) => a.telegram).map((a) => ({ kind: 'alert', at: a.alertedAt })),
     ...updates.events,
     ...videos.telegram,
   ];

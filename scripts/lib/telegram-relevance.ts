@@ -29,12 +29,20 @@
 import { worthinessSignals } from './alert-worthiness.js';
 
 /**
- * An update at or above this goes out on its own message. Chosen by hand on
- * the 259 updates of 20-22 December 2026 (telegram-relevance.test.ts
- * keeps labelled ones): at 40, 24 people killed is posted on one outlet's word,
- * a drone hitting two tankers needs a second outlet, an appointment needs five.
+ * An update at or above this goes out on its own message.
+ *
+ * 40 from 22 to 25 December 2026; still 15 to 27 messages a day, and the owner
+ * asked for fewer, without a hard cap. 55 comes from replaying the 700 updates
+ * of 8-25 December (the figures are in the PR that raised it): what is lost
+ * between 40 and 54 is told by two or three outlets ("EU fines TikTok…",
+ * "Four drones intercepted over Riyadh…") and stays in the evening roundup.
+ * Nine independent outlets reach it whatever the headline says; two outlets
+ * need some fourteen deaths; one outlet needs MASS_DEATHS.
  */
-export const RELEVANCE_MIN = 40;
+export const RELEVANCE_MIN = 55;
+
+/** This many deaths in one event reach the bar on the first outlet's word: waiting for a second would be late. */
+export const MASS_DEATHS = 50;
 
 export const RELEVANCE = {
   /** Points per doubling of the independent outlets: 2 → 18, 4 → 36, 8 → 54. */
@@ -46,13 +54,46 @@ export const RELEVANCE = {
   deathsMax: 60,
   event: 20,
   figure: 10,
+  /** "for the first time", "completing the first double catch". */
+  first: 10,
   /** Statement, meeting or reaction with no completed event in the headline. */
   statement: -15,
   feature: -30,
   unverified: -15,
-  /** Per post of the same tracker within the window, at most two counted. */
-  repeat: -8,
+  /** Per post of the same tracker within the window, at most two counted. The same story is telegram-stories.ts's to stop. */
+  repeat: -4,
+  /** The headline places the fact in another month or year ("in October 2023"): not something that just happened. */
+  otherTime: -20,
 } as const;
+
+/** A count of deaths this large in a toll, a study or an estimate adds up months; it is a figure, not today's deaths. */
+export const CUMULATIVE_DEATHS = 1000;
+const CUMULATIVE = /\b(?:toll|confirmed|cumulative|total|estimates?|estimated|study|since)\b/i;
+/** Who holds a high office changed: news like a completed event, whatever verb tells it. */
+const HIGH_OFFICE = /\b(?:president|prime minister|chancellor|king|queen|pope)\b/i;
+/** Verdicts the event words miss ("votes 15 guilty, 4 not guilty"). */
+const VERDICT = /\b(?:found guilty|convicts?|votes? \d+ guilty|guilty verdict|acquit(?:s|ted))\b/i;
+const TAKES_OR_LEAVES = /\b(?:confirmed as|succeeds|appointed|named|sworn|swears in|elected|resigns|resigned|ousted|steps down|remov(?:es|ed|ing))\b/i;
+/** "Ukraine strikes Kerch rail bridge": strikes as what somebody did, which alert-worthiness leaves out because it is mostly a noun. */
+const STRIKES_VERB = /^(?:\p{Lu}[\p{L}'’-]+ ){1,3}(?:strikes|attacks|invades|bombards) (?!on\b|in\b|at\b|kill|hit|leav|forc|continu|injur|wound)|\bcarr(?:ies|ied) out (?:\w+ )?(?:air ?)?strikes?\b/u;
+/** Somebody said it, with nothing done in the headline ("Musk says…", "officials suspect…"). */
+const REPORTED_SPEECH = /\b(?:says|said|claims?|claimed|suspects?|laments?|vows?|believes?|rules? out)\b/i;
+const FIRST = /\bfirst[- ]ever\b|\bfor the first time\b|\bworld['’]s first\b|\b(?:complet|achiev|mark)(?:es?|ed|ing) (?:the|its|their|his|her) first\b/i;
+const MONTH_NAMES = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const IN_MONTH = new RegExp(String.raw`\bin (${MONTH_NAMES.join('|')})\b(?: ((?:19|20)\d\d))?`, 'i');
+const IN_YEAR = /\b(?:in|over) (?:the )?((?:19|20)\d\d)\b/i;
+
+/** "in October 2023", "in 2023", "in October" when that is neither this month nor the last one. */
+export function tellsAnotherTime(title: string, now: Date): boolean {
+  const month = title.match(IN_MONTH);
+  if (month) {
+    if (month[2] && Number(month[2]) !== now.getUTCFullYear()) return true;
+    const back = (now.getUTCMonth() - MONTH_NAMES.indexOf(month[1].toLowerCase()) + 12) % 12;
+    return back > 1;
+  }
+  const year = title.match(IN_YEAR);
+  return !!year && Number(year[1]) < now.getUTCFullYear();
+}
 
 const NUMBER_WORD: Readonly<Record<string, number>> = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
@@ -118,6 +159,8 @@ export interface RelevanceInput {
   unverified?: boolean;
   /** Public posts of the same tracker within the last hours. */
   recentPosts?: number;
+  /** For "in October 2023": when it is being judged; default today. */
+  now?: Date;
 }
 
 export interface Relevance {
@@ -134,19 +177,33 @@ export function relevanceOf(input: RelevanceInput): Relevance {
   const outlets = Math.max(1, input.outlets);
   if (outlets > 1) parts.push([`${outlets} outlets`, Math.min(R.outletsMax, Math.round(R.outletsPerDoubling * Math.log2(outlets)))]);
   const deaths = reportedDeaths(title);
+  const cumulative = deaths >= CUMULATIVE_DEATHS && CUMULATIVE.test(title);
+  const office = HIGH_OFFICE.test(title) && TAKES_OR_LEAVES.test(title);
   if (s.reactionLead.length) {
     parts.push([`reaction "${s.reactionLead[0]}"`, R.statement]);
+  } else if (cumulative) {
+    parts.push([`running total ${deaths}`, R.figure]);
   } else if (deaths > 0) {
     parts.push([`${deaths} dead`, Math.min(R.deathsMax, Math.round(R.deathsBase + R.deathsPerTenfold * Math.log10(deaths)))]);
   } else {
-    if (s.eventWords.length) parts.push([`"${s.eventWords[0]}"`, R.event]);
+    const event = s.eventWords.length > 0 || office || VERDICT.test(title) || STRIKES_VERB.test(title);
+    if (event) parts.push([s.eventWords.length ? `"${s.eventWords[0]}"` : office ? 'high office' : VERDICT.test(title) ? 'verdict' : 'strikes', R.event]);
     if (s.figures.length) parts.push([`figure ${s.figures[0]}`, R.figure]);
-    if (!s.eventWords.length && s.statementWords.length) parts.push([`statement "${s.statementWords[0]}"`, R.statement]);
+    if (!event && s.statementWords.length) parts.push([`statement "${s.statementWords[0]}"`, R.statement]);
+    else if (!event && !s.figures.length && REPORTED_SPEECH.test(title)) parts.push(['reported speech', R.statement]);
   }
+  if (FIRST.test(title)) parts.push(['a first', R.first]);
+  const past = tellsAnotherTime(title, input.now ?? new Date());
+  if (past) parts.push(['another time', R.otherTime]);
   if (s.feature) parts.push(['feature', R.feature]);
   if (input.unverified) parts.push(['unverified', R.unverified]);
   const repeats = Math.min(2, input.recentPosts ?? 0);
   if (repeats) parts.push([`${repeats} recent post(s) of the tracker`, R.repeat * repeats]);
-  const score = Math.max(0, Math.min(100, parts.reduce((n, [, p]) => n + p, 0)));
+  let score = Math.max(0, Math.min(100, parts.reduce((n, [, p]) => n + p, 0)));
+  const mass = deaths >= MASS_DEATHS && !cumulative && !past && !input.unverified && !s.feature && !s.reactionLead.length;
+  if (mass && score < RELEVANCE_MIN) {
+    parts.push(['mass deaths, first report', RELEVANCE_MIN - score]);
+    score = RELEVANCE_MIN;
+  }
   return { score, why: parts.map(([l, p]) => `${l} ${p > 0 ? '+' : ''}${p}`).join(', ') || 'nothing measurable' };
 }

@@ -21,8 +21,8 @@
  * Which updates get a post of their own is a relevance bar, not a daily number
  * (scripts/lib/telegram-relevance.ts); the rest go in the evening roundup.
  *
- * Replies: an update whose story the light scan already alerted in the same
- * channel is sent as a reply to that alert. The alert ids come from
+ * One message per story: later news is written into it, and the alert of a
+ * story becomes its confirmed update (scripts/lib/telegram-stories.ts). The alert ids come from
  * public/_hourly/state.json `alerted`, which this script only READS — the
  * light scan is that file's one writer (tests/ci/scan-pipeline.test.ts).
  *
@@ -44,12 +44,16 @@ import {
 } from './lib/telegram-updates.js';
 import { servedSpanishFile } from './lib/spanish-channels.js';
 import { outletCounter } from './lib/telegram-coverage-node.js';
+import { buildPushNotices } from './lib/push-notices.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SENT_LOGS: Record<ChannelLang, string> = {
   en: join(ROOT, 'public', '_hourly', 'telegram-sent.json'),
   es: join(ROOT, 'public', '_hourly', 'telegram-sent-es.json'),
 };
+
+/** What the browser alerts announce (scripts/lib/push-notices.ts). */
+const PUSH_NOTICES = join(ROOT, 'public', '_hourly', 'push-notices.json');
 
 /** The light scan's state; read here, never written (one writer per file). */
 const LIGHT_SCAN_STATE = join(ROOT, 'public', '_hourly', 'state.json');
@@ -150,5 +154,12 @@ for (const lang of ['en', 'es'] as const) {
     alert(`⚠️ telegram-channel.ts (${lang}) crashed (${String(err)}). Posts sent before the crash are recorded; check the channel.`);
     code = 1;
   }
+}
+// The browser alerts of "Urgent news" say what the English channel said: the
+// Worker's cron reads this file from state/telegram.
+try {
+  writeFileSync(PUSH_NOTICES, JSON.stringify(buildPushNotices(loadSentLog('en')(), new Date()), null, 1) + '\n', 'utf8');
+} catch (err) {
+  console.log(`::warning::push-notices.json was not written: ${String(err)}`);
 }
 process.exit(code);

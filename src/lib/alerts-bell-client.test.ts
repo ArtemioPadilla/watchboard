@@ -37,6 +37,14 @@ describe('the bell of every page', () => {
     expect(p.links[0].hidden).toBe(true);
   });
 
+  it('shows on an iPhone, where alerts need the Home Screen first', () => {
+    const p = page(false);
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) Safari/604.1', maxTouchPoints: 5 });
+    installAlertsBell(p.doc, p.win, mount);
+    expect(p.bell.hidden).toBe(false);
+    expect(p.attrs.get('aria-label')).toBe('Turn on alerts');
+  });
+
   it('shows itself with its name and fetches nothing until somebody comes near', () => {
     const p = page();
     installAlertsBell(p.doc, p.win, mount);
