@@ -11,7 +11,9 @@
  */
 import { geoArea, geoBounds, geoCentroid, geoContains, geoDistance, geoInterpolate } from 'd3-geo';
 import type { Feature, FeatureCollection } from 'geojson';
+import { countriesNamed } from '../../../src/lib/event-places.js';
 import { normalizeName, type Gazetteer, type GazetteerEntry } from '../../../src/lib/gazetteer.js';
+import { makeProjection } from './camera.js';
 import type { Cam, Place } from './types.js';
 
 export interface PlaceHit {
@@ -21,7 +23,14 @@ export interface PlaceHit {
   lat: number;
   kind: GazetteerEntry['kind'];
   own: boolean;
+  /** The story names no place and its topic has no home: no pin, no tint, the whole globe. */
+  nowhere?: boolean;
 }
+
+/** An outlet named after a city is not a place ("told The New York Times"). */
+const withoutOutlets = (text: string) => text.replace(/\b(?:New York (?:Times|Post)|Washington Post|Jerusalem Post|Times of (?:Israel|India|London)|Los Angeles Times|Moscow Times|Kyiv (?:Post|Independent)|South China Morning Post|Boston Globe|Chicago Tribune)\b/gi, ' ');
+
+const RAD = 180 / Math.PI;
 
 const KIND_RANK: Record<GazetteerEntry['kind'], number> = { point: 3, center: 2, country: 1 };
 
@@ -34,7 +43,7 @@ const display = (name: string) => (/[A-Z]/.test(name) ? name : name.replace(/\b\
  * centroid), then longer names. Ids are stable for one call (p1, p2, …).
  */
 export function placesIn(text: string, slug: string, gz: Gazetteer, max = 12): PlaceHit[] {
-  const hay = ` ${normalizeName(text)} `;
+  const hay = ` ${normalizeName(withoutOutlets(text))} `;
   const hits = new Map<string, { e: GazetteerEntry; own: boolean; len: number }>();
   for (const e of gz.entries) {
     const names = [e.normalized, ...e.aliases.map(normalizeName)];
@@ -81,20 +90,40 @@ export function countryAt(lon: number, lat: number, ...layers: (FeatureCollectio
     if (!fc) continue;
     for (const f of fc.features) if (f.geometry && geoContains(f, [lon, lat])) return nameOf(f) || null;
   }
-  // Coastal points (a port, an island) can fall just outside a simplified coastline.
+  // Coastal points (a port, an island) can fall just outside a simplified coastline: the nearest coast has them
+  // (by the nearest centre, Istanbul was in Bulgaria).
   let best: { name: string; d: number } | null = null;
   for (const fc of layers) {
     if (!fc) continue;
     for (const f of fc.features) {
       if (!f.geometry) continue;
-      const d = geoDistance([lon, lat], geoCentroid(f)) * (180 / Math.PI);
       const [[w, s], [e, n]] = geoBounds(f);
-      const inBox = lon >= w - 0.5 && lon <= e + 0.5 && lat >= s - 0.5 && lat <= n + 0.5;
-      if (inBox && (!best || d < best.d)) best = { name: nameOf(f), d };
+      if (w <= e && (lon < w - COAST_DEG || lon > e + COAST_DEG || lat < s - COAST_DEG || lat > n + COAST_DEG)) continue;
+      const d = edgeDistance(f, lon, lat);
+      if (d <= COAST_DEG && (!best || d < best.d)) best = { name: nameOf(f), d };
     }
     if (best) break;
   }
   return best?.name || null;
+}
+
+/** How far off a simplified coast a point may lie, in degrees. */
+const COAST_DEG = 1;
+
+/** Degrees from a point to the nearest border of a shape, on a local flat map. */
+function edgeDistance(f: Feature, lon: number, lat: number): number {
+  const g = f.geometry;
+  const rings = g.type === 'Polygon' ? g.coordinates : g.type === 'MultiPolygon' ? g.coordinates.flat() : [];
+  const kx = Math.cos(lat / RAD);
+  let best = Infinity;
+  for (const r of rings) for (let i = 1; i < r.length; i++) {
+    const [ax, ay] = [(r[i - 1][0] - lon) * kx, r[i - 1][1] - lat];
+    const [dx, dy] = [(r[i][0] - lon) * kx - ax, r[i][1] - lat - ay];
+    const len = dx * dx + dy * dy;
+    const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return best;
 }
 
 export function featureByName(name: string, ...layers: (FeatureCollection | null | undefined)[]): Feature | null {
@@ -124,14 +153,31 @@ const WORLD_ALIASES: Record<string, string> = {
   'Palestinian Territories': 'Palestine',
 };
 
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+/** A country's English name from its code, also for those COUNTRY_NAMES lacks. */
+const LABELS: Record<string, string> = { TR: 'Turkey', MM: 'Myanmar', CD: 'Democratic Republic of the Congo', CG: 'Republic of the Congo', CI: 'Ivory Coast', BA: 'Bosnia and Herzegovina', PS: 'Palestinian Territories', SB: 'Solomon Is.', TT: 'Trinidad and Tobago', FK: 'Falkland Is.' };
+export const countryLabel = (code: string) => LABELS[code] ?? (/^[A-Z]{2}$/.test(code) ? regionNames.of(code) : undefined) ?? code;
+
 /** The map's own name for a country name (exact, or through the alias table), or null. */
 export function worldName(name: string, world: FeatureCollection): string | null {
   for (const n of [name, WORLD_ALIASES[name]]) if (n && featureByName(n, world)) return n;
   return null;
 }
 
-/** "in Iraq", "into southern Lebanon": the text says it happened in that country, not that the country acted. */
-const LOCATIVE = '(?:in|into|inside|across|near)(?: (?:the|north|south|east|west|northern|southern|eastern|western|central))*';
+/** Countries a text names, at their centre: the gazetteer lists fewer than half of those on the map. */
+export function countriesIn(text: string, world: FeatureCollection): PlaceHit[] {
+  return [...countriesNamed(text)].flatMap((code) => {
+    const name = worldName(countryLabel(code), world);
+    const f = name ? featureByName(name, world) : null;
+    if (!name || !f) return [];
+    const [lon, lat] = geoCentroid(f);
+    return [{ id: '', name, lon, lat, kind: 'country' as const, own: false }];
+  });
+}
+
+/** "in Iraq", "into southern Lebanon": the text says it happened in that country, not that the country acted; so does "eastern Burkina Faso". */
+const SIDE = '(?:north|south|east|west|northern|southern|eastern|western|central|(?:north|south)(?:east|west)(?:ern)?)';
+const LOCATIVE = `(?:(?:in|into|inside|across|near)(?: (?:the|${SIDE}))*|${SIDE})`;
 
 /**
  * Where an event happened, by whole words only ("Israeli shells" does not name
@@ -144,11 +190,11 @@ const LOCATIVE = '(?:in|into|inside|across|near)(?: (?:the|north|south|east|west
 export function whereItHappened(title: string, detail: string, places: PlaceHit[], world: FeatureCollection): PlaceHit | undefined {
   const isCountry = (p: PlaceHit) => p.kind === 'country' || worldName(p.name, world) !== null;
   const firstIn = (text: string, pool: PlaceHit[]): PlaceHit | undefined => {
-    const hay = ` ${normalizeName(text)} `;
+    const hay = ` ${normalizeName(withoutOutlets(text))} `;
     return pool
       .map((p) => {
         const name = normalizeName(p.name);
-        const at = isCountry(p) ? hay.search(new RegExp(` ${LOCATIVE} ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} `)) : hay.indexOf(` ${name} `);
+        const at = isCountry(p) ? hay.search(new RegExp(` ${LOCATIVE} ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (?!state )`)) : hay.indexOf(` ${name} `);
         return { p, at: name ? at : -1 };
       })
       .filter((x) => x.at >= 0)
@@ -158,9 +204,11 @@ export function whereItHappened(title: string, detail: string, places: PlaceHit[
   const countries = places.filter(isCountry);
   const own = cities.filter((p) => p.own);
   const opening = detail.slice(0, 300);
+  // Further on a country is background: "prices rose since the war in Iran" put euro-zone inflation there.
+  const firstSentence = opening.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
   const hit =
     firstIn(title, own) ?? firstIn(title, cities) ?? firstIn(opening, own) ?? firstIn(opening, cities) ??
-    firstIn(title, countries) ?? firstIn(detail, own) ?? firstIn(opening, countries);
+    firstIn(title, countries) ?? firstIn(detail, own) ?? firstIn(firstSentence, countries);
   return hit && isCountry(hit) ? { ...hit, kind: 'country' } : hit;
 }
 
@@ -169,7 +217,6 @@ export const FRAME_HALF_PX = 300;
 export const MIN_SCALE = 480;
 export const MAX_SCALE = 24000;
 
-const RAD = 180 / Math.PI;
 
 /**
  * Centre and zoom that fit `points` within FRAME_HALF_PX of the centre of an
@@ -250,6 +297,34 @@ export function offsetCam(cam: Cam, dxPx: number, dyPx: number): Cam {
   const dLat = (dyPx / cam.scale) * RAD;
   const dLon = (dxPx / cam.scale) * RAD / Math.max(0.2, Math.cos((cam.lat * Math.PI) / 180));
   return { lon: round(cam.lon - dLon, 3), lat: round(Math.max(-80, Math.min(80, cam.lat + dLat)), 3), scale: cam.scale };
+}
+
+/**
+ * The camera moved (and, only if its points span more than the band, pulled
+ * back) so that every point is drawn between `top` and `bottom`, the part of
+ * the frame no text covers; `cy` is where the centre is drawn. On 2026-12-25
+ * the whole of Palestine was centred and Khan Younis, the place of the
+ * strike, lay under the captions, so its pin was never seen.
+ */
+export function keepClear(cam: Cam, points: [number, number][], cy: number, top: number, bottom: number): Cam {
+  const spread = (c: Cam) => {
+    const ys = points.map((pt) => makeProjection(c, 540, cy)(pt)?.[1]).filter((y): y is number => y !== undefined);
+    return ys.length ? { min: Math.min(...ys), max: Math.max(...ys) } : null;
+  };
+  let out = cam;
+  // The globe is round: a shift of the centre moves a far point a little less, so it takes a few passes.
+  for (let i = 0; i < 6; i++) {
+    const y = spread(out);
+    if (!y) return cam;
+    if (y.max - y.min > bottom - top) {
+      out = { ...out, scale: Math.max(MIN_SCALE, Math.floor((out.scale * (bottom - top)) / (y.max - y.min) * 0.99)) };
+      continue;
+    }
+    const by = y.max > bottom ? bottom - y.max : y.min < top ? top - y.min : 0;
+    if (Math.abs(by) < 1) break;
+    out = offsetCam(out, 0, by);
+  }
+  return out;
 }
 
 export const toPlace = (h: Pick<PlaceHit, 'name' | 'lon' | 'lat'>): Place => ({ name: h.name, lon: h.lon, lat: h.lat });

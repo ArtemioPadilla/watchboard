@@ -227,6 +227,51 @@ export function trackerGazetteer(
   return { ...gz, entries: [...own, ...shared.filter((e) => !ownNames.has(e.normalized) && (!world || meansThisPlace(world, e, tracker)))] };
 }
 
+/** Codes of the countries a text names, in whatever role ("Iraq's Basra", "BTS in Singapore"). */
+export function countriesNamed(text: string): Set<string> {
+  const words = normalizeName(text).split(/[^\p{L}\p{N}'-]+/u).map((w) => w.replace(/'s?$/, '')).filter(Boolean);
+  const out = new Set<string>();
+  // "us" is a word before it is a country.
+  for (let i = 0; i < words.length; i++) for (const n of [4, 3, 2, 1]) {
+    const name = words.slice(i, i + n).join(' ');
+    const code = name.length >= 3 ? countryCode(name) : undefined;
+    if (code) { out.add(code); break; }
+  }
+  return out;
+}
+
+/**
+ * The whole gazetteer as one tracker may read it: its own places, every
+ * country, and other trackers' places only when the name means that place, or
+ * `text` names the country it is in. The videos use it (video/src/formats):
+ * on 2026-12-25 a bombing in Bara, Pakistan, was shown on Sudan because only
+ * sudan-conflict maps a Bara.
+ */
+export function gazetteerFor(gz: Gazetteer, world: PlaceWorld): (tracker: { slug: string } & Home, text?: string) => Gazetteer {
+  const shared = sharedPlaces(gz);
+  const byTracker = new Map<string, { own: GazetteerEntry[]; meant: GazetteerEntry[]; doubtful: GazetteerEntry[] }>();
+  const at = new Map<GazetteerEntry, Set<string>>();
+  const holds = (e: GazetteerEntry, named: Set<string>) => {
+    if (!at.has(e)) at.set(e, countriesAt(world.countries, e.lat, e.lon));
+    return [...at.get(e)!].some((c) => named.has(c));
+  };
+  return (tracker, text) => {
+    let known = byTracker.get(tracker.slug);
+    if (!known) {
+      const own = gz.entries.filter((e) => e.kind === 'country' || e.trackers.includes(tracker.slug));
+      const ownNames = new Set(own.map((e) => e.normalized));
+      const meant = shared.filter((e) => !ownNames.has(e.normalized) && meansThisPlace(world, e, tracker));
+      const taken = new Set([...ownNames, ...meant.map((e) => e.normalized)]);
+      // A sea has one name wherever each tracker put its mark; the first will do.
+      for (const e of gz.entries) if (/ (?:sea|ocean|strait)$/.test(e.normalized) && !taken.has(e.normalized)) { meant.push(e); taken.add(e.normalized); }
+      byTracker.set(tracker.slug, (known = { own, meant, doubtful: gz.entries.filter((e) => e.kind !== 'country' && !taken.has(e.normalized) && !isCountryName(e.normalized) && !isGenericName(e.normalized)) }));
+    }
+    const named = text ? countriesNamed(text) : new Set<string>();
+    const hay = text ? normalizeName(text) : '';
+    return { ...gz, entries: [...known.own, ...known.meant, ...(named.size ? known.doubtful.filter((e) => hay.includes(e.normalized) && holds(e, named)) : [])] };
+  };
+}
+
 interface Match { entry: GazetteerEntry; start: number; end: number }
 
 function wordMatches(hay: string, needle: string): { start: number; end: number }[] {

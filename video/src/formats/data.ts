@@ -13,7 +13,9 @@ import { computeActivity, countKpiDeltas } from '../../../src/lib/activity-index
 import { thumbnailProblem } from '../../../src/lib/media-utils.js';
 import { classifySource } from '../../../src/lib/source-tiers.js';
 import { resolveEventDate } from '../../../src/lib/timeline-utils.js';
-import type { GazetteerTrackerInput } from '../../../src/lib/gazetteer.js';
+import { gazetteerFor, type PlaceWorld } from '../../../src/lib/event-places.js';
+import type { Gazetteer, GazetteerTrackerInput } from '../../../src/lib/gazetteer.js';
+import { withReviewed, type KnownPlaces, type KnownSpot } from '../../../src/lib/known-places.js';
 
 export const ROOT = resolve(import.meta.dirname ?? '.', '../../..');
 export const TRACKERS_DIR = join(ROOT, 'trackers');
@@ -344,6 +346,27 @@ export function gazetteerInputs(trackersDir = TRACKERS_DIR): GazetteerTrackerInp
     });
   }
   return out;
+}
+
+/** GeoNames, the hand-checked places and the country shapes: which towns share a name (src/lib/event-places.ts). */
+export function placeWorld(root = join(TRACKERS_DIR, '..')): PlaceWorld {
+  const need = <T,>(p: string): T => {
+    const v = readJson<T>(join(root, p));
+    if (!v) throw new Error(`${p} is missing: places cannot be told from their namesakes`);
+    return v;
+  };
+  return {
+    known: withReviewed(need<KnownPlaces>('src/data/known-places.json'), need<{ places: Record<string, KnownSpot[]> }>('src/data/reviewed-places.json')),
+    countries: need<PlaceWorld['countries']>('public/geo/countries-110m.json'),
+  };
+}
+
+export type GazetteerOf = (t: Pick<TrackerInfo, 'slug' | 'country' | 'bounds'>, text?: string) => Gazetteer;
+
+/** What one tracker may read as a place: another tracker's map point only when its name means that place. */
+export function gazetteerReader(gz: Gazetteer, places: PlaceWorld): GazetteerOf {
+  const read = gazetteerFor(gz, places);
+  return (t, text) => read({ slug: t.slug, ...(t.country ? { country: t.country } : {}), ...(t.bounds ? { map: { bounds: t.bounds } } : {}) }, text);
 }
 
 /** The tracker's own map-category colours (tracker.json map.categories). */

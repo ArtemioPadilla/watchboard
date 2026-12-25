@@ -25,7 +25,8 @@ import type { KpiRecord, SourceRef } from './data.js';
 import type { BriefContext, DeepContext, StoryContext } from './context.js';
 import { MONTHS, dataDate, dataDay, shortDate } from './dates.js';
 import { saidTimes, spreadWords } from './timing.js';
-import { countryAt, featureByName, fitCam, fitFeature, offsetCam, storyCam, toPlace, whereItHappened, worldName, type PlaceHit } from './places.js';
+import { BRIEF_CAPTION, BRIEF_MAP_CY, headlineBottom } from './beats.js';
+import { countryAt, featureByName, fitCam, fitFeature, keepClear, offsetCam, POINT_CONTEXT_DEG, storyCam, toPlace, whereItHappened, worldName, type PlaceHit } from './places.js';
 import { strikeStated, type Side } from './strike.js';
 import {
   AI_LABEL,
@@ -204,12 +205,14 @@ export function briefStory(s: StoryContext, e: BriefEntry | null, world: Feature
   const fb = fallbackText(s);
   // A value too long for its line ("~18% (front largely frozen since…)") is left out rather than run off the frame.
   const kpi = e?.kpiId ? s.kpis.find((k) => k.id === e.kpiId && k.value.length <= BRIEF_LIMITS.kpiValue) : undefined;
-  const link = e?.link ? s.places.find((x) => x.id === e.link!.placeId) : undefined;
+  const link = e?.link && !s.place.nowhere ? s.places.find((x) => x.id === e.link!.placeId) : undefined;
   const place = toPlace(s.place);
   const arcs = link ? briefArcs(s, link, e!.link!.kind, world) : [];
   const pts: [number, number][] = arcs.length ? arcs.flatMap((a) => [a.from, a.to]).map((x) => [x.lon, x.lat]) : [[place.lon, place.lat]];
   const feature = s.focus ? featureByName(s.focus, world) : null;
-  const cam = offsetCam(arcs.length ? fitCam(pts, 1.5) : storyCam(s.place, feature), 0, 70);
+  const framed = offsetCam(arcs.length ? fitCam(pts, 1.5) : storyCam(s.place, feature), 0, 70);
+  // Room for one more line of headline (the Spanish one is longer), and for the pin's fade above the captions.
+  const cam = s.place.nowhere ? fitCam([[place.lon, place.lat]], Math.min(70, Math.max(POINT_CONTEXT_DEG, s.regionDeg ?? 70))) : keepClear(framed, pts, BRIEF_MAP_CY, headlineBottom(e?.headline ?? fb.headline) + 120, BRIEF_CAPTION.top - 70);
   // Whole titles only: a cut could drop who says so ("…, Houthis say") and leave a claim standing as fact.
   const row = (x: { date: string; title: string; sources: SourceRef[] }) => ({ date: x.date, text: dropOutletAttribution(x.title, x.sources), source: bestSource(x.sources) });
   const fits = (x: { text: string }) => x.text.length <= BRIEF_LIMITS.elsewhere;
@@ -225,6 +228,7 @@ export function briefStory(s: StoryContext, e: BriefEntry | null, world: Feature
     ...(e?.context ? { context: e.context } : {}),
     say: e?.say ?? fb.say,
     place,
+    ...(s.place.nowhere ? { nowhere: true } : {}),
     focus: s.focus ? [s.focus] : [],
     cam,
     arcs,
