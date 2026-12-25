@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T22:49:16.744Z",
+  "updatedAt": "2026-12-25T23:49:41.064Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -26,16 +26,10 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 2 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 8.6 h ago)"
+      "detail": "heavy-queue: 2 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 9.6 h ago)"
     }
   },
   "resolved": [
-    {
-      "key": "wf:telegram-notify.yml",
-      "since": "2026-12-23T21:49:27.677Z",
-      "at": "2026-12-23T22:49:39.482Z",
-      "detail": "Telegram updates (telegram-notify.yml) failing: 1 failed run in a row at \"Fail job if a post failed\": A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted "
-    },
     {
       "key": "wf:update-data.yml",
       "since": "2026-12-24T03:49:15.085Z",
