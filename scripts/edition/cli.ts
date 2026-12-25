@@ -177,7 +177,7 @@ function finish(date: string): number {
   const spanish = out.stories.filter((s) => s.title.es && s.text.es).length;
   const md = [
     `### Texts`, '', raw ? `${accepted} lines accepted, ${refused.length} refused.` : 'The session wrote no file: the edition goes out with the events\' own text.',
-    `In Spanish: ${spanish} of ${out.stories.length}. Why it matters: ${out.stories.filter((s) => s.why).length}. Dates ahead: ${out.next.length}.`, '',
+    `In Spanish: ${spanish} of ${out.stories.length}. In French: ${out.stories.filter((s) => s.title.fr).length}. In Portuguese: ${out.stories.filter((s) => s.title.pt).length}. Why it matters: ${out.stories.filter((s) => s.why).length}. Dates ahead: ${out.next.length}.`, '',
     ...refused.map((r) => `- ${r.where}: ${r.reason}`), '',
     ...finishStorylines(context?.storylines ?? [], raw, date),
   ].join('\n');

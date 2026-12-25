@@ -25,7 +25,7 @@ export interface EditionDeps {
   storyline?: (tracker: string, id: string) => StoryView['storyline'];
 }
 
-export interface Piece { text: string; lang?: 'en' }
+export interface Piece { text: string; lang?: 'en'; /** What the French and Portuguese home pages say instead (home-edition.ts). */ local?: { fr?: string; pt?: string } }
 
 export interface StoryView {
   n: number;
@@ -105,8 +105,10 @@ export function readingMinutes(texts: readonly string[]): number {
   return Math.max(1, Math.round(texts.join(' ').split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE));
 }
 
-function piece(b: { en: string; es?: string }, locale: EditionLocale): Piece {
-  if (locale === 'en') return { text: b.en };
+const localOf = ({ fr, pt }: { fr?: string; pt?: string }): Pick<Piece, 'local'> => (fr || pt ? { local: { ...(fr ? { fr } : {}), ...(pt ? { pt } : {}) } } : {});
+
+function piece(b: { en: string; es?: string; fr?: string; pt?: string }, locale: EditionLocale): Piece {
+  if (locale === 'en') return { text: b.en, ...localOf(b) };
   return b.es ? { text: b.es } : { text: b.en, lang: 'en' };
 }
 
@@ -138,7 +140,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
     return {
       n: i + 1,
       href: page ?? dashboard(s.tracker),
-      title: { text: own === 'es' ? s.title.es! : s.title.en, ...lang },
+      title: { text: own === 'es' ? s.title.es! : s.title.en, ...lang, ...(es ? {} : localOf(s.title)) },
       text: { text: own === 'es' ? s.text.es! : s.text.en, ...lang },
       ...(s.why ? { why: piece(s.why, locale) } : {}),
       tracker: { slug: s.tracker, name: info?.name ?? s.tracker, ...(info?.icon ? { icon: info.icon } : {}), href: dashboard(s.tracker) },

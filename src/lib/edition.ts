@@ -41,6 +41,8 @@ export const NEXT_MAX = 3;
 
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const Bilingual = z.object({ en: z.string().min(1), es: z.string().min(1).optional() });
+/** What the French and Portuguese home pages show of a story: its title and why it matters. The rest exists in English and Spanish. */
+const HomeText = Bilingual.extend({ fr: z.string().min(1).optional(), pt: z.string().min(1).optional() });
 
 export const EditionStorySchema = z.object({
   tracker: z.string(),
@@ -53,10 +55,10 @@ export const EditionStorySchema = z.object({
   kind: z.string(),
   conflict: z.boolean(),
   near: z.enum(['mexico', 'latam']).optional(),
-  title: Bilingual,
+  title: HomeText,
   text: Bilingual,
   /** One sentence on why it matters; absent when the session failed or the judge refused it. */
-  why: Bilingual.optional(),
+  why: HomeText.optional(),
   sources: z.array(z.object({ name: z.string(), url: z.string().url(), tier: z.number().int().min(1).max(4) })).min(1),
   outlets: z.number().int().min(1),
 });
