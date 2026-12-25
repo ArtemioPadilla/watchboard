@@ -17,7 +17,9 @@ export function useWindowPlayback(
   useEffect(() => {
     if (!playing) return;
     const step = binDaysFor(daysBetween(rangeRef.current.min, rangeRef.current.max) + 1);
-    const id = setInterval(() => setWindow(prev => stepWindow(prev, rangeRef.current, step)), 1000 / Math.max(0.25, speed));
+    // Whether it builds up or slides is settled by the window it starts with.
+    let grows: boolean | undefined;
+    const id = setInterval(() => setWindow(prev => stepWindow(prev, rangeRef.current, step, grows ??= prev.start <= rangeRef.current.min)), 1000 / Math.max(0.25, speed));
     return () => clearInterval(id);
   }, [playing, speed, range.min, range.max, setWindow]);
 }

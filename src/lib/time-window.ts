@@ -456,19 +456,20 @@ export const WINDOW_SPEEDS: readonly { label: string; value: number }[] = [
  * The window one playback step later: it moves `stepDays` forward and, once
  * its end has reached the range's last day, starts over (a loop, as in
  * kepler.gl). A window that starts on the range's first day ("all") grows
- * from that day instead of sliding, so a replay of everything builds up.
+ * from that day instead of sliding, so a replay of everything builds up;
+ * `grows` says so once playback runs, because a week that loops starts on
+ * that day too and must go on sliding.
  */
-export function stepWindow(win: TimeWindow, range: DateRange, stepDays: number): TimeWindow {
+export function stepWindow(win: TimeWindow, range: DateRange, stepDays: number, grows = win.start <= range.min): TimeWindow {
   const step = Math.max(1, Math.round(stepDays));
-  const cumulative = win.start <= range.min;
   if (win.end >= range.max) {
     // Start over: the first frame of the loop.
-    if (cumulative) return { start: range.min, end: minDay(range.max, addDays(range.min, step - 1)) };
+    if (grows) return { start: range.min, end: minDay(range.max, addDays(range.min, step - 1)) };
     const len = daysBetween(win.start, win.end);
     return clampWindow({ start: range.min, end: addDays(range.min, len) }, range);
   }
   const end = minDay(range.max, addDays(win.end, step));
-  if (cumulative) return { start: range.min, end };
+  if (grows) return { start: range.min, end };
   const moved = daysBetween(win.end, end);
   return clampWindow({ start: addDays(win.start, moved), end }, range);
 }
