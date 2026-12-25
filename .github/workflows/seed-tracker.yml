@@ -281,7 +281,7 @@ jobs:
           # the snapshot checked.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.tracker_slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the agent's writes
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}

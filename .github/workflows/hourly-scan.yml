@@ -337,7 +337,7 @@ jobs:
           # another tool or directory.
           claude_args: >-
             --allowedTools "Read,Edit(//tmp/hourly-action-plan.json)" --add-dir /tmp
-            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           show_full_output: false
           prompt: |
             You are the news triage agent for Watchboard. Read four files, then write ONE output file. Do all four reads in your first turn, in parallel, then write the output.
@@ -882,7 +882,7 @@ jobs:
           # snapshot above validated.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json),Glob,Grep,WebFetch"
-            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["eventIds","sections"]}'
           prompt: |
             You are updating the Watchboard tracker "${{ matrix.entry.tracker }}" from one breaking-news item.

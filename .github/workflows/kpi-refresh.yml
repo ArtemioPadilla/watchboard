@@ -208,7 +208,7 @@ jobs:
           github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}"
           prompt: 'Reply with exactly: ok'
 
       - name: Quota headroom
@@ -338,7 +338,7 @@ jobs:
           # file, the kpis.json of the slug the snapshot validated.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/kpis.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"kpis":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"outcome":{"type":"string","enum":["changed","verified","not_found"]},"sources":{"type":"array","items":{"type":"string"}},"note":{"type":"string"}},"required":["id","outcome","sources"]}},"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0}},"required":["kpis"]}'
           prompt: |
             You re-verify the KPI figures of one Watchboard tracker: ${{ matrix.slug }}.

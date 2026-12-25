@@ -326,7 +326,7 @@ jobs:
           # already exist" and the snapshot checked.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the init agent's writes
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}
@@ -660,7 +660,7 @@ jobs:
           # init job): JSON files of this tracker and nowhere else on the runner.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the seed agent's writes
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}

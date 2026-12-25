@@ -189,7 +189,7 @@ jobs:
           # README.md and the JSON files of each new tracker.
           claude_args: >-
             --allowedTools "Read,${{ steps.confine.outputs.edit_rules }},Glob,Grep,WebSearch,WebFetch"
-            --max-turns 200 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 200 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the agent's writes
         if: ${{ !cancelled() && steps.confine.outcome == 'success' }}

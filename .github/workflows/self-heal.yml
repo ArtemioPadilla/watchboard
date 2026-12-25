@@ -174,7 +174,7 @@ jobs:
           github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}"
+          claude_args: "--max-turns 3 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}"
           prompt: 'Reply with exactly: ok (no sub-agents, no background tasks)'
 
       - name: Quota headroom
@@ -229,7 +229,7 @@ jobs:
           # the Write and Edit tools; the CLI itself refuses .git/.
           claude_args: >-
             --allowedTools "Read,Edit(/**),Glob,Grep"
-            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the repair agent of the Watchboard self-heal watchdog. A GitHub
             Actions workflow on main failed the same way several runs in a row. Find
