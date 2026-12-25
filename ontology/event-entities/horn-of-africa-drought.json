@@ -3,8 +3,8 @@
   "tracker": "horn-of-africa-drought",
   "catalog": "2026-12-14T05:05:54.319Z",
   "events": {
-    "baidoa-camps-crowded-aug-2026": {"entities":[],"place":{"name":"Baidoa","lat":3.12,"lon":43.65,"kind":"point"}},
-    "baidoa-fighting-un-urges-halt-oct-2026": {"entities":["Q1065"],"agent":"Q1065","place":{"name":"Baidoa","lat":3.12,"lon":43.65,"kind":"point"}},
+    "baidoa-camps-crowded-aug-2026": {"entities":["Q506578"],"place":{"name":"Baidoa","lat":3.12,"lon":43.65,"kind":"point","id":"Q506578"}},
+    "baidoa-fighting-un-urges-halt-oct-2026": {"entities":["Q1065","Q506578"],"agent":"Q1065","place":{"name":"Baidoa","lat":3.12,"lon":43.65,"kind":"point","id":"Q506578"}},
     "el-nino-signals-may-2026": {"entities":["Q15"]},
     "fews-bay-bakool-famine-risk-apr-2026": {"entities":[],"place":{"name":"Bakool agropastoral","lat":4.12,"lon":43.89,"kind":"point"}},
     "fews-el-nino-report-oct-2026": {"entities":["Q1045","Q115","Q114"],"place":{"name":"Somalia","lat":5.2,"lon":46.2,"kind":"country","id":"Q1045"}},
@@ -12,7 +12,7 @@
     "fews-net-alert-dec-23-2025": {"entities":["Q1045","Q115","Q114"]},
     "fews-net-elnino-flood-famine-risk-oct-2026": {"entities":["Q1045","Q668","Q114","Q115"],"place":{"name":"Somalia","lat":5.2,"lon":46.2,"kind":"country","id":"Q1045"}},
     "fews-somalia-outlook-flood-risk-jun-2026": {"entities":[]},
-    "ipc-baidoa-26k-phase5-nov-2026": {"entities":["Q1045"],"place":{"name":"Baidoa","lat":3.12,"lon":43.65,"kind":"point"}},
+    "ipc-baidoa-26k-phase5-nov-2026": {"entities":["Q506578","Q1045"],"place":{"name":"Baidoa","lat":3.12,"lon":43.65,"kind":"point","id":"Q506578"}},
     "jrc-assessment-feb-10-2026": {"entities":["Q114","Q115","Q1045"],"place":{"name":"Ethiopia","lat":9.1,"lon":40.5,"kind":"country","id":"Q115"}},
     "jrc-drought-persists-since-sep-2025": {"entities":["Q458","Q1045","Q115","Q114"],"place":{"name":"Ethiopia","lat":9.1,"lon":40.5,"kind":"country","id":"Q115"}},
     "kenya-driest-short-rains-since-1981": {"entities":["Q114"],"agent":"Q114","place":{"name":"Kenya","lat":-2.3,"lon":40.9,"kind":"point","id":"Q114"}},
@@ -21,11 +21,11 @@
     "kenya-ndma-alarm-dec-2025": {"entities":["Q114"],"agent":"Q114","place":{"name":"Kenya","lat":-2.3,"lon":40.9,"kind":"point","id":"Q114"}},
     "ocha-sitrep-5-apr-6-2026": {"entities":["Q1065854"],"agent":"Q1065854"},
     "oxfam-26m-hunger-mar-2026": {"entities":["Q1045"],"place":{"name":"Somalia","lat":5.2,"lon":46.2,"kind":"country","id":"Q1045"}},
-    "somalia-500k-displaced-apr-2026": {"entities":["Q1045"],"place":{"name":"Somalia","lat":5.2,"lon":46.2,"kind":"country","id":"Q1045"}},
+    "somalia-500k-displaced-apr-2026": {"entities":["Q1045","Q506578"],"place":{"name":"Somalia","lat":5.2,"lon":46.2,"kind":"country","id":"Q1045"}},
     "somalia-hnrp-10-9pct-funded-mar-2026": {"entities":["Q1045","Q1065854"],"agent":"Q1045","place":{"name":"Somalia","lat":5.2,"lon":46.2,"kind":"country","id":"Q1045"}},
     "somalia-hnrp-2026-launched": {"entities":["Q1045","Q30","Q1065854"],"agent":"Q1045","place":{"name":"Somalia","lat":5.2,"lon":46.2,"kind":"country","id":"Q1045"}},
     "somalia-ipc-feb-2026-6-5m": {"entities":["Q1045"],"agent":"Q1045","place":{"name":"Somalia","lat":5.2,"lon":46.2,"kind":"country","id":"Q1045"}},
     "wajir-rains-end-early-jul-2026": {"entities":[]},
-    "wfp-somalia-5-4m-sep-2026": {"entities":["Q1045"],"agent":"Q1045","place":{"name":"Baidoa","lat":3.12,"lon":43.65,"kind":"point"}}
+    "wfp-somalia-5-4m-sep-2026": {"entities":["Q1045","Q506578"],"agent":"Q1045","place":{"name":"Baidoa","lat":3.12,"lon":43.65,"kind":"point","id":"Q506578"}}
   }
 }
