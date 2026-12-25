@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T15:29:59.292Z",
+  "updatedAt": "2026-12-25T18:29:57.323Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -173,6 +173,16 @@
       "step": "Quota reading",
       "error": "Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cut off by the plan limit",
       "signature": "update-data.yml|update|Quota reading|Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets <time> UTC · overage rejected — this session was cut off by the plan limit",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51829088828": {
+      "runId": 51829088828,
+      "at": "2026-12-25T18:29:35Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 114 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
       "transient": false,
       "doNotRerun": false
     }
