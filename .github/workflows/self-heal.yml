@@ -228,7 +228,7 @@ jobs:
           # dist/ or ~/.curlrc (security audit round 3, N6). The rule covers
           # the Write and Edit tools; the CLI itself refuses .git/.
           claude_args: >-
-            --allowedTools "Read,Edit(/**),Glob,Grep"
+            --allowedTools "Read,Edit(/**),Glob,Grep" --disallowedTools "Read(//proc/**)"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the repair agent of the Watchboard self-heal watchdog. A GitHub

@@ -280,7 +280,7 @@ jobs:
           # tracker only; the slug is the one "Validate tracker exists" and
           # the snapshot checked.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.tracker_slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.tracker_slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the agent's writes
