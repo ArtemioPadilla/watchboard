@@ -341,6 +341,14 @@ describe('judge helpers', () => {
     expect(shortHeadline(noBreak)).toBe(noBreak);
   });
 
+  it('shortHeadline takes a time off with the clause it belongs to', () => {
+    // The brief of 2026-12-26 went out as "…missiles at Kyiv an hour".
+    expect(shortHeadline('Russia fires ballistic missiles at Kyiv an hour after the Christmas truce ends')).toBe('Russia fires ballistic missiles at Kyiv');
+    expect(shortHeadline('Missiles hit a power station in Kharkiv just two days after the ceasefire was announced')).toBe('Missiles hit a power station in Kharkiv');
+    expect(shortHeadline('Parliament votes out the prime minister shortly after the budget talks collapse in chaos')).toBe('Parliament votes out the prime minister');
+    expect(shortHeadline('Truce holds on most of the front for two days after mediators announced the deal in Doha')).toBe('Truce holds on most of the front for two days');
+  });
+
   it("dropOutletAttribution takes off a closing credit to the event's own outlet, never a claim's attribution", () => {
     const src = [{ name: 'Infobae' }, { name: 'The Hindu' }, { name: 'Reuters (Bluesky)' }];
     expect(dropOutletAttribution("EU condemns Iran's attacks on merchant ships, Infobae reports", src)).toBe("EU condemns Iran's attacks on merchant ships");
