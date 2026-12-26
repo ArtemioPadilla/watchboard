@@ -53,6 +53,8 @@ export interface AlertedEntry {
   /** 'es': sent to the Spanish channels. Cap and cooldown count per language
    *  channel; an entry without it is the English channel's. */
   lang?: 'es';
+  /** Deaths the headline gave, from REPEATED_TOLL_MIN: the same toll days later is the same story (alertLimits). */
+  deaths?: number;
   /** 'held': it went to Bluesky only, below the Telegram bar (telegramAlertHold). */
   telegram?: 'held';
   /** The alerted article's URL. telegram-notify.yml matches a tracker update

@@ -101,7 +101,7 @@ import {
   type ContextKpi,
 } from './lib/alert-format.js';
 import { alertWorthiness, refersBack } from './lib/alert-worthiness.js';
-import { RELEVANCE_MIN, relevanceOf } from './lib/telegram-relevance.js';
+import { RELEVANCE_MIN, relevanceOf, reportedDeaths } from './lib/telegram-relevance.js';
 import { buildToldIndex, loadFiledEvents, TOLD_DAYS, type ToldMatch } from './lib/told-stories.js';
 import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 import {
@@ -128,6 +128,13 @@ export { topicKeyOf, sameTopic };
 // path had no cap at all.
 /** Hours a topic stays suppressed after being alerted. */
 const TOPIC_COOLDOWN_HOURS = 12;
+/**
+ * A toll this large, told again with the same figure within these hours, is the
+ * same story: "Kinshasa floods kill at least 115" went out on 25 Dec 2026 and
+ * again 24 hours later, past the cooldown.
+ */
+export const REPEATED_TOLL_MIN = 10;
+export const REPEATED_TOLL_HOURS = 72;
 /** Max light-scan alerts per day and language channel, across all trackers.
  *  A flood guard only: what decides whether an alert is worth sending is
  *  alertWorthiness (scripts/lib/alert-worthiness.ts), not this number. */
@@ -335,6 +342,7 @@ export async function alertAndRecord(
     tracker: alert.tracker,
     topicKey: alert.topicKey,
     ts: alertedAt,
+    ...(reportedDeaths(alert.title) >= REPEATED_TOLL_MIN ? { deaths: reportedDeaths(alert.title) } : {}),
     ...(outcome === 'unknown' ? { uncertain: true } : {}),
     ...(alert.lang === 'es' ? { lang: 'es' as const } : {}),
     ...(alert.url ? { url: alert.url } : {}),
@@ -705,15 +713,20 @@ export function alertRoute(lang: AlertLang, env: Env): { ok: true; chatId?: stri
  * The cooldown and daily cap, counted per language channel: a story already
  * alerted in the same language within TOPIC_COOLDOWN_HOURS, and the alerts
  * that channel sent today. Entries without `lang` are the English channel's.
+ * With the headline's `deaths`, also the same toll within REPEATED_TOLL_HOURS.
  */
 export function alertLimits(
-  alerted: readonly AlertedEntry[], lang: AlertLang, tracker: string, key: string, now: Date = new Date(),
+  alerted: readonly AlertedEntry[], lang: AlertLang, tracker: string, key: string, now: Date = new Date(), deaths = 0,
 ): { dupe: boolean; sentToday: number } {
   const mine = alerted.filter((a) => (a.lang ?? 'en') === lang);
   const cooldownFrom = new Date(now.getTime() - TOPIC_COOLDOWN_HOURS * 3600_000).toISOString();
+  const tollFrom = new Date(now.getTime() - REPEATED_TOLL_HOURS * 3600_000).toISOString();
+  // Entries from before `deaths` was kept still hold a toll of three digits in their key.
+  const sameToll = (a: AlertedEntry) => deaths >= REPEATED_TOLL_MIN && a.ts > tollFrom
+    && (a.deaths === deaths || (a.deaths === undefined && deaths >= 100 && a.topicKey.split(' ').includes(String(deaths))));
   const today = now.toISOString().slice(0, 10);
   return {
-    dupe: mine.some((a) => a.ts > cooldownFrom && (a.tracker === tracker ? sameTopic(a.topicKey, key) : sameTopicElsewhere(a.topicKey, key))),
+    dupe: mine.some((a) => (a.ts > cooldownFrom || sameToll(a)) && (a.tracker === tracker ? sameTopic(a.topicKey, key) : sameTopicElsewhere(a.topicKey, key))),
     sentToday: mine.filter((a) => a.ts.slice(0, 10) === today).length,
   };
 }
@@ -1196,7 +1209,7 @@ async function main() {
       const spoken = headlineLang(cand);
       const lang: AlertLang = spoken ?? 'en';
       const route = spoken ? alertRoute(lang, process.env) : { ok: false as const, reason: 'the headline is in neither English nor Spanish' };
-      const { dupe, sentToday } = alertLimits(state.alerted, lang, bestSlug, key);
+      const { dupe, sentToday } = alertLimits(state.alerted, lang, bestSlug, key, new Date(), reportedDeaths(cand.title));
 
       // Public only from a tier 1–2 publisher, or with a second independent
       // publisher on the same story (C-05), and only when the headline
