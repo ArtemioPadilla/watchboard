@@ -89,6 +89,12 @@ const STRIKES_VERB = /^(?:\p{Lu}[\p{L}'’-]+ ){1,3}(?:strikes|attacks|invades|b
 /** Somebody said it, with nothing done in the headline ("Musk says…", "officials suspect…"). */
 const REPORTED_SPEECH = /\b(?:says|said|claims?|claimed|suspects?|laments?|vows?|believes?|rules? out)\b/i;
 const FIRST = /\bfirst[- ]ever\b|\bfor the first time\b|\bworld['’]s first\b|\b(?:complet|achiev|mark)(?:es?|ed|ing) (?:the|its|their|his|her) first\b/i;
+/**
+ * What somebody said in a speech ("In Pope Leo XIV's Christmas address, he
+ * pointed out civilian deaths in Ukraine…"): the deaths in it are its subject.
+ * Not "to address", the verb.
+ */
+const IN_A_SPEECH = /^in (?:\S+ ){0,7}(?:address|speech|message|homily|sermon|blessing|interview|letter|remarks)\b|\b(?:delivers?|delivered|gives?|gave) (?:\S+ ){0,5}(?:address|speech|message|homily|sermon|blessing)\b|\b(?:pointed out|points out|laments?|lamented|decries|decried|denounces|denounced|prays for|prayed for)\b/i;
 const MONTH_NAMES = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const IN_MONTH = new RegExp(String.raw`\bin (${MONTH_NAMES.join('|')})\b(?: ((?:19|20)\d\d))?`, 'i');
 const IN_YEAR = /\b(?:in|over) (?:the )?((?:19|20)\d\d)\b/i;
@@ -197,8 +203,9 @@ export function relevanceOf(input: RelevanceInput): Relevance {
   const deaths = reportedDeaths(title);
   const cumulative = deaths >= CUMULATIVE_DEATHS && CUMULATIVE.test(title);
   const office = HIGH_OFFICE.test(title) && TAKES_OR_LEAVES.test(title);
-  if (s.reactionLead.length) {
-    parts.push([`reaction "${s.reactionLead[0]}"`, R.statement]);
+  const speech = IN_A_SPEECH.test(title);
+  if (s.reactionLead.length || speech) {
+    parts.push([speech ? 'speech' : `reaction "${s.reactionLead[0]}"`, R.statement]);
   } else if (cumulative) {
     parts.push([`running total ${deaths}`, R.figure]);
   } else if (deaths > 0) {
@@ -218,7 +225,7 @@ export function relevanceOf(input: RelevanceInput): Relevance {
   const repeats = Math.min(2, input.recentPosts ?? 0);
   if (repeats) parts.push([`${repeats} recent post(s) of the tracker`, R.repeat * repeats]);
   let score = Math.max(0, Math.min(100, parts.reduce((n, [, p]) => n + p, 0)));
-  const today = !cumulative && !past && !input.unverified && !s.feature && !s.reactionLead.length;
+  const today = !cumulative && !past && !input.unverified && !s.feature && !s.reactionLead.length && !speech;
   const floor = !today ? null
     : deaths >= MASS_DEATHS ? 'mass deaths, first report'
     : deaths >= MANY_DEATHS && outlets >= MANY_DEATHS_OUTLETS && !OVER_A_TIME.test(title) ? `${MANY_DEATHS} dead or more, ${MANY_DEATHS_OUTLETS} outlets or more` : null;

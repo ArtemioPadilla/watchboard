@@ -85,6 +85,13 @@ describe('relevanceOf: what gets its own post', () => {
     expect(relevanceOf({ title: speech, tracker: t('lebanon-war-2026'), outlets: 1 }).score).toBe(0);
   });
 
+  it('nor the deaths somebody names in an address; the verb "address" is not one (Pope, 26 Dec 2026)', () => {
+    const pope = 'In Pope Leo XIV’s Christmas address, he pointed out civilian deaths in Ukraine, insufficient aid in Gaza and war and hunger in Sudan';
+    expect(score('pope-leo-health-crisis', pope, 6)).toBeLessThan(RELEVANCE_MIN);
+    expect(score('gaza-war', 'Pope laments 70 killed in Gaza strike', 1)).toBeLessThan(RELEVANCE_MIN);
+    expect(score('gaza-war', 'Strike kills 60 in Gaza as leaders meet to address famine', 1)).toBeGreaterThanOrEqual(RELEVANCE_MIN);
+  });
+
   it('an unverified mark and repeats of the same tracker lower it; the log says why', () => {
     const title = 'Strike kills at least 30 in Hodeidah';
     expect(score('yemen-conflict', title, 1, { unverified: true })).toBeLessThan(score('yemen-conflict', title));
