@@ -154,7 +154,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.sections/heroes.json)"
+            --allowedTools "Read,Edit(/.sections/heroes.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 16 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Write the opening texts of some Watchboard topics. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.
@@ -244,7 +244,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.sections/sources.json),WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/.sections/sources.json),WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 70 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Find the page behind some rows of the Watchboard topic ${{ matrix.slug }}. Work alone: no sub-agents or background tasks.
@@ -338,7 +338,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.sections/history.json),WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/.sections/history.json),WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 70 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Find the page that tells some facts of the timelines of Watchboard. Work alone: no sub-agents or background tasks.

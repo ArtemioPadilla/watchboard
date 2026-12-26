@@ -135,7 +135,7 @@ jobs:
           # Read, Glob and Grep only (plan step 5): every dimension is answered
           # by reading the code. The variadic --allowedTools goes first.
           claude_args: >-
-            --allowedTools "Read,Glob,Grep"
+            --allowedTools "Read,Glob,Grep" --disallowedTools "Read(//proc/**)"
             --max-turns ${{ steps.pick.outputs.max_turns }}
             --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"title":{"type":"string"},"file":{"type":"string"},"line":{"type":"integer"},"detail":{"type":"string"}},"required":["title","file","detail"]}}},"required":["findings"]}'
