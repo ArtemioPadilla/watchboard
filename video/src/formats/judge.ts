@@ -126,7 +126,21 @@ export function shortHeadline(title: string, max = 72): string {
   for (const re of [/[,;:] /g, / (after|amid|as|following|while|with|despite|over|since|in a|in the wake of) /gi]) {
     for (const m of head.matchAll(re)) if (m.index! > 24) cut = Math.max(cut, m.index!);
   }
-  return cut > 0 ? title.slice(0, cut) : title;
+  return cut > 0 ? dropHangingTime(title.slice(0, cut), title.slice(cut)) : title;
+}
+
+/**
+ * "Russia fires missiles at Kyiv an hour | after the truce ends": the time
+ * belongs to the part cut off, so it goes with it ("…at Kyiv"). A duration of
+ * its own ("Truce holds for two days | after…") stays.
+ */
+function dropHangingTime(kept: string, rest: string): string {
+  if (!/^ (after|following)\b/i.test(rest)) return kept;
+  const m = kept.match(
+    /(\S+)((?:\s+(?:just|only|barely|nearly|almost|about|less than|more than))*\s+(?:(?:an?|one|two|three|four|five|six|seven|eight|nine|ten|several|a few|\d+)\s+)?(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)|\s+(?:just|shortly|soon|right|immediately))$/i,
+  );
+  if (!m || /^(for|in|within|over|of|to|by|lasts?|lasted|next|first|last|every|per)$/i.test(m[1])) return kept;
+  return kept.slice(0, kept.length - m[2].length).replace(/[,;:]$/, '');
 }
 
 const outletKey = (name: string) =>
