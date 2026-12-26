@@ -9,9 +9,27 @@
     "confidence": "high",
     "eventConfidence": "verified",
     "sources": [
-      { "name": "RTÉ", "tier": 2, "url": "https://www.rte.ie/news/world/2026/1225/1604036-finland-russia/", "pole": "western", "publishedAt": "2026-12-25T10:59:56Z" },
-      { "name": "CBS News", "tier": 2, "url": "https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile/", "pole": "western", "publishedAt": "2026-12-25T13:58:50Z" },
-      { "name": "Euronews", "tier": 2, "url": "https://www.euronews.com/2026/12/25/finland-says-downed-unmanned-object-likely-russian-missile", "pole": "western", "publishedAt": "2026-12-25T11:35:40Z" }
+      {
+        "name": "RTÉ",
+        "tier": 2,
+        "url": "https://www.rte.ie/news/world/2026/1225/1604036-finland-russia/",
+        "pole": "western",
+        "publishedAt": "2026-12-25T10:59:56Z"
+      },
+      {
+        "name": "CBS News",
+        "tier": 2,
+        "url": "https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile/",
+        "pole": "western",
+        "publishedAt": "2026-12-25T13:58:50Z"
+      },
+      {
+        "name": "Euronews",
+        "tier": 2,
+        "url": "https://www.euronews.com/2026/12/25/finland-says-downed-unmanned-object-likely-russian-missile",
+        "pole": "western",
+        "publishedAt": "2026-12-25T11:35:40Z"
+      }
     ],
     "media": [
       {
@@ -27,5 +45,34 @@
       }
     ],
     "lastUpdated": "2026-12-25T14:55:16Z"
+  },
+  {
+    "id": "finland-suspected-russian-aircraft-porvoo-dec25",
+    "year": "Dec 25, 2026",
+    "title": "Finland suspects a Russian military aircraft violated its airspace off Porvoo",
+    "type": "incursion",
+    "detail": "Finland's Defense Ministry said a suspected Russian military aircraft violated Finnish airspace late on Friday, Dec 25, over the Gulf of Finland off Porvoo, east of Helsinki. Defense Minister Antti Häkkänen said the government takes the case seriously and that an investigation began immediately. The ministry did not name the type of aircraft or say how long it stayed. Finland had summoned Russia's ambassador the same day over the missile it shot down on Dec 23.",
+    "whyItMatters": "It is Finland's second reported violation in three days, while Moscow has yet to explain the missile shot down on Dec 23.",
+    "confidence": "medium",
+    "confidenceReason": "Finland calls it a suspected violation; the investigation is open.",
+    "eventConfidence": "official_claim",
+    "sources": [
+      {
+        "name": "Kyiv Post",
+        "tier": 2,
+        "url": "https://www.kyivpost.com/post/93989",
+        "pole": "western",
+        "publishedAt": "2026-12-25T21:02:00Z"
+      },
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.pk/world/finland-says-airspace-violated-suspects-russian-military-aircraft-3011088",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T21:15:58Z"
+      }
+    ],
+    "media": [],
+    "lastUpdated": "2026-12-26T02:50:00Z"
   }
 ]
