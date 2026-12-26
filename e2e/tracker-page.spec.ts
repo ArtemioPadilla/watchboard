@@ -169,10 +169,19 @@ test.describe("A topic's page", () => {
     await expect(page.locator('.topic-bar')).toContainText('Cómo se llegó aquí');
     await expect(page.locator('.topic-bar')).not.toContainText('How it got here');
     await expect(page.locator('#sec-latest h2')).toHaveText('Qué cambió');
-    // There are no Spanish event pages: a row opens in place, with its sources.
-    const row = page.locator('#sec-latest [data-event-id] details').first();
-    await row.locator('summary').click();
-    await expect(row.locator('.tl-sources')).toContainText(/nivel [1-4]/);
+    // A row nobody translated opens in place, with its sources; a translated
+    // one links to its Spanish page. Either way the tiers are in Spanish.
+    const row = page.locator('#sec-latest [data-event-id]').first();
+    await expect(row).toBeVisible();
+    if (await row.locator('details').count()) {
+      await row.locator('summary').click();
+      await expect(row.locator('.tl-sources')).toContainText(/nivel [1-4]/);
+    } else {
+      await row.locator('a.tl-row').click();
+      await expect(page).toHaveURL(/\/es\/iran-conflict\/events\//);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+      await expect(page.locator('main')).toContainText(/nivel [1-4]/);
+    }
   });
 
   // Plan 2.4: a story that ended opens with its chapters, not with the last thing filed.
