@@ -201,7 +201,8 @@ const Card: React.FC<{items: Earlier[]; earlier: boolean; top: number; a: number
 const Band: React.FC<{src: string; credit: string; a: number}> = ({src, credit, a}) => (
   <div style={{position: 'absolute', top: BAND_TOP, left: SAFE.left - 20, right: W - SAFE.right - 20, height: SLOT_BOTTOM - BAND_TOP, opacity: a, transform: `translateY(${(1 - a) * 60}px)`, borderRadius: 14, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,.7)'}}>
     <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.02 + 0.06 * a})`}} />
-    <div style={{position: 'absolute', bottom: 10, left: 14, fontFamily: MONO, fontSize: 20, color: '#fff', textShadow: '0 1px 6px #000'}}>{credit}</div>
+    {/* On its own dark plate: over a bright photo, white with a shadow was 1.9:1 and the check held the video back (2026-12-26). */}
+    <div style={{position: 'absolute', bottom: 8, left: 8, padding: '3px 8px', borderRadius: 6, background: 'rgba(0,0,0,.72)', fontFamily: MONO, fontSize: 20, color: '#fff'}}>{credit}</div>
   </div>
 );
 
