@@ -29,13 +29,15 @@ export interface PushNotice {
   title: string;
   body: string;
   url: string;
+  /** The photo of the first of its events that has one; without it the alert shows the topic's card. */
+  image?: string;
 }
 export interface PushNoticesFile { version: 1; notices: PushNotice[] }
 
 const trackerOf = (e: SentEntry) => e.key.split('::')[1] ?? '';
 export const feedGuid = (tracker: string, eventId: string) => `https://watchboard.dev/${tracker}/#event-${eventId}`;
 
-export function buildPushNotices(log: SentLog, now: Date): PushNoticesFile {
+export function buildPushNotices(log: SentLog, now: Date, pictureOf: (tracker: string, eventId: string) => string | undefined = () => undefined): PushNoticesFile {
   const since = new Date(now.getTime() - NOTICE_HOURS * 3_600_000).toISOString();
   const notices = log.entries
     .filter((e) => e.status === 'sent' && e.post && e.sentAt >= since && e.key.startsWith('hourly::'))
@@ -48,11 +50,13 @@ export function buildPushNotices(log: SentLog, now: Date): PushNoticesFile {
         .map(trackerOf);
       const title = post.titles[0];
       const rest = post.text.startsWith(title) ? post.text.slice(title.length).replace(/^[.\s]+/, '') : post.text;
+      const image = post.eventIds.map((id) => pictureOf(post.tracker, id)).find(Boolean);
       return {
         id: e.key, at: e.sentAt, trackers: [...new Set([post.tracker, ...also])].filter(Boolean),
         guids: post.eventIds.map((id) => feedGuid(post.tracker, id)),
         title, body: clipAtWord(rest || title, NOTICE_BODY_LIMIT),
         url: `${post.url ?? `https://watchboard.dev/${post.tracker}/`}?utm_source=push&utm_medium=notification&utm_campaign=urgent`,
+        ...(image ? { image } : {}),
       };
     });
   return { version: 1, notices };

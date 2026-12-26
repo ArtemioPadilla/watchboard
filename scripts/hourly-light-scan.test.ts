@@ -76,6 +76,11 @@ describe('alertAndRecord keeps what the confirmation needs to answer the alert',
     });
     expect(state.alerted).toEqual([{ tracker: 'gaza-war', topicKey: 'k', ts: '2026-12-15T10:00:00.000Z', lang: 'es', url: 'u', telegramMessageId: 77 }]);
   });
+  it('keeps a toll of ten or more, to know it when it is told again', async () => {
+    const state = empty() as { alerted: Array<Record<string, unknown>> };
+    for (const title of ['Mine collapse kills 25', 'Crash kills 3']) await alertAndRecord(state as never, { ...cand, title }, { post: async () => 'sent', save: () => {} });
+    expect(state.alerted.map((a) => a.deaths)).toEqual([25, undefined]);
+  });
   it('an uncertain send has no message id to answer', async () => {
     const state = empty() as { alerted: Array<Record<string, unknown>> };
     await alertAndRecord(state as never, cand, { post: async () => ({ outcome: 'unknown' }), save: () => {} });
@@ -622,6 +627,20 @@ describe('alert language routing: never across languages', () => {
     // The same story in the other language's channel does not count as a repeat.
     expect(alertLimits(alerted, 'es', 'mexico', 'reforma judicial sheinbaum', now).dupe).toBe(true);
     expect(alertLimits(alerted, 'en', 'mexico', 'reforma judicial sheinbaum', now).dupe).toBe(false);
+  });
+
+  it('the same toll told again within three days is the same alert; a higher one is news (Kinshasa, 26 Dec 2026)', () => {
+    const first = { tracker: 'drc-conflict', topicKey: topicKeyOf('At least 115 people killed in Congo during days of flooding in Kinshasa'), ts: '2026-12-25T02:01:00.000Z' };
+    const again = (n: number, at: string, entry: object = first) => alertLimits([entry] as never, 'en', 'drc-conflict',
+      topicKeyOf(`Kinshasa floods kill at least ${n} as clogged rivers in DR Congo burst their banks`), new Date(at), n).dupe;
+    expect(again(115, '2026-12-26T02:01:00Z')).toBe(true);
+    expect(again(160, '2026-12-26T02:01:00Z')).toBe(false);
+    expect(again(115, '2026-12-28T03:00:00Z')).toBe(false);
+    // Two digits are not in the key: the entry keeps them.
+    expect(again(25, '2026-12-26T02:01:00Z', { ...first, deaths: 25 })).toBe(true);
+    expect(again(25, '2026-12-26T02:01:00Z', { ...first, deaths: 24 })).toBe(false);
+    // Another story with the same number.
+    expect(alertLimits([{ ...first, deaths: 25 }] as never, 'en', 'drc-conflict', topicKeyOf('Ambush on convoy near Beni leaves 25 dead'), new Date('2026-12-26T02:01:00Z'), 25).dupe).toBe(false);
   });
 
   it('the Spanish Bluesky poster is a clean skip without its secrets, and never posts an English record', async () => {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T22:49:16.744Z",
+  "updatedAt": "2026-12-26T04:19:29.094Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -17,6 +17,14 @@
       "reason": "data committed 3.7 h ago is not live: the last successful deploy started 2026-12-20T21:43:10Z",
       "at": "2026-12-21T01:52:44.073Z",
       "outcome": "ok"
+    },
+    {
+      "at": "2026-12-26T03:19:17.969Z",
+      "kind": "repair",
+      "workflow": "hourly-scan.yml",
+      "key": "sig:4470b6bdff",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "reason": "3 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 112 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
     }
   ],
   "problems": {
@@ -26,16 +34,14 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 2 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 8.6 h ago)"
+      "detail": "heavy-queue: 7 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 14.1 h ago)"
+    },
+    "wf:hourly-scan.yml": {
+      "since": "2026-12-26T00:43:08.653Z",
+      "detail": "heavy scan (hourly-scan.yml) failing: 4 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
     }
   },
   "resolved": [
-    {
-      "key": "wf:telegram-notify.yml",
-      "since": "2026-12-23T21:49:27.677Z",
-      "at": "2026-12-23T22:49:39.482Z",
-      "detail": "Telegram updates (telegram-notify.yml) failing: 1 failed run in a row at \"Fail job if a post failed\": A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted "
-    },
     {
       "key": "wf:update-data.yml",
       "since": "2026-12-24T03:49:15.085Z",
@@ -47,6 +53,12 @@
       "since": "2026-12-25T05:32:37.548Z",
       "at": "2026-12-25T05:49:26.924Z",
       "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
+    },
+    {
+      "key": "wf:video-formats.yml",
+      "since": "2026-12-26T02:49:10.906Z",
+      "at": "2026-12-26T03:19:17.969Z",
+      "detail": "video formats (video-formats.yml) failing: 1 failed run in a row at \"Fail the job if something did not go out\": The video failed its check — see 'Check the video'. Nothing was published."
     }
   ],
   "failures": {
@@ -186,6 +198,46 @@
       "job": "scan",
       "step": "Fail when candidates went untriaged",
       "error": "AI triage produced no action plan for 114 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51872219149": {
+      "runId": 51872219149,
+      "at": "2026-12-26T00:42:41Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51883656875": {
+      "runId": 51883656875,
+      "at": "2026-12-26T02:33:07Z",
+      "job": "video",
+      "step": "Fail the job if something did not go out",
+      "error": "The video failed its check — see 'Check the video'. Nothing was published.",
+      "signature": "video-formats.yml|video|Fail the job if something did not go out|The video failed its check — see 'Check the video'. Nothing was published.",
+      "transient": false,
+      "doNotRerun": true
+    },
+    "51889163740": {
+      "runId": 51889163740,
+      "at": "2026-12-26T03:18:57Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 112 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51895514511": {
+      "runId": 51895514511,
+      "at": "2026-12-26T04:19:01Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
       "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
       "transient": false,
       "doNotRerun": false

@@ -68,7 +68,7 @@
  */
 import { classifyTelegramResponse, type TelegramOutcome } from './telegram-video.js';
 import { clipAtWord } from './breaking-digest.js';
-import { RELEVANCE_MIN, relevanceOf, reportedDeaths, type Relevance } from './telegram-relevance.js';
+import { RELEVANCE_MIN, relevanceOf, deathsOfTheStory, type Relevance } from './telegram-relevance.js';
 import { sourceOrigin } from '../../src/lib/event-verification.js';
 import { disclosureLine } from '../../src/lib/ai-disclosure.js';
 import { classifySource } from '../../src/lib/source-tiers.js';
@@ -154,6 +154,7 @@ export interface EventLike {
   detail?: string;
   status?: string;
   sources?: EventSourceLike[];
+  media?: { url?: string; thumbnail?: string; suspect?: boolean; bytes?: number }[];
   /** Date of the daily partition the event is filed in (YYYY-MM-DD). */
   partitionDate: string;
 }
@@ -1090,7 +1091,7 @@ export function sameStory(a: StoryPrint, b: StoryPrint): boolean {
  */
 export function supersededToll(older: { title: string; at: string }, newer: { title: string; at: string }): boolean {
   if (newer.at <= older.at || !/\btoll\b/i.test(older.title) || !/\btoll\b/i.test(newer.title)) return false;
-  if (reportedDeaths(newer.title) < reportedDeaths(older.title)) return false;
+  if (deathsOfTheStory(newer.title) < deathsOfTheStory(older.title)) return false;
   const words = (t: string) => contentWords(t, TOLL_WORDS);
   const b = words(newer.title);
   return [...words(older.title)].filter((w) => b.has(w)).length >= 3;
@@ -1439,7 +1440,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
     const f = factsOf(u);
     return {
       tracker: u.tracker, eventIds: f.eventId ? [f.eventId] : [], titles: [f.title], said: [u.summary.slice(0, 300)],
-      deaths: Math.max(reportedDeaths(f.title), reportedDeaths(u.summary)), kinds: storyKinds(f.title), ...m, viaPhoto, url: url.split('?')[0], updates: [], touchedAt: at,
+      deaths: Math.max(deathsOfTheStory(f.title), deathsOfTheStory(u.summary)), kinds: storyKinds(f.title), ...m, viaPhoto, url: url.split('?')[0], updates: [], touchedAt: at,
     };
   };
   const openStories = (): OpenStory[] => sentLog.entries

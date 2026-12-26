@@ -72,8 +72,8 @@ export interface TopicsStatus {
 export interface CronDeps { fetch: FetchLike; now: () => number }
 const DEFAULT_DEPS: CronDeps = { fetch: (input, init) => fetch(input, init), now: () => Date.now() };
 
-interface Notice { id: string; at: string; trackers: string[]; guids?: string[]; title: string; body: string; url: string }
-export interface FeedItem { title: string; link: string; guid: string; description: string; pubDate: number }
+interface Notice { id: string; at: string; trackers: string[]; guids?: string[]; title: string; body: string; url: string; image?: string }
+export interface FeedItem { title: string; link: string; guid: string; description: string; pubDate: number; image?: string }
 
 export function decodeXmlEntities(text: string): string {
   return text
@@ -83,6 +83,8 @@ export function decodeXmlEntities(text: string): string {
     // Last, or "&amp;lt;" would lose a level more than it was given.
     .replace(/&amp;/g, '&');
 }
+
+const photo = (url: unknown): string | undefined => (typeof url === 'string' && url.startsWith('https://') ? url : undefined);
 
 /** The feed's items newer than `since`. It is sorted newest first: the rest is not even parsed (10 ms of CPU a run). */
 export function recentItems(xml: string, since: number): FeedItem[] {
@@ -104,17 +106,18 @@ export function recentItems(xml: string, since: number): FeedItem[] {
     const pubDate = Date.parse(get('pubDate'));
     if (!Number.isFinite(pubDate)) continue;
     if (pubDate < since) return out;
-    out.push({ title: get('title'), link: get('link'), guid: get('guid'), description: get('description'), pubDate });
+    out.push({ title: get('title'), link: get('link'), guid: get('guid'), description: get('description'), pubDate, image: photo(decodeXmlEntities(/<media:content[^>]* url="([^"]+)"/.exec(item)?.[1] ?? '')) });
   }
 }
 
 const slugOf = (link: string): string | null => /^https:\/\/watchboard\.dev\/([a-z0-9-]+)\//.exec(link)?.[1] ?? null;
 const cut = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, s.lastIndexOf(' ', max - 1) > max / 2 ? s.lastIndexOf(' ', max - 1) : max - 1)}…`);
-const base = (tracker: string) => ({ icon: '/icons/icon-192.png', image: `${SITE}/og/${tracker}.png` });
+/** The photo of the news it tells, never another event's; the topic's card when it has none. The build and telegram-channel.ts pick it (alertPicture), so no request is spent here. */
+const base = (tracker: string, image?: string) => ({ icon: '/icons/icon-192.png', image: photo(image) ?? `${SITE}/og/${tracker}.png` });
 
 function urgentAlert(n: Notice, tracker: string): Alert {
   // One tag per story: a reader who follows two of its topics sees it once.
-  return { category: 'breaking', tracker, payload: { title: `⚡ ${n.title}`, body: cut(n.body, 200), url: n.url, tag: n.id, ...base(tracker) } };
+  return { category: 'breaking', tracker, payload: { title: `⚡ ${n.title}`, body: cut(n.body, 200), url: n.url, tag: n.id, ...base(tracker, n.image) } };
 }
 
 function updatesAlert(tracker: string, items: readonly FeedItem[]): Alert {
@@ -126,7 +129,7 @@ function updatesAlert(tracker: string, items: readonly FeedItem[]): Alert {
       title: first.title,
       body: rest.length ? cut(`+${rest.length}: ${more}`, 200) : cut(first.description, 200),
       url: rest.length ? `${SITE}/${tracker}/` : first.link,
-      tag: `${tracker}-updates`, ...base(tracker),
+      tag: `${tracker}-updates`, ...base(tracker, first.image),
     },
   };
 }

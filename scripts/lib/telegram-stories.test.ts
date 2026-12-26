@@ -62,6 +62,12 @@ describe('storyStep: repeat, edit or a new message', () => {
     expect(step(facts({ eventId: 'bus', title: TITLES[0].replace('18', '8') }), story({ titles: [TITLES[0].replace('18', '3')], deaths: 3 })).step).toBe('edit');
   });
 
+  it("a war's running total is not a toll that doubled (Gaza, 20 Dec 2026)", () => {
+    const gaza = story({ tracker: 'gaza-war', titles: ['Israeli forces kill 11 in Gaza as winter cold-related death toll rises'], deaths: 11 });
+    const f = facts({ tracker: 'gaza-war', eventId: 'bus', title: gaza.post.titles[0], summary: "Gaza's death toll rose to 74,944 with 176,651 injured since October 2023, according to WAFA." });
+    expect(step(f, gaza).step).toBe('edit');
+  });
+
   it('first deaths and an arrest are turns; a second arrest is not', () => {
     const quiet = story({ titles: ['Blast heard in Damascus near Mezzeh airbase'], deaths: 0, kinds: [] });
     expect(step(facts({ eventId: 'bus', title: 'Damascus blast kills five' }), quiet)).toMatchObject({ step: 'message', why: 'first deaths (5)' });

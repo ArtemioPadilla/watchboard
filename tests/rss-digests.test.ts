@@ -124,3 +124,18 @@ describe('the feeds use it', () => {
     expect([...xml.matchAll(/<guid[^>]*>/g)].every((m) => m[0] === '<guid isPermaLink="false">')).toBe(true);
   });
 });
+
+describe('the photo of an item', () => {
+  it("is the event's own usable one, escaped, and nothing when it has none", () => {
+    const e = (id: string, media?: unknown[]) => ({ id, year: 'Dec 16, 2026', title: id, type: 'military', active: false, detail: '', sources: [], media });
+    const timeline = [{ era: 'E', events: [
+      e('with', [{ type: 'image', url: 'https://news.example/a', thumbnail: 'https://img.example/a.jpg?w=1&h=2' }]),
+      e('page-as-photo', [{ type: 'image', url: 'https://news.example/b', thumbnail: 'https://news.example/b' }]),
+      e('plain-http', [{ type: 'image', url: 'https://news.example/c', thumbnail: 'http://img.example/c.jpg' }]),
+      e('none'),
+    ] }] as unknown as TimelineEra[];
+    const xml = Object.fromEntries(topicFeedItems('t', [], timeline, '/', SITE, { now: new Date('2026-12-17T00:00:00Z') }).map((i) => [i.title, i.customData]));
+    expect(xml.with).toContain('url="https://img.example/a.jpg?w=1&amp;h=2" medium="image"');
+    for (const id of ['page-as-photo', 'plain-http', 'none']) expect(xml[id]).not.toContain('media:content');
+  });
+});
