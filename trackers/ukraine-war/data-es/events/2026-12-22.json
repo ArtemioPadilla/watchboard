@@ -423,7 +423,8 @@
         "name": "The Guardian",
         "tier": 2,
         "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-23T17:21:09Z"
       },
       {
         "name": "Infobae",
@@ -500,7 +501,8 @@
         "name": "The Hindu",
         "tier": 2,
         "url": "https://www.thehindu.com/news/international/russian-forces-attack-kyiv-with-ballistic-missiles-hit-infrastructure-and-homes/article71846843.ece",
-        "pole": "international"
+        "pole": "international",
+        "publishedAt": "2026-12-22T23:18:08Z"
       },
       {
         "name": "France 24",
@@ -529,5 +531,44 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "Three tier 2 outlets relaying the Kyiv mayor and city officials; the story was still developing and casualty figures differ between reports.",
     "lastUpdated": "2026-12-23T06:24:37Z"
+  },
+  {
+    "id": "imf-releases-1-6-billion-ukraine-warns-debt-unsustainable-dec-22-2026",
+    "year": "Dec 22, 2026",
+    "title": "El FMI desembolsa 1.6 mil millones de dólares a Ucrania y advierte que su deuda es insostenible",
+    "type": "financial",
+    "detail": "El directorio del Fondo Monetario Internacional (FMI) completó dos revisiones del programa el 22 de diciembre, con lo que liberó alrededor de 1.6 mil millones de dólares para Ucrania, informó CNBC. Eso eleva los pagos del acuerdo de cuatro años, por 8.1 mil millones de dólares, a unos 3.9 mil millones de dólares. El fondo proyecta que la deuda pública subirá de 114.2% del PIB en 2026 a 127.2% en 2027.",
+    "whyItMatters": "El FMI dice que la deuda de Ucrania es insostenible sin una mayor reestructuración.",
+    "sources": [
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/23/imf-ukraine-debt-ceasfire-russia.html",
+        "pole": "western",
+        "publishedAt": "2026-12-23T09:36:08Z"
+      },
+      {
+        "name": "LB.ua",
+        "tier": 3,
+        "url": "https://en.lb.ua/news/2026/12/22/55780_ukraine_receive_nearly_16bn_imf.html",
+        "pole": "western",
+        "publishedAt": "2026-12-22T19:19:00Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://en.lb.ua/news/2026/12/22/55780_ukraine_receive_nearly_16bn_imf.html",
+        "thumbnail": "https://i.lb.ua/english/news/124/04/6b2ad4c816403.jpg",
+        "caption": "Prime Minister Serhiy Koretskyi",
+        "source": "lb.ua",
+        "width": 720,
+        "height": 450,
+        "format": "jpeg",
+        "bytes": 50355
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "lastUpdated": "2026-12-25T14:15:57Z"
   }
 ]

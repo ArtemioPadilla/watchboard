@@ -2,33 +2,118 @@
   {
     "id": "finland-air-force-shoots-down-suspected-drone-dec23",
     "year": "Dec 23, 2026",
-    "title": "Cazas finlandeses derriban un presunto dron sobre Finlandia central",
+    "title": "Finlandia dice que el objeto que derribaron sus cazas era muy probablemente un misil de crucero ruso",
     "type": "conflict.assault",
-    "detail": "La Fuerza Aérea de Finlandia dijo que cazas finlandeses derribaron un presunto dron en el espacio aéreo finlandés el 23 de dic., alrededor de las 11:55 hora local, sobre una zona elegida para minimizar el riesgo a civiles cerca de Pihtipudas, en Finlandia central. El ministro de Defensa Antti Häkkänen dijo que autorizó a la Fuerza Aérea a abrir fuego y que se informó de inmediato a los aliados. El origen del dron no ha sido confirmado. La Guardia Fronteriza de Finlandia abrió una investigación preliminar y dijo que contactó al Servicio de Guardia Fronteriza de Rusia; las autoridades buscan los restos y pidieron al público mantenerse alejado.",
-    "weaponTypes": ["drone"],
-    "confidence": "medium",
+    "detail": "El presidente Alexander Stubb dijo el 25 de diciembre que el objeto era muy probablemente un misil de crucero ruso Kh-101 que llevaba explosivos. Cazas finlandeses lo derribaron el 23 de diciembre en el centro de Finlandia, después de que cruzara desde Rusia. El comandante de la Fuerza Aérea, Timo Herranen, dijo que se dirigía directamente hacia una zona de depósitos de municiones y que el control de tráfico aéreo ruso cerca de San Petersburgo había advertido a Finlandia antes de que llegara. Stubb dijo que no hay motivo para creer que fuera un acto deliberado contra Finlandia. El secretario general de la OTAN, Mark Rutte, dijo que la alianza seguirá reforzando sus defensas orientales. El portavoz del Kremlin, Dmitri Peskov, dijo que no haría comentarios hasta que se realizara una investigación adecuada. No se reportaron heridos.",
+    "whyItMatters": "Lo que al principio parecía un posible dron es ahora, según Finlandia, muy probablemente un misil de crucero ruso derribado sobre el territorio de un miembro de la OTAN.",
+    "weaponTypes": [
+      "cruise"
+    ],
+    "confidence": "high",
     "eventConfidence": "official_claim",
     "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/business/aerospace-defense/finlands-president-says-object-shot-down-finland-was-russian-cruise-missile-2026-12-25/",
+        "pole": "western"
+      },
+      {
+        "name": "AP",
+        "tier": 2,
+        "url": "https://apnews.com/article/finland-russia-missile-ukraine-nato-bb36b7a2ce3ce3b6762454b486165257",
+        "pole": "western"
+      },
+      {
+        "name": "Euronews",
+        "tier": 2,
+        "url": "https://www.euronews.com/2026/12/26/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile",
+        "pole": "western",
+        "publishedAt": "2026-12-26T07:46:00Z"
+      },
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://www.cnn.com/2026/12/25/world/russian-missile-carrying-explosives-shot-down-intl",
+        "pole": "western",
+        "publishedAt": "2026-12-25T12:53:34Z"
+      },
+      {
+        "name": "LBC",
+        "tier": 3,
+        "url": "https://www.lbc.co.uk/article/nato-strengthen-defences-finland-airspace-violation-5Hjdptd_2/",
+        "pole": "western",
+        "publishedAt": "2026-12-25T12:16:47Z"
+      },
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/world/nato-says-it-will-strengthen-defenses-after-finland-airspace-violation-3017763",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-25T15:26:52Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation",
+        "pole": "international",
+        "publishedAt": "2026-12-24T03:46:57Z"
+      },
+      {
+        "name": "NBC News",
+        "tier": 2,
+        "url": "https://www.nbcnews.com/world/europe/finnish-fighter-jets-shoot-suspected-drone-missile-countrys-airspace-rcna616188",
+        "pole": "western",
+        "publishedAt": "2026-12-23T23:45:00Z"
+      },
       {
         "name": "ABC News (AP)",
         "tier": 3,
         "url": "https://abcnews.com/International/wireStory/finnish-fighter-jets-shoot-suspected-drone-flying-finlands-139143095",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-23T11:52:10Z"
       },
       {
         "name": "Yle",
         "tier": 3,
         "url": "https://yle.fi/a/74-20263893",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-23T11:51:42Z"
+      },
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/live-news/20261225-finland-says-downed-object-highly-likely-russian-missile",
+        "pole": "western",
+        "publishedAt": "2026-12-25T12:49:39Z"
+      },
+      {
+        "name": "Yle",
+        "tier": 3,
+        "url": "https://yle.fi/a/74-20264001",
+        "pole": "western",
+        "publishedAt": "2026-12-25T11:33:32Z"
       },
       {
         "name": "Insider Paper (Telegram)",
         "tier": 4,
         "url": "https://t.me/insiderpaper/46665",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-23T12:09:14Z"
       }
     ],
     "media": [
+      {
+        "type": "image",
+        "url": "https://www.cnn.com/2026/12/25/world/russian-missile-carrying-explosives-shot-down-intl",
+        "thumbnail": "https://media.cnn.com/api/v1/images/stellar/prod/2026-12-23t151603z-1838488064-rc2qdpaitjz3-rtrmadp-3-finland-security-drone.jpg?c=16x9&q=w_800,c_fill",
+        "caption": "Finland says it shot down a likely Russian cruise missile",
+        "source": "CNN",
+        "width": 800,
+        "height": 450,
+        "format": "jpeg",
+        "bytes": 53976
+      },
       {
         "type": "image",
         "url": "https://t.me/insiderpaper/46665",
@@ -41,6 +126,6 @@
         "bytes": 8350
       }
     ],
-    "lastUpdated": "2026-12-23T13:10:09Z"
+    "lastUpdated": "2026-12-26T15:54:00Z"
   }
 ]

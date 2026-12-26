@@ -1,22 +1,40 @@
 [
   {
-    "id": "who-urges-lifting-ebola-travel-restrictions-uganda-dec-22",
+    "id": "ecdc-update-13759-cases-6917-deaths-dec-22",
     "year": "Dec 22, 2026",
-    "title": "La OMS insta a los países a levantar las restricciones de viaje por ébola a Uganda, informa allAfrica",
+    "title": "Actualización del ECDC: 13,759 casos confirmados de ébola y 6,917 muertes en la RDC",
     "type": "health.outbreak",
-    "detail": "La Organización Mundial de la Salud instó a los países a levantar las restricciones de viaje relacionadas con el ébola impuestas a Uganda, informó allAfrica el 22 de dic.",
+    "detail": "El Centro Europeo para la Prevención y el Control de las Enfermedades (ECDC) reportó 13,759 casos confirmados y 6,917 muertes en la República Democrática del Congo (RDC) con datos al 21 de diciembre, una tasa bruta de letalidad de alrededor de 50%. Ituri tenía 8,761 casos y 4,193 muertes; Kivu del Norte, 4,233 casos y 2,423 muertes. Están afectadas 69 de 178 zonas de salud en ocho provincias, y 78.6% de los contactos identificados estaba en seguimiento. El ECDC dice que la transmisión comunitaria continúa y que el brote es probablemente mayor de lo reportado.",
     "sources": [
       {
-        "name": "allAfrica (via Google News)",
-        "tier": 4,
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9WVEl2QUszaDgyZW5DRWNzcUl0WnI1cFBGeWttdm83LXQtbzNCd2JfUXU0TVJidXhrS3VtSVppZTctTjlRZ0diWE1fY1Y1WVc4UlJQM09NV3ZDeVoyNTI5OWFkdUVVR042Nk9n?oc=5",
+        "name": "ECDC",
+        "tier": 1,
+        "url": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026",
         "pole": "international"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator (tier 4) headline; the original article could not be resolved or read, and no tier 1-3 source yet.",
-    "confidence": "low",
+    "eventConfidence": "verified",
+    "confidence": "high",
     "media": []
+  },
+  {
+    "id": "beni-teachers-union-ebola-school-restart-dec-22",
+    "year": "Dec 22, 2026",
+    "title": "El sindicato docente de Beni amenaza con bloquear el regreso a clases del 11 de enero por el ébola",
+    "type": "politics.protest",
+    "detail": "La sección de Beni del sindicato docente congoleño (SYECO) dijo que las clases no se reanudarán el 11 de enero de 2027 si el ébola no está bajo control y se ignoran sus peticiones. Ghislain Bambirikire, titular de su secretaría permanente, dijo que más de 125 estudiantes y unos diez docentes del distrito escolar de Beni han muerto por la enfermedad. El sindicato quiere vacunas para docentes y estudiantes, aulas menos saturadas y un organismo que reporte los casos en las escuelas. Se reunirá de nuevo el 10 de enero.",
+    "whyItMatters": "Beni, en Kivu del Norte, es una de las zonas donde muere la mayor proporción de pacientes con ébola.",
+    "sources": [
+      {
+        "name": "Actualite.cd",
+        "tier": 2,
+        "url": "https://actualite.cd/2026/12/26/ebola-beni-apres-la-mort-de-plus-de-120-apprenants-et-dune-dizaine-denseignants-le-syeco",
+        "pole": "international",
+        "publishedAt": "2026-12-26T06:39:36Z"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidence": "medium",
+    "confidenceReason": "One outlet; the count of pupils and teachers is the union's own and no health authority figure was found."
   }
 ]

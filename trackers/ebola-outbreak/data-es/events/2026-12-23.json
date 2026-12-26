@@ -11,6 +11,13 @@
         "tier": 2,
         "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/kenya-declares-end-ebola-outbreak-after-42-day-countdown-2026-12-23/",
         "pole": "western"
+      },
+      {
+        "name": "UN News",
+        "tier": 1,
+        "url": "https://news.un.org/en/story/2026/12/1169060",
+        "pole": "international",
+        "publishedAt": "2026-12-23T10:43:21Z"
       }
     ],
     "media": [
@@ -28,5 +35,38 @@
     ],
     "eventConfidence": "verified",
     "confidence": "high"
+  },
+  {
+    "id": "uganda-cancels-kagadi-prayer-gatherings-ebola-dec-23",
+    "year": "Dec 23, 2026",
+    "title": "Uganda cancela dos encuentros de oración en Kagadi por el riesgo de ébola",
+    "type": "health.outbreak",
+    "detail": "El Ministerio de Salud de Uganda retiró su autorización a dos encuentros de oración de Faith of Unity en el distrito de Kagadi, previstos para el 24 y 25 de diciembre y el 13 y 14 de enero. Allan Ssempebwa, portavoz, dijo que con la asistencia esperada sería imposible cumplir los procedimientos requeridos mientras el ébola se propaga en la vecina República Democrática del Congo (RDC).",
+    "whyItMatters": "Uganda, oficialmente libre de ébola desde el 27 de agosto, sigue tomando medidas ante el riesgo de que el virus cruce desde el Congo.",
+    "sources": [
+      {
+        "name": "The Rio Times",
+        "tier": 3,
+        "url": "https://www.riotimesonline.com/uganda-cancels-faith-of-unity-gatherings-kagadi-ebola/",
+        "pole": "international",
+        "publishedAt": "2026-12-24T13:04:34Z"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidence": "medium",
+    "confidenceReason": "Only one tier 3 source was read; the Ugandan outlets carrying the decision could not be opened.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.riotimesonline.com/uganda-cancels-faith-of-unity-gatherings-kagadi-ebola/",
+        "thumbnail": "https://www.riotimesonline.com/wp-content/uploads/2026/12/a-young-girl-washes-her-hands-in-an-ebola-prevention-checkpo-w-de225f02c1-scaled.jpg",
+        "caption": "Handwashing at an Ebola prevention checkpoint",
+        "source": "The Rio Times",
+        "width": 2560,
+        "height": 1707,
+        "format": "webp",
+        "bytes": 456142
+      }
+    ]
   }
 ]

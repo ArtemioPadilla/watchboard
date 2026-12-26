@@ -32,10 +32,23 @@
   {
     "id": "drc-tumaini-bundibugyo-vaccine-trial-launch-dec-21",
     "year": "Dec 21, 2026",
-    "title": "La RD del Congo lanza el ensayo de la vacuna contra el ébola “Tumaini” en Kivu del Norte mientras crece el brote de Bundibugyo",
+    "title": "El Congo abre en Beni una sede del ensayo Tumaini de vacunas contra el ébola",
     "type": "science.research",
-    "detail": "El ministro de Salud congoleño Samuel Roger Kamba asistió el lunes a la inauguración del ensayo de la vacuna contra el ébola “Tumaini” en Kivu del Norte, en el corazón del brote de Bundibugyo. Se cree que la única vacuna aprobada contra el ébola protege solo contra la cepa Zaire y, según se informa, no ha funcionado contra Bundibugyo. Africa CDC ha documentado 13,668 casos confirmados de Bundibugyo y unas 6,800 muertes al 19 de diciembre. El brote se identificó en mayo pero podría haber comenzado desde enero.",
+    "detail": "El ministro de Salud, Samuel Roger Kamba, habló el lunes en la inauguración oficial de una sede del ensayo Tumaini en Beni, Kivu del Norte. El ensayo prueba vacunas candidatas contra el virus Bundibugyo, para el que no hay ninguna vacuna aprobada. Comenzó en Bunia, en Ituri, el 23 de octubre y había inscrito a más de 600 participantes hasta el 16 de diciembre, según la Organización Mundial de la Salud (OMS).",
+    "whyItMatters": "Lleva el ensayo de vacunas a Kivu del Norte, que junto con Ituri concentra la mayoría de los casos de ébola del Congo.",
     "sources": [
+      {
+        "name": "Radio Okapi",
+        "tier": 2,
+        "url": "http://www.radiookapi.net/2026/12/21/actualite/sante/la-rdc-lance-un-site-dessai-clinique-pour-faire-avancer-la-recherche",
+        "pole": "international"
+      },
+      {
+        "name": "WHO Disease Outbreak News",
+        "tier": 1,
+        "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636",
+        "pole": "international"
+      },
       {
         "name": "Breitbart",
         "tier": 3,
@@ -56,9 +69,26 @@
         "bytes": 54173
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only one tier 3 source (Breitbart); no tier 1-2 or second independent source yet.",
-    "confidence": "low"
+    "eventConfidence": "verified",
+    "confidence": "high"
+  },
+  {
+    "id": "who-urges-lifting-ebola-travel-restrictions-uganda-dec-22",
+    "year": "Dec 21, 2026",
+    "title": "El director de la OMS insta a los países a levantar las restricciones de viaje a Uganda por el ébola",
+    "type": "health.outbreak",
+    "detail": "En Kampala, tras reunirse con la vicepresidenta Jessica Alupo, el director general de la Organización Mundial de la Salud (OMS), Tedros Adhanom Ghebreyesus, instó a todos los países que aún restringen los viajes a Uganda por el ébola a levantar las medidas de inmediato. Dijo que las barreras innecesarias perjudican a las comunidades y las economías sin fortalecer la seguridad sanitaria. Uganda está oficialmente libre de ébola desde el 27 de agosto. Dijo que la vigilancia fronteriza debe continuar porque la transmisión sigue en zonas vecinas.",
+    "whyItMatters": "Algunos países aún restringen los viajes desde Uganda, aunque está oficialmente libre de ébola desde el 27 de agosto.",
+    "sources": [
+      {
+        "name": "WHO",
+        "tier": 1,
+        "url": "https://www.who.int/news/item/21-12-2026-statement-by-who-director-general--dr-tedros-adhanom-ghebreyesus--after-meeting-ugandan-vice-president-jessica-alupo",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "media": []
   }
 ]
