@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T08:48:55.556Z",
+  "updatedAt": "2026-12-26T09:19:24.069Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -34,11 +34,11 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 16 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 18.5 h ago)"
+      "detail": "heavy-queue: 17 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 19.1 h ago)"
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-26T00:43:08.653Z",
-      "detail": "heavy scan (hourly-scan.yml) failing: 7 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
+      "detail": "heavy scan (hourly-scan.yml) failing: 8 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 110 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
     }
   },
   "resolved": [
@@ -300,6 +300,16 @@
       "job": "scan",
       "step": "Fail when candidates went untriaged",
       "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51926979279": {
+      "runId": 51926979279,
+      "at": "2026-12-26T09:18:57Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 110 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
       "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
       "transient": false,
       "doNotRerun": false
