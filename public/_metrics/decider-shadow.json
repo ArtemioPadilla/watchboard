@@ -2,7 +2,7 @@
   "version": 1,
   "model": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
   "revision": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
-  "lastWindowEnd": "2026-12-23T12:16:07.310Z",
+  "lastWindowEnd": "2026-12-24T08:46:20.354Z",
   "days": {
     "2026-12-11": {
       "runs": 4,
@@ -4851,6 +4851,189 @@
         }
       ],
       "latencyP50": 1819
+    },
+    "2026-12-26": {
+      "runs": 1,
+      "candidates": 150,
+      "asked": 109,
+      "transitions": {
+        "queue→queue": 21,
+        "discard→discard": 101,
+        "discard→queue": 16,
+        "queue→discard": 6,
+        "alert→alert": 6
+      },
+      "vsHeavy": {
+        "n": 33,
+        "kwRight": 9,
+        "bRight": 16,
+        "droppedHeavyAgreed": 6,
+        "droppedHeavyDisagreed": 0
+      },
+      "latencyMs": [
+        2766,
+        1663,
+        2409,
+        2805,
+        2821,
+        2776,
+        1773,
+        1646,
+        2845,
+        2070,
+        1342,
+        1400,
+        1317,
+        1351,
+        2679,
+        2552,
+        2634,
+        1293,
+        1484,
+        1334,
+        2162,
+        2283,
+        2728,
+        1438,
+        2566,
+        1832,
+        1290,
+        1471,
+        1463,
+        2204,
+        2266,
+        1500,
+        2259,
+        2427,
+        1744,
+        1708,
+        2819,
+        1600,
+        1325,
+        2556,
+        1238,
+        1815,
+        1307,
+        1752,
+        2668,
+        1781,
+        2225,
+        2606,
+        1773,
+        1483,
+        1294,
+        1257,
+        2592,
+        1361,
+        1865,
+        1733,
+        1701,
+        2540,
+        1291,
+        1274,
+        1415,
+        1335,
+        2447,
+        1775,
+        2518,
+        1271,
+        2172,
+        2863,
+        1831,
+        1300,
+        2400,
+        1262,
+        2552,
+        2065,
+        1248,
+        1460,
+        2287,
+        1250,
+        1362,
+        1890,
+        1921,
+        2719,
+        1890,
+        2659,
+        1963,
+        2462,
+        1309,
+        1555,
+        1252,
+        1553,
+        1332,
+        1229,
+        2693,
+        2059,
+        2096,
+        2475,
+        2136,
+        2456,
+        1340,
+        2540,
+        1505,
+        1484,
+        2359,
+        1288,
+        2415,
+        1219,
+        1311,
+        1767,
+        1896
+      ],
+      "rescued": [
+        {
+          "title": "Indian rupee finds near-term floor at 93; oil pause offers relief reut.rs/4fR2k9t",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5ff62gp4b2p",
+          "tracker": "markets"
+        },
+        {
+          "title": "Gold heads for weekly dip as Fed rate-hike bets weigh reut.rs/49EyG3H",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5ffyne3fg2p",
+          "tracker": "markets"
+        },
+        {
+          "title": "Trump calls the 48-hour truce a step towards peace and urges both sides to 'fully honour their commitments'.",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n5fhfau34l22",
+          "tracker": "peace-processes"
+        },
+        {
+          "title": "‘He wants to tell stories again’: How reading sessions help Gaza children",
+          "url": "https://www.aljazeera.com/news/2026/12/24/he-wants-to-tell-stories-again-how-reading-sessions-help-gaza-children?traffic_source=rss",
+          "tracker": "gaza-war"
+        },
+        {
+          "title": "Why I find little comfort in the Christmas truce in Ukraine",
+          "url": "https://www.aljazeera.com/opinions/2026/12/24/why-i-find-little-comfort-in-the-christmas-truce-in-ukraine?traffic_source=rss",
+          "tracker": "ukraine-war"
+        },
+        {
+          "title": "Gaza reading campaing gives children space to express themselves, reconnect with learning and find moments of joy.",
+          "url": "https://bsky.app/profile/aljazeera.com/post/3n5fj2wv2c22m",
+          "tracker": "gaza-war"
+        },
+        {
+          "title": "🇺🇦🇷🇺 Une fragile trêve de Noël est entrée en vigueur mercredi soir entre la Russie et l'Ukraine, peu après d'intenses bombardements russes qui ont fait au moins douze morts et provoqué des coupure",
+          "url": "https://bsky.app/profile/afp.com/post/3n5fjkbtoiw2s",
+          "tracker": "ukraine-war"
+        },
+        {
+          "title": "Bank of Japan highlights AI as key factor affecting rate-hike schedule reut.rs/4BKsYJs",
+          "url": "https://bsky.app/profile/reuters.com/post/3n5fkqyt7rk2a",
+          "tracker": "markets"
+        },
+        {
+          "title": "Judge Dismisses Lawsuit Against Trump Presidential Library - The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNX3NLQm9LTHBUSTdCLThjMncyT0FPQkZhOWJQdll2Z2h1M2V6dG5JMGE5dUlWMllUZ1p1RWNpeUQ1V0RpSEp3Rm01dUswR1F6Sl9lVnlsM3poaDRLeWRBelhFYjNCOFpIdjdpNGNfdktnemRaU0ZRTmdNMGhpdG1OQ3hMSk1MaUpOdzlTUGJuYw?oc=5",
+          "tracker": "trump-presidencies"
+        },
+        {
+          "title": "Abre FGJ CDMX investigación por denuncias de abuso sexual infantil contra Manelick de la Parra - La Jornada",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQUHJFV3JsbktnM1VyREl0MVFnclNXMEl0dDQ3R3lqTzlhZmxiNUE0cXZYUFc4V2ZMbkRnNElRWkxSd0piTGJnS2JnUWNrRDBYdklLM3hxV0oyY0doOFlJTnJYMjlIcmowel9GSHFNazd1em5sWHNCVEk5cDJNczZZdzUzUlJHMngxM0l6Qjd3cmUxczZUYVRNMElOM2VFXzdscUhGOU9BTXU4eGlZQ1lDR0t0clhWY3VQaTRoOWxRMXpmS3RINXhDN1N0YjR2bTdKR2F4SGRYTm8yM2R1MzVUSWxB?oc=5",
+          "tracker": "cdmx"
+        }
+      ],
+      "latencyP50": 1781
     }
   }
 }
