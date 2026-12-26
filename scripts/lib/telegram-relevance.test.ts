@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { independentOutlets, MASS_DEATHS, relevanceOf, RELEVANCE_MIN, reportedDeaths, tellsAnotherTime, withoutAttribution } from './telegram-relevance';
+import { deathsOfTheStory, independentOutlets, MANY_DEATHS, MASS_DEATHS, relevanceOf, RELEVANCE_MIN, reportedDeaths, tellsAnotherTime, withoutAttribution } from './telegram-relevance';
 
 const t = (slug: string) => ({ slug });
 const score = (slug: string, title: string, outlets = 1, more: { unverified?: boolean; recentPosts?: number } = {}) =>
@@ -19,6 +19,14 @@ describe('reportedDeaths', () => {
     ['Court upholds death penalty for 12 defendants', 0],
     ['South Korea activates stock market stabilisation fund', 0],
   ])('%s → %i', (title, n) => expect(reportedDeaths(title)).toBe(n));
+});
+
+describe('deathsOfTheStory', () => {
+  it("leaves out a war's running total", () => {
+    expect(deathsOfTheStory("Gaza's death toll rose to 74,944 with 176,651 injured since October 2023")).toBe(0);
+    expect(deathsOfTheStory('Strikes killed 11 people; the toll since October 2023 is 74,944 killed')).toBe(11);
+    expect(deathsOfTheStory('Earthquake kills 1,400')).toBe(1400);
+  });
 });
 
 describe('withoutAttribution', () => {
@@ -91,6 +99,17 @@ describe('relevanceOf: what gets its own post', () => {
     expect(score('sahel-insurgency', killed(MASS_DEATHS - 1))).toBeLessThan(RELEVANCE_MIN);
     expect(score('sahel-insurgency', killed(MASS_DEATHS), 1, { unverified: true })).toBeLessThan(RELEVANCE_MIN);
     expect(score('sahel-insurgency', 'Mine collapse in South Kivu killed 60 in 2019, inquiry finds')).toBeLessThan(RELEVANCE_MIN);
+  });
+
+  it('ten dead go out once a second outlet tells it; nine, one outlet or a sum of days do not', () => {
+    const crash = (n: number) => `Passenger vehicle falls into ravine in Chiapas, leaving at least ${n} dead`;
+    expect(score('mexico', crash(11), 2)).toBeGreaterThanOrEqual(RELEVANCE_MIN);
+    expect(score('mexico', crash(11), 2, { recentPosts: 2 })).toBeGreaterThanOrEqual(RELEVANCE_MIN);
+    expect(score('mexico', crash(MANY_DEATHS), 1)).toBeLessThan(RELEVANCE_MIN);
+    expect(score('mexico', crash(MANY_DEATHS - 1), 2)).toBeLessThan(RELEVANCE_MIN);
+    expect(score('mexico', crash(MANY_DEATHS), 2, { unverified: true })).toBeLessThan(RELEVANCE_MIN);
+    expect(score('ukraine-war', 'OCHA reports over 10 killed in three days', 2)).toBeLessThan(RELEVANCE_MIN);
+    expect(score('ukraine-war', 'Russian attacks kill 11 across Ukraine over past day', 2)).toBeLessThan(RELEVANCE_MIN);
   });
 
   it('a running toll or a study of months of deaths is a figure, not deaths today', () => {
