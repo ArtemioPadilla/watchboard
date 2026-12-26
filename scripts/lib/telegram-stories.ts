@@ -24,7 +24,7 @@
 import { similarity, type Pool } from '../../src/lib/coverage/cluster.js';
 import { tokens } from '../../src/lib/coverage/text.js';
 import { clipAtWord } from './breaking-digest.js';
-import { reportedDeaths } from './telegram-relevance.js';
+import { deathsOfTheStory } from './telegram-relevance.js';
 
 /** A story with nothing new for this long is over: the next news of it is a message. */
 export const STORY_QUIET_HOURS = 36;
@@ -84,7 +84,7 @@ const KIND_WORDS: Readonly<Record<Exclude<StoryKind, 'deaths'>, RegExp>> = {
 };
 
 export function storyKinds(title: string): StoryKind[] {
-  const out: StoryKind[] = reportedDeaths(title) > 0 ? ['deaths'] : [];
+  const out: StoryKind[] = deathsOfTheStory(title) > 0 ? ['deaths'] : [];
   for (const [k, re] of Object.entries(KIND_WORDS)) if (re.test(title)) out.push(k as StoryKind);
   return out;
 }
@@ -124,7 +124,7 @@ export function isOpen(s: Pick<OpenStory, 'sentAt' | 'post'>, now: Date): boolea
  */
 export function storyOf(f: StoryFacts, open: readonly OpenStory[], pool: Pick<Pool, 'idf' | 'distinctiveIdf'>): StoryMatch | null {
   const own = tokens(f.title);
-  const deaths = reportedDeaths(f.title);
+  const deaths = deathsOfTheStory(f.title);
   let best: StoryMatch | null = null;
   for (const story of open) {
     let m: Omit<StoryMatch, 'story'> | null = null;
@@ -136,7 +136,7 @@ export function storyOf(f: StoryFacts, open: readonly OpenStory[], pool: Pick<Po
         if (s.common < STORY_MIN_COMMON) continue;
         const near = s.score >= SAME_STORY || (story.post.tracker === f.tracker && s.score >= SAME_STORY_OWN_TRACKER && (s.distinctive >= 1 || s.common > STORY_MIN_COMMON));
         // A lower toll in like words is another attack, not the same one: "kills 12" after "kills 16".
-        const told = reportedDeaths(title);
+        const told = deathsOfTheStory(title);
         if (!near || (s.score < SAME_FACT && deaths > 0 && told > deaths)) continue;
         if (!m || s.score > m.score) m = { how: s.score >= SAME_FACT ? 'same fact' : 'same story', score: s.score };
       }
@@ -158,8 +158,8 @@ export type StoryStep =
 export function storyStep(f: StoryFacts, m: StoryMatch, relevance: number, bar: number): StoryStep {
   const { post } = m.story;
   // For an event already told, the new toll is in the update's sentence before its title says it.
-  const deaths = Math.max(reportedDeaths(f.title), m.how === 'event' ? reportedDeaths(f.summary) : 0);
-  const told = Math.max(post.deaths, ...post.titles.map(reportedDeaths));
+  const deaths = Math.max(deathsOfTheStory(f.title), m.how === 'event' ? deathsOfTheStory(f.summary) : 0);
+  const told = Math.max(post.deaths, ...post.titles.map(deathsOfTheStory));
   if (relevance >= bar) {
     if (deaths > 0 && post.deaths === 0) return { step: 'message', why: `first deaths (${deaths})` };
     if (post.deaths > 0 && deaths >= Math.max(post.deaths * 2, post.deaths + 10)) return { step: 'message', why: `toll from ${post.deaths} to ${deaths}` };

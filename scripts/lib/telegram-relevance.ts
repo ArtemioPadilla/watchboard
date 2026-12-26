@@ -37,12 +37,20 @@ import { worthinessSignals } from './alert-worthiness.js';
  * between 40 and 54 is told by two or three outlets ("EU fines TikTok…",
  * "Four drones intercepted over Riyadh…") and stays in the evening roundup.
  * Nine independent outlets reach it whatever the headline says; two outlets
- * need some fourteen deaths; one outlet needs MASS_DEATHS.
+ * need MANY_DEATHS; one outlet needs MASS_DEATHS.
  */
 export const RELEVANCE_MIN = 55;
 
 /** This many deaths in one event reach the bar on the first outlet's word: waiting for a second would be late. */
 export const MASS_DEATHS = 50;
+
+/**
+ * This many deaths in one event reach the bar once two independent outlets tell
+ * it. A van in a ravine in Chiapas with 11 dead stayed one point short, and the
+ * owner asked for such an accident to have its message (25 Dec 2026).
+ */
+export const MANY_DEATHS = 10;
+export const MANY_DEATHS_OUTLETS = 2;
 
 export const RELEVANCE = {
   /** Points per doubling of the independent outlets: 2 → 18, 4 → 36, 8 → 54. */
@@ -73,6 +81,8 @@ const CUMULATIVE = /\b(?:toll|confirmed|cumulative|total|estimates?|estimated|st
 const HIGH_OFFICE = /\b(?:president|prime minister|chancellor|king|queen|pope)\b/i;
 /** Verdicts the event words miss ("votes 15 guilty, 4 not guilty"). */
 const VERDICT = /\b(?:found guilty|convicts?|votes? \d+ guilty|guilty verdict|acquit(?:s|ted))\b/i;
+/** Deaths added up over a time ("in three days", "over past day"): not one event. */
+const OVER_A_TIME = /\b(?:in|over|during|within)(?: the)?(?: past| last)?(?: [\w-]+)? (?:day|days|weeks?|months?|hours)\b|\bthis (?:week|month|winter|year)\b/i;
 const TAKES_OR_LEAVES = /\b(?:confirmed as|succeeds|appointed|named|sworn|swears in|elected|resigns|resigned|ousted|steps down|remov(?:es|ed|ing))\b/i;
 /** "Ukraine strikes Kerch rail bridge": strikes as what somebody did, which alert-worthiness leaves out because it is mostly a noun. */
 const STRIKES_VERB = /^(?:\p{Lu}[\p{L}'’-]+ ){1,3}(?:strikes|attacks|invades|bombards) (?!on\b|in\b|at\b|kill|hit|leav|forc|continu|injur|wound)|\bcarr(?:ies|ied) out (?:\w+ )?(?:air ?)?strikes?\b/u;
@@ -115,18 +125,26 @@ const DEATH_COUNTS: readonly RegExp[] = [
 const NO_DEATH = /\b(?:death (?:penalty|sentences?|row|threats?)|dead ?(?:sea|line|lock|heat|end)|kill switch)\b/gi;
 const REPORTS_DEATH = /\b(?:kill(?:s|ed|ing)?|dead|deaths?|dies|died|slain|assassinated|massacred?)\b/i;
 
-/** The largest number of deaths the headline reports; 1 for a death without a figure, 0 for none. */
-export function reportedDeaths(title: string): number {
-  const text = title.replace(NO_DEATH, ' ');
-  let best = 0;
-  for (const re of DEATH_COUNTS) {
-    for (const m of text.matchAll(re)) {
-      const raw = m[1].toLowerCase();
-      best = Math.max(best, NUMBER_WORD[raw] ?? Number(raw.replace(/,/g, '')));
-    }
-  }
-  return best || (REPORTS_DEATH.test(text) ? 1 : 0);
+/** Every number of deaths a text gives; 1 for a death without a figure. */
+function deathCounts(text: string): number[] {
+  const plain = text.replace(NO_DEATH, ' ');
+  const counts = DEATH_COUNTS.flatMap((re) => [...plain.matchAll(re)].map((m) => {
+    const raw = m[1].toLowerCase();
+    return NUMBER_WORD[raw] ?? Number(raw.replace(/,/g, ''));
+  })).filter((n) => n > 0);
+  return counts.length ? counts : REPORTS_DEATH.test(plain) ? [1] : [];
 }
+
+/** The largest number of deaths the headline reports; 1 for a death without a figure, 0 for none. */
+export const reportedDeaths = (title: string): number => Math.max(0, ...deathCounts(title));
+
+/**
+ * The same without a running total: "11 killed… 74,944 since October 2023" is
+ * 11. A story's toll is compared with this one: that total read as a toll that
+ * had doubled, and sent the same message again.
+ */
+export const deathsOfTheStory = (text: string): number =>
+  Math.max(0, ...deathCounts(text).filter((n) => n < CUMULATIVE_DEATHS || !CUMULATIVE.test(text)));
 
 /** "…, France 24 reports", "…, citing Anadolu Agency": who says so, not what happened ("24" is not a figure). */
 export function withoutAttribution(title: string): string {
@@ -200,9 +218,12 @@ export function relevanceOf(input: RelevanceInput): Relevance {
   const repeats = Math.min(2, input.recentPosts ?? 0);
   if (repeats) parts.push([`${repeats} recent post(s) of the tracker`, R.repeat * repeats]);
   let score = Math.max(0, Math.min(100, parts.reduce((n, [, p]) => n + p, 0)));
-  const mass = deaths >= MASS_DEATHS && !cumulative && !past && !input.unverified && !s.feature && !s.reactionLead.length;
-  if (mass && score < RELEVANCE_MIN) {
-    parts.push(['mass deaths, first report', RELEVANCE_MIN - score]);
+  const today = !cumulative && !past && !input.unverified && !s.feature && !s.reactionLead.length;
+  const floor = !today ? null
+    : deaths >= MASS_DEATHS ? 'mass deaths, first report'
+    : deaths >= MANY_DEATHS && outlets >= MANY_DEATHS_OUTLETS && !OVER_A_TIME.test(title) ? `${MANY_DEATHS} dead or more, ${MANY_DEATHS_OUTLETS} outlets or more` : null;
+  if (floor && score < RELEVANCE_MIN) {
+    parts.push([floor, RELEVANCE_MIN - score]);
     score = RELEVANCE_MIN;
   }
   return { score, why: parts.map(([l, p]) => `${l} ${p > 0 ? '+' : ''}${p}`).join(', ') || 'nothing measurable' };
