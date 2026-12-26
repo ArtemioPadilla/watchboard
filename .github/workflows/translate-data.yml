@@ -338,7 +338,7 @@ jobs:
           # Anything changed under trackers/ or i18n/ is still undone before
           # the replies are applied.
           claude_args: >-
-            --allowedTools "Read,Edit(/.translate/out-*.json)"
+            --allowedTools "Read,Edit(/.translate/out-*.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
@@ -391,7 +391,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.translate/out-*.json)"
+            --allowedTools "Read,Edit(/.translate/out-*.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
@@ -440,7 +440,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.translate/out-*.json)"
+            --allowedTools "Read,Edit(/.translate/out-*.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.

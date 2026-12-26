@@ -337,7 +337,7 @@ jobs:
           # tools; "/x" is relative to the checkout. This agent edits one
           # file, the kpis.json of the slug the snapshot validated.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/kpis.json),Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/kpis.json),Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"kpis":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"outcome":{"type":"string","enum":["changed","verified","not_found"]},"sources":{"type":"array","items":{"type":"string"}},"note":{"type":"string"}},"required":["id","outcome","sources"]}},"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0}},"required":["kpis"]}'
           prompt: |

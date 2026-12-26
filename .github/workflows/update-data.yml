@@ -626,7 +626,7 @@ jobs:
           # Edit tools; "/x" is relative to the checkout. JSON files under
           # this tracker's data/ only, the same slug the snapshot validated.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
           prompt: |
@@ -1661,7 +1661,7 @@ jobs:
           # Edit(<path>) instead of a bare Write/Edit (round 3, N6): it may
           # write JSON under trackers/ and nowhere else on the runner.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/**/*.json),Glob,Grep"
+            --allowedTools "Read,Edit(/trackers/**/*.json),Glob,Grep" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the fix agent's writes
@@ -2062,7 +2062,7 @@ jobs:
           # timeout_minutes is not a valid input for this action; the
           # step's own timeout-minutes (above) bounds it instead.
           claude_args: >-
-            --allowedTools "Read,Edit(/public/_social/raw-queue.json)"
+            --allowedTools "Read,Edit(/public/_social/raw-queue.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 15 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Read the file public/_social/prompt-latest.txt — it contains a complete prompt for generating a social media queue.

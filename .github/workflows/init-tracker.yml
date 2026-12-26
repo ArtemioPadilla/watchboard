@@ -325,7 +325,7 @@ jobs:
           # tracker only; the slug is the one "Verify tracker does not
           # already exist" and the snapshot checked.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the init agent's writes
@@ -659,7 +659,7 @@ jobs:
           # Edit(<path>) instead of a bare Write/Edit (round 3, N6, see the
           # init job): JSON files of this tracker and nowhere else on the runner.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json),Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 80 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the seed agent's writes

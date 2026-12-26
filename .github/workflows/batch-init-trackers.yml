@@ -188,7 +188,7 @@ jobs:
           # No bare Write or Edit: the rules built by the snapshot step,
           # README.md and the JSON files of each new tracker.
           claude_args: >-
-            --allowedTools "Read,${{ steps.confine.outputs.edit_rules }},Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,${{ steps.confine.outputs.edit_rules }},Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 200 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the agent's writes
