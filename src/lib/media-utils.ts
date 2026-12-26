@@ -384,6 +384,15 @@ export function firstThumbnail<T extends ThumbItem>(
   return sized === hit.thumbnail ? hit : { ...hit, thumbnail: sized };
 }
 
+/** An alert's picture, on a phone: about 1.5 screens wide in CSS pixels. */
+export const ALERT_IMAGE_WIDTH = 640;
+
+/** The photo a browser alert shows for an event; undefined when it has none a browser may draw (the alert then keeps the topic's card). */
+export function alertPicture(media: readonly ThumbItem[] | undefined | null): string | undefined {
+  const url = firstThumbnail(media, { width: ALERT_IMAGE_WIDTH })?.thumbnail;
+  return url?.startsWith('https://') ? url : undefined;
+}
+
 /** The event page's media grid draws a picture up to ~300 CSS px wide (two columns of a 680 px article). */
 export const EVENT_PAGE_IMAGE_WIDTH = 640;
 

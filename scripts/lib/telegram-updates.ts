@@ -154,6 +154,7 @@ export interface EventLike {
   detail?: string;
   status?: string;
   sources?: EventSourceLike[];
+  media?: { url?: string; thumbnail?: string; suspect?: boolean; bytes?: number }[];
   /** Date of the daily partition the event is filed in (YYYY-MM-DD). */
   partitionDate: string;
 }

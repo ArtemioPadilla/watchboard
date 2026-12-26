@@ -93,6 +93,27 @@ describe('"Every update"', () => {
   });
 });
 
+describe('the picture of an alert', () => {
+  const images = () => send.mock.calls.map(([, payload]) => (JSON.parse(payload) as { image: string }).image);
+  const card = 'https://watchboard.dev/og/peru.png';
+  it('is the photo of the news it tells, from the feed or the notice, with no request of its own', async () => {
+    const w = world({ ana: { trackers: ['peru'], categories: ['breaking', 'daily'] } });
+    const media = '<media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://img.example/a.jpg?w=640&amp;q=80" medium="image"></media:content>';
+    w.pages[FEED_URL] = () => new Response(feed(item('peru', 'a', 'A').replace('<category>', `${media}<category>`)));
+    w.pages[NOTICES_URL] = () => Response.json({ version: 1, notices: [notice('n1', ['peru'], { image: 'https://img.example/n.jpg' })] });
+    await w.run();
+    expect(images()).toEqual(['https://img.example/n.jpg', 'https://img.example/a.jpg?w=640&q=80']);
+    expect(w.asked).toHaveLength(2);
+  });
+  it("is the topic's card when the news has no photo, or not one over https", async () => {
+    const w = world({ ana: { trackers: ['peru'], categories: ['breaking', 'daily'] } });
+    w.pages[FEED_URL] = () => new Response(feed(item('peru', 'a', 'A')));
+    w.pages[NOTICES_URL] = () => Response.json({ version: 1, notices: [notice('n1', ['peru'], { image: 'http://img.example/n.jpg' })] });
+    await w.run();
+    expect(images()).toEqual([card, card]);
+  });
+});
+
 describe('"Urgent news"', () => {
   it('is what the Telegram channel sent, at once, and its event is not told again as an update', async () => {
     const w = world({ ana: { trackers: ['peru'], categories: ['breaking', 'daily'] }, leo: { trackers: ['latam'], categories: ['breaking'] }, eva: { trackers: ['peru'], categories: ['daily'] } });

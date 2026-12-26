@@ -33,6 +33,13 @@ describe('buildPushNotices', () => {
     ] }, NOW).notices).toEqual([]);
   });
 
+  it('carries the photo of its own events, and none when they have none', () => {
+    const log = { entries: [entry({ post: post({ eventIds: ['bare', 'bus'] }) }), entry({ key: 'hourly::b::1', post: post({ eventIds: ['bare'] }) })] };
+    const { notices } = buildPushNotices(log, NOW, (t, id) => (t === 'peru' && id === 'bus' ? 'https://img.example/bus.jpg' : undefined));
+    expect(notices.map((n) => n.image)).toEqual(['https://img.example/bus.jpg', undefined]);
+    expect('image' in notices[1]).toBe(false);
+  });
+
   it('newest first, with a short body', () => {
     const { notices } = buildPushNotices({ entries: [entry({ key: 'hourly::a::1', sentAt: at(5) }), entry({ key: 'hourly::b::1', post: post({ text: 'word '.repeat(200) }) })] }, NOW);
     expect(notices.map((n) => n.id)).toEqual(['hourly::b::1', 'hourly::a::1']);

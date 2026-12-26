@@ -64,3 +64,36 @@ export function ogGradientStrips(stripWidth = 8): Strip[] {
     opacity: Number((OG_LEFT_OPACITY - (OG_LEFT_OPACITY - OG_RIGHT_OPACITY) * ((i + 1) / (count + 1))).toFixed(3)),
   }));
 }
+
+export const OG_WIDTH = 1200;
+export const OG_HEIGHT = 630;
+/** The part of the map a reader sees: right of the panel, between the accent line and the bottom bar. */
+export const OG_MAP_VIEW = { left: OG_LEFT_PANEL_END, right: OG_WIDTH, top: 4, bottom: OG_HEIGHT - 55 };
+/** Closest zoom, degrees per pixel: beyond it the 4k texture (0.088 a pixel) is only blur. */
+const MAP_MIN_DEG_PER_PX = 0.065;
+const MAP_PADDING = 1.3;
+
+export interface MapBounds { lonMin: number; lonMax: number; latMin: number; latMax: number }
+export interface MapWindow { lonLeft: number; latTop: number; degPerPx: number }
+
+/**
+ * What the card's 1200×630 background shows of the earth: the topic's bounds,
+ * whole and centred in the part the panel leaves free. They used to be centred
+ * in the full card, so the panel covered the west of every country (Ukraine
+ * was half hidden, India sat against the panel: 25 Dec 2026).
+ *
+ * `lonLeft` may pass ±180 (the map wraps); the poles do not wrap, so a window
+ * that would pass one slides back.
+ */
+export function ogMapWindow(b: MapBounds): MapWindow {
+  const v = OG_MAP_VIEW;
+  const fit = Math.max(((b.lonMax - b.lonMin) * MAP_PADDING) / (v.right - v.left), ((b.latMax - b.latMin) * MAP_PADDING) / (v.bottom - v.top));
+  // Never wider than pole to pole: a worldwide topic fills the card.
+  const degPerPx = Math.min(Math.max(fit, MAP_MIN_DEG_PER_PX), 180 / OG_HEIGHT);
+  const latTop = (b.latMin + b.latMax) / 2 + ((v.top + v.bottom) / 2) * degPerPx;
+  return {
+    lonLeft: (b.lonMin + b.lonMax) / 2 - ((v.left + v.right) / 2) * degPerPx,
+    latTop: Math.min(90, Math.max(-90 + OG_HEIGHT * degPerPx, latTop)),
+    degPerPx,
+  };
+}

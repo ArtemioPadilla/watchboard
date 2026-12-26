@@ -32,16 +32,12 @@ import type { TrackerConfig } from './tracker-config';
 import { SATORI_LEGACY_DEFAULTS } from './satori-defaults';
 import { renderOgPng } from './og-render-pool';
 import { fallbackOgPng } from './og-fallback-png';
-import { ogCardKpis, ogDayBadge, ogDescription, ogGradientStrips, ogKpiLabel } from './og-card';
+import { OG_HEIGHT as HEIGHT, OG_WIDTH as WIDTH, ogCardKpis, ogDayBadge, ogDescription, ogGradientStrips, ogKpiLabel, ogMapWindow } from './og-card';
 import { topicOpen } from './page-frame';
 import { metaEnglish, NO_FALLBACK } from './fallback-lang';
 import { localText, localValue, topicName } from './local-text';
 import { topicStory } from './topic-stories';
 import { domainName, plain, TOPIC_TEXT } from './topic-view';
-
-// ── Dimensions ──
-const WIDTH = 1200;
-const HEIGHT = 630;
 
 // ── KPI color map ──
 const KPI_COLORS: Record<string, string> = {
@@ -93,39 +89,29 @@ async function processEarthBackground(
   const imgW = metadata.width!;
   const imgH = metadata.height!;
 
-  // Expand bounds to minimum span
-  let lonSpan = bounds.lonMax - bounds.lonMin;
-  let latSpan = bounds.latMax - bounds.latMin;
-  const lonCenter = (bounds.lonMin + bounds.lonMax) / 2;
-  const latCenter = (bounds.latMin + bounds.latMax) / 2;
-  if (lonSpan < 60) lonSpan = 60;
-  if (latSpan < 30) latSpan = 30;
+  // Equirectangular: one scale for both axes, so the window's shape is the card's.
+  const win = ogMapWindow(bounds);
+  const perDeg = imgW / 360;
+  const cropW = Math.min(imgW, Math.round(WIDTH * win.degPerPx * perDeg));
+  const cropH = Math.min(imgH, Math.round(HEIGHT * win.degPerPx * perDeg));
+  const top = Math.min(imgH - cropH, Math.max(0, Math.round((90 - win.latTop) * perDeg)));
+  const left = ((Math.round((win.lonLeft + 180) * perDeg) % imgW) + imgW) % imgW;
 
-  // Add 15% padding each side
-  lonSpan *= 1.3;
-  latSpan *= 1.3;
+  // A window across the 180° meridian is two pieces of the texture side by side.
+  const piece = (x: number, width: number) => sharp(texturePath).extract({ left: x, top, width, height: cropH });
+  const beforeEdge = Math.min(cropW, imgW - left);
+  let crop = piece(left, beforeEdge);
+  if (beforeEdge < cropW) {
+    const [a, b] = await Promise.all([crop.png().toBuffer(), piece(0, cropW - beforeEdge).png().toBuffer()]);
+    crop = sharp(await sharp({ create: { width: cropW, height: cropH, channels: 3, background: '#000000' } })
+      .composite([{ input: a, left: 0, top: 0 }, { input: b, left: beforeEdge, top: 0 }]).png().toBuffer());
+  }
 
-  // Clamp to valid range
-  const lonMin = Math.max(-180, lonCenter - lonSpan / 2);
-  const lonMax = Math.min(180, lonCenter + lonSpan / 2);
-  const latMin = Math.max(-90, latCenter - latSpan / 2);
-  const latMax = Math.min(90, latCenter + latSpan / 2);
-
-  // Convert to pixel coordinates (equirectangular projection)
-  const x1 = Math.floor(((lonMin + 180) / 360) * imgW);
-  const x2 = Math.ceil(((lonMax + 180) / 360) * imgW);
-  const y1 = Math.floor(((90 - latMax) / 180) * imgH); // latMax = top of image
-  const y2 = Math.ceil(((90 - latMin) / 180) * imgH);
-
-  const cropW = Math.min(x2 - x1, imgW - x1);
-  const cropH = Math.min(y2 - y1, imgH - y1);
-
-  const processed = await sharp(texturePath)
-    .extract({ left: x1, top: y1, width: cropW, height: cropH })
+  const processed = await crop
     .linear(2.0, 0)
     .modulate({ brightness: 1.3 })
     .blur(1.0)
-    .resize(1200, 630, { fit: 'cover' })
+    .resize(WIDTH, HEIGHT, { fit: 'fill' })
     .png()
     .toBuffer();
 
