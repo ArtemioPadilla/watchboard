@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T05:32:37.323Z",
+  "updatedAt": "2026-12-26T05:34:49.663Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -38,7 +38,7 @@
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-26T00:43:08.653Z",
-      "detail": "heavy scan (hourly-scan.yml) failing: 4 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
+      "detail": "heavy scan (hourly-scan.yml) failing: 5 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
     },
     "wf:metrics-daily.yml": {
       "since": "2026-12-26T05:32:37.323Z",
@@ -253,6 +253,16 @@
       "step": "Fail if a configured collector failed",
       "error": "Collector(s) failed: images — see their step logs",
       "signature": "metrics-daily.yml|collect|Fail if a configured collector failed|Collector(s) failed: images — see their step logs",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51903364625": {
+      "runId": 51903364625,
+      "at": "2026-12-26T05:34:21Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
       "transient": false,
       "doNotRerun": false
     }
