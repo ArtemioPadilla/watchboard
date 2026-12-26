@@ -20,6 +20,7 @@
  *
  * Pure: no I/O.
  */
+import { alertPicture } from './media-utils';
 import type { DigestEntry, TimelineEra } from './schemas';
 import { eventPermalink } from './event-slug';
 import { flattenTimelineEvents, type FlatEvent } from './timeline-utils';
@@ -55,6 +56,11 @@ export function guidXml(guid: string): string {
   return `<guid isPermaLink="false">${guid.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</guid>`;
 }
 
+/** The event's photo, for readers that draw one and for the browser alerts (worker/handlers/cron.ts). The namespace goes on the element: no feed has to declare it. */
+export function pictureXml(url: string | undefined): string {
+  return url ? `<media:content xmlns:media="http://search.yahoo.com/mrss/" url="${url.replace(/&(?!amp;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}" medium="image"></media:content>` : '';
+}
+
 export interface FeedItem { title: string; pubDate: Date; link: string; description: string; customData: string }
 
 const DAY_MS = 86_400_000;
@@ -75,7 +81,7 @@ export function eventFeedItem(slug: string, e: FlatEvent, basePath: string, site
     pubDate: eventPubDate(e),
     link: eventPermalink(slug, e.resolvedDate, e.id, basePath),
     description: withDisclosure(text),
-    customData: `${guidXml(new URL(`${basePath}${slug}/#event-${e.id}`, site).href)}<category>${category}</category>`,
+    customData: `${guidXml(new URL(`${basePath}${slug}/#event-${e.id}`, site).href)}${pictureXml(alertPicture(e.media))}<category>${category}</category>`,
   };
 }
 
