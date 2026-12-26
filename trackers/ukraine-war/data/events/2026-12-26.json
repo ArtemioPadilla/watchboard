@@ -1,11 +1,53 @@
 [
   {
     "id": "russia-missiles-kyiv-hour-after-christmas-truce-dec-26-2026",
-    "title": "Russia fires ballistic missiles at Kyiv an hour after the Christmas truce ends",
+    "title": "Russian missiles kill one in Kyiv and cut water and power an hour after the truce ends",
     "year": "Dec 26, 2026",
     "type": "conflict.assault",
-    "detail": "The first explosions were heard at about 12:05 am on Saturday, Dec. 26, an hour after the two-day Christmas ceasefire ended. Mayor Vitali Klitschko said an infrastructure facility had been hit and told residents to stay in shelters. Water was disrupted on the city's left bank and in parts of the right bank, and power was cut in some areas. A second ballistic alert followed at 2:11 am, and the city administration said a five-story apartment building in the Desnianskyi district was damaged. At least 11 people were injured, according to the city's military administration.",
+    "detail": "A 52-year-old man died in hospital and at least 14 people were injured, seven of them critically, after ballistic missiles hit Kyiv from about 12:05 am on Dec. 26. Mayor Vitali Klitschko said a strike on an infrastructure facility left the entire left bank and parts of the right bank without water. By afternoon four districts still had none. Energy company DTEK restored power to 265,000 homes, but part of the left bank was still dark and emergency cuts were in force. Russia's Defense Ministry said it hit a heat and power plant that it claims supplied the Ukrainian military. Across Ukraine, Russian attacks killed at least four people and injured 25 over the past day, including the Kyiv victims, the Kyiv Independent counted.",
     "sources": [
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/russian-attacks-across-ukraine-kill-4-injure-25-as-moscow-targets-energy-infrastructure-in-kyiv/",
+        "pole": "western",
+        "publishedAt": "2026-12-26T11:57:00Z"
+      },
+      {
+        "name": "NV",
+        "tier": 2,
+        "url": "https://english.nv.ua/nation/kyiv-attack-after-truce-districts-without-water-klitschko-shows-video-of-damage-50671093.html",
+        "pole": "western",
+        "publishedAt": "2026-12-26T13:58:00Z"
+      },
+      {
+        "name": "ITV News",
+        "tier": 2,
+        "url": "https://www.itv.com/news/2026-12-26/russian-missiles-and-drones-pummel-ukraine-hours-after-christmas-ceasefire-ends",
+        "pole": "western",
+        "publishedAt": "2026-12-26T12:39:30Z"
+      },
+      {
+        "name": "CBS News",
+        "tier": 2,
+        "url": "https://cbsnews.com/news/russia-ukraine-christmas-ceasefire-ends-attacks",
+        "pole": "western",
+        "publishedAt": "2026-12-26T13:24:00Z"
+      },
+      {
+        "name": "Ukrinform",
+        "tier": 2,
+        "url": "https://www.ukrinform.net/rubric-ato/4199090-one-killed-14-injured-in-overnight-russian-attack-on-kyiv.html",
+        "pole": "western",
+        "publishedAt": "2026-12-26T09:34:00Z"
+      },
+      {
+        "name": "LB.ua",
+        "tier": 3,
+        "url": "https://en.lb.ua/news/2026/12/26/56260_dtek_restores_power_265000_kyiv.html",
+        "pole": "western",
+        "publishedAt": "2026-12-26T07:33:00Z"
+      },
       {
         "name": "Kyiv Independent",
         "tier": 2,
@@ -31,7 +73,76 @@
     "media": [],
     "eventConfidence": "official_claim",
     "confidence": "high",
-    "lastUpdated": "2026-12-26T03:15:00Z",
-    "whyItMatters": "Both sides had held off on major long-range strikes during the pause, and the next truce does not start until Dec. 30."
+    "lastUpdated": "2026-12-26T15:54:00Z",
+    "whyItMatters": "Both sides had held off on major long-range strikes during the pause, and the next truce does not start until Dec. 30.",
+    "weaponTypes": [
+      "ballistic"
+    ],
+    "confidenceReason": "Several tier 2 outlets relaying Kyiv's mayor, the emergency service, DTEK and Russia's Defense Ministry. Outlets give 13 or 14 injured in Kyiv; the nationwide count of 25 uses 13."
+  },
+  {
+    "id": "russian-bombs-sloviansk-kill-two-dec-26-2026",
+    "year": "Dec 26, 2026",
+    "title": "Russian aerial bombs kill two in Sloviansk, city official says",
+    "type": "conflict.assault",
+    "detail": "The bombs hit an apartment building in the city center and an area of private houses at about 8:50 am on Saturday, Dec. 26. Vadym Liakh, head of the city's military administration, said two deaths had been reported as of 3 pm and that people might still be under the rubble. Rescuers pulled out an injured woman, who was taken to hospital. Liakh said 11 apartment buildings, 10 private houses and a bridge were damaged or destroyed, and that Russia used FAB-250 and FAB-500 bombs.",
+    "whyItMatters": "The strike came less than 10 hours after the 48-hour Christmas truce ended without an extension.",
+    "sources": [
+      {
+        "name": "Interfax-Ukraine",
+        "tier": 3,
+        "url": "https://en.interfax.com.ua/news/general/1258240.html",
+        "pole": "western",
+        "publishedAt": "2026-12-26T14:58:00Z"
+      },
+      {
+        "name": "LB.ua",
+        "tier": 3,
+        "url": "https://en.lb.ua/news/2026/12/26/56306_russian_air_strike_sloviansk.html",
+        "pole": "western",
+        "publishedAt": "2026-12-26T11:02:00Z"
+      },
+      {
+        "name": "Ukrinform",
+        "tier": 2,
+        "url": "https://www.ukrinform.net/rubric-ato/4199109-russian-forces-strike-sloviansk-with-aerial-bombs-killing-one-and-injuring-another.html",
+        "pole": "western",
+        "publishedAt": "2026-12-26T11:00:00Z"
+      }
+    ],
+    "media": [],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "All three outlets relay the head of the city's military administration. Only Interfax-Ukraine carries the later toll of two; the earlier reports say one killed.",
+    "lastUpdated": "2026-12-26T15:54:00Z"
+  },
+  {
+    "id": "zelensky-warns-russia-mass-strike-end-of-year-dec-26-2026",
+    "year": "Dec 26, 2026",
+    "title": "Zelensky says Russia is saving up missiles for a mass strike in the last days of 2026",
+    "type": "diplomacy.statement",
+    "detail": "President Volodymyr Zelensky said on Dec. 26 that military intelligence chief Oleh Ivashchenko had briefed him on the plan. \"They are accumulating missiles for the final days of this year,\" he said, according to Kyiv Post. Ukraine will warn its partners and wants the United States to do more to protect diplomacy. Zelensky said Russia had fired 11 ballistic missiles since the truce ended, some of them North Korean, at energy, water and transport targets. At least 3,000 buildings in Kyiv have no heating.",
+    "whyItMatters": "Russia and Ukraine have agreed a second 48-hour truce around New Year, and Zelensky's warning covers the days just before it.",
+    "sources": [
+      {
+        "name": "Kyiv Post",
+        "tier": 2,
+        "url": "https://www.kyivpost.com/post/94031",
+        "pole": "western",
+        "publishedAt": "2026-12-26T14:32:00Z"
+      },
+      {
+        "name": "LIGA.net",
+        "tier": 3,
+        "url": "https://news.liga.net/en/war/news/zelensky-ballistics-from-the-dprk-targeted-energy-russians-are-preparing-a-new-massive-strike",
+        "pole": "western",
+        "publishedAt": "2026-12-26T13:30:00Z"
+      }
+    ],
+    "media": [],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Kyiv Post and LIGA.net relay Zelensky's own statement, based on Ukrainian military intelligence; not independently confirmed.",
+    "lastUpdated": "2026-12-26T15:54:00Z"
   }
 ]

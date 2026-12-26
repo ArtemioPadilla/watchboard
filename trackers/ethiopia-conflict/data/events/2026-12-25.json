@@ -2,9 +2,9 @@
   {
     "id": "sudan-army-clashes-rsf-ethiopia-border-dec-25",
     "year": "Dec 25, 2026",
-    "title": "Sudan's army says it is fighting RSF forces that crossed from Ethiopia",
+    "title": "Sudan's army says it repelled RSF forces that crossed from Ethiopia",
     "type": "conflict.assault",
-    "detail": "Sudan's army said paramilitary Rapid Support Forces (RSF) crossed from Ethiopia at dawn on Friday and attacked its positions in Gedaref state. Military sources told Al Jazeera the army repelled an assault near the border town of Gallabat and the attackers withdrew into Ethiopia. Gedaref's governor said attacks with more than 20 drones hit several locations. AFP reported three people killed by drone strikes in Gedaref city the same day. Sudan's foreign ministry blamed Ethiopia and asked the African Union for an emergency meeting. A day earlier, Ethiopia had said no attacks on Sudan would be launched from its territory.",
+    "detail": "Sudan's army said paramilitary Rapid Support Forces (RSF) crossed from Ethiopia at dawn on Friday and attacked its positions in Gedaref state. It said it repelled the assault near the border town of Gallabat and that the attackers withdrew into Ethiopia. The RSF-led alliance Tasis said instead that it captured Gallabat. Neither account could be independently verified. AFP reported three people killed by drone strikes in Gedaref city the same day. Sudan's foreign ministry blamed Ethiopia and asked the African Union for an emergency meeting. A day earlier, Ethiopia had said no attacks on Sudan would be launched from its territory.",
     "sources": [
       {
         "name": "Anadolu Agency",
@@ -22,14 +22,20 @@
       {
         "name": "Arab News (AFP)",
         "tier": 2,
-        "url": "https://www.arabnews.com/middle-east/three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia-3017734",
+        "url": "https://www.arabnews.com/middle-east/three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia-3017810",
         "pole": "middle_eastern",
-        "publishedAt": "2026-12-25T07:34:30Z"
+        "publishedAt": "2026-12-26T04:10:00Z"
+      },
+      {
+        "name": "Al-Monitor (Reuters)",
+        "tier": 2,
+        "url": "https://www.al-monitor.com/originals/2026/12/sudans-military-and-rival-rsf-battle-near-ethiopian-border",
+        "pole": "western"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "The crossing from Ethiopia is a claim by Sudan's army and military sources; no independent confirmation, and Ethiopia had not answered this specific report.",
+    "confidenceReason": "The crossing from Ethiopia is a claim by Sudan's army with no independent confirmation; Ethiopia rejects claims that the attack came from its territory.",
     "whyItMatters": "The reported fighting comes a day after Ethiopia said it was neutral in Sudan's war and that no attack on Sudan would be launched from its territory.",
     "media": [
       {
@@ -44,5 +50,31 @@
         "bytes": 83130
       }
     ]
+  },
+  {
+    "id": "metema-genda-wuha-civilians-wounded-border-fire-dec-25",
+    "year": "Dec 25, 2026",
+    "title": "Fire from Sudan's border battle wounds civilians in Ethiopia, residents and officials say",
+    "type": "conflict.assault",
+    "detail": "Artillery fire hit houses and gas stations inside Ethiopia on Friday, during the fighting around the Sudanese border town of Gallabat, a local administrator and two residents told Reuters. The administrator said many civilians were injured. One resident saw about 50 wounded civilians at a hospital in the town of Genda Wuha. In the border town of Metema, shelling near a police station injured 12 people, a hospital source told Mada Masr. The outlet said Sudan's army had used artillery, airstrikes and drones that reached into Metema. Reuters did not say who fired.",
+    "sources": [
+      {
+        "name": "Al-Monitor (Reuters)",
+        "tier": 2,
+        "url": "https://www.al-monitor.com/originals/2026/12/sudans-military-and-rival-rsf-battle-near-ethiopian-border",
+        "pole": "western"
+      },
+      {
+        "name": "Mada Masr",
+        "tier": 3,
+        "url": "https://www.madamasr.com/en/2026/12/26/news/u/rsf-launches-ground-offensive-in-gadarif-democratic-bloc-umma-party-face-inner-turmoil-rsf-seizes-blue-nile-gold-mines-kabbashi-restates-settlement-terms/",
+        "pole": "middle_eastern"
+      }
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The accounts come from residents, a local administrator and a hospital source; there is no official toll and the figures of the two outlets differ in place and count.",
+    "whyItMatters": "It shows Sudan's war reaching civilians on the Ethiopian side of the border, a day after Ethiopia restated its neutrality.",
+    "media": []
   }
 ]

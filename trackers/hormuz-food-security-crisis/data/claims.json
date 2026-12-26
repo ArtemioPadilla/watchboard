@@ -13,9 +13,21 @@
     "resolution": "As of Dec 25, 2026, oil still crosses: Kpler put clearance at about 70% of the prewar level in the week to Dec 22. Iran says reopening depends on the US ending the war, and tankers are still being attacked.",
     "status": "contested",
     "sources": [
-      { "name": "Gulf News", "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599", "tier": 2 },
-      { "name": "The National", "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/", "tier": 2 },
-      { "name": "Iran International", "url": "https://www.iranintl.com/en/202612259263", "tier": 2 }
+      {
+        "name": "Gulf News",
+        "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599",
+        "tier": 2
+      },
+      {
+        "name": "The National",
+        "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/",
+        "tier": 2
+      },
+      {
+        "name": "Iran International",
+        "url": "https://www.iranintl.com/en/202612259263",
+        "tier": 2
+      }
     ],
     "lastUpdated": "2026-12-25"
   },
@@ -244,5 +256,37 @@
     "resolution": "Largely resolved in Wright's favor — Saudi Arabia restarted the East-West pipeline Sep 22, roughly 11-12 days after the Sep 10-11 shutdown, at a reduced pumping rate, with Aramco targeting a return toward the pipeline's normal ~4 million bpd capacity. A security source cautioned full commercial resumption could still take additional weeks, so the outside estimates were not entirely wrong either, but the restart landed far closer to Wright's 'days' framing than the five-to-six-week repair estimates cited by UK officials and Reuters industry sources in mid-September.",
     "status": "confirmed",
     "lastUpdated": "2026-09-22T20:00:00Z"
+  },
+  {
+    "id": "mines_or_strikes_on_tankers",
+    "question": "Are the tankers near Hormuz hitting mines, or being struck by drones and missiles?",
+    "sideA": {
+      "label": "Iran's armed forces",
+      "text": "They say tankers on routes Iran has not authorized are hitting naval mines, and reported four more on Dec 26, 2026."
+    },
+    "sideB": {
+      "label": "US and shipping bodies",
+      "text": "The US calls the mine reports false. The shipping association BIMCO says ships are being hit by drones and sometimes anti-ship missiles, not mines."
+    },
+    "resolution": "As of Dec 26, 2026, no mine strike has been confirmed. An AFP review published on Dec 19 of reports on about 200 attacks found none that mentions a ship hitting a mine.",
+    "status": "contested",
+    "sources": [
+      {
+        "name": "The New Arab (AFP)",
+        "url": "https://www.newarab.com/news/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis",
+        "tier": 2
+      },
+      {
+        "name": "Asharq Al-Awsat (Reuters)",
+        "url": "https://english.aawsat.com/world/5357073-four-tankers-hit-mines-near-strait-hormuz",
+        "tier": 2
+      },
+      {
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz",
+        "tier": 2
+      }
+    ],
+    "lastUpdated": "2026-12-26"
   }
 ]
