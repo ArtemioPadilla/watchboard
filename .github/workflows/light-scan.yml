@@ -273,6 +273,9 @@ jobs:
         timeout-minutes: 1
         env:
           GH_TOKEN: ${{ github.token }}
+          # With the plan spent, a high candidate still starts a heavy scan
+          # every 6 h, on the other account (scripts/ci/claude-fallback.ts).
+          HAS_FALLBACK_TOKEN: ${{ secrets.CLAUDE_FALLBACK_OAUTH_TOKEN != '' }}
         run: npx tsx scripts/ci/heavy-dispatch.ts dispatch
 
       # A thawed tracker gets a full nightly run right away (the heavy scan

@@ -35,7 +35,8 @@
  * Usage: npx tsx scripts/ci/heavy-dispatch.ts dispatch|guard
  * Env:   GH_TOKEN or GITHUB_TOKEN, GITHUB_REPOSITORY (dispatch);
  *        EVENT_NAME, DISPATCH_REASON, GITHUB_OUTPUT (guard);
- *        GITHUB_STEP_SUMMARY (optional, both)
+ *        GITHUB_STEP_SUMMARY (optional, both);
+ *        HAS_FALLBACK_TOKEN=true (optional, dispatch): CLAUDE_FALLBACK_OAUTH_TOKEN is set
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -130,6 +131,15 @@ export function quotaReserve(q: QuotaHint | undefined, now: Date): { reserve: bo
   if (reset <= nextNightly(now).getTime()) return none(`seven-day window at ${pct}, but it resets (${at} UTC) before the next nightly`);
   return { reserve: true, exhausted: false, detail: `seven-day window at ${pct}, resetting ${at} UTC, after the next nightly: keeping the rest for it` };
 }
+/**
+ * With the plan cut off and the other account's token set
+ * (scripts/ci/claude-fallback.ts), a heavy scan spends that account's window:
+ * only for a candidate >= HIGH_THRESHOLD, and this long after the last
+ * attempt. Four a day at most. The schedule run never uses the other token
+ * (hourly-scan.yml), so its failures, every six hours too, do not count as
+ * attempts: they would keep this from ever being reached.
+ */
+export const FALLBACK_SCAN_INTERVAL_MIN = 360;
 export const WINDOW_HOURS = 6;
 /** Inputs the light scan passes as `reason`; hourly-scan.yml's guard treats anything else as manual. */
 export const DISPATCH_REASONS = ['high', 'pending'] as const;
@@ -198,6 +208,8 @@ export interface DispatchInput {
   policy?: DispatchPolicy;
   /** The newest quota reading (heavy-state.json `quota`, or the nightly's). */
   quota?: QuotaHint;
+  /** The other Max account can take over when the plan is cut off. */
+  fallback?: boolean;
 }
 
 export type DispatchDecision =
@@ -243,20 +255,21 @@ export function decideDispatch(input: DispatchInput): DispatchDecision {
     return { dispatch: false, reason: 'window-cap', detail: `${inWindow} dispatched runs in the last ${p.windowHours} h (cap ${p.maxPerWindow}, ${p.maxPer24h} a day)` };
   }
 
+  const reserve = quotaReserve(input.quota, now);
+  const onFallback = reserve.exhausted && input.fallback === true;
   const attempts = [
     pastTime(input.lastHeavyScan, now),
-    ...runs.filter((r) => r.conclusion && FAILED.has(r.conclusion)).map((r) => pastTime(r.created_at, now)),
+    ...runs.filter((r) => r.conclusion && FAILED.has(r.conclusion) && !(onFallback && r.event === 'schedule')).map((r) => pastTime(r.created_at, now)),
   ].filter((t): t is number => t !== undefined);
   const last = attempts.length ? Math.max(...attempts) : undefined;
   const since = last === undefined ? Infinity : minutes(now.getTime() - last);
 
   const high = waiting.filter((e) => typeof e.score === 'number' && e.score >= HIGH_THRESHOLD).length;
-  const reserve = quotaReserve(input.quota, now);
-  if (reserve.exhausted || (reserve.reserve && high === 0)) {
-    return { dispatch: false, reason: 'quota-reserve', detail: `${reserve.detail}${reserve.exhausted ? '' : `; ${waiting.length} waiting, none >= ${HIGH_THRESHOLD}`}` };
+  if ((reserve.exhausted && !onFallback) || (reserve.reserve && high === 0)) {
+    return { dispatch: false, reason: 'quota-reserve', detail: `${reserve.detail}${reserve.exhausted && !onFallback ? '' : `; ${waiting.length} waiting, none >= ${HIGH_THRESHOLD}`}` };
   }
   const reason: DispatchReason = high > 0 ? 'high' : 'pending';
-  const need = reserve.reserve ? Math.max(p.highMinIntervalMin, p.pendingMinIntervalMin) : high > 0 ? p.highMinIntervalMin : p.pendingMinIntervalMin;
+  const need = onFallback ? FALLBACK_SCAN_INTERVAL_MIN : reserve.reserve ? Math.max(p.highMinIntervalMin, p.pendingMinIntervalMin) : high > 0 ? p.highMinIntervalMin : p.pendingMinIntervalMin;
   const what = `${waiting.length} waiting (${high} >= ${HIGH_THRESHOLD})`;
   const ago = since === Infinity ? 'no previous heavy scan recorded' : `last heavy attempt ${since} min ago`;
   if (since < need) {
@@ -396,7 +409,7 @@ export async function runDispatch(deps: CliDeps): Promise<number> {
     readJsonSafe<{ quota?: QuotaHint }>(deps.heavyStatePath ?? PATHS.heavyState)?.quota,
     readJsonSafe<{ latest?: QuotaHint }>(deps.quotaPath ?? 'public/_metrics/quota.json')?.latest,
   ]);
-  const decision = decideDispatch({ waiting, lastHeavyScan: heavy.lastHeavyScan, runs, now, quota });
+  const decision = decideDispatch({ waiting, lastHeavyScan: heavy.lastHeavyScan, runs, now, quota, fallback: deps.env.HAS_FALLBACK_TOKEN === 'true' });
   if (!decision.dispatch) {
     deps.log(`[heavy-dispatch] no dispatch (${decision.reason}): ${decision.detail}`);
     summary(`### Heavy scan not dispatched\n\n\`${decision.reason}\`: ${decision.detail}\n`);

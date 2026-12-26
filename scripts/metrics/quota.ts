@@ -32,7 +32,10 @@
  *          → prints the reading; GITHUB_OUTPUT: level, utilization, status; exit 1 when
  *            --fail-on-rejected and the session was cut off
  *   guard  --reading <reading.json> --slugs-json '<json>' [--manual]
- *          → GITHUB_OUTPUT: slugs_json, slugs, has_trackers, skipped; alerts ops at ≥ warn
+ *          → GITHUB_OUTPUT: slugs_json, slugs, has_trackers, skipped, fallback_json; alerts ops at ≥ warn
+ *            With HAS_FALLBACK_TOKEN=true and the plan cut off, the night runs only the
+ *            topics the other Max account covers (scripts/ci/claude-fallback.ts); fallback_json
+ *            names them on every night, for a window that runs out half-way
  *   alert  --reading <reading.json> [--context <text>]
  *          → alerts ops at ≥ warn, filters nothing (the daily credential canary)
  *   record --dir <dir with reading*.json> [--state public/_metrics/quota.json] [--baseline <reading.json>]
@@ -48,6 +51,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, append
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { FALLBACK_NIGHTLY_MAX, fallbackSlugs, limitFrom } from '../lib/claude-fallback-limits.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -139,7 +143,22 @@ export function readingFromMessages(messages: unknown[], source: string, observe
 export function compareReadings(a: QuotaReading, b: QuotaReading): number {
   const d = LEVEL_RANK[a.level] - LEVEL_RANK[b.level];
   if (d !== 0) return d;
+  // Two cut-offs: the weekly window outranks the five-hour one, whose reset is hours away.
+  if (a.level === 'rejected' && b.level === 'rejected') {
+    const week = (t: string | null) => (t === 'five_hour' ? 0 : 1);
+    const w = week(a.rateLimitType) - week(b.rateLimitType);
+    if (w !== 0) return w;
+  }
   return (a.utilization ?? -1) - (b.utilization ?? -1);
+}
+
+/**
+ * The weekly plan is spent. A `five_hour` rejection is a short window: the
+ * night must not shrink to the other account's list, and the urgent-news
+ * scan must not wait on that reading as if the week were over.
+ */
+export function weeklyPlanSpent(r: Pick<QuotaReading, 'level' | 'rateLimitType'>): boolean {
+  return r.level === 'rejected' && r.rateLimitType !== 'five_hour';
 }
 
 export function parseExecutionFile(text: string): unknown[] {
@@ -298,16 +317,28 @@ function guardCmd(arg: (n: string) => string | undefined, flag: (n: string) => b
   );
   // A hand-picked list is a human decision; report, do not override it.
   const manual = flag('--manual');
-  const { keep, skipped } = manual ? { keep: slugs, skipped: [] as string[] } : applyGuard(slugs, reading.level, intervalOf);
+  const guarded = manual ? { keep: slugs, skipped: [] as string[] } : applyGuard(slugs, reading.level, intervalOf);
+  // The other Max account takes over only where the plan cut the session off,
+  // and only for these. Already cut off at the start: the rest would end in a
+  // second and turn the night red, which skips its deploy (2026-12-25), so they wait.
+  const fallback = process.env.HAS_FALLBACK_TOKEN === 'true'
+    ? fallbackSlugs(guarded.keep, limitFrom(process.env.CLAUDE_FALLBACK_NIGHTLY_MAX, FALLBACK_NIGHTLY_MAX), intervalOf)
+    : [];
+  const onFallback = weeklyPlanSpent(reading) && fallback.length > 0;
+  const keep = onFallback ? guarded.keep.filter((s) => fallback.includes(s)) : guarded.keep;
+  const skipped = onFallback ? slugs.filter((s) => !fallback.includes(s)) : guarded.skipped;
 
   const lines = ['## Quota guard', '', `- ${describe(reading)}`, `- Trackers: ${slugs.length} eligible, ${keep.length} kept, ${skipped.length} skipped`];
-  if (skipped.length) lines.push(`- Skipped (cadence ≥ ${SLOW_INTERVAL_DAYS} d): ${skipped.join(', ')}`);
+  if (onFallback) lines.push(`- Running with the other account's Max token: ${keep.join(', ')}`);
+  if (skipped.length) lines.push(`- Skipped (${onFallback ? 'not covered by the other account' : `cadence ≥ ${SLOW_INTERVAL_DAYS} d`}): ${skipped.join(', ')}`);
   if (reading.level === 'unknown') lines.push('- No rate_limit_event was read: nothing skipped. See scripts/metrics/quota.ts for the gap.');
   summary(lines);
   console.log(lines.join('\n'));
 
   if (LEVEL_RANK[reading.level] >= LEVEL_RANK.warn) {
-    const action = skipped.length
+    const action = onFallback
+      ? `The nightly runs ${keep.length} topic(s) with the other account's Max token; ${skipped.length} wait for the plan.`
+      : skipped.length
       ? `Nightly skips ${skipped.length} slow tracker(s) (cadence ≥ ${SLOW_INTERVAL_DAYS} d): ${skipped.slice(0, 12).join(', ')}${skipped.length > 12 ? '…' : ''}`
       : manual && LEVEL_RANK[reading.level] >= LEVEL_RANK.critical
         ? 'Manual run: the requested trackers run anyway.'
@@ -319,6 +350,7 @@ function guardCmd(arg: (n: string) => string | undefined, flag: (n: string) => b
     slugs: keep.join(' '),
     has_trackers: keep.length > 0 ? 'true' : 'false',
     skipped: skipped.join(' '),
+    fallback_json: JSON.stringify(fallback),
   });
 }
 
@@ -345,7 +377,16 @@ function recordCmd(arg: (n: string) => string | undefined) {
     for (const f of readdirSync(d)) {
       const p = join(d, f);
       if (statSync(p).isDirectory()) walk(p);
-      else if (f.endsWith('.json') && p !== baselinePath) { const r = readJson<QuotaReading | null>(p, null); if (r && r.level) readings.push(r); }
+      else if (f.endsWith('.json') && p !== baselinePath) {
+        // `<slug>.plan.json` is the primary session. `<slug>.json` is the
+        // session that finished the topic: the same one when the other
+        // account did not run, the other account's window when it did.
+        // Counting both doubles the night, and a cut-off second account can
+        // carry a later reset than the primary plan.
+        if (!f.endsWith('.plan.json') && existsSync(join(d, f.replace(/\.json$/, '.plan.json')))) continue;
+        const r = readJson<QuotaReading | null>(p, null);
+        if (r && r.level) readings.push(r);
+      }
     }
   };
   walk(dir);
