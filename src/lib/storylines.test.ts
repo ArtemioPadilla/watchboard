@@ -26,6 +26,12 @@ describe('storylineView', () => {
     expect(v.topicLinks[0]).toEqual({ name: 'PAKISTAN', href: '/pakistan/' });
   });
 
+  it('dates a step by its first event when two topics file the fact a day apart', () => {
+    const steps = [[ev('pakistan', 'a', '2026-12-04')], [ev('pakistan', 'b', '2026-12-21'), ev('india', 'b2', '2026-12-22', { detail: 'The fuller text of the two, which speaks for the step.' })], [ev('india', 'c', '2026-12-21')]];
+    const v = storylineView(story({ steps }), 'en', deps, '2026-12-22');
+    expect(v.stepList.map((s) => [s.day, s.title.text])).toEqual([['2026-12-04', 'Title a'], ['2026-12-21', 'Title b2'], ['2026-12-21', 'Title c']]);
+  });
+
   it('in Spanish prefers the event that has Spanish, marks what stays in English and leaves out untranslated prose', () => {
     const v = storylineView(story(), 'es', deps, '2026-12-22');
     expect(v.stepList[0]).toMatchObject({ title: { text: 'Título a' }, text: 'Detalle de a. Y más.', when: '4 de diciembre' });

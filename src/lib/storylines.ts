@@ -161,8 +161,11 @@ export function storylineView(s: Storyline, locale: StorylineLocale, deps: Story
       const own = locale === 'en' ? e.title : deps.translate(e.title);
       const text = locale === 'en' ? e.detail : deps.translate(e.detail);
       const seen = new Set([e.tracker]);
+      // Two topics may file one fact a day apart. The step stands where its
+      // first event puts it, so it shows that day, whichever event speaks.
+      const day = step.reduce((d, x) => (x.date < d ? x.date : d), e.date);
       return {
-        n: i + 1, day: e.date, when: dayName(e.date, locale, year), ...deps.link(e),
+        n: i + 1, day, when: dayName(day, locale, year), ...deps.link(e),
         title: own ? { text: own } : { text: e.title, lang: 'en' },
         ...(text ? { text: stepText(text) } : {}),
         topic: { name: deps.topic(e.tracker).name, href: home(e.tracker) },
