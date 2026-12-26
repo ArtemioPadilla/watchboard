@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T05:49:31.835Z",
+  "updatedAt": "2026-12-26T06:34:48.090Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -34,15 +34,11 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 10 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 15.6 h ago)"
+      "detail": "heavy-queue: 14 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 16.3 h ago)"
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-26T00:43:08.653Z",
-      "detail": "heavy scan (hourly-scan.yml) failing: 5 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
-    },
-    "wf:credential-canary.yml": {
-      "since": "2026-12-26T05:47:17.744Z",
-      "detail": "credential canary (credential-canary.yml) failing: 1 failed run in a row at \"Report\": Credential check failed for: Claude-OAuth Spanish-channels"
+      "detail": "heavy scan (hourly-scan.yml) failing: 6 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
     }
   },
   "resolved": [
@@ -69,6 +65,12 @@
       "since": "2026-12-26T05:32:37.323Z",
       "at": "2026-12-26T05:47:17.744Z",
       "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
+    },
+    {
+      "key": "wf:credential-canary.yml",
+      "since": "2026-12-26T05:47:17.744Z",
+      "at": "2026-12-26T06:34:48.090Z",
+      "detail": "credential canary (credential-canary.yml) failing: 1 failed run in a row at \"Report\": Credential check failed for: Claude-OAuth Spanish-channels"
     }
   ],
   "failures": {
@@ -279,6 +281,16 @@
       "step": "Report",
       "error": "Credential check failed for: Claude-OAuth Spanish-channels",
       "signature": "credential-canary.yml|canary|Report|Credential check failed for: Claude-OAuth Spanish-channels",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51909671001": {
+      "runId": 51909671001,
+      "at": "2026-12-26T06:34:25Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
       "transient": false,
       "doNotRerun": false
     }
