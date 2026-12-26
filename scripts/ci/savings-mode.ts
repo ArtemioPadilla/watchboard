@@ -11,7 +11,7 @@
  * From 25 Dec (new model and longer prompt, #828–#831) a nightly topic cost
  * 2.15 (28 searches and 37 pages opened at the median, against 6 and 3) and a
  * heavy-scan session about 0.74. At that rate the automation alone would take
- * most of the weekly window. The nightly also wrote far more (208 new events
+ * more than half of the weekly window (estimate). The nightly also wrote far more (208 new events
  * against 23), so this visits fewer topics a night instead of giving that up.
  *
  * The switch: repository variable SAVINGS_MODE, `on` or `off`; unset or
