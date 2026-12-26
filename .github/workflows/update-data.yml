@@ -64,6 +64,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
 
+      # Lower caps while savings mode is on (scripts/ci/savings-mode.ts). On a
+      # failure, or with SAVINGS_MODE=off, both outputs are empty and the
+      # defaults below apply.
+      - name: Savings mode limits
+        id: savings
+        continue-on-error: true
+        env:
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
+        run: npx tsx scripts/ci/savings-mode.ts limits >> "$GITHUB_OUTPUT"
+
       - name: Resolve eligible trackers
         id: resolve
         # The dispatch input reaches the shell through env, never as `${{ }}`
@@ -75,9 +85,9 @@ jobs:
           # Activity pulse cap (scripts/self-heal/pulse.ts): trackers pulled
           # forward a night. Unset = the default (8); 0 = no pulls (cadence
           # still adapts). docs/runbooks/secrets-and-variables.md.
-          PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT }}
+          PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT || steps.savings.outputs.pulse_max }}
           # Trackers a night takes by cadence (default 45; the pulse adds its own).
-          NIGHTLY_MAX_TRACKERS: ${{ vars.NIGHTLY_MAX_TRACKERS }}
+          NIGHTLY_MAX_TRACKERS: ${{ vars.NIGHTLY_MAX_TRACKERS || steps.savings.outputs.nightly_max }}
         run: |
           mkdir -p /tmp/pulse
           if [ "$MANUAL_SLUG" != "all" ]; then
@@ -527,6 +537,7 @@ jobs:
         # so the prompt and the checks cannot drift apart.
         env:
           SLUG: ${{ matrix.slug }}
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: |
           {
             echo "today=$(date -u +%Y-%m-%d)"
@@ -545,6 +556,8 @@ jobs:
           # could not read in 3 days, to retry (scripts/prompts/source-reading.ts).
           npx tsx scripts/prompts/source-reading.ts nightly --slug "$SLUG" --runs public/_metrics/runs --out /tmp/source-rules.txt
           bash scripts/ci/set-output-file.sh sources /tmp/source-rules.txt
+          # How many searches and pages a run may use (scripts/ci/savings-mode.ts).
+          npx tsx scripts/ci/savings-mode.ts research > /tmp/research.txt && bash scripts/ci/set-output-file.sh research /tmp/research.txt
 
       - name: Build ontology context for prompt
         id: onto
@@ -608,7 +621,10 @@ jobs:
           # agent step (AI-09). 40 turns, up from 30: the research minimum and
           # the per-KPI pass add turns, and an agent cut off by the limit loses
           # its digest and its report. The median run used 7 of 30 (audit
-          # 2026-12); the limit is a ceiling, not a cost. --json-schema makes
+          # 2026-12); the limit is a ceiling, not a cost. 120 since 2026-12-26:
+          # on 25 Dec 42 of 46 sessions ended well after 40-184 turns (median
+          # 116) and the action failed each one and dropped its report; the
+          # research ceiling in the prompt is what bounds the spend. --json-schema makes
           # the agent's closing report a validated `structured_output` that
           # "Record run report" checks against git and the tool calls it
           # actually made (AI-02 / R6).
@@ -627,7 +643,7 @@ jobs:
           # this tracker's data/ only, the same slug the snapshot validated.
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
+            --max-turns 120 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
           prompt: |
             You are the nightly data updater for the Watchboard platform.
@@ -666,6 +682,8 @@ jobs:
             GOAL: leave this tracker's data as current as the public record allows. A run
             that changes nothing is acceptable ONLY after the research minimum below was
             done and found nothing new.
+
+            ${{ steps.ctx.outputs.research }}
 
             STEP 1 — CONTEXT (one turn, read these in parallel):
             - src/lib/schemas.ts (the exact schemas; validation failures block the commit)
