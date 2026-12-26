@@ -127,7 +127,9 @@ with a second Max account's token:
 
 A session always tries the primary subscription first. The other token is
 used only when that session reported that the plan's limit cut it off, never
-after a crash or a turn limit (`scripts/ci/claude-fallback.ts`). Translations,
+after a crash or a turn limit (`scripts/ci/claude-fallback.ts`). The night
+shrinks to those topics only when the weekly window is the one that rejected
+the probe. A five-hour cutoff resets within hours, so it does not. Translations,
 videos, the social writer, the KPI rotation, self-heal and the rest never use
 it: they wait.
 

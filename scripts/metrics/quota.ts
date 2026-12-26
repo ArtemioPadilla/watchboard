@@ -143,7 +143,22 @@ export function readingFromMessages(messages: unknown[], source: string, observe
 export function compareReadings(a: QuotaReading, b: QuotaReading): number {
   const d = LEVEL_RANK[a.level] - LEVEL_RANK[b.level];
   if (d !== 0) return d;
+  // Two cut-offs: the weekly window outranks the five-hour one, whose reset is hours away.
+  if (a.level === 'rejected' && b.level === 'rejected') {
+    const week = (t: string | null) => (t === 'five_hour' ? 0 : 1);
+    const w = week(a.rateLimitType) - week(b.rateLimitType);
+    if (w !== 0) return w;
+  }
   return (a.utilization ?? -1) - (b.utilization ?? -1);
+}
+
+/**
+ * The weekly plan is spent. A `five_hour` rejection is a short window: the
+ * night must not shrink to the other account's list, and the urgent-news
+ * scan must not wait on that reading as if the week were over.
+ */
+export function weeklyPlanSpent(r: Pick<QuotaReading, 'level' | 'rateLimitType'>): boolean {
+  return r.level === 'rejected' && r.rateLimitType !== 'five_hour';
 }
 
 export function parseExecutionFile(text: string): unknown[] {
@@ -309,7 +324,7 @@ function guardCmd(arg: (n: string) => string | undefined, flag: (n: string) => b
   const fallback = process.env.HAS_FALLBACK_TOKEN === 'true'
     ? fallbackSlugs(guarded.keep, limitFrom(process.env.CLAUDE_FALLBACK_NIGHTLY_MAX, FALLBACK_NIGHTLY_MAX), intervalOf)
     : [];
-  const onFallback = reading.level === 'rejected' && fallback.length > 0;
+  const onFallback = weeklyPlanSpent(reading) && fallback.length > 0;
   const keep = onFallback ? guarded.keep.filter((s) => fallback.includes(s)) : guarded.keep;
   const skipped = onFallback ? slugs.filter((s) => !fallback.includes(s)) : guarded.skipped;
 
@@ -362,7 +377,16 @@ function recordCmd(arg: (n: string) => string | undefined) {
     for (const f of readdirSync(d)) {
       const p = join(d, f);
       if (statSync(p).isDirectory()) walk(p);
-      else if (f.endsWith('.json') && p !== baselinePath) { const r = readJson<QuotaReading | null>(p, null); if (r && r.level) readings.push(r); }
+      else if (f.endsWith('.json') && p !== baselinePath) {
+        // `<slug>.plan.json` is the primary session. `<slug>.json` is the
+        // session that finished the topic: the same one when the other
+        // account did not run, the other account's window when it did.
+        // Counting both doubles the night, and a cut-off second account can
+        // carry a later reset than the primary plan.
+        if (!f.endsWith('.plan.json') && existsSync(join(d, f.replace(/\.json$/, '.plan.json')))) continue;
+        const r = readJson<QuotaReading | null>(p, null);
+        if (r && r.level) readings.push(r);
+      }
     }
   };
   walk(dir);

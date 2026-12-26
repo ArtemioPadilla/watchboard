@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   readingFromMessages, levelOf, normalizeUtilization, effectiveIntervalDays, applyGuard, parseExecutionFile,
-  recordReading, SLOW_INTERVAL_DAYS, optionalRunVerdict, OPTIONAL_RUN_MAX_UTILIZATION, OPTIONAL_RUN_NEAR_RESET_MAX,
+  recordReading, compareReadings, weeklyPlanSpent, SLOW_INTERVAL_DAYS, optionalRunVerdict, OPTIONAL_RUN_MAX_UTILIZATION, OPTIONAL_RUN_NEAR_RESET_MAX,
 } from './quota';
 
 // Shape of the SDK message as written to claude-code-action's execution file
@@ -31,6 +31,18 @@ describe('readingFromMessages', () => {
 
   it('a session with no event is unknown, never ok', () => {
     expect(readingFromMessages([{ type: 'result' }], 's', NOW).level).toBe('unknown');
+  });
+
+  it('a weekly cut-off outranks a five-hour one, and only the weekly one spends the plan', () => {
+    const week = readingFromMessages([event({ status: 'rejected', rateLimitType: 'seven_day' })], 's', NOW);
+    const hour = readingFromMessages([event({ status: 'rejected', rateLimitType: 'five_hour' })], 's', NOW);
+    expect(compareReadings(week, hour)).toBeGreaterThan(0);
+    expect(weeklyPlanSpent(week)).toBe(true);
+    expect(weeklyPlanSpent(hour)).toBe(false);
+    expect(readingFromMessages([
+      event({ status: 'rejected', rateLimitType: 'five_hour' }),
+      event({ status: 'rejected', rateLimitType: 'seven_day' }),
+    ], 's', NOW).rateLimitType).toBe('seven_day');
   });
 });
 
@@ -197,7 +209,28 @@ describe('CLI', () => {
     // No other account: as before.
     expect(guard(cut, { HAS_FALLBACK_TOKEN: 'false' })).toContain('slugs_json=["daily","third","also-daily"]');
     expect(guard(cut, { HAS_FALLBACK_TOKEN: 'false' })).toContain('fallback_json=[]');
+    // The five-hour window resets within hours: the night is not cut to the other account.
+    const hour = write('hour.json', { status: 'rejected', rateLimitType: 'five_hour', resetsAt: 1798423200 });
+    // Rejected still drops the slow topic; it does not also drop "third" for the other account.
+    expect(guard(hour, token)).toContain('slugs_json=["daily","third","also-daily"]');
+    expect(guard(hour, token)).not.toContain("other account's Max token");
   }, 60_000);
+
+  it('record keeps the primary plan reading, once, when the other account also ran', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quota-record-'));
+    const readings = join(dir, 'quota-iran');
+    mkdirSync(readings);
+    const primary = readingFromMessages([event({ status: 'rejected', rateLimitType: 'seven_day', resetsAt: 1798423200 })], 'iran', NOW);
+    const other = readingFromMessages([event({ status: 'rejected', rateLimitType: 'seven_day', resetsAt: 1798466400 })], 'iran', NOW);
+    writeFileSync(join(readings, 'iran.plan.json'), JSON.stringify(primary));
+    writeFileSync(join(readings, 'iran.json'), JSON.stringify(other));
+    const state = join(dir, 'quota.json');
+    const r = run(['record', '--dir', dir, '--state', state]);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain('1 readings');
+    const saved = JSON.parse(readFileSync(state, 'utf8')) as { latest: { resetsAt: string; level: string } };
+    expect(saved.latest).toMatchObject({ level: 'rejected', resetsAt: '2026-12-28T02:00:00.000Z' });
+  }, 30_000);
 
   it('headroom writes proceed=false with a visible notice at ≥ 70%, and never fails the step', () => {
     const dir = mkdtempSync(join(tmpdir(), 'quota-headroom-'));
