@@ -15,10 +15,10 @@
     "army-frn-clashes-uvira-highlands-dec-25": {"entities":["Q488326"],"place":{"name":"Uvira Highlands","lat":-3.55,"lon":28.95,"kind":"point"}},
     "au-adopts-six-month-roadmap": {"entities":["Q7159"],"agent":"Q7159","place":{"name":"Washington","lat":38.91,"lon":-77.05,"kind":"point"}},
     "bcnudh-human-rights-report-h1-2026-2026-09-23": {"entities":["Q1065","Q974","Q488326"],"agent":"Q1065"},
-    "beni-butanuka-triple-assassinat-2026-09-17": {"entities":[],"place":{"name":"Beni","lat":0.4833,"lon":29.4667,"kind":"point"}},
-    "beni-malepe-security-sweep-2026-09-19": {"entities":["Q3076950"],"place":{"name":"Beni","lat":0.4833,"lon":29.4667,"kind":"point"}},
-    "beni-mambango-katsuva-assassination-2026-08-26": {"entities":[],"place":{"name":"Beni","lat":0.4833,"lon":29.4667,"kind":"point"}},
-    "beni-rwangoma-cemetery-ebola-burial-shooting-2026-09-24": {"entities":["Q130625"],"place":{"name":"Beni","lat":0.4833,"lon":29.4667,"kind":"point"}},
+    "beni-butanuka-triple-assassinat-2026-09-17": {"entities":["Q233169"],"place":{"name":"Beni","lat":0.4833,"lon":29.4667,"kind":"point","id":"Q233169"}},
+    "beni-malepe-security-sweep-2026-09-19": {"entities":["Q3076950","Q233169"],"place":{"name":"Beni","lat":0.4833,"lon":29.4667,"kind":"point","id":"Q233169"}},
+    "beni-mambango-katsuva-assassination-2026-08-26": {"entities":["Q233169"],"place":{"name":"Beni","lat":0.4833,"lon":29.4667,"kind":"point","id":"Q233169"}},
+    "beni-rwangoma-cemetery-ebola-burial-shooting-2026-09-24": {"entities":["Q233169","Q130625"],"place":{"name":"Beni","lat":0.4833,"lon":29.4667,"kind":"point","id":"Q233169"}},
     "bukavu-cimpunda-fire-sep2026": {"entities":["Q740308","Q488326","Q1037"],"place":{"name":"Bukavu","lat":-2.5083,"lon":28.8608,"kind":"point"}},
     "bukavu-cimpunda-school-fire-2026-09-10": {"entities":["Q488326","Q740308","Q1037","Q974"],"place":{"name":"Bukavu","lat":-2.5083,"lon":28.8608,"kind":"point"}},
     "bukavu-falls-to-m23": {"entities":["Q488326","Q3076950","Q967","Q3838"],"place":{"name":"Bukavu","lat":-2.5083,"lon":28.8608,"kind":"point"}},
@@ -131,7 +131,7 @@
     "nord-kivu-kibati-kafunsi-clashes-2026-09-13": {"entities":["Q3076950","Q125243620"],"place":{"name":"Walikale","lat":-1.45,"lon":28.0667,"kind":"point"}},
     "ocha-2026-humanitarian-needs": {"entities":["Q1065854","Q1065","Q974"],"agent":"Q1065854"},
     "pm-suminwa-7000-killed": {"entities":["Q974"],"place":{"name":"Goma","lat":-1.6792,"lon":29.2228,"kind":"point"}},
-    "prisoner-exchange-kavumu-clashes": {"entities":["Q125243620","Q5987345","Q974","Q3861"],"place":{"name":"Kavumu","lat":-2.3067,"lon":28.8447,"kind":"point"}},
+    "prisoner-exchange-kavumu-clashes": {"entities":["Q125243620","Q5987345","Q974","Q233169","Q3861"],"place":{"name":"Kavumu","lat":-2.3067,"lon":28.8447,"kind":"point"}},
     "rubaya-mine-landslide": {"entities":["Q974"],"place":{"name":"Rubaya Coltan Mine","lat":-1.35,"lon":29.1167,"kind":"point"}},
     "rubaya-us-minerals-shortlist": {"entities":["Q974","Q30","Q3838"],"agent":"Q974","place":{"name":"Kinshasa","lat":-4.32,"lon":15.31,"kind":"point","id":"Q3838"}},
     "rutshuru-gikoro-uxo-blast-2026-09-12": {"entities":["Q130625","Q3076950","Q1065"],"place":{"name":"Rutshuru","lat":-1.1833,"lon":29.4667,"kind":"point"}},
@@ -165,7 +165,7 @@
     "washington-accords-formal-signing": {"entities":["Q324546","Q22686"],"place":{"name":"Washington","lat":38.91,"lon":-77.05,"kind":"point"}},
     "washington-accords-signed": {"entities":["Q974","Q1037"],"agent":"Q974","place":{"name":"Washington","lat":38.91,"lon":-77.05,"kind":"point"}},
     "wazalendo-retake-rutoboko-kibahemula-2026-09-08": {"entities":["Q125243620"],"agent":"Q125243620","place":{"name":"Masisi","lat":-1.4167,"lon":28.7833,"kind":"point"}},
-    "who-chief-urges-end-to-fighting-in-drc-2026-12-18": {"entities":["Q7817","Q974","Q3838","Q49330"],"agent":"Q7817","place":{"name":"Bunia","lat":1.5636,"lon":30.2492,"kind":"point"}},
+    "who-chief-urges-end-to-fighting-in-drc-2026-12-18": {"entities":["Q7817","Q974","Q3838","Q233169","Q49330"],"agent":"Q7817","place":{"name":"Bunia","lat":1.5636,"lon":30.2492,"kind":"point"}},
     "who-urges-six-month-truce-eastern-drc-2026-12-10": {"entities":["Q7817","Q37470","Q974","Q130625"],"agent":"Q7817"}
   }
 }
