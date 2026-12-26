@@ -60,7 +60,9 @@ mínimo y un tope.
 escritor, y el light scan dispara el heavy scan bajo demanda.** El `schedule:`
 del heavy queda solo como respaldo.
 
-Contrato (`scripts/ci/heavy-dispatch.ts`, la única fuente de estas reglas):
+Contrato (`scripts/ci/heavy-dispatch.ts`, la única fuente de estas reglas; en
+modo ahorro, encendido desde 2026-12-26, los números son los de
+`scripts/ci/savings-mode.ts`: 6 al día, 2 cada 6 h, 180 y 300 min):
 
 1. **Quién dispara.** Solo `light-scan.yml`, en un paso posterior al commit de
    su state (para que la cola ya esté en `main`) y al publish de `alerts.json`.

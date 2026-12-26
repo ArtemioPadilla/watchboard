@@ -48,6 +48,7 @@ import {
   heavyDecisionsPath,
 } from '../hourly-types.js';
 import { HIGH_THRESHOLD } from '../../src/lib/keyword-match.js';
+import { SAVINGS_DISPATCH, savingsMode } from './savings-mode.js';
 
 /** The workflow this module dispatches. Nothing else, whatever the input. */
 export const HEAVY_WORKFLOW = 'hourly-scan.yml';
@@ -187,6 +188,11 @@ export const DISPATCH_POLICY: DispatchPolicy = {
   windowHours: WINDOW_HOURS,
 };
 
+/** The policy in force: the savings-mode limits (savings-mode.ts, SAVINGS_MODE) or the constants above. */
+export function dispatchPolicyFor(env: Record<string, string | undefined>): DispatchPolicy {
+  return savingsMode(env) ? { ...DISPATCH_POLICY, ...SAVINGS_DISPATCH } : DISPATCH_POLICY;
+}
+
 export interface DispatchInput {
   /** Queue entries the heavy scan has not triaged yet. */
   waiting: ReadonlyArray<{ score: number; recordedAt?: string }>;
@@ -272,6 +278,7 @@ export interface GuardInput {
   reason?: string;
   lastHeavyScan?: string;
   now: Date;
+  policy?: DispatchPolicy;
 }
 
 /**
@@ -280,12 +287,15 @@ export interface GuardInput {
  * A manual dispatch (reason empty or anything but high/pending) always runs:
  * a human asked. A dispatch from the light scan that raced a heavy run
  * committing its state is skipped inside GUARD_MIN_INTERVAL_MIN; the fallback
- * schedule inside FALLBACK_MIN_INTERVAL_MIN. Unknown or future
+ * schedule inside FALLBACK_MIN_INTERVAL_MIN (the same two intervals of
+ * `policy` when one is given). Unknown or future
  * `lastHeavyScan` means run.
  */
 export function guardHeavyRun(input: GuardInput): { skip: boolean; detail: string } {
   const dispatched = input.event === 'workflow_dispatch' && (DISPATCH_REASONS as readonly string[]).includes(input.reason ?? '');
-  const need = input.event === 'schedule' ? FALLBACK_MIN_INTERVAL_MIN : dispatched ? GUARD_MIN_INTERVAL_MIN : 0;
+  const fallbackMin = input.policy?.pendingMinIntervalMin ?? FALLBACK_MIN_INTERVAL_MIN;
+  const guardMin = input.policy?.highMinIntervalMin ?? GUARD_MIN_INTERVAL_MIN;
+  const need = input.event === 'schedule' ? fallbackMin : dispatched ? guardMin : 0;
   if (need === 0) return { skip: false, detail: `${input.event} (${input.reason || 'manual'}): runs unconditionally` };
   const last = pastTime(input.lastHeavyScan, input.now);
   if (last === undefined) return { skip: false, detail: 'no usable lastHeavyScan: running' };
@@ -396,7 +406,7 @@ export async function runDispatch(deps: CliDeps): Promise<number> {
     readJsonSafe<{ quota?: QuotaHint }>(deps.heavyStatePath ?? PATHS.heavyState)?.quota,
     readJsonSafe<{ latest?: QuotaHint }>(deps.quotaPath ?? 'public/_metrics/quota.json')?.latest,
   ]);
-  const decision = decideDispatch({ waiting, lastHeavyScan: heavy.lastHeavyScan, runs, now, quota });
+  const decision = decideDispatch({ waiting, lastHeavyScan: heavy.lastHeavyScan, runs, now, quota, policy: dispatchPolicyFor(deps.env) });
   if (!decision.dispatch) {
     deps.log(`[heavy-dispatch] no dispatch (${decision.reason}): ${decision.detail}`);
     summary(`### Heavy scan not dispatched\n\n\`${decision.reason}\`: ${decision.detail}\n`);
@@ -429,6 +439,7 @@ export function runGuard(deps: CliDeps): number {
     reason: deps.env.DISPATCH_REASON,
     lastHeavyScan: heavy.lastHeavyScan,
     now,
+    policy: dispatchPolicyFor(deps.env),
   });
   deps.log(`[heavy-guard] ${verdict.detail}`);
   if (deps.env.GITHUB_OUTPUT) deps.append(deps.env.GITHUB_OUTPUT, `skip=${verdict.skip}\n`);
