@@ -1,9 +1,9 @@
 /**
- * How far the API key may stand in for the Claude subscription once its plan
- * limit is reached (scripts/ci/claude-fallback.ts has the why and the costs).
+ * How far the other Max account may stand in for the primary subscription
+ * once its plan limit is reached (scripts/ci/claude-fallback.ts has the why).
  */
 
-/** Topics a night may update with the API key. Repo variable CLAUDE_FALLBACK_NIGHTLY_MAX overrides it. */
+/** Topics a night may update with the other account. Repo variable CLAUDE_FALLBACK_NIGHTLY_MAX overrides it. */
 export const FALLBACK_NIGHTLY_MAX = 6;
 /** Updates per heavy scan. Repo variable CLAUDE_FALLBACK_SCAN_MAX overrides it. */
 export const FALLBACK_SCAN_MAX = 3;
@@ -14,9 +14,9 @@ export function limitFrom(value: string | undefined, fallback: number): number {
 }
 
 /**
- * The topics a night may retry with the key: the ones on the shortest cadence
- * first, and inside a cadence the nightly's own order (most overdue, then
- * most active).
+ * The topics a night may retry with the other account: the ones on the
+ * shortest cadence first, and inside a cadence the nightly's own order (most
+ * overdue, then most active).
  */
 export function fallbackSlugs(slugs: readonly string[], max: number, intervalOf: (slug: string) => number): string[] {
   return slugs

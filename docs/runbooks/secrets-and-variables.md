@@ -52,7 +52,7 @@ switch or an id, never for a token.
 | secret | status | without it | workflows |
 | --- | --- | --- | --- |
 | `CLAUDE_CODE_OAUTH_TOKEN` | **set** | every AI workflow dies. This is the Max-subscription OAuth token, which is why there are no per-token API costs | batch-init-trackers, credential-canary, hourly-scan, init-tracker, seed-tracker, tracker-lifecycle, translate-data, update-data, video-formats |
-| `CLAUDE_FALLBACK_API_KEY` | **optional** | nothing changes: when the subscription's limit runs out, the AI jobs wait for the reset. With it, the nightly's most pressing topics and the heavy scan go on, billed per use. See "When the Claude plan runs out" below | hourly-scan, light-scan, update-data |
+| `CLAUDE_FALLBACK_OAUTH_TOKEN` | **optional** | nothing changes: when the subscription's limit runs out, the AI jobs wait for the reset. With it, the nightly's most pressing topics and the heavy scan go on with another Max account's token. See "When the Claude plan runs out" below | hourly-scan, light-scan, update-data |
 | `TELEGRAM_BOT_TOKEN` | **set** | no alerts and no channel posts | 10 workflows |
 | `TELEGRAM_ALERT_CHAT_ID` | **set** | infra alerts go nowhere — failures become silent | 9 workflows |
 | `TELEGRAM_CHANNEL_ID` | **set** | no public channel posts | 6 workflows |
@@ -64,7 +64,7 @@ switch or an id, never for a token.
 | `LINKEDIN_ACCESS_TOKEN` / `LINKEDIN_ORG_ID` | **MISSING**, and that is correct | nothing: no code reads them. Their only reader, `scripts/post-social.ts`, ran in no workflow and was deleted (review 2026-12, H-01); `weekly-digest.yml` mentions them only in a commented-out step | none |
 | `NEWSLETTER_SECRET` | **MISSING**, and that is correct | nothing: no workflow reads it (the relaunched newsletter uses `RESEND_API_KEY` instead) (the Worker's unsubscribe link still accepts it as a fallback signing secret) | none |
 | `RESEND_API_KEY` | **set** (verified 2026-12-19: `newsletter.yml` run 49479871576 of 2026-12-15 logs `RESEND_API_KEY: ***`) | `newsletter.yml` warns and sends nothing; the step summary still lists the issues that would go out. Same key as the Worker secret of the same name | newsletter |
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path reads these (the key that covers for the plan is `CLAUDE_FALLBACK_API_KEY`, above). The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `AI_PROVIDER` | **MISSING**, and that is correct | only the legacy `backfill` path reads these (the token that covers for the plan is `CLAUDE_FALLBACK_OAUTH_TOKEN`, above). The nightly pipeline runs on OAuth. Setting these would start billing per token for no benefit | backfill |
 | `ALERTS_SECRET` | **set** (verified 2026-12-19: light-scan run 50519149113 logs `ALERTS_SECRET: ***` in "Publish alerts.json", and `GET push.watchboard.dev/alerts` answered 200 with `Last-Modified` 17:46:17 UTC, that run's POST) | the light scan does not publish `alerts.json` to `push.watchboard.dev/alerts`; its "Publish alerts.json" step warns and the site keeps the static copy, which only changes on a deploy (~200 min late). Must equal the Worker secret of the same name — see "`ALERTS_SECRET`" below | light-scan |
 | `TRAFFIC_TOKEN` | **set** (verified 2026-12-19: `public/_metrics/github-traffic.json` updated 2026-12-19T05:45Z with daily views from 2026-11-30, which only `/traffic` returns) | GitHub's 14-day traffic (views, clones, referrers) is not archived and is lost after two weeks. The workflow `GITHUB_TOKEN` cannot read `/traffic`: it needs a fine-grained PAT on this repo only with **Administration: read** | metrics-daily |
 | `POSTHOG_PERSONAL_API_KEY` | **set** (verified 2026-12-19: `public/_metrics/audience.json` has `visitors` 71, 88 and 11 for 17–19 Dec, read from PostHog's query API) | `audience.json` has no site visitors and `utmClicks` in `public/_social/history.json` stays a constant 0 that is not a measurement. A PostHog personal API key with `query:read`; needs the `POSTHOG_PROJECT_ID` variable too. Not the public `PUBLIC_POSTHOG_KEY` | metrics-daily |
@@ -117,37 +117,36 @@ pipeline is broken.
 
 Every AI job runs on the Max subscription (`CLAUDE_CODE_OAUTH_TOKEN`). On
 2026-12-25 its seven-day window ran out 59 hours before the reset, and nothing
-could update until then. `CLAUDE_FALLBACK_API_KEY` lets two jobs go on with a
-Claude API key, which is billed per use:
+could update until then. `CLAUDE_FALLBACK_OAUTH_TOKEN` lets two jobs go on
+with a second Max account's token:
 
 - **Nightly**: up to `CLAUDE_FALLBACK_NIGHTLY_MAX` topics (6).
 - **Heavy scan**: its triage and the first `CLAUDE_FALLBACK_SCAN_MAX` updates
   (3), only for a candidate ≥ 0.85 and at most every 6 hours. The scheduled
-  run never uses the key; a manual run does.
+  run never uses the other token; a manual run does.
 
-A session always tries the subscription first. The key is used only when that
-session reported that the plan's limit cut it off, never after a crash or a
-turn limit (`scripts/ci/claude-fallback.ts`). Translations, videos, the social
-writer, the KPI rotation, self-heal and the rest never use it: they wait.
+A session always tries the primary subscription first. The other token is
+used only when that session reported that the plan's limit cut it off, never
+after a crash or a turn limit (`scripts/ci/claude-fallback.ts`). Translations,
+videos, the social writer, the KPI rotation, self-heal and the rest never use
+it: they wait.
 
-**What it costs.** Measured on the runs of 24 and 25 Dec 2026 (the CLI's own
-estimate at list prices): a nightly topic $2.24 (median; $3.83 the dearest), a
-triage $1.35 to $1.96, a heavy-scan update $0.48 to $0.92. With the defaults
-that is about $14 a night and up to about $16 a day of heavy scans, only on
-the days the plan is spent. Each session also stops at its own
-`--max-budget-usd` ($5, $4 and $2). The hard limit is the one on the key.
+The second account must be a different Max subscription, with its own weekly
+window. Another `claude setup-token` from the same account spends the same
+quota and would be cut off the same way. The nightly keeps the primary
+account's quota reading, so a healthy second session does not make the
+pipeline think the first plan recovered.
 
-**To turn it on** (the owner does this; the key never goes in a chat, an issue
-or a commit):
+**To turn it on** (the owner does this; the token never goes in a chat, an
+issue or a commit):
 
-1. In the Claude Console, make a workspace for Watchboard and set its monthly
-   spend limit.
-2. Create an API key in that workspace.
-3. In this repository: Settings, Secrets and variables, Actions, New
-   repository secret, name `CLAUDE_FALLBACK_API_KEY`.
+1. Sign in to the other Max account and run `claude setup-token`.
+2. In this repository: Settings, Secrets and variables, Actions, New
+   repository secret, name `CLAUDE_FALLBACK_OAUTH_TOKEN`.
 
 **To turn it off**, delete the secret. The ops chat says so when the nightly
-starts on the key, and each run's summary lists the sessions that used it.
+starts on the other account, and each run's summary lists the sessions that
+used it.
 
 ## Worker secrets (`push.watchboard.dev`)
 
@@ -418,8 +417,8 @@ features look broken when they are simply switched off.
 | `X_ALLOW_AUTO_APPROVED` | — | **retired, delete it.** Ignored (with a warning) since `X_AUTO_MODE` replaced it | — |
 | `DECIDER_PREFILTER` | the heavy scan's decision-model prefilter runs whenever there are ≥ 3 candidates; its own gate (`src/lib/decider-gate.ts`) decides whether it may drop anything (closed = it only lists what it would drop) | `off` skips the prefilter steps entirely (kill switch; any other value = on). Read in `hourly-scan.yml` ("Count candidates for the decision model") | hourly-scan |
 | `CLAUDE_MODEL` | `claude-sonnet-5-6` (`DEFAULT_CLAUDE_MODEL` in `scripts/lib/model.ts`, which a test holds every workflow to) | nothing, normally. Set it to move every agent to another model without a commit: all 12 workflows with a `claude-code-action` step pass `--model ${{ vars.CLAUDE_MODEL \|\| '<default>' }}` (the nightly's "Generate social queue via Claude" step is the one that does not yet, `MODEL_PENDING` in `tests/ci/agent-workflows.test.ts`) | batch-init-trackers, credential-canary, hourly-scan, init-tracker, kpi-refresh, seed-tracker, self-heal, self-review, tracker-lifecycle, translate-data, update-data, video-formats |
-| `CLAUDE_FALLBACK_NIGHTLY_MAX` | **6**: with `CLAUDE_FALLBACK_API_KEY` set and the plan spent, a night updates at most 6 topics with the key, shortest cadence first (`scripts/lib/claude-fallback-limits.ts`) | a whole number; `0` keeps the nightly off the key | update-data |
-| `CLAUDE_FALLBACK_SCAN_MAX` | **3**: the same for the updates of one heavy scan | a whole number; `0` keeps the updates off the key (its triage still uses it) | hourly-scan |
+| `CLAUDE_FALLBACK_NIGHTLY_MAX` | **6**: with `CLAUDE_FALLBACK_OAUTH_TOKEN` set and the plan spent, a night updates at most 6 topics with the other account, shortest cadence first (`scripts/lib/claude-fallback-limits.ts`) | a whole number; `0` keeps the nightly off the other account | update-data |
+| `CLAUDE_FALLBACK_SCAN_MAX` | **3**: the same for the updates of one heavy scan | a whole number; `0` keeps the updates off the other account (its triage still uses it) | hourly-scan |
 | `PULSE_MAX_PER_NIGHT` | **8**: the activity pulse pulls at most 8 trackers a night forward of their cadence (`scripts/self-heal/pulse.ts`; the quota guard still applies to them) | an integer 0–50. `0` turns the pulls off (cadences still adapt and prompts still get the headlines); anything else that is not an integer falls back to 8 with a `::warning::` | update-data |
 | `NIGHTLY_MAX_TRACKERS` | **45**: the nightly takes at most 45 trackers by cadence (whole intervals overdue first, then the busiest in 7 days, then the longest since a nightly, `scripts/lib/nightly-order.ts`; the rest stay due for the next night). The pulse's pulls come on top | a positive integer; anything else falls back to 45 | update-data |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |

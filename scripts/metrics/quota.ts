@@ -33,8 +33,8 @@
  *            --fail-on-rejected and the session was cut off
  *   guard  --reading <reading.json> --slugs-json '<json>' [--manual]
  *          → GITHUB_OUTPUT: slugs_json, slugs, has_trackers, skipped, fallback_json; alerts ops at ≥ warn
- *            With HAS_FALLBACK_KEY=true and the plan cut off, the night runs only the
- *            topics the API key covers (scripts/ci/claude-fallback.ts); fallback_json
+ *            With HAS_FALLBACK_TOKEN=true and the plan cut off, the night runs only the
+ *            topics the other Max account covers (scripts/ci/claude-fallback.ts); fallback_json
  *            names them on every night, for a window that runs out half-way
  *   alert  --reading <reading.json> [--context <text>]
  *          → alerts ops at ≥ warn, filters nothing (the daily credential canary)
@@ -303,26 +303,26 @@ function guardCmd(arg: (n: string) => string | undefined, flag: (n: string) => b
   // A hand-picked list is a human decision; report, do not override it.
   const manual = flag('--manual');
   const guarded = manual ? { keep: slugs, skipped: [] as string[] } : applyGuard(slugs, reading.level, intervalOf);
-  // The API key takes over only where the plan cut the session off, and only
-  // for these. Already cut off at the start: the rest would end in a second
-  // and turn the night red, which skips its deploy (2026-12-25), so they wait.
-  const fallback = process.env.HAS_FALLBACK_KEY === 'true'
+  // The other Max account takes over only where the plan cut the session off,
+  // and only for these. Already cut off at the start: the rest would end in a
+  // second and turn the night red, which skips its deploy (2026-12-25), so they wait.
+  const fallback = process.env.HAS_FALLBACK_TOKEN === 'true'
     ? fallbackSlugs(guarded.keep, limitFrom(process.env.CLAUDE_FALLBACK_NIGHTLY_MAX, FALLBACK_NIGHTLY_MAX), intervalOf)
     : [];
-  const onKey = reading.level === 'rejected' && fallback.length > 0;
-  const keep = onKey ? guarded.keep.filter((s) => fallback.includes(s)) : guarded.keep;
-  const skipped = onKey ? slugs.filter((s) => !fallback.includes(s)) : guarded.skipped;
+  const onFallback = reading.level === 'rejected' && fallback.length > 0;
+  const keep = onFallback ? guarded.keep.filter((s) => fallback.includes(s)) : guarded.keep;
+  const skipped = onFallback ? slugs.filter((s) => !fallback.includes(s)) : guarded.skipped;
 
   const lines = ['## Quota guard', '', `- ${describe(reading)}`, `- Trackers: ${slugs.length} eligible, ${keep.length} kept, ${skipped.length} skipped`];
-  if (onKey) lines.push(`- Running with the API key, billed per use: ${keep.join(', ')}`);
-  if (skipped.length) lines.push(`- Skipped (${onKey ? 'not covered by the API key' : `cadence ≥ ${SLOW_INTERVAL_DAYS} d`}): ${skipped.join(', ')}`);
+  if (onFallback) lines.push(`- Running with the other account's Max token: ${keep.join(', ')}`);
+  if (skipped.length) lines.push(`- Skipped (${onFallback ? 'not covered by the other account' : `cadence ≥ ${SLOW_INTERVAL_DAYS} d`}): ${skipped.join(', ')}`);
   if (reading.level === 'unknown') lines.push('- No rate_limit_event was read: nothing skipped. See scripts/metrics/quota.ts for the gap.');
   summary(lines);
   console.log(lines.join('\n'));
 
   if (LEVEL_RANK[reading.level] >= LEVEL_RANK.warn) {
-    const action = onKey
-      ? `The nightly runs ${keep.length} topic(s) with the API key, billed per use; ${skipped.length} wait for the plan.`
+    const action = onFallback
+      ? `The nightly runs ${keep.length} topic(s) with the other account's Max token; ${skipped.length} wait for the plan.`
       : skipped.length
       ? `Nightly skips ${skipped.length} slow tracker(s) (cadence ≥ ${SLOW_INTERVAL_DAYS} d): ${skipped.slice(0, 12).join(', ')}${skipped.length > 12 ? '…' : ''}`
       : manual && LEVEL_RANK[reading.level] >= LEVEL_RANK.critical

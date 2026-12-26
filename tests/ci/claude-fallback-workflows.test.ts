@@ -1,7 +1,8 @@
 /**
- * The API key that covers for a spent Claude plan (CLAUDE_FALLBACK_API_KEY) is
- * billed per use, so where it may be used is a closed list: the second session
- * of three jobs, after scripts/ci/claude-fallback.ts said yes.
+ * The other Max account that covers for a spent Claude plan
+ * (CLAUDE_FALLBACK_OAUTH_TOKEN) has its own weekly window, so where it may be
+ * used is a closed list: the second session of three jobs, after
+ * scripts/ci/claude-fallback.ts said yes.
  */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -17,27 +18,30 @@ const steps = files.flatMap((f) =>
 
 /** First session → the step that decides → second session. */
 const PAIRS: Record<string, { first: string; decide: string; second: string }> = {
-  'update-data.yml#update': { first: 'update', decide: 'fallback', second: 'update_key' },
+  'update-data.yml#update': { first: 'update', decide: 'fallback', second: 'update_fallback' },
   'hourly-scan.yml#scan': { first: 'triage-agent', decide: 'triage_fallback', second: 'triage-retry' },
-  'hourly-scan.yml#act': { first: 'update', decide: 'fallback', second: 'update_key' },
+  'hourly-scan.yml#act': { first: 'update', decide: 'fallback', second: 'update_fallback' },
 };
 
-describe('the API key that covers for a spent plan', () => {
-  it('reaches no other job, and is never the only credential of a session', () => {
-    const readers = steps.filter(({ s }) => s.with?.anthropic_api_key !== undefined || JSON.stringify(s.with ?? {}).includes('CLAUDE_FALLBACK_API_KEY'));
+const TOKEN = "${{ env.CLAUDE_ON_FALLBACK_TOKEN == 'true' && secrets.CLAUDE_FALLBACK_OAUTH_TOKEN || secrets.CLAUDE_CODE_OAUTH_TOKEN }}";
+
+describe('the other Max account that covers for a spent plan', () => {
+  it('reaches no other job, and no session takes an API key', () => {
+    const readers = steps.filter(({ s }) => JSON.stringify(s.with ?? {}).includes('CLAUDE_FALLBACK_OAUTH_TOKEN'));
     expect(readers.map((r) => `${r.f}#${r.job}#${r.s.id}`).sort()).toEqual(
       Object.entries(PAIRS).flatMap(([k, p]) => [`${k}#${p.first}`, `${k}#${p.second}`]).sort());
-    // Elsewhere only "is it set?" is read, never the value.
     for (const { f, s } of steps) {
+      expect(s.with?.anthropic_api_key, `${f} ${s.name}`).toBeUndefined();
+      expect(JSON.stringify(s), `${f} ${s.name}`).not.toContain('CLAUDE_FALLBACK_API_KEY');
       for (const [k, v] of Object.entries(s.env ?? {})) {
-        if (String(v).includes('CLAUDE_FALLBACK_API_KEY')) expect(`${k}: ${v}`, `${f} ${s.name}`).toBe("HAS_FALLBACK_KEY: ${{ secrets.CLAUDE_FALLBACK_API_KEY != '' }}");
+        if (String(v).includes('CLAUDE_FALLBACK_OAUTH_TOKEN')) expect(`${k}: ${v}`, `${f} ${s.name}`).toBe("HAS_FALLBACK_TOKEN: ${{ secrets.CLAUDE_FALLBACK_OAUTH_TOKEN != '' }}");
       }
-      expect(s.run ?? '', `${f} ${s.name}`).not.toContain('secrets.CLAUDE_FALLBACK_API_KEY');
+      expect(s.run ?? '', `${f} ${s.name}`).not.toContain('secrets.CLAUDE_FALLBACK_OAUTH_TOKEN');
     }
   });
 
   for (const [k, p] of Object.entries(PAIRS)) {
-    it(`${k}: subscription first, then the key, with a spending limit`, () => {
+    it(`${k}: primary subscription first, then the other account's token`, () => {
       const job = steps.filter((x) => `${x.f}#${x.job}` === k);
       const at = (id: string) => job.find((x) => x.s.id === id)!;
       const [first, decide, second] = [at(p.first), at(p.decide), at(p.second)];
@@ -48,13 +52,13 @@ describe('the API key that covers for a spent plan', () => {
       expect(second.s.with).toEqual(first.s.with);
       const w = second.s.with!;
       // Exactly one credential per session; only the decision step sets the variable.
-      expect(w.claude_code_oauth_token).toBe("${{ env.CLAUDE_ON_API_KEY != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}");
-      expect(w.anthropic_api_key).toBe("${{ env.CLAUDE_ON_API_KEY == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}");
-      expect(w.claude_args).toMatch(/\$\{\{ env\.CLAUDE_ON_API_KEY == 'true' && '--max-budget-usd \d+' \|\| '' \}\}/);
+      expect(w.claude_code_oauth_token).toBe(TOKEN);
+      expect(w.anthropic_api_key).toBeUndefined();
+      expect(w.claude_args).not.toMatch(/max-budget-usd/);
     });
   }
 
-  it("the nightly keeps the plan's own reading, which the second session overwrites", () => {
+  it("the nightly keeps the primary plan's own reading, which the second session would otherwise replace", () => {
     const decide = steps.find((x) => x.f === 'update-data.yml' && x.s.id === 'fallback')!;
     expect(decide.s.run).toContain('--out "/tmp/quota/${SLUG}.plan.json"');
     const upload = steps.find((x) => x.f === 'update-data.yml' && x.s.with?.name === 'quota-${{ matrix.slug }}')!;

@@ -314,10 +314,10 @@ jobs:
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with: &triage_session
           github_token: ${{ github.token }}
-          # The subscription, and the API key only in the second session that
-          # "Triage with the API key?" allowed (scripts/ci/claude-fallback.ts).
-          claude_code_oauth_token: ${{ env.CLAUDE_ON_API_KEY != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          anthropic_api_key: ${{ env.CLAUDE_ON_API_KEY == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
+          # The primary subscription, and the other account's token only in the
+          # second session that "Triage with the other account?" allowed
+          # (scripts/ci/claude-fallback.ts).
+          claude_code_oauth_token: ${{ env.CLAUDE_ON_FALLBACK_TOKEN == 'true' && secrets.CLAUDE_FALLBACK_OAUTH_TOKEN || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The light scan dispatches this workflow with GITHUB_TOKEN (#547),
           # so the actor is github-actions[bot]; without this the action
           # refuses to start ("Workflow initiated by non-human actor") and
@@ -341,7 +341,6 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(//tmp/hourly-action-plan.json)" --add-dir /tmp
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
-            ${{ env.CLAUDE_ON_API_KEY == 'true' && '--max-budget-usd 4' || '' }}
           show_full_output: false
           prompt: |
             You are the news triage agent for Watchboard. Read four files, then write ONE output file. Do all four reads in your first turn, in parallel, then write the output.
@@ -429,13 +428,13 @@ jobs:
         run: npx tsx scripts/ci/triage-outcome.ts --plan /tmp/hourly-action-plan.json --queue /tmp/hourly-candidates.json --execution "$EXECUTION_FILE"
 
       # The plan limit cut the triage off: the second try below runs with the
-      # API key when there is one. Not on the schedule: the light scan starts
-      # the paid scans, and spaces them (heavy-dispatch.ts).
-      - name: Triage with the API key?
+      # other account when there is one. Not on the schedule: the light scan
+      # starts the fallback scans, and spaces them (heavy-dispatch.ts).
+      - name: Triage with the other account?
         id: triage_fallback
         if: steps.triage_outcome.outputs.verdict == 'quota'
         env:
-          HAS_FALLBACK_KEY: ${{ secrets.CLAUDE_FALLBACK_API_KEY != '' }}
+          HAS_FALLBACK_TOKEN: ${{ secrets.CLAUDE_FALLBACK_OAUTH_TOKEN != '' }}
           EXECUTION_FILE: ${{ steps.triage-agent.outputs.execution_file }}
           ALLOWED: ${{ github.event_name != 'schedule' }}
         run: npx tsx scripts/ci/claude-fallback.ts decide --execution "$EXECUTION_FILE" --allowed "$ALLOWED" --what "heavy-scan triage"
@@ -876,10 +875,10 @@ jobs:
         with: &update_session
           github_token: ${{ github.token }}
           allowed_bots: "github-actions[bot]"
-          # The subscription, and the API key only in the second session that
-          # "Run again with the API key?" allowed (scripts/ci/claude-fallback.ts).
-          claude_code_oauth_token: ${{ env.CLAUDE_ON_API_KEY != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          anthropic_api_key: ${{ env.CLAUDE_ON_API_KEY == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
+          # The primary subscription, and the other account's token only in the
+          # second session that "Run again with the other account?" allowed
+          # (scripts/ci/claude-fallback.ts).
+          claude_code_oauth_token: ${{ env.CLAUDE_ON_FALLBACK_TOKEN == 'true' && secrets.CLAUDE_FALLBACK_OAUTH_TOKEN || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # --json-schema returns the touched sections and new event ids as a
           # validated payload on `outputs.structured_output`. They used to be
           # written to /tmp text files that nothing read, so update-log.json was
@@ -902,7 +901,6 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json),Glob,Grep,WebFetch"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
-            ${{ env.CLAUDE_ON_API_KEY == 'true' && '--max-budget-usd 2' || '' }}
             --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["eventIds","sections"]}'
           prompt: |
             You are updating the Watchboard tracker "${{ matrix.entry.tracker }}" from one breaking-news item.
@@ -979,43 +977,43 @@ jobs:
           echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine.json.mjs" | sha256sum --check --status
           node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/data/"
 
-      - name: Run again with the API key?
+      - name: Run again with the other account?
         id: fallback
         if: ${{ !cancelled() && steps.update.outcome != 'skipped' && steps.update.outputs.execution_file != '' }}
         continue-on-error: true
         env:
-          HAS_FALLBACK_KEY: ${{ secrets.CLAUDE_FALLBACK_API_KEY != '' }}
+          HAS_FALLBACK_TOKEN: ${{ secrets.CLAUDE_FALLBACK_OAUTH_TOKEN != '' }}
           EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
           INDEX: ${{ strategy.job-index }}
           MAX: ${{ vars.CLAUDE_FALLBACK_SCAN_MAX }}
         run: npx tsx scripts/ci/claude-fallback.ts decide --execution "$EXECUTION_FILE" --index "$INDEX" --max "$MAX" --what "act $TRACKER"
 
-      - name: Snapshot before the API-key session
-        id: confine_key
+      - name: Snapshot before the other account's session
+        id: confine_fallback
         if: steps.fallback.outputs.fallback == 'true'
-        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-key.json" --allow "trackers/$TRACKER/data/"
+        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-fallback.json" --allow "trackers/$TRACKER/data/"
 
-      - name: Update tracker data with the API key
-        id: update_key
+      - name: Update tracker data with the other account
+        id: update_fallback
         if: steps.fallback.outputs.fallback == 'true'
         continue-on-error: true
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with: *update_session
 
-      - name: Confine the API-key session's writes
-        if: ${{ !cancelled() && steps.confine_key.outcome == 'success' }}
+      - name: Confine the other account's writes
+        if: ${{ !cancelled() && steps.confine_fallback.outcome == 'success' }}
         env:
-          CONFINE_SHA: ${{ steps.confine_key.outputs.sha }}
-          CONFINE_CHECKER: ${{ steps.confine_key.outputs.checker }}
+          CONFINE_SHA: ${{ steps.confine_fallback.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_fallback.outputs.checker }}
         run: |
-          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-key.json.mjs" | sha256sum --check --status
-          node "$RUNNER_TEMP/confine-key.json.mjs" check --state "$RUNNER_TEMP/confine-key.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/data/"
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-fallback.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-fallback.json.mjs" check --state "$RUNNER_TEMP/confine-fallback.json" --sha "$CONFINE_SHA" --allow "trackers/$TRACKER/data/"
 
       - name: Report refused tool calls (act)
         if: ${{ !cancelled() && steps.update.outcome != 'skipped' && steps.update.outputs.execution_file != '' }}
         continue-on-error: true
         env:
-          EXECUTION_FILE: ${{ steps.update_key.outputs.execution_file || steps.update.outputs.execution_file }}
+          EXECUTION_FILE: ${{ steps.update_fallback.outputs.execution_file || steps.update.outputs.execution_file }}
           TRACKER: ${{ matrix.entry.tracker }}
         run: npx tsx scripts/ci/agent-denials.ts --label "act $TRACKER"
 
@@ -1024,7 +1022,7 @@ jobs:
         if: matrix.entry.type == 'update'
         env:
           TRACKER_SLUG: ${{ matrix.entry.tracker }}
-          UPDATE_RESULT: ${{ steps.fallback.outputs.fallback == 'true' && steps.update_key.outcome || steps.update.outcome }}
+          UPDATE_RESULT: ${{ steps.fallback.outputs.fallback == 'true' && steps.update_fallback.outcome || steps.update.outcome }}
         run: |
           DATA_DIR="trackers/$TRACKER_SLUG/data"
           CHANGED=$(git status --porcelain -- "$DATA_DIR" | wc -l | tr -d ' ')
@@ -1108,8 +1106,8 @@ jobs:
         if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
         continue-on-error: true
         env:
-          STRUCTURED_OUTPUT: ${{ steps.update_key.outputs.structured_output || steps.update.outputs.structured_output }}
-          EXECUTION_FILE: ${{ steps.update_key.outputs.execution_file || steps.update.outputs.execution_file }}
+          STRUCTURED_OUTPUT: ${{ steps.update_fallback.outputs.structured_output || steps.update.outputs.structured_output }}
+          EXECUTION_FILE: ${{ steps.update_fallback.outputs.execution_file || steps.update.outputs.execution_file }}
         run: npx tsx scripts/ontology/statements-write.ts ingest --pipeline hourly-scan --tracker "$TRACKER" --inbox "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$TRACKER" --apply-kpis
 
       # A headline or summary rewritten without its record kept the label of
@@ -1218,9 +1216,9 @@ jobs:
         env:
           ENTRY_DATA: ${{ matrix.entry.data }}
           TRACKER_SLUG: ${{ matrix.entry.tracker }}
-          STRUCTURED_OUTPUT: ${{ steps.update_key.outputs.structured_output || steps.update.outputs.structured_output }}
+          STRUCTURED_OUTPUT: ${{ steps.update_fallback.outputs.structured_output || steps.update.outputs.structured_output }}
           # The report when the action dropped it after a turn overrun (#642).
-          EXECUTION_FILE: ${{ steps.update_key.outputs.execution_file || steps.update.outputs.execution_file }}
+          EXECUTION_FILE: ${{ steps.update_fallback.outputs.execution_file || steps.update.outputs.execution_file }}
           # Ids "Settle the new events" merged into existing events.
           MERGED_EVENTS_FILE: /tmp/merged-events.json
         run: npx tsx scripts/ci/write-breaking-digest.ts
@@ -1549,7 +1547,7 @@ jobs:
             fs.writeFileSync('$LOG_FILE', JSON.stringify(log, null, 2));
           "
         env:
-          STRUCTURED_OUTPUT: ${{ steps.update_key.outputs.structured_output || steps.update.outputs.structured_output }}
+          STRUCTURED_OUTPUT: ${{ steps.update_fallback.outputs.structured_output || steps.update.outputs.structured_output }}
           AGENT_SECTIONS: ${{ steps.update_outcome.outputs.sections }}
           FALLBACK_SECTIONS: events,map-points,kpis,meta
 

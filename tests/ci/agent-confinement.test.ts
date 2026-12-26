@@ -70,12 +70,12 @@ const key = (f: string, job: string, s: Step) => `${f}#${job}#${s.id ?? s.name}`
 /** Agents whose input reaches them from the web, and the paths each may write. */
 const CONFINED: Record<string, string[]> = {
   'update-data.yml#update#update': ['trackers/$SLUG/data/'],
-  'update-data.yml#update#update_key': ['trackers/$SLUG/data/'],
+  'update-data.yml#update#update_fallback': ['trackers/$SLUG/data/'],
   'update-data.yml#finalize#fix_agent': ['trackers/'],
   // One file (round 3, N7): the directory is published as is.
   'update-data.yml#finalize#social': ['public/_social/raw-queue.json'],
   'hourly-scan.yml#act#update': ['trackers/$TRACKER/data/'],
-  'hourly-scan.yml#act#update_key': ['trackers/$TRACKER/data/'],
+  'hourly-scan.yml#act#update_fallback': ['trackers/$TRACKER/data/'],
   'kpi-refresh.yml#refresh#refresh': ['trackers/$SLUG/data/kpis.json'],
   'seed-tracker.yml#seed#Seed tracker with Claude Code': ['trackers/$TRACKER_SLUG/'],
   'init-tracker.yml#init#Initialize tracker with Claude Code': ['trackers/$TRACKER_SLUG/'],
@@ -108,11 +108,11 @@ const CONFINED: Record<string, string[]> = {
  */
 const EDIT_RULES: Record<string, string[]> = {
   'update-data.yml#update#update': ['Edit(/trackers/${{ matrix.slug }}/data/**/*.json)'],
-  'update-data.yml#update#update_key': ['Edit(/trackers/${{ matrix.slug }}/data/**/*.json)'],
+  'update-data.yml#update#update_fallback': ['Edit(/trackers/${{ matrix.slug }}/data/**/*.json)'],
   'update-data.yml#finalize#fix_agent': ['Edit(/trackers/**/*.json)'],
   'update-data.yml#finalize#social': ['Edit(/public/_social/raw-queue.json)'],
   'hourly-scan.yml#act#update': ['Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json)'],
-  'hourly-scan.yml#act#update_key': ['Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json)'],
+  'hourly-scan.yml#act#update_fallback': ['Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json)'],
   'kpi-refresh.yml#refresh#refresh': ['Edit(/trackers/${{ matrix.slug }}/data/kpis.json)'],
   'seed-tracker.yml#seed#Seed tracker with Claude Code': ['Edit(/trackers/${{ github.event.inputs.tracker_slug }}/**/*.json)'],
   'init-tracker.yml#init#Initialize tracker with Claude Code': ['Edit(/trackers/${{ github.event.inputs.slug }}/**/*.json)'],

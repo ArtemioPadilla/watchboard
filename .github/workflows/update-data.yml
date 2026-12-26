@@ -39,8 +39,8 @@ jobs:
       slugs: ${{ steps.final.outputs.slugs }}
       slugs_json: ${{ steps.final.outputs.slugs_json }}
       has_trackers: ${{ steps.final.outputs.has_trackers }}
-      # The topics the API key may finish when the plan runs out
-      # (scripts/ci/claude-fallback.ts); [] without the key.
+      # The topics the other Max account may finish when the plan runs out
+      # (scripts/ci/claude-fallback.ts); [] without that token.
       fallback_json: ${{ steps.quota_guard.outputs.fallback_json || '[]' }}
     steps:
       - name: Checkout
@@ -314,7 +314,7 @@ jobs:
           SLUGS_JSON: ${{ steps.resolve.outputs.slugs_json }}
           MANUAL: ${{ github.event.inputs.tracker_slug != '' && github.event.inputs.tracker_slug != 'all' && 'true' || '' }}
           EXECUTION_FILE: ${{ steps.quota_probe.outputs.execution_file }}
-          HAS_FALLBACK_KEY: ${{ secrets.CLAUDE_FALLBACK_API_KEY != '' }}
+          HAS_FALLBACK_TOKEN: ${{ secrets.CLAUDE_FALLBACK_OAUTH_TOKEN != '' }}
           CLAUDE_FALLBACK_NIGHTLY_MAX: ${{ vars.CLAUDE_FALLBACK_NIGHTLY_MAX }}
         run: |
           npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source probe --out /tmp/quota/probe.json
@@ -607,10 +607,10 @@ jobs:
           # queue all use GITHUB_TOKEN): without this the action refuses a bot
           # actor and, with continue-on-error, the job still goes green (2026-12-15).
           allowed_bots: "github-actions[bot]"
-          # The subscription, and the API key only in the second session that
-          # "Run again with the API key?" allowed (scripts/ci/claude-fallback.ts).
-          claude_code_oauth_token: ${{ env.CLAUDE_ON_API_KEY != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          anthropic_api_key: ${{ env.CLAUDE_ON_API_KEY == 'true' && secrets.CLAUDE_FALLBACK_API_KEY || '' }}
+          # The primary subscription, and the other account's token only in the
+          # second session that "Run again with the other account?" allowed
+          # (scripts/ci/claude-fallback.ts).
+          claude_code_oauth_token: ${{ env.CLAUDE_ON_FALLBACK_TOKEN == 'true' && secrets.CLAUDE_FALLBACK_OAUTH_TOKEN || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           # Model: the repo variable CLAUDE_MODEL, same default as every other
           # agent step (AI-09). 40 turns, up from 30: the research minimum and
@@ -636,7 +636,6 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
-            ${{ env.CLAUDE_ON_API_KEY == 'true' && '--max-budget-usd 5' || '' }}
             --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
           prompt: |
             You are the nightly data updater for the Watchboard platform.
@@ -871,46 +870,47 @@ jobs:
           node "$RUNNER_TEMP/confine.json.mjs" check --state "$RUNNER_TEMP/confine.json" --sha "$CONFINE_SHA" --allow "trackers/$SLUG/data/"
 
       # The plan can run out half-way through the night. The topics the quota
-      # guard named get a second session with the API key; the reading of the
-      # first one is kept, so the light scan and the metrics know the plan is
-      # spent (an API-key session emits no rate_limit_event).
-      - name: Run again with the API key?
+      # guard named get a second session with the other account's token; the
+      # reading of the first one is kept, so the light scan and the metrics
+      # still know the primary plan is spent (the second session's
+      # rate_limit_event is the other account's window, not this one's).
+      - name: Run again with the other account?
         id: fallback
         if: ${{ !cancelled() && steps.update.outputs.execution_file != '' }}
         continue-on-error: true
         env:
           SLUG: ${{ matrix.slug }}
-          HAS_FALLBACK_KEY: ${{ secrets.CLAUDE_FALLBACK_API_KEY != '' }}
+          HAS_FALLBACK_TOKEN: ${{ secrets.CLAUDE_FALLBACK_OAUTH_TOKEN != '' }}
           ALLOWED: ${{ contains(fromJson(needs.resolve.outputs.fallback_json), matrix.slug) }}
           EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
         run: |
           npx tsx scripts/metrics/quota.ts read --file "$EXECUTION_FILE" --source "$SLUG" --out "/tmp/quota/${SLUG}.plan.json"
           npx tsx scripts/ci/claude-fallback.ts decide --execution "$EXECUTION_FILE" --allowed "$ALLOWED" --what "$SLUG"
 
-      - name: Snapshot before the API-key session
-        id: confine_key
+      - name: Snapshot before the other account's session
+        id: confine_fallback
         if: steps.fallback.outputs.fallback == 'true'
         env:
           SLUG: ${{ matrix.slug }}
-        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-key.json" --allow "trackers/$SLUG/data/"
+        run: npx tsx scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-fallback.json" --allow "trackers/$SLUG/data/"
 
-      - name: Update data with the API key
-        id: update_key
+      - name: Update data with the other account
+        id: update_fallback
         if: steps.fallback.outputs.fallback == 'true'
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         continue-on-error: true
         with: *update_session
 
-      - name: Confine the API-key session's writes
-        id: confine_key_check
-        if: ${{ !cancelled() && steps.confine_key.outcome == 'success' }}
+      - name: Confine the other account's writes
+        id: confine_fallback_check
+        if: ${{ !cancelled() && steps.confine_fallback.outcome == 'success' }}
         env:
           SLUG: ${{ matrix.slug }}
-          CONFINE_SHA: ${{ steps.confine_key.outputs.sha }}
-          CONFINE_CHECKER: ${{ steps.confine_key.outputs.checker }}
+          CONFINE_SHA: ${{ steps.confine_fallback.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_fallback.outputs.checker }}
         run: |
-          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-key.json.mjs" | sha256sum --check --status
-          node "$RUNNER_TEMP/confine-key.json.mjs" check --state "$RUNNER_TEMP/confine-key.json" --sha "$CONFINE_SHA" --allow "trackers/$SLUG/data/"
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-fallback.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-fallback.json.mjs" check --state "$RUNNER_TEMP/confine-fallback.json" --sha "$CONFINE_SHA" --allow "trackers/$SLUG/data/"
 
       # AI-07: this session's own rate_limit_event. A session cut off by the
       # plan limit (status rejected) fails here, so "Stamp update-log"
@@ -1010,9 +1010,9 @@ jobs:
         # failed or skipped agent still needs a report saying so.
         if: always()
         env:
-          NIGHTLY_STRUCTURED_OUTPUT: ${{ steps.update_key.outputs.structured_output || steps.update.outputs.structured_output }}
-          EXECUTION_FILE: ${{ steps.update_key.outputs.execution_file || steps.update.outputs.execution_file }}
-          OUTCOME: ${{ steps.fallback.outputs.fallback == 'true' && steps.update_key.outcome || steps.update.outcome || 'skipped' }}
+          NIGHTLY_STRUCTURED_OUTPUT: ${{ steps.update_fallback.outputs.structured_output || steps.update.outputs.structured_output }}
+          EXECUTION_FILE: ${{ steps.update_fallback.outputs.execution_file || steps.update.outputs.execution_file }}
+          OUTCOME: ${{ steps.fallback.outputs.fallback == 'true' && steps.update_fallback.outcome || steps.update.outcome || 'skipped' }}
           NOW: ${{ steps.ctx.outputs.now }}
           SLUG: ${{ matrix.slug }}
         run: |
@@ -1026,8 +1026,8 @@ jobs:
         if: always()
         continue-on-error: true
         env:
-          STRUCTURED_OUTPUT: ${{ steps.update_key.outputs.structured_output || steps.update.outputs.structured_output }}
-          EXECUTION_FILE: ${{ steps.update_key.outputs.execution_file || steps.update.outputs.execution_file }}
+          STRUCTURED_OUTPUT: ${{ steps.update_fallback.outputs.structured_output || steps.update.outputs.structured_output }}
+          EXECUTION_FILE: ${{ steps.update_fallback.outputs.execution_file || steps.update.outputs.execution_file }}
           SLUG: ${{ matrix.slug }}
         run: |
           mkdir -p /tmp/run-report/statements
@@ -1045,7 +1045,7 @@ jobs:
       - name: Upload tracker changes
         # Not after a write under node_modules/ or .git/: that session was
         # steered, and its data is not worth keeping.
-        if: always() && steps.confine_check.outcome != 'failure' && steps.confine_key_check.outcome != 'failure'
+        if: always() && steps.confine_check.outcome != 'failure' && steps.confine_fallback_check.outcome != 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tracker-${{ matrix.slug }}

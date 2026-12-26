@@ -232,7 +232,7 @@ describe('nightly update prompt (AI-02)', () => {
     expect(schema.required).toEqual(expect.arrayContaining(['searches', 'fetches', 'eventIds', 'kpisUpdated', 'kpisUnverified', 'sections']));
     const src = readFileSync(join(WF_DIR, 'update-data.yml'), 'utf8');
     expect(src).toMatch(/nightly-run-report\.ts build --slug/);
-    expect(src).toMatch(/NIGHTLY_STRUCTURED_OUTPUT: \$\{\{ steps\.update_key\.outputs\.structured_output \|\| steps\.update\.outputs\.structured_output \}\}/);
+    expect(src).toMatch(/NIGHTLY_STRUCTURED_OUTPUT: \$\{\{ steps\.update_fallback\.outputs\.structured_output \|\| steps\.update\.outputs\.structured_output \}\}/);
     expect(src).toMatch(/nightly-run-report\.ts summarize --dir \/tmp\/run-reports/);
     expect(src).toMatch(/pattern: run-report-\*/);
   });
