@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T05:49:48.158Z",
+  "updatedAt": "2026-12-27T06:34:43.014Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -34,19 +34,15 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 56 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 39.6 h ago)"
+      "detail": "heavy-queue: 56 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 40.3 h ago)"
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-26T00:43:08.653Z",
-      "detail": "heavy scan (hourly-scan.yml) failing: 18 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
+      "detail": "heavy scan (hourly-scan.yml) failing: 19 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
     },
     "out:hourly-commits": {
       "since": "2026-12-26T13:49:24.132Z",
-      "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 233 candidates"
-    },
-    "wf:credential-canary.yml": {
-      "since": "2026-12-27T05:46:39.404Z",
-      "detail": "credential canary (credential-canary.yml) failing: 1 failed run in a row at \"Report\": Credential check failed for: Claude-OAuth"
+      "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 230 candidates"
     }
   },
   "resolved": [
@@ -73,6 +69,12 @@
       "since": "2026-12-27T05:32:48.952Z",
       "at": "2026-12-27T05:46:39.404Z",
       "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
+    },
+    {
+      "key": "wf:credential-canary.yml",
+      "since": "2026-12-27T05:46:39.404Z",
+      "at": "2026-12-27T06:34:43.014Z",
+      "detail": "credential canary (credential-canary.yml) failing: 1 failed run in a row at \"Report\": Credential check failed for: Claude-OAuth"
     }
   ],
   "failures": {
@@ -439,6 +441,16 @@
     "52064655077": {
       "runId": 52064655077,
       "at": "2026-12-27T05:48:39Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52069326134": {
+      "runId": 52069326134,
+      "at": "2026-12-27T06:34:19Z",
       "job": "scan",
       "step": "Fail when candidates went untriaged",
       "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
