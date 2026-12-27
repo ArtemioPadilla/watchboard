@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T21:46:45.608Z",
+  "updatedAt": "2026-12-27T22:49:24.315Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -50,7 +50,7 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 85 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 2.3 d ago)"
+      "detail": "heavy-queue: 91 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 2.4 d ago)"
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-26T00:43:08.653Z",
@@ -58,11 +58,7 @@
     },
     "out:hourly-commits": {
       "since": "2026-12-26T13:49:24.132Z",
-      "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 233 candidates"
-    },
-    "wf:translate-data.yml": {
-      "since": "2026-12-27T21:46:45.608Z",
-      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Translate strings (session 1)\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
+      "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 235 candidates"
     }
   },
   "resolved": [
@@ -101,6 +97,12 @@
       "since": "2026-12-27T17:48:52.116Z",
       "at": "2026-12-27T18:28:48.621Z",
       "detail": "deploy-lag: data committed 3.3 h ago is not live: the last successful deploy started 2026-12-27T11:46:44Z"
+    },
+    {
+      "key": "wf:translate-data.yml",
+      "since": "2026-12-27T21:46:45.608Z",
+      "at": "2026-12-27T22:49:24.315Z",
+      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Translate strings (session 1)\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
     }
   ],
   "failures": {
