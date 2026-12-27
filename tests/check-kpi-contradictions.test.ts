@@ -17,6 +17,7 @@ describe('figures', () => {
   });
   it('drops changes, odds and forecasts', () => {
     expect(figures('Oil heads for roughly 20% November drop')).toEqual([]);
+    expect(figures('Shares fell as much as 2.1% and 6.6%')).toEqual([]);
     expect(figures('Brent closes $2.03 higher')).toEqual([]);
     expect(figures('CME FedWatch priced about 95% odds of a hike')).toEqual([]);
     expect(figures('raised its Q4 inflation forecast to 3.7%')).toEqual([]);
@@ -51,6 +52,11 @@ describe('checkKpi', () => {
     const agree = { id: 'hold', title: 'Banxico holds its policy rate at 6.50%', detail: '' };
     expect(checkKpi('t', banxico, [{ date: '2026-12-01', ev: agree }, { date: '2026-11-05', ev: cut }])).toBeNull();
     expect(checkKpi('t', { ...banxico, lastUpdated: '2026-11-06' }, [{ date: '2026-11-05', ev: cut }])).toBeNull();
+  });
+  it('a share-price drop is not a market-share reading', () => {
+    const kpi = { id: 'share', label: 'China High-End AI Chip Domestic Market Share (2026E)', value: '~90%', lastUpdated: '2026-08-31' };
+    const ev = { id: 'japan-chip', title: 'Japan chip-equipment stocks fall on worries over US export curbs on China', detail: 'Shares of Tokyo Electron and Kokusai Electric, chip equipment makers with high exposure to China, fell as much as 2.1% and 6.6% respectively.' };
+    expect(checkKpi('china-tech-revolution', kpi, [{ date: '2026-12-21', ev }])).toBeNull();
   });
   it('does not read another subject in the same sentence: Albania\'s spending is not Germany\'s', () => {
     const kpi = { id: 'de', label: 'Germany Defense Spending (% GDP)', value: '2.0%', lastUpdated: '2026-03-20' };

@@ -91,7 +91,7 @@ const label = {
         <h2 class="en-mark" id={`story-${s.n}`} lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
         {s.image && (
           <figure class="ed-image">
-            <img src={s.image.src} alt="" width="960" height="540" loading={s.n === 1 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />
+            <img src={s.image.src} alt={s.title.text} width="960" height="540" loading={s.n === 1 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />
             {s.image.credit && <figcaption>{es ? 'Foto' : 'Photo'}: {s.image.credit}</figcaption>}
           </figure>
         )}

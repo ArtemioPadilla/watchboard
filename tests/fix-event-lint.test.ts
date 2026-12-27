@@ -22,11 +22,15 @@ describe('fixedYear', () => {
     expect(fixedYear('2026', '2026-12-06')).toBe('Dec 6, 2026');
     expect(fixedYear('Dec 2026', '2026-12-06')).toBe('Dec 6, 2026');
     expect(fixedYear('December 2026', '2026-12-06')).toBe('Dec 6, 2026');
+    expect(fixedYear('Mar 21', '2026-03-21')).toBe('Mar 21, 2026');
+    expect(fixedYear('Jan 8–10', '2026-01-08')).toBe('Jan 8–10, 2026');
   });
   it('leaves precise or disagreeing years alone', () => {
     expect(fixedYear('Dec 5, 2026', '2026-12-06')).toBeNull();
     expect(fixedYear('2025', '2026-12-06')).toBeNull();
     expect(fixedYear('Nov 2026', '2026-12-06')).toBeNull();
+    expect(fixedYear('Mar 15', '2026-03-16')).toBe('Mar 15, 2026');
+    expect(fixedYear('Feb 28', '2026-03-01')).toBeNull();
     expect(fixedYear(2026, '2026-12-06')).toBeNull();
   });
 });

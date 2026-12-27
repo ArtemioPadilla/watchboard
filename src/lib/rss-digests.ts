@@ -20,6 +20,7 @@
  *
  * Pure: no I/O.
  */
+import { wholeDigestTitle } from './digest-text';
 import { alertPicture } from './media-utils';
 import type { DigestEntry, TimelineEra } from './schemas';
 import { eventPermalink } from './event-slug';
@@ -91,7 +92,7 @@ function digestFeedItem(slug: string, d: DigestLike, basePath: string, site: URL
   const at = d.provenance?.generatedAt;
   const key = at && d.date >= TIMED_GUID_FROM ? at : d.date;
   return {
-    title: (d.title ?? '').replace(/^\s*Breaking:\s*/i, ''),
+    title: wholeDigestTitle(d.title ?? '', d.summary).replace(/^\s*Breaking:\s*/i, ''),
     pubDate: digestPubDate(d),
     link: `${basePath}${slug}/`,
     description: withDisclosure(d.summary),

@@ -60,7 +60,7 @@ function withoutFeedSummary(this: unknown, key: string, value: unknown): unknown
 function writeTriageLog(log: TriageLog, path: string): void {
   mkdirSync(dirname(path), { recursive: true });
   const tmpPath = `${path}.tmp`;
-  writeFileSync(tmpPath, JSON.stringify(log, withoutFeedSummary, 2), 'utf8');
+  writeFileSync(tmpPath, JSON.stringify(log, withoutFeedSummary), 'utf8');
   renameSync(tmpPath, path);
 }
 

@@ -291,7 +291,7 @@ export function evaluateWorkflow(w: WatchedWorkflow, runs: RunInfo[] | undefined
   }
   const sinceRun = lastRunAt ? hoursBetween(lastRunAt, now) : Infinity;
   const active = runs.some(isActive);
-  const where = latestFailure ? ` at "${latestFailure.step}": ${latestFailure.error.slice(0, 160)}` : '';
+  const where = latestFailure ? ` at "${latestFailure.step}": ${latestFailure.error.slice(0, 280)}` : '';
   let state: HealthState = 'ok';
   let detail = lastSuccess ? `last success ${fmtH(hoursBetween(lastSuccess.updatedAt, now))} ago` : 'no success in the window';
   if (streak.length >= w.failingAfter) {
@@ -544,7 +544,7 @@ export function decide(i: WatchInputs, prev: SelfHealState, watched: readonly Wa
       key: `sig:${signatureId(sig)}`,
       signature: sig,
       runIds: h.failedRunIds.slice(0, h.sameSignature),
-      reason: `${h.sameSignature} failed runs in a row at "${h.latestFailure.step}": ${h.latestFailure.error.slice(0, 160)}`,
+      reason: `${h.sameSignature} failed runs in a row at "${h.latestFailure.step}": ${h.latestFailure.error.slice(0, 280)}`,
     });
   }
 

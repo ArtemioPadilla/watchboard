@@ -267,7 +267,7 @@ export function hasPeriods(sentence: string, periods: string[]): boolean {
 const num = (s: string): number => Number(s.replace(/,/g, ''));
 
 /** Words right before a figure that make it a change, not a level: "fell 20%", "up by 3%", "+0.25%". */
-const DELTA_BEFORE = /(?:\b(?:by|up|down|fell|falls?|fallen|rose|rises?|risen|jump(?:ed|s)?|surg(?:ed|es)|drop(?:ped|s)?|climb(?:ed|s)?|slid|slip(?:ped|s)?|plung(?:ed|es)|soar(?:ed|s)?|gain(?:ed|s)?|los[ te]s?|lost|cut|increase[ds]?|decrease[ds]?|another|extra|additional)\s+(?:about|around|nearly|almost|roughly|some|over|more than|less than|~)?\s*|[+±]\s?)$/i;
+const DELTA_BEFORE = /(?:\b(?:by|up|down|fell|falls?|fallen|rose|rises?|risen|jump(?:ed|s)?|surg(?:ed|es)|drop(?:ped|s)?|climb(?:ed|s)?|slid|slip(?:ped|s)?|plung(?:ed|es)|soar(?:ed|s)?|gain(?:ed|s)?|los[ te]s?|lost|cut|increase[ds]?|decrease[ds]?|another|extra|additional)\s+(?:about|around|nearly|almost|roughly|some|over|more than|less than|as much as|~)?\s*|[+±]\s?)$/i;
 /** Words right after a figure that make it a change or a comparison: "20% higher", "$2.03 lower", "76% more than". */
 const DELTA_AFTER = /^\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+)?(?:higher|lower|more|less|above|below|up|down|increase|decrease|rise|drop|fall|gain|jump|surge|plunge|cut|hike|year[- ]on[- ]year|y\/y|yoy|from|over|of (?:its|their|the) (?:peak|pre-war))\b/i;
 /** A percentage that is odds or a share of something else: "95% odds", "79% chance", "79.3% were". */
@@ -287,9 +287,15 @@ export function figures(text: string, opts: { keepDeltas?: boolean; keepForecast
     (!opts.keepForecasts && FORECAST_BEFORE.test(t.slice(Math.max(0, start - 60), start)));
   // Percent, single or range: "3.75–4.00%", "4.1 percent", "6.25%".
   const pct = new RegExp(`(?<![\\d.])(${N})(?:${SEP}(${N}))?\\s*(?:%|percent\\b|per cent\\b)`, 'gi');
+  let lastDeltaEnd = -1;
   for (const m of t.matchAll(pct)) {
     const end = m.index! + m[0].length;
-    if (isDelta(m.index!, end) || ODDS_AFTER.test(t.slice(end, end + 40))) continue;
+    // "fell as much as 2.1% and 6.6%": the second figure is the same change.
+    const joined = lastDeltaEnd >= 0 && /^\s*(?:,|and)\s*$/i.test(t.slice(lastDeltaEnd, m.index!));
+    if (isDelta(m.index!, end) || joined || ODDS_AFTER.test(t.slice(end, end + 40))) {
+      if (isDelta(m.index!, end) || joined) lastDeltaEnd = end;
+      continue;
+    }
     const lo = num(m[1]);
     const hi = m[2] ? num(m[2]) : lo;
     const ofGdp = /^\s*(?:of|of the)\s+(?:\w+\s+)?(?:gdp|economic output)\b/i.test(t.slice(end, end + 30));

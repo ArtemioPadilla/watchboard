@@ -73,5 +73,14 @@ describe('panels', () => {
     const html = renderToStaticMarkup(createElement(QuotaStrip, { data: { latest: { observedAt: '2026-12-06T14:00:00Z', level: 'critical', utilization: 0.98, rateLimitType: 'seven_day', resetsAt: '2026-12-08T02:00:00Z' }, history: [] } }));
     expect(html).toContain('Claude quota: Critical');
     expect(html).toContain('98%');
+    expect(html).toContain('seven-day window');
+    expect(html).not.toContain('of seven_day');
+  });
+
+  it('quota strip names the window when no figure was reported', () => {
+    const html = renderToStaticMarkup(createElement(QuotaStrip, { data: { latest: { observedAt: '2026-12-26T14:00:00Z', level: 'rejected', utilization: null, rateLimitType: 'seven_day', resetsAt: '2026-12-28T02:00:00Z' }, history: [] } }));
+    expect(html).toContain('no figure reported');
+    expect(html).toContain('seven-day window');
+    expect(html).not.toContain('no figure of seven_day');
   });
 });

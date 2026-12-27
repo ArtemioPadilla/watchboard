@@ -27,7 +27,7 @@ interface Props {
  */
 export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, locale, topicName, auditHref }: Props) {
   const [filter, setFilter] = useState<AlertFilter>('all');
-  const { entries, hours, generated, status, error } = useAlerts(open);
+  const { entries, hours, generated, status } = useAlerts(open);
   const headingRef = useRef<HTMLHeadingElement>(null);
   // Focus the heading on open; give it back to the ⚠ toggle (or whatever
   // opened the panel) on close — A11Y-02.
@@ -67,7 +67,7 @@ export default function AlertsPanel({ open, onClose, onSelectTracker, onLocate, 
         <button type="button" className="wb-pill wb-pill--icon" onClick={onClose} aria-label={t('alerts.close', locale)}>×</button>
       </header>
       {status === 'error' && (
-        <div className="alerts-empty" data-testid="alerts-error">{t('alerts.unavailable', locale)}{error ? ` (${error})` : ''}</div>
+        <div className="alerts-empty" data-testid="alerts-error">{t('alerts.unavailable', locale)}</div>
       )}
       <AlertsList
         entries={entries}

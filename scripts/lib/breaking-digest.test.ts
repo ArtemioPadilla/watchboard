@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { DigestEntrySchema } from '../../src/lib/schemas';
-import { buildBreakingDigest, clipAtWord, pickEventIds, upsertBreakingDigest, SUMMARY_MAX, TITLE_MAX } from './breaking-digest';
+import { buildBreakingDigest, clipAtWord, pickEventIds, upsertBreakingDigest, SUMMARY_MAX } from './breaking-digest';
 
 const NOW = new Date('2026-12-14T11:34:02.347Z');
 const SUMMARY = 'Agence France-Presse reports Nigeria has become the deadliest conflict-hit country in the world after Ukraine, according to a conflict-data report published 14 December 2026.';
@@ -29,7 +29,7 @@ describe('buildBreakingDigest', () => {
     const d = buildBreakingDigest({ summary: SUMMARY, pipeline: 'hourly-scan', now: NOW, eventIds: ['ev-1', 'ev-1', ''] });
     expect(d).toEqual({
       date: '2026-12-14',
-      title: 'Breaking: ' + clipAtWord(SUMMARY, TITLE_MAX),
+      title: 'Breaking: ' + SUMMARY,
       summary: SUMMARY,
       sectionsUpdated: ['events', 'meta'],
       source: 'breaking',

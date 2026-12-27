@@ -21,7 +21,7 @@ const entityIndexPath = `${basePath}${locale === 'es' ? 'es/' : ''}entity/`;
 /** What the script writes, in the page's language. */
 const say = {
   one: t('search.one', locale), many: t('search.many', locale), none: t('search.none', locale), noneFilters: t('search.noneFilters', locale),
-  topic: t('search.topic', locale), edition: t('search.edition', locale), page: t('search.page', locale),
+  topic: t('search.topic', locale), edition: t('search.edition', locale), page: t('search.page', locale), loading: t('search.loading', locale),
   ...Object.fromEntries(ENTITY_KIND_ORDER.map((k) => [k, t(entityKindKey('entity.kind', k), locale)])),
 };
 ---
@@ -35,6 +35,12 @@ const say = {
         <input id="sr-q" name="q" type="search" autocomplete="off" spellcheck="false" />
         <button type="submit" class="wb-pill wb-pill--main">{t('search.go', locale)}</button>
       </div>
+      <label class="sr-sort">{t('search.sort', locale)}
+        <select name="sort" data-search-sort>
+          <option value="relevance">{t('search.relevance', locale)}</option>
+          <option value="newest">{t('search.newest', locale)}</option>
+        </select>
+      </label>
       <details class="sr-filters" data-search-filters hidden>
         <summary class="wb-pill">{t('search.filters', locale)} <span class="wb-count" data-search-chosen></span></summary>
         <div class="sr-selects">
@@ -75,6 +81,8 @@ const say = {
   .sr-form { margin: 20px 0 0; }
   .sr-form label { color: var(--text-secondary); font-size: 0.95rem; }
   .sr-box { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; }
+  .sr-sort { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
+  .sr-sort select { min-height: 36px; padding: 0 10px; border: 1px solid var(--border-light); border-radius: var(--radius-panel); background: var(--bg-card); color: var(--text-primary); font: inherit; }
   .sr-box input {
     flex: 1;
     min-width: 0;

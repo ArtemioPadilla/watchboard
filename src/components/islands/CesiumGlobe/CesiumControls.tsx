@@ -282,8 +282,8 @@ export default function CesiumControls({
           <input
             type="password"
             autoComplete="off"
-            aria-label="AISStream.io API key"
-            placeholder="AISStream.io API key"
+            aria-label={t('globe.aisKeyLabel', locale)}
+            placeholder={t('globe.aisKeyLabel', locale)}
             value={aisKeyDraft}
             onChange={e => setAisKeyDraft(e.target.value)}
             onKeyDown={e => {

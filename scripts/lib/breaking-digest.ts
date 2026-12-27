@@ -10,9 +10,10 @@
  * tracker home. Only ids that exist in the tracker's event files are kept:
  * the agent's own list is a claim, the files are the fact.
  *
- * Title and summary are cut at a word boundary, never mid-word: they used to
- * be `substring(0, 80)` / `substring(0, 200)` ("…the deadliest conflict-hit
- * count"), and both feed the breaking RSS feed and the channel post.
+ * The summary is cut at a word boundary, never mid-word: it used to be
+ * `substring(0, 200)`. The title keeps the same text as the summary, so a
+ * reader never sees a headline that stops at "…to" (20–26 Dec 2026: 266 of
+ * 549 digest titles ended in an ellipsis).
  *
  * `summaryEs` (2026-12-15) is the act agent's one-sentence Spanish summary,
  * written in the same call and kept only after
@@ -21,8 +22,9 @@
  * configured (the agent is not asked) or the check refused it.
  */
 
-export const TITLE_MAX = 90;
 export const SUMMARY_MAX = 280;
+/** Kept for callers that still import the old name: the title is the summary. */
+export const TITLE_MAX = SUMMARY_MAX;
 
 export interface BreakingDigest {
   date: string;
@@ -64,7 +66,7 @@ export function buildBreakingDigest(opts: {
   const ids = [...new Set((opts.eventIds ?? []).filter((id) => typeof id === 'string' && id.trim()))];
   return {
     date: generatedAt.slice(0, 10),
-    title: 'Breaking: ' + clipAtWord(summary, TITLE_MAX),
+    title: 'Breaking: ' + clipAtWord(summary, SUMMARY_MAX),
     summary: clipAtWord(summary, SUMMARY_MAX),
     ...(opts.summaryEs ? { summaryEs: opts.summaryEs } : {}),
     sectionsUpdated: ['events', 'meta'],

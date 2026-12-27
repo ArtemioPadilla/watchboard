@@ -52,6 +52,11 @@ describe('t', () => {
     expect(t('time.justNow', 'es')).toBe('Ahora mismo');
   });
 
+  it('keeps an English string that is empty on purpose', () => {
+    expect(t('alerts.asWritten', 'en')).toBe('');
+    expect(t('alerts.asWritten', 'es')).toBe('Titulares como los escribió cada fuente.');
+  });
+
   it('covers all domain keys in both languages', () => {
     /** TC-i18n-005: t() domain translations. Verifies: AC-t-complete */
     expect(t('domain.conflict', 'en')).toBe('Conflict');

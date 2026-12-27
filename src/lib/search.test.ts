@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { excerptParts, findPages, pageKind, readState, shownPage, stateUrl, type SearchIndex } from './search';
+import { excerptParts, findPages, newestFirst, pageKind, readState, shownPage, stateUrl, type SearchIndex } from './search';
 
 /** Pagefind as it is: in quotes only the word; loose, a word it does not know is cut until something starts like it. */
 function index(pages: Record<string, string>): SearchIndex & { asked: (string | null)[] } {
@@ -53,11 +53,16 @@ describe('asking the index', () => {
 
 describe('what the page shows', () => {
   it('the address keeps the words and the filters', () => {
-    const state = { q: 'Ormuz', chosen: { topic: 'Economía & más', period: '2026' } };
+    const state = { q: 'Ormuz', chosen: { topic: 'Economía & más', period: '2026' }, sort: 'relevance' as const };
     const url = stateUrl(state, '/es/search/');
     expect(readState(url.slice(url.indexOf('?')))).toEqual(state);
-    expect(stateUrl({ q: ' ', chosen: {} }, '/es/search/')).toBe('/es/search/');
-    expect(readState('?q=x&utm_source=y')).toEqual({ q: 'x', chosen: {} });
+    expect(stateUrl({ q: ' ', chosen: {}, sort: 'relevance' }, '/es/search/')).toBe('/es/search/');
+    expect(readState('?q=x&utm_source=y')).toEqual({ q: 'x', chosen: {}, sort: 'relevance' });
+    expect(stateUrl({ q: 'x', chosen: {}, sort: 'newest' }, '/search/')).toBe('/search/?q=x&sort=newest');
+  });
+
+  it('newest first puts dated pages ahead, latest day first', () => {
+    expect(newestFirst([{ day: '2026-12-01' }, {}, { day: '2026-12-20' }, { day: '2026-12-20' }]).map((r) => r.day ?? '')).toEqual(['2026-12-20', '2026-12-20', '2026-12-01', '']);
   });
 
   it('an excerpt is text: no HTML of a page is written into ours', () => {

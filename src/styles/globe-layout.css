@@ -31,7 +31,7 @@
 
 /* ── Named slot areas ── */
 .globe-slot--top-left     { grid-area: top-left;     display: flex; gap: 8px; align-items: center; }
-.globe-slot--top-center   { grid-area: top-center;   justify-self: center; text-align: center; pointer-events: none; }
+.globe-slot--top-center   { grid-area: top-center;   justify-self: stretch; text-align: center; pointer-events: none; min-width: 0; overflow: hidden; }
 .globe-slot--top-right    { grid-area: top-right;    justify-self: end; }
 .globe-slot--left         { grid-area: left;         align-self: stretch; }
 .globe-slot--right        { grid-area: right;        align-self: stretch; justify-self: end; display: flex; flex-direction: column; gap: 8px; }

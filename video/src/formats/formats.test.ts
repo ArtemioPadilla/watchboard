@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { camBox, clipRing, DETAIL_SCALE, orient, regionsFor, simplify } from './geo-crop';
 import { BRIEF_TIMING, briefTimeline, CAPTION_RULES, captionChunks, captionWindows, DEEP_TIMING, deepTimeline, estimateSegment, framesOf, FPS, SILENT_CPS, spreadWords, VOICE_SPEED } from './timing';
-import { dateWords, dropOutletAttribution, placeOfEvent, shortHeadline, styleProblem, toKpi, trimTo, ungrounded } from './judge';
+import { dateWords, dropOutletAttribution, placeOfEvent, publishedHeadline, shortHeadline, styleProblem, toKpi, trimTo, ungrounded } from './judge';
 import { COUNTRY_FRAME_MAX_DEG, countryAt, featureByName, isWater, MIN_SCALE, POINT_CONTEXT_DEG, scaleForRadius, storyCam, worldName } from './places';
 import { labelBox, layoutLabels } from './labels';
 import { BEAT, beatTime, camAt, contextCam, detailCover, keysThrough, regionUnder } from './camera';
@@ -344,6 +344,7 @@ describe('judge helpers', () => {
   it('shortHeadline takes a time off with the clause it belongs to', () => {
     // The brief of 2026-12-26 went out as "…missiles at Kyiv an hour".
     expect(shortHeadline('Russia fires ballistic missiles at Kyiv an hour after the Christmas truce ends')).toBe('Russia fires ballistic missiles at Kyiv');
+    expect(publishedHeadline('Russia fires ballistic missiles at Kyiv an hour', 'Russia fires ballistic missiles at Kyiv an hour after the Christmas truce ends')).toBe('Russia fires ballistic missiles at Kyiv an hour after the Christmas truce ends');
     expect(shortHeadline('Missiles hit a power station in Kharkiv just two days after the ceasefire was announced')).toBe('Missiles hit a power station in Kharkiv');
     expect(shortHeadline('Parliament votes out the prime minister shortly after the budget talks collapse in chaos')).toBe('Parliament votes out the prime minister');
     expect(shortHeadline('Truce holds on most of the front for two days after mediators announced the deal in Doha')).toBe('Truce holds on most of the front for two days');

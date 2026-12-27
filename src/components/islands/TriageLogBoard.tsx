@@ -35,8 +35,9 @@ function TriageLogBoardInner({ logUrl }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
+    const fullUrl = logUrl.replace(/-view\.json(\?.*)?$/, '.json$1');
     fetch(logUrl)
-      .then((r) => r.ok ? r.json() : Promise.reject(`HTTP ${r.status}`))
+      .then((r) => r.ok ? r.json() : fetch(fullUrl).then((f) => f.ok ? f.json() : Promise.reject(`HTTP ${f.status}`)))
       .then((j: TriageLog) => setLog(j))
       .catch((e) => setError(String(e)));
   }, [logUrl]);
@@ -51,9 +52,10 @@ function TriageLogBoardInner({ logUrl }: Props) {
     const week = remainingWeeks[0];
     if (!week || loadingWeek) return;
     setLoadingWeek(true);
-    const weekUrl = logUrl.replace(/\.json(\?.*)?$/, `-${week}.json$1`);
+    const weekUrl = logUrl.replace(/-view\.json(\?.*)?$/, `-${week}-view.json$1`);
+    const weekFull = logUrl.replace(/-view\.json(\?.*)?$/, `-${week}.json$1`);
     fetch(weekUrl)
-      .then((r) => r.ok ? r.json() : Promise.reject(`HTTP ${r.status}`))
+      .then((r) => r.ok ? r.json() : fetch(weekFull).then((f) => f.ok ? f.json() : Promise.reject(`HTTP ${f.status}`)))
       .then((j: TriageLog) => {
         setArchiveEntries((prev) => [...prev, ...(Array.isArray(j.entries) ? j.entries : [])]);
         setLoadedWeeks((prev) => [...prev, week]);
