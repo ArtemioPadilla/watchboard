@@ -262,7 +262,7 @@
     },
     "color": "amber",
     "source": "U.S. Energy Information Administration, 2026-12-22",
-    "lastUpdated": "2026-12-26"
+    "lastUpdated": "2026-12-27"
   },
   {
     "id": "wti",
@@ -523,7 +523,7 @@
     },
     "color": "amber",
     "source": "U.S. Energy Information Administration, 2026-12-22",
-    "lastUpdated": "2026-12-26"
+    "lastUpdated": "2026-12-27"
   },
   {
     "id": "usd-mxn",
@@ -796,7 +796,7 @@
     },
     "color": "blue",
     "source": "ECB reference rates (via Frankfurter), 2026-12-24",
-    "lastUpdated": "2026-12-26"
+    "lastUpdated": "2026-12-27"
   },
   {
     "id": "eur-usd",
@@ -1069,7 +1069,7 @@
     },
     "color": "blue",
     "source": "ECB reference rates (via Frankfurter), 2026-12-24",
-    "lastUpdated": "2026-12-26"
+    "lastUpdated": "2026-12-27"
   },
   {
     "id": "usd-jpy",
@@ -1342,7 +1342,7 @@
     },
     "color": "blue",
     "source": "ECB reference rates (via Frankfurter), 2026-12-24",
-    "lastUpdated": "2026-12-26"
+    "lastUpdated": "2026-12-27"
   },
   {
     "id": "us-10y",
@@ -1603,19 +1603,15 @@
     },
     "color": "blue",
     "source": "U.S. Department of the Treasury, 2026-12-24",
-    "lastUpdated": "2026-12-26"
+    "lastUpdated": "2026-12-27"
   },
   {
     "id": "gold",
     "label": "Gold, one ounce (price of the PAXG token)",
-    "value": "$3,613",
-    "change": "0.0% since Dec 24, +1.2% in 30 days, -15.1% in 90 days",
+    "value": "$3,615",
+    "change": "+0.1% since Dec 25, +1.6% in 30 days, -12.6% in 90 days",
     "direction": "up",
     "series": [
-      {
-        "date": "2026-09-27",
-        "value": 4258
-      },
       {
         "date": "2026-09-28",
         "value": 4137
@@ -1971,6 +1967,10 @@
       {
         "date": "2026-12-25",
         "value": 3613
+      },
+      {
+        "date": "2026-12-26",
+        "value": 3615
       }
     ],
     "seriesSource": {
@@ -1979,20 +1979,16 @@
       "tier": 3
     },
     "color": "amber",
-    "source": "Coinbase Exchange, 2026-12-25",
-    "lastUpdated": "2026-12-26"
+    "source": "Coinbase Exchange, 2026-12-26",
+    "lastUpdated": "2026-12-27"
   },
   {
     "id": "bitcoin",
     "label": "Bitcoin",
-    "value": "$49,873",
-    "change": "+1.4% since Dec 24, -17.4% in 30 days, -41.0% in 90 days",
-    "direction": "up",
+    "value": "$49,304",
+    "change": "-1.1% since Dec 25, -18.5% in 30 days, -40.9% in 90 days",
+    "direction": "down",
     "series": [
-      {
-        "date": "2026-09-27",
-        "value": 84462
-      },
       {
         "date": "2026-09-28",
         "value": 83457
@@ -2348,6 +2344,10 @@
       {
         "date": "2026-12-25",
         "value": 49873
+      },
+      {
+        "date": "2026-12-26",
+        "value": 49304
       }
     ],
     "seriesSource": {
@@ -2356,20 +2356,16 @@
       "tier": 3
     },
     "color": "green",
-    "source": "Coinbase Exchange, 2026-12-25",
-    "lastUpdated": "2026-12-26"
+    "source": "Coinbase Exchange, 2026-12-26",
+    "lastUpdated": "2026-12-27"
   },
   {
     "id": "ether",
     "label": "Ether",
-    "value": "$1,588",
-    "change": "+1.8% since Dec 24, -6.1% in 30 days, -40.9% in 90 days",
-    "direction": "up",
+    "value": "$1,578",
+    "change": "-0.6% since Dec 25, -6.5% in 30 days, -41.3% in 90 days",
+    "direction": "down",
     "series": [
-      {
-        "date": "2026-09-27",
-        "value": 2688
-      },
       {
         "date": "2026-09-28",
         "value": 2687
@@ -2725,6 +2721,10 @@
       {
         "date": "2026-12-25",
         "value": 1588
+      },
+      {
+        "date": "2026-12-26",
+        "value": 1578
       }
     ],
     "seriesSource": {
@@ -2733,7 +2733,7 @@
       "tier": 3
     },
     "color": "green",
-    "source": "Coinbase Exchange, 2026-12-25",
-    "lastUpdated": "2026-12-26"
+    "source": "Coinbase Exchange, 2026-12-26",
+    "lastUpdated": "2026-12-27"
   }
 ]
