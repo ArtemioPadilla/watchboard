@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "Gaza War Tracker Update — Sat Dec 26, 2026",
+    "summary": "Those killed on Saturday, Dec 26, 2026, included a 12-year-old shot in Jabalia and two people in a strike on a house in the Shati refugee camp, civil defense told AFP.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-27T14:30:14.715Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-25",
     "title": "Gaza War Update — Dec 25, 2026",
     "summary": "The Israeli military said it killed three Hamas members in central Gaza in recent days, and it reported strikes on Hamas weapons sites in Gaza City and Jabalia, where nearly 10 families lost their homes (AP). Gaza's Health Ministry counted 74,968 Palestinians killed since October 2023 as of Dec 24. The UN and its partners are seeking $4 billion for Gaza in 2027.",
@@ -790,22 +804,6 @@
       "model": "claude",
       "generatedAt": "2026-11-08T18:46:40.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-07",
-    "title": "Breaking: Rains flood tents of thousands of displaced families in Gaza",
-    "summary": "Rains flood tents of thousands of displaced families in Gaza",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-07T12:08:43.679Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

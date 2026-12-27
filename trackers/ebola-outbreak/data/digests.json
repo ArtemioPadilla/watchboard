@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "Ebola Outbreak Tracker Update — Sat Dec 26, 2026",
+    "summary": "The health ministry of the Democratic Republic of the Congo (DRC) counted 7,021 deaths among 13,946 confirmed cases, in figures published on Saturday with data to Dec 24. Ebola confirmed on a Kisangani island after more than 30 deaths, minister says.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-27T14:30:14.706Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-25",
     "title": "Ebola Outbreak Tracker Update — Dec 25, 2026",
     "summary": "Africa CDC counted 13,828 confirmed Ebola cases and 6,955 deaths in Congo as of Dec 22. More than 32,000 frontline workers had been vaccinated by early December, according to Gavi. Uganda has canceled two large prayer gatherings in Kagadi District over the risk of the virus crossing the border.",
@@ -774,20 +788,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-11-02T22:41:45.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-01",
-    "title": "Ebola Outbreak Tracker Update — Nov 01, 2026",
-    "summary": "CDC data as of 28 October lists 10,305 confirmed cases and 4,996 confirmed deaths, the second-largest Ebola outbreak on record. AP reports DRC deaths have passed 5,000. WHO lists five affected countries and a new health zone, Alimbongo. A gap-day event for 28 October was added; KPI and other sections were not changed.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-01T18:49:37.000Z",
       "pipeline": "update-data"
     }
   }

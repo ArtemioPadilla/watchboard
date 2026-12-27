@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "Yemen Conflict Tracker Update — Sat Dec 26, 2026",
+    "summary": "A strike on Saturday hit a school in the city of Taiz where families displaced by the fighting were staying. The women were an Egyptian and a Syrian, Saudi Civil Defense said on Saturday. Coalition spokesman Major General Turki al-Maliki said on Saturday that the ships had bypassed the UN inspection mechanism, entered Yemeni waters without permits and stayed at anchor.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-27T14:30:14.838Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-25",
     "title": "Yemen Conflict Tracker Update — Dec 25, 2026",
     "summary": "The Houthis seized Mount al-Arous, the highest peak overlooking besieged Taiz, and government forces later said they had retaken positions there. The UN secretary-general said one million people in the city are effectively trapped. An air attack hit a vessel at Ras Isa port, where Houthi television reported two dead, and the Saudi-led coalition said it downed a drone headed for the Riyadh region.",
@@ -808,22 +822,6 @@
       "model": "claude",
       "generatedAt": "2026-11-17T22:10:44.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-16",
-    "title": "Breaking: Syria could send thousands of troops to Yemen as Saudi Arabia builds a new coali",
-    "summary": "Syria could send thousands of troops to Yemen as Saudi Arabia builds a new coalition against the Houthis",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-16T14:21:30.798Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]
