@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T05:49:03.407Z",
+  "updatedAt": "2026-12-27T05:49:48.158Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -34,7 +34,7 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 56 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 39.5 h ago)"
+      "detail": "heavy-queue: 56 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 39.6 h ago)"
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-26T00:43:08.653Z",
@@ -50,12 +50,6 @@
     }
   },
   "resolved": [
-    {
-      "key": "wf:metrics-daily.yml",
-      "since": "2026-12-25T05:32:37.548Z",
-      "at": "2026-12-25T05:49:26.924Z",
-      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
-    },
     {
       "key": "wf:video-formats.yml",
       "since": "2026-12-26T02:49:10.906Z",
