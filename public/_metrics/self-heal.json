@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T20:48:35.655Z",
+  "updatedAt": "2026-12-27T21:46:45.608Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -50,7 +50,7 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 78 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 2.3 d ago)"
+      "detail": "heavy-queue: 85 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 2.3 d ago)"
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-26T00:43:08.653Z",
@@ -59,6 +59,10 @@
     "out:hourly-commits": {
       "since": "2026-12-26T13:49:24.132Z",
       "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 233 candidates"
+    },
+    "wf:translate-data.yml": {
+      "since": "2026-12-27T21:46:45.608Z",
+      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Translate strings (session 1)\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
     }
   },
   "resolved": [
@@ -547,6 +551,16 @@
       "step": "Fail when candidates went untriaged",
       "error": "AI triage produced no action plan for 115 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
       "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52176138369": {
+      "runId": 52176138369,
+      "at": "2026-12-27T21:46:19Z",
+      "job": "translate",
+      "step": "Translate strings (session 1)",
+      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "signature": "translate-data.yml|translate|Translate strings (session 1)|Claude result reported subtype success with is_error:true (run did not complete successfully)",
       "transient": false,
       "doNotRerun": false
     }
