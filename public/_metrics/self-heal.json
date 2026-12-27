@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T05:32:48.952Z",
+  "updatedAt": "2026-12-27T05:46:39.404Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -34,7 +34,7 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 55 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 39.3 h ago)"
+      "detail": "heavy-queue: 56 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 39.5 h ago)"
     },
     "wf:hourly-scan.yml": {
       "since": "2026-12-26T00:43:08.653Z",
@@ -42,11 +42,11 @@
     },
     "out:hourly-commits": {
       "since": "2026-12-26T13:49:24.132Z",
-      "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 239 candidates"
+      "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 233 candidates"
     },
-    "wf:metrics-daily.yml": {
-      "since": "2026-12-27T05:32:48.952Z",
-      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
+    "wf:credential-canary.yml": {
+      "since": "2026-12-27T05:46:39.404Z",
+      "detail": "credential canary (credential-canary.yml) failing: 1 failed run in a row at \"Report\": Credential check failed for: Claude-OAuth"
     }
   },
   "resolved": [
@@ -73,6 +73,12 @@
       "since": "2026-12-26T05:47:17.744Z",
       "at": "2026-12-26T06:34:48.090Z",
       "detail": "credential canary (credential-canary.yml) failing: 1 failed run in a row at \"Report\": Credential check failed for: Claude-OAuth Spanish-channels"
+    },
+    {
+      "key": "wf:metrics-daily.yml",
+      "since": "2026-12-27T05:32:48.952Z",
+      "at": "2026-12-27T05:46:39.404Z",
+      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
     }
   ],
   "failures": {
@@ -423,6 +429,16 @@
       "step": "Fail if a configured collector failed",
       "error": "Collector(s) failed: images — see their step logs",
       "signature": "metrics-daily.yml|collect|Fail if a configured collector failed|Collector(s) failed: images — see their step logs",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52064550833": {
+      "runId": 52064550833,
+      "at": "2026-12-27T05:46:16Z",
+      "job": "canary",
+      "step": "Report",
+      "error": "Credential check failed for: Claude-OAuth",
+      "signature": "credential-canary.yml|canary|Report|Credential check failed for: Claude-OAuth",
       "transient": false,
       "doNotRerun": false
     }
