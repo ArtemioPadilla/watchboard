@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T09:46:36.813Z",
+  "updatedAt": "2026-12-28T10:20:02.437Z",
   "drafts": [
     {
       "slug": "spain-snap-election-puigdemont-return",
@@ -912,6 +912,48 @@
       "status": "queued",
       "statusAt": "2026-12-25T10:20:10.697Z",
       "reason": "proposed by heavy"
+    },
+    {
+      "id": "serbia-political-transition",
+      "slug": "serbia-political-transition",
+      "name": "Serbia Political Transition Tracker",
+      "topic": "Serbia's student movement declared victory in the presidential election held on 27 December, two months after a student-led opposition ousted the Serbian Progressive Party in parliamentary elections.",
+      "startDate": "2026-12-27",
+      "firstSeen": "2026-12-28T09:09:17.599Z",
+      "lastSeen": "2026-12-28T09:09:17.599Z",
+      "sightingCount": 3,
+      "sightings": [
+        {
+          "at": "2026-12-28T09:09:17.599Z",
+          "source": "heavy",
+          "ref": "https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723?maca=en-rss-en-world-4025-xml-mrss",
+          "confidence": 0.85,
+          "tier12": 1
+        },
+        {
+          "at": "2026-12-28T09:09:17.599Z",
+          "source": "heavy",
+          "ref": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+          "confidence": 0.83,
+          "tier12": 1
+        },
+        {
+          "at": "2026-12-28T09:09:17.599Z",
+          "source": "heavy",
+          "ref": "https://bsky.app/profile/kyivindependent.com/post/3n5o22nnss222",
+          "confidence": 0.85,
+          "tier12": 1
+        }
+      ],
+      "status": "folded",
+      "statusAt": "2026-12-28T10:20:02.437Z",
+      "reason": "folded into serbia-explosives-factory-blast: keyword score 1.00, 1 anchor(s)",
+      "fold": {
+        "tracker": "serbia-explosives-factory-blast",
+        "score": 1,
+        "at": "2026-12-28T10:20:02.437Z",
+        "runsSeen": 0
+      }
     }
   ],
   "boardIssue": 600
