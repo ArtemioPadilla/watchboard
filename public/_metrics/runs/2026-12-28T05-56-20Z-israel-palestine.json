@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-28T05:56:20Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 1,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "israel-palestine/israeli-fire-kills-four-gaza-girl-dec-27",
+        "other": "gaza-war/israeli-strikes-kill-eight-gaza-civil-defense-dec-26",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5pa5jszxr2p",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/folha.com/post/3n5pdo6satl2k",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
