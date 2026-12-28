@@ -21,10 +21,10 @@ export const EDITION_NOTICE_PATH = '/api/edition.json';
 /** Phones cut the text at about this length; a title that does not fit whole is left out. */
 export const NOTICE_BODY_MAX = 170;
 
-export function editionNotice(titles: readonly string[], locale: EditionAlertLocale, url: string, image: string): EditionNotice {
+export function editionNotice(titles: readonly string[], locale: EditionAlertLocale, url: string, image: string, total = titles.length): EditionNotice {
   const [lead, ...rest] = titles.map((t) => t.trim().replace(/\.$/, ''));
   const es = locale === 'es';
-  let body = es ? `La edición de hoy, en ${titles.length} historias.` : `Today's edition, in ${titles.length} stories.`;
+  let body = es ? `La edición de hoy, en ${total} historias.` : `Today's edition, in ${total} stories.`;
   let first = true;
   for (const t of rest) {
     const next = `${body} ${first ? (es ? 'También: ' : 'Also: ') : ''}${t}.`;

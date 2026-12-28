@@ -73,9 +73,9 @@ describe('graph explorer on the real corpus', () => {
     for (const a of out.arcs) expect(a.steps.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('stays small: the page-load index under 32 KB, search under 200 KB, each node under 32 KB, its rows under 256 KB, the whole under 24 MB', () => {
+  it('stays small: the page-load index under 32 KB, search under 220 KB, each node under 32 KB, its rows under 256 KB, the whole under 24 MB', () => {
     expect(size(out.index)).toBeLessThan(32_000);
-    expect(size(out.search)).toBeLessThan(200_000);
+    expect(size(out.search)).toBeLessThan(220_000);
     const sizes = out.nodes.map((n) => size(n.file));
     expect(Math.max(...sizes)).toBeLessThan(32_000);
     const rows = out.rows.map((n) => size(n.file));

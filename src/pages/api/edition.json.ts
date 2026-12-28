@@ -18,6 +18,8 @@ export const GET: APIRoute = ({ site }) => {
       locale,
       `${at(editionPath(locale, base, latest.date))}?utm_source=push&utm_medium=edition`,
       at(`${base}og/${locale === 'es' ? 'hoy' : 'today'}/${latest.date}.png`),
+      // Every story of the edition counts, also the ones whose headline is left out.
+      stories.length,
     );
   };
   const file: EditionNoticeFile | null = latest ? { date: latest.date, en: notice('en'), es: notice('es') } : null;
