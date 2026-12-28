@@ -34,39 +34,39 @@
   {
     "id": "gasoline-retail-price",
     "label": "Precio minorista de AI-95",
-    "value": "78.61 RUB/L",
+    "value": "78.93 RUB/L",
     "color": "amber",
-    "source": "Rosstat via The Moscow Times, Dec 16 2026 (week of Dec 8-14) / Meduza, Aug 27 2026",
+    "source": "Rosstat via The Moscow Times, Dec 23 2026 (week of Dec 15-21)",
     "contested": true,
     "contestNote": "Los promedios nacionales oficiales de Rosstat siguen muy por debajo de los precios de estaciones independientes y del mercado negro; la brecha es más extrema en Crimea ocupada, donde el AI-95 promedió 155.96 RUB/L incluso en estaciones que reportan formalmente, con precios del mercado negro no oficiales reportados aún mucho más altos.",
-    "delta": "+0.75 RUB/L",
+    "delta": "+0.32 RUB/L",
     "deltaDetail": {
-      "value": 0.75,
+      "value": 0.32,
       "direction": "up",
       "period": "7d"
     },
-    "deltaNote": "Monitoreo semanal de Rosstat: AI-95 a 78.61 RUB/L el 14 de diciembre frente a 77.86 el 7 de diciembre; la gasolina al menudeo subió 1.0% en la semana",
+    "deltaNote": "Monitoreo semanal de Rosstat: AI-95 a 78.93 rublos/L el 21 de diciembre frente a 78.61 el 14 de diciembre; gasolina al menudeo +0.4% en la semana",
     "trend": "up",
-    "lastUpdated": "2026-12-23",
-    "sourceUrl": "https://ru.themoscowtimes.com/2026/12/16/roznichnye-ceny-na-benzin-v-rf-vyrosli-na-1-0-za-8-14-dek-rosstat-a814466"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://ru.themoscowtimes.com/2026/12/23/rost-roznichnyh-cen-na-benzin-v-rf-zamedlilsya-do-0-4-za-15-21-dek-rosstat-a814910"
   },
   {
     "id": "crude-throughput",
     "label": "Tasa de procesamiento de crudo",
-    "value": "~3.2M bbl/day",
+    "value": "~3.3M bbl/day",
     "color": "red",
-    "source": "Kpler / Bloomberg via Transport Topics, Dec 1 2026",
+    "source": "Reuters sources via The Moscow Times, Dec 18 2026 (first half of December)",
     "contested": false,
-    "delta": "-1.0M bbl/day",
+    "delta": "-0.9M bbl/day",
     "deltaDetail": {
-      "value": -1.0,
+      "value": -0.9,
       "direction": "down",
       "period": "since Oct 2026"
     },
-    "deltaNote": "Por debajo de ~4.2 millones de barriles diarios en octubre; al menos 18 refinerías atacadas desde finales de octubre; Kpler prevé una recuperación parcial a 3.5-3.6 millones en diciembre; la primera mitad de diciembre promedió ~3.3 millones de barriles diarios (fuentes de Reuters vía OilPrice, 17 de diciembre)",
+    "deltaNote": "Promedio de la primera quincena de diciembre, frente a unos 4.2 millones de barriles diarios en octubre.",
     "trend": "down",
-    "lastUpdated": "2026-12-23",
-    "sourceUrl": "https://www.ttnews.com/articles/russia-ramps-diesel-imports"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.themoscowtimes.com/2026/12/18/russian-oil-refining-remains-at-post-soviet-lows-sources-say-a812566"
   },
   {
     "id": "states-of-emergency",

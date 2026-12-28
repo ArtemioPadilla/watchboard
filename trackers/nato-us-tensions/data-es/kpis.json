@@ -14,14 +14,16 @@
   {
     "id": "nato-members-at-2pct",
     "label": "Miembros de la OTAN que cumplen la meta de 2% del PIB",
-    "value": "32 / 32",
+    "value": "30",
     "color": "green",
-    "source": "NATO Annual Report 2025, released Mar 26, 2026",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+9",
-    "deltaNote": "Los 32 miembros cumplen el 2% por primera vez en la historia de la OTAN; frente a 23 en 2025 y 3 en 2014",
+    "delta": "+2",
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since 2025" },
+    "deltaNote": "Eslovenia, con 1.61% del PIB, es el único país que aparece sin cumplir la directriz de 2% en 2026.",
     "trend": "up",
-    "lastUpdated": "2026-03-26T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "us-troops-europe",
@@ -33,7 +35,7 @@
     "contestNote": "Cifra del Pentágono. Luke Coffey, del Hudson Institute, cuenta unos 68,000 militares permanentes y 12,000 en rotación, cerca de 80,000 en total. Las opciones en estudio en septiembre iban de retirar 25,000 a 40,000.",
     "delta": "Nov 6: Pentagon due to give Hegseth 4 sets of troop-level options; Dec: review completes",
     "deltaNote": "Bajó desde unos 80,000 antes de la guerra de Irán. En septiembre NBC reportó opciones de hasta 40,000 militares menos, la mitad de los que hay en Europa.",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.stripes.com/theaters/europe/2026-12-09/ndaa-eucom-troop-levels-23710517.html"
   },
   {
@@ -41,11 +43,12 @@
     "label": "Fondo de Defensa ReArm Europe de la UE",
     "value": "€800B",
     "color": "blue",
-    "source": "European Commission, ReArm Europe Plan, Mar 2025",
+    "source": "European Commission defence page (updated Nov 19, 2025)",
     "contested": true,
     "contestNote": "Los 650 mil millones de euros son flexibilidad fiscal para los Estados miembros, no gasto directo de la UE; los 150 mil millones son el instrumento vinculante de préstamos SAFE",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://commission.europa.eu/topics/defence/future-european-defence_en"
   },
   {
     "id": "germany-defense-spending",
@@ -63,14 +66,16 @@
   {
     "id": "poland-defense-spending",
     "label": "Gasto de defensa de Polonia (% del PIB)",
-    "value": "4.12%",
+    "value": "4.68%",
     "color": "green",
-    "source": "NATO, 2024",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+0.36%",
-    "deltaNote": "El más alto de la OTAN; proyectado 4.48% en 2025",
+    "delta": "+0.56 pp",
+    "deltaDetail": { "value": 0.56, "direction": "up", "period": "since 2024" },
+    "deltaNote": "Cuarto lugar en la OTAN en este indicador según las estimaciones de 2026.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "nato-new-spending-target",
@@ -81,30 +86,34 @@
     "contested": true,
     "contestNote": "3.5% para defensa básica + 1.5% para infraestructura/resiliencia; España y Bélgica se resistieron al principio",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment"
   },
   {
     "id": "nato-total-spending",
     "label": "Gasto anual total de defensa de la OTAN",
-    "value": "$1.51T",
+    "value": "$1.81T",
     "color": "blue",
-    "source": "NATO Defence Expenditure Report 2024",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+$120B",
-    "deltaNote": "Aumento desde 2023; representa ~55% del gasto militar mundial",
+    "delta": "+$0.30T",
+    "deltaDetail": { "value": 0.3, "direction": "up", "period": "since 2024" },
+    "deltaNote": "Estimación para 2026. La cifra anterior de 1.51 billones de dólares correspondía a 2024.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "european-underinvestment-since-2014",
     "label": "Subinversión estimada de la OTAN europea desde 2014",
     "value": "~$828B",
     "color": "red",
-    "source": "Heritage Foundation estimate",
+    "source": "Heritage Foundation testimony to the US House (docs.house.gov, Jun 4, 2025)",
     "contested": true,
     "contestNote": "Metodología disputada; se basa en la brecha entre el gasto real y la meta de 2% en todos los miembros europeos desde el Compromiso de Gales",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://docs.house.gov/meetings/FA/FA14/20250604/118313/HHRG-119-FA14-Wstate-GardinerN-20250604.pdf"
   },
   {
     "id": "nato-size",
@@ -122,37 +131,39 @@
   {
     "id": "german-defense-fund",
     "label": "Fondo especial de defensa de Alemania (Sondervermögen)",
-    "value": "€500B",
+    "value": "€100B",
     "color": "green",
-    "source": "Bundestag vote, Mar 21, 2025",
+    "source": "bundeswehr-journal (Aug 6, 2026), citing the German Defence Ministry",
     "contested": false,
-    "delta": "+€400B",
-    "deltaNote": "El fondo original de 100 mil millones de euros de la Zeitenwende de 2022 se amplió a 500 mil millones mediante una reforma constitucional",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "deltaNote": "Creado en 2022 para la Bundeswehr; al 30 de junio de 2026 se habían gastado unos 50,700 millones de euros. El fondo aparte de 500,000 millones de euros aprobado en marzo de 2025 es para infraestructura y clima, no para defensa.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.bundeswehr-journal.de/2026/ueber-das-sondervermoegen-fuer-die-bundeswehr/"
   },
   {
     "id": "us-nato-share",
     "label": "Participación de EE. UU. en el gasto de defensa de la OTAN",
-    "value": "~67%",
+    "value": "57%",
     "color": "red",
-    "source": "NATO, 2024",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": true,
-    "contestNote": "El gasto de EE. UU. incluye el Indo-Pacífico y otros compromisos mundiales, así que analistas europeos sostienen que Europa aporta más a su propia defensa. El CSIS puso la parte de EE. UU. en cerca de 70% en septiembre de 2026.",
+    "contestNote": "Proporción del gasto total en defensa de los aliados en 2026. El gasto de EE. UU. incluye el Indo-Pacífico y otros compromisos globales, por lo que sobrestima lo que se destina a la defensa de Europa.",
+    "deltaDetail": { "value": -2, "direction": "down", "period": "since 2025" },
     "trend": "down",
-    "lastUpdated": "2026-09-08T00:00:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "republican-nato-support-pew-apr2026",
     "label": "Republicanos que dicen que la OTAN beneficia a EE. UU. (Pew, abril de 2026)",
     "value": "38%",
     "color": "red",
-    "source": "Pew Research Center, April 6, 2026",
+    "source": "Pew Research Center (Apr 6, 2026)",
     "contested": false,
     "delta": "-11 pp in one year",
     "deltaNote": "Baja desde 49% en abril de 2025: la mayor caída en un solo año en la historia de las encuestas de Pew; se correlaciona con las consecuencias de la guerra con Irán y el mensaje antiOTAN de Trump. 82% de los demócratas aún dice que la OTAN beneficia a EE. UU.",
     "trend": "down",
-    "lastUpdated": "2026-04-12T14:41:19Z",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.pewresearch.org/short-reads/2026/04/06/republicans-have-become-less-likely-to-say-nato-membership-benefits-the-us/"
   },
   {
@@ -160,12 +171,12 @@
     "label": "Gasto militar total de Europa (SIPRI 2026)",
     "value": "$864B",
     "color": "blue",
-    "source": "SIPRI Global Military Spending Report 2026, released April 2026",
+    "source": "SIPRI press release (Apr 27, 2026), covering 2025",
     "contested": false,
     "delta": "+14% vs 2024",
     "deltaNote": "El mayor aumento en un solo año desde la Guerra Fría. Los 32 miembros de la OTAN ya llegan a la meta de 2% del PIB o la superan, por segundo año consecutivo.",
     "trend": "up",
-    "lastUpdated": "2026-04-29T14:18:00.000Z",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
   },
   {
@@ -173,27 +184,27 @@
     "label": "Ayuda prometida por la OTAN a Ucrania (2026–27)",
     "value": "€70B/year",
     "color": "red",
-    "source": "Kyiv Independent Jul 8, 2026; Al Jazeera Jul 8, 2026; Janes Jul 2026; NATO Ankara Summit Declaration Jul 8, 2026",
+    "source": "European Pravda, eurointegration.com.ua (Dec 2, 2026)",
     "contested": true,
     "contestNote": "Compromiso no vinculante adoptado en la cumbre de Ankara (7 y 8 de julio de 2026) en lugar de una aportación obligatoria de 0.25% del PIB. Buena parte sale de préstamos y compromisos que ya existían, no de dinero nuevo, y nada es de EE. UU.",
     "delta": "Resolved: €70B/year (€140B total, 2026–27) adopted at Ankara, non-binding, Europe/Canada-financed",
     "deltaNote": "El archivo formal en Helsingborg (22 de mayo) dio paso a una fórmula más suave y no vinculante de 70 mil millones de euros al año que los líderes aliados adoptaron en Ankara (7-8 de julio).",
     "trend": "down",
-    "lastUpdated": "2026-08-14T12:00:00.000Z",
-    "sourceUrl": "https://kyivindependent.com/nato-allies-pledge-70-billion-euros-in-defense-help-to-ukraine/"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.eurointegration.com.ua/eng/news/2026/12/2/7251222/"
   },
   {
     "id": "allied-spending-vs-us-purchasing-power",
     "label": "Gasto en defensa de los aliados europeos frente a EE. UU. (PPA)",
-    "value": "111%",
+    "value": "81%",
     "color": "blue",
-    "source": "Defense News — May 12, 2026 (citing NATO Defence Expenditure Report analysis)",
+    "source": "Defense News (May 12, 2026), citing an Economist analysis of SIPRI data",
     "contested": true,
-    "contestNote": "Los aliados europeos de la OTAN superaron colectivamente a EE. UU. en paridad de poder adquisitivo del gasto de defensa en 2025, por primera vez en la historia de la alianza. En dólares nominales, EE. UU. sigue a la cabeza.",
-    "delta": "First time allies surpass US in purchasing power",
-    "deltaNote": "Impulsado por el aumento de los presupuestos de defensa europeos tras la crisis con Irán y las señales de retiro de EE. UU. La cifra per cápita de Noruega refleja datos del SIPRI 2026. Marca un cambio estructural en las métricas de reparto de la carga que socava el planteamiento de “gorrón” de Trump.",
+    "contestNote": "Aliados europeos de la OTAN más Canadá, 2025, ajustado por poder adquisitivo. El 111% que se reporta junto a esta cifra también cuenta a Japón, Corea del Sur, Australia, Tailandia y Filipinas.",
+    "deltaNote": "En este indicador, Europa y Canadá juntos todavía gastan menos que EE. UU.",
     "trend": "up",
-    "lastUpdated": "2026-05-17T14:30:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.defensenews.com/global/europe/2026/05/12/allies-surpassed-the-us-in-military-budget-purchasing-power-last-year-new-report-shows/"
   },
   {
     "id": "us-nato-hardware-contribution-cuts-may26",
@@ -215,25 +226,27 @@
     "label": "Gasto de defensa de Lituania: primer miembro de la OTAN por encima de 5% del PIB",
     "value": "5.38% GDP (€4.79B)",
     "color": "green",
-    "source": "Lithuanian Seimas / Ministry of National Defence, approved June 7, 2026",
+    "source": "LRT, on the Seimas vote of Dec 11, 2025",
     "contested": false,
     "delta": "First NATO member to exceed Hague 5% target (9 years early)",
-    "deltaNote": "Aprobado el 7 de junio de 2026; la cumbre de La Haya de 2025 había acordado 5% para 2035. Para comparar: Polonia 4.12%, Letonia 3.73%, Estonia 3.38%.",
+    "deltaNote": "El presupuesto de 2026, aprobado el 11 de diciembre de 2025. El presupuesto de 2027, aprobado el 22 de diciembre de 2026, fija la defensa en 5% del PIB, poco más de 4,800 millones de euros.",
     "trend": "up",
-    "lastUpdated": "2026-06-07T14:15:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.lrt.lt/en/news-in-english/19/2772232/lithuanian-seimas-approves-2026-budget-with-record-military-spending"
   },
   {
     "id": "france-nuclear-umbrella-european-coverage-may28",
     "label": "Países bajo la disuasión nuclear de Francia",
-    "value": "9",
+    "value": "10",
     "color": "blue",
-    "source": "SCMP May 28, 2026; UNITED24 Media May 28, 2026; Narvik Agreement signing, Paris",
+    "source": "Defence24 (Dec 25, 2026)",
     "contested": true,
-    "contestNote": "Noruega se convirtió en el 9.º país europeo en entrar al marco del paraguas nuclear de Francia mediante el Acuerdo de Narvik (28 de mayo). La garantía nuclear francesa es bilateral y no está integrada en el Grupo de Planificación Nuclear (NPG) de la OTAN: complementa, no sustituye, la disuasión ampliada de EE. UU.",
-    "delta": "+1 (Norway) in May 2026",
-    "deltaNote": "Francia comenzó a ofrecer un “diálogo estratégico” sobre la disuasión ampliada en 2024. El Acuerdo de Narvik (28 de mayo de 2026) es la ampliación más trascendente hasta ahora: la frontera ártica de Noruega con Rusia y su infraestructura de vigilancia del Gran Norte lo convierten, estratégicamente, en la adición más significativa a la red de garantías nucleares francesas.",
+    "contestNote": "Socios europeos en la disuasión avanzada de Francia; los conteos que excluyen a Gran Bretaña dan nueve. Francia conserva el control exclusivo de sus armas, y el esquema complementa, no reemplaza, la disuasión ampliada de EE. UU.",
+    "delta": "+1 since May 2026",
+    "deltaDetail": { "value": 1, "direction": "up", "period": "since May 28, 2026" },
+    "deltaNote": "Finlandia se sumó en septiembre de 2026, después de Noruega en mayo.",
     "trend": "up",
-    "lastUpdated": "2026-05-28T00:00:00.000Z",
-    "sourceUrl": "https://www.scmp.com/news/world/europe/article/3355095/norway-join-frances-nuclear-umbrella-move-away-us-reliance"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://defence24.com/defence-policy/denmark-moves-closer-to-frances-nuclear-umbrella"
   }
 ]

@@ -4,7 +4,7 @@
     "year": "Dec 25, 2026",
     "title": "El ejército de Sudán dice que repelió a combatientes de las RSF que cruzaron desde Etiopía",
     "type": "conflict.assault",
-    "detail": "El ejército de Sudán dijo que combatientes de las Fuerzas de Apoyo Rápido (RSF) cruzaron desde Etiopía al amanecer del viernes 25 de diciembre de 2026 y atacaron sus posiciones en el estado de Gedaref. Dijo que repelió el asalto cerca de la localidad fronteriza de Gallabat, que mató e hirió a decenas de combatientes y que hizo retroceder al resto a Etiopía. Tasis, la alianza encabezada por las RSF, dijo en cambio que sus fuerzas capturaron Gallabat y zonas cercanas. Reuters y AFP no pudieron verificar ninguna de las dos versiones. Sudán cerró el cruce y los residentes huyeron. Etiopía, que un día antes se había comprometido a que no se lanzarían ataques desde su territorio, niega respaldar a las RSF.",
+    "detail": "El ejército de Sudán dijo que combatientes de las Fuerzas de Apoyo Rápido (RSF) cruzaron desde Etiopía al amanecer del viernes 25 de diciembre de 2026 y atacaron sus posiciones en el estado de Gedaref. Dijo que los repelió cerca de la ciudad fronteriza de Gallabat, con decenas de muertos y heridos. Tasis, la alianza encabezada por las RSF, dijo en cambio que capturó Gallabat y zonas cercanas. Reuters y AFP no pudieron verificar ninguna de las dos versiones. La Organización Internacional para las Migraciones (OIM) estimó que 4,975 personas huyeron de Gallabat solo el viernes y se desplazaron a otros puntos de la localidad de Basunda. Sudán cerró el cruce. Etiopía, que un día antes había prometido que no se lanzarían ataques desde su territorio, niega respaldar a las RSF.",
     "sources": [
       {
         "name": "Anadolu Agency",
@@ -43,13 +43,33 @@
         "name": "Al-Monitor (Reuters)",
         "tier": 2,
         "url": "https://www.al-monitor.com/originals/2026/12/sudans-military-and-rival-rsf-battle-near-ethiopian-border",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-25T21:19:28Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-27T08:23:42Z"
       }
     ],
     "eventConfidence": "official_claim",
     "confidenceReason": "The army and the RSF-led alliance both claim victory and neither account has independent confirmation; Ethiopia rejects claims that the attack came from its territory.",
-    "whyItMatters": "El ejército informa de combates con combatientes procedentes de Etiopía un día después de que Etiopía se comprometiera a que no se lanzarían ataques contra Sudán desde su territorio.",
-    "media": []
+    "whyItMatters": "Los combates expulsaron de Gallabat a casi 5,000 personas en un día, un día después de que Etiopía prometió que no se lanzarían ataques contra Sudán desde su territorio.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26344644846106-1797324628.jpg?resize=1920%2C1440",
+        "caption": "Thousands flee Gallabat as army and RSF fight near Ethiopia",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 244266
+      }
+    ]
   },
   {
     "id": "gedaref-city-drone-strikes-three-killed-dec-25",
@@ -83,7 +103,8 @@
         "name": "The Hans India (Xinhua)",
         "tier": 3,
         "url": "https://www.thehansindia.com/news/international/four-killed-in-drone-strikes-in-east-sudan-as-army-says-repelled-attack-launched-from-ethiopian-soil-1155934",
-        "pole": "eastern"
+        "pole": "eastern",
+        "publishedAt": "2026-12-25T23:29:14Z"
       }
     ],
     "weaponTypes": ["drone"],

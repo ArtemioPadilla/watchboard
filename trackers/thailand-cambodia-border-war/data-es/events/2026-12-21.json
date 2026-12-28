@@ -2,10 +2,28 @@
   {
     "id": "asean-observers-inspect-pailin-border-pillar",
     "year": "Dec 21, 2026",
-    "title": "Equipo de observadores de la ASEAN inspecciona un hito fronterizo en Pailin mientras Camboya respalda los tratados fronterizos",
-    "type": "diplomatic",
-    "detail": "Un equipo de observadores de la ASEAN inspeccionó un hito fronterizo en Pailin, informó Khmer Times el 21 de diciembre, mientras Camboya expresaba su apoyo a los tratados fronterizos.",
+    "title": "Observadores de la ASEAN visitan tres hitos fronterizos en Pailin y Battambang",
+    "type": "diplomacy.talks",
+    "detail": "Un grupo de enlace camboyano llevó al Equipo de Observadores de la ASEAN en Camboya a los hitos fronterizos n.º 64 y n.º 63, en la provincia de Pailin, y luego al n.º 61, en el distrito de Kamrieng, Battambang, la mañana del 21 de diciembre. Una portavoz del Ministerio de Defensa Nacional de Camboya dijo que el país se basa en la frontera heredada de los tratados franco-siameses, los mapas de la comisión de delimitación y un memorando de entendimiento de 2000 con Tailandia. Afirmó que Camboya quiere que los asuntos fronterizos se resuelvan mediante el diálogo y la Comisión Conjunta de Límites. Los reportes no incluyen conclusiones de los observadores ni comentarios de Tailandia.",
     "sources": [
+      {
+        "name": "Agence Kampuchea Presse (Pillar 64)",
+        "tier": 1,
+        "url": "https://www.akp.gov.kh/post/detail/390192",
+        "pole": "eastern"
+      },
+      {
+        "name": "Agence Kampuchea Presse (Pillar 63)",
+        "tier": 1,
+        "url": "https://www.akp.gov.kh/post/detail/390201",
+        "pole": "eastern"
+      },
+      {
+        "name": "Cambodge Mag",
+        "tier": 3,
+        "url": "https://www.cambodgemag.com/en/post/border-cambodia-urges-thailand-to-resume-demarcation-through-dialogue",
+        "pole": "eastern"
+      },
       {
         "name": "Khmer Times (via Google News)",
         "tier": 2,
@@ -13,11 +31,18 @@
         "pole": "international"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only the Google News aggregator link and its headline were available; the original Khmer Times article could not be resolved or read.",
-    "lastUpdated": "2026-12-21",
-    "media": []
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Both accounts that could be read rest on Cambodia's Ministry of National Defence; neither the observer team nor Thailand is quoted.",
+    "lastUpdated": "2026-12-25",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.akp.gov.kh/post/detail/390192",
+        "thumbnail": "https://www.akp.gov.kh/uploads/posts/2026/12/21/akp-390192-20261221-150211.jpg",
+        "caption": "ASEAN observers' visit to Border Pillar No. 64 in Pailin",
+        "source": "Agence Kampuchea Presse"
+      }
+    ]
   }
 ]
