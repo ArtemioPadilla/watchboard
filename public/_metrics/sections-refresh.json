@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T04:42:27.370Z",
+  "updatedAt": "2026-12-28T04:52:47.102Z",
   "trackers": {
     "israel-palestine": {
       "lastAttempt": "2026-12-23T04:42:04.857Z",
@@ -85,13 +85,36 @@
         "curves/lithium-carbonate-price-trend": "2026-12-24",
         "curves/global-grid-storage-deployment": "2026-12-24"
       }
+    },
+    "mencho-cjng": {
+      "lastAttempt": "2026-12-28T04:52:47.102Z",
+      "failed": {
+        "quotes/abigael-gonzalez-valencia": "2026-12-28",
+        "quotes/julio-cesar-montero-pinzon": "2026-12-28",
+        "quotes/el-mansito-rafael-n-killed": "2026-12-28",
+        "quotes/freddy-chacon-el-mexicano-cjng-colombia-liaison": "2026-12-28",
+        "quotes/senor-de-la-t-rendon-aguilar-arrested": "2026-12-28",
+        "claims/tio-lako-operation-casualties-fate": "2026-12-28"
+      }
+    },
+    "cuba-crises": {
+      "lastAttempt": "2026-12-28T04:52:47.102Z",
+      "failed": {
+        "curves/venezuela-oil-imports": "2026-12-28"
+      }
+    },
+    "super-el-nino-2026": {
+      "lastAttempt": "2026-12-28T04:52:47.102Z",
+      "failed": {
+        "curves/panama-canal-draft": "2026-12-28"
+      }
     }
   },
   "heroes": {
     "southeast-asia-escalation": "2026-12-23T04:42:04.857Z",
     "mecca-defense-pact": "2026-12-23T04:42:04.857Z",
     "chernobyl-disaster": "2026-12-24T04:42:27.370Z",
-    "covid-pandemic": "2026-12-24T04:42:27.370Z"
+    "horn-of-africa-drought": "2026-12-28T04:52:47.102Z"
   },
   "series": [
     {
@@ -111,6 +134,59 @@
       "claims": 7,
       "curves": 0,
       "claimsTotal": 2616
+    },
+    {
+      "date": "2026-12-28",
+      "staleHeroes": 1,
+      "longSubtitles": 0,
+      "quotes": 40,
+      "claims": 75,
+      "curves": 11,
+      "claimsTotal": 2630,
+      "historyUnlinked": 3364,
+      "historyTotal": 7528
     }
-  ]
+  ],
+  "history": {
+    "ukraine-war": {
+      "mariupol-theater-bombing": "2026-12-28",
+      "bucha-massacre-discovered": "2026-12-28",
+      "shahed-drone-attacks-begin": "2026-12-28",
+      "prigozhin-killed": "2026-12-28"
+    },
+    "myanmar-civil-war": {
+      "defensive-war-declared": "2026-12-28",
+      "let-yet-kone-airstrike": "2026-12-28",
+      "junta-executions-jul-2022": "2026-12-28",
+      "depayin-concert-airstrike": "2026-12-28",
+      "junta-airpower-escalation-2023": "2026-12-28",
+      "aa-sittwe-siege-mar2026": "2026-12-28",
+      "crph-established": "2026-12-28",
+      "cdm-begins": "2026-12-28"
+    },
+    "israel-palestine": {
+      "operation-protective-edge-2014": "2026-12-28",
+      "operation-guardian-walls-2021": "2026-12-28"
+    },
+    "mencho-cjng": {
+      "michoacan-bridge-bodies": "2026-12-28",
+      "garcia-harfuch-attack": "2026-12-28",
+      "el-85-first-arrest": "2026-12-28",
+      "cjng-break-sinaloa": "2026-12-28",
+      "el-cuini-arrested": "2026-12-28",
+      "guanajuato-expansion": "2026-12-28",
+      "rosalinda-arrested": "2026-12-28",
+      "el-tony-montana-arrested": "2026-12-28",
+      "us-bounty-increase-2024": "2026-12-28",
+      "mass-extraditions-feb-2025": "2026-12-28",
+      "cjng-fragmentation-begins": "2026-12-28",
+      "rival-cartels-advance": "2026-12-28"
+    }
+  },
+  "historyProgress": {
+    "total": 7528,
+    "unlinked": 3364,
+    "perDay": 34,
+    "done": "2027-04-06"
+  }
 }
