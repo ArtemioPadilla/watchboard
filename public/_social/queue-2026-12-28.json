@@ -71,7 +71,7 @@
     "image": "https://watchboard.dev/og/trump-presidencies/2026-12-28-lawmakers-rebuke-trump-cuba-strike-war-powers-dec-28.png",
     "memegenUrl": null,
     "publishAt": "2026-12-28T17:44:00Z",
-    "status": "auto_approved",
+    "status": "posted",
     "estimatedCost": 0.02,
     "judge": {
       "method": "rules",
@@ -103,8 +103,15 @@
       }
     },
     "threadTweets": null,
-    "tweetId": null,
-    "postedAt": null
+    "tweetId": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n5qpubwdqo2l",
+    "postedAt": "2026-12-28T18:00:55.369Z",
+    "approval": "auto",
+    "postedTo": {
+      "bluesky": {
+        "id": "at://did:plc:nul3cjuuve2xnf7xwzihjpyc/app.bsky.feed.post/3n5qpubwdqo2l",
+        "at": "2026-12-28T18:00:55.369Z"
+      }
+    }
   },
   {
     "id": "730e7dcc-9dfb-4b17-9c4b-e284dc1d21b1",
@@ -176,7 +183,7 @@
     "image": "https://watchboard.dev/og/ebola-outbreak/2026-12-26-drc-ebola-death-toll-passes-7000-dec-26.png",
     "memegenUrl": null,
     "publishAt": "2026-12-28T18:00:00Z",
-    "status": "auto_approved",
+    "status": "dropped",
     "estimatedCost": 0.02,
     "judge": {
       "method": "rules",
@@ -219,7 +226,11 @@
     },
     "threadTweets": null,
     "tweetId": null,
-    "postedAt": null
+    "postedAt": null,
+    "droppedOn": {
+      "bluesky": "event page already posted on 2026-12-26T21:18Z (ebola-outbreak)"
+    },
+    "dropReason": "event page already posted on 2026-12-26T21:18Z (ebola-outbreak)"
   },
   {
     "id": "0a79fdb1-4fbe-4aba-af68-f5079f3b6cf6",
@@ -564,7 +575,7 @@
     "image": "https://watchboard.dev/og/ebola-outbreak/2026-12-26-drc-ebola-death-toll-passes-7000-dec-26.png",
     "memegenUrl": null,
     "publishAt": "2026-12-28T18:00:00Z",
-    "status": "auto_approved",
+    "status": "dropped",
     "estimatedCost": 0.02,
     "judge": {
       "method": "rules",
@@ -602,6 +613,10 @@
     },
     "threadTweets": null,
     "tweetId": null,
-    "postedAt": null
+    "postedAt": null,
+    "droppedOn": {
+      "bluesky_es": "event page already posted on 2026-12-26T20:18Z (ebola-outbreak)"
+    },
+    "dropReason": "event page already posted on 2026-12-26T20:18Z (ebola-outbreak)"
   }
 ]
