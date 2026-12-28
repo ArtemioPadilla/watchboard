@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-28T02:09:08Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 1,
+    "sharedArticle": 1,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0.5,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5otqli6ms2g",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n5muf22rzc2x",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/euronews.com/post/3n5n5i6yk442h",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

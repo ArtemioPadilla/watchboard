@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-28T02:08:42.924Z",
+  "scope": "lebanon",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"lebanon/israeli-strike-kills-hezbollah-military-chief-abu-issa-dec-26-2026","date":"2026-12-26","title":"Israeli strike south of Beirut kills Hezbollah military chief Bilal Abu Issa","proposed":"hp_20261226_df3734","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["lebanon-war-2026/israel-targets-hezbollah-chief-of-staff-abu-issa-near-beirut-dec-26"],"articles":["timesofisrael.com/idf-strikes-hezbollahs-latest-military-chief-in-lebanon-believes-he-was-likely-killed"],"reason":"same article as lebanon-war-2026/israel-targets-hezbollah-chief-of-staff-abu-issa-near-beirut-dec-26 within 0 days"}
+  ]
+}
