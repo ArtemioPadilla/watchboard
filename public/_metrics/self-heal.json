@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T22:51:02.274Z",
+  "updatedAt": "2026-12-28T23:49:58.328Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -46,7 +46,7 @@
   "problems": {
     "out:heavy-queue": {
       "since": "2026-12-28T21:49:17.454Z",
-      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 7.1 h ago)"
+      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 8.1 h ago)"
     }
   },
   "resolved": [
@@ -100,16 +100,6 @@
     }
   ],
   "failures": {
-    "50693573556": {
-      "runId": 50693573556,
-      "at": "2026-12-20T23:18:32Z",
-      "job": "scan",
-      "step": "AI triage",
-      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "signature": "hourly-scan.yml|scan|AI triage|Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "transient": false,
-      "doNotRerun": false
-    },
     "50699737636": {
       "runId": 50699737636,
       "at": "2026-12-21T00:19:08Z",
