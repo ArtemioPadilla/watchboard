@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T04:49:29.052Z",
+  "updatedAt": "2026-12-28T05:49:26.818Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -50,16 +50,10 @@
     },
     "out:heavy-queue": {
       "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 5 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 35.3 h ago)"
+      "detail": "heavy-queue: 5 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 36.3 h ago)"
     }
   },
   "resolved": [
-    {
-      "key": "wf:metrics-daily.yml",
-      "since": "2026-12-26T05:32:37.323Z",
-      "at": "2026-12-26T05:47:17.744Z",
-      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
-    },
     {
       "key": "wf:credential-canary.yml",
       "since": "2026-12-26T05:47:17.744Z",
