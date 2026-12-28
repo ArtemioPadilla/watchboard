@@ -171,7 +171,7 @@ describe('update-data.yml wiring', () => {
     expect(names.indexOf('Pull triage log for the activity pulse')).toBeLessThan(names.indexOf('Resolve eligible trackers'));
     expect(step(resolveJob, 'Pull triage log for the activity pulse')).toContain('state-branch.ts pull light-scan --optional');
     expect(resolveJob).not.toMatch(/state-branch\.ts push/);
-    expect(step(resolveJob, 'Resolve eligible trackers')).toContain('PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT }}');
+    expect(step(resolveJob, 'Resolve eligible trackers')).toContain('PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT || steps.savings.outputs.pulse_max }}');
     expect(step(resolveJob, 'Upload activity pulse decision')).toContain('name: pulse-decision');
     // The ops line goes to the private chat helper, never the public channel.
     const alert = step(resolveJob, 'Tell the ops chat what the activity pulse did');

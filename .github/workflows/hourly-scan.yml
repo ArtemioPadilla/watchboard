@@ -65,6 +65,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           DISPATCH_REASON: ${{ inputs.reason }}
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: npx tsx scripts/ci/heavy-dispatch.ts guard
 
   scan:

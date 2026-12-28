@@ -67,3 +67,12 @@ describe('images.json', () => {
     expect(evaluateImages(null, now).status).toBe('unknown');
   });
 });
+
+describe('where the daily measure looks', () => {
+  it('reads the page that mounts CommandCenter: the home page has had no cards since 2026-12-25', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('scripts/metrics/images.ts', 'utf8')).toContain("?? 'https://watchboard.dev/map/'");
+    expect(readFileSync('src/components/static/MapPage.astro', 'utf8')).toMatch(/<CommandCenter\b/);
+    expect(readFileSync('src/components/static/HomePage.astro', 'utf8')).not.toMatch(/<CommandCenter\b/);
+  });
+});

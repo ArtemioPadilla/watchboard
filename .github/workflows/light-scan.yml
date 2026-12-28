@@ -273,6 +273,8 @@ jobs:
         timeout-minutes: 1
         env:
           GH_TOKEN: ${{ github.token }}
+          # on | off; unset = the default in scripts/ci/savings-mode.ts.
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: npx tsx scripts/ci/heavy-dispatch.ts dispatch
 
       # A thawed tracker gets a full nightly run right away (the heavy scan

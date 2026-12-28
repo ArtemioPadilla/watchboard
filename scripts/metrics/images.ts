@@ -1,14 +1,15 @@
 /**
- * images.ts — measure the photos the deployed homepage shows and write
+ * images.ts — measure the photos the deployed map's cards show and write
  * public/_metrics/images.json (only writer; rules in images-core.ts).
  *
  * Usage:
- *   npx tsx scripts/metrics/images.ts [--site https://watchboard.dev/] [--html saved.html]
+ *   npx tsx scripts/metrics/images.ts [--site https://watchboard.dev/map/] [--html saved.html]
  *       [--photos photos.json] [--out public/_metrics/images.json] [--dry-run]
  * --photos reads a JSON array of {slug, url} instead of a page (to measure a
  * local build's choices). Exit 1 when the page cannot be read or shows no
- * photo (a homepage without photos is a broken page, not a healthy one);
- * the previous file is then left as it was.
+ * photo (a map without photos is a broken page, not a healthy one);
+ * the previous file is then left as it was. The cards left the home page for
+ * /map/ on 2026-12-25; the file keeps its series.
  */
 import { existsSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -52,7 +53,7 @@ export async function measurePhotos(photos: HomepagePhoto[], probe: (url: string
 
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
-  const site = arg(argv, '--site') ?? 'https://watchboard.dev/';
+  const site = arg(argv, '--site') ?? 'https://watchboard.dev/map/';
   const out = resolve(ROOT, arg(argv, '--out') ?? 'public/_metrics/images.json');
   let photos: HomepagePhoto[];
   const photosFile = arg(argv, '--photos');
@@ -69,7 +70,7 @@ async function main(): Promise<void> {
     }
     photos = homepagePhotosFromHtml(html);
   }
-  if (!photos.length) throw new Error('no homepage photo found: the page or its CommandCenter props changed');
+  if (!photos.length) throw new Error('no topic photo found: the map page or its CommandCenter props changed');
 
   const rows = await measurePhotos(photos);
   const prev = existsSync(out) ? (JSON.parse(readFileSync(out, 'utf8')) as ImagesFile) : null;
