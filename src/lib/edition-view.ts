@@ -224,10 +224,14 @@ export function editionTitle(day: string, locale: EditionLocale): string {
 
 /** Title and description of the page, for search and for a shared link. `latest`: /today/, which is always the last one. */
 export function editionMeta(e: Edition, locale: EditionLocale, latest = false): { title: string; description: string } {
-  const lead = e.stories.map((s) => piece(s.title, locale).text);
+  const titles = e.stories.map((s) => piece(s.title, locale));
   const heading = editionHeading(e.date, locale);
-  const [first] = splitSentences(lead[0]);
+  // A Spanish page whose lead is still English describes itself with the first
+  // headline that is in Spanish, so the description is not half in each language.
+  const own = locale === 'es' ? titles.find((p) => !p.lang) ?? titles[0] : titles[0];
+  const [first] = splitSentences(own.text);
+  const more = titles.length - 1;
   return locale === 'es'
-    ? { title: latest ? `Hoy: ${heading} de ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, y ${COUNT.es[lead.length - 1]} historias más, con sus fuentes.` }
-    : { title: latest ? `Today: ${heading}, ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, and ${COUNT.en[lead.length - 1]} more stories, with their sources.` };
+    ? { title: latest ? `Hoy: ${heading} de ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, y ${COUNT.es[more]} historias más, con sus fuentes.` }
+    : { title: latest ? `Today: ${heading}, ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, and ${COUNT.en[more]} more stories, with their sources.` };
 }

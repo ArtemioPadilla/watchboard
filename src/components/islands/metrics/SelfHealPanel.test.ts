@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
   SelfHealPanel, detectMinutes, isFailedOutcome, parseHeroFreshness, parseKpiContradictions,
-  parseSelfHealFile, repairSearchUrl, summarizeSelfHeal,
+  parseSelfHealFile, readerIncidentDetail, readerIncidentSubject, repairSearchUrl, restoreCutDetail, summarizeSelfHeal,
 } from './SelfHealPanel';
 
 const NOW = new Date('2026-12-19T18:00:00Z');
@@ -117,6 +117,22 @@ describe('helpers', () => {
     expect(kpi!.count).toBe(1);
     expect(kpi!.contradictions).toHaveLength(1);
     expect(parseKpiContradictions([])).toBeNull();
+  });
+});
+
+describe('readerIncidentDetail', () => {
+  it('says the quota window in words and leaves the rest', () => {
+    expect(readerIncidentDetail('window seven_day · resets')).toBe('seven-day window · resets');
+    expect(readerIncidentDetail('heavy-queue: 56 candidates')).toBe('breaking queue: 56 candidates');
+    expect(readerIncidentSubject('heavy-queue')).toBe('breaking queue');
+    expect(readerIncidentSubject('update-data.yml')).toBe('update-data.yml');
+  });
+
+  it('completes a line the watchdog cut, from the failure error still in the file', () => {
+    const full = 'Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cut off by the plan limit';
+    const cut = `Quota reading: ${full.slice(0, 160)}`;
+    expect(restoreCutDetail(cut, [full])).toBe(`Quota reading: ${full}`);
+    expect(restoreCutDetail('already whole.', [full])).toBe('already whole.');
   });
 });
 

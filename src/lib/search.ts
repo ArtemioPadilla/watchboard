@@ -13,20 +13,36 @@ import type { FacetKey } from './search-facets';
 
 export const FACETS: readonly FacetKey[] = ['topic', 'type', 'entity', 'tracker', 'period'];
 export type Chosen = Partial<Record<FacetKey, string>>;
-export interface SearchState { q: string; chosen: Chosen }
+export type SearchSort = 'relevance' | 'newest';
+export interface SearchState { q: string; chosen: Chosen; sort: SearchSort }
 
 /** `?q=ormuz&topic=Economía`: what a reader finds again on coming back from a result. */
 export function readState(search: string): SearchState {
   const p = new URLSearchParams(search);
-  return { q: p.get('q') ?? '', chosen: Object.fromEntries(FACETS.flatMap((k) => (p.get(k) ? [[k, p.get(k)!]] : []))) };
+  return {
+    q: p.get('q') ?? '',
+    chosen: Object.fromEntries(FACETS.flatMap((k) => (p.get(k) ? [[k, p.get(k)!]] : []))),
+    sort: p.get('sort') === 'newest' ? 'newest' : 'relevance',
+  };
 }
 
-export function stateUrl({ q, chosen }: SearchState, pathname: string): string {
+export function stateUrl({ q, chosen, sort }: SearchState, pathname: string): string {
   const p = new URLSearchParams();
   if (q.trim()) p.set('q', q);
   for (const k of FACETS) if (chosen[k]) p.set(k, chosen[k]!);
+  if (sort === 'newest') p.set('sort', 'newest');
   const s = p.toString();
   return s ? `${pathname}?${s}` : pathname;
+}
+
+/** Newest event or edition first; a page with no day stays after those that have one, in the order it arrived. */
+export function newestFirst<T extends { day?: string }>(rows: readonly T[]): T[] {
+  return rows.map((row, i) => ({ row, i })).sort((a, b) => {
+    if (a.row.day && b.row.day && a.row.day !== b.row.day) return a.row.day < b.row.day ? 1 : -1;
+    if (a.row.day && !b.row.day) return -1;
+    if (!a.row.day && b.row.day) return 1;
+    return a.i - b.i;
+  }).map((x) => x.row);
 }
 
 export interface PageData { url: string; excerpt: string; meta: { title?: string }; sub_results?: { title: string; url: string; excerpt: string }[] }

@@ -68,6 +68,7 @@ export const VIDEO_TEXT = {
     kept: 'Briefs stay here for a week and explainers for two.', none: 'There is no video to play right now. The next one is out overnight.',
     elsewhere: 'The latest ones can be watched on our channels:', and: 'and',
     script: 'Read what it says', all: 'All videos', edition: 'Watch it', earlier: 'Earlier videos', earlierNote: 'What each one told. They can no longer be played here.',
+    behind: '',
   },
   es: {
     page: 'Videos', brief: 'Las noticias en breve', progress: 'Lo que salió bien', explained: 'A fondo',
@@ -75,6 +76,7 @@ export const VIDEO_TEXT = {
     kept: 'Los resúmenes se quedan aquí una semana y los análisis, dos.', none: 'Ahora no hay un video que reproducir. El próximo sale en la noche.',
     elsewhere: 'Los últimos se pueden ver en nuestros canales:', and: 'y',
     script: 'Leer lo que dice', all: 'Todos los videos', edition: 'Verlo en video', earlier: 'Videos anteriores', earlierNote: 'Lo que contó cada uno. Aquí ya no se pueden reproducir.',
+    behind: 'Los videos en español van detrás de los de inglés. Los días que faltan están en la página en inglés.',
   },
 } as const;
 

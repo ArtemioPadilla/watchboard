@@ -19,6 +19,52 @@ import type { ReactNode } from 'react';
 import { Panel, cell, num, formatMinutes, isStale } from './ObservabilityPanels';
 
 const REPO_URL = 'https://github.com/ArtemioPadilla/watchboard';
+
+/** Output-check ids as a reader sees them. The key itself stays the watchdog's. */
+const OUTPUT_NAMES: Record<string, string> = {
+  'heavy-queue': 'breaking queue',
+  'hourly-commits': 'breaking commits',
+  'deploy-lag': 'deploy lag',
+};
+
+export function readerIncidentSubject(subject: string): string {
+  return OUTPUT_NAMES[subject] ?? subject;
+}
+
+/**
+ * A stored line the watchdog cut at 160 characters, completed from the
+ * failure error it was sliced from when that error is still in the file.
+ */
+export function restoreCutDetail(text: string, errors: readonly string[]): string {
+  let restored = text;
+  for (const err of errors) {
+    if (!err || err.length <= 16) continue;
+    const max = Math.min(restored.length, err.length - 1);
+    for (let n = max; n >= 16; n--) {
+      if (!restored.endsWith(err.slice(0, n))) continue;
+      restored = restored.slice(0, restored.length - n) + err;
+      break;
+    }
+  }
+  return restored;
+}
+
+/** The incident line as a reader sees it: window names in words, and no cut in the middle of a word. */
+export function readerIncidentDetail(detail: string): string {
+  return detail
+    .replace(/window seven_day/g, 'seven-day window')
+    .replace(/window five_hour/g, 'five-hour window')
+    .replaceAll('seven_day', 'seven-day window')
+    .replaceAll('five_hour', 'five-hour window')
+    .replaceAll('heavy-queue', 'breaking queue')
+    .replaceAll('hourly-commits', 'breaking commits')
+    .replace(/\bis_error:true\b/g, 'an error');
+}
+
+function failureErrors(failures: SelfHealFileLite['failures']): string[] {
+  return Object.values(failures).map((f) => f.error).filter((e): e is string => Boolean(e));
+}
+
 const HOUR_MS = 3_600_000;
 /** Detection window: a failure more than this long before the tick is another outage. */
 const DETECT_LOOKBACK_H = 48;
@@ -43,7 +89,7 @@ export interface SelfHealFileLite {
   actions: SelfHealActionLite[];
   problems: Record<string, { since: string; detail: string }>;
   resolved: { key: string; since: string; at: string; detail: string }[];
-  failures: Record<string, { at: string; signature: string }>;
+  failures: Record<string, { at: string; signature: string; error?: string }>;
 }
 
 export interface HeroFreshnessLite {
@@ -91,7 +137,9 @@ export function parseSelfHealFile(v: unknown): SelfHealFileLite | null {
   const failures: SelfHealFileLite['failures'] = {};
   if (isObj(v.failures)) {
     for (const [k, f] of Object.entries(v.failures)) {
-      if (isObj(f) && isStr(f.at) && isStr(f.signature)) failures[k] = { at: f.at, signature: f.signature };
+      if (isObj(f) && isStr(f.at) && isStr(f.signature)) {
+        failures[k] = { at: f.at, signature: f.signature, ...(isStr(f.error) ? { error: f.error } : {}) };
+      }
     }
   }
   return { updatedAt: isStr(v.updatedAt) ? v.updatedAt : undefined, actions, problems, resolved, failures };
@@ -197,9 +245,10 @@ export function summarizeSelfHeal(s: SelfHealFileLite, now: Date, windowDays = 1
     return !Number.isNaN(t) && t >= from && t <= now.getTime() + HOUR_MS;
   };
 
+  const errors = failureErrors(s.failures);
   const open: IncidentRow[] = Object.entries(s.problems)
     .map(([key, p]) => ({
-      key, ...subjectOf(key), detail: p.detail, since: p.since, closedAt: null,
+      key, ...subjectOf(key), detail: restoreCutDetail(p.detail, errors), since: p.since, closedAt: null,
       detectMin: detectMinutes(key, p.since, s.failures),
       repairMin: null,
       ageMin: Number.isNaN(ms(p.since)) ? null : (now.getTime() - ms(p.since)) / 60_000,
@@ -211,7 +260,7 @@ export function summarizeSelfHeal(s: SelfHealFileLite, now: Date, windowDays = 1
     .map((r) => {
       const repair = (ms(r.at) - ms(r.since)) / 60_000;
       return {
-        key: r.key, ...subjectOf(r.key), detail: r.detail, since: r.since, closedAt: r.at,
+        key: r.key, ...subjectOf(r.key), detail: restoreCutDetail(r.detail, errors), since: r.since, closedAt: r.at,
         detectMin: detectMinutes(r.key, r.since, s.failures),
         repairMin: Number.isFinite(repair) && repair >= 0 ? repair : null,
         ageMin: null,
@@ -219,7 +268,8 @@ export function summarizeSelfHeal(s: SelfHealFileLite, now: Date, windowDays = 1
     })
     .sort((a, b) => ms(b.closedAt!) - ms(a.closedAt!));
 
-  const actions = s.actions.filter((a) => inWindow(a.at)).sort((a, b) => ms(b.at) - ms(a.at));
+  const actions = s.actions.filter((a) => inWindow(a.at)).sort((a, b) => ms(b.at) - ms(a.at))
+    .map((a) => ({ ...a, reason: restoreCutDetail(a.reason, errors) }));
   const actionCounts: SelfHealSummary['actionCounts'] = {
     rerun: { total: 0, failed: 0 }, dispatch: { total: 0, failed: 0 }, repair: { total: 0, failed: 0 },
   };
@@ -291,12 +341,12 @@ function IncidentTable({ rows, open, caption }: { rows: IncidentRow[]; open: boo
             <tr key={`${r.key}-${r.since}`} data-incident={r.key} data-state={open ? 'open' : 'closed'}>
               <td style={{ ...cell }}>
                 <span style={{ color: open ? 'var(--accent-red)' : 'var(--accent-green)' }} aria-hidden="true">{open ? '■ ' : '✓ '}</span>
-                {r.subject}
+                {readerIncidentSubject(r.subject)}
               </td>
               <td style={cell}>{utc(r.since)}</td>
               <td style={num}>{formatMinutes(open ? r.ageMin : r.repairMin)}</td>
               <td style={num}>{formatMinutes(r.detectMin)}</td>
-              <td style={{ ...cell, fontSize: '0.75rem' }}>{r.detail}</td>
+              <td style={{ ...cell, fontSize: '0.75rem', whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{readerIncidentDetail(r.detail)}</td>
             </tr>
           ))}
         </tbody>
@@ -364,7 +414,7 @@ function SelfHealBody({ data, now }: { data: SelfHealFileLite; now: Date }) {
                     <td style={{ ...cell, color: failed ? 'var(--accent-red)' : 'var(--text-secondary)' }}>
                       {a.outcome === undefined ? 'pending' : failed ? `failed: ${a.outcome}` : a.outcome}
                     </td>
-                    <td style={{ ...cell, fontSize: '0.75rem' }}>{a.reason}</td>
+                    <td style={{ ...cell, fontSize: '0.75rem', whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{readerIncidentDetail(a.reason)}</td>
                   </tr>
                 );
               })}

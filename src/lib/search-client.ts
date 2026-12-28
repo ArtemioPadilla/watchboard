@@ -5,7 +5,7 @@
  */
 import type { Locale } from '../i18n/translations';
 import { fold, meant, queryWords, rank } from './match';
-import { excerptParts, FACETS, findPages, pageKind, readState, shownPage, stateUrl, type Chosen, type Hit, type SearchIndex } from './search';
+import { excerptParts, FACETS, findPages, newestFirst, pageKind, readState, shownPage, stateUrl, type Chosen, type Hit, type SearchIndex, type SearchSort } from './search';
 import { cards, loadTopicNames, topicHref, topicLabel, vocabulary, type Card, type EntityNames, type TopicNames } from './topic-names';
 
 const PAGE = 10;
@@ -18,7 +18,8 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
   const at = <E extends HTMLElement>(name: string): E => doc.querySelector<E>(`[data-search-${name}]`)!;
   const [count, meantBox, list, more, filters, chosenCount] = ['count', 'meant', 'hits', 'more', 'filters', 'chosen'].map((n) => at(n));
   const input = form.querySelector<HTMLInputElement>('input[name=q]')!;
-  const selects = [...form.querySelectorAll('select')];
+  const sortSelect = form.querySelector<HTMLSelectElement>('[data-search-sort]')!;
+  const selects = [...form.querySelectorAll('select')].filter((s) => s !== sortSelect);
   const base = form.dataset.base ?? '/';
   const say = JSON.parse(form.dataset.say ?? '{}') as Record<string, string>;
   const locale = (doc.documentElement.lang || 'en') as Locale;
@@ -80,7 +81,9 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
   let turn = 0;
   const run = async (): Promise<void> => {
     const mine = ++turn;
-    const state = { q: input.value, chosen: chosen() };
+    const sort: SearchSort = sortSelect.value === 'newest' ? 'newest' : 'relevance';
+    const state = { q: input.value, chosen: chosen(), sort };
+    if (state.q.trim() || Object.keys(state.chosen).length) count.textContent = say.loading ?? '';
     win.history.replaceState(win.history.state, '', stateUrl(state, win.location.pathname) + win.location.hash);
     if (english) english.href = `${base}search/${state.q.trim() ? `?q=${encodeURIComponent(state.q)}` : ''}`;
     const [[topics, entities], pages] = await Promise.all([names, index]);
@@ -111,6 +114,14 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
       const found = await findPages(pages, state.q, byName, spelt.filter((n) => fold(n) !== fold(state.q)));
       if (mine !== turn) return;
       rows = found.hits;
+      if (sort === 'newest' && rows.length) {
+        const dated = await Promise.all(rows.map(async (h) => {
+          const d = await h.data();
+          return { hit: h, day: pageKind(d.url, base, new Set(topics.map((t) => t.slug))).day };
+        }));
+        if (mine !== turn) return;
+        rows = newestFirst(dated).map((x) => x.hit);
+      }
       total = Math.max(total, rows.length);
       if (found.unknown.length && !top.length) better = meant(state.q, found.unknown, [...vocabulary([...topics, ...entities]), ...found.near]);
       list.replaceChildren(...top.map(cardRow));
@@ -161,11 +172,13 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
   let told = 0;
   form.addEventListener('submit', (e) => { e.preventDefault(); win.clearTimeout(timer); void run(); });
   for (const s of selects) s.addEventListener('change', () => void run());
+  sortSelect.addEventListener('change', () => void run());
   at('clear').addEventListener('click', () => { for (const s of selects) s.value = ''; void run(); });
   meantBox.querySelector('button')!.addEventListener('click', (e) => { input.value = (e.currentTarget as HTMLElement).textContent ?? ''; input.focus(); void run(); });
 
   const start = readState(win.location.search);
   input.value = start.q;
+  sortSelect.value = start.sort;
   for (const s of selects) {
     const v = start.chosen[s.name as (typeof FACETS)[number]];
     if (v) s.append(new Option(v, v, true, true));

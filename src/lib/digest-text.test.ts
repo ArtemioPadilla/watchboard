@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRunSentence, readerDigests, readerDigestText, footerNoteText, splitSentences } from './digest-text';
+import { isRunSentence, readerDigests, readerDigestText, footerNoteText, splitSentences, wholeDigestTitle } from './digest-text';
 
 // Sentences written by the nightly between August and December 2026.
 const ABOUT_THE_RUN = [
@@ -74,6 +74,17 @@ describe('footerNoteText', () => {
     expect(footerNoteText('Datos actualizados el 2026-08-31. Las fuentes incluyen CENTCOM.')).toBe('Las fuentes incluyen CENTCOM.');
     expect(footerNoteText('Dados atualizados em 31/08/2026. As fontes incluem CENTCOM.')).toBe('As fontes incluem CENTCOM.');
     expect(footerNoteText('Sources: AP, BBC.')).toBe('Sources: AP, BBC.');
+  });
+});
+
+describe('wholeDigestTitle', () => {
+  it('restores a breaking title that is the start of its summary', () => {
+    const summary = "Afghan Taliban spokesman Mujahid rejected Pakistan's claim linking the Khyber attack to Afghanistan.";
+    expect(wholeDigestTitle("Breaking: Afghan Taliban spokesman Mujahid rejected Pakistan's claim linking the Khyber…", summary))
+      .toBe(`Breaking: ${summary}`);
+  });
+  it('leaves a title that is not the start of the summary', () => {
+    expect(wholeDigestTitle('Breaking: Thirteen people died in a helicopter crash in Somalia, the defence ministry said…', 'Thirteen people died when a Somali military helicopter crashed.')).toMatch(/…$/);
   });
 });
 

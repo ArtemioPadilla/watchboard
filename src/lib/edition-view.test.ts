@@ -99,6 +99,10 @@ describe('dates, addresses and texts around it', () => {
     expect(editionMeta(edition(), 'en').title).toBe('Edition of Tuesday, December 22, 2026');
     expect(editionMeta(edition(), 'es')).toEqual({ title: 'Edición del martes 22 de diciembre de 2026', description: 'Titular número 1, y dos historias más, con sus fuentes.' });
   });
+  it('a Spanish description uses a Spanish headline when the lead is still English', () => {
+    const e = edition('2026-12-22', { stories: [story(1, { title: { en: 'English lead' }, text: { en: 'English text.' } }), story(2), story(3)] });
+    expect(editionMeta(e, 'es').description).toBe('Titular número 2, y dos historias más, con sus fuentes.');
+  });
   it('the archive goes by month, newest first', () => {
     const m = archiveMonths([edition('2026-11-30'), edition('2026-12-22'), edition('2026-12-21')], 'en');
     expect(m.map((x) => [x.label, x.editions.map((e) => e.date)])).toEqual([['December 2026', ['2026-12-22', '2026-12-21']], ['November 2026', ['2026-11-30']]]);

@@ -17,7 +17,11 @@ const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const topicBase = `${basePath}${locale === 'es' ? 'es/' : ''}`;
 const channels = channelsFor(locale);
-const videos = videosIn(loadSiteVideos(), locale);
+const allVideos = loadSiteVideos();
+const videos = videosIn(allVideos, locale);
+const englishNewest = videosIn(allVideos, 'en')[0]?.date;
+const spanishNewest = videos[0]?.date;
+const behind = locale === 'es' && englishNewest && (!spanishNewest || spanishNewest < englishNewest);
 
 /** Days of the log to list: a longer list is a list nobody reads. */
 const EARLIER = 40;
@@ -37,6 +41,7 @@ const earlier = loadVideoArchive()
 <main id="main-content" class="vids">
   <h1>{w.page}</h1>
   <p class="vids-lede">{w.lede}</p>
+  {behind && <p class="vids-note" data-testid="videos-behind">{w.behind} <a href={`${basePath}videos/`} hreflang="en">Videos</a>.</p>}
   {videos.length === 0 ? <p data-testid="videos-none">{w.none} {w.elsewhere} <a href={channels.telegram} rel="noopener noreferrer">Telegram</a> {w.and} <a href={channels.bluesky} rel="noopener noreferrer">Bluesky</a>.</p> : (
     <ul class="vids-list">{videos.map((v) => <li><VideoPlayer video={v} locale={locale} level={2} /></li>)}</ul>
   )}

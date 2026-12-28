@@ -41,7 +41,7 @@ const edition = data?.kind === 'edition';
       <article class:list={['he-lead', data.lead.image && 'has-image']} data-testid="home-story">
         {data.lead.image && (
           <figure class="he-image">
-            <a href={data.lead.href} tabindex="-1" aria-hidden="true"><img src={data.lead.image.src} alt="" width="960" height="540" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" /></a>
+            <a href={data.lead.href} tabindex="-1" aria-hidden="true"><img src={data.lead.image.src} alt={data.lead.title.text} width="960" height="540" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" /></a>
             {data.lead.image.credit && <figcaption>{t('site.photo', locale)}: {data.lead.image.credit}</figcaption>}
           </figure>
         )}
@@ -69,7 +69,7 @@ const edition = data?.kind === 'edition';
   {edition && <EditionPeople date={data!.date!} locale={locale} latest compact />}
 
   <a class="he-map" href={mapPath(locale, basePath)} data-testid="home-to-map">
-    <img src={`${basePath}maps/world.svg`} alt="" width="960" height="400" loading="lazy" decoding="async" />
+    <img src={`${basePath}maps/world.svg`} alt={t('homeEd.mapTitle', locale)} width="960" height="400" loading="lazy" decoding="async" />
     <span class="he-map-t"><strong>{t('homeEd.mapTitle', locale)}</strong><span>{tf('homeEd.map', locale, { count: topicCount })} <span aria-hidden="true">→</span></span></span>
   </a>
 

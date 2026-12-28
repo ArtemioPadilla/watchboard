@@ -19,6 +19,9 @@ const { locale = 'en' } = Astro.props;
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const entries = loadCorrections();
+const RECENT = 40;
+const recent = entries.slice(0, RECENT);
+const older = entries.slice(RECENT);
 const es = locale === 'es';
 const reportHref = pageHref('/report/', locale, basePath).href;
 const methodologyHref = methodologyPath(locale, basePath);
@@ -46,7 +49,7 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
     <p class="corr-empty" data-corrections-empty>{es ? 'Todavía no hay correcciones registradas.' : 'No corrections recorded yet.'}</p>
   ) : (
     <ol class="corr-list" data-corrections-count={entries.length}>
-      {entries.map((c) => (
+      {recent.map((c) => (
         <li class="corr-entry" id={c.id} data-correction-id={c.id}>
           <header class="corr-head">
             <time datetime={c.date}>{longDay(c.date, locale)}</time>
@@ -76,6 +79,41 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
       ))}
     </ol>
   )}
+  {older.length > 0 && (
+    <details class="corr-older">
+      <summary>{es ? `Correcciones anteriores (${older.length})` : `Earlier corrections (${older.length})`}</summary>
+      <ol class="corr-list">
+        {older.map((c) => (
+          <li class="corr-entry" id={c.id} data-correction-id={c.id}>
+            <header class="corr-head">
+              <time datetime={c.date}>{longDay(c.date, locale)}</time>
+              <span class="corr-scope">
+                {c.trackers.includes('*')
+                  ? (es ? 'Todos los temas' : 'All topics')
+                  : c.trackers.map((slug, i) => (
+                      <>{i > 0 && ', '}<a href={trackerHref(slug)}>{nameOf(slug)}</a></>
+                    ))}
+              </span>
+              <span class="corr-sections">{c.sections.map((s) => SECTION_NAMES[locale][s]).join(' · ')}</span>
+            </header>
+            <dl>
+              <dt>{es ? 'Qué estaba mal' : 'What was wrong'}</dt>
+              <dd>{c.wrong[locale]}</dd>
+              <dt>{es ? 'Qué cambió' : 'What changed'}</dt>
+              <dd>{c.fixed[locale]}</dd>
+            </dl>
+            {c.items && (
+              <details class="corr-items">
+                <summary>{es ? 'Ver cada corrección' : 'See each correction'} ({c.items.length})</summary>
+                <ul>{c.items.map((x) => <li>{x[locale]}</li>)}</ul>
+              </details>
+            )}
+            <a class="corr-ref" href={c.reference}>{es ? 'Registro del cambio en GitHub' : 'Record of the change on GitHub'}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )}
 </article>
 
 <style>
@@ -91,4 +129,6 @@ const trackerHref = (slug: string) => `${basePath}${es ? 'es/' : ''}${slug}/`;
   .corr-items ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
   .corr-items li { margin: 0.4rem 0; color: var(--text-secondary); }
   .corr-ref { font-size: 0.75rem; }
+  .corr-older { margin-top: 1.5rem; }
+  .corr-older > summary { min-height: 44px; cursor: pointer; font-weight: 600; }
 </style>

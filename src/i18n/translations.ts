@@ -393,6 +393,7 @@ const en = {
   'globe.connect': 'Connect',
   'globe.aisConnected': 'AIS connected',
   'globe.aisKeyHint': 'Free key from',
+  'globe.aisKeyLabel': 'AISStream.io API key',
   'globe.cameraAndHud': 'Camera and readouts',
   'globe.cameraView': 'Camera',
   'globe.tour': 'Guided tour',
@@ -725,6 +726,10 @@ const en = {
   'search.page': 'Page',
   'search.inEnglish': 'Search for this in English',
   'search.closed': 'The full search is not available right now. These are the topics.',
+  'search.loading': 'Searching…',
+  'search.sort': 'Order',
+  'search.relevance': 'Relevance',
+  'search.newest': 'Newest first',
   'cc.globeLabel': 'Globe',
   'cc.directoryLabel': 'List of topics',
   'cc.viewLabel': 'How the topics are listed',
@@ -1302,6 +1307,7 @@ const es: TranslationKeys = {
   'globe.connect': 'Conectar',
   'globe.aisConnected': 'AIS conectado',
   'globe.aisKeyHint': 'Clave gratuita de',
+  'globe.aisKeyLabel': 'Clave de API de AISStream.io',
   'globe.cameraAndHud': 'Cámara y lecturas',
   'globe.cameraView': 'Cámara',
   'globe.tour': 'Recorrido guiado',
@@ -1628,6 +1634,10 @@ const es: TranslationKeys = {
   'search.page': 'Página',
   'search.inEnglish': 'Buscar esto en inglés',
   'search.closed': 'La búsqueda completa no está disponible ahora. Estos son los temas.',
+  'search.loading': 'Buscando…',
+  'search.sort': 'Orden',
+  'search.relevance': 'Relevancia',
+  'search.newest': 'Más recientes primero',
   'cc.globeLabel': 'Globo',
   'cc.directoryLabel': 'Lista de temas',
   'cc.viewLabel': 'Cómo se ordena la lista',
@@ -2205,6 +2215,7 @@ const fr: TranslationKeys = {
   'globe.connect': 'Connecter',
   'globe.aisConnected': 'AIS connecté',
   'globe.aisKeyHint': 'Clé gratuite de',
+  'globe.aisKeyLabel': 'Clé d’API AISStream.io',
   'globe.cameraAndHud': 'Caméra et mesures',
   'globe.cameraView': 'Caméra',
   'globe.tour': 'Visite guidée',
@@ -2531,6 +2542,10 @@ const fr: TranslationKeys = {
   'search.page': 'Page',
   'search.inEnglish': 'Chercher en anglais',
   'search.closed': "La recherche complète n'est pas disponible pour le moment. Voici les sujets.",
+  'search.loading': 'Recherche…',
+  'search.sort': 'Ordre',
+  'search.relevance': 'Pertinence',
+  'search.newest': 'Plus récents d’abord',
   'cc.globeLabel': 'Globe',
   'cc.directoryLabel': 'Liste des sujets',
   'cc.viewLabel': 'Classement de la liste',
@@ -3108,6 +3123,7 @@ const pt: TranslationKeys = {
   'globe.connect': 'Conectar',
   'globe.aisConnected': 'AIS conectado',
   'globe.aisKeyHint': 'Chave gratuita de',
+  'globe.aisKeyLabel': 'Chave de API do AISStream.io',
   'globe.cameraAndHud': 'Câmera e leituras',
   'globe.cameraView': 'Câmera',
   'globe.tour': 'Tour guiado',
@@ -3434,6 +3450,10 @@ const pt: TranslationKeys = {
   'search.page': 'Página',
   'search.inEnglish': 'Buscar em inglês',
   'search.closed': 'A busca completa não está disponível agora. Estes são os temas.',
+  'search.loading': 'Buscando…',
+  'search.sort': 'Ordem',
+  'search.relevance': 'Relevância',
+  'search.newest': 'Mais recentes primeiro',
   'cc.globeLabel': 'Globo',
   'cc.directoryLabel': 'Lista de temas',
   'cc.viewLabel': 'Como a lista é organizada',
@@ -3645,7 +3665,9 @@ const translations: Record<Locale, TranslationKeys> = { en, es, fr, pt };
 export const TRANSLATION_KEYS = Object.keys(en) as TranslationKey[];
 
 export function t(key: keyof TranslationKeys, locale: Locale = DEFAULT_LOCALE): string {
-  return translations[locale]?.[key] || translations.en[key] || key;
+  // `??`, not `||`: an English string left empty on purpose (`alerts.asWritten`)
+  // is a real value. `||` treated it as missing and returned the key itself.
+  return translations[locale]?.[key] ?? translations.en[key] ?? key;
 }
 
 /** "1 event", "12 events": what a topic had in the last week. */

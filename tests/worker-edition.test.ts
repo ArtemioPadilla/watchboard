@@ -167,4 +167,8 @@ describe('its words', () => {
     expect(n.body).toBe('La edición de hoy, en 4 historias. También: Short one. Another.');
     expect(n.body.length).toBeLessThanOrEqual(NOTICE_BODY_MAX);
   });
+
+  it('counts every story of the edition, also those whose headline is left out for being in English', () => {
+    expect(editionNotice(['Uno', 'Dos', 'Tres'], 'es', 'u', 'i', 5).body).toBe('La edición de hoy, en 5 historias. También: Dos. Tres.');
+  });
 });
