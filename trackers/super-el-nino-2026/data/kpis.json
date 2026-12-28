@@ -2,14 +2,14 @@
   {
     "id": "nino34-anomaly",
     "label": "Niño 3.4 SST Anomaly",
-    "value": "+3.6°C (week of Dec 16)",
+    "value": "+3.6°C (week of Dec 23)",
     "color": "red",
-    "source": "NOAA CPC weekly file (Dec 16, 2026)",
+    "source": "NOAA CPC weekly file (Dec 23, 2026)",
     "contested": false,
     "delta": "+0.3°C vs wk centered Oct 14",
-    "deltaNote": "Highest reading in NOAA's weekly file, which starts in 1981; the previous week read the same. Index choice matters: relative-index series (e.g. CPC) read lower for the same week.",
+    "deltaNote": "Highest reading in NOAA's weekly file, which starts in 1981; the two previous weeks read the same. Index choice matters: relative-index series (e.g. CPC) read lower for the same week.",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-28",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
@@ -42,7 +42,7 @@
       "period": "since Oct 8"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
   },
   {
@@ -104,18 +104,18 @@
   {
     "id": "cocoa-price-kpi",
     "label": "Cocoa Price",
-    "value": "$5,700/tonne",
+    "value": "$5,674/tonne",
     "color": "red",
-    "source": "Trading Economics (Dec 25, 2026)",
+    "source": "Trading Economics (Dec 28, 2026)",
     "contested": false,
-    "delta": "+5.1% in a month, -4.2% in a year",
+    "delta": "-$26/tonne since Dec 25",
     "deltaDetail": {
-      "value": 3,
-      "direction": "up",
-      "period": "since Dec 24"
+      "value": -26,
+      "direction": "down",
+      "period": "since Dec 25"
     },
-    "trend": "up",
-    "lastUpdated": "2026-12-25"
+    "trend": "down",
+    "lastUpdated": "2026-12-28"
   },
   {
     "id": "wmo-el-nino-persistence-probability",

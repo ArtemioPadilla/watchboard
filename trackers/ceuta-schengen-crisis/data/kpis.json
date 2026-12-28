@@ -1,15 +1,17 @@
 [
   {
     "id": "total_crossings",
-    "label": "Total Crossings (Jul 30 - Aug 4)",
-    "value": "~72,000",
+    "label": "Total Crossings (Jul 30-31)",
+    "value": "~93,000",
     "color": "red",
-    "source": "Spanish interior minister, via El Comercio (Aug 4, 2026)",
+    "source": "Spanish government data, via Infobae (Dec 28, 2026)",
     "contested": true,
-    "contestNote": "Figure of the interior minister on Aug 4; Prime Minister Sánchez spoke of about 70,000. The first official count was 49,000–50,000 in 24 hours, and Ceuta’s mayor said 60,000.",
-    "trend": "stable",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.elcomercio.com/actualidad/mundo/espana-asegura-retorno-migrantes/"
+    "contestNote": "Caretaker government's figure, which Europa Press attributes to the Interior Ministry. The interior minister gave about 72,000 in August. Ceuta's president puts entries at about 150,000.",
+    "delta": "+21,000",
+    "deltaDetail": { "value": 21000, "direction": "up", "period": "since Aug 4" },
+    "trend": "up",
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.infobae.com/espana/2026/12/28/ceuta-marca-el-debate-migratorio-de-2026-93000-llegadas-4400-menores-sin-una-salida-clara-y-denuncias-de-las-ong-por-los-abusos-y-las-devoluciones-a-marruecos/"
   },
   {
     "id": "confirmed_deaths",
@@ -27,12 +29,15 @@
   {
     "id": "voluntary_returns",
     "label": "Returned to Morocco",
-    "value": "~70,000",
+    "value": "88,000+",
     "color": "amber",
-    "source": "Spanish government (Aug 3)",
+    "source": "Spanish government data, via Infobae (Dec 28, 2026)",
     "contested": false,
+    "delta": "+18,000",
+    "deltaDetail": { "value": 18000, "direction": "up", "period": "since Aug 3" },
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.infobae.com/espana/2026/12/28/ceuta-marca-el-debate-migratorio-de-2026-93000-llegadas-4400-menores-sin-una-salida-clara-y-denuncias-de-las-ong-por-los-abusos-y-las-devoluciones-a-marruecos/"
   },
   {
     "id": "migrants_remaining",
@@ -41,10 +46,10 @@
     "color": "amber",
     "source": "La Moncloa, government final report (Dec 21)",
     "contested": true,
-    "contestNote": "People in the state's reception centres; those on streets or beaches are not in this count. In September estimates of everyone in the city ran from 9,000-10,000 (officials) to 13,000 (Ceuta president Vivas) and 16,000 (security-force sources).",
+    "contestNote": "People in the state's reception centres; those on streets or beaches are not in this count. Ceuta president Vivas put all who remain at about 11,000 on Dec 21, estimating from water consumption.",
     "delta": "down from 9,000-10,000 (Sep 18)",
     "trend": "down",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2026/211226-interes-seguridad-nacional-ceuta.aspx"
   },
   {
@@ -69,7 +74,7 @@
     "delta": "+1,602",
     "deltaDetail": { "value": 1602, "direction": "up", "period": "since Sep 24" },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2026/211226-interes-seguridad-nacional-ceuta.aspx"
   },
   {
@@ -138,11 +143,11 @@
     "color": "blue",
     "source": "Spanish government report, via Europa Press / Estrategia (Dec 21, 2026)",
     "contested": false,
-    "contestNote": "Distinct from the earlier '~70,000 returned' KPI (mass same-week turnbacks after the Jul 30-31 crossing). Counts voluntary returns, expulsions and devoluciones since the crossing of Jul 30-31, per the government's report; El País counts 19,780 and the Moncloa note about 20,000, depending on start date and category. Was 6,791 voluntary returns plus 318 expulsions on Sep 22.",
+    "contestNote": "Returns and removals counted since August, a narrower figure than all returns since the crossing. El País counts 19,780 and the government note about 20,000, depending on start date and category.",
     "delta": "+13,240",
     "deltaDetail": { "value": 13240, "direction": "up", "period": "since Sep 22" },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.diarioestrategia.cl/texto-diario/mostrar/6141230/total-20031-migrantes-ceuta-retornado-sido-devueltos-marruecos"
   },
   {

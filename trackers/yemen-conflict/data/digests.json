@@ -23,6 +23,20 @@
     }
   },
   {
+    "date": "2026-12-27",
+    "title": "Yemen Conflict Tracker Update — Sun Dec 27, 2026",
+    "summary": "Al Masirah TV, run by the Houthis, reported on Dec 27 that a Saudi strike hit a market in Taiz governorate. Houthis fired 14 ballistic missiles and several drones at Taiz, government forces say. Yemen's Houthis claimed responsibility on Dec 27 for an attack on a power transmission station in Jeddah, Saudi Arabia's Red Sea city. Government forces, backed by the Saudi coalition, reported on Dec 27 air raids on Houthi positions in Taiz, Marib and Lahij, after overnight fighting on the al-Maqatirah front in Lahij.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-28T14:41:22.589Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-26",
     "title": "Yemen Conflict Tracker Update — Sat Dec 26, 2026",
     "summary": "A strike on Saturday hit a school in the city of Taiz where families displaced by the fighting were staying. The women were an Egyptian and a Syrian, Saudi Civil Defense said on Saturday. Coalition spokesman Major General Turki al-Maliki said on Saturday that the ships had bypassed the UN inspection mechanism, entered Yemeni waters without permits and stayed at anchor.",
@@ -814,37 +828,6 @@
       "model": "claude",
       "generatedAt": "2026-11-19T05:06:46.275Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-18",
-    "title": "Breaking: Saudi-led coalition intercepts Houthi missile targeting southern Saudi Arabia",
-    "summary": "Saudi-led coalition intercepts Houthi missile targeting southern Saudi Arabia",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-18T23:44:58.608Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-17",
-    "title": "Yemen Conflict Tracker Update — Nov 17, 2026",
-    "summary": "IOM now reports more than 340,000 people displaced by fighting in Yemen since August. The Saudi-led coalition reported intercepting ballistic missiles toward Riyadh and drones in the Eastern region on Nov 15, while Yemeni government forces claimed gains in al-Jawf and fighting intensified in Marib; these are party claims, not independently verified. No independently confirmed new events were found for Nov 13, 14 or 17.",
-    "sectionsUpdated": [
-      "kpis",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-17T22:10:44.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

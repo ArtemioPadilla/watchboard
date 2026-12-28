@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-28",
+    "title": "Trump Presidencies Tracker Update — Dec 28, 2026",
+    "summary": "US jets struck a military facility and naval shipyard in the Port of Havana on Dec 28, and Cuba says one person was injured. Democrats and some Republicans are questioning the use of force without authorization from Congress. On Dec 27 President Trump said he would not sign the AI chip export bill, which becomes law on Jan. 1 anyway.",
+    "sectionsUpdated": [
+      "events",
+      "meta",
+      "map-points",
+      "claims",
+      "upcoming",
+      "kpis",
+      "coverage"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-28T14:22:17Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-28",
     "title": "Breaking: Democratic lawmakers condemned President Trump's 2026-12-28 military strike on Cuba and some Republicans renewed demands that the administration justify using force without congressional authorization.",
     "summary": "Democratic lawmakers condemned President Trump's 2026-12-28 military strike on Cuba and some Republicans renewed demands that the administration justify using force without congressional authorization.",
     "summaryEs": "Legisladores demócratas condenaron el ataque militar de Trump contra Cuba del 28 de diciembre y algunos republicanos volvieron a exigir que el gobierno justifique el uso de la fuerza sin autorización del Congreso.",
@@ -22,6 +42,20 @@
       "lawmakers-rebuke-trump-cuba-strike-war-powers-dec-28",
       "us-strikes-cuba-drone-missile-program-dec-28"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Trump Presidencies Tracker Update — Sun Dec 27, 2026",
+    "summary": "President Donald Trump said on Sunday that he will not sign the Export Controls Modernization Act, reversing what he told NBC News on Thursday.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-28T14:41:22.575Z",
+      "pipeline": "ensure-digests"
+    }
   },
   {
     "date": "2026-12-25",
@@ -774,51 +808,6 @@
       "model": "claude",
       "generatedAt": "2026-11-07T21:16:52.740Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-06",
-    "title": "Breaking: Trump reportedly weighs executive order that would label some nonprofits as terr",
-    "summary": "Trump reportedly weighs executive order that would label some nonprofits as terrorist groups",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-06T22:34:13.328Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-06",
-    "title": "Trump Presidencies Update — Nov 06, 2026",
-    "summary": "Democrats were projected to win the House (250+ seats) and the Senate in the November 3 midterms, per CNN, CBS and CBC; counts are still moving. Yahoo News reported Stephen Miller was named White House chief of staff, a single-source item. Hero text updated; other sections had no verifiable changes.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-06T20:29:21.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-05",
-    "title": "Trump Presidencies Tracker Update — Thu Nov 5, 2026",
-    "summary": "Yahoo News live coverage headline reports Trump named Stephen Miller White House chief of staff after the midterm losses.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-11-06T20:50:53.846Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

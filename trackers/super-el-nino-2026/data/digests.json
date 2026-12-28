@@ -1,6 +1,24 @@
 [
   {
     "date": "2026-12-28",
+    "title": "Super El Niño 2026 Tracker Update — Dec 28, 2026",
+    "summary": "Extreme heat has killed at least 13 people in southern Bolivia, authorities there say, in a preliminary count. In Peru, local officials put the dead from the San Gaban landslide at 73. In Paraguay, the river reached 10.54 meters at Alberdi on Dec 28, where the mayor says most residents are still refusing to leave.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "casualties",
+      "coverage"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-28T14:20:42Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-28",
     "title": "Breaking: At least six people were killed and three were missing after a boat capsized off Ecuador's Esmeraldas province, an area hit by El Niño-linked rains and floods (reported on 27 December).",
     "summary": "At least six people were killed and three were missing after a boat capsized off Ecuador's Esmeraldas province, an area hit by El Niño-linked rains and floods (reported on 27 December).",
     "summaryEs": "Al menos seis personas murieron y tres están desaparecidas tras volcarse una embarcación frente a la provincia ecuatoriana de Esmeraldas, una zona afectada por lluvias e inundaciones vinculadas a El Niño (reportado el 27 de diciembre).",
@@ -23,6 +41,20 @@
       "ecuador-el-nino-rain-toll-108-dead-dec-26-2026",
       "ecuador-esmeraldas-refinery-oil-spill-dec-26-2026"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Super El Niño 2026 Tracker Update — Sun Dec 27, 2026",
+    "summary": "At least six people died and three were missing, authorities said in reports on Dec 27.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-28T14:41:22.568Z",
+      "pipeline": "ensure-digests"
+    }
   },
   {
     "date": "2026-12-26",
@@ -764,51 +796,6 @@
       "model": "claude",
       "generatedAt": "2026-09-30T19:08:36.314Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-28",
-    "title": "Super El Niño 2026 Tracker Update — Sep 28, 2026",
-    "summary": "Climate Impact Lab projected up to 451,000 excess heat-related deaths worldwide from June 2026 to February 2027 due to the super El Niño, per Al Jazeera on Sep 23; the estimate covers heat only and one expert questioned its regional distribution. NOAA CPC's Sep 10 outlook (>90% chance of a very strong event, 75% chance of a historic event) remains the latest official assessment; the next CPC update is due in October.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-28T20:37:06.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-27",
-    "title": "Super El Niño 2026 Tracker Update — Sun Sep 27, 2026",
-    "summary": "BoM: Relative Niño 3.4 Index at +2.72°C for Week Ending Sep 27.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-30T19:29:29.300Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-26",
-    "title": "Breaking: El Niño drought followed by floods hits North Andhra Pradesh farmers, compoundin",
-    "summary": "El Niño drought followed by floods hits North Andhra Pradesh farmers, compounding agricultural losses across the region as back-to-back climate extremes devastate crops.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-26T15:29:08.834Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

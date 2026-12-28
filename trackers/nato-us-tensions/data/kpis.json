@@ -14,14 +14,16 @@
   {
     "id": "nato-members-at-2pct",
     "label": "NATO Members Meeting 2% GDP Target",
-    "value": "32 / 32",
+    "value": "30",
     "color": "green",
-    "source": "NATO Annual Report 2025, released Mar 26, 2026",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+9",
-    "deltaNote": "All 32 members meet 2% for first time in NATO history; up from 23 in 2025 and 3 in 2014",
+    "delta": "+2",
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since 2025" },
+    "deltaNote": "Slovenia, at 1.61% of GDP, is the only country listed as missing the 2% guideline in 2026.",
     "trend": "up",
-    "lastUpdated": "2026-03-26T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "us-troops-europe",
@@ -33,7 +35,7 @@
     "contestNote": "The Pentagon's figure. Luke Coffey of the Hudson Institute counts roughly 68,000 permanently assigned and 12,000 rotational troops, ~80,000 in all. Options under review in September ranged from cutting 25,000 to 40,000.",
     "delta": "Nov 6: Pentagon due to give Hegseth 4 sets of troop-level options; Dec: review completes",
     "deltaNote": "Down from ~80,000 before the Iran war. In September NBC reported options of up to 40,000 fewer troops, half of those in Europe.",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.stripes.com/theaters/europe/2026-12-09/ndaa-eucom-troop-levels-23710517.html"
   },
   {
@@ -64,14 +66,16 @@
   {
     "id": "poland-defense-spending",
     "label": "Poland Defense Spending (% GDP)",
-    "value": "4.12%",
+    "value": "4.68%",
     "color": "green",
-    "source": "NATO, 2024",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+0.36%",
-    "deltaNote": "Highest in NATO; projected 4.48% in 2025",
+    "delta": "+0.56 pp",
+    "deltaDetail": { "value": 0.56, "direction": "up", "period": "since 2024" },
+    "deltaNote": "Fourth in NATO on this measure in the 2026 estimates.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "nato-new-spending-target",
@@ -82,19 +86,22 @@
     "contested": true,
     "contestNote": "3.5% for core defense + 1.5% for infrastructure/resilience; Spain and Belgium initially resisted",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment"
   },
   {
     "id": "nato-total-spending",
     "label": "NATO Total Annual Defense Spending",
-    "value": "$1.51T",
+    "value": "$1.81T",
     "color": "blue",
-    "source": "NATO Defence Expenditure Report 2024",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+$120B",
-    "deltaNote": "Increase from 2023; represents ~55% of global military expenditure",
+    "delta": "+$0.30T",
+    "deltaDetail": { "value": 0.3, "direction": "up", "period": "since 2024" },
+    "deltaNote": "Estimate for 2026. The earlier $1.51T figure was for 2024.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "european-underinvestment-since-2014",

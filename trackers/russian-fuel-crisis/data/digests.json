@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "Fuel Crisis Watch Update — Dec 28, 2026",
+    "summary": "Deputy Prime Minister Alexander Novak said on Dec 28 that imports are covering a slight gasoline shortage, and Russia will keep buying abroad in January. Rosstat put AI-95 at 78.93 rubles a liter on Dec 21, with the weekly gasoline price rise slowing to 0.4%. The government has also extended a reduced exchange-sales quota for gasoline through March 2027.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "econ",
+      "claims",
+      "upcoming",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-28T14:20:30Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Russian Fuel Crisis Tracker Update — Fri Dec 25, 2026",
+    "summary": "At a fuel-market meeting chaired by Deputy Prime Minister Alexander Novak, the government said refineries had commissioned new units, without naming them or giving capacities.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-28T14:41:22.549Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-23",
     "title": "Fuel Crisis Watch Update — Dec 23, 2026",
     "summary": "Russia's damper subsidies to fuel producers reached a record 2.04 trillion rubles ($24.6 billion) in January–November, 2.3 times the 2025 total, according to Reuters calculations. Rosstat's latest weekly reading (Dec 14) put AI-95 at 78.61 RUB/L, and refining stayed near 3.3 million bbl/day.",
@@ -672,77 +705,6 @@
       "model": "claude",
       "generatedAt": "2026-10-16T15:49:59.136Z",
       "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-15",
-    "title": "Russian Fuel Crisis Tracker Update — Oct 15, 2026",
-    "summary": "Added an Oct 14 event: Ukrainian drones again targeted the Ryazan and Saratov refineries after a brief energy truce, with a fire reported at Ryazan. Single-source; corroboration pending. Domestic export bans remain in force through Oct 31.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-15T18:13:24.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-14",
-    "title": "Russian Fuel Crisis Tracker Update — Wed Oct 14, 2026",
-    "summary": "Russian Deputy PM Aleksandr Novak said refineries in the Ryazan and Saratov regions were targeted by drones on Wednesday, after a short Trump-backed energy truce.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.979Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-10",
-    "title": "Russian Fuel Crisis Tracker Update — Sat Oct 10, 2026",
-    "summary": "Russia's government partially lifted its diesel export ban (in force since July 2026) a day after the Trump-Putin deal, allowing 500,000 tons to be sold abroad with immediate effect.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.979Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-09",
-    "title": "Russian Fuel Crisis Tracker Update — Fri Oct 9, 2026",
-    "summary": "Russia officially confirmed it is ready to begin exporting diesel to the US starting in October, following the Trump-Putin agreement announced earlier in the day.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.979Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-10-02",
-    "title": "Russian Fuel Crisis Tracker Update — Fri Oct 2, 2026",
-    "summary": "EU fully rejects US threat to ban diesel exports over strategic reserve dispute. A UK minister denied Britain faces a diesel shortage despite public concern following Trump's threat to ban diesel exports to Europe.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-12-20T03:27:44.979Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]
