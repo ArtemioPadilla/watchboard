@@ -2,6 +2,8 @@
 import type { FigureSampleFile } from '../../../lib/figure-sample';
 import { Panel } from './ObservabilityPanels';
 
+const link = { color: 'var(--accent-blue)' };
+
 export function FigureSamplePanel({ data }: { data: FigureSampleFile | null }) {
   const w = data?.weeks.at(-1);
   const off = data?.latest.filter((f) => f.result === 'differs') ?? [];
@@ -14,7 +16,7 @@ export function FigureSamplePanel({ data }: { data: FigureSampleFile | null }) {
           {off.length > 0 && (
             <>
               <p>Not found on the page cited (a mistake here, or a page that has changed since):</p>
-              <ul>{off.map((f) => <li key={`${f.tracker}/${f.section}/${f.id}`}><a href={`/${f.tracker}/`}>{f.label}</a>: {f.value} · <a href={f.url} target="_blank" rel="noopener noreferrer">page cited</a></li>)}</ul>
+              <ul>{off.map((f) => <li key={`${f.tracker}/${f.section}/${f.id}`}><a href={`/${f.tracker}/`} style={link}>{f.label}</a>: {f.value} · <a href={f.url} target="_blank" rel="noopener noreferrer" style={link}>page cited</a></li>)}</ul>
             </>
           )}
           {data.weeks.length > 1 && <p>Earlier weeks: {data.weeks.slice(-9, -1).reverse().map((x) => `${x.day}: ${x.same} of ${x.checked}`).join(' · ')}</p>}
