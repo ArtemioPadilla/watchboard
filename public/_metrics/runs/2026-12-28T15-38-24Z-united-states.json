@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-28T15:38:24Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "united-states"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 1,
+    "duplicateShare": 0,
+    "sharedArticleShare": 1,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elpais.com/us/2026-12-28/cuba-rompe-relaciones-con-estados-unidos-tras-el-ataque-militar-en-la-habana.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/apnews.com/post/3n5qdyis2lb26",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/euronews.com/post/3n5qe6q2fit2u",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
