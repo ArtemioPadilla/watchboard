@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-28T05:55:49Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "pakistan"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5kz3sgyn32o",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
