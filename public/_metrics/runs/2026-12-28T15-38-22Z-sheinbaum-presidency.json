@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-28T15:38:22Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sheinbaum-presidency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOM2VuZFBJempveFY4VERBSy1CdWF1bnhLTE02UWFyb1Y3UlZkWXhfc3hyd2o3Q3FwcTdOOUpWUnJYbU5nSmN5RmNReGhVRWlnTmpEWHAyOS1nMFBJT1NnRUdmRFV4a1hCbUtUaTAzUmpzU0VUZmVPVThxMC0yNjVlcmNxSUZ3ZTkzUVhZbHFlNVdDV3N1TlBKZVFteXhfc21rZWJPSTJ2bnhYN3pyQ1NBbkItT082NXVHZXAxN1RJYUtSVjRLZ1FJUW5KM3I1YmFMdzBlUEpGallJQ0NFWXlwbGk3ek1UZFRk?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://elpais.com/america/2026-12-28/america-latina-dividida-por-el-ataque-a-cuba-argentina-lo-defiende-brasil-y-mexico-lo-condenan.html",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
