@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-28T12:22:33.138Z",
+  "scope": "united-states",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"united-states/us-strikes-cuba-drone-missile-program-2026-12-28","date":"2026-12-28","title":"US launches strikes on Cuba's drone and missile program, Trump says","proposed":"hp_20261228_50b6d7","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["trump-presidencies/us-strikes-cuba-drone-missile-program-dec-28"],"articles":["apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1","bsky.app/profile/npr.org/post/3n5pptzzimc2o","bsky.app/profile/reuters.com/post/3n5prooyznc2i"],"reason":"same article as trump-presidencies/us-strikes-cuba-drone-missile-program-dec-28 within 0 days"}
+  ]
+}
