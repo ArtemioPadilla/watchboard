@@ -120,6 +120,8 @@ describe('alerts below the Telegram bar', () => {
     const t = { slug: 'drc-conflict' };
     expect(telegramAlertHold('Mine collapse in eastern Congo kills 115', t, 1, now())).toBeNull();
     expect(telegramAlertHold('Explosion kills 14 at market in Goma', t, 3, now())).toBeNull();
+    expect(telegramAlertHold('Mine collapse in eastern Congo kills 115', t, 1, now(), { key: 'hourly::drc-conflict::1', messageId: 9, score: 0.7 }))
+      .toBe('held from Telegram (the channel has it in message 9, hourly::drc-conflict::1)');
     expect(telegramAlertHold('Trump names new communications director', { slug: 'us-politics' }, 1, now())).toMatch(/^held from Telegram \(relevance \d+ of 55/);
   });
 });
