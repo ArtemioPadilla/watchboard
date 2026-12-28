@@ -511,7 +511,8 @@ function fixture(opts: { pending: Array<{ url: string; score: number }>; heavy?:
           calls.push({ url, method: init.method ?? 'GET', body: init.body ? JSON.parse(String(init.body)) : undefined });
           return fetchImpl(url, init);
         }) as unknown as typeof fetch,
-        env: { GH_TOKEN: 't', GITHUB_REPOSITORY: 'o/r', GITHUB_OUTPUT: 'OUT', ...env },
+        // The full limits; savings mode has its own tests (savings-mode.test.ts).
+        env: { GH_TOKEN: 't', GITHUB_REPOSITORY: 'o/r', GITHUB_OUTPUT: 'OUT', SAVINGS_MODE: 'off', ...env },
         now: () => NOW,
         log: (l) => logs.push(l),
         append: (file, text) => { outputs[file] = (outputs[file] ?? '') + text; },
@@ -536,6 +537,13 @@ describe('runDispatch', () => {
       `POST https://api.github.com/repos/o/r/actions/workflows/${HEAVY_WORKFLOW}/dispatches`,
     ]);
     expect(f.calls[1].body).toEqual({ ref: 'main', inputs: { reason: 'high' } });
+  });
+
+  it('in savings mode waits longer before the next one', async () => {
+    const f = fixture({ pending: [{ url: 'https://a', score: 0.9 }], heavy: { lastHeavyScan: ago(120) } });
+    expect(await runDispatch(f.deps(() => runsResponse([]), { SAVINGS_MODE: 'on' }))).toBe(0);
+    expect(f.calls.map((c) => c.method)).toEqual(['GET']);
+    expect(f.logs.join('\n')).toContain('min-interval');
   });
 
   it('ignores queue entries a heavy triage already decided', async () => {
@@ -651,7 +659,7 @@ describe('hourly-scan.yml: on demand, guarded, with a fallback schedule', () => 
     expect(guard.steps?.[0]).toMatchObject({ uses: expect.stringMatching(/^actions\/checkout@/), with: { ref: 'main' } });
     const check = guard.steps?.find((s) => s.id === 'check');
     expect(check?.run).toBe('npx tsx scripts/ci/heavy-dispatch.ts guard');
-    expect(check?.env).toEqual({ EVENT_NAME: '${{ github.event_name }}', DISPATCH_REASON: '${{ inputs.reason }}' });
+    expect(check?.env).toEqual({ EVENT_NAME: '${{ github.event_name }}', DISPATCH_REASON: '${{ inputs.reason }}', SAVINGS_MODE: '${{ vars.SAVINGS_MODE }}' });
 
     expect(doc.jobs.scan.needs).toBe('guard');
     expect(doc.jobs.scan.if).toBe("needs.guard.outputs.skip != 'true'");
