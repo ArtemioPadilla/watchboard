@@ -118,6 +118,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan
 
+      # Read only: what the Telegram channels were already told, so an alert
+      # does not repeat an update (scripts/lib/channel-told.ts). Without it the
+      # scan alerts as before.
+      - name: Pull the channels' sent logs (read-only)
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull telegram --optional
+
       - name: Run light scan
         id: scan
         timeout-minutes: 4

@@ -94,7 +94,7 @@ describe('event page: also in (ON-09)', () => {
     const graph = pageGraph();
     for (const e of shared.props.alsoIn) {
       expect(block).toContain(`href="/${e.tracker}/events/${eventToSlug(e.date, e.event)}/"`);
-      expect(block).toContain(graph.trackerNames.get(e.tracker)!);
+      expect(block).toContain(graph.trackerNames.get(e.tracker)!.replace(/&/g, '&amp;')); // "Trump 45 & 47"
       expect(block).toContain(`datetime="${e.date}"`);
     }
     // Every event link points at a page this build creates.

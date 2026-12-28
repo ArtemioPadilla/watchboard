@@ -148,8 +148,9 @@ describe('one test for state outlets, whichever the state (audit h4a 10, h4b 12)
     expect(wrong.map((o) => `${o.id}: ${o.ownership}`)).toEqual([]);
   });
   it('an outlet has one record', () => {
-    const names = registry.map((o) => nameKey(o.name));
-    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+    // Two newspapers may share a name (El Economista of Mexico and of Spain): then each has its own Wikidata item.
+    const twice = registry.filter((o, i) => registry.some((p, j) => j < i && nameKey(p.name) === nameKey(o.name) && !(o.wikidata && p.wikidata && o.wikidata !== p.wikidata)));
+    expect(twice.map((o) => o.id)).toEqual([]);
     expect(onePerOutlet(registry)).toHaveLength(registry.length);
   });
 });

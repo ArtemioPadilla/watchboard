@@ -119,6 +119,13 @@ describe('relevanceOf: what gets its own post', () => {
     expect(score('ukraine-war', 'Russian attacks kill 11 across Ukraine over past day', 2)).toBeLessThan(RELEVANCE_MIN);
   });
 
+  it('an update with no recorded event does not go out on one outlet, whatever its toll (Ecuador, 28 Dec 2026)', () => {
+    const r = (recorded: boolean, outlets: number) => relevanceOf({ title: 'Heavy rains associated with El Niño left more than 100 dead in Ecuador, the UN said', tracker: t('super-el-nino-2026'), outlets, recorded }).score;
+    expect(r(false, 1)).toBeLessThan(RELEVANCE_MIN);
+    expect(r(false, 2)).toBeGreaterThanOrEqual(RELEVANCE_MIN);
+    expect(r(true, 1)).toBeGreaterThanOrEqual(RELEVANCE_MIN);
+  });
+
   it('a running toll or a study of months of deaths is a figure, not deaths today', () => {
     expect(score('drc-ebola', 'Ebola toll in DR Congo reaches 1,200 deaths since May')).toBeLessThan(RELEVANCE_MIN);
     expect(score('quakes', 'Study estimates June quakes killed 4,100 people')).toBeLessThan(RELEVANCE_MIN);

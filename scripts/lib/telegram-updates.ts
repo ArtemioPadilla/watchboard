@@ -1399,6 +1399,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
       tracker: bySlug.get(u.tracker) ?? { slug: u.tracker },
       outlets: Math.max(cited, event ? outlets.get(`${u.tracker}/${event.id}`) ?? 0 : 0),
       unverified: event?.status === 'unverified',
+      recorded: !!event,
       recentPosts: postsOf(u.tracker),
       now: started,
     })];

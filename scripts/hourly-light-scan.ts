@@ -102,6 +102,9 @@ import {
 } from './lib/alert-format.js';
 import { alertWorthiness, refersBack } from './lib/alert-worthiness.js';
 import { RELEVANCE_MIN, relevanceOf, reportedDeaths } from './lib/telegram-relevance.js';
+import { toldInChannel, type ChannelTold } from './lib/channel-told.js';
+import type { SentLog } from './lib/telegram-updates.js';
+import { buildPool } from '../src/lib/coverage/cluster.js';
 import { buildToldIndex, loadFiledEvents, TOLD_DAYS, type ToldMatch } from './lib/told-stories.js';
 import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 import {
@@ -255,11 +258,13 @@ export const HELD_FROM_TELEGRAM = 'held from Telegram';
  * outlets the scan has seen. Below it the story is not lost: the heavy scan
  * files it with its sources, and its update has a message when it reaches the
  * bar. Replayed on the 99 alerts of 7-25 December 2026, most came hours after
- * the channel had the story, or were a statement.
+ * the channel had the story, or were a statement. `told`: the channel's own
+ * message about it (scripts/lib/channel-told.ts).
  */
 export function telegramAlertHold(
-  title: string, tracker: { slug: string; name?: string; shortName?: string }, sources: number, now: Date = new Date(),
+  title: string, tracker: { slug: string; name?: string; shortName?: string }, sources: number, now: Date = new Date(), told: ChannelTold | null = null,
 ): string | null {
+  if (told) return `${HELD_FROM_TELEGRAM} (the channel has it in message ${told.messageId ?? '?'}, ${told.key})`;
   const r = relevanceOf({ title: cleanHeadline(title), tracker, outlets: sources, now });
   return r.score >= RELEVANCE_MIN ? null : `${HELD_FROM_TELEGRAM} (relevance ${r.score} of ${RELEVANCE_MIN}: ${r.why})`;
 }
@@ -1148,6 +1153,14 @@ async function main() {
   const filed = loadFiledEvents(PATHS.trackersDir, trackers.filter((t) => !t.frozen).map((t) => t.slug));
   const told = buildToldIndex(filed, [...readTriageLog(PATHS.triageLog).entries.map((e) => e.candidate), ...fresh]);
   console.log(`[light-scan] ${filed.length} filed events of the last days to compare with`);
+  // And what each Telegram channel was told (state/telegram, read only; missing = nothing told).
+  const channelPool = buildPool([...readTriageLog(PATHS.triageLog).entries.map((e) => e.candidate), ...fresh]
+    .map((c) => ({ title: c.title, url: c.url, seenAt: '2000-01-01T00:00:00Z', trackers: [] })));
+  const sentLogOf = (lang: AlertLang): SentLog => {
+    const log = readJson(join(PATHS.hourlyDir, lang === 'es' ? 'telegram-sent-es.json' : 'telegram-sent.json')) as SentLog | null;
+    return Array.isArray(log?.entries) ? log : { entries: [] };
+  };
+  const channelTold = { en: sentLogOf('en'), es: sentLogOf('es') };
 
   const logEntries: TriageLogEntry[] = expiredLogEntries(split.expired);
   let posted = 0, deferred = 0, discarded = 0, queued = 0, withheld = 0;
@@ -1247,7 +1260,8 @@ async function main() {
         const alert = buildPublicAlert({ ...cand, title, language: lang }, {
           score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, title, lang),
         });
-        const hold = telegramAlertHold(title, { slug: bestSlug, ...trackerInfo.get(bestSlug) }, sources);
+        const hold = telegramAlertHold(title, { slug: bestSlug, ...trackerInfo.get(bestSlug) }, sources, new Date(),
+          toldInChannel(title, channelTold[lang], lang, channelPool));
         const result = await alertAndRecord(
           state,
           { ...alert, holdTelegram: hold },

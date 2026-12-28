@@ -12,6 +12,7 @@
  */
 import type { SentEntry, SentLog } from './telegram-updates.js';
 import { clipAtWord } from './breaking-digest.js';
+import { deathsOfTheStory } from './telegram-relevance.js';
 
 /** Older messages are no longer news to a phone. */
 export const NOTICE_HOURS = 24;
@@ -50,11 +51,13 @@ export function buildPushNotices(log: SentLog, now: Date, pictureOf: (tracker: s
         .map(trackerOf);
       const title = post.titles[0];
       const rest = post.text.startsWith(title) ? post.text.slice(title.length).replace(/^[.\s]+/, '') : post.text;
+      // "kill at least 12" over "killed at least 10": two tolls of two moments. The headline alone is right.
+      const clash = [deathsOfTheStory(title), deathsOfTheStory(rest)].every((n) => n > 1) && deathsOfTheStory(title) !== deathsOfTheStory(rest);
       const image = post.eventIds.map((id) => pictureOf(post.tracker, id)).find(Boolean);
       return {
         id: e.key, at: e.sentAt, trackers: [...new Set([post.tracker, ...also])].filter(Boolean),
         guids: post.eventIds.map((id) => feedGuid(post.tracker, id)),
-        title, body: clipAtWord(rest || title, NOTICE_BODY_LIMIT),
+        title, body: clash ? '' : clipAtWord(rest || title, NOTICE_BODY_LIMIT),
         url: `${post.url ?? `https://watchboard.dev/${post.tracker}/`}?utm_source=push&utm_medium=notification&utm_campaign=urgent`,
         ...(image ? { image } : {}),
       };
