@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-28T18:53:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "china-tech-revolution"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPR29SXzNzUjBQMnZxRW9tX3pOQTZKWGNVOWREVkJSODVGWFZNS2VMWlpTZXN4WkludVkyekZTSENzN0RQbG43OEU2dVpybDBXY3ZZV2JvM1U3anRHeE94T0FBbUJlZ2U5OWNJSnJHTDhNTGhrT056LTItLVlQVWpNUkMxS1BwZmdLRTZMcmNiSkhQcGtxWnJqM0tRU2NIOWU3LWJVMWstcURtZlZDZjNDZ1p1Y2VzclF4azl4YXRqdVRZeF85RGfSAcYBQVVfeXFMUG11V1BCVTl1XzNxbGdndnVkd0NrTm1iOG1tT05DLUxPMjM0RHoxY1hnMy1NVG9fOFJ1RnptejhYS1Fjejl1RElEVmJCajQ3S2tDaWs2S2FBTHVrNC1JQUY2VG5rSlJ1RHRTVGlXN1B1MzUzV0x0VjBSMmdaQmRITTJ5Z2hiem5JejB5dDN5cmEyNGExcnN5bFhkcGtuNWRKR3pOcF9XZ3ItaGo5ZkZpM0N5Q0dDQlMxZFFneDNDTEZCWUVwSXln?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
