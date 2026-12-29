@@ -26,7 +26,7 @@ describe('graph explorer pages', () => {
     const html = await render(Graph, '/graph/');
     expect(html).toMatch(/<html[^>]*lang="en"/);
     expect(canonicals(html)).toEqual([`${SITE}/graph/`]);
-    expect(html).toMatch(/<h1[^>]*>Explore connections<\/h1>/);
+    expect(html).toMatch(/<h1[^>]*>The network<\/h1>/);
     expect(html).toContain('without a model');
     expect(html).toContain('data-testid="graph-explorer"');
     expect(html).toMatch(/<astro-island[^>]*GraphExplorer/);
@@ -41,7 +41,7 @@ describe('graph explorer pages', () => {
     const html = await render(GraphEs, '/es/graph/');
     expect(html).toMatch(/<html[^>]*lang="es"/);
     expect(canonicals(html)).toEqual([`${SITE}/es/graph/`]);
-    expect(html).toMatch(/<h1[^>]*>Explorar conexiones<\/h1>/);
+    expect(html).toMatch(/<h1[^>]*>La red<\/h1>/);
     expect(html).toContain('href="/es/entity/"');
     expect(html).toContain('href="/es/graph/?node=e:Q30"');
     expect(html).toContain('Estados Unidos');

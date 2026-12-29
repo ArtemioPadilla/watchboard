@@ -95,6 +95,11 @@ export function loadEntityPages(root: string, now: Date): Map<string, EntityPage
 
 let cached: { key: string; pages: Map<string, EntityPage> } | undefined;
 
+/** The ones that are built: a name we follow has its topic's page, and its old address goes there (astro.config.mjs). */
+export function builtEntityPages(root: string = process.cwd(), now: Date = new Date()): EntityPage[] {
+  return [...getEntityPages(root, now).values()].filter((p) => !p.topic);
+}
+
 /** Memoised entity pages for the build, keyed by root and UTC day. */
 export function getEntityPages(root: string = process.cwd(), now: Date = new Date()): Map<string, EntityPage> {
   const key = `${root}|${now.toISOString().slice(0, 10)}`;

@@ -1,7 +1,7 @@
 /**
  * ontology/entity-path.ts — links to the public entity pages (ON-10).
  *
- * `entityPath` is pure. `hasEntityPage` reads the memoised entity pages
+ * Both read the memoised entity pages
  * (entity-pages-node.ts, node:fs), so it is for build-time code only: .astro
  * frontmatter, getStaticPaths, scripts. Never import this file from a React
  * island. Link to an entity only when `hasEntityPage(id)` is true: entities
@@ -16,10 +16,13 @@ function pageLocale(locale: string | undefined): EntityPageLocale {
 
 /**
  * `/entity/Q30/` or `/es/entity/Q30/`. Locales without entity pages (fr, pt)
- * get the English page. With no `id`, the index (`/entity/`, `/es/entity/`).
+ * get the English page. A name we follow (`topic`) has its topic's page, in
+ * every language. With no `id`, the index (`/entity/`, `/es/entity/`).
  */
 export function entityPath(id: string | undefined, locale?: string, basePath = '/'): string {
   const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  const topic = id ? getEntityPages().get(id)?.topic : undefined;
+  if (topic) return `${base}${!locale || locale === 'en' ? '' : `${locale}/`}${topic}/`;
   const prefix = pageLocale(locale) === 'en' ? '' : `${pageLocale(locale)}/`;
   return id ? `${base}${prefix}entity/${encodeURIComponent(id)}/` : `${base}${prefix}entity/`;
 }

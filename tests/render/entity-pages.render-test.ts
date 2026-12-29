@@ -45,6 +45,8 @@ describe('which entity pages exist', () => {
   const indexable = [...graph.entities.values()]
     .filter((e) => entityPageIndexable({ facts: e.facts, trackers: e.trackers.length }))
     .map((e) => e.id)
+    // A name we follow has its topic's page instead.
+    .filter((id) => !getEntityPages().get(id)?.topic)
     .sort();
 
   it('the routes generate exactly the entities over the guard, in both locales', () => {
@@ -63,7 +65,7 @@ describe('which entity pages exist', () => {
 
 describe('an entity page', () => {
   // The entity with the most facts: always present while the corpus exists.
-  const page = [...getEntityPages().values()][0];
+  const page = [...getEntityPages().values()].find((p) => !p.topic)!;
 
   async function render(locale: 'en' | 'es'): Promise<string> {
     const Page = locale === 'en' ? EntityPageEn : EntityPageEs;
@@ -149,6 +151,7 @@ describe('a profile answers who it is before anything else (plan 8.3)', () => {
 
   it('a person says what they head and since when; a country, who heads it', async () => {
     expect(await render('Q22686')).toMatch(/data-testid="entity-office"[^>]*>Jefatura de Estado, Estados Unidos, desde el \d+ \w+ \d{4}/);
+    // Israel is one we follow: its topic says it (PoliticalGrid.astro); the profile of any other country does too.
     expect((await render('Q801')).replace(/<[^>]+>/g, '')).toMatch(/Jefatura de gobierno: \S.{3,40}, desde el \d+ \w+ \d{4}/);
   });
 });
@@ -159,7 +162,7 @@ describe('the entity index', () => {
     for (const [Index, prefix] of [[EntityIndexEn, ''], [EntityIndexEs, '/es']] as const) {
       const html = await container.renderToString(Index, { request: new Request(`${SITE}${prefix}/entity/`) });
       const links = new Set(hrefs(html));
-      for (const p of pages) expect(links.has(`${prefix}/entity/${p.id}/`), p.id).toBe(true);
+      for (const p of pages) expect(links.has(p.topic ? `${prefix}/${p.topic}/` : `${prefix}/entity/${p.id}/`), p.id).toBe(true);
       expect(html).toContain('id="kind-person"');
       expect(Object.keys(hreflangs(html)).sort()).toEqual(['en', 'es', 'x-default']);
     }

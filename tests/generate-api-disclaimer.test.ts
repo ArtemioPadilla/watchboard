@@ -49,7 +49,11 @@ describe('public API disclaimer', () => {
     execFileSync(resolve('node_modules/.bin/tsx'), [resolve('scripts/generate-api.ts')], { cwd: dir, stdio: 'pipe' });
 
     const files = walk(join(dir, 'public', 'api', 'v1'));
-    expect(files.map((f) => f.slice(dir.length)).sort()).toEqual([
+    const names = files.map((f) => f.slice(dir.length)).sort();
+    // One a month since March 2026 (activity.ts): how many there are depends on the day.
+    const months = names.filter((n) => /\/explorer\/activity\/\d{4}-\d{2}\.json$/.test(n));
+    expect(months.length).toBeGreaterThan(9);
+    expect(names.filter((n) => !months.includes(n))).toEqual([
       '/public/api/v1/breaking.json',
       '/public/api/v1/events/test-tracker.json',
       '/public/api/v1/events/test-tracker/1.json',

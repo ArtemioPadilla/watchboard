@@ -1,0 +1,55 @@
+---
+/**
+ * What other topics say of the name this one is about (elsewhere.ts), each
+ * row with whose it is. The rest of what names it is in the network.
+ */
+import { tf, t, type Locale } from '../../i18n/translations';
+import { eventLink, eventTitle } from '../../lib/event-link';
+import { ELSEWHERE_DAYS, ELSEWHERE_SHOWN, type ElsewhereRow } from '../../lib/elsewhere';
+import { topicName } from '../../lib/local-text';
+import { explorerPagePath } from '../../lib/ontology/explorer-view';
+import { fold, rowDay, SECTION_ANCHOR, TOPIC_TEXT } from '../../lib/topic-view';
+
+interface Props { rows: ElsewhereRow[]; title: string; name: string; subject: string; locale: Locale; basePath: string; names: ReadonlyMap<string, string> }
+const { rows, title, name, subject, locale, basePath, names } = Astro.props;
+const { first, rest } = fold(rows, ELSEWHERE_SHOWN);
+const now = new Date();
+const called = (slug: string) => topicName(slug, names.get(slug) ?? slug, locale);
+const and = new Intl.ListFormat(locale === 'es' ? 'es-MX' : locale);
+---
+<section class="topic-section topic-elsewhere" id={SECTION_ANCHOR.elsewhere} data-testid="topic-elsewhere">
+  <h2>{title}</h2>
+  <p class="te-lede">{tf('topic.elsewhereLede', locale, { name, days: ELSEWHERE_DAYS })}</p>
+  {[first, rest].filter((g) => g.length > 0).map((group, i) => {
+    const list = (
+      <ol>
+        {group.map(({ event, topics }) => {
+          const text = eventTitle(event.title, locale);
+          return (
+            <li>
+              <a class="te-row" {...eventLink({ tracker: event.tracker, id: event.id, day: event.date! }, locale, basePath)}>
+                <time datetime={event.date!}>{rowDay(event.date!, locale, now)}</time>
+                <span><span class="te-title" lang={text.lang}>{text.text}</span><span class="te-by">{and.format(topics.map(called))}</span></span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    );
+    return i === 0 ? list : <details class="topic-more"><summary>{TOPIC_TEXT[locale].more(group.length)}</summary>{list}</details>;
+  })}
+  <p class="te-all"><a class="wb-pill" href={explorerPagePath(locale, basePath, { k: 'e', id: subject })} hreflang={locale === 'fr' || locale === 'pt' ? 'en' : undefined}>{t('topic.elsewhereAll', locale)}</a></p>
+</section>
+
+<style>
+  .te-lede { margin: -0.5rem 0 0.75rem; color: var(--text-secondary); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid var(--border); }
+  .te-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; padding: 0.7rem 0; color: var(--text-primary); text-decoration: none; }
+  .te-row time { padding-top: 0.1rem; font-size: 0.875rem; color: var(--text-secondary); }
+  .te-title { display: block; line-height: 1.4; }
+  .te-row:hover .te-title { text-decoration: underline; text-underline-offset: 3px; }
+  .te-by { display: block; margin-top: 0.15rem; font-size: 0.8125rem; color: var(--text-secondary); }
+  .te-all { margin: 0.75rem 0 0; }
+  .te-all a { max-width: 100%; white-space: normal; }
+</style>

@@ -71,6 +71,8 @@ export interface EntityPage {
   trackers: Array<{ slug: string; name: string; events: number }>;
   /** The topic that names it most these days, or ever when none does: its page says what is going on. */
   mainTopic: string;
+  /** The topic that is about it (tracker.json `subject`): that is its page, and this one is not built. */
+  topic?: string;
   /** The newest ENTITY_PAGE_MAX_ITEMS facts that have a dated event page. */
   items: EntityPageItem[];
   /** Newest date among `items`, never after the build day: the sitemap lastmod. */
@@ -129,6 +131,7 @@ export function buildEntityPages(input: GraphInput, graph: Graph, events: EventI
     return { tracker, trackerName: nameOf(tracker), event, title: rec.title || fallbackTitle, date, slug: eventToSlug(date, event) };
   };
 
+  const topicOf = new Map(input.trackers.flatMap((t) => (t.subject && graph.trackers.has(t.slug) ? [[t.subject, t.slug] as const] : [])));
   const pages = new Map<string, EntityPage>();
   for (const e of graph.entities.values()) {
     if (!e.page.indexable) continue;
@@ -161,6 +164,7 @@ export function buildEntityPages(input: GraphInput, graph: Graph, events: EventI
       facts: e.facts,
       trackers: e.trackers,
       mainTopic,
+      ...(topicOf.has(e.id) ? { topic: topicOf.get(e.id)! } : {}),
       items: shown,
       lastmod: latestDay(shown.map((i) => i.date), now),
     });

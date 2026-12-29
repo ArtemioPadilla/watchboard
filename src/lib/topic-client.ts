@@ -122,11 +122,11 @@ export function freshWords(visit: Visit, w: { one: string; many: string; since: 
 }
 
 /** Mark what this reader has not seen, and remember what the page shows now. */
-function markFresh(doc: Document, win: Window): void {
+export function markFresh(doc: Document, win: Window, rows = '.topic-opening [data-event-id], #sec-latest [data-event-id]', title = '.tl-row-title'): void {
   const line = doc.querySelector<HTMLElement>('[data-topic-fresh]');
   const slug = line?.dataset.topicFresh;
   if (!line || !slug) return;
-  const marked = [...doc.querySelectorAll<HTMLElement>('.topic-opening [data-event-id], #sec-latest [data-event-id]')];
+  const marked = [...doc.querySelectorAll<HTMLElement>(rows)];
   const now = Date.now();
   let visit: Visit | null;
   try {
@@ -152,7 +152,7 @@ function markFresh(doc: Document, win: Window): void {
     chip.lang = doc.documentElement.lang;
     chip.textContent = mark;
     // First in the text, so it is read before the title, not after.
-    (el.querySelector('.tl-row-title') ?? el).prepend(chip, ' ');
+    (el.querySelector(title) ?? el).prepend(chip, ' ');
   }
 }
 

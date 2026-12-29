@@ -22,6 +22,8 @@ import {
   type EntityPage,
   type EntityPageLocale,
 } from '../../lib/ontology/entity-pages';
+import FollowButton from './FollowButton.astro';
+import { TOPIC_TEXT } from '../../lib/topic-view';
 import { entityPath, hasEntityPage } from '../../lib/ontology/entity-path';
 import { eventLink, eventTitle } from '../../lib/event-link';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
@@ -63,6 +65,7 @@ const otherLocale: EntityPageLocale = locale === 'en' ? 'es' : 'en';
 const today = new Date().toISOString().slice(0, 10);
 const who = entityDescription(page, locale);
 const offices = officesHeld(page.id, today, locale);
+const { fresh } = TOPIC_TEXT[locale];
 const heads = page.kind === 'state' ? officesOf(page.id, today, locale) : [];
 const topic = entityTopic(page.mainTopic, loc);
 const edition = editionStoriesOf(page.id);
@@ -121,6 +124,7 @@ const breadcrumbLd = {
         </p>
       ))}
       <p class="entity-summary">{tf('entity.summary', loc, { events: fmtNum(page.events), trackers: fmtNum(page.trackers.length) })}</p>
+      <FollowButton slug={page.id} name={label} locale={loc} from="name" hint />
       <ShareButton url={pageUrl} title={label} locale={loc} />
     </header>
 
@@ -167,13 +171,15 @@ const breadcrumbLd = {
 
     <section class="entity-section" aria-labelledby="entity-timeline">
       <h2 id="entity-timeline">{t('entity.timelineHeading', loc)}</h2>
+      {/* Filled in the browser for a reader who has been here before (last-visit.ts). */}
+      <p class="entity-fresh" data-topic-fresh={page.id} data-one={fresh.one} data-many={fresh.many} data-since={fresh.since} data-mark={fresh.mark}></p>
       <p class="entity-note">
         {tf('entity.timelineNote', loc, { shown: fmtNum(page.items.length), facts: fmtNum(page.facts) })}
         {someEnglish && <> {t('entity.englishTitles', loc)}</>}
       </p>
       <ol class="entity-items">
         {page.items.map((item) => (
-          <li class={`entity-item entity-item-${item.kind}`}>
+          <li class={`entity-item entity-item-${item.kind}`} data-event-id={item.id}>
             <time datetime={item.date}>{fmtDate(item.date)}</time>
             {item.kind === 'event' ? (
               <div class="entity-item-body">
@@ -203,7 +209,15 @@ const breadcrumbLd = {
   </main>
 </BaseLayout>
 
+<script>
+  import { markFresh } from '../../lib/topic-client';
+  markFresh(document, window, '.entity-items [data-event-id]', '.entity-item-title');
+</script>
+
 <style>
+  .entity-fresh { margin: 0; }
+  .entity-fresh:empty { display: none; }
+  .entity-items :global(.topic-new) { margin-right: 0.15rem; font-size: 0.8125rem; font-weight: 600; color: var(--accent-amber); }
   .entity-page { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; color: var(--text-primary); }
   .entity-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--size-control); color: var(--text-secondary); }
   .entity-page .entity-crumbs a { color: var(--text-secondary); }

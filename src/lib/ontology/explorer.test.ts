@@ -289,7 +289,7 @@ describe('strings', () => {
   });
 
   it('fr/pt fall back to English inside the explorer but not on the entry link', () => {
-    expect(xs('title', 'fr')).toBe('Explore connections');
+    expect(xs('title', 'fr')).toBe('The network');
     expect(xs('countsEntity', 'es', { events: 3, trackers: 2 })).toBe('3 noticias en 2 temas.');
     expect(stepsText(2, 'es')).toBe('a 2 pasos');
     expect(stepsText(1, 'en')).toBe('direct connection');

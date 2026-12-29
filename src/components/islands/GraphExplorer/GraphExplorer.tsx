@@ -19,7 +19,6 @@ import {
   countedNeighbours,
   decodeExplorerState,
   DEFAULT_STATE,
-  entityPagePath,
   explorerUrl,
   isFiltered,
   isNavigation,
@@ -28,7 +27,8 @@ import {
   matchingRows,
   nodeRefString,
   PERIODS,
-  trackerPagePath,
+  nodePage,
+  throughSubjects,
   type ExplorerLocale,
   type ExplorerState,
   type NodeRef,
@@ -38,6 +38,7 @@ import { hasMore, KINDS, kindOf, neighbourhood, readNetwork, ringLayout, routes,
 import SearchBox, { kindLabel } from './SearchBox';
 import NetworkCanvas from './NetworkCanvas';
 import WholeGraph from './WholeGraph';
+import FollowName from './FollowName';
 import ShareViewButton from '../shared/ShareViewButton';
 import NeighbourList from './NeighbourList';
 import Ties from './Ties';
@@ -54,6 +55,8 @@ interface Props {
   basePath: string;
   starters: Starter[];
   pairs: Array<[Starter, Starter]>;
+  /** Topic → the name it is about (tracker.json `subject`). */
+  subjects: Record<string, string>;
   entityIndexPath: string;
 }
 
@@ -85,7 +88,7 @@ function useLoad<T>(key: string, get: () => Promise<T>, attempt: number): Load<T
   return !key ? IDLE : state.key === key ? state.load : { status: 'loading' };
 }
 
-export default function GraphExplorer({ locale, basePath, starters, pairs, entityIndexPath }: Props) {
+export default function GraphExplorer({ locale, basePath, starters, pairs, subjects, entityIndexPath }: Props) {
   const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
   // Server render and first client render use the default state; the URL is read after mount.
   const [state, setState] = useState<ExplorerState>(DEFAULT_STATE);
@@ -102,7 +105,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   // ── URL ↔ state ──
   useEffect(() => {
     const read = () => {
-      const s = decodeExplorerState(window.location.search);
+      const s = throughSubjects(decodeExplorerState(window.location.search), subjects);
       setState(s);
       if (s.node && isFiltered(s)) setPanel('filters');
     };
@@ -175,7 +178,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   const net = dataOf(network) ?? (network.status === 'error' ? EMPTY : null);
   const hidden = useMemo(() => new Set(state.hide), [state.hide]);
   const centre = useMemo((): NetNode | null => (!file ? null : net?.nodes.get(nodeKey) ?? {
-    ref: nodeKey, k: file.node.k, id: file.node.id, l: file.node.l, ...(file.node.L?.es ? { L: { es: file.node.L.es } } : {}), s: file.node.s, kind: kindOf(file.node.k, file.node.s), events: file.node.counts.events, page: file.node.page, region: -1, x: 0, y: 0,
+    ref: nodeKey, k: file.node.k, id: file.node.id, l: file.node.l, ...(file.node.L?.es ? { L: { es: file.node.L.es } } : {}), s: file.node.s, kind: kindOf(file.node.k, file.node.s), events: file.node.counts.events, page: file.node.page, topic: file.node.topic, region: -1, x: 0, y: 0,
   }), [file, net, nodeKey]);
   const asNet = useCallback((n: ExplorerNeighbour): NetNode => net?.nodes.get(nodeRefString(n)) ?? {
     ref: nodeRefString(n), k: n.k, id: n.id, l: n.l, ...(n.L?.es ? { L: { es: n.L.es } } : {}), s: n.s, kind: kindOf(n.k, n.s), events: n.w, page: !!n.page, region: -1, x: 0, y: 0,
@@ -280,7 +283,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
         {state.view === 'arcs' ? arcsView
           : network.status === 'error' ? <LoadError locale={locale} onRetry={retry} />
             : network.status !== 'ready' ? <div className="gx-net gx-canvas"><p className="gx-note">{xs('loading', locale)}</p></div>
-              : <WholeGraph net={network.data} state={state} names={names} locale={locale} basePath={base} headingRef={headingRef} kinds={kindButtons} update={update} explore={explore} hrefOf={(s) => explorerUrl({ ...DEFAULT_STATE, ...s }, { pathname: `${base}${locale === 'es' ? 'es/' : ''}graph/`, search: '' })} />}
+              : <WholeGraph net={network.data} state={state} names={names} locale={locale} basePath={base} headingRef={headingRef} kinds={kindButtons} list={list} update={update} explore={explore} hrefOf={(s) => explorerUrl({ ...DEFAULT_STATE, ...s }, { pathname: `${base}${locale === 'es' ? 'es/' : ''}graph/`, search: '' })} />}
         <p className="gx-actions">
           <button type="button" className="wb-pill" data-view={state.view === 'arcs' ? 'network' : 'arcs'} onClick={() => update({ view: state.view === 'arcs' ? 'network' : 'arcs', arc: undefined })}>{xs(state.view === 'arcs' ? 'viewNetwork' : 'viewArcs', locale)}</button>
           <a className="wb-pill" href={entityIndexPath}>{xs('entityIndex', locale)}</a>
@@ -310,7 +313,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   const n = file?.node;
   const ready = !!file && !!net && !(filtered && !matching);
   const desc = locale === 'es' ? n?.desc?.es : n?.desc?.en;
-  const page = !n?.page ? undefined : n.k === 't' ? trackerPagePath(n.id, locale, base) : entityPagePath(n.id, locale, base);
+  const page = n && nodePage(n, locale, base);
   const all = state.view === 'list';
   const name = n ? labelIn(n, locale) : '';
   const toNode = toKey ? net?.nodes.get(toKey) : undefined;
@@ -370,7 +373,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
                 : toKey
                   ? <button type="button" className="wb-pill wb-pill--main" data-testid="graph-routes-back" onClick={() => update({ to: undefined, with: undefined })}>{xs('routesBack', locale, { label: name })}</button>
                   : n.k !== 'h' && <button type="button" className="wb-pill wb-pill--main" aria-expanded={panel === 'connect'} data-testid="graph-connect" onClick={() => press('connect')}>{xs('connectTo', locale)}</button>}
-              {n.k !== 'h' && state.view !== 'arcs' && <button type="button" className="wb-pill" data-testid="graph-in-whole" onClick={() => { focusNext.current = 'node'; setPanel(null); update({ node: undefined, with: { k: n.k, id: n.id }, to: undefined, more: [], view: 'network', topic: undefined, type: undefined, period: 'all' }); }}>{xs('wholeBack', locale)}</button>}
+              {n.k !== 'h' && state.view !== 'arcs' && <button type="button" className="wb-pill" data-testid="graph-in-whole" onClick={() => { focusNext.current = 'node'; setPanel(null); update({ node: undefined, with: { k: n.k, id: n.id }, to: undefined, more: [], view: 'network', span: 'all', date: undefined, topic: undefined, type: undefined, period: 'all' }); }}>{xs('wholeBack', locale)}</button>}
               <button type="button" className="wb-pill" aria-expanded={panel === 'search'} data-testid="graph-search-toggle" onClick={() => press('search')}>{xs('searchAnother', locale)}</button>
               {!toKey && file.facets.types.length > 0 && <button type="button" className="wb-pill" aria-expanded={panel === 'filters'} data-testid="graph-filter" onClick={() => press('filters')}>{xs('filter', locale)}</button>}
               {!toKey && state.view !== 'arcs' && <button type="button" className="wb-pill" data-view="list" aria-expanded={all} aria-controls="gx-all" onClick={() => update({ view: all ? 'network' : 'list' })}>{xs(all ? 'fewerConnections' : 'moreConnections', locale)}</button>}
@@ -458,7 +461,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
                 </>
               )}
             </section>
-            {page && <p className="gx-actions"><a className="wb-pill" href={page}>{xs(n.k === 't' ? 'openDashboard' : 'openEntityPage', locale)}</a></p>}
+            {page && <p className="gx-actions"><FollowName id={n.k === 't' ? n.id : n.topic ?? n.id} name={name} locale={locale} /><a className="wb-pill" href={page.href}>{xs(page.topic ? 'openDashboard' : 'openEntityPage', locale)}</a></p>}
             <TimelineStrip months={file.months} asOf={asOf} locale={locale} />
             </>
             )}

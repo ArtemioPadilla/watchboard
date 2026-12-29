@@ -137,7 +137,7 @@ test('past the first step: the way to a name, its own connections added, and the
 });
 
 test('the whole graph: a region, a name in it, a selection, and back', async ({ page }) => {
-  await page.goto('./es/graph/');
+  await page.goto('./es/graph/?span=all');
   await waitForExplorer(page);
   const whole = page.getByTestId('graph-whole');
   const map = page.getByTestId('graph-map');
@@ -184,8 +184,40 @@ test('the whole graph: a region, a name in it, a selection, and back', async ({ 
   await expect.poll(names).toBeLessThan(subject);
 });
 
+test('the days: a film that plays and stops, a day in the link, and a name with its own', async ({ page }) => {
+  await page.goto('./es/graph/');
+  await waitForExplorer(page);
+  const time = page.getByTestId('graph-time');
+  const day = async () => (await time.getAttribute('data-day'))!;
+  await expect(time).toHaveAttribute('data-span', '7d');
+  const last = await day();
+  await expect(page.getByTestId('graph-when')).toContainText('–');
+
+  // It does not start by itself; asked to, it goes from the first day and stops when told.
+  await page.waitForTimeout(600);
+  expect(await day()).toBe(last);
+  await page.getByTestId('graph-play').click();
+  await expect.poll(day, { timeout: 15_000 }).toMatch(/^2026-0[34]-/);
+  const early = await day();
+  await expect.poll(day).not.toBe(early);
+  await page.getByTestId('graph-play').click();
+  const stopped = await day();
+  await expect(page).toHaveURL(new RegExp(`date=${stopped}`));
+  expect(await axeViolations(page), 'axe on a day').toEqual([]);
+
+  // The strip is a slider for the keyboard, and the link opens on the same day.
+  await time.locator('input[type="range"]').press('ArrowRight');
+  await expect.poll(day).not.toBe(stopped);
+  await page.goto('./es/graph/?with=e:Q22686&date=2026-10-15&span=30d');
+  await expect(time).toHaveAttribute('data-day', '2026-10-15');
+  await expect(page.getByTestId('graph-news-now').locator('.gx-event').first()).toBeVisible();
+  await page.locator('[data-span="all"]').last().click();
+  await expect(page).toHaveURL(/span=all/);
+  await expect(page.getByTestId('graph-play')).toHaveCount(0);
+});
+
 test('a name is pressed on the canvas, and its own network leads back to the whole', async ({ page }) => {
-  await page.goto('./es/graph/?group=e:Q96');
+  await page.goto('./es/graph/?group=e:Q96&span=all');
   await waitForExplorer(page);
   const map = page.getByTestId('graph-map');
   await expect(map).toHaveAttribute('data-zoomed', 'false');

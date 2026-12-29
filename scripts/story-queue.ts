@@ -32,6 +32,9 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadGraph } from '../src/lib/ontology/graph-node.js';
+import { readTrackerEvents } from '../src/lib/ontology/entity-pages-node.js';
+import { networkProposals, type Mention } from './lib/network-proposals.js';
 import { lastNightlyRun, nightlyRunsBySlug } from './lib/nightly-clock.js';
 import {
   BOARD_MARKER, BOARD_TITLE, applyBoardChecks, buildRouteContext, draftBudget, draftCandidates,
@@ -83,6 +86,19 @@ export function loadTrackers(root = ROOT): { trackers: TrackerInfo[]; lastRuns: 
 export function heavyProposals(root = ROOT): Proposal[] {
   const entries = (p: string) => readJson<{ entries?: unknown[] }>(join(root, 'public', '_hourly', p), {}).entries ?? [];
   return proposalsFromTriage([...entries('triage-log.json'), ...entries('heavy-triage.json')]);
+}
+
+/** Names several topics tell pieces of and none is about (network-proposals.ts). */
+export function fromNetwork(root = ROOT, now = new Date()): Proposal[] {
+  const { input, graph } = loadGraph(root);
+  const mentions: Mention[] = [...graph.trackers.keys()].flatMap((tracker) => {
+    const events = readTrackerEvents(join(root, 'trackers', tracker));
+    return Object.entries(input.eventEntities[tracker] ?? {}).flatMap(([id, { entities }]) => {
+      const date = events.get(id)?.date;
+      return date?.length === 10 ? entities.map((entity) => ({ entity, tracker, date })) : [];
+    });
+  });
+  return networkProposals({ mentions, entities: input.entities, trackers: input.trackers, today: now.toISOString().slice(0, 10) });
 }
 
 function setOutput(pairs: Record<string, string>) {
@@ -154,7 +170,7 @@ function finish(state: QueueState, budget: Budget, proposed: Story[], now: Date,
 export function cmdRun(argv: string[], now = new Date(), gh: Gh = realGh): number {
   let state = loadQueue(STATE_PATH, now);
   const { trackers, lastRuns } = loadTrackers();
-  const proposals: Proposal[] = [...heavyProposals()];
+  const proposals: Proposal[] = [...heavyProposals(), ...fromNetwork(ROOT, now)];
   const scoutFile = process.env.SCOUT_OUTPUT_FILE ?? '';
   if (scoutFile && existsSync(scoutFile)) {
     const runRef = `scout:${process.env.GITHUB_RUN_ID ?? now.toISOString().slice(0, 10)}`;

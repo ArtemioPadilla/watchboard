@@ -45,6 +45,7 @@ import {
 import { servedSpanishFile } from './lib/spanish-channels.js';
 import { outletCounter } from './lib/telegram-coverage-node.js';
 import { buildPushNotices } from './lib/push-notices.js';
+import { headlineNames } from './lib/headline-names.js';
 import { alertPicture } from '../src/lib/media-utils.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -161,7 +162,7 @@ const pictureOf = (tracker: string, eventId: string) =>
 // The browser alerts of "Urgent news" say what the English channel said: the
 // Worker's cron reads this file from state/telegram.
 try {
-  writeFileSync(PUSH_NOTICES, JSON.stringify(buildPushNotices(loadSentLog('en')(), new Date(), pictureOf), null, 1) + '\n', 'utf8');
+  writeFileSync(PUSH_NOTICES, JSON.stringify(buildPushNotices(loadSentLog('en')(), new Date(), pictureOf, headlineNames(ROOT)), null, 1) + '\n', 'utf8');
 } catch (err) {
   console.log(`::warning::push-notices.json was not written: ${String(err)}`);
 }

@@ -59,7 +59,7 @@ test.describe('an address that has no page', () => {
     await expect(page).toHaveTitle('Página no encontrada — Watchboard');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Página no encontrada');
-    await expect(page.locator('.sh-nav:visible a')).toHaveText([/Hoy/, /Temas/, /Mapa/, /Buscar/]);
+    await expect(page.locator('.sh-nav:visible a')).toHaveText([/Hoy/, /Temas/, /Mapa/, /Red/, /Buscar/]);
     await expect(page.locator('.lang-switch:visible a[hreflang="en"]')).toHaveCount(1);
     await expect(page.locator('[data-missing-topic]:visible a')).toHaveAttribute('href', '/es/ice-history/');
     await page.getByRole('main').getByRole('button', { name: 'Buscar' }).click();

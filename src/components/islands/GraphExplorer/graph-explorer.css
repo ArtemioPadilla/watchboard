@@ -88,6 +88,19 @@
 .gx-canvas[data-zoomed='true'] { touch-action: none; }
 .gx-map[data-over='true'] { cursor: pointer; }
 .gx-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--font-text); }
+/* Which days */
+.gx-when { position: absolute; left: 14px; top: 8px; margin: 0; font: 700 clamp(1.35rem, 3vw, 1.9rem)/1.2 var(--font-title); color: var(--text-primary); pointer-events: none; }
+.gx-time { display: flex; align-items: center; gap: 14px; }
+.gx-time .gx-pick { flex: none; margin-left: auto; }
+.gx-time > .wb-pill { flex: none; min-width: 104px; justify-content: center; }
+.gx-strip { position: relative; flex: 1; min-width: 0; height: 64px; }
+.gx-strip svg { position: absolute; left: 0; top: 0; background: none; fill: var(--gx-kind, var(--text-muted)); }
+.gx-strip::before { content: ''; position: absolute; left: var(--gx-from); top: 0; width: var(--gx-long); height: 44px; background: var(--text-primary); opacity: 0.22; }
+.gx-strip input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.gx-strip:focus-within { outline: 2px solid var(--accent-blue); outline-offset: 3px; border-radius: var(--radius-mark); }
+.gx-months > span { position: absolute; top: 47px; font-size: var(--size-note); line-height: 1.2; color: var(--text-secondary); }
+.gx-grew { min-height: 246px; }
+.gx-why .gx-events { margin: 0; }
 .gx-region { position: absolute; padding: 0 8px; overflow: hidden; border: 1px solid transparent; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--bg-secondary) 82%, transparent); font: 700 1.0625rem/1.1 var(--font-title); color: var(--text-primary); text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 .gx-region:hover { border-color: var(--text-secondary); }
 .gx-head-whole { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
@@ -169,6 +182,10 @@ a.gx-event-title:hover { text-decoration: underline; }
   .gx-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .gx-canvas { height: min(66vh, 520px); min-height: 380px; }
   .gx-select { flex: 1 1 6.5rem; min-width: 0; font-size: 1rem; }
+  .gx-time { flex-wrap: wrap; }
+  .gx-time .gx-pick { flex: 0 1 auto; margin-left: 0; }
+  .gx-strip { order: -1; flex: 1 1 100%; }
+  .gx-grew { min-height: 0; }
   .gx-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -6px 0 0; }
   .gx-tip strong { flex: 1 1 100%; font-size: 1rem; }
 }

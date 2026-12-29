@@ -79,7 +79,7 @@ test.describe('without JavaScript', () => {
   test('"More" still opens, and the page has its footer', async ({ page }) => {
     await page.goto('./es/acerca/');
     await page.getByTestId('menu-more').click();
-    await expect(page.locator('#site-more a[href="/es/graph/"]')).toBeVisible();
+    await expect(page.locator('#site-more a[href="/es/entity/"]')).toBeVisible();
     await expect(page.locator('footer [data-footer-link="report"]')).toHaveAttribute('href', '/es/reportar/');
   });
 });

@@ -68,6 +68,8 @@ interface Overrides {
   version: 1;
   reject: { term?: string; id?: string; reason: string }[];
   pin: { term: string; id: string; reason: string }[];
+  /** Names used in place of Wikidata's formal ones, by country. */
+  labels?: { id: string; labels: Partial<Record<'en' | 'es' | 'fr' | 'pt', string>>; reason: string }[];
 }
 
 function readJson<T>(file: string, fallback: T): T {
@@ -238,6 +240,18 @@ export function labelsOf(raw: Partial<Record<string, string>> | undefined, fallb
   const out: Record<string, string> = { en: raw?.en ?? raw?.es ?? raw?.fr ?? raw?.pt ?? fallback };
   for (const l of ['es', 'fr', 'pt'] as const) if (raw?.[l]) out[l] = l === 'pt' ? brazilian(raw[l]!) : raw[l]!;
   return out as Entity['labels'];
+}
+
+/** A country by the name people use where Wikidata has the formal one, which stays as an alias (overrides.json `labels`). */
+export function withLabels(item: { labels?: Partial<Record<string, string>>; aliases?: Partial<Record<string, string[]>> } | undefined, wanted: Partial<Record<string, string>> = {}) {
+  const labels = { ...item?.labels } as Record<string, string>;
+  const aliases = { ...item?.aliases } as Record<string, string[]>;
+  for (const [l, name] of Object.entries(wanted)) {
+    if (!name || labels[l] === name) continue;
+    if (labels[l]) aliases[l] = [...(aliases[l] ?? []), labels[l]].sort();
+    labels[l] = name;
+  }
+  return { labels, aliases };
 }
 
 export function buildStates(cache: Cache, labels: Map<string, { labels: Record<string, string>; aliases: Record<string, string[]>; description?: string; descriptionEs?: string }>): Entity[] {
@@ -429,7 +443,7 @@ async function main(): Promise<void> {
     });
   }
   if (!cache.stateDemonyms) await net('state demonyms', () => fetchDemonyms(stateQids, cache));
-  const stateLabels = new Map(stateQids.map((q) => [q, { labels: (cache.items[q]?.labels ?? {}) as Record<string, string>, aliases: (cache.items[q]?.aliases ?? {}) as Record<string, string[]>, description: cache.items[q]?.description, descriptionEs: cache.items[q]?.descriptionEs }]));
+  const stateLabels = new Map(stateQids.map((q) => [q, { ...withLabels(cache.items[q], overrides.labels?.find((l) => l.id === q)?.labels), description: cache.items[q]?.description, descriptionEs: cache.items[q]?.descriptionEs }]));
   const states = buildStates(cache, stateLabels);
   const stateIds = new Set(states.map((s) => s.id));
 

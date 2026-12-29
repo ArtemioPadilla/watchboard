@@ -4,6 +4,8 @@ import {
   arcLayout,
   arcsForNode,
   decodeExplorerState,
+  nodePage,
+  throughSubjects,
   DEFAULT_STATE,
   encodeExplorerState,
   entityPagePath,
@@ -73,7 +75,7 @@ describe('search', () => {
 
 describe('URL state (ADR-0001)', () => {
   it('every key written is read back', () => {
-    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11', to: { k: 't', id: 'markets' }, depth: 3, more: ['e:Q30', 't:iran'], hide: ['place', 't'], pick: ['e:Q30', 't:markets'] };
+    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11', to: { k: 't', id: 'markets' }, depth: 3, more: ['e:Q30', 't:iran'], hide: ['place', 't'], pick: ['e:Q30', 't:markets'], span: '30d', date: '2026-06-24' };
     expect(decodeExplorerState(encodeExplorerState(full))).toEqual(full);
     expect(decodeExplorerState(encodeExplorerState(DEFAULT_STATE))).toEqual(DEFAULT_STATE);
     const whole: ExplorerState = { ...DEFAULT_STATE, group: 'e:Q96', with: { k: 'e', id: 'Q5771800' }, pick: ['e:Q159'] };
@@ -219,5 +221,18 @@ describe('links', () => {
   it('data files', () => {
     expect(rowsDataPath({ k: 'e', id: 'Q30' })).toBe('/api/v1/graph/explorer/rows/e/Q30.json');
     expect(eventsDataPath(3, '/base')).toBe('/base/api/v1/graph/explorer/events/3.json');
+  });
+});
+
+describe('a topic about one name', () => {
+  it('links that ask for the topic open the name, once', () => {
+    const s = throughSubjects(decodeExplorerState('?node=t:mexico&with=t:gaza-war&pick=t:mexico,e:Q96,e:Q30'), { mexico: 'Q96' });
+    expect(s).toMatchObject({ node: { k: 'e', id: 'Q96' }, with: { k: 't', id: 'gaza-war' }, pick: ['e:Q96', 'e:Q30'] });
+    expect(throughSubjects(decodeExplorerState('?node=t:constructor'), {}).node).toEqual({ k: 't', id: 'constructor' });
+  });
+  it('and its page is the topic', () => {
+    expect(nodePage({ k: 'e', id: 'Q96', page: true, topic: 'mexico' }, 'es')).toEqual({ href: '/es/mexico/', topic: true });
+    expect(nodePage({ k: 'e', id: 'Q22686', page: true }, 'es')).toEqual({ href: '/es/entity/Q22686/', topic: false });
+    expect(nodePage({ k: 'e', id: 'Q1' }, 'es')).toBeUndefined();
   });
 });

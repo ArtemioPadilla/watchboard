@@ -122,7 +122,8 @@ describe(`/${SLUG}/ in every locale`, () => {
       const at = (id: string) => main.indexOf(`id="${id}"`);
       const present = FRAME_ORDER.conflict.map((s) => SECTION_ANCHOR[s]).filter((id) => at(id) >= 0);
       // Storylines are told in English and Spanish only (plan 5.2), and so are the videos.
-      const told = TOPIC_SECTIONS.filter((s) => (s !== 'storylines' && s !== 'video') || locale === 'en' || locale === 'es');
+      // A story is about no one name, so no other topic tells of "it" (elsewhere.ts).
+      const told = TOPIC_SECTIONS.filter((s) => s !== 'elsewhere' && ((s !== 'storylines' && s !== 'video') || locale === 'en' || locale === 'es'));
       expect(main.match(/<video[^>]*src="([^"]*)"/)?.[1]).toBe(locale === 'en' || locale === 'es' ? `/_videos/brief-2026-12-23.${locale}.mp4` : undefined);
       expect([...present].sort(), 'iran-conflict has every section').toEqual(told.map((s) => SECTION_ANCHOR[s]).sort());
       expect(present.map(at)).toEqual([...present.map(at)].sort((a, b) => a - b));

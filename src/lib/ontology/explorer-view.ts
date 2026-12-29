@@ -16,6 +16,8 @@
  * node or connection is a new history entry so Back returns to the previous
  * one; filters replace the current one.
  */
+import { SPANS, type Span } from './activity';
+import { isIsoDay } from '../time-window';
 import { KINDS, type Depth, type Kind } from './network';
 import type {
   ExplorerArc,
@@ -135,9 +137,12 @@ export interface ExplorerState {
   group?: string;
   /** …or the names the reader put together (`topic` is the third: a subject). */
   pick: string[];
+  /** …and of when: the last days up to `date` (today without it), or everything. */
+  span: Span;
+  date?: string;
 }
 
-export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all', depth: 2, more: [], hide: [], pick: [] };
+export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all', depth: 2, more: [], hide: [], pick: [], span: '7d' };
 const MAX_MORE = 8;
 export const MAX_PICK = 12;
 
@@ -170,6 +175,10 @@ export function decodeExplorerState(search: string | URLSearchParams): ExplorerS
   const group = parseNodeRef(p.get('group'));
   if (!node && group) state.group = nodeRefString(group);
   state.pick = [...new Set((p.get('pick') ?? '').split(','))].filter((r) => parseNodeRef(r)).slice(0, MAX_PICK);
+  const span = p.get('span');
+  if (span && (SPANS as readonly string[]).includes(span)) state.span = span as Span;
+  const date = p.get('date');
+  if (isIsoDay(date)) state.date = date;
   const view = p.get('view');
   if (view && (VIEWS as readonly string[]).includes(view)) state.view = view as ExplorerView;
   const period = p.get('period');
@@ -199,13 +208,15 @@ export function encodeExplorerState(state: ExplorerState): URLSearchParams {
   if (state.hide.length) p.set('hide', state.hide.join(','));
   if (state.group) p.set('group', state.group);
   if (state.pick.length) p.set('pick', state.pick.join(','));
+  if (state.span !== DEFAULT_STATE.span) p.set('span', state.span);
+  if (state.date) p.set('date', state.date);
   return p;
 }
 
 /** `pathname?query#hash` for `state`, other query keys left as they were. */
 export function explorerUrl(state: ExplorerState, current: { pathname: string; search: string; hash?: string }): string {
   const p = new URLSearchParams(current.search);
-  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc', 'to', 'depth', 'more', 'hide', 'group', 'pick']) p.delete(k);
+  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc', 'to', 'depth', 'more', 'hide', 'group', 'pick', 'span', 'date']) p.delete(k);
   for (const [k, v] of encodeExplorerState(state)) p.set(k, v);
   // ':' needs no escaping in a query; `node=e:Q30` reads better than `e%3AQ30` in a shared link.
   const q = p.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
@@ -395,6 +406,23 @@ export function trackerPagePath(slug: string, locale: ExplorerLocale, base = '/'
 /** Entity pages exist in English and Spanish (entity-path.ts). */
 export function entityPagePath(id: string, locale: ExplorerLocale, base = '/'): string {
   return `${withSlash(base)}${locale === 'es' ? 'es/' : ''}entity/${encodeURIComponent(id)}/`;
+}
+
+/** The page of a node: a topic's, also for the name it is about; else the entity's. */
+export function nodePage(n: { k: NodeKind; id: string; page?: boolean; topic?: string }, locale: ExplorerLocale, base = '/'): { href: string; topic: boolean } | undefined {
+  const slug = n.k === 't' ? n.id : n.topic;
+  if (slug) return { href: trackerPagePath(slug, locale, base), topic: true };
+  return n.k === 'e' && n.page ? { href: entityPagePath(n.id, locale, base), topic: false } : undefined;
+}
+
+/** A topic about one name is that name's node: links from before, and from the topic's own page, say `t:mexico`. */
+export function throughSubjects(state: ExplorerState, subjects: Readonly<Record<string, string>>): ExplorerState {
+  const ref = (r: string): string => (r.startsWith('t:') && Object.hasOwn(subjects, r.slice(2)) ? `e:${subjects[r.slice(2)]}` : r);
+  const node = (n: NodeRef | undefined): NodeRef | undefined => n && parseNodeRef(ref(nodeRefString(n)));
+  const out: ExplorerState = { ...state, more: state.more.map(ref), pick: [...new Set(state.pick.map(ref))] };
+  for (const k of ['node', 'with', 'to'] as const) if (state[k]) out[k] = node(state[k]);
+  if (state.group) out.group = ref(state.group);
+  return out;
 }
 
 /** What a list says of an event: its title and page in Spanish where they exist (plan 8.4), else the English ones, marked. */

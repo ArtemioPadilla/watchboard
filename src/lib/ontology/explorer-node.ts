@@ -199,11 +199,18 @@ export async function writeExplorerFiles(
   write('index.json', { ...output.index });
   write('search.json', { ...output.search });
   write('network.json', { ...output.network });
+  for (const { month, file } of output.activity) write(`activity/${month}.json`, { ...file });
   write('arcs.json', { count: output.arcs.length, arcs: output.arcs });
   for (const n of output.nodes) write(`nodes/${n.kind}/${encodeURIComponent(n.id)}.json`, { ...n.file });
   for (const r of output.rows) write(`rows/${r.kind}/${encodeURIComponent(r.id)}.json`, { ...r.file });
   for (let i = 0; i * EVENTS_PER_FILE < output.events.length; i++) write(`events/${i}.json`, { events: output.events.slice(i * EVENTS_PER_FILE, (i + 1) * EVENTS_PER_FILE) });
   return { files, bytes, output };
+}
+
+/** Topic → the name it is about, for the links that ask for the topic. */
+export function getSubjects(root: string = process.cwd()): Record<string, string> {
+  const { input, graph } = loadGraph(root);
+  return Object.fromEntries(input.trackers.flatMap((t) => (t.subject && graph.trackers.has(t.slug) && graph.entities.has(t.subject) ? [[t.slug, t.subject]] : [])));
 }
 
 let startersMemo: Starter[] | undefined;

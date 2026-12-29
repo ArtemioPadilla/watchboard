@@ -293,6 +293,8 @@ const en = {
   'tour.mobile.dive.title': 'Dive in',
   'tour.mobile.dive.body': 'Tap any story to open the full topic.',
 
+  'topic.elsewhereLede': 'What other topics have told of {name} in the last {days} days, with its name in the headline.',
+  'topic.elsewhereAll': 'See everything that names it in the network',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': 'Today',
@@ -310,8 +312,7 @@ const en = {
   'site.use': 'Use it',
   'site.archive': 'Past editions',
   'site.videos': 'Videos',
-  'site.graph': 'Connections',
-  'site.graphNote': 'Who is linked to whom, and why',
+  'site.graph': 'Network',
   'site.entities': 'People, groups and places',
   'site.entitiesNote': '{count} profiles with their news',
   'site.storylines': 'Storylines',
@@ -1209,6 +1210,8 @@ const es: TranslationKeys = {
   'tour.mobile.dive.title': 'Sumérgete',
   'tour.mobile.dive.body': 'Toca cualquier historia para abrir el tema completo.',
 
+  'topic.elsewhereLede': 'Lo que otros temas han contado de {name} en los últimos {days} días, con su nombre en el titular.',
+  'topic.elsewhereAll': 'Ver en la red todo lo que lo nombra',
   // Site menu (site-menu.ts)
   'menu.label': 'Sitio',
   'menu.today': 'Hoy',
@@ -1226,8 +1229,7 @@ const es: TranslationKeys = {
   'site.use': 'Usar',
   'site.archive': 'Ediciones anteriores',
   'site.videos': 'Videos',
-  'site.graph': 'Conexiones',
-  'site.graphNote': 'Quién está ligado con quién, y por qué',
+  'site.graph': 'Red',
   'site.entities': 'Personas, grupos y lugares',
   'site.entitiesNote': '{count} fichas con sus noticias',
   'site.storylines': 'Hilos',
@@ -2117,6 +2119,8 @@ const fr: TranslationKeys = {
   'tour.mobile.dive.title': 'Plongez',
   'tour.mobile.dive.body': 'Touchez n\'importe quelle story pour ouvrir le sujet complet.',
 
+  'topic.elsewhereLede': 'Ce que d’autres sujets ont dit de {name} ces {days} derniers jours, avec son nom dans le titre.',
+  'topic.elsewhereAll': 'Voir dans le réseau tout ce qui le nomme',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': "Aujourd'hui",
@@ -2134,8 +2138,7 @@ const fr: TranslationKeys = {
   'site.use': 'Utiliser',
   'site.archive': 'Éditions précédentes',
   'site.videos': 'Vidéos',
-  'site.graph': 'Connexions',
-  'site.graphNote': 'Qui est lié à qui, et pourquoi',
+  'site.graph': 'Réseau',
   'site.entities': 'Personnes, groupes et lieux',
   'site.entitiesNote': '{count} fiches avec leurs actualités',
   'site.storylines': 'Fils',
@@ -3025,6 +3028,8 @@ const pt: TranslationKeys = {
   'tour.mobile.dive.title': 'Mergulhe',
   'tour.mobile.dive.body': 'Toque em qualquer história para abrir o tema completo.',
 
+  'topic.elsewhereLede': 'O que outros temas contaram de {name} nos últimos {days} dias, com o nome no título.',
+  'topic.elsewhereAll': 'Ver na rede tudo o que o nomeia',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': 'Hoje',
@@ -3042,8 +3047,7 @@ const pt: TranslationKeys = {
   'site.use': 'Usar',
   'site.archive': 'Edições anteriores',
   'site.videos': 'Vídeos',
-  'site.graph': 'Conexões',
-  'site.graphNote': 'Quem está ligado a quem, e por quê',
+  'site.graph': 'Rede',
   'site.entities': 'Pessoas, grupos e lugares',
   'site.entitiesNote': '{count} fichas com suas notícias',
   'site.storylines': 'Fios',
