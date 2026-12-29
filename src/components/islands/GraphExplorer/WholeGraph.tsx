@@ -57,6 +57,7 @@ function useActivity(base: string, months: string[], attempt: number) {
 
 export default function WholeGraph({ net, state, names, locale, basePath, headingRef, kinds, update, explore, hrefOf, list }: Props) {
   const num = (n: number) => n.toLocaleString(locale === 'es' ? 'es-MX' : 'en-US');
+  const news = (n: number) => (n === 1 ? xs('newsCountOne', locale) : xs('newsCount', locale, { n: num(n) }));
   const hidden = useMemo(() => new Set<Kind>(state.hide), [state.hide]);
   const regions = useMemo(() => regionsOf(net), [net]);
   const text = useCallback((ref: string) => labelIn(net.nodes.get(ref)!, locale), [net, locale]);
@@ -195,7 +196,7 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
               {timed && part?.k !== 'pick' ? (
                 <>
                   <h3 className="gx-h3">{xs('grew', locale)}</h3>
-                  {grew.length ? <ul className="gx-names gx-grew" data-testid="graph-grew">{grew.map((r) => nameButton(net.nodes.get(r)!, xs('newsCount', locale, { n: num(counted?.get(r) ?? 0) })))}</ul> : got && <p className="gx-note">{xs('grewNone', locale)}</p>}
+                  {grew.length ? <ul className="gx-names gx-grew" data-testid="graph-grew">{grew.map((r) => nameButton(net.nodes.get(r)!, news(counted?.get(r) ?? 0)))}</ul> : got && <p className="gx-note">{xs('grewNone', locale)}</p>}
                   {head && <div className="gx-why" data-testid="graph-why"><h3 className="gx-h3">{xs('why', locale)}</h3><EventList events={[head]} {...list} /></div>}
                 </>
               ) : !part ? (
@@ -210,7 +211,7 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
               ) : part.k === 'pick' ? pickedPanel() : (
                 <>
                   <h3 className="gx-h3">{xs('mostTied', locale)}</h3>
-                  <ul className="gx-names">{mostTied(net, inside, 12, hidden).map((n) => nameButton(n, xs('newsCount', locale, { n: num(n.events) })))}</ul>
+                  <ul className="gx-names">{mostTied(net, inside, 12, hidden).map((n) => nameButton(n, news(n.events)))}</ul>
                 </>
               )}
               {part && <p className="gx-actions gx-after"><button type="button" className="wb-pill" onClick={() => toPart({})}>{xs('backToWhole', locale)}</button></p>}
@@ -242,7 +243,7 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
         {picks.length > 1 && part?.k !== 'pick' && <p className="gx-actions gx-after"><button type="button" className="wb-pill" onClick={() => toPart({ view: 'list' })}>{xs('pickOpen', locale, { n: picks.length })}</button></p>}
         {timed && got && numbers?.length === 0 && <p className="gx-note" data-testid="graph-quiet">{xs('quietNow', locale)}</p>}
         {timed && now.length > 0 && <h3 className="gx-h3">{xs('withNow', locale)}</h3>}
-        {timed && <ul className="gx-names">{now.map((l) => net.nodes.get(l.a === n.ref ? l.b : l.a)).filter((x): x is NetNode => !!x).map((x) => nameButton(x, xs('newsCount', locale, { n: num(activity!.ties.find((l) => l.a === x.ref || l.b === x.ref)!.n) })))}</ul>}
+        {timed && <ul className="gx-names">{now.map((l) => net.nodes.get(l.a === n.ref ? l.b : l.a)).filter((x): x is NetNode => !!x).map((x) => nameButton(x, news(activity!.ties.find((l) => l.a === x.ref || l.b === x.ref)!.n)))}</ul>}
         {timed && !playing && !!numbers?.length && (
           <div data-testid="graph-news-now">
             <h3 className="gx-h3">{xs('newsNow', locale)}</h3>
@@ -250,7 +251,7 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
           </div>
         )}
         {!timed && own.length > 0 && <h3 className="gx-h3">{xs('strongestTies', locale)}</h3>}
-        {!timed && <ul className="gx-names">{own.slice(0, 10).map((l) => nameButton(net.nodes.get(l.to)!, xs('newsCount', locale, { n: num(l.n) })))}</ul>}
+        {!timed && <ul className="gx-names">{own.slice(0, 10).map((l) => nameButton(net.nodes.get(l.to)!, news(l.n)))}</ul>}
       </section>
     );
   }
@@ -261,7 +262,7 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
     return (
       <>
         <ul className="gx-names">
-          {picks.map((r) => nameButton(net.nodes.get(r)!, xs('newsCount', locale, { n: num(net.nodes.get(r)!.events) })))}
+          {picks.map((r) => nameButton(net.nodes.get(r)!, news(net.nodes.get(r)!.events)))}
         </ul>
         <p className="gx-actions gx-after"><button type="button" className="wb-pill wb-pill--text" onClick={() => toPart({ pick: [] })}>{xs('pickClear', locale)}</button></p>
         {picks.length > 1 && (
@@ -270,12 +271,12 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
             {pairs.length === 0 ? <p className="gx-note">{xs('pickNoTies', locale)}</p> : (
               <ul className="gx-names">
                 {pairs.map((p) => (
-                  <li key={p.a + p.b}><a href={hrefOf({ node: refOf(p.a), with: refOf(p.b), pick: state.pick })}><span className="gx-nb-name">{text(p.a)} {xs('and', locale)} {text(p.b)}</span><span className="gx-nb-evidence">{xs('newsCount', locale, { n: num(p.n) })}</span></a></li>
+                  <li key={p.a + p.b}><a href={hrefOf({ node: refOf(p.a), with: refOf(p.b), pick: state.pick })}><span className="gx-nb-name">{text(p.a)} {xs('and', locale)} {text(p.b)}</span><span className="gx-nb-evidence">{news(p.n)}</span></a></li>
                 ))}
               </ul>
             )}
             {others.length > 0 && <h3 className="gx-h3">{xs('pickBetween', locale)}</h3>}
-            <ul className="gx-names">{others.map((r) => nameButton(net.nodes.get(r)!, xs('newsCount', locale, { n: num(net.nodes.get(r)!.events) })))}</ul>
+            <ul className="gx-names">{others.map((r) => nameButton(net.nodes.get(r)!, news(net.nodes.get(r)!.events)))}</ul>
           </>
         )}
       </>
