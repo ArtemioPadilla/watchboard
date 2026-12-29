@@ -10,7 +10,7 @@ import { normalizeName, type Gazetteer } from '../../../src/lib/gazetteer.js';
 import type { GazetteerOf, KpiRecord, MapPointRecord, SourceRef, TrackerEvent, TrackerInfo } from './data.js';
 import { countryName } from '../../../src/lib/country-names.js';
 import { dataDate } from './dates.js';
-import { countriesIn, countryAt, countryLabel, featureByName, isWater, nameOf, placesIn, whereItHappened, worldName, type PlaceHit } from './places.js';
+import { countriesIn, countryAt, countryLabel, featureByName, isWater, nameOf, onBorderOf, placesIn, whereItHappened, worldName, type PlaceHit } from './places.js';
 import type { Edition } from './types.js';
 import { spotsOf, type KnownPlaces } from '../../../src/lib/known-places.js';
 import { SAME_STORY_OVERLAP, bestTier, dayDiff, publisherCount, titleOverlap, type BriefCandidate, type DeepCandidate } from './select.js';
@@ -136,6 +136,44 @@ export function homeOf(t: TrackerInfo, world: FeatureCollection): PlaceHit | nul
   return { ...centre, name, lon, lat };
 }
 
+/**
+ * A topic that runs across borders and is not named after its country alone:
+ * NATO's airspace, the Sahel, India-Pakistan. Its country is where its map is
+ * centred, not where each story is.
+ */
+function manyCountries(t: TrackerInfo): boolean {
+  const inName = countriesNamed(`${t.slug.replace(/-/g, ' ')}. ${t.shortName}`);
+  if (!t.country || !PLACED_DOMAINS.has(t.domain ?? '') || (inName.has(t.country) && inName.size === 1)) return false;
+  return !!t.crossBorder || (!!t.bounds && t.bounds.lonMax - t.bounds.lonMin > REGION_DEG);
+}
+
+/**
+ * "Finland summons Russia's ambassador over the missile shot down in its
+ * airspace": in such a topic, the country the title opens with. On 2026-12-26
+ * that story was shown on Poland.
+ */
+function openingCountry(title: string, t: TrackerInfo, world: FeatureCollection): PlaceHit | null {
+  if (!manyCountries(t)) return null;
+  const words = title.split(/\s+/).map((w) => w.replace(/['’]s$|[,:]$/, ''));
+  for (const n of [3, 2, 1]) {
+    const said = words.slice(0, n).join(' ');
+    const f = /^\p{Lu}/u.test(said) && isCountryName(normalizeName(said)) ? featureByName(worldName(said, world) ?? '', world) : null;
+    if (!f) continue;
+    // Plain "Congo" in a topic about the DR Congo is that one.
+    if (nameOf(f) === 'Congo' && t.country === 'CD') return null;
+    const [lon, lat] = geoCentroid(f);
+    return { id: 'p0', name: nameOf(f), lon, lat, kind: 'country', own: false };
+  }
+  return null;
+}
+
+/** Such a topic has no home for a story that names other countries and never its own: better no pin than Poland's. */
+function awayFromHome(e: Pick<TrackerEvent, 'title' | 'detail'>, t: TrackerInfo): boolean {
+  if (!t.crossBorder || t.domain === 'disaster' || !manyCountries(t)) return false;
+  const named = countriesNamed(`${e.title}. ${e.detail}`);
+  return named.size > 0 && !named.has(t.country!);
+}
+
 /** Drug regulators that stand for one country: what they approve, they approve there. */
 const REGULATORS: [RegExp, string][] = [[/\bFDA\b/, 'United States of America'], [/\bMHRA\b/, 'United Kingdom'], [/\bHealth Canada\b/, 'Canada'], [/\bCOFEPRIS\b/, 'Mexico']];
 /** "from Cape Canaveral", "in Vlissingen, Netherlands": one to three capitalised words after a locative. */
@@ -258,9 +296,10 @@ export function storyContext(
   const text = `${e.title}\n${e.detail}`;
   const named = placesIn(text, t.slug, gz, 40);
   const found = whereItHappened(e.title, e.detail, [...named, ...countriesIn(text, world).filter((c) => !named.some((p) => p.name === c.name))], world);
+  const subject = subjectCountry(e.title, t, world);
   const place = progress
     ? placeOfProgress(e, t, found, fromTitle, progress.known, world) ?? { ...centrePlace(t, world), nowhere: true }
-    : (found && believable(found, e, t, world) ? found : undefined) ?? subjectCountry(e.title, t, world) ?? homeOf(t, world) ?? { ...centrePlace(t, world), nowhere: true };
+    : (found && believable(found, e, t, world) ? found : undefined) ?? subject ?? openingCountry(e.title, t, world) ?? (awayFromHome(e, t) ? null : homeOf(t, world)) ?? { ...centrePlace(t, world), nowhere: true };
   const others = [...fromTitle, ...fromDetail].filter((p, i, all) => p.name !== place.name && all.findIndex((q) => q.name === p.name) === i);
   return {
     eventId: e.id,
@@ -275,7 +314,8 @@ export function storyContext(
     publishers: publisherCount(e),
     bestTier: bestTier(e),
     place: { ...place, id: 'p0' },
-    focus: focusOf(place, world),
+    // A border town is in the country the story is about, whatever the simplified shapes say.
+    focus: subject && place.kind === 'point' && !isWater(place.name) && onBorderOf(subject.name, place.lon, place.lat, world) ? subject.name : focusOf(place, world),
     places: others.slice(0, 6).map((p, i) => ({ ...p, id: `p${i + 1}` })),
     kpis: kpis.slice(0, 8),
     elsewhere: elsewhereOf(c, place, events, today, gzOf(t), world),
