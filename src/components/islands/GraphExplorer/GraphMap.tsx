@@ -176,9 +176,9 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
   const sizes = useMemo(() => {
     if (!activity) return null;
     const total = nodes.reduce((sum, n) => sum + (activity.count.get(n.ref) ?? 0), 0);
-    const k = Math.min(w, 900) * (selected ? 0.075 : 0.115) * (w < 500 ? 1.2 : 1);
+    const k = Math.min(w, 900, h * 1.6) * (selected ? 0.075 : 0.115) * (w < 500 ? 1.2 : 1);
     return new Map(nodes.flatMap((n) => { const c = activity.count.get(n.ref); return c ? [[n.ref, 1.2 + k * Math.sqrt(c / Math.max(total, selected ? 60 : 150))] as const] : []; }));
-  }, [activity, nodes, w, selected]);
+  }, [activity, nodes, w, h, selected]);
   // Where each one steps aside to, so that none covers another.
   const stepped = useMemo(() => {
     if (!fit) return null;

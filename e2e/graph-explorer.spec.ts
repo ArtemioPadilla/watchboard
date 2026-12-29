@@ -380,6 +380,20 @@ test.describe('phone', () => {
     expect(await axeViolations(page), 'axe on the phone').toEqual([]);
   });
 
+  test('the detail is pulled up over the drawing, which does not move', async ({ page }) => {
+    await page.goto('./es/graph/?with=e:Q30');
+    await waitForExplorer(page);
+    const side = page.getByTestId('graph-side');
+    const drawn = async () => Math.round((await page.locator('.gx-draw').boundingBox())!.height);
+    const before = await drawn();
+    const low = (await side.boundingBox())!.height;
+    await page.locator('.gx-grip').click();
+    await expect.poll(async () => (await side.boundingBox())!.height).toBeGreaterThan(low * 1.8);
+    expect(await drawn()).toBe(before);
+    await page.locator('.gx-grip').click();
+    await expect.poll(async () => (await side.boundingBox())!.height).toBeCloseTo(low, 0);
+  });
+
   test('Spanish titles go to Spanish pages', async ({ page }) => {
     await page.goto('./es/graph/?node=e:Q22686&with=e:Q3874799');
     await waitForExplorer(page);

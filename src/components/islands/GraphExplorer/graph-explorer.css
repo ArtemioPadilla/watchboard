@@ -198,12 +198,16 @@ g:has(> .gx-edge-press:hover) > .gx-edge { stroke: var(--text-primary); stroke-o
   .gx-crumbs:has(nav) :is(h1, .gx-brand) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .gx-top .gx-search { flex: 1 1 110px; }
   .gx-crumbs:has(nav) ~ .gx-search { flex: 0 1 108px; }
-  .gx-side { height: min(31dvh, 236px); padding: 0 16px 20px; border-left: 0; border-top: 1px solid var(--border); transition: height 0.25s; }
-  .gx-side[data-up='true'] { height: 60dvh; }
+  .gx-side { --gx-low: min(31dvh, 236px); z-index: 2; height: var(--gx-low); padding: 0 16px 20px; border-left: 0; border-top: 1px solid var(--border); background: var(--bg-primary); transition: height 0.25s, margin-top 0.25s; }
+  /* Pulled up over the drawing, which keeps its size behind it. */
+  .gx-side[data-up='true'] { height: 60dvh; margin-top: calc(var(--gx-low) - 60dvh); }
   .gx-grip { position: sticky; top: 0; z-index: 1; display: block; width: 100%; height: 26px; margin: 0; padding: 0; border: 0; background: var(--bg-primary); touch-action: none; cursor: grab; }
   .gx-grip::before { content: ''; display: block; width: 44px; height: 4px; margin: auto; border-radius: 2px; background: var(--text-muted); }
   .gx-foot { padding: 6px 10px; }
   .gx-time { flex-wrap: wrap; gap: 6px 8px; }
+  .gx-time > .wb-pill { min-width: 0; }
+  .gx-time .wb-pill { padding-inline: 10px; }
+  .gx-time .gx-pick { flex-wrap: nowrap; gap: 5px; }
   .gx-foot .gx-strip { flex-basis: 100%; height: 40px; order: -1; }
   .gx-foot .gx-strip svg { height: 26px; }
   .gx-foot .gx-strip::before { height: 26px; }
@@ -214,7 +218,7 @@ g:has(> .gx-edge-press:hover) > .gx-edge { stroke: var(--text-primary); stroke-o
 /* A phone on its side: the panel goes back beside the drawing. */
 @media (max-width: 860px) and (orientation: landscape) and (max-height: 500px) {
   .gx-stage { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 300px; }
-  .gx-side, .gx-side[data-up='true'] { height: auto; border-left: 1px solid var(--border); border-top: 0; }
+  .gx-side, .gx-side[data-up='true'] { height: auto; margin-top: 0; border-left: 1px solid var(--border); border-top: 0; }
   .gx-grip { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .gx-side { transition: none; } }
