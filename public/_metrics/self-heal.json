@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T03:58:13.389Z",
+  "updatedAt": "2026-12-29T04:55:42.678Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -44,10 +44,6 @@
     }
   ],
   "problems": {
-    "out:heavy-queue": {
-      "since": "2026-12-28T21:49:17.454Z",
-      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 8.9 h ago)"
-    },
     "wf:video-formats.yml": {
       "since": "2026-12-29T02:57:29.262Z",
       "detail": "video formats (video-formats.yml) failing: 1 failed run in a row at \"Fail the job if something did not go out\": The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected."
@@ -101,6 +97,12 @@
       "since": "2026-12-25T15:29:59.292Z",
       "at": "2026-12-28T14:49:19.133Z",
       "detail": "nightly update (update-data.yml) failing: 3 failed runs in a row at \"Quota reading\": Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cut off by the plan limit"
+    },
+    {
+      "key": "out:heavy-queue",
+      "since": "2026-12-28T21:49:17.454Z",
+      "at": "2026-12-29T04:55:42.678Z",
+      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 8.9 h ago)"
     }
   ],
   "failures": {
