@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-29T07:28:05Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "colombia"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elpais.com/america-colombia/2026-12-29/el-presidente-abelardo-de-la-espriella-pide-investigar-el-uso-de-drones-cubanos-en-colombia.html",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
