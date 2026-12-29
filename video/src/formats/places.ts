@@ -110,6 +110,13 @@ export function countryAt(lon: number, lat: number, ...layers: (FeatureCollectio
 /** How far off a simplified coast a point may lie, in degrees. */
 const COAST_DEG = 1;
 
+/** A town on a border river falls on the wrong bank of these coarse shapes: Alberdi, Paraguay, was in Argentina. */
+const BORDER_DEG = 0.6;
+export function onBorderOf(country: string, lon: number, lat: number, world: FeatureCollection): boolean {
+  const f = featureByName(country, world);
+  return !!f && edgeDistance(f, lon, lat) <= BORDER_DEG;
+}
+
 /** Degrees from a point to the nearest border of a shape, on a local flat map. */
 function edgeDistance(f: Feature, lon: number, lat: number): number {
   const g = f.geometry;
@@ -180,6 +187,16 @@ const SIDE = '(?:north|south|east|west|northern|southern|eastern|western|central
 const LOCATIVE = `(?:(?:in|into|inside|across|near)(?: (?:the|${SIDE}))*|${SIDE})`;
 
 /**
+ * "about 150 km south of Asunción" says how far it was from there: the
+ * evacuation of Alberdi was pinned on Asunción on 2026-12-27. Closer than
+ * FAR_KM the named town is still the best pin there is.
+ */
+const FAR_KM = 75;
+const DISTANCE = /\b(\d[\d,]*)\s?(km|kilomet(?:er|re)s|miles)\s(?:\p{L}+\s)?(?:of|from)\s\p{Lu}[\p{L}'’-]*(?:\s\p{Lu}[\p{L}'’-]*)*/gu;
+const withoutFarTowns = (text: string) =>
+  text.replace(DISTANCE, (all, n: string, unit: string) => (Number(n.replace(/,/g, '')) * (unit === 'miles' ? 1.6 : 1) >= FAR_KM ? '' : all));
+
+/**
  * Where an event happened, by whole words only ("Israeli shells" does not name
  * Israel): a place named in the title, then in the opening of the detail, then
  * one of the tracker's own places further down; the first named wins. A
@@ -190,7 +207,7 @@ const LOCATIVE = `(?:(?:in|into|inside|across|near)(?: (?:the|${SIDE}))*|${SIDE}
 export function whereItHappened(title: string, detail: string, places: PlaceHit[], world: FeatureCollection): PlaceHit | undefined {
   const isCountry = (p: PlaceHit) => p.kind === 'country' || worldName(p.name, world) !== null;
   const firstIn = (text: string, pool: PlaceHit[]): PlaceHit | undefined => {
-    const hay = ` ${normalizeName(withoutOutlets(text))} `;
+    const hay = ` ${normalizeName(withoutFarTowns(withoutOutlets(text)))} `;
     return pool
       .map((p) => {
         const name = normalizeName(p.name);
