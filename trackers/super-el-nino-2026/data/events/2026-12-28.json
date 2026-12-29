@@ -11,7 +11,8 @@
         "name": "ABC Color",
         "tier": 3,
         "url": "https://www.abc.com.py/nacionales/2026/12/28/inundaciones-la-mayoria-de-los-vecinos-de-alberdi-aun-se-resiste-a-evacuar/",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-28T15:56:51Z"
       },
       {
         "name": "ABC Color",
@@ -26,5 +27,38 @@
     "eventConfidence": "unverified",
     "confidenceReason": "A single outlet (ABC Color, tier 3) reports the river reading, the mayor's account and the national figures.",
     "lastUpdated": "2026-12-28T14:20:42Z"
+  },
+  {
+    "id": "california-san-francisco-coast-flood-alerts-dec-28-2026",
+    "year": "Dec 28, 2026",
+    "title": "Flood alerts cover San Francisco and much of California's coast ahead of heavy storm",
+    "type": "disaster.hazard",
+    "detail": "Heavy rain and snow are forecast to hit the US West Coast on Tuesday, Dec 29, Bloomberg reported. The alerts extend across large swaths of a California shoreline already battered by pounding waves and surging tides tied to El Niño.",
+    "whyItMatters": "The storm is due on a coast already battered by El Niño waves, days after California widened its storm emergency to San Diego and Imperial counties.",
+    "sources": [
+      {
+        "name": "Bloomberg",
+        "tier": 2,
+        "url": "https://www.bloomberg.com/news/articles/2026-12-28/san-francisco-california-coast-brace-for-floods-as-heavy-storm-arrives",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-28/san-francisco-california-coast-brace-for-floods-as-heavy-storm-arrives",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:uewxgchsjy4kmtu7dcxa77us/bafkreiafg5zadnrvkrga7hirwd4ndcdbab3rtbr7agerbvx6omarckb6uq",
+        "caption": "California coast ahead of the storm",
+        "source": "Bloomberg",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 138040
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Bloomberg's own post and its link summary state the alerts, the Tuesday storm and the earlier waves and tides.",
+    "lastUpdated": "2026-12-29T00:54:59Z"
   }
 ]
