@@ -1,11 +1,8 @@
-/* Graph explorer (/graph/, /es/graph/). Tokens from src/styles/global.css; nothing animates but the way from one part of the whole graph to another; the kinds' colours are the map's four accents. */
+/* Graph explorer (/graph/, /es/graph/). Tokens from src/styles/global.css; nothing animates but the names on their way from one drawing to another; the kinds' colours are the map's four accents. */
 
-.gx { display: flex; flex-direction: column; gap: 16px; font-family: var(--font-text); color: var(--text-primary); }
+.gx { height: 100%; font-family: var(--font-text); color: var(--text-primary); }
 .gx a { color: inherit; text-underline-offset: 3px; }
 .gx :is(button, a, select):focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
-.gx-head h1 { margin: 2px 0 6px; font-family: var(--font-title); font-size: clamp(2.1rem, 7vw, 2.8rem); font-weight: 700; line-height: 1.08; overflow-wrap: anywhere; }
-.gx-head .gx-h1-two { font-size: clamp(1.6rem, 5vw, 2.2rem); }
-.gx-head h1:focus { outline: none; }
 .gx-intro, .gx-desc, .gx-counts { margin: 0 0 6px; max-width: 60ch; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
 .gx-desc { color: var(--text-primary); }
 .gx-kind { margin: 0; font-size: var(--size-control); color: var(--text-secondary); }
@@ -19,7 +16,7 @@
 .gx-error { padding: 12px 14px; border: 1px solid var(--accent-red); border-radius: var(--radius-panel); }
 
 /* Search */
-.gx-search { position: relative; max-width: 640px; }
+.gx-search { position: relative; }
 .gx-search-label { display: block; margin-bottom: 4px; font-size: var(--size-control); color: var(--text-secondary); }
 .gx-search-input {
   width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 14px; font: inherit; font-size: 1rem;
@@ -38,14 +35,9 @@
 .gx-starters a { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-panel); text-decoration: none; }
 .gx-starters a:hover { border-color: var(--text-secondary); }
 
-/* One node: the drawing beside what it rests on, or over it on a phone */
-.gx-one { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.gx-body { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.gx-main, .gx-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
-.gx-hint { margin: -6px 0 0; font-size: var(--size-control); }
+.gx-hint { position: absolute; left: 16px; bottom: 14px; margin: 0; font-size: var(--size-control); color: var(--text-secondary); pointer-events: none; }
 .gx-h2-next { margin-top: 26px; }
 
-.gx-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
 .gx-pick { display: flex; flex-wrap: wrap; gap: 6px; }
 .gx-pick .wb-pill { gap: 7px; }
 /* A kind that is shown is not a choice among several: its dot says it is on. */
@@ -59,8 +51,8 @@
 .gx-place { --gx-kind: var(--accent-green); }
 .gx-t { --gx-kind: var(--accent-blue); }
 .gx-dot { display: block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--gx-kind, var(--text-secondary)); }
-.gx-net { position: relative; }
-.gx-canvas { position: relative; height: clamp(420px, 72vh, 700px); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--bg-secondary); touch-action: pan-x pan-y; user-select: none; }
+.gx-net { position: relative; height: 100%; }
+.gx-canvas { position: relative; height: 100%; overflow: hidden; background: var(--bg-secondary); touch-action: none; user-select: none; }
 .gx-net.gx-canvas { display: grid; place-content: center; }
 .gx-canvas[data-zoomed='true'] { cursor: grab; }
 .gx-canvas svg { position: absolute; inset: 0; }
@@ -84,12 +76,9 @@
 .gx-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: row-reverse; gap: 6px; }
 
 /* The whole graph */
-.gx-map { height: clamp(460px, 76vh, 820px); touch-action: pan-y; }
-.gx-canvas[data-zoomed='true'] { touch-action: none; }
-.gx-map[data-over='true'] { cursor: pointer; }
+.gx-map:is([data-over='true'], [data-line='true']) { cursor: pointer; }
 .gx-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--font-text); }
 /* Which days */
-.gx-when { position: absolute; left: 14px; top: 8px; margin: 0; font: 700 clamp(1.35rem, 3vw, 1.9rem)/1.2 var(--font-title); color: var(--text-primary); pointer-events: none; }
 .gx-time { display: flex; align-items: center; gap: 14px; }
 .gx-time .gx-pick { flex: none; margin-left: auto; }
 .gx-time > .wb-pill { flex: none; min-width: 104px; justify-content: center; }
@@ -99,24 +88,15 @@
 .gx-strip input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .gx-strip:focus-within { outline: 2px solid var(--accent-blue); outline-offset: 3px; border-radius: var(--radius-mark); }
 .gx-months > span { position: absolute; top: 47px; font-size: var(--size-note); line-height: 1.2; color: var(--text-secondary); }
-.gx-grew { min-height: 246px; }
 .gx-why .gx-events { margin: 0; }
 .gx-region { position: absolute; padding: 0 8px; overflow: hidden; border: 1px solid transparent; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--bg-secondary) 82%, transparent); font: 700 1.0625rem/1.1 var(--font-title); color: var(--text-primary); text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 .gx-region:hover { border-color: var(--text-secondary); }
-.gx-head-whole { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
-.gx-head-whole > div:first-child { flex: 1 1 26rem; }
-.gx-head-whole .gx-search { flex: 1 1 18rem; max-width: 420px; }
-.gx-select { min-height: 32px; max-width: 12rem; padding: 0 8px; border: 1px solid var(--border-light); border-radius: var(--radius-pill); background: var(--bg-primary); font: 500 var(--size-control)/1.2 var(--font-text); color: var(--text-primary); }
-.gx-select[data-on='true'] { border-color: var(--selected-bg); background: var(--selected-bg); color: var(--selected-text); }
-.gx-select option { background: var(--bg-card); color: var(--text-primary); }
 .gx-names { margin: 0; padding: 0; list-style: none; }
 .gx-names li + li { border-top: 1px solid var(--border); }
 .gx-names :is(button, a) { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 40px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 1rem; line-height: 1.35; text-align: left; text-decoration: none; color: var(--text-primary); cursor: pointer; }
 .gx-names .gx-nb-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .gx-names .gx-nb-evidence { flex: none; }
 .gx-names :is(button, a):hover .gx-nb-name { text-decoration: underline; text-underline-offset: 3px; }
-/* Said again over the drawing where what is beside it falls below it. */
-.gx-tip { display: none; }
 .gx-after { margin-top: 12px; }
 
 /* What ties two names */
@@ -174,18 +154,68 @@ a.gx-event-title:hover { text-decoration: underline; }
 .gx-arc-choice { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: var(--size-control); text-align: left; color: var(--text-primary); background: none; border: 1px solid var(--border); border-radius: var(--radius-panel); cursor: pointer; }
 .gx-arc-choice[aria-current='true'] { border-color: var(--text-primary); }
 
-/* The drawing takes the room there is; the words stay in line with the menu. */
-@media (min-width: 1140px) {
-  .gx-body { --gx-wide: min(1520px, 100vw - 64px); width: var(--gx-wide); margin-left: calc((100% - var(--gx-wide)) / 2); grid-template-columns: minmax(0, 1fr) 350px; }
-}
+/* One screen */
+.gx-fill { height: 100%; }
+.gx-stage { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 372px; height: 100%; }
+.gx-top { grid-column: 1 / -1; position: relative; z-index: 3; display: flex; align-items: center; gap: 8px 14px; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+.gx-crumbs { display: flex; flex: 1 1 auto; align-items: baseline; gap: 14px; min-width: 0; }
+.gx-crumbs h1, .gx-brand button { margin: 0; padding: 0; border: 0; background: none; font: 700 1.625rem/1.2 var(--font-title); color: var(--text-primary); white-space: nowrap; cursor: pointer; }
+.gx-crumbs h1 { cursor: auto; }
+.gx-crumbs nav { display: flex; align-items: baseline; gap: 7px; min-width: 0; overflow: auto hidden; scrollbar-width: none; white-space: nowrap; font-size: 1rem; }
+.gx-crumbs nav button { flex: none; min-height: 32px; padding: 0 2px; border: 0; background: none; font: inherit; color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.gx-top .gx-search { flex: 0 1 300px; min-width: 0; }
+.gx-top .gx-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gx-top .gx-search-input { min-height: 40px; padding: 6px 14px; border-radius: var(--radius-pill); }
+.gx-top .gx-search-list { left: auto; right: 0; top: calc(100% + 6px); width: max(100%, min(340px, 88vw)); }
+.gx-top .gx-search-status { position: absolute; right: 0; top: 100%; min-height: 0; margin: 6px 0 0; padding: 0 10px; background: var(--panel-solid); }
+.gx-filter { position: relative; flex: none; }
+.gx-filter > .wb-pill { min-height: 40px; }
+.gx-filter-panel { position: absolute; right: 0; top: calc(100% + 8px); display: grid; gap: 14px; width: min(400px, calc(100vw - 24px)); max-height: 66vh; padding: 14px; overflow-y: auto; background: var(--panel-solid); }
+.gx-filter-panel[hidden] { display: none; }
+.gx-draw { position: relative; min-width: 0; overflow: hidden; background: var(--bg-secondary); }
+.gx-tell { position: absolute; left: 16px; top: 12px; max-width: min(460px, 76%); pointer-events: none; }
+.gx-tell p { margin: 0; font-size: var(--size-control); color: var(--text-secondary); }
+.gx-tell .gx-told { margin: 0 0 2px; font: 700 clamp(1.4rem, 2.6vw, 2rem)/1.1 var(--font-title); color: var(--text-primary); text-wrap: balance; overflow-wrap: anywhere; }
+.gx-tell .gx-told:focus { outline: none; }
+.gx-scroll { height: 100%; padding: 16px; overflow: auto; }
+.gx-side { min-width: 0; padding: 14px 18px 28px; overflow-y: auto; border-left: 1px solid var(--border); overscroll-behavior: contain; }
+.gx-side .gx-h2 a { text-decoration: none; }
+.gx-side .gx-h2 a:hover { text-decoration: underline; }
+.gx-grip { display: none; }
+.gx-foot { grid-column: 1 / -1; padding: 8px 16px; border-top: 1px solid var(--border); }
+.gx-foot .gx-strip { height: 60px; }
+.gx-edge-press { stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer; }
+g:has(> .gx-edge-press:hover) > .gx-edge { stroke: var(--text-primary); stroke-opacity: 1; }
+.gx-canvas[data-walking='false'] .gx-node { transition: transform 0.45s ease-out, opacity 0.3s; }
+.gx-canvas[data-zoomed='true'] .gx-node { transition: none; }
+.gx-edges { transition: opacity 0.45s; }
+.gx-canvas[data-walking='true'] .gx-edges { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .gx-canvas .gx-node, .gx-edges { transition: none; } }
 @media (max-width: 860px) {
-  .gx-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .gx-canvas { height: min(66vh, 520px); min-height: 380px; }
-  .gx-select { flex: 1 1 6.5rem; min-width: 0; font-size: 1rem; }
-  .gx-time { flex-wrap: wrap; }
-  .gx-time .gx-pick { flex: 0 1 auto; margin-left: 0; }
-  .gx-strip { order: -1; flex: 1 1 100%; }
-  .gx-grew { min-height: 0; }
-  .gx-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -6px 0 0; }
-  .gx-tip strong { flex: 1 1 100%; font-size: 1rem; }
+  .gx-stage { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); }
+  .gx-top { gap: 8px; padding: 6px 10px; }
+  .gx-crumbs h1 { font-size: 1.375rem; }
+  .gx-crumbs:has(nav) :is(h1, .gx-brand) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gx-top .gx-search { flex: 1 1 110px; }
+  .gx-crumbs:has(nav) ~ .gx-search { flex: 0 1 108px; }
+  .gx-side { height: min(31dvh, 236px); padding: 0 16px 20px; border-left: 0; border-top: 1px solid var(--border); transition: height 0.25s; }
+  .gx-side[data-up='true'] { height: 60dvh; }
+  .gx-grip { position: sticky; top: 0; z-index: 1; display: block; width: 100%; height: 26px; margin: 0; padding: 0; border: 0; background: var(--bg-primary); touch-action: none; cursor: grab; }
+  .gx-grip::before { content: ''; display: block; width: 44px; height: 4px; margin: auto; border-radius: 2px; background: var(--text-muted); }
+  .gx-foot { padding: 6px 10px; }
+  .gx-time { flex-wrap: wrap; gap: 6px 8px; }
+  .gx-foot .gx-strip { flex-basis: 100%; height: 40px; order: -1; }
+  .gx-foot .gx-strip svg { height: 26px; }
+  .gx-foot .gx-strip::before { height: 26px; }
+  .gx-foot .gx-months > span { top: 27px; }
+  .gx-hint, .gx-zoom { display: none; }
+  .gx-tell { left: 12px; top: 8px; }
 }
+/* A phone on its side: the panel goes back beside the drawing. */
+@media (max-width: 860px) and (orientation: landscape) and (max-height: 500px) {
+  .gx-stage { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 300px; }
+  .gx-side, .gx-side[data-up='true'] { height: auto; border-left: 1px solid var(--border); border-top: 0; }
+  .gx-grip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .gx-side { transition: none; } }
+.gx a.wb-pill--main { color: var(--selected-text); }

@@ -71,8 +71,8 @@ export interface Activity {
 /** A list with more names than this ties everybody to everybody and says nothing. */
 const MAX_TIED = 12;
 
-/** What the news of the window say: of all names, or only the news that name `only`. */
-export function windowActivity(days: ActivityDays, end: string, length: number, only?: string): Activity {
+/** What the news of the window say: of all names, or only the news that name `only`; its ties are then its own, or `across` them too. */
+export function windowActivity(days: ActivityDays, end: string, length: number, only?: string, across = false): Activity {
   const count = new Map<string, number>();
   const pairs = new Map<string, number>();
   let total = 0;
@@ -84,7 +84,7 @@ export function windowActivity(days: ActivityDays, end: string, length: number, 
         total++;
         if (names.length > MAX_TIED && !only) return;
         for (const b of names.slice(x + 1)) {
-          if (only && a !== only && b !== only) continue;
+          if (only && !across && a !== only && b !== only) continue;
           const key = a < b ? `${a}|${b}` : `${b}|${a}`;
           pairs.set(key, (pairs.get(key) ?? 0) + 1);
         }

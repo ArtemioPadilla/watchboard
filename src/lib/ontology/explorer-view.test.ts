@@ -91,7 +91,7 @@ describe('URL state (ADR-0001)', () => {
   });
 
   it('keeps other query keys and writes the node readably', () => {
-    const url = explorerUrl({ ...DEFAULT_STATE, node: { k: 'e', id: 'Q30' }, period: '30d' }, { pathname: '/graph/', search: '?utm_source=x&node=t:old', hash: '#top' });
+    const url = explorerUrl({ ...DEFAULT_STATE, node: { k: 'e', id: 'Q30' }, span: 'all', period: '30d' }, { pathname: '/graph/', search: '?utm_source=x&node=t:old', hash: '#top' });
     expect(url).toBe('/graph/?utm_source=x&node=e:Q30&period=30d#top');
     expect(decodeExplorerState(url.slice(url.indexOf('?'), url.indexOf('#')))).toMatchObject({ node: { k: 'e', id: 'Q30' }, period: '30d' });
   });
@@ -234,5 +234,24 @@ describe('a topic about one name', () => {
     expect(nodePage({ k: 'e', id: 'Q96', page: true, topic: 'mexico' }, 'es')).toEqual({ href: '/es/mexico/', topic: true });
     expect(nodePage({ k: 'e', id: 'Q22686', page: true }, 'es')).toEqual({ href: '/es/entity/Q22686/', topic: false });
     expect(nodePage({ k: 'e', id: 'Q1' }, 'es')).toBeUndefined();
+  });
+});
+
+describe('one screen (the network, 29 Dec 2026)', () => {
+  const of = (q: string) => decodeExplorerState(new URLSearchParams(q));
+  it('opens on the last week, and a link to a name on all there is of it, as before', () => {
+    expect(of('').span).toBe('7d');
+    expect(of('node=e:Q30').span).toBe('all');
+    expect(of('node=e:Q30&span=7d').span).toBe('7d');
+    expect(encodeExplorerState({ ...of('node=e:Q30'), span: '7d' }).get('span')).toBe('7d');
+    expect(encodeExplorerState(of('node=e:Q30')).has('span')).toBe(false);
+    expect(encodeExplorerState({ ...of(''), span: 'all' }).get('span')).toBe('all');
+  });
+  it('a tie between two names is a place to go, and needs both', () => {
+    const tie = of('with=e:Q30&and=e:Q96');
+    expect(tie.and).toEqual({ k: 'e', id: 'Q96' });
+    expect(encodeExplorerState(tie).get('and')).toBe('e:Q96');
+    expect(isNavigation(of('with=e:Q30'), tie)).toBe(true);
+    expect(of('and=e:Q96').and).toBeUndefined();
   });
 });

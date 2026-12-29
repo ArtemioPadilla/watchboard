@@ -51,7 +51,7 @@ export default function GraphTime({ span, day, last, daily, kind, playing, local
         <>
           <button type="button" className="wb-pill wb-pill--main" data-testid="graph-play" aria-pressed={playing} onClick={onPlay}>{xs(playing ? 'pause' : 'play', locale)}</button>
           <div ref={box} className={`gx-strip ${kind ? KIND_CLASS[kind] : ''}`} style={{ '--gx-from': `${Math.max(0, at - long + 1) * step}px`, '--gx-long': `${Math.min(long, at + 1) * step}px` } as CSSProperties}>
-            <svg width={wide} height={HIGH} aria-hidden="true">
+            <svg viewBox={`0 0 ${Math.max(1, wide)} ${HIGH}`} preserveAspectRatio="none" aria-hidden="true">
               {daily.slice(0, days).map((n, i) => (n ? <rect key={i} x={i * step} width={Math.max(1, step - 0.5)} y={HIGH - (Math.sqrt(n) / most) * (HIGH - 3)} height={(Math.sqrt(n) / most) * (HIGH - 3)} /> : null))}
             </svg>
             <input type="range" min={long - 1} max={days - 1} value={at} aria-label={xs('timeLabel', locale)} aria-valuetext={formatDay(day, locale)} onChange={(e) => onDay(addDays(ACTIVITY_START, Number(e.target.value)))} />

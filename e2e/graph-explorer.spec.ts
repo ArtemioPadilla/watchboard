@@ -24,6 +24,12 @@ async function axeViolations(page: Page): Promise<string[]> {
   return res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);
 }
 
+/** The kinds, the parts and the filters are behind one button. */
+async function openFilters(page: Page): Promise<void> {
+  const button = page.getByTestId('graph-filter');
+  if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+}
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(TOUR_DONE);
 });
@@ -63,7 +69,7 @@ test('search → focus → navigate → back, with the state in the URL', async 
   await expect(pair.locator('a.gx-event-title').first()).toHaveAttribute('href', /\/events\//);
   await expect(pair.locator('.gx-event')).toHaveCount(10);
   await pair.getByTestId('graph-more-events').click();
-  await expect(pair.locator('.gx-event')).toHaveCount(30);
+  await expect.poll(() => pair.locator('.gx-event').count()).toBeGreaterThan(10);
   expect(await axeViolations(page), 'axe on an open connection').toEqual([]);
   await page.goBack();
   await expect(pair).toHaveCount(0);
@@ -76,7 +82,8 @@ test('search → focus → navigate → back, with the state in the URL', async 
   await expect(pair).toHaveCount(0);
 
   // A filter replaces the history entry instead of adding one, and looks at every event.
-  await page.getByTestId('graph-filter').click();
+  await page.locator('[data-span="all"]').last().click();
+  await openFilters(page);
   await page.locator('select[data-filter="period"]').selectOption('1y');
   await expect(page).toHaveURL(/period=1y/);
   await expect(page.getByTestId('graph-filter-count')).toContainText(/[\d,]+ of [\d,]+ news items/);
@@ -91,6 +98,7 @@ test('past the first step: the way to a name, its own connections added, and the
   await waitForExplorer(page);
   const canvas = page.getByTestId('graph-canvas');
   await expect(canvas.locator('button[data-steps="2"]').first()).toBeVisible();
+  await openFilters(page);
   await page.locator('[data-depth="3"]').click();
   await expect(page).toHaveURL(/depth=3/);
   await expect(canvas.locator('button[data-steps="3"]').first()).toBeVisible();
@@ -110,6 +118,7 @@ test('past the first step: the way to a name, its own connections added, and the
   await expect(ties.getByTestId('graph-with-count')).toBeVisible();
 
   // A kind left out is gone from the drawing.
+  await openFilters(page);
   await page.locator('[data-kind="place"]').click();
   await expect(page).toHaveURL(/hide=place/);
   await expect(canvas.locator('.gx-place')).toHaveCount(0);
@@ -123,10 +132,11 @@ test('past the first step: the way to a name, its own connections added, and the
   expect(await canvas.locator('button').count()).toBeGreaterThan(before);
 
   // How two names are connected.
+  await page.locator('.gx-crumbs').getByRole('button', { name: 'Claudia Sheinbaum' }).click();
   await page.getByTestId('graph-connect').click();
-  await page.getByTestId('graph-search').fill('netanyahu');
+  await page.getByTestId('graph-connect-to').fill('netanyahu');
   await expect(page.locator('[role="option"][data-node="e:Q43723"]')).toBeVisible();
-  await page.getByTestId('graph-search').press('Enter');
+  await page.getByTestId('graph-connect-to').press('Enter');
   await expect(page).toHaveURL(/to=e:Q43723/);
   await expect(page.locator('#gx-node-heading')).toHaveText('De Claudia Sheinbaum a Benjamín Netanyahu');
   await page.getByTestId('graph-routes').locator('button').first().click();
@@ -161,10 +171,17 @@ test('the whole graph: a region, a name in it, a selection, and back', async ({ 
   await side.locator('.gx-names button').first().click();
   await expect(page.getByTestId('graph-chosen')).toHaveAttribute('data-node', first!);
   await page.getByTestId('graph-pick').click();
-  await side.locator('.gx-names button').first().click();
+  // From one to the news that tie it to another, and to that one by the trail.
+  await page.getByTestId('graph-with-whom').locator('button').first().click();
+  await expect(page).toHaveURL(/and=[et]:/);
+  await expect(page.getByTestId('graph-with').locator('.gx-event').first()).toBeVisible();
+  await page.goBack();
+  await expect(page.getByTestId('graph-chosen')).toHaveAttribute('data-node', first!);
+  await page.locator('.gx-crumbs nav button').nth(1).click();
+  await side.locator('.gx-names button').nth(1).click();
   await expect(page.getByTestId('graph-chosen')).not.toHaveAttribute('data-node', first!);
   await page.getByTestId('graph-pick').click();
-  await page.locator('[data-part="pick"]').click();
+  await page.getByTestId('graph-pick-open').click();
   await expect(whole).toHaveAttribute('data-scope', 'pick');
   await expect(side.locator('a[href*="with="]')).toHaveCount(1);
 
@@ -177,9 +194,11 @@ test('the whole graph: a region, a name in it, a selection, and back', async ({ 
 
   // A subject, and a kind left out.
   await page.locator('[data-part="all"]').click();
+  await openFilters(page);
   await page.locator('select[data-part="subject"]').selectOption({ index: 1 });
   await expect(whole).toHaveAttribute('data-scope', 'subject');
   const subject = await names();
+  await openFilters(page);
   await page.locator('[data-kind="place"]').click();
   await expect.poll(names).toBeLessThan(subject);
 });
@@ -240,10 +259,51 @@ test('a name is pressed on the canvas, and its own network leads back to the who
   await expect(chosen).toHaveAttribute('data-node', ref);
 });
 
+test('a line is pressed: the news that tie its two ends; twice on a name: its own network', async ({ page }) => {
+  await page.goto('./es/graph/?with=e:Q22686&span=30d');
+  await waitForExplorer(page);
+  const map = page.getByTestId('graph-map');
+  const box = (await map.boundingBox())!;
+  const find = async (what: 'data-line' | 'data-over'): Promise<[number, number]> => {
+    for (let y = 0.2; y < 0.95; y += 0.04) for (let x = 0.05; x < 0.95; x += 0.02) {
+      const at: [number, number] = [box.x + box.width * x, box.y + box.height * y];
+      await page.mouse.move(...at);
+      if ((await map.getAttribute(what)) === 'true') return at;
+    }
+    throw new Error(`nothing with ${what}`);
+  };
+  await page.mouse.click(...await find('data-line'));
+  await expect(page).toHaveURL(/and=[et]:/);
+  await expect(page.getByTestId('graph-with').locator('.gx-event').first()).toBeVisible();
+  expect(await axeViolations(page), 'axe on a tie').toEqual([]);
+  await page.mouse.dblclick(...await find('data-over'));
+  await expect(page.getByTestId('graph-node')).toBeVisible();
+  await expect(page).toHaveURL(/node=[et]:.*span=30d/);
+  await expect(page.getByTestId('graph-canvas').locator('.gx-node').first()).toBeVisible();
+});
+
+test('one screen: the page does not scroll, and the days and the drawing stay on it', async ({ page }) => {
+  for (const [w, h] of [[1280, 720], [390, 844], [360, 640]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const q of ['', '?with=e:Q30', '?node=e:Q30&span=7d']) {
+      await page.goto(`./es/graph/${q}`);
+      await waitForExplorer(page);
+      const at = await page.evaluate(() => {
+        const bottom = (s: string) => document.querySelector(s)!.getBoundingClientRect().bottom;
+        return { page: document.documentElement.scrollHeight - innerHeight, foot: bottom('.gx-foot') - innerHeight, draw: document.querySelector('.gx-draw')!.getBoundingClientRect().height / innerHeight };
+      });
+      expect(at.page, `${w}×${h} ${q}: scrolls`).toBeLessThanOrEqual(1);
+      expect(at.foot, `${w}×${h} ${q}: the days`).toBeLessThanOrEqual(1);
+      expect(at.draw, `${w}×${h} ${q}: the drawing`).toBeGreaterThan(0.33);
+    }
+  }
+});
+
 test('the drawing zooms with its buttons and names stay legible', async ({ page }) => {
   await page.goto('./graph/?node=e:Q22686&depth=3');
   await waitForExplorer(page);
   const canvas = page.getByTestId('graph-canvas');
+  await expect(canvas).toHaveAttribute('data-walking', 'false');
   const named = canvas.locator('.gx-node:not([hidden]) .gx-node-name');
   await expect(named.first()).toBeVisible();
   const size = () => named.first().evaluate((e) => [getComputedStyle(e).fontSize, e.getBoundingClientRect().height]);
@@ -254,11 +314,12 @@ test('the drawing zooms with its buttons and names stay legible', async ({ page 
   await page.getByRole('button', { name: 'See it all' }).click();
   await expect(canvas).toHaveAttribute('data-zoomed', 'false');
   // The names that are drawn do not cover each other.
-  const over = await named.evaluateAll((els) => {
+  const over = () => named.evaluateAll((els) => {
     const r = els.map((e) => e.getBoundingClientRect());
     return r.flatMap((a, i) => r.slice(i + 1).filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)).length;
   });
-  expect(over).toBe(0);
+  // Once they have walked back to their places.
+  await expect.poll(over).toBe(0);
 });
 
 test('a shared link opens the node, every connection and the story arcs', async ({ page }) => {
@@ -269,6 +330,7 @@ test('a shared link opens the node, every connection and the story arcs', async 
   await expect(page.getByTestId('graph-canvas')).toBeVisible();
   await expect(page.getByTestId('graph-neighbours').locator('.gx-nb-evidence').first()).toBeVisible();
 
+  await openFilters(page);
   await page.locator('[data-view="arcs"]').click();
   await expect(page).toHaveURL(/view=arcs/);
   await expect(page.getByTestId('graph-arcs')).toBeVisible();

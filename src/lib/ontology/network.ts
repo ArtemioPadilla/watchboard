@@ -177,6 +177,61 @@ function linksAmong(net: Network, got: ReadonlyMap<string, DrawnNode>, own: Read
   return [...tree, ...across.sort((x, y) => y.s - x.s || x.a.localeCompare(y.a)).slice(0, Math.round(got.size * 1.2))];
 }
 
+/** How many names stand in each ring round a centre over a few days: the ones told with it the most, nearer. */
+const WINDOW_RINGS = [12, 20];
+/** Behind one of them at most: one country would take half the circle. */
+const BEHIND_ONE = 4;
+
+/** What stands round `centre` in the news of a few days, given what the news that name it say (activity.ts, `across`). */
+export function windowDrawing(net: Network, centre: NetNode, now: { count: ReadonlyMap<string, number>; ties: ReadonlyArray<{ a: string; b: string; n: number; s: number }> }, hidden?: ReadonlySet<Kind>): Drawing {
+  const told = [...now.count].filter(([r]) => r !== centre.ref && net.nodes.has(r) && !hidden?.has(net.nodes.get(r)!.kind)).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+  const near = told.slice(0, WINDOW_RINGS[0]).map(([r]) => r);
+  const far = told.slice(near.length, near.length + WINDOW_RINGS[1]).map(([r]) => r);
+  const nodes: DrawnNode[] = [{ ...centre, d: 0 }, ...near.map((r) => ({ ...net.nodes.get(r)!, d: 1, from: centre.ref }))];
+  const behind = new Map<string, number>();
+  for (const r of far) {
+    const by = now.ties.filter((t) => (t.a === r && near.includes(t.b)) || (t.b === r && near.includes(t.a))).sort((x, y) => y.n - x.n).map((t) => (t.a === r ? t.b : t.a)).find((p) => (behind.get(p) ?? 0) < BEHIND_ONE);
+    if (!by) continue;
+    behind.set(by, (behind.get(by) ?? 0) + 1);
+    nodes.push({ ...net.nodes.get(r)!, d: 2, from: by });
+  }
+  const from = new Map(nodes.map((n) => [n.ref, n.from]));
+  const links = now.ties.filter((t) => from.has(t.a) && from.has(t.b)).map((t): DrawnLink => ({ ...t, tree: from.get(t.a) === t.b || from.get(t.b) === t.a }));
+  const across = links.filter((l) => !l.tree && l.a !== centre.ref && l.b !== centre.ref).sort((x, y) => y.n * y.s - x.n * x.s).slice(0, nodes.length);
+  return { nodes, links: [...links.filter((l) => l.tree), ...across] };
+}
+
+/**
+ * How far each dot steps aside so that none covers another, in the same
+ * pixels its place and size are given in: the big ones hardly move, and each
+ * stays in its part of the drawing.
+ */
+export function spread(dots: ReadonlyArray<{ ref: string; x: number; y: number; r: number }>, gap = 2.5): Map<string, Point> {
+  const list = dots.map((d) => ({ ...d, x0: d.x, y0: d.y })).sort((a, b) => b.r - a.r || a.ref.localeCompare(b.ref));
+  for (let round = 0; round < 16; round++) {
+    let moved = false;
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const [a, b] = [list[i], list[j]];
+      const room = a.r + b.r + gap;
+      const [dx, dy] = [b.x - a.x, b.y - a.y];
+      if (Math.abs(dx) >= room || Math.abs(dy) >= room) continue;
+      const far = Math.hypot(dx, dy);
+      if (far >= room) continue;
+      // Two in one spot part along an angle of their own, the same at every draw.
+      const [ux, uy] = far > 0.01 ? [dx / far, dy / far] : [Math.cos(j * 2.4), Math.sin(j * 2.4)];
+      const push = (room - far) * 0.8;
+      const heavy = (a.r * a.r) / (a.r * a.r + b.r * b.r);
+      a.x -= ux * push * (1 - heavy);
+      a.y -= uy * push * (1 - heavy);
+      b.x += ux * push * heavy;
+      b.y += uy * push * heavy;
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  return new Map(list.map((d) => [d.ref, { x: d.x - d.x0, y: d.y - d.y0 }]));
+}
+
 /** Whether a node still has connections that are not drawn. */
 export const hasMore = (net: Network, drawing: Drawing, ref: string, hidden?: ReadonlySet<Kind>): boolean => {
   const on = new Set(drawing.nodes.map((n) => n.ref));
