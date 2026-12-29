@@ -59,9 +59,34 @@
         "bytes": 9474
       }
     ],
-    "weaponTypes": ["unknown"],
+    "weaponTypes": [
+      "unknown"
+    ],
     "confidence": "high",
     "eventConfidence": "verified",
     "confidenceReason": "Reuters' report of a UKMTO statement, taken from Reuters' own post and the article summary shown with it. No attacker, ship names or damage are given in that text."
+  },
+  {
+    "id": "iran-new-claim-shot-down-us-drone-2026-12-28",
+    "year": "Dec 28, 2026",
+    "title": "Iran makes a new claim that it shot down a US drone",
+    "type": "conflict.assault",
+    "detail": "The claim was reported on Dec 28, 2026. Iran also said that two oil tankers had caught fire after hitting mines in the Strait of Hormuz, according to Al Jazeera.",
+    "whyItMatters": "Iran made a similar claim on Dec 21, when it said it had downed a US drone in the western Strait of Hormuz.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone",
+        "pole": "middle_eastern"
+      }
+    ],
+    "weaponTypes": [
+      "unknown"
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Iran's claim as carried in Al Jazeera's summary of its live coverage. That text gives no drone type, place, time or US response.",
+    "media": []
   }
 ]
