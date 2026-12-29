@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-29T13:54:18Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5sk7giyhi2q",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/britain-cannot-support-us-strike-on-cuba-foreign-secretary-says?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n5snidurmi27",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://t.me/insiderpaper/46752",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNLV9QU3o0Wk93RlZXempoYW9Sdy1fMXRZbDllNGNTOWw2N3BTeTRfV3hwRlJFZUxVcEVmbTlmZzRnV0ZYQ3BHZ1NmX3RHaVJ1eENUcV9HU1FkQ1dFMWdqMTZ1RlZFOThwUno3b3oxSGV6dHFyN0ppYnBFNjd1clBtMEsyNGwxUkxxSU11NHllVGg4QV9BaWpRajdXSTQyZG9yM0lZS2ZNSEtjREoyU1V1c2phbFFwanZmSzJEWmhqSDAwZ9IBwgFBVV95cUxNLV9QU3o0Wk93RlZXempoYW9Sdy1fMXRZbDllNGNTOWw2N3BTeTRfV3hwRlJFZUxVcEVmbTlmZzRnV0ZYQ3BHZ1NmX3RHaVJ1eENUcV9HU1FkQ1dFMWdqMTZ1RlZFOThwUno3b3oxSGV6dHFyN0ppYnBFNjd1clBtMEsyNGwxUkxxSU11NHllVGg4QV9BaWpRajdXSTQyZG9yM0lZS2ZNSEtjREoyU1V1c2phbFFwanZmSzJEWmhqSDAwZw?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
