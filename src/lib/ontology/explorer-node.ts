@@ -199,6 +199,7 @@ export async function writeExplorerFiles(
   write('index.json', { ...output.index });
   write('search.json', { ...output.search });
   write('network.json', { ...output.network });
+  for (const { month, file } of output.activity) write(`activity/${month}.json`, { ...file });
   write('arcs.json', { count: output.arcs.length, arcs: output.arcs });
   for (const n of output.nodes) write(`nodes/${n.kind}/${encodeURIComponent(n.id)}.json`, { ...n.file });
   for (const r of output.rows) write(`rows/${r.kind}/${encodeURIComponent(r.id)}.json`, { ...r.file });

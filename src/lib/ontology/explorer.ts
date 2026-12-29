@@ -19,6 +19,7 @@
  * arguments. Nothing here is a model's output; every neighbour carries the
  * evidence it was ranked by (events in common, articles in common…).
  */
+import { buildActivity, dailyNews, type ActivityMonth } from './activity';
 import { eventToSlug } from '../event-slug';
 import { addDays, buildArcs, type Arc, type ArcEvent, type ArcLinkKind } from './arcs';
 import type { Graph, GraphInput, GraphRelationInput, Labels } from './graph';
@@ -199,6 +200,8 @@ export interface ExplorerIndex {
   types: Array<{ id: string; label: Labels }>;
   /** Tracker slug → short name (and Spanish name) and topics: labels, arcs and the topic filter. */
   trackers: Record<string, { n: string; es?: string; topics: string[] }>;
+  /** News a day since activity.ts ACTIVITY_START, up to `asOf`. */
+  daily: number[];
 }
 
 /** graph/explorer/search.json: fetched when the reader starts searching, not with the page. */
@@ -232,6 +235,7 @@ export interface ExplorerOutput {
   events: ExplorerEvent[];
   arcs: ExplorerArc[];
   network: NetworkFile;
+  activity: Array<{ month: string; file: ActivityMonth }>;
 }
 
 const OTHER_LOCALES: OtherLocale[] = ['es', 'fr', 'pt'];
@@ -687,6 +691,13 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
   }
   const netNodes = nodes.filter((n) => n.kind !== 'h').map(({ file: { node } }): NetworkNode => [`${node.k}:${node.id}`, node.l, node.L?.es ?? 0, node.s ?? 0, node.counts.events, node.page ? 1 : 0]);
 
+  // ── Day by day ──
+  const dated = all.map((e) => {
+    const key = `${e.tracker}/${e.id}`;
+    return { event: toExplorerEvent(e, arcOf), names: [...new Set([`t:${e.tracker}`, ...(entitiesOf.get(key) ?? []).map((id) => `e:${id}`)])] };
+  });
+  const labelsOf = new Map(netNodes.map((n) => [n[0], [n[1], ...(n[2] ? [n[2]] : [])]]));
+
   searchEntries.sort((a, b) => b.w - a.w || a.k.localeCompare(b.k) || a.id.localeCompare(b.id));
   const topicIds = new Set([...graph.trackers.values()].flatMap((t) => t.topics.map((x) => x.id)));
   const topics = input.topics.filter((t) => topicIds.has(t.id)).map((t) => ({ id: t.id, label: t.label }));
@@ -698,12 +709,14 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
       topics,
       types: b.typeGroups,
       trackers: Object.fromEntries([...graph.trackers.keys()].sort().map((s) => [s, { n: trackerName(s), ...spanish(s), topics: topicsOf(s) }])),
+      daily: dailyNews(dated, b.asOf),
     },
     search: { nodes: searchEntries },
     nodes,
     rows: rowFiles,
-    events: all.map((e) => toExplorerEvent(e, arcOf)),
+    events: dated.map((e) => e.event),
     network: placed(buildNetwork(netNodes, together)),
+    activity: buildActivity({ events: dated, labels: (ref) => labelsOf.get(ref) ?? [], asOf: b.asOf }),
     arcs: b.arcs,
   };
 }

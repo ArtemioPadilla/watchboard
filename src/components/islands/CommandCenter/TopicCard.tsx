@@ -96,6 +96,7 @@ export default memo(function TopicCard({ tracker, basePath, isFollowed, isCompar
         <button type="button" className="wb-pill" aria-pressed={isCompared} onClick={() => onToggleCompare(tracker.slug)}>
           <span aria-hidden="true">{isCompared ? '◆' : '◇'}</span> {t('cc.compare', locale)} <span className="sr-only">{tracker.shortName}</span>
         </button>
+        <a href={`${basePath.endsWith('/') ? basePath : `${basePath}/`}${locale === 'es' ? 'es/' : ''}graph/?node=t:${tracker.slug}`} hrefLang={locale === 'es' || locale === 'en' ? undefined : 'en'} className="wb-pill" data-testid="topic-network">{t('site.graph', locale)}</a>
         <a ref={openRef} href={trackerHref(basePath, tracker.slug, locale)} className="wb-pill wb-pill--main cc-open-link">
           {t('cc.openDashboard', locale)} <span aria-hidden="true">→</span>
         </a>

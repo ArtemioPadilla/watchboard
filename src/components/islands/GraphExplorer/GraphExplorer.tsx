@@ -280,7 +280,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
         {state.view === 'arcs' ? arcsView
           : network.status === 'error' ? <LoadError locale={locale} onRetry={retry} />
             : network.status !== 'ready' ? <div className="gx-net gx-canvas"><p className="gx-note">{xs('loading', locale)}</p></div>
-              : <WholeGraph net={network.data} state={state} names={names} locale={locale} basePath={base} headingRef={headingRef} kinds={kindButtons} update={update} explore={explore} hrefOf={(s) => explorerUrl({ ...DEFAULT_STATE, ...s }, { pathname: `${base}${locale === 'es' ? 'es/' : ''}graph/`, search: '' })} />}
+              : <WholeGraph net={network.data} state={state} names={names} locale={locale} basePath={base} headingRef={headingRef} kinds={kindButtons} list={list} update={update} explore={explore} hrefOf={(s) => explorerUrl({ ...DEFAULT_STATE, ...s }, { pathname: `${base}${locale === 'es' ? 'es/' : ''}graph/`, search: '' })} />}
         <p className="gx-actions">
           <button type="button" className="wb-pill" data-view={state.view === 'arcs' ? 'network' : 'arcs'} onClick={() => update({ view: state.view === 'arcs' ? 'network' : 'arcs', arc: undefined })}>{xs(state.view === 'arcs' ? 'viewNetwork' : 'viewArcs', locale)}</button>
           <a className="wb-pill" href={entityIndexPath}>{xs('entityIndex', locale)}</a>
@@ -370,7 +370,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
                 : toKey
                   ? <button type="button" className="wb-pill wb-pill--main" data-testid="graph-routes-back" onClick={() => update({ to: undefined, with: undefined })}>{xs('routesBack', locale, { label: name })}</button>
                   : n.k !== 'h' && <button type="button" className="wb-pill wb-pill--main" aria-expanded={panel === 'connect'} data-testid="graph-connect" onClick={() => press('connect')}>{xs('connectTo', locale)}</button>}
-              {n.k !== 'h' && state.view !== 'arcs' && <button type="button" className="wb-pill" data-testid="graph-in-whole" onClick={() => { focusNext.current = 'node'; setPanel(null); update({ node: undefined, with: { k: n.k, id: n.id }, to: undefined, more: [], view: 'network', topic: undefined, type: undefined, period: 'all' }); }}>{xs('wholeBack', locale)}</button>}
+              {n.k !== 'h' && state.view !== 'arcs' && <button type="button" className="wb-pill" data-testid="graph-in-whole" onClick={() => { focusNext.current = 'node'; setPanel(null); update({ node: undefined, with: { k: n.k, id: n.id }, to: undefined, more: [], view: 'network', span: 'all', date: undefined, topic: undefined, type: undefined, period: 'all' }); }}>{xs('wholeBack', locale)}</button>}
               <button type="button" className="wb-pill" aria-expanded={panel === 'search'} data-testid="graph-search-toggle" onClick={() => press('search')}>{xs('searchAnother', locale)}</button>
               {!toKey && file.facets.types.length > 0 && <button type="button" className="wb-pill" aria-expanded={panel === 'filters'} data-testid="graph-filter" onClick={() => press('filters')}>{xs('filter', locale)}</button>}
               {!toKey && state.view !== 'arcs' && <button type="button" className="wb-pill" data-view="list" aria-expanded={all} aria-controls="gx-all" onClick={() => update({ view: all ? 'network' : 'list' })}>{xs(all ? 'fewerConnections' : 'moreConnections', locale)}</button>}

@@ -73,7 +73,7 @@ describe('search', () => {
 
 describe('URL state (ADR-0001)', () => {
   it('every key written is read back', () => {
-    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11', to: { k: 't', id: 'markets' }, depth: 3, more: ['e:Q30', 't:iran'], hide: ['place', 't'], pick: ['e:Q30', 't:markets'] };
+    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11', to: { k: 't', id: 'markets' }, depth: 3, more: ['e:Q30', 't:iran'], hide: ['place', 't'], pick: ['e:Q30', 't:markets'], span: '30d', date: '2026-06-24' };
     expect(decodeExplorerState(encodeExplorerState(full))).toEqual(full);
     expect(decodeExplorerState(encodeExplorerState(DEFAULT_STATE))).toEqual(DEFAULT_STATE);
     const whole: ExplorerState = { ...DEFAULT_STATE, group: 'e:Q96', with: { k: 'e', id: 'Q5771800' }, pick: ['e:Q159'] };

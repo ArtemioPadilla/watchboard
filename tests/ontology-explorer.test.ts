@@ -6,6 +6,8 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { monthsUntil } from '../src/lib/ontology/activity';
 import { loadGraph } from '../src/lib/ontology/graph-node';
 import { buildExplorerFromDisk, readExplorerEvents } from '../src/lib/ontology/explorer-node';
 import { readTrackerEvents } from '../src/lib/ontology/entity-pages-node';
@@ -71,6 +73,25 @@ describe('graph explorer on the real corpus', () => {
     const pairs = getExplorerPairs(root);
     expect(pairs).toHaveLength(3);
     for (const [a, b] of pairs) expect(routes(net, `e:${a.id}`, `e:${b.id}`).length, `${a.l} – ${b.l}`).toBeGreaterThan(0);
+  });
+
+  it('the days: every name is on the drawing, every headline has a page, and a month is small', () => {
+    const net = readNetwork(out.network);
+    const months = out.activity;
+    expect(months.map((m) => m.month)).toEqual(monthsUntil('2026-12-20'));
+    expect(months.at(-1)!.file.days).toHaveLength(20);
+    for (const { month, file } of months) {
+      expect(file.names.filter((n) => !net.nodes.has(n)), month).toEqual([]);
+      expect(gzipSync(JSON.stringify(file)).length, month).toBeLessThan(45_000);
+      for (const e of Object.values(file.heads)) expect(e.p && !e.u).toBeTruthy();
+    }
+    // Most days have something to tell.
+    const heads = months.slice(1).reduce((n, m) => n + Object.keys(m.file.heads).length, 0);
+    expect(heads).toBeGreaterThan(150);
+    // The bars count the same news.
+    expect(out.index.daily).toHaveLength(295);
+    const may = months.find((m) => m.month === '2026-05')!.file;
+    expect(may.days[9].length).toBeLessThanOrEqual(out.index.daily[70]);
   });
 
   it('the whole graph has regions, every tied name a place in one, and none swallows it', () => {

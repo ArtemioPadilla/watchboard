@@ -16,6 +16,8 @@
  * node or connection is a new history entry so Back returns to the previous
  * one; filters replace the current one.
  */
+import { SPANS, type Span } from './activity';
+import { isIsoDay } from '../time-window';
 import { KINDS, type Depth, type Kind } from './network';
 import type {
   ExplorerArc,
@@ -135,9 +137,12 @@ export interface ExplorerState {
   group?: string;
   /** …or the names the reader put together (`topic` is the third: a subject). */
   pick: string[];
+  /** …and of when: the last days up to `date` (today without it), or everything. */
+  span: Span;
+  date?: string;
 }
 
-export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all', depth: 2, more: [], hide: [], pick: [] };
+export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all', depth: 2, more: [], hide: [], pick: [], span: '7d' };
 const MAX_MORE = 8;
 export const MAX_PICK = 12;
 
@@ -170,6 +175,10 @@ export function decodeExplorerState(search: string | URLSearchParams): ExplorerS
   const group = parseNodeRef(p.get('group'));
   if (!node && group) state.group = nodeRefString(group);
   state.pick = [...new Set((p.get('pick') ?? '').split(','))].filter((r) => parseNodeRef(r)).slice(0, MAX_PICK);
+  const span = p.get('span');
+  if (span && (SPANS as readonly string[]).includes(span)) state.span = span as Span;
+  const date = p.get('date');
+  if (isIsoDay(date)) state.date = date;
   const view = p.get('view');
   if (view && (VIEWS as readonly string[]).includes(view)) state.view = view as ExplorerView;
   const period = p.get('period');
@@ -199,13 +208,15 @@ export function encodeExplorerState(state: ExplorerState): URLSearchParams {
   if (state.hide.length) p.set('hide', state.hide.join(','));
   if (state.group) p.set('group', state.group);
   if (state.pick.length) p.set('pick', state.pick.join(','));
+  if (state.span !== DEFAULT_STATE.span) p.set('span', state.span);
+  if (state.date) p.set('date', state.date);
   return p;
 }
 
 /** `pathname?query#hash` for `state`, other query keys left as they were. */
 export function explorerUrl(state: ExplorerState, current: { pathname: string; search: string; hash?: string }): string {
   const p = new URLSearchParams(current.search);
-  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc', 'to', 'depth', 'more', 'hide', 'group', 'pick']) p.delete(k);
+  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc', 'to', 'depth', 'more', 'hide', 'group', 'pick', 'span', 'date']) p.delete(k);
   for (const [k, v] of encodeExplorerState(state)) p.set(k, v);
   // ':' needs no escaping in a query; `node=e:Q30` reads better than `e%3AQ30` in a shared link.
   const q = p.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');

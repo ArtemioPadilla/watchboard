@@ -9,7 +9,7 @@ import { channelsFor } from './channels';
 import { toLocalePath } from './localized-paths';
 import { EN_ES_SEGMENTS, ENTITY_SEGMENT, splitLocale } from './seo';
 
-export type MenuId = 'today' | 'topics' | 'map' | 'search';
+export type MenuId = 'today' | 'topics' | 'map' | 'graph' | 'search';
 export interface MenuItem { id: MenuId; label: string; href: string }
 
 /** Where the map is, in each language: `/map/`, `/es/mapa/`, `/fr/carte/`, `/pt/mapa/`. */
@@ -32,6 +32,7 @@ export function siteMenu(locale: Locale, basePath = '/'): { home: string; items:
       { id: 'today', label: t('menu.today', locale), href: at('/today/') },
       { id: 'topics', label: t('menu.topics', locale), href: at('/topics/') },
       { id: 'map', label: t('menu.map', locale), href: mapPath(locale, base) },
+      { id: 'graph', label: t('site.graph', locale), href: at('/graph/') },
       { id: 'search', label: t('menu.search', locale), href: `${home}search/` },
     ],
   };
@@ -41,7 +42,7 @@ export function siteMenu(locale: Locale, basePath = '/'): { home: string; items:
 export function menuItemOf(pathname: string, basePath: string): MenuId | undefined {
   const { path } = splitLocale(pathname, basePath);
   const seg = path.split('/')[1];
-  return seg === 'today' || seg === 'topics' || seg === 'map' || seg === 'search' ? seg : undefined;
+  return seg === 'today' || seg === 'topics' || seg === 'map' || seg === 'graph' || seg === 'search' ? seg : undefined;
 }
 
 export const REPO_URL = 'https://github.com/ArtemioPadilla/watchboard';
@@ -77,7 +78,7 @@ const elsewhere = (locale: Locale): Partial<Record<LinkId, { label: string; href
   const { telegram, bluesky } = channelsFor(locale);
   return { telegram: { label: 'Telegram', href: telegram }, bluesky: { label: 'Bluesky', href: bluesky }, github: { label: 'GitHub', href: REPO_URL } };
 };
-const NOTES: ReadonlySet<LinkId> = new Set(['graph', 'entities', 'storylines', 'coverage', 'videos']);
+const NOTES: ReadonlySet<LinkId> = new Set(['entities', 'storylines', 'coverage', 'videos']);
 
 /** The address of a page in the reader's language, or the English one marked as such. */
 export function pageHref(path: string, locale: Locale, basePath = '/'): Pick<SiteLink, 'href' | 'hreflang'> {
@@ -101,7 +102,7 @@ function links(ids: readonly LinkId[], locale: Locale, basePath: string, entitie
 /** What the menu keeps under "More". */
 export function moreMenu(locale: Locale, basePath: string, entities: number): SiteGroup[] {
   return [
-    { id: 'explore', label: t('site.explore', locale), links: links(['graph', 'entities', 'storylines', 'coverage', 'videos'], locale, basePath, entities) },
+    { id: 'explore', label: t('site.explore', locale), links: links(['entities', 'storylines', 'coverage', 'videos'], locale, basePath, entities) },
     { id: 'follow', label: t('site.follow', locale), links: links(['alerts', 'newsletter', 'rss'], locale, basePath, entities) },
     { id: 'about', label: t('site.aboutLong', locale), links: links(['how', 'methodology', 'corrections', 'status', 'vote', 'embed', 'api', 'privacy'], locale, basePath, entities) },
   ];

@@ -53,11 +53,13 @@ interface PagedProps extends Omit<ListProps, 'events'> {
   /** The deploy the numbers belong to. */
   generated?: string;
   onRetry: () => void;
+  /** How many before asking for more. */
+  first?: number;
 }
 
 /** Mount it with a `key` that changes with the list, so a new one starts from its first page. */
-export function PagedEvents({ numbers, generated, onRetry, ...list }: PagedProps) {
-  const [shown, setShown] = useState(STEP);
+export function PagedEvents({ numbers, generated, onRetry, first = STEP, ...list }: PagedProps) {
+  const [shown, setShown] = useState(first);
   const [events, setEvents] = useState<ExplorerEvent[]>([]);
   const [failed, setFailed] = useState(false);
   useEffect(() => {

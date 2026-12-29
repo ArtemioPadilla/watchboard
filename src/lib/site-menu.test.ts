@@ -5,9 +5,9 @@ import { footerMenu, menuItemOf, moreMenu, siteMenu } from './site-menu';
 
 describe('the site menu', () => {
   it('Spanish goes to the Spanish pages; French and Portuguese keep their own home, map and search', () => {
-    expect(siteMenu('es').items.map((i) => i.href)).toEqual(['/es/hoy/', '/es/temas/', '/es/mapa/', '/es/search/']);
-    expect(siteMenu('en').items.map((i) => i.href)).toEqual(['/today/', '/topics/', '/map/', '/search/']);
-    expect(siteMenu('fr').items.map((i) => i.href)).toEqual(['/today/', '/topics/', '/fr/carte/', '/fr/search/']);
+    expect(siteMenu('es').items.map((i) => i.href)).toEqual(['/es/hoy/', '/es/temas/', '/es/mapa/', '/es/graph/', '/es/search/']);
+    expect(siteMenu('en').items.map((i) => i.href)).toEqual(['/today/', '/topics/', '/map/', '/graph/', '/search/']);
+    expect(siteMenu('fr').items.map((i) => i.href)).toEqual(['/today/', '/topics/', '/fr/carte/', '/graph/', '/fr/search/']);
     expect(siteMenu('pt', '/wb').home).toBe('/wb/pt/');
   });
 
@@ -15,6 +15,7 @@ describe('the site menu', () => {
     expect(menuItemOf('/es/hoy/2026-12-22/', '/')).toBe('today');
     expect(menuItemOf('/today/archive/', '/')).toBe('today');
     expect(menuItemOf('/es/temas/', '/')).toBe('topics');
+    expect(menuItemOf('/es/graph/', '/')).toBe('graph');
     expect(menuItemOf('/fr/', '/')).toBeUndefined();
     expect(menuItemOf('/wb/search/', '/wb/')).toBe('search');
     expect(menuItemOf('/gaza-war/', '/')).toBeUndefined();
@@ -52,11 +53,11 @@ describe('every page has a link that leads to it', () => {
   it('"More" repeats nothing of the bar and leaves the internal panel out', () => {
     const more = moreMenu('es', '/', 554);
     expect(more.map((g) => g.links.map((l) => l.id))).toEqual([
-      ['graph', 'entities', 'storylines', 'coverage', 'videos'],
+      ['entities', 'storylines', 'coverage', 'videos'],
       ['alerts', 'newsletter', 'rss'],
       ['how', 'methodology', 'corrections', 'status', 'vote', 'embed', 'api', 'privacy'],
     ]);
-    expect(more[0].links[1].note).toBe('554 fichas con sus noticias');
+    expect(more[0].links[0].note).toBe('554 fichas con sus noticias');
     expect(more[1].links[0].href).toBeUndefined();
     expect(more[2].links[0]).toMatchObject({ href: '/es/acerca/', label: 'Cómo funciona' });
     expect(more[2].links[3]).toMatchObject({ href: '/metrics/', hreflang: 'en' });
