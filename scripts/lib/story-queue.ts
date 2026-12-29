@@ -8,7 +8,8 @@
  * tracker for each `new_tracker` decision. Nobody chose between them, so a
  * 60-day auto-close decided by default.
  *
- * Now both detectors only PROPOSE. This module — pure, deterministic, no LLM —
+ * Now the detectors only PROPOSE (a third since 29 Dec 2026: names the network
+ * finds growing in several topics with none of their own, network-proposals.ts). This module — pure, deterministic, no LLM —
  * decides, and every story leaves the queue by exactly one of three exits:
  *
  *   fold    the story belongs to an existing tracker: it becomes a
@@ -85,7 +86,7 @@ const DAY_MS = 86_400_000;
 // ── Types ──
 
 export type StoryStatus = 'queued' | 'folded' | 'drafted' | 'expired' | 'rejected';
-export type SightingSource = 'scout' | 'heavy' | 'manual' | 'migration';
+export type SightingSource = 'network' | 'scout' | 'heavy' | 'manual' | 'migration';
 
 export interface Sighting {
   at: string;
@@ -491,7 +492,9 @@ export function step(state: QueueState, { ctx, lastRuns, now }: StepInput): Queu
         s.fold.lastRunSeen = run;
       }
     }
-    if (s.status === 'queued' && !s.ownTracker && !isShock(s)) {
+    // A name of the network is told by several topics already: folding it into one would only hide it.
+    const spread = s.sightings.every((x) => x.source === 'network');
+    if (s.status === 'queued' && !s.ownTracker && !spread && !isShock(s)) {
       const r = routeStory(s, ctx, now);
       if (r) {
         s.status = 'folded';
