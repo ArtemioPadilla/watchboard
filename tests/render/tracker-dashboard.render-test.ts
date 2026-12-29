@@ -145,12 +145,17 @@ describe(`/${SLUG}/ in every locale`, () => {
 
     it(`${locale}: the summary is on the page and the headline once`, () => {
       const page = clean(html.get(locale)!);
-      const { meta } = loadTrackerData(SLUG, loadTrackerConfig(SLUG)!.eraLabel, locale === 'en' ? undefined : locale);
+      const { meta, timeline } = loadTrackerData(SLUG, loadTrackerConfig(SLUG)!.eraLabel, locale === 'en' ? undefined : locale);
       const text = (x: string) => decodeEntities(x.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
       const body = text(page.slice(page.indexOf('<main')).replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' '));
       expect(body).toContain(text(meta.heroSubtitle!).slice(0, 80));
       // It was on the screen four times: header, hero, latest events and ticker.
-      expect(body.split(text(meta.heroHeadline).slice(0, 60)).length - 1).toBe(1);
+      // The headline may be an event's own title: the list of what is new then says it too, once.
+      const headline = text(meta.heroHeadline).slice(0, 60);
+      const isEvent = timeline.some((era) => era.events.some((e) => text(e.title).startsWith(headline)));
+      const times = body.split(headline).length - 1;
+      expect(times).toBeGreaterThanOrEqual(1);
+      expect(times).toBeLessThanOrEqual(isEvent ? 2 : 1);
     });
   }
 

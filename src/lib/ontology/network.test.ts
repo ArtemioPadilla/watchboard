@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arrange, between, buildNetwork, hasMore, mostTied, neighbourhood, placeNames, readNetwork, regionsOf, ringLayout, routes, routesDrawing, routesLayout, scopeRefs, wayTo, type NetworkNode } from './network';
+import { arrange, between, buildNetwork, hasMore, mostTied, neighbourhood, placeNames, readNetwork, regionsOf, ringLayout, routes, routesDrawing, routesLayout, scopeRefs, spread, wayTo, windowDrawing, type NetworkNode } from './network';
 import { placeNetwork } from './network-layout';
 
 const node = (ref: string, s: string | 0 = 'person', events = 20): NetworkNode => [ref, ref.slice(2), 0, s, events, 1];
@@ -148,5 +148,28 @@ describe('the whole graph', () => {
   it('the most tied of a part count only its own ties', () => {
     expect(mostTied(whole, null, 1)[0].ref).toBe('e:a0');
     expect(mostTied(whole, new Set(['e:a0', 'e:a1', 't:topic']), 1)[0].ref).toBe('e:a1');
+  });
+});
+
+describe('a few days round a name', () => {
+  it('the names told with it the most stand nearest, and the rest behind the one they are told with', () => {
+    const count = new Map([['e:a', 30], ['e:b', 20], ['e:hub', 9], ['e:zz', 8]]);
+    const d = windowDrawing(net, a, { count, ties: [{ a: 'e:a', b: 'e:b', n: 20, s: 0.8 }, { a: 'e:a', b: 'e:hub', n: 9, s: 0.3 }, { a: 'e:b', b: 'e:hub', n: 5, s: 0.2 }] });
+    // A name the network does not know is not drawn.
+    expect(d.nodes.map((n) => [n.ref, n.d])).toEqual([['e:a', 0], ['e:b', 1], ['e:hub', 1]]);
+    expect(d.links.filter((l) => l.tree)).toHaveLength(2);
+    expect(windowDrawing(net, a, { count, ties: [] }, new Set(['place'])).nodes.map((n) => n.ref)).toEqual(['e:a', 'e:b']);
+  });
+});
+
+describe('no dot covers another', () => {
+  it('they step aside, the big one least, and one with room stays', () => {
+    const dots = [{ ref: 'big', x: 0, y: 0, r: 20 }, { ref: 'small', x: 10, y: 0, r: 4 }, { ref: 'same', x: 10, y: 0, r: 4 }, { ref: 'far', x: 200, y: 0, r: 4 }];
+    const by = spread(dots);
+    const at = dots.map((d) => ({ ...d, x: d.x + by.get(d.ref)!.x, y: d.y + by.get(d.ref)!.y }));
+    for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) expect(Math.hypot(at[i].x - at[j].x, at[i].y - at[j].y)).toBeGreaterThanOrEqual(at[i].r + at[j].r);
+    expect(Math.hypot(by.get('big')!.x, by.get('big')!.y)).toBeLessThan(2);
+    expect(by.get('far')).toEqual({ x: 0, y: 0 });
+    expect(spread(dots)).toEqual(by);
   });
 });

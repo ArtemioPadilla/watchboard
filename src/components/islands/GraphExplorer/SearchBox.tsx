@@ -17,6 +17,7 @@ interface Props {
   /** Opened by a button: the reader goes on typing. */
   autoFocus?: boolean;
   /** Asks for the search entries; called on the first focus or keystroke. */
+  testId?: string;
   onNeedIndex: () => void;
   onSelect: (node: NodeRef) => void;
 }
@@ -28,7 +29,7 @@ export function kindLabel(k: 'e' | 't' | 'h', sub: string | undefined, locale: E
   return sub && ['kind_person', 'kind_organization', 'kind_armed_group', 'kind_state', 'kind_place'].includes(key) ? xs(key, locale) : xs('kindEntity', locale);
 }
 
-export default function SearchBox({ locale, nodes, failed, label = xs('searchLabel', locale), autoFocus, onNeedIndex, onSelect }: Props) {
+export default function SearchBox({ locale, nodes, failed, label = xs('searchLabel', locale), autoFocus, testId = 'graph-search', onNeedIndex, onSelect }: Props) {
   const id = useId();
   const listId = `${id}-list`;
   const [query, setQuery] = useState('');
@@ -98,7 +99,7 @@ export default function SearchBox({ locale, nodes, failed, label = xs('searchLab
         }}
         onBlur={() => window.setTimeout(() => setOpen(false), 150)}
         onKeyDown={onKeyDown}
-        data-testid="graph-search"
+        data-testid={testId}
       />
       <ul id={listId} role="listbox" className="gx-search-list" aria-label={label} hidden={!(expanded && hits.length > 0)}>
         {expanded &&

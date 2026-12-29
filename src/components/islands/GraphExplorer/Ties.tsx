@@ -18,6 +18,8 @@ interface Props {
   start: number;
   /** News of the centre that passes the filters; null when nothing is filtered. */
   matching: ExplorerRow[] | null;
+  /** First and last day shown (days since 1970), when it is not all time. */
+  days?: [number, number] | null;
   /** The last of the way has connections that are not drawn. */
   canExpand: boolean;
   asOf: string;
@@ -49,7 +51,7 @@ async function tiesOf(a: NetNode, b: NetNode, base: string): Promise<Found> {
 }
 
 const Ties = forwardRef<HTMLHeadingElement, Props>(function Ties(p, headingRef) {
-  const { way, matching, locale, basePath } = p;
+  const { way, matching, locale, basePath, days } = p;
   const last = way[way.length - 1];
   const key = way.map((n) => n.ref).join(' ');
   const [step, setStep] = useState(p.start - 1);
@@ -67,8 +69,9 @@ const Ties = forwardRef<HTMLHeadingElement, Props>(function Ties(p, headingRef) 
   const numbers = useMemo(() => {
     if (!here?.got || !('numbers' in here.got)) return null;
     const pass = matching && new Set(matching.map((r) => r[0]));
-    return pass ? here.got.numbers.filter((n) => pass.has(n)) : here.got.numbers;
-  }, [here, matching]);
+    const when = days && new Map(here.got.rows.rows.map((r) => [r[0], r[1]]));
+    return here.got.numbers.filter((n) => (!pass || pass.has(n)) && (!when || ((d) => d != null && d >= days![0] && d <= days![1])(when.get(n))));
+  }, [here, matching, days]);
 
   const name = (n: NetNode) => <span lang={labelIsEnglish(n, locale) ? 'en' : undefined}>{labelIn(n, locale)}</span>;
   const list = { locale, basePath, asOf: p.asOf, topicName: p.topicName, onOpenArc: p.onOpenArc };
@@ -93,7 +96,7 @@ const Ties = forwardRef<HTMLHeadingElement, Props>(function Ties(p, headingRef) 
         </>
       )}
       <p className="gx-actions">
-        <button type="button" className="wb-pill" data-testid="graph-explore-other" onClick={() => p.onExplore({ k: last.k, id: last.id })}>{xs('centre', locale)}</button>
+        <button type="button" className="wb-pill" data-testid="graph-explore-other" onClick={() => p.onExplore({ k: last.k, id: last.id })}>{xs('networkOf', locale, { label: labelIn(last, locale) })}</button>
         {p.canExpand && <button type="button" className="wb-pill" data-testid="graph-expand" onClick={p.onExpand}>{xs('expand', locale)}</button>}
         {page && <a className="wb-pill" href={page.href}>{xs(page.topic ? 'openDashboard' : 'openEntityPage', locale)}<span className="sr-only">: {labelIn(last, locale)}</span></a>}
         <button type="button" className="wb-pill wb-pill--text" onClick={p.onClose}>{xs('close', locale)}</button>
@@ -101,7 +104,7 @@ const Ties = forwardRef<HTMLHeadingElement, Props>(function Ties(p, headingRef) 
       {here && !here.got ? <LoadError locale={locale} onRetry={p.onRetry} />
         : fact ? <><p className="gx-note">{xs('pairFact', locale)}</p><EventList events={fact.fact.events.filter((e) => !fact.only || e.tr === fact.only)} {...list} /></>
           : !numbers ? <p className="gx-note">{xs('loading', locale)}</p>
-            : numbers.length === 0 ? <p className="gx-note">{xs(matching ? 'pairFilteredNone' : 'pairNone', locale)}</p>
+            : numbers.length === 0 ? <p className="gx-note">{xs(days ? 'pairQuiet' : matching ? 'pairFilteredNone' : 'pairNone', locale)}</p>
               : (
                 <>
                   <p className="gx-note" data-testid="graph-with-count">{numbers.length === 1 ? xs('pairCountOne', locale) : xs('pairCount', locale, { n: numbers.length.toLocaleString(locale === 'es' ? 'es-MX' : 'en-US') })}</p>

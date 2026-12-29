@@ -5,10 +5,13 @@
  * what makes room for more of them.
  *
  * Every node is a button and the drawing is one Tab stop: the arrows move
- * from node to node. One finger scrolls the page until the drawing is zoomed.
+ * from node to node. A line can be pressed as well: the news of its two ends.
  */
+import { useMotionPreference } from '../shared/useMotionPreference';
+import { told } from './GraphMap';
+import { leave, spots } from './stage-spots';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { KIND_CLASS, placeNames, type Drawing, type Point } from '../../../lib/ontology/network';
+import { KIND_CLASS, placeNames, spread, type DrawnNode, type Drawing, type Point } from '../../../lib/ontology/network';
 import { labelIn, labelIsEnglish, type ExplorerLocale } from '../../../lib/ontology/explorer-view';
 import { stepsText, xs } from '../../../lib/ontology/explorer-i18n';
 import { rovingTarget } from '../../../lib/map-keyboard';
@@ -24,6 +27,10 @@ interface Props {
   label: string;
   locale: ExplorerLocale;
   onSelect: (ref: string) => void;
+  /** A line between two names, neither of them the centre. */
+  onTie: (a: string, b: string) => void;
+  /** A second press: its own network. */
+  onOwn: (ref: string) => void;
 }
 
 interface View { k: number; x: number; y: number }
@@ -51,13 +58,16 @@ function wideOf(text: string, bold: boolean, el: HTMLElement | null): number {
 }
 const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
-export default function NetworkCanvas({ drawing, layout, ends, selected, way, label, locale, onSelect }: Props) {
+export default function NetworkCanvas({ drawing, layout, ends, selected, way, label, locale, onSelect, onTie, onOwn }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View>(FIT);
   const [stop, setStop] = useState(0);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const moved = useRef(false);
+  const { still } = useMotionPreference();
+  /** From the drawing before this one each name walks to its place. */
+  const [walking, setWalking] = useState(() => spots.size > 0 && !still);
 
   useLayoutEffect(() => {
     const el = box.current!;
@@ -83,14 +93,12 @@ export default function NetworkCanvas({ drawing, layout, ends, selected, way, la
     return { k, x: px - w / 2 - (px - w / 2 - v.x) * r, y: py - h / 2 - (py - h / 2 - v.y) * r };
   }), [w, h]);
 
-  // The wheel belongs to the page; with Ctrl or Cmd, and a trackpad's pinch, it zooms.
   useEffect(() => {
     const el = box.current!;
     const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const r = el.getBoundingClientRect();
-      zoom(Math.exp(-e.deltaY * 0.006), e.clientX - r.left, e.clientY - r.top);
+      zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.005)), e.clientX - r.left, e.clientY - r.top);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
@@ -105,7 +113,6 @@ export default function NetworkCanvas({ drawing, layout, ends, selected, way, la
     const was = pointers.current.get(e.pointerId);
     if (!was) return;
     const all = [...pointers.current.values()];
-    if (e.pointerType === 'touch' && all.length < 2 && view.k === 1) return;
     const [dx, dy] = [e.clientX - was.x, e.clientY - was.y];
     if (!moved.current && Math.hypot(dx, dy) < 4) return;
     if (!moved.current) box.current!.setPointerCapture(e.pointerId);
@@ -123,19 +130,32 @@ export default function NetworkCanvas({ drawing, layout, ends, selected, way, la
   const up = (e: PointerEvent) => void pointers.current.delete(e.pointerId);
 
   // ── What stands where, in pixels ──
-  const [halfW, halfH] = [Math.max(0, w / 2 - 34), Math.max(0, h / 2 - 34)];
+  // The name of the drawing is over its top: what it is of starts under it.
+  const middle = h / 2 + 20;
+  const [halfW, halfH] = [Math.max(0, w / 2 - 34), Math.max(0, h / 2 - 54)];
+  const radiusOf = (n: DrawnNode) => (ends.includes(n.ref) ? RADIUS[0] : RADIUS[Math.min(n.d, 3)]);
+  const aside = useMemo(() => spread(drawing.nodes.map((n) => { const p = at.get(n.ref) ?? { x: 0, y: 0 }; return { ref: n.ref, x: p.x * halfW, y: p.y * halfH, r: radiusOf(n) }; }), 5), [drawing, at, halfW, halfH, ends]); // eslint-disable-line react-hooks/exhaustive-deps
   const placed = useMemo(() => {
     const lit = new Set(way);
     // The way to the selection first, then by distance and by how much news each has.
     const order = [...drawing.nodes].sort((a, b) => Number(ends.includes(b.ref)) - Number(ends.includes(a.ref)) || Number(lit.has(b.ref)) - Number(lit.has(a.ref)) || a.d - b.d);
     return order.map((n) => {
       const p = at.get(n.ref) ?? { x: 0, y: 0 };
+      const by = aside.get(n.ref)!;
       const text = labelIn(n, locale);
-      return { n, ref: n.ref, text, wide: wideOf(text, ends.includes(n.ref), box.current), r: ends.includes(n.ref) ? RADIUS[0] : RADIUS[Math.min(n.d, 3)], x: w / 2 + p.x * halfW * view.k + view.x, y: h / 2 + p.y * halfH * view.k + view.y };
+      return { n, ref: n.ref, text, wide: wideOf(text, ends.includes(n.ref), box.current), r: radiusOf(n), x: w / 2 + (p.x * halfW + by.x) * view.k + view.x, y: middle + (p.y * halfH + by.y) * view.k + view.y };
     });
-  }, [drawing, at, way, ends, locale, w, h, halfW, halfH, view]);
-  const names = useMemo(() => (w ? placeNames(placed, { w, h }, new Set([...ends, ...way])) : new Map()), [placed, w, h, ends, way]);
+  }, [drawing, at, aside, way, ends, locale, w, h, halfW, halfH, view]); // eslint-disable-line react-hooks/exhaustive-deps
+  const names = useMemo(() => (w ? placeNames(placed, { w, h }, new Set([...ends, ...way]), [told(w)]) : new Map()), [placed, w, h, ends, way]);
   const spot = new Map(placed.map((p) => [p.ref, p]));
+  useEffect(() => {
+    if (!walking || !w) return;
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setWalking(false)));
+    return () => cancelAnimationFrame(id);
+  }, [walking, w]);
+  const leaving = useRef<() => void>(() => undefined);
+  leaving.current = () => leave(placed.map((p) => [p.ref, p]));
+  useEffect(() => () => leaving.current(), []);
   const litNodes = new Set(way);
   const litLinks = new Set(way.slice(1).map((r, i) => pairKey(way[i], r)));
   const dim = way.length > 1;
@@ -161,6 +181,7 @@ export default function NetworkCanvas({ drawing, layout, ends, selected, way, la
         aria-label={label}
         data-testid="graph-canvas"
         data-zoomed={view.k > 1}
+        data-walking={walking}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
@@ -168,12 +189,12 @@ export default function NetworkCanvas({ drawing, layout, ends, selected, way, la
         onPointerLeave={up}
         onKeyDown={onKeyDown}
       >
-        <svg width={w} height={h} aria-hidden="true" focusable="false">
+        <svg width={w} height={h} aria-hidden="true" focusable="false" className="gx-edges">
           {drawing.links.map((l) => {
             const [a, b] = [spot.get(l.a), spot.get(l.b)];
             if (!a || !b) return null;
             const lit = litLinks.has(pairKey(l.a, l.b));
-            return <line key={pairKey(l.a, l.b)} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={`gx-edge${l.tree ? ' is-tree' : ''}${lit ? ' is-lit' : dim ? ' is-dim' : ''}`} strokeWidth={1 + Math.min(5, l.s * 9)} />;
+            return <g key={pairKey(l.a, l.b)}><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={`gx-edge${l.tree ? ' is-tree' : ''}${lit ? ' is-lit' : dim ? ' is-dim' : ''}`} strokeWidth={1 + Math.min(5, l.s * 9)} /><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} className="gx-edge-press" data-tie={pairKey(l.a, l.b)} onClick={() => { if (!moved.current) ends[0] === l.a ? onSelect(l.b) : ends[0] === l.b ? onSelect(l.a) : onTie(l.a, l.b); }} /></g>;
           })}
         </svg>
         {placed.map(({ n, ref, r, x, y, text }) => {
@@ -191,9 +212,10 @@ export default function NetworkCanvas({ drawing, layout, ends, selected, way, la
               tabIndex={i === stop ? 0 : -1}
               title={text}
               hidden={out}
-              style={{ transform: `translate(${x}px, ${y}px)` }}
+              style={walking ? ((p) => ({ transform: `translate(${p?.x ?? w / 2}px, ${p?.y ?? h / 2}px)`, opacity: p ? 1 : 0 }))(spots.get(ref)) : { transform: `translate(${x}px, ${y}px)` }}
               onFocus={() => setStop(i)}
               onClick={() => !moved.current && onSelect(ref)}
+              onDoubleClick={() => !ends.includes(ref) && onOwn(ref)}
             >
               <span className="gx-dot" style={{ width: 2 * r, height: 2 * r }} aria-hidden="true" />
               {name

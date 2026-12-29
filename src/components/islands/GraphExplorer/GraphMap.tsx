@@ -6,14 +6,16 @@
  *
  * The canvas is for the eye. The regions are buttons over it, and every name
  * is in the lists beside it, which is the way in for a keyboard or a screen
- * reader. The wheel moves closer at once, and gives the page back its scroll
- * once all is in view; a finger scrolls the page until the drawing is zoomed.
+ * reader. No dot covers another: they step aside, just enough (`spread`). A
+ * line can be pressed too: it is the news that name both ends.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
-import { placeNames, type Kind, type NameBox, type Network, type NetNode, type Point, type Region } from '../../../lib/ontology/network';
+import { placeNames, spread, type Kind, type NameBox, type Network, type NetNode, type Point, type Region } from '../../../lib/ontology/network';
 import type { Activity } from '../../../lib/ontology/activity';
 import { labelIn, type ExplorerLocale } from '../../../lib/ontology/explorer-view';
 import { xs } from '../../../lib/ontology/explorer-i18n';
+import { news } from './news-count';
+import { leave, spots as before } from './stage-spots';
 import { useMotionPreference } from '../shared/useMotionPreference';
 
 interface Props {
@@ -25,19 +27,22 @@ interface Props {
   hidden: ReadonlySet<Kind>;
   /** The news of the days on the screen: sizes and lines are theirs, not of all time. */
   activity?: Activity | null;
-  /** The day they end on, written over the drawing. */
-  when?: string;
   /** What grew the most in them, named first. */
   grew?: readonly string[];
   /** Named over the drawing while nothing is left out. */
   regions: Region[];
   selected?: string;
+  /** The tie whose news are open. */
+  tie?: readonly [string, string];
   /** The reader's own names: ringed. */
   picked: readonly string[];
   locale: ExplorerLocale;
   regionName: (r: Region) => string;
   onSelect: (ref: string | undefined) => void;
   onRegion: (lead: string) => void;
+  onTie: (a: string, b: string) => void;
+  /** A second press on a name: its own network. */
+  onOwn: (ref: string) => void;
 }
 
 /** What stands in the middle, and pixels per unit: across, and up and down. */
@@ -49,18 +54,28 @@ const STRETCH = 1.5;
 const MARGIN = 38;
 const GLIDE_MS = 420;
 const NAMED_AT_MOST = 150;
+/** Two presses this close are one double press. */
+const DOUBLE_MS = 380;
+interface Tie { a: NetNode; b: NetNode; s: number; n: number }
+/** Room for what the drawing says, over it. */
+export const told = (w: number): NameBox => ({ ref: '', x: 0, y: 0, w: Math.min(330, w * 0.78), h: 66 });
 /** Lines of a few days: past these they are a grey cloud. */
 const TIES_AT_MOST = 130;
 /** A name with no news in the days shown: there, and no more. */
 const QUIET = 1.3;
 const COLOURS: Record<Kind, string> = { person: '--accent-amber', group: '--accent-purple', place: '--accent-green', t: '--accent-blue' };
 
-export default function GraphMap({ net, shown, places, hidden, activity, grew = NONE, when, regions, selected, picked, locale, regionName, onSelect, onRegion }: Props) {
+export default function GraphMap({ net, shown, places, hidden, activity, grew = NONE, regions, selected, tie, picked, locale, regionName, onSelect, onRegion, onTie, onOwn }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View | null>(null);
   const [hover, setHover] = useState<string>();
+  const [line, setLine] = useState<Tie | null>(null);
+  const lastPress = useRef({ ref: '', at: 0 });
+  /** How far each has stepped aside, in the graph's own units, and where it is going. */
+  const aside = useRef(new Map<string, { x: number; y: number }>());
+  const came = useRef(false);
   const [fonts, setFonts] = useState(false);
   const { still } = useMotionPreference();
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -116,7 +131,10 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
   useEffect(() => () => cancelAnimationFrame(glide.current), []);
   useEffect(() => { if (fit) go(fit); }, [fit]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const at = useCallback((n: Pick<NetNode, 'x' | 'y'>, v: View) => ({ x: (n.x - v.x) * v.sx + w / 2, y: (n.y - v.y) * v.sy + h / 2 }), [w, h]);
+  const at = useCallback((n: { ref?: string; x: number; y: number }, v: View) => {
+    const by = n.ref ? aside.current.get(n.ref) : undefined;
+    return { x: (n.x + (by?.x ?? 0) - v.x) * v.sx + w / 2, y: (n.y + (by?.y ?? 0) - v.y) * v.sy + h / 2 };
+  }, [w, h]);
   const zoomBy = useCallback((f: number, px = w / 2, py = h / 2, smooth = false) => {
     const v = viewRef.current;
     if (!v || !fit) return;
@@ -144,9 +162,6 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
     const onWheel = (e: WheelEvent) => {
       const v = viewRef.current;
       if (!v || !fit) return;
-      const isZoomed = v.sy > fit.sy * 1.02;
-      // All in view: scrolling down is the page's, and so is scrolling back up to its top.
-      if (!isZoomed && !e.ctrlKey && (e.deltaY > 0 || window.scrollY > 120)) return;
       e.preventDefault();
       cancelAnimationFrame(glide.current);
       const r = el.getBoundingClientRect();
@@ -161,17 +176,39 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
   const sizes = useMemo(() => {
     if (!activity) return null;
     const total = nodes.reduce((sum, n) => sum + (activity.count.get(n.ref) ?? 0), 0);
-    const k = Math.min(w, 900) * (selected ? 0.075 : 0.115) * (w < 500 ? 1.2 : 1);
+    const k = Math.min(w, 900, h * 1.6) * (selected ? 0.075 : 0.115) * (w < 500 ? 1.2 : 1);
     return new Map(nodes.flatMap((n) => { const c = activity.count.get(n.ref); return c ? [[n.ref, 1.2 + k * Math.sqrt(c / Math.max(total, selected ? 60 : 150))] as const] : []; }));
-  }, [activity, nodes, w, selected]);
+  }, [activity, nodes, w, h, selected]);
+  // Where each one steps aside to, so that none covers another.
+  const stepped = useMemo(() => {
+    if (!fit) return null;
+    const room = fit;
+    const size = (n: NetNode): number => (sizes ? sizes.get(n.ref) ?? 0 : (2 + Math.sqrt(n.events) / 6) * (shown ? 1.25 : 1));
+    const by = spread(nodes.filter((n) => size(n) > 2.2).map((n) => ({ ref: n.ref, x: (n.x - room.x) * room.sx, y: (n.y - room.y) * room.sy, r: size(n) })));
+    return new Map([...by].map(([ref, p]) => [ref, { x: p.x / room.sx, y: p.y / room.sy }]));
+  }, [nodes, sizes, fit, shown]);
   const now = useRef(new Map<string, number>());
   const [frame, setFrame] = useState(0);
   useEffect(() => {
-    if (!sizes) return;
+    if (!stepped || !fit) return;
+    // From another drawing the names walk here from where they stood in it.
+    if (!came.current) {
+      came.current = true;
+      for (const n of nodes) {
+        const p = before.get(n.ref);
+        if (p && !still) aside.current.set(n.ref, { x: (p.x - w / 2) / fit.sx + fit.x - n.x, y: (p.y - h / 2) / fit.sy + fit.y - n.y });
+      }
+    }
     let raf = 0;
     const step = () => {
       let going = false;
-      for (const ref of new Set([...now.current.keys(), ...sizes.keys()])) {
+      for (const ref of new Set([...aside.current.keys(), ...stepped.keys()])) {
+        const [from, to] = [aside.current.get(ref) ?? { x: 0, y: 0 }, stepped.get(ref) ?? { x: 0, y: 0 }];
+        const there = still || Math.hypot((to.x - from.x) * fit.sx, (to.y - from.y) * fit.sy) < 0.2;
+        if (!there) going = true;
+        aside.current.set(ref, there ? to : { x: from.x + (to.x - from.x) * 0.18, y: from.y + (to.y - from.y) * 0.18 });
+      }
+      if (sizes) for (const ref of new Set([...now.current.keys(), ...sizes.keys()])) {
         const [from, to] = [now.current.get(ref) ?? 0, sizes.get(ref) ?? 0];
         const next = still || Math.abs(to - from) < 0.1 ? to : from + (to - from) * 0.18;
         if (next !== to) going = true;
@@ -183,7 +220,11 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
     };
     step();
     return () => cancelAnimationFrame(raf);
-  }, [sizes, still]);
+  }, [sizes, stepped, still]); // eslint-disable-line react-hooks/exhaustive-deps
+  // What the next drawing in this box finds.
+  const leaving = useRef<() => void>(() => undefined);
+  leaving.current = () => { const v = viewRef.current; if (v) leave(nodes.map((n) => [n.ref, at(n, v)])); };
+  useEffect(() => () => leaving.current(), []);
   const grown = Math.min(2, zoom ** 0.45);
   const radius = useCallback((n: NetNode) => (sizes ? (now.current.get(n.ref) ?? QUIET) * grown : (2 + Math.sqrt(n.events) / 6) * grown * (shown ? 1.25 : 1)), [grown, shown, sizes]);
   const showRegions = !activity && !shown && zoom < 2.1;
@@ -203,7 +244,13 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
     }, []);
   }, [showRegions, regions, regionName, view, at, w, h]);
 
-  const focus = hover ?? selected;
+  const focus = hover ?? (tie ? undefined : selected);
+  const isTie = (l: Tie): boolean => !!tie && ((l.a.ref === tie[0] && l.b.ref === tie[1]) || (l.a.ref === tie[1] && l.b.ref === tie[0]));
+  // The open tie is drawn whatever its strength.
+  const lines_ = useMemo(() => {
+    const [a, b] = [tie && net.nodes.get(tie[0]), tie && net.nodes.get(tie[1])];
+    return a && b && !ties.some(isTie) ? [...ties, { a, b, s: 1, n: 1 }] : ties;
+  }, [ties, tie, net]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d');
     if (!ctx || !view || !w) return;
@@ -217,23 +264,25 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const spots = new Map(nodes.map((n) => [n.ref, at(n, view)]));
-    const near = focus && on.has(focus) ? new Set([focus, ...(activity ? ties.flatMap((l) => (l.a.ref === focus ? [l.b.ref] : l.b.ref === focus ? [l.a.ref] : [])) : net.links.get(focus)!.map((l) => l.to))]) : null;
+    const near = tie && !hover ? new Set(tie) : line && !focus ? new Set([line.a.ref, line.b.ref]) : focus && on.has(focus) ? new Set([focus, ...(activity ? ties.flatMap((l) => (l.a.ref === focus ? [l.b.ref] : l.b.ref === focus ? [l.a.ref] : [])) : net.links.get(focus)!.map((l) => l.to))]) : null;
     const seen = (p: { x: number; y: number }, m = 0) => p.x > -m && p.y > -m && p.x < w + m && p.y < h + m;
 
     // The strongest ties from afar, the weaker ones as there is room to tell them apart.
     const least = activity ? 0 : shown ? 0.02 : 0.17 / zoom ** 1.2;
     ctx.strokeStyle = soft;
-    for (const { a, b, s, n } of ties) {
-      const mine = focus && (a.ref === focus || b.ref === focus);
+    for (const l of lines_) {
+      const { a, b, s, n } = l;
+      const mine = l === line || isTie(l) || (focus && (a.ref === focus || b.ref === focus));
       if (s < least && !mine) continue;
-      const [p, q] = [spots.get(a.ref)!, spots.get(b.ref)!];
-      if (!seen(p) && !seen(q)) continue;
-      ctx.globalAlpha = mine ? 0.85 : near ? 0.05 : Math.min(0.5, 0.1 + s * 0.5);
+      const [p, q] = [spots.get(a.ref), spots.get(b.ref)];
+      if (!p || !q || (!seen(p) && !seen(q))) continue;
+      ctx.globalAlpha = mine ? (l === line || isTie(l) ? 0.95 : 0.3 + Math.min(0.6, s)) : near ? 0.06 : Math.min(0.6, 0.12 + s * 0.5);
       ctx.strokeStyle = mine ? ink : soft;
-      ctx.lineWidth = activity ? 0.6 + Math.min(3.5, Math.sqrt(n) * 0.55) : mine ? 1 + Math.min(4, s * 8) : 0.6 + Math.min(3, s * 3);
+      ctx.lineWidth = activity ? (l === line || isTie(l) ? 1.5 : 0) + 0.6 + Math.min(3.5, Math.sqrt(n) * 0.55) : mine ? 1 + Math.min(4, s * 8) : 0.6 + Math.min(3, s * 3);
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
-      ctx.lineTo(q.x, q.y);
+      const c1 = bend(p, q);
+      ctx.quadraticCurveTo(c1.x, c1.y, q.x, q.y);
       ctx.stroke();
     }
     const drawn = sizes ? [...nodes].sort((a, b) => radius(b) - radius(a)) : [...nodes].reverse();
@@ -262,31 +311,52 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
       }
     }
 
+    ctx.globalAlpha = 1;
     const family = style.fontFamily;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     const type = (bold: boolean) => `${bold ? 700 : 400} ${rem * 0.875}px ${family}`;
-    const first = (n: NetNode) => (n.ref === hover || n.ref === selected ? 2 : near?.has(n.ref) || picked.includes(n.ref) || grew.includes(n.ref) ? 1 : 0);
+    const first = (n: NetNode) => (n.ref === hover || n.ref === selected || tie?.includes(n.ref) || n.ref === line?.a.ref || n.ref === line?.b.ref ? 2 : near?.has(n.ref) || picked.includes(n.ref) || grew.includes(n.ref) ? 1 : 0);
     const inView = nodes.filter((n) => seen(spots.get(n.ref)!));
     // From afar the regions speak; the names of the biggest go where they leave room.
     const candidates = [...inView].filter((n) => (!near || near.has(n.ref)) && (!sizes || first(n) > 1 || sizes.has(n.ref))).sort((a, b) => first(b) - first(a) || (sizes ? sizes.get(b.ref)! - sizes.get(a.ref)! : 0)).slice(0, sizes ? Math.round((w < 500 ? 18 : 48) * Math.max(1, zoom)) : NAMED_AT_MOST);
     ctx.font = type(false);
     const items = candidates.map((n) => ({ ref: n.ref, wide: ctx.measureText(labelIn(n, locale)).width + 4, ...spots.get(n.ref)!, r: radius(n) + 1 }));
     const dots = inView.filter((n) => (!near || near.has(n.ref)) && (!sizes || radius(n) > 9)).map((n) => ({ ref: n.ref, ...spots.get(n.ref)!, r: radius(n) * 0.8 }));
-    const names = placeNames(items, { w, h }, new Set([hover, selected].filter((r): r is string => !!r)), when ? [{ ref: '', x: 0, y: 0, w: 210, h: 46 }] : near ? [] : regionBoxes.map((r) => r.box), dots);
+    const names = placeNames(items, { w, h }, new Set([hover, selected, ...(tie ?? [])].filter((r): r is string => !!r)), [told(w), ...(near ? [] : regionBoxes.map((r) => r.box))], dots);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const [ref, b] of names) {
       const strong = ref === hover || ref === selected || (!near && grew.includes(ref));
       ctx.font = type(strong);
-      ctx.globalAlpha = 0.72;
-      ctx.fillStyle = ground;
-      ctx.fillRect(b.x, b.y, b.w, b.h);
-      ctx.globalAlpha = 1;
+      // An edge round the letters, not a box behind them: a box cut the dots in half.
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = ground;
       ctx.fillStyle = ink;
-      lines(ctx, labelIn(net.nodes.get(ref)!, locale), b.w - 6, b.h > 24 ? 2 : 1).forEach((line, i, all) => ctx.fillText(line, b.x + b.w / 2, b.y + b.h / 2 + (i - (all.length - 1) / 2) * 17));
+      lines(ctx, labelIn(net.nodes.get(ref)!, locale), b.w - 6, b.h > 24 ? 2 : 1).forEach((row, i, all) => {
+        const y = b.y + b.h / 2 + (i - (all.length - 1) / 2) * 17;
+        ctx.strokeText(row, b.x + b.w / 2, y);
+        ctx.fillText(row, b.x + b.w / 2, y);
+      });
+    }
+    // How much news a line is, before it is pressed.
+    if (line && !hover) {
+      const [p, q] = [spots.get(line.a.ref), spots.get(line.b.ref)];
+      if (p && q) {
+        const m = midway(p, q);
+        const said = news(line.n, locale);
+        ctx.font = type(true);
+        const wide = ctx.measureText(said).width + 20;
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        ctx.roundRect(m.x - wide / 2, m.y - 14, wide, 28, 14);
+        ctx.fill();
+        ctx.fillStyle = ground;
+        ctx.fillText(said, m.x, m.y + 1);
+      }
     }
     ctx.globalAlpha = 1;
-  }, [nodes, ties, on, net, view, zoom, w, h, at, radius, focus, hover, selected, picked, shown, when, regionBoxes, locale, fonts, activity, sizes, grew, frame]);
+  }, [nodes, lines_, tie, line, on, net, view, zoom, w, h, at, radius, focus, hover, selected, picked, shown, regionBoxes, locale, fonts, activity, sizes, grew, frame]);
 
   const nearest = (clientX: number, clientY: number, reach: number): string | undefined => {
     if (!view) return undefined;
@@ -302,6 +372,23 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
     return best;
   };
 
+  const lineAt = (clientX: number, clientY: number, reach: number): Tie | null => {
+    if (!view) return null;
+    const r = box.current!.getBoundingClientRect();
+    const [x, y] = [clientX - r.left, clientY - r.top];
+    const least = activity ? 0 : shown ? 0.02 : 0.17 / zoom ** 1.2;
+    let best: Tie | null = null;
+    let close = reach;
+    for (const l of ties) {
+      if (!l.a || !l.b || (l.s < least && l.a.ref !== selected && l.b.ref !== selected)) continue;
+      const [p, q] = [nodes.find((n) => n.ref === l.a.ref), nodes.find((n) => n.ref === l.b.ref)];
+      if (!p || !q) continue;
+      const d = away({ x, y }, at(p, view), at(q, view));
+      if (d < close) [close, best] = [d, l];
+    }
+    return best;
+  };
+
   const down = (e: PointerEvent) => {
     if (e.button !== 0) return;
     if (!pointers.current.size) moved.current = false;
@@ -310,7 +397,10 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
   const move = (e: PointerEvent) => {
     const was = pointers.current.get(e.pointerId);
     if (!was) {
-      if (e.pointerType === 'mouse') setHover(nearest(e.clientX, e.clientY, 6));
+      if (e.pointerType !== 'mouse') return;
+      const name = nearest(e.clientX, e.clientY, 6);
+      setHover(name);
+      setLine(name ? null : lineAt(e.clientX, e.clientY, 6));
       return;
     }
     const all = [...pointers.current.values()];
@@ -332,7 +422,15 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
   };
   const up = (e: PointerEvent) => {
     const had = pointers.current.delete(e.pointerId);
-    if (had && e.type === 'pointerup' && !moved.current && !(e.target as Element).closest('button')) onSelect(nearest(e.clientX, e.clientY, e.pointerType === 'mouse' ? 6 : 16));
+    if (!had || e.type !== 'pointerup' || moved.current || (e.target as Element).closest('button')) return;
+    const mouse = e.pointerType === 'mouse';
+    const ref = nearest(e.clientX, e.clientY, mouse ? 6 : 16);
+    const twice = !!ref && lastPress.current.ref === ref && e.timeStamp - lastPress.current.at < DOUBLE_MS;
+    lastPress.current = { ref: ref ?? '', at: e.timeStamp };
+    if (twice) return onOwn(ref);
+    const on_ = ref ? null : lineAt(e.clientX, e.clientY, mouse ? 7 : 14);
+    if (on_) onTie(on_.a.ref, on_.b.ref);
+    else onSelect(ref);
   };
 
   return (
@@ -346,6 +444,7 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
         data-zoomed={zoomed}
         data-names={nodes.length}
         data-over={!!hover}
+        data-line={!!line}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
@@ -353,10 +452,10 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
         onPointerLeave={(e) => {
           up(e);
           setHover(undefined);
+          setLine(null);
         }}
       >
         <canvas ref={canvas} aria-hidden="true" />
-        {when && <p className="gx-when">{when}</p>}
         {!focus && regionBoxes.map(({ r, text, box: b }) => (
           <button key={r.lead} type="button" className="gx-region" data-region={r.lead} style={{ left: b.x, top: b.y, width: b.w, height: b.h }} onClick={() => !moved.current && onRegion(r.lead)}>{text}</button>
         ))}
@@ -368,6 +467,25 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
       </div>
     </div>
   );
+}
+
+interface Spot { x: number; y: number }
+/** Lines bend a little: two that share an end do not lie on each other. */
+const BEND = 0.08;
+const bend = (p: Spot, q: Spot): Spot => ({ x: (p.x + q.x) / 2 - (q.y - p.y) * BEND, y: (p.y + q.y) / 2 + (q.x - p.x) * BEND });
+const along = (p: Spot, q: Spot, t: number): Spot => {
+  const [c, u] = [bend(p, q), 1 - t];
+  return { x: u * u * p.x + 2 * u * t * c.x + t * t * q.x, y: u * u * p.y + 2 * u * t * c.y + t * t * q.y };
+};
+const midway = (p: Spot, q: Spot): Spot => along(p, q, 0.5);
+/** How far a press is from a line, its two ends left to the names. */
+function away(at: Spot, p: Spot, q: Spot): number {
+  let least = Infinity;
+  for (let t = 0.08; t < 0.93; t += 0.03) {
+    const s = along(p, q, t);
+    least = Math.min(least, Math.hypot(s.x - at.x, s.y - at.y));
+  }
+  return least;
 }
 
 /** A name on one line or two, the second one cut if it must. */
