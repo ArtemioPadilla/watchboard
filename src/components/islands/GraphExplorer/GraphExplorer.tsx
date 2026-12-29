@@ -1,5 +1,6 @@
 /**
- * The graph explorer (/graph/, /es/graph/): the network of a person, a group,
+ * The graph explorer (/graph/, /es/graph/): the whole graph as a map, or a
+ * part of it (WholeGraph.tsx), and from any name its own: the network of a person, a group,
  * a place or a topic, one to three steps out, the ways between any two of
  * them, and behind each tie the news that names both (plan 8.1, 8.2; past the
  * first step since 2026-12-29). The rest is one press away: every connection,
@@ -36,6 +37,7 @@ import { formatDay, xs, type ExplorerStringKey } from '../../../lib/ontology/exp
 import { hasMore, KINDS, kindOf, neighbourhood, readNetwork, ringLayout, routes, routesDrawing, routesLayout, refOf, wayTo, KIND_CLASS, type Depth, type Kind, type NetNode, type NetworkFile } from '../../../lib/ontology/network';
 import SearchBox, { kindLabel } from './SearchBox';
 import NetworkCanvas from './NetworkCanvas';
+import WholeGraph from './WholeGraph';
 import ShareViewButton from '../shared/ShareViewButton';
 import NeighbourList from './NeighbourList';
 import Ties from './Ties';
@@ -102,7 +104,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
     const read = () => {
       const s = decodeExplorerState(window.location.search);
       setState(s);
-      if (isFiltered(s)) setPanel('filters');
+      if (s.node && isFiltered(s)) setPanel('filters');
     };
     read();
     setMounted(true);
@@ -117,7 +119,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   const update = useCallback((patch: Partial<ExplorerState>) => {
     const prev = stateRef.current;
     const next: ExplorerState = { ...prev, ...patch };
-    for (const k of ['topic', 'type', 'arc', 'with', 'to'] as const) if (!next[k]) delete next[k];
+    for (const k of ['topic', 'type', 'arc', 'with', 'to', 'group'] as const) if (!next[k]) delete next[k];
     const url = explorerUrl(next, window.location);
     if (isNavigation(prev, next)) window.history.pushState(null, '', url);
     else window.history.replaceState(null, '', url);
@@ -128,7 +130,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
     focusNext.current = 'node';
     setPanel(null);
     // The distance and the kinds shown are how the reader looks at any network: they stay.
-    update({ node: n, with: undefined, to: undefined, more: [], arc: undefined, view: 'network', topic: undefined, type: undefined, period: 'all' });
+    update({ node: n, with: undefined, to: undefined, group: undefined, more: [], arc: undefined, view: 'network', topic: undefined, type: undefined, period: 'all' });
   }, [update]);
   const openConnection = useCallback((n: NodeRef) => {
     focusNext.current = 'with';
@@ -151,7 +153,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   const search = useLoad<ExplorerSearchFile>(wantSearch ? 'search' : '', () => getJson(`${base}api/v1/graph/explorer/search.json`), attempt);
   const node = useLoad<NodeFile>(nodeKey, () => getNode(state.node!, base), attempt);
   const rows = useLoad<RowsFile>(nodeKey && state.node!.k !== 'h' && filtered ? nodeKey : '', () => getRows(state.node!, base), attempt);
-  const network = useLoad(nodeKey ? 'network' : '', () => getJson<NetworkFile>(`${base}api/v1/graph/explorer/network.json`).then(readNetwork), attempt);
+  const network = useLoad(mounted && (nodeKey || state.view !== 'arcs') ? 'network' : '', () => getJson<NetworkFile>(`${base}api/v1/graph/explorer/network.json`).then(readNetwork), attempt);
   const arcs = useLoad<ExplorerArc[]>(state.view === 'arcs' ? 'arcs' : '', () => getJson<{ arcs: ExplorerArc[] }>(`${base}api/v1/graph/explorer/arcs.json`).then((d) => d.arcs), attempt);
 
   const names = dataOf(index);
@@ -173,10 +175,10 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   const net = dataOf(network) ?? (network.status === 'error' ? EMPTY : null);
   const hidden = useMemo(() => new Set(state.hide), [state.hide]);
   const centre = useMemo((): NetNode | null => (!file ? null : net?.nodes.get(nodeKey) ?? {
-    ref: nodeKey, k: file.node.k, id: file.node.id, l: file.node.l, ...(file.node.L?.es ? { L: { es: file.node.L.es } } : {}), s: file.node.s, kind: kindOf(file.node.k, file.node.s), events: file.node.counts.events, page: file.node.page,
+    ref: nodeKey, k: file.node.k, id: file.node.id, l: file.node.l, ...(file.node.L?.es ? { L: { es: file.node.L.es } } : {}), s: file.node.s, kind: kindOf(file.node.k, file.node.s), events: file.node.counts.events, page: file.node.page, region: -1, x: 0, y: 0,
   }), [file, net, nodeKey]);
   const asNet = useCallback((n: ExplorerNeighbour): NetNode => net?.nodes.get(nodeRefString(n)) ?? {
-    ref: nodeRefString(n), k: n.k, id: n.id, l: n.l, ...(n.L?.es ? { L: { es: n.L.es } } : {}), s: n.s, kind: kindOf(n.k, n.s), events: n.w, page: !!n.page,
+    ref: nodeRefString(n), k: n.k, id: n.id, l: n.l, ...(n.L?.es ? { L: { es: n.L.es } } : {}), s: n.s, kind: kindOf(n.k, n.s), events: n.w, page: !!n.page, region: -1, x: 0, y: 0,
   }, [net]);
   const toKey = state.to ? nodeRefString(state.to) : '';
   const ways = useMemo(() => (net && toKey ? routes(net, nodeKey, toKey, hidden) : []), [net, nodeKey, toKey, hidden]);
@@ -203,14 +205,14 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   const lit = useMemo(() => way.map((n) => n.ref), [way]);
 
   useEffect(() => {
-    if (!file || !focusNext.current) return;
+    if (!focusNext.current || !(state.node ? file : net)) return;
     const el = focusNext.current === 'with' ? withRef.current : headingRef.current;
     if (!el) return;
     focusNext.current = null;
     el.focus({ preventScroll: true });
     // The panel opens under the drawing, below the fold on a phone.
     el.scrollIntoView({ block: el === withRef.current ? 'start' : 'center' });
-  }, [file, withKey, lit]);
+  }, [file, net, state.node, withKey, lit]);
 
   // ── Names ──
   const fmt = (n: number) => n.toLocaleString(locale === 'es' ? 'es-MX' : 'en-US');
@@ -223,6 +225,12 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
     return t ? t.label[locale] ?? t.label.en : id;
   };
   const explorerHref = (n: NodeRef) => explorerUrl({ ...DEFAULT_STATE, node: n }, { pathname: `${base}${locale === 'es' ? 'es/' : ''}graph/`, search: '' });
+  const toggleKind = (k: Kind) => update({ hide: KINDS.filter((x) => (x === k ? !hidden.has(k) : hidden.has(x))), ...(state.node ? { with: undefined } : {}) });
+  const kindButtons = (
+    <div className="gx-pick" role="group" aria-label={xs('show', locale)}>
+      {KINDS.map((k) => <button key={k} type="button" className={`wb-pill ${KIND_CLASS[k]}`} aria-pressed={!hidden.has(k)} data-kind={k} onClick={() => toggleKind(k)}><span className="gx-dot" aria-hidden="true" />{xs(KIND_KEY[k], locale)}</button>)}
+    </div>
+  );
   const list = { locale, basePath: base, asOf, topicName, onOpenArc: openArc };
 
   const searchBox = <SearchBox locale={locale} nodes={dataOf(search)?.nodes ?? null} failed={search.status === 'error'} autoFocus={panel === 'search'} onNeedIndex={() => setWantSearch(true)} onSelect={explore} />;
@@ -231,38 +239,57 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   );
 
   if (!state.node) {
+    const part = !!(state.group || state.topic || state.with || state.pick.length);
+    const nameLink = (s: Starter) => (
+      <a
+        href={explorerHref(s)}
+        data-node={nodeRefString(s)}
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          explore({ k: s.k, id: s.id });
+        }}
+      >
+        <span lang={labelIsEnglish(s, locale) ? 'en' : undefined}>{labelIn(s, locale)}</span>
+        <span className="gx-kind">{kindLabel(s.k, s.s, locale)}</span>
+      </a>
+    );
     return (
       <div className="gx" data-testid="graph-explorer" data-ready={index.status === 'ready' ? 'true' : 'false'}>
-        <header className="gx-head">
-          <h1>{xs('title', locale)}</h1>
-          <p className="gx-intro">{xs('intro', locale)}</p>
+        <header className="gx-head gx-head-whole">
+          <div>
+            <h1>{xs('title', locale)}</h1>
+            {!part && <p className="gx-intro">{xs('intro', locale)}</p>}
+          </div>
+          <SearchBox
+            locale={locale}
+            label={xs('findLabel', locale)}
+            nodes={dataOf(search)?.nodes ?? null}
+            failed={search.status === 'error'}
+            onNeedIndex={() => setWantSearch(true)}
+            onSelect={(r) => {
+              focusNext.current = 'node';
+              const known = dataOf(network)?.nodes.get(nodeRefString(r));
+              // A name no news ties to another is not on the drawing: straight to its page of the explorer.
+              if (!known || known.region < 0) return explore(r);
+              const inPart = state.group && dataOf(network)!.nodes.get(state.group)?.region === known.region;
+              update({ with: r, view: 'network', topic: undefined, ...(inPart ? {} : { group: undefined }), hide: state.hide.filter((k) => k !== known.kind) });
+            }}
+          />
         </header>
-        {searchBox}
+        {state.view === 'arcs' ? arcsView
+          : network.status === 'error' ? <LoadError locale={locale} onRetry={retry} />
+            : network.status !== 'ready' ? <div className="gx-net gx-canvas"><p className="gx-note">{xs('loading', locale)}</p></div>
+              : <WholeGraph net={network.data} state={state} names={names} locale={locale} basePath={base} headingRef={headingRef} kinds={kindButtons} update={update} explore={explore} hrefOf={(s) => explorerUrl({ ...DEFAULT_STATE, ...s }, { pathname: `${base}${locale === 'es' ? 'es/' : ''}graph/`, search: '' })} />}
         <p className="gx-actions">
           <button type="button" className="wb-pill" data-view={state.view === 'arcs' ? 'network' : 'arcs'} onClick={() => update({ view: state.view === 'arcs' ? 'network' : 'arcs', arc: undefined })}>{xs(state.view === 'arcs' ? 'viewNetwork' : 'viewArcs', locale)}</button>
           <a className="wb-pill" href={entityIndexPath}>{xs('entityIndex', locale)}</a>
+          {mounted && <ShareViewButton buildUrl={() => window.location.href} className="wb-pill" />}
         </p>
-        {state.view === 'arcs' ? arcsView : (
+        {state.view !== 'arcs' && (
           <section aria-labelledby="gx-start-heading">
             <h2 id="gx-start-heading" className="gx-h2">{xs('startHere', locale)}</h2>
-            <ul className="gx-starters">
-              {starters.map((s) => (
-                <li key={nodeRefString(s)}>
-                  <a
-                    href={explorerHref(s)}
-                    data-node={nodeRefString(s)}
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                      e.preventDefault();
-                      explore({ k: s.k, id: s.id });
-                    }}
-                  >
-                    <span lang={labelIsEnglish(s, locale) ? 'en' : undefined}>{labelIn(s, locale)}</span>
-                    <span className="gx-kind">{kindLabel(s.k, s.s, locale)}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <ul className="gx-starters">{starters.map((s) => <li key={nodeRefString(s)}>{nameLink(s)}</li>)}</ul>
             <h2 className="gx-h2 gx-h2-next">{xs('pairsHeading', locale)}</h2>
             <ul className="gx-starters gx-pairs">
               {pairs.map(([a, b]) => (
@@ -287,7 +314,6 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
   const all = state.view === 'list';
   const name = n ? labelIn(n, locale) : '';
   const toNode = toKey ? net?.nodes.get(toKey) : undefined;
-  const toggle = (k: Kind) => update({ hide: KINDS.filter((x) => (x === k ? !hidden.has(k) : hidden.has(x))), with: undefined });
   const press = (p: typeof panel) => setPanel(panel === p ? null : p);
 
   return (
@@ -319,9 +345,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
                     {DEPTHS.map((d) => <button key={d} type="button" className="wb-pill" aria-pressed={(onlyDirect ? 1 : state.depth) === d} disabled={onlyDirect && d > 1} data-depth={d} onClick={() => update({ depth: d, with: undefined, more: [] })}>{xs(`distance${d}`, locale)}</button>)}
                   </div>
                 )}
-                <div className="gx-pick" role="group" aria-label={xs('show', locale)}>
-                  {KINDS.map((k) => <button key={k} type="button" className={`wb-pill ${KIND_CLASS[k]}`} aria-pressed={!hidden.has(k)} data-kind={k} onClick={() => toggle(k)}><span className="gx-dot" aria-hidden="true" />{xs(KIND_KEY[k], locale)}</button>)}
-                </div>
+                {kindButtons}
               </div>
             )}
 
@@ -346,6 +370,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, entit
                 : toKey
                   ? <button type="button" className="wb-pill wb-pill--main" data-testid="graph-routes-back" onClick={() => update({ to: undefined, with: undefined })}>{xs('routesBack', locale, { label: name })}</button>
                   : n.k !== 'h' && <button type="button" className="wb-pill wb-pill--main" aria-expanded={panel === 'connect'} data-testid="graph-connect" onClick={() => press('connect')}>{xs('connectTo', locale)}</button>}
+              {n.k !== 'h' && state.view !== 'arcs' && <button type="button" className="wb-pill" data-testid="graph-in-whole" onClick={() => { focusNext.current = 'node'; setPanel(null); update({ node: undefined, with: { k: n.k, id: n.id }, to: undefined, more: [], view: 'network', topic: undefined, type: undefined, period: 'all' }); }}>{xs('wholeBack', locale)}</button>}
               <button type="button" className="wb-pill" aria-expanded={panel === 'search'} data-testid="graph-search-toggle" onClick={() => press('search')}>{xs('searchAnother', locale)}</button>
               {!toKey && file.facets.types.length > 0 && <button type="button" className="wb-pill" aria-expanded={panel === 'filters'} data-testid="graph-filter" onClick={() => press('filters')}>{xs('filter', locale)}</button>}
               {!toKey && state.view !== 'arcs' && <button type="button" className="wb-pill" data-view="list" aria-expanded={all} aria-controls="gx-all" onClick={() => update({ view: all ? 'network' : 'list' })}>{xs(all ? 'fewerConnections' : 'moreConnections', locale)}</button>}

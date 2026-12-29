@@ -12,8 +12,8 @@
 import type { NodeKind } from './explorer';
 import type { NodeRef } from './explorer-view';
 
-/** `[ref, label, Spanish label or 0, entity kind or 0, news items, 1 when it has a page]`. */
-export type NetworkNode = [ref: string, l: string, es: string | 0, s: string | 0, events: number, page: 0 | 1];
+/** `[ref, label, Spanish label or 0, entity kind or 0, news items, 1 when it has a page]`, and where it stands in the whole graph (network-layout.ts): its region (-1: tied to nobody) and its place in [0, 1000]². */
+export type NetworkNode = [ref: string, l: string, es: string | 0, s: string | 0, events: number, page: 0 | 1, region?: number, x?: number, y?: number];
 
 export interface NetworkFile {
   nodes: NetworkNode[];
@@ -67,6 +67,9 @@ export interface NetNode {
   kind: Kind;
   events: number;
   page: boolean;
+  region: number;
+  x: number;
+  y: number;
 }
 export interface NetLink { to: string; n: number; s: number }
 export interface Network { nodes: Map<string, NetNode>; links: Map<string, NetLink[]> }
@@ -75,9 +78,9 @@ export const kindOf = (k: NodeKind, s?: string): Kind => (k === 't' ? 't' : s ==
 
 export function readNetwork(file: NetworkFile): Network {
   const nodes = new Map<string, NetNode>();
-  for (const [ref, l, es, s, events, page] of file.nodes) {
+  for (const [ref, l, es, s, events, page, region = -1, x = 0, y = 0] of file.nodes) {
     const k = ref[0] as NodeKind;
-    nodes.set(ref, { ref, k, id: ref.slice(2), l, ...(es ? { L: { es } } : {}), ...(s ? { s } : {}), kind: kindOf(k, s || undefined), events, page: !!page });
+    nodes.set(ref, { ref, k, id: ref.slice(2), l, ...(es ? { L: { es } } : {}), ...(s ? { s } : {}), kind: kindOf(k, s || undefined), events, page: !!page, region, x, y });
   }
   const links = new Map<string, NetLink[]>([...nodes.keys()].map((r) => [r, []]));
   for (let i = 0; i < file.links.length; i += 3) {
@@ -314,12 +317,13 @@ export function nameSize(wide: number): { w: number; h: number } {
 /**
  * Which names fit, and where: the most important first, on whichever side of
  * its dot is free. A name that would cover another, or a dot, waits for the
- * reader to zoom in; `always` are drawn whatever they cover.
+ * reader to zoom in; `always` are drawn whatever they cover. `taken` is room
+ * already used, and `dotsOf` every dot when only some may be named.
  */
-export function placeNames(items: ReadonlyArray<{ ref: string; wide: number; x: number; y: number; r: number }>, room: { w: number; h: number }, always: ReadonlySet<string>): Map<string, NameBox> {
+export function placeNames(items: ReadonlyArray<{ ref: string; wide: number; x: number; y: number; r: number }>, room: { w: number; h: number }, always: ReadonlySet<string>, taken: readonly NameBox[] = [], dotsOf: ReadonlyArray<{ ref: string; x: number; y: number; r: number }> = items): Map<string, NameBox> {
   const out = new Map<string, NameBox>();
   const hits = (a: NameBox, b: { x: number; y: number; w: number; h: number }): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-  const dots = items.map((i) => ({ ref: i.ref, x: i.x - i.r, y: i.y - i.r, w: 2 * i.r, h: 2 * i.r }));
+  const dots = dotsOf.map((i) => ({ ref: i.ref, x: i.x - i.r, y: i.y - i.r, w: 2 * i.r, h: 2 * i.r }));
   for (const i of items) {
     if (i.x < 0 || i.y < 0 || i.x > room.w || i.y > room.h) continue;
     const { w, h } = nameSize(i.wide);
@@ -327,7 +331,7 @@ export function placeNames(items: ReadonlyArray<{ ref: string; wide: number; x: 
     const above = { x: i.x - w / 2, y: i.y - i.r - 2 - h };
     const spots = [...(i.y >= room.h / 2 ? [below, above] : [above, below]), { x: i.x + i.r + 3, y: i.y - h / 2 }, { x: i.x - i.r - 3 - w, y: i.y - h / 2 }]
       .map((p) => ({ ref: i.ref, w, h, x: Math.min(Math.max(2, p.x), Math.max(2, room.w - w - 2)), y: Math.min(Math.max(2, p.y), Math.max(2, room.h - h - 2)) }));
-    const free = (b: NameBox, names: boolean): boolean => ![...out.values()].some((o) => hits(b, o)) && (names || !dots.some((d) => d.ref !== i.ref && hits(b, d))) && !hits(b, dots.find((d) => d.ref === i.ref)!);
+    const free = (b: NameBox, names: boolean): boolean => ![...taken, ...out.values()].some((o) => hits(b, o)) && (names || !dots.some((d) => d.ref !== i.ref && hits(b, d))) ;
     const box = spots.find((b) => free(b, false)) ?? (always.has(i.ref) ? spots.find((b) => free(b, true)) ?? spots[0] : undefined);
     if (box) out.set(i.ref, box);
   }
@@ -335,3 +339,102 @@ export function placeNames(items: ReadonlyArray<{ ref: string; wide: number; x: 
 }
 
 export const refOf = (ref: string): NodeRef => ({ k: ref[0] as NodeKind, id: ref.slice(2) });
+
+// ── The whole graph, and parts of it ──
+
+export interface Region {
+  /** Its most connected name: how a link names the region, whatever its number is in the next build. */
+  lead: string;
+  /** Two names that say what it is about. */
+  names: [string] | [string, string];
+  size: number;
+  /** Over the thick of it, where its name goes. */
+  x: number;
+  y: number;
+}
+
+/** What each region is about, biggest first: the two names whose ties stay most within it. */
+export function regionsOf(net: Network): Region[] {
+  const by: NetNode[][] = [];
+  for (const n of net.nodes.values()) if (n.region >= 0) (by[n.region] ??= []).push(n);
+  return by.map((list) => {
+    const inside = new Map(list.map((n) => [n.ref, net.links.get(n.ref)!.reduce((sum, l) => sum + (net.nodes.get(l.to)!.region === n.region ? l.s : 0), 0)]));
+    const ranked = [...list].sort((a, b) => inside.get(b.ref)! * Math.sqrt(b.events) - inside.get(a.ref)! * Math.sqrt(a.events) || a.ref.localeCompare(b.ref));
+    // A country and the topic about it carry one name.
+    const second = ranked.find((n) => n.l !== ranked[0].l && !n.l.includes(ranked[0].l) && !ranked[0].l.includes(n.l));
+    const sorted = (k: 'x' | 'y'): number[] => list.map((n) => n[k]).sort((a, b) => a - b);
+    const part = (k: 'x' | 'y', share: number): number => sorted(k)[Math.floor((list.length - 1) * share)];
+    return { lead: ranked[0].ref, names: second ? [ranked[0].ref, second.ref] : [ranked[0].ref], size: list.length, x: part('x', 0.5), y: part('y', 0.12) };
+  });
+}
+
+/** A part of the graph: a region, a subject, or the names a reader put together. */
+export type Scope = { k: 'group'; ref: string } | { k: 'subject'; topic: string } | { k: 'pick'; refs: readonly string[] };
+/** Names that tie the chosen ones to each other, drawn with them. */
+const MAX_BETWEEN = 24;
+
+/** The names in a part; null for all of it, or when the part is of nothing we know. */
+export function scopeRefs(net: Network, scope: Scope | null, topicsOf: (slug: string) => readonly string[]): Set<string> | null {
+  if (!scope) return null;
+  if (scope.k === 'group') {
+    const region = net.nodes.get(scope.ref)?.region ?? -1;
+    return region < 0 ? null : new Set([...net.nodes.values()].filter((n) => n.region === region).map((n) => n.ref));
+  }
+  if (scope.k === 'subject') {
+    const topics = [...net.nodes.values()].filter((n) => n.k === 't' && topicsOf(n.id).includes(scope.topic)).map((n) => n.ref);
+    return topics.length ? new Set(topics.flatMap((t) => [t, ...net.links.get(t)!.map((l) => l.to)])) : null;
+  }
+  const refs = scope.refs.filter((r) => net.nodes.has(r));
+  return refs.length ? new Set([...refs, ...between(net, refs)]) : null;
+}
+
+/** Names tied to two or more of `refs`, the ones that tie them most first. */
+export function between(net: Network, refs: readonly string[]): string[] {
+  const got = new Map<string, { n: number; s: number }>();
+  for (const r of refs) for (const l of net.links.get(r) ?? []) {
+    if (refs.includes(l.to)) continue;
+    const g = got.get(l.to) ?? { n: 0, s: 0 };
+    got.set(l.to, { n: g.n + 1, s: g.s + l.s });
+  }
+  return [...got].filter(([, g]) => g.n > 1).sort((a, b) => b[1].n - a[1].n || b[1].s - a[1].s || a[0].localeCompare(b[0])).slice(0, MAX_BETWEEN).map(([r]) => r);
+}
+
+/** The names with the most ties inside a part. */
+export function mostTied(net: Network, inside: ReadonlySet<string> | null, n: number, hidden?: ReadonlySet<Kind>): NetNode[] {
+  const list = [...net.nodes.values()].filter((x) => (!inside || inside.has(x.ref)) && !hidden?.has(x.kind));
+  const ties = new Map(list.map((x) => [x.ref, net.links.get(x.ref)!.filter((l) => !inside || inside.has(l.to)).length]));
+  return list.sort((a, b) => ties.get(b.ref)! - ties.get(a.ref)! || b.events - a.events || a.ref.localeCompare(b.ref)).slice(0, n);
+}
+
+/**
+ * Places of their own for a few names from all over the graph: at their usual
+ * ones a selection is two knots and the empty screen between them.
+ */
+export function arrange(net: Network, refs: readonly string[]): Map<string, Point> {
+  const list = refs.map((ref, i) => ({ ref, x: 500 + Math.cos(i * 2.4) * 60 * Math.sqrt(i + 0.5), y: 500 + Math.sin(i * 2.4) * 60 * Math.sqrt(i + 0.5) }));
+  const at = new Map(list.map((p) => [p.ref, p]));
+  for (let round = 0; round < 220; round++) {
+    const most = 26 * (1 - round / 220) + 0.5;
+    const push = new Map(list.map((p) => [p.ref, { x: (500 - p.x) * 0.012, y: (500 - p.y) * 0.012 }]));
+    const both = (a: string, b: string, x: number, y: number): void => {
+      const [p, q] = [push.get(a)!, push.get(b)!];
+      p.x += x; p.y += y; q.x -= x; q.y -= y;
+    };
+    list.forEach((a, i) => list.slice(i + 1).forEach((b) => {
+      const [dx, dy] = [a.x - b.x, a.y - b.y];
+      const f = 5200 / Math.max(80, dx * dx + dy * dy);
+      both(a.ref, b.ref, dx * f, dy * f);
+    }));
+    for (const a of list) for (const l of net.links.get(a.ref) ?? []) {
+      const b = a.ref < l.to ? at.get(l.to) : undefined;
+      if (b) both(a.ref, b.ref, (b.x - a.x) * l.s * 0.12, (b.y - a.y) * l.s * 0.12);
+    }
+    for (const p of list) {
+      const f = push.get(p.ref)!;
+      const k = Math.min(1, most / Math.max(1e-6, Math.hypot(f.x, f.y)));
+      p.x += f.x * k;
+      p.y += f.y * k;
+    }
+  }
+  return new Map(list.map((p) => [p.ref, { x: p.x, y: p.y }]));
+}

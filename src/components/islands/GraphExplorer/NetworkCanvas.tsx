@@ -5,7 +5,7 @@
  * what makes room for more of them.
  *
  * Every node is a button and the drawing is one Tab stop: the arrows move
- * from node to node. One finger scrolls the page, two move the drawing.
+ * from node to node. One finger scrolls the page until the drawing is zoomed.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { KIND_CLASS, placeNames, type Drawing, type Point } from '../../../lib/ontology/network';
@@ -105,7 +105,7 @@ export default function NetworkCanvas({ drawing, layout, ends, selected, way, la
     const was = pointers.current.get(e.pointerId);
     if (!was) return;
     const all = [...pointers.current.values()];
-    if (e.pointerType === 'touch' && all.length < 2) return;
+    if (e.pointerType === 'touch' && all.length < 2 && view.k === 1) return;
     const [dx, dy] = [e.clientX - was.x, e.clientY - was.y];
     if (!moved.current && Math.hypot(dx, dy) < 4) return;
     if (!moved.current) box.current!.setPointerCapture(e.pointerId);

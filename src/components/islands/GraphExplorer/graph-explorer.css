@@ -1,4 +1,4 @@
-/* Graph explorer (/graph/, /es/graph/). Tokens from src/styles/global.css; nothing animates; the kinds' colours are the map's four accents. */
+/* Graph explorer (/graph/, /es/graph/). Tokens from src/styles/global.css; nothing animates but the way from one part of the whole graph to another; the kinds' colours are the map's four accents. */
 
 .gx { display: flex; flex-direction: column; gap: 16px; font-family: var(--font-text); color: var(--text-primary); }
 .gx a { color: inherit; text-underline-offset: 3px; }
@@ -83,6 +83,29 @@
 .gx-node[aria-pressed='true'] .gx-dot { outline: 3px solid var(--selected-bg); outline-offset: 2px; }
 .gx-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: row-reverse; gap: 6px; }
 
+/* The whole graph */
+.gx-map { height: clamp(460px, 76vh, 820px); touch-action: pan-y; }
+.gx-canvas[data-zoomed='true'] { touch-action: none; }
+.gx-map[data-over='true'] { cursor: pointer; }
+.gx-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--font-text); }
+.gx-region { position: absolute; padding: 0 8px; overflow: hidden; border: 1px solid transparent; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--bg-secondary) 82%, transparent); font: 700 1.0625rem/1.1 var(--font-title); color: var(--text-primary); text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.gx-region:hover { border-color: var(--text-secondary); }
+.gx-head-whole { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.gx-head-whole > div:first-child { flex: 1 1 26rem; }
+.gx-head-whole .gx-search { flex: 1 1 18rem; max-width: 420px; }
+.gx-select { min-height: 32px; max-width: 12rem; padding: 0 8px; border: 1px solid var(--border-light); border-radius: var(--radius-pill); background: var(--bg-primary); font: 500 var(--size-control)/1.2 var(--font-text); color: var(--text-primary); }
+.gx-select[data-on='true'] { border-color: var(--selected-bg); background: var(--selected-bg); color: var(--selected-text); }
+.gx-select option { background: var(--bg-card); color: var(--text-primary); }
+.gx-names { margin: 0; padding: 0; list-style: none; }
+.gx-names li + li { border-top: 1px solid var(--border); }
+.gx-names :is(button, a) { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 40px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 1rem; line-height: 1.35; text-align: left; text-decoration: none; color: var(--text-primary); cursor: pointer; }
+.gx-names .gx-nb-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gx-names .gx-nb-evidence { flex: none; }
+.gx-names :is(button, a):hover .gx-nb-name { text-decoration: underline; text-underline-offset: 3px; }
+/* Said again over the drawing where what is beside it falls below it. */
+.gx-tip { display: none; }
+.gx-after { margin-top: 12px; }
+
 /* What ties two names */
 .gx-with .gx-h2 { scroll-margin-top: calc(var(--site-header-h, 56px) + 12px); }
 .gx-with .gx-actions { margin: 4px 0 10px; }
@@ -138,7 +161,14 @@ a.gx-event-title:hover { text-decoration: underline; }
 .gx-arc-choice { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: var(--size-control); text-align: left; color: var(--text-primary); background: none; border: 1px solid var(--border); border-radius: var(--radius-panel); cursor: pointer; }
 .gx-arc-choice[aria-current='true'] { border-color: var(--text-primary); }
 
+/* The drawing takes the room there is; the words stay in line with the menu. */
+@media (min-width: 1140px) {
+  .gx-body { --gx-wide: min(1520px, 100vw - 64px); width: var(--gx-wide); margin-left: calc((100% - var(--gx-wide)) / 2); grid-template-columns: minmax(0, 1fr) 350px; }
+}
 @media (max-width: 860px) {
   .gx-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .gx-canvas { height: min(66vh, 520px); min-height: 380px; }
+  .gx-select { flex: 1 1 6.5rem; min-width: 0; font-size: 1rem; }
+  .gx-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -6px 0 0; }
+  .gx-tip strong { flex: 1 1 100%; font-size: 1rem; }
 }

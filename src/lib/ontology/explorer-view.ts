@@ -131,10 +131,15 @@ export interface ExplorerState {
   more: string[];
   /** Kinds of node left out. */
   hide: Kind[];
+  /** Without a node, the part of the whole graph on the screen: the region of a name… */
+  group?: string;
+  /** …or the names the reader put together (`topic` is the third: a subject). */
+  pick: string[];
 }
 
-export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all', depth: 2, more: [], hide: [] };
+export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all', depth: 2, more: [], hide: [], pick: [] };
 const MAX_MORE = 8;
+export const MAX_PICK = 12;
 
 const NODE_ID = /^[A-Za-z0-9_-]{1,120}$/;
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -155,13 +160,16 @@ export function decodeExplorerState(search: string | URLSearchParams): ExplorerS
   const node = parseNodeRef(p.get('node'));
   if (node) state.node = node;
   const other = parseNodeRef(p.get('with'));
-  if (node && other) state.with = other;
+  if (other) state.with = other;
   const to = parseNodeRef(p.get('to'));
   if (node && to && to.k !== 'h') state.to = to;
   const depth = Number(p.get('depth'));
   if (depth === 1 || depth === 2 || depth === 3) state.depth = depth;
   state.more = (p.get('more') ?? '').split(',').filter((r) => parseNodeRef(r)).slice(0, MAX_MORE);
   state.hide = KINDS.filter((k) => (p.get('hide') ?? '').split(',').includes(k));
+  const group = parseNodeRef(p.get('group'));
+  if (!node && group) state.group = nodeRefString(group);
+  state.pick = [...new Set((p.get('pick') ?? '').split(','))].filter((r) => parseNodeRef(r)).slice(0, MAX_PICK);
   const view = p.get('view');
   if (view && (VIEWS as readonly string[]).includes(view)) state.view = view as ExplorerView;
   const period = p.get('period');
@@ -189,13 +197,15 @@ export function encodeExplorerState(state: ExplorerState): URLSearchParams {
   if (state.depth !== DEFAULT_STATE.depth) p.set('depth', String(state.depth));
   if (state.more.length) p.set('more', state.more.join(','));
   if (state.hide.length) p.set('hide', state.hide.join(','));
+  if (state.group) p.set('group', state.group);
+  if (state.pick.length) p.set('pick', state.pick.join(','));
   return p;
 }
 
 /** `pathname?query#hash` for `state`, other query keys left as they were. */
 export function explorerUrl(state: ExplorerState, current: { pathname: string; search: string; hash?: string }): string {
   const p = new URLSearchParams(current.search);
-  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc', 'to', 'depth', 'more', 'hide']) p.delete(k);
+  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc', 'to', 'depth', 'more', 'hide', 'group', 'pick']) p.delete(k);
   for (const [k, v] of encodeExplorerState(state)) p.set(k, v);
   // ':' needs no escaping in a query; `node=e:Q30` reads better than `e%3AQ30` in a shared link.
   const q = p.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
@@ -205,7 +215,9 @@ export function explorerUrl(state: ExplorerState, current: { pathname: string; s
 /** Whether going from `a` to `b` is a navigation (new history entry) rather than a filter change. */
 export function isNavigation(a: ExplorerState, b: ExplorerState): boolean {
   const ref = (s: ExplorerState) => [s.node, s.with, s.to].map((n) => (n ? nodeRefString(n) : '')).join(' ');
-  return ref(a) !== ref(b) || a.view !== b.view || (a.arc ?? '') !== (b.arc ?? '');
+  // In the whole graph a subject is a place to go, not a filter.
+  const part = (s: ExplorerState) => (s.node ? '' : `${s.group ?? ''} ${s.topic ?? ''}`);
+  return ref(a) !== ref(b) || part(a) !== part(b) || a.view !== b.view || (a.arc ?? '') !== (b.arc ?? '');
 }
 
 // ── Filters ──

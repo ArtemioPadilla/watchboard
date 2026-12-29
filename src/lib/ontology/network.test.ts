@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildNetwork, hasMore, neighbourhood, placeNames, readNetwork, ringLayout, routes, routesDrawing, routesLayout, wayTo, type NetworkNode } from './network';
+import { arrange, between, buildNetwork, hasMore, mostTied, neighbourhood, placeNames, readNetwork, regionsOf, ringLayout, routes, routesDrawing, routesLayout, scopeRefs, wayTo, type NetworkNode } from './network';
+import { placeNetwork } from './network-layout';
 
 const node = (ref: string, s: string | 0 = 'person', events = 20): NetworkNode => [ref, ref.slice(2), 0, s, events, 1];
 /** a – b – c – d, a – hub – d with thin ties, and e tied to nobody often enough. */
@@ -92,5 +93,60 @@ describe('where they stand', () => {
       for (const o of names) if (o !== n) expect(n.x < o.x + o.w && o.x < n.x + n.w && n.y < o.y + o.h && o.y < n.y + n.h, `${n.ref} on ${o.ref}`).toBe(false);
     }
     expect(placeNames(items, { w: 380, h: 260 }, new Set(['e:59'])).has('e:59')).toBe(true);
+  });
+});
+
+describe('the whole graph', () => {
+  // Two knots of twelve, one thread between them, and a name tied to nobody.
+  const names = ['a', 'b'].flatMap((k) => Array.from({ length: 12 }, (_, i) => node(`e:${k}${i}`, 'person', 30 - i)));
+  const together = new Map<string, number>([['e:a0|e:b0', 3]]);
+  for (const k of ['a', 'b']) for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if ((i + j) % 2 || i === 0) together.set(`e:${k}${i}|e:${k}${j}`, 10);
+  const raw = buildNetwork([...names, node('e:alone'), node('t:topic', 0, 40)], new Map([...together, ['e:a1|t:topic', 9], ['e:a2|t:topic', 9]]));
+  const at = placeNetwork(raw);
+  const whole = readNetwork({ ...raw, nodes: raw.nodes.map((n, i) => [n[0], n[1], n[2], n[3], n[4], n[5], at.region[i], at.x[i], at.y[i]]) });
+
+  it('what is told together is one region, apart from the other, the same at every build', () => {
+    const of = (ref: string) => whole.nodes.get(ref)!.region;
+    expect(new Set(names.slice(0, 12).map((n) => of(n[0]))).size).toBe(1);
+    expect(new Set(names.slice(12).map((n) => of(n[0]))).size).toBe(1);
+    expect(of('e:a0')).not.toBe(of('e:b0'));
+    expect(of('t:topic')).toBe(of('e:a0'));
+    expect(of('e:alone')).toBe(-1);
+    expect(placeNetwork(raw)).toEqual(at);
+    expect(placeNetwork({ nodes: [node('e:alone')], links: [] }).region).toEqual([-1]);
+  });
+
+  it('every name has a place of its own', () => {
+    const spots = [...whole.nodes.values()].filter((n) => n.region >= 0);
+    for (const n of spots) expect(n.x >= 0 && n.x <= 1000 && n.y >= 0 && n.y <= 1000).toBe(true);
+    expect(new Set(spots.map((n) => `${n.x} ${n.y}`)).size).toBe(spots.length);
+  });
+
+  it('a region is found by any of its names, and is called by two of them', () => {
+    const regions = regionsOf(whole);
+    expect(regions.map((r) => r.size)).toEqual([13, 12]);
+    for (const r of regions) expect(r.names).toHaveLength(2);
+    expect(scopeRefs(whole, { k: 'group', ref: 'e:b7' }, () => [])!.size).toBe(12);
+    expect(scopeRefs(whole, { k: 'group', ref: 'e:nobody' }, () => [])).toBeNull();
+    expect(scopeRefs(whole, { k: 'group', ref: 'e:alone' }, () => [])).toBeNull();
+  });
+
+  it('a subject is its topics and the names tied to them', () => {
+    expect(scopeRefs(whole, { k: 'subject', topic: 'x' }, () => ['x'])).toEqual(new Set(['t:topic', 'e:a1', 'e:a2']));
+    expect(scopeRefs(whole, { k: 'subject', topic: 'y' }, () => ['x'])).toBeNull();
+  });
+
+  it('a selection brings the names that tie it, with places of its own', () => {
+    expect(between(whole, ['e:a1', 'e:a2'])).toContain('t:topic');
+    expect(between(whole, ['e:a1'])).toEqual([]);
+    const refs = [...scopeRefs(whole, { k: 'pick', refs: ['e:a1', 'e:b1', 'e:gone'] }, () => [])!];
+    expect(refs.slice(0, 2)).toEqual(['e:a1', 'e:b1']);
+    const places = [...arrange(whole, refs).values()];
+    places.forEach((p, i) => places.slice(i + 1).forEach((q) => expect(Math.hypot(p.x - q.x, p.y - q.y)).toBeGreaterThan(15)));
+  });
+
+  it('the most tied of a part count only its own ties', () => {
+    expect(mostTied(whole, null, 1)[0].ref).toBe('e:a0');
+    expect(mostTied(whole, new Set(['e:a0', 'e:a1', 't:topic']), 1)[0].ref).toBe('e:a1');
   });
 });
