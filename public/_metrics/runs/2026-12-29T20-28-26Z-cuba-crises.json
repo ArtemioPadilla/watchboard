@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-29T20:28:26Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQY3ctSTFRYWN2cVhnR2JHTVNRODNHdTN0QWVNbmdYSWNFX1NYOEFPM1ltdTdqNXM0UFRoS0cxOGJhRUJ1Y3NzcVF3dlVWU0lVQWw5UE5LVHNtN3lHZmE2aThuOXB4WWJRNXYzT0dsLWlWNnI5TnNvTXBRN1hUTjZoMXlR?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcUM1Y2tTT0IySUZTTDZ4VnFHM0VaeGZxZUk5Sm5NT196cUVJNWoyZ1ZoY0IyX0ZuZUwyVXR3d09fNS1SUmdXMHdfNjFacHRyX3ZCSG1odGgzUlh0ZUxrVVNNTzBTRUpIVUdvSEZ1ZFRXSFYxMS0xdEd1UzlGeml2anRQaWEzM29BdjBmOWhYVzlEUDJNcTBibEtOOUxyQno5NkdTb9IBpAFBVV95cUxNR2EwOXkwQy1hYWVROGVvckVVbTBIUnB1UEhrTzN1TDJKMFAwZnJGMjNheHNOeXVsU1MtVmkwSXdfM3dXcWgwSUs5WWx2RlJPVWpGdUlRT1g3T0Y1QzFDOHQ5STZYVGRiSU1FNHpTdl9RY0s5MzBydUYzZ29BMlV1eEFNMHNaazZXUEoxT08yTHBqZmRKUW94X19fWTRLMHJKUVc1QQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://t.me/insiderpaper/46771",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
