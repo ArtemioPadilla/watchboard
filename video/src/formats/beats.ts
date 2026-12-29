@@ -68,11 +68,37 @@ export const kickerScale = (left: string, right: string | undefined, width: numb
 /** Longer headlines get a smaller size so four lines still fit above the map. */
 export const headlineSize = (text: string) => (text.length <= 48 ? 84 : text.length <= 66 ? 74 : text.length <= 84 ? 64 : 56);
 export const HEADLINE = { top: 336, width: 866 };
-/** Where the headline ends, by its likely height (lines × size). */
-export function headlineBottom(headline: string): number {
+/** Width of a letter of the headline's type (Inter Tight, 800), in thousandths of its size. An accent does not change it. */
+const LETTER: Record<string, number> = {
+  ' ': 188, a: 562, b: 610, c: 568, d: 610, e: 573, f: 369, g: 612, h: 610, i: 256, j: 256, k: 566, l: 256, m: 900, n: 608, o: 591, p: 610, q: 610, r: 393, s: 547, t: 369, u: 607, v: 567, w: 834, x: 557, y: 567, z: 554,
+  A: 743, B: 636, C: 732, D: 702, E: 589, F: 557, G: 738, H: 720, I: 257, J: 551, K: 674, L: 542, M: 896, N: 701, O: 760, P: 624, Q: 762, R: 634, S: 632, T: 649, U: 697, V: 743, W: 1035, X: 710, Y: 717, Z: 652,
+  '1': 414, '.': 327, ',': 343, ':': 327, ';': 334, "'": 329, '’': 347, '!': 334, '¡': 327, '-': 443, '–': 500, '%': 847, '/': 373, '(': 354, ')': 354,
+};
+const HEADLINE_SPACING = -2;
+const widthOf = (text: string, size: number) =>
+  [...text.normalize('NFD').replace(/\p{M}/gu, '')].reduce((n, c) => n + ((LETTER[c] ?? 662) / 1000) * size + HEADLINE_SPACING, 0);
+
+/**
+ * Lines the headline takes, broken at the same places a browser breaks it.
+ * Counting characters is not enough: long words leave room at the end of
+ * each line, and in Spanish that is often one line more.
+ */
+export function headlineLines(headline: string): number {
   const size = headlineSize(headline);
-  const lines = Math.min(5, Math.ceil(headline.length / Math.floor(HEADLINE.width / (size * 0.52))));
-  return HEADLINE.top + lines * size * 1.03;
+  let lines = 1;
+  let x = 0;
+  for (const word of headline.trim().split(/(?<=[\s–-])/)) {
+    if (x > 0 && x + widthOf(word.trimEnd(), size) > HEADLINE.width) {
+      lines++;
+      x = 0;
+    }
+    x += widthOf(word, size);
+  }
+  return lines;
+}
+/** Where the headline ends (lines × size). */
+export function headlineBottom(headline: string): number {
+  return HEADLINE.top + headlineLines(headline) * headlineSize(headline) * 1.03;
 }
 /** The context line under it: 40 px type, 1.2 line height, at least 40 characters a line. */
 export const CONTEXT = { gap: 36, size: 40, leading: 48, chars: 40 };
