@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-29T04:08:11.573Z",
+  "scope": "cuba-crises",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"cuba-crises/democrats-push-war-powers-measure-on-cuba-strikes-dec-28","date":"2026-12-28","title":"Democrats push war powers measure to block more US strikes on Cuba","proposed":"hp_20261228_3303da","outcome":"rejected","rule":"no-shared-article","target":"context-id","with":["trump-presidencies/lawmakers-rebuke-trump-cuba-strike-war-powers-dec-28"],"articles":[],"reason":"cites no article any member cites within 2 days (roundups excluded), and the texts do not agree (29 %)"}
+  ]
+}
