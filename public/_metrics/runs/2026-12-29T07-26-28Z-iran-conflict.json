@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-29T07:26:28Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5s3xj4fua2a",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5rupnea7k23",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNb1NBZjFaQVdZTlhaRko2LWdqYnBmaGhGbElpUVl3TWN6d216SHJlaHp2T0hQRHVqdlVkdlJ1LUJOelJiNXlzaTJFWWdaZWFxbzlmR2FpaUxjT284QWtJSHlTdWpYdmdNVjdhZklYS0xGQUV5cW1JQUxPaDBsVklreExYSmxjcVNiUDkyVWxKQm1sMXE5WFE?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
