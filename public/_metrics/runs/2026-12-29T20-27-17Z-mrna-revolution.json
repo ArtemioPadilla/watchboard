@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-29T20:27:17Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mrna-revolution"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSVBmTnBETXhqUnhKTWxEWkhIWXF6TDREYWtSVU02SGtmVi1TWDZjWjhmMGwxYzN4QnlodUVfRDRtTEh3SW1ucUhsZ1gtS3YyWDV5SzRWZW5GdkxTV2ZuRTdnM1U0NVpCbHo2MWJaT3hvdXpsUHNtT0dkcTJpVnNvMHNHOU5aek84SjdVcVVtM2E5UDl3MUlzWXVUekZUSld3WTVQakJUdk5rSDZJZmp4eXgxUE5uTHdQaVlSNjF6S0YxM0l5WjRvRm5n?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOXzNuaVBqQnFNNEJOcE5VWW45N201OEx4N0xYb2VOYlhlUnhGaldWLVFXZkRiMlZZbkNBZG50dkVnc29QTnFVQXY2QTM5ei0yYkI2a1JRYVlnZVdGUzZtVkRBZW1IbFc0Q2ZpM1c5N2hPd1VGWVB4SVA4clFFb2lzRnpuRWRjZm1ZVE5nLVV5cG1md0tQc2NMS1NSRHJ0X1RUVmZCWXZDaGl3VUxlWEhTLXV3VEJfM3pq?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
