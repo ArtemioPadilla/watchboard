@@ -31,18 +31,12 @@
   {
     "id": "peso-usd-rate",
     "label": "Tipo de cambio peso / dólar",
-    "value": "19.94 MXN",
+    "value": "19.96 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
+    "source": "ECB reference rates (via Frankfurter), 2026-12-28",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "deltaDetail": {
-      "value": 0.27,
-      "direction": "up",
-      "period": "vs Nov 26, 2026"
-    },
-    "sourceUrl": "https://api.frankfurter.dev/v1/2026-12-24?base=USD&symbols=MXN"
+    "lastUpdated": "2026-12-29",
+    "delta": "+0.1% since Dec 24, +2.3% in 30 days, +10.1% in 90 days"
   },
   {
     "id": "mexico-homicide-decline",

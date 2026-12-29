@@ -3,13 +3,9 @@
     "id": "brent",
     "label": "Petróleo Brent, por barril",
     "value": "$93.05",
-    "change": "+1.1% since Dec 21, +0.3% in 30 days, -18.3% in 90 days",
+    "change": "+1.1% since Dec 21, +0.3% in 30 days, -19.7% in 90 days",
     "direction": "up",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 113.96
-      },
       {
         "date": "2026-09-30",
         "value": 115.91
@@ -258,19 +254,15 @@
     },
     "color": "amber",
     "source": "U.S. Energy Information Administration, 2026-12-22",
-    "lastUpdated": "2026-12-28"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "wti",
     "label": "Petróleo WTI, por barril",
     "value": "$86.64",
-    "change": "+2.6% since Dec 21, -1.1% in 30 days, -9.9% in 90 days",
+    "change": "+2.6% since Dec 21, -1.1% in 30 days, -10.8% in 90 days",
     "direction": "up",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 96.16
-      },
       {
         "date": "2026-09-30",
         "value": 97.18
@@ -515,19 +507,15 @@
     },
     "color": "amber",
     "source": "U.S. Energy Information Administration, 2026-12-22",
-    "lastUpdated": "2026-12-28"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "usd-mxn",
     "label": "Pesos mexicanos por dólar",
-    "value": "19.94 MXN",
-    "change": "-0.5% since Dec 23, +3.5% in 30 days, +11.4% in 90 days",
-    "direction": "down",
+    "value": "19.96 MXN",
+    "change": "+0.1% since Dec 24, +2.3% in 30 days, +10.1% in 90 days",
+    "direction": "up",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 17.9
-      },
       {
         "date": "2026-09-30",
         "value": 18.13
@@ -775,6 +763,10 @@
       {
         "date": "2026-12-24",
         "value": 19.94
+      },
+      {
+        "date": "2026-12-28",
+        "value": 19.96
       }
     ],
     "seriesSource": {
@@ -783,20 +775,16 @@
       "tier": 1
     },
     "color": "blue",
-    "source": "ECB reference rates (via Frankfurter), 2026-12-24",
-    "lastUpdated": "2026-12-28"
+    "source": "ECB reference rates (via Frankfurter), 2026-12-28",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "eur-usd",
     "label": "Dólares por euro",
-    "value": "$1.0695",
-    "change": "+0.2% since Dec 23, -2.4% in 30 days, -5.8% in 90 days",
-    "direction": "up",
+    "value": "$1.0677",
+    "change": "-0.2% since Dec 24, -2.6% in 30 days, -6.0% in 90 days",
+    "direction": "down",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 1.1355
-      },
       {
         "date": "2026-09-30",
         "value": 1.1355
@@ -1044,6 +1032,10 @@
       {
         "date": "2026-12-24",
         "value": 1.0695
+      },
+      {
+        "date": "2026-12-28",
+        "value": 1.0677
       }
     ],
     "seriesSource": {
@@ -1052,20 +1044,16 @@
       "tier": 1
     },
     "color": "blue",
-    "source": "ECB reference rates (via Frankfurter), 2026-12-24",
-    "lastUpdated": "2026-12-28"
+    "source": "ECB reference rates (via Frankfurter), 2026-12-28",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "usd-jpy",
     "label": "Yenes japoneses por dólar",
-    "value": "¥162.0",
-    "change": "+0.1% since Dec 23, +1.8% in 30 days, +3.1% in 90 days",
+    "value": "¥162.6",
+    "change": "+0.4% since Dec 24, +1.9% in 30 days, +3.5% in 90 days",
     "direction": "up",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 157.1
-      },
       {
         "date": "2026-09-30",
         "value": 157
@@ -1313,6 +1301,10 @@
       {
         "date": "2026-12-24",
         "value": 162
+      },
+      {
+        "date": "2026-12-28",
+        "value": 162.6
       }
     ],
     "seriesSource": {
@@ -1321,20 +1313,16 @@
       "tier": 1
     },
     "color": "blue",
-    "source": "ECB reference rates (via Frankfurter), 2026-12-24",
-    "lastUpdated": "2026-12-28"
+    "source": "ECB reference rates (via Frankfurter), 2026-12-28",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "us-10y",
     "label": "Rendimiento del bono del Tesoro de EE. UU. a 10 años",
     "value": "5.04%",
-    "change": "+0.01 pp since Dec 23, +0.13 pp in 30 days, -0.22 pp in 90 days",
+    "change": "0.00 pp since Dec 24, +0.10 pp in 30 days, -0.25 pp in 90 days",
     "direction": "up",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 5.26
-      },
       {
         "date": "2026-09-30",
         "value": 5.29
@@ -1570,6 +1558,10 @@
       {
         "date": "2026-12-24",
         "value": 5.04
+      },
+      {
+        "date": "2026-12-28",
+        "value": 5.04
       }
     ],
     "seriesSource": {
@@ -1578,20 +1570,16 @@
       "tier": 1
     },
     "color": "blue",
-    "source": "U.S. Department of the Treasury, 2026-12-24",
-    "lastUpdated": "2026-12-28"
+    "source": "U.S. Department of the Treasury, 2026-12-28",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "gold",
     "label": "Oro, una onza (precio del token PAXG)",
-    "value": "$3,598",
-    "change": "-0.4% since Dec 26, -1.4% in 30 days, -14.2% in 90 days",
+    "value": "$3,580",
+    "change": "-0.5% since Dec 27, -1.9% in 30 days, -14.0% in 90 days",
     "direction": "down",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 4192
-      },
       {
         "date": "2026-09-30",
         "value": 4162
@@ -1947,6 +1935,10 @@
       {
         "date": "2026-12-27",
         "value": 3598
+      },
+      {
+        "date": "2026-12-28",
+        "value": 3580
       }
     ],
     "seriesSource": {
@@ -1955,20 +1947,16 @@
       "tier": 3
     },
     "color": "amber",
-    "source": "Coinbase Exchange, 2026-12-27",
-    "lastUpdated": "2026-12-28"
+    "source": "Coinbase Exchange, 2026-12-28",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "bitcoin",
     "label": "Bitcoin",
-    "value": "$49,249",
-    "change": "-0.1% since Dec 26, -17.7% in 30 days, -41.1% in 90 days",
+    "value": "$48,965",
+    "change": "-0.6% since Dec 27, -17.5% in 30 days, -41.4% in 90 days",
     "direction": "down",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 83638
-      },
       {
         "date": "2026-09-30",
         "value": 83556
@@ -2324,6 +2312,10 @@
       {
         "date": "2026-12-27",
         "value": 49249
+      },
+      {
+        "date": "2026-12-28",
+        "value": 48965
       }
     ],
     "seriesSource": {
@@ -2332,20 +2324,16 @@
       "tier": 3
     },
     "color": "green",
-    "source": "Coinbase Exchange, 2026-12-27",
-    "lastUpdated": "2026-12-28"
+    "source": "Coinbase Exchange, 2026-12-28",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "ether",
     "label": "Ether",
-    "value": "$1,578",
-    "change": "0.0% since Dec 26, -5.0% in 30 days, -41.1% in 90 days",
+    "value": "$1,573",
+    "change": "-0.3% since Dec 27, -4.4% in 30 days, -41.4% in 90 days",
     "direction": "down",
     "series": [
-      {
-        "date": "2026-09-29",
-        "value": 2677
-      },
       {
         "date": "2026-09-30",
         "value": 2684
@@ -2701,6 +2689,10 @@
       {
         "date": "2026-12-27",
         "value": 1578
+      },
+      {
+        "date": "2026-12-28",
+        "value": 1573
       }
     ],
     "seriesSource": {
@@ -2709,7 +2701,7 @@
       "tier": 3
     },
     "color": "green",
-    "source": "Coinbase Exchange, 2026-12-27",
-    "lastUpdated": "2026-12-28"
+    "source": "Coinbase Exchange, 2026-12-28",
+    "lastUpdated": "2026-12-29"
   }
 ]

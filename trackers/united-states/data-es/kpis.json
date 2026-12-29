@@ -86,15 +86,15 @@
   {
     "id": "market-sp500-record",
     "label": "Índice S&P 500",
-    "value": "7,430.93",
+    "value": "7,418.97",
     "color": "green",
-    "source": "AP via The Korea Times (Dec 24, 2026 close)",
+    "source": "CNBC (Dec 28, 2026 close)",
     "contested": false,
-    "delta": "+52.49 points on Dec 24",
-    "trend": "up",
-    "lastUpdated": "2026-12-28",
-    "sourceUrl": "https://www.koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week",
-    "deltaDetail": {"value":52.49,"direction":"up","period":"24h"}
+    "delta": "-11.96 points on Dec 28",
+    "trend": "down",
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+    "deltaDetail": {"value":-11.96,"direction":"down","period":"24h"}
   },
   {
     "id": "oil-price-wti",
@@ -153,13 +153,13 @@
   {
     "id": "us-national-debt",
     "label": "Deuda nacional de EE. UU.",
-    "value": "$40.83T",
+    "value": "$40.87T",
     "color": "red",
-    "source": "US Treasury, Debt to the Penny, Dec 23, 2026",
+    "source": "US Treasury, Debt to the Penny, Dec 24, 2026",
     "contested": false,
     "trend": "up",
-    "deltaDetail": {"value":0.06,"direction":"up","period":"vs Nov 25, 2026"},
-    "lastUpdated": "2026-12-28",
+    "deltaDetail": {"value":0.1,"direction":"up","period":"vs Nov 25, 2026"},
+    "lastUpdated": "2026-12-29",
     "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
   {
@@ -192,7 +192,7 @@
       "direction": "down",
       "period": "vs Oct 2026"
     },
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-29",
     "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE"
   },
   {
@@ -226,7 +226,7 @@
       "direction": "up",
       "period": "vs Sep 2026"
     },
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-29",
     "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL"
   },
   {
