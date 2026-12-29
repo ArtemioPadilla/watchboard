@@ -8,6 +8,7 @@
  * integration actually emit them.
  */
 import { describe, it, expect } from 'vitest';
+import { subjectRedirects } from '../src/lib/subjects-node';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getSeoIndex } from '../src/lib/seo-index';
@@ -133,7 +134,14 @@ describe.skipIf(!hasDist)('built site SEO', () => {
       expect(fs.existsSync(path.join(DIST, 'es', 'entity', id, 'index.html')), `es/entity/${id}`).toBe(true);
     }
     const built = fs.readdirSync(path.join(DIST, 'entity')).filter((d) => fs.existsSync(path.join(DIST, 'entity', d, 'index.html')));
-    expect(built.sort()).toEqual([...ids].sort());
+    // A name we follow has its topic's page: its old address only goes there, in both languages.
+    const moved = subjectRedirects(process.cwd());
+    const followed = Object.keys(moved).filter((p) => p.startsWith('/entity/')).map((p) => p.split('/')[2]);
+    expect(built.sort()).toEqual([...ids, ...followed].sort());
+    for (const [from, to] of Object.entries(moved)) {
+      expect(fs.readFileSync(path.join(DIST, from, 'index.html'), 'utf8'), from).toMatch(new RegExp(`http-equiv="refresh" content="0;url=${to}"`));
+      expect(fs.existsSync(path.join(DIST, to, 'index.html')), to).toBe(true);
+    }
     const first = entries.get(`${SITE}/es/entity/${ids[0]}/`)!;
     expect(first).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}/);
     expect(first).toMatch(/hreflang="x-default" href="https:\/\/watchboard\.dev\/entity\//);
