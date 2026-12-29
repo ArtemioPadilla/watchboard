@@ -27,6 +27,7 @@ import { asName } from './entity-pages';
 import { entityDescription } from './entity-description';
 import { groupOf, searchKey, typeGroup } from './explorer-view';
 import { buildNetwork, type NetworkFile, type NetworkNode } from './network';
+import { placeNetwork } from './network-layout';
 
 export const EXPLORER_VERSION = 2;
 /** Neighbours kept per node and per kind of neighbour, strongest evidence first. */
@@ -410,6 +411,12 @@ export function toExplorerArcs(arcs: Arc[], events: ReadonlyMap<string, Explorer
   }));
 }
 
+/** Each node with its region and its place. */
+function placed(net: NetworkFile): NetworkFile {
+  const at = placeNetwork(net);
+  return { ...net, nodes: net.nodes.map((n, i): NetworkNode => [n[0], n[1], n[2], n[3], n[4], n[5], at.region[i], at.x[i], at.y[i]]) };
+}
+
 export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
   const { input, graph, events } = b;
   const catalog = new Map(input.entities.map((e) => [e.id, e]));
@@ -696,7 +703,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
     nodes,
     rows: rowFiles,
     events: all.map((e) => toExplorerEvent(e, arcOf)),
-    network: buildNetwork(netNodes, together),
+    network: placed(buildNetwork(netNodes, together)),
     arcs: b.arcs,
   };
 }

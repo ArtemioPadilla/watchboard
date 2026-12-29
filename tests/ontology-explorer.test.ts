@@ -10,7 +10,7 @@ import { loadGraph } from '../src/lib/ontology/graph-node';
 import { buildExplorerFromDisk, readExplorerEvents } from '../src/lib/ontology/explorer-node';
 import { readTrackerEvents } from '../src/lib/ontology/entity-pages-node';
 import { EVENTS_PER_FILE, type ExplorerOutput } from '../src/lib/ontology/explorer';
-import { neighbourhood, readNetwork, routes, wayTo } from '../src/lib/ontology/network';
+import { neighbourhood, readNetwork, regionsOf, routes, wayTo } from '../src/lib/ontology/network';
 import { getExplorerPairs } from '../src/lib/ontology/explorer-node';
 import { PER_FILE } from '../src/components/islands/GraphExplorer/graph-data';
 
@@ -73,6 +73,20 @@ describe('graph explorer on the real corpus', () => {
     for (const [a, b] of pairs) expect(routes(net, `e:${a.id}`, `e:${b.id}`).length, `${a.l} – ${b.l}`).toBeGreaterThan(0);
   });
 
+  it('the whole graph has regions, every tied name a place in one, and none swallows it', () => {
+    const net = readNetwork(out.network);
+    const regions = regionsOf(net);
+    expect(regions.length).toBeGreaterThan(8);
+    expect(regions.length).toBeLessThan(40);
+    expect(regions[0].size).toBeLessThan(net.nodes.size / 4);
+    const without = [...net.nodes.values()].filter((n) => (n.region < 0) !== (net.links.get(n.ref)!.length === 0)).map((n) => n.ref);
+    expect(without).toEqual([]);
+    // Told together by the news of any month.
+    const of = (ref: string) => net.nodes.get(ref)!.region;
+    expect(of('e:Q159')).toBe(of('e:Q212'));
+    expect(of('e:Q159')).not.toBe(of('e:Q96'));
+  });
+
   it('titles and links in Spanish where the site has them (plan 8.4)', () => {
     const translated = out.events.filter((e) => e.es);
     expect(translated.length).toBeGreaterThan(100);
@@ -103,7 +117,7 @@ describe('graph explorer on the real corpus', () => {
   it('stays small: the page-load index under 32 KB, search under 220 KB, the network under 170 KB, each node under 32 KB, its rows under 256 KB, the whole under 24 MB', () => {
     expect(size(out.index)).toBeLessThan(32_000);
     expect(size(out.search)).toBeLessThan(220_000);
-    // ~50 KB gzipped, fetched with the first node.
+    // ~55 KB gzipped, fetched with the first node.
     expect(size(out.network)).toBeLessThan(170_000);
     const sizes = out.nodes.map((n) => size(n.file));
     expect(Math.max(...sizes)).toBeLessThan(32_000);

@@ -41,6 +41,10 @@ test('search → focus → navigate → back, with the state in the URL', async 
   // Keyboard path: the first option is active, Enter focuses it.
   await search.press('Enter');
 
+  // Found in the whole graph first, and from there to its own network.
+  await expect(page.locator('#gx-chosen-heading')).toBeFocused();
+  await expect(page.locator('#gx-chosen-heading')).toHaveText('Iran');
+  await page.getByTestId('graph-own-network').click();
   const heading = page.locator('#gx-node-heading');
   await expect(heading).toHaveText('Iran');
   await expect(heading).toBeFocused();
@@ -130,6 +134,78 @@ test('past the first step: the way to a name, its own connections added, and the
   expect(await axeViolations(page), 'axe on the ways between two').toEqual([]);
   await page.getByTestId('graph-routes-back').click();
   await expect(page.locator('#gx-node-heading')).toHaveText('Claudia Sheinbaum');
+});
+
+test('the whole graph: a region, a name in it, a selection, and back', async ({ page }) => {
+  await page.goto('./es/graph/');
+  await waitForExplorer(page);
+  const whole = page.getByTestId('graph-whole');
+  const map = page.getByTestId('graph-map');
+  const names = async () => Number(await map.getAttribute('data-names'));
+  await expect(whole).toHaveAttribute('data-scope', 'all');
+  const all = await names();
+  expect(all).toBeGreaterThan(500);
+  await expect(map.locator('.gx-region').first()).toBeVisible();
+
+  // A region pressed on the drawing is the only part left on it, and in the link.
+  await map.locator('.gx-region').first().click();
+  await expect(whole).toHaveAttribute('data-scope', 'group');
+  await expect(page).toHaveURL(/group=[et]:/);
+  await expect.poll(names).toBeLessThan(all / 3);
+  await expect(map).toHaveAttribute('data-zoomed', 'false');
+  expect(await axeViolations(page), 'axe on a region').toEqual([]);
+
+  // Its most connected names: choose two, and look at them alone.
+  const side = page.getByTestId('graph-whole-side');
+  const first = await side.locator('.gx-names button').first().getAttribute('data-node');
+  await side.locator('.gx-names button').first().click();
+  await expect(page.getByTestId('graph-chosen')).toHaveAttribute('data-node', first!);
+  await page.getByTestId('graph-pick').click();
+  await side.locator('.gx-names button').first().click();
+  await expect(page.getByTestId('graph-chosen')).not.toHaveAttribute('data-node', first!);
+  await page.getByTestId('graph-pick').click();
+  await page.locator('[data-part="pick"]').click();
+  await expect(whole).toHaveAttribute('data-scope', 'pick');
+  await expect(side.locator('a[href*="with="]')).toHaveCount(1);
+
+  // Back to all of it, and out of the selection by the browser's own button.
+  await page.locator('[data-part="all"]').click();
+  await expect(whole).toHaveAttribute('data-scope', 'all');
+  expect(await names()).toBe(all);
+  await page.goBack();
+  await expect(whole).toHaveAttribute('data-scope', 'pick');
+
+  // A subject, and a kind left out.
+  await page.locator('[data-part="all"]').click();
+  await page.locator('select[data-part="subject"]').selectOption({ index: 1 });
+  await expect(whole).toHaveAttribute('data-scope', 'subject');
+  const subject = await names();
+  await page.locator('[data-kind="place"]').click();
+  await expect.poll(names).toBeLessThan(subject);
+});
+
+test('a name is pressed on the canvas, and its own network leads back to the whole', async ({ page }) => {
+  await page.goto('./es/graph/?group=e:Q96');
+  await waitForExplorer(page);
+  const map = page.getByTestId('graph-map');
+  await expect(map).toHaveAttribute('data-zoomed', 'false');
+  const box = (await map.boundingBox())!;
+  // Somewhere on it there is a name under the pointer: the cursor says so.
+  let at: [number, number] | undefined;
+  for (let y = 0.2; y < 0.9 && !at; y += 0.03) for (let x = 0.1; x < 0.9 && !at; x += 0.02) {
+    await page.mouse.move(box.x + box.width * x, box.y + box.height * y);
+    if ((await map.getAttribute('data-over')) === 'true') at = [box.x + box.width * x, box.y + box.height * y];
+  }
+  expect(at).toBeTruthy();
+  await page.mouse.click(...at!);
+  const chosen = page.getByTestId('graph-chosen');
+  await expect(chosen).toBeVisible();
+  const ref = (await chosen.getAttribute('data-node'))!;
+  await page.getByTestId('graph-own-network').click();
+  await expect(page.getByTestId('graph-node')).toHaveAttribute('data-node', ref);
+  await page.getByTestId('graph-in-whole').click();
+  await expect(page.getByTestId('graph-whole')).toHaveAttribute('data-scope', 'all');
+  await expect(chosen).toHaveAttribute('data-node', ref);
 });
 
 test('the drawing zooms with its buttons and names stay legible', async ({ page }) => {
