@@ -7,7 +7,7 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-29",
     "deltaDetail": {"value":0.36,"direction":"up","period":"vs 2024"},
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=TR"
   },
@@ -32,47 +32,51 @@
     "label": "Décès dus au conflit avec le PKK (1984–2025)",
     "value": "40,000+",
     "color": "red",
-    "source": "Turkish Armed Forces / ICG estimates",
+    "source": "NBC News, May 2025",
     "contested": true,
-    "contestNote": "Le PKK et des sources kurdes avancent des bilans civils plus élevés ; le PKK a déclaré un cessez-le-feu en mars 2025 et voté sa dissolution en mai 2025 ; une loi d'amnistie pour le désarmement a été adoptée en août 2026 ; la Turquie, l'Irak et le GRK ont commencé à finaliser à Erbil en sept. 2026 les points de remise en vue du désarmement d'environ 4 200 membres du PKK, bien que le haut responsable du PKK Cemil Bayık ait averti le 4 sept. que le processus pourrait caler sans clarté sur le statut d'Öcalan",
+    "contestNote": "Le PKK et des sources kurdes avancent un nombre de victimes civiles plus élevé.",
     "trend": "up",
     "lastUpdated": "2026-09-10T14:30:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/world/syria/kurdish-pkk-disbands-ends-turkey-insurgency-pkk-linked-agency-says-rcna206199"
   },
   {
     "id": "inflation-peak-2022",
     "label": "Pic d'inflation annuelle (oct. 2022)",
     "value": "85.5%",
     "color": "red",
-    "source": "TurkStat official CPI data",
+    "source": "Central Bank of Türkiye, Nov 2022",
     "contested": true,
     "contestNote": "Le groupe indépendant ENAG a estimé l'inflation à 185 % au pic ; le taux annuel officiel est retombé à 31,51 % en août 2026",
     "delta": "Reduced to 31.51% by Aug 2026",
     "trend": "down",
     "lastUpdated": "2026-09-10T14:30:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.tcmb.gov.tr/wps/wcm/connect/a8dfcbc8-ef67-427e-9487-894c8f98c57d/mpriceoctober22.pdf?MOD=AJPERES"
   },
   {
     "id": "coup-attempt-detained",
     "label": "Personnes détenues après la tentative de coup d'État de 2016",
-    "value": "150,000+",
+    "value": "339,000+",
     "color": "amber",
-    "source": "Turkish Ministry of Interior / Reuters",
+    "source": "Daily Sabah, Nov 20, 2022",
     "contested": true,
-    "contestNote": "Gouvernement : nécessité de sécurité face aux gülenistes ; critiques : purge disproportionnée de l'armée, de la justice et du monde universitaire laïcs",
-    "lastUpdated": "2026-05-09T00:00:00.000Z",
-    "static": true
+    "contestNote": "Décompte officiel jusqu'en novembre 2022. Le gouvernement affirme que c'était nécessaire contre le mouvement Gülen ; les critiques parlent d'une purge de l'armée, de la justice et des universités.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.dailysabah.com/turkey/investigations/turkiye-detained-more-than-339000-feto-suspects-since-2016-coup-bid"
   },
   {
     "id": "earthquake-2023-deaths",
     "label": "Morts du séisme de 2023",
     "value": "53,537",
     "color": "red",
-    "source": "Turkish AFAD (Disaster and Emergency Management Authority)",
+    "source": "Anadolu Agency, Feb 2025",
     "contested": false,
     "delta": "Feb 6, 2023",
     "lastUpdated": "2026-05-09T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aa.com.tr/en/turkiye/turkish-officials-mark-2nd-anniversary-of-2023-earthquakes/3473771"
   },
   {
     "id": "gdp-nominal",
@@ -82,20 +86,22 @@
     "source": "IMF World Economic Outlook (DataMapper NGDPD), 2026 projection",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-29",
     "deltaDetail": {"value":0.22,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/NGDPD@WEO/TUR"
   },
   {
     "id": "press-freedom-rank",
-    "label": "Rang pour la liberté de la presse (RSF 2024)",
-    "value": "#158 of 180",
+    "label": "Classement de la liberté de la presse (RSF 2026)",
+    "value": "163 of 180",
     "color": "red",
-    "source": "Reporters Without Borders 2024 Index",
+    "source": "Reporters Without Borders (RSF), 2026 index",
     "contested": true,
     "contestNote": "Le gouvernement turc conteste la méthodologie de RSF ; affirme qu'une presse libre existe dans les limites légales ; la police et la gendarmerie auraient examiné 600 180 comptes de réseaux sociaux en 2025 (en hausse d'environ 60 % sur un an) et engagé des poursuites contre 210 234 utilisateurs, selon les rapports annuels de sept. 2026",
     "trend": "down",
-    "lastUpdated": "2026-09-10T14:30:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "delta": "159 in 2025",
+    "sourceUrl": "https://rsf.org/en/country-turkiye"
   }
 ]

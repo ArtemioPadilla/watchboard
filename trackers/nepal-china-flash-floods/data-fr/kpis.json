@@ -2,33 +2,30 @@
   {
     "id": "nepal-dead",
     "label": "Morts (Népal)",
-    "value": "1,456",
+    "value": "4,568",
     "color": "red",
-    "source": "Nepal Police via nepaldisasterupdatelive, 14 Oct",
+    "source": "NDRRMA via Reuters and Al Jazeera, 24 Dec",
     "contested": true,
-    "lastUpdated": "2026-10-16T17:57:37.000Z",
-    "contestNote": "L'encadré récapitulatif donne plus de 1 497 au total ; le Cabinet en a recensé 1 455 le 7 oct.",
-    "delta": "+451 since 1 Sep (1,003)",
+    "lastUpdated": "2026-12-24T16:20:00Z",
+    "contestNote": "Inclut les disparus déclarés morts par voie légale : 3 915 plus tôt en décembre et 541 de plus, dont 38 étrangers, dans les dernières données. Les noms répétés ont été retirés.",
+    "delta": "+3,112 since 14 Oct (1,456)",
     "deltaDetail": {
-      "value": 2,
+      "value": 3112,
       "direction": "up",
-      "period": "since 7 Oct"
-    }
+      "period": "since 14 Oct"
+    },
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/24/death-toll-from-nepal-flood-disaster-rises-to-4568"
   },
   {
     "id": "nepal-missing",
-    "label": "Disparus (Népal)",
+    "label": "Disparus (Népal), mi-octobre",
     "value": "5,132",
     "color": "amber",
     "source": "Nepal Police via nepaldisasterupdatelive, 14 Oct",
     "contested": true,
     "lastUpdated": "2026-10-16T17:57:37.000Z",
-    "contestNote": "Le bulletin de police du 30 sept. donnait 4 718 ; les tableaux donnent 6 145 ; ~1 000 noms ajoutés par la tenue des registres.",
-    "deltaDetail": {
-      "value": -153,
-      "direction": "down",
-      "period": "since 4 Oct"
-    }
+    "contestNote": "Dernier décompte avant que le gouvernement ne commence à déclarer morts les disparus, en décembre. Aucun décompte plus récent des disparus n'a été trouvé.",
+    "static": true
   },
   {
     "id": "nepal-injured",

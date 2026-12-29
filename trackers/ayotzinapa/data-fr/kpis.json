@@ -2,11 +2,13 @@
   {
     "id": "missing_students",
     "label": "Étudiants toujours disparus",
-    "value": "43",
+    "value": "40",
     "color": "red",
-    "source": "GIEI / IACHR",
+    "source": "N+ (Sep 2026)",
     "contested": false,
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "contestNote": "Des 43 étudiants disparus, les restes de trois ont été identifiés.",
+    "sourceUrl": "https://www.nmas.com.mx/seguridad/desaparecidos/caso-ayotzinapa-12-anos-sin-conocer-el-paradero-de-los-43-normalistas/"
   },
   {
     "id": "years_elapsed",
@@ -15,64 +17,67 @@
     "color": "amber",
     "source": "Timeline",
     "contested": false,
-    "lastUpdated": "2026-10-16T17:56:21.000Z"
+    "lastUpdated": "2026-10-16T17:56:21.000Z",
+    "dayCounter": {
+      "from": "2014-09-26",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "remains_identified",
     "label": "Restes identifiés par ADN",
     "value": "3",
     "color": "red",
-    "source": "Argentine Forensic Anthropology Team (EAAF)",
+    "source": "N+ (Sep 2026)",
     "contested": true,
-    "contestNote": "Identification indépendante par l'EAAF ; le gouvernement affirmait initialement que les 43 avaient été incinérés à la décharge de Cocula — thèse réfutée. La première identification reposait sur un fragment que l'enquêteur Tomás Zerón aurait placé.",
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "contestNote": "Identification ADN par l'université d'Innsbruck, avec l'EAAF comme experts indépendants ; le gouvernement avait d'abord affirmé que les 43 avaient été incinérés à la décharge de Cocula — version démentie. La première identification portait sur un fragment qui aurait été placé par l'enquêteur Tomás Zerón.",
+    "lastUpdated": "2026-05-10T14:12:00.000Z",
+    "sourceUrl": "https://www.nmas.com.mx/seguridad/desaparecidos/caso-ayotzinapa-12-anos-sin-conocer-el-paradero-de-los-43-normalistas/"
   },
   {
     "id": "arrests_made",
-    "label": "Suspects arrêtés (total)",
-    "value": "157+",
+    "label": "Suspects poursuivis (jusqu'en septembre 2024)",
+    "value": "145",
     "color": "blue",
-    "source": "Mexican Attorney General (FGR) / La Jornada",
+    "source": "Grupo Animal (Sep 2026)",
     "contested": true,
-    "contestNote": "Comprend plus de 10 arrestations en nov. 2025 issues de l'analyse de relevés téléphoniques, 4 autres en juin 2026 liées à la piste contestée de l'incinération dans une maison funéraire d'Iguala, ainsi que l'arrestation, le 6 août 2026, de l'ancien gouverneur du Guerrero Ángel Aguirre Rivero — le responsable civil le plus haut placé inculpé dans l'affaire à ce jour. De nombreux aveux antérieurs ont été obtenus sous la torture ; plusieurs dossiers ont été classés par les tribunaux. Comprend des policiers locaux, des membres du cartel, le maire Abarca, l'ancien procureur général Murillo Karam et le général Rodríguez Pérez.",
-    "lastUpdated": "2026-08-16T14:33:04.000Z"
-  },
-  {
-    "id": "investigations",
-    "label": "Principales enquêtes",
-    "value": "4",
-    "color": "amber",
-    "source": "GIEI, PGR, FGR, Truth Commission",
-    "contested": false,
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "contestNote": "Aucun total plus récent n'a été publié. Parmi les arrestations ultérieures figurent plus de dix en novembre 2025, quatre en juin 2026 et celle de l'ancien gouverneur du Guerrero Ángel Aguirre Rivero le 6 août 2026 — le plus haut responsable civil inculpé dans l'affaire à ce jour. De nombreux aveux antérieurs ont été obtenus sous la torture ; plusieurs affaires ont été rejetées par les tribunaux.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://grupoanimal.mx/sociedad/ayotzinapa-fgr-segob-funerarias-telefonos-giei",
+    "static": true
   },
   {
     "id": "giei_reports",
     "label": "Rapports du GIEI publiés",
     "value": "6",
     "color": "green",
-    "source": "IACHR / GIEI",
+    "source": "GIEI via Telemundo / NBC News (Jul 2023)",
     "contested": false,
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "lastUpdated": "2026-05-10T14:12:00.000Z",
+    "static": true,
+    "sourceUrl": "https://www.telemundo.com/noticias/noticias-telemundo/internacional/el-ultimo-informe-independiente-sobre-ayotzinapa-acusa-a-las-autoridad-rcna96343"
   },
   {
     "id": "killed_night_of",
     "label": "Tués la nuit de l'attaque",
     "value": "6",
     "color": "red",
-    "source": "GIEI First Report / CNDH",
+    "source": "GIEI First Report, executive summary (Sep 2015)",
     "contested": false,
-    "lastUpdated": "2026-05-10T14:12:00.000Z"
+    "lastUpdated": "2026-05-10T14:12:00.000Z",
+    "static": true,
+    "sourceUrl": "https://nsarchive.gwu.edu/sites/default/files/documents/r95u3s-6c1oa/ResumenEjecutivo-GIEI_1.pdf"
   },
   {
     "id": "military_charged",
     "label": "Officiers militaires inculpés",
-    "value": "20+",
+    "value": "20",
     "color": "amber",
-    "source": "FGR Mexico / GIEI / CNDH",
+    "source": "CNDH via Zeta Tijuana (Jul 2026)",
     "contested": true,
     "contestNote": "La recommandation de la CNDH du 9 juil. 2026 (208VG/2026) a confirmé que 20 militaires font l'objet de poursuites pénales individuelles, mais a conclu à l'absence de responsabilité institutionnelle ou de commandement de l'armée — une conclusion que Encinas a contestée quelques jours plus tard avec des documents de la SEDENA sur un étudiant présumé infiltré. Plusieurs chefs d'accusation avaient déjà été écartés par des tribunaux fédéraux.",
-    "lastUpdated": "2026-07-16T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://zetatijuana.com/2026/07/cndh-exonera-al-ejercito-en-caso-ayotzinapa-acusa-al-giei-de-narrativa-sensacionalista/"
   },
   {
     "id": "parents_deceased",
@@ -87,6 +92,7 @@
       "direction": "up",
       "period": "since Aug 2026"
     },
-    "lastUpdated": "2026-09-15T00:00:00.000Z"
+    "lastUpdated": "2026-09-15T00:00:00.000Z",
+    "sourceUrl": "https://www.infobae.com/mexico/2026/08/22/muere-francisco-rodriguez-morales-padre-de-uno-de-los-43-normalistas-desaparecidos-de-ayotzinapa/"
   }
 ]

@@ -9,7 +9,7 @@
     "delta": "+2 since founding",
     "trend": "up",
     "lastUpdated": "2026-09-11T18:35:00Z",
-    "contestNote": "La couverture par les agences de la rencontre du 10 sept. 2026 à Lima entre le secrétaire d'État Rubio et la présidente Fujimori (Al Jazeera, MercoPress, UPI) a présenté la participation du Pérou à la coalition comme une nouvelle adhésion, mais le décompte du tracker lui-même, fondé sur Newsweek/Wikipédia, comptait déjà le Pérou comme 18e membre depuis le 5 août 2026 — le processus d'adhésion informel de la coalition, mené par communiqués, rend difficile de fixer une date d'adhésion unique faisant autorité. Voir la déclaration « peru-membership-accession-date »."
+    "contestNote": "La coalition s'élargit par communiqués, sans adhésion formelle, d'où des dates différentes : le Pérou est compté depuis le 5 août 2026, tandis que les agences de presse l'ont présenté comme un nouveau membre le 10 septembre."
   },
   {
     "id": "founding-signatories",
@@ -43,35 +43,21 @@
   },
   {
     "id": "southern-spear-toll",
-    "label": "Frappes Southern Spear / morts",
-    "value": "72 strikes / 234+ killed (1-yr+ tally)",
+    "label": "Tués lors des frappes de bateaux de l'opération Southern Spear",
+    "value": "262+",
     "color": "red",
-    "source": "Fox News, Stars and Stripes, Military.com, Wikipedia, Associated Press, Al Jazeera, CBS News, Human Rights Watch, The Intercept, Seapower Magazine, UPI, World Politics Review",
+    "source": "CNN count (Dec 23, 2026)",
     "contested": true,
-    "contestNote": "Des reportages de CNN mettent en doute l'efficacité de la campagne pour réduire le trafic ; des organisations de défense des droits contestent la légalité de frappes sans capture ni procès. Le sénateur Tim Kaine affirme que des renseignements classifiés montrent que les frappes ont probablement tué des personnes étrangères au trafic, les qualifiant de « murder victims » ; l'inspecteur général du Pentagone examine les procédures de ciblage. Les rapports du 2 sept. 2026 pour le premier anniversaire (HRW, The Intercept) constatent que seules 26 des 227 victimes (11 %) ont été nommées publiquement et qu'aucune n'a été formellement inculpée. Adam Smith, principal démocrate de la commission des forces armées de la Chambre (2 sept. 2026), juge la transparence de l'administration sur la campagne la pire qu'il ait vue en plus de 20 ans à la commission. Les familles de 28 membres d'équipage équatoriens de trois bateaux de pêche coulés comme présumées « stations de ravitaillement » (28 août-3 sept. 2026) contestent la qualification de narcotrafic ; aucune poursuite engagée. Un rapport du 21 sept. 2026 de la rapporteuse spéciale de l'ONU (Ben Saul) a conclu à des « motifs raisonnables » de considérer que la campagne constitue un crime contre l'humanité, recensant 68 frappes et plus de 223 morts jusqu'en août ; Rubio a rejeté cette conclusion, affirmant que chaque frappe fait l'objet d'un examen par un juriste militaire.",
-    "delta": "A 19-20 Sep 2026 Caribbean strike killed 4 more, following JTF-WHEM's 9 Sep strike (3 killed) that ended a two-week pause.",
+    "contestNote": "Des organisations de défense des droits contestent la légalité de frappes sans capture ni procès, et un rapporteur de l'ONU a trouvé des «  motifs raisonnables  » de les qualifier de crime contre l'humanité ; Rubio a rejeté cette thèse. Au bout d'un an, seules 26 des 227 victimes avaient été nommées publiquement.",
+    "delta": "at least 87 vessels destroyed",
     "trend": "up",
-    "lastUpdated": "2026-09-25T19:19:15.000Z",
-    "deltaDetail": {
-      "value": 4,
-      "direction": "up",
-      "period": "since 11 Sep 2026"
-    }
-  },
-  {
-    "id": "un-crimes-against-humanity-finding",
-    "label": "Évaluation juridique de l'ONU des frappes Southern Spear",
-    "value": "Reasonable grounds of crimes against humanity",
-    "color": "red",
-    "source": "Al Jazeera, UPI, ABC News (Australia), World Politics Review",
-    "contested": true,
-    "contestNote": "Le rapporteur spécial de l'ONU sur la lutte antiterroriste et les droits de l'homme, Ben Saul, a publié sa conclusion les 21-22 sept. 2026, examinant 68 frappes et plus de 223 morts (sept. 2025-août 2026) et recommandant une enquête, des poursuites et des réparations de la part des États-Unis. Le secrétaire d'État Rubio a rejeté la conclusion, disant que « every strike has a legal officer on the deck that has to make a determination about whether the call is legal or not ». La conclusion d'un rapporteur est un avis d'expert faisant autorité, non une décision judiciaire contraignante.",
-    "lastUpdated": "2026-09-25T19:19:15.000Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.cnn.com/2025/11/02/politics/timeline-us-strikes-caribbean-pacific-vis"
   },
   {
     "id": "maritime-activity-reduction",
-    "label": "Réduction revendiquée de l'activité maritime illicite (1 an)",
-    "value": "65% W. Caribbean / 60% E. Caribbean / ~50% E. Pacific",
+    "label": "Baisse revendiquée des bateaux de la drogue, Caraïbes (1 an)",
+    "value": "60–65%",
     "color": "blue",
     "source": "Seapower Magazine, MilitarySpot.com (Pentagon/SOUTHCOM briefing)",
     "contested": true,
@@ -101,12 +87,16 @@
   {
     "id": "colombia-earthquake-toll",
     "label": "Morts du tremblement de terre en Colombie (10 août 2026)",
-    "value": "312+",
+    "value": "334",
     "color": "red",
-    "source": "CNN, TIME",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "Le bilan a augmenté par rapport aux premiers rapports ; toile de fond du paquet de sécurité américain élargi pour la Colombie.",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "contestNote": "L'UNGRD recensait 334 morts au 27 octobre, un de moins que les 335 de son bilan précédent. Certains articles de décembre ont fait état de 358 morts, mais aucun bilan de l'UNGRD avec ce chiffre n'a été trouvé.",
+    "lastUpdated": "2026-12-28",
+    "delta": "-1 since Oct 9",
+    "deltaDetail": {"value":-1,"direction":"down","period":"since Oct 9"},
+    "trend": "down",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "land-ops-partners",
@@ -119,26 +109,6 @@
     "delta": "+3 since Ecuador (Mar 2026)",
     "trend": "up",
     "lastUpdated": "2026-08-21T15:08:46Z"
-  },
-  {
-    "id": "jtf-whem-standup",
-    "label": "Force opérationnelle permanente anticartels",
-    "value": "JTF-WHEM (est. 4 Aug 2026)",
-    "color": "blue",
-    "source": "SOUTHCOM, The Rio Times",
-    "contested": false,
-    "lastUpdated": "2026-08-21T15:08:46Z"
-  },
-  {
-    "id": "ecuador-basing-footprint",
-    "label": "Moyens de basage américains confirmés — Équateur",
-    "value": "7th SFG + 3 Black Hawks + 2 warships + USCG cutter + 5 boats (pledged)",
-    "color": "blue",
-    "source": "UPI, Diario Expreso",
-    "contested": false,
-    "contestNote": "Confirmé officiellement par le gouverneur d'Esmeraldas et le ministre de la Défense de l'Équateur (21 août 2026) ; effectifs et durée du déploiement non divulgués. L'engagement des 9-10 sept. est un engagement annoncé ; le calendrier de livraison et les spécifications des intercepteurs ne sont pas divulgués. Lors de la même visite, Rubio a désigné le gang Los Tiguerones comme organisation terroriste, et le sixième naufrage de navire de la JTF-WHEM (Don Rufo, 8 sept.) a laissé 10 des 16 membres d'équipage portés disparus pendant deux jours avant que la marine équatorienne ne les retrouve.",
-    "lastUpdated": "2026-09-13T18:11:11Z",
-    "delta": "Rubio pledged a US Coast Guard cutter and five interceptor boats to Ecuador during his 9-10 Sep Quito visit, alongside a $45M additional counter-narcotics funding request to Congress."
   },
   {
     "id": "ecuador-covert-boat-attacks",

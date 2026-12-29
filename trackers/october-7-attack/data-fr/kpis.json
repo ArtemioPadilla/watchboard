@@ -10,7 +10,8 @@
     "delta": "Deadliest day for Jews since the Holocaust",
     "trend": "stable",
     "lastUpdated": "2026-03-27T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.jns.org/israel-news/idf-presents-internal-probes-of-oct-7-failures"
   },
   {
     "id": "hostages-taken-oct7",
@@ -23,83 +24,87 @@
     "deltaNote": "168 rendus vivants ; 85 corps rapatriés. Dernières dépouilles récupérées le 26 janv. 2026 — plus aucun otage à Gaza",
     "trend": "down",
     "lastUpdated": "2026-03-27",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.al-monitor.com/originals/2026/01/israel-returns-remains-last-gaza-hostage-ran-gvili"
   },
   {
     "id": "rockets-fired-oct7",
-    "label": "Roquettes tirées (barrage du 7 oct.)",
-    "value": "~3,000",
+    "label": "Roquettes et obus de mortier tirés (7 oct.)",
+    "value": "4,696",
     "color": "red",
-    "source": "IDF Spokesperson",
+    "source": "IDF probe via Fox News, Feb 2025",
     "contested": false,
-    "delta": "+3,000 in first 20 minutes",
     "deltaNote": "Plus importante salve unique de l'histoire d'Israël ; a submergé le Dôme de fer dans le sud",
-    "trend": "stable",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.foxnews.com/world/7-key-takeaways-from-israeli-militarys-report-what-happened-oct-7"
   },
   {
     "id": "hamas-fighters-infiltrated",
-    "label": "Combattants du Hamas infiltrés en Israël",
-    "value": "~3,000",
+    "label": "Personnes ayant franchi la frontière depuis Gaza (7 oct.)",
+    "value": "~6,000",
     "color": "red",
-    "source": "IDF (estimate)",
+    "source": "Israeli government via Jerusalem Post, Oct 5, 2026",
     "contested": true,
-    "contestNote": "Les estimations vont de 2 500 à 3 500 ; le chiffre de l'IDF est le plus largement cité",
+    "contestNote": "Dernier chiffre du gouvernement israélien. L'enquête de l'armée de 2025 en donnait environ 5 600 ; les premières estimations avoisinaient 3 000.",
     "trend": "stable",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.jpost.com/israel-news/defense-news/article-910632"
   },
   {
     "id": "communities-attacked",
     "label": "Communautés et bases attaquées",
     "value": "22+",
     "color": "amber",
-    "source": "IDF / Israeli Police",
+    "source": "ADL",
     "contested": false,
     "delta": "22+ kibbutzim, towns, moshavim, military bases",
     "deltaNote": "Communautés de l'enveloppe de Gaza (Otef Aza) situées à moins de 7 km de la frontière avec Gaza",
     "trend": "stable",
     "lastUpdated": "2026-03-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://notoleranceforantisemitism.adl.org/resources/backgrounder/israel-hamas-war-2023"
   },
   {
     "id": "idf-soldiers-killed-oct7",
-    "label": "Soldats de l'IDF tués (7 oct.)",
-    "value": "~373",
+    "label": "Membres des forces de sécurité israéliennes tués (7 oct.)",
+    "value": "373",
     "color": "red",
-    "source": "IDF / Israeli Ministry of Defense",
+    "source": "Israeli social security data via AFP, Dec 2023",
     "contested": false,
     "delta": "Included in total civilian+military figure of 1,195",
-    "deltaNote": "Soldats tués dans des bases submergées, à des postes de contrôle et lors de contre-attaques tout au long du 7 oct.",
+    "deltaNote": "Soldats, policiers et agents de sécurité tués dans les bases et postes de contrôle submergés et lors des contre-attaques.",
     "trend": "stable",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://al-monitor.com/originals/2023/12/israel-social-security-data-reveals-true-picture-oct-7-deaths"
   },
   {
     "id": "fence-breach-points",
     "label": "Points de brèche de la clôture de Gaza",
-    "value": "~29",
+    "value": "114",
     "color": "red",
-    "source": "IDF Engineering Corps",
+    "source": "IDF probe via JNS, Feb 2025",
     "contested": false,
-    "delta": "~29 separate breach sites",
     "deltaNote": "Bulldozers, explosifs et parapentes utilisés ; clôture franchie simultanément sur un tronçon de 65 km",
     "trend": "stable",
-    "lastUpdated": "2026-03-20",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.jns.org/israel-news/idf-presents-internal-probes-of-oct-7-failures"
   },
   {
     "id": "foreign-nationals-killed",
     "label": "Ressortissants étrangers tués",
     "value": "71+",
     "color": "amber",
-    "source": "Israeli Foreign Ministry",
+    "source": "Israeli social security data via AFP, Dec 2023",
     "contested": false,
     "delta": "From ~40+ countries",
     "deltaNote": "Plus lourde perte de vies américaines en une seule journée depuis le 11 septembre (33 Américains) ; également des ressortissants thaïlandais, allemands, français et britanniques",
     "trend": "stable",
     "lastUpdated": "2026-03-20",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://al-monitor.com/originals/2023/12/israel-social-security-data-reveals-true-picture-oct-7-deaths"
   }
 ]

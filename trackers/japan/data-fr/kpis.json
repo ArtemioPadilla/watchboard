@@ -7,7 +7,7 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-29",
     "deltaDetail": {"value":-0.61,"direction":"down","period":"vs 2024"},
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP"
   },
@@ -49,15 +49,17 @@
   },
   {
     "id": "defense-budget",
-    "label": "Budget de la défense (exercice 2026)",
-    "value": "¥9.035T",
+    "label": "Budget de la défense (projet pour l'exercice 2027)",
+    "value": "¥13.4T",
     "color": "amber",
-    "source": "Ministry of Defense Japan, FY2026 Budget",
+    "source": "The Hindu, Dec 25, 2026",
+    "sourceUrl": "https://www.thehindu.com/news/international/japan-approves-a-record-828-billion-defense-budget-ramping-up-drones-and-stealth-strike/article71855992.ece",
     "contested": false,
-    "delta": "~1.7% of GDP",
-    "deltaNote": "12e record consécutif ; première année au-dessus de 9 000 Md¥. Le ministère a demandé 8 900 Md¥ supplémentaires (~56 Md$) pour l'exercice 2027, dernière année du plan de montée en puissance de 5 ans de 43 000 Md¥ ; le 31 août 2026, il a détaillé la demande autour d'une plateforme de commandement « orchestrateur d'IA », de missiles hypersoniques lancés depuis des sous-marins et de drones d'attaque produits en série, à la suite du livre blanc « Defense of Japan 2026 » du 4 août. Objectif de 2,0 % du PIB d'ici l'exercice 2027 selon la Stratégie de sécurité nationale de 2022",
+    "delta": "Up nearly 50% from FY2026",
+    "deltaDetail": {"value":4.4,"direction":"up","period":"vs FY2026"},
+    "deltaNote": "Projet approuvé par le gouvernement le 25 décembre 2026, pour l'exercice commençant en avril. Le chiffre rapporté dépasse 13 400 milliards de yens (82,8 milliards de dollars).",
     "trend": "up",
-    "lastUpdated": "2026-08-31T00:00:00Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "cpi-inflation",
@@ -88,13 +90,14 @@
     "label": "Balance commerciale (2024)",
     "value": "-¥5.5T",
     "color": "red",
-    "source": "Ministry of Finance Japan, 2024",
+    "source": "Nippon.com, Apr 2025",
     "contested": false,
     "delta": "Deficit",
     "deltaNote": "Basculement historique par rapport au statut de pays excédentaire ; importations d'énergie et faiblesse du yen en sont les principaux moteurs",
     "trend": "down",
     "lastUpdated": "2026-04-26T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nippon.com/en/japan-data/h02370/"
   },
   {
     "id": "boj-policy-rate",
@@ -112,16 +115,13 @@
   {
     "id": "yen-exchange-rate",
     "label": "Yen / dollar US",
-    "value": "¥162.0",
+    "value": "¥162.6",
     "color": "amber",
-    "source": "ECB reference rate USD/JPY (Frankfurter), Dec 24, 2026",
+    "source": "ECB reference rate USD/JPY (Frankfurter), Dec 28, 2026",
     "contested": false,
-    "deltaDetail": {
-      "value": 2.69,
-      "direction": "up",
-      "period": "vs Nov 26, 2026"
-    },
+    "deltaDetail": {"value":2.93,"direction":"up","period":"vs Nov 30, 2026"},
     "trend": "up",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-19..2026-12-29?base=USD&symbols=JPY"
   }
 ]

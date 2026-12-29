@@ -1,28 +1,16 @@
 [
   {
-    "id": "korean-war-deaths",
-    "label": "Pertes totales de la guerre de Corée",
-    "value": "~3.5M+",
-    "color": "red",
-    "source": "US Dept of Defense, ROK Defense Ministry",
-    "contested": true,
-    "contestNote": "Les chiffres incluent les morts militaires et civils de tous les camps ; les décès de civils nord-coréens/chinois sont des estimations très contestées",
-    "delta": "All sides",
-    "deltaNote": "KPA : ~215 000 militaires ; ROK : ~138 000 militaires ; États-Unis : 36 574 ; Chine : 180 000-400 000 ; civils : 2 M+",
-    "trend": "stable",
-    "lastUpdated": "2026-04-25"
-  },
-  {
     "id": "peninsula-division-years",
     "label": "Années depuis la division de la Corée",
-    "value": "81 years",
+    "value": "81",
     "color": "amber",
     "source": "Korea's partition at 38th parallel established August 15, 1945",
     "contested": false,
     "delta": "August 15, 1945",
     "deltaNote": "Division rendue permanente par la fondation d'États distincts en 1948 ; aucun traité de paix signé en 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "dayCounter": {"from":"1945-08-15","mode":"yearsSince"}
   },
   {
     "id": "rok-gdp-per-capita",
@@ -46,20 +34,21 @@
     "delta": "2006–2017",
     "deltaNote": "Essais : oct. 2006, mai 2009, févr. 2013, janv. 2016, sept. 2016 (2), sept. 2017. Le dernier essai était un engin thermonucléaire revendiqué.",
     "trend": "stable",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true,
+    "sourceUrl": "https://www.ctbto.org/our-work/dprk-nuclear-tests"
   },
   {
     "id": "kpop-global-revenue",
-    "label": "Chiffre d'affaires mondial de la K-pop (2023)",
-    "value": "$12.3B",
+    "label": "Ventes de la K-pop à l'étranger (2023)",
+    "value": "$893M",
     "color": "blue",
-    "source": "Korea Creative Content Agency (KOCCA) 2024",
+    "source": "KCTI, via The Korea Herald (2023 overseas sales)",
     "contested": false,
-    "delta": "+850% since 2010",
-    "deltaNote": "Inclut la musique, les tournées de concerts, les produits dérivés, les licences et les industries de contenu connexes",
-    "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "deltaNote": "Musique, concerts et produits dérivés vendus à l'étranger : 1 240 milliards de wons.",
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.koreaherald.com/article/3439905"
   },
   {
     "id": "rok-active-military",
@@ -78,11 +67,13 @@
     "label": "Années de civilisation coréenne",
     "value": "4,359 years",
     "color": "blue",
-    "source": "Korean National Foundation Day tradition (2333 BCE founding of Gojoseon)",
+    "source": "Korea.net (Gojoseon, 2333 BCE)",
     "contested": true,
     "contestNote": "La date de fondation de 2333 av. J.-C. est légendaire ; les données archéologiques étayent un proto-État à partir du IVe siècle av. J.-C. environ",
     "delta": "Since 2333 BCE",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-04-25",
+    "static": true,
+    "sourceUrl": "https://www.korea.net/NewsFocus/Society/view?articleId=175850"
   },
   {
     "id": "un-security-council-dprk",
@@ -101,28 +92,27 @@
     "label": "Peines pénales de Yoon Suk Yeol",
     "value": "Life + 7 yrs",
     "color": "red",
-    "source": "Seoul Central District Court (Feb 2026); Seoul High Court (Apr 2026)",
+    "source": "NPR (Apr 29, 2026)",
     "contested": false,
-    "delta": "Supreme Court appeal pending",
+    "delta": "The 7 years are final since Jul 9, 2026",
     "deltaNote": "Réclusion à perpétuité pour insurrection (février 2026), plus 7 années supplémentaires pour entrave à la justice en appel (29 avril 2026) ; premier président sud-coréen condamné pénalement",
     "trend": "stable",
-    "lastUpdated": "2026-05-09"
+    "lastUpdated": "2026-05-09",
+    "static": true,
+    "sourceUrl": "https://www.npr.org/2026/04/29/g-s1-119165/south-korean-court-sentences-ex-president-yoon"
   },
   {
     "id": "lee-jae-myung-approval",
     "label": "Popularité du président Lee Jae-myung",
-    "value": "37%",
+    "value": "31%",
     "color": "red",
-    "source": "Gallup Korea, mid-September 2026",
+    "source": "Gallup Korea (Korea Times, Dec 18, 2026)",
     "contested": false,
-    "delta": "Record low; disapproval at 56%",
-    "deltaNote": "Quatrième baisse hebdomadaire consécutive ; en recul par rapport à 40 % (1er-3 sept.) et à 64 % en avril. Lee s'est excusé publiquement le 18 sept. et a exclu de se représenter ; l'accessibilité du logement, les polémiques sur les nominations au gouvernement et le pessimisme économique sont cités comme principales raisons de la désapprobation",
-    "deltaDetail": {
-      "value": -3,
-      "direction": "down",
-      "period": "since Sep 4"
-    },
+    "delta": "Lowest of the Gallup Korea series; disapproval at 61%",
+    "deltaNote": "Gallup Korea a interrogé des électeurs à l'échelle nationale du 15 au 17 décembre ; le soutien a reculé de 4 points en une semaine. D'autres instituts l'ont situé sous les 30 %.",
+    "deltaDetail": {"value":-4,"direction":"down","period":"since Dec 11, 2026"},
     "trend": "down",
-    "lastUpdated": "2026-09-18"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://koreatimes.co.kr/southkorea/20261218/lees-approval-rating-falls-to-new-low-of-31-poll"
   }
 ]

@@ -1,16 +1,17 @@
 [
   {
     "id": "kpi-population",
-    "label": "Population (est. 2024)",
-    "value": "223 million",
+    "label": "Population (2024)",
+    "value": "232.7M",
     "color": "blue",
-    "source": "World Bank / NBS 2024",
+    "source": "World Bank (2024)",
     "contested": false,
     "delta": "+3.2%/yr",
     "deltaNote": "Pays le plus peuplé d'Afrique ; 7e au monde",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/?locations=NG-IN"
   },
   {
     "id": "kpi-gdp",
@@ -39,7 +40,8 @@
       "value": -0.14,
       "direction": "down",
       "period": "since Oct 2026"
-    }
+    },
+    "sourceUrl": "https://www.arise.tv/nigerias-inflation-rate-maginally-drops-from-14-06-to-13-92-in-november-says-nbs/"
   },
   {
     "id": "kpi-oil-production",
@@ -56,31 +58,30 @@
   },
   {
     "id": "kpi-poverty-rate",
-    "label": "Nombre de personnes pauvres (2023)",
-    "value": "40.1%",
+    "label": "Taux de pauvreté (2022/23)",
+    "value": "56.2%",
     "color": "red",
-    "source": "World Bank Poverty & Equity Brief 2023",
-    "contested": true,
-    "contestNote": "Les révisions méthodologiques du NBS sont contestées ; l'indice de pauvreté multidimensionnelle indique plus de 65 %",
-    "delta": "+4pp since 2019",
-    "deltaNote": "Impact du COVID-19 et de la suppression des subventions ; ~87 millions de personnes en situation d'extrême pauvreté",
+    "source": "UNCTAD 2026, national poverty line (2022/23)",
+    "contested": false,
+    "delta": "+16 points since 2018/19",
+    "deltaNote": "Seuil de pauvreté national. L'enquête de 2018/19 donnait 40,1 %.",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://unctad.org/system/files/official-document/aldc2026d2_en.pdf"
   },
   {
     "id": "kpi-conflict-fatalities",
-    "label": "Morts liées aux conflits (est. 2025)",
-    "value": "10,600+",
+    "label": "Morts du conflit (2025)",
+    "value": "11,968",
     "color": "red",
-    "source": "ACLED Nigeria / US AFRICOM / Council on Foreign Relations Nigeria Security Tracker",
+    "source": "ACLED, via News Express (2025)",
     "contested": true,
-    "contestNote": "Les chiffres du gouvernement sont nettement plus bas ; l'ACLED recoupe plusieurs sources indépendantes ; des frappes conjointes États-Unis–Nigeria ont tué plus de 240 combattants de l'ISWAP en mai-juin 2026 ; l'épidémie de choléra à Borno ajoute un bilan humanitaire distinct (non compté dans le chiffre du conflit)",
-    "delta": "-13% vs 2023 peak (12,200)",
+    "contestNote": "Les chiffres du gouvernement sont plus bas ; l'ACLED recoupe plusieurs sources indépendantes ; des frappes conjointes américano-nigérianes ont tué plus de 240 combattants de l'ISWAP en mai-juin 2026 ; l'épidémie de choléra au Borno ajoute un bilan humanitaire distinct (non compté dans le chiffre du conflit)",
     "deltaNote": "Violences combinées de l'ISWAP/JAS, du banditisme, des conflits agriculteurs-éleveurs et des séparatistes ; un affrontement Peuls-Kamuku le 1er juillet à Tegina, dans l'État du Niger, a fait 48 morts ; le général de division à la retraite Rabe Batsari est mort en captivité chez les bandits le 13 juin ; l'ISWAP a poursuivi ses attaques de sondage en juillet malgré les frappes conjointes soutenues de mai",
-    "trend": "down",
-    "lastUpdated": "2026-07-11",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.newsexpressngr.com/news/296814/nigerias-2025-conflict-deaths-surpass-middle-east-war-zones"
   },
   {
     "id": "kpi-nollywood",

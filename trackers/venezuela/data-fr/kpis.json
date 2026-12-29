@@ -17,7 +17,7 @@
     "color": "amber",
     "source": "EIA / Chevron / PDVSA (May 2026)",
     "contested": true,
-    "contestNote": "Chevron a annoncé le 2 septembre un nouvel accord avec le Venezuela portant sur des conditions actualisées de coentreprise ainsi que sur des concessions supplémentaires dans la ceinture de l'Orénoque ; le plan prévoit plus de 7 Md$ d'investissements sur cinq ans, visant un doublement de la production de la coentreprise de Chevron à ~600 000 b/j tout en maintenant les coûts sous 20 $/baril, en plus d'une production déjà en hausse de 15 % depuis le début de 2026 ; Eni a également étendu ses projets pétroliers vénézuéliens la même semaine ; les négociations d'ExxonMobil/ConocoPhillips et l'accord gazier offshore de BP (avril 2026) continuent d'élargir l'accès au secteur après Maduro",
+    "contestNote": "Chevron a convenu le 2 septembre avec le Venezuela d'investir plus de 7 milliards de dollars en cinq ans et de doubler leur production commune à environ 600 000 barils par jour. La production du pays avait déjà augmenté de 15 % depuis le début de 2026.",
     "delta": "−67% vs 1998 peak (3.3M bpd); +29% vs 2020 low",
     "trend": "up",
     "lastUpdated": "2026-09-02T00:00:00.000Z"
@@ -27,49 +27,53 @@
     "label": "Pic d'hyperinflation",
     "value": "1,698,488%",
     "color": "red",
-    "source": "IMF (2018)",
+    "source": "National Assembly of Venezuela via El Mostrador, Jan 2019",
     "contested": true,
     "contestNote": "La BCV a retenu les données pendant des années ; des économistes de l'opposition ont estimé des chiffres encore plus élevés",
     "deltaNote": "Pire inflation de l'histoire du Venezuela (2018)",
     "lastUpdated": "2026-04-24T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elmostrador.cl/mercados/2019/01/09/venezuela-cerro-2018-con-inflacion-de-casi-1-700-000"
   },
   {
     "id": "poverty-rate",
     "label": "Taux d'extrême pauvreté",
-    "value": "~32% of households",
+    "value": "31.7% of households",
     "color": "red",
-    "source": "ENCOVI 2025 / UCAB via La Patilla (May 7, 2026)",
+    "source": "ENCOVI 2025 via El Diario, May 8, 2026",
     "contested": true,
     "contestNote": "Le gouvernement conteste les chiffres ; le travail de terrain de l'ENCOVI 2025 (mars–juin 2025) précède la transition de 2026",
     "trend": "down",
     "deltaNote": "En baisse par rapport à 36,5 % des ménages en 2024 ; 68 % des ménages en pauvreté monétaire totale",
     "deltaDetail": { "value": -4.8, "direction": "down", "period": "vs 2024 (36.5%)" },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://eldiario.com/2026/05/08/pobreza-multidimensional-venezuela/"
   },
   {
     "id": "political-prisoners",
     "label": "Prisonniers politiques",
-    "value": "<100 (Foro Penal, Dec 16 2026)",
+    "value": "94",
     "color": "amber",
-    "source": "Foro Penal / El Diario (Dec 16, 2026)",
+    "source": "Foro Penal via EFE/El Heraldo, Dec 21, 2026",
     "contested": true,
-    "contestNote": "Le directeur de Foro Penal, Alfredo Romero, a déclaré qu'un décompte préliminaire montre qu'il reste un peu moins de 100 prisonniers politiques, après que l'organisation a vérifié 225 libérations depuis le décret de grâce du 14 décembre ; elle en avait compté 319 au 8 décembre. Le gouvernement ne publie aucune liste officielle des bénéficiaires.",
+    "contestNote": "Décompte de Foro Penal au 20 décembre ; il pourrait être plus élevé, car l'organisation vérifie encore environ 200 cas. Elle en comptait 319 le 8 décembre, avant la grâce du 14 décembre. Le gouvernement ne publie aucune liste.",
     "trend": "down",
-    "delta": "−219 vs Dec 8 (319)",
-    "deltaDetail": { "value": -219, "direction": "down", "period": "since Dec 8" },
-    "lastUpdated": "2026-12-20"
+    "delta": "−225 vs Dec 8 (319)",
+    "deltaDetail": {"value":-225,"direction":"down","period":"since Dec 8"},
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.elheraldo.co/mundo/2026/12/21/foro-penal-contabiliza-en-venezuela-mas-de-1500-presos-politicos-liberados-en-2026/"
   },
   {
     "id": "gdp-decline",
     "label": "Recul du PIB (2013–2021)",
     "value": "−80%",
     "color": "red",
-    "source": "IMF / World Bank (2022)",
+    "source": "IMF estimates via Portafolio, 2021",
     "contested": false,
     "deltaNote": "Plus forte contraction économique en temps de paix de l'histoire moderne ; le T1 2026 montre un rebond d'environ 23 % en glissement annuel",
     "lastUpdated": "2026-05-04T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.portafolio.co/internacional/venezuela-en-la-era-maduro-el-pib-ha-caido-mas-del-80-551296"
   },
   {
     "id": "remittances",
@@ -86,25 +90,27 @@
   {
     "id": "minimum-wage",
     "label": "Salaire minimum mensuel",
-    "value": "Bs 130 (~$0.14)",
+    "value": "Bs 130",
     "color": "amber",
-    "source": "La Patilla (Dec 4, 2026)",
+    "source": "El Diario (Venezuela), Nov 6, 2026",
     "contested": false,
     "deltaNote": "Salaire légal inchangé depuis mars 2022 ; salaire nominal en bolívars, la plupart des travailleurs dépendent de primes en dollars et de transferts de fonds",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://eldiario.com/2026/11/06/delcy-rodriguez-aumento-salario/"
   },
   {
     "id": "earthquake-death-toll",
     "label": "Bilan du séisme (secousses du 24 juin)",
     "value": "6,509",
     "color": "red",
-    "source": "Jorge Rodríguez / Government figures (Aug 25, 2026)",
+    "source": "Anadolu Agency via A News, Aug 25, 2026",
     "contested": true,
-    "contestNote": "La modélisation PAGER de l'USGS projetait initialement un bilan potentiel supérieur à 10 000 ; une estimation de l'ONU évaluait à ~50 000 le nombre de personnes toujours disparues fin juillet ; seulement 28,61 % des débris avaient été dégagés au 25 août, selon Rodríguez ; les chiffres du gouvernement sont autodéclarés, sans vérification indépendante. Seuls 335 des 4 000 logements de remplacement promis avaient été livrés à la mi-août, et une crue soudaine du 22 août — sans lien avec les séismes mais frappant la même région en reconstruction — a tué une personne de plus et fait six disparus.",
+    "contestNote": "Décompte gouvernemental, sans vérification indépendante. Une estimation de l'ONU situait fin juillet à environ 50 000 le nombre de personnes encore disparues, et un premier modèle de l'USGS évoquait plus de 10 000 morts.",
     "delta": "+71 since Aug 17 (6,438)",
     "trend": "up",
     "lastUpdated": "2026-08-26T16:11:48.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.anews.com.tr/world/2026/08/25/venezuela-earthquake-death-toll-rises-to-6509-as-reconstruction-advances"
   }
 ]

@@ -12,27 +12,16 @@
   },
   {
     "id": "sls-cost-per-launch",
-    "label": "Coût du SLS par lancement",
+    "label": "Coût d'un lancement Artemis (SLS, Orion, sol)",
     "value": "~$4.1B",
     "color": "red",
     "source": "NASA OIG Report IG-22-003",
     "contested": true,
     "contestNote": "La NASA ne publie pas de ventilation des coûts par mission ; chiffre dérivé des totaux du programme",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
-  },
-  {
-    "id": "artemis2-target-date",
-    "label": "Statut de la mission Artemis II",
-    "value": "MISSION COMPLETE",
-    "color": "green",
-    "source": "NASA / PBS NewsHour, Apr 11, 2026",
-    "contested": false,
-    "delta": "Artemis III hardware accelerating: RS-25 engine install into core stage began Aug 24; SRB stacking past halfway; Orion crew+service modules joined Jul 30; 4 Moon Base landers cleared test milestones Aug 4. Trump awarded Artemis II crew the Congressional Space Medal of Honor Aug 28 and signed an order creating a US Space Academy.",
-    "deltaNote": "L'équipage d'Artemis II (Wiseman, Glover, Koch, Hansen) a terminé son reconditionnement post-vol au JSC et a reçu la Médaille d'honneur spatiale du Congrès des mains du président Trump au Johnson Space Center le 28 août 2026 — moins de 30 personnes l'ont reçue. Lors du même événement, Trump a signé un décret créant l'Académie spatiale des États-Unis, nouvelle institution chargée de former le personnel de la Space Force, de la NASA et du secteur spatial commercial, et donnant à une commission présidentielle (présidée par l'administrateur de la NASA) 120 jours pour recommander la gouvernance, le programme et un site permanent. L'équipage d'Artemis III (Bresnik, Parmitano, Rubio, Douglas), nommé le 9 juin, s'entraîne en vue d'un test de rendez-vous/amarrage en orbite terrestre en 2027 avec des exemplaires d'essai du HLS Starship de SpaceX et du HLS Blue Moon de Blue Origin — la NASA a retenu le 16 juillet les terminaux laser Starlink de SpaceX pour Orion afin de diffuser de la vidéo 4K depuis la mission. MATÉRIEL : des techniciens ont commencé le 24 août à installer, dans le VAB, les quatre moteurs RS-25 déjà éprouvés en vol (E2048, E2052, E2054, E2057) sur l'étage central du SLS d'Artemis III ; les modules équipage et service d'Orion ont été assemblés le 30 juillet au bâtiment O&C du KSC, réutilisant plus de 250 composants d'Artemis II. L'empilage des segments de propulseurs SLS dans le VAB a dépassé la moitié fin août, soit environ 4 mois d'avance sur le calendrier précédent ; les cônes aérodynamiques des propulseurs sont arrivés au VAB le 13 août. NASASpaceFlight a rapporté le 30 août que quatre étages centraux du SLS sont simultanément en production, le matériel de la section moteur d'Artemis V transitant désormais par Michoud. BASE LUNAIRE : Blue Origin, Firefly, Intuitive Machines et Voyager Technologies ont chacun franchi des jalons majeurs d'essais d'atterrisseurs d'ici le 4 août, Griffin-1 de Voyager visant une livraison fin 2026. ARCHITECTURE : la NASA et Northrop Grumman ont annoncé le 6 août que le module HALO de la Gateway annulée (environ 1,9 Md$ investis depuis 2019) sera réaffecté à trois missions de démonstration d'infrastructure lunaire (LID-1/2/3) alimentant la Phase I de la base lunaire ; le Canada a annoncé le même jour qu'il réorientera son investissement dans Canadarm3 de la Gateway vers les opérations en surface lunaire d'Artemis. REVERS : Blue Origin a indiqué le 6 août que l'explosion du 28 mai à LC-36 était liée à un problème de vanne principale d'oxygène du BE-4 ; le vol cargo inaugural de Blue Moon Mark 1 — nécessaire à la livraison du rover de Moon Base I — a glissé de fin d'été 2026 au 1er trimestre 2027. Le 14 août : l'administrateur Isaacman s'est dit « extrêmement confiant » quant à un lancement d'Artemis III en 2027, détaillant un ordre de trois lancements — New Glenn/Blue Moon Mk2 d'abord, puis SLS/Orion, puis Starship V3.",
-    "trend": "up",
-    "lastUpdated": "2026-08-28T11:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true,
+    "sourceUrl": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-22-003.pdf"
   },
   {
     "id": "artemis-accords-signatories",
@@ -49,7 +38,8 @@
       "period": "since Jul 17"
     },
     "deltaNote": "Le Kazakhstan a signé le 13 décembre 2026 à Miami Beach en tant que 79e signataire ; la NASA indique que 20 pays ont rejoint en 2026, un record sur une seule année. Maurice a signé le 17 juillet en tant que 70e.",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year"
   },
   {
     "id": "spacex-hls-contract",
@@ -60,7 +50,8 @@
     "contested": false,
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "sourceUrl": "https://www.nasa.gov/news-release/as-artemis-moves-forward-nasa-picks-spacex-to-land-next-americans-on-moon/"
+    "sourceUrl": "https://www.nasa.gov/news-release/as-artemis-moves-forward-nasa-picks-spacex-to-land-next-americans-on-moon/",
+    "static": true
   },
   {
     "id": "blue-origin-hls-contract",
@@ -70,7 +61,9 @@
     "source": "NASA SLD Award, May 2023",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true,
+    "sourceUrl": "https://www.nasa.gov/news-release/nasa-selects-blue-origin-as-second-artemis-lunar-lander-provider/"
   },
   {
     "id": "orion-distance-record",
@@ -83,7 +76,8 @@
     "delta": "Surpassed Apollo 13 crewed record (248,655 mi) at 1:56 p.m. EDT Apr 6",
     "deltaNote": "Équipage d'Artemis II — les humains les plus éloignés de la Terre de l'histoire (Artemis I était sans équipage, à 268 563 mi)",
     "lastUpdated": "2026-04-06T19:30:00Z",
-    "sourceUrl": "https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-ready-for-lunar-flyby/"
+    "sourceUrl": "https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-ready-for-lunar-flyby/",
+    "static": true
   },
   {
     "id": "artemis1-mission-duration",
@@ -94,7 +88,8 @@
     "contested": false,
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nasa.gov/press-release/splashdown-nasas-orion-returns-to-earth-after-historic-moon-mission"
   },
   {
     "id": "sls-thrust",
@@ -105,7 +100,9 @@
     "contested": false,
     "deltaNote": "15 % de poussée en plus que Saturn V",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "static": true,
+    "sourceUrl": "https://www.nasa.gov/reference/space-launch-system/"
   },
   {
     "id": "artemis-landing-target",
@@ -116,18 +113,20 @@
     "contested": true,
     "contestNote": "Le GAO et l'OIG ont à plusieurs reprises signalé un risque de calendrier ; la disponibilité du Starship HLS n'est pas confirmée",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/"
   },
   {
     "id": "starship-hls-tanker-flights",
     "label": "Vols de ravitailleurs nécessaires pour le Starship HLS",
-    "value": "14+",
+    "value": "6–22",
     "color": "red",
-    "source": "NASA / SpaceX HLS contract documentation",
+    "source": "Gizmodo, Oct 26, 2026: NASA safety panel member and Elon Musk",
     "contested": true,
-    "contestNote": "Le nombre exact dépend des taux d'évaporation des ergols ; le ravitaillement en orbite n'a pas encore été démontré de vaisseau à vaisseau",
+    "contestNote": "Charlie Precourt, membre du comité de sécurité de la NASA, a évoqué environ 22 vols le 22 octobre ; Elon Musk a répondu qu'il en faudra 6 à 8.",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://gizmodo.com/nasa-safety-panel-says-a-starship-moon-landing-needs-22-launches-musk-has-a-very-different-number-2000830441"
   },
   {
     "id": "nasa-fy2026-proposed-cut",

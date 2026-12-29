@@ -1,76 +1,73 @@
 [
   {
     "id": "total-interventions",
-    "label": "Interventions militaires américaines documentées (1898–2023)",
-    "value": "56+",
+    "label": "Gouvernements renversés avec l'implication des États-Unis (1898-1994)",
+    "value": "41+",
     "color": "red",
-    "source": "Zunes & Laird, US Military Interventions, 2023; Congressional Research Service",
+    "source": "John Coatsworth, ReVista (Harvard)",
     "contested": true,
-    "contestNote": "Le décompte varie selon la définition d'« intervention » ; certains chercheurs en comptent plus de 100, y compris des opérations secrètes",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "contestNote": "Décompte de l'historien John Coatsworth (Harvard). D'autres décomptes incluent les opérations clandestines et les pressions qui n'ont pas changé de gouvernement, et sont plus élevés.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://revista.drclas.harvard.edu/united-states-interventions"
   },
   {
     "id": "operation-condor-deaths",
-    "label": "Décès attribués à l'opération Condor",
-    "value": "60,000+",
+    "label": "Victimes documentées de l'opération Condor (1969-1981)",
+    "value": "805+",
     "color": "red",
-    "source": "National Security Archive; UN Latin American Human Rights Commission",
+    "source": "Francesca Lessa, Review of Democracy, Dec 16, 2025",
     "contested": true,
-    "contestNote": "Chiffres exacts contestés ; les décès confirmés par les commissions vérité nationales totalisent ~35 000 pour les États membres",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "Personnes poursuivies au-delà des frontières, comptées par la chercheuse Francesca Lessa ; toutes ne sont pas mortes. Des dizaines de milliers d'autres ont été tuées par chaque dictature sur son propre sol.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://revdem.ceu.edu/2025/12/16/50th-anniversary-operation-condor/"
   },
   {
     "id": "contra-war-deaths",
     "label": "Morts dans la guerre des Contras au Nicaragua (1981–1990)",
-    "value": "30,000+",
+    "value": "~30,000",
     "color": "red",
-    "source": "Nicaraguan government; Americas Watch (HRW); International Court of Justice",
+    "source": "William & Mary master's thesis (estimate)",
     "contested": true,
     "contestNote": "Le gouvernement américain a contesté les chiffres plus élevés ; la CIJ a conclu que les actions des Contras violaient le droit international",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://scholarworks.wm.edu/server/api/core/bitstreams/9e8bf514-c289-4ab0-9f30-6ba878ed8942/content"
   },
   {
     "id": "chile-pinochet-victims",
     "label": "Victimes de la dictature de Pinochet (1973–1990)",
     "value": "40,000+",
     "color": "red",
-    "source": "Valech Commission I & II (2004, 2011); Rettig Commission (1991)",
+    "source": "Valech Commission II via MercoPress, Aug 19, 2011 (40,018)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
-  },
-  {
-    "id": "countries-targeted",
-    "label": "Pays latino-américains ciblés par des opérations clandestines/militaires américaines",
-    "value": "18",
-    "color": "amber",
-    "source": "National Security Archive compilation; Church Committee reports 1975",
-    "contested": true,
-    "contestNote": "Le décompte dépend de l'inclusion ou non des campagnes de pression économique/politique",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "static": true,
+    "sourceUrl": "https://en.mercopress.com/2011/08/19/pinochet-s-regime-official-victims-list-increased-by-9.800-to-40.018"
   },
   {
     "id": "plan-colombia-funding",
     "label": "Aide américaine totale en matière de sécurité à la Colombie (Plan Colombia, 2000–2016)",
     "value": "$10B+",
     "color": "amber",
-    "source": "US State Department; Congressional Research Service: Plan Colombia FY2000–FY2016",
+    "source": "Congressional Research Service, R44779, Mar 10, 2017",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.everycrsreport.com/files/20170310_R44779_4f215e83d15b0afdfbed5739b12f9931d4df349d.html"
   },
   {
     "id": "argentina-disappeared",
     "label": "Disparus de la guerre sale en Argentine (1976–1983)",
     "value": "30,000",
     "color": "red",
-    "source": "Mothers of Plaza de Mayo; CONADEP (Never Again) Report 1984",
+    "source": "Human rights organizations via MercoPress, Mar 24, 2026",
     "contested": true,
     "contestNote": "Le gouvernement argentin a officiellement documenté ~9 000 disparitions vérifiées ; les organisations de défense des droits humains maintiennent le chiffre de 30 000",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://en.mercopress.com/2026/03/24/thousands-march-in-buenos-aires-on-50th-anniversary-of-military-coup-under-never-again-banner"
   },
   {
     "id": "el-salvador-civil-war-deaths",
@@ -80,62 +77,71 @@
     "source": "UN El Salvador Truth Commission 1993; Americas Watch",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://press.un.org/en/2015/sgsm16464.doc.htm"
   },
   {
     "id": "cuba-embargo-duration",
     "label": "Années d'embargo commercial américain contre Cuba",
-    "value": "60+",
+    "value": "64",
     "color": "amber",
     "source": "US Office of Foreign Assets Control (OFAC); in effect since October 1960",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-03-20T00:00:00Z",
+    "dayCounter": {
+      "from": "1962-02-03",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "soa-graduates",
     "label": "Diplômés de la SOA/WHINSEC (1946–2024)",
     "value": "60,000+",
     "color": "amber",
-    "source": "US Army Western Hemisphere Institute for Security Cooperation (WHINSEC) records",
+    "source": "Al Jazeera, Dec 9, 2014 (1946-2000)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/features/2014/12/9/infamous-us-military-school-still-draws-fire"
   },
   {
     "id": "venezuela-sanctions-displaced",
-    "label": "Vénézuéliens déplacés (2015–2024)",
-    "value": "7.7M",
+    "label": "Vénézuéliens déplacés (2015-2026)",
+    "value": "7.9M",
     "color": "red",
-    "source": "UNHCR Venezuela Situation 2024; R4V platform",
+    "source": "UNRIC, Apr 2026",
     "contested": true,
     "contestNote": "Les sanctions américaines sont un facteur contributif parmi beaucoup d'autres, dont une mauvaise gestion économique préexistante",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://unric.org/en/far-from-the-headlines-one-in-four-venezuelans-have-left-the-country/"
   },
   {
     "id": "guatemala-civil-war-deaths",
     "label": "Morts de la guerre civile guatémaltèque (1960–1996)",
     "value": "200,000+",
     "color": "red",
-    "source": "Guatemalan Historical Clarification Commission (CEH) 1999",
+    "source": "Commission for Historical Clarification (CEH), 1999",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.ca1.uscourts.gov/sites/ca1/files/citations/Guatemala%20Memory%20of%20Silence%20Report%20of%20the%20Commission%20for%20Historical%20Clarification%20Conclusions%20and%20Recommendations.pdf"
   },
   {
     "id": "venezuela-operation-2026",
-    "label": "Victimes de l'opération américaine Absolute Resolve — Venezuela (janv. 2026)",
+    "label": "Tués lors de l'opération Absolute Resolve, Venezuela (janv. 2026)",
     "value": "100+",
     "color": "red",
     "source": "Venezuelan Interior Ministry; CNBC; CBS News (Jan 2026)",
     "contested": true,
     "contestNote": "Le gouvernement vénézuélien fait état de plus de 100 morts ; les chiffres américains n'ont pas été officiellement publiés. 7 militaires américains blessés. Vérification indépendante entravée par un accès restreint.",
     "lastUpdated": "2026-04-19T14:18:37Z",
-    "sourceUrl": "https://www.cnbc.com/2026/01/07/us-venezuela-military-operation-maduro-injuries-casualties.html"
+    "sourceUrl": "https://www.cnbc.com/2026/01/07/us-venezuela-military-operation-maduro-injuries-casualties.html",
+    "static": true
   },
   {
     "id": "ice-deportation-flights-2026",
-    "label": "Vols d'expulsion de l'ICE américain durant la première année de la seconde administration Trump",
+    "label": "Vols d'expulsion de l'ICE, première année du second mandat de Trump",
     "value": "2,253",
     "color": "amber",
     "source": "Human Rights First: ICE Flight Monitor 2025–2026",
@@ -143,59 +149,57 @@
     "delta": "+46% vs. prior year",
     "deltaNote": "2 253 vols vers 79 pays, soit une hausse de 46 % des vols et de 76 % des destinations par rapport à la dernière année de Biden",
     "trend": "up",
-    "lastUpdated": "2026-04-19T14:18:37Z"
-  },
-  {
-    "id": "cuba-oil-blockade-2026",
-    "label": "Années depuis que Cuba a subi pour la dernière fois un blocus naval américain",
-    "value": "64",
-    "color": "amber",
-    "source": "OHCHR; HK Law; CNBC (2026); last blockade was Cuban Missile Crisis 1962",
-    "contested": false,
-    "contestNote": "Le gouvernement américain qualifie le décret 14380 d'autorité en matière de sanctions/droits de douane, et non de « blocus » ; des experts de l'ONU et des spécialistes du droit international y voient un blocus de facto",
-    "lastUpdated": "2026-04-19T14:18:37Z"
+    "lastUpdated": "2026-04-19T14:18:37Z",
+    "static": true,
+    "sourceUrl": "https://humanrightsfirst.org/library/ice-air-expands-deportation-and-domestic-transfer-flights-to-record-levels-in-first-year-of-second-trump-administration/"
   },
   {
     "id": "cuba-blackout-hours-2026",
-    "label": "Heures quotidiennes de coupure d'électricité à Cuba — août 2026 (effet du blocus pétrolier américain)",
+    "label": "Heures de coupure d'électricité par jour à Cuba (août 2026)",
     "value": "20–22",
     "color": "red",
-    "source": "Cuba Energy & Mines Ministry; Unión Eléctrica de Cuba; Al Jazeera (Aug 2026)",
+    "source": "Cuban energy minister via Reuters / Daily Maverick, May 14, 2026",
     "contested": false,
     "delta": "6 total grid collapses in 2026",
     "deltaNote": "Des coupures tournantes de 20 à 22 heures persistent chaque jour depuis que les réserves de carburant ont atteint zéro en mai 2026 ; le réseau s'est effondré deux fois en 24 heures les 2-3 août 2026, sixième panne généralisée de l'île de l'année, laissant environ 10 millions de personnes sans électricité à chaque fois.",
     "trend": "down",
-    "lastUpdated": "2026-08-10T00:00:00Z"
+    "lastUpdated": "2026-08-10T00:00:00Z",
+    "sourceUrl": "https://www.dailymaverick.co.za/article/2026-05-14-cuba-has-run-out-of-diesel-and-fuel-oil-amid-us-oil-blockade"
   },
   {
     "id": "cuba-nationwide-blackouts-count-2026",
     "label": "Total des effondrements du réseau électrique à l'échelle de l'île à Cuba (2026)",
-    "value": "6",
+    "value": "8",
     "color": "red",
-    "source": "Unión Eléctrica de Cuba; Al Jazeera; CBC (as of Aug 3, 2026)",
-    "contested": false,
-    "delta": "2 collapses within 24 hours on Aug 2-3 alone",
-    "deltaNote": "Le réseau cubain a perdu toute sa réserve d'exploitation après que le blocus pétrolier américain a coupé l'approvisionnement en carburant ; la mise hors service d'une seule centrale provoque désormais une cascade jusqu'à une panne générale à l'échelle nationale. Une oscillation électrique a déclenché le second effondrement du 3 août quelques heures seulement après un rétablissement partiel.",
+    "source": "CiberCuba, Oct 10, 2026 (\"at least eight\")",
+    "contested": true,
+    "delta": "8th collapse hit Sep 18, 2026; transmission-line failure cut power to 9M+ people nationwide",
     "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 3, 2026"
+    },
+    "contestNote": "Les décomptes des agences divergent — la plupart des comptes rendus anglophones et officiels font de l'effondrement du 18 septembre le 8e de 2026 ; certains médias hispanophones le comptent comme le 7e",
+    "sourceUrl": "https://en.cibercuba.com/noticias/2026-10-10-u1-e199370-s27061-nid342499-diaz-canel-izquierda-mexico-bloqueo-cuba-amenaza"
   },
   {
     "id": "southern-spear-strike-toll-2026",
-    "label": "Navires détruits / personnes tuées — opération Southern Spear (sept. 2025 à aujourd'hui)",
-    "value": "68 / 227+",
+    "label": "Tués lors de l'opération Southern Spear (depuis sept. 2025)",
+    "value": "262+",
     "color": "amber",
-    "source": "SOUTHCOM; USNI News, Stars and Stripes (Aug 26, 2026)",
+    "source": "CNN count (Dec 23, 2026)",
     "contested": true,
-    "contestNote": "L'administration Trump affirme que la campagne a « pratiquement mis fin » au trafic maritime de cocaïne ; des analystes du Pentagone et de la DEA ont dit aux journalistes qu'elle n'a pas ralenti de manière significative l'approvisionnement en cocaïne, et que la plus grande partie de la cocaïne entre encore par voie terrestre et par conteneurs. Des responsables colombiens et vénézuéliens affirment que certaines personnes tuées n'étaient pas membres de cartels, ce que Washington conteste.",
-    "delta": "Strikes resumed Aug 26, 2026 after a 66-day pause since Jun 21",
-    "deltaNote": "Le chef du Commandement Sud des États-Unis, le général Francis Donovan, a déclaré aux législateurs en mars 2026 que « les frappes sur les bateaux ne sont pas la solution ».",
+    "contestNote": "Des organisations de défense des droits contestent la légalité de frappes sans capture ni procès, et un rapporteur de l'ONU a trouvé des «  motifs raisonnables  » de les qualifier de crime contre l'humanité ; Rubio a rejeté cette thèse. Au bout d'un an, seules 26 des 227 victimes avaient été nommées publiquement.",
+    "delta": "at least 87 vessels destroyed",
     "trend": "up",
-    "lastUpdated": "2026-09-09T00:00:00Z",
-    "sourceUrl": "https://news.usni.org/2026/08/26/4-dead-in-southcom-strike-on-go-fast-vessel"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.cnn.com/2025/11/02/politics/timeline-us-strikes-caribbean-pacific-vis"
   },
   {
     "id": "cuba-infant-mortality-2026",
-    "label": "Taux de mortalité infantile à Cuba (pour 1 000 naissances vivantes) — impact du blocus 2026",
+    "label": "Mortalité infantile à Cuba (pour 1 000 naissances vivantes)",
     "value": "9.9",
     "color": "red",
     "source": "OHCHR; UN High Commissioner for Human Rights Volker Türk (Jun 8, 2026)",
@@ -208,27 +212,16 @@
     "sourceUrl": "https://news.un.org/en/story/2026/06/1167671"
   },
   {
-    "id": "nicaragua-gold-sanctions-2026",
-    "label": "Entités/responsables nicaraguayens sanctionnés par l'OFAC américain (2018–2026)",
-    "value": "200+",
-    "color": "amber",
-    "source": "US Treasury OFAC; NICA Act (2018); cumulative OFAC designations 2018–2026",
-    "contested": false,
-    "delta": "Apr 2026: Ortega sons + 7 gold firms",
-    "deltaNote": "Les sanctions du 16 avril 2026 ont visé les fils d'Ortega et le principal secteur générateur de devises du Nicaragua — l'extraction aurifère — la plus large escalade depuis la loi NICA de 2018.",
-    "trend": "up",
-    "lastUpdated": "2026-05-19T16:09:54Z"
-  },
-  {
     "id": "nicaragua-visa-restrictions-2026",
-    "label": "Responsables/associés nicaraguayens sous restrictions de visa américaines (2018–2026)",
+    "label": "Responsables nicaraguayens soumis à des restrictions de visa américain",
     "value": "2,350+",
     "color": "amber",
-    "source": "US State Department (Jun 8-9, 2026)",
+    "source": "US State Department via The Tico Times, Jun 10, 2026",
     "contested": false,
     "delta": "Jun 8, 2026: +100 after Brooklyn Rivera's death in custody",
     "deltaNote": "Le secrétaire d'État Rubio a imposé des restrictions de visa à plus de 100 responsables nicaraguayens supplémentaires et à des membres de leur famille, en réponse directe à la mort en détention d'État du dirigeant autochtone miskito Brooklyn Rivera.",
     "trend": "up",
-    "lastUpdated": "2026-07-16T19:40:00Z"
+    "lastUpdated": "2026-07-16T19:40:00Z",
+    "sourceUrl": "https://ticotimes.net/2026/06/10/us-restricts-visas-for-nicaraguan-officials-after-brooklyn-riveras-death"
   }
 ]

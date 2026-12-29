@@ -2,20 +2,21 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "Cas de rougeole confirmés en 2026 (États-Unis)",
-    "value": "9,210",
+    "value": "9,934",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 update (data through Dec 17)",
+    "source": "CDC measles data as of Dec 28, 2026",
     "contested": true,
     "contestNote": "Le CDC ne publie que les cas confirmés en laboratoire à une date limite hebdomadaire ; les tableaux de bord des États et les trackers indépendants affichent souvent des chiffres plus élevés.",
-    "delta": "+2,267",
-    "deltaNote": "contre 6 943 dans la mise à jour du 4 déc.",
+    "delta": "+724",
+    "deltaNote": "contre 9 210 dans la mise à jour du 18 décembre",
     "deltaDetail": {
-      "value": 2267,
+      "value": 724,
       "direction": "up",
-      "period": "since Dec 4"
+      "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/measles/data-research/index.html"
   },
   {
     "id": "kpi-2025-national-cases",
@@ -26,45 +27,49 @@
     "contested": false,
     "trend": "stable",
     "lastUpdated": "2026-08-20T04:28:03Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.healio.com/news/pediatrics/20260724/us-measles-cases-surpass-2025-total-reach-35year-high"
   },
   {
     "id": "kpi-states-affected",
     "label": "Juridictions avec des cas en 2026",
     "value": "47",
     "color": "amber",
-    "source": "CDC measles data page, Dec 18, 2026 update",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "kpi-outbreak-associated-share",
     "label": "Cas liés à des foyers épidémiques (2026)",
     "value": "96%",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 (8,868 of 9,210)",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "kpi-deaths-total",
-    "label": "Décès confirmés dus à la rougeole",
-    "value": "22",
+    "label": "Décès dus à la rougeole (2026)",
+    "value": "23",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 update; Reuters Dec 18",
+    "source": "CDC measles data, Dec 29, 2026",
     "contested": true,
     "contestNote": "La Pennsylvanie utilise une classification large de décès « associés à la rougeole » (test positif quelle que soit la cause immédiate). Le médecin légiste du comté de Lancaster a conclu le 9 sept. que seul 1 des 2 premiers décès de Pennsylvanie était directement causé par la rougeole. Le CDC a adopté une définition de décès de type étatique le 11 déc.",
-    "delta": "+5 CDC",
-    "deltaNote": "Le CDC est passé de 17 (11 déc.) à 22 (18 déc.)",
+    "delta": "+1",
+    "deltaNote": "Le bilan des CDC est passé de 22 (18 déc.) à 23 (29 déc.)",
     "deltaDetail": {
-      "value": 5,
+      "value": 1,
       "direction": "up",
-      "period": "7d"
+      "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/measles/data-research/index.html"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",
@@ -93,13 +98,14 @@
   {
     "id": "kpi-hospitalization-rate-2026",
     "label": "Taux d'hospitalisation 2026",
-    "value": "11%",
+    "value": "10%",
     "color": "blue",
-    "source": "CIDRAP, Nov 6, 2026 (CDC data)",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
-    "delta": "+2pp",
-    "deltaNote": "contre 8 % en septembre ; 37 hospitalisations de plus que la semaine précédente",
-    "trend": "up",
-    "lastUpdated": "2026-11-07T18:36:52.000Z"
+    "delta": "-1pp",
+    "deltaNote": "930 personnes hospitalisées au 17 décembre ; le taux était de 11 % début novembre",
+    "trend": "down",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   }
 ]

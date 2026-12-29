@@ -6,7 +6,7 @@
     "color": "red",
     "source": "BNPB",
     "contested": true,
-    "contestNote": "Le bilan est resté stable à 127 pendant quatre jours (3-6 sept.), est passé à 135 le 7 septembre (48 directs, 87 indirects), à 136 le 10 septembre (48 directs, 88 indirects), puis à 142 le 15 septembre (48 directs, 94 indirects) — une hausse de 6 personnes du décompte indirect en cinq jours — selon le responsable par intérim du Centre de données du BNPB, Berton SP Panjaitan. Le 17 septembre, le BNPB et le ministère de la Santé ont précisé que les 94 décès indirects concernaient surtout des personnes âgées évacuées mortes de complications de maladies chroniques préexistantes (AVC, diabète) dans des abris, plutôt que d'un traumatisme ou d'un choc — la première explication de fond fournie, bien que toujours sans documentation publiée cas par cas. Le chiffre reste également non réconcilié avec le décompte de 120 décès de l'application Inatana du BPBD NTT à la même date du 15 septembre.",
+    "contestNote": "48 morts directes et 94 indirectes au 15 septembre. L'agence des catastrophes indique que la plupart des morts indirectes sont des évacués âgés atteints de maladies chroniques, sans dossiers cas par cas. L'application de l'agence provinciale recensait 120 morts à la même date.",
     "trend": "up",
     "delta": "+6 since 10 Sep (136→142, 15 Sep)",
     "lastUpdated": "2026-09-17T00:00:00Z",
@@ -56,7 +56,7 @@
     "color": "red",
     "source": "BNPB",
     "contested": true,
-    "contestNote": "Le centre de données du BNPB évalue à 102 384 le total des logements endommagés identifiés, sans changement depuis le 7 septembre. L'avancement national de la vérification sur le terrain a atteint 70 % le 10 septembre, mais le rythme varie fortement selon les kabupaten : l'expert technique du BNPB Jahidin Chilo a indiqué que le district d'Ende — où la période de réponse d'urgence s'est achevée le 12 septembre — n'avait vérifié que 1 723 de ses 7 030 logements prévus en première phase (24,51 %) au cours des 10 jours précédents, jugeant le rythme du district très en retard sur le calendrier. Ce chiffre remplace le bilan provincial plus restreint de 99 568 du BPBD NTT (4 sept.) ; le BNPB décrit ces chiffres comme dynamiques.",
+    "contestNote": "Logements identifiés comme endommagés par l'agence des catastrophes BNPB ; les vérifications sur le terrain atteignaient 70 % au 10 septembre. Ce chiffre remplace le décompte provincial de 99 568 (4 septembre).",
     "trend": "stable",
     "delta": "Verification progress: 50.39%→70% (7→10 Sep); Ende lagging at 24.51% of its own target (12 Sep); total unchanged at 102,384",
     "lastUpdated": "2026-09-12T00:00:00Z"
@@ -69,13 +69,14 @@
     "source": "BMKG / BPBD NTT",
     "contested": false,
     "trend": "up",
-    "deltaNote": "Plage de M0,9 à M6,2 ; le total cumulé a atteint 18 295 à 00h00 WIB le 26 septembre (contre 17 680 le 23 septembre et 17 073 le 21 septembre). Le dernier événement notable, une secousse de M4,9 à 46 km au nord de Ruteng, Manggarai, le 26 septembre (02h39 WIB, profondeur de 9 km), fait partie de la même séquence de répliques selon le chef de la station géophysique de Kupang, Arief Tyastama ; aucun risque de tsunami et aucun dégât signalé. Le BMKG continue de décrire la séquence comme en décroissance, les événements de M5+ s'espaçant depuis la mi-septembre, tandis que l'activité inférieure à M3 pourrait persister pendant des mois au niveau de détection des instruments.",
+    "deltaNote": "De la magnitude 0,9 à 6,2. L'agence géologique BMKG indique que la séquence s'essouffle, avec moins de séismes de magnitude supérieure à 5 depuis la mi-septembre, même si de petites secousses peuvent durer des mois.",
     "lastUpdated": "2026-09-26T02:39:00Z",
     "deltaDetail": {
       "value": 615,
       "direction": "up",
       "period": "since 23 Sep"
-    }
+    },
+    "sourceUrl": "https://ntt.viva.co.id/news/4019-manggarai-diguncang-gempa-m49-dini-hari-bagian-dari-rangkaian-18-ribu-gempa-susulan-m77-flores"
   },
   {
     "id": "personnel-deployed",
@@ -96,7 +97,7 @@
     "source": "BNPB / Manggarai Timur Regency",
     "contested": false,
     "trend": "up",
-    "deltaNote": "Le programme est passé de 2 029 à 2 418 unités dans 12 sous-districts au 23 septembre (six achevées), pour un budget allant jusqu'à 34 millions de Rp/unité (~82,212 milliards de Rp au total), 3 à 4 mois pour terminer, selon Riswandi, directeur régional II du BNPB. La construction a commencé le 17 septembre à Kampung Bugis (Kota Ndora, Borong) ; la première unité a été remise le même jour. Sept unités achevées à Desa Gurung Liwut ont été remises le 21 septembre et ont résisté sans dommage à la réplique de M5,3 de ce jour-là, selon Berton SP Panjaitan du BNPB — à distinguer d'une charpente métallique encore en construction qui s'est effondrée le même jour à Satar Kampas, que les autorités ont attribuée à une construction inachevée plutôt qu'à des matériaux de mauvaise qualité.",
+    "deltaNote": "Programme étendu de 2 029 à 2 418 unités dans 12 sous-districts, dont six achevées au 23 septembre ; chacune coûte jusqu'à 34 millions de roupies et les autres prendront 3 à 4 mois.",
     "lastUpdated": "2026-09-23T18:46:42.000Z",
     "deltaDetail": {
       "value": 389,
@@ -121,7 +122,7 @@
     "color": "amber",
     "source": "BPBD NTT / Kemendikdasmen",
     "contested": true,
-    "contestNote": "Le bilan provincial du BPBD NTT est monté à 2 633 unités d'enseignement endommagées au 4 septembre (contre 2 310 le 2 septembre), encore supérieur à l'évaluation propre du Kemendikdasmen de 1 918 unités au 31 août (665 écoles gravement endommagées, environ 141 207 élèves touchés, seulement 37 revenues aux cours en présentiel et 295 en enseignement à distance). Une ventilation complémentaire du Kemendikdasmen fait état de 6 927 salles de classe gravement endommagées, avec également 418 laboratoires, 1 928 toilettes et 370 logements d'enseignants endommagés, et 48 164 membres de communautés scolaires déplacés ; 785 écoles avaient demandé des unités de classe d'urgence (2 908 nécessaires), seules 89 tentes d'urgence étaient installées au 30 août et 1 221 écoles restaient privées d'enseignement en présentiel. Les décomptes provincial et ministériel n'ont pas encore été rapprochés.",
+    "contestNote": "Décompte provincial du 4 septembre. Le décompte du ministère de l'Éducation faisait état de 1 918 écoles le 31 août, dont 665 gravement endommagées ; les deux n'ont pas été rapprochés.",
     "trend": "up",
     "lastUpdated": "2026-09-05T14:28:00Z"
   },

@@ -30,63 +30,67 @@
   {
     "id": "russian-military-casualties",
     "label": "Pertes militaires russes estimées (tués + blessés)",
-    "value": "~1,698,574",
+    "value": "~1,709,386",
     "color": "amber",
-    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
+    "source": "Ukrainian General Staff via Kyiv Independent (Dec 28, 2026)",
     "contested": true,
-    "contestNote": "Le ministère russe de la Défense ne publie pas de chiffres ; des estimations russes indépendantes suggèrent 100 000–200 000 tués ; les chiffres britanniques/ukrainiens sont plus élevés. État-major ukrainien : environ 1 686 822 au 14 déc. 2026 (+2 711 sur ces 24 h). Zelensky (11 août) : la Russie a subi environ 225 500 pertes rien qu'en 2026 (131 000 tués, 93 000 blessés) contre seulement environ 221 000 recrutés — les pertes dépassent désormais les recrutements, alimentant les évaluations d'une prochaine vague de mobilisation. Kyiv Independent : juillet 2026 a été le mois le plus coûteux de l'année pour la Russie (plus de 42 000). Les recherches indépendantes de Mediazona/Meduza ont confirmé plus de 352 000 hommes russes âgés de 18 à 59 ans tués d'après des registres publics — considéré comme un net sous-comptage. MIVD néerlandais (avril 2026) : environ 1,2 million de pertes russes définitives, dont plus de 500 000 morts.",
-    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
-    "deltaDetail": {
-      "value": 1950,
-      "direction": "up",
-      "period": "24h"
-    },
+    "contestNote": "Décompte de l'état-major général ukrainien des Russes tués et blessés. La Russie ne publie aucun chiffre ; Meduza et Mediazona estiment à au moins 490 000 le nombre de morts russes.",
+    "delta": "+1,635 in the latest 24 hours",
+    "deltaDetail": {"value":1635,"direction":"up","period":"24h"},
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-709-386-troops-in-ukraine-since-feb-24-2022/"
   },
   {
     "id": "ukrainian-civilian-deaths",
     "label": "Civils ukrainiens tués confirmés (ONU)",
-    "value": "17,994+",
+    "value": "18,342+",
     "color": "red",
-    "source": "UN Human Rights Monitoring Mission in Ukraine, since Feb 24, 2022 (UN News / Ukrainska Pravda, Nov 17, 2026)",
+    "source": "UN's DiCarlo to Security Council, via SANA (Dec 2026)",
     "contested": true,
-    "lastUpdated": "2026-12-22T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://sana.sy/en/international/2368557/",
+    "delta": "+348 since the Nov 17 count",
+    "deltaDetail": {"value":348,"direction":"up","period":"since Nov 17, 2026"},
+    "trend": "up",
+    "contestNote": "L'ONU indique que le chiffre réel est probablement bien plus élevé. Ses observateurs ont compté 3 305 civils tués de janvier à novembre 2026."
   },
   {
     "id": "ukrainians-displaced",
     "label": "Ukrainiens déplacés par la guerre",
     "value": "~9.4 million",
     "color": "amber",
-    "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
+    "source": "IOM Director General Amy Pope via Interfax-Ukraine, Dec 18, 2026",
     "contested": false,
-    "deltaNote": "5,7 M à l'étranger (dernière estimation) ; 3,7 M de déplacés internes",
+    "deltaNote": "Notre addition : 5,7 millions à l'étranger et 3,7 millions à l'intérieur du pays",
     "trend": "down",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.interfax.com.ua/news/interview/1254913.html"
   },
   {
     "id": "western-aid-total",
     "label": "Aide occidentale totale à l'Ukraine",
-    "value": "$250B+",
+    "value": "€400 billion",
     "color": "blue",
-    "source": "Kiel Institute for World Economy – Ukraine Support Tracker",
+    "source": "PiQ Markets, citing Kiel Ukraine Support Tracker Release 32 (aid allocated to Oct 31, 2026)",
     "contested": true,
-    "contestNote": "Comprend l'aide militaire, financière et humanitaire ; contribution américaine d'environ 110 Md$ (2022-2025) ; UE cumulée d'environ 100 Md$ et plus",
-    "delta": "+$50B since 2024",
+    "contestNote": "Aide militaire, financière et humanitaire allouée, et non promise. Les plus grosses parts sont celles des États-Unis (116 milliards d'euros) et des institutions de l'UE (110 milliards d'euros).",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://piqmarkets.com/infographics/governments-allocated-400-billion-of-aid-to-ukraine-from-2022-to-2026"
   },
   {
     "id": "ukraine-gdp-recovery",
     "label": "Variation du PIB ukrainien en 2023",
-    "value": "+4.8%",
+    "value": "+5.3%",
     "color": "green",
-    "source": "World Bank / IMF",
+    "source": "State Statistics Service of Ukraine via Ukrinform, Mar 28, 2024",
     "contested": false,
     "deltaNote": "Rebond après l'effondrement de -29 % en 2022 ; la guerre en cours limite une croissance durable",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.ukrinform.net/rubric-economy/3845876-ukraines-gdp-grows-by-53-in-2023-statistics-service.html"
   },
   {
     "id": "reconstruction-cost",
@@ -103,6 +107,7 @@
       "period": "since RDNA4 (Feb 2025)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2026/02/23/updated-ukraine-recovery-and-reconstruction-needs-assessment-released"
   }
 ]

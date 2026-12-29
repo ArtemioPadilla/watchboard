@@ -34,42 +34,44 @@
   {
     "id": "gasoline-retail-price",
     "label": "Prix de détail de l'AI-95",
-    "value": "78.61 RUB/L official; 200–350 RUB/L black market (Crimea)",
+    "value": "78.93 RUB/L",
     "color": "amber",
-    "source": "Rosstat via The Moscow Times, Dec 16 2026 (week of Dec 8-14) / Meduza, Aug 27 2026",
+    "source": "Rosstat via The Moscow Times, Dec 23 2026 (week of Dec 15-21)",
     "contested": true,
     "contestNote": "Les moyennes nationales officielles de Rosstat restent bien inférieures aux prix des stations indépendantes et du marché noir ; l'écart est le plus extrême en Crimée occupée, où l'AI-95 se situait en moyenne à 155,96 RUB/L même dans les stations déclarant officiellement, les prix du marché noir étant signalés encore bien plus élevés.",
-    "delta": "+0.75 RUB/L",
+    "delta": "+0.32 RUB/L",
     "deltaDetail": {
-      "value": 0.75,
+      "value": 0.32,
       "direction": "up",
       "period": "7d"
     },
-    "deltaNote": "Suivi hebdomadaire de Rosstat : AI-95 à 78,61 RUB/L le 14 déc. contre 77,86 le 7 déc. ; essence au détail +1,0 % sur la semaine",
+    "deltaNote": "Suivi hebdomadaire de Rosstat : AI-95 à 78,93 RUB/L le 21 déc. contre 78,61 le 14 déc. ; essence au détail +0,4 % sur la semaine",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://ru.themoscowtimes.com/2026/12/23/rost-roznichnyh-cen-na-benzin-v-rf-zamedlilsya-do-0-4-za-15-21-dek-rosstat-a814910"
   },
   {
     "id": "crude-throughput",
     "label": "Taux de traitement du brut",
-    "value": "~3.2M bbl/day (Nov 2026, lowest since late 1990s)",
+    "value": "~3.3M bbl/day",
     "color": "red",
-    "source": "Kpler / Bloomberg via Transport Topics, Dec 1 2026",
+    "source": "Reuters sources via The Moscow Times, Dec 18 2026 (first half of December)",
     "contested": false,
-    "delta": "-1.0M bbl/day",
+    "delta": "-0.9M bbl/day",
     "deltaDetail": {
-      "value": -1.0,
+      "value": -0.9,
       "direction": "down",
       "period": "since Oct 2026"
     },
-    "deltaNote": "En baisse par rapport à environ 4,2 M b/j en octobre ; au moins 18 raffineries attaquées depuis fin octobre ; Kpler s'attend à une reprise partielle à 3,5–3,6 M en décembre ; la première moitié de décembre a atteint en moyenne environ 3,3 M b/j (sources de Reuters via OilPrice, 17 déc.)",
+    "deltaNote": "Moyenne de la première quinzaine de décembre, contre environ 4,2 millions de barils par jour en octobre.",
     "trend": "down",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.themoscowtimes.com/2026/12/18/russian-oil-refining-remains-at-post-soviet-lows-sources-say-a812566"
   },
   {
     "id": "states-of-emergency",
     "label": "Régions en état d'urgence",
-    "value": "5+ (Crimea, Sevastopol, Penza, Irkutsk, Zabaykalsky)",
+    "value": "5+",
     "color": "red",
     "source": "Regional decrees, Jun–Jul 2026",
     "contested": false,
@@ -79,25 +81,37 @@
   {
     "id": "belarus-gasoline-imports",
     "label": "Importations d'essence depuis la Biélorussie",
-    "value": "~141,000 tonnes/month",
+    "value": "~144,000 tonnes/month (Nov 2026)",
     "color": "blue",
-    "source": "Meduza / Belarusian export data, Jun 2026",
+    "source": "The Moscow Times / Reuters calculations, Dec 4 2026",
     "contested": false,
-    "delta": "~20x YoY",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "delta": "-15% m/m",
+    "deltaDetail": {
+      "value": -15,
+      "direction": "down",
+      "period": "since Oct 2026"
+    },
+    "trend": "down",
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://ru.themoscowtimes.com/2026/12/04/belorussiya-sokratila-postavki-benzina-na-rynok-rf-na-15-v-noya-okt-istochniki-a813624"
   },
   {
     "id": "inflation-forecast-2026",
     "label": "Prévision d'inflation fin 2026",
-    "value": "6.2%",
+    "value": "7.1–7.6%",
     "color": "amber",
-    "source": "Analyst consensus / Bank of Russia commentary, Jul 2026",
+    "source": "Bank of Russia forecast, Oct 23 2026",
     "contested": false,
-    "delta": "+4.2pp",
-    "deltaNote": "L'inflation mensuelle de juin a atteint 10,6 % en rythme annualisé, contre 2 % en mai",
+    "delta": "+1.1–0.6pp",
+    "deltaDetail": {
+      "value": 0.6,
+      "direction": "up",
+      "period": "since Jul 2026 (6.0–7.0%)"
+    },
+    "deltaNote": "La Banque de Russie a relevé sa fourchette 2026 de 6,0-7,0 % à 7,1-7,6 %",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://cbr.ru/eng/dkp/mp_dec/decision_key_rate/summary_key_rate_05112026/"
   },
   {
     "id": "petrol-station-availability",
@@ -114,7 +128,8 @@
       "value": -41,
       "direction": "down",
       "period": "since Nov 10"
-    }
+    },
+    "sourceUrl": "https://united24media.com/world/gazprom-neft-rations-gasoline-across-russia-after-ukrainian-strikes-hit-its-refineries-24869"
   },
   {
     "id": "regions-under-rationing",
@@ -143,14 +158,15 @@
   {
     "id": "gasoline-output-vs-demand",
     "label": "Production d'essence par rapport à la demande intérieure",
-    "value": "~70% (80,000 vs 115,000 t/day)",
+    "value": "~80% (2.5 vs 3.1 Mt, Nov 2026)",
     "color": "red",
-    "source": "Reuters, Aug 29 2026",
+    "source": "Reuters industry sources via Cyprus Mail, Dec 2 2026",
     "contested": false,
-    "delta": "-35,000 t/day gap",
-    "deltaNote": "En baisse par rapport à environ 80 % (moyenne de 90 000 t/jour) plus tôt en août, après de nouvelles frappes de drones sur les raffineries de Perm, Nijni Novgorod et Iaroslavl ; une nouvelle frappe le 30 août a touché Kirichi (KINEF), deuxième plus grande raffinerie de Russie, au moment où elle s'apprêtait à reprendre sa production après des réparations antérieures",
+    "delta": "-24% m/m output",
+    "deltaNote": "Production d'essence de novembre : 2,5 Mt contre 3,4 Mt en octobre ; environ 20 % en deçà d'une demande intérieure pouvant atteindre 3,1 Mt",
     "trend": "down",
-    "lastUpdated": "2026-08-30T00:00:00Z"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://cyprus-mail.com/2026/12/02/exclusive-ukrainian-drone-attacks-slash-russian-petrol-production-by-24"
   },
   {
     "id": "diesel-refineries-curtailed",
@@ -160,7 +176,8 @@
     "source": "Reuters via Meduza / Kyiv Post, Sep 15 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-09-15T00:00:00Z"
+    "lastUpdated": "2026-09-15T00:00:00Z",
+    "sourceUrl": "https://www.kyivpost.com/post/84579"
   },
   {
     "id": "ai92-ai95-station-unavailability",
@@ -176,42 +193,13 @@
   },
   {
     "id": "moscow-kapotnya-refinery-hit",
-    "label": "Capacité de raffinage touchée dans la région de Moscou",
-    "value": "Kapotnya refinery fully halted (40% of Moscow's fuel)",
+    "label": "Carburant de Moscou perdu avec la raffinerie de Kapotnya",
+    "value": "40%",
     "color": "red",
     "source": "Kyiv Post / Ukrainska Pravda / Militarnyi, Sep 20-21 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-09-23T00:00:00Z"
-  },
-  {
-    "id": "samara-ufa-refineries-struck",
-    "label": "Raffineries supplémentaires frappées (22 sept.)",
-    "value": "Kuibyshev (Samara) + Bashneft-UNPZ (Ufa)",
-    "color": "red",
-    "source": "The Moscow Times / Militarnyi / Kyiv Independent, Sep 22 2026",
-    "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-09-23T00:00:00Z"
-  },
-  {
-    "id": "perm-novoshakhtinsk-refineries-struck-again",
-    "label": "Raffineries frappées de nouveau (25 sept.)",
-    "value": "Perm (6th strike since April) + Novoshakhtinsk re-hit",
-    "color": "red",
-    "source": "Militarnyi / The Moscow Times / Kyiv Post, Sep 25 2026",
-    "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-09-25T19:09:52Z"
-  },
-  {
-    "id": "ilsky-refinery-struck",
-    "label": "Raffinerie d'Ilski frappée (26 sept.) — 3 morts",
-    "value": "Krasnodar refinery halted, 17th strike since war began",
-    "color": "red",
-    "source": "Bloomberg / Kyiv Independent / Militarnyi, Sep 26 2026",
-    "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-09-27T00:00:00Z"
+    "lastUpdated": "2026-09-23T00:00:00Z",
+    "sourceUrl": "https://www.kyivpost.com/post/84927"
   }
 ]

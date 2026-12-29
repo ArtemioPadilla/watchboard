@@ -10,45 +10,48 @@
     "deltaNote": "Sur un an, par rapport à 2021",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://chinapower.csis.org/analysis/2022-adiz-violations-china-dials-up-pressure-on-taiwan/"
   },
   {
     "id": "median-line-days-2024",
-    "label": "Jours de franchissement de la ligne médiane (2024)",
+    "label": "Franchissements de la ligne médiane signalés (2024)",
     "value": "313",
     "color": "red",
     "source": "Global Taiwan Institute / Taiwan MND",
     "contested": false,
     "contestNote": "La RPC rejette le concept de ligne médiane",
-    "delta": "+42 days",
-    "deltaNote": "contre 271 jours en 2023",
+    "delta": "+42",
+    "deltaNote": "contre 271 en 2023",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://globaltaiwan.org/wp-content/uploads/2025/03/OR_CCP-Gray-Zone-Tactics-Against-TW.pdf"
   },
   {
     "id": "pla-sorties-2024",
-    "label": "Sorties d'aéronefs de l'APL (2024)",
+    "label": "Sorties de la PLA au-delà de la ligne médiane (2024)",
     "value": "3,070",
     "color": "red",
-    "source": "Taiwan Ministry of National Defense",
+    "source": "Taiwan MND, via Jamestown Foundation (2024)",
     "contested": true,
-    "contestNote": "La RPC ne publie pas de données sur les sorties ; les chiffres du ministère de la Défense de Taïwan ne sont pas vérifiés par l'APL",
+    "contestNote": "L'ensemble des sorties de la PLA autour de Taïwan cette année-là s'élevait à 5 105. La RPC ne publie pas de données sur les sorties ; les chiffres du ministère taïwanais de la Défense ne sont pas vérifiés par la PLA",
     "trend": "up",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://jamestown.org/program/military-implications-of-pla-aircraft-incursions-in-taiwans-airspace-2024/"
   },
   {
     "id": "taiwan-defense-budget-2026",
     "label": "Budget de la défense de Taïwan 2026",
-    "value": "~$31B USD",
+    "value": "~$31B",
     "color": "amber",
-    "source": "Taiwan MND / Lai Administration",
+    "source": "Taipei Times (Aug 22, 2025)",
+    "sourceUrl": "https://www.taipeitimes.com/News/front/archives/2025/08/22/2003842464",
     "contested": false,
-    "delta": "+3.3% GDP",
-    "deltaNote": "Budget supplémentaire spécial de 1,25 billion de NT$ en débat ; objectif de 5 % du PIB d'ici 2030",
+    "deltaNote": "Chiffre tel que proposé en août 2025. Un budget spécial d'armement distinct de 780 milliards de NT$ a été adopté le 8 mai 2026, en deçà des 1 250 milliards de NT$ demandés par le gouvernement",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "tsmc-foundry-share",
@@ -61,72 +64,57 @@
     "delta": "+1.5 pts",
     "deltaNote": "contre 72,5 % au T2 2026 (TrendForce)",
     "trend": "up",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-29",
     "deltaDetail": {
       "value": 1.5,
       "direction": "up",
       "period": "since Q2 2026"
-    }
+    },
+    "sourceUrl": "https://www.trendforce.com/presscenter/news/20261210-13349.html"
   },
   {
     "id": "us-arms-sales-total",
     "label": "Ventes d'armes américaines à Taïwan (cumulées)",
     "value": "$39B+",
     "color": "blue",
-    "source": "US Congress / DSCA notifications",
+    "source": "Congressional Research Service (Jun 4, 2026)",
+    "sourceUrl": "https://www.congress.gov/crs_external_products/IF/PDF/IF12481/IF12481.22.pdf",
     "contested": false,
-    "delta": "+$11.2B",
-    "deltaNote": "Paquet Trump de déc. 2025 ; des responsables américains confirment que le conflit avec l'Iran n'a pas retardé les livraisons",
+    "delta": "+$11.1B",
+    "deltaNote": "Ventes militaires à l'étranger notifiées depuis 2015, dont 11,1 milliards de dollars le 17 décembre 2025 ; un nouveau lot de 14 milliards de dollars n'a pas été officiellement notifié",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "pla-warships-joint-sword-2024a",
-    "label": "Navires de guerre de l'APL déployés (pic — mai 2024)",
-    "value": "46",
+    "label": "Navires de la PLA autour de Taïwan en une journée (record, mai 2024)",
+    "value": "27",
     "color": "red",
-    "source": "Taiwan MND / Joint Sword-2024A",
+    "source": "Taiwan MND, via CSIS ChinaPower (May 24, 2024)",
     "contested": true,
     "contestNote": "Les chiffres de la RPC diffèrent ; le décompte du ministère de la Défense de Taïwan inclut les garde-côtes",
     "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://chinapower.csis.org/china-respond-inauguration-taiwan-william-lai-joint-sword-2024a-military-exercise/"
   },
   {
     "id": "ballistic-missiles-aug2022",
     "label": "Missiles balistiques tirés (août 2022)",
     "value": "11",
     "color": "red",
-    "source": "US DoD / Taiwan MND",
+    "source": "Taiwan MND, via Focus Taiwan (Aug 4, 2022)",
     "contested": false,
     "contestNote": "2 fois plus que lors de la troisième crise du détroit de Taïwan de 1995-1996",
     "trend": "stable",
     "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
-  },
-  {
-    "id": "pla-resumption-jul2026",
-    "label": "Activité de l'APL (25 sept. 2026) — les sorties tombent à 2 alors que Xi quitte Washington après une visite de 3 jours",
-    "value": "2 sorties, 1 crossing, 6 PLAN + 5 official ships (Sep 25)",
-    "color": "red",
-    "source": "Taiwan MND / GlobalSecurity.org — September 25, 2026",
-    "contested": false,
-    "contestNote": "Le nombre de sorties a fluctué entre 1 et 29 par jour depuis la fin de Han Kuang 42 le 14 août. L'activité a augmenté cinq jours de suite jusqu'à l'exercice à tirs réels de la base de Jioupeng (16-18 sept.), puis a diminué : 19 sept. : 20 (13 en traversée) → 20 sept. : 5 (5 en traversée) → 21 sept. : 4 (3 en traversée) → 22 sept. : 4 (4 en traversée, toutes en traversée) → 23 sept. : 10 (9 en traversée, plus haut depuis le 18 sept.) → 24 sept. : 10 (5 en traversée) → 25 sept. : 2 (1 en traversée) — le nombre de sorties a chuté brutalement alors que Xi Jinping concluait sa visite d'État de trois jours à Washington et repartait. Chiffres du ministère de la Défense de Taïwan non vérifiés par l'APL, qui ne publie pas de données sur les sorties.",
-    "delta": "Sep 23: 10 (9 crossing, highest since Sep 18) → Sep 24: 10 (5 crossing) → Sep 25: 2 (1 crossing)",
-    "deltaNote": "Le nombre de sorties est resté à 10 un deuxième jour le 24 sept. alors que Xi et Trump tenaient des pourparlers formels, puis a chuté à 2 le 25 sept. alors que Xi quittait Washington ; séquence complète de la période dans map-lines.json.",
-    "trend": "down",
-    "lastUpdated": "2026-09-25T19:22:52.880Z",
-    "deltaDetail": {
-      "value": -8,
-      "direction": "down",
-      "period": "since Sep 23"
-    },
-    "static": true
+    "static": true,
+    "sourceUrl": "https://focustaiwan.tw/politics/202208040016"
   },
   {
     "id": "taiwan-defense-budget-2027",
-    "label": "Budget de la défense de Taïwan 2027 — approuvé par le cabinet le 20 août 2026, pour la première fois au-dessus de 1 billion de NT$",
-    "value": "NT$1.1225T (~$35B USD)",
+    "label": "Budget de la défense de Taïwan (2027, proposé)",
+    "value": "NT$1.1225T (~$35B)",
     "color": "amber",
     "source": "Executive Yuan / Taipei Times / Aviation Week — August 20, 2026",
     "contested": false,
@@ -139,20 +127,9 @@
     "sourceUrl": "https://www.taipeitimes.com/News/front/archives/2026/08/20/2003862836"
   },
   {
-    "id": "us-intel-2027-invasion-assessment",
-    "label": "Évaluation du renseignement américain sur une invasion en 2027",
-    "value": "No imminent plan",
-    "color": "amber",
-    "source": "US Intelligence Community Annual Threat Report 2026 (Mar 18, 2026; confirmed by USNI News / Al Jazeera)",
-    "contested": true,
-    "contestNote": "Estime que la Chine cherche à obtenir le contrôle « sans recours à la force » à court terme ; n'évalue pas le risque comme nul. Le jalon de capacité de l'APL est toujours attendu en 2027.",
-    "trend": "stable",
-    "lastUpdated": "2026-12-17"
-  },
-  {
     "id": "taiwan-drone-budget-legislative-outcome-aug2026",
-    "label": "Budget d'achat de drones — le cabinet contresignerait le plan de 240 Md NT$ de l'opposition, financé par un budget supplémentaire (29 août 2026)",
-    "value": "NT$240B / 6yr (NT$40B/yr)",
+    "label": "Budget d'acquisition de drones (6 ans)",
+    "value": "NT$240B",
     "color": "amber",
     "source": "Legislative Yuan / Taipei Times — August 27-29, 2026",
     "contested": true,
