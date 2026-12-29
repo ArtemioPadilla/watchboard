@@ -123,10 +123,12 @@ export function trackerActors(
   slug: string,
   locale: PageLocale,
   limit = KEY_ACTORS_LIMIT,
+  /** The name the topic is about: nobody is their own key actor. */
+  except?: string,
 ): Array<Actor & { events: number }> {
   const t = pg.graph.trackers.get(slug);
   if (!t) return [];
-  return t.topEntities.slice(0, limit).map((e) => {
+  return t.topEntities.filter((e) => e.id !== except).slice(0, limit).map((e) => {
     const labels = pg.catalog.get(e.id)?.labels;
     return { id: e.id, kind: e.kind, label: labels ? entityLabel(labels, locale) : e.label, events: e.events };
   });

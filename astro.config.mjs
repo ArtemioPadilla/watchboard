@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { fileURLToPath } from 'node:url';
 import { sitemapIncludes, serializeSitemapItem } from './src/lib/seo';
 import { getSeoIndex } from './src/lib/seo-index';
+import { subjectRedirects } from './src/lib/subjects-node';
 
 const SITE = 'https://watchboard.dev';
 const BASE = '/';
@@ -38,7 +39,8 @@ export default defineConfig({
   // "(tier2)" beside a source (2026-12-22).
   compressHTML: true,
   // One page about the feeds, not two.
-  redirects: { '/rss': '/feeds/' },
+  // And one page per name: the ones we follow have their topic's.
+  redirects: { '/rss': '/feeds/', ...subjectRedirects(ROOT) },
   // Astro's own bar floats at the bottom centre of `astro dev` and takes the
   // presses meant for what a page puts there: the browser tests go without it.
   devToolbar: { enabled: process.env.E2E_DEV_SERVER !== '1' },

@@ -6,10 +6,10 @@ import type { FlatEvent } from './timeline-utils';
  */
 export const LATEST_EVENTS_LIMIT = 20;
 
-const words = (title: string): Set<string> => new Set(title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().match(/[a-z]{4,}|\d[\d,.]*/g) ?? []);
+export const titleWords = (title: string): Set<string> => new Set(title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().match(/[a-z]{4,}|\d[\d,.]*/g) ?? []);
 
 /** Two titles of one day or the next that tell the same: most words of the shorter one, and no figure that disagrees. */
-function sameStory(a: Set<string>, b: Set<string>): boolean {
+export function sameStory(a: Set<string>, b: Set<string>): boolean {
   const figures = (s: Set<string>) => [...s].filter((w) => /^\d/.test(w));
   const [fa, fb] = [figures(a), figures(b)];
   if (fa.length && fb.length && !fa.some((f) => b.has(f))) return false;
@@ -27,7 +27,7 @@ export function withoutRepeats(events: readonly FlatEvent[]): FlatEvent[] {
   const next = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
   const dropped = new Set<FlatEvent>();
   for (const ev of events) {
-    const own = words(ev.title);
+    const own = titleWords(ev.title);
     for (const day of [ev.resolvedDate, next(ev.resolvedDate, -1), next(ev.resolvedDate, 1)]) {
       const list = kept.get(day);
       const at = list?.findIndex((k) => sameStory(k.words, own)) ?? -1;

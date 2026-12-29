@@ -1,0 +1,63 @@
+/**
+ * elsewhere.ts — what other topics say of the name a topic is about. Israel's
+ * own topic had 12 news items of a month in which 108 of other topics had
+ * Israel in the headline, and its page said nothing of them (Dec 2026).
+ *
+ * Three rules keep it from flooding: only what has the name in its headline;
+ * a fact told by several topics, or by this one too, once; and each row says
+ * whose it is. Pure; elsewhere-node.ts reads the corpus.
+ */
+import { sameStory, titleWords } from './latest-events';
+
+export const ELSEWHERE_DAYS = 60;
+export const ELSEWHERE_MAX = 20;
+export const ELSEWHERE_SHOWN = 5;
+
+export interface ElsewhereEvent {
+  tracker: string;
+  id: string;
+  date: string | null;
+  title: string;
+  titleEs?: string;
+  urls?: string[];
+  tier: number | null;
+  unverified?: boolean;
+  happening?: string;
+}
+export interface ElsewhereRow { event: ElsewhereEvent; /** Every topic that tells it, the one of `event` first. */ topics: string[] }
+
+/** Names of three letters or fewer count as written: "US" is a country, "us" is not. */
+export function namesIt(names: readonly string[]): (title: string) => boolean {
+  const usable = [...new Set(names)].filter((n) => n.length >= 2 && /^\p{Lu}/u.test(n)).sort((a, b) => b.length - a.length);
+  if (!usable.length) return () => false;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${usable.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\p{N}])`, 'u');
+  return (title) => re.test(title);
+}
+
+const near = (a: string, b: string): boolean => Math.abs(Date.parse(a) - Date.parse(b)) <= 864e5;
+
+/**
+ * The rows, newest first. `others` are the events of other topics that name
+ * the entity; `own` the topic's.
+ */
+export function elsewhere({ own, others, named, since, until }: { own: readonly ElsewhereEvent[]; others: readonly ElsewhereEvent[]; named: (title: string) => boolean; since: string; until: string }): ElsewhereRow[] {
+  const inside = (e: ElsewhereEvent): e is ElsewhereEvent & { date: string } => !!e.date && e.date.length === 10 && e.date >= since && e.date <= until;
+  type Known = { words: Set<string>; date: string; happening?: string; urls: string[]; row?: ElsewhereRow };
+  const known: Known[] = own.filter(inside).map((e) => ({ words: titleWords(e.title), date: e.date, happening: e.happening, urls: e.urls ?? [] }));
+  const rows: ElsewhereRow[] = [];
+  // The best sourced telling speaks for the others.
+  const list = others.filter((e) => inside(e) && !e.unverified && named(e.title)) as Array<ElsewhereEvent & { date: string }>;
+  list.sort((a, b) => (a.tier ?? 9) - (b.tier ?? 9) || b.date.localeCompare(a.date) || a.tracker.localeCompare(b.tracker) || a.id.localeCompare(b.id));
+  for (const event of list) {
+    const words = titleWords(event.title);
+    const had = known.find((k) => (event.happening && k.happening === event.happening) || (near(k.date, event.date) && (k.urls.some((u) => event.urls?.includes(u)) || sameStory(k.words, words))));
+    if (had) {
+      if (had.row && !had.row.topics.includes(event.tracker)) had.row.topics.push(event.tracker);
+      continue;
+    }
+    const row = { event, topics: [event.tracker] };
+    rows.push(row);
+    known.push({ words, date: event.date, happening: event.happening, urls: event.urls ?? [], row });
+  }
+  return rows.sort((a, b) => b.event.date!.localeCompare(a.event.date!) || (a.event.tier ?? 9) - (b.event.tier ?? 9)).slice(0, ELSEWHERE_MAX);
+}

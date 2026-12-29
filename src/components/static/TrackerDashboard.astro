@@ -63,6 +63,8 @@ import { editionTexts } from '../../lib/edition-node';
 import { loadUpcoming } from '../../lib/upcoming-node';
 import { eventLink, spanishPagesOf } from '../../lib/event-link';
 import DateList from './DateList.astro';
+import TopicElsewhere from './TopicElsewhere.astro';
+import { elsewhereOf, shortNames } from '../../lib/elsewhere-node';
 import TopicStorylines from './TopicStorylines.astro';
 import { storylineDeps, storylinesOfTopic } from '../../lib/storylines-node';
 import { storylineRow } from '../../lib/storylines';
@@ -98,7 +100,7 @@ const english = fallback.sections ?? {};
 const graph = pageGraph();
 const sharedHappenings = trackerSharedHappenings(graph, slug);
 // The people and organisations the topic turns on; its related topics share their link to the explorer.
-const actors = trackerActors(graph, slug, locale);
+const actors = trackerActors(graph, slug, locale, undefined, config.subject);
 // The tracker's own events of those happenings, with the date of their page
 // and the title in the page locale (translated data when it is served).
 const sharedIds = new Set(sharedHappenings.map((h) => h.event));
@@ -139,6 +141,8 @@ const dates = datesAhead(loadUpcoming(slug), today).map((r) => {
 /** The stories this topic shares with others (plan 5.2), which exist in English and Spanish. */
 const storyLocale = locale === 'en' || locale === 'es' ? locale : undefined;
 const storylineRows = storyLocale ? storylinesOfTopic(slug).map((s) => storylineRow(s, storyLocale, storylineDeps(storyLocale, basePath), today)) : [];
+/** What other topics say of the name this one is about. */
+const toldElsewhere = live ? elsewhereOf(slug, config.subject, today) : [];
 /** The recent video that tells something of this topic, in the languages we make them in. */
 const video = storyLocale && videoOfTopic(loadSiteVideos(), slug, storyLocale);
 
@@ -151,6 +155,7 @@ const contents = opening === 'contents';
 const order = contents ? FRAME_ORDER[frame] : ['latest' as const, ...FRAME_ORDER[frame].filter((x) => x !== 'latest')];
 const sections = topicSections({
   latest: flatEvents.length > 0,
+  elsewhere: toldElsewhere.length > 0,
   video: Boolean(video),
   // An open topic with none says so: silence read as if nothing were due.
   upcoming: dates.length > 0 || live,
@@ -218,6 +223,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'latest': return contents && (
           <div class="topic-section"><TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} summary={story && meta.heroSubtitle} summaryLang={fallbackLang(locale, metaEnglish(fallback, 'summary'))} /></div>
         );
+        case 'elsewhere': return <TopicElsewhere rows={toldElsewhere} title={title.label} name={name} subject={config.subject!} locale={locale} basePath={basePath} names={shortNames()} />;
         case 'video': return video && storyLocale && (
           <section class="topic-section" id={SECTION_ANCHOR.video} data-testid="topic-video">
             <h2>{title.label}</h2>
@@ -252,7 +258,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'casualties': return <CasualtyTable casualties={todayFirst ? tollNewestFirst(data.casualties) : data.casualties} title={title} live={live} locale={locale} english={english.casualties} />;
         case 'economic': return <EconGrid econ={data.econ} title={title} live={live} locale={locale} english={english.econ} />;
         case 'claims': return <ClaimsMatrix claims={todayFirst ? claimsNewestFirst(data.claims) : data.claims} title={title} locale={locale} english={english.claims} />;
-        case 'political': return <PoliticalGrid political={todayFirst ? peopleNewestFirst(data.political) : data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} closed={!live} />;
+        case 'political': return <PoliticalGrid political={todayFirst ? peopleNewestFirst(data.political) : data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} closed={!live} country={live ? config.subject : undefined} />;
         case 'military': return <MilitaryLists strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} title={title} locale={locale} english={{ strikes: english.strikeTargets, retaliation: english.retaliation, assets: english.assets }} />;
       }
     })}

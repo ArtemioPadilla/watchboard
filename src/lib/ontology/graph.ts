@@ -64,6 +64,7 @@ export interface GraphEntityInput {
   kind: string;
   labels: Labels;
   aliases?: Partial<Record<'en' | 'es' | 'fr' | 'pt', string[]>>;
+  demonyms?: Partial<Record<'en' | 'es' | 'fr' | 'pt', string[]>>;
   description?: string;
   descriptionEs?: string;
 }

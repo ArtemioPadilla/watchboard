@@ -4,7 +4,7 @@ import { COUNTRY_ALIASES, countryName } from './country-names';
 import { loadTrackerData } from './data';
 import { localText, topicName } from './local-text';
 import { fold } from './match';
-import { getEntityPages } from './ontology/entity-pages-node';
+import { builtEntityPages } from './ontology/entity-pages-node';
 import { loadGraph } from './ontology/graph-node';
 import { topicById } from './ontology/topics';
 import { topicOpen } from './page-frame';
@@ -66,8 +66,7 @@ export function topicNames(now = new Date()): TopicNames[] {
 export function entityNames(): EntityNames[] {
   const catalog = entityCatalog();
   // One we follow is found as its topic: twice in a list it is a puzzle.
-  const followed = new Set(loadAllTrackers().flatMap((t) => (t.status !== 'draft' && t.subject ? [t.subject] : [])));
-  return [...getEntityPages().values()].filter((p) => !followed.has(p.id)).map((p) => {
+  return builtEntityPages().map((p) => {
     const names = calledSo(p.id, p.labels, catalog);
     const es = p.labels.es && p.labels.es !== p.labels.en ? { es: p.labels.es } : {};
     return { id: p.id, kind: p.kind, names, ...es };

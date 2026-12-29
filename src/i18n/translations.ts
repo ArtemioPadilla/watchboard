@@ -293,6 +293,8 @@ const en = {
   'tour.mobile.dive.title': 'Dive in',
   'tour.mobile.dive.body': 'Tap any story to open the full topic.',
 
+  'topic.elsewhereLede': 'What other topics have told of {name} in the last {days} days, with its name in the headline.',
+  'topic.elsewhereAll': 'See everything that names it in the network',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': 'Today',
@@ -1208,6 +1210,8 @@ const es: TranslationKeys = {
   'tour.mobile.dive.title': 'Sumérgete',
   'tour.mobile.dive.body': 'Toca cualquier historia para abrir el tema completo.',
 
+  'topic.elsewhereLede': 'Lo que otros temas han contado de {name} en los últimos {days} días, con su nombre en el titular.',
+  'topic.elsewhereAll': 'Ver en la red todo lo que lo nombra',
   // Site menu (site-menu.ts)
   'menu.label': 'Sitio',
   'menu.today': 'Hoy',
@@ -2115,6 +2119,8 @@ const fr: TranslationKeys = {
   'tour.mobile.dive.title': 'Plongez',
   'tour.mobile.dive.body': 'Touchez n\'importe quelle story pour ouvrir le sujet complet.',
 
+  'topic.elsewhereLede': 'Ce que d’autres sujets ont dit de {name} ces {days} derniers jours, avec son nom dans le titre.',
+  'topic.elsewhereAll': 'Voir dans le réseau tout ce qui le nomme',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': "Aujourd'hui",
@@ -3022,6 +3028,8 @@ const pt: TranslationKeys = {
   'tour.mobile.dive.title': 'Mergulhe',
   'tour.mobile.dive.body': 'Toque em qualquer história para abrir o tema completo.',
 
+  'topic.elsewhereLede': 'O que outros temas contaram de {name} nos últimos {days} dias, com o nome no título.',
+  'topic.elsewhereAll': 'Ver na rede tudo o que o nomeia',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
   'menu.today': 'Hoje',
