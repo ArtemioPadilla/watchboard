@@ -48,6 +48,10 @@ export function isAllowedPushEndpoint(endpoint: unknown): endpoint is string {
 
 /** Same shape as tracker directory names (kebab-case). */
 export const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
+/** A person, group or place followed by itself (src/lib/follows.ts `isName`). */
+export const NAME_RE = /^Q\d{1,12}$/;
+/** Each costs a KV write, and no directory says which exist. */
+export const MAX_NAMES_PER_SUB = 40;
 const CATEGORY_RE = /^[a-z][a-z0-9-]{0,23}$/;
 const KEY_RE = /^[A-Za-z0-9_-]+={0,2}$/;
 
@@ -94,9 +98,10 @@ export function checkTrackerList(raw: unknown, categories: readonly string[] = [
   if (raw.length > MAX_TRACKERS_PER_SUB) return { ok: false, error: `At most ${MAX_TRACKERS_PER_SUB} trackers` };
   const out = new Set<string>();
   for (const s of raw) {
-    if (typeof s !== 'string' || !SLUG_RE.test(s)) return { ok: false, error: 'Invalid tracker slug' };
+    if (typeof s !== 'string' || !(SLUG_RE.test(s) || NAME_RE.test(s))) return { ok: false, error: 'Invalid tracker slug' };
     out.add(s);
   }
+  if ([...out].filter((s) => NAME_RE.test(s)).length > MAX_NAMES_PER_SUB) return { ok: false, error: `At most ${MAX_NAMES_PER_SUB} names` };
   return { ok: true, value: [...out] };
 }
 
@@ -155,7 +160,7 @@ export function filterKnown(slugs: string[], known: Set<string> | null): { kept:
   if (!known) return { kept: slugs, ignored: [] };
   const kept: string[] = [];
   const ignored: string[] = [];
-  for (const s of slugs) (known.has(s) ? kept : ignored).push(s);
+  for (const s of slugs) (known.has(s) || NAME_RE.test(s) ? kept : ignored).push(s);
   return { kept, ignored };
 }
 

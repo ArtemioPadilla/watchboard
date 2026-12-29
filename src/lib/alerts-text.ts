@@ -7,7 +7,7 @@ import type { Locale } from '../i18n/locales';
 
 export interface AlertsText {
   bell: string; bellOn: string; title: string; close: string; blocked: string; install: string; about: string;
-  edition: string; editionNote: string; breaking: string; daily: string; topics: string; all: string; none: string;
+  edition: string; editionNote: string; breaking: string; daily: string; topics: string; /** The names followed by themselves: only what is urgent is told of them. */ names: string; all: string; none: string;
   loading: string; failed: string; retry: string; pickOne: string; error: string;
   enable: string; enabling: string; save: string; saving: string; stop: string;
   domains: Record<string, string>;
@@ -20,7 +20,7 @@ export const ALERTS_TEXT: Record<Locale, AlertsText> = {
     blocked: 'Your browser blocks alerts from this site. Allow them in its settings and reload the page.',
     edition: 'The daily edition', editionNote: 'One alert a day, when it is out.',
     about: 'About the topics below', breaking: 'Urgent news', daily: 'Every update',
-    topics: 'Topics', all: 'All', none: 'None', loading: 'Loading topics…', failed: 'The topics could not be loaded.', retry: 'Try again',
+    topics: 'Topics', names: 'Names you follow (urgent news only)', all: 'All', none: 'None', loading: 'Loading topics…', failed: 'The topics could not be loaded.', retry: 'Try again',
     pickOne: 'Choose the daily edition or at least one topic.', error: 'That did not work. Check your connection and try again.',
     enable: 'Turn on alerts', enabling: 'Turning on…', save: 'Save', saving: 'Saving…', stop: 'Turn off alerts',
     domains: { conflict: 'Conflict', security: 'Security', governance: 'Government', disaster: 'Disasters', 'human-rights': 'Human rights', science: 'Science', space: 'Space', economy: 'Economy', culture: 'Culture', history: 'History', other: 'Other' },
@@ -31,7 +31,7 @@ export const ALERTS_TEXT: Record<Locale, AlertsText> = {
     blocked: 'Tu navegador bloquea los avisos de este sitio. Permítelos en su configuración y vuelve a cargar la página.',
     edition: 'La edición del día', editionNote: 'Un solo aviso al día, cuando sale.',
     about: 'De los temas de abajo', breaking: 'Noticias urgentes', daily: 'Cada actualización',
-    topics: 'Temas', all: 'Todos', none: 'Ninguno', loading: 'Cargando temas…', failed: 'No se pudieron cargar los temas.', retry: 'Reintentar',
+    topics: 'Temas', names: 'Nombres que sigues (solo lo urgente)', all: 'Todos', none: 'Ninguno', loading: 'Cargando temas…', failed: 'No se pudieron cargar los temas.', retry: 'Reintentar',
     pickOne: 'Elige la edición del día o al menos un tema.', error: 'No funcionó. Revisa tu conexión e inténtalo de nuevo.',
     enable: 'Activar avisos', enabling: 'Activando…', save: 'Guardar', saving: 'Guardando…', stop: 'Desactivar avisos',
     domains: { conflict: 'Conflicto', security: 'Seguridad', governance: 'Gobierno', disaster: 'Desastres', 'human-rights': 'Derechos humanos', science: 'Ciencia', space: 'Espacio', economy: 'Economía', culture: 'Cultura', history: 'Historia', other: 'Otros' },
@@ -42,7 +42,7 @@ export const ALERTS_TEXT: Record<Locale, AlertsText> = {
     blocked: 'Votre navigateur bloque les alertes de ce site. Autorisez-les dans ses réglages et rechargez la page.',
     edition: 'L’édition du jour (en anglais)', editionNote: 'Une seule alerte par jour, à sa parution.',
     about: 'Sur les sujets ci-dessous', breaking: 'Nouvelles urgentes', daily: 'Chaque mise à jour',
-    topics: 'Sujets', all: 'Tous', none: 'Aucun', loading: 'Chargement des sujets…', failed: 'Les sujets n’ont pas pu être chargés.', retry: 'Réessayer',
+    topics: 'Sujets', names: 'Noms que vous suivez (urgences seulement)', all: 'Tous', none: 'Aucun', loading: 'Chargement des sujets…', failed: 'Les sujets n’ont pas pu être chargés.', retry: 'Réessayer',
     pickOne: 'Choisissez l’édition du jour ou au moins un sujet.', error: 'Cela n’a pas fonctionné. Vérifiez votre connexion et réessayez.',
     enable: 'Activer les alertes', enabling: 'Activation…', save: 'Enregistrer', saving: 'Enregistrement…', stop: 'Désactiver les alertes',
     domains: { conflict: 'Conflit', security: 'Sécurité', governance: 'Gouvernement', disaster: 'Catastrophes', 'human-rights': 'Droits humains', science: 'Science', space: 'Espace', economy: 'Économie', culture: 'Culture', history: 'Histoire', other: 'Autres' },
@@ -53,7 +53,7 @@ export const ALERTS_TEXT: Record<Locale, AlertsText> = {
     blocked: 'Seu navegador bloqueia os avisos deste site. Permita-os nas configurações e recarregue a página.',
     edition: 'A edição do dia (em inglês)', editionNote: 'Um só aviso por dia, quando sai.',
     about: 'Sobre os temas abaixo', breaking: 'Notícias urgentes', daily: 'Cada atualização',
-    topics: 'Temas', all: 'Todos', none: 'Nenhum', loading: 'Carregando temas…', failed: 'Não foi possível carregar os temas.', retry: 'Tentar de novo',
+    topics: 'Temas', names: 'Nomes que você segue (só o urgente)', all: 'Todos', none: 'Nenhum', loading: 'Carregando temas…', failed: 'Não foi possível carregar os temas.', retry: 'Tentar de novo',
     pickOne: 'Escolha a edição do dia ou pelo menos um tema.', error: 'Não funcionou. Verifique sua conexão e tente de novo.',
     enable: 'Ativar avisos', enabling: 'Ativando…', save: 'Salvar', saving: 'Salvando…', stop: 'Desativar avisos',
     domains: { conflict: 'Conflito', security: 'Segurança', governance: 'Governo', disaster: 'Desastres', 'human-rights': 'Direitos humanos', science: 'Ciência', space: 'Espaço', economy: 'Economia', culture: 'Cultura', history: 'História', other: 'Outros' },

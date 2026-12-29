@@ -15,7 +15,8 @@ import { useFocusTrap } from './Onboarding/useFocusTrap';
 import { ALERTS_TEXT } from '../../lib/alerts-text';
 import { OPEN_ALERTS_EVENT, takePendingAlerts } from '../../lib/open-alerts';
 import { EDITION_ALERT, editionCategoriesOf, editionCategory } from '../../lib/edition-alerts';
-import { loadFollows } from '../../lib/follows';
+import { isName, loadFollows } from '../../lib/follows';
+import { namesNow } from '../../lib/follow-client';
 import { scrollWithin } from '../../lib/scroll-within';
 import type { Locale } from '../../i18n/locales';
 
@@ -49,6 +50,9 @@ export default function PushSubscriptionManager({ locale = 'en' }: { locale?: Lo
 function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   const w = ALERTS_TEXT[locale] ?? ALERTS_TEXT.en;
   const [trackers, setTrackers] = useState<TrackerInfo[]>([]);
+  /** What the reader follows by its name, with or without alerts. */
+  const [names, setNames] = useState<TrackerInfo[]>([]);
+  const asked = useRef(new Set<string>());
   const [list, setList] = useState<ListState>('idle');
   const [state, setState] = useState<SubscriptionState>('loading');
   const [selectedTrackers, setSelectedTrackers] = useState<Set<string>>(new Set());
@@ -143,6 +147,16 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
     return () => window.removeEventListener(OPEN_ALERTS_EVENT, asked);
   }, [state, open]);
 
+  // Names are no list to choose from: the panel shows the ones this reader has.
+  useEffect(() => {
+    if (!isOpen) return;
+    const own = [...new Set([...selectedTrackers, ...loadFollows()])].filter(isName);
+    if (own.every((q) => asked.current.has(q))) return;
+    own.forEach((q) => asked.current.add(q));
+    const base = import.meta.env.BASE_URL || '/';
+    void namesNow(base.endsWith('/') ? base : `${base}/`, own).then((all) => setNames(all.map((n) => ({ slug: n.slug, shortName: n.name, nameEs: n.nameEs }))));
+  }, [isOpen, selectedTrackers]);
+
   const toggleTracker = useCallback((slug: string) => {
     setSelectedTrackers(prev => {
       const next = new Set(prev);
@@ -170,7 +184,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   }, [locale]);
 
   const selectAll = useCallback(() => {
-    setSelectedTrackers(new Set(trackers.map(t => t.slug)));
+    setSelectedTrackers((prev) => new Set([...[...prev].filter(isName), ...trackers.map(t => t.slug)]));
   }, [trackers]);
 
   const selectNone = useCallback(() => {
@@ -255,7 +269,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
 
           <div className="push-tracker-picker">
             <div className="push-picker-header">
-              <span className="push-label">{w.topics} ({chosen}{list === 'ready' ? `/${trackers.length}` : ''})</span>
+              <span className="push-label">{w.topics} ({[...selectedTrackers].filter((s) => !isName(s)).length}{list === 'ready' ? `/${trackers.length}` : ''})</span>
               <div className="push-select-btns">
                 <button type="button" onClick={selectAll} className="wb-pill wb-pill--text">{w.all}</button>
                 <button type="button" onClick={selectNone} className="wb-pill wb-pill--text">{w.none}</button>
@@ -266,6 +280,16 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
               {list === 'loading' && <p className="push-denied-msg">{w.loading}</p>}
               {list === 'failed' && (
                 <p className="push-denied-msg">{w.failed}{' '}<button type="button" className="wb-pill wb-pill--text" onClick={() => void loadList()}>{w.retry}</button></p>
+              )}
+              {names.length > 0 && (
+                <div className="push-group" data-testid="push-names">
+                  <div className="push-group-label">{w.names}</div>
+                  <div className="push-group-items">
+                    {names.map((n) => (
+                      <button key={n.slug} type="button" data-slug={n.slug} aria-pressed={selectedTrackers.has(n.slug)} className="wb-pill push-tracker-chip" onClick={() => toggleTracker(n.slug)}>{(locale === 'es' && n.nameEs) || n.shortName}</button>
+                    ))}
+                  </div>
+                </div>
               )}
               {Object.entries(grouped).map(([domain, items]) => (
                 <div key={domain} className="push-group">

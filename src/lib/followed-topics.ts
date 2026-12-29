@@ -3,6 +3,7 @@
  * day's edition, and whole on /topics/: which topics, in which order and how many stories are new to
  * this reader. Pure; follow-client.ts draws it from /api/topics-now.json.
  */
+import { isName } from './follows';
 import type { SeenStore } from './last-visit';
 
 /** One topic in /api/topics-now.json. */
@@ -59,7 +60,8 @@ export function followedRows(topics: readonly TopicNow[], follows: readonly stri
     const said = own && t[`${what}${own}`];
     return said ? { text: said } : t[what] ? { text: t[what], ...english } : undefined;
   };
-  const page = (slug: string) => `${o.basePath}${o.locale === 'en' ? '' : `${o.locale}/`}${slug}/`;
+  // The page of a name exists in English and Spanish.
+  const page = (slug: string) => isName(slug) ? `${o.basePath}${o.locale === 'es' ? 'es/' : ''}entity/${slug}/` : `${o.basePath}${o.locale === 'en' ? '' : `${o.locale}/`}${slug}/`;
   const newest = (r: FollowedRow) => r.also?.day ?? r.day;
   return follows.flatMap((slug): FollowedRow[] => {
     const t = bySlug.get(slug);

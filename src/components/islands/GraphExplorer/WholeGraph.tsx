@@ -11,6 +11,7 @@ import { formatDay, xs } from '../../../lib/ontology/explorer-i18n';
 import { kindLabel } from './SearchBox';
 import GraphMap from './GraphMap';
 import GraphTime from './GraphTime';
+import FollowName from './FollowName';
 import EventList, { LoadError, PagedEvents } from './EventList';
 import { getActivity, getRows, type RowsFile } from './graph-data';
 import { addDays, daysBetween } from '../../../lib/time-window';
@@ -233,6 +234,7 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
         <p className="gx-actions">
           <button type="button" className="wb-pill wb-pill--main" data-testid="graph-own-network" onClick={() => explore({ k: n.k, id: n.id })}>{xs('ownNetwork', locale)}</button>
           <button type="button" className="wb-pill" data-testid="graph-pick" disabled={!has && state.pick.length >= MAX_PICK} onClick={() => update({ pick: has ? state.pick.filter((r) => r !== n.ref) : [...state.pick, n.ref] })}>{xs(has ? 'pickRemove' : 'pickAdd', locale)}</button>
+          {page && <FollowName id={n.k === 't' ? n.id : n.topic ?? n.id} name={labelIn(n, locale)} locale={locale} />}
           {page && <a className="wb-pill" href={page.href}>{xs(page.topic ? 'openDashboard' : 'openEntityPage', locale)}</a>}
           {page?.topic && <a className="wb-pill" href={`${basePath}${locale === 'es' ? 'es/' : ''}${toLocalePath('/map/', locale).slice(1)}?tracker=${n.k === 't' ? n.id : n.topic}`}>{xs('inMap', locale)}</a>}
           <button type="button" className="wb-pill wb-pill--text" onClick={() => select(undefined)}>{xs('close', locale)}</button>

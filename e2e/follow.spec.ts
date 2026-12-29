@@ -102,3 +102,22 @@ test('the edition ends by offering one alert a day, which needs no topic, and th
   });
   await expect(page.getByRole('button', { name: /^Recibes el aviso de cada edición/ })).toBeVisible();
 });
+
+test('a name that is no topic is followed from its page, with its alerts and its place in the list', async ({ page }) => {
+  await page.route('**/api/names/Q22686.json', (r) => r.fulfill({ json: { slug: 'Q22686', name: 'Donald Trump', headline: 'A headline', headlineEs: 'Un titular suyo', day: '2026-12-22', ids: ['n1'] } }));
+  await page.route('**/api/topics-now.json', (r) => r.fulfill({ json: NOW }));
+  await page.goto('./es/entity/Q22686/');
+  const button = page.locator('main button[data-follow-topic="Q22686"]').first();
+  await button.click();
+  await expect(button).toHaveText(/^Siguiendo\s/);
+  await expect(page.getByText('Lo que nuestros temas cuenten de este nombre te espera en la portada.')).toBeVisible();
+  await page.getByRole('button', { name: 'Avísame si pasa algo urgente' }).click();
+  const names = page.getByTestId('push-names');
+  await expect(names.getByRole('button', { name: 'Donald Trump' })).toHaveAttribute('aria-pressed', 'true', { timeout: 15_000 });
+  await page.keyboard.press('Escape');
+
+  await page.goto('./es/');
+  const row = page.getByTestId('followed').getByRole('link', { name: /Un titular suyo/ });
+  await expect(row).toHaveAttribute('href', '/es/entity/Q22686/');
+  expect(await asked(page)).toBe(0);
+});

@@ -26,7 +26,7 @@
  */
 import type { Env } from '../index';
 import { sendPushNotification } from '../web-push';
-import { deleteSubscription, indexKeyFor, indexNames, isAllowedPushEndpoint, type FetchLike, type StoredSub } from '../lib/push-subs';
+import { NAME_RE, deleteSubscription, indexKeyFor, indexNames, isAllowedPushEndpoint, type FetchLike, type StoredSub } from '../lib/push-subs';
 
 const SITE = 'https://watchboard.dev';
 export const FEED_URL = `${SITE}/rss.xml`;
@@ -72,7 +72,7 @@ export interface TopicsStatus {
 export interface CronDeps { fetch: FetchLike; now: () => number }
 const DEFAULT_DEPS: CronDeps = { fetch: (input, init) => fetch(input, init), now: () => Date.now() };
 
-interface Notice { id: string; at: string; trackers: string[]; guids?: string[]; title: string; body: string; url: string; image?: string }
+interface Notice { id: string; at: string; trackers: string[]; /** Names followed by themselves: Wikidata ids. */ names?: string[]; guids?: string[]; title: string; body: string; url: string; image?: string }
 export interface FeedItem { title: string; link: string; guid: string; description: string; pubDate: number; image?: string }
 
 export function decodeXmlEntities(text: string): string {
@@ -115,9 +115,9 @@ const cut = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, s.l
 /** The photo of the news it tells, never another event's; the topic's card when it has none. The build and telegram-channel.ts pick it (alertPicture), so no request is spent here. */
 const base = (tracker: string, image?: string) => ({ icon: '/icons/icon-192.png', image: photo(image) ?? `${SITE}/og/${tracker}.png` });
 
-function urgentAlert(n: Notice, tracker: string): Alert {
+function urgentAlert(n: Notice, tracker: string, card = tracker): Alert {
   // One tag per story: a reader who follows two of its topics sees it once.
-  return { category: 'breaking', tracker, payload: { title: `⚡ ${n.title}`, body: cut(n.body, 200), url: n.url, tag: n.id, ...base(tracker, n.image) } };
+  return { category: 'breaking', tracker, payload: { title: `⚡ ${n.title}`, body: cut(n.body, 200), url: n.url, tag: n.id, ...base(card, n.image) } };
 }
 
 function updatesAlert(tracker: string, items: readonly FeedItem[]): Alert {
@@ -181,6 +181,8 @@ export async function handleCron(env: Env, deps: CronDeps = DEFAULT_DEPS): Promi
         const urgent = now - Date.parse(n.at) <= URGENT_MAX_AGE_HOURS * 3_600_000;
         for (const g of n.guids ?? []) see(g);
         for (const t of n.trackers) if (see(`${n.id}|${t}`) && urgent) alerts.push(urgentAlert(n, t));
+        // A name has no card: the picture of the topic that told it.
+        for (const q of (n.names ?? []).filter((x) => NAME_RE.test(x))) if (see(`${n.id}|${q}`) && urgent) alerts.push(urgentAlert(n, q, n.trackers[0]));
       }
     }
   }
@@ -196,9 +198,12 @@ export async function handleCron(env: Env, deps: CronDeps = DEFAULT_DEPS): Promi
   }
 
   // Who waits for each. The index has no categories: that is checked at the send.
+  // A reader of two topics of one story, or of its topic and a name in it, is told once.
+  const told = new Set<string>();
   for (const alert of alerts) {
-    const readers = ((await kv.get(indexKeyFor(alert.tracker), 'json')) as string[] | null) ?? [];
+    const readers = (((await kv.get(indexKeyFor(alert.tracker), 'json')) as string[] | null) ?? []).filter((r) => alert.category !== 'breaking' || !told.has(`${alert.payload.tag}|${r}`));
     if (!readers.length) continue;
+    if (alert.category === 'breaking') for (const r of readers) told.add(`${alert.payload.tag}|${r}`);
     const at = state.alerts.push(alert) - 1;
     for (const subKey of readers) state.queue.push({ subKey, alert: at });
   }

@@ -47,3 +47,14 @@ describe('followedRows', () => {
     ]);
   });
 });
+
+it('a name is followed by its id, and nothing else gets in', async () => {
+  const { isName, parseFollows: parse } = await import('./follows');
+  expect(parse('["mexico","Q22686","q22686","Q","Q1 OR 1","<b>"]')).toEqual(['mexico', 'Q22686', 'q22686']);
+  expect(['Q22686', 'q22686', 'mexico'].map(isName)).toEqual([true, false, false]);
+  const { followedRows } = await import('./followed-topics');
+  const row = { slug: 'Q22686', name: 'Donald Trump', headline: 'Something', day: '2026-12-29', ids: ['a', 'b'] };
+  const seen = { Q22686: { before: ['a'], seen: ['a'], at: 1 } };
+  expect(followedRows([row], ['Q22686'], seen, { locale: 'es', basePath: '/' })[0]).toMatchObject({ href: '/es/entity/Q22686/', fresh: 1 });
+  expect(followedRows([row], ['Q22686'], {}, { locale: 'fr', basePath: '/' })[0].href).toBe('/entity/Q22686/');
+});

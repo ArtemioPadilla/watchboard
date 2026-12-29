@@ -58,6 +58,22 @@ const sent = () => send.mock.calls.map(([sub, payload, , ttl, urgency]) => ({
 }));
 beforeEach(() => { send.mockReset(); send.mockResolvedValue({ success: true, status: 201, gone: false }); });
 
+describe('a name followed by itself', () => {
+  it('its urgent news reaches its readers, with the topic\'s card, and nobody twice', async () => {
+    const w = world({
+      ana: { trackers: ['Q22686'], categories: ['breaking'] },
+      leo: { trackers: ['gaza', 'Q22686'], categories: ['breaking'] },
+      eva: { trackers: ['Q1'], categories: ['breaking'] },
+      ivo: { trackers: ['Q22686'], categories: ['daily'] },
+    });
+    w.pages[NOTICES_URL] = () => Response.json({ version: 1, notices: [notice('n1', ['gaza'], { names: ['Q22686', '../etc', '@edition-en'] })] });
+    expect(await w.run()).toMatchObject({ pushed: 2 });
+    expect(sent().map((s) => s.to).sort()).toEqual(['ana', 'leo']);
+    expect(JSON.parse(send.mock.calls[0][1]).image).toBe('https://watchboard.dev/og/gaza.png');
+    expect(await w.run(15 * 60_000)).toMatchObject({ pushed: 0 });
+  });
+});
+
 describe('"Every update"', () => {
   it('the feed as it is since 24 Dec, every item an "event", reaches who asked for it', async () => {
     const w = world({ ana: { trackers: ['peru'], categories: ['daily'] }, leo: { trackers: ['peru'], categories: ['breaking'] }, eva: { trackers: ['iran'], categories: ['daily'] } });

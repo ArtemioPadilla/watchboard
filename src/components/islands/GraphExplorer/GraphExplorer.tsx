@@ -38,6 +38,7 @@ import { hasMore, KINDS, kindOf, neighbourhood, readNetwork, ringLayout, routes,
 import SearchBox, { kindLabel } from './SearchBox';
 import NetworkCanvas from './NetworkCanvas';
 import WholeGraph from './WholeGraph';
+import FollowName from './FollowName';
 import ShareViewButton from '../shared/ShareViewButton';
 import NeighbourList from './NeighbourList';
 import Ties from './Ties';
@@ -460,7 +461,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, subje
                 </>
               )}
             </section>
-            {page && <p className="gx-actions"><a className="wb-pill" href={page.href}>{xs(page.topic ? 'openDashboard' : 'openEntityPage', locale)}</a></p>}
+            {page && <p className="gx-actions"><FollowName id={n.k === 't' ? n.id : n.topic ?? n.id} name={name} locale={locale} /><a className="wb-pill" href={page.href}>{xs(page.topic ? 'openDashboard' : 'openEntityPage', locale)}</a></p>}
             <TimelineStrip months={file.months} asOf={asOf} locale={locale} />
             </>
             )}
