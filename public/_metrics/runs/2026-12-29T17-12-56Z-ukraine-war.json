@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-29T17:12:56Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 1,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0.5,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5swmg3ogk2w",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/afp.com/post/3n5svkaaqmx2f",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
