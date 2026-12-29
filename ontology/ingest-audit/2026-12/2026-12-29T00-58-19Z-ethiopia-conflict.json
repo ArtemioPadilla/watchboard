@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-29T00:58:19.751Z",
+  "scope": "ethiopia-conflict",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"ethiopia-conflict/sudan-declares-ethiopia-aggressor-state-dec-27","date":"2026-12-27","title":"Sudan declares Ethiopia an aggressor state over cross-border attacks","proposed":"hp_20261227_969733","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["sudan-conflict/sudan-declares-ethiopia-aggressor-state-dec-27"],"articles":["aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border"],"reason":"same article as sudan-conflict/sudan-declares-ethiopia-aggressor-state-dec-27 within 0 days"}
+  ]
+}

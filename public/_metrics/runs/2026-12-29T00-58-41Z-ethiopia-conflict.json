@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-29T00:58:41Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ethiopia-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 1,
+    "sharedArticle": 1,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0.5,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5qshgzjaw2a",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
