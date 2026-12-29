@@ -9,6 +9,7 @@
  *
  *   graph/explorer/index.json                  topics, type groups, tracker names, counts (fetched with the page)
  *   graph/explorer/search.json                 search entries: labels and aliases in en/es/fr/pt (fetched on the first search)
+ *   graph/explorer/network.json                every name and topic and the links among them (network.ts), fetched with the first node
  *   graph/explorer/nodes/{e|t|h}/{id}.json     the node, its neighbours, its five latest events, events per month
  *   graph/explorer/rows/{e|t}/{id}.json        every event of the node as numbers: day, topic, type, which neighbours it names
  *   graph/explorer/events/{n}.json             the events those numbers stand for, EVENTS_PER_FILE each, newest first
@@ -25,6 +26,7 @@ import { laterOf, type EventRelation } from './relations';
 import { asName } from './entity-pages';
 import { entityDescription } from './entity-description';
 import { groupOf, searchKey, typeGroup } from './explorer-view';
+import { buildNetwork, type NetworkFile, type NetworkNode } from './network';
 
 export const EXPLORER_VERSION = 2;
 /** Neighbours kept per node and per kind of neighbour, strongest evidence first. */
@@ -228,6 +230,7 @@ export interface ExplorerOutput {
   /** Every event, newest first; a row's number is its place here. */
   events: ExplorerEvent[];
   arcs: ExplorerArc[];
+  network: NetworkFile;
 }
 
 const OTHER_LOCALES: OtherLocale[] = ['es', 'fr', 'pt'];
@@ -647,6 +650,36 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
     });
   }
 
+  // ── The whole network ──
+  const together = new Map<string, number>();
+  const tie = (a: string, b: string, n = 1): void => void together.set(`${a}|${b}`, (together.get(`${a}|${b}`) ?? 0) + n);
+  const isItsTopic = new Map<string, boolean>();
+  const namesOwn = (id: string, slug: string): boolean => {
+    const key = `${id}|${slug}`;
+    if (!isItsTopic.has(key)) isItsTopic.set(key, namesTopic(catalog.get(id)!, trackerCfg.get(slug)!));
+    return isItsTopic.get(key)!;
+  };
+  for (const [key, ids] of entitiesOf) {
+    const slug = events.get(key)?.tracker;
+    if (!slug || !numberOf.has(key)) continue;
+    const sorted = [...ids].sort();
+    sorted.forEach((a, i) => {
+      // A name and the topic about it are the same thing told twice.
+      if (!namesOwn(a, slug)) tie(`e:${a}`, `t:${slug}`);
+      for (const b of sorted.slice(i + 1)) tie(`e:${a}`, `e:${b}`);
+    });
+  }
+  // Two topics, by the news of the first that the second also tells or cites: what its rows file lists.
+  for (const r of rowFiles) if (r.kind === 't') {
+    const counts = new Map<number, number>();
+    for (const [, , , , w] of r.file.rows) for (const i of w) counts.set(i, (counts.get(i) ?? 0) + 1);
+    r.file.neighbours.forEach((nb, i) => {
+      if (nb[0] !== 't' || nb === `t:${r.id}` || together.has(`${nb}|t:${r.id}`)) return;
+      if (counts.get(i)) tie(`t:${r.id}`, nb, counts.get(i));
+    });
+  }
+  const netNodes = nodes.filter((n) => n.kind !== 'h').map(({ file: { node } }): NetworkNode => [`${node.k}:${node.id}`, node.l, node.L?.es ?? 0, node.s ?? 0, node.counts.events, node.page ? 1 : 0]);
+
   searchEntries.sort((a, b) => b.w - a.w || a.k.localeCompare(b.k) || a.id.localeCompare(b.id));
   const topicIds = new Set([...graph.trackers.values()].flatMap((t) => t.topics.map((x) => x.id)));
   const topics = input.topics.filter((t) => topicIds.has(t.id)).map((t) => ({ id: t.id, label: t.label }));
@@ -663,6 +696,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
     nodes,
     rows: rowFiles,
     events: all.map((e) => toExplorerEvent(e, arcOf)),
+    network: buildNetwork(netNodes, together),
     arcs: b.arcs,
   };
 }

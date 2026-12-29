@@ -58,6 +58,7 @@ describe('public API disclaimer', () => {
       '/public/api/v1/graph/explorer/arcs.json',
       '/public/api/v1/graph/explorer/events/0.json',
       '/public/api/v1/graph/explorer/index.json',
+      '/public/api/v1/graph/explorer/network.json',
       '/public/api/v1/graph/explorer/nodes/e/Q794.json',
       '/public/api/v1/graph/explorer/nodes/t/test-tracker.json',
       '/public/api/v1/graph/explorer/rows/e/Q794.json',

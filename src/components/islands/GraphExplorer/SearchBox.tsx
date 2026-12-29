@@ -12,6 +12,8 @@ interface Props {
   locale: ExplorerLocale;
   nodes: SearchEntry[] | null;
   failed: boolean;
+  /** What is asked for, when it is not any name. */
+  label?: string;
   /** Opened by a button: the reader goes on typing. */
   autoFocus?: boolean;
   /** Asks for the search entries; called on the first focus or keystroke. */
@@ -26,7 +28,7 @@ export function kindLabel(k: 'e' | 't' | 'h', sub: string | undefined, locale: E
   return sub && ['kind_person', 'kind_organization', 'kind_armed_group', 'kind_state', 'kind_place'].includes(key) ? xs(key, locale) : xs('kindEntity', locale);
 }
 
-export default function SearchBox({ locale, nodes, failed, autoFocus, onNeedIndex, onSelect }: Props) {
+export default function SearchBox({ locale, nodes, failed, label = xs('searchLabel', locale), autoFocus, onNeedIndex, onSelect }: Props) {
   const id = useId();
   const listId = `${id}-list`;
   const [query, setQuery] = useState('');
@@ -69,7 +71,7 @@ export default function SearchBox({ locale, nodes, failed, autoFocus, onNeedInde
 
   return (
     <div className="gx-search">
-      <label className="gx-search-label" htmlFor={`${id}-input`}>{xs('searchLabel', locale)}</label>
+      <label className="gx-search-label" htmlFor={`${id}-input`}>{label}</label>
       <input
         id={`${id}-input`}
         className="gx-search-input"
@@ -98,7 +100,7 @@ export default function SearchBox({ locale, nodes, failed, autoFocus, onNeedInde
         onKeyDown={onKeyDown}
         data-testid="graph-search"
       />
-      <ul id={listId} role="listbox" className="gx-search-list" aria-label={xs('searchLabel', locale)} hidden={!(expanded && hits.length > 0)}>
+      <ul id={listId} role="listbox" className="gx-search-list" aria-label={label} hidden={!(expanded && hits.length > 0)}>
         {expanded &&
           hits.map((h, i) => (
             <li

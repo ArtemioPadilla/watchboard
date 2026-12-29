@@ -50,7 +50,7 @@ test('search → focus → navigate → back, with the state in the URL', async 
   expect(await axeViolations(page), 'axe on a focused node').toEqual([]);
 
   // A connection opens the news that ties the two, each one a link (plan 8.2).
-  const drawn = page.getByTestId('graph-canvas').locator('button.gx-node-t').first();
+  const drawn = page.getByTestId('graph-canvas').locator('button.gx-t[data-steps="1"]').first();
   const target = (await drawn.getAttribute('data-node'))!;
   await drawn.click();
   await expect(page).toHaveURL(new RegExp(`with=${target}`));
@@ -82,6 +82,77 @@ test('search → focus → navigate → back, with the state in the URL', async 
   await expect(heading).toHaveText('Iran');
 });
 
+test('past the first step: the way to a name, its own connections added, and the ways between two', async ({ page }) => {
+  await page.goto('./es/graph/?node=e:Q5771800');
+  await waitForExplorer(page);
+  const canvas = page.getByTestId('graph-canvas');
+  await expect(canvas.locator('button[data-steps="2"]').first()).toBeVisible();
+  await page.locator('[data-depth="3"]').click();
+  await expect(page).toHaveURL(/depth=3/);
+  await expect(canvas.locator('button[data-steps="3"]').first()).toBeVisible();
+  await page.locator('[data-depth="2"]').click();
+
+  // The arrows walk the drawing, one Tab stop in all; Enter opens the way to where they stopped.
+  await expect(canvas.locator('button[tabindex="0"]')).toHaveCount(1);
+  await canvas.locator('button[tabindex="0"]').focus();
+  await page.keyboard.press('End');
+  const far = (await page.evaluate(() => document.activeElement!.getAttribute('data-node')))!;
+  await expect(canvas.locator(`[data-node="${far}"]`)).toHaveAttribute('data-steps', '2');
+  await page.keyboard.press('Enter');
+  const ties = page.getByTestId('graph-with');
+  await expect(ties.getByTestId('graph-way').locator('button')).toHaveCount(2);
+  await expect(ties.locator('a.gx-event-title').first()).toBeVisible();
+  await ties.getByTestId('graph-way').locator('button').first().click();
+  await expect(ties.getByTestId('graph-with-count')).toBeVisible();
+
+  // A kind left out is gone from the drawing.
+  await page.locator('[data-kind="place"]').click();
+  await expect(page).toHaveURL(/hide=place/);
+  await expect(canvas.locator('.gx-place')).toHaveCount(0);
+  await page.locator('[data-kind="place"]').click();
+
+  // Added round a node, and in the link.
+  const before = await canvas.locator('button').count();
+  await canvas.locator('button[data-steps="1"]').first().click();
+  await ties.getByTestId('graph-expand').click();
+  await expect(page).toHaveURL(/more=/);
+  expect(await canvas.locator('button').count()).toBeGreaterThan(before);
+
+  // How two names are connected.
+  await page.getByTestId('graph-connect').click();
+  await page.getByTestId('graph-search').fill('netanyahu');
+  await expect(page.locator('[role="option"][data-node="e:Q43723"]')).toBeVisible();
+  await page.getByTestId('graph-search').press('Enter');
+  await expect(page).toHaveURL(/to=e:Q43723/);
+  await expect(page.locator('#gx-node-heading')).toHaveText('De Claudia Sheinbaum a Benjamín Netanyahu');
+  await page.getByTestId('graph-routes').locator('button').first().click();
+  await expect(ties.locator('a.gx-event-title').first()).toBeVisible();
+  expect(await axeViolations(page), 'axe on the ways between two').toEqual([]);
+  await page.getByTestId('graph-routes-back').click();
+  await expect(page.locator('#gx-node-heading')).toHaveText('Claudia Sheinbaum');
+});
+
+test('the drawing zooms with its buttons and names stay legible', async ({ page }) => {
+  await page.goto('./graph/?node=e:Q22686&depth=3');
+  await waitForExplorer(page);
+  const canvas = page.getByTestId('graph-canvas');
+  const named = canvas.locator('.gx-node:not([hidden]) .gx-node-name');
+  await expect(named.first()).toBeVisible();
+  const size = () => named.first().evaluate((e) => [getComputedStyle(e).fontSize, e.getBoundingClientRect().height]);
+  const at = await size();
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(canvas).toHaveAttribute('data-zoomed', 'true');
+  expect(await size()).toEqual(at);
+  await page.getByRole('button', { name: 'See it all' }).click();
+  await expect(canvas).toHaveAttribute('data-zoomed', 'false');
+  // The names that are drawn do not cover each other.
+  const over = await named.evaluateAll((els) => {
+    const r = els.map((e) => e.getBoundingClientRect());
+    return r.flatMap((a, i) => r.slice(i + 1).filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)).length;
+  });
+  expect(over).toBe(0);
+});
+
 test('a shared link opens the node, every connection and the story arcs', async ({ page }) => {
   await page.goto('./graph/?node=t:iran-conflict&view=list');
   await waitForExplorer(page);
@@ -109,11 +180,11 @@ test.describe('phone', () => {
       await page.goto(`./es/graph/?node=${node}`);
       await waitForExplorer(page);
       const net = page.getByTestId('graph-canvas');
-      await expect(net.locator('button')).toHaveCount(8);
+      await expect.poll(() => net.locator('button').count()).toBeGreaterThan(20);
       const box = (await net.boundingBox())!;
       expect(box.y, `${node}: where the drawing starts`).toBeLessThan(420);
       await page.locator('[data-view="list"]').click();
-      await net.locator('button').first().click();
+      await net.locator('button[data-steps="1"]').first().click();
       await expect(page.getByTestId('graph-with').locator('.gx-event').first()).toBeVisible();
       const wrong = await page.evaluate(() => {
         const out: string[] = [];
