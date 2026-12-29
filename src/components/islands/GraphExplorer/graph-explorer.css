@@ -178,6 +178,8 @@ a.gx-event-title:hover { text-decoration: underline; }
 .gx-tell .gx-told { margin: 0 0 2px; font: 700 clamp(1.4rem, 2.6vw, 2rem)/1.1 var(--font-title); color: var(--text-primary); text-wrap: balance; overflow-wrap: anywhere; }
 .gx-tell .gx-told:focus { outline: none; }
 .gx-scroll { height: 100%; padding: 16px; overflow: auto; }
+/* What is said only to a screen reader is positioned: it scrolls with the panel, not past the page. */
+.gx-side, .gx-scroll { position: relative; }
 .gx-side { min-width: 0; padding: 14px 18px 28px; overflow-y: auto; border-left: 1px solid var(--border); overscroll-behavior: contain; }
 .gx-side .gx-h2 a { text-decoration: none; }
 .gx-side .gx-h2 a:hover { text-decoration: underline; }

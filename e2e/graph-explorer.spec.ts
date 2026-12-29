@@ -285,9 +285,10 @@ test('a line is pressed: the news that tie its two ends; twice on a name: its ow
 test('one screen: the page does not scroll, and the days and the drawing stay on it', async ({ page }) => {
   for (const [w, h] of [[1280, 720], [390, 844], [360, 640]]) {
     await page.setViewportSize({ width: w, height: h });
-    for (const q of ['', '?with=e:Q30', '?node=e:Q30&span=7d']) {
+    for (const q of ['', '?with=e:Q30', '?with=e:Q30&and=e:Q794&span=30d', '?node=e:Q30&span=7d', '?node=e:Q30&with=e:Q794']) {
       await page.goto(`./es/graph/${q}`);
       await waitForExplorer(page);
+      if (q) await expect(page.getByTestId('graph-side').locator('.gx-event').first()).toBeVisible();
       const at = await page.evaluate(() => {
         const bottom = (s: string) => document.querySelector(s)!.getBoundingClientRect().bottom;
         return { page: document.documentElement.scrollHeight - innerHeight, foot: bottom('.gx-foot') - innerHeight, draw: document.querySelector('.gx-draw')!.getBoundingClientRect().height / innerHeight };
