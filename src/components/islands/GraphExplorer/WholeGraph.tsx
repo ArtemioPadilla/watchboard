@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useState, type ComponentProps, type ReactNode, type Ref } from 'react';
 import type { ExplorerIndex } from '../../../lib/ontology/explorer';
-import { entityPagePath, labelIn, labelIsEnglish, MAX_PICK, nodeRefString, trackerPagePath, type ExplorerLocale, type ExplorerState, type NodeRef } from '../../../lib/ontology/explorer-view';
+import { labelIn, labelIsEnglish, MAX_PICK, nodePage, nodeRefString, type ExplorerLocale, type ExplorerState, type NodeRef } from '../../../lib/ontology/explorer-view';
 import { arrange, between, KIND_CLASS, mostTied, refOf, regionsOf, scopeRefs, type Kind, type Network, type NetNode, type Region, type Scope } from '../../../lib/ontology/network';
 import { formatDay, xs } from '../../../lib/ontology/explorer-i18n';
 import { kindLabel } from './SearchBox';
@@ -224,7 +224,7 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
     const own = net.links.get(n.ref)!;
     const now = activity?.ties.slice(0, 6) ?? [];
     const has = state.pick.includes(n.ref);
-    const page = !n.page ? undefined : n.k === 't' ? trackerPagePath(n.id, locale, basePath) : entityPagePath(n.id, locale, basePath);
+    const page = nodePage(n, locale, basePath);
     return (
       <section aria-labelledby="gx-chosen-heading" data-testid="graph-chosen" data-node={n.ref}>
         <p className="gx-kind">{kindLabel(n.k, n.s, locale)}</p>
@@ -233,8 +233,8 @@ export default function WholeGraph({ net, state, names, locale, basePath, headin
         <p className="gx-actions">
           <button type="button" className="wb-pill wb-pill--main" data-testid="graph-own-network" onClick={() => explore({ k: n.k, id: n.id })}>{xs('ownNetwork', locale)}</button>
           <button type="button" className="wb-pill" data-testid="graph-pick" disabled={!has && state.pick.length >= MAX_PICK} onClick={() => update({ pick: has ? state.pick.filter((r) => r !== n.ref) : [...state.pick, n.ref] })}>{xs(has ? 'pickRemove' : 'pickAdd', locale)}</button>
-          {page && <a className="wb-pill" href={page}>{xs(n.k === 't' ? 'openDashboard' : 'openEntityPage', locale)}</a>}
-          {n.k === 't' && <a className="wb-pill" href={`${basePath}${locale === 'es' ? 'es/' : ''}${toLocalePath('/map/', locale).slice(1)}?tracker=${n.id}`}>{xs('inMap', locale)}</a>}
+          {page && <a className="wb-pill" href={page.href}>{xs(page.topic ? 'openDashboard' : 'openEntityPage', locale)}</a>}
+          {page?.topic && <a className="wb-pill" href={`${basePath}${locale === 'es' ? 'es/' : ''}${toLocalePath('/map/', locale).slice(1)}?tracker=${n.k === 't' ? n.id : n.topic}`}>{xs('inMap', locale)}</a>}
           <button type="button" className="wb-pill wb-pill--text" onClick={() => select(undefined)}>{xs('close', locale)}</button>
         </p>
         {picks.length > 1 && part?.k !== 'pick' && <p className="gx-actions gx-after"><button type="button" className="wb-pill" onClick={() => toPart({ view: 'list' })}>{xs('pickOpen', locale, { n: picks.length })}</button></p>}

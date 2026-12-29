@@ -144,6 +144,8 @@ export interface ExplorerNode {
   date?: string;
   counts: { events: number; facts?: number; trackers: number; happenings: number };
   page: boolean;
+  /** The topic about it, when there is one: its page is that one. */
+  topic?: string;
   offices?: OfficeLine[];
 }
 
@@ -469,12 +471,25 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
     }
   }
 
+  // A topic about one name is that name (tracker.json `subject`): one node, with
+  // the news of the topic and all the others that name it.
+  const subjectOf = new Map(input.trackers.flatMap((t) => (t.subject && graph.trackers.has(t.slug) && graph.entities.has(t.subject) ? [[t.slug, t.subject] as const] : [])));
+  const topicOf = new Map([...subjectOf].map(([slug, id]) => [id, slug]));
+  const refOfTopic = (slug: string): string => (subjectOf.has(slug) ? `e:${subjectOf.get(slug)}` : `t:${slug}`);
+  for (const [slug, id] of subjectOf) for (const key of eventsByTracker.get(slug) ?? []) {
+    const ids = entitiesOf.get(key) ?? [];
+    if (ids.includes(id)) continue;
+    entitiesOf.set(key, [...ids, id]);
+    entityEvents.set(id, [...(entityEvents.get(id) ?? []), key]);
+  }
+
   const entityNeighbour = (id: string, ev: Evidence, w: number): ExplorerNeighbour => {
     const e = graph.entities.get(id)!;
     const L = localLabels(e.labels);
-    return { k: 'e', id, l: e.labels.en, ...(L ? { L } : {}), s: e.kind, w, ev, page: b.entityPages.has(id) };
+    return { k: 'e', id, l: e.labels.en, ...(L ? { L } : {}), s: e.kind, w, ev, page: topicOf.has(id) || b.entityPages.has(id) };
   };
   const trackerNeighbour = (slug: string, ev: Evidence, w: number): ExplorerNeighbour => {
+    if (subjectOf.has(slug)) return entityNeighbour(subjectOf.get(slug)!, ev, w);
     const { es } = spanish(slug);
     return { k: 't', id: slug, l: trackerName(slug), ...(es ? { L: { es } } : {}), w, ev, page: true };
   };
@@ -495,6 +510,17 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
       .map(([id, n]) => entityNeighbour(id, { events: n }, n));
   };
 
+  /** Each node once, with what every list says of its tie; never the node itself. */
+  const once = (list: ExplorerNeighbour[], self: string): ExplorerNeighbour[] => {
+    const out = new Map<string, ExplorerNeighbour>();
+    for (const n of list) {
+      const ref = `${n.k}:${n.id}`;
+      const had = out.get(ref);
+      if (ref !== self) out.set(ref, had ? { ...n, ...had, w: Math.max(had.w, n.w), ev: { ...n.ev, ...had.ev } } : n);
+    }
+    return [...out.values()];
+  };
+
   const fileTrackers = (slugs: Iterable<string>): ExplorerNodeFile['trackers'] => {
     const out: ExplorerNodeFile['trackers'] = {};
     for (const s of [...new Set(slugs)].sort()) if (graph.trackers.has(s)) out[s] = { n: trackerName(s), ...spanish(s) };
@@ -507,7 +533,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
   const arcsOfEvents = (keys: string[]): string[] => [...new Set(keys.map((k) => arcOf.get(k)).filter((a): a is string => !!a))].sort();
 
   /** Every event of a node as numbers, with the neighbours each one ties it to. */
-  const rowsOf = (kind: 'e' | 't', keys: string[], neighbours: ExplorerNeighbour[]): ExplorerRowsFile => {
+  const rowsOf = (kind: 'e' | 't', keys: string[], neighbours: ExplorerNeighbour[], about?: string): ExplorerRowsFile => {
     const at = new Map(neighbours.map((n, i) => [`${n.k}:${n.id}`, i]));
     const trackers: string[] = [];
     const types: string[] = [];
@@ -518,9 +544,10 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
       .map((key): ExplorerRow => {
         const e = events.get(key)!;
         // A name is tied to the topic its news is in; a topic, to the ones that tell the same fact or cite the same article.
-        const told = kind === 't' && e.happening ? graph.happenings.get(e.happening)?.events.map((m) => m.tracker) ?? [] : [];
-        const cited = kind === 't' ? (e.urls ?? []).flatMap((u) => [...trackersOfUrl.get(u)!]) : [];
-        const ends = [e.tracker, ...told, ...cited].map((s) => `t:${s}`).concat((entitiesOf.get(key) ?? []).map((id) => `e:${id}`), e.happening ? [`h:${e.happening}`] : []);
+        const own = kind === 't' || !!about && e.tracker === about;
+        const told = own && e.happening ? graph.happenings.get(e.happening)?.events.map((m) => m.tracker) ?? [] : [];
+        const cited = own ? (e.urls ?? []).flatMap((u) => [...trackersOfUrl.get(u)!]) : [];
+        const ends = [e.tracker, ...told, ...cited].map(refOfTopic).concat((entitiesOf.get(key) ?? []).map((id) => `e:${id}`), e.happening ? [`h:${e.happening}`] : []);
         const w = [...new Set(ends)].map((x) => at.get(x)).filter((i): i is number => i !== undefined).sort((x, y) => x - y);
         return [numberOf.get(key)!, dayNumber(e.date), place(trackers, e.tracker), place(types, typeGroup(e.typeId)), w];
       });
@@ -532,60 +559,9 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
   const rowFiles: ExplorerOutput['rows'] = [];
   const searchEntries: SearchEntry[] = [];
 
-  // ── Entities ──
-  for (const e of graph.entities.values()) {
-    const cat = catalog.get(e.id);
-    const L = localLabels(e.labels);
-    const aliases = Object.values(cat?.aliases ?? {}).flatMap((x) => x ?? []);
-    const n = searchNames(e.labels.en, L, aliases);
-    searchEntries.push({ k: 'e', id: e.id, l: e.labels.en, ...(L ? { L } : {}), ...(n ? { n } : {}), s: e.kind, w: e.facts });
-
-    const keys = entityEvents.get(e.id) ?? [];
-    const { list, months } = latest(keys, MAX_NODE_EVENTS);
-    const trackers = e.trackers.slice(0, MAX_TRACKER_NEIGHBOURS).map((t) => trackerNeighbour(t.slug, { events: t.events }, t.events));
-    const together = new Map<string, number>();
-    for (const k of keys) for (const id of entitiesOf.get(k)!) if (id !== e.id) together.set(id, (together.get(id) ?? 0) + 1);
-    const hps = e.happenings.slice(0, MAX_HAPPENING_NEIGHBOURS).map((h) => happeningNeighbour(h.id));
-    const neighbours = [...trackers, ...strongestEntities(together), ...hps];
-    const rows = rowsOf('e', keys, neighbours);
-    rowFiles.push({ kind: 'e', id: e.id, file: rows });
-    const offices = b.offices?.(e.id) ?? [];
-    const desc = { en: entityDescription(e, 'en'), es: entityDescription(e, 'es') };
-    nodes.push({
-      kind: 'e',
-      id: e.id,
-      file: {
-        node: {
-          k: 'e',
-          id: e.id,
-          l: e.labels.en,
-          ...(L ? { L } : {}),
-          s: e.kind,
-          ...(desc.en || desc.es ? { desc: { ...(desc.en ? { en: desc.en } : {}), ...(desc.es ? { es: desc.es } : {}) } } : {}),
-          counts: { events: e.events, facts: e.facts, trackers: e.trackers.length, happenings: e.happenings.length },
-          page: b.entityPages.has(e.id),
-          ...(offices.length ? { offices } : {}),
-        },
-        neighbours,
-        events: list,
-        months,
-        facets: facetsOf(rows),
-        trackers: fileTrackers(list.map((x) => x.tr)),
-        arcs: arcsOfEvents(keys),
-      },
-    });
-  }
-
-  // ── Trackers ──
-  for (const t of graph.trackers.values()) {
-    const own = eventsByTracker.get(t.slug) ?? [];
-    const { list, months } = latest(own, MAX_NODE_EVENTS);
-    const cfg = trackerCfg.get(t.slug);
-    const { es } = spanish(t.slug);
-    const L: LocalLabels | undefined = es ? { es } : undefined;
-    const n = searchNames(trackerName(t.slug), L, [t.name, cfg?.shortName, t.slug.replace(/-/g, ' ')]);
-    searchEntries.push({ k: 't', id: t.slug, l: trackerName(t.slug), ...(L ? { L } : {}), ...(n ? { n } : {}), w: own.length });
-
+  /** The topics a topic is tied to, by its own links and by the facts both tell. */
+  const relatedTopics = (slug: string): ExplorerNeighbour[] => {
+    const t = graph.trackers.get(slug)!;
     const related = t.neighbours
       .map((nb) => {
         const w = (nb.evidence.sharedArticles ?? 0) + nb.evidence.sharedHappenings * 3 + 1;
@@ -602,11 +578,71 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
       .sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))
       .slice(0, Math.max(0, MAX_TRACKER_NEIGHBOURS - related.length))
       .map(([slug, c]) => trackerNeighbour(slug, { sharedHappenings: c }, c * 3));
+    return [...related, ...extra];
+  };
+
+  // ── Entities ──
+  for (const e of graph.entities.values()) {
+    const cat = catalog.get(e.id);
+    const L = localLabels(e.labels);
+    const aliases = Object.values(cat?.aliases ?? {}).flatMap((x) => x ?? []);
+    const about = topicOf.get(e.id);
+    const n = searchNames(e.labels.en, L, [...(about ? [trackerName(about), spanish(about).es, trackerCfg.get(about)!.name, about.replace(/-/g, ' ')] : []), ...aliases]);
+    searchEntries.push({ k: 'e', id: e.id, l: e.labels.en, ...(L ? { L } : {}), ...(n ? { n } : {}), s: e.kind, w: Math.max(e.facts, (entityEvents.get(e.id) ?? []).length * (about ? 1 : 0)) });
+
+    const keys = entityEvents.get(e.id) ?? [];
+    const { list, months } = latest(keys, MAX_NODE_EVENTS);
+    const trackers = e.trackers.filter((t) => !subjectOf.has(t.slug)).slice(0, MAX_TRACKER_NEIGHBOURS).map((t) => trackerNeighbour(t.slug, { events: t.events }, t.events));
+    const together = new Map<string, number>();
+    for (const k of keys) for (const id of entitiesOf.get(k)!) if (id !== e.id) together.set(id, (together.get(id) ?? 0) + 1);
+    const hps = e.happenings.slice(0, MAX_HAPPENING_NEIGHBOURS).map((h) => happeningNeighbour(h.id));
+    const neighbours = once([...trackers, ...(about ? relatedTopics(about) : []), ...strongestEntities(together), ...hps], `e:${e.id}`);
+    const rows = rowsOf('e', keys, neighbours, about);
+    rowFiles.push({ kind: 'e', id: e.id, file: rows });
+    const offices = b.offices?.(e.id) ?? [];
+    const desc = { en: entityDescription(e, 'en'), es: entityDescription(e, 'es') };
+    nodes.push({
+      kind: 'e',
+      id: e.id,
+      file: {
+        node: {
+          k: 'e',
+          id: e.id,
+          l: e.labels.en,
+          ...(L ? { L } : {}),
+          s: e.kind,
+          ...(desc.en || desc.es ? { desc: { ...(desc.en ? { en: desc.en } : {}), ...(desc.es ? { es: desc.es } : {}) } } : {}),
+          counts: { events: keys.length, facts: e.facts, trackers: e.trackers.length, happenings: e.happenings.length },
+          page: !!about || b.entityPages.has(e.id),
+          ...(about ? { topic: about } : {}),
+          ...(offices.length ? { offices } : {}),
+        },
+        neighbours,
+        events: list,
+        months,
+        facets: facetsOf(rows),
+        trackers: fileTrackers(list.map((x) => x.tr)),
+        arcs: arcsOfEvents(keys),
+      },
+    });
+  }
+
+  // ── Trackers ──
+  for (const t of graph.trackers.values()) {
+    if (subjectOf.has(t.slug)) continue;
+    const own = eventsByTracker.get(t.slug) ?? [];
+    const { list, months } = latest(own, MAX_NODE_EVENTS);
+    const cfg = trackerCfg.get(t.slug);
+    const { es } = spanish(t.slug);
+    const L: LocalLabels | undefined = es ? { es } : undefined;
+    const n = searchNames(trackerName(t.slug), L, [t.name, cfg?.shortName, t.slug.replace(/-/g, ' ')]);
+    searchEntries.push({ k: 't', id: t.slug, l: trackerName(t.slug), ...(L ? { L } : {}), ...(n ? { n } : {}), w: own.length });
+
     const named = new Map<string, number>();
     for (const k of own) for (const id of entitiesOf.get(k) ?? []) named.set(id, (named.get(id) ?? 0) + 1);
     if (cfg) for (const id of named.keys()) if (namesTopic(catalog.get(id)!, cfg)) named.delete(id);
     const hps = t.happenings.slice(0, MAX_HAPPENING_NEIGHBOURS).map((h) => happeningNeighbour(h.id));
-    const neighbours = [...related, ...extra, ...strongestEntities(named), ...hps];
+    const neighbours = once([...relatedTopics(t.slug), ...strongestEntities(named), ...hps], `t:${t.slug}`);
     const rows = rowsOf('t', own, neighbours);
     rowFiles.push({ kind: 't', id: t.slug, file: rows });
     nodes.push({
@@ -650,7 +686,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
       id: h.id,
       file: {
         node: { k: 'h', id: h.id, ...factLabel(h.title), date: h.date, counts: { events: h.events.length, trackers: counts.size, happenings: 0 }, page: false },
-        neighbours: [...trackers, ...entities, ...[...related.values()].slice(0, MAX_HAPPENING_NEIGHBOURS)],
+        neighbours: once([...trackers, ...entities, ...[...related.values()].slice(0, MAX_HAPPENING_NEIGHBOURS)], `h:${h.id}`),
         events: list,
         months,
         // A shared fact is a handful of reports: nothing to filter.
@@ -676,7 +712,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
     const sorted = [...ids].sort();
     sorted.forEach((a, i) => {
       // A name and the topic about it are the same thing told twice.
-      if (!namesOwn(a, slug)) tie(`e:${a}`, `t:${slug}`);
+      if (!subjectOf.has(slug) && !namesOwn(a, slug)) tie(`e:${a}`, `t:${slug}`);
       for (const b of sorted.slice(i + 1)) tie(`e:${a}`, `e:${b}`);
     });
   }
@@ -689,12 +725,12 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
       if (counts.get(i)) tie(`t:${r.id}`, nb, counts.get(i));
     });
   }
-  const netNodes = nodes.filter((n) => n.kind !== 'h').map(({ file: { node } }): NetworkNode => [`${node.k}:${node.id}`, node.l, node.L?.es ?? 0, node.s ?? 0, node.counts.events, node.page ? 1 : 0]);
+  const netNodes = nodes.filter((n) => n.kind !== 'h').map(({ file: { node } }): NetworkNode => [`${node.k}:${node.id}`, node.l, node.L?.es ?? 0, node.s ?? 0, node.counts.events, node.topic ?? (node.page ? 1 : 0)]);
 
   // ── Day by day ──
   const dated = all.map((e) => {
     const key = `${e.tracker}/${e.id}`;
-    return { event: toExplorerEvent(e, arcOf), names: [...new Set([`t:${e.tracker}`, ...(entitiesOf.get(key) ?? []).map((id) => `e:${id}`)])] };
+    return { event: toExplorerEvent(e, arcOf), names: [...new Set([refOfTopic(e.tracker), ...(entitiesOf.get(key) ?? []).map((id) => `e:${id}`)])] };
   });
   const labelsOf = new Map(netNodes.map((n) => [n[0], [n[1], ...(n[2] ? [n[2]] : [])]]));
 
@@ -754,7 +790,7 @@ export function explorerStarters(graph: Graph, input: Pick<GraphInput, 'trackers
   const trackers = [...graph.trackers.values()]
     .sort((a, b) => b.happenings.length - a.happenings.length || b.neighbours.length - a.neighbours.length || a.slug.localeCompare(b.slug))
     .slice(0, STARTER_TRACKERS);
-  for (const t of trackers) out.push({ k: 't', id: t.slug, l: names.get(t.slug) ?? t.name });
+  for (const t of trackers) if (!input.trackers.find((x) => x.slug === t.slug)?.subject) out.push({ k: 't', id: t.slug, l: names.get(t.slug) ?? t.name });
   return out;
 }
 

@@ -246,6 +246,13 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
       ctx.beginPath();
       ctx.arc(p.x, p.y, radius(n), 0, 7);
       ctx.fill();
+      if (activity && !quiet && radius(n) > 4 && (n.k === 't' || n.topic)) {
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius(n) + 2, 0, 7);
+        ctx.stroke();
+      }
       if (n.ref === selected || picked.includes(n.ref)) {
         ctx.strokeStyle = ink;
         ctx.lineWidth = n.ref === selected ? 3 : 1.5;

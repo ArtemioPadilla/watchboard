@@ -12,8 +12,8 @@
 import type { NodeKind } from './explorer';
 import type { NodeRef } from './explorer-view';
 
-/** `[ref, label, Spanish label or 0, entity kind or 0, news items, 1 when it has a page]`, and where it stands in the whole graph (network-layout.ts): its region (-1: tied to nobody) and its place in [0, 1000]². */
-export type NetworkNode = [ref: string, l: string, es: string | 0, s: string | 0, events: number, page: 0 | 1, region?: number, x?: number, y?: number];
+/** `[ref, label, Spanish label or 0, entity kind or 0, news items, 1 when it has a page, or the slug of the topic about it]`, and where it stands in the whole graph (network-layout.ts): its region (-1: tied to nobody) and its place in [0, 1000]². */
+export type NetworkNode = [ref: string, l: string, es: string | 0, s: string | 0, events: number, page: 0 | 1 | string, region?: number, x?: number, y?: number];
 
 export interface NetworkFile {
   nodes: NetworkNode[];
@@ -67,6 +67,8 @@ export interface NetNode {
   kind: Kind;
   events: number;
   page: boolean;
+  /** The topic about it: its page is that one, and we follow it every day. */
+  topic?: string;
   region: number;
   x: number;
   y: number;
@@ -80,7 +82,7 @@ export function readNetwork(file: NetworkFile): Network {
   const nodes = new Map<string, NetNode>();
   for (const [ref, l, es, s, events, page, region = -1, x = 0, y = 0] of file.nodes) {
     const k = ref[0] as NodeKind;
-    nodes.set(ref, { ref, k, id: ref.slice(2), l, ...(es ? { L: { es } } : {}), ...(s ? { s } : {}), kind: kindOf(k, s || undefined), events, page: !!page, region, x, y });
+    nodes.set(ref, { ref, k, id: ref.slice(2), l, ...(es ? { L: { es } } : {}), ...(s ? { s } : {}), kind: kindOf(k, s || undefined), events, page: !!page, ...(typeof page === 'string' ? { topic: page } : {}), region, x, y });
   }
   const links = new Map<string, NetLink[]>([...nodes.keys()].map((r) => [r, []]));
   for (let i = 0; i < file.links.length; i += 3) {

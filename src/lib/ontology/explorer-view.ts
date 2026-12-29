@@ -408,6 +408,23 @@ export function entityPagePath(id: string, locale: ExplorerLocale, base = '/'): 
   return `${withSlash(base)}${locale === 'es' ? 'es/' : ''}entity/${encodeURIComponent(id)}/`;
 }
 
+/** The page of a node: a topic's, also for the name it is about; else the entity's. */
+export function nodePage(n: { k: NodeKind; id: string; page?: boolean; topic?: string }, locale: ExplorerLocale, base = '/'): { href: string; topic: boolean } | undefined {
+  const slug = n.k === 't' ? n.id : n.topic;
+  if (slug) return { href: trackerPagePath(slug, locale, base), topic: true };
+  return n.k === 'e' && n.page ? { href: entityPagePath(n.id, locale, base), topic: false } : undefined;
+}
+
+/** A topic about one name is that name's node: links from before, and from the topic's own page, say `t:mexico`. */
+export function throughSubjects(state: ExplorerState, subjects: Readonly<Record<string, string>>): ExplorerState {
+  const ref = (r: string): string => (r.startsWith('t:') && Object.hasOwn(subjects, r.slice(2)) ? `e:${subjects[r.slice(2)]}` : r);
+  const node = (n: NodeRef | undefined): NodeRef | undefined => n && parseNodeRef(ref(nodeRefString(n)));
+  const out: ExplorerState = { ...state, more: state.more.map(ref), pick: [...new Set(state.pick.map(ref))] };
+  for (const k of ['node', 'with', 'to'] as const) if (state[k]) out[k] = node(state[k]);
+  if (state.group) out.group = ref(state.group);
+  return out;
+}
+
 /** What a list says of an event: its title and page in Spanish where they exist (plan 8.4), else the English ones, marked. */
 export function eventText(e: Pick<ExplorerEvent, 'tr' | 'p' | 'ti' | 'te' | 'es'>, locale: ExplorerLocale, base = '/'): { title: string; lang?: 'en'; href?: string; hrefLang?: 'en' } {
   const own = locale === 'es' ? e.te : undefined;

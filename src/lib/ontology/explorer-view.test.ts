@@ -4,6 +4,8 @@ import {
   arcLayout,
   arcsForNode,
   decodeExplorerState,
+  nodePage,
+  throughSubjects,
   DEFAULT_STATE,
   encodeExplorerState,
   entityPagePath,
@@ -219,5 +221,18 @@ describe('links', () => {
   it('data files', () => {
     expect(rowsDataPath({ k: 'e', id: 'Q30' })).toBe('/api/v1/graph/explorer/rows/e/Q30.json');
     expect(eventsDataPath(3, '/base')).toBe('/base/api/v1/graph/explorer/events/3.json');
+  });
+});
+
+describe('a topic about one name', () => {
+  it('links that ask for the topic open the name, once', () => {
+    const s = throughSubjects(decodeExplorerState('?node=t:mexico&with=t:gaza-war&pick=t:mexico,e:Q96,e:Q30'), { mexico: 'Q96' });
+    expect(s).toMatchObject({ node: { k: 'e', id: 'Q96' }, with: { k: 't', id: 'gaza-war' }, pick: ['e:Q96', 'e:Q30'] });
+    expect(throughSubjects(decodeExplorerState('?node=t:constructor'), {}).node).toEqual({ k: 't', id: 'constructor' });
+  });
+  it('and its page is the topic', () => {
+    expect(nodePage({ k: 'e', id: 'Q96', page: true, topic: 'mexico' }, 'es')).toEqual({ href: '/es/mexico/', topic: true });
+    expect(nodePage({ k: 'e', id: 'Q22686', page: true }, 'es')).toEqual({ href: '/es/entity/Q22686/', topic: false });
+    expect(nodePage({ k: 'e', id: 'Q1' }, 'es')).toBeUndefined();
   });
 });

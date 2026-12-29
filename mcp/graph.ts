@@ -47,6 +47,8 @@ export interface GraphTrackerInput {
   slug: string;
   name: string;
   shortName?: string;
+  /** The entity the topic is about, when it is one name (tracker.json `subject`). */
+  subject?: string;
   status: string;
   topics?: string[];
   related?: Array<{ slug: string; relation: string }>;
@@ -459,6 +461,7 @@ export function loadGraphInput(root: string, io: GraphIO): GraphInput {
       slug: cfg.slug,
       name: cfg.name,
       shortName: cfg.shortName,
+      ...(typeof cfg.subject === 'string' ? { subject: cfg.subject } : {}),
       status: typeof cfg.status === 'string' ? cfg.status : 'active',
       topics: asArray<string>(cfg.topics),
       related: asArray<{ slug: string; relation: string }>(cfg.related),

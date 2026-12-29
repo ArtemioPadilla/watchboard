@@ -8,7 +8,7 @@
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import GraphExplorer from './GraphExplorer.tsx';
-import { getExplorerPairs, getExplorerStarters } from '../../../lib/ontology/explorer-node';
+import { getExplorerPairs, getExplorerStarters, getSubjects } from '../../../lib/ontology/explorer-node';
 import { xs } from '../../../lib/ontology/explorer-i18n';
 import { entityPath } from '../../../lib/ontology/entity-path';
 
@@ -19,11 +19,12 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const entityIndexPath = entityPath(undefined, locale, basePath);
 const starters = getExplorerStarters();
 const pairs = getExplorerPairs();
+const subjects = getSubjects();
 ---
 <BaseLayout title={xs('metaTitle', locale)} description={xs('metaDescription', locale)} locale={locale}>
   <main id="main-content" class="graph-page" data-pagefind-ignore>
     <noscript><p class="graph-noscript">{xs('noScript', locale)} <a href={entityIndexPath}>{xs('entityIndex', locale)}</a></p></noscript>
-    <GraphExplorer client:load locale={locale} basePath={basePath} starters={starters} pairs={pairs} entityIndexPath={entityIndexPath} />
+    <GraphExplorer client:load locale={locale} basePath={basePath} starters={starters} pairs={pairs} subjects={subjects} entityIndexPath={entityIndexPath} />
   </main>
 </BaseLayout>
 

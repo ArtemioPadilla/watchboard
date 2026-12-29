@@ -39,8 +39,29 @@ describe('graph explorer on the real corpus', () => {
 
   it('no person who names a topic is the first thing it connects to (plan 8.1)', () => {
     const named = (slug: string) => out.nodes.find((n) => n.kind === 't' && n.id === slug)!.file.neighbours.map((n) => n.id);
-    expect(named('bad-bunny')).not.toContain('Q44333953');
     expect(named('trump-presidencies')).not.toContain('Q22686');
+  });
+
+  it('a topic about one name is that name: one node, with the news of both', () => {
+    const { input } = loadGraph(root);
+    const about = input.trackers.filter((t) => t.subject);
+    expect(about.length).toBeGreaterThan(35);
+    // Two topics about the same name would fight for its page.
+    expect(new Set(about.map((t) => t.subject)).size).toBe(about.length);
+    const refs = new Set(out.nodes.map((n) => `${n.kind}:${n.id}`));
+    expect(about.filter((t) => refs.has(`t:${t.slug}`) || !refs.has(`e:${t.subject}`)).map((t) => t.slug)).toEqual([]);
+    const mexico = out.nodes.find((n) => n.id === 'Q96')!.file;
+    expect(mexico.node).toMatchObject({ topic: 'mexico', page: true });
+    const rows = out.rows.find((r) => r.id === 'Q96')!.file;
+    const own = new Set(rows.rows.map((r) => r[0]));
+    expect(out.events.flatMap((e, i) => (e.tr === 'mexico' && !own.has(i) ? [e.id] : []))).toEqual([]);
+    expect(rows.trackers.length).toBeGreaterThan(5);
+    // Nobody is tied to itself, nor twice to another.
+    for (const n of out.nodes) {
+      const list = n.file.neighbours.map((x) => `${x.k}:${x.id}`);
+      expect(new Set(list).size, n.id).toBe(list.length);
+      expect(list).not.toContain(`${n.kind}:${n.id}`);
+    }
   });
 
   it('every number of a row is an event, and the browser cuts the files where the build does', () => {

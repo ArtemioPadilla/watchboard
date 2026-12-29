@@ -5,7 +5,7 @@
  */
 import { forwardRef, useEffect, useMemo, useState } from 'react';
 import type { ExplorerRow } from '../../../lib/ontology/explorer';
-import { entityPagePath, labelIn, labelIsEnglish, nodeRefString, rowsWith, trackerPagePath, type ExplorerLocale, type NodeRef } from '../../../lib/ontology/explorer-view';
+import { labelIn, labelIsEnglish, nodeRefString, rowsWith, nodePage, type ExplorerLocale, type NodeRef } from '../../../lib/ontology/explorer-view';
 import type { NetNode } from '../../../lib/ontology/network';
 import { xs } from '../../../lib/ontology/explorer-i18n';
 import { getNode, getRows, type NodeFile, type RowsFile } from './graph-data';
@@ -73,7 +73,7 @@ const Ties = forwardRef<HTMLHeadingElement, Props>(function Ties(p, headingRef) 
   const name = (n: NetNode) => <span lang={labelIsEnglish(n, locale) ? 'en' : undefined}>{labelIn(n, locale)}</span>;
   const list = { locale, basePath, asOf: p.asOf, topicName: p.topicName, onOpenArc: p.onOpenArc };
   const fact = here?.got && 'fact' in here.got ? here.got : null;
-  const page = last.k === 'h' ? undefined : last.k === 't' ? trackerPagePath(last.id, locale, basePath) : entityPagePath(last.id, locale, basePath);
+  const page = nodePage(last, locale, basePath);
 
   return (
     <section className="gx-with" aria-labelledby="gx-with-heading" data-testid="graph-with" data-node={nodeRefString(last)}>
@@ -95,7 +95,7 @@ const Ties = forwardRef<HTMLHeadingElement, Props>(function Ties(p, headingRef) 
       <p className="gx-actions">
         <button type="button" className="wb-pill" data-testid="graph-explore-other" onClick={() => p.onExplore({ k: last.k, id: last.id })}>{xs('centre', locale)}</button>
         {p.canExpand && <button type="button" className="wb-pill" data-testid="graph-expand" onClick={p.onExpand}>{xs('expand', locale)}</button>}
-        {page && last.page && <a className="wb-pill" href={page}>{xs(last.k === 't' ? 'openDashboard' : 'openEntityPage', locale)}<span className="sr-only">: {labelIn(last, locale)}</span></a>}
+        {page && <a className="wb-pill" href={page.href}>{xs(page.topic ? 'openDashboard' : 'openEntityPage', locale)}<span className="sr-only">: {labelIn(last, locale)}</span></a>}
         <button type="button" className="wb-pill wb-pill--text" onClick={p.onClose}>{xs('close', locale)}</button>
       </p>
       {here && !here.got ? <LoadError locale={locale} onRetry={p.onRetry} />

@@ -207,6 +207,12 @@ export async function writeExplorerFiles(
   return { files, bytes, output };
 }
 
+/** Topic → the name it is about, for the links that ask for the topic. */
+export function getSubjects(root: string = process.cwd()): Record<string, string> {
+  const { input, graph } = loadGraph(root);
+  return Object.fromEntries(input.trackers.flatMap((t) => (t.subject && graph.trackers.has(t.slug) && graph.entities.has(t.subject) ? [[t.slug, t.subject]] : [])));
+}
+
 let startersMemo: Starter[] | undefined;
 
 /** Starting points for the /graph/ page shell, built once per process. */

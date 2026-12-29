@@ -192,6 +192,8 @@ export const TrackerConfigSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
   shortName: z.string(),
+  /** The entity (Wikidata id) the topic is about, when it is one name: Mexico, SpaceX, BTS. One name, one node and one page (ontology/subjects.ts). A story — a war, an earthquake — has none. */
+  subject: z.string().regex(/^Q\d+$/).optional(),
   description: z.string().transform(plainDescription),
   icon: z.string().optional(),
   color: z.string().optional(),
