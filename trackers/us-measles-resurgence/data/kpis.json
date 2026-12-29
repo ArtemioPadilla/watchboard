@@ -2,21 +2,21 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "2026 confirmed measles cases (US)",
-    "value": "9,210",
+    "value": "9,934",
     "color": "red",
-    "source": "CDC data via Contagion Live, Dec 18, 2026",
+    "source": "CDC measles data as of Dec 28, 2026",
     "contested": true,
     "contestNote": "CDC publishes only lab-confirmed cases as of a weekly cutoff; state dashboards and independent trackers often run higher.",
-    "delta": "+2,267",
-    "deltaNote": "vs 6,943 in the Dec 4 update",
+    "delta": "+724",
+    "deltaNote": "vs 9,210 in the Dec 18 update",
     "deltaDetail": {
-      "value": 2267,
+      "value": 724,
       "direction": "up",
-      "period": "since Dec 4"
+      "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20",
-    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/measles/data-research/index.html"
   },
   {
     "id": "kpi-2025-national-cases",
@@ -55,21 +55,21 @@
   {
     "id": "kpi-deaths-total",
     "label": "Measles deaths (2026)",
-    "value": "22",
+    "value": "23",
     "color": "red",
-    "source": "CDC data via Contagion Live, Dec 18, 2026",
+    "source": "CDC measles data, Dec 29, 2026",
     "contested": true,
     "contestNote": "Pennsylvania uses a broad 'measles-associated' classification (positive test regardless of immediate cause). Lancaster County Coroner ruled Sept 9 only 1 of the first 2 PA deaths was directly caused by measles. CDC adopted a state-style death definition on Dec 11.",
-    "delta": "+5 CDC",
-    "deltaNote": "CDC rose from 17 (Dec 11) to 22 (Dec 18)",
+    "delta": "+1",
+    "deltaNote": "CDC rose from 22 (Dec 18) to 23 (Dec 29)",
     "deltaDetail": {
-      "value": 5,
+      "value": 1,
       "direction": "up",
-      "period": "7d"
+      "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20",
-    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/measles/data-research/index.html"
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",
