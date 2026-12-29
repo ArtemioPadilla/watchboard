@@ -1,6 +1,23 @@
 [
   {
     "date": "2026-12-29",
+    "title": "China Tech Revolution Tracker Update — Dec 29, 2026",
+    "summary": "Trump said on Dec 27 he will not sign the chip export bill but will let it become law on Jan 1, and China said on Dec 28 it will take countermeasures if the US enforces it. China's legislature began reviewing an 81-article draft AI law on Dec 28. Export licensing for some legged robots and robot parts takes effect on Dec 29.",
+    "sectionsUpdated": [
+      "events",
+      "meta",
+      "map-points",
+      "upcoming"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-29T14:11:42Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-29",
     "title": "Breaking: China reports a record 99 space launches in 2026, reported on 29 December 2026.",
     "summary": "China reports a record 99 space launches in 2026, reported on 29 December 2026.",
     "summaryEs": "China reporta un récord de 99 lanzamientos espaciales en 2026, según se informó el 29 de diciembre de 2026.",
@@ -41,6 +58,20 @@
       "model": "claude",
       "generatedAt": "2026-12-28T18:53:26.909Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "title": "China Tech Revolution Tracker Update — Sun Dec 27, 2026",
+    "summary": "President Donald Trump wrote on Truth Social on Sunday that he will not sign the Export Controls Modernization Act because it is not necessary.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-29T14:41:16.540Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -741,68 +772,6 @@
       "method": "heuristic",
       "generatedAt": "2026-09-28T21:00:41.451Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-24",
-    "title": "China Tech Revolution Tracker Update — Thu Sep 24, 2026",
-    "summary": "Xi Jinping arrived at Joint Base Andrews on September 23 for his first state visit to Washington in eleven years.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-28T21:00:41.451Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-22",
-    "title": "China Tech Revolution Tracker Update — Tue Sep 22, 2026",
-    "summary": "DeepSeek's Liang Wenfeng Says Training Future Models on Huawei Chips Is Company's Biggest Bet.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-23T19:42:58.000Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-20",
-    "title": "China Tech Revolution Tracker Update — Sun Sep 20, 2026",
-    "summary": "US and China Agree to AI Safety Incident Notification Mechanism Ahead of Trump-Xi Summit.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-23T19:42:58.000Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "China Tech Revolution Tracker Update — Fri Sep 18, 2026",
-    "summary": "China's Foreign Ministry spokesperson Guo Jiakun rejected Anthropic CEO Dario Amodei's Sep 12 call to slow AI development and maintain chip export restrictions, calling it 'fearmongering' on Sep 14; state media China Daily followed Sep 15 with a 'self-serving' rebuttal. On Sep 17 at Huawei Connect 2026, Huawei pulled its Ascend 960DT AI chip launch forward to Q1 2027 (three quarters early) and unveiled the Atlas 960 SuperPoD, a 4,096-card Near-Packaged-Optics cluster delivering up to 8 EFLOPS FP8 compute and 1PB HBM. Both developments land in the run-up to Xi Jinping's planned Sep 24 Washington visit. KPIs, timeline, claims, political, and map data updated to reflect both events.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "timeline",
-      "mapPoints",
-      "claims",
-      "political",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-18T19:30:00Z",
-      "pipeline": "update-data"
     }
   }
 ]

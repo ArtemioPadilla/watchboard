@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "Taiwan Strait Tensions Tracker Update — Dec 29, 2026",
+    "summary": "President Lai Ching-te said \"Taiwan is Taiwan\" after President Trump wrote on Dec 27 that almost all chips are made in \"China (Taiwan!)\". Four Chinese coast guard ships entered Kinmen's restricted waters on Dec 29, according to Taiwan's Coast Guard Administration. Taipei Times also reports a draft law against helping hostile powers target people in Taiwan.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "upcoming",
+      "claims",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-29T14:16:14Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-28",
     "title": "Breaking: Taiwan rejected reported remarks by US President Trump that a Chinese invasion is 'inevitable', reported on 2026-12-28.",
     "summary": "Taiwan rejected reported remarks by US President Trump that a Chinese invasion is 'inevitable', reported on 2026-12-28.",
@@ -17,6 +36,20 @@
       "model": "claude",
       "generatedAt": "2026-12-28T12:23:40.693Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Taiwan Strait Tensions Tracker Update — Sun Dec 27, 2026",
+    "summary": "President Donald Trump wrote on Truth Social on Sunday that \"almost all Chips are made in China (Taiwan!)\".",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-29T14:41:16.657Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -713,48 +746,6 @@
       "model": "claude",
       "generatedAt": "2026-09-20T18:14:46.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-19",
-    "title": "Taiwan Strait Tensions Tracker Update — Sat Sep 19, 2026",
-    "summary": "Taiwan's Ministry of National Defense detected 20 PLA aircraft sorties, 11 PLAN vessels and 3 official ships operating around Taiwan in the 24 hours to 6 a.m.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-20T18:36:57.965Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "Taiwan Strait Tensions Tracker Update — Fri Sep 18, 2026",
-    "summary": "Taiwan's Ministry of National Defense detected 28 PLA aircraft sorties, 7 PLAN vessels and 2 official ships operating around Taiwan in the 24 hours to 6 a.m. Lai Inspects Final Day of Jioupeng Drill as Chinese Recon Drone Shadows Exercise Off Taitung. Premier Cho Jung-tai inaugurated the Taiwan-Matsu Subsea Cable No. MAC Deputy Minister Shen Yu-chung: US Remains Committed to First Island Chain Deterrence.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.886Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "title": "Taiwan Strait Tensions Tracker Update — Thu Sep 17, 2026",
-    "summary": "Taiwan's Ministry of National Defense detected 19 PLA aircraft sorties, 8 PLAN vessels and 2 official ships operating around Taiwan in the 24 hours to 6 a.m.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.886Z",
-      "pipeline": "ensure-digests"
     }
   }
 ]

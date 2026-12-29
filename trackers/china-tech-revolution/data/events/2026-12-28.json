@@ -4,20 +4,89 @@
     "year": "Dec 28, 2026",
     "title": "Chinese firms take computers offline after AI-enabled attacks on bank payment links",
     "type": "social",
-    "detail": "Corporate accountants across mainland China were called back to their offices over the weekend to disconnect their computers from the internet, the South China Morning Post reported on December 28. The move followed a new wave of AI-enabled cyberattacks on the mainland's financial systems, according to the newspaper. Hackers exploited direct payment links between banks and companies to break into corporate accounts and steal funds. The attacks came after similar incidents in Hong Kong.",
+    "detail": "Corporate accountants across mainland China were called back over the weekend to take their computers offline, the South China Morning Post reported. Hackers exploited direct payment links between banks and companies, causing losses of millions of yuan. Caixin reported that accounts tied to more than 50 third-party payment institutions were targeted, with AI tools used to probe company software. Some banks now require extra approval for payments to new recipients, limit overnight transfers and tighten caps, Bloomberg reported.",
     "sources": [
       {
         "name": "South China Morning Post",
         "tier": 2,
         "url": "https://www.scmp.com/economy/policy/article/3379536/unplug-internet-chinese-firms-scramble-halt-cyberattacks-bank-payment-links",
         "pole": "eastern"
+      },
+      {
+        "name": "Seoul Economic Daily",
+        "tier": 2,
+        "url": "https://en.sedaily.com/world/2026/12/29/hackers-shift-from-retail-clients-to-corporate-payment",
+        "pole": "eastern",
+        "publishedAt": "2026-12-29T07:35:28Z"
+      },
+      {
+        "name": "Insurance Journal (Bloomberg)",
+        "tier": 3,
+        "url": "https://www.insurancejournal.com/news/international/2026/12/28/897120.htm",
+        "pole": "western",
+        "publishedAt": "2026-12-28T09:55:05Z"
       }
     ],
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "The South China Morning Post article page could not be opened (HTTP 403); only the headline and the description in the newspaper's own RSS feed were read. No second publisher was found.",
+    "eventConfidence": "verified",
     "whyItMatters": "The attacks turned direct payment links between Chinese banks and companies into a way to steal money from corporate accounts.",
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.insurancejournal.com/news/international/2026/12/28/897120.htm",
+        "thumbnail": "https://www.insurancejournal.com/app/uploads/2026/12/guomao-central-business-district-in-beijing-china-bloomberg-580x387.jpg",
+        "caption": "Guomao central business district in Beijing",
+        "source": "Insurance Journal",
+        "width": 580,
+        "height": 387,
+        "format": "jpeg",
+        "bytes": 66658
+      }
+    ]
+  },
+  {
+    "id": "china-draft-ai-law-first-reading-npc-standing-committee",
+    "year": "Dec 28, 2026",
+    "title": "China's top legislature begins reviewing a draft national AI law",
+    "type": "politics.policy",
+    "detail": "The draft went to the National People's Congress Standing Committee on Monday for its first reading. It has six chapters and 81 articles, according to Xinhua. It sets up a national coordination mechanism, tiered regulation by category and principles for AI ethics and safety. It also sets penalties for failing safety obligations and for activities that threaten the security of AI systems. It is not yet law.",
+    "whyItMatters": "The draft would give China a national law on artificial intelligence covering development, safety duties and penalties.",
+    "sources": [
+      {
+        "name": "Xinhua",
+        "tier": 2,
+        "url": "https://english.news.cn/20261228/ebfa38b2af2a49fe80665f24cfbca2f3/c.html",
+        "pole": "eastern"
+      }
+    ],
+    "media": [],
+    "confidence": "high",
+    "eventConfidence": "official_claim"
+  },
+  {
+    "id": "china-vows-countermeasures-chip-bill-after-trump-lets-it-advance",
+    "year": "Dec 28, 2026",
+    "title": "China says it will take countermeasures if the US enforces the chip export bill",
+    "type": "diplomacy.statement",
+    "detail": "Foreign Ministry spokesperson Mao Ning said on Monday that the bill seriously departs from the consensus reached by the two heads of state. She said it would hurt the global trade order and semiconductor supply chains. Her remarks followed Trump's decision to let it become law without signing it. China's embassy in Washington told The National that Beijing had opposed the legislation more than once.",
+    "whyItMatters": "Beijing kept its threat of retaliation after Trump said the chip bill would become law without his signature.",
+    "sources": [
+      {
+        "name": "The National",
+        "tier": 2,
+        "url": "https://www.thenationalnews.com/future/technology/2026/12/28/china-chip-export-laws-trump-taiwan/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-28T19:07:32Z"
+      },
+      {
+        "name": "Global Times",
+        "tier": 3,
+        "url": "https://www.globaltimes.cn/page/202612/1377033.shtml",
+        "pole": "eastern"
+      }
+    ],
+    "media": [],
+    "confidence": "high",
+    "eventConfidence": "official_claim"
   },
   {
     "id": "singapore-charges-megaspeed-nvidia-ai-servers",
