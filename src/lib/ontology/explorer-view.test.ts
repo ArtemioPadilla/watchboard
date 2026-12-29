@@ -7,7 +7,6 @@ import {
   DEFAULT_STATE,
   encodeExplorerState,
   entityPagePath,
-  drawnNeighbours,
   eventsDataPath,
   eventText,
   explorerPagePath,
@@ -16,7 +15,6 @@ import {
   isNavigation,
   labelIn,
   labelIsEnglish,
-  networkLayout,
   nodeDataPath,
   parseNodeRef,
   periodStart,
@@ -75,14 +73,14 @@ describe('search', () => {
 
 describe('URL state (ADR-0001)', () => {
   it('every key written is read back', () => {
-    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11' };
+    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11', to: { k: 't', id: 'markets' }, depth: 3, more: ['e:Q30', 't:iran'], hide: ['place', 't'] };
     expect(decodeExplorerState(encodeExplorerState(full))).toEqual(full);
     expect(decodeExplorerState(encodeExplorerState(DEFAULT_STATE))).toEqual(DEFAULT_STATE);
     expect(encodeExplorerState(DEFAULT_STATE).toString()).toBe('');
   });
 
   it('ignores unknown or invalid values without throwing', () => {
-    expect(decodeExplorerState('?node=x:Q1&view=globe&period=5y&topic=Bad Topic&type=<b>&arc=%%%')).toEqual(DEFAULT_STATE);
+    expect(decodeExplorerState('?node=x:Q1&view=globe&period=5y&topic=Bad Topic&type=<b>&arc=%%%&depth=9&more=x,../y&hide=all&to=h:hp_1')).toEqual(DEFAULT_STATE);
     expect(parseNodeRef('e:Q30')).toEqual({ k: 'e', id: 'Q30' });
     expect(parseNodeRef('e:../../etc')).toBeUndefined();
     expect(parseNodeRef('t:')).toBeUndefined();
@@ -99,7 +97,9 @@ describe('URL state (ADR-0001)', () => {
     expect(isNavigation(a, { ...a, node: { k: 'e', id: 'Q794' } })).toBe(true);
     expect(isNavigation(a, { ...a, view: 'list' })).toBe(true);
     expect(isNavigation(a, { ...a, with: { k: 'e', id: 'Q794' } })).toBe(true);
+    expect(isNavigation(a, { ...a, to: { k: 'e', id: 'Q794' } })).toBe(true);
     expect(isNavigation(a, { ...a, topic: 'nuclear' })).toBe(false);
+    expect(isNavigation(a, { ...a, depth: 3, hide: ['place'], more: ['e:Q794'] })).toBe(false);
     expect(isNavigation(a, { ...a, period: '1y' })).toBe(false);
   });
 });
@@ -114,35 +114,13 @@ describe('filters', () => {
   });
 });
 
-describe('which connections are drawn', () => {
+describe('the list of every connection', () => {
   const list = [
     ...['t1', 't2', 't3', 't4', 't5'].map((id, i) => nb('t', id, 50 - i)),
     nb('e', 'usa', 900, 'state'), nb('e', 'madrid', 300, 'place'), nb('e', 'fifa', 40, 'organization'),
     nb('e', 'artist', 5, 'person'), nb('e', 'rival', 90, 'person'), nb('e', 'passer-by', 1, 'person'),
     nb('h', 'hp', 2),
   ];
-
-  it('eight, topics on one side; people before groups and groups before countries, but not for one mention', () => {
-    const { left, right } = drawnNeighbours(list);
-    expect(left.map((n) => n.id)).toEqual(['t1', 't2', 't3', 't4']);
-    expect(right.map((n) => n.id)).toEqual(['rival', 'artist', 'fifa', 'usa']);
-  });
-
-  it('fills both columns when a side is short', () => {
-    const { left, right } = drawnNeighbours([nb('t', 't1', 9), ...Array.from({ length: 9 }, (_, i) => nb('e', `p${i}`, 20 - i, 'person'))]);
-    expect([left.length, right.length]).toEqual([4, 4]);
-    expect(new Set([...left, ...right].map((n) => n.id)).size).toBe(8);
-    expect(drawnNeighbours([])).toEqual({ left: [], right: [] });
-    expect(drawnNeighbours([nb('t', 't1', 9)]).left).toHaveLength(1);
-  });
-
-  it('leaves the row of the node free, so no name meets its name', () => {
-    const net = networkLayout(list);
-    expect([net.upper, net.lower]).toEqual([2, 2]);
-    for (const p of net.nodes) expect(Math.abs(p.y - net.centre.y)).toBeGreaterThan(2);
-    expect(Math.max(...net.nodes.map((p) => p.y))).toBeLessThan(net.height);
-    expect(networkLayout([nb('t', 't1', 1)])).toMatchObject({ upper: 1, lower: 0 });
-  });
 
   it('the whole list goes people, groups, topics, places, facts', () => {
     expect(groupNeighbours(list).map((g) => [g.group, g.items[0].id])).toEqual([['person', 'rival'], ['group', 'fifa'], ['t', 't1'], ['place', 'usa'], ['h', 'hp']]);

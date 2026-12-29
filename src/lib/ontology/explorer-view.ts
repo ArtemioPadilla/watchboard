@@ -16,6 +16,7 @@
  * node or connection is a new history entry so Back returns to the previous
  * one; filters replace the current one.
  */
+import { KINDS, type Depth, type Kind } from './network';
 import type {
   ExplorerArc,
   ExplorerEvent,
@@ -122,9 +123,18 @@ export interface ExplorerState {
   type?: string;
   period: Period;
   arc?: string;
+  /** Steps drawn round the node. */
+  depth: Depth;
+  /** The other end: the drawing shows the ways between the two. */
+  to?: NodeRef;
+  /** Nodes whose own connections were added to the drawing. */
+  more: string[];
+  /** Kinds of node left out. */
+  hide: Kind[];
 }
 
-export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all' };
+export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all', depth: 2, more: [], hide: [] };
+const MAX_MORE = 8;
 
 const NODE_ID = /^[A-Za-z0-9_-]{1,120}$/;
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -146,6 +156,12 @@ export function decodeExplorerState(search: string | URLSearchParams): ExplorerS
   if (node) state.node = node;
   const other = parseNodeRef(p.get('with'));
   if (node && other) state.with = other;
+  const to = parseNodeRef(p.get('to'));
+  if (node && to && to.k !== 'h') state.to = to;
+  const depth = Number(p.get('depth'));
+  if (depth === 1 || depth === 2 || depth === 3) state.depth = depth;
+  state.more = (p.get('more') ?? '').split(',').filter((r) => parseNodeRef(r)).slice(0, MAX_MORE);
+  state.hide = KINDS.filter((k) => (p.get('hide') ?? '').split(',').includes(k));
   const view = p.get('view');
   if (view && (VIEWS as readonly string[]).includes(view)) state.view = view as ExplorerView;
   const period = p.get('period');
@@ -169,22 +185,26 @@ export function encodeExplorerState(state: ExplorerState): URLSearchParams {
   if (state.type) p.set('type', state.type);
   if (state.period !== DEFAULT_STATE.period) p.set('period', state.period);
   if (state.arc) p.set('arc', state.arc);
+  if (state.to) p.set('to', nodeRefString(state.to));
+  if (state.depth !== DEFAULT_STATE.depth) p.set('depth', String(state.depth));
+  if (state.more.length) p.set('more', state.more.join(','));
+  if (state.hide.length) p.set('hide', state.hide.join(','));
   return p;
 }
 
 /** `pathname?query#hash` for `state`, other query keys left as they were. */
 export function explorerUrl(state: ExplorerState, current: { pathname: string; search: string; hash?: string }): string {
   const p = new URLSearchParams(current.search);
-  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc']) p.delete(k);
+  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc', 'to', 'depth', 'more', 'hide']) p.delete(k);
   for (const [k, v] of encodeExplorerState(state)) p.set(k, v);
   // ':' needs no escaping in a query; `node=e:Q30` reads better than `e%3AQ30` in a shared link.
-  const q = p.toString().replace(/%3A/gi, ':');
+  const q = p.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
   return `${current.pathname}${q ? `?${q}` : ''}${current.hash ?? ''}`;
 }
 
 /** Whether going from `a` to `b` is a navigation (new history entry) rather than a filter change. */
 export function isNavigation(a: ExplorerState, b: ExplorerState): boolean {
-  const ref = (s: ExplorerState) => [s.node, s.with].map((n) => (n ? nodeRefString(n) : '')).join(' ');
+  const ref = (s: ExplorerState) => [s.node, s.with, s.to].map((n) => (n ? nodeRefString(n) : '')).join(' ');
   return ref(a) !== ref(b) || a.view !== b.view || (a.arc ?? '') !== (b.arc ?? '');
 }
 
@@ -253,64 +273,6 @@ const byWeight = (a: ExplorerNeighbour, b: ExplorerNeighbour): number => b.w - a
 export function groupNeighbours(list: ExplorerNeighbour[]): Array<{ group: NeighbourGroup; items: ExplorerNeighbour[] }> {
   return GROUPS.map((group) => ({ group, items: list.filter((n) => groupOf(n) === group).sort(byWeight) })).filter((g) => g.items.length > 0);
 }
-
-/** Connections drawn; the rest are one press away. */
-export const DRAWN = 8;
-/** Named together fewer times than this is a coincidence: it never takes the place of a real link. */
-const REAL_LINK = 3;
-
-/**
- * The connections the drawing shows, in two columns: topics on the left,
- * names on the right. People go before groups and groups before places: ranked
- * by count alone every network was the same handful of countries.
- */
-export function drawnNeighbours(list: ExplorerNeighbour[]): { left: ExplorerNeighbour[]; right: ExplorerNeighbour[] } {
-  const rank = (n: ExplorerNeighbour): number => GROUPS.indexOf(groupOf(n)) + (n.w < REAL_LINK ? GROUPS.length : 0);
-  const topics = list.filter((n) => n.k === 't').sort(byWeight);
-  const names = list.filter((n) => n.k === 'e').sort((a, b) => rank(a) - rank(b) || byWeight(a, b));
-  const half = DRAWN / 2;
-  const left = topics.slice(0, Math.max(half, DRAWN - names.length));
-  const right = names.slice(0, DRAWN - left.length);
-  // Even columns: with one topic, the last names cross to its side.
-  while (right.length > left.length + 1) left.push(right.pop()!);
-  while (left.length > right.length + 1) right.push(left.pop()!);
-  return { left, right };
-}
-
-export interface DrawnNode { n: ExplorerNeighbour; side: 'left' | 'right'; row: number }
-
-/** Rows of the drawing, in rem: the node's own row stands between the upper and the lower ones, so no name meets its name. */
-export const ROW = 5;
-export const CENTRE_ROW = 5.5;
-/** From the edge of a row to the middle of its dot. */
-const DOT = 0.75;
-
-export interface NetworkLayout {
-  nodes: Array<DrawnNode & { upper: boolean; x: number; y: number }>;
-  upper: number;
-  lower: number;
-  height: number;
-  centre: { x: number; y: number };
-}
-
-/** Where each connection stands: `x` in % of the width, `y` in rem. Names sit on the side of their dot the lines do not come from. */
-export function networkLayout(list: ExplorerNeighbour[]): NetworkLayout {
-  const { left, right } = drawnNeighbours(list);
-  const rows = Math.max(left.length, right.length);
-  const upper = Math.ceil(rows / 2);
-  const lower = rows - upper;
-  const place = (items: ExplorerNeighbour[], side: 'left' | 'right') =>
-    items.map((n, row) => ({ n, side, row, upper: row < upper, x: side === 'left' ? 25 : 75, y: row < upper ? (row + 1) * ROW - DOT : row * ROW + CENTRE_ROW + DOT }));
-  return {
-    nodes: [...place(left, 'left'), ...place(right, 'right')],
-    upper,
-    lower,
-    height: rows * ROW + CENTRE_ROW,
-    centre: { x: 50, y: upper * ROW + 2 },
-  };
-}
-
-// ── Timeline strip ──
 
 export interface StripBin {
   key: string;

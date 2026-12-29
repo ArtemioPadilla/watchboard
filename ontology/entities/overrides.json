@@ -326,6 +326,16 @@
   ],
   "dropSurfaces": [
     {
+      "id": "Q49114",
+      "surface": "Brown",
+      "reason": "a surname (Chris Brown, Scott Brown); 'Brown University' stays"
+    },
+    {
+      "id": "Q26707663",
+      "surface": "Lisa",
+      "reason": "a given name (Lisa Cook, Lisa Murkowski); the full names of the singer stay"
+    },
+    {
       "id": "Q47492",
       "surface": "Gaza",
       "reason": "the corpus means the Gaza Strip; Gaza City keeps its full name"
@@ -387,6 +397,13 @@
     }
   ],
   "contextRejects": [
+    {
+      "id": "Q755179",
+      "countries": [
+        "MX"
+      ],
+      "reason": "in a Mexican tracker 'PLAN' is a plan (Plan Kukulkán tied the CJNG to the Chinese navy), not the PLA Navy"
+    },
     {
       "id": "Q1362129",
       "followedBy": "[\\s-]*(?:\\(\\s*)?(?:virus|strain|ebola(?:virus)?|bdbv|vaccines?|outbreaks?|cases?|toll|species|disease|response|deaths?|trials?|challenge|specific)\\b|\\s*$",

@@ -1,0 +1,337 @@
+/**
+ * ontology/network.ts — the whole network of names and topics, small enough
+ * for the browser (graph/explorer/network.json, ~50 KB gzipped), and what the
+ * explorer does with it: what stands two or three steps from a name, how two
+ * names are connected, and where each one is drawn. Until 2026-12-29 the
+ * explorer drew eight direct connections and nothing past them.
+ *
+ * Two names are linked by the news that names both; how strongly is `strength`:
+ * that count against how much news each has. By count alone every path went
+ * through the United States. Pure and deterministic: no model, no random.
+ */
+import type { NodeKind } from './explorer';
+import type { NodeRef } from './explorer-view';
+
+/** `[ref, label, Spanish label or 0, entity kind or 0, news items, 1 when it has a page]`. */
+export type NetworkNode = [ref: string, l: string, es: string | 0, s: string | 0, events: number, page: 0 | 1];
+
+export interface NetworkFile {
+  nodes: NetworkNode[];
+  /** Flat `a, b, news in common` triples; `a` and `b` index `nodes`. */
+  links: number[];
+}
+
+/** Links kept per node: the strongest, and the most frequent for the hubs whose links are all weak. */
+export const LINKS_STRONGEST = 16;
+export const LINKS_FREQUENT = 6;
+/** Named together fewer times than this is a coincidence. */
+export const MIN_TOGETHER = 3;
+
+export const strength = (n: number, eventsA: number, eventsB: number): number => n / Math.sqrt(Math.max(1, eventsA) * Math.max(1, eventsB));
+
+/** The file, from every node and how often each pair is tied (`a|b` → count, one direction only). */
+export function buildNetwork(nodes: NetworkNode[], together: ReadonlyMap<string, number>): NetworkFile {
+  const at = new Map(nodes.map((n, i) => [n[0], i]));
+  const of: Array<Array<{ key: string; n: number; s: number }>> = nodes.map(() => []);
+  for (const [key, n] of together) {
+    if (n < MIN_TOGETHER) continue;
+    const [a, b] = key.split('|').map((r) => at.get(r));
+    if (a === undefined || b === undefined) continue;
+    const row = { key, n, s: strength(n, nodes[a][4], nodes[b][4]) };
+    of[a].push(row);
+    of[b].push(row);
+  }
+  const keep = new Map<string, number>();
+  for (const list of of) {
+    list.sort((x, y) => y.s - x.s || x.key.localeCompare(y.key)).slice(0, LINKS_STRONGEST).forEach((r) => keep.set(r.key, r.n));
+    list.sort((x, y) => y.n - x.n || x.key.localeCompare(y.key)).slice(0, LINKS_FREQUENT).forEach((r) => keep.set(r.key, r.n));
+  }
+  const links = [...keep].map(([key, n]) => [...key.split('|').map((r) => at.get(r)!), n]).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+  return { nodes, links: links.flat() };
+}
+
+// ── In the browser ──
+
+export const KINDS = ['person', 'group', 'place', 't'] as const;
+export type Kind = (typeof KINDS)[number];
+/** Its colour (graph-explorer.css). */
+export const KIND_CLASS: Record<Kind, string> = { person: 'gx-person', group: 'gx-org', place: 'gx-place', t: 'gx-t' };
+
+export interface NetNode {
+  ref: string;
+  k: NodeKind;
+  id: string;
+  l: string;
+  L?: { es: string };
+  s?: string;
+  kind: Kind;
+  events: number;
+  page: boolean;
+}
+export interface NetLink { to: string; n: number; s: number }
+export interface Network { nodes: Map<string, NetNode>; links: Map<string, NetLink[]> }
+
+export const kindOf = (k: NodeKind, s?: string): Kind => (k === 't' ? 't' : s === 'person' ? 'person' : s === 'organization' || s === 'armed_group' ? 'group' : 'place');
+
+export function readNetwork(file: NetworkFile): Network {
+  const nodes = new Map<string, NetNode>();
+  for (const [ref, l, es, s, events, page] of file.nodes) {
+    const k = ref[0] as NodeKind;
+    nodes.set(ref, { ref, k, id: ref.slice(2), l, ...(es ? { L: { es } } : {}), ...(s ? { s } : {}), kind: kindOf(k, s || undefined), events, page: !!page });
+  }
+  const links = new Map<string, NetLink[]>([...nodes.keys()].map((r) => [r, []]));
+  for (let i = 0; i < file.links.length; i += 3) {
+    const [a, b] = [file.nodes[file.links[i]], file.nodes[file.links[i + 1]]];
+    const n = file.links[i + 2];
+    const s = strength(n, a[4], b[4]);
+    links.get(a[0])!.push({ to: b[0], n, s });
+    links.get(b[0])!.push({ to: a[0], n, s });
+  }
+  for (const list of links.values()) list.sort((x, y) => y.s - x.s || x.to.localeCompare(y.to));
+  return { nodes, links };
+}
+
+export interface DrawnNode extends NetNode {
+  /** Steps from the centre. */
+  d: number;
+  /** The node it was reached through. */
+  from?: string;
+}
+export interface DrawnLink { a: string; b: string; n: number; s: number; /** On the way out from the centre, not across. */ tree: boolean }
+export interface Drawing { nodes: DrawnNode[]; links: DrawnLink[] }
+
+export type Depth = 1 | 2 | 3;
+/** How many direct connections, how many more behind each one of a ring, and in all. */
+const FIRST: Record<Depth, number> = { 1: 18, 2: 12, 3: 9 };
+const FIRST_TOPICS: Record<Depth, number> = { 1: 5, 2: 3, 3: 2 };
+const BEHIND = [0, 3, 2];
+const MAX_NODES: Record<Depth, number> = { 1: 19, 2: 44, 3: 72 };
+/** What "Show more" adds round a node. */
+export const EXPAND = 6;
+
+export interface DrawOptions {
+  depth: Depth;
+  hidden?: ReadonlySet<Kind>;
+  /** Nodes the reader opened, in order. */
+  expanded?: readonly string[];
+  /** The direct connections, when they come from elsewhere: a filter, or a centre that is not in the network. */
+  first?: Array<{ node: NetNode; n: number }>;
+}
+
+/** What stands round `centre`: each ring takes the strongest links of the one before it. */
+export function neighbourhood(net: Network, centre: NetNode, o: DrawOptions): Drawing {
+  const shown = (r: string): boolean => !o.hidden?.has(net.nodes.get(r)!.kind);
+  const got = new Map<string, DrawnNode>([[centre.ref, { ...centre, d: 0 }]]);
+  const own = new Map<string, number>();
+  const add = (n: NetNode, d: number, from: string): void => void got.set(n.ref, { ...n, d, from });
+
+  if (o.first) {
+    for (const { node, n } of o.first.filter((x) => !o.hidden?.has(x.node.kind)).slice(0, FIRST[1])) {
+      add(node, 1, centre.ref);
+      own.set(node.ref, n);
+    }
+  } else {
+    let topics = 0;
+    for (const x of net.links.get(centre.ref) ?? []) {
+      if (got.size > FIRST[o.depth]) break;
+      if (!shown(x.to)) continue;
+      if (x.to[0] === 't' && ++topics > FIRST_TOPICS[o.depth] && !o.hidden?.size) continue;
+      add(net.nodes.get(x.to)!, 1, centre.ref);
+    }
+  }
+  for (let d = 1; d < o.depth; d++) {
+    const ring = [...got.values()].filter((n) => n.d === d);
+    const behind = new Map<string, number>();
+    const next = ring.flatMap((p) => (net.links.get(p.ref) ?? []).map((x) => ({ p: p.ref, ...x }))).sort((x, y) => y.s - x.s || x.to.localeCompare(y.to));
+    for (const x of next) {
+      if (got.size >= MAX_NODES[o.depth]) break;
+      const n = behind.get(x.p) ?? 0;
+      if (n >= BEHIND[d] || got.has(x.to) || !shown(x.to)) continue;
+      behind.set(x.p, n + 1);
+      add(net.nodes.get(x.to)!, d + 1, x.p);
+    }
+  }
+  for (const ref of o.expanded ?? []) {
+    const p = got.get(ref);
+    if (!p) continue;
+    (net.links.get(ref) ?? []).filter((x) => !got.has(x.to) && shown(x.to)).slice(0, EXPAND).forEach((x) => add(net.nodes.get(x.to)!, p.d + 1, ref));
+  }
+  return { nodes: [...got.values()], links: linksAmong(net, got, own, centre.ref) };
+}
+
+/** Every link on the way out, and the strongest across: the ones that make it a network and not a tree. */
+function linksAmong(net: Network, got: ReadonlyMap<string, DrawnNode>, own: ReadonlyMap<string, number>, centre: string): DrawnLink[] {
+  const tree: DrawnLink[] = [];
+  const across: DrawnLink[] = [];
+  for (const [b, n] of own) tree.push({ a: centre, b, n, s: strength(n, got.get(centre)!.events, got.get(b)!.events), tree: true });
+  for (const a of got.keys()) for (const x of net.links.get(a) ?? []) {
+    if (a > x.to || !got.has(x.to) || (own.size && (a === centre || x.to === centre))) continue;
+    const isTree = got.get(a)!.from === x.to || got.get(x.to)!.from === a;
+    (isTree ? tree : across).push({ a, b: x.to, n: x.n, s: x.s, tree: isTree });
+  }
+  return [...tree, ...across.sort((x, y) => y.s - x.s || x.a.localeCompare(y.a)).slice(0, Math.round(got.size * 1.2))];
+}
+
+/** Whether a node still has connections that are not drawn. */
+export const hasMore = (net: Network, drawing: Drawing, ref: string, hidden?: ReadonlySet<Kind>): boolean => {
+  const on = new Set(drawing.nodes.map((n) => n.ref));
+  return (net.links.get(ref) ?? []).some((x) => !on.has(x.to) && !hidden?.has(net.nodes.get(x.to)!.kind));
+};
+
+/** From the centre to `ref`, both included. */
+export function wayTo(drawing: Drawing, ref: string): string[] {
+  const at = new Map(drawing.nodes.map((n) => [n.ref, n]));
+  const out: string[] = [];
+  for (let n = at.get(ref); n; n = n.from ? at.get(n.from) : undefined) out.unshift(n.ref);
+  return out;
+}
+
+/** A step costs this much, and more the weaker the link: a direct link wins unless it is a thread. */
+const STEP_COST = 1;
+export const MAX_ROUTES = 3;
+
+/** Up to three ways from `a` to `b`, the best first, none through a name of an earlier one. */
+export function routes(net: Network, a: string, b: string, hidden?: ReadonlySet<Kind>): string[][] {
+  if (a === b || !net.nodes.has(a) || !net.nodes.has(b)) return [];
+  const used = new Set<string>();
+  const out: string[][] = [];
+  let direct = false;
+  while (out.length < MAX_ROUTES) {
+    const cost = new Map([[a, 0]]);
+    const prev = new Map<string, string>();
+    const open = new Set([a]);
+    while (open.size) {
+      let u = '';
+      for (const r of open) if (!u || cost.get(r)! < cost.get(u)!) u = r;
+      open.delete(u);
+      if (u === b) break;
+      for (const x of net.links.get(u) ?? []) {
+        if (x.to !== b && (used.has(x.to) || hidden?.has(net.nodes.get(x.to)!.kind))) continue;
+        if (direct && u === a && x.to === b) continue;
+        const c = cost.get(u)! + STEP_COST - Math.log(Math.min(1, x.s));
+        if (c < (cost.get(x.to) ?? Infinity)) {
+          cost.set(x.to, c);
+          prev.set(x.to, u);
+          open.add(x.to);
+        }
+      }
+    }
+    if (!prev.has(b)) break;
+    const way = [b];
+    while (way[0] !== a) way.unshift(prev.get(way[0])!);
+    out.push(way);
+    if (way.length === 2) direct = true;
+    way.slice(1, -1).forEach((r) => used.add(r));
+  }
+  return out;
+}
+
+/** The routes as a drawing: only their own links. */
+export function routesDrawing(net: Network, ways: string[][]): Drawing {
+  const nodes = new Map<string, DrawnNode>();
+  const links = new Map<string, DrawnLink>();
+  for (const way of ways) way.forEach((ref, i) => {
+    if (!nodes.has(ref)) nodes.set(ref, { ...net.nodes.get(ref)!, d: i, ...(i ? { from: way[i - 1] } : {}) });
+    if (!i) return;
+    const x = net.links.get(ref)!.find((l) => l.to === way[i - 1])!;
+    links.set([way[i - 1], ref].sort().join('|'), { a: way[i - 1], b: ref, n: x.n, s: x.s, tree: true });
+  });
+  return { nodes: [...nodes.values()], links: [...links.values()] };
+}
+
+// ── Where each one stands ──
+
+export interface Point { x: number; y: number }
+
+/** Rings, as a share of the way to the edge. */
+const RINGS: Record<number, number[]> = { 0: [0], 1: [0, 0.8], 2: [0, 0.44, 0.92], 3: [0, 0.3, 0.63, 0.96] };
+const ringAt = (d: number, deepest: number): number => RINGS[deepest]?.[d] ?? 0.24 + (0.74 * (d - 1)) / Math.max(1, deepest - 1);
+
+/** Direct connections in an order that puts the ones tied to each other side by side. */
+function inOrder(first: DrawnNode[], links: DrawnLink[]): DrawnNode[] {
+  const s = new Map(links.flatMap((l) => [[`${l.a}|${l.b}`, l.s], [`${l.b}|${l.a}`, l.s]] as Array<[string, number]>));
+  const left = [...first];
+  const out = left.splice(0, 1);
+  while (left.length) {
+    const last = out[out.length - 1].ref;
+    let best = 0;
+    left.forEach((n, i) => { if ((s.get(`${last}|${n.ref}`) ?? 0) > (s.get(`${last}|${left[best].ref}`) ?? 0)) best = i; });
+    out.push(...left.splice(best, 1));
+  }
+  return out;
+}
+
+/** Each node inside [-1, 1]², the centre in the middle and every step one ring further, a branch keeping to its own side. */
+export function ringLayout(drawing: Drawing): Map<string, Point> {
+  const at = new Map<string, Point>();
+  const children = new Map<string, DrawnNode[]>();
+  for (const n of drawing.nodes) if (n.from) children.set(n.from, [...(children.get(n.from) ?? []), n]);
+  const centre = drawing.nodes[0];
+  const deepest = Math.max(...drawing.nodes.map((n) => n.d));
+  const leaves = (r: string): number => Math.max(1, (children.get(r) ?? []).reduce((sum, c) => sum + leaves(c.ref), 0));
+  at.set(centre.ref, { x: 0, y: 0 });
+  let turn = 0;
+  const fan = (list: DrawnNode[], from: number, to: number): void => {
+    const total = list.reduce((sum, n) => sum + leaves(n.ref), 0);
+    let a = from;
+    for (const n of list) {
+      const wide = ((to - from) * leaves(n.ref)) / total;
+      const mid = a + wide / 2;
+      // Past the first ring, neighbours stand by turns nearer and further: twice the room for their names.
+      const r = ringAt(n.d, deepest) * (n.d === deepest && list.length + drawing.nodes.length > 14 && turn++ % 2 ? 0.84 : 1);
+      at.set(n.ref, { x: Math.cos(mid) * r, y: Math.sin(mid) * r });
+      fan(children.get(n.ref) ?? [], a, a + wide);
+      a += wide;
+    }
+  };
+  fan(inOrder(children.get(centre.ref) ?? [], drawing.links), -Math.PI / 2, (3 * Math.PI) / 2);
+  return at;
+}
+
+/** One end on each side, a way per row; from top to bottom when the room is taller than wide. */
+export function routesLayout(ways: string[][], tall: boolean): Map<string, Point> {
+  const at = new Map<string, Point>();
+  ways.forEach((way, row) => way.forEach((ref, i) => {
+    if (at.has(ref)) return;
+    const along = -0.86 + (1.72 * i) / (way.length - 1);
+    // The best way straight through the middle, the others on each side of it.
+    const off = i === 0 || i === way.length - 1 ? 0 : [0, -0.72, 0.72][row];
+    at.set(ref, tall ? { x: off, y: along } : { x: along, y: off });
+  }));
+  return at;
+}
+
+export interface NameBox { ref: string; x: number; y: number; w: number; h: number }
+export const NAME_WIDTH = 132;
+const LINE = 17;
+
+/** Room a name takes, given how wide it is on one line: its two lines break at a word, so they need some air. */
+export function nameSize(wide: number): { w: number; h: number } {
+  const w = Math.ceil(wide) + 10;
+  return w <= NAME_WIDTH ? { w, h: LINE + 2 } : { w: NAME_WIDTH, h: 2 * LINE + 2 };
+}
+
+/**
+ * Which names fit, and where: the most important first, on whichever side of
+ * its dot is free. A name that would cover another, or a dot, waits for the
+ * reader to zoom in; `always` are drawn whatever they cover.
+ */
+export function placeNames(items: ReadonlyArray<{ ref: string; wide: number; x: number; y: number; r: number }>, room: { w: number; h: number }, always: ReadonlySet<string>): Map<string, NameBox> {
+  const out = new Map<string, NameBox>();
+  const hits = (a: NameBox, b: { x: number; y: number; w: number; h: number }): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const dots = items.map((i) => ({ ref: i.ref, x: i.x - i.r, y: i.y - i.r, w: 2 * i.r, h: 2 * i.r }));
+  for (const i of items) {
+    if (i.x < 0 || i.y < 0 || i.x > room.w || i.y > room.h) continue;
+    const { w, h } = nameSize(i.wide);
+    const below = { x: i.x - w / 2, y: i.y + i.r + 2 };
+    const above = { x: i.x - w / 2, y: i.y - i.r - 2 - h };
+    const spots = [...(i.y >= room.h / 2 ? [below, above] : [above, below]), { x: i.x + i.r + 3, y: i.y - h / 2 }, { x: i.x - i.r - 3 - w, y: i.y - h / 2 }]
+      .map((p) => ({ ref: i.ref, w, h, x: Math.min(Math.max(2, p.x), Math.max(2, room.w - w - 2)), y: Math.min(Math.max(2, p.y), Math.max(2, room.h - h - 2)) }));
+    const free = (b: NameBox, names: boolean): boolean => ![...out.values()].some((o) => hits(b, o)) && (names || !dots.some((d) => d.ref !== i.ref && hits(b, d))) && !hits(b, dots.find((d) => d.ref === i.ref)!);
+    const box = spots.find((b) => free(b, false)) ?? (always.has(i.ref) ? spots.find((b) => free(b, true)) ?? spots[0] : undefined);
+    if (box) out.set(i.ref, box);
+  }
+  return out;
+}
+
+export const refOf = (ref: string): NodeRef => ({ k: ref[0] as NodeKind, id: ref.slice(2) });

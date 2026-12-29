@@ -1,9 +1,10 @@
-/* Graph explorer (/graph/, /es/graph/). Tokens from src/styles/global.css; nothing animates. */
+/* Graph explorer (/graph/, /es/graph/). Tokens from src/styles/global.css; nothing animates; the kinds' colours are the map's four accents. */
 
 .gx { display: flex; flex-direction: column; gap: 16px; font-family: var(--font-text); color: var(--text-primary); }
 .gx a { color: inherit; text-underline-offset: 3px; }
 .gx :is(button, a, select):focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .gx-head h1 { margin: 2px 0 6px; font-family: var(--font-title); font-size: clamp(2.1rem, 7vw, 2.8rem); font-weight: 700; line-height: 1.08; overflow-wrap: anywhere; }
+.gx-head .gx-h1-two { font-size: clamp(1.6rem, 5vw, 2.2rem); }
 .gx-head h1:focus { outline: none; }
 .gx-intro, .gx-desc, .gx-counts { margin: 0 0 6px; max-width: 60ch; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
 .gx-desc { color: var(--text-primary); }
@@ -37,34 +38,59 @@
 .gx-starters a { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-panel); text-decoration: none; }
 .gx-starters a:hover { border-color: var(--text-secondary); }
 
-/* One node: the drawing beside its news, or over it on a phone */
-.gx-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-.gx-main, .gx-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+/* One node: the drawing beside what it rests on, or over it on a phone */
+.gx-one { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.gx-body { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.gx-main, .gx-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.gx-hint { margin: -6px 0 0; font-size: var(--size-control); }
+.gx-h2-next { margin-top: 26px; }
+
+.gx-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+.gx-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.gx-pick .wb-pill { gap: 7px; }
+/* A kind that is shown is not a choice among several: its dot says it is on. */
+.gx-pick .wb-pill[data-kind][aria-pressed='true'] { border-color: var(--border-light); background: none; color: var(--text-primary); }
+.gx-pick .wb-pill[data-kind][aria-pressed='false'] { color: var(--text-secondary); text-decoration: line-through; }
+.gx-pick .wb-pill[data-kind][aria-pressed='false'] .gx-dot { background: none; box-shadow: inset 0 0 0 2px var(--gx-kind); }
 
 /* The drawing */
-.gx-net { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 14px 0; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--bg-secondary); }
-.gx-net svg { position: absolute; left: 0; top: 14px; width: 100%; height: calc(100% - 28px); }
-.gx-edge { stroke-width: 2; stroke-opacity: 0.55; vector-effect: non-scaling-stroke; }
-.gx-edge-t { stroke: var(--accent-blue); }
-.gx-edge-e { stroke: var(--accent-amber); }
-.gx-node, .gx-centre { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; margin: 0; padding: 0 8px; font: 400 var(--size-control)/1.25 var(--font-text); color: var(--text-primary); }
-.gx-node { border: 0; background: none; cursor: pointer; }
-.gx-node.is-upper { flex-direction: column-reverse; }
-.gx-dot { flex: none; width: 1.125rem; height: 1.125rem; margin: 0.1875rem 0; border-radius: 50%; }
-.gx-node-t .gx-dot { background: var(--accent-blue); }
-.gx-node-e .gx-dot { background: var(--accent-amber); }
-.gx-node-h .gx-dot { background: var(--accent-purple); }
-/* A line that passes behind a name does not cross it. */
-.gx-node-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; max-width: 100%; padding: 1px 5px; border-radius: var(--radius-mark); background: var(--bg-secondary); overflow-wrap: anywhere; text-align: center; }
+.gx-person { --gx-kind: var(--accent-amber); }
+.gx-org { --gx-kind: var(--accent-purple); }
+.gx-place { --gx-kind: var(--accent-green); }
+.gx-t { --gx-kind: var(--accent-blue); }
+.gx-dot { display: block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--gx-kind, var(--text-secondary)); }
+.gx-net { position: relative; }
+.gx-canvas { position: relative; height: clamp(420px, 72vh, 700px); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--bg-secondary); touch-action: pan-x pan-y; user-select: none; }
+.gx-net.gx-canvas { display: grid; place-content: center; }
+.gx-canvas[data-zoomed='true'] { cursor: grab; }
+.gx-canvas svg { position: absolute; inset: 0; }
+.gx-edge { stroke: var(--text-secondary); stroke-opacity: 0.16; }
+.gx-edge.is-tree { stroke-opacity: 0.42; }
+.gx-edge.is-dim { stroke-opacity: 0.08; }
+.gx-edge.is-lit { stroke: var(--text-primary); stroke-opacity: 0.95; }
+.gx-node { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; font: 400 var(--size-control)/17px var(--font-text); color: var(--text-primary); cursor: pointer; }
+.gx-node[hidden] { display: none; }
+/* The button is 28 px, to be pressed with a finger, whatever the size of its dot. */
+.gx-node .gx-dot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.gx-node.is-end { z-index: 2; font-weight: 700; }
+.gx-node.is-end .gx-dot { outline: 2px solid var(--text-primary); }
+.gx-node.is-dim { opacity: 0.38; }
+.gx-node-name { position: absolute; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding: 0 4px; border-radius: var(--radius-mark); background: color-mix(in srgb, var(--bg-secondary) 78%, transparent); overflow-wrap: anywhere; text-align: center; }
+.gx-node:hover { z-index: 3; opacity: 1; }
 .gx-node:hover .gx-node-name { text-decoration: underline; text-underline-offset: 3px; }
+.gx-node[aria-pressed='true'] { z-index: 3; }
 .gx-node[aria-pressed='true'] .gx-node-name { background: var(--selected-bg); color: var(--selected-text); }
-.gx-centre { grid-column: 1 / -1; justify-self: center; max-width: 15rem; padding-top: 0.875rem; font-size: 1rem; font-weight: 700; }
-.gx-centre .gx-dot { width: 2.25rem; height: 2.25rem; margin: 0; outline: 2px solid var(--text-primary); }
+.gx-node[aria-pressed='true'] .gx-dot { outline: 3px solid var(--selected-bg); outline-offset: 2px; }
+.gx-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: row-reverse; gap: 6px; }
 
 /* What ties two names */
-.gx-with { padding: 16px; }
 .gx-with .gx-h2 { scroll-margin-top: calc(var(--site-header-h, 56px) + 12px); }
-.gx-with .gx-actions { margin-top: 14px; }
+.gx-with .gx-actions { margin: 4px 0 10px; }
+.gx-way { display: grid; justify-items: start; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.gx-way .wb-pill { min-height: 36px; white-space: normal; text-align: left; }
+.gx-routes { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.5; }
+.gx-routes p { margin: 0; }
+.gx-routes li { display: grid; justify-items: start; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 
 .gx-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; min-width: 0; margin: 0; padding: 0; border: 0; }
 .gx-filters label { display: flex; flex: 1 1 9rem; flex-direction: column; gap: 4px; min-width: 0; font-size: var(--size-control); color: var(--text-secondary); }
@@ -113,5 +139,6 @@ a.gx-event-title:hover { text-decoration: underline; }
 .gx-arc-choice[aria-current='true'] { border-color: var(--text-primary); }
 
 @media (max-width: 860px) {
-  .gx-body { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .gx-body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .gx-canvas { height: min(66vh, 520px); min-height: 380px; }
 }
