@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-29T07:26:28Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "super-el-nino-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elpais.com/america/2026-12-29/paraguay-cierra-el-ano-golpeado-por-las-peores-inundaciones-en-decadas-33-muertos-y-200000-desplazados.html",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
