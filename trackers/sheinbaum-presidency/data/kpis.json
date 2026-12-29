@@ -93,18 +93,14 @@
   {
     "id": "peso-usd-rate",
     "label": "Peso / USD Exchange Rate",
-    "value": "19.94 MXN",
+    "value": "19.96 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 28, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-28",
-    "deltaDetail": {
-      "value": 0.27,
-      "direction": "up",
-      "period": "vs Nov 26, 2026"
-    },
-    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-18..2026-12-28?base=USD&symbols=MXN"
+    "lastUpdated": "2026-12-29",
+    "deltaDetail": {"value":0.26,"direction":"up","period":"vs Nov 30, 2026"},
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-19..2026-12-29?base=USD&symbols=MXN"
   },
   {
     "id": "budget-deficit-2024",
