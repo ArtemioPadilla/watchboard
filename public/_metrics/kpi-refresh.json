@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T08:43:32.663Z",
+  "updatedAt": "2026-12-29T08:43:52.454Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-24T08:37:23.548Z",
@@ -199,19 +199,28 @@
       ]
     },
     "sinaloa-fragmentation": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
         "cartel-factions",
         "communities-abandoned",
-        "disappeared-persons",
-        "drugs-seized-20mo",
-        "families-displaced",
-        "fentanyl-pills-seized-2025",
         "fentanyl-price-culiacan",
         "mayiza-territory-control",
-        "trafficking-routes-lost",
-        "us-overdose-fentanyl-2024"
-      ]
+        "trafficking-routes-lost"
+      ],
+      "checked": 7,
+      "found": 2,
+      "searches": 20,
+      "fetches": 20,
+      "notFoundStreak": {
+        "cartel-factions": 2,
+        "communities-abandoned": 2,
+        "drugs-seized-20mo": 1,
+        "fentanyl-pills-seized-2025": 1,
+        "fentanyl-price-culiacan": 2,
+        "mayiza-territory-control": 2,
+        "trafficking-routes-lost": 2,
+        "us-overdose-fentanyl-2024": 1
+      }
     },
     "sudan-conflict": {
       "lastAttempt": "2026-12-17T08:36:03.306Z",
@@ -240,18 +249,30 @@
       ]
     },
     "sahel-insurgency": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
-        "aes-member-states",
         "burkina-faso-territory-control",
-        "fla-operations-march-2026",
-        "jnim-attack-increase-2024",
-        "minusma-total-deaths",
         "sahel-food-insecure",
         "schools-closed-burkina",
-        "total-conflict-fatalities-2024",
-        "years-of-conflict"
-      ]
+        "traore-rule-extension-2029",
+        "wagner-africa-corps-mali"
+      ],
+      "checked": 7,
+      "found": 2,
+      "searches": 31,
+      "fetches": 32,
+      "notFoundStreak": {
+        "aes-member-states": 1,
+        "burkina-faso-territory-control": 2,
+        "fla-operations-march-2026": 1,
+        "jnim-attack-increase-2024": 1,
+        "minusma-total-deaths": 1,
+        "sahel-food-insecure": 2,
+        "schools-closed-burkina": 2,
+        "total-conflict-fatalities-2024": 1,
+        "traore-rule-extension-2029": 1,
+        "wagner-africa-corps-mali": 1
+      }
     },
     "united-states": {
       "lastAttempt": "2026-12-18T08:35:11.043Z",
@@ -265,11 +286,15 @@
       ]
     },
     "climate-solutions": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
-      "notFound": [
-        "global-renewable-capacity",
-        "wind-capacity-added-2024"
-      ]
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
+      "notFound": [],
+      "checked": 8,
+      "found": 8,
+      "searches": 21,
+      "fetches": 20,
+      "notFoundStreak": {
+        "wind-capacity-added-2024": 1
+      }
     },
     "crispr-gene-therapy": {
       "lastAttempt": "2026-12-18T08:35:11.043Z",
@@ -310,17 +335,16 @@
       ]
     },
     "cancer-breakthroughs": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
-      "notFound": [
-        "active-oncology-trials",
-        "adc-approvals",
-        "car-t-approvals",
-        "car-t-average-cost",
-        "compass-ai-immunotherapy-accuracy-gain",
-        "keytruda-indications",
-        "melanoma-stage4-survival",
-        "protac-first-fda-approval"
-      ]
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
+      "notFound": [],
+      "checked": 7,
+      "found": 7,
+      "searches": 20,
+      "fetches": 29,
+      "notFoundStreak": {
+        "compass-ai-immunotherapy-accuracy-gain": 1,
+        "protac-first-fda-approval": 1
+      }
     },
     "super-el-nino-2026": {
       "lastAttempt": "2026-12-18T08:35:11.043Z",
@@ -400,14 +424,21 @@
       ]
     },
     "mencho-cjng": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
-        "cjng-high-value-extraditions",
-        "cjng-states-presence",
-        "colima-homicide-rate",
-        "days-since-mencho-killed",
-        "mexico-national-homicide-rate"
-      ]
+        "cjng-states-presence"
+      ],
+      "checked": 1,
+      "found": 0,
+      "searches": 11,
+      "fetches": 10,
+      "notFoundStreak": {
+        "cjng-high-value-extraditions": 1,
+        "cjng-states-presence": 2,
+        "colima-homicide-rate": 1,
+        "days-since-mencho-killed": 1,
+        "mexico-national-homicide-rate": 1
+      }
     },
     "somalia-conflict": {
       "lastAttempt": "2026-12-19T08:35:11.585Z",
@@ -519,51 +550,34 @@
       }
     },
     "north-korea": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
-        "dprk-troops-russia",
-        "military-personnel",
-        "russia-artillery-shells-supplied",
-        "russia-earnings-cumulative",
-        "un-sc-resolutions",
-        "uranium-enrichment-sites-disclosed",
-        "weapons-tests-2026",
-        "years-kim-dynasty"
+        "uranium-enrichment-sites-disclosed"
       ],
-      "checked": 8,
-      "found": 0,
-      "searches": 6,
-      "fetches": 3,
+      "checked": 7,
+      "found": 6,
+      "searches": 39,
+      "fetches": 38,
       "notFoundStreak": {
-        "dprk-troops-russia": 2,
-        "military-personnel": 2,
-        "russia-artillery-shells-supplied": 2,
-        "russia-earnings-cumulative": 2,
-        "un-sc-resolutions": 2,
-        "uranium-enrichment-sites-disclosed": 2,
-        "weapons-tests-2026": 2,
+        "uranium-enrichment-sites-disclosed": 3,
         "years-kim-dynasty": 2
       }
     },
     "iran-conflict": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
         "countries_affected",
         "flights_cancelled",
-        "gulf_killed",
-        "iran_killed",
-        "israel_killed",
-        "lebanon_killed",
-        "us_killed"
+        "gulf_killed"
       ],
-      "checked": 9,
-      "found": 2,
-      "searches": 9,
-      "fetches": 3,
+      "checked": 3,
+      "found": 0,
+      "searches": 12,
+      "fetches": 6,
       "notFoundStreak": {
-        "countries_affected": 1,
-        "flights_cancelled": 1,
-        "gulf_killed": 1,
+        "countries_affected": 2,
+        "flights_cancelled": 2,
+        "gulf_killed": 2,
         "iran_killed": 1,
         "israel_killed": 1,
         "lebanon_killed": 1,
@@ -911,6 +925,19 @@
       "notFoundStreak": {
         "yemen-war-deaths": 1
       }
+    },
+    "haiti-collapse": {
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
+      "notFound": [
+        "food-catastrophe-phase5"
+      ],
+      "checked": 3,
+      "found": 2,
+      "searches": 9,
+      "fetches": 20,
+      "notFoundStreak": {
+        "food-catastrophe-phase5": 1
+      }
     }
   },
   "runs": [
@@ -1003,12 +1030,22 @@
       "notFound": 12,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-29T08:43:52.454Z",
+      "trackers": 8,
+      "checked": 43,
+      "changed": 17,
+      "verified": 10,
+      "notFound": 16,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "share 41 % is under 50 %",
+    "reason": "share 32 % is under 50 %",
     "ran": 8
   }
 }

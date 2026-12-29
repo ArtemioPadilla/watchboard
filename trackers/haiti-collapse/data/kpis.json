@@ -100,24 +100,36 @@
   {
     "id": "gdp-growth",
     "label": "GDP Growth (2025)",
-    "value": "-2.4%",
+    "value": "-2.7%",
     "color": "red",
-    "source": "IMF DataMapper, 2025",
+    "source": "IMF DataMapper, read Dec 29, 2026",
     "contested": false,
-    "trend": "down",
-    "deltaNote": "Ongoing economic contraction since 2021",
-    "lastUpdated": "2026-03-29T00:00:00Z"
+    "trend": "up",
+    "deltaNote": "The economy shrank 2.7% in 2025, less than the 4.2% fall in 2024. The IMF projects a further 1.7% contraction in 2026.",
+    "lastUpdated": "2026-12-29",
+    "deltaDetail": {
+      "value": 1.5,
+      "direction": "up",
+      "period": "since 2024"
+    },
+    "sourceUrl": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/HTI"
   },
   {
     "id": "remittances-pct-gdp",
     "label": "Remittances (% of GDP)",
-    "value": "15%",
+    "value": "16.9%",
     "color": "amber",
-    "source": "World Bank, 2024",
+    "source": "World Bank data, updated Dec 16, 2026 (2024 figure)",
     "contested": false,
     "trend": "down",
-    "deltaNote": "Down from 19% in 2023; lifeline for 3M+ families",
-    "lastUpdated": "2026-03-29T00:00:00Z"
+    "deltaNote": "Personal remittances received in 2024, the latest year published, down from 19.2% of GDP in 2023.",
+    "lastUpdated": "2026-12-29",
+    "deltaDetail": {
+      "value": -2.3,
+      "direction": "down",
+      "period": "since 2023"
+    },
+    "sourceUrl": "https://api.worldbank.org/v2/country/HTI/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json&date=2021:2026"
   },
   {
     "id": "children-malnutrition",

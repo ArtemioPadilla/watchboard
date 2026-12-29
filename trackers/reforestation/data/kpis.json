@@ -94,15 +94,16 @@
   {
     "id": "amazon-deforestation-brazil",
     "label": "Amazon Deforestation (Brazil, 12-mo. Aug'25–Jul'26)",
-    "value": "2,874 km²",
+    "value": "3,335 km²",
     "color": "green",
-    "source": "INPE DETER alerts (Aug 9, 2026); INPE PRODES (July 10, 2026); WRI/Univ. of Maryland GLAD Lab (April 2026)",
+    "source": "INPE PRODES 2026 estimate (Oct 16, 2026)",
     "contested": false,
-    "contestNote": "Lowest annual total of deforestation alerts since 2013. It leaves out forest degradation (illegal logging, wildfires, drought), which affects an estimated 40% of remaining forest.",
-    "delta": "-36%",
-    "deltaNote": "vs. Aug'24–Jul'25; lowest since 2013",
+    "delta": "-2,396 km²",
+    "deltaNote": "Preliminary official estimate for Aug 2025–Jul 2026, down 41.8% and the lowest since the series began in 1988. The consolidated rate is due in the first half of 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-09"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/brasil-alcanca-menores-taxas-de-desmatamento-da-serie-historica-na-amazonia-e-no-cerrado",
+    "deltaDetail": {"value":-2396,"direction":"down","period":"since PRODES 2025 (5,731 km²)"}
   },
   {
     "id": "ethiopia-green-legacy-trees",
