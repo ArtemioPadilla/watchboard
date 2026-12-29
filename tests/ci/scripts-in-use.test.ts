@@ -17,6 +17,7 @@ const BY_HAND: Record<string, string> = {
   'scripts/eval/decider/kw-dump.ts': EVAL,
   'scripts/eval/decider/metrics.py': EVAL,
   'scripts/eval/decider/run_eval.py': EVAL,
+  'scripts/geo/build-country-shapes.ts': 'rebuilds src/data/country-shapes.json when the outlines of the share cards change',
   'scripts/geo/build-known-places.ts': 'rebuilds src/data/known-places.json from GeoNames when many new topics came in',
   'scripts/lib/social-history.ts': 'social-proposal-history.ts',
   'scripts/lib/youtube-oauth.ts': 'youtube-oauth.ts',
