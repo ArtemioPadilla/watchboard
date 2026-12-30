@@ -49,6 +49,11 @@ export interface GraphTrackerInput {
   shortName?: string;
   /** The entity the topic is about, when it is one name (tracker.json `subject`). */
   subject?: string;
+  /** The drawer for news without a topic (tracker.json `catchAll`): its news count for the names, and it is no node. */
+  catchAll?: boolean;
+  /** `story` or `field` when the rule of explorer.ts `topicKind` does not fit. */
+  kind?: 'story' | 'field';
+  domain?: string;
   status: string;
   topics?: string[];
   related?: Array<{ slug: string; relation: string }>;

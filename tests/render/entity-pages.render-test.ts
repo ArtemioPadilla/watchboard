@@ -16,6 +16,8 @@ import { loadGraph } from '../../src/lib/ontology/graph-node';
 import { entityPageIndexable } from '../../src/lib/ontology/graph';
 import { getEntityPages } from '../../src/lib/ontology/entity-pages-node';
 import { entitySchemaType, type EntityPage } from '../../src/lib/ontology/entity-pages';
+import { eventTitle } from '../../src/lib/event-link';
+import { decodeEntities } from '../../src/lib/html-entities';
 import { canonicals, hreflangs, robots } from '../helpers/html-head';
 
 const SITE = 'https://watchboard.dev';
@@ -105,7 +107,11 @@ describe('an entity page', () => {
     const trackerLinks = links.filter((h) => page.trackers.some((t) => h.endsWith(`/${t.slug}/`)));
     expect(trackerLinks.length).toBeGreaterThan(0);
     expect(trackerLinks.every((h) => h.startsWith('/es/'))).toBe(true);
-    expect(html).toMatch(/class="entity-item-title"[^>]*lang="en"/);
+    // Marked English where the title has no Spanish, and only there. Any day all of them may have it.
+    const titles = [...html.matchAll(/<(?:a|span)([^>]*class="entity-item-title"[^>]*)>([\s\S]*?)<\/(?:a|span)>/g)].map(([, attrs, text]) => ({ text: decodeEntities(text).trim(), english: /\blang="en"/.test(attrs) }));
+    expect(titles.length).toBeGreaterThan(0);
+    const told = new Map(page.items.flatMap((i) => [i.title, ...i.events.map((e) => e.title)]).map((x) => { const s = eventTitle(x, 'es'); return [s.text.trim(), !!s.lang]; }));
+    for (const x of titles) expect(told.get(x.text), x.text).toBe(x.english);
   });
 
   it('canonical is the page itself, with an en/es/x-default hreflang set', async () => {

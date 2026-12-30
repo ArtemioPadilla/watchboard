@@ -1,11 +1,12 @@
-/** names-now-node.ts — /api/names/{id}.json: a name with a page of its own in a line, for who follows one (plan 4.1). Build only. */
+/** names-now-node.ts — /api/names/{id}.json: a name in a line, for who follows one (plan 4.1). Build only. */
 import { eventTitle } from './event-link';
 import { NOW_IDS, type TopicNow } from './followed-topics';
 import { entityLabel } from './ontology/entity-pages';
-import { builtEntityPages } from './ontology/entity-pages-node';
+import { getEntityPages } from './ontology/entity-pages-node';
 
 export function loadNamesNow(): TopicNow[] {
-  return builtEntityPages().flatMap((p): TopicNow[] => {
+  // The names a topic is about too: who followed one before the topic took its page still gets its news.
+  return [...getEntityPages().values()].flatMap((p): TopicNow[] => {
     const newest = p.items[0];
     if (!newest) return [];
     const name = entityLabel(p.labels, 'en');

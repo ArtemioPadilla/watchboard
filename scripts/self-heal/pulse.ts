@@ -105,6 +105,7 @@ export interface PulseTracker {
   frozen?: unknown;
   endDate?: string;
   country?: string;
+  catchAll?: boolean;
   ai?: { pulse?: boolean; updateIntervalDays?: number; updatePolicy?: { escalation: number[]; quietThreshold?: number } };
   related?: Array<{ slug: string; relation?: string }>;
   /**
@@ -208,9 +209,9 @@ export function windowStart(now: Date, windowDays = PULSE_WINDOW_DAYS): string {
   return isoDay(new Date(now.getTime() - (windowDays - 1) * DAY_MS));
 }
 
-/** Trackers the pulse may act on: active, not frozen, not a closed arc. */
+/** Trackers the pulse may act on: active, about something, not frozen, not a closed arc. */
 export function isPulsable(t: PulseTracker): boolean {
-  return t.status === 'active' && !t.frozen && !isClosedArc(t);
+  return t.status === 'active' && !t.catchAll && !t.frozen && !isClosedArc(t);
 }
 
 export function computeSignals(input: SignalInputs): Map<string, PulseSignal> {
