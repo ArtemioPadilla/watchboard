@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T17:28:10Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "russia"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/bloomberg.com/post/3n5vk2ki3u526",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
