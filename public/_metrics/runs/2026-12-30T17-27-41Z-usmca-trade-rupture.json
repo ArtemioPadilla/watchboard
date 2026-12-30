@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-30T17:27:41Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "usmca-trade-rupture"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPemtPdVNBQjFoVWFreGpKWnJkVWU5cVdqNjJBSUREcVBMcndGYjkzNDZ2eDUwZTVkZDY3RmNOeFVRd1lpV2NfRGE5VmRaWWFwaXJ4SmRwc1BORlU0dTY2cEViWW9lM3lFNkQycnF4SmpnYmVTQk14dmsxV3ViWVBvOFVMYVVMQW5KRFJTTjc4cnk5SjRwT1VtWDMxQVRVUm9xZEE?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
