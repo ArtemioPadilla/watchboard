@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T14:43:23.579Z",
+  "generatedAt": "2026-12-30T14:49:31.148Z",
   "windowDays": 45,
   "trackersChecked": 84,
   "kpisChecked": 961,
@@ -11,5 +11,71 @@
   "casualtyCount": 0,
   "casualties": [],
   "statements": [],
-  "statementCount": 0
+  "statementCount": 0,
+  "twins": [
+    {
+      "happening": "hp_20261225_3c0cbd",
+      "date": "2026-12-25",
+      "measure": "killed",
+      "a": {
+        "tracker": "gaza-war",
+        "event": "idf-says-killed-three-hamas-operatives-central-gaza-dec-25",
+        "title": "IDF says it killed three Hamas operatives in central Gaza, two of them October 7 attackers",
+        "counts": [
+          3
+        ]
+      },
+      "b": {
+        "tracker": "october-7-attack",
+        "event": "idf-says-it-killed-two-october-7-attackers-central-gaza",
+        "title": "IDF says it killed two Hamas members who took part in the October 7 attack",
+        "counts": [
+          2
+        ]
+      }
+    },
+    {
+      "happening": "hp_20261219_b06a19",
+      "date": "2026-12-19",
+      "measure": "killed",
+      "a": {
+        "tracker": "ukraine-war",
+        "event": "russian-airstrikes-zaporizhzhia-three-killed-dec-19-2026",
+        "title": "Russian airstrikes kill 3, injure 20 in Zaporizhzhia",
+        "counts": [
+          3
+        ]
+      },
+      "b": {
+        "tracker": "ukraine",
+        "event": "russian-strikes-zaporizhzhia-kill-one-injure-three-dec-19-2026",
+        "title": "Early Russian strikes on Zaporizhzhia kill one and injure at least three",
+        "counts": [
+          1
+        ]
+      }
+    },
+    {
+      "happening": "hp_20261219_b06a19",
+      "date": "2026-12-19",
+      "measure": "injured",
+      "a": {
+        "tracker": "ukraine-war",
+        "event": "russian-airstrikes-zaporizhzhia-three-killed-dec-19-2026",
+        "title": "Russian airstrikes kill 3, injure 20 in Zaporizhzhia",
+        "counts": [
+          20
+        ]
+      },
+      "b": {
+        "tracker": "ukraine",
+        "event": "russian-strikes-zaporizhzhia-kill-one-injure-three-dec-19-2026",
+        "title": "Early Russian strikes on Zaporizhzhia kill one and injure at least three",
+        "counts": [
+          3
+        ]
+      }
+    }
+  ],
+  "twinCount": 3
 }
