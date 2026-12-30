@@ -7576,5 +7576,20 @@
       "es": "Retiramos los dos videos del sitio y de Bluesky, y cambiamos la forma de elegir el lugar de cada noticia."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/860"
+  },
+  {
+    "id": "2026-12-30-twin-counts",
+    "date": "2026-12-30",
+    "trackers": ["israel-palestine", "lebanon", "ukraine", "gaza-war", "october-7-attack"],
+    "sections": ["timeline"],
+    "wrong": {
+      "en": "Two topics gave a different number of victims for one incident, because only one of them was updated when the count changed. The clashes after the Tel Aviv rally of 26 December had 13 injured officers on one page and 31 on another. The same happened with the gunfire in Beirut on 20 December, the strikes on Pavlohrad and Oleksandrivka, a strike near a school in Gaza City and a building collapse there, and with the Nova festival and Kibbutz Be'eri on 7 October 2023.",
+      "es": "Dos temas daban un número distinto de víctimas para el mismo hecho, porque solo uno se actualizó cuando cambió la cuenta. Los choques tras el mitin de Tel Aviv del 26 de diciembre tenían 13 policías heridos en una página y 31 en otra. Pasaba lo mismo con el tiroteo de Beirut del 20 de diciembre, los ataques contra Pavlohrad y Oleksandrivka, un ataque cerca de una escuela y el derrumbe de un edificio en la ciudad de Gaza, y con el festival Nova y el kibutz Beeri el 7 de octubre de 2023."
+    },
+    "fixed": {
+      "en": "Both pages now carry the latest confirmed count, with its source: 31 officers in Tel Aviv, one killed in Beirut, five in Pavlohrad and five in Oleksandrivka, two near the school, at least 21 in the building, 378 at Nova and 101 civilians in Be'eri. We also corrected what we said about the tank fire in Be'eri. Each topic is now told when another counts the same victims differently.",
+      "es": "Las dos páginas llevan ahora la última cuenta confirmada, con su fuente: 31 policías en Tel Aviv, un muerto en Beirut, cinco en Pavlohrad y cinco en Oleksandrivka, dos cerca de la escuela, al menos 21 en el edificio, 378 en Nova y 101 civiles en Beeri. También corregimos lo que decíamos sobre los disparos de tanque en Beeri. Cada tema recibe ahora un aviso cuando otro cuenta distinto a las mismas víctimas."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/870"
   }
 ]
