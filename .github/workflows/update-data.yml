@@ -1912,6 +1912,14 @@ jobs:
             exit 0
           fi
           git add -A ontology/event-entities ontology/happenings
+          # The share of facts told twice, again now that they are linked: the
+          # lint above counts before the graph joins two topics that told one
+          # fact this same night, and read 10.9 % on 2026-12-30 where 3.1 % was
+          # left (2 of 64). This is the number the metrics keep.
+          if npx tsx scripts/lint-new-events.ts --ingest-out /tmp/ingest-linked.json > /tmp/lint-linked.txt 2>&1 || [ -s /tmp/ingest-linked.json ]; then
+            mv /tmp/ingest-linked.json /tmp/ingest-duplicates.json
+            { echo ""; echo "**After linking:** $(grep 'ontology (ON-07)' /tmp/lint-linked.txt || true)"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Commit and push data
         id: push_data
