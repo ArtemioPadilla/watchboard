@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-30T07:42:37Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mrna-revolution"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOb3doaXpmRndTejVwdTl2UVZPRWdlSjNIX016eHNXcUJtR2RBRjlDX29EQWxtb1F1V2pWb1d2Z2hiRV9QR0VMYU5uRE84N0ZvUzFfQTBBSGdBbFFXRmR0QzE1R3YzdWE5ZmdsdUR1alpWNTZLaEhVUktYQjZqd0NTdXlKZFhZQQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
