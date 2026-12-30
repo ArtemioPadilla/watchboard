@@ -4,13 +4,20 @@
     "year": "Dec 29, 2026",
     "title": "Explosions heard near Ethiopian military camp close to Sudan border, residents say",
     "type": "military",
-    "detail": "Two local residents told Reuters they heard the blasts on Tuesday near a camp in western Ethiopia. It is about 35 km (22 miles) from the Sudanese border crossing where the rival armies in Sudan's civil war clashed last week.",
+    "detail": "Explosions shook the western town of Genda Wuha, near a military camp, at about 10 a.m. on Tuesday, two local residents told Reuters. Neither knew whether the camp was hit. The town is about 35 km (22 miles) from the Sudanese border crossing where the rival armies in Sudan's civil war clashed on Dec 25. Ethiopian government and military spokespeople did not immediately respond to requests for comment.",
     "sources": [
       {
         "name": "Reuters",
         "tier": 2,
         "url": "https://www.reuters.com/world/africa/explosions-heard-near-ethiopian-military-camp-close-sudanese-border-witnesses-2026-12-29/",
         "pole": "western"
+      },
+      {
+        "name": "Arab News (Reuters)",
+        "tier": 2,
+        "url": "https://www.arabnews.com/world/explosions-heard-near-ethiopian-military-camp-close-to-sudanese-border-witnesses-say-3018164",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-29T13:42:09Z"
       }
     ],
     "media": [
@@ -27,7 +34,62 @@
       }
     ],
     "confidence": "medium",
-    "confidenceReason": "One Reuters report resting on two unnamed local residents, taken from the article summary on Reuters' own post; no official confirmation or stated cause.",
+    "confidenceReason": "A Reuters report resting on two unnamed local residents; no official confirmation or stated cause.",
     "whyItMatters": "The blasts come near a border already in crisis: Sudan declared Ethiopia an aggressor state on Dec 27 over cross-border attacks."
+  },
+  {
+    "id": "ethiopia-fm-accuses-sudan-army-interstate-war-dec-29",
+    "year": "Dec 29, 2026",
+    "title": "Ethiopia's foreign minister accuses Sudan's army of pushing toward war between the two states",
+    "type": "diplomacy.statement",
+    "detail": "Gedion Timothewos wrote in an Al Jazeera opinion article on Tuesday that the Sudanese Armed Forces are trying to turn Sudan's internal conflict into one with Ethiopia. He accused the army of shelling Ethiopian border towns, killing civilians, and of drone attacks on mining sites and camps. He also accused it of backing the Tigray People's Liberation Front and urged international pressure on it to choose dialogue. The Associated Press said it could not independently verify either country's claims.",
+    "sources": [
+      {
+        "name": "Al Jazeera (opinion by Gedion Timothewos)",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/opinions/2026/12/29/sudans-army-should-choose-dialogue-over-confrontation-with-ethiopia",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-29T14:24:30Z"
+      },
+      {
+        "name": "Action News Jax (AP)",
+        "tier": 3,
+        "url": "https://actionnewsjax.com/news/world/ethiopia-accuses/CMZ5Y7ZLHYZDVBA2BABC6AYO4I",
+        "pole": "western",
+        "publishedAt": "2026-12-30T10:20:20Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The article is the minister's own; its accusations against Sudan's army have no independent confirmation.",
+    "whyItMatters": "It is Ethiopia's counter-accusation after Sudan declared it an aggressor state on Dec 27.",
+    "media": []
+  },
+  {
+    "id": "arab-league-condemns-ethiopian-attacks-sudan-dec-29",
+    "year": "Dec 29, 2026",
+    "title": "Arab League condemns Ethiopia over alleged attacks on Sudan",
+    "type": "diplomacy.statement",
+    "detail": "The Arab League Council adopted Resolution 9356 on Tuesday at an emergency virtual meeting requested by Sudan. It condemns the alleged attacks, backs Sudan's sovereignty and right to self-defense, and calls on Ethiopia to honor its pledge not to interfere in Sudan. It also stresses the need to remove militia elements from the border. Egypt's foreign minister, Badr Abdelatty, accused Ethiopia of letting Rapid Support Forces fighters cross the border. He said Egypt was working with Saudi Arabia and the US to contain the escalation.",
+    "sources": [
+      {
+        "name": "Radio Tamazuj",
+        "tier": 2,
+        "url": "https://www.radiotamazuj.org/en/news/article/ethiopia-rejects-arab-league-resolution-over-sudan-attacks",
+        "pole": "international",
+        "publishedAt": "2026-12-30T09:27:53Z"
+      },
+      {
+        "name": "Arab News (AP)",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/ethiopia-rejects-arab-league-resolution-as-sudan-border-tensions-mount-3018263",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T10:32:46Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "whyItMatters": "It puts a regional bloc behind Sudan, including its right to self-defense, two days after Sudan declared Ethiopia an aggressor state.",
+    "media": []
   }
 ]

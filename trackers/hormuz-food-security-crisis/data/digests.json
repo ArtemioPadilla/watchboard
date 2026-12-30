@@ -20,6 +20,45 @@
     }
   },
   {
+    "date": "2026-12-30",
+    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Dec 30, 2026",
+    "summary": "Iran's navy said four tankers hit mines and caught fire east of the Strait of Hormuz, a claim not independently verified, and an army spokesperson said naval control would extend into the Gulf of Oman. A projectile also hit a tanker at Saudi Arabia's Jazan refinery, and a drone attack on Dec 28 killed an Indian seafarer. Brent settled at $89.37 on Dec 29 (Reuters).",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "econ",
+      "claims",
+      "map-points",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T14:17:30Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Breaking: Iran claimed tankers hit mines and caught fire near the Strait of Hormuz and warned shipping firms, as reported on 30 December 2026.",
+    "summary": "Iran claimed tankers hit mines and caught fire near the Strait of Hormuz and warned shipping firms, as reported on 30 December 2026.",
+    "summaryEs": "Irán afirmó que buques tanque chocaron con minas y se incendiaron cerca del estrecho de Ormuz y lanzó una advertencia a las navieras, según se informó el 30 de diciembre de 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "iran-says-tankers-hit-mines-warns-shipping-firms-dec-30"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T10:56:49.011Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
     "date": "2026-12-29",
     "title": "Breaking: The US military said it destroyed an Iranian sea drone suspected of attempting to lay mines in the Strait of Hormuz (reported on 28 December).",
     "summary": "The US military said it destroyed an Iranian sea drone suspected of attempting to lay mines in the Strait of Hormuz (reported on 28 December).",
@@ -56,6 +95,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-29T14:41:16.568Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Hormuz Food & Energy Security Crisis Tracker Update — Sun Dec 27, 2026",
+    "summary": "An unknown projectile struck the tanker at 19:02 UTC on Sunday, about 18 nautical miles northeast of Khasab, as it entered the Strait of Hormuz.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.317Z",
       "pipeline": "ensure-digests"
     }
   },

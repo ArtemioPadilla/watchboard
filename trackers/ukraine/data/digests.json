@@ -1,6 +1,27 @@
 [
   {
     "date": "2026-12-30",
+    "title": "Ukraine Update — Dec 30, 2026",
+    "summary": "Russia fired about 55 missiles and 350 drones overnight into Dec 30, cutting power to more than 420,000 households, President Volodymyr Zelensky said. Ukraine and Russia then swapped 350 prisoners each ahead of a 48-hour New Year truce. In Russia, the Kursk governor said a Ukrainian strike on Lgov killed 10 people.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "map-lines",
+      "strike-targets",
+      "retaliation",
+      "upcoming",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T14:22:41Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-30",
     "title": "Breaking: Russia attacked Kyiv with ballistic missiles and drones overnight on Dec. 30, killing one person and injuring four, hours before a New Year's ceasefire was due to begin.",
     "summary": "Russia attacked Kyiv with ballistic missiles and drones overnight on Dec. 30, killing one person and injuring four, hours before a New Year's ceasefire was due to begin.",
     "summaryEs": "Rusia atacó Kiev y sus alrededores con misiles balísticos y drones en la madrugada del 30 de diciembre, con saldo de un muerto y cuatro heridos, horas antes del inicio previsto de la tregua de Año Nuevo.",
@@ -17,6 +38,20 @@
       "model": "claude",
       "generatedAt": "2026-12-30T04:26:30.732Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "title": "Ukraine History Tracker Update — Tue Dec 29, 2026",
+    "summary": "Rescuers recovered the body of a 63-year-old woman from a residential building on Tuesday.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.384Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -758,48 +793,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-11-12T21:43:15.960Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-11-09",
-    "title": "Ukraine Update — Nov 9, 2026",
-    "summary": "Added event files for the overnight attacks of Nov 5-6 (227 drones, 196 downed), Nov 6-7 (four missiles and 149 drones, with the Northern Bridge in Kyiv damaged) and Nov 7-8 (164 drones and three missiles, 137 drones downed). Figures are preliminary Air Force relays via Ukrainska Pravda and Ukrinform. Other sections were not changed.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-09T23:31:27.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-08",
-    "title": "Ukraine Update — Nov 8, 2026",
-    "summary": "Added the Nov 3-4 attack of 310 drones (272 downed or jammed, 19 locations hit; three DTEK thermal plants stopped generating), following the Nov 2-3 energy strike. Overnight Nov 7-8 the Air Force reported 164 drones and three guided missiles, with 137 drones downed or jammed; figures are preliminary and single-outlet, so no event was filed yet.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-08T18:53:09.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-07",
-    "title": "Ukraine History Tracker Update — Sat Nov 7, 2026",
-    "summary": "Overnight Nov 6-7 air defence downed or suppressed four missiles and 149 drones; the Kyiv region was the main target.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-11-09T23:53:09.664Z",
       "pipeline": "ensure-digests"
     }
   }

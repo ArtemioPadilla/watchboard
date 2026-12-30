@@ -1,10 +1,10 @@
 [
   {
     "id": "russia-missiles-drones-kyiv-hours-before-new-year-truce-dec-30-2026",
-    "title": "Russian strikes kill one near Kyiv hours before the New Year truce",
+    "title": "Russia fires about 55 missiles and 350 drones before the New Year truce, Zelensky says",
     "year": "Dec 30, 2026",
     "type": "conflict.assault",
-    "detail": "Russia attacked Kyiv and other cities with ballistic missiles and drones overnight. One person was killed and another injured in Brovary, just east of the capital. Three people were injured in Kyiv, the city military administration said. Mayor Vitali Klitschko said a missile struck a social services building in Dniprovskyi district. In Kryvyi Rih, strikes on the energy system blacked out the city and trapped 223 miners underground, and rescue work was under way, a local official said. The Odesa region also had widespread power outages. A US-brokered 48-hour truce is due at 11:01 pm Kyiv time on Dec 30. President Volodymyr Zelensky had warned of a massive strike before it.",
+    "detail": "Overnight strikes into Wednesday targeted energy, heating and water infrastructure, and more than 420,000 households lost power. One person was killed in the Kyiv region when a warehouse caught fire. In Kyiv, at least four were injured, including a 14-year-old girl. Zelensky said Russia also used North Korean ballistic missiles. Ukraine had shot down 42 of 44 cruise missiles by midday. The Energy Ministry said nuclear plants had to cut output, and Moldova reported disconnected power lines. In Kryvyi Rih, 223 miners trapped by the blackout were brought to the surface. Russia's Defense Ministry said it hit military and energy targets. A US-brokered truce is due at 11:01 pm Kyiv time on Dec 30.",
     "sources": [
       {
         "name": "Kyiv Independent",
@@ -19,6 +19,34 @@
         "url": "https://www.thehindu.com/news/international/russia-fires-missiles-on-kyiv-hours-before-new-year-truce/article71871111.ece",
         "pole": "international",
         "publishedAt": "2026-12-30T00:50:26Z"
+      },
+      {
+        "name": "UPI",
+        "tier": 2,
+        "url": "https://www.upi.com/Top_News/World-News/2026/12/30/Ukraine-deadly-Russia-strikes-knock-out-power/8651798622485",
+        "pole": "western",
+        "publishedAt": "2026-12-30T11:46:31Z"
+      },
+      {
+        "name": "CBS News",
+        "tier": 2,
+        "url": "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T12:49:00Z"
+      },
+      {
+        "name": "Arab News (Reuters)",
+        "tier": 2,
+        "url": "https://arabnews.com/world/russia-used-north-korean-ballistic-missiles-to-attack-ukraine-zelensky-says-3018291",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T13:56:24Z"
+      },
+      {
+        "name": "UNN",
+        "tier": 3,
+        "url": "https://unn.ua/en/news/nuclear-power-plants-reduced-their-output-due-to-russias-massive-attack-moldova-reports-disconnections-of-interstate-power-lines",
+        "pole": "western",
+        "publishedAt": "2026-12-30T09:50:09Z"
       }
     ],
     "media": [
@@ -36,12 +64,102 @@
     ],
     "weaponTypes": [
       "ballistic",
+      "cruise",
       "drone"
     ],
     "eventConfidence": "official_claim",
     "confidence": "high",
-    "confidenceReason": "Kyiv Independent and The Hindu (AFP), both tier 2, report the strikes, and their journalists heard the blasts in Kyiv. Casualty, damage and miner figures come from local officials; the Kyiv Independent story was still developing.",
-    "whyItMatters": "The strikes came hours before a 48-hour truce, while there has been no progress toward a long-term ceasefire or a deal to end the war.",
-    "lastUpdated": "2026-12-30T04:24:59Z"
+    "confidenceReason": "Kyiv Independent, The Hindu (AFP), UPI, CBS News and Reuters via Arab News, all tier 2, report the strikes. Missile, drone, casualty and outage figures come from Zelensky and local officials. The North Korean missiles are Zelensky's claim.",
+    "lastUpdated": "2026-12-30T14:22:41Z"
+  },
+  {
+    "id": "russia-ukraine-swap-350-prisoners-each-dec-30-2026",
+    "title": "Ukraine and Russia swap 350 prisoners each before the New Year truce",
+    "year": "Dec 30, 2026",
+    "type": "conflict.ceasefire",
+    "detail": "President Volodymyr Zelensky said 350 Ukrainian defenders returned on Wednesday and thanked the US for mediating. Russia's Defense Ministry said each side handed over 350 in an operation in Belarus that the US and the United Arab Emirates helped broker. It is the first part of a 700-for-700 exchange agreed under arrangements reached in Abu Dhabi. US President Donald Trump said, after speaking with Putin, that the rest would be swapped on Thursday, Dec 31.",
+    "sources": [
+      {
+        "name": "CBS News",
+        "tier": 2,
+        "url": "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T12:49:00Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/29/russian-attacks-kill-three-in-ukraines-zaporizhzhia-before-prisoner-swap",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-29T13:11:16Z"
+      },
+      {
+        "name": "UPI",
+        "tier": 2,
+        "url": "https://www.upi.com/Top_News/World-News/2026/12/30/Ukraine-deadly-Russia-strikes-knock-out-power/8651798622485",
+        "pole": "western",
+        "publishedAt": "2026-12-30T11:46:31Z"
+      },
+      {
+        "name": "CP24 (AP)",
+        "tier": 3,
+        "url": "https://www.cp24.com/news/world/2026/12/30/russia-knocks-out-power-and-water-supply-in-parts-of-ukraine-ahead-of-pow-swap-and-brief-truce/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T14:35:33Z"
+      },
+      {
+        "name": "UNN",
+        "tier": 3,
+        "url": "https://unn.ua/en/news/ukraine-has-brought-back-another-350-defenders-from-russian-captivity-zelenskyy",
+        "pole": "western",
+        "publishedAt": "2026-12-30T14:19:41Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://unn.ua/en/news/ukraine-has-brought-back-another-350-defenders-from-russian-captivity-zelenskyy",
+        "thumbnail": "https://img.unn.ua/img/2026/12/30/1798640381-1486-large.webp",
+        "caption": "Image published with the report",
+        "source": "UNN",
+        "width": 1280,
+        "height": 720,
+        "format": "webp",
+        "bytes": 75834
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidence": "high",
+    "confidenceReason": "Zelensky's figure as reported by UNN and Russia's Defense Ministry figure as reported by CBS News and AP agree on 350 each.",
+    "whyItMatters": "It follows the mid-December exchange of 1,002 prisoners from each side, the largest of the war.",
+    "lastUpdated": "2026-12-30T14:22:41Z"
+  },
+  {
+    "id": "ukrainian-strike-lgov-kursk-kills-10-dec-30-2026",
+    "title": "Ukrainian strike on Lgov in Russia's Kursk region kills 10, governor says",
+    "year": "Dec 30, 2026",
+    "type": "conflict.assault",
+    "detail": "Kursk Governor Alexander Khinshtein said a Ukrainian air attack on the town killed 10 people and wounded 27. Eight of the dead were at a grocery store and two were police officers at a police station. The attack was reported on Dec 30.",
+    "sources": [
+      {
+        "name": "CBS News",
+        "tier": 2,
+        "url": "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T12:49:00Z"
+      },
+      {
+        "name": "CP24 (AP)",
+        "tier": 3,
+        "url": "https://www.cp24.com/news/world/2026/12/30/russia-knocks-out-power-and-water-supply-in-parts-of-ukraine-ahead-of-pow-swap-and-brief-truce/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T14:35:33Z"
+      }
+    ],
+    "media": [],
+    "eventConfidence": "official_claim",
+    "confidence": "medium",
+    "confidenceReason": "CBS News and AP report the Kursk governor's figures. No Ukrainian comment or independent confirmation was read, and the pages do not give the day of the attack.",
+    "lastUpdated": "2026-12-30T14:22:41Z"
   }
 ]

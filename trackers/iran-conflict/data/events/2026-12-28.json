@@ -4,7 +4,7 @@
     "year": "Dec 28, 2026",
     "title": "Iran rules out US talks unless sanctions are lifted and the naval blockade ends",
     "type": "diplomacy.statement",
-    "detail": "Foreign Ministry spokesperson Esmaeil Baghaei set out the two conditions on Monday. His remarks came after Washington offered direct talks that excluded both sanctions and the US naval blockade, Reuters reports.",
+    "detail": "Foreign Ministry spokesperson Esmaeil Baghaei set out the two conditions on Monday. His remarks came after Washington offered direct talks that excluded both sanctions and the US naval blockade, Reuters reports. Iran also wants military operations halted on all fronts, according to Gulf News.",
     "whyItMatters": "Iran's foreign minister had already said he saw no serious move from Washington to end the war, and Tehran is now naming what must change before it negotiates.",
     "sources": [
       {
@@ -12,6 +12,13 @@
         "tier": 2,
         "url": "https://www.reuters.com/world/middle-east/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended-2026-12-28/",
         "pole": "western"
+      },
+      {
+        "name": "Gulf News",
+        "tier": 2,
+        "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T06:40:44Z"
       }
     ],
     "media": [
@@ -103,6 +110,13 @@
         "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz",
         "pole": "middle_eastern",
         "publishedAt": "2026-12-29T06:37:58Z"
+      },
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/qatari-gas-transport-company-confirms-tanker-hit-in-strait-of-hormuz-monday-3018115",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-29T05:42:53Z"
       }
     ],
     "media": [
@@ -122,16 +136,14 @@
       "unknown"
     ],
     "confidence": "medium",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only source read is Al Jazeera, a Qatari state-funded outlet, on a Qatari company's ship; an independent second outlet is missing. No source read says whether this is one of the two tankers UKMTO reported hit near Oman on Dec 28, and no attacker is named."
+    "eventConfidence": "official_claim"
   },
   {
     "id": "us-military-destroys-iranian-sea-drone-suspected-mine-laying-hormuz-2026-12-28",
     "year": "Dec 28, 2026",
     "title": "US says it destroyed an Iranian sea drone suspected of trying to mine Hormuz",
     "type": "conflict.assault",
-    "detail": "The US military gave its account of the action in a statement reported on Dec 28, 2026. It suspected the unmanned craft of attempting to lay mines in the Strait of Hormuz.",
+    "detail": "US Central Command (CENTCOM) said a US military aircraft struck the unmanned vessel with precision munitions on Monday. The Islamic Revolutionary Guard Corps had launched it from Iran's central coastal area, according to CENTCOM, which suspected it was attempting to lay mines in the Strait of Hormuz.",
     "whyItMatters": "Mines are a disputed threat in the strait: on Dec 25 the US denied Iran's claim that mines had hit 14 tankers near Hormuz.",
     "sources": [
       {
@@ -158,9 +170,50 @@
       "unknown"
     ],
     "confidence": "medium",
-    "eventConfidence": "unverified",
+    "eventConfidence": "official_claim",
     "status": "unverified",
-    "confidenceReason": "Only the headlines of the Times of Israel and Fox News reports were read, in a Google News listing; their pages were not opened. The one post read in full is on Telegram (tier 4). The CENTCOM press release page could not be opened (HTTP 403). No source read gives the time or place of the action beyond the strait.",
+    "confidenceReason": "The Times of Israel page quoting CENTCOM's post on X was read. The account is the US military's own; no Iranian response or independent confirmation was found, and no time of day is given.",
     "media": []
+  },
+  {
+    "id": "drone-attack-ocean-freedom-hormuz-kills-indian-seafarer-2026-12-28",
+    "year": "Dec 28, 2026",
+    "title": "Drone attack on a cargo ship in the Strait of Hormuz kills an Indian seafarer",
+    "type": "conflict.assault",
+    "detail": "Tudar Bellarmine Fernando died after the drone hit the MV Ocean Freedom, an Antigua and Barbuda-flagged ship carrying 17 Indian sailors. The vessel was diverted to Khor Fakkan in the United Arab Emirates. India's Ministry of External Affairs said the other 16 Indian seafarers are safe and called the continued attacks on commercial vessels and seafarers \"a matter of grave concern.\"",
+    "whyItMatters": "It came four days after a tanker attack off Oman that left two Indian sailors missing and three injured.",
+    "sources": [
+      {
+        "name": "Gulf News",
+        "tier": 2,
+        "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T06:40:44Z"
+      },
+      {
+        "name": "Onmanorama",
+        "tier": 3,
+        "url": "https://www.onmanorama.com/news/india/2026/12/29/indian-seafarer-killed-drone-attack-strait-of-hormuz.html",
+        "pole": "eastern",
+        "publishedAt": "2026-12-29T09:29:31Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.onmanorama.com/news/india/2026/12/29/indian-seafarer-killed-drone-attack-strait-of-hormuz.html",
+        "thumbnail": "https://img.onmanorama.com/content/dam/mm/en/archive/news/india/images/2026/12/29/hormuz-ship.jpg?w=1120&h=583",
+        "caption": "Indian seafarer killed in a drone attack in the Strait of Hormuz",
+        "source": "Onmanorama",
+        "format": "avif",
+        "bytes": 49844
+      }
+    ],
+    "weaponTypes": [
+      "drone"
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Gulf News and Onmanorama report the death as confirmed by the Indian government. Neither names an attacker."
   }
 ]

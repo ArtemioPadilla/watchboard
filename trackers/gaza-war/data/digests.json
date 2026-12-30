@@ -1,6 +1,23 @@
 [
   {
     "date": "2026-12-30",
+    "title": "Gaza War Update — Dec 30, 2026",
+    "summary": "Heavy rain flooded Gaza's displacement sites for a second day, affecting more than 3,100 people, UN humanitarian partners said. Israel's military said strikes on Dec 23 killed three Hamas members, and that troops killed a Palestinian who crossed the Yellow Line on Dec 29. Al Arabiya reported that Hamas will meet its Gaza plan commitments if Israel stops killing its members and allows more aid.",
+    "sectionsUpdated": [
+      "events",
+      "coverage",
+      "kpis",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T14:17:21Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-30",
     "title": "Breaking: The UN warned that heavy rain was worsening the Gaza crisis as tents flooded for a second day, with flooding at 16 displacement sites affecting more than 3,100 people, as reported on 30 December 2026.",
     "summary": "The UN warned that heavy rain was worsening the Gaza crisis as tents flooded for a second day, with flooding at 16 displacement sites affecting more than 3,100 people, as reported on 30 December 2026.",
     "summaryEs": "La ONU advirtió que las fuertes lluvias agravan la crisis en Gaza al inundarse tiendas por segundo día, con inundaciones en 16 sitios de desplazados que afectan a más de 3,100 personas.",
@@ -68,6 +85,20 @@
       "gaza-hospital-generators-fail-al-aqsa-nasser-dec-28",
       "israeli-strikes-kill-eight-gaza-civil-defense-dec-26"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Gaza War Tracker Update — Sun Dec 27, 2026",
+    "summary": "Israeli army fire killed an 11-year-old girl east of Deir al-Balah on Sunday, Dec 27, Gaza's civil defense agency told AFP.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.308Z",
+      "pipeline": "ensure-digests"
+    }
   },
   {
     "date": "2026-12-26",
@@ -796,52 +827,6 @@
       "method": "llm",
       "model": "claude",
       "generatedAt": "2026-11-11T23:54:05.574Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-11-11",
-    "title": "Gaza War Update — Nov 11, 2026",
-    "summary": "Israeli strikes continued under the October 2025 ceasefire; an airstrike in Gaza City's Sabra neighbourhood killed Gaza Sports Club captain Mahmoud Abdel-Malek. Al Jazeera cites a cumulative toll of 74,645 killed. Gap days Nov 4 and Nov 6 remain unconfirmed by two independent sources.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-11T21:11:35.753Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-10",
-    "title": "Gaza War Update — Nov 10, 2026",
-    "summary": "Gaza's Health Ministry reports 1,613 killed and 5,833 wounded since the October 2025 ceasefire, 20 of them in the past week; the cumulative toll is 74,643. Four people were killed in three strikes in Gaza City and one was shot dead near the Yellow Line in Khan Younis. Gap days Nov 4 and Nov 6 remain unconfirmed by two independent sources.",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-10T20:45:43.038Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-11-09",
-    "title": "Breaking: More than 100,000 people sign petition calling for inquiry into UK role in Gaza ",
-    "summary": "More than 100,000 people sign petition calling for inquiry into UK role in Gaza genocide",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-11-09T14:45:20.496Z",
       "pipeline": "hourly-scan"
     }
   }

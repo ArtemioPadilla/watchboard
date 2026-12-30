@@ -228,6 +228,13 @@
         "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders",
         "pole": "middle_eastern",
         "publishedAt": "2026-12-30T05:30:00Z"
+      },
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
+        "pole": "western",
+        "publishedAt": "2026-12-30T03:07:34Z"
       }
     ],
     "media": [
@@ -253,7 +260,7 @@
     "year": "Dec 29, 2026",
     "title": "Rubio says the US ultimately wants democracy for the Cuban people",
     "type": "statement",
-    "detail": "Secretary of State Marco Rubio called the lack of democracy on the island unacceptable at Tuesday's meeting of the Shield of the Americas alliance at Mar-a-Lago, El País reports. He suggested that an endgame in Cuba would go beyond eliminating weapons that allegedly threaten the US, according to CNN.",
+    "detail": "Secretary of State Marco Rubio called the lack of democracy on the island unacceptable at Tuesday's meeting of the Shield of the Americas alliance at Mar-a-Lago, El País reports. He said the goal is a Cuba where people can \"choose who their leaders are\", CBS News reports. \"We don't want dominion. We don't want domination. We're not even looking to interfere,\" he said. He suggested that an endgame in Cuba would go beyond eliminating weapons that allegedly threaten the US, according to CNN.",
     "whyItMatters": "The remarks suggest US aims in Cuba reach beyond the weapons that Washington says it struck to eliminate.",
     "sources": [
       {
@@ -269,6 +276,13 @@
         "url": "https://elpais.com/us/2026-12-30/trump-se-envuelve-en-el-abrazo-de-la-ultraderecha-latinoamericana-tras-su-ataque-contra-cuba.html",
         "pole": "western",
         "publishedAt": "2026-12-30T02:10:02Z"
+      },
+      {
+        "name": "CBS News",
+        "tier": 2,
+        "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/",
+        "pole": "western",
+        "publishedAt": "2026-12-29T14:15:00Z"
       }
     ],
     "media": [
@@ -286,8 +300,8 @@
     ],
     "eventConfidence": "unverified",
     "confidence": "high",
-    "confidenceReason": "The endgame and democracy remarks are from CNN's own post. El País could not be opened (HTTP 403); only its headline and feed summary were read.",
-    "lastUpdated": "2026-12-30T04:24:53Z",
+    "confidenceReason": "Rubio's democracy remarks are on the CBS News live page and the endgame reading is from CNN's own post. The word unacceptable rests on El País, which could not be opened.",
+    "lastUpdated": "2026-12-30T14:28:09Z",
     "status": "unverified"
   },
   {
@@ -367,5 +381,47 @@
     "confidence": "high",
     "confidenceReason": "Trump's words are from Reuters' own post and link description; the day and the leaders' response are from Bloomberg's post.",
     "lastUpdated": "2026-12-30T07:40:38Z"
+  },
+  {
+    "id": "shield-of-americas-recognizes-us-security-concerns-on-cuba-dec-29",
+    "year": "Dec 29, 2026",
+    "title": "US-led Shield of the Americas says it recognizes US security concerns",
+    "type": "diplomacy.statement",
+    "detail": "The coalition of 14 countries, launched in March 2026, signed a joint declaration saying its members \"recognize the security concerns expressed by the United States\", CNBC reports. The group met at Mar-a-Lago a day after the US strikes on Cuba. Argentine President Javier Milei and Salvadoran President Nayib Bukele attended and voiced support for the strikes.",
+    "whyItMatters": "Washington now has a joint declaration from a regional coalition, after Brazil, Mexico and Canada jointly called for no further military action against Cuba.",
+    "sources": [
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
+        "pole": "western",
+        "publishedAt": "2026-12-30T03:07:34Z"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidence": "high",
+    "confidenceReason": "The declaration and the attendance are reported by one tier 2 outlet, CNBC.",
+    "lastUpdated": "2026-12-30T14:28:09Z"
+  },
+  {
+    "id": "us-largely-lifts-cuba-airspace-restrictions-dec-29",
+    "year": "Dec 29, 2026",
+    "title": "US largely lifts its restrictions on airlines in Cuban airspace",
+    "type": "economy.trade",
+    "detail": "The Federal Aviation Administration (FAA) eased the limits it placed on US airlines around the strikes, France 24 reports. Panama's Copa Airlines said it would resume flights between Panama and Cuba on Wednesday, Dec 30, flying only during daylight hours.",
+    "whyItMatters": "Air links that airlines cut after the Dec 28 strikes are starting to come back.",
+    "sources": [
+      {
+        "name": "France 24",
+        "tier": 2,
+        "url": "https://www.france24.com/en/americas/20261230-live-trump-says-washington-is-having-extremely-good-talks-with-cuba",
+        "pole": "western",
+        "publishedAt": "2026-12-30T03:20:20Z"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidence": "medium",
+    "confidenceReason": "One tier 2 live page reports the change without giving the hour; the day is taken from the sequence of its entries.",
+    "lastUpdated": "2026-12-30T14:28:09Z"
   }
 ]

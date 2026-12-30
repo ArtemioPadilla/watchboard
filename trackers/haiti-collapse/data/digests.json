@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-30",
+    "title": "Haiti Crisis Update — Dec 30, 2026",
+    "summary": "Haiti's electoral council kept 19 presidential candidates on its preliminary list on Dec 27 and left out former President Michel Martelly, who says he will challenge the decision. The final list is due on Jan 18, 2027, and the first round on July 18. Ivory Coast has begun sending around 750 troops to the UN-backed force fighting the gangs.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "casualties",
+      "claims",
+      "political",
+      "upcoming",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T14:11:50Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-29",
     "title": "Breaking: Ivory Coast is sending 750 troops to Haiti for the anti-gang force, reported on 29 December.",
     "summary": "Ivory Coast is sending 750 troops to Haiti for the anti-gang force, reported on 29 December.",
@@ -17,6 +37,34 @@
       "model": "claude",
       "generatedAt": "2026-12-29T13:53:23.109Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Haiti Collapse Tracker Update — Mon Dec 28, 2026",
+    "summary": "Former President Michel Martelly said he contests the electoral council's decision and will use the legal remedies available with his lawyers.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.315Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Haiti Collapse Tracker Update — Sun Dec 27, 2026",
+    "summary": "The Provisional Electoral Council (CEP) published a preliminary list of 19 presidential candidates, out of 33 people who registered online.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.315Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -706,62 +754,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-27T19:31:14.683Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-24",
-    "title": "Haiti Collapse Tracker Update — Thu Sep 24, 2026",
-    "summary": "Prime Minister Alix Didier Fils-Aimé addressed a special UN meeting on the future of security in Haiti on September 24, 2026, saying \"There is a people.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-25T20:13:31.434Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-23",
-    "title": "Haiti Collapse Tracker Update — Wed Sep 23, 2026",
-    "summary": "Haiti Registers 581 Legislative Candidates as Voter Registration Lags Far Behind Target.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-27T19:31:14.683Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-20",
-    "title": "Haiti Collapse Tracker Update — Sun Sep 20, 2026",
-    "summary": "Informal Vendors March on PM's Residence Over Gang Violence, Economic Collapse.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-27T19:31:14.683Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "Haiti Collapse Tracker Update — Fri Sep 18, 2026",
-    "summary": "Rights Group Says 164 Killed in Two Kenscoff Gang Attacks, Blames Police Passivity.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.839Z",
       "pipeline": "ensure-digests"
     }
   }

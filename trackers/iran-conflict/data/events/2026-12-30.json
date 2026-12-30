@@ -20,6 +20,19 @@
         "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOQU5lZjNvbVhMYU9HOFF0Z3hUbjdiUGhoU18yUkVweGRPX2ZNbDVCTnhyNHI4anZ2WFdvQmt2RVpsdkVURkR2emtPRHU0cUx0ZnlfZVpoNEpjSGJ3UTAxWnQwcFAxMXZLX2l6c1dIcUVBUXB2UnVhdEYwQU9pZUhicTVxSEZqdmNZUjZmZWRyc09vSmJybHhhZUxBRzFaazJRLXlHRHQtZjZqMUcyUy1DaXIxcVZEUTVZdWNibGpFM3VvTkNTWl9pTV9KMUNrZ0hPbjMxdUhsM3ZxT3dwWnV6dWUyVQ?oc=5",
         "pole": "eastern",
         "publishedAt": "2026-12-30T07:44:00Z"
+      },
+      {
+        "name": "TASS",
+        "tier": 2,
+        "url": "https://tass.com/world/2243409",
+        "pole": "eastern",
+        "publishedAt": "2026-12-30T12:25:44Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages",
+        "pole": "middle_eastern"
       }
     ],
     "media": [
@@ -39,9 +52,9 @@
       "unknown"
     ],
     "confidence": "medium",
-    "eventConfidence": "unverified",
+    "eventConfidence": "official_claim",
     "status": "unverified",
-    "confidenceReason": "Only The Defense Post (tier 3) article was read, relaying Iranian military statements. The ANI News page could not be opened; only its headline was seen. An independently read tier 1-2 source or second outlet is missing, and no independent confirmation of any mine strike exists."
+    "confidenceReason": "The Defense Post, TASS and Al Jazeera all relay Iranian military statements. No independent confirmation of any mine strike was found, and the US rejects Iran's mine claims."
   },
   {
     "id": "iran-state-media-accuses-israel-killing-two-scientists-near-tehran-2026-12-30",
@@ -82,5 +95,66 @@
     "confidence": "medium",
     "eventConfidence": "official_claim",
     "confidenceReason": "The Hindu and Iran International both report Iranian state media's accusation. Israel's responsibility rests on that claim alone and Israel has not confirmed it."
+  },
+  {
+    "id": "iran-state-media-blames-israel-killing-scientists-near-tehran-2026-12-30",
+    "year": "Dec 30, 2026",
+    "title": "Iranian state media blames Israel for the bombing that killed two scientists near Tehran",
+    "type": "diplomacy.statement",
+    "detail": "The state broadcaster said on Wednesday that Ali-Asghar Abhari, a scientist affiliated with the Basij paramilitary force, was assassinated by Israel in Malard county. His funeral procession is due in Tabriz on Friday. Reza Shahrabi Farahani, also described as a scientist, died in the same Dec 20 car bombing, and his funeral was set for Thursday in Tehran. Israel has not confirmed carrying out the operation.",
+    "whyItMatters": "Iran first reported the Dec 20 blast without naming those responsible, and its state media now points to Israel, its enemy in the war that began on Feb 28.",
+    "sources": [
+      {
+        "name": "Free Malaysia Today (AFP)",
+        "tier": 2,
+        "url": "https://www.freemalaysiatoday.com/category/world/2026/12/30/israel-behind-assassination-of-scientist-near-tehran",
+        "pole": "international",
+        "publishedAt": "2026-12-30T12:58:22Z"
+      },
+      {
+        "name": "Iran International",
+        "tier": 2,
+        "url": "https://www.iranintl.com/en/202612300646",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T11:55:43Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.iranintl.com/en/202612300646",
+        "thumbnail": "https://i.iranintl.com/images/rdk9umy0/production/7b7422aed7269854d1b1b4ec40da76de48ebe50d-1274x718.png?rect=0,1,1274,717&w=576&h=324&q=90&fit=max&auto=format",
+        "caption": "Iran names a second scientist killed in the Dec 20 car bombing",
+        "source": "Iran International",
+        "width": 576,
+        "height": 324,
+        "format": "webp",
+        "bytes": 24964
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Two tier-2 reports of what Iranian state media says. Israel's responsibility is Iran's accusation and is not independently confirmed."
+  },
+  {
+    "id": "araghchi-phones-uae-foreign-minister-2026-12-30",
+    "year": "Dec 30, 2026",
+    "title": "Iran's foreign minister phones his UAE counterpart about regional developments",
+    "type": "diplomacy.talks",
+    "detail": "Abbas Araghchi called Sheikh Abdullah bin Zayed Al Nahyan, the UAE's deputy prime minister and foreign minister, according to a report on Dec 30, 2026. The two discussed regional developments and exchanged New Year greetings. Sheikh Abdullah reaffirmed UAE support for regional and international security and peace.",
+    "whyItMatters": "On Dec 21 Iran accused the UAE of interference after a former commander's claims about Emirati air strikes.",
+    "sources": [
+      {
+        "name": "Gulf News",
+        "tier": 2,
+        "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T06:40:44Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Gulf News account of the call; the exact day of the call is not given.",
+    "media": []
   }
 ]

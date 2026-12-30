@@ -1,15 +1,21 @@
 [
   {
     "id": "gdp-total",
-    "label": "GDP (Q2 2026: +4.3% YoY)",
-    "value": "$18.8T+",
+    "label": "GDP growth (Q3 2026, year on year)",
+    "value": "4.5%",
     "color": "blue",
-    "source": "National Bureau of Statistics China",
+    "source": "National Bureau of Statistics via Xinhua, Oct 19, 2026",
+    "sourceUrl": "https://english.www.gov.cn/archive/statistics/202610/19/content_WS6ad5a59bc6d00ca5f9a0dc86.html",
     "contested": true,
-    "delta": "+4.3%",
-    "deltaNote": "Q2 2026 growth decelerated sharply from Q1's 5.0% to 4.3% — the weakest quarterly reading since Q4 2022 and below the 4.5% consensus forecast. H1 2026 growth stands at 4.7%, still within Beijing's 4.5-5% annual target band. Property-sector weakness and slumping fixed-asset investment weighed on the reading despite a 17.6% H1 export surge.",
-    "trend": "down",
-    "lastUpdated": "2026-08-10"
+    "delta": "+0.2%",
+    "deltaDetail": {
+      "value": 0.2,
+      "direction": "up",
+      "period": "since Q2 2026"
+    },
+    "deltaNote": "Up from 4.3% in the second quarter. Growth for January to September was 4.6%.",
+    "trend": "up",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "military-budget",
@@ -52,28 +58,40 @@
   {
     "id": "nuclear-warheads",
     "label": "Nuclear Warheads (est.)",
-    "value": "~500",
+    "value": "600s",
     "color": "red",
-    "source": "SIPRI Yearbook 2024",
+    "source": "Pentagon annual report via The Defense Post, Dec 30, 2026",
+    "sourceUrl": "https://thedefensepost.com/2026/12/30/china-nuclear-warhead-stockpile/",
     "contested": true,
-    "contestNote": "Pentagon projects China reaching 1,500 warheads by 2035; fastest nuclear buildup globally",
+    "contestNote": "Pentagon estimate. The report says reaching 1,000 warheads by 2030 would likely require more than 100 new warheads a year.",
     "delta": "+100",
-    "deltaNote": "Approx. annual addition rate since 2023",
+    "deltaDetail": {
+      "value": 100,
+      "direction": "up",
+      "period": "since SIPRI 2024 estimate"
+    },
+    "deltaNote": "Compared with SIPRI's 2024 estimate of about 500. The Pentagon says the stockpile grew only slightly in 2025.",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "youth-unemployment",
     "label": "Youth Unemployment (16-24)",
-    "value": "17.6%",
+    "value": "16.7%",
     "color": "amber",
-    "source": "National Bureau of Statistics China",
+    "source": "National Bureau of Statistics via Trading Economics, Dec 18, 2026",
+    "sourceUrl": "https://tradingeconomics.com/china/youth-unemployment-rate/news/610925",
     "contested": true,
     "contestNote": "NBS suspended reporting at 21.3% peak (Jul 2023); resumed with revised methodology in Jan 2024",
-    "delta": "-3.7%",
-    "deltaNote": "Down from 21.3% peak in July 2023",
+    "delta": "-0.5%",
+    "deltaDetail": {
+      "value": -0.5,
+      "direction": "down",
+      "period": "since Oct 2026"
+    },
+    "deltaNote": "November 2026 rate, down from 17.2% in October.",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "forex-reserves",

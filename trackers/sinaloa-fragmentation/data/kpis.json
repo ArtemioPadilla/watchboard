@@ -2,31 +2,37 @@
   {
     "id": "total-homicides",
     "label": "Homicides Since Sep 9, 2024",
-    "value": "4,428",
+    "value": "4,461",
     "color": "red",
-    "source": "Noroeste, Dec 24, 2026 (count to Dec 23)",
+    "source": "Noroeste, Dec 29, 2026 (count to Dec 28)",
     "contested": true,
-    "contestNote": "Intentional homicides since Sep 9, 2024, as counted day by day by the newspaper Noroeste, which also counts 4,781 people abducted. Official SNSP data is lower than independent tallies.",
+    "contestNote": "Intentional homicides since Sep 9, 2024, as counted day by day by the newspaper Noroeste, which also counts 4,792 people deprived of liberty. Official SNSP data is lower than independent tallies.",
     "trend": "up",
-    "delta": "+256",
+    "delta": "+33",
     "deltaDetail": {
-      "value": 256,
+      "value": 33,
       "direction": "up",
-      "period": "since Nov 7"
+      "period": "since Dec 23"
     },
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.noroeste.com.mx/seguridad/informe-diario-abate-ejercito-a-7-civiles-en-concordia-2-homicidios-y-6-vehiculos-robados-el-miercoles-UX1272938"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.noroeste.com.mx/seguridad/informe-diario-matan-a-5-mujeres-en-un-solo-dia-en-mazatlan-12-homicidios-5-feminicidios-y-14-vehiculos-robados-el-lunes-OC1273339"
   },
   {
     "id": "families-displaced",
     "label": "Families Displaced",
-    "value": "3,613",
+    "value": "3,619",
     "color": "amber",
-    "source": "SEBIDES, via Tus Buenas Noticias (Dec 15, 2026)",
+    "source": "Sebides secretary, via Noroeste (Dec 29, 2026)",
     "contested": true,
-    "contestNote": "Families the state welfare secretariat (Sebides) says it attends. No start date is given, so the count may include families displaced before the war. An earlier Universidad Autónoma de Sinaloa estimate, covering all causes, put them above 9,000.",
-    "lastUpdated": "2026-12-29",
-    "sourceUrl": "https://www.tusbuenasnoticias.com/noticias/sinaloa/2026/12/15/68405-desplazamiento-forzado-en-sinaloa-apoyos-a-familias"
+    "contestNote": "Families on the state welfare secretariat's (Sebides) registry, which its head says runs from 2012 to date, so it includes displacement before the war. An earlier Universidad Autónoma de Sinaloa estimate, covering all causes, put them above 9,000.",
+    "trend": "up",
+    "delta": "+6",
+    "deltaDetail": {
+      "value": 6,
+      "direction": "up",
+      "period": "since Dec 15"
+    },
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "disappeared-persons",

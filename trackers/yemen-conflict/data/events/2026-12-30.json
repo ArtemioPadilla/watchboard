@@ -13,11 +13,18 @@
         "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
         "pole": "middle_eastern",
         "publishedAt": "2026-12-30T02:30:36Z"
+      },
+      {
+        "name": "Geo News",
+        "tier": 2,
+        "url": "https://www.geo.tv/latest/696998-seven-saudi-ports-under-houthi-threat-after-claimed-strikes-on-energy-facilities",
+        "pole": "eastern",
+        "publishedAt": "2026-12-29T23:58:13Z"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "The coalition's own account, reported by Al Jazeera and not independently verified. The article gives neither the day nor the location of the workshop strikes.",
+    "confidenceReason": "The coalition's own account, reported by Al Jazeera and Geo News and not independently verified. Neither article gives the day or the location of the workshop strikes.",
     "media": []
   },
   {
@@ -64,5 +71,39 @@
     "confidenceReason": "Only the headline of one unlisted outlet, reached through Google News, was available; the article could not be opened. It does not give the day of the interception or who made the pledge. A second independent source or a tier 1-2 source is missing.",
     "lastUpdated": "2026-12-30T14:11:05Z",
     "media": []
+  },
+  {
+    "id": "tanker-struck-projectile-jazan-refinery-dec-30",
+    "year": "Dec 30, 2026",
+    "title": "Projectile strikes tanker at Saudi Aramco's Jazan refinery, UK maritime agency says",
+    "type": "attack",
+    "detail": "An unidentified projectile struck a tanker at the Saudi Aramco refinery in Jazan before dawn on Wednesday, the UK Maritime Trade Operations agency (UKMTO) said. The incident was reported at 4:46 a.m. local time. The crew were safe and no environmental impact was identified. The agency did not say who was responsible. Saudi Civil Defense issued an alert about potential danger in Jazan and later said the threat had passed. It was not clear whether the alert and the tanker strike were related.",
+    "whyItMatters": "The strike came after the Houthis told seven Saudi Red Sea ports, Jazan among them, to evacuate and warned that ships ignoring this could be targeted.",
+    "sources": [
+      {
+        "name": "The National",
+        "tier": 2,
+        "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T08:09:45Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T02:30:36Z"
+      },
+      {
+        "name": "Baird Maritime",
+        "tier": 3,
+        "url": "https://www.bairdmaritime.com/security/incidents/acts-of-war/tanker-hit-at-jazan-aramco-refinery-as-saudi-authorities-clear-threat",
+        "pole": "international",
+        "publishedAt": "2026-12-30T09:49:18Z"
+      }
+    ],
+    "media": [],
+    "confidence": "high",
+    "eventConfidence": "verified"
   }
 ]
