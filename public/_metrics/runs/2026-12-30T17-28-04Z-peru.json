@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T17:28:04Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "peru"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.abc.com.py/internacionales/2026/12/30/suben-a-80-los-muertos-por-el-alud-en-una-carretera-del-sureste-de-peru/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
