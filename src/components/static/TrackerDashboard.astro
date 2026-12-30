@@ -72,7 +72,7 @@ import VideoPlayer from './VideoPlayer.astro';
 import { videoOfTopic } from '../../lib/site-videos';
 import { loadSiteVideos } from '../../lib/site-videos-node';
 import { layersWithData } from '../../lib/static-layers-node';
-import { domainName, headlineEvent, latestRows, openingBlock, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
+import { domainName, headlineEvent, latestRows, openingBlock, plain, SECTION_ANCHOR, sectionName, shownTitle, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
   config: TrackerConfig;
@@ -176,8 +176,9 @@ const todayFirst = frame === 'country' && live;
 
 /** What a story that ended was; its newest rows then keep the event the headline tells. */
 const story = contents ? topicStory(slug, locale) : undefined;
-const told = story ? undefined : headlineEvent(plain(meta.heroHeadline), withoutRepeats(flatEvents));
-const latest = latestRows(flatEvents, { slug, locale, basePath, except: told?.id, english: englishEventIds, spanish: spanishPages, say: (text) => localText(text, locale), told: isEnglish ? undefined : editionTexts(slug, locale) });
+const said = { locale, english: englishEventIds, say: (text: string) => localText(text, locale), told: isEnglish ? undefined : editionTexts(slug, locale) };
+const told = story ? undefined : headlineEvent(plain(meta.heroHeadline), withoutRepeats(flatEvents), (e) => shownTitle(e, said).text);
+const latest = latestRows(flatEvents, { ...said, slug, basePath, except: told?.id, spanish: spanishPages });
 const latestTitle = sectionName('latest', [], locale, FRAME_NAMES[frame][locale]).label;
 const profile = resolveMapProfile(config);
 

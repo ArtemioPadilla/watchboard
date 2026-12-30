@@ -26,7 +26,7 @@ import { eventLink, spanishPagesOf } from '../../src/lib/event-link';
 import { loadTrackerData } from '../../src/lib/data';
 import { localText, topicName } from '../../src/lib/local-text';
 import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
-import { headlineEvent, latestRows, SECTION_ANCHOR, TOPIC_SECTIONS } from '../../src/lib/topic-view';
+import { headlineEvent, latestRows, SECTION_ANCHOR, shownTitle, TOPIC_SECTIONS } from '../../src/lib/topic-view';
 import { FRAME_ORDER } from '../../src/lib/page-frame';
 import { topicStory } from '../../src/lib/topic-stories';
 import { decodeEntities } from '../../src/lib/html-entities';
@@ -357,7 +357,9 @@ describe('English fallback text on localized pages carries lang="en"', () => {
 
       const ids = new Set(fb.eventIds);
       const events = flattenTimelineEvents(data.timeline);
-      const rows = latestRows(events, { slug: SLUG, locale, basePath: '/', except: headlineEvent(data.meta.heroHeadline, events)?.id, english: ids, spanish: spanishPagesOf(SLUG, events), say: (text) => localText(text, locale), told: editionTexts(SLUG, locale) });
+      const said = { locale, english: ids, say: (text: string) => localText(text, locale), told: editionTexts(SLUG, locale) };
+      const except = headlineEvent(data.meta.heroHeadline, events, (e) => shownTitle(e, said).text)?.id;
+      const rows = latestRows(events, { ...said, slug: SLUG, basePath: '/', except, spanish: spanishPagesOf(SLUG, events) });
       const list = block(page, /<section class="topic-latest"[\s\S]*?<\/section>/);
       expect([...list.matchAll(/data-event-id="([^"]+)"/g)].map((m) => m[1]), locale).toEqual(rows.map((r) => r.id));
       expect((list.match(/<span class="tl-row-title en-mark" lang="en">/g) ?? []).length, locale).toBe(rows.filter((r) => r.lang).length);

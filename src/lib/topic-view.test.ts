@@ -63,6 +63,11 @@ describe('splitLead', () => {
 describe('headlineEvent', () => {
   const events = [ev('a', '2026-12-20', 'Ukraine hits Crimea bridge again as Russian attacks kill seven'), ev('b', '2026-12-19', 'EU leaders agree new sanctions package')];
   it('finds the event the headline tells', () => expect(headlineEvent('Ukraine Hits Crimea Bridge Again as Russian Attacks Kill Seven', events)?.id).toBe('a'));
+  it('matches the title the page shows, not the English one behind it', () => {
+    const headline = 'Ucrania ataca de nuevo el puente de Crimea';
+    expect(headlineEvent(headline, events)).toBeUndefined();
+    expect(headlineEvent(headline, events, (e) => (e.id === 'a' ? headline : e.title))?.id).toBe('a');
+  });
   it('finds none when the words differ', () => expect(headlineEvent('Winter offensive enters its third month', events)).toBeUndefined());
 });
 

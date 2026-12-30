@@ -130,7 +130,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
 | `MERGED_EVENTS_FILE` | CI scripts | `scripts/ci/write-breaking-digest.ts` |
 | `META_FB_PAGE_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
-| `META_GRAPH_API_VERSION` | CI scripts | `scripts/lib/meta-publish.ts` |
+| `META_GRAPH_API_VERSION` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_IG_USER_ID` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_PAGE_ACCESS_TOKEN` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_VIDEO_URL` | CI scripts | `scripts/lib/meta-publish.ts` |
