@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T04:26:05Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "colombia"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elpais.com/america-colombia/2026-12-29/colombia-queda-como-el-unico-apoyo-de-estados-unidos-en-el-consejo-de-seguridad-tras-el-ataque-a-cuba.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
