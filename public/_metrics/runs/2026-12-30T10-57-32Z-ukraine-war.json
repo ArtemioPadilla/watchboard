@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-30T10:57:32Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 1,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0.5,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaE5jSlpEWFpQQjZnX0wwQm1NUTJvVzFnZmV1UTk4aTJyQXFhb1ZDa2JwVGtPWThhSFEtOVE5QXNwQy1iaUl6MUZlR3VWM3JSSG8tbTBIY1NQelZlb3FWVDAyS3FDNDJDSWw2ZkVkY3JLem1TdHg0amxoXzlUR3dWZGNhY3VTWXB6WDY5ZXpSMkU4VEg2QkNkNlk0aHppWnMyYk5kODFJdVZJMzlydHFmQ0R0V2ZKZGZkWlpWYWRUaFZuRGgyNVQtNFlORXh4QkNWVExBLWdfekxHb3FleUxVbldiLTF4UdIB5AFBVV95cUxOTDdOVUVOaTh2QW9vcTlhVEgxNjl4Uy1JQllabFphRnNWSmxPYXRBbjVMZ3RTd0ZIejNKLVRzOGhNZGliNlEtRG5wSlRIaFZvSWpIT3FIMHFBU0JnSlN0MHY5VEdZSE9KdVdwYng3Rm4xYm40R2ttYlFLWmpVYm02QXVrV3owOWtCYkVRaWFjQ2VWRGZGMHRNZHp4RWxRcmtEWlItY2FhSGpnNkFFWnM1OU0yRHpUbUo5VWstTXRpbWJaeXVWODJvOXRBcjcxYkpYamdiRVlVa19EN2dzaXp0SHhKcGk?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n5uscj3shn2q",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

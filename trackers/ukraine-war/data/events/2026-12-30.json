@@ -98,5 +98,70 @@
     "confidence": "low",
     "confidenceReason": "The strike rests on monitoring channels as relayed by the Kyiv Independent in a developing story; no official statement confirming it was read.",
     "lastUpdated": "2026-12-30T04:25:03Z"
+  },
+  {
+    "id": "russian-energy-attack-nuclear-plants-cut-output-moldova-lines-dec-30-2026",
+    "year": "Dec 30, 2026",
+    "title": "Russian attack forces Ukraine's nuclear plants to cut output, ministry says",
+    "type": "conflict.assault",
+    "detail": "Power plants, substations and overhead lines were hit overnight and on the morning of Wednesday, Dec. 30, Ukraine's Energy Ministry said. Parts of 12 regions lost power, with the situation most difficult in four. Emergency outages applied in five regions. Moldova's Energy Ministry said several cross-border power lines were disconnected, and the country was receiving electricity through Romania.",
+    "whyItMatters": "The damage reached beyond Ukraine, cutting power lines to Moldova, on the day a New Year truce is due to start.",
+    "sources": [
+      {
+        "name": "UNN",
+        "tier": 3,
+        "url": "https://unn.ua/en/news/nuclear-power-plants-reduced-their-output-due-to-russias-massive-attack-moldova-reports-disconnections-of-interstate-power-lines",
+        "pole": "western",
+        "publishedAt": "2026-12-30T09:50:09Z"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/",
+        "pole": "western",
+        "publishedAt": "2026-12-29T23:18:46Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://unn.ua/en/news/nuclear-power-plants-reduced-their-output-due-to-russias-massive-attack-moldova-reports-disconnections-of-interstate-power-lines",
+        "thumbnail": "https://unn.ua/img/2026/12/30/1798624208-4892-large.webp",
+        "caption": "Image published with the report",
+        "source": "UNN",
+        "width": 1280,
+        "height": 807,
+        "format": "webp",
+        "bytes": 96286
+      }
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "UNN relaying Ukraine's and Moldova's energy ministries. The Kyiv Independent reports the overnight energy strikes and outages but does not mention the nuclear plants or Moldova.",
+    "lastUpdated": "2026-12-30T10:55:37Z"
+  },
+  {
+    "id": "ukrainian-drones-attack-sevastopol-crimea-dec-30-2026",
+    "year": "Dec 30, 2026",
+    "title": "Ukraine attacks Sevastopol in occupied Crimea overnight",
+    "type": "conflict.assault",
+    "detail": "Explosions were heard in Sevastopol during the night into Wednesday, Dec. 30, Le Monde reports. On Wednesday morning, the Moscow-installed governor said air defenses and mobile units were still repelling Ukrainian drones over the peninsula, which Russia annexed in 2014.",
+    "whyItMatters": "The attack on the Russian-occupied city came on the day a New Year truce between Russia and Ukraine is due to start.",
+    "sources": [
+      {
+        "name": "Le Monde",
+        "tier": 2,
+        "url": "https://www.lemonde.fr/international/live/2026/12/30/en-direct-guerre-en-ukraine-le-pays-attaque-sebastopol-en-crimee-occupee-le-bilan-de-l-attaque-nocturne-a-kiev-s-alourdit_6825724_3210.html",
+        "pole": "western"
+      }
+    ],
+    "weaponTypes": [
+      "drone"
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Le Monde reporting explosions and the Moscow-installed governor's account. No damage or casualties were given in the text read.",
+    "lastUpdated": "2026-12-30T10:55:37Z",
+    "media": []
   }
 ]
