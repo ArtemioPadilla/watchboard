@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-30T20:43:47.672Z",
+  "scope": "lebanon-war-2026",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"lebanon-war-2026/israel-strikes-bus-hezbollah-weapons-tripoli-port-dec-30","date":"2026-12-30","title":"Hezbollah rejects Israel's claim that its strike on a bus near Tripoli port targeted arms","proposed":"hp_20261230_4d1b61","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["lebanon/israel-strikes-weapons-shipment-tripoli-dec-30-2026"],"articles":["jpost.com/israel-news/defense-news/article-919837","reuters.com/world/middle-east/israeli-military-says-it-struck-weapons-shipment-lebanon-intended-hezbollah-2026-12-30"],"reason":"same article as lebanon/israel-strikes-weapons-shipment-tripoli-dec-30-2026 within 0 days"}
+  ]
+}
