@@ -41,7 +41,7 @@ describe('request builders', () => {
   it('creates a REELS container with the public video url and caption', () => {
     const r = buildIgContainerRequest(cfg, { videoUrl: 'https://example.com/v.mp4', caption: 'hi' });
     expect(r.method).toBe('POST');
-    expect(r.url).toBe('https://graph.facebook.com/v21.0/1789/media');
+    expect(r.url).toBe('https://graph.facebook.com/v27.0/1789/media');
     const p = new URLSearchParams(r.body);
     expect(p.get('media_type')).toBe('REELS');
     expect(p.get('video_url')).toBe('https://example.com/v.mp4');
@@ -51,12 +51,12 @@ describe('request builders', () => {
   });
 
   it('status and publish target the container; page video uses file_url', () => {
-    expect(buildIgStatusRequest(cfg, 'c1').url).toContain('/v21.0/c1?fields=status_code%2Cstatus&access_token=SECRET-TOKEN');
+    expect(buildIgStatusRequest(cfg, 'c1').url).toContain('/v27.0/c1?fields=status_code%2Cstatus&access_token=SECRET-TOKEN');
     const pub = buildIgPublishRequest(cfg, 'c1');
-    expect(pub.url).toBe('https://graph.facebook.com/v21.0/1789/media_publish');
+    expect(pub.url).toBe('https://graph.facebook.com/v27.0/1789/media_publish');
     expect(new URLSearchParams(pub.body).get('creation_id')).toBe('c1');
     const fb = buildFbVideoRequest(cfg, { videoUrl: 'https://example.com/v.mp4', description: 'd' });
-    expect(fb.url).toBe('https://graph.facebook.com/v21.0/4242/videos');
+    expect(fb.url).toBe('https://graph.facebook.com/v27.0/4242/videos');
     expect(new URLSearchParams(fb.body).get('file_url')).toBe('https://example.com/v.mp4');
     expect(fbVideoUrl('4242', '77')).toBe('https://www.facebook.com/4242/videos/77');
   });

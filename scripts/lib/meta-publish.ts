@@ -21,7 +21,8 @@
  * The daily brief is 1080×1920, ~25 s, ~12–20 MB — inside every limit.
  */
 
-export const DEFAULT_API_VERSION = 'v21.0';
+/** v21.0 expires on 21 Jan 2027 (Meta's changelog); v27.0 answers and is what the publishing docs use (30 Dec 2026). */
+export const DEFAULT_API_VERSION = 'v27.0';
 export const DEFAULT_API_BASE = 'https://graph.facebook.com';
 /** Instagram caption limit. Hashtags count toward it; ≤ 30 hashtags. */
 export const IG_CAPTION_MAX = 2200;
