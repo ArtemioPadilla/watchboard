@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T10:57:27Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "france"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2026/12/30/las-paginas-web-del-parlamento-y-las-elecciones-legislativas-de-francia-son-objeto-de-un-ataque-informatico/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
