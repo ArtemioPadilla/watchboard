@@ -133,13 +133,17 @@ export function splitLead(text: string, max: number): { lead: string; rest: stri
 
 const words = (s: string): Set<string> => new Set(plain(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2));
 
-/** The event the opening headline tells, when it is one of the topic's newest: the same title, or nearly the same words. */
-export function headlineEvent<E extends Pick<FlatEvent, 'id' | 'title' | 'resolvedDate'>>(headline: string, events: readonly E[]): E | undefined {
+/**
+ * The event the opening headline tells, when it is one of the topic's newest: the same title, or nearly the same words.
+ * `titleOf` is the title the page shows. An event served in English can still have its title translated in the list of
+ * what is new; matched by its English title, the French page said the headline twice (30 Dec 2026).
+ */
+export function headlineEvent<E extends Pick<FlatEvent, 'id' | 'title' | 'resolvedDate'>>(headline: string, events: readonly E[], titleOf: (event: E) => string = (e) => e.title): E | undefined {
   const h = words(headline);
   if (h.size < 3) return undefined;
   let best: { event: E; share: number } | undefined;
   for (const event of [...events].sort((a, b) => b.resolvedDate.localeCompare(a.resolvedDate)).slice(0, 60)) {
-    const w = words(event.title);
+    const w = words(titleOf(event));
     const shared = [...h].filter((x) => w.has(x)).length;
     const share = shared / Math.max(h.size, w.size, 1);
     if (share >= 0.7 && (!best || share > best.share)) best = { event, share };
@@ -190,6 +194,13 @@ export function openingBlock(o: { frame: string; chapters: number; dated: number
   return o.dated || !o.recorded ? 'latest' : undefined;
 }
 
+const ownText = (text: string, edition: string | undefined, say?: Say['text']): Said => (edition ? { text: edition } : say?.(text) ?? { text, lang: 'en' });
+
+/** An event's title as the page shows it: its own, or what the edition or the memory has of one still served in English. */
+export function shownTitle(e: Pick<FlatEvent, 'id' | 'title'>, o: { locale: Locale; english?: ReadonlySet<string>; say?: Say['text']; told?: ReadonlyMap<string, { title?: string }> }): Said {
+  return o.locale === 'en' || !o.english?.has(e.id) ? { text: e.title } : ownText(e.title, o.told?.get(e.id)?.title, o.say);
+}
+
 /**
  * What changed: the newest events, without the one the headline above already
  * tells. Dates, not "3 hours ago": the page is built once and read for hours.
@@ -200,9 +211,8 @@ export function latestRows(events: readonly FlatEvent[], o: { slug: string; loca
   const said = (e: FlatEvent): Pick<LatestRow, 'title' | 'lang' | 'detail' | 'detailLang'> => {
     if (o.locale === 'en' || !o.english?.has(e.id)) return { title: e.title, detail: e.detail };
     const told = o.told?.get(e.id);
-    const own = (text: string, edition: string | undefined): Said => (edition ? { text: edition } : o.say?.(text) ?? { text, lang: 'en' });
-    const title = own(e.title, told?.title);
-    const detail = own(e.detail, told?.text);
+    const title = shownTitle(e, o);
+    const detail = ownText(e.detail, told?.text, o.say);
     return { title: title.text, ...(title.lang ? { lang: title.lang } : {}), detail: detail.text, ...(detail.lang ? { detailLang: detail.lang } : {}) };
   };
   /** The event's page in the page's language, where there is one. */
