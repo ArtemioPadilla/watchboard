@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T14:49:19.236Z",
+  "updatedAt": "2026-12-30T15:49:20.983Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -41,12 +41,24 @@
       "reason": "data committed 3.3 h ago is not live: the last successful deploy started 2026-12-27T11:46:44Z",
       "at": "2026-12-27T17:48:52.116Z",
       "outcome": "ok"
+    },
+    {
+      "kind": "dispatch",
+      "workflow": "light-scan.yml",
+      "key": "stopped:light-scan.yml",
+      "reason": "schedule stopped: no run for 2.8 d (expected every 60 min)",
+      "at": "2026-12-30T15:49:20.983Z",
+      "outcome": "ok"
     }
   ],
   "problems": {
-    "wf:post-social-queue.yml": {
-      "since": "2026-12-30T14:49:19.236Z",
-      "detail": "social posting (post-social-queue.yml) stopped: no run for 3.0 d (expected every 8.0 h)"
+    "wf:light-scan.yml": {
+      "since": "2026-12-30T15:49:20.983Z",
+      "detail": "light scan (light-scan.yml) stopped: no run for 2.8 d (expected every 60 min)"
+    },
+    "wf:telegram-notify.yml": {
+      "since": "2026-12-30T15:49:20.983Z",
+      "detail": "Telegram updates (telegram-notify.yml) stopped: no run for 2.8 d (expected every 12.0 h)"
     }
   },
   "resolved": [
@@ -67,6 +79,12 @@
       "since": "2026-12-30T01:49:16.028Z",
       "at": "2026-12-30T04:49:17.685Z",
       "detail": "heavy-queue: 3 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 8.3 h ago)"
+    },
+    {
+      "key": "wf:post-social-queue.yml",
+      "since": "2026-12-30T14:49:19.236Z",
+      "at": "2026-12-30T15:49:20.983Z",
+      "detail": "social posting (post-social-queue.yml) stopped: no run for 3.0 d (expected every 8.0 h)"
     }
   ],
   "failures": {
