@@ -23,10 +23,10 @@
   {
     "id": "trump-says-rubio-holding-talks-with-cuba-2026-12-29",
     "year": "Dec 29, 2026",
-    "title": "Trump says Rubio is holding talks with Cuban officials after US strikes",
+    "title": "Cuba denies any talks with US after Trump says Rubio is delivering terms",
     "type": "negotiation",
-    "detail": "President Donald Trump said Secretary of State Marco Rubio is speaking with Cuban officials on a \"daily and hourly basis\" to deliver US terms. He spoke at the Shield of the Americas summit in Palm Beach and, according to Le Monde, called the talks extremely good. Bloomberg reported on Dec 29 that Rubio spoke on Monday with a grandson of former President Raúl Castro. Rubio reiterated that the US wants a political negotiation but would strike again if Cuba's government does not cooperate, a person familiar with the matter said.",
-    "whyItMatters": "Cuba broke off relations with the US over the strikes, yet Trump says Rubio is still talking to Cuban officials.",
+    "detail": "Cuba's UN envoy, Ernesto Soberón Guzmán, said there had been no talks with the US since the attacks, Al Jazeera reported on Dec 30. He called Trump's claim that Havana was developing offensive weapons \"false and slanderous.\" President Donald Trump had said at a summit in Palm Beach that Secretary of State Marco Rubio is speaking with Cuban officials on a \"daily and hourly basis\" to deliver US terms. According to Le Monde, Trump called the talks extremely good. Bloomberg reported that Rubio spoke on Monday with a grandson of former President Raúl Castro. Rubio reiterated that the US wants a political negotiation but would strike again without cooperation, a person familiar with the matter said.",
+    "whyItMatters": "Cuba broke off relations with the US over the strikes, and the two governments now give opposite accounts of whether they are talking.",
     "sources": [
       {
         "name": "Al Jazeera",
@@ -45,6 +45,13 @@
         "tier": 2,
         "url": "https://www.lemonde.fr/international/live/2026/12/30/en-direct-cuba-donald-trump-qualifie-d-extremement-bonnes-les-discussions-que-mene-marco-rubio-avec-la-havane_6826037_3210.html",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T05:30:00Z"
       }
     ],
     "media": [
@@ -60,7 +67,70 @@
         "bytes": 109382
       }
     ],
-    "eventConfidence": "official_claim",
-    "confidenceReason": "The talks are stated by Trump and reported by major outlets; the Monday call and the warning of further strikes rest on one unnamed person cited by Bloomberg. The day of Trump's remarks is not stated in the sources; filed under the US day of the reports."
+    "eventConfidence": "disputed",
+    "confidenceReason": "Trump says talks are under way and Cuba's UN envoy says there have been none since the attacks. The Monday call and the warning of further strikes rest on one unnamed person cited by Bloomberg. The day of Trump's remarks and of the envoy's denial is not stated in the sources; filed under the US day of the reports."
+  },
+  {
+    "id": "trump-signs-health-price-transparency-law-2026-12-29",
+    "year": "Dec 29, 2026",
+    "title": "Trump signs bipartisan law on health care price transparency",
+    "type": "legislation",
+    "detail": "The Health Care Extenders and Improvement Act aims to make the cost of health care procedures more transparent. It also continues funding for numerous Medicare, Medicaid and public health programs through 2027. A White House official said President Donald Trump signed the measure, The Washington Post reported on Dec 29.",
+    "whyItMatters": "Beyond the price rules, the law keeps money flowing to numerous Medicare, Medicaid and public health programs through 2027.",
+    "sources": [
+      {
+        "name": "The Washington Post",
+        "tier": 2,
+        "url": "https://www.washingtonpost.com/politics/2026/12/29/trump-signs-law-requiring-more-transparency-health-care-prices/",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/washingtonpost.com/post/3n5ttklyeqy2p",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:k5nskatzhyxersjilvtnz4lh/bafkreihjbbtyd3nyp4yas7ju75uosx22borazcfb62hsx4ky66vvaov24y",
+        "caption": "The Washington Post on the health care price law",
+        "source": "The Washington Post",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 43932
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidenceReason": "Read from The Washington Post's post and link description; the article page returned HTTP 403. The signing day is not stated beyond the Dec 29 report.",
+    "status": "unverified"
+  },
+  {
+    "id": "state-attorneys-general-file-ai-safety-declarations-2026-12-29",
+    "year": "Dec 29, 2026",
+    "title": "State attorneys general file sworn declarations on safety at major AI firms",
+    "type": "judicial",
+    "detail": "A coalition of state attorneys general publicly filed sworn declarations on some of the most serious safety issues within major AI companies, The Japan Times reported on Dec 29 (US time). Former employees allege that major AI firms waived safety reviews, failed to establish meaningful safeguards and quietly backtracked on commitments. Former OpenAI and Anthropic researchers describe an effort to lower safety standards, according to court documents.",
+    "sources": [
+      {
+        "name": "The Japan Times",
+        "tier": 2,
+        "url": "https://bsky.app/profile/japantimes.co.jp/post/3n5ub4hmyub2i",
+        "pole": "western",
+        "publishedAt": "2026-12-30T03:47:41Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/japantimes.co.jp/post/3n5ub4hmyub2i",
+        "thumbnail": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/30/581734.JPG?v=3.1",
+        "caption": "The Japan Times on the AI safety declarations",
+        "source": "The Japan Times",
+        "width": 1500,
+        "height": 999,
+        "format": "jpeg",
+        "bytes": 725738
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidenceReason": "Read from The Japan Times post and link description; the linked article text was not available, so the states, the court and company responses are not given. The filing day is not stated; filed under the US day of the report."
   }
 ]
