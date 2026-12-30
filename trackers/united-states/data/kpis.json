@@ -99,13 +99,12 @@
   {
     "id": "oil-price-wti",
     "label": "WTI Crude Oil Price",
-    "value": "$86.64",
+    "value": "$80.90",
     "color": "red",
-    "source": "U.S. Energy Information Administration, 2026-12-22",
+    "source": "U.S. Energy Information Administration, 2026-12-29",
     "contested": false,
-    "lastUpdated": "2026-12-24",
-    "delta": "+2.6% since Dec 21, -1.1% in 30 days, +1.7% in 90 days",
-    "sourceUrl": "https://www.eia.gov/todayInEnergy/prices.php"
+    "lastUpdated": "2026-12-30",
+    "delta": "-1.8% since Dec 28, -3.0% in 30 days, -18.9% in 90 days"
   },
   {
     "id": "umich-consumer-sentiment",
@@ -153,12 +152,12 @@
   {
     "id": "us-national-debt",
     "label": "US National Debt",
-    "value": "$40.91T",
+    "value": "$40.90T",
     "color": "red",
-    "source": "US Treasury, Debt to the Penny, Dec 28, 2026",
+    "source": "US Treasury, Debt to the Penny, Dec 29, 2026",
     "contested": false,
     "trend": "up",
-    "deltaDetail": {"value":0.01,"direction":"up","period":"vs Nov 30, 2026"},
+    "deltaDetail": {"value":0.05,"direction":"up","period":"vs Dec 1, 2026"},
     "lastUpdated": "2026-12-30",
     "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
