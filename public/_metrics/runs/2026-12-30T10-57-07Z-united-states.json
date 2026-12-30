@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T10:57:07Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "united-states"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://aa.com.tr/en/americas/us-says-it-reserves-right-to-retaliate-space-attacks-in-new-national-space-security-strategy/4175508",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
