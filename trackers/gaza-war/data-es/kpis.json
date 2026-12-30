@@ -10,7 +10,7 @@
     "delta": "+18 since Dec 26",
     "trend": "up",
     "deltaDetail": {"value":18,"direction":"up","period":"since Dec 26"},
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail"
   },
   {
@@ -55,7 +55,7 @@
     "source": "Israeli Foreign Ministry, via Al Jazeera, Nov 10, 2023",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "static": true,
     "delta": "Deadliest day for Jews since the Holocaust",
     "contestNote": "Cifra confirmada por el ejército israelí; Hamás no ha cuestionado la magnitud general de las bajas.",
@@ -134,13 +134,14 @@
   {
     "id": "famine-risk-ipc",
     "label": "Población en riesgo de Fase 5 de la CIF (catástrofe)",
-    "value": "~10% of population",
+    "value": "0 people",
     "color": "red",
-    "source": "OCHA oPt / IPC / FEWS NET (Aug 2026)",
+    "source": "UN OCHA, citing the IPC (Jul 31, 2026)",
     "contested": true,
-    "contestNote": "Justin Brady, de la OCHA, dijo en agosto de 2026 que cerca de 10% de la población de Gaza está al borde de la inanición. Israel rechaza que se hable de hambruna.",
-    "trend": "up",
-    "lastUpdated": "2026-08-06T00:00:00.000Z"
+    "contestNote": "Conteo de la CIF para el periodo del 16 de abril al 30 de junio de 2026, según el último análisis publicado, que situó a 212,000 personas (cerca de 10%) en la fase 4, de emergencia. La cifra anterior de ~10% corresponde a ese grupo de la fase 4, no de la fase 5. Israel ha cuestionado las conclusiones de la CIF sobre hambruna.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.ochaopt.org/content/humanitarian-situation-report-31-july-2026"
   },
   {
     "id": "reconstruction-cost-estimate",

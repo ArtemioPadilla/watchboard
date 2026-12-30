@@ -146,27 +146,38 @@
   {
     "id": "peru-anchovy-job-losses",
     "label": "Empleos proyectados perdidos en la industria de la anchoveta de Perú (hasta 2027)",
-    "value": "122,000",
+    "value": "~100,000",
     "color": "red",
-    "source": "Peru National Fisheries Society (SNP), via France 24 (Sep 1, 2026)",
+    "source": "Peru National Fisheries Society (SNP), via RPP (Oct 21, 2026)",
     "contested": false,
-    "delta": "of ~250,000 jobs the sector normally creates",
-    "deltaNote": "La presidenta de la SNP, Jessica Luna: “Es un golpe devastador para el sector”. La participación de la pesca en el PIB de Perú ha caído a un estimado de 1.1% en 2026 desde 2.1% en 2025.",
+    "delta": "-22,000 vs the Sep 1 estimate",
+    "deltaNote": "Proyección de la SNP para 2026 y 2027: 81,000 empleos este año más 20,000 el próximo si la primera temporada de 2027 se retrasa a mayo o junio. El 15 de diciembre, la presidenta de la SNP, Jessica Luna, dijo que ya se habían perdido 81,000 en 2026. La estimación del 1 de septiembre era de 122,000.",
     "trend": "down",
-    "lastUpdated": "2026-09-02T20:15:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "deltaDetail": {
+      "value": -22000,
+      "direction": "down",
+      "period": "since Sep 1"
+    },
+    "sourceUrl": "https://rpp.pe/economia/economia/sociedad-nacional-de-pesqueria-hay-una-pandemia-de-la-pesca-por-el-nino-y-advierte-que-se-perderan-100000-empleos-en-el-sector-noticia-1713739"
   },
   {
     "id": "singapore-psi-unhealthy",
     "label": "PSI de 24 h de Singapur (región central)",
-    "value": "105 (Unhealthy)",
+    "value": "38 (Good)",
     "color": "amber",
-    "source": "NEA, via Mothership (Sep 4, 2026)",
+    "source": "NEA, via data.gov.sg (Dec 30, 2026)",
     "contested": false,
-    "delta": "First 'Unhealthy' reading since October 2023",
-    "deltaNote": "La NEA activó su Grupo de Trabajo sobre la Neblina y comenzó a emitir avisos diarios de neblina mientras el humo transfronterizo de Sumatra y Kalimantan llegaba a Singapur, lo que convierte al país en el cuarto afectado por la crisis regional de neblina (tras Indonesia, Malasia y Filipinas).",
-    "trend": "up",
-    "lastUpdated": "2026-09-04T12:37:00.000Z",
-    "sourceUrl": "https://mothership.sg/2026/09/nea-daily-haze-advisories-sep-2026/"
+    "delta": "-67 vs Sep 4 reading",
+    "deltaNote": "PSI de 24 horas de la NEA para la región central a las 4 p. m., hora de Singapur, del 30 de diciembre; las lecturas de 0 a 50 están en el rango “Bueno”. La lectura de 105 del 4 de septiembre estaba en el rango “Insalubre”.",
+    "trend": "down",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://api-open.data.gov.sg/v2/real-time/api/psi?date=2026-12-30T16:00:00",
+    "deltaDetail": {
+      "value": -67,
+      "direction": "down",
+      "period": "since Sep 4"
+    }
   },
   {
     "id": "serian-api-trend",

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "moldova-interconnection-lines-disconnected-dec30",
+    "year": "Dec 30, 2026",
+    "title": "Ataques rusos contra Ucrania dejan fuera de servicio varias líneas de interconexión eléctrica, según Moldavia",
+    "type": "economy.trade",
+    "detail": "El Ministerio de Energía de Moldavia dijo que varias líneas de interconexión de 330 kV sufrieron desconexiones de emergencia tras los ataques rusos contra la infraestructura energética de Ucrania la noche del 29 de diciembre y la madrugada siguiente. El suministro eléctrico de Moldavia continúa a través de su conexión con la red de Rumania. El operador de la red, Moldelectrica, está en contacto permanente con los operadores ucranianos y rumanos. El ministerio calificó la situación del sistema eléctrico de Ucrania como extremadamente difícil. Instó a los consumidores a usar la electricidad con moderación, sobre todo en las horas pico.",
+    "sources": [
+      {
+        "name": "Ministry of Energy of Moldova",
+        "tier": 1,
+        "url": "https://energie.gov.md/ro/content/alimentarea-cu-energie-electrica-republicii-moldova-este-mentinuta-pofida-atacurilor-rusesti",
+        "pole": "international"
+      },
+      {
+        "name": "UNN",
+        "tier": 3,
+        "url": "https://unn.ua/en/news/nuclear-power-plants-reduced-their-output-due-to-russias-massive-attack-moldova-reports-disconnections-of-interstate-power-lines",
+        "pole": "western",
+        "publishedAt": "2026-12-30T09:50:09Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://unn.ua/en/news/nuclear-power-plants-reduced-their-output-due-to-russias-massive-attack-moldova-reports-disconnections-of-interstate-power-lines",
+        "thumbnail": "https://unn.ua/img/2026/12/30/1798624208-4892-large.webp",
+        "caption": "Power lines disconnected after Russian strikes on Ukraine",
+        "source": "UNN",
+        "width": 1280,
+        "height": 807,
+        "format": "webp",
+        "bytes": 96286
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Moldova's Energy Ministry statement (official, tier 1), also reported by UNN.",
+    "whyItMatters": "Moldavia importa cerca de 75% de su electricidad, y el 23 de diciembre el gobierno extendió un estado de alerta energética, citando la limitada capacidad de importación en la frontera con Rumania."
+  },
+  {
+    "id": "moldova-jet-drone-etulia-dec30",
+    "year": "Dec 30, 2026",
+    "title": "Un dron a reacción viola brevemente el espacio aéreo moldavo cerca de Etulia, dice el ejército",
+    "type": "conflict.mobilize",
+    "detail": "El Centro de Operaciones Aéreas del Ejército Nacional de Moldavia dijo que el dron ingresó a las 12:11, hora local, desde la dirección de Vladichen, en la región ucraniana de Odesa, y se dirigió hacia Etulia, en el distrito de Vulcanesti. Salió un minuto después hacia la ciudad ucraniana de Reni. La incursión ocurrió durante ataques rusos a gran escala contra Ucrania. El centro dijo que sigue vigilando el espacio aéreo con las autoridades competentes y socios extranjeros.",
+    "sources": [
+      {
+        "name": "Ukrinform",
+        "tier": 2,
+        "url": "https://www.ukrinform.net/rubric-ato/4200352-jet-drone-again-strays-into-moldova-during-russian-attacks-on-ukraine.html",
+        "pole": "western",
+        "publishedAt": "2026-12-30T13:58:00Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.ukrinform.net/rubric-ato/4200352-jet-drone-again-strays-into-moldova-during-russian-attacks-on-ukraine.html",
+        "thumbnail": "https://static.ukrinform.com/photos/2026_12/thumb_files/630_360_1798639684-380.jpg",
+        "caption": "Jet drone strays into Moldova during Russian attacks on Ukraine",
+        "source": "Ukrinform",
+        "width": 630,
+        "height": 360,
+        "format": "jpeg",
+        "bytes": 62069
+      }
+    ],
+    "weaponTypes": [
+      "drone"
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Ukrinform (tier 2), citing Point.md's report of the Moldovan National Army's Air Operations Center statement.",
+    "whyItMatters": "El ejército de Moldavia ya había contado 93 violaciones no autorizadas del espacio aéreo en 2026 hasta el 27 de diciembre, antes de esta incursión.",
+    "status": "unverified"
+  }
+]

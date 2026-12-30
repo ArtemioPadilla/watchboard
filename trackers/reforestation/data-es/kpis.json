@@ -94,15 +94,16 @@
   {
     "id": "amazon-deforestation-brazil",
     "label": "Deforestación en la Amazonía (Brasil, 12 meses ago de 2025–jul de 2026)",
-    "value": "2,874 km²",
+    "value": "3,335 km²",
     "color": "green",
-    "source": "INPE DETER alerts (Aug 9, 2026); INPE PRODES (July 10, 2026); WRI/Univ. of Maryland GLAD Lab (April 2026)",
+    "source": "INPE PRODES 2026 estimate (Oct 16, 2026)",
     "contested": false,
-    "contestNote": "El total anual de alertas de deforestación más bajo desde 2013. No incluye la degradación (tala ilegal, incendios, sequía), que afecta a cerca de 40% del bosque que queda.",
-    "delta": "-36%",
-    "deltaNote": "frente a ago de 2024–jul de 2025; el más bajo desde 2013",
+    "delta": "-2,396 km²",
+    "deltaNote": "Estimación oficial preliminar para ago 2025–jul 2026, con una caída de 41.8% y la más baja desde que comenzó la serie en 1988. La tasa consolidada se publicará en el primer semestre de 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-09"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/brasil-alcanca-menores-taxas-de-desmatamento-da-serie-historica-na-amazonia-e-no-cerrado",
+    "deltaDetail": {"value":-2396,"direction":"down","period":"since PRODES 2025 (5,731 km²)"}
   },
   {
     "id": "ethiopia-green-legacy-trees",

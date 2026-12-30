@@ -11,7 +11,8 @@
         "name": "ABC Color",
         "tier": 3,
         "url": "https://www.abc.com.py/nacionales/2026/12/28/inundaciones-la-mayoria-de-los-vecinos-de-alberdi-aun-se-resiste-a-evacuar/",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-28T15:56:51Z"
       },
       {
         "name": "ABC Color",
@@ -26,5 +27,52 @@
     "eventConfidence": "unverified",
     "confidenceReason": "A single outlet (ABC Color, tier 3) reports the river reading, the mayor's account and the national figures.",
     "lastUpdated": "2026-12-28T14:20:42Z"
+  },
+  {
+    "id": "california-san-francisco-coast-flood-alerts-dec-28-2026",
+    "year": "Dec 28, 2026",
+    "title": "Las tormentas provocan inundaciones repentinas en California y un aviso de ventisca en la Sierra Nevada",
+    "type": "disaster.hazard",
+    "detail": "Una sucesión de cuatro días de tormentas de río atmosférico está causando inundaciones repentinas en California, informó FOX Weather el 30 de diciembre. El Servicio Meteorológico Nacional emitió el primer aviso de ventisca para la Sierra Nevada desde febrero de 2024, con pronóstico de hasta 12 pies de nieve en las montañas. El Parque Nacional Yosemite anunció que cerraba a los visitantes esa mañana. Las advertencias de evacuación abarcan zonas de cicatrices de incendios en el condado de Los Ángeles hasta la mañana del 2 de enero de 2027, y partes del condado de Ventura. Las tormentas comenzaron el 29 de diciembre, informó Los Angeles Times. Bloomberg había reportado un día antes alertas a lo largo de gran parte de la costa.",
+    "whyItMatters": "Las tormentas golpean una costa ya azotada por el oleaje de El Niño, días después de que California ampliara su emergencia por tormentas a los condados de San Diego e Imperial.",
+    "sources": [
+      {
+        "name": "Bloomberg",
+        "tier": 2,
+        "url": "https://www.bloomberg.com/news/articles/2026-12-28/san-francisco-california-coast-brace-for-floods-as-heavy-storm-arrives",
+        "pole": "western"
+      },
+      {
+        "name": "Los Angeles Times (via Google News)",
+        "tier": 2,
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRDNCU29YRXljTTVncENneldSMEI4LTdGUnluREVfYXp1WHUwQm4zaXVEU1B5S0xaelpYeGFqNFluRnE4RVB5OHYxYnRCZld0elpvdkgwVGlmS0ZRUEJmZnhyMnpNTDhic3NxSkJHS0ZVbWJLWDVaOTdVS3BjZVh1QUt0OC1GSmdpdUozTG1EbFI1X3pVakhORWxhVWJtOGhYYWVKQ0JuWGR5dw?oc=5",
+        "pole": "western",
+        "publishedAt": "2026-12-29T17:42:00Z"
+      },
+      {
+        "name": "FOX Weather",
+        "tier": 3,
+        "url": "https://www.foxweather.com/weather-news/atmospheric-river-bombards-california-dangerous-flash-flooding-blizzard-conditions",
+        "pole": "western",
+        "publishedAt": "2026-12-30T12:34:09Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-28/san-francisco-california-coast-brace-for-floods-as-heavy-storm-arrives",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:uewxgchsjy4kmtu7dcxa77us/bafkreiafg5zadnrvkrga7hirwd4ndcdbab3rtbr7agerbvx6omarckb6uq",
+        "caption": "California coast ahead of the storm",
+        "source": "Bloomberg",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 138040
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Bloomberg's own post and its link summary state the alerts and the earlier waves and tides. The start of the storms on Dec 29 comes from the Los Angeles Times headline as carried by Google News; the article was not opened. The flash flooding, blizzard warning, Yosemite closure and evacuation warnings come from FOX Weather (tier 3).",
+    "lastUpdated": "2026-12-30T17:26:21Z"
   }
 ]

@@ -4,7 +4,7 @@
     "year": "Dec 27, 2026",
     "title": "Al menos 18 muertos en un ataque saudita contra un mercado de Taiz, según la televisión hutí",
     "type": "strike",
-    "detail": "Al Masirah TV, operada por los hutíes, informó el 27 de diciembre que un ataque saudita alcanzó un mercado en la gobernación de Taiz. Primero contó 11 muertos y 21 heridos, y luego elevó la cifra a al menos 18 muertos. El canal no dijo cuándo ocurrió el ataque. Arabia Saudita no había respondido de inmediato a una solicitud de comentarios. La coalición encabezada por Arabia Saudita ha dicho antes que toma todas las medidas necesarias para evitar víctimas civiles.",
+    "detail": "La televisora Al Masirah, operada por los hutíes, informó el 27 de diciembre que un ataque saudita impactó un mercado en la gobernación de Taiz. Primero contabilizó 11 muertos y 21 heridos, y luego elevó la cifra a al menos 18 muertos. El canal no precisó cuándo ocurrió el ataque. El lunes 28 de diciembre, las fuerzas del gobierno yemení dijeron que un ataque con misil hutí había matado al menos a 18 personas en un mercado de Taiz, informa The National. Arabia Saudita no había respondido de inmediato a una solicitud de comentarios. La coalición liderada por Arabia Saudita ha señalado anteriormente que toma todas las medidas necesarias para evitar víctimas civiles.",
     "whyItMatters": "Se suma a las muertes reportadas en los alrededores de Taiz, un día después de que un ataque contra una escuela que albergaba desplazados en la ciudad dejó siete muertos.",
     "sources": [
       {
@@ -19,8 +19,16 @@
         "tier": 2,
         "url": "https://www.reuters.com/world/middle-east/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports-2026-12-27/",
         "pole": "western"
+      },
+      {
+        "name": "The National",
+        "tier": 2,
+        "url": "https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T08:09:45Z"
       }
     ],
+    "lastUpdated": "2026-12-30T14:16:34Z",
     "media": [
       {
         "type": "image",
@@ -37,8 +45,8 @@
       }
     ],
     "confidence": "medium",
-    "eventConfidence": "official_claim",
-    "confidenceReason": "Both outlets relay the same Houthi-run channel, so the toll rests on one side of the war and is not independently verified. Government forces separately said a Houthi missile hit a market on the outskirts of Taiz city; no source says whether it is the same market."
+    "eventConfidence": "disputed",
+    "confidenceReason": "The Hindu and Reuters relay the same Houthi-run channel, which blames Saudi Arabia. The National reports government forces blaming a Houthi missile for at least 18 deaths in a market; no source says whether it is the same market. Neither account is independently verified."
   },
   {
     "id": "houthi-missiles-drones-taiz-market-dec-27",
@@ -154,5 +162,38 @@
     "confidence": "medium",
     "eventConfidence": "official_claim",
     "confidenceReason": "Strike counts and fighter deaths are claims by the warring sides and are not independently verified."
+  },
+  {
+    "id": "army-commander-hamdi-shukri-killed-taiz-dec-27",
+    "year": "Dec 27, 2026",
+    "title": "El comandante del ejército yemení Hamdi Shukri muere en Taiz, según el gobierno",
+    "type": "military",
+    "detail": "La presidencia de Yemen dijo el 28 de diciembre que el mayor general Hamdi Shukri murió mientras dirigía la batalla para romper el asedio de Taiz. No dio detalles sobre cómo murió. El portavoz militar hutí Yahya Saree afirmó que el grupo lo atacó en una operación “precisa” el domingo 27 de diciembre. Shukri comandaba la Cuarta Región Militar, que dirige las operaciones en Taiz, Lahij, al-Dhalea, Abyan y el estrecho de Bab al-Mandeb, y la Segunda División de las Brigadas de los Gigantes. Rashad al-Alimi, presidente del Consejo de Liderazgo Presidencial, lo ascendió de forma póstuma a teniente general. Shukri había sobrevivido a un coche bomba en Adén en enero.",
+    "whyItMatters": "Dirigía las operaciones del gobierno en el frente de Taiz, donde el jefe del Consejo de Liderazgo Presidencial considera que romper el asedio hutí es la máxima prioridad.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-28T20:23:58Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b32b94ebf9b5-1798486350.jpg?resize=1920%2C1440",
+        "caption": "Yemeni army commander Hamdi Shukri killed in Taiz",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 176752
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The death is confirmed by the government's presidency and claimed by the Houthis. The day of Dec 27 comes from the Houthi spokesman's account; the presidency gave no circumstances."
   }
 ]

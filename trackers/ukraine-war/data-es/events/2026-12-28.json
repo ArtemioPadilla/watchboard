@@ -117,6 +117,12 @@
         "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland",
         "pole": "middle_eastern",
         "publishedAt": "2026-12-28T18:15:48Z"
+      },
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/world/russian-jet-powered-drones-kill-four-ukraines-kharkiv-region-prosecutors-say-2026-12-28/",
+        "pole": "western"
       }
     ],
     "media": [
@@ -137,7 +143,152 @@
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Al Jazeera relaying the Kharkiv prosecutor's office and regional military administrations. The Zaporizhzhia and Zhytomyr deaths may overlap with the Kyiv Independent's past-day count reported the same morning (filed with the Dec 27 event).",
-    "lastUpdated": "2026-12-28T18:52:31Z"
+    "confidenceReason": "Al Jazeera relaying the Kharkiv prosecutor's office and regional military administrations; Reuters also reports the four Kharkiv region deaths from regional prosecutors. The Zaporizhzhia and Zhytomyr deaths may overlap with the Kyiv Independent's past-day count reported the same morning (filed with the Dec 27 event).",
+    "lastUpdated": "2026-12-29T00:55:00Z"
+  },
+  {
+    "id": "russian-drone-strikes-shostka-shelter-entrance-kills-three-dec-28-2026",
+    "year": "Dec 28, 2026",
+    "title": "Ataque con dron ruso contra la entrada de un refugio en Shostka mata a tres, según autoridades",
+    "type": "conflict.assault",
+    "detail": "El gobernador regional de Sumy, Oleh Hryhorov, dijo que una mujer y un hombre murieron cuando el dron impactó la entrada del refugio antiaéreo. Horas después se recuperó de entre los escombros el cuerpo de otro hombre. La mujer tenía 52 años y los hombres, 34 y 48. “La gente vino a trabajar por la mañana”, dijo Hryhorov el lunes 28 de diciembre. Varias personas resultaron heridas y las labores de búsqueda y rescate continuaban.",
+    "whyItMatters": "Las muertes ocurrieron mientras las autoridades advertían que Rusia prepara un ataque masivo con misiles antes del cese al fuego temporal de Año Nuevo.",
+    "sources": [
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/3-killed-after-russian-drone-strikes-entrance-to-shelter-in-shostka-officials-say/",
+        "pole": "western",
+        "publishedAt": "2026-12-28T20:12:58Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://kyivindependent.com/3-killed-after-russian-drone-strikes-entrance-to-shelter-in-shostka-officials-say/",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2026/12/2026-12-28-13_09_45_20261228-201020_20261228-201149-16x9.jpg",
+        "caption": "Image published with the report of the Shostka strike",
+        "source": "Kyiv Independent",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 89289
+      }
+    ],
+    "weaponTypes": [
+      "drone"
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Kyiv Independent quoting the Sumy regional governor.",
+    "lastUpdated": "2026-12-29T00:55:00Z"
+  },
+  {
+    "id": "ukraine-700-prisoners-of-war-return-dec-30-exchange-announced-dec-28-2026",
+    "year": "Dec 28, 2026",
+    "title": "Rusia y Ucrania intercambiarán 700 prisioneros cada uno el 30 de diciembre, según autoridades",
+    "type": "conflict.ceasefire",
+    "detail": "David Arakhamia, negociador ucraniano que encabeza el partido Servidor del Pueblo en el Parlamento, anunció el intercambio el lunes 28 de diciembre. “Otros 700 héroes podrán pasar el Año Nuevo en casa”, dijo. El asesor del Kremlin Vladimir Medinsky ha confirmado desde entonces un canje de 700 por 700. Arakhamia y Kyrylo Budanov, jefe de la Oficina Presidencial, participarán en conversaciones durante el mismo.",
+    "whyItMatters": "El intercambio se produciría menos de dos semanas después del mayor canje de prisioneros de la guerra.",
+    "sources": [
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/ukraine-war-latest-putin-confesses-to-missile-incursion-in-call-with-finnish-president/",
+        "pole": "western",
+        "publishedAt": "2026-12-28T19:17:30Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/29/russian-attacks-kill-three-in-ukraines-zaporizhzhia-before-prisoner-swap",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-29T13:11:16Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://kyivindependent.com/ukraine-war-latest-putin-confesses-to-missile-incursion-in-call-with-finnish-president/",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2026/12/GettyImages-2235186494_20261228-190328-16x9.jpg",
+        "caption": "Image published with the report",
+        "source": "Kyiv Independent",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 54726
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Kyiv Independent quoting Ukrainian negotiator David Arakhamia; Al Jazeera reports Kremlin aide Vladimir Medinsky's confirmation.",
+    "lastUpdated": "2026-12-29T13:52:14Z"
+  },
+  {
+    "id": "fico-meets-putin-moscow-opposes-eu-russian-gas-ban-dec-28-2026",
+    "year": "Dec 28, 2026",
+    "title": "El primer ministro eslovaco Fico dice a Putin que se opone al veto de la UE al gas ruso",
+    "type": "diplomacy.talks",
+    "detail": "El primer ministro Robert Fico se reunió con el presidente Vladimir Putin en Moscú el lunes 28 de diciembre, en su cuarta visita a Rusia desde la invasión a gran escala de 2022. Fico reiteró su oposición a los planes de la UE de eliminar gradualmente las importaciones de gas ruso en 2027. “Es una resolución que no aprobamos”, dijo durante una conversación televisada con Putin. Eslovaquia y Hungría han presentado una demanda ante el máximo tribunal de la UE para anular el veto. Michal Šimečka, líder del partido opositor Eslovaquia Progresista, dijo que el parlamento no había autorizado la visita.",
+    "whyItMatters": "Eslovaquia y Hungría demandan la anulación del veto de la UE al gas ruso, y Fico llevó a Moscú su objeción.",
+    "sources": [
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/slovak-pm-fico-meets-putin-in-moscow-criticizes-eu-plans-to-ban-russian-gas/",
+        "pole": "western",
+        "publishedAt": "2026-12-28T15:02:56Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://kyivindependent.com/slovak-pm-fico-meets-putin-in-moscow-criticizes-eu-plans-to-ban-russian-gas/",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2026/12/GettyImages-2310973620_20261228-144057_20261228-144108-16x9.jpg",
+        "caption": "Image published with the report of the Moscow meeting",
+        "source": "Kyiv Independent",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 73061
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-29T07:25:00Z"
+  },
+  {
+    "id": "romania-allocates-60-million-purl-us-weapons-ukraine-dec-28-2026",
+    "year": "Dec 28, 2026",
+    "title": "Rumania compromete 60 millones de dólares para comprar armas estadounidenses para Ucrania",
+    "type": "diplomacy.agreement",
+    "detail": "El gobierno aprobó 300 millones de leus (60 millones de dólares) para la Lista de Requerimientos Prioritarios de Ucrania (PURL), anunció el 28 de diciembre, según la agencia de noticias Agerpress. Con este mecanismo coordinado por la OTAN, aliados y socios financian armas y equipo de fabricación estadounidense para Ucrania. El gobierno no precisó qué se comprará. Citó el interés directo de Rumania en la seguridad del mar Negro. El 18 de diciembre, drones atacaron tres buques comerciales frente a la costa de Rumania, ataques que el presidente Nicusor Dan atribuyó a Rusia.",
+    "whyItMatters": "Rumania, que ha sufrido repetidas violaciones rusas de su espacio aéreo, ahora ayuda a pagar armas de fabricación estadounidense para Ucrania.",
+    "sources": [
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/romania-allocates-60-million-for-us-weapons-for-ukraine-through-purl-mechanism/",
+        "pole": "western",
+        "publishedAt": "2026-12-29T12:35:50Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://kyivindependent.com/romania-allocates-60-million-for-us-weapons-for-ukraine-through-purl-mechanism/",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2026/12/GettyImages-2265533369_20261229-121431-16x9.jpg",
+        "caption": "Image published with the report",
+        "source": "Kyiv Independent",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 88926
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Kyiv Independent reporting the Romanian government's statement as carried by Agerpress.",
+    "lastUpdated": "2026-12-29T13:52:14Z"
   }
 ]

@@ -2,13 +2,14 @@
   {
     "id": "total-deaths",
     "label": "Muertes estimadas",
-    "value": "150,000+",
+    "value": "200,000+",
     "color": "red",
-    "source": "US Special Envoy / UN estimates",
+    "source": "Al Jazeera, aid workers' estimate (Dec 20, 2026)",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says",
     "contested": true,
-    "contestNote": "Las estimaciones van de más de 40,000 (ONU) a 400,000 (estimación del enviado de EE. UU.); el 90% de las muertes en Jartum no se registra. Un informe de la Misión de Investigación del Consejo de Derechos Humanos de la ONU (3 sep 2026) documentó por separado al menos 59,000 muertes por el conflicto como estimación mínima corroborada, junto con pruebas de redes transnacionales que alimentan la guerra.",
+    "contestNote": "Estimación de trabajadores humanitarios sobre las personas muertas desde abril de 2023; no hay un conteo consensuado. Algunas estimaciones llegan hasta 400,000, mientras que la Misión de Determinación de los Hechos de la ONU ha documentado al menos 59,000 muertes.",
     "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "displaced-total",
@@ -17,7 +18,7 @@
     "color": "red",
     "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
     "delta": "5.51 million more have gone back home",
     "deltaNote": "Contados entre el 28 de octubre y el 26 de noviembre de 2026. Los 14 millones que suelen citarse suman a refugiados y a personas que ya volvieron."
@@ -29,7 +30,7 @@
     "color": "blue",
     "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
     "delta": "+2% in a month",
     "trend": "up"
@@ -60,12 +61,14 @@
   {
     "id": "children-displaced",
     "label": "Niños desplazados",
-    "value": "6 million+",
+    "value": "~5 million",
     "color": "amber",
-    "source": "UNICEF 2024",
+    "source": "UNICEF Sudan emergency page, mid-2026 figure (updated Aug 3, 2026)",
+    "sourceUrl": "https://www.unicef.org/emergencies/emergency-response-sudan",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "Cifra de UNICEF sobre menores entre cerca de 15 millones de personas desplazadas a mediados de 2026. Su llamamiento de diciembre de 2026 señala que más de la mitad de los más de 8.6 millones que siguen desplazados dentro de Sudán son menores.",
+    "trend": "down",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "children-out-of-school",
@@ -144,11 +147,12 @@
     "label": "Casos de violencia sexual (reportados)",
     "value": "3,396+",
     "color": "red",
-    "source": "MSF Darfur (Jan 2024–Nov 2025) / UN FFM 2024",
+    "source": "MSF report on Darfur, Jan 2024–Nov 2025 (Mar 31, 2026)",
+    "sourceUrl": "https://www.doctorswithoutborders.org/latest/no-safe-place-women-and-girls-darfur",
     "contested": true,
     "contestNote": "MSF atendió a 3,396 sobrevivientes (97% mujeres y niñas) solo en Darfur de ene 2024 a nov 2025 — “solo una fracción de la verdadera magnitud”. Combatientes de las RSF identificados de forma constante como perpetradores.",
     "trend": "up",
-    "lastUpdated": "2026-03-31T12:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "aid-workers-killed",
@@ -189,10 +193,11 @@
     "label": "Personas desaparecidas registradas",
     "value": "11,000+",
     "color": "amber",
-    "source": "ICRC, September 7, 2026",
+    "source": "ICRC figure, Al Jazeera (Nov 29, 2026)",
+    "sourceUrl": "https://aljazeera.com/features/2026/11/29/sudans-disappeared-displacement-and-detainment-tears-families-apart",
     "contested": false,
     "contestNote": "Más de 9,000 de los más de 11,000 casos activos de desaparecidos abiertos desde abril de 2023, un aumento de aproximadamente 40% en el último año. El CICR resolvió 613 casos en el 1S 2026 y ayudó a reunirse a más de 38,500 familias. Los reportes indican que más de 20,000 cuerpos fueron recuperados y enterrados en Jartum sin registros formales.",
     "trend": "up",
-    "lastUpdated": "2026-09-07T15:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   }
 ]

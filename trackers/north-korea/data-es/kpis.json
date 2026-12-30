@@ -45,19 +45,22 @@
     "label": "Personal militar activo",
     "value": "1.28M",
     "color": "amber",
-    "source": "IISS Military Balance 2025",
+    "source": "Dailywaadaa (Dec 7, 2026), citing Japan's 2026 defence white paper",
     "contested": true,
     "contestNote": "Las estimaciones independientes van de 1.1 M a 1.4 M; la RPDC no publica cifras",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.dailywaadaa.com/world/2026/12/07/north-korea-turns-to-smartphone-donations-to-fund-its-warships"
   },
   {
     "id": "un-sc-resolutions",
     "label": "Resoluciones de sanciones del Consejo de Seguridad de la ONU",
-    "value": "12",
+    "value": "10",
     "color": "blue",
-    "source": "UN Security Council (2006–2022)",
+    "source": "U.S. Treasury OFAC list of UN resolutions (checked Dec 29, 2026)",
     "contested": false,
-    "lastUpdated": "2026-04-25"
+    "contestNote": "Cuenta las resoluciones de la 1718 (2006) a la 2397 (2017) en la lista sobre Corea del Norte del Tesoro de EE. UU. Algunos conteos dan nueve, al excluir la 2356, que añadió nombres a la lista de sanciones.",
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://ofac.treasury.gov/additional-ofac-resources/ofac-legal-library/united-nations-security-council-resolutions-unscr"
   },
   {
     "id": "years-kim-dynasty",
@@ -74,36 +77,39 @@
     "label": "Tropas norcoreanas enviadas a Rusia (desde octubre de 2024)",
     "value": "16,000+",
     "color": "red",
-    "source": "South Korean Defense Intelligence Agency, Aug 23, 2026; Zelensky statement Aug 8, 2026",
+    "source": "The Korea Herald (Dec 25, 2026)",
+    "sourceUrl": "https://www.koreaherald.com/article/10980293",
     "contested": true,
     "contestNote": "La Agencia de Inteligencia de Defensa surcoreana dio este acumulado el 23 de agosto de 2026 y no vio señales de un nuevo envío inminente. Zelenski dijo el 8 de agosto que irían 30,000–50,000 más; Kim Yo-jong lo llamó “invención”.",
     "delta": "Seoul DIA (Aug 23, 2026): 16,000+ sent cumulatively, no signs of imminent new wave; Zelensky (Aug 8, 2026) claims 30,000–50,000 more 'decided'",
     "trend": "up",
-    "lastUpdated": "2026-08-23"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "russia-artillery-shells-supplied",
     "label": "Proyectiles de artillería entregados a Rusia (total)",
     "value": "15M+ rounds",
     "color": "amber",
-    "source": "South Korean Defense Intelligence Agency, Aug 23, 2026",
+    "source": "South Korean Defense Intelligence Agency, via Korea Times (Aug 23, 2026)",
+    "sourceUrl": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260823/no-signs-of-additional-deployment-of-n-korean-troops-to-russia-detected-s-korean-military",
     "contested": true,
     "contestNote": "La Agencia de Inteligencia de Defensa de Corea del Sur estima que la RPDC ha suministrado a Rusia el equivalente a más de 15 millones de proyectiles de artillería de 152 mm desde que comenzó la guerra, frente a una estimación de 12 millones reportada en julio de 2025. Ni Rusia ni la RPDC confirman las cifras de envíos; las evaluaciones de inteligencia surcoreanas han tendido históricamente al alza a medida que se rastrean más envíos.",
     "delta": "Revised up from 12M (Jul 2025) to 15M+ (Aug 23, 2026)",
     "trend": "up",
-    "lastUpdated": "2026-08-23"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "russia-earnings-cumulative",
     "label": "Ingresos estimados de la RPDC por la alianza con Rusia (acumulado)",
     "value": "$22B (2022–2025)",
     "color": "amber",
-    "source": "Bloomberg Economics, Aug 2026",
+    "source": "Bloomberg Economics, via RBC-Ukraine (Aug 7, 2026)",
+    "sourceUrl": "https://newsukraine.rbc.ua/news/kim-jong-un-makes-22-billion-from-russia-1786096341.html",
     "contested": true,
     "contestNote": "El análisis de Bloomberg Economics de datos comerciales y estimaciones de inteligencia calcula que la RPDC obtuvo hasta 22 mil millones de dólares en ingresos externos en 2022–2025 (compensación por armas y tropas + robo de criptomonedas) — casi 4 veces el periodo previo de cuatro años. La estimación anterior de Ukrainska Pravda/Nikkei Asia/Kyiv Post (mayo de 2026) era de 13–14 mil millones de dólares. Rusia y la RPDC niegan los términos financieros.",
     "delta": "Revised up from $13–14B (May 2026) to $22B (Bloomberg, Aug 2026)",
     "trend": "up",
-    "lastUpdated": "2026-08-06"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "crypto-theft-estimated",
@@ -124,7 +130,8 @@
     "label": "Pruebas de armas en 2026 (al 20 de septiembre)",
     "value": "14",
     "color": "red",
-    "source": "South Korean Joint Chiefs of Staff, Sep 20, 2026",
+    "source": "SBS News (Sep 20, 2026)",
+    "sourceUrl": "https://news.sbs.co.kr/english/article.do?news_id=N1008762472",
     "contested": false,
     "delta": "+1: the Sept 20 launch of two short-range ballistic missiles from Wonsan. The test of a 240mm guided rocket launcher on Sept 22 is not counted in this tally.",
     "deltaDetail": {
@@ -133,7 +140,7 @@
       "period": "since Sep 12"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-22"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "uranium-enrichment-sites-disclosed",

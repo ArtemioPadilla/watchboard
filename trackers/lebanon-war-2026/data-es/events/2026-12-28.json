@@ -2,10 +2,10 @@
   {
     "id": "israeli-strikes-beirut-southern-suburbs-dahiyeh-dec-28",
     "year": "Dec 28, 2026",
-    "title": "Hezbolá atribuye explosiones en los suburbios de Beirut a un incendio en una fábrica, e Israel niega haber atacado",
+    "title": "Fuente de Hezbolá dice a AFP que el grupo sospecha de un sabotaje israelí en las explosiones en los suburbios de Beirut",
     "type": "disaster.hazard",
-    "detail": "Tres potentes explosiones sacudieron Dahiyeh, bastión de Hezbolá, en la madrugada del lunes 28 de diciembre de 2026. Los medios libaneses culparon primero a Israel, y dos fuentes de seguridad libanesas dijeron a Reuters que ataques israelíes habían alcanzado la zona. El ejército israelí dijo a AFP que no había realizado ataques ahí. Ibrahim Moussaoui, legislador afiliado a Hezbolá, dijo en Al-Manar que un incendio en una fábrica de zapatos desató explosiones de tíner y otras sustancias químicas. Aseguró que no hubo heridos, ataques aéreos ni asesinatos.",
-    "whyItMatters": "Las explosiones se atribuyeron primero a Israel, dos días después de que este mató al comandante militar de Hezbolá; tanto Israel como Hezbolá dicen que no hubo ataque aéreo.",
+    "detail": "Tres potentes explosiones sacudieron el Dahiye en la madrugada del lunes 28 de diciembre de 2026. El 30 de diciembre, una fuente de Hezbolá dijo a AFP que el grupo sospecha de un incendio provocado deliberadamente en un edificio que albergaba una fábrica de calzado y una instalación contigua de drones. El diputado de Hezbolá Ibrahim Moussaoui había atribuido públicamente el hecho a una reacción química en la fábrica de calzado y no reportó heridos. El ejército libanés dijo que la información inicial apuntaba a un incendio en un edificio. El ejército israelí dijo a AFP que no realizó ataques ahí.",
+    "whyItMatters": "Las explosiones ocurrieron dos días después de que Israel matara al comandante militar de Hezbolá, y su causa no se ha establecido.",
     "sources": [
       {
         "name": "France 24",
@@ -19,11 +19,17 @@
         "tier": 2,
         "url": "https://www.reuters.com/world/middle-east/three-israeli-strikes-target-beiruts-southern-suburbs-two-lebanese-security-2026-12-27/",
         "pole": "western"
+      },
+      {
+        "name": "Naharnet (AFP)",
+        "tier": 2,
+        "url": "https://www.naharnet.com/stories/en/324735-hezbollah-suspects-israeli-sabotage-behind-south-beirut-blasts",
+        "pole": "middle_eastern"
       }
     ],
     "eventConfidence": "disputed",
     "confidence": "medium",
-    "confidenceReason": "France 24, citing AFP, reports the explosions, the Israeli army's denial and Hezbollah's account of a factory fire. The cause has no independent confirmation. The earlier report of Israeli strikes rested on Reuters citing two Lebanese security sources; the full Reuters article could not be opened.",
+    "confidenceReason": "Naharnet, citing AFP, reports an unnamed Hezbollah source's suspicion of sabotage, which has no independent confirmation. Army explosives experts had not yet inspected the site.",
     "media": [
       {
         "type": "image",
@@ -37,6 +43,26 @@
         "bytes": 121629
       }
     ],
-    "lastUpdated": "2026-12-28T05:54:57Z"
+    "lastUpdated": "2026-12-30T14:17:48Z"
+  },
+  {
+    "id": "syria-damascus-airport-backup-beirut-disruption-dec-28",
+    "year": "Dec 28, 2026",
+    "title": "Siria afirma que el aeropuerto de Damasco puede respaldar al de Beirut si se interrumpen los vuelos",
+    "type": "diplomacy.agreement",
+    "detail": "El jefe de aviación civil de Siria, Omar Hosari, dijo el lunes 28 de diciembre de 2026 que los dos países habían acordado un plan de contingencia para usar el aeropuerto de Damasco cuando sea necesario. Lo calificó de precaución. Simpatizantes de Hezbolá han estado bloqueando calles alrededor de Beirut, incluidas las que van al aeropuerto. Un bloqueo de 18 horas la semana anterior detuvo temporalmente el tráfico aéreo ahí.",
+    "whyItMatters": "Da a los vuelos una alternativa después de que bloqueos de calles de simpatizantes de Hezbolá detuvieran el tráfico aéreo en el aeropuerto de Beirut.",
+    "sources": [
+      {
+        "name": "Naharnet (AFP)",
+        "tier": 2,
+        "url": "https://www.naharnet.com/stories/en/324707-syria-says-agreed-with-lebanon-to-use-damascus-airport-if-beirut-disrupted",
+        "pole": "middle_eastern"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidence": "medium",
+    "lastUpdated": "2026-12-30T14:17:48Z",
+    "media": []
   }
 ]
