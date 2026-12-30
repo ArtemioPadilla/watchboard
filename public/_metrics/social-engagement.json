@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T05:31:35.092Z",
+  "generatedAt": "2026-12-30T05:31:28.144Z",
   "windowStart": "2026-11-30",
   "followers": {
-    "bluesky": 22,
+    "bluesky": 21,
     "telegram": 6
   },
   "sources": {
@@ -14,7 +14,7 @@
     "posthog": "ok"
   },
   "coverageStart": {
-    "telegram/tracker_update": "2026-12-22"
+    "telegram/tracker_update": "2026-12-23"
   },
   "rows": [
     {
@@ -569,15 +569,15 @@
       "channel": "bluesky",
       "kind": "alert",
       "week": "2026-W53",
-      "posts": 10,
+      "posts": 18,
       "likes": 2,
       "reposts": 1,
       "replies": 1,
       "quotes": 0,
       "interactions": 4,
-      "interactionsPerPost": 0.4,
+      "interactionsPerPost": 0.22,
       "langs": {
-        "en": 10
+        "en": 18
       },
       "utmClicks": 0
     },
@@ -585,7 +585,7 @@
       "channel": "bluesky",
       "kind": "digest",
       "week": "2026-W53",
-      "posts": 5,
+      "posts": 12,
       "likes": 0,
       "reposts": 0,
       "replies": 0,
@@ -593,13 +593,29 @@
       "interactions": 0,
       "interactionsPerPost": 0,
       "langs": {
-        "en": 5
+        "en": 12
       },
       "utmClicks": 0
     },
     {
       "channel": "bluesky",
       "kind": "video_brief",
+      "week": "2026-W53",
+      "posts": 3,
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "quotes": 0,
+      "interactions": 0,
+      "interactionsPerPost": 0,
+      "langs": {
+        "en": 3
+      },
+      "utmClicks": 0
+    },
+    {
+      "channel": "bluesky",
+      "kind": "video_deepdive",
       "week": "2026-W53",
       "posts": 2,
       "likes": 0,
@@ -616,22 +632,6 @@
     {
       "channel": "bluesky",
       "kind": "breaking",
-      "week": "2026-W53",
-      "posts": 1,
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "quotes": 0,
-      "interactions": 0,
-      "interactionsPerPost": 0,
-      "langs": {
-        "en": 1
-      },
-      "utmClicks": 0
-    },
-    {
-      "channel": "bluesky",
-      "kind": "video_deepdive",
       "week": "2026-W53",
       "posts": 1,
       "likes": 0,
@@ -901,9 +901,9 @@
     },
     {
       "channel": "telegram",
-      "kind": "tracker_update",
+      "kind": "alert",
       "week": "2026-W52",
-      "posts": 96,
+      "posts": 42,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -915,9 +915,9 @@
     },
     {
       "channel": "telegram",
-      "kind": "alert",
+      "kind": "tracker_update",
       "week": "2026-W52",
-      "posts": 42,
+      "posts": 40,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -973,7 +973,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W53",
-      "posts": 12,
+      "posts": 21,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -987,7 +987,7 @@
       "channel": "telegram",
       "kind": "alert",
       "week": "2026-W53",
-      "posts": 5,
+      "posts": 6,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -1001,7 +1001,7 @@
       "channel": "telegram",
       "kind": "video_brief",
       "week": "2026-W53",
-      "posts": 2,
+      "posts": 3,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -1015,7 +1015,7 @@
       "channel": "telegram",
       "kind": "video_deepdive",
       "week": "2026-W53",
-      "posts": 1,
+      "posts": 2,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -1172,7 +1172,7 @@
         "createdAt": "2026-12-28T00:16:06.721Z",
         "interactions": 0
       },
-      "worstTies": 18
+      "worstTies": 35
     }
   ],
   "history": [
@@ -1579,7 +1579,7 @@
         "clicks": 10
       },
       "telegram": {
-        "posts": 153,
+        "posts": 97,
         "clicks": 0
       }
     },
@@ -1587,12 +1587,12 @@
       "week": "2026-W53",
       "start": "2026-12-28",
       "bluesky": {
-        "posts": 20,
+        "posts": 37,
         "interactions": 4,
         "clicks": 0
       },
       "telegram": {
-        "posts": 21,
+        "posts": 33,
         "clicks": 0
       }
     }
