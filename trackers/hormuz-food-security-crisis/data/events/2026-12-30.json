@@ -2,12 +2,25 @@
   {
     "id": "iran-says-tankers-hit-mines-warns-shipping-firms-dec-30",
     "year": "Dec 30, 2026",
-    "title": "Iran says tankers hit mines near Hormuz and warns shipping firms",
+    "title": "Iranian media report five tankers on fire in the Strait of Hormuz",
     "type": "shipping",
     "active": true,
-    "detail": "Iran's claim that the tankers caught fire, and its warning to shipping companies, were reported on Dec 30, 2026.",
-    "whyItMatters": "Mines in the strait are a disputed threat: on Dec 25 the US denied Iran's claim that mines had hit 14 tankers near Hormuz.",
+    "detail": "Press TV, citing Iran's naval forces, said five oil tankers caught fire. The Islamic Revolutionary Guard Corps (IRGC) said two had explosions early Wednesday, one near Oman's Musandam Peninsula. Iran's navy said three more struck mines in the eastern section. The Defense Post puts the navy's overnight total at four, counting an earlier tanker. Neither force named the vessels or reported casualties, and the claims are not independently verified. The IRGC warned tanker owners and shipping companies against cooperating with the US military. Washington has rejected Iran's mine claims.",
+    "whyItMatters": "Washington rejects Iran's mine claims, which now come with a warning to shipping firms on a route where war-risk cover costs about 7% of a ship's value.",
     "sources": [
+      {
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://www.aa.com.tr/en/middle-east/5-oil-tankers-catch-fire-in-strait-of-hormuz-iranian-media/4175775",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "The Defense Post",
+        "tier": 3,
+        "url": "https://thedefensepost.com/2026/12/30/iran-hormuz-tankers-mines/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T10:31:22Z"
+      },
       {
         "name": "ANI News (via Google News)",
         "tier": 3,
@@ -16,11 +29,22 @@
         "publishedAt": "2026-12-30T07:44:00Z"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only the ANI News headline, seen through Google News, could be read; the article could not be opened and no second outlet was found. The headline gives no number of tankers, no time and no day for the incident, so it may repeat an earlier Iranian mine claim. No independent confirmation or US response was read.",
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Iranian military claims reported by Anadolu and The Defense Post; neither outlet confirms them independently, the vessels are unnamed and the US has rejected Iran's mine claims. Counts differ: Anadolu's headline figure is five (two IRGC, three navy), while The Defense Post gives the navy four overnight plus the IRGC's two.",
     "lastUpdated": "2026-12-30",
-    "media": []
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aa.com.tr/en/middle-east/5-oil-tankers-catch-fire-in-strait-of-hormuz-iranian-media/4175775",
+        "thumbnail": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/30/thumbs_b_c_cbe242dcb2c3e2d8542cb94ad136cfd8.jpg",
+        "caption": "Image published with Anadolu's report on the tanker fires",
+        "source": "Anadolu Agency",
+        "width": 864,
+        "height": 486,
+        "format": "jpeg",
+        "bytes": 62725
+      }
+    ]
   }
 ]

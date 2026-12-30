@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-30T14:12:42.682Z",
+  "scope": "hormuz-food-security-crisis",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"hormuz-food-security-crisis/iran-says-tankers-hit-mines-warns-shipping-firms-dec-30","date":"2026-12-30","title":"Iranian media report five tankers on fire in the Strait of Hormuz","proposed":"hp_20261230_782394","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["iran-conflict/iran-says-tankers-hit-mines-east-of-hormuz-guards-claim-two-more-2026-12-30"],"articles":["thedefensepost.com/2026/12/30/iran-hormuz-tankers-mines"],"reason":"same article as iran-conflict/iran-says-tankers-hit-mines-east-of-hormuz-guards-claim-two-more-2026-12-30 within 0 days"}
+  ]
+}
