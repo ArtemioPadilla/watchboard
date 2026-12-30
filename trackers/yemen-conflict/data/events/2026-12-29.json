@@ -30,5 +30,45 @@
     "confidence": "high",
     "eventConfidence": "verified",
     "confidenceReason": "Reuters reports the Red Cross's own statement. The summary read gives no quantity of supplies, names no facilities and does not say which day they arrived."
+  },
+  {
+    "id": "houthis-claim-saudi-energy-sites-abha-airport-dec-29",
+    "year": "Dec 29, 2026",
+    "title": "Houthis claim attacks on Saudi energy sites and Abha airport, tell Red Sea ports to evacuate",
+    "type": "attack",
+    "detail": "Houthi military spokesperson Yahya Saree said late on Tuesday that the group hit energy storage sites in Najran and Jazan, an Aramco pumping station east of Yanbu and Abha International Airport. He called it retaliation for coalition air strikes on Houthi-controlled oil facilities. Saudi authorities did not immediately confirm the attacks. A Houthi-run center then called for the immediate evacuation of all Saudi Red Sea ports. It urged shipping companies to cancel voyages there and warned that ships ignoring this could be targeted. Early on Wednesday, the UK Maritime Trade Operations agency said an unknown projectile struck a tanker at the Jazan refinery. The crew were reported safe.",
+    "whyItMatters": "The warning covers seven Saudi ports, among them Yanbu, the kingdom's key Red Sea oil export hub.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/world/middle-east/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia-2026-12-29/",
+        "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T02:30:36Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b346080d4bd-1798594688.jpg?resize=1920%2C1440",
+        "caption": "Houthis claim attacks on Saudi energy sites",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 53342
+      }
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The attacks are the Houthis' own claim, reported by Reuters and Al Jazeera; Saudi authorities had not confirmed them. The Reuters article page could not be opened, so its post and link summary were used. The tanker strike is a UKMTO report relayed by Al Jazeera and is not attributed to anyone.",
+    "status": "unverified"
   }
 ]
