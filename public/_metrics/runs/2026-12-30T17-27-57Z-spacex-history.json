@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-30T17:27:57Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "spacex-history"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE01RnRmcV9DXzRoTnRnN085ZDk3LWhvSVRNRFk4OUNveWUxb0d5T2FQQnd3bGpsdlZSYzNSOUV1YlVSVk5Kb0ZMX0pzV0VPQW4tOEx1aWc0ZVhjZmE3cDNVaWtoeWxTU2V5d0o0?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSko4VlFqa1V0TzRkdW1lTkdnaXBaaXVqQW04VzN1WmVBbUxobktja0p5cnZBRVRMSTlMdVpiSmg5RjQ4MGVKXzlKZkY4UEFUVW1IS1ptbmVsd2FSSVZzb3dwZm15VllwRVhRRnFPQi1FbVh0NzNpX3MzWHNzQ2pKeHdIVVMyUQ?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
