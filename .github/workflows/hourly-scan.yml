@@ -292,6 +292,8 @@ jobs:
           DECIDER_MODEL: ${{ steps.decider.outputs.model }}
           DECIDER_REVISION: ${{ steps.decider.outputs.revision }}
           DECIDER_SERVE_OUTCOME: ${{ steps.decider.outcome }}
+          # 'true': the server is up but too slow, so nobody is asked.
+          DECIDER_SLOW: ${{ steps.decider.outputs.slow }}
         run: npx tsx scripts/decider/prefilter.ts /tmp/hourly-candidates.json
 
       # The triage agent reads raw headlines and may write only under /tmp (its

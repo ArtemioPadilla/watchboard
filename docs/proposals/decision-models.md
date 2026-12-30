@@ -111,7 +111,7 @@ Lo que se ve en los ejemplos:
 - corre E2B con revisión fija, torch solo CPU (1.1 GB) y bf16.
 
 En cada corrida:
-- toma los candidatos del light scan que todavía no ha visto, con 8 h de retraso para que el heavy scan ya los haya triado, hasta 150 por corrida (~4 s cada uno con títulos reales);
+- toma los candidatos del light scan que todavía no ha visto, con 8 h de retraso para que el heavy scan ya los haya triado, hasta 600 por corrida o 30 minutos (2–4 s cada uno con títulos reales);
 - los rutea con la política B;
 - escribe en `public/_metrics/decider-shadow.json` los conteos por día:
   - las transiciones palabras clave → B;
@@ -172,8 +172,10 @@ Al 24 de diciembre van 13 días y 1,347 decisiones comparadas. B coincide 24.1 p
 ### Procesadores sin bf16
 
 GitHub reparte varios procesadores bajo la misma etiqueta de runner. De 18 corridas en modo sombra del 21 al 24 de diciembre, las 12 que terminaron tenían `avx512_bf16`; las 6 que no (4 en rojo, 2 cortadas a los 45 minutos) no la tenían. El modelo corre en bf16, y sin esas instrucciones ninguna petición responde en sus 60 s. Desde el 24 de diciembre `decider-serve` mira `/proc/cpuinfo` antes de instalar o descargar nada (`cpu-fit.sh`):
-- el modo sombra se retira en verde y la siguiente corrida cubre la misma ventana;
+- el modo sombra se retira en verde, con un aviso que nombra el procesador, y la siguiente corrida empieza donde terminó la última registrada;
 - el prefiltro del heavy scan pasa todo al triage, como siempre que el modelo no está.
+
+Hasta el 30 de diciembre lo segundo no se cumplía: la ventana no podía empezar más de 48 h atrás y el light scan registra entre 1,000 y 1,800 candidatos al día, contra unos 600 que alcanzaban a medir las corridas (150 cada una, una de cada tres retirada). Casi todas las ventanas empezaban en ese límite y lo anterior se perdía. Ahora el límite son los 7 días que el triage log conserva siempre.
 
 ## Cómo repetir la evaluación
 
