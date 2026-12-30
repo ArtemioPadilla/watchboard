@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T01:49:16.028Z",
+  "updatedAt": "2026-12-30T02:49:36.389Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -44,28 +44,12 @@
     }
   ],
   "problems": {
-    "wf:video-formats.yml": {
-      "since": "2026-12-29T02:57:29.262Z",
-      "detail": "video formats (video-formats.yml) failing: 1 failed run in a row at \"Fail the job if something did not go out\": The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected."
-    },
     "out:heavy-queue": {
       "since": "2026-12-30T01:49:16.028Z",
-      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 6.3 h ago)"
+      "detail": "heavy-queue: 3 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 7.3 h ago)"
     }
   },
   "resolved": [
-    {
-      "key": "wf:hourly-scan.yml",
-      "since": "2026-12-26T00:43:08.653Z",
-      "at": "2026-12-28T02:49:01.576Z",
-      "detail": "heavy scan (hourly-scan.yml) failing: 26 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 115 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
-    },
-    {
-      "key": "out:hourly-commits",
-      "since": "2026-12-26T13:49:24.132Z",
-      "at": "2026-12-28T02:49:01.576Z",
-      "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 232 candidates"
-    },
     {
       "key": "out:heavy-queue",
       "since": "2026-12-25T20:49:31.986Z",
@@ -83,6 +67,12 @@
       "since": "2026-12-28T21:49:17.454Z",
       "at": "2026-12-29T04:55:42.678Z",
       "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 8.9 h ago)"
+    },
+    {
+      "key": "wf:video-formats.yml",
+      "since": "2026-12-29T02:57:29.262Z",
+      "at": "2026-12-30T02:49:36.389Z",
+      "detail": "video formats (video-formats.yml) failing: 1 failed run in a row at \"Fail the job if something did not go out\": The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected."
     }
   ],
   "failures": {
