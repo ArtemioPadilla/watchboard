@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-30T14:12:40.308Z",
+  "scope": "north-korea",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"north-korea/nk-missiles-ukraine-mass-strike-zelensky-claim-2026-12-30","date":"2026-12-30","title":"Zelensky says Russia used North Korean ballistic missiles in new mass attack on Ukraine","proposed":"hp_20261230_ea8f99","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["ukraine-war/russian-missiles-drones-kyiv-brovary-before-new-year-truce-dec-30-2026"],"articles":["kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building"],"reason":"same article as ukraine-war/russian-missiles-drones-kyiv-brovary-before-new-year-truce-dec-30-2026 within 0 days"}
+  ]
+}
