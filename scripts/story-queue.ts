@@ -34,6 +34,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadGraph } from '../src/lib/ontology/graph-node.js';
 import { readTrackerEvents } from '../src/lib/ontology/entity-pages-node.js';
+import { drawerStories, type DrawerEvent } from './lib/drawer-stories.js';
 import { networkProposals, type Mention } from './lib/network-proposals.js';
 import { lastNightlyRun, nightlyRunsBySlug } from './lib/nightly-clock.js';
 import {
@@ -99,6 +100,16 @@ export function fromNetwork(root = ROOT, now = new Date()): Proposal[] {
     });
   });
   return networkProposals({ mentions, entities: input.entities, trackers: input.trackers, today: now.toISOString().slice(0, 10) });
+}
+
+/** Stories that go on in the drawer for news without a topic (drawer-stories.ts). */
+export function fromDrawer(root = ROOT, now = new Date()): Proposal[] {
+  const { input } = loadGraph(root);
+  const drawer = input.trackers.find((t) => t.catchAll)?.slug;
+  if (!drawer) return [];
+  const events = [...readTrackerEvents(join(root, 'trackers', drawer))].map(([id, e]): DrawerEvent => ({ id, date: e.date ?? '', title: e.title, tier12: 1 }));
+  const countries = new Set(input.entities.filter((e) => e.kind === 'state').flatMap((e) => Object.values(e.labels).flatMap((l) => (l ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/\s+/))));
+  return drawerStories(events, countries, now.toISOString().slice(0, 10));
 }
 
 function setOutput(pairs: Record<string, string>) {
@@ -170,7 +181,7 @@ function finish(state: QueueState, budget: Budget, proposed: Story[], now: Date,
 export function cmdRun(argv: string[], now = new Date(), gh: Gh = realGh): number {
   let state = loadQueue(STATE_PATH, now);
   const { trackers, lastRuns } = loadTrackers();
-  const proposals: Proposal[] = [...heavyProposals(), ...fromNetwork(ROOT, now)];
+  const proposals: Proposal[] = [...heavyProposals(), ...fromNetwork(ROOT, now), ...fromDrawer(ROOT, now)];
   const scoutFile = process.env.SCOUT_OUTPUT_FILE ?? '';
   if (scoutFile && existsSync(scoutFile)) {
     const runRef = `scout:${process.env.GITHUB_RUN_ID ?? now.toISOString().slice(0, 10)}`;
@@ -193,7 +204,16 @@ export function cmdRun(argv: string[], now = new Date(), gh: Gh = realGh): numbe
       ...shocks.map((s) => `- ${s.name} (${s.slug}), ${s.sightingCount} sightings, score ${rankScore(s, now).toFixed(2)}`)].join('\n');
     writeFileSync(process.env.SHOCK_FILE ?? '/tmp/story-queue-shock.txt', text);
   }
-  setOutput({ shock: shocks.length ? 'true' : 'false' });
+  // And once for each story that goes on in Other News.
+  const goingOn = state.stories.filter((s) => s.status === 'queued' && !s.shockAlertedAt && s.sightings.some((x) => x.source === 'drawer'));
+  for (const s of goingOn) s.shockAlertedAt = now.toISOString();
+  if (goingOn.length) {
+    const board = state.boardIssue ? ` https://github.com/${process.env.GITHUB_REPOSITORY ?? ''}/issues/${state.boardIssue}` : '';
+    const text = [`Other News: a story goes on and may deserve its own topic. Nothing is created until its box is ticked on the board.${board}`,
+      ...goingOn.map((s) => `- ${s.name} (${s.slug}): ${s.topic.slice(0, 300)}`)].join('\n');
+    appendFileSync(process.env.SHOCK_FILE ?? '/tmp/story-queue-shock.txt', `${shocks.length ? '\n\n' : ''}${text}`);
+  }
+  setOutput({ shock: shocks.length + goingOn.length ? 'true' : 'false' });
 
   const budget = budgetNow(state, now);
   const proposed = draftCandidates(state, budget, trackers, now);

@@ -37,3 +37,11 @@ describe('the drawer for news without a topic', () => {
     expect(prompt).toContain('`wide`, when present');
   });
 });
+
+describe('a name whose page a topic took', () => {
+  it('still has its line for who followed it', async () => {
+    const { loadNamesNow } = await import('../src/lib/names-now-node');
+    const ids = new Set(loadNamesNow().map((n) => n.slug));
+    for (const id of ['Q96', 'Q5771800', 'Q6126837']) expect(ids.has(id), id).toBe(true);
+  }, 60_000);
+});

@@ -211,6 +211,12 @@ export const TrackerConfigSchema = z.object({
    * in the network. One at most (tests/catch-all.test.ts).
    */
   catchAll: z.boolean().optional(),
+  /**
+   * What the topic is in the network: a `story`, with a beginning and a course
+   * (a war, an outbreak), or a `field` that has news (cancer, markets). Only
+   * where the rule of ontology/explorer.ts (`topicKind`) picks the wrong one.
+   */
+  kind: z.enum(['story', 'field']).optional(),
 
   // Tracker type classification
   trackerType: z.enum(['factual', 'institutional', 'historical']).optional(),

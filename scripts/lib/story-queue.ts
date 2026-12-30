@@ -86,7 +86,7 @@ const DAY_MS = 86_400_000;
 // ── Types ──
 
 export type StoryStatus = 'queued' | 'folded' | 'drafted' | 'expired' | 'rejected';
-export type SightingSource = 'network' | 'scout' | 'heavy' | 'manual' | 'migration';
+export type SightingSource = 'network' | 'drawer' | 'scout' | 'heavy' | 'manual' | 'migration';
 
 export interface Sighting {
   at: string;
@@ -495,7 +495,8 @@ export function step(state: QueueState, { ctx, lastRuns, now }: StepInput): Queu
       }
     }
     // A name of the network is told by several topics already: folding it into one would only hide it.
-    const spread = s.sightings.every((x) => x.source === 'network');
+    // One that goes on in the drawer (other-news) is there because the triage found no topic for it.
+    const spread = s.sightings.every((x) => x.source === 'network') || s.sightings.some((x) => x.source === 'drawer');
     if (s.status === 'queued' && !s.ownTracker && !spread && !isShock(s)) {
       const r = routeStory(s, ctx, now);
       if (r) {
