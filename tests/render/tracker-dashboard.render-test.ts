@@ -152,7 +152,10 @@ describe(`/${SLUG}/ in every locale`, () => {
       // It was on the screen four times: header, hero, latest events and ticker.
       // The headline may be an event's own title: the list of what is new then says it too, once.
       const headline = text(meta.heroHeadline).slice(0, 60);
-      const isEvent = timeline.some((era) => era.events.some((e) => text(e.title).startsWith(headline)));
+      const names = (d: { meta: typeof meta; timeline: typeof timeline }): boolean =>
+        d.timeline.some((era) => era.events.some((e) => text(e.title).startsWith(text(d.meta.heroHeadline).slice(0, 60))));
+      // In French and Portuguese the loader may leave that event in English while the page has its title translated.
+      const isEvent = names({ meta, timeline }) || names(loadTrackerData(SLUG, loadTrackerConfig(SLUG)!.eraLabel));
       const times = body.split(headline).length - 1;
       expect(times).toBeGreaterThanOrEqual(1);
       expect(times).toBeLessThanOrEqual(isEvent ? 2 : 1);
