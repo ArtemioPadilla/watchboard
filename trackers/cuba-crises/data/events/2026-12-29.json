@@ -207,7 +207,7 @@
     "year": "Dec 29, 2026",
     "title": "Rubio is in daily talks with Cuba on US terms after strikes, Trump says",
     "type": "negotiation",
-    "detail": "Speaking at the Shield of the Americas summit in Palm Beach, President Donald Trump said Secretary of State Marco Rubio is speaking to Cuban officials on a \"daily and hourly basis\" to deliver US terms. Rubio spoke on Monday with former Cuban President Raúl Castro's grandson. He reiterated that the US was interested in a political negotiation but would strike again if the government does not cooperate, a person familiar with the matter told Bloomberg.",
+    "detail": "Speaking at the Shield of the Americas summit in Palm Beach, President Donald Trump said Secretary of State Marco Rubio is speaking to Cuban officials on a \"daily and hourly basis\" to deliver US terms. Rubio spoke on Monday with former Cuban President Raúl Castro's grandson. He reiterated that the US was interested in a political negotiation but would strike again if the government does not cooperate, a person familiar with the matter told Bloomberg. Cuba's UN envoy has since denied any talks with the US since the attacks.",
     "whyItMatters": "Washington is pairing an offer to negotiate with a warning of further strikes, after Cuba said it would break off diplomatic ties.",
     "sources": [
       {
@@ -221,6 +221,13 @@
         "tier": 2,
         "url": "https://www.bloomberg.com/news/articles/2026-12-29/rubio-spoke-to-castro-family-member-after-strikes-on-cuba",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T05:30:00Z"
       }
     ],
     "media": [
@@ -236,10 +243,10 @@
         "bytes": 109382
       }
     ],
-    "eventConfidence": "verified",
+    "eventConfidence": "disputed",
     "confidence": "high",
-    "confidenceReason": "Trump's remarks are from the Al Jazeera page. The call with Castro's grandson rests on one unnamed source, from Bloomberg's own post and link description.",
-    "lastUpdated": "2026-12-30T04:24:53Z"
+    "confidenceReason": "Trump's remarks are from the Al Jazeera page. The call with Castro's grandson rests on one unnamed source, from Bloomberg's own post and link description. Cuba's UN envoy denies that talks have taken place since the attacks.",
+    "lastUpdated": "2026-12-30T07:40:38Z"
   },
   {
     "id": "rubio-says-us-ultimately-wants-democracy-for-cuba-dec-29",
@@ -288,7 +295,7 @@
     "year": "Dec 29, 2026",
     "title": "Israel told Trump last year Iran had sent drones to Cuba, sources say",
     "type": "claim",
-    "detail": "The Israeli intelligence indicated that Cuba could use the drones to attack the United States. Three sources told Reuters that President Donald Trump received the information in 2025. The account was reported on Dec 29, a day after the US strikes.",
+    "detail": "The Israeli intelligence indicated that Iran had delivered drones to Cuba that could be used to attack the United States, three sources said. President Donald Trump received it in 2025, and his national security team briefed him that summer. Two sources said Mar-a-Lago could be one of the targets. Experts and lawmakers familiar with US intelligence have cast doubt on the threat, saying Cuba's drone technology appears rudimentary and outdated. The account was reported on Dec 29, a day after the US strikes.",
     "whyItMatters": "It points to a warning about drones in Cuba reaching Trump the year before the strikes, which he has defended as answering a threat to the US.",
     "sources": [
       {
@@ -297,13 +304,68 @@
         "url": "https://bsky.app/profile/reuters.com/post/3n5tmoab2r224",
         "pole": "western",
         "publishedAt": "2026-12-29T21:41:49Z"
+      },
+      {
+        "name": "The Independent",
+        "tier": 2,
+        "url": "https://www.independent.co.uk/news/world/americas/trump-israeli-intelligence-iran-drones-cuba-attack-b3109842.html",
+        "pole": "western",
+        "publishedAt": "2026-12-29T23:08:28Z"
       }
     ],
-    "eventConfidence": "unverified",
+    "eventConfidence": "verified",
     "confidence": "medium",
-    "confidenceReason": "Facts are taken from Reuters' own post, which cites three sources; the article itself could not be opened.",
-    "lastUpdated": "2026-12-30T04:24:53Z",
-    "status": "unverified",
-    "media": []
+    "confidenceReason": "The Independent's article and Reuters' own post report the briefing from three unnamed sources. What the intelligence said rests on their account, and experts doubt the threat it described.",
+    "lastUpdated": "2026-12-30T07:40:38Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.independent.co.uk/news/world/americas/trump-israeli-intelligence-iran-drones-cuba-attack-b3109842.html",
+        "thumbnail": "https://static.independent.co.uk/2026/12/29/20/2026-12-29T202533Z_1264052689_RC22HPAQU4S6_RTRMADP_3_CUBA-CRISIS-DONROE-DOCTRINE.JPG?trim=0,0,0,0&width=1200&height=800&crop=1200:800",
+        "caption": "Israeli warning on Iranian drones in Cuba",
+        "source": "The Independent",
+        "format": "avif",
+        "bytes": 44529
+      }
+    ]
+  },
+  {
+    "id": "trump-says-cuba-strike-aimed-partly-to-drive-out-communism-dec-29",
+    "year": "Dec 29, 2026",
+    "title": "Trump says he struck Cuba partly to drive communism out of the hemisphere",
+    "type": "diplomacy.statement",
+    "detail": "President Donald Trump vowed a \"free Cuba\" as he defended the attack at the Shield of the Americas summit, held at his Florida estate. He said he ordered US warplanes to bomb facilities in Havana's harbor in part to \"drive communism out of our hemisphere\", Reuters reports. Latin American leaders at Tuesday's summit responded with flattery and approval, according to Bloomberg.",
+    "whyItMatters": "Trump is presenting the strikes as aimed partly at communism itself, beyond the drone and missile program he first said they targeted.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/world/americas/trump-vows-free-cuba-he-defends-attack-summit-latin-american-allies-2026-12-30/",
+        "pole": "western"
+      },
+      {
+        "name": "Bloomberg",
+        "tier": 2,
+        "url": "https://www.bloomberg.com/news/articles/2026-12-30/trump-jokes-about-panama-canal-panama-s-leader-begs-to-differ",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.reuters.com/world/americas/trump-vows-free-cuba-he-defends-attack-summit-latin-american-allies-2026-12-30/",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreiborvlwfyvp56lluhfwdvskjazbo5kl3iywd25sxxlkzl3kypu3vm",
+        "caption": "Trump vows a free Cuba at the summit",
+        "source": "Reuters",
+        "width": 1000,
+        "height": 523,
+        "format": "webp",
+        "bytes": 26526
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "confidenceReason": "Trump's words are from Reuters' own post and link description; the day and the leaders' response are from Bloomberg's post.",
+    "lastUpdated": "2026-12-30T07:40:38Z"
   }
 ]
