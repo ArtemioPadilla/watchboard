@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T08:43:52.454Z",
+  "updatedAt": "2026-12-30T08:44:43.294Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-24T08:37:23.548Z",
@@ -223,18 +223,25 @@
       }
     },
     "sudan-conflict": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
-        "aid-workers-killed",
-        "children-displaced",
-        "children-out-of-school",
-        "famine-risk",
-        "food-insecure",
-        "healthcare-facilities-hit",
-        "humanitarian-needs",
         "mass-graves",
-        "sexual-violence-cases"
-      ]
+        "refugees-neighboring"
+      ],
+      "checked": 6,
+      "found": 4,
+      "searches": 32,
+      "fetches": 33,
+      "notFoundStreak": {
+        "aid-workers-killed": 1,
+        "children-out-of-school": 1,
+        "famine-risk": 1,
+        "food-insecure": 1,
+        "healthcare-facilities-hit": 1,
+        "humanitarian-needs": 1,
+        "mass-graves": 2,
+        "refugees-neighboring": 1
+      }
     },
     "taiwan-conflict": {
       "lastAttempt": "2026-12-17T08:36:03.306Z",
@@ -322,17 +329,31 @@
       ]
     },
     "syria": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
         "displaced-persons",
         "hts-territory-control",
         "isis-attacks-2026-ytd",
-        "refugees-registered",
-        "sdf-integration-status",
-        "sdf-territory-control",
-        "total-war-dead",
-        "us-terrorism-designation-status"
-      ]
+        "israeli-strikes-incursions-since-assad-fall",
+        "military-depot-explosions-2026",
+        "sdf-territory-control"
+      ],
+      "checked": 6,
+      "found": 0,
+      "searches": 25,
+      "fetches": 24,
+      "notFoundStreak": {
+        "displaced-persons": 2,
+        "hts-territory-control": 2,
+        "isis-attacks-2026-ytd": 2,
+        "israeli-strikes-incursions-since-assad-fall": 1,
+        "military-depot-explosions-2026": 1,
+        "refugees-registered": 1,
+        "sdf-integration-status": 1,
+        "sdf-territory-control": 2,
+        "total-war-dead": 1,
+        "us-terrorism-designation-status": 1
+      }
     },
     "cancer-breakthroughs": {
       "lastAttempt": "2026-12-29T08:43:52.454Z",
@@ -347,17 +368,20 @@
       }
     },
     "super-el-nino-2026": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
-      "notFound": [
-        "hottest-year-odds-2026",
-        "india-monsoon-deficit",
-        "india-monsoon-seasonal-deficit",
-        "peru-anchovy-catch-decline",
-        "peru-anchovy-job-losses",
-        "singapore-psi-unhealthy",
-        "uk-metoffice-el-nino-superlative",
-        "wmo-son2026-nino34-forecast"
-      ]
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 16,
+      "fetches": 20,
+      "notFoundStreak": {
+        "hottest-year-odds-2026": 1,
+        "india-monsoon-deficit": 1,
+        "india-monsoon-seasonal-deficit": 1,
+        "peru-anchovy-catch-decline": 1,
+        "uk-metoffice-el-nino-superlative": 1,
+        "wmo-son2026-nino34-forecast": 1
+      }
     },
     "ecuador-narco-conflict": {
       "lastAttempt": "2026-12-19T08:35:11.585Z",
@@ -373,16 +397,22 @@
       ]
     },
     "hormuz-food-security-crisis": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
-        "acute_hunger_risk",
-        "bab_el_mandeb_transits",
-        "eu_fossil_import_bill",
         "opec_spare_capacity_locked",
-        "saudi_crude_export_decline",
-        "saudi_pipeline_status",
-        "war_risk_insurance"
-      ]
+        "saudi_crude_export_decline"
+      ],
+      "checked": 4,
+      "found": 2,
+      "searches": 34,
+      "fetches": 26,
+      "notFoundStreak": {
+        "acute_hunger_risk": 1,
+        "opec_spare_capacity_locked": 2,
+        "saudi_crude_export_decline": 2,
+        "saudi_pipeline_status": 1,
+        "war_risk_insurance": 1
+      }
     },
     "libya-conflict": {
       "lastAttempt": "2026-12-19T08:35:11.585Z",
@@ -410,18 +440,18 @@
       ]
     },
     "ceuta-schengen-crisis": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
-      "notFound": [
-        "ceti_overcapacity",
-        "ceuta_business_losses",
-        "confirmed_deaths",
-        "el_trampolin_relocation",
-        "emergency_economic_package",
-        "eu_emergency_migration_funds_requested",
-        "eu_states_border_controls",
-        "hate_speech_incidents",
-        "voluntary_returns"
-      ]
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
+      "notFound": [],
+      "checked": 10,
+      "found": 10,
+      "searches": 24,
+      "fetches": 36,
+      "notFoundStreak": {
+        "ceti_overcapacity": 1,
+        "confirmed_deaths": 1,
+        "emergency_economic_package": 1,
+        "voluntary_returns": 1
+      }
     },
     "mencho-cjng": {
       "lastAttempt": "2026-12-29T08:43:52.454Z",
@@ -441,18 +471,19 @@
       }
     },
     "somalia-conflict": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
-      "notFound": [
-        "aussom-troops",
-        "conflict-events-annual",
-        "food-insecure",
-        "idp-population",
-        "piracy-hostages-2026",
-        "shabaab-revenue",
-        "sna-strength",
-        "territorial-control",
-        "us-airstrikes-total"
-      ]
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
+      "notFound": [],
+      "checked": 4,
+      "found": 4,
+      "searches": 19,
+      "fetches": 26,
+      "notFoundStreak": {
+        "aussom-troops": 1,
+        "food-insecure": 1,
+        "idp-population": 1,
+        "piracy-hostages-2026": 1,
+        "us-airstrikes-total": 1
+      }
     },
     "drc-conflict": {
       "lastAttempt": "2026-12-19T08:35:11.585Z",
@@ -773,28 +804,20 @@
       }
     },
     "russian-fuel-crisis": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
         "diesel-refineries-curtailed",
-        "moscow-station-availability",
         "population-affected",
-        "refining-capacity-offline",
-        "regions-affected",
-        "regions-under-rationing",
         "states-of-emergency"
       ],
-      "checked": 10,
-      "found": 3,
-      "searches": 5,
-      "fetches": 4,
+      "checked": 9,
+      "found": 6,
+      "searches": 40,
+      "fetches": 24,
       "notFoundStreak": {
-        "diesel-refineries-curtailed": 1,
-        "moscow-station-availability": 1,
-        "population-affected": 1,
-        "refining-capacity-offline": 1,
-        "regions-affected": 1,
-        "regions-under-rationing": 1,
-        "states-of-emergency": 1
+        "diesel-refineries-curtailed": 2,
+        "population-affected": 2,
+        "states-of-emergency": 2
       }
     },
     "battery-revolution": {
@@ -821,23 +844,17 @@
       }
     },
     "gaza-war": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
-        "buildings-destroyed-gaza",
-        "famine-risk-ipc",
-        "healthcare-facilities-damaged",
-        "hostages-remaining",
-        "idf-soldiers-killed",
-        "israelis-killed-oct7"
+        "healthcare-facilities-damaged"
       ],
-      "checked": 8,
-      "found": 2,
-      "searches": 7,
-      "fetches": 5,
+      "checked": 2,
+      "found": 1,
+      "searches": 34,
+      "fetches": 54,
       "notFoundStreak": {
         "buildings-destroyed-gaza": 1,
-        "famine-risk-ipc": 1,
-        "healthcare-facilities-damaged": 1,
+        "healthcare-facilities-damaged": 2,
         "hostages-remaining": 1,
         "idf-soldiers-killed": 1,
         "israelis-killed-oct7": 1
@@ -1040,12 +1057,22 @@
       "notFound": 16,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-30T08:44:43.294Z",
+      "trackers": 8,
+      "checked": 43,
+      "changed": 20,
+      "verified": 9,
+      "notFound": 14,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "share 32 % is under 50 %",
+    "reason": "share 28 % is under 50 %",
     "ran": 8
   }
 }

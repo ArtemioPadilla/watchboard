@@ -24,15 +24,15 @@
   {
     "id": "bab_el_mandeb_transits",
     "label": "Bab el-Mandeb Daily Transits",
-    "value": "27/day",
+    "value": "24/day",
     "color": "red",
-    "source": "Kpler via Reuters (MarineLink, Sep 24, 2026)",
+    "source": "Palaemon Maritime, citing JMIC (Dec 28, 2026)",
     "contested": false,
-    "delta": "10-day average of 26",
+    "delta": "Against about 61/day in 2023",
     "trend": "down",
-    "lastUpdated": "2026-09-24",
-    "sourceUrl": "https://www.marinelink.com/news/hormuz-shipping-traffic-remains-below-543233",
-    "deltaNote": "Commodity vessels on Wednesday, September 23."
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://palaemonmaritime.com/post/maritime-security-report-21st-27th-december-2026",
+    "deltaNote": "JMIC average for Dec 24 to 26, 2026 (72 transits). Not comparable with the earlier Kpler count of commodity vessels."
   },
   {
     "id": "us_diesel_price",
@@ -148,12 +148,18 @@
   {
     "id": "eu_fossil_import_bill",
     "label": "EU Extra Fossil Import Cost",
-    "value": "€22bn+",
+    "value": "€127bn",
     "color": "amber",
-    "source": "European Commission / Fortune (Apr 2026)",
+    "source": "Eunews (Nov 3, 2026)",
+    "sourceUrl": "https://www.eunews.it/en/2026/11/03/von-der-leyen-the-closure-of-hormuz-has-cost-the-eu-an-extra-127-billion-euros/",
     "contested": false,
-    "deltaNote": "Over a six-week stretch of the crisis",
+    "deltaDetail": {
+      "value": 21,
+      "direction": "up",
+      "period": "since Oct 16, 2026"
+    },
+    "deltaNote": "Extra cost of imported fossil fuels since the Strait of Hormuz closed, as stated by Commission President von der Leyen on Nov 3, 2026.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T04:00:00Z"
+    "lastUpdated": "2026-12-30"
   }
 ]

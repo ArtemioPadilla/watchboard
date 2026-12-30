@@ -2,13 +2,14 @@
   {
     "id": "total-deaths",
     "label": "Estimated Deaths",
-    "value": "150,000+",
+    "value": "200,000+",
     "color": "red",
-    "source": "US Special Envoy / UN estimates",
+    "source": "Al Jazeera, aid workers' estimate (Dec 20, 2026)",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says",
     "contested": true,
-    "contestNote": "Estimates range from more than 40,000 (UN) to 400,000 (US envoy estimate); 90% of Khartoum deaths go unrecorded. A UN Human Rights Council Fact-Finding Mission report (Sept 3, 2026) separately documented at least 59,000 conflict deaths as a corroborated floor estimate, alongside evidence of transnational networks fueling the war.",
+    "contestNote": "Aid workers' estimate of people killed since April 2023; there is no agreed count. Some estimates run as high as 400,000, while the UN Fact-Finding Mission has documented at least 59,000 deaths.",
     "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "displaced-total",
@@ -60,12 +61,14 @@
   {
     "id": "children-displaced",
     "label": "Displaced Children",
-    "value": "6 million+",
+    "value": "~5 million",
     "color": "amber",
-    "source": "UNICEF 2024",
+    "source": "UNICEF Sudan emergency page, mid-2026 figure (updated Aug 3, 2026)",
+    "sourceUrl": "https://www.unicef.org/emergencies/emergency-response-sudan",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "UNICEF's figure for children among about 15 million people displaced by mid-2026. Its December 2026 appeal says over half of the more than 8.6 million still displaced inside Sudan are children.",
+    "trend": "down",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "children-out-of-school",
@@ -144,11 +147,12 @@
     "label": "Sexual Violence Cases (Reported)",
     "value": "3,396+",
     "color": "red",
-    "source": "MSF Darfur (Jan 2024–Nov 2025) / UN FFM 2024",
+    "source": "MSF report on Darfur, Jan 2024–Nov 2025 (Mar 31, 2026)",
+    "sourceUrl": "https://www.doctorswithoutborders.org/latest/no-safe-place-women-and-girls-darfur",
     "contested": true,
     "contestNote": "MSF treated 3,396 survivors (97% women/girls) in Darfur alone Jan 2024–Nov 2025 — called 'only a fraction of the true scale.' RSF fighters consistently identified as perpetrators.",
     "trend": "up",
-    "lastUpdated": "2026-03-31T12:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "aid-workers-killed",
@@ -189,10 +193,11 @@
     "label": "Registered Missing Persons",
     "value": "11,000+",
     "color": "amber",
-    "source": "ICRC, September 7, 2026",
+    "source": "ICRC figure, Al Jazeera (Nov 29, 2026)",
+    "sourceUrl": "https://aljazeera.com/features/2026/11/29/sudans-disappeared-displacement-and-detainment-tears-families-apart",
     "contested": false,
     "contestNote": "Over 9,000 of the 11,000+ active missing-person cases opened since April 2023, a roughly 40% increase over the past year. ICRC resolved 613 cases in H1 2026 and helped 38,500+ families reconnect. Reports indicate 20,000+ bodies recovered and buried in Khartoum without formal records.",
     "trend": "up",
-    "lastUpdated": "2026-09-07T15:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   }
 ]

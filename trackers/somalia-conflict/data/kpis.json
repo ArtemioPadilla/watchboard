@@ -2,27 +2,39 @@
   {
     "id": "territorial-control",
     "label": "Al-Shabaab Territorial Control",
-    "value": "~20% of Somalia",
+    "value": "~30% of Somalia",
     "color": "red",
-    "source": "ACLED / SIPRI 2024",
+    "source": "International Institute for Counter-Terrorism (Nov 30, 2026)",
+    "sourceUrl": "https://ict.org.il/al-shabaab-in-somalia-a-situational-overview/",
     "contested": true,
-    "contestNote": "Al-Shabaab claims broader rural influence; SNA disputes any meaningful control figures",
-    "delta": "Down from ~40% in 2011",
-    "deltaNote": "Despite losses, group maintains shadow governance in rural south/central",
-    "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00.000Z"
+    "contestNote": "Estimated share of territory, mainly rural areas in the south and center. Estimates differ with how control is defined.",
+    "delta": "+10 points vs the earlier ~20% estimate",
+    "deltaNote": "The difference reflects a new source and estimate. It is not a measured gain of 10 points since March.",
+    "deltaDetail": {
+      "value": 10,
+      "direction": "up",
+      "period": "since Mar 2026"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "conflict-events-annual",
     "label": "Annual Conflict Events (ACLED)",
-    "value": "3,400+",
+    "value": "4,676",
     "color": "red",
-    "source": "ACLED 2024 Annual Data",
+    "source": "EUAA (Jun 2026), ACLED data for Apr 2025 to Mar 2026",
+    "sourceUrl": "https://www.euaa.europa.eu/somalia-security-situation/14-recent-overall-security-trends",
     "contested": false,
-    "delta": "+12% vs 2022",
-    "deltaNote": "Increase driven by SNA/clan militia offensives and Al-Shabaab counter-attacks",
+    "delta": "+1,276 vs the earlier 2024 figure",
+    "deltaNote": "Counts battles, explosions or remote violence, and violence against civilians. The April to March window differs from the earlier 2024 figure.",
+    "deltaDetail": {
+      "value": 1276,
+      "direction": "up",
+      "period": "since 2024"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "idp-population",
@@ -58,13 +70,14 @@
   {
     "id": "shabaab-revenue",
     "label": "Al-Shabaab Annual Revenue",
-    "value": "$200M+",
+    "value": "Up to $200M",
     "color": "red",
-    "source": "UN Monitoring Group 2024 / Africa Center for Strategic Studies",
+    "source": "Hudson Institute (Dec 2, 2026)",
+    "sourceUrl": "https://www.hudson.org/national-security-defense/al-shabaabs-resilience-how-somalias-political-divisions-sustain",
     "contested": true,
-    "contestNote": "Includes Houthi-linked revenue sharing since 2024; FGS claims lower; charcoal, taxation, piracy, and extortion documented",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00.000Z"
+    "contestNote": "Upper estimate, mainly from extortion and racketeering. The International Institute for Counter-Terrorism puts it near $100 million, and Somalia's government says under $80 million for 2025. UN monitors reported in Aug 2026 that Mogadishu collections had fallen.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "aussom-troops",
@@ -105,14 +118,21 @@
   {
     "id": "sna-strength",
     "label": "SNA Estimated Strength",
-    "value": "~24,000",
+    "value": "~42,000 active",
     "color": "green",
-    "source": "IISS Military Balance 2024",
+    "source": "World Bank, Somalia Public Finance Review 2026 (Oct 2026)",
+    "sourceUrl": "https://documents1.worldbank.org/curated/en/099102326094041752/txt/P512884-93cea1a5-7363-4a2e-8a68-f289009bc4e3.txt",
     "contested": true,
-    "contestNote": "Ghost soldier problem; actual combat-ready forces significantly lower; payroll fraud endemic",
-    "delta": "Growing with clan militia integration",
+    "contestNote": "Active personnel from a late-2025 verification. The army payroll listed 47,438 and HR records about 51,600, of whom about 9,600 were not active, verified or deployable.",
+    "delta": "+18,000 vs the IISS 2024 estimate",
+    "deltaNote": "The difference reflects a new source and counting method, not measured growth of 18,000.",
+    "deltaDetail": {
+      "value": 18000,
+      "direction": "up",
+      "period": "since 2024"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "piracy-hostages-2026",

@@ -2,13 +2,14 @@
   {
     "id": "regions-affected",
     "label": "Regions with fuel shortages",
-    "value": "78 of 83",
+    "value": "82 of 83",
     "color": "red",
-    "source": "Novaya Gazeta / Wikipedia tracker, Jul 2026",
+    "source": "UA.NEWS, citing Malcontent News (Dec 10, 2026)",
     "contested": true,
-    "contestNote": "Estimates vary by source and date: Novaya Gazeta counted 78 of 83 regions plus occupied territories on Jul 2 2026; some reports of Russian-controlled territory (incl. occupied regions) put it at 88 of 89.",
+    "contestNote": "Malcontent News reported supply problems in every region except Chukotka, which had no data; any local shortage counts. Region-level sales limits are far fewer: 7×7 counted at least eight on Dec 7.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://ua.news/en/war-vs-rf/u-rosiyi-fiksuiut-pereboyi-z-postachanniam-palnogo-maizhe-v-usikh-regionakh"
   },
   {
     "id": "population-affected",
@@ -23,13 +24,14 @@
   {
     "id": "refining-capacity-offline",
     "label": "Refining capacity disabled",
-    "value": "20–43%",
+    "value": "Over 50%",
     "color": "amber",
-    "source": "IEA / Ukraine General Staff / Finnish President Stubb, Jul 2026",
+    "source": "IEA December Oil Market Report via Rigzone (Dec 12, 2026)",
     "contested": true,
-    "contestNote": "IEA says \"more than 20%\"; Ukraine's General Staff claims 42.74%; Finnish President Alexander Stubb estimated 40%. Reuters separately found overall national processing down only 3–6%, as unaffected refineries partly compensated.",
+    "contestNote": "IEA estimate of crude distillation capacity offline as of Nov 30. Industry sources told Reuters that first-half December processing was about half of nominal capacity.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.rigzone.com/news/iea_sees_russian_refining_at_decades_low-12-dec-2026-185295-article"
   },
   {
     "id": "gasoline-retail-price",
@@ -134,26 +136,32 @@
   {
     "id": "regions-under-rationing",
     "label": "Regions with active fuel-sale rationing",
-    "value": "63 of 85 (+19 localized)",
+    "value": "At least 16 regions",
     "color": "red",
-    "source": "TASS / RBC-Ukraine, Aug 23 2026",
-    "contested": false,
-    "delta": "+4",
-    "deltaNote": "Up from 59 regions on Aug 20; Putin acknowledged 'certain inconveniences' the same day",
+    "source": "Kyiv Post (Dec 2, 2026)",
+    "contested": true,
+    "contestNote": "Kyiv Post's minimum includes occupied territories; 7×7 counted at least eight regions on Dec 7. Network-wide caps by major fuel chains reach further, and these counts are not comparable with August's 63.",
     "trend": "up",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.kyivpost.com/post/91887"
   },
   {
     "id": "moscow-station-availability",
     "label": "Moscow-area gasoline station availability",
-    "value": "~20-23% of stations",
+    "value": "26–34% of stations",
     "color": "red",
-    "source": "Meduza (GdeBenz app data), Aug 18-19 2026",
+    "source": "Benzonavt driver-report tracker (Dec 30, 2026)",
     "contested": false,
-    "delta": "-63pp",
-    "deltaNote": "Moscow region fell from 62% (Aug 6) to 23% (Aug 19); Moscow city fell from 53% to ~20% over the same window",
+    "delta": "-31pp",
+    "deltaDetail": {
+      "value": -31,
+      "direction": "down",
+      "period": "since Dec 23 (AI-92)"
+    },
+    "deltaNote": "Moscow city only: AI-95 was at 26% and AI-92 at 34% of 767 stations on Dec 30. AI-92 had reached 65% on Dec 22–23.",
     "trend": "down",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://benzonavt.ru/city/moskva"
   },
   {
     "id": "gasoline-output-vs-demand",
@@ -182,24 +190,30 @@
   {
     "id": "ai92-ai95-station-unavailability",
     "label": "Stations lacking AI-92 / AI-95",
-    "value": "45% / 53% of stations",
+    "value": "69% / 83% of stations",
     "color": "red",
-    "source": "Novaya Gazeta Europe via UA.News, Sep 17 2026",
+    "source": "MEN TODAY, citing Benzonavt data (Dec 30, 2026)",
     "contested": false,
-    "delta": "+12pp / +15pp",
-    "deltaNote": "Up from 33% (AI-92) / 38% (AI-95) unavailable at end of August; stations with sales restrictions now 11-12%, queues reported at 20-27% of stations, worst in St. Petersburg/Leningrad Oblast",
+    "delta": "+9pp / +16pp",
+    "deltaDetail": {
+      "value": 16,
+      "direction": "up",
+      "period": "since early Oct 2026 (AI-95)"
+    },
+    "deltaNote": "Benzonavt found AI-92 at 31% and AI-95 at 17% of operating stations on Dec 30, against 40% and 33% in early October.",
     "trend": "up",
-    "lastUpdated": "2026-09-17T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.mentoday.ru/life/news/30-12-2026/ceny-derjatsya-a-benzina-vse-menshe-chto-proishodit-s-toplivom-v-rossii-v-konce-goda/"
   },
   {
     "id": "moscow-kapotnya-refinery-hit",
     "label": "Moscow's Fuel Lost With the Kapotnya Refinery",
     "value": "40%",
     "color": "red",
-    "source": "Kyiv Post / Ukrainska Pravda / Militarnyi, Sep 20-21 2026",
+    "source": "Kyiv Post (Sep 20, 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-09-23T00:00:00Z",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.kyivpost.com/post/84927"
   }
 ]

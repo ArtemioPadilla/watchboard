@@ -134,13 +134,14 @@
   {
     "id": "famine-risk-ipc",
     "label": "Population at IPC Phase 5 (Catastrophe) Risk",
-    "value": "~10% of population",
+    "value": "0 people",
     "color": "red",
-    "source": "OCHA oPt / IPC / FEWS NET (Aug 2026)",
+    "source": "UN OCHA, citing the IPC (Jul 31, 2026)",
     "contested": true,
-    "contestNote": "OCHA's Justin Brady said in August 2026 that ~10% of Gaza's population is on the edge of starvation. Israel disputes the famine characterization.",
-    "trend": "up",
-    "lastUpdated": "2026-08-06T00:00:00.000Z"
+    "contestNote": "IPC count for Apr 16 to Jun 30, 2026, from the latest published analysis, which put 212,000 people (about 10%) in Phase 4 Emergency. The earlier ~10% figure matches that Phase 4 group, not Phase 5. Israel has disputed IPC famine findings.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.ochaopt.org/content/humanitarian-situation-report-31-july-2026"
   },
   {
     "id": "reconstruction-cost-estimate",
