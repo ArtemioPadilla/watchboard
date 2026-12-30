@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-30T14:12:48Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "germany"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://elpais.com/internacional/2026-12-30/la-fiscalia-de-alemania-apunta-a-un-feminicidio-como-posible-causa-del-derrumbe-de-un-edificio-que-dejo-ocho-muertos.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYXh2eUNDNkVHWFlaVWhCNVNteENlQVhUQzhFQ0I5NkhWSGNrTkc5OEVOY2dhbXU2MzkwNTJnWWNhZnBPWnVFUklTdjh3cnZBVVpxUkJJYW5RUElRcGlnNkJFeDlrQk5oTDNDdXd2TzBTRGJJWjRQc0dTQmQ2THJsNk1vQjk?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
