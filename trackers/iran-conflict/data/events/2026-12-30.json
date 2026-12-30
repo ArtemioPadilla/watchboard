@@ -42,5 +42,45 @@
     "eventConfidence": "unverified",
     "status": "unverified",
     "confidenceReason": "Only The Defense Post (tier 3) article was read, relaying Iranian military statements. The ANI News page could not be opened; only its headline was seen. An independently read tier 1-2 source or second outlet is missing, and no independent confirmation of any mine strike exists."
+  },
+  {
+    "id": "iran-state-media-accuses-israel-killing-two-scientists-near-tehran-2026-12-30",
+    "year": "Dec 30, 2026",
+    "title": "Iranian state media accuses Israel of killing two scientists near Tehran",
+    "type": "diplomacy.statement",
+    "detail": "The accusation, made on Wednesday, concerns a Dec 20 car bombing west of Tehran. Tasnim, an agency affiliated with the Islamic Revolutionary Guard Corps, named one victim as Ali Asghar Abhari, a scientist and member of the Basij paramilitary force. The other was Reza Shahrabi Farahani, an engineer also described as a scientist. Tasnim had first described the victims as a senior technology specialist and his driver. Israel has not confirmed carrying out the operation. Shahrabi Farahani's funeral is due in Tehran on Dec 31, and Abhari's burial in Tabriz on Jan 1, 2027. Axios has reported that Shahrabi Farahani was involved in Iran's chemical weapons program, an allegation Tehran has denied.",
+    "whyItMatters": "It is the first time Iranian state media have blamed Israel for the Dec 20 blast, which they first reported without saying who was responsible.",
+    "sources": [
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/israel-behind-assassination-of-scientist-near-tehran-iran-state-media/article71872867.ece",
+        "pole": "eastern",
+        "publishedAt": "2026-12-30T13:17:12Z"
+      },
+      {
+        "name": "Iran International",
+        "tier": 2,
+        "url": "https://www.iranintl.com/en/202612304041",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T12:00:26Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.iranintl.com/en/202612304041",
+        "thumbnail": "https://i.iranintl.com/images/rdk9umy0/production/18760bd823a6751c2f279b5a3ba6fb0216ce01c6-2560x1440.jpg?rect=0,48,2560,1344&w=1200&h=630&q=66&fit=max&auto=format",
+        "caption": "Iran names second scientist killed in Dec 20 bombing",
+        "source": "Iran International",
+        "width": 1200,
+        "height": 630,
+        "format": "jpeg",
+        "bytes": 65818
+      }
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The Hindu and Iran International both report Iranian state media's accusation. Israel's responsibility rests on that claim alone and Israel has not confirmed it."
   }
 ]
