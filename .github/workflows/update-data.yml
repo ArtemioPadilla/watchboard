@@ -25,6 +25,12 @@ concurrency:
   group: nightly-data-update
   cancel-in-progress: false
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   # ── Phase 1: Resolve eligible trackers + generate shared context ──
   resolve:
@@ -1778,9 +1784,38 @@ jobs:
         if: steps.validate.outputs.valid == 'false' && steps.revalidate.outputs.valid != 'true'
         run: npx tsx scripts/ci/hold-broken-trackers.ts schema --held-dir /tmp/held
 
+      - name: Dedupe event IDs
+        # Two events with one ID share a permalink, so only one gets a page.
+        # validate-tracker-data fails on them, but only in deploy.yml, after
+        # the data is on main: merge/rename them before committing. A no-op on
+        # clean data; a crash must not cost the night's data commit.
+        if: |
+          steps.changes.outputs.changed == 'true' && (
+            steps.validate.outputs.valid == 'true' ||
+            steps.revalidate.outputs.valid == 'true' ||
+            steps.hold_schema.outputs.valid == 'true'
+          )
+        continue-on-error: true
+        run: npx tsx scripts/dedupe-event-ids.ts || echo "::warning::dedupe-event-ids failed; any duplicate will fail deploy.yml's validate gate"
+
+      - name: Hold back the trackers deploy would refuse
+        id: hold_data
+        # deploy.yml stops on more than Zod: repeated KPI ids, a map point away
+        # from its place, one figure with two values, a person with two offices.
+        # The settle steps above fix most of it, and all of them may fail
+        # without failing the night, so what is left is looked for here (#866).
+        # A crash of the validator is a warning: deploy.yml still runs it.
+        if: |
+          steps.changes.outputs.changed == 'true' && (
+            steps.validate.outputs.valid == 'true' ||
+            steps.revalidate.outputs.valid == 'true' ||
+            steps.hold_schema.outputs.valid == 'true'
+          )
+        run: npx tsx scripts/ci/hold-broken-trackers.ts data --held-dir /tmp/held || echo "::warning::could not check what deploy.yml checks"
+
       - name: Keep what was held back
         # What those trackers had written, for whoever wants to recover it.
-        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '') }}
+        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '' || steps.hold_data.outputs.held != '') }}
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -1790,16 +1825,17 @@ jobs:
           if-no-files-found: ignore
 
       - name: Alert about held trackers
-        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '') }}
+        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '' || steps.hold_data.outputs.held != '') }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }} ${{ steps.hold_data.outputs.held }}
           CAUSE_JSON: ${{ steps.json_check.outputs.cause }}
           CAUSE_SCHEMA: ${{ steps.hold_schema.outputs.cause }}
+          CAUSE_DATA: ${{ steps.hold_data.outputs.cause }}
         run: |
-          bash scripts/ci/ops-alert.sh "⚠️ Nightly: held back $(echo "$HELD" | xargs) (the other trackers go on). ${CAUSE_JSON} ${CAUSE_SCHEMA} Their data is in this run's held-trackers artifact; they are due again tomorrow."
+          bash scripts/ci/ops-alert.sh "⚠️ Nightly: held back $(echo "$HELD" | xargs) (the other trackers go on). ${CAUSE_JSON} ${CAUSE_SCHEMA} ${CAUSE_DATA} Their data is in this run's held-trackers artifact; they are due again tomorrow."
 
       - name: Build gate (catch runtime errors Zod misses)
         id: build_check
@@ -1839,16 +1875,6 @@ jobs:
         env:
           RESOLVED_SLUGS: ${{ needs.resolve.outputs.slugs }}
         run: npx tsx scripts/stamp-provenance.ts --trackers "$RESOLVED_SLUGS" --pipeline update-data
-
-      - name: Dedupe event IDs
-        # Two events with one ID share a permalink, so only one gets a page.
-        # validate-tracker-data fails on them, but only in deploy.yml, after
-        # the data is on main: merge/rename them before committing. A no-op on
-        # clean data; a crash must not cost the night's data commit.
-        if: |
-          steps.build_check.outputs.build_ok == 'true'
-        continue-on-error: true
-        run: npx tsx scripts/dedupe-event-ids.ts || echo "::warning::dedupe-event-ids failed; any duplicate will fail deploy.yml's validate gate"
 
       - name: Normalise new ontology data
         # New raw event types get a provisional alias and the topics audit
@@ -1928,7 +1954,7 @@ jobs:
           VALIDATE_VALID: ${{ steps.validate.outputs.valid }}
           REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid }}
           HOLD_VALID: ${{ steps.hold_schema.outputs.valid }}
-          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }} ${{ steps.hold_data.outputs.held }}
           VALIDATE_ERRORS: ${{ steps.validate.outputs.error_count || 0 }}
           REVALIDATE_ERRORS: ${{ steps.revalidate.outputs.error_count || 0 }}
           RESOLVED_SLUGS: ${{ needs.resolve.outputs.slugs || '' }}
@@ -2330,7 +2356,7 @@ jobs:
           SCHEMA_VALID: ${{ steps.validate.outputs.valid || 'skipped' }}
           FIX_OUTCOME: ${{ steps.fix_agent.outcome || 'skipped' }}
           REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid || 'skipped' }}
-          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }} ${{ steps.hold_data.outputs.held }}
         run: |
           echo "## Nightly Data Update Report" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY

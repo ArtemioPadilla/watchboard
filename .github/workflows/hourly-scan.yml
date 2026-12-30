@@ -31,6 +31,12 @@ concurrency:
 permissions:
   contents: read
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   # Minimum interval between heavy scans, whoever triggers them. Reads
   # lastHeavyScan from state/hourly-scan at run time (ADR-0005; not the
@@ -1562,6 +1568,13 @@ jobs:
         # rather than leaving deploy.yml's validate gate to find them on main.
         continue-on-error: true
         run: npx tsx scripts/dedupe-event-ids.ts --tracker "$TRACKER" || echo "::warning::dedupe-event-ids failed for $TRACKER"
+
+      - name: Check what the deploy checks
+        # deploy.yml refuses more than Zod does (repeated KPI ids, a point off
+        # its place, one figure with two values), and it follows this commit.
+        # Red here costs this update; on main it would stop the whole site.
+        if: matrix.entry.type == 'update' && format('{0}', steps.update_outcome.outputs.changed) != '0'
+        run: npx tsx scripts/ci/hold-broken-trackers.ts data --tracker "$TRACKER" --check-only
 
       - name: Feed the graph
         # Entities, event types and happenings for the events this job wrote,

@@ -26,12 +26,12 @@ function TriageLogBoardInner({ logUrl }: Props) {
   const [scanFilter, setScanFilter] = useState<'all' | 'light' | 'heavy'>('all');
   const [minScore, setMinScore] = useState(0);
 
-  // Older weekly archive files (triage-log-YYYY-Www.json), loaded on demand.
+  // Older days and weeks (triage-log-{YYYY-MM-DD|YYYY-Www}-view.json), loaded on demand.
   const [archiveEntries, setArchiveEntries] = useState<TriageLogEntry[]>([]);
   const [loadedWeeks, setLoadedWeeks] = useState<string[]>([]);
   const [loadingWeek, setLoadingWeek] = useState(false);
 
-  const PAGE_SIZE = 200;
+  const PAGE_SIZE = 60;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
@@ -42,10 +42,11 @@ function TriageLogBoardInner({ logUrl }: Props) {
       .catch((e) => setError(String(e)));
   }, [logUrl]);
 
-  // Archive weeks not yet loaded, newest first.
+  // Not yet loaded, newest first: the days of the current log, then its weekly archive.
   const remainingWeeks = useMemo(() => {
     const weeks = log?.weeks ?? [];
-    return [...weeks].sort().reverse().filter((w) => !loadedWeeks.includes(w));
+    const isWeek = (w: string): number => Number(w.includes('W'));
+    return [...weeks].sort((a, b) => isWeek(a) - isWeek(b) || (a < b ? 1 : -1)).filter((w) => !loadedWeeks.includes(w));
   }, [log, loadedWeeks]);
 
   const loadOlderWeek = () => {
@@ -60,7 +61,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
         setArchiveEntries((prev) => [...prev, ...(Array.isArray(j.entries) ? j.entries : [])]);
         setLoadedWeeks((prev) => [...prev, week]);
       })
-      .catch((e) => setError(`Failed to load week ${week}: ${e}`))
+      .catch((e) => setError(`Failed to load ${week}: ${e}`))
       .finally(() => setLoadingWeek(false));
   };
 
@@ -226,7 +227,7 @@ function TriageLogBoardInner({ logUrl }: Props) {
                 : `Load older entries (${remainingWeeks[0]})`}
             </button>
             <span style={{ marginLeft: 10, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-              {remainingWeeks.length} archived week{remainingWeeks.length === 1 ? '' : 's'} available
+              {remainingWeeks.length} older file{remainingWeeks.length === 1 ? '' : 's'} available
             </span>
           </div>
         )}

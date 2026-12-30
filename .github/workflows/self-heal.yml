@@ -169,6 +169,8 @@ jobs:
       - name: Quota probe
         id: quota_probe
         continue-on-error: true
+        env:
+          CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1' # one word needs no project guide
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
         with:
           github_token: ${{ github.token }}
@@ -243,8 +245,9 @@ jobs:
 
             How to work:
             - Read the workflow file and the scripts its failing step runs before
-              changing anything. CLAUDE.md and docs/silent-failure-patterns.md
-              describe the pipeline and its known traps.
+              changing anything. docs/guide/workflows.md, docs/guide/pipelines.md
+              and docs/silent-failure-patterns.md describe the pipeline and its
+              known traps.
             - Change only what this failure needs: no refactors, no new
               dependencies, no new secrets or permissions, nothing under trackers/,
               public/_hourly/, public/_metrics/ or public/_social/.

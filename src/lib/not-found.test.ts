@@ -47,6 +47,12 @@ describe('the 404 page', () => {
     expect(addressesLike('/wb/es/today/', '/wb/')[0]).toBe('/wb/es/hoy/');
   });
 
+  it('knows the Spanish word for a page whose address stayed in English', () => {
+    expect(addressesLike('/es/buscar/')).toEqual(['/es/search/', '/search/']);
+    expect(addressesLike('/wb/buscar', '/wb/')[0]).toBe('/wb/es/search/');
+    expect(addressesLike('/es/fuentes/')).toEqual(['/es/sources/', '/sources/']);
+  });
+
   it('finds the topic an address was written for', () => {
     const topics: TopicNames[] = [
       { slug: 'ice-history', names: ['ICE', 'ice history'], label: {} },

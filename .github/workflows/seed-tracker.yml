@@ -22,6 +22,12 @@ permissions:
   # `gh workflow run deploy.yml` after the push (B-03).
   actions: write
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   seed:
     runs-on: ubuntu-latest
@@ -478,6 +484,14 @@ jobs:
             exit 1
           fi
           echo "valid=true" >> $GITHUB_OUTPUT
+
+      - name: Check what the deploy checks
+        # Zod, repeated ids, places, figures: deploy.yml runs this validator
+        # and would stop the whole site on what gets past here (#865).
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true' && steps.validate_schemas.outputs.valid == 'true'
+        run: |
+          npx tsx scripts/dedupe-event-ids.ts --tracker "$TRACKER_SLUG"
+          npx tsx scripts/ci/hold-broken-trackers.ts data --tracker "$TRACKER_SLUG" --check-only
 
       - name: Commit and push
         id: push
