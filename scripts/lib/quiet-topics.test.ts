@@ -36,6 +36,10 @@ describe('holdQuiet', () => {
     expect(go([up('new', 'a')], last, { readers: new Map() }).heldNow).toEqual([]);
   });
 
+  it('the drawer for news without a topic never waits', () => {
+    expect(go([up('new', 'a')], { last: { new: at(-1).toISOString() } }, { exempt: (s) => s === 'new' }).heldNow).toEqual([]);
+  });
+
   it('a topic that closed gives up what it held', () => {
     const r = go([], { last: { quiet: at(-30).toISOString() }, held: { quiet: [up('quiet', 'a').data] } }, { open: () => false });
     expect(r.run).toEqual([]);

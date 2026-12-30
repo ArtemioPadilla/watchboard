@@ -204,6 +204,14 @@ export const TrackerConfigSchema = z.object({
   /** Which of the four pages the topic gets, when the rule of src/lib/page-frame.ts picks the wrong one. */
   frame: z.enum(PAGE_FRAMES).optional(),
 
+  /**
+   * The topic for news that has none (other-news): a drawer, not a subject.
+   * It takes what the triage sends it and nothing else: no nightly research,
+   * no refresh, no pulse, no freezer, no keywords or names of its own, no dot
+   * in the network. One at most (tests/catch-all.test.ts).
+   */
+  catchAll: z.boolean().optional(),
+
   // Tracker type classification
   trackerType: z.enum(['factual', 'institutional', 'historical']).optional(),
 

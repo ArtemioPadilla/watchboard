@@ -72,7 +72,7 @@ export function loadTrackers(root = ROOT): { trackers: TrackerInfo[]; lastRuns: 
     trackers.push({
       slug: c.slug ?? slug, name: c.name ?? slug, status: c.status ?? 'active', country: c.country,
       temporal: c.temporal, endDate: c.endDate, tags: Array.isArray(c.tags) ? c.tags : [],
-      searchContext: c.ai?.searchContext,
+      searchContext: c.ai?.searchContext, ...(c.catchAll === true ? { catchAll: true } : {}),
     });
     // Fold hints reach the nightly's prompt only (generate-review-manifest),
     // so a run counts when the nightly ran (scripts/lib/nightly-clock.ts).

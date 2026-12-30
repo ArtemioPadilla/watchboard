@@ -2859,7 +2859,7 @@
     }
   },
   "tags": {
-    "summary": {"distinct":737,"spellings":771,"uses":965,"mapped":517,"geography":96,"entity":42,"catch-all":1,"singleton":81,"unmapped":0},
+    "summary": {"distinct":740,"spellings":774,"uses":968,"mapped":517,"geography":96,"entity":44,"catch-all":1,"singleton":82,"unmapped":0},
     "mapping": {
       "1968": {"forms":["1968"],"trackers":["tlatelolco-1968"],"rule":"mapped","topics":["mass-atrocities"]},
       "1973-coup": {"forms":["1973 coup"],"trackers":["chile-allende-pinochet"],"rule":"mapped","topics":["coups"]},
@@ -3253,6 +3253,7 @@
       "great-lakes": {"forms":["great-lakes"],"trackers":["drc-conflict"],"rule":"geography"},
       "greece": {"forms":["Greece"],"trackers":["europe-climate-crisis-2026"],"rule":"geography"},
       "grid-scale": {"forms":["grid-scale"],"trackers":["battery-revolution"],"rule":"mapped","topics":["clean-energy"]},
+      "grok": {"forms":["Grok"],"trackers":["spacex-history"],"rule":"entity"},
       "grusch": {"forms":["grusch"],"trackers":["uap-disclosure"],"rule":"mapped","topics":["intelligence-secrecy"]},
       "guadalupe-hidalgo": {"forms":["Guadalupe Hidalgo"],"trackers":["mexico-us-conflict"],"rule":"entity"},
       "guatemala": {"forms":["Guatemala"],"trackers":["usa-latam-interventions"],"rule":"entity"},
@@ -3832,9 +3833,11 @@
       "wildfire": {"forms":["wildfire"],"trackers":["canada-wildfires-2026"],"rule":"mapped","topics":["wildfires"]},
       "wildfires": {"forms":["wildfires"],"trackers":["europe-climate-crisis-2026"],"rule":"mapped","topics":["wildfires"]},
       "wildlife": {"forms":["wildlife"],"trackers":["species-recovery"],"rule":"mapped","topics":["biodiversity"]},
+      "world-news": {"forms":["world news"],"trackers":["other-news"],"rule":"singleton"},
       "world-trade-center": {"forms":["world-trade-center"],"trackers":["september-11"],"rule":"mapped","topics":["terrorism"]},
       "world-war": {"forms":["world-war"],"trackers":["germany"],"rule":"mapped","topics":["world-wars"]},
       "ww2": {"forms":["ww2"],"trackers":["japan"],"rule":"mapped","topics":["world-wars"]},
+      "xai": {"forms":["xAI"],"trackers":["spacex-history"],"rule":"entity"},
       "xi-jinping": {"forms":["xi-jinping"],"trackers":["china"],"rule":"singleton"},
       "yaracuy": {"forms":["Yaracuy"],"trackers":["venezuela-earthquake-2026"],"rule":"entity"},
       "yemen": {"forms":["yemen"],"trackers":["saudi-arabia","yemen-conflict"],"rule":"geography"},

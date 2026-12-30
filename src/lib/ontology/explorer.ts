@@ -592,7 +592,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
 
     const keys = entityEvents.get(e.id) ?? [];
     const { list, months } = latest(keys, MAX_NODE_EVENTS);
-    const trackers = e.trackers.filter((t) => !subjectOf.has(t.slug)).slice(0, MAX_TRACKER_NEIGHBOURS).map((t) => trackerNeighbour(t.slug, { events: t.events }, t.events));
+    const trackers = e.trackers.filter((t) => !subjectOf.has(t.slug) && !trackerCfg.get(t.slug)?.catchAll).slice(0, MAX_TRACKER_NEIGHBOURS).map((t) => trackerNeighbour(t.slug, { events: t.events }, t.events));
     const together = new Map<string, number>();
     for (const k of keys) for (const id of entitiesOf.get(k)!) if (id !== e.id) together.set(id, (together.get(id) ?? 0) + 1);
     const hps = e.happenings.slice(0, MAX_HAPPENING_NEIGHBOURS).map((h) => happeningNeighbour(h.id));
@@ -629,7 +629,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
 
   // ── Trackers ──
   for (const t of graph.trackers.values()) {
-    if (subjectOf.has(t.slug)) continue;
+    if (subjectOf.has(t.slug) || trackerCfg.get(t.slug)?.catchAll) continue;
     const own = eventsByTracker.get(t.slug) ?? [];
     const { list, months } = latest(own, MAX_NODE_EVENTS);
     const cfg = trackerCfg.get(t.slug);
@@ -712,7 +712,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
     const sorted = [...ids].sort();
     sorted.forEach((a, i) => {
       // A name and the topic about it are the same thing told twice.
-      if (!subjectOf.has(slug) && !namesOwn(a, slug)) tie(`e:${a}`, `t:${slug}`);
+      if (!subjectOf.has(slug) && !trackerCfg.get(slug)?.catchAll && !namesOwn(a, slug)) tie(`e:${a}`, `t:${slug}`);
       for (const b of sorted.slice(i + 1)) tie(`e:${a}`, `e:${b}`);
     });
   }
@@ -730,7 +730,7 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
   // ── Day by day ──
   const dated = all.map((e) => {
     const key = `${e.tracker}/${e.id}`;
-    return { event: toExplorerEvent(e, arcOf), names: [...new Set([refOfTopic(e.tracker), ...(entitiesOf.get(key) ?? []).map((id) => `e:${id}`)])] };
+    return { event: toExplorerEvent(e, arcOf), names: [...new Set([...(trackerCfg.get(e.tracker)?.catchAll ? [] : [refOfTopic(e.tracker)]), ...(entitiesOf.get(key) ?? []).map((id) => `e:${id}`)])] };
   });
   const labelsOf = new Map(netNodes.map((n) => [n[0], [n[1], ...(n[2] ? [n[2]] : [])]]));
 
@@ -787,7 +787,9 @@ export function explorerStarters(graph: Graph, input: Pick<GraphInput, 'trackers
     out.push({ k: 'e', id: e.id, l: e.labels.en, ...(L ? { L } : {}), s: e.kind });
   }
   const names = new Map(input.trackers.map((t) => [t.slug, t.shortName || t.name]));
+  const drawer = new Set(input.trackers.filter((t) => t.catchAll).map((t) => t.slug));
   const trackers = [...graph.trackers.values()]
+    .filter((t) => !drawer.has(t.slug))
     .sort((a, b) => b.happenings.length - a.happenings.length || b.neighbours.length - a.neighbours.length || a.slug.localeCompare(b.slug))
     .slice(0, STARTER_TRACKERS);
   for (const t of trackers) if (!input.trackers.find((x) => x.slug === t.slug)?.subject) out.push({ k: 't', id: t.slug, l: names.get(t.slug) ?? t.name });

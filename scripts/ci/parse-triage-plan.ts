@@ -70,6 +70,7 @@ if (statePath && existsSync(statePath) && savingsMode()) {
     matrix,
     state: state.quiet,
     readers: topicReaders(process.cwd()),
+    exempt: (slug) => readConfig(slug)?.catchAll === true,
     urgent: (data) => ((JSON.parse(data) as { events?: { sources?: unknown }[] }).events ?? []).some((e) => Array.isArray(e.sources) && e.sources.some((u) => alerts.has(u as string))),
     open: (slug) => readConfig(slug)?.status === 'active' && !isFrozen(readConfig(slug) as FreezerConfig | undefined),
     now: new Date(),

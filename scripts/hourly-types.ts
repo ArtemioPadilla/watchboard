@@ -93,6 +93,12 @@ export interface Candidate {
   geo?: { lat: number; lon: number; place?: string; method: 'georss' | 'gazetteer' };
   /** Source-tier hint propagated from the feed registry; 1 = official, 2 = major outlet, 3 = institutional. */
   sourceTier?: 1 | 2 | 3;
+  /**
+   * Set on a headline queued for being a big story no topic matched
+   * (scripts/lib/wide-stories.ts): how many outlets tell it, other headlines
+   * of it, and the URLs read together, so that none of them is queued again.
+   */
+  wide?: { outlets: number; headlines: string[]; urls: string[] };
   /** ISO 639-1 language code from the source feed (informational; matching is language-agnostic). */
   language?: 'en' | 'es' | 'fr' | 'pt' | 'ar' | 'zh' | 'ja' | 'hi';
   /**

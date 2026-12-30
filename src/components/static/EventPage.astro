@@ -89,7 +89,8 @@ const where = placeView(place, config.map ? { center: config.map.center, bounds:
 // a heading that claims no more than that.
 const hasStory = story.before.length + story.after.length > 0;
 const steps = (own: typeof story.before, byDate: typeof adjacentEvents.prev) =>
-  hasStory ? own.map((s) => stepRow(s, locale, basePath)) : byDate.map((e) => eventRow(config.slug, e, locale, basePath));
+  // In the drawer for news without a topic, what is next by date is another story.
+  hasStory ? own.map((s) => stepRow(s, locale, basePath)) : config.catchAll ? [] : byDate.map((e) => eventRow(config.slug, e, locale, basePath));
 const before = steps(story.before, adjacentEvents.prev);
 const after = steps(story.after, adjacentEvents.next);
 // Media as every other surface shows it (usableMedia): `suspect` items gone,
@@ -412,9 +413,9 @@ const pageDescription = eventMetaDescription(event.detail);
       </aside>
 
       <div class="event-more">
-        <KeyActors actors={keyActors} heading={t('graph.keyActors', locale)} offices={{ heading: w.offices, rows: offices }} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)} explore={{ href: explorerPagePath(locale, basePath, keyActors[0] ? { k: 'e', id: keyActors[0].id } : { k: 't', id: config.slug }), label: exploreLinkLabel(locale) }} />
+        <KeyActors actors={keyActors} heading={t('graph.keyActors', locale)} offices={{ heading: w.offices, rows: offices }} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)} explore={config.catchAll && !keyActors[0] ? undefined : { href: explorerPagePath(locale, basePath, keyActors[0] ? { k: 'e', id: keyActors[0].id } : { k: 't', id: config.slug }), label: exploreLinkLabel(locale) }} />
 
-        <AlsoIn entries={alsoInEntries} locale={locale} basePath={basePath} explore={{ href: explorerPagePath(locale, basePath, eventExploreNode(graph.graph, config.slug, event.id)), label: exploreLinkLabel(locale) }} />
+        <AlsoIn entries={alsoInEntries} locale={locale} basePath={basePath} explore={config.catchAll ? undefined : { href: explorerPagePath(locale, basePath, eventExploreNode(graph.graph, config.slug, event.id)), label: exploreLinkLabel(locale) }} />
 
         {coverage && <div id="coverage"><StoryCoverage view={coverage} locale={locale} methodologyHref={`${methodology}#story-coverage`} /></div>}
 

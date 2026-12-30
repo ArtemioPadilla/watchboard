@@ -30,6 +30,8 @@ export interface QuietInput {
   matrix: MatrixEntry[];
   state: Partial<QuietState> | undefined;
   readers: ReadonlyMap<string, number>;
+  /** Whether the topic is the drawer for news without one: its news has nowhere else to go. */
+  exempt?: (slug: string) => boolean;
   /** Whether an update cites something the light scan scored as an alert. */
   urgent: (data: string) => boolean;
   /** Whether the topic still takes updates (active, not frozen). */
@@ -37,11 +39,11 @@ export interface QuietInput {
   now: Date;
 }
 
-export function holdQuiet({ matrix, state, readers, urgent, open, now }: QuietInput): { run: MatrixEntry[]; heldNow: string[]; released: string[]; state: QuietState } {
+export function holdQuiet({ matrix, state, readers, urgent, open, now, exempt }: QuietInput): { run: MatrixEntry[]; heldNow: string[]; released: string[]; state: QuietState } {
   const last = { ...state?.last };
   const held = Object.fromEntries(Object.entries(state?.held ?? {}).map(([slug, items]) => [slug, [...items]]));
   // No figures at all is a failed reading, not a site without readers.
-  const quiet = (slug: string): boolean => readers.size > 0 && (readers.get(slug) ?? 0) < QUIET_READS;
+  const quiet = (slug: string): boolean => readers.size > 0 && !exempt?.(slug) && (readers.get(slug) ?? 0) < QUIET_READS;
   const due = (slug: string): boolean => !(now.getTime() - Date.parse(last[slug] ?? '') < QUIET_HOURS * 3_600_000);
   const run: MatrixEntry[] = [];
   const heldNow: string[] = [];

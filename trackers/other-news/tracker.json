@@ -1,0 +1,59 @@
+{
+  "slug": "other-news",
+  "name": "Other News: What No Topic of Ours Covers",
+  "shortName": "Other News",
+  "description": "News of the day that belongs to none of Watchboard's topics: what many outlets tell and a reader who follows the world would expect to find. A story that goes on gets a topic of its own.",
+  "icon": "🗞️",
+  "color": "#8f9bb3",
+  "status": "active",
+  "catchAll": true,
+  "temporal": "live",
+  "frame": "country",
+  "tone": "neutral",
+  "region": "global",
+  "startDate": "2026-12-22",
+  "eraLabel": "Other news 2026–",
+  "tags": [
+    "world news"
+  ],
+  "sections": [
+    "hero",
+    "timeline"
+  ],
+  "map": {
+    "enabled": false,
+    "bounds": {
+      "lonMin": -180,
+      "lonMax": 180,
+      "latMin": -60,
+      "latMax": 75
+    },
+    "center": {
+      "lon": 0,
+      "lat": 20
+    },
+    "categories": [
+      {
+        "id": "news",
+        "label": "News",
+        "color": "#8f9bb3"
+      }
+    ]
+  },
+  "navSections": [
+    {
+      "id": "sec-timeline",
+      "label": "Timeline"
+    }
+  ],
+  "ai": {
+    "systemPrompt": "You update Watchboard's Other News: the news of the day that belongs to none of its topics. Today's date is {{today}}. Each event stands alone: say who the people and companies are, because no page before it did. Write events only. This topic has no figures, map, casualties or people: never edit kpis.json, casualties.json, econ.json, claims.json, political.json or the map files. heroHeadline is the most important event of the last two days, and heroSubtitle says it in one or two sentences.\nWrite nothing, with a skipReason, for local crime, sport results, celebrity private life, reviews, trailers, or a politician's remark.\nSource tiers: 1 official, 2 major outlet, 3 specialised or institutional, 4 unverified.",
+    "searchContext": "major world news of the day",
+    "enabledSections": [
+      "timeline"
+    ],
+    "updateIntervalDays": 1,
+    "pulse": false
+  },
+  "githubRepo": "ArtemioPadilla/watchboard"
+}

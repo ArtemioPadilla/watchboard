@@ -168,6 +168,8 @@ export interface TrackerInfo {
   endDate?: string;
   tags?: string[];
   searchContext?: string;
+  /** The drawer for news without a topic: no story is folded into it. */
+  catchAll?: boolean;
 }
 
 export const emptyState = (now: Date): QueueState => ({
@@ -316,7 +318,7 @@ export interface RouteContext {
 
 /** Same index inputs as the light scan (scripts/hourly-light-scan.ts). */
 export function buildRouteContext(trackers: TrackerInfo[]): RouteContext {
-  const foldable = trackers.filter((t) => t.status === 'active' || t.status === 'draft');
+  const foldable = trackers.filter((t) => (t.status === 'active' || t.status === 'draft') && !t.catchAll);
   const indices = buildKeywordIndices(foldable.map((t) => ({
     slug: t.slug,
     keywords: [...(t.tags ?? []), ...(t.name ? [t.name] : [])],

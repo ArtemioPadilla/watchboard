@@ -76,6 +76,8 @@ import { eventPermalink } from '../src/lib/event-slug.js';
 import { parseGdacsRss, buildGdacsFile, gdacsToCandidates, GDACS_RSS_URL } from './lib/gdacs.js';
 import { loadAllTrackers } from './lib/load-trackers-node.js';
 import { refreshGazetteerFile } from './lib/gazetteer-node.js';
+import { loadCatalog } from './ontology/extract-entities.js';
+import { wideStories, WIDE_REASON, WIDE_SCORE } from './lib/wide-stories.js';
 import { loadEntityAnchors } from './lib/entity-anchors-node.js';
 import { collectRecentEventUrls } from './lib/event-urls-node.js';
 import { geoparse } from '../src/lib/gazetteer.js';
@@ -1052,13 +1054,14 @@ async function main() {
     state.telegramFailed = stillFailed;
   }
 
-  const trackers = allTrackers.filter((t) => t.status === 'active');
+  // Not the drawer for news without a topic: its words would be everybody's.
+  const trackers = allTrackers.filter((t) => t.status === 'active' && !t.catchAll);
   if (trackers.length === 0) { console.log('[light-scan] no active trackers'); return; }
 
   // Entity anchors (ontology ON-11): each tracker's focus entities from
   // ontology/, rebuilt every scan like the gazetteer. Missing ontology files
   // give none, with a warning, and routing falls back to keywords alone.
-  const anchors = loadEntityAnchors(allTrackers);
+  const anchors = loadEntityAnchors(allTrackers.filter((t) => !t.catchAll));
   console.log(`[light-scan] entity anchors: ${[...anchors.bySlug.values()].reduce((n, ids) => n + ids.length, 0)} on ${anchors.bySlug.size} trackers (${anchors.ms} ms)`);
   // Build keyword indices corpus-aware so common tokens (e.g. "history",
   // "war", "2025", "tracker") that appear across many trackers are stripped
@@ -1340,6 +1343,27 @@ async function main() {
 
     state.seen.push({ url: cand.url, tracker: bestSlug || '', eventId: '', ts: new Date().toISOString() });
   }
+
+  // Big stories about none of our topics (scripts/lib/wide-stories.ts): one
+  // headline of each goes to the triage, which decides if and where it is told.
+  const kindOf = new Map(loadCatalog().entities.map((e) => [e.id, e.kind]));
+  const wide = wideStories(
+    [...readTriageLog(PATHS.triageLog).entries, ...logEntries],
+    (title) => anchors.mentions(title).map((e) => ({ id: e.id, kind: kindOf.get(e.id) ?? '' })),
+    new Date(),
+  );
+  for (const { candidate, why } of wide) {
+    if (pendingUrls.has(candidate.url)) continue;
+    pending.entries.push({ candidate, score: WIDE_SCORE, recordedAt: new Date().toISOString() });
+    pendingUrls.add(candidate.url);
+    queued++;
+    logEntries.push({
+      timestamp: new Date().toISOString(), candidate, decision: 'defer',
+      reason: `${WIDE_REASON}, no topic matched (${why}): queued for the heavy scan`,
+      confidence: WIDE_SCORE, model: null, scanType: 'light',
+    });
+  }
+  console.log(`[light-scan] wide stories: ${wide.length} queued`);
 
   savePending(pending, PATHS.pendingCandidates);
   // Append + weekly partition + prune happen in one atomic pass; entries

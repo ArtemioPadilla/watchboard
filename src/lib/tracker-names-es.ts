@@ -93,6 +93,7 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'north-korea': 'Corea del Norte',
   'ocean-cleanup': 'Limpieza de los océanos',
   'october-7-attack': '7 de octubre',
+  'other-news': 'Otras noticias',
   'pakistan': 'Pakistán',
   'pakistan-kp-emergency-2026': 'Emergencia en Khyber Pakhtunkhwa',
   'papua-riots-2026': 'Disturbios en Papúa',
@@ -159,6 +160,7 @@ export function trackerNameEs(slug: string): string | null {
 const TRACKER_NAMES_FR_PT: Readonly<Record<string, { fr: string; pt: string }>> = {
   'ai-for-good': { fr: 'L’IA pour le bien', pt: 'IA para o bem' },
   'markets': { fr: 'Marchés', pt: 'Mercados' },
+  'other-news': { fr: 'Autres actualités', pt: 'Outras notícias' },
   'myanmar-civil-war': { fr: 'Birmanie', pt: 'Mianmar' },
   'sara-duterte-impeachment': { fr: 'Procédure contre Duterte', pt: 'Impeachment de Duterte' },
   'september-11': { fr: '11 septembre 2001', pt: '11 de setembro' },
