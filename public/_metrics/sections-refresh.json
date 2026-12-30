@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T05:02:36.223Z",
+  "updatedAt": "2026-12-30T04:51:19.417Z",
   "trackers": {
     "israel-palestine": {
       "lastAttempt": "2026-12-23T04:42:04.857Z",
@@ -131,6 +131,24 @@
         "curves/gaza-gdp-collapse": "2026-12-29",
         "curves/gaza-infrastructure-damage": "2026-12-29"
       }
+    },
+    "haiti-collapse": {
+      "lastAttempt": "2026-12-30T04:51:19.417Z",
+      "failed": {
+        "curves/food-insecurity-pct": "2026-12-30",
+        "curves/solar-battery-tax-elimination-june2026": "2026-12-30"
+      }
+    },
+    "iran-conflict": {
+      "lastAttempt": "2026-12-30T04:51:19.417Z"
+    },
+    "china-tech-revolution": {
+      "lastAttempt": "2026-12-30T04:51:19.417Z",
+      "failed": {
+        "quotes/yang-zhilin": "2026-12-30",
+        "curves/china-ai-datacenter-energy-advantage-may28-2026": "2026-12-30",
+        "curves/smic-smnc-consolidated-capacity-may23-2026": "2026-12-30"
+      }
     }
   },
   "heroes": {
@@ -179,6 +197,17 @@
       "claimsTotal": 2632,
       "historyUnlinked": 3330,
       "historyTotal": 7528
+    },
+    {
+      "date": "2026-12-30",
+      "staleHeroes": 3,
+      "longSubtitles": 0,
+      "quotes": 73,
+      "claims": 113,
+      "curves": 13,
+      "claimsTotal": 2633,
+      "historyUnlinked": 3293,
+      "historyTotal": 7528
     }
   ],
   "history": {
@@ -191,7 +220,10 @@
       "bakhmut-falls": "2026-12-29",
       "kakhovka-dam-destroyed": "2026-12-29",
       "summer-counteroffensive-launch": "2026-12-29",
-      "us-aid-package-april-2024": "2026-12-29"
+      "us-aid-package-april-2024": "2026-12-29",
+      "ukraine-ceasefire-acceptance": "2026-12-30",
+      "istanbul-direct-talks": "2026-12-30",
+      "28-point-peace-plan": "2026-12-30"
     },
     "myanmar-civil-war": {
       "defensive-war-declared": "2026-12-28",
@@ -214,14 +246,21 @@
       "op1027-launch": "2026-12-29",
       "aa-rakhine-offensive-nov2023": "2026-12-29",
       "chin-shwe-haw-captured": "2026-12-29",
-      "outposts-mass-fall": "2026-12-29"
+      "outposts-mass-fall": "2026-12-29",
+      "paletwa-fall-jan2024": "2026-12-30",
+      "op1027-resumed-oct2024": "2026-12-30",
+      "junta-elections-dec2025": "2026-12-30",
+      "junta-parliament-civilian-rebrand-mar2026": "2026-12-30",
+      "min-aung-hlaing-elected-vp-apr2026": "2026-12-30"
     },
     "israel-palestine": {
       "operation-protective-edge-2014": "2026-12-28",
       "operation-guardian-walls-2021": "2026-12-28",
       "arafat-un-speech-1974": "2026-12-29",
       "first-intifada-1987": "2026-12-29",
-      "camp-david-summit-2000": "2026-12-29"
+      "camp-david-summit-2000": "2026-12-29",
+      "idf-air-campaign-oct-2023": "2026-12-30",
+      "icc-warrants-2024": "2026-12-30"
     },
     "mencho-cjng": {
       "michoacan-bridge-bodies": "2026-12-28",
@@ -242,13 +281,28 @@
     },
     "cuba-crises": {
       "bay-of-pigs-invasion": "2026-12-29",
-      "battle-santa-clara": "2026-12-29"
+      "battle-santa-clara": "2026-12-29",
+      "first-agrarian-reform": "2026-12-30",
+      "oil-refinery-nationalization": "2026-12-30",
+      "us-trade-embargo-begins": "2026-12-30",
+      "full-us-embargo": "2026-12-30"
+    },
+    "gaza-war": {
+      "hamas-attack-oct7": "2026-12-30",
+      "nova-festival-massacre": "2026-12-30",
+      "kibbutz-beeri-attack": "2026-12-30",
+      "israel-declares-war": "2026-12-30",
+      "al-ahli-hospital-explosion": "2026-12-30",
+      "jabalia-refugee-camp-strike": "2026-12-30",
+      "icj-provisional-measures-jan2024": "2026-12-30",
+      "flour-convoy-massacre": "2026-12-30",
+      "nuseirat-massacre": "2026-12-30"
     }
   },
   "historyProgress": {
     "total": 7528,
-    "unlinked": 3330,
-    "perDay": 34,
-    "done": "2027-04-06"
+    "unlinked": 3293,
+    "perDay": 35.5,
+    "done": "2027-04-02"
   }
 }
