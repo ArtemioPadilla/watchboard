@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T07:42:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "india"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.dawn.com/news/2054694/death-toll-from-bangladesh-unrest-over-hasina-rises-to-17",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}
