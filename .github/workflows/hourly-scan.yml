@@ -466,10 +466,15 @@ jobs:
         # content. parse-triage-plan.ts drops any that is not lowercase
         # kebab-case (S-01: `a";id;"` used to reach shell via ${{ }}), any
         # update for a tracker that does not exist, and any new_tracker that
-        # would overwrite one that does.
+        # would overwrite one that does. In savings mode a topic few people
+        # read gets one session a day; what waits is kept in heavy-state.json.
+        env:
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: |
           if [ -f /tmp/hourly-action-plan.json ]; then
-            npx tsx scripts/ci/parse-triage-plan.ts /tmp/hourly-action-plan.json /tmp/triage-plan.json
+            npx tsx scripts/ci/parse-triage-plan.ts /tmp/hourly-action-plan.json /tmp/triage-plan.json \
+              --state public/_hourly/heavy-state.json --candidates /tmp/hourly-candidates.json \
+              --queue public/_hourly/pending-candidates.json
           else
             echo "has_actions=false" >> "$GITHUB_OUTPUT"
             echo "plan_json=[]" >> "$GITHUB_OUTPUT"

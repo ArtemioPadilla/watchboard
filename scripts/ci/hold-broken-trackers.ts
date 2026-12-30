@@ -182,11 +182,15 @@ export async function checkSchema(root: string, opts: { base: string; heldDir?: 
   return { valid: left.length === 0, held, repaired: [], problems, cause: describe(left.length ? left : problems) };
 }
 
-/** What the validator deploy.yml runs has to say. Throws when it did not finish: that is not a pass. */
+/**
+ * What the validator deploy.yml runs has to say, less the figures: deploy.yml
+ * gives every topic the newest value itself (settle-figures.ts --build) before
+ * it validates, and a job that writes one topic cannot touch the others that
+ * show the old one (ebola-outbreak, 2026-12-30: its update was lost). Throws when it did not finish: that is not a pass. */
 export function deployIssues(root: string): { tracker: string; file: string; kind: string; message: string }[] {
   const r = spawnSync('npx', ['tsx', 'scripts/validate-tracker-data.ts', '--json'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
   try {
-    return (JSON.parse(r.stdout) as { issues: { tracker: string; file: string; kind: string; message: string }[] }).issues;
+    return (JSON.parse(r.stdout) as { issues: { tracker: string; file: string; kind: string; message: string }[] }).issues.filter((i) => i.kind !== 'figure');
   } catch {
     throw new Error(`validate-tracker-data did not finish (exit ${r.status})`);
   }
