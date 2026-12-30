@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T20:43:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "afghanistan-pakistan-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.abc.com.py/internacionales/2026/12/30/pakistan-informa-de-534-civiles-muertos-y-un-record-de-4813-insurgentes-abatidos-en-2026/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
