@@ -5,7 +5,9 @@
  *
  *   npx tsx scripts/ontology/ingest-context.ts --slug <tracker> [--out file] [--now ISO]
  *
- * Three lists, newest first, each line whole:
+ * First, when there is any, the events of this tracker whose twin in another
+ * one gives another number of dead or injured (lib/twin-tolls.ts). Then three
+ * lists, newest first, each line whole:
  *  1. FOCUS ENTITIES — the tracker's most frequent entities
  *     (ontology/event-entities/{slug}.json, ON-05) with the name to write and
  *     a few aliases from the catalog (ontology/entities/, ON-04);
@@ -31,6 +33,7 @@ import { DISCOVERED_ENTITY_FILE, DiscoveredEntityFileSchema, ENTITY_FILE, Entity
 import { articleKey } from '../lib/related-trackers';
 import { happeningId } from './lib/happenings';
 import { loadHappenings } from './sample-happenings';
+import { twinTolls } from './lib/twin-tolls';
 import { membershipOf } from './lib/happening-store';
 
 export const MAX_BYTES = 6000;
@@ -41,6 +44,9 @@ export const RECENT_HAPPENING_DAYS = 30;
 /** Plan §6.3 step 4: the happenings of the last 72 h of the neighbours. */
 export const NEIGHBOUR_DAYS = 3;
 export const MAX_NEIGHBOURS = 12;
+/** Counts still move for days after an incident; older pairs are for a person. */
+export const TWIN_TOLL_DAYS = 14;
+export const MAX_TWIN_TOLLS = 4;
 export const MAX_NEIGHBOUR_EVENTS = 15;
 export const MAX_PER_NEIGHBOUR = 5;
 /** Short all-caps aliases worth showing; other ISO-like codes ("SA", "SAU") are noise. */
@@ -168,6 +174,14 @@ export function buildIngestContext(input: ContextInput): string {
       return `- [${e.tracker}] ${e.date} · "${e.title}" — link id ${link}${e.source ? ` · source ${e.source}` : ''}`;
     });
 
+  const twins = twinTolls(input.happenings, daysBefore(input.now, TWIN_TOLL_DAYS))
+    .filter((t) => t.a.tracker === input.slug || t.b.tracker === input.slug)
+    .slice(0, MAX_TWIN_TOLLS)
+    .map((t) => {
+      const [mine, other] = t.a.tracker === input.slug ? [t.a, t.b] : [t.b, t.a];
+      return `- ${t.date} · your ${mine.event} says ${mine.counts.join('/')} ${t.measure}: "${mine.title}" — [${other.tracker}] says ${other.counts.join('/')}: "${other.title}"`;
+    });
+
   const head = [
     `ONTOLOGY CONTEXT for ${input.slug} (${today}; from ontology/ and the neighbour trackers' event files)`,
     'How to use it:',
@@ -179,6 +193,7 @@ export function buildIngestContext(input: ContextInput): string {
     '  link when both events cite one article, or tell the same thing in title and detail, within 2 days, and removes it otherwise.',
   ];
   const sections: { title: string; lines: string[]; empty: string }[] = [
+    ...(twins.length ? [{ title: 'SAME INCIDENT, ANOTHER COUNT (check these first: open the newest source of each side; if they are one incident and yours is the older count, correct your title, detail and sources; if they are two scopes, a street and the whole region, make your title say which):', lines: twins, empty: '' }] : []),
     { title: `FOCUS ENTITIES (most frequent in this tracker's events):`, lines: focus, empty: '- (none yet)' },
     { title: `RECENT HAPPENINGS with an event of this tracker (last ${RECENT_HAPPENING_DAYS} days):`, lines: own, empty: '- (none)' },
     { title: `NEIGHBOUR EVENTS (related trackers, last ${NEIGHBOUR_DAYS} days):`, lines: near, empty: '- (none)' },
