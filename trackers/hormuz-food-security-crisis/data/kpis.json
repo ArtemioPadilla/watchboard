@@ -37,14 +37,13 @@
   {
     "id": "us_diesel_price",
     "label": "US Diesel Price",
-    "value": "$4.79/gal",
+    "value": "$4.71/gal",
     "color": "red",
-    "source": "US EIA weekly diesel price (FRED), Dec 21, 2026",
+    "source": "US EIA weekly diesel price (FRED), Dec 28, 2026",
     "contested": false,
-    "delta": "Down 22.9 cents in a week, eighth straight weekly fall",
-    "deltaDetail": {"value":-0.91,"direction":"down","period":"vs Nov 23, 2026"},
+    "deltaDetail": {"value":-0.77,"direction":"down","period":"vs Nov 30, 2026"},
     "trend": "down",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://fred.stlouisfed.org/series/GASDESW"
   },
   {
@@ -52,10 +51,10 @@
     "label": "US Gasoline Price",
     "value": "$3.32/gal",
     "color": "amber",
-    "source": "US EIA weekly regular gasoline price (FRED), Dec 21, 2026",
+    "source": "US EIA weekly regular gasoline price (FRED), Dec 28, 2026",
     "contested": false,
-    "lastUpdated": "2026-12-29",
-    "deltaDetail": {"value":-0.32,"direction":"down","period":"vs Nov 23, 2026"},
+    "lastUpdated": "2026-12-30",
+    "deltaDetail": {"value":-0.19,"direction":"down","period":"vs Nov 30, 2026"},
     "trend": "down",
     "sourceUrl": "https://fred.stlouisfed.org/series/GASREGW"
   },
