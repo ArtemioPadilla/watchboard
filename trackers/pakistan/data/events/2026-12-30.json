@@ -4,8 +4,8 @@
     "year": "Dec 30, 2026",
     "title": "Pakistan's central bank says financial firms may suspend online services over cyber risks",
     "type": "outage",
-    "detail": "The State Bank of Pakistan (SBP) said on Wednesday that some banks and payment providers may temporarily restrict or suspend mobile banking, internet banking and online payments while they upgrade and patch systems. It cited a global surge in cyberattacks and said customers' funds and deposits remain safe. Reports of cyberattack threats on Tuesday led to partial or complete shutdowns of digital services. Most banking services were restored by that night, but mobile payment platforms including Easypaisa, JazzCash and Upaisa remained unavailable, Dawn reports. The central bank's subsidiary Raast Payments Pakistan said its infrastructure was secure and operational.",
-    "whyItMatters": "Everyday digital payments are affected: mobile platforms including Easypaisa and JazzCash remained unavailable, blocking some users from moving or withdrawing money.",
+    "detail": "The State Bank of Pakistan warned on Wednesday that banks and payment providers may temporarily restrict or suspend mobile banking, internet banking and online payments while upgrading security. It said customers' funds remain safe. It did not say whether any institution had been attacked or when services would be fully restored. Most banking services were back by Tuesday night, Dawn reports. Users of the Easypaisa and JazzCash mobile wallets reported access problems. Easypaisa's app was operating with limited functions, and the company denied any cyberattack, citing system maintenance. JazzCash said its services were unaffected but delays were possible. The central bank's Raast payments subsidiary said its infrastructure was secure.",
+    "whyItMatters": "The disruption reaches everyday money: some bank customers could not transfer or withdraw funds on Tuesday as apps went down.",
     "sources": [
       {
         "name": "Reuters",
@@ -18,6 +18,13 @@
         "tier": 2,
         "url": "https://www.dawn.com/news/2054752/central-bank-says-customers-funds-bank-deposits-remain-safe-amid-reports-of-cyberattacks",
         "pole": "eastern"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/pakistan-central-bank-says-financial-firms-may-suspend-online-services-due-to-cyberrisks/article71872300.ece",
+        "pole": "eastern",
+        "publishedAt": "2026-12-30T15:07:01Z"
       }
     ],
     "media": [
@@ -34,9 +41,8 @@
       }
     ],
     "confidence": "high",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Reuters and Dawn both report the central bank's statement. The Reuters facts come from its own post and link description; the full Reuters article could not be opened.",
-    "lastUpdated": "2026-12-30T10:55:37Z",
-    "status": "unverified"
+    "eventConfidence": "verified",
+    "confidenceReason": "Dawn's article and the text of The Hindu's report were read and both carry the central bank's statement. The full Reuters article could not be opened.",
+    "lastUpdated": "2026-12-30T17:26:12Z"
   }
 ]
