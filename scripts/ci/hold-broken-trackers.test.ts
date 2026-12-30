@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { checkJson, checkSchema, main } from './hold-broken-trackers';
+import { checkData, checkJson, checkSchema, main } from './hold-broken-trackers';
 
 const NATO = join(__dirname, '../../tests/fixtures/broken-json/nato-meta-2026-12-21.json.txt');
 const META = { operationName: 'Op', dayCount: 1, dateline: 'x', heroHeadline: 'h', heroSubtitle: 's', footerNote: '', lastUpdated: '2026-12-20T00:00:00Z' };
@@ -103,5 +103,35 @@ describe('schema', () => {
     expect(r.cause).not.toContain('SECRET');
     expect(existsSync(join(root, 'trackers/other/data/kpis.json'))).toBe(false);
     expect(JSON.parse(read('trackers/good/data/meta.json')).heroHeadline).toBe('new');
+  });
+});
+
+describe('data', () => {
+  const issue = (tracker: string, message = 'x') => ({ tracker, file: `trackers/${tracker}/data/kpis.json`, kind: 'duplicate', message });
+
+  it('holds the tracker the deploy would refuse, and only that one', () => {
+    put('trackers/good/data/meta.json', { ...META, heroHeadline: 'new' });
+    put('trackers/other/data/kpis.json', [{ id: 'a' }, { id: 'a' }]);
+    const r = checkData(root, { base: 'HEAD' }, (at) => (existsSync(join(at, 'trackers/other/data/kpis.json')) ? [issue('other')] : []));
+    expect(r).toMatchObject({ valid: true, held: ['other'] });
+    expect(r.cause).toBe('trackers/other/data/kpis.json (fails the duplicate check of the deploy)');
+    expect(JSON.parse(read('trackers/good/data/meta.json')).heroHeadline).toBe('new');
+  });
+
+  it('a figure two trackers share is put right by holding the one that changed', () => {
+    put('trackers/good/data/econ.json', [{ id: 'oil', value: '9' }]);
+    const r = checkData(root, { base: 'HEAD' }, (at) => (existsSync(join(at, 'trackers/good/data/econ.json')) ? [issue('other', 'other/econ/oil says 8 and good/econ/oil says 9')] : []));
+    expect(r).toMatchObject({ valid: true, held: ['good'] });
+  });
+
+  it('what was wrong before the run is reported and holds nobody', () => {
+    put('trackers/good/data/meta.json', { ...META, heroHeadline: 'new' });
+    const r = checkData(root, { base: 'HEAD' }, () => [issue('other')]);
+    expect(r).toMatchObject({ valid: false, held: [] });
+    expect(r.cause).toContain('did before this run');
+  });
+
+  it('a validator that did not finish is not a pass', () => {
+    expect(() => checkData(root, { base: 'HEAD' })).toThrow('did not finish');
   });
 });

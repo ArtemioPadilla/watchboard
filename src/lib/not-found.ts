@@ -12,6 +12,12 @@ import { fromLocalePath, localeOfPath, toLocalePath } from './localized-paths';
 import { rank } from './match';
 import { loadTopicNames, topicHref, topicLabel, topicMeant, type TopicNames } from './topic-names';
 
+/** Words a reader would try in Spanish for a page whose address stayed in English: `/es/buscar/` is `/es/search/`. */
+const SPANISH_WORDS: Readonly<Record<string, string>> = {
+  buscar: 'search', busqueda: 'search', buscador: 'search', red: 'graph', grafo: 'graph', personas: 'entity', nombres: 'entity',
+  cobertura: 'coverage', correcciones: 'corrections', metodologia: 'methodology', boletin: 'newsletter', fuentes: 'sources', estado: 'metrics', votar: 'vote',
+};
+
 export interface MissingEvent { topic: string; english: string }
 
 const withSlash = (base: string): string => (base.endsWith('/') ? base : `${base}/`);
@@ -39,6 +45,9 @@ export function addressLanguage(pathname: string, basePath = '/'): 'es' | 'fr' |
  */
 export function addressesLike(pathname: string, basePath = '/'): string[] {
   const base = withSlash(basePath);
+  const word = pathname.slice(base.length).replace(/^es\//, '').replace(/\/$/, '');
+  const meant = Object.hasOwn(SPANISH_WORDS, word) ? SPANISH_WORDS[word] : undefined;
+  if (meant) return [`${base}es/${meant}/`, `${base}${meant}/`];
   const locale = addressLanguage(pathname, basePath);
   if (!locale || missingSpanishEvent(pathname, basePath)) return [];
   let path = `/${pathname.slice(base.length).replace(/^(es|fr|pt)(\/|$)/, '')}`;

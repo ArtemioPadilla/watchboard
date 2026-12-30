@@ -14,6 +14,13 @@
  *   schema   every tracker is checked against the Zod schemas; one that fails
  *            is HELD. Runs after the fix agent had its turn.
  *
+ *   data     what deploy.yml refuses and Zod does not see (validate-data:
+ *            repeated KPI or event ids, a point off its place, two topics
+ *            with two values for one figure...). Without it a green night put
+ *            data on main that turned every later deploy red (#866). With
+ *            --check-only nothing is restored: exit 1 when --tracker does not
+ *            pass, for the jobs that write one tracker.
+ *
  * HELD = the tracker's directory goes back to --base, whole: half an update
  * (events without their digest, a KPI pass without its meta) is worse than
  * none, and with its old `lastNightlyRun` the tracker is due again the next
@@ -32,12 +39,13 @@
  * Usage:
  *   npx tsx scripts/ci/hold-broken-trackers.ts json   [--base HEAD] [--tracker <slug>] [--repair-only]
  *   npx tsx scripts/ci/hold-broken-trackers.ts schema [--base HEAD]
+ *   npx tsx scripts/ci/hold-broken-trackers.ts data   [--base HEAD] [--tracker <slug> --check-only]
  *   common: [--held-dir <dir>] [--output <file>] [--summary <file>]
  *
  * Exit 0 when it could decide, whatever it decided (the caller reads
  * `valid`); 1 with --repair-only when a file is still broken; 2 on bad arguments.
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -174,6 +182,45 @@ export async function checkSchema(root: string, opts: { base: string; heldDir?: 
   return { valid: left.length === 0, held, repaired: [], problems, cause: describe(left.length ? left : problems) };
 }
 
+/** What the validator deploy.yml runs has to say. Throws when it did not finish: that is not a pass. */
+export function deployIssues(root: string): { tracker: string; file: string; kind: string; message: string }[] {
+  const r = spawnSync('npx', ['tsx', 'scripts/validate-tracker-data.ts', '--json'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
+  try {
+    return (JSON.parse(r.stdout) as { issues: { tracker: string; file: string; kind: string; message: string }[] }).issues;
+  } catch {
+    throw new Error(`validate-tracker-data did not finish (exit ${r.status})`);
+  }
+}
+
+/** `iran` is not named by "iran-conflict". */
+const names = (text: string, slug: string): boolean => new RegExp(`(^|[^a-z0-9-])${slug}($|[^a-z0-9-])`).test(text);
+
+/**
+ * Holds the trackers this run changed until deploy's validator has nothing to
+ * say of them. A figure or an office two trackers share is reported on one of
+ * them: when that one did not change, the changed tracker its message names is
+ * the one held. What is left then was on the base already, and going back
+ * repairs nothing: it is reported, and the night is not lost for it.
+ */
+export function checkData(root: string, opts: { base: string; heldDir?: string }, validate: (root: string) => ReturnType<typeof deployIssues> = deployIssues): HoldResult {
+  const held: string[] = [];
+  const problems: Problem[] = [];
+  for (;;) {
+    const issues = validate(root);
+    const changed = [...new Set(changedJson(root, opts.base).map((f) => f.split('/')[1]))].filter((s) => !held.includes(s));
+    const next = new Set<string>();
+    const left: Problem[] = [];
+    for (const i of issues) {
+      const guilty = changed.includes(i.tracker) ? [i.tracker] : changed.filter((s) => names(i.message, s));
+      const what = `fails the ${i.kind.replace(/[^a-z-]/g, '')} check of the deploy`;
+      if (guilty.length) for (const slug of guilty) { next.add(slug); problems.push({ tracker: slug, file: i.file, what }); }
+      else left.push({ tracker: i.tracker, file: i.file, what: `${what}, and did before this run` });
+    }
+    if (!next.size) return { valid: left.length === 0, held, repaired: [], problems: [...problems, ...left], cause: describe([...left, ...problems]) };
+    for (const slug of next) { holdTracker(root, opts.base, slug, opts.heldDir); held.push(slug); }
+  }
+}
+
 function arg(argv: string[], flag: string): string | undefined {
   const i = argv.indexOf(flag);
   return i >= 0 ? argv[i + 1] : undefined;
@@ -182,14 +229,20 @@ function arg(argv: string[], flag: string): string | undefined {
 export async function main(argv: string[], root = process.cwd()): Promise<number> {
   const mode = argv[0];
   const tracker = arg(argv, '--tracker');
-  if ((mode !== 'json' && mode !== 'schema') || (tracker !== undefined && !SLUG.test(tracker))) {
-    console.error('usage: hold-broken-trackers.ts json|schema [--base HEAD] [--tracker <slug>] [--repair-only] [--held-dir <dir>]');
+  if ((mode !== 'json' && mode !== 'schema' && mode !== 'data') || (tracker !== undefined && !SLUG.test(tracker))) {
+    console.error('usage: hold-broken-trackers.ts json|schema|data [--base HEAD] [--tracker <slug>] [--repair-only] [--check-only] [--held-dir <dir>]');
     return 2;
   }
   const base = arg(argv, '--base') ?? 'HEAD';
   const heldDir = arg(argv, '--held-dir');
   const repairOnly = argv.includes('--repair-only');
-  const r = mode === 'json' ? checkJson(root, { base, tracker, heldDir, repairOnly }) : await checkSchema(root, { base, heldDir });
+  if (mode === 'data' && argv.includes('--check-only')) {
+    const mine = deployIssues(root).filter((i) => !tracker || i.tracker === tracker || names(i.message, tracker));
+    for (const i of mine) console.log(`::error file=${i.file}::fails the ${i.kind} check of the deploy: ${i.message.replace(/\s+/g, ' ')}`);
+    console.log(`[hold-broken-trackers] data: ${mine.length} problem(s)${tracker ? ` in ${tracker}` : ''}`);
+    return mine.length ? 1 : 0;
+  }
+  const r = mode === 'data' ? checkData(root, { base, heldDir }) : mode === 'json' ? checkJson(root, { base, tracker, heldDir, repairOnly }) : await checkSchema(root, { base, heldDir });
 
   for (const f of r.repaired) console.log(`::notice file=${f.file}::Repaired invalid JSON: ${f.fixes}`);
   for (const p of r.problems) {

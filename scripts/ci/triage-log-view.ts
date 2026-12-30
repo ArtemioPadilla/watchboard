@@ -4,7 +4,10 @@
  * The main log keeps two ISO weeks and, pretty-printed, was about 21 MB on
  * 2026-12-27. The audit page only shows the time, the decision, the score,
  * the scan, the headline, the link, the source and the topic. This writes
- * that projection, compact, next to the log the deploy already pulled.
+ * that projection, compact, next to the log the deploy already pulled: the
+ * last DAYS_FIRST days for the page to open with (all two weeks were 4 MB on
+ * a phone, 2026-12-30), and one file per older day, which the page asks for
+ * one at a time, before the weekly ones.
  * The full log stays for the RSS feed and the scan scripts.
  *
  *   npx tsx scripts/ci/triage-log-view.ts [hourlyDir]
@@ -23,6 +26,19 @@ interface Entry {
 }
 
 interface Log { version?: number; lastPruned?: string; weeks?: string[]; entries?: Entry[] }
+
+/** Days the page opens with, the last one with entries included. */
+export const DAYS_FIRST = 2;
+const dayOf = (e: Entry): string => (e.timestamp ?? '').slice(0, 10);
+
+/** The view the page opens with, and the older days of the same log, newest first. */
+export function splitView(view: Log): { first: Log; days: Map<string, Log> } {
+  const entries = view.entries ?? [];
+  const all = [...new Set(entries.map(dayOf))].filter(Boolean).sort().reverse();
+  const older = all.slice(DAYS_FIRST);
+  const days = new Map(older.map((d) => [d, { version: 1, entries: entries.filter((e) => dayOf(e) === d) }]));
+  return { first: { ...view, weeks: [...older, ...[...(view.weeks ?? [])].sort().reverse()], entries: entries.filter((e) => !older.includes(dayOf(e))) }, days };
+}
 
 export function viewOf(log: Log): Log {
   return {
@@ -53,9 +69,11 @@ export function writeViews(dir: string): string[] {
   for (const name of readdirSync(dir)) {
     if (!/^triage-log(?:-\d{4}-W\d{2})?\.json$/.test(name)) continue;
     const log = JSON.parse(readFileSync(join(dir, name), 'utf8')) as Log;
-    const out = name === 'triage-log.json' ? 'triage-log-view.json' : name.replace(/\.json$/, '-view.json');
-    writeFileSync(join(dir, out), JSON.stringify(viewOf(log)));
-    written.push(out);
+    const write = (out: string, view: Log): void => { writeFileSync(join(dir, out), JSON.stringify(view)); written.push(out); };
+    if (name !== 'triage-log.json') { write(name.replace(/\.json$/, '-view.json'), viewOf(log)); continue; }
+    const { first, days } = splitView(viewOf(log));
+    write('triage-log-view.json', first);
+    for (const [day, view] of days) write(`triage-log-${day}-view.json`, view);
   }
   return written;
 }

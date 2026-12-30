@@ -245,8 +245,9 @@ jobs:
 
             How to work:
             - Read the workflow file and the scripts its failing step runs before
-              changing anything. CLAUDE.md and docs/silent-failure-patterns.md
-              describe the pipeline and its known traps.
+              changing anything. docs/guide/workflows.md, docs/guide/pipelines.md
+              and docs/silent-failure-patterns.md describe the pipeline and its
+              known traps.
             - Change only what this failure needs: no refactors, no new
               dependencies, no new secrets or permissions, nothing under trackers/,
               public/_hourly/, public/_metrics/ or public/_social/.

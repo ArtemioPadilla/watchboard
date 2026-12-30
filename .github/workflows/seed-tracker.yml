@@ -485,6 +485,14 @@ jobs:
           fi
           echo "valid=true" >> $GITHUB_OUTPUT
 
+      - name: Check what the deploy checks
+        # Zod, repeated ids, places, figures: deploy.yml runs this validator
+        # and would stop the whole site on what gets past here (#865).
+        if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true' && steps.validate_schemas.outputs.valid == 'true'
+        run: |
+          npx tsx scripts/dedupe-event-ids.ts --tracker "$TRACKER_SLUG"
+          npx tsx scripts/ci/hold-broken-trackers.ts data --tracker "$TRACKER_SLUG" --check-only
+
       - name: Commit and push
         id: push
         if: steps.changes.outputs.changed == 'true' && steps.json_check.outputs.valid == 'true' && steps.validate_schemas.outputs.valid == 'true'
