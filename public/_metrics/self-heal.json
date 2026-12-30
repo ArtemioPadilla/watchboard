@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T00:54:19.905Z",
+  "updatedAt": "2026-12-30T01:49:16.028Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -47,6 +47,10 @@
     "wf:video-formats.yml": {
       "since": "2026-12-29T02:57:29.262Z",
       "detail": "video formats (video-formats.yml) failing: 1 failed run in a row at \"Fail the job if something did not go out\": The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected."
+    },
+    "out:heavy-queue": {
+      "since": "2026-12-30T01:49:16.028Z",
+      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 6.3 h ago)"
     }
   },
   "resolved": [
