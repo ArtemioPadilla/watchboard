@@ -30,13 +30,13 @@
     "label": "Canada Worker & Business Support Package",
     "value": "C$7.5B",
     "color": "blue",
-    "source": "BNN Bloomberg",
+    "source": "Department of Finance Canada (Aug 25, 2026)",
     "contested": false,
     "delta": "announced Aug 25, 2026",
     "deltaNote": "EI eligibility changes (C$3.5B, waived 1-week wait + 20 extra weeks for long-tenured workers), Regional Tariff Response Initiative (C$1.5B), BDC liquidity (C$500M), Canada Strong Diversification Fund (C$2B).",
     "trend": "up",
-    "lastUpdated": "2026-08-25T15:19:56Z",
-    "sourceUrl": "https://www.bnnbloomberg.ca/tariffs/2026/08/25/ottawa-to-announce-details-of-retaliatory-tariffs-on-us-today/"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.canada.ca/en/department-finance/news/2026/08/canada-announces-targeted-countermeasures-and-substantive-support-for-workers-and-businesses-in-response-to-us-tariffs.html"
   },
   {
     "id": "steel-aluminum-tariff-rate",
@@ -111,25 +111,28 @@
   {
     "id": "us-household-tariff-cost",
     "label": "US Household Tariff Cost, 2026",
-    "value": "$900–$2,500/yr",
+    "value": "$820–$2,500/yr",
     "color": "amber",
-    "source": "Reason/JEC estimates",
+    "source": "Tax Foundation (Nov 23, 2026); JEC Democrats (Mar 13, 2026)",
     "contested": true,
-    "contestNote": "Estimates range from $600-$900 (industry-aligned analyses) to $2,500 (Senate Joint Economic Committee Democrats); methodology and which tariffs are counted vary widely.",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "contestNote": "Low end is the Tax Foundation's average 2026 tax increase per household. High end is a March 2026 projection by Joint Economic Committee Democrats assuming tariff revenue held at January levels. Other groups estimate less, such as the Tax Policy Center's $920 per tax unit.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://taxfoundation.org/research/federal-tax/trump-tariffs-trade-war/"
   },
   {
     "id": "canada-trade-war-job-losses",
     "label": "Canada Trade War Job-Loss Estimate",
-    "value": "up to 100,000",
+    "value": "up to 185,000",
     "color": "red",
-    "source": "Peacock Tariff Consulting / Oxford Economics via Al Jazeera",
+    "source": "Parliamentary Budget Officer (Oct 20, 2026)",
     "contested": true,
-    "contestNote": "Trade consultant Ashley Kalyn's 100,000-job estimate has not been independently modeled by Statistics Canada; Oxford Economics' Tony Stillo separately estimates the tariff war shaves roughly 0.3 percentage points off Canadian GDP growth versus the pre-tariff path.",
-    "delta": "cited Aug 28, 2026",
+    "contestNote": "PBO's modelled figure assumes current trade measures stay permanent, peaking six quarters after the shock; it is not a count of layoffs. Economist Trevor Tombe put jobs at risk near 87,200 in August, and consultant Ashley Kalyn said upwards of 100,000.",
+    "delta": "+85,000 vs. the Aug 28, 2026 estimate",
+    "deltaDetail": { "value": 85000, "direction": "up", "period": "since Aug 28, 2026" },
     "trend": "up",
-    "lastUpdated": "2026-09-02T19:18:33Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.pbo-dpb.ca/en/publications/NT-2627-014-S--economic-fiscal-outlook-assessment-note-economic-impact-recent-canada-us-trade-measures--note-evaluation-perspectives-economiques-financieres-incidence-economique-recentes-mesures-commercia"
   },
   {
     "id": "us-section338-canada-import-bans",

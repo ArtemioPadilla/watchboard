@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T00:00:03.393Z",
+  "updatedAt": "2026-12-31T00:14:44.640Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-24T08:37:23.548Z",
@@ -313,15 +313,19 @@
       }
     },
     "united-states": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
-      "notFound": [
-        "artemis-ii-mission-status",
-        "doge-claimed-savings",
-        "ice-detention-population",
-        "oil-price-wti",
-        "steel-tariff-rate",
-        "us-deportations-total"
-      ]
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
+      "notFound": [],
+      "checked": 3,
+      "found": 3,
+      "searches": 14,
+      "fetches": 11,
+      "notFoundStreak": {
+        "artemis-ii-mission-status": 1,
+        "doge-claimed-savings": 1,
+        "ice-detention-population": 1,
+        "oil-price-wti": 1,
+        "us-deportations-total": 1
+      }
     },
     "climate-solutions": {
       "lastAttempt": "2026-12-29T08:43:52.454Z",
@@ -335,14 +339,20 @@
       }
     },
     "crispr-gene-therapy": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
       "notFound": [
         "active-clinical-trials",
-        "approved-gene-therapies-count-2026",
-        "casgevy-list-price",
-        "crispr-research-publications",
-        "global-crispr-market-2024"
-      ]
+        "casgevy-list-price"
+      ],
+      "checked": 4,
+      "found": 2,
+      "searches": 24,
+      "fetches": 18,
+      "notFoundStreak": {
+        "active-clinical-trials": 2,
+        "casgevy-list-price": 2,
+        "global-crispr-market-2024": 1
+      }
     },
     "mrna-revolution": {
       "lastAttempt": "2026-12-31T00:00:03.393Z",
@@ -468,15 +478,19 @@
       ]
     },
     "moldova-transnistria": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
       "notFound": [
-        "kpi-border-crossings-struck",
-        "kpi-citizenship-applications-filed",
-        "kpi-electricity-cuciurgan-share",
-        "kpi-eu-clusters-opened",
-        "kpi-ogrf-troop-strength",
         "kpi-transnistria-russian-citizens"
-      ]
+      ],
+      "checked": 4,
+      "found": 3,
+      "searches": 14,
+      "fetches": 16,
+      "notFoundStreak": {
+        "kpi-electricity-cuciurgan-share": 1,
+        "kpi-eu-clusters-opened": 1,
+        "kpi-transnistria-russian-citizens": 2
+      }
     },
     "ceuta-schengen-crisis": {
       "lastAttempt": "2026-12-30T08:44:43.294Z",
@@ -655,18 +669,16 @@
       }
     },
     "mecca-defense-pact": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
       "notFound": [
-        "accession_candidates",
-        "pakistani_troops_deployed"
+        "accession_candidates"
       ],
-      "checked": 9,
-      "found": 7,
-      "searches": 6,
-      "fetches": 2,
+      "checked": 2,
+      "found": 1,
+      "searches": 24,
+      "fetches": 27,
       "notFoundStreak": {
-        "accession_candidates": 1,
-        "pakistani_troops_deployed": 1
+        "accession_candidates": 2
       }
     },
     "yemen-conflict": {
@@ -683,28 +695,19 @@
       }
     },
     "usmca-trade-rupture": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
       "notFound": [
-        "canada-deal-draft-terms",
-        "canada-gdp-impact",
-        "canada-retaliation-value",
-        "canada-trade-war-job-losses",
-        "canada-worker-support-package",
-        "trump-bombardier-threat",
-        "us-household-tariff-cost"
+        "canada-gdp-impact"
       ],
-      "checked": 10,
+      "checked": 4,
       "found": 3,
-      "searches": 9,
-      "fetches": 3,
+      "searches": 20,
+      "fetches": 22,
       "notFoundStreak": {
         "canada-deal-draft-terms": 1,
-        "canada-gdp-impact": 1,
+        "canada-gdp-impact": 2,
         "canada-retaliation-value": 1,
-        "canada-trade-war-job-losses": 1,
-        "canada-worker-support-package": 1,
-        "trump-bombardier-threat": 1,
-        "us-household-tariff-cost": 1
+        "trump-bombardier-threat": 1
       }
     },
     "peace-processes": {
@@ -886,38 +889,23 @@
       }
     },
     "hungary-transition": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
-      "notFound": [
-        "orban-years-democratic-backsliding"
-      ],
-      "checked": 6,
-      "found": 5,
-      "searches": 4,
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
+      "notFound": [],
+      "checked": 1,
+      "found": 1,
+      "searches": 5,
       "fetches": 5,
-      "notFoundStreak": {
-        "orban-years-democratic-backsliding": 1
-      }
+      "notFoundStreak": {}
     },
     "nicaragua-ortega-crisis": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
-      "notFound": [
-        "kpi-civil-society-orgs-closed",
-        "kpi-dioceses-without-bishop",
-        "kpi-forced-disappearances",
-        "kpi-political-prisoners",
-        "kpi-stripped-nationality",
-        "kpi-us-sanctioned-officials"
-      ],
-      "checked": 8,
-      "found": 2,
-      "searches": 8,
-      "fetches": 2,
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
+      "notFound": [],
+      "checked": 4,
+      "found": 4,
+      "searches": 23,
+      "fetches": 12,
       "notFoundStreak": {
-        "kpi-civil-society-orgs-closed": 1,
-        "kpi-dioceses-without-bishop": 1,
-        "kpi-forced-disappearances": 1,
         "kpi-political-prisoners": 1,
-        "kpi-stripped-nationality": 1,
         "kpi-us-sanctioned-officials": 1
       }
     },
@@ -993,6 +981,15 @@
       "notFoundStreak": {
         "land_subsidence_rate": 1
       }
+    },
+    "mexico": {
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 13,
+      "fetches": 9,
+      "notFoundStreak": {}
     }
   },
   "runs": [
@@ -1115,12 +1112,22 @@
       "notFound": 14,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T00:14:44.640Z",
+      "trackers": 8,
+      "checked": 24,
+      "changed": 11,
+      "verified": 8,
+      "notFound": 5,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "share 23 % is under 50 %",
+    "reason": "share 21 % is under 50 %",
     "ran": 8
   }
 }

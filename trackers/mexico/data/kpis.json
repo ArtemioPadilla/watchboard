@@ -55,15 +55,21 @@
   {
     "id": "mexico-missing-persons",
     "label": "Registered Missing Persons",
-    "value": "132,828",
+    "value": "130,016",
     "color": "red",
-    "source": "RNPDNO / OHCHR — April 2026",
+    "source": "La Verdad (Dec 18, 2026)",
     "contested": true,
     "contestNote": "Government registry. The real total is likely higher because of underreporting, but a March 2026 review found that 31% of the records showed activity in other databases, so those people could be alive, and 36% lack the data needed to search for them.",
-    "delta": "+4,500 clandestine graves found",
-    "deltaNote": "4,500+ clandestine graves with 6,200+ bodies and 4,600+ sets of remains discovered since 2006.",
-    "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "delta": "−2,812 since April 2026",
+    "deltaNote": "The government is still cleaning up and updating the registry, so a lower count does not by itself mean fewer people have disappeared.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "deltaDetail": {
+      "value": -2812,
+      "direction": "down",
+      "period": "since April 2026"
+    },
+    "sourceUrl": "https://laverdad.com.mx/2026/12/segob-reporta-20-mil-221-desaparecidos-localizados/"
   },
   {
     "id": "cjng-succession-days",
@@ -137,14 +143,15 @@
   {
     "id": "mexico-impunity-rate",
     "label": "Criminal Impunity Rate",
-    "value": "97%",
+    "value": "99.23%",
     "color": "red",
-    "source": "CIDAC / Impunity Studies Index — Mexico (2023)",
+    "source": "Proceso, citing México Evalúa (Mar 17, 2026)",
     "contested": true,
-    "contestNote": "97% of crimes in Mexico result in no conviction. Mexico ranks 60th of 69 countries in the Global Impunity Index.",
-    "delta": "Only 1 in 33 crimes result in a conviction",
-    "deltaNote": "INEGI registered 29,488 homicides in 2025 and the security secretariat 23,612; fewer than 1,500 end in a conviction each year.",
+    "contestNote": "México Evalúa's estimate of all crimes that go unreported or unresolved, using 2024 data. Counting only reported crimes, its impunity index is 89.42%. The figure is not directly comparable with earlier estimates that use other methods.",
+    "delta": "89.42% for reported crimes (2024)",
+    "deltaNote": "About 93% of crimes are never formally reported to prosecutors.",
     "trend": "up",
-    "lastUpdated": "2026-04-24T12:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.proceso.com.mx/nacional/justicia/2026/3/17/el-9923-de-los-delitos-en-mexico-no-se-denuncian-quedan-impunes-mexico-evalua-370432.html"
   }
 ]
