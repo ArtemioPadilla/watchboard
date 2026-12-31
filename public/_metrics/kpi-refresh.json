@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T08:44:43.294Z",
+  "updatedAt": "2026-12-31T00:00:03.393Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-24T08:37:23.548Z",
@@ -46,8 +46,17 @@
       }
     },
     "artemis-2": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
-      "notFound": []
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [
+        "total-artemis-spend"
+      ],
+      "checked": 2,
+      "found": 1,
+      "searches": 17,
+      "fetches": 17,
+      "notFoundStreak": {
+        "total-artemis-spend": 1
+      }
     },
     "bad-bunny": {
       "lastAttempt": "2026-12-28T08:43:32.663Z",
@@ -105,8 +114,21 @@
       "notFound": []
     },
     "ice-history": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
-      "notFound": []
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [
+        "long-term-detainees-over-one-year",
+        "private-prison-share",
+        "weekly-ice-arrests-post-minneapolis"
+      ],
+      "checked": 5,
+      "found": 2,
+      "searches": 23,
+      "fetches": 26,
+      "notFoundStreak": {
+        "long-term-detainees-over-one-year": 1,
+        "private-prison-share": 1,
+        "weekly-ice-arrests-post-minneapolis": 1
+      }
     },
     "india-pakistan-conflict": {
       "lastAttempt": "2026-12-16T08:36:51.633Z",
@@ -122,18 +144,22 @@
       ]
     },
     "mx-political-history": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
-      "notFound": [
-        "amlo-2018-margin",
-        "calderon-margin-2006",
-        "elections-since-1988",
-        "fox-2000-margin",
-        "judicial-election-2025-turnout",
-        "morena-founding-year",
-        "pri-hegemony-years",
-        "registered-voters-2024",
-        "women-congress-2024"
-      ]
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [],
+      "checked": 1,
+      "found": 1,
+      "searches": 5,
+      "fetches": 5,
+      "notFoundStreak": {
+        "amlo-2018-margin": 1,
+        "calderon-margin-2006": 1,
+        "fox-2000-margin": 1,
+        "judicial-election-2025-turnout": 1,
+        "morena-founding-year": 1,
+        "pri-hegemony-years": 1,
+        "registered-voters-2024": 1,
+        "women-congress-2024": 1
+      }
     },
     "nato-us-tensions": {
       "lastAttempt": "2026-12-28T08:43:32.663Z",
@@ -186,17 +212,22 @@
       }
     },
     "spacex-history": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
       "notFound": [
-        "active-starlink-sats",
-        "astronauts-launched",
-        "booster-landings",
-        "company-valuation",
-        "falcon9-success-rate",
-        "launch-cost-per-kg",
-        "max-booster-reflights",
-        "total-orbital-launches"
-      ]
+        "astronauts-launched"
+      ],
+      "checked": 3,
+      "found": 2,
+      "searches": 12,
+      "fetches": 9,
+      "notFoundStreak": {
+        "active-starlink-sats": 1,
+        "astronauts-launched": 2,
+        "booster-landings": 1,
+        "company-valuation": 1,
+        "max-booster-reflights": 1,
+        "total-orbital-launches": 1
+      }
     },
     "sinaloa-fragmentation": {
       "lastAttempt": "2026-12-29T08:43:52.454Z",
@@ -314,19 +345,27 @@
       ]
     },
     "mrna-revolution": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
       "notFound": [
-        "biontech-pumitamig-nsclc-orr-2026",
-        "bnt116-nsclc-orr-2026",
         "countries-mrna-authorized",
-        "mrna-4157-phase2-efficacy",
-        "mrna-covid-doses-global",
         "mrna-pipeline-companies",
-        "nci-cancer-vaccine-funding-2026",
-        "non-covid-mrna-trials",
-        "peak-mrna-market-2022",
-        "time-to-first-eua"
-      ]
+        "non-covid-mrna-trials"
+      ],
+      "checked": 5,
+      "found": 2,
+      "searches": 21,
+      "fetches": 32,
+      "notFoundStreak": {
+        "biontech-pumitamig-nsclc-orr-2026": 1,
+        "bnt116-nsclc-orr-2026": 1,
+        "countries-mrna-authorized": 2,
+        "mrna-4157-phase2-efficacy": 1,
+        "mrna-covid-doses-global": 1,
+        "mrna-pipeline-companies": 2,
+        "non-covid-mrna-trials": 2,
+        "peak-mrna-market-2022": 1,
+        "time-to-first-eua": 1
+      }
     },
     "syria": {
       "lastAttempt": "2026-12-30T08:44:43.294Z",
@@ -669,29 +708,26 @@
       }
     },
     "peace-processes": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
       "notFound": [
-        "accords-signed-since-1990",
         "active-peace-processes",
         "ceasefires-in-force",
         "collapsed-since-2020",
-        "idp-count",
         "implementation-rate",
-        "transitional-justice-mechanisms",
-        "un-peace-operations"
+        "transitional-justice-mechanisms"
       ],
-      "checked": 8,
+      "checked": 5,
       "found": 0,
-      "searches": 7,
-      "fetches": 4,
+      "searches": 11,
+      "fetches": 10,
       "notFoundStreak": {
         "accords-signed-since-1990": 1,
-        "active-peace-processes": 1,
-        "ceasefires-in-force": 1,
-        "collapsed-since-2020": 1,
+        "active-peace-processes": 2,
+        "ceasefires-in-force": 2,
+        "collapsed-since-2020": 2,
         "idp-count": 1,
-        "implementation-rate": 1,
-        "transitional-justice-mechanisms": 1,
+        "implementation-rate": 2,
+        "transitional-justice-mechanisms": 2,
         "un-peace-operations": 1
       }
     },
@@ -821,26 +857,15 @@
       }
     },
     "battery-revolution": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
-      "notFound": [
-        "ev-max-range-wltp",
-        "lithium-carbonate-price",
-        "peak-ev-battery-charging-catl-qilin3",
-        "sodium-ion-annual-production",
-        "solid-state-energy-density-lab",
-        "world-largest-grid-battery"
-      ],
-      "checked": 6,
-      "found": 0,
-      "searches": 6,
-      "fetches": 2,
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [],
+      "checked": 4,
+      "found": 4,
+      "searches": 19,
+      "fetches": 16,
       "notFoundStreak": {
-        "ev-max-range-wltp": 1,
         "lithium-carbonate-price": 1,
-        "peak-ev-battery-charging-catl-qilin3": 1,
-        "sodium-ion-annual-production": 1,
-        "solid-state-energy-density-lab": 1,
-        "world-largest-grid-battery": 1
+        "solid-state-energy-density-lab": 1
       }
     },
     "gaza-war": {
@@ -955,6 +980,19 @@
       "notFoundStreak": {
         "food-catastrophe-phase5": 1
       }
+    },
+    "cdmx": {
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [
+        "land_subsidence_rate"
+      ],
+      "checked": 5,
+      "found": 4,
+      "searches": 13,
+      "fetches": 15,
+      "notFoundStreak": {
+        "land_subsidence_rate": 1
+      }
     }
   },
   "runs": [
@@ -1067,12 +1105,22 @@
       "notFound": 14,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T00:00:03.393Z",
+      "trackers": 8,
+      "checked": 30,
+      "changed": 13,
+      "verified": 3,
+      "notFound": 14,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "share 28 % is under 50 %",
+    "reason": "share 23 % is under 50 %",
     "ran": 8
   }
 }

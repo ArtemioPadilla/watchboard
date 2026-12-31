@@ -262,27 +262,38 @@
   {
     "id": "trump2-asylum-grant-rate",
     "label": "Asylum Grant Rate (Trump 2nd Term)",
-    "value": "7%",
+    "value": "6.6%",
     "color": "red",
-    "source": "White House / Immigration Court data (Apr 12, 2026)",
+    "source": "DOJ EOIR asylum decision statistics (Oct 22, 2026)",
     "contested": true,
-    "contestNote": "White House claims rate fell from 50%+ under Biden to 7% under Trump, attributing it to restored 'rule of law.' Advocates say decline reflects reduced court capacity, policy barriers, and denial of access to counsel rather than merit determinations.",
-    "delta": "-43pts",
-    "deltaNote": "Down from 50%+ grant rate under Biden administration",
+    "contestNote": "FY2026 grants as a share of grants plus denials, computed from EOIR's table (9,479 and 134,149). Counting all 372,031 decisions, including 143,000 abandonments, gives 2.5%. The White House credits restored rule of law; advocates cite reduced court capacity, policy barriers and lack of counsel.",
+    "delta": "-0.4 pts",
+    "deltaDetail": {
+      "value": -0.4,
+      "direction": "down",
+      "period": "since Apr 12"
+    },
+    "deltaNote": "The same calculation gives 24.4% for FY2025 and 45.7% for FY2024.",
     "trend": "down",
-    "lastUpdated": "2026-04-12T12:17:00Z",
-    "sourceUrl": "https://www.whitehouse.gov/releases/2026/04/era-of-amnesty-is-over-president-trump-restores-rule-of-law-to-immigration-courts/"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.justice.gov/eoir/media/1344851/dl?inline"
   },
   {
     "id": "ice-data-reporting-gap-2026",
     "label": "ICE Congressionally-Mandated Data Reporting Gap",
-    "value": "3+ months dark",
+    "value": "5+ months dark",
     "color": "amber",
-    "source": "The Marshall Project / KJZZ / Austin Kocher (Jul 2026)",
+    "source": "IBTimes UK (Dec 1, 2026)",
     "contested": true,
-    "contestNote": "From Apr 9 to a partial release on Jul 24, 2026, ICE did not publish the biweekly data the law had required since 2018. ICE blamed government shutdowns; researchers say it has ample funding and other agencies kept publishing.",
+    "contestNote": "ICE's last published detention figures date from Jul 11, 2026, although Congress requires publication twice a month. An earlier gap ran from April to July. ICE has blamed government shutdowns; researchers have disputed that explanation.",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 9"
+    },
     "trend": "up",
-    "lastUpdated": "2026-08-09T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.ibtimes.co.uk/ice-detention-no-criminal-conviction-data-1835913"
   },
   {
     "id": "detention-expansion-contracts-sep2026",

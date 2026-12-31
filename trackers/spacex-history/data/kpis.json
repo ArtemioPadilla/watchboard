@@ -92,9 +92,10 @@
     "label": "Falcon 9 Mission Success Rate",
     "value": ">99%",
     "color": "green",
-    "source": "SpaceX / Wikipedia",
+    "source": "KeepTrack (Dec 30, 2026)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://keeptrack.space/launches/vehicles/falcon-9"
   },
   {
     "id": "starship-ift-tests",
@@ -129,11 +130,17 @@
   {
     "id": "launch-cost-per-kg",
     "label": "Falcon 9 Cost per kg to LEO",
-    "value": "~$2,720/kg",
+    "value": "~$3,200/kg",
     "color": "green",
-    "source": "SpaceX pricing / Space Policy Inst.",
+    "source": "Orbital Radar (Dec 30, 2026)",
     "contested": true,
-    "contestNote": "Depends on mission profile; Starlink internal pricing may differ",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "Derived from the $74M list price and a 22.8 t maximum LEO payload, which assumes an expendable booster; it is not a quoted SpaceX rate. With a drone-ship landing (17.5 t), Orbital Intel puts it near $4,230/kg.",
+    "deltaDetail": {
+      "value": 480,
+      "direction": "up",
+      "period": "since Mar 20"
+    },
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://orbitalradar.com/space-economy/launch-cost-trends"
   }
 ]
