@@ -57,14 +57,14 @@
     "label": "Taxa de mortalidade infantil",
     "value": "9.9",
     "color": "red",
-    "source": "OHCHR; UN High Commissioner for Human Rights Volker Türk (Jun 8, 2026)",
+    "source": "WHO Director-General press remarks in Havana (Nov 24, 2026)",
     "contested": true,
     "trend": "up",
     "delta": "Nearly doubled since early 2026",
-    "lastUpdated": "2026-07-16T19:40:00Z",
+    "lastUpdated": "2026-12-31",
     "deltaNote": "A sobrevida do câncer infantil também caiu de ~85% para ~65% à medida que os hospitais perderam acesso a medicamentos e equipamentos importados, segundo o ACNUDH.",
     "contestNote": "A ONU atribui o quase dobro da mortalidade infantil diretamente às restrições de combustível e às sanções extraterritoriais dos EUA; o governo dos EUA contesta o enquadramento causal de sua política de sanções.",
-    "sourceUrl": "https://news.un.org/en/story/2026/06/1167671"
+    "sourceUrl": "https://www.who.int/news-room/speeches/item/who-director-general-s-remarks-at-press-conference---24-november-2026"
   },
   {
     "id": "nationwide-blackouts-2026",
@@ -173,12 +173,14 @@
   {
     "id": "literacy-rate",
     "label": "Taxa de alfabetização (UNESCO)",
-    "value": "99.7%",
+    "value": "97.65%",
     "color": "green",
-    "source": "UNESCO Institute for Statistics",
+    "source": "UNESCO Institute for Statistics, 2019 estimate, ages 15+ (accessed Dec 31, 2026)",
+    "sourceUrl": "https://api.uis.unesco.org/api/public/data/indicators?indicator=LR.AG15T99&geoUnit=CUB",
     "contested": false,
-    "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "trend": "down",
+    "deltaDetail": { "value": -2.05, "direction": "down", "period": "since 2012" },
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "internet-penetration",
