@@ -41,14 +41,20 @@
   {
     "id": "approved-non-covid-mrna",
     "label": "Vacunas de ARNm no COVID aprobadas",
-    "value": "3",
+    "value": "2",
     "color": "green",
-    "source": "FDA, MHLW Japan",
+    "source": "Moderna Form 10-Q, Q3 2026, via SEC (as of Sep 30, 2026)",
     "contested": false,
-    "delta": "+1 on Aug 5, 2026",
-    "deltaNote": "Mresvia (VRS, EE. UU./UE), Kostaive (ARNsa contra COVID, Japón) y ahora mFLUSIVA (mRNA-1010, gripe estacional, EE. UU., 5 de agosto de 2026): la primera aprobación de una vacuna de ARNm contra la gripe",
-    "trend": "up",
-    "lastUpdated": "2026-08-05T00:00:00.000Z"
+    "delta": "−1 on recount",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Aug 2026"
+    },
+    "deltaNote": "Cuenta mRESVIA (VSR) y mFLUSIVA (influenza). Kostaive, incluida antes, es una vacuna contra COVID. Se excluye mCOMBRIAX, la combinada de influenza y COVID de Moderna; contarla daría 3.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0001682852/000168285226000197/mrna-20260930.htm"
   },
   {
     "id": "time-to-first-eua",
@@ -93,14 +99,14 @@
     "label": "Compromiso de financiamiento del NCI para vacunas contra el cáncer (2026)",
     "value": "$200M",
     "color": "green",
-    "source": "NCI / CNN Health (AACR 2026, Apr 20)",
+    "source": "Memorial Sloan Kettering (Dec 7, 2026)",
     "contested": false,
     "contestNote": "Revierte en parte los recortes de 2025: recorte propuesto de 40% al presupuesto del NCI, cancelación del contrato de BARDA de 590 millones de dólares para gripe pandémica, 22 contratos de ARNm terminados",
     "delta": "Partial reversal of 2025 cuts",
     "deltaNote": "Abarca vacunas personalizadas de neoantígenos, enfoques de antígenos compartidos y estrategias de inmunoterapia combinada",
     "trend": "up",
-    "lastUpdated": "2026-04-21T14:30:00.000Z",
-    "sourceUrl": "https://www.cnn.com/2026/04/20/health/cancer-research-mrna-vaccines"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.mskcc.org/news/msk-leaders-propose-bold-new-strategy-for-making-cancer-vaccines-widely-available"
   },
   {
     "id": "biontech-pumitamig-nsclc-orr-2026",

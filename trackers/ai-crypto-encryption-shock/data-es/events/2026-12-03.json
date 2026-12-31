@@ -1,0 +1,51 @@
+[
+  {
+    "id": "nsa-urges-immediate-pqc-shift-2026-12-03",
+    "year": "Dec 3, 2026",
+    "title": "La NSA urge a pasar de inmediato a la criptografía poscuántica y cita los hallazgos de laboratorios de IA",
+    "type": "policy",
+    "detail": "La NSA pidió a propietarios, operadores y proveedores de sistemas de seguridad nacional acelerar su transición a la criptografía poscuántica, citando descubrimientos recientes revelados por empresas de IA de vanguardia, y emitió el aviso ‘Acciones inmediatas para avanzar hacia lo poscuántico’ (inventario, evaluación de riesgos, priorización; señalar las curvas elípticas distintas de P-384/P-521). Una declaración conjunta del mismo día de la Oficina del Director Nacional de Cibernética, la NSA y la CISA señaló que los avances no representan una amenaza inmediata y generalizada. No se fijó ningún plazo nuevo más allá de ‘de inmediato’; CNSA 2.0 apunta a 2035 y la Orden Ejecutiva 14412 (junio de 2026) establece metas federales. El criptógrafo Filippo Valsorda interpreta que la lista de curvas implica que las curvas más pequeñas de 256 bits podrían ser más débiles de lo que se pensaba; la NSA no lo ha confirmado.",
+    "sources": [
+      {
+        "name": "CSO Online",
+        "tier": 2,
+        "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html",
+        "pole": "western"
+      },
+      {
+        "name": "MIT Technology Review",
+        "tier": 2,
+        "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/",
+        "pole": "western"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-16",
+    "media": []
+  },
+  {
+    "id": "chrome-p256-ca-distrust-2027",
+    "year": "Dec 3, 2026",
+    "title": "Chrome dejará de confiar en las claves P-256 de autoridades certificadoras a partir del 15 de marzo de 2027",
+    "type": "computing",
+    "detail": "Chrome de Google dijo que planea dejar de confiar en las claves de autoridades certificadoras (CA) que usan la curva elíptica P-256 para las firmas. A partir del 15 de marzo de 2027, los sitios cuya cadena de certificados incluya una de esas claves mostrarán una advertencia a página completa. Por ahora no se bloquea la clave P-256 propia de un sitio. Microsoft anunció la misma fecha para Edge un día después, y Mozilla dijo que estudia medidas intermedias sin fijar fecha.",
+    "whyItMatters": "Los operadores de sitios web cuyos certificados dependan de una clave de autoridad P-256 tienen hasta el 15 de marzo de 2027 para cambiarlos.",
+    "sources": [
+      {
+        "name": "The Hacker News",
+        "tier": 3,
+        "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+        "pole": "western"
+      },
+      {
+        "name": "Keyfactor",
+        "tier": 3,
+        "url": "https://www.keyfactor.com/blog/what-happened-to-p-256-and-other-small-curves/",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidenceReason": "Two independent tier 3 pages; Google's own post was not read."
+  }
+]

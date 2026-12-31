@@ -31,12 +31,12 @@
   {
     "id": "peso-usd-rate",
     "label": "Tipo de cambio peso / dólar",
-    "value": "19.90 MXN",
+    "value": "19.93 MXN",
     "color": "amber",
-    "source": "ECB reference rates (via Frankfurter), 2026-12-29",
+    "source": "ECB reference rates (via Frankfurter), 2026-12-30",
     "contested": false,
     "lastUpdated": "2026-12-30",
-    "delta": "-0.3% since Dec 28, +2.0% in 30 days, +9.5% in 90 days"
+    "delta": "+0.2% since Dec 29, +1.2% in 30 days, +9.7% in 90 days"
   },
   {
     "id": "mexico-homicide-decline",
@@ -55,15 +55,21 @@
   {
     "id": "mexico-missing-persons",
     "label": "Personas desaparecidas registradas",
-    "value": "132,828",
+    "value": "130,016",
     "color": "red",
-    "source": "RNPDNO / OHCHR — April 2026",
+    "source": "La Verdad (Dec 18, 2026)",
     "contested": true,
     "contestNote": "Registro del gobierno. El total real probablemente es mayor por los casos no denunciados, pero una revisión de marzo de 2026 halló que 31% de los registros tenía actividad en otras bases de datos, así que esas personas podrían estar vivas, y que a 36% le faltan los datos necesarios para buscarlas.",
-    "delta": "+4,500 clandestine graves found",
-    "deltaNote": "Más de 4,500 fosas clandestinas con más de 6,200 cuerpos y más de 4,600 conjuntos de restos descubiertos desde 2006.",
-    "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "delta": "−2,812 since April 2026",
+    "deltaNote": "El gobierno aún está depurando y actualizando el registro, por lo que una cifra menor no significa por sí sola que hayan desaparecido menos personas.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "deltaDetail": {
+      "value": -2812,
+      "direction": "down",
+      "period": "since April 2026"
+    },
+    "sourceUrl": "https://laverdad.com.mx/2026/12/segob-reporta-20-mil-221-desaparecidos-localizados/"
   },
   {
     "id": "cjng-succession-days",
@@ -137,14 +143,15 @@
   {
     "id": "mexico-impunity-rate",
     "label": "Tasa de impunidad criminal",
-    "value": "97%",
+    "value": "99.23%",
     "color": "red",
-    "source": "CIDAC / Impunity Studies Index — Mexico (2023)",
+    "source": "Proceso, citing México Evalúa (Mar 17, 2026)",
     "contested": true,
-    "contestNote": "El 97% de los delitos en México no termina en condena. México ocupa el lugar 60 de 69 países en el Índice Global de Impunidad.",
-    "delta": "Only 1 in 33 crimes result in a conviction",
-    "deltaNote": "El INEGI registró 29,488 homicidios en 2025 y la secretaría de seguridad 23,612; menos de 1,500 terminan en condena cada año.",
+    "contestNote": "Estimación de México Evalúa de todos los delitos que no se denuncian o quedan sin resolver, con datos de 2024. Si solo se cuentan los delitos denunciados, su índice de impunidad es de 89.42%. La cifra no es directamente comparable con estimaciones anteriores que usan otros métodos.",
+    "delta": "89.42% for reported crimes (2024)",
+    "deltaNote": "Cerca de 93% de los delitos nunca se denuncian formalmente ante las fiscalías.",
     "trend": "up",
-    "lastUpdated": "2026-04-24T12:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.proceso.com.mx/nacional/justicia/2026/3/17/el-9923-de-los-delitos-en-mexico-no-se-denuncian-quedan-impunes-mexico-evalua-370432.html"
   }
 ]

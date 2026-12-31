@@ -2,15 +2,15 @@
   {
     "id": "spacex-used-claude-to-train-grok-nyt-dec-30",
     "year": "Dec 30, 2026",
-    "title": "SpaceX usó Claude, de Anthropic, para entrenar a Grok y perdió el acceso, según The New York Times",
+    "title": "Musk dice que se restableció el acceso de SpaceX a Anthropic tras una disputa por Claude",
     "type": "science.technology",
-    "detail": "Durante más de un año, ingenieros de SpaceX buscaron formas de usar Claude, la IA de Anthropic, y alimentaron con sus respuestas a Grok, el modelo propio de SpaceX, informa The New York Times. Algunos usaron cuentas personales o servicios de terceros después de que Anthropic los bloqueara. Anthropic no permite que sus competidores entrenen modelos rivales con Claude. SpaceX cerró los proyectos y cortó el acceso de sus empleados en noviembre, tras la queja de Anthropic. El personal de Tesla también perdió el acceso y lo recuperó unos días después.",
+    "detail": "Elon Musk dijo que SpaceX y Anthropic, creadora de la IA Claude, habían resuelto sus diferencias y que se restableció el acceso, informa Bloomberg. Musk desmintió un reporte de The New York Times según el cual Anthropic le cortó el acceso a SpaceX, y afirmó que él mismo suspendió el acceso por una disputa sobre datos. El Times reportó que ingenieros de SpaceX usaron Claude durante más de un año y alimentaron con sus respuestas a Grok, el modelo propio de SpaceX. Algunos usaron cuentas personales o servicios de terceros después de que Anthropic los bloqueó. Anthropic no permite que competidores entrenen modelos rivales con Claude. Según el Times, SpaceX cerró los proyectos y cortó el acceso a los empleados en noviembre tras las quejas de Anthropic. El personal de Tesla también perdió el acceso y lo recuperó días después.",
     "whyItMatters": "Anthropic también es cliente: en mayo acordó rentar toda la capacidad de cómputo del centro de datos Colossus 1 de SpaceX.",
     "sources": [
       {
-        "name": "Reuters (Bluesky)",
+        "name": "Reuters",
         "tier": 2,
-        "url": "https://bsky.app/profile/reuters.com/post/3n5vnodphoq2q",
+        "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/",
         "pole": "western"
       },
       {
@@ -18,11 +18,25 @@
         "tier": 3,
         "url": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
         "pole": "western"
+      },
+      {
+        "name": "Bloomberg Law",
+        "tier": 3,
+        "url": "https://news.bloomberglaw.com/artificial-intelligence/spacex-tesla-lose-anthropic-ai-access-over-misuse-nyt-says-1",
+        "pole": "western",
+        "publishedAt": "2026-12-30T20:49:05Z"
+      },
+      {
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://www.aa.com.tr/en/world/musk-disputes-report-on-spacexs-covert-use-of-claude-to-train-grok/4176331",
+        "pole": "middle_eastern"
       }
     ],
     "media": [],
     "eventConfidence": "official_claim",
     "confidence": "medium",
-    "confidenceReason": "Both outlets relay The New York Times, whose article was not opened. Anthropic did not immediately respond to Decrypt."
+    "confidenceReason": "The account of SpaceX's use of Claude rests on The New York Times, whose article was not opened. Bloomberg Law was read only as a paywalled excerpt, with its restored-access headline; Anadolu only as a search-result summary. The restored access and the self-imposed suspension are Musk's claims. No statement from Anthropic was found.",
+    "lastUpdated": "2026-12-30T23:58:54Z"
   }
 ]

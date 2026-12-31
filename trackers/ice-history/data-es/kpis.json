@@ -262,27 +262,38 @@
   {
     "id": "trump2-asylum-grant-rate",
     "label": "Tasa de concesión de asilo (2.º mandato de Trump)",
-    "value": "7%",
+    "value": "6.6%",
     "color": "red",
-    "source": "White House / Immigration Court data (Apr 12, 2026)",
+    "source": "DOJ EOIR asylum decision statistics (Oct 22, 2026)",
     "contested": true,
-    "contestNote": "La Casa Blanca afirma que la tasa cayó de más de 50% con Biden a 7% con Trump y lo atribuye a la restauración del “Estado de derecho”. Los defensores dicen que el descenso refleja menor capacidad de los tribunales, barreras de política y negación del acceso a asesoría legal, y no determinaciones sobre el fondo.",
-    "delta": "-43pts",
-    "deltaNote": "Baja desde una tasa de concesión de más de 50% bajo el gobierno de Biden",
+    "contestNote": "Concesiones del año fiscal 2026 como proporción de concesiones más negativas, calculada a partir de la tabla de la EOIR (9,479 y 134,149). Al contar las 372,031 decisiones, incluidos 143,000 abandonos, resulta 2.5%. La Casa Blanca lo atribuye al restablecimiento del Estado de derecho; los defensores señalan la menor capacidad de los tribunales, las barreras de política y la falta de abogados.",
+    "delta": "-0.4 pts",
+    "deltaDetail": {
+      "value": -0.4,
+      "direction": "down",
+      "period": "since Apr 12"
+    },
+    "deltaNote": "El mismo cálculo da 24.4% para el año fiscal 2025 y 45.7% para el año fiscal 2024.",
     "trend": "down",
-    "lastUpdated": "2026-04-12T12:17:00Z",
-    "sourceUrl": "https://www.whitehouse.gov/releases/2026/04/era-of-amnesty-is-over-president-trump-restores-rule-of-law-to-immigration-courts/"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.justice.gov/eoir/media/1344851/dl?inline"
   },
   {
     "id": "ice-data-reporting-gap-2026",
     "label": "Vacío en los informes de datos de ICE exigidos por el Congreso",
-    "value": "3+ months dark",
+    "value": "5+ months dark",
     "color": "amber",
-    "source": "The Marshall Project / KJZZ / Austin Kocher (Jul 2026)",
+    "source": "IBTimes UK (Dec 1, 2026)",
     "contested": true,
-    "contestNote": "Del 9 de abril hasta una entrega parcial el 24 de julio de 2026, el ICE no publicó los datos quincenales que la ley exigía desde 2018. El ICE culpó a los cierres del gobierno; investigadores dicen que tiene fondos de sobra y que otras agencias siguieron publicando.",
+    "contestNote": "Las últimas cifras de detención publicadas por el ICE datan del 11 de julio de 2026, aunque el Congreso exige publicarlas dos veces al mes. Un vacío anterior se extendió de abril a julio. El ICE ha culpado a los cierres del gobierno; los investigadores han cuestionado esa explicación.",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 9"
+    },
     "trend": "up",
-    "lastUpdated": "2026-08-09T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.ibtimes.co.uk/ice-detention-no-criminal-conviction-data-1835913"
   },
   {
     "id": "detention-expansion-contracts-sep2026",

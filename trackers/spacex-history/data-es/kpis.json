@@ -92,9 +92,10 @@
     "label": "Tasa de éxito de misiones del Falcon 9",
     "value": ">99%",
     "color": "green",
-    "source": "SpaceX / Wikipedia",
+    "source": "KeepTrack (Dec 30, 2026)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://keeptrack.space/launches/vehicles/falcon-9"
   },
   {
     "id": "starship-ift-tests",
@@ -129,11 +130,17 @@
   {
     "id": "launch-cost-per-kg",
     "label": "Costo del Falcon 9 por kg a LEO",
-    "value": "~$2,720/kg",
+    "value": "~$3,200/kg",
     "color": "green",
-    "source": "SpaceX pricing / Space Policy Inst.",
+    "source": "Orbital Radar (Dec 30, 2026)",
     "contested": true,
-    "contestNote": "Depende del perfil de la misión; el precio interno de Starlink puede diferir",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "Derivado del precio de lista de 74 M de dólares y una carga útil máxima a LEO de 22.8 t, que supone un propulsor desechable; no es una tarifa cotizada por SpaceX. Con aterrizaje en barco no tripulado (17.5 t), Orbital Intel lo sitúa cerca de 4,230 dólares por kg.",
+    "deltaDetail": {
+      "value": 480,
+      "direction": "up",
+      "period": "since Mar 20"
+    },
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://orbitalradar.com/space-economy/launch-cost-trends"
   }
 ]

@@ -1,25 +1,5 @@
 [
   {
-    "id": "pp-breaks-cordon-sanitaire-vox-ceuta-budget-pact",
-    "year": "Dec 22, 2026",
-    "title": "El PP rompe su cordón sanitario a Vox en Ceuta con un pacto presupuestario",
-    "type": "politics.government",
-    "detail": "El País informó el 22 de diciembre que el Partido Popular rompió su cordón sanitario a Vox en Ceuta mediante un pacto presupuestario con el presidente de la ciudad, Juan Jesús Vivas, que según el diario despeja el camino a un pacto de gobierno nacional en España. Vivas dice que el acuerdo presupuestario no dañará la convivencia en una ciudad multicultural que declaró persona non grata al líder de Vox, Santiago Abascal, tras la primera entrada masiva.",
-    "sources": [
-      {
-        "name": "El País",
-        "tier": 2,
-        "url": "https://elpais.com/espana/2026-12-22/el-pp-rompe-el-cordon-sanitario-a-vox-en-ceuta-y-allana-el-camino-al-pacto-de-gobierno-en-espana.html",
-        "pole": "western",
-        "publishedAt": "2026-12-22T08:33:55Z"
-      }
-    ],
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "The El País page could not be opened; the event rests on its headline and feed summary only.",
-    "media": []
-  },
-  {
     "id": "vox-confirms-it-will-back-feijoo-investiture-coalition-undecided",
     "year": "Dec 22, 2026",
     "title": "Vox confirma que votará para investir presidente a Feijóo, sin decidir aún si se une a una coalición",
@@ -48,5 +28,49 @@
     ],
     "eventConfidence": "verified",
     "lastUpdated": "2026-12-24T21:30:00Z"
+  },
+  {
+    "id": "feijoo-transfer-of-powers-talks-psoe-succession-debate",
+    "year": "Dec 22, 2026",
+    "title": "El gobierno, el PP y Vox hablan de Gibraltar y el presupuesto de la UE en la segunda ronda del traspaso de poder",
+    "type": "diplomacy.talks",
+    "detail": "Equipos del gobierno en funciones, el Partido Popular (PP) y Vox se reunieron en La Moncloa en dos sesiones sobre política exterior y economía. Abordaron el acuerdo sobre Gibraltar, el Sahara Occidental, el presupuesto de largo plazo de la UE y la situación presupuestaria de España. El gobierno aceptó enviar más información sobre los asuntos más urgentes y dejar el resto para el gobierno entrante. El PP y Vox advirtieron que, si no hay claridad en las próximas semanas, concluirán que el prometido traspaso ejemplar no es real.",
+    "sources": [
+      {
+        "name": "Infobae",
+        "tier": 2,
+        "url": "https://infobae.com/espana/agencias/2026/12/22/el-gobierno-enviara-informacion-a-pp-y-vox-tras-conversar-sobre-gibraltar-el-sahara-y-marco-financiero-plurianual",
+        "pole": "international",
+        "publishedAt": "2026-12-22T21:01:14Z"
+      },
+      {
+        "name": "Infobae (EFE)",
+        "tier": 2,
+        "url": "https://www.infobae.com/espana/agencias/2026/12/22/gobierno-pp-y-vox-retoman-este-martes-la-negociacion-para-el-traspaso-de-poderes-entre-choques-y-reproches-mutuos/",
+        "pole": "international",
+        "publishedAt": "2026-12-22T07:45:39Z"
+      },
+      {
+        "name": "Antena 3",
+        "tier": 3,
+        "url": "https://www.antena3.com/noticias/espana/feijoo-negocia-traspaso-poderes-pacto-vox-mientras-psoe-debate-sucesion-sanchez_202612206b27b178a7447d0a78c68e9c.html",
+        "pole": "western",
+        "publishedAt": "2026-12-20T11:15:00Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.antena3.com/noticias/espana/feijoo-negocia-traspaso-poderes-pacto-vox-mientras-psoe-debate-sucesion-sanchez_202612206b27b178a7447d0a78c68e9c.html",
+        "thumbnail": "https://fotografias.antena3.com/clipping/cmsimages01/2026/12/14/F3EA633B-0D45-4EEC-A287-D6E18317A928/presidente-gobierno-funciones-pedro-sanchez-presidente-partido-popular-alberto-nunez-feijoo_97.jpg?crop=191:100&width=1600&height=838&optimize=low&format=webply",
+        "caption": "Pedro Sánchez and Alberto Núñez Feijóo",
+        "source": "Antena 3",
+        "width": 1600,
+        "height": 838,
+        "format": "webp",
+        "bytes": 93148
+      }
+    ],
+    "eventConfidence": "official_claim"
   }
 ]

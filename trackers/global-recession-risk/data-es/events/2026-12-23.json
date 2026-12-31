@@ -5,7 +5,7 @@
     "title": "La alta inflación del PCE refuerza la postura restrictiva de la Fed",
     "type": "market",
     "active": true,
-    "detail": "El Financial Times informó el 23 de diciembre de 2026 que la inflación general de noviembre fue más alta de lo esperado, lo que refuerza la postura restrictiva de la Reserva Federal. CNBC informó que el índice de precios de gastos de consumo personal (PCE) subió 3.8 % anual, contra 3.7 % esperado, con el subyacente en 3.4 %, el más alto desde 2023, y que el Comité Federal de Mercado Abierto (FOMC) prevé al menos dos alzas más en 2027.",
+    "detail": "El Financial Times informó el 23 de diciembre de 2026 que la inflación general de noviembre fue más alta de lo esperado, lo que refuerza la postura restrictiva de la Reserva Federal. CNBC informó que el índice de precios de gastos de consumo personal (PCE) subió 3.8% anual, contra 3.7% esperado, con el subyacente en 3.4%, el más alto desde 2023, y que el Comité Federal de Mercado Abierto (FOMC) prevé al menos dos alzas más en 2027.",
     "sources": [
       {
         "name": "Financial Times",
@@ -59,5 +59,47 @@
         "bytes": 36674
       }
     ]
+  },
+  {
+    "id": "us-new-home-sales-four-year-low-dec-23",
+    "year": "Dec 23, 2026",
+    "title": "Las ventas de casas nuevas en EE. UU. caen 11.1% en noviembre, al nivel más bajo desde septiembre de 2022",
+    "type": "economic",
+    "active": true,
+    "detail": "Las ventas de casas unifamiliares nuevas avanzaron a un ritmo anual de 562,000 en noviembre, muy por debajo de las 650,000 que los economistas habían previsto, según datos publicados el 23 de diciembre de 2026. Fueron 25.8% menores que un año antes. CNBC reportó que las tasas hipotecarias más altas frenaron la demanda, y la oferta subió a 10.1 meses de ventas.",
+    "sources": [
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/23/us-new-home-sales-drop-to-more-than-four-year-low-in-november.html",
+        "pole": "western",
+        "publishedAt": "2026-12-23T16:15:06Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "lastUpdated": "2026-12-25",
+    "media": []
+  },
+  {
+    "id": "us-jobless-claims-hold-181000-dec-23",
+    "year": "Dec 23, 2026",
+    "title": "Las solicitudes semanales de seguro por desempleo en EE. UU. se mantienen en 181,000, por debajo de lo previsto",
+    "type": "economic",
+    "active": true,
+    "detail": "Las solicitudes iniciales de prestaciones por desempleo fueron 181,000 en la semana al 19 de diciembre, sin cambios frente a la semana anterior y por debajo de las 190,000 que los economistas habían previsto. Las solicitudes continuas bajaron a 1.652 millones. Reuters reportó que ciberataques habían afectado los sistemas de desempleo de al menos 17 estados.",
+    "sources": [
+      {
+        "name": "Reuters (via Investing.com)",
+        "tier": 3,
+        "url": "https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-unchanged-at-historically-low-levels-5102428",
+        "pole": "western"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "unverified",
+    "confidenceReason": "Read on a tier-3 republication of a Reuters report.",
+    "lastUpdated": "2026-12-25",
+    "media": []
   }
 ]
