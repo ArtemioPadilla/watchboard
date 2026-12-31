@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-31T11:12:50Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "other-news"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5xjrjddef2a",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/31/at-least-4400-died-or-missing-at-sea-in-2026-un-refugee-agency-says?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZjlQWHlpbF8yRk9wVkllcVQ2WDZBekZZNWgyeGJiR3VMWVVjZ2ZWTFVjZmQyWUQ1Z1pJWEI3U3F2ZDBlVzJqN1YtT2JkdmFaNFRFZGI3dWctSlF1TWgzbnJWQkplYmdXZ2J0MGdrWDkyVm1NMTdxVXJwVmE4SVhqYmtZWHJtQWtCM0lmZVBlcTBvSlpLU0ljUGZ4Q0NWSWtfN0UwZ9IBqgFBVV95cUxNOGlkekEteGdmRmtIRV9NbW01bkQ1bEM5VW5iei1yS0JLd2hGMUxPLVlRR2pobXFxRkJQYVRQb2JiMEFQNFRSeVV1N18xUXdibFNVV2NPbzNhLW5hNTQ2M0VibEhzWllsY0tYR3RLMlpNTGZRUDJFc3RjN2Q0Wmd6UEFNU2tMN0JhSWs5VHkwNDNTLUJwWkt1V1VCOWdETmlmOU9rRjR4eWxoQQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
