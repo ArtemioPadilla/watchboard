@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T05:49:12.393Z",
+  "updatedAt": "2026-12-31T06:51:50.472Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -51,7 +51,12 @@
       "outcome": "ok"
     }
   ],
-  "problems": {},
+  "problems": {
+    "out:heavy-queue": {
+      "since": "2026-12-31T06:51:50.472Z",
+      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 6.3 h ago)"
+    }
+  },
   "resolved": [
     {
       "key": "wf:video-formats.yml",
