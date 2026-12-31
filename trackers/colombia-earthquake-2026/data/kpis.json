@@ -56,34 +56,36 @@
   {
     "id": "displaced-families",
     "label": "Families Affected",
-    "value": "303,934",
+    "value": "363,791",
     "color": "blue",
-    "source": "UNGRD",
+    "source": "Defensoría del Pueblo, RUD as of Nov 3 (Nov 10, 2026)",
     "contested": true,
-    "contestNote": "UNGRD's Sept 15 balance recorded 486,917 people affected across 303,934 families in 500 municipios and 16 departments — up from 296,738 families on Sept 7.",
-    "delta": "+7,196 since Sept 7",
+    "contestNote": "Families in the disaster victims registry (RUD) as of Nov 3, covering 776,119 people, per the Ombudsman's Office. IOM's Dec 10 report instead counted 326,648 heads of household and 778,281 people as of October.",
+    "delta": "+59,857 since Sept 15",
     "deltaDetail": {
-      "value": 7196,
+      "value": 59857,
       "direction": "up",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.defensoria.gov.co/web/guest/w/a-tres-meses-del-terremoto-persisten-barreras-para-garantizar-los-derechos-de-las-comunidades-afectadas"
   },
   {
     "id": "buildings-destroyed",
     "label": "Structures Destroyed",
-    "value": "36,478+",
+    "value": "51,778",
     "color": "red",
-    "source": "UNGRD",
+    "source": "IOM Situation Report 15 (Dec 10, 2026)",
     "contested": true,
-    "contestNote": "UNGRD's Sept 15 balance cited 36,478 homes destroyed (up from 36,326 on Sept 7) and 206,931 damaged (up from 202,002), across 500 municipios, with 758 buildings collapsed and 6,047 further buildings damaged — plus 397 health centers and 4,316 schools affected.",
+    "contestNote": "Homes destroyed in the consolidated registry and damage-assessment count as of October, with 203,301 more damaged. The Ombudsman's registry figures as of Nov 3 listed far fewer destroyed: 19,149, plus 104,049 uninhabitable.",
     "trend": "up",
     "deltaDetail": {
-      "value": 152,
+      "value": 15300,
       "direction": "up",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://crisisresponse.iom.int/sites/g/files/tmzbdl1481/files/appeal/documents/COL_SitRep15_101226_EN.pdf"
   },
   {
     "id": "departments-affected",

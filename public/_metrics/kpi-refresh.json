@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T01:09:31.420Z",
+  "updatedAt": "2026-12-31T04:57:14.555Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-24T08:37:23.548Z",
@@ -758,26 +758,16 @@
       }
     },
     "colombia-earthquake-2026": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
-      "notFound": [
-        "aftershocks-recorded",
-        "buildings-destroyed",
-        "confirmed-injured",
-        "departments-affected",
-        "displaced-families",
-        "marshall-plan-pledge",
-        "missing-persons"
-      ],
-      "checked": 8,
-      "found": 1,
-      "searches": 4,
-      "fetches": 3,
+      "lastAttempt": "2026-12-31T04:57:14.555Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 17,
+      "fetches": 12,
       "notFoundStreak": {
         "aftershocks-recorded": 1,
-        "buildings-destroyed": 1,
         "confirmed-injured": 1,
         "departments-affected": 1,
-        "displaced-families": 1,
         "marshall-plan-pledge": 1,
         "missing-persons": 1
       }
@@ -933,22 +923,16 @@
       "notFoundStreak": {}
     },
     "philippines-disasters-2026": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "lastAttempt": "2026-12-31T04:57:14.555Z",
       "notFound": [
-        "aftershock-count",
-        "cascade-total-deaths",
-        "energy-emergency-status",
-        "eq-economic-loss",
-        "eq-magnitude",
-        "homes-damaged-earthquake",
-        "people-affected-aug-storms"
+        "aftershock-count"
       ],
-      "checked": 8,
-      "found": 1,
-      "searches": 6,
-      "fetches": 4,
+      "checked": 1,
+      "found": 0,
+      "searches": 15,
+      "fetches": 9,
       "notFoundStreak": {
-        "aftershock-count": 1,
+        "aftershock-count": 2,
         "cascade-total-deaths": 1,
         "energy-emergency-status": 1,
         "eq-economic-loss": 1,
@@ -1027,6 +1011,15 @@
       "found": 2,
       "searches": 2,
       "fetches": 2,
+      "notFoundStreak": {}
+    },
+    "horn-of-africa-drought": {
+      "lastAttempt": "2026-12-31T04:57:14.555Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 5,
+      "fetches": 5,
       "notFoundStreak": {}
     }
   },
@@ -1170,12 +1163,22 @@
       "notFound": 8,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T04:57:14.555Z",
+      "trackers": 3,
+      "checked": 5,
+      "changed": 2,
+      "verified": 2,
+      "notFound": 1,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "share 18 % is under 50 %",
-    "ran": 8
+    "reason": "share 16 % is under 50 %",
+    "ran": 3
   }
 }
