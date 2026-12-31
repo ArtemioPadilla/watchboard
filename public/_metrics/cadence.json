@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T14:34:43.187Z",
+  "updatedAt": "2026-12-31T06:21:58.669Z",
   "trackers": {
     "afghanistan-pakistan-war": {
       "step": 0,
@@ -131,11 +131,11 @@
       "reason": "initial (from update-log consecutiveQuietRuns)"
     },
     "chile-allende-pinochet": {
-      "step": 1,
-      "intervalDays": 60,
+      "step": 0,
+      "intervalDays": 30,
       "floorDays": 30,
       "ceilingDays": 180,
-      "since": "2026-12-21T14:32:53.914Z",
+      "since": "2026-12-31T06:21:58.669Z",
       "reason": "1 event update(s) filed by other pipelines in the last 24 h"
     },
     "china": {
@@ -482,6 +482,14 @@
       "since": "2026-12-28T14:30:29.283Z",
       "reason": "visit found news"
     },
+    "mozambique-insurgency": {
+      "step": 0,
+      "intervalDays": 1,
+      "floorDays": 1,
+      "ceilingDays": 7,
+      "since": "2026-12-31T06:21:58.669Z",
+      "reason": "initial (from update-log consecutiveQuietRuns)"
+    },
     "mrna-revolution": {
       "step": 0,
       "intervalDays": 7,
@@ -499,12 +507,12 @@
       "reason": "initial (from update-log consecutiveQuietRuns)"
     },
     "myanmar-civil-war": {
-      "step": 1,
+      "step": 0,
       "intervalDays": 1,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-30T14:34:43.187Z",
-      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own"
+      "since": "2026-12-31T06:21:58.669Z",
+      "reason": "1 event update(s) filed by other pipelines in the last 24 h"
     },
     "nato-airspace-incursions": {
       "step": 0,
@@ -635,12 +643,12 @@
       "reason": "visit found news"
     },
     "sahel-insurgency": {
-      "step": 1,
+      "step": 0,
       "intervalDays": 1,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-28T14:30:29.283Z",
-      "reason": "busy world (activity pulse) — 4 light-scan candidate(s) (1 alert-level)"
+      "since": "2026-12-31T06:21:58.669Z",
+      "reason": "1 event update(s) filed by other pipelines in the last 24 h"
     },
     "sara-duterte-impeachment": {
       "step": 0,
@@ -715,20 +723,20 @@
       "reason": "initial (from update-log consecutiveQuietRuns)"
     },
     "southeast-asia-escalation": {
-      "step": 4,
-      "intervalDays": 14,
+      "step": 3,
+      "intervalDays": 7,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-30T14:34:43.187Z",
-      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own; 2 light-scan candidate(s)"
+      "since": "2026-12-31T06:21:58.669Z",
+      "reason": "1 event update(s) filed by other pipelines in the last 24 h"
     },
     "spacex-history": {
-      "step": 1,
+      "step": 0,
       "intervalDays": 1,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-30T14:34:43.187Z",
-      "reason": "busy world (activity pulse) — 1 breaking update(s) of its own; 8 light-scan candidate(s) — last run 5.0 d ago (cooldown 7 d)"
+      "since": "2026-12-31T06:21:58.669Z",
+      "reason": "2 event update(s) filed by other pipelines in the last 24 h"
     },
     "spain-snap-election-puigdemont-return": {
       "step": 0,
@@ -924,6 +932,51 @@
     }
   },
   "changes": [
+    {
+      "at": "2026-12-31T06:21:58.669Z",
+      "slug": "chile-allende-pinochet",
+      "fromDays": 60,
+      "toDays": 30,
+      "fromStep": 1,
+      "toStep": 0,
+      "reason": "1 event update(s) filed by other pipelines in the last 24 h"
+    },
+    {
+      "at": "2026-12-31T06:21:58.669Z",
+      "slug": "myanmar-civil-war",
+      "fromDays": 1,
+      "toDays": 1,
+      "fromStep": 1,
+      "toStep": 0,
+      "reason": "1 event update(s) filed by other pipelines in the last 24 h"
+    },
+    {
+      "at": "2026-12-31T06:21:58.669Z",
+      "slug": "sahel-insurgency",
+      "fromDays": 1,
+      "toDays": 1,
+      "fromStep": 1,
+      "toStep": 0,
+      "reason": "1 event update(s) filed by other pipelines in the last 24 h"
+    },
+    {
+      "at": "2026-12-31T06:21:58.669Z",
+      "slug": "southeast-asia-escalation",
+      "fromDays": 14,
+      "toDays": 7,
+      "fromStep": 4,
+      "toStep": 3,
+      "reason": "1 event update(s) filed by other pipelines in the last 24 h"
+    },
+    {
+      "at": "2026-12-31T06:21:58.669Z",
+      "slug": "spacex-history",
+      "fromDays": 1,
+      "toDays": 1,
+      "fromStep": 1,
+      "toStep": 0,
+      "reason": "2 event update(s) filed by other pipelines in the last 24 h"
+    },
     {
       "at": "2026-12-30T14:34:43.187Z",
       "slug": "drc-conflict",
