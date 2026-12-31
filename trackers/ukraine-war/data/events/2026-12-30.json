@@ -226,6 +226,20 @@
         "url": "https://www.arabnews.pk/world/russia-used-north-korean-ballistic-missiles-to-attack-ukraine-zelensky-says-3011494",
         "pole": "middle_eastern",
         "publishedAt": "2026-12-30T13:56:25Z"
+      },
+      {
+        "name": "RTE",
+        "tier": 2,
+        "url": "https://www.rte.ie/news/ukraine/2026/1230/1604305-ukraine-russia/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T09:29:29Z"
+      },
+      {
+        "name": "Latin Times (via Google News)",
+        "tier": 3,
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOYnkweVJJeE1nSmRhcENxUFVNejAtS2dqMVJvZkdsa2JxNS1lOVJLR0FkdWozMk9GX0xRY1NoNjZMdHRaS09yLW54aTRpSnR2UmRlcVdsV1EwLUs5Sk9QbHh5Z0hlTl9laUN6aTZUVEZQM3dGYlNwOXp3ekdkcXhzMHdXSm9SZ3c4eC1SNUVZaw?oc=5",
+        "pole": "western",
+        "publishedAt": "2026-12-31T15:20:08Z"
       }
     ],
     "media": [
@@ -244,11 +258,10 @@
     "weaponTypes": [
       "ballistic"
     ],
-    "status": "unverified",
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only one tier 3 outlet (arabnews.pk) was read for this statement; a tier 1-2 source or a second independent outlet is missing.",
-    "lastUpdated": "2026-12-30T14:11:10Z"
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Zelensky's statement, reported by RTE and Arab News Pakistan. Only the headline of the Latin Times item was read. The claim about the missiles' origin is not independently confirmed.",
+    "lastUpdated": "2026-12-31T17:41:49Z"
   },
   {
     "id": "russia-ukraine-swap-350-prisoners-each-belarus-dec-30-2026",
@@ -309,9 +322,9 @@
   {
     "id": "ukrainian-strike-lgov-kursk-kills-ten-dec-30-2026",
     "year": "Dec 30, 2026",
-    "title": "Death toll from Ukrainian strike on Russia's Lgov rises to 18, governor says",
+    "title": "Death toll from Ukrainian strike on Russia's Lgov rises to 23, governor says",
     "type": "conflict.assault",
-    "detail": "Governor Alexander Khinshtein said late on Wednesday, Dec. 30, that the attack on the Kursk region town killed 18 people and injured 40; he had earlier reported 10, then 15. A grocery store, a bus station and two police facilities were hit. A four-year-old girl and her mother were killed while shopping, as were three store employees. Six people, mostly police officers, were found dead under a police department's rubble, including the local police chief. Five apartment buildings and a private home were damaged. Russian Foreign Ministry spokesperson Maria Zakharova accused Kyiv of seeking to undermine the New Year truce. Ukraine has not publicly commented.",
+    "detail": "Governor Alexander Khinshtein said the Dec. 30 attack on the Kursk region town killed 23 people and wounded 39; late that day he had reported 18 dead. The dead include a four-year-old girl and her mother, three grocery store employees and the local police chief. A police station was partially destroyed. Stores, a pharmacy, five apartment buildings and an energy facility were also damaged. Meduza calls it the deadliest strike on a Russian city in three years. Russian Foreign Ministry spokesperson Maria Zakharova accused Kyiv of seeking to undermine the New Year truce. Ukraine has not commented.",
     "whyItMatters": "The deaths in Russia's Kursk border region came hours before a New Year truce between the two countries took effect.",
     "sources": [
       {
@@ -347,6 +360,13 @@
         "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
         "pole": "western",
         "publishedAt": "2026-12-30T21:03:27Z"
+      },
+      {
+        "name": "Meduza",
+        "tier": 2,
+        "url": "https://meduza.io/en/feature/2026/12/31/moscow-and-kyiv-begin-new-year-s-truce-a-day-after-ukrainian-strike-kills-23-in-russian-city",
+        "pole": "western",
+        "publishedAt": "2026-12-31T16:34:09Z"
       }
     ],
     "weaponTypes": [
@@ -354,8 +374,8 @@
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Casualty figures come from the Kursk regional governor, relayed by the Kyiv Independent and BBC; the Kyiv Independent could not verify them and Ukraine had not commented.",
-    "lastUpdated": "2026-12-30T23:58:57Z",
+    "confidenceReason": "Casualty figures come from the Kursk regional governor; the latest (23 dead, 39 wounded) is relayed by Meduza. Ukraine had not commented.",
+    "lastUpdated": "2026-12-31T17:41:49Z",
     "media": [
       {
         "type": "image",
