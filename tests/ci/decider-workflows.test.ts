@@ -33,7 +33,7 @@ describe('decider-serve action', () => {
     expect(action.inputs.model.default).toBe(env.DECIDER_MODEL);
     expect(action.inputs.revision.default).toBe(env.DECIDER_REVISION);
     expect(action.inputs.version.default).toBe(env.STRANDS_DECIDER_VERSION);
-    expect(Object.keys(action.outputs).sort()).toEqual(['model', 'revision', 'slow', 'url']);
+    expect(Object.keys(action.outputs).sort()).toEqual(['cpu', 'model', 'probe-seconds', 'revision', 'slow', 'url', 'warmup-seconds']);
   });
 
   it('installs CPU-only torch before the package and serves bf16 on the CPU', () => {
@@ -74,15 +74,15 @@ describe('a runner whose CPU cannot serve the model', () => {
   const cpu = (name: string, flags: string) => `processor\t: 0\nmodel name\t: ${name}\nflags\t\t: fpu sse4_2 avx2 ${flags}\n\nprocessor\t: 1\nmodel name\t: ${name}\nflags\t\t: fpu sse4_2 avx2 ${flags}\n`;
 
   it('is told apart by its bf16 instructions', () => {
-    expect(fit(cpu('A newer CPU', 'avx512f avx512_bf16')).out).toBe('fit=true\n');
-    expect(fit(cpu('Another newer CPU', 'avx512f amx_bf16 amx_tile')).out).toBe('fit=true\n');
+    expect(fit(cpu('A newer CPU', 'avx512f avx512_bf16')).out).toBe('fit=true\ncpu=A newer CPU\n');
+    expect(fit(cpu('Another newer CPU', 'avx512f amx_bf16 amx_tile')).out).toBe('fit=true\ncpu=Another newer CPU\n');
     const old = fit(cpu('An older CPU', 'avx512f avx512_vnni'));
-    expect(old.out).toBe('fit=false\n');
+    expect(old.out).toBe('fit=false\ncpu=An older CPU\n');
     expect(old.stdout).toContain('CPU An older CPU, bf16 instructions: false');
   });
 
   it('counts as unable when its CPU cannot be read, without failing the step', () => {
-    expect(fit(null).out).toBe('fit=false\n');
+    expect(fit(null).out).toBe('fit=false\ncpu=unknown\n');
   });
 
   it('installs, downloads and serves nothing, and tells the caller slow=true', () => {
@@ -92,6 +92,21 @@ describe('a runner whose CPU cannot serve the model', () => {
     expect(rest.length).toBeGreaterThanOrEqual(3);
     for (const s of rest) expect(s.if, s.name ?? s.uses).toBe("steps.cpu.outputs.fit == 'true'");
     expect(action.outputs.slow.value).toBe("${{ steps.cpu.outputs.fit != 'true' && 'true' || steps.serve.outputs.slow }}");
+  });
+
+  it('says which CPU it was and how long the warm-up took, in a warning', () => {
+    const step = shadow.jobs.shadow.steps.find((s) => s.name === 'Stand down on a slow runner')!;
+    expect(step.env).toEqual({
+      CPU: '${{ steps.decider.outputs.cpu }}',
+      WARMUP_S: '${{ steps.decider.outputs.warmup-seconds }}',
+      PROBE_S: '${{ steps.decider.outputs.probe-seconds }}',
+    });
+    const say = (env: Record<string, string>) => {
+      const summary = join(mkdtempSync(join(tmpdir(), 'decider-')), 'summary');
+      return execFileSync('bash', ['-eo', 'pipefail', '-c', step.run!], { env: { PATH: process.env.PATH ?? '', GITHUB_STEP_SUMMARY: summary, ...env }, encoding: 'utf8' });
+    };
+    expect(say({ CPU: 'A slow CPU', WARMUP_S: '17', PROBE_S: '9' })).toMatch(/^::warning::.*A slow CPU.*warm-up 17 s, then 9 s/);
+    expect(say({ CPU: 'An older CPU', WARMUP_S: '', PROBE_S: '' })).toMatch(/^::warning::.*An older CPU.*no bf16 instructions/);
   });
 
   it('makes the shadow run stand down and leaves the heavy scan its candidates', async () => {
@@ -163,7 +178,7 @@ describe('wait-ready.sh', () => {
       const r = await waitReady({ DECIDER_URL: s.url, DECIDER_SLOW_PROBE_S: '1', GITHUB_OUTPUT: out });
       expect(r.code).toBe(0);
       expect(r.out).toMatch(/::warning::the decision model answers slowly/);
-      expect(readFileSync(out, 'utf8')).toMatch(/^slow=true$/m);
+      expect(readFileSync(out, 'utf8')).toMatch(/^slow=true\nwarmup_seconds=\d+\nprobe_seconds=\d+$/m);
     } finally {
       await s.close();
     }
@@ -272,6 +287,7 @@ describe('hourly-scan.yml: decision-model prefilter', () => {
       DECIDER_MODEL: '${{ steps.decider.outputs.model }}',
       DECIDER_REVISION: '${{ steps.decider.outputs.revision }}',
       DECIDER_SERVE_OUTCOME: '${{ steps.decider.outcome }}',
+      DECIDER_SLOW: '${{ steps.decider.outputs.slow }}',
     });
     expect(steps[at('Serve the decision model')].uses).toBe('./.github/actions/decider-serve');
   });

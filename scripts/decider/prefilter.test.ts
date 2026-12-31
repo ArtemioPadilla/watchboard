@@ -229,6 +229,14 @@ describe('runPrefilter', () => {
     expect(srv.asked).toEqual([]);
   });
 
+  it('falls back without asking when the server is up but its speed probe was slow', async () => {
+    const srv = server();
+    const r = await run({ env: { ...env, DECIDER_SLOW: 'true' } }, srv);
+    expect(r).toMatchObject({ mode: 'fallback', dropped: 0, remaining: 6 });
+    expect(r.summary.join()).toMatch(/CPU cannot serve it in time/);
+    expect(srv.asked).toEqual([]);
+  });
+
   it('falls back when the time budget is spent', async () => {
     const r = await run({ env: { ...env, DECIDER_PREFILTER_BUDGET_S: '-1' } });
     expect(r.mode).toBe('fallback');
