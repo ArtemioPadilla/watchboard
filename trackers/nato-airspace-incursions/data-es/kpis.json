@@ -37,19 +37,6 @@
     "lastUpdated": "2026-12-25"
   },
   {
-    "id": "kpi-days-since-first-incursion",
-    "label": "Días desde la primera incursión confirmada",
-    "value": "189",
-    "color": "blue",
-    "source": "First incident: Lithuania, March 23, 2026",
-    "contested": false,
-    "trend": "up",
-    "delta": "+7 since Sep 20",
-    "deltaDetail": { "value": 7, "direction": "up", "period": "since Sep 20" },
-    "lastUpdated": "2026-09-27T00:00:00.000Z",
-    "dayCounter": { "from": "startDate", "mode": "daysSince" }
-  },
-  {
     "id": "kpi-governments-destabilized",
     "label": "Gobiernos de la OTAN desestabilizados",
     "value": "1",
@@ -70,29 +57,5 @@
     "trend": "stable",
     "lastUpdated": "2026-12-22",
     "sourceUrl": "https://www.npr.org/2026/05/29/g-s1-124773/russian-drone-romania"
-  },
-  {
-    "id": "kpi-nac-sessions",
-    "label": "Sesiones del Consejo del Atlántico Norte sobre las incursiones",
-    "value": "3+",
-    "color": "blue",
-    "source": "Formal NAC sessions incl. the Aug 12, 2026 statement assigning Russia full responsibility",
-    "contested": true,
-    "contestNote": "No todas las consultas informales adicionales al estilo del Artículo 4 entre los aliados afectados se divulgan individualmente.",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
-  },
-  {
-    "id": "kpi-air-defence-reinforcement",
-    "label": "Unidades de defensa aérea que refuerzan el flanco oriental",
-    "value": "14+",
-    "color": "green",
-    "source": "Dutch Patriot/NASAMS (Poland), Spanish NASAMS (Estonia), Italian Eurofighter & Turkish F-16 detachments (Baltic Air Policing), French Rafale rotation, Spanish F/A-18 rotation (Romania), German counter-drone unit expansion, Cochstedt drone-security research centre, U.S. EA-37B electronic-warfare rotation (Poland/Baltic), Slovak 3D radar & troop deployment (Poland/Romania), German Eurofighter election-security detachment (Latvia)",
-    "contested": false,
-    "delta": "+1 since Aug 28",
-    "deltaDetail": { "value": 1, "direction": "up", "period": "since Aug 28" },
-    "deltaNote": "Alemania estacionará cuatro Eurofighter Typhoon en la base aérea de Lielvārde, Letonia, para las elecciones parlamentarias del 3 de octubre (anunciado el 17 de septiembre)",
-    "trend": "up",
-    "lastUpdated": "2026-09-20T17:53:08.000Z"
   }
 ]
