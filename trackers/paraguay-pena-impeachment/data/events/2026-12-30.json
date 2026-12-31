@@ -1,25 +1,41 @@
 [
   {
-    "id": "nubicom-argentina-headquarters-raided-ueno-case",
+    "id": "alliana-decree-bans-military-polygraph-civilians",
     "year": "Dec 30, 2026",
-    "title": "Nubicom headquarters in Argentina raided in Ueno Bank case investigation",
-    "type": "legal.judicial",
-    "detail": "Ñanduti reported the search on Dec 30, 2026, placing it within an investigation into the Ueno Bank case.",
+    "title": "President Alliana bans military polygraph tests on civilians",
+    "type": "politics.policy",
+    "detail": "President Pedro Alliana issued the ban by decree on Wednesday, numbered 7421 according to ABC Color. The measure aims to confine active-duty military personnel to military matters. It follows the case against former president Santiago Peña and four military personnel, charged with coercion over tests given to a presidential residence employee and relatives.",
+    "whyItMatters": "The decree bans the practice at the center of the coercion case against former president Santiago Peña.",
     "sources": [
       {
-        "name": "Ñanduti (via Google News)",
-        "tier": 3,
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYzhGMVFqbXlfVXN4R2VUTE9ER3FXOVF5VWs1RUx6bU5Na2VkUDBnaHZKcW5kUk1zYzdhek1Ca0tjVHdZZ0lETkdFWmdwTTBmdUlYbktxQjB6Vk5oSF9lV1VMbDAtNmRFc3BjSzQwbDRVNEtsOFFDcVhUWWl6aThIcjFFbk8yM1J4Mk54bXpkaVg1TFg0blg4MHJHOC1Nblh2aXFtd2NLWWpPdkljTmxSN0JMMnM?oc=5",
+        "name": "Infobae (EFE)",
+        "tier": 2,
+        "url": "https://www.infobae.com/america/agencias/2026/12/30/el-presidente-paraguayo-prohibe-a-militares-el-uso-del-poligrafo-con-personas-civiles/",
         "pole": "western",
-        "publishedAt": "2026-12-30T12:47:47Z"
+        "publishedAt": "2026-12-30T23:30:23Z"
+      },
+      {
+        "name": "ABC Color",
+        "tier": 3,
+        "url": "https://www.abc.com.py/politica/2026/12/30/ejecutivo-prohibe-a-los-militares-a-utilizar-el-poligrafo-a-civiles/",
+        "pole": "western",
+        "publishedAt": "2026-12-31T01:10:55Z"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidence": "low",
-    "confidenceReason": "Single tier 3 outlet, seen only as a Google News headline: the Ñanduti article could not be opened. No second source found. The day of the raid and the authority that carried it out are not stated; filed under the report date.",
-    "whyItMatters": "The reported raid takes an inquiry into the Ueno Bank case, over which the Senate removed President Santiago Peña, into Argentina.",
-    "lastUpdated": "2026-12-30T14:11:01Z",
-    "media": []
+    "eventConfidence": "official_claim",
+    "confidence": "high",
+    "confidenceReason": "Infobae (EFE) prints the decree number as 742; ABC Color gives 7421, used here.",
+    "lastUpdated": "2026-12-31T14:20:59Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.abc.com.py/politica/2026/12/30/ejecutivo-prohibe-a-los-militares-a-utilizar-el-poligrafo-a-civiles/",
+        "thumbnail": "https://www.abc.com.py/resizer/v2/FCJEWBONVFGARAVOAQQLOTOVGE.jpg?auth=643cc5c32c78dd9fe14aa0315b357a122c51ef0d2b0b86c7d3be41729bfda1fe&width=400&smart=true",
+        "caption": "Ban on military polygraph tests for civilians",
+        "source": "ABC Color",
+        "format": "avif",
+        "bytes": 7718
+      }
+    ]
   }
 ]

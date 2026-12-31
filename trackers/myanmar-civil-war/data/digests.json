@@ -1,6 +1,24 @@
 [
   {
     "date": "2026-12-31",
+    "title": "Myanmar Civil War Tracker Update — Dec 31, 2026",
+    "summary": "Myanmar's regional peace talks ran from Dec 28 to 30 without the Arakan Army, the Karen National Union or the Kachin Independence Army, Reuters reported. Chinese Premier Li Qiang told President Min Aung Hlaing in Guilin on Dec 29 that China supports Myanmar's sovereignty and security. The Assistance Association for Political Prisoners counted 8,941 democracy activists and civilians killed since the coup as of Dec 29.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "casualties",
+      "upcoming",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-31T14:11:44Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-31",
     "title": "Breaking: Myanmar rebels attacked a junta K-8 jet with an FPV drone using Starlink, reported on 31 December 2026.",
     "summary": "Myanmar rebels attacked a junta K-8 jet with an FPV drone using Starlink, reported on 31 December 2026.",
     "summaryEs": "Rebeldes de Myanmar atacaron un avión K-8 de la junta con un dron FPV que usaba Starlink, según se informó el 31 de diciembre de 2026.",
@@ -41,6 +59,20 @@
       "model": "claude",
       "generatedAt": "2026-12-30T10:57:16.227Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "title": "Myanmar Civil War Tracker Update — Tue Dec 29, 2026",
+    "summary": "Chinese Premier Li Qiang met President Min Aung Hlaing during the fifth Lancang-Mekong Cooperation leaders' meeting.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-31T14:47:06.991Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -727,52 +759,6 @@
       "method": "heuristic",
       "generatedAt": "2026-09-20T18:36:57.931Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "Myanmar Civil War Tracker Update — Fri Sep 18, 2026",
-    "summary": "Displaced Karenni Civilians Forced to Relocate Again as Junta Drone and Airstrike Operations Intensify Around Loikaw. Myanmar military aircraft bombed Myo Kone village, Shwegu Township, Kachin State, around 7:00 p.m. Kachin Independence Army and allied forces captured Border Post No.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-20T18:36:57.931Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "title": "Myanmar Civil War Tracker Update — Thu Sep 17, 2026",
-    "summary": "Suicide-Drone Strike Kills Five KNDF Fighters, Including Company Commander, Near Moso Village.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-20T18:36:57.931Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-16",
-    "title": "Myanmar Civil War Tracker Update — Wed Sep 16, 2026",
-    "summary": "KIA-led forces ambushed a ~100-troop junta reinforcement column near Kaung Ja Yang village, Bhamo Township, on September 12-13, killing 40+ soldiers and capturing 30+, while a separate ambush near Sawati sank or damaged six Military Commission vessels the same day, prompting retaliatory bombing that destroyed half of Kaung Tong village by September 14. A further vessel was sunk near Nat Myet Hna Taung on September 14. In Rakhine, the junta's 'Operation 4926' offensive entered its second week along the Sittwe-Ponnagyun axis with intensified naval bombardment as the Arakan Army continued to repel junta columns. Elsewhere: a junta jet bombed Bwe Li village (Chin State) targeting Starlink users on Sept 12, a powered paraglider killed 6 civilians in Minhla Township (Magway) on Sept 13, a resistance ambush between Monywa and Sagaing killed 20+ soldiers, and ~80 junta POWs escaped a PDF-Zoland facility in Tedim Township. Backfilled events, map lines and map points for September 13-15.",
-    "sectionsUpdated": [
-      "events",
-      "mapLines",
-      "mapPoints",
-      "kpis",
-      "meta"
-    ],
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-16T15:45:00.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

@@ -2,25 +2,107 @@
   {
     "id": "baric-21st-victim-confirmed-dec30",
     "year": "Dec 30, 2026",
-    "title": "Serbia confirms 21st victim of Baric blast, Gazeta Express reports",
+    "title": "Death toll from Baric blasts rises to 21, interior minister says",
     "type": "humanitarian.crisis",
     "active": true,
-    "detail": "Gazeta Express reported on Dec 30, 2026 that Serbia had confirmed a 21st victim of the explosion at the defense factory in Baric, near Belgrade. The interior minister had put the death toll at 20 on Dec 22.",
-    "whyItMatters": "A 21st victim would raise the toll of the Dec 12 blasts at the Prva Iskra plant above the 20 deaths Serbia's interior minister reported on Dec 22.",
+    "detail": "Interior Minister Ivica Dačić said on the evening of Dec 30 that an autopsy had confirmed a 21st victim, identified as M. M., who died in hospital. More than 1,700 people were injured in the Dec 12 blasts at the Prva Iskra plant. Organized-crime prosecutors are still investigating the cause, and officials have not ruled out sabotage.",
+    "whyItMatters": "The toll of the Dec 12 blasts has risen from the 20 reported on Dec 22, while their cause is still unknown.",
     "sources": [
       {
-        "name": "Gazeta Express (via Google News)",
-        "tier": 3,
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOdjlkVDZLVHAwVElGWG52OWh3bE52SFEwM2h5WEU4ZDVIYkpPR0hCX050UXVtY3gtdTRDdTROSTBnZ2JmS1A4LW1VYzJndThUWG1OdXFla3pKUGZhZXBOY0Z3U2Q4dmJwSkpLa1dMZHMtV01RZUtQVXNGN1JnUjZiYUppT0xNbHM?oc=5",
+        "name": "Euronews",
+        "tier": 2,
+        "url": "https://euronews.com/2026/12/31/death-toll-from-serbia-munitions-factory-blasts-climbs-to-21-interior-minister-says",
         "pole": "western",
-        "publishedAt": "2026-12-30T22:38:00Z"
+        "publishedAt": "2026-12-31T10:47:00Z"
+      },
+      {
+        "name": "The Irish Times",
+        "tier": 2,
+        "url": "https://irishtimes.com/world/europe/2026/12/31/a-serbian-town-lies-in-ruins-after-a-devastating-blast-was-russia-behind-it",
+        "pole": "western",
+        "publishedAt": "2026-12-31T11:30:00Z"
+      },
+      {
+        "name": "Večernje novosti",
+        "tier": 3,
+        "url": "https://www.novosti.rs/drustvo/vesti/1685898/potvrdjena-21-zrtva-tragedije-baricu-preminula-bolnici-nakon-eksplozije-prvoj-iskri",
+        "pole": "international",
+        "publishedAt": "2026-12-30T22:13:00Z"
       }
     ],
-    "status": "unverified",
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "lastUpdated": "2026-12-31T14:21:38Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://euronews.com/2026/12/31/death-toll-from-serbia-munitions-factory-blasts-climbs-to-21-interior-minister-says",
+        "thumbnail": "https://images.euronews.com/articles/stories/10/05/38/47/1536x864_cmsv2_0a6666ae-ba2d-5341-ab30-10929c38463f-10053847.jpg",
+        "caption": "Destroyed factory buildings and damaged houses in Baric",
+        "source": "Euronews",
+        "width": 1536,
+        "height": 864,
+        "format": "webp",
+        "bytes": 460256
+      }
+    ]
+  },
+  {
+    "id": "belgrade-fair-shelter-for-baric-evacuees-closes-dec30",
+    "year": "Dec 30, 2026",
+    "title": "Belgrade closes the Belgrade Fair shelter for Baric blast evacuees",
+    "type": "humanitarian.crisis",
+    "active": true,
+    "detail": "Mayor Aleksandar Šapić had said on Dec 29 that remaining residents would move to children's holiday centers on Avala and in Aranđelovac and to a city transport company hotel. Earlier, 261 foreign nationals had flown to India. First estimates find about a quarter of 4,200 inspected Baric buildings unfit to live in.",
+    "whyItMatters": "The emergency shelter at the fairground has closed while many homes in Baric are still unfit to live in.",
+    "sources": [
+      {
+        "name": "Vreme",
+        "tier": 3,
+        "url": "https://vreme.com/vesti/baric-21-zrtva/",
+        "pole": "international",
+        "publishedAt": "2026-12-31T06:10:01Z"
+      },
+      {
+        "name": "Danas",
+        "tier": 3,
+        "url": "https://www.danas.rs/vesti/drustvo/sapic-prihvatni-centar-sajam/",
+        "pole": "international",
+        "publishedAt": "2026-12-29T10:44:01Z"
+      },
+      {
+        "name": "Srbija Danas",
+        "tier": 3,
+        "url": "https://www.sd.rs/vesti/drustvo/zatvara-se-prihvatni-centar-nakon-katastrofe-u-baricu-stotine-ljudi-napustile-srbiju-poznato-sta-sledi-2026-12-28",
+        "pole": "international",
+        "publishedAt": "2026-12-28T08:13:23Z"
+      }
+    ],
     "eventConfidence": "unverified",
-    "confidence": "low",
-    "confidenceReason": "Rests on one tier 3 outlet, seen only as a headline in a Google News feed: the Gazeta Express article could not be opened, and no Serbian authority statement or second outlet was found. The day of the death is not given, so the event is filed under the report's day.",
-    "lastUpdated": "2026-12-30T23:59:04Z",
+    "confidenceReason": "Rests on Serbian outlets (tier 3) reporting statements by city officials.",
+    "lastUpdated": "2026-12-31T14:21:38Z",
+    "media": []
+  },
+  {
+    "id": "asbestos-found-baric-blast-debris-dec30",
+    "year": "Dec 30, 2026",
+    "title": "Asbestos found in Baric blast debris, Belgrade official says",
+    "type": "disaster.hazard",
+    "active": true,
+    "detail": "Darko Glavaš, Belgrade's emergency situations secretary, said the asbestos was in debris at a transfer landfill in Baric's closed red zone. He told residents entering their homes for the first time since the blasts to wear FFP2 masks, because particles that got inside remain. He also told them to stay out of buildings declared unsafe.",
+    "whyItMatters": "Residents going back to homes damaged on Dec 12 face a further health risk from what the blasts left behind.",
+    "sources": [
+      {
+        "name": "B92",
+        "tier": 3,
+        "url": "https://b92.net/info/drustvo/297850/pronadjen-azbest-u-crvenoj-zoni-u-baricu/vest",
+        "pole": "international",
+        "publishedAt": "2026-12-30T09:00:00Z"
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidenceReason": "One Serbian outlet (tier 3), citing the FoNet agency, carries the city official's statement.",
+    "lastUpdated": "2026-12-31T14:21:38Z",
     "media": []
   }
 ]
