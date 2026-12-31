@@ -22,6 +22,7 @@ describe('personKey', () => {
   });
   it('and two people stay two', () => {
     expect(personKey('Pervez Musharraf')).not.toBe(personKey('Nawaz Sharif'));
+    expect(personKey('Robert F. Kennedy (1925–1968)')).not.toBe(personKey('Robert F. Kennedy Jr.'));
     expect(personKey('Shehbaz Sharif')).not.toBe(personKey('Nawaz Sharif'));
   });
 });

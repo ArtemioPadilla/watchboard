@@ -306,6 +306,71 @@
       "labels": "\\bgaza reconstruction\\b"
     },
     {
+      "id": "gaza-children-killed",
+      "what": "Children killed in Gaza since October 7, 2023, by name (OCHA)",
+      "members": [
+        "gaza-war/casualties/gazans-children-killed",
+        "israel-palestine/casualties/gaza-children-killed"
+      ]
+    },
+    {
+      "id": "gaza-children-wounded",
+      "what": "Children wounded in Gaza since October 7, 2023",
+      "members": [
+        "gaza-war/casualties/gazans-children-killed/injured",
+        "israel-palestine/casualties/gaza-children-killed/injured"
+      ]
+    },
+    {
+      "id": "gaza-health-workers-killed",
+      "what": "Health workers killed in Gaza",
+      "members": [
+        "gaza-war/casualties/medics-healthcare-workers-killed",
+        "israel-palestine/casualties/gaza-healthcare-workers"
+      ]
+    },
+    {
+      "id": "gaza-health-workers-wounded",
+      "what": "Health workers wounded in Gaza",
+      "members": [
+        "gaza-war/casualties/medics-healthcare-workers-killed/injured",
+        "israel-palestine/casualties/gaza-healthcare-workers/injured"
+      ]
+    },
+    {
+      "id": "gaza-journalists-killed",
+      "what": "Journalists killed in Gaza",
+      "members": [
+        "gaza-war/casualties/journalists-killed-gaza",
+        "israel-palestine/casualties/journalists-killed-gaza"
+      ]
+    },
+    {
+      "id": "gaza-journalists-wounded",
+      "what": "Journalists wounded in Gaza",
+      "members": [
+        "gaza-war/casualties/journalists-killed-gaza/injured",
+        "israel-palestine/casualties/journalists-killed-gaza/injured"
+      ]
+    },
+    {
+      "id": "gaza-aid-workers-killed",
+      "what": "Aid workers killed in Gaza (OCHA)",
+      "members": [
+        "gaza-war/casualties/aid-workers-killed",
+        "israel-palestine/casualties/aid-workers-killed-gaza"
+      ]
+    },
+    {
+      "id": "idf-wounded-gaza-war",
+      "what": "Israeli soldiers wounded since October 7, 2023",
+      "members": [
+        "israel-palestine/casualties/idf-soldiers-killed-gaza-war/injured",
+        "gaza-war/casualties/idf-soldiers-killed-war/injured",
+        "october-7-attack/casualties/idf-killed-subsequent-operations/injured"
+      ]
+    },
+    {
       "id": "idf-killed-gaza-war",
       "what": "Israeli soldiers killed since October 7, 2023",
       "members": [

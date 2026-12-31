@@ -14,7 +14,7 @@
 import { tierName } from './tier-utils';
 import { outletName } from './outlet-name';
 import type { Source, TimelineEvent } from './schemas';
-import { effectiveTier, READ_FAILURE, sourceOrigin } from './event-verification';
+import { effectiveTier, READ_FAILURE, sourceOrigin, sourceOrigins } from './event-verification';
 import { classifySource, isAggregatorHost, hostOf, speaksForItself, stateAgencyOf } from './source-tiers';
 import { splitSentences } from './digest-text';
 import { STATIC_MAP_SIZE, viewFor, type StaticMapInput } from './tracker-static-map';
@@ -122,8 +122,9 @@ export function otherOutlets(items: readonly { name: string; url: string | null;
 /** The publishers among some sources. `text` is what the event says: a state outlet on its own government is that government speaking, not a publisher more. */
 function byPublisher(sources: readonly ViewSource[], locale: EventLocale, text: string): Sourcing {
   const byOrigin = new Map<string, { name: string; tier: number; word: string; own: boolean }>();
-  for (const s of sources) {
-    const origin = sourceOrigin(s) ?? s.name;
+  const origins = sourceOrigins(sources);
+  for (const [i, s] of sources.entries()) {
+    const origin = origins[i] ?? s.name;
     const tier = effectiveTier(s);
     const had = byOrigin.get(origin);
     if (!had) byOrigin.set(origin, { name: outletName(s.name), tier, word: sourceWord(s, locale), own: speaksForItself(s, text) });
@@ -193,6 +194,9 @@ export function claimKind(event: Pick<TimelineEvent, 'eventConfidence'>, locale:
 /** Notes about the run or the tier table: they say nothing about the event. */
 const HOUSEKEEPING = /\b(?:allowlist|in the (?:tier )?table|treated as tier|feed summary|aggregator link|tier 4 domain|(?:by|from|in) this (?:job|run|environment|session|entry)|Watchboard|WebFetch|WebSearch|URLs?|HTTP \d{3})\b/i;
 const SAYS_NOTHING = /^single[- ](?:outlet|source)(?: report)?\.?$/i;
+/** "Two independent Tier-2 outlets report it": the page already counts and grades them. Kept when it also says what is in doubt. */
+const GRADES_SOURCES = /\btiers?[- ]?\d\b/i;
+const DOUBT = /\b(?:confirm|verif|disput|den(?:y|ies|ied)|claim|differ|conflict(?:ing|s with)|alleg|estimat|unclear|contradict|accus)/i;
 
 /**
  * The pipeline's note on the event (`confidenceReason`), as a reader can use
@@ -201,7 +205,7 @@ const SAYS_NOTHING = /^single[- ](?:outlet|source)(?: report)?\.?$/i;
  */
 export function sourceNote(reason: string | undefined, locale: EventLocale): { text?: string; unread?: string } {
   const sentences = splitSentences(reason ?? '');
-  const kept = sentences.filter((s) => !HOUSEKEEPING.test(s) && !READ_FAILURE.test(s) && !SAYS_NOTHING.test(s.trim()));
+  const kept = sentences.filter((s) => !HOUSEKEEPING.test(s) && !READ_FAILURE.test(s) && !SAYS_NOTHING.test(s.trim()) && (!GRADES_SOURCES.test(s) || DOUBT.test(s)));
   const text = kept.join(' ').trim();
   return {
     ...(text ? { text: /[.!?]["”’)]?$/.test(text) ? text : `${text}.` } : {}),

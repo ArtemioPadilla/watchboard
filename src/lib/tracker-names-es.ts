@@ -114,7 +114,7 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'sara-duterte-impeachment': 'Juicio político a Duterte',
   'saudi-arabia': 'Arabia Saudita',
   'september-11': '11-S',
-  'serbia-explosives-factory-blast': 'Explosiones en fábrica de Serbia',
+  'serbia-explosives-factory-blast': 'Serbia',
   'sheinbaum-presidency': 'Sheinbaum (2024–)',
   'shield-of-the-americas': 'Escudo de las Américas',
   'sinaloa-fragmentation': 'Fractura en Sinaloa',

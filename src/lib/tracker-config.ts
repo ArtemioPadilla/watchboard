@@ -222,6 +222,8 @@ export const TrackerConfigSchema = z.object({
   trackerType: z.enum(['factual', 'institutional', 'historical']).optional(),
 
   tone: ToneSchema.optional().default('neutral'),
+  /** Its readers may have a case of their own (a deportation): About tells them to see a lawyer. */
+  legalNote: z.boolean().optional(),
 
   // Taxonomy
   domain: DomainSchema.optional(),

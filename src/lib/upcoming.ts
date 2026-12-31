@@ -5,6 +5,7 @@
  * Pure: no I/O. upcoming-node.ts reads `data/upcoming.json`.
  */
 import type { Locale } from '../i18n/translations';
+import { effectiveTier } from './event-verification';
 import { outletName } from './outlet-name';
 import type { UpcomingItem } from './schemas';
 
@@ -90,7 +91,7 @@ export function dateRow(slug: string, r: UpcomingItem, o: { locale: Locale; base
   return {
     day: r.date, when: whenLabel(r, o.locale, o.today), text, ...(lang ? { lang } : {}),
     ...(o.href ? { href: o.href } : {}), ...(o.topic ? { topic: o.topic } : {}),
-    source: { name: outletName(s.name), url: s.url, tier: s.tier },
+    source: { name: outletName(s.name), url: s.url, tier: effectiveTier(s) },
     ...(r.tentative ? { tentative: true } : {}), ...(calendar ? { calendar } : {}),
   };
 }

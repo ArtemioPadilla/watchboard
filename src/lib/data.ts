@@ -10,6 +10,7 @@
  */
 import { readerDigests } from './digest-text';
 import { withCheckedDay } from './figure-date';
+import { atTableTier, effectiveTier } from './event-verification';
 import { kpisInOrder } from './figures';
 import { topicOpen } from './page-frame';
 import { publishedEcon, publishedPolitical } from './evidence';
@@ -275,6 +276,7 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
     if (useLocale && own === undefined) englishEras.push(label);
   }
 
+  for (const era of eras) for (const ev of era.events) atTableTier(ev.sources);
   return { eras, englishEventIds, englishEras };
 }
 
@@ -372,8 +374,11 @@ export function loadTrackerData(
   const retaliationData = z.array(StrikeItemSchema).parse(servedSection('retaliation', 'retaliation.json') ?? []);
   const assetsData = z.array(AssetSchema).parse(servedSection('assets', 'assets.json') ?? []);
   const casualties = withCheckedDay(z.array(CasualtyRowSchema).parse(servedSection('casualties', 'casualties.json') ?? []), today);
+  // A row's tier is its page's: three rows read "tier 1 official" over a newspaper, an encyclopedia and a private library.
+  for (const c of casualties) if (c.sourceUrl && typeof c.tier === 'number' && c.tier < 3) c.tier = effectiveTier({ name: c.source, url: c.sourceUrl, tier: c.tier }) as typeof c.tier;
   const econ = withCheckedDay(publishedEcon(z.array(EconItemSchema).parse(servedSection('econ', 'econ.json') ?? [])), today);
   const claims = z.array(ClaimSchema).parse(servedSection('claims', 'claims.json') ?? []);
+  for (const c of claims) if (c.sources) atTableTier(c.sources);
   const political = publishedPolitical(z.array(PolItemSchema).parse(servedSection('political', 'political.json') ?? []));
   const metaServed = getServedTrackerData(slug, 'meta.json', locale);
   const storedMeta = MetaSchema.parse(metaServed.data);

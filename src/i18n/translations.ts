@@ -29,7 +29,7 @@ const en = {
   'domain.economy': 'Economy',
   'domain.culture': 'Culture',
   'domain.history': 'History',
-  'domain.tracker': 'Topic',
+  'domain.tracker': 'Other news',
 
   // Declared interests
   'areas.title': 'Areas you follow',
@@ -428,6 +428,7 @@ const en = {
   'globe.categoryFilters': 'Category filters',
   'globe.track': 'Follow it',
   'globe.preLaunch': 'Before launch',
+  'globe.missionOver': 'Mission over',
 
   // Social Command Center
   'social.loadingQueue': 'Loading queue...',
@@ -955,7 +956,7 @@ const es: TranslationKeys = {
   'domain.economy': 'Economía',
   'domain.culture': 'Cultura',
   'domain.history': 'Historia',
-  'domain.tracker': 'Tema',
+  'domain.tracker': 'Otras noticias',
 
   // Declared interests
   'areas.title': 'Áreas que sigues',
@@ -1342,6 +1343,7 @@ const es: TranslationKeys = {
   'globe.categoryFilters': 'Filtros de categoría',
   'globe.track': 'Seguirla',
   'globe.preLaunch': 'Antes del lanzamiento',
+  'globe.missionOver': 'Misión terminada',
 
   // Social Command Center
   'social.loadingQueue': 'Cargando cola...',
@@ -1864,7 +1866,7 @@ const fr: TranslationKeys = {
   'domain.economy': 'Économie',
   'domain.culture': 'Culture',
   'domain.history': 'Histoire',
-  'domain.tracker': 'Dossier',
+  'domain.tracker': 'Autres infos',
 
   // Declared interests
   'areas.title': 'Domaines que vous suivez',
@@ -2251,6 +2253,7 @@ const fr: TranslationKeys = {
   'globe.categoryFilters': 'Filtres de catégorie',
   'globe.track': 'La suivre',
   'globe.preLaunch': 'Avant le lancement',
+  'globe.missionOver': 'Mission terminée',
 
   // Social Command Center
   'social.loadingQueue': 'Chargement de la file...',
@@ -2773,7 +2776,7 @@ const pt: TranslationKeys = {
   'domain.economy': 'Economia',
   'domain.culture': 'Cultura',
   'domain.history': 'História',
-  'domain.tracker': 'Tema',
+  'domain.tracker': 'Outras notícias',
 
   // Declared interests
   'areas.title': 'Áreas que você segue',
@@ -3160,6 +3163,7 @@ const pt: TranslationKeys = {
   'globe.categoryFilters': 'Filtros de categoria',
   'globe.track': 'Segui-la',
   'globe.preLaunch': 'Antes do lançamento',
+  'globe.missionOver': 'Missão encerrada',
 
   // Social Command Center
   'social.loadingQueue': 'Carregando fila...',

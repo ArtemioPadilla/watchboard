@@ -28,6 +28,8 @@ const said = (rows: EconItem[]) => rows.map((e) => ({
   name: localText(e.label, locale, english), figure: localValue(e.value, locale), moved: localValue(e.change, locale),
 }));
 const split = splitFigures(econ, (e) => e.label, now, live);
+/** Nothing current: the earlier figures are the section, not a line to press under an empty title. */
+const onlyEarlier = !split.current.length;
 const groups = rowGroups({ current: said(split.current), earlier: said(split.earlier) }, VISIBLE_ROWS.economic, TOPIC_TEXT[locale]);
 ---
 <section class="topic-section" id={SECTION_ANCHOR.economic}>
@@ -63,7 +65,7 @@ const groups = rowGroups({ current: said(split.current), earlier: said(split.ear
         })}
       </div>
     );
-    return summary ? <details class="topic-more"><summary>{summary}</summary>{grid}</details> : grid;
+    return summary ? <details class="topic-more" open={onlyEarlier}><summary>{summary}</summary>{grid}</details> : grid;
   })}
 </section>
 

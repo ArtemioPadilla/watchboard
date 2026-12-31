@@ -19,6 +19,7 @@
  * `scripts/lib/event-lint.ts` (new events), the timeline and event page
  * (render `status`).
  */
+import { outletName } from './outlet-name';
 import { blueskyDomainHandle, classifySource, hostOf, majorOutletForHost, outletBehindGoogleNews, publisherHost, speaksForItself } from './source-tiers';
 
 export type EventStatus = 'unverified';
@@ -104,6 +105,27 @@ export function sourceOrigin(src: SourceInput): string | null {
   return lead || null;
 }
 
+/**
+ * The publisher of each source, told apart together: a Google News link names
+ * its outlet and no domain, so "Vanguardia (via Google News)" beside
+ * Vanguardia's own page was a second, independent source (reader, 2026-12-31).
+ */
+export function sourceOrigins(sources: readonly SourceInput[]): (string | null)[] {
+  const own = sources.map(sourceOrigin);
+  const name = (s: SourceInput): string => (typeof s.name === 'string' ? outletName(s.name).toLowerCase() : '');
+  return sources.map((s, i) => {
+    if (typeof s.url !== 'string' || hostOf(s.url) !== 'news.google.com' || own[i]?.includes('.')) return own[i];
+    const same = sources.findIndex((o, j) => j !== i && !!name(s) && name(o) === name(s) && !!own[j]?.includes('.'));
+    return same >= 0 ? own[same] : own[i];
+  });
+}
+
+/** Sources at the tier the fixed table allows them: the one a row declares may be older than the table. Mutates and returns. */
+export function atTableTier<T extends { name: string; url?: string; tier: number }>(sources: T[]): T[] {
+  for (const s of sources) if (s.tier < 3) s.tier = effectiveTier(s) as T['tier'];
+  return sources;
+}
+
 export interface VerificationResult {
   highImpact: boolean;
   /** Meets the bar (always true for events that are not high impact). */
@@ -122,9 +144,10 @@ export function assessEvent(ev: EventInput, opts: { breaking?: boolean } = {}): 
   const tiers = sources.map((s, i) => (own[i] ? Math.max(3, effectiveTier(s)) : effectiveTier(s)));
   const bestTier = tiers.length ? Math.min(...tiers) : 5;
   const origins = new Set<string>();
-  sources.forEach((s, i) => {
+  const from = sourceOrigins(sources);
+  sources.forEach((_, i) => {
     if (tiers[i] > 3 || own[i]) return;
-    const o = sourceOrigin(s);
+    const o = from[i];
     if (o) origins.add(o);
   });
   const highImpact = isHighImpact(ev, opts);

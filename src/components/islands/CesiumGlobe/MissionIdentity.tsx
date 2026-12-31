@@ -19,7 +19,7 @@ export default function MissionIdentity({ telemetryRef, vehicle, onTrackSpacecra
   useEffect(() => {
     const tick = () => {
       const now = telemetryRef.current;
-      if (phaseRef.current) phaseRef.current.textContent = now.currentPhase?.label ?? t('globe.preLaunch', locale);
+      if (phaseRef.current) phaseRef.current.textContent = now.overallProgress >= 1 ? t('globe.missionOver', locale) : now.currentPhase?.label ?? t('globe.preLaunch', locale);
       if (metRef.current) metRef.current.textContent = `MET ${formatMET(now.metSeconds)}`;
       rafRef.current = requestAnimationFrame(tick);
     };

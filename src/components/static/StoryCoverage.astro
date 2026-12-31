@@ -67,7 +67,8 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
       <ul class="sc-bullets">
         {view.summary.current.map((b) => (
           <li id={b.id}>
-            <span>{b.text}</span>
+            {/* Written in English from the outlets' own words. */}
+            <span class:list={{ 'en-mark': locale === 'es' }} lang={locale === 'es' ? 'en' : undefined}>{b.text}</span>
             <span class="sc-bullet-src">
               {b.sources.map((u, n) => <a href={u} target="_blank" rel="noopener noreferrer">{c.sourceN(n + 1)}</a>)}
               <time datetime={b.addedAt}>{fmt(b.addedAt)}</time>
@@ -82,7 +83,7 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
             {view.summary.history.map((b) => (
               <li class={b.supersededBy ? 'sc-superseded' : ''}>
                 <time datetime={b.addedAt}>{fmt(b.addedAt)}</time>
-                {b.supersededBy ? <del>{b.text}</del> : <span>{b.text}</span>}
+                {b.supersededBy ? <del lang={locale === 'es' ? 'en' : undefined}>{b.text}</del> : <span lang={locale === 'es' ? 'en' : undefined}>{b.text}</span>}
                 {b.supersededBy && <a class="sc-corrected" href={`#${b.supersededBy}`}>{c.correctedBy}</a>}
               </li>
             ))}

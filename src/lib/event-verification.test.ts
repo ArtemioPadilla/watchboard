@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { assessEvent, effectiveTier, isHighImpact, registrableDomain, reportsDeaths, sourceOrigin, statusFor } from './event-verification';
+import { assessEvent, atTableTier, effectiveTier, isHighImpact, registrableDomain, reportsDeaths, sourceOrigin, sourceOrigins, statusFor } from './event-verification';
 import { agentReason, clearableMark, corroboratedMark, renderVerificationRuleForPrompt, verificationStatus } from './event-verification';
 import { TimelineEventSchema } from './schemas';
 
@@ -210,5 +210,24 @@ describe('corroboratedMark: the note spoke of the earlier sources (nightly of 20
     expect(corroboratedMark(ev([efe, aj], claim), ev([efe], single))).toBe(false);
     expect(corroboratedMark(ev([efe, aj], 'The Al Jazeera page could not be opened.'), ev([efe], single))).toBe(false);
     expect(corroboratedMark(ev([efe, aj], single), ev([aj, efe], single))).toBe(false);
+  });
+});
+
+describe('sourceOrigins (reader, 2026-12-31)', () => {
+  const gn = 'https://news.google.com/rss/articles/CBMi1';
+  it('does not count an outlet again for its Google News link', () => {
+    const own = { name: 'Vanguardia', url: 'https://vanguardia.com.mx/a', tier: 3 };
+    expect(new Set(sourceOrigins([own, { name: 'Vanguardia (via Google News)', url: gn, tier: 3 }])).size).toBe(1);
+    expect(new Set(sourceOrigins([own, { name: 'El Horizonte (via Google News)', url: gn, tier: 3 }])).size).toBe(2);
+  });
+});
+
+describe('atTableTier', () => {
+  it('lowers a tier the table does not allow and raises none', () => {
+    expect(atTableTier([
+      { name: 'Quantinuum', url: 'https://www.quantinuum.com/x', tier: 1 },
+      { name: 'Reuters', url: 'https://www.reuters.com/x', tier: 3 },
+      { name: 'NASA', url: 'https://www.nasa.gov/x', tier: 1 },
+    ]).map((s) => s.tier)).toEqual([3, 3, 1]);
   });
 });
